@@ -133,9 +133,12 @@ function practiceClaims(value,field,addIssue){
     const section=pieces.join('\n').trim();
     if(quoted||section.length>4000||/\b(?:wrong|incorrect|mistakes?|errors?|student|suppose|if|false|not correct)\b|\byour (?:answer|solution|attempt)\b|\bnot (?:the )?(?:answer|solution|result)\b/i.test(section))continue;
     const instruction=/^(?:please\s+)?solve(?:\s+(?:the|this))?(?:\s+(?:linear\s+)?equation)?\s*[:,]?\s*/i.exec(section);if(!instruction)continue;
-    const afterInstruction=section.slice(instruction[0].length),equationPart=/^([0-9xX\s.+*/()=−×÷-]{3,512})(?=$|[^0-9xX\s.+*/()=−×÷-])/.exec(afterInstruction);if(!equationPart)continue;
-    const equation=equationPart[1].trim().replace(/\.$/,'').trim(),practice=getLearningCalculation({project:{prompt:equation}}),proof=proofs.get(practice);if(!proof)continue;
-    const rest=afterInstruction.slice(equationPart[1].length);
+    // Parse the entire leading equation statement. Never extract a supported
+    // looking prefix before a power, another variable or LaTeX suffix.
+    const afterInstruction=section.slice(instruction[0].length),delimiter=/[;\n]|\.(?!\d)(?=\s|$|\()/.exec(afterInstruction),end=delimiter?delimiter.index:afterInstruction.length;
+    const equation=afterInstruction.slice(0,end).trim();if(!/^[0-9xX\s.+*/()=−×÷-]+$/.test(equation)||/\.(?!\d)/.test(equation))continue;
+    const practice=getLearningCalculation({project:{prompt:equation}}),proof=proofs.get(practice);if(!proof)continue;
+    const rest=delimiter?afterInstruction.slice(end+delimiter[0].length):'';
     if(/["“”`]|(?:^|[\s([{])['‘]/.test(rest))continue;
     // A second problem or derivation is ambiguous here. Only explicit numeric
     // answer claims may contain another equals sign in this narrow block.
@@ -143,14 +146,23 @@ function practiceClaims(value,field,addIssue){
     const answerPattern=new RegExp('\\b(?:(?:correct(?:ed)?|final)\\s+){0,2}(?:answer|solution|result)(?:\\s+is)?\\s*[:=]?\\s*(?:x\\s*(?:=|is|equals)\\s*)?('+NUMBER+')(?!\\d|\\.\\d|/)','gi');
     for(const claim of rest.matchAll(answerPattern)){
       const near=rest.slice(Math.max(0,claim.index-20),claim.index+claim[0].length+25);if(/\b(?:about|approximately|approx|roughly|rounded)\b|≈/i.test(near))continue;
+      const suffix=rest.slice(claim.index+claim[0].length);if(practiceClaimContinues(suffix))continue;
       const stated=readClaim(claim[1]);if(stated&&!same(stated,proof.solution))addIssue(field+'.practice',claim[0],'x = '+practice.solution,'For the separate practice equation '+practice.equation+', exact arithmetic gives x = '+practice.solution+'; the stated practice answer disagrees.');
     }
     const checkPattern=new RegExp('\\bboth sides (?:are|equal|evaluate to|give)\\s*('+NUMBER+')(?!\\d|\\.\\d|/)','gi');
     for(const claim of rest.matchAll(checkPattern)){
       const near=rest.slice(Math.max(0,claim.index-20),claim.index+claim[0].length+25);if(/\b(?:about|approximately|approx|roughly|rounded)\b|≈/i.test(near))continue;
+      const suffix=rest.slice(claim.index+claim[0].length);if(practiceClaimContinues(suffix))continue;
       const stated=readClaim(claim[1]);if(stated&&!same(stated,proof.leftValue))addIssue(field+'.practice',claim[0],practice.leftValue,'For the separate practice equation '+practice.equation+', substituting x = '+practice.solution+' gives '+practice.leftValue+' on each original side; the stated practice check disagrees.');
     }
   }
+}
+function practiceClaimContinues(suffix){
+  // Unsupported answer expressions are not numeric claims. For example,
+  // reading only the 7 in `7 - 1` would reject a correct equivalent answer.
+  // Require a complete literal at its statement boundary, rather than trying
+  // to enumerate every symbolic or word-based continuation of an expression.
+  return !/^\s*(?:$|[;)}\]]|[.,](?![\d.]))/.test(suffix);
 }
 export function findLearningCalculationConflicts({artifact={},calculation}={}){
   const proof=proofs.get(calculation);if(!proof)return[];const issues=[],seen=new Set();let statedAnswers=0;

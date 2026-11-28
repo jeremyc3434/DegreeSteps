@@ -66,6 +66,17 @@ test('practice without an explicit answer does not become a missing-answer error
   const calculation=solve('Solve 2x=10.'),main='Answer: x = 5\n\n';
   for(const content of['New practice: Solve x + 1 = 7. Try this yourself.','Additional practice: Solve 3x = 2. (Answer: approximately 0.667.)'])assert.deepEqual(findLearningCalculationConflicts({artifact:{content:main+content},calculation}),[]);
 });
+test('practice answer expressions are not misread as their leading numeric value',()=>{
+  const calculation=solve('Solve 2x=10.'),main='Answer: x = 5\n\n';
+  for(const answer of['7 - 1','3 + 3','3 plus 3','14/2 - 1','3 \\times 2','3 \\cdot 2','2(3)','2^3','3x','3y','3 x','3 y','3e0']){
+    const content='New practice: Solve x + 1 = 7. (Answer: x = '+answer+'; both sides equal 7.)';
+    assert.deepEqual(findLearningCalculationConflicts({artifact:{content:main+content},calculation}),[],answer);
+  }
+  for(const value of['8 - 1','14/2 + 0','3 + 4','3 plus 4','7y','7 x','7 \\times 1']){
+    const content='New practice: Solve x + 1 = 7. (Answer: x = 6; both sides equal '+value+'.)';
+    assert.deepEqual(findLearningCalculationConflicts({artifact:{content:main+content},calculation}),[],value);
+  }
+});
 test('ambiguous or unsupported practice blocks remain outside the exact checker',()=>{
   const calculation=solve('Solve 2x=10.'),main='Answer: x = 5\n\n';
   for(const content of[
@@ -76,6 +87,12 @@ test('ambiguous or unsupported practice blocks remain outside the exact checker'
     'New practice: Solve x^2 = 4. (Answer: x = 8; both sides equal 9.)',
     'New practice: Solve y + x = 4. (Answer: x = 8; both sides equal 9.)',
     'New practice: Solve sin(x) = 0. (Answer: x = 8; both sides equal 9.)',
+    'New practice: Solve x + 1 = 7^2. (Answer: x = 48; both sides equal 49.)',
+    'New practice: Solve x + 1 = 7y. (Answer: x = 48; both sides equal 49.)',
+    'New practice: Solve x + 1 = 7\\ldots. (Answer: x = 48; both sides equal 49.)',
+    'New practice: Solve x + 1 = 7\\times 2. (Answer: x = 13; both sides equal 14.)',
+    'New practice: Solve x + 1 = 7². (Answer: x = 48; both sides equal 49.)',
+    'New practice: Solve x + 1 = 7... (Answer: x = 48; both sides equal 49.)',
   ])assert.deepEqual(findLearningCalculationConflicts({artifact:{content:main+content},calculation}),[],content);
 });
 test('quoted practice, intentional mistakes and student attempts are not asserted practice answers',()=>{
