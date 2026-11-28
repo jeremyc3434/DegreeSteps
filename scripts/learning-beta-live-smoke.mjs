@@ -16,6 +16,33 @@ const EMAIL=/^learning-beta-qa-[a-f0-9-]+@example\.invalid$/;
 const MAX_ACTIONS=14,COST_BASIS='Application rate card using reported provider usage; not an invoice or provider-console reconciliation';
 const COURSE_RULE='Protect customer availability before reducing every unit of inventory.';
 const referenceHeading=name=>new RegExp('^\\s*(?:#{1,6}\\s*)?(?:\\*\\*|__)?\\s*(?:'+name+')\\s*(?:\\*\\*|__)?\\s*:?\\s*$','im');
+const VALIDATION_FIELDS=new Set(['json','provider_envelope','object','summary','content','nextStep','questions','questions.id','questions.question','questions.why','checks','checks.label','checks.status','checks.detail','quiz','quiz.question','quiz.choices','quiz.answerIndex','quiz.explanation','flashcards','flashcards.front','flashcards.back','slides','slides.title','slides.bullets','slides.speakerNotes','citations']);
+const VALIDATION_REASONS=new Set(['type','too_short','too_long','array_limit','invalid_value','duplicate_id','missing_activity','json_syntax','unknown_source']);
+const PUBLIC_AI_ERRORS=new Set([
+  'The AI response could not be read. Your earlier work is still saved.',
+  'The AI did not return a usable result. Try again; your saved work is intact.',
+  'The AI returned an incomplete result. Try a more focused request.',
+  'The AI returned an unsupported result. Try a more focused request.',
+  'The AI returned an unsupported check.',
+  'The practice quiz needs another attempt.',
+  'The project questions need another attempt. Your earlier work is still saved.',
+  'The AI did not finish the requested activity. Your earlier work is still saved.',
+  'The AI could not finish a usable result. Your earlier work is still saved.',
+  'The AI returned an incomplete response.',
+  'The result included a source that could not be traced to this research. Your earlier work is still saved. Try again.',
+]);
+
+export function betaErrorDetails(data={}){
+  const out={},publicMessage=data.publicMessage||data.error;
+  if(PUBLIC_AI_ERRORS.has(publicMessage))out.publicMessage=publicMessage;
+  if(VALIDATION_FIELDS.has(data.validationField))out.validationField=data.validationField;
+  if(VALIDATION_REASONS.has(data.validationReason))out.validationReason=data.validationReason;
+  if(['initial','repair'].includes(data.validationStage))out.validationStage=data.validationStage;
+  for(const key of['validationCount','validationLimit'])if(Number.isSafeInteger(data[key])&&data[key]>=0&&data[key]<=1000000)out[key]=data[key];
+  if(['research','synthesis'].includes(data.providerPhase))out.providerPhase=data.providerPhase;
+  if(['end_turn','max_tokens','pause_turn','stop_sequence','tool_use','refusal','model_context_window_exceeded','unknown'].includes(data.providerStopReason))out.providerStopReason=data.providerStopReason;
+  return out;
+}
 
 export function betaArguments(args){
   assert(args.includes('--allow-live-ai'),'Explicit --allow-live-ai is required.');let target;
@@ -63,7 +90,8 @@ export function betaWritingQuality(artifact={}){
 
 function safeFailure(error){
   const out={message:typeof error?.qaMessage==='string'?error.qaMessage:error?.name==='AbortError'?'The bounded request timed out.':error?.code==='ERR_ASSERTION'?String(error.message).slice(0,500):'The beta check could not complete; inspect its private bounded request log.'};
-  for(const key of['code','providerPhase','providerStopReason'])if(typeof error?.[key]==='string'&&/^[a-z_]{1,80}$/.test(error[key]))out[key]=error[key];
+  if(typeof error?.code==='string'&&/^[a-z_]{1,80}$/.test(error.code))out.code=error.code;
+  Object.assign(out,betaErrorDetails(error));
   if(Number.isInteger(error?.status))out.status=error.status;return out;
 }
 const n=value=>Number.isSafeInteger(value)&&value>=0?value:null;
@@ -102,7 +130,7 @@ export async function main(args=process.argv.slice(2),stdin=process.stdin){
       try{data=JSON.parse(text);}catch{throw Object.assign(Error(),{qaMessage:'The selected host returned an unreadable non-JSON response.'});}
       report.checks.push({path:path.replace(/[a-f0-9-]{36}/gi,'[synthetic-id]'),method,account:current.index,status:response.status,durationMs:Date.now()-started});
       if(expectedStatus!==undefined)assert.equal(response.status,expectedStatus,'A private-account boundary or deletion check returned the wrong status.');
-      else if(!response.ok)throw Object.assign(Error(),{qaMessage:'Normal API request failed: '+method+' '+path.replace(/[a-f0-9-]{36}/gi,'[synthetic-id]'),status:response.status,code:data.code,providerPhase:data.providerPhase,providerStopReason:data.providerStopReason});
+      else if(!response.ok)throw Object.assign(Error(),{qaMessage:'Normal API request failed: '+method+' '+path.replace(/[a-f0-9-]{36}/gi,'[synthetic-id]'),status:response.status,code:data.code,...betaErrorDetails(data)});
       return{data,durationMs:Date.now()-started};
     }finally{clearTimeout(timer);}
   }

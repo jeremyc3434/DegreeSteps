@@ -67,6 +67,28 @@ function equationFrom(text){
 function signedTerm(a){if(a.n===0n)return'0';if(a.n===a.d)return'x';if(a.n===-a.d)return'-x';return(a.d===1n?display(a):'('+display(a)+')')+'x';}
 function polynomial({a,b}){if(a.n===0n)return display(b);const x=signedTerm(a);return b.n===0n?x:x+(b.n<0n?' - ':' + ')+display(rational(abs(b.n),b.d));}
 
+// Reuse the same bounded exact parser for narrowly scoped practice-choice
+// checks. This fingerprint attests mathematical equivalence, not answer form.
+function constantForm(ast){return ast.op==='number'||ast.op==='neg'&&constantForm(ast.left)||ast.op==='/'&&constantForm(ast.left)&&constantForm(ast.right);}
+function variableForm(ast){return ast.op==='x'||ast.op==='neg'&&variableForm(ast.left)||ast.op==='*'&&(constantForm(ast.left)&&ast.right.op==='x'||ast.left.op==='x'&&constantForm(ast.right))||ast.op==='/'&&ast.left.op==='x'&&constantForm(ast.right);}
+function signedNumber(ast){return ast.op==='number'?ast.value:ast.op==='neg'&&ast.left.op==='number'?neg(ast.left.value):null;}
+function simpleConstant(ast){
+  if(signedNumber(ast))return true;const outerNegative=ast.op==='neg',fraction=outerNegative?ast.left:ast;if(fraction.op!=='/')return false;
+  const numerator=signedNumber(fraction.left),denominator=signedNumber(fraction.right);return Boolean(numerator&&denominator&&numerator.d===1n&&denominator.d===1n&&denominator.n>1n&&(!outerNegative||numerator.n>0n)&&gcd(abs(numerator.n),denominator.n)===1n);
+}
+function simpleVariable(ast){
+  if(ast.op==='x'||ast.op==='neg'&&ast.left.op==='x')return true;
+  if(ast.op==='*'){const coefficient=ast.right.op==='x'&&simpleConstant(ast.left)?linear(ast.left).b:ast.left.op==='x'&&simpleConstant(ast.right)?linear(ast.right).b:null;return Boolean(coefficient&&coefficient.n!==0n&&abs(coefficient.n)!==coefficient.d);}
+  if(ast.op==='/'){const denominator=signedNumber(ast.right);return ast.left.op==='x'&&Boolean(denominator&&denominator.d===1n&&denominator.n>1n);}return false;
+}
+function simpleAnswerForm(ast){if(simpleConstant(ast)||simpleVariable(ast))return true;if(ast.op!=='+'&&ast.op!=='-')return false;return simpleVariable(ast.left)&&simpleConstant(ast.right)&&linear(ast.right).b.n!==0n||simpleConstant(ast.left)&&linear(ast.left).b.n!==0n&&simpleVariable(ast.right);}
+export function getLearningExpression(value){
+  try{
+    if(typeof value!=='string'||!value.trim()||value.length>MAX_EXPRESSION)return null;const ast=parse(normalized(value.trim())),terms=linear(ast),canonicalForm=constantForm(ast)?'constant':variableForm(ast)||(ast.op==='+'||ast.op==='-')&&(variableForm(ast.left)&&constantForm(ast.right)||constantForm(ast.left)&&variableForm(ast.right))?'expanded-linear':'other-linear';
+    return Object.freeze({version:'exact-linear-expression-v1',coefficient:display(terms.a),constant:display(terms.b),canonical:polynomial(terms),form:canonicalForm,simpleForm:Boolean(simpleAnswerForm(ast)),isConstant:terms.a.n===0n});
+  }catch{return null;}
+}
+
 export function getLearningCalculation({project={},message=''}={}){
   try{
     const ownAttempt=typeof message==='string'&&/^\s*(?:i\s+(?:got|think)|my\s+(?:answer|solution)\s+is)\s+x\s*=\s*[+−-]?(?:\d+(?:\.\d+)?|\.\d+)(?:\s*\/\s*\d+)?\s*[,.;]?\s*(?:(?:am i|is (?:this|that|it))\s+(?:right|correct)\??)?\s*$/i.test(message);

@@ -24,7 +24,7 @@ async function screenshot(page, name) {
   await page.evaluate(() => window.scrollTo({ top: 0, left: 0, behavior: 'instant' }));
   await page.screenshot({ path: path.join(screenshotRoot, name), fullPage: true });
 }
-async function fixture({ signedIn = true, enabled = true, width = 1440, failFirstRun = false, terminalFailure = false, injectedContent = false, delayFeedback = false, failFeedback = false, delayProjectSave = false, assignmentFormat = null, reviewFlags = [] } = {}) {
+async function fixture({ signedIn = true, enabled = true, width = 1440, failFirstRun = false, terminalFailure = false, injectedContent = false, structuredIntroOnly = false, quizItems = null, quizReview = null, delayFeedback = false, failFeedback = false, delayProjectSave = false, assignmentFormat = null, reviewFlags = [] } = {}) {
   const context = await browser.newContext({ viewport: { width, height: width < 600 ? 844 : 1100 }, acceptDownloads: true });
   contexts.push(context);
   const page = await context.newPage();
@@ -91,8 +91,9 @@ async function fixture({ signedIn = true, enabled = true, width = 1440, failFirs
         if (data.revision !== item.revision) return json({ error: 'Refresh the saved assignment before continuing.', code: 'revision_conflict' }, 409);
         state.modelCalls++;
         const content = injectedContent ? '<img src=x onerror="window.__learningXss=true"><script>window.__learningXss=true</script>' : data.action === 'plan' ? 'Build a recommendation, compare the alternatives, and support your reasoning with the assigned reading.' : data.action === 'draft' ? 'The student recommends a flexible work policy because it can improve retention while preserving service quality. Evaluate the evidence and address the strongest objection.' : data.action === 'review' ? 'Your recommendation is clear. Support the retention claim with a specific source passage and explain its limitations.' : data.action === 'quiz' ? 'Question 1: What is the difference between revenue and profit?\nExplain your answer before checking it.' : data.action === 'flashcards' ? 'Front: Opportunity cost\nBack: The value of the next-best alternative you give up.' : data.action === 'presentation' ? 'Slide 1: Recommendation\nSlide 2: Evidence\nSpeaker notes: Explain how the evidence supports the recommendation.' : data.action === 'discussion' ? 'Connect the course concept to an example you can explain from your experience.' : 'Revenue is the amount earned from sales. Profit is what remains after subtracting expenses. Try a new example using these two ideas.';
-        item.artifact = { summary: data.action === 'plan' ? 'Your assignment plan is ready.' : 'Your next course step is ready.', content, questions: data.action === 'plan' ? [{ id: 'q1', question: 'Which recommendation would you make, and why?', why: 'Your judgment determines the argument.' }] : [], sources: [{ id: 'S1', title: 'Assigned course reading', url: 'https://example.edu/reading' }], checks: [{ label: 'Source coverage', status: 'limited', detail: 'Compared with supplied source passages only. This is not a comprehensive plagiarism check.' }], nextStep: data.action === 'plan' ? 'Add your reasoning to build the draft.' : 'Explain the main idea in your own words.' };
+        item.artifact = { summary: data.action === 'plan' ? 'Your assignment plan is ready.' : 'Your next course step is ready.', content:structuredIntroOnly&&['quiz','flashcards','presentation'].includes(data.action)?'A short introduction; the complete activity follows in its structured fields.':content, questions: data.action === 'plan' ? [{ id: 'q1', question: 'Which recommendation would you make, and why?', why: 'Your judgment determines the argument.' }] : [], sources: [{ id: 'S1', title: 'Assigned course reading', url: 'https://example.edu/reading' }], checks: [{ label: 'Source coverage', status: 'limited', detail: 'Compared with supplied source passages only. This is not a comprehensive plagiarism check.' }], nextStep: data.action === 'plan' ? 'Add your reasoning to build the draft.' : 'Explain the main idea in your own words.' };
         Object.assign(item.artifact, { action: data.action, sourceChecks: { coverage: 'Compared with supplied source passages only. This is not a comprehensive plagiarism check.', checkedSources: [{ id: 'S1', status: 'provided' }], overlaps: [], claimSupportVerified: false }, ...(data.action === 'quiz' ? { quiz: [{ question: 'What is profit?', choices: ['All sales revenue', 'Revenue minus expenses'], answerIndex: 1, explanation: 'Profit remains after expenses are subtracted from revenue.' }] } : {}), ...(data.action === 'flashcards' ? { flashcards: [{ front: 'Opportunity cost', back: 'The value of the next-best alternative you give up.' }] } : {}), ...(data.action === 'presentation' ? { slides: [{ title: 'Recommendation', bullets: ['Flexible schedules', 'Shared service hours'], speakerNotes: 'Explain how the evidence supports the recommendation.' }] } : {}) });
+        if(data.action==='quiz'){if(quizItems)item.artifact.quiz=copy(quizItems);if(quizReview)item.artifact.quizReview=copy(quizReview);}
         if(assignmentFormat)item.artifact.assignmentFormat=copy(assignmentFormat);
         if(reviewFlags.length)item.artifact.review={status:'needs-review',flags:copy(reviewFlags)};
         item.revision++; item.status = 'ready'; item.updatedAt = stamp + state.modelCalls; item.lastRunId=data.requestId;
@@ -126,7 +127,7 @@ async function createCourse(page,title='Business 101') {
   await page.locator('#learning-course-save').click();
   await page.locator('#learning-course-title').filter({ hasText: title }).waitFor();
 }
-async function createProject(page, kind = 'writing', {direct=false,title}={}) {
+async function createProject(page, kind = 'writing', {direct=false,title,structuredIntroOnly=false}={}) {
   if (await page.locator('#learning-project-view').isVisible()) await page.locator('#learning-back-projects').click();
   await page.locator(direct?'[data-new-kind="'+kind+'"]':'#learning-new-project').click();
   if(direct)assert.equal(await page.locator('#learning-project-form [name="kind"]').inputValue(),kind,'Direct tool entry must preselect its own activity');
@@ -137,10 +138,10 @@ async function createProject(page, kind = 'writing', {direct=false,title}={}) {
   await page.locator('#learning-project-form [name="rubric"]').fill('Clear recommendation, supporting evidence, thoughtful counterargument.');
   await page.locator('#learning-project-form [name="studentNotes"]').fill('I favor flexible work because my team retained experienced colleagues when schedules became more flexible.');
   await page.locator('#learning-project-create').click();
-  await page.locator('#learning-result-content').filter({ hasText: /recommendation|Revenue|Opportunity cost|Question 1|Slide 1|Connect the course/ }).waitFor();
+  await page.locator('#learning-result-content').filter({ hasText:structuredIntroOnly&&['quiz','flashcards'].includes(kind)?'A short introduction':/recommendation|Revenue|Opportunity cost|Question 1|Slide 1|Connect the course/ }).waitFor();
   if (['presentation', 'discussion'].includes(kind)) {
     await page.locator('[data-run-action="' + kind + '"]').click();
-    await page.locator('#learning-result-content').filter({ hasText: kind === 'presentation' ? 'Slide 1' : 'Connect the course concept' }).waitFor();
+    await page.locator('#learning-result-content').filter({ hasText: kind === 'presentation' ? structuredIntroOnly?'A short introduction':'Slide 1' : 'Connect the course concept' }).waitFor();
   }
   if (kind === 'writing') await screenshot(page, 'degreesteps-learning-' + page.viewportSize().width + '.png');
 }
@@ -358,6 +359,18 @@ async function openSavedProject(page,id){const pending=page.waitForResponse(resp
       }
     });
 
+    await check('server quiz-review issues disable grading only for the exact affected question and clear after a corrected result',async()=>{
+      const quizItems=[{question:'What is 2 + 2?',choices:['3','4'],answerIndex:1,explanation:'Adding two and two gives four.'},{question:'Which number equals one half?',choices:['0.5','50%','1'],answerIndex:0,explanation:'0.5 and 50% both represent one half, so this question has two correct choices.'}];
+      const quizReview={version:'quiz-ambiguity-v1',status:'needs-review',issues:[{quizIndex:1,choiceIndices:[0,1],reason:'equivalent-correct-choices',message:'This practice question has more than one mathematically equivalent correct choice. It needs revision before automatic grading.'}],correctionAttempts:1,outcome:'needs-review',completeVerification:false};
+      const {page,state}=await fixture({quizItems,quizReview});await createCourse(page);await createProject(page,'quiz');const questions=page.locator('.learning-quiz-question'),valid=questions.nth(0),affected=questions.nth(1);assert.equal(await questions.count(),2);
+      assert.equal(await valid.locator('input:disabled').count(),0);await valid.locator('input[value="1"]').check();await valid.locator('button[type="submit"]').click();assert.match(await valid.locator('.learning-quiz-feedback').innerText(),/That’s right/);
+      assert.equal(await affected.locator('input:disabled').count(),3);const check=affected.locator('button[type="submit"]');assert(await check.count()===0||await check.isDisabled());assert.match(await affected.innerText(),/more than one correct answer|not graded/i);assert.equal(await affected.locator('.learning-quiz-feedback[data-correct]').count(),0);
+      await affected.locator('summary').filter({hasText:'Review the explanation'}).click();assert.match(await affected.innerText(),/0\.5 and 50% both represent one half/);assert.equal(state.projects[0].artifact.quizReview.issues[0].quizIndex,1);
+      quizItems[1].choices=['0.5','0.25','1'];quizItems[1].explanation='0.5 represents one half; the other two choices differ.';Object.assign(quizReview,{status:'no-detected-ambiguity',issues:[],outcome:'corrected'});
+      await page.locator('[data-run-action="quiz"]').click();await page.waitForFunction(()=>{const question=document.querySelectorAll('.learning-quiz-question')[1];return question&&question.querySelector('button[type="submit"]')&&!question.querySelector('input:disabled');});
+      const corrected=page.locator('.learning-quiz-question').nth(1);assert(!/not graded/i.test(await corrected.innerText()));await corrected.locator('input[value="0"]').check();await corrected.locator('button[type="submit"]').click();assert.match(await corrected.locator('.learning-quiz-feedback').innerText(),/That’s right/);assert.match(await corrected.locator('.learning-quiz-feedback').innerText(),/other two choices differ/);
+    });
+
     await check('homework feedback waits for the server and supports changing reasons, clearing, history and reload',async()=>{
       const {page,state}=await fixture({delayFeedback:true});await createCourse(page);await createProject(page,'study');
       const feedback=page.locator('#learning-feedback-current'),helpful=feedback.locator('[data-feedback-rating=helpful]'),notHelpful=feedback.locator('[data-feedback-rating=nothelpful]');
@@ -450,6 +463,24 @@ async function openSavedProject(page,id){const pending=page.waitForResponse(resp
       assert.deepEqual(state.projects[0],saved);assert.equal(state.writes.filter(row=>row.path.startsWith('/api/learning/')).length,writeCount,'Export metadata stays local and does not invoke AI or save changes');
       await page.locator('#learning-history > summary').click();await page.locator('[data-open-history="'+draft.item.lastRunId+'"]').click();await page.locator('#learning-history-word').click();await page.locator('#learning-word-dialog').waitFor();await page.locator('#learning-word-format').selectOption('mla9');assert.match(await page.locator('#learning-word-format-hint').innerText(),/MLA/i);
       await page.locator('#learning-word-dialog [data-close-dialog]').first().click();await page.locator('#learning-history-dialog [data-close-dialog]').click();assert.match(await page.locator('#learning-result-content').innerText(),/Your recommendation is clear/);
+    });
+
+    await check('intro-only quizzes, flashcards and presentations keep all structured work in current exports and exact saved history',async()=>{
+      const {page,state}=await fixture({structuredIntroOnly:true});await createCourse(page);
+      const expected={quiz:['What is profit?','All sales revenue','Revenue minus expenses','Profit remains after expenses are subtracted from revenue.'],flashcards:['Opportunity cost','The value of the next-best alternative you give up.'],presentation:['Recommendation','Flexible schedules','Shared service hours','Explain how the evidence supports the recommendation.']};
+      function complete(text,kind){const plain=text.replace(/<[^>]*>/g,' ').replace(/\*\*/g,'');for(const sentinel of expected[kind])assert(plain.includes(sentinel),kind+' export/history omitted '+sentinel);if(kind==='quiz')assert(/(?:correct\s+answer|answer)[^\n]{0,80}Revenue minus expenses/i.test(plain),'Quiz must identify the correct choice, not merely list it');assert(!plain.includes('The student recommends a flexible work policy'),'An unrelated paper must not replace the structured activity');}
+      async function downloadText(selector){const pending=page.waitForEvent('download');await page.locator(selector).click();const file=await pending;return fs.readFileSync(await file.path(),'utf8');}
+      async function downloadWord(selector){await page.locator(selector).click();await page.locator('#learning-word-dialog').waitFor();const pending=page.waitForEvent('download');await page.locator('#learning-word-download').click();const file=await pending;assert.match(file.suggestedFilename(),/\.docx$/);const archive=unzipSync(fs.readFileSync(await file.path()));assert(archive['word/document.xml']);return Buffer.from(archive['word/document.xml']).toString('utf8');}
+      for(const kind of['quiz','flashcards','presentation']){
+        await createProject(page,kind,{structuredIntroOnly:true,title:'Complete '+kind+' export'});const item=state.projects.at(-1),snapshot=copy(state.projects),writes=state.writes.filter(row=>row.path.startsWith('/api/learning/')).length,calls=state.modelCalls;
+        assert.equal(item.artifact.content,'A short introduction; the complete activity follows in its structured fields.');
+        if(!await page.locator('.learning-export-menu').evaluate(node=>node.open))await page.locator('.learning-export-menu summary').click();complete(await downloadText('#learning-export-text'),kind);complete(await downloadText('#learning-export-markdown'),kind);complete(await downloadWord('#learning-export-word'),kind);
+        const historic=state.runs.get(item.lastRunId),marker='Saved '+kind+' version marker.';historic.item.artifact.content+='\n\n'+marker;
+        if(!await page.locator('#learning-history').evaluate(node=>node.open))await page.locator('#learning-history > summary').click();await page.locator('[data-open-history="'+item.lastRunId+'"]').click();await page.locator('#learning-history-dialog').waitFor();const historicText=await page.locator('#learning-history-content').innerText();assert(historicText.includes(marker));complete(historicText,kind);
+        for(const selector of['#learning-history-text','#learning-history-markdown']){const text=await downloadText(selector);assert(text.includes(marker));complete(text,kind);}
+        const word=await downloadWord('#learning-history-word');assert(word.includes(marker));complete(word,kind);await page.locator('#learning-history-dialog [data-close-dialog]').click();
+        assert.deepEqual(state.projects,snapshot,'Exporting must not rewrite current work');assert.equal(state.writes.filter(row=>row.path.startsWith('/api/learning/')).length,writes,'Exports must not save, purchase or invoke AI');assert.equal(state.modelCalls,calls);assert(!await page.locator('#learning-result-content').innerText().then(text=>text.includes(marker)),'Opening saved history must not replace the current result');
+      }
     });
 
     await check('generated markup is displayed safely and cannot execute', async () => {

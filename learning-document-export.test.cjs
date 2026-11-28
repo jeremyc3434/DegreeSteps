@@ -73,3 +73,27 @@ test('a project title cannot discard a different first body heading and markup c
  assert.throws(()=>Export.inspectLearningDocument({artifact:{content:'Invalid\ud800 text'}}),/unsupported/);
  const noCover=Export.inspectLearningDocument({artifact:{content:'A real draft.',assignmentFormat:{profile:'apa7',titlePage:'not-required'}}});assert.equal(noCover.missingMetadata.length,0);assert.equal(noCover.layoutReady,true);
 });
+
+test('Word exports retain every quiz question, choice, correct answer and explanation even with a brief intro',async()=>{
+ const value={content:'Work through the practice questions.',quiz:[{question:'Which input determines timing?',choices:['Reorder point','Order size'],answerIndex:0,explanation:'The reorder point determines when an order is triggered.'},{question:'What does EOQ determine?',choices:['The quantity to order','The supplier name'],answerIndex:0,explanation:'EOQ balances ordering and holding costs.'}]},original=JSON.stringify(value);
+ const result=await Export.createLearningDocx({artifact:value,format:'neutral',metadata:{title:'Practice quiz'}}),doc=parsePackage(result),text=doc.paragraphs.map(row=>row.text).join('\n');
+ for(const expected of['Work through the practice questions.','Which input determines timing?','A. Reorder point','B. Order size','Correct answer: A. Reorder point','The reorder point determines when an order is triggered.','What does EOQ determine?','The supplier name','EOQ balances ordering and holding costs.'])assert(text.includes(expected),expected);
+ assert.equal(JSON.stringify(value),original);assert.equal(doc.externalRelationships,0);
+});
+
+test('Word flashcards include paired fronts and backs and slide exports include bullets plus speaker notes',async()=>{
+ for(const [value,expected]of[
+  [{content:'Review these original cards.',flashcards:[{front:'What is inventory position?',back:'On hand plus on order, less backorders.'},{front:'Why hold a buffer?',back:'To cover uncertainty during lead time.'}]},['Review these original cards.','Front: What is inventory position?','Back: On hand plus on order, less backorders.','Front: Why hold a buffer?','Back: To cover uncertainty during lead time.']],
+  [{content:'Explain the recommendation.',slides:[{title:'Supplier risk',bullets:['Delivery dates vary','A buffer protects availability'],speakerNotes:'Keep the uncertainty assumption explicit.'},{title:'Next steps',bullets:['Measure lead-time variability'],speakerNotes:'Do not invent data that the case does not supply.'}]},['Explain the recommendation.','Slide 1: Supplier risk','Delivery dates vary','A buffer protects availability','Speaker notes: Keep the uncertainty assumption explicit.','Slide 2: Next steps','Measure lead-time variability','Speaker notes: Do not invent data that the case does not supply.']],
+ ]){const original=JSON.stringify(value),result=await Export.createLearningDocx({artifact:value,format:'neutral',metadata:{title:'Structured result'}}),doc=parsePackage(result),text=doc.paragraphs.map(row=>row.text).join('\n');for(const part of expected)assert(text.includes(part),part);assert.equal(JSON.stringify(value),original);assert.equal(doc.externalRelationships,0);}
+});
+
+test('Word inspection includes structured content and refuses oversized full exports before creating a partial document',async()=>{
+ const onlyCards={content:'',flashcards:[{front:'An actual question',back:'Its actual explanation.'}]};assert(Export.inspectLearningDocument({artifact:onlyCards}).metadata.title);const result=await Export.createLearningDocx({artifact:onlyCards,format:'neutral'});assert(parsePackage(result).paragraphs.some(row=>row.text.includes('Its actual explanation.')));
+ const huge={content:'x'.repeat(99950),slides:[{title:'A title',bullets:['A real point'],speakerNotes:'The speaker explanation cannot fit in this complete document.'}]};assert.throws(()=>Export.inspectLearningDocument({artifact:huge}),/too large to export completely/);await assert.rejects(()=>Export.createLearningDocx({artifact:huge}),/too large to export completely/);
+});
+
+test('Word export keeps ambiguous choices and their saved proposal visibly ungraded while unaffected answers stay usable',async()=>{
+ const value={content:'Practice material.',quiz:[{question:'Simplify 5(3x - 2) + 4.',choices:['15x - 6','15x - 10 + 4 = 15x - 6'],answerIndex:1,explanation:'A saved but unverified explanation.'},{question:'What is 2 + 2?',choices:['4','5'],answerIndex:0,explanation:'Two plus two is four.'}],quizReview:{status:'needs-review',issues:[{quizIndex:0,choiceIndices:[0,1],reason:'equivalent-correct-choices'}]}};
+ const result=await Export.createLearningDocx({artifact:value,format:'neutral'}),text=parsePackage(result).paragraphs.map(row=>row.text).join('\n');assert(text.includes('Automatic grading is paused'));assert(text.includes('A. 15x - 6'));assert(text.includes('B. 15x - 10 + 4 = 15x - 6'));assert(text.includes('Saved proposed answer (needs review): B. 15x - 10 + 4 = 15x - 6'));assert(!text.includes('Correct answer: B. 15x'));assert(text.includes('Correct answer: A. 4'));assert(text.includes('Saved explanation (needs review): A saved but unverified explanation.'));
+});
