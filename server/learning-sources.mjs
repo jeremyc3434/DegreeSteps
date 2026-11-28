@@ -138,6 +138,30 @@ const learningSourcesApi=(()=>{
   }
   const APA_PREFIX=/^([\p{L}\p{N}][^?!:\n]{0,160})\.\s*\((n\.d\.|[12]\d{3}[a-z]?)(?:,\s*[\p{L}\p{N}\s-]{1,35})?\)\.\s*/iu;
   const MLA_PREFIX=/^([\p{L}\p{N}][^\n]{0,160}?)\.\s*["“*_]/u;
+  const fullTitleKey=value=>analysisText(value).toLowerCase().replace(/\s+/g,' ').trim();
+  function apaTitleDeclaration(value){
+    const match=/^([^\n]{1,305}?)\s*\((n\.d\.|[12]\d{3}[a-z]?)(?:,\s*[\p{L}\p{N}\s-]{1,35})?\)\.\s*/iu.exec(value.slice(0,365));if(!match)return null;
+    let title=match[1].trim();const separator=title.endsWith('.');if(separator)title=title.slice(0,-1).trim();
+    const wrapped=/^(?:\*([^*]+)\*|_([^_]+)_|“([^”]+)”|"([^"]+)")$/.exec(title);if(wrapped)title=wrapped.slice(1).find(Boolean).trim();
+    if(!separator&&!/[.!?]$/.test(title)||!title||title.length>300||/^[*_“"]|[*_”"]$/.test(title))return null;
+    return{kind:'apa-title',label:title,year:match[2].toLowerCase(),titleStart:match[1].indexOf(title),titleEnd:match[1].indexOf(title)+title.length};
+  }
+  function apaTitleCitation(binding){
+    const title=analysisText(binding.label).split(/\s+/).map(regexText).join('\\s+'),year=regexText(binding.year),label='(?:'+title+'|\\*'+title+'\\*|_'+title+'_|“'+title+'”|"'+title+'")',quotedComma='(?:“'+title+',”|"'+title+',")',inner='(?:'+label+'\\s*,|'+quotedComma+')\\s*'+year+'(?:\\s*,\\s*(?:pp?\\.|paras?\\.|chap\\.|section)\\s*[0-9ivxlcdm]+(?:\\s*[-–]\\s*[0-9ivxlcdm]+)?)?';
+    return{inner,narrative:label+'\\s*\\(\\s*'+year+'\\s*\\)'};
+  }
+  function addTitleCitationRanges(content,bindings,ranges,quotedRanges){
+    for(const[id,rows]of bindings)for(const binding of rows){
+      if(binding.kind!=='apa-title')continue;const pattern=apaTitleCitation(binding),list=ranges.get(id)||[];
+      for(const regex of[new RegExp('\\(\\s*'+pattern.inner+'\\s*\\)','giu'),new RegExp('(?<![\\p{L}\\p{N}])'+pattern.narrative,'giu')])for(const match of content.matchAll(regex)){
+        const begin=match.index,end=begin+match[0].length;if(quotedRanges.some(([a,b])=>begin>=a&&end<=b))continue;
+        // A full no-author title in its established citation is an identifier;
+        // the same words outside that exact citation remain compared prose.
+        list.push([begin,end]);
+      }
+      if(list.length)ranges.set(id,list);
+    }
+  }
   function bibliographyTitles(source){
     const title=analysisText(source.title),titles=[title],suffix=/\s+\|\s+([a-z0-9][a-z0-9-]{0,62})$/i.exec(title);
     if(!suffix)return titles;
@@ -157,17 +181,18 @@ const learningSourcesApi=(()=>{
     function flush(){
       if(start<0)return;const begin=start,finish=end;start=-1;end=-1;lineCount=0;
       if(entries++>=128){metadataIncomplete=true;return;}
-      const block=content.slice(begin,finish),links=identifierRanges(block),apaDeclaration=APA_PREFIX.exec(block.slice(0,300)),mlaDeclaration=MLA_PREFIX.exec(block.slice(0,300)),entryBindings=[];
+      const block=content.slice(begin,finish),links=identifierRanges(block),apaDeclaration=APA_PREFIX.exec(block.slice(0,300)),mlaDeclaration=MLA_PREFIX.exec(block.slice(0,300)),titleDeclaration=apaTitleDeclaration(block),entryBindings=[];
       // The period before an APA date is also the last personal initial's
       // period: "Netzlaw, S. (2024)" contains one period, not two.
       if(apaDeclaration)for(const label of authorLabels(apaDeclaration[1]+(apaDeclaration[1].includes(',')?'.':''),'apa'))entryBindings.push({kind:'apa',label,year:apaDeclaration[2].toLowerCase()});
       if(mlaDeclaration)for(const label of authorLabels(mlaDeclaration[1],'mla'))entryBindings.push({kind:'mla',label,year:null});
+      if(titleDeclaration)entryBindings.push(titleDeclaration);
       if(links.length!==1){if(entryBindings.length)metadataIncomplete=true;return;}
       // The app may append summaries/check metadata after its last reference.
       // Recognize only the entry through its sole URL, never the trailing prose.
       const entry=block.slice(0,links[0][1]);if(entry.length>3000||entry.split('\n').length>6){if(entryBindings.length)metadataIncomplete=true;return;}
       const linkText=entry.slice(links[0][0],links[0][1]).replace(/[.,;:!?]+$/,''),url=comparableURL(linkText);if(!url){if(entryBindings.length)metadataIncomplete=true;return;}
-      for(const binding of entryBindings){binding.key=binding.kind+'|'+citationKey(binding.label)+'|'+(binding.year||'');const urls=declarations.get(binding.key)||new Set();urls.add(url);declarations.set(binding.key,urls);}
+      for(const binding of entryBindings){binding.key=binding.kind+'|'+(binding.kind==='apa-title'?fullTitleKey(binding.label):citationKey(binding.label))+'|'+(binding.year||'');const urls=declarations.get(binding.key)||new Set();urls.add(url);declarations.set(binding.key,urls);}
       for(const source of candidates){
         if(url!==comparableURL(source.url))continue;
         if(!analysisText(source.title))continue;
@@ -177,9 +202,10 @@ const learningSourcesApi=(()=>{
           // Other prose below a References heading stays in the comparison.
           const apa=/^[\p{L}\p{N}][^?!:\n]{0,160}\.\s*\((?:n\.d\.|[12]\d{3}[a-z]?(?:,\s*[\p{L}\p{N}\s-]{1,35})?)\)\.\s*[*_]?$/iu.test(before)&&/^[*_]?(?:\.[ \t\n]+|[ \t\n]+https?:\/\/)/i.test(after);
           const mla=/(?:(?:^[\p{L}\p{N}][^\n]{0,160}\.\s*)|^)\s*["“*_]$/u.test(before)&&/^\.?["”*_](?:[.,]\s*|\s+)/u.test(after);
-          if(!apa&&!mla)continue;
+          const titleFirst=titleDeclaration&&fullTitleKey(titleDeclaration.label)===fullTitleKey(source.title)&&fullTitleKey(title)===fullTitleKey(source.title)&&match.index===titleDeclaration.titleStart&&match.index+match[0].length===titleDeclaration.titleEnd;
+          if(!apa&&!mla&&!titleFirst)continue;
           const list=ranges.get(source.id)||[];list.push([begin+match.index,begin+match.index+match[0].length]);ranges.set(source.id,list);
-          for(const binding of entryBindings)if(binding.kind==='apa'?apa:mla)possible.push({...binding,sourceId:source.id,url});
+          for(const binding of entryBindings)if(binding.kind==='apa'?apa:binding.kind==='apa-title'?titleFirst:mla)possible.push({...binding,sourceId:source.id,url});
         }
       }
     }
@@ -204,16 +230,21 @@ const learningSourcesApi=(()=>{
     if(citations(localSection).has(id))return{cited:true,basis:'source-marker'};
     // A long quotation can produce several overlap chunks. Its attribution is
     // outside the containing quotation, not necessarily beside each chunk.
-    const containing=quotedRanges.filter(([a,b])=>start>=a&&end<=b).sort((a,b)=>(a[1]-a[0])-(b[1]-b[0]))[0],anchorStart=containing?.[0]??start,anchorEnd=containing?.[1]??end,before=content.lastIndexOf('\n\n',anchorStart),after=content.indexOf('\n\n',anchorEnd),offset=Math.max(before<0?0:before+2,anchorStart-220),section=content.slice(offset,Math.min(after<0?content.length:after,anchorEnd+220));
+    const containing=quotedRanges.filter(([a,b])=>start>=a&&end<=b).sort((a,b)=>(a[1]-a[0])-(b[1]-b[0]))[0],anchorStart=containing?.[0]??start,anchorEnd=containing?.[1]??end,before=content.lastIndexOf('\n\n',anchorStart),after=content.indexOf('\n\n',anchorEnd),offset=Math.max(before<0?0:before+2,anchorStart-600),section=content.slice(offset,Math.min(after<0?content.length:after,anchorEnd+600));
     const outsideQuote=(from,to)=>!quotedRanges.some(([a,b])=>from>=a&&to<=b);
-    const parentheses=[...section.matchAll(/\(([^()\n]{1,240})\)/g)].filter(match=>outsideQuote(offset+match.index,offset+match.index+match[0].length)).slice(0,16);
+    const nearby=(from,to)=>to>=anchorStart-220&&from<=anchorEnd+220&&outsideQuote(from,to);
+    const parentheses=[...section.matchAll(/\(((?:[^()\n]|\([^()\n]{0,120}\)){1,420})\)/g)].filter(match=>match[0].length<=600&&nearby(offset+match.index,offset+match.index+match[0].length)).slice(0,16);
     for(const binding of bindings.get(id)||[]){
       const author=analysisText(binding.label).split(/\s+/).map(regexText).join('\\s+');
-      if(binding.kind==='apa'){
+      if(binding.kind==='apa-title'){
+        const pattern=apaTitleCitation(binding),citation=new RegExp('^'+pattern.inner+'$','iu');
+        if(parentheses.some(match=>[match[1],...match[1].split(';').slice(0,8)].some(part=>citation.test(part.trim()))))return{cited:true,basis:'declared-apa-bibliography'};
+        const narrative=new RegExp('(?:^|[^\\p{L}\\p{N}])'+pattern.narrative,'giu');for(const match of section.matchAll(narrative))if(nearby(offset+match.index,offset+match.index+match[0].length))return{cited:true,basis:'declared-apa-bibliography'};
+      }else if(binding.kind==='apa'){
         const year=regexText(binding.year),citation=new RegExp('^'+author+'\\s*,\\s*'+year+'(?:\\s*,\\s*(?:pp?\\.|paras?\\.|chap\\.|section)\\s*[0-9ivxlcdm]+(?:\\s*[-–]\\s*[0-9ivxlcdm]+)?)?$','iu');
         if(parentheses.some(match=>match[1].split(';').slice(0,8).some(part=>citation.test(part.trim()))))return{cited:true,basis:'declared-apa-bibliography'};
         const narrative=new RegExp('(?:^|[^\\p{L}\\p{N}])'+author+'\\s*\\(\\s*'+year+'\\s*\\)','giu');
-        for(const match of section.matchAll(narrative)){if(outsideQuote(offset+match.index,offset+match.index+match[0].length))return{cited:true,basis:'declared-apa-bibliography'};}
+        for(const match of section.matchAll(narrative)){if(nearby(offset+match.index,offset+match.index+match[0].length))return{cited:true,basis:'declared-apa-bibliography'};}
       }else{
         const citation=new RegExp('^'+author+'(?:\\s+[0-9ivxlcdm]+(?:\\s*[-–]\\s*[0-9ivxlcdm]+)?)?$','iu');
         if(parentheses.some(match=>citation.test(match[1].trim())))return{cited:true,basis:'declared-mla-bibliography'};
@@ -244,6 +275,7 @@ const learningSourcesApi=(()=>{
   async function check({content='',sources=[],fetchSources=false,verifiedSourceIds=[]}={},env={}){
     if(typeof content!=='string'||content.length>MAX_CONTENT)fail('The document is too large for this source check.');
     const normalized=normalize(sources),body=analysisText(content),draftWords=words(body),ranges=quoteRanges(body),identifierMask=excludedWords(draftWords,identifierRanges(body)),{titleRanges,citationBindings}=bibliographyEvidence(body,normalized,verifiedSourceIds),known=new Set(normalized.map(s=>s.id)),used=citations(body),urls=urlsIn(body),knownURLs=new Set(normalized.map(s=>comparableURL(s.url)).filter(Boolean));
+    addTitleCitationRanges(body,citationBindings,titleRanges,ranges);
     const rows=new Array(normalized.length);let cursor=0;
     async function worker(){while(cursor<normalized.length){const i=cursor++,source=normalized[i];rows[i]=fetchSources===true?await retrieve(source,env):{view:{id:source.id,title:source.title,url:source.url,status:source.excerpt?'provided':'not_checked',reachable:false,evidenceOrigin:source.excerpt?'provided-excerpt':'none',contentExcerpt:source.excerpt,reason:source.excerpt?'Only the supplied excerpt was compared. Its source and authenticity were not independently verified.':'The URL has not been retrieved.'},material:source.excerpt?[{origin:'provided-excerpt',text:source.excerpt}]:[]};}}
     await Promise.all(Array.from({length:Math.min(3,normalized.length)},worker));

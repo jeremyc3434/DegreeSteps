@@ -301,3 +301,45 @@ test('correctly punctuated personal author aliases remain ambiguous across disti
     const report=await checkLearningSources({content,sources:[cin7Source(),second],verifiedSourceIds:['S1','S2']});assert.equal(report.overlaps.find(o=>o.quoted).cited,false,otherURL);
   }
 });
+
+const noAuthorReference=(title='Inventory decisions',year='n.d.',url='https://example.edu/inventory')=>'*'+title+'*. ('+year+'). Example University. '+url;
+test('exact title-first APA references bind full-title citations and the established no-date convention',async()=>{
+  for(const citation of['*Inventory Decisions*, n.d.','_Inventory decisions_, n.d.','Inventory decisions, n.d.','“Inventory decisions,” n.d.','"Inventory decisions," n.d.','“Inventory decisions”, n.d.']){
+    const report=await checkLearningSources({content:'“'+decisionQuote+'” ('+citation+').\n\nReferences\n\n'+noAuthorReference(),sources:[decisionSource()],verifiedSourceIds:['S1']});const quote=report.overlaps.find(o=>o.quoted);assert.equal(quote.cited,true,citation);assert.equal(quote.citationBasis,'declared-apa-bibliography');assert.equal(quote.needsCitation,false);assert.equal(quote.needsAttribution,false);assert.equal(report.citationMetadataVerified,false);assert.equal(report.claimSupportVerified,false);
+  }
+  const dated=await checkLearningSources({content:'*Inventory decisions* (2026) states, “'+decisionQuote+'”\n\nReferences\n\n'+noAuthorReference('Inventory decisions','2026'),sources:[decisionSource()],verifiedSourceIds:['S1']});assert.equal(dated.overlaps.find(o=>o.quoted).cited,true);
+});
+
+test('no-author APA refuses wrong titles, years, URLs, fabricated author names and untrusted identities',async()=>{
+  const rows=[
+    {citation:'*Inventory*, n.d.'},{citation:'*A different title*, n.d.'},{citation:'*Inventory decisions*, 2026'},{citation:'Example University, n.d.'},
+    {reference:noAuthorReference('Inventory decisions with an invented subtitle')},{reference:noAuthorReference('Inventory decisions','n.d.','https://unknown.edu/invented')},
+    {trusted:[]},{source:{...decisionSource(),title:'Inventory decisions | Example'}},{reference:'*Inventory decisions* (n.d.). Example University. https://example.edu/inventory'}
+  ];
+  for(const row of rows){const report=await checkLearningSources({content:'“'+decisionQuote+'” ('+(row.citation||'*Inventory Decisions*, n.d.')+').\n\nReferences\n\n'+(row.reference||noAuthorReference()),sources:[row.source||decisionSource()],verifiedSourceIds:row.trusted||['S1']});assert.equal(report.overlaps.find(o=>o.quoted).cited,false,JSON.stringify(row));}
+});
+
+test('full no-author titles with punctuation and parentheses retain exact identity without shortening',async()=>{
+  for(const title of['Inventory decisions (case study)','What supports inventory decisions?']){
+    const reference=title.endsWith('?')?'*'+title+'* (n.d.). Example University. https://example.edu/inventory':noAuthorReference(title);
+    const report=await checkLearningSources({content:'“'+decisionQuote+'” (*'+title+'*, n.d.).\n\nReferences\n\n'+reference,sources:[{...decisionSource(),title}],verifiedSourceIds:['S1']});assert.equal(report.overlaps.find(o=>o.quoted).cited,true,title);
+  }
+});
+
+test('required long full-title citations are identifiers while the same unquoted title elsewhere remains compared prose',async()=>{
+  const title='A comprehensive analysis of inventory decisions and the assumptions that support recommendations for planning across different production systems and supplier environments with attention to evidence and limits',source={...decisionSource(),title,excerpt:title+'\n\n'+decisionQuote};
+  const content='“'+decisionQuote+'” (*'+title+'*, n.d.).\n\nReferences\n\n'+noAuthorReference(title),report=await checkLearningSources({content,sources:[source],verifiedSourceIds:['S1']});assert.equal(report.overlaps.length,1);assert.equal(report.overlaps[0].cited,true);assert.equal(report.overlaps[0].quoted,true);
+  const copied=await checkLearningSources({content:title+'\n\n'+content,sources:[source],verifiedSourceIds:['S1']});assert(copied.overlaps.some(o=>!o.quoted&&o.wordCount>=12&&o.needsQuotation));
+  const prose=await checkLearningSources({content:decisionQuote+' (*'+title+'*, n.d.).\n\nReferences\n\n'+noAuthorReference(title),sources:[source],verifiedSourceIds:['S1']});assert(prose.overlaps.some(o=>o.text===decisionQuote.slice(0,-1)&&!o.quoted&&o.cited&&o.needsQuotation));
+});
+
+test('identical no-author titles and years across distinct known or unknown references stay ambiguous',async()=>{
+  const second={...decisionSource(),id:'S2',url:'https://example.edu/second',excerpt:'A separate source with different wording.'};
+  for(const url of[second.url,'https://unknown.edu/second']){const report=await checkLearningSources({content:'“'+decisionQuote+'” (*Inventory decisions*, n.d.).\n\nReferences\n\n'+noAuthorReference()+'\n\n'+noAuthorReference('Inventory decisions','n.d.',url),sources:[decisionSource(),second],verifiedSourceIds:['S1','S2']});assert.equal(report.overlaps.find(o=>o.sourceId==='S1').cited,false,url);}
+  const disambiguated=await checkLearningSources({content:'“'+decisionQuote+'” (*Inventory decisions*, 2026a).\n\nReferences\n\n'+noAuthorReference('Inventory decisions','2026a')+'\n\n'+noAuthorReference('Inventory decisions','2026b',second.url),sources:[decisionSource(),second],verifiedSourceIds:['S1','S2']});assert.equal(disambiguated.overlaps.find(o=>o.sourceId==='S1').cited,true);
+});
+
+test('no-author citation text inside a quotation cannot self-attribute and copied narrative never becomes approved',async()=>{
+  const inside=await checkLearningSources({content:'“'+decisionQuote+' (*Inventory decisions*, n.d.)”\n\nReferences\n\n'+noAuthorReference(),sources:[decisionSource()],verifiedSourceIds:['S1']});assert.equal(inside.overlaps.find(o=>o.quoted).cited,false);
+  const unquoted=await checkLearningSources({content:decisionQuote+' (*Inventory decisions*, n.d.).\n\nReferences\n\n'+noAuthorReference(),sources:[decisionSource()],verifiedSourceIds:['S1']});assert.equal(unquoted.overlaps[0].quoted,false);assert.equal(unquoted.overlaps[0].cited,true);assert.equal(unquoted.overlaps[0].needsQuotation,true);assert.equal(unquoted.overlaps[0].needsAttribution,true);
+});

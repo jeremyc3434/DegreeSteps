@@ -5,6 +5,12 @@ const learningStorageApi=(()=>{
   const ERRORS={
     revision_conflict:[409,'This work changed in another tab. Reload it before continuing.'],
     run_in_progress:[409,'This project is already being worked on. Open it again shortly.'],
+    student_revision_needed:[409,'Open and revise the latest saved paper before reviewing its download.'],
+    invalid_student_revision:[400,'Make and describe your own changes to the saved paper.'],
+    invalid_export_review:[400,'Complete the four review checks and explain what you verified.'],
+    export_review_blocked:[409,'Resolve the paper’s revision and review issues before approving its download.'],
+    export_review_stale:[409,'The paper or assignment changed. Review the current saved version.'],
+    stale_export_review:[409,'The paper or assignment changed. Review the current saved version.'],
     request_conflict:[409,'Start a new request for this project.'],
     workspace_limit:[409,'Your course workspace is full. Export and remove older work before adding more.'],
     write_limit:[429,'You made many workspace changes. Try again after the hourly limit resets.'],
@@ -56,7 +62,7 @@ const learningStorageApi=(()=>{
     }catch(error){if(error instanceof StorageError)throw error;fail(503,'Your course workspace is temporarily unavailable. Try again shortly.','storage_unavailable');}finally{clearTimeout(timer);}
   }
   function courseView(row){return{id:row.id,title:row.title,provider:row.provider,syllabus:row.syllabus,revision:row.revision,createdAt:row.created_at,updatedAt:row.updated_at};}
-  function projectView(row){return{id:row.id,courseId:row.course_id,kind:row.kind,title:row.title,prompt:row.prompt,rubric:row.rubric,studentNotes:row.student_notes,sources:row.sources,artifact:row.artifact,status:row.status,revision:row.revision,createdAt:row.created_at,updatedAt:row.updated_at,activeRunId:row.active_run_id||null,activeUntil:row.active_until||null,lastRunId:row.last_run_id||null};}
+  function projectView(row){return{id:row.id,courseId:row.course_id,kind:row.kind,title:row.title,prompt:row.prompt,rubric:row.rubric,studentNotes:row.student_notes,sources:row.sources,artifact:row.artifact,exportReview:row.export_review||null,status:row.status,revision:row.revision,createdAt:row.created_at,updatedAt:row.updated_at,activeRunId:row.active_run_id||null,activeUntil:row.active_until||null,lastRunId:row.last_run_id||null};}
   async function list(env,table,user,extra='',select='*',limit=101){
     const rows=await request(env,table+'?user_id=eq.'+user.uuid+'&select='+encodeURIComponent(select)+'&order=updated_at.desc,id&limit='+limit+extra);
     if(!Array.isArray(rows))fail(503,'Private storage returned an invalid list.','storage_unavailable');

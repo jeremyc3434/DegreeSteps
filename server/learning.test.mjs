@@ -6,6 +6,7 @@ import { createAnthropicPromptCache } from './ai-prompt-cache.mjs';
 import { HOMEWORK_PROMPT_VERSION, HOMEWORK_SHARED_GUIDANCE } from './prompts/homework-v1.mjs';
 import { STUDENT_STYLE_GUIDANCE } from './prompts/student-style-v1.mjs';
 import { ASSIGNMENT_FORMAT_GUIDANCE } from './assignment-format.mjs';
+import {hashWritingContent} from './learning-export-review.mjs';
 import {learningBillingInternals} from './learning-billing.mjs';
 import { HOMEWORK_EVALUATION_CASES, HOMEWORK_CACHE_PROBE_CASES } from '../test-support/homework-evaluation.mjs';
 import { learningTestD1, learningMemoryStorage, learningProviderFixture, learningTestOrigin as origin, learningTestAlice as alice, learningTestBob as bob } from '../test-support/learning-memory.mjs';
@@ -14,7 +15,7 @@ function fixture(t,overrides={}){
   const DB=learningTestD1(t),storage=learningMemoryStorage(),provider=learningProviderFixture(),sourceCalls=[];
   let explicitProviderOverride=false;const originalOverride=provider.setOverride;provider.setOverride=value=>{explicitProviderOverride=typeof value==='function';originalOverride(value);};
   const fetcher=async(url,options)=>{const body=JSON.parse(options.body),response=await provider.fetcher(url,options);if(!explicitProviderOverride&&!body.tools){const context=JSON.parse(body.messages[0].content),calculation=context.calculationEvidence;if(calculation){const data=await response.json(),artifact=JSON.parse(data.content[0].text);artifact.summary='The solution is x = '+calculation.solution+'.';artifact.content='The answer is x = '+calculation.solution+'.\n'+calculation.steps.join('\n')+'\nSubstitution gives '+calculation.leftValue+' on each side.'+(context.sources.length?' Source context ['+context.sources[0].id+'].':'');data.content[0].text=JSON.stringify(artifact);return Response.json(data);}}return response;};
-  const env={DB,LEARNING_ENABLED:'1',LEARNING_PILOT_ENABLED:'1',LEARNING_AI_CONFIGURED:true,LEARNING_RESOLVE_KEY:async()=>'synthetic-learning-api-key-not-real',LEARNING_FETCH:fetcher,LEARNING_PROMPT_CACHE_PREPARE:createAnthropicPromptCache().prepare,LEARNING_DATA_FETCH:storage.fetcher,LEARNING_HASH_SALT:'synthetic-learning-private-usage-salt',LEARNING_SOURCE_FETCH:async(url,options)=>{sourceCalls.push({url,options});return httpEvidenceResponse();},PORTAL_SUPABASE_URL:'https://identity.example.invalid',PORTAL_SUPABASE_PUBLISHABLE_KEY:'sb_publishable_synthetic_learning_test',...overrides};
+  const env={DB,LEARNING_ENABLED:'1',LEARNING_PILOT_ENABLED:'1',LEARNING_PAPER_EXPORTS_ENABLED:'1',LEARNING_AI_CONFIGURED:true,LEARNING_RESOLVE_KEY:async()=>'synthetic-learning-api-key-not-real',LEARNING_FETCH:fetcher,LEARNING_PROMPT_CACHE_PREPARE:createAnthropicPromptCache().prepare,LEARNING_DATA_FETCH:storage.fetcher,LEARNING_HASH_SALT:'synthetic-learning-private-usage-salt',LEARNING_SOURCE_FETCH:async(url,options)=>{sourceCalls.push({url,options});return httpEvidenceResponse();},PORTAL_SUPABASE_URL:'https://identity.example.invalid',PORTAL_SUPABASE_PUBLISHABLE_KEY:'sb_publishable_synthetic_learning_test',...overrides};
   async function call(path,{method='GET',body,owner=alice,headers={},env:extra={}}={}){
     const h={...headers};if(method!=='GET'){if(!Object.hasOwn(h,'Origin'))h.Origin=origin;if(!Object.hasOwn(h,'X-Learning-Request'))h['X-Learning-Request']='1';if(!Object.hasOwn(h,'Content-Type'))h['Content-Type']='application/json';}
     const response=await handleLearning(new Request(origin+'/api/learning'+path,{method,headers:h,...(body===undefined?{}:{body:JSON.stringify(body)})}),{...env,PORTAL_USER:owner?{id:'sb-'+owner,displayName:owner===alice?'Alice':'Bob'}:null,PORTAL_USER_ACCESS_TOKEN:owner===alice?'token-alice':'token-bob',...extra});
@@ -29,6 +30,92 @@ function fixture(t,overrides={}){
   return{DB,storage,provider,sourceCalls,env,call,create,run};
 }
 function httpEvidenceResponse({text='The supplied synthetic source explains the concept using a practical example. The source provides background material for evaluating the proposed business recommendation.',status=200,mediaType='text/html'}={}){return new Response(mediaType==='text/html'?'<html><head><title>Synthetic retrieved source</title></head><body><article>'+text+'</article></body></html>':text,{status,headers:{'Content-Type':mediaType}});}
+
+const studentChangeSummary='I replaced the opening with my own explanation, checked the reasoning against the assignment, and clarified the practical conclusion.';
+const studentReviewReflection='I read this version against the assignment, checked each factual claim and source, and confirmed what my course permits for AI assistance.';
+const studentReviewChecks=()=>({assignment:true,facts:true,sources:true,aiPolicy:true});
+async function editableWritingFixture(t,{withSources=false,env={}}={}){
+  const f=fixture(t,env),original=Array.from({length:100},(_,i)=>i%2?'reasoning':'evidence').join(' ');
+  f.provider.setOverride((_url,_options,body)=>body.tools?Response.json({stop_reason:'end_turn',usage:{input_tokens:200,output_tokens:100},content:withSources?[{type:'web_search_tool_result',content:[{type:'web_search_result',url:'https://www.cdc.gov/example-study',title:'Original public reading'}]}]:[]}):Response.json({stop_reason:'end_turn',usage:{input_tokens:500,output_tokens:200},content:[{type:'text',text:JSON.stringify({summary:'A saved working paper.',content:original,questions:[],checks:[],nextStep:'Read and revise the paper using your own reasoning.',quiz:[],flashcards:[],slides:[]})}]}));
+  const {course,project}=await f.create('writing',{prompt:'Explain your practical recommendation in 100 words.',rubric:'Clear reasoning in 100 words.'}),first=await f.run(project,'draft');assert.equal(first.status,200,JSON.stringify(first.body));
+  return{...f,course,original,project:first.body.item,first,edited:original.replace(/^evidence/,'My interpretation')};
+}
+const saveEditedPaper=(f,project,content=f.edited)=>f.call('/projects/'+project.id+'/draft',{method:'PATCH',body:{revision:project.revision,content,changesSummary:studentChangeSummary}});
+const approveEditedPaper=(f,project,digest)=>f.call('/projects/'+project.id+'/export-review',{method:'POST',body:{revision:project.revision,artifactDigest:digest,checks:studentReviewChecks(),reflection:studentReviewReflection}});
+
+test('an unedited generated paper remains explicitly unreviewed and cannot be approved through the normal API',async t=>{
+  const f=await editableWritingFixture(t),calls=f.provider.calls.length,runs=f.DB.sqlite.prepare('SELECT count(*) AS n FROM learning_billing_runs').get().n;
+  assert.equal(f.first.body.exportReadiness.canExport,false);assert(f.first.body.exportReadiness.blockers.some(row=>row.code==='student-revision-required'));
+  const response=await approveEditedPaper(f,f.project,f.first.body.exportReadiness.artifactDigest);assert.equal(response.status,409);assert.equal(response.body.code,'export_review_blocked');
+  const saved=await f.call('/projects/'+f.project.id),history=await f.call('/projects/'+f.project.id+'/history/'+f.project.lastRunId);assert.equal(saved.body.exportReadiness.canExport,false);assert.equal(history.body.exportReadiness.canExport,false);assert.equal(saved.body.item.exportReview,null);
+  assert.equal(f.provider.calls.length,calls);assert.equal(f.DB.sqlite.prepare('SELECT count(*) AS n FROM learning_billing_runs').get().n,runs);
+});
+test('paper exports default closed on current and historical drafts while private edits and reviews still persist',async t=>{
+  for(const configured of[undefined,'0',true,'true']){
+    const f=await editableWritingFixture(t,{env:{LEARNING_PAPER_EXPORTS_ENABLED:configured}}),paused=f.first.body.exportReadiness;
+    assert.equal(paused.status,'blocked');assert.equal(paused.canExport,false);assert(paused.blockers.some(row=>row.code==='student-revision-required'));assert(paused.blockers.some(row=>row.code==='paper-downloads-paused'));
+    const status=await f.call('/status?paperExportsEnabled=1',{headers:{'X-Learning-Paper-Exports-Enabled':'1'}});assert.equal(status.body.paperExportsEnabled,false);assert.equal(status.body.enabled,true);assert.equal(status.body.kinds.length,6);
+    const saved=await saveEditedPaper(f,f.project);assert.equal(saved.status,200,JSON.stringify(saved.body));assert.equal(saved.body.exportReadiness.canExport,false);assert(saved.body.exportReadiness.blockers.some(row=>row.code==='paper-downloads-paused'));
+    const approved=await approveEditedPaper(f,saved.body.item,saved.body.exportReadiness.artifactDigest);assert.equal(approved.status,200,JSON.stringify(approved.body));assert(approved.body.item.exportReview?.reviewedAt);assert.equal(approved.body.exportReadiness.canExport,false);assert.equal(approved.body.exportReadiness.status,'blocked');assert.deepEqual(approved.body.exportReadiness.blockers.map(row=>row.code),['paper-downloads-paused']);
+    for(const path of['/projects/'+f.project.id,'/projects/'+f.project.id+'/history/'+saved.body.item.lastRunId]){const read=await f.call(path);assert.equal(read.body.exportReadiness.canExport,false);assert(read.body.exportReadiness.blockers.some(row=>row.code==='paper-downloads-paused'));}
+    const forged=await f.call('/projects/'+f.project.id+'/export-review',{method:'POST',body:{revision:approved.body.item.revision,artifactDigest:approved.body.exportReadiness.artifactDigest,checks:studentReviewChecks(),reflection:studentReviewReflection,paperExportsEnabled:true}});assert.equal(forged.status,400);
+    f.env.LEARNING_PAPER_EXPORTS_ENABLED='1';assert.equal((await f.call('/status')).body.paperExportsEnabled,true);assert.equal((await f.call('/projects/'+f.project.id)).body.exportReadiness.canExport,true,'Only a trusted explicit server flag can expose a fully reviewed paper as exportable.');
+  }
+});
+test('the paper-export pause does not disable the other five course help tools',async t=>{
+  const f=fixture(t,{LEARNING_PAPER_EXPORTS_ENABLED:'0'});
+  for(const kind of['study','quiz','flashcards','presentation','discussion']){
+    const {project}=await f.create(kind),action=kind==='discussion'?'discussion':kind==='presentation'?'presentation':kind,result=await f.run(project,action);assert.equal(result.status,200,JSON.stringify(result.body));assert.equal(result.body.item.kind,kind);assert(!result.body.exportReadiness.blockers.some(row=>row.code==='paper-downloads-paused'));
+  }
+});
+test('student edits and exact-version review persist privately with history and no AI calls or charges',async t=>{
+  const f=await editableWritingFixture(t),before=await f.call('/status'),calls=f.provider.calls.length,originalRun=f.project.lastRunId;
+  const revised=await saveEditedPaper(f,f.project);assert.equal(revised.status,200,JSON.stringify(revised.body));const paper=revised.body.item;
+  assert.equal(paper.artifact.content,f.edited);assert.equal(paper.artifact.studentRevision.version,1);assert.equal(paper.artifact.studentRevision.baseRunId,originalRun);assert.equal(paper.artifact.studentRevision.baseContentDigest,await hashWritingContent(f.original));assert.equal(paper.artifact.studentRevision.contentDigest,await hashWritingContent(f.edited));assert.equal(paper.exportReview,null);assert.equal(revised.body.exportReadiness.status,'review-required');
+  const approved=await approveEditedPaper(f,paper,revised.body.exportReadiness.artifactDigest);assert.equal(approved.status,200,JSON.stringify(approved.body));assert.equal(approved.body.exportReadiness.canExport,true);assert.equal(approved.body.exportReadiness.aiFreeCertified,false);assert.equal(approved.body.exportReadiness.detectorAssessment,'not-performed');assert.equal(approved.body.item.exportReview.reflection,studentReviewReflection);assert(approved.body.item.exportReview.reviewedAt>=paper.artifact.studentRevision.editedAt);
+  const read=await f.call('/projects/'+paper.id),old=await f.call('/projects/'+paper.id+'/history/'+originalRun),current=await f.call('/projects/'+paper.id+'/history/'+paper.lastRunId);assert.equal(read.body.exportReadiness.canExport,true);assert.equal(current.body.exportReadiness.canExport,true);assert.equal(current.body.runUsage,null);assert.equal(old.body.item.artifact.content,f.original);assert.equal(old.body.exportReadiness.canExport,false);
+  assert.equal(f.provider.calls.length,calls);assert.deepEqual((await f.call('/status')).body.usage,before.body.usage,'Saving and reviewing student work never consumes or replenishes AI allowance.');assert.equal((await f.call('/projects/'+paper.id,{owner:bob})).status,404);
+});
+test('revision writes reject no-op text, short explanations, foreign accounts, bad revisions and cross-origin requests before touching work',async t=>{
+  const f=await editableWritingFixture(t),path='/projects/'+f.project.id+'/draft',valid={revision:f.project.revision,content:f.edited,changesSummary:studentChangeSummary},count=f.provider.calls.length;
+  for(const body of[{...valid,content:f.original},{...valid,content:' \r\n'+f.original+'\r\n '},{...valid,changesSummary:'I changed it.'},{...valid,content:'x'.repeat(48001)},{...valid,userId:bob}])assert.equal((await f.call(path,{method:'PATCH',body})).status,400);
+  assert.equal((await f.call(path,{method:'PATCH',owner:bob,body:valid})).status,404);assert.equal((await f.call(path,{method:'PATCH',body:{...valid,revision:1}})).status,409);assert.equal((await f.call(path,{method:'PATCH',headers:{Origin:'https://attacker.invalid'},body:valid})).status,403);
+  f.storage.projects.get(f.storage.key(alice,f.project.id)).active_until=Date.now()+10000;assert.equal((await f.call(path,{method:'PATCH',body:valid})).status,409);assert.equal(f.provider.calls.length,count);
+});
+test('reviewing then editing selects the latest saved paper, preserves original provenance, and cannot qualify a revert',async t=>{
+  const f=await editableWritingFixture(t),originalId=f.project.lastRunId,review=await f.run(f.project,'review');assert.equal(review.status,200,JSON.stringify(review.body));assert.equal(review.body.item.artifact.action,'review');
+  const first=await saveEditedPaper(f,review.body.item);assert.equal(first.status,200,JSON.stringify(first.body));assert.equal(first.body.item.artifact.studentRevision.baseRunId,originalId);
+  const again=await saveEditedPaper(f,first.body.item,f.edited+' A further clarification.');assert.equal(again.status,200,JSON.stringify(again.body));assert.equal(again.body.item.artifact.studentRevision.baseRunId,originalId);assert.equal(again.body.item.artifact.studentRevision.baseContentDigest,await hashWritingContent(f.original));
+  assert.equal((await saveEditedPaper(f,again.body.item,f.original)).status,400);assert.equal((await f.call('/projects/'+f.project.id+'/history/'+originalId)).body.item.artifact.content,f.original);
+});
+test('a revised paper can be reviewed by AI then approved without a meaningless extra edit or loss of its review notes',async t=>{
+  const f=await editableWritingFixture(t),saved=await saveEditedPaper(f,f.project),paperId=saved.body.item.lastRunId,review=await f.run(saved.body.item,'review');assert.equal(review.status,200,JSON.stringify(review.body));const reviewId=review.body.item.lastRunId;assert.equal(review.body.item.artifact.action,'review');
+  const history=await f.call('/projects/'+f.project.id+'/history/'+paperId);assert.equal(history.body.item.artifact.content,f.edited);assert.equal(history.body.exportReadiness.status,'review-required');
+  const calls=f.provider.calls.length,approved=await approveEditedPaper(f,review.body.item,history.body.exportReadiness.artifactDigest);assert.equal(approved.status,200,JSON.stringify(approved.body));assert.equal(approved.body.item.artifact.action,'draft');assert.equal(approved.body.item.artifact.content,f.edited);assert.equal(approved.body.item.lastRunId,paperId);assert.equal(approved.body.exportReadiness.canExport,true);assert.equal(f.provider.calls.length,calls);
+  const notes=await f.call('/projects/'+f.project.id+'/history/'+reviewId);assert.equal(notes.body.item.artifact.action,'review');assert.equal(notes.body.item.artifact.content,review.body.item.artifact.content);
+});
+test('new assignment details and new AI work invalidate exact-version student reviews without replacing saved history',async t=>{
+  const f=await editableWritingFixture(t),revised=await saveEditedPaper(f,f.project),approved=await approveEditedPaper(f,revised.body.item,revised.body.exportReadiness.artifactDigest);assert.equal(approved.body.exportReadiness.canExport,true);
+  const changed=await f.call('/projects/'+f.project.id,{method:'PATCH',body:{revision:approved.body.item.revision,studentNotes:'My argument now uses a more precise practical decision and a different limitation.'}});assert.equal(changed.body.item.exportReview,null);assert.equal(changed.body.exportReadiness.canExport,false);assert(changed.body.exportReadiness.blockers.some(row=>row.code==='stale-paper'));
+  assert.equal((await approveEditedPaper(f,changed.body.item,approved.body.exportReadiness.artifactDigest)).status,409);
+  const next=await f.run(changed.body.item,'draft');assert.equal(next.status,200,JSON.stringify(next.body));assert.equal(next.body.item.exportReview,null);assert.equal(next.body.exportReadiness.canExport,false);assert(next.body.exportReadiness.blockers.some(row=>row.code==='student-revision-required'));
+});
+test('student saves re-fetch real evidence, retain unsupported text as blocked work, and cannot approve source failures',async t=>{
+  const f=await editableWritingFixture(t,{withSources:true}),before=f.sourceCalls.length,calls=f.provider.calls.length;
+  const content=f.edited+'\n\nA new link https://unknown.university.edu/unestablished-reading';
+  const revised=await saveEditedPaper(f,f.project,content);assert.equal(revised.status,200,JSON.stringify(revised.body));assert.equal(revised.body.item.artifact.content,content);assert.equal(f.sourceCalls.length,before+1);assert.equal(f.provider.calls.length,calls);assert.equal(revised.body.item.artifact.sources[0].onlineEvidence.kind,'server-https-text-retrieval');assert(revised.body.exportReadiness.blockers.some(row=>row.code==='unknown-source'));assert.equal((await approveEditedPaper(f,revised.body.item,revised.body.exportReadiness.artifactDigest)).status,409);
+  f.env.LEARNING_SOURCE_FETCH=async()=>httpEvidenceResponse({status:403});const failed=await saveEditedPaper(f,revised.body.item,content+' More independent reasoning.');assert.equal(failed.status,200,JSON.stringify(failed.body));assert.deepEqual(failed.body.item.artifact.sources,[]);assert(failed.body.exportReadiness.blockers.some(row=>row.code==='review-requested-source-unreadable'));assert.equal(failed.body.exportReadiness.canExport,false);
+});
+test('a concurrent assignment update fences a student save after evidence retrieval',async t=>{
+  const f=await editableWritingFixture(t,{withSources:true}),row=f.storage.projects.get(f.storage.key(alice,f.project.id)),saved=row.artifact.content;
+  f.env.LEARNING_SOURCE_FETCH=async()=>{row.revision++;return httpEvidenceResponse();};const response=await saveEditedPaper(f,f.project);assert.equal(response.status,409);assert.equal(response.body.code,'revision_conflict');assert.equal(row.artifact.content,saved);
+});
+test('student export review validation refuses false checks, short reflections, stale digests and private-field injection',async t=>{
+  const f=await editableWritingFixture(t),saved=await saveEditedPaper(f,f.project),project=saved.body.item,path='/projects/'+project.id+'/export-review',valid={revision:project.revision,artifactDigest:saved.body.exportReadiness.artifactDigest,checks:studentReviewChecks(),reflection:studentReviewReflection};
+  for(const body of[{...valid,checks:{...valid.checks,facts:false}},{...valid,reflection:'Checked.'},{...valid,checks:{...valid.checks,authorship:true}},{...valid,reviewedAt:123}])assert.equal((await f.call(path,{method:'POST',body})).status,400);
+  const stale=await f.call(path,{method:'POST',body:{...valid,artifactDigest:'sha256:'+'0'.repeat(64)}});assert.equal(stale.status,409);assert.equal(stale.body.code,'export_review_stale');
+  const original=await f.call('/projects/'+project.id);assert.equal(original.body.item.exportReview,null);assert.equal(original.body.exportReadiness.canExport,false);
+});
 
 test('disabled learning exposes only an inert status and makes no private or AI calls',async t=>{
   const f=fixture(t,{LEARNING_ENABLED:'0'});assert.deepEqual((await f.call('/status')).body,{enabled:false,authenticated:false,user:null});assert.equal((await f.call('/courses')).status,404);assert.equal(f.storage.calls.length,0);assert.equal(f.provider.calls.length,0);
@@ -53,6 +140,7 @@ test('writing plan runs real adapter research and synthesis with source provenan
   assert.equal(f.provider.calls[0].body.tools[0].max_uses,3);assert.equal(f.provider.calls[0].body.max_tokens,6000);assert.deepEqual(f.provider.calls[0].body.thinking,{type:'between_tools'});assert.equal(f.provider.calls[0].body.output_config.effort,'low');
   const synthesis=f.provider.calls[1].body;assert.equal(synthesis.max_tokens,8192);assert.deepEqual(synthesis.thinking,{type:'adaptive'});assert.equal(synthesis.output_config.effort,'medium');assert(synthesis.output_config.format.schema);assert(f.provider.calls.every(call=>!call.body.tools?.some(tool=>tool.name==='web_fetch')));
   const context=JSON.parse(synthesis.messages[0].content);assert.equal(context.assignment.studentNotes,project.studentNotes);assert.equal(context.course.syllabus,'The syllabus includes evidence-based recommendations.');assert(context.sources[0].excerpt.includes('practical example'));
+  assert.match(context.writingQualityGuidance.factualAccuracy,/Retrieving a URL does not verify its claims/);assert.match(context.writingQualityGuidance.factualAccuracy,/primary records/);assert.match(context.writingQualityGuidance.factualAccuracy,/as-of date/);assert.match(context.writingQualityGuidance.unresolvedWork,/never as unfinished instructions in the paper body/);assert.match(context.writingQualityGuidance.studentContribution,/Do not invent their views or personal experience/);assert(!JSON.stringify(synthesis.system).includes('factualAccuracy'),'Assignment-specific guidance stays after the unchanged shared prefix.');
   assert.equal(result.body.item.artifact.sources[0].url,'https://www.cdc.gov/example-study');assert.equal(result.body.item.artifact.sources[0].origin,'server-https-fetch');assert.equal(result.body.item.artifact.sourceChecks.claimSupportVerified,false);assert.equal(result.body.item.artifact.sourceChecks.research.searches,1);assert(result.body.item.artifact.questions.length);
   assert.equal(result.headers.get('Cache-Control'),'private, no-store');assert.equal(result.headers.get('X-Robots-Tag'),'noindex, nofollow');assert(!JSON.stringify(result.body).includes('synthetic-learning-api-key'));
 });
