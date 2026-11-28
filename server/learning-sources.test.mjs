@@ -176,3 +176,75 @@ test('many URL ranges do not swallow a later legitimate body match or inflate ov
   const links=Array.from({length:1000},(_,i)=>'https://cursa.app/'+i+'/safety-stock-and-reorder-points-how-to-decide-when-to-buy-more-inventory').join('\n');
   const content=links+'\n\n'+passage;assert(content.length<100000);const report=await checkLearningSources({content,sources:[inventorySource()]});assert.equal(report.overlaps.length,1);assert.equal(report.overlaps[0].wordCount,20);assert.equal(report.overlaps[0].text,passage.slice(0,-1));
 });
+
+const decisionQuote='Reliable inventory decisions require clear assumptions and evidence that supports the specific recommendation.';
+const decisionSource=()=>({id:'S1',title:'Inventory decisions',url:'https://example.edu/inventory',excerpt:decisionQuote});
+const decisionAPA=(author='Example University',year='2026',url='https://example.edu/inventory',title='Inventory decisions')=>author+'. ('+year+'). '+title+'. '+url;
+
+test('a proper APA quote maps to the exact verified bibliography identity without claiming author/date verification',async()=>{
+  const content='“'+decisionQuote+'” (Example University, 2026).\n\nReferences\n\n'+decisionAPA();
+  const report=await checkLearningSources({content,sources:[decisionSource()],verifiedSourceIds:['S1']});
+  assert.equal(report.overlaps.length,1);assert.equal(report.overlaps[0].quoted,true);assert.equal(report.overlaps[0].cited,true);assert.equal(report.overlaps[0].citationBasis,'declared-apa-bibliography');assert.equal(report.overlaps[0].needsCitation,false);assert.equal(report.overlaps[0].needsAttribution,false);assert.equal(report.overlaps[0].citationMetadataVerified,false);assert.equal(report.citationMetadataVerified,false);assert.equal(report.claimSupportVerified,false);
+});
+
+test('APA narrative citations, personal surnames and proven coauthor labels use their declared entry',async()=>{
+  const cases=[['Example University (2026) writes, “'+decisionQuote+'”',decisionAPA()],['“'+decisionQuote+'” (Smith, 2026).',decisionAPA('Smith, A.')],['Smith and Jones (2026) write, “'+decisionQuote+'”',decisionAPA('Smith, A., & Jones, B.')],['“'+decisionQuote+'” (Smith & Jones, 2026, p. 23).',decisionAPA('Smith, A., & Jones, B.')],['“'+decisionQuote+'” (Smith et al., 2026).',decisionAPA('Smith, A., Jones, B., & Lee, C.')],['“'+decisionQuote+'” (Example University, n.d.).',decisionAPA('Example University','n.d.')]];
+  for(const [body,reference]of cases){const report=await checkLearningSources({content:body+'\n\nReferences\n\n'+reference,sources:[decisionSource()],verifiedSourceIds:['S1']});assert.equal(report.overlaps[0].cited,true,body);assert.equal(report.overlaps[0].citationBasis,'declared-apa-bibliography');}
+});
+
+test('wrong APA author/year, unknown identities and invented references do not acquire citation credit',async()=>{
+  const cases=[['Other University, 2026',decisionAPA(),['S1']],['Example University, 2027',decisionAPA(),['S1']],['Example University, 2026a',decisionAPA(),['S1']],['Example University, 2026',decisionAPA('Example University','2026','https://unknown.edu/fake'),['S1']],['Example University, 2026',decisionAPA('Example University','2026','https://example.edu/inventory','An invented reference title'),['S1']],['Example University, 2026',decisionAPA(),[]]];
+  for(const [citation,reference,verifiedSourceIds]of cases){const report=await checkLearningSources({content:'“'+decisionQuote+'” ('+citation+').\n\nReferences\n\n'+reference,sources:[decisionSource()],verifiedSourceIds});assert.equal(report.overlaps[0].cited,false,citation+' / '+reference);assert.equal(report.overlaps[0].citationBasis,'unresolved');assert.equal(report.overlaps[0].needsCitation,true);}
+});
+
+test('MLA author citations map only through the proper matching verified entry',async()=>{
+  const reference='Smith, Alex. “Inventory decisions.” Example Press, 2026. https://example.edu/inventory';
+  for(const citation of['Smith','Smith 23','Smith 23–25']){const report=await checkLearningSources({content:'“'+decisionQuote+'” ('+citation+').\n\nWorks Cited\n\n'+reference,sources:[decisionSource()],verifiedSourceIds:['S1']});assert.equal(report.overlaps[0].cited,true,citation);assert.equal(report.overlaps[0].citationBasis,'declared-mla-bibliography');}
+  for(const citation of['Jones 23','Smith, 2026','23']){const report=await checkLearningSources({content:'“'+decisionQuote+'” ('+citation+').\n\nWorks Cited\n\n'+reference,sources:[decisionSource()],verifiedSourceIds:['S1']});assert.equal(report.overlaps[0].cited,false,citation);}
+});
+
+test('same author/year or MLA author across different references remains ambiguous without supported disambiguation',async()=>{
+  const second={id:'S2',title:'A second inventory source',url:'https://example.edu/second',excerpt:'A different source passage used for a different argument.'},sources=[decisionSource(),second];
+  for(const suffix of[decisionAPA('Example University','2026',second.url,second.title),decisionAPA('Example University','2026','https://unknown.edu/fake','Invented reference')]){
+    const report=await checkLearningSources({content:'“'+decisionQuote+'” (Example University, 2026).\n\nReferences\n\n'+decisionAPA()+'\n\n'+suffix,sources,verifiedSourceIds:['S1','S2']});assert.equal(report.overlaps.find(o=>o.sourceId==='S1').cited,false);
+  }
+  const disambiguated=await checkLearningSources({content:'“'+decisionQuote+'” (Example University, 2026a).\n\nReferences\n\n'+decisionAPA('Example University','2026a')+'\n\n'+decisionAPA('Example University','2026b',second.url,second.title),sources,verifiedSourceIds:['S1','S2']});assert.equal(disambiguated.overlaps.find(o=>o.sourceId==='S1').cited,true);
+  const mla=await checkLearningSources({content:'“'+decisionQuote+'” (Smith 23).\n\nWorks Cited\n\nSmith, Alex. “Inventory decisions.” Example Press, 2026. https://example.edu/inventory\n\nSmith, Alex. “A second inventory source.” Example Press, 2025. https://example.edu/second',sources,verifiedSourceIds:['S1','S2']});assert.equal(mla.overlaps.find(o=>o.sourceId==='S1').cited,false);
+});
+
+test('a citation embedded inside copied quotation text or a distant references entry cannot self-authorize',async()=>{
+  const source={...decisionSource(),excerpt:decisionQuote+' (Example University, 2026)'},inside='“'+decisionQuote+' (Example University, 2026)”\n\nReferences\n\n'+decisionAPA();
+  const report=await checkLearningSources({content:inside,sources:[source],verifiedSourceIds:['S1']});assert.equal(report.overlaps[0].cited,false);assert.equal(report.overlaps[0].needsCitation,true);
+  const distant=await checkLearningSources({content:'“'+decisionQuote+'”\n\nA separate paragraph (Example University, 2026).\n\nReferences\n\n'+decisionAPA(),sources:[decisionSource()],verifiedSourceIds:['S1']});assert.equal(distant.overlaps[0].cited,false);
+});
+
+test('known APA attribution never turns substantial unquoted prose into a quotation or independent claim support',async()=>{
+  const report=await checkLearningSources({content:decisionQuote+' (Example University, 2026).\n\nReferences\n\n'+decisionAPA(),sources:[decisionSource()],verifiedSourceIds:['S1']});
+  assert.equal(report.overlaps[0].cited,true);assert.equal(report.overlaps[0].quoted,false);assert.equal(report.overlaps[0].needsQuotation,true);assert.equal(report.overlaps[0].needsAttribution,true);assert.equal(report.claimSupportVerified,false);
+  const marker=await checkLearningSources({content:'“'+decisionQuote+'” [S1]',sources:[decisionSource()]});assert.equal(marker.overlaps[0].citationBasis,'source-marker');assert.equal(marker.overlaps[0].cited,true);
+});
+
+test('trailing app metadata does not erase a proper final bibliography entry or exempt that trailing prose',async()=>{
+  const metadata=Array.from({length:12},(_,i)=>'A short application review note '+i+'.').join('\n'),content='“'+decisionQuote+'” (Example University, 2026).\n\nReferences\n\n'+decisionAPA()+'\n'+metadata;
+  const report=await checkLearningSources({content,sources:[decisionSource()],verifiedSourceIds:['S1']});assert.equal(report.overlaps[0].cited,true);assert.equal(report.overlaps[0].citationBasis,'declared-apa-bibliography');
+  const extra=await checkLearningSources({content:content+'\n'+decisionQuote,sources:[decisionSource()],verifiedSourceIds:['S1']});assert(extra.overlaps.some(o=>o.quoted===false&&o.needsQuotation===true));
+});
+
+test('an incomplete bounded bibliography scan cannot certify unique author/year aliases',async()=>{
+  const dummy=Array.from({length:128},(_,i)=>'Other Author '+i+'. (2026). A different reading. https://unknown.edu/source-'+i).join('\n\n'),second={id:'S2',title:'Another decision source',url:'https://example.edu/other',excerpt:'Other reading material.'};
+  const content='“'+decisionQuote+'” (Example University, 2026).\n\nReferences\n\n'+decisionAPA()+'\n\n'+dummy+'\n\n'+decisionAPA('Example University','2026',second.url,second.title);
+  const report=await checkLearningSources({content,sources:[decisionSource(),second],verifiedSourceIds:['S1','S2']});assert.equal(report.overlaps.find(o=>o.sourceId==='S1').cited,false);
+});
+
+test('long quotation chunks use attribution outside the whole quotation and never self-attribute',async()=>{
+  const longQuote=Array.from({length:160},(_,i)=>'inventory'+i).join(' '),source={...decisionSource(),excerpt:longQuote};
+  for(const body of['“'+longQuote+'” (Example University, 2026).','Example University (2026) writes, “'+longQuote+'”']){
+    const report=await checkLearningSources({content:body+'\n\nReferences\n\n'+decisionAPA(),sources:[source],verifiedSourceIds:['S1']});assert(report.overlaps.length>=2);assert(report.overlaps.every(o=>o.quoted&&o.cited&&o.citationBasis==='declared-apa-bibliography'));
+  }
+  const inside=await checkLearningSources({content:'“'+longQuote+' (Example University, 2026)”\n\nReferences\n\n'+decisionAPA(),sources:[source],verifiedSourceIds:['S1']});assert(inside.overlaps.every(o=>o.quoted&&!o.cited));
+});
+
+test('malformed competing source identities do not make a citation alias uniquely resolvable',async()=>{
+  const content='“'+decisionQuote+'” (Example University, 2026).\n\nReferences\n\n'+decisionAPA()+'\n\n'+decisionAPA('Example University','2026','https://example.invalid/other','Other source');
+  const report=await checkLearningSources({content,sources:[decisionSource()],verifiedSourceIds:['S1']});assert.equal(report.overlaps[0].cited,false);
+});
