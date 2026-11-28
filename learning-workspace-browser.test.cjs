@@ -6,6 +6,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { chromium } = require('playwright');
 const { unzipSync } = require('fflate');
+const { createHash, randomUUID } = require('node:crypto');
 
 const root = __dirname, staticRoot = path.join(root, 'dist');
 const screenshotRoot = path.join(root, 'outputs', 'learning', 'browser');
@@ -24,13 +25,29 @@ async function screenshot(page, name) {
   await page.evaluate(() => window.scrollTo({ top: 0, left: 0, behavior: 'instant' }));
   await page.screenshot({ path: path.join(screenshotRoot, name), fullPage: true });
 }
-async function fixture({ signedIn = true, enabled = true, width = 1440, failFirstRun = false, terminalFailure = false, injectedContent = false, structuredIntroOnly = false, quizItems = null, quizReview = null, delayFeedback = false, failFeedback = false, delayProjectSave = false, assignmentFormat = null, reviewFlags = [] } = {}) {
+async function fixture({ signedIn = true, enabled = true, width = 1440, failFirstRun = false, terminalFailure = false, injectedContent = false, structuredIntroOnly = false, quizItems = null, quizReview = null, delayFeedback = false, failFeedback = false, delayProjectSave = false, delayDraftSave = false, assignmentFormat = null, reviewFlags = [], paperExportsEnabled = true } = {}) {
   const context = await browser.newContext({ viewport: { width, height: width < 600 ? 844 : 1100 }, acceptDownloads: true });
   contexts.push(context);
   const page = await context.newPage();
   page.setDefaultTimeout(8000);
   page.on('pageerror', error => errors.push(error.message));
-  const state = { writes: [], reads: [], courses: [], projects: [], runs: new Map(), runCalls: 0, modelCalls: 0, failFirstRun, holdFeedback: delayFeedback, holdProjectSave: delayProjectSave, feedbackFailures: failFeedback ? 1 : 0 };
+  // Positive paper journeys explicitly model a local flag=1 test environment.
+  // Production/staging's flag=0 policy is exercised separately below.
+  const state = { writes: [], reads: [], courses: [], projects: [], runs: new Map(), exportReviews:new Map(), runCalls: 0, modelCalls: 0, failFirstRun, paperExportsEnabled, holdFeedback: delayFeedback, holdProjectSave: delayProjectSave, holdDraftSave:delayDraftSave, feedbackFailures: failFeedback ? 1 : 0 };
+  const contentDigest=content=>'sha256:'+createHash('sha256').update(String(content||'').trim()).digest('hex');
+  const artifactDigest=(item,artifact=item.artifact)=>'sha256:'+createHash('sha256').update(JSON.stringify({artifact,inputs:[item.prompt,item.rubric,item.studentNotes,item.sources]})).digest('hex');
+  function readiness(item,artifact=item.artifact){
+    if(item.kind!=='writing')return null;
+    const digest=artifactDigest(item,artifact),blockers=[],receipt=state.exportReviews.get(item.id),bodyWordCount=String(artifact?.content||'').trim().split(/\s+/).filter(Boolean).length;
+    if(artifact?.stale)blockers.push({code:'stale-paper',message:'Assignment details changed after this draft was saved.',nextAction:'Build a new draft from your saved details.'});
+    if(artifact?.action!=='draft')blockers.push({code:'not-a-paper',message:'A paper draft is required for formal export.',nextAction:'Build my draft.'});
+    if(!artifact?.studentRevision)blockers.push({code:'student-revision-required',message:'Save a substantive revision in your own words before formal paper export.',nextAction:'Review my draft.'});
+    else if(!receipt||receipt.artifactDigest!==digest)blockers.push({code:'student-review-required',message:'Review the assignment, facts, sources and course AI rules for this saved version.',nextAction:'Complete your review.'});
+    if(!state.paperExportsEnabled)blockers.push({code:'paper-downloads-paused',message:'Paper downloads are paused during beta.',nextAction:'Keep revising in your workspace. DegreeSteps cannot certify AI-detector outcomes.'});
+    const canExport=!blockers.length;
+    const status=canExport?'reviewed-by-student':blockers.some(row=>!['student-revision-required','student-review-required'].includes(row.code))?'blocked':'review-required';
+    return{version:1,status,canExport,artifactDigest:digest,blockers,bodyWordCount,aiFreeCertified:false,detectorAssessment:'not-performed'};
+  }
   const betaUsage={projectsRemaining:3,studyQuestionsRemaining:10,studySessionsRemaining:10,followUpsPerProject:12,label:'Free beta · monthly limits'};
   const disabledPaymentProducts=[{id:'writing-project',name:'Writing project',priceCents:1500,currency:'USD',description:'One assignment project with related follow-ups.'},{id:'study-pack',name:'50 study questions',priceCents:900,currency:'USD',description:'Study activities with related follow-ups.'}];
   await context.route('**/*', async route => {
@@ -49,7 +66,7 @@ async function fixture({ signedIn = true, enabled = true, width = 1440, failFirs
     if (data) state.writes.push({ path: p, method, body: copy(data), headers: request.headers() }); else state.reads.push(p);
     if (p === '/api/auth/session' || p === '/api/portal/session') return json({ user: signedIn ? { id: 'sb-11111111-1111-4111-8111-111111111111', alias: 'Avery', displayName: 'Avery' } : null, authConfigured: true });
     if (p === '/api/auth/status') return json({ configured: true, providers: ['email', 'google'] });
-    if (p === '/api/learning/status') return json({ enabled, signedIn, authenticated: signedIn, user: signedIn ? { id: 'sb-11111111-1111-4111-8111-111111111111', displayName: 'Avery' } : null, storageReady: true, aiConfigured: true, kinds: ['writing', 'study', 'quiz', 'flashcards', 'presentation', 'discussion'], actions: ['plan', 'draft', 'review', 'study', 'quiz', 'flashcards', 'presentation', 'discussion'], limits: { courses: 50, projects: 100, syllabus: 24000, prompt: 12000 }, usage:copy(betaUsage) });
+    if (p === '/api/learning/status') return json({ enabled, signedIn, authenticated: signedIn, user: signedIn ? { id: 'sb-11111111-1111-4111-8111-111111111111', displayName: 'Avery' } : null, storageReady: true, paperExportsEnabled: state.paperExportsEnabled, aiConfigured: true, kinds: ['writing', 'study', 'quiz', 'flashcards', 'presentation', 'discussion'], actions: ['plan', 'draft', 'review', 'study', 'quiz', 'flashcards', 'presentation', 'discussion'], limits: { courses: 50, projects: 100, syllabus: 24000, prompt: 12000 }, usage:copy(betaUsage) });
     if (p === '/api/learning/billing/status') return json({ checkoutEnabled: false, paymentsEnabled: false, pilotEnabled: true, enabled: true, currency: 'USD', products:copy(disabledPaymentProducts), usage:copy(betaUsage), message:'All six tools are included in the free beta.' });
     if (p.startsWith('/api/learning/billing/')) return json({error:'Purchases are not available during the beta.',code:'payments_disabled'},503);
     if (!signedIn && p.startsWith('/api/learning/')) return json({ error: 'Sign in to open your private course workspace.', code: 'sign_in_required' }, 401);
@@ -70,6 +87,23 @@ async function fixture({ signedIn = true, enabled = true, width = 1440, failFirs
     if (p === '/api/learning/projects' && method === 'POST') {
       const item = { id: '10000000-0000-4000-8000-' + String(state.projects.length + 1).padStart(12, '0'), ...data, revision: 1, artifact: null, status: 'draft', createdAt: stamp, updatedAt: stamp };
       state.projects.push(item); return json({ item: copy(item) }, 201);
+    }
+    const draftMatch=p.match(/^\/api\/learning\/projects\/([^/]+)\/(draft|export-review)$/);
+    if(draftMatch){
+      const item=state.projects.find(item=>item.id===draftMatch[1]);if(!item)return json({error:'Assignment not found.'},404);
+      if(data.revision!==item.revision)return json({error:'This project changed. Open the latest saved version before continuing.',code:'revision_conflict'},409);
+      if(draftMatch[2]==='draft'){
+        if(state.holdDraftSave){state.holdDraftSave=false;await new Promise(resolve=>{state.releaseDraftSave=resolve;});}
+        if(method!=='PATCH'||typeof data.content!=='string'||data.content.trim()===item.artifact?.content?.trim()||data.content.trim().length-(item.artifact?.content?.trim().length||0)<40||String(data.changesSummary||'').trim().length<60)return json({error:'Make a substantive revision and explain what you changed in at least 60 characters.',code:'student_revision_required'},400);
+        const prior=item.artifact,baseRunId=prior.studentRevision?.baseRunId||item.lastRunId;item.artifact={...prior,action:'draft',content:data.content.trim(),studentRevision:{version:1,baseRunId,baseContentDigest:prior.studentRevision?.baseContentDigest||contentDigest(prior.content),contentDigest:contentDigest(data.content),editedAt:stamp+state.writes.length,changesSummary:data.changesSummary.trim()}};delete item.artifact.stale;
+        item.revision++;item.status='ready';item.lastRunId=randomUUID();item.updatedAt=stamp+state.writes.length;state.exportReviews.delete(item.id);item.exportReview=null;
+        const response={item:copy(item),action:'draft',exportReadiness:readiness(item)};state.runs.set(item.lastRunId,response);return json(response);
+      }
+      if(method!=='POST'||data.artifactDigest!==artifactDigest(item))return json({error:'This saved draft changed. Review the latest version.',code:'revision_conflict'},409);
+      if(readiness(item).blockers.some(row=>!['paper-downloads-paused','student-review-required'].includes(row.code)))return json({error:'Resolve the saved paper issues before recording your review.',code:'export_review_blocked'},409);
+      if(!item.artifact?.studentRevision||!['assignment','facts','sources','aiPolicy'].every(key=>data.checks?.[key]===true)||String(data.reflection||'').trim().length<60)return json({error:'Save your revision and complete every review check with your own reflection.',code:'export_review_required'},400);
+      const receipt={version:1,artifactDigest:data.artifactDigest,reviewedAt:stamp+state.writes.length,reflection:data.reflection.trim(),checks:copy(data.checks)};state.exportReviews.set(item.id,receipt);item.exportReview=copy(receipt);item.revision++;
+      return json({item:copy(item),exportReadiness:readiness(item)});
     }
     const feedbackMatch=p.match(/^\/api\/learning\/projects\/([^/]+)\/history\/([^/]+)\/feedback$/);
     if(feedbackMatch){
@@ -96,20 +130,20 @@ async function fixture({ signedIn = true, enabled = true, width = 1440, failFirs
         if(data.action==='quiz'){if(quizItems)item.artifact.quiz=copy(quizItems);if(quizReview)item.artifact.quizReview=copy(quizReview);}
         if(assignmentFormat)item.artifact.assignmentFormat=copy(assignmentFormat);
         if(reviewFlags.length)item.artifact.review={status:'needs-review',flags:copy(reviewFlags)};
-        item.revision++; item.status = 'ready'; item.updatedAt = stamp + state.modelCalls; item.lastRunId=data.requestId;
-        const response = { item: copy(item), action: data.action, runUsage:{requestId:data.requestId,workflow:item.kind==='study'&&data.action==='study'?'learning-homework':'learning-'+item.kind,feedback:{rating:null,reason:null},inputTokens:987654,cacheReadTokens:123456}, usage: { inputTokens: 400, outputTokens: 200 }, remaining: { writingProjects: 1, studyQuestions: 49 } };
+        state.exportReviews.delete(item.id); item.exportReview=null; item.revision++; item.status = 'ready'; item.updatedAt = stamp + state.modelCalls; item.lastRunId=data.requestId;
+        const response = { item: copy(item), exportReadiness:readiness(item), action: data.action, runUsage:{requestId:data.requestId,workflow:item.kind==='study'&&data.action==='study'?'learning-homework':'learning-'+item.kind,feedback:{rating:null,reason:null},inputTokens:987654,cacheReadTokens:123456}, usage: { inputTokens: 400, outputTokens: 200 }, remaining: { writingProjects: 1, studyQuestions: 49 } };
         state.runs.set(data.requestId, response); return json(response);
       }
-      if (method === 'PATCH') { if(state.holdProjectSave){state.holdProjectSave=false;await new Promise(resolve=>{state.releaseProjectSave=resolve;});}if (data.revision !== item.revision) return json({ error: 'Refresh the saved assignment before continuing.', code: 'revision_conflict' }, 409); Object.assign(item, data, { revision: item.revision + 1 }); }
+      if (method === 'PATCH') { if(state.holdProjectSave){state.holdProjectSave=false;await new Promise(resolve=>{state.releaseProjectSave=resolve;});}if (data.revision !== item.revision) return json({ error: 'Refresh the saved assignment before continuing.', code: 'revision_conflict' }, 409); Object.assign(item, data, { revision: item.revision + 1 }); if(item.artifact)item.artifact.stale=true;state.exportReviews.delete(item.id);item.exportReview=null; }
       if (method === 'DELETE') { if(state.holdProjectDeleteId===item.id){state.holdProjectDeleteId=null;await new Promise(resolve=>{state.releaseProjectDelete=resolve;});}state.projects = state.projects.filter(project => project !== item); return json({ deleted: true }); }
-      return json({ item: copy(item),runUsage:copy(state.runs.get(item.lastRunId)?.runUsage||null) });
+      return json({ item: copy(item),exportReadiness:readiness(item),runUsage:copy(state.runs.get(item.lastRunId)?.runUsage||null) });
     }
     if (/^\/api\/learning\/projects\/[^/]+\/history(?:\/[^/]+)?$/.test(p)) {
       const project = itemFromPath(state.projects, p);
       if (!project) return json({ error: 'Assignment not found.' }, 404);
       const rows = [...state.runs].filter(([, run]) => run.item.id === project.id).map(([id, run]) => ({ id, projectId: project.id, action: run.action, status: 'completed', createdAt: stamp, updatedAt: stamp, artifact: run.item.artifact }));
       const id = p.split('/history/')[1];
-      return id ? json({ item: rows.find(row => row.id === id),runUsage:copy(state.runs.get(id)?.runUsage||null) }) : json({ items: rows.map(({ artifact, ...row }) => row) });
+      return id ? json({ item: rows.find(row => row.id === id),exportReadiness:readiness(project,rows.find(row=>row.id===id)?.artifact),runUsage:copy(state.runs.get(id)?.runUsage||null) }) : json({ items: rows.map(({ artifact, ...row }) => row) });
     }
     if (p === '/api/growth/events') return json({ accepted: true });
     if (p === '/api/coach/status') return json({ enabled: false });
@@ -145,6 +179,20 @@ async function createProject(page, kind = 'writing', {direct=false,title,structu
   }
   if (kind === 'writing') await screenshot(page, 'degreesteps-learning-' + page.viewportSize().width + '.png');
 }
+const studentPaper='I recommend a flexible work policy with shared service hours because predictable access and employee control can support one another. In my team, an experienced colleague remained in the role after receiving a later start time. This example supports testing a flexible schedule, but it does not establish that every employee or workplace will benefit. I would compare retention and missed customer requests before and after a short trial, then discuss the results with the team.\n\nA fixed schedule offers a credible alternative: customers and colleagues always know when help is available. Its drawback is that unnecessary rigidity may push experienced employees away. Shared service hours preserve that predictable access while letting employees arrange other work around family responsibilities. The assigned reading should be checked directly before I connect its claims to my recommendation [S1]. I would not treat a single workplace example as proof of a general causal effect.\n\nImplementation should begin with a clear trial period, published coverage expectations, and an accessible process for requesting changes. The manager should invite feedback from colleagues who cannot change their schedules, since a policy can shift extra work onto them. A fair evaluation would measure service quality as well as retention. If the evidence shows poorer coverage, the team should adjust the shared hours before expanding the policy. This approach makes the recommendation specific, testable, and responsive to the strongest objection.\n\nExact quotation: “The original words stay unchanged.” [S1]';
+const revisionSummary='I replaced the generic recommendation with my workplace example, compared a fixed schedule, explained the limits of the evidence, and designed a fair trial with specific measures.';
+const reviewReflection='I can explain why shared service hours address the strongest objection and why my workplace example cannot establish a general causal claim. I checked each statement against the assignment and reading.';
+async function reviewStudentDraft(page,{content=studentPaper,paused=false}={}){
+  await page.locator('#learning-review-draft').click();await page.locator('#learning-draft-review-dialog').waitFor();
+  await page.locator('#learning-draft-body').fill(content);await page.locator('#learning-draft-changes').fill(revisionSummary);
+  const saving=page.waitForResponse(response=>response.url().endsWith('/draft')&&response.request().method()==='PATCH');await page.locator('#learning-draft-save').click();assert.equal((await saving).status(),200);
+  await page.locator('#learning-draft-review-status').filter({hasText:/saved/i}).waitFor();
+  for(const name of['assignment','facts','sources','aiPolicy'])await page.locator('#learning-draft-check-'+name).check();
+  await page.locator('#learning-draft-reflection').fill(reviewReflection);
+  assert(await page.locator('#learning-draft-review-confirm').isEnabled(),'A saved revision and all four checks must allow saving a private review');
+  const reviewing=page.waitForResponse(response=>response.url().endsWith('/export-review')&&response.request().method()==='POST');await page.locator('#learning-draft-review-confirm').click();assert.equal((await reviewing).status(),200);
+  await page.waitForFunction(()=>!document.getElementById('learning-draft-review-dialog').open);await page.locator('#learning-export-readiness').filter({hasText:paused?/Review saved.*Paper downloads paused/i:/Reviewed by you/i}).waitFor();
+}
 async function decideUnsaved(page,accept,action){
   const waiting=page.waitForEvent('dialog'),trigger=action(),dialog=await waiting;
   assert.equal(dialog.type(),'confirm');assert.match(dialog.message(),/unsaved changes.*discard/i);
@@ -152,6 +200,10 @@ async function decideUnsaved(page,accept,action){
 }
 async function waitUntil(predicate,label){const deadline=Date.now()+8000;while(!predicate()){assert(Date.now()<deadline,label);await new Promise(resolve=>setTimeout(resolve,10));}}
 async function openSavedProject(page,id){const pending=page.waitForResponse(response=>new URL(response.url()).pathname==='/api/learning/projects/'+id&&response.request().method()==='GET');await page.locator('[data-open-project="'+id+'"]').click();assert.equal((await pending).status(),200);await page.waitForFunction(id=>new URL(location.href).searchParams.get('project')===id,id);await page.locator('#learning-project-view').waitFor();}
+async function openSavedHistory(page,id,expected){
+  const pending=page.waitForResponse(response=>new URL(response.url()).pathname.endsWith('/history/'+id)&&response.request().method()==='GET');await page.locator('[data-open-history="'+id+'"]').click();assert.equal((await pending).status(),200);
+  await page.locator('#learning-history-dialog').waitFor();if(expected)await page.locator('#learning-history-content').filter({hasText:expected}).waitFor();
+}
 
 (async () => {
   try {
@@ -186,6 +238,16 @@ async function openSavedProject(page,id){const pending=page.waitForResponse(resp
         assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Course overview overflows at '+width);
         await screenshot(page,'degreesteps-learning-course-overview-'+width+'.png');
         if(width===1440){for(const kind of['writing','study','quiz','flashcards','discussion','presentation'])await createProject(page,kind,{direct:true});assert.deepEqual(state.projects.map(project=>project.kind),['writing','study','quiz','flashcards','discussion','presentation']);assert.equal(state.projects.length,6);assert(!state.writes.some(row=>row.path.includes('/checkout')));}
+      }
+    });
+
+    await check('new paper projects explain the download pause before inputs and hide it for other tools or enabled local exports',async()=>{
+      for(const paperExportsEnabled of[false,true]){
+        const {page,state}=await fixture({paperExportsEnabled});await createCourse(page);await page.locator('[data-new-kind="writing"]').click();await page.locator('#learning-project-dialog').waitFor();
+        const notice=page.locator('#learning-new-paper-notice'),kind=page.locator('#learning-new-kind');assert.equal(await page.locator('#learning-new-title').inputValue(),'');assert.equal(await page.locator('#learning-new-prompt').inputValue(),'');assert.equal(await notice.isVisible(),!paperExportsEnabled);
+        assert.equal(await notice.textContent(),'Paper downloads are paused during beta. You can develop, edit and review a paper in your private workspace.');assert(await notice.evaluate(node=>Boolean(node.compareDocumentPosition(document.getElementById('learning-new-title'))&Node.DOCUMENT_POSITION_FOLLOWING)),'The pause must be disclosed before project inputs');
+        for(const value of['study','quiz','flashcards','presentation','discussion']){await kind.selectOption(value);assert.equal(await notice.isVisible(),false,value+' must not display a paper-only pause');}await kind.selectOption('writing');assert.equal(await notice.isVisible(),!paperExportsEnabled);
+        await page.locator('#learning-project-dialog [data-close-dialog]').first().click();await page.locator('[data-new-kind="study"]').click();assert.equal(await notice.isVisible(),false,'Opening another tool must recompute the notice');await page.locator('#learning-project-dialog [data-close-dialog]').first().click();await page.locator('#learning-new-project').click();assert.equal(await kind.inputValue(),'writing');assert.equal(await notice.isVisible(),!paperExportsEnabled,'Opening a writing project must recompute the notice');assert.equal(state.writes.filter(row=>row.path==='/api/learning/projects').length,0,'The disclosure is available before any project is created');
       }
     });
 
@@ -396,15 +458,14 @@ async function openSavedProject(page,id){const pending=page.waitForResponse(resp
       await feedback.locator('[data-feedback-rating=nothelpful]').click();await feedback.locator('[data-feedback-reason]').waitFor();assert.equal(state.runs.get(state.projects[0].lastRunId).runUsage.feedback.rating,'nothelpful');assert.equal(state.projects[0].studentNotes,originalNotes);
     });
 
-    await check('specific review flags lead to existing editing controls without blocking the draft or export',async()=>{
+    await check('specific review flags lead to editing controls while unreviewed writing stays gated',async()=>{
       const flags=[{id:'personal-example',kind:'student-input',severity:'input',message:'Your assignment asks for an example from your own experience.',nextAction:'Add your personal example',target:'notes'},{id:'source-passage',kind:'source-evidence',severity:'review',message:'The retention claim has no supplied supporting passage.',nextAction:'Add the supporting source passage',target:'sources'},{id:'assignment-format',kind:'format',severity:'review',message:'The assignment format has not been identified.',nextAction:'Review the document format',target:'format'},{id:'length',kind:'word-count',severity:'review',message:'This draft is shorter than the requested length.',nextAction:'Review the draft before expanding it',target:'result'}];
       const {page,state}=await fixture({reviewFlags:flags});await createCourse(page);await createProject(page,'writing');
-      assert.equal(await page.locator('#learning-project-state').innerText(),'Needs your review');assert.equal(await page.locator('#learning-project-state').getAttribute('data-status'),'needs-review');assert.equal(await page.locator('#learning-review-current [data-review-flag]').count(),4);
+      assert.equal(await page.locator('#learning-project-state').innerText(),'AI-assisted draft');assert.equal(await page.locator('#learning-project-state').getAttribute('data-status'),'needs-review');assert.equal(await page.locator('#learning-review-current [data-review-flag]').count(),4);
       await page.locator('#learning-review-current [data-review-target=notes]').click();assert.equal(await page.evaluate(()=>document.activeElement.id),'learning-project-notes');
       await page.locator('#learning-review-current [data-review-target=sources]').click();assert.equal(await page.evaluate(()=>document.activeElement.id),'learning-project-add-source');assert(await page.locator('#learning-project-source-list').evaluate(node=>node.closest('details').open));
       await page.locator('#learning-review-current [data-review-target=result]').click();assert.equal(await page.evaluate(()=>document.activeElement.id),'learning-result-content');
-      await page.locator('#learning-review-current [data-review-target=format]').click();await page.locator('#learning-word-dialog').waitFor();assert.equal(await page.evaluate(()=>document.activeElement.id),'learning-word-format');assert(await page.locator('#learning-word-download').isEnabled());assert.equal(await page.locator('#learning-review-word [data-review-flag]').count(),4);
-      await page.locator('#learning-word-dialog [data-close-dialog]').first().click();assert.match(await page.locator('#learning-result-content').innerText(),/Build a recommendation/);assert.equal(state.projects.length,1);
+      await page.locator('#learning-review-current [data-review-target=format]').click();assert.equal(await page.locator('#learning-word-dialog').isVisible(),false);assert(await page.locator('#learning-export-word').isDisabled());assert.match(await page.locator('#learning-result-content').innerText(),/Build a recommendation/);assert.equal(state.projects.length,1);
       const clean=await fixture();await createCourse(clean.page);await createProject(clean.page,'study');assert.equal(await clean.page.locator('#learning-review-current').count(),0,'A result with no specific flags does not get a generic verification panel');
     });
 
@@ -426,7 +487,7 @@ async function openSavedProject(page,id){const pending=page.waitForResponse(resp
           await page.locator('[data-review-flag="'+flag+'"] [data-review-target=sources]').click();assert.equal(await page.evaluate(()=>document.activeElement.id),'learning-followup');assert.equal(await page.locator('#learning-followup-submit').innerText(),'Research sources again');assert.match(await page.locator('#learning-followup').inputValue(),/Do more research/);assert.equal(state.modelCalls,calls,'Selecting a research retry flag must not call AI automatically');assert.equal(await page.locator('#learning-review-current [data-review-flag]').count(),3);
           await page.locator('#learning-followup-submit').click();await page.waitForFunction(()=>document.getElementById('learning-project-view').getAttribute('aria-busy')==='false'&&document.getElementById('learning-followup-submit').textContent==='Continue with my question');
           const request=state.writes.filter(row=>row.path.endsWith('/run')).at(-1);assert.equal(request.body.action,expected);assert.match(request.body.message,/Do more research/);assert.match(request.body.message,/without claiming to have read/);assert.match(request.body.message,/Preserve useful reasoning, exact quotations/);
-          for(const [id,content]of oldResults)assert.equal(state.runs.get(id)?.item.artifact.content,content,'Earlier drafts and results must remain unchanged');assert.equal(await page.locator('#learning-review-current [data-review-flag]').count(),3,'Only server results may resolve review flags');assert(await page.locator('#learning-export-word').isEnabled());
+          for(const [id,content]of oldResults)assert.equal(state.runs.get(id)?.item.artifact.content,content,'Earlier drafts and results must remain unchanged');assert.equal(await page.locator('#learning-review-current [data-review-flag]').count(),3,'Only server results may resolve review flags');assert.equal(await page.locator('#learning-export-word').isEnabled(),kind!=='writing');
         }
         await retry('research-evidence-empty',kind==='writing'?'plan':'study');
         if(kind==='writing'){await page.locator('[data-run-action=draft]').click();await page.locator('#learning-result-content').filter({hasText:'The student recommends'}).waitFor();await retry('requested-source-unreadable-requested','draft');}
@@ -435,55 +496,148 @@ async function openSavedProject(page,id){const pending=page.waitForResponse(resp
       }
     });
 
+    await check('AI-assisted writing is readable but formal exports and historical bypasses require saved student revision and explicit review',async()=>{
+      const {page,state}=await fixture();await createCourse(page);await createProject(page,'writing');
+      await page.locator('[data-run-action=draft]').click();await page.locator('#learning-result-content').filter({hasText:'The student recommends'}).waitFor();const original=copy(state.projects[0].artifact),generatedId=state.projects[0].lastRunId;
+      const status=await page.locator('#learning-export-readiness').innerText();assert.match(status,/AI.assisted draft/i);assert.match(status,/revis|review/i);assert(!/certified|ready to submit|100% human/i.test(status));assert(await page.locator('#learning-source-checks details').evaluate(node=>!node.open));
+      await page.locator('.learning-export-menu summary').click();for(const id of['learning-export-word','learning-export-text','learning-export-markdown'])assert(await page.locator('#'+id).isDisabled());assert(await page.locator('#learning-export-json').isEnabled());
+      const backupPending=page.waitForEvent('download');await page.locator('#learning-export-json').click();const backup=JSON.parse(fs.readFileSync(await(await backupPending).path(),'utf8'));assert.equal(backup.kind,'degreesteps-course-project-backup');assert.equal(backup.project.artifact.content,original.content);assert.match(await page.locator('#learning-export-json').innerText(),/raw|backup/i);
+      const downloads=[];page.on('download',file=>downloads.push(file));await page.evaluate(()=>{for(const id of['learning-export-word','learning-export-text','learning-export-markdown'])document.getElementById(id).dispatchEvent(new MouseEvent('click',{bubbles:true}));});
+      assert.equal(await page.locator('#learning-word-dialog').isVisible(),false);assert.equal(downloads.length,0,'Calling click handlers cannot bypass a disabled export');
+      await page.locator('#learning-history > summary').click();await openSavedHistory(page,generatedId,'The student recommends');for(const id of['learning-history-word','learning-history-text','learning-history-markdown'])assert(await page.locator('#'+id).isDisabled());await page.evaluate(()=>document.getElementById('learning-history-text').dispatchEvent(new MouseEvent('click',{bubbles:true})));assert.equal(downloads.length,0);await page.locator('#learning-history-dialog [data-close-dialog]').click();
+      await page.locator('#learning-review-draft').click();await page.locator('#learning-draft-review-dialog').waitFor();assert.equal(await page.locator('#learning-draft-body').inputValue(),original.content);assert(await page.locator('#learning-draft-review-confirm').isDisabled());
+      await page.locator('#learning-draft-body').fill(studentPaper);await page.locator('#learning-draft-changes').fill(revisionSummary);const saved=page.waitForResponse(response=>response.url().endsWith('/draft'));await page.locator('#learning-draft-save').click();assert.equal((await saved).status(),200);await page.locator('#learning-draft-review-status').filter({hasText:/saved/i}).waitFor();
+      assert(await page.locator('#learning-draft-review-dialog').evaluate(node=>node.open));assert(await page.locator('#learning-draft-review-confirm').isDisabled());assert.equal(state.runs.get(generatedId).item.artifact.content,original.content,'The AI draft remains an immutable earlier result');
+      await page.locator('#learning-draft-reflection').fill(reviewReflection);for(const name of['assignment','facts','sources'])await page.locator('#learning-draft-check-'+name).check();assert(await page.locator('#learning-draft-review-confirm').isDisabled(),'Course AI rules require their own explicit check');await page.locator('#learning-draft-check-aiPolicy').check();
+      const reviewed=page.waitForResponse(response=>response.url().endsWith('/export-review'));await page.locator('#learning-draft-review-confirm').click();assert.equal((await reviewed).status(),200);await page.waitForFunction(()=>!document.getElementById('learning-draft-review-dialog').open);
+      assert.match(await page.locator('#learning-export-readiness').innerText(),/Reviewed by you/i);assert(!/AI.free|certified|ready to submit|100% human/i.test(await page.locator('#learning-project-state').innerText()));for(const id of['learning-export-word','learning-export-text','learning-export-markdown'])assert(await page.locator('#'+id).isEnabled());
+      const reviewWrite=state.writes.find(row=>row.path.endsWith('/export-review'));assert.deepEqual(reviewWrite.body.checks,{assignment:true,facts:true,sources:true,aiPolicy:true});assert.equal(reviewWrite.body.reflection,reviewReflection);assert.equal(reviewWrite.body.artifactDigest,state.exportReviews.get(state.projects[0].id).artifactDigest);
+    });
+
+    await check('paused paper policy keeps private revision and review usable and persists the review without enabling downloads',async()=>{
+      const {page,state}=await fixture({paperExportsEnabled:false});await createCourse(page);await createProject(page,'writing');await page.locator('[data-run-action=draft]').click();await page.locator('#learning-result-content').filter({hasText:'The student recommends'}).waitFor();
+      assert.match(await page.locator('#learning-export-readiness').innerText(),/Paper downloads paused during beta/);const calls=state.modelCalls;
+      await reviewStudentDraft(page,{paused:true});const item=state.projects[0],receipt=copy(item.exportReview),savedRun=item.lastRunId;
+      assert.equal(receipt.version,1);assert.equal(receipt.reflection,reviewReflection);assert.deepEqual(receipt.checks,{assignment:true,facts:true,sources:true,aiPolicy:true});assert.equal(state.modelCalls,calls);
+      await page.reload({waitUntil:'networkidle'});await page.locator('#learning-export-readiness').filter({hasText:/Review saved.*Paper downloads paused/}).waitFor();assert.equal(await page.locator('#learning-project-state').innerText(),'Reviewed by you');assert.equal(await page.locator('#learning-export-readiness').getAttribute('data-reviewed'),'true');assert.match(await page.locator('#learning-export-readiness').innerText(),/Review saved.*Paper downloads paused/);
+      await page.locator('.learning-export-menu summary').click();for(const id of['learning-export-word','learning-export-text','learning-export-markdown'])assert(await page.locator('#'+id).isDisabled());
+      const pending=page.waitForEvent('download');await page.locator('#learning-export-json').click();const backup=JSON.parse(fs.readFileSync(await(await pending).path(),'utf8'));assert.equal(backup.project.artifact.content,studentPaper);assert.deepEqual(backup.project.exportReview,receipt);
+      await page.locator('#learning-history > summary').click();await openSavedHistory(page,savedRun,'shared service hours');assert.match(await page.locator('#learning-history-content').innerText(),/shared service hours/);for(const id of['learning-history-word','learning-history-text','learning-history-markdown'])assert(await page.locator('#'+id).isDisabled());await page.locator('#learning-history-dialog [data-close-dialog]').click();
+      await page.locator('#learning-review-draft').click();await page.locator('#learning-draft-review-dialog').waitFor();assert.equal(await page.locator('#learning-draft-body').inputValue(),studentPaper);for(const name of['assignment','facts','sources','aiPolicy'])await page.locator('#learning-draft-check-'+name).check();await page.locator('#learning-draft-reflection').fill(reviewReflection);assert(await page.locator('#learning-draft-review-confirm').isEnabled(),'The owner pause must not disable Save my review');
+      const reviewing=page.waitForResponse(response=>response.url().endsWith('/export-review'));await page.locator('#learning-draft-review-confirm').click();assert.equal((await reviewing).status(),200);await page.waitForFunction(()=>!document.getElementById('learning-draft-review-dialog').open);assert.equal(state.modelCalls,calls);
+    });
+
+    await check('every current and historical paper format rechecks server readiness and Word checks again at final download',async()=>{
+      const {page,state}=await fixture();await createCourse(page);await createProject(page,'writing');await page.locator('[data-run-action=draft]').click();await page.locator('#learning-result-content').filter({hasText:'The student recommends'}).waitFor();await reviewStudentDraft(page);
+      const item=state.projects[0],runId=item.lastRunId,receipt=copy(item.exportReview),writes=state.writes.length,calls=state.modelCalls,downloads=[];page.on('download',file=>downloads.push(file));
+      async function restore(scope){
+        state.exportReviews.set(item.id,copy(receipt));item.exportReview=copy(receipt);state.paperExportsEnabled=true;await page.reload({waitUntil:'networkidle'});
+        if(scope==='history'){await page.locator('#learning-history > summary').click();await openSavedHistory(page,runId,'shared service hours');}else await page.locator('.learning-export-menu summary').click();
+      }
+      for(const scope of['export','history'])for(const format of['text','markdown','word']){
+        await restore(scope);const selector='#learning-'+scope+'-'+format,path='/api/learning/projects/'+item.id+(scope==='history'?'/history/'+runId:'');assert(await page.locator(selector).isEnabled());
+        state.exportReviews.delete(item.id);item.exportReview=null;const reads=state.reads.filter(value=>value===path).length,response=page.waitForResponse(value=>new URL(value.url()).pathname===path&&value.request().method()==='GET');await page.locator(selector).click();assert.equal((await response).status(),200);
+        await page.locator('#learning-error').filter({hasText:/Review the assignment/}).waitFor();assert.equal(state.reads.filter(value=>value===path).length,reads+1,scope+' '+format+' must get fresh readiness');assert(await page.locator(selector).isDisabled());assert.equal(downloads.length,0);assert.equal(await page.locator('#learning-word-dialog').isVisible(),false);
+      }
+      for(const scope of['export','history']){
+        await restore(scope);await page.locator('#learning-'+scope+'-word').click();await page.locator('#learning-word-dialog').waitFor();state.paperExportsEnabled=false;
+        const path='/api/learning/projects/'+item.id+(scope==='history'?'/history/'+runId:''),response=page.waitForResponse(value=>new URL(value.url()).pathname===path&&value.request().method()==='GET');await page.locator('#learning-word-download').click();assert.equal((await response).status(),200);await page.locator('#learning-word-error').filter({hasText:/Paper downloads are paused/}).waitFor();assert.equal(downloads.length,0,'A policy change after opening Word must block the final file');await page.locator('#learning-word-dialog [data-close-dialog]').first().click();
+      }
+      assert.equal(state.writes.length,writes,'Readiness checks do not save or invoke AI');assert.equal(state.modelCalls,calls);assert.equal(item.artifact.content,studentPaper);
+    });
+
+    await check('unsaved assignment details and paper editor changes cannot use a previous review for downloads',async()=>{
+      const {page,state}=await fixture();await createCourse(page);await createProject(page,'writing');await page.locator('[data-run-action=draft]').click();await page.locator('#learning-result-content').filter({hasText:'The student recommends'}).waitFor();await reviewStudentDraft(page);const saved=copy(state.projects[0]),downloads=[];page.on('download',file=>downloads.push(file));
+      await page.locator('#learning-history > summary').click();await openSavedHistory(page,saved.lastRunId,'shared service hours');await page.locator('#learning-history-dialog [data-close-dialog]').click();await page.locator('.learning-brief > summary').click();await page.locator('#learning-project-rubric').fill(saved.rubric+' Use the updated instructor instructions.');
+      for(const scope of['export','history'])for(const format of['word','text','markdown'])assert(await page.locator('#learning-'+scope+'-'+format).isDisabled());
+      const reads=state.reads.length;await page.evaluate(()=>{for(const scope of['export','history'])for(const format of['word','text','markdown'])document.getElementById('learning-'+scope+'-'+format).dispatchEvent(new MouseEvent('click',{bubbles:true}));});await page.locator('#learning-error').filter({hasText:/Save your changes/}).waitFor();assert.equal(state.reads.length,reads,'Unsaved inputs must block before fetching a saved export');assert.equal(downloads.length,0);
+      await page.locator('#learning-project-rubric').fill(saved.rubric);await page.locator('#learning-review-draft').click();await page.locator('#learning-draft-body').fill(studentPaper+'\n\nAn unsaved new conclusion must be reviewed before it can leave the editor.');
+      for(const format of['word','text','markdown'])await page.evaluate(format=>document.getElementById('learning-export-'+format).dispatchEvent(new MouseEvent('click',{bubbles:true})),format);await page.locator('#learning-error').filter({hasText:/Save your changes/}).waitFor();assert.equal(downloads.length,0);assert.deepEqual(state.projects[0],saved);assert(await page.locator('#learning-draft-review-confirm').isDisabled());
+      await decideUnsaved(page,true,()=>page.locator('#learning-draft-review-dialog [data-close-dialog]').first().click());
+    });
+
+    await check('unsaved paper edits survive cancelled close and reload, while an in-flight save guards the review dialog',async()=>{
+      const {page,state}=await fixture({delayDraftSave:true});await createCourse(page);await createProject(page,'writing');await page.locator('[data-run-action=draft]').click();await page.locator('#learning-result-content').filter({hasText:'The student recommends'}).waitFor();
+      const input=studentPaper+'\n\n';await page.locator('#learning-review-draft').click();await page.locator('#learning-draft-body').fill(input);await page.locator('#learning-draft-changes').fill(revisionSummary);
+      await decideUnsaved(page,false,()=>page.locator('#learning-draft-review-dialog [data-close-dialog]').first().click());assert.equal(await page.locator('#learning-draft-body').inputValue(),input);assert(await page.locator('#learning-draft-review-dialog').evaluate(node=>node.open));
+      const pending=page.waitForEvent('dialog'),reloading=page.reload({waitUntil:'networkidle'}).then(()=>true,()=>false),reloadPrompt=await pending;assert.equal(reloadPrompt.type(),'beforeunload');await reloadPrompt.dismiss();await reloading;assert.equal(await page.locator('#learning-draft-body').inputValue(),input);
+      const saved=page.waitForResponse(response=>response.url().endsWith('/draft'));await page.locator('#learning-draft-save').click();await waitUntil(()=>typeof state.releaseDraftSave==='function','Paper save did not start.');assert(await page.locator('#learning-draft-save').isDisabled());await page.keyboard.press('Escape');assert(await page.locator('#learning-draft-review-dialog').evaluate(node=>node.open&&node.matches(':modal')));assert(!state.projects[0].artifact.studentRevision);
+      state.releaseDraftSave();assert.equal((await saved).status(),200);await page.locator('#learning-draft-review-status').filter({hasText:/saved/i}).waitFor();assert.equal(state.projects[0].artifact.content,studentPaper);assert.equal(await page.locator('#learning-draft-body').inputValue(),studentPaper,'Server-trimmed trailing newlines must be mirrored in the editor');assert(await page.locator('#learning-draft-review-dialog').evaluate(node=>node.open));
+      for(const name of['assignment','facts','sources','aiPolicy'])await page.locator('#learning-draft-check-'+name).check();await page.locator('#learning-draft-reflection').fill(reviewReflection);assert(await page.locator('#learning-draft-review-confirm').isEnabled(),'A trailing newline must not permanently trap the saved paper in review');
+      const second=studentPaper+'\n\nMy second saved revision adds a careful check of service coverage before the trial expands.',newer=second+'\n\nThis later editor change has not yet been saved.';state.holdDraftSave=true;await page.locator('#learning-draft-body').fill(second);const secondSave=page.waitForResponse(response=>response.url().endsWith('/draft'));await page.locator('#learning-draft-save').click();await waitUntil(()=>typeof state.releaseDraftSave==='function'&&state.holdDraftSave===false,'Second paper save did not start.');await page.locator('#learning-draft-body').fill(newer);state.releaseDraftSave();assert.equal((await secondSave).status(),200);await page.locator('#learning-draft-review-status').filter({hasText:/saved/i}).waitFor();assert.equal(state.projects[0].artifact.content,second);assert.equal(await page.locator('#learning-draft-body').inputValue(),newer,'A save response must preserve newer editor changes');assert(await page.locator('#learning-draft-review-confirm').isDisabled());
+    });
+
+    await check('changed saved inputs, replacement drafts and revision conflicts revoke a previous review',async()=>{
+      const {page,state}=await fixture();await createCourse(page);await createProject(page,'writing');await page.locator('[data-run-action=draft]').click();await page.locator('#learning-result-content').filter({hasText:'The student recommends'}).waitFor();await reviewStudentDraft(page);const reviewedId=state.projects[0].lastRunId;
+      await page.locator('.learning-brief > summary').click();await page.locator('#learning-project-rubric').fill('Compare two alternatives and explain which evidence would change your judgment.');await page.locator('#learning-save-notes').click();await page.waitForFunction(()=>document.getElementById('learning-status').textContent.includes('changes are saved'));assert(await page.locator('#learning-export-word').isDisabled());assert.match(await page.locator('#learning-export-readiness').innerText(),/changed|revis|review/i);
+      await page.locator('#learning-history > summary').click();await openSavedHistory(page,reviewedId,'shared service hours');assert(await page.locator('#learning-history-word').isDisabled());assert.match(await page.locator('#learning-history-content').innerText(),/shared service hours/);await page.locator('#learning-history-dialog [data-close-dialog]').click();
+      await page.locator('[data-run-action=draft]').click();await page.locator('#learning-result-content').filter({hasText:'The student recommends'}).waitFor();assert(await page.locator('#learning-export-text').isDisabled());await page.locator('#learning-review-draft').click();await page.locator('#learning-draft-body').fill(studentPaper);await page.locator('#learning-draft-changes').fill(revisionSummary);state.projects[0].revision++;
+      const conflict=page.waitForResponse(response=>response.url().endsWith('/draft'));await page.locator('#learning-draft-save').click();assert.equal((await conflict).status(),409);await page.locator('#learning-draft-review-error').filter({hasText:/changed|latest|refresh/i}).waitFor();assert.equal(await page.locator('#learning-draft-body').inputValue(),studentPaper);assert(await page.locator('#learning-draft-review-confirm').isDisabled());
+    });
+
     await check('source coverage stays limited and exports contain the actual saved work', async () => {
       const { page } = await fixture(); await createCourse(page); await createProject(page);
+      await page.locator('[data-run-action=draft]').click();await page.locator('#learning-result-content').filter({hasText:'The student recommends'}).waitFor();await reviewStudentDraft(page);
       await page.locator('#learning-source-checks summary').click();
       assert.match(await page.locator('#learning-source-checks').innerText(), /not a comprehensive plagiarism check/i);
       await page.locator('.learning-export-menu summary').click();
       const download = page.waitForEvent('download');
       await page.locator('#learning-export-text').click();
       const file = await download, filename = await file.path();
-      assert.match(fs.readFileSync(filename, 'utf8'), /Build a recommendation/);
+      assert.match(fs.readFileSync(filename, 'utf8'), /shared service hours/);
       assert.match(file.suggestedFilename(), /\.(?:txt|md)$/);
     });
 
-    await check('Word export uses the saved paper after review and creates an editable document without changing the project',async()=>{
+    await check('student-reviewed Word export retains exact quotations, supported styles and local metadata without invoking AI',async()=>{
       const {page,state}=await fixture({assignmentFormat:{profile:'apa7',label:'APA 7'}});await createCourse(page);await createProject(page,'writing');
-      await page.locator('[data-run-action=draft]').click();await page.locator('#learning-result-content').filter({hasText:'The student recommends'}).waitFor();
-      const draft=[...state.runs.values()].find(run=>run.action==='draft');draft.item.artifact.content+='\n\nExact quotation: “The original words stay unchanged.” [S1]';
-      await page.locator('[data-run-action=review]').click();await page.locator('#learning-result-content').filter({hasText:'Your recommendation is clear'}).waitFor();
-      const saved=copy(state.projects[0]),writeCount=state.writes.filter(row=>row.path.startsWith('/api/learning/')).length;
+      await page.locator('[data-run-action=draft]').click();await page.locator('#learning-result-content').filter({hasText:'The student recommends'}).waitFor();const generatedId=state.projects[0].lastRunId,modelCalls=state.modelCalls;
+      await reviewStudentDraft(page);const draftId=state.projects[0].lastRunId,saved=copy(state.projects[0]),writeCount=state.writes.filter(row=>row.path.startsWith('/api/learning/')).length;
       await page.locator('.learning-export-menu summary').click();await page.locator('#learning-export-word').click();await page.locator('#learning-word-dialog').waitFor();
       assert.match(await page.locator('#learning-word-version').innerText(),/Paper draft/);assert.equal(await page.locator('#learning-word-format').inputValue(),'auto');
       await page.locator('#learning-word-details > summary').click();assert.equal(await page.locator('#learning-word-instructor').inputValue(),'');assert.equal(await page.locator('#learning-word-date').inputValue(),'');
       await page.locator('#learning-word-student-name').fill('Avery Smith');await page.locator('#learning-word-instructor').fill('Dr. Rivera');await page.locator('#learning-word-institution').fill('Example College');await page.locator('#learning-word-date').fill('November 28, 2026');
       const downloading=page.waitForEvent('download');await page.locator('#learning-word-download').click();const file=await downloading,bytes=fs.readFileSync(await file.path()),zip=unzipSync(bytes);
       assert.match(file.suggestedFilename(),/\.docx$/);assert.equal(bytes.subarray(0,2).toString(),'PK');assert(zip['[Content_Types].xml']);assert(zip['word/document.xml']);assert(zip['word/styles.xml']);
-      const xml=Buffer.from(zip['word/document.xml']).toString('utf8');assert.match(xml,/The student recommends/);assert.match(xml,/The original words stay unchanged/);assert.match(xml,/Avery Smith/);assert.match(xml,/Dr\. Rivera/);assert(!xml.includes('Your recommendation is clear'),'Review notes must not replace the paper');
-      assert.deepEqual(state.projects[0],saved);assert.equal(state.writes.filter(row=>row.path.startsWith('/api/learning/')).length,writeCount,'Export metadata stays local and does not invoke AI or save changes');
-      await page.locator('#learning-history > summary').click();await page.locator('[data-open-history="'+draft.item.lastRunId+'"]').click();await page.locator('#learning-history-word').click();await page.locator('#learning-word-dialog').waitFor();await page.locator('#learning-word-format').selectOption('mla9');assert.match(await page.locator('#learning-word-format-hint').innerText(),/MLA/i);
-      await page.locator('#learning-word-dialog [data-close-dialog]').first().click();await page.locator('#learning-history-dialog [data-close-dialog]').click();assert.match(await page.locator('#learning-result-content').innerText(),/Your recommendation is clear/);
+      const xml=Buffer.from(zip['word/document.xml']).toString('utf8');assert.match(xml,/shared service hours/);assert.match(xml,/The original words stay unchanged/);assert.match(xml,/Avery Smith/);assert.match(xml,/Dr\. Rivera/);assert(!xml.includes('Your recommendation is clear'));
+      assert.deepEqual(state.projects[0],saved);assert.equal(state.writes.filter(row=>row.path.startsWith('/api/learning/')).length,writeCount,'Export metadata stays local');assert.equal(state.modelCalls,modelCalls,'Student revision and review never invoke AI');
+      await page.locator('#learning-history > summary').click();await openSavedHistory(page,draftId,'shared service hours');await page.locator('#learning-history-word').click();await page.locator('#learning-word-dialog').waitFor();await page.locator('#learning-word-format').selectOption('mla9');assert(await page.locator('#learning-word-download').isDisabled());assert.match(await page.locator('#learning-word-error').innerText(),/assignment requires APA 7/);assert.match(await page.locator('#learning-word-format-hint').innerText(),/Required by the saved assignment: APA 7/);assert(await page.locator('#learning-word-change-requirement').isVisible());
+      const rejected=[];page.on('download',file=>rejected.push(file));await page.locator('#learning-word-form').evaluate(form=>form.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true})));await page.locator('#learning-word-error').filter({hasText:/assignment requires APA 7/}).waitFor();assert.equal(rejected.length,0,'Submitting the form directly cannot override the reviewed APA requirement');
+      await page.locator('#learning-word-format').selectOption('apa7');assert(await page.locator('#learning-word-download').isEnabled());const historyPending=page.waitForEvent('download');await page.locator('#learning-word-download').click();const historicZip=unzipSync(fs.readFileSync(await(await historyPending).path())),historicXML=Buffer.from(historicZip['word/document.xml']).toString('utf8');assert.match(historicXML,/shared service hours/);assert.match(historicXML,/The original words stay unchanged/);assert.deepEqual(state.projects[0],saved);assert.equal(state.modelCalls,modelCalls);
+      await page.locator('#learning-history-dialog [data-close-dialog]').click();
+      await openSavedHistory(page,generatedId,'The student recommends');assert(await page.locator('#learning-history-word').isDisabled());assert(await page.locator('#learning-history-text').isDisabled());assert(await page.locator('#learning-history-markdown').isDisabled());assert.match(await page.locator('#learning-history-content').innerText(),/The student recommends/);assert.match(await page.locator('#learning-result-content').innerText(),/shared service hours/);
     });
 
-    await check('intro-only quizzes, flashcards and presentations keep all structured work in current exports and exact saved history',async()=>{
-      const expected={quiz:['What is profit?','All sales revenue','Revenue minus expenses','Profit remains after expenses are subtracted from revenue.'],flashcards:['Opportunity cost','The value of the next-best alternative you give up.'],presentation:['Recommendation','Flexible schedules','Shared service hours','Explain how the evidence supports the recommendation.']};
+    await check('MLA requirements reject an APA override while unknown writing profiles allow either supported local format',async()=>{
+      for(const profile of['mla9','neutral']){
+        const {page,state}=await fixture({assignmentFormat:{profile,label:profile==='mla9'?'MLA 9':'Unspecified'}});await createCourse(page);await createProject(page,'writing');await page.locator('[data-run-action=draft]').click();await page.locator('#learning-result-content').filter({hasText:'The student recommends'}).waitFor();await reviewStudentDraft(page);const saved=copy(state.projects[0]),calls=state.modelCalls,writes=state.writes.length;
+        for(const format of profile==='mla9'?['mla9']:['apa7','mla9']){
+          if(!await page.locator('.learning-export-menu').evaluate(node=>node.open))await page.locator('.learning-export-menu summary').click();await page.locator('#learning-export-word').click();await page.locator('#learning-word-dialog').waitFor();
+          if(profile==='mla9'){await page.locator('#learning-word-format').selectOption('apa7');assert(await page.locator('#learning-word-download').isDisabled());assert.match(await page.locator('#learning-word-error').innerText(),/assignment requires MLA 9/);}
+          await page.locator('#learning-word-format').selectOption(format);assert(await page.locator('#learning-word-download').isEnabled());assert.equal(await page.locator('#learning-word-change-requirement').isVisible(),profile==='mla9');const pending=page.waitForEvent('download');await page.locator('#learning-word-download').click();const archive=unzipSync(fs.readFileSync(await(await pending).path())),xml=Buffer.from(archive['word/document.xml']).toString('utf8');assert.match(xml,/shared service hours/);assert.match(xml,/The original words stay unchanged/);
+        }
+        assert.deepEqual(state.projects[0],saved);assert.equal(state.modelCalls,calls);assert.equal(state.writes.length,writes);
+      }
+    });
+
+    await check('all five other tools retain complete current and historical exports while supported Word styles remain selectable',async()=>{
+      const expected={study:['Revenue is the amount earned from sales.','Profit is what remains after subtracting expenses.'],discussion:['Connect the course concept to an example you can explain from your experience.'],quiz:['What is profit?','All sales revenue','Revenue minus expenses','Profit remains after expenses are subtracted from revenue.'],flashcards:['Opportunity cost','The value of the next-best alternative you give up.'],presentation:['Recommendation','Flexible schedules','Shared service hours','Explain how the evidence supports the recommendation.']};
       function complete(text,kind){const plain=text.replace(/<[^>]*>/g,' ').replace(/\*\*/g,'');for(const sentinel of expected[kind])assert(plain.includes(sentinel),kind+' export/history omitted '+sentinel);if(kind==='quiz')assert(/(?:correct\s+answer|answer)[^\n]{0,80}Revenue minus expenses/i.test(plain),'Quiz must identify the correct choice, not merely list it');assert(!plain.includes('The student recommends a flexible work policy'),'An unrelated paper must not replace the structured activity');}
       async function downloadText(page,selector,exportTrace){
         console.log('EXPORT CHECK '+selector);const pending=page.waitForEvent('download').then(file=>({file}),error=>({error}));
         try{await page.locator(selector).click();const result=await pending;if(result.error)throw result.error;return fs.readFileSync(await result.file.path(),'utf8');}
         catch(error){const details=await page.evaluate(selector=>{const node=document.querySelector(selector);return{selector,project:new URL(location.href).searchParams.get('project'),button:node?{disabled:node.disabled,visible:Boolean(node.getClientRects().length),inert:node.inert,dialog:node.closest('dialog')?.id}:null,dialogs:[...document.querySelectorAll('dialog[open]')].map(dialog=>({id:dialog.id,modal:dialog.matches(':modal')})),error:document.getElementById('learning-error')?.textContent,status:document.getElementById('learning-status')?.textContent};},selector).catch(()=>({selector,unavailable:true}));console.error('STRUCTURED EXPORT DIAGNOSTICS '+JSON.stringify({...details,...exportTrace}));throw error;}
       }
-      async function downloadWord(page,selector){await page.locator(selector).click();await page.locator('#learning-word-dialog').waitFor();const pending=page.waitForEvent('download');await page.locator('#learning-word-download').click();const file=await pending;assert.match(file.suggestedFilename(),/\.docx$/);const archive=unzipSync(fs.readFileSync(await file.path()));assert(archive['word/document.xml']);return Buffer.from(archive['word/document.xml']).toString('utf8');}
-      for(const kind of['quiz','flashcards','presentation']){
+      async function downloadWord(page,selector){await page.locator(selector).click();await page.locator('#learning-word-dialog').waitFor();await page.locator('#learning-word-format').selectOption('mla9');assert(await page.locator('#learning-word-download').isEnabled(),'A non-paper activity can choose a local layout even when APA metadata is present');assert.equal(await page.locator('#learning-word-change-requirement').isVisible(),false);const pending=page.waitForEvent('download');await page.locator('#learning-word-download').click();const file=await pending;assert.match(file.suggestedFilename(),/\.docx$/);const archive=unzipSync(fs.readFileSync(await file.path()));assert(archive['word/document.xml']);return Buffer.from(archive['word/document.xml']).toString('utf8');}
+      for(const kind of['study','discussion','quiz','flashcards','presentation']){
         // Isolate each workflow's six exports instead of flooding one Chrome
         // page with eighteen downloads in a single synthetic interaction burst.
-        const {page,state}=await fixture({structuredIntroOnly:true});await createCourse(page);
+        const {page,state}=await fixture({structuredIntroOnly:true,assignmentFormat:{profile:'apa7',label:'APA 7'},paperExportsEnabled:false});await createCourse(page);
         const exportTrace={console:[],pageErrors:[]};page.on('console',entry=>{if(['warning','error'].includes(entry.type()))exportTrace.console.push(entry.text().slice(0,500));});page.on('pageerror',value=>exportTrace.pageErrors.push(value.message.slice(0,500)));
         await createProject(page,kind,{structuredIntroOnly:true,title:'Complete '+kind+' export'});const item=state.projects.at(-1),snapshot=copy(state.projects),writes=state.writes.filter(row=>row.path.startsWith('/api/learning/')).length,calls=state.modelCalls;
-        assert.equal(item.artifact.content,'A short introduction; the complete activity follows in its structured fields.');
+        if(['quiz','flashcards','presentation'].includes(kind))assert.equal(item.artifact.content,'A short introduction; the complete activity follows in its structured fields.');assert.equal(await page.locator('#learning-review-draft').count(),0,'Private paper review gates do not appear on the other tools');
         if(!await page.locator('.learning-export-menu').evaluate(node=>node.open))await page.locator('.learning-export-menu summary').click();complete(await downloadText(page,'#learning-export-text',exportTrace),kind);complete(await downloadText(page,'#learning-export-markdown',exportTrace),kind);complete(await downloadWord(page,'#learning-export-word'),kind);
         const historic=state.runs.get(item.lastRunId),marker='Saved '+kind+' version marker.';historic.item.artifact.content+='\n\n'+marker;
-        if(!await page.locator('#learning-history').evaluate(node=>node.open))await page.locator('#learning-history > summary').click();await page.locator('[data-open-history="'+item.lastRunId+'"]').click();await page.locator('#learning-history-dialog').waitFor();const historicText=await page.locator('#learning-history-content').innerText();assert(historicText.includes(marker));complete(historicText,kind);
+        if(!await page.locator('#learning-history').evaluate(node=>node.open))await page.locator('#learning-history > summary').click();await openSavedHistory(page,item.lastRunId,marker);await page.locator('#learning-history-dialog').waitFor();const historicText=await page.locator('#learning-history-content').innerText();assert(historicText.includes(marker));complete(historicText,kind);
         for(const selector of['#learning-history-text','#learning-history-markdown']){const text=await downloadText(page,selector,exportTrace);assert(text.includes(marker));complete(text,kind);}
         const word=await downloadWord(page,'#learning-history-word');assert(word.includes(marker));complete(word,kind);await page.locator('#learning-history-dialog [data-close-dialog]').click();
         assert.deepEqual(state.projects,snapshot,'Exporting must not rewrite current work');assert.equal(state.writes.filter(row=>row.path.startsWith('/api/learning/')).length,writes,'Exports must not save, purchase or invoke AI');assert.equal(state.modelCalls,calls);assert(!await page.locator('#learning-result-content').innerText().then(text=>text.includes(marker)),'Opening saved history must not replace the current result');

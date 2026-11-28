@@ -179,7 +179,7 @@ test('many URL ranges do not swallow a later legitimate body match or inflate ov
 
 const decisionQuote='Reliable inventory decisions require clear assumptions and evidence that supports the specific recommendation.';
 const decisionSource=()=>({id:'S1',title:'Inventory decisions',url:'https://example.edu/inventory',excerpt:decisionQuote});
-const decisionAPA=(author='Example University',year='2026',url='https://example.edu/inventory',title='Inventory decisions')=>author+'. ('+year+'). '+title+'. '+url;
+const decisionAPA=(author='Example University',year='2026',url='https://example.edu/inventory',title='Inventory decisions')=>author.replace(/\.$/,'')+'. ('+year+'). '+title+'. '+url;
 
 test('a proper APA quote maps to the exact verified bibliography identity without claiming author/date verification',async()=>{
   const content='“'+decisionQuote+'” (Example University, 2026).\n\nReferences\n\n'+decisionAPA();
@@ -247,4 +247,99 @@ test('long quotation chunks use attribution outside the whole quotation and neve
 test('malformed competing source identities do not make a citation alias uniquely resolvable',async()=>{
   const content='“'+decisionQuote+'” (Example University, 2026).\n\nReferences\n\n'+decisionAPA()+'\n\n'+decisionAPA('Example University','2026','https://example.invalid/other','Other source');
   const report=await checkLearningSources({content,sources:[decisionSource()],verifiedSourceIds:['S1']});assert.equal(report.overlaps[0].cited,false);
+});
+
+const cin7Quote='Just in time inventory (JIT) is an inventory management strategy where you buy or produce goods only when production or customer orders call for them';
+const cin7Title='Just in Time Inventory (JIT): How It Works + Pros and Cons';
+const cin7URL='https://www.cin7.com/blog/just-in-time-inventory-the-right-inventory-management/';
+const cin7Copied='pairing JIT with safety stock for critical or long lead time items';
+const cin7Source=()=>({id:'S1',title:cin7Title+' | Cin7',url:cin7URL,excerpt:cin7Quote+'. '+cin7Copied+'.'});
+const cin7Reference=(title=cin7Title,url=cin7URL)=>'Netzlaw, S. (2024, March 8). '+title+'. Cin7. '+url;
+
+test('real one-period APA personal initials and full publication dates bind without malformed punctuation',async()=>{
+  for(const author of['Netzlaw, S.','Netzlaw, S. A.','Netzlaw, S., & Lee, A.','Netzlaw, S., Lee, A., & Jones, B.']){
+    const citation=author.includes('Jones')?'Netzlaw et al.':author.includes('Lee')?'Netzlaw & Lee':'Netzlaw',reference=decisionAPA(author,'2024, March 8');
+    assert.doesNotMatch(reference,/\.\.\s*\(/);
+    const report=await checkLearningSources({content:'“'+decisionQuote+'” ('+citation+', 2024).\n\nReferences\n\n'+reference,sources:[decisionSource()],verifiedSourceIds:['S1']});assert.equal(report.overlaps[0].cited,true,author);assert.equal(report.overlaps[0].citationBasis,'declared-apa-bibliography');
+  }
+  const invalid=await checkLearningSources({content:'“'+decisionQuote+'” (Netzlaw, 2024).\n\nReferences\n\nNetzlaw, S.. (2024, March 8). Inventory decisions. https://example.edu/inventory',sources:[decisionSource()],verifiedSourceIds:['S1']});assert.equal(invalid.overlaps[0].cited,false);
+});
+
+test('the actual production APA quotation recognizes a literal host-bound SEO suffix and preserves unquoted-copy flags',async()=>{
+  const content='According to the article, "'+cin7Quote+'" (Netzlaw, 2024).\n\nThe article recommends '+cin7Copied+' (Netzlaw, 2024).\n\nReferences\n\n'+cin7Reference();
+  const report=await checkLearningSources({content,sources:[cin7Source()],verifiedSourceIds:['S1']}),quoted=report.overlaps.find(o=>o.quoted),copied=report.overlaps.find(o=>!o.quoted&&o.wordCount>=12);
+  assert.equal(quoted.wordCount,25);assert.equal(quoted.cited,true);assert.equal(quoted.citationBasis,'declared-apa-bibliography');assert.equal(quoted.needsAttribution,false);assert(copied);assert.equal(copied.cited,true);assert.equal(copied.needsQuotation,true);assert.equal(copied.needsAttribution,true);assert.equal(report.citationMetadataVerified,false);assert.equal(report.claimSupportVerified,false);assert.deepEqual(report.unknownSourceURLs,[]);
+  const exact=await checkLearningSources({content,sources:[{...cin7Source(),title:cin7Title}],verifiedSourceIds:['S1']});assert.equal(exact.overlaps.find(o=>o.quoted).cited,true);
+});
+
+test('title aliases cannot authorize wrong authors, years, URLs, titles or untrusted source identities',async()=>{
+  const cases=[
+    {citation:'Netzlaw, 2023'},
+    {citation:'Other, 2024'},
+    {reference:cin7Reference('A different invented title')},
+    {reference:cin7Reference(cin7Title+' with an entirely invented extra subtitle')},
+    {reference:cin7Reference(cin7Title,'https://unknown.edu/invented')},
+    {source:{...cin7Source(),title:cin7Title+' | Other'}},
+    {source:{...cin7Source(),title:cin7Title+' - Cin7'}},
+    {source:{...cin7Source(),title:cin7Title+' | Cin7 | Cin7'}},
+    {source:{...cin7Source(),title:cin7Title+' | Cin70'}},
+    {source:{...cin7Source(),verified:true},trusted:[]}
+  ];
+  for(const row of cases){const report=await checkLearningSources({content:'“'+cin7Quote+'” ('+(row.citation||'Netzlaw, 2024')+').\n\nReferences\n\n'+(row.reference||cin7Reference()),sources:[row.source||cin7Source()],verifiedSourceIds:row.trusted||['S1']});assert.equal(report.overlaps.find(o=>o.quoted).cited,false,JSON.stringify(row));}
+  const exactPrefix=await checkLearningSources({content:'“'+decisionQuote+'” (Example University, 2026).\n\nReferences\n\n'+decisionAPA('Example University','2026','https://example.edu/inventory','Inventory decisions with an entirely invented extra subtitle'),sources:[decisionSource()],verifiedSourceIds:['S1']});assert.equal(exactPrefix.overlaps[0].cited,false);
+});
+
+test('SEO title aliases require a directly matching bare or www host, never suffix or brand guesses',async()=>{
+  for(const url of['https://cin7.com/article','https://www.cin7.com/article']){const report=await checkLearningSources({content:'“'+cin7Quote+'” (Netzlaw, 2024).\n\nReferences\n\n'+cin7Reference(cin7Title,url),sources:[{...cin7Source(),url}],verifiedSourceIds:['S1']});assert.equal(report.overlaps.find(o=>o.quoted).cited,true,url);}
+  for(const url of['https://cin7.com.evil.com/article','https://cin70.com/article','https://blog.cin7.com/article','https://cin7.co.uk/article']){const report=await checkLearningSources({content:'“'+cin7Quote+'” (Netzlaw, 2024).\n\nReferences\n\n'+cin7Reference(cin7Title,url),sources:[{...cin7Source(),url}],verifiedSourceIds:['S1']});assert.equal(report.overlaps.find(o=>o.quoted).cited,false,url);}
+});
+
+test('correctly punctuated personal author aliases remain ambiguous across distinct verified or unknown references',async()=>{
+  const second={id:'S2',title:'Another inventory source',url:'https://www.cin7.com/another-article',excerpt:'A different source used elsewhere.'};
+  for(const otherURL of[second.url,'https://unknown.edu/another-article']){
+    const content='“'+cin7Quote+'” (Netzlaw, 2024).\n\nReferences\n\n'+cin7Reference()+'\n\n'+cin7Reference(second.title,otherURL);
+    const report=await checkLearningSources({content,sources:[cin7Source(),second],verifiedSourceIds:['S1','S2']});assert.equal(report.overlaps.find(o=>o.quoted).cited,false,otherURL);
+  }
+});
+
+const noAuthorReference=(title='Inventory decisions',year='n.d.',url='https://example.edu/inventory')=>'*'+title+'*. ('+year+'). Example University. '+url;
+test('exact title-first APA references bind full-title citations and the established no-date convention',async()=>{
+  for(const citation of['*Inventory Decisions*, n.d.','_Inventory decisions_, n.d.','Inventory decisions, n.d.','“Inventory decisions,” n.d.','"Inventory decisions," n.d.','“Inventory decisions”, n.d.']){
+    const report=await checkLearningSources({content:'“'+decisionQuote+'” ('+citation+').\n\nReferences\n\n'+noAuthorReference(),sources:[decisionSource()],verifiedSourceIds:['S1']});const quote=report.overlaps.find(o=>o.quoted);assert.equal(quote.cited,true,citation);assert.equal(quote.citationBasis,'declared-apa-bibliography');assert.equal(quote.needsCitation,false);assert.equal(quote.needsAttribution,false);assert.equal(report.citationMetadataVerified,false);assert.equal(report.claimSupportVerified,false);
+  }
+  const dated=await checkLearningSources({content:'*Inventory decisions* (2026) states, “'+decisionQuote+'”\n\nReferences\n\n'+noAuthorReference('Inventory decisions','2026'),sources:[decisionSource()],verifiedSourceIds:['S1']});assert.equal(dated.overlaps.find(o=>o.quoted).cited,true);
+});
+
+test('no-author APA refuses wrong titles, years, URLs, fabricated author names and untrusted identities',async()=>{
+  const rows=[
+    {citation:'*Inventory*, n.d.'},{citation:'*A different title*, n.d.'},{citation:'*Inventory decisions*, 2026'},{citation:'Example University, n.d.'},
+    {reference:noAuthorReference('Inventory decisions with an invented subtitle')},{reference:noAuthorReference('Inventory decisions','n.d.','https://unknown.edu/invented')},
+    {trusted:[]},{source:{...decisionSource(),title:'Inventory decisions | Example'}},{reference:'*Inventory decisions* (n.d.). Example University. https://example.edu/inventory'}
+  ];
+  for(const row of rows){const report=await checkLearningSources({content:'“'+decisionQuote+'” ('+(row.citation||'*Inventory Decisions*, n.d.')+').\n\nReferences\n\n'+(row.reference||noAuthorReference()),sources:[row.source||decisionSource()],verifiedSourceIds:row.trusted||['S1']});assert.equal(report.overlaps.find(o=>o.quoted).cited,false,JSON.stringify(row));}
+});
+
+test('full no-author titles with punctuation and parentheses retain exact identity without shortening',async()=>{
+  for(const title of['Inventory decisions (case study)','What supports inventory decisions?']){
+    const reference=title.endsWith('?')?'*'+title+'* (n.d.). Example University. https://example.edu/inventory':noAuthorReference(title);
+    const report=await checkLearningSources({content:'“'+decisionQuote+'” (*'+title+'*, n.d.).\n\nReferences\n\n'+reference,sources:[{...decisionSource(),title}],verifiedSourceIds:['S1']});assert.equal(report.overlaps.find(o=>o.quoted).cited,true,title);
+  }
+});
+
+test('required long full-title citations are identifiers while the same unquoted title elsewhere remains compared prose',async()=>{
+  const title='A comprehensive analysis of inventory decisions and the assumptions that support recommendations for planning across different production systems and supplier environments with attention to evidence and limits',source={...decisionSource(),title,excerpt:title+'\n\n'+decisionQuote};
+  const content='“'+decisionQuote+'” (*'+title+'*, n.d.).\n\nReferences\n\n'+noAuthorReference(title),report=await checkLearningSources({content,sources:[source],verifiedSourceIds:['S1']});assert.equal(report.overlaps.length,1);assert.equal(report.overlaps[0].cited,true);assert.equal(report.overlaps[0].quoted,true);
+  const copied=await checkLearningSources({content:title+'\n\n'+content,sources:[source],verifiedSourceIds:['S1']});assert(copied.overlaps.some(o=>!o.quoted&&o.wordCount>=12&&o.needsQuotation));
+  const prose=await checkLearningSources({content:decisionQuote+' (*'+title+'*, n.d.).\n\nReferences\n\n'+noAuthorReference(title),sources:[source],verifiedSourceIds:['S1']});assert(prose.overlaps.some(o=>o.text===decisionQuote.slice(0,-1)&&!o.quoted&&o.cited&&o.needsQuotation));
+});
+
+test('identical no-author titles and years across distinct known or unknown references stay ambiguous',async()=>{
+  const second={...decisionSource(),id:'S2',url:'https://example.edu/second',excerpt:'A separate source with different wording.'};
+  for(const url of[second.url,'https://unknown.edu/second']){const report=await checkLearningSources({content:'“'+decisionQuote+'” (*Inventory decisions*, n.d.).\n\nReferences\n\n'+noAuthorReference()+'\n\n'+noAuthorReference('Inventory decisions','n.d.',url),sources:[decisionSource(),second],verifiedSourceIds:['S1','S2']});assert.equal(report.overlaps.find(o=>o.sourceId==='S1').cited,false,url);}
+  const disambiguated=await checkLearningSources({content:'“'+decisionQuote+'” (*Inventory decisions*, 2026a).\n\nReferences\n\n'+noAuthorReference('Inventory decisions','2026a')+'\n\n'+noAuthorReference('Inventory decisions','2026b',second.url),sources:[decisionSource(),second],verifiedSourceIds:['S1','S2']});assert.equal(disambiguated.overlaps.find(o=>o.sourceId==='S1').cited,true);
+});
+
+test('no-author citation text inside a quotation cannot self-attribute and copied narrative never becomes approved',async()=>{
+  const inside=await checkLearningSources({content:'“'+decisionQuote+' (*Inventory decisions*, n.d.)”\n\nReferences\n\n'+noAuthorReference(),sources:[decisionSource()],verifiedSourceIds:['S1']});assert.equal(inside.overlaps.find(o=>o.quoted).cited,false);
+  const unquoted=await checkLearningSources({content:decisionQuote+' (*Inventory decisions*, n.d.).\n\nReferences\n\n'+noAuthorReference(),sources:[decisionSource()],verifiedSourceIds:['S1']});assert.equal(unquoted.overlaps[0].quoted,false);assert.equal(unquoted.overlaps[0].cited,true);assert.equal(unquoted.overlaps[0].needsQuotation,true);assert.equal(unquoted.overlaps[0].needsAttribution,true);
 });

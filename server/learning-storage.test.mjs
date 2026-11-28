@@ -24,6 +24,15 @@ test('RPC binds expected actor as well as the real session JWT',async()=>{
   assert.equal(f.calls[0].url.pathname,'/rest/v1/rpc/degreesteps_learning_mutate');assert.deepEqual(f.calls[0].body,{p_actor_id:alice,p_operation:'course_create',p_id:null,p_revision:null,p_data:{title:'Course'}});
   assert(!JSON.stringify(f.calls[0].body).includes('not-forwarded'));
 });
+test('private export-review records are loaded with their owning project rather than another account or list summary',async()=>{
+  const review={version:1,artifactDigest:'sha256:'+'a'.repeat(64),checks:{assignment:true,facts:true,sources:true,aiPolicy:true},reflection:'A private reflection about the exact paper version and the checks I performed.',reviewedAt:200};
+  const f=fixture([{user_id:alice,id:projectId,course_id:courseId,kind:'writing',export_review:review,revision:3}]);const project=await learningGetProject(f.env,learningActor(f.env),projectId);assert.deepEqual(project.exportReview,review);assert.equal(f.calls[0].options.headers.Authorization,'Bearer verified-alice-token');
+  const list=fixture([]);await learningListProjects(list.env,learningActor(list.env),courseId);assert(!list.calls[0].url.searchParams.get('select').includes('export_review'),'Private review text stays out of project list responses.');
+});
+test('student revision RPC mutations preserve the verified actor and expected revision without financial or service credentials',async()=>{
+  const f=fixture({id:projectId,user_id:alice,revision:4});const payload={requestId:courseId,baseRunId:projectId,artifact:{action:'draft',content:'A saved student revision.'}};await learningMutate(f.env,'student_draft_save',projectId,3,payload);
+  assert.deepEqual(f.calls[0].body,{p_actor_id:alice,p_operation:'student_draft_save',p_id:projectId,p_revision:3,p_data:payload});assert.equal(f.calls[0].options.headers.apikey,base.PORTAL_SUPABASE_PUBLISHABLE_KEY);assert.equal(f.calls[0].options.headers.Authorization,'Bearer verified-alice-token');
+});
 test('mismatched JWT and actor cannot mutate a different workspace',async()=>{
   const f=fixture(()=>Response.json({message:'owner_mismatch'},{status:403}));await assert.rejects(learningMutate({...f.env,PORTAL_USER:{id:'sb-'+bob}},'course_create',null,null,{title:'Forged'}),e=>e.status===403&&e.code==='owner_mismatch');
 });
@@ -40,5 +49,5 @@ test('oversized and malformed storage responses fail without returning provider 
   for(const response of[new Response('private',{headers:{'Content-Length':'1500001'}}),new Response('not JSON private error')]){const f=fixture(()=>response);await assert.rejects(learningListCourses(f.env,learningActor(f.env)),e=>e.status===503&&!e.message.includes('private error'));}
 });
 test('known storage errors provide actionable conflict and rate-limit recovery',async()=>{
-  for(const [message,status]of[['revision_conflict',409],['run_in_progress',409],['write_limit',429],['workspace_limit',409]]){const f=fixture(()=>Response.json({message},{status}));await assert.rejects(learningMutate(f.env,'project_update',projectId,1,{title:'Changed'}),e=>e.status===status&&e.code===message);}
+  for(const [message,status]of[['revision_conflict',409],['run_in_progress',409],['write_limit',429],['workspace_limit',409],['student_revision_needed',409],['invalid_student_revision',400],['invalid_export_review',400],['export_review_stale',409],['stale_export_review',409]]){const f=fixture(()=>Response.json({message},{status}));await assert.rejects(learningMutate(f.env,'project_update',projectId,1,{title:'Changed'}),e=>e.status===status&&e.code===message);}
 });

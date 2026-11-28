@@ -141,6 +141,39 @@ test('research retry preserves the current assignment or study workflow',()=>{
   assert.equal(Learning.researchRetryAction('unknown','review'),null);
 });
 
+test('paper export requires a current student review receipt and never infers AI certification',()=>{
+  const project={kind:'writing',artifact:{content:'My revised argument.'}},receipt={version:1,status:'reviewed-by-student',canExport:true,artifactDigest:'sha256:revision-one',bodyWordCount:321,blockers:[],aiFreeCertified:false,detectorAssessment:'not-performed'};
+  assert.equal(Learning.exportReviewGate(project,receipt).canExport,true);
+  assert.equal(Learning.exportReviewGate(project,receipt).bodyWordCount,321);
+  for(const readiness of [null,{}, {...receipt,version:2},{...receipt,status:'review-required'},{...receipt,canExport:false},{...receipt,artifactDigest:''},{...receipt,aiFreeCertified:true},{...receipt,detectorAssessment:'passed'},{...receipt,blockers:null},{...receipt,blockers:[{}]},{...receipt,blockers:[{code:'source-gap',message:'Open the source.',nextAction:'Check the original reading.'}]}])assert.equal(Learning.exportReviewGate(project,readiness).canExport,false,JSON.stringify(readiness));
+  assert.equal(Learning.exportReviewGate({...project,artifact:{...project.artifact,stale:true}},receipt).canExport,false);
+  assert.equal(Learning.exportReviewGate({kind:'writing'},receipt).canExport,false);
+  assert.equal(Learning.exportReviewGate(project,{...receipt,status:'blocked',canExport:false,artifactDigest:null,blockers:[{code:'not-a-paper',message:'Build the paper first.',nextAction:'Build my draft'}]}).blockers[0].code,'not-a-paper');
+  for(const kind of ['study','quiz','flashcards','presentation','discussion'])assert.equal(Learning.exportReviewGate({...project,kind},null).canExport,true,kind);
+});
+
+test('draft review is an editable student workflow with privacy-preserving raw backup wording',()=>{
+  const html=readFileSync(new URL('./dist/learn.html','file://'+__filename),'utf8'),ui=readFileSync(new URL('./dist/learn.js','file://'+__filename),'utf8');
+  for(const id of ['learning-export-readiness','learning-draft-review-dialog','learning-draft-body','learning-draft-changes','learning-draft-reflection','learning-draft-check-assignment','learning-draft-check-facts','learning-draft-check-sources','learning-draft-check-aiPolicy'])assert(html.includes('id="'+id+'"'),id);
+  assert.match(html,/Raw project backup \(JSON\)/);assert.match(html,/does not certify work as AI-free/);assert(!/certified ready to submit|human(?:ity)? score|bypass.{0,30}detector/i.test(html));
+  assert.match(ui,/await authorizeFormalExport\(wordTarget\.selection\)/);assert.match(ui,/ext!==\x27json\x27\)await authorizeFormalExport/);assert.match(ui,/unsavedDraftReview\(\)/);
+});
+
+test('beta paper pause blocks current and historical downloads while preserving private student review',()=>{
+  const project={kind:'writing',artifact:{action:'draft',content:'My revised paper.',studentRevision:{changesSummary:'I revised the evidence and reasoning with an example I can explain.'}}},pause={code:'paper-downloads-paused',message:'Paper downloads are paused during beta.',nextAction:'Keep revising in your workspace.'};
+  const readiness={version:1,status:'blocked',canExport:false,artifactDigest:'sha256:saved-revision',bodyWordCount:300,blockers:[{code:'student-review-required',message:'Review the saved revision.',nextAction:'Complete your checks.'},pause],aiFreeCertified:false,detectorAssessment:'not-performed'};
+  assert.deepEqual(Learning.studentReviewState(project,readiness),{paused:true,reviewed:false,canReview:true});
+  assert.equal(Learning.exportReviewGate(project,readiness).canExport,false);
+  const reviewed={...project,exportReview:{artifactDigest:readiness.artifactDigest}},saved={...readiness,blockers:[pause]};
+  assert.deepEqual(Learning.studentReviewState(reviewed,saved),{paused:true,reviewed:true,canReview:true});
+  for(const item of [reviewed,{...reviewed,artifact:{...reviewed.artifact}}])assert.equal(Learning.exportReviewGate(item,saved).canExport,false);
+  for(const blocker of [{code:'student-revision-required',message:'Save a revision.',nextAction:'Revise your argument.'},{code:'word-count',message:'The body is too short.',nextAction:'Develop your explanation.'}])assert.equal(Learning.studentReviewState(project,{...readiness,blockers:[blocker,pause]}).canReview,false);
+  assert.equal(Learning.studentReviewState({...project,artifact:{...project.artifact,stale:true}},readiness).canReview,false);
+  assert.equal(Learning.studentReviewState({...project,artifact:{content:'Generated draft'}},readiness).canReview,false);
+  assert.equal(Learning.studentReviewState({...reviewed,exportReview:{artifactDigest:'sha256:old-version'}},saved).reviewed,false);
+  const ui=readFileSync(new URL('./dist/learn.js','file://'+__filename),'utf8');assert.match(ui,/Paper downloads paused during beta/);assert.match(ui,/Your review is saved\. Paper downloads are paused during beta/);
+});
+
 test('text and Markdown exports retain complete structured quizzes, flashcards and presentation notes',()=>{
   const cases=[
     {kind:'quiz',artifact:{content:'Try the questions below.',quiz:[{question:'Which policy covers supplier delay?',choices:['A deliberate buffer','No buffer'],answerIndex:0,explanation:'A buffer covers uncertain lead-time demand.'}]},expected:['Try the questions below.','Which policy covers supplier delay?','A. A deliberate buffer','B. No buffer','Correct answer: A. A deliberate buffer','Explanation: A buffer covers uncertain lead-time demand.']},

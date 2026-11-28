@@ -27,6 +27,7 @@ create table public.degreesteps_learning_projects (
   student_notes text not null default '' check (char_length(student_notes)<=12000),
   sources jsonb not null default '[]' check (jsonb_typeof(sources)='array' and jsonb_array_length(sources)<=8 and octet_length(sources::text)<=80000),
   artifact jsonb check (artifact is null or (jsonb_typeof(artifact)='object' and octet_length(artifact::text)<=300000)),
+  export_review jsonb check (export_review is null or (jsonb_typeof(export_review)='object' and octet_length(export_review::text)<=16000)),
   status text not null default 'draft' check (status in ('draft','working','ready')),
   active_run_id uuid,
   active_until bigint,
@@ -98,6 +99,31 @@ begin
   if actor is null or actor is distinct from row_owner then raise sqlstate 'PT403' using message='owner_mismatch'; end if;
   if tg_op='UPDATE' and (new.user_id<>old.user_id or new.id<>old.id) then raise sqlstate 'PT403' using message='owner_immutable'; end if;
   perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended(actor::text,817231));
+  if tg_table_name='degreesteps_learning_courses' and tg_op='UPDATE' then
+    if new.title is distinct from old.title or new.provider is distinct from old.provider or new.syllabus is distinct from old.syllabus then
+      if exists(select 1 from public.degreesteps_learning_projects where user_id=actor and course_id=old.id and active_until>(extract(epoch from clock_timestamp())*1000)::bigint) then raise sqlstate 'PT409' using message='run_in_progress'; end if;
+      update public.degreesteps_learning_projects set status='draft',active_run_id=null,active_until=null,export_review=null,revision=revision+1 where user_id=actor and course_id=old.id;
+    end if;
+  end if;
+  if tg_table_name='degreesteps_learning_projects' then
+    if tg_op='INSERT' then new.export_review:=null;
+    elsif tg_op='UPDATE' then
+      if new.course_id is distinct from old.course_id or new.kind is distinct from old.kind or new.title is distinct from old.title or new.prompt is distinct from old.prompt or new.rubric is distinct from old.rubric or new.student_notes is distinct from old.student_notes or new.sources is distinct from old.sources or new.active_run_id is distinct from old.active_run_id or new.status='working' then
+        new.export_review:=null;
+      elsif new.artifact is distinct from old.artifact then
+        -- Restoring the latest saved paper after review advice may attach a new
+        -- attestation atomically. Every other artifact replacement clears it.
+        if new.export_review is null or new.export_review is not distinct from old.export_review or new.status<>'ready' or new.artifact->>'action' is distinct from 'draft' or new.export_review->>'artifactDigest' is distinct from new.artifact->>'exportReviewDigest' or not exists(
+          select 1 from public.degreesteps_learning_runs r where r.user_id=actor and r.project_id=new.id and r.id=new.last_run_id and r.status='completed' and r.action='draft' and r.artifact=new.artifact and r.id=(select h.id from public.degreesteps_learning_runs h where h.user_id=actor and h.project_id=new.id and h.status='completed' and h.action='draft' order by h.updated_at desc,h.id asc limit 1)
+        ) then new.export_review:=null; end if;
+      end if;
+    end if;
+    if tg_op<>'DELETE' then
+      if new.export_review is not null then
+        if new.kind<>'writing' or new.status<>'ready' or new.artifact->>'action' is distinct from 'draft' or new.artifact->'studentRevision'->'version' is distinct from '1'::jsonb or new.export_review->'version' is distinct from '1'::jsonb or new.export_review->>'artifactDigest' is distinct from new.artifact->>'exportReviewDigest' or new.export_review->'checks'->'assignment' is distinct from 'true'::jsonb or new.export_review->'checks'->'facts' is distinct from 'true'::jsonb or new.export_review->'checks'->'sources' is distinct from 'true'::jsonb or new.export_review->'checks'->'aiPolicy' is distinct from 'true'::jsonb or jsonb_typeof(new.export_review->'reflection') is distinct from 'string' or char_length(btrim(new.export_review->>'reflection')) not between 60 and 2000 then new.export_review:=null; end if;
+      end if;
+    end if;
+  end if;
   if tg_op<>'DELETE' then
     bucket := floor(extract(epoch from clock_timestamp())/3600)::bigint;
     insert into degreesteps_private.learning_write_limits(user_id,hour_bucket,count) values(actor,bucket,1)
@@ -124,8 +150,17 @@ begin
       end if;
     end if;
     after_bytes:=octet_length(to_jsonb(new)::text);
+    -- A newly added nullable review column must not invent usage for legacy rows.
+    if tg_table_name='degreesteps_learning_projects' then
+      if new.export_review is null then after_bytes:=octet_length((to_jsonb(new)-'export_review')::text); end if;
+    end if;
   end if;
-  if tg_op<>'INSERT' then before_bytes:=octet_length(to_jsonb(old)::text); end if;
+  if tg_op<>'INSERT' then
+    before_bytes:=octet_length(to_jsonb(old)::text);
+    if tg_table_name='degreesteps_learning_projects' then
+      if old.export_review is null then before_bytes:=octet_length((to_jsonb(old)-'export_review')::text); end if;
+    end if;
+  end if;
   -- The counter is updated transactionally under the same owner lock. Cascading
   -- course deletions reclaim all child bytes; deleting the portal profile itself
   -- cascades the counter too and must never recreate it during child deletion.
@@ -145,7 +180,8 @@ create trigger learning_projects_guard before insert or update or delete on publ
 create trigger learning_runs_guard before insert or update or delete on public.degreesteps_learning_runs for each row execute function degreesteps_private.guard_learning_write();
 
 create function public.degreesteps_learning_mutate(p_actor_id uuid,p_operation text,p_id uuid default null,p_revision bigint default null,p_data jsonb default '{}') returns jsonb language plpgsql security invoker set search_path=pg_catalog as $$
-declare actor uuid:=auth.uid(); c public.degreesteps_learning_courses; p public.degreesteps_learning_projects; r public.degreesteps_learning_runs; stamp bigint:=(extract(epoch from clock_timestamp())*1000)::bigint; request_id uuid;
+declare actor uuid:=auth.uid(); c public.degreesteps_learning_courses; p public.degreesteps_learning_projects; r public.degreesteps_learning_runs; base_r public.degreesteps_learning_runs; original_r public.degreesteps_learning_runs; stamp bigint:=(extract(epoch from clock_timestamp())*1000)::bigint; request_id uuid; latest_draft uuid; proposed_artifact jsonb; revision_meta jsonb; review_record jsonb; new_content text; base_content text; original_content text;
+  trim_chars text:=chr(9)||chr(10)||chr(11)||chr(12)||chr(13)||chr(32)||chr(160)||chr(5760)||chr(8192)||chr(8193)||chr(8194)||chr(8195)||chr(8196)||chr(8197)||chr(8198)||chr(8199)||chr(8200)||chr(8201)||chr(8202)||chr(8232)||chr(8233)||chr(8239)||chr(8287)||chr(12288)||chr(65279);
 begin
   if actor is null then raise sqlstate 'PT401' using message='sign_in_required'; end if;
   if actor is distinct from p_actor_id then raise sqlstate 'PT403' using message='owner_mismatch'; end if;
@@ -166,7 +202,7 @@ begin
     if exists(select 1 from public.degreesteps_learning_projects where user_id=actor and course_id=p_id and active_until>stamp) then raise sqlstate 'PT409' using message='run_in_progress'; end if;
     if p_operation='course_delete' then delete from public.degreesteps_learning_courses where user_id=actor and id=p_id; return jsonb_build_object('deleted',true); end if;
     update public.degreesteps_learning_courses set title=coalesce(p_data->>'title',title),provider=coalesce(p_data->>'provider',provider),syllabus=coalesce(p_data->>'syllabus',syllabus),revision=revision+1 where user_id=actor and id=p_id returning * into c;
-    update public.degreesteps_learning_projects set status='draft',active_run_id=null,active_until=null,revision=revision+1 where user_id=actor and course_id=p_id;
+    -- The course trigger invalidates child reviews for RPC and direct REST writes.
     return to_jsonb(c);
   end if;
   if p_operation='project_create' then
@@ -186,7 +222,7 @@ begin
     if p.active_until>stamp then raise sqlstate 'PT409' using message='run_in_progress'; end if;
     if p.active_run_id is not null then update public.degreesteps_learning_runs set status='failed',error_code='run_expired' where user_id=actor and id=p.active_run_id and status='working'; end if;
     insert into public.degreesteps_learning_runs(user_id,id,project_id,action,message,status) values(actor,request_id,p_id,p_data->>'action',coalesce(p_data->>'message',''),'working') on conflict(user_id,id) do update set status='working',error_code=null,artifact=null,message=excluded.message;
-    update public.degreesteps_learning_projects set status='working',active_run_id=request_id,active_until=stamp+360000,revision=revision+1 where user_id=actor and id=p_id returning * into p;
+    update public.degreesteps_learning_projects set status='working',active_run_id=request_id,active_until=stamp+360000,export_review=null,revision=revision+1 where user_id=actor and id=p_id returning * into p;
     return jsonb_build_object('project',to_jsonb(p),'replayed',false);
   end if;
   if p_operation in ('run_finish','run_fail') then
@@ -195,21 +231,66 @@ begin
     if p_operation='run_finish' then
       update public.degreesteps_learning_runs set status='completed',artifact=p_data->'artifact',error_code=null where user_id=actor and id=request_id and project_id=p_id and status='working';
       if not found then raise sqlstate 'PT409' using message='request_conflict'; end if;
-      update public.degreesteps_learning_projects set artifact=p_data->'artifact',status='ready',active_run_id=null,active_until=null,last_run_id=request_id,revision=revision+1 where user_id=actor and id=p_id returning * into p;
+      update public.degreesteps_learning_projects set artifact=p_data->'artifact',export_review=null,status='ready',active_run_id=null,active_until=null,last_run_id=request_id,revision=revision+1 where user_id=actor and id=p_id returning * into p;
     else
       update public.degreesteps_learning_runs set status='failed',error_code=coalesce(p_data->>'errorCode','generation_failed') where user_id=actor and id=request_id and project_id=p_id;
-      update public.degreesteps_learning_projects set status=case when artifact is null then 'draft' else 'ready' end,active_run_id=null,active_until=null,revision=revision+1 where user_id=actor and id=p_id returning * into p;
+      update public.degreesteps_learning_projects set status=case when artifact is null then 'draft' else 'ready' end,export_review=null,active_run_id=null,active_until=null,revision=revision+1 where user_id=actor and id=p_id returning * into p;
     end if;
     return to_jsonb(p);
   end if;
   if p.revision is distinct from p_revision then raise sqlstate 'PT409' using message='revision_conflict'; end if;
   if p.active_until>stamp then raise sqlstate 'PT409' using message='run_in_progress'; end if;
+  if p_operation='student_draft_save' then
+    proposed_artifact:=p_data->'artifact'; revision_meta:=proposed_artifact->'studentRevision';
+    if p.kind<>'writing' or jsonb_typeof(proposed_artifact) is distinct from 'object' or proposed_artifact->>'action' is distinct from 'draft' or jsonb_typeof(proposed_artifact->'content') is distinct from 'string' or char_length(proposed_artifact->>'content') not between 1 and 48000 or octet_length(proposed_artifact::text)>300000 or jsonb_typeof(revision_meta) is distinct from 'object' or revision_meta->'version' is distinct from '1'::jsonb or coalesce(p_data->>'requestId','') !~* '^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$' or coalesce(p_data->>'baseRunId','') !~* '^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$' or coalesce(revision_meta->>'baseRunId','') !~* '^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$' or coalesce(revision_meta->>'baseContentDigest','') !~ '^sha256:[a-f0-9]{64}$' or coalesce(revision_meta->>'contentDigest','') !~ '^sha256:[a-f0-9]{64}$' or coalesce(proposed_artifact->>'exportReviewDigest','') !~ '^sha256:[a-f0-9]{64}$' or jsonb_typeof(revision_meta->'changesSummary') is distinct from 'string' or char_length(btrim(revision_meta->>'changesSummary',trim_chars)) not between 60 and 2000 or jsonb_typeof(revision_meta->'editedAt') is distinct from 'number' or coalesce(revision_meta->>'editedAt','') !~ '^[0-9]{1,16}$' then raise sqlstate 'PT400' using message='invalid_student_revision'; end if;
+    if (revision_meta->>'editedAt')::numeric>9007199254740991 then raise sqlstate 'PT400' using message='invalid_student_revision'; end if;
+    request_id:=(p_data->>'requestId')::uuid;
+    if exists(select 1 from public.degreesteps_learning_runs where user_id=actor and id=request_id) then raise sqlstate 'PT409' using message='request_conflict'; end if;
+    select * into base_r from public.degreesteps_learning_runs where user_id=actor and project_id=p_id and id=(p_data->>'baseRunId')::uuid and action='draft' and status='completed';
+    if not found then raise sqlstate 'PT400' using message='invalid_student_revision'; end if;
+    select id into latest_draft from public.degreesteps_learning_runs where user_id=actor and project_id=p_id and action='draft' and status='completed' order by updated_at desc,id asc limit 1;
+    if base_r.id is distinct from latest_draft then raise sqlstate 'PT409' using message='stale_export_review'; end if;
+    select * into original_r from public.degreesteps_learning_runs where user_id=actor and project_id=p_id and id=(revision_meta->>'baseRunId')::uuid and action='draft' and status='completed';
+    if not found then raise sqlstate 'PT400' using message='invalid_student_revision'; end if;
+    new_content:=btrim(replace(proposed_artifact->>'content',E'\r\n',E'\n'),trim_chars);
+    base_content:=btrim(replace(base_r.artifact->>'content',E'\r\n',E'\n'),trim_chars);
+    original_content:=btrim(replace(original_r.artifact->>'content',E'\r\n',E'\n'),trim_chars);
+    if new_content='' or new_content is not distinct from base_content or new_content is not distinct from original_content then raise sqlstate 'PT400' using message='student_revision_needed'; end if;
+    if revision_meta->>'contentDigest' is distinct from 'sha256:'||encode(sha256(convert_to(new_content,'UTF8')),'hex') or revision_meta->>'baseContentDigest' is distinct from 'sha256:'||encode(sha256(convert_to(original_content,'UTF8')),'hex') then raise sqlstate 'PT400' using message='invalid_student_revision'; end if;
+    if jsonb_typeof(base_r.artifact->'studentRevision')='object' then
+      if base_r.artifact->'studentRevision'->'version' is distinct from '1'::jsonb or base_r.artifact->'studentRevision'->>'baseRunId' is distinct from revision_meta->>'baseRunId' or base_r.artifact->'studentRevision'->>'baseContentDigest' is distinct from revision_meta->>'baseContentDigest' then raise sqlstate 'PT400' using message='invalid_student_revision'; end if;
+    elsif original_r.id is distinct from base_r.id then raise sqlstate 'PT400' using message='invalid_student_revision'; end if;
+    -- Readiness issues remain in the saved artifact. They never discard student prose.
+    insert into public.degreesteps_learning_runs(user_id,id,project_id,action,message,status,artifact) values(actor,request_id,p_id,'draft','Student revision saved','completed',proposed_artifact);
+    update public.degreesteps_learning_projects set artifact=proposed_artifact,export_review=null,status='ready',active_run_id=null,active_until=null,last_run_id=request_id,revision=revision+1 where user_id=actor and id=p_id returning * into p;
+    return to_jsonb(p);
+  end if;
+  if p_operation='export_review_save' then
+    review_record:=p_data->'exportReview';
+    if p.kind<>'writing' or p.status='draft' then raise sqlstate 'PT400' using message='student_revision_needed'; end if;
+    if coalesce(p_data->>'baseRunId','') !~* '^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$' then raise sqlstate 'PT400' using message='invalid_export_review'; end if;
+    select * into base_r from public.degreesteps_learning_runs where user_id=actor and project_id=p_id and id=(p_data->>'baseRunId')::uuid and action='draft' and status='completed';
+    if not found then raise sqlstate 'PT400' using message='invalid_student_revision'; end if;
+    select id into latest_draft from public.degreesteps_learning_runs where user_id=actor and project_id=p_id and action='draft' and status='completed' order by updated_at desc,id asc limit 1;
+    if base_r.id is distinct from latest_draft then raise sqlstate 'PT409' using message='stale_export_review'; end if;
+    if base_r.artifact->>'action' is distinct from 'draft' or base_r.artifact->'studentRevision'->'version' is distinct from '1'::jsonb or coalesce(base_r.artifact->>'exportReviewDigest','') !~ '^sha256:[a-f0-9]{64}$' then raise sqlstate 'PT400' using message='student_revision_needed'; end if;
+    base_content:=btrim(replace(base_r.artifact->>'content',E'\r\n',E'\n'),trim_chars);
+    if base_r.artifact->'studentRevision'->>'contentDigest' is distinct from 'sha256:'||encode(sha256(convert_to(base_content,'UTF8')),'hex') or coalesce(base_r.artifact->'studentRevision'->>'baseContentDigest','') !~ '^sha256:[a-f0-9]{64}$' or coalesce(base_r.artifact->'studentRevision'->>'baseRunId','') !~* '^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$' then raise sqlstate 'PT400' using message='invalid_student_revision'; end if;
+    if jsonb_typeof(review_record) is distinct from 'object' or octet_length(review_record::text)>16000 or review_record->'version' is distinct from '1'::jsonb or coalesce(review_record->>'artifactDigest','') !~ '^sha256:[a-f0-9]{64}$' or jsonb_typeof(review_record->'checks') is distinct from 'object' or review_record->'checks'->'assignment' is distinct from 'true'::jsonb or review_record->'checks'->'facts' is distinct from 'true'::jsonb or review_record->'checks'->'sources' is distinct from 'true'::jsonb or review_record->'checks'->'aiPolicy' is distinct from 'true'::jsonb or (review_record->'checks')-array['assignment','facts','sources','aiPolicy'] is distinct from '{}'::jsonb or jsonb_typeof(review_record->'reflection') is distinct from 'string' or char_length(btrim(review_record->>'reflection',trim_chars)) not between 60 and 2000 or jsonb_typeof(review_record->'reviewedAt') is distinct from 'number' or coalesce(review_record->>'reviewedAt','') !~ '^[0-9]{1,16}$' or review_record-array['version','artifactDigest','checks','reflection','reviewedAt'] is distinct from '{}'::jsonb then raise sqlstate 'PT400' using message='invalid_export_review'; end if;
+    if review_record->>'artifactDigest' is distinct from base_r.artifact->>'exportReviewDigest' then raise sqlstate 'PT409' using message='stale_export_review'; end if;
+    if (review_record->>'reviewedAt')::numeric>9007199254740991 then raise sqlstate 'PT400' using message='invalid_export_review'; end if;
+    update public.degreesteps_learning_projects set artifact=base_r.artifact,export_review=review_record,status='ready',active_run_id=null,active_until=null,last_run_id=base_r.id,revision=revision+1 where user_id=actor and id=p_id returning * into p;
+    return to_jsonb(p);
+  end if;
   if p_operation='project_delete' then delete from public.degreesteps_learning_projects where user_id=actor and id=p_id; return jsonb_build_object('deleted',true); end if;
   if p_operation='project_update' then
-    update public.degreesteps_learning_projects set title=coalesce(p_data->>'title',title),prompt=coalesce(p_data->>'prompt',prompt),rubric=coalesce(p_data->>'rubric',rubric),student_notes=coalesce(p_data->>'studentNotes',student_notes),sources=coalesce(p_data->'sources',sources),status='draft',active_run_id=null,active_until=null,revision=revision+1 where user_id=actor and id=p_id returning * into p; return to_jsonb(p);
+    update public.degreesteps_learning_projects set title=coalesce(p_data->>'title',title),prompt=coalesce(p_data->>'prompt',prompt),rubric=coalesce(p_data->>'rubric',rubric),student_notes=coalesce(p_data->>'studentNotes',student_notes),sources=coalesce(p_data->'sources',sources),export_review=null,status='draft',active_run_id=null,active_until=null,revision=revision+1 where user_id=actor and id=p_id returning * into p; return to_jsonb(p);
   end if;
   raise sqlstate 'PT400' using message='invalid_operation';
 end;
 $$;
 revoke all on function public.degreesteps_learning_mutate(uuid,text,uuid,bigint,jsonb) from public,anon;
 grant execute on function public.degreesteps_learning_mutate(uuid,text,uuid,bigint,jsonb) to authenticated;
+
+-- Publish the added column to PostgREST after the DDL transaction commits.
+notify pgrst, 'reload schema';
