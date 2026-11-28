@@ -61,6 +61,7 @@ async function fixture({ signedIn = true, enabled = true, width = 1440, failFirs
     if (/^\/api\/learning\/courses\/[^/]+$/.test(p)) {
       const item = itemFromPath(state.courses, p);
       if (!item) return json({ error: 'Course not found.' }, 404);
+      if(method==='GET'&&state.holdCourseId===item.id){state.holdCourseId=null;await new Promise(resolve=>{state.releaseCourseOpen=resolve;});}
       if (method === 'PATCH') { if (data.revision !== item.revision) return json({ error: 'This course changed. Refresh before saving.', code: 'revision_conflict' }, 409); Object.assign(item, data, { revision: item.revision + 1, updatedAt: stamp + 1 }); }
       if (method === 'DELETE') { state.courses = state.courses.filter(course => course !== item); state.projects = state.projects.filter(project => project.courseId !== item.id); return json({ deleted: true }); }
       return json({ item: copy(item) });
@@ -82,6 +83,7 @@ async function fixture({ signedIn = true, enabled = true, width = 1440, failFirs
     if (/^\/api\/learning\/projects\/[^/]+(?:\/run)?$/.test(p)) {
       const item = itemFromPath(state.projects, p);
       if (!item) return json({ error: 'Assignment not found.' }, 404);
+      if(method==='GET'&&state.holdProjectId===item.id){state.holdProjectId=null;await new Promise(resolve=>{state.releaseProjectOpen=resolve;});}
       if (p.endsWith('/run')) {
         state.runCalls++;
         if (state.runs.has(data.requestId)) return json(copy(state.runs.get(data.requestId)));
@@ -98,7 +100,7 @@ async function fixture({ signedIn = true, enabled = true, width = 1440, failFirs
         state.runs.set(data.requestId, response); return json(response);
       }
       if (method === 'PATCH') { if(state.holdProjectSave){state.holdProjectSave=false;await new Promise(resolve=>{state.releaseProjectSave=resolve;});}if (data.revision !== item.revision) return json({ error: 'Refresh the saved assignment before continuing.', code: 'revision_conflict' }, 409); Object.assign(item, data, { revision: item.revision + 1 }); }
-      if (method === 'DELETE') { state.projects = state.projects.filter(project => project !== item); return json({ deleted: true }); }
+      if (method === 'DELETE') { if(state.holdProjectDeleteId===item.id){state.holdProjectDeleteId=null;await new Promise(resolve=>{state.releaseProjectDelete=resolve;});}state.projects = state.projects.filter(project => project !== item); return json({ deleted: true }); }
       return json({ item: copy(item),runUsage:copy(state.runs.get(item.lastRunId)?.runUsage||null) });
     }
     if (/^\/api\/learning\/projects\/[^/]+\/history(?:\/[^/]+)?$/.test(p)) {
@@ -124,12 +126,12 @@ async function createCourse(page,title='Business 101') {
   await page.locator('#learning-course-save').click();
   await page.locator('#learning-course-title').filter({ hasText: title }).waitFor();
 }
-async function createProject(page, kind = 'writing', {direct=false}={}) {
+async function createProject(page, kind = 'writing', {direct=false,title}={}) {
   if (await page.locator('#learning-project-view').isVisible()) await page.locator('#learning-back-projects').click();
   await page.locator(direct?'[data-new-kind="'+kind+'"]':'#learning-new-project').click();
   if(direct)assert.equal(await page.locator('#learning-project-form [name="kind"]').inputValue(),kind,'Direct tool entry must preselect its own activity');
   await page.locator('#learning-project-form [name="kind"]').selectOption(kind);
-  await page.locator('#learning-project-form [name="title"]').fill(kind === 'writing' ? 'Workplace policy recommendation' : 'Business concepts ' + kind);
+  await page.locator('#learning-project-form [name="title"]').fill(title||(kind === 'writing' ? 'Workplace policy recommendation' : 'Business concepts ' + kind));
   await page.locator('#learning-project-form [name="prompt"]').fill('Recommend a workplace policy. Compare an alternative and support the recommendation with the course reading.');
   if (!await page.locator('#learning-project-form details.learning-new-details').evaluate(details => details.open)) await page.locator('#learning-project-form details.learning-new-details summary').click();
   await page.locator('#learning-project-form [name="rubric"]').fill('Clear recommendation, supporting evidence, thoughtful counterargument.');
@@ -211,6 +213,57 @@ async function openSavedProject(page,id){const pending=page.waitForResponse(resp
       const saving=page.waitForResponse(response=>response.url().includes('/api/learning/projects/')&&response.request().method()==='PATCH'&&response.status()===200);await page.locator('#learning-save-notes').click();await(await saving).finished();await page.waitForFunction(()=>document.getElementById('learning-status').textContent.includes('changes are saved'));
       assert.equal(await page.locator('[data-question-answer]').first().inputValue(),answer);assert.equal(await page.locator('#learning-followup').inputValue(),followup);
       await page.locator('#learning-build-draft').click();await page.locator('#learning-result-content').filter({hasText:'The student recommends'}).waitFor();assert.match(state.projects[0].studentNotes,/shared service hours/);assert.equal(await page.locator('#learning-followup').inputValue(),'');
+    });
+
+    await check('a delayed save from another project cannot replace the current project or its newer unsaved notes',async()=>{
+      const {page,state}=await fixture({delayProjectSave:true});await createCourse(page);
+      await createProject(page,'study',{title:'Project A saved topic'});await createProject(page,'study',{title:'Project B current topic'});const [first,second]=state.projects;
+      await page.locator('#learning-back-projects').click();await openSavedProject(page,first.id);
+      if(!await page.locator('.learning-brief').evaluate(node=>node.open))await page.locator('.learning-brief > summary').click();
+      await page.locator('#learning-project-notes').fill('Project A notes captured by the delayed save.');const completed=page.waitForResponse(response=>new URL(response.url()).pathname==='/api/learning/projects/'+first.id&&response.request().method()==='PATCH');await page.locator('#learning-save-notes').click();
+      await waitUntil(()=>typeof state.releaseProjectSave==='function','The delayed project A save did not start.');
+      await decideUnsaved(page,true,()=>page.locator('#learning-back-projects').click());await openSavedProject(page,second.id);
+      if(!await page.locator('.learning-brief').evaluate(node=>node.open))await page.locator('.learning-brief > summary').click();
+      const currentNotes='Project B new notes must survive project A finishing in the background.';await page.locator('#learning-project-notes').fill(currentNotes);state.releaseProjectSave();assert.equal((await completed).status(),200);await(await completed).finished();
+      await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+      assert.equal(new URL(page.url()).searchParams.get('project'),second.id);assert.equal(await page.locator('#learning-project-title').innerText(),second.title);assert.equal(await page.locator('#learning-project-notes').inputValue(),currentNotes);assert.equal(first.studentNotes,'Project A notes captured by the delayed save.');assert(!second.studentNotes.includes('must survive'));
+      await decideUnsaved(page,false,()=>page.locator('#learning-back-projects').click());assert.equal(await page.locator('#learning-project-notes').inputValue(),currentNotes);
+      const saving=page.waitForResponse(response=>new URL(response.url()).pathname==='/api/learning/projects/'+second.id&&response.request().method()==='PATCH');await page.locator('#learning-save-notes').click();await(await saving).finished();await page.waitForFunction(()=>document.getElementById('learning-status').textContent.includes('changes are saved'));assert.equal(second.studentNotes,currentNotes);
+    });
+
+    await check('a navigation response started before an AI action cannot replace the course and result being worked on',async()=>{
+      const {page,state}=await fixture();await createCourse(page,'Active course A');await createProject(page,'study',{title:'Active project A'});const active=state.projects[0];await createCourse(page,'Other course B');const other=state.courses[1];
+      await page.locator('[data-open-course="'+active.courseId+'"]').click();await openSavedProject(page,active.id);state.holdCourseId=other.id;
+      const opening=page.waitForResponse(response=>new URL(response.url()).pathname==='/api/learning/courses/'+other.id&&response.request().method()==='GET');await page.locator('[data-open-course="'+other.id+'"]').click();await waitUntil(()=>typeof state.releaseCourseOpen==='function','The older course navigation did not start.');
+      const priorCalls=state.modelCalls;await page.locator('[data-run-action="quiz"]').click();await page.locator('#learning-result-content').filter({hasText:'Question 1'}).waitFor();assert.equal(state.modelCalls,priorCalls+1);
+      state.releaseCourseOpen();await(await opening).finished();await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+      assert.equal(new URL(page.url()).searchParams.get('course'),active.courseId);assert.equal(new URL(page.url()).searchParams.get('project'),active.id);assert.equal(await page.locator('#learning-project-title').innerText(),'Active project A');assert.match(await page.locator('#learning-result-content').innerText(),/Question 1/);assert.equal(state.projects[0].artifact.action,'quiz');
+    });
+
+    await check('a delayed development-answer save cannot start a draft in a different project',async()=>{
+      const {page,state}=await fixture({delayProjectSave:true});await createCourse(page);await createProject(page,'writing',{title:'Development project A'});await createProject(page,'writing',{title:'Independent project B'});const[first,second]=state.projects;
+      await page.locator('#learning-back-projects').click();await openSavedProject(page,first.id);const priorCalls=state.modelCalls;
+      const saved=page.waitForResponse(response=>new URL(response.url()).pathname==='/api/learning/projects/'+first.id&&response.request().method()==='PATCH');await page.locator('[data-question-answer]').first().fill('My project A answer is to keep shared service hours while allowing flexible schedules.');await page.locator('#learning-build-draft').click();await waitUntil(()=>typeof state.releaseProjectSave==='function','The development-answer save did not start.');
+      await decideUnsaved(page,true,()=>page.locator('#learning-back-projects').click());await openSavedProject(page,second.id);if(!await page.locator('.learning-brief').evaluate(node=>node.open))await page.locator('.learning-brief > summary').click();const privateNotes='Project B independent notes have not been submitted for a draft.';await page.locator('#learning-project-notes').fill(privateNotes);
+      state.releaseProjectSave();await(await saved).finished();await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+      assert.equal(new URL(page.url()).searchParams.get('project'),second.id);assert.equal(await page.locator('#learning-project-title').innerText(),second.title);assert.equal(await page.locator('#learning-project-notes').inputValue(),privateNotes);assert.equal(state.modelCalls,priorCalls,'Finishing project A notes must not launch AI for project B');assert.equal(state.writes.filter(row=>row.path.endsWith('/run')&&row.body.action==='draft').length,0);assert.match(first.studentNotes,/My project A answer/);
+    });
+
+    await check('a delayed retry lookup cannot overwrite another project or launch an unintended request',async()=>{
+      const {page,state}=await fixture({terminalFailure:true});await createCourse(page);await createProject(page,'study',{title:'Retry project A'});await createProject(page,'study',{title:'Current project B'});const[first,second]=state.projects;
+      await page.locator('#learning-back-projects').click();await openSavedProject(page,first.id);state.failFirstRun=true;await page.locator('[data-run-action="study"]').click();await page.locator('#learning-retry').filter({hasText:'Start a new attempt'}).waitFor();const priorCalls=state.modelCalls,priorRuns=state.runCalls;
+      state.holdProjectId=first.id;const opening=page.waitForResponse(response=>new URL(response.url()).pathname==='/api/learning/projects/'+first.id&&response.request().method()==='GET');await page.locator('#learning-retry').click();await waitUntil(()=>typeof state.releaseProjectOpen==='function','The retry lookup did not start.');
+      await page.locator('#learning-back-projects').click();await openSavedProject(page,second.id);if(!await page.locator('.learning-brief').evaluate(node=>node.open))await page.locator('.learning-brief > summary').click();const privateNotes='New project B notes must survive a delayed project A retry lookup.';await page.locator('#learning-project-notes').fill(privateNotes);
+      state.releaseProjectOpen();await(await opening).finished();await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+      assert.equal(new URL(page.url()).searchParams.get('project'),second.id);assert.equal(await page.locator('#learning-project-title').innerText(),second.title);assert.equal(await page.locator('#learning-project-notes').inputValue(),privateNotes);assert.equal(state.modelCalls,priorCalls);assert.equal(state.runCalls,priorRuns,'An abandoned retry lookup must not execute an AI request');
+    });
+
+    await check('an in-flight delete keeps its confirmation modal open through Cancel and Escape until the exact deletion finishes',async()=>{
+      const {page,state}=await fixture();await createCourse(page);await createProject(page,'study',{title:'Delete project A'});await createProject(page,'study',{title:'Keep project B'});const[first,second]=state.projects;await page.locator('#learning-back-projects').click();await openSavedProject(page,first.id);
+      state.holdProjectDeleteId=first.id;await page.locator('#learning-delete-project').click();const deleted=page.waitForResponse(response=>new URL(response.url()).pathname==='/api/learning/projects/'+first.id&&response.request().method()==='DELETE');await page.locator('#learning-delete-confirm').click();await waitUntil(()=>typeof state.releaseProjectDelete==='function','The deletion did not start.');
+      assert.equal(state.projects.length,2);assert(await page.locator('#learning-delete-confirm').isDisabled());const cancel=page.locator('#learning-delete-dialog [data-close-dialog]');if(await cancel.isEnabled())await cancel.click();assert(await page.locator('#learning-delete-dialog').evaluate(node=>node.open));
+      await page.keyboard.press('Escape');await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(resolve)));assert(await page.locator('#learning-delete-dialog').evaluate(node=>node.open&&node.matches(':modal')));assert.equal(new URL(page.url()).searchParams.get('project'),first.id);assert.equal(state.projects.length,2);
+      state.releaseProjectDelete();await(await deleted).finished();await page.waitForFunction(()=>!document.getElementById('learning-delete-dialog').open);assert.deepEqual(state.projects.map(item=>item.id),[second.id]);await openSavedProject(page,second.id);assert.equal(await page.locator('#learning-project-title').innerText(),'Keep project B');
     });
 
     await check('course and project changes guard private follow-ups and discard them only after confirmation',async()=>{

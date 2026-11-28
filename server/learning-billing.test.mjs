@@ -7,12 +7,12 @@ import {reserveLearningRun,settleLearningRun,getLearningUsage,getLearningRunUsag
 const USER='sb-11111111-1111-4111-8111-111111111111',OTHER='sb-22222222-2222-4222-8222-222222222222';
 const origin='https://learning.synthetic.invalid',journal=JSON.parse(readFileSync(new URL('../drizzle/meta/_journal.json',import.meta.url),'utf8'));
 class LocalD1{
-  constructor(){this.queue=Promise.resolve();this.sqlite=new DatabaseSync(':memory:');for(const e of journal.entries)this.sqlite.exec(readFileSync(new URL('../drizzle/'+e.tag+'.sql',import.meta.url),'utf8'));}
+  constructor(maxMigration=Infinity){this.queue=Promise.resolve();this.sqlite=new DatabaseSync(':memory:');for(const e of journal.entries.filter(entry=>entry.idx<=maxMigration))this.sqlite.exec(readFileSync(new URL('../drizzle/'+e.tag+'.sql',import.meta.url),'utf8'));}
   prepare(sql){const q=this.sqlite.prepare(sql);return{bind:(...values)=>({first:async()=>q.get(...values)||null,all:async()=>({results:q.all(...values)}),run:async()=>({meta:{changes:Number(q.run(...values).changes)}})})};}
   async batch(statements){const job=this.queue.then(async()=>{this.sqlite.exec('BEGIN');try{const out=[];for(const s of statements)out.push(await s.run());this.sqlite.exec('COMMIT');return out;}catch(error){this.sqlite.exec('ROLLBACK');throw error;}});this.queue=job.catch(()=>{});return job;}
   row(table){return this.sqlite.prepare('SELECT * FROM '+table).get();}
 }
-function fixture(t,extra={}){const DB=new LocalD1();t.after(()=>DB.sqlite.close());return{DB,LEARNING_ENABLED:'1',LEARNING_PILOT_ENABLED:'1',PORTAL_USER:{id:USER},LEARNING_NOW:()=>Date.parse('2026-11-28T12:00:00Z'),...extra};}
+function fixture(t,extra={},maxMigration=Infinity){const DB=new LocalD1(maxMigration);t.after(()=>DB.sqlite.close());return{DB,LEARNING_ENABLED:'1',LEARNING_PILOT_ENABLED:'1',PORTAL_USER:{id:USER},LEARNING_NOW:()=>Date.parse('2026-11-28T12:00:00Z'),...extra};}
 const input=(extra={})=>({userId:USER,projectId:crypto.randomUUID(),requestId:crypto.randomUUID(),kind:'writing',action:'plan',maxCostMicroUsd:900000,...extra});
 const known={input_tokens:1000,output_tokens:100,cache_creation_input_tokens:0,cache_read_input_tokens:0};
 const settle=(env,run,extra={})=>settleLearningRun(env,{reservationId:run.id,userId:USER,model:'claude-sonnet-5-5',usage:known,succeeded:true,...extra});
@@ -258,7 +258,7 @@ test('0022 only adds telemetry columns and preserves pre-existing financial rows
   const legacy=db.prepare('SELECT * FROM learning_billing_runs WHERE id=?').get(id);assert.equal(legacy.actual_micro_usd,12345);assert.equal(legacy.request_id,request);assert.equal(legacy.workflow,'legacy');assert.equal(legacy.prompt_version,'legacy');assert.equal(legacy.cache_mode,'unknown');assert.equal(legacy.prefix_tokens,null);assert.equal(legacy.provider_duration_ms,null);assert.equal(legacy.ttft_ms,null);assert.equal(legacy.feedback_rating,null);assert.equal(legacy.feedback_updated_at,null);assert.equal(db.prepare('SELECT count(*) AS n FROM learning_billing_runs').get().n,1);
  }finally{db.close();}
 });
-test('0023 only adds legacy grant markers without resetting usage, paid units or financial receipts',()=>{
+test('0023 records legacy grant metadata without resetting usage, paid units or financial receipts',()=>{
  const db=new DatabaseSync(':memory:');try{
   for(const entry of journal.entries.filter(entry=>entry.idx<23))db.exec(readFileSync(new URL('../drizzle/'+entry.tag+'.sql',import.meta.url),'utf8'));
   db.prepare('INSERT INTO learning_billing_accounts(user_id,month,writing_remaining,study_remaining,updated_at) VALUES(?,?,?,?,?)').run(USER,'2026-11',0,6,1);
@@ -266,8 +266,39 @@ test('0023 only adds legacy grant markers without resetting usage, paid units or
   db.prepare("INSERT INTO learning_billing_orders(id,user_id,product_id,request_id,bucket,price_cents,currency,units,units_remaining,status,created_at,updated_at) VALUES(?,?,?,?,'writing',1500,'USD',1,1,'paid',1,2)").run(crypto.randomUUID(),USER,'writing-project',crypto.randomUUID());
   db.prepare("INSERT INTO learning_billing_runs(id,user_id,project_id,request_id,action,day,month,status,first_charge,reserved_micro_usd,actual_micro_usd,created_at,lease_until) VALUES(?,?,?,?,'plan','2026-11-27','2026-11','completed',1,900000,12345,1,2)").run(crypto.randomUUID(),USER,crypto.randomUUID(),crypto.randomUUID());
   const before=Object.fromEntries(['learning_billing_accounts','learning_billing_orders','learning_billing_runs'].map(table=>[table,db.prepare('SELECT * FROM '+table).all()]));
-  const migration=readFileSync(new URL('../drizzle/0023_learning_beta_allowance.sql',import.meta.url),'utf8');assert(!/\b(?:DROP|DELETE|UPDATE|CREATE TABLE)\b/i.test(migration));assert.equal((migration.match(/ALTER TABLE/g)||[]).length,2);db.exec(migration);
+  const migration=readFileSync(new URL('../drizzle/0023_learning_beta_allowance.sql',import.meta.url),'utf8');assert(!/\b(?:DROP|DELETE|CREATE TABLE)\b/i.test(migration));assert.equal((migration.match(/ALTER TABLE/g)||[]).length,2);assert.deepEqual([...migration.matchAll(/\bUPDATE\s+`([a-z_]+)`/g)].map(match=>match[1]),['learning_billing_accounts']);assert.match(migration,/SET `writing_granted` = 0, `study_granted` = 0/);db.exec(migration);
   for(const row of db.prepare('SELECT * FROM learning_billing_accounts').all()){assert.equal(row.writing_granted,1);assert.equal(row.study_granted,10);const {writing_granted,study_granted,...preserved}=row;assert.deepEqual({...preserved},{...before.learning_billing_accounts.find(account=>account.user_id===row.user_id)});}
   for(const table of ['learning_billing_orders','learning_billing_runs'])assert.deepEqual(db.prepare('SELECT * FROM '+table).all(),before[table]);
  }finally{db.close();}
+});
+test('0023 distinguishes never-granted legacy accounts from spent or provisional pilot history before beta reads',async t=>{
+ const env=fixture(t,{},22),db=env.DB.sqlite,cases={};
+ for(const name of ['neverReserved','paidOnly','failedNonPilot','spentPilot','failedPilot','pendingPilot','carryoverPilot']){
+  const id='sb-'+crypto.randomUUID();cases[name]={id};db.prepare('INSERT INTO learning_billing_accounts(user_id,month,writing_remaining,study_remaining,updated_at) VALUES(?,?,?,?,?)').run(id,'2026-11',0,0,1);
+ }
+ const seedRun=(name,{source='pilot',status='completed',firstCharge=1,month='2026-11',bucket='writing'}={})=>{
+  const id=cases[name].id,project=crypto.randomUUID(),run=crypto.randomUUID();
+  db.prepare("INSERT INTO learning_billing_projects(project_id,user_id,bucket,state,credit_source,credit_month,runs,updated_at) VALUES(?,?,?,'active',?,?,1,1)").run(project,id,bucket,source,month);
+  db.prepare("INSERT INTO learning_billing_runs(id,user_id,project_id,request_id,action,day,month,status,first_charge,credit_source,reserved_micro_usd,actual_micro_usd,created_at,lease_until) VALUES(?,?,?,?,'plan',?,?,?,?,?,1000,100,1,2)").run(run,id,project,crypto.randomUUID(),month+'-28',month,status,firstCharge,source);
+ };
+ seedRun('paidOnly',{source:'paid'});seedRun('failedNonPilot',{source:'paid',status:'failed'});
+ seedRun('spentPilot');for(let n=0;n<10;n++)seedRun('spentPilot',{bucket:'study'});
+ seedRun('failedPilot',{status:'failed'});seedRun('pendingPilot',{status:'reserved'});
+ seedRun('carryoverPilot',{month:'2026-10'});seedRun('carryoverPilot',{firstCharge:0});
+ db.prepare("INSERT INTO learning_billing_orders(id,user_id,product_id,request_id,bucket,price_cents,currency,units,units_remaining,status,amount_refunded,created_at,updated_at) VALUES(?,?,?,?,'study',900,'USD',50,37,'paid',0,1,2)").run(crypto.randomUUID(),cases.paidOnly.id,'study-pack',crypto.randomUUID());
+ db.prepare("INSERT INTO learning_billing_orders(id,user_id,product_id,request_id,bucket,price_cents,currency,units,units_remaining,status,amount_refunded,created_at,updated_at) VALUES(?,?,?,?,'writing',1500,'USD',1,0,'refunded',1500,1,2)").run(crypto.randomUUID(),cases.failedNonPilot.id,'writing-project',crypto.randomUUID());
+ const tables=['learning_billing_accounts','learning_billing_projects','learning_billing_runs','learning_billing_orders','learning_billing_days','learning_billing_user_days'],before=Object.fromEntries(tables.map(table=>[table,db.prepare('SELECT * FROM '+table).all()]));
+ const migration=readFileSync(new URL('../drizzle/0023_learning_beta_allowance.sql',import.meta.url),'utf8');db.exec(migration);
+ for(const table of tables.filter(table=>table!=='learning_billing_accounts'))assert.deepEqual(db.prepare('SELECT * FROM '+table).all(),before[table]);
+ const account=id=>db.prepare('SELECT * FROM learning_billing_accounts WHERE user_id=?').get(id);
+ for(const [name,{id}] of Object.entries(cases)){
+  const provenPilot=['spentPilot','failedPilot','pendingPilot'].includes(name),row=account(id),{writing_granted,study_granted,...preserved}=row;
+  assert.deepEqual({...preserved},{...before.learning_billing_accounts.find(value=>value.user_id===id)},name+' balance and timestamps remain unchanged');
+  assert.equal(writing_granted,provenPilot?1:0,name);assert.equal(study_granted,provenPilot?10:0,name);
+  const actorEnv={...env,PORTAL_USER:{id},LEARNING_PILOT_ENABLED:'0'};await getLearningUsage(actorEnv,id);assert.deepEqual(account(id),row,name+' stays unchanged while pilot is disabled');
+  actorEnv.LEARNING_PILOT_ENABLED='1';await Promise.all(Array.from({length:5},()=>getLearningUsage(actorEnv,id)));
+  assert.equal(account(id).writing_remaining,provenPilot?2:3,name);assert.equal(account(id).study_remaining,provenPilot?0:10,name);
+  const once={...account(id)};actorEnv.LEARNING_PILOT_ENABLED='0';await getLearningUsage(actorEnv,id);actorEnv.LEARNING_PILOT_ENABLED='1';await getLearningUsage(actorEnv,id);assert.deepEqual({...account(id)},once,name+' cannot receive the grant twice');
+ }
+ for(const table of tables.filter(table=>table!=='learning_billing_accounts'))assert.deepEqual(db.prepare('SELECT * FROM '+table).all(),before[table]);
 });

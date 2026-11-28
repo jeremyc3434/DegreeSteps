@@ -4,6 +4,17 @@ import {buildLearningReview} from './learning-review.mjs';
 import {checkLearningSources} from './learning-sources.mjs';
 import {analyzeWritingRevision} from './learning-writing-quality.mjs';
 
+test('ordinary word targets advise trimming excess without changing a minimum into a maximum',()=>{
+  const content=Array(150).fill('argument').join(' ');
+  for(const prompt of ['Write a 100-word essay.','Write 100 words.']){
+    const review=buildLearningReview({artifact:{action:'draft',content},project:{kind:'writing',prompt}});
+    const flag=review.flags.find(item=>item.kind==='word-count');assert(flag,prompt);assert.match(flag.message,/asks for 100 words/);assert(!/maximum|upper limit/.test(flag.message));
+    assert.equal(analyzeWritingRevision({artifact:{content,review}}).required,true);
+  }
+  const review=buildLearningReview({artifact:{action:'draft',content},project:{kind:'writing',prompt:'Write at least 100 words.'}});
+  assert(!review.flags.some(item=>item.kind==='word-count'));
+});
+
 test('APA and MLA reference headings in bold Markdown do not count toward the assignment body',()=>{
   const body=Array(100).fill('argument').join(' '),references=Array(200).fill('bibliographic').join(' ');
   for(const heading of ['**References**','__Works Cited__','### **References:**']){
@@ -30,7 +41,7 @@ test('word requirements preserve comma-formatted single targets and ranges',()=>
 test('rubric wins over prompt and input reading lengths are not output requirements',()=>{
   const result=review({artifact:draft(words(550)),project:{rubric:'Response length: at least 500 words.',prompt:'Read a 2,000-word article, then write a 1,000-word response.'}});
   assert.equal(result.expectedWordCount.min,500);assert.equal(result.expectedWordCount.source,'rubric');assert.equal(kind(result,'word-count').length,0);
-  const reading=review({artifact:draft(words(320)),project:{prompt:'Read a 2,000-word article, then write a 300-word response.'}});assert.equal(reading.expectedWordCount.min,300);assert.equal(kind(reading,'word-count').length,0);
+  const reading=review({artifact:draft(words(300)),project:{prompt:'Read a 2,000-word article, then write a 300-word response.'}});assert.equal(reading.expectedWordCount.min,300);assert.equal(kind(reading,'word-count').length,0);
 });
 
 test('only prompt and rubric define word requirements; pages and private notes do not',()=>{
