@@ -29,16 +29,21 @@ const PUBLIC_AI_ERRORS=new Set([
   'The AI did not finish the requested activity. Your earlier work is still saved.',
   'The AI could not finish a usable result. Your earlier work is still saved.',
   'The AI returned an incomplete response.',
+  'The AI returned a result that needs another attempt. Your saved work is intact.',
+  'The practice-question correction did not preserve the questions.',
   'The result included a source that could not be traced to this research. Your earlier work is still saved. Try again.',
 ]);
 
 export function betaErrorDetails(data={}){
   const out={},publicMessage=data.publicMessage||data.error;
   if(PUBLIC_AI_ERRORS.has(publicMessage))out.publicMessage=publicMessage;
-  if(VALIDATION_FIELDS.has(data.validationField))out.validationField=data.validationField;
-  if(VALIDATION_REASONS.has(data.validationReason))out.validationReason=data.validationReason;
+  for(const [field,reason,count,limit]of[['validationField','validationReason','validationCount','validationLimit'],['initialValidationField','initialValidationReason','initialValidationCount','initialValidationLimit']]){
+    if(VALIDATION_FIELDS.has(data[field]))out[field]=data[field];
+    if(VALIDATION_REASONS.has(data[reason]))out[reason]=data[reason];
+    for(const key of[count,limit])if(Number.isSafeInteger(data[key])&&data[key]>=0&&data[key]<=1000000)out[key]=data[key];
+  }
   if(['initial','repair'].includes(data.validationStage))out.validationStage=data.validationStage;
-  for(const key of['validationCount','validationLimit'])if(Number.isSafeInteger(data[key])&&data[key]>=0&&data[key]<=1000000)out[key]=data[key];
+  if(['time-budget','context-limit'].includes(data.correctionOutcome))out.correctionOutcome=data.correctionOutcome;
   if(['research','synthesis'].includes(data.providerPhase))out.providerPhase=data.providerPhase;
   if(['end_turn','max_tokens','pause_turn','stop_sequence','tool_use','refusal','model_context_window_exceeded','unknown'].includes(data.providerStopReason))out.providerStopReason=data.providerStopReason;
   return out;
