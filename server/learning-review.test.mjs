@@ -1,6 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {buildLearningReview} from './learning-review.mjs';
+import {checkLearningSources} from './learning-sources.mjs';
+import {analyzeWritingRevision} from './learning-writing-quality.mjs';
+
+test('APA and MLA reference headings in bold Markdown do not count toward the assignment body',()=>{
+  const body=Array(100).fill('argument').join(' '),references=Array(200).fill('bibliographic').join(' ');
+  for(const heading of ['**References**','__Works Cited__','### **References:**']){
+    const review=buildLearningReview({artifact:{action:'draft',content:body+'\n\n'+heading+'\n'+references},project:{kind:'writing',prompt:'Write approximately 100 words.'}});
+    assert.equal(review.wordCount,100,heading);
+    assert(!review.flags.some(flag=>flag.kind==='word-count'),heading);
+  }
+});
 
 const words=count=>Array.from({length:count},()=> 'word').join(' ');
 const draft=(content,extra={})=>({action:'draft',content,checks:[],sources:[],...extra});
@@ -88,6 +99,27 @@ test('known metadata issues are specific; absent optional source fields alone ar
 test('literal matching passages ask for attribution without claiming plagiarism',()=>{
   const result=review({artifact:draft('Some text.',{sourceChecks:{overlaps:[{sourceId:'S1',needsAttribution:true,needsQuotation:false,needsCitation:true}]}})});
   assert.equal(kind(result,'matching-passage').length,1);assert.match(kind(result,'matching-passage')[0].message,/nearby citation/);assert.doesNotMatch(kind(result,'matching-passage')[0].message,/plagiar/i);
+});
+
+test('eight short source matches cannot evict explicit length evidence from the bounded review',async()=>{
+  const passages=[
+    'Clear examples help learners connect abstract ideas with everyday choices',
+    'Small practice sessions give students frequent chances to apply concepts',
+    'Useful feedback identifies specific errors and suggests manageable next actions',
+    'Careful reading separates direct observations from assumptions about future outcomes',
+    'Comparing alternatives requires consistent definitions and attention to relevant constraints',
+    'Reliable records preserve important details for later comparison and review',
+    'Regular reflection helps students recognize progress and identify remaining questions',
+    'Simple checklists make complex projects easier to organize and complete'
+  ];
+  const sources=passages.map((excerpt,index)=>({id:'S'+(index+1),title:'Synthetic reading '+(index+1),url:'https://example.edu/reading-'+(index+1),excerpt}));
+  const content=passages.join('. ')+'.',sourceChecks=await checkLearningSources({content,sources,fetchSources:false});
+  assert.equal(sourceChecks.overlaps.length,8);assert(sourceChecks.overlaps.every(row=>row.wordCount>=8&&row.wordCount<=11));
+  const artifact=draft(content,{sources,sourceChecks}),project={kind:'writing',prompt:'Write at least 500 words.'},result=review({artifact,project});
+  assert.equal(result.flags.length,8);assert.equal(result.flags[0].kind,'word-count');assert.equal(kind(result,'matching-passage').length,7,'the existing cap omits just one attribution finding');
+  const analysis=analyzeWritingRevision({artifact,review:result});assert.equal(analysis.required,true);assert.equal(analysis.overlaps.length,0);assert.deepEqual(analysis.issues.map(issue=>issue.kind),['word-count']);
+  const higherPriority=review({artifact:{...artifact,sourceChecks:{...sourceChecks,unknownCitations:['S9']}},project:{...project,prompt:project.prompt+' Discuss your own experience.',studentNotes:''}});
+  assert.equal(higherPriority.flags.length,8);assert.deepEqual(higherPriority.flags.slice(0,3).map(flag=>flag.kind),['unknown-citation','personal-experience','word-count']);assert.equal(kind(higherPriority,'matching-passage').length,5);
 });
 
 test('specific human-judgment notes remain bounded while generic process boilerplate disappears',()=>{

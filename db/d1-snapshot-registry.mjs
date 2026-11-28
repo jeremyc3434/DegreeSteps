@@ -1320,6 +1320,14 @@ export const D1_SNAPSHOT_TABLES = Object.freeze([
       {
         "name": "updated_at",
         "type": "integer"
+      },
+      {
+        "name": "writing_granted",
+        "type": "integer"
+      },
+      {
+        "name": "study_granted",
+        "type": "integer"
       }
     ]
   },
@@ -3804,7 +3812,7 @@ export const D1_SNAPSHOT_SCHEMA = Object.freeze([
     "type": "table",
     "name": "learning_billing_accounts",
     "tbl_name": "learning_billing_accounts",
-    "sql": "CREATE TABLE `learning_billing_accounts` (\n\t`user_id` text PRIMARY KEY NOT NULL,\n\t`month` text NOT NULL,\n\t`writing_remaining` integer NOT NULL,\n\t`study_remaining` integer NOT NULL,\n\t`updated_at` integer NOT NULL,\n\tCONSTRAINT \"learning_account_units\" CHECK(\"learning_billing_accounts\".\"writing_remaining\">=0 AND \"learning_billing_accounts\".\"study_remaining\">=0)\n)"
+    "sql": "CREATE TABLE `learning_billing_accounts` (\n\t`user_id` text PRIMARY KEY NOT NULL,\n\t`month` text NOT NULL,\n\t`writing_remaining` integer NOT NULL,\n\t`study_remaining` integer NOT NULL,\n\t`updated_at` integer NOT NULL, `writing_granted` integer DEFAULT 1 NOT NULL, `study_granted` integer DEFAULT 10 NOT NULL,\n\tCONSTRAINT \"learning_account_units\" CHECK(\"learning_billing_accounts\".\"writing_remaining\">=0 AND \"learning_billing_accounts\".\"study_remaining\">=0)\n)"
   },
   {
     "type": "table",

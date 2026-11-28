@@ -24,17 +24,17 @@ test('disabled billing performs no storage access and cannot enable purchases',a
  assert.equal((await handleLearningBilling(request('checkout',{method:'POST'}),env)).status,404);assert.equal(touched,false);
 });
 test('pilot is monthly and verified-account scoped; absent payment setup stays disabled',async t=>{
- const env=fixture(t);const u=await getLearningUsage(env,USER);assert.equal(u.projectsRemaining,1);assert.equal(u.studySessionsRemaining,10);assert.equal(u.period,'2026-11');
+ const env=fixture(t);const u=await getLearningUsage(env,USER);assert.equal(u.projectsRemaining,3);assert.equal(u.studySessionsRemaining,10);assert.equal(u.period,'2026-11');
  await assert.rejects(()=>getLearningUsage(env,OTHER),e=>e.status===401);
  const status=await(await handleLearningBilling(request('status'),env)).json();assert.equal(status.paymentsEnabled,false);assert.equal(status.products[0].priceCents,1500);assert.equal(status.products[1].priceCents,900);
- const first=input(),run=await reserveLearningRun(env,first);assert.equal((await getLearningUsage(env,USER)).projectsRemaining,0);await settle(env,run);
- assert.equal((await getLearningUsage(env,USER)).projectsRemaining,0);
- env.LEARNING_NOW=()=>Date.parse('2026-12-01T12:00:00Z');assert.equal((await getLearningUsage(env,USER)).projectsRemaining,1);
+ const first=input(),run=await reserveLearningRun(env,first);assert.equal((await getLearningUsage(env,USER)).projectsRemaining,2);await settle(env,run);
+ assert.equal((await getLearningUsage(env,USER)).projectsRemaining,2);
+ env.LEARNING_NOW=()=>Date.parse('2026-12-01T12:00:00Z');assert.equal((await getLearningUsage(env,USER)).projectsRemaining,3);
 });
 test('one project consumes one unit, includes scoped follow-ups and limits successful steps',async t=>{
  const env=fixture(t),start=input(),one=await reserveLearningRun(env,start);await settle(env,one);
  for(let n=1;n<12;n++){const run=await reserveLearningRun(env,{...start,requestId:crypto.randomUUID(),action:'review'});await settle(env,run);}
- assert.equal((await getLearningUsage(env,USER)).projectsRemaining,0);assert.equal(env.DB.row('learning_billing_projects').runs,12);
+ assert.equal((await getLearningUsage(env,USER)).projectsRemaining,2);assert.equal(env.DB.row('learning_billing_projects').runs,12);
  await assert.rejects(()=>reserveLearningRun(env,{...start,requestId:crypto.randomUUID(),action:'draft'}),e=>e.code==='project_limit');
  assert.equal(env.DB.row('learning_billing_days').actual_micro_usd,12*3000);
 });
@@ -47,20 +47,20 @@ test('D1 active-project fence blocks concurrency independently of private projec
  await assert.rejects(()=>reserveLearningRun(env,{...start,projectId:crypto.randomUUID()}),e=>e.code==='request_conflict');
  assert.equal(env.DB.row('learning_billing_user_days').calls,1);
 });
-test('simultaneous request IDs reserve at most one project and never overspend pilot credit',async t=>{
- const env=fixture(t),a=input(),b=input();const result=await Promise.allSettled([reserveLearningRun(env,a),reserveLearningRun(env,b)]);
+test('simultaneous request IDs reserve at most three projects and never overspend pilot credit',async t=>{
+ const env=fixture(t),result=await Promise.allSettled(Array.from({length:5},()=>reserveLearningRun(env,input())));
  // The mock serializes complete atomic batches, matching the deployed single-writer boundary.
- assert.equal(result.filter(r=>r.status==='fulfilled').length,1);assert.equal(env.DB.row('learning_billing_accounts').writing_remaining,0);
- assert.equal(env.DB.sqlite.prepare('SELECT count(*) AS n FROM learning_billing_runs').get().n,1);
+ assert.equal(result.filter(r=>r.status==='fulfilled').length,3);assert.equal(result.filter(r=>r.status==='rejected'&&r.reason.code==='allowance_exhausted').length,2);assert.equal(env.DB.row('learning_billing_accounts').writing_remaining,0);
+ assert.equal(env.DB.sqlite.prepare('SELECT count(*) AS n FROM learning_billing_runs').get().n,3);
 });
 test('known failure refunds a new project unit and retains actual spend; settlement is idempotent',async t=>{
  const env=fixture(t),run=await reserveLearningRun(env,input());await settle(env,run,{succeeded:false});
- assert.equal((await getLearningUsage(env,USER)).projectsRemaining,1);assert.equal(env.DB.row('learning_billing_days').actual_micro_usd,3000);assert.equal(env.DB.row('learning_billing_days').reserved_micro_usd,0);
- await settle(env,run,{succeeded:false});assert.equal((await getLearningUsage(env,USER)).projectsRemaining,1);assert.equal(env.DB.row('learning_billing_days').actual_micro_usd,3000);
+ assert.equal((await getLearningUsage(env,USER)).projectsRemaining,3);assert.equal(env.DB.row('learning_billing_days').actual_micro_usd,3000);assert.equal(env.DB.row('learning_billing_days').reserved_micro_usd,0);
+ await settle(env,run,{succeeded:false});assert.equal((await getLearningUsage(env,USER)).projectsRemaining,3);assert.equal(env.DB.row('learning_billing_days').actual_micro_usd,3000);
 });
 test('unknown usage and unknown model retain the conservative reservation instead of reporting zero',async t=>{
  const env=fixture(t),run=await reserveLearningRun(env,input());const out=await settle(env,run,{usage:{...known,unknown:true},succeeded:false});
- assert.equal(out.costMicroUsd,900000);assert.equal(out.estimated,true);assert.equal((await getLearningUsage(env,USER)).projectsRemaining,1);
+ assert.equal(out.costMicroUsd,900000);assert.equal(out.estimated,true);assert.equal((await getLearningUsage(env,USER)).projectsRemaining,3);
  const owner=await(await handleLearningBilling(request('owner-summary'),{...env,LEARNING_OWNER_AUTHORIZED:true})).json();assert.equal(owner.usage.unreconciledRuns,1);assert.equal(owner.usage.costMicroUsd,900000);assert.equal(owner.usage.confirmedCostMicroUsd,0);assert.equal(owner.usage.estimatedCostMicroUsd,900000);
  const pricing=learningBillingInternals();assert.equal(pricing.costOf('unknown-model',{...known},123456).costMicroUsd,123456);
  assert.equal(pricing.costOf('claude-sonnet-5-5',{...known,input_tokens:-1},456).costMicroUsd,1000);
@@ -68,7 +68,7 @@ test('unknown usage and unknown model retain the conservative reservation instea
 });
 test('a delayed older-month request cannot move the account period backward and regrant pilot credit',async t=>{
  const env=fixture(t);await getLearningUsage(env,USER);env.LEARNING_NOW=()=>Date.parse('2026-12-01T12:00:00Z');await getLearningUsage(env,USER);
- const run=await reserveLearningRun(env,input());await settle(env,run);assert.equal((await getLearningUsage(env,USER)).projectsRemaining,0);
+ for(let n=0;n<3;n++)await settle(env,await reserveLearningRun(env,input()));assert.equal((await getLearningUsage(env,USER)).projectsRemaining,0);
  env.LEARNING_NOW=()=>Date.parse('2026-11-30T23:59:59Z');await getLearningUsage(env,USER);
  assert.equal(env.DB.row('learning_billing_accounts').month,'2026-12');assert.equal(env.DB.row('learning_billing_accounts').writing_remaining,0);
 });
@@ -77,6 +77,14 @@ test('preflight caps include all outstanding reservations and release unused spe
  await assert.rejects(()=>reserveLearningRun(env,input({kind:'study',maxCostMicroUsd:350000})),e=>e.code==='spend_limit');
  await settle(env,run);const study=await reserveLearningRun(env,input({kind:'study',maxCostMicroUsd:350000}));assert.equal(study.status,'reserved');
  assert.equal(env.DB.row('learning_billing_days').reserved_micro_usd,350000);assert.equal(env.DB.row('learning_billing_days').actual_micro_usd,3000);
+});
+test('expanded beta retains the default four-dollar account and ten-dollar global daily reservation caps',async t=>{
+ const env=fixture(t);assert.deepEqual(learningBillingInternals().limits(env),{dailyMicroUsdCap:10000000,accountDailyMicroUsdCap:4000000,maxRunsPerProject:12,maxCallsPerDay:50});
+ await reserveLearningRun(env,input({maxCostMicroUsd:3000000}));
+ await assert.rejects(()=>reserveLearningRun(env,input({kind:'study',action:'study',maxCostMicroUsd:2000000})),e=>e.code==='spend_limit');
+ for(const id of [OTHER,'sb-33333333-3333-4333-8333-333333333333'])await reserveLearningRun({...env,PORTAL_USER:{id}},input({userId:id,maxCostMicroUsd:3000000}));
+ const fourth='sb-44444444-4444-4444-8444-444444444444';await assert.rejects(()=>reserveLearningRun({...env,PORTAL_USER:{id:fourth}},input({userId:fourth,maxCostMicroUsd:2000000})),e=>e.code==='spend_limit');
+ assert.equal(env.DB.row('learning_billing_days').reserved_micro_usd,9000000);assert.equal(env.DB.sqlite.prepare('SELECT count(*) AS n FROM learning_billing_runs').get().n,3);
 });
 test('expired in-flight work is reconciled conservatively before retry and still respects spend caps',async t=>{
  const env=fixture(t),start=input();await reserveLearningRun(env,start);env.LEARNING_NOW=()=>Date.parse('2026-11-28T12:11:00Z');
@@ -91,6 +99,53 @@ test('daily call guard also bounds repeated failures that would otherwise restor
  const env=fixture(t);for(let i=0;i<50;i++){const run=await reserveLearningRun(env,input({kind:'study',maxCostMicroUsd:1}));await settle(env,run,{usage:{input_tokens:0,output_tokens:0},succeeded:false});}
  await assert.rejects(()=>reserveLearningRun(env,input({kind:'study',maxCostMicroUsd:1})),e=>e.code==='spend_limit');
  assert.equal((await getLearningUsage(env,USER)).studySessionsRemaining,10);
+});
+test('beta supports all three assignment tools and all three study tools with independent bounded balances',async t=>{
+ const env=fixture(t);
+ for(const kind of ['writing','discussion','presentation','study','quiz','flashcards'])await settle(env,await reserveLearningRun(env,input({kind,action:kind==='writing'?'plan':kind,maxCostMicroUsd:3000000})));
+ const balance=await getLearningUsage(env,USER);assert.equal(balance.projectsRemaining,0);assert.equal(balance.studySessionsRemaining,7);assert.equal(balance.followUpsPerProject,12);
+ await assert.rejects(()=>reserveLearningRun(env,input()),e=>e.code==='allowance_exhausted');
+ for(let n=0;n<7;n++)await settle(env,await reserveLearningRun(env,input({kind:'study',action:'study',maxCostMicroUsd:1000})),{usage:{input_tokens:0,output_tokens:0}});
+ assert.equal((await getLearningUsage(env,USER)).studySessionsRemaining,0);await assert.rejects(()=>reserveLearningRun(env,input({kind:'flashcards',action:'flashcards'})),e=>e.code==='allowance_exhausted');
+});
+test('legacy spent allowance receives only the two-project upgrade and preserves study, spend and paid balances',async t=>{
+ const env=fixture(t);env.DB.sqlite.prepare('INSERT INTO learning_billing_accounts(user_id,month,writing_remaining,study_remaining,updated_at) VALUES(?,?,?,?,?)').run(USER,'2026-11',0,7,1);
+ const {order,input:receipt}=await paidOrder(env);await grantLearningPaidOrder(env,receipt);
+ env.DB.sqlite.prepare('INSERT INTO learning_billing_user_days(user_id,day,actual_micro_usd,reserved_micro_usd,calls) VALUES(?,?,?,?,?)').run(USER,'2026-11-28',12345,2000,4);
+ const before=env.DB.row('learning_billing_orders'),responses=await Promise.all(Array.from({length:16},()=>getLearningUsage(env,USER)));
+ assert(responses.every(value=>value.projectsRemaining===3&&value.studySessionsRemaining===7));
+ const account=env.DB.row('learning_billing_accounts');assert.equal(account.writing_remaining,2);assert.equal(account.writing_granted,3);assert.equal(account.study_remaining,7);assert.equal(account.study_granted,10);
+ assert.deepEqual(env.DB.row('learning_billing_orders'),before);assert.equal(before.id,order.id);assert.deepEqual(responses[0].dailySpend,{day:'2026-11-28',costMicroUsd:12345,reservedMicroUsd:2000,calls:4});
+});
+test('concurrent legacy upgrades and reservations cannot manufacture more than the two additional units',async t=>{
+ const env=fixture(t);env.DB.sqlite.prepare('INSERT INTO learning_billing_accounts(user_id,month,writing_remaining,study_remaining,updated_at) VALUES(?,?,?,?,?)').run(USER,'2026-11',0,10,1);
+ const results=await Promise.allSettled([...Array.from({length:5},()=>reserveLearningRun(env,input({maxCostMicroUsd:1000}))),...Array.from({length:8},()=>getLearningUsage(env,USER))]);
+ assert.equal(results.slice(0,5).filter(value=>value.status==='fulfilled').length,2);assert.equal(results.slice(0,5).filter(value=>value.status==='rejected'&&value.reason.code==='allowance_exhausted').length,3);
+ assert(results.slice(5).every(value=>value.status==='fulfilled'));const row=env.DB.row('learning_billing_accounts');assert.equal(row.writing_remaining,0);assert.equal(row.writing_granted,3);assert.equal(row.study_remaining,10);
+ assert.equal(env.DB.sqlite.prepare('SELECT count(*) AS n FROM learning_billing_runs').get().n,2);assert.equal((await getLearningUsage(env,USER)).projectsRemaining,0);
+});
+test('disabled pilot never upgrades legacy credits and toggling cannot restore spent monthly units',async t=>{
+ const env=fixture(t,{LEARNING_PILOT_ENABLED:'0'});env.DB.sqlite.prepare('INSERT INTO learning_billing_accounts(user_id,month,writing_remaining,study_remaining,updated_at) VALUES(?,?,?,?,?)').run(USER,'2026-11',0,7,1);
+ const initial={...env.DB.row('learning_billing_accounts')};assert.equal((await getLearningUsage(env,USER)).projectsRemaining,0);
+ await assert.rejects(()=>reserveLearningRun(env,input()),e=>e.code==='allowance_exhausted');let row=env.DB.row('learning_billing_accounts');assert.equal(row.writing_remaining,0);assert.equal(row.writing_granted,1);assert.equal(row.study_remaining,7);assert.equal(row.study_granted,10);
+ env.LEARNING_PILOT_ENABLED='1';assert.equal((await getLearningUsage(env,USER)).projectsRemaining,2);for(let n=0;n<2;n++)await settle(env,await reserveLearningRun(env,input()));
+ for(let n=0;n<3;n++){env.LEARNING_PILOT_ENABLED='0';assert.equal((await getLearningUsage(env,USER)).projectsRemaining,0);await assert.rejects(()=>reserveLearningRun(env,input()),e=>e.code==='allowance_exhausted');env.LEARNING_PILOT_ENABLED='1';assert.equal((await getLearningUsage(env,USER)).projectsRemaining,0);}
+ row=env.DB.row('learning_billing_accounts');assert.equal(row.writing_granted,3);assert.equal(row.study_remaining,initial.study_remaining);
+});
+test('a new account created while pilot is disabled receives its monthly grant once after enablement',async t=>{
+ const env=fixture(t,{LEARNING_PILOT_ENABLED:'0'});assert.equal((await getLearningUsage(env,USER)).projectsRemaining,0);assert.equal(env.DB.row('learning_billing_accounts'),undefined);
+ await assert.rejects(()=>reserveLearningRun(env,input()),e=>e.code==='allowance_exhausted');let row=env.DB.row('learning_billing_accounts');assert.equal(row.writing_granted,0);assert.equal(row.study_granted,0);
+ env.LEARNING_PILOT_ENABLED='1';const balance=await getLearningUsage(env,USER);assert.equal(balance.projectsRemaining,3);assert.equal(balance.studySessionsRemaining,10);
+ await settle(env,await reserveLearningRun(env,input()));env.LEARNING_PILOT_ENABLED='0';await assert.rejects(()=>reserveLearningRun(env,input()),e=>e.code==='allowance_exhausted');env.LEARNING_PILOT_ENABLED='1';assert.equal((await getLearningUsage(env,USER)).projectsRemaining,2);row=env.DB.row('learning_billing_accounts');assert.equal(row.writing_granted,3);assert.equal(row.study_granted,10);
+});
+test('new months replace only pilot allowance once and stale requests or old refunds cannot add units',async t=>{
+ const env=fixture(t),old=await reserveLearningRun(env,input());env.LEARNING_NOW=()=>Date.parse('2026-12-01T00:00:00Z');
+ await Promise.all(Array.from({length:8},()=>getLearningUsage(env,USER)));assert.equal(env.DB.row('learning_billing_accounts').writing_remaining,3);
+ await settle(env,old,{succeeded:false});assert.equal((await getLearningUsage(env,USER)).projectsRemaining,3);
+ for(let n=0;n<3;n++)await settle(env,await reserveLearningRun(env,input()));assert.equal((await getLearningUsage(env,USER)).projectsRemaining,0);
+ env.LEARNING_NOW=()=>Date.parse('2026-11-30T23:59:59Z');await assert.rejects(()=>reserveLearningRun(env,input()),e=>e.code==='allowance_exhausted');assert.equal(env.DB.row('learning_billing_accounts').month,'2026-12');assert.equal(env.DB.row('learning_billing_accounts').writing_granted,3);
+ env.LEARNING_NOW=()=>Date.parse('2026-12-02T00:00:00Z');assert.equal((await getLearningUsage(env,USER)).projectsRemaining,0);
+ env.LEARNING_NOW=()=>Date.parse('2027-01-01T00:00:00Z');const january=await getLearningUsage(env,USER);assert.equal(january.projectsRemaining,3);assert.equal(january.studySessionsRemaining,10);
 });
 async function paidOrder(env,productId='writing-project'){
  const order=await createLearningPaymentOrder(env,{userId:USER,productId,requestId:crypto.randomUUID()});
@@ -201,5 +256,18 @@ test('0022 only adds telemetry columns and preserves pre-existing financial rows
   const id=crypto.randomUUID(),project=crypto.randomUUID(),request=crypto.randomUUID();db.prepare("INSERT INTO learning_billing_runs(id,user_id,project_id,request_id,action,day,month,status,first_charge,reserved_micro_usd,actual_micro_usd,created_at,lease_until) VALUES(?,?,?,?,?,'2026-11-27','2026-11','completed',1,900000,12345,1,2)").run(id,USER,project,request,'study');
   const migration=readFileSync(new URL('../drizzle/0022_learning_cache_telemetry.sql',import.meta.url),'utf8');assert(!/\b(?:DROP|DELETE|UPDATE|CREATE TABLE)\b/i.test(migration));db.exec(migration);
   const legacy=db.prepare('SELECT * FROM learning_billing_runs WHERE id=?').get(id);assert.equal(legacy.actual_micro_usd,12345);assert.equal(legacy.request_id,request);assert.equal(legacy.workflow,'legacy');assert.equal(legacy.prompt_version,'legacy');assert.equal(legacy.cache_mode,'unknown');assert.equal(legacy.prefix_tokens,null);assert.equal(legacy.provider_duration_ms,null);assert.equal(legacy.ttft_ms,null);assert.equal(legacy.feedback_rating,null);assert.equal(legacy.feedback_updated_at,null);assert.equal(db.prepare('SELECT count(*) AS n FROM learning_billing_runs').get().n,1);
+ }finally{db.close();}
+});
+test('0023 only adds legacy grant markers without resetting usage, paid units or financial receipts',()=>{
+ const db=new DatabaseSync(':memory:');try{
+  for(const entry of journal.entries.filter(entry=>entry.idx<23))db.exec(readFileSync(new URL('../drizzle/'+entry.tag+'.sql',import.meta.url),'utf8'));
+  db.prepare('INSERT INTO learning_billing_accounts(user_id,month,writing_remaining,study_remaining,updated_at) VALUES(?,?,?,?,?)').run(USER,'2026-11',0,6,1);
+  db.prepare('INSERT INTO learning_billing_accounts(user_id,month,writing_remaining,study_remaining,updated_at) VALUES(?,?,?,?,?)').run(OTHER,'2026-12',1,9,2);
+  db.prepare("INSERT INTO learning_billing_orders(id,user_id,product_id,request_id,bucket,price_cents,currency,units,units_remaining,status,created_at,updated_at) VALUES(?,?,?,?,'writing',1500,'USD',1,1,'paid',1,2)").run(crypto.randomUUID(),USER,'writing-project',crypto.randomUUID());
+  db.prepare("INSERT INTO learning_billing_runs(id,user_id,project_id,request_id,action,day,month,status,first_charge,reserved_micro_usd,actual_micro_usd,created_at,lease_until) VALUES(?,?,?,?,'plan','2026-11-27','2026-11','completed',1,900000,12345,1,2)").run(crypto.randomUUID(),USER,crypto.randomUUID(),crypto.randomUUID());
+  const before=Object.fromEntries(['learning_billing_accounts','learning_billing_orders','learning_billing_runs'].map(table=>[table,db.prepare('SELECT * FROM '+table).all()]));
+  const migration=readFileSync(new URL('../drizzle/0023_learning_beta_allowance.sql',import.meta.url),'utf8');assert(!/\b(?:DROP|DELETE|UPDATE|CREATE TABLE)\b/i.test(migration));assert.equal((migration.match(/ALTER TABLE/g)||[]).length,2);db.exec(migration);
+  for(const row of db.prepare('SELECT * FROM learning_billing_accounts').all()){assert.equal(row.writing_granted,1);assert.equal(row.study_granted,10);const {writing_granted,study_granted,...preserved}=row;assert.deepEqual({...preserved},{...before.learning_billing_accounts.find(account=>account.user_id===row.user_id)});}
+  for(const table of ['learning_billing_orders','learning_billing_runs'])assert.deepEqual(db.prepare('SELECT * FROM '+table).all(),before[table]);
  }finally{db.close();}
 });

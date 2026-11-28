@@ -3,7 +3,9 @@ import {sql} from 'drizzle-orm';
 
 // Billing metadata only. Prompts, sources, syllabi and artifacts live in private Postgres.
 export const learningBillingAccounts=sqliteTable('learning_billing_accounts',{
-  userId:text('user_id').primaryKey(),month:text('month').notNull(),writingRemaining:integer('writing_remaining').notNull(),studyRemaining:integer('study_remaining').notNull(),updatedAt:integer('updated_at').notNull()
+  userId:text('user_id').primaryKey(),month:text('month').notNull(),writingRemaining:integer('writing_remaining').notNull(),studyRemaining:integer('study_remaining').notNull(),updatedAt:integer('updated_at').notNull(),
+  // Defaults conservatively mark legacy monthly grants without restoring spent units.
+  writingGranted:integer('writing_granted').notNull().default(1),studyGranted:integer('study_granted').notNull().default(10)
 },t=>[check('learning_account_units',sql`${t.writingRemaining}>=0 AND ${t.studyRemaining}>=0`)]);
 export const learningBillingDays=sqliteTable('learning_billing_days',{
   day:text('day').primaryKey(),actualMicroUsd:integer('actual_micro_usd').notNull().default(0),reservedMicroUsd:integer('reserved_micro_usd').notNull().default(0)

@@ -65,7 +65,7 @@ test('new workspace never persists raw course materials or fabricates payment ac
   const ui=readFileSync(new URL('./dist/learn.js','file://'+__filename),'utf8'),transport=readFileSync(new URL('./dist/learning-client.js','file://'+__filename),'utf8');
   for(const source of [ui,transport])assert(!/\b(?:localStorage|sessionStorage|indexedDB)\s*[.(]/.test(source));
   assert(!/paid\s*[:=]\s*true|payment_status\s*[:=]/.test(ui));assert.match(ui,/requestId:request\.requestId/);
-  const html=readFileSync(new URL('./dist/learn.html','file://'+__filename),'utf8');assert.match(html,/noindex,nofollow,noarchive/);assert.match(html,/type="url"/);assert.match(html,/Source checks cover supplied passages/);
+  const html=readFileSync(new URL('./dist/learn.html','file://'+__filename),'utf8');assert.match(html,/noindex,nofollow,noarchive/);assert.match(html,/type="url"/);assert.match(html,/Source checks cover the passages we could read/);
 });
 
 const feedbackProject='11111111-1111-4111-8111-111111111111',feedbackRequest='22222222-2222-4222-8222-222222222222';

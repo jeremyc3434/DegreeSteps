@@ -1,0 +1,2 @@
+ALTER TABLE `learning_billing_accounts` ADD `writing_granted` integer DEFAULT 1 NOT NULL;--> statement-breakpoint
+ALTER TABLE `learning_billing_accounts` ADD `study_granted` integer DEFAULT 10 NOT NULL;

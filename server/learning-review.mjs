@@ -13,7 +13,7 @@ function hash(value){let out=2166136261;for(const char of value){out^=char.charC
 function citationIds(text){const found=new Set();for(const match of text.matchAll(/\[\s*S\d{1,4}(?:\s*[,;]\s*S\d{1,4})*\s*\]/gi))for(const item of match[0].match(/S\d{1,4}/gi)||[]){const id=sourceId(item);if(id)found.add(id);}return found;}
 function unprotected(text){return text.replace(/```[^\n]*\n[\s\S]*?```/g,' ').replace(/`[^`\n]*`/g,' ').replace(/^\s*>[^\n]*(?:\n\s*>[^\n]*)*/gm,' ').replace(/“[^”\n]*”|"[^"\n]*"/g,' ');}
 function bodyText(text){
-  const marker=/^\s*(?:#{1,6}\s*)?(?:references|works cited|bibliography)\s*:?\s*$/im.exec(text);
+  const marker=/^\s*(?:#{1,6}\s*)?(?:(?:\*\*|__)\s*)?(?:references|works cited|bibliography)\s*:?\s*(?:\*\*|__)?\s*$/im.exec(text);
   return marker?text.slice(0,marker.index):text;
 }
 function wordCount(text){return(bodyText(text).replace(/\[\s*S\d{1,4}(?:\s*[,;]\s*S\d{1,4})*\s*\]/gi,'').match(/[\p{L}\p{N}]+(?:['’\-][\p{L}\p{N}]+)*/gu)||[]).length;}
@@ -181,7 +181,10 @@ export function buildLearningReview({artifact={},project={},course={},format={},
     if(approximateTarget&&count>Math.floor(requirement.min*1.05))add('word-count','review','The draft has '+show(count)+' words; the '+requirement.source+' targets about '+show(requirement.min)+' words.','Trim the main draft toward the approximate '+show(requirement.min)+'-word target; it is '+show(count-requirement.min)+' words above that target.','result',[],'long');
   }
   for(const check of list(artifact.checks)){const specific=specificModelCheck(check,project);if(specific&&!duplicatesEstablishedGap(specific,flags,format))add('human-judgment','review','Review note: '+specific.detail,'Address this specific point in the draft or add the missing information, then review it again.','result',[],hash(specific.label+'|'+specific.detail));}
-  const rank={blocking:0,input:1,review:2};flags.sort((a,b)=>rank[a.severity]-rank[b.severity]);
+  // Keep explicit length evidence available to the bounded writing revision even
+  // when every source contributes an attribution flag. Higher severities stay
+  // first; all other equal-priority findings retain their insertion order.
+  const rank={blocking:0,input:1,review:2};flags.sort((a,b)=>rank[a.severity]-rank[b.severity]||Number(b.kind==='word-count')-Number(a.kind==='word-count'));
   const visible=flags.slice(0,MAX_FLAGS);
   return{status:visible.length?'needs-review':'ready-for-student-review',flags:visible,...(count!==null?{wordCount:count}:{}),...(requirement?{expectedWordCount:{min:requirement.min,max:requirement.max,source:requirement.source}}:{})};
 }

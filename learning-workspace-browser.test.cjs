@@ -24,13 +24,15 @@ async function screenshot(page, name) {
   await page.evaluate(() => window.scrollTo({ top: 0, left: 0, behavior: 'instant' }));
   await page.screenshot({ path: path.join(screenshotRoot, name), fullPage: true });
 }
-async function fixture({ signedIn = true, enabled = true, width = 1440, failFirstRun = false, terminalFailure = false, injectedContent = false, delayFeedback = false, failFeedback = false, assignmentFormat = null, reviewFlags = [] } = {}) {
+async function fixture({ signedIn = true, enabled = true, width = 1440, failFirstRun = false, terminalFailure = false, injectedContent = false, delayFeedback = false, failFeedback = false, delayProjectSave = false, assignmentFormat = null, reviewFlags = [] } = {}) {
   const context = await browser.newContext({ viewport: { width, height: width < 600 ? 844 : 1100 }, acceptDownloads: true });
   contexts.push(context);
   const page = await context.newPage();
   page.setDefaultTimeout(8000);
   page.on('pageerror', error => errors.push(error.message));
-  const state = { writes: [], reads: [], courses: [], projects: [], runs: new Map(), runCalls: 0, modelCalls: 0, failFirstRun, holdFeedback: delayFeedback, feedbackFailures: failFeedback ? 1 : 0 };
+  const state = { writes: [], reads: [], courses: [], projects: [], runs: new Map(), runCalls: 0, modelCalls: 0, failFirstRun, holdFeedback: delayFeedback, holdProjectSave: delayProjectSave, feedbackFailures: failFeedback ? 1 : 0 };
+  const betaUsage={projectsRemaining:3,studyQuestionsRemaining:10,studySessionsRemaining:10,followUpsPerProject:12,label:'Free beta · monthly limits'};
+  const disabledPaymentProducts=[{id:'writing-project',name:'Writing project',priceCents:1500,currency:'USD',description:'One assignment project with related follow-ups.'},{id:'study-pack',name:'50 study questions',priceCents:900,currency:'USD',description:'Study activities with related follow-ups.'}];
   await context.route('**/*', async route => {
     const request = route.request(), url = new URL(request.url());
     if (url.origin !== origin) return route.abort('blockedbyclient');
@@ -47,8 +49,9 @@ async function fixture({ signedIn = true, enabled = true, width = 1440, failFirs
     if (data) state.writes.push({ path: p, method, body: copy(data), headers: request.headers() }); else state.reads.push(p);
     if (p === '/api/auth/session' || p === '/api/portal/session') return json({ user: signedIn ? { id: 'sb-11111111-1111-4111-8111-111111111111', alias: 'Avery', displayName: 'Avery' } : null, authConfigured: true });
     if (p === '/api/auth/status') return json({ configured: true, providers: ['email', 'google'] });
-    if (p === '/api/learning/status') return json({ enabled, signedIn, authenticated: signedIn, user: signedIn ? { id: 'sb-11111111-1111-4111-8111-111111111111', displayName: 'Avery' } : null, storageReady: true, aiConfigured: true, kinds: ['writing', 'study', 'quiz', 'flashcards', 'presentation', 'discussion'], actions: ['plan', 'draft', 'review', 'study', 'quiz', 'flashcards', 'presentation', 'discussion'], limits: { courses: 30, projects: 100, syllabus: 24000, prompt: 12000 }, billing: { checkoutEnabled: false, available: true, trial: true }, allowances: { writingProjects: { remaining: 2, total: 2 }, studyQuestions: { remaining: 50, total: 50 } } });
-    if (p.startsWith('/api/learning/billing')) return json({ checkoutEnabled: false, paymentsEnabled: false, pilotEnabled: true, enabled: true, available: true, preview: true, currency: 'usd', products: [], usage: { projectsRemaining: 2, studyQuestionsRemaining: 50 }, balances: { writingProjects: 2, studyQuestions: 50 }, message: 'Payments are not enabled. No payment is required for this preview.' });
+    if (p === '/api/learning/status') return json({ enabled, signedIn, authenticated: signedIn, user: signedIn ? { id: 'sb-11111111-1111-4111-8111-111111111111', displayName: 'Avery' } : null, storageReady: true, aiConfigured: true, kinds: ['writing', 'study', 'quiz', 'flashcards', 'presentation', 'discussion'], actions: ['plan', 'draft', 'review', 'study', 'quiz', 'flashcards', 'presentation', 'discussion'], limits: { courses: 50, projects: 100, syllabus: 24000, prompt: 12000 }, usage:copy(betaUsage) });
+    if (p === '/api/learning/billing/status') return json({ checkoutEnabled: false, paymentsEnabled: false, pilotEnabled: true, enabled: true, currency: 'USD', products:copy(disabledPaymentProducts), usage:copy(betaUsage), message:'All six tools are included in the free beta.' });
+    if (p.startsWith('/api/learning/billing/')) return json({error:'Purchases are not available during the beta.',code:'payments_disabled'},503);
     if (!signedIn && p.startsWith('/api/learning/')) return json({ error: 'Sign in to open your private course workspace.', code: 'sign_in_required' }, 401);
     if (p === '/api/learning/courses' && method === 'GET') return json({ items: copy(state.courses) });
     if (p === '/api/learning/courses' && method === 'POST') {
@@ -94,7 +97,7 @@ async function fixture({ signedIn = true, enabled = true, width = 1440, failFirs
         const response = { item: copy(item), action: data.action, runUsage:{requestId:data.requestId,workflow:item.kind==='study'&&data.action==='study'?'learning-homework':'learning-'+item.kind,feedback:{rating:null,reason:null},inputTokens:987654,cacheReadTokens:123456}, usage: { inputTokens: 400, outputTokens: 200 }, remaining: { writingProjects: 1, studyQuestions: 49 } };
         state.runs.set(data.requestId, response); return json(response);
       }
-      if (method === 'PATCH') { if (data.revision !== item.revision) return json({ error: 'Refresh the saved assignment before continuing.', code: 'revision_conflict' }, 409); Object.assign(item, data, { revision: item.revision + 1 }); }
+      if (method === 'PATCH') { if(state.holdProjectSave){state.holdProjectSave=false;await new Promise(resolve=>{state.releaseProjectSave=resolve;});}if (data.revision !== item.revision) return json({ error: 'Refresh the saved assignment before continuing.', code: 'revision_conflict' }, 409); Object.assign(item, data, { revision: item.revision + 1 }); }
       if (method === 'DELETE') { state.projects = state.projects.filter(project => project !== item); return json({ deleted: true }); }
       return json({ item: copy(item),runUsage:copy(state.runs.get(item.lastRunId)?.runUsage||null) });
     }
@@ -113,17 +116,18 @@ async function fixture({ signedIn = true, enabled = true, width = 1440, failFirs
   await page.goto(origin + '/learn.html', { waitUntil: 'networkidle' });
   return { context, page, state };
 }
-async function createCourse(page) {
+async function createCourse(page,title='Business 101') {
   await page.locator('#learning-add-course').click();
-  await page.locator('#learning-course-form [name="title"]').fill('Business 101');
+  await page.locator('#learning-course-form [name="title"]').fill(title);
   await page.locator('#learning-course-form [name="provider"]').fill('Example College');
   await page.locator('#learning-course-form [name="syllabus"]').fill('Business 101. Assignment: recommend a workplace policy and support it with evidence. Final assessment: June 20.');
   await page.locator('#learning-course-save').click();
-  await page.locator('#learning-course-title').filter({ hasText: 'Business 101' }).waitFor();
+  await page.locator('#learning-course-title').filter({ hasText: title }).waitFor();
 }
-async function createProject(page, kind = 'writing') {
+async function createProject(page, kind = 'writing', {direct=false}={}) {
   if (await page.locator('#learning-project-view').isVisible()) await page.locator('#learning-back-projects').click();
-  await page.locator('#learning-new-project').click();
+  await page.locator(direct?'[data-new-kind="'+kind+'"]':'#learning-new-project').click();
+  if(direct)assert.equal(await page.locator('#learning-project-form [name="kind"]').inputValue(),kind,'Direct tool entry must preselect its own activity');
   await page.locator('#learning-project-form [name="kind"]').selectOption(kind);
   await page.locator('#learning-project-form [name="title"]').fill(kind === 'writing' ? 'Workplace policy recommendation' : 'Business concepts ' + kind);
   await page.locator('#learning-project-form [name="prompt"]').fill('Recommend a workplace policy. Compare an alternative and support the recommendation with the course reading.');
@@ -138,6 +142,13 @@ async function createProject(page, kind = 'writing') {
   }
   if (kind === 'writing') await screenshot(page, 'degreesteps-learning-' + page.viewportSize().width + '.png');
 }
+async function decideUnsaved(page,accept,action){
+  const waiting=page.waitForEvent('dialog'),trigger=action(),dialog=await waiting;
+  assert.equal(dialog.type(),'confirm');assert.match(dialog.message(),/unsaved changes.*discard/i);
+  await (accept?dialog.accept():dialog.dismiss());await trigger;
+}
+async function waitUntil(predicate,label){const deadline=Date.now()+8000;while(!predicate()){assert(Date.now()<deadline,label);await new Promise(resolve=>setTimeout(resolve,10));}}
+async function openSavedProject(page,id){const pending=page.waitForResponse(response=>new URL(response.url()).pathname==='/api/learning/projects/'+id&&response.request().method()==='GET');await page.locator('[data-open-project="'+id+'"]').click();assert.equal((await pending).status(),200);await page.waitForFunction(id=>new URL(location.href).searchParams.get('project')===id,id);await page.locator('#learning-project-view').waitFor();}
 
 (async () => {
   try {
@@ -150,6 +161,75 @@ async function createProject(page, kind = 'writing') {
       assert(!await page.locator('#learning-workspace').isVisible());
       assert.equal(state.writes.filter(write => write.path.startsWith('/api/learning/')).length, 0);
       assert.equal(state.reads.filter(p => p === '/api/learning/courses').length, 0);
+    });
+
+    await check('free beta clearly explains shared limits and never shows prices or checkout even when products are returned',async()=>{
+      const {page,state}=await fixture();await page.locator('#learning-more-help').waitFor();
+      assert.equal(await page.locator('#learning-beta-label').innerText(),'Free beta');
+      const usage=await page.locator('#learning-usage').innerText();assert.match(usage,/3 assignment projects available/);assert.match(usage,/10 study activities available/);assert.match(usage,/up to 12 AI steps per project/);assert(!/50 (?:questions|study)/i.test(usage));
+      await page.locator('#learning-more-help').click();await page.locator('#learning-billing-dialog').waitFor();
+      const modal=await page.locator('#learning-billing-dialog').innerText();assert.match(modal,/Your free beta/);assert.match(modal,/No payment details needed/);assert.match(modal,/All six tools/);assert.match(modal,/shared across papers, discussion posts and presentations/);assert.match(modal,/homework help, practice quizzes and flashcards/);
+      assert(!/\$\s*(?:15|9)\b|continue to checkout|secure checkout|50 study questions/i.test(modal));assert.equal(await page.locator('[data-buy-product]').count(),0);
+      assert.equal(await page.locator('#learning-billing-dialog a[href="/privacy/#course-workspace"]').count(),1);assert.equal(await page.locator('#learning-billing-dialog a[href="/help.html"]').count(),1);
+      await page.locator('#learning-refresh-billing').click();assert.equal(await page.locator('[data-buy-product]').count(),0);assert(!state.writes.some(row=>row.path.includes('/checkout')));
+      await page.locator('#learning-billing-dialog [data-close-dialog]').click();
+    });
+
+    await check('all six course cards start the matching tool directly and remain readable on desktop and phone',async()=>{
+      for(const width of[1440,390]){
+        const {page,state}=await fixture({width});await createCourse(page);
+        const cards=page.locator('[data-new-kind]');assert.equal(await cards.count(),6);assert.deepEqual((await cards.evaluateAll(nodes=>nodes.map(node=>node.dataset.newKind))).sort(),['discussion','flashcards','presentation','quiz','study','writing']);
+        for(const card of await cards.all()){assert(await card.isVisible());const box=await card.boundingBox();assert(box.width>=120&&box.height>=44);}
+        assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Course overview overflows at '+width);
+        await screenshot(page,'degreesteps-learning-course-overview-'+width+'.png');
+        if(width===1440){for(const kind of['writing','study','quiz','flashcards','discussion','presentation'])await createProject(page,kind,{direct:true});assert.deepEqual(state.projects.map(project=>project.kind),['writing','study','quiz','flashcards','discussion','presentation']);assert.equal(state.projects.length,6);assert(!state.writes.some(row=>row.path.includes('/checkout')));}
+      }
+    });
+
+    await check('unsaved notes can be kept, discarded or saved before leaving and refreshing the project',async()=>{
+      const {page,state}=await fixture();await createCourse(page);await createProject(page,'writing');const first=state.projects[0],original=first.studentNotes;
+      await page.locator('.learning-brief > summary').click();await page.locator('#learning-project-notes').fill('Unsaved recommendation that must survive cancelling navigation.');
+      await decideUnsaved(page,false,()=>page.locator('#learning-back-projects').click());assert(await page.locator('#learning-project-view').isVisible());assert.match(await page.locator('#learning-project-notes').inputValue(),/survive cancelling/);assert.equal(first.studentNotes,original);
+      const reads=state.reads.length;await decideUnsaved(page,false,()=>page.locator('#learning-refresh').click());assert.equal(state.reads.length,reads,'Cancelled refresh must not replace private edits');
+      await page.locator('#learning-save-notes').click();await page.waitForFunction(()=>document.getElementById('learning-status').textContent.includes('changes are saved'));
+      assert.match(first.studentNotes,/survive cancelling/);await page.locator('#learning-back-projects').click();await openSavedProject(page,first.id);
+      if(!await page.locator('.learning-brief').evaluate(node=>node.open))await page.locator('.learning-brief > summary').click();
+      await page.locator('#learning-project-notes').fill('Discard this accidental edit.');await decideUnsaved(page,true,()=>page.locator('#learning-back-projects').click());
+      await openSavedProject(page,first.id);assert.match(await page.locator('#learning-project-notes').inputValue(),/survive cancelling/);assert(!first.studentNotes.includes('accidental edit'));
+    });
+
+    await check('saving notes retains development answers, follow-ups and newer edits while a save is pending',async()=>{
+      const {page,state}=await fixture({delayProjectSave:true});await createCourse(page);await createProject(page,'writing');
+      const answer='I recommend shared service hours because customers need predictable access while employees need flexibility.',followup='Please retain this follow-up until I choose to send it.';
+      await page.locator('[data-question-answer]').first().fill(answer);await page.locator('#learning-followup').fill(followup);await page.locator('.learning-brief > summary').click();
+      await page.locator('#learning-project-notes').fill('The notes submitted by the first save.');await page.locator('#learning-save-notes').click();
+      await waitUntil(()=>typeof state.releaseProjectSave==='function','The synthetic save did not start.');
+      await page.locator('#learning-project-notes').fill('A newer edit entered while the save is pending.');state.releaseProjectSave();
+      await page.waitForFunction(()=>document.getElementById('learning-status').textContent.includes('changes are saved'));
+      assert.equal(state.projects[0].studentNotes,'The notes submitted by the first save.');assert.equal(await page.locator('#learning-project-notes').inputValue(),'A newer edit entered while the save is pending.');assert.equal(await page.locator('[data-question-answer]').first().inputValue(),answer);assert.equal(await page.locator('#learning-followup').inputValue(),followup);
+      await decideUnsaved(page,false,()=>page.locator('#learning-back-projects').click());
+      const saving=page.waitForResponse(response=>response.url().includes('/api/learning/projects/')&&response.request().method()==='PATCH'&&response.status()===200);await page.locator('#learning-save-notes').click();await(await saving).finished();await page.waitForFunction(()=>document.getElementById('learning-status').textContent.includes('changes are saved'));
+      assert.equal(await page.locator('[data-question-answer]').first().inputValue(),answer);assert.equal(await page.locator('#learning-followup').inputValue(),followup);
+      await page.locator('#learning-build-draft').click();await page.locator('#learning-result-content').filter({hasText:'The student recommends'}).waitFor();assert.match(state.projects[0].studentNotes,/shared service hours/);assert.equal(await page.locator('#learning-followup').inputValue(),'');
+    });
+
+    await check('course and project changes guard private follow-ups and discard them only after confirmation',async()=>{
+      const {page,state}=await fixture();await createCourse(page);await createProject(page,'study');const first=state.projects[0];await createProject(page,'study');const second=state.projects[1];
+      await page.locator('#learning-followup').fill('PRIVATE FIRST QUESTION pending for this project only.');await decideUnsaved(page,false,()=>page.locator('#learning-back-projects').click());assert.match(await page.locator('#learning-followup').inputValue(),/PRIVATE FIRST/);
+      await decideUnsaved(page,true,()=>page.locator('#learning-back-projects').click());await openSavedProject(page,first.id);assert.equal(await page.locator('#learning-followup').inputValue(),'');
+      await createCourse(page,'Accounting 102');const otherCourse=state.courses[1];await page.locator('[data-open-course="'+first.courseId+'"]').click();await openSavedProject(page,second.id);
+      await page.locator('#learning-followup').fill('PRIVATE SECOND FOLLOWUP must stay in this project.');await decideUnsaved(page,false,()=>page.locator('[data-open-course="'+otherCourse.id+'"]').click());assert.equal(await page.locator('#learning-project-title').innerText(),second.title);assert.match(await page.locator('#learning-followup').inputValue(),/PRIVATE SECOND/);
+      await decideUnsaved(page,true,()=>page.locator('[data-open-course="'+otherCourse.id+'"]').click());await page.locator('#learning-course-title').filter({hasText:'Accounting 102'}).waitFor();await page.locator('[data-open-course="'+first.courseId+'"]').click();await openSavedProject(page,second.id);assert.equal(await page.locator('#learning-followup').inputValue(),'');
+      assert(!state.writes.filter(row=>row.path.endsWith('/run')).some(row=>/PRIVATE (?:FIRST|SECOND)/.test(row.body.message||'')),'Unsubmitted follow-ups must never be sent in another project');
+    });
+
+    await check('browser reload protects an unsubmitted follow-up and only discards it after native confirmation',async()=>{
+      const {page,state}=await fixture();await createCourse(page);await createProject(page,'study');const originalCalls=state.modelCalls;
+      await page.locator('#learning-followup').fill('A private follow-up I have not submitted yet.');
+      const waiting=page.waitForEvent('dialog'),reloading=page.reload({waitUntil:'networkidle'}).then(()=>true,()=>false),cancel=await waiting;
+      assert.equal(cancel.type(),'beforeunload');await cancel.dismiss();await reloading;assert.equal(await page.locator('#learning-followup').inputValue(),'A private follow-up I have not submitted yet.');
+      const accepted=page.waitForEvent('dialog'),reload=page.reload({waitUntil:'networkidle'}),discard=await accepted;assert.equal(discard.type(),'beforeunload');await discard.accept();await reload;
+      await page.locator('#learning-project-view').waitFor();assert.equal(await page.locator('#learning-followup').inputValue(),'');assert.equal(state.modelCalls,originalCalls,'Reloading does not rerun AI or send an unsubmitted question');
     });
 
     await check('course, syllabus and a student-led writing project remain saved across reload', async () => {
