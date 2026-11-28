@@ -102,6 +102,7 @@ const learningApi=(()=>{
     return safeArtifact(parsed,action);
   }
   function artifactText(artifact){return[artifact.content,artifact.summary,artifact.nextStep,...artifact.questions.flatMap(q=>[q.question,q.why]),...artifact.checks.flatMap(q=>[q.label,q.detail]),...artifact.quiz.flatMap(q=>[q.question,...q.choices,q.explanation]),...artifact.flashcards.flatMap(q=>[q.front,q.back]),...artifact.slides.flatMap(q=>[q.title,...q.bullets,q.speakerNotes])].join('\n');}
+  function deliverableText(artifact){return[artifact.content,...artifact.quiz.flatMap(q=>[q.question,...q.choices,q.explanation]),...artifact.flashcards.flatMap(q=>[q.front,q.back]),...artifact.slides.flatMap(q=>[q.title,...q.bullets,q.speakerNotes])].join('\n');}
   function sourceMismatch(checked){fail(502,'The result included a source that could not be traced to this research. Your earlier work is still saved. Try again.','source_mismatch',{validationField:'citations',validationReason:'unknown_source',validationCount:Math.min(1000000,checked.unknownCitations.length+checked.unknownSourceURLs.length),validationLimit:0});}
   function retrievedSourceChecks(checked,verified){
     // Only the in-memory objects minted by this run's real retrieval can supply
@@ -283,8 +284,15 @@ const learningApi=(()=>{
     async function checkAndDecorate(candidate){
       const generatedText=artifactText(candidate);
       if(generatedText.length>100000)fail(502,'The result is too large to check reliably in one step. Your earlier work is still saved.','result_too_large');
-      const checked=await checkLearningSources({content:generatedText,sources:resolved,fetchSources:false,verifiedSourceIds:verified.map(source=>source.id)},env);
-      if(checked.unknownCitations.length||checked.unknownSourceURLs.length)sourceMismatch(checked);
+      const sourceCheckInput={sources:resolved,fetchSources:false,verifiedSourceIds:verified.map(source=>source.id)};
+      const allTextChecks=await checkLearningSources({content:generatedText,...sourceCheckInput},env);
+      if(allTextChecks.unknownCitations.length||allTextChecks.unknownSourceURLs.length)sourceMismatch(allTextChecks);
+      // A draft's review notes can quote wording that was already removed from
+      // the paper. Keep the whole response's source-identity hard gate above,
+      // but compare the deliverable itself before flagging paper attribution
+      // or spending the single writing correction. Structured work remains in
+      // that comparison; this does not change the other workflows' scope.
+      const checked=project.kind==='writing'&&action==='draft'?await checkLearningSources({content:deliverableText(candidate),...sourceCheckInput},env):allTextChecks;
       candidate.sources=evidence.map(source=>({id:source.id,url:source.url,title:source.title,excerpt:source.excerpt,origin:source.origin,retrievalStatus:source.retrievalStatus,onlineEvidence:source.onlineEvidence}));
       candidate.sourceChecks={...retrievedSourceChecks(checked,verified),research:{performed:researchNeeded,required:studyResearchRequired,reusedSources:cached.filter(source=>provenURLs.has(source.url)).length,searches:usage.server_tool_use?.web_search_requests||0,returnedSources:discoveries.length,retrievedSources:evidence.length,excludedSources,rejectedSources}};
       candidate.assignmentFormat=assignmentFormat;

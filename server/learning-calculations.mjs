@@ -114,6 +114,44 @@ function lessonLines(value){
   if(typeof value!=='string')return[];const result=[];let code=false;
   for(const raw of value.slice(0,48000).split(/\r?\n/)){if(/^\s*```/.test(raw)){code=!code;continue;}if(code)continue;const line=plainLine(raw);if(/^(?:(?:new|extra|optional|additional|your)\s+)?(?:practice|try it|try this|exercise|challenge|common mistakes|student(?:'s)? (?:attempt|example))\b/i.test(line))break;if(raw.trim())result.push(raw);if(result.length>=160)break;}return result;
 }
+function practiceClaims(value,field,addIssue){
+  // A separate practice equation must use its own proof, never the main
+  // answer. This intentionally covers only short, explicitly labeled Solve
+  // blocks. Ambiguous exercises, student mistakes and unsupported notation
+  // remain outside this small checker; absence of a conflict is no certificate.
+  if(typeof value!=='string')return;
+  const lines=value.slice(0,48000).split(/\r?\n/).slice(0,240),label=/^(?:(?:new|extra|optional|additional)\s+)?practice(?:\s+(?:problem|question|exercise))?\s*:\s*(.*)$/i;
+  let code=false,blocks=0;
+  for(let index=0;index<lines.length&&blocks<4;index++){
+    const raw=lines[index];if(/^\s*```/.test(raw)){code=!code;continue;}if(code||/^\s*[>"“‘]/.test(raw))continue;
+    const match=label.exec(plainLine(raw));if(!match)continue;blocks++;
+    const pieces=[match[1]];let quoted=false;
+    for(let next=index+1;next<lines.length&&next<=index+8;next++){
+      const line=lines[next];if(!line.trim()||/^\s*(?:```|#{1,6}\s)/.test(line)||label.test(plainLine(line)))break;
+      if(/^\s*[>"“‘]/.test(line)){quoted=true;break;}pieces.push(plainLine(line));
+    }
+    const section=pieces.join('\n').trim();
+    if(quoted||section.length>4000||/\b(?:wrong|incorrect|mistakes?|errors?|student|suppose|if|false|not correct)\b|\byour (?:answer|solution|attempt)\b|\bnot (?:the )?(?:answer|solution|result)\b/i.test(section))continue;
+    const instruction=/^(?:please\s+)?solve(?:\s+(?:the|this))?(?:\s+(?:linear\s+)?equation)?\s*[:,]?\s*/i.exec(section);if(!instruction)continue;
+    const afterInstruction=section.slice(instruction[0].length),equationPart=/^([0-9xX\s.+*/()=−×÷-]{3,512})(?=$|[^0-9xX\s.+*/()=−×÷-])/.exec(afterInstruction);if(!equationPart)continue;
+    const equation=equationPart[1].trim().replace(/\.$/,'').trim(),practice=getLearningCalculation({project:{prompt:equation}}),proof=proofs.get(practice);if(!proof)continue;
+    const rest=afterInstruction.slice(equationPart[1].length);
+    if(/["“”`]|(?:^|[\s([{])['‘]/.test(rest))continue;
+    // A second problem or derivation is ambiguous here. Only explicit numeric
+    // answer claims may contain another equals sign in this narrow block.
+    if(/\b(?:solve|and|or)\b[^\n.;]{0,100}=/i.test(rest)||rest.replace(new RegExp('\\bx\\s*=\\s*'+NUMBER,'gi'),'').includes('='))continue;
+    const answerPattern=new RegExp('\\b(?:(?:correct(?:ed)?|final)\\s+){0,2}(?:answer|solution|result)(?:\\s+is)?\\s*[:=]?\\s*(?:x\\s*(?:=|is|equals)\\s*)?('+NUMBER+')(?!\\d|\\.\\d|/)','gi');
+    for(const claim of rest.matchAll(answerPattern)){
+      const near=rest.slice(Math.max(0,claim.index-20),claim.index+claim[0].length+25);if(/\b(?:about|approximately|approx|roughly|rounded)\b|≈/i.test(near))continue;
+      const stated=readClaim(claim[1]);if(stated&&!same(stated,proof.solution))addIssue(field+'.practice',claim[0],'x = '+practice.solution,'For the separate practice equation '+practice.equation+', exact arithmetic gives x = '+practice.solution+'; the stated practice answer disagrees.');
+    }
+    const checkPattern=new RegExp('\\bboth sides (?:are|equal|evaluate to|give)\\s*('+NUMBER+')(?!\\d|\\.\\d|/)','gi');
+    for(const claim of rest.matchAll(checkPattern)){
+      const near=rest.slice(Math.max(0,claim.index-20),claim.index+claim[0].length+25);if(/\b(?:about|approximately|approx|roughly|rounded)\b|≈/i.test(near))continue;
+      const stated=readClaim(claim[1]);if(stated&&!same(stated,proof.leftValue))addIssue(field+'.practice',claim[0],practice.leftValue,'For the separate practice equation '+practice.equation+', substituting x = '+practice.solution+' gives '+practice.leftValue+' on each original side; the stated practice check disagrees.');
+    }
+  }
+}
 export function findLearningCalculationConflicts({artifact={},calculation}={}){
   const proof=proofs.get(calculation);if(!proof)return[];const issues=[],seen=new Set();let statedAnswers=0;
   const addIssue=(field,claim,expected,message)=>{const key=field+'|'+claim+'|'+expected;if(!seen.has(key)&&issues.length<6){seen.add(key);issues.push({field,claim,expected,message});}};
@@ -126,6 +164,7 @@ export function findLearningCalculationConflicts({artifact={},calculation}={}){
       const checkPattern=new RegExp('\\bboth sides (?:are|equal|evaluate to|give)\\s*('+NUMBER+')(?!\\d|\\.\\d|/)','gi');
       for(const match of plain.matchAll(checkPattern)){if(/\b(?:about|approximately|approx|roughly|rounded)\b|≈/i.test(plain.slice(Math.max(0,match.index-15),match.index+match[0].length+20)))continue;const value=readClaim(match[1]);if(value&&!same(value,proof.leftValue))addIssue(field,match[0],calculation.leftValue,'The '+field+' says '+match[0]+', but substituting x = '+calculation.solution+' gives '+calculation.leftValue+' on each original side.');}
     }
+    practiceClaims(artifact[field],field,addIssue);
   }
   if(!statedAnswers)addIssue('content','No checkable exact solution stated','x = '+calculation.solution,'The response does not state a checkable exact solution for the supported equation. Supply x = '+calculation.solution+' and the original-side substitution check.');
   return issues;
