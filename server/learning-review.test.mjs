@@ -154,6 +154,46 @@ test('approximate word targets tolerate five percent while hard limits remain st
   for(const prompt of['Write at least 2,500 words.','Write exactly 2,500 words.','Write 2,500–2,700 words.'])assert.equal(kind(review({artifact:draft(words(2490)),project:{prompt}}),'word-count').length,1,prompt);
 });
 
+test('approximate targets advise trimming beyond five percent without inventing a hard maximum',()=>{
+  const project={rubric:'Write about 2,500 words.'};
+  assert.equal(kind(review({artifact:draft(words(2625)),project}),'word-count').length,0);
+  for(const count of[2626,2914]){
+    const result=review({artifact:draft(words(count)),project}),flag=kind(result,'word-count')[0];
+    assert.equal(flag.severity,'review');assert.equal(flag.target,'result');assert.match(flag.message,/targets about 2,500/);assert.match(flag.nextAction,/Trim.*approximate 2,500-word target/);assert.doesNotMatch(flag.message+' '+flag.nextAction,/upper limit|maximum|at least|must/);assert.equal(result.expectedWordCount.max,null);
+  }
+  assert.equal(kind(review({artifact:draft(words(2914)),project:{prompt:'Write at least 2,500 words.'}}),'word-count').length,0,'a stated minimum does not imply a maximum');
+});
+
+test('writing review retains length, matched passages and truncation while removing generic metadata and attributed opinion chores',()=>{
+  const studentNotes='I recommend a reorder-point policy with safety stock while supplier lead times remain unreliable. My reasoning is that preventing stockouts matters more than minimizing every unit of inventory, but excessive stock also ties up cash. I would compare demand variation, holding costs, delivery times and the cost of lost sales before choosing reorder levels. I see just-in-time as more suitable if supplier reliability improves. The fictional case does not provide enough numeric inputs for a trustworthy optimized order quantity.';
+  const artifact=draft(words(2914),{sourceChecks:{overlaps:Array.from({length:5},(_,i)=>({sourceId:'S'+(i+1),needsAttribution:true,needsQuotation:true,needsCitation:false}))},checks:[
+    {label:'Evidence scope',status:'review',detail:'All retrieved passages are marked claimSupportVerified false and contentCurrencyVerified false. Read the sources before final submission to confirm each cited claim.'},
+    {label:'Passage completeness',status:'review',detail:'S1, S4 and S5 excerpts are cut off. The draft avoids claims beyond the visible text, and no safety-stock formula is stated.'},
+    {label:'Reasoning',status:'review',detail:"The claim that stockouts outweigh holding costs is presented as the student's reasoning. No source establishes it."}
+  ]});
+  const result=review({artifact,project:{kind:'writing',rubric:'Write about 2,500 words.',studentNotes}});
+  assert.equal(kind(result,'matching-passage').length,5);assert.equal(kind(result,'word-count').length,1);assert.equal(kind(result,'human-judgment').length,1);assert.match(kind(result,'human-judgment')[0].message,/S1, S4 and S5.*cut off/);assert.equal(result.flags.length,7);assert(!result.flags.some(flag=>/claimSupportVerified|contentCurrencyVerified|No source establishes it/.test(flag.message)));
+});
+
+test('internal evidence metadata does not hide specific unsupported statistics, bad references or truncated passages',()=>{
+  const result=review({artifact:draft('A working draft.',{checks:[
+    {label:'Factual evidence',status:'review',detail:'claimSupportVerified is false. The claim that stockouts cause 80% of lost sales is not supported by the retrieved passage.'},
+    {label:'Reference accuracy',status:'review',detail:'contentCurrencyVerified is false. Reference Smith (2024) has an invented DOI and is not an established source.'},
+    {label:'Source completeness',status:'review',detail:'claimSupportVerified is false; S4 was truncated before the relevant table.'},
+    {label:'Authorship',status:'review',detail:'claimSupportVerified is false. S2 attributes authorship to Harris, but the retrieved page names Green.'},
+    {label:'Publication date',status:'review',detail:'S2 claims a 2099 publication date; contentCurrencyVerified is false.'}
+  ]})});
+  assert.equal(kind(result,'human-judgment').length,5);assert(result.flags.some(flag=>flag.message.includes('80%')));assert(result.flags.some(flag=>flag.message.includes('invented DOI')));assert(result.flags.some(flag=>flag.message.includes('truncated')));assert(result.flags.some(flag=>flag.message.includes('names Green')));assert(result.flags.some(flag=>flag.message.includes('2099 publication date')));
+});
+
+test('student-view exception requires matching notes and does not excuse unsupported empirical claims',()=>{
+  const check={label:'Reasoning',status:'review',detail:"The claim that stockouts outweigh holding costs is presented as the student's reasoning. No source establishes it."};
+  for(const studentNotes of['','My recommendation concerns staff training and customer service.'])assert.equal(kind(review({artifact:draft('An argument.',{checks:[check]}),project:{studentNotes}}),'human-judgment').length,1);
+  const statistic={...check,detail:"The claim that stockouts cost 80% more than holding costs is presented as the student's reasoning. No source establishes it."};
+  const result=review({artifact:draft('An argument.',{checks:[statistic]}),project:{studentNotes:'I think stockouts cost 80% more than holding costs.'}});
+  assert.equal(kind(result,'human-judgment').length,1);assert.match(kind(result,'human-judgment')[0].message,/80%/);
+});
+
 test('known length and research gaps replace duplicate model warnings without asking for an unrequested style',()=>{
   const artifact=draft(words(2222),{sources:[],sourceChecks:{research:{required:true,performed:true,retrievedSources:0}},checks:[
     {label:'Approximate word count',status:'review',detail:'The draft is likely somewhat under the requested 2,500-word length and should be expanded.'},

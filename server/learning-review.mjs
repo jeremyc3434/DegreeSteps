@@ -53,10 +53,37 @@ function requiresPersonalExperience(project){
   return false;
 }
 
-function specificModelCheck(check){
+function isGenericEvidenceMetadata(detail){
+  if(!/\b(?:claimSupportVerified|contentCurrencyVerified)\b/i.test(detail))return false;
+  // Internal receipt booleans describe an intentionally unverified scope, not
+  // a discovered defect. Only discard receipt-only boilerplate: an additional
+  // substantive sentence, named source or claim must remain reviewable.
+  const receiptWords=/\b(?:all|every|the|retrieved|source|sources|passage|passages|evidence|are|is|marked|flagged|as|and|has|have|false|both|metadata|fields|set|to|not|verified|been)\b/gi;
+  const reminderWords=/\b(?:please|read|review|check|verify|confirm|the|your|all|every|each|sources|source|passages|passage|citations|citation|cited|claims|claim|before|final|submission|submitting|use|to|and)\b/gi;
+  return detail.split(/[.;](?:\s|$)/).filter(part=>part.trim()).every(part=>{
+    const metadata=/\b(?:claimSupportVerified|contentCurrencyVerified)\b/i.test(part);
+    if(!metadata&&!/^\s*(?:please )?(?:read|review|check|verify|confirm)\b/i.test(part))return false;
+    return !part.replace(/\b(?:claimSupportVerified|contentCurrencyVerified)\b/gi,'').replace(metadata?receiptWords:reminderWords,'').replace(/[\s,:=.!()]/g,'');
+  });
+}
+
+function isAttributedStudentView(detail,project){
+  const notes=clean(project?.studentNotes,12000);
+  if(!notes||!/\b(?:presented|framed|identified|expressed|offered|described) as (?:the )?(?:student['’]s|your|their) (?:own )?(?:reasoning|viewpoint|opinion|recommendation|judgment|interpretation)\b/i.test(detail)||!/\bno source (?:establishes|supports|proves|verifies) (?:it|this(?: view|opinion|recommendation)?)\b/i.test(detail))return false;
+  // This exception covers a clearly attributed view, not an unverified factual
+  // premise, statistic, named reference or a contradiction in the argument.
+  if(/\d|\b(?:S[1-9]\d*|doi|isbn|empirical|statistic\w*|measured|observed|false|incorrect|contradict\w*|fabricated|invented|truncat\w*)\b|https?:\/\/|[“"][^”"\n]{6,}[”"]/i.test(detail))return false;
+  const common=new Set(['claim','claims','student','reasoning','viewpoint','opinion','recommendation','judgment','interpretation','source','sources','establishes','supports','proves','verifies','presented','framed','identified','expressed','offered','described','their','there','which','about','would','should','because','before']);
+  const terms=text=>new Set((text.toLowerCase().match(/[a-z]{4,}/g)||[]).filter(word=>!common.has(word)));
+  const noteTerms=terms(notes),shared=[...terms(detail)].filter(word=>noteTerms.has(word));
+  return shared.length>=2;
+}
+
+function specificModelCheck(check,project){
   if(!check||!['review','missing'].includes(check.status))return null;
   const label=clean(check.label,100),detail=clean(check.detail,260);
   if(!detail||detail.length<12)return null;
+  if(isGenericEvidenceMetadata(detail)||isAttributedStudentView(detail,project))return null;
   // A learner need not complete a newly offered practice exercise before the
   // already answered assignment can be useful or ready for their review.
   if(/^student(?:'s)? (?:attempt|answer|response)/i.test(label)&&/\bpractice\b/i.test(label+' '+detail))return null;
@@ -146,12 +173,14 @@ export function buildLearningReview({artifact={},project={},course={},format={},
 
   if(requiresPersonalExperience(project)&&!clean(project.studentNotes,12000))add('personal-experience','input','The assignment asks for your own experience, but your notes are still blank.','Add your actual example or viewpoint in your notes so the work can reflect it without inventing a biography.','notes',[],'notes');
   if(requirement&&count!==null&&artifact.action!=='plan'){
-    const lowerBound=requirement.approximate&&requirement.kind==='target'?Math.ceil(requirement.min*0.95):requirement.min;
+    const approximateTarget=requirement.approximate&&requirement.kind==='target';
+    const lowerBound=approximateTarget?Math.ceil(requirement.min*0.95):requirement.min;
     if(count<lowerBound){const target=requirement.max!==null&&requirement.kind==='range'?show(requirement.min)+'–'+show(requirement.max):show(requirement.min);
       add('word-count','review','The draft has '+show(count)+' words; the '+requirement.source+' '+(requirement.approximate?'targets about ':requirement.kind==='target'?'asks for ':'requires ')+target+' words.','Expand the main draft by at least '+show(requirement.min-count)+' words to reach '+show(requirement.min)+'.','result',[],'short');}
     if(requirement.max!==null&&['maximum','range','exact'].includes(requirement.kind)&&count>requirement.max)add('word-count','review','The draft has '+show(count)+' words; the '+requirement.source+' sets a '+show(requirement.max)+'-word upper limit.','Shorten the main draft by at least '+show(count-requirement.max)+' words.','result',[],'long');
+    if(approximateTarget&&count>Math.floor(requirement.min*1.05))add('word-count','review','The draft has '+show(count)+' words; the '+requirement.source+' targets about '+show(requirement.min)+' words.','Trim the main draft toward the approximate '+show(requirement.min)+'-word target; it is '+show(count-requirement.min)+' words above that target.','result',[],'long');
   }
-  for(const check of list(artifact.checks)){const specific=specificModelCheck(check);if(specific&&!duplicatesEstablishedGap(specific,flags,format))add('human-judgment','review','Review note: '+specific.detail,'Address this specific point in the draft or add the missing information, then review it again.','result',[],hash(specific.label+'|'+specific.detail));}
+  for(const check of list(artifact.checks)){const specific=specificModelCheck(check,project);if(specific&&!duplicatesEstablishedGap(specific,flags,format))add('human-judgment','review','Review note: '+specific.detail,'Address this specific point in the draft or add the missing information, then review it again.','result',[],hash(specific.label+'|'+specific.detail));}
   const rank={blocking:0,input:1,review:2};flags.sort((a,b)=>rank[a.severity]-rank[b.severity]);
   const visible=flags.slice(0,MAX_FLAGS);
   return{status:visible.length?'needs-review':'ready-for-student-review',flags:visible,...(count!==null?{wordCount:count}:{}),...(requirement?{expectedWordCount:{min:requirement.min,max:requirement.max,source:requirement.source}}:{})};
