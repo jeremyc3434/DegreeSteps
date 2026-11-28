@@ -66,7 +66,7 @@ async function fixture({ signedIn = true, enabled = true, width = 1440, failFirs
     if (data) state.writes.push({ path: p, method, body: copy(data), headers: request.headers() }); else state.reads.push(p);
     if (p === '/api/auth/session' || p === '/api/portal/session') return json({ user: signedIn ? { id: 'sb-11111111-1111-4111-8111-111111111111', alias: 'Avery', displayName: 'Avery' } : null, authConfigured: true });
     if (p === '/api/auth/status') return json({ configured: true, providers: ['email', 'google'] });
-    if (p === '/api/learning/status') return json({ enabled, signedIn, authenticated: signedIn, user: signedIn ? { id: 'sb-11111111-1111-4111-8111-111111111111', displayName: 'Avery' } : null, storageReady: true, aiConfigured: true, kinds: ['writing', 'study', 'quiz', 'flashcards', 'presentation', 'discussion'], actions: ['plan', 'draft', 'review', 'study', 'quiz', 'flashcards', 'presentation', 'discussion'], limits: { courses: 50, projects: 100, syllabus: 24000, prompt: 12000 }, usage:copy(betaUsage) });
+    if (p === '/api/learning/status') return json({ enabled, signedIn, authenticated: signedIn, user: signedIn ? { id: 'sb-11111111-1111-4111-8111-111111111111', displayName: 'Avery' } : null, storageReady: true, paperExportsEnabled: state.paperExportsEnabled, aiConfigured: true, kinds: ['writing', 'study', 'quiz', 'flashcards', 'presentation', 'discussion'], actions: ['plan', 'draft', 'review', 'study', 'quiz', 'flashcards', 'presentation', 'discussion'], limits: { courses: 50, projects: 100, syllabus: 24000, prompt: 12000 }, usage:copy(betaUsage) });
     if (p === '/api/learning/billing/status') return json({ checkoutEnabled: false, paymentsEnabled: false, pilotEnabled: true, enabled: true, currency: 'USD', products:copy(disabledPaymentProducts), usage:copy(betaUsage), message:'All six tools are included in the free beta.' });
     if (p.startsWith('/api/learning/billing/')) return json({error:'Purchases are not available during the beta.',code:'payments_disabled'},503);
     if (!signedIn && p.startsWith('/api/learning/')) return json({ error: 'Sign in to open your private course workspace.', code: 'sign_in_required' }, 401);
@@ -238,6 +238,16 @@ async function openSavedHistory(page,id,expected){
         assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Course overview overflows at '+width);
         await screenshot(page,'degreesteps-learning-course-overview-'+width+'.png');
         if(width===1440){for(const kind of['writing','study','quiz','flashcards','discussion','presentation'])await createProject(page,kind,{direct:true});assert.deepEqual(state.projects.map(project=>project.kind),['writing','study','quiz','flashcards','discussion','presentation']);assert.equal(state.projects.length,6);assert(!state.writes.some(row=>row.path.includes('/checkout')));}
+      }
+    });
+
+    await check('new paper projects explain the download pause before inputs and hide it for other tools or enabled local exports',async()=>{
+      for(const paperExportsEnabled of[false,true]){
+        const {page,state}=await fixture({paperExportsEnabled});await createCourse(page);await page.locator('[data-new-kind="writing"]').click();await page.locator('#learning-project-dialog').waitFor();
+        const notice=page.locator('#learning-new-paper-notice'),kind=page.locator('#learning-new-kind');assert.equal(await page.locator('#learning-new-title').inputValue(),'');assert.equal(await page.locator('#learning-new-prompt').inputValue(),'');assert.equal(await notice.isVisible(),!paperExportsEnabled);
+        assert.equal(await notice.textContent(),'Paper downloads are paused during beta. You can develop, edit and review a paper in your private workspace.');assert(await notice.evaluate(node=>Boolean(node.compareDocumentPosition(document.getElementById('learning-new-title'))&Node.DOCUMENT_POSITION_FOLLOWING)),'The pause must be disclosed before project inputs');
+        for(const value of['study','quiz','flashcards','presentation','discussion']){await kind.selectOption(value);assert.equal(await notice.isVisible(),false,value+' must not display a paper-only pause');}await kind.selectOption('writing');assert.equal(await notice.isVisible(),!paperExportsEnabled);
+        await page.locator('#learning-project-dialog [data-close-dialog]').first().click();await page.locator('[data-new-kind="study"]').click();assert.equal(await notice.isVisible(),false,'Opening another tool must recompute the notice');await page.locator('#learning-project-dialog [data-close-dialog]').first().click();await page.locator('#learning-new-project').click();assert.equal(await kind.inputValue(),'writing');assert.equal(await notice.isVisible(),!paperExportsEnabled,'Opening a writing project must recompute the notice');assert.equal(state.writes.filter(row=>row.path==='/api/learning/projects').length,0,'The disclosure is available before any project is created');
       }
     });
 
