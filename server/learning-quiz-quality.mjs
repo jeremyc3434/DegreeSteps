@@ -16,7 +16,7 @@ function questionTask(value){
     const calculation=getLearningCalculation({project:{prompt:question}});if(!calculation)return null;return{kind:'solve',target:getLearningExpression(calculation.solution)};
   }
   let kind,match;
-  if((match=question.match(/^(?:please\s+)?simplify(?:\s+the expression)?\s*:?\s*(.+)$/i))||(match=question.match(/^(?:what is|which(?: of the following)? (?:is|gives)) the simplified (?:form|expression) of\s*:?\s*(.+)$/i))||(match=question.match(/^what is the correct simplification of\s*:?\s*(.+)$/i))||(match=question.match(/^what is\s+(.+?)\s+after distributing(?:\s+and combining (?:constants|like terms))?\s*[?.]?$/i)))kind='simplify';
+  if((match=question.match(/^(?:please\s+)?simplify(?:\s+the expression)?\s*:?\s*(.+)$/i))||(match=question.match(/^(?:what is|which(?: of the following)? (?:is|gives)) the simplified (?:form|expression) of\s*:?\s*(.+)$/i))||(match=question.match(/^what is the correct simplification of\s*:?\s*(.+)$/i))||(match=question.match(/^what is the correct result of distributing in\s*:?\s*(.+)$/i))||(match=question.match(/^what is\s+(.+?)\s+after distributing(?:\s+and combining (?:constants|like terms))?\s*[?.]?$/i)))kind='simplify';
   else if((match=question.match(/^(?:please\s+)?(?:evaluate|calculate)(?:\s+the expression)?\s*:?\s*(.+)$/i))||(match=question.match(/^what is the value of\s*:?\s*(.+)$/i)))kind='evaluate';
   else return null;
   const expression=match[1].trim().replace(/[?.]$/,'').trim(),target=getLearningExpression(expression);if(!target||kind==='evaluate'&&!target.isConstant)return null;
@@ -26,6 +26,10 @@ function fingerprint(value){return value.coefficient+'|'+value.constant;}
 function choiceValue(value,kind){
   let choice=unwrap(value,1000);if(!choice)return null;choice=choice.replace(/^[A-Fa-f][.)]\s+/,'').replace(/[.]$/,'').trim();
   if(kind==='solve')choice=choice.replace(/^x\s*=\s*/i,'');
+  // Treat this one explicit explanation as an identity claim, never as prose
+  // to discard. Both complete math sides must parse and prove equivalent.
+  const simplification=choice.match(/^(.+),\s*which simplifies to\s+(.+)$/i);
+  if(simplification)choice=simplification[1]+'='+simplification[2];
   const parts=choice.split('=');if(!parts.length||parts.length>4||parts.some(part=>!part.trim()))return null;
   const expressions=parts.map(part=>getLearningExpression(part.trim()));if(expressions.some(item=>!item))return null;
   if(expressions.some(item=>fingerprint(item)!==fingerprint(expressions[0])))return null;

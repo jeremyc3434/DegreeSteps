@@ -10,6 +10,42 @@ test('the actual simplify failure identifies both equivalent correct choices, in
   }
   const actual=inspect('What is 5(3x - 2) + 4 after distributing and combining constants?',['15x + 2','15x - 6','15x - 10 + 4 = 15x - 6','15x + 14'],2);assert.deepEqual(actual[0].choiceIndices,[1,2]);
 });
+test('the production study bonus quiz identifies the equivalent explanatory choice',()=>{
+  const question='What is the correct result of distributing in 4(2x + 1) - 3?';
+  const choices=['8x + 1','8x + 4 - 3, which simplifies to 8x + 1','8x + 1 - 3, which simplifies to 8x - 2','2x + 1'];
+  const issues=inspect(question,choices,1);assert.equal(issues.length,1);assert.deepEqual(issues[0].choiceIndices,[0,1]);
+  // The question wording and the explanatory identity independently matter.
+  assert.deepEqual(inspect(question,['8x + 1','8*x+1','2x+1'])[0].choiceIndices,[0,1]);
+  assert.deepEqual(inspect('Simplify 4(2x+1)-3.',choices,1)[0].choiceIndices,[0,1]);
+});
+test('an explicit simplification suffix is checked on both sides with an acceptable final form',()=>{
+  for(const [question,choices]of[
+    ['Simplify 5(3x-2)+4.',['15x-6','15x-10+4, which simplifies to 15x-6','15x+6']],
+    ['Evaluate 1/2+1/4.',['3/4','1/2+1/4, which simplifies to 0.75','1']],
+    ['Solve 3x=2.',['x=2/3','x=4/6, which simplifies to 2/3','x=1']]
+  ])assert.deepEqual(inspect(question,choices)[0].choiceIndices,[0,1],question);
+  for(const choice of[
+    '8x+4-3, which simplifies to 8x-2',
+    '8x+4-6, which simplifies to 8x+1',
+    '8x+4-3, which simplifies to 8x+4-3',
+    '8x+4-3, which simplifies to 8x+1=8x-2',
+    '8x+4-3=8x-2, which simplifies to 8x+1',
+    '8x+4-3, which simplifies to 8x+1, which simplifies to 8x+1',
+    '8x+4-3, which simplifies to 8x+1, but this is incorrect',
+    '8x+4-3, approximately 8x+1',
+    '8x+4-3, which simplifies to y+1'
+  ])assert.deepEqual(inspect('Simplify 4(2x+1)-3.',['8x+1',choice,'2x+1']),[],choice);
+});
+test('explanatory choices retain units and unsupported text instead of stripping them',()=>{
+  for(const choice of[
+    '4 dollars, which simplifies to 4',
+    '4, which simplifies to 4 dollars',
+    '4, which simplifies to 4 dollars per year',
+    '4, which simplifies to 4 (not the correct answer)',
+    'The result is 4, which simplifies to 4'
+  ])assert.deepEqual(inspect('Evaluate 2+2.',['4',choice,'5']),[],choice);
+  for(const question of['Evaluate 2+2 dollars.','What is the correct result of distributing in 4(2x+1)-3 dollars?','What is the correct result of distributing in y+y?','What is the correct result of distributing in x*x?'])assert.deepEqual(inspect(question,['4','2+2, which simplifies to 4']),[],question);
+});
 test('distinct correct values and duplicate wrong distractors are not declared ambiguous',()=>{
   assert.deepEqual(inspect('Simplify 5(3x-2)+4.',['15x-6','15x-5','15x-14','5x-6']),[]);
   assert.deepEqual(inspect('Simplify 5(3x-2)+4.',['15x-6','15x-5','15x-5']),[]);
@@ -29,6 +65,13 @@ test('verified identity chains must be true and end in an acceptable final form'
 });
 test('explicit form requirements prevent a mathematical-equivalence claim from overriding the question',()=>{
   for(const question of['Give the factored form of 2x+2.','Simplify x/2 as a decimal.','Evaluate 1/2. Answer as a decimal.','Simplify 2(x+1) in expanded form.','Evaluate 1/3 rounded to two decimal places.','Simplify x+1 without parentheses.','Evaluate 1/2 as a single fraction.'])assert.deepEqual(inspect(question,['1/2','0.5','2(x+1)','2x+2']),[],question);
+  for(const question of[
+    'What is the correct result of distributing in 4(2x+1)-3? Choose all correct answers.',
+    'What is the correct result of distributing in 4(2x+1)-3? Select all that apply.',
+    'What is the correct result of distributing in 4(2x+1)-3 in expanded form?',
+    'Simplify 4(2x+1)-3 without combining constants.',
+    'What is the correct result of distributing in 4(2x+1)-3, keeping constants separate?'
+  ])assert.deepEqual(inspect(question,['8x+1','8x+4-3, which simplifies to 8x+1','2x+1']),[],question);
 });
 test('unsupported variables, nonlinear functions, mixed tasks and narrative choices are not certified',()=>{
   for(const question of['Simplify y+y.','Simplify x*x.','Simplify sin(x).','Simplify 2^x.','Simplify |x|.','Solve x/x=1.','Simplify x+1 and explain GDP.','Which expression is the best next step?','Select all equivalent choices for x+1.'])assert.deepEqual(inspect(question,['2x','2*x','x+x']),[],question);

@@ -138,6 +138,16 @@ const learningSourcesApi=(()=>{
   }
   const APA_PREFIX=/^([\p{L}\p{N}][^?!:\n]{0,160})\.\s*\((n\.d\.|[12]\d{3}[a-z]?)(?:,\s*[\p{L}\p{N}\s-]{1,35})?\)\.\s*/iu;
   const MLA_PREFIX=/^([\p{L}\p{N}][^\n]{0,160}?)\.\s*["“*_]/u;
+  function bibliographyTitles(source){
+    const title=analysisText(source.title),titles=[title],suffix=/\s+\|\s+([a-z0-9][a-z0-9-]{0,62})$/i.exec(title);
+    if(!suffix)return titles;
+    // An HTML title may append its own site's literal name. Recognize only a
+    // bare/www two-label host here; unknown public/private suffixes and brand
+    // aliases require stronger evidence and remain exact-title-only.
+    const host=new URL(source.url).hostname.toLowerCase().replace(/^www\./,''),labels=host.split('.');
+    if(labels.length!==2||!['com','org','net','edu','gov','mil','int','app','dev','ai','io','info','biz'].includes(labels[1])||suffix[1].toLowerCase()!==labels[0])return titles;
+    const alias=title.slice(0,suffix.index).trim();if(alias)titles.push(alias);return titles;
+  }
   function bibliographyEvidence(content,sources,verifiedSourceIds){
     const trusted=new Set(Array.isArray(verifiedSourceIds)?verifiedSourceIds.slice(0,MAX_SOURCES).filter(id=>typeof id==='string'&&/^S[1-9]\d?$/i.test(id)).map(id=>id.toUpperCase()):[]),ranges=new Map(),bindings=new Map(),declarations=new Map(),possible=[];
     if(!trusted.size)return{titleRanges:ranges,citationBindings:bindings};
@@ -148,7 +158,9 @@ const learningSourcesApi=(()=>{
       if(start<0)return;const begin=start,finish=end;start=-1;end=-1;lineCount=0;
       if(entries++>=128){metadataIncomplete=true;return;}
       const block=content.slice(begin,finish),links=identifierRanges(block),apaDeclaration=APA_PREFIX.exec(block.slice(0,300)),mlaDeclaration=MLA_PREFIX.exec(block.slice(0,300)),entryBindings=[];
-      if(apaDeclaration)for(const label of authorLabels(apaDeclaration[1],'apa'))entryBindings.push({kind:'apa',label,year:apaDeclaration[2].toLowerCase()});
+      // The period before an APA date is also the last personal initial's
+      // period: "Netzlaw, S. (2024)" contains one period, not two.
+      if(apaDeclaration)for(const label of authorLabels(apaDeclaration[1]+(apaDeclaration[1].includes(',')?'.':''),'apa'))entryBindings.push({kind:'apa',label,year:apaDeclaration[2].toLowerCase()});
       if(mlaDeclaration)for(const label of authorLabels(mlaDeclaration[1],'mla'))entryBindings.push({kind:'mla',label,year:null});
       if(links.length!==1){if(entryBindings.length)metadataIncomplete=true;return;}
       // The app may append summaries/check metadata after its last reference.
@@ -159,11 +171,11 @@ const learningSourcesApi=(()=>{
       for(const source of candidates){
         if(url!==comparableURL(source.url))continue;
         if(!analysisText(source.title))continue;
-        for(const match of entry.matchAll(titlePattern(source.title))){
+        for(const title of bibliographyTitles(source))for(const match of entry.matchAll(titlePattern(title))){
           const before=entry.slice(0,match.index),after=entry.slice(match.index+match[0].length);
           // Only the title position of a recognizable APA/MLA entry is exempt.
           // Other prose below a References heading stays in the comparison.
-          const apa=/^[\p{L}\p{N}][^?!:\n]{0,160}\.\s*\((?:n\.d\.|[12]\d{3}[a-z]?(?:,\s*[\p{L}\p{N}\s-]{1,35})?)\)\.\s*[*_]?$/iu.test(before);
+          const apa=/^[\p{L}\p{N}][^?!:\n]{0,160}\.\s*\((?:n\.d\.|[12]\d{3}[a-z]?(?:,\s*[\p{L}\p{N}\s-]{1,35})?)\)\.\s*[*_]?$/iu.test(before)&&/^[*_]?(?:\.[ \t\n]+|[ \t\n]+https?:\/\/)/i.test(after);
           const mla=/(?:(?:^[\p{L}\p{N}][^\n]{0,160}\.\s*)|^)\s*["“*_]$/u.test(before)&&/^\.?["”*_](?:[.,]\s*|\s+)/u.test(after);
           if(!apa&&!mla)continue;
           const list=ranges.get(source.id)||[];list.push([begin+match.index,begin+match.index+match[0].length]);ranges.set(source.id,list);
