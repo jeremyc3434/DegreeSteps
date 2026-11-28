@@ -65,7 +65,7 @@ test('new workspace never persists raw course materials or fabricates payment ac
   const ui=readFileSync(new URL('./dist/learn.js','file://'+__filename),'utf8'),transport=readFileSync(new URL('./dist/learning-client.js','file://'+__filename),'utf8');
   for(const source of [ui,transport])assert(!/\b(?:localStorage|sessionStorage|indexedDB)\s*[.(]/.test(source));
   assert(!/paid\s*[:=]\s*true|payment_status\s*[:=]/.test(ui));assert.match(ui,/requestId:request\.requestId/);
-  const html=readFileSync(new URL('./dist/learn.html','file://'+__filename),'utf8');assert.match(html,/noindex,nofollow,noarchive/);assert.match(html,/type="url"/);assert.match(html,/Source checks cover supplied passages/);
+  const html=readFileSync(new URL('./dist/learn.html','file://'+__filename),'utf8');assert.match(html,/noindex,nofollow,noarchive/);assert.match(html,/type="url"/);assert.match(html,/Source checks cover the passages we could read/);
 });
 
 const feedbackProject='11111111-1111-4111-8111-111111111111',feedbackRequest='22222222-2222-4222-8222-222222222222';
@@ -139,4 +139,49 @@ test('review flags expose only bounded actionable checks and never invent generi
 test('research retry preserves the current assignment or study workflow',()=>{
   for(const [kind,current,expected]of [['writing','plan','plan'],['writing','draft','draft'],['writing','review','draft'],['presentation','plan','plan'],['presentation','review','presentation'],['discussion','plan','plan'],['discussion','discussion','discussion'],['study','study','study'],['study','quiz','quiz'],['quiz','flashcards','flashcards'],['flashcards','quiz','quiz'],['quiz','plan','quiz']])assert.equal(Learning.researchRetryAction(kind,current),expected,kind+'/'+current);
   assert.equal(Learning.researchRetryAction('unknown','review'),null);
+});
+
+test('text and Markdown exports retain complete structured quizzes, flashcards and presentation notes',()=>{
+  const cases=[
+    {kind:'quiz',artifact:{content:'Try the questions below.',quiz:[{question:'Which policy covers supplier delay?',choices:['A deliberate buffer','No buffer'],answerIndex:0,explanation:'A buffer covers uncertain lead-time demand.'}]},expected:['Try the questions below.','Which policy covers supplier delay?','A. A deliberate buffer','B. No buffer','Correct answer: A. A deliberate buffer','Explanation: A buffer covers uncertain lead-time demand.']},
+    {kind:'flashcards',artifact:{content:'Review both sides of each card.',flashcards:[{front:'When do I reorder?',back:'At expected lead-time demand plus a buffer.'}]},expected:['Review both sides of each card.','Front: When do I reorder?','Back: At expected lead-time demand plus a buffer.']},
+    {kind:'presentation',artifact:{content:'Use these slides to explain the decision.',slides:[{title:'Recommendation',bullets:['Use a deliberate buffer','Measure supplier variability'],speakerNotes:'Explain why uncertain delivery threatens availability.'}]},expected:['Use these slides to explain the decision.','Slide 1: Recommendation','Use a deliberate buffer','Measure supplier variability','Speaker notes: Explain why uncertain delivery threatens availability.']},
+  ];
+  for(const row of cases){const original=JSON.stringify(row.artifact),body=Learning.artifactText(row.artifact),download=Learning.markdown({title:'Saved result',kind:row.kind,artifact:row.artifact},{title:'Course'});for(const text of row.expected){assert(body.includes(text),row.kind+': '+text);assert(download.includes(text),row.kind+': text/Markdown '+text);}assert.equal(JSON.stringify(row.artifact),original,'Export cannot mutate saved work');}
+});
+
+test('complete structured bodies avoid duplication while an incomplete question intro cannot hide missing answers',()=>{
+  const quiz={content:'Practice introduction.',quiz:[{question:'What is the order size?',choices:['Ten','Twenty'],answerIndex:1,explanation:'Twenty follows the stated method.'},{question:'When do I reorder?',choices:['At the trigger','Never'],answerIndex:0,explanation:'The trigger protects lead-time demand.'}]};
+  const once=Learning.artifactText(quiz);assert.equal(Learning.artifactText({...quiz,content:once}),once);
+  const partial=Learning.artifactText({...quiz,content:'What is the order size? Ten or Twenty. A later question asks when to reorder.'});assert(partial.includes('Correct answer: B. Twenty'));assert(partial.includes('When do I reorder?'));assert(partial.includes('The trigger protects lead-time demand.'));
+  const cards={content:'Study cards.',flashcards:[{front:'Demand?',back:'Units needed.'}]},cardBody=Learning.artifactText(cards);assert.equal(Learning.artifactText({...cards,content:cardBody}),cardBody);
+  const slides={content:'Presentation.',slides:[{title:'First slide',bullets:['A point'],speakerNotes:'Explain the point.'}]},slideBody=Learning.artifactText(slides);assert.equal(Learning.artifactText({...slides,content:slideBody}),slideBody);
+});
+
+test('writing text remains byte-for-byte unchanged and oversized composed results fail without silent loss',()=>{
+  const content='  # A saved paper\r\n\r\nExact “quoted & cited” words [S1].\nUse x*y*z and https://example.edu/a_b.\n  ';
+  assert.equal(Learning.artifactText({content,quiz:[],flashcards:[],slides:[]}),content);
+  assert.throws(()=>Learning.artifactText({content:'x'.repeat(99950),flashcards:[{front:'An actual question',back:'An answer that cannot fit in the complete export.'}]}),/too large to export completely/);
+  assert.throws(()=>Learning.artifactText({content:'Intro',quiz:Array(101).fill({question:'q'})}),/too many|unreadable/);
+  assert.throws(()=>Learning.artifactText({content:'Intro',slides:[{title:'Slide',bullets:[{not:'text'}]}]}),/unreadable text/);
+});
+
+test('deduplication never substitutes case-changed code, notation or selected answers for the saved structured text',()=>{
+  const cards={content:'Front: What exact abbreviation is required?\nBack: us',flashcards:[{front:'What exact abbreviation is required?',back:'US'}]};assert(Learning.artifactText(cards).includes('Back: US'));
+  const quiz={content:'Which exact expression is required?\nA. x + X\nB. x + x\nCorrect answer: A. x + x\nExplanation: Case changes the variable.',quiz:[{question:'Which exact expression is required?',choices:['x + X','x + x'],answerIndex:0,explanation:'Case changes the variable.'}]};assert(Learning.artifactText(quiz).includes('Correct answer: A. x + X'));
+  const slides={content:'Slide 1: Case matters\n- Use Token\nSpeaker notes: Read token exactly.',slides:[{title:'Case matters',bullets:['Use Token'],speakerNotes:'Read Token exactly.'}]};assert(Learning.artifactText(slides).includes('Speaker notes: Read Token exactly.'));
+});
+
+test('structured export preserves meaningful spaces, line breaks and code indentation while de-duplicating only complete text',()=>{
+  const spaced={content:'Front: What is the exact string?\nBack: "a b"',flashcards:[{front:'What is the exact string?',back:'"a  b"'}]};assert(Learning.artifactText(spaced).includes('Back: "a  b"'));
+  const code='if ready:\n    send("a  b")\n    finish()',changed='if ready:\nsend("a b")\nfinish()';
+  const cards={content:'Front: What code is required?\nBack: '+changed,flashcards:[{front:'What code is required?',back:code}]};const full=Learning.artifactText(cards);assert(full.includes('Back: '+code));assert.equal(Learning.artifactText({...cards,content:full}),full);
+  const slides={content:'Slide 1: Exact code\n- Run the check\nSpeaker notes: '+changed,slides:[{title:'Exact code',bullets:['Run the check'],speakerNotes:code}]};assert(Learning.artifactText(slides).includes('Speaker notes: '+code));
+});
+
+test('known ambiguous quiz exports warn and preserve proposals without calling the flagged answer correct',()=>{
+  const artifact={content:'Review the practice set.',quiz:[{question:'Simplify 5(3x - 2) + 4.',choices:['15x - 6','15x - 10 + 4 = 15x - 6'],answerIndex:1,explanation:'The saved proposal preferred showing steps.'},{question:'What is 2 + 2?',choices:['4','5'],answerIndex:0,explanation:'Add two and two.'}],quizReview:{status:'needs-review',issues:[{quizIndex:0,choiceIndices:[0,1],reason:'equivalent-correct-choices'}]}};
+  const original=JSON.stringify(artifact),text=Learning.artifactText(artifact),download=Learning.markdown({title:'Quiz',artifact});
+  for(const output of[text,download]){assert(output.includes('Automatic grading is paused'));assert(output.includes('A. 15x - 6'));assert(output.includes('B. 15x - 10 + 4 = 15x - 6'));assert(output.includes('Saved proposed answer (needs review): B. 15x - 10 + 4 = 15x - 6'));assert(output.includes('Saved explanation (needs review): The saved proposal preferred showing steps.'));assert(!output.includes('Correct answer: B. 15x'));assert(output.includes('Correct answer: A. 4'));}
+  assert.equal(Learning.artifactText({...artifact,content:text}),text,'Review warnings remain idempotent');assert.equal(JSON.stringify(artifact),original);
 });

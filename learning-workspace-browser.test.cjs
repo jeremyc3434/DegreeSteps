@@ -24,13 +24,15 @@ async function screenshot(page, name) {
   await page.evaluate(() => window.scrollTo({ top: 0, left: 0, behavior: 'instant' }));
   await page.screenshot({ path: path.join(screenshotRoot, name), fullPage: true });
 }
-async function fixture({ signedIn = true, enabled = true, width = 1440, failFirstRun = false, terminalFailure = false, injectedContent = false, delayFeedback = false, failFeedback = false, assignmentFormat = null, reviewFlags = [] } = {}) {
+async function fixture({ signedIn = true, enabled = true, width = 1440, failFirstRun = false, terminalFailure = false, injectedContent = false, structuredIntroOnly = false, quizItems = null, quizReview = null, delayFeedback = false, failFeedback = false, delayProjectSave = false, assignmentFormat = null, reviewFlags = [] } = {}) {
   const context = await browser.newContext({ viewport: { width, height: width < 600 ? 844 : 1100 }, acceptDownloads: true });
   contexts.push(context);
   const page = await context.newPage();
   page.setDefaultTimeout(8000);
   page.on('pageerror', error => errors.push(error.message));
-  const state = { writes: [], reads: [], courses: [], projects: [], runs: new Map(), runCalls: 0, modelCalls: 0, failFirstRun, holdFeedback: delayFeedback, feedbackFailures: failFeedback ? 1 : 0 };
+  const state = { writes: [], reads: [], courses: [], projects: [], runs: new Map(), runCalls: 0, modelCalls: 0, failFirstRun, holdFeedback: delayFeedback, holdProjectSave: delayProjectSave, feedbackFailures: failFeedback ? 1 : 0 };
+  const betaUsage={projectsRemaining:3,studyQuestionsRemaining:10,studySessionsRemaining:10,followUpsPerProject:12,label:'Free beta · monthly limits'};
+  const disabledPaymentProducts=[{id:'writing-project',name:'Writing project',priceCents:1500,currency:'USD',description:'One assignment project with related follow-ups.'},{id:'study-pack',name:'50 study questions',priceCents:900,currency:'USD',description:'Study activities with related follow-ups.'}];
   await context.route('**/*', async route => {
     const request = route.request(), url = new URL(request.url());
     if (url.origin !== origin) return route.abort('blockedbyclient');
@@ -47,8 +49,9 @@ async function fixture({ signedIn = true, enabled = true, width = 1440, failFirs
     if (data) state.writes.push({ path: p, method, body: copy(data), headers: request.headers() }); else state.reads.push(p);
     if (p === '/api/auth/session' || p === '/api/portal/session') return json({ user: signedIn ? { id: 'sb-11111111-1111-4111-8111-111111111111', alias: 'Avery', displayName: 'Avery' } : null, authConfigured: true });
     if (p === '/api/auth/status') return json({ configured: true, providers: ['email', 'google'] });
-    if (p === '/api/learning/status') return json({ enabled, signedIn, authenticated: signedIn, user: signedIn ? { id: 'sb-11111111-1111-4111-8111-111111111111', displayName: 'Avery' } : null, storageReady: true, aiConfigured: true, kinds: ['writing', 'study', 'quiz', 'flashcards', 'presentation', 'discussion'], actions: ['plan', 'draft', 'review', 'study', 'quiz', 'flashcards', 'presentation', 'discussion'], limits: { courses: 30, projects: 100, syllabus: 24000, prompt: 12000 }, billing: { checkoutEnabled: false, available: true, trial: true }, allowances: { writingProjects: { remaining: 2, total: 2 }, studyQuestions: { remaining: 50, total: 50 } } });
-    if (p.startsWith('/api/learning/billing')) return json({ checkoutEnabled: false, paymentsEnabled: false, pilotEnabled: true, enabled: true, available: true, preview: true, currency: 'usd', products: [], usage: { projectsRemaining: 2, studyQuestionsRemaining: 50 }, balances: { writingProjects: 2, studyQuestions: 50 }, message: 'Payments are not enabled. No payment is required for this preview.' });
+    if (p === '/api/learning/status') return json({ enabled, signedIn, authenticated: signedIn, user: signedIn ? { id: 'sb-11111111-1111-4111-8111-111111111111', displayName: 'Avery' } : null, storageReady: true, aiConfigured: true, kinds: ['writing', 'study', 'quiz', 'flashcards', 'presentation', 'discussion'], actions: ['plan', 'draft', 'review', 'study', 'quiz', 'flashcards', 'presentation', 'discussion'], limits: { courses: 50, projects: 100, syllabus: 24000, prompt: 12000 }, usage:copy(betaUsage) });
+    if (p === '/api/learning/billing/status') return json({ checkoutEnabled: false, paymentsEnabled: false, pilotEnabled: true, enabled: true, currency: 'USD', products:copy(disabledPaymentProducts), usage:copy(betaUsage), message:'All six tools are included in the free beta.' });
+    if (p.startsWith('/api/learning/billing/')) return json({error:'Purchases are not available during the beta.',code:'payments_disabled'},503);
     if (!signedIn && p.startsWith('/api/learning/')) return json({ error: 'Sign in to open your private course workspace.', code: 'sign_in_required' }, 401);
     if (p === '/api/learning/courses' && method === 'GET') return json({ items: copy(state.courses) });
     if (p === '/api/learning/courses' && method === 'POST') {
@@ -58,6 +61,7 @@ async function fixture({ signedIn = true, enabled = true, width = 1440, failFirs
     if (/^\/api\/learning\/courses\/[^/]+$/.test(p)) {
       const item = itemFromPath(state.courses, p);
       if (!item) return json({ error: 'Course not found.' }, 404);
+      if(method==='GET'&&state.holdCourseId===item.id){state.holdCourseId=null;await new Promise(resolve=>{state.releaseCourseOpen=resolve;});}
       if (method === 'PATCH') { if (data.revision !== item.revision) return json({ error: 'This course changed. Refresh before saving.', code: 'revision_conflict' }, 409); Object.assign(item, data, { revision: item.revision + 1, updatedAt: stamp + 1 }); }
       if (method === 'DELETE') { state.courses = state.courses.filter(course => course !== item); state.projects = state.projects.filter(project => project.courseId !== item.id); return json({ deleted: true }); }
       return json({ item: copy(item) });
@@ -79,6 +83,7 @@ async function fixture({ signedIn = true, enabled = true, width = 1440, failFirs
     if (/^\/api\/learning\/projects\/[^/]+(?:\/run)?$/.test(p)) {
       const item = itemFromPath(state.projects, p);
       if (!item) return json({ error: 'Assignment not found.' }, 404);
+      if(method==='GET'&&state.holdProjectId===item.id){state.holdProjectId=null;await new Promise(resolve=>{state.releaseProjectOpen=resolve;});}
       if (p.endsWith('/run')) {
         state.runCalls++;
         if (state.runs.has(data.requestId)) return json(copy(state.runs.get(data.requestId)));
@@ -86,16 +91,17 @@ async function fixture({ signedIn = true, enabled = true, width = 1440, failFirs
         if (data.revision !== item.revision) return json({ error: 'Refresh the saved assignment before continuing.', code: 'revision_conflict' }, 409);
         state.modelCalls++;
         const content = injectedContent ? '<img src=x onerror="window.__learningXss=true"><script>window.__learningXss=true</script>' : data.action === 'plan' ? 'Build a recommendation, compare the alternatives, and support your reasoning with the assigned reading.' : data.action === 'draft' ? 'The student recommends a flexible work policy because it can improve retention while preserving service quality. Evaluate the evidence and address the strongest objection.' : data.action === 'review' ? 'Your recommendation is clear. Support the retention claim with a specific source passage and explain its limitations.' : data.action === 'quiz' ? 'Question 1: What is the difference between revenue and profit?\nExplain your answer before checking it.' : data.action === 'flashcards' ? 'Front: Opportunity cost\nBack: The value of the next-best alternative you give up.' : data.action === 'presentation' ? 'Slide 1: Recommendation\nSlide 2: Evidence\nSpeaker notes: Explain how the evidence supports the recommendation.' : data.action === 'discussion' ? 'Connect the course concept to an example you can explain from your experience.' : 'Revenue is the amount earned from sales. Profit is what remains after subtracting expenses. Try a new example using these two ideas.';
-        item.artifact = { summary: data.action === 'plan' ? 'Your assignment plan is ready.' : 'Your next course step is ready.', content, questions: data.action === 'plan' ? [{ id: 'q1', question: 'Which recommendation would you make, and why?', why: 'Your judgment determines the argument.' }] : [], sources: [{ id: 'S1', title: 'Assigned course reading', url: 'https://example.edu/reading' }], checks: [{ label: 'Source coverage', status: 'limited', detail: 'Compared with supplied source passages only. This is not a comprehensive plagiarism check.' }], nextStep: data.action === 'plan' ? 'Add your reasoning to build the draft.' : 'Explain the main idea in your own words.' };
+        item.artifact = { summary: data.action === 'plan' ? 'Your assignment plan is ready.' : 'Your next course step is ready.', content:structuredIntroOnly&&['quiz','flashcards','presentation'].includes(data.action)?'A short introduction; the complete activity follows in its structured fields.':content, questions: data.action === 'plan' ? [{ id: 'q1', question: 'Which recommendation would you make, and why?', why: 'Your judgment determines the argument.' }] : [], sources: [{ id: 'S1', title: 'Assigned course reading', url: 'https://example.edu/reading' }], checks: [{ label: 'Source coverage', status: 'limited', detail: 'Compared with supplied source passages only. This is not a comprehensive plagiarism check.' }], nextStep: data.action === 'plan' ? 'Add your reasoning to build the draft.' : 'Explain the main idea in your own words.' };
         Object.assign(item.artifact, { action: data.action, sourceChecks: { coverage: 'Compared with supplied source passages only. This is not a comprehensive plagiarism check.', checkedSources: [{ id: 'S1', status: 'provided' }], overlaps: [], claimSupportVerified: false }, ...(data.action === 'quiz' ? { quiz: [{ question: 'What is profit?', choices: ['All sales revenue', 'Revenue minus expenses'], answerIndex: 1, explanation: 'Profit remains after expenses are subtracted from revenue.' }] } : {}), ...(data.action === 'flashcards' ? { flashcards: [{ front: 'Opportunity cost', back: 'The value of the next-best alternative you give up.' }] } : {}), ...(data.action === 'presentation' ? { slides: [{ title: 'Recommendation', bullets: ['Flexible schedules', 'Shared service hours'], speakerNotes: 'Explain how the evidence supports the recommendation.' }] } : {}) });
+        if(data.action==='quiz'){if(quizItems)item.artifact.quiz=copy(quizItems);if(quizReview)item.artifact.quizReview=copy(quizReview);}
         if(assignmentFormat)item.artifact.assignmentFormat=copy(assignmentFormat);
         if(reviewFlags.length)item.artifact.review={status:'needs-review',flags:copy(reviewFlags)};
         item.revision++; item.status = 'ready'; item.updatedAt = stamp + state.modelCalls; item.lastRunId=data.requestId;
         const response = { item: copy(item), action: data.action, runUsage:{requestId:data.requestId,workflow:item.kind==='study'&&data.action==='study'?'learning-homework':'learning-'+item.kind,feedback:{rating:null,reason:null},inputTokens:987654,cacheReadTokens:123456}, usage: { inputTokens: 400, outputTokens: 200 }, remaining: { writingProjects: 1, studyQuestions: 49 } };
         state.runs.set(data.requestId, response); return json(response);
       }
-      if (method === 'PATCH') { if (data.revision !== item.revision) return json({ error: 'Refresh the saved assignment before continuing.', code: 'revision_conflict' }, 409); Object.assign(item, data, { revision: item.revision + 1 }); }
-      if (method === 'DELETE') { state.projects = state.projects.filter(project => project !== item); return json({ deleted: true }); }
+      if (method === 'PATCH') { if(state.holdProjectSave){state.holdProjectSave=false;await new Promise(resolve=>{state.releaseProjectSave=resolve;});}if (data.revision !== item.revision) return json({ error: 'Refresh the saved assignment before continuing.', code: 'revision_conflict' }, 409); Object.assign(item, data, { revision: item.revision + 1 }); }
+      if (method === 'DELETE') { if(state.holdProjectDeleteId===item.id){state.holdProjectDeleteId=null;await new Promise(resolve=>{state.releaseProjectDelete=resolve;});}state.projects = state.projects.filter(project => project !== item); return json({ deleted: true }); }
       return json({ item: copy(item),runUsage:copy(state.runs.get(item.lastRunId)?.runUsage||null) });
     }
     if (/^\/api\/learning\/projects\/[^/]+\/history(?:\/[^/]+)?$/.test(p)) {
@@ -113,31 +119,39 @@ async function fixture({ signedIn = true, enabled = true, width = 1440, failFirs
   await page.goto(origin + '/learn.html', { waitUntil: 'networkidle' });
   return { context, page, state };
 }
-async function createCourse(page) {
+async function createCourse(page,title='Business 101') {
   await page.locator('#learning-add-course').click();
-  await page.locator('#learning-course-form [name="title"]').fill('Business 101');
+  await page.locator('#learning-course-form [name="title"]').fill(title);
   await page.locator('#learning-course-form [name="provider"]').fill('Example College');
   await page.locator('#learning-course-form [name="syllabus"]').fill('Business 101. Assignment: recommend a workplace policy and support it with evidence. Final assessment: June 20.');
   await page.locator('#learning-course-save').click();
-  await page.locator('#learning-course-title').filter({ hasText: 'Business 101' }).waitFor();
+  await page.locator('#learning-course-title').filter({ hasText: title }).waitFor();
 }
-async function createProject(page, kind = 'writing') {
+async function createProject(page, kind = 'writing', {direct=false,title,structuredIntroOnly=false}={}) {
   if (await page.locator('#learning-project-view').isVisible()) await page.locator('#learning-back-projects').click();
-  await page.locator('#learning-new-project').click();
+  await page.locator(direct?'[data-new-kind="'+kind+'"]':'#learning-new-project').click();
+  if(direct)assert.equal(await page.locator('#learning-project-form [name="kind"]').inputValue(),kind,'Direct tool entry must preselect its own activity');
   await page.locator('#learning-project-form [name="kind"]').selectOption(kind);
-  await page.locator('#learning-project-form [name="title"]').fill(kind === 'writing' ? 'Workplace policy recommendation' : 'Business concepts ' + kind);
+  await page.locator('#learning-project-form [name="title"]').fill(title||(kind === 'writing' ? 'Workplace policy recommendation' : 'Business concepts ' + kind));
   await page.locator('#learning-project-form [name="prompt"]').fill('Recommend a workplace policy. Compare an alternative and support the recommendation with the course reading.');
   if (!await page.locator('#learning-project-form details.learning-new-details').evaluate(details => details.open)) await page.locator('#learning-project-form details.learning-new-details summary').click();
   await page.locator('#learning-project-form [name="rubric"]').fill('Clear recommendation, supporting evidence, thoughtful counterargument.');
   await page.locator('#learning-project-form [name="studentNotes"]').fill('I favor flexible work because my team retained experienced colleagues when schedules became more flexible.');
   await page.locator('#learning-project-create').click();
-  await page.locator('#learning-result-content').filter({ hasText: /recommendation|Revenue|Opportunity cost|Question 1|Slide 1|Connect the course/ }).waitFor();
+  await page.locator('#learning-result-content').filter({ hasText:structuredIntroOnly&&['quiz','flashcards'].includes(kind)?'A short introduction':/recommendation|Revenue|Opportunity cost|Question 1|Slide 1|Connect the course/ }).waitFor();
   if (['presentation', 'discussion'].includes(kind)) {
     await page.locator('[data-run-action="' + kind + '"]').click();
-    await page.locator('#learning-result-content').filter({ hasText: kind === 'presentation' ? 'Slide 1' : 'Connect the course concept' }).waitFor();
+    await page.locator('#learning-result-content').filter({ hasText: kind === 'presentation' ? structuredIntroOnly?'A short introduction':'Slide 1' : 'Connect the course concept' }).waitFor();
   }
   if (kind === 'writing') await screenshot(page, 'degreesteps-learning-' + page.viewportSize().width + '.png');
 }
+async function decideUnsaved(page,accept,action){
+  const waiting=page.waitForEvent('dialog'),trigger=action(),dialog=await waiting;
+  assert.equal(dialog.type(),'confirm');assert.match(dialog.message(),/unsaved changes.*discard/i);
+  await (accept?dialog.accept():dialog.dismiss());await trigger;
+}
+async function waitUntil(predicate,label){const deadline=Date.now()+8000;while(!predicate()){assert(Date.now()<deadline,label);await new Promise(resolve=>setTimeout(resolve,10));}}
+async function openSavedProject(page,id){const pending=page.waitForResponse(response=>new URL(response.url()).pathname==='/api/learning/projects/'+id&&response.request().method()==='GET');await page.locator('[data-open-project="'+id+'"]').click();assert.equal((await pending).status(),200);await page.waitForFunction(id=>new URL(location.href).searchParams.get('project')===id,id);await page.locator('#learning-project-view').waitFor();}
 
 (async () => {
   try {
@@ -150,6 +164,126 @@ async function createProject(page, kind = 'writing') {
       assert(!await page.locator('#learning-workspace').isVisible());
       assert.equal(state.writes.filter(write => write.path.startsWith('/api/learning/')).length, 0);
       assert.equal(state.reads.filter(p => p === '/api/learning/courses').length, 0);
+    });
+
+    await check('free beta clearly explains shared limits and never shows prices or checkout even when products are returned',async()=>{
+      const {page,state}=await fixture();await page.locator('#learning-more-help').waitFor();
+      assert.equal(await page.locator('#learning-beta-label').innerText(),'Free beta');
+      const usage=await page.locator('#learning-usage').innerText();assert.match(usage,/3 assignment projects available/);assert.match(usage,/10 study activities available/);assert.match(usage,/up to 12 AI steps per project/);assert(!/50 (?:questions|study)/i.test(usage));
+      await page.locator('#learning-more-help').click();await page.locator('#learning-billing-dialog').waitFor();
+      const modal=await page.locator('#learning-billing-dialog').innerText();assert.match(modal,/Your free beta/);assert.match(modal,/No payment details needed/);assert.match(modal,/All six tools/);assert.match(modal,/shared across papers, discussion posts and presentations/);assert.match(modal,/homework help, practice quizzes and flashcards/);
+      assert(!/\$\s*(?:15|9)\b|continue to checkout|secure checkout|50 study questions/i.test(modal));assert.equal(await page.locator('[data-buy-product]').count(),0);
+      assert.equal(await page.locator('#learning-billing-dialog a[href="/privacy/#course-workspace"]').count(),1);assert.equal(await page.locator('#learning-billing-dialog a[href="/help.html"]').count(),1);
+      await page.locator('#learning-refresh-billing').click();assert.equal(await page.locator('[data-buy-product]').count(),0);assert(!state.writes.some(row=>row.path.includes('/checkout')));
+      await page.locator('#learning-billing-dialog [data-close-dialog]').click();
+    });
+
+    await check('all six course cards start the matching tool directly and remain readable on desktop and phone',async()=>{
+      for(const width of[1440,390]){
+        const {page,state}=await fixture({width});await createCourse(page);
+        const cards=page.locator('[data-new-kind]');assert.equal(await cards.count(),6);assert.deepEqual((await cards.evaluateAll(nodes=>nodes.map(node=>node.dataset.newKind))).sort(),['discussion','flashcards','presentation','quiz','study','writing']);
+        for(const card of await cards.all()){assert(await card.isVisible());const box=await card.boundingBox();assert(box.width>=120&&box.height>=44);}
+        assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Course overview overflows at '+width);
+        await screenshot(page,'degreesteps-learning-course-overview-'+width+'.png');
+        if(width===1440){for(const kind of['writing','study','quiz','flashcards','discussion','presentation'])await createProject(page,kind,{direct:true});assert.deepEqual(state.projects.map(project=>project.kind),['writing','study','quiz','flashcards','discussion','presentation']);assert.equal(state.projects.length,6);assert(!state.writes.some(row=>row.path.includes('/checkout')));}
+      }
+    });
+
+    await check('unsaved notes can be kept, discarded or saved before leaving and refreshing the project',async()=>{
+      const {page,state}=await fixture();await createCourse(page);await createProject(page,'writing');const first=state.projects[0],original=first.studentNotes;
+      await page.locator('.learning-brief > summary').click();await page.locator('#learning-project-notes').fill('Unsaved recommendation that must survive cancelling navigation.');
+      await decideUnsaved(page,false,()=>page.locator('#learning-back-projects').click());assert(await page.locator('#learning-project-view').isVisible());assert.match(await page.locator('#learning-project-notes').inputValue(),/survive cancelling/);assert.equal(first.studentNotes,original);
+      const reads=state.reads.length;await decideUnsaved(page,false,()=>page.locator('#learning-refresh').click());assert.equal(state.reads.length,reads,'Cancelled refresh must not replace private edits');
+      await page.locator('#learning-save-notes').click();await page.waitForFunction(()=>document.getElementById('learning-status').textContent.includes('changes are saved'));
+      assert.match(first.studentNotes,/survive cancelling/);await page.locator('#learning-back-projects').click();await openSavedProject(page,first.id);
+      if(!await page.locator('.learning-brief').evaluate(node=>node.open))await page.locator('.learning-brief > summary').click();
+      await page.locator('#learning-project-notes').fill('Discard this accidental edit.');await decideUnsaved(page,true,()=>page.locator('#learning-back-projects').click());
+      await openSavedProject(page,first.id);assert.match(await page.locator('#learning-project-notes').inputValue(),/survive cancelling/);assert(!first.studentNotes.includes('accidental edit'));
+    });
+
+    await check('saving notes retains development answers, follow-ups and newer edits while a save is pending',async()=>{
+      const {page,state}=await fixture({delayProjectSave:true});await createCourse(page);await createProject(page,'writing');
+      const answer='I recommend shared service hours because customers need predictable access while employees need flexibility.',followup='Please retain this follow-up until I choose to send it.';
+      await page.locator('[data-question-answer]').first().fill(answer);await page.locator('#learning-followup').fill(followup);await page.locator('.learning-brief > summary').click();
+      await page.locator('#learning-project-notes').fill('The notes submitted by the first save.');await page.locator('#learning-save-notes').click();
+      await waitUntil(()=>typeof state.releaseProjectSave==='function','The synthetic save did not start.');
+      await page.locator('#learning-project-notes').fill('A newer edit entered while the save is pending.');state.releaseProjectSave();
+      await page.waitForFunction(()=>document.getElementById('learning-status').textContent.includes('changes are saved'));
+      assert.equal(state.projects[0].studentNotes,'The notes submitted by the first save.');assert.equal(await page.locator('#learning-project-notes').inputValue(),'A newer edit entered while the save is pending.');assert.equal(await page.locator('[data-question-answer]').first().inputValue(),answer);assert.equal(await page.locator('#learning-followup').inputValue(),followup);
+      await decideUnsaved(page,false,()=>page.locator('#learning-back-projects').click());
+      const saving=page.waitForResponse(response=>response.url().includes('/api/learning/projects/')&&response.request().method()==='PATCH'&&response.status()===200);await page.locator('#learning-save-notes').click();await(await saving).finished();await page.waitForFunction(()=>document.getElementById('learning-status').textContent.includes('changes are saved'));
+      assert.equal(await page.locator('[data-question-answer]').first().inputValue(),answer);assert.equal(await page.locator('#learning-followup').inputValue(),followup);
+      await page.locator('#learning-build-draft').click();await page.locator('#learning-result-content').filter({hasText:'The student recommends'}).waitFor();assert.match(state.projects[0].studentNotes,/shared service hours/);assert.equal(await page.locator('#learning-followup').inputValue(),'');
+    });
+
+    await check('a delayed save from another project cannot replace the current project or its newer unsaved notes',async()=>{
+      const {page,state}=await fixture({delayProjectSave:true});await createCourse(page);
+      await createProject(page,'study',{title:'Project A saved topic'});await createProject(page,'study',{title:'Project B current topic'});const [first,second]=state.projects;
+      await page.locator('#learning-back-projects').click();await openSavedProject(page,first.id);
+      if(!await page.locator('.learning-brief').evaluate(node=>node.open))await page.locator('.learning-brief > summary').click();
+      await page.locator('#learning-project-notes').fill('Project A notes captured by the delayed save.');const completed=page.waitForResponse(response=>new URL(response.url()).pathname==='/api/learning/projects/'+first.id&&response.request().method()==='PATCH');await page.locator('#learning-save-notes').click();
+      await waitUntil(()=>typeof state.releaseProjectSave==='function','The delayed project A save did not start.');
+      await decideUnsaved(page,true,()=>page.locator('#learning-back-projects').click());await openSavedProject(page,second.id);
+      if(!await page.locator('.learning-brief').evaluate(node=>node.open))await page.locator('.learning-brief > summary').click();
+      const currentNotes='Project B new notes must survive project A finishing in the background.';await page.locator('#learning-project-notes').fill(currentNotes);state.releaseProjectSave();assert.equal((await completed).status(),200);await(await completed).finished();
+      await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+      assert.equal(new URL(page.url()).searchParams.get('project'),second.id);assert.equal(await page.locator('#learning-project-title').innerText(),second.title);assert.equal(await page.locator('#learning-project-notes').inputValue(),currentNotes);assert.equal(first.studentNotes,'Project A notes captured by the delayed save.');assert(!second.studentNotes.includes('must survive'));
+      await decideUnsaved(page,false,()=>page.locator('#learning-back-projects').click());assert.equal(await page.locator('#learning-project-notes').inputValue(),currentNotes);
+      const saving=page.waitForResponse(response=>new URL(response.url()).pathname==='/api/learning/projects/'+second.id&&response.request().method()==='PATCH');await page.locator('#learning-save-notes').click();await(await saving).finished();await page.waitForFunction(()=>document.getElementById('learning-status').textContent.includes('changes are saved'));assert.equal(second.studentNotes,currentNotes);
+    });
+
+    await check('a navigation response started before an AI action cannot replace the course and result being worked on',async()=>{
+      const {page,state}=await fixture();await createCourse(page,'Active course A');await createProject(page,'study',{title:'Active project A'});const active=state.projects[0];await createCourse(page,'Other course B');const other=state.courses[1];
+      await page.locator('[data-open-course="'+active.courseId+'"]').click();await openSavedProject(page,active.id);state.holdCourseId=other.id;
+      const opening=page.waitForResponse(response=>new URL(response.url()).pathname==='/api/learning/courses/'+other.id&&response.request().method()==='GET');await page.locator('[data-open-course="'+other.id+'"]').click();await waitUntil(()=>typeof state.releaseCourseOpen==='function','The older course navigation did not start.');
+      const priorCalls=state.modelCalls;await page.locator('[data-run-action="quiz"]').click();await page.locator('#learning-result-content').filter({hasText:'Question 1'}).waitFor();assert.equal(state.modelCalls,priorCalls+1);
+      state.releaseCourseOpen();await(await opening).finished();await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+      assert.equal(new URL(page.url()).searchParams.get('course'),active.courseId);assert.equal(new URL(page.url()).searchParams.get('project'),active.id);assert.equal(await page.locator('#learning-project-title').innerText(),'Active project A');assert.match(await page.locator('#learning-result-content').innerText(),/Question 1/);assert.equal(state.projects[0].artifact.action,'quiz');
+    });
+
+    await check('a delayed development-answer save cannot start a draft in a different project',async()=>{
+      const {page,state}=await fixture({delayProjectSave:true});await createCourse(page);await createProject(page,'writing',{title:'Development project A'});await createProject(page,'writing',{title:'Independent project B'});const[first,second]=state.projects;
+      await page.locator('#learning-back-projects').click();await openSavedProject(page,first.id);const priorCalls=state.modelCalls;
+      const saved=page.waitForResponse(response=>new URL(response.url()).pathname==='/api/learning/projects/'+first.id&&response.request().method()==='PATCH');await page.locator('[data-question-answer]').first().fill('My project A answer is to keep shared service hours while allowing flexible schedules.');await page.locator('#learning-build-draft').click();await waitUntil(()=>typeof state.releaseProjectSave==='function','The development-answer save did not start.');
+      await decideUnsaved(page,true,()=>page.locator('#learning-back-projects').click());await openSavedProject(page,second.id);if(!await page.locator('.learning-brief').evaluate(node=>node.open))await page.locator('.learning-brief > summary').click();const privateNotes='Project B independent notes have not been submitted for a draft.';await page.locator('#learning-project-notes').fill(privateNotes);
+      state.releaseProjectSave();await(await saved).finished();await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+      assert.equal(new URL(page.url()).searchParams.get('project'),second.id);assert.equal(await page.locator('#learning-project-title').innerText(),second.title);assert.equal(await page.locator('#learning-project-notes').inputValue(),privateNotes);assert.equal(state.modelCalls,priorCalls,'Finishing project A notes must not launch AI for project B');assert.equal(state.writes.filter(row=>row.path.endsWith('/run')&&row.body.action==='draft').length,0);assert.match(first.studentNotes,/My project A answer/);
+    });
+
+    await check('a delayed retry lookup cannot overwrite another project or launch an unintended request',async()=>{
+      const {page,state}=await fixture({terminalFailure:true});await createCourse(page);await createProject(page,'study',{title:'Retry project A'});await createProject(page,'study',{title:'Current project B'});const[first,second]=state.projects;
+      await page.locator('#learning-back-projects').click();await openSavedProject(page,first.id);state.failFirstRun=true;await page.locator('[data-run-action="study"]').click();await page.locator('#learning-retry').filter({hasText:'Start a new attempt'}).waitFor();const priorCalls=state.modelCalls,priorRuns=state.runCalls;
+      state.holdProjectId=first.id;const opening=page.waitForResponse(response=>new URL(response.url()).pathname==='/api/learning/projects/'+first.id&&response.request().method()==='GET');await page.locator('#learning-retry').click();await waitUntil(()=>typeof state.releaseProjectOpen==='function','The retry lookup did not start.');
+      await page.locator('#learning-back-projects').click();await openSavedProject(page,second.id);if(!await page.locator('.learning-brief').evaluate(node=>node.open))await page.locator('.learning-brief > summary').click();const privateNotes='New project B notes must survive a delayed project A retry lookup.';await page.locator('#learning-project-notes').fill(privateNotes);
+      state.releaseProjectOpen();await(await opening).finished();await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+      assert.equal(new URL(page.url()).searchParams.get('project'),second.id);assert.equal(await page.locator('#learning-project-title').innerText(),second.title);assert.equal(await page.locator('#learning-project-notes').inputValue(),privateNotes);assert.equal(state.modelCalls,priorCalls);assert.equal(state.runCalls,priorRuns,'An abandoned retry lookup must not execute an AI request');
+    });
+
+    await check('an in-flight delete keeps its confirmation modal open through Cancel and Escape until the exact deletion finishes',async()=>{
+      const {page,state}=await fixture();await createCourse(page);await createProject(page,'study',{title:'Delete project A'});await createProject(page,'study',{title:'Keep project B'});const[first,second]=state.projects;await page.locator('#learning-back-projects').click();await openSavedProject(page,first.id);
+      state.holdProjectDeleteId=first.id;await page.locator('#learning-delete-project').click();const deleted=page.waitForResponse(response=>new URL(response.url()).pathname==='/api/learning/projects/'+first.id&&response.request().method()==='DELETE');await page.locator('#learning-delete-confirm').click();await waitUntil(()=>typeof state.releaseProjectDelete==='function','The deletion did not start.');
+      assert.equal(state.projects.length,2);assert(await page.locator('#learning-delete-confirm').isDisabled());const cancel=page.locator('#learning-delete-dialog [data-close-dialog]');if(await cancel.isEnabled())await cancel.click();assert(await page.locator('#learning-delete-dialog').evaluate(node=>node.open));
+      await page.keyboard.press('Escape');await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(resolve)));assert(await page.locator('#learning-delete-dialog').evaluate(node=>node.open&&node.matches(':modal')));assert.equal(new URL(page.url()).searchParams.get('project'),first.id);assert.equal(state.projects.length,2);
+      state.releaseProjectDelete();await(await deleted).finished();await page.waitForFunction(()=>!document.getElementById('learning-delete-dialog').open);assert.deepEqual(state.projects.map(item=>item.id),[second.id]);await openSavedProject(page,second.id);assert.equal(await page.locator('#learning-project-title').innerText(),'Keep project B');
+    });
+
+    await check('course and project changes guard private follow-ups and discard them only after confirmation',async()=>{
+      const {page,state}=await fixture();await createCourse(page);await createProject(page,'study');const first=state.projects[0];await createProject(page,'study');const second=state.projects[1];
+      await page.locator('#learning-followup').fill('PRIVATE FIRST QUESTION pending for this project only.');await decideUnsaved(page,false,()=>page.locator('#learning-back-projects').click());assert.match(await page.locator('#learning-followup').inputValue(),/PRIVATE FIRST/);
+      await decideUnsaved(page,true,()=>page.locator('#learning-back-projects').click());await openSavedProject(page,first.id);assert.equal(await page.locator('#learning-followup').inputValue(),'');
+      await createCourse(page,'Accounting 102');const otherCourse=state.courses[1];await page.locator('[data-open-course="'+first.courseId+'"]').click();await openSavedProject(page,second.id);
+      await page.locator('#learning-followup').fill('PRIVATE SECOND FOLLOWUP must stay in this project.');await decideUnsaved(page,false,()=>page.locator('[data-open-course="'+otherCourse.id+'"]').click());assert.equal(await page.locator('#learning-project-title').innerText(),second.title);assert.match(await page.locator('#learning-followup').inputValue(),/PRIVATE SECOND/);
+      await decideUnsaved(page,true,()=>page.locator('[data-open-course="'+otherCourse.id+'"]').click());await page.locator('#learning-course-title').filter({hasText:'Accounting 102'}).waitFor();await page.locator('[data-open-course="'+first.courseId+'"]').click();await openSavedProject(page,second.id);assert.equal(await page.locator('#learning-followup').inputValue(),'');
+      assert(!state.writes.filter(row=>row.path.endsWith('/run')).some(row=>/PRIVATE (?:FIRST|SECOND)/.test(row.body.message||'')),'Unsubmitted follow-ups must never be sent in another project');
+    });
+
+    await check('browser reload protects an unsubmitted follow-up and only discards it after native confirmation',async()=>{
+      const {page,state}=await fixture();await createCourse(page);await createProject(page,'study');const originalCalls=state.modelCalls;
+      await page.locator('#learning-followup').fill('A private follow-up I have not submitted yet.');
+      const waiting=page.waitForEvent('dialog'),reloading=page.reload({waitUntil:'networkidle'}).then(()=>true,()=>false),cancel=await waiting;
+      assert.equal(cancel.type(),'beforeunload');await cancel.dismiss();await reloading;assert.equal(await page.locator('#learning-followup').inputValue(),'A private follow-up I have not submitted yet.');
+      const accepted=page.waitForEvent('dialog'),reload=page.reload({waitUntil:'networkidle'}),discard=await accepted;assert.equal(discard.type(),'beforeunload');await discard.accept();await reload;
+      await page.locator('#learning-project-view').waitFor();assert.equal(await page.locator('#learning-followup').inputValue(),'');assert.equal(state.modelCalls,originalCalls,'Reloading does not rerun AI or send an unsubmitted question');
     });
 
     await check('course, syllabus and a student-led writing project remain saved across reload', async () => {
@@ -223,6 +357,18 @@ async function createProject(page, kind = 'writing') {
         }
         if (kind === 'presentation') assert.match(await page.locator('#learning-study-cards').innerText(), /Shared service hours/);
       }
+    });
+
+    await check('server quiz-review issues disable grading only for the exact affected question and clear after a corrected result',async()=>{
+      const quizItems=[{question:'What is 2 + 2?',choices:['3','4'],answerIndex:1,explanation:'Adding two and two gives four.'},{question:'Which number equals one half?',choices:['0.5','50%','1'],answerIndex:0,explanation:'0.5 and 50% both represent one half, so this question has two correct choices.'}];
+      const quizReview={version:'quiz-ambiguity-v1',status:'needs-review',issues:[{quizIndex:1,choiceIndices:[0,1],reason:'equivalent-correct-choices',message:'This practice question has more than one mathematically equivalent correct choice. It needs revision before automatic grading.'}],correctionAttempts:1,outcome:'needs-review',completeVerification:false};
+      const {page,state}=await fixture({quizItems,quizReview});await createCourse(page);await createProject(page,'quiz');const questions=page.locator('.learning-quiz-question'),valid=questions.nth(0),affected=questions.nth(1);assert.equal(await questions.count(),2);
+      assert.equal(await valid.locator('input:disabled').count(),0);await valid.locator('input[value="1"]').check();await valid.locator('button[type="submit"]').click();assert.match(await valid.locator('.learning-quiz-feedback').innerText(),/That’s right/);
+      assert.equal(await affected.locator('input:disabled').count(),3);const check=affected.locator('button[type="submit"]');assert(await check.count()===0||await check.isDisabled());assert.match(await affected.innerText(),/more than one correct answer|not graded/i);assert.equal(await affected.locator('.learning-quiz-feedback[data-correct]').count(),0);
+      await affected.locator('summary').filter({hasText:'Review the explanation'}).click();assert.match(await affected.innerText(),/0\.5 and 50% both represent one half/);assert.equal(state.projects[0].artifact.quizReview.issues[0].quizIndex,1);
+      quizItems[1].choices=['0.5','0.25','1'];quizItems[1].explanation='0.5 represents one half; the other two choices differ.';Object.assign(quizReview,{status:'no-detected-ambiguity',issues:[],outcome:'corrected'});
+      await page.locator('[data-run-action="quiz"]').click();await page.waitForFunction(()=>{const question=document.querySelectorAll('.learning-quiz-question')[1];return question&&question.querySelector('button[type="submit"]')&&!question.querySelector('input:disabled');});
+      const corrected=page.locator('.learning-quiz-question').nth(1);assert(!/not graded/i.test(await corrected.innerText()));await corrected.locator('input[value="0"]').check();await corrected.locator('button[type="submit"]').click();assert.match(await corrected.locator('.learning-quiz-feedback').innerText(),/That’s right/);assert.match(await corrected.locator('.learning-quiz-feedback').innerText(),/other two choices differ/);
     });
 
     await check('homework feedback waits for the server and supports changing reasons, clearing, history and reload',async()=>{
@@ -317,6 +463,31 @@ async function createProject(page, kind = 'writing') {
       assert.deepEqual(state.projects[0],saved);assert.equal(state.writes.filter(row=>row.path.startsWith('/api/learning/')).length,writeCount,'Export metadata stays local and does not invoke AI or save changes');
       await page.locator('#learning-history > summary').click();await page.locator('[data-open-history="'+draft.item.lastRunId+'"]').click();await page.locator('#learning-history-word').click();await page.locator('#learning-word-dialog').waitFor();await page.locator('#learning-word-format').selectOption('mla9');assert.match(await page.locator('#learning-word-format-hint').innerText(),/MLA/i);
       await page.locator('#learning-word-dialog [data-close-dialog]').first().click();await page.locator('#learning-history-dialog [data-close-dialog]').click();assert.match(await page.locator('#learning-result-content').innerText(),/Your recommendation is clear/);
+    });
+
+    await check('intro-only quizzes, flashcards and presentations keep all structured work in current exports and exact saved history',async()=>{
+      const expected={quiz:['What is profit?','All sales revenue','Revenue minus expenses','Profit remains after expenses are subtracted from revenue.'],flashcards:['Opportunity cost','The value of the next-best alternative you give up.'],presentation:['Recommendation','Flexible schedules','Shared service hours','Explain how the evidence supports the recommendation.']};
+      function complete(text,kind){const plain=text.replace(/<[^>]*>/g,' ').replace(/\*\*/g,'');for(const sentinel of expected[kind])assert(plain.includes(sentinel),kind+' export/history omitted '+sentinel);if(kind==='quiz')assert(/(?:correct\s+answer|answer)[^\n]{0,80}Revenue minus expenses/i.test(plain),'Quiz must identify the correct choice, not merely list it');assert(!plain.includes('The student recommends a flexible work policy'),'An unrelated paper must not replace the structured activity');}
+      async function downloadText(page,selector,exportTrace){
+        console.log('EXPORT CHECK '+selector);const pending=page.waitForEvent('download').then(file=>({file}),error=>({error}));
+        try{await page.locator(selector).click();const result=await pending;if(result.error)throw result.error;return fs.readFileSync(await result.file.path(),'utf8');}
+        catch(error){const details=await page.evaluate(selector=>{const node=document.querySelector(selector);return{selector,project:new URL(location.href).searchParams.get('project'),button:node?{disabled:node.disabled,visible:Boolean(node.getClientRects().length),inert:node.inert,dialog:node.closest('dialog')?.id}:null,dialogs:[...document.querySelectorAll('dialog[open]')].map(dialog=>({id:dialog.id,modal:dialog.matches(':modal')})),error:document.getElementById('learning-error')?.textContent,status:document.getElementById('learning-status')?.textContent};},selector).catch(()=>({selector,unavailable:true}));console.error('STRUCTURED EXPORT DIAGNOSTICS '+JSON.stringify({...details,...exportTrace}));throw error;}
+      }
+      async function downloadWord(page,selector){await page.locator(selector).click();await page.locator('#learning-word-dialog').waitFor();const pending=page.waitForEvent('download');await page.locator('#learning-word-download').click();const file=await pending;assert.match(file.suggestedFilename(),/\.docx$/);const archive=unzipSync(fs.readFileSync(await file.path()));assert(archive['word/document.xml']);return Buffer.from(archive['word/document.xml']).toString('utf8');}
+      for(const kind of['quiz','flashcards','presentation']){
+        // Isolate each workflow's six exports instead of flooding one Chrome
+        // page with eighteen downloads in a single synthetic interaction burst.
+        const {page,state}=await fixture({structuredIntroOnly:true});await createCourse(page);
+        const exportTrace={console:[],pageErrors:[]};page.on('console',entry=>{if(['warning','error'].includes(entry.type()))exportTrace.console.push(entry.text().slice(0,500));});page.on('pageerror',value=>exportTrace.pageErrors.push(value.message.slice(0,500)));
+        await createProject(page,kind,{structuredIntroOnly:true,title:'Complete '+kind+' export'});const item=state.projects.at(-1),snapshot=copy(state.projects),writes=state.writes.filter(row=>row.path.startsWith('/api/learning/')).length,calls=state.modelCalls;
+        assert.equal(item.artifact.content,'A short introduction; the complete activity follows in its structured fields.');
+        if(!await page.locator('.learning-export-menu').evaluate(node=>node.open))await page.locator('.learning-export-menu summary').click();complete(await downloadText(page,'#learning-export-text',exportTrace),kind);complete(await downloadText(page,'#learning-export-markdown',exportTrace),kind);complete(await downloadWord(page,'#learning-export-word'),kind);
+        const historic=state.runs.get(item.lastRunId),marker='Saved '+kind+' version marker.';historic.item.artifact.content+='\n\n'+marker;
+        if(!await page.locator('#learning-history').evaluate(node=>node.open))await page.locator('#learning-history > summary').click();await page.locator('[data-open-history="'+item.lastRunId+'"]').click();await page.locator('#learning-history-dialog').waitFor();const historicText=await page.locator('#learning-history-content').innerText();assert(historicText.includes(marker));complete(historicText,kind);
+        for(const selector of['#learning-history-text','#learning-history-markdown']){const text=await downloadText(page,selector,exportTrace);assert(text.includes(marker));complete(text,kind);}
+        const word=await downloadWord(page,'#learning-history-word');assert(word.includes(marker));complete(word,kind);await page.locator('#learning-history-dialog [data-close-dialog]').click();
+        assert.deepEqual(state.projects,snapshot,'Exporting must not rewrite current work');assert.equal(state.writes.filter(row=>row.path.startsWith('/api/learning/')).length,writes,'Exports must not save, purchase or invoke AI');assert.equal(state.modelCalls,calls);assert(!await page.locator('#learning-result-content').innerText().then(text=>text.includes(marker)),'Opening saved history must not replace the current result');
+      }
     });
 
     await check('generated markup is displayed safely and cannot execute', async () => {

@@ -1,6 +1,6 @@
 /* Editable academic Word documents. Formatting is separate from source verification.
  * Only local, same-origin ZIP code is loaded; no coursework is uploaded here. */
-(function(root,factory){'use strict';const api=factory(root,typeof module==='object'&&module.exports?require('fflate'):null);if(typeof module==='object'&&module.exports)module.exports=api;else root.DegreeLearningDocumentExport=api;}(typeof globalThis!=='undefined'?globalThis:this,function(root,nodeZip){
+(function(root,factory){'use strict';const api=factory(root,typeof module==='object'&&module.exports?require('fflate'):null,typeof module==='object'&&module.exports?require('./learning-artifact-text.js'):root.DegreeLearningArtifactText);if(typeof module==='object'&&module.exports)module.exports=api;else root.DegreeLearningDocumentExport=api;}(typeof globalThis!=='undefined'?globalThis:this,function(root,nodeZip,artifactTextLibrary){
   'use strict';
   const MIME='application/vnd.openxmlformats-officedocument.wordprocessingml.document';
   const VERSION='learning-document-export-v1-2026-11-28';
@@ -10,6 +10,18 @@
   const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
   function validText(value,max=100000){if(typeof value!=='string')return'';if(value.length>max||/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f\ufffe\uffff]/.test(value)||/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/.test(value))throw Error('This document contains unsupported text or is too large to export.');return value.replace(/\r\n/g,'\n');}
   const clean=value=>validText(typeof value==='string'?value:'',1500).replace(/\s+/g,' ').trim();
+  function artifactText(artifact){if(typeof artifactTextLibrary?.composeLearningArtifactText!=='function')throw Error('The complete-result export helper could not load. Reload the workspace and try again.');return validText(artifactTextLibrary.composeLearningArtifactText(artifact));}
+  function simulatedAPACover(content,format){
+    if(format.profile!=='apa7')return null;
+    const lines=content.split('\n');let index=0;const next=()=>{while(index<lines.length&&!lines[index].trim())index++;return index<lines.length?lines[index++].trim():null;};
+    const title=next();
+    if(!title||title.length>200||/^(?:[#>*`_\["'“‘]|[-+]\s|\d+[.)]\s)/.test(title)||/[.!?]$/.test(title))return null;
+    const placeholders=[/^\[(?:student name|your name)\]$/i,/^\[(?:institution|institution name)\]$/i,/^\[(?:course number and name|course name and number|course name|course)\]$/i,/^\[(?:instructor name|instructor)\]$/i,/^\[(?:due date|assignment due date|date)\]$/i];
+    for(const expected of placeholders)if(!expected.test(next()||''))return null;
+    if(next()!==title)return null;
+    const body=lines.slice(index).join('\n');if(!body.trim())return null;
+    return{title,body,kind:'simulated-apa-cover',placeholderKeys:['studentName','institution','course','instructor','date']};
+  }
   function metadataOf(value={}){const out={};for(const key of['title','studentName','instructor','institution','course','date','lastName','runningHead']){const text=clean(value[key]);if(text)out[key]=text;}const abstract=validText(value.abstract||'',16000).trim();if(abstract)out.abstract=abstract;if(value.includeAbstract===true)out.includeAbstract=true;return out;}
   function selectedFormat(artifact,selected){
     const supplied=object(artifact?.assignmentFormat)?artifact.assignmentFormat:null;
@@ -27,9 +39,11 @@
   function titleFrom(content,metadata,artifact){if(metadata.title)return metadata.title;const match=content.match(/^\s*#\s+(.+)$/m);return match?match[1].replace(/\*\*|__/g,'').trim():clean(artifact?.title)||'Course project';}
   function layoutOf(format){const raw=object(format.layout)?format.layout:{},font=['Times New Roman','Arial','Calibri','Georgia','Aptos'].includes(raw.fontFamily)?raw.fontFamily:'Times New Roman',size=typeof raw.fontSizePt==='number'&&raw.fontSizePt>=8&&raw.fontSizePt<=24?raw.fontSizePt:12,line=[1,1.5,2].includes(raw.lineSpacing)?raw.lineSpacing:2;const margins={};for(const key of['top','right','bottom','left']){const n=raw.marginsInches?.[key];margins[key]=typeof n==='number'&&n>=.5&&n<=2?n:1;}return{fontFamily:font,fontSizePt:size,lineSpacing:line,marginsInches:margins,paperSize:raw.paperSize==='a4'?'a4':'letter',pageNumbers:raw.pageNumbers!==false,runningHead:raw.runningHead===true};}
   function inspectLearningDocument({artifact={},format='auto',metadata={}}={}){
-    if(!object(artifact)||!validText(artifact.content||'').trim())throw Error('Open a saved result with document text before downloading Word.');
-    const chosen=selectedFormat(artifact,format),meta=metadataOf(metadata),content=validText(artifact.content),warnings=[...chosen.warnings];
-    meta.title=titleFrom(content,meta,artifact);
+    if(!object(artifact))throw Error('Open a saved result with document text before downloading Word.');
+    const content=artifactText(artifact);if(!content.trim())throw Error('Open a saved result with document text before downloading Word.');
+    const chosen=selectedFormat(artifact,format),meta=metadataOf(metadata),warnings=[...chosen.warnings],cover=simulatedAPACover(content,chosen);
+    meta.title=cover&&!meta.title?cover.title:titleFrom(content,meta,artifact);
+    if(cover)warnings.push('This Word download replaces the simulated title page and its bracketed personal-detail placeholders with the editable title-page layout. Missing details are omitted rather than invented; saved project text stays unchanged.');
     const missing=[];
     if(chosen.profile==='apa7'&&chosen.titlePage==='required')for(const key of['studentName','institution','course','instructor','date'])if(!meta[key])missing.push(key);
     if(chosen.profile==='mla9')for(const key of['studentName','instructor','course','date','lastName'])if(!meta[key])missing.push(key);
@@ -53,7 +67,7 @@
       if(chosen.profile==='apa7'&&/^\s*(?:#{1,6}\s+|\*\*)?Works Cited(?:\*\*)?\s*$/im.test(content)||chosen.profile==='mla9'&&/^\s*(?:#{1,6}\s+|\*\*)?References(?:\*\*)?\s*$/im.test(content))warnings.push('The reference-list heading does not match the selected style. Its wording and citations are preserved rather than silently relabeled.');
       warnings.push('Word layout is applied; citation accuracy and bibliographic completeness are not verified by this export.');
     }
-    return{version:VERSION,format:chosen,metadata:meta,layout:layoutOf(chosen),warnings:[...new Set(warnings)],missingMetadata:missing,layoutReady:chosen.supported&&!chosen.needsClarification&&!missing.length&&(!chosen.requiresAbstract||abstractPresent),bibliographyVerified:false,bibliography:{status:styled?'not-verified':'not-requested',missingFields,internalMarkers}};
+    return{version:VERSION,format:chosen,metadata:meta,layout:layoutOf(chosen),warnings:[...new Set(warnings)],missingMetadata:missing,...(cover?{frontMatter:{kind:cover.kind,placeholderKeys:cover.placeholderKeys}}:{}),layoutReady:chosen.supported&&!chosen.needsClarification&&!missing.length&&(!chosen.requiresAbstract||abstractPresent),bibliographyVerified:false,bibliography:{status:styled?'not-verified':'not-requested',missingFields,internalMarkers}};
   }
   async function zipLibrary(){
     if(nodeZip?.zipSync)return nodeZip;if(root.fflate?.zipSync)return root.fflate;
@@ -109,7 +123,7 @@
   const pageField=()=>'<w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve"> PAGE </w:instrText></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r>';
   function headerXml(info,width){let body='';if(info.format.profile==='mla9'&&info.metadata.lastName)body+=run(info.metadata.lastName+' ');if(info.layout.runningHead){const title=info.metadata.runningHead||info.metadata.title.toUpperCase();body=run(title)+'<w:r><w:tab/></w:r>';}if(info.layout.pageNumbers)body+=pageField();const props=info.layout.runningHead?'<w:tabs><w:tab w:val="right" w:pos="'+width+'"/></w:tabs><w:jc w:val="left"/>':'';return'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:hdr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'+paragraph(body,{style:'Header',raw:true}) .replace('</w:pPr>',props+'</w:pPr>')+'</w:hdr>';}
   function documentXml(info,artifact){
-    const {metadata:meta,format,layout}=info,profile=format.profile,blocks=blocksOf(validText(artifact.content));const leadingTitle=blocks[0]?.type==='heading'&&blocks[0].level===1&&!blocks[0].referenceHeading&&!blocks[0].abstractHeading&&blocks[0].text.replace(/\*\*|__/g,'').trim()===meta.title;if(leadingTitle)blocks.shift();
+    const {metadata:meta,format,layout}=info,profile=format.profile,content=artifactText(artifact),simulatedCover=simulatedAPACover(content,format),blocks=blocksOf(simulatedCover?simulatedCover.body:content);const leadingTitle=blocks[0]?.type==='heading'&&blocks[0].level===1&&!blocks[0].referenceHeading&&!blocks[0].abstractHeading&&blocks[0].text.replace(/\*\*|__/g,'').trim()===meta.title;if(leadingTitle)blocks.shift();
     let abstractBlocks=[];if(blocks[0]?.abstractHeading){blocks.shift();while(blocks.length&&blocks[0].type!=='heading')abstractBlocks.push(blocks.shift());}
     if(meta.abstract)abstractBlocks=[{type:'paragraph',text:meta.abstract}];
     const cover=format.titlePage==='required',body=[];let hasPage=false;

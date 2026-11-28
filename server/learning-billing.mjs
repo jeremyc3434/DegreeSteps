@@ -11,7 +11,7 @@ const learningBillingApi=(()=>{
     Object.freeze({id:'study-pack',name:'50 study questions',label:'50 study questions',priceCents:900,currency:'USD',units:50,kind:'study',description:'50 study projects. Explanations and related follow-ups stay together, with up to 12 AI steps per project.'})
   ]);
   const PRICES=Object.freeze({'claude-sonnet-5-5':{input:2,output:10,write:2.5,hour:4,read:.1},'claude-opus-5-5':{input:4,output:20,write:5,hour:8,read:.2}});
-  const LEASE=10*60*1000,MAX_RUNS=12,MAX_CALLS=50;
+  const LEASE=10*60*1000,MAX_RUNS=12,MAX_CALLS=50,PILOT_WRITING=3,PILOT_STUDY=10;
   const WORKFLOWS=['legacy','plan','draft','review','study','quiz','flashcards','presentation','discussion','learning-homework'];
   const CACHE_MODES=['off','explicit-5m','unknown'],CACHE_STATUSES=['disabled','verified','below-minimum','verification-failed','unknown-model','unknown'];
   const FEEDBACK_REASONS=['wrong_answer','unclear_steps','missed_question','source_issue','unnatural_style','other'];
@@ -32,8 +32,19 @@ const learningBillingApi=(()=>{
   }
   function pilot(env){return env.LEARNING_PILOT_ENABLED==='1';}
   function bucket(kind){if(['writing','presentation','discussion'].includes(kind))return'writing';if(['study','quiz','flashcards'].includes(kind))return'study';fail(400,'Choose a supported project type.','invalid_request');}
-  function accountStatement(env,userId,stamp){const month=monthOf(stamp),writing=pilot(env)?1:0,study=pilot(env)?10:0;return stmt(env.DB,`INSERT INTO learning_billing_accounts(user_id,month,writing_remaining,study_remaining,updated_at) VALUES(?,?,?,?,?)
-    ON CONFLICT(user_id) DO UPDATE SET writing_remaining=CASE WHEN month<>excluded.month THEN excluded.writing_remaining ELSE writing_remaining END,study_remaining=CASE WHEN month<>excluded.month THEN excluded.study_remaining ELSE study_remaining END,month=excluded.month,updated_at=excluded.updated_at WHERE learning_billing_accounts.month<=excluded.month`,userId,month,writing,study,stamp);}
+  function accountStatement(env,userId,stamp){
+    const month=monthOf(stamp),writing=pilot(env)?PILOT_WRITING:0,study=pilot(env)?PILOT_STUDY:0;
+    // Granted quantities are monotonic within a month. Upgrades add only the
+    // difference; reads, concurrent reservations and pilot toggles cannot regrant
+    // spent units. Legacy defaults record the original 1/10 allowance.
+    return stmt(env.DB,`INSERT INTO learning_billing_accounts(user_id,month,writing_remaining,study_remaining,updated_at,writing_granted,study_granted) VALUES(?,?,?,?,?,?,?)
+      ON CONFLICT(user_id) DO UPDATE SET
+      writing_remaining=CASE WHEN month<excluded.month THEN excluded.writing_remaining ELSE writing_remaining+MAX(0,excluded.writing_granted-writing_granted) END,
+      study_remaining=CASE WHEN month<excluded.month THEN excluded.study_remaining ELSE study_remaining+MAX(0,excluded.study_granted-study_granted) END,
+      writing_granted=CASE WHEN month<excluded.month THEN excluded.writing_granted ELSE MAX(writing_granted,excluded.writing_granted) END,
+      study_granted=CASE WHEN month<excluded.month THEN excluded.study_granted ELSE MAX(study_granted,excluded.study_granted) END,
+      month=excluded.month,updated_at=excluded.updated_at WHERE learning_billing_accounts.month<=excluded.month`,userId,month,writing,study,stamp,writing,study);
+  }
   async function usage(env,userId){
     const id=actor(env,userId),db=requireDB(env),stamp=now(env),month=monthOf(stamp);
     if(pilot(env))await db.batch([accountStatement(env,id,stamp)]);
