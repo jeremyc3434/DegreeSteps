@@ -256,6 +256,41 @@ const cin7Copied='pairing JIT with safety stock for critical or long lead time i
 const cin7Source=()=>({id:'S1',title:cin7Title+' | Cin7',url:cin7URL,excerpt:cin7Quote+'. '+cin7Copied+'.'});
 const cin7Reference=(title=cin7Title,url=cin7URL)=>'Netzlaw, S. (2024, March 8). '+title+'. Cin7. '+url;
 
+test('a narrative APA quotation stops before a shared word outside its closing mark',async()=>{
+  const source={...cin7Source(),excerpt:cin7Quote+'. The goal is lower carrying costs and less waste.'};
+  for(const [open,close]of [['"','"'],['“','”']]){
+    const content='Netzlaw (2024) defines the idea this way: '+open+cin7Quote+'.'+close+'\n\nThe words "only when" carry the weight.\n\nReferences\n\n'+cin7Reference();
+    const report=await checkLearningSources({content,sources:[source],verifiedSourceIds:['S1']});
+    assert.equal(report.overlaps.length,1);const match=report.overlaps[0];
+    assert.equal(match.text,cin7Quote);assert.equal(match.wordCount,25);assert.equal(match.quoted,true);assert.equal(match.cited,true);assert.equal(match.citationBasis,'declared-apa-bibliography');assert.equal(match.needsAttribution,false);assert.equal(report.claimSupportVerified,false);assert.equal(report.citationMetadataVerified,false);
+  }
+  for(const citation of['Netzlaw (2023)','Other (2024)']){
+    const content=citation+' defines the idea this way: "'+cin7Quote+'."\n\nThe words "only when" carry the weight.\n\nReferences\n\n'+cin7Reference(),report=await checkLearningSources({content,sources:[source],verifiedSourceIds:['S1']});
+    assert.equal(report.overlaps.length,1);assert.equal(report.overlaps[0].quoted,true);assert.equal(report.overlaps[0].cited,false);assert.equal(report.overlaps[0].needsCitation,true);
+  }
+});
+
+test('quotation boundaries retain substantial unquoted matching text on either side',async()=>{
+  const prefix='Before this statement the copied opening explains twelve distinct ideas about practical supply decisions',suffix='After this statement the copied closing gives fourteen further reasons for checking supplier delivery reliability',source={...cin7Source(),excerpt:prefix+' '+cin7Quote+' '+suffix};
+  const content=prefix+' "'+cin7Quote+'" '+suffix+'\n\nReferences\n\n'+cin7Reference(),report=await checkLearningSources({content,sources:[source],verifiedSourceIds:['S1']});
+  assert.equal(report.overlaps.length,3);
+  for(const copied of[prefix,suffix]){const match=report.overlaps.find(row=>row.text===copied);assert(match,copied);assert(match.wordCount>=12);assert.equal(match.quoted,false);assert.equal(match.needsQuotation,true);assert.equal(match.needsAttribution,true);}
+  const quote=report.overlaps.find(row=>row.text===cin7Quote);assert.equal(quote.quoted,true);assert.equal(quote.cited,false);assert.equal(quote.needsCitation,true);
+});
+
+test('the same passage inside and outside quotation marks gets separate attribution results',async()=>{
+  const content='Netzlaw (2024) writes, "'+cin7Quote+'."\n\n'+cin7Quote+'.\n\nReferences\n\n'+cin7Reference(),report=await checkLearningSources({content,sources:[cin7Source()],verifiedSourceIds:['S1']});
+  assert.equal(report.overlaps.length,2);const quoted=report.overlaps.find(row=>row.quoted),unquoted=report.overlaps.find(row=>!row.quoted);
+  assert.equal(quoted.wordCount,25);assert.equal(quoted.cited,true);assert.equal(quoted.needsAttribution,false);assert.equal(unquoted.wordCount,25);assert.equal(unquoted.cited,false);assert.equal(unquoted.needsQuotation,true);assert.equal(unquoted.needsAttribution,true);
+});
+
+test('adjacent quotations and nested block quotations do not merge distinct quote boundaries',async()=>{
+  const first='One original passage explains several practical choices that require careful attention to customer demand',second='Another original passage describes different assumptions used when evaluating several suppliers and delivery schedules';
+  const source={id:'S1',title:'Quoted inventory notes',url:'https://example.edu/quoted-notes',excerpt:first+' '+second};
+  const separate=await checkLearningSources({content:'"'+first+'" "'+second+'" [S1]',sources:[source]});assert.equal(separate.overlaps.length,2);assert(separate.overlaps.every(row=>row.quoted&&row.cited&&!row.needsAttribution));
+  const nested=await checkLearningSources({content:'> '+first+' "'+second+'" [S1]',sources:[source]});assert.equal(nested.overlaps.length,1);assert.equal(nested.overlaps[0].quoted,true);assert.equal(nested.overlaps[0].cited,true);assert.equal(nested.overlaps[0].needsAttribution,false);
+});
+
 test('real one-period APA personal initials and full publication dates bind without malformed punctuation',async()=>{
   for(const author of['Netzlaw, S.','Netzlaw, S. A.','Netzlaw, S., & Lee, A.','Netzlaw, S., Lee, A., & Jones, B.']){
     const citation=author.includes('Jones')?'Netzlaw et al.':author.includes('Lee')?'Netzlaw & Lee':'Netzlaw',reference=decisionAPA(author,'2024, March 8');

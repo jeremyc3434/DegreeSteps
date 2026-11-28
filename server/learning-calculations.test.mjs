@@ -48,6 +48,69 @@ test('intermediate equations, student guesses, quotations and new practice are n
   assert.deepEqual(findLearningCalculationConflicts({artifact:{summary:'x = 6 is not correct; x = 5 is the solution.',content},calculation}),[]);
   assert.deepEqual(findLearningCalculationConflicts({artifact:{content:'```\nx = 6\n```\nFinal answer: x = 5.'},calculation}),[]);
 });
+test('a supported separate practice uses its own exact substitution proof',()=>{
+  const calculation=solve('Solve 4(2x+1)-3=5x+16.'),main='Answer: x = 5\nBoth sides equal 41.\n\n';
+  const practice='New practice: Solve 3(x + 4) - 5 = 2x + 11. Distribute, combine constants, solve, then substitute into the original equation. Try it before opening the answer. (Answer: x = 4; both sides equal 23.)';
+  const issues=findLearningCalculationConflicts({artifact:{content:main+practice,checks:[{label:'Practice problem check',status:'pass',detail:'Both practice sides should equal 19.'}]},calculation});
+  assert.equal(issues.length,1);assert.equal(issues[0].field,'content.practice');assert.equal(issues[0].claim,'both sides equal 23');assert.equal(issues[0].expected,'19');assert.match(issues[0].message,/separate practice equation 3\(x \+ 4\) - 5 = 2x \+ 11/);assert.match(issues[0].message,/x = 4/);
+  assert.deepEqual(findLearningCalculationConflicts({artifact:{content:main+practice.replace('equal 23','equal 19')},calculation}),[]);
+});
+test('separate practice wrong answers are checked without confusing correct different answers with the main answer',()=>{
+  const calculation=solve('Solve 4(2x+1)-3=5x+16.'),main='Answer: x = 5\nBoth sides equal 41.\n\n';
+  const correct='Extra practice: Solve x + 1 = 7.\nFinal answer: x = 6. Both sides equal 7.';
+  assert.deepEqual(findLearningCalculationConflicts({artifact:{content:main+correct},calculation}),[]);
+  const issues=findLearningCalculationConflicts({artifact:{content:main+correct.replace('x = 6.','x = 8.')},calculation});assert.equal(issues.length,1);assert.equal(issues[0].field,'content.practice');assert.equal(issues[0].expected,'x = 6');
+  const fractions='Optional practice: Solve 3x = 2. (Answer: x = 4/6; both sides equal 2.)';assert.deepEqual(findLearningCalculationConflicts({artifact:{content:main+fractions},calculation}),[]);
+});
+test('practice without an explicit answer does not become a missing-answer error',()=>{
+  const calculation=solve('Solve 2x=10.'),main='Answer: x = 5\n\n';
+  for(const content of['New practice: Solve x + 1 = 7. Try this yourself.','Additional practice: Solve 3x = 2. (Answer: approximately 0.667.)'])assert.deepEqual(findLearningCalculationConflicts({artifact:{content:main+content},calculation}),[]);
+});
+test('practice answer expressions are not misread as their leading numeric value',()=>{
+  const calculation=solve('Solve 2x=10.'),main='Answer: x = 5\n\n';
+  for(const answer of['7 - 1','3 + 3','3 plus 3','14/2 - 1','3 \\times 2','3 \\cdot 2','2(3)','2^3','3x','3y','3 x','3 y','3e0']){
+    const content='New practice: Solve x + 1 = 7. (Answer: x = '+answer+'; both sides equal 7.)';
+    assert.deepEqual(findLearningCalculationConflicts({artifact:{content:main+content},calculation}),[],answer);
+  }
+  for(const value of['8 - 1','14/2 + 0','3 + 4','3 plus 4','7y','7 x','7 \\times 1']){
+    const content='New practice: Solve x + 1 = 7. (Answer: x = 6; both sides equal '+value+'.)';
+    assert.deepEqual(findLearningCalculationConflicts({artifact:{content:main+content},calculation}),[],value);
+  }
+});
+test('ambiguous or unsupported practice blocks remain outside the exact checker',()=>{
+  const calculation=solve('Solve 2x=10.'),main='Answer: x = 5\n\n';
+  for(const content of[
+    'New practice: Solve x + 1 = 7 and 2x = 12. (Answer: x = 8; both sides equal 9.)',
+    'New practice: Solve x + 1 = 7 or x = 12. (Answer: x = 8; both sides equal 9.)',
+    'New practice: Solve x + 1 = 7; y = 3. (Answer: x = 8; both sides equal 9.)',
+    'New practice: Solve x*x = 4. (Answer: x = 8; both sides equal 9.)',
+    'New practice: Solve x^2 = 4. (Answer: x = 8; both sides equal 9.)',
+    'New practice: Solve y + x = 4. (Answer: x = 8; both sides equal 9.)',
+    'New practice: Solve sin(x) = 0. (Answer: x = 8; both sides equal 9.)',
+    'New practice: Solve x + 1 = 7^2. (Answer: x = 48; both sides equal 49.)',
+    'New practice: Solve x + 1 = 7y. (Answer: x = 48; both sides equal 49.)',
+    'New practice: Solve x + 1 = 7\\ldots. (Answer: x = 48; both sides equal 49.)',
+    'New practice: Solve x + 1 = 7\\times 2. (Answer: x = 13; both sides equal 14.)',
+    'New practice: Solve x + 1 = 7². (Answer: x = 48; both sides equal 49.)',
+    'New practice: Solve x + 1 = 7... (Answer: x = 48; both sides equal 49.)',
+  ])assert.deepEqual(findLearningCalculationConflicts({artifact:{content:main+content},calculation}),[],content);
+});
+test('quoted practice, intentional mistakes and student attempts are not asserted practice answers',()=>{
+  const calculation=solve('Solve 2x=10.'),main='Answer: x = 5\n\n';
+  for(const content of[
+    '> New practice: Solve x + 1 = 7. (Answer: x = 8; both sides equal 9.)',
+    '"New practice: Solve x + 1 = 7. (Answer: x = 8; both sides equal 9.)"',
+    '```\nNew practice: Solve x + 1 = 7. (Answer: x = 8; both sides equal 9.)\n```',
+    'New practice: Solve x + 1 = 7. Find the error in this answer: x = 8; both sides equal 9.',
+    'New practice: Solve x + 1 = 7. The student wrote: Answer: x = 8; both sides equal 9.',
+    'New practice: Solve x + 1 = 7.\n> Answer: x = 8; both sides equal 9.',
+    'New practice: Solve x + 1 = 7. If your answer is x = 8, both sides equal 9 is the check to reconsider.',
+    'New practice: Solve x + 1 = 7. If the answer were x = 8, both sides equal 9 would be a claim to evaluate.',
+    'New practice: Solve x + 1 = 7. Answer: x = 8 is not the answer; both sides equal 9 is not the right check.',
+    'New practice: Solve x + 1 = 7. A tutor said "Answer: x = 8; both sides equal 9."',
+    'New practice: Solve x + 1 = 7. Consider the note `Answer: x = 8; both sides equal 9.`',
+  ])assert.deepEqual(findLearningCalculationConflicts({artifact:{content:main+content},calculation}),[],content);
+});
 test('exact equivalent claims pass while explicitly approximate claims are not falsely certified',()=>{
   const calculation=solve('Solve 3x=2.');
   assert.deepEqual(findLearningCalculationConflicts({artifact:{summary:'Answer: x = 4/6',content:'Answer: x = \\frac{2}{3}\nFinal answer: x = 2/3'},calculation}),[]);

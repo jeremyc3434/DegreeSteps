@@ -114,6 +114,17 @@ const learningSourcesApi=(()=>{
   function quoteRanges(content){
     const ranges=[];for(const pattern of [/"[^"\n]{1,20000}"/g,/“[^”]{1,20000}”/g,/^\s*>[^\n]*(?:\n\s*>[^\n]*)*/gm])for(const match of content.matchAll(pattern))ranges.push([match.index,match.index+match[0].length]);return ranges;
   }
+  function wordQuoteRegions(draftWords,ranges){
+    // A match must not absorb common words beyond a closing quotation mark,
+    // or absorb an unquoted prefix into a following quotation. Choose the
+    // furthest-ending containing range, so nested quotes within a block quote
+    // stay together. This sweep stays bounded even with many short quotes.
+    const sorted=ranges.map(([start,end],index)=>({start,end,id:index+1})).sort((a,b)=>a.start-b.start||b.end-a.end);let cursor=0,furthest=null;
+    return draftWords.map(word=>{
+      while(cursor<sorted.length&&sorted[cursor].start<=word.start){const range=sorted[cursor++];if(!furthest||range.end>furthest.end)furthest=range;}
+      return furthest&&word.end<=furthest.end?furthest.id:0;
+    });
+  }
   function identifierRanges(content){
     // URL words, including descriptive slugs, identify a resource. They are not
     // copied narrative, even when a URL is outside a bibliography.
@@ -255,7 +266,7 @@ const learningSourcesApi=(()=>{
   function urlsIn(content){
     const result=new Set();for(const match of content.matchAll(/https?:\/\/[^\s<>"'\]\)]+/gi)){const safe=comparableURL(match[0].replace(/[.,;:!?]+$/,''));if(safe)result.add(safe);}return result;
   }
-  function findOverlaps(content,draftWords,materials,sourceId,ranges,identifierMask,titleRanges,citationBindings){
+  function findOverlaps(content,draftWords,materials,sourceId,ranges,quoteRegions,identifierMask,titleRanges,citationBindings){
     const results=[],titleMask=excludedWords(draftWords,titleRanges.get(sourceId)||[]),excluded=draftWords.map((_,index)=>identifierMask[index]||titleMask[index]),excludedCount=new Uint32Array(draftWords.length+1);
     for(let i=0;i<excluded.length;i++)excludedCount[i+1]=excludedCount[i]+(excluded[i]?1:0);
     for(const material of materials){
@@ -263,8 +274,9 @@ const learningSourcesApi=(()=>{
       for(let j=0;j<=sourceWords.length-SHINGLE;j++){const key=sourceWords.slice(j,j+SHINGLE).map(w=>w.value).join(' ');let at=index.get(key);if(!at){at=[];index.set(key,at);}if(at.length<4)at.push(j);}
       for(let i=0;i<=draftWords.length-SHINGLE;i++){
         if(excludedCount[i+SHINGLE]!==excludedCount[i])continue;
+        const region=quoteRegions[i];if(quoteRegions.slice(i,i+SHINGLE).some(value=>value!==region))continue;
         const key=draftWords.slice(i,i+SHINGLE).map(w=>w.value).join(' '),positions=index.get(key);if(!positions)continue;
-        let length=SHINGLE;for(const at of positions){let count=SHINGLE;while(count<120&&i+count<draftWords.length&&at+count<sourceWords.length&&!excluded[i+count]&&draftWords[i+count].value===sourceWords[at+count].value)count++;length=Math.max(length,count);}
+        let length=SHINGLE;for(const at of positions){let count=SHINGLE;while(count<120&&i+count<draftWords.length&&at+count<sourceWords.length&&!excluded[i+count]&&quoteRegions[i+count]===region&&draftWords[i+count].value===sourceWords[at+count].value)count++;length=Math.max(length,count);}
         const start=draftWords[i].start,end=draftWords[i+length-1].end,quoted=ranges.some(([a,b])=>start>=a&&end<=b),attribution=citationNear(content,start,end,sourceId,citationBindings,ranges),cited=attribution.cited;
         results.push({sourceId,text:content.slice(start,end).slice(0,1000),wordCount:length,quoted,cited,citationBasis:attribution.basis,citationMetadataVerified:false,needsQuotation:!quoted,needsCitation:!cited,needsAttribution:!quoted||!cited,evidenceOrigin:material.origin,note:quoted&&cited?attribution.basis==='source-marker'?'This matching passage is marked as a quotation with a nearby source marker.':'This matching quotation has a nearby citation mapped to its declared bibliography entry. Author, date and locator accuracy are not independently verified.':!quoted?'This wording overlaps a compared source. Review whether it needs quotation marks or a substantive rewrite, with attribution.':'This matching quotation needs a nearby source marker or an established bibliography citation.'});
         i+=length-1;if(results.length>=MAX_OVERLAPS)return results;
@@ -274,12 +286,12 @@ const learningSourcesApi=(()=>{
   }
   async function check({content='',sources=[],fetchSources=false,verifiedSourceIds=[]}={},env={}){
     if(typeof content!=='string'||content.length>MAX_CONTENT)fail('The document is too large for this source check.');
-    const normalized=normalize(sources),body=analysisText(content),draftWords=words(body),ranges=quoteRanges(body),identifierMask=excludedWords(draftWords,identifierRanges(body)),{titleRanges,citationBindings}=bibliographyEvidence(body,normalized,verifiedSourceIds),known=new Set(normalized.map(s=>s.id)),used=citations(body),urls=urlsIn(body),knownURLs=new Set(normalized.map(s=>comparableURL(s.url)).filter(Boolean));
+    const normalized=normalize(sources),body=analysisText(content),draftWords=words(body),ranges=quoteRanges(body),quoteRegions=wordQuoteRegions(draftWords,ranges),identifierMask=excludedWords(draftWords,identifierRanges(body)),{titleRanges,citationBindings}=bibliographyEvidence(body,normalized,verifiedSourceIds),known=new Set(normalized.map(s=>s.id)),used=citations(body),urls=urlsIn(body),knownURLs=new Set(normalized.map(s=>comparableURL(s.url)).filter(Boolean));
     addTitleCitationRanges(body,citationBindings,titleRanges,ranges);
     const rows=new Array(normalized.length);let cursor=0;
     async function worker(){while(cursor<normalized.length){const i=cursor++,source=normalized[i];rows[i]=fetchSources===true?await retrieve(source,env):{view:{id:source.id,title:source.title,url:source.url,status:source.excerpt?'provided':'not_checked',reachable:false,evidenceOrigin:source.excerpt?'provided-excerpt':'none',contentExcerpt:source.excerpt,reason:source.excerpt?'Only the supplied excerpt was compared. Its source and authenticity were not independently verified.':'The URL has not been retrieved.'},material:source.excerpt?[{origin:'provided-excerpt',text:source.excerpt}]:[]};}}
     await Promise.all(Array.from({length:Math.min(3,normalized.length)},worker));
-    const unique=new Map();let truncated=false;for(const row of rows){const found=findOverlaps(body,draftWords,row.material,row.view.id,ranges,identifierMask,titleRanges,citationBindings);if(found.length>=MAX_OVERLAPS)truncated=true;for(const overlap of found){const key=overlap.sourceId+'|'+overlap.quoted+'|'+overlap.cited+'|'+overlap.text;if(!unique.has(key))unique.set(key,overlap);if(unique.size>=MAX_OVERLAPS){truncated=true;break;}}if(unique.size>=MAX_OVERLAPS)break;}
+    const unique=new Map();let truncated=false;for(const row of rows){const found=findOverlaps(body,draftWords,row.material,row.view.id,ranges,quoteRegions,identifierMask,titleRanges,citationBindings);if(found.length>=MAX_OVERLAPS)truncated=true;for(const overlap of found){const key=overlap.sourceId+'|'+overlap.quoted+'|'+overlap.cited+'|'+overlap.text;if(!unique.has(key))unique.set(key,overlap);if(unique.size>=MAX_OVERLAPS){truncated=true;break;}}if(unique.size>=MAX_OVERLAPS)break;}
     const overlaps=[...unique.values()],checkedSources=rows.map(row=>({...row.view,cited:used.has(row.view.id)||Boolean(comparableURL(row.view.url)&&urls.has(comparableURL(row.view.url)))}));
     const unknownCitations=[...used].filter(id=>!known.has(id)),unknownSourceURLs=[...urls].filter(url=>!knownURLs.has(url)),uncitedSources=body?checkedSources.filter(s=>!s.cited).map(s=>s.id):[];
     const compared=rows.filter(row=>row.material.length).length,retrieved=checkedSources.filter(s=>s.status==='retrieved').length;

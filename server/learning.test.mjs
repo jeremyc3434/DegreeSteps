@@ -415,6 +415,25 @@ test('independent linear evidence stays dynamic and one bounded quality repair r
   const row=f.DB.sqlite.prepare('SELECT reserved_micro_usd,actual_micro_usd,status FROM learning_billing_runs').get();assert.equal(row.reserved_micro_usd,1000000);assert.equal(row.status,'completed');assert(row.actual_micro_usd>0&&row.actual_micro_usd<row.reserved_micro_usd);assert.equal(f.DB.sqlite.prepare('SELECT COUNT(*) AS n FROM learning_billing_runs').get().n,1);const replay=await f.run(project,'study',{requestId});assert.equal(replay.status,200);assert.equal(f.provider.calls.length,2);assert.deepEqual(replay.body.runUsage,result.body.runUsage);
 });
 
+const incorrectPracticeCheck='New practice: Solve 3(x + 4) - 5 = 2x + 11. Distribute, combine constants, solve, then substitute into the original equation. Try it before opening the answer. (Answer: x = 4; both sides equal 23.)';
+
+test('a correct main solution with an incorrect separate practice check uses one repair and conserves all provider usage in one student step',async t=>{
+  const count=nativeCountFixture(),f=fixture(t,{LEARNING_HOMEWORK_EXAMPLES_ENABLED:'1',LEARNING_HOMEWORK_CACHE_ENABLED:'1',LEARNING_COUNT_FETCH:count.fetcher}),correctPractice=incorrectPracticeCheck.replace('equal 23','equal 19');let calls=0;
+  f.provider.setOverride(()=>calls++?algebraProviderResponse({content:correctAlgebraContent+'\n\n'+correctPractice,usage:{input_tokens:600,output_tokens:200,cache_read_input_tokens:1836}}):algebraProviderResponse({content:correctAlgebraContent+'\n\n'+incorrectPracticeCheck,usage:{input_tokens:800,output_tokens:300,cache_creation_input_tokens:1836}}));
+  const{project}=await f.create('study',{prompt:checkedAlgebraPrompt,rubric:'Show steps and check the calculation.'}),requestId=randomUUID(),result=await f.run(project,'study',{requestId});assert.equal(result.status,200,JSON.stringify(result.body));assert.equal(f.provider.calls.length,2);
+  const first=f.provider.calls[0].body,repair=f.provider.calls[1].body,initialContext=JSON.parse(first.messages[0].content),repairContext=JSON.parse(repair.messages[0].content);assert.equal(initialContext.calculationEvidence.solution,'5');assert.equal(initialContext.calculationEvidence.leftValue,'41');assert.equal(repairContext.calculationEvidence.solution,'5');assert.equal(repairContext.calculationEvidence.leftValue,'41');assert(repairContext.conflicts.some(conflict=>conflict.field==='content.practice'&&conflict.expected==='19'));assert.equal(repairContext.conflicts.length,1);assert.equal(repairContext.failedResult.content,correctAlgebraContent+'\n\n'+incorrectPracticeCheck);
+  assert.equal(first.max_tokens,8192);assert.equal(repair.max_tokens,4096);assert.equal(repair.model,first.model);assert.deepEqual(repair.system,first.system);assert.deepEqual(repair.thinking,first.thinking);assert.deepEqual(repair.output_config,first.output_config);
+  const artifact=result.body.item.artifact;assert.equal(artifact.content,correctAlgebraContent+'\n\n'+correctPractice);assert.equal(artifact.calculationCheck.outcome,'repaired');assert.equal(artifact.calculationCheck.repairAttempts,1);assert.equal(artifact.calculationCheck.initialConflictCount,1);assert.equal(artifact.calculationCheck.solution,'5');assert.equal(artifact.calculationCheck.leftValue,'41');assert.equal(artifact.calculationCheck.rightValue,'41');assert.equal(artifact.calculationCheck.wholeResponseVerified,false);assert.equal(result.body.runUsage.inputTokens,1400);assert.equal(result.body.runUsage.outputTokens,500);assert.equal(result.body.runUsage.cacheWriteTokens,1836);assert.equal(result.body.runUsage.cacheReadTokens,1836);assert.equal(result.body.runUsage.estimated,false);assert.equal(result.body.usage.studySessionsRemaining,9);
+  const row=f.DB.sqlite.prepare('SELECT status,actual_micro_usd FROM learning_billing_runs').get();assert.equal(row.status,'completed');assert.equal(row.actual_micro_usd,result.body.runUsage.costMicroUsd);assert.equal(f.DB.sqlite.prepare('SELECT COUNT(*) AS n FROM learning_billing_runs').get().n,1);assert.equal(f.DB.sqlite.prepare('SELECT runs FROM learning_billing_projects').get().runs,1);const replay=await f.run(project,'study',{requestId});assert.equal(replay.status,200);assert.equal(replay.body.replayed,true);assert.equal(f.provider.calls.length,2);assert.deepEqual(replay.body.runUsage,result.body.runUsage);
+});
+
+test('a persistent separate practice check mismatch falls back to the exact main solution without a third call or lost usage',async t=>{
+  const f=fixture(t);let calls=0;f.provider.setOverride(()=>algebraProviderResponse({content:correctAlgebraContent+'\n\n'+incorrectPracticeCheck,usage:++calls===1?{input_tokens:800,output_tokens:300}:{input_tokens:600,output_tokens:200}}));
+  const{project}=await f.create('study',{prompt:checkedAlgebraPrompt,rubric:'Show steps and check the calculation.'}),result=await f.run(project,'study');assert.equal(result.status,200,JSON.stringify(result.body));assert.equal(f.provider.calls.length,2,'A failed practice correction must not cause a third generation.');
+  const artifact=result.body.item.artifact;assert.equal(artifact.calculationCheck.outcome,'deterministic-fallback');assert.equal(artifact.calculationCheck.repairAttempts,1);assert.equal(artifact.calculationCheck.initialConflictCount,1);assert.equal(artifact.calculationCheck.solution,'5');assert.equal(artifact.calculationCheck.leftValue,'41');assert.equal(artifact.calculationCheck.rightValue,'41');assert.equal(artifact.calculationCheck.wholeResponseVerified,false);assert.match(artifact.summary,/x = 5/);assert.match(artifact.content,/41/);assert(!artifact.content.includes('23'));assert(!artifact.content.includes('New practice'));assert.deepEqual(artifact.sources,[]);assert.equal(artifact.review.status,'needs-review');assert(artifact.review.flags.some(flag=>flag.kind==='calculation-explanation'&&flag.target==='result'&&flag.nextAction));assert.equal(result.body.runUsage.inputTokens,1400);assert.equal(result.body.runUsage.outputTokens,500);assert.equal(result.body.runUsage.estimated,false);assert.equal(result.body.usage.studySessionsRemaining,9);
+  const row=f.DB.sqlite.prepare('SELECT status,actual_micro_usd FROM learning_billing_runs').get();assert.equal(row.status,'completed');assert.equal(row.actual_micro_usd,result.body.runUsage.costMicroUsd);assert.equal(f.DB.sqlite.prepare('SELECT COUNT(*) AS n FROM learning_billing_runs').get().n,1);assert.equal(f.DB.sqlite.prepare('SELECT runs FROM learning_billing_projects').get().runs,1);
+});
+
 test('repeated inconsistent AI answers fall back to the actual exact solution with a specific explanation flag and no third call',async t=>{
   const f=fixture(t);f.provider.setOverride(()=>algebraProviderResponse({summary:'The solution is x = 6; both sides equal 31.',content:inconsistentAlgebraContent}));const{project}=await f.create('study',{prompt:checkedAlgebraPrompt,rubric:'Show steps and check the calculation.'}),result=await f.run(project,'study');assert.equal(result.status,200,JSON.stringify(result.body));assert.equal(f.provider.calls.length,2);const artifact=result.body.item.artifact;assert.equal(artifact.calculationCheck.outcome,'deterministic-fallback');assert.equal(artifact.calculationCheck.repairAttempts,1);assert.equal(artifact.calculationCheck.solution,'5');assert(artifact.content.includes('5'));assert(artifact.content.includes('41'));assert(!artifact.summary.includes('x = 6'));assert(!artifact.content.includes('x = 6'));assert.equal(artifact.sources.length,0);assert.equal(artifact.review.status,'needs-review');assert(artifact.review.flags.some(flag=>flag.kind==='calculation-explanation'&&flag.target==='result'&&flag.nextAction));assert.equal(artifact.review.flags.filter(flag=>/generated explanation/i.test(flag.message)).length,1,'The known fallback explanation issue appears once');assert.equal(result.body.runUsage.inputTokens,1600);assert.equal(result.body.runUsage.outputTokens,600);assert.equal(result.body.usage.studySessionsRemaining,9);
 });
@@ -466,6 +485,61 @@ async function writingRevisionFixture(t,{kind='writing',prompt='Write about 120 
   const f=fixture(t);f.env.LEARNING_SOURCE_FETCH=async(url,options)=>{f.sourceCalls.push({url,options});return httpEvidenceResponse({text:writingSourcePassage});};let synthesisCalls=0;
   f.provider.setOverride((url,options,body)=>body.tools?Response.json({stop_reason:'end_turn',usage:{input_tokens:100,output_tokens:20},content:[]}):onSynthesis({body,call:++synthesisCalls}));const created=await f.create(kind,{prompt,rubric,sources:[{id:'S2',url:'https://reading.example.edu/library-study',title:'Library study-space report',excerpt:'An annotation, not proof.'}]});return{...f,...created,synthesisCalls:()=>synthesisCalls};
 }
+
+test('a writing draft does not re-flag removed source wording quoted only in coaching metadata or spend another correction',async t=>{
+  const patches=[
+    {summary:'The previous wording was replaced: '+writingSourcePassage},
+    {nextStep:'Compare the revision to the removed wording: '+writingSourcePassage},
+    {questions:[{id:'revision',question:'Does the revision explain the idea clearly?',why:'The prior wording was removed: '+writingSourcePassage}]},
+    {checks:[{label:'Source overlap fix (S2)',status:'pass',detail:'The sentence matching S2 was rewritten as a paraphrase. The removed wording was: '+writingSourcePassage}]}
+  ];
+  for(const patch of patches){
+    const f=await writingRevisionFixture(t,{onSynthesis:()=>boundedArtifactResponse(patch)}),result=await f.run(f.project,'draft');assert.equal(result.status,200,JSON.stringify(result.body));
+    const artifact=result.body.item.artifact;assert.equal(artifact.content,revisedWritingBody);assert.equal(f.synthesisCalls(),1,'Review commentary must not consume the single writing correction.');assert.equal(artifact.writingQuality.attempts,0);assert.equal(artifact.writingQuality.outcome,'not-required');assert.deepEqual(artifact.sourceChecks.overlaps,[]);assert(!artifact.review.flags.some(flag=>flag.kind==='matching-passage'));
+    assert.equal(artifact.sourceChecks.checkedSources[0].cited,false,'A note cannot supply a citation for the paper.');assert.equal(artifact.sourceChecks.claimSupportVerified,false);
+  }
+});
+
+test('real unquoted paper wording still triggers attribution repair even when coaching notes say it was removed',async t=>{
+  const f=await writingRevisionFixture(t,{prompt:'Recommend a study-space trial.',rubric:'',onSynthesis:()=>boundedArtifactResponse({content:writingSourcePassage+' [S2]',checks:[{label:'Source overlap fix',status:'pass',detail:'The old wording was supposedly removed: “'+writingSourcePassage+'” [S2].'}]})}),result=await f.run(f.project,'draft');
+  assert.equal(result.status,200,JSON.stringify(result.body));assert.equal(f.synthesisCalls(),2);const artifact=result.body.item.artifact;assert.equal(artifact.writingQuality.attempts,1);assert.equal(artifact.writingQuality.outcome,'needs-review');assert(artifact.sourceChecks.overlaps.some(row=>row.wordCount>=12&&row.quoted===false&&row.cited===true));assert(artifact.review.flags.some(flag=>flag.kind==='matching-passage'));
+});
+
+test('the whole writing response still rejects or corrects unknown source labels and URLs outside the paper',async t=>{
+  const patches=[
+    {summary:'This recommendation uses an unknown source [S99].'},
+    {nextStep:'Use https://unlisted.example.edu/next for the next step.'},
+    {questions:[{id:'evidence',question:'What does [S99] establish?',why:'Explain the evidence in your own words.'}]},
+    {checks:[{label:'Source mapping',status:'pass',detail:'The paper uses https://unlisted.example.edu/unsupported.'}]}
+  ];
+  for(const patch of patches){
+    const bad=await writingRevisionFixture(t,{onSynthesis:()=>boundedArtifactResponse(patch)}),rejected=await bad.run(bad.project,'draft');assert.equal(rejected.status,502,JSON.stringify(rejected.body));assert.equal(rejected.body.code,'source_mismatch');assert.equal(rejected.body.validationStage,'repair');assert.equal(bad.synthesisCalls(),2);assert.equal((await bad.call('/projects/'+bad.project.id)).body.item.artifact,null);
+    const repaired=await writingRevisionFixture(t,{onSynthesis:({call})=>boundedArtifactResponse(call===1?patch:{})}),result=await repaired.run(repaired.project,'draft');assert.equal(result.status,200,JSON.stringify(result.body));assert.equal(repaired.synthesisCalls(),2);assert.equal(result.body.item.artifact.artifactCorrection.trigger.validationField,'citations');assert.equal(result.body.item.artifact.writingQuality.totalCorrectionAttempts,1);assert.equal(result.body.item.artifact.writingQuality.attempts,0);assert.deepEqual(result.body.item.artifact.sourceChecks.unknownCitations,[]);assert.deepEqual(result.body.item.artifact.sourceChecks.unknownSourceURLs,[]);
+  }
+});
+
+test('paper attribution comparison still includes quiz, flashcard and slide supplements in a writing draft',async t=>{
+  const quiz={question:'Which constraint matters to this recommendation?',choices:['Room access','Staff availability','Travel time'],answerIndex:0,explanation:'Room access is the proposed focus of the trial.'};
+  const patches=[
+    {quiz:[{...quiz,question:writingSourcePassage}]},
+    {quiz:[{...quiz,choices:[writingSourcePassage,...quiz.choices.slice(1)]}]},
+    {quiz:[{...quiz,explanation:writingSourcePassage}]},
+    {flashcards:[{front:writingSourcePassage,back:'Explain the access constraint.'}]},
+    {flashcards:[{front:'What access constraint matters?',back:writingSourcePassage}]},
+    {slides:[{title:writingSourcePassage,bullets:['Trial the schedule.'],speakerNotes:'Describe the practical decision.'}]},
+    {slides:[{title:'Study-space trial',bullets:[writingSourcePassage],speakerNotes:'Describe the practical decision.'}]},
+    {slides:[{title:'Study-space trial',bullets:['Trial the schedule.'],speakerNotes:writingSourcePassage}]}
+  ];
+  for(const patch of patches){
+    const f=await writingRevisionFixture(t,{onSynthesis:()=>boundedArtifactResponse(patch)}),result=await f.run(f.project,'draft');assert.equal(result.status,200,JSON.stringify(result.body));assert.equal(f.synthesisCalls(),2);const artifact=result.body.item.artifact;assert.equal(artifact.content,revisedWritingBody);assert.equal(artifact.writingQuality.attempts,1);assert.equal(artifact.writingQuality.outcome,'needs-review');assert(artifact.sourceChecks.overlaps.some(row=>row.wordCount>=12&&row.quoted===false),'Structured deliverable content must remain in the source comparison.');
+  }
+});
+
+test('coaching metadata remains in the existing source comparison for other kinds and non-draft writing actions',async t=>{
+  for(const[kind,action]of[['writing','plan'],['writing','review'],['discussion','discussion'],['study','study']]){
+    const f=await writingRevisionFixture(t,{kind,onSynthesis:()=>boundedArtifactResponse({checks:[{label:'Reading note',status:'review',detail:writingSourcePassage}]})}),result=await f.run(f.project,action);assert.equal(result.status,200,JSON.stringify(result.body));assert.equal(f.synthesisCalls(),1);assert(result.body.item.artifact.sourceChecks.overlaps.some(row=>row.wordCount>=12),kind+'/'+action);assert.equal(result.body.item.artifact.writingQuality,undefined);
+  }
+});
 
 test('one writing revision fixes concrete length and substantial unquoted copying while preserving style, source identity and one student step',async t=>{
   const f=await writingRevisionFixture(t,{onSynthesis:({call})=>call===1?writingResponse(writingSourcePassage+' [S2]'):writingResponse(revisedWritingBody+' ("Synthetic retrieved source", n.d.).\n\n## References\nSynthetic retrieved source. (n.d.). https://reading.example.edu/library-study',{input:900,output:300,checks:[{label:'Source mapping',status:'pass',detail:'The recommendation is based on [S2].'}]})}),allowance=(await f.call('/status')).body.usage.projectsRemaining,requestId=randomUUID(),result=await f.run(f.project,'draft',{requestId});assert.equal(result.status,200,JSON.stringify(result.body));assert.equal(f.synthesisCalls(),2);assert.equal(f.sourceCalls.length,1);const artifact=result.body.item.artifact,receipt=artifact.writingQuality;assert.equal(receipt.attempts,1);assert.equal(receipt.outcome,'revised');assert.equal(receipt.draftStatus,'working-draft');assert.equal(receipt.completeVerification,false);assert(receipt.initial.wordCount<114);assert(receipt.initial.substantialUnquotedMatches>0);assert(receipt.final.wordCount>=114&&receipt.final.wordCount<=126);assert.equal(receipt.final.substantialUnquotedMatches,0);assert.deepEqual(receipt.remainingIssues,[]);assert.equal(artifact.assignmentFormat.profile,'apa7');assert.equal(artifact.sources[0].id,'S2');assert.equal(artifact.sourceChecks.unknownCitations.length,0);
