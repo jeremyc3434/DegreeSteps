@@ -118,3 +118,61 @@ test('plain data containing HTML is never evaluated and supplied verification la
 test('large repetitive documents produce bounded overlap reports',async()=>{
   const repeat=passage+' ',report=await checkLearningSources({content:repeat.repeat(300),sources:[{excerpt:repeat.repeat(40)}]});assert(report.overlaps.length<=24);assert.equal(report.overlapsMayBeTruncated,true);assert(report.overlaps.every(item=>item.text.length<=1000));
 });
+
+const inventoryTitle='Safety Stock and Reorder Points: How to Decide When to Buy More Inventory';
+const inventoryTitleAPA='Safety stock and reorder points: How to decide when to buy more inventory';
+const inventoryURL='https://cursa.app/en/article/safety-stock-and-reorder-points-how-to-decide-when-to-buy-more-inventory';
+const inventorySource=()=>({id:'S4',title:inventoryTitle,url:inventoryURL,excerpt:inventoryTitle+'\n\n'+passage});
+const inventoryEntry=()=> 'Cursa. (n.d.). '+inventoryTitleAPA+'. '+inventoryURL;
+
+test('the actual v2 APA title and matching URL slug are bibliographic identifiers, not copied prose',async()=>{
+  const content='An independently worded discussion of the scenario.\n\nReferences\n\n'+inventoryEntry();
+  const report=await checkLearningSources({content,sources:[inventorySource()],verifiedSourceIds:['S4']});
+  assert.deepEqual(report.overlaps,[]);assert.deepEqual(report.unknownSourceURLs,[]);assert.equal(report.checkedSources[0].cited,true);assert.equal(report.claimSupportVerified,false);
+  const untrusted=await checkLearningSources({content,sources:[{...inventorySource(),verified:true,status:'retrieved'}]});
+  assert.equal(untrusted.overlaps.length,1);assert.equal(untrusted.overlaps[0].wordCount,13);assert.equal(untrusted.overlaps[0].text,inventoryTitleAPA);
+});
+
+test('URL identifiers are excluded anywhere while unknown URLs still fail source identity checks',async()=>{
+  for(const content of['See '+inventoryURL+'.','Useful link: ['+inventoryURL+']('+inventoryURL+')']){
+    const report=await checkLearningSources({content,sources:[inventorySource()]});assert.deepEqual(report.overlaps,[]);assert.deepEqual(report.unknownSourceURLs,[]);
+  }
+  const unknown='https://www.nature.com/safety-stock-and-reorder-points-how-to-decide-when-to-buy-more-inventory';
+  const report=await checkLearningSources({content:'See '+unknown,sources:[inventorySource()]});assert.deepEqual(report.overlaps,[]);assert.deepEqual(report.unknownSourceURLs,[unknown]);assert.equal(report.status,'needs-review');
+});
+
+test('the same unquoted title in the narrative body remains an overlap, even with a known source marker',async()=>{
+  const report=await checkLearningSources({content:inventoryTitleAPA+' [S4].\n\nReferences\n\n'+inventoryEntry(),sources:[inventorySource()],verifiedSourceIds:['S4']});
+  assert.equal(report.overlaps.length,1);assert.equal(report.overlaps[0].text,inventoryTitleAPA);assert.equal(report.overlaps[0].wordCount,13);assert.equal(report.overlaps[0].quoted,false);assert.equal(report.overlaps[0].cited,true);assert.equal(report.overlaps[0].needsAttribution,true);
+});
+
+test('fake References headings and prose below a real bibliography never exempt copied narrative',async()=>{
+  for(const content of['References\n\n'+passage+'\n\n'+inventoryEntry(),'References\n\n'+inventoryTitleAPA+'\n'+passage+'\n'+inventoryURL,'References\n\nCursa. (n.d.). '+passage+' '+inventoryURL,'References\n\n'+inventoryEntry()+'\n\n## Main discussion\n\n'+passage]){
+    const report=await checkLearningSources({content,sources:[inventorySource()],verifiedSourceIds:['S4']});assert(report.overlaps.some(o=>o.text.includes(passage.slice(0,-1))),content);assert(report.overlaps.some(o=>o.quoted===false&&o.wordCount>=12),content);
+  }
+});
+
+test('copied prose directly adjoining an exempt title or URL stays independently checked',async()=>{
+  const content='References\n\nCursa. (n.d.). '+inventoryTitleAPA+'. '+passage+' '+inventoryURL;
+  const report=await checkLearningSources({content,sources:[inventorySource()],verifiedSourceIds:['S4']});
+  assert.equal(report.overlaps.length,1);assert.equal(report.overlaps[0].wordCount,20);assert.equal(report.overlaps[0].text,passage.slice(0,-1));assert.equal(report.overlaps[0].quoted,false);
+  const around=await checkLearningSources({content:passage+' '+inventoryURL+' '+passage,sources:[inventorySource()]});assert(around.overlaps.length>=1);assert(around.overlaps.every(o=>o.wordCount===20));
+});
+
+test('bibliographic title exemptions require the exact verified title and matching known URL',async()=>{
+  for(const [content,verifiedSourceIds]of[['References\n\n'+inventoryEntry(),[]],['References\n\n'+inventoryEntry(),['S2']],['References\n\n'+inventoryEntry(),'S4'],['References\n\n'+inventoryEntry().replace(inventoryURL,'https://www.nature.com/other-reading'),['S4']],['A body paragraph.\n\n'+inventoryEntry(),['S4']]]){
+    const report=await checkLearningSources({content,sources:[inventorySource()],verifiedSourceIds});assert(report.overlaps.some(o=>o.wordCount>=12),content);
+  }
+  const alteredTitle={...inventorySource(),title:'A different verified title'};const report=await checkLearningSources({content:'References\n\n'+inventoryEntry(),sources:[alteredTitle],verifiedSourceIds:['S4']});assert.equal(report.overlaps[0].wordCount,13);
+});
+
+test('recognized MLA metadata and Markdown bibliography headings exempt exact titles without rewriting text',async()=>{
+  const content='## Works Cited\n\nCursa. “'+inventoryTitleAPA+'.” Cursa, 2026. '+inventoryURL;
+  const input={content,sources:[inventorySource()],verifiedSourceIds:['S4']},before=JSON.stringify(input),report=await checkLearningSources(input);assert.deepEqual(report.overlaps,[]);assert.equal(JSON.stringify(input),before);
+  const quote='“'+passage+'” [S4]\n\nReferences\n\n'+inventoryEntry(),quoted=await checkLearningSources({content:quote,sources:[inventorySource()],verifiedSourceIds:['S4']});assert.equal(quoted.overlaps.length,1);assert.equal(quoted.overlaps[0].quoted,true);assert.equal(quoted.overlaps[0].cited,true);assert.equal(quoted.overlaps[0].needsAttribution,false);
+});
+
+test('many URL ranges do not swallow a later legitimate body match or inflate overlap counts',async()=>{
+  const links=Array.from({length:1000},(_,i)=>'https://cursa.app/'+i+'/safety-stock-and-reorder-points-how-to-decide-when-to-buy-more-inventory').join('\n');
+  const content=links+'\n\n'+passage;assert(content.length<100000);const report=await checkLearningSources({content,sources:[inventorySource()]});assert.equal(report.overlaps.length,1);assert.equal(report.overlaps[0].wordCount,20);assert.equal(report.overlaps[0].text,passage.slice(0,-1));
+});

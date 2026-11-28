@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {mkdtemp,mkdir,writeFile,readFile,rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
+import {spawnSync} from 'node:child_process';
 import {checkProductionRelease,PRODUCTION_ORIGIN} from './check-production-release.mjs';
 
 const sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://degreesteps.com/</loc></url></urlset>\n';
@@ -70,4 +71,19 @@ test('the approved deploy workflow retains production confirmation and runs host
  const source=await readFile(new URL('../.github/workflows/deploy.yml',import.meta.url),'utf8');
  assert.match(source,/data_migration_verified:[\s\S]*?default: false/);assert.match(source,/name: Production gate\n\s+if: env\.TARGET == 'production'/);assert.match(source,/name: Production configuration check\n\s+if: env\.TARGET == 'production'/);
  assert.match(source,/name: Verify the deployed production release\n\s+if: env\.TARGET == 'production'\n\s+run: node scripts\/check-production-release\.mjs/);assert(source.indexOf('name: Verify the deployed production release')>source.indexOf('name: Deploy Worker'));assert.match(source,/name: Verify the deployed staging release\n\s+if: env\.TARGET == 'staging'/);
+});
+
+test('the actual deployment shell explicitly activates or disables free course help without enabling checkout or changing normal deployments',async t=>{
+ const source=await readFile(new URL('../.github/workflows/deploy.yml',import.meta.url),'utf8');
+ assert.match(source,/course_help_mode:\n\s+description:[^\n]+\n\s+type: choice\n\s+options: \[configured, free-beta, disabled\]\n\s+default: configured/);
+ assert.match(source,/COURSE_HELP_MODE: \$\{\{ github\.event_name == 'workflow_dispatch' && inputs\.course_help_mode \|\| 'configured' \}\}/);
+ const section=source.split('      - name: Deploy Worker\n')[1].split('\n      - name:')[0],block=section.match(/\n        run: \|\n([\s\S]*)$/);assert(block,'Execute the real Deploy Worker run block');const script=block[1].split('\n').map(line=>line.replace(/^          /,'')).join('\n');
+ const root=await mkdtemp(join(tmpdir(),'course-help-deploy-'));t.after(()=>rm(root,{recursive:true,force:true}));const bin=join(root,'bin');await mkdir(bin);await writeFile(join(bin,'npx'),'#!/usr/bin/env node\nrequire("node:fs").writeFileSync(process.env.CAPTURE_PATH,JSON.stringify(process.argv.slice(2)));\n',{mode:0o755});
+ const base={...process.env,PATH:bin+':'+process.env.PATH,WRANGLER_CONFIG:'wrangler.jsonc',LEARNING_ENABLED:'0',LEARNING_PILOT_ENABLED:'0',LEARNING_PAYMENTS_ENABLED:'1',LEARNING_HOMEWORK_EXAMPLES_ENABLED:'',LEARNING_HOMEWORK_CACHE_ENABLED:'',HOMEWORK_EXAMPLES_OVERRIDE:'configured',HOMEWORK_CACHE_OVERRIDE:'configured',SCHOOL_INQUIRIES_ENABLED:'',PLAN_REVIEW_ENABLED:'',EMAIL_ALERTS_ENABLED:'',COACH_ENABLED:'',EMAIL_POSTAL_ADDRESS:'',COACH_DAILY_USD_CAP:'',COACH_MODEL:'',EMAIL_FROM:'',EMAIL_DAILY_CAP:'',LEARNING_DAILY_USD_CAP:'10',LEARNING_ACCOUNT_DAILY_USD_CAP:'4',LEARNING_STRIPE_MODE:'test'};
+ for(const[mode,expected]of[['free-beta',['1','1','0']],['disabled',['0','0','0']],['configured',['0','0','1']],['',['0','0','1']]]){
+  const capture=join(root,'args-'+(mode||'default')+'.json'),result=spawnSync('bash',['--noprofile','--norc','-e','-c',script],{env:{...base,COURSE_HELP_MODE:mode,CAPTURE_PATH:capture},encoding:'utf8',timeout:5000});assert.equal(result.status,0,result.stderr);const args=JSON.parse(await readFile(capture,'utf8')),flags=[];for(let i=0;i<args.length;i++)if(args[i]==='--var')flags.push(args[++i]);
+  for(const[index,name]of['LEARNING_ENABLED','LEARNING_PILOT_ENABLED','LEARNING_PAYMENTS_ENABLED'].entries())assert.deepEqual(flags.filter(value=>value.startsWith(name+':')),[name+':'+expected[index]],mode+' must emit exactly one authoritative value for '+name);
+  assert(flags.includes('LEARNING_DAILY_USD_CAP:10'));assert(flags.includes('LEARNING_ACCOUNT_DAILY_USD_CAP:4'));assert.equal(args.filter(value=>value==='deploy').length,1);assert(args.includes('wrangler.jsonc'));
+ }
+ for(const mode of['unknown','free-beta; echo unexpected']){const capture=join(root,'invalid-'+mode.length+'.json'),result=spawnSync('bash',['--noprofile','--norc','-e','-c',script],{env:{...base,COURSE_HELP_MODE:mode,CAPTURE_PATH:capture},encoding:'utf8',timeout:5000});assert.notEqual(result.status,0);await assert.rejects(readFile(capture),{code:'ENOENT'},'Unknown modes must stop before invoking the CLI');assert(!result.stdout.includes('unexpected\n'));}
 });

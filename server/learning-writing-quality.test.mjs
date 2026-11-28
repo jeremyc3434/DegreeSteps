@@ -1,10 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {analyzeWritingRevision} from './learning-writing-quality.mjs';
+import {analyzeWritingRevision,WRITING_REVISION_VERSION} from './learning-writing-quality.mjs';
 import {checkLearningSources} from './learning-sources.mjs';
 import {buildLearningReview} from './learning-review.mjs';
 const passage='Students compare original evidence before developing a careful argument about institutional decisions';
 const sources=[{id:'S1',url:'https://www.openstax.org/example',excerpt:passage}];
+const bodyWords=count=>Array.from({length:count},()=> 'reasoning').join(' ');
 
 test('the 11/12-word boundary uses actual source-check results rather than generic short matches',async()=>{
   assert.equal(passage.split(/\s+/).length,12);
@@ -31,6 +32,29 @@ test('only deterministic word-count review flags trigger targeted length revisio
   const other={...review,flags:[{kind:'human-judgment',message:'The paper is short.'},{kind:'citation-format',message:'Use APA.'},{kind:'research-evidence',message:'Needs more research.'}]};
   assert.equal(analyzeWritingRevision({artifact,review:other}).required,false);
   assert.equal(analyzeWritingRevision({artifact:{...artifact,checks:[{label:'Word count',status:'missing',detail:'The model says it is short.'}]}}).required,false);
+});
+test('an approximate target already within tolerance preserves its body length during attribution repair',()=>{
+  const project={kind:'writing',prompt:'Write at least 4,000 words.',rubric:'Write about 2,500 words.'},artifact={action:'draft',content:bodyWords(2400)+'\n\n## References\n'+bodyWords(500)};
+  const review=buildLearningReview({artifact,project}),result=analyzeWritingRevision({artifact,review,project});
+  assert.equal(WRITING_REVISION_VERSION,'writing-revision-v2');assert.equal(result.wordCount,2400);assert.equal(result.required,false);assert.deepEqual(result.wordCountGoal,{kind:'approximate-target',target:2500,minimum:2375,maximum:2625,aim:2500,bounds:'target-guidance',maximumIsAdvisory:true,currentWithinBounds:true,bibliographyExcluded:true});
+  const matching={...artifact,sourceChecks:{overlaps:[{sourceId:'S1',text:passage,wordCount:12,quoted:false,cited:true}]}},repair=analyzeWritingRevision({artifact:matching,review,project});
+  assert.equal(repair.required,true);assert.deepEqual(repair.issues.map(issue=>issue.kind),['unquoted-source-overlap']);assert.equal(repair.wordCountGoal.currentWithinBounds,true);assert.equal(repair.wordCountGoal.aim,2500);
+  const tooLong={action:'draft',content:bodyWords(2628)},over=analyzeWritingRevision({artifact:tooLong,review:buildLearningReview({artifact:tooLong,project}),project});assert(over.issues.some(issue=>issue.kind==='word-count'));assert.equal(over.wordCountGoal.maximum,2625);assert.equal(over.wordCountGoal.currentWithinBounds,false,'three excess words still require review; the gate is unchanged');
+});
+test('explicit minima and hard ranges are not weakened into approximate target windows',()=>{
+  const artifact={action:'draft',content:bodyWords(2400)};
+  for(const prompt of['Write at least 2,500 words.','Write 2,500 words minimum.']){
+    const project={kind:'writing',prompt},result=analyzeWritingRevision({artifact,review:buildLearningReview({artifact,project}),project});
+    assert.equal(result.required,true);assert.equal(result.wordCountGoal.kind,'minimum');assert.equal(result.wordCountGoal.minimum,2500);assert.equal(result.wordCountGoal.maximum,null);assert(result.wordCountGoal.aim>2500);assert.equal(result.wordCountGoal.currentWithinBounds,false);
+  }
+  for(const [prompt,min,max,aim]of[['Write between 2,375 and 2,625 words.',2375,2625,2500],['Write exactly 2,500 words.',2500,2500,2500]]){
+    const project={kind:'writing',prompt},result=analyzeWritingRevision({artifact,review:buildLearningReview({artifact,project}),project});assert.equal(result.wordCountGoal.minimum,min);assert.equal(result.wordCountGoal.maximum,max);assert.equal(result.wordCountGoal.aim,aim);assert.equal(result.wordCountGoal.bounds,'required');assert.equal(result.required,min===max);
+  }
+});
+test('plain word targets keep the existing lower requirement and advisory upper guidance',()=>{
+  const project={kind:'writing',prompt:'Write a 2,500-word paper.'},artifact={action:'draft',content:bodyWords(2400)},result=analyzeWritingRevision({artifact,review:buildLearningReview({artifact,project}),project});
+  assert.equal(result.required,true);assert.equal(result.wordCountGoal.kind,'requested-target');assert.equal(result.wordCountGoal.minimum,2500);assert.equal(result.wordCountGoal.maximum,2625);assert.equal(result.wordCountGoal.maximumIsAdvisory,true);assert(result.wordCountGoal.aim>2500&&result.wordCountGoal.aim<2625);
+  const unknown=analyzeWritingRevision({review:{wordCount:2400,flags:[],expectedWordCount:{min:2500,max:null,source:'rubric'}}});assert.equal(unknown.wordCountGoal.kind,'minimum','missing declaration cannot invent a lower tolerance');assert.equal(unknown.wordCountGoal.maximum,null);
 });
 test('valid artifact-attached check results are supported without inferring requirements from prose',()=>{
   const artifact={content:'This is a short draft.',review:{wordCount:5,expectedWordCount:{min:500,max:600,source:'rubric'},flags:[{id:'length-short',kind:'word-count',message:'The draft has five words.',nextAction:'Develop the argument to reach the rubric range.'}]}};
