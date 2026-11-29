@@ -198,7 +198,7 @@ async function journey(name, fn) {
             assert.equal(await row(page, cliTarget.balance.requirementId).count(), 0);
             await page.reload({waitUntil: 'networkidle'}); await row(page, cliTarget.requirementId).waitFor({state: 'visible'});
           }
-          await page.getByRole('button', {name: 'Course preferences', exact: true}).click();
+          await page.locator('#sheet-toolbar').getByRole('button', {name: 'Course preferences', exact: true}).click();
           const form = page.locator('#sheet-options-form'); await form.waitFor({state: 'visible'});
           assert.equal(await form.locator('[name="providers"]:checked').count(), 0, 'No newly mapped source enables itself.');
           assert.equal(await form.locator('[name="allowConditional"]').isChecked(), false);
