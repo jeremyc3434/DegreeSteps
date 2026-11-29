@@ -1,14 +1,18 @@
-/* Native Chromium QA against the checked-out static build, with no network port.
+/* Native Chromium QA against the checked-out static build.
+ * UI assets use the offline route harness; declared exports use an ephemeral
+ * loopback HTTP server so Chromium can complete actual download transfers.
  * The sole accepted write is the existing anonymous growth counter, mocked as 202.
  * All other APIs, writes and remote requests are blocked and fail the suite.
  * --fixtures-only checks real built exports/schema without loading Playwright. */
 'use strict';
 const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
+const http = require('node:http');
 const path = require('node:path');
 const {mountOfflineSite} = require('./test-support/offline-site.cjs');
 
-const ROOT = __dirname, ORIGIN = 'http://127.0.0.1:8133';
+const ROOT = __dirname;
+let ORIGIN = 'http://127.0.0.1:8133';
 const PUBLIC = 'https://degreesteps.com';
 const OUTPUT = path.join(ROOT, 'outputs/research/browser');
 const normalized = value => String(value).replace(/\s+/g, ' ').trim();
@@ -119,7 +123,45 @@ async function fixtures(reports) {
   console.log('PASS built research pages, canonical URLs, sitemap, Article/Dataset schema and independently parsed CSV/JSON exports');
 }
 
-async function mount(context, device, events) {
+async function startDownloadServer(reports, events) {
+  // Only these six built files are exposed. A real HTTP response avoids the
+  // canceled download bodies Chromium can produce for synthetic route.fulfill.
+  const files = new Map(await Promise.all(reports.flatMap(report => ['csv', 'json'].map(async format => {
+    const pathname = dataPath(report, format);
+    return [pathname, {body: await fs.readFile(path.join(ROOT, 'dist', pathname)), contentType: format === 'csv' ? 'text/csv' : 'application/json'}];
+  }))));
+  const server = http.createServer((request, response) => {
+    const method = request.method, pathname = new URL(request.url, 'http://127.0.0.1').pathname;
+    if (!['GET', 'HEAD'].includes(method)) {
+      events.writes.push({device: 'download-server', method, path: pathname});
+      response.writeHead(405, {'Content-Type': 'text/plain'});
+      return response.end('Only read requests are allowed.');
+    }
+    const file = files.get(pathname);
+    if (!file) {
+      events.serverErrors.push({method, path: pathname, status: 404});
+      response.writeHead(404, {'Content-Type': 'text/plain'});
+      return response.end('Not found');
+    }
+    events.downloadRequests.push({method, path: pathname, bytes: file.body.length});
+    response.writeHead(200, {'Content-Type': file.contentType + '; charset=utf-8', 'Content-Length': file.body.length, 'Cache-Control': 'no-store'});
+    response.end(method === 'HEAD' ? undefined : file.body);
+  });
+  await new Promise((resolve, reject) => {
+    server.once('error', reject);
+    server.listen(0, '127.0.0.1', () => { server.off('error', reject); resolve(); });
+  });
+  return {
+    origin: 'http://127.0.0.1:' + server.address().port,
+    paths: new Set(files.keys()),
+    close: () => new Promise((resolve, reject) => {
+      server.closeAllConnections();
+      server.close(error => error ? reject(error) : resolve());
+    })
+  };
+}
+
+async function mount(context, device, events, downloadPaths) {
   await mountOfflineSite(context, {origin: ORIGIN});
   // Playwright evaluates the last registered route first. Reject writes before
   // the shared static handler can ever read a file for an unexpected method.
@@ -142,6 +184,9 @@ async function mount(context, device, events) {
       events.api.push({device, method, path: url.pathname});
       return route.fulfill({status: 503, json: {error: 'No remote APIs are connected.'}});
     }
+    // A download can continue its transfer outside Playwright interception.
+    // Its bytes must therefore come from the actual read-only loopback server.
+    if (downloadPaths.has(url.pathname)) return route.continue();
     return route.fallback();
   });
 }
@@ -237,6 +282,7 @@ async function reportContent(page, report, {downloads = false, device = 'no-js'}
     await tableRegion.evaluate(element => { element.scrollLeft = element.scrollWidth; });
     const region = await tableRegion.boundingBox(), lastColumn = await table.locator('thead th').last().boundingBox();
     assert(lastColumn.x >= region.x - 1 && lastColumn.x + lastColumn.width <= region.x + region.width + 1, 'Horizontal scrolling reveals the final Sources column inside the table region.');
+    await tableRegion.evaluate(element => { element.scrollLeft = 0; });
   }
 
   for (const [id, paragraphs] of [['methods', report.methods], ['limitations', report.limitations]]) {
@@ -284,10 +330,13 @@ async function reportContent(page, report, {downloads = false, device = 'no-js'}
   if (process.argv.includes('--fixtures-only')) return;
   const {chromium} = require('playwright');
   await fs.mkdir(OUTPUT, {recursive: true});
-  const events = {growth: [], writes: [], remote: [], api: []}, errors = [], failures = [];
-  const browser = await chromium.launch({executablePath: process.env.CHROMIUM_PATH || '/usr/bin/chromium', args: ['--no-sandbox']});
+  const events = {growth: [], writes: [], remote: [], api: [], downloadRequests: [], serverErrors: []}, errors = [], failures = [];
+  const downloadServer = await startDownloadServer(reports, events);
+  ORIGIN = downloadServer.origin;
+  let browser;
   let journeys = 0;
   try {
+    browser = await chromium.launch({executablePath: process.env.CHROMIUM_PATH || '/usr/bin/chromium', args: ['--no-sandbox']});
     for (const [device, viewport, javaScriptEnabled] of [
       ['desktop', {width: 1440, height: 1000}, true],
       ['tablet', {width: 1024, height: 900}, true],
@@ -296,7 +345,7 @@ async function reportContent(page, report, {downloads = false, device = 'no-js'}
       ['no-js-phone', {width: 390, height: 844}, false]
     ]) {
       const context = await browser.newContext({viewport, javaScriptEnabled, serviceWorkers: 'block', acceptDownloads: true});
-      await mount(context, device, events);
+      await mount(context, device, events, downloadServer.paths);
       const page = await context.newPage();
       page.setDefaultTimeout(15000);
       page.on('pageerror', error => errors.push({device, message: error.message}));
@@ -354,13 +403,20 @@ async function reportContent(page, report, {downloads = false, device = 'no-js'}
     assert.deepEqual(events.api, [], 'Research reading needs no account or provider API.');
     assert.deepEqual(events.remote, [], 'All resources come from the real checked-out build.');
     assert.deepEqual(failures, [], 'All requested pages and assets resolve.');
+    assert.deepEqual(events.serverErrors, [], 'The download server receives only declared export paths.');
+    for (const pathname of downloadServer.paths) {
+      assert(events.downloadRequests.filter(request => request.path === pathname && request.method === 'GET').length >= 2, 'Desktop and phone downloads receive real HTTP bytes for ' + pathname);
+    }
     assert(events.growth.length > 0, 'The known growth POST path is explicitly exercised and mocked.');
     for (const event of events.growth) {
       assert.deepEqual(Object.keys(event.body).sort(), ['context', 'event'], 'Public page views must not send private records or visitor identifiers.');
       assert.equal(event.body.event, 'landing_view');
     }
-    const summary = {researchJourneys: journeys, reports: reports.length, widths: [1440, 1024, 390, 320], noJavaScript: true, browserErrors: 0, unexpectedWrites: 0, mockedGrowthEvents: events.growth.length, screenshots: 'outputs/research/browser'};
+    const summary = {researchJourneys: journeys, reports: reports.length, widths: [1440, 1024, 390, 320], noJavaScript: true, browserErrors: 0, unexpectedWrites: 0, mockedGrowthEvents: events.growth.length, realDownloadRequests: events.downloadRequests.length, screenshots: 'outputs/research/browser'};
     await fs.writeFile(path.join(OUTPUT, 'summary.json'), JSON.stringify(summary, null, 2) + '\n');
     console.log(JSON.stringify(summary));
-  } finally { await browser.close(); }
+  } finally {
+    try { if (browser) await browser.close(); }
+    finally { await downloadServer.close(); }
+  }
 })().catch(error => { console.error(error); process.exitCode = 1; });
