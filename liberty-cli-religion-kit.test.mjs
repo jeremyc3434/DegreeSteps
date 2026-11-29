@@ -7,9 +7,11 @@ import {verifyKit} from './scripts/pathway-factory/verify.mjs';
 import {applicableLibertyCLIReligionAwards,readLibertyCLIReligionReview} from './scripts/liberty-cli-religion-awards.mjs';
 import Planner from './dist/planner.js';
 import {assessPathwayQuality} from './scripts/pathway-quality.mjs';
+import {libertyCLIShortfallReview as shortfallReview} from './scripts/liberty-cli-shortfall-review.mjs';
 
 const review=await readLibertyCLIReligionReview(),kit=await loadKit(join(kitsRoot,'liberty'));
-const currentDataAsOf='2026-11-27'; // Evaluate the current kit without rewriting this older CLI award packet.
+const currentDataAsOf='2026-11-29'; // Current factory output includes November29 evidence; the older CLI award packet is unchanged.
+const shortfall=shortfallReview.targets.find(target=>target.modelId==='curriculum-liberty-psychology-bs-online');
 const {doc}=compileKit(kit),awardIds=new Set(review.awards.map(award=>award.id));
 const rows=kit.equivalencies.equivalencies.filter(row=>awardIds.has(row.optionId));
 const rowIds=new Set(rows.map(row=>row.id));
@@ -36,7 +38,8 @@ test('six reviewed CLI awards preserve 37 legacy placements and add exactly five
       if(!options.length)continue;
       if(newCognatePrograms.includes(program.slug))newPlacements.push(...options.map(option=>({program:program.slug,requirement:requirement.id,receivingCode:requirement.code,option:option.id,credits:option.credits})));
       else legacyPlacements+=options.length;
-      assert.deepEqual(requirement.options.slice(-options.length).map(option=>option.id),options.map(option=>option.id),'new alternatives are appended: '+program.slug+'/'+requirement.id);
+      const reviewed=model.id===shortfall.modelId&&requirement.id===shortfall.requirementId;
+      assert.deepEqual(requirement.options.slice(-(options.length+(reviewed?1:0))).map(option=>option.id),[...options.map(option=>option.id),...(reviewed?[shortfall.newOptionId]:[])],'historical alternatives retain their order; only the reviewed target appends a separate choice: '+program.slug+'/'+requirement.id);
       for(const option of options){
         assert.equal(option.receivingCode,requirement.code);
         assert.equal(option.credits,requirement.credits);
@@ -117,10 +120,26 @@ test('the two existing publication-ready canonical Liberty baselines remain read
     assert.equal(quality.publication.ready,true,id+': '+JSON.stringify(quality.findings.filter(finding=>finding.blocking)));
     assert(!plan.rows.some(row=>isReligionOption(row.option||{})),id+' retains its reviewed baseline choices');
     const requirement=model.requirements.find(requirement=>requirement.code==='THEO 104');
-    const selected=Planner.generate(model,{providers,allowConditional:true,priority:'transfer',completed:[],optimizationNodeBudget:12000,optionSelections:{[requirement.id]:'liberty-cli-the-101-to-theo-104'}});
-    assert.equal(selected.rows.find(row=>row.requirementId===requirement.id).option.id,'liberty-cli-the-101-to-theo-104','an explicit student choice overrides the retained baseline');
+    const reviewed=id===shortfall.modelId,optionId=reviewed?shortfall.newOptionId:'liberty-cli-the-101-to-theo-104';
+    const selected=Planner.generate(model,{providers,allowConditional:true,priority:'transfer',completed:[],optimizationNodeBudget:12000,optionSelections:{[requirement.id]:optionId}});
+    assert.equal(selected.rows.find(row=>row.requirementId===requirement.id).option.id,optionId,'an eligible explicit student choice overrides the retained baseline');
     const selectedQuality=assessPathwayQuality({model,plan:selected,asOf:currentDataAsOf});
-    assert.equal(selectedQuality.publication.ready,false,'selecting an unapproved conditional award preserves the publication gate');
-    assert(selectedQuality.findings.some(finding=>finding.blocking&&finding.code==='conditional-award'));
+    if(reviewed){
+      assert.deepEqual([selected.totals.external,selected.totals.institutional,selected.totals.accounted],[81,39,120]);
+      const source=selected.rows.find(row=>row.requirementId===requirement.id),balance=selected.rows.find(row=>row.requirementId===shortfall.balance.requirementId);
+      assert.equal(source.credits,3);assert.equal(source.option.universityMapRecord.credits,4);assert.equal(balance.credits,1);assert.equal(balance.option.code,'INFT 151');
+      assert.equal(source.option.reviewedTargetId,shortfall.id);assert.equal(source.option.reviewedProofSha256,shortfallReview.proofSha256);assert.equal(selectedQuality.publication.ready,true);
+      assert.equal(assessPathwayQuality({model,plan:selected,asOf:'2026-11-28'}).publication.ready,false,'November29 evidence cannot make an earlier research snapshot publication-ready.');
+      const historical=requirement.options.find(option=>option.id===shortfall.fromOptionId);assert.equal(historical.credits,4);assert.equal(historical.evidence,'conditional');
+      const invalid=Planner.generate(model,{providers,allowConditional:true,priority:'transfer',completed:[],optimizationNodeBudget:0,optionSelections:{[requirement.id]:historical.id}});
+      assert(invalid.setupIssues.some(issue=>issue.code==='invalid_selection'&&issue.requirementId===requirement.id),'The raw four-credit option remains unavailable for new planning.');
+      const completion={requirementId:requirement.id,optionId:historical.id,provider:historical.provider,sourceProvider:historical.provider,code:historical.code,credits:4,sourceCredits:3,creditSystem:'semester',sourceCreditSystem:'semester',status:'confirmed',learningId:'legacy-evaluated-cli-the101'};
+      const snapshot=JSON.stringify(completion),legacy=Planner.generate(model,{providers,allowConditional:true,priority:'transfer',completed:[completion],optimizationNodeBudget:0});
+      assert.equal(JSON.stringify(completion),snapshot);assert.equal(legacy.rows.find(row=>row.requirementId===requirement.id).option.id,historical.id);assert.equal(legacy.rows.find(row=>row.requirementId===requirement.id).status,'confirmed');
+      assert.equal(legacy.rows.find(row=>row.requirementId===shortfall.balance.requirementId).credits,0);assert.equal(legacy.totals.accounted,120);
+    }else{
+      assert.equal(selectedQuality.publication.ready,false,'selecting an unapproved conditional award preserves the publication gate');
+      assert(selectedQuality.findings.some(finding=>finding.blocking&&finding.code==='conditional-award'));
+    }
   }
 });

@@ -8,6 +8,9 @@ import Planner from '../dist/planner.js';
 import Guide from '../dist/guide-engine.js';
 import CoursePlanView from '../dist/course-plan-view.js';
 import {assessPathwayQuality} from './pathway-quality.mjs';
+import {loadKit,resolveKitDir} from './pathway-factory/lib.mjs';
+import {compileProgram} from './pathway-factory/compile.mjs';
+import {migrate} from './pathway-factory/migrate-liberty.mjs';
 import {
   applyLibertyCLIShortfallReview as apply,
   validateLibertyCLIShortfallReview as validate,
@@ -51,6 +54,7 @@ test('the real LES choice adds three outside credits and one named university cr
   const source=chosen(after,target.requirementId),balance=chosen(after,target.balance.requirementId);
   assert.equal(source.option.id,target.newOptionId);assert.equal(source.credits,3);assert.equal(source.nativeRequirementCredits,4);
   assert.equal(source.option.sourceCredits,3);assert.equal(source.option.sourceCreditSystem,'semester');assert.equal(source.option.universityMapRecord.credits,4);
+  assert.deepEqual(source.option.mappingEvidence,{schoolName:model.school,programName:model.title,modelId:model.id,level:'bachelor',modality:'online',catalogYear:target.catalogYear,provider:source.option.provider,providerCourseCode:source.option.code,receivingCode:source.option.receivingCode,credits:3,creditSystem:'semester',creditOrigin:source.option.creditOrigin,sourceIds:source.option.sourceIds});
   assert.equal(source.option.minimumTransferGrade,'C-');assert.equal(source.option.minScore,70);
   assert(target.gradeCriterion.sourceIds.every(id=>source.option.minimumTransferGradeSourceIds.includes(id)&&source.option.minScoreSourceIds.includes(id)));
   assert.equal(source.option.eligibilityReview.academicRoute.kind,'les-transfer-only');assert.equal(source.option.eligibilityReview.academicRoute.freeCdsStudyAwardsAcademicCredit,false);
@@ -58,6 +62,36 @@ test('the real LES choice adds three outside credits and one named university cr
   assert.equal(after.rows.filter(row=>row.option?.code.replace(/\s/g,'')==='INFT151').length,1);
   assert(after.validation.personalTasks.some(task=>/MIN 100 before THE 101/.test(task.message)&&/70%/.test(task.message)));
   for(const requirement of original.requirements)for(const old of requirement.options)assert.deepEqual(model.requirements.find(row=>row.id===requirement.id).options.find(option=>option.id===old.id),old);
+});
+
+test('the real school migration preserves the canonical three-credit evidence and raw four-credit map on reapplication',async()=>{
+  const kit=await loadKit(resolveKitDir('liberty')),fresh=await migrate();
+  const program=fresh.programs.find(row=>row.modelId===target.modelId);assert(program,'The actual school migration must include the reviewed target.');
+  const migrated=compileProgram({...kit,...fresh},program),snapshot=JSON.stringify(migrated);
+  const before=migrated.requirements.find(row=>row.id===target.requirementId).options.find(option=>option.id===target.newOptionId);
+  const historical=clone(migrated.requirements.find(row=>row.id===target.requirementId).options.find(option=>option.id===target.fromOptionId));
+  assert(before?.mappingEvidence,'The first scoped application must already declare its canonical mapping metadata.');
+  assert.equal(before.mappingEvidence.modelId,target.modelId);assert.equal(before.mappingEvidence.catalogYear,target.catalogYear);assert.equal(before.mappingEvidence.modality,'online');
+  assert.equal(before.mappingEvidence.credits,3);assert.equal(before.sourceCredits,3);assert.equal(before.universityMapRecord.credits,4);
+  assert.deepEqual(before.mappingEvidence.sourceIds,before.sourceIds);
+  const reapplied=apply(migrated);
+  assert.equal(JSON.stringify(migrated),snapshot,'The migration input must remain unchanged.');
+  assert.deepEqual(reapplied,migrated,'The complete model and exact option, including later factory metadata, must be idempotent.');
+  assert.deepEqual(reapplied.requirements.find(row=>row.id===target.requirementId).options.find(option=>option.id===target.fromOptionId),historical);
+});
+
+test('canonical mapping metadata conflicts still fail full option equality',()=>{
+  for(const change of [
+    evidence=>{evidence.modelId='another-program';},
+    evidence=>{evidence.catalogYear='2025-2026';},
+    evidence=>{evidence.modality='campus';},
+    evidence=>{evidence.credits=4;},
+    evidence=>{evidence.sourceIds=[];}
+  ]){
+    const model=apply(originalModel()),source=model.requirements.find(row=>row.id===target.requirementId).options.find(option=>option.id===target.newOptionId);
+    change(source.mappingEvidence);const snapshot=JSON.stringify(model);
+    assert.throws(()=>apply(model),/Reviewed CLI option changed/);assert.equal(JSON.stringify(model),snapshot);
+  }
 });
 
 test('the actual university selection has no top-up and historical four-credit CLI choices cannot be newly selected',()=>{

@@ -5,10 +5,12 @@ import {createHash} from 'node:crypto';
 import Planner from './dist/planner.js';
 import {assessPathwayQuality} from './scripts/pathway-quality.mjs';
 import {readLibertyCLIReligionReview,validateLibertyCLIReligionAwards,applicableLibertyCLIReligionAwards,addLibertyCLIReligionOptions} from './scripts/liberty-cli-religion-awards.mjs';
+import {libertyCLIShortfallReview as shortfallReview} from './scripts/liberty-cli-shortfall-review.mjs';
 
 const read=async path=>JSON.parse(await readFile(new URL(path,import.meta.url),'utf8'));
 const review=await readLibertyCLIReligionReview(),raw=await read(review.calculatorRequest.sourceSnapshot),clone=structuredClone;
-const currentDataAsOf='2026-11-27'; // The real business baseline now includes official sources captured on November 27.
+const currentDataAsOf='2026-11-29'; // Current outputs include the separately reviewed November29 LES-only Psychology choice.
+const shortfall=shortfallReview.targets.find(target=>target.modelId==='curriculum-liberty-psychology-bs-online');
 const awardIds=new Set(review.awards.map(award=>award.id));
 const scope={school:'Liberty University',level:'bachelor',catalogYear:'2026-2027',modality:'campus',creditSystem:'semester',receivingCode:'BIBL 105',credits:2};
 const fixture=(patch={})=>({id:'synthetic-religion',school:'Liberty University',level:'bachelor',catalogYear:'2026-2027',format:'Residential',creditSystem:'semester',totalCredits:2,institutionMinCredits:0,externalMaxCredits:2,defaultProviders:['Sophia'],sources:[{id:'synthetic-degree',url:'https://catalog.liberty.edu/undergraduate/'}],requirements:[{id:'bibl-105',code:'BIBL 105',credits:2,category:'general',options:[{id:'university-bibl-105',provider:'University',code:'BIBL 105',credits:2,creditSystem:'semester',evidence:'published',sourceIds:['synthetic-degree']}]}],...patch});
@@ -91,16 +93,20 @@ test('a single evangelism action cannot satisfy two degree requirements or creat
  assert.equal(plan.totals.institutional,0);
 });
 
-test('explicit religion scenarios improve all five ready Liberty routes within residency and upper-level limits',async()=>{
+test('four explicit religion scenarios stay conditional while the exact reviewed Psychology choice uses three credits plus one named credit',async()=>{
  const registry=await read('dist/data/curriculum-registry.json');
  for(const [id,external,institutional] of [
   ['liberty-business-residential',90,30],['liberty-criminal-justice-residential',84,36],
-  ['liberty-criminal-justice-online',76,44],['curriculum-liberty-psychology-bs-online',82,38],
+  ['liberty-criminal-justice-online',76,44],['curriculum-liberty-psychology-bs-online',81,39],
   ['curriculum-liberty-healthcare-administration-bs-online',76,44]
  ]){
   const entry=registry.models.find(model=>model.id===id),document=await read('dist/'+entry.path);
   const model=document.models?.find(model=>model.id===id)||document,optionSelections={};
   for(const requirement of model.requirements){
+   if(id===shortfall.modelId&&requirement.id===shortfall.requirementId){
+    assert(requirement.options.some(option=>option.id===shortfall.fromOptionId),'The historical raw-map option is retained.');
+    optionSelections[requirement.id]=shortfall.newOptionId;continue;
+   }
    const option=requirement.options.find(option=>awardIds.has(option.id));
    if(option)optionSelections[requirement.id]=option.id;
   }
@@ -115,8 +121,12 @@ test('explicit religion scenarios improve all five ready Liberty routes within r
    const row=plan.rows.find(row=>row.requirementId===requirementId);
    assert.equal(row.option.id,optionId,'A supported explicit choice takes precedence over preserved defaults.');
    assert.equal(row.option.creditOrigin,'institutional');
-   assert.equal(row.option.evidence,'conditional');
+   if(id===shortfall.modelId&&requirementId===shortfall.requirementId){
+    assert.equal(row.option.evidence,'published');assert.equal(row.credits,3);assert.equal(row.option.universityMapRecord.credits,4);
+    assert.equal(row.option.reviewedTargetId,shortfall.id);assert.equal(row.option.reviewedProofSha256,shortfallReview.proofSha256);
+    assert.equal(plan.rows.find(item=>item.requirementId===shortfall.balance.requirementId).credits,1);
+   }else assert.equal(row.option.evidence,'conditional');
   }
-  assert.equal(assessPathwayQuality({model,plan,asOf:currentDataAsOf}).publication.ready,false,'A feasible scenario is not an approved personal transfer award.');
+  assert.equal(assessPathwayQuality({model,plan,asOf:currentDataAsOf}).publication.ready,id===shortfall.modelId,'Only the separately reviewed exact LES route is a published starting plan; individual awards remain personal.');
  }
 });

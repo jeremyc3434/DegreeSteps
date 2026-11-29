@@ -134,11 +134,21 @@ export async function verifyKit(kit,{asOf=today(),routeIds,base=root}={}){
     if(!reqs.length)error(file,'requirements','Program has no requirements.');
     const total=reqs.reduce((n,r)=>n+(Number(r.credits)||0),0);
     if(!(program.totalCredits>0)||!near(total,program.totalCredits))error(file,'credit-sum',`Requirement credits sum to ${total} ${units}, not totalCredits ${program.totalCredits}.`);
+    const reviewedZeroBalances=new Set();
+    if(reqs.some(r=>r.credits===0)){
+      // Migration preserves typed, zero-native balance rows. Use the actual
+      // compiler and planner proof; a declaration or zero quantity alone is not enough.
+      try{
+        const [{compileProgram},{default:Planner}]=await Promise.all([import('./compile.mjs'),import('../../dist/planner.js')]);
+        const model=compileProgram(kit,program),policy=Planner.creditBalancePolicy(model);
+        for(const id of list(policy?.balanceRequirementIds))if(model.requirements.find(r=>r.id===id)?.credits===0)reviewedZeroBalances.add(id);
+      }catch{/* An uncompiled or unreviewed zero row keeps the blocking credit error below. */}
+    }
     const reqIds=new Set(),codes=new Set();
     for(const r of reqs){
       if(!r.id||reqIds.has(r.id))error(file,'requirement-id',`Requirement id ${r.id} is missing or duplicated.`);reqIds.add(r.id);
       if(r.code){if(codes.has(r.code))error(file,'requirement-code',`Receiving code ${r.code} appears twice.`);codes.add(r.code);}
-      if(!(r.credits>0))error(file,'requirement-credits',`${r.id}: credits must be positive.`);
+      if(!(r.credits>0)&&!(r.credits===0&&reviewedZeroBalances.has(r.id)))error(file,'requirement-credits',`${r.id}: credits must be positive unless this is a compiled, source-validated credit-balance row.`);
       if(r.creditSystem&&r.creditSystem!==units)error(file,'mixed-units',`${r.id}: requirement is in ${r.creditSystem} but the program is in ${units}; convert only with a documented school rule.`);
       if(typeof r.institutionalOnly!=='boolean')(program.review?.status==='migrated'&&r.institutionalOnly===undefined?warn:error)(file,'institutional-only',`${r.id}: institutionalOnly must be true or false.`);
       if(draft&&!list(r.quotes).length)error(file,'draft-quote-missing',`${r.id}: drafted requirements must cite a verbatim quote from the captured catalog.`);
