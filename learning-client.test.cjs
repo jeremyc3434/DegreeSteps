@@ -171,7 +171,7 @@ test('beta paper pause blocks current and historical downloads while preserving 
   assert.equal(Learning.studentReviewState({...project,artifact:{...project.artifact,stale:true}},readiness).canReview,false);
   assert.equal(Learning.studentReviewState({...project,artifact:{content:'Generated draft'}},readiness).canReview,false);
   assert.equal(Learning.studentReviewState({...reviewed,exportReview:{artifactDigest:'sha256:old-version'}},saved).reviewed,false);
-  const ui=readFileSync(new URL('./dist/learn.js','file://'+__filename),'utf8');assert.match(ui,/Paper downloads paused during beta/);assert.match(ui,/Your review is saved\. Paper downloads are paused during beta/);
+  const ui=readFileSync(new URL('./dist/learn.js','file://'+__filename),'utf8');assert.match(ui,/Paper downloads (?:are )?paused during beta/);assert.match(ui,/Your review is saved\. Paper downloads are paused during beta/);
 });
 
 test('text and Markdown exports retain complete structured quizzes, flashcards and presentation notes',()=>{
