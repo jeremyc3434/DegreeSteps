@@ -53,6 +53,10 @@
 .public-page .article-subscription label { display:block; margin:14px 0; font-size:1rem; }
 .public-page .article-subscription input { display:block; width:100%; min-height:48px; border:1px solid #9eacbf; border-radius:6px; padding:10px 12px; margin-top:6px; font-size:1rem; background:#fff; }
 .public-page .article-subscription output { display:block; margin:18px 0 8px; font-size:1.25rem; font-weight:600; }
+.public-page .campus-budget-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:18px; }
+.public-page .article-faq details { border-bottom:1px solid #d9e2ee; padding:14px 0; }
+.public-page .article-faq summary { cursor:pointer; min-height:44px; font-weight:600; }
+@media (max-width:600px) { .public-page .campus-budget-fields { grid-template-columns:1fr; } }
 @media(max-width:650px) { .public-page .public-plan-mix { grid-template-columns:1fr; gap:20px; } .public-page .public-plan-mix>div { display:flex; justify-content:space-between; gap:20px; } .public-page .public-plan-mix dd { margin:0; text-align:right; } .public-page .public-plan-cards { grid-template-columns:1fr; } .public-page .public-plan-heading { display:block; } .public-page .public-plan-heading label { margin-top:18px; } .public-page .public-plan-leaf>summary>strong { float:none; display:block; margin-top:5px; } }
 
 .public-plan-estimates{padding-block:32px;border-block:1px solid var(--ds-border,#d9e1ea)}

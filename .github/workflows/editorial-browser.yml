@@ -47,7 +47,13 @@ on:
       - 'scripts/build-community.mjs'
       - 'scripts/import-course-catalog.py'
       - 'scripts/build-public-site.mjs'
+      - 'scripts/public-editorial.mjs'
+      - 'scripts/campus-editorial.test.mjs'
       - 'scripts/provider-research-facts.mjs'
+      - 'dist/public-plan-preview.js'
+      - 'dist/public-plan-preview.css'
+      - 'campus-finish-tools.test.mjs'
+      - 'campus-strategy-browser.test.cjs'
       - 'issue56-public-browser.test.cjs'
       - 'shared-transfer-browser.test.cjs'
       - 'student-scenarios-browser.test.cjs'
@@ -86,6 +92,7 @@ jobs:
           node issue56-public-browser.test.cjs
           node shared-transfer-browser.test.cjs
           node student-scenarios-browser.test.cjs
+          node campus-strategy-browser.test.cjs
       - name: Save public screenshots
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -94,5 +101,6 @@ jobs:
           path: |
             outputs/issue56/browser
             outputs/student-scenarios/browser
+            outputs/campus-strategy/browser
           if-no-files-found: ignore
           retention-days: 14

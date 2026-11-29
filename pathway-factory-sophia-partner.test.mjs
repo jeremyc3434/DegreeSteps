@@ -6,7 +6,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {writeJSON,readJSON,loadKit} from './scripts/pathway-factory/lib.mjs';
 import {verifyKit} from './scripts/pathway-factory/verify.mjs';
-import {importPartner,classifyReceiving,parseRows,headerUnits,rowUnits,IMPORT_EVIDENCE_TYPE,reviewIdFor} from './scripts/pathway-factory/import-sophia-partner.mjs';
+import {importPartner,classifyReceiving,parseRows,headerUnits,rowUnits,buildRows,IMPORT_EVIDENCE_TYPE,reviewIdFor} from './scripts/pathway-factory/import-sophia-partner.mjs';
 
 const fixture=name=>readFile(new URL('./test-support/fixtures/sophia-partner/'+name+'.html',import.meta.url),'utf8');
 const sophia={kind:'pathway-kit-provider',version:1,provider:'Sophia',sources:[],courses:[
@@ -59,6 +59,31 @@ test('credit units come from the column header, or from the ratio to Sophia\'s o
   assert.equal(rowUnits({creditHeader:'Credits',credits:3},3),'semester');
   assert.equal(rowUnits({creditHeader:'Credits',credits:3},null),null);
   assert.equal(rowUnits({creditHeader:'Credits',credits:2},3),null);
+});
+
+test('redundant receiving credit labels require matching award quantities and independently resolved units',()=>{
+  const cases=[
+    ['BADM133 Introduction to Business (3 credits)',3,'Sem Credits','semester','published'],
+    ['BADM133 Introduction to Business (3 semester credit hours)',3,'Sem Credits','semester','published'],
+    ['BADM133 Introduction to Business (4.5 Qtr Credits)',4.5,'Qtr Credits','quarter','published'],
+    ['BADM133 Introduction to Business (3 credits)',4,'Sem Credits','semester','candidate'],
+    ['BADM133 Introduction to Business (3 quarter credits)',3,'Sem Credits','semester','candidate'],
+    ['BADM133 Introduction to Business (3 semester credits)',3,'Qtr Credits','quarter','candidate'],
+    ['BADM133 Introduction to Business (2 credits)',2,'Credits','semester','candidate'],
+    ['BADM133 Introduction to Business (3 credits maximum)',3,'Sem Credits','semester','candidate'],
+    ['BADM133 Introduction to Business (Upper Level, 3 credits)',3,'Sem Credits','semester','candidate'],
+    ['BADM133 Introduction to Business (3 credits) OR BADM331 Management',3,'Sem Credits','semester','candidate'],
+    ['TRAN133 General Elective (3 credits)',3,'Sem Credits','semester','candidate']
+  ];
+  for(const [receiving,credits,creditHeader,creditSystem,status] of cases){
+    const row={code:'SOPH-0014',sophiaTitle:'Introduction to Business',receivingHeader:'University Course',receiving,credits,creditHeader};
+    const {rows}=buildRows([row],{school:'sample',schoolName:'Sample University',partner:'sample',creditSystem,sophia,checked:'2026-11-29',sourceId:'sample-partner',captureText:[row.sophiaTitle,receiving,row.code,credits].join(' ')});
+    assert.equal(rows.length,1);assert.equal(rows[0].status,status,receiving+' / '+creditHeader);
+    assert.equal(rows[0].evidence,'conditional');assert.equal(rows[0].evidenceType,IMPORT_EVIDENCE_TYPE);
+    assert.equal(rows[0].credits,credits);assert.equal(rows[0].upper,undefined,'A receiving course number cannot establish upper-level credit');
+    if(status==='published'){assert.equal(rows[0].receivingCode,'BADM133');assert.equal(rows[0].creditSystem,creditSystem);assert(rows[0].conditions.some(value=>value.includes('credit')||value.includes('Credits')));}
+  }
+  assert.equal(classifyReceiving('BADM133 Introduction to Business (3 credits)').kind,'candidate','Classification without row evidence must remain conservative');
 });
 
 test('a semester partner page becomes a verified kit: named courses publish, electives stay candidates, unknown Sophia courses are skipped',async()=>{

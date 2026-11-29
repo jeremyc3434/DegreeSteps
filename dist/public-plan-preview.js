@@ -40,4 +40,17 @@
   function calculate(){const values=inputs.map(input=>input.value.trim()===''?NaN:Number(input.value));if(values.some(value=>!Number.isFinite(value)||value<0)||values[0]>1000000||!Number.isInteger(values[1])||values[1]<1||values[1]>60||values[2]>1000000){result.textContent='Enter a monthly fee, 1–60 paid months, and any extra fees.';return;}const total=values[0]*values[1]+values[2];result.textContent=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:2}).format(total)+' in entered provider charges';}
   for(const input of inputs){input.disabled=false;input.addEventListener('input',calculate);}calculator.addEventListener('submit',event=>event.preventDefault());calculate();
  }
+ for(const calculator of all('[data-campus-finish-calculator]')){
+  const inputs=['tuition','living','outside','baseline','finish'].map(name=>calculator.querySelector('[data-campus-cost-'+name+']')),result=calculator.querySelector('[data-campus-cost-result]'),breakdown=calculator.querySelector('[data-campus-cost-breakdown]');
+  if(inputs.some(input=>!input)||!result||!breakdown)continue;
+  const money=value=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:2}).format(value);
+  function calculate(){
+   const values=inputs.map(input=>input.value.trim()===''?NaN:Number(input.value));
+   if(values.some(value=>!Number.isFinite(value)||value<0)||values.slice(0,3).some(value=>value>1000000)||values.slice(3).some(value=>!Number.isInteger(value)||value<1||value>8)){result.textContent='Enter nonnegative costs and 1–8 whole campus years.';breakdown.textContent='';return;}
+   const [tuition,living,outside,baseline,finish]=values,campus=(tuition+living)*finish,total=campus+outside,difference=(tuition+living)*baseline-total;
+   result.textContent=money(total)+' in your transfer scenario.';
+   breakdown.textContent=money(campus)+' in campus tuition, housing and food + '+money(outside)+' outside courses. '+(difference===0?'The same entered total as':money(Math.abs(difference))+(difference>0?' less than':' more than'))+' your '+baseline+'-year campus-only comparison.';
+  }
+  for(const input of inputs){input.disabled=false;input.addEventListener('input',calculate);}calculator.addEventListener('submit',event=>event.preventDefault());calculate();
+ }
 }());
