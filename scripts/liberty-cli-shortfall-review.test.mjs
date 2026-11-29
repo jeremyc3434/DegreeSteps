@@ -106,6 +106,22 @@ test('the actual university selection has no top-up and historical four-credit C
   assert(requested.setupIssues.some(issue=>issue.code==='invalid_selection'&&issue.requirementId===theology.id));
 });
 
+test('the verified content substitution has a school-listed label without claiming a personal award',()=>{
+  const model=apply(originalModel()),plan=Planner.generate(model,preferences(model)),before=JSON.stringify({model,plan});
+  const entry=draft=>Object.values(CoursePlanView.build(draft).groups).flat().find(row=>row.requirementId===target.requirementId);
+  assert.equal(entry({program:model,plan}).evidenceLabel,'School-listed match');
+  assert.equal(entry({program:model,plan}).credits,3);assert.equal(entry({program:model,plan}).status,'planned');
+  assert.equal(JSON.stringify({model,plan}),before);
+  for(const change of [
+    draft=>{draft.program.degreeCreditBalancePolicy.reviewedModelId='another-degree';},
+    draft=>{draft.plan.rows.find(row=>row.requirementId===target.requirementId).option.sourceCredits=4;},
+    draft=>{draft.plan.rows.find(row=>row.requirementId===target.requirementId).nativeRequirementCredits=3;}
+  ]){
+    const draft=clone({program:model,plan});change(draft);
+    assert.equal(entry(draft).evidenceLabel,'Mapping needs review','An invalid credit exception must not acquire a school-listed label.');
+  }
+});
+
 test('legacy reported and confirmed allocations keep the historical option and leave original records untouched',()=>{
   const model=apply(originalModel());
   for(const status of ['reported','confirmed']){

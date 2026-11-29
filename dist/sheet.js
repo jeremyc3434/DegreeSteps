@@ -452,7 +452,7 @@ if(typeof module==='object'&&module['exports'])module['exports']={reviewedBaseli
         slots.range.hidden=!shared&&!confirm;main.classList.toggle('has-planning-range',shared||confirm);
         const tracked=window.DegreeSavingsTracker.update(slots.savings,state,draft,{onChange,simple,secondary:shared||confirm});
         // The phone glance repeats the headline cost line exactly as the panel states it.
-        if(shared)setGlanceCost({label:'Planning estimate',amount:slots.range.querySelector('.plan-estimate-heading strong')?.textContent,detail:'Before aid · estimate details'});
+        if(shared)setGlanceCost({label:estimate.status==='partial-range'?'Known charges':'Planning estimate',amount:slots.range.querySelector('.plan-estimate-heading strong')?.textContent,detail:estimate.status==='partial-range'?'Before aid · some prices excluded':'Before aid · estimate details'});
         else if(confirm)setGlanceCost({label:'Total cost:',amount:'needs confirmation',detail:'Ask the school · estimate details'});
         else void Promise.resolve(tracked).then(()=>{if(ticket!==savingsTicket)return;const amount=slots.savings.querySelector('[data-savings="money"]'),label=amount?.closest('.savings-metric')?.querySelector('.savings-label');setGlanceCost(amount&&label?{label:label.textContent,amount:amount.textContent}:null);},()=>{});
       };

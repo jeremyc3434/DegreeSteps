@@ -36,7 +36,7 @@ test('comparison cards show the same planning estimate as the plan library index
   assert.match(html,new RegExp('data-estimate-min="'+expected.min+'" data-estimate-max="'+expected.max+'"'),id);
   const fmt=v=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(v);
   assert(html.includes(fmt(expected.min)+'–'+fmt(expected.max)),id+' shows the shared range');
-  assert.match(html,/Planning estimate/);assert.doesNotMatch(html,/Known costs so far|\$334|Tuition \+ courses estimate/);
+  assert.match(html,expected.partial?/Known charges so far/:/Planning estimate/);assert.doesNotMatch(html,/Known costs so far|\$334|Tuition \+ courses estimate/);
   if(expected.partial){assert.match(html,/Some selected course prices are not included: Christian Leaders Institute/);assert.equal(expected.partial,true);}
   assert.doesNotMatch(html,/data-action="cost-time"/,'the worksheet tray button is not shown on the compare page');
  }
