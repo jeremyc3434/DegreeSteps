@@ -1,0 +1,88 @@
+name: Prepare reviewed transfer catalog after CI fixes
+on:
+  push:
+    branches: ['codex/transfer-coverage-nov29']
+permissions:
+  contents: read
+concurrency:
+  group: prepare-reviewed-transfer-coverage-nov29
+  cancel-in-progress: false
+jobs:
+  prepare:
+    if: >-
+      github.repository == 'jeremyc3434/DegreeSteps' &&
+      github.ref == 'refs/heads/codex/transfer-coverage-nov29' &&
+      github.event.deleted == false &&
+      github.event.head_commit.id == github.sha &&
+      github.event.head_commit.message == 'Prepare reviewed transfer catalog after CI fixes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    env:
+      REVIEWED_SOURCE_SEED_SHA: 'ec8cf1745c860ded3601b22438fbb8c7590d07a7'
+      REVIEWED_SOURCE_TREE: '3f6ba338e5a09f00c23eb490b21494d75a016017'
+      REVIEWED_GENERATED_TREE: '17126bf27b8c2fb3488cb83662d14996a03cc4e2'
+      SOURCE_BRANCH: 'codex/transfer-coverage-nov29'
+      PREP_WORKFLOW_PATH: '.github/workflows/prepare-transfer-coverage.yml'
+      TRIGGER_MESSAGE: 'Prepare reviewed transfer catalog after CI fixes'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: true
+      - name: Require the reviewed source seed and workflow-only trigger
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$REVIEWED_SOURCE_SEED_SHA" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$REVIEWED_SOURCE_TREE" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$REVIEWED_GENERATED_TREE" =~ ^[0-9a-f]{40}$ ]]
+          [ "$(git rev-parse HEAD)" = "$GITHUB_SHA" ]
+          [ "$(git log -1 --format=%B)" = "$TRIGGER_MESSAGE" ]
+          [ "$(git rev-list --parents -n 1 HEAD | awk '{print NF}')" -eq 2 ]
+          [ "$(git rev-parse HEAD^)" = "$REVIEWED_SOURCE_SEED_SHA" ]
+          git ls-files --error-unmatch "$PREP_WORKFLOW_PATH" >/dev/null
+          [ -z "$(git status --porcelain --untracked-files=all)" ]
+          git update-index --force-remove "$PREP_WORKFLOW_PATH"
+          [ "$(git write-tree)" = "$REVIEWED_SOURCE_TREE" ]
+          git add "$PREP_WORKFLOW_PATH"
+          git diff --cached --exit-code
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: node scripts/cli-course-catalog.mjs --write
+      - run: npm run factory:refresh
+      - run: npm run build
+      - name: Seal the reviewed artifacts and update only the source branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          [ "$(git rev-parse HEAD)" = "$GITHUB_SHA" ]
+          git add -A
+          git update-index --force-remove "$PREP_WORKFLOW_PATH"
+          node scripts/check-source-safety.mjs
+          git diff --cached --check
+          TRANSFER_RELEASE_TREE="$(git write-tree)"
+          if [ "$TRANSFER_RELEASE_TREE" != "$REVIEWED_GENERATED_TREE" ]; then
+            git diff --cached --stat
+            echo "::error::Generated artifacts do not match the reviewed tree. No branch update was made."
+            exit 1
+          fi
+          git add "$PREP_WORKFLOW_PATH"
+          git diff --cached --exit-code HEAD -- "$PREP_WORKFLOW_PATH"
+          git diff --cached --exit-code HEAD -- .github scripts server worker package.json package-lock.json ':(glob)**/*.test.cjs' ':(glob)**/*.test.mjs'
+          if git diff --cached --quiet; then
+            echo "::error::No generated artifact changes were produced. No branch update was made."
+            exit 1
+          fi
+          TRANSFER_REMOTE_HEAD="$(git ls-remote --heads origin "refs/heads/$SOURCE_BRANCH" | awk '{print $1}')"
+          [ "$TRANSFER_REMOTE_HEAD" = "$GITHUB_SHA" ]
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Materialize the reviewed transfer catalog after CI fixes"
+          git push origin "HEAD:refs/heads/$SOURCE_BRANCH"
+          echo "Reviewed artifact tree: $TRANSFER_RELEASE_TREE"
+          echo "Prepared source-branch commit: $(git rev-parse HEAD)"
+
