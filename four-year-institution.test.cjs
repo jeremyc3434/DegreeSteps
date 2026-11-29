@@ -135,6 +135,20 @@ test('receiving-school inclusion supports the legacy alias and an explicit exter
   assert.equal(plan.validation.valid,true);
 });
 
+test('qualifying ASU credits cannot fill in a missing receiving-school policy decision',()=>{
+  const model=fixture({asu:true,minimum:18});
+  delete model.fourYearInstitutionMinimumIncludesReceivingInstitution;
+  const proposed=Planner.generate(noRule(model),settings);
+  const validation=Planner.validate(model,proposed);
+  assert.equal(validation.valid,false);assert.equal(validation.policyChecksComplete,false);
+  assert(error(validation,'four_year_institution_policy'));
+  for(const optimizationNodeBudget of [0,1,12000]){
+    const plan=Planner.generate(model,{...settings,optimizationNodeBudget});
+    assert.equal(plan.validation.valid,false);assert.equal(plan.validation.policyChecksComplete,false);
+    assert(error(plan.validation,'four_year_institution_policy'));
+  }
+});
+
 test('manual college labels and unknown prior records never establish original issuer eligibility',()=>{
   const model=fixture(), completed=model.requirements.slice(0,30).map(req=>({requirementId:req.id,status:'confirmed',sourceProvider:'Four-year college',code:'OLD-'+req.id}));
   const plan=Planner.generate(model,{...settings,completed});

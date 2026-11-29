@@ -50,6 +50,7 @@
     const minimum = program.fourYearInstitutionMinCredits, policy = program.policyEvidence?.fourYearInstitutionMinCredits;
     const current = program.fourYearInstitutionMinimumIncludesReceivingInstitution, legacy = program.fourYearInstitutionMinimumIncludesTiffin;
     if (!finite(minimum) || minimum < 0 || !finite(program.totalCredits) || minimum > program.totalCredits ||
+        typeof current !== 'boolean' && typeof legacy !== 'boolean' ||
         current !== undefined && typeof current !== 'boolean' || legacy !== undefined && typeof legacy !== 'boolean' ||
         current !== undefined && legacy !== undefined && current !== legacy ||
         !policy || !finite(policy.value) || !near(policy.value, minimum) || policy.creditSystem !== creditSystem(program) || !universityEvidence(program, policy.sourceIds)) return null;
