@@ -22,7 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
-      EXPECTED_MAIN_SHA: 'b2360f06ce5981b9a29739c389bc6f1dc105b29a'
+      EXPECTED_MAIN_SHA: 'fcc85251e9838ed765288d7991f924da8bb5d3f9'
       EDITORIAL_RUN_ID: '46323924729'
     steps:
       - name: Execute the exact approved operator mode
