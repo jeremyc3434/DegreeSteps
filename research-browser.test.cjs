@@ -256,6 +256,19 @@ async function reportContent(page, report, {downloads = false, device = 'no-js'}
       assert((await bar.locator('.research-bar-label').innerText()).includes(row[dataset.chart.labelKey]), 'Each bar has a readable category.');
       assert((await bar.locator('.research-bar-value').innerText()).startsWith(number(row[item.key])), 'Each bar states its exact value as text.');
       assert.equal(await bar.locator('.research-bar-track').getAttribute('aria-hidden'), 'true', 'Decorative bars do not replace the readable value.');
+      const bounds = await bar.evaluate(element => {
+        const textBounds = selector => {
+          const range = document.createRange();
+          range.selectNodeContents(element.querySelector(selector));
+          const {left, right, top, bottom} = range.getBoundingClientRect();
+          return {left, right, top, bottom};
+        };
+        return {label: textBounds('.research-bar-label'), value: textBounds('.research-bar-value')};
+      });
+      // Text ranges also expose words that overflow their assigned grid cell.
+      const horizontalOverlap = Math.min(bounds.label.right, bounds.value.right) - Math.max(bounds.label.left, bounds.value.left);
+      const verticalOverlap = Math.min(bounds.label.bottom, bounds.value.bottom) - Math.max(bounds.label.top, bounds.value.top);
+      assert(horizontalOverlap <= 1 || verticalOverlap <= 1, 'Chart label and value text must not overlap: ' + row[dataset.chart.labelKey]);
     }
   }
   await chart.getByRole('link', {name: 'Read the data table', exact: true}).click();
