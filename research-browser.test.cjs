@@ -15,6 +15,7 @@ const ROOT = __dirname;
 let ORIGIN = 'http://127.0.0.1:8133';
 const PUBLIC = 'https://degreesteps.com';
 const OUTPUT = path.join(ROOT, 'outputs/research/browser');
+const KEYBOARD_PAGES = new WeakSet();
 const normalized = value => String(value).replace(/\s+/g, ' ').trim();
 const reportPath = report => `/research/${report.slug}/`;
 const dataPath = (report, format) => `/research/data/${report.dataset.id}.${format}`;
@@ -199,6 +200,19 @@ async function navigate(page, pathname) {
   await responsive(page, pathname);
 }
 
+async function activate(page, control) {
+  assert(await control.isVisible(), 'The navigation or disclosure control must be visible before activation.');
+  if (KEYBOARD_PAGES.has(page)) {
+    // Native keyboard activation remains available when page JavaScript and
+    // the rAF callbacks used by mouse actionability checks are disabled.
+    await control.focus();
+    assert(await control.evaluate(element => element.ownerDocument.activeElement === element), 'The native control receives keyboard focus.');
+    await control.press('Enter');
+  } else {
+    await control.click();
+  }
+}
+
 async function responsive(page, pathname) {
   const sizes = await page.evaluate(() => ({viewport: innerWidth, body: document.body.scrollWidth, document: document.documentElement.scrollWidth}));
   assert(sizes.document <= sizes.viewport + 1 && sizes.body <= sizes.viewport + 1, `${pathname} must fit the viewport: ${JSON.stringify(sizes)}`);
@@ -271,7 +285,7 @@ async function reportContent(page, report, {downloads = false, device = 'no-js'}
       assert(horizontalOverlap <= 1 || verticalOverlap <= 1, 'Chart label and value text must not overlap: ' + row[dataset.chart.labelKey]);
     }
   }
-  await chart.getByRole('link', {name: 'Read the data table', exact: true}).click();
+  await activate(page, chart.getByRole('link', {name: 'Read the data table', exact: true}));
   await page.waitForURL(ORIGIN + pathname + '#data');
   assert(await table.isVisible(), 'The semantic data table is readable without a script.');
   assert((await table.locator('caption').innerText()).includes(dataset.title));
@@ -310,14 +324,14 @@ async function reportContent(page, report, {downloads = false, device = 'no-js'}
   for (const [id, paragraphs] of [['methods', report.methods], ['limitations', report.limitations]]) {
     const detail = page.locator(`#${id}`);
     assert.equal(await detail.evaluate(element => element.tagName), 'DETAILS', 'Methods and limitations use native, script-free disclosure.');
-    await detail.locator('summary').click();
+    await activate(page, detail.locator('summary'));
     assert.equal(await detail.evaluate(element => element.open), true);
     for (const item of paragraphs) assert((await detail.innerText()).includes(paragraph(item)), 'The disclosure contains the full reviewed explanation.');
   }
   for (const source of report.sources) {
     const citation = page.locator(`.research-citations a[href="#source-${source.id}"]`).first();
     assert(await citation.count(), 'Each source has an inline citation.');
-    await citation.click();
+    await activate(page, citation);
     await page.waitForURL(ORIGIN + pathname + '#source-' + source.id);
     const entry = page.locator(`#source-${source.id}`);
     assert(await entry.isVisible(), 'The citation resolves to its visible original-source entry.');
@@ -332,7 +346,7 @@ async function reportContent(page, report, {downloads = false, device = 'no-js'}
     const link = page.locator(`#downloads a[download][href="${dataPath(report, format)}"]`);
     assert(await link.isVisible(), 'Readers can download ' + format.toUpperCase() + ' directly.');
     if (downloads) {
-      const [download] = await Promise.all([page.waitForEvent('download'), link.click()]);
+      const [download] = await Promise.all([page.waitForEvent('download'), activate(page, link)]);
       assert.equal(await download.failure(), null, 'The real download completes.');
       assert.equal(download.suggestedFilename(), `${dataset.id}.${format}`);
       checkExport(report, format, await fs.readFile(await download.path(), 'utf8'));
@@ -369,6 +383,7 @@ async function reportContent(page, report, {downloads = false, device = 'no-js'}
       const context = await browser.newContext({viewport, javaScriptEnabled, serviceWorkers: 'block', acceptDownloads: true});
       await mount(context, device, events, downloadServer.paths);
       const page = await context.newPage();
+      if (!javaScriptEnabled) KEYBOARD_PAGES.add(page);
       page.setDefaultTimeout(15000);
       page.on('pageerror', error => errors.push({device, message: error.message}));
       page.on('response', response => {if (response.status() >= 400) failures.push({device, status: response.status(), url: response.url()});});
@@ -383,14 +398,14 @@ async function reportContent(page, report, {downloads = false, device = 'no-js'}
             if (location === 'the public header') {
               const menu = page.locator('header[data-ds-header] button[aria-expanded]');
               if (await menu.isVisible()) {
-                await menu.click();
+                await activate(page, menu);
                 assert.equal(await menu.getAttribute('aria-expanded'), 'true', 'The phone menu opens before choosing Research.');
                 await responsive(page, pathname + ' with the navigation open');
               }
             }
             const discovery = page.locator(selector).first();
             assert(await discovery.isVisible(), 'Research is discoverable from ' + location);
-            await discovery.click();
+            await activate(page, discovery);
             await page.waitForURL(ORIGIN + '/research/');
             assert.equal(await page.locator('.research-report-card').count(), reports.length);
             journeys++; console.log(`PASS ${device} research discovery from ${location}`);
@@ -398,13 +413,13 @@ async function reportContent(page, report, {downloads = false, device = 'no-js'}
         }
         await hub(page, reports);
         if (['desktop', 'phone'].includes(device)) await page.screenshot({path: path.join(OUTPUT, `hub-${device}.png`), fullPage: true});
-        await page.getByRole('link', {name: 'Our publication standards', exact: true}).click();
+        await activate(page, page.getByRole('link', {name: 'Our publication standards', exact: true}));
         await page.waitForURL(ORIGIN + '/research/methodology/');
         await methodology(page);
         journeys++; console.log(`PASS ${device} research hub and publication standards`);
         for (const report of reports) {
           await hub(page, reports);
-          await page.getByRole('link', {name: report.title, exact: true}).click();
+          await activate(page, page.getByRole('link', {name: report.title, exact: true}));
           await page.waitForURL(ORIGIN + reportPath(report));
           await reportContent(page, report, {downloads: ['desktop', 'phone'].includes(device), device});
           if (['desktop', 'phone'].includes(device)) {
