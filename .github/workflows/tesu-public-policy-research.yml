@@ -1,0 +1,204 @@
+# Temporary read-only discovery; keep only on codex/tesu-public-policy-research-nov29.
+name: Public TESU CLEP policy research
+on:
+  push:
+    branches: ['codex/tesu-public-policy-research-nov29']
+permissions: {}
+concurrency:
+  group: tesu-public-policy-research-nov29
+  cancel-in-progress: false
+jobs:
+  discover:
+    if: >-
+      github.repository == 'jeremyc3434/DegreeSteps' &&
+      github.ref == 'refs/heads/codex/tesu-public-policy-research-nov29' &&
+      github.event.deleted == false &&
+      github.event.forced == false &&
+      github.event.head_commit.id == github.sha &&
+      github.event.head_commit.message == 'Inspect public TESU CLEP policy sources'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: 24
+      - name: Discover public College Board policy sources without executing them
+        env:
+          TESU_POLICY_RESEARCH_EXECUTE: '1'
+        run: |
+          node --input-type=module <<'TESU_READONLY_RESEARCH'
+          /** Public-source discovery only. Never evaluates a downloaded script or contacts a student/provider account. */
+          import assert from 'node:assert/strict';
+          import {createHash} from 'node:crypto';
+          import {mkdir,readFile,writeFile} from 'node:fs/promises';
+          import {resolve} from 'node:path';
+          
+          export const configuration=Object.freeze({
+            repository:'jeremyc3434/DegreeSteps',
+            ref:'refs/heads/codex/tesu-public-policy-research-nov29',
+            message:'Inspect public TESU CLEP policy sources',
+            seed:'https://clep.collegeboard.org/college-credit-policy/thomas-edison-state-university',
+            allowedHosts:Object.freeze(['clep.collegeboard.org']),
+            maxRequests:12,
+            maxTotalBytes:8*1024*1024,
+            maxResponseBytes:4*1024*1024,
+            requestTimeoutMs:20000,
+            maxRedirects:2,
+            maxCandidates:60,
+            outputDirectory:'tesu-public-policy-research'
+          });
+          const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
+          const harmlessQueryNames=new Set(['v','ver','version','hash','t','cb','delta','language','theme','include','scope','_']);
+          const sensitiveName=/(?:api.?key|secret|password|passwd|authorization|access.?token|auth.?token|credential|session|signature|bearer)/i;
+          const endpointWord=/(?:api|policy|policies|clep|credit|college|institut|search|graphql)/i;
+          function publicURL(value,base=configuration.seed){
+            try{
+              const url=new URL(value,base);
+              if(url.protocol!=='https:'||url.username||url.password||url.port||url.hash||url.href.length>2000)return null;
+              if([...url.searchParams.keys()].some(name=>sensitiveName.test(name)))return null;
+              return url;
+            }catch{return null;}
+          }
+          function fetchableURL(value,kind,base){
+            const url=publicURL(value,base);if(!url||!configuration.allowedHosts.includes(url.hostname))return null;
+            if([...url.searchParams.keys()].some(name=>!harmlessQueryNames.has(name)))return null;
+            if(kind==='policy'&&url.pathname.replace(/\/$/,'')!==new URL(configuration.seed).pathname)return null;
+            if(kind==='script'&&!/\.m?js$/i.test(url.pathname))return null;
+            return url;
+          }
+          function candidateURL(value,base){
+            let url;try{url=new URL(value,base);}catch{return null;}
+            if(url.protocol!=='https:'||url.username||url.password||url.port||url.href.length>2000)return null;
+            // Candidate endpoints are observations only. Never send their query strings
+            // or fetch another authority without a separate reviewed allowlist update.
+            return url.origin+url.pathname.replace(/\/(?:token|secret|api[-_]?key)\/[^/]+/gi,'/[redacted]');
+          }
+          function quotedValues(body){
+            const values=[];
+            for(const match of body.matchAll(/["'`]([^"'`\r\n<>]{1,2000})["'`]/g))values.push(match[1].replaceAll('\\/','/').replaceAll('&amp;','&'));
+            return values;
+          }
+          function discover(body,base){
+            const scripts=new Set(),candidates=new Set(),unfetchedScripts=new Set();
+            for(const match of body.matchAll(/<script\b[^>]*\bsrc\s*=\s*["']([^"']+)["']/gi)){
+              const allowed=fetchableURL(match[1].replaceAll('&amp;','&'),'script',base);
+              if(allowed)scripts.add(allowed.href);
+              else{const safe=candidateURL(match[1],base);if(safe)unfetchedScripts.add(safe);}
+            }
+            for(const value of quotedValues(body)){
+              if(!/^(?:https:\/\/|\/|\.\.?\/)/i.test(value))continue;
+              const allowed=fetchableURL(value,'script',base);
+              if(allowed)scripts.add(allowed.href);
+              const candidate=candidateURL(value,base);
+              if(candidate&&endpointWord.test(candidate)&&!/[.](?:png|jpe?g|gif|svg|woff2?|css)$/i.test(new URL(candidate).pathname))candidates.add(candidate);
+              if(!allowed&&candidate&&/\.m?js$/i.test(new URL(candidate).pathname))unfetchedScripts.add(candidate);
+            }
+            const score=value=>/policy|credit|clep|college|search|app|main/i.test(value)?0:/vendor|jquery|analytics|drupal/i.test(value)?2:1;
+            return{scripts:[...scripts].sort((a,b)=>score(a)-score(b)||a.localeCompare(b)),candidates:[...candidates].slice(0,configuration.maxCandidates),unfetchedScripts:[...unfetchedScripts].slice(0,configuration.maxCandidates)};
+          }
+          function extracts(body){
+            // Three short literal labels are at most 24 words per fetched source. A match
+            // in application code is never treated as an institution-specific award.
+            return['Thomas Edison State University','Loading Clep Policy Search App...','Introductory Sociology','Principles of Marketing','Minimum Score For Credit']
+              .filter(value=>body.includes(value)).slice(0,3).map(text=>({text,scope:'literal source text only; no receiving award inferred'}));
+          }
+          export async function checkExecutionGuard(env=process.env,read=readFile){
+            assert.equal(env.GITHUB_REPOSITORY,configuration.repository,'Wrong repository');
+            assert.equal(env.GITHUB_REF,configuration.ref,'Wrong branch');
+            assert.equal(env.GITHUB_EVENT_NAME,'push','Only the reviewed push trigger is supported');
+            assert.match(env.GITHUB_SHA||'',/^[a-f0-9]{40}$/,'Invalid triggering commit');
+            const event=JSON.parse(await read(env.GITHUB_EVENT_PATH,'utf8'));
+            assert.equal(event.deleted,false,'Deleted branch is not a research request');
+            assert.equal(event.forced,false,'Force pushes are not a research request');
+            assert.equal(event.head_commit?.id,env.GITHUB_SHA,'Unexpected event head');
+            assert.equal(event.head_commit?.message,configuration.message,'Unexpected exact commit message');
+            assert.equal(event.repository?.full_name,configuration.repository,'Unexpected event repository');
+          }
+          export async function inspectPublicPolicy({fetchImpl=fetch,now=()=>new Date().toISOString()}={}){
+            const state={startedOn:now(),requests:0,bytes:0,responses:[],candidates:new Map(),unfetchedScripts:new Map(),stopped:null};
+            const visited=new Set(),queue=[{url:configuration.seed,kind:'policy',discoveredFrom:null}];
+            async function get(item){
+              let url=fetchableURL(item.url,item.kind,item.url);assert(url,'Only reviewed public source URLs can be fetched');
+              for(let redirects=0;redirects<=configuration.maxRedirects;redirects++){
+                if(state.requests>=configuration.maxRequests){state.stopped='request-limit';return null;}
+                state.requests++;
+                const response=await fetchImpl(url.href,{method:'GET',redirect:'manual',credentials:'omit',signal:AbortSignal.timeout(configuration.requestTimeoutMs),headers:{Accept:item.kind==='policy'?'text/html':'text/javascript, application/javascript, text/plain','User-Agent':'DegreeSteps public catalog research (read-only; no student data)'}});
+                if([301,302,303,307,308].includes(response.status)){
+                  const next=fetchableURL(response.headers.get('location'),item.kind,url.href);
+                  await response.body?.cancel();
+                  state.responses.push({url:url.href,kind:item.kind,status:response.status,redirectTo:next?.href??null,redirectAccepted:Boolean(next),bytes:0});
+                  if(!next||redirects===configuration.maxRedirects)return null;
+                  url=next;continue;
+                }
+                const type=response.headers.get('content-type')||'';
+                if(!/^(?:text\/(?:html|javascript|plain)|application\/(?:javascript|x-javascript|json))(?:\s*;|$)/i.test(type)){
+                  await response.body?.cancel();state.responses.push({url:url.href,kind:item.kind,status:response.status,contentType:type.slice(0,120),bytes:0,notRead:'unsupported-content-type'});return null;
+                }
+                const length=response.headers.get('content-length');
+                if(/^\d+$/.test(length||'')&&Number(length)>Math.min(configuration.maxResponseBytes,configuration.maxTotalBytes-state.bytes)){
+                  await response.body?.cancel();state.stopped='byte-limit';state.responses.push({url:url.href,kind:item.kind,status:response.status,bytes:0,notRead:'declared-content-length-exceeds-budget'});return null;
+                }
+                const chunks=[];let size=0;
+                for await(const part of response.body||[]){
+                  size+=part.byteLength;state.bytes+=part.byteLength;
+                  if(size>configuration.maxResponseBytes||state.bytes>configuration.maxTotalBytes){state.stopped='byte-limit';throw Error('Public source byte limit reached');}
+                  chunks.push(Buffer.from(part));
+                }
+                const bytes=Buffer.concat(chunks),digest=hash(bytes),text=bytes.toString('utf8');
+                const record={url:url.href,kind:item.kind,discoveredFrom:item.discoveredFrom,status:response.status,contentType:type.slice(0,120),bytes:bytes.length,decodedResponseBodySha256:digest,bodyRetention:'not retained; hashed and inspected in memory only',literalExtracts:extracts(text),fetchedOn:now()};
+                state.responses.push(record);
+                if(response.ok)return{record,text};return null;
+              }
+              return null;
+            }
+            while(queue.length&&state.requests<configuration.maxRequests&&state.bytes<configuration.maxTotalBytes){
+              const item=queue.shift();if(visited.has(item.url))continue;visited.add(item.url);
+              let result;
+              try{result=await get(item);}catch(error){
+                // Keep credentials, response bodies and arbitrary exception strings out
+                // of the job log. Limits and public URL metadata are enough to diagnose.
+                state.responses.push({url:item.url,kind:item.kind,error:state.stopped||'fetch-failed',errorClass:['AbortError','TimeoutError'].includes(error.name)?error.name:'Error'});
+                if(state.stopped)break;continue;
+              }
+              if(!result){if(state.stopped)break;continue;}
+              const found=discover(result.text,result.record.url);
+              for(const candidate of found.candidates)if(state.candidates.size<configuration.maxCandidates)state.candidates.set(candidate,{url:candidate,queryOmitted:true,discoveredFrom:result.record.url,fetched:false,authorityAllowed:configuration.allowedHosts.includes(new URL(candidate).hostname)});
+              for(const script of found.unfetchedScripts)if(state.unfetchedScripts.size<configuration.maxCandidates)state.unfetchedScripts.set(script,{url:script,queryOmitted:true,discoveredFrom:result.record.url,fetched:false,reason:'outside explicit script allowlist or query rules'});
+              const pending=new Set(queue.map(entry=>entry.url));
+              for(const url of found.scripts)if(!visited.has(url)&&!pending.has(url)&&queue.length<configuration.maxRequests*2){queue.push({url,kind:'script',discoveredFrom:result.record.url});pending.add(url);}
+            }
+            const report={
+              kind:'tesu-public-clep-policy-discovery',version:1,startedOn:state.startedOn,completedOn:now(),
+              sourceSeed:configuration.seed,allowedHosts:configuration.allowedHosts,
+              requestCount:state.requests,decodedResponseBodyBytes:state.bytes,
+              limits:{requests:configuration.maxRequests,totalBytes:configuration.maxTotalBytes,responseBytes:configuration.maxResponseBytes,timeoutMs:configuration.requestTimeoutMs,redirects:configuration.maxRedirects},
+              stopReason:state.stopped||(queue.length?'request-limit':'queue-complete'),
+              responses:state.responses,endpointCandidates:[...state.candidates.values()],unfetchedScriptCandidates:[...state.unfetchedScripts.values()],
+              receivingAwardsApproved:0,numericTesuScoreEstablished:false,studentDataIncluded:false,
+              constraints:'GET only; no authorization, cookies, GitHub API calls, provider account access, downloaded-code execution, source approval, publication or deployment. Raw source bodies are not retained. API candidates require a separately reviewed next stage. Stream reading stops at the byte limit; one returned stream chunk may already exceed it.'
+            };
+            report.omittedCandidateCount=0;
+            while(Buffer.byteLength(JSON.stringify(report))>96*1024&&(report.endpointCandidates.length||report.unfetchedScriptCandidates.length)){
+              if(report.unfetchedScriptCandidates.length)report.unfetchedScriptCandidates.pop();else report.endpointCandidates.pop();
+              report.omittedCandidateCount++;
+            }
+            assert(Buffer.byteLength(JSON.stringify(report))<=128*1024,'Bounded metadata log is required');
+            return report;
+          }
+          if(process.env.TESU_POLICY_RESEARCH_EXECUTE==='1'){
+            await checkExecutionGuard();
+            const directory=resolve(configuration.outputDirectory);await mkdir(directory,{recursive:true});
+            const report=await inspectPublicPolicy();
+            await writeFile(resolve(directory,'discovery.json'),JSON.stringify(report,null,2)+'\n');
+            const log=JSON.stringify(report);assert(Buffer.byteLength(log)<=128*1024,'Research log exceeds bound');
+            console.log('TESU_PUBLIC_RESEARCH_JSON '+log);
+          }
+          TESU_READONLY_RESEARCH
+      - name: Retain the bounded public-source discovery receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: tesu-public-policy-research
+          path: tesu-public-policy-research/discovery.json
+          if-no-files-found: ignore
+          retention-days: 7
