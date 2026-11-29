@@ -129,7 +129,7 @@ test('the worksheet reports failed saves and shows actual finished progress inst
   try{const {state}=fixture();Workspace.render({state,entry:entry(state),saved:false});const title=nodes.get('sheet-titlebar').innerHTML,summary=nodes.get('sheet-summary').innerHTML;
     assert.match(title,/role="alert">Changes could not be saved/);assert.doesNotMatch(title,/>Changes saved</);assert.match(title,/data-starter-action="suggestions"[^>]*>Find courses/);
     assert.match(summary,/9 of 12 credits outlined/);assert.match(summary,/aria-label="Course credits finished" aria-valuenow="0"/);assert.match(summary,/style="width:0%"/);
-    Workspace.render({state,entry:entry(state),saved:true});assert.match(nodes.get('sheet-titlebar').innerHTML,/>Changes saved</);
+    Workspace.render({state,entry:entry(state),saved:true});assert.match(nodes.get('sheet-titlebar').innerHTML,/<span id="sheet-save"[^>]* hidden><\/span>/);assert.doesNotMatch(nodes.get('sheet-titlebar').innerHTML,/>Changes saved</);
     assert.doesNotMatch(nodes.get('sheet-context').innerHTML,/data-starter-action="report"/);state.templateOrigin={kind:'community-starter',id:'public-123',revision:1,seed:false};Workspace.render({state,entry:entry(state),saved:true});assert.match(nodes.get('sheet-context').innerHTML,/data-starter-action="report">Report this starting point/);
   }finally{global.document=previous;}
 });
