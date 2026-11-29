@@ -228,7 +228,8 @@ async function reviewStudentDraft(page,{content=studentPaper,paused=false}={}){
 }
 async function decideUnsaved(page,accept,action){
   const waiting=page.waitForEvent('dialog'),trigger=action(),dialog=await waiting;
-  assert.equal(dialog.type(),'confirm');assert.match(dialog.message(),/unsaved changes.*discard/i);
+  const message=dialog.message(),general=/unsaved changes.*discard/i.test(message),checklist=/^Discard the unsaved checklist changes\? Your paper stays in the editor\.$/.test(message);
+  if(dialog.type()!=='confirm'||!general&&!checklist){await dialog.dismiss();await trigger;assert.fail('Unexpected unsaved-change confirmation: '+dialog.type()+' '+message);}
   await (accept?dialog.accept():dialog.dismiss());await trigger;
 }
 async function waitUntil(predicate,label){const deadline=Date.now()+8000;while(!predicate()){assert(Date.now()<deadline,label);await new Promise(resolve=>setTimeout(resolve,10));}}
