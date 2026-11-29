@@ -1,0 +1,546 @@
+{
+  "version": 1,
+  "id": "opportunity-audit-wgu-bounded-handoff-2026-11-29",
+  "checkedOn": "2026-11-29",
+  "status": "source-incomplete-research-queue",
+  "canonicalFilesChanged": [],
+  "sourceApprovalDecisions": 0,
+  "verifiedPublishedGains": 0,
+  "readOnlyCounterfactuals": true,
+  "blockedExecution": {
+    "tool": "exec_command with additional network permissions",
+    "elapsedSeconds": 2835.1,
+    "outcome": "aborted by user; no raw agreement capture written"
+  },
+  "groups": [
+    {
+      "code": "SOPH-0024",
+      "receivingCode": "D268",
+      "title": "Public Speaking",
+      "providerCourseCode": "COMM1002",
+      "providerUrl": "https://www.sophia.org/online-courses/english-and-communication/public-speaking/",
+      "currentSyllabusUrl": "https://cdn2.sophia.org/spcc_courses/362/syllabus_pdf/2b6d8d5b16810ac0394e4e3882ae9ec0.pdf",
+      "webReference": "turn1358view0",
+      "receivingAgreementId": 7112,
+      "retainedCapture": "content/source-captures/2d9765176d6e88ab.txt",
+      "status": "research-queue-not-promoted",
+      "verifiedFacts": [
+        "The live original provider page was opened November29 and lists3semester credits and70% passing score.",
+        "The provider page links the stated current syllabus URL; the syllabus was not retrieved in this audit.",
+        "The retained WGU approved agreement has exact program-scoped receiving mappings shown below."
+      ],
+      "unverifiedFacts": [
+        "Current ACE course version and recommendation start/end dates were not independently verified.",
+        "The current syllabus ACEID/provider-code binding was not independently read.",
+        "Fresh WGU agreement bytes were not captured: connector open was inaccessible; additional-network exec remained pending then was aborted."
+      ],
+      "receivingAgreementUrl": "https://marketing-api-gateway.wgu.edu/partner/v1/public/partner-agreement/7112",
+      "retainedCaptureSha256": "2d9765176d6e88abace4842e0c371e12c0bf42cb5b4dabfcf0679711c6a1f2b0",
+      "agreementRecordVersion": 190,
+      "agreementPublished": true,
+      "agreementStatus": "APPROVED",
+      "witnesses": [
+        {
+          "modelId": "curriculum-wgu-catalog-94e68cf7b91dec17",
+          "title": "Healthcare Administration \u2013 B.S.",
+          "canonicalPath": "content/pathway-kits/wgu/programs/healthcare-administration-bs.json",
+          "requirementId": "bsha-introduction-to-communication-connecting-with-others",
+          "receivingCode": "D268",
+          "receivingCredits": 3,
+          "creditSystem": "competency-unit",
+          "programId": 212,
+          "agreementSourceId": "wgu-bsha-sophia-7112-v190",
+          "pathwayId": 71122979,
+          "mappingId": 24653030075,
+          "partnerCourse": "*COMM1002 (SOPH-0024)",
+          "baselineOutsideCredits": 60,
+          "trialOutsideCredits": 63,
+          "trialGain": 3,
+          "academicCountsValid": true,
+          "policyChecksComplete": true,
+          "errorCodes": [
+            "conditional_mapping",
+            "program_research"
+          ],
+          "selectedTrialOption": "audit-only-soph-0024-bsha-introduction-to-communication-connecting-with-others",
+          "publicationReady": false,
+          "witnessType": "In-memory conditional academic feasibility only; not a source-reviewed option, patch or publication witness."
+        },
+        {
+          "modelId": "curriculum-wgu-catalog-4431e5205a7d441a",
+          "title": "Supply Chain and Operations Management \u2013 B.S.",
+          "canonicalPath": "content/pathway-kits/wgu/programs/supply-chain-and-operations-management-bs.json",
+          "requirementId": "bsscom-introduction-to-communication-connecting-with-others",
+          "receivingCode": "D268",
+          "receivingCredits": 3,
+          "creditSystem": "competency-unit",
+          "programId": 239,
+          "agreementSourceId": "wgu-bsscom-sophia-7112-v190",
+          "pathwayId": 71122979,
+          "mappingId": 24653030079,
+          "partnerCourse": "*COMM1002 (SOPH-0024)",
+          "baselineOutsideCredits": 58,
+          "trialOutsideCredits": 61,
+          "trialGain": 3,
+          "academicCountsValid": true,
+          "policyChecksComplete": true,
+          "errorCodes": [
+            "conditional_mapping",
+            "program_research"
+          ],
+          "selectedTrialOption": "audit-only-soph-0024-bsscom-introduction-to-communication-connecting-with-others",
+          "publicationReady": false,
+          "witnessType": "In-memory conditional academic feasibility only; not a source-reviewed option, patch or publication witness."
+        },
+        {
+          "modelId": "curriculum-wgu-catalog-93e0bd6d0c7171ac",
+          "title": "Project Management \u2013 B.S.",
+          "canonicalPath": "content/pathway-kits/wgu/programs/project-management-bs.json",
+          "requirementId": "bspm-introduction-to-communication-connecting-with-others",
+          "receivingCode": "D268",
+          "receivingCredits": 3,
+          "creditSystem": "competency-unit",
+          "programId": 243,
+          "agreementSourceId": "wgu-bspm-sophia-7112-v190",
+          "pathwayId": 71122979,
+          "mappingId": 24653030078,
+          "partnerCourse": "*COMM1002 (SOPH-0024)",
+          "baselineOutsideCredits": 60,
+          "trialOutsideCredits": 63,
+          "trialGain": 3,
+          "academicCountsValid": true,
+          "policyChecksComplete": true,
+          "errorCodes": [
+            "conditional_mapping",
+            "program_research"
+          ],
+          "selectedTrialOption": "audit-only-soph-0024-bspm-introduction-to-communication-connecting-with-others",
+          "publicationReady": false,
+          "witnessType": "In-memory conditional academic feasibility only; not a source-reviewed option, patch or publication witness."
+        }
+      ],
+      "possibleGainAcrossSeparatePlans": 9,
+      "gainMeaning": "Sum of one-source, one-course hypothetical gains across separate degree plans; not one student\u2019s credit basket and not a verified published improvement.",
+      "proposedFieldDeltas": [
+        "Register independent original-provider evidence and exact current version/window in a NEW dated WGU Sophia identity review packet.",
+        "Use the existing WGU promotion loader to join that verified identity to the exact retained/current agreement mapping and program.",
+        "Add the resulting option to the named canonical requirement; preserve existing historical provider identities.",
+        "Rebuild and require an actual complete published baseline with gain, all academic rules unchanged, after independent fact review."
+      ],
+      "remainingValidationGates": [
+        "conditional_mapping",
+        "program_research"
+      ],
+      "validationInterpretation": "Academic credit counts and modeled policy checks pass. The recorded conditional_mapping and any program_research errors remain because the trial has no reviewed current source identity and no final promotion. This is not a publication-ready result."
+    },
+    {
+      "code": "SOPH-0009",
+      "receivingCode": "D246",
+      "title": "Visual Communications",
+      "providerCourseCode": "COMM1005",
+      "providerUrl": "https://www.sophia.org/online-courses/english-and-communication/visual-communications/",
+      "currentSyllabusUrl": "https://cdn2.sophia.org/spcc_courses/291/syllabus_pdf/2bcf41edecb1bc179a1294f47fc89a78.pdf",
+      "webReference": "turn1358view1",
+      "receivingAgreementId": 7110,
+      "retainedCapture": "content/source-captures/186d4e3a3fda7a15.txt",
+      "status": "research-queue-not-promoted",
+      "verifiedFacts": [
+        "The live original provider page was opened November29 and lists3semester credits and70% passing score.",
+        "The provider page links the stated current syllabus URL; the syllabus was not retrieved in this audit.",
+        "The retained WGU approved agreement has exact program-scoped receiving mappings shown below."
+      ],
+      "unverifiedFacts": [
+        "Current ACE course version and recommendation start/end dates were not independently verified.",
+        "The current syllabus ACEID/provider-code binding was not independently read.",
+        "Fresh WGU agreement bytes were not captured: connector open was inaccessible; additional-network exec remained pending then was aborted."
+      ],
+      "receivingAgreementUrl": "https://marketing-api-gateway.wgu.edu/partner/v1/public/partner-agreement/7110",
+      "retainedCaptureSha256": "186d4e3a3fda7a1507b66792e79edf038eea0a0195b5f9defde9cfaf0d1b0d4f",
+      "agreementRecordVersion": 236,
+      "agreementPublished": true,
+      "agreementStatus": "APPROVED",
+      "witnesses": [
+        {
+          "modelId": "curriculum-wgu-catalog-d734fb4b04eded7c",
+          "title": "Information Technology",
+          "canonicalPath": "content/pathway-kits/wgu/programs/information-technology.json",
+          "requirementId": "bsit-influential-communication-through-visual-design-and-storytelling",
+          "receivingCode": "D246",
+          "receivingCredits": 3,
+          "creditSystem": "competency-unit",
+          "programId": 250,
+          "agreementSourceId": "wgu-bsit-sophia-7110-v236",
+          "pathwayId": 246530640,
+          "mappingId": 24653001495,
+          "partnerCourse": "*COMM1005 (SOPH-0009)(formerly VisComm1001)",
+          "baselineOutsideCredits": 47,
+          "trialOutsideCredits": 50,
+          "trialGain": 3,
+          "academicCountsValid": true,
+          "policyChecksComplete": true,
+          "errorCodes": [
+            "conditional_mapping"
+          ],
+          "selectedTrialOption": "audit-only-soph-0009-bsit-influential-communication-through-visual-design-and-storytelling",
+          "publicationReady": false,
+          "witnessType": "In-memory conditional academic feasibility only; not a source-reviewed option, patch or publication witness."
+        },
+        {
+          "modelId": "curriculum-wgu-bs-data-analytics-reviewed",
+          "title": "Data Analytics \u2013 B.S.",
+          "canonicalPath": "content/pathway-kits/wgu/programs/data-analytics-bs.json",
+          "requirementId": "bsda-influential-communication-through-visual-design-and-storytelling",
+          "receivingCode": "D246",
+          "receivingCredits": 3,
+          "creditSystem": "competency-unit",
+          "programId": 92,
+          "agreementSourceId": "wgu-bsda-sophia-7110-v236",
+          "pathwayId": 246530640,
+          "mappingId": 24653001497,
+          "partnerCourse": "*COMM1005 (SOPH-0009)(formerly VisComm1001)",
+          "baselineOutsideCredits": 62,
+          "trialOutsideCredits": 65,
+          "trialGain": 3,
+          "academicCountsValid": true,
+          "policyChecksComplete": true,
+          "errorCodes": [
+            "conditional_mapping"
+          ],
+          "selectedTrialOption": "audit-only-soph-0009-bsda-influential-communication-through-visual-design-and-storytelling",
+          "publicationReady": false,
+          "witnessType": "In-memory conditional academic feasibility only; not a source-reviewed option, patch or publication witness."
+        },
+        {
+          "modelId": "curriculum-wgu-bs-cloud-network-engineering-general-reviewed",
+          "title": "Cloud and Network Engineering \u2013 B.S. (General)",
+          "canonicalPath": "content/pathway-kits/wgu/programs/cloud-network-engineering-general-bs.json",
+          "requirementId": "bscne-influential-communication-through-visual-design-and-storytelling",
+          "receivingCode": "D246",
+          "receivingCredits": 3,
+          "creditSystem": "competency-unit",
+          "programId": 246,
+          "agreementSourceId": "wgu-bscne-sophia-7110-v236",
+          "pathwayId": 246530640,
+          "mappingId": 24653001498,
+          "partnerCourse": "*COMM1005 (SOPH-0009)(formerly VisComm1001)",
+          "baselineOutsideCredits": 34,
+          "trialOutsideCredits": 37,
+          "trialGain": 3,
+          "academicCountsValid": true,
+          "policyChecksComplete": true,
+          "errorCodes": [
+            "conditional_mapping"
+          ],
+          "selectedTrialOption": "audit-only-soph-0009-bscne-influential-communication-through-visual-design-and-storytelling",
+          "publicationReady": false,
+          "witnessType": "In-memory conditional academic feasibility only; not a source-reviewed option, patch or publication witness."
+        },
+        {
+          "modelId": "curriculum-wgu-bs-cloud-network-engineering-aws-reviewed",
+          "title": "Cloud and Network Engineering \u2013 B.S. (Amazon Web Services)",
+          "canonicalPath": "content/pathway-kits/wgu/programs/cloud-network-engineering-aws-bs.json",
+          "requirementId": "bscneaws-influential-communication-through-visual-design-and-storytelling",
+          "receivingCode": "D246",
+          "receivingCredits": 3,
+          "creditSystem": "competency-unit",
+          "programId": 247,
+          "agreementSourceId": "wgu-bscneaws-sophia-7110-v236",
+          "pathwayId": 246530640,
+          "mappingId": 24653001499,
+          "partnerCourse": "*COMM1005 (SOPH-0009)(formerly VisComm1001)",
+          "baselineOutsideCredits": 34,
+          "trialOutsideCredits": 37,
+          "trialGain": 3,
+          "academicCountsValid": true,
+          "policyChecksComplete": true,
+          "errorCodes": [
+            "conditional_mapping"
+          ],
+          "selectedTrialOption": "audit-only-soph-0009-bscneaws-influential-communication-through-visual-design-and-storytelling",
+          "publicationReady": false,
+          "witnessType": "In-memory conditional academic feasibility only; not a source-reviewed option, patch or publication witness."
+        },
+        {
+          "modelId": "curriculum-wgu-bs-cloud-network-engineering-cisco-reviewed",
+          "title": "Cloud and Network Engineering \u2013 B.S. (Cisco)",
+          "canonicalPath": "content/pathway-kits/wgu/programs/cloud-network-engineering-cisco-bs.json",
+          "requirementId": "bscnecis-influential-communication-through-visual-design-and-storytelling",
+          "receivingCode": "D246",
+          "receivingCredits": 3,
+          "creditSystem": "competency-unit",
+          "programId": 248,
+          "agreementSourceId": "wgu-bscnecis-sophia-7110-v236",
+          "pathwayId": 246530640,
+          "mappingId": 24653001500,
+          "partnerCourse": "*COMM1005 (SOPH-0009)(formerly VisComm1001)",
+          "baselineOutsideCredits": 34,
+          "trialOutsideCredits": 37,
+          "trialGain": 3,
+          "academicCountsValid": true,
+          "policyChecksComplete": true,
+          "errorCodes": [
+            "conditional_mapping"
+          ],
+          "selectedTrialOption": "audit-only-soph-0009-bscnecis-influential-communication-through-visual-design-and-storytelling",
+          "publicationReady": false,
+          "witnessType": "In-memory conditional academic feasibility only; not a source-reviewed option, patch or publication witness."
+        },
+        {
+          "modelId": "curriculum-wgu-bs-cloud-network-engineering-azure-reviewed",
+          "title": "Cloud and Network Engineering \u2013 B.S. (Microsoft Azure)",
+          "canonicalPath": "content/pathway-kits/wgu/programs/cloud-network-engineering-azure-bs.json",
+          "requirementId": "bscneazr-influential-communication-through-visual-design-and-storytelling",
+          "receivingCode": "D246",
+          "receivingCredits": 3,
+          "creditSystem": "competency-unit",
+          "programId": 249,
+          "agreementSourceId": "wgu-bscneazr-sophia-7110-v236",
+          "pathwayId": 246530640,
+          "mappingId": 24653001501,
+          "partnerCourse": "*COMM1005 (SOPH-0009)(formerly VisComm1001)",
+          "baselineOutsideCredits": 34,
+          "trialOutsideCredits": 37,
+          "trialGain": 3,
+          "academicCountsValid": true,
+          "policyChecksComplete": true,
+          "errorCodes": [
+            "conditional_mapping"
+          ],
+          "selectedTrialOption": "audit-only-soph-0009-bscneazr-influential-communication-through-visual-design-and-storytelling",
+          "publicationReady": false,
+          "witnessType": "In-memory conditional academic feasibility only; not a source-reviewed option, patch or publication witness."
+        }
+      ],
+      "possibleGainAcrossSeparatePlans": 18,
+      "gainMeaning": "Sum of one-source, one-course hypothetical gains across separate degree plans; not one student\u2019s credit basket and not a verified published improvement.",
+      "proposedFieldDeltas": [
+        "Register independent original-provider evidence and exact current version/window in a NEW dated WGU Sophia identity review packet.",
+        "Use the existing WGU promotion loader to join that verified identity to the exact retained/current agreement mapping and program.",
+        "Add the resulting option to the named canonical requirement; preserve existing historical provider identities.",
+        "Rebuild and require an actual complete published baseline with gain, all academic rules unchanged, after independent fact review."
+      ],
+      "remainingValidationGates": [
+        "conditional_mapping"
+      ],
+      "validationInterpretation": "Academic credit counts and modeled policy checks pass. The recorded conditional_mapping and any program_research errors remain because the trial has no reviewed current source identity and no final promotion. This is not a publication-ready result."
+    },
+    {
+      "code": "SOPH-0023",
+      "receivingCode": "E004",
+      "title": "Introduction to Information Technology",
+      "providerCourseCode": "CS1001",
+      "providerUrl": "https://www.sophia.org/online-courses/computer-science-and-it/introduction-to-information-technology/",
+      "currentSyllabusUrl": "https://cdn2.sophia.org/spcc_courses/327/syllabus_pdf/e2f99fdbba06a5aebe19e1a43673edc0.pdf",
+      "webReference": "turn1358view2",
+      "receivingAgreementId": 7110,
+      "retainedCapture": "content/source-captures/186d4e3a3fda7a15.txt",
+      "status": "research-queue-not-promoted",
+      "verifiedFacts": [
+        "The live original provider page was opened November29 and lists3semester credits and70% passing score.",
+        "The provider page links the stated current syllabus URL; the syllabus was not retrieved in this audit.",
+        "The retained WGU approved agreement has exact program-scoped receiving mappings shown below."
+      ],
+      "unverifiedFacts": [
+        "Current ACE course version and recommendation start/end dates were not independently verified.",
+        "The current syllabus ACEID/provider-code binding was not independently read.",
+        "Fresh WGU agreement bytes were not captured: connector open was inaccessible; additional-network exec remained pending then was aborted."
+      ],
+      "receivingAgreementUrl": "https://marketing-api-gateway.wgu.edu/partner/v1/public/partner-agreement/7110",
+      "retainedCaptureSha256": "186d4e3a3fda7a1507b66792e79edf038eea0a0195b5f9defde9cfaf0d1b0d4f",
+      "agreementRecordVersion": 236,
+      "agreementPublished": true,
+      "agreementStatus": "APPROVED",
+      "witnesses": [
+        {
+          "modelId": "curriculum-wgu-catalog-d734fb4b04eded7c",
+          "title": "Information Technology",
+          "canonicalPath": "content/pathway-kits/wgu/programs/information-technology.json",
+          "requirementId": "bsit-introduction-to-it",
+          "receivingCode": "E004",
+          "receivingCredits": 3,
+          "creditSystem": "competency-unit",
+          "programId": 250,
+          "agreementSourceId": "wgu-bsit-sophia-7110-v236",
+          "pathwayId": 246591489,
+          "mappingId": 24653001503,
+          "partnerCourse": "*CS1001 (SOPH-0023)",
+          "baselineOutsideCredits": 47,
+          "trialOutsideCredits": 50,
+          "trialGain": 3,
+          "academicCountsValid": true,
+          "policyChecksComplete": true,
+          "errorCodes": [
+            "conditional_mapping"
+          ],
+          "selectedTrialOption": "audit-only-soph-0023-bsit-introduction-to-it",
+          "publicationReady": false,
+          "witnessType": "In-memory conditional academic feasibility only; not a source-reviewed option, patch or publication witness."
+        },
+        {
+          "modelId": "curriculum-wgu-catalog-a4bbd78b1b3233b7",
+          "title": "Cybersecurity and Information Assurance",
+          "canonicalPath": "content/pathway-kits/wgu/programs/cybersecurity-and-information-assurance.json",
+          "requirementId": "bscsia-introduction-to-it",
+          "receivingCode": "E004",
+          "receivingCredits": 3,
+          "creditSystem": "competency-unit",
+          "programId": 253,
+          "agreementSourceId": "wgu-bscsia-sophia-7110-v236",
+          "pathwayId": 246591489,
+          "mappingId": 24653001509,
+          "partnerCourse": "*CS1001 (SOPH-0023)",
+          "baselineOutsideCredits": 37,
+          "trialOutsideCredits": 40,
+          "trialGain": 3,
+          "academicCountsValid": true,
+          "policyChecksComplete": true,
+          "errorCodes": [
+            "conditional_mapping",
+            "program_research"
+          ],
+          "selectedTrialOption": "audit-only-soph-0023-bscsia-introduction-to-it",
+          "publicationReady": false,
+          "witnessType": "In-memory conditional academic feasibility only; not a source-reviewed option, patch or publication witness."
+        },
+        {
+          "modelId": "curriculum-wgu-bs-cloud-network-engineering-general-reviewed",
+          "title": "Cloud and Network Engineering \u2013 B.S. (General)",
+          "canonicalPath": "content/pathway-kits/wgu/programs/cloud-network-engineering-general-bs.json",
+          "requirementId": "bscne-introduction-to-it",
+          "receivingCode": "E004",
+          "receivingCredits": 3,
+          "creditSystem": "competency-unit",
+          "programId": 246,
+          "agreementSourceId": "wgu-bscne-sophia-7110-v236",
+          "pathwayId": 246591489,
+          "mappingId": 24653001505,
+          "partnerCourse": "*CS1001 (SOPH-0023)",
+          "baselineOutsideCredits": 34,
+          "trialOutsideCredits": 37,
+          "trialGain": 3,
+          "academicCountsValid": true,
+          "policyChecksComplete": true,
+          "errorCodes": [
+            "conditional_mapping"
+          ],
+          "selectedTrialOption": "audit-only-soph-0023-bscne-introduction-to-it",
+          "publicationReady": false,
+          "witnessType": "In-memory conditional academic feasibility only; not a source-reviewed option, patch or publication witness."
+        },
+        {
+          "modelId": "curriculum-wgu-bs-cloud-network-engineering-aws-reviewed",
+          "title": "Cloud and Network Engineering \u2013 B.S. (Amazon Web Services)",
+          "canonicalPath": "content/pathway-kits/wgu/programs/cloud-network-engineering-aws-bs.json",
+          "requirementId": "bscneaws-introduction-to-it",
+          "receivingCode": "E004",
+          "receivingCredits": 3,
+          "creditSystem": "competency-unit",
+          "programId": 247,
+          "agreementSourceId": "wgu-bscneaws-sophia-7110-v236",
+          "pathwayId": 246591489,
+          "mappingId": 24653001506,
+          "partnerCourse": "*CS1001 (SOPH-0023)",
+          "baselineOutsideCredits": 34,
+          "trialOutsideCredits": 37,
+          "trialGain": 3,
+          "academicCountsValid": true,
+          "policyChecksComplete": true,
+          "errorCodes": [
+            "conditional_mapping"
+          ],
+          "selectedTrialOption": "audit-only-soph-0023-bscneaws-introduction-to-it",
+          "publicationReady": false,
+          "witnessType": "In-memory conditional academic feasibility only; not a source-reviewed option, patch or publication witness."
+        },
+        {
+          "modelId": "curriculum-wgu-bs-cloud-network-engineering-cisco-reviewed",
+          "title": "Cloud and Network Engineering \u2013 B.S. (Cisco)",
+          "canonicalPath": "content/pathway-kits/wgu/programs/cloud-network-engineering-cisco-bs.json",
+          "requirementId": "bscnecis-introduction-to-it",
+          "receivingCode": "E004",
+          "receivingCredits": 3,
+          "creditSystem": "competency-unit",
+          "programId": 248,
+          "agreementSourceId": "wgu-bscnecis-sophia-7110-v236",
+          "pathwayId": 246591489,
+          "mappingId": 24653001507,
+          "partnerCourse": "*CS1001 (SOPH-0023)",
+          "baselineOutsideCredits": 34,
+          "trialOutsideCredits": 37,
+          "trialGain": 3,
+          "academicCountsValid": true,
+          "policyChecksComplete": true,
+          "errorCodes": [
+            "conditional_mapping"
+          ],
+          "selectedTrialOption": "audit-only-soph-0023-bscnecis-introduction-to-it",
+          "publicationReady": false,
+          "witnessType": "In-memory conditional academic feasibility only; not a source-reviewed option, patch or publication witness."
+        },
+        {
+          "modelId": "curriculum-wgu-bs-cloud-network-engineering-azure-reviewed",
+          "title": "Cloud and Network Engineering \u2013 B.S. (Microsoft Azure)",
+          "canonicalPath": "content/pathway-kits/wgu/programs/cloud-network-engineering-azure-bs.json",
+          "requirementId": "bscneazr-introduction-to-it",
+          "receivingCode": "E004",
+          "receivingCredits": 3,
+          "creditSystem": "competency-unit",
+          "programId": 249,
+          "agreementSourceId": "wgu-bscneazr-sophia-7110-v236",
+          "pathwayId": 246591489,
+          "mappingId": 24653001508,
+          "partnerCourse": "*CS1001 (SOPH-0023)",
+          "baselineOutsideCredits": 34,
+          "trialOutsideCredits": 37,
+          "trialGain": 3,
+          "academicCountsValid": true,
+          "policyChecksComplete": true,
+          "errorCodes": [
+            "conditional_mapping"
+          ],
+          "selectedTrialOption": "audit-only-soph-0023-bscneazr-introduction-to-it",
+          "publicationReady": false,
+          "witnessType": "In-memory conditional academic feasibility only; not a source-reviewed option, patch or publication witness."
+        }
+      ],
+      "possibleGainAcrossSeparatePlans": 18,
+      "gainMeaning": "Sum of one-source, one-course hypothetical gains across separate degree plans; not one student\u2019s credit basket and not a verified published improvement.",
+      "proposedFieldDeltas": [
+        "Register independent original-provider evidence and exact current version/window in a NEW dated WGU Sophia identity review packet.",
+        "Use the existing WGU promotion loader to join that verified identity to the exact retained/current agreement mapping and program.",
+        "Add the resulting option to the named canonical requirement; preserve existing historical provider identities.",
+        "Rebuild and require an actual complete published baseline with gain, all academic rules unchanged, after independent fact review."
+      ],
+      "remainingValidationGates": [
+        "conditional_mapping",
+        "program_research"
+      ],
+      "validationInterpretation": "Academic credit counts and modeled policy checks pass. The recorded conditional_mapping and any program_research errors remain because the trial has no reviewed current source identity and no final promotion. This is not a publication-ready result."
+    }
+  ],
+  "blockedExistingAlternatives": [
+    {
+      "modelId": "curriculum-wgu-bs-data-analytics-reviewed",
+      "requirementId": "bsda-discrete-math-functions-and-relations",
+      "source": "Study.com Math108 / SDCM-0210",
+      "gain": 0,
+      "reason": "The source course already fills D420; substituting it into D421 fails duplicate_source. Do not count the same original course twice."
+    },
+    {
+      "modelId": "curriculum-apus-associate-of-arts-in-criminal-justice-reviewed-2026",
+      "source": "Sophia SOPH-0012",
+      "gain": 0,
+      "reason": "Current baseline already reaches the30-credit nontraditional cap; a further3-credit substitution fails alternative_cap."
+    }
+  ],
+  "tesuNotes": [
+    "Child independently found SOPH-0079 ->ACC-1020 school-submitted map, but its source version1 recommendation expired2026-10-31; current version2 lacks the retained receiving row. Do not extend the old award to the current course.",
+    "Current TESU CLEP parent policy and ACE exam identities were opened. Exact current CLEP receiving child table still returns404; primary search index reproduces old named awards but existing source audit requires a recovered current institution record before promotion.",
+    "ACE minimum recommendation50 is not a TESU-published numeric minimum; TESU current policy saysC-equivalent."
+  ],
+  "proposedCanonicalWritePathsNotCreated": [
+    "content/reuse/wgu-sophia-opportunity-identities-reviewed-2026-11-29.json",
+    "scripts/wgu-sophia-opportunity-identities.mjs"
+  ],
+  "nextBoundedAction": "Select one group, retrieve and independently review its current syllabus+ACE exhibit/window and fresh exact WGU agreement, then create one reviewed packet and a whole-plan publication witness. No further broad research in this handoff."
+}

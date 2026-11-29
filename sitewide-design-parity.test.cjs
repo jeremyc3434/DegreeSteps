@@ -701,7 +701,9 @@ const searchContracts={
   "blog/index.html": "5de55aae2cd2e2cd838f0f0d45dcc99ccc700e2022b04b6607f7d95bda12f1c4",
   "blog/plan-subscriptions-before-paying/index.html": "46b4755c2cdc0aba6bf7376357a6d89f79d650fe388fc1f58c787b410bfc01a8",
   "blog/switching-majors-with-transfer-credit/index.html": "1df1e114369154bdc2af043bf5dba6cc92ce5cd13e774dd1b2432aab90111a53",
-  "blog/what-a-75-percent-transfer-limit-means/index.html": "b1d85cf43b60eacc37b1ae8f5b1351f5e71154fb29e8bbf29746b7f6c9895cb9",
+  // The reviewed Liberty examples intentionally update this article's title and
+  // search description; its existing canonical and public route remain intact.
+  "blog/what-a-75-percent-transfer-limit-means/index.html": "0c00c4c481b8255702beddc2f624d1d11f427dcf91e8cc0ca891e643af82e51b",
   "compare/index.html": "f969b14adc2dff46cd1f6da2bd7cca4933df8199bbeb27073919e456caa1c7b3",
   "credit-sources/actfl/index.html": "049b4f2e0fafc01c4246a77d470c4e76f7af6fa1b82ca8480092b594004dd513",
   "credit-sources/aleks/index.html": "970a932c70c2964ca3850cf8fe20939b6caa1f7b142812a7a890dcde01ba998e",

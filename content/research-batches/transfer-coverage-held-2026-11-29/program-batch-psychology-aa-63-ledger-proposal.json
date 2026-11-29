@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "status": "NONPUBLISHABLE_REVIEW_PROPOSAL",
+  "modelId": "curriculum-liberty-psychology-aa-online",
+  "canonicalProgramPath": "content/pathway-kits/liberty/programs/psychology-aa-online.json",
+  "academicPublicationAllowed": false,
+  "automaticApprovals": 0,
+  "retainedSources": [
+    {
+      "path": "content/source-captures/95e647fd99130295.txt",
+      "sha256": "95e647fd991302959dfa1f806bfef9f0c04efec7fc880a1c489831e792f03b5c",
+      "claim": "Degree lists UNIV104 at0–3credits and sequence60–63; no individual waiver is established."
+    },
+    {
+      "path": "content/source-captures/55c9e594bf42cc33.txt",
+      "sha256": "55c9e594bf42cc336b55aa783243639fc48328ae9cd143d281acc003e9406590",
+      "claim": "University course block lists UNIV104 as3credits, offeredOnline."
+    }
+  ],
+  "publishedDegreeMinimumCredits": 60,
+  "publishedStudySequenceCredits": [
+    60,
+    63
+  ],
+  "proposedScheduledCredits": 63,
+  "sourceCapsToPreserve": {
+    "externalMaxCredits": 45,
+    "publishedInstitutionMinimumCredits": 15,
+    "majorInstitutionFraction": 0.25
+  },
+  "proposedAddedUniversityRow": {
+    "id": "univ-104",
+    "code": "UNIV 104",
+    "title": "Instructional Technology for Successful Online Learning",
+    "credits": 3,
+    "category": "general",
+    "institutionalOnly": true,
+    "sourceIds": [
+      "liberty-psychology-aa-online-specific-research-hold-2026-11-25-current-degree"
+    ],
+    "options": [
+      {
+        "id": "university-univ-104",
+        "provider": "University",
+        "code": "UNIV 104",
+        "title": "Instructional Technology for Successful Online Learning",
+        "credits": 3,
+        "creditSystem": "semester",
+        "evidence": "published",
+        "sourceIds": [
+          "liberty-psychology-aa-online-specific-research-hold-2026-11-25-current-degree"
+        ]
+      }
+    ]
+  },
+  "existingRequirementSum": 60,
+  "proposedRequirementSum": 63,
+  "waiverAssumed": false,
+  "newOutsideAwards": 0,
+  "notEstablished": [
+    "Whether engine degree total should be60 with3additional requiredwork units or an explicitly labeled63scheduled-credit variant.",
+    "The source-bound15fixedresidency rule versus generic25%policy must be resolved explicitly; do not inflate45outsidecap or derive47.25.",
+    "Every selected PSYC course prerequisite/level/approved-elective choice still needs whole-plan review.",
+    "Run the current strict optimizer and publication assessment after all source-credit and provider-eligibility amendments; old43/60 share is not a current witness."
+  ],
+  "implementationDecision": "Do not implement or publish a canonical63writer during this freeze. Evidence supports the added coursework only; a complete reviewed executable route has not been established."
+}

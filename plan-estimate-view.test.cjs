@@ -20,7 +20,7 @@ test('a researched estimate displays remaining instructional charges, separate s
 test('the compact fallback reuses the existing cost action and never hides omitted provider prices',()=>{
  const partial=clone(estimate);partial.status='partial-range';partial.costs.providerBreakdown.push({provider:'StraighterLine',courses:1,months:{min:1,max:1},cost:null});partial.costs.missing.push('StraighterLine course prices are not included.');
  const full=View.render(partial),compact=View.render(partial,{compact:true});
- for(const html of [full,compact]){assert.match(html,/Known charges so far/);assert.match(html,/Some selected course prices are not included/);assert.doesNotMatch(html,/Tuition, courses &amp; listed fees/);}
+ for(const html of [full,compact]){assert.match(html,/<div class="plan-estimate-heading"><span>Known charges so far<\/span>/);assert.match(html,/Some selected course prices are not included/);assert.doesNotMatch(html,/Tuition, courses &amp; listed fees/);}
  assert.match(full,/StraighterLine/);assert.match(full,/Not included/);assert.match(compact,/data-action="cost-time"/);assert(!compact.includes('<details'));
 });
 

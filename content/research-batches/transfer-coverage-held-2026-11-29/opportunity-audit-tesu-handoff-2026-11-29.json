@@ -1,0 +1,284 @@
+{
+  "kind": "tesu-transfer-opportunity-evidence-handoff",
+  "checkedOn": "2026-11-29",
+  "canonicalChanges": 0,
+  "automaticApprovals": 0,
+  "verifiedNetGainReadyToImplement": 0,
+  "scope": "Bounded handoff. No indexed extract or expired receiving award was promoted into a current planned-course award.",
+  "candidateContexts": [
+    {
+      "modelId": "curriculum-tesu-ba-english",
+      "requirementId": "soc1010",
+      "optionId": "clep-0026",
+      "baselineOutsideCredits": 60,
+      "conditionalReplacementCredits": 3,
+      "frozenSubstitution": {
+        "academicCountsValid": true,
+        "policyChecksComplete": true,
+        "errorCodes": [
+          "conditional_mapping"
+        ]
+      },
+      "reasonCodes": [
+        "conditional-mapping",
+        "constraint:conditional_mapping",
+        "research:provider-eligibility"
+      ],
+      "status": "held-not-published"
+    },
+    {
+      "modelId": "curriculum-tesu-ba-liberal-studies",
+      "requirementId": "soc1010",
+      "optionId": "clep-0026",
+      "baselineOutsideCredits": 72,
+      "conditionalReplacementCredits": 3,
+      "frozenSubstitution": {
+        "academicCountsValid": true,
+        "policyChecksComplete": true,
+        "errorCodes": [
+          "conditional_mapping"
+        ]
+      },
+      "reasonCodes": [
+        "conditional-mapping",
+        "constraint:conditional_mapping",
+        "research:provider-eligibility"
+      ],
+      "status": "held-not-published"
+    },
+    {
+      "modelId": "curriculum-tesu-ba-psychology",
+      "requirementId": "soc1010",
+      "optionId": "clep-0026",
+      "baselineOutsideCredits": 69,
+      "conditionalReplacementCredits": 3,
+      "frozenSubstitution": {
+        "academicCountsValid": true,
+        "policyChecksComplete": true,
+        "errorCodes": [
+          "conditional_mapping"
+        ]
+      },
+      "reasonCodes": [
+        "conditional-mapping",
+        "constraint:conditional_mapping",
+        "research:provider-eligibility"
+      ],
+      "status": "held-not-published"
+    },
+    {
+      "modelId": "curriculum-tesu-bsba-accounting",
+      "requirementId": "soc1010",
+      "optionId": "clep-0026",
+      "baselineOutsideCredits": 63,
+      "conditionalReplacementCredits": 3,
+      "frozenSubstitution": {
+        "academicCountsValid": true,
+        "policyChecksComplete": true,
+        "errorCodes": [
+          "conditional_mapping"
+        ]
+      },
+      "reasonCodes": [
+        "conditional-mapping",
+        "constraint:conditional_mapping",
+        "research:provider-eligibility"
+      ],
+      "status": "held-not-published"
+    },
+    {
+      "modelId": "curriculum-tesu-bsba-accounting",
+      "requirementId": "acc1020",
+      "optionId": "sophia-acc1020-1",
+      "baselineOutsideCredits": 63,
+      "conditionalReplacementCredits": 3,
+      "frozenSubstitution": {
+        "academicCountsValid": true,
+        "policyChecksComplete": true,
+        "errorCodes": [
+          "conditional_mapping"
+        ]
+      },
+      "reasonCodes": [
+        "conditional-mapping",
+        "constraint:conditional_mapping",
+        "research:provider-eligibility"
+      ],
+      "status": "held-not-published"
+    },
+    {
+      "modelId": "curriculum-tesu-bsba-accounting",
+      "requirementId": "mkt2010",
+      "optionId": "clep-0029",
+      "baselineOutsideCredits": 63,
+      "conditionalReplacementCredits": 3,
+      "frozenSubstitution": {
+        "academicCountsValid": true,
+        "policyChecksComplete": true,
+        "errorCodes": [
+          "conditional_mapping"
+        ]
+      },
+      "reasonCodes": [
+        "conditional-mapping",
+        "constraint:conditional_mapping",
+        "research:provider-eligibility"
+      ],
+      "status": "held-not-published"
+    },
+    {
+      "modelId": "curriculum-tesu-bsba-finance",
+      "requirementId": "soc1010",
+      "optionId": "clep-0026",
+      "baselineOutsideCredits": 63,
+      "conditionalReplacementCredits": 3,
+      "frozenSubstitution": {
+        "academicCountsValid": true,
+        "policyChecksComplete": true,
+        "errorCodes": [
+          "conditional_mapping"
+        ]
+      },
+      "reasonCodes": [
+        "conditional-mapping",
+        "constraint:conditional_mapping",
+        "research:provider-eligibility"
+      ],
+      "status": "held-not-published"
+    },
+    {
+      "modelId": "curriculum-tesu-bsba-finance",
+      "requirementId": "acc1020",
+      "optionId": "sophia-acc1020-1",
+      "baselineOutsideCredits": 63,
+      "conditionalReplacementCredits": 3,
+      "frozenSubstitution": {
+        "academicCountsValid": true,
+        "policyChecksComplete": true,
+        "errorCodes": [
+          "conditional_mapping"
+        ]
+      },
+      "reasonCodes": [
+        "conditional-mapping",
+        "constraint:conditional_mapping",
+        "research:provider-eligibility"
+      ],
+      "status": "held-not-published"
+    },
+    {
+      "modelId": "curriculum-tesu-bsba-finance",
+      "requirementId": "mkt2010",
+      "optionId": "clep-0029",
+      "baselineOutsideCredits": 63,
+      "conditionalReplacementCredits": 3,
+      "frozenSubstitution": {
+        "academicCountsValid": true,
+        "policyChecksComplete": true,
+        "errorCodes": [
+          "conditional_mapping"
+        ]
+      },
+      "reasonCodes": [
+        "conditional-mapping",
+        "constraint:conditional_mapping",
+        "research:provider-eligibility"
+      ],
+      "status": "held-not-published"
+    }
+  ],
+  "candidates": [
+    {
+      "id": "tesu-clep-sociology",
+      "originalSource": "CLEP-0026 version5;3lower-divisionsemesterhours; ACE recommendation2024-01-01through2029-12-31; original recommendation score50, not asserted as TESU score.",
+      "providerPrimaryUrl": "https://clep.collegeboard.org/clep-exams/introductory-sociology",
+      "originalAceUrl": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=5bbeeb4c-bd8f-ee11-8179-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1",
+      "receivingClaim": "SOC-1010;3semestercredits; expiry2029-12-31 visible only in indexed current-primary extract.",
+      "primaryMissing": "Live retrievable current receiving table or current institution-submitted exact award, and receiving score/eligibility treatment. TESU live parent policy says C-equivalent and personal degree fit. Do not set TESU minimum score50 from ACE.",
+      "receivingUrl": "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/methods-of-learning-and-earning-credit/exam-programs/clep-college-level-examination-program/listing-of-clep-exams/",
+      "observedRetrieval": "404 on slash/no-slash and current path variants; search index still exposes full current table.",
+      "canonicalPaths": [
+        "content/pathway-kits/tesu/equivalencies.json",
+        "content/pathway-kits/tesu/programs/ba-english.json"
+      ],
+      "proposedFieldsAfterEvidenceClosure": [
+        "Exact receiving mapping source/capture and review identity",
+        "Preserve independent CLEP source version and recommendation dates",
+        "Degree-specific placement for soc1010",
+        "Narrow exam-specific eligibility resolution; preserve provider governance status",
+        "Retain C-equivalent receiving grade text and leave numeric TESU minScore unknown until primary source states it"
+      ],
+      "evidenceRefs": [
+        "turn1357search0 indexed primary only",
+        "turn1359view0,1,2 current404",
+        "turn1342view1 live TESU parent policy",
+        "turn1364view0 fresh CollegeBoard original exam",
+        "turn1364view2 fresh ACE exhibit"
+      ],
+      "retainedProviderCapture": "content/source-captures/9d1ed2034a5cde52.txt"
+    },
+    {
+      "id": "tesu-clep-marketing",
+      "originalSource": "CLEP-0029 version4;3lower-divisionsemesterhours; original ACE recommended score50, separate from receiving university minimum.",
+      "providerPrimaryUrl": "https://clep.collegeboard.org/clep-exams/principles-marketing",
+      "originalAceUrl": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=2f374655-2e6f-ed11-9562-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1",
+      "receivingClaim": "MKT-2010;3semestercredits; expiry2027-12-31 visible only in indexed current-primary extract.",
+      "primaryMissing": "Same current receiving-table/eligibility gap as Sociology; no numeric TESU50 inference.",
+      "canonicalPaths": [
+        "content/pathway-kits/tesu/equivalencies.json",
+        "content/pathway-kits/tesu/programs/bsba-accounting.json",
+        "content/pathway-kits/tesu/programs/bsba-finance.json"
+      ],
+      "evidenceRefs": [
+        "turn1357search0 indexed primary only",
+        "turn1364view1 fresh CollegeBoard original exam",
+        "turn1364view3 fresh ACE exhibit"
+      ],
+      "retainedProviderCapture": "content/source-captures/97251c79ddc6d8b7.txt"
+    },
+    {
+      "id": "tesu-sophia-managerial-accounting",
+      "originalSource": "SOPH-0079/BUSI1011 current version2;3lower-divisionsemesterhours; passing70.",
+      "currentAceUrl": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=40a5085b-f37a-f111-ab0f-000d3a306e31&oid=76099b28-9016-e811-810f-5065f38bf0e1&org=SOPHIA+Learning,+LLC",
+      "retainedOldAceUrl": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=aee1f791-b88b-ee11-8179-00224805fa3a&oid=76099b28-9016-e811-810f-5065f38bf0e1&org=SOPHIA+Learning,+LLC",
+      "receivingClaim": "TESU2026–27 ACC-1020;3credits appears on version1 only.",
+      "criticalPeriodCorrection": "Retained selected-option markup binds the award to version1 period2023-11-01through2026-10-31. Another unselected option points to version2 period2026-11-01through2029-10-31. Do not transplant the old receiving award into the current period.",
+      "primaryMissing": "An independent exact TESU receiving award for current version2, then exact Accounting/Finance placement and source-bound eligibility resolution.",
+      "canonicalPaths": [
+        "content/pathway-kits/tesu/equivalencies.json",
+        "content/pathway-kits/tesu/programs/bsba-accounting.json",
+        "content/pathway-kits/tesu/programs/bsba-finance.json"
+      ],
+      "retainedEvidence": [
+        "content/source-captures/289e9cb499a7f41f.txt",
+        "content/source-captures/9a4390730a7c72d4.txt"
+      ],
+      "evidenceRefs": [
+        "turn1352view0 current version2 no equivalency row",
+        "turn1352view1 old version1 retains TESU ACC-1020",
+        "turn1352view2 Sophia TESU no established course agreements"
+      ]
+    }
+  ],
+  "otherRejectedEvidence": [
+    {
+      "course": "SophiaSOPH-0051 IntroductiontoSociology",
+      "facts": "Current ACE version3 has3SH/70 but no TESU equivalency row; Sophia TESU course page explicitly says no established transfer agreement.",
+      "evidenceRefs": [
+        "turn1355view0",
+        "turn1355view2"
+      ]
+    },
+    {
+      "course": "SophiaSOPH-0063 IntroductiontoNutrition",
+      "facts": "Opened ACE version1 has3SH/70 and no receiving equivalency; provider listing alone does not establish NUT-1010/BIO-2080 degree placement.",
+      "evidenceRefs": [
+        "turn1355view1",
+        "turn1355view3"
+      ]
+    }
+  ],
+  "constraintsNote": "Frozen substitution details are copied unchanged from the current transfer-maximization audit. They show academic feasibility or constraint errors for listed candidate replacements, not current source approval. No aggregate plan gain is claimed and no candidate is marked publication-ready.",
+  "retrievalLimit": "A later anonymous shell request for public CollegeBoard app HTML required network permission and was aborted. No result or source capture from that request is claimed.",
+  "nextStep": "Queue current receiving-award recovery for CLEP0026/0029; retain all three candidates as conditional. Do not publish speculative TESU gains."
+}

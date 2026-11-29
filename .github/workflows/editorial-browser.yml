@@ -33,6 +33,11 @@ on:
       - 'dist/data/program-catalog.json'
       - 'dist/data/curriculum-registry.json'
       - 'dist/data/curricula/wgu.json'
+      - 'dist/data/curricula/liberty.json'
+      - 'dist/data/publication-index.json'
+      - 'dist/data/baseline-index.json'
+      - 'dist/planner.js'
+      - 'dist/course-plan-view.js'
       - 'dist/degree-audit.js'
       - 'dist/degree-audit.html'
       - 'dist/degree-audit.css'
@@ -45,6 +50,10 @@ on:
       - 'dist/provider-registry.js'
       - 'content/catalog/christian-leaders-course-identities-reviewed-2026-11-27.json'
       - 'scripts/cli-course-catalog.mjs'
+      - 'scripts/liberty-human-services-study-review.mjs'
+      - 'scripts/liberty-cli-shortfall-review.mjs'
+      - 'content/research-batches/liberty-human-services-psyc316-reviewed-2026-11-29.json'
+      - 'content/research-batches/liberty-cli-shortfall-reviewed-2026-11-29.json'
       - 'scripts/build-community.mjs'
       - 'scripts/import-course-catalog.py'
       - 'scripts/build-public-site.mjs'
@@ -70,6 +79,7 @@ on:
       - 'community-starter-pilot-browser.test.cjs'
       - 'issue56-public-browser.test.cjs'
       - 'research-browser.test.cjs'
+      - 'transfer-coverage-browser.test.cjs'
       - 'shared-transfer-browser.test.cjs'
       - 'student-scenarios-browser.test.cjs'
       - 'test-support/offline-site.cjs'
@@ -105,6 +115,7 @@ jobs:
         run: |
           export CHROMIUM_PATH="$(command -v google-chrome)"
           test -n "$CHROMIUM_PATH"
+          node transfer-coverage-browser.test.cjs
           node research-browser.test.cjs
           node community-starter-pilot-browser.test.cjs
           node plan-starter-discovery-browser.test.cjs
@@ -118,6 +129,7 @@ jobs:
         with:
           name: editorial-public-browser
           path: |
+            outputs/transfer-coverage/browser
             outputs/research/browser
             outputs/issue56/browser
             outputs/student-scenarios/browser

@@ -1,0 +1,19 @@
+{
+  "kind": "native-connector-extraction-observation",
+  "reviewedOn": "2026-11-29",
+  "captureScope": "Curated short excerpt and factual observations from the native web response; not full origin response, HTTP200receipt, or original bytes.",
+  "id": "cli-route-payment-page-20261129",
+  "url": "https://www.christianleadersinstitute.org/set-up-degree-payments/",
+  "title": "Set Up Degree Payments",
+  "nativeReference": "turn1390view1",
+  "retrieval": "native web open; text/html connector extraction;167lines",
+  "observedLines": "120;160–165",
+  "excerpt": "complete the Institute Verification Class may also request",
+  "findings": [
+    "The official payment page has a transfer-only application-fee option separate from degree purchases.",
+    "CDS students who complete Institute Verification may request an official transcript to another institution. CLI Registrar processes and releases the official transcript; Parchment is one ordering method.",
+    "The receiving institution determines transfer credit."
+  ],
+  "originHttpStatus": null,
+  "originBytesRetained": false
+}

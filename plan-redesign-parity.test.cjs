@@ -2,7 +2,7 @@
  * data only. This verifies behavior and rendered controls, not visual layout. */
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const {loadData}=require('./scripts/audit-student-confirmations.cjs');
-const Journey=require('./dist/journey-engine.js'),Sheet=require('./dist/sheet-state.js');
+const Journey=require('./dist/journey-engine.js'),Sheet=require('./dist/sheet-state.js'),Catalog=require('./dist/program-catalog.js');
 const KEY='degreepath-guide-v3',copy=value=>JSON.parse(JSON.stringify(value));
 const ids=new Set(['liberty-business-residential','tesu-general-management']);
 const data=(()=>{const full=loadData();return{catalog:{...full.catalog,pathways:full.catalog.pathways.filter(route=>ids.has(route.modelId))},models:full.models.filter(model=>ids.has(model.id)),courseCatalog:require('./dist/data/course-catalog.json')};})();
@@ -262,6 +262,49 @@ test('a WGU worksheet uses competency units in progress, sections, coverage and 
  assert.match(ui.node('sheet-titlebar').innerHTML,/of 112 competency units finished/);assert.match(grid,/0 \/ 34<\/strong> competency units finished/);assert.match(ui.node('sheet-titlebar').innerHTML,/data-summary-bucket="less">\d+<\/strong> for less/);assert.match(grid,/competency units must be taken at /);assert.match(grid,/<abbr title="Competency units">CUs<\/abbr>/);
  assert.doesNotMatch(grid,/\d credits (?:finished|planned|at the university|not yet mapped)/);assert.match(route,/competency units/);assert.doesNotMatch(route,/<small>units<\/small>/);
  assert.match(ui.node('sheet-footer').innerHTML,/112 competency units/);
+});
+
+test('a published WGU course comparison keeps receiving competency units and unavailable tuition separate',async()=>{
+ const modelId='curriculum-wgu-catalog-689e417cff765fc9',full=loadData(),reviewed=Catalog.attachPublicationIndex(full.catalog,require('./dist/data/publication-index.json'),require('./dist/data/curriculum-registry.json'));
+ const sample={catalog:{...reviewed,pathways:reviewed.pathways.filter(route=>route.modelId===modelId)},models:full.models.filter(model=>model.id===modelId),courseCatalog:data.courseCatalog};
+ const ui=mount({modelId,fixtureData:sample,change:state=>{state=Sheet.setCourse(state,modelId,'bsmkt-organizational-behavior','university-bsmkt-organizational-behavior');state.learning=[{id:'private-finished',provider:'Former College',code:'PRIVATE101',title:'Original finished course',credits:4,creditSystem:'quarter',grade:'A',status:'earned',evaluations:[{programId:'other-program',requirementId:'old-row',status:'confirmed'}]}];state.sheet.notes={private:'Keep this original note'};return state;}});
+ const before=copy(ui.saved()),requirement=ui.draft().program.requirements.find(row=>row.code==='C715'),option=requirement.options.find(option=>option.id==='wgu-business-bsmkt-soph-0083-c715');
+ assert(option,'Use the actual reviewed Sophia Organizational Behavior option.');
+ assert.equal(ui.draft().plan.rows.find(row=>row.requirementId===requirement.id).option.provider,'University','The preview replaces an explicit personal university choice.');
+ await ui.api.compareCourses(requirement.id,option.id);
+ const html=ui.node('sheet-dialog-content').innerHTML,preview=ui.api.comparePreview(requirement.id,option.id,null);
+ assert.equal(preview.allowed,true);assert.equal(preview.draft.plan.totals.accounted,112);
+ assert.match(text(html),/69 outside competency units planned/);assert.match(text(html),/43 university competency units planned/);
+ assert.match(html,/3 degree competency units/);
+ const facts=[...html.matchAll(/class="sheet-course-pick-facts">([^<]+)/g)].map(match=>match[1]);
+ assert(facts.length>1);assert(facts.every(value=>/^3 competency units · /.test(value)),'Every displayed option uses the receiving degree unit.');
+ assert.doesNotMatch(html,/data-comparison-cost/,'A missing exact-degree tuition binding cannot produce a dollar estimate.');
+ assert.match(text(html),/A tuition estimate is not available for this degree yet/);
+ assert.doesNotMatch(text(html),/Choose a degree with a researched course plan/,'This is already a published, academically valid course plan.');
+ assert.deepEqual(ui.saved(),before,'A comparison leaves original records, notes and course selections untouched.');assert.equal(ui.writes.length,0);
+ ui.api.applyComparedCourse(requirement.id,option.id);await ui.settle();
+ assert.equal(ui.saved().scenarios[modelId].optionSelections[requirement.id],option.id);
+ assert.deepEqual(ui.saved().learning,before.learning);assert.deepEqual(ui.saved().sheet.notes,before.sheet.notes);
+ assert.equal(ui.draft().plan.totals.accounted,112);assert.equal(ui.draft().plan.totals.confirmed,0);
+});
+
+test('a semester course comparison retains credit labels and its existing tuition calculation',async()=>{
+ const ui=mount(),before=copy(ui.saved()),requirement=ui.draft().program.requirements.find(row=>row.id==='engl-101'),option=requirement.options.find(option=>option.provider==='University');
+ await ui.api.compareCourses(requirement.id,option.id);
+ const html=ui.node('sheet-dialog-content').innerHTML;
+ assert.match(html,/3 degree credits/);assert.match(html,/Transfer credits planned/);assert.match(html,/data-comparison-cost/);
+ const facts=[...html.matchAll(/class="sheet-course-pick-facts">([^<]+)/g)].map(match=>match[1]);
+ assert(facts.length>1);assert(facts.every(value=>/^3 credits · /.test(value)));
+ assert.doesNotMatch(html,/competency units/);assert.deepEqual(ui.saved(),before);assert.equal(ui.writes.length,0);
+});
+
+test('an unreviewed course target keeps the existing researched-plan warning in its comparison',async()=>{
+ const modelId='curriculum-wgu-catalog-689e417cff765fc9',sample=singleModelData(modelId),ui=mount({modelId,fixtureData:sample});
+ assert.equal(Catalog.publishedPlans(sample.catalog,sample.models).length,0,'This fixture has no publication receipt.');
+ const requirement=ui.draft().program.requirements.find(row=>row.code==='C715'),option=requirement.options.find(option=>option.provider==='Sophia');
+ await ui.api.compareCourses(requirement.id,option.id);
+ const html=ui.node('sheet-dialog-content').innerHTML;
+ assert.match(text(html),/Choose a degree with a researched course plan/);assert.doesNotMatch(html,/data-comparison-cost/);assert.equal(ui.writes.length,0);
 });
 
 test('Excelsior shows the partnership residency condition next to the standard minimum and explains a starting-route difference',async()=>{

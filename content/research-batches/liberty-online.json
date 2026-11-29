@@ -9,7 +9,7 @@
   },
   "modality": "online",
   "inputAsOf": "2026-11-27",
-  "academicRegistryRevision": "academic-v1:0c3a74f9c8a43a2f161c6bb2449b3bf1646076d01a7e8999fae9c0314868c09e",
+  "academicRegistryRevision": "academic-v1:779d1a9eb915f605827a7d9de7845132cc9edbd0edfd04a204df6468d58bdc24",
   "scope": "All existing Liberty directory parents are included for delivery discovery. Only variants with explicit online modality and an exact program URL are counted as known online programs. Capturing a source does not verify its claims or publish a template.",
   "summary": {
     "directoryCandidates": 387,
@@ -3369,10 +3369,12 @@
         "curriculum-liberty-psychology-bs-online:mapping-scope:fc6b2742eaffad38",
         "curriculum-liberty-psychology-bs-online:optional-research:bab271361f603ae8",
         "curriculum-liberty-psychology-bs-online:personal-condition:518430ef09dc4915",
+        "curriculum-liberty-psychology-bs-online:personal-condition:9ecdeba9ae57dfba",
         "curriculum-liberty-psychology-bs-online:personal-condition:b2470f07414ba98d",
         "curriculum-liberty-psychology-bs-online:personal-condition:dba75b4eca8de0ac",
         "curriculum-liberty-psychology-bs-online:preapproval-required:4ad16bc1d62a8ffc",
         "curriculum-liberty-psychology-bs-online:preapproval-required:626da0faede4a8aa",
+        "curriculum-liberty-psychology-bs-online:preapproval-required:9375132c3b2ff42f",
         "curriculum-liberty-psychology-bs-online:provider-eligibility:01df8b72038619cd",
         "curriculum-liberty-psychology-bs-online:provider-eligibility:038c543f71194ef6",
         "curriculum-liberty-psychology-bs-online:provider-eligibility:08f3cd43168dd442",
@@ -8425,6 +8427,7 @@
         "source-08e19757bace01a1e96bebc3",
         "source-0cd03010426a12c0777c9efe",
         "source-0d1c58b09fdbeb0ea52061bd",
+        "source-14aa1bacde0ab33b8273a30a",
         "source-15c445571afd6930f69a9cad",
         "source-19c3db22e9260a2ca982967c",
         "source-1dcedc3c44790adce9351094",
@@ -8501,10 +8504,12 @@
         "curriculum-liberty-psychology-bs-online:mapping-scope:fc6b2742eaffad38",
         "curriculum-liberty-psychology-bs-online:optional-research:bab271361f603ae8",
         "curriculum-liberty-psychology-bs-online:personal-condition:518430ef09dc4915",
+        "curriculum-liberty-psychology-bs-online:personal-condition:9ecdeba9ae57dfba",
         "curriculum-liberty-psychology-bs-online:personal-condition:b2470f07414ba98d",
         "curriculum-liberty-psychology-bs-online:personal-condition:dba75b4eca8de0ac",
         "curriculum-liberty-psychology-bs-online:preapproval-required:4ad16bc1d62a8ffc",
         "curriculum-liberty-psychology-bs-online:preapproval-required:626da0faede4a8aa",
+        "curriculum-liberty-psychology-bs-online:preapproval-required:9375132c3b2ff42f",
         "curriculum-liberty-psychology-bs-online:provider-eligibility:01df8b72038619cd",
         "curriculum-liberty-psychology-bs-online:provider-eligibility:038c543f71194ef6",
         "curriculum-liberty-psychology-bs-online:provider-eligibility:08f3cd43168dd442",
@@ -8600,6 +8605,20 @@
             "sourceIds": [
               "liberty-psych-baseline-catalog-course-review-2026-11-19"
             ]
+          },
+          {
+            "id": "liberty-cli-psychology-les-shortfall-reviewed-2026-11-29:personal-academic-route",
+            "owner": "student",
+            "status": "personal-task",
+            "sourceIds": [
+              "cli-transfer-only-program-type-20261129",
+              "cli-route-payment-page-20261129",
+              "cli-route-official-transcript-types-20261129",
+              "cli-route-the101-course-overview-20261129",
+              "cli-the101-current-prerequisite-20261129",
+              "cli-min100-current-course-identity-20261129"
+            ],
+            "message": "Complete eligible LES transfer-only academic admission, MIN 100 before THE 101, earn at least C− (70%), and submit the official LES transcript for Liberty degree evaluation. No personal admission, grade, credit award, zero-cost route or completion date is assumed."
           }
         ]
       }
@@ -11323,10 +11342,12 @@
         "curriculum-liberty-psychology-bs-online:mapping-scope:fc6b2742eaffad38",
         "curriculum-liberty-psychology-bs-online:optional-research:bab271361f603ae8",
         "curriculum-liberty-psychology-bs-online:personal-condition:518430ef09dc4915",
+        "curriculum-liberty-psychology-bs-online:personal-condition:9ecdeba9ae57dfba",
         "curriculum-liberty-psychology-bs-online:personal-condition:b2470f07414ba98d",
         "curriculum-liberty-psychology-bs-online:personal-condition:dba75b4eca8de0ac",
         "curriculum-liberty-psychology-bs-online:preapproval-required:4ad16bc1d62a8ffc",
         "curriculum-liberty-psychology-bs-online:preapproval-required:626da0faede4a8aa",
+        "curriculum-liberty-psychology-bs-online:preapproval-required:9375132c3b2ff42f",
         "curriculum-liberty-psychology-bs-online:provider-eligibility:01df8b72038619cd",
         "curriculum-liberty-psychology-bs-online:provider-eligibility:038c543f71194ef6",
         "curriculum-liberty-psychology-bs-online:provider-eligibility:08f3cd43168dd442",
@@ -18328,6 +18349,7 @@
       "id": "source-6b736bd59ad76a41dd739a3b",
       "url": "https://webapi.liberty.edu/transfer-credits/?institution=M12424&term=NULL&state=FL&subject=",
       "titles": [
+        "Liberty CLI Florida calculator record retained November24,2026",
         "Liberty public registrar transfer calculator — Christian Leaders Institute Florida M12424",
         "Liberty registrar calculator — fixed Christian Leaders religion receiving awards"
       ],
@@ -18396,6 +18418,7 @@
         "curriculum-liberty-psychology-addictions-online:liberty-cli-religion-calculator-2026-11-24",
         "curriculum-liberty-psychology-addictions-online:liberty-criminal-justice-online--liberty-cli-calculator-current",
         "curriculum-liberty-psychology-bs-online:liberty-cli-religion-calculator-2026-11-24",
+        "curriculum-liberty-psychology-bs-online:liberty-cli-shortfall-raw-map-20261124",
         "curriculum-liberty-psychology-bs-online:liberty-criminal-justice-online--liberty-cli-calculator-current",
         "curriculum-liberty-psychology-christian-counseling-online:liberty-cli-religion-calculator-2026-11-24",
         "curriculum-liberty-psychology-christian-counseling-online:liberty-criminal-justice-online--liberty-cli-calculator-current",
@@ -18721,7 +18744,8 @@
         "Liberty online Study.com equivalency guide, May 2026",
         "Liberty online Study.com receiving-course equivalency guide · 2026-05",
         "Liberty online Study.com receiving-course guide · 2026-05",
-        "Liberty online Study.com transfer guide · 2026-05"
+        "Liberty online Study.com transfer guide · 2026-05",
+        "Transfer Equivalency Guide for Study.com"
       ],
       "programIds": [
         "liberty-catalog-0610d6f6373438cc-online",
@@ -18807,6 +18831,7 @@
         "curriculum-liberty-human-services-bs-online:liberty-official-study-com-online-2026-05",
         "curriculum-liberty-human-services-bs-online:liberty-online-study-guide-full-2026-11-18",
         "curriculum-liberty-human-services-bs-online:liberty-shared-source-5e9f7058990f651dfb537ed5",
+        "curriculum-liberty-human-services-bs-online:liberty-study-current-guide-targeted-20261129",
         "curriculum-liberty-interdisciplinary-aa-online:liberty-criminal-justice-online--liberty-cj-study-online-named-awards-2026-11-18",
         "curriculum-liberty-interdisciplinary-aa-online:liberty-criminal-justice-online--liberty-official-study-com-online-2026-05",
         "curriculum-liberty-interdisciplinary-aa-online:liberty-criminal-justice-online--study",
@@ -19102,6 +19127,7 @@
       "url": "https://catalog.liberty.edu/undergraduate/courses/inft/",
       "titles": [
         "INFT course prerequisites and delivery, Liberty2026-2027",
+        "Information Technology (INFT)",
         "Liberty INFT course descriptions and online delivery, 2026–2027"
       ],
       "programIds": [
@@ -19149,6 +19175,7 @@
         "curriculum-liberty-psychology-aa-online:liberty-aa-inft-online-course-choices-2026-11-18",
         "curriculum-liberty-psychology-addictions-online:liberty-criminal-justice-online--liberty-cj-inft-catalog-2026-2027-reviewed",
         "curriculum-liberty-psychology-bs-online:liberty-criminal-justice-online--liberty-cj-inft-catalog-2026-2027-reviewed",
+        "curriculum-liberty-psychology-bs-online:liberty-inft151-credit-course-20261129",
         "curriculum-liberty-psychology-christian-counseling-online:liberty-criminal-justice-online--liberty-cj-inft-catalog-2026-2027-reviewed",
         "curriculum-liberty-psychology-criminal-psychology-online:liberty-criminal-justice-online--liberty-cj-inft-catalog-2026-2027-reviewed",
         "curriculum-liberty-psychology-crisis-counseling-online:liberty-criminal-justice-online--liberty-cj-inft-catalog-2026-2027-reviewed",
@@ -21031,6 +21058,7 @@
       "id": "source-14aa1bacde0ab33b8273a30a",
       "url": "https://catalog.liberty.edu/undergraduate/academic-support/academic-information-policies-online-program/",
       "titles": [
+        "Academic Information and Policies — Online Program",
         "Liberty2026–27 online undergraduate free-elective policy",
         "Online academic policy and earned-credit student classification",
         "Online undergraduate academic policy: unrestricted electives and earned-credit classification, 2026–2027"
@@ -21043,12 +21071,14 @@
         "liberty-catalog-fa62c08cdfa0c990-criminal-psychology-online",
         "liberty-catalog-fa62c08cdfa0c990-crisis-counseling-online",
         "liberty-catalog-fa62c08cdfa0c990-developmental-psychology-online",
-        "liberty-catalog-fa62c08cdfa0c990-military-resilience-online"
+        "liberty-catalog-fa62c08cdfa0c990-military-resilience-online",
+        "liberty-catalog-fa62c08cdfa0c990-online"
       ],
       "modelIds": [
         "curriculum-liberty-history-bs-online",
         "curriculum-liberty-human-services-bs-online",
         "curriculum-liberty-psychology-addictions-online",
+        "curriculum-liberty-psychology-bs-online",
         "curriculum-liberty-psychology-christian-counseling-online",
         "curriculum-liberty-psychology-criminal-psychology-online",
         "curriculum-liberty-psychology-crisis-counseling-online",
@@ -21061,6 +21091,7 @@
         "curriculum-liberty-history-bs-online:liberty-online-free-elective-policy-2026-11-24",
         "curriculum-liberty-human-services-bs-online:liberty-online-free-elective-policy-2026-11-24",
         "curriculum-liberty-psychology-addictions-online:liberty-online-free-elective-policy-2026-11-24",
+        "curriculum-liberty-psychology-bs-online:liberty-online-transfer-credit-hours-20261129",
         "curriculum-liberty-psychology-christian-counseling-online:liberty-online-free-elective-policy-2026-11-24",
         "curriculum-liberty-psychology-criminal-psychology-online:liberty-online-free-elective-policy-2026-11-24",
         "curriculum-liberty-psychology-crisis-counseling-online:liberty-online-free-elective-policy-2026-11-24",
@@ -21071,7 +21102,7 @@
         "model-evidence"
       ],
       "kind": "academic-policy",
-      "affectedExactPrograms": 8,
+      "affectedExactPrograms": 9,
       "sourceContentHash": null,
       "captureStatus": "not-captured"
     },
@@ -21160,7 +21191,8 @@
       "titles": [
         "Human Services (B.S.) — Online",
         "Human Services (B.S.) — Online official 2026–27 degree completion plan",
-        "Human Services B.S. Online 2026–2027: current degree allocation and elective rules"
+        "Human Services B.S. Online 2026–2027: current degree allocation and elective rules",
+        "HumanServicesBSOnline,2026–2027"
       ],
       "programIds": [
         "liberty-catalog-af9ac1098c168c17-online"
@@ -21170,7 +21202,8 @@
       ],
       "localSourceIds": [
         "curriculum-liberty-human-services-bs-online:liberty-human-services-bs-online-2026",
-        "curriculum-liberty-human-services-bs-online:liberty-human-services-online-baseline-review-2026-11-24-degree"
+        "curriculum-liberty-human-services-bs-online:liberty-human-services-online-baseline-review-2026-11-24-degree",
+        "curriculum-liberty-human-services-bs-online:liberty-human-services-psych-elective-20261129"
       ],
       "roles": [
         "exact-program",
@@ -21363,7 +21396,8 @@
       "url": "https://catalog.liberty.edu/undergraduate/colleges-schools/behavioral-sciences/psychology-major-bs/psychology-online/",
       "titles": [
         "Psychology (B.S.) — Online",
-        "Psychology (B.S.) — Online official 2026–27 degree completion plan"
+        "Psychology (B.S.) — Online official 2026–27 degree completion plan",
+        "Psychology (BS) — Online"
       ],
       "programIds": [
         "liberty-catalog-fa62c08cdfa0c990-online"
@@ -21372,7 +21406,8 @@
         "curriculum-liberty-psychology-bs-online"
       ],
       "localSourceIds": [
-        "curriculum-liberty-psychology-bs-online:liberty-psychology-bs-online-2026"
+        "curriculum-liberty-psychology-bs-online:liberty-psychology-bs-online-2026",
+        "curriculum-liberty-psychology-bs-online:liberty-psychology-online-free-electives-20261129"
       ],
       "roles": [
         "exact-program",
@@ -29671,7 +29706,7 @@
         "curriculum-liberty-religion-aa-online",
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:3fad33e71b15f19a4b1a823f59241bc32b7345c5d5c3161db5d96d3989cdaad2",
+      "inputFingerprint": "sha256:51cd328877d5587a902768b581edeadcfc9813d5599ae94952f7b564e6f40bf7",
       "status": "queued"
     },
     {
@@ -29721,7 +29756,7 @@
         "curriculum-liberty-religion-aa-online",
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:d567d9e9513f7cee7c6e07dfd467e17da38dc1e72565cabedb516a21e56d139b",
+      "inputFingerprint": "sha256:ef723f52cce81fb7b49767c971d908e4031c6ca955ef04a433aa36238a4d41b2",
       "status": "queued"
     },
     {
@@ -29771,7 +29806,7 @@
         "curriculum-liberty-religion-aa-online",
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:3730649979673b79619cc3535df67d19c9c9cfa68a9ca70818d09a5e9289248b",
+      "inputFingerprint": "sha256:65e05a121d95a0e39f0a42b62ceece441b8e5aa6eb07a8ba25d1da101ee7e7f2",
       "status": "queued"
     },
     {
@@ -29821,7 +29856,7 @@
         "curriculum-liberty-religion-aa-online",
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:fd82bea266e9c5b4c7f76c3f021f4a74f990abeea680cd409f9decf0a1177b3b",
+      "inputFingerprint": "sha256:1e8117969a97faaf4fd1f9d70ff2c82fb04e9f5992097c601e2951141cd37114",
       "status": "queued"
     },
     {
@@ -29871,7 +29906,7 @@
         "curriculum-liberty-religion-aa-online",
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:895a9b8f62d5ad9814170ace0ac51e5c8d87de70b890c92a5c268900522a5b72",
+      "inputFingerprint": "sha256:9af246e594873d4887b8b4c80ea4b5877888a7416229f51f3e982c42a588d227",
       "status": "queued"
     },
     {
@@ -29921,7 +29956,7 @@
         "curriculum-liberty-religion-aa-online",
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:7b05c66c49712de2db7bd8aa3cd5fae907d79f7fd12be98a6bf434dfc5ffa7bc",
+      "inputFingerprint": "sha256:bf748f943b63030808ece9c94647fedc21288f69d9aa940848746f7da282b823",
       "status": "queued"
     },
     {
@@ -29971,7 +30006,7 @@
         "curriculum-liberty-religion-aa-online",
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:a68c41a1ea717431d3d72c5b4d0a3b13b98a6f8eac21d54107ac3298e0639c49",
+      "inputFingerprint": "sha256:ca27714f035a53da0154000b52ec22b8040440bdc49737f20d10a1e39375c4e5",
       "status": "queued"
     },
     {
@@ -30019,7 +30054,7 @@
         "curriculum-liberty-psychology-military-resilience-online",
         "curriculum-liberty-religion-aa-online"
       ],
-      "inputFingerprint": "sha256:8747a2e0952f1497bebefb1aa92dc02f25921678d53ba6953364ac7e3edf99bd",
+      "inputFingerprint": "sha256:517c7bed903ee80fbf57180d97f18e0d511034d96d1a4fea6b13d87cca1e17ca",
       "status": "queued"
     },
     {
@@ -30067,7 +30102,7 @@
         "curriculum-liberty-psychology-military-resilience-online",
         "curriculum-liberty-religion-aa-online"
       ],
-      "inputFingerprint": "sha256:3f64f63ed38ea9f521740e96de2a62df3d14cf1c49ddf33d6b68045042af5ced",
+      "inputFingerprint": "sha256:d4e66dd615e09b67b282d926107c78b0e12bbfa558186f3eabc7d97b25973785",
       "status": "queued"
     },
     {
@@ -30111,7 +30146,7 @@
         "curriculum-liberty-psychology-military-resilience-online",
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:0ff03f4c272c79c7bac6d89f4751f4a0c6e702e28919c616e551a8c2dc0b78a1",
+      "inputFingerprint": "sha256:5309b8abe302a76d9fc2f802420c2c1b04b94f614dedee0cd3e2ff1d503e671e",
       "status": "queued"
     },
     {
@@ -30155,7 +30190,7 @@
         "curriculum-liberty-psychology-military-resilience-online",
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:c122c76301d2005cb79ed2db681c18e2f2169db7966b3fbe1d7c1caad75fcc1a",
+      "inputFingerprint": "sha256:d12f81c24cd05a41415727d0cec19318b985626dbd3f39d11eac89180bfdbd79",
       "status": "queued"
     },
     {
@@ -30203,7 +30238,7 @@
         "curriculum-liberty-psychology-military-resilience-online",
         "curriculum-liberty-religion-aa-online"
       ],
-      "inputFingerprint": "sha256:2c4737b2f5668ea314ca7e70cbaf7be2a1acceacbd3a6662f12bf879343b438c",
+      "inputFingerprint": "sha256:647ba240c18495352775becde189f7fe1e33f4b09e07541adb1071b28edd243f",
       "status": "queued"
     },
     {
@@ -30251,7 +30286,7 @@
         "curriculum-liberty-psychology-military-resilience-online",
         "curriculum-liberty-religion-aa-online"
       ],
-      "inputFingerprint": "sha256:2807e2ebe22579d5455530f5b85e922e2c7c623bee1d92b3be930174c85ea306",
+      "inputFingerprint": "sha256:97fceaa1b51e48f5e21a888b7bdb915652f48bb2b04fc0256ea99ff942ff73b8",
       "status": "queued"
     },
     {
@@ -30297,7 +30332,7 @@
         "curriculum-liberty-psychology-military-resilience-online",
         "curriculum-liberty-religion-aa-online"
       ],
-      "inputFingerprint": "sha256:1e584a35157e89b7922776cfd4fef56335dc82ec5f6760fceb82be99f411d1fa",
+      "inputFingerprint": "sha256:355b31f57b7b201b58090cd093e234ee1ea20b2139b20c64a1d960082304e5fa",
       "status": "queued"
     },
     {
@@ -30339,7 +30374,7 @@
         "curriculum-liberty-psychology-military-resilience-online",
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:7ac7af59654e7252495a0b4851f7a3589181115a5c9a7880c41b3a0392a306da",
+      "inputFingerprint": "sha256:d895df76f17a902f5f2046055508d61e2230a1b53169886ad2adc14dbb08f684",
       "status": "queued"
     },
     {
@@ -30381,7 +30416,7 @@
         "curriculum-liberty-psychology-military-resilience-online",
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:24e5bf772505d1920e8abe635420cb1a8763699961ca71e7bb9fac43dabecb6d",
+      "inputFingerprint": "sha256:fa0475c41b9888d22fcbd2da832e2229388dd9692f8f468a65bc129c8c5b7ea1",
       "status": "queued"
     },
     {
@@ -30423,7 +30458,7 @@
         "curriculum-liberty-psychology-military-resilience-online",
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:56664e524447c36d39ca26f0ad7409b3e4641f3f55888bdb2d86bf72c1607c7c",
+      "inputFingerprint": "sha256:bf7b5cf380a9ebd52cebe2d38b9aeaf79e03d9d1067c750f41cd4aafe0dcc1b1",
       "status": "queued"
     },
     {
@@ -30465,7 +30500,7 @@
         "curriculum-liberty-psychology-military-resilience-online",
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:a0b5307b9ba9b35454246fa71f75a51fcb5dab948d2139fba308df1411486428",
+      "inputFingerprint": "sha256:739da928f7bdd6839685bee33531862d3aabe455fbd849e112cd0ccec7230432",
       "status": "queued"
     },
     {
@@ -30507,7 +30542,7 @@
         "curriculum-liberty-psychology-military-resilience-online",
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:4091021b3701b9235e17063d2de2a9f8fb54654791db88991023c5d32c78b7dd",
+      "inputFingerprint": "sha256:a9708530ae8a206093e3ad98dc888752ffc623a207ab8c21465e31f5f561d691",
       "status": "queued"
     },
     {
@@ -30549,7 +30584,7 @@
         "curriculum-liberty-psychology-military-resilience-online",
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:addebdd9e4cafd608cdca16f2b25a7b2dc49dd295e71ec3bfecc0a433da8e5dc",
+      "inputFingerprint": "sha256:220e12da9cc091b2537ea9cda1a6500a6a74730ee8bccf31abb868a9beb8eaf7",
       "status": "queued"
     },
     {
@@ -30591,7 +30626,7 @@
         "curriculum-liberty-psychology-military-resilience-online",
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:6abf17ab5e7926aac6fa062a53b6c44881c16cce374d31f71990b252fc123e29",
+      "inputFingerprint": "sha256:5edc374a635538e99b0b10514f38944d2f6fddd1a6d46954322c6ebed4d1d767",
       "status": "queued"
     },
     {
@@ -30633,7 +30668,7 @@
         "curriculum-liberty-psychology-military-resilience-online",
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:c53ffc759c8b1d854214a4c94078464d2d237ff56381aaf6aa0f230cfc016d91",
+      "inputFingerprint": "sha256:e2733cce0077e63b71a0c2a6b25501aa6321c5f609e6b8ea365c7b2b23eda748",
       "status": "queued"
     },
     {
@@ -30675,7 +30710,7 @@
         "curriculum-liberty-psychology-military-resilience-online",
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:84f349c3cfa398d70cdadbab2a64a1cfad5021b2d60817a5b216405fa5b348cf",
+      "inputFingerprint": "sha256:50dbdd00de0fb5c973aaa64053ac3881a592cc518496e50922e2185c9dcf1cc1",
       "status": "queued"
     },
     {
@@ -30717,7 +30752,7 @@
         "curriculum-liberty-psychology-military-resilience-online",
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:b2156c8d47ca114c7fac6a53efe8a49375affde7c3b2c01839ebca1223adb302",
+      "inputFingerprint": "sha256:9fde9636f18ab9e97dc79fc23bb522c7203f2804a9693d4dccf106a91e95dfc5",
       "status": "queued"
     },
     {
@@ -30759,7 +30794,7 @@
         "curriculum-liberty-psychology-military-resilience-online",
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:44915deef52a2dbdf99f535ec15342283b2692ba815d9b425e68dcbec09ef15f",
+      "inputFingerprint": "sha256:f25b09b67a15f94119440a6424f5faedc7e428bd63eadda904a02b146c4d9755",
       "status": "queued"
     },
     {
@@ -30801,7 +30836,7 @@
         "curriculum-liberty-psychology-military-resilience-online",
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:a8c1c8f3f316af6014c313d1ada62952ea3fbaa50d40b1fe7d93c11c61ae580d",
+      "inputFingerprint": "sha256:14c31a2edb938cff8b3ebba10f78b27526fb2c9cb95e6e1de1ad05691c089c49",
       "status": "queued"
     },
     {
@@ -30843,7 +30878,7 @@
         "curriculum-liberty-psychology-military-resilience-online",
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:cbc4ac49b93ec772b7bf320165f07e26b965b58a1090e7fe751da109dcd81f10",
+      "inputFingerprint": "sha256:c1ce3767aa4ebbf7efc57fc603f850fd890943a5819bfa37ea28b1da1dd182e4",
       "status": "queued"
     },
     {
@@ -30885,7 +30920,7 @@
         "curriculum-liberty-psychology-military-resilience-online",
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:2a296d044b1275171534f19f62480f77a14e6e4c8c9a1693c6672f613cd30c0b",
+      "inputFingerprint": "sha256:861f043462e7bcab88e8310e8bcc915ee94ce08f73b19ff14f88bfd31561eda1",
       "status": "queued"
     },
     {
@@ -30927,7 +30962,7 @@
         "curriculum-liberty-psychology-military-resilience-online",
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:5a0464e63638053417aa0f7318d7a773876ee9551757012b6159f01a852d7dc6",
+      "inputFingerprint": "sha256:6417d7c88012d6dfad8ad930124872b082a39a3753cda3ff4bdacbf3ed36d122",
       "status": "queued"
     },
     {
@@ -30969,7 +31004,7 @@
         "curriculum-liberty-psychology-military-resilience-online",
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:9aa0371572e1476484142a3a03fb75ab35823719f58e64bd383d5f0516bfcdb2",
+      "inputFingerprint": "sha256:b5dada8cd8857b5bd5bda799464e48b3023c7d7df98fdb958f1370e7c77c042d",
       "status": "queued"
     },
     {
@@ -31011,7 +31046,7 @@
         "curriculum-liberty-psychology-military-resilience-online",
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:12095622bb3d374e372f4962d4a70a96e8a40abf86a249932dc79958c4822941",
+      "inputFingerprint": "sha256:a3963d850158270799106da22ab78d46947bdb80615ec27aeb1532590935be65",
       "status": "queued"
     },
     {
@@ -31053,7 +31088,7 @@
         "curriculum-liberty-psychology-military-resilience-online",
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:be3f3d80ff5b43269912ce2fae11a8ba54dece454ed2b6d8780cf45cc352616f",
+      "inputFingerprint": "sha256:8638f4b8b484454ce578600f7b2c3b628b27c83794e18bfaadbdd80e4435fc31",
       "status": "queued"
     },
     {
@@ -31095,7 +31130,7 @@
         "curriculum-liberty-psychology-military-resilience-online",
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:57e0dd2ebd260607ffa3e14955e9dcdb2f65be5e98cb88f0de61fce5e4bb789e",
+      "inputFingerprint": "sha256:8eea6387cb832718fba86ba594d766dc20fb2af0d8c5b09df8c99e175c645952",
       "status": "queued"
     },
     {
@@ -31139,7 +31174,7 @@
         "curriculum-liberty-psychology-military-resilience-online",
         "curriculum-liberty-religion-aa-online"
       ],
-      "inputFingerprint": "sha256:8b40626b1192c1b782bbf3b719f957497a28b3d1140911725c702f448fa374cc",
+      "inputFingerprint": "sha256:97131df77de30f928ecdefb2d788fdb1365db8eb72fd579b3d463675678bd6fb",
       "status": "queued"
     },
     {
@@ -31179,7 +31214,7 @@
         "curriculum-liberty-psychology-developmental-psychology-online",
         "curriculum-liberty-psychology-military-resilience-online"
       ],
-      "inputFingerprint": "sha256:ed48e93c9151a0ca8ba45b40f94605ace8f8e4949cda238134f2e086fc43178a",
+      "inputFingerprint": "sha256:3182978199fd899e6fb2662e85c15ee6b60391602e69561afbd42803490aa207",
       "status": "queued"
     },
     {
@@ -31219,7 +31254,7 @@
         "curriculum-liberty-psychology-developmental-psychology-online",
         "curriculum-liberty-psychology-military-resilience-online"
       ],
-      "inputFingerprint": "sha256:221feb034ab810feea15e25a552e23cb527c98a53d4d6fa52b2f4c006200f7c6",
+      "inputFingerprint": "sha256:0a355a8e7ea793846b85cde6a853f79a406e1fb0399e70688812fa9028ed7211",
       "status": "queued"
     },
     {
@@ -31228,7 +31263,7 @@
       "sourceId": "source-14aa1bacde0ab33b8273a30a",
       "url": "https://catalog.liberty.edu/undergraduate/academic-support/academic-information-policies-online-program/",
       "kind": "academic-policy",
-      "priority": 880,
+      "priority": 980,
       "affectedProgramIds": [
         "liberty-catalog-5a26b73e7380bcf4-online",
         "liberty-catalog-af9ac1098c168c17-online",
@@ -31237,19 +31272,21 @@
         "liberty-catalog-fa62c08cdfa0c990-criminal-psychology-online",
         "liberty-catalog-fa62c08cdfa0c990-crisis-counseling-online",
         "liberty-catalog-fa62c08cdfa0c990-developmental-psychology-online",
-        "liberty-catalog-fa62c08cdfa0c990-military-resilience-online"
+        "liberty-catalog-fa62c08cdfa0c990-military-resilience-online",
+        "liberty-catalog-fa62c08cdfa0c990-online"
       ],
       "affectedModelIds": [
         "curriculum-liberty-history-bs-online",
         "curriculum-liberty-human-services-bs-online",
         "curriculum-liberty-psychology-addictions-online",
+        "curriculum-liberty-psychology-bs-online",
         "curriculum-liberty-psychology-christian-counseling-online",
         "curriculum-liberty-psychology-criminal-psychology-online",
         "curriculum-liberty-psychology-crisis-counseling-online",
         "curriculum-liberty-psychology-developmental-psychology-online",
         "curriculum-liberty-psychology-military-resilience-online"
       ],
-      "inputFingerprint": "sha256:16c7393b1fa75287c0c6e4bfd606243363f7e77c338ad0a074f1505a867810a4",
+      "inputFingerprint": "sha256:741573d008f2ef86f51411a95f8b3e3948af95d496035c3cf28058f466cee887",
       "status": "queued"
     },
     {
@@ -31266,7 +31303,7 @@
       "affectedModelIds": [
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:0ac6532fe702c6f0e4ee735e5fe7b8f65358f76bd8c3d290b3569bc882770ead",
+      "inputFingerprint": "sha256:bb031972d4d28dc84bdb22c0a2adc34019cafe465270b2a4de23be2029d171f6",
       "status": "queued"
     },
     {
@@ -31282,7 +31319,7 @@
       "affectedModelIds": [
         "curriculum-liberty-human-services-bs-online"
       ],
-      "inputFingerprint": "sha256:d77168c1a80521ea6f19a0caa73ca750802a543616e94243716eda5510bc73f0",
+      "inputFingerprint": "sha256:bce02390fa6135f10bb9de2bfe9c1af1f53505bff46a64cedcb95c60ebbcdb28",
       "status": "queued"
     },
     {
@@ -31314,7 +31351,7 @@
       "affectedModelIds": [
         "curriculum-liberty-human-services-bs-online"
       ],
-      "inputFingerprint": "sha256:85f20c9381e1fcdf03143d684b474f00fcee2c1e65c6e0e7805012301ea9c2c6",
+      "inputFingerprint": "sha256:22311e1e6158c71680583d6a5667f0db129212592f7b836a46e4685d87f4aa05",
       "status": "queued"
     },
     {
@@ -31570,7 +31607,7 @@
       "affectedModelIds": [
         "curriculum-liberty-human-services-bs-online"
       ],
-      "inputFingerprint": "sha256:7df519109a71ca5e75eeb2c6fb4de085a85b411189e276f7a0dddad9ee8ee662",
+      "inputFingerprint": "sha256:ff604210ec5cc909ef0eca2cfa0bb07e00af6257490f193e54be1a6004738b82",
       "status": "queued"
     },
     {
@@ -31602,7 +31639,7 @@
       "affectedModelIds": [
         "curriculum-liberty-psychology-bs-online"
       ],
-      "inputFingerprint": "sha256:6c78d51c06b016ae9727199646e1fcf479db71bc90b119a602f423d4d3a41569",
+      "inputFingerprint": "sha256:dccb1717067c5e38205bbdb9e716cb8d95e784387a6e2c4b5bc24fd569d94edf",
       "status": "queued"
     },
     {
@@ -31712,7 +31749,7 @@
         "liberty-dba"
       ],
       "affectedModelIds": [],
-      "inputFingerprint": "sha256:0156852081acc76476b4f0db843ca687ad10c01b46421690d6b6ff81988d0591",
+      "inputFingerprint": "sha256:fa348209fa8527c37e20aba71a56d670c3bdb2a2e419d39b4ad26fa44632265f",
       "status": "queued"
     },
     {
@@ -32112,7 +32149,7 @@
         "liberty-catalog-ffecf16d37b96e1b"
       ],
       "affectedModelIds": [],
-      "inputFingerprint": "sha256:7b009d72b9f6814d45a18b1679bcd32a54251269ab8a668f05e70aec231b7a34",
+      "inputFingerprint": "sha256:7a29110947f2b67cdcc4f61f41238b044aa446ccbee165930b4da959f572fcca",
       "status": "queued"
     },
     {
@@ -37590,5 +37627,5 @@
       "status": "queued"
     }
   ],
-  "revision": "school-batch-v1:f67e3d67e3120a0952d473fe03fa21e52edac45381cf84466f41cca8e8fec606"
+  "revision": "school-batch-v1:4170f27dba35ca9a9c4bd7f27531abc7fdb5893fbd80da8e0aa9edca8f9d99ae"
 }

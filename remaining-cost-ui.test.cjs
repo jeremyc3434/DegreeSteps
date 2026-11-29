@@ -36,7 +36,8 @@ test('comparison cards show the same planning estimate as the plan library index
   assert.match(html,new RegExp('data-estimate-min="'+expected.min+'" data-estimate-max="'+expected.max+'"'),id);
   const fmt=v=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(v);
   assert(html.includes(fmt(expected.min)+'–'+fmt(expected.max)),id+' shows the shared range');
-  assert.match(html,/Planning estimate/);assert.doesNotMatch(html,/Known costs so far|\$334|Tuition \+ courses estimate/);
+  assert.match(html,expected.partial?/Known charges so far/:/Planning estimate/);assert.doesNotMatch(html,/Known costs so far|\$334|Tuition \+ courses estimate/);
+  if(expected.partial){assert.match(html,/Some selected course prices are not included: Christian Leaders Institute/);assert.equal(expected.partial,true);}
   assert.doesNotMatch(html,/data-action="cost-time"/,'the worksheet tray button is not shown on the compare page');
  }
 });
@@ -50,9 +51,17 @@ test('a plan without a shared estimate says the cost needs confirmation and neve
 });
 test('cost priority ranks by the shared estimate low end, then midpoint',()=>{
  const {ui,priority}=mount();priority('cost');
- const psych=scenario('liberty-catalog-fa62c08cdfa0c990-online'),cj=scenario('liberty-criminal-justice-online'),wgu=scenario('wgu-catalog-2e49db64c32dfc79');
- ui.setView({scenarios:[cj,psych]});assert.equal(ui.bestId(),psych.id);assert.equal(ui.recommendationLabel(true),'Lowest estimated cost');
- ui.setView({scenarios:[cj,psych,wgu]});assert.equal(ui.bestId(),wgu.id);
+ const human=scenario('liberty-catalog-af9ac1098c168c17-online'),cj=scenario('liberty-criminal-justice-online'),wgu=scenario('wgu-catalog-2e49db64c32dfc79');
+ assert(index.plans[human.draft.pathway.id].estimate&&!index.plans[human.draft.pathway.id].estimate.partial);
+ ui.setView({scenarios:[human,cj]});assert.equal(ui.bestId(),cj.id);assert.equal(ui.recommendationLabel(true),'Lowest estimated cost');
+ ui.setView({scenarios:[human,cj,wgu]});assert.equal(ui.bestId(),wgu.id);
+});
+test('unknown CLI fees prevent a lowest-total-cost winner while reviewed university tuition remains comparable',()=>{
+ const {ui,priority}=mount(),psych=scenario('liberty-catalog-fa62c08cdfa0c990-online'),cj=scenario('liberty-criminal-justice-online');
+ assert.equal(index.plans[psych.draft.pathway.id].estimate.partial,true);
+ assert.deepEqual(index.plans[psych.draft.pathway.id].estimate.unpriced,['Christian Leaders Institute']);
+ ui.setView({scenarios:[psych,cj]});priority('cost');assert.equal(ui.bestId(),null);
+ priority('tuition');assert.equal(ui.bestId(),psych.id,'A supported tuition comparison must not be disabled with the missing outside price.');
 });
 test('a plan without a shared estimate prevents a lowest-cost winner',()=>{
  const {ui,priority}=mount();priority('cost');

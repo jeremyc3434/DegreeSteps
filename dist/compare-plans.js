@@ -152,7 +152,9 @@
  const estimateMid=range=>(range.min+range.max)/2;
  function estimateMetric(s,metric){
   const value=sharedEstimate(s);if(!value)return null;
-  if(metric==='cost')return value.costs.knownRange;
+  // A provider with no price cannot make a route the lowest-cost choice.
+  // Its reviewed university tuition can still be compared independently.
+  if(metric==='cost')return value.status==='planning-range'?value.costs.knownRange:null;
   if(metric==='tuition')return value.costs.universityTuition||null;
   if(metric==='terms')return value.timing.totalMonths||null;
   return null;

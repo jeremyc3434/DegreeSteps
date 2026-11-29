@@ -83,12 +83,20 @@
    const outsideMin=pace(assumptions.outsideCoursesPerMonthMin,2,'outside-course pace',{min:.25,max:20}),outsideMax=pace(assumptions.outsideCoursesPerMonthMax,4,'outside-course pace',{min:.25,max:20});
    const universityMin=pace(assumptions.universityUnitsPerTermMin,entry.pace.defaultMin,'university course load',{integer:true,min:entry.pace.min,max:entry.pace.max}),universityMax=pace(assumptions.universityUnitsPerTermMax,entry.pace.defaultMax,'university course load',{integer:true,min:entry.pace.min,max:entry.pace.max});
    if(outsideMax<outsideMin||universityMax<universityMin)throw Error('The slower pace must not exceed the faster pace.');
-   const requirements=new Map(program.requirements.map(item=>[item.id,item])),seen=new Set(),courses=new Map(),missing=[],sourceIds=new Set(entry.sourceIds);
+   const requirements=new Map(program.requirements.map(item=>[item.id,item])),balance=Planner.creditBalancePolicy?.(program),seen=new Set(),courses=new Map(),missing=[],sourceIds=new Set(entry.sourceIds);
    let total=0,outside=0,university=0,remainingUniversity=0,finished=0,conditionalUnits=0;
    for(const row of plan.rows){
     const requirement=requirements.get(row?.requirementId),option=list(requirement?.options).find(item=>item.id===row.option?.id&&item.provider===row.option?.provider&&item.code===row.option?.code&&near(item.credits,row.credits));
-    if(!requirement||seen.has(row.requirementId)||!finite(row.credits)||row.credits<0||!near(row.credits,requirement.credits)||!['planned','reported','confirmed','unresolved'].includes(row.status)||!option||row.unknownProvenance)throw Error('A selected course or its credit source is incomplete or inconsistent.');
+    const derived=balance?.balanceRequirementIds.includes(row?.requirementId);
+    const inactive=derived&&requirement?.credits===0&&row.credits===0&&row.option===null&&row.creditBalanceDerived===true&&row.nativeRequirementCredits===0&&row.status==='planned'&&row.institutional===false&&row.upper===false&&Array.isArray(row.sourceIds)&&row.sourceIds.length===0;
+    // The fresh academic check above validates policy sources, row identities and
+    // the exact shortfall. Only its reviewed awards may differ from native content.
+    const reviewedCredits=option&&row.nativeRequirementCredits===requirement.credits&&(
+     derived&&row.creditBalanceDerived===true&&option.provider==='University'||
+     list(balance?.equivalencies).some(binding=>binding.requirementId===requirement.id&&binding.awardedCredits===row.credits&&list(binding.options).some(identity=>identity.optionId===option.id&&identity.provider===option.provider&&identity.code===option.code)));
+    if(!requirement||seen.has(row.requirementId)||!finite(row.credits)||row.credits<0||!near(row.credits,requirement.credits)&&!reviewedCredits||!['planned','reported','confirmed','unresolved'].includes(row.status)||!option&&!inactive||row.unknownProvenance)throw Error('A selected course or its credit source is incomplete or inconsistent.');
     seen.add(row.requirementId);total+=row.credits;
+    if(inactive)continue;
     const done=row.status==='reported'||row.status==='confirmed';if(done)finished+=row.credits;
     if(option.provider==='University'||row.institutional===true){university+=row.credits;if(!done)remainingUniversity+=row.credits;continue;}
     outside+=row.credits;if(done)continue;

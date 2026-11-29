@@ -8,6 +8,7 @@ import {assessPathwayQuality} from './pathway-quality.mjs';
 const read=async path=>JSON.parse(await readFile(new URL('../'+path,import.meta.url),'utf8'));
 const canonical=await read('content/pathway-kits/liberty/programs/human-services-bs-online.json');
 const review=await read('content/curricula/snapshots/liberty/human-services-online-baseline-review-2026-11-24.json');
+const scopedStudy=await read('content/research-batches/liberty-human-services-psyc316-reviewed-2026-11-29.json');
 const providers=['Sophia','Study.com','StraighterLine','CLEP','DSST'];
 const choices=canonical.modelFields.reviewedBaselineChoices.optionSelections;
 const byId=new Map(canonical.requirements.map(row=>[row.id,row]));
@@ -78,22 +79,24 @@ test('canonical Human Services preserves five distinct eligible named major choi
  assert.equal(canonical.modelFields.assessmentsPassed,undefined);
 });
 
-test('compiled Human Services provides a fresh 60 outside / 60 Liberty plan with no academic research blocker',async()=>{
+test('compiled Human Services keeps the original named ledger and applies the exact reviewed 63 outside / 57 Liberty update',async()=>{
  const model=(await read('dist/data/curricula/liberty.json')).models.find(model=>model.id===canonical.modelId);
- assert.equal(model.reviewedBaselineChoices.reviewId,review.id,'Regenerate the compiled curriculum after the canonical and shared-award changes.');
+ assert.equal(model.reviewedBaselineChoices.reviewId,scopedStudy.id);assert.equal(model.reviewedBaselineChoices.previousReviewId,review.id,'Keep the prior baseline review rather than rewriting its historical facts.');
  const before=JSON.stringify(model);
  const plan=Planner.generate(model,{providers,allowConditional:false,priority:'transfer',completed:[],optionSelections:model.reviewedBaselineChoices.optionSelections,optimizationNodeBudget:12000});
- const quality=assessPathwayQuality({model,plan,asOf:review.checkedOn});
+ const quality=assessPathwayQuality({model,plan,asOf:scopedStudy.checkedOn});
  assert.equal(quality.publication.ready,true,JSON.stringify(quality.findings));
  assert.equal(quality.research.blockingFindings,0);assert.equal(quality.research.conditionalFindings,0);
- assert.equal(plan.totals.external,60);assert.equal(plan.totals.institutional,60);
- assert.equal(plan.totals.majorInstitutional,45);assert.equal(plan.totals.upper,54);
+ assert.equal(plan.totals.external,63);assert.equal(plan.totals.institutional,57);
+ assert.equal(plan.totals.majorInstitutional,42);assert.equal(plan.totals.upper,54);
  assert.equal(plan.totals.accounted,120);assert.equal(plan.totals.confirmed,0);assert.equal(plan.totals.reported,0);
  assert.equal(plan.validation.academicCountsValid,true);assert.equal(plan.validation.policyChecksComplete,true);assert.deepEqual(plan.validation.errors,[]);
  assert(plan.rows.every(row=>row.status==='planned'));
  const chosen=id=>plan.rows.find(row=>row.requirementId===id).option;
  assert.equal(chosen('univ-104').provider,'University');assert.equal(chosen('univ-104').credits,3);
- assert.deepEqual(review.majorChoices.map(choice=>chosen(choice.requirementId).receivingCode||chosen(choice.requirementId).code),review.majorChoices.map(choice=>choice.code));
+ const target=scopedStudy.targets[0],placement=scopedStudy.placements.find(row=>row.id===target.placementId),award=scopedStudy.awards.find(row=>row.id===target.awardId);
+ assert.deepEqual(review.majorChoices.map(choice=>chosen(choice.requirementId).receivingCode||chosen(choice.requirementId).code),review.majorChoices.map(choice=>choice.requirementId===placement.requirementId?award.receivingCode:choice.code));
+ const current=chosen(placement.requirementId);assert.equal(current.id,target.newOptionId);assert.equal(current.code,'SDCM-0134');assert.equal(current.sourceCredits,3);assert.equal(current.sourceCreditSystem,'semester');assert.equal(current.courseVersion,'3');assert.equal(current.recommendationStart,'2023-07-01');assert.equal(current.recommendationEnd,'2027-01-31');assert.equal(current.minimumTransferGrade,'C');assert.equal(current.minScore,70);
  for(const [id,code,receiving]of [['human-services-mixed-elective-1','SDCM-0182','PSYC 312'],['human-services-mixed-elective-3','SDCM-0181','PSYC 380']]){
   const option=chosen(id);assert.equal(option.provider,'Study.com');assert.equal(option.code,code);assert.equal(option.receivingCode,receiving);
   assert.equal(option.credits,3);assert.equal(option.sourceCredits,3);assert.equal(option.sourceCreditSystem,'semester');assert.equal(option.sourceUpper,true);assert.equal(option.upper,true);
@@ -114,6 +117,6 @@ test('the retained CLI theology alternative stays conditional when explicitly se
  assert.equal(plan.rows.find(row=>row.requirementId==='theo-104').option.id,alternative.id);
  assert.equal(alternative.credits,4);assert.equal(alternative.providerListedCreditQuantity,3);
  assert.equal(alternative.sourceCredits,undefined);assert.equal(alternative.sourceCreditSystem,undefined);assert.equal(alternative.sourceCreditStatus,'unknown');
- assert.equal(assessPathwayQuality({model,plan,asOf:review.checkedOn}).publication.ready,false);
+ const quality=assessPathwayQuality({model,plan,asOf:scopedStudy.checkedOn});assert.equal(quality.publication.ready,false);assert.equal(quality.findings.filter(finding=>finding.code==='source-review-due').length,0,'The untouched Human Services CLI hold is not caused by using a date before the current reviewed Study addition.');
  assert.equal(plan.totals.accounted,120);assert.equal(plan.totals.confirmed,0);assert.equal(plan.totals.reported,0);
 });

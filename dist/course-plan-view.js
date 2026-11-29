@@ -16,7 +16,7 @@
   // never independently authorized variable-credit degree models.
   function creditProjection(draft) {
     const program = draft?.program, plan = draft?.plan;
-    const candidate = program?.degreeCreditBalancePolicy?.enabled === true && program.degreeCreditBalancePolicy.kind === 'gcu-earned-credit-balance-v1';
+    const candidate = program?.degreeCreditBalancePolicy?.enabled === true;
     const rejected = candidate && plan ? {...draft,plan:{...plan,validation:{...plan.validation,academicCountsValid:false}}} : draft;
     const empty = {draft:rejected,balance:null,inactive:new Set()};
     if (!Planner?.creditBalancePolicy || !Planner?.validate || !program?.id || plan?.programId !== program.id || plan.validation?.academicCountsValid !== true || !Array.isArray(program.requirements) || !Array.isArray(plan.rows)) return empty;
@@ -120,7 +120,7 @@
     }
     return 'Published match for this degree';
   }
-  function mappingEvidence(row, option, sources, group) {
+  function mappingEvidence(row, option, sources, group, balance) {
     if (group === 'unmapped') return row.placementReason === 'excluded-source' ? 'Source not included' : row.placementReason === 'conditional-gap' ? 'Conditional match excluded' : 'Course match needed';
     if (group === 'universityRequired') return 'School requirement';
     if (group === 'universityReserved') return row.placementReason==='reserved-university'?'University credit minimum':'University course selected';
@@ -128,7 +128,9 @@
     if (option?.evidence === 'student-record') return 'Student record';
     if(option?.receivingMapStatus==='published-school-submitted'&&option.mappingEvidence?.claimOrigin==='receiving-institution-submitted'&&key(option.mappingEvidence.receivingCode)===key(row.code)&&sources.some(source=>list(option.mappingEvidence.sourceIds).includes(source.id)&&/^https:\/\/(?:www\.)?acenet\.edu\//i.test(source.url||'')))return option.evidence==='published'?'School-submitted mapping':'School-submitted · conditional';
     if (option?.evidenceType === 'community-reported' || sources.some(source => /^df-/.test(source.id || '') || /degreeforum|reddit/.test(source.url || ''))) return 'Community-reported match';
-    const official = option?.evidenceType === 'official-receiving-school-equivalency' || option?.evidenceType==='official-receiving-school-calculator'&&key(option.receivingCode)===key(row.code)&&option.calculatorAwardRange?.low===row.credits&&option.calculatorAwardRange?.high===row.credits || sources.some(source => source.evidenceType==='official-receiving-school-equivalency' ||
+    const contentBinding=list(balance?.equivalencies).find(binding=>binding.requirementId===row.requirementId&&binding.awardedCredits===row.credits&&binding.nativeCredits===row.nativeRequirementCredits&&list(binding.options).some(identity=>identity.optionId===option.id&&identity.provider===option.provider&&identity.code===option.code));
+    const calculatorCredits=contentBinding?contentBinding.nativeCredits:row.credits;
+    const official = option?.evidenceType === 'official-receiving-school-equivalency' || option?.evidenceType==='official-receiving-school-calculator'&&key(option.receivingCode)===key(row.code)&&option.calculatorAwardRange?.low===calculatorCredits&&option.calculatorAwardRange?.high===calculatorCredits || sources.some(source => source.evidenceType==='official-receiving-school-equivalency' ||
       /equivalenc|institution-submitted/i.test(source.title || '') && /\.edu(?:\/|$)|smartcatalogiq\.com/i.test(source.url || ''));
     if (official) return option?.evidence === 'conditional' ? 'School-listed · conditions apply' : 'School-listed match';
     return 'Mapping needs review';
@@ -371,7 +373,7 @@
         ...(creditView.balance && typeof row.nativeRequirementCredits === 'number' ? {nativeRequirementCredits:row.nativeRequirementCredits,creditBalanceDerived:creditView.balance.balanceRequirementIds.includes(row.requirementId)} : {}),
         ...(group === 'unmapped' ? {courseUrl:null,providerUrl:null,providerLinkLabel:''} : links(record || option,provider,courseCatalog)),
         evidenceUrl:source.map(item => safeURL(item.url)).find(Boolean) || (group === 'unmapped' ? null : safeURL(option.url)),
-        evidenceLabel:(group!=='completed'&&!['confirmed','reported'].includes(row.status)&&(group!=='unmapped'||reviewKind(requirement,option,null)==='choose')&&reviewLabel(requirement,option,reviewMap(program)))||mappingEvidence(row,option,source,group),
+        evidenceLabel:(group!=='completed'&&!['confirmed','reported'].includes(row.status)&&(group!=='unmapped'||reviewKind(requirement,option,null)==='choose')&&reviewLabel(requirement,option,reviewMap(program)))||mappingEvidence(row,option,source,group,creditView.balance),
         conditions:unique([...list(row.conditions),...list(option.conditions),text(row.notes),text(row.prerequisiteNotes),text(requirement?.prerequisiteNotes)]),
         status:group === 'completed' ? row.status : progressState(row,option,program,record,group) === 'in-progress' ? 'in-progress' : row.status,
         progressState:progressState(row,option,program,record,group),

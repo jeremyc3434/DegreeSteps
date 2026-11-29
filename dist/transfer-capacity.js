@@ -23,8 +23,24 @@
  const used=values=>values.accepted+reserved(values);
  const safeUrl=value=>{try{const url=new URL(value);return url.protocol==='https:'&&!url.username&&!url.password;}catch{return false;}};
  const policyReviews=program=>[program.policyReview,program.unresolvedChecks].flatMap(value=>Array.isArray(value)?value:value&&typeof value==='object'?Object.entries(value).map(([field,check])=>check&&typeof check==='object'?{field,...check}:{field,status:'unverified',message:String(check)}):[]);
+ // Only the planner's complete reviewed policy and a fresh whole-plan check
+ // can replace native course weight with the actual earned-credit allocation.
+ // This includes the named balance course and its inactive zero-credit row.
+ function reviewedRequirements(program,plan){
+  const requirements=list(program.requirements);
+  if(program.degreeCreditBalancePolicy?.enabled!==true)return requirements;
+  if(!Planner?.creditBalancePolicy||!Planner?.validate||!program.id||plan.programId!==program.id||!Array.isArray(plan.rows))return null;
+  try{
+   if(!Planner.creditBalancePolicy(program)||new Set(requirements.map(row=>row.id)).size!==requirements.length||plan.rows.length!==requirements.length)return null;
+   const rows=new Map(plan.rows.map(row=>[row.requirementId,row]));
+   if(rows.size!==requirements.length||requirements.some(row=>!rows.has(row.id)))return null;
+   const validation=Planner.validate(program,plan);
+   if(validation.academicCountsValid!==true||validation.errors.some(issue=>['mapping_tampered','requirement_classification','prerequisite_tampered','unsupported_option','missing_evidence','ledger_shape'].includes(issue.code)))return null;
+   return requirements.map(row=>({...row,credits:rows.get(row.id).credits}));
+  }catch{return null;}
+ }
  function evaluate({program={},plan={},input={}}={}){
-  const unknowns=[],warnings=[],assumptions=[],requirements=list(program.requirements),byId=new Map(requirements.map(row=>[row.id,row])),units=program.creditSystem||'semester';
+  const projected=reviewedRequirements(program,plan),unknowns=[],warnings=[],assumptions=[],requirements=projected||list(program.requirements),byId=new Map(requirements.map(row=>[row.id,row])),units=program.creditSystem||'semester';
   const unknown=(field,message)=>{if(!unknowns.some(item=>item.field===field))unknowns.push({field,message});};
   const warn=(code,message)=>{if(!warnings.some(item=>item.code===code))warnings.push({code,message});};
   const unresolved=field=>policyReviews(program).some(check=>check&&typeof check==='object'&&check.field===field&&!['verified','confirmed','resolved','not-applicable','published'].includes(check.status));
@@ -55,7 +71,8 @@
    if(!valid(fraction)||fraction>1||!finite(basis)||basis<=0||total===null||basis>total){unknown('majorResidency','The major-residency fraction needs its exact credit basis.');majorMinimum=null;}
    else majorMinimum=Math.max(majorMinimum||0,fraction*basis);
   }
-  const all=bucket(),alt=bucket(),school=bucket(),sourceBuckets={},rows=[],allocatedRequirements=new Map(),actions=new Map(),bundleActions=new Map(),receivingAwards=new Map();let invalidAllocation=false,unclassifiedCredits=0;
+  const all=bucket(),alt=bucket(),school=bucket(),sourceBuckets={},rows=[],allocatedRequirements=new Map(),actions=new Map(),bundleActions=new Map(),receivingAwards=new Map();let invalidAllocation=projected===null,unclassifiedCredits=0;
+  if(projected===null)unknown('degreeCreditBalancePolicy','The earned-credit balance needs its reviewed policy, source identities and complete course allocation.');
   for(const original of list(plan.rows)){
    if(!original?.option)continue;
    const row={...original,option:{...original.option}},requirement=byId.get(row.requirementId);

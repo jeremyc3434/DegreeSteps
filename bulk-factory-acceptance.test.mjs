@@ -52,7 +52,15 @@ test('the independently frozen 45 published degree contracts survive bulk expans
     assert.equal(model.school,expected.school);assert.equal(model.level,expected.academicLevel);
     assert.equal(model.totalCredits,expected.degreeUnits);assert.equal(model.creditSystem,expected.creditSystem);
     assert.equal(String(model.catalogYear||model.catalog||'').replace(/[–—]/g,'-'),expected.catalog);
-    assert.equal(model.requirements.length,expected.requirementCount);assert.equal(units(model.requirements),expected.degreeUnits);
+    // A validated balance policy may append a zero-native-credit row for a
+    // named course used only when an actual transfer leaves degree hours short.
+    // It cannot remove, rename or disguise any original native requirement.
+    const balance=Planner.creditBalancePolicy(model),derived=new Set(balance?.balanceRequirementIds||[]);
+    const native=model.requirements.filter(row=>!(row.credits===0&&derived.has(row.id)));
+    const originalIds=new Set(expected.baselines.flatMap(baseline=>baseline.rows.map(row=>row.requirementId)));
+    assert.equal(native.length,expected.requirementCount);assert.equal(originalIds.size,expected.requirementCount);
+    assert.deepEqual(new Set(native.map(row=>row.id)),originalIds,'Every frozen native requirement remains exact.');
+    assert.equal(units(model.requirements),expected.degreeUnits);
     assert.equal(report.publication.ready,true);assert.equal(report.research.completeRequirementLedger,true);
     assert.equal(report.research.completeNamedBaseline,true);assert.equal(report.research.academicCountsValid,true);
     assert.equal(report.research.blockingFindings,0);assert.equal(report.metrics.conditionalOutsideCredits,0);

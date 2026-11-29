@@ -147,3 +147,69 @@ test('evaluation is deterministic and leaves every program, choice and private i
  const {program,row}=fixture();const value={program,plan:{rows:[row(0)]},input:{enrolled:false}},snapshot=JSON.stringify(value);
  assert.deepEqual(Capacity.evaluate(value),Capacity.evaluate(value));assert.equal(JSON.stringify(value),snapshot);
 });
+
+function reviewedLiberty(university=false){
+ const Planner=require('./dist/planner.js'),review=require('./content/research-batches/liberty-cli-shortfall-reviewed-2026-11-29.json');
+ const target=review.targets.find(row=>row.modelId==='curriculum-liberty-psychology-bs-online');
+ const program=clone(require('./dist/data/curricula/liberty.json').models.find(row=>row.id===target.modelId));
+ const selections=clone(program.reviewedBaselineChoices.optionSelections);
+ if(university)selections[target.requirementId]=program.requirements.find(row=>row.id===target.requirementId).options.find(option=>option.provider==='University').id;
+ const input={providers:[...new Set(program.requirements.flatMap(row=>row.options.map(option=>option.provider)))].filter(provider=>provider!=='University'),allowConditional:false,priority:'transfer',completed:[],optionSelections:selections,optimizationNodeBudget:0};
+ const plan=Planner.generate(program,input);
+ assert.equal(Planner.creditBalancePolicy(program)?.kind,'liberty-reviewed-credit-shortfall-v1');
+ assert.equal(plan.validation.academicCountsValid,true);
+ return{program,plan,input,target};
+}
+
+test('the actual reviewed Liberty three-plus-one plan shows nine credits of room without awarding planned courses',()=>{
+ const value=reviewedLiberty(),snapshot=JSON.stringify(value),result=Capacity.evaluate(value);
+ assert.deepEqual([result.transferLimit,result.university.minimum,result.plannedCredits,result.remainingCapacity],[90,30,81,9]);
+ assert.equal(result.university.planned,39);assert.equal(result.acceptedCredits,0);assert.equal(result.reportedCredits,0);assert.equal(result.university.remainingMinimum,30);
+ assert.equal(result.providers['Christian Leaders Institute'].planned,3);assert.equal(result.alternative.planned,81,'The balance exception does not reclassify original source types.');
+ assert.equal(result.constraints.fourYear.assignedCredits,0,'A source label does not establish four-year issuer eligibility.');
+ assert.equal(result.completeRequirementLedger,true);assert.equal(result.unallocatedRequirementCredits,0);assert.equal(result.verifiedPolicy,true);
+ assert(!result.eligibleOpenRequirementIds.includes(value.target.balance.requirementId));assert.deepEqual(result.warnings,[]);
+ const html=require('./dist/plan-starter-workspace.js').capacityHTML(value);
+ assert.match(html,/<dt>Room under limit<\/dt><dd>9<\/dd>/);assert.doesNotMatch(html,/<dt>Room under limit<\/dt><dd>Not set/);
+ assert.equal(JSON.stringify(value),snapshot,'Capacity projection leaves the native four-credit map, actual three-credit source and one-credit balance unchanged.');
+});
+
+test('the actual Liberty university choice retains twelve credits of room with only its reviewed balance row inactive',()=>{
+ const value=reviewedLiberty(true),balance=value.plan.rows.find(row=>row.requirementId===value.target.balance.requirementId),result=Capacity.evaluate(value);
+ assert.equal(balance.credits,0);assert.equal(balance.option,null);
+ assert.deepEqual([result.transferLimit,result.plannedCredits,result.university.planned,result.remainingCapacity],[90,78,42,12]);
+ assert.equal(result.acceptedCredits,0);assert.equal(result.completeRequirementLedger,true);assert.deepEqual(result.warnings,[]);
+});
+
+test('a reviewed balance projection rechecks source identity, complete rows and actual quantities instead of trusting a saved validation flag',()=>{
+ const original=reviewedLiberty();
+ for(const change of [
+  value=>{value.plan.programId='another-degree';},
+  value=>{value.plan.rows.pop();},
+  value=>{value.plan.rows.push(clone(value.plan.rows[0]));},
+  value=>{const row=value.plan.rows.find(row=>row.requirementId===value.target.balance.requirementId);row.credits=2;row.option.credits=2;},
+  value=>{value.plan.rows.find(row=>row.requirementId===value.target.balance.requirementId).option.code='ANY 101';},
+  value=>{value.plan.rows.find(row=>row.requirementId===value.target.requirementId).option.sourceCredits=4;},
+  value=>{value.plan.rows.find(row=>row.requirementId===value.target.requirementId).sourceIds=[];},
+  value=>{value.plan.rows.find(row=>row.credits===3&&row.requirementId!==value.target.requirementId).option.sourceIds=[];}
+ ]){
+  const value=clone(original);change(value);assert.equal(value.plan.validation.academicCountsValid,true,'The stale caller flag is deliberately retained.');
+  const result=Capacity.evaluate(value);assert.equal(result.remainingCapacity,null);assert.equal(result.fitAssessmentComplete,false);assert.deepEqual(result.eligibleOpenRequirementIds,[]);
+  assert(result.unknowns.some(row=>row.field==='degreeCreditBalancePolicy'));
+ }
+});
+
+test('unknown or changed balance evidence cannot authorize zero-native-credit exceptions',()=>{
+ for(const university of [false,true])for(const change of [
+  value=>{value.program.degreeCreditBalancePolicy.kind='unreviewed-balance';},
+  value=>{value.program.degreeCreditBalancePolicy.maxBalanceCredits=2;},
+  value=>{value.program.sources.find(source=>source.id===value.program.degreeCreditBalancePolicy.sourceIds[0]).url='https://example.org/policy';}
+ ]){
+  const value=reviewedLiberty(university);change(value);const result=Capacity.evaluate(value);
+  assert.equal(result.remainingCapacity,null);assert.equal(result.fitAssessmentComplete,false);assert.deepEqual(result.eligibleOpenRequirementIds,[]);
+ }
+ const {program,row}=fixture();program.requirements[0].credits=0;
+ const forged={...row(0),credits:1,creditBalanceDerived:true,nativeRequirementCredits:0,option:{...row(0).option,provider:'University',credits:1}};
+ const result=Capacity.evaluate({program,plan:{rows:[forged]}});
+ assert.equal(result.remainingCapacity,null);assert(result.warnings.some(row=>row.code==='credit-quantity-or-units'));
+});

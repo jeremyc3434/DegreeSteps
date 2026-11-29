@@ -38,7 +38,7 @@ test('the Excelsior starting route gets a planning range that charges tuition an
  assert.equal(result.costs.providerBreakdown.find(item=>item.provider==='StraighterLine').cost,null);assert.equal(result.costs.outsideCourses,null);
  assert.equal(result.timing.termLabel,'trimester');assert.equal(result.timing.totalMonths,null,'No invented trimester length');
  assert.equal(JSON.stringify({program,plan}),before);
- const compact=View.render(result,{compact:true});assert.match(compact,/Planning estimate/);assert.match(compact,/trimesters/);assert.match(compact,/Some selected course prices are not included: StraighterLine/);
+ const compact=View.render(result,{compact:true});assert.match(compact,/Known charges so far/);assert.match(compact,/trimesters/);assert.match(compact,/Some selected course prices are not included: StraighterLine/);
  const without=startingRoute('curriculum-excelsior-bs-psychology',['StraighterLine']),full=Estimate.calculate({program:without.program,plan:without.plan,rates});
  assert.equal(full.status,'planning-range');assert(full.costs.knownRange.min>result.costs.knownRange.min,'Moving 3 credits to Excelsior adds their tuition and fees');
 });

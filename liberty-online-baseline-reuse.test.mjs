@@ -27,6 +27,7 @@ const priorReady=[
 ];
 const paths=['content/catalog/sophia-liberty-baseline-identities-reviewed-2026-11-18.json','content/catalog/liberty-extra-sophia-identities-reviewed-2026-11-24.json','content/curricula/snapshots/liberty/health-upper-provider-identities-2026-11-18-reviewed.json','content/catalog/liberty-psychology-study-identities-reviewed-2026-11-24.json','content/catalog/liberty-core-sophia-identities-reviewed-2026-11-24.json','content/catalog/liberty-core-study-identities-reviewed-2026-11-24.json','content/catalog/liberty-upper-psychology-study-identities-reviewed-2026-11-24.json'];
 const documents=await Promise.all(paths.map(read)),guide=await read('content/transfer-awards/snapshots/liberty-online-guide-awards-reviewed-2026-11-18.json'),kit=await loadKit('content/pathway-kits/liberty');
+const scopedStudy=await read('content/research-batches/liberty-human-services-psyc316-reviewed-2026-11-29.json');
 // Only these exact awards gained the reviewed online associate placement on November 25.
 const interdisciplinaryAAAwards=new Set([
  'liberty-online-baseline-soph-0016-to-envr-215',
@@ -122,7 +123,7 @@ test('reusable awards stay inside their reviewed programs, online format and cat
  }
 });
 test('every selected outside course in the three baselines retains independent current source facts and a separate exact Liberty award',()=>{
- const compiled=compileKit(kit).doc.models,expectedOutside={'history-bs-online':69,'human-services-bs-online':60,'psychology-addictions-online':69};
+ const compiled=compileKit(kit).doc.models,expectedOutside={'history-bs-online':69,'human-services-bs-online':63,'psychology-addictions-online':69};let scopedChecked=0;
  for(const slug of programs){
   const p=kit.programs.find(p=>p.slug===slug),model=compiled.find(model=>model.id===p.modelId),sources=new Map(model.sources.map(source=>[source.id,source]));
   assert.equal(Object.keys(model.reviewedBaselineChoices.optionSelections).length,model.requirements.length);
@@ -131,6 +132,16 @@ test('every selected outside course in the three baselines retains independent c
    const selected=model.reviewedBaselineChoices.optionSelections[requirement.id],option=requirement.options.find(option=>option.id===selected);
    if(!option){assert.equal(selected,'university-'+requirement.id);assert(!requirement.options.some(option=>option.provider==='University'));continue;}
    if(option.provider==='University')continue;
+   const target=scopedStudy.targets.find(target=>target.newOptionId===option.id);
+   if(target){
+    const identity=scopedStudy.identities.find(row=>row.id===target.identityId),award=scopedStudy.awards.find(row=>row.id===target.awardId),placement=scopedStudy.placements.find(row=>row.id===target.placementId);
+    assert.equal(model.id,placement.modelId);assert.equal(requirement.id,placement.requirementId);assert.equal(model.catalogYear,placement.catalogYear);assert.equal(model.format,placement.format);assert.equal(requirement.category,'major');assert.equal(requirement.minimumGrade,'C');
+    assert.equal(option.reviewedSharedProofSha256,scopedStudy.sharedProofSha256);assert.equal(option.reviewedTargetId,target.id);assert.equal(option.mappingReviewId,target.mappingReviewId);assert.equal(option.evidence,'published');assert.equal(option.code,identity.aceId);assert.equal(option.sourceCredits,3);assert.equal(option.sourceCreditSystem,'semester');assert.equal(option.sourceUpper,true);assert.equal(option.courseVersion,String(identity.aceVersion));assert.equal(option.recommendationStart,identity.recommendationStart);assert.equal(option.recommendationEnd,identity.recommendationEnd);assert.equal(option.minScore,70);assert.equal(option.minimumTransferGrade,'C');
+    assert.equal(option.receivingCode,award.receivingCode);assert.equal(option.credits,award.credits);assert.equal(option.credits,requirement.credits);assert.equal(option.upper,true);assert.equal(placement.excludeAlreadyUsed,true);
+    assert(identity.sourceIds.every(id=>option.identitySourceIds.includes(id)&&sources.get(id)?.kind==='ace'&&!award.sourceIds.includes(id)));assert(identity.periodSourceIds.every(id=>option.sourceIds.includes(id)&&sources.get(id)?.kind==='ace'));assert(award.sourceIds.every(id=>option.sourceIds.includes(id)&&sources.get(id)?.kind==='university'));assert(placement.sourceIds.every(id=>option.sourceIds.includes(id)&&sources.get(id)?.kind==='university'));
+    for(const source of scopedStudy.sources){assert.equal(sources.get(source.id)?.url,source.url);assert.equal(sources.get(source.id)?.nativeReceiptSha256,source.nativeReceiptSha256);}
+    scopedChecked++;outsideCredits+=option.credits;continue;
+   }
    const c=facts.get(option.provider+'|'+option.code),stamp=option.baselineAwardReview,a=guide.awards.find(award=>award.id===stamp?.receivingAwardId);
    assert(c&&stamp&&a,model.id+'/'+requirement.id+' cannot use a guide-only source identity');
    assertIndependentFacts(option,stamp,c,a,sources);assertReceivingAward(option,a,sources);
@@ -143,6 +154,7 @@ test('every selected outside course in the three baselines retains independent c
   }
   assert.equal(outsideCredits,expectedOutside[slug]);
  }
+ assert.equal(scopedChecked,1,'Only the exact independently reviewed Human Services PSYC placement is newly published.');
 });
 test('three new templates are published without removing any prior ready template',async()=>{
  const published=await read('dist/data/publication-index.json'),quality=await read('dist/data/pathway-quality-report.json');

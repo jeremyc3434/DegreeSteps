@@ -4,7 +4,8 @@ const registry=require('./dist/data/curriculum-registry.json'),baselines=require
 const ids=['liberty-business-residential','liberty-criminal-justice-online','liberty-criminal-justice-residential','curriculum-wgu-catalog-ecceaa488637ac83'];
 function fixture(id=ids[0],changes={}){
  const row=registry.models.find(item=>item.id===id),pack=JSON.parse(fs.readFileSync('dist/'+row.path,'utf8')),program=(pack.models||[pack]).find(item=>item.id===id),baseline=Object.values(baselines.baselines).find(item=>item.modelId===id);
- const selections={...Object.fromEntries(baseline.rows.map(item=>[item.requirementId,item.optionId])),...changes};
+ const derived=new Set(Planner.creditBalancePolicy(program)?.balanceRequirementIds||[]);
+ const selections={...Object.fromEntries(baseline.rows.filter(item=>item.optionId&&!derived.has(item.requirementId)).map(item=>[item.requirementId,item.optionId])),...changes};
  const providers=[...new Set(program.requirements.flatMap(row=>row.options.map(option=>option.provider)).filter(provider=>provider!=='University'))];
  const plan=Planner.generate(program,{providers,priority:'transfer',allowConditional:true,completed:[],optionSelections:selections});
  return{program,plan,rates};
@@ -75,10 +76,12 @@ test('Liberty Healthcare uses the exact online bachelor ledger and standard unde
  const wrong=structuredClone(program);wrong.format='Residential';assert.equal(Estimate.calculate({program:wrong,plan,rates}).reasonCode,'degree-rate-mismatch');
 });
 
-test('the reviewed Psychology route prices its retained UNIV 104 and actual 42 Liberty credits',()=>{
+test('explicit non-CLI Psychology preferences price retained UNIV 104 and the actual 42 Liberty credits',()=>{
  const id='curriculum-liberty-psychology-bs-online',entry=registry.models.find(item=>item.id===id),pack=JSON.parse(fs.readFileSync('dist/'+entry.path,'utf8')),program=pack.models.find(item=>item.id===id);
  const plan=Planner.generate(program,{providers:['Sophia','Study.com','CLEP'],priority:'transfer',allowConditional:true,completed:[]}),result=Estimate.calculate({program,plan,rates});
  assert.equal(result.available,true,result.reason);assert.equal(result.rateEntryId,'liberty-online-2026-27');assert.deepEqual([result.counts.totalUnits,result.counts.outsideUnits,result.counts.remainingUniversityUnits],[120,78,42]);
+ assert.equal(plan.rows.find(row=>row.requirementId==='theo-104').option.provider,'University');
+ const balance=Planner.creditBalancePolicy(program);assert(balance);const inactive=plan.rows.find(row=>balance.balanceRequirementIds.includes(row.requirementId));assert.equal(inactive.credits,0);assert.equal(inactive.option,null,'Excluding CLI must not purchase an unneeded balance credit.');
  assert.equal(program.requirements.find(row=>row.id==='univ-104').credits,3,'Pricing cannot invent a personal waiver');
  const fixed=Estimate.calculate({program,plan,rates,assumptions:{universityUnitsPerTermMin:18,universityUnitsPerTermMax:18}});
  assert.deepEqual(fixed.timing.universityTerms,{min:3,max:3});
@@ -159,7 +162,7 @@ test('the reviewed data generator reproduces the browser rate file without netwo
 const libertyBaselineRateReview=JSON.parse(fs.readFileSync('content/estimates/liberty-online-baseline-rate-bindings-reviewed-2026-11-24.json','utf8'));
 for(const [id,outside,university,terms,tuition,fees,tuitionAt12] of [
  ['curriculum-liberty-history-bs-online',69,51,3,20910,1147,21105],
- ['curriculum-liberty-human-services-bs-online',60,60,4,24990,1496,24600],
+ ['curriculum-liberty-human-services-bs-online',63,57,4,23565,1496,23955],
  ['curriculum-liberty-psychology-addictions-online',69,51,3,20910,1147,21105]
 ])test('new Liberty online baselines use their exact reviewed standard-rate binding: '+id,()=>{
  const f=fixture(id),before=JSON.stringify(f),result=Estimate.calculate(f);
