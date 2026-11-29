@@ -1,0 +1,31 @@
+{
+  "kind": "campus-native-source-receipts",
+  "version": 1,
+  "checkedOn": "2026-11-29",
+  "rawCaptureCountExcluded": true,
+  "receipts": [
+    {
+      "path": "content/source-captures/apu-campus-native-ledgers-response-2026-11-29.json",
+      "sourceIds": [
+        "apu-campus-transfer-ge",
+        "cbu-campus-program"
+      ],
+      "reason": "Native-only successful transfer GE waiver and current CBU campus program reads; raw current APU major/GE/CBU courses are bound separately."
+    },
+    {
+      "path": "content/source-captures/apu-campus-native-transfer-response-2026-11-29.json",
+      "sourceIds": [
+        "apu-campus-citrus-historical"
+      ],
+      "reason": "Historical Citrus articulation research receipt; candidates only, no current receiving award."
+    },
+    {
+      "path": "content/source-captures/apu-campus-cbu-campus-identity-response-2026-11-29.json",
+      "sourceIds": [
+        "apu-campus-identity"
+      ],
+      "reason": "Official city, housing, faith and CBU athletics native reads for root campus-facts integration. No APU Division I claim."
+    }
+  ],
+  "movedRedundantReplayReceipts": "outputs/campus-strategy"
+}

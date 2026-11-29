@@ -1,0 +1,402 @@
+{
+  "kind": "cumberlands-campus-curriculum-components",
+  "version": 1,
+  "checkedOn": "2026-11-29",
+  "school": "cumberlands",
+  "intendedProgram": {
+    "slug": "business-administration-bs-campus-2026-2027",
+    "modelId": "curriculum-cumberlands-business-administration-bs-campus-2026-2027",
+    "routeId": "cumberlands-business-administration-bs-campus-2026-2027",
+    "title": "Bachelor of Science in Business Administration",
+    "modality": "campus",
+    "campus": "Williamsburg, Kentucky",
+    "degreeMinimumCredits": 120,
+    "creditSystem": "semester"
+  },
+  "status": "held-source-components-not-a-degree-plan",
+  "publicationAllowed": false,
+  "observedComponentsCredits": 76,
+  "unresolvedAllocationCredits": 44,
+  "verifiedPolicies": {
+    "overallTransferMaximum": {
+      "credits": 90,
+      "creditSystem": "semester",
+      "calculation": "75 percent of the 120-credit bachelor minimum",
+      "scope": "Explicitly includes on-campus and online undergraduates; does not establish a provider-specific allowance",
+      "sourceIds": [
+        "cumberlands-campus-transfer-2026-11-29",
+        "cumberlands-campus-business-program-2026-11-29"
+      ]
+    },
+    "minimumUCCoursework": {
+      "credits": 30,
+      "creditSystem": "semester",
+      "calculation": "25 percent of the 120-credit bachelor minimum",
+      "sourceIds": [
+        "cumberlands-campus-transfer-2026-11-29"
+      ],
+      "excludes": [
+        "CLEP",
+        "Prior Learning Assessments",
+        "departmental bypass exams"
+      ]
+    },
+    "majorAndMinorResidency": {
+      "minimumFraction": 0.3333333333333333,
+      "scope": "Transfer students admitted with junior or senior standing; at least one-third of major or minor course requirements at UC, subject to department-specific rules",
+      "sourceIds": [
+        "cumberlands-campus-transfer-2026-11-29"
+      ]
+    },
+    "priorLearningAndTransferCombined": {
+      "maximumPercent": 75,
+      "scope": "Undergraduate transfer plus UC prior learning combined; UC's own PLA must be pursued while enrolled and before the final term",
+      "sourceIds": [
+        "cumberlands-campus-prior-learning-2026-11-29"
+      ]
+    },
+    "providerSpecificAlternativeMaximum": null,
+    "universityWideUpperLevelMinimum": null,
+    "initialUndergraduateTransferMinimumCourseGrade": null,
+    "externalProviderCreditAfterEnrollment": null,
+    "twoTermRemainingCourseSchedule": null
+  },
+  "nativeObservationReceipt": "content/pathway-kits/cumberlands/reviews/cumberlands-campus-native-observations-2026-11-29.json",
+  "components": [
+    {
+      "id": "christian-faith",
+      "category": "general-education",
+      "title": "Christian Faith",
+      "credits": 6,
+      "requiredChoice": {
+        "minimumCredits": 3,
+        "codes": [
+          "MSMN 135",
+          "MSMN 136"
+        ]
+      },
+      "eligibleCodes": [
+        "MSMN 133",
+        "MSMN 135",
+        "MSMN 136",
+        "MSMN 233",
+        "MSMN 239"
+      ],
+      "sourceIds": [
+        "cumberlands-campus-general-education-2026-11-29"
+      ],
+      "observedQuote": "I. Christian Faith (6 hours)",
+      "constraintQuote": "Three credit hours must be from either MSMN 135 or MSMN 136"
+    },
+    {
+      "id": "writing-competence",
+      "category": "general-education",
+      "title": "Writing Competence",
+      "credits": 6,
+      "requiredCourses": [
+        {
+          "code": "ENGL 131",
+          "title": "English Composition I"
+        },
+        {
+          "code": "ENGL 132",
+          "title": "English Composition II"
+        }
+      ],
+      "sourceIds": [
+        "cumberlands-campus-general-education-2026-11-29"
+      ],
+      "observedQuote": "II. Writing Competence (6 hours)"
+    },
+    {
+      "id": "mathematics",
+      "category": "general-education",
+      "title": "Mathematics",
+      "credits": 3,
+      "proposedNamedChoice": {
+        "code": "MATH 132",
+        "title": "College Algebra",
+        "reason": "Explicitly eligible for the 3-credit GE block and explicitly prerequisite to BADM 300 on the current business program page."
+      },
+      "sourceIds": [
+        "cumberlands-campus-general-education-2026-11-29",
+        "cumberlands-campus-business-program-2026-11-29"
+      ],
+      "observedQuote": "A. Mathematics (3 hours)",
+      "constraintQuote": "MATH 132 is a required prerequisite course for BADM 300"
+    },
+    {
+      "id": "science",
+      "category": "general-education",
+      "title": "Science",
+      "credits": 4,
+      "proposedNamedChoice": [
+        {
+          "code": "CHEM 131",
+          "title": "Introduction to General Chemistry"
+        },
+        {
+          "code": "CHEM 110",
+          "title": "Introduction to General Chemistry Laboratory"
+        }
+      ],
+      "sourceIds": [
+        "cumberlands-campus-general-education-2026-11-29"
+      ],
+      "observedQuote": "B. Science (4 hours)",
+      "constraintQuote": "CHEM 131 - Introduction to General Chemistry AND CHEM 110 - Introduction to General Chemistry Laboratory"
+    },
+    {
+      "id": "history",
+      "category": "general-education",
+      "title": "History",
+      "credits": 3,
+      "proposedNamedChoice": {
+        "code": "HIST 131",
+        "title": "United States History to 1877"
+      },
+      "sourceIds": [
+        "cumberlands-campus-general-education-2026-11-29"
+      ],
+      "observedQuote": "A. History (3 hours)"
+    },
+    {
+      "id": "culture",
+      "category": "general-education",
+      "title": "Culture",
+      "credits": 3,
+      "proposedNamedChoice": {
+        "code": "POLS 233",
+        "title": "American National Government",
+        "reason": "Choose a course distinct from major-required BADM 138; do not assume GE/major double-counting."
+      },
+      "sourceIds": [
+        "cumberlands-campus-general-education-2026-11-29"
+      ],
+      "observedQuote": "B. Culture (3 hours)"
+    },
+    {
+      "id": "aesthetic-appreciation",
+      "category": "general-education",
+      "title": "Aesthetic Appreciation",
+      "credits": 6,
+      "differentDepartments": 2,
+      "proposedNamedChoices": [
+        {
+          "code": "ART 132",
+          "title": "Ancient to Gothic Art"
+        },
+        {
+          "code": "ENGL 330",
+          "title": "Literary Studies"
+        }
+      ],
+      "sourceIds": [
+        "cumberlands-campus-general-education-2026-11-29"
+      ],
+      "observedQuote": "V. Aesthetic Appreciation (6 hours)",
+      "constraintQuote": "Credit must be earned from two different departments"
+    },
+    {
+      "id": "social-professional-awareness",
+      "category": "general-education",
+      "title": "Social and Professional Awareness",
+      "credits": 6,
+      "differentDepartments": 2,
+      "proposedNamedChoices": [
+        {
+          "code": "COMM 230",
+          "title": "Introduction to Public Speaking"
+        },
+        {
+          "code": "SOCI 131",
+          "title": "Introduction to Sociology"
+        }
+      ],
+      "reason": "Uses two different departments and avoids reusing major-required BADM 133.",
+      "sourceIds": [
+        "cumberlands-campus-general-education-2026-11-29"
+      ],
+      "observedQuote": "VI. Social and Professional Awareness (6 hours)",
+      "constraintQuote": "Credit must be earned from two different departments"
+    },
+    {
+      "id": "business-core",
+      "category": "major",
+      "title": "Business Core",
+      "credits": 24,
+      "requiredCourses": [
+        {
+          "code": "BADM 133",
+          "title": "Introduction to Business"
+        },
+        {
+          "code": "BADM 138",
+          "title": "Essentials of Micro and Macro Economics"
+        },
+        {
+          "code": "BADM 250",
+          "title": "Strategic Career Development"
+        },
+        {
+          "code": "BADM 300",
+          "title": "Business Statistics"
+        },
+        {
+          "code": "BADM 330",
+          "title": "Legal Environment of Business"
+        },
+        {
+          "code": "BADM 331",
+          "title": "Principles of Management"
+        },
+        {
+          "code": "BADM 333",
+          "title": "Business Analytics"
+        },
+        {
+          "code": "BADM 436",
+          "title": "Capstone: Global Business"
+        }
+      ],
+      "sourceIds": [
+        "cumberlands-campus-business-program-2026-11-29"
+      ],
+      "observedQuote": "Business Core (24 hours)"
+    },
+    {
+      "id": "major-foundation",
+      "category": "major",
+      "title": "Major Foundation",
+      "credits": 9,
+      "requiredCourses": [
+        {
+          "code": "BACC 130",
+          "title": "Fundamentals of Accounting"
+        },
+        {
+          "code": "BADM 313",
+          "title": "Operations Management"
+        },
+        {
+          "code": "BADM 334",
+          "title": "Principles of Marketing"
+        }
+      ],
+      "sourceIds": [
+        "cumberlands-campus-business-program-2026-11-29"
+      ],
+      "observedQuote": "Major Foundation (9 hours)"
+    },
+    {
+      "id": "major-upper-electives",
+      "category": "major",
+      "title": "Electives",
+      "credits": 6,
+      "eligibleCoursePrefix": "BADM",
+      "eligibleCourseLevels": [
+        300,
+        400
+      ],
+      "sourceIds": [
+        "cumberlands-campus-business-program-2026-11-29"
+      ],
+      "observedQuote": "Electives (6 hours)",
+      "constraintQuote": "Chose any two upper level (300 or 400 level) BADM courses"
+    }
+  ],
+  "gates": [
+    {
+      "id": "complete-current-degree-allocation",
+      "blocking": true,
+      "missing": "The 2026-2027 academic regulations and full program plan must explain the remaining 44 credits, including any minor/restricted-elective, orientation, convocation, community-service and upper-level obligations.",
+      "prohibitedShortcut": "Do not invent a 44-credit free-elective block or copy the online BAS/General Studies elective rule into this BS.",
+      "sourceUrls": [
+        "https://catalog.ucumberlands.edu/content.php?catoid=13&navoid=423",
+        "https://catalog.ucumberlands.edu/preview_program.php?catoid=13&poid=2604&returnto=428"
+      ]
+    },
+    {
+      "id": "current-course-credits-and-prerequisites",
+      "blocking": true,
+      "missing": "Capture current individual university course credit quantities, prerequisites and degree-wide level rules. Named GE choices above remain research selections, not verified baseline awards.",
+      "knownPrerequisite": "MATH 132 before BADM 300"
+    },
+    {
+      "id": "campus-provider-eligibility",
+      "blocking": true,
+      "missing": "University approval of the specific Sophia/other-provider matches for the campus BS and current catalog, applicable provider/nontraditional credit ceiling, minimum passing grades and after-enrollment restrictions.",
+      "prohibitedShortcut": "The overall 75 percent transfer ceiling does not establish a 90-credit Sophia or ACE allowance."
+    },
+    {
+      "id": "provider-award-quantity-mismatch",
+      "blocking": true,
+      "missing": "Resolve rows where Sophia's receiving cell says 3 credits but its separate Credits column says 4.5; preserve current importer candidate gates.",
+      "sourceUrls": [
+        "https://ucumberlands.sophia.org/"
+      ]
+    },
+    {
+      "id": "one-year-campus-sequence",
+      "blocking": true,
+      "missing": "Official term offerings and prerequisite sequence showing every remaining course can be completed in two campus terms, with the applicable major/minor residency and capstone eligibility.",
+      "prohibitedShortcut": "90 accepted transfer credits alone does not prove one year to graduate."
+    },
+    {
+      "id": "raw-source-grounding",
+      "blocking": false,
+      "missing": "Retain complete raw page captures and quoted current catalog evidence. Native partial observations are stored only as research receipts.",
+      "resolvedOn": "2026-11-29",
+      "resolution": "11 full successful origin responses with paired integrity metadata are retained. The separate current-catalog gate remains unresolved."
+    }
+  ],
+  "excludedInferences": [
+    "No 2026-2027 rule is inferred from the 2015-2016 128-credit catalog mirrors.",
+    "No Study.com or NCCRS course acceptance is inferred from forum posts or institution directory membership.",
+    "No upper-division award is inferred solely from a provider table's receiving course number.",
+    "No online variant is created before exact curriculum and policy scope are verified."
+  ],
+  "sourceCaptures": [
+    {
+      "id": "cumberlands-campus-transfer-2026-11-29",
+      "capture": "content/source-captures/cumberlands-campus-2026-11-29/7ba65bcf1d162b2c.txt"
+    },
+    {
+      "id": "cumberlands-campus-prior-learning-2026-11-29",
+      "capture": "content/source-captures/cumberlands-campus-2026-11-29/6edb09b19e1cf192.txt"
+    },
+    {
+      "id": "cumberlands-campus-business-program-2026-11-29",
+      "capture": "content/source-captures/cumberlands-campus-2026-11-29/3e2257a3b01f78d5.txt"
+    },
+    {
+      "id": "cumberlands-campus-general-education-2026-11-29",
+      "capture": "content/source-captures/cumberlands-campus-2026-11-29/5784e865cd4cdf4c.txt"
+    },
+    {
+      "id": "cumberlands-campus-program-formats-2026-11-29",
+      "capture": "content/source-captures/cumberlands-campus-2026-11-29/74c458511a78763a.txt"
+    },
+    {
+      "id": "cumberlands-campus-catalog-index-2026-11-29",
+      "capture": "content/source-captures/cumberlands-campus-2026-11-29/fecf3940255caaee.txt"
+    },
+    {
+      "id": "cumberlands-campus-registrar-2026-11-29",
+      "capture": "content/source-captures/cumberlands-campus-2026-11-29/ab0acb4c65fed1ba.txt"
+    },
+    {
+      "id": "cumberlands-campus-community-service-2026-11-29",
+      "capture": "content/source-captures/cumberlands-campus-2026-11-29/d577b4a8d138d76f.txt"
+    },
+    {
+      "id": "cumberlands-campus-uc-engage-2026-11-29",
+      "capture": "content/source-captures/cumberlands-campus-2026-11-29/d085be1f27194568.txt"
+    },
+    {
+      "id": "cumberlands-sophia-partner-page",
+      "capture": "content/source-captures/cumberlands-campus-2026-11-29/e2b3a3e10f7a7d2b.txt"
+    }
+  ],
+  "campusObligationsReceipt": "content/pathway-kits/cumberlands/reviews/cumberlands-campus-graduation-obligations-2026-11-29.json"
+}

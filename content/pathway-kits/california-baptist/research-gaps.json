@@ -1,0 +1,68 @@
+{
+  "kind": "campus-pathway-research-gaps",
+  "version": 1,
+  "checkedOn": "2026-11-29",
+  "modelId": "curriculum-california-baptist-business-administration-management-bs-campus",
+  "publication": "held",
+  "unchangedPublicationMinimumOutsideFraction": 0.5,
+  "requiredApplicableOutsideCredits": 62,
+  "verifiedCurrentOutsideCredits": 0,
+  "candidateInvestigations": [
+    {
+      "provider": "CLEP",
+      "providerCode": "CLEP-0039",
+      "exam": "Financial Accounting",
+      "historicalReceivingCode": "ACC 250",
+      "historicalAwardCredits": 3,
+      "historicalMinimumScore": 50,
+      "historicalSource": "https://calbaptist.edu/life-at-cbu/student-support-services/registrar/catalogs/Undergraduate_Catalog_1617_Web.pdf",
+      "possibleCurrentRequirement": "ACCT2500",
+      "status": "candidate-not-awarded",
+      "gap": "A 2016\u20132017 table is historical evidence only. Obtain the registrar-linked current table and official course recoding before creating a 2026 receiving award."
+    },
+    {
+      "provider": "CLEP",
+      "providerCode": "CLEP-0007",
+      "exam": "American Government",
+      "historicalReceivingCode": "POL 213",
+      "historicalAwardCredits": 3,
+      "historicalMinimumScore": 50,
+      "historicalSource": "https://calbaptist.edu/life-at-cbu/student-support-services/registrar/catalogs/Undergraduate_Catalog_1617_Web.pdf",
+      "possibleCurrentRequirement": "POLS2130",
+      "status": "candidate-not-awarded",
+      "gap": "Same current-table and course-recoding gap; no current award inferred from title similarity."
+    },
+    {
+      "source": "https://calbaptist.edu/life-at-cbu/student-support-services/registrar/transfer-course-information",
+      "sendingInstitutions": [
+        "Riverside City College",
+        "Norco College",
+        "Moreno Valley College"
+      ],
+      "status": "institutional-articulation-research",
+      "gap": "Retrieve the university's current institution-specific agreements. Each proposed incoming course needs its own sending-college identity, semester quantity, current receiving award, and non-overlapping degree placement."
+    },
+    {
+      "provider": "Sophia / Study.com / StraighterLine",
+      "status": "unverified-not-awarded",
+      "gap": "No current campus provider eligibility or course equivalency established. ACE military evaluation and the 100-credit institutional ceiling do not establish civilian-provider acceptance."
+    }
+  ],
+  "remainingLedgerReview": [
+    "Add course-specific prerequisites beyond the six currently recorded prerequisite links before claiming a term-by-term completion schedule.",
+    "Confirm MATH0950 or approved placement before MATH1150. Preparatory study is not invented as degree credit."
+  ],
+  "resolvedLedgerReview": [
+    {
+      "sourceId": "cbu-campus-course-identities",
+      "status": "captured-and-bound",
+      "finding": "Current original course quantities include BIOL1430 (3) plus BIOL1430L (1), not an invented four-credit BIOL1460 award. The source supplies course facts only; online availability does not establish campus scheduling."
+    },
+    {
+      "sourceId": "cbu-campus-approved-ge",
+      "status": "captured-and-bound",
+      "finding": "The current 2022\u2013Present GE list approves all selected GE course codes, including CHST1100, CHST1300 and CHST3700. BUSA2180 satisfies Civic World and CSYS2700 satisfies Personal World; both count once."
+    }
+  ],
+  "currentExamSourceAccess": "source-access-issues.json"
+}

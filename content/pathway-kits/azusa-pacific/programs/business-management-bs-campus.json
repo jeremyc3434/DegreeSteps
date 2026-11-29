@@ -1,0 +1,1618 @@
+{
+  "kind": "pathway-kit-program",
+  "version": 1,
+  "slug": "business-management-bs-campus",
+  "modelId": "curriculum-azusa-pacific-business-management-bs-campus",
+  "routeIds": [
+    "azusa-pacific-business-management-bs-campus"
+  ],
+  "title": "Business Management, BS — Azusa Campus",
+  "level": "bachelor",
+  "catalog": "2026–2027",
+  "totalCredits": 120,
+  "modalities": [
+    "campus"
+  ],
+  "review": {
+    "status": "reviewed",
+    "reviewer": "DegreeSteps source review",
+    "reviewedOn": "2026-11-29"
+  },
+  "modelFields": {
+    "catalogYear": "2026-2027",
+    "officialMappingCheckedOn": "2026-11-29",
+    "institutionMinCredits": 30,
+    "externalMaxCredits": 90,
+    "majorMinInstitutionCredits": 15,
+    "coverage": "complete",
+    "completeExecutablePathway": false,
+    "defaultProviders": [
+      "CLEP"
+    ],
+    "heldReason": "The exact current exam basket covers 27/120 credits. Current institutional articulations and independently sourced sending-college identities are still needed to reach the unchanged 50% outside-coverage publication gate.",
+    "coverageLabel": "Complete named 120-credit Azusa-campus baseline with exact CLEP options; staged pending sufficient current institutional transfer mappings.",
+    "curriculumAllocation": {
+      "major": 60,
+      "uniqueGeneralEducation": 48,
+      "electives": 12,
+      "majorGeOverlap": 9,
+      "languageCourses": 6,
+      "scope": "Full APU Core retained without transfer waivers; BUSI 111, ECON 250 and BUSI 370 each satisfy one GE category and count once. SPAN 101 and SPAN 102 satisfy the language sequence. The 12 elective credits include the SPAN 101 prerequisite and nine freely selected credits."
+    },
+    "overlaps": [
+      {
+        "requirementId": "busi-111",
+        "alsoSatisfies": "APU Core: Quantitative Reasoning",
+        "creditsCountedOnce": 3,
+        "sourceIds": [
+          "apu-campus-major"
+        ]
+      },
+      {
+        "requirementId": "econ-250",
+        "alsoSatisfies": "APU Core: Social Science",
+        "creditsCountedOnce": 3,
+        "sourceIds": [
+          "apu-campus-major"
+        ]
+      },
+      {
+        "requirementId": "busi-370",
+        "alsoSatisfies": "APU Core: Intercultural Competence",
+        "creditsCountedOnce": 3,
+        "sourceIds": [
+          "apu-campus-major"
+        ]
+      }
+    ],
+    "rulesNotes": [
+      "This is the traditional Azusa-campus BS, not the professional Bachelor of Business Administration or APU Global.",
+      "The 90-credit institutional transfer ceiling is not a verified 90-credit course basket or a one-year completion promise.",
+      "The conservative full-Core baseline does not apply transfer-entry or certification waivers automatically. If APU waives a listed Core course, reallocate its credits to approved electives and preserve 120 earned credits.",
+      "Only CLEP equivalencies in this kit are available as outside choices; no Sophia, Study.com or historical community-college match is inferred.",
+      "Keep at least 15 upper-division major units at APU and schedule 16 of the final 24 degree credits at APU."
+    ],
+    "transferPolicyReview": {
+      "checked": "2026-11-29",
+      "lowerDivisionTwoYearMaxCredits": 70,
+      "sourceIds": [
+        "apu-campus-transfer",
+        "apu-campus-graduation",
+        "apu-campus-exams"
+      ],
+      "sourceTranscriptRequired": true,
+      "civilianAceAcceptance": "not-established; host-university regional accreditation required",
+      "lastCreditsRule": {
+        "window": 24,
+        "institutionMinimum": 16
+      },
+      "upperMajorInstitutionMinimum": 15,
+      "minorInstitutionFraction": 0.5
+    },
+    "gradePolicy": {
+      "checked": "2026-11-29",
+      "minimumGrade": "C-",
+      "scope": "outside-transfer",
+      "sourceIds": [
+        "apu-campus-transfer",
+        "apu-campus-major",
+        "apu-campus-graduation"
+      ],
+      "detail": "Transfer courses require C− or better. The business major, including its core, requires an average GPA of 2.5; overall and APU GPA must be at least 2.0."
+    },
+    "policyEvidence": {
+      "institutionMinCredits": {
+        "value": 30,
+        "creditSystem": "semester",
+        "sourceIds": [
+          "apu-campus-graduation"
+        ],
+        "scope": "At least 30 units at APU, separately from all other residence rules."
+      },
+      "externalMaxCredits": {
+        "value": 90,
+        "creditSystem": "semester",
+        "sourceIds": [
+          "apu-campus-transfer"
+        ],
+        "scope": "Maximum combined two-/four-year institutional transfer; two-year component at most 70."
+      },
+      "majorMinInstitutionCredits": {
+        "value": 15,
+        "creditSystem": "semester",
+        "sourceIds": [
+          "apu-campus-graduation"
+        ],
+        "scope": "The published residence rule specifically requires these major units to be upper division."
+      }
+    },
+    "policyReview": [
+      {
+        "field": "upperMinCredits",
+        "status": "resolved",
+        "sourceIds": [
+          "apu-campus-graduation",
+          "apu-campus-major"
+        ],
+        "message": "No separate university-wide upper-division minimum is stated in the reviewed graduation policy. The named selected major contains 27 upper-division credits; at least 15 upper-major credits must be earned at APU."
+      },
+      {
+        "field": "alternativeMaxCredits",
+        "status": "resolved",
+        "sourceIds": [
+          "apu-campus-exams",
+          "apu-campus-graduation"
+        ],
+        "message": "AP/CLEP/IB/DCE have no published numerical aggregate cap. Degree applicability and APU residence still apply; civilian ACE providers are not approved by this exam rule."
+      }
+    ],
+    "obligations": [
+      {
+        "title": "Language sequence",
+        "notes": "Complete SPAN 101 before SPAN 102 unless the official language placement process establishes the prerequisite; both named courses remain in this conservative baseline.",
+        "sourceIds": [
+          "apu-campus-spanish",
+          "apu-campus-ge"
+        ]
+      },
+      {
+        "title": "Service credits",
+        "notes": "Complete the required APU service credits, prorated for transfer students. They are not academic semester credits in this 120-credit ledger.",
+        "sourceIds": [
+          "apu-campus-graduation"
+        ]
+      },
+      {
+        "title": "Graduation and GPA",
+        "notes": "Maintain at least 2.0 cumulative and APU GPA and 2.5 average in business major/core courses; apply for graduation according to APU deadlines.",
+        "sourceIds": [
+          "apu-campus-major",
+          "apu-campus-graduation"
+        ]
+      }
+    ],
+    "unresolved": [
+      {
+        "owner": "DegreeSteps",
+        "status": "unresolved",
+        "message": "Current institutional articulation and sending-college course identities are needed for at least 60 applicable outside credits before public accelerated-plan publication.",
+        "sourceIds": [
+          "apu-campus-identity",
+          "apu-campus-citrus-historical"
+        ]
+      },
+      {
+        "owner": "student",
+        "status": "personal-task",
+        "message": "APU must confirm your catalog, personal transfer audit, prerequisite placement, entry-unit waivers and exact final-24-credit schedule.",
+        "sourceIds": [
+          "apu-campus-transfer-ge",
+          "apu-campus-graduation"
+        ]
+      }
+    ],
+    "curriculumSections": [
+      {
+        "id": "major",
+        "title": "Business core and five selected major electives",
+        "requirementIds": [
+          "fin-100",
+          "busi-110",
+          "busi-111",
+          "acct-120",
+          "acct-121",
+          "mgmt-210",
+          "busi-250",
+          "econ-250",
+          "econ-251",
+          "mktg-260",
+          "busi-296",
+          "fin-300",
+          "mgmt-350",
+          "busi-370",
+          "mgmt-450",
+          "busi-314",
+          "acct-331",
+          "mktg-361",
+          "busi-414",
+          "mktg-373"
+        ],
+        "sourceId": "apu-campus-major"
+      },
+      {
+        "id": "general",
+        "title": "Remaining APU Core and language proficiency coursework",
+        "requirementIds": [
+          "core-100",
+          "core-101",
+          "sot-150",
+          "sot-200",
+          "sot-250",
+          "sot-344",
+          "art-151",
+          "hist-151",
+          "engl-111",
+          "phil-150",
+          "writ-110",
+          "comm-111",
+          "biol-101",
+          "core-250",
+          "core-450",
+          "span-102"
+        ],
+        "sourceId": "apu-campus-ge"
+      },
+      {
+        "id": "electives",
+        "title": "Language prerequisite and named free electives",
+        "requirementIds": [
+          "span-101",
+          "psyc-110",
+          "soc-120",
+          "math-110"
+        ],
+        "sourceId": "apu-campus-graduation"
+      }
+    ]
+  },
+  "requirements": [
+    {
+      "id": "fin-100",
+      "code": "FIN 100",
+      "title": "Personal Finance",
+      "credits": 3,
+      "category": "major",
+      "group": "business-core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "apu-campus-major",
+        "apu-campus-business-courses"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "FIN 100",
+          "title": "Personal Finance",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "apu-campus-major",
+            "apu-campus-business-courses"
+          ]
+        }
+      ],
+      "quotes": [
+        {
+          "sourceId": "apu-campus-major",
+          "text": "FIN 100 Personal Finance 3"
+        }
+      ]
+    },
+    {
+      "id": "busi-110",
+      "code": "BUSI 110",
+      "title": "Business and Entrepreneurship",
+      "credits": 3,
+      "category": "major",
+      "group": "business-core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "apu-campus-major",
+        "apu-campus-business-courses"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "BUSI 110",
+          "title": "Business and Entrepreneurship",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "apu-campus-major",
+            "apu-campus-business-courses"
+          ]
+        }
+      ],
+      "quotes": [
+        {
+          "sourceId": "apu-campus-major",
+          "text": "BUSI 110 Business and Entrepreneurship 3"
+        }
+      ]
+    },
+    {
+      "id": "busi-111",
+      "code": "BUSI 111",
+      "title": "Business Statistics",
+      "credits": 3,
+      "category": "major",
+      "group": "business-core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "apu-campus-major",
+        "apu-campus-business-courses"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "BUSI 111",
+          "title": "Business Statistics",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "apu-campus-major",
+            "apu-campus-business-courses"
+          ]
+        }
+      ],
+      "quotes": [
+        {
+          "sourceId": "apu-campus-major",
+          "text": "BUSI 111 Business Statistics 3"
+        }
+      ]
+    },
+    {
+      "id": "acct-120",
+      "code": "ACCT 120",
+      "title": "Principles of Accounting I",
+      "credits": 3,
+      "category": "major",
+      "group": "business-core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "apu-campus-major",
+        "apu-campus-business-courses"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "ACCT 120",
+          "title": "Principles of Accounting I",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "apu-campus-major",
+            "apu-campus-business-courses"
+          ]
+        }
+      ],
+      "quotes": [
+        {
+          "sourceId": "apu-campus-major",
+          "text": "ACCT 120 Principles of Accounting I 3"
+        }
+      ]
+    },
+    {
+      "id": "acct-121",
+      "code": "ACCT 121",
+      "title": "Principles of Accounting II",
+      "credits": 3,
+      "category": "major",
+      "group": "business-core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "apu-campus-major",
+        "apu-campus-business-courses"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "ACCT 121",
+          "title": "Principles of Accounting II",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "apu-campus-major",
+            "apu-campus-business-courses"
+          ]
+        }
+      ],
+      "prerequisiteRequirementIds": [
+        "acct-120"
+      ],
+      "prerequisiteSourceIds": [
+        "apu-campus-business-courses"
+      ],
+      "prerequisiteNotes": "Complete ACCT 120 before this course, unless APU approves an alternate prerequisite or placement.",
+      "quotes": [
+        {
+          "sourceId": "apu-campus-major",
+          "text": "ACCT 121 Principles of Accounting II 3"
+        }
+      ]
+    },
+    {
+      "id": "mgmt-210",
+      "code": "MGMT 210",
+      "title": "Principles of Management",
+      "credits": 3,
+      "category": "major",
+      "group": "business-core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "apu-campus-major",
+        "apu-campus-business-courses"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "MGMT 210",
+          "title": "Principles of Management",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "apu-campus-major",
+            "apu-campus-business-courses"
+          ]
+        }
+      ],
+      "quotes": [
+        {
+          "sourceId": "apu-campus-major",
+          "text": "MGMT 210 Principles of Management 3"
+        }
+      ]
+    },
+    {
+      "id": "busi-250",
+      "code": "BUSI 250",
+      "title": "Introduction to Business Analytics and Artificial Intelligence (AI)",
+      "credits": 3,
+      "category": "major",
+      "group": "business-core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "apu-campus-major",
+        "apu-campus-business-courses"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "BUSI 250",
+          "title": "Introduction to Business Analytics and Artificial Intelligence (AI)",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "apu-campus-major",
+            "apu-campus-business-courses"
+          ]
+        }
+      ],
+      "prerequisiteRequirementIds": [
+        "busi-111"
+      ],
+      "prerequisiteSourceIds": [
+        "apu-campus-business-courses"
+      ],
+      "prerequisiteNotes": "Complete BUSI 111 before this course, unless APU approves an alternate prerequisite or placement.",
+      "quotes": [
+        {
+          "sourceId": "apu-campus-major",
+          "text": "BUSI 250 Introduction to Business Analytics and Artificial Intelligence (AI) 3"
+        }
+      ]
+    },
+    {
+      "id": "econ-250",
+      "code": "ECON 250",
+      "title": "Principles of Macroeconomics",
+      "credits": 3,
+      "category": "major",
+      "group": "business-core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "apu-campus-major",
+        "apu-campus-business-courses"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "ECON 250",
+          "title": "Principles of Macroeconomics",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "apu-campus-major",
+            "apu-campus-business-courses"
+          ]
+        }
+      ],
+      "quotes": [
+        {
+          "sourceId": "apu-campus-major",
+          "text": "ECON 250 Principles of Macroeconomics 3"
+        }
+      ]
+    },
+    {
+      "id": "econ-251",
+      "code": "ECON 251",
+      "title": "Principles of Microeconomics",
+      "credits": 3,
+      "category": "major",
+      "group": "business-core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "apu-campus-major",
+        "apu-campus-business-courses"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "ECON 251",
+          "title": "Principles of Microeconomics",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "apu-campus-major",
+            "apu-campus-business-courses"
+          ]
+        }
+      ],
+      "prerequisiteRequirementIds": [
+        "math-110"
+      ],
+      "prerequisiteSourceIds": [
+        "apu-campus-business-courses"
+      ],
+      "prerequisiteNotes": "Complete MATH 110 or MATH 165 with C− or better, or establish an ALEKS score of at least 60. The named baseline retains MATH 110.",
+      "quotes": [
+        {
+          "sourceId": "apu-campus-major",
+          "text": "ECON 251 Principles of Microeconomics 3"
+        }
+      ]
+    },
+    {
+      "id": "mktg-260",
+      "code": "MKTG 260",
+      "title": "Principles of Marketing",
+      "credits": 3,
+      "category": "major",
+      "group": "business-core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "apu-campus-major",
+        "apu-campus-business-courses"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "MKTG 260",
+          "title": "Principles of Marketing",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "apu-campus-major",
+            "apu-campus-business-courses"
+          ]
+        }
+      ],
+      "quotes": [
+        {
+          "sourceId": "apu-campus-major",
+          "text": "MKTG 260 Principles of Marketing 3"
+        }
+      ]
+    },
+    {
+      "id": "busi-296",
+      "code": "BUSI 296",
+      "title": "Business Law and Ethics",
+      "credits": 3,
+      "category": "major",
+      "group": "business-core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "apu-campus-major",
+        "apu-campus-business-courses"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "BUSI 296",
+          "title": "Business Law and Ethics",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "apu-campus-major",
+            "apu-campus-business-courses"
+          ]
+        }
+      ],
+      "quotes": [
+        {
+          "sourceId": "apu-campus-major",
+          "text": "BUSI 296 Business Law and Ethics 3"
+        }
+      ]
+    },
+    {
+      "id": "fin-300",
+      "code": "FIN 300",
+      "title": "Business Finance for Managers",
+      "credits": 3,
+      "category": "major",
+      "group": "business-core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "apu-campus-major",
+        "apu-campus-business-courses"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "FIN 300",
+          "title": "Business Finance for Managers",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "apu-campus-major",
+            "apu-campus-business-courses"
+          ]
+        }
+      ],
+      "prerequisiteRequirementIds": [
+        "acct-120"
+      ],
+      "prerequisiteSourceIds": [
+        "apu-campus-business-courses"
+      ],
+      "prerequisiteNotes": "Complete ACCT 120 before this course, unless APU approves an alternate prerequisite or placement.",
+      "quotes": [
+        {
+          "sourceId": "apu-campus-major",
+          "text": "FIN 300 Business Finance for Managers 3"
+        }
+      ]
+    },
+    {
+      "id": "mgmt-350",
+      "code": "MGMT 350",
+      "title": "Business Management Internship",
+      "credits": 3,
+      "category": "major",
+      "group": "business-core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "apu-campus-major",
+        "apu-campus-business-courses"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "MGMT 350",
+          "title": "Business Management Internship",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "apu-campus-major",
+            "apu-campus-business-courses"
+          ]
+        }
+      ],
+      "quotes": [
+        {
+          "sourceId": "apu-campus-major",
+          "text": "MGMT 350 Business Management Internship 3"
+        }
+      ]
+    },
+    {
+      "id": "busi-370",
+      "code": "BUSI 370",
+      "title": "International Business",
+      "credits": 3,
+      "category": "major",
+      "group": "business-core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "apu-campus-major",
+        "apu-campus-business-courses"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "BUSI 370",
+          "title": "International Business",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "apu-campus-major",
+            "apu-campus-business-courses"
+          ]
+        }
+      ],
+      "prerequisiteRequirementIds": [
+        "mgmt-210"
+      ],
+      "prerequisiteSourceIds": [
+        "apu-campus-business-courses"
+      ],
+      "prerequisiteNotes": "Complete MGMT 210 before this course, unless APU approves an alternate prerequisite or placement.",
+      "quotes": [
+        {
+          "sourceId": "apu-campus-major",
+          "text": "BUSI 370 International Business 3"
+        }
+      ]
+    },
+    {
+      "id": "mgmt-450",
+      "code": "MGMT 450",
+      "title": "Strategic Management",
+      "credits": 3,
+      "category": "major",
+      "group": "business-core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "apu-campus-major",
+        "apu-campus-business-courses"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "MGMT 450",
+          "title": "Strategic Management",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "apu-campus-major",
+            "apu-campus-business-courses"
+          ]
+        }
+      ],
+      "prerequisiteRequirementIds": [
+        "mgmt-210",
+        "fin-300",
+        "mktg-260"
+      ],
+      "prerequisiteSourceIds": [
+        "apu-campus-business-courses"
+      ],
+      "prerequisiteNotes": "Complete MGMT 210, FIN 300, MKTG 260 before this course, unless APU approves an alternate prerequisite or placement.",
+      "quotes": [
+        {
+          "sourceId": "apu-campus-major",
+          "text": "MGMT 450 Strategic Management 3"
+        }
+      ]
+    },
+    {
+      "id": "busi-314",
+      "code": "BUSI 314",
+      "title": "Big Data Analytics for Business",
+      "credits": 3,
+      "category": "major",
+      "group": "business-management-electives",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "apu-campus-major",
+        "apu-campus-business-courses"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "BUSI 314",
+          "title": "Big Data Analytics for Business",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "apu-campus-major",
+            "apu-campus-business-courses"
+          ]
+        }
+      ],
+      "publishedRequirementTitle": "Select five of the following",
+      "choiceNote": "Named editable choice from the published five-course major elective list.",
+      "quotes": [
+        {
+          "sourceId": "apu-campus-major",
+          "text": "BUSI 314 Big Data Analytics for Business"
+        }
+      ]
+    },
+    {
+      "id": "acct-331",
+      "code": "ACCT 331",
+      "title": "Federal Taxes I",
+      "credits": 3,
+      "category": "major",
+      "group": "business-management-electives",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "apu-campus-major",
+        "apu-campus-business-courses"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "ACCT 331",
+          "title": "Federal Taxes I",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "apu-campus-major",
+            "apu-campus-business-courses"
+          ]
+        }
+      ],
+      "publishedRequirementTitle": "Select five of the following",
+      "choiceNote": "Named editable choice from the published five-course major elective list.",
+      "prerequisiteRequirementIds": [
+        "acct-121"
+      ],
+      "prerequisiteSourceIds": [
+        "apu-campus-business-courses"
+      ],
+      "prerequisiteNotes": "Complete ACCT 121 before this course, unless APU approves an alternate prerequisite or placement.",
+      "quotes": [
+        {
+          "sourceId": "apu-campus-major",
+          "text": "ACCT 331 Federal Taxes I"
+        }
+      ]
+    },
+    {
+      "id": "mktg-361",
+      "code": "MKTG 361",
+      "title": "Advertising and Integrated Marketing Communications",
+      "credits": 3,
+      "category": "major",
+      "group": "business-management-electives",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "apu-campus-major",
+        "apu-campus-business-courses"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "MKTG 361",
+          "title": "Advertising and Integrated Marketing Communications",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "apu-campus-major",
+            "apu-campus-business-courses"
+          ]
+        }
+      ],
+      "publishedRequirementTitle": "Select five of the following",
+      "choiceNote": "Named editable choice from the published five-course major elective list.",
+      "quotes": [
+        {
+          "sourceId": "apu-campus-major",
+          "text": "MKTG 361 Advertising and Integrated Marketing Communications"
+        }
+      ]
+    },
+    {
+      "id": "busi-414",
+      "code": "BUSI 414",
+      "title": "Artificial Intelligence (AI) for Business",
+      "credits": 3,
+      "category": "major",
+      "group": "business-management-electives",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "apu-campus-major",
+        "apu-campus-business-courses"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "BUSI 414",
+          "title": "Artificial Intelligence (AI) for Business",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "apu-campus-major",
+            "apu-campus-business-courses"
+          ]
+        }
+      ],
+      "publishedRequirementTitle": "Select five of the following",
+      "choiceNote": "Named editable choice from the published five-course major elective list.",
+      "quotes": [
+        {
+          "sourceId": "apu-campus-major",
+          "text": "BUSI 414 Artificial Intelligence (AI) for Business"
+        }
+      ]
+    },
+    {
+      "id": "mktg-373",
+      "code": "MKTG 373",
+      "title": "Global Marketing Management",
+      "credits": 3,
+      "category": "major",
+      "group": "business-management-electives",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "apu-campus-major",
+        "apu-campus-business-courses"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "MKTG 373",
+          "title": "Global Marketing Management",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "apu-campus-major",
+            "apu-campus-business-courses"
+          ]
+        }
+      ],
+      "publishedRequirementTitle": "Select five of the following",
+      "choiceNote": "Named editable choice from the published five-course major elective list.",
+      "quotes": [
+        {
+          "sourceId": "apu-campus-major",
+          "text": "MKTG 373 Global Marketing Management"
+        }
+      ]
+    },
+    {
+      "id": "core-100",
+      "code": "CORE 100",
+      "title": "Cornerstones",
+      "credits": 3,
+      "category": "general",
+      "group": "apu-core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "apu-campus-ge"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "CORE 100",
+          "title": "Cornerstones",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "apu-campus-ge"
+          ]
+        }
+      ],
+      "quotes": [
+        {
+          "sourceId": "apu-campus-ge",
+          "text": "CORE 100 Cornerstones 3"
+        }
+      ]
+    },
+    {
+      "id": "core-101",
+      "code": "CORE 101",
+      "title": "Cultivating Wellness: Building Habits for Lifelong Well-Being",
+      "credits": 2,
+      "category": "general",
+      "group": "apu-core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "apu-campus-ge"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "CORE 101",
+          "title": "Cultivating Wellness: Building Habits for Lifelong Well-Being",
+          "credits": 2,
+          "upper": false,
+          "sourceIds": [
+            "apu-campus-ge"
+          ]
+        }
+      ],
+      "quotes": [
+        {
+          "sourceId": "apu-campus-ge",
+          "text": "CORE 101 Cultivating Wellness: Building Habits for Lifelong Well-Being 2"
+        }
+      ]
+    },
+    {
+      "id": "sot-150",
+      "code": "SOT 150",
+      "title": "Understanding the Old Testament: Creation, Covenant, Exile, Restoration",
+      "credits": 3,
+      "category": "general",
+      "group": "apu-core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "apu-campus-ge"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "SOT 150",
+          "title": "Understanding the Old Testament: Creation, Covenant, Exile, Restoration",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "apu-campus-ge"
+          ]
+        }
+      ],
+      "quotes": [
+        {
+          "sourceId": "apu-campus-ge",
+          "text": "SOT 150 Understanding the Old Testament: Creation, Covenant, Exile, Restoration 3"
+        }
+      ]
+    },
+    {
+      "id": "sot-200",
+      "code": "SOT 200",
+      "title": "Understanding the New Testament: Christ, Redemption, Community, New Creation",
+      "credits": 3,
+      "category": "general",
+      "group": "apu-core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "apu-campus-ge"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "SOT 200",
+          "title": "Understanding the New Testament: Christ, Redemption, Community, New Creation",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "apu-campus-ge"
+          ]
+        }
+      ],
+      "quotes": [
+        {
+          "sourceId": "apu-campus-ge",
+          "text": "SOT 200 Understanding the New Testament: Christ, Redemption, Community, New Creation 3"
+        }
+      ]
+    },
+    {
+      "id": "sot-250",
+      "code": "SOT 250",
+      "title": "Theology and the Christian Life",
+      "credits": 3,
+      "category": "general",
+      "group": "apu-core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "apu-campus-ge"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "SOT 250",
+          "title": "Theology and the Christian Life",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "apu-campus-ge"
+          ]
+        }
+      ],
+      "quotes": [
+        {
+          "sourceId": "apu-campus-ge",
+          "text": "SOT 250 Theology and the Christian Life 3"
+        }
+      ]
+    },
+    {
+      "id": "sot-344",
+      "code": "SOT 344",
+      "title": "Life and Teachings of Jesus",
+      "credits": 3,
+      "category": "general",
+      "group": "apu-core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "apu-campus-ge"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "SOT 344",
+          "title": "Life and Teachings of Jesus",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "apu-campus-ge"
+          ]
+        }
+      ],
+      "quotes": [
+        {
+          "sourceId": "apu-campus-ge",
+          "text": "SOT 344 Life and Teachings of Jesus"
+        }
+      ]
+    },
+    {
+      "id": "art-151",
+      "code": "ART 151",
+      "title": "Introduction to Art",
+      "credits": 3,
+      "category": "general",
+      "group": "apu-core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "apu-campus-ge"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "ART 151",
+          "title": "Introduction to Art",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "apu-campus-ge"
+          ]
+        }
+      ],
+      "quotes": [
+        {
+          "sourceId": "apu-campus-ge",
+          "text": "ART 151 Introduction to Art"
+        }
+      ]
+    },
+    {
+      "id": "hist-151",
+      "code": "HIST 151",
+      "title": "United States History to 1877",
+      "credits": 3,
+      "category": "general",
+      "group": "apu-core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "apu-campus-ge"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "HIST 151",
+          "title": "United States History to 1877",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "apu-campus-ge"
+          ]
+        }
+      ],
+      "quotes": [
+        {
+          "sourceId": "apu-campus-ge",
+          "text": "HIST 151 United States History to 1877"
+        }
+      ]
+    },
+    {
+      "id": "engl-111",
+      "code": "ENGL 111",
+      "title": "Studies in Literature",
+      "credits": 3,
+      "category": "general",
+      "group": "apu-core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "apu-campus-ge"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "ENGL 111",
+          "title": "Studies in Literature",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "apu-campus-ge"
+          ]
+        }
+      ],
+      "quotes": [
+        {
+          "sourceId": "apu-campus-ge",
+          "text": "ENGL 111 Studies in Literature"
+        }
+      ]
+    },
+    {
+      "id": "phil-150",
+      "code": "PHIL 150",
+      "title": "Visions of the Good Life",
+      "credits": 3,
+      "category": "general",
+      "group": "apu-core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "apu-campus-ge"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "PHIL 150",
+          "title": "Visions of the Good Life",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "apu-campus-ge"
+          ]
+        }
+      ],
+      "quotes": [
+        {
+          "sourceId": "apu-campus-ge",
+          "text": "PHIL 150 Visions of the Good Life"
+        }
+      ]
+    },
+    {
+      "id": "writ-110",
+      "code": "WRIT 110",
+      "title": "The Art and Craft of Writing",
+      "credits": 3,
+      "category": "general",
+      "group": "apu-core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "apu-campus-ge"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "WRIT 110",
+          "title": "The Art and Craft of Writing",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "apu-campus-ge"
+          ]
+        }
+      ],
+      "quotes": [
+        {
+          "sourceId": "apu-campus-ge",
+          "text": "WRIT 110 The Art and Craft of Writing 3"
+        }
+      ]
+    },
+    {
+      "id": "comm-111",
+      "code": "COMM 111",
+      "title": "Public Communication",
+      "credits": 3,
+      "category": "general",
+      "group": "apu-core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "apu-campus-ge"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "COMM 111",
+          "title": "Public Communication",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "apu-campus-ge"
+          ]
+        }
+      ],
+      "quotes": [
+        {
+          "sourceId": "apu-campus-ge",
+          "text": "COMM 111 Public Communication"
+        }
+      ]
+    },
+    {
+      "id": "biol-101",
+      "code": "BIOL 101",
+      "title": "Biology and Society",
+      "credits": 4,
+      "category": "general",
+      "group": "apu-core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "apu-campus-ge"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "BIOL 101",
+          "title": "Biology and Society",
+          "credits": 4,
+          "upper": false,
+          "sourceIds": [
+            "apu-campus-ge"
+          ]
+        }
+      ],
+      "quotes": [
+        {
+          "sourceId": "apu-campus-ge",
+          "text": "BIOL 101 Biology and Society"
+        }
+      ]
+    },
+    {
+      "id": "core-250",
+      "code": "CORE 250",
+      "title": "Seeking Shalom Seminar",
+      "credits": 3,
+      "category": "general",
+      "group": "apu-core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "apu-campus-ge"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "CORE 250",
+          "title": "Seeking Shalom Seminar",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "apu-campus-ge"
+          ]
+        }
+      ],
+      "quotes": [
+        {
+          "sourceId": "apu-campus-ge",
+          "text": "CORE 250 Seeking Shalom Seminar 3"
+        }
+      ]
+    },
+    {
+      "id": "core-450",
+      "code": "CORE 450",
+      "title": "Calling and Character Seminar",
+      "credits": 3,
+      "category": "general",
+      "group": "apu-core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "apu-campus-ge"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "CORE 450",
+          "title": "Calling and Character Seminar",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "apu-campus-ge"
+          ]
+        }
+      ],
+      "quotes": [
+        {
+          "sourceId": "apu-campus-ge",
+          "text": "CORE 450 Calling and Character Seminar 3"
+        }
+      ]
+    },
+    {
+      "id": "span-102",
+      "code": "SPAN 102",
+      "title": "Elementary Spanish II",
+      "credits": 3,
+      "category": "general",
+      "group": "apu-core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "apu-campus-spanish"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "SPAN 102",
+          "title": "Elementary Spanish II",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "apu-campus-spanish"
+          ]
+        }
+      ],
+      "prerequisiteRequirementIds": [
+        "span-101"
+      ],
+      "prerequisiteSourceIds": [
+        "apu-campus-spanish"
+      ],
+      "prerequisiteNotes": "Complete SPAN 101 before this course, unless APU approves an alternate prerequisite or placement.",
+      "quotes": [
+        {
+          "sourceId": "apu-campus-spanish",
+          "text": "SPAN 102 Elementary Spanish II 1, 2, 3 3"
+        }
+      ]
+    },
+    {
+      "id": "span-101",
+      "code": "SPAN 101",
+      "title": "Elementary Spanish I",
+      "credits": 3,
+      "category": "electives",
+      "group": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "apu-campus-spanish",
+        "apu-campus-graduation"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "SPAN 101",
+          "title": "Elementary Spanish I",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "apu-campus-spanish",
+            "apu-campus-graduation"
+          ]
+        }
+      ],
+      "freeElective": true,
+      "choiceNote": "Named elective selection; does not repeat a major or GE course. SPAN 101 supplies the prerequisite for the language-proficiency course.",
+      "quotes": [
+        {
+          "sourceId": "apu-campus-spanish",
+          "text": "SPAN 101 Elementary Spanish I 1, 2 3"
+        }
+      ]
+    },
+    {
+      "id": "psyc-110",
+      "code": "PSYC 110",
+      "title": "General Psychology",
+      "credits": 3,
+      "category": "electives",
+      "group": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "apu-campus-psychology",
+        "apu-campus-graduation"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "PSYC 110",
+          "title": "General Psychology",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "apu-campus-psychology",
+            "apu-campus-graduation"
+          ]
+        }
+      ],
+      "freeElective": true,
+      "choiceNote": "Named elective selection; does not repeat a major or GE course. SPAN 101 supplies the prerequisite for the language-proficiency course."
+    },
+    {
+      "id": "soc-120",
+      "code": "SOC 120",
+      "title": "Introduction to Sociology",
+      "credits": 3,
+      "category": "electives",
+      "group": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "apu-campus-sociology",
+        "apu-campus-graduation"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "SOC 120",
+          "title": "Introduction to Sociology",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "apu-campus-sociology",
+            "apu-campus-graduation"
+          ]
+        }
+      ],
+      "freeElective": true,
+      "choiceNote": "Named elective selection; does not repeat a major or GE course. SPAN 101 supplies the prerequisite for the language-proficiency course."
+    },
+    {
+      "id": "math-110",
+      "code": "MATH 110",
+      "title": "College Algebra",
+      "credits": 3,
+      "category": "electives",
+      "group": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "apu-campus-ge",
+        "apu-campus-graduation"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "MATH 110",
+          "title": "College Algebra",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "apu-campus-ge",
+            "apu-campus-graduation"
+          ]
+        }
+      ],
+      "freeElective": true,
+      "choiceNote": "Named elective selection; does not repeat a major or GE course. SPAN 101 supplies the prerequisite for the language-proficiency course.",
+      "quotes": [
+        {
+          "sourceId": "apu-campus-ge",
+          "text": "MATH 110 College Algebra"
+        }
+      ]
+    }
+  ],
+  "quotes": [
+    {
+      "sourceId": "apu-campus-major",
+      "text": "The Bachelor of Science in Business Management comprises 60 units."
+    }
+  ]
+}

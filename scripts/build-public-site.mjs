@@ -179,7 +179,7 @@ if((content.authors||[]).length)await page({path:'/authors/',title:'Research and
 for (const article of articles) {
   assert(/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(article.slug), 'Invalid editorial slug.');
   const path = pathFor(article), hub = article.type==='guide'?'/guides/':'/blog/', hubName=article.type==='guide'?'Student guides':'Journal';
-  const related = (article.related || []).map(s => articleBySlug.get(s)).filter(Boolean).slice(0,3);
+  const related = (article.related || []).map(s => articleBySlug.get(s)).filter(Boolean);
   const sections = article.sections || [], action=articleAction(article), author=articleAuthor(article,content), authorURL=authorPath(author), faq=renderArticleFAQ(article.faq);
   const byline=author?'<a href="'+esc(authorURL)+'">'+esc(author.name)+'</a>':esc(content.editorialByline || 'DegreeSteps editorial team');
   const toc = '<nav class="article-toc" aria-label="On this page"><h2>On this page</h2><ol>'+sections.map((s,i)=>'<li><a href="#section-'+(i+1)+'">'+esc(s.heading)+'</a></li>').join('')+'</ol><div class="toc-cta"><p>'+esc(action.description)+'</p><a href="'+esc(action.href)+'">'+esc(action.label)+'</a></div></nav>';

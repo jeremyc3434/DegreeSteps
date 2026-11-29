@@ -1,0 +1,111 @@
+{
+  "kind": "cumberlands-campus-graduation-obligations",
+  "version": 1,
+  "checkedOn": "2026-11-29",
+  "school": "cumberlands",
+  "scope": "Current on-campus undergraduate obligations; no provider award or completed degree is created.",
+  "facts": [
+    {
+      "id": "approved-service-hours",
+      "value": 40,
+      "unit": "clock-hours",
+      "sourceIds": [
+        "cumberlands-campus-community-service-2026-11-29"
+      ],
+      "quotes": [
+        {
+          "sourceId": "cumberlands-campus-community-service-2026-11-29",
+          "text": "40 hours of approved community service are required for graduation."
+        }
+      ],
+      "basis": "Clock hours of service are not treated as academic degree credits. No current transfer proration was found."
+    },
+    {
+      "id": "eligible-service-window",
+      "value": "summer-before-university-enrollment-through-graduation",
+      "sourceIds": [
+        "cumberlands-campus-community-service-2026-11-29"
+      ],
+      "quotes": [
+        {
+          "sourceId": "cumberlands-campus-community-service-2026-11-29",
+          "text": "Only community service hours completed from the summer before a student enrolls at the University of the Cumberlands through the date of graduation are eligible for credit."
+        }
+      ]
+    },
+    {
+      "id": "uc-engage-academic-credit",
+      "courseCode": "UCEN 101-01",
+      "creditsPerSemester": 0.5,
+      "creditSystem": "semester",
+      "grading": "pass/fail",
+      "eligibility": "Required for full-time undergraduates with less than senior standing (90 semester hours), for every semester at Cumberlands, subject to the stated conditional exemptions.",
+      "sourceIds": [
+        "cumberlands-campus-uc-engage-2026-11-29"
+      ],
+      "quotes": [
+        {
+          "sourceId": "cumberlands-campus-uc-engage-2026-11-29",
+          "text": "Credit for UC Engage is pass/fail with 0.50 academic credit hours available each semester."
+        }
+      ],
+      "degreeAllocation": "Whether these academic credits fill the unallocated degree remainder must be reconciled against the current degree audit; no automatic 120-credit placement is assumed."
+    },
+    {
+      "id": "uc-engage-conditional-exemptions",
+      "seniorStandingThresholdCredits": 90,
+      "effectiveBefore": "15-week main-campus term begins",
+      "exemptions": [
+        "Enrolled in Orientation 100",
+        "Senior standing (90 semester hours) before term begins",
+        "25 years of age or older and/or custody of dependents",
+        "Military veteran or active service member"
+      ],
+      "automatic": false,
+      "sourceIds": [
+        "cumberlands-campus-uc-engage-2026-11-29"
+      ],
+      "quotes": [
+        {
+          "sourceId": "cumberlands-campus-uc-engage-2026-11-29",
+          "text": "Students who meet one or more of the following criteria before the 15-week main-campus term begins may be exempt from participating in UC Engage:"
+        }
+      ],
+      "basis": "Retain “may be exempt”; do not silently waive the requirement just because a plan reaches 90 credits."
+    },
+    {
+      "id": "service-hours-from-passed-uc-engage",
+      "value": 2,
+      "unit": "clock-hours-per-passed-semester",
+      "sourceIds": [
+        "cumberlands-campus-uc-engage-2026-11-29"
+      ],
+      "quotes": [
+        {
+          "sourceId": "cumberlands-campus-uc-engage-2026-11-29",
+          "text": "All students who pass UC Engage (UCEN 101-01) will have two hours of community service added to their cumulative service hours credited toward graduation for the semester completed."
+        }
+      ]
+    }
+  ],
+  "remainingUnknowns": [
+    "No current official credit value for Orientation 100 was found.",
+    "No current LDCS 101 service-credit course was verified; no one-credit service course is invented.",
+    "The remaining 44-credit degree allocation and term-by-term business course rotation remain unresolved."
+  ],
+  "completeDegreePublished": false,
+  "sources": [
+    {
+      "id": "cumberlands-campus-community-service-2026-11-29",
+      "url": "https://www.ucumberlands.edu/student-life/community-service",
+      "capture": "content/source-captures/cumberlands-campus-2026-11-29/d577b4a8d138d76f.txt",
+      "sha256": "d577b4a8d138d76f6c9a8172aa09808fe8a4739dc5da623b527a45a2fd409a46"
+    },
+    {
+      "id": "cumberlands-campus-uc-engage-2026-11-29",
+      "url": "https://www.ucumberlands.edu/student-life/community-service/uc-engage",
+      "capture": "content/source-captures/cumberlands-campus-2026-11-29/d085be1f27194568.txt",
+      "sha256": "d085be1f27194568c95356a187b6ac067ffdf7fb6c18f2a11ed188c2f58cc21d"
+    }
+  ]
+}

@@ -4,7 +4,7 @@
   "id": "upper-iowa",
   "name": "Upper Iowa University",
   "creditSystem": "semester",
-  "checkedOn": "2026-11-26",
+  "checkedOn": "2026-11-29",
   "sources": [
     {
       "id": "upper-iowa-sophia-partner-page",
@@ -75,6 +75,527 @@
       "reviewedFact": "Only exact Sophia ACE identities, original source quantities and active offerings are reused. WGU receiving awards are not inherited.",
       "copiedFor": "sophia-partner-import-uiu:provider-identity",
       "copiedFrom": "liberty/school.json"
+    },
+    {
+      "id": "upper-iowa-campus-bsba-current",
+      "title": "Business Administration: current 90-credit and 120-credit pathways",
+      "url": "https://uiu.edu/academics/programs/business-administration/",
+      "checked": "2026-11-29",
+      "kind": "university",
+      "roles": [
+        "curriculum",
+        "transfer-policy",
+        "program-availability"
+      ],
+      "publisher": "Upper Iowa University",
+      "capture": "content/source-captures/upper-iowa-campus-2026-11-29/3c94aff0a05f1955.txt",
+      "sha256": "3c94aff0a05f19554cb093f90d10336ce45f583c78da17ee86f66f038a1b71b6"
+    },
+    {
+      "id": "upper-iowa-campus-catalog-ppe-2025-26",
+      "title": "2025–2026 official catalog: Peacock Professional Experience",
+      "url": "https://uiu.edu/wp-content/uploads/000-25-26-Print-Catalog-V1.3-Combined-No-Course-Desc.pdf#pages=25-28,234-239",
+      "checked": "2026-11-29",
+      "kind": "university",
+      "roles": [
+        "general-education",
+        "curriculum"
+      ],
+      "publisher": "Upper Iowa University",
+      "capture": "content/source-captures/upper-iowa-campus-2026-11-29/5f7397b23318ac75.txt",
+      "sha256": "5f7397b23318ac7524eda2b74a80554f3a6c8c00d887fafecf7a3f18202613ac"
+    },
+    {
+      "id": "upper-iowa-campus-catalog-policies-2025-26",
+      "title": "2025–2026 official catalog: undergraduate transfer and prior learning",
+      "url": "https://uiu.edu/wp-content/uploads/000-25-26-Print-Catalog-V1.3-Combined-No-Course-Desc.pdf#pages=25-28,234-239",
+      "checked": "2026-11-29",
+      "kind": "university",
+      "roles": [
+        "transfer-policy",
+        "residency",
+        "grade-policy"
+      ],
+      "publisher": "Upper Iowa University",
+      "capture": "content/source-captures/upper-iowa-campus-2026-11-29/5f7397b23318ac75.txt",
+      "sha256": "5f7397b23318ac7524eda2b74a80554f3a6c8c00d887fafecf7a3f18202613ac"
+    },
+    {
+      "id": "upper-iowa-campus-niacc90-guide-2026",
+      "title": "January 2026 NIACC articulation: 90-credit Business Administration, General Business",
+      "url": "https://uiu.edu/wp-content/uploads/NIACC-Business-Transfer-Major-AA-to-90-credit-Bus-Admin-2025-26.pdf",
+      "checked": "2026-11-29",
+      "kind": "university",
+      "roles": [
+        "curriculum",
+        "upper-level-policy"
+      ],
+      "publisher": "Upper Iowa University",
+      "capture": "content/source-captures/upper-iowa-campus-2026-11-29/9a0c751ac876c222.txt",
+      "sha256": "9a0c751ac876c222b60bb9d0d99de5c52ed9a90d865e78121a40b4da3c430d27"
+    },
+    {
+      "id": "upper-iowa-campus-fayette-current",
+      "title": "Fayette campus identity and published 2026–2027 course schedule",
+      "url": "https://uiu.edu/locations/fayette/",
+      "checked": "2026-11-29",
+      "kind": "university",
+      "roles": [
+        "campus-identity",
+        "course-availability"
+      ],
+      "publisher": "Upper Iowa University",
+      "capture": "content/source-captures/upper-iowa-campus-2026-11-29/fd6e4d2348da92ad.txt",
+      "sha256": "fd6e4d2348da92ad62bb6edefa53902aa35f13468ec48f23447f8e0a009d42e5"
+    },
+    {
+      "id": "upper-iowa-campus-express-launch-2026",
+      "title": "Official 90-credit BSBA launch and Fayette Fall 2026 availability",
+      "url": "https://uiu.edu/news-events/upper-iowa-university-launches-new-90-credit-bachelors-degree-in-business-administration/",
+      "checked": "2026-11-29",
+      "kind": "university",
+      "roles": [
+        "program-availability",
+        "transfer-policy"
+      ],
+      "publisher": "Upper Iowa University",
+      "capture": "content/source-captures/upper-iowa-campus-2026-11-29/4bf0495d550ac055.txt",
+      "sha256": "4bf0495d550ac055332f29da64c4590981f64036e65e8e78ad1864ac155106a7"
+    },
+    {
+      "id": "upper-iowa-campus-sophia-soph-0008-identity",
+      "title": "Sophia Approaches to Studying Religions: original provider identity and semester quantity",
+      "url": "https://www.sophia.org/online-courses/humanities/approaches-to-studying-religions/",
+      "checked": "2026-11-29",
+      "kind": "provider",
+      "roles": [
+        "provider-identity",
+        "current-offering"
+      ],
+      "publisher": "Sophia Learning",
+      "provider": "Sophia",
+      "courseCodes": [
+        "SOPH-0008"
+      ],
+      "capture": "content/source-captures/upper-iowa-campus-2026-11-29/04104466e42b0338.txt",
+      "sha256": "04104466e42b03381f5962c27da6b9a2b80e016f6f8bf0f3e495600b94587ba1",
+      "retrieval": "Current public provider offering read with native web and captured from an actual HTTP 200 response on 2026-11-29; original semester quantity checked and exact ACE identity cross-checked against the separate UIU partner row."
+    },
+    {
+      "id": "upper-iowa-campus-sophia-soph-0020-identity",
+      "title": "Sophia Introduction to Ethics: original provider identity and semester quantity",
+      "url": "https://www.sophia.org/online-courses/humanities/introduction-to-ethics/",
+      "checked": "2026-11-29",
+      "kind": "provider",
+      "roles": [
+        "provider-identity",
+        "current-offering"
+      ],
+      "publisher": "Sophia Learning",
+      "provider": "Sophia",
+      "courseCodes": [
+        "SOPH-0020"
+      ],
+      "capture": "content/source-captures/upper-iowa-campus-2026-11-29/fe4ed4697f4113aa.txt",
+      "sha256": "fe4ed4697f4113aad6caa32d401a69d45b5e97acc0d3be7a9d154cf992a651b5",
+      "retrieval": "Current public provider offering read with native web and captured from an actual HTTP 200 response on 2026-11-29; original semester quantity checked and exact ACE identity cross-checked against the separate UIU partner row."
+    },
+    {
+      "id": "upper-iowa-campus-sophia-soph-0048-identity",
+      "title": "Sophia Introduction to Psychology: original provider identity and semester quantity",
+      "url": "https://www.sophia.org/online-courses/social-science/introduction-to-psychology/",
+      "checked": "2026-11-29",
+      "kind": "provider",
+      "roles": [
+        "provider-identity",
+        "current-offering"
+      ],
+      "publisher": "Sophia Learning",
+      "provider": "Sophia",
+      "courseCodes": [
+        "SOPH-0048"
+      ],
+      "capture": "content/source-captures/upper-iowa-campus-2026-11-29/8dd6a2abdfd6bfbc.txt",
+      "sha256": "8dd6a2abdfd6bfbcb062a7391feaf0f46156b3bb6429eb75a1a2fa05bcff2438",
+      "retrieval": "Current public provider offering read with native web and captured from an actual HTTP 200 response on 2026-11-29; original semester quantity checked and exact ACE identity cross-checked against the separate UIU partner row."
+    },
+    {
+      "id": "upper-iowa-campus-sophia-soph-0071-identity",
+      "title": "Sophia U.S. Government: original provider identity and semester quantity",
+      "url": "https://www.sophia.org/online-courses/social-science/us-government/",
+      "checked": "2026-11-29",
+      "kind": "provider",
+      "roles": [
+        "provider-identity",
+        "current-offering"
+      ],
+      "publisher": "Sophia Learning",
+      "provider": "Sophia",
+      "courseCodes": [
+        "SOPH-0071"
+      ],
+      "capture": "content/source-captures/upper-iowa-campus-2026-11-29/9f000131cc562b74.txt",
+      "sha256": "9f000131cc562b74c2d73c1b6462d8fa122edd320c8cdc50846004548c24bd48",
+      "retrieval": "Current public provider offering read with native web and captured from an actual HTTP 200 response on 2026-11-29; original semester quantity checked and exact ACE identity cross-checked against the separate UIU partner row."
+    },
+    {
+      "id": "upper-iowa-campus-course-fys-120",
+      "title": "FYS 120: First Year Seminar; credits and prerequisites",
+      "url": "https://uiu.edu/academics/courses/fys-120/",
+      "checked": "2026-11-29",
+      "kind": "university",
+      "roles": [
+        "course-identity",
+        "prerequisites"
+      ],
+      "publisher": "Upper Iowa University",
+      "capture": "content/source-captures/upper-iowa-campus-2026-11-29/997736173f249b93.txt",
+      "sha256": "997736173f249b9381d4e86f7a8695a13fc5a25fe8d043cf27e0c3c5c462449a"
+    },
+    {
+      "id": "upper-iowa-campus-course-comm-105",
+      "title": "COMM 105: Public Speaking; credits and prerequisites",
+      "url": "https://uiu.edu/academics/courses/comm-105/",
+      "checked": "2026-11-29",
+      "kind": "university",
+      "roles": [
+        "course-identity",
+        "prerequisites"
+      ],
+      "publisher": "Upper Iowa University",
+      "capture": "content/source-captures/upper-iowa-campus-2026-11-29/e3a785fee6cb6433.txt",
+      "sha256": "e3a785fee6cb6433d0d3654cbc390e5135f9b230703f2e4fdf3d147ba7c02d43"
+    },
+    {
+      "id": "upper-iowa-campus-course-rel-120",
+      "title": "REL 120: Introduction to World Religions; credits and prerequisites",
+      "url": "https://uiu.edu/academics/courses/rel-120/",
+      "checked": "2026-11-29",
+      "kind": "university",
+      "roles": [
+        "course-identity",
+        "prerequisites"
+      ],
+      "publisher": "Upper Iowa University",
+      "capture": "content/source-captures/upper-iowa-campus-2026-11-29/b55b0c11091b8650.txt",
+      "sha256": "b55b0c11091b86509830039dd04a6b3d056feaafded196f0311ff5fcd75cf643"
+    },
+    {
+      "id": "upper-iowa-campus-course-math-107",
+      "title": "MATH 107: College Algebra; credits and prerequisites",
+      "url": "https://uiu.edu/academics/courses/math-107/",
+      "checked": "2026-11-29",
+      "kind": "university",
+      "roles": [
+        "course-identity",
+        "prerequisites"
+      ],
+      "publisher": "Upper Iowa University",
+      "capture": "content/source-captures/upper-iowa-campus-2026-11-29/2a7f21f7024ffaa8.txt",
+      "sha256": "2a7f21f7024ffaa831a715da21a74bd5a5e1fac735fa0ca300dec2a0fbf5857d"
+    },
+    {
+      "id": "upper-iowa-campus-course-es-161",
+      "title": "ES 161: Introduction to Environmental Science; credits and prerequisites",
+      "url": "https://uiu.edu/academics/courses/es-161/",
+      "checked": "2026-11-29",
+      "kind": "university",
+      "roles": [
+        "course-identity",
+        "prerequisites"
+      ],
+      "publisher": "Upper Iowa University",
+      "capture": "content/source-captures/upper-iowa-campus-2026-11-29/8672170ae55a1fdb.txt",
+      "sha256": "8672170ae55a1fdb9f7f3547a3f0530abbcd41db1ba9082959dfddfff11958ed"
+    },
+    {
+      "id": "upper-iowa-campus-course-psy-190",
+      "title": "PSY 190: General Psychology; credits and prerequisites",
+      "url": "https://uiu.edu/academics/courses/psy-190/",
+      "checked": "2026-11-29",
+      "kind": "university",
+      "roles": [
+        "course-identity",
+        "prerequisites"
+      ],
+      "publisher": "Upper Iowa University",
+      "capture": "content/source-captures/upper-iowa-campus-2026-11-29/093bc8a6440bd05f.txt",
+      "sha256": "093bc8a6440bd05fd136790cf4a8458a335af2e54c6ba9614f4f1cb911741720"
+    },
+    {
+      "id": "upper-iowa-campus-course-ps-100",
+      "title": "PS 100: U.S. Government; credits and prerequisites",
+      "url": "https://uiu.edu/academics/courses/ps-100/",
+      "checked": "2026-11-29",
+      "kind": "university",
+      "roles": [
+        "course-identity",
+        "prerequisites"
+      ],
+      "publisher": "Upper Iowa University",
+      "capture": "content/source-captures/upper-iowa-campus-2026-11-29/10a45b0f9944c674.txt",
+      "sha256": "10a45b0f9944c6741fd8f0e2804398581da7c0dfb2dd0e94f91538208bebc556"
+    },
+    {
+      "id": "upper-iowa-campus-course-art-212",
+      "title": "ART 212: Art History II; credits and prerequisites",
+      "url": "https://uiu.edu/academics/courses/art-212/",
+      "checked": "2026-11-29",
+      "kind": "university",
+      "roles": [
+        "course-identity",
+        "prerequisites"
+      ],
+      "publisher": "Upper Iowa University",
+      "capture": "content/source-captures/upper-iowa-campus-2026-11-29/333839e42db73fbb.txt",
+      "sha256": "333839e42db73fbb9fa0cb66e9139be0b3100230cf76df4b9de4e4c68ff1f599"
+    },
+    {
+      "id": "upper-iowa-campus-course-ba-222",
+      "title": "BA 222: Management Information Systems; credits and prerequisites",
+      "url": "https://uiu.edu/academics/courses/ba-222/",
+      "checked": "2026-11-29",
+      "kind": "university",
+      "roles": [
+        "course-identity",
+        "prerequisites"
+      ],
+      "publisher": "Upper Iowa University",
+      "capture": "content/source-captures/upper-iowa-campus-2026-11-29/7b0f0d6f4d345936.txt",
+      "sha256": "7b0f0d6f4d345936121b7cd5abf38f9b2ba936d3d0e8d528ba7d3c55f9c814c7"
+    },
+    {
+      "id": "upper-iowa-campus-course-math-220",
+      "title": "MATH 220: Elementary Statistics; credits and prerequisites",
+      "url": "https://uiu.edu/academics/courses/math-220/",
+      "checked": "2026-11-29",
+      "kind": "university",
+      "roles": [
+        "course-identity",
+        "prerequisites"
+      ],
+      "publisher": "Upper Iowa University",
+      "capture": "content/source-captures/upper-iowa-campus-2026-11-29/e24971babbaacb6b.txt",
+      "sha256": "e24971babbaacb6bc68f74cbfadfaac32b18c8202bd0d052cc679cf6e56f3abf"
+    },
+    {
+      "id": "upper-iowa-campus-course-ba-302",
+      "title": "BA 302: Business Law and Ethics; credits and prerequisites",
+      "url": "https://uiu.edu/academics/courses/ba-302/",
+      "checked": "2026-11-29",
+      "kind": "university",
+      "roles": [
+        "course-identity",
+        "prerequisites"
+      ],
+      "publisher": "Upper Iowa University",
+      "capture": "content/source-captures/upper-iowa-campus-2026-11-29/e87d151df7040bd0.txt",
+      "sha256": "e87d151df7040bd0dc8fdc0ce597823472ca88d6595dec654f6b2953b828e2b8"
+    },
+    {
+      "id": "upper-iowa-campus-course-fin-341",
+      "title": "FIN 341: Corporate Financial Management; credits and prerequisites",
+      "url": "https://uiu.edu/academics/courses/fin-341/",
+      "checked": "2026-11-29",
+      "kind": "university",
+      "roles": [
+        "course-identity",
+        "prerequisites"
+      ],
+      "publisher": "Upper Iowa University",
+      "capture": "content/source-captures/upper-iowa-campus-2026-11-29/7a18273344b163a5.txt",
+      "sha256": "7a18273344b163a51cadbc8c7ed41a75d271a8960df954e9b7dbac103f4d5f60"
+    },
+    {
+      "id": "upper-iowa-campus-course-ba-356",
+      "title": "BA 356: Quantitative Analysis for Business II; credits and prerequisites",
+      "url": "https://uiu.edu/academics/courses/ba-356/",
+      "checked": "2026-11-29",
+      "kind": "university",
+      "roles": [
+        "course-identity",
+        "prerequisites"
+      ],
+      "publisher": "Upper Iowa University",
+      "capture": "content/source-captures/upper-iowa-campus-2026-11-29/56c459445a4dcce4.txt",
+      "sha256": "56c459445a4dcce4e32681d2040c93d86c01980ea12dc8911d0c729775719cdd"
+    },
+    {
+      "id": "upper-iowa-campus-course-ba-374",
+      "title": "BA 374: Business Communication; credits and prerequisites",
+      "url": "https://uiu.edu/academics/courses/ba-374/",
+      "checked": "2026-11-29",
+      "kind": "university",
+      "roles": [
+        "course-identity",
+        "prerequisites"
+      ],
+      "publisher": "Upper Iowa University",
+      "capture": "content/source-captures/upper-iowa-campus-2026-11-29/8af849c78fc9cbb9.txt",
+      "sha256": "8af849c78fc9cbb915d455a4e8aac0057f4f51f78c035d3b47e9a420dccdb9fd"
+    },
+    {
+      "id": "upper-iowa-campus-course-ba-460",
+      "title": "BA 460: Strategic Management; credits and prerequisites",
+      "url": "https://uiu.edu/academics/courses/ba-460/",
+      "checked": "2026-11-29",
+      "kind": "university",
+      "roles": [
+        "course-identity",
+        "prerequisites"
+      ],
+      "publisher": "Upper Iowa University",
+      "capture": "content/source-captures/upper-iowa-campus-2026-11-29/fbd17ec5b4ab27b4.txt",
+      "sha256": "fbd17ec5b4ab27b413ac1f54419c289b80085d98f1e7ffa1f441197ac48832a0"
+    },
+    {
+      "id": "upper-iowa-campus-course-ba-370",
+      "title": "BA 370: Entrepreneurship and Small Business Management; credits and prerequisites",
+      "url": "https://uiu.edu/academics/courses/ba-370/",
+      "checked": "2026-11-29",
+      "kind": "university",
+      "roles": [
+        "course-identity",
+        "prerequisites"
+      ],
+      "publisher": "Upper Iowa University",
+      "capture": "content/source-captures/upper-iowa-campus-2026-11-29/af52b9c961d374ef.txt",
+      "sha256": "af52b9c961d374ef8450fa64e08cbb81af1db5f1c336e4974513b586a4825c88"
+    },
+    {
+      "id": "upper-iowa-campus-course-ba-423",
+      "title": "BA 423: Production and Operations Management; credits and prerequisites",
+      "url": "https://uiu.edu/academics/courses/ba-423/",
+      "checked": "2026-11-29",
+      "kind": "university",
+      "roles": [
+        "course-identity",
+        "prerequisites"
+      ],
+      "publisher": "Upper Iowa University",
+      "capture": "content/source-captures/upper-iowa-campus-2026-11-29/1a06578de791e8a0.txt",
+      "sha256": "1a06578de791e8a080c319678636e6888886b741662800ac815d71f2f31709a0"
+    },
+    {
+      "id": "upper-iowa-campus-course-ba-352",
+      "title": "BA 352: Risk Management; credits and prerequisites",
+      "url": "https://uiu.edu/academics/courses/ba-352/",
+      "checked": "2026-11-29",
+      "kind": "university",
+      "roles": [
+        "course-identity",
+        "prerequisites"
+      ],
+      "publisher": "Upper Iowa University",
+      "capture": "content/source-captures/upper-iowa-campus-2026-11-29/efe7275279140e91.txt",
+      "sha256": "efe7275279140e91ca00bd448810902e42c5bfbe2a9d28d598f9ea325dbca7a8"
+    },
+    {
+      "id": "upper-iowa-campus-course-fin-310",
+      "title": "FIN 310: Money and Capital Markets; credits and prerequisites",
+      "url": "https://uiu.edu/academics/courses/fin-310/",
+      "checked": "2026-11-29",
+      "kind": "university",
+      "roles": [
+        "course-identity",
+        "prerequisites"
+      ],
+      "publisher": "Upper Iowa University",
+      "capture": "content/source-captures/upper-iowa-campus-2026-11-29/67edee152504fd11.txt",
+      "sha256": "67edee152504fd11f52e6abeca97bacf10140203438250f038bdf3ae8d528e10"
+    },
+    {
+      "id": "upper-iowa-campus-course-ba-411",
+      "title": "BA 411: Labor Relations and Negotiation; credits and prerequisites",
+      "url": "https://uiu.edu/academics/courses/ba-411/",
+      "checked": "2026-11-29",
+      "kind": "university",
+      "roles": [
+        "course-identity",
+        "prerequisites"
+      ],
+      "publisher": "Upper Iowa University",
+      "capture": "content/source-captures/upper-iowa-campus-2026-11-29/3e35a7254f6f3b0f.txt",
+      "sha256": "3e35a7254f6f3b0f9269aca9b9ce5e33a40833f4a87af0f8070e1ba9fa198909"
+    },
+    {
+      "id": "upper-iowa-campus-course-fin-448",
+      "title": "FIN 448: Options Futures and Derivatives; credits and prerequisites",
+      "url": "https://uiu.edu/academics/courses/fin-448/",
+      "checked": "2026-11-29",
+      "kind": "university",
+      "roles": [
+        "course-identity",
+        "prerequisites"
+      ],
+      "publisher": "Upper Iowa University",
+      "capture": "content/source-captures/upper-iowa-campus-2026-11-29/b34cd72b2020e317.txt",
+      "sha256": "b34cd72b2020e317c2f1e734cbcfa548ac648362b43f3b62e85bc513919dcad7"
+    }
+  ],
+  "programDefaults": {
+    "format": "Campus",
+    "modalities": [
+      "campus"
+    ],
+    "paceModel": "course-term"
+  },
+  "programOrder": [
+    "bsba-general-business-90-fayette",
+    "bsba-general-business-120-fayette"
+  ],
+  "routes": [
+    {
+      "id": "upper-iowa-bsba-general-business-90-fayette",
+      "title": "Business Administration, B.S. — General Business, 90-credit Fayette",
+      "school": "Upper Iowa University",
+      "schoolId": "upper-iowa",
+      "level": "bachelor",
+      "modalities": [
+        "campus"
+      ],
+      "field": "business",
+      "fields": [
+        "business"
+      ],
+      "goals": [
+        "any-degree",
+        "career-growth",
+        "change-career"
+      ],
+      "paceModel": "course-term",
+      "url": "https://uiu.edu/academics/programs/business-administration/",
+      "sourceId": "upper-iowa-campus-bsba-current",
+      "degreeCredits": 90,
+      "creditUnit": "semester",
+      "status": "listed",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "id": "upper-iowa-bsba-general-business-120-fayette",
+      "title": "Business Administration, B.S. — General Business, 120-credit Fayette",
+      "school": "Upper Iowa University",
+      "schoolId": "upper-iowa",
+      "level": "bachelor",
+      "modalities": [
+        "campus"
+      ],
+      "field": "business",
+      "fields": [
+        "business"
+      ],
+      "goals": [
+        "any-degree",
+        "career-growth",
+        "change-career"
+      ],
+      "paceModel": "course-term",
+      "url": "https://uiu.edu/academics/programs/business-administration/",
+      "sourceId": "upper-iowa-campus-bsba-current",
+      "degreeCredits": 120,
+      "creditUnit": "semester",
+      "status": "listed",
+      "checkedOn": "2026-11-29"
     }
   ]
 }

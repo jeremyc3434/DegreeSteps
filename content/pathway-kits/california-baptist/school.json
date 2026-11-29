@@ -1,0 +1,171 @@
+{
+  "kind": "pathway-kit-school",
+  "version": 1,
+  "id": "california-baptist",
+  "name": "California Baptist University",
+  "creditSystem": "semester",
+  "checkedOn": "2026-11-29",
+  "programDefaults": {
+    "format": "Residential",
+    "modalities": [
+      "campus"
+    ],
+    "paceModel": "course-term",
+    "coverage": "complete",
+    "completeExecutablePathway": false
+  },
+  "policies": {
+    "transferMaxCredits": {
+      "value": 100,
+      "creditSystem": "semester",
+      "sourceIds": [
+        "cbu-campus-transfer"
+      ],
+      "quotes": [
+        {
+          "sourceId": "cbu-campus-transfer",
+          "text": "A maximum of 100 semester units may be accepted in transfer toward fulfilling bachelor degree requirements."
+        }
+      ]
+    },
+    "alternativeMaxCredits": {
+      "value": 30,
+      "creditSystem": "semester",
+      "sourceIds": [
+        "cbu-campus-transfer"
+      ],
+      "basis": "Combined recognized examinations AP, CLEP, DANTES/DSST and IB only; this does not establish civilian ACE-provider eligibility.",
+      "quotes": [
+        {
+          "sourceId": "cbu-campus-transfer",
+          "text": "A maximum of thirty (30) semester units is allowable from examinations (AP, CLEP, DANTES, IB)."
+        }
+      ]
+    },
+    "oneAwardPerSourceCourse": {
+      "value": true,
+      "sourceIds": [
+        "cbu-campus-registrar"
+      ]
+    }
+  },
+  "routes": [
+    {
+      "id": "california-baptist-business-administration-management-bs-campus",
+      "schoolId": "california-baptist",
+      "school": "California Baptist University",
+      "title": "Business Administration, BS — Management, Riverside Campus",
+      "level": "bachelor",
+      "modalities": [
+        "campus"
+      ],
+      "paceModel": "course-term",
+      "url": "https://calbaptist.edu/academics/programs/bachelor-of-science-business-administration/",
+      "degreeCredits": 124,
+      "catalog": "2026–2027",
+      "sourceId": "cbu-campus-program"
+    }
+  ],
+  "sources": [
+    {
+      "id": "cbu-campus-program",
+      "title": "Business Administration BS campus program and 60-unit major",
+      "url": "https://calbaptist.edu/academics/programs/bachelor-of-science-business-administration/",
+      "kind": "university",
+      "checked": "2026-11-29",
+      "scope": "Traditional on-campus undergraduate BS in Business Administration, Management concentration; online BA is outside this scope."
+    },
+    {
+      "id": "cbu-campus-major",
+      "title": "Current campus Business Administration BS courses and concentrations",
+      "url": "https://calbaptist.edu/academics/programs/bachelor-of-science-business-administration/courses",
+      "kind": "university",
+      "checked": "2026-11-29",
+      "capture": "content/source-captures/california-baptist-campus-2026-11-29/0331e883add126c8.txt",
+      "sha256": "0331e883add126c889c15ed2a33abec2979de97b82e220908f25f1c5825f3f30",
+      "scope": "Traditional on-campus undergraduate BS in Business Administration, Management concentration; online BA is outside this scope."
+    },
+    {
+      "id": "cbu-campus-ge",
+      "title": "Bachelor GE requirements for traditional and online programs",
+      "url": "https://undergraduate.catalog.calbaptist.edu/academics/genedrequirements/bachelor",
+      "kind": "university",
+      "checked": "2026-11-29",
+      "capture": "content/source-captures/california-baptist-campus-2026-11-29/543ea596ed908ad2.txt",
+      "sha256": "543ea596ed908ad2f9567ca62efe76a33062fa1208aaf3ad0b6e6bef1247ec93",
+      "scope": "Traditional on-campus undergraduate BS in Business Administration, Management concentration; online BA is outside this scope."
+    },
+    {
+      "id": "cbu-campus-graduation",
+      "title": "Current bachelor graduation, upper-division and university-unit requirements",
+      "url": "https://undergraduate.catalog.calbaptist.edu/academics/academicinfo/graduation",
+      "kind": "university",
+      "checked": "2026-11-29",
+      "capture": "content/source-captures/california-baptist-campus-2026-11-29/6d53ca47b9ccba14.txt",
+      "sha256": "6d53ca47b9ccba145461b35a155524aba9974cc4ae4d8b885d8fff8c6734c74b",
+      "scope": "Traditional on-campus undergraduate BS in Business Administration, Management concentration; online BA is outside this scope."
+    },
+    {
+      "id": "cbu-campus-transfer",
+      "title": "Current undergraduate transfer restrictions and prior-approval requirement",
+      "url": "https://undergraduate.catalog.calbaptist.edu/academics/academicinfo/policies-standards",
+      "kind": "university",
+      "checked": "2026-11-29",
+      "capture": "content/source-captures/california-baptist-campus-2026-11-29/083e463c30387437.txt",
+      "sha256": "083e463c30387437c477ef46cf4a8d2c961b81191afd515d6b0af80781a866a1",
+      "scope": "Traditional on-campus undergraduate BS in Business Administration, Management concentration; online BA is outside this scope."
+    },
+    {
+      "id": "cbu-campus-registrar",
+      "title": "CBU official exam and institutional transfer agreements",
+      "url": "https://calbaptist.edu/life-at-cbu/student-support-services/registrar/transfer-course-information",
+      "kind": "university",
+      "checked": "2026-11-29",
+      "scope": "Traditional on-campus undergraduate BS in Business Administration, Management concentration; online BA is outside this scope."
+    },
+    {
+      "id": "cbu-campus-approved-ge",
+      "title": "Current recommended GE list with four-digit course codes, 2022–Present",
+      "url": "https://calbaptist.edu/life-at-cbu/student-support-services/academic-advising/academic-journey/Recommended%20GE%20List%20New%20Course%20Codes.pdf",
+      "kind": "university",
+      "checked": "2026-11-29",
+      "capture": "content/source-captures/california-baptist-campus-2026-11-29/63669c349f66de2e.txt",
+      "sha256": "63669c349f66de2e1c7277730ec2b6658a590d0695544e9c081a57555b859b84",
+      "scope": "Traditional on-campus undergraduate BS in Business Administration, Management concentration; online BA is outside this scope."
+    },
+    {
+      "id": "cbu-campus-course-identities",
+      "title": "Current university course identities and original quantities (online schedule; course facts only)",
+      "url": "https://calbaptist.edu/admissions-aid/online/courses/",
+      "kind": "university",
+      "checked": "2026-11-29",
+      "capture": "content/source-captures/california-baptist-campus-2026-11-29/a20038e3c37ace4e.txt",
+      "sha256": "a20038e3c37ace4e8f14185be3bb8190433663bb085f29def0a76172978c2dd4",
+      "scope": "Original CBU course identity and quantity only; online availability is not campus availability, an online pathway or a receiving award. GE eligibility is sourced separately."
+    },
+    {
+      "id": "cbu-campus-clep",
+      "title": "Registrar-linked official CLEP score and receiving-course table",
+      "url": "https://tes.collegesource.com/publicview/TES_publicview03_group_report.aspx?aid=53233336-3d89-4dd6-b006-8d2b301b3a96&cgrid=13487&rid=f8b1655b-052a-4d7d-9b4f-04ac620d9838&sid=40038",
+      "kind": "university",
+      "checked": "2026-11-29",
+      "scope": "Traditional on-campus undergraduate BS in Business Administration, Management concentration; online BA is outside this scope."
+    },
+    {
+      "id": "cbu-campus-course-chst3700",
+      "title": "CHST3700 The Christian Faith current original university quantity and prerequisites",
+      "url": "https://calbaptist.edu/academics/programs/bachelor-of-science-construction-management/courses",
+      "kind": "university",
+      "checked": "2026-11-29",
+      "scope": "Traditional on-campus undergraduate BS in Business Administration, Management concentration; online BA is outside this scope."
+    },
+    {
+      "id": "cbu-campus-course-wldv1710",
+      "title": "WLDV1710 Creative Arts and the Christian Imagination current original university quantity and prerequisites",
+      "url": "https://undergraduate.catalog.calbaptist.edu/courses/WLDV1710",
+      "kind": "university",
+      "checked": "2026-11-29",
+      "scope": "Traditional on-campus undergraduate BS in Business Administration, Management concentration; online BA is outside this scope."
+    }
+  ]
+}

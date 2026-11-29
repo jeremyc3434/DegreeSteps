@@ -1,0 +1,121 @@
+{
+  "kind": "cumberlands-campus-provider-review",
+  "version": 1,
+  "checkedOn": "2026-11-29",
+  "school": "cumberlands",
+  "scope": "Current provider-published Cumberlands table; receiving-campus acceptance and semester award discrepancies remain unverified.",
+  "sourceCapture": "content/source-captures/cumberlands-campus-2026-11-29/e2b3a3e10f7a7d2b.txt",
+  "sourceSha256": "e2b3a3e10f7a7d2b0d52ab1d8943325d68cc3e5f42a8060e01a07d1b7baf3c7f",
+  "rawHtmlPath": "content/source-captures/cumberlands-campus-2026-11-29/cumberlands-campus-sophia-origin-2026-11-29.html",
+  "rawHtmlSha256": "d7eb1a86a1fdd6ec8175c34013ac6b830925cc74dad34a48035165066fc0edb2",
+  "rawHtmlBasis": "Exact successful origin HTML retained by the central capture; htmlToText(rawHtml) is asserted byte-identical to the paired immutable text capture.",
+  "previousLandscape": {
+    "checkedOn": "2026-11-26",
+    "receivingRows": 77,
+    "namedCourseRows": 3,
+    "basis": "content/research-batches/alt-credit-landscape-2026-11-26.json; these were discovery counts, not publication approvals."
+  },
+  "current": {
+    "allAceRows": 86,
+    "receivingRows": 77,
+    "withoutReceivingEquivalency": 9,
+    "eligibleUnderUnmodifiedImporter": 0,
+    "candidates": 64,
+    "publishedForCampus": 0,
+    "missingSharedIdentities": 13,
+    "reasons": {
+      "quantity-qualifier": 51,
+      "elective-or-category": 10,
+      "no-course-code": 1,
+      "award-units-differ-from-school": 1,
+      "choice-or-multiple": 1
+    }
+  },
+  "missingIdentities": [
+    {
+      "code": "SOPH-0031",
+      "title": "College Readiness",
+      "reason": "no Sophia identity in content/pathway-kits/providers/sophia.json"
+    },
+    {
+      "code": "SOPH-0007",
+      "title": "Conflict Resolution",
+      "reason": "no Sophia identity in content/pathway-kits/providers/sophia.json"
+    },
+    {
+      "code": "SOPH-0026",
+      "title": "The Essentials of Managing Conflict",
+      "reason": "no Sophia identity in content/pathway-kits/providers/sophia.json"
+    },
+    {
+      "code": "SOPH-0050",
+      "title": "Workplace Writing I",
+      "reason": "no Sophia identity in content/pathway-kits/providers/sophia.json"
+    },
+    {
+      "code": "SOPH-0068",
+      "title": "Introduction to Networking",
+      "reason": "no Sophia identity in content/pathway-kits/providers/sophia.json"
+    },
+    {
+      "code": "SOPH-0101",
+      "title": "Social Psychology",
+      "reason": "no Sophia identity in content/pathway-kits/providers/sophia.json"
+    },
+    {
+      "code": "SOPH-0072",
+      "title": "Anatomy and Physiology I Lab",
+      "reason": "no Sophia identity in content/pathway-kits/providers/sophia.json"
+    },
+    {
+      "code": "SOPH-0081",
+      "title": "Anatomy and Physiology II",
+      "reason": "no Sophia identity in content/pathway-kits/providers/sophia.json"
+    },
+    {
+      "code": "SOPH-0082",
+      "title": "Anatomy and Physiology II Lab",
+      "reason": "no Sophia identity in content/pathway-kits/providers/sophia.json"
+    },
+    {
+      "code": "SOPH-0074",
+      "title": "Microbiology",
+      "reason": "no Sophia identity in content/pathway-kits/providers/sophia.json"
+    },
+    {
+      "code": "SOPH-0075",
+      "title": "Microbiology Lab",
+      "reason": "no Sophia identity in content/pathway-kits/providers/sophia.json"
+    },
+    {
+      "code": "SOPH-0087",
+      "title": "Public and Community Health",
+      "reason": "no Sophia identity in content/pathway-kits/providers/sophia.json"
+    },
+    {
+      "code": "SOPH-0095",
+      "title": "Introduction to Physics",
+      "reason": "no Sophia identity in content/pathway-kits/providers/sophia.json"
+    }
+  ],
+  "actualQuantityMismatchExample": {
+    "code": "SOPH-0014",
+    "sophiaTitle": "Introduction to Business",
+    "receivingHeader": "University of the Cumberlands Course",
+    "receiving": "BADM133 Introduction to Business (3 credits)",
+    "category": null,
+    "credits": 4.5,
+    "creditHeader": "Credits"
+  },
+  "rawSourceFinding": "The actual HTML td with data-title=\"Credits\" is 4.5 for SOPH-0014, while the receiving cell names BADM133 Introduction to Business (3 credits). This is not a native-renderer rating/column alignment artifact.",
+  "withheldClaims": [
+    "No 4.5 quarter credits are silently converted to a 3-semester-credit receiving award.",
+    "No provider award is promoted to campus acceptance.",
+    "No full 120-credit degree or one-year campus timeline is claimed from these partial curriculum components."
+  ],
+  "actionableNextSteps": [
+    "Obtain the current university catalog graduation and course-description rules.",
+    "Resolve the provider table quantity conflict against an exact university-authored equivalency record.",
+    "Confirm provider cap and campus/program eligibility before publishing a selectable outside course."
+  ]
+}

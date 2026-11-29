@@ -22,7 +22,7 @@
     const Planner=root?.DegreePlanner||commonPlanner,policy=Planner?.creditBalancePolicy?.(program);
     if(!policy || !requirement || !option)return null;
     const canonical=list(requirement.options).find(candidate=>candidate.id===option.id && candidate.provider===option.provider && candidate.code===option.code);
-    const identity=value=>['credits','sourceCredits','creditSystem','sourceCreditSystem','upper','sourceUpper','creditOrigin','evidence','sourceIds'].map(key=>value[key]??null);
+    const identity=value=>['credits','sourceCredits','creditSystem','sourceCreditSystem','upper','sourceUpper','creditOrigin','evidence','sourceIds','sourceInstitution'].map(key=>value[key]??null);
     if(!canonical || JSON.stringify(identity(canonical))!==JSON.stringify(identity(option)))return null;
     if(policy.balanceRequirementIds.includes(requirement.id))return canonical.credits;
     const binding=policy.equivalencies.find(binding=>binding.requirementId===requirement.id);
@@ -263,6 +263,7 @@
     const req=list(program?.requirements).find(item=>item.id===requirement?.id);
     const option=req && list(req.options).find(item=>item.id===rowOption?.id && providerKey(item.provider)===providerKey(rowOption?.provider));
     if(!req || !option)throw new Error('Choose a reviewed course option from this degree requirement.');
+    if(Object.prototype.hasOwnProperty.call(program,'fourYearInstitutionMinCredits') && JSON.stringify(option.sourceInstitution??null)!==JSON.stringify(rowOption?.sourceInstitution??null))throw new Error('The original issuing institution differs from this reviewed course mapping.');
     const earnedCredits=earnedCreditException(program,req,rowOption),allocationCredits=earnedCredits??req.credits;
     if(['in-progress','completed'].includes(progress) && (option.selectionRequired || rowOption?.selectionRequired || requirement?.selectionRequired))throw new Error('Choose a specific course first.');
     const matches=list(state.learning).filter(item=>sameAction(item,program,option));

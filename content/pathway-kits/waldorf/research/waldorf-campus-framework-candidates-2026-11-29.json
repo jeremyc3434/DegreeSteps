@@ -1,0 +1,164 @@
+{
+  "kind": "campus-institutional-transfer-candidate-review",
+  "version": 1,
+  "checkedOn": "2026-11-29",
+  "modelId": "curriculum-waldorf-business-management-ba-residential-2026",
+  "sourceId": "waldorf-campus-business-framework-2021",
+  "capture": "content/source-captures/waldorf-campus-2026-11-29/50ebe55ac544270f.txt",
+  "agreementApprovalDate": "2021-10-27",
+  "agreementCurrentApplicabilityVerified": false,
+  "originalCollegeInstitutionIdentified": false,
+  "publicationAllowed": false,
+  "receivingAwardsApplied": 0,
+  "declaredFrameworkCredits": 18,
+  "declaredAssociateAwardCredits": 64,
+  "scope": "The source explicitly identifies Waldorf Residential Campus and BA Business Management. It is a state discipline framework, not a current named community-college catalog or an individual transcript evaluation.",
+  "rows": [
+    {
+      "sourceCodes": [
+        "ECN120"
+      ],
+      "sourceTitle": "Macroeconomics",
+      "sourceCreditsAsPrinted": 3,
+      "receivingCodes": [
+        "ECO 251"
+      ],
+      "receivingCreditsAsPrinted": 3,
+      "quotes": [
+        {
+          "sourceId": "waldorf-campus-business-framework-2021",
+          "text": "Macroeconomics 3 ECN120 Macroeconomics 3 ECO 251 Macroeconomics"
+        }
+      ]
+    },
+    {
+      "sourceCodes": [
+        "ECN130"
+      ],
+      "sourceTitle": "Microeconomics",
+      "sourceCreditsAsPrinted": 3,
+      "receivingCodes": [
+        "ECO 252"
+      ],
+      "receivingCreditsAsPrinted": 3,
+      "quotes": [
+        {
+          "sourceId": "waldorf-campus-business-framework-2021",
+          "text": "Microeconomics 3 ECN130 Microeconomics 3 ECO 252 Microeconomics"
+        }
+      ]
+    },
+    {
+      "sourceCodes": [
+        "AAC142",
+        "AAC146"
+      ],
+      "sourceTitle": "Financial Accounting + Managerial Accounting",
+      "sourceCreditsAsPrinted": 6,
+      "receivingCodes": [
+        "BUS 220",
+        "BUS 225"
+      ],
+      "receivingCreditsAsPrinted": 8,
+      "mappingType": "course-bundle-not-split",
+      "alternativeSourceCodeBaskets": [
+        "ACC121 + ACC122",
+        "ACC131 + ACC132",
+        "ACC152 + ACC156",
+        "ACC131 + ACC132 + ACC222",
+        "ACC121 + ACC122 + ACC221"
+      ],
+      "notes": "Source basket spellings and combined credit quantities are retained as printed. Do not turn the bundle into invented per-course awards or identify the original institution from common course numbering.",
+      "quotes": [
+        {
+          "sourceId": "waldorf-campus-business-framework-2021",
+          "text": "Financial Accounting + AAC142 + Financial Accounting + 6 Managerial Accounting AAC146 Managerial Accounting"
+        },
+        {
+          "sourceId": "waldorf-campus-business-framework-2021",
+          "text": "Waldorf University BUS 220 and Principles of Accounting and ACC152 + Financial Accounting + 8 OR Residential Campus BUS 225 Managerial Accounting"
+        }
+      ]
+    },
+    {
+      "sourceCodes": [
+        "CSC116"
+      ],
+      "sourceTitle": "Information Computing",
+      "sourceCreditsAsPrinted": 3,
+      "receivingCodes": [
+        "BUS 155"
+      ],
+      "receivingCreditsAsPrinted": 3,
+      "notes": "Receiving course title is misspelled Computer Applicatoins in the historical map; the current catalog separately establishes BUS 155 Computer Applications.",
+      "quotes": [
+        {
+          "sourceId": "waldorf-campus-business-framework-2021",
+          "text": "CSC116 Waldorf University Computer Course 3 Information Computing 3 BUS 155 Computer Applicatoins (new course) Residential Campus"
+        }
+      ]
+    },
+    {
+      "sourceCodes": [
+        "BUS185"
+      ],
+      "sourceTitle": "Business Law",
+      "sourceCreditsAsPrinted": 3,
+      "receivingCodes": [
+        "BUS 410"
+      ],
+      "receivingCreditsAsPrinted": 3,
+      "alternativeSourceCodeBaskets": [
+        "BUS183",
+        "BUS188"
+      ],
+      "incomingUpperDivisionStatus": "unverified",
+      "notes": "The printed receiving suffix (T.W.) is not interpreted as an upper-division award. The receiving course number alone never establishes the level of incoming college credit.",
+      "quotes": [
+        {
+          "sourceId": "waldorf-campus-business-framework-2021",
+          "text": "Business Law 3 BUS185 Business Law"
+        },
+        {
+          "sourceId": "waldorf-campus-business-framework-2021",
+          "text": "course to be BUS185) 3 BUS 410 Business Law (T.W.) Residential Campus"
+        }
+      ]
+    }
+  ],
+  "mathSequence": {
+    "sourceCodes": "MAT Statistics & Calculus Sequence",
+    "sourceCreditsAsPrinted": 6,
+    "receivingCodes": [
+      "MTH 201",
+      "MTH 203"
+    ],
+    "receivingCombinedCreditsAsPrinted": 6,
+    "currentCatalogCourseCredits": {
+      "MTH 201": 4,
+      "MTH 203": 4
+    },
+    "currentPlacementAllowed": false,
+    "reason": "The historical sequence table prints a combined six-credit receiving award, while current course identities are four credits each. Original source-course identities and current awards require review; no four-plus-four award is manufactured."
+  },
+  "quotes": [
+    {
+      "sourceId": "waldorf-campus-business-framework-2021",
+      "text": "Total Award CREDITS 64"
+    },
+    {
+      "sourceId": "waldorf-campus-business-framework-2021",
+      "text": "College Signed Date: Date TMSC Approved of All TM: 10/27/21"
+    },
+    {
+      "sourceId": "waldorf-campus-business-framework-2021",
+      "text": "// Business with concentration in Marketing, Operations Management, Management, or Finance and Banking"
+    }
+  ],
+  "remainingGaps": [
+    "A current named source-college catalog establishing each original identity, quantity and semester units",
+    "Current university applicability of the 2021 framework to the 2026–2027 BA catalog",
+    "Any incoming upper-division credit classification",
+    "Exact named General Education and nonmajor placements for the remaining associate credit; the 64-credit framework heading alone is not a named degree-credit baseline"
+  ]
+}

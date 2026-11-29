@@ -141,10 +141,11 @@ async function checkBudget(page, device) {
     assert((await breakdown.innerText()).includes(`${baseline}-year campus-only comparison`));
   }
   await entered(1);
-  await calculator.screenshot({path: path.join(OUTPUT, `budget-one-year-${device}.png`)});
+  await calculator.scrollIntoViewIfNeeded();
+  await page.screenshot({path: path.join(OUTPUT, `budget-one-year-${device}.png`)});
   await field('finish').fill('2');
   await entered(2);
-  await calculator.screenshot({path: path.join(OUTPUT, `budget-two-years-${device}.png`)});
+  await page.screenshot({path: path.join(OUTPUT, `budget-two-years-${device}.png`)});
   await field('finish').fill('5');
   await entered(5);
   assert.match(await breakdown.innerText(), /more than/, 'Higher entered spending must not be described as savings.');
@@ -233,7 +234,18 @@ async function publishedCTA(browser, article, viewport, device, events) {
           assert.equal(await comparison.getAttribute('role'), 'region');
           assert.equal(await comparison.getAttribute('tabindex'), '0');
           assert((await comparison.locator('caption').innerText()).trim().length > 20);
-          await comparison.screenshot({path: path.join(OUTPUT, `${article.slug}-table-${device}.png`)});
+          if (device === 'phone') {
+            assert(await comparison.evaluate(element => element.scrollWidth <= element.clientWidth + 1), 'Campus comparison cards expose every column without sideways scrolling.');
+            for (const row of await comparison.locator('tbody tr').all()) {
+              for (const cell of await row.locator('td').all()) {
+                assert((await cell.getAttribute('data-column-label')).trim().length > 0);
+                assert.equal(await cell.evaluate(element => getComputedStyle(element).display), 'block');
+                assert.equal(await cell.evaluate(element => getComputedStyle(element, '::before').content), '"' + await cell.getAttribute('data-column-label') + '"');
+              }
+            }
+          }
+          await comparison.scrollIntoViewIfNeeded();
+          await page.screenshot({path: path.join(OUTPUT, `${article.slug}-table-${device}.png`)});
           await checkFAQ(page, article);
           if (article.slug === 'campus-transfer-budget-and-housing') await checkBudget(page, device);
           for (const slug of article.related.slice(0, 3)) {

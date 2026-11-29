@@ -1,0 +1,39 @@
+{
+  "kind": "pathway-kit-program-build-review",
+  "version": 1,
+  "school": "upper-iowa",
+  "programSlug": "bsba-general-business-120-fayette",
+  "modelId": "curriculum-upper-iowa-bsba-general-business-120-fayette",
+  "checkedOn": "2026-11-29",
+  "status": "draft-awaiting-parent-review",
+  "sourceUrl": "https://uiu.edu/wp-content/uploads/DMACC-Business-Admin-Entrepre-AAS-to-Business-Admin-General-2025-26.pdf",
+  "sourceCaptureAttachment": "Program-local source is declared; capture path and hash remain for the parent to attach.",
+  "ledgerAudit": {
+    "requirements": 40,
+    "uniqueReceivingCourseCodes": 40,
+    "totalCredits": 120,
+    "distinctPPECredits": 30,
+    "majorCredits": 60,
+    "additionalElectiveCredits": 30,
+    "conditionalSophiaCredits": 51,
+    "remainingUIUCredits": 69,
+    "remainingUIUUpperCredits": 30,
+    "additionalElectiveQuotesChecked": 10
+  },
+  "verification": {
+    "command": "node scripts/pathway-factory/verify.mjs upper-iowa --as-of 2026-11-29 --json",
+    "errors": 0,
+    "warnings": [
+      "route-unknown: parent must register upper-iowa-bsba-general-business-120-fayette",
+      "draft: intentionally excluded from publishing until reviewed"
+    ]
+  },
+  "reviewNotes": [
+    "The 30 elective credits are a balance for this baseline’s distinct PPE and major selections, not a universal elective requirement.",
+    "Only PHIL 202 and SOC 110 among the ten added electives have exact published Sophia receiving matches in the current equivalency file. All other added elective choices remain University options.",
+    "The DMACC guide confirms the conventional 120-credit curriculum; its particular AAS awards and seven-credit elective balance are not inherited.",
+    "The current-catalog, grade-policy, final-residency and BA 302/203 plus BA 374/274 numbering questions remain visible.",
+    "No one-year finish claim is made. BA 460 remains within the final nine credits after reaching the published 90-earned-credit senior threshold.",
+    "No school, equivalency, shared-provider, global catalog, distribution or publishing file was changed by this worker."
+  ]
+}

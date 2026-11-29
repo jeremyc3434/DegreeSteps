@@ -1,0 +1,1699 @@
+{
+  "kind": "pathway-kit-program",
+  "version": 1,
+  "slug": "business-administration-management-bs-campus",
+  "modelId": "curriculum-california-baptist-business-administration-management-bs-campus",
+  "routeIds": [
+    "california-baptist-business-administration-management-bs-campus"
+  ],
+  "title": "Business Administration, BS — Management, Riverside Campus",
+  "level": "bachelor",
+  "catalog": "2026–2027",
+  "totalCredits": 124,
+  "modalities": [
+    "campus"
+  ],
+  "review": {
+    "status": "reviewed",
+    "reviewer": "DegreeSteps source review",
+    "reviewedOn": "2026-11-29"
+  },
+  "requirements": [
+    {
+      "id": "acct2500",
+      "code": "ACCT2500",
+      "title": "Principles of Accounting I",
+      "credits": 3,
+      "category": "major",
+      "group": "business-core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "cbu-campus-major"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "ACCT2500",
+          "title": "Principles of Accounting I",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "cbu-campus-major"
+          ]
+        }
+      ],
+      "quotes": [
+        {
+          "sourceId": "cbu-campus-major",
+          "text": "ACCT2500 Principles of Accounting I"
+        }
+      ]
+    },
+    {
+      "id": "acct2510",
+      "code": "ACCT2510",
+      "title": "Principles of Accounting II",
+      "credits": 3,
+      "category": "major",
+      "group": "business-core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "cbu-campus-major"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "ACCT2510",
+          "title": "Principles of Accounting II",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "cbu-campus-major"
+          ]
+        }
+      ],
+      "quotes": [
+        {
+          "sourceId": "cbu-campus-major",
+          "text": "ACCT2510 Principles of Accounting II"
+        }
+      ],
+      "prerequisiteRequirementIds": [
+        "acct2500"
+      ],
+      "prerequisiteSourceIds": [
+        "cbu-campus-major"
+      ],
+      "prerequisiteNotes": "Complete ACCT2500 before this course, unless CBU records an approved prerequisite equivalency."
+    },
+    {
+      "id": "busa1010",
+      "code": "BUSA1010",
+      "title": "Introduction to Business",
+      "credits": 3,
+      "category": "major",
+      "group": "business-core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "cbu-campus-major"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "BUSA1010",
+          "title": "Introduction to Business",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "cbu-campus-major"
+          ]
+        }
+      ],
+      "quotes": [
+        {
+          "sourceId": "cbu-campus-major",
+          "text": "BUSA1010 Introduction to Business"
+        }
+      ]
+    },
+    {
+      "id": "busa2170",
+      "code": "BUSA2170",
+      "title": "Microeconomics",
+      "credits": 3,
+      "category": "major",
+      "group": "business-core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "cbu-campus-major"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "BUSA2170",
+          "title": "Microeconomics",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "cbu-campus-major"
+          ]
+        }
+      ],
+      "quotes": [
+        {
+          "sourceId": "cbu-campus-major",
+          "text": "BUSA2170 Microeconomics"
+        }
+      ]
+    },
+    {
+      "id": "busa2180",
+      "code": "BUSA2180",
+      "title": "Macroeconomics",
+      "credits": 3,
+      "category": "major",
+      "group": "business-core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "cbu-campus-major"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "BUSA2180",
+          "title": "Macroeconomics",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "cbu-campus-major"
+          ]
+        }
+      ],
+      "quotes": [
+        {
+          "sourceId": "cbu-campus-major",
+          "text": "BUSA2180 Macroeconomics"
+        }
+      ]
+    },
+    {
+      "id": "busa2370",
+      "code": "BUSA2370",
+      "title": "Management Based on Bibl Prin",
+      "credits": 3,
+      "category": "major",
+      "group": "business-core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "cbu-campus-major"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "BUSA2370",
+          "title": "Management Based on Bibl Prin",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "cbu-campus-major"
+          ]
+        }
+      ],
+      "quotes": [
+        {
+          "sourceId": "cbu-campus-major",
+          "text": "BUSA2370 Management Based on Bibl Prin"
+        }
+      ]
+    },
+    {
+      "id": "csys2700",
+      "code": "CSYS2700",
+      "title": "Business IT Application",
+      "credits": 3,
+      "category": "major",
+      "group": "business-core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "cbu-campus-major"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "CSYS2700",
+          "title": "Business IT Application",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "cbu-campus-major"
+          ]
+        }
+      ],
+      "quotes": [
+        {
+          "sourceId": "cbu-campus-major",
+          "text": "CSYS2700 Business IT Application"
+        }
+      ]
+    },
+    {
+      "id": "busa3030",
+      "code": "BUSA3030",
+      "title": "Business Finance",
+      "credits": 3,
+      "category": "major",
+      "group": "business-core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "cbu-campus-major"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "BUSA3030",
+          "title": "Business Finance",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "cbu-campus-major"
+          ]
+        }
+      ],
+      "quotes": [
+        {
+          "sourceId": "cbu-campus-major",
+          "text": "BUSA3030 Business Finance"
+        }
+      ],
+      "prerequisiteRequirementIds": [
+        "acct2500"
+      ],
+      "prerequisiteSourceIds": [
+        "cbu-campus-major"
+      ],
+      "prerequisiteNotes": "Complete ACCT2500 before this course, unless CBU records an approved prerequisite equivalency."
+    },
+    {
+      "id": "busa3150",
+      "code": "BUSA3150",
+      "title": "Business Statistics",
+      "credits": 3,
+      "category": "major",
+      "group": "business-core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "cbu-campus-major"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "BUSA3150",
+          "title": "Business Statistics",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "cbu-campus-major"
+          ]
+        }
+      ],
+      "quotes": [
+        {
+          "sourceId": "cbu-campus-major",
+          "text": "BUSA3150 Business Statistics"
+        }
+      ],
+      "prerequisiteRequirementIds": [
+        "csys2700"
+      ],
+      "prerequisiteSourceIds": [
+        "cbu-campus-major"
+      ],
+      "prerequisiteNotes": "Complete CSYS2700 before this course, unless CBU records an approved prerequisite equivalency."
+    },
+    {
+      "id": "busa3340",
+      "code": "BUSA3340",
+      "title": "International Business",
+      "credits": 3,
+      "category": "major",
+      "group": "business-core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "cbu-campus-major"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "BUSA3340",
+          "title": "International Business",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "cbu-campus-major"
+          ]
+        }
+      ],
+      "quotes": [
+        {
+          "sourceId": "cbu-campus-major",
+          "text": "BUSA3340 International Business"
+        }
+      ]
+    },
+    {
+      "id": "busa3560",
+      "code": "BUSA3560",
+      "title": "Business Communication Strateg",
+      "credits": 3,
+      "category": "major",
+      "group": "business-core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "cbu-campus-major"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "BUSA3560",
+          "title": "Business Communication Strateg",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "cbu-campus-major"
+          ]
+        }
+      ],
+      "quotes": [
+        {
+          "sourceId": "cbu-campus-major",
+          "text": "BUSA3560 Business Communication Strateg"
+        }
+      ]
+    },
+    {
+      "id": "busa3580",
+      "code": "BUSA3580",
+      "title": "Business Law",
+      "credits": 3,
+      "category": "major",
+      "group": "business-core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "cbu-campus-major"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "BUSA3580",
+          "title": "Business Law",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "cbu-campus-major"
+          ]
+        }
+      ],
+      "quotes": [
+        {
+          "sourceId": "cbu-campus-major",
+          "text": "BUSA3580 Business Law"
+        }
+      ]
+    },
+    {
+      "id": "busa4400",
+      "code": "BUSA4400",
+      "title": "Quantitative Business Analysis",
+      "credits": 3,
+      "category": "major",
+      "group": "business-core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "cbu-campus-major"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "BUSA4400",
+          "title": "Quantitative Business Analysis",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "cbu-campus-major"
+          ]
+        }
+      ],
+      "quotes": [
+        {
+          "sourceId": "cbu-campus-major",
+          "text": "BUSA4400 Quantitative Business Analysis"
+        }
+      ],
+      "prerequisiteRequirementIds": [
+        "busa3150"
+      ],
+      "prerequisiteSourceIds": [
+        "cbu-campus-major"
+      ],
+      "prerequisiteNotes": "Complete BUSA3150 before this course, unless CBU records an approved prerequisite equivalency."
+    },
+    {
+      "id": "busa4630",
+      "code": "BUSA4630",
+      "title": "Business and Organizational Mg",
+      "credits": 3,
+      "category": "major",
+      "group": "business-core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "cbu-campus-major"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "BUSA4630",
+          "title": "Business and Organizational Mg",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "cbu-campus-major"
+          ]
+        }
+      ],
+      "quotes": [
+        {
+          "sourceId": "cbu-campus-major",
+          "text": "BUSA4630 Business and Organizational Mg"
+        }
+      ]
+    },
+    {
+      "id": "busa4850",
+      "code": "BUSA4850",
+      "title": "Business Policy and Strategy",
+      "credits": 3,
+      "category": "major",
+      "group": "business-core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "cbu-campus-major"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "BUSA4850",
+          "title": "Business Policy and Strategy",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "cbu-campus-major"
+          ]
+        }
+      ],
+      "quotes": [
+        {
+          "sourceId": "cbu-campus-major",
+          "text": "BUSA4850 Business Policy and Strategy"
+        }
+      ],
+      "prerequisiteRequirementIds": [
+        "busa3030"
+      ],
+      "prerequisiteSourceIds": [
+        "cbu-campus-major"
+      ],
+      "prerequisiteNotes": "Complete BUSA3030 before this course, unless CBU records an approved prerequisite equivalency."
+    },
+    {
+      "id": "mktg3330",
+      "code": "MKTG3330",
+      "title": "Principles of Marketing",
+      "credits": 3,
+      "category": "major",
+      "group": "business-core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "cbu-campus-major"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "MKTG3330",
+          "title": "Principles of Marketing",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "cbu-campus-major"
+          ]
+        }
+      ],
+      "quotes": [
+        {
+          "sourceId": "cbu-campus-major",
+          "text": "MKTG3330 Principles of Marketing"
+        }
+      ]
+    },
+    {
+      "id": "busa3430",
+      "code": "BUSA3430",
+      "title": "Human Resource Management",
+      "credits": 3,
+      "category": "major",
+      "group": "management-concentration",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "cbu-campus-major"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "BUSA3430",
+          "title": "Human Resource Management",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "cbu-campus-major"
+          ]
+        }
+      ],
+      "choiceNote": "Required Management concentration course.",
+      "quotes": [
+        {
+          "sourceId": "cbu-campus-major",
+          "text": "BUSA3430 Human Resource Management"
+        }
+      ]
+    },
+    {
+      "id": "entr3570",
+      "code": "ENTR3570",
+      "title": "Small Business Management",
+      "credits": 3,
+      "category": "major",
+      "group": "management-concentration",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "cbu-campus-major"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "ENTR3570",
+          "title": "Small Business Management",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "cbu-campus-major"
+          ]
+        }
+      ],
+      "choiceNote": "Required Management concentration course.",
+      "quotes": [
+        {
+          "sourceId": "cbu-campus-major",
+          "text": "ENTR3570 Small Business Management"
+        }
+      ]
+    },
+    {
+      "id": "busa4350",
+      "code": "BUSA4350",
+      "title": "Leadership in Organizations",
+      "credits": 3,
+      "category": "major",
+      "group": "management-concentration",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "cbu-campus-major"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "BUSA4350",
+          "title": "Leadership in Organizations",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "cbu-campus-major"
+          ]
+        }
+      ],
+      "choiceNote": "One distinct named three-credit selection from each published Management elective list; courses are counted once.",
+      "quotes": [
+        {
+          "sourceId": "cbu-campus-major",
+          "text": "BUSA4350 Leadership in Organizations"
+        }
+      ]
+    },
+    {
+      "id": "busa4750",
+      "code": "BUSA4750",
+      "title": "Project and Team Management",
+      "credits": 3,
+      "category": "major",
+      "group": "management-concentration",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "cbu-campus-major"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "BUSA4750",
+          "title": "Project and Team Management",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "cbu-campus-major"
+          ]
+        }
+      ],
+      "choiceNote": "One distinct named three-credit selection from each published Management elective list; courses are counted once.",
+      "quotes": [
+        {
+          "sourceId": "cbu-campus-major",
+          "text": "BUSA4750 Project and Team Management"
+        }
+      ]
+    },
+    {
+      "id": "engl1130",
+      "code": "ENGL1130",
+      "title": "Composition",
+      "credits": 3,
+      "category": "general",
+      "group": "cbu-general",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "cbu-campus-course-identities",
+        "cbu-campus-ge",
+        "cbu-campus-approved-ge"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "ENGL1130",
+          "title": "Composition",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "cbu-campus-course-identities",
+            "cbu-campus-ge",
+            "cbu-campus-approved-ge"
+          ]
+        }
+      ],
+      "quotes": [
+        {
+          "sourceId": "cbu-campus-course-identities",
+          "text": "ENGL1130 Composition"
+        }
+      ]
+    },
+    {
+      "id": "engl1230",
+      "code": "ENGL1230",
+      "title": "Intermediate Composition",
+      "credits": 3,
+      "category": "general",
+      "group": "cbu-general",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "cbu-campus-course-identities",
+        "cbu-campus-ge",
+        "cbu-campus-approved-ge"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "ENGL1230",
+          "title": "Intermediate Composition",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "cbu-campus-course-identities",
+            "cbu-campus-ge",
+            "cbu-campus-approved-ge"
+          ]
+        }
+      ],
+      "quotes": [
+        {
+          "sourceId": "cbu-campus-course-identities",
+          "text": "ENGL1230 Intermediate Composition"
+        }
+      ],
+      "prerequisiteRequirementIds": [
+        "engl1130"
+      ],
+      "prerequisiteSourceIds": [
+        "cbu-campus-course-identities"
+      ],
+      "prerequisiteNotes": "Complete ENGL1130 before this course, unless CBU records an approved prerequisite equivalency."
+    },
+    {
+      "id": "math1150",
+      "code": "MATH1150",
+      "title": "Intermediate Algebra",
+      "credits": 3,
+      "category": "general",
+      "group": "cbu-general",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "cbu-campus-course-identities",
+        "cbu-campus-ge",
+        "cbu-campus-approved-ge"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "MATH1150",
+          "title": "Intermediate Algebra",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "cbu-campus-course-identities",
+            "cbu-campus-ge",
+            "cbu-campus-approved-ge"
+          ]
+        }
+      ],
+      "quotes": [
+        {
+          "sourceId": "cbu-campus-course-identities",
+          "text": "MATH1150 Intermediate Algebra"
+        }
+      ]
+    },
+    {
+      "id": "chst1100",
+      "code": "CHST1100",
+      "title": "Old Testament Survey",
+      "credits": 3,
+      "category": "general",
+      "group": "cbu-general",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "cbu-campus-course-identities",
+        "cbu-campus-ge",
+        "cbu-campus-approved-ge"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "CHST1100",
+          "title": "Old Testament Survey",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "cbu-campus-course-identities",
+            "cbu-campus-ge",
+            "cbu-campus-approved-ge"
+          ]
+        }
+      ],
+      "quotes": [
+        {
+          "sourceId": "cbu-campus-course-identities",
+          "text": "CHST1100 Old Testament Survey"
+        }
+      ]
+    },
+    {
+      "id": "chst1300",
+      "code": "CHST1300",
+      "title": "New Testament Survey",
+      "credits": 3,
+      "category": "general",
+      "group": "cbu-general",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "cbu-campus-course-identities",
+        "cbu-campus-ge",
+        "cbu-campus-approved-ge"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "CHST1300",
+          "title": "New Testament Survey",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "cbu-campus-course-identities",
+            "cbu-campus-ge",
+            "cbu-campus-approved-ge"
+          ]
+        }
+      ],
+      "quotes": [
+        {
+          "sourceId": "cbu-campus-course-identities",
+          "text": "CHST1300 New Testament Survey"
+        }
+      ]
+    },
+    {
+      "id": "chst3700",
+      "code": "CHST3700",
+      "title": "The Christian Faith",
+      "credits": 3,
+      "category": "general",
+      "group": "cbu-general",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "cbu-campus-course-chst3700",
+        "cbu-campus-ge",
+        "cbu-campus-approved-ge"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "CHST3700",
+          "title": "The Christian Faith",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "cbu-campus-course-chst3700",
+            "cbu-campus-ge",
+            "cbu-campus-approved-ge"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pols2130",
+      "code": "POLS2130",
+      "title": "American Government",
+      "credits": 3,
+      "category": "general",
+      "group": "cbu-general",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "cbu-campus-course-identities",
+        "cbu-campus-ge",
+        "cbu-campus-approved-ge"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "POLS2130",
+          "title": "American Government",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "cbu-campus-course-identities",
+            "cbu-campus-ge",
+            "cbu-campus-approved-ge"
+          ]
+        }
+      ],
+      "quotes": [
+        {
+          "sourceId": "cbu-campus-course-identities",
+          "text": "POLS2130 American Government"
+        }
+      ]
+    },
+    {
+      "id": "wldv1710",
+      "code": "WLDV1710",
+      "title": "Creative Arts and the Christian Imagination",
+      "credits": 3,
+      "category": "general",
+      "group": "cbu-general",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "cbu-campus-course-wldv1710",
+        "cbu-campus-ge",
+        "cbu-campus-approved-ge"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "WLDV1710",
+          "title": "Creative Arts and the Christian Imagination",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "cbu-campus-course-wldv1710",
+            "cbu-campus-ge",
+            "cbu-campus-approved-ge"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wldv1810",
+      "code": "WLDV1810",
+      "title": "Goodness, Truth and Beauty",
+      "credits": 3,
+      "category": "general",
+      "group": "cbu-general",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "cbu-campus-course-identities",
+        "cbu-campus-ge",
+        "cbu-campus-approved-ge"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "WLDV1810",
+          "title": "Goodness, Truth and Beauty",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "cbu-campus-course-identities",
+            "cbu-campus-ge",
+            "cbu-campus-approved-ge"
+          ]
+        }
+      ],
+      "quotes": [
+        {
+          "sourceId": "cbu-campus-course-identities",
+          "text": "WLDV1810 Goodness, Truth and Beauty"
+        }
+      ]
+    },
+    {
+      "id": "biol1430",
+      "code": "BIOL1430",
+      "title": "Principles of Biology",
+      "credits": 3,
+      "category": "general",
+      "group": "cbu-general",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "cbu-campus-course-identities",
+        "cbu-campus-ge",
+        "cbu-campus-approved-ge"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "BIOL1430",
+          "title": "Principles of Biology",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "cbu-campus-course-identities",
+            "cbu-campus-ge",
+            "cbu-campus-approved-ge"
+          ]
+        }
+      ],
+      "quotes": [
+        {
+          "sourceId": "cbu-campus-course-identities",
+          "text": "BIOL1430 Principles of Biology"
+        }
+      ]
+    },
+    {
+      "id": "biol1430l",
+      "code": "BIOL1430L",
+      "title": "Prin of Biology Lab",
+      "credits": 1,
+      "category": "general",
+      "group": "cbu-general",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "cbu-campus-course-identities",
+        "cbu-campus-ge",
+        "cbu-campus-approved-ge"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "BIOL1430L",
+          "title": "Prin of Biology Lab",
+          "credits": 1,
+          "upper": false,
+          "sourceIds": [
+            "cbu-campus-course-identities",
+            "cbu-campus-ge",
+            "cbu-campus-approved-ge"
+          ]
+        }
+      ],
+      "quotes": [
+        {
+          "sourceId": "cbu-campus-course-identities",
+          "text": "BIOL1430L Prin of Biology Lab"
+        }
+      ]
+    },
+    {
+      "id": "psyc2130",
+      "code": "PSYC2130",
+      "title": "General Psychology",
+      "credits": 3,
+      "category": "general",
+      "group": "cbu-general",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "cbu-campus-course-identities",
+        "cbu-campus-ge",
+        "cbu-campus-approved-ge"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "PSYC2130",
+          "title": "General Psychology",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "cbu-campus-course-identities",
+            "cbu-campus-ge",
+            "cbu-campus-approved-ge"
+          ]
+        }
+      ],
+      "quotes": [
+        {
+          "sourceId": "cbu-campus-course-identities",
+          "text": "PSYC2130 General Psychology"
+        }
+      ]
+    },
+    {
+      "id": "comm1130",
+      "code": "COMM1130",
+      "title": "Oral Communication",
+      "credits": 3,
+      "category": "general",
+      "group": "cbu-general",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "cbu-campus-course-identities",
+        "cbu-campus-ge",
+        "cbu-campus-approved-ge"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "COMM1130",
+          "title": "Oral Communication",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "cbu-campus-course-identities",
+            "cbu-campus-ge",
+            "cbu-campus-approved-ge"
+          ]
+        }
+      ],
+      "quotes": [
+        {
+          "sourceId": "cbu-campus-course-identities",
+          "text": "COMM1130 Oral Communication"
+        }
+      ]
+    },
+    {
+      "id": "entr4420",
+      "code": "ENTR4420",
+      "title": "Opportunity and the Lean Start",
+      "credits": 3,
+      "category": "electives",
+      "group": "electives",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "cbu-campus-major",
+        "cbu-campus-graduation"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "ENTR4420",
+          "title": "Opportunity and the Lean Start",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "cbu-campus-major",
+            "cbu-campus-graduation"
+          ]
+        }
+      ],
+      "freeElective": true,
+      "choiceNote": "Named business elective choice outside the selected major and concentration. All degree credits are counted once.",
+      "quotes": [
+        {
+          "sourceId": "cbu-campus-major",
+          "text": "ENTR4420 Opportunity and the Lean Start"
+        }
+      ]
+    },
+    {
+      "id": "entr4620",
+      "code": "ENTR4620",
+      "title": "Entrepreneurial Bhvr and Ldrsh",
+      "credits": 3,
+      "category": "electives",
+      "group": "electives",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "cbu-campus-major",
+        "cbu-campus-graduation"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "ENTR4620",
+          "title": "Entrepreneurial Bhvr and Ldrsh",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "cbu-campus-major",
+            "cbu-campus-graduation"
+          ]
+        }
+      ],
+      "freeElective": true,
+      "choiceNote": "Named business elective choice outside the selected major and concentration. All degree credits are counted once.",
+      "quotes": [
+        {
+          "sourceId": "cbu-campus-major",
+          "text": "ENTR4620 Entrepreneurial Bhvr and Ldrsh"
+        }
+      ]
+    },
+    {
+      "id": "entr3620",
+      "code": "ENTR3620",
+      "title": "Social Entrepreneurship",
+      "credits": 3,
+      "category": "electives",
+      "group": "electives",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "cbu-campus-major",
+        "cbu-campus-graduation"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "ENTR3620",
+          "title": "Social Entrepreneurship",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "cbu-campus-major",
+            "cbu-campus-graduation"
+          ]
+        }
+      ],
+      "freeElective": true,
+      "choiceNote": "Named business elective choice outside the selected major and concentration. All degree credits are counted once.",
+      "quotes": [
+        {
+          "sourceId": "cbu-campus-major",
+          "text": "ENTR3620 Social Entrepreneurship"
+        }
+      ]
+    },
+    {
+      "id": "busa4640",
+      "code": "BUSA4640",
+      "title": "Family Business Management",
+      "credits": 3,
+      "category": "electives",
+      "group": "electives",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "cbu-campus-major",
+        "cbu-campus-graduation"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "BUSA4640",
+          "title": "Family Business Management",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "cbu-campus-major",
+            "cbu-campus-graduation"
+          ]
+        }
+      ],
+      "freeElective": true,
+      "choiceNote": "Named business elective choice outside the selected major and concentration. All degree credits are counted once.",
+      "quotes": [
+        {
+          "sourceId": "cbu-campus-major",
+          "text": "BUSA4640 Family Business Management"
+        }
+      ]
+    },
+    {
+      "id": "ldst4700",
+      "code": "LDST4700",
+      "title": "Groups and Leadership",
+      "credits": 3,
+      "category": "electives",
+      "group": "electives",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "cbu-campus-major",
+        "cbu-campus-graduation"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "LDST4700",
+          "title": "Groups and Leadership",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "cbu-campus-major",
+            "cbu-campus-graduation"
+          ]
+        }
+      ],
+      "freeElective": true,
+      "choiceNote": "Named business elective choice outside the selected major and concentration. All degree credits are counted once.",
+      "quotes": [
+        {
+          "sourceId": "cbu-campus-major",
+          "text": "LDST4700 Groups and Leadership"
+        }
+      ]
+    },
+    {
+      "id": "busa4570",
+      "code": "BUSA4570",
+      "title": "Negotiation and Cnflct Resolut",
+      "credits": 3,
+      "category": "electives",
+      "group": "electives",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "cbu-campus-major",
+        "cbu-campus-graduation"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "BUSA4570",
+          "title": "Negotiation and Cnflct Resolut",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "cbu-campus-major",
+            "cbu-campus-graduation"
+          ]
+        }
+      ],
+      "freeElective": true,
+      "choiceNote": "Named business elective choice outside the selected major and concentration. All degree credits are counted once.",
+      "quotes": [
+        {
+          "sourceId": "cbu-campus-major",
+          "text": "BUSA4570 Negotiation and Cnflct Resolut"
+        }
+      ]
+    },
+    {
+      "id": "busa3410",
+      "code": "BUSA3410",
+      "title": "Operations Management",
+      "credits": 3,
+      "category": "electives",
+      "group": "electives",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "cbu-campus-major",
+        "cbu-campus-graduation"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "BUSA3410",
+          "title": "Operations Management",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "cbu-campus-major",
+            "cbu-campus-graduation"
+          ]
+        }
+      ],
+      "freeElective": true,
+      "choiceNote": "Named business elective choice outside the selected major and concentration. All degree credits are counted once.",
+      "quotes": [
+        {
+          "sourceId": "cbu-campus-major",
+          "text": "BUSA3410 Operations Management"
+        }
+      ]
+    },
+    {
+      "id": "busa3520",
+      "code": "BUSA3520",
+      "title": "Global Supply Chain Management",
+      "credits": 3,
+      "category": "electives",
+      "group": "electives",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "cbu-campus-major",
+        "cbu-campus-graduation"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "BUSA3520",
+          "title": "Global Supply Chain Management",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "cbu-campus-major",
+            "cbu-campus-graduation"
+          ]
+        }
+      ],
+      "freeElective": true,
+      "choiceNote": "Named business elective choice outside the selected major and concentration. All degree credits are counted once.",
+      "quotes": [
+        {
+          "sourceId": "cbu-campus-major",
+          "text": "BUSA3520 Global Supply Chain Management"
+        }
+      ]
+    },
+    {
+      "id": "busa4520",
+      "code": "BUSA4520",
+      "title": "Logistics Planning and Controlling",
+      "credits": 3,
+      "category": "electives",
+      "group": "electives",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "cbu-campus-major",
+        "cbu-campus-graduation"
+      ],
+      "selectionRequired": false,
+      "institutionOptions": [
+        {
+          "code": "BUSA4520",
+          "title": "Logistics Planning and Controlling",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "cbu-campus-major",
+            "cbu-campus-graduation"
+          ]
+        }
+      ],
+      "freeElective": true,
+      "choiceNote": "Named business elective choice outside the selected major and concentration. All degree credits are counted once.",
+      "quotes": [
+        {
+          "sourceId": "cbu-campus-major",
+          "text": "BUSA4520 Logistics Planning and Controlling"
+        }
+      ]
+    }
+  ],
+  "modelFields": {
+    "catalogYear": "2026-2027",
+    "institutionMinCredits": 36,
+    "externalMaxCredits": 100,
+    "externalMaxScope": "Nominal institutional acceptance ceiling; the minimum 124-credit baseline also requires 36 CBU credits, leaving at most 88 degree credits alongside that minimum.",
+    "alternativeMaxCredits": 30,
+    "upperMinCredits": 39,
+    "coverage": "complete",
+    "completeExecutablePathway": false,
+    "defaultProviders": [],
+    "heldReason": "Current CBU exam receiving maps and institutional articulations are not yet established for the four-digit 2026 course codes. No outside option is published from a similarly named course or another school; at least 62/124 documented outside credits are required by the unchanged 50% publication gate.",
+    "coverageLabel": "Complete named 124-credit Riverside-campus BS with Management concentration; internal candidate until current receiving maps and sufficient outside coverage are verified.",
+    "curriculumAllocation": {
+      "major": 60,
+      "generalEducationBeforeOverlap": 43,
+      "majorGeneralEducationOverlap": 6,
+      "uniqueGeneralEducation": 37,
+      "namedElectives": 27,
+      "scope": "Twenty distinct major/concentration courses (60) plus 37 unique GE credits plus 27 named electives equals 124. BUSA2180 fills three Civic World credits and CSYS2700 fills Personal World; each is counted once."
+    },
+    "overlaps": [
+      {
+        "requirementId": "busa2180",
+        "alsoSatisfies": "Civic World: Economics",
+        "creditsCountedOnce": 3,
+        "sourceIds": [
+          "cbu-campus-ge",
+          "cbu-campus-major",
+          "cbu-campus-approved-ge"
+        ]
+      },
+      {
+        "requirementId": "csys2700",
+        "alsoSatisfies": "Personal World: Technology",
+        "creditsCountedOnce": 3,
+        "sourceIds": [
+          "cbu-campus-ge",
+          "cbu-campus-major",
+          "cbu-campus-approved-ge"
+        ]
+      }
+    ],
+    "policyEvidence": {
+      "institutionMinCredits": {
+        "value": 36,
+        "creditSystem": "semester",
+        "sourceIds": [
+          "cbu-campus-graduation"
+        ],
+        "scope": "At least 36 units at CBU, including 30 upper division."
+      },
+      "externalMaxCredits": {
+        "value": 100,
+        "creditSystem": "semester",
+        "sourceIds": [
+          "cbu-campus-transfer"
+        ],
+        "scope": "Nominal transfer acceptance ceiling. At most 90 lower and 30 upper division; the 36-unit CBU minimum remains independent."
+      },
+      "alternativeMaxCredits": {
+        "value": 30,
+        "creditSystem": "semester",
+        "sourceIds": [
+          "cbu-campus-transfer"
+        ],
+        "scope": "Combined AP, CLEP, DANTES/DSST and IB examination ceiling; civilian ACE/NCCRS acceptance is not established."
+      },
+      "upperMinCredits": {
+        "value": 39,
+        "creditSystem": "semester",
+        "sourceIds": [
+          "cbu-campus-graduation"
+        ],
+        "scope": "At least 39 total upper-division units; at least 30 upper-division units must be earned at CBU."
+      }
+    },
+    "transferPolicyReview": {
+      "checked": "2026-11-29",
+      "lowerDivisionMaxCredits": 90,
+      "upperDivisionTransferMaxCredits": 30,
+      "examCombinedMaxCredits": 30,
+      "minimumUpperDivisionInstitutionalCredits": 30,
+      "sourceTranscriptRequired": true,
+      "sourceIds": [
+        "cbu-campus-transfer",
+        "cbu-campus-graduation",
+        "cbu-campus-registrar"
+      ],
+      "civilianAceAcceptance": "not-verified",
+      "sourceCourseCannotAcquireUpperDivisionCredit": true,
+      "priorApprovalAfterEnrollment": true
+    },
+    "gradePolicy": {
+      "checked": "2026-11-29",
+      "minimumGrade": "C-",
+      "scope": "transfer-and-major",
+      "sourceIds": [
+        "cbu-campus-transfer",
+        "cbu-campus-graduation"
+      ],
+      "detail": "Transfer and major courses require C− or better; some major prerequisites require C. Overall GPA at least 2.0."
+    },
+    "rulesNotes": [
+      "This is the campus Bachelor of Science, Management concentration; the online Bachelor of Arts has a different 48-unit major.",
+      "The university can accept up to 100 transfer units, but 124 minus the 36-unit institutional minimum is 88. This is not a promise of a 24-unit university finish.",
+      "At least 39 upper-division credits, including 30 at CBU, must remain satisfied independently of transfer-content matches.",
+      "No Sophia, Study.com or other civilian ACE/NCCRS eligibility is inferred from military ACE policy or the generic institutional transfer ceiling.",
+      "All courses remain named university choices while exact receiving awards are researched."
+    ],
+    "obligations": [
+      {
+        "title": "Upper division and university residence",
+        "notes": "At least 39 upper-division units overall, 36 CBU units overall and 30 upper-division CBU units. This baseline retains sufficient named CBU courses; any future outside-credit selection must preserve each minimum.",
+        "sourceIds": [
+          "cbu-campus-graduation"
+        ]
+      },
+      {
+        "title": "Mathematics prerequisite",
+        "notes": "Establish MATH0950 or the approved placement prerequisite before MATH1150. No prerequisite course credit is invented in this124-credit ledger; any required preparatory study needs its own cost and timing scenario.",
+        "sourceIds": [
+          "cbu-campus-course-identities"
+        ]
+      },
+      {
+        "title": "Personal degree audit",
+        "notes": "Confirm catalog eligibility, transfer evaluation, any applicable GE certification waiver, course-specific grade floors and prerequisite eligibility with the official CBU audit.",
+        "sourceIds": [
+          "cbu-campus-transfer",
+          "cbu-campus-ge",
+          "cbu-campus-graduation"
+        ]
+      },
+      {
+        "title": "Campus modality",
+        "notes": "An on-campus undergraduate may enroll in no more than one fully online asynchronous course per eight-week session, absent an approved exception. This model does not assume an online accelerated major.",
+        "sourceIds": [
+          "cbu-campus-transfer"
+        ]
+      }
+    ],
+    "unresolved": [
+      {
+        "owner": "DegreeSteps",
+        "status": "unresolved",
+        "message": "Obtain the current registrar-linked exam tables and recoding evidence before creating four-digit receiving awards. The exam ceiling is not course equivalency evidence.",
+        "sourceIds": [
+          "cbu-campus-clep",
+          "cbu-campus-registrar"
+        ]
+      },
+      {
+        "owner": "DegreeSteps",
+        "status": "unresolved",
+        "message": "Current institutional articulations with independently documented sending-college identities must supply enough non-overlapping options to reach at least 62 applicable outside credits.",
+        "sourceIds": [
+          "cbu-campus-registrar"
+        ]
+      },
+      {
+        "owner": "student",
+        "status": "personal-task",
+        "message": "Confirm your personal catalog, admission and placement eligibility and official transfer audit before registration.",
+        "sourceIds": [
+          "cbu-campus-graduation",
+          "cbu-campus-transfer"
+        ]
+      }
+    ],
+    "curriculumSections": [
+      {
+        "id": "core",
+        "title": "Campus business core",
+        "requirementIds": [
+          "acct2500",
+          "acct2510",
+          "busa1010",
+          "busa2170",
+          "busa2180",
+          "busa2370",
+          "csys2700",
+          "busa3030",
+          "busa3150",
+          "busa3340",
+          "busa3560",
+          "busa3580",
+          "busa4400",
+          "busa4630",
+          "busa4850",
+          "mktg3330"
+        ],
+        "sourceId": "cbu-campus-major"
+      },
+      {
+        "id": "concentration",
+        "title": "Management concentration",
+        "requirementIds": [
+          "busa3430",
+          "entr3570",
+          "busa4350",
+          "busa4750"
+        ],
+        "sourceId": "cbu-campus-major"
+      },
+      {
+        "id": "ge",
+        "title": "Remaining general education",
+        "requirementIds": [
+          "engl1130",
+          "engl1230",
+          "math1150",
+          "chst1100",
+          "chst1300",
+          "chst3700",
+          "pols2130",
+          "wldv1710",
+          "wldv1810",
+          "biol1430",
+          "biol1430l",
+          "psyc2130",
+          "comm1130"
+        ],
+        "sourceId": "cbu-campus-ge"
+      },
+      {
+        "id": "electives",
+        "title": "Nine named free electives",
+        "requirementIds": [
+          "entr4420",
+          "entr4620",
+          "entr3620",
+          "busa4640",
+          "ldst4700",
+          "busa4570",
+          "busa3410",
+          "busa3520",
+          "busa4520"
+        ],
+        "sourceId": "cbu-campus-graduation"
+      }
+    ]
+  },
+  "quotes": [
+    {
+      "sourceId": "cbu-campus-major",
+      "text": "Students must complete all requirements in one of the following concentrations:"
+    },
+    {
+      "sourceId": "cbu-campus-graduation",
+      "text": "Complete at least 36 units at California Baptist University, at least 30 of which must be upper division"
+    }
+  ]
+}

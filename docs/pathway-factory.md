@@ -350,6 +350,16 @@ Since 2026-11-20 Thomas Edison State University's five registry-built models (B.
 
 Verification also checks the identity each row actually emits (shared course + row overrides − omissions), so a kit is not blamed for another school's provider-course citations. In `migrated` ledgers, the legacy pipeline's alternative evidence records for one source course (`duplicate-award`) and an unset `institutionalOnly` are warnings; in `reviewed` ledgers they stay errors.
 
+## Four-year institutional-credit minimums
+
+A school may require credits from accredited four-year institutions in addition to its own residency minimum. Tiffin's 48-credit rule can include its 30-credit institutional minimum plus 18 applicable credits from another qualifying university. Do not replace this with a 48-credit receiving-school residency rule.
+
+A compiled model opts in with `fourYearInstitutionMinCredits`, a boolean `fourYearInstitutionMinimumIncludesReceivingInstitution`, and matching source-bound `policyEvidence.fourYearInstitutionMinCredits` (`value`, `creditSystem`, `sourceIds`). The legacy Tiffin inclusion field remains supported. Missing or malformed policy evidence blocks validation.
+
+An external option qualifies only with institutional origin and reviewed original-issuer metadata: `sourceInstitution: {name, type: "four-year", accreditation: "accredited", reviewStatus: "reviewed", sourceIds}`. Its evidence IDs must resolve to university HTTPS sources in the model. Original source quantity must be positive, use the degree's units and cover the applied award; a bundle cannot award more than its documented original quantity. Unknown types, two-year institutions, alternative-credit providers, receiving-course numbers and unsupported conversions do not establish this classification.
+
+The optimizer and academic validator share this constraint; saved selections protect issuer metadata against changes. Models without the rule retain their prior output. `four-year-institution.test.cjs` covers source classification, quantity and unit failures, canonical metadata, duplicate awards, optimizer selection and bounded-search fallback. ASU's institutional transcript identity does not establish a Tiffin receiving award; those matches require their own evidence before publication.
+
 ## Limitations
 
 - WGU's awards are program-specific agreements, so WGU gains little from multi-program `scope`; the leverage shows up for schools with institution-wide equivalency tables (`scope: {all: true}`).

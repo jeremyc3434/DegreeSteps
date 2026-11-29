@@ -1,0 +1,62 @@
+{
+  "kind": "upper-iowa-campus-provider-identity-review",
+  "version": 1,
+  "reviewedOn": "2026-11-29",
+  "scope": "Local citation completion for four existing shared Sophia identities. No new receiving award and no other university’s award is inherited.",
+  "method": "Read the current provider course title and 3.0 semester credits with native web. Cross-check the exact SOPH identifier against the separately captured UIU Sophia partner row. Attach successful raw response captures where available; native observations alone do not establish origin HTTP status.",
+  "observations": [
+    {
+      "code": "SOPH-0008",
+      "title": "Approaches to Studying Religions",
+      "url": "https://www.sophia.org/online-courses/humanities/approaches-to-studying-religions/",
+      "citationRef": "turn1148view0",
+      "visibleQuantity": "3.0 semester credits",
+      "sourceCredits": 3,
+      "sourceCreditSystem": "semester",
+      "capture": "content/source-captures/upper-iowa-campus-2026-11-29/04104466e42b0338.txt",
+      "sha256": "04104466e42b03381f5962c27da6b9a2b80e016f6f8bf0f3e495600b94587ba1",
+      "httpStatus": 200
+    },
+    {
+      "code": "SOPH-0048",
+      "title": "Introduction to Psychology",
+      "url": "https://www.sophia.org/online-courses/social-science/introduction-to-psychology/",
+      "citationRef": "turn1148view1",
+      "visibleQuantity": "3.0 semester credits",
+      "sourceCredits": 3,
+      "sourceCreditSystem": "semester",
+      "capture": "content/source-captures/upper-iowa-campus-2026-11-29/8dd6a2abdfd6bfbc.txt",
+      "sha256": "8dd6a2abdfd6bfbcb062a7391feaf0f46156b3bb6429eb75a1a2fa05bcff2438",
+      "httpStatus": 200
+    },
+    {
+      "code": "SOPH-0071",
+      "title": "U.S. Government",
+      "url": "https://www.sophia.org/online-courses/social-science/us-government/",
+      "citationRef": "turn1148view2",
+      "visibleQuantity": "3.0 semester credits",
+      "sourceCredits": 3,
+      "sourceCreditSystem": "semester",
+      "capture": "content/source-captures/upper-iowa-campus-2026-11-29/9f000131cc562b74.txt",
+      "sha256": "9f000131cc562b74c2d73c1b6462d8fa122edd320c8cdc50846004548c24bd48",
+      "httpStatus": 200
+    },
+    {
+      "code": "SOPH-0020",
+      "title": "Introduction to Ethics",
+      "url": "https://www.sophia.org/online-courses/humanities/introduction-to-ethics/",
+      "citationRef": "turn1176view0",
+      "visibleQuantity": "3.0 semester credits",
+      "sourceCredits": 3,
+      "sourceCreditSystem": "semester",
+      "capture": "content/source-captures/upper-iowa-campus-2026-11-29/fe4ed4697f4113aa.txt",
+      "sha256": "fe4ed4697f4113aad6caa32d401a69d45b5e97acc0d3be7a9d154cf992a651b5",
+      "httpStatus": 200
+    }
+  ],
+  "receivingEvidenceSourceId": "upper-iowa-sophia-partner-page",
+  "sharedProviderFileChanged": false,
+  "receivingAwardStatus": "conditional",
+  "originHttpStatusClaimedForNativeReads": false,
+  "rawCaptureCount": 4
+}
