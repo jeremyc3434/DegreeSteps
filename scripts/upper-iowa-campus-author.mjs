@@ -1,7 +1,10 @@
 /** Source-grounded Upper Iowa Fayette BSBA ledger; shared provider identities are reused and missing citations are bound locally. */
 import {readFile,writeFile,mkdir,readdir} from 'node:fs/promises';
 import {resolve} from 'node:path';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import {writeJSON} from './pathway-factory/lib.mjs';
+import {CONNECTED_WEB_FORMAT,validateConnectedWebCapture} from './pathway-factory/connected-web.mjs';
 const root=resolve(import.meta.dirname,'..'),dir=resolve(root,'content/pathway-kits/upper-iowa');
 const checked='2026-11-29',catalog='2025–2026 curriculum; 2026 Fayette Express launch';
 const ids={program:'upper-iowa-campus-bsba-current',ppe:'upper-iowa-campus-catalog-ppe-2025-26',policy:'upper-iowa-campus-catalog-policies-2025-26',guide:'upper-iowa-campus-niacc90-guide-2026',campus:'upper-iowa-campus-fayette-current',launch:'upper-iowa-campus-express-launch-2026'};
@@ -16,11 +19,29 @@ const sources=[
 ];
 const courseSource=code=>'upper-iowa-campus-course-'+code.toLowerCase().replaceAll(' ','-');
 const courseUrl=code=>'https://uiu.edu/academics/courses/'+code.toLowerCase().replaceAll(' ','-')+'/';
+const electiveReplacements=[
+ {previousCode:'ANTH 110',code:'ART 211',title:'Art History I',providerCode:'SOPH-0006'},
+ {previousCode:'COMM 107',code:'HIST 110',title:'American History to 1877',providerCode:'SOPH-0022'},
+ {previousCode:'COMM 221',code:'HIST 111',title:'American History since 1877',providerCode:'SOPH-0025'},
+ {previousCode:'SOC 240',code:'GRAF 112',title:'Introduction to Graphic Design',providerCode:'SOPH-0009'},
+ {previousCode:'ART 100',code:'IS 102',title:'Intro Computer Applications and Technology',providerCode:'SOPH-0023'},
+ {previousCode:'ENG 125',code:'CJ 224',title:'Introduction to Criminal Justice',providerCode:'SOPH-0090'},
+ {previousCode:'MUS 100',code:'EDU 142',title:'Human Growth/Develop/Guidance',providerCode:'SOPH-0078'},
+ {previousCode:'PHIL 150',code:'BA 474',title:'Organizational Behavior',providerCode:'SOPH-0083',upper:true,prerequisites:['BA 210']}
+];
 const providerIdentityPages={
+ 'SOPH-0006':['Art History I','https://www.sophia.org/online-courses/humanities/art-history-i/'],
  'SOPH-0008':['Approaches to Studying Religions','https://www.sophia.org/online-courses/humanities/approaches-to-studying-religions/'],
+ 'SOPH-0009':['Visual Communications','https://www.sophia.org/online-courses/english-and-communication/visual-communications/'],
  'SOPH-0020':['Introduction to Ethics','https://www.sophia.org/online-courses/humanities/introduction-to-ethics/'],
+ 'SOPH-0022':['U.S. History I','https://www.sophia.org/online-courses/social-science/us-history-i/'],
+ 'SOPH-0023':['Introduction to Information Technology','https://www.sophia.org/online-courses/computer-science-and-it/introduction-to-information-technology/'],
+ 'SOPH-0025':['U.S. History II','https://www.sophia.org/online-courses/social-science/us-history-ii/'],
  'SOPH-0048':['Introduction to Psychology','https://www.sophia.org/online-courses/social-science/introduction-to-psychology/'],
- 'SOPH-0071':['U.S. Government','https://www.sophia.org/online-courses/social-science/us-government/']
+ 'SOPH-0071':['U.S. Government','https://www.sophia.org/online-courses/social-science/us-government/'],
+ 'SOPH-0078':['Lifespan Development','https://www.sophia.org/online-courses/social-science/lifespan-development/'],
+ 'SOPH-0083':['Organizational Behavior','https://www.sophia.org/online-courses/business/organizational-behavior/'],
+ 'SOPH-0090':['Introduction to Criminal Justice','https://www.sophia.org/online-courses/social-science/introduction-to-criminal-justice/']
 };
 const providerIdentitySource=code=>'upper-iowa-campus-sophia-'+code.toLowerCase()+'-identity';
 for(const [code,[title,url]] of Object.entries(providerIdentityPages))sources.push({...source(providerIdentitySource(code),`Sophia ${title}: original provider identity and semester quantity`,url,['provider-identity','current-offering']),kind:'provider',publisher:'Sophia Learning',provider:'Sophia',courseCodes:[code]});
@@ -65,17 +86,50 @@ const prereqs={
 };
 const key=code=>code.toLowerCase().replaceAll(' ','-');
 for(const [code,title] of courses)sources.push(source(courseSource(code),`${code}: ${title}; credits and prerequisites`,courseUrl(code),['course-identity','prerequisites']));
+for(const {code,title} of electiveReplacements)sources.push(source(courseSource(code),`${code}: ${title}; credits and prerequisites`,courseUrl(code),['course-identity','curriculum','prerequisites']));
 const captures=new Map();
 const captureDir=resolve(root,'content/source-captures/upper-iowa-campus-2026-11-29');
+const nativeReviewPath='content/pathway-kits/upper-iowa/reviews/upper-iowa-elective-native-capture-review-2026-11-29.json';
+let nativeReview;
 for(const name of await readdir(captureDir))if(name.endsWith('.json')){
  const meta=JSON.parse(await readFile(resolve(captureDir,name),'utf8'));
- if(meta.url&&meta.sha256)captures.set(meta.url,{capture:'content/source-captures/upper-iowa-campus-2026-11-29/'+name.replace(/\.json$/,'.txt'),sha256:meta.sha256});
+ if(!meta.url||!meta.sha256)continue;
+ const capture='content/source-captures/upper-iowa-campus-2026-11-29/'+name.replace(/\.json$/,'.txt');
+ const body=await readFile(resolve(root,capture),'utf8');
+ assert.equal(createHash('sha256').update(body).digest('hex'),meta.sha256,'The retained source body must match its content hash');
+ let binding={capture,sha256:meta.sha256};
+ if(meta.captureFormat===CONNECTED_WEB_FORMAT||meta.toolResponseReceipt){
+  nativeReview??=JSON.parse(await readFile(resolve(root,nativeReviewPath),'utf8'));
+  assert.equal(nativeReview.kind,'upper-iowa-elective-native-capture-review');assert.equal(nativeReview.version,1);assert.equal(nativeReview.reviewedOn,checked);
+  const reviewed=nativeReview.sources.filter(entry=>entry.url===meta.url&&entry.capture===capture);
+  assert.equal(reviewed.length,1,'The academic review must independently pin each exact native source');
+  const pin=reviewed[0];
+  assert.equal(pin.sha256,meta.sha256,'The academic review independently pins the native body hash');
+  assert.equal(pin.captureFormat,CONNECTED_WEB_FORMAT);assert.equal(meta.status,null,'A native extraction must not claim an origin HTTP status');
+  assert.deepEqual(pin.toolResponseReceipt,meta.toolResponseReceipt,'Do not derive trust from an editable capture sidecar');
+  assert.equal(pin.citationRef,meta.citationRef);assert.deepEqual(pin.extraction,meta.extraction);
+  await validateConnectedWebCapture({...meta,text:body},{base:root});
+  binding={...binding,captureFormat:CONNECTED_WEB_FORMAT,toolResponseReceipt:structuredClone(pin.toolResponseReceipt),citationRef:pin.citationRef,extraction:structuredClone(pin.extraction),originHttpStatus:null,rawBodyCaptured:false,nativeCaptureReview:nativeReviewPath};
+ }else assert.equal(meta.status,200,'An origin capture must retain its actual successful HTTP response');
+ captures.set(meta.url,{binding,body});
 }
-for(const s of sources)if(captures.has(s.url))Object.assign(s,captures.get(s.url));
+for(const s of sources)if(captures.has(s.url)){
+ const {binding}=captures.get(s.url);Object.assign(s,binding);
+ if(binding.captureFormat===CONNECTED_WEB_FORMAT)assert.equal(nativeReview.sources.find(entry=>entry.url===s.url&&entry.capture===s.capture)?.id,s.id,'The academic review pins the exact source identity');
+}
+for(const {code,title,providerCode,prerequisites=[]} of electiveReplacements){
+ for(const id of [courseSource(code),providerIdentitySource(providerCode)])if(!sources.find(s=>s.id===id)?.capture)throw Error('Capture both the university course and original provider identity before authoring '+code+': '+id);
+ const own=captures.get(courseUrl(code)).body;
+ assert.ok(own.includes(code+' '+title)&&/Credits:\s*3\b/.test(own),code+': the current UIU course must establish its exact identity and three-credit quantity');
+ const declaredPrerequisites=own.match(/Prerequisites:([^\n]*(?:\n\n[ \t]*\*[^\n]*)*)/)?.[1].replace(/\s+/g,' ').trim();
+ assert.equal(declaredPrerequisites,prerequisites.length?'* BA 210 (Management Principles)':'none',code+': retain the complete declared UIU prerequisite');
+ const [providerTitle,providerUrl]=providerIdentityPages[providerCode],original=captures.get(providerUrl).body;
+ assert.ok(original.includes(providerTitle)&&/\b3(?:\.0)?\s+semester credits\b/i.test(original),'The original provider page must independently establish its title and three-semester-credit quantity');
+}
 const school=JSON.parse(await readFile(resolve(dir,'school.json'),'utf8'));
 school.checkedOn=checked;
 school.sources=school.sources.filter(x=>!x.id.startsWith('upper-iowa-campus-'));
-school.sources.push(...sources.filter(s=>s.capture||s.id===ids.launch||Object.keys(providerIdentityPages).some(code=>s.id===providerIdentitySource(code))).map(s=>s.kind==='provider'?{...s,retrieval:'Current public provider offering read with native web and captured from an actual HTTP 200 response on 2026-11-29; original semester quantity checked and exact ACE identity cross-checked against the separate UIU partner row.'}:s));
+school.sources.push(...sources.filter(s=>s.capture||s.id===ids.launch||Object.keys(providerIdentityPages).some(code=>s.id===providerIdentitySource(code))).map(s=>s.captureFormat===CONNECTED_WEB_FORMAT?{...s,retrieval:'Complete rendered main body observed through the connected native web tool on 2026-11-29; body and actual tool-response receipt independently pinned by the elective source review and reconstructed with the existing connected-web validator. Origin HTTP status is unknown; no raw origin body is claimed.'}:s.kind==='provider'?{...s,retrieval:'Current public provider offering read with native web and captured from an actual HTTP 200 response on 2026-11-29; original semester quantity checked and exact ACE identity cross-checked against the separate UIU partner row.'}:s));
 school.programDefaults={format:'Campus',modalities:['campus'],paceModel:'course-term'};
 // Both named ledgers remain held drafts. Do not emit an empty public document.
 delete school.publish;
@@ -135,6 +189,7 @@ await writeFile(resolve(dir,'programs',program.slug+'.json'),JSON.stringify(prog
 // Normalize one exact named row that the generic importer held only because the
 // partner table writes "Art 212" rather than its usual all-capitals course code.
 const equivalencies=JSON.parse(await readFile(resolve(dir,'equivalencies.json'),'utf8'));
+const sharedSophia=JSON.parse(await readFile(resolve(dir,'../providers/sophia.json'),'utf8'));
 equivalencies.conditionLibrary={...equivalencies.conditionLibrary,
  'upper-iowa-campus-transfer-minimum-grade':'Transfer grades below C- are not accepted, including standalone general education. Provider pass/fail credit remains subject to UIU evaluation.',
  'upper-iowa-campus-sophia-lower-division':'UIU’s Sophia partner table states that this match transfers as lower-division credit; it contributes no upper-division credits despite the receiving course number.'
@@ -143,21 +198,44 @@ const art=equivalencies.equivalencies.find(x=>x.code==='SOPH-0029');
 if(art){art.status='published';art.receivingCode='ART 212';art.receivingTitle='Art History II';art.mappingReviewId='upper-iowa-campus-named-row-review-2026-11-29';art.extra={...art.extra,upper:false};delete art.extra.candidateReason;}
 for(const row of equivalencies.equivalencies){
  const identity=sources.find(s=>s.id===providerIdentitySource(row.code));
- if(identity)row.identity={...row.identity,identitySourceIds:[identity.id],sourceCreditStatus:'verified',sourceCreditVerification:{credits:3,creditSystem:'semester',sourceIds:[identity.id]},sourceCreditBasis:'Original Sophia course title and three-semester-credit quantity from its current provider course page; exact ACE identity matched to the provider’s UIU partner row. The receiving UIU award remains separately grounded in that partner table.',aceId:row.code,sourceUpper:false,identityReviewId:'upper-iowa-campus-provider-identities-2026-11-29',identityCheckedOn:checked};
+ const isNewElective=electiveReplacements.some(choice=>choice.providerCode===row.code);
+ const original=sharedSophia.courses.find(course=>course.code===row.code);
+ if(identity){
+  const sourceUpper=isNewElective?original?.sourceUpper:false;
+  row.identity={...row.identity,identitySourceIds:isNewElective?[...new Set([...(original?.identitySourceIds||[]),...(row.identity?.identitySourceIds||[]),identity.id])]:[identity.id],sourceCreditStatus:'verified',sourceCreditVerification:{credits:3,creditSystem:'semester',sourceIds:[identity.id]},sourceCreditBasis:'Original Sophia course title and three-semester-credit quantity from its current provider course page; exact ACE identity matched to the provider’s UIU partner row. The receiving UIU award remains separately grounded in that partner table.',aceId:row.code,...(sourceUpper===undefined?{}:{sourceUpper}),identityReviewId:isNewElective?'upper-iowa-elective-native-capture-review-2026-11-29':'upper-iowa-campus-provider-identities-2026-11-29',identityCheckedOn:checked};
+  if(isNewElective&&sourceUpper===undefined)delete row.identity.sourceUpper;
+ }
  if(requirements.some(r=>r.code===row.receivingCode)){
   row.extra={...row.extra,upper:false};
   row.conditionIds=[...new Set([...(row.conditionIds||[]),'upper-iowa-campus-transfer-minimum-grade',...(['FIN 341','BA 361'].includes(row.receivingCode)?['upper-iowa-campus-sophia-lower-division']:[])])];
   row.conditionSourceIds=[...new Set([...(row.conditionSourceIds||[]),ids.policy])];
  }
- if(['PHIL 202','SOC 110'].includes(row.receivingCode)){
+ if(['PHIL 202','SOC 110',...electiveReplacements.map(choice=>choice.code)].includes(row.receivingCode)){
   row.extra={...row.extra,upper:false};
-  row.conditionIds=[...new Set([...(row.conditionIds||[]),'upper-iowa-campus-transfer-minimum-grade'])];
+  row.conditionIds=[...new Set([...(row.conditionIds||[]),'upper-iowa-campus-transfer-minimum-grade',...(row.receivingCode==='BA 474'?['upper-iowa-campus-sophia-lower-division']:[])])];
   row.conditionSourceIds=[...new Set([...(row.conditionSourceIds||[]),ids.policy])];
  }
 }
 await writeJSON(resolve(dir,'equivalencies.json'),equivalencies,['equivalencies']);
 const conventionalPath=resolve(dir,'programs/bsba-general-business-120-fayette.json');
 const conventional=JSON.parse(await readFile(conventionalPath,'utf8'));
+for(const {previousCode,code,title,providerCode,upper=false,prerequisites=[]} of electiveReplacements){
+ const index=conventional.requirements.findIndex(row=>row.code===previousCode||row.code===code);
+ if(index<0)throw Error('Missing elective replacement slot for '+code);
+ const evidence=sources.find(s=>s.id===courseSource(code));
+ const identity=sources.find(s=>s.id===providerIdentitySource(providerCode));
+ if(!evidence?.capture||!identity?.capture)throw Error('Capture both the university course and original provider identity before authoring '+code);
+ conventional.requirements[index]={id:'elective-'+key(code),code,title,credits:3,category:'elective',group:'additional-electives',upper,institutionalOnly:false,sourceIds:[evidence.id,'upper-iowa-campus-dmacc120-guide-2026'],quotes:[{sourceId:evidence.id,text:code+' '+title},{sourceId:evidence.id,text:'Credits: 3'}],institutionOptions:[{code,title,credits:3,upper,sourceIds:[evidence.id]}],selectionRequired:false,notes:'Named three-credit elective from the current UIU course page, distinct from every PPE and major course in this baseline. The exact UIU-specific Sophia receiving match is conditional and contributes no upper-division credit. This choice fills the 120-credit elective balance; it does not add a PPE category requirement.',...(prerequisites.length?{prerequisites:prerequisites.map(key),prerequisiteSourceIds:[evidence.id]}:{})};
+}
+conventional.modelFields.curriculumSections.find(section=>section.id==='additional-electives').requirementIds=conventional.requirements.filter(row=>row.group==='additional-electives').map(row=>row.id);
+Object.assign(conventional.modelFields.campusFinishStrategy,{outsideCreditsInNamedScenario:75,remainingUniversityCreditsInNamedScenario:45,outsideUpperCreditsInNamedScenario:0,remainingUniversityUpperCreditsInNamedScenario:30});
+conventional.modelFields.campusFinishStrategy.admissionPreparation=conventional.modelFields.campusFinishStrategy.admissionPreparation.map(note=>
+ note.startsWith('Have UIU evaluate the exact Sophia course versions')?'Have UIU evaluate the exact Sophia course versions, including all ten named elective matches, and award lower-division credit for FIN 341, BA 361 and BA 474.':note);
+conventional.modelFields.rulesNotes=conventional.modelFields.rulesNotes.map(note=>note.startsWith('Sophia FIN 341 and BA 361 matches')?'Sophia FIN 341, BA 361 and BA 474 matches transfer as lower-division credit. Their upper-level contribution is explicitly zero; the original provider level remains a separate source fact.':note);
+conventional.modelFields.campusFinishStrategy.schedulingNotes=conventional.modelFields.campusFinishStrategy.schedulingNotes.map(note=>
+ note.startsWith('The named scenario contains ')?'The named scenario contains 75 conditional Sophia credits and 45 remaining UIU credits, including 30 actual upper-division UIU credits. The elective choices complete the 120-credit balance and are not additional degree requirements.':
+ note.startsWith('The baseline elective scenario ')?'The baseline elective scenario uses ten exact UIU-specific Sophia matches for ART 211, HIST 110, HIST 111, PHIL 202, GRAF 112, IS 102, CJ 224, EDU 142, BA 474 and SOC 110. BA 474 requires BA 210, already in the business core, and its Sophia award transfers as lower-division credit. No generic elective award or differently numbered course is substituted.':
+ note.startsWith('The 30-credit UIU minimum is ')?'The 30-credit UIU minimum is a university floor. It is not the result of this 75-credit Sophia scenario.':note);
 conventional.format='Campus';
 conventional.review.status='draft';
 conventional.review.reviewNotes='The complete named 120-credit ledger and elective balance have been internally checked against the March 2026 official guide. It remains a draft and is excluded from factory publication pending current degree-policy confirmation and resolution of BA 302/203 and BA 374/274. The published schedule has prerequisite and classroom-time conflicts; a one-year finish is not approved.';
@@ -165,7 +243,7 @@ conventional.modelFields.catalogIdentity.kind='official-curriculum-draft-with-un
 conventional.modelFields.coverageLabel='Draft complete 120-credit General Business ledger with named UIU courses. Current degree policies and course numbering remain unresolved; Sophia awards are conditional.';
 conventional.modelFields.policyReview=structuredClone(commonPolicyReview);
 for(const s of conventional.sources||[])if(captures.has(s.url)){
- Object.assign(s,captures.get(s.url));
+ Object.assign(s,captures.get(s.url).binding);
  s.retrieval='Official six-page PDF read with native web and captured from an actual HTTP 200 response on 2026-11-29; the named business curriculum, Additional Electives and 120-credit total were checked against the preserved text.';
 }
 await writeFile(conventionalPath,JSON.stringify(conventional,null,2)+'\n');

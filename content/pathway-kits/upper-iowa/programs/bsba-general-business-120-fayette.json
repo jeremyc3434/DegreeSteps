@@ -194,15 +194,15 @@
         "title": "Additional electives — 30 credits in this baseline",
         "parentId": "elective",
         "requirementIds": [
-          "elective-anth-110",
-          "elective-comm-107",
-          "elective-comm-221",
+          "elective-art-211",
+          "elective-hist-110",
+          "elective-hist-111",
           "elective-phil-202",
-          "elective-soc-240",
-          "elective-art-100",
-          "elective-eng-125",
-          "elective-mus-100",
-          "elective-phil-150",
+          "elective-graf-112",
+          "elective-is-102",
+          "elective-cj-224",
+          "elective-edu-142",
+          "elective-ba-474",
           "elective-soc-110"
         ],
         "sourceId": "upper-iowa-campus-dmacc120-guide-2026"
@@ -215,7 +215,7 @@
       "The March 2026 traditional BSBA guide confirms a 39-credit business core, nine-credit BSBA core, 12-credit General Business emphasis and additional electives. Its DMACC transfer awards and seven-credit elective balance are not inherited.",
       "General Business requires four 300–400-level business courses and at least two at the 400 level. BA 352, FIN 310, BA 411 and FIN 448 are the named baseline choices.",
       "The model retains MATH 107 before MATH 220; published placement-score and transfer-equivalent alternatives remain individual eligibility decisions.",
-      "Sophia FIN 341 and BA 361 matches transfer as lower-division credit. Their upper-level contribution is explicitly zero.",
+      "Sophia FIN 341, BA 361 and BA 474 matches transfer as lower-division credit. Their upper-level contribution is explicitly zero; the original provider level remains a separate source fact.",
       "Only exact named Sophia receiving matches are eligible to join elective rows; no generic elective award or another university’s award is inferred.",
       "No Study.com or StraighterLine options are inferred from partnership marketing.",
       "The 30-UIU-credit graduation floor is not a promise that this particular provider pathway leaves only 30 credits.",
@@ -239,12 +239,12 @@
         "upper-iowa-campus-course-ba-460",
         "upper-iowa-campus-catalog-ppe-2025-26"
       ],
-      "outsideCreditsInNamedScenario": 51,
-      "remainingUniversityCreditsInNamedScenario": 69,
+      "outsideCreditsInNamedScenario": 75,
+      "remainingUniversityCreditsInNamedScenario": 45,
       "outsideUpperCreditsInNamedScenario": 0,
       "remainingUniversityUpperCreditsInNamedScenario": 30,
       "admissionPreparation": [
-        "Have UIU evaluate the exact Sophia course versions, including the two named elective matches, and award lower-division credit for FIN 341 and BA 361.",
+        "Have UIU evaluate the exact Sophia course versions, including all ten named elective matches, and award lower-division credit for FIN 341, BA 361 and BA 474.",
         "Complete or establish eligibility for MATH 107 before MATH 220, and complete MATH 220 before the fall session 2 BA 356 offering.",
         "Confirm the BA 302/203 and BA 374/274 numbering differences, all remaining elective prerequisites and the actual offered schedule before committing to a finish date."
       ],
@@ -288,12 +288,12 @@
       "schedulingNotes": [
         "These are published 2026–2027 availability anchors, not a registration schedule or future seat guarantee.",
         "BA 356 is listed in fall session 2, while campus MATH 220 is listed in spring sessions 3 and 4. A student who still needs statistics cannot assume the listed campus sequence finishes within one academic year.",
-        "The named scenario contains 51 conditional Sophia credits and 69 remaining UIU credits, including 30 actual upper-division UIU credits. The extra elective choices are part of the 69, not extra degree requirements.",
-        "The baseline elective scenario applies only the exact published Sophia matches to PHIL 202 and SOC 110. The other eight named electives remain UIU courses; none receives an inferred generic provider award.",
+        "The named scenario contains 75 conditional Sophia credits and 45 remaining UIU credits, including 30 actual upper-division UIU credits. The elective choices complete the 120-credit balance and are not additional degree requirements.",
+        "The baseline elective scenario uses ten exact UIU-specific Sophia matches for ART 211, HIST 110, HIST 111, PHIL 202, GRAF 112, IS 102, CJ 224, EDU 142, BA 474 and SOC 110. BA 474 requires BA 210, already in the business core, and its Sophia award transfers as lower-division credit. No generic elective award or differently numbered course is substituted.",
         "A campus plan can blend UIU online/self-paced courses, as the Fayette page states, but this model does not promise specific online term availability.",
         "BA 302 and BA 374 have no exact entry in the retrieved 2026–2027 Fayette schedule. BA 203 and BA 274 are held as different course codes until UIU establishes their equivalence.",
         "Place BA 460 within the final nine credits after reaching senior standing. The 120-credit total allows the published 90-earned-credit threshold to be met; seats and actual eligibility remain subject to UIU registration.",
-        "The 30-credit UIU minimum is a university floor. It is not the result of this 51-credit Sophia scenario.",
+        "The 30-credit UIU minimum is a university floor. It is not the result of this 75-credit Sophia scenario.",
         "BA 411 and FIN 448 share the published session 4 9:25–10:40 M/T/R/F classroom time. They require different terms or a separately confirmed UIU distance-learning arrangement."
       ],
       "oneYearCompletionVerified": false
@@ -1068,103 +1068,115 @@
       "notes": "Named baseline choice for the four-course General Business emphasis: 300–400-level ACCT/BA/ECON/FIN/HSA/MKT/SA/SCM courses, including at least two at the 400 level. Listed in the 2026–2027 Fayette schedule; future scheduling is subject to change."
     },
     {
-      "id": "elective-anth-110",
-      "code": "ANTH 110",
-      "title": "Introduction to Cultural Anthropology",
+      "id": "elective-art-211",
+      "code": "ART 211",
+      "title": "Art History I",
       "credits": 3,
       "category": "elective",
       "group": "additional-electives",
       "upper": false,
       "institutionalOnly": false,
       "sourceIds": [
-        "upper-iowa-campus-catalog-ppe-2025-26",
+        "upper-iowa-campus-course-art-211",
         "upper-iowa-campus-dmacc120-guide-2026"
       ],
       "quotes": [
         {
-          "sourceId": "upper-iowa-campus-catalog-ppe-2025-26",
-          "text": "ANTH 110 - Introduction to Cultural Anthropology 3 Credit(s)"
+          "sourceId": "upper-iowa-campus-course-art-211",
+          "text": "ART 211 Art History I"
+        },
+        {
+          "sourceId": "upper-iowa-campus-course-art-211",
+          "text": "Credits: 3"
         }
       ],
       "institutionOptions": [
         {
-          "code": "ANTH 110",
-          "title": "Introduction to Cultural Anthropology",
+          "code": "ART 211",
+          "title": "Art History I",
           "credits": 3,
           "upper": false,
           "sourceIds": [
-            "upper-iowa-campus-catalog-ppe-2025-26"
+            "upper-iowa-campus-course-art-211"
           ]
         }
       ],
       "selectionRequired": false,
-      "notes": "Named baseline elective chosen from the published UIU PPE course list, outside this baseline’s distinct PPE and major choices. This allocation fills the 120-credit degree balance and does not create an additional PPE category requirement. Any replacement must be nonduplicative, applicable to the degree and approved by UIU."
+      "notes": "Named three-credit elective from the current UIU course page, distinct from every PPE and major course in this baseline. The exact UIU-specific Sophia receiving match is conditional and contributes no upper-division credit. This choice fills the 120-credit elective balance; it does not add a PPE category requirement."
     },
     {
-      "id": "elective-comm-107",
-      "code": "COMM 107",
-      "title": "Human Communication",
+      "id": "elective-hist-110",
+      "code": "HIST 110",
+      "title": "American History to 1877",
       "credits": 3,
       "category": "elective",
       "group": "additional-electives",
       "upper": false,
       "institutionalOnly": false,
       "sourceIds": [
-        "upper-iowa-campus-catalog-ppe-2025-26",
+        "upper-iowa-campus-course-hist-110",
         "upper-iowa-campus-dmacc120-guide-2026"
       ],
       "quotes": [
         {
-          "sourceId": "upper-iowa-campus-catalog-ppe-2025-26",
-          "text": "COMM 107 - Human Communication 3 Credit(s)"
+          "sourceId": "upper-iowa-campus-course-hist-110",
+          "text": "HIST 110 American History to 1877"
+        },
+        {
+          "sourceId": "upper-iowa-campus-course-hist-110",
+          "text": "Credits: 3"
         }
       ],
       "institutionOptions": [
         {
-          "code": "COMM 107",
-          "title": "Human Communication",
+          "code": "HIST 110",
+          "title": "American History to 1877",
           "credits": 3,
           "upper": false,
           "sourceIds": [
-            "upper-iowa-campus-catalog-ppe-2025-26"
+            "upper-iowa-campus-course-hist-110"
           ]
         }
       ],
       "selectionRequired": false,
-      "notes": "Named baseline elective chosen from the published UIU PPE course list, outside this baseline’s distinct PPE and major choices. This allocation fills the 120-credit degree balance and does not create an additional PPE category requirement. Any replacement must be nonduplicative, applicable to the degree and approved by UIU."
+      "notes": "Named three-credit elective from the current UIU course page, distinct from every PPE and major course in this baseline. The exact UIU-specific Sophia receiving match is conditional and contributes no upper-division credit. This choice fills the 120-credit elective balance; it does not add a PPE category requirement."
     },
     {
-      "id": "elective-comm-221",
-      "code": "COMM 221",
-      "title": "Intercultural Communication",
+      "id": "elective-hist-111",
+      "code": "HIST 111",
+      "title": "American History since 1877",
       "credits": 3,
       "category": "elective",
       "group": "additional-electives",
       "upper": false,
       "institutionalOnly": false,
       "sourceIds": [
-        "upper-iowa-campus-catalog-ppe-2025-26",
+        "upper-iowa-campus-course-hist-111",
         "upper-iowa-campus-dmacc120-guide-2026"
       ],
       "quotes": [
         {
-          "sourceId": "upper-iowa-campus-catalog-ppe-2025-26",
-          "text": "COMM 221 - Intercultural Communication 3 Credit(s)"
+          "sourceId": "upper-iowa-campus-course-hist-111",
+          "text": "HIST 111 American History since 1877"
+        },
+        {
+          "sourceId": "upper-iowa-campus-course-hist-111",
+          "text": "Credits: 3"
         }
       ],
       "institutionOptions": [
         {
-          "code": "COMM 221",
-          "title": "Intercultural Communication",
+          "code": "HIST 111",
+          "title": "American History since 1877",
           "credits": 3,
           "upper": false,
           "sourceIds": [
-            "upper-iowa-campus-catalog-ppe-2025-26"
+            "upper-iowa-campus-course-hist-111"
           ]
         }
       ],
       "selectionRequired": false,
-      "notes": "Named baseline elective chosen from the published UIU PPE course list, outside this baseline’s distinct PPE and major choices. This allocation fills the 120-credit degree balance and does not create an additional PPE category requirement. Any replacement must be nonduplicative, applicable to the degree and approved by UIU."
+      "notes": "Named three-credit elective from the current UIU course page, distinct from every PPE and major course in this baseline. The exact UIU-specific Sophia receiving match is conditional and contributes no upper-division credit. This choice fills the 120-credit elective balance; it does not add a PPE category requirement."
     },
     {
       "id": "elective-phil-202",
@@ -1200,169 +1212,195 @@
       "notes": "Named baseline elective chosen from the published UIU PPE course list, outside this baseline’s distinct PPE and major choices. This allocation fills the 120-credit degree balance and does not create an additional PPE category requirement. Any replacement must be nonduplicative, applicable to the degree and approved by UIU."
     },
     {
-      "id": "elective-soc-240",
-      "code": "SOC 240",
-      "title": "Diversity in the United States",
+      "id": "elective-graf-112",
+      "code": "GRAF 112",
+      "title": "Introduction to Graphic Design",
       "credits": 3,
       "category": "elective",
       "group": "additional-electives",
       "upper": false,
       "institutionalOnly": false,
       "sourceIds": [
-        "upper-iowa-campus-catalog-ppe-2025-26",
+        "upper-iowa-campus-course-graf-112",
         "upper-iowa-campus-dmacc120-guide-2026"
       ],
       "quotes": [
         {
-          "sourceId": "upper-iowa-campus-catalog-ppe-2025-26",
-          "text": "SOC 240 - Diversity in the United States 3 Credit(s)"
+          "sourceId": "upper-iowa-campus-course-graf-112",
+          "text": "GRAF 112 Introduction to Graphic Design"
+        },
+        {
+          "sourceId": "upper-iowa-campus-course-graf-112",
+          "text": "Credits: 3"
         }
       ],
       "institutionOptions": [
         {
-          "code": "SOC 240",
-          "title": "Diversity in the United States",
+          "code": "GRAF 112",
+          "title": "Introduction to Graphic Design",
           "credits": 3,
           "upper": false,
           "sourceIds": [
-            "upper-iowa-campus-catalog-ppe-2025-26"
+            "upper-iowa-campus-course-graf-112"
           ]
         }
       ],
       "selectionRequired": false,
-      "notes": "Named baseline elective chosen from the published UIU PPE course list, outside this baseline’s distinct PPE and major choices. This allocation fills the 120-credit degree balance and does not create an additional PPE category requirement. Any replacement must be nonduplicative, applicable to the degree and approved by UIU."
+      "notes": "Named three-credit elective from the current UIU course page, distinct from every PPE and major course in this baseline. The exact UIU-specific Sophia receiving match is conditional and contributes no upper-division credit. This choice fills the 120-credit elective balance; it does not add a PPE category requirement."
     },
     {
-      "id": "elective-art-100",
-      "code": "ART 100",
-      "title": "Introduction to Art",
+      "id": "elective-is-102",
+      "code": "IS 102",
+      "title": "Intro Computer Applications and Technology",
       "credits": 3,
       "category": "elective",
       "group": "additional-electives",
       "upper": false,
       "institutionalOnly": false,
       "sourceIds": [
-        "upper-iowa-campus-catalog-ppe-2025-26",
+        "upper-iowa-campus-course-is-102",
         "upper-iowa-campus-dmacc120-guide-2026"
       ],
       "quotes": [
         {
-          "sourceId": "upper-iowa-campus-catalog-ppe-2025-26",
-          "text": "ART 100 - Introduction to Art 3 Credit(s)"
+          "sourceId": "upper-iowa-campus-course-is-102",
+          "text": "IS 102 Intro Computer Applications and Technology"
+        },
+        {
+          "sourceId": "upper-iowa-campus-course-is-102",
+          "text": "Credits: 3"
         }
       ],
       "institutionOptions": [
         {
-          "code": "ART 100",
-          "title": "Introduction to Art",
+          "code": "IS 102",
+          "title": "Intro Computer Applications and Technology",
           "credits": 3,
           "upper": false,
           "sourceIds": [
-            "upper-iowa-campus-catalog-ppe-2025-26"
+            "upper-iowa-campus-course-is-102"
           ]
         }
       ],
       "selectionRequired": false,
-      "notes": "Named baseline elective chosen from the published UIU PPE course list, outside this baseline’s distinct PPE and major choices. This allocation fills the 120-credit degree balance and does not create an additional PPE category requirement. Any replacement must be nonduplicative, applicable to the degree and approved by UIU."
+      "notes": "Named three-credit elective from the current UIU course page, distinct from every PPE and major course in this baseline. The exact UIU-specific Sophia receiving match is conditional and contributes no upper-division credit. This choice fills the 120-credit elective balance; it does not add a PPE category requirement."
     },
     {
-      "id": "elective-eng-125",
-      "code": "ENG 125",
-      "title": "Introduction to Literature",
+      "id": "elective-cj-224",
+      "code": "CJ 224",
+      "title": "Introduction to Criminal Justice",
       "credits": 3,
       "category": "elective",
       "group": "additional-electives",
       "upper": false,
       "institutionalOnly": false,
       "sourceIds": [
-        "upper-iowa-campus-catalog-ppe-2025-26",
+        "upper-iowa-campus-course-cj-224",
         "upper-iowa-campus-dmacc120-guide-2026"
       ],
       "quotes": [
         {
-          "sourceId": "upper-iowa-campus-catalog-ppe-2025-26",
-          "text": "ENG 125 - Introduction to Literature 3 Credit(s)"
+          "sourceId": "upper-iowa-campus-course-cj-224",
+          "text": "CJ 224 Introduction to Criminal Justice"
+        },
+        {
+          "sourceId": "upper-iowa-campus-course-cj-224",
+          "text": "Credits: 3"
         }
       ],
       "institutionOptions": [
         {
-          "code": "ENG 125",
-          "title": "Introduction to Literature",
+          "code": "CJ 224",
+          "title": "Introduction to Criminal Justice",
           "credits": 3,
           "upper": false,
           "sourceIds": [
-            "upper-iowa-campus-catalog-ppe-2025-26"
+            "upper-iowa-campus-course-cj-224"
           ]
         }
       ],
       "selectionRequired": false,
-      "notes": "Named baseline elective chosen from the published UIU PPE course list, outside this baseline’s distinct PPE and major choices. This allocation fills the 120-credit degree balance and does not create an additional PPE category requirement. Any replacement must be nonduplicative, applicable to the degree and approved by UIU."
+      "notes": "Named three-credit elective from the current UIU course page, distinct from every PPE and major course in this baseline. The exact UIU-specific Sophia receiving match is conditional and contributes no upper-division credit. This choice fills the 120-credit elective balance; it does not add a PPE category requirement."
     },
     {
-      "id": "elective-mus-100",
-      "code": "MUS 100",
-      "title": "Introduction to Music",
+      "id": "elective-edu-142",
+      "code": "EDU 142",
+      "title": "Human Growth/Develop/Guidance",
       "credits": 3,
       "category": "elective",
       "group": "additional-electives",
       "upper": false,
       "institutionalOnly": false,
       "sourceIds": [
-        "upper-iowa-campus-catalog-ppe-2025-26",
+        "upper-iowa-campus-course-edu-142",
         "upper-iowa-campus-dmacc120-guide-2026"
       ],
       "quotes": [
         {
-          "sourceId": "upper-iowa-campus-catalog-ppe-2025-26",
-          "text": "MUS 100 - Introduction to Music 3 Credit(s)"
+          "sourceId": "upper-iowa-campus-course-edu-142",
+          "text": "EDU 142 Human Growth/Develop/Guidance"
+        },
+        {
+          "sourceId": "upper-iowa-campus-course-edu-142",
+          "text": "Credits: 3"
         }
       ],
       "institutionOptions": [
         {
-          "code": "MUS 100",
-          "title": "Introduction to Music",
+          "code": "EDU 142",
+          "title": "Human Growth/Develop/Guidance",
           "credits": 3,
           "upper": false,
           "sourceIds": [
-            "upper-iowa-campus-catalog-ppe-2025-26"
+            "upper-iowa-campus-course-edu-142"
           ]
         }
       ],
       "selectionRequired": false,
-      "notes": "Named baseline elective chosen from the published UIU PPE course list, outside this baseline’s distinct PPE and major choices. This allocation fills the 120-credit degree balance and does not create an additional PPE category requirement. Any replacement must be nonduplicative, applicable to the degree and approved by UIU."
+      "notes": "Named three-credit elective from the current UIU course page, distinct from every PPE and major course in this baseline. The exact UIU-specific Sophia receiving match is conditional and contributes no upper-division credit. This choice fills the 120-credit elective balance; it does not add a PPE category requirement."
     },
     {
-      "id": "elective-phil-150",
-      "code": "PHIL 150",
-      "title": "Introduction to Philosophy",
+      "id": "elective-ba-474",
+      "code": "BA 474",
+      "title": "Organizational Behavior",
       "credits": 3,
       "category": "elective",
       "group": "additional-electives",
-      "upper": false,
+      "upper": true,
       "institutionalOnly": false,
       "sourceIds": [
-        "upper-iowa-campus-catalog-ppe-2025-26",
+        "upper-iowa-campus-course-ba-474",
         "upper-iowa-campus-dmacc120-guide-2026"
       ],
       "quotes": [
         {
-          "sourceId": "upper-iowa-campus-catalog-ppe-2025-26",
-          "text": "PHIL 150 - Introduction to Philosophy 3 Credit(s)"
+          "sourceId": "upper-iowa-campus-course-ba-474",
+          "text": "BA 474 Organizational Behavior"
+        },
+        {
+          "sourceId": "upper-iowa-campus-course-ba-474",
+          "text": "Credits: 3"
         }
       ],
       "institutionOptions": [
         {
-          "code": "PHIL 150",
-          "title": "Introduction to Philosophy",
+          "code": "BA 474",
+          "title": "Organizational Behavior",
           "credits": 3,
-          "upper": false,
+          "upper": true,
           "sourceIds": [
-            "upper-iowa-campus-catalog-ppe-2025-26"
+            "upper-iowa-campus-course-ba-474"
           ]
         }
       ],
       "selectionRequired": false,
-      "notes": "Named baseline elective chosen from the published UIU PPE course list, outside this baseline’s distinct PPE and major choices. This allocation fills the 120-credit degree balance and does not create an additional PPE category requirement. Any replacement must be nonduplicative, applicable to the degree and approved by UIU."
+      "notes": "Named three-credit elective from the current UIU course page, distinct from every PPE and major course in this baseline. The exact UIU-specific Sophia receiving match is conditional and contributes no upper-division credit. This choice fills the 120-credit elective balance; it does not add a PPE category requirement.",
+      "prerequisites": [
+        "ba-210"
+      ],
+      "prerequisiteSourceIds": [
+        "upper-iowa-campus-course-ba-474"
+      ]
     },
     {
       "id": "elective-soc-110",

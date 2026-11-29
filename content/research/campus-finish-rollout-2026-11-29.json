@@ -25,7 +25,7 @@
       "models": [
         {
           "modelId": "curriculum-tiffin-business-management-bba-campus-2026",
-          "title": "Business Management (B.B.A.) — Campus",
+          "title": "Business Management (B.B.A.) \u2014 Campus",
           "creditSystem": "semester",
           "totalCredits": 120,
           "namedRequirements": 40,
@@ -46,7 +46,7 @@
       "models": [
         {
           "modelId": "curriculum-waldorf-business-management-ba-residential-2026",
-          "title": "Business (B.A.), Management track — Residential",
+          "title": "Business (B.A.), Management track \u2014 Residential",
           "creditSystem": "semester",
           "totalCredits": 124,
           "namedRequirements": 38,
@@ -67,7 +67,7 @@
       "models": [
         {
           "modelId": "curriculum-azusa-pacific-business-management-bs-campus",
-          "title": "Business Management, BS — Azusa Campus",
+          "title": "Business Management, BS \u2014 Azusa Campus",
           "creditSystem": "semester",
           "totalCredits": 120,
           "namedRequirements": 40,
@@ -91,7 +91,7 @@
       "models": [
         {
           "modelId": "curriculum-california-baptist-business-administration-management-bs-campus",
-          "title": "Business Administration, BS — Management, Riverside Campus",
+          "title": "Business Administration, BS \u2014 Management, Riverside Campus",
           "creditSystem": "semester",
           "totalCredits": 124,
           "namedRequirements": 42,
@@ -116,18 +116,21 @@
       "models": [
         {
           "modelId": "curriculum-upper-iowa-bsba-general-business-120-fayette",
-          "title": "Business Administration, B.S. — General Business, 120-credit Fayette",
+          "title": "Business Administration, B.S. \u2014 General Business, 120-credit Fayette",
           "creditSystem": "semester",
           "totalCredits": 120,
           "namedRequirements": 40,
           "reviewStatus": "draft",
           "published": false,
           "oneYearCompletionVerified": false,
-          "sourceFile": "content/pathway-kits/upper-iowa/programs/bsba-general-business-120-fayette.json"
+          "sourceFile": "content/pathway-kits/upper-iowa/programs/bsba-general-business-120-fayette.json",
+          "conditionalOutsideCreditsInNamedScenario": 75,
+          "remainingUniversityCreditsInNamedScenario": 45,
+          "remainingUniversityUpperCreditsInNamedScenario": 30
         },
         {
           "modelId": "curriculum-upper-iowa-bsba-general-business-90-fayette",
-          "title": "Business Administration, B.S. — General Business, 90-credit Fayette",
+          "title": "Business Administration, B.S. \u2014 General Business, 90-credit Fayette",
           "creditSystem": "semester",
           "totalCredits": 90,
           "namedRequirements": 30,
@@ -139,7 +142,10 @@
       ],
       "equivalencyRows": 60,
       "publicationStatus": "held-for-additional-program-or-transfer-evidence",
-      "receipts": []
+      "receipts": [
+        "content/pathway-kits/upper-iowa/reviews/upper-iowa-campus-provider-map-coverage-2026-11-29.json",
+        "content/pathway-kits/upper-iowa/reviews/upper-iowa-campus-publication-readiness-2026-11-29.json"
+      ]
     }
   ],
   "unresolvedCumberlands": {
@@ -179,5 +185,7 @@
       "fourYearInstitutionCredits": 48,
       "status": "conditional-arithmetic-not-approved-course-plan"
     }
-  }
+  },
+  "connectedNativeCaptures": 16,
+  "nativeCaptureReview": "content/pathway-kits/upper-iowa/reviews/upper-iowa-elective-native-capture-review-2026-11-29.json"
 }

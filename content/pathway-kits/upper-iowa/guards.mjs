@@ -39,7 +39,22 @@ function receivingEvidenceAndLevels(doc){
    }else if(r.upper)universityUpper+=r.credits;
    if(['BA 302','BA 374','MATH 107','MATH 220','COMM 105'].includes(r.code))assert.equal(opts.length,0,'Unestablished aliases/category substitutions stay held');
   }
-  const express=m.id.includes('-90-');assert.equal(external,express?45:51);assert.ok(external<=(express?51:78));assert.equal(m.totalCredits-external,express?45:69);
+  const express=m.id.includes('-90-');assert.equal(external,express?45:75);assert.ok(external<=(express?51:78));assert.equal(m.totalCredits-external,45);
+  if(!express)for(const [receivingCode,providerCode] of [['ART 211','SOPH-0006'],['HIST 110','SOPH-0022'],['HIST 111','SOPH-0025'],['GRAF 112','SOPH-0009'],['IS 102','SOPH-0023'],['CJ 224','SOPH-0090'],['EDU 142','SOPH-0078'],['BA 474','SOPH-0083']]){
+   const requirement=m.requirements.find(row=>row.code===receivingCode);
+   assert.equal(requirement?.group,'additional-electives');
+   assert.equal(requirement.credits,3);assert.equal(requirement.upper,receivingCode==='BA 474');
+   const option=outside(requirement).find(row=>row.code===providerCode);
+   assert.ok(option,'The additional elective needs its exact UIU receiving award');assert.equal(option.credits,3);assert.equal(option.upper,false);
+   const university=requirement.options.find(row=>row.provider==='University');
+   assert.ok(university,'The named university elective remains available');assert.equal(university.upper,receivingCode==='BA 474');
+   if(receivingCode==='BA 474'){
+    assert.deepEqual(requirement.prerequisites,['ba-210']);
+    assert.equal(option.sourceUpper,true,'Original Sophia level and the UIU lower-division award are separate facts');
+    assert.ok(option.conditions.some(text=>/lower-division/.test(text)));
+   }
+  }
+  if(!express)assert.equal(m.requirements.filter(row=>row.group==='additional-electives'&&outside(row).length).reduce((sum,row)=>sum+row.credits,0),30);
   assert.equal(universityUpper,30,'The conservative scenario still satisfies the actual upper-level minimum');
  }
 }
