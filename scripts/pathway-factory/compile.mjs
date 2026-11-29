@@ -4,6 +4,8 @@ import {readFile,writeFile} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
 import {clone,list,slug,sourceRefs,awardFields,inScope,requirementMatcher,rowStatus,programUnits,publishableReview,parsePlacement,sourceIndex,loadKit,kitDirs,exists,resolveKitDir,writeJSON,parseArgs,isMain,root,slotPieces,slotUpperOnly,slotRowsFor,institutionChoicesFor,courseCodeKey,mergeProviderIdentity} from './lib.mjs';
 import {verifyKit,formatFindings} from './verify.mjs';
+import {applyLibertyHumanServicesStudyReview} from '../liberty-human-services-study-review.mjs';
+import {applyLibertyCLIShortfallReview} from '../liberty-cli-shortfall-review.mjs';
 
 /** Fields that exist only in the kit (grounding/review metadata) and never enter a compiled model. */
 const kitOnlyRequirementFields=['quotes','institutionOptions','optionRows','namedInstitutionChoicesReviewed'];
@@ -189,7 +191,12 @@ export function compileKit(kit){
   const programs=kit.programs.filter(publishable),skipped=kit.programs.filter(p=>!publishable(p)).map(p=>({slug:p.slug,status:p.review?.status||p.status||'missing-review'}));
   const order=list(kit.school.programOrder);const rank=p=>{const i=order.indexOf(p.slug);return i<0?order.length:i;};
   programs.sort((a,b)=>rank(a)-rank(b)||a.slug.localeCompare(b.slug));
-  const models=programs.map(p=>compileProgram(kit,p));
+  // Reviewed additions also belong at the factory boundary: the runtime
+  // registry deliberately does not re-enrich an already compiled school kit.
+  const models=programs.map(p=>{
+    const model=compileProgram(kit,p);
+    return kit.school.id==='liberty'?applyLibertyCLIShortfallReview(applyLibertyHumanServicesStudyReview(model)):model;
+  });
   const used=new Set(sourceRefs(models).map(r=>r.id)),sources=[],seen=new Set();
   const add=s=>{if(!seen.has(s.id)){seen.add(s.id);sources.push(clone(s));}};
   list(kit.school.sources).forEach(add);

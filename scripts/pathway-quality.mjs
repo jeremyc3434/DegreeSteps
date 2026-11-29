@@ -415,7 +415,7 @@ export function assessPathwayQuality({model,plan,route,asOf,studentPlan,minimumO
  const ledger=finite(model?.totalCredits)&&model.totalCredits>0&&required.size===requirements.length&&requirements.length>0&&requirements.every(row=>text(row.id)&&text(row.title)&&finite(row.credits)&&row.credits>=0&&!row.researchGap)&&near(requirements.reduce((sum,row)=>sum+row.credits,0),model.totalCredits);
  if(!ledger)add('missing-research','incomplete-ledger','Every published degree requirement must be allocated once and the quantities must equal the degree total.');
  const balance=Planner.creditBalancePolicy(model),balanceValid=model?.degreeCreditBalancePolicy?.enabled!==true||Boolean(balance);
- if(!balanceValid)add('missing-research','earned-credit-policy','The earned-credit balance needs its exact reviewed GCU course identities and policy evidence.');
+ if(!balanceValid)add('missing-research','earned-credit-policy','The earned-credit balance needs its exact reviewed course identities and policy evidence.');
  const completeRow=row=>{
   const requirement=required.get(row.requirementId);
   // An open slot planned as a course at the school (the student picks it) is a complete, sourced row.

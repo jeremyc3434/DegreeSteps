@@ -1,0 +1,190 @@
+{
+  "kind": "liberty-cli-reviewed-credit-shortfall",
+  "version": 1,
+  "id": "liberty-cli-psychology-les-shortfall-reviewed-2026-11-29",
+  "checkedOn": "2026-11-29",
+  "automaticApprovals": 0,
+  "studentCreditsAwarded": 0,
+  "references": [
+    {
+      "id": "route-amendment",
+      "kind": "route-amendment",
+      "path": "content/research-batches/christian-leaders-route-amendment-2026-11-29.json",
+      "sha256": "187f36df2cdaa0191d37be8e96b1810f5368ac68a2bef4409b62bbfaf06bff3f"
+    },
+    {
+      "id": "original-provider-review",
+      "kind": "original-provider-review",
+      "path": "content/catalog/christian-leaders-course-identities-reviewed-2026-11-27.json",
+      "sha256": "0f445ac07c0ad6ce3dd4a4e9c8d5274644b5ca224271e5ca38a4ddec1cbb653c"
+    },
+    {
+      "id": "receiving-map",
+      "kind": "receiving-map-snapshot",
+      "path": "content/transfer-awards/snapshots/liberty-cli-calculator-2026-11-24.json",
+      "sha256": "4fe1b9dba704f03d80aef7f02bba50d222d2db66223479f0a72c1c67640eec85"
+    }
+  ],
+  "retention": {
+    "manifestPath": "content/research-batches/liberty-cli-shortfall-2026-11-29/manifest.json",
+    "manifestSha256": "59e494c40abddcc3d1be56a0c395e1826e64d6e3b4a134e0dba3dca8f993aaa8",
+    "originHttpCaptureClaimed": false
+  },
+  "sources": [
+    {
+      "id": "liberty-online-transfer-credit-hours-20261129",
+      "kind": "university",
+      "title": "Academic Information and Policies — Online Program",
+      "url": "https://catalog.liberty.edu/undergraduate/academic-support/academic-information-policies-online-program/",
+      "checkedOn": "2026-11-29",
+      "roles": [
+        "transfer-credit-shortfall-policy"
+      ],
+      "shortQuote": "Additional credit must be taken to meet the credit hour requirement.",
+      "nativeReceiptPath": "content/research-batches/liberty-cli-shortfall-2026-11-29/liberty-online-transfer-credit-hours-20261129.json",
+      "nativeReceiptSha256": "e1d9aa1ebb02c8a1f9189b9d4d2f74d58ccca19b624f6300c847f07c0b2b8de7",
+      "originHttpCapture": false,
+      "retrievalMethod": "native indexed current primary extraction; direct open timed out"
+    },
+    {
+      "id": "liberty-inft151-credit-course-20261129",
+      "kind": "university",
+      "title": "Information Technology (INFT)",
+      "url": "https://catalog.liberty.edu/undergraduate/courses/inft/",
+      "checkedOn": "2026-11-29",
+      "roles": [
+        "named-credit-balance-course"
+      ],
+      "shortQuote": "INFT 151  Mobile Media Techniques  1 Credit Hour(s)",
+      "nativeReceiptPath": "content/research-batches/liberty-cli-shortfall-2026-11-29/liberty-inft151-credit-course-20261129.json",
+      "nativeReceiptSha256": "d9bc1b1118fe20af22236b1cd38bcfd2da3daf7411599dc4e0957c9490b2392d",
+      "originHttpCapture": false,
+      "retrievalMethod": "native indexed current primary extraction; direct open timed out"
+    },
+    {
+      "id": "liberty-psychology-online-free-electives-20261129",
+      "kind": "university",
+      "title": "Psychology (BS) — Online",
+      "url": "https://catalog.liberty.edu/undergraduate/colleges-schools/behavioral-sciences/psychology-major-bs/psychology-online/",
+      "checkedOn": "2026-11-29",
+      "roles": [
+        "program-free-elective-range"
+      ],
+      "shortQuote": "Choose 27-36 credit hours of Free Electives",
+      "nativeReceiptPath": "content/research-batches/liberty-cli-shortfall-2026-11-29/liberty-psychology-online-free-electives-20261129.json",
+      "nativeReceiptSha256": "11c938ff5b27e0b5eaf88488de5e515d57abfb2a0216c500086d47b26685e105",
+      "originHttpCapture": false,
+      "retrievalMethod": "native indexed current primary extraction"
+    },
+    {
+      "id": "liberty-cli-shortfall-raw-map-20261124",
+      "kind": "university",
+      "title": "Liberty CLI Florida calculator record retained November24,2026",
+      "url": "https://webapi.liberty.edu/transfer-credits/?institution=M12424&term=NULL&state=FL&subject=",
+      "checkedOn": "2026-11-24",
+      "roles": [
+        "receiving-school-transfer-map"
+      ],
+      "snapshotPath": "content/transfer-awards/snapshots/liberty-cli-calculator-2026-11-24.json",
+      "snapshotSha256": "4fe1b9dba704f03d80aef7f02bba50d222d2db66223479f0a72c1c67640eec85",
+      "freshRetrievalClaimed": false
+    }
+  ],
+  "targets": [
+    {
+      "id": "psychology-bs-online-the101-les-three-credit-20261129",
+      "modelId": "curriculum-liberty-psychology-bs-online",
+      "school": "Liberty University",
+      "format": "Online",
+      "catalogYear": "2026-2027",
+      "totalCredits": 120,
+      "institutionMinCredits": 30,
+      "externalMaxCredits": 90,
+      "requirementId": "theo-104",
+      "receivingCode": "THEO 104",
+      "nativeCredits": 4,
+      "fromOptionId": "liberty-cli-the-101-to-theo-104",
+      "newOptionId": "liberty-reviewed-cli-the101-les-to-theo104-three-credits-20261129",
+      "sourceIdentityId": "cli-the-101-academic-offering-reviewed-2026-11-27",
+      "provider": "Christian Leaders Institute",
+      "providerCode": "THE 101",
+      "sourceCredits": 3,
+      "sourceCreditSystem": "semester",
+      "sourceUpper": null,
+      "rawReceivingMapCredits": 4,
+      "mapInstitutionCode": "M12424",
+      "mapSourceId": "liberty-cli-shortfall-raw-map-20261124",
+      "academicRoute": {
+        "kind": "les-transfer-only",
+        "academicSchool": "Leadership Excellence School",
+        "sourceCreditSystem": "semester",
+        "academicTranscriptRequired": true,
+        "freeCdsStudyAwardsAcademicCredit": false,
+        "personalAdmissionGuaranteed": false,
+        "sourceIds": [
+          "cli-transfer-only-program-type-20261129",
+          "cli-route-payment-page-20261129",
+          "cli-route-official-transcript-types-20261129"
+        ]
+      },
+      "gradeCriterion": {
+        "minimumLetterGrade": "C−",
+        "minimumProviderPercent": 70,
+        "providerPassingPercent": 60,
+        "sourceIds": [
+          "cli-route-the101-course-overview-20261129"
+        ]
+      },
+      "prerequisite": {
+        "code": "MIN 100",
+        "title": "Christian Leaders Connections",
+        "completionStatus": "personal-task-unresolved",
+        "additionalDegreeCredit": 0,
+        "sourceIds": [
+          "cli-the101-current-prerequisite-20261129",
+          "cli-min100-current-course-identity-20261129"
+        ]
+      },
+      "policySourceIds": [
+        "liberty-online-transfer-credit-hours-20261129"
+      ],
+      "balanceCourseSourceIds": [
+        "liberty-inft151-credit-course-20261129"
+      ],
+      "freeElectiveSourceIds": [
+        "liberty-psychology-online-free-electives-20261129"
+      ],
+      "balance": {
+        "requirementId": "liberty-reviewed-the101-credit-balance",
+        "optionId": "university-inft151-cli-credit-balance",
+        "code": "INFT 151",
+        "title": "Mobile Media Techniques",
+        "credits": 1,
+        "nativeRequirementCredits": 0,
+        "freeElectiveRange": {
+          "minimum": 27,
+          "maximum": 36,
+          "allocatedBeforeBalance": 33
+        }
+      },
+      "historicalOnlyOptionIds": [
+        "liberty-cli-the-101-to-theo-104"
+      ],
+      "historicalOnlyReason": "The retained university record maps THE 101 to the native four-credit THEO 104 course. Independent LES source evidence establishes three original semester credits. Keep the old record for historical review and use the reviewed three-credit choice with the earned-credit balance for new planning.",
+      "baseline": {
+        "outsideCredits": 78,
+        "universityCredits": 42,
+        "totalCredits": 120
+      },
+      "conditions": [
+        "Complete LES academic admission in the non-degree transfer-only route and obtain the official LES transcript. Individual admission and jurisdiction eligibility remain unresolved personal checks.",
+        "Complete MIN 100 Christian Leaders Connections before THE 101. Prerequisite study does not automatically add Liberty degree credit.",
+        "Earn at least C−, corresponding to 70% on the reviewed CLI scale. Provider 60% course completion alone is insufficient for transfer.",
+        "Submit the official academic transcript for Liberty evaluation of the exact degree, catalog, nonduplication and residency allocation.",
+        "The published university map retains four receiving-course credits; this plan counts three original semester credits and adds named University course INFT 151 for one credit only when a deficit exists.",
+        "CLI admission and transcript fees require confirmation; no zero-cost or all-in route price is asserted."
+      ]
+    }
+  ],
+  "proofSha256": "1d19f744f1427ce02b9c2c24585e7eca10e1783922d76304fde81a40117ac34d"
+}

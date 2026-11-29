@@ -38,7 +38,7 @@
   const rows=array(model?.requirements),total=model?.totalCredits;
   if(!model||!Number.isFinite(total)||total<=0||!rows.length)return {available:false,reason:'Requirements are not available.'};
   const balance=reviewedCreditBalance(model);
-  if(model.degreeCreditBalancePolicy?.enabled===true&&!balance)return {available:false,reason:'The earned-credit balance lacks its reviewed GCU policy and course evidence.'};
+  if(model.degreeCreditBalancePolicy?.enabled===true&&!balance)return {available:false,reason:'The earned-credit balance lacks its reviewed policy and course evidence.'};
   if(model.coverage==='partial'||rows.some(row=>row?.researchGap))return {available:false,reason:'Some degree requirements still need research.'};
   if(rows.some(row=>!identified(row?.id)||!present(row.title)||!Number.isFinite(row.credits)||row.credits<0||!array(row.options).some(option=>identified(option?.id)&&present(option.provider)&&Number.isFinite(option.credits)&&creditedOption(model,row,option,balance))))return {available:false,reason:'A requirement still needs a usable course choice.'};
   if(new Set(rows.map(row=>row.id)).size!==rows.length)return {available:false,reason:'Degree requirements have duplicate identifiers.'};
@@ -242,7 +242,7 @@
   if(entry.degreeCredits!==undefined&&Math.abs(entry.degreeCredits-model.totalCredits)>0.001||entry.creditUnit&&entry.creditUnit!==(model.creditSystem||'semester'))throw Error('A curriculum credit total or unit does not match its registry entry.');
   const sourceIds=new Set();for(const source of model.sources){if(!identified(source?.id)||sourceIds.has(source.id)||!https(source.url))throw Error('A curriculum has an invalid source reference.');sourceIds.add(source.id);}
   const balance=reviewedCreditBalance(model);
-  if(model.degreeCreditBalancePolicy?.enabled===true&&!balance)throw Error('A curriculum earned-credit balance lacks its reviewed GCU policy and course evidence.');
+  if(model.degreeCreditBalancePolicy?.enabled===true&&!balance)throw Error('A curriculum earned-credit balance lacks its reviewed policy and course evidence.');
   const sourced=ids=>Array.isArray(ids)&&ids.length>0&&ids.every(id=>sourceIds.has(id));
   if(model.creditConversions!==undefined&&!Array.isArray(model.creditConversions))throw Error('A curriculum credit conversion lacks valid source evidence.');
   for(const conversion of array(model.creditConversions))if(!creditUnits.includes(conversion?.from)||!creditUnits.includes(conversion.to)||conversion.from===conversion.to||!Number.isFinite(conversion.ratio)||conversion.ratio<=0||!sourced(conversion.sourceIds))throw Error('A curriculum credit conversion lacks valid source evidence.');

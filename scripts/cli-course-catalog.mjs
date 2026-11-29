@@ -7,6 +7,7 @@ import {pathToFileURL} from 'node:url';
 
 const root=resolve(import.meta.dirname,'..'),PROVIDER='Christian Leaders Institute',PROVIDER_ID='christianleadersinstitute';
 const reviewPath='content/catalog/christian-leaders-course-identities-reviewed-2026-11-27.json';
+const routeAmendmentPath='content/research-batches/christian-leaders-route-amendment-2026-11-29.json';
 const copy=structuredClone,list=value=>Array.isArray(value)?value:[],digest=bytes=>createHash('sha256').update(bytes).digest('hex');
 const text=value=>String(value??'').normalize('NFKC').replace(/\s+/g,' ').trim();
 const code=value=>{const match=String(value??'').trim().toUpperCase().match(/^([A-Z]{2,5})[\s-]*(\d{3})$/);return match?match[1]+match[2]:null;};
@@ -16,6 +17,8 @@ const hash=value=>typeof value==='string'&&/^[a-f0-9]{64}$/.test(value);
 function https(value){try{const url=new URL(value);return url.protocol==='https:'&&!url.username&&!url.password&&!url.port;}catch{return false;}}
 function providerURL(value){if(!https(value))return false;const host=new URL(value).hostname;return ['christianleaders.org','www.christianleaders.org','degrees.christianleaders.org','christianleadersinstitute.org','www.christianleadersinstitute.org'].includes(host);}
 export const cliCourseReview=JSON.parse(await readFile(resolve(root,reviewPath),'utf8'));
+export const cliRouteAmendment=JSON.parse(await readFile(resolve(root,routeAmendmentPath),'utf8'));
+const validatedRouteAmendments=new Set();
 
 export function validateCLICourseReview(review=cliCourseReview){
  assert(review?.kind==='christian-leaders-course-identities-reviewed'&&review.version===1&&typeof review.id==='string'&&review.id.trim()&&day(review.reviewedOn)&&review.provider===PROVIDER,'Use a dated original CLI course review.');
@@ -96,9 +99,58 @@ export function applyCLICourseCatalog(input,review=cliCourseReview){
  }
  catalog.sources=[...sources.values()];return catalog;
 }
+
+/** Current provider routes amend eligibility context without rewriting the
+ * independently dated source quantities or approving university awards. */
+export function validateCLIRouteAmendment(amendment=cliRouteAmendment){
+ assert(amendment?.kind==='christian-leaders-route-amendment'&&amendment.version===1&&typeof amendment.id==='string'&&day(amendment.checkedOn)&&amendment.provider===PROVIDER,'Use a dated CLI provider-route amendment.');
+ assert(amendment.previousOriginalIdentityReview?.path===reviewPath&&hash(amendment.previousOriginalIdentityReview.sha256)&&amendment.previousOriginalIdentityReview.reviewedOn===cliCourseReview.reviewedOn&&amendment.previousOriginalIdentityReview.unchanged===true,'Retain the exact original course review as a separate dated fact.');
+ const facts=amendment.resolvedFacts,limits=amendment.promotionLimits;
+ assert(facts?.formalFullDegreeEnrollmentRequired===false&&facts.degreeCompletionRequired===false&&facts.lesIsOnlyOfficialTranscriptRoute===false&&facts.freeCdsAccountAloneEstablishesAcademicCredit===false,'The new route facts must preserve non-degree availability and distinguish free study from academic credit.');
+ assert(limits?.courseAwardsPromoted===0&&limits.studentCreditsAwarded===0&&limits.immediateStrictPublishedCreditGain===0&&limits.nov27IdentityDatesRefreshed===false&&limits.cdsUnitsRecastAsSemesterCredits===false,'Provider route context cannot promote receiving credit or refresh source identities.');
+ assert(safePath(amendment.retention?.manifestPath)&&hash(amendment.retention.manifestSha256)&&amendment.retention.originHttpCaptureClaimed===false,'Route evidence needs its own retained connector observations.');
+ assert(Array.isArray(amendment.sources)&&amendment.sources.length&&Array.isArray(amendment.routes)&&amendment.routes.length===2,'Exactly the two independently reviewed routes are documented.');
+ const sources=new Map();
+ for(const source of amendment.sources){assert(source.kind==='provider'&&providerURL(source.url)&&day(source.checkedOn)&&source.checkedOn<=amendment.checkedOn&&typeof source.id==='string'&&!sources.has(source.id)&&text(source.shortQuote)&&text(source.shortQuote).split(' ').length<=25&&safePath(source.nativeReceiptPath)&&source.nativeReceiptPath.startsWith(dirname(amendment.retention.manifestPath)+'/')&&hash(source.nativeReceiptSha256)&&source.originHttpCapture===false,'Every route source needs its official provider authority, quote and exact retained extraction.');sources.set(source.id,source);}
+ const refs=ids=>Array.isArray(ids)&&ids.length>0&&new Set(ids).size===ids.length&&ids.every(id=>sources.has(id));
+ assert(refs(facts.sourceIds),'Resolved route facts need their provider references.');
+ const les=amendment.routes.find(route=>route.id==='les-transfer-only'),cds=amendment.routes.find(route=>route.id==='cds-institute-verification');
+ assert(les?.school==='Leadership Excellence School'&&les.programType==='Non-Degree Seeking Student / Transfer Only'&&les.fullDegreeEnrollmentRequired===false&&les.collegeCreditRoute===true&&les.requiresLesAdmission===true&&les.personalAdmissionGuaranteed===false&&refs(les.sourceIds),'LES academic admission remains personal, separate from full-degree enrollment.');
+ assert(cds?.school==='Christian Development School'&&cds.fullDegreeEnrollmentRequired===false&&cds.collegeCreditRoute===false&&cds.requiresLesAdmission===false&&cds.requiresInstituteVerification===true&&cds.libertySpecificallyNamedByProvider===true&&cds.personalReceivingCreditGuaranteed===false&&refs(cds.sourceIds),'CDS Verification is a distinct official-transcript route for Institute units.');
+ assert(amendment.fees?.allInRouteCostUsd===null&&amendment.unresolvedInstitutionalFacts?.exactLegalCorporateIssuer===null,'No new all-in cost or legal-corporate-issuer claim is made by this route amendment.');
+ return amendment;
+}
+
+export async function validateCLIRouteAmendmentCaptures(amendment=cliRouteAmendment,{base=root}={}){
+ validateCLIRouteAmendment(amendment);
+ const original=await nativeJSON(base,reviewPath);assert.equal(digest(original.bytes),amendment.previousOriginalIdentityReview.sha256,'The original November27course review changed.');
+ const manifest=await nativeJSON(base,amendment.retention.manifestPath);assert.equal(digest(manifest.bytes),amendment.retention.manifestSha256,'Route amendment manifest bytes changed.');
+ assert(manifest.value.kind==='christian-leaders-route-amendment-retention'&&manifest.value.version===1&&manifest.value.checkedOn===amendment.checkedOn&&Array.isArray(manifest.value.files),'Use the retained route amendment manifest.');
+ const receipts=new Map();
+ for(const entry of manifest.value.files){assert(safePath(entry.path)&&entry.path.startsWith(dirname(amendment.retention.manifestPath)+'/')&&!receipts.has(entry.path)&&hash(entry.sha256)&&Number.isSafeInteger(entry.bytes)&&entry.bytes>0&&entry.kind==='connector-extraction-observation'&&entry.originHttpCapture===false,'Route retention entries must be unique bounded observations.');const receipt=await nativeJSON(base,entry.path);assert.equal(receipt.bytes.length,entry.bytes,'Route receipt byte count changed.');assert.equal(digest(receipt.bytes),entry.sha256,'Route receipt bytes changed.');receipts.set(entry.path,{...entry,value:receipt.value});}
+ for(const source of amendment.sources){const receipt=receipts.get(source.nativeReceiptPath);assert(receipt&&receipt.sha256===source.nativeReceiptSha256&&receipt.value.kind==='native-connector-extraction-observation'&&receipt.value.url===source.url&&text(receipt.value.excerpt)===text(source.shortQuote)&&receipt.value.reviewedOn===source.checkedOn&&receipt.value.originHttpStatus===null&&receipt.value.originBytesRetained===false,'The retained provider URL, quote and observation provenance must match.');}
+ validatedRouteAmendments.add(digest(JSON.stringify(amendment)));return amendment;
+}
+
+export function applyCLIRouteAmendmentCatalog(input,amendment=cliRouteAmendment){
+ validateCLIRouteAmendment(amendment);assert(validatedRouteAmendments.has(digest(JSON.stringify(amendment))),'Validate actual provider-route capture hashes before joining a route amendment.');
+ assert(input&&Array.isArray(input.courses)&&Array.isArray(input.sources),'Join route context to an existing course catalog.');
+ const catalog=copy(input),proofs=new Map(cliCourseReview.courses.map(course=>[code(course.code),course]));let applied=0;
+ const academicRoutes=amendment.routes.map(route=>({id:route.id,status:'documented-provider-transcript-route',academicSchool:route.school,fullDegreeEnrollmentRequired:false,degreeCompletionRequired:false,officialTranscriptAvailable:true,officialTranscriptType:route.officialTranscriptType,sourceCreditSystem:route.id==='les-transfer-only'?'semester':'institute-units',sourceUnitType:route.id==='les-transfer-only'?'LES academic semester credits':'CDS Institute units, without automatic college-credit conversion',requiresLesAdmission:route.requiresLesAdmission,requiresInstituteVerification:route.id==='cds-institute-verification',academicCreditRoute:route.collegeCreditRoute,personalAdmissionGuaranteed:false,personalReceivingCreditGuaranteed:false,freeCdsStudyAwardsAcademicCredit:false,sourceIds:copy(route.sourceIds)}));
+ for(const row of catalog.courses){
+  const proof=row.provider===PROVIDER&&proofs.get(code(row.code||row.mappingCode));if(!proof||row.identityReviewId!==cliCourseReview.id||row.identityId!==proof.identityId)continue;
+  assert(row.credits===proof.sourceCredits&&row.sourceCredits===proof.sourceCredits&&row.creditSystem==='semester'&&row.sourceCreditSystem==='semester','Route context cannot overwrite original source credit or units.');
+  Object.assign(row,{eligibilityStatus:'provider-routes-reviewed-personal-admission-required',routeReviewId:amendment.id,routeReviewedOn:amendment.checkedOn,formalDegreeEnrollmentRequired:false,degreeCompletionRequired:false,personalAdmissionGuaranteed:false,academicTranscriptRequired:true,academicCreditRouteRequired:true,academicRoutes:copy(academicRoutes),originalSemesterCreditRoute:'les-transfer-only',routeReviewScope:'Provider transcript routes only; original identity dates, credit quantities, university mappings and individual admission remain separate.'});
+  applied++;
+ }
+ if(!applied)return catalog;
+ const sources=new Map(catalog.sources.map(source=>[source.id,source]));
+ for(const source of amendment.sources){const prior=sources.get(source.id);assert(!prior||prior.url===source.url&&(!prior.nativeReceiptSha256||prior.nativeReceiptSha256===source.nativeReceiptSha256),'A current provider-route source conflicts with another retained fact.');sources.set(source.id,{...copy(prior||{}),...copy(source),provider:PROVIDER,status:'provider-route-amendment',scope:'Current provider transcript routes; no university award or individual academic admission is asserted.'});}
+ catalog.sources=[...sources.values()];return catalog;
+}
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
  const args=process.argv.slice(2);assert(args.length===0||args.length===1&&['--check','--write'].includes(args[0]),'Use --check or --write.');
- await validateCLICaptures();const path=resolve(root,'dist/data/course-catalog.json'),original=JSON.parse(await readFile(path,'utf8')),result=applyCLICourseCatalog(original);
- if(args[0]==='--check')assert.deepEqual(original,result,'Course catalog needs the reviewed CLI source-course supplement.');else await writeFile(path,JSON.stringify(result)+'\n');
+ await validateCLICaptures();await validateCLIRouteAmendmentCaptures();const path=resolve(root,'dist/data/course-catalog.json'),original=JSON.parse(await readFile(path,'utf8')),result=applyCLIRouteAmendmentCatalog(applyCLICourseCatalog(original));
+ if(args[0]==='--check')assert.deepEqual(original,result,'Course catalog needs the reviewed CLI source-course supplement.');else await writeFile(path,JSON.stringify(result,null,2)+'\n');
  console.log(JSON.stringify({review:cliCourseReview.id,reviewedOriginalCourses:cliCourseReview.courses.length,totalCatalogCourses:result.courses.length,receivingAwardsCreated:0,studentCreditsAwarded:0,check:args[0]==='--check'}));
 }

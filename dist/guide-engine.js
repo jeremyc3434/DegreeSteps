@@ -286,12 +286,12 @@
   function courseRecordEligible(program,requirement,option,item,evaluation,settings={}) {
     if(item.status!=='earned'||settings.futureInterest===true)return true;
     if(recencyIssue(program,requirement,item,evaluation))return false;
-    const grades={'A+':4.3,A:4,'A-':3.7,'B+':3.3,B:3,'B-':2.7,'C+':2.3,C:2,'C-':1.7,'D+':1.3,D:1,'D-':0.7,F:0},grade=text(item.grade).toUpperCase();
+    const grades={'A+':4.3,A:4,'A-':3.7,'B+':3.3,B:3,'B-':2.7,'C+':2.3,C:2,'C-':1.7,'D+':1.3,D:1,'D-':0.7,F:0},grade=text(item.grade).replace(/−/g,'-').toUpperCase();
     // Source course numbers and source-level metadata do not establish the
     // receiving award's level. Only reviewed destination facts activate this rule.
     const receivingUpper=option?.upper===true||evaluation?.upper===true||requirement.upperOnly===true;
     const transferMinimums=originalInstitutionalCourse(program,item)?[]:[program?.transferGradePolicy?.minimumGrade,option?.minimumTransferGrade];
-    const minimums=[requirement.minimumGrade,...(receivingUpper?[requirement.minimumGradeWhenUpper]:[]),...transferMinimums].map(value=>text(value).toUpperCase());
+    const minimums=[requirement.minimumGrade,...(receivingUpper?[requirement.minimumGradeWhenUpper]:[]),...transferMinimums].map(value=>text(value).replace(/−/g,'-').toUpperCase());
     const rules = program?.transferRules;
     if (!originalInstitutionalCourse(program,item) && rules && (rules.businessMinimumGrade || rules.otherCourseMinimumGrade) && Object.prototype.hasOwnProperty.call(grades,grade)) {
       const sources = new Map(list(program.sources).map(source=>[source.id,source]));
@@ -323,6 +323,14 @@
     if(!confirmedDestination&&item.completedOn&&option?.recommendationStart&&item.completedOn<option.recommendationStart)return false;
     if(!confirmedDestination&&item.completedOn&&option?.recommendationEnd&&item.completedOn>option.recommendationEnd)return false;
     return true;
+  }
+  // A reviewed original version must not fall back to its older, provisional
+  // same-code interpretation when a known grade or score fails. Explicit school
+  // evaluations are handled separately and retain their original option IDs.
+  function scopedSourceCandidates(program,options,item) {
+    const version=typeof item.courseVersion==='number'?String(item.courseVersion):text(item.courseVersion),completed=validDay(item.completedOn)?item.completedOn:null;
+    const reviewed=options.filter(option=>list(program.reviewedSourceProjectionIds).includes(option.identityReviewId)&&option.evidence==='published'&&/^[a-f0-9]{64}$/.test(option.reviewedSharedProofSha256||'')&&option.sourceCreditStatus==='verified-current-provider-and-ace'&&amount(item.credits)===option.sourceCredits&&item.creditSystem===option.sourceCreditSystem&&(version?version===String(option.courseVersion):completed&&completed>=option.recommendationStart&&completed<=option.recommendationEnd));
+    return reviewed.length?reviewed:options;
   }
   function matchInventorySequential(program, learning, settings={}, creditContext=allocationContext(program)) {
     const requirements = list(program && program.requirements), programId = program && program.id;
@@ -386,7 +394,8 @@
         const matches = [];
         for (const req of requirements) {
           if (usedRequirements.has(req.id) || req.institutionalOnly||!eligible(req,null,item)) continue;
-          const option = list(req.options).find(o => o.provider !== 'University' && providerKey(o.provider) === providerKey(item.provider) && matchesRecord(o,item) && ['published', 'conditional'].includes(o.evidence) &&eligible(req,o,item)&& (!o.creditSystem || o.creditSystem === programUnits) && mappedSourceLimit(o, declaredCredits, units, programUnits) !== null);
+          const candidates=list(req.options).filter(o=>!list(creditContext.policy?.historicalOnlyOptionIds).includes(o.id)&&o.provider!=='University'&&providerKey(o.provider)===providerKey(item.provider)&&matchesRecord(o,item)&&['published','conditional'].includes(o.evidence));
+          const option = scopedSourceCandidates(program,candidates,item).find(o=>eligible(req,o,item)&&(!o.creditSystem||o.creditSystem===programUnits)&&mappedSourceLimit(o,declaredCredits,units,programUnits)!==null);
           if (option) matches.push({ req, option });
         }
         for (const { req, option } of matches) {

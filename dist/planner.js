@@ -340,8 +340,54 @@
     if ((program.requirements || []).some(req => req.category === 'general' && !seen.has(req.subgroup || req.group))) return null;
     return rules;
   }
-  function creditBalancePolicy(program) {
+  // A reviewed content equivalency can satisfy a native course without
+  // manufacturing its missing semester hour. The Liberty pilot retains the
+  // actual three-hour award and activates one named university elective.
+  function libertyCreditBalancePolicy(program) {
     const policy = program?.degreeCreditBalancePolicy, requirements = program?.requirements;
+    if (policy?.enabled !== true || policy.kind !== 'liberty-reviewed-credit-shortfall-v1' || program.school !== 'Liberty University' || creditSystem(program) !== 'semester' || policy.creditSystem !== 'semester' || program.totalCredits !== 120 || policy.minimumDegreeCredits !== 120 || policy.maxBalanceCredits !== 1 || policy.reviewedModelId !== program.id || policy.reviewedCatalog !== String(program.catalogYear || program.catalog || '').replace(/[–—]/g,'-') || policy.reviewedFormat !== program.format || program.format !== 'Online' || typeof policy.reviewId !== 'string' || !policy.reviewId.trim() || !/^20\d{2}-\d{2}-\d{2}$/.test(policy.checkedOn || '')) return null;
+    if (!Array.isArray(requirements) || !requirements.length || requirements.some(req => !req || typeof req.id !== 'string' || !req.id || !finite(req.credits) || req.credits < 0) || new Set(requirements.map(req => req.id)).size !== requirements.length || !near(sum(requirements,reqCredits),120) || program.generalEducationMinimums !== undefined || program.writingIntensiveRule !== undefined) return null;
+    const sources = new Map((program.sources || []).map(source => [source.id,source]));
+    const proof = (ids, role, path) => Array.isArray(ids) && ids.length > 0 && new Set(ids).size === ids.length && ids.every(id => {
+      const source = sources.get(id);
+      try { const url = new URL(source?.url); return source.kind === 'university' && url.protocol === 'https:' && !url.username && !url.password && url.hostname === 'catalog.liberty.edu' && (path ? url.pathname === path : url.pathname.startsWith('/undergraduate/colleges-schools/')) && Array.isArray(source.roles) && source.roles.includes(role); } catch { return false; }
+    });
+    if (!proof(policy.sourceIds,'transfer-credit-shortfall-policy','/undergraduate/academic-support/academic-information-policies-online-program/') || !proof(policy.balanceCourseSourceIds,'named-credit-balance-course','/undergraduate/courses/inft/') || !proof(policy.freeElectiveSourceIds,'program-free-elective-range') || policy.minimumTransferCreditRatio !== 2/3 || policy.automaticRepeatAllowed !== false || policy.repeatabilityEstablished !== false || !Array.isArray(policy.writingIntensiveRequirementIds) || policy.writingIntensiveRequirementIds.length) return null;
+    const ids = policy.balanceRequirementIds;
+    if (!Array.isArray(ids) || ids.length !== 1 || new Set(ids).size !== ids.length) return null;
+    const balance = requirements.find(req => req.id === ids[0]), filler = balance?.options?.[0], normalizedCode = value => String(value || '').toUpperCase().replace(/[^A-Z0-9]/g,'');
+    if (!balance || balance.credits !== 0 || !['elective','electives'].includes(balance.category) || balance.freeElective !== true || balance.institutionalOnly !== true || balance.selectionRequired || !Array.isArray(balance.options) || balance.options.length !== 1 || normalizedCode(balance.code) !== 'INFT151' || normalizedCode(filler?.code) !== 'INFT151' || filler.provider !== 'University' || filler.evidence !== 'published' || filler.credits !== 1 || filler.sourceCredits !== 1 || filler.creditSystem !== 'semester' || filler.sourceCreditSystem !== 'semester' || filler.creditOrigin !== 'institutional' || filler.upper !== false || filler.bundleId || filler.receivingCourseRepeatable || !proof(balance.sourceIds,'named-credit-balance-course','/undergraduate/courses/inft/') || !proof(filler.sourceIds,'named-credit-balance-course','/undergraduate/courses/inft/')) return null;
+    if (requirements.some(req => req.id !== balance.id && (normalizedCode(req.code) === 'INFT151' || (req.options || []).some(option => normalizedCode(option.receivingCode || option.code) === 'INFT151')))) return null;
+    const range = policy.freeElectiveRange, electiveCredits = sum(requirements.filter(req => req.id !== balance.id && req.freeElective === true && ['elective','electives'].includes(req.category)),reqCredits);
+    if (!range || !finite(range.minimum) || !finite(range.maximum) || range.minimum < 0 || range.maximum < range.minimum || !near(range.allocatedBeforeBalance,electiveCredits) || electiveCredits < range.minimum || electiveCredits + 1 > range.maximum) return null;
+    if (!Array.isArray(policy.equivalencies) || policy.equivalencies.length !== 1) return null;
+    const binding = policy.equivalencies[0], requirement = requirements.find(req => req.id === binding?.requirementId);
+    if (!requirement || requirement.id === balance.id || normalizedCode(requirement.code) !== 'THEO104' || requirement.credits !== 4 || requirement.institutionalOnly || requirement.upperOnly || binding.nativeCredits !== 4 || binding.awardedCredits !== 3 || binding.receivingContentCredits !== 4 || binding.sourceCredits !== 3 || binding.sourceCreditSystem !== 'semester' || binding.awardedCredits / binding.nativeCredits < policy.minimumTransferCreditRatio || !Array.isArray(binding.options) || !binding.options.length) return null;
+    if (!Array.isArray(policy.historicalOnlyOptionIds) || new Set(policy.historicalOnlyOptionIds).size !== policy.historicalOnlyOptionIds.length || policy.historicalOnlyOptionIds.some(id => {const old=requirement.options?.find(option=>option.id===id);return !old || old.provider!=='Christian Leaders Institute' || normalizedCode(old.code)!=='THE101' || old.credits!==4 || (old.sourceCredits!=null && old.sourceCredits!==3) || (old.sourceCreditSystem!=null && old.sourceCreditSystem!=='semester') || old.evidence!=='conditional';})) return null;
+    const identities = new Set();
+    for (const identity of binding.options) {
+      const option = requirement.options?.find(option => option.id === identity?.optionId && option.provider === identity?.provider && option.code === identity?.code);
+      if (!option || identities.has(option.id) || option.provider !== 'Christian Leaders Institute' || normalizedCode(option.code) !== 'THE101' || normalizedCode(option.receivingCode) !== 'THEO104' || option.credits !== 3 || option.sourceCredits !== 3 || option.creditSystem !== 'semester' || option.sourceCreditSystem !== 'semester' || option.sourceCreditStatus !== 'verified' || option.sourceUpper === true || option.upper === true || option.bundleId || !['published','conditional'].includes(option.evidence) || identity.sourceCredits !== 3 || identity.sourceCreditSystem !== 'semester' || !Array.isArray(identity.sourceIds) || !identity.sourceIds.length || !Array.isArray(option.sourceIds) || identity.sourceIds.some(id => !option.sourceIds.includes(id)) || option.sourceIds.some(id => !sources.has(id))) return null;
+      const gradeReview=option.minimumTransferGradeReview,gradeIds=gradeReview?.sourceIds;
+      if (option.minimumTransferGrade !== 'C-' || option.minScore !== 70 || gradeReview?.minimumProviderPercent !== 70 || String(gradeReview?.minimumLetterGrade).replace(/−/g,'-') !== 'C-' || !Array.isArray(gradeIds) || !gradeIds.length || ![option.minimumTransferGradeSourceIds,option.minScoreSourceIds].every(ids=>Array.isArray(ids)&&ids.length>0&&ids.every(id=>option.sourceIds.includes(id)&&sources.has(id))) || !policy.sourceIds.every(id=>option.minimumTransferGradeSourceIds.includes(id)) || !gradeIds.every(id=>option.minimumTransferGradeSourceIds.includes(id)&&option.minScoreSourceIds.includes(id)) || option.minScoreSourceIds.some(id=>!gradeIds.includes(id))) return null;
+      if (!gradeIds.every(id=>{try{const source=sources.get(id),url=new URL(source?.url);return source.kind==='provider'&&url.protocol==='https:'&&!url.username&&!url.password&&['christianleaders.org','www.christianleaders.org','degrees.christianleaders.org','christianleadersinstitute.org','www.christianleadersinstitute.org'].includes(url.hostname);}catch{return false;}})) return null;
+      const route = option.eligibilityReview?.academicRoute;
+      if (option.eligibilityReview?.eligibleToStart !== true || route?.kind !== 'les-transfer-only' || route.academicSchool !== 'Leadership Excellence School' || route.sourceCreditSystem !== 'semester' || route.academicTranscriptRequired !== true || route.freeCdsStudyAwardsAcademicCredit !== false || route.personalAdmissionGuaranteed !== false || !Array.isArray(route.sourceIds) || !route.sourceIds.length || route.sourceIds.some(id => !option.sourceIds.includes(id))) return null;
+      if (!route.sourceIds.every(id => { try { const source=sources.get(id),url=new URL(source?.url); return source.kind==='provider' && url.protocol==='https:' && !url.username && !url.password && ['christianleaders.org','www.christianleaders.org','degrees.christianleaders.org','christianleadersinstitute.org','www.christianleadersinstitute.org'].includes(url.hostname) && Array.isArray(source.roles) && source.roles.includes('provider-academic-route'); } catch { return false; } })) return null;
+      const nativeMap = option.universityMapRecord;
+      if (!nativeMap || normalizedCode(nativeMap.receivingCode) !== 'THEO104' || nativeMap.credits !== 4 || nativeMap.creditSystem !== 'semester' || nativeMap.provider !== option.provider || normalizedCode(nativeMap.providerCourseCode) !== 'THE101' || !Array.isArray(nativeMap.sourceIds) || !nativeMap.sourceIds.length || nativeMap.sourceIds.some(id => !identity.sourceIds.includes(id))) return null;
+      if (!nativeMap.sourceIds.every(id => { try { const source=sources.get(id),url=new URL(source?.url); return source.kind==='university' && url.protocol==='https:' && (url.hostname==='liberty.edu'||url.hostname.endsWith('.liberty.edu')); } catch { return false; } })) return null;
+      identities.add(option.id);
+    }
+    return policy;
+  }
+  // Validation is reused only inside one synchronous generation. Clear it on
+  // return or throw so a later edit always receives a fresh policy check.
+  const generatingCreditBalances = new WeakMap();
+  function creditBalancePolicy(program) {
+    if (program && generatingCreditBalances.has(program)) return generatingCreditBalances.get(program);
+    const policy = program?.degreeCreditBalancePolicy, requirements = program?.requirements;
+    if (policy?.kind === 'liberty-reviewed-credit-shortfall-v1') return libertyCreditBalancePolicy(program);
     if (policy?.enabled !== true || policy.kind !== 'gcu-earned-credit-balance-v1' || program.school !== 'Grand Canyon University' || creditSystem(program) !== 'semester' || policy.creditSystem !== 'semester' || program.totalCredits !== 120 || policy.minimumDegreeCredits !== 120 || policy.maxBalanceCredits !== 6 || !gcuSources(program,policy.sourceIds) || !Array.isArray(requirements) || !requirements.length || requirements.some(req => !req || typeof req.id !== 'string' || !req.id || !finite(req.credits) || req.credits < 0) || new Set(requirements.map(req => req.id)).size !== requirements.length || !near(sum(requirements,reqCredits),120)) return null;
     const ids = policy.balanceRequirementIds;
     if (!Array.isArray(ids) || ids.length !== 3 || new Set(ids).size !== 3 || policy.automaticRepeatAllowed === true || policy.repeatabilityEstablished === true || !Array.isArray(policy.equivalencies) || !policy.equivalencies.length || !generalEducationRules(program)) return null;
@@ -430,6 +476,9 @@
     const sources = new Set((program.sources || []).map(s => s.id));
     return (requirement.options || []).filter(option => {
       if (!option || !option.provider || !finite(option.credits) || !near(option.credits, reqCredits(requirement)) && !derived && !contentCreditBinding(balance,requirement,option)) return false;
+      // Retain a prior provisional interpretation for saved/evaluated records,
+      // while preventing a new plan from treating native weight as earned credit.
+      if (balance?.kind === 'liberty-reviewed-credit-shortfall-v1' && balance.historicalOnlyOptionIds.includes(option.id)) return false;
       if (option.creditSystem && option.creditSystem !== creditSystem(program)) return false;
       if (!['published', 'conditional'].includes(option.evidence)) return false;
       if(requirement.upperOnly===true&&option.upper!==true)return false;
@@ -647,7 +696,7 @@
 
   function academicErrors(program, rows) {
     const errors = [], t = totals(program, rows), ids = new Set(), balance = creditBalancePolicy(program);
-    if (program.degreeCreditBalancePolicy?.enabled === true && !balance) errors.push({code:'credit_balance_policy',message:'The earned-credit balance requires its reviewed GCU course identities, quantities, curriculum and policy sources.'});
+    if (program.degreeCreditBalancePolicy?.enabled === true && !balance) errors.push({code:'credit_balance_policy',message:'The earned-credit balance requires its reviewed course identities, quantities, curriculum and policy sources.'});
     for (const row of rows) {
       const requirement = (program.requirements || []).find(req => req.id === row.requirementId);
       const derived = balance?.balanceRequirementIds.includes(row.requirementId), variable = requirement && contentCreditBinding(balance,requirement,row.option);
@@ -665,7 +714,7 @@
         const canonical = requirement.options.find(option => option.id === row.option.id && option.provider === row.option.provider && option.code === row.option.code);
         if (!canonical || JSON.stringify(reviewedCreditIdentity(canonical)) !== JSON.stringify(reviewedCreditIdentity(row.option)) || JSON.stringify(canonical.sourceIds || []) !== JSON.stringify(row.sourceIds || [])) errors.push({code:'credit_balance_tampered',message:'A content or balance award must retain its reviewed source identity, exact earned quantity, level and evidence.',requirementId:row.requirementId});
       }
-      if (balance && variable && row.creditBalanceDerived !== undefined) errors.push({code:'credit_balance_tampered',message:'A transfer course is not derived Service Learning credit.',requirementId:row.requirementId});
+      if (balance && variable && row.creditBalanceDerived !== undefined) errors.push({code:'credit_balance_tampered',message:'A transfer course is not a derived university balance course.',requirementId:row.requirementId});
       if (balance && !derived && !variable && (row.creditBalanceDerived || row.nativeRequirementCredits !== undefined)) errors.push({code:'credit_balance_tampered',message:'A credit-balance exception cannot be applied to an unreviewed course.',requirementId:row.requirementId});
       if (balance?.writingIntensiveRequirementIds.includes(row.requirementId) && row.option && row.option.provider !== 'University') errors.push({code:'writing_intensive',message:'Retain the university writing-intensive course; an outside content match alone does not establish this requirement.',requirementId:row.requirementId});
       if (row.option && row.upper !== Boolean(row.option.upper)) errors.push({ code: 'upper_classification', message: 'Upper-level classification differs from the destination award.', requirementId: row.requirementId });
@@ -673,8 +722,11 @@
     }
     if (balance) {
       const shortfall = balanceShortfall(balance,rows,program.requirements || []), allocated = sum(rows.filter(row => balance.balanceRequirementIds.includes(row.requirementId) && row.option),row => row.credits);
-      if (!Number.isInteger(shortfall) || shortfall < 0 || shortfall > balance.maxBalanceCredits || !near(allocated,shortfall)) errors.push({code:'credit_balance',message:'The actual transfer-credit shortfall must be filled exactly by the reviewed, distinct GCU Service Learning courses; no repeat or extra credit is assumed.'});
-      for (const group of generalEducationRules(program)) {
+      if (!Number.isInteger(shortfall) || shortfall < 0 || shortfall > balance.maxBalanceCredits || !near(allocated,shortfall)) errors.push({code:'credit_balance',message:'The actual transfer-credit shortfall must be filled exactly by the reviewed, distinct university courses; no repeat or extra credit is assumed.'});
+      // GCU's separately reviewed earned-hour area floors stay in force. The
+      // Liberty policy is a native-content equivalency plus a degree-hour
+      // shortfall; it cannot be applied to a model declaring other area floors.
+      for (const group of balance.kind === 'gcu-earned-credit-balance-v1' ? generalEducationRules(program) : []) {
         const earned = sum(rows.filter(row => row.option && row.category === 'general' && group.names.includes(row.subgroup)),row => row.credits);
         if (earned + 0.001 < group.credits) errors.push({code:'general_education_minimum',message:'The '+group.names.join(' / ')+' area needs at least '+group.credits+' actual earned general education credits; service-learning electives cannot fill it.'});
       }
@@ -1252,6 +1304,13 @@
     return defaults;
   }
   function generate(program, inputValue, withoutReviewedDefaults=false) {
+    if (!program || typeof program !== 'object' || generatingCreditBalances.has(program)) return generateInContext(program,inputValue,withoutReviewedDefaults);
+    const policy=creditBalancePolicy(program);
+    generatingCreditBalances.set(program,policy);
+    try {return generateInContext(program,inputValue,withoutReviewedDefaults);}
+    finally {generatingCreditBalances.delete(program);}
+  }
+  function generateInContext(program, inputValue, withoutReviewedDefaults=false) {
     const input = normalizedInput(inputValue), setupIssues = [], warnings = [], requirements = program.requirements || [];
     let reviewedCandidate = null;
     if(!withoutReviewedDefaults){
@@ -1305,7 +1364,7 @@
     } else for (const [requirementId, optionId] of Object.entries(selections || {})) {
       const requirement = requirements.find(req => req.id === requirementId);
       const option = requirement && typeof optionId === 'string' && optionId && optionsForRequirement(requirement).find(option => option.id === optionId);
-      if (!option || balance?.balanceRequirementIds.includes(requirementId)) setupIssues.push({ code: 'invalid_selection', message: balance?.balanceRequirementIds.includes(requirementId) ? 'Service Learning credit is allocated automatically only for the actual transfer-credit shortfall.' : requirement ? 'The course chosen for ' + requirement.title + ' comes from a source that is turned off or no longer listed. Choose another course for it, or turn that source back on in Course preferences.' : 'A scenario selection does not match a requirement in this program.', requirementId });
+      if (!option || balance?.balanceRequirementIds.includes(requirementId)) setupIssues.push({ code: 'invalid_selection', message: balance?.balanceRequirementIds.includes(requirementId) ? 'Additional university credit is allocated automatically only for the actual transfer-credit shortfall.' : requirement ? 'The course chosen for ' + requirement.title + ' comes from a source that is turned off or no longer listed. Choose another course for it, or turn that source back on in Course preferences.' : 'A scenario selection does not match a requirement in this program.', requirementId });
       else selectedOptions.set(requirementId, option);
     }
     const completed = new Map();

@@ -16,7 +16,7 @@
   // never independently authorized variable-credit degree models.
   function creditProjection(draft) {
     const program = draft?.program, plan = draft?.plan;
-    const candidate = program?.degreeCreditBalancePolicy?.enabled === true && program.degreeCreditBalancePolicy.kind === 'gcu-earned-credit-balance-v1';
+    const candidate = program?.degreeCreditBalancePolicy?.enabled === true;
     const rejected = candidate && plan ? {...draft,plan:{...plan,validation:{...plan.validation,academicCountsValid:false}}} : draft;
     const empty = {draft:rejected,balance:null,inactive:new Set()};
     if (!Planner?.creditBalancePolicy || !Planner?.validate || !program?.id || plan?.programId !== program.id || plan.validation?.academicCountsValid !== true || !Array.isArray(program.requirements) || !Array.isArray(plan.rows)) return empty;

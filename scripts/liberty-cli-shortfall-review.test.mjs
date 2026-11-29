@@ -1,0 +1,181 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile,writeFile,mkdir,mkdtemp,rm} from 'node:fs/promises';
+import {resolve,dirname,join} from 'node:path';
+import {tmpdir} from 'node:os';
+import {createHash} from 'node:crypto';
+import Planner from '../dist/planner.js';
+import Guide from '../dist/guide-engine.js';
+import CoursePlanView from '../dist/course-plan-view.js';
+import {assessPathwayQuality} from './pathway-quality.mjs';
+import {
+  applyLibertyCLIShortfallReview as apply,
+  validateLibertyCLIShortfallReview as validate,
+  validateLibertyCLIShortfallCaptures as validateCaptures,
+  libertyCLIShortfallReview as review
+} from './liberty-cli-shortfall-review.mjs';
+
+const root=resolve(import.meta.dirname,'..'),target=review.targets[0],clone=structuredClone;
+const document=JSON.parse(await readFile(resolve(root,'dist/data/curricula/liberty.json'),'utf8'));
+const registry=JSON.parse(await readFile(resolve(root,'dist/data/curriculum-registry.json'),'utf8'));
+
+// Restore only this additive stage's changed choice after regeneration. The
+// unchanged native option and the other reviewed selections stay available.
+function originalModel(){
+  const model=clone(document.models.find(row=>row.id===target.modelId));
+  if(model.degreeCreditBalancePolicy?.reviewId===review.id)delete model.degreeCreditBalancePolicy;
+  model.requirements=model.requirements.filter(row=>row.id!==target.balance.requirementId);
+  for(const row of model.requirements)row.options=row.options.filter(option=>option.id!==target.newOptionId);
+  model.unresolved=(model.unresolved||[]).filter(note=>note.id!==review.id+':personal-academic-route');
+  const native=model.requirements.find(row=>row.id===target.requirementId).options.find(option=>option.provider==='University');
+  model.reviewedBaselineChoices={...model.reviewedBaselineChoices,optionSelections:{...model.reviewedBaselineChoices.optionSelections,[target.requirementId]:native.id}};
+  return model;
+}
+// Feasibility and persistence are checked here; optimum-search proofs belong
+// to the separate maximization suite and are not inferred from this witness.
+const preferences=model=>({providers:[...new Set(model.requirements.flatMap(row=>row.options.map(option=>option.provider)))].filter(provider=>provider!=='University'),priority:'transfer',allowConditional:false,completed:[],optimizationNodeBudget:0,optionSelections:clone(model.reviewedBaselineChoices.optionSelections)});
+const chosen=(plan,id)=>plan.rows.find(row=>row.requirementId===id);
+const quality=(model,plan)=>assessPathwayQuality({model,plan,asOf:review.checkedOn,route:{id:registry.models.find(row=>row.id===model.id).routeIds[0],modelId:model.id,school:model.school,level:model.level,modalities:['online']}});
+const resign=value=>{value.proofSha256=createHash('sha256').update(JSON.stringify(Object.fromEntries(['references','retention','sources','targets'].map(key=>[key,value[key]])))).digest('hex');return value;};
+
+test('the real LES choice adds three outside credits and one named university credit, retaining exactly 120',()=>{
+  const original=originalModel(),snapshot=JSON.stringify(original),before=Planner.generate(original,preferences(original));
+  const model=apply(original),input=preferences(model),inputSnapshot=JSON.stringify(input),after=Planner.generate(model,input);
+  assert(Planner.creditBalancePolicy(model),'The intact reviewed real policy must validate.');
+  assert.equal(JSON.stringify(original),snapshot);assert.equal(JSON.stringify(input),inputSnapshot);assert.deepEqual(apply(model),model);
+  assert.deepEqual([before.totals.external,before.totals.institutional,before.totals.accounted],[78,42,120]);
+  assert.deepEqual([after.totals.external,after.totals.institutional,after.totals.accounted,after.totals.upper,after.totals.majorInstitutional],[81,39,120,51,27]);
+  assert.equal(after.validation.academicCountsValid,true);assert.equal(after.validation.policyChecksComplete,true);assert.equal(quality(model,after).publication.ready,true);
+  assert.equal(after.totals.confirmed,0);assert.equal(after.totals.reported,0);assert.equal(after.totals.planned,120);
+  assert(after.rows.every(row=>row.status==='planned'&&row.option?.evidence==='published'));
+  const source=chosen(after,target.requirementId),balance=chosen(after,target.balance.requirementId);
+  assert.equal(source.option.id,target.newOptionId);assert.equal(source.credits,3);assert.equal(source.nativeRequirementCredits,4);
+  assert.equal(source.option.sourceCredits,3);assert.equal(source.option.sourceCreditSystem,'semester');assert.equal(source.option.universityMapRecord.credits,4);
+  assert.equal(source.option.minimumTransferGrade,'C-');assert.equal(source.option.minScore,70);
+  assert(target.gradeCriterion.sourceIds.every(id=>source.option.minimumTransferGradeSourceIds.includes(id)&&source.option.minScoreSourceIds.includes(id)));
+  assert.equal(source.option.eligibilityReview.academicRoute.kind,'les-transfer-only');assert.equal(source.option.eligibilityReview.academicRoute.freeCdsStudyAwardsAcademicCredit,false);
+  assert.equal(balance.credits,1);assert.equal(balance.option.code,'INFT 151');assert.equal(balance.option.provider,'University');assert.equal(balance.creditBalanceDerived,true);
+  assert.equal(after.rows.filter(row=>row.option?.code.replace(/\s/g,'')==='INFT151').length,1);
+  assert(after.validation.personalTasks.some(task=>/MIN 100 before THE 101/.test(task.message)&&/70%/.test(task.message)));
+  for(const requirement of original.requirements)for(const old of requirement.options)assert.deepEqual(model.requirements.find(row=>row.id===requirement.id).options.find(option=>option.id===old.id),old);
+});
+
+test('the actual university selection has no top-up and historical four-credit CLI choices cannot be newly selected',()=>{
+  const model=apply(originalModel()),input=preferences(model),theology=model.requirements.find(row=>row.id===target.requirementId);
+  const native=theology.options.find(option=>option.provider==='University');
+  const plan=Planner.generate(model,{...input,optionSelections:{...input.optionSelections,[theology.id]:native.id}});
+  assert.equal(plan.validation.academicCountsValid,true);assert.deepEqual([plan.totals.external,plan.totals.institutional,plan.totals.accounted],[78,42,120]);
+  const inactive=chosen(plan,target.balance.requirementId);assert.equal(inactive.credits,0);assert.equal(inactive.option,null);
+  assert(!CoursePlanView.visibleRows({program:model,plan}).some(row=>row.requirementId===target.balance.requirementId));
+  assert(!Planner.availableOptions(model,theology.id,{...input,allowConditional:true}).some(option=>option.id===target.fromOptionId));
+  const requested=Planner.generate(model,{...input,allowConditional:true,optionSelections:{...input.optionSelections,[theology.id]:target.fromOptionId}});
+  assert(requested.setupIssues.some(issue=>issue.code==='invalid_selection'&&issue.requirementId===theology.id));
+});
+
+test('legacy reported and confirmed allocations keep the historical option and leave original records untouched',()=>{
+  const model=apply(originalModel());
+  for(const status of ['reported','confirmed']){
+    const record={requirementId:target.requirementId,optionId:target.fromOptionId,provider:target.provider,sourceProvider:target.provider,code:'THE 101',credits:4,sourceCredits:3,creditSystem:'semester',sourceCreditSystem:'semester',status,learningId:'legacy-the101',completedOn:'2025-04-09',grade:'B',privateNote:'Retain the original evaluation'};
+    const input={...preferences(model),completed:[record]},snapshot=JSON.stringify(input),plan=Planner.generate(model,input),row=chosen(plan,target.requirementId);
+    assert.equal(JSON.stringify(input),snapshot);assert.equal(row.option.id,target.fromOptionId);assert.equal(row.status,status);assert.equal(row.credits,4);
+    assert.equal(row.priorLearning,true);assert.equal(chosen(plan,target.balance.requirementId).credits,0);
+    assert(!plan.sequence.some(step=>step.requirementIds.includes(target.requirementId)),'Completed learning is not repurchased through the new choice.');
+    assert.equal(plan.totals.accounted,120);
+  }
+});
+
+test('actual earned LES records use the reviewed three-credit placement and enforce the transfer grade and score',()=>{
+  const model=apply(originalModel());
+  const record=extra=>({id:'earned-les-the101',provider:target.provider,code:'THE 101',title:'Christian Basics: Introduction to Christian Doctrine',credits:3,creditSystem:'semester',status:'earned',grade:'C-',score:70,completedOn:'2026-11-28',evaluations:[],...extra});
+  for(const extra of [{grade:'D'},{grade:'D+'},{grade:'D−'},{score:69}]){
+    const records=[record(extra)],snapshot=JSON.stringify(records),matched=Guide.matchInventory(model,records);
+    assert.equal(JSON.stringify(records),snapshot);assert(!matched.completed.some(row=>row.requirementId===target.requirementId),'Known insufficient performance cannot fill THEO104.');
+  }
+  for(const grade of ['C-','C−']){
+    const records=[record({grade})],snapshot=JSON.stringify(records),matched=Guide.matchInventory(model,records),placement=matched.completed.find(row=>row.requirementId===target.requirementId);
+    assert.equal(JSON.stringify(records),snapshot);assert(placement,'A passing actual LES3record must not be hidden by the older four-credit candidate.');
+    assert.equal(placement.optionId,target.newOptionId);assert.equal(placement.credits,3);assert.equal(placement.status,'reported');
+    const plan=Planner.generate(model,{...preferences(model),completed:matched.completed});
+    assert.equal(chosen(plan,target.requirementId).status,'reported');assert.equal(chosen(plan,target.requirementId).credits,3);
+    assert.equal(chosen(plan,target.balance.requirementId).credits,1);assert.equal(plan.totals.accounted,120);
+  }
+});
+
+test('saved provider selections and an explicit university pin outrank the new default',()=>{
+  const model=apply(originalModel()),input=preferences(model),native=model.requirements.find(row=>row.id===target.requirementId).options.find(option=>option.provider==='University');
+  const withoutCLI={...input,providers:input.providers.filter(provider=>provider!==target.provider),optionSelections:{}};
+  const none={...input,providers:[],optionSelections:{}};
+  for(const settings of [withoutCLI,none]){
+    const snapshot=JSON.stringify(settings),plan=Planner.generate(model,settings);
+    assert.equal(JSON.stringify(settings),snapshot);assert.equal(chosen(plan,target.requirementId).option.provider,'University');assert.equal(chosen(plan,target.balance.requirementId).credits,0);
+  }
+  const pin={...input,optionSelections:{...input.optionSelections,[target.requirementId]:native.id}},snapshot=JSON.stringify(pin),plan=Planner.generate(model,pin);
+  assert.equal(JSON.stringify(pin),snapshot);assert.equal(chosen(plan,target.requirementId).option.id,native.id);assert.equal(plan.totals.external,78);
+});
+
+test('CDS routes, invented source amounts, changed scope and missing elective room cannot activate this policy',()=>{
+  const mutations=[
+    model=>{chosenOption(model).eligibilityReview.academicRoute.kind='cds-institute-verification';},
+    model=>{chosenOption(model).eligibilityReview.academicRoute.academicSchool='Christian Development School';},
+    model=>{chosenOption(model).eligibilityReview.academicRoute.freeCdsStudyAwardsAcademicCredit=true;},
+    model=>{chosenOption(model).sourceCredits=4;},
+    model=>{chosenOption(model).sourceCreditSystem='quarter';},
+    model=>{chosenOption(model).minimumTransferGrade='D';},
+    model=>{chosenOption(model).minScore=60;},
+    model=>{chosenOption(model).minimumTransferGradeSourceIds=[];},
+    model=>{chosenOption(model).minScoreSourceIds=['missing-grade-source'];},
+    model=>{chosenOption(model).minScoreSourceIds=[target.mapSourceId];},
+    model=>{chosenOption(model).universityMapRecord.credits=3;},
+    model=>{model.degreeCreditBalancePolicy.reviewedCatalog='2025-2026';},
+    model=>{model.degreeCreditBalancePolicy.freeElectiveRange.maximum=33;},
+    model=>{model.sources.find(source=>source.id===target.policySourceIds[0]).roles=[];},
+    model=>{model.sources.find(source=>source.id===target.academicRoute.sourceIds[0]).url='https://example.com/route';}
+  ];
+  for(const change of mutations){const model=apply(originalModel());assert(Planner.creditBalancePolicy(model),'The intact policy must validate before its tamper check.');change(model);assert.equal(Planner.creditBalancePolicy(model),null,'Mutated source or criterion must invalidate the policy: '+change.toString());}
+  function chosenOption(model){return model.requirements.find(row=>row.id===target.requirementId).options.find(option=>option.id===target.newOptionId);}
+});
+
+test('the writer does not apply to waiver variants and rejects conflicting original source facts without mutation',()=>{
+  for(const patch of [{id:'another-model'},{format:'Residential'},{catalogYear:'2025-2026'},{appliedTransferWaiver:{minimumQualifyingTransferCredits:60}},{transferWaiverVariant:true},{auditProvenance:{status:'student-provided'}}]){
+    const model=Object.assign(originalModel(),patch);assert.equal(apply(model),model);
+  }
+  for(const field of ['sourceCredits','sourceCreditSystem']){
+    const model=originalModel(),old=model.requirements.find(row=>row.id===target.requirementId).options.find(option=>option.id===target.fromOptionId);
+    old[field]=field==='sourceCredits'?4:'quarter';const snapshot=JSON.stringify(model);assert.throws(()=>apply(model));assert.equal(JSON.stringify(model),snapshot);
+  }
+});
+
+test('semantic review guards reject changed source and route claims even after their container digest is recomputed',()=>{
+  for(const change of [
+    value=>{value.targets[0].academicRoute.kind='cds-institute-verification';},
+    value=>{value.targets[0].sourceCredits=4;},
+    value=>{value.targets[0].rawReceivingMapCredits=3;},
+    value=>{value.targets[0].gradeCriterion.minimumProviderPercent=60;},
+    value=>{value.targets[0].prerequisite.additionalDegreeCredit=3;},
+    value=>{value.targets[0].balance.freeElectiveRange.maximum=99;},
+    value=>{value.targets[0].format='Residential';},
+    value=>{value.sources[0].url='https://example.com/policy';}
+  ]){const altered=clone(review);change(altered);assert.throws(()=>validate(resign(altered)));}
+  const unknown=clone(review);unknown.automaticAward=true;assert.throws(()=>validate(unknown));
+});
+
+// Copy the closed local evidence graph, never a network response or repository
+// checkout, so corruption checks cannot alter the retained primary evidence.
+async function evidenceCopy(destination){
+  const seen=new Set(),paths=[];
+  const collect=value=>{if(Array.isArray(value)){value.forEach(collect);return;}if(!value||typeof value!=='object')return;for(const [key,item]of Object.entries(value)){if(['path','manifestPath','snapshotPath','nativeReceiptPath'].includes(key)&&typeof item==='string'&&/^content\/.+\.json$/.test(item))paths.push(item);else collect(item);}};
+  collect(review);
+  while(paths.length){const path=paths.pop();if(seen.has(path))continue;seen.add(path);const bytes=await readFile(resolve(root,path));await mkdir(dirname(join(destination,path)),{recursive:true});await writeFile(join(destination,path),bytes);collect(JSON.parse(bytes.toString('utf8')));}
+}
+
+test('real retained provider, route, policy and university-map bytes are required, not a published label',async()=>{
+  const base=await mkdtemp(join(tmpdir(),'liberty-cli-source-proof-'));
+  try{
+    await evidenceCopy(base);await validateCaptures(review,{base});
+    const original=JSON.parse(await readFile(join(base,review.references.find(ref=>ref.kind==='original-provider-review').path),'utf8'));
+    for(const path of [review.sources[0].nativeReceiptPath,review.references.find(ref=>ref.kind==='route-amendment').path,original.sources[0].nativeReceiptPath,review.references.find(ref=>ref.kind==='receiving-map-snapshot').path]){
+      const file=join(base,path),bytes=await readFile(file);await writeFile(file,Buffer.concat([bytes,Buffer.from('\n')]));
+      await assert.rejects(validateCaptures(review,{base}),/bytes changed|hash|byte count/i);await writeFile(file,bytes);
+    }
+  }finally{await rm(base,{recursive:true,force:true});}
+});

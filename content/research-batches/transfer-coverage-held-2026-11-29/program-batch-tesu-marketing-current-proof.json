@@ -1,0 +1,44 @@
+{
+  "checkedOn": "2026-11-29",
+  "receiptPath": "outputs/transfer-coverage/program-batch-tesu-marketing-current-receipt.json",
+  "receiptSha256": "9b0c46aaac00be7bb538e07bad34256d31a8fb81f58117ba0ba3390a2b5a28c6",
+  "sources": [
+    {
+      "url": "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/courses/mkt-marketing/4000/mkt-4410",
+      "citationRef": "turn1368view0",
+      "textPath": "outputs/transfer-coverage/program-batch-tesu-marketing-mkt-4410-current.txt",
+      "textSha256": "2dd55550a2364aae34b8a2b83cdcafd9aae688c46bf819e79b7e22f4e98b135d",
+      "extraction": {
+        "scope": "complete-rendered-main-body",
+        "cleaning": "native-main-body-v1",
+        "firstLine": 128,
+        "lastLine": 152,
+        "totalPageLines": 153,
+        "noLineGaps": true
+      },
+      "observedAt": "2026-11-29T20:44:55Z",
+      "originHTTPStatus": null,
+      "scope": "Complete rendered main body; native tool extraction, not an origin HTTP fetch.",
+      "supportsClosure": false
+    },
+    {
+      "url": "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/courses/mkt-marketing/3000/mkt-3060",
+      "citationRef": "turn1368view1",
+      "textPath": "outputs/transfer-coverage/program-batch-tesu-marketing-mkt-3060-current.txt",
+      "textSha256": "f4bf9ddd90dbd9b3ee01532b24d0dba0c056bf931b5bef809b525d5d5b138252",
+      "extraction": {
+        "scope": "complete-rendered-main-body",
+        "cleaning": "native-main-body-v1",
+        "firstLine": 131,
+        "lastLine": 149,
+        "totalPageLines": 150,
+        "noLineGaps": true
+      },
+      "observedAt": "2026-11-29T20:44:55Z",
+      "originHTTPStatus": null,
+      "scope": "Complete rendered main body; native tool extraction, not an origin HTTP fetch.",
+      "supportsClosure": false
+    }
+  ],
+  "conclusion": "The current formal prerequisite remains MAR-3060 while the advisory names MKT-3060 or MKT-2010. No primary code crosswalk or approved substitution was located; the formal prerequisite hold remains."
+}

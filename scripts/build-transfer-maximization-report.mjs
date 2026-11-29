@@ -43,9 +43,17 @@ function baselineErrors(model,baseline){
  const errors=[];if(baseline.modelId!==model.id)errors.push('baseline-model');
  if(!near(baseline.summary?.totalCredits,model.totalCredits))errors.push('baseline-total');
  if(list(baseline.rows).length!==list(model.requirements).length||new Set(list(baseline.rows).map(r=>r.requirementId)).size!==list(model.requirements).length)errors.push('baseline-ledger');
+ const balance=Planner.creditBalancePolicy(model);
  for(const row of list(baseline.rows)){
   const req=list(model.requirements).find(r=>r.id===row.requirementId),option=list(req?.options).find(o=>o.id===row.optionId&&o.provider===row.provider);
-  if(!req||!option||req.selectionRequired||option.selectionRequired||!text(option.code)||!text(option.title)||!near(row.credits,req.credits)||!near(option.credits,req.credits))errors.push('unnamed-or-unsupported-baseline');
+  if(balance?.balanceRequirementIds.includes(row.requirementId)){
+   // Only the validated policy's derived row can be inactive. It represents
+   // no selected course and no awarded credit, rather than an unnamed gap.
+   if(req?.credits===0&&row.credits===0&&row.optionId===null&&row.provider===null&&row.code===null)continue;
+   if(req?.credits===0&&option?.provider==='University'&&option===req.options[0]&&near(row.credits,option.credits)&&text(option.code)&&text(option.title)&&!option.selectionRequired)continue;
+  }
+  const binding=balance?.equivalencies.find(item=>item.requirementId===row.requirementId),variable=binding&&binding.options.some(item=>item.optionId===option?.id&&item.provider===option?.provider&&item.code===option?.code)&&near(row.credits,binding.awardedCredits)&&near(option?.credits,binding.awardedCredits);
+  if(!req||!option||req.selectionRequired||option.selectionRequired||!text(option.code)||!text(option.title)||!variable&&(!near(row.credits,req.credits)||!near(option.credits,req.credits)))errors.push('unnamed-or-unsupported-baseline');
  }
  return unique(errors);
 }
@@ -75,11 +83,11 @@ export function buildTransferMaximizationReport({publication,registry,baselines,
   const baseline=Object.values(baselines?.baselines||{}).find(b=>b.modelId===model.id&&list(pub.routeIds).includes(b.pathwayId)),invalid=baselineErrors(model,baseline);
   if(invalid.length){programs.push({modelId:model.id,status:'not-auditable',baselineErrors:invalid,rows:[]});continue;}
   const providers=unique(model.requirements.flatMap(r=>list(r.options).map(o=>o.provider)).filter(p=>p&&p!=='University'));
-  const pins=Object.fromEntries(baseline.rows.map(r=>[r.requirementId,r.optionId]));
+  const balancePolicy=Planner.creditBalancePolicy(model),pins=Object.fromEntries(baseline.rows.filter(row=>row.optionId!==null&&!balancePolicy?.balanceRequirementIds.includes(row.requirementId)).map(r=>[r.requirementId,r.optionId]));
   const input={providers,allowConditional:true,priority:'transfer',completed:[],optionSelections:pins,optimizationNodeBudget:nodeBudget};
   const base=generate(model,input),route={id:baseline.pathwayId,modelId:model.id,school:model.school,level:entry.level||model.level,modalities:[/^online$/i.test(model.format)?'online':'campus']};
   const baseQuality=assess({model,plan:base,route,asOf});
-  const exact=base.rows.length===baseline.rows.length&&base.rows.every(r=>r.status==='planned'&&r.option?.id===pins[r.requirementId]&&!r.selectionRequired)&&near(base.totals.external,baseline.summary.transferCredits);
+  const exact=base.rows.length===baseline.rows.length&&base.rows.every(row=>{const saved=baseline.rows.find(item=>item.requirementId===row.requirementId);return row.status==='planned'&&!row.selectionRequired&&saved&&(row.option?.id??null)===saved.optionId&&(row.option?.provider??null)===saved.provider&&(row.option?.code??null)===saved.code&&near(row.credits,saved.credits);})&&near(base.totals.external,baseline.summary.transferCredits);
   if(!exact||!baseQuality.publication.ready){programs.push({modelId:model.id,status:'not-auditable',baselineErrors:unique([!exact?'baseline-reproduction':null,!baseQuality.publication.ready?'baseline-not-publication-ready':null].filter(Boolean)),rows:[]});continue;}
   const report={modelId:model.id,school:model.school,title:model.title,...scope(model),routeId:baseline.pathwayId,status:'audited',baseline:{degreeCredits:model.totalCredits,outsideCredits:base.totals.external,universityCredits:base.totals.institutional,earnedCredits:0},rows:[]};
   for(const row of base.rows.filter(r=>r.option?.provider==='University')){
@@ -92,7 +100,7 @@ export function buildTransferMaximizationReport({publication,registry,baselines,
    }:{
     code:'no-listed-outside-option',message:'The current model lists no outside option for this requirement. This does not establish that other credit sources were researched or that none can transfer.',sourceReferences:[],sourceCoverageEstablished:false
    };
-   const detail={requirementId:req.id,code:req.code||null,title:req.title,credits:req.credits,universityReason,authoredStartingChoice:model.reviewedBaselineChoices?.optionSelections?.[req.id]===row.option.id,alternatives:[]};
+   const detail={requirementId:req.id,code:req.code||null,title:req.title,credits:row.credits,...(!near(row.credits,req.credits)?{nativeRequirementCredits:req.credits}:{}),universityReason,authoredStartingChoice:model.reviewedBaselineChoices?.optionSelections?.[req.id]===row.option.id,alternatives:[]};
    for(const option of alternatives){
     const codes=[];if(req.institutionalOnly)codes.push('institution-only');if(req.selectionRequired||option.selectionRequired||!text(option.code)||!text(option.title))codes.push('selection-required');if(!near(req.credits,option.credits))codes.push('award-quantity');if(option.creditSystem&&option.creditSystem!==model.creditSystem)codes.push('credit-unit');if(req.upperOnly&&option.upper!==true)codes.push('upper-level');
     const sources=new Set(list(model.sources).map(s=>s.id));if(!list(option.sourceIds).length||list(option.sourceIds).some(id=>!sources.has(id)))codes.push('source-reference');if(!['published','conditional'].includes(option.evidence))codes.push('evidence-status');if(option.evidence==='conditional')codes.push('conditional-mapping');
