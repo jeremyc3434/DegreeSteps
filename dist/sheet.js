@@ -166,7 +166,7 @@ if(typeof module==='object'&&module['exports'])module['exports']={reviewedBaseli
     })();
     try{return await externalRefresh;}finally{externalRefresh=null;}
   }
-  function save() {assertCurrentDraft();try{const raw=JSON.stringify(state);localStorage.setItem(KEY,raw);storageBaseline=raw;saveOK=true;}catch{saveOK=false;}const node=$('sheet-save');if(node)node.textContent=saveOK?'Saved on this device':'Changes could not be kept · download a copy';document.dispatchEvent(new CustomEvent('degreepath:save',{detail:{deviceSaved:saveOK}}));}
+  function save() {assertCurrentDraft();try{const raw=JSON.stringify(state);localStorage.setItem(KEY,raw);storageBaseline=raw;saveOK=true;}catch{saveOK=false;}const node=$('sheet-save');if(node)node.textContent=saveOK?(program?.starterMode?'Changes saved':'Saved on this device'):'Changes could not be kept · download a copy';document.dispatchEvent(new CustomEvent('degreepath:save',{detail:{deviceSaved:saveOK}}));}
   let noticeTimer;
   function announce(message) {clearTimeout(noticeTimer);$('sheet-status').textContent=message;noticeTimer=setTimeout(()=>{$('sheet-status').textContent='';},6500);}
   function settings() {
@@ -547,6 +547,14 @@ if(typeof module==='object'&&module['exports'])module['exports']={reviewedBaseli
   }
   function render({persist=true}={}) {
     assertCurrentDraft();
+    const starter=window.DegreeStarterWorkspace?.entryFor(state);
+    if(starter){
+      pathway=starter.route;program=starter.model;plan=null;targetReviewNeeded=false;mapAvailable=false;
+      if(persist)save();
+      $('sheet-error').hidden=true;document.body.classList.remove('course-plan-page');
+      DegreeStarterWorkspace.render(starterContext(starter));focusHeadingOnce();return;
+    }
+    window.DegreeStarterWorkspace?.leave?.();
     const active=document.activeElement,focusId=active?.id,focusRow=active?.dataset?.provider||active?.dataset?.course||active?.dataset?.progress,focusKind=active?.dataset?.provider?'provider':active?.dataset?.course?'course':active?.dataset?.progress?'progress':'';
     generate();if(persist)save();$('sheet-workspace').hidden=Boolean(task);$('sheet-loading').hidden=true;document.body.classList.toggle('course-plan-page',simplePlan());
     renderSchoolCheck();
@@ -554,7 +562,7 @@ if(typeof module==='object'&&module['exports'])module['exports']={reviewedBaseli
     updateSavings();
     renderGlance();
     renderAlerts();
-    if(simplePlan()){renderCoursePlan();renderChecklist();restoreWorksheetFocus(focusId,focusKind,focusRow);focusHeadingOnce();if(!task)loadOutcomes();return;}
+    if(simplePlan()){renderCoursePlan();mountTransferCapacity();renderChecklist();restoreWorksheetFocus(focusId,focusKind,focusRow);focusHeadingOnce();if(!task)loadOutcomes();return;}
     if($('sheet-route'))$('sheet-route').innerHTML='';
     if($('sheet-next'))$('sheet-next').innerHTML='';
     renderChecklist();
@@ -570,7 +578,19 @@ if(typeof module==='object'&&module['exports'])module['exports']={reviewedBaseli
     $('sheet-footer').innerHTML='<p>'+(plan?'<strong>'+plan.totals.accounted+' / '+plan.totals.required+' unique '+(program.creditSystem==='competency-unit'?'competency units':'credits')+'</strong> · '+(plan.validation.academicCountsValid?'Requirement counts fit':'Requirement counts need review')+(plan.coverage.conditionalExternalCredits?'<span class="sheet-footer-caveat"> · '+plan.coverage.conditionalExternalCredits+' outside credits include transfer conditions.</span>':''):'No course totals calculated for this outline.')+'</p><p>'+button('cost-time',plan?.costs.total!=null?money(plan.costs.total)+(plan?.timing.scenarioWeeks!=null?' · '+plan.timing.scenarioWeeks+' estimated weeks':' · Cost & timing'):'See cost & timing','ghost')+'</p>';
     $('sheet-context').innerHTML='<details><summary>School policies, sources & community</summary><div class="sheet-detail"><p>'+esc(pathway.summary||'Keep the exact school, program and catalog together.')+'</p><p>'+((pathway.sources||program?.sources||[]).slice(0,4).map(s=>link(s.url,s.title)).join(' · '))+'</p>'+button('discussion','Open degree discussion','ghost')+' <a href="library.html">Browse policies</a></div></details>';
     restoreWorksheetFocus(focusId,focusKind,focusRow);focusHeadingOnce();
+    mountTransferCapacity();
     if(!task)loadOutcomes();
+  }
+  function starterContext(entry){return {state,entry,catalog,saved:saveOK,openDialog,closeDialog:()=>closeDialog(true),onNotice:announce,onChange:next=>{
+    assertCurrentDraft();const previous=state;AuditCurriculum.validatePrivateWork(next);state=next;attachPrivateCurricula(next);
+    try{save();if(!saveOK)throw Error('These changes could not be saved. Your previous plan is intact.');}
+    catch(error){state=previous;attachPrivateCurricula(previous);throw error;}
+    render({persist:false});
+  }};}
+  function mountTransferCapacity(){
+    if(!plan||!program||!window.DegreeStarterWorkspace)return;
+    let host=$('sheet-transfer-capacity');if(!host){host=document.createElement('div');host.id='sheet-transfer-capacity';host.className='sheet-transfer-capacity';$('sheet-titlebar').insertAdjacentElement('afterend',host);}
+    DegreeStarterWorkspace.mountCapacity({...starterContext({model:program}),program,plan,input,container:host});
   }
   // When the worksheet first renders, keyboard and screen-reader users start at its main heading rather than the page
   // top. Only when nothing else has focus, and only once, so later re-renders never move focus.
@@ -1156,7 +1176,7 @@ if(typeof module==='object'&&module['exports'])module['exports']={reviewedBaseli
     openDialog('<h2 data-dialog="more">Plan tools</h2>'
       +group('Your plan',[button('credits','Add past coursework','secondary'),button('options','Preferences','secondary'),button('cost-time','Cost details','secondary'),button('compare','Versions','secondary'),button('checks','Plan checks','secondary'),button('ask-school','Ask the school','secondary'),button('next','Next steps','secondary')])
       +group('Degree',[button('compare-plans','Compare degrees','secondary'),button('choose','Change goal or study preferences','secondary'),'<a class="button secondary" href="portal.html?view=about">My goals, past courses and military details</a>',button('sources','Sources','secondary'),'<a class="button secondary" href="plan.html'+(simplePlan()?'?editor=1':'')+'">'+(simplePlan()?'Detailed worksheet':'Course list')+'</a>'])
-      +group('Save and share',[button('save-plan','Save my plan','secondary'),button('download','Download / print','secondary'),button('backup','Private backup','secondary'),button('print','Print','secondary'),button('share','Share plan','secondary')]),'Plan tools');
+      +group('Save and share',[button('save-plan','Save my plan','secondary'),button('download','Download / print','secondary'),button('backup','Private backup','secondary'),button('print','Print','secondary'),button('share','Share plan','secondary'),...(window.DegreeStarterWorkspace?.privateAuditEntry(state,program?.id)?[button('starting-point-copy','Make a starting-point copy','secondary')]:[])]),'Plan tools');
   }
   function baseline() {return {profile:clone(state.profile),selectedPathwayId:state.selectedPathwayId,scenarios:clone(state.scenarios),externalCredits:plan?.coverage.mappedExternalCredits??null,confirmedCredits:plan?.totals.confirmed??null,modeledSubtotal:plan?.costs.modeledSubtotal??null,scenarioWeeks:plan?.timing.scenarioWeeks??null,school:pathway.school,title:pathway.title,savedAt:new Date().toISOString()};}
   function compareDialog() {const b=state.baseline,d=plan?Sheet.compareBaseline(state,plan):null,delta=(n,u)=>n==null?'Not comparable':(n>0?'+':'')+Math.round(n*10)/10+' '+u;openDialog('<h2>What if I change my plan?</h2><p>Save this version, then change a school, course or source directly in the worksheet. Your learning records stay the same.</p>'+(b?'<div class="sheet-baseline"><strong>Saved: '+esc(b.school+' · '+b.title)+'</strong><div class="sheet-delta"><span>'+esc(delta(d?.externalCredits,'outside credits'))+'</span><span>'+esc(delta(d?.modeledSubtotal,'USD in partial modeled costs'))+'</span><span>'+esc(delta(d?.scenarioWeeks,'estimated weeks'))+'</span></div></div>':'<p>No comparison version saved yet.</p>')+'<div class="sheet-actions">'+button('save-baseline','Save current version','primary')+(b?button('restore-baseline','Restore saved choices'):'')+'</div><p>Cost differences use your assumptions and may exclude tuition, fees, housing or providers without current prices. Estimated weeks are not a promised graduation date.</p>','Compare plan versions');}
@@ -1177,7 +1197,10 @@ if(typeof module==='object'&&module['exports'])module['exports']={reviewedBaseli
   function discuss(course) {let context='program:'+(program?.id||pathway.id),title=pathway.school+' · '+pathway.title;if(course){context='course:'+(slug(course.provider)+'-'+slug((course.codeAliases||[]).find(x=>/^SOPH-/i.test(x))||course.code||course.id)).slice(0,160);title=course.provider+' · '+course.title;}closeDialog();window.DegreeCommunity?.openThread({context,title});}
   async function communityEntry() {
     const params=new URLSearchParams(location.search),previous=clone(state);let route,publicPlan,title,context,strategy;
-    try {if(params.has('template')){const r=await fetch('data/community-templates.json');if(!r.ok)throw Error('Starter unavailable.');const data=await r.json(),starter=data.templates.find(x=>x.id===params.get('template'));if(!starter)throw Error('Starter not found.');route=catalog.pathways.find(x=>x.id===starter.pathwayId);title=starter.title;context='template:'+starter.id;strategy=starter.strategy;}
+    try {if(params.has('starter')||params.has('starterSeed')){
+        if(!window.DegreeStarterWorkspace)throw Error('Refresh this page to open community starting points.');
+        const source=await DegreeStarterWorkspace.load(params);assertCurrentDraft();const prepared=DegreeStarterWorkspace.prepareItem(state,source.item,{seed:source.seed,catalog});state=prepared.state;attachPrivateCurricula(state);announce(prepared.reused?'Opened your saved working copy.':'Starting point opened as your private plan.');return;
+      }else if(params.has('template')){const r=await fetch('data/community-templates.json');if(!r.ok)throw Error('Starter unavailable.');const data=await r.json(),starter=data.templates.find(x=>x.id===params.get('template'));if(!starter)throw Error('Starter not found.');route=catalog.pathways.find(x=>x.id===starter.pathwayId);title=starter.title;context='template:'+starter.id;strategy=starter.strategy;}
       else if(params.has('shared')){const id=params.get('shared');if(!/^[A-Za-z0-9_-]{1,120}$/.test(id))throw Error('Invalid shared plan.');const data=await DegreeCommunity.api('/posts/'+encodeURIComponent(id));publicPlan=DegreeCommunity.safePlan(data.item?.plan);if(!publicPlan)throw Error('No reusable course plan is attached.');route=catalog.pathways.find(x=>x.modelId===publicPlan.programId||x.id===publicPlan.programId);title=data.item.title;context='post:'+id;strategy=publicPlan.strategy;}
       else return;
       if(!route)throw Error('This exact degree does not have a ready-to-use template yet.');await ensureRouteModels(route);if(!hasCoursePlan(route))throw Error('This template is not ready to use. Build your own plan from its official requirements.');state=Sheet.selectPathway(state,route);state.profile.priority=['balanced','speed','cost','transfer'].includes(strategy)?strategy:'balanced';state.templateOrigin={title,context,pathwayId:route.id};
@@ -1187,6 +1210,7 @@ if(typeof module==='object'&&module['exports'])module['exports']={reviewedBaseli
     }catch(e){state=previous;announce('Could not open this community plan: '+e.message+' Your saved worksheet is intact.');}
   }
   function handleAction(action) {
+    if(action==='starting-point-copy'){const original=window.DegreeStarterWorkspace?.privateAuditEntry(state,program?.id);if(!original)throw Error('Open your private degree outline first.');DegreeStarterWorkspace.openPrivateAuditCopy(starterContext(original));return;}
     if(action==='update-course-choices'){courseChoiceUpdateDialog();return;}
     if(action==='keep-course-choices'){courseUpdateReview=null;closeDialog();return;}
     if(action==='show-next-course'){revealCourse(planNextCourseId);return;}
@@ -1235,7 +1259,7 @@ if(typeof module==='object'&&module['exports'])module['exports']={reviewedBaseli
     try {const response=await fetch('data/pathways.json');if(!response.ok)throw Error('Could not load the preloaded degree research.');catalog=await response.json();try{catalog=await DegreeProgramCatalog.load(catalog);}catch{/* Exact free-text targets remain available when directory is unavailable. */}models=DegreeProgramCatalog.loadModels?await DegreeProgramCatalog.loadModels([]):await Promise.all(DegreeProgramCatalog.modelFiles.map(async url=>{const r=await fetch(url);if(!r.ok)throw Error('Could not load the preloaded degree research.');return r.json();}));try{const r=await fetch('data/credit-sources.json');if(r.ok){const data=await r.json();sources=data.sources||[];sourceChecked=data.checkedOn||'';}}catch{/* core worksheet still works without optional source catalog */}
       try{const r=await fetch('data/course-catalog.json');if(r.ok)courseCatalog=await r.json();}catch{/* Provider directories remain available when exact course links cannot load. */}
       const raw=savedRaw();let stored;if(raw!==null){try{stored=JSON.parse(raw);}catch{throw Error('Your saved plan could not be read. It has not been replaced.');}if(stored?.version!==3||!stored.profile||typeof stored.profile!=='object'||Array.isArray(stored.profile)||!Array.isArray(stored.learning))throw Error('Your saved plan needs recovery. It has not been replaced.');}storageBaseline=raw;attachPrivateCurricula(stored);state=Journey.initialize(raw,read('degreepath-pathway-v2'),catalog);await ensureRouteModels(catalog.pathways.find(route=>route.id===(state.selectedPathwayId||state.profile?.pathwayId)));await communityEntry();if(savedRaw()!==storageBaseline&&!await refreshSavedPlan())return;
-      if(raw!==null&&!task&&!query.has('template')&&!query.has('shared')&&!state.learning.length){
+      if(raw!==null&&!task&&!query.has('template')&&!query.has('shared')&&!query.has('starter')&&!query.has('starterSeed')&&!state.learning.length){
         const previous=state,route=catalog.pathways.find(item=>item.id===state.selectedPathwayId),model=models.find(item=>item.id===route?.modelId);
         const seeded=await degreeStepsReviewedBaselineState({state:previous,catalog,model,pathway:route,readIndex:loadBaselineIndex,Planner,Catalog:DegreeProgramCatalog,Sheet,Journey,readAsset:async path=>{const response=await fetch(path.slice(1),{signal:AbortSignal.timeout(8000)});if(!response.ok)throw Error('Starting route unavailable');return response.text();}});
         if(seeded&&state===previous&&savedRaw()===storageBaseline)state=seeded;

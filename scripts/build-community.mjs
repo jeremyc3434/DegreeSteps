@@ -10,6 +10,7 @@ import { buildCreditSourceDiscovery } from '../server/credit-source-discovery.mj
 const root = resolve(import.meta.dirname,'..');
 const output = resolve(root,'outputs/site');
 execFileSync(process.execPath,[resolve(root,'scripts/build-community-starters.mjs'),'--check'],{cwd:root,stdio:'inherit'});
+execFileSync(process.execPath,[resolve(root,'scripts/build-plan-starters.mjs'),'--check'],{cwd:root,stdio:'inherit'});
 const studentOffers=JSON.parse(await readFile(resolve(root,'content/monetization/student-offers.json'),'utf8'));ProviderOffers.configure(studentOffers);await writeFile(resolve(root,'dist/data/student-offers.json'),JSON.stringify(studentOffers,null,2)+'\n');
 execFileSync(process.execPath,[resolve(root,'scripts/course-assessment-reviews.mjs'),'--check'],{cwd:root,stdio:'inherit'});
 const types = {html:'text/html; charset=utf-8',js:'application/javascript; charset=utf-8',mjs:'application/javascript; charset=utf-8',css:'text/css; charset=utf-8',json:'application/json; charset=utf-8',svg:'image/svg+xml',ico:'image/vnd.microsoft.icon',csv:'text/csv; charset=utf-8',xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',txt:'text/plain; charset=utf-8',xml:'application/xml; charset=utf-8',webp:'image/webp',jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png'};
@@ -145,6 +146,10 @@ assert(!/^import\s/m.test(collegeApi+templateApi),'Bundle college and template i
 const publicCacheApi=(await readFile(resolve(root,'server/public-community-cache.mjs'),'utf8')).replace(/^export\s+(?=(?:async\s+)?function)/gm,'');
 assert(!/^import\s/m.test(publicCacheApi),'Bundle public cache imports explicitly before building');
 const publicCacheBundle='const {publicCommunityCache}=(()=>{'+publicCacheApi+'\nreturn {publicCommunityCache};})();\n';
+const starterService=(await bundleModules({entryPoints:[resolve(root,'server/plan-starters.mjs')],bundle:true,platform:'browser',target:'es2022',write:false,legalComments:'none',format:'iife',globalName:'PlanStartersModule'})).outputFiles[0].text;
+const starterServiceESM=(await bundleModules({entryPoints:[resolve(root,'server/plan-starters.mjs')],bundle:true,platform:'browser',target:'es2022',write:false,legalComments:'none',format:'esm'})).outputFiles[0].text;
+const managedStarterLoader=starterService+'\nasync function loadStarterModule(){return PlanStartersModule;}\n';
+const nativeStarterLoader='async function loadStarterModule(){return import("./plan-starters.mjs");}\n';
 const handler=(await readFile(resolve(root,'worker/index.mjs'),'utf8')).replace(/^import .*;\n/gm,'');
 const iconMetadata=(await readFile(resolve(root,'server/site-icons.mjs'),'utf8')).replace(/^export\s+(?=const)/gm,'');
 const core=iconMetadata+'\n'+api+'\n'+postgresPortal+'\n'+portal+'\n'+transcriptImport+'\n'+auth+'\n'+catalogApi+'\n'+curriculumBundle+'\n'+collegeApi+'\n'+degreeIdentityApi+'\n'+researchReferencesApi+'\n'+creditSourceDiscoveryApi+'\n'+academicPlannerBundle+programCatalogBundle+academicApi+'\n'+aiConnectionsApiSource+'\n'+researchJobs+'\n'+templateApi+'\n'+publicCacheBundle+'\n'+coverageApi+'\n'+growthBundle+'\n'+coachBundle+'\n'+emailBundle+'\n'+alertsBundle+'\n'+leadsBundle;
@@ -160,7 +165,7 @@ const learningESM=(await bundleModules({...learningBuild,format:'esm'})).outputF
 const learningInline=(await bundleModules({...learningBuild,format:'iife',globalName:'LearningWorkspaceModule'})).outputFiles[0].text;
 const managedLearningLoader=learningInline+'\nasync function loadLearningModule(){return LearningWorkspaceModule;}\n';
 const nativeLearningLoader='async function loadLearningModule(){return import("./learning-workspace.mjs");}\n';
-const source=core+managedOwnerLoader+managedLearningLoader+'const assets='+JSON.stringify(assets)+';\n'+handler;
+const source=core+managedOwnerLoader+managedLearningLoader+managedStarterLoader+'const assets='+JSON.stringify(assets)+';\n'+handler;
 await rm(output,{recursive:true,force:true});
 await mkdir(resolve(output,'dist/server'),{recursive:true});await mkdir(resolve(output,'.openai'),{recursive:true});
 await writeFile(resolve(output,'dist/server/index.js'),source);
@@ -173,11 +178,12 @@ await rm(cloudflareOutput,{recursive:true,force:true});await mkdir(cloudflareOut
 // The route is already the lookup key; duplicating it in every asset grows the
 // native Worker with the public catalog even though delivery only uses the key.
 const nativeAssets=Object.fromEntries(Object.entries(assets).map(([path,asset])=>[path,{type:asset.type,etag:asset.etag,external:true}]));
-const nativeSource=core+nativeOwnerLoader+nativeLearningLoader+'const assets='+JSON.stringify(nativeAssets)+';\n'+handler;
+const nativeSource=core+nativeOwnerLoader+nativeLearningLoader+nativeStarterLoader+'const assets='+JSON.stringify(nativeAssets)+';\n'+handler;
 await mkdir(resolve(cloudflareOutput,'runtime'),{recursive:true});
 await writeFile(resolve(cloudflareOutput,'runtime/worker.mjs'),nativeSource);
 await writeFile(resolve(cloudflareOutput,'runtime/owner-business.mjs'),businessESM);
 await writeFile(resolve(cloudflareOutput,'runtime/learning-workspace.mjs'),learningESM);
+await writeFile(resolve(cloudflareOutput,'runtime/plan-starters.mjs'),starterServiceESM);
 await writeFile(resolve(cloudflareOutput,'runtime/staging.mjs'),(await readFile(resolve(root,'worker/staging.mjs'),'utf8')).replace("'../outputs/cloudflare/runtime/worker.mjs'","'./worker.mjs'"));
 await cp(resolve(root,'dist'),resolve(cloudflareOutput,'public'),{recursive:true});
 const module=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));

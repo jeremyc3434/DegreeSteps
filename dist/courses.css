@@ -37,3 +37,6 @@ dialog{width:min(530px,calc(100% - 28px));max-height:86dvh;overflow:auto;padding
 .course-study-button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 10px;border:1px solid var(--ds-cobalt,#3458d4);border-radius:7px;color:var(--ds-cobalt,#3458d4);font-size:14px;font-weight:650;line-height:1.4;text-decoration:none;text-align:center}
 .course-study-button:hover{background:var(--ds-soft-blue,#edf1ff)}
 .course-study-button:focus-visible{outline:3px solid var(--ds-cobalt,#3458d4);outline-offset:3px}
+
+/* Keep a course search connected to the student’s current plan. */
+.course-plan-context{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin:0 0 1.25rem;padding:.9rem 1rem;background:var(--ds-surface-subtle,#eef4ff);border:1px solid var(--ds-border,#dbe4f0);border-radius:.75rem;font-size:1rem;line-height:1.5}.course-plan-context p{margin:0}.course-plan-context a{font-weight:650;text-decoration:underline;text-underline-offset:.2em}

@@ -54,6 +54,17 @@ on:
       - 'dist/public-plan-preview.css'
       - 'campus-finish-tools.test.mjs'
       - 'campus-strategy-browser.test.cjs'
+      - 'dist/plan-starter.js'
+      - 'dist/plan-starter-workspace.js'
+      - 'dist/plan-starter-workspace.css'
+      - 'dist/plan-starter-discovery.js'
+      - 'dist/plan-starter-discovery.css'
+      - 'dist/transfer-capacity.js'
+      - 'dist/starter-course-suggestions.js'
+      - 'dist/data/plan-starters.json'
+      - 'server/plan-starters.mjs'
+      - 'plan-starter-discovery-browser.test.cjs'
+      - 'community-starter-pilot-browser.test.cjs'
       - 'issue56-public-browser.test.cjs'
       - 'shared-transfer-browser.test.cjs'
       - 'student-scenarios-browser.test.cjs'
@@ -93,6 +104,8 @@ jobs:
           node shared-transfer-browser.test.cjs
           node student-scenarios-browser.test.cjs
           node campus-strategy-browser.test.cjs
+          node plan-starter-discovery-browser.test.cjs
+          node community-starter-pilot-browser.test.cjs
       - name: Save public screenshots
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -102,5 +115,6 @@ jobs:
             outputs/issue56/browser
             outputs/student-scenarios/browser
             outputs/campus-strategy/browser
+            outputs/community-pilot
           if-no-files-found: ignore
           retention-days: 14

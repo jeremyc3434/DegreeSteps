@@ -107,7 +107,7 @@ test('trusted sign-in bootstraps a durable owner without persisting or exposing 
 test('aliases are explicitly set and public authors omit private IDs and email', async t => {
   const { call, create } = fixture(t);
   assert.equal((await call('/profile', { method: 'POST', user: 'alice', body: { alias: 'Alice Learner' } })).status, 200);
-  for (const alias of ['alice@example.org', '<script>', 'A']) {
+  for (const alias of ['alice@example.org', '<script>', 'A', 'DegreeSteps Research', 'ＤｅｇｒｅｅＳｔｅｐｓ   Research']) {
     assert.equal((await call('/profile', { method: 'POST', user: 'alice', body: { alias } })).status, 400);
   }
   await create();

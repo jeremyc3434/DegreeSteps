@@ -10,7 +10,7 @@
   "build": {"command": "npm run build"},
   "base_dir": "outputs/cloudflare/runtime",
   "find_additional_modules": true,
-  "rules": [{"type": "ESModule", "globs": ["owner-business.mjs"], "fallthrough": true}, {"type": "ESModule", "globs": ["learning-workspace.mjs"], "fallthrough": true}],
+  "rules": [{"type": "ESModule", "globs": ["owner-business.mjs"], "fallthrough": true}, {"type": "ESModule", "globs": ["learning-workspace.mjs"], "fallthrough": true}, {"type": "ESModule", "globs": ["plan-starters.mjs"], "fallthrough": true}],
   "limits": {"cpu_ms": 60000},
   "observability": {"enabled": true, "head_sampling_rate": 0.1},
   "assets": {
