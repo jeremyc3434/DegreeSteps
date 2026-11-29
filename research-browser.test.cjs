@@ -278,7 +278,16 @@ async function reportContent(page, report, {downloads = false, device = 'no-js'}
     await tableRegion.evaluate(element => { element.scrollLeft = 0; });
     await tableRegion.focus();
     await tableRegion.press('ArrowRight');
-    await page.waitForFunction(() => document.querySelector('.research-table-wrap').scrollLeft > 0);
+    // A no-JavaScript context does not run page-side requestAnimationFrame
+    // polling. Read the native scroll position directly from a Node-side loop.
+    const scrollDeadline = Date.now() + 2000;
+    let keyboardScrollLeft = 0;
+    do {
+      keyboardScrollLeft = await tableRegion.evaluate(element => element.scrollLeft);
+      if (keyboardScrollLeft > 0) break;
+      await new Promise(resolve => setTimeout(resolve, 25));
+    } while (Date.now() < scrollDeadline);
+    assert(keyboardScrollLeft > 0, 'ArrowRight must actually scroll the focused data table, including without JavaScript.');
     await tableRegion.evaluate(element => { element.scrollLeft = element.scrollWidth; });
     const region = await tableRegion.boundingBox(), lastColumn = await table.locator('thead th').last().boundingBox();
     assert(lastColumn.x >= region.x - 1 && lastColumn.x + lastColumn.width <= region.x + region.width + 1, 'Horizontal scrolling reveals the final Sources column inside the table region.');
