@@ -100,12 +100,12 @@ jobs:
         run: |
           export CHROMIUM_PATH="$(command -v google-chrome)"
           test -n "$CHROMIUM_PATH"
+          node community-starter-pilot-browser.test.cjs
+          node plan-starter-discovery-browser.test.cjs
           node issue56-public-browser.test.cjs
           node shared-transfer-browser.test.cjs
           node student-scenarios-browser.test.cjs
           node campus-strategy-browser.test.cjs
-          node plan-starter-discovery-browser.test.cjs
-          node community-starter-pilot-browser.test.cjs
       - name: Save public screenshots
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
