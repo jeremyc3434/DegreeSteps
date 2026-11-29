@@ -191,7 +191,7 @@ async function runDevice(browser,device,viewport,events){
     assert.equal(await page.locator('.starter-choice-line').count(),0);pass('uncoded catalog identity and original quarter credits survive edits, acceptance, reload and reversal');
 
     await navigate(page,'/plan.html?starterSeed='+PARTIAL);
-    const bar=page.getByRole('progressbar',{name:'Degree requirements outlined'});assert.equal(await bar.getAttribute('aria-valuenow'),'76');assert.equal(await bar.getAttribute('aria-valuemax'),'120');
+    const bar=page.getByRole('progressbar',{name:'Course credits finished'});assert.equal(await bar.getAttribute('aria-valuenow'),'0');assert.match(await page.locator('#sheet-summary').innerText(),/76 of 120 .*outlined/);assert.equal(await bar.getAttribute('aria-valuemax'),'120');
     assert.match(await page.locator('#sheet-summary').innerText(),/44 .*requirements still to add/);assert.equal(await page.locator('.starter-choice-line').count(),0);
     assert.doesNotMatch(await page.locator('#sheet-summary').innerText(),/guaranteed|100% complete/i);pass('partial outline retains its 44 missing credits without inventing electives');
     await page.screenshot({path:path.join(OUTPUT,device+'-partial-overview.png'),fullPage:false});
@@ -202,7 +202,7 @@ async function runDevice(browser,device,viewport,events){
     assert.equal(await requirement(page,'christian-faith').locator('.starter-choice-line').count(),2);assert.equal(await requirement(page,'christian-faith').locator('[data-starter-action="course"]:not([data-choice])').count(),0);
     assert.equal((await budget(page)).plannedCredits,6);assert.equal((await budget(page)).acceptedCredits,0);pass('two explicit 3-credit courses fill one 6-credit requirement without an academic award');
 
-    await progress(page,'christian-faith',0,'finished');let current=await budget(page);assert.equal(current.acceptedCredits,0);assert.equal(current.reportedCredits,3);
+    await progress(page,'christian-faith',0,'finished');let current=await budget(page);assert.equal(current.acceptedCredits,0);assert.equal(current.reportedCredits,3);assert.equal(await page.getByRole('progressbar',{name:'Course credits finished'}).getAttribute('aria-valuenow'),'3');
     await progress(page,'christian-faith',0,'not-started');assert.equal((await budget(page)).reportedCredits,0);assert.match(await requirement(page,'christian-faith').locator('[data-starter-action="progress"]').first().innerText(),/Not started/);
     await progress(page,'christian-faith',0,'finished',true);current=await budget(page);assert.equal(current.acceptedCredits,3);assert.equal(current.reportedCredits,0);
     assert.equal(current.plannedCredits,3);pass('Finished is reversible and school acceptance remains a separate explicit record');
@@ -245,7 +245,7 @@ async function runDevice(browser,device,viewport,events){
     await responsive(page);await page.screenshot({path:path.join(OUTPUT,device+'-working-plan.png'),fullPage:false});await requirement(page,'christian-faith').screenshot({path:path.join(OUTPUT,device+'-grouped-courses.png')});
     assert.deepEqual(errors,[],'The actual worksheet journeys have no browser runtime errors.');
     events.push({device,journeys,privateAccountCopies:fixture.DB.sqlite.prepare('SELECT COUNT(*) AS n FROM portal_plans').get().n,publicStartingPoints:1,publicRevisions:2,remoteProviderCalls:0,browserErrors:errors});
-  }finally{await context.close();fixture.close();}
+  }catch(error){await page.screenshot({path:path.join(OUTPUT,device+'-failure.png'),fullPage:false}).catch(()=>{});throw error;}finally{await context.close();fixture.close();}
 }
 
 async function main(){
