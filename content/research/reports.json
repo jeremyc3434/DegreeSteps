@@ -1,0 +1,1072 @@
+{
+  "version": 1,
+  "reviewedOn": "2026-11-29",
+  "intro": "Data and policy analysis for people choosing a practical path through college. Explore the findings, see how they were calculated, and use them in your next decision.",
+  "reports": [
+    {
+      "id": "returning-to-college-2026",
+      "slug": "returning-to-college-2026",
+      "title": "Where adults return to college after stopping out",
+      "description": "Among under-65 students with some college but no credential who re-enrolled in 2024–25, 65.6% changed institutions. Our analysis turns that finding into a practical comparison of remaining degree requirements, price and study schedules.",
+      "publishedOn": "2026-11-29",
+      "updatedOn": "2026-11-29",
+      "reviewedOn": "2026-11-29",
+      "dataPeriod": "SCNC population as of July 31, 2024; re-enrollment during academic year 2024–25",
+      "category": "Returning to college",
+      "readingMinutes": 5,
+      "findings": [
+        {
+          "label": "Changed institutions among under-65 SCNC students who re-enrolled in 2024–25; calculated complement of 34.4%",
+          "value": 65.6,
+          "unit": "%",
+          "sourceId": "nsc-scnc-2026"
+        },
+        {
+          "label": "Working-age SCNC population, ages 18–64, at the start of 2024–25",
+          "value": "37.77 million",
+          "sourceId": "nsc-scnc-release-2026"
+        },
+        {
+          "label": "SCNC students who re-enrolled during 2024–25; an annual flow, distinct from the population estimate",
+          "value": "1.03 million",
+          "sourceId": "nsc-scnc-release-2026"
+        }
+      ],
+      "sections": [
+        {
+          "id": "returning-often-means-moving",
+          "title": "A return plan often involves a new institution",
+          "paragraphs": [
+            {
+              "text": "The National Student Clearinghouse Research Center’s November 2026 release puts the working-age population with some college but no credential at 37.77 million at the start of 2024–25. During that academic year, 1.03 million SCNC students re-enrolled. These are different measures: a population estimate and an annual enrollment flow. They describe a large planning need, rather than an individual student’s probability of returning.",
+              "sourceIds": [
+                "nsc-scnc-release-2026"
+              ]
+            },
+            {
+              "text": "Among the under-65 SCNC students who returned, 34.4% re-enrolled at their previous institution. Subtracting that share from 100 gives 65.6% who changed institutions. The chart compares destinations within the returning group; it does not divide all 37.77 million adults into these two categories. Nor does it establish that a new college produces a better result.",
+              "sourceIds": [
+                "nsc-scnc-2026",
+                "nsc-scnc-methods-2026"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "compare-remaining-work",
+          "title": "Compare the work remaining toward one specific degree",
+          "paragraphs": [
+            {
+              "text": "DegreeSteps’ decision framework starts with a single target: the degree and major the student now wants. A useful comparison asks each candidate college to map the same transcript against that target’s requirements. Record the remaining courses, prerequisites, residency requirements and any program admission conditions. A larger transfer-credit total can be less useful than a smaller total that satisfies more required courses. Historical federal research identifies credits that fail to transfer or count toward a degree as a potential source of additional expense.",
+              "sourceIds": [
+                "gao-transfer-2017"
+              ]
+            },
+            {
+              "text": "Consider a hypothetical student choosing between two colleges. College A accepts 60 prior credits and College B accepts 45. Those totals alone cannot settle the decision. If A leaves 18 required courses and B leaves 15, the next comparison is the actual course sequence and price of that remaining work. This example illustrates a planning question; it is not an observed outcome, a national average or a promise that either college will make a particular award."
+            }
+          ]
+        },
+        {
+          "id": "price-a-feasible-return",
+          "title": "Price a schedule the student can sustain",
+          "paragraphs": [
+            {
+              "text": "Next, build a term-by-term plan using a realistic study load. Ask when required courses run, whether prerequisite chains create gaps and whether the proposed format fits work and caregiving. A plan should name the next courses and their availability, rather than simply divide a remaining credit balance by an optimistic pace. The student can then see which assumptions require confirmation before enrollment."
+            },
+            {
+              "text": "Compare quoted tuition and required fees for that schedule, expected aid, books, travel or technology expenses, and any balance that affects access to records or enrollment. Keep confirmed amounts separate from estimates. Our suggested decision rule is to compare the affordable, feasible work remaining at each institution. The national destination split justifies investigating multiple options; the student's evaluated degree plan supplies the evidence for choosing among them."
+            }
+          ]
+        }
+      ],
+      "methods": [
+        {
+          "text": "This is DegreeSteps’ interpretation of selected published national findings, reviewed November 29, 2026. We collected no student records and conducted no outcome comparison. The downloadable dataset contains two curated facts/calculations used in the chart, rather than a reproduction of the full NSC workbook."
+        },
+        {
+          "text": "The dataset denominator is under-65 SCNC students who re-enrolled during 2024–25. The previous-institution share is reported as 34.4%; the changed-institution share is our calculation, 100 − 34.4 = 65.6%. Both use that same denominator. We retain one decimal place, so rounding in the reported input also carries into the complement.",
+          "sourceIds": [
+            "nsc-scnc-2026"
+          ]
+        },
+        {
+          "text": "NSC identifies this population using an enrollment record after January 1, 1993, no enrollment from January 1, 2023 through July 31, 2024, and no credential by July 31, 2024. Re-enrollment is measured in the following academic year. The report revised earlier population estimates after improved record linkage; we do not combine old and revised editions into a trend.",
+          "sourceIds": [
+            "nsc-scnc-methods-2026"
+          ]
+        }
+      ],
+      "limitations": [
+        {
+          "text": "The data period ends before publication: this is not a November 2026 count of returning students. NSC participation and historical coverage affect identification; credentials or enrollment outside participating institutions may be missed. The destination comparison does not measure credit acceptance, remaining requirements, individual costs or the causal effect of changing colleges.",
+          "sourceIds": [
+            "nsc-scnc-methods-2026",
+            "nsc-scnc-2026"
+          ]
+        },
+        {
+          "text": "The college comparison framework and two-college example are our analysis, not findings tested by NSC. A receiving institution’s evaluation and applicable catalog determine an individual credit award. A published transfer policy does not guarantee that particular credits satisfy a chosen major."
+        }
+      ],
+      "sources": [
+        {
+          "id": "nsc-scnc-2026",
+          "title": "Some College, No Credential Student Outcomes: 2026 Report for the Nation and the States",
+          "url": "https://nscresearchcenter.org/some-college-no-credential/",
+          "publisher": "National Student Clearinghouse Research Center",
+          "publishedOn": "2026-11-19",
+          "accessedOn": "2026-11-29"
+        },
+        {
+          "id": "nsc-scnc-release-2026",
+          "title": "Nearly One in Five Working-Age Americans Has Some College but No Credential",
+          "url": "https://www.studentclearinghouse.org/news/nearly-one-in-five-working-age-americans-has-some-college-but-no-credential/",
+          "publisher": "National Student Clearinghouse",
+          "publishedOn": "2026-11-19",
+          "accessedOn": "2026-11-29"
+        },
+        {
+          "id": "nsc-scnc-methods-2026",
+          "title": "Some College, No Credential: November 2026 Methodological Notes",
+          "url": "https://nscresearchcenter.org/wp-content/uploads/SCNC2026MethodologicalNotes.pdf",
+          "publisher": "National Student Clearinghouse Research Center",
+          "accessedOn": "2026-11-29"
+        },
+        {
+          "id": "gao-transfer-2017",
+          "title": "Higher Education: Students Need More Information to Help Reduce Challenges in Transferring College Credits (GAO-17-574)",
+          "url": "https://www.gao.gov/products/gao-17-574",
+          "publisher": "U.S. Government Accountability Office",
+          "publishedOn": "2017-08-14",
+          "accessedOn": "2026-11-29"
+        }
+      ],
+      "dataset": {
+        "id": "scnc-return-destinations-2024-25",
+        "title": "Institution destination among under-65 SCNC re-enrollees, 2024–25",
+        "description": "Two mutually exclusive destination shares among under-65 SCNC students who re-enrolled in 2024–25. Previous institution is reported by NSC; changed institution is calculated as its complement. These shares do not use the entire SCNC population as their denominator.",
+        "period": "Academic year 2024–25",
+        "temporalCoverage": "2024/2025",
+        "columns": [
+          {
+            "key": "destination",
+            "label": "Re-enrollment destination",
+            "type": "string"
+          },
+          {
+            "key": "share",
+            "label": "Share of re-enrollees",
+            "type": "number",
+            "unit": "%"
+          },
+          {
+            "key": "cohort",
+            "label": "Denominator / cohort",
+            "type": "string"
+          },
+          {
+            "key": "calculation",
+            "label": "Calculation or reported status",
+            "type": "string"
+          },
+          {
+            "key": "derived",
+            "label": "DegreeSteps calculation",
+            "type": "boolean"
+          },
+          {
+            "key": "sourceUrl",
+            "label": "Primary source URL",
+            "type": "string"
+          }
+        ],
+        "rows": [
+          {
+            "destination": "Previous institution",
+            "share": 34.4,
+            "cohort": "Under-65 SCNC students who re-enrolled in academic year 2024–25",
+            "calculation": "Reported by NSC; one decimal place",
+            "derived": false,
+            "sourceUrl": "https://nscresearchcenter.org/some-college-no-credential/",
+            "sourceIds": [
+              "nsc-scnc-2026",
+              "nsc-scnc-methods-2026"
+            ]
+          },
+          {
+            "destination": "Changed institution (calculated)",
+            "share": 65.6,
+            "cohort": "Under-65 SCNC students who re-enrolled in academic year 2024–25",
+            "calculation": "100 − 34.4 = 65.6%; complement of reported previous-institution share; retains source rounding",
+            "derived": true,
+            "sourceUrl": "https://nscresearchcenter.org/some-college-no-credential/",
+            "sourceIds": [
+              "nsc-scnc-2026",
+              "nsc-scnc-methods-2026"
+            ]
+          }
+        ],
+        "chart": {
+          "type": "bar",
+          "labelKey": "destination",
+          "valueKey": "share",
+          "title": "Where returning students re-enrolled",
+          "description": "Shares of the same under-65 SCNC re-enrollee group in 2024–25. The changed-institution share is calculated as 100% minus the reported 34.4% previous-institution share.",
+          "unit": "%",
+          "max": 100
+        }
+      }
+    },
+    {
+      "id": "community-college-transfer-outcomes-2026",
+      "slug": "community-college-transfer-outcomes-2026",
+      "title": "Two checkpoints on the community college path to a bachelor’s degree",
+      "description": "For first-time-ever community college entrants in fall 2018, 31.6% transferred to a four-year college within six years. We separate reaching transfer from completing a bachelor’s and explain why the denominator changes the story.",
+      "publishedOn": "2026-11-29",
+      "updatedOn": "2026-11-29",
+      "reviewedOn": "2026-11-29",
+      "dataPeriod": "Fall 2018 community college entrants followed for six years; separately, 2018–19 entering transfer students followed for six years after transfer",
+      "category": "Transfer outcomes",
+      "readingMinutes": 5,
+      "findings": [
+        {
+          "label": "Transferred to a four-year institution within six years of community college entry; first-time-ever fall 2018 entrants",
+          "value": 31.6,
+          "unit": "%",
+          "sourceId": "nsc-tracking-transfer-2026"
+        },
+        {
+          "label": "Bachelor’s completion within the same six-year entry window; calculated share of that original cohort",
+          "value": 15.4,
+          "unit": "%",
+          "sourceId": "nsc-tracking-transfer-2026"
+        },
+        {
+          "label": "Bachelor’s completion among the students who transferred, within six years of initial community college entry; a conditional rate",
+          "value": 48.7,
+          "unit": "%",
+          "sourceId": "nsc-tracking-transfer-2026"
+        }
+      ],
+      "sections": [
+        {
+          "id": "two-distinct-checkpoints",
+          "title": "Getting to transfer and completing afterward are separate questions",
+          "paragraphs": [
+            {
+              "text": "The National Student Clearinghouse Research Center’s March 2026 update follows fall 2018 entrants. First-time-ever community college entrants had a six-year transfer rate of 31.6%; 48.7% of those transfers completed a bachelor’s within the same entry window. DegreeSteps calculates 31.6 × 48.7 ÷ 100 = 15.3892%, rounded to 15.4% of original entrants.",
+              "sourceIds": [
+                "nsc-tracking-transfer-2026"
+              ]
+            },
+            {
+              "text": "Our chart follows a hypothetical group of 100 original entrants through those nested outcomes. Its bars are not three disjoint destinations: students who complete a bachelor’s are included among those who transferred. The 100-student base makes the denominator visible; it is not an actual sample of 100 people. The calculation should be read as a rounded representation of the published national shares."
+            }
+          ]
+        },
+        {
+          "id": "a-different-clock",
+          "title": "A post-transfer rate answers a different question",
+          "paragraphs": [
+            {
+              "text": "For a separate group entering public four-year institutions after community college transfer in 2018–19, NSC reports 71.2% bachelor’s completion within six years after transfer. That group had already transferred and its clock starts after transfer. Its rate cannot replace the chart’s conditional 48.7% or establish a causal effect of destination choice.",
+              "sourceIds": [
+                "nsc-tracking-transfer-2026"
+              ]
+            },
+            {
+              "text": "A student asking about a potential destination should therefore request two pieces of information: who is included in the advertised outcome, and when follow-up begins. An attractive rate can be accurate while answering a different question from the one the student has. For our comparison framework, transfer-entry outcomes inform the destination question; outcomes from initial community college entry describe the broader pathway."
+            }
+          ]
+        },
+        {
+          "id": "plan-for-both-checkpoints",
+          "title": "Build a plan that addresses both checkpoints",
+          "paragraphs": [
+            {
+              "text": "For someone pursuing a bachelor’s, DegreeSteps’ first planning checkpoint is a feasible transfer route. Identify the intended major and likely receiving institution, then check the receiving program’s admission requirements, prerequisite sequence and applicable transfer agreement. Request a course-level map before adding courses simply to raise the credit total. This is a proposed planning process, not an intervention evaluated by the national report."
+            },
+            {
+              "text": "The second checkpoint is the remaining degree after transfer. Suppose a student expects to arrive with 60 accepted credits. A workable budget still needs the actual remaining requirements, course availability, residency obligations, aid eligibility and a sustainable study load. Accepted credits can count differently toward a degree. GAO’s historical work identifies additional expense when students repeat credits that do not transfer or satisfy requirements; it does not supply a current credit-loss rate for this cohort.",
+              "sourceIds": [
+                "gao-transfer-2017"
+              ]
+            },
+            {
+              "text": "The practical use of the funnel is to expose questions a tuition-only comparison misses. It does not decide whether community college is the right starting point for a particular person. Its value is keeping the whole intended route visible: getting admitted to the destination, carrying useful coursework forward and financing the remaining program. Each assumption can then be checked against a named program’s current rules."
+            }
+          ]
+        }
+      ],
+      "methods": [
+        {
+          "text": "All chart rows use first-time-ever fall 2018 community college entrants and six years from initial entry. The normalized base is 100%; transfer is reported at 31.6%. Bachelor’s completion is calculated as 31.6 × 48.7 ÷ 100 = 15.3892%, rounded to 15.4%. Rounding in both inputs affects the result.",
+          "sourceIds": [
+            "nsc-tracking-transfer-2026"
+          ]
+        },
+        {
+          "text": "The dataset contains our small curated selection and calculation, not student-level data or the complete NSC data product. The nested bars must not be summed. The conditional 48.7% and separately defined 71.2% are explained in prose rather than plotted against the original cohort."
+        }
+      ],
+      "limitations": [
+        {
+          "text": "The data are historical despite the 2026 publication. Prior-dual-enrollment students are excluded from this chart. The cohort is not restricted to people seeking a bachelor’s; completion after the six-year window is not displayed.",
+          "sourceIds": [
+            "nsc-tracking-transfer-2026"
+          ]
+        },
+        {
+          "text": "These descriptive rates do not establish why students did or did not transfer or complete. They do not isolate the effects of costs, advising, credit loss, work schedules or destination choice. Our original-cohort completion estimate inherits rounding in both reported inputs; it is not a separately reported NSC estimate."
+        }
+      ],
+      "sources": [
+        {
+          "id": "nsc-tracking-transfer-2026",
+          "title": "Tracking Transfer: Measures of Effectiveness in Helping Community College Students to Complete Bachelor’s Degrees (March 18, 2026 update)",
+          "url": "https://nscresearchcenter.org/tracking-transfer/",
+          "publisher": "National Student Clearinghouse Research Center",
+          "publishedOn": "2026-03-18",
+          "accessedOn": "2026-11-29"
+        },
+        {
+          "id": "gao-transfer-2017",
+          "title": "Higher Education: Students Need More Information to Help Reduce Challenges in Transferring College Credits (GAO-17-574)",
+          "url": "https://www.gao.gov/products/gao-17-574",
+          "publisher": "U.S. Government Accountability Office",
+          "publishedOn": "2017-08-14",
+          "accessedOn": "2026-11-29"
+        }
+      ],
+      "dataset": {
+        "id": "community-college-transfer-funnel-fall-2018",
+        "title": "Nested six-year outcomes per 100 first-time-ever fall 2018 community college entrants",
+        "description": "All rows use the original first-time-ever fall 2018 entering cohort and a six-year clock from community college entry. The base is normalized and bachelor’s completion is calculated from rounded reported rates. Outcomes overlap; do not add the rows.",
+        "period": "Fall 2018 entry, six-year follow-up",
+        "temporalCoverage": "2018/2024",
+        "columns": [
+          {
+            "key": "stage",
+            "label": "Nested cohort / outcome",
+            "type": "string"
+          },
+          {
+            "key": "share",
+            "label": "Share of original entrants",
+            "type": "number",
+            "unit": "%"
+          },
+          {
+            "key": "cohort",
+            "label": "Denominator / cohort",
+            "type": "string"
+          },
+          {
+            "key": "calculation",
+            "label": "Calculation or reported status",
+            "type": "string"
+          },
+          {
+            "key": "derived",
+            "label": "DegreeSteps calculation",
+            "type": "boolean"
+          },
+          {
+            "key": "sourceUrl",
+            "label": "Primary source URL",
+            "type": "string"
+          }
+        ],
+        "rows": [
+          {
+            "stage": "Original entrants (normalized base)",
+            "share": 100,
+            "cohort": "First-time-ever fall 2018 community college entrants; six years from entry",
+            "calculation": "Original cohort normalized to 100%; not an observed count of 100 students",
+            "derived": true,
+            "sourceUrl": "https://nscresearchcenter.org/tracking-transfer/",
+            "sourceIds": [
+              "nsc-tracking-transfer-2026"
+            ]
+          },
+          {
+            "stage": "Transferred to a four-year institution",
+            "share": 31.6,
+            "cohort": "First-time-ever fall 2018 community college entrants; six years from entry",
+            "calculation": "Reported share of original cohort; one decimal place",
+            "derived": false,
+            "sourceUrl": "https://nscresearchcenter.org/tracking-transfer/",
+            "sourceIds": [
+              "nsc-tracking-transfer-2026"
+            ]
+          },
+          {
+            "stage": "Completed a bachelor’s (calculated)",
+            "share": 15.4,
+            "cohort": "First-time-ever fall 2018 community college entrants; six years from entry",
+            "calculation": "31.6 × 48.7 ÷ 100 = 15.3892%; rounded to one decimal; inherits rounding in both reported inputs",
+            "derived": true,
+            "sourceUrl": "https://nscresearchcenter.org/tracking-transfer/",
+            "sourceIds": [
+              "nsc-tracking-transfer-2026"
+            ]
+          }
+        ],
+        "chart": {
+          "type": "bar",
+          "labelKey": "stage",
+          "valueKey": "share",
+          "title": "A transfer pathway, using one starting group and one clock",
+          "description": "Nested outcomes per 100 original entrants, within six years of community college entry. Bachelor’s completion is calculated from the two published rates and rounded. These overlapping bars must not be added.",
+          "unit": "%",
+          "max": 100
+        }
+      }
+    },
+    {
+      "id": "transfer-policy-caps-2026",
+      "slug": "transfer-credit-limits-2026",
+      "title": "Transfer limits: why 90 credits can mean different things",
+      "description": "An original, source-linked comparison of six selected colleges shows how overall transfer limits, source categories and residency rules interact.",
+      "publishedOn": "2026-11-29",
+      "updatedOn": "2026-11-29",
+      "dataPeriod": "Official policies reviewed November 18–29, 2026; catalog scopes vary by row.",
+      "category": "Credit portability",
+      "readingMinutes": 6,
+      "findings": [
+        {
+          "label": "Selected institutions",
+          "value": 6,
+          "sourceIds": [
+            "apu-transfer-policy",
+            "champlain-catalog-policy",
+            "liberty-online-policy",
+            "tesu-residency-policy",
+            "umgc-degree-policy",
+            "wgu-november-catalog"
+          ]
+        },
+        {
+          "label": "APU nontraditional ceiling within its overall allowance",
+          "value": 60,
+          "unit": "semester credits",
+          "sourceId": "apu-transfer-policy"
+        },
+        {
+          "label": "TESU combined noncollegiate ceiling under either shown residency option",
+          "value": 90,
+          "unit": "semester credits",
+          "sourceId": "tesu-noncollegiate-policy"
+        }
+      ],
+      "sections": [
+        {
+          "id": "three-checks",
+          "title": "A transfer ceiling answers only one question",
+          "paragraphs": [
+            {
+              "text": "A published transfer maximum sets an outer limit. A credit source must also qualify under the institution’s rules, and an accepted course must fit the requirements of the chosen degree. Our comparison of six selected institutions documents how those checks differ. It measures published policy, not student outcomes or how much credit any individual will receive.",
+              "sourceIds": [
+                "apu-transfer-policy",
+                "champlain-catalog-policy",
+                "umgc-degree-policy",
+                "wgu-november-catalog"
+              ]
+            },
+            {
+              "text": "The dataset contains seven policy options because TESU’s standard residency and Edison Accelerate fee option have different institutional coursework requirements. These are alternative options at one institution, not separate colleges.",
+              "sourceIds": [
+                "tesu-residency-policy",
+                "tesu-accelerate-policy"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "source-categories",
+          "title": "The credit category can change the limit",
+          "paragraphs": [
+            {
+              "text": "American Public University lists a 90-credit bachelor’s transfer maximum that includes no more than 60 nontraditional credits. Its definition includes assessment, competency testing, prior learning, military occupations and industry training. A student cannot treat the 90-credit headline as permission to bring 90 credits from that category.",
+              "sourceIds": [
+                "apu-transfer-policy"
+              ]
+            },
+            {
+              "text": "Champlain College Online combines direct transfer and prior learning assessment within a 90-credit bachelor’s maximum. Examination programs such as CLEP and AP have a separate 60-credit limit. Its catalog includes alternative course providers among prior learning options, so a limit on examinations should not be relabeled as a limit on every alternative course.",
+              "sourceIds": [
+                "champlain-catalog-policy"
+              ]
+            },
+            {
+              "text": "UMGC’s 90-credit bachelor’s maximum combines all external sources. ACE/NCCRS evaluated noncollegiate learning may qualify when applicable to the degree, but source recognition does not promise an individually usable 90-credit basket.",
+              "sourceIds": [
+                "umgc-degree-policy",
+                "umgc-noncollegiate-policy"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "residency",
+          "title": "Institutional coursework and the major still matter",
+          "paragraphs": [
+            {
+              "text": "For the scoped 120-credit Liberty History B.S. online degree, a 25% institutional degree requirement leaves a derived overall outside-credit bound of 90 credits. The separate 25% major residency rule can constrain where transferred courses apply. The number of major credits depends on the exact degree ledger.",
+              "sourceIds": [
+                "liberty-online-policy",
+                "liberty-history-catalog"
+              ]
+            },
+            {
+              "text": "UMGC requires at least 30 credits at UMGC and at least 15 upper-level credits there. Half the major must also be completed at UMGC, with named exceptions for Applied Technology and General Studies. These requirements remain relevant even when prior credit qualifies under the all-sources ceiling.",
+              "sourceIds": [
+                "umgc-degree-policy"
+              ]
+            },
+            {
+              "text": "Champlain’s catalog explicitly requires 30 credits at the institution. Its admissions transfer page places a 15-hour upper-level major requirement under the heading about credits completed at Champlain. Both sources belong beside a comparison of overall transfer limits.",
+              "sourceIds": [
+                "champlain-catalog-policy",
+                "champlain-transfer-policy"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tesu-options",
+          "title": "TESU shows why a policy option needs its own row",
+          "paragraphs": [
+            {
+              "text": "TESU’s standard nonmilitary residency requires 15 credits in specified university course formats. For the 120-credit Accounting degree, subtracting 15 produces a 105-credit theoretical outside-credit bound. This is our calculation from residency and degree size, not a promise that 105 credits will transfer or satisfy the degree.",
+              "sourceIds": [
+                "tesu-residency-policy",
+                "tesu-accounting-catalog"
+              ]
+            },
+            {
+              "text": "The published $3,468 Edison Accelerate fee reduces credit hour residency to six required credits, SOS-1100 and the capstone. Subtracting six from 120 produces a different theoretical bound of 114. Other degree policies remain in force, including the combined 90-credit noncollegiate limit. The 114-credit figure therefore requires an eligible mixture of credit; it does not describe 114 Sophia, Study.com or ACE credits.",
+              "sourceIds": [
+                "tesu-accelerate-policy",
+                "tesu-noncollegiate-policy",
+                "tesu-accounting-catalog"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "wgu-units",
+          "title": "WGU’s percentage needs program and unit context",
+          "paragraphs": [
+            {
+              "text": "WGU’s November 2026 catalog publishes an overall transfer ceiling of 75% and states that the maximum is determined on a programmatic basis. The residency handbook also requires at least 25% of degree CUs earned in the active program, in addition to required capstone courses or clinicals. The scoped Business Management curriculum is 110 competency units and includes a four-CU capstone.",
+              "sourceIds": [
+                "wgu-november-catalog",
+                "wgu-residency-policy"
+              ]
+            },
+            {
+              "text": "We retain WGU’s competency units as their own receiving unit. Its chart value is the published percentage, not an assertion that 75% is attainable for this program or that a WGU CU has the same workload or transfer treatment as a semester credit elsewhere. Absolute WGU maximum and institutional minimum quantities are left unreported.",
+              "sourceIds": [
+                "wgu-november-catalog",
+                "wgu-residency-policy"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "use-the-data",
+          "title": "Use the policy comparison to frame an evaluation",
+          "paragraphs": [
+            {
+              "text": "The practical questions are specific: Which catalog and delivery mode apply? Which source category covers the credit? Which requirements can each course meet? What institutional, major, level, grade and timing rules still apply? The linked sources and scope fields make those questions visible; the institution’s own evaluation decides the award.",
+              "sourceIds": [
+                "apu-transfer-policy",
+                "champlain-transfer-policy",
+                "liberty-online-policy",
+                "tesu-accelerate-policy",
+                "umgc-degree-policy",
+                "wgu-november-catalog"
+              ]
+            }
+          ]
+        }
+      ],
+      "methods": [
+        {
+          "text": "DegreeSteps compared six institutions already present in its research library. This is a purposive convenience sample, not a representative sample of U.S. higher education, and the rows are displayed alphabetically rather than ranked."
+        },
+        {
+          "text": "Each row preserves a program or policy scope, catalog context, modality, receiving credit unit, official source URLs, review date, conditions and the fields derived by calculation. TESU has two mutually alternative policy rows."
+        },
+        {
+          "text": "Overall percentages divide the scoped outside-credit ceiling by the reference degree total, except WGU, where the catalog supplies the percentage directly. The chart compares nominal policy ceilings only. It does not measure applicable credits, course workload, savings, speed or educational quality."
+        },
+        {
+          "text": "For APU, the 30-credit institutional lower bound is calculated from the 120-credit degree and 90-credit transfer maximum. Liberty’s 90-credit bound is calculated from its 25% degree residency requirement. TESU’s 105- and 114-credit bounds are calculated from its two residency options. Derived bounds are labeled in the dataset.",
+          "sourceIds": [
+            "apu-transfer-policy",
+            "apu-communication-catalog",
+            "liberty-online-policy",
+            "liberty-history-catalog",
+            "tesu-residency-policy",
+            "tesu-accelerate-policy",
+            "tesu-accounting-catalog"
+          ]
+        },
+        {
+          "text": "Source evidence includes retained official page extracts and source-bound catalog reviews from November 2026. TESU’s residency, Edison Accelerate and noncollegiate policy pages, and WGU’s November catalog, were opened again on November 29. A source’s earlier review date is retained when only its saved extract was read."
+        },
+        {
+          "text": "No draft course equivalencies, optimized baseline coverage, private student records, inferred acceptance rates or enrollment outcomes contribute to this report."
+        }
+      ],
+      "limitations": [
+        {
+          "text": "A ceiling is not an individual award and does not establish that enough applicable courses exist to reach it. Source eligibility, course equivalency and degree placement remain separate."
+        },
+        {
+          "text": "Several rows illustrate an overall school policy through a named 120-credit degree. Specialized programs, military benefits, foreign credit, prior catalog rights, graduate degrees and other exceptions can have different rules."
+        },
+        {
+          "text": "The TESU catalog reviewed for Accounting does not identify a numbered academic-year edition. Its scope is recorded as current catalog rather than assigning a year from the review date.",
+          "sourceIds": [
+            "tesu-accounting-catalog"
+          ]
+        },
+        {
+          "text": "A blank source-category limit means this review did not establish a separate numeric ceiling; it does not mean unlimited credit. Blank WGU absolute quantities mean not reported, not zero."
+        },
+        {
+          "text": "The six institutions were selected from DegreeSteps’ existing research coverage. Neither counts nor percentages in this sample support national prevalence claims or a school ranking."
+        },
+        {
+          "text": "Policies can change after the source review date. The dataset is a dated policy snapshot and contains no verified student transfer outcomes, complete degree prices or completion-time estimates."
+        }
+      ],
+      "sources": [
+        {
+          "id": "apu-transfer-policy",
+          "title": "American Public University transfer credit limits",
+          "url": "https://www.apu.apus.edu/admissions/transfer-credit/",
+          "publisher": "American Public University",
+          "accessedOn": "2026-11-23"
+        },
+        {
+          "id": "apu-communication-catalog",
+          "title": "B.A. Communication: current undergraduate curriculum",
+          "url": "https://catalog.apus.edu/apu/academic-programs/bachelors/bachelor-arts-communication/",
+          "publisher": "American Public University",
+          "accessedOn": "2026-11-23"
+        },
+        {
+          "id": "umgc-degree-policy",
+          "title": "2026–2027 catalog: transfer limits and bachelor’s degree requirements",
+          "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf",
+          "publisher": "University of Maryland Global Campus",
+          "accessedOn": "2026-11-26"
+        },
+        {
+          "id": "umgc-noncollegiate-policy",
+          "title": "2026–2027 catalog: noncollegiate courses and training, page 20",
+          "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#page=20",
+          "publisher": "University of Maryland Global Campus",
+          "accessedOn": "2026-11-26"
+        },
+        {
+          "id": "champlain-catalog-policy",
+          "title": "2026–2027 online undergraduate catalog: academic policies",
+          "url": "https://catalog.champlain.edu/content.php?catoid=71&navoid=2026",
+          "publisher": "Champlain College Online",
+          "accessedOn": "2026-11-26"
+        },
+        {
+          "id": "champlain-transfer-policy",
+          "title": "Transfer Credit Options: institutional coursework requirements",
+          "url": "https://online.champlain.edu/admission/transfer-credit-options",
+          "publisher": "Champlain College Online",
+          "accessedOn": "2026-11-23"
+        },
+        {
+          "id": "champlain-prior-learning-policy",
+          "title": "Credit for Prior Learning and Experience",
+          "url": "https://online.champlain.edu/admission/prior-learning-experience-credit",
+          "publisher": "Champlain College Online",
+          "accessedOn": "2026-11-26"
+        },
+        {
+          "id": "liberty-online-policy",
+          "title": "2026–2027 online undergraduate academic information and policies",
+          "url": "https://catalog.liberty.edu/undergraduate/academic-support/academic-information-policies-online-program/",
+          "publisher": "Liberty University",
+          "accessedOn": "2026-11-24"
+        },
+        {
+          "id": "liberty-history-catalog",
+          "title": "History B.S. online: 2026–2027 degree requirements",
+          "url": "https://catalog.liberty.edu/undergraduate/colleges-schools/arts-sciences/history-ba-bs/history-bs-online/",
+          "publisher": "Liberty University",
+          "accessedOn": "2026-11-24"
+        },
+        {
+          "id": "tesu-residency-policy",
+          "title": "Current undergraduate catalog: Residency Requirements",
+          "url": "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/university-policies-and-procedures/undergraduate-academic-policies/enrollment/residency-requirements",
+          "publisher": "Thomas Edison State University",
+          "accessedOn": "2026-11-29"
+        },
+        {
+          "id": "tesu-accelerate-policy",
+          "title": "Edison Accelerate: fee, six required credits and conditions",
+          "url": "https://www.tesu.edu/tuition-financial-aid/tuition-fees/university-fees/edison-accelerate.php",
+          "publisher": "Thomas Edison State University",
+          "accessedOn": "2026-11-29"
+        },
+        {
+          "id": "tesu-noncollegiate-policy",
+          "title": "Transfer Credit Policy FAQs: combined noncollegiate credit limit",
+          "url": "https://www.tesu.edu/admissions/faqs/transfer-credits.php",
+          "publisher": "Thomas Edison State University",
+          "accessedOn": "2026-11-29"
+        },
+        {
+          "id": "tesu-accounting-catalog",
+          "title": "Current B.S.B.A. in Accounting degree requirements",
+          "url": "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bsba-in-accounting/",
+          "publisher": "Thomas Edison State University",
+          "accessedOn": "2026-11-18"
+        },
+        {
+          "id": "wgu-november-catalog",
+          "title": "November 2026 Institutional Catalog: transfer policy and Business Management curriculum",
+          "url": "https://www.wgu.edu/content/dam/wgu-65-assets/western-governors/documents/institutional-catalog/2026/WGU%20Institutional%20Catalog%20-%20November%202026.pdf",
+          "publisher": "Western Governors University",
+          "accessedOn": "2026-11-29"
+        },
+        {
+          "id": "wgu-residency-policy",
+          "title": "Residency Requirements and Credentialing: active program and capstone requirements",
+          "url": "https://cm.wgu.edu/t5/WGU-Student-Policy-Handbook/2-1-11-Residency-Requirements-and-Credentialing/ta-p/23797",
+          "publisher": "Western Governors University",
+          "accessedOn": "2026-11-26"
+        }
+      ],
+      "dataset": {
+        "id": "selected-transfer-policy-options-2026-11",
+        "title": "Selected transfer and residency policy options, November 2026",
+        "description": "Seven scoped policy options at six selected institutions. Ceilings are conditional, some quantities are calculated, and no row establishes an individual transfer award.",
+        "period": "November 2026",
+        "temporalCoverage": "2026-11-18/2026-11-29",
+        "columns": [
+          {
+            "key": "institution",
+            "label": "Institution",
+            "type": "string"
+          },
+          {
+            "key": "policyOption",
+            "label": "Policy option",
+            "type": "string"
+          },
+          {
+            "key": "programScope",
+            "label": "Program scope",
+            "type": "string"
+          },
+          {
+            "key": "catalogScope",
+            "label": "Catalog or effective scope",
+            "type": "string"
+          },
+          {
+            "key": "modality",
+            "label": "Modality",
+            "type": "string"
+          },
+          {
+            "key": "creditUnit",
+            "label": "Receiving credit unit",
+            "type": "string"
+          },
+          {
+            "key": "degreeUnits",
+            "label": "Degree total in receiving units",
+            "type": "number",
+            "unit": "receiving units",
+            "nullable": true
+          },
+          {
+            "key": "overallMaxUnits",
+            "label": "Overall outside credit ceiling in receiving units",
+            "type": "number",
+            "unit": "receiving units",
+            "nullable": true
+          },
+          {
+            "key": "overallMaxPercent",
+            "label": "Overall outside credit ceiling as share of scoped degree",
+            "type": "number",
+            "unit": "percent"
+          },
+          {
+            "key": "minimumInstitutionUnits",
+            "label": "Minimum institutional units",
+            "type": "number",
+            "unit": "receiving units",
+            "nullable": true
+          },
+          {
+            "key": "minimumInstitutionRule",
+            "label": "Institutional coursework rule",
+            "type": "string"
+          },
+          {
+            "key": "sourceSpecificMaxUnits",
+            "label": "Confirmed source category ceiling",
+            "type": "number",
+            "unit": "receiving units",
+            "nullable": true
+          },
+          {
+            "key": "sourceSpecificCategory",
+            "label": "Source category covered by category ceiling",
+            "type": "string"
+          },
+          {
+            "key": "sourceSpecificRule",
+            "label": "Source category and applicability rule",
+            "type": "string"
+          },
+          {
+            "key": "derivedFields",
+            "label": "Fields calculated for this report",
+            "type": "string"
+          },
+          {
+            "key": "calculation",
+            "label": "Calculation or normalization",
+            "type": "string"
+          },
+          {
+            "key": "conditions",
+            "label": "Conditions and exclusions",
+            "type": "string"
+          },
+          {
+            "key": "sourceUrl",
+            "label": "Primary official policy URL",
+            "type": "string"
+          },
+          {
+            "key": "additionalSourceUrls",
+            "label": "Additional official source URLs",
+            "type": "string"
+          },
+          {
+            "key": "reviewedOn",
+            "label": "Source review date",
+            "type": "string"
+          }
+        ],
+        "rows": [
+          {
+            "institution": "American Public University",
+            "policyOption": "American Public University — Bachelor’s transfer policy",
+            "programScope": "B.A. Communication; 120 semester hours",
+            "catalogScope": "2026–2027 catalog; transfer policy reviewed November 23, 2026",
+            "modality": "Online",
+            "creditUnit": "semester credit",
+            "degreeUnits": 120,
+            "overallMaxUnits": 90,
+            "overallMaxPercent": 75,
+            "minimumInstitutionUnits": 30,
+            "minimumInstitutionRule": "At least 30 of this 120-credit degree remain outside the 90-credit transfer allowance; derived lower bound.",
+            "sourceSpecificMaxUnits": 60,
+            "sourceSpecificCategory": "Nontraditional credit",
+            "sourceSpecificRule": "Up to 60 nontraditional credits within the 90-credit overall maximum. Nontraditional includes assessment, competency testing, prior learning, military occupations and industry training.",
+            "derivedFields": "minimumInstitutionUnits; overallMaxPercent",
+            "calculation": "120 − 90 = 30; 90 / 120 × 100 = 75%.",
+            "conditions": "The institution evaluates each course and its applicability. A 90-credit overall allowance does not establish a 90-credit ACE or other nontraditional allowance.",
+            "sourceUrl": "https://www.apu.apus.edu/admissions/transfer-credit/",
+            "additionalSourceUrls": "https://catalog.apus.edu/apu/academic-programs/bachelors/bachelor-arts-communication/",
+            "reviewedOn": "2026-11-23",
+            "sourceIds": [
+              "apu-transfer-policy",
+              "apu-communication-catalog"
+            ]
+          },
+          {
+            "institution": "Champlain College Online",
+            "policyOption": "Champlain College Online — Bachelor’s transfer and PLA policy",
+            "programScope": "Online bachelor’s programs requiring at least 120 credits",
+            "catalogScope": "2026–2027 online undergraduate catalog",
+            "modality": "Online",
+            "creditUnit": "semester credit",
+            "degreeUnits": 120,
+            "overallMaxUnits": 90,
+            "overallMaxPercent": 75,
+            "minimumInstitutionUnits": 30,
+            "minimumInstitutionRule": "30 credits must be earned at Champlain; its admissions page places the 15 upper-level major credit rule under institutional coursework requirements.",
+            "sourceSpecificMaxUnits": 60,
+            "sourceSpecificCategory": "Examination programs, such as CLEP and AP",
+            "sourceSpecificRule": "Direct transfer and PLA share a 90-credit maximum. Examination programs have a separate 60-credit bachelor’s ceiling. Alternative course providers are included in PLA.",
+            "derivedFields": "overallMaxPercent",
+            "calculation": "90 / 120 × 100 = 75% for the 120-credit reference degree.",
+            "conditions": "Course equivalency remains at the College’s discretion. Sophia and Study.com coursework completed after enrollment may not be considered. The 15-credit location is supported by the admissions page heading; the catalog states the 30-credit institutional minimum explicitly.",
+            "sourceUrl": "https://catalog.champlain.edu/content.php?catoid=71&navoid=2026",
+            "additionalSourceUrls": "https://online.champlain.edu/admission/transfer-credit-options | https://online.champlain.edu/admission/prior-learning-experience-credit",
+            "reviewedOn": "2026-11-26",
+            "sourceIds": [
+              "champlain-catalog-policy",
+              "champlain-transfer-policy",
+              "champlain-prior-learning-policy"
+            ]
+          },
+          {
+            "institution": "Liberty University",
+            "policyOption": "Liberty University — Standard online bachelor’s policy",
+            "programScope": "History B.S. online; 120 semester credits",
+            "catalogScope": "2026–2027 undergraduate catalog; standard nonmilitary policy",
+            "modality": "Online",
+            "creditUnit": "semester credit",
+            "degreeUnits": 120,
+            "overallMaxUnits": 90,
+            "overallMaxPercent": 75,
+            "minimumInstitutionUnits": 30,
+            "minimumInstitutionRule": "25% of the degree and 25% of the major must be completed through Liberty; the exact degree may specify additional requirements.",
+            "sourceSpecificMaxUnits": null,
+            "sourceSpecificCategory": "No separate aggregate alternative credit ceiling established",
+            "sourceSpecificRule": "ACE guidance and faculty review support consideration of other online provider learning. This review does not establish a separate numeric ACE or alternative credit allowance.",
+            "derivedFields": "overallMaxUnits; overallMaxPercent",
+            "calculation": "120 − (0.25 × 120) = 90; 90 / 120 × 100 = 75%.",
+            "conditions": "Major residency, required courses, grades and exact course applicability remain separate. Military academic benefits and degree-specific exceptions are outside this standard policy row.",
+            "sourceUrl": "https://catalog.liberty.edu/undergraduate/academic-support/academic-information-policies-online-program/",
+            "additionalSourceUrls": "https://catalog.liberty.edu/undergraduate/colleges-schools/arts-sciences/history-ba-bs/history-bs-online/",
+            "reviewedOn": "2026-11-24",
+            "sourceIds": [
+              "liberty-online-policy",
+              "liberty-history-catalog"
+            ]
+          },
+          {
+            "institution": "Thomas Edison State University",
+            "policyOption": "Thomas Edison State University — Standard nonmilitary residency",
+            "programScope": "B.S.B.A. Accounting; 120 semester credits",
+            "catalogScope": "Current undergraduate catalog; numbered catalog year not established by the source review",
+            "modality": "Online",
+            "creditUnit": "semester credit",
+            "degreeUnits": 120,
+            "overallMaxUnits": 105,
+            "overallMaxPercent": 87.5,
+            "minimumInstitutionUnits": 15,
+            "minimumInstitutionRule": "15 credits through eligible TESU Accelerated, Online, Guided Study or e-Pack courses under standard nonmilitary Per Credit or Full-Time Flat-Rate tuition plans.",
+            "sourceSpecificMaxUnits": 90,
+            "sourceSpecificCategory": "Combined noncollegiate credit",
+            "sourceSpecificRule": "90 credits combined from noncollegiate sources, including ACE/NCCRS recommendations, training and specified examinations; not a separate allowance per provider.",
+            "derivedFields": "overallMaxUnits; overallMaxPercent",
+            "calculation": "120 − 15 = 105; 105 / 120 × 100 = 87.5%.",
+            "conditions": "105 is a residency-derived upper bound, not a guarantee of accepted or applicable credit. Military and foreign-credit residency rules differ. Required TESU coursework and degree requirements still apply.",
+            "sourceUrl": "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/university-policies-and-procedures/undergraduate-academic-policies/enrollment/residency-requirements",
+            "additionalSourceUrls": "https://www.tesu.edu/admissions/faqs/transfer-credits.php | https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bsba-in-accounting/",
+            "reviewedOn": "2026-11-29",
+            "sourceIds": [
+              "tesu-residency-policy",
+              "tesu-noncollegiate-policy",
+              "tesu-accounting-catalog"
+            ]
+          },
+          {
+            "institution": "Thomas Edison State University",
+            "policyOption": "Thomas Edison State University — Edison Accelerate residency fee option",
+            "programScope": "B.S.B.A. Accounting; 120 semester credits; eligible fee option",
+            "catalogScope": "Current residency policy; published fee effective August 2026",
+            "modality": "Online",
+            "creditUnit": "semester credit",
+            "degreeUnits": 120,
+            "overallMaxUnits": 114,
+            "overallMaxPercent": 95,
+            "minimumInstitutionUnits": 6,
+            "minimumInstitutionRule": "The published $3,468 fee reduces credit hour residency to six required credits: SOS-1100 and the capstone.",
+            "sourceSpecificMaxUnits": 90,
+            "sourceSpecificCategory": "Combined noncollegiate credit",
+            "sourceSpecificRule": "The same combined 90-credit noncollegiate ceiling applies. The fee changes residency and does not waive other degree policies or requirements.",
+            "derivedFields": "overallMaxUnits; overallMaxPercent",
+            "calculation": "120 − 6 = 114; 114 / 120 × 100 = 95%.",
+            "conditions": "114 is a residency-derived theoretical upper bound requiring an eligible mixture of credit and satisfaction of all remaining degree policies. It is not 114 Sophia, Study.com or ACE credits, or a guaranteed award. Fee timing and additional charges must be checked with TESU.",
+            "sourceUrl": "https://www.tesu.edu/tuition-financial-aid/tuition-fees/university-fees/edison-accelerate.php",
+            "additionalSourceUrls": "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/university-policies-and-procedures/undergraduate-academic-policies/enrollment/residency-requirements | https://www.tesu.edu/admissions/faqs/transfer-credits.php | https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bsba-in-accounting/",
+            "reviewedOn": "2026-11-29",
+            "sourceIds": [
+              "tesu-accelerate-policy",
+              "tesu-residency-policy",
+              "tesu-noncollegiate-policy",
+              "tesu-accounting-catalog"
+            ]
+          },
+          {
+            "institution": "University of Maryland Global Campus",
+            "policyOption": "University of Maryland Global Campus — Bachelor’s combined external credit policy",
+            "programScope": "B.A. Communication Studies; 120 credits; general bachelor’s policy",
+            "catalogScope": "2026–2027 catalog; continuous enrollment beginning August 1, 2026, or later",
+            "modality": "Online",
+            "creditUnit": "semester credit",
+            "degreeUnits": 120,
+            "overallMaxUnits": 90,
+            "overallMaxPercent": 75,
+            "minimumInstitutionUnits": 30,
+            "minimumInstitutionRule": "At least 30 credits, normally the final 30, at UMGC; at least 15 upper-level credits at UMGC; half the major at UMGC except Applied Technology and General Studies.",
+            "sourceSpecificMaxUnits": null,
+            "sourceSpecificCategory": "ACE/NCCRS learning within the all-sources maximum",
+            "sourceSpecificRule": "ACE/NCCRS evaluated noncollegiate learning may be considered when applicable to the degree. It shares the 90-credit all-sources maximum; no separate guaranteed ACE allowance is established.",
+            "derivedFields": "overallMaxPercent",
+            "calculation": "90 / 120 × 100 = 75%.",
+            "conditions": "Degree placement and residency remain separate from source eligibility. Examination, certification, portfolio and noncollegiate credit do not count as graded coursework. Major-specific exceptions must be checked in the exact catalog.",
+            "sourceUrl": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf",
+            "additionalSourceUrls": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#page=20",
+            "reviewedOn": "2026-11-26",
+            "sourceIds": [
+              "umgc-degree-policy",
+              "umgc-noncollegiate-policy"
+            ]
+          },
+          {
+            "institution": "Western Governors University",
+            "policyOption": "Western Governors University — Undergraduate transfer and active program residency",
+            "programScope": "B.S. Business Management, BSMGT 202605; 110 competency units",
+            "catalogScope": "November 2026 Institutional Catalog; residency policy updated September 18, 2026",
+            "modality": "Online",
+            "creditUnit": "competency unit",
+            "degreeUnits": 110,
+            "overallMaxUnits": null,
+            "overallMaxPercent": 75,
+            "minimumInstitutionUnits": null,
+            "minimumInstitutionRule": "At least 25% of required degree CUs earned directly within the active WGU program, in addition to required capstone courses or clinicals; program rules may be stricter.",
+            "sourceSpecificMaxUnits": null,
+            "sourceSpecificCategory": "Program-specific evaluated transfer credit",
+            "sourceSpecificRule": "The catalog permits no more than 75% of the program and says WGU determines the maximum on a programmatic basis. No separate alternative credit allowance is established.",
+            "derivedFields": "None for the published percentage; absolute maximum intentionally not reported",
+            "calculation": "The 75% figure is the published overall ceiling. No conversion of CUs to another institution’s semester credits or workload is made.",
+            "conditions": "The Business Management ledger has a four-CU capstone. Active program residency and required coursework can impose a stricter bound than the general ceiling. Transfer awards stop after the initial term starts. Null absolute quantities mean not reported in this dataset, not zero.",
+            "sourceUrl": "https://www.wgu.edu/content/dam/wgu-65-assets/western-governors/documents/institutional-catalog/2026/WGU%20Institutional%20Catalog%20-%20November%202026.pdf",
+            "additionalSourceUrls": "https://cm.wgu.edu/t5/WGU-Student-Policy-Handbook/2-1-11-Residency-Requirements-and-Credentialing/ta-p/23797",
+            "reviewedOn": "2026-11-29",
+            "sourceIds": [
+              "wgu-november-catalog",
+              "wgu-residency-policy"
+            ]
+          }
+        ],
+        "chart": {
+          "type": "bar",
+          "labelKey": "policyOption",
+          "valueKey": "overallMaxPercent",
+          "title": "Overall policy ceilings for the scoped degree options",
+          "description": "Alphabetical institution order. These percentages are conditional outer bounds, not applicable credit, an attainment measure or a school ranking. TESU appears twice because its residency options differ. WGU uses its published percentage and its own receiving units.",
+          "unit": "percent"
+        }
+      }
+    }
+  ],
+  "methodologyUpdatedOn": "2026-11-29"
+}

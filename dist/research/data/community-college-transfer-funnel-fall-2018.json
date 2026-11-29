@@ -1,0 +1,135 @@
+{
+  "report": {
+    "id": "community-college-transfer-outcomes-2026",
+    "title": "Two checkpoints on the community college path to a bachelor’s degree",
+    "path": "/research/community-college-transfer-outcomes-2026/",
+    "publishedOn": "2026-11-29",
+    "updatedOn": "2026-11-29",
+    "reviewedOn": "2026-11-29",
+    "dataPeriod": "Fall 2018 community college entrants followed for six years; separately, 2018–19 entering transfer students followed for six years after transfer",
+    "methods": [
+      {
+        "text": "All chart rows use first-time-ever fall 2018 community college entrants and six years from initial entry. The normalized base is 100%; transfer is reported at 31.6%. Bachelor’s completion is calculated as 31.6 × 48.7 ÷ 100 = 15.3892%, rounded to 15.4%. Rounding in both inputs affects the result.",
+        "sourceIds": [
+          "nsc-tracking-transfer-2026"
+        ]
+      },
+      {
+        "text": "The dataset contains our small curated selection and calculation, not student-level data or the complete NSC data product. The nested bars must not be summed. The conditional 48.7% and separately defined 71.2% are explained in prose rather than plotted against the original cohort."
+      }
+    ],
+    "limitations": [
+      {
+        "text": "The data are historical despite the 2026 publication. Prior-dual-enrollment students are excluded from this chart. The cohort is not restricted to people seeking a bachelor’s; completion after the six-year window is not displayed.",
+        "sourceIds": [
+          "nsc-tracking-transfer-2026"
+        ]
+      },
+      {
+        "text": "These descriptive rates do not establish why students did or did not transfer or complete. They do not isolate the effects of costs, advising, credit loss, work schedules or destination choice. Our original-cohort completion estimate inherits rounding in both reported inputs; it is not a separately reported NSC estimate."
+      }
+    ]
+  },
+  "dataset": {
+    "id": "community-college-transfer-funnel-fall-2018",
+    "title": "Nested six-year outcomes per 100 first-time-ever fall 2018 community college entrants",
+    "description": "All rows use the original first-time-ever fall 2018 entering cohort and a six-year clock from community college entry. The base is normalized and bachelor’s completion is calculated from rounded reported rates. Outcomes overlap; do not add the rows.",
+    "period": "Fall 2018 entry, six-year follow-up",
+    "temporalCoverage": "2018/2024",
+    "columns": [
+      {
+        "key": "stage",
+        "label": "Nested cohort / outcome",
+        "type": "string"
+      },
+      {
+        "key": "share",
+        "label": "Share of original entrants",
+        "type": "number",
+        "unit": "%"
+      },
+      {
+        "key": "cohort",
+        "label": "Denominator / cohort",
+        "type": "string"
+      },
+      {
+        "key": "calculation",
+        "label": "Calculation or reported status",
+        "type": "string"
+      },
+      {
+        "key": "derived",
+        "label": "DegreeSteps calculation",
+        "type": "boolean"
+      },
+      {
+        "key": "sourceUrl",
+        "label": "Primary source URL",
+        "type": "string"
+      }
+    ],
+    "rows": [
+      {
+        "stage": "Original entrants (normalized base)",
+        "share": 100,
+        "cohort": "First-time-ever fall 2018 community college entrants; six years from entry",
+        "calculation": "Original cohort normalized to 100%; not an observed count of 100 students",
+        "derived": true,
+        "sourceUrl": "https://nscresearchcenter.org/tracking-transfer/",
+        "sourceIds": [
+          "nsc-tracking-transfer-2026"
+        ]
+      },
+      {
+        "stage": "Transferred to a four-year institution",
+        "share": 31.6,
+        "cohort": "First-time-ever fall 2018 community college entrants; six years from entry",
+        "calculation": "Reported share of original cohort; one decimal place",
+        "derived": false,
+        "sourceUrl": "https://nscresearchcenter.org/tracking-transfer/",
+        "sourceIds": [
+          "nsc-tracking-transfer-2026"
+        ]
+      },
+      {
+        "stage": "Completed a bachelor’s (calculated)",
+        "share": 15.4,
+        "cohort": "First-time-ever fall 2018 community college entrants; six years from entry",
+        "calculation": "31.6 × 48.7 ÷ 100 = 15.3892%; rounded to one decimal; inherits rounding in both reported inputs",
+        "derived": true,
+        "sourceUrl": "https://nscresearchcenter.org/tracking-transfer/",
+        "sourceIds": [
+          "nsc-tracking-transfer-2026"
+        ]
+      }
+    ],
+    "chart": {
+      "type": "bar",
+      "labelKey": "stage",
+      "valueKey": "share",
+      "title": "A transfer pathway, using one starting group and one clock",
+      "description": "Nested outcomes per 100 original entrants, within six years of community college entry. Bachelor’s completion is calculated from the two published rates and rounded. These overlapping bars must not be added.",
+      "unit": "%",
+      "max": 100
+    }
+  },
+  "sources": [
+    {
+      "id": "nsc-tracking-transfer-2026",
+      "title": "Tracking Transfer: Measures of Effectiveness in Helping Community College Students to Complete Bachelor’s Degrees (March 18, 2026 update)",
+      "url": "https://nscresearchcenter.org/tracking-transfer/",
+      "publisher": "National Student Clearinghouse Research Center",
+      "publishedOn": "2026-03-18",
+      "accessedOn": "2026-11-29"
+    },
+    {
+      "id": "gao-transfer-2017",
+      "title": "Higher Education: Students Need More Information to Help Reduce Challenges in Transferring College Credits (GAO-17-574)",
+      "url": "https://www.gao.gov/products/gao-17-574",
+      "publisher": "U.S. Government Accountability Office",
+      "publishedOn": "2017-08-14",
+      "accessedOn": "2026-11-29"
+    }
+  ]
+}

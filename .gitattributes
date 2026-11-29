@@ -9,3 +9,6 @@ test-support/fixtures/course-import/*.pdf binary
 
 # Academic source hashes require exact bytes, including retained origin HTML.
 content/source-captures/** -text -whitespace
+
+# Research downloads use RFC 4180 record separators.
+dist/research/data/*.csv -text whitespace=cr-at-eol

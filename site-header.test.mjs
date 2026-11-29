@@ -12,6 +12,7 @@ const walk=dir=>readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()
 const destinations=html=>[...html.matchAll(/data-header-destination="([a-z]+)"/g)].map(m=>m[1]);
 const hrefs=html=>new Set([...html.matchAll(/href="([^"]+)"/g)].map(m=>m[1].replace(/&amp;/g,'&')));
 const FIVE=['degrees','transfer','community','plan','account'];
+const PUBLIC_WITH_RESEARCH=['degrees','transfer','research','community','plan','account'];
 
 test('the shared header names the five destinations on both surfaces',()=>{
  const pub=Header.html({surface:'public',current:'degrees'}),app=Header.html({surface:'app',current:'plan'});
@@ -35,10 +36,10 @@ test('My plan points to the plan only when this device holds a chosen degree, an
 test('every public page renders the shared header, and every earlier header or footer destination is still linked',()=>{
  const pages=walk(dist).filter(p=>p.endsWith('.html')).map(p=>({path:p.slice(dist.length),html:readFileSync(p,'utf8')})).filter(p=>/<body\b[^>]*class="[^"]*\bpublic-page\b/.test(p.html));
  assert(pages.length>=250,'all generated public pages are checked');
- const earlier=['/how-it-works/','/degree-plans/','/resources/','/account.html','/portal.html','/campuses.html','/compare/','/about/','/courses.html','/guides/','/schools/','/credit-sources/','/transfer/','/blog/','/faq/','/community.html','/privacy/','/terms/','/why-its-free/'];
+ const earlier=['/how-it-works/','/degree-plans/','/resources/','/account.html','/portal.html','/campuses.html','/compare/','/about/','/courses.html','/guides/','/schools/','/credit-sources/','/transfer/','/research/','/blog/','/faq/','/community.html','/privacy/','/terms/','/why-its-free/'];
  for(const page of pages){
   assert.equal((page.html.match(/data-ds-header/g)||[]).length,1,page.path+' has one shared header');
-  assert.deepEqual(destinations(page.html),FIVE,page.path);
+  assert.deepEqual(destinations(page.html),PUBLIC_WITH_RESEARCH,page.path);
   const links=hrefs(page.html);for(const target of earlier)assert(links.has(target),page.path+' still links '+target);
   assert(page.html.includes('<script src="/site-header.js" defer></script>'),page.path+' loads the header script');
  }
@@ -139,4 +140,13 @@ test('the component check page is never indexed or linked',()=>{
  assert.match(read('dist/robots.txt'),/Disallow: \/ui-demo\.html/);assert.doesNotMatch(read('dist/sitemap.xml'),/ui-demo/);
  assert.match(read('worker/index.mjs'),/'\/ui-demo\.html'[,\]]/);
  for(const file of walk(dist).filter(p=>p.endsWith('.html')&&!p.endsWith('ui-demo.html')))assert.doesNotMatch(readFileSync(file,'utf8'),/href="\/?ui-demo\.html"/,file);
+});
+
+
+test('public research navigation is explicit while workspace and default navigation stay intact',()=>{
+ const publicHeader=Header.html({surface:'public',publicResearch:true,current:'research'});
+ assert.deepEqual(destinations(publicHeader),PUBLIC_WITH_RESEARCH);
+ assert.match(publicHeader,/href="\/research\/"[^>]*aria-current="page"/);
+ assert.deepEqual(destinations(Header.html({surface:'app',publicResearch:true})),FIVE);
+ assert.deepEqual(destinations(Header.html({surface:'public'})),FIVE);
 });

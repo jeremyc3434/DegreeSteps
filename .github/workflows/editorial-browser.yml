@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'content/public-content.json'
+      - 'content/research/**'
       - 'content/issue56-editorial-inventory.json'
       - 'dist/data/credit-sources.json'
       - 'dist/data/course-catalog.json'
@@ -47,6 +48,8 @@ on:
       - 'scripts/build-community.mjs'
       - 'scripts/import-course-catalog.py'
       - 'scripts/build-public-site.mjs'
+      - 'scripts/public-research*'
+      - 'dist/research.css'
       - 'scripts/public-editorial.mjs'
       - 'scripts/campus-editorial.test.mjs'
       - 'scripts/provider-research-facts.mjs'
@@ -66,6 +69,7 @@ on:
       - 'plan-starter-discovery-browser.test.cjs'
       - 'community-starter-pilot-browser.test.cjs'
       - 'issue56-public-browser.test.cjs'
+      - 'research-browser.test.cjs'
       - 'shared-transfer-browser.test.cjs'
       - 'student-scenarios-browser.test.cjs'
       - 'test-support/offline-site.cjs'
@@ -81,7 +85,8 @@ concurrency:
 jobs:
   public-pages:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    # Includes the research suite across four widths and JavaScript-disabled reading.
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -100,6 +105,7 @@ jobs:
         run: |
           export CHROMIUM_PATH="$(command -v google-chrome)"
           test -n "$CHROMIUM_PATH"
+          node research-browser.test.cjs
           node community-starter-pilot-browser.test.cjs
           node plan-starter-discovery-browser.test.cjs
           node issue56-public-browser.test.cjs
@@ -112,6 +118,7 @@ jobs:
         with:
           name: editorial-public-browser
           path: |
+            outputs/research/browser
             outputs/issue56/browser
             outputs/student-scenarios/browser
             outputs/campus-strategy/browser

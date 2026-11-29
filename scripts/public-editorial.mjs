@@ -5,7 +5,7 @@ export function safeEditorialHref(value){
  if(typeof value!=='string'||!value.startsWith('/')||value.startsWith('//')||value.length>2048||/[\\\u0000-\u001f\u007f]/.test(value))return '';
  const raw=value.split(/[?#]/,1)[0];if(/%|(?:^|\/)\.{1,2}(?:\/|$)/.test(raw))return '';
  try{const u=new URL(value,'https://degreesteps.com');if(u.origin!=='https://degreesteps.com'||u.hash&&!/^#[A-Za-z0-9_-]+$/.test(u.hash))return '';
-  const allowed=/^\/(?:degree-plans|guides|blog|credit-sources|schools|authors)\/(?:[a-z0-9-]+\/)?$/.test(u.pathname)||/^\/(?:portal|courses|import-courses|compare-plans|programs|request-plan|degree-audit|community|school|campuses)\.html$/.test(u.pathname)||['/about/','/how-it-works/','/resources/','/compare/','/faq/','/privacy/'].includes(u.pathname);
+  const allowed=/^\/(?:degree-plans|guides|blog|research|credit-sources|schools|authors)\/(?:[a-z0-9-]+\/)?$/.test(u.pathname)||/^\/(?:portal|courses|import-courses|compare-plans|programs|request-plan|degree-audit|community|school|campuses)\.html$/.test(u.pathname)||['/about/','/how-it-works/','/resources/','/compare/','/faq/','/privacy/'].includes(u.pathname);
   return allowed?u.pathname+u.search+u.hash:'';
  }catch{return '';}
 }
