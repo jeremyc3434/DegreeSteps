@@ -5,9 +5,9 @@
   "programSlug": "bsba-general-business-120-fayette",
   "modelId": "curriculum-upper-iowa-bsba-general-business-120-fayette",
   "checkedOn": "2026-11-29",
-  "status": "draft-awaiting-parent-review",
+  "status": "complete-named-draft-ledger-held-from-publication",
   "sourceUrl": "https://uiu.edu/wp-content/uploads/DMACC-Business-Admin-Entrepre-AAS-to-Business-Admin-General-2025-26.pdf",
-  "sourceCaptureAttachment": "Program-local source is declared; capture path and hash remain for the parent to attach.",
+  "sourceCaptureAttachment": "The official six-page 120-credit guide retains its actual HTTP 200 capture. All eight new current University course identities and eight independent original provider quantities are separately pinned by upper-iowa-elective-native-capture-review-2026-11-29.json with unknown origin HTTP status and complete replayable native main bodies.",
   "ledgerAudit": {
     "requirements": 40,
     "uniqueReceivingCourseCodes": 40,
@@ -15,25 +15,30 @@
     "distinctPPECredits": 30,
     "majorCredits": 60,
     "additionalElectiveCredits": 30,
-    "conditionalSophiaCredits": 51,
-    "remainingUIUCredits": 69,
+    "conditionalSophiaCredits": 75,
+    "remainingUIUCredits": 45,
     "remainingUIUUpperCredits": 30,
-    "additionalElectiveQuotesChecked": 10
+    "additionalElectiveQuotesChecked": 10,
+    "outsideUpperCredits": 0,
+    "distinctSophiaSourceCourses": 25,
+    "additionalElectiveSophiaCredits": 30
   },
   "verification": {
     "command": "node scripts/pathway-factory/verify.mjs upper-iowa --as-of 2026-11-29 --json",
     "errors": 0,
     "warnings": [
-      "route-unknown: parent must register upper-iowa-bsba-general-business-120-fayette",
-      "draft: intentionally excluded from publishing until reviewed"
-    ]
+      "draft: both programs intentionally excluded from publishing"
+    ],
+    "publicGateChanges": false
   },
   "reviewNotes": [
-    "The 30 elective credits are a balance for this baseline’s distinct PPE and major selections, not a universal elective requirement.",
-    "Only PHIL 202 and SOC 110 among the ten added electives have exact published Sophia receiving matches in the current equivalency file. All other added elective choices remain University options.",
-    "The DMACC guide confirms the conventional 120-credit curriculum; its particular AAS awards and seven-credit elective balance are not inherited.",
-    "The current-catalog, grade-policy, final-residency and BA 302/203 plus BA 374/274 numbering questions remain visible.",
-    "No one-year finish claim is made. BA 460 remains within the final nine credits after reaching the published 90-earned-credit senior threshold.",
-    "No school, equivalency, shared-provider, global catalog, distribution or publishing file was changed by this worker."
-  ]
+    "The 30 elective credits balance this baseline’s distinct PPE and major selections; they are not a universal elective requirement.",
+    "All ten elective choices now have exact published Sophia receiving matches: ART 211, HIST 110, HIST 111, PHIL 202, GRAF 112, IS 102, CJ 224, EDU 142, BA 474 and SOC 110. No generic elective award is used.",
+    "Each source course is awarded once. The 75-credit conditional outside scenario leaves 45 UIU credits, including 30 actual upper-division UIU credits.",
+    "Original SOPH-0083 sourceUpper:true is retained independently from its UIU lower-division BA 474 award. The University BA 474 option remains upper division with BA 210 as its prerequisite.",
+    "The DMACC guide confirms the traditional 120-credit curriculum; its particular AAS awards and seven-credit elective balance are not inherited.",
+    "Current degree policies and BA 302/203 plus BA 374/274 numbering remain unresolved. No one-year finish or publication approval is asserted.",
+    "The Express 90-credit program JSON is byte-equivalent to the starting branch. No shared provider, capture adapter, global catalog or publication file was changed by this elective authoring follow-up."
+  ],
+  "electiveSourceEvidenceReview": "upper-iowa-elective-native-capture-review-2026-11-29.json"
 }

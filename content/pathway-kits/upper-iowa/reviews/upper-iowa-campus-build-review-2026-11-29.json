@@ -27,9 +27,12 @@
       "totalTransferCeiling": 90,
       "lowerDivisionTransferCeiling": 78,
       "upperDivisionTransferCeiling": 12,
-      "namedSophiaScenarioCredits": 51,
-      "remainingUniversityCredits": 69,
-      "remainingUniversityUpperCredits": 30
+      "namedSophiaScenarioCredits": 75,
+      "remainingUniversityCredits": 45,
+      "remainingUniversityUpperCredits": 30,
+      "outsideUpperCredits": 0,
+      "conditionalSophiaSourceCourses": 25,
+      "additionalElectiveSophiaCredits": 30
     }
   ],
   "receivingAwardRule": "Only exact UIU receiving-course matches from the captured UIU Sophia partner table are applied, conditionally. Original provider identities and quantities are reused from the shared library, with missing provider-page citations bound locally. No other university award is inherited.",
@@ -40,9 +43,11 @@
     "Explicitly assigned zero upper-division contribution to Sophia awards, including the BA 361 and FIN 341 rows whose partner text expressly says lower division.",
     "Retained MATH 107, MATH 220, COMM 105, BA 302 and BA 374 as university remaining courses. No QR 150, speech-elective or differently numbered course substitution was inferred.",
     "Added a sourced campus-finish strategy and preserved annual schedule cells and the actual BA 411/FIN 448 timetable clash.",
-    "Bound actual HTTP 200 source captures for all four locally completed Sophia identity citations and the official traditional 120-credit guide.",
     "Independently assessed unchanged publication gates, retained real program-level policy blockers, set both programs to draft and removed the school publish target.",
-    "Ran local guards against both draft models explicitly; added the missing Introduction to Ethics provider identity citation without changing the shared provider library."
+    "Ran local guards against both draft models explicitly; added the missing Introduction to Ethics provider identity citation without changing the shared provider library.",
+    "Replaced all eight previously University-only elective choices with exact three-credit ART 211, HIST 110, HIST 111, GRAF 112, IS 102, CJ 224, EDU 142 and BA 474 receiving matches; PHIL 202 and SOC 110 are preserved. The traditional named scenario is now 75 conditional Sophia credits plus 45 UIU credits.",
+    "Bound eight current UIU course bodies and eight independent original Sophia offering bodies through the unchanged connected-web capture transport. Origin HTTP status stays null; actual tool receipts and complete main-body reconstruction are independently pinned in the elective native-capture review.",
+    "Preserved original SOPH-0083 sourceUpper:true separately from UIU’s explicitly lower-division BA 474 award. BA 474’s University fallback remains upper division and its BA 210 prerequisite is modeled."
   ],
   "materialConfirmations": [
     "The current degree curriculum names BA 302 and BA 374, while the 2026–2027 Fayette schedule names BA 203 and BA 274. Their equivalence and accepted level are unresolved; the model does not silently renumber them.",
@@ -51,7 +56,8 @@
     "MATH 220 must precede BA 356. The published campus schedule places statistics in spring sessions 3/4 and BA 356 in fall session 2; students still needing statistics cannot assume a single academic-year campus finish.",
     "BA 411 and FIN 448 share the published session 4 9:25–10:40 M/T/R/F time, requiring different terms or a separately confirmed distance-learning arrangement.",
     "The ten additional 120-credit elective choices are named university courses. Their future offerings and any prerequisites need checking before registration.",
-    "The 30-credit UIU residency floor is not the number of UIU credits left by these specific 45-credit or 51-credit Sophia scenarios."
+    "The 30-credit UIU residency floor is not the number of UIU credits left by these specific 45-credit Express or 75-credit traditional Sophia scenarios.",
+    "All eight newly allocated elective course bodies establish three credits. Seven have no declared prerequisites; BA 474 requires BA 210, already present in the ledger. Future offerings and registration eligibility remain separate."
   ],
   "fullyVerifiedPathwayAsserted": false,
   "oneYearFinishAsserted": false,
@@ -59,16 +65,24 @@
   "globalPublicationFilesChanged": false,
   "validation": [
     {
-      "command": "node scripts/pathway-factory/verify.mjs upper-iowa --as-of 2026-11-29 --json",
-      "result": "passed; zero errors, two intentional draft warnings, zero candidates"
+      "command": "node scripts/upper-iowa-campus-author.mjs",
+      "result": "passed; both ledgers remain drafts; the 90-credit program file is byte-equivalent to the starting branch"
     },
     {
-      "command": "node upper-iowa-campus-pathway.test.mjs",
-      "result": "passed; nine tests, including both draft model guards and publication/buildability holds"
+      "command": "node scripts/pathway-factory/verify.mjs upper-iowa --as-of 2026-11-29 --json",
+      "result": "passed; zero errors, zero candidates and exactly two intentional draft warnings"
+    },
+    {
+      "command": "node --test upper-iowa-campus-pathway.test.mjs scripts/pathway-factory/connected-web.test.mjs",
+      "result": "passed; both test files, including all UIU invariants and native status/body/receipt tamper regressions"
+    },
+    {
+      "command": "node scripts/pathway-factory/compile.mjs upper-iowa --as-of 2026-11-29 --out /tmp/upper-iowa-elective-compile-2026-11-29",
+      "result": "passed; three guards, zero compiled public models; both drafts skipped; temporary audit output only"
     },
     {
       "command": "node scripts/upper-iowa-campus-readiness.mjs",
-      "result": "passed; both models needs-research, publication.ready false, publication.buildable false; factory produces zero models and zero public output documents"
+      "result": "passed; 120-credit scenario 75 outside/45 UIU, 90-credit scenario 45 outside/45 UIU; both have 30 actual UIU upper credits and zero outside upper credits; neither ready nor buildable; zero public output documents"
     }
   ],
   "reviewStatusOfBothPrograms": "draft",
@@ -83,8 +97,10 @@
   },
   "frozenForRootRefresh": true,
   "finalValidation": {
-    "focusedTestsPassed": 9,
-    "focusedTestsFailed": 0,
+    "testFilesPassed": 2,
+    "testFilesFailed": 0,
+    "declaredUIUTestCases": 10,
+    "declaredConnectedWebTestCases": 6,
     "factoryErrors": 0,
     "intentionalDraftWarnings": 2,
     "factoryCompiledModels": 0,
@@ -97,5 +113,7 @@
     "capture-additional-course-evidence.json",
     "capture-final-ledger-sources.json",
     "capture-ethics-provider-identity.json"
-  ]
+  ],
+  "electiveSourceEvidenceReview": "upper-iowa-elective-native-capture-review-2026-11-29.json",
+  "nativeCaptureOriginHttpStatus": null
 }

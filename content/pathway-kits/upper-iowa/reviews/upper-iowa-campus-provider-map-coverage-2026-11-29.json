@@ -1,0 +1,139 @@
+{
+  "kind": "upper-iowa-campus-provider-map-coverage-review",
+  "version": 1,
+  "reviewedOn": "2026-11-29",
+  "scope": "Public native web reads for exact course awards applicable to a conventional 120-credit Fayette General Business BSBA. Partnership acceptance and degree placement are separate claims.",
+  "method": "Read current provider partner pages, inspect available course tables and links, and search provider and university domains for separate UIU maps or PDFs. No private student record, account, college contact or paid service was used.",
+  "observations": [
+    {
+      "provider": "Study.com",
+      "url": "https://study.com/college/school/upper-iowa-university.html",
+      "status": "partnership-confirmed-no-exact-receiving-map-exposed",
+      "shortQuote": "UIU reviews and applies transfer credit toward your degree.",
+      "nativeReadFinding": "The current public partner page exposes no UIU receiving course codes, course-specific awarded quantities or Fayette General Business scope. Its course-library overlays display Loading courses. The provider sitemap and targeted university/provider searches did not locate a separate exact UIU map.",
+      "additionalCreditsVerified": 0,
+      "acceptanceDeterminedToBeZero": false,
+      "originHttpStatusClaimed": false
+    },
+    {
+      "provider": "StraighterLine",
+      "url": "https://www.straighterline.com/colleges/upper-iowa-university/",
+      "status": "partnership-confirmed-no-exact-receiving-map-exposed",
+      "shortQuote": "As a StraighterLine partner school, Upper Iowa University has approved select courses for transfer credit.",
+      "nativeReadFinding": "The current public partner page includes a Course Equivalency Guide heading, but native extraction exposes no course-specific UIU receiving table. Generic provider course listings and third-party copies were not treated as university receiving awards.",
+      "additionalCreditsVerified": 0,
+      "acceptanceDeterminedToBeZero": false,
+      "originHttpStatusClaimed": false
+    }
+  ],
+  "additionalExactSophiaAwards": [
+    {
+      "providerCode": "SOPH-0006",
+      "receivingCode": "ART 211",
+      "credits": 3,
+      "creditSystem": "semester",
+      "upper": false,
+      "universitySourceId": "upper-iowa-campus-course-art-211",
+      "providerIdentitySourceId": "upper-iowa-campus-sophia-soph-0006-identity"
+    },
+    {
+      "providerCode": "SOPH-0022",
+      "receivingCode": "HIST 110",
+      "credits": 3,
+      "creditSystem": "semester",
+      "upper": false,
+      "universitySourceId": "upper-iowa-campus-course-hist-110",
+      "providerIdentitySourceId": "upper-iowa-campus-sophia-soph-0022-identity"
+    },
+    {
+      "providerCode": "SOPH-0025",
+      "receivingCode": "HIST 111",
+      "credits": 3,
+      "creditSystem": "semester",
+      "upper": false,
+      "universitySourceId": "upper-iowa-campus-course-hist-111",
+      "providerIdentitySourceId": "upper-iowa-campus-sophia-soph-0025-identity"
+    },
+    {
+      "providerCode": "SOPH-0009",
+      "receivingCode": "GRAF 112",
+      "credits": 3,
+      "creditSystem": "semester",
+      "upper": false,
+      "universitySourceId": "upper-iowa-campus-course-graf-112",
+      "providerIdentitySourceId": "upper-iowa-campus-sophia-soph-0009-identity"
+    },
+    {
+      "providerCode": "SOPH-0023",
+      "receivingCode": "IS 102",
+      "credits": 3,
+      "creditSystem": "semester",
+      "upper": false,
+      "universitySourceId": "upper-iowa-campus-course-is-102",
+      "providerIdentitySourceId": "upper-iowa-campus-sophia-soph-0023-identity"
+    },
+    {
+      "providerCode": "SOPH-0090",
+      "receivingCode": "CJ 224",
+      "credits": 3,
+      "creditSystem": "semester",
+      "upper": false,
+      "universitySourceId": "upper-iowa-campus-course-cj-224",
+      "providerIdentitySourceId": "upper-iowa-campus-sophia-soph-0090-identity"
+    },
+    {
+      "providerCode": "SOPH-0078",
+      "receivingCode": "EDU 142",
+      "credits": 3,
+      "creditSystem": "semester",
+      "upper": false,
+      "universitySourceId": "upper-iowa-campus-course-edu-142",
+      "providerIdentitySourceId": "upper-iowa-campus-sophia-soph-0078-identity"
+    },
+    {
+      "providerCode": "SOPH-0083",
+      "receivingCode": "BA 474",
+      "credits": 3,
+      "creditSystem": "semester",
+      "upper": false,
+      "originalProviderUpper": true,
+      "universityCourseUpper": true,
+      "universityPrerequisites": [
+        "BA 210"
+      ],
+      "universitySourceId": "upper-iowa-campus-course-ba-474",
+      "providerIdentitySourceId": "upper-iowa-campus-sophia-soph-0083-identity"
+    }
+  ],
+  "receivingMapUrl": "https://uiu.sophia.org/",
+  "allocationFinding": "The earlier 51-credit conditional Sophia scenario did not exhaust exact named elective choices. Eight distinct three-credit UIU receiving matches replace all eight University-only elective choices while preserving PHIL 202 and SOC 110, giving 75 conditional outside credits and 45 remaining UIU credits, including 30 actual UIU upper-division credits. The ten elective choices fill this baseline’s 30-credit balance; they are not additional or universal degree requirements. This does not resolve current degree-policy, course-numbering or registration questions.",
+  "studyOrStraighterLineAwardsAdded": false,
+  "otherUniversityAwardsInherited": false,
+  "sharedProviderFilesChanged": false,
+  "publicationApprovalAsserted": false,
+  "sourceEvidence": {
+    "review": "upper-iowa-elective-native-capture-review-2026-11-29.json",
+    "universityCourseBodies": 8,
+    "independentOriginalProviderBodies": 8,
+    "captureFormat": "connected-web-rendered-extract",
+    "originHttpStatus": null,
+    "rawOriginBodyCaptured": false,
+    "independentlyPinnedToolResponses": 16,
+    "validation": "The author binder and focused regression tests compare independent academic-review pins with each capture and reconstruct the complete main body from the actual content-addressed native tool receipt. Forged HTTP status, modified body and modified receipt bytes are rejected."
+  },
+  "originalAndReceivingLevels": "The original SOPH-0083 provider record retains sourceUpper:true. UIU explicitly awards its BA 474 match as lower division, so the receiving option has upper:false and contributes zero upper-division credits. The named University BA 474 fallback remains upper division and requires BA 210, already in the business core.",
+  "namedScenario": {
+    "degreeCredits": 120,
+    "requirements": 40,
+    "uniqueReceivingCourseCodes": 40,
+    "conditionalSophiaCourses": 25,
+    "distinctSophiaSourceCourses": 25,
+    "conditionalSophiaCredits": 75,
+    "remainingUniversityCredits": 45,
+    "remainingUniversityUpperCredits": 30,
+    "outsideUpperCredits": 0,
+    "additionalElectiveCredits": 30,
+    "additionalElectiveSophiaCredits": 30
+  },
+  "heldAlternatives": "BA 203/302 and BA 274/374 aliases, QR or speech category substitutions, generic elective awards and other universities’ receiving awards remain unused. BA 225 is unnecessary for this scenario."
+}

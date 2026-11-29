@@ -1,12 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFile} from 'node:fs/promises';
+import {readFile,mkdtemp,mkdir,writeFile,rm} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
+import {tmpdir} from 'node:os';
+import {dirname,join} from 'node:path';
 import {loadKit} from './scripts/pathway-factory/lib.mjs';
 import {compileKit,compileProgram} from './scripts/pathway-factory/compile.mjs';
 import {auditUpperIowaCampus} from './scripts/upper-iowa-campus-readiness.mjs';
 import {verifyKit} from './scripts/pathway-factory/verify.mjs';
 import {checks} from './content/pathway-kits/upper-iowa/guards.mjs';
+import {CONNECTED_WEB_FORMAT,validateConnectedWebCapture} from './scripts/pathway-factory/connected-web.mjs';
 const kit=await loadKit('content/pathway-kits/upper-iowa');
 const program=kit.programs.find(p=>p.slug==='bsba-general-business-90-fayette');
 const model=compileProgram(kit,program);
@@ -70,14 +73,27 @@ test('guards reject a conventional cap on the Express degree and invented upper-
  assert.throws(()=>checks[2](wrongReady));
 });
 
-test('new official captures retain successful HTTP provenance and matching text hashes',async()=>{
+test('official captures retain HTTP provenance or independently pinned replayable native evidence',async()=>{
  const sources=[...kit.school.sources,...kit.programs.flatMap(p=>p.sources||[])];
+ const review=JSON.parse(await readFile('content/pathway-kits/upper-iowa/reviews/upper-iowa-elective-native-capture-review-2026-11-29.json','utf8'));
+ assert.equal(review.kind,'upper-iowa-elective-native-capture-review');assert.equal(review.version,1);assert.equal(review.reviewedOn,'2026-11-29');
+ assert.ok(Array.isArray(review.sources)&&review.sources.length);
  for(const source of sources.filter(s=>s.id.startsWith('upper-iowa-campus-')&&s.capture)){
   const text=await readFile(source.capture,'utf8');
   const metadata=JSON.parse(await readFile(source.capture.replace(/\.txt$/,'.json'),'utf8'));
-  assert.equal(metadata.status,200);assert.equal(metadata.url,source.url);
+  assert.equal(metadata.url,source.url);
   assert.equal(metadata.sha256,createHash('sha256').update(text).digest('hex'));
   assert.equal(source.sha256,metadata.sha256);
+  if(metadata.captureFormat===CONNECTED_WEB_FORMAT){
+   const pinned=review.sources.find(row=>row.id===source.id);
+   assert.ok(pinned?.toolResponseReceipt,'The academic review independently pins the native tool receipt for '+source.id);
+   assert.equal(pinned.url,source.url);assert.equal(pinned.capture,source.capture);assert.equal(pinned.sha256,source.sha256);
+   assert.equal(source.captureFormat,CONNECTED_WEB_FORMAT);assert.deepEqual(source.toolResponseReceipt,pinned.toolResponseReceipt);
+   assert.deepEqual(metadata.extraction,pinned.extraction);assert.deepEqual(source.extraction,pinned.extraction);
+   assert.equal(metadata.status,null);assert.equal(metadata.originHttpStatus,null);assert.equal(metadata.rawBodyCaptured,false);
+   assert.deepEqual(metadata.toolResponseReceipt,pinned.toolResponseReceipt);assert.equal(metadata.citationRef,pinned.citationRef);
+   await validateConnectedWebCapture({...metadata,text,toolResponseReceipt:pinned.toolResponseReceipt});
+  }else assert.equal(metadata.status,200);
  }
  const source=kit.school.sources.find(s=>s.id==='upper-iowa-campus-bsba-current');
  const text=await readFile(source.capture,'utf8');
@@ -85,7 +101,30 @@ test('new official captures retain successful HTTP provenance and matching text 
  assert.match(text,/Up to 90 credits \(78 lower, 12 upper\)/);
  const guide=sources.find(s=>s.id==='upper-iowa-campus-dmacc120-guide-2026');
  assert.ok(guide.capture);assert.match(await readFile(guide.capture,'utf8'),/Total Earned Credits: 120/);
- for(const code of ['soph-0008','soph-0020','soph-0048','soph-0071'])assert.ok(sources.find(s=>s.id===`upper-iowa-campus-sophia-${code}-identity`).capture);
+ for(const code of ['soph-0006','soph-0008','soph-0009','soph-0020','soph-0022','soph-0023','soph-0025','soph-0048','soph-0071','soph-0078','soph-0083','soph-0090'])assert.ok(sources.find(s=>s.id===`upper-iowa-campus-sophia-${code}-identity`).capture);
+ for(const code of ['art-211','hist-110','hist-111','graf-112','is-102','cj-224','edu-142','ba-474'])assert.ok(sources.find(s=>s.id===`upper-iowa-campus-course-${code}`).capture);
+});
+
+test('the reviewed native evidence rejects invented HTTP success and altered body or receipt bytes',async()=>{
+ const review=JSON.parse(await readFile('content/pathway-kits/upper-iowa/reviews/upper-iowa-elective-native-capture-review-2026-11-29.json','utf8'));
+ const source=review.sources.find(row=>row.id==='upper-iowa-campus-course-art-211');
+ assert.ok(source?.toolResponseReceipt,'Use the independently reviewed ART 211 receipt');
+ const text=await readFile(source.capture,'utf8');
+ const metadata=JSON.parse(await readFile(source.capture.replace(/\.txt$/,'.json'),'utf8'));
+ assert.deepEqual(metadata.toolResponseReceipt,source.toolResponseReceipt);assert.equal(metadata.sha256,source.sha256);
+ const page={...metadata,text,toolResponseReceipt:source.toolResponseReceipt};
+ await validateConnectedWebCapture(page);
+ await assert.rejects(()=>validateConnectedWebCapture({...page,status:200}),/unknown origin HTTP status/);
+ const altered=text+'Altered academic source text.\n';
+ await assert.rejects(()=>validateConnectedWebCapture({...page,text:altered,sha256:createHash('sha256').update(altered).digest('hex')}),/exactly reconstruct/);
+ const base=await mkdtemp(join(tmpdir(),'upper-iowa-native-receipt-'));
+ try{
+  const receiptPath=join(base,source.toolResponseReceipt.path),bytes=await readFile(source.toolResponseReceipt.path);
+  await mkdir(dirname(receiptPath),{recursive:true});await writeFile(receiptPath,bytes);
+  await validateConnectedWebCapture(page,{base});
+  await writeFile(receiptPath,Buffer.concat([bytes,Buffer.from('\n')]));
+  await assert.rejects(()=>validateConnectedWebCapture(page,{base}),/pinned actual tool response/);
+ }finally{await rm(base,{recursive:true,force:true});}
 });
 
 test('the conventional version retains its own 120-credit total and transfer limits',()=>{
@@ -98,8 +137,25 @@ test('the conventional version retains its own 120-credit total and transfer lim
  assert.equal(m.policyEvidence.upperDivisionTransferMaxCredits.value,12);
  assert.equal(new Set(m.requirements.map(r=>r.code)).size,40);
  const outside=m.requirements.filter(r=>r.options.some(o=>o.provider==='Sophia'));
- assert.equal(outside.reduce((s,r)=>s+r.credits,0),51);
+ assert.equal(outside.reduce((s,r)=>s+r.credits,0),75);
+ assert.equal(outside.length,25);
+ for(const [receivingCode,providerCode] of [['ART 211','SOPH-0006'],['HIST 110','SOPH-0022'],['HIST 111','SOPH-0025'],['GRAF 112','SOPH-0009'],['IS 102','SOPH-0023'],['CJ 224','SOPH-0090'],['EDU 142','SOPH-0078'],['BA 474','SOPH-0083']]){
+  const row=m.requirements.find(r=>r.code===receivingCode),option=row.options.find(o=>o.provider==='Sophia');
+  assert.equal(row.group,'additional-electives');assert.equal(row.upper,receivingCode==='BA 474');
+  assert.ok(row.sourceIds.includes('upper-iowa-campus-course-'+receivingCode.toLowerCase().replaceAll(' ','-')));
+  assert.equal(option.code,providerCode);assert.equal(option.receivingCode,receivingCode);
+  assert.equal(option.credits,3);assert.equal(option.upper,false);
+  assert.ok(option.identitySourceIds.includes('upper-iowa-campus-sophia-'+providerCode.toLowerCase()+'-identity'));
+  assert.equal(row.options.find(o=>o.provider==='University').upper,receivingCode==='BA 474');
+ }
+ const organizationalBehavior=m.requirements.find(r=>r.code==='BA 474');
+ assert.deepEqual(organizationalBehavior.prerequisites,['ba-210']);
+ assert.equal(organizationalBehavior.options.find(o=>o.provider==='Sophia').sourceUpper,true);
+ assert.ok(organizationalBehavior.options.find(o=>o.provider==='Sophia').conditions.some(text=>/lower-division/.test(text)));
+ for(const code of ['ANTH 110','COMM 107','COMM 221','SOC 240','ART 100','ENG 125','MUS 100','PHIL 150'])assert.ok(!m.requirements.some(r=>r.code===code));
  assert.equal(m.requirements.filter(r=>r.group==='additional-electives').reduce((s,r)=>s+r.credits,0),30);
+ assert.equal(m.requirements.filter(r=>r.group==='additional-electives'&&r.options.some(o=>o.provider==='Sophia')).length,10);
+ for(const code of ['PHIL 202','SOC 110'])assert.ok(m.requirements.find(r=>r.code===code)?.options.some(o=>o.provider==='Sophia'));
  assert.ok(m.rulesNotes.some(x=>/balance|universal/i.test(x)));
  assert.equal(m.campusFinishStrategy.oneYearCompletionVerified,false);
 });
@@ -130,4 +186,11 @@ test('complete named ledgers remain unpublished drafts with real program policy 
  }
  const express=receipt.models.find(m=>m.modelId.includes('-90-'));
  assert.ok(express.quality.findings.some(f=>f.code==='policy-unresolved'&&f.field==='expressCapstoneEligibility'));
+ const conventional=receipt.models.find(m=>m.modelId.includes('-120-'));
+ assert.equal(conventional.selectedOutsideCredits,75);assert.equal(conventional.selectedUniversityCredits,45);
+ assert.equal(conventional.selectedUniversityUpperCredits,30);
+ assert.equal(conventional.selectedOutsideUpperCredits,0);
+ assert.equal(conventional.quality.acceleration.eligible,true);assert.equal(conventional.quality.metrics.outsideFraction,0.625);
+ assert.ok(!conventional.quality.publication.reasonCodes.includes('acceleration-not-established'));
+ assert.equal(express.selectedOutsideCredits,45);assert.equal(express.selectedUniversityCredits,45);
 });
