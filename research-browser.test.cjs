@@ -176,7 +176,9 @@ async function methodology(page) {
   await navigate(page, '/research/methodology/');
   const text = await page.locator('main').innerText();
   for (const term of [/population/i, /data period/i, /calculation/i, /limitation/i, /correction/i]) assert.match(text, term, 'Publication standards explain their scope.');
-  assert(await page.locator('main a[href="/research/"]').isVisible(), 'Publication standards return readers to the reports.');
+  const reportsLink = page.getByRole('link', {name: 'Explore research reports', exact: true});
+  assert(await reportsLink.isVisible(), 'Publication standards return readers to the reports.');
+  assert.equal(await reportsLink.getAttribute('href'), '/research/');
   await responsive(page, '/research/methodology/');
 }
 
@@ -269,7 +271,9 @@ async function reportContent(page, report, {downloads = false, device = 'no-js'}
       await download.saveAs(path.join(OUTPUT, `${device}-${download.suggestedFilename()}`));
     }
   }
-  assert(await page.locator('main a[href="/research/"]').last().isVisible());
+  const allReports = page.getByRole('link', {name: 'All research reports', exact: true});
+  assert(await allReports.isVisible(), 'The report offers an explicit return to the research hub.');
+  assert.equal(await allReports.getAttribute('href'), '/research/');
   await responsive(page, pathname);
 }
 
@@ -323,7 +327,7 @@ async function reportContent(page, report, {downloads = false, device = 'no-js'}
         }
         await hub(page, reports);
         if (['desktop', 'phone'].includes(device)) await page.screenshot({path: path.join(OUTPUT, `hub-${device}.png`), fullPage: true});
-        await page.locator('main a[href="/research/methodology/"]').click();
+        await page.getByRole('link', {name: 'Our publication standards', exact: true}).click();
         await page.waitForURL(ORIGIN + '/research/methodology/');
         await methodology(page);
         journeys++; console.log(`PASS ${device} research hub and publication standards`);
