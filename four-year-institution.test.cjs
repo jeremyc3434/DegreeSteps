@@ -187,6 +187,16 @@ test('sheet progress rejects forged issuer metadata instead of saving it as revi
   assert.equal(Sheet.recordProgress({learning:[]},model,req,option,'in-progress').learning.length,1);
 });
 
+test('saved issuer metadata remains valid when JSON object keys return in a different order',()=>{
+  const model=fixture({asu:true}),req=model.requirements[0],option=req.options.find(option=>option.provider==='ASU Universal Learner');
+  const restored=clone(option);restored.sourceInstitution=Object.fromEntries(Object.entries(restored.sourceInstitution).reverse());
+  const next=Sheet.recordProgress({learning:[]},model,req,restored,'in-progress');
+  assert.equal(next.learning.length,1);
+  const plan=Planner.generate(model,settings),row=plan.rows.find(row=>row.option?.provider==='ASU Universal Learner');
+  assert(row);row.option.sourceInstitution=Object.fromEntries(Object.entries(row.option.sourceInstitution).reverse());
+  assert.equal(Planner.validate(model,plan).valid,true);
+});
+
 test('node-budget fallback preserves the floor or reports the pinned conflict',()=>{
   for(const asu of [false,true])for(const optimizationNodeBudget of [0,1]){
     const plan=Planner.generate(fixture({asu}),{...settings,optimizationNodeBudget});
