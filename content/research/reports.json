@@ -1,134 +1,168 @@
 {
   "version": 1,
   "reviewedOn": "2026-11-29",
-  "intro": "Data and policy analysis for people choosing a practical path through college. Explore the findings, see how they were calculated, and use them in your next decision.",
+  "intro": "Before you choose a college or pay for another course, understand what will count, what it will cost and what could happen next.",
   "reports": [
     {
       "id": "thirty-credit-university-finish-costs-2026",
       "slug": "thirty-credit-university-finish-costs-2026",
-      "title": "30 credits left: comparing university tuition and fees",
-      "description": "Four UMGC and TESU examples show what 30 remaining semester credits can cost in tuition and listed university fees, and why residency classification and billing rules change the calculation.",
+      "title": "More transfer credits won’t always lower your college bill. Here’s why.",
+      "description": "Six more accepted credits can mean fewer classes without a smaller tuition bill. A TESU example shows what to check before paying for another outside course.",
       "publishedOn": "2026-11-29",
       "updatedOn": "2026-11-29",
       "reviewedOn": "2026-11-29",
       "dataPeriod": "Rates reviewed November 29, 2026; UMGC Fall 2026/Spring 2027; TESU January/May 2027 modeled at rates effective August 2026",
-      "category": "Cost to finish",
-      "readingMinutes": 6,
+      "category": "Paying for college",
+      "readingMinutes": 5,
       "findings": [
         {
-          "label": "Modeled tuition plus listed standard fees across these four 30-credit scenarios; before aid and excluded expenses",
-          "value": "$7,338–$15,520",
+          "label": "Six more approved transfer credits, but the same two TESU tuition bills in this example",
+          "value": "$0",
+          "unit": "tuition and listed fees saved",
           "sourceIds": [
-            "umgc-tuition-2026",
             "tesu-tuition-2026",
             "tesu-fees-2026"
-          ],
-          "unit": "for 30 university credits"
+          ]
         },
         {
-          "label": "Difference between the two UMGC rate classifications for the identical modeled load; calculated",
-          "value": "$4,860",
-          "sourceId": "umgc-tuition-2026"
+          "label": "30 credits at TESU: 15 in each of two terms, including the listed application and graduation-audit fees",
+          "value": "$9,452",
+          "sourceIds": [
+            "tesu-tuition-2026",
+            "tesu-fees-2026"
+          ]
         },
         {
-          "label": "TESU credits per term in each scenario; this load triggers its published flat-rate band",
-          "value": 15,
-          "unit": "credits",
-          "sourceId": "tesu-tuition-2026"
+          "label": "24 credits at TESU: 12 in each of two terms, with the same listed fees",
+          "value": "$9,452",
+          "sourceIds": [
+            "tesu-tuition-2026",
+            "tesu-fees-2026"
+          ]
         }
       ],
       "sections": [
         {
-          "id": "define-the-finish-first",
-          "title": "First define what the remaining 30 credits must accomplish",
+          "id": "six-credits-same-bill",
+          "title": "Six fewer credits. The same $9,452 university bill.",
           "paragraphs": [
             {
-              "text": "A per-credit price becomes useful only after an evaluation identifies the work still required. This report prices four hypothetical students with exactly 30 semester credits remaining, all completed through their receiving university. It assumes 90 earlier credits already satisfy the appropriate requirements of a 120-credit degree. That is an analytical starting point, not a prediction that a submitted transcript will receive that award."
+              "text": "You have 30 credits left for your bachelor’s degree. You find another six credits you could transfer in, bringing the university coursework down to 24. Fewer classes should mean a smaller bill, right? At a school that charges by the term, it depends on how those classes fit into your schedule."
             },
             {
-              "text": "The program scopes are UMGC’s online B.S. in Business Administration and Management for the 2026–27 entry cohort and TESU’s online B.A. in Liberal Studies under current published requirements. The scenarios assume an approved remaining curriculum, including required orientation or cornerstone work and the capstone. They compare billing mechanisms rather than interchangeable degree plans.",
-              "sourceIds": [
-                "umgc-business-program",
-                "umgc-degree-requirements",
-                "tesu-liberal-program"
-              ]
-            }
-          ]
-        },
-        {
-          "id": "price-the-billing-rule",
-          "title": "The same credit count does not imply the same formula",
-          "paragraphs": [
-            {
-              "text": "UMGC posts $337 per credit for its Maryland/in-state standard undergraduate rate and $499 for the standard out-of-state rate in Fall 2026 and Spring 2027. Both modeled students take 15 credits each semester. We add $15 per credit in technology charges, one $50 admission application and one $50 diploma fee: $10,660 and $15,520 respectively. These are nonmilitary, stateside online scenarios without discounts or fee waivers.",
-              "sourceIds": [
-                "umgc-tuition-2026"
-              ]
-            },
-            {
-              "text": "TESU automatically applies flat tuition to eligible students taking 9–18 credits in a term. At our 15-credit load, the posted New Jersey and out-of-state term prices are $3,595 and $4,652. Two terms plus the $50 application and $98 graduation audit produce $7,338 and $9,452. Multiplying all 30 credits by TESU’s part-time per-credit price would use the wrong billing rule for these scenarios.",
+              "text": "Consider an eligible out-of-state student at Thomas Edison State University taking online courses. At the reviewed rate, 15 credits in each of two terms costs $9,304 in tuition. Reduce that to 12 credits in each term and tuition is still $9,304. Add the same $50 application and $98 graduation-audit fees: both university totals are $9,452.",
               "sourceIds": [
                 "tesu-tuition-2026",
                 "tesu-fees-2026"
               ]
             },
             {
-              "text": "UMGC’s two classifications differ by $4,860 here: 30 × ($499 − $337). The technology and one-time charges are identical. This calculation isolates the residency-rate difference while keeping the credit load and included fees unchanged."
-            },
-            {
-              "text": "Confirm the rate classification before budgeting. UMGC determines tuition status using its admission residency questionnaire and applicable policy; an address by itself is not our eligibility test.",
+              "text": "Why? TESU’s published flat-rate tuition covers eligible loads of 9–18 credits per term. Both schedules stay inside that range. The extra transfer credit removes coursework, but neither tuition bill gets smaller. Anything you spend to earn those extra outside credits would be additional.",
               "sourceIds": [
-                "umgc-residency"
+                "tesu-tuition-2026"
               ]
             }
           ]
         },
         {
-          "id": "separate-cost-layers",
-          "title": "Keep the university subtotal separate from the whole education budget",
+          "id": "when-extra-credit-helps",
+          "title": "A lighter workload can still be worth it",
           "paragraphs": [
             {
-              "text": "Our subtotal covers tuition and the standard charges explicitly named in each calculation. It excludes books, supplies and variable course materials, as well as housing, food, transport, internet access, financing and any conditional charges. A blank allowance would hide uncertainty, so the downloadable rows name exclusions instead of assigning them a zero-dollar cost. The individual course selection still needs its own fee check."
+              "text": "This is not a reason to stop looking for transfer credit. Six fewer university credits could make a busy term more manageable. They might give you room for work or family, or help you keep a difficult course from spilling into another paid term. Those benefits matter even when tuition stays the same."
             },
             {
-              "text": "Earlier college courses, examinations or outside providers may already have generated costs. Those belong in a separate record. For a new decision, distinguish amounts already paid from additional outside-credit spending still required. Add the latter to a forward-looking budget; retain the former when calculating the full historical cost of the degree. Neither amount can be inferred from an accepted-credit balance."
+              "text": "The question to ask before buying another course is: would these credits remove a tuition bill, make one smaller, or lighten the workload? Get the answer using your actual remaining requirements and course schedule. A different schedule could change the result; our two examples do not establish the cheapest possible way to finish 24 credits."
             },
             {
-              "text": "Our suggested comparison process is to obtain the evaluation, map required courses to actual terms, confirm the rate classification, then request a written charge estimate for that schedule. Finally, apply the student's own confirmed aid and expense figures. A lower subtotal is useful information, but the schedule must also be academically possible and sustainable alongside the student's other responsibilities."
+              "text": "The credits must also fill requirements you still need. TESU’s combined limit for noncollegiate credit is 90 credits, so a plan using 96 earlier credits needs an eligible mix of sources. It cannot simply contain 96 Sophia or other credits from that capped category.",
+              "sourceIds": [
+                "tesu-noncollegiate-policy"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "different-price-different-lesson",
+          "title": "At a per-credit school, check the rate before doing the math",
+          "paragraphs": [
+            {
+              "text": "A per-credit bill works differently: fewer billable credits can reduce tuition directly. But the rate matters too. At University of Maryland Global Campus, the standard Fall 2026 and Spring 2027 undergraduate rates are $337 per credit for Maryland/in-state students and $499 for out-of-state students. For the same 30-credit load, that is a $4,860 tuition difference before any aid.",
+              "sourceIds": [
+                "umgc-tuition-2026"
+              ]
+            },
+            {
+              "text": "Include UMGC’s published technology, application and diploma charges and the examples reach $10,660 and $15,520. These figures price the same amount of coursework under two rate classifications. They do not mean anyone can choose the lower rate: UMGC uses its residency questionnaire and policy to determine eligibility.",
+              "sourceIds": [
+                "umgc-tuition-2026",
+                "umgc-residency"
+              ]
+            },
+            {
+              "text": "TESU’s New Jersey example totals $7,338 for 30 credits across two flat-rate terms. The tables below keep all five calculations available, including the two equal-bill TESU schedules. They show why comparing a school’s advertised price with another school’s advertised price can miss what you would actually pay.",
+              "sourceIds": [
+                "tesu-tuition-2026",
+                "tesu-fees-2026"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "before-your-next-course",
+          "title": "Before you pay for the next course",
+          "paragraphs": [
+            {
+              "text": "Put your remaining degree requirements beside a schedule and a bill for each term. Then compare that with the schedule after the extra transfer credit is applied. Ask the college to confirm both the course placement and the charges. That turns “up to 90 credits accepted” into a decision you can price."
+            },
+            {
+              "text": "Keep new outside-course spending on the same page. Books, course-specific fees and living costs also belong in your budget; they are outside the university totals here. Money you already spent is useful to track, but it is different from money you still need to pay to finish."
+            },
+            {
+              "text": "The goal is a degree you can finish and afford. More accepted credits help when they remove required work. To understand the savings, follow those credits all the way to the bill."
             }
           ]
         }
       ],
       "methods": [
         {
-          "text": "We reviewed official pages on November 29, 2026 and calculated four selected scenarios; this is not a survey or a lowest-cost ranking. Tuition arithmetic was cross-checked with DegreeSteps’ existing cost engine using 120 total credits, 90 applicable prior credits and 15 university credits per term. Fees were added separately. All amounts are nominal U.S. dollars."
+          "text": "We reviewed official sources on November 29, 2026 and calculated five examples. Four have 30 semester credits remaining; the additional TESU nonresident example has 24. The original 30-credit tuition calculations were cross-checked with DegreeSteps’ existing cost engine. The 24-credit calculation uses the same published flat-rate band. Application and graduation charges are included once; all examples assume no waivers or aid."
         },
         {
-          "text": "UMGC uses 15 credits in Fall 2026 and 15 in Spring 2027 at the published rates for those semesters. It is an academic-year billing illustration, not a claim that a new applicant can now enroll retroactively. TESU uses 15 online credits in its January and May 2027 terms; the current August 2026 rates are held constant for that illustration, subject to change.",
+          "text": "The TESU examples use its B.A. in Liberal Studies, standard nonmilitary matriculated online enrollment, and January and May 2027 terms. Those terms do not overlap. Loads are 15 plus 15 or 12 plus 12, both below the normal 16-concurrent-credit limit. Rates effective August 2026 are held constant for these calculations; future rates may change. Required coursework and course availability must support the schedule.",
           "sourceIds": [
-            "umgc-tuition-2026",
-            "tesu-tuition-2026",
-            "tesu-calendar"
+            "tesu-liberal-program",
+            "tesu-calendar",
+            "tesu-course-load",
+            "tesu-tuition-2026"
           ]
         },
         {
-          "text": "Both universities impose academic requirements beyond total credits. UMGC requires 30 credits at UMGC, including at least 15 upper-level credits, and half the major at UMGC. TESU’s flat-rate policy requires 15 university residency credits. The hypothetical approved 30-credit schedules must satisfy those requirements and all applicable degree rules. Academic residency here means coursework, distinct from tuition residency classification.",
+          "text": "The 30-credit cases assume 90 applicable earlier credits; the 24-credit case assumes 96. Both TESU remainders exceed the standard 15-credit university coursework requirement. The 96-credit assumption requires an eligible credit mix within the separate 90-credit combined noncollegiate cap and correct placement toward a 120-credit degree. It is not an award of credit or a guarantee of an individual sequence.",
           "sourceIds": [
+            "tesu-residency-policy",
+            "tesu-noncollegiate-policy"
+          ]
+        },
+        {
+          "text": "UMGC examples use its online B.S. in Business Administration and Management, 2026–27 entry requirements, and 15 credits in Fall 2026 plus 15 in Spring 2027. They price those published semesters rather than imply retroactive enrollment is possible. The approved remaining work must include the required 30 UMGC credits, at least 15 upper-level UMGC credits and half the major at UMGC.",
+          "sourceIds": [
+            "umgc-business-program",
             "umgc-degree-requirements",
-            "tesu-fee-policy"
+            "umgc-tuition-2026"
           ]
         }
       ],
       "limitations": [
         {
-          "text": "This is a tuition-and-listed-fees subtotal, not a complete invoice or total degree price. UMGC course materials can cost extra; its Shady Grove charges and MRKT 311 fee are outside the online scenario. TESU clinical/practicum, assessment and other conditional services are outside the Liberal Studies online-course scenario. We assume timely registration and payment without installments, extensions, repeats or optional services.",
+          "text": "These are selected tuition-and-listed-fee calculations, not complete degree prices, a cheapest-school ranking or personal quotes. They exclude books and variable materials, conditional services or course charges, prior/outside study, housing, food, transport and financing. UMGC Shady Grove charges and the MRKT 311 fee are outside the stated online examples; TESU clinical/practicum and assessment charges are outside the stated online-course examples.",
           "sourceIds": [
             "umgc-tuition-2026",
             "tesu-fees-2026"
           ]
         },
         {
-          "text": "A 15-credit term and a 30-credit remainder are assumptions, not completion forecasts. We did not verify a student's transcript, reserve course seats or establish an individualized sequence. Aid, eligibility, institutional charges and catalog requirements can change. Recheck all inputs before committing funds; a different load, start date or requirement can change both the tuition formula and the subtotal."
+          "text": "We assume timely registration and payment without installments, repeats, extensions or optional services. A different approved load, tuition classification, degree requirement, fee waiver, start date or aid award can change the result. We have not evaluated an individual transcript or reserved courses, and these schedules do not promise a graduation date."
         }
       ],
       "sources": [
@@ -194,12 +228,33 @@
           "url": "https://www.tesu.edu/degrees-programs/bachelors/ba-liberal-studies.php",
           "publisher": "Thomas Edison State University",
           "accessedOn": "2026-11-29"
+        },
+        {
+          "id": "tesu-noncollegiate-policy",
+          "title": "Transfer Credit Policy FAQs: combined noncollegiate credit limit",
+          "url": "https://www.tesu.edu/admissions/faqs/transfer-credits.php",
+          "publisher": "Thomas Edison State University",
+          "accessedOn": "2026-11-29"
+        },
+        {
+          "id": "tesu-residency-policy",
+          "title": "Current undergraduate catalog: Residency Requirements",
+          "url": "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/university-policies-and-procedures/undergraduate-academic-policies/enrollment/residency-requirements",
+          "publisher": "Thomas Edison State University",
+          "accessedOn": "2026-11-29"
+        },
+        {
+          "id": "tesu-course-load",
+          "title": "Undergraduate Course Load: normal concurrent-credit limit",
+          "url": "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/university-policies-and-procedures/undergraduate-course-policies/course-load",
+          "publisher": "Thomas Edison State University",
+          "accessedOn": "2026-11-29"
         }
       ],
       "dataset": {
         "id": "thirty-credit-university-charges-2026",
-        "title": "Four 30-credit tuition and standard-fee scenarios",
-        "description": "All rows are DegreeSteps calculations for an assumed approved 30-semester-credit university remainder. They include the listed technology, application and graduation/diploma charges where applicable. Variable materials, aid, living costs and prior/outside study costs are excluded. Program, rate classification and modeled schedule differ as stated; this is not a full-degree price comparison.",
+        "title": "Remaining credits and the university bills they produce",
+        "description": "Five calculated tuition-and-listed-fee examples. The first two compare the same TESU nonresident rate with 30 and 24 credits remaining across two terms. The other rows preserve New Jersey TESU and two UMGC 30-credit examples. An approved remaining curriculum is assumed; aid, materials, conditional fees, living costs and prior/outside study are excluded.",
         "period": "UMGC Fall 2026/Spring 2027; TESU January/May 2027 using rates effective August 2026, held constant",
         "temporalCoverage": "2026/2027",
         "columns": [
@@ -210,8 +265,14 @@
           },
           {
             "key": "programSchedule",
-            "label": "Program and assumed 30-credit schedule",
+            "label": "Program and assumed university schedule",
             "type": "string"
+          },
+          {
+            "key": "remainingCredits",
+            "label": "Remaining university semester credits",
+            "type": "number",
+            "unit": "credits"
           },
           {
             "key": "tuition",
@@ -249,6 +310,45 @@
         ],
         "rows": [
           {
+            "scenario": "TESU — out-of-state, 30 credits left",
+            "programSchedule": "BA Liberal Studies; nonmilitary matriculated student; 15 online credits January 2027 + 15 May 2027; current rates held constant",
+            "tuition": 9304,
+            "standardFees": 148,
+            "modeledSubtotal": 9452,
+            "calculation": "2 × $4,652 flat-rate terms + $50 application + $98 graduation audit = $9,452; all 30 remaining credits completed at TESU; no waivers",
+            "excludedCosts": "Books/materials, conditional course/service fees, payment-plan or late fees, prior/outside credits, living costs and financing; aid not deducted",
+            "sourceUrls": "https://www.tesu.edu/tuition-financial-aid/tuition-fees/undergraduate.php ; https://www.tesu.edu/tuition-financial-aid/tuition-fees/university-fees/index.php",
+            "sourceIds": [
+              "tesu-tuition-2026",
+              "tesu-fees-2026",
+              "tesu-fee-policy",
+              "tesu-calendar",
+              "tesu-liberal-program"
+            ],
+            "remainingCredits": 30
+          },
+          {
+            "scenario": "TESU — out-of-state, 24 credits left",
+            "programSchedule": "BA Liberal Studies; nonmilitary matriculated student; 12 online credits January 2027 + 12 May 2027; current rates held constant",
+            "tuition": 9304,
+            "standardFees": 148,
+            "modeledSubtotal": 9452,
+            "calculation": "2 × $4,652 flat-rate terms + $50 application + $98 graduation audit = $9,452; 24 remaining credits completed at TESU, 96 applicable earlier credits from an eligible mix of sources; no waivers",
+            "excludedCosts": "Books/materials, conditional course/service fees, payment-plan or late fees, prior/outside credits, living costs and financing; aid not deducted",
+            "sourceUrls": "https://www.tesu.edu/tuition-financial-aid/tuition-fees/undergraduate.php ; https://www.tesu.edu/tuition-financial-aid/tuition-fees/university-fees/index.php",
+            "sourceIds": [
+              "tesu-tuition-2026",
+              "tesu-fees-2026",
+              "tesu-fee-policy",
+              "tesu-calendar",
+              "tesu-liberal-program",
+              "tesu-noncollegiate-policy",
+              "tesu-residency-policy",
+              "tesu-course-load"
+            ],
+            "remainingCredits": 24
+          },
+          {
             "scenario": "TESU — New Jersey flat-rate classification",
             "programSchedule": "BA Liberal Studies; nonmilitary matriculated student; 15 online credits January 2027 + 15 May 2027; current rates held constant",
             "tuition": 7190,
@@ -263,24 +363,8 @@
               "tesu-fee-policy",
               "tesu-calendar",
               "tesu-liberal-program"
-            ]
-          },
-          {
-            "scenario": "TESU — out-of-state flat-rate classification",
-            "programSchedule": "BA Liberal Studies; nonmilitary matriculated student; 15 online credits January 2027 + 15 May 2027; current rates held constant",
-            "tuition": 9304,
-            "standardFees": 148,
-            "modeledSubtotal": 9452,
-            "calculation": "2 × $4,652 flat-rate terms + $50 application + $98 graduation audit = $9,452; all 30 remaining credits completed at TESU; no waivers",
-            "excludedCosts": "Books/materials, conditional course/service fees, payment-plan or late fees, prior/outside credits, living costs and financing; aid not deducted",
-            "sourceUrls": "https://www.tesu.edu/tuition-financial-aid/tuition-fees/undergraduate.php ; https://www.tesu.edu/tuition-financial-aid/tuition-fees/university-fees/index.php",
-            "sourceIds": [
-              "tesu-tuition-2026",
-              "tesu-fees-2026",
-              "tesu-fee-policy",
-              "tesu-calendar",
-              "tesu-liberal-program"
-            ]
+            ],
+            "remainingCredits": 30
           },
           {
             "scenario": "UMGC — Maryland/in-state classification",
@@ -296,7 +380,8 @@
               "umgc-business-program",
               "umgc-degree-requirements",
               "umgc-residency"
-            ]
+            ],
+            "remainingCredits": 30
           },
           {
             "scenario": "UMGC — standard out-of-state classification",
@@ -312,152 +397,135 @@
               "umgc-business-program",
               "umgc-degree-requirements",
               "umgc-residency"
-            ]
+            ],
+            "remainingCredits": 30
           }
         ],
         "chart": {
           "type": "bar",
           "labelKey": "scenario",
           "valueKey": "modeledSubtotal",
-          "title": "Thirty credits, four defined university-charge scenarios",
-          "description": "Calculated tuition plus listed standard fees for the stated programs and schedules, before aid. Materials, conditional fees, living costs and prior/outside study are additional. The bars do not represent complete degree prices.",
+          "title": "Two TESU schedules, the same bill; three other price examples",
+          "description": "Calculated university tuition plus the listed standard fees. The first two bars use the same nonresident TESU rate and two-term schedule, with 30 versus 24 credits left. The other three are separate 30-credit examples at the stated classifications. These are not complete degree prices.",
           "unit": "USD",
           "max": 16000
         }
       },
       "toolLinks": [
         {
-          "label": "Adjust TESU tuition and your outside-course budget",
+          "label": "Adjust the 30-credit TESU example",
           "href": "/compare/?school=tesu-standard#compare-costs",
-          "description": "Start with the standard nonresident tuition model, then adjust the credit load and outside-course budget. Fees are separate."
+          "description": "Adjust the 30-credit tuition example and your outside-course budget. This tool excludes the listed university fees and does not reproduce the 96-prior-credit example."
         }
-      ]
+      ],
+      "displayDataPeriod": "2026–27 tuition rates",
+      "payoff": "Before buying another course, find out whether it will reduce your bill or lighten your workload.",
+      "previewTitle": "Two terms at TESU, with fewer credits in each"
     },
     {
       "id": "cbe-billing-periods-2026",
       "slug": "competency-based-tuition-billing-2026",
-      "title": "Competency-based tuition: what another billing period costs",
-      "description": "See how one, two or three full billing periods change tuition and listed fees at UMPI YourPace and WGU Business Management.",
+      "title": "What does a $1,800 college session actually buy you?",
+      "description": "See what UMPI’s session price covers, what a second bill adds, and how to build a budget before you enroll.",
       "publishedOn": "2026-11-29",
       "updatedOn": "2026-11-29",
       "reviewedOn": "2026-11-29",
       "dataPeriod": "Rates and policies reviewed November 29, 2026: UMPI academic year 2026–27 and WGU November 2026 catalog.",
       "category": "College costs",
-      "readingMinutes": 5,
+      "readingMinutes": 4,
       "findings": [
         {
-          "label": "UMPI undergraduate tuition per full eight-week session; online, off-campus scope",
+          "label": "One UMPI undergraduate session buys eight weeks of study",
           "value": "$1,800",
-          "unit": "per UMPI eight-week session",
+          "sourceId": "umpi-yourpace-2026-tuition",
+          "unit": "per UMPI eight-week session"
+        },
+        {
+          "label": "Tuition for two full UMPI sessions at the reviewed rate",
+          "value": "$3,600",
           "sourceId": "umpi-yourpace-2026-tuition"
         },
         {
-          "label": "WGU Business Management tuition plus resource fee per full six-month term; application separate",
-          "value": 4050,
-          "unit": "USD",
+          "label": "WGU Business Management tuition and resource fee per six-month term; application separate",
+          "value": "$4,050",
           "sourceIds": [
             "wgu-business-rate",
             "wgu-november-2026-billing"
-          ]
-        },
-        {
-          "label": "Full billing period scenarios; these are not completion-time forecasts",
-          "value": 6,
-          "sourceIds": [
-            "umpi-yourpace-2026-tuition",
-            "wgu-business-rate"
           ]
         }
       ],
       "sections": [
         {
-          "id": "bill-and-progress",
-          "title": "A subscription price needs a billing period",
+          "id": "what-you-buy",
+          "title": "You are buying eight weeks to make progress",
           "paragraphs": [
             {
-              "text": "A flat tuition price is useful only beside its billing unit. One eight-week session and one six-month term purchase different spans of enrollment. The chart keeps those periods in their original units and asks a narrow question: what would the listed charges total if a student were billed for one, two or three full periods? It does not estimate what work that student would finish."
+              "text": "At UMPI YourPace, $1,800 buys an eight-week undergraduate session. You pay the same tuition for that session regardless of how many courses you complete. The price tells you what time in the program costs; the work you finish depends on what you already know, the courses remaining and the time you can give them.",
+              "sourceIds": [
+                "umpi-yourpace-2026-tuition",
+                "umpi-yourpace-materials"
+              ]
             },
             {
-              "text": "The arithmetic makes the cost of another full period visible. It cannot tell you whether that extra period is avoidable. That depends on the requirements remaining, assessment readiness, study time, course access and the institution’s rules. Compare your likely remaining work before treating either subtotal as a personal budget."
+              "text": "If you need a second full session, tuition reaches $3,600. A third brings it to $5,400. A one-session budget leaves little room for a course or assessment that takes longer than expected. Before enrolling, put the second and third bills beside your study plan, even if you hope to finish sooner.",
+              "sourceIds": [
+                "umpi-yourpace-2026-tuition"
+              ]
             }
           ]
         },
         {
-          "id": "umpi-scope",
-          "title": "UMPI: an eight-week session at the undergraduate rate",
+          "id": "price-includes",
+          "title": "Check what sits outside the session price",
           "paragraphs": [
             {
-              "text": "UMPI lists YourPace undergraduate tuition at $1,800 per eight-week session for 2026–27. One, two and three full sessions therefore produce tuition subtotals of $1,800, $3,600 and $5,400. The scenario is online and off campus; the financial services page separates YourPace pricing from ordinary per-credit and campus charges.",
+              "text": "For online students living off campus, the UMPI examples add no recurring fee to the $1,800 tuition. UMPI says YourPace has no textbook costs, and its Business Administration page lists no application fee. Housing, optional charges and any graduation charge still need a separate place in your budget; we could not verify a current graduation charge.",
               "sourceIds": [
-                "umpi-yourpace-2026-tuition",
-                "umpi-yourpace-fee-table"
-              ]
-            },
-            {
-              "text": "No additional universal recurring program fee was identified for that scope. UMPI says YourPace materials carry no textbook costs, and its Business Administration page states there is no application fee. We did not establish a current graduation charge, so the subtotal excludes that unresolved item rather than assigning it a zero price.",
-              "sourceIds": [
+                "umpi-yourpace-fee-table",
                 "umpi-yourpace-materials",
                 "umpi-yourpace-business-admission"
               ]
             },
             {
-              "text": "YourPace normally requires applicants to be at least 20. Applicants under 20 may be considered by exception if they have an associate’s or bachelor’s degree from an accredited U.S. institution or an equivalent international institution. Program admission requirements still apply; a published session price does not establish eligibility.",
-              "sourceIds": [
-                "umpi-yourpace-eligibility"
-              ]
+              "text": "Ask for your own bill before paying. The useful answer is an itemized amount for your program and start date, including anything charged only once. A tuition headline cannot tell you what financial aid, a payment plan or a fee waiver will do to your account."
             }
           ]
         },
         {
-          "id": "wgu-scope",
-          "title": "WGU: tuition, resources and a defined application assumption",
+          "id": "wgu-time-window",
+          "title": "A WGU term buys a different amount of time",
           "paragraphs": [
             {
-              "text": "For the B.S. Business Management program, WGU lists $3,850 tuition plus a $200 resource fee per six-month term. We include the catalog’s $65 application charge once, assuming it is not waived. The resulting full-billed subtotals are $4,115, $8,165 and $12,215. We use this exact program because the catalog lists a different Project Management price.",
+              "text": "WGU’s B.S. Business Management charges $3,850 tuition plus a $200 resource fee for a six-month term. Including one unwaived $65 application fee, one, two and three full terms total $4,115, $8,165 and $12,215 at the reviewed rates. Those are six-month bills, so comparing them directly with UMPI’s eight-week bills would hide the difference in time purchased.",
               "sourceIds": [
                 "wgu-business-rate",
                 "wgu-november-2026-billing"
               ]
             },
             {
-              "text": "These figures assume payment in full without payment-plan or card convenience charges. They exclude other possible charges, living expenses and aid. WGU generally supplies required materials electronically, with exceptions; the resource fee should not be read as a guarantee that every possible purchase is covered.",
-              "sourceIds": [
-                "wgu-november-2026-billing"
-              ]
-            }
-          ]
-        },
-        {
-          "id": "final-term",
-          "title": "A full-billed scenario can overstate a final term",
-          "paragraphs": [
-            {
-              "text": "WGU permits final-term part-time enrollment when fewer than 12 required undergraduate CUs remain. Tuition is adjusted by enrolled competency units, not by months attended; applicable fees remain at their full amounts. Our chart deliberately shows full billing periods and does not apply a final-term reduction. An actual final bill can therefore differ.",
+              "text": "Your last WGU bill may be smaller. When fewer than 12 required undergraduate competency units remain, qualifying final-term tuition is reduced according to those units; the fees stay full. Finishing early within a term is different from avoiding another term’s bill, so ask WGU which rule applies to your remaining courses.",
               "sourceIds": [
                 "wgu-final-term-proration"
               ]
-            },
-            {
-              "text": "Finishing earlier within an already billed period is also different from avoiding the next bill. Before relying on a shorter study plan, confirm whether it changes the number of billed periods, qualifies for a specific adjustment, or simply leaves more unused time in the current period."
             }
           ]
         },
         {
-          "id": "make-it-personal",
-          "title": "Turn the subtotal into a usable budget",
+          "id": "plan-the-next-bill",
+          "title": "Leave with a course plan and a bill for each likely period",
           "paragraphs": [
             {
-              "text": "Start with the institution’s evaluated degree plan and your own account quote. Confirm the rate, program, start date, applicant status, fees and payment method. Then add items outside this table and consider a slower-progress case. A budget should remain workable if the next assessment or prerequisite takes longer than expected."
+              "text": "Get the college’s evaluation of your previous credit first. Write down the courses you still need, what you can start next and the weekly study time you can protect. Then price the plan with room for another paid period. You can use the UMPI calculator below to change the number of sessions and add your outside-course budget."
             },
             {
-              "text": "The programs were selected because their current public billing facts could be verified. Their different session lengths, requirements and learner populations prevent a meaningful school ranking from these six bars. A smaller displayed subtotal does not show an equal amount of completed education, a lower complete degree price or a better outcome."
+              "text": "Before building your budget around one paid period, ask the college what you would owe for the next one if you still had courses left."
             }
           ]
         }
       ],
       "methods": [
         {
-          "text": "We reviewed official pricing and policy pages on November 29, 2026. WGU’s catalog landing page identifies November 2026 as the current edition; that catalog’s October 1, 2026 rate schedule and the exact Business Management program page support the WGU amounts used here.",
+          "text": "Official prices and policies were checked November 29, 2026. UMPI’s rate is for academic year 2026–27. WGU’s November 2026 catalog, with rates effective October 1, and its exact Business Management page support that program’s figures. Project Management has a different listed rate.",
           "sourceIds": [
             "wgu-current-catalog",
             "wgu-november-2026-billing",
@@ -465,21 +533,21 @@
           ]
         },
         {
-          "text": "Each subtotal equals full billing periods × (tuition + recurring fees included in the table) + one-time charges included. UMPI’s fee input is zero because this table adds no additional recurring fee; other possible or unresolved charges remain excluded."
+          "text": "For one, two or three full periods, we multiply tuition plus the recurring fees included by the number of periods, then add included one-time charges. WGU includes a $65 application fee once. UMPI includes no application charge. Rates are held constant for illustration, without a promise that future prices will stay unchanged."
         },
         {
-          "text": "All scenarios hold the reviewed rates constant. Later periods may fall outside the current price schedule; no future rate freeze is assumed as an institutional promise. We do not convert eight weeks to calendar months, or competency units to another institution’s credits."
+          "text": "UMPI uses eight-week sessions; WGU uses six-calendar-month terms. We make no month, workload or credit conversion between them. WGU final-term reductions are excluded from the full-term examples."
         }
       ],
       "limitations": [
         {
-          "text": "These subtotals cover the listed charges, not the full cost of attendance or a guaranteed graduation price. Prior credit, eligibility, academic progress and current account status determine the applicable personal case."
+          "text": "These are bills for the listed charges, not complete degree prices or finish-time predictions. Housing, living costs, aid, discounts, optional services, special course charges and unresolved charges are excluded. WGU payment-plan or card charges are excluded; some materials can cost extra. UMPI’s unverified graduation charge is excluded rather than assigned a zero-dollar price."
         },
         {
-          "text": "Housing, living costs, aid, discounts, scholarships, optional services, special course charges and unresolved charges are excluded. UMPI campus residence would add charges. WGU application waivers and qualifying final-term adjustments change the illustrated bill."
-        },
-        {
-          "text": "The chart compares one to three full bills within each program. It is not a prediction that any student will finish in one, two or three periods. Neither program’s billing duration is a completion-time promise."
+          "text": "Admission and current account status matter. UMPI normally requires applicants to be at least 20; younger applicants may be considered by its degree-holder exception. Campus residence adds charges. Confirm your eligibility, rate and fee treatment with the institution before enrolling.",
+          "sourceIds": [
+            "umpi-yourpace-eligibility"
+          ]
         }
       ],
       "sources": [
@@ -731,33 +799,35 @@
           "href": "/compare/?school=umpi-yourpace#compare-costs",
           "description": "Adjust paid sessions and your outside-course budget using UMPI’s undergraduate tuition model."
         }
-      ]
+      ],
+      "payoff": "Know what one session covers and budget for the next bill.",
+      "displayDataPeriod": "Prices checked November 2026"
     },
     {
       "id": "returning-to-college-2026",
       "slug": "returning-to-college-2026",
-      "title": "Where adults return to college after stopping out",
-      "description": "Among under-65 students with some college but no credential who re-enrolled in 2024–25, 65.6% changed institutions. Our analysis turns that finding into a practical comparison of remaining degree requirements, price and study schedules.",
+      "title": "Going back to college? Look beyond your old school",
+      "description": "Your old college is one option. Compare what your credits count toward, what you still need to take, and whether the schedule fits your life before choosing where to return.",
       "publishedOn": "2026-11-29",
       "updatedOn": "2026-11-29",
       "reviewedOn": "2026-11-29",
       "dataPeriod": "SCNC population as of July 31, 2024; re-enrollment during academic year 2024–25",
       "category": "Returning to college",
-      "readingMinutes": 5,
+      "readingMinutes": 4,
       "findings": [
         {
-          "label": "Changed institutions among under-65 SCNC students who re-enrolled in 2024–25; calculated complement of 34.4%",
+          "label": "Changed colleges when returning in 2024–25; people under 65 who had left without a credential. Calculated from the reported 34.4% who returned to their previous college.",
           "value": 65.6,
           "unit": "%",
           "sourceId": "nsc-scnc-2026"
         },
         {
-          "label": "Working-age SCNC population, ages 18–64, at the start of 2024–25",
+          "label": "Adults ages 18–64 with some college but no credential at the start of 2024–25",
           "value": "37.77 million",
           "sourceId": "nsc-scnc-release-2026"
         },
         {
-          "label": "SCNC students who re-enrolled during 2024–25; an annual flow, distinct from the population estimate",
+          "label": "People who re-enrolled during 2024–25 after leaving college without a credential",
           "value": "1.03 million",
           "sourceId": "nsc-scnc-release-2026"
         }
@@ -765,16 +835,16 @@
       "sections": [
         {
           "id": "returning-often-means-moving",
-          "title": "A return plan often involves a new institution",
+          "title": "Give yourself more than one way back",
           "paragraphs": [
             {
-              "text": "The National Student Clearinghouse Research Center’s November 2026 release puts the working-age population with some college but no credential at 37.77 million at the start of 2024–25. During that academic year, 1.03 million SCNC students re-enrolled. These are different measures: a population estimate and an annual enrollment flow. They describe a large planning need, rather than an individual student’s probability of returning.",
-              "sourceIds": [
-                "nsc-scnc-release-2026"
-              ]
+              "text": "If you’re ready to go back to college, your old school is an obvious first call. Before asking how to re-enroll, ask what you would still have to do to graduate. Then ask a second college the same question."
             },
             {
-              "text": "Among the under-65 SCNC students who returned, 34.4% re-enrolled at their previous institution. Subtracting that share from 100 gives 65.6% who changed institutions. The chart compares destinations within the returning group; it does not divide all 37.77 million adults into these two categories. Nor does it establish that a new college produces a better result.",
+              "text": "That second answer gives you something useful to compare. You may still choose the familiar school, but you can choose it knowing how the remaining courses, price and schedule stack up. If you work full time or care for family, those details matter more than whether the campus name is familiar."
+            },
+            {
+              "text": "Returning elsewhere is common. Among people under 65 who had left college without a credential and re-enrolled in 2024–25, 34.4% returned to their previous college. That leaves 65.6% who changed institutions. These National Student Clearinghouse figures describe what returning students did; they do not show that switching led to better results.",
               "sourceIds": [
                 "nsc-scnc-2026",
                 "nsc-scnc-methods-2026"
@@ -784,28 +854,34 @@
         },
         {
           "id": "compare-remaining-work",
-          "title": "Compare the work remaining toward one specific degree",
+          "title": "Ask what your old credits will actually count toward",
           "paragraphs": [
             {
-              "text": "DegreeSteps’ decision framework starts with a single target: the degree and major the student now wants. A useful comparison asks each candidate college to map the same transcript against that target’s requirements. Record the remaining courses, prerequisites, residency requirements and any program admission conditions. A larger transfer-credit total can be less useful than a smaller total that satisfies more required courses. Historical federal research identifies credits that fail to transfer or count toward a degree as a potential source of additional expense.",
+              "text": "Send both colleges your transcript and the name of the degree you want now. Ask: Which requirements have I already met, and which courses would I still need? Request an evaluation against that degree, rather than stopping at a general answer about how many credits the college accepts."
+            },
+            {
+              "text": "Accepted credits and a shorter route to graduation can be different things. Credits that fill electives may leave required major courses untouched. GAO’s historical research describes extra expense when transferred credits fail to count toward a degree. That makes the remaining course list an important part of any price comparison.",
               "sourceIds": [
                 "gao-transfer-2017"
               ]
             },
             {
-              "text": "Consider a hypothetical student choosing between two colleges. College A accepts 60 prior credits and College B accepts 45. Those totals alone cannot settle the decision. If A leaves 18 required courses and B leaves 15, the next comparison is the actual course sequence and price of that remaining work. This example illustrates a planning question; it is not an observed outcome, a national average or a promise that either college will make a particular award."
+              "text": "Read the evaluations side by side. Look for required courses, prerequisites and any minimum amount of study the college requires you to complete there. Ask the evaluator to explain anything you cannot match to your transcript. A clear answer should let you name the work ahead, rather than leave you guessing from a credit total."
             }
           ]
         },
         {
           "id": "price-a-feasible-return",
-          "title": "Price a schedule the student can sustain",
+          "title": "Check the schedule before you choose",
           "paragraphs": [
             {
-              "text": "Next, build a term-by-term plan using a realistic study load. Ask when required courses run, whether prerequisite chains create gaps and whether the proposed format fits work and caregiving. A plan should name the next courses and their availability, rather than simply divide a remaining credit balance by an optimistic pace. The student can then see which assumptions require confirmation before enrollment."
+              "text": "Now test that course list against the time you actually have. If you can manage one class at a time, ask the college to build around that pace. Check when each required class runs, which courses must come first and whether any attendance requirements conflict with work."
             },
             {
-              "text": "Compare quoted tuition and required fees for that schedule, expected aid, books, travel or technology expenses, and any balance that affects access to records or enrollment. Keep confirmed amounts separate from estimates. Our suggested decision rule is to compare the affordable, feasible work remaining at each institution. The national destination split justifies investigating multiple options; the student's evaluated degree plan supplies the evidence for choosing among them."
+              "text": "Ask for the tuition and required fees for that schedule, then add your likely books, travel, technology and other expenses. Keep confirmed aid separate from aid you hope to receive. A plan with an attractive tuition rate still needs to fit your monthly budget and the hours you can give it."
+            },
+            {
+              "text": "Before committing, you should have two understandable answers to the same request: “Show me what I have left to finish, when I can take it and what I would be charged.” Take any unresolved questions back to the college. You are choosing the next part of your education; you do not have to choose it on familiarity alone."
             }
           ]
         }
@@ -836,7 +912,7 @@
           ]
         },
         {
-          "text": "The college comparison framework and two-college example are our analysis, not findings tested by NSC. A receiving institution’s evaluation and applicable catalog determine an individual credit award. A published transfer policy does not guarantee that particular credits satisfy a chosen major."
+          "text": "The advice above is DegreeSteps’ interpretation, not an approach tested by NSC. An institution’s evaluation and applicable catalog determine an individual credit award. A published transfer policy does not guarantee that particular credits satisfy the chosen major. We have not evaluated an individual transcript, budget or course schedule."
         }
       ],
       "sources": [
@@ -946,34 +1022,36 @@
           "unit": "%",
           "max": 100
         }
-      }
+      },
+      "displayDataPeriod": "Students returning in 2024–25",
+      "payoff": "Get two colleges to show you exactly what is left to finish."
     },
     {
       "id": "community-college-transfer-outcomes-2026",
       "slug": "community-college-transfer-outcomes-2026",
-      "title": "Two checkpoints on the community college path to a bachelor’s degree",
-      "description": "For first-time-ever community college entrants in fall 2018, 31.6% transferred to a four-year college within six years. We separate reaching transfer from completing a bachelor’s and explain why the denominator changes the story.",
+      "title": "Will your community college classes count toward the degree you want?",
+      "description": "Planning on community college and then a bachelor’s? Learn what to ask the university before paying for classes, so you can see how those courses fit the degree you want.",
       "publishedOn": "2026-11-29",
       "updatedOn": "2026-11-29",
       "reviewedOn": "2026-11-29",
       "dataPeriod": "Fall 2018 community college entrants followed for six years; separately, 2018–19 entering transfer students followed for six years after transfer",
       "category": "Transfer outcomes",
-      "readingMinutes": 5,
+      "readingMinutes": 4,
       "findings": [
         {
-          "label": "Transferred to a four-year institution within six years of community college entry; first-time-ever fall 2018 entrants",
+          "label": "Reached a four-year college within six years; students who started college for the first time at a community college in fall 2018",
           "value": 31.6,
           "unit": "%",
           "sourceId": "nsc-tracking-transfer-2026"
         },
         {
-          "label": "Bachelor’s completion within the same six-year entry window; calculated share of that original cohort",
+          "label": "Finished a bachelor’s within those same six years; calculated share of the original fall 2018 students",
           "value": 15.4,
           "unit": "%",
           "sourceId": "nsc-tracking-transfer-2026"
         },
         {
-          "label": "Bachelor’s completion among the students who transferred, within six years of initial community college entry; a conditional rate",
+          "label": "Finished a bachelor’s among those who transferred, within six years of first starting community college",
           "value": 48.7,
           "unit": "%",
           "sourceId": "nsc-tracking-transfer-2026"
@@ -982,62 +1060,74 @@
       "sections": [
         {
           "id": "two-distinct-checkpoints",
-          "title": "Getting to transfer and completing afterward are separate questions",
+          "title": "Find out where the classes will count",
           "paragraphs": [
             {
-              "text": "The National Student Clearinghouse Research Center’s March 2026 update follows fall 2018 entrants. First-time-ever community college entrants had a six-year transfer rate of 31.6%; 48.7% of those transfers completed a bachelor’s within the same entry window. DegreeSteps calculates 31.6 × 48.7 ÷ 100 = 15.3892%, rounded to 15.4% of original entrants.",
-              "sourceIds": [
-                "nsc-tracking-transfer-2026"
-              ]
+              "text": "If community college is the first step toward a bachelor’s, ask the university a question before paying for the first classes: Which of these courses will satisfy requirements for the major I want? That answer is the foundation of the transfer plan."
             },
             {
-              "text": "Our chart follows a hypothetical group of 100 original entrants through those nested outcomes. Its bars are not three disjoint destinations: students who complete a bachelor’s are included among those who transferred. The 100-student base makes the denominator visible; it is not an actual sample of 100 people. The calculation should be read as a rounded representation of the published national shares."
-            }
-          ]
-        },
-        {
-          "id": "a-different-clock",
-          "title": "A post-transfer rate answers a different question",
-          "paragraphs": [
-            {
-              "text": "For a separate group entering public four-year institutions after community college transfer in 2018–19, NSC reports 71.2% bachelor’s completion within six years after transfer. That group had already transferred and its clock starts after transfer. Its rate cannot replace the chart’s conditional 48.7% or establish a causal effect of destination choice.",
-              "sourceIds": [
-                "nsc-tracking-transfer-2026"
-              ]
-            },
-            {
-              "text": "A student asking about a potential destination should therefore request two pieces of information: who is included in the advertised outcome, and when follow-up begins. An attractive rate can be accurate while answering a different question from the one the student has. For our comparison framework, transfer-entry outcomes inform the destination question; outcomes from initial community college entry describe the broader pathway."
-            }
-          ]
-        },
-        {
-          "id": "plan-for-both-checkpoints",
-          "title": "Build a plan that addresses both checkpoints",
-          "paragraphs": [
-            {
-              "text": "For someone pursuing a bachelor’s, DegreeSteps’ first planning checkpoint is a feasible transfer route. Identify the intended major and likely receiving institution, then check the receiving program’s admission requirements, prerequisite sequence and applicable transfer agreement. Request a course-level map before adding courses simply to raise the credit total. This is a proposed planning process, not an intervention evaluated by the national report."
-            },
-            {
-              "text": "The second checkpoint is the remaining degree after transfer. Suppose a student expects to arrive with 60 accepted credits. A workable budget still needs the actual remaining requirements, course availability, residency obligations, aid eligibility and a sustainable study load. Accepted credits can count differently toward a degree. GAO’s historical work identifies additional expense when students repeat credits that do not transfer or satisfy requirements; it does not supply a current credit-loss rate for this cohort.",
+              "text": "A course can be accepted for credit without replacing a course required for the degree. GAO’s historical research describes the extra expense students can face when credits do not transfer or count toward graduation. A credit total alone will not tell you which requirements remain.",
               "sourceIds": [
                 "gao-transfer-2017"
               ]
             },
             {
-              "text": "The practical use of the funnel is to expose questions a tuition-only comparison misses. It does not decide whether community college is the right starting point for a particular person. Its value is keeping the whole intended route visible: getting admitted to the destination, carrying useful coursework forward and financing the remaining program. Each assumption can then be checked against a named program’s current rules."
+              "text": "For a parent comparing options, the useful document is a course list checked against a named university and major. Ask the community college to help build it, then ask the university to explain how each class will be used. Save the written answers and the requirements they refer to. You want to know what each semester is accomplishing."
+            }
+          ]
+        },
+        {
+          "id": "a-different-clock",
+          "title": "Keep the plan going after transfer",
+          "paragraphs": [
+            {
+              "text": "Getting into a university and finishing there are separate steps. The National Student Clearinghouse followed students who first entered college at a community college in fall 2018. Within six years, 31.6% had reached a four-year institution. Our calculation indicates that 15.4% of the original students finished a bachelor’s during that same period.",
+              "sourceIds": [
+                "nsc-tracking-transfer-2026"
+              ]
+            },
+            {
+              "text": "Those numbers include students with different goals, not just people seeking a bachelor’s. They are not a prediction for your family. For someone who does want a bachelor’s, they underline a useful distinction: the plan needs to cover both the move to a university and the work left after arriving."
+            }
+          ]
+        },
+        {
+          "id": "plan-for-both-checkpoints",
+          "title": "Take the university a course list before you pay",
+          "paragraphs": [
+            {
+              "text": "Start with the intended major and at least one likely transfer university. Ask about admission requirements, grades, prerequisites and any transfer agreement that applies. Have someone explain what the agreement covers for that program. Keep questions about admission separate from questions about how particular courses satisfy the degree."
+            },
+            {
+              "text": "Next, ask what would remain after the proposed community college courses are complete. Which university courses would still be required? When are they offered? How much study must happen at the university itself? Use those answers to build the later semesters and their costs, including a study load the student could realistically sustain."
+            },
+            {
+              "text": "Recheck the plan if the major or destination changes. The question remains the same: What will these classes do for the degree now being pursued? Community college can be a deliberate first step. The practical job before enrollment is to make the next step specific enough to check."
             }
           ]
         }
       ],
       "methods": [
         {
-          "text": "All chart rows use first-time-ever fall 2018 community college entrants and six years from initial entry. The normalized base is 100%; transfer is reported at 31.6%. Bachelor’s completion is calculated as 31.6 × 48.7 ÷ 100 = 15.3892%, rounded to 15.4%. Rounding in both inputs affects the result.",
+          "text": "The chart follows first-time-ever fall 2018 community college entrants for six years from entry, starting at 100%. Transfer is reported at 31.6%; 48.7% of those transfers completed a bachelor’s in that same window. The share of original students completing is calculated: 31.6 × 48.7 ÷ 100 = 15.3892%, rounded to 15.4%. Both inputs are rounded.",
           "sourceIds": [
             "nsc-tracking-transfer-2026"
           ]
         },
         {
           "text": "The dataset contains our small curated selection and calculation, not student-level data or the complete NSC data product. The nested bars must not be summed. The conditional 48.7% and separately defined 71.2% are explained in prose rather than plotted against the original cohort."
+        },
+        {
+          "text": "A separate group in the report entered public four-year institutions after community college transfer in 2018–19. Of those students, 71.2% completed a bachelor’s within six years after transfer. Their six years begin after the move; the chart’s six years begin at initial community college enrollment. The two groups and starting points differ, so the rates are not interchangeable.",
+          "sourceIds": [
+            "nsc-tracking-transfer-2026"
+          ]
+        },
+        {
+          "text": "The GAO report was published in 2017 and examines 2004–09 data. It provides historical context and does not supply a current credit-loss rate.",
+          "sourceIds": [
+            "gao-transfer-2017"
+          ]
         }
       ],
       "limitations": [
@@ -1152,39 +1242,35 @@
           "unit": "%",
           "max": 100
         }
-      }
+      },
+      "displayDataPeriod": "Fall 2018 starters, followed for six years",
+      "payoff": "Check the classes against the university’s degree requirements before paying for them."
     },
     {
       "id": "transfer-policy-caps-2026",
       "slug": "transfer-credit-limits-2026",
-      "title": "Transfer limits: why 90 credits can mean different things",
-      "description": "An original, source-linked comparison of six selected colleges shows how overall transfer limits, source categories and residency rules interact.",
+      "title": "A college accepts 90 credits. How many will count toward your degree?",
+      "description": "See why APU’s 90-credit maximum includes only 60 nontraditional credits, and what to get in your degree evaluation before buying another course.",
       "publishedOn": "2026-11-29",
       "updatedOn": "2026-11-29",
       "dataPeriod": "Official policies reviewed November 18–29, 2026; catalog scopes vary by row.",
       "category": "Credit portability",
-      "readingMinutes": 6,
+      "readingMinutes": 4,
       "findings": [
         {
-          "label": "Selected institutions",
-          "value": 6,
-          "sourceIds": [
-            "apu-transfer-policy",
-            "champlain-catalog-policy",
-            "liberty-online-policy",
-            "tesu-residency-policy",
-            "umgc-degree-policy",
-            "wgu-november-catalog"
-          ]
+          "label": "APU’s overall bachelor’s transfer limit",
+          "value": 90,
+          "unit": "semester credits",
+          "sourceId": "apu-transfer-policy"
         },
         {
-          "label": "APU nontraditional ceiling within its overall allowance",
+          "label": "APU’s limit within that total for nontraditional credit",
           "value": 60,
           "unit": "semester credits",
           "sourceId": "apu-transfer-policy"
         },
         {
-          "label": "TESU combined noncollegiate ceiling under either shown residency option",
+          "label": "TESU’s combined noncollegiate limit under both residency options shown",
           "value": 90,
           "unit": "semester credits",
           "sourceId": "tesu-noncollegiate-policy"
@@ -1192,187 +1278,110 @@
       ],
       "sections": [
         {
-          "id": "three-checks",
-          "title": "A transfer ceiling answers only one question",
+          "id": "ninety-does-not-settle-it",
+          "title": "Start with the 90/60 difference at APU",
           "paragraphs": [
             {
-              "text": "A published transfer maximum sets an outer limit. A credit source must also qualify under the institution’s rules, and an accepted course must fit the requirements of the chosen degree. Our comparison of six selected institutions documents how those checks differ. It measures published policy, not student outcomes or how much credit any individual will receive.",
-              "sourceIds": [
-                "apu-transfer-policy",
-                "champlain-catalog-policy",
-                "umgc-degree-policy",
-                "wgu-november-catalog"
-              ]
-            },
-            {
-              "text": "The dataset contains seven policy options because TESU’s standard residency and Edison Accelerate fee option have different institutional coursework requirements. These are alternative options at one institution, not separate colleges.",
-              "sourceIds": [
-                "tesu-residency-policy",
-                "tesu-accelerate-policy"
-              ]
-            }
-          ]
-        },
-        {
-          "id": "source-categories",
-          "title": "The credit category can change the limit",
-          "paragraphs": [
-            {
-              "text": "American Public University lists a 90-credit bachelor’s transfer maximum that includes no more than 60 nontraditional credits. Its definition includes assessment, competency testing, prior learning, military occupations and industry training. A student cannot treat the 90-credit headline as permission to bring 90 credits from that category.",
+              "text": "American Public University allows up to 90 transfer credits toward a bachelor’s degree, but no more than 60 can be nontraditional credit. That category includes credit from assessment, competency testing, prior learning, military occupations and industry training. The 90-credit headline alone cannot tell you how much of your own credit qualifies.",
               "sourceIds": [
                 "apu-transfer-policy"
               ]
             },
             {
-              "text": "Champlain College Online combines direct transfer and prior learning assessment within a 90-credit bachelor’s maximum. Examination programs such as CLEP and AP have a separate 60-credit limit. Its catalog includes alternative course providers among prior learning options, so a limit on examinations should not be relabeled as a limit on every alternative course.",
+              "text": "Before paying for another outside course, ask which category it falls into and which degree requirement it would satisfy. A college can recognize learning without using it to replace the particular class you need next. Get the receiving course or credit award and its place in your degree plan, not just an accepted-credit total."
+            }
+          ]
+        },
+        {
+          "id": "requirements-still-left",
+          "title": "Find the courses you must still take at the college",
+          "paragraphs": [
+            {
+              "text": "Transfer limits also sit beside requirements for work completed through the college. This is academic residency; it does not mean moving to campus. For example, Liberty’s online History degree requires 25% of the degree and 25% of the major through Liberty. UMGC requires at least 30 credits there, including at least 15 upper-level credits.",
+              "sourceIds": [
+                "liberty-online-policy",
+                "liberty-history-catalog",
+                "umgc-degree-policy",
+                "tesu-residency-policy"
+              ]
+            },
+            {
+              "text": "Credit type can matter again. Champlain College Online allows up to 90 bachelor’s credits from transfer and prior learning combined, but examination programs such as CLEP and AP have a separate 60-credit limit. Ask about your actual courses and exams before choosing how to earn more credit.",
               "sourceIds": [
                 "champlain-catalog-policy"
               ]
-            },
-            {
-              "text": "UMGC’s 90-credit bachelor’s maximum combines all external sources. ACE/NCCRS evaluated noncollegiate learning may qualify when applicable to the degree, but source recognition does not promise an individually usable 90-credit basket.",
-              "sourceIds": [
-                "umgc-degree-policy",
-                "umgc-noncollegiate-policy"
-              ]
             }
           ]
         },
         {
-          "id": "residency",
-          "title": "Institutional coursework and the major still matter",
+          "id": "tesu-one-fourteen",
+          "title": "TESU’s 114-credit possibility still has a 90-credit limit inside it",
           "paragraphs": [
             {
-              "text": "For the scoped 120-credit Liberty History B.S. online degree, a 25% institutional degree requirement leaves a derived overall outside-credit bound of 90 credits. The separate 25% major residency rule can constrain where transferred courses apply. The number of major credits depends on the exact degree ledger.",
-              "sourceIds": [
-                "liberty-online-policy",
-                "liberty-history-catalog"
-              ]
-            },
-            {
-              "text": "UMGC requires at least 30 credits at UMGC and at least 15 upper-level credits there. Half the major must also be completed at UMGC, with named exceptions for Applied Technology and General Studies. These requirements remain relevant even when prior credit qualifies under the all-sources ceiling.",
-              "sourceIds": [
-                "umgc-degree-policy"
-              ]
-            },
-            {
-              "text": "Champlain’s catalog explicitly requires 30 credits at the institution. Its admissions transfer page places a 15-hour upper-level major requirement under the heading about credits completed at Champlain. Both sources belong beside a comparison of overall transfer limits.",
-              "sourceIds": [
-                "champlain-catalog-policy",
-                "champlain-transfer-policy"
-              ]
-            }
-          ]
-        },
-        {
-          "id": "tesu-options",
-          "title": "TESU shows why a policy option needs its own row",
-          "paragraphs": [
-            {
-              "text": "TESU’s standard nonmilitary residency requires 15 credits in specified university course formats. For the 120-credit Accounting degree, subtracting 15 produces a 105-credit theoretical outside-credit bound. This is our calculation from residency and degree size, not a promise that 105 credits will transfer or satisfy the degree.",
+              "text": "For TESU’s 120-credit Accounting degree, the standard nonmilitary route requires 15 TESU course credits. That leaves room for at most 105 outside credits before other degree rules are applied. Edison Accelerate’s published $3,468 fee reduces that residency requirement to six credits: SOS-1100 and the capstone. Subtract six from 120 and the possible outside-credit total becomes 114.",
               "sourceIds": [
                 "tesu-residency-policy",
+                "tesu-accelerate-policy",
                 "tesu-accounting-catalog"
               ]
             },
             {
-              "text": "The published $3,468 Edison Accelerate fee reduces credit hour residency to six required credits, SOS-1100 and the capstone. Subtracting six from 120 produces a different theoretical bound of 114. Other degree policies remain in force, including the combined 90-credit noncollegiate limit. The 114-credit figure therefore requires an eligible mixture of credit; it does not describe 114 Sophia, Study.com or ACE credits.",
+              "text": "But the combined limit for noncollegiate credit remains 90. It covers ACE/NCCRS recommendations, training and specified exams across providers. Reaching 114 would require an eligible mixture of credit that also meets the degree requirements. It does not mean 114 Sophia, Study.com or ACE credits.",
               "sourceIds": [
-                "tesu-accelerate-policy",
-                "tesu-noncollegiate-policy",
-                "tesu-accounting-catalog"
+                "tesu-noncollegiate-policy"
               ]
+            },
+            {
+              "text": "Before paying the fee or buying courses, ask TESU to evaluate the mixture you already have. The key question is whether those credits fill your remaining requirements under the residency option you intend to use."
             }
           ]
         },
         {
-          "id": "wgu-units",
-          "title": "WGU’s percentage needs program and unit context",
+          "id": "wgu-course-match",
+          "title": "At WGU, ask for the course and competency units being replaced",
           "paragraphs": [
             {
-              "text": "WGU’s November 2026 catalog publishes an overall transfer ceiling of 75% and states that the maximum is determined on a programmatic basis. The residency handbook also requires at least 25% of degree CUs earned in the active program, in addition to required capstone courses or clinicals. The scoped Business Management curriculum is 110 competency units and includes a four-CU capstone.",
+              "text": "WGU publishes a 75% overall transfer limit, then determines how much can transfer for each program. Its Business Management degree uses 110 competency units, or CUs, and includes a four-CU capstone. Required WGU coursework and active-program residency still apply.",
               "sourceIds": [
                 "wgu-november-catalog",
                 "wgu-residency-policy"
               ]
             },
             {
-              "text": "We retain WGU’s competency units as their own receiving unit. Its chart value is the published percentage, not an assertion that 75% is attainable for this program or that a WGU CU has the same workload or transfer treatment as a semester credit elsewhere. Absolute WGU maximum and institutional minimum quantities are left unreported.",
-              "sourceIds": [
-                "wgu-november-catalog",
-                "wgu-residency-policy"
-              ]
+              "text": "Ask WGU to identify the course and CUs each outside course would replace. Keep the original course’s credit amount beside WGU’s award. A semester-credit total from another source is not enough to establish which WGU requirements are finished."
             }
           ]
         },
         {
-          "id": "use-the-data",
-          "title": "Use the policy comparison to frame an evaluation",
+          "id": "get-the-degree-evaluation",
+          "title": "Ask for a degree evaluation, not a bigger transfer number",
           "paragraphs": [
             {
-              "text": "The practical questions are specific: Which catalog and delivery mode apply? Which source category covers the credit? Which requirements can each course meet? What institutional, major, level, grade and timing rules still apply? The linked sources and scope fields make those questions visible; the institution’s own evaluation decides the award.",
-              "sourceIds": [
-                "apu-transfer-policy",
-                "champlain-transfer-policy",
-                "liberty-online-policy",
-                "tesu-accelerate-policy",
-                "umgc-degree-policy",
-                "wgu-november-catalog"
-              ]
+              "text": "Request a course-by-course list showing the credit awarded, the requirement each course satisfies and the courses still required through the college. Use your intended major, delivery format and catalog. If credit counts only as an elective, find out whether you have elective space left."
+            },
+            {
+              "text": "Make that list the basis for your next purchase."
             }
           ]
         }
       ],
       "methods": [
         {
-          "text": "DegreeSteps compared six institutions already present in its research library. This is a purposive convenience sample, not a representative sample of U.S. higher education, and the rows are displayed alphabetically rather than ranked."
+          "text": "We compared seven policy options at six institutions already covered by DegreeSteps. This selected convenience sample is not nationally representative and is not a school ranking. TESU appears twice because its residency options differ."
         },
         {
-          "text": "Each row preserves a program or policy scope, catalog context, modality, receiving credit unit, official source URLs, review date, conditions and the fields derived by calculation. TESU has two mutually alternative policy rows."
+          "text": "APU Communication, UMGC Communication Studies, Champlain online bachelor’s policy and Liberty online History use 2026–27 sources. TESU Accounting uses the current catalog without an established numbered year. WGU uses Business Management BSMGT202605 in its November 2026 catalog. Sources were reviewed November 18–29; each source record retains its actual date."
         },
         {
-          "text": "Overall percentages divide the scoped outside-credit ceiling by the reference degree total, except WGU, where the catalog supplies the percentage directly. The chart compares nominal policy ceilings only. It does not measure applicable credits, course workload, savings, speed or educational quality."
-        },
-        {
-          "text": "For APU, the 30-credit institutional lower bound is calculated from the 120-credit degree and 90-credit transfer maximum. Liberty’s 90-credit bound is calculated from its 25% degree residency requirement. TESU’s 105- and 114-credit bounds are calculated from its two residency options. Derived bounds are labeled in the dataset.",
-          "sourceIds": [
-            "apu-transfer-policy",
-            "apu-communication-catalog",
-            "liberty-online-policy",
-            "liberty-history-catalog",
-            "tesu-residency-policy",
-            "tesu-accelerate-policy",
-            "tesu-accounting-catalog"
-          ]
-        },
-        {
-          "text": "Source evidence includes retained official page extracts and source-bound catalog reviews from November 2026. TESU’s residency, Edison Accelerate and noncollegiate policy pages, and WGU’s November catalog, were opened again on November 29. A source’s earlier review date is retained when only its saved extract was read."
-        },
-        {
-          "text": "No draft course equivalencies, optimized baseline coverage, private student records, inferred acceptance rates or enrollment outcomes contribute to this report."
+          "text": "APU’s 30-credit institutional lower bound is 120 minus 90. Liberty’s 90-credit outside limit is 120 minus 30 credits, the 25% required through Liberty. TESU’s 105 and 114 are calculated as 120 minus 15 or six. These are policy bounds, not individual awards. Percentages retain each program’s own units; WGU’s 75% comes directly from its catalog."
         }
       ],
       "limitations": [
         {
-          "text": "A ceiling is not an individual award and does not establish that enough applicable courses exist to reach it. Source eligibility, course equivalency and degree placement remain separate."
+          "text": "An overall limit does not establish that enough eligible courses will fit a particular degree. Major, level, grade, timing and institutional requirements can reduce what applies. Military benefits, foreign credit, specialized programs and earlier catalog rights can change the rules."
         },
         {
-          "text": "Several rows illustrate an overall school policy through a named 120-credit degree. Specialized programs, military benefits, foreign credit, prior catalog rights, graduate degrees and other exceptions can have different rules."
-        },
-        {
-          "text": "The TESU catalog reviewed for Accounting does not identify a numbered academic-year edition. Its scope is recorded as current catalog rather than assigning a year from the review date.",
-          "sourceIds": [
-            "tesu-accounting-catalog"
-          ]
-        },
-        {
-          "text": "A blank source-category limit means this review did not establish a separate numeric ceiling; it does not mean unlimited credit. Blank WGU absolute quantities mean not reported, not zero."
-        },
-        {
-          "text": "The six institutions were selected from DegreeSteps’ existing research coverage. Neither counts nor percentages in this sample support national prevalence claims or a school ranking."
-        },
-        {
-          "text": "Policies can change after the source review date. The dataset is a dated policy snapshot and contains no verified student transfer outcomes, complete degree prices or completion-time estimates."
+          "text": "UMGC’s half-major institutional requirement has Applied Technology and General Studies exceptions. Blank limits in the download mean not established or not reported, not unlimited or zero. This policy snapshot contains no student transfer outcomes, degree-cost totals or completion-time estimates. Confirm current rules with the institution."
         }
       ],
       "sources": [
@@ -1795,7 +1804,9 @@
           "description": "Alphabetical institution order. These percentages are conditional outer bounds, not applicable credit, an attainment measure or a school ranking. TESU appears twice because its residency options differ. WGU uses its published percentage and its own receiving units.",
           "unit": "percent"
         }
-      }
+      },
+      "payoff": "Find out which requirements your credit will replace before buying another course.",
+      "displayDataPeriod": "Policies checked November 2026"
     }
   ],
   "methodologyUpdatedOn": "2026-11-29"

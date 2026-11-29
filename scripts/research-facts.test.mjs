@@ -25,7 +25,7 @@ test('the transfer funnel uses the original fall-2018 entry clock and never mixe
  near(rows[2].share,Math.round(31.6*48.7/100*10)/10);assert.match(rows[2].calculation,/round/);
  assert(!rows.some(row=>row.share===48.7||row.share===71.2||row.share===18));
  assert(item.findings.some(f=>f.value===48.7));
- const text=JSON.stringify(item.sections);assert.match(text,/71\.2/);assert.match(text,/2018[–-]19/);
+ const text=JSON.stringify(item.methods);assert.match(text,/71\.2/);assert.match(text,/2018[–-]19/);
 });
 
 test('selected-policy comparisons are seven options at six schools, with no inferred WGU semester conversion',()=>{
