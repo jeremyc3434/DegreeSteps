@@ -30,7 +30,10 @@
     const surface = options.surface === 'app' ? 'app' : 'public';
     const current = options.current || '';
     const id = 'ds-header-menu-' + surface;
-    const links = DESTINATIONS.map(item => {
+    const destinations = surface === 'public' && options.publicResearch === true
+      ? [...DESTINATIONS.slice(0, 2), {id:'research',label:'Research',publicHref:'/research/'}, ...DESTINATIONS.slice(2)]
+      : DESTINATIONS;
+    const links = destinations.map(item => {
       const href = surface === 'app' ? item.appHref : item.publicHref;
       const attributes = ['href="' + esc(href) + '"', 'class="ds-header-link ds-header-link--' + item.id + '"', 'data-header-destination="' + item.id + '"'];
       if (surface === 'app') attributes.push('data-shell-nav="' + item.shell + '"');

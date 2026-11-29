@@ -1,0 +1,148 @@
+{
+  "report": {
+    "id": "returning-to-college-2026",
+    "title": "Where adults return to college after stopping out",
+    "path": "/research/returning-to-college-2026/",
+    "publishedOn": "2026-11-29",
+    "updatedOn": "2026-11-29",
+    "reviewedOn": "2026-11-29",
+    "dataPeriod": "SCNC population as of July 31, 2024; re-enrollment during academic year 2024–25",
+    "methods": [
+      {
+        "text": "This is DegreeSteps’ interpretation of selected published national findings, reviewed November 29, 2026. We collected no student records and conducted no outcome comparison. The downloadable dataset contains two curated facts/calculations used in the chart, rather than a reproduction of the full NSC workbook."
+      },
+      {
+        "text": "The dataset denominator is under-65 SCNC students who re-enrolled during 2024–25. The previous-institution share is reported as 34.4%; the changed-institution share is our calculation, 100 − 34.4 = 65.6%. Both use that same denominator. We retain one decimal place, so rounding in the reported input also carries into the complement.",
+        "sourceIds": [
+          "nsc-scnc-2026"
+        ]
+      },
+      {
+        "text": "NSC identifies this population using an enrollment record after January 1, 1993, no enrollment from January 1, 2023 through July 31, 2024, and no credential by July 31, 2024. Re-enrollment is measured in the following academic year. The report revised earlier population estimates after improved record linkage; we do not combine old and revised editions into a trend.",
+        "sourceIds": [
+          "nsc-scnc-methods-2026"
+        ]
+      }
+    ],
+    "limitations": [
+      {
+        "text": "The data period ends before publication: this is not a November 2026 count of returning students. NSC participation and historical coverage affect identification; credentials or enrollment outside participating institutions may be missed. The destination comparison does not measure credit acceptance, remaining requirements, individual costs or the causal effect of changing colleges.",
+        "sourceIds": [
+          "nsc-scnc-methods-2026",
+          "nsc-scnc-2026"
+        ]
+      },
+      {
+        "text": "The college comparison framework and two-college example are our analysis, not findings tested by NSC. A receiving institution’s evaluation and applicable catalog determine an individual credit award. A published transfer policy does not guarantee that particular credits satisfy a chosen major."
+      }
+    ]
+  },
+  "dataset": {
+    "id": "scnc-return-destinations-2024-25",
+    "title": "Institution destination among under-65 SCNC re-enrollees, 2024–25",
+    "description": "Two mutually exclusive destination shares among under-65 SCNC students who re-enrolled in 2024–25. Previous institution is reported by NSC; changed institution is calculated as its complement. These shares do not use the entire SCNC population as their denominator.",
+    "period": "Academic year 2024–25",
+    "temporalCoverage": "2024/2025",
+    "columns": [
+      {
+        "key": "destination",
+        "label": "Re-enrollment destination",
+        "type": "string"
+      },
+      {
+        "key": "share",
+        "label": "Share of re-enrollees",
+        "type": "number",
+        "unit": "%"
+      },
+      {
+        "key": "cohort",
+        "label": "Denominator / cohort",
+        "type": "string"
+      },
+      {
+        "key": "calculation",
+        "label": "Calculation or reported status",
+        "type": "string"
+      },
+      {
+        "key": "derived",
+        "label": "DegreeSteps calculation",
+        "type": "boolean"
+      },
+      {
+        "key": "sourceUrl",
+        "label": "Primary source URL",
+        "type": "string"
+      }
+    ],
+    "rows": [
+      {
+        "destination": "Previous institution",
+        "share": 34.4,
+        "cohort": "Under-65 SCNC students who re-enrolled in academic year 2024–25",
+        "calculation": "Reported by NSC; one decimal place",
+        "derived": false,
+        "sourceUrl": "https://nscresearchcenter.org/some-college-no-credential/",
+        "sourceIds": [
+          "nsc-scnc-2026",
+          "nsc-scnc-methods-2026"
+        ]
+      },
+      {
+        "destination": "Changed institution (calculated)",
+        "share": 65.6,
+        "cohort": "Under-65 SCNC students who re-enrolled in academic year 2024–25",
+        "calculation": "100 − 34.4 = 65.6%; complement of reported previous-institution share; retains source rounding",
+        "derived": true,
+        "sourceUrl": "https://nscresearchcenter.org/some-college-no-credential/",
+        "sourceIds": [
+          "nsc-scnc-2026",
+          "nsc-scnc-methods-2026"
+        ]
+      }
+    ],
+    "chart": {
+      "type": "bar",
+      "labelKey": "destination",
+      "valueKey": "share",
+      "title": "Where returning students re-enrolled",
+      "description": "Shares of the same under-65 SCNC re-enrollee group in 2024–25. The changed-institution share is calculated as 100% minus the reported 34.4% previous-institution share.",
+      "unit": "%",
+      "max": 100
+    }
+  },
+  "sources": [
+    {
+      "id": "nsc-scnc-2026",
+      "title": "Some College, No Credential Student Outcomes: 2026 Report for the Nation and the States",
+      "url": "https://nscresearchcenter.org/some-college-no-credential/",
+      "publisher": "National Student Clearinghouse Research Center",
+      "publishedOn": "2026-11-19",
+      "accessedOn": "2026-11-29"
+    },
+    {
+      "id": "nsc-scnc-release-2026",
+      "title": "Nearly One in Five Working-Age Americans Has Some College but No Credential",
+      "url": "https://www.studentclearinghouse.org/news/nearly-one-in-five-working-age-americans-has-some-college-but-no-credential/",
+      "publisher": "National Student Clearinghouse",
+      "publishedOn": "2026-11-19",
+      "accessedOn": "2026-11-29"
+    },
+    {
+      "id": "nsc-scnc-methods-2026",
+      "title": "Some College, No Credential: November 2026 Methodological Notes",
+      "url": "https://nscresearchcenter.org/wp-content/uploads/SCNC2026MethodologicalNotes.pdf",
+      "publisher": "National Student Clearinghouse Research Center",
+      "accessedOn": "2026-11-29"
+    },
+    {
+      "id": "gao-transfer-2017",
+      "title": "Higher Education: Students Need More Information to Help Reduce Challenges in Transferring College Credits (GAO-17-574)",
+      "url": "https://www.gao.gov/products/gao-17-574",
+      "publisher": "U.S. Government Accountability Office",
+      "publishedOn": "2017-08-14",
+      "accessedOn": "2026-11-29"
+    }
+  ]
+}

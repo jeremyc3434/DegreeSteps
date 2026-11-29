@@ -1,0 +1,483 @@
+{
+  "report": {
+    "id": "transfer-policy-caps-2026",
+    "title": "Transfer limits: why 90 credits can mean different things",
+    "path": "/research/transfer-credit-limits-2026/",
+    "publishedOn": "2026-11-29",
+    "updatedOn": "2026-11-29",
+    "dataPeriod": "Official policies reviewed November 18–29, 2026; catalog scopes vary by row.",
+    "methods": [
+      {
+        "text": "DegreeSteps compared six institutions already present in its research library. This is a purposive convenience sample, not a representative sample of U.S. higher education, and the rows are displayed alphabetically rather than ranked."
+      },
+      {
+        "text": "Each row preserves a program or policy scope, catalog context, modality, receiving credit unit, official source URLs, review date, conditions and the fields derived by calculation. TESU has two mutually alternative policy rows."
+      },
+      {
+        "text": "Overall percentages divide the scoped outside-credit ceiling by the reference degree total, except WGU, where the catalog supplies the percentage directly. The chart compares nominal policy ceilings only. It does not measure applicable credits, course workload, savings, speed or educational quality."
+      },
+      {
+        "text": "For APU, the 30-credit institutional lower bound is calculated from the 120-credit degree and 90-credit transfer maximum. Liberty’s 90-credit bound is calculated from its 25% degree residency requirement. TESU’s 105- and 114-credit bounds are calculated from its two residency options. Derived bounds are labeled in the dataset.",
+        "sourceIds": [
+          "apu-transfer-policy",
+          "apu-communication-catalog",
+          "liberty-online-policy",
+          "liberty-history-catalog",
+          "tesu-residency-policy",
+          "tesu-accelerate-policy",
+          "tesu-accounting-catalog"
+        ]
+      },
+      {
+        "text": "Source evidence includes retained official page extracts and source-bound catalog reviews from November 2026. TESU’s residency, Edison Accelerate and noncollegiate policy pages, and WGU’s November catalog, were opened again on November 29. A source’s earlier review date is retained when only its saved extract was read."
+      },
+      {
+        "text": "No draft course equivalencies, optimized baseline coverage, private student records, inferred acceptance rates or enrollment outcomes contribute to this report."
+      }
+    ],
+    "limitations": [
+      {
+        "text": "A ceiling is not an individual award and does not establish that enough applicable courses exist to reach it. Source eligibility, course equivalency and degree placement remain separate."
+      },
+      {
+        "text": "Several rows illustrate an overall school policy through a named 120-credit degree. Specialized programs, military benefits, foreign credit, prior catalog rights, graduate degrees and other exceptions can have different rules."
+      },
+      {
+        "text": "The TESU catalog reviewed for Accounting does not identify a numbered academic-year edition. Its scope is recorded as current catalog rather than assigning a year from the review date.",
+        "sourceIds": [
+          "tesu-accounting-catalog"
+        ]
+      },
+      {
+        "text": "A blank source-category limit means this review did not establish a separate numeric ceiling; it does not mean unlimited credit. Blank WGU absolute quantities mean not reported, not zero."
+      },
+      {
+        "text": "The six institutions were selected from DegreeSteps’ existing research coverage. Neither counts nor percentages in this sample support national prevalence claims or a school ranking."
+      },
+      {
+        "text": "Policies can change after the source review date. The dataset is a dated policy snapshot and contains no verified student transfer outcomes, complete degree prices or completion-time estimates."
+      }
+    ]
+  },
+  "dataset": {
+    "id": "selected-transfer-policy-options-2026-11",
+    "title": "Selected transfer and residency policy options, November 2026",
+    "description": "Seven scoped policy options at six selected institutions. Ceilings are conditional, some quantities are calculated, and no row establishes an individual transfer award.",
+    "period": "November 2026",
+    "temporalCoverage": "2026-11-18/2026-11-29",
+    "columns": [
+      {
+        "key": "institution",
+        "label": "Institution",
+        "type": "string"
+      },
+      {
+        "key": "policyOption",
+        "label": "Policy option",
+        "type": "string"
+      },
+      {
+        "key": "programScope",
+        "label": "Program scope",
+        "type": "string"
+      },
+      {
+        "key": "catalogScope",
+        "label": "Catalog or effective scope",
+        "type": "string"
+      },
+      {
+        "key": "modality",
+        "label": "Modality",
+        "type": "string"
+      },
+      {
+        "key": "creditUnit",
+        "label": "Receiving credit unit",
+        "type": "string"
+      },
+      {
+        "key": "degreeUnits",
+        "label": "Degree total in receiving units",
+        "type": "number",
+        "unit": "receiving units",
+        "nullable": true
+      },
+      {
+        "key": "overallMaxUnits",
+        "label": "Overall outside credit ceiling in receiving units",
+        "type": "number",
+        "unit": "receiving units",
+        "nullable": true
+      },
+      {
+        "key": "overallMaxPercent",
+        "label": "Overall outside credit ceiling as share of scoped degree",
+        "type": "number",
+        "unit": "percent"
+      },
+      {
+        "key": "minimumInstitutionUnits",
+        "label": "Minimum institutional units",
+        "type": "number",
+        "unit": "receiving units",
+        "nullable": true
+      },
+      {
+        "key": "minimumInstitutionRule",
+        "label": "Institutional coursework rule",
+        "type": "string"
+      },
+      {
+        "key": "sourceSpecificMaxUnits",
+        "label": "Confirmed source category ceiling",
+        "type": "number",
+        "unit": "receiving units",
+        "nullable": true
+      },
+      {
+        "key": "sourceSpecificCategory",
+        "label": "Source category covered by category ceiling",
+        "type": "string"
+      },
+      {
+        "key": "sourceSpecificRule",
+        "label": "Source category and applicability rule",
+        "type": "string"
+      },
+      {
+        "key": "derivedFields",
+        "label": "Fields calculated for this report",
+        "type": "string"
+      },
+      {
+        "key": "calculation",
+        "label": "Calculation or normalization",
+        "type": "string"
+      },
+      {
+        "key": "conditions",
+        "label": "Conditions and exclusions",
+        "type": "string"
+      },
+      {
+        "key": "sourceUrl",
+        "label": "Primary official policy URL",
+        "type": "string"
+      },
+      {
+        "key": "additionalSourceUrls",
+        "label": "Additional official source URLs",
+        "type": "string"
+      },
+      {
+        "key": "reviewedOn",
+        "label": "Source review date",
+        "type": "string"
+      }
+    ],
+    "rows": [
+      {
+        "institution": "American Public University",
+        "policyOption": "American Public University — Bachelor’s transfer policy",
+        "programScope": "B.A. Communication; 120 semester hours",
+        "catalogScope": "2026–2027 catalog; transfer policy reviewed November 23, 2026",
+        "modality": "Online",
+        "creditUnit": "semester credit",
+        "degreeUnits": 120,
+        "overallMaxUnits": 90,
+        "overallMaxPercent": 75,
+        "minimumInstitutionUnits": 30,
+        "minimumInstitutionRule": "At least 30 of this 120-credit degree remain outside the 90-credit transfer allowance; derived lower bound.",
+        "sourceSpecificMaxUnits": 60,
+        "sourceSpecificCategory": "Nontraditional credit",
+        "sourceSpecificRule": "Up to 60 nontraditional credits within the 90-credit overall maximum. Nontraditional includes assessment, competency testing, prior learning, military occupations and industry training.",
+        "derivedFields": "minimumInstitutionUnits; overallMaxPercent",
+        "calculation": "120 − 90 = 30; 90 / 120 × 100 = 75%.",
+        "conditions": "The institution evaluates each course and its applicability. A 90-credit overall allowance does not establish a 90-credit ACE or other nontraditional allowance.",
+        "sourceUrl": "https://www.apu.apus.edu/admissions/transfer-credit/",
+        "additionalSourceUrls": "https://catalog.apus.edu/apu/academic-programs/bachelors/bachelor-arts-communication/",
+        "reviewedOn": "2026-11-23",
+        "sourceIds": [
+          "apu-transfer-policy",
+          "apu-communication-catalog"
+        ]
+      },
+      {
+        "institution": "Champlain College Online",
+        "policyOption": "Champlain College Online — Bachelor’s transfer and PLA policy",
+        "programScope": "Online bachelor’s programs requiring at least 120 credits",
+        "catalogScope": "2026–2027 online undergraduate catalog",
+        "modality": "Online",
+        "creditUnit": "semester credit",
+        "degreeUnits": 120,
+        "overallMaxUnits": 90,
+        "overallMaxPercent": 75,
+        "minimumInstitutionUnits": 30,
+        "minimumInstitutionRule": "30 credits must be earned at Champlain; its admissions page places the 15 upper-level major credit rule under institutional coursework requirements.",
+        "sourceSpecificMaxUnits": 60,
+        "sourceSpecificCategory": "Examination programs, such as CLEP and AP",
+        "sourceSpecificRule": "Direct transfer and PLA share a 90-credit maximum. Examination programs have a separate 60-credit bachelor’s ceiling. Alternative course providers are included in PLA.",
+        "derivedFields": "overallMaxPercent",
+        "calculation": "90 / 120 × 100 = 75% for the 120-credit reference degree.",
+        "conditions": "Course equivalency remains at the College’s discretion. Sophia and Study.com coursework completed after enrollment may not be considered. The 15-credit location is supported by the admissions page heading; the catalog states the 30-credit institutional minimum explicitly.",
+        "sourceUrl": "https://catalog.champlain.edu/content.php?catoid=71&navoid=2026",
+        "additionalSourceUrls": "https://online.champlain.edu/admission/transfer-credit-options | https://online.champlain.edu/admission/prior-learning-experience-credit",
+        "reviewedOn": "2026-11-26",
+        "sourceIds": [
+          "champlain-catalog-policy",
+          "champlain-transfer-policy",
+          "champlain-prior-learning-policy"
+        ]
+      },
+      {
+        "institution": "Liberty University",
+        "policyOption": "Liberty University — Standard online bachelor’s policy",
+        "programScope": "History B.S. online; 120 semester credits",
+        "catalogScope": "2026–2027 undergraduate catalog; standard nonmilitary policy",
+        "modality": "Online",
+        "creditUnit": "semester credit",
+        "degreeUnits": 120,
+        "overallMaxUnits": 90,
+        "overallMaxPercent": 75,
+        "minimumInstitutionUnits": 30,
+        "minimumInstitutionRule": "25% of the degree and 25% of the major must be completed through Liberty; the exact degree may specify additional requirements.",
+        "sourceSpecificMaxUnits": null,
+        "sourceSpecificCategory": "No separate aggregate alternative credit ceiling established",
+        "sourceSpecificRule": "ACE guidance and faculty review support consideration of other online provider learning. This review does not establish a separate numeric ACE or alternative credit allowance.",
+        "derivedFields": "overallMaxUnits; overallMaxPercent",
+        "calculation": "120 − (0.25 × 120) = 90; 90 / 120 × 100 = 75%.",
+        "conditions": "Major residency, required courses, grades and exact course applicability remain separate. Military academic benefits and degree-specific exceptions are outside this standard policy row.",
+        "sourceUrl": "https://catalog.liberty.edu/undergraduate/academic-support/academic-information-policies-online-program/",
+        "additionalSourceUrls": "https://catalog.liberty.edu/undergraduate/colleges-schools/arts-sciences/history-ba-bs/history-bs-online/",
+        "reviewedOn": "2026-11-24",
+        "sourceIds": [
+          "liberty-online-policy",
+          "liberty-history-catalog"
+        ]
+      },
+      {
+        "institution": "Thomas Edison State University",
+        "policyOption": "Thomas Edison State University — Standard nonmilitary residency",
+        "programScope": "B.S.B.A. Accounting; 120 semester credits",
+        "catalogScope": "Current undergraduate catalog; numbered catalog year not established by the source review",
+        "modality": "Online",
+        "creditUnit": "semester credit",
+        "degreeUnits": 120,
+        "overallMaxUnits": 105,
+        "overallMaxPercent": 87.5,
+        "minimumInstitutionUnits": 15,
+        "minimumInstitutionRule": "15 credits through eligible TESU Accelerated, Online, Guided Study or e-Pack courses under standard nonmilitary Per Credit or Full-Time Flat-Rate tuition plans.",
+        "sourceSpecificMaxUnits": 90,
+        "sourceSpecificCategory": "Combined noncollegiate credit",
+        "sourceSpecificRule": "90 credits combined from noncollegiate sources, including ACE/NCCRS recommendations, training and specified examinations; not a separate allowance per provider.",
+        "derivedFields": "overallMaxUnits; overallMaxPercent",
+        "calculation": "120 − 15 = 105; 105 / 120 × 100 = 87.5%.",
+        "conditions": "105 is a residency-derived upper bound, not a guarantee of accepted or applicable credit. Military and foreign-credit residency rules differ. Required TESU coursework and degree requirements still apply.",
+        "sourceUrl": "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/university-policies-and-procedures/undergraduate-academic-policies/enrollment/residency-requirements",
+        "additionalSourceUrls": "https://www.tesu.edu/admissions/faqs/transfer-credits.php | https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bsba-in-accounting/",
+        "reviewedOn": "2026-11-29",
+        "sourceIds": [
+          "tesu-residency-policy",
+          "tesu-noncollegiate-policy",
+          "tesu-accounting-catalog"
+        ]
+      },
+      {
+        "institution": "Thomas Edison State University",
+        "policyOption": "Thomas Edison State University — Edison Accelerate residency fee option",
+        "programScope": "B.S.B.A. Accounting; 120 semester credits; eligible fee option",
+        "catalogScope": "Current residency policy; published fee effective August 2026",
+        "modality": "Online",
+        "creditUnit": "semester credit",
+        "degreeUnits": 120,
+        "overallMaxUnits": 114,
+        "overallMaxPercent": 95,
+        "minimumInstitutionUnits": 6,
+        "minimumInstitutionRule": "The published $3,468 fee reduces credit hour residency to six required credits: SOS-1100 and the capstone.",
+        "sourceSpecificMaxUnits": 90,
+        "sourceSpecificCategory": "Combined noncollegiate credit",
+        "sourceSpecificRule": "The same combined 90-credit noncollegiate ceiling applies. The fee changes residency and does not waive other degree policies or requirements.",
+        "derivedFields": "overallMaxUnits; overallMaxPercent",
+        "calculation": "120 − 6 = 114; 114 / 120 × 100 = 95%.",
+        "conditions": "114 is a residency-derived theoretical upper bound requiring an eligible mixture of credit and satisfaction of all remaining degree policies. It is not 114 Sophia, Study.com or ACE credits, or a guaranteed award. Fee timing and additional charges must be checked with TESU.",
+        "sourceUrl": "https://www.tesu.edu/tuition-financial-aid/tuition-fees/university-fees/edison-accelerate.php",
+        "additionalSourceUrls": "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/university-policies-and-procedures/undergraduate-academic-policies/enrollment/residency-requirements | https://www.tesu.edu/admissions/faqs/transfer-credits.php | https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bsba-in-accounting/",
+        "reviewedOn": "2026-11-29",
+        "sourceIds": [
+          "tesu-accelerate-policy",
+          "tesu-residency-policy",
+          "tesu-noncollegiate-policy",
+          "tesu-accounting-catalog"
+        ]
+      },
+      {
+        "institution": "University of Maryland Global Campus",
+        "policyOption": "University of Maryland Global Campus — Bachelor’s combined external credit policy",
+        "programScope": "B.A. Communication Studies; 120 credits; general bachelor’s policy",
+        "catalogScope": "2026–2027 catalog; continuous enrollment beginning August 1, 2026, or later",
+        "modality": "Online",
+        "creditUnit": "semester credit",
+        "degreeUnits": 120,
+        "overallMaxUnits": 90,
+        "overallMaxPercent": 75,
+        "minimumInstitutionUnits": 30,
+        "minimumInstitutionRule": "At least 30 credits, normally the final 30, at UMGC; at least 15 upper-level credits at UMGC; half the major at UMGC except Applied Technology and General Studies.",
+        "sourceSpecificMaxUnits": null,
+        "sourceSpecificCategory": "ACE/NCCRS learning within the all-sources maximum",
+        "sourceSpecificRule": "ACE/NCCRS evaluated noncollegiate learning may be considered when applicable to the degree. It shares the 90-credit all-sources maximum; no separate guaranteed ACE allowance is established.",
+        "derivedFields": "overallMaxPercent",
+        "calculation": "90 / 120 × 100 = 75%.",
+        "conditions": "Degree placement and residency remain separate from source eligibility. Examination, certification, portfolio and noncollegiate credit do not count as graded coursework. Major-specific exceptions must be checked in the exact catalog.",
+        "sourceUrl": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf",
+        "additionalSourceUrls": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#page=20",
+        "reviewedOn": "2026-11-26",
+        "sourceIds": [
+          "umgc-degree-policy",
+          "umgc-noncollegiate-policy"
+        ]
+      },
+      {
+        "institution": "Western Governors University",
+        "policyOption": "Western Governors University — Undergraduate transfer and active program residency",
+        "programScope": "B.S. Business Management, BSMGT 202605; 110 competency units",
+        "catalogScope": "November 2026 Institutional Catalog; residency policy updated September 18, 2026",
+        "modality": "Online",
+        "creditUnit": "competency unit",
+        "degreeUnits": 110,
+        "overallMaxUnits": null,
+        "overallMaxPercent": 75,
+        "minimumInstitutionUnits": null,
+        "minimumInstitutionRule": "At least 25% of required degree CUs earned directly within the active WGU program, in addition to required capstone courses or clinicals; program rules may be stricter.",
+        "sourceSpecificMaxUnits": null,
+        "sourceSpecificCategory": "Program-specific evaluated transfer credit",
+        "sourceSpecificRule": "The catalog permits no more than 75% of the program and says WGU determines the maximum on a programmatic basis. No separate alternative credit allowance is established.",
+        "derivedFields": "None for the published percentage; absolute maximum intentionally not reported",
+        "calculation": "The 75% figure is the published overall ceiling. No conversion of CUs to another institution’s semester credits or workload is made.",
+        "conditions": "The Business Management ledger has a four-CU capstone. Active program residency and required coursework can impose a stricter bound than the general ceiling. Transfer awards stop after the initial term starts. Null absolute quantities mean not reported in this dataset, not zero.",
+        "sourceUrl": "https://www.wgu.edu/content/dam/wgu-65-assets/western-governors/documents/institutional-catalog/2026/WGU%20Institutional%20Catalog%20-%20November%202026.pdf",
+        "additionalSourceUrls": "https://cm.wgu.edu/t5/WGU-Student-Policy-Handbook/2-1-11-Residency-Requirements-and-Credentialing/ta-p/23797",
+        "reviewedOn": "2026-11-29",
+        "sourceIds": [
+          "wgu-november-catalog",
+          "wgu-residency-policy"
+        ]
+      }
+    ],
+    "chart": {
+      "type": "bar",
+      "labelKey": "policyOption",
+      "valueKey": "overallMaxPercent",
+      "title": "Overall policy ceilings for the scoped degree options",
+      "description": "Alphabetical institution order. These percentages are conditional outer bounds, not applicable credit, an attainment measure or a school ranking. TESU appears twice because its residency options differ. WGU uses its published percentage and its own receiving units.",
+      "unit": "percent"
+    }
+  },
+  "sources": [
+    {
+      "id": "apu-transfer-policy",
+      "title": "American Public University transfer credit limits",
+      "url": "https://www.apu.apus.edu/admissions/transfer-credit/",
+      "publisher": "American Public University",
+      "accessedOn": "2026-11-23"
+    },
+    {
+      "id": "apu-communication-catalog",
+      "title": "B.A. Communication: current undergraduate curriculum",
+      "url": "https://catalog.apus.edu/apu/academic-programs/bachelors/bachelor-arts-communication/",
+      "publisher": "American Public University",
+      "accessedOn": "2026-11-23"
+    },
+    {
+      "id": "umgc-degree-policy",
+      "title": "2026–2027 catalog: transfer limits and bachelor’s degree requirements",
+      "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf",
+      "publisher": "University of Maryland Global Campus",
+      "accessedOn": "2026-11-26"
+    },
+    {
+      "id": "umgc-noncollegiate-policy",
+      "title": "2026–2027 catalog: noncollegiate courses and training, page 20",
+      "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#page=20",
+      "publisher": "University of Maryland Global Campus",
+      "accessedOn": "2026-11-26"
+    },
+    {
+      "id": "champlain-catalog-policy",
+      "title": "2026–2027 online undergraduate catalog: academic policies",
+      "url": "https://catalog.champlain.edu/content.php?catoid=71&navoid=2026",
+      "publisher": "Champlain College Online",
+      "accessedOn": "2026-11-26"
+    },
+    {
+      "id": "champlain-transfer-policy",
+      "title": "Transfer Credit Options: institutional coursework requirements",
+      "url": "https://online.champlain.edu/admission/transfer-credit-options",
+      "publisher": "Champlain College Online",
+      "accessedOn": "2026-11-23"
+    },
+    {
+      "id": "champlain-prior-learning-policy",
+      "title": "Credit for Prior Learning and Experience",
+      "url": "https://online.champlain.edu/admission/prior-learning-experience-credit",
+      "publisher": "Champlain College Online",
+      "accessedOn": "2026-11-26"
+    },
+    {
+      "id": "liberty-online-policy",
+      "title": "2026–2027 online undergraduate academic information and policies",
+      "url": "https://catalog.liberty.edu/undergraduate/academic-support/academic-information-policies-online-program/",
+      "publisher": "Liberty University",
+      "accessedOn": "2026-11-24"
+    },
+    {
+      "id": "liberty-history-catalog",
+      "title": "History B.S. online: 2026–2027 degree requirements",
+      "url": "https://catalog.liberty.edu/undergraduate/colleges-schools/arts-sciences/history-ba-bs/history-bs-online/",
+      "publisher": "Liberty University",
+      "accessedOn": "2026-11-24"
+    },
+    {
+      "id": "tesu-residency-policy",
+      "title": "Current undergraduate catalog: Residency Requirements",
+      "url": "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/university-policies-and-procedures/undergraduate-academic-policies/enrollment/residency-requirements",
+      "publisher": "Thomas Edison State University",
+      "accessedOn": "2026-11-29"
+    },
+    {
+      "id": "tesu-accelerate-policy",
+      "title": "Edison Accelerate: fee, six required credits and conditions",
+      "url": "https://www.tesu.edu/tuition-financial-aid/tuition-fees/university-fees/edison-accelerate.php",
+      "publisher": "Thomas Edison State University",
+      "accessedOn": "2026-11-29"
+    },
+    {
+      "id": "tesu-noncollegiate-policy",
+      "title": "Transfer Credit Policy FAQs: combined noncollegiate credit limit",
+      "url": "https://www.tesu.edu/admissions/faqs/transfer-credits.php",
+      "publisher": "Thomas Edison State University",
+      "accessedOn": "2026-11-29"
+    },
+    {
+      "id": "tesu-accounting-catalog",
+      "title": "Current B.S.B.A. in Accounting degree requirements",
+      "url": "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bsba-in-accounting/",
+      "publisher": "Thomas Edison State University",
+      "accessedOn": "2026-11-18"
+    },
+    {
+      "id": "wgu-november-catalog",
+      "title": "November 2026 Institutional Catalog: transfer policy and Business Management curriculum",
+      "url": "https://www.wgu.edu/content/dam/wgu-65-assets/western-governors/documents/institutional-catalog/2026/WGU%20Institutional%20Catalog%20-%20November%202026.pdf",
+      "publisher": "Western Governors University",
+      "accessedOn": "2026-11-29"
+    },
+    {
+      "id": "wgu-residency-policy",
+      "title": "Residency Requirements and Credentialing: active program and capstone requirements",
+      "url": "https://cm.wgu.edu/t5/WGU-Student-Policy-Handbook/2-1-11-Residency-Requirements-and-Credentialing/ta-p/23797",
+      "publisher": "Western Governors University",
+      "accessedOn": "2026-11-26"
+    }
+  ]
+}
