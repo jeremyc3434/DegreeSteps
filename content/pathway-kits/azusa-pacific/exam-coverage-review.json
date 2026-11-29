@@ -1,0 +1,63 @@
+{
+  "kind": "campus-exam-coverage-screen",
+  "version": 1,
+  "checkedOn": "2026-11-29",
+  "modelId": "curriculum-azusa-pacific-business-management-bs-campus",
+  "status": "internal-screen-not-a-transfer-award",
+  "sourceIds": [
+    "apu-campus-major",
+    "apu-campus-ge",
+    "apu-campus-clep",
+    "apu-campus-dsst",
+    "apu-campus-exams"
+  ],
+  "baselineScope": "The authored 120-credit full-Core BS with five named major electives, without an incoming GE certification or transfer-entry waiver.",
+  "verifiedApplicableOutsideCredits": 27,
+  "publicationRequiredApplicableOutsideCredits": 60,
+  "decision": "Retain the nine exact CLEP options totaling 27 credits. The captured CLEP/DSST tables do not establish a 60-credit exam route for this baseline; current institutional articulations are required.",
+  "generousUnvalidatedScreen": {
+    "majorCredits": 15,
+    "uniqueGeCredits": 16,
+    "freeElectiveCredits": 12,
+    "totalCredits": 43,
+    "warning": "A generous applicability screen, not a verified 43-credit basket. It assumes future resolution of accounting surplus, language/science bundle allocation, alternate approved GE choices and missing original exam identities. No extra options or awards are created by this arithmetic.",
+    "majorAllowance": "Four exact management, marketing and economics awards provide 12 credits. An additional three major credits are allowed here only as an optimistic assumption for Financial Accounting; its published four-credit award remains a held candidate for the three-credit ACCT 120 requirement.",
+    "uniqueGeAllowance": "At most 16 credits are allowed here for fine arts (3), history (3), literature (3), natural science (4) and SPAN 102 (3). The other named unique Core requirements have no corresponding applicable CLEP/DSST award in the captured tables.",
+    "electiveAllowance": "All twelve free-elective credits are generously allowed. Additional generic elective awards cannot replace the required major or Core courses."
+  },
+  "decisiveRestrictions": [
+    {
+      "sourceId": "apu-campus-clep",
+      "quote": "Business Law, Introductory 50 3 Not acceptable for BUSI 296,",
+      "effect": "The exam cannot replace required BUSI 296."
+    },
+    {
+      "sourceId": "apu-campus-clep",
+      "quote": "College Composition 50 No course equivalency at APU",
+      "effect": "Do not replace WRIT 110 with this exam."
+    },
+    {
+      "sourceId": "apu-campus-clep",
+      "quote": "Information Systems and Computer 50 3 BUSI 240",
+      "effect": "BUSI 240 does not replace required BUSI 250."
+    },
+    {
+      "sourceId": "apu-campus-dsst",
+      "quote": "Introduction to Business 400 3 Elective, not GE",
+      "effect": "Do not infer BUSI 110 equivalency from a similar exam title."
+    },
+    {
+      "sourceId": "apu-campus-dsst",
+      "quote": "Personal Finance 400 3 Elective, not GE or Business Major",
+      "effect": "Do not infer FIN 100 major equivalency."
+    },
+    {
+      "sourceId": "apu-campus-dsst",
+      "quote": "Principles of Statistics 400 3 MATH 130 Introduction to Statistics",
+      "effect": "MATH 130 does not replace BUSI 111."
+    }
+  ],
+  "providerIdentityFinding": "The shared DSST identities for Ethics in America, Money and Banking, Personal Finance and Organizational Behavior supply generic elective possibilities only under the captured APU table. They do not increase applicable outside coverage of the already covered selected free electives. No DSST award is added.",
+  "differentScenarios": "A completed institutional GE certification and transfer-entry waivers require a separate verified incoming course basket and eligibility review. This screen does not claim that every possible institutional transfer scenario is limited to 43 credits.",
+  "remainingGap": "Obtain current institutional receiving awards and independently sourced original sending-college identities and credit quantities for at least 33 additional non-overlapping credits alongside the verified 27-credit basket."
+}

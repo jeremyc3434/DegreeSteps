@@ -1,0 +1,1673 @@
+{
+  "kind": "upper-iowa-campus-publication-readiness",
+  "version": 1,
+  "reviewedOn": "2026-11-29",
+  "status": "held-drafts-not-approved-for-publication",
+  "method": "Compile each draft independently, add only the registry-standard exact named University fallbacks to an audit copy, generate a fresh zero-record Sophia-conditional baseline and run the unchanged assessPathwayQuality gates. Factory compilation is checked separately.",
+  "publicGateChanges": false,
+  "customReadinessFlagIsPublicationGate": false,
+  "factoryReviewStatusesIncluded": [
+    "reviewed",
+    "migrated"
+  ],
+  "factoryCompiledModelIds": [],
+  "factoryOutputDocuments": [],
+  "factorySkipped": [
+    {
+      "slug": "bsba-general-business-120-fayette",
+      "status": "draft"
+    },
+    {
+      "slug": "bsba-general-business-90-fayette",
+      "status": "draft"
+    }
+  ],
+  "oneYearFinishApproved": false,
+  "models": [
+    {
+      "modelId": "curriculum-upper-iowa-bsba-general-business-120-fayette",
+      "reviewStatus": "draft",
+      "factoryIncluded": false,
+      "completeExecutablePathway": false,
+      "oneYearCompletionVerified": false,
+      "selectedOutsideCredits": 51,
+      "selectedUniversityCredits": 69,
+      "validation": {
+        "valid": false,
+        "academicCountsValid": true,
+        "policyChecksComplete": false,
+        "errors": [
+          {
+            "code": "conditional_mapping",
+            "owner": "DegreePath",
+            "requirementId": "eng-101",
+            "provider": "Sophia",
+            "researchKind": "course-mapping",
+            "mappingDocumented": false,
+            "message": "DegreeSteps is reviewing the documented conditions for Sophia — English Composition I → ENG 101.",
+            "sourceIds": [
+              "upper-iowa-sophia-partner-page"
+            ],
+            "details": [
+              "Sophia publishes this course match on its Upper Iowa University partner page (https://uiu.sophia.org/); it is not taken from a Upper Iowa University document. Upper Iowa University decides transfer credit when it evaluates your Sophia transcript, so confirm it applies to your program and catalog year before relying on it.",
+              "Transfer grades below C- are not accepted, including standalone general education. Provider pass/fail credit remains subject to UIU evaluation."
+            ]
+          },
+          {
+            "code": "conditional_mapping",
+            "owner": "DegreePath",
+            "requirementId": "eng-102",
+            "provider": "Sophia",
+            "researchKind": "course-mapping",
+            "mappingDocumented": false,
+            "message": "DegreeSteps is reviewing the documented conditions for Sophia — English Composition II → ENG 102.",
+            "sourceIds": [
+              "upper-iowa-sophia-partner-page"
+            ],
+            "details": [
+              "Sophia publishes this course match on its Upper Iowa University partner page (https://uiu.sophia.org/); it is not taken from a Upper Iowa University document. Upper Iowa University decides transfer credit when it evaluates your Sophia transcript, so confirm it applies to your program and catalog year before relying on it.",
+              "Transfer grades below C- are not accepted, including standalone general education. Provider pass/fail credit remains subject to UIU evaluation."
+            ]
+          },
+          {
+            "code": "conditional_mapping",
+            "owner": "DegreePath",
+            "requirementId": "rel-120",
+            "provider": "Sophia",
+            "researchKind": "course-mapping",
+            "mappingDocumented": false,
+            "message": "DegreeSteps is reviewing the documented conditions for Sophia — Approaches to Studying Religions → REL 120.",
+            "sourceIds": [
+              "upper-iowa-sophia-partner-page"
+            ],
+            "details": [
+              "Sophia publishes this course match on its Upper Iowa University partner page (https://uiu.sophia.org/); it is not taken from a Upper Iowa University document. Upper Iowa University decides transfer credit when it evaluates your Sophia transcript, so confirm it applies to your program and catalog year before relying on it.",
+              "Transfer grades below C- are not accepted, including standalone general education. Provider pass/fail credit remains subject to UIU evaluation."
+            ]
+          },
+          {
+            "code": "conditional_mapping",
+            "owner": "DegreePath",
+            "requirementId": "es-161",
+            "provider": "Sophia",
+            "researchKind": "course-mapping",
+            "mappingDocumented": false,
+            "message": "DegreeSteps is reviewing the documented conditions for Sophia — Environmental Science → ES 161.",
+            "sourceIds": [
+              "upper-iowa-sophia-partner-page"
+            ],
+            "details": [
+              "Sophia publishes this course match on its Upper Iowa University partner page (https://uiu.sophia.org/); it is not taken from a Upper Iowa University document. Upper Iowa University decides transfer credit when it evaluates your Sophia transcript, so confirm it applies to your program and catalog year before relying on it.",
+              "Transfer grades below C- are not accepted, including standalone general education. Provider pass/fail credit remains subject to UIU evaluation."
+            ]
+          },
+          {
+            "code": "conditional_mapping",
+            "owner": "DegreePath",
+            "requirementId": "psy-190",
+            "provider": "Sophia",
+            "researchKind": "course-mapping",
+            "mappingDocumented": false,
+            "message": "DegreeSteps is reviewing the documented conditions for Sophia — Introduction to Psychology → PSY 190.",
+            "sourceIds": [
+              "upper-iowa-sophia-partner-page"
+            ],
+            "details": [
+              "Sophia publishes this course match on its Upper Iowa University partner page (https://uiu.sophia.org/); it is not taken from a Upper Iowa University document. Upper Iowa University decides transfer credit when it evaluates your Sophia transcript, so confirm it applies to your program and catalog year before relying on it.",
+              "Transfer grades below C- are not accepted, including standalone general education. Provider pass/fail credit remains subject to UIU evaluation."
+            ]
+          },
+          {
+            "code": "conditional_mapping",
+            "owner": "DegreePath",
+            "requirementId": "ps-100",
+            "provider": "Sophia",
+            "researchKind": "course-mapping",
+            "mappingDocumented": false,
+            "message": "DegreeSteps is reviewing the documented conditions for Sophia — U.S. Government → PS 100.",
+            "sourceIds": [
+              "upper-iowa-sophia-partner-page"
+            ],
+            "details": [
+              "Sophia publishes this course match on its Upper Iowa University partner page (https://uiu.sophia.org/); it is not taken from a Upper Iowa University document. Upper Iowa University decides transfer credit when it evaluates your Sophia transcript, so confirm it applies to your program and catalog year before relying on it.",
+              "Transfer grades below C- are not accepted, including standalone general education. Provider pass/fail credit remains subject to UIU evaluation."
+            ]
+          },
+          {
+            "code": "conditional_mapping",
+            "owner": "DegreePath",
+            "requirementId": "art-212",
+            "provider": "Sophia",
+            "researchKind": "course-mapping",
+            "mappingDocumented": false,
+            "message": "DegreeSteps is reviewing the documented conditions for Sophia — Art History II → ART 212.",
+            "sourceIds": [
+              "upper-iowa-sophia-partner-page"
+            ],
+            "details": [
+              "Sophia publishes this course match on its Upper Iowa University partner page (https://uiu.sophia.org/); it is not taken from a Upper Iowa University document. Upper Iowa University decides transfer credit when it evaluates your Sophia transcript, so confirm it applies to your program and catalog year before relying on it.",
+              "Transfer grades below C- are not accepted, including standalone general education. Provider pass/fail credit remains subject to UIU evaluation."
+            ]
+          },
+          {
+            "code": "conditional_mapping",
+            "owner": "DegreePath",
+            "requirementId": "econ-160",
+            "provider": "Sophia",
+            "researchKind": "course-mapping",
+            "mappingDocumented": false,
+            "message": "DegreeSteps is reviewing the documented conditions for Sophia — Microeconomics → ECON 160.",
+            "sourceIds": [
+              "upper-iowa-sophia-partner-page"
+            ],
+            "details": [
+              "Sophia publishes this course match on its Upper Iowa University partner page (https://uiu.sophia.org/); it is not taken from a Upper Iowa University document. Upper Iowa University decides transfer credit when it evaluates your Sophia transcript, so confirm it applies to your program and catalog year before relying on it.",
+              "Transfer grades below C- are not accepted, including standalone general education. Provider pass/fail credit remains subject to UIU evaluation."
+            ]
+          },
+          {
+            "code": "conditional_mapping",
+            "owner": "DegreePath",
+            "requirementId": "econ-161",
+            "provider": "Sophia",
+            "researchKind": "course-mapping",
+            "mappingDocumented": false,
+            "message": "DegreeSteps is reviewing the documented conditions for Sophia — Macroeconomics → ECON 161.",
+            "sourceIds": [
+              "upper-iowa-sophia-partner-page"
+            ],
+            "details": [
+              "Sophia publishes this course match on its Upper Iowa University partner page (https://uiu.sophia.org/); it is not taken from a Upper Iowa University document. Upper Iowa University decides transfer credit when it evaluates your Sophia transcript, so confirm it applies to your program and catalog year before relying on it.",
+              "Transfer grades below C- are not accepted, including standalone general education. Provider pass/fail credit remains subject to UIU evaluation."
+            ]
+          },
+          {
+            "code": "conditional_mapping",
+            "owner": "DegreePath",
+            "requirementId": "acct-201",
+            "provider": "Sophia",
+            "researchKind": "course-mapping",
+            "mappingDocumented": false,
+            "message": "DegreeSteps is reviewing the documented conditions for Sophia — Financial Accounting → ACCT 201.",
+            "sourceIds": [
+              "upper-iowa-sophia-partner-page"
+            ],
+            "details": [
+              "Sophia publishes this course match on its Upper Iowa University partner page (https://uiu.sophia.org/); it is not taken from a Upper Iowa University document. Upper Iowa University decides transfer credit when it evaluates your Sophia transcript, so confirm it applies to your program and catalog year before relying on it.",
+              "Transfer grades below C- are not accepted, including standalone general education. Provider pass/fail credit remains subject to UIU evaluation."
+            ]
+          },
+          {
+            "code": "conditional_mapping",
+            "owner": "DegreePath",
+            "requirementId": "acct-202",
+            "provider": "Sophia",
+            "researchKind": "course-mapping",
+            "mappingDocumented": false,
+            "message": "DegreeSteps is reviewing the documented conditions for Sophia — Managerial Accounting → ACCT 202.",
+            "sourceIds": [
+              "upper-iowa-sophia-partner-page"
+            ],
+            "details": [
+              "Sophia publishes this course match on its Upper Iowa University partner page (https://uiu.sophia.org/); it is not taken from a Upper Iowa University document. Upper Iowa University decides transfer credit when it evaluates your Sophia transcript, so confirm it applies to your program and catalog year before relying on it.",
+              "Transfer grades below C- are not accepted, including standalone general education. Provider pass/fail credit remains subject to UIU evaluation."
+            ]
+          },
+          {
+            "code": "conditional_mapping",
+            "owner": "DegreePath",
+            "requirementId": "mkt-208",
+            "provider": "Sophia",
+            "researchKind": "course-mapping",
+            "mappingDocumented": false,
+            "message": "DegreeSteps is reviewing the documented conditions for Sophia — Principles of Marketing → MKT 208.",
+            "sourceIds": [
+              "upper-iowa-sophia-partner-page"
+            ],
+            "details": [
+              "Sophia publishes this course match on its Upper Iowa University partner page (https://uiu.sophia.org/); it is not taken from a Upper Iowa University document. Upper Iowa University decides transfer credit when it evaluates your Sophia transcript, so confirm it applies to your program and catalog year before relying on it.",
+              "Transfer grades below C- are not accepted, including standalone general education. Provider pass/fail credit remains subject to UIU evaluation."
+            ]
+          },
+          {
+            "code": "conditional_mapping",
+            "owner": "DegreePath",
+            "requirementId": "ba-210",
+            "provider": "Sophia",
+            "researchKind": "course-mapping",
+            "mappingDocumented": false,
+            "message": "DegreeSteps is reviewing the documented conditions for Sophia — Principles of Management → BA 210.",
+            "sourceIds": [
+              "upper-iowa-sophia-partner-page"
+            ],
+            "details": [
+              "Sophia publishes this course match on its Upper Iowa University partner page (https://uiu.sophia.org/); it is not taken from a Upper Iowa University document. Upper Iowa University decides transfer credit when it evaluates your Sophia transcript, so confirm it applies to your program and catalog year before relying on it.",
+              "Transfer grades below C- are not accepted, including standalone general education. Provider pass/fail credit remains subject to UIU evaluation."
+            ]
+          },
+          {
+            "code": "conditional_mapping",
+            "owner": "DegreePath",
+            "requirementId": "fin-341",
+            "provider": "Sophia",
+            "researchKind": "course-mapping",
+            "mappingDocumented": false,
+            "message": "DegreeSteps is reviewing the documented conditions for Sophia — Principles of Finance → FIN 341.",
+            "sourceIds": [
+              "upper-iowa-sophia-partner-page"
+            ],
+            "details": [
+              "Sophia publishes this course match on its Upper Iowa University partner page (https://uiu.sophia.org/); it is not taken from a Upper Iowa University document. Upper Iowa University decides transfer credit when it evaluates your Sophia transcript, so confirm it applies to your program and catalog year before relying on it.",
+              "Transfer grades below C- are not accepted, including standalone general education. Provider pass/fail credit remains subject to UIU evaluation.",
+              "UIU’s Sophia partner table states that this match transfers as lower-division credit; it contributes no upper-division credits despite the receiving course number."
+            ]
+          },
+          {
+            "code": "conditional_mapping",
+            "owner": "DegreePath",
+            "requirementId": "ba-361",
+            "provider": "Sophia",
+            "researchKind": "course-mapping",
+            "mappingDocumented": false,
+            "message": "DegreeSteps is reviewing the documented conditions for Sophia — Human Resource Management → BA 361.",
+            "sourceIds": [
+              "upper-iowa-sophia-partner-page"
+            ],
+            "details": [
+              "Sophia publishes this course match on its Upper Iowa University partner page (https://uiu.sophia.org/); it is not taken from a Upper Iowa University document. Upper Iowa University decides transfer credit when it evaluates your Sophia transcript, so confirm it applies to your program and catalog year before relying on it.",
+              "Transfer grades below C- are not accepted, including standalone general education. Provider pass/fail credit remains subject to UIU evaluation.",
+              "UIU’s Sophia partner table states that this match transfers as lower-division credit; it contributes no upper-division credits despite the receiving course number."
+            ]
+          },
+          {
+            "code": "conditional_mapping",
+            "owner": "DegreePath",
+            "requirementId": "elective-phil-202",
+            "provider": "Sophia",
+            "researchKind": "course-mapping",
+            "mappingDocumented": false,
+            "message": "DegreeSteps is reviewing the documented conditions for Sophia — Introduction to Ethics → PHIL 202.",
+            "sourceIds": [
+              "upper-iowa-sophia-partner-page"
+            ],
+            "details": [
+              "Sophia publishes this course match on its Upper Iowa University partner page (https://uiu.sophia.org/); it is not taken from a Upper Iowa University document. Upper Iowa University decides transfer credit when it evaluates your Sophia transcript, so confirm it applies to your program and catalog year before relying on it.",
+              "Transfer grades below C- are not accepted, including standalone general education. Provider pass/fail credit remains subject to UIU evaluation."
+            ]
+          },
+          {
+            "code": "conditional_mapping",
+            "owner": "DegreePath",
+            "requirementId": "elective-soc-110",
+            "provider": "Sophia",
+            "researchKind": "course-mapping",
+            "mappingDocumented": false,
+            "message": "DegreeSteps is reviewing the documented conditions for Sophia — Introduction to Sociology → SOC 110.",
+            "sourceIds": [
+              "upper-iowa-sophia-partner-page"
+            ],
+            "details": [
+              "Sophia publishes this course match on its Upper Iowa University partner page (https://uiu.sophia.org/); it is not taken from a Upper Iowa University document. Upper Iowa University decides transfer credit when it evaluates your Sophia transcript, so confirm it applies to your program and catalog year before relying on it.",
+              "Transfer grades below C- are not accepted, including standalone general education. Provider pass/fail credit remains subject to UIU evaluation."
+            ]
+          },
+          {
+            "message": "The authoritative digital catalog is inaccessible to the source capture, and the current curriculum and Fayette schedule disagree on BA 302/203 and BA 374/274.",
+            "code": "program_research",
+            "owner": "DegreePath"
+          },
+          {
+            "message": "Current Fayette-specific confirmation of any major-residency and final-credit residency requirements is still needed.",
+            "code": "program_research",
+            "owner": "DegreePath"
+          },
+          {
+            "message": "Institutional per-course graduation minimums, overall and major GPA requirements need current degree-policy confirmation; the transfer C- rule is separately documented.",
+            "code": "program_research",
+            "owner": "DegreePath"
+          },
+          {
+            "message": "The additional named elective courses are published university courses, but their future Fayette offerings and applicable prerequisites must be checked before registration.",
+            "code": "program_research",
+            "owner": "DegreePath"
+          },
+          {
+            "code": "policy_review",
+            "owner": "DegreePath",
+            "field": "currentDegreeCompletionRules",
+            "message": "Current Fayette BSBA institutional per-course graduation minimums, overall and major GPA, major residency and final-credit residency need degree-specific confirmation. The separately documented C- transfer minimum does not resolve those rules."
+          },
+          {
+            "code": "policy_review",
+            "owner": "DegreePath",
+            "field": "requiredCourseNumbering",
+            "message": "The current BSBA curriculum names BA 302 and BA 374, while the published Fayette schedule names BA 203 and BA 274. Exact equivalence, applicability and level are not established."
+          }
+        ],
+        "warnings": [
+          "DegreeSteps is reviewing documented conditions for 17 selected Sophia courses. The specific open items are attached to each course."
+        ],
+        "researchNotes": [],
+        "personalTasks": [],
+        "resolvedNotes": []
+      },
+      "quality": {
+        "version": 1,
+        "asOf": "2026-11-29",
+        "modelId": "curriculum-upper-iowa-bsba-general-business-120-fayette",
+        "status": "needs-research",
+        "publication": {
+          "ready": false,
+          "buildable": false,
+          "schoolLevelBlockers": [
+            "policy-unresolved",
+            "unresolved-research"
+          ],
+          "reasonCodes": [
+            "acceleration-not-established",
+            "conditional-award",
+            "policy-unresolved",
+            "unresolved-research"
+          ]
+        },
+        "research": {
+          "status": "needs-research",
+          "blockingFindings": 6,
+          "conditionalFindings": 17,
+          "exactProgramIdentity": true,
+          "exactCatalogIdentity": {
+            "kind": "academic-year",
+            "value": "2025-2026"
+          },
+          "completeRequirementLedger": true,
+          "completeNamedBaseline": true,
+          "academicCountsValid": true
+        },
+        "acceleration": {
+          "eligible": false,
+          "mechanism": null,
+          "minimumOutsideFraction": 0.5,
+          "reason": "The actual optimized outside-credit share does not reach the accelerated-library threshold."
+        },
+        "execution": {
+          "personalTasks": [],
+          "reportedRecordsCount": 0,
+          "confirmedRecordsCount": 0,
+          "awardedCreditsInBaseline": 0
+        },
+        "estimates": {
+          "cost": {
+            "status": "partial-estimate",
+            "total": null,
+            "knownSubtotal": 99,
+            "feesComplete": false,
+            "missing": [
+              "Current university tuition quote",
+              "University and transcript fees verified against your quote",
+              "Provider taxes and checkout price"
+            ]
+          },
+          "timing": {
+            "status": "not-estimated",
+            "weeks": null,
+            "assumptions": [
+              "Durations and course load are your estimates, not verified provider or university completion times.",
+              "External learning is completed before university coursework; at most 1 external action(s) run at once.",
+              "University prerequisites occupy separate terms. Courses are assumed available every term without enrollment gaps.",
+              "Admissions, evaluation, transcript processing, grading delays, breaks and retakes are not included."
+            ]
+          }
+        },
+        "metrics": {
+          "degreeCredits": 120,
+          "feasibleOutsideCredits": 51,
+          "outsideFraction": 0.425,
+          "publishedOutsideCredits": 0,
+          "conditionalOutsideCredits": 51
+        },
+        "findings": [
+          {
+            "id": "curriculum-upper-iowa-bsba-general-business-120-fayette:policy-unresolved:5bfc1ccdc4ff9b80",
+            "modelId": "curriculum-upper-iowa-bsba-general-business-120-fayette",
+            "category": "missing-research",
+            "code": "policy-unresolved",
+            "message": "Current Fayette BSBA institutional per-course graduation minimums, overall and major GPA, major residency and final-credit residency need degree-specific confirmation. The separately documented C- transfer minimum does not resolve those rules.",
+            "owner": "research",
+            "blocking": true,
+            "scope": "program",
+            "field": "currentDegreeCompletionRules",
+            "sourceIds": [
+              "upper-iowa-campus-bsba-current",
+              "upper-iowa-campus-catalog-policies-2025-26"
+            ],
+            "requirementIds": [],
+            "optionIds": []
+          },
+          {
+            "id": "curriculum-upper-iowa-bsba-general-business-120-fayette:policy-unresolved:44a8e45382afc396",
+            "modelId": "curriculum-upper-iowa-bsba-general-business-120-fayette",
+            "category": "missing-research",
+            "code": "policy-unresolved",
+            "message": "The current BSBA curriculum names BA 302 and BA 374, while the published Fayette schedule names BA 203 and BA 274. Exact equivalence, applicability and level are not established.",
+            "owner": "research",
+            "blocking": true,
+            "scope": "program",
+            "field": "requiredCourseNumbering",
+            "sourceIds": [
+              "upper-iowa-campus-bsba-current",
+              "upper-iowa-campus-fayette-current"
+            ],
+            "requirementIds": [],
+            "optionIds": []
+          },
+          {
+            "id": "curriculum-upper-iowa-bsba-general-business-120-fayette:unresolved-research:49dd802fea424248",
+            "modelId": "curriculum-upper-iowa-bsba-general-business-120-fayette",
+            "category": "missing-research",
+            "code": "unresolved-research",
+            "message": "The authoritative digital catalog is inaccessible to the source capture, and the current curriculum and Fayette schedule disagree on BA 302/203 and BA 374/274.",
+            "owner": "research",
+            "blocking": true,
+            "scope": "program",
+            "field": null,
+            "requirementIds": [],
+            "optionIds": [],
+            "sourceIds": []
+          },
+          {
+            "id": "curriculum-upper-iowa-bsba-general-business-120-fayette:unresolved-research:80c1b12034ebbfcf",
+            "modelId": "curriculum-upper-iowa-bsba-general-business-120-fayette",
+            "category": "missing-research",
+            "code": "unresolved-research",
+            "message": "Current Fayette-specific confirmation of any major-residency and final-credit residency requirements is still needed.",
+            "owner": "research",
+            "blocking": true,
+            "scope": "program",
+            "field": null,
+            "requirementIds": [],
+            "optionIds": [],
+            "sourceIds": []
+          },
+          {
+            "id": "curriculum-upper-iowa-bsba-general-business-120-fayette:unresolved-research:0dd52a6bbbc1167b",
+            "modelId": "curriculum-upper-iowa-bsba-general-business-120-fayette",
+            "category": "missing-research",
+            "code": "unresolved-research",
+            "message": "Institutional per-course graduation minimums, overall and major GPA requirements need current degree-policy confirmation; the transfer C- rule is separately documented.",
+            "owner": "research",
+            "blocking": true,
+            "scope": "program",
+            "field": null,
+            "requirementIds": [],
+            "optionIds": [],
+            "sourceIds": []
+          },
+          {
+            "id": "curriculum-upper-iowa-bsba-general-business-120-fayette:unresolved-research:488485db5bd40ea0",
+            "modelId": "curriculum-upper-iowa-bsba-general-business-120-fayette",
+            "category": "missing-research",
+            "code": "unresolved-research",
+            "message": "The additional named elective courses are published university courses, but their future Fayette offerings and applicable prerequisites must be checked before registration.",
+            "owner": "research",
+            "blocking": true,
+            "scope": "program",
+            "field": null,
+            "requirementIds": [],
+            "optionIds": [],
+            "sourceIds": []
+          },
+          {
+            "id": "curriculum-upper-iowa-bsba-general-business-120-fayette:conditional-award:80b9ed15191a48a9",
+            "modelId": "curriculum-upper-iowa-bsba-general-business-120-fayette",
+            "category": "conditional-policy",
+            "code": "conditional-award",
+            "message": "The selected outside award has documented conditions that have not been cleared as enrollment-ready.",
+            "owner": "research",
+            "blocking": true,
+            "scope": "option",
+            "requirementIds": [
+              "eng-101"
+            ],
+            "optionIds": [
+              "sophia-soph-0015-eng-101"
+            ],
+            "sourceIds": [
+              "upper-iowa-sophia-partner-page"
+            ],
+            "evidenceStrength": "conditional"
+          },
+          {
+            "id": "curriculum-upper-iowa-bsba-general-business-120-fayette:conditional-award:675ac198d9b8004d",
+            "modelId": "curriculum-upper-iowa-bsba-general-business-120-fayette",
+            "category": "conditional-policy",
+            "code": "conditional-award",
+            "message": "The selected outside award has documented conditions that have not been cleared as enrollment-ready.",
+            "owner": "research",
+            "blocking": true,
+            "scope": "option",
+            "requirementIds": [
+              "eng-102"
+            ],
+            "optionIds": [
+              "sophia-soph-0030-eng-102"
+            ],
+            "sourceIds": [
+              "upper-iowa-sophia-partner-page"
+            ],
+            "evidenceStrength": "conditional"
+          },
+          {
+            "id": "curriculum-upper-iowa-bsba-general-business-120-fayette:conditional-award:d8569bcd15629d61",
+            "modelId": "curriculum-upper-iowa-bsba-general-business-120-fayette",
+            "category": "conditional-policy",
+            "code": "conditional-award",
+            "message": "The selected outside award has documented conditions that have not been cleared as enrollment-ready.",
+            "owner": "research",
+            "blocking": true,
+            "scope": "option",
+            "requirementIds": [
+              "rel-120"
+            ],
+            "optionIds": [
+              "sophia-soph-0008-rel-120"
+            ],
+            "sourceIds": [
+              "upper-iowa-sophia-partner-page"
+            ],
+            "evidenceStrength": "conditional"
+          },
+          {
+            "id": "curriculum-upper-iowa-bsba-general-business-120-fayette:conditional-award:3425c7de7e1848e8",
+            "modelId": "curriculum-upper-iowa-bsba-general-business-120-fayette",
+            "category": "conditional-policy",
+            "code": "conditional-award",
+            "message": "The selected outside award has documented conditions that have not been cleared as enrollment-ready.",
+            "owner": "research",
+            "blocking": true,
+            "scope": "option",
+            "requirementIds": [
+              "es-161"
+            ],
+            "optionIds": [
+              "sophia-soph-0016-es-161"
+            ],
+            "sourceIds": [
+              "upper-iowa-sophia-partner-page"
+            ],
+            "evidenceStrength": "conditional"
+          },
+          {
+            "id": "curriculum-upper-iowa-bsba-general-business-120-fayette:conditional-award:4dd7d5ab105b873d",
+            "modelId": "curriculum-upper-iowa-bsba-general-business-120-fayette",
+            "category": "conditional-policy",
+            "code": "conditional-award",
+            "message": "The selected outside award has documented conditions that have not been cleared as enrollment-ready.",
+            "owner": "research",
+            "blocking": true,
+            "scope": "option",
+            "requirementIds": [
+              "psy-190"
+            ],
+            "optionIds": [
+              "sophia-soph-0048-psy-190"
+            ],
+            "sourceIds": [
+              "upper-iowa-sophia-partner-page"
+            ],
+            "evidenceStrength": "conditional"
+          },
+          {
+            "id": "curriculum-upper-iowa-bsba-general-business-120-fayette:conditional-award:524ceab49f8c33ff",
+            "modelId": "curriculum-upper-iowa-bsba-general-business-120-fayette",
+            "category": "conditional-policy",
+            "code": "conditional-award",
+            "message": "The selected outside award has documented conditions that have not been cleared as enrollment-ready.",
+            "owner": "research",
+            "blocking": true,
+            "scope": "option",
+            "requirementIds": [
+              "ps-100"
+            ],
+            "optionIds": [
+              "sophia-soph-0071-ps-100"
+            ],
+            "sourceIds": [
+              "upper-iowa-sophia-partner-page"
+            ],
+            "evidenceStrength": "conditional"
+          },
+          {
+            "id": "curriculum-upper-iowa-bsba-general-business-120-fayette:conditional-award:19f1ff623ced53b8",
+            "modelId": "curriculum-upper-iowa-bsba-general-business-120-fayette",
+            "category": "conditional-policy",
+            "code": "conditional-award",
+            "message": "The selected outside award has documented conditions that have not been cleared as enrollment-ready.",
+            "owner": "research",
+            "blocking": true,
+            "scope": "option",
+            "requirementIds": [
+              "art-212"
+            ],
+            "optionIds": [
+              "sophia-soph-0029-art-212"
+            ],
+            "sourceIds": [
+              "upper-iowa-sophia-partner-page"
+            ],
+            "evidenceStrength": "conditional"
+          },
+          {
+            "id": "curriculum-upper-iowa-bsba-general-business-120-fayette:conditional-award:7c9fdd702d1087ba",
+            "modelId": "curriculum-upper-iowa-bsba-general-business-120-fayette",
+            "category": "conditional-policy",
+            "code": "conditional-award",
+            "message": "The selected outside award has documented conditions that have not been cleared as enrollment-ready.",
+            "owner": "research",
+            "blocking": true,
+            "scope": "option",
+            "requirementIds": [
+              "econ-160"
+            ],
+            "optionIds": [
+              "sophia-soph-0011-econ-160"
+            ],
+            "sourceIds": [
+              "upper-iowa-sophia-partner-page"
+            ],
+            "evidenceStrength": "conditional"
+          },
+          {
+            "id": "curriculum-upper-iowa-bsba-general-business-120-fayette:conditional-award:3fde990b3241b12e",
+            "modelId": "curriculum-upper-iowa-bsba-general-business-120-fayette",
+            "category": "conditional-policy",
+            "code": "conditional-award",
+            "message": "The selected outside award has documented conditions that have not been cleared as enrollment-ready.",
+            "owner": "research",
+            "blocking": true,
+            "scope": "option",
+            "requirementIds": [
+              "econ-161"
+            ],
+            "optionIds": [
+              "sophia-soph-0012-econ-161"
+            ],
+            "sourceIds": [
+              "upper-iowa-sophia-partner-page"
+            ],
+            "evidenceStrength": "conditional"
+          },
+          {
+            "id": "curriculum-upper-iowa-bsba-general-business-120-fayette:conditional-award:9fb7c06f7ba15adb",
+            "modelId": "curriculum-upper-iowa-bsba-general-business-120-fayette",
+            "category": "conditional-policy",
+            "code": "conditional-award",
+            "message": "The selected outside award has documented conditions that have not been cleared as enrollment-ready.",
+            "owner": "research",
+            "blocking": true,
+            "scope": "option",
+            "requirementIds": [
+              "acct-201"
+            ],
+            "optionIds": [
+              "sophia-soph-0010-acct-201"
+            ],
+            "sourceIds": [
+              "upper-iowa-sophia-partner-page"
+            ],
+            "evidenceStrength": "conditional"
+          },
+          {
+            "id": "curriculum-upper-iowa-bsba-general-business-120-fayette:conditional-award:b1b86aef3e1737e7",
+            "modelId": "curriculum-upper-iowa-bsba-general-business-120-fayette",
+            "category": "conditional-policy",
+            "code": "conditional-award",
+            "message": "The selected outside award has documented conditions that have not been cleared as enrollment-ready.",
+            "owner": "research",
+            "blocking": true,
+            "scope": "option",
+            "requirementIds": [
+              "acct-202"
+            ],
+            "optionIds": [
+              "sophia-soph-0079-acct-202"
+            ],
+            "sourceIds": [
+              "upper-iowa-sophia-partner-page"
+            ],
+            "evidenceStrength": "conditional"
+          },
+          {
+            "id": "curriculum-upper-iowa-bsba-general-business-120-fayette:conditional-award:04757e30498c8aea",
+            "modelId": "curriculum-upper-iowa-bsba-general-business-120-fayette",
+            "category": "conditional-policy",
+            "code": "conditional-award",
+            "message": "The selected outside award has documented conditions that have not been cleared as enrollment-ready.",
+            "owner": "research",
+            "blocking": true,
+            "scope": "option",
+            "requirementIds": [
+              "mkt-208"
+            ],
+            "optionIds": [
+              "sophia-soph-0085-mkt-208"
+            ],
+            "sourceIds": [
+              "upper-iowa-sophia-partner-page"
+            ],
+            "evidenceStrength": "conditional"
+          },
+          {
+            "id": "curriculum-upper-iowa-bsba-general-business-120-fayette:conditional-award:5a534615be562ce1",
+            "modelId": "curriculum-upper-iowa-bsba-general-business-120-fayette",
+            "category": "conditional-policy",
+            "code": "conditional-award",
+            "message": "The selected outside award has documented conditions that have not been cleared as enrollment-ready.",
+            "owner": "research",
+            "blocking": true,
+            "scope": "option",
+            "requirementIds": [
+              "ba-210"
+            ],
+            "optionIds": [
+              "sophia-soph-0054-ba-210"
+            ],
+            "sourceIds": [
+              "upper-iowa-sophia-partner-page"
+            ],
+            "evidenceStrength": "conditional"
+          },
+          {
+            "id": "curriculum-upper-iowa-bsba-general-business-120-fayette:conditional-award:8924b8eed15c8769",
+            "modelId": "curriculum-upper-iowa-bsba-general-business-120-fayette",
+            "category": "conditional-policy",
+            "code": "conditional-award",
+            "message": "The selected outside award has documented conditions that have not been cleared as enrollment-ready.",
+            "owner": "research",
+            "blocking": true,
+            "scope": "option",
+            "requirementIds": [
+              "fin-341"
+            ],
+            "optionIds": [
+              "sophia-soph-0033-fin-341"
+            ],
+            "sourceIds": [
+              "upper-iowa-sophia-partner-page"
+            ],
+            "evidenceStrength": "conditional"
+          },
+          {
+            "id": "curriculum-upper-iowa-bsba-general-business-120-fayette:conditional-award:fc083c298e3eaad8",
+            "modelId": "curriculum-upper-iowa-bsba-general-business-120-fayette",
+            "category": "conditional-policy",
+            "code": "conditional-award",
+            "message": "The selected outside award has documented conditions that have not been cleared as enrollment-ready.",
+            "owner": "research",
+            "blocking": true,
+            "scope": "option",
+            "requirementIds": [
+              "ba-361"
+            ],
+            "optionIds": [
+              "sophia-soph-0089-ba-361"
+            ],
+            "sourceIds": [
+              "upper-iowa-sophia-partner-page"
+            ],
+            "evidenceStrength": "conditional"
+          },
+          {
+            "id": "curriculum-upper-iowa-bsba-general-business-120-fayette:conditional-award:febac68266bacc05",
+            "modelId": "curriculum-upper-iowa-bsba-general-business-120-fayette",
+            "category": "conditional-policy",
+            "code": "conditional-award",
+            "message": "The selected outside award has documented conditions that have not been cleared as enrollment-ready.",
+            "owner": "research",
+            "blocking": true,
+            "scope": "option",
+            "requirementIds": [
+              "elective-phil-202"
+            ],
+            "optionIds": [
+              "sophia-soph-0020-elective-phil-202"
+            ],
+            "sourceIds": [
+              "upper-iowa-sophia-partner-page"
+            ],
+            "evidenceStrength": "conditional"
+          },
+          {
+            "id": "curriculum-upper-iowa-bsba-general-business-120-fayette:conditional-award:ec117e4f8f47f317",
+            "modelId": "curriculum-upper-iowa-bsba-general-business-120-fayette",
+            "category": "conditional-policy",
+            "code": "conditional-award",
+            "message": "The selected outside award has documented conditions that have not been cleared as enrollment-ready.",
+            "owner": "research",
+            "blocking": true,
+            "scope": "option",
+            "requirementIds": [
+              "elective-soc-110"
+            ],
+            "optionIds": [
+              "sophia-soph-0051-elective-soc-110"
+            ],
+            "sourceIds": [
+              "upper-iowa-sophia-partner-page"
+            ],
+            "evidenceStrength": "conditional"
+          }
+        ]
+      }
+    },
+    {
+      "modelId": "curriculum-upper-iowa-bsba-general-business-90-fayette",
+      "reviewStatus": "draft",
+      "factoryIncluded": false,
+      "completeExecutablePathway": false,
+      "oneYearCompletionVerified": false,
+      "selectedOutsideCredits": 45,
+      "selectedUniversityCredits": 45,
+      "validation": {
+        "valid": false,
+        "academicCountsValid": true,
+        "policyChecksComplete": false,
+        "errors": [
+          {
+            "code": "conditional_mapping",
+            "owner": "DegreePath",
+            "requirementId": "eng-101",
+            "provider": "Sophia",
+            "researchKind": "course-mapping",
+            "mappingDocumented": false,
+            "message": "DegreeSteps is reviewing the documented conditions for Sophia — English Composition I → ENG 101.",
+            "sourceIds": [
+              "upper-iowa-sophia-partner-page"
+            ],
+            "details": [
+              "Sophia publishes this course match on its Upper Iowa University partner page (https://uiu.sophia.org/); it is not taken from a Upper Iowa University document. Upper Iowa University decides transfer credit when it evaluates your Sophia transcript, so confirm it applies to your program and catalog year before relying on it.",
+              "Transfer grades below C- are not accepted, including standalone general education. Provider pass/fail credit remains subject to UIU evaluation."
+            ]
+          },
+          {
+            "code": "conditional_mapping",
+            "owner": "DegreePath",
+            "requirementId": "eng-102",
+            "provider": "Sophia",
+            "researchKind": "course-mapping",
+            "mappingDocumented": false,
+            "message": "DegreeSteps is reviewing the documented conditions for Sophia — English Composition II → ENG 102.",
+            "sourceIds": [
+              "upper-iowa-sophia-partner-page"
+            ],
+            "details": [
+              "Sophia publishes this course match on its Upper Iowa University partner page (https://uiu.sophia.org/); it is not taken from a Upper Iowa University document. Upper Iowa University decides transfer credit when it evaluates your Sophia transcript, so confirm it applies to your program and catalog year before relying on it.",
+              "Transfer grades below C- are not accepted, including standalone general education. Provider pass/fail credit remains subject to UIU evaluation."
+            ]
+          },
+          {
+            "code": "conditional_mapping",
+            "owner": "DegreePath",
+            "requirementId": "rel-120",
+            "provider": "Sophia",
+            "researchKind": "course-mapping",
+            "mappingDocumented": false,
+            "message": "DegreeSteps is reviewing the documented conditions for Sophia — Approaches to Studying Religions → REL 120.",
+            "sourceIds": [
+              "upper-iowa-sophia-partner-page"
+            ],
+            "details": [
+              "Sophia publishes this course match on its Upper Iowa University partner page (https://uiu.sophia.org/); it is not taken from a Upper Iowa University document. Upper Iowa University decides transfer credit when it evaluates your Sophia transcript, so confirm it applies to your program and catalog year before relying on it.",
+              "Transfer grades below C- are not accepted, including standalone general education. Provider pass/fail credit remains subject to UIU evaluation."
+            ]
+          },
+          {
+            "code": "conditional_mapping",
+            "owner": "DegreePath",
+            "requirementId": "es-161",
+            "provider": "Sophia",
+            "researchKind": "course-mapping",
+            "mappingDocumented": false,
+            "message": "DegreeSteps is reviewing the documented conditions for Sophia — Environmental Science → ES 161.",
+            "sourceIds": [
+              "upper-iowa-sophia-partner-page"
+            ],
+            "details": [
+              "Sophia publishes this course match on its Upper Iowa University partner page (https://uiu.sophia.org/); it is not taken from a Upper Iowa University document. Upper Iowa University decides transfer credit when it evaluates your Sophia transcript, so confirm it applies to your program and catalog year before relying on it.",
+              "Transfer grades below C- are not accepted, including standalone general education. Provider pass/fail credit remains subject to UIU evaluation."
+            ]
+          },
+          {
+            "code": "conditional_mapping",
+            "owner": "DegreePath",
+            "requirementId": "psy-190",
+            "provider": "Sophia",
+            "researchKind": "course-mapping",
+            "mappingDocumented": false,
+            "message": "DegreeSteps is reviewing the documented conditions for Sophia — Introduction to Psychology → PSY 190.",
+            "sourceIds": [
+              "upper-iowa-sophia-partner-page"
+            ],
+            "details": [
+              "Sophia publishes this course match on its Upper Iowa University partner page (https://uiu.sophia.org/); it is not taken from a Upper Iowa University document. Upper Iowa University decides transfer credit when it evaluates your Sophia transcript, so confirm it applies to your program and catalog year before relying on it.",
+              "Transfer grades below C- are not accepted, including standalone general education. Provider pass/fail credit remains subject to UIU evaluation."
+            ]
+          },
+          {
+            "code": "conditional_mapping",
+            "owner": "DegreePath",
+            "requirementId": "ps-100",
+            "provider": "Sophia",
+            "researchKind": "course-mapping",
+            "mappingDocumented": false,
+            "message": "DegreeSteps is reviewing the documented conditions for Sophia — U.S. Government → PS 100.",
+            "sourceIds": [
+              "upper-iowa-sophia-partner-page"
+            ],
+            "details": [
+              "Sophia publishes this course match on its Upper Iowa University partner page (https://uiu.sophia.org/); it is not taken from a Upper Iowa University document. Upper Iowa University decides transfer credit when it evaluates your Sophia transcript, so confirm it applies to your program and catalog year before relying on it.",
+              "Transfer grades below C- are not accepted, including standalone general education. Provider pass/fail credit remains subject to UIU evaluation."
+            ]
+          },
+          {
+            "code": "conditional_mapping",
+            "owner": "DegreePath",
+            "requirementId": "art-212",
+            "provider": "Sophia",
+            "researchKind": "course-mapping",
+            "mappingDocumented": false,
+            "message": "DegreeSteps is reviewing the documented conditions for Sophia — Art History II → ART 212.",
+            "sourceIds": [
+              "upper-iowa-sophia-partner-page"
+            ],
+            "details": [
+              "Sophia publishes this course match on its Upper Iowa University partner page (https://uiu.sophia.org/); it is not taken from a Upper Iowa University document. Upper Iowa University decides transfer credit when it evaluates your Sophia transcript, so confirm it applies to your program and catalog year before relying on it.",
+              "Transfer grades below C- are not accepted, including standalone general education. Provider pass/fail credit remains subject to UIU evaluation."
+            ]
+          },
+          {
+            "code": "conditional_mapping",
+            "owner": "DegreePath",
+            "requirementId": "econ-160",
+            "provider": "Sophia",
+            "researchKind": "course-mapping",
+            "mappingDocumented": false,
+            "message": "DegreeSteps is reviewing the documented conditions for Sophia — Microeconomics → ECON 160.",
+            "sourceIds": [
+              "upper-iowa-sophia-partner-page"
+            ],
+            "details": [
+              "Sophia publishes this course match on its Upper Iowa University partner page (https://uiu.sophia.org/); it is not taken from a Upper Iowa University document. Upper Iowa University decides transfer credit when it evaluates your Sophia transcript, so confirm it applies to your program and catalog year before relying on it.",
+              "Transfer grades below C- are not accepted, including standalone general education. Provider pass/fail credit remains subject to UIU evaluation."
+            ]
+          },
+          {
+            "code": "conditional_mapping",
+            "owner": "DegreePath",
+            "requirementId": "econ-161",
+            "provider": "Sophia",
+            "researchKind": "course-mapping",
+            "mappingDocumented": false,
+            "message": "DegreeSteps is reviewing the documented conditions for Sophia — Macroeconomics → ECON 161.",
+            "sourceIds": [
+              "upper-iowa-sophia-partner-page"
+            ],
+            "details": [
+              "Sophia publishes this course match on its Upper Iowa University partner page (https://uiu.sophia.org/); it is not taken from a Upper Iowa University document. Upper Iowa University decides transfer credit when it evaluates your Sophia transcript, so confirm it applies to your program and catalog year before relying on it.",
+              "Transfer grades below C- are not accepted, including standalone general education. Provider pass/fail credit remains subject to UIU evaluation."
+            ]
+          },
+          {
+            "code": "conditional_mapping",
+            "owner": "DegreePath",
+            "requirementId": "acct-201",
+            "provider": "Sophia",
+            "researchKind": "course-mapping",
+            "mappingDocumented": false,
+            "message": "DegreeSteps is reviewing the documented conditions for Sophia — Financial Accounting → ACCT 201.",
+            "sourceIds": [
+              "upper-iowa-sophia-partner-page"
+            ],
+            "details": [
+              "Sophia publishes this course match on its Upper Iowa University partner page (https://uiu.sophia.org/); it is not taken from a Upper Iowa University document. Upper Iowa University decides transfer credit when it evaluates your Sophia transcript, so confirm it applies to your program and catalog year before relying on it.",
+              "Transfer grades below C- are not accepted, including standalone general education. Provider pass/fail credit remains subject to UIU evaluation."
+            ]
+          },
+          {
+            "code": "conditional_mapping",
+            "owner": "DegreePath",
+            "requirementId": "acct-202",
+            "provider": "Sophia",
+            "researchKind": "course-mapping",
+            "mappingDocumented": false,
+            "message": "DegreeSteps is reviewing the documented conditions for Sophia — Managerial Accounting → ACCT 202.",
+            "sourceIds": [
+              "upper-iowa-sophia-partner-page"
+            ],
+            "details": [
+              "Sophia publishes this course match on its Upper Iowa University partner page (https://uiu.sophia.org/); it is not taken from a Upper Iowa University document. Upper Iowa University decides transfer credit when it evaluates your Sophia transcript, so confirm it applies to your program and catalog year before relying on it.",
+              "Transfer grades below C- are not accepted, including standalone general education. Provider pass/fail credit remains subject to UIU evaluation."
+            ]
+          },
+          {
+            "code": "conditional_mapping",
+            "owner": "DegreePath",
+            "requirementId": "mkt-208",
+            "provider": "Sophia",
+            "researchKind": "course-mapping",
+            "mappingDocumented": false,
+            "message": "DegreeSteps is reviewing the documented conditions for Sophia — Principles of Marketing → MKT 208.",
+            "sourceIds": [
+              "upper-iowa-sophia-partner-page"
+            ],
+            "details": [
+              "Sophia publishes this course match on its Upper Iowa University partner page (https://uiu.sophia.org/); it is not taken from a Upper Iowa University document. Upper Iowa University decides transfer credit when it evaluates your Sophia transcript, so confirm it applies to your program and catalog year before relying on it.",
+              "Transfer grades below C- are not accepted, including standalone general education. Provider pass/fail credit remains subject to UIU evaluation."
+            ]
+          },
+          {
+            "code": "conditional_mapping",
+            "owner": "DegreePath",
+            "requirementId": "ba-210",
+            "provider": "Sophia",
+            "researchKind": "course-mapping",
+            "mappingDocumented": false,
+            "message": "DegreeSteps is reviewing the documented conditions for Sophia — Principles of Management → BA 210.",
+            "sourceIds": [
+              "upper-iowa-sophia-partner-page"
+            ],
+            "details": [
+              "Sophia publishes this course match on its Upper Iowa University partner page (https://uiu.sophia.org/); it is not taken from a Upper Iowa University document. Upper Iowa University decides transfer credit when it evaluates your Sophia transcript, so confirm it applies to your program and catalog year before relying on it.",
+              "Transfer grades below C- are not accepted, including standalone general education. Provider pass/fail credit remains subject to UIU evaluation."
+            ]
+          },
+          {
+            "code": "conditional_mapping",
+            "owner": "DegreePath",
+            "requirementId": "fin-341",
+            "provider": "Sophia",
+            "researchKind": "course-mapping",
+            "mappingDocumented": false,
+            "message": "DegreeSteps is reviewing the documented conditions for Sophia — Principles of Finance → FIN 341.",
+            "sourceIds": [
+              "upper-iowa-sophia-partner-page"
+            ],
+            "details": [
+              "Sophia publishes this course match on its Upper Iowa University partner page (https://uiu.sophia.org/); it is not taken from a Upper Iowa University document. Upper Iowa University decides transfer credit when it evaluates your Sophia transcript, so confirm it applies to your program and catalog year before relying on it.",
+              "Transfer grades below C- are not accepted, including standalone general education. Provider pass/fail credit remains subject to UIU evaluation.",
+              "UIU’s Sophia partner table states that this match transfers as lower-division credit; it contributes no upper-division credits despite the receiving course number."
+            ]
+          },
+          {
+            "code": "conditional_mapping",
+            "owner": "DegreePath",
+            "requirementId": "ba-361",
+            "provider": "Sophia",
+            "researchKind": "course-mapping",
+            "mappingDocumented": false,
+            "message": "DegreeSteps is reviewing the documented conditions for Sophia — Human Resource Management → BA 361.",
+            "sourceIds": [
+              "upper-iowa-sophia-partner-page"
+            ],
+            "details": [
+              "Sophia publishes this course match on its Upper Iowa University partner page (https://uiu.sophia.org/); it is not taken from a Upper Iowa University document. Upper Iowa University decides transfer credit when it evaluates your Sophia transcript, so confirm it applies to your program and catalog year before relying on it.",
+              "Transfer grades below C- are not accepted, including standalone general education. Provider pass/fail credit remains subject to UIU evaluation.",
+              "UIU’s Sophia partner table states that this match transfers as lower-division credit; it contributes no upper-division credits despite the receiving course number."
+            ]
+          },
+          {
+            "message": "The authoritative digital catalog is inaccessible to the source capture, and the current curriculum and Fayette schedule disagree on BA 302/203 and BA 374/274.",
+            "code": "program_research",
+            "owner": "DegreePath"
+          },
+          {
+            "message": "Current Fayette-specific confirmation of any major-residency and final-credit residency requirements is still needed.",
+            "code": "program_research",
+            "owner": "DegreePath"
+          },
+          {
+            "message": "Institutional per-course graduation minimums, overall and major GPA requirements need current degree-policy confirmation; the transfer C- rule is separately documented.",
+            "code": "program_research",
+            "owner": "DegreePath"
+          },
+          {
+            "message": "BA 460 requires senior standing, but the available Fayette classification policy defines senior as 90 earned credits; no Express-specific adjustment or exception was located.",
+            "code": "program_research",
+            "owner": "DegreePath"
+          },
+          {
+            "code": "policy_review",
+            "owner": "DegreePath",
+            "field": "currentDegreeCompletionRules",
+            "message": "Current Fayette BSBA institutional per-course graduation minimums, overall and major GPA, major residency and final-credit residency need degree-specific confirmation. The separately documented C- transfer minimum does not resolve those rules."
+          },
+          {
+            "code": "policy_review",
+            "owner": "DegreePath",
+            "field": "requiredCourseNumbering",
+            "message": "The current BSBA curriculum names BA 302 and BA 374, while the published Fayette schedule names BA 203 and BA 274. Exact equivalence, applicability and level are not established."
+          },
+          {
+            "code": "policy_review",
+            "owner": "DegreePath",
+            "field": "expressCapstoneEligibility",
+            "message": "BA 460 requires senior standing and within nine credits of completion, while the available Fayette classification defines senior as 90 earned credits. No Express 90-credit exception has been established."
+          },
+          {
+            "code": "policy_review",
+            "owner": "DegreePath",
+            "field": "alternativeMaxCredits",
+            "message": "The current Express policy does not separately state a combined alternative-credit ceiling. Do not inherit the traditional 120-credit degree ceiling."
+          }
+        ],
+        "warnings": [
+          "DegreeSteps is reviewing documented conditions for 15 selected Sophia courses. The specific open items are attached to each course."
+        ],
+        "researchNotes": [],
+        "personalTasks": [],
+        "resolvedNotes": []
+      },
+      "quality": {
+        "version": 1,
+        "asOf": "2026-11-29",
+        "modelId": "curriculum-upper-iowa-bsba-general-business-90-fayette",
+        "status": "needs-research",
+        "publication": {
+          "ready": false,
+          "buildable": false,
+          "schoolLevelBlockers": [
+            "policy-unresolved",
+            "unresolved-research"
+          ],
+          "reasonCodes": [
+            "conditional-award",
+            "policy-unresolved",
+            "unresolved-research"
+          ]
+        },
+        "research": {
+          "status": "needs-research",
+          "blockingFindings": 8,
+          "conditionalFindings": 15,
+          "exactProgramIdentity": true,
+          "exactCatalogIdentity": {
+            "kind": "academic-year",
+            "value": "2025-2026"
+          },
+          "completeRequirementLedger": true,
+          "completeNamedBaseline": true,
+          "academicCountsValid": true
+        },
+        "acceleration": {
+          "eligible": true,
+          "mechanism": "mapped-transfer",
+          "minimumOutsideFraction": 0.5,
+          "reason": null
+        },
+        "execution": {
+          "personalTasks": [],
+          "reportedRecordsCount": 0,
+          "confirmedRecordsCount": 0,
+          "awardedCreditsInBaseline": 0
+        },
+        "estimates": {
+          "cost": {
+            "status": "partial-estimate",
+            "total": null,
+            "knownSubtotal": 99,
+            "feesComplete": false,
+            "missing": [
+              "Current university tuition quote",
+              "University and transcript fees verified against your quote",
+              "Provider taxes and checkout price"
+            ]
+          },
+          "timing": {
+            "status": "not-estimated",
+            "weeks": null,
+            "assumptions": [
+              "Durations and course load are your estimates, not verified provider or university completion times.",
+              "External learning is completed before university coursework; at most 1 external action(s) run at once.",
+              "University prerequisites occupy separate terms. Courses are assumed available every term without enrollment gaps.",
+              "Admissions, evaluation, transcript processing, grading delays, breaks and retakes are not included."
+            ]
+          }
+        },
+        "metrics": {
+          "degreeCredits": 90,
+          "feasibleOutsideCredits": 45,
+          "outsideFraction": 0.5,
+          "publishedOutsideCredits": 0,
+          "conditionalOutsideCredits": 45
+        },
+        "findings": [
+          {
+            "id": "curriculum-upper-iowa-bsba-general-business-90-fayette:policy-unresolved:5bfc1ccdc4ff9b80",
+            "modelId": "curriculum-upper-iowa-bsba-general-business-90-fayette",
+            "category": "missing-research",
+            "code": "policy-unresolved",
+            "message": "Current Fayette BSBA institutional per-course graduation minimums, overall and major GPA, major residency and final-credit residency need degree-specific confirmation. The separately documented C- transfer minimum does not resolve those rules.",
+            "owner": "research",
+            "blocking": true,
+            "scope": "program",
+            "field": "currentDegreeCompletionRules",
+            "sourceIds": [
+              "upper-iowa-campus-bsba-current",
+              "upper-iowa-campus-catalog-policies-2025-26"
+            ],
+            "requirementIds": [],
+            "optionIds": []
+          },
+          {
+            "id": "curriculum-upper-iowa-bsba-general-business-90-fayette:policy-unresolved:44a8e45382afc396",
+            "modelId": "curriculum-upper-iowa-bsba-general-business-90-fayette",
+            "category": "missing-research",
+            "code": "policy-unresolved",
+            "message": "The current BSBA curriculum names BA 302 and BA 374, while the published Fayette schedule names BA 203 and BA 274. Exact equivalence, applicability and level are not established.",
+            "owner": "research",
+            "blocking": true,
+            "scope": "program",
+            "field": "requiredCourseNumbering",
+            "sourceIds": [
+              "upper-iowa-campus-bsba-current",
+              "upper-iowa-campus-fayette-current"
+            ],
+            "requirementIds": [],
+            "optionIds": []
+          },
+          {
+            "id": "curriculum-upper-iowa-bsba-general-business-90-fayette:policy-unresolved:56afc5888ce95c0e",
+            "modelId": "curriculum-upper-iowa-bsba-general-business-90-fayette",
+            "category": "missing-research",
+            "code": "policy-unresolved",
+            "message": "BA 460 requires senior standing and within nine credits of completion, while the available Fayette classification defines senior as 90 earned credits. No Express 90-credit exception has been established.",
+            "owner": "research",
+            "blocking": true,
+            "scope": "program",
+            "field": "expressCapstoneEligibility",
+            "sourceIds": [
+              "upper-iowa-campus-bsba-current",
+              "upper-iowa-campus-catalog-policies-2025-26",
+              "upper-iowa-campus-course-ba-460"
+            ],
+            "requirementIds": [],
+            "optionIds": []
+          },
+          {
+            "id": "curriculum-upper-iowa-bsba-general-business-90-fayette:policy-unresolved:bfebf197c843762d",
+            "modelId": "curriculum-upper-iowa-bsba-general-business-90-fayette",
+            "category": "missing-research",
+            "code": "policy-unresolved",
+            "message": "The current Express policy does not separately state a combined alternative-credit ceiling. Do not inherit the traditional 120-credit degree ceiling.",
+            "owner": "research",
+            "blocking": true,
+            "scope": "program",
+            "field": "alternativeMaxCredits",
+            "sourceIds": [
+              "upper-iowa-campus-bsba-current",
+              "upper-iowa-campus-catalog-policies-2025-26"
+            ],
+            "question": "Does the Express BSBA impose an ACE/NCCRS or other alternative-credit limit separate from its 60 total, 51 lower-division and nine upper-division transfer limits?",
+            "requirementIds": [],
+            "optionIds": []
+          },
+          {
+            "id": "curriculum-upper-iowa-bsba-general-business-90-fayette:unresolved-research:49dd802fea424248",
+            "modelId": "curriculum-upper-iowa-bsba-general-business-90-fayette",
+            "category": "missing-research",
+            "code": "unresolved-research",
+            "message": "The authoritative digital catalog is inaccessible to the source capture, and the current curriculum and Fayette schedule disagree on BA 302/203 and BA 374/274.",
+            "owner": "research",
+            "blocking": true,
+            "scope": "program",
+            "field": null,
+            "requirementIds": [],
+            "optionIds": [],
+            "sourceIds": []
+          },
+          {
+            "id": "curriculum-upper-iowa-bsba-general-business-90-fayette:unresolved-research:80c1b12034ebbfcf",
+            "modelId": "curriculum-upper-iowa-bsba-general-business-90-fayette",
+            "category": "missing-research",
+            "code": "unresolved-research",
+            "message": "Current Fayette-specific confirmation of any major-residency and final-credit residency requirements is still needed.",
+            "owner": "research",
+            "blocking": true,
+            "scope": "program",
+            "field": null,
+            "requirementIds": [],
+            "optionIds": [],
+            "sourceIds": []
+          },
+          {
+            "id": "curriculum-upper-iowa-bsba-general-business-90-fayette:unresolved-research:0dd52a6bbbc1167b",
+            "modelId": "curriculum-upper-iowa-bsba-general-business-90-fayette",
+            "category": "missing-research",
+            "code": "unresolved-research",
+            "message": "Institutional per-course graduation minimums, overall and major GPA requirements need current degree-policy confirmation; the transfer C- rule is separately documented.",
+            "owner": "research",
+            "blocking": true,
+            "scope": "program",
+            "field": null,
+            "requirementIds": [],
+            "optionIds": [],
+            "sourceIds": []
+          },
+          {
+            "id": "curriculum-upper-iowa-bsba-general-business-90-fayette:unresolved-research:cf3795447ad0af13",
+            "modelId": "curriculum-upper-iowa-bsba-general-business-90-fayette",
+            "category": "missing-research",
+            "code": "unresolved-research",
+            "message": "BA 460 requires senior standing, but the available Fayette classification policy defines senior as 90 earned credits; no Express-specific adjustment or exception was located.",
+            "owner": "research",
+            "blocking": true,
+            "scope": "program",
+            "field": null,
+            "requirementIds": [],
+            "optionIds": [],
+            "sourceIds": []
+          },
+          {
+            "id": "curriculum-upper-iowa-bsba-general-business-90-fayette:conditional-award:80b9ed15191a48a9",
+            "modelId": "curriculum-upper-iowa-bsba-general-business-90-fayette",
+            "category": "conditional-policy",
+            "code": "conditional-award",
+            "message": "The selected outside award has documented conditions that have not been cleared as enrollment-ready.",
+            "owner": "research",
+            "blocking": true,
+            "scope": "option",
+            "requirementIds": [
+              "eng-101"
+            ],
+            "optionIds": [
+              "sophia-soph-0015-eng-101"
+            ],
+            "sourceIds": [
+              "upper-iowa-sophia-partner-page"
+            ],
+            "evidenceStrength": "conditional"
+          },
+          {
+            "id": "curriculum-upper-iowa-bsba-general-business-90-fayette:conditional-award:675ac198d9b8004d",
+            "modelId": "curriculum-upper-iowa-bsba-general-business-90-fayette",
+            "category": "conditional-policy",
+            "code": "conditional-award",
+            "message": "The selected outside award has documented conditions that have not been cleared as enrollment-ready.",
+            "owner": "research",
+            "blocking": true,
+            "scope": "option",
+            "requirementIds": [
+              "eng-102"
+            ],
+            "optionIds": [
+              "sophia-soph-0030-eng-102"
+            ],
+            "sourceIds": [
+              "upper-iowa-sophia-partner-page"
+            ],
+            "evidenceStrength": "conditional"
+          },
+          {
+            "id": "curriculum-upper-iowa-bsba-general-business-90-fayette:conditional-award:d8569bcd15629d61",
+            "modelId": "curriculum-upper-iowa-bsba-general-business-90-fayette",
+            "category": "conditional-policy",
+            "code": "conditional-award",
+            "message": "The selected outside award has documented conditions that have not been cleared as enrollment-ready.",
+            "owner": "research",
+            "blocking": true,
+            "scope": "option",
+            "requirementIds": [
+              "rel-120"
+            ],
+            "optionIds": [
+              "sophia-soph-0008-rel-120"
+            ],
+            "sourceIds": [
+              "upper-iowa-sophia-partner-page"
+            ],
+            "evidenceStrength": "conditional"
+          },
+          {
+            "id": "curriculum-upper-iowa-bsba-general-business-90-fayette:conditional-award:3425c7de7e1848e8",
+            "modelId": "curriculum-upper-iowa-bsba-general-business-90-fayette",
+            "category": "conditional-policy",
+            "code": "conditional-award",
+            "message": "The selected outside award has documented conditions that have not been cleared as enrollment-ready.",
+            "owner": "research",
+            "blocking": true,
+            "scope": "option",
+            "requirementIds": [
+              "es-161"
+            ],
+            "optionIds": [
+              "sophia-soph-0016-es-161"
+            ],
+            "sourceIds": [
+              "upper-iowa-sophia-partner-page"
+            ],
+            "evidenceStrength": "conditional"
+          },
+          {
+            "id": "curriculum-upper-iowa-bsba-general-business-90-fayette:conditional-award:4dd7d5ab105b873d",
+            "modelId": "curriculum-upper-iowa-bsba-general-business-90-fayette",
+            "category": "conditional-policy",
+            "code": "conditional-award",
+            "message": "The selected outside award has documented conditions that have not been cleared as enrollment-ready.",
+            "owner": "research",
+            "blocking": true,
+            "scope": "option",
+            "requirementIds": [
+              "psy-190"
+            ],
+            "optionIds": [
+              "sophia-soph-0048-psy-190"
+            ],
+            "sourceIds": [
+              "upper-iowa-sophia-partner-page"
+            ],
+            "evidenceStrength": "conditional"
+          },
+          {
+            "id": "curriculum-upper-iowa-bsba-general-business-90-fayette:conditional-award:524ceab49f8c33ff",
+            "modelId": "curriculum-upper-iowa-bsba-general-business-90-fayette",
+            "category": "conditional-policy",
+            "code": "conditional-award",
+            "message": "The selected outside award has documented conditions that have not been cleared as enrollment-ready.",
+            "owner": "research",
+            "blocking": true,
+            "scope": "option",
+            "requirementIds": [
+              "ps-100"
+            ],
+            "optionIds": [
+              "sophia-soph-0071-ps-100"
+            ],
+            "sourceIds": [
+              "upper-iowa-sophia-partner-page"
+            ],
+            "evidenceStrength": "conditional"
+          },
+          {
+            "id": "curriculum-upper-iowa-bsba-general-business-90-fayette:conditional-award:19f1ff623ced53b8",
+            "modelId": "curriculum-upper-iowa-bsba-general-business-90-fayette",
+            "category": "conditional-policy",
+            "code": "conditional-award",
+            "message": "The selected outside award has documented conditions that have not been cleared as enrollment-ready.",
+            "owner": "research",
+            "blocking": true,
+            "scope": "option",
+            "requirementIds": [
+              "art-212"
+            ],
+            "optionIds": [
+              "sophia-soph-0029-art-212"
+            ],
+            "sourceIds": [
+              "upper-iowa-sophia-partner-page"
+            ],
+            "evidenceStrength": "conditional"
+          },
+          {
+            "id": "curriculum-upper-iowa-bsba-general-business-90-fayette:conditional-award:7c9fdd702d1087ba",
+            "modelId": "curriculum-upper-iowa-bsba-general-business-90-fayette",
+            "category": "conditional-policy",
+            "code": "conditional-award",
+            "message": "The selected outside award has documented conditions that have not been cleared as enrollment-ready.",
+            "owner": "research",
+            "blocking": true,
+            "scope": "option",
+            "requirementIds": [
+              "econ-160"
+            ],
+            "optionIds": [
+              "sophia-soph-0011-econ-160"
+            ],
+            "sourceIds": [
+              "upper-iowa-sophia-partner-page"
+            ],
+            "evidenceStrength": "conditional"
+          },
+          {
+            "id": "curriculum-upper-iowa-bsba-general-business-90-fayette:conditional-award:3fde990b3241b12e",
+            "modelId": "curriculum-upper-iowa-bsba-general-business-90-fayette",
+            "category": "conditional-policy",
+            "code": "conditional-award",
+            "message": "The selected outside award has documented conditions that have not been cleared as enrollment-ready.",
+            "owner": "research",
+            "blocking": true,
+            "scope": "option",
+            "requirementIds": [
+              "econ-161"
+            ],
+            "optionIds": [
+              "sophia-soph-0012-econ-161"
+            ],
+            "sourceIds": [
+              "upper-iowa-sophia-partner-page"
+            ],
+            "evidenceStrength": "conditional"
+          },
+          {
+            "id": "curriculum-upper-iowa-bsba-general-business-90-fayette:conditional-award:9fb7c06f7ba15adb",
+            "modelId": "curriculum-upper-iowa-bsba-general-business-90-fayette",
+            "category": "conditional-policy",
+            "code": "conditional-award",
+            "message": "The selected outside award has documented conditions that have not been cleared as enrollment-ready.",
+            "owner": "research",
+            "blocking": true,
+            "scope": "option",
+            "requirementIds": [
+              "acct-201"
+            ],
+            "optionIds": [
+              "sophia-soph-0010-acct-201"
+            ],
+            "sourceIds": [
+              "upper-iowa-sophia-partner-page"
+            ],
+            "evidenceStrength": "conditional"
+          },
+          {
+            "id": "curriculum-upper-iowa-bsba-general-business-90-fayette:conditional-award:b1b86aef3e1737e7",
+            "modelId": "curriculum-upper-iowa-bsba-general-business-90-fayette",
+            "category": "conditional-policy",
+            "code": "conditional-award",
+            "message": "The selected outside award has documented conditions that have not been cleared as enrollment-ready.",
+            "owner": "research",
+            "blocking": true,
+            "scope": "option",
+            "requirementIds": [
+              "acct-202"
+            ],
+            "optionIds": [
+              "sophia-soph-0079-acct-202"
+            ],
+            "sourceIds": [
+              "upper-iowa-sophia-partner-page"
+            ],
+            "evidenceStrength": "conditional"
+          },
+          {
+            "id": "curriculum-upper-iowa-bsba-general-business-90-fayette:conditional-award:04757e30498c8aea",
+            "modelId": "curriculum-upper-iowa-bsba-general-business-90-fayette",
+            "category": "conditional-policy",
+            "code": "conditional-award",
+            "message": "The selected outside award has documented conditions that have not been cleared as enrollment-ready.",
+            "owner": "research",
+            "blocking": true,
+            "scope": "option",
+            "requirementIds": [
+              "mkt-208"
+            ],
+            "optionIds": [
+              "sophia-soph-0085-mkt-208"
+            ],
+            "sourceIds": [
+              "upper-iowa-sophia-partner-page"
+            ],
+            "evidenceStrength": "conditional"
+          },
+          {
+            "id": "curriculum-upper-iowa-bsba-general-business-90-fayette:conditional-award:5a534615be562ce1",
+            "modelId": "curriculum-upper-iowa-bsba-general-business-90-fayette",
+            "category": "conditional-policy",
+            "code": "conditional-award",
+            "message": "The selected outside award has documented conditions that have not been cleared as enrollment-ready.",
+            "owner": "research",
+            "blocking": true,
+            "scope": "option",
+            "requirementIds": [
+              "ba-210"
+            ],
+            "optionIds": [
+              "sophia-soph-0054-ba-210"
+            ],
+            "sourceIds": [
+              "upper-iowa-sophia-partner-page"
+            ],
+            "evidenceStrength": "conditional"
+          },
+          {
+            "id": "curriculum-upper-iowa-bsba-general-business-90-fayette:conditional-award:8924b8eed15c8769",
+            "modelId": "curriculum-upper-iowa-bsba-general-business-90-fayette",
+            "category": "conditional-policy",
+            "code": "conditional-award",
+            "message": "The selected outside award has documented conditions that have not been cleared as enrollment-ready.",
+            "owner": "research",
+            "blocking": true,
+            "scope": "option",
+            "requirementIds": [
+              "fin-341"
+            ],
+            "optionIds": [
+              "sophia-soph-0033-fin-341"
+            ],
+            "sourceIds": [
+              "upper-iowa-sophia-partner-page"
+            ],
+            "evidenceStrength": "conditional"
+          },
+          {
+            "id": "curriculum-upper-iowa-bsba-general-business-90-fayette:conditional-award:fc083c298e3eaad8",
+            "modelId": "curriculum-upper-iowa-bsba-general-business-90-fayette",
+            "category": "conditional-policy",
+            "code": "conditional-award",
+            "message": "The selected outside award has documented conditions that have not been cleared as enrollment-ready.",
+            "owner": "research",
+            "blocking": true,
+            "scope": "option",
+            "requirementIds": [
+              "ba-361"
+            ],
+            "optionIds": [
+              "sophia-soph-0089-ba-361"
+            ],
+            "sourceIds": [
+              "upper-iowa-sophia-partner-page"
+            ],
+            "evidenceStrength": "conditional"
+          }
+        ]
+      }
+    }
+  ]
+}

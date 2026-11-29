@@ -1,0 +1,101 @@
+{
+  "kind": "upper-iowa-campus-build-review",
+  "version": 1,
+  "reviewedOn": "2026-11-29",
+  "status": "complete-named-draft-ledgers-held-from-publication",
+  "models": [
+    {
+      "modelId": "curriculum-upper-iowa-bsba-general-business-90-fayette",
+      "degreeCredits": 90,
+      "namedRequirements": 30,
+      "generalEducationCredits": 30,
+      "majorCredits": 60,
+      "totalTransferCeiling": 60,
+      "lowerDivisionTransferCeiling": 51,
+      "upperDivisionTransferCeiling": 9,
+      "namedSophiaScenarioCredits": 45,
+      "remainingUniversityCredits": 45,
+      "remainingUniversityUpperCredits": 30
+    },
+    {
+      "modelId": "curriculum-upper-iowa-bsba-general-business-120-fayette",
+      "degreeCredits": 120,
+      "namedRequirements": 40,
+      "generalEducationCredits": 30,
+      "majorCredits": 60,
+      "additionalNamedElectiveBalance": 30,
+      "totalTransferCeiling": 90,
+      "lowerDivisionTransferCeiling": 78,
+      "upperDivisionTransferCeiling": 12,
+      "namedSophiaScenarioCredits": 51,
+      "remainingUniversityCredits": 69,
+      "remainingUniversityUpperCredits": 30
+    }
+  ],
+  "receivingAwardRule": "Only exact UIU receiving-course matches from the captured UIU Sophia partner table are applied, conditionally. Original provider identities and quantities are reused from the shared library, with missing provider-page citations bound locally. No other university award is inherited.",
+  "changes": [
+    "Added the two complete named General Business degree versions, distinct routes and degree-specific transfer limits.",
+    "Retained FYS 120 at its catalog/course-page value of three credits, without assuming a transfer-credit waiver or making it institution-only.",
+    "Normalized the exact Art 212 partner row to ART 212; retained conditional receiving evidence.",
+    "Explicitly assigned zero upper-division contribution to Sophia awards, including the BA 361 and FIN 341 rows whose partner text expressly says lower division.",
+    "Retained MATH 107, MATH 220, COMM 105, BA 302 and BA 374 as university remaining courses. No QR 150, speech-elective or differently numbered course substitution was inferred.",
+    "Added a sourced campus-finish strategy and preserved annual schedule cells and the actual BA 411/FIN 448 timetable clash.",
+    "Bound actual HTTP 200 source captures for all four locally completed Sophia identity citations and the official traditional 120-credit guide.",
+    "Independently assessed unchanged publication gates, retained real program-level policy blockers, set both programs to draft and removed the school publish target.",
+    "Ran local guards against both draft models explicitly; added the missing Introduction to Ethics provider identity citation without changing the shared provider library."
+  ],
+  "materialConfirmations": [
+    "The current degree curriculum names BA 302 and BA 374, while the 2026–2027 Fayette schedule names BA 203 and BA 274. Their equivalence and accepted level are unresolved; the model does not silently renumber them.",
+    "Express BA 460 requires senior standing and within nine credits of completion, but available Fayette classification defines senior as 90 earned credits. No Express exception was found.",
+    "Institutional per-course graduation minimums and current overall/major GPA and major/final-credit residency rules still need a current degree-policy confirmation. Transfer C- is verified separately, including standalone general education.",
+    "MATH 220 must precede BA 356. The published campus schedule places statistics in spring sessions 3/4 and BA 356 in fall session 2; students still needing statistics cannot assume a single academic-year campus finish.",
+    "BA 411 and FIN 448 share the published session 4 9:25–10:40 M/T/R/F time, requiring different terms or a separately confirmed distance-learning arrangement.",
+    "The ten additional 120-credit elective choices are named university courses. Their future offerings and any prerequisites need checking before registration.",
+    "The 30-credit UIU residency floor is not the number of UIU credits left by these specific 45-credit or 51-credit Sophia scenarios."
+  ],
+  "fullyVerifiedPathwayAsserted": false,
+  "oneYearFinishAsserted": false,
+  "sharedProviderFileChanged": false,
+  "globalPublicationFilesChanged": false,
+  "validation": [
+    {
+      "command": "node scripts/pathway-factory/verify.mjs upper-iowa --as-of 2026-11-29 --json",
+      "result": "passed; zero errors, two intentional draft warnings, zero candidates"
+    },
+    {
+      "command": "node upper-iowa-campus-pathway.test.mjs",
+      "result": "passed; nine tests, including both draft model guards and publication/buildability holds"
+    },
+    {
+      "command": "node scripts/upper-iowa-campus-readiness.mjs",
+      "result": "passed; both models needs-research, publication.ready false, publication.buildable false; factory produces zero models and zero public output documents"
+    }
+  ],
+  "reviewStatusOfBothPrograms": "draft",
+  "publicationReadinessReceipt": "upper-iowa-campus-publication-readiness-2026-11-29.json",
+  "publication": {
+    "ready": false,
+    "buildable": false,
+    "factoryCompiledModels": 0,
+    "factoryOutputDocuments": 0,
+    "schoolPublishTargetPresent": false,
+    "reason": "Current degree policies and required-course numbering are unresolved for both versions; Express BA460 senior-standing eligibility is separately unresolved. Complete internal ledgers are not approved executable degrees."
+  },
+  "frozenForRootRefresh": true,
+  "finalValidation": {
+    "focusedTestsPassed": 9,
+    "focusedTestsFailed": 0,
+    "factoryErrors": 0,
+    "intentionalDraftWarnings": 2,
+    "factoryCompiledModels": 0,
+    "factoryOutputDocuments": 0,
+    "publicGateChanges": false,
+    "oneYearFinishApproved": false
+  },
+  "finalSourceCaptureManifests": [
+    "capture-first-schools.json",
+    "capture-additional-course-evidence.json",
+    "capture-final-ledger-sources.json",
+    "capture-ethics-provider-identity.json"
+  ]
+}

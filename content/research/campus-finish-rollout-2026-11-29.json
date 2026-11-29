@@ -1,0 +1,183 @@
+{
+  "kind": "campus-finish-rollout-review",
+  "version": 1,
+  "reviewedOn": "2026-11-29",
+  "scope": "Current campus business routes at six requested universities. A complete requirement ledger and an approved accelerated transfer pathway are distinct review outcomes.",
+  "newCompleteRequirementLedgers": 6,
+  "newApprovedStudentPlans": 0,
+  "newVerifiedOneYearCampusFinishes": 0,
+  "originCaptures": 77,
+  "studentPublicationGatesChanged": false,
+  "schools": [
+    {
+      "schoolId": "cumberlands",
+      "schoolName": "University of the Cumberlands",
+      "publishTargetDeclared": false,
+      "models": [],
+      "equivalencyRows": 64,
+      "publicationStatus": "held-for-additional-program-or-transfer-evidence",
+      "receipts": []
+    },
+    {
+      "schoolId": "tiffin",
+      "schoolName": "Tiffin University",
+      "publishTargetDeclared": false,
+      "models": [
+        {
+          "modelId": "curriculum-tiffin-business-management-bba-campus-2026",
+          "title": "Business Management (B.B.A.) — Campus",
+          "creditSystem": "semester",
+          "totalCredits": 120,
+          "namedRequirements": 40,
+          "reviewStatus": "draft",
+          "published": false,
+          "oneYearCompletionVerified": false,
+          "sourceFile": "content/pathway-kits/tiffin/programs/business-management-bba-campus-2026.json"
+        }
+      ],
+      "equivalencyRows": 61,
+      "publicationStatus": "held-for-additional-program-or-transfer-evidence",
+      "receipts": []
+    },
+    {
+      "schoolId": "waldorf",
+      "schoolName": "Waldorf University",
+      "publishTargetDeclared": false,
+      "models": [
+        {
+          "modelId": "curriculum-waldorf-business-management-ba-residential-2026",
+          "title": "Business (B.A.), Management track — Residential",
+          "creditSystem": "semester",
+          "totalCredits": 124,
+          "namedRequirements": 38,
+          "reviewStatus": "draft",
+          "published": false,
+          "oneYearCompletionVerified": false,
+          "sourceFile": "content/pathway-kits/waldorf/programs/business-management-ba-residential-2026.json"
+        }
+      ],
+      "equivalencyRows": 0,
+      "publicationStatus": "held-for-additional-program-or-transfer-evidence",
+      "receipts": []
+    },
+    {
+      "schoolId": "azusa-pacific",
+      "schoolName": "Azusa Pacific University",
+      "publishTargetDeclared": false,
+      "models": [
+        {
+          "modelId": "curriculum-azusa-pacific-business-management-bs-campus",
+          "title": "Business Management, BS — Azusa Campus",
+          "creditSystem": "semester",
+          "totalCredits": 120,
+          "namedRequirements": 40,
+          "reviewStatus": "reviewed",
+          "published": false,
+          "oneYearCompletionVerified": false,
+          "sourceFile": "content/pathway-kits/azusa-pacific/programs/business-management-bs-campus.json"
+        }
+      ],
+      "equivalencyRows": 10,
+      "publicationStatus": "held-for-additional-program-or-transfer-evidence",
+      "receipts": [
+        "content/pathway-kits/azusa-pacific/build-receipt.json",
+        "content/pathway-kits/azusa-pacific/research-gaps.json"
+      ]
+    },
+    {
+      "schoolId": "california-baptist",
+      "schoolName": "California Baptist University",
+      "publishTargetDeclared": false,
+      "models": [
+        {
+          "modelId": "curriculum-california-baptist-business-administration-management-bs-campus",
+          "title": "Business Administration, BS — Management, Riverside Campus",
+          "creditSystem": "semester",
+          "totalCredits": 124,
+          "namedRequirements": 42,
+          "reviewStatus": "reviewed",
+          "published": false,
+          "oneYearCompletionVerified": false,
+          "sourceFile": "content/pathway-kits/california-baptist/programs/business-administration-management-bs-campus.json"
+        }
+      ],
+      "equivalencyRows": 0,
+      "publicationStatus": "held-for-additional-program-or-transfer-evidence",
+      "receipts": [
+        "content/pathway-kits/california-baptist/build-receipt.json",
+        "content/pathway-kits/california-baptist/research-gaps.json",
+        "content/pathway-kits/california-baptist/source-access-issues.json"
+      ]
+    },
+    {
+      "schoolId": "upper-iowa",
+      "schoolName": "Upper Iowa University",
+      "publishTargetDeclared": false,
+      "models": [
+        {
+          "modelId": "curriculum-upper-iowa-bsba-general-business-120-fayette",
+          "title": "Business Administration, B.S. — General Business, 120-credit Fayette",
+          "creditSystem": "semester",
+          "totalCredits": 120,
+          "namedRequirements": 40,
+          "reviewStatus": "draft",
+          "published": false,
+          "oneYearCompletionVerified": false,
+          "sourceFile": "content/pathway-kits/upper-iowa/programs/bsba-general-business-120-fayette.json"
+        },
+        {
+          "modelId": "curriculum-upper-iowa-bsba-general-business-90-fayette",
+          "title": "Business Administration, B.S. — General Business, 90-credit Fayette",
+          "creditSystem": "semester",
+          "totalCredits": 90,
+          "namedRequirements": 30,
+          "reviewStatus": "draft",
+          "published": false,
+          "oneYearCompletionVerified": false,
+          "sourceFile": "content/pathway-kits/upper-iowa/programs/bsba-general-business-90-fayette.json"
+        }
+      ],
+      "equivalencyRows": 60,
+      "publicationStatus": "held-for-additional-program-or-transfer-evidence",
+      "receipts": []
+    }
+  ],
+  "unresolvedCumberlands": {
+    "knownRequirementCredits": 76,
+    "unallocatedGraduationCredits": 44,
+    "expectedDegreeTotal": 120,
+    "source": "content/pathway-kits/cumberlands/reviews/cumberlands-campus-graduation-allocation-gap-2026-11-29.json"
+  },
+  "editorialPaths": [
+    "/guides/campus-transfer-credit-one-year-finish/",
+    "/blog/campus-transfer-budget-and-housing/",
+    "/blog/compare-campus-transfer-credit-limits/"
+  ],
+  "editorialExample": "/degree-plans/liberty-business-residential/",
+  "editorialExampleIsVerifiedOneYearFinish": false,
+  "nextEvidence": [
+    "Cumberlands: exact current campus BS graduation allocation, source-course quantities and current receiving awards.",
+    "Upper Iowa: Express capstone standing policy and current receiving-course renumbering; resolve actual Fayette term conflicts before any one-year claim.",
+    "Tiffin: current exact receiving awards for institutional sources, including the researched18-credit ASU Universal Learner basket, plus the remaining major and schedule constraints.",
+    "Waldorf: current residential receiving awards and prerequisite/term sequence; the124-credit overlap arithmetic is resolved.",
+    "APU: expand exact independently sourced institutional or examination awards;27credits currently modeled.",
+    "CBU: retrieve university-linked current receiving-award tables; archived three-digit codes are not current four-digit awards."
+  ],
+  "fourYearInstitutionRule": {
+    "implemented": true,
+    "metadata": "sourceInstitution",
+    "sourceBoundPolicyField": "policyEvidence.fourYearInstitutionMinCredits",
+    "requiresVerifiedReceivingAward": true,
+    "crossUnitConversionsSupported": false,
+    "regressionFile": "four-year-institution.test.cjs",
+    "tiffinASUResearchPacket": "content/pathway-kits/tiffin/research/tiffin-campus-asu-eighteen-2026-11-29.json",
+    "tiffinIllustration": {
+      "outsideCredits": 90,
+      "asuCreditsIncludedWithinOutside": 18,
+      "otherOutsideCredits": 72,
+      "tiffinCredits": 30,
+      "fourYearInstitutionCredits": 48,
+      "status": "conditional-arithmetic-not-approved-course-plan"
+    }
+  }
+}

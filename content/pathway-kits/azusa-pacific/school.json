@@ -1,0 +1,197 @@
+{
+  "kind": "pathway-kit-school",
+  "version": 1,
+  "id": "azusa-pacific",
+  "name": "Azusa Pacific University",
+  "creditSystem": "semester",
+  "checkedOn": "2026-11-29",
+  "programDefaults": {
+    "format": "Residential",
+    "modalities": [
+      "campus"
+    ],
+    "paceModel": "course-term",
+    "coverage": "complete",
+    "completeExecutablePathway": false
+  },
+  "policies": {
+    "transferMaxCredits": {
+      "value": 90,
+      "creditSystem": "semester",
+      "sourceIds": [
+        "apu-campus-transfer"
+      ],
+      "quotes": [
+        {
+          "sourceId": "apu-campus-transfer",
+          "text": "The university can give credit for no more than 70 units of coursework from a two-year institution or community college and 90 units from a four-year institution or a combination of both."
+        }
+      ]
+    },
+    "oneAwardPerSourceCourse": {
+      "value": true,
+      "sourceIds": [
+        "apu-campus-clep"
+      ]
+    }
+  },
+  "routes": [
+    {
+      "id": "azusa-pacific-business-management-bs-campus",
+      "schoolId": "azusa-pacific",
+      "school": "Azusa Pacific University",
+      "title": "Business Management, BS — Azusa Campus",
+      "level": "bachelor",
+      "modalities": [
+        "campus"
+      ],
+      "paceModel": "course-term",
+      "url": "https://catalog.apu.edu/academics/school-business-management/business-entrepreneurship/business-management-ba/business-management-ba.pdf",
+      "degreeCredits": 120,
+      "catalog": "2026–2027",
+      "sourceId": "apu-campus-major"
+    }
+  ],
+  "sources": [
+    {
+      "id": "apu-campus-major",
+      "title": "BS in Business Management, 2026–2027",
+      "url": "https://catalog.apu.edu/academics/school-business-management/business-entrepreneurship/business-management-ba/business-management-ba.pdf",
+      "kind": "university",
+      "checked": "2026-11-29",
+      "capture": "content/source-captures/azusa-pacific-campus-2026-11-29/0de29793fdb1942b.txt",
+      "sha256": "0de29793fdb1942bc7856f110c3fa328e069cbb844144637f11f1768def4ec2a",
+      "scope": "Traditional undergraduate Azusa campus. Professional completion programs, APUS and APU Global are outside this scope."
+    },
+    {
+      "id": "apu-campus-business-courses",
+      "title": "Current business course quantities and prerequisites",
+      "url": "https://catalog.apu.edu/academics/school-business-management/",
+      "kind": "university",
+      "checked": "2026-11-29",
+      "capture": "content/source-captures/azusa-pacific-campus-2026-11-29/978be6ae856668e5.txt",
+      "sha256": "978be6ae856668e549c19be99e1c6b23fd8f032a6a39a5203e3d70fbf6856211",
+      "scope": "Traditional undergraduate Azusa campus. Professional completion programs, APUS and APU Global are outside this scope."
+    },
+    {
+      "id": "apu-campus-ge",
+      "title": "Traditional Undergraduate APU Core, 2026–2027",
+      "url": "https://catalog.apu.edu/academics/general-education/general-education-requirements/general-education-requirements.pdf",
+      "kind": "university",
+      "checked": "2026-11-29",
+      "capture": "content/source-captures/azusa-pacific-campus-2026-11-29/f1d308113c0766b8.txt",
+      "sha256": "f1d308113c0766b875e73e3b4bd55e9d1387eb2f6204ca2991d645215cadadca",
+      "scope": "Traditional undergraduate Azusa campus. Professional completion programs, APUS and APU Global are outside this scope."
+    },
+    {
+      "id": "apu-campus-clep",
+      "title": "APU official CLEP score and course equivalency table",
+      "url": "https://catalog.apu.edu/student-resources/undergraduate/academic-resources/testing-proctoring-services/testing-services/clep/clep.pdf",
+      "kind": "university",
+      "checked": "2026-11-29",
+      "capture": "content/source-captures/azusa-pacific-campus-2026-11-29/a1d07539a238cece.txt",
+      "sha256": "a1d07539a238cece416a74b727e2d60a771ef9d3a7ac1c76a3c196f5155f176c",
+      "scope": "Traditional undergraduate Azusa campus. Professional completion programs, APUS and APU Global are outside this scope."
+    },
+    {
+      "id": "apu-campus-dsst",
+      "title": "APU official DSST equivalencies",
+      "url": "https://catalog.apu.edu/student-resources/undergraduate/academic-resources/testing-proctoring-services/testing-services/dsst/dsst.pdf",
+      "kind": "university",
+      "checked": "2026-11-29",
+      "capture": "content/source-captures/azusa-pacific-campus-2026-11-29/2aab105206222572.txt",
+      "sha256": "2aab105206222572b1ec1221eaa32cb3e063b5ac34d395587bffdc90c336b164",
+      "scope": "Traditional undergraduate Azusa campus. Professional completion programs, APUS and APU Global are outside this scope."
+    },
+    {
+      "id": "apu-campus-graduation",
+      "title": "APU traditional undergraduate degree and residence requirements",
+      "url": "https://catalog.apu.edu/policies-procedures/undergraduate/graduation-requirements-commencement/",
+      "kind": "university",
+      "checked": "2026-11-29",
+      "capture": "content/source-captures/azusa-pacific-campus-2026-11-29/ff3038cb6721bb1a.txt",
+      "sha256": "ff3038cb6721bb1a06284d661e099c5e007e0c43fd8163b1ba7abb435778229b",
+      "scope": "Traditional undergraduate Azusa campus. Professional completion programs, APUS and APU Global are outside this scope."
+    },
+    {
+      "id": "apu-campus-transfer",
+      "title": "APU traditional undergraduate transfer policy",
+      "url": "https://catalog.apu.edu/policies-procedures/undergraduate/transfer-work/",
+      "kind": "university",
+      "checked": "2026-11-29",
+      "capture": "content/source-captures/azusa-pacific-campus-2026-11-29/b21c959bc8bf025c.txt",
+      "sha256": "b21c959bc8bf025cb2e793a07276379201209a989554b4a73399c7517907f635",
+      "scope": "Traditional undergraduate Azusa campus. Professional completion programs, APUS and APU Global are outside this scope."
+    },
+    {
+      "id": "apu-campus-exams",
+      "title": "APU traditional undergraduate credit by examination",
+      "url": "https://catalog.apu.edu/admissions/undergraduate-policies/credit-examination/",
+      "kind": "university",
+      "checked": "2026-11-29",
+      "capture": "content/source-captures/azusa-pacific-campus-2026-11-29/2f6df17289154c1f.txt",
+      "sha256": "2f6df17289154c1f761dbe618290963e554ef64682b9bf5220ca778d41f99beb",
+      "scope": "Traditional undergraduate Azusa campus. Professional completion programs, APUS and APU Global are outside this scope."
+    },
+    {
+      "id": "apu-campus-transfer-ge",
+      "title": "Traditional Azusa transfer-student GE waivers",
+      "url": "https://catalog.apu.edu/policies-procedures/undergraduate/transfer-work/ge-information-transfer-students/ge-information-transfer-students.pdf",
+      "kind": "university",
+      "checked": "2026-11-29",
+      "scope": "Traditional undergraduate Azusa campus. Professional completion programs, APUS and APU Global are outside this scope."
+    },
+    {
+      "id": "apu-campus-spanish",
+      "title": "Current APU Spanish course sequence and quantities",
+      "url": "https://catalog.apu.edu/academics/college-arts-humanities-theology-sciences/school-humanities-sciences/humanities/spanish-minor/",
+      "kind": "university",
+      "checked": "2026-11-29",
+      "capture": "content/source-captures/azusa-pacific-campus-2026-11-29/8f156614c6d5d0a7.txt",
+      "sha256": "8f156614c6d5d0a7016346aa66dd3aa715ea118fbc16990ff64c668ab155cdd1",
+      "scope": "Traditional undergraduate Azusa campus. Professional completion programs, APUS and APU Global are outside this scope."
+    },
+    {
+      "id": "apu-campus-humanities",
+      "title": "Current APU humanities course descriptions",
+      "url": "https://catalog.apu.edu/academics/college-arts-humanities-theology-sciences/school-humanities-sciences/humanities/",
+      "kind": "university",
+      "checked": "2026-11-29",
+      "scope": "Traditional undergraduate Azusa campus. Professional completion programs, APUS and APU Global are outside this scope."
+    },
+    {
+      "id": "apu-campus-psychology",
+      "title": "Current APU psychology course descriptions",
+      "url": "https://catalog.apu.edu/academics/college-education-behavioral-sciences/school-behavioral-sciences/psychology/",
+      "kind": "university",
+      "checked": "2026-11-29",
+      "scope": "Traditional undergraduate Azusa campus. Professional completion programs, APUS and APU Global are outside this scope."
+    },
+    {
+      "id": "apu-campus-sociology",
+      "title": "Current APU sociology course descriptions",
+      "url": "https://catalog.apu.edu/academics/college-education-behavioral-sciences/school-behavioral-sciences/sociology-criminal-justice/",
+      "kind": "university",
+      "checked": "2026-11-29",
+      "scope": "Traditional undergraduate Azusa campus. Professional completion programs, APUS and APU Global are outside this scope."
+    },
+    {
+      "id": "apu-campus-identity",
+      "title": "Official program-specific Azusa location and current linked ADT inventory",
+      "url": "https://www.apu.edu/transfer/associate/programs/",
+      "kind": "university",
+      "checked": "2026-11-29",
+      "capture": "content/source-captures/azusa-pacific-campus-2026-11-29/7410c7bbc9f77358.txt",
+      "sha256": "7410c7bbc9f7735820765bc3d9c1d2a6fe23110a2700761ee2586e900b6bb4e2",
+      "scope": "Traditional undergraduate Azusa campus. Professional completion programs, APUS and APU Global are outside this scope."
+    },
+    {
+      "id": "apu-campus-citrus-historical",
+      "title": "Historical Citrus College traditional GE articulation, 2022–2023",
+      "url": "https://www.apu.edu/files/apu_transfer_plan_citrus.pdf",
+      "kind": "university",
+      "checked": "2026-11-29",
+      "scope": "Historical candidate research only; changed GE categories are not current awards."
+    }
+  ]
+}

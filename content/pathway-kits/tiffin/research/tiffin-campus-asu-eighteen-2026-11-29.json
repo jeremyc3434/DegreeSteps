@@ -1,0 +1,692 @@
+{
+  "kind": "campus-university-source-credit-research",
+  "version": 1,
+  "checkedOn": "2026-11-29",
+  "schoolId": "tiffin",
+  "modelId": "curriculum-tiffin-business-management-bba-campus-2026",
+  "programPath": "content/pathway-kits/tiffin/programs/business-management-bba-campus-2026.json",
+  "publicationAllowed": false,
+  "receivingAwardsApplied": 0,
+  "tiffinProvenReceivingCredits": null,
+  "tiffinProvenApplicableASUCredits": null,
+  "sourceCourseCount": 6,
+  "totalOriginalASUSemesterCredits": 18,
+  "sourceUpperCredits": 6,
+  "sourceLowerCredits": 12,
+  "creditOrigin": "institutional",
+  "issuingInstitution": "Arizona State University",
+  "sourceInstitution": {
+    "name": "Arizona State University",
+    "type": "four-year",
+    "accreditation": "accredited",
+    "reviewStatus": "reviewed",
+    "reviewedOn": "2026-11-29",
+    "sourceIds": [
+      "tiffin-asu-institutional-accreditation-2026-11-29",
+      "tiffin-asu-baccalaureate-status-2026-11-29"
+    ]
+  },
+  "creditExistsOnlyAfter": "Successful completion with C or better and optional paid ASU transcript conversion within one year.",
+  "sources": [
+    {
+      "id": "tiffin-asu-eng101-2026-11-29",
+      "url": "https://courses.ea.asu.edu/english-composition-eng-101/",
+      "title": "ASU Universal Learner ENG101 course identity",
+      "kind": "university",
+      "type": "university",
+      "checked": "2026-11-29",
+      "capture": "content/source-captures/tiffin-campus-2026-11-29/0e2b457e6f085a53.txt",
+      "sha256": "0e2b457e6f085a5381891f0ce3b5b0858c31a02a774d34d4a5a97031c4685aea"
+    },
+    {
+      "id": "tiffin-asu-eng102-2026-11-29",
+      "url": "https://courses.ea.asu.edu/english-composition-eng-102/",
+      "title": "ASU Universal Learner ENG102 course identity",
+      "kind": "university",
+      "type": "university",
+      "checked": "2026-11-29",
+      "capture": "content/source-captures/tiffin-campus-2026-11-29/f2d4ee0e01f8e0cc.txt",
+      "sha256": "f2d4ee0e01f8e0cc8fb1bfd3ba5c05ad2979328725296993d5ac634a92356bcc"
+    },
+    {
+      "id": "tiffin-asu-mat117-2026-11-29",
+      "url": "https://courses.ea.asu.edu/college-algebra-mat-117/",
+      "title": "ASU Universal Learner MAT117 course identity",
+      "kind": "university",
+      "type": "university",
+      "checked": "2026-11-29",
+      "capture": "content/source-captures/tiffin-campus-2026-11-29/e2b5013620497b6a.txt",
+      "sha256": "e2b5013620497b6ac4f15a30d7b91b5453945bebe63ed17222fd79fd52636432"
+    },
+    {
+      "id": "tiffin-asu-transcript-policy-2026-11-29",
+      "url": "https://ulc.asu.edu/how-it-works/how-to-get-college-credit/",
+      "title": "ASU Universal Learner credit conversion and identical official transcript appearance",
+      "kind": "university",
+      "type": "university",
+      "checked": "2026-11-29",
+      "capture": "content/source-captures/tiffin-campus-2026-11-29/e93138e790f9287b.txt",
+      "sha256": "e93138e790f9287ba79494af2985620ad2c37ccf940249a8de4894e5128cbe19"
+    },
+    {
+      "id": "tiffin-asu-transfer-out-policy-2026-11-29",
+      "url": "https://ulc.asu.edu/asu-universal-pathways/transfer-credits/",
+      "title": "ASU receiving-institution authority over transferred ULC credit",
+      "kind": "university",
+      "type": "university",
+      "checked": "2026-11-29",
+      "capture": "content/source-captures/tiffin-campus-2026-11-29/fbb95a585519c910.txt",
+      "sha256": "fbb95a585519c9103dbc4ea78a082d60d88e177c5486c52a7368c45d96fb875a"
+    },
+    {
+      "id": "tiffin-asu-course-classification-2026-11-29",
+      "url": "https://catalog.asu.edu/course_classification",
+      "title": "ASU original course levels",
+      "kind": "university",
+      "type": "university",
+      "checked": "2026-11-29",
+      "capture": "content/source-captures/tiffin-campus-2026-11-29/dd9cc7df1a61022c.txt",
+      "sha256": "dd9cc7df1a61022c77349d0ba578602c5b0e6cdad21e810c1f2c79c558d97bd9"
+    },
+    {
+      "id": "tiffin-asu-semester-unit-2026-11-29",
+      "url": "https://registrar.asu.edu/grades",
+      "title": "ASU University Registrar semester credit unit",
+      "kind": "university",
+      "type": "university",
+      "checked": "2026-11-29",
+      "capture": "content/source-captures/tiffin-campus-2026-11-29/70ac7a0fb0e8ce20.txt",
+      "sha256": "70ac7a0fb0e8ce2027c0c99409270e87244b2b38398de01130d5aff5b4d3ca1a"
+    },
+    {
+      "id": "tiffin-asu-institutional-accreditation-2026-11-29",
+      "url": "https://provost.asu.edu/upra",
+      "title": "ASU institutional Higher Learning Commission accreditation",
+      "kind": "university",
+      "type": "university",
+      "checked": "2026-11-29",
+      "capture": "content/source-captures/tiffin-campus-2026-11-29/e09db54f82a1f370.txt",
+      "sha256": "e09db54f82a1f370f26b5f17f3c52c687dfcb531d70a1d6437f3a8f7c70aef16"
+    },
+    {
+      "id": "tiffin-asu-baccalaureate-status-2026-11-29",
+      "url": "https://catalog.asu.edu/undergraduatereq",
+      "title": "ASU baccalaureate degree and institutional status",
+      "kind": "university",
+      "type": "university",
+      "checked": "2026-11-29",
+      "capture": "content/source-captures/tiffin-campus-2026-11-29/a74cb1b31b59f1a1.txt",
+      "sha256": "a74cb1b31b59f1a15cd37e506069087425b7d8a36ce53a5cfd81f917344671da"
+    },
+    {
+      "id": "asu-ulc-cis105-current",
+      "url": "https://courses.ea.asu.edu/computer-applications-and-information-technology-cis-105/",
+      "kind": "official-university",
+      "checkedOn": "2026-11-19",
+      "scope": "Exact current ULC course, actual university credit quantity, available formats, price and course-specific requirements.",
+      "title": "Existing independently reviewed ASU Universal Learner CIS105 original identity",
+      "identityOnlyReuse": true
+    },
+    {
+      "id": "asu-ulc-cis308-current",
+      "url": "https://courses.ea.asu.edu/advanced-excel-in-business-cis-308/",
+      "kind": "official-university",
+      "checkedOn": "2026-11-19",
+      "scope": "Exact current ULC course, actual university credit quantity, available formats, price and course-specific requirements.",
+      "title": "Existing independently reviewed ASU Universal Learner CIS308 original identity",
+      "identityOnlyReuse": true
+    },
+    {
+      "id": "asu-ulc-cis310-current",
+      "url": "https://courses.ea.asu.edu/business-data-visualization-cis-310/",
+      "kind": "official-university",
+      "checkedOn": "2026-11-19",
+      "scope": "Exact current ULC course, actual university credit quantity, available formats, price and course-specific requirements.",
+      "title": "Existing independently reviewed ASU Universal Learner CIS310 original identity",
+      "identityOnlyReuse": true
+    },
+    {
+      "id": "asu-ulc-current-pricing",
+      "url": "https://ulc.asu.edu/how-it-works/pricing/",
+      "kind": "official-university",
+      "checkedOn": "2026-11-19",
+      "scope": "Course enrollment and transcript conversion fees; not a GCU cost or equivalency.",
+      "identityOnlyReuse": true
+    }
+  ],
+  "originEvidence": {
+    "sourceIds": [
+      "tiffin-asu-transcript-policy-2026-11-29",
+      "tiffin-asu-semester-unit-2026-11-29",
+      "tiffin-asu-course-classification-2026-11-29",
+      "tiffin-asu-institutional-accreditation-2026-11-29",
+      "tiffin-asu-baccalaureate-status-2026-11-29"
+    ],
+    "quotes": [
+      {
+        "sourceId": "tiffin-asu-transcript-policy-2026-11-29",
+        "text": "These courses appear identically to a course you would take online or on campus as an enrolled ASU student. Once you complete a course and purchase the credits, the course will appear on your official ASU transcript."
+      },
+      {
+        "sourceId": "tiffin-asu-semester-unit-2026-11-29",
+        "text": "The semester hour is the unit on which credit is computed."
+      },
+      {
+        "sourceId": "tiffin-asu-transcript-policy-2026-11-29",
+        "text": "Complete your course with a final grade of C or better."
+      },
+      {
+        "sourceId": "tiffin-asu-transcript-policy-2026-11-29",
+        "text": "pay the $400 fee to add the course grade to your transcript."
+      },
+      {
+        "sourceId": "tiffin-asu-transcript-policy-2026-11-29",
+        "text": "You have one year from your completion date to add a course to your ASU transcript."
+      },
+      {
+        "sourceId": "tiffin-asu-course-classification-2026-11-29",
+        "text": "Lower-division courses, numbered from 100 to 299"
+      },
+      {
+        "sourceId": "tiffin-asu-course-classification-2026-11-29",
+        "text": "Upper-division courses, numbered from 300 to 499"
+      },
+      {
+        "sourceId": "tiffin-asu-institutional-accreditation-2026-11-29",
+        "text": "All Arizona State University academic programs are fully accredited by the Higher Learning Commission."
+      },
+      {
+        "sourceId": "tiffin-asu-baccalaureate-status-2026-11-29",
+        "text": "Students must have completed a minimum of 120 credit hours to graduate with a baccalaureate degree"
+      }
+    ]
+  },
+  "courses": [
+    {
+      "provider": "ASU Universal Learner",
+      "issuingInstitution": "Arizona State University",
+      "code": "CIS105",
+      "title": "Computer Applications and Information Technology",
+      "sourceCredits": 3,
+      "sourceCreditSystem": "semester",
+      "creditOrigin": "institutional",
+      "sourceUpper": false,
+      "sourceDivision": "lower",
+      "identityCheckedOn": "2026-11-19",
+      "classificationCheckedOn": "2026-11-29",
+      "identitySourceIds": [
+        "asu-ulc-cis105-current",
+        "tiffin-asu-course-classification-2026-11-29",
+        "tiffin-asu-semester-unit-2026-11-29",
+        "tiffin-asu-transcript-policy-2026-11-29"
+      ],
+      "formats": [
+        "on-demand",
+        "8-week-session"
+      ],
+      "price": {
+        "currency": "USD",
+        "enrollment": 25,
+        "creditConversion": 400,
+        "totalCourseCostWithCredit": 425,
+        "costBasis": "per-course, not per-credit or per-session",
+        "sourceIds": [
+          "asu-ulc-current-pricing",
+          "asu-ulc-cis105-current"
+        ]
+      },
+      "identityReuse": {
+        "path": "content/research/gcu-institutional-maps-2026-11-19.json",
+        "sha256": "cb16457ae557f2587f48da1633f54f08200340a6c566382dfbaca1ac3675a43f",
+        "scope": "Only original ASU provider identity, source quantity, division, formats and published source price are reused. No receiving-school maps, placements or awards are copied."
+      },
+      "tiffinReceivingCode": null,
+      "tiffinReceivingCredits": null,
+      "tiffinReceivingCreditSystem": null,
+      "tiffinReceivingUpper": null,
+      "tiffinDegreePlacement": null,
+      "receivingAwardStatus": "unverified",
+      "applicableToTiffinDegreeVerified": false,
+      "sourceInstitution": {
+        "name": "Arizona State University",
+        "type": "four-year",
+        "accreditation": "accredited",
+        "reviewStatus": "reviewed",
+        "reviewedOn": "2026-11-29",
+        "sourceIds": [
+          "tiffin-asu-institutional-accreditation-2026-11-29",
+          "tiffin-asu-baccalaureate-status-2026-11-29"
+        ]
+      }
+    },
+    {
+      "provider": "ASU Universal Learner",
+      "issuingInstitution": "Arizona State University",
+      "code": "CIS308",
+      "title": "Advanced Excel in Business",
+      "sourceCredits": 3,
+      "sourceCreditSystem": "semester",
+      "creditOrigin": "institutional",
+      "sourceUpper": true,
+      "sourceDivision": "upper",
+      "identityCheckedOn": "2026-11-19",
+      "classificationCheckedOn": "2026-11-29",
+      "identitySourceIds": [
+        "asu-ulc-cis308-current",
+        "tiffin-asu-course-classification-2026-11-29",
+        "tiffin-asu-semester-unit-2026-11-29",
+        "tiffin-asu-transcript-policy-2026-11-29"
+      ],
+      "formats": [
+        "on-demand",
+        "8-week-session"
+      ],
+      "price": {
+        "currency": "USD",
+        "enrollment": 25,
+        "creditConversion": 400,
+        "totalCourseCostWithCredit": 425,
+        "costBasis": "per-course, not per-credit or per-session",
+        "sourceIds": [
+          "asu-ulc-current-pricing",
+          "asu-ulc-cis308-current"
+        ]
+      },
+      "identityReuse": {
+        "path": "content/research/gcu-institutional-maps-2026-11-19.json",
+        "sha256": "cb16457ae557f2587f48da1633f54f08200340a6c566382dfbaca1ac3675a43f",
+        "scope": "Only original ASU provider identity, source quantity, division, formats and published source price are reused. No receiving-school maps, placements or awards are copied."
+      },
+      "tiffinReceivingCode": null,
+      "tiffinReceivingCredits": null,
+      "tiffinReceivingCreditSystem": null,
+      "tiffinReceivingUpper": null,
+      "tiffinDegreePlacement": null,
+      "receivingAwardStatus": "unverified",
+      "applicableToTiffinDegreeVerified": false,
+      "sourceInstitution": {
+        "name": "Arizona State University",
+        "type": "four-year",
+        "accreditation": "accredited",
+        "reviewStatus": "reviewed",
+        "reviewedOn": "2026-11-29",
+        "sourceIds": [
+          "tiffin-asu-institutional-accreditation-2026-11-29",
+          "tiffin-asu-baccalaureate-status-2026-11-29"
+        ]
+      }
+    },
+    {
+      "provider": "ASU Universal Learner",
+      "issuingInstitution": "Arizona State University",
+      "code": "CIS310",
+      "title": "Business Data Visualization",
+      "sourceCredits": 3,
+      "sourceCreditSystem": "semester",
+      "creditOrigin": "institutional",
+      "sourceUpper": true,
+      "sourceDivision": "upper",
+      "identityCheckedOn": "2026-11-19",
+      "classificationCheckedOn": "2026-11-29",
+      "identitySourceIds": [
+        "asu-ulc-cis310-current",
+        "tiffin-asu-course-classification-2026-11-29",
+        "tiffin-asu-semester-unit-2026-11-29",
+        "tiffin-asu-transcript-policy-2026-11-29"
+      ],
+      "formats": [
+        "on-demand",
+        "8-week-session"
+      ],
+      "price": {
+        "currency": "USD",
+        "enrollment": 25,
+        "creditConversion": 400,
+        "totalCourseCostWithCredit": 425,
+        "costBasis": "per-course, not per-credit or per-session",
+        "sourceIds": [
+          "asu-ulc-current-pricing",
+          "asu-ulc-cis310-current"
+        ]
+      },
+      "identityReuse": {
+        "path": "content/research/gcu-institutional-maps-2026-11-19.json",
+        "sha256": "cb16457ae557f2587f48da1633f54f08200340a6c566382dfbaca1ac3675a43f",
+        "scope": "Only original ASU provider identity, source quantity, division, formats and published source price are reused. No receiving-school maps, placements or awards are copied."
+      },
+      "tiffinReceivingCode": null,
+      "tiffinReceivingCredits": null,
+      "tiffinReceivingCreditSystem": null,
+      "tiffinReceivingUpper": null,
+      "tiffinDegreePlacement": null,
+      "receivingAwardStatus": "unverified",
+      "applicableToTiffinDegreeVerified": false,
+      "sourceInstitution": {
+        "name": "Arizona State University",
+        "type": "four-year",
+        "accreditation": "accredited",
+        "reviewStatus": "reviewed",
+        "reviewedOn": "2026-11-29",
+        "sourceIds": [
+          "tiffin-asu-institutional-accreditation-2026-11-29",
+          "tiffin-asu-baccalaureate-status-2026-11-29"
+        ]
+      }
+    },
+    {
+      "provider": "ASU Universal Learner",
+      "issuingInstitution": "Arizona State University",
+      "code": "ENG101",
+      "title": "First-Year Composition",
+      "sourceCredits": 3,
+      "sourceCreditSystem": "semester",
+      "creditOrigin": "institutional",
+      "sourceUpper": false,
+      "sourceDivision": "lower",
+      "identityCheckedOn": "2026-11-29",
+      "classificationCheckedOn": "2026-11-29",
+      "identitySourceIds": [
+        "tiffin-asu-eng101-2026-11-29",
+        "tiffin-asu-course-classification-2026-11-29",
+        "tiffin-asu-semester-unit-2026-11-29",
+        "tiffin-asu-transcript-policy-2026-11-29"
+      ],
+      "quotes": [
+        {
+          "sourceId": "tiffin-asu-eng101-2026-11-29",
+          "text": "ENG 101 - First-Year Composition"
+        },
+        {
+          "sourceId": "tiffin-asu-eng101-2026-11-29",
+          "text": "3 credits"
+        },
+        {
+          "sourceId": "tiffin-asu-semester-unit-2026-11-29",
+          "text": "The semester hour is the unit on which credit is computed."
+        },
+        {
+          "sourceId": "tiffin-asu-course-classification-2026-11-29",
+          "text": "Lower-division courses, numbered from 100 to 299"
+        },
+        {
+          "sourceId": "tiffin-asu-transcript-policy-2026-11-29",
+          "text": "These courses appear identically to a course you would take online or on campus as an enrolled ASU student. Once you complete a course and purchase the credits, the course will appear on your official ASU transcript."
+        }
+      ],
+      "formats": [
+        "on-demand",
+        "8-week-session",
+        "12-week-session"
+      ],
+      "price": {
+        "currency": "USD",
+        "enrollmentFee": 25,
+        "creditConversionFee": 400,
+        "totalCourseCostWithTranscriptCredit": 425,
+        "sourceIds": [
+          "tiffin-asu-eng101-2026-11-29",
+          "tiffin-asu-transcript-policy-2026-11-29"
+        ]
+      },
+      "requirementsReview": {},
+      "tiffinReceivingCode": null,
+      "tiffinReceivingCredits": null,
+      "tiffinReceivingCreditSystem": null,
+      "tiffinReceivingUpper": null,
+      "tiffinDegreePlacement": null,
+      "receivingAwardStatus": "unverified",
+      "applicableToTiffinDegreeVerified": false,
+      "sourceInstitution": {
+        "name": "Arizona State University",
+        "type": "four-year",
+        "accreditation": "accredited",
+        "reviewStatus": "reviewed",
+        "reviewedOn": "2026-11-29",
+        "sourceIds": [
+          "tiffin-asu-institutional-accreditation-2026-11-29",
+          "tiffin-asu-baccalaureate-status-2026-11-29"
+        ]
+      }
+    },
+    {
+      "provider": "ASU Universal Learner",
+      "issuingInstitution": "Arizona State University",
+      "code": "ENG102",
+      "title": "First-Year Composition",
+      "sourceCredits": 3,
+      "sourceCreditSystem": "semester",
+      "creditOrigin": "institutional",
+      "sourceUpper": false,
+      "sourceDivision": "lower",
+      "identityCheckedOn": "2026-11-29",
+      "classificationCheckedOn": "2026-11-29",
+      "identitySourceIds": [
+        "tiffin-asu-eng102-2026-11-29",
+        "tiffin-asu-course-classification-2026-11-29",
+        "tiffin-asu-semester-unit-2026-11-29",
+        "tiffin-asu-transcript-policy-2026-11-29"
+      ],
+      "quotes": [
+        {
+          "sourceId": "tiffin-asu-eng102-2026-11-29",
+          "text": "ENG 102 - First-Year Composition"
+        },
+        {
+          "sourceId": "tiffin-asu-eng102-2026-11-29",
+          "text": "3 credits"
+        },
+        {
+          "sourceId": "tiffin-asu-semester-unit-2026-11-29",
+          "text": "The semester hour is the unit on which credit is computed."
+        },
+        {
+          "sourceId": "tiffin-asu-course-classification-2026-11-29",
+          "text": "Lower-division courses, numbered from 100 to 299"
+        },
+        {
+          "sourceId": "tiffin-asu-transcript-policy-2026-11-29",
+          "text": "These courses appear identically to a course you would take online or on campus as an enrolled ASU student. Once you complete a course and purchase the credits, the course will appear on your official ASU transcript."
+        }
+      ],
+      "formats": [
+        "on-demand",
+        "8-week-session",
+        "12-week-session"
+      ],
+      "price": {
+        "currency": "USD",
+        "enrollmentFee": 25,
+        "creditConversionFee": 400,
+        "totalCourseCostWithTranscriptCredit": 425,
+        "sourceIds": [
+          "tiffin-asu-eng102-2026-11-29",
+          "tiffin-asu-transcript-policy-2026-11-29"
+        ]
+      },
+      "requirementsReview": {
+        "recommendedPriorCourse": "ENG101",
+        "quotes": [
+          {
+            "sourceId": "tiffin-asu-eng102-2026-11-29",
+            "text": "ENG 101 First-year Composition is strongly suggested as a prerequisite for success in this course."
+          }
+        ]
+      },
+      "tiffinReceivingCode": null,
+      "tiffinReceivingCredits": null,
+      "tiffinReceivingCreditSystem": null,
+      "tiffinReceivingUpper": null,
+      "tiffinDegreePlacement": null,
+      "receivingAwardStatus": "unverified",
+      "applicableToTiffinDegreeVerified": false,
+      "sourceInstitution": {
+        "name": "Arizona State University",
+        "type": "four-year",
+        "accreditation": "accredited",
+        "reviewStatus": "reviewed",
+        "reviewedOn": "2026-11-29",
+        "sourceIds": [
+          "tiffin-asu-institutional-accreditation-2026-11-29",
+          "tiffin-asu-baccalaureate-status-2026-11-29"
+        ]
+      }
+    },
+    {
+      "provider": "ASU Universal Learner",
+      "issuingInstitution": "Arizona State University",
+      "code": "MAT117",
+      "title": "College Algebra",
+      "sourceCredits": 3,
+      "sourceCreditSystem": "semester",
+      "creditOrigin": "institutional",
+      "sourceUpper": false,
+      "sourceDivision": "lower",
+      "identityCheckedOn": "2026-11-29",
+      "classificationCheckedOn": "2026-11-29",
+      "identitySourceIds": [
+        "tiffin-asu-mat117-2026-11-29",
+        "tiffin-asu-course-classification-2026-11-29",
+        "tiffin-asu-semester-unit-2026-11-29",
+        "tiffin-asu-transcript-policy-2026-11-29"
+      ],
+      "quotes": [
+        {
+          "sourceId": "tiffin-asu-mat117-2026-11-29",
+          "text": "MAT 117 - College Algebra"
+        },
+        {
+          "sourceId": "tiffin-asu-mat117-2026-11-29",
+          "text": "3 credits"
+        },
+        {
+          "sourceId": "tiffin-asu-semester-unit-2026-11-29",
+          "text": "The semester hour is the unit on which credit is computed."
+        },
+        {
+          "sourceId": "tiffin-asu-course-classification-2026-11-29",
+          "text": "Lower-division courses, numbered from 100 to 299"
+        },
+        {
+          "sourceId": "tiffin-asu-transcript-policy-2026-11-29",
+          "text": "These courses appear identically to a course you would take online or on campus as an enrolled ASU student. Once you complete a course and purchase the credits, the course will appear on your official ASU transcript."
+        }
+      ],
+      "formats": [
+        "on-demand",
+        "12-week-session",
+        "16-week-session"
+      ],
+      "price": {
+        "currency": "USD",
+        "enrollmentFee": 25,
+        "creditConversionFee": 400,
+        "totalCourseCostWithTranscriptCredit": 425,
+        "sourceIds": [
+          "tiffin-asu-mat117-2026-11-29",
+          "tiffin-asu-transcript-policy-2026-11-29"
+        ]
+      },
+      "requirementsReview": {
+        "proctoredExams": true,
+        "photoIdRequired": true,
+        "sideAngleCameraRequired": true,
+        "quotes": [
+          {
+            "sourceId": "tiffin-asu-mat117-2026-11-29",
+            "text": "This course contains proctored exams which requires a photo ID for verification."
+          },
+          {
+            "sourceId": "tiffin-asu-mat117-2026-11-29",
+            "text": "This course requires an additional side-angle camera for proctoring."
+          }
+        ]
+      },
+      "tiffinReceivingCode": null,
+      "tiffinReceivingCredits": null,
+      "tiffinReceivingCreditSystem": null,
+      "tiffinReceivingUpper": null,
+      "tiffinDegreePlacement": null,
+      "receivingAwardStatus": "unverified",
+      "applicableToTiffinDegreeVerified": false,
+      "sourceInstitution": {
+        "name": "Arizona State University",
+        "type": "four-year",
+        "accreditation": "accredited",
+        "reviewStatus": "reviewed",
+        "reviewedOn": "2026-11-29",
+        "sourceIds": [
+          "tiffin-asu-institutional-accreditation-2026-11-29",
+          "tiffin-asu-baccalaureate-status-2026-11-29"
+        ]
+      }
+    }
+  ],
+  "conditionalFourYearIllustration": {
+    "status": "arithmetic-supported-receiving-awards-unverified",
+    "degreeCredits": 120,
+    "tiffinInstitutionalCredits": 30,
+    "proposedOutsideASUInstitutionalCredits": 18,
+    "otherProposedOutsideCredits": 72,
+    "totalProposedOutsideCredits": 90,
+    "totalFourYearInstitutionCredits": 48,
+    "calculation": "18 ASU + 30 Tiffin = 48 four-year credits; 18 ASU + 72 other outside + 30 Tiffin = 120 degree credits.",
+    "tiffinFourYearRuleSourceId": "tiffin-campus-bulletin-2026-2027",
+    "tiffinFourYearRuleCapture": "content/source-captures/tiffin-campus-2026-11-29/b9b90ceab175638f.txt",
+    "degreeApplicabilityVerified": false,
+    "oneYearCampusCompletionVerified": false,
+    "includesASUWithinOutsideMaximum": true,
+    "basis": "ASU transcript origin supports investigating this four-year-institution mechanism. Tiffin must award and apply the exact ASU courses to this current degree; the arithmetic creates no receiving credit, category allocation or waiver."
+  },
+  "budgetIllustration": {
+    "currency": "USD",
+    "courseCount": 6,
+    "costPerCourseWithTranscriptCredit": 425,
+    "totalForSixPostedCourses": 2550,
+    "personalPurchaseAuthorized": false,
+    "feesPaid": 0,
+    "basis": "Six posted ASU courses at $25 enrollment plus $400 transcript conversion each. This is a source-course price illustration, not a Tiffin degree estimate."
+  },
+  "receivingEvidenceSearch": {
+    "status": "no-exact-current-Tiffin-ASU-map-located",
+    "sourceIds": [
+      "tiffin-asu-transfer-out-policy-2026-11-29"
+    ],
+    "quotes": [
+      {
+        "sourceId": "tiffin-asu-transfer-out-policy-2026-11-29",
+        "text": "It is strongly encouraged that you consult with your institution of choice to determine how these credits will be applied to their degree requirements prior to transferring your credit."
+      }
+    ],
+    "reviewedUrls": [
+      "https://www.tiffin.edu/admissions/transfer-students/transfer-credit-guides/",
+      "https://www.tiffin.edu/admissions/transfer-students/",
+      "https://ulc.asu.edu/asu-universal-pathways/transfer-credits/"
+    ],
+    "scope": "The current Tiffin guide hub lists named Ohio community colleges and no ASU guide. Targeted ASU/Tiffin searches found no public receiving-school match. This records a research gap, not a claim that Tiffin rejects ASU credit.",
+    "prohibitedInferences": [
+      "Same or similar course title",
+      "ASU incoming equivalencies read in reverse",
+      "A third university’s receiving award",
+      "Arizona community-college/ASU equivalencies chained into Tiffin",
+      "ASU upper division inferred to be Tiffin upper division",
+      "Generic institutional-transfer eligibility treated as an exact receiving award"
+    ]
+  },
+  "remainingBlockers": [
+    {
+      "code": "tiffin-asu-current-receiving-awards",
+      "blocking": true,
+      "message": "No exact current Tiffin receiving code, quantity, division or degree placement is established for any of these six ASU courses."
+    },
+    {
+      "code": "tiffin-program-rules-and-sequence",
+      "blocking": true,
+      "message": "The full current 120-credit degree, thirty-credit institutional floor, forty-eight-credit four-year minimum, elective level rules, DEC transfer treatment and campus sequence all still apply."
+    },
+    {
+      "code": "outside-library-coverage",
+      "blocking": true,
+      "message": "This research packet adds zero proven Tiffin outside credits and does not change the 50-percent supported outside-credit publication gate."
+    }
+  ]
+}

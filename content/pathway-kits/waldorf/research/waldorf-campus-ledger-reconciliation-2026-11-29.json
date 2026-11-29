@@ -1,0 +1,125 @@
+{
+  "kind": "campus-curriculum-reconciliation",
+  "version": 1,
+  "checkedOn": "2026-11-29",
+  "modelId": "curriculum-waldorf-business-management-ba-residential-2026",
+  "programPath": "content/pathway-kits/waldorf/programs/business-management-ba-residential-2026.json",
+  "supersedesResearchConclusion": "content/pathway-kits/waldorf/research/waldorf-campus-candidate-2026-11-29.json",
+  "publicationAllowed": false,
+  "catalogArithmeticResolved": true,
+  "sourceIds": [
+    "waldorf-campus-catalog-2026-2027",
+    "waldorf-campus-business-page-2026-11-29",
+    "waldorf-campus-core-page-2026-11-29"
+  ],
+  "sources": [
+    {
+      "id": "waldorf-campus-catalog-2026-2027",
+      "title": "Waldorf University 2026–2027 Catalog, Vol. 121",
+      "url": "https://waldorf.edu/media/1l0p0vfz/waldorf-university-catalog-2026-2027-vol-121.pdf",
+      "checked": "2026-11-29",
+      "kind": "university",
+      "capture": "content/source-captures/waldorf-campus-2026-11-29/6aacafdaacc76823.txt"
+    },
+    {
+      "id": "waldorf-campus-business-page-2026-11-29",
+      "title": "Waldorf University Bachelor of Arts in Business — on-campus degree requirements",
+      "url": "https://waldorf.edu/degree-programs/bachelors/ba-business/",
+      "checked": "2026-11-29",
+      "kind": "university",
+      "capture": "content/source-captures/waldorf-campus-2026-11-29/76308e05ad361e8f.txt",
+      "scope": "Campus BA Business; the 55-credit business core corroborates the individual current-catalog rows."
+    },
+    {
+      "id": "waldorf-campus-core-page-2026-11-29",
+      "title": "Waldorf residential core requirements webpage — shared-course eligibility only",
+      "url": "https://waldorf.edu/residential/academics/core-requirements/",
+      "checked": "2026-11-29",
+      "kind": "university",
+      "capture": "content/source-captures/waldorf-campus-2026-11-29/207660b9c806143e.txt",
+      "scope": "Corroborates BUS 330 Speech and BUS 340 Global eligibility. Its other core components conflict with the 2026–2027 catalog and are not used to replace current-catalog requirements."
+    },
+    {
+      "id": "waldorf-campus-business-framework-2021",
+      "title": "Waldorf residential Business state discipline framework — signed 2021",
+      "url": "https://waldorf.edu/media/ty3bso2u/bus-pathways-program-onesheets.pdf",
+      "checked": "2026-11-29",
+      "kind": "university",
+      "capture": "content/source-captures/waldorf-campus-2026-11-29/50ebe55ac544270f.txt",
+      "scope": "Residential Business framework approved in 2021; retained as transfer research, with no current individual awards inferred."
+    }
+  ],
+  "printedCatalogBusinessHeading": 54,
+  "listedBusinessCredits": 55,
+  "officialProgramBusinessHeading": 55,
+  "generalEducationCredits": 64,
+  "managementCredits": 15,
+  "sharedCredits": 10,
+  "uniqueDegreeCredits": 124,
+  "overlaps": [
+    {
+      "requirementId": "mth-101",
+      "alsoSatisfies": "Residential core — Mathematics (MTH 101 or higher)",
+      "creditsCountedOnce": 4,
+      "sourceIds": [
+        "waldorf-campus-catalog-2026-2027"
+      ],
+      "quotes": [
+        {
+          "sourceId": "waldorf-campus-catalog-2026-2027",
+          "text": "MTH 101 or Higher Elective 4"
+        },
+        {
+          "sourceId": "waldorf-campus-catalog-2026-2027",
+          "text": "MTH 101* General Education Mathematics * 4"
+        }
+      ]
+    },
+    {
+      "requirementId": "bus-330",
+      "alsoSatisfies": "Residential core — Speech",
+      "creditsCountedOnce": 3,
+      "sourceIds": [
+        "waldorf-campus-catalog-2026-2027",
+        "waldorf-campus-core-page-2026-11-29"
+      ],
+      "quotes": [
+        {
+          "sourceId": "waldorf-campus-catalog-2026-2027",
+          "text": "BUS 330 Business Communications (For Business and Sports Management majors only)"
+        },
+        {
+          "sourceId": "waldorf-campus-core-page-2026-11-29",
+          "text": "Business Communications (Business, Criminal Justice, and Sports Management majors only)"
+        }
+      ]
+    },
+    {
+      "requirementId": "bus-340",
+      "alsoSatisfies": "Residential core — Global",
+      "creditsCountedOnce": 3,
+      "sourceIds": [
+        "waldorf-campus-catalog-2026-2027",
+        "waldorf-campus-core-page-2026-11-29"
+      ],
+      "quotes": [
+        {
+          "sourceId": "waldorf-campus-catalog-2026-2027",
+          "text": "BUS 340 International Business (For Business Majors Only)"
+        },
+        {
+          "sourceId": "waldorf-campus-core-page-2026-11-29",
+          "text": "BUS 340 International Business"
+        }
+      ]
+    }
+  ],
+  "nonMajorElectiveCredits": 17,
+  "remainingBlockers": [
+    "Current residential outside-course award coverage below publication threshold",
+    "Original source-college identities and current scope of the 2021 framework",
+    "Full course prerequisite and campus-offering sequence review"
+  ],
+  "receivingAwardsCreated": 0,
+  "oneYearCompletionVerified": false
+}

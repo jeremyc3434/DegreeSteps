@@ -1,0 +1,17 @@
+{
+  "kind": "campus-source-access-issues",
+  "version": 1,
+  "observedAt": "2026-11-29T01:37:32.067Z",
+  "issues": [
+    {
+      "sourceId": "cbu-campus-clep",
+      "url": "https://tes.collegesource.com/publicview/TES_publicview03_group_report.aspx?aid=53233336-3d89-4dd6-b006-8d2b301b3a96&cgrid=13487&rid=f8b1655b-052a-4d7d-9b4f-04ac620d9838&sid=40038",
+      "status": "failed",
+      "httpStatus": 403,
+      "transport": "ordinary public HTTP request through the centralized source-capture process",
+      "origin": "The current university registrar page links this exact TES table.",
+      "result": "No successful current equivalency table was captured. The 403 response is an access failure, not evidence of acceptance or rejection of an exam.",
+      "effect": "No current CBU CLEP receiving award is authored. Historical 2016\u20132017 matches remain internal research candidates."
+    }
+  ]
+}

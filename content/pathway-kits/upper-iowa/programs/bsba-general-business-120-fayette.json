@@ -1,0 +1,1421 @@
+{
+  "kind": "pathway-kit-program",
+  "version": 1,
+  "slug": "bsba-general-business-120-fayette",
+  "modelId": "curriculum-upper-iowa-bsba-general-business-120-fayette",
+  "routeIds": [
+    "upper-iowa-bsba-general-business-120-fayette"
+  ],
+  "title": "Business Administration, B.S. — General Business, 120-credit Fayette",
+  "level": "bachelor",
+  "catalog": "2025–2026 curriculum; March 2026 traditional BSBA guide",
+  "totalCredits": 120,
+  "modalities": [
+    "campus"
+  ],
+  "format": "Campus",
+  "review": {
+    "status": "draft",
+    "reviewer": "DegreeSteps source-grounded campus curriculum review",
+    "reviewedOn": "2026-11-29",
+    "reviewNotes": "The complete named 120-credit ledger and elective balance have been internally checked against the March 2026 official guide. It remains a draft and is excluded from factory publication pending current degree-policy confirmation and resolution of BA 302/203 and BA 374/274. The published schedule has prerequisite and classroom-time conflicts; a one-year finish is not approved."
+  },
+  "policies": {
+    "transferMaxCredits": {
+      "value": 90,
+      "creditSystem": "semester",
+      "sourceIds": [
+        "upper-iowa-campus-bsba-current",
+        "upper-iowa-campus-catalog-policies-2025-26"
+      ],
+      "basis": "Traditional 120-credit BSBA only: up to 78 lower-division plus 12 upper-division transfer credits."
+    },
+    "alternativeMaxCredits": {
+      "value": 90,
+      "creditSystem": "semester",
+      "sourceIds": [
+        "upper-iowa-campus-catalog-policies-2025-26"
+      ],
+      "basis": "ACE/NCCRS credits are subject to the published 78 lower-division / 12 upper-division transfer limits and actual degree placement; 90 is a ceiling, not a guaranteed award."
+    }
+  },
+  "modelFields": {
+    "catalogYear": "2025–2026 / traditional 120-credit BSBA",
+    "catalogIdentity": {
+      "kind": "official-curriculum-draft-with-unresolved-degree-policy",
+      "label": "2025–2026 PPE and March 2026 traditional BSBA guide; current BSBA page checked November 29, 2026",
+      "sourceUrl": "https://uiu.edu/wp-content/uploads/DMACC-Business-Admin-Entrepre-AAS-to-Business-Admin-General-2025-26.pdf",
+      "checkedOn": "2026-11-29"
+    },
+    "defaultProviders": [
+      "Sophia"
+    ],
+    "institutionMinCredits": 30,
+    "upperMinCredits": 30,
+    "coverage": "complete",
+    "completeExecutablePathway": false,
+    "coverageLabel": "Draft complete 120-credit General Business ledger with named UIU courses. Current degree policies and course numbering remain unresolved; Sophia awards are conditional.",
+    "policySourceIds": [
+      "upper-iowa-campus-bsba-current",
+      "upper-iowa-campus-catalog-policies-2025-26",
+      "upper-iowa-campus-dmacc120-guide-2026"
+    ],
+    "policyEvidence": {
+      "externalMaxCredits": {
+        "value": 90,
+        "creditSystem": "semester",
+        "sourceIds": [
+          "upper-iowa-campus-bsba-current",
+          "upper-iowa-campus-catalog-policies-2025-26"
+        ],
+        "scope": "Traditional 120-credit BSBA only; 78 lower-division plus 12 upper-division transfer credits."
+      },
+      "institutionMinCredits": {
+        "value": 30,
+        "creditSystem": "semester",
+        "sourceIds": [
+          "upper-iowa-campus-catalog-policies-2025-26"
+        ],
+        "scope": "Actual UIU coursework; ACE/NCCRS and exams do not reduce the institutional minimum."
+      },
+      "upperMinCredits": {
+        "value": 30,
+        "creditSystem": "semester",
+        "sourceIds": [
+          "upper-iowa-campus-bsba-current",
+          "upper-iowa-campus-dmacc120-guide-2026"
+        ],
+        "scope": "30 actual upper-division credits; a 300-level receiving course number does not turn a lower-division Sophia award into upper-level credit."
+      },
+      "alternativeMaxCredits": {
+        "value": 90,
+        "creditSystem": "semester",
+        "status": "documented-university-ceiling",
+        "sourceIds": [
+          "upper-iowa-campus-catalog-policies-2025-26"
+        ],
+        "scope": "ACE/NCCRS credits are within the 78 lower-division / 12 upper-division transfer limits; exact course placement and accepted level still control."
+      },
+      "lowerDivisionTransferMaxCredits": {
+        "value": 78,
+        "creditSystem": "semester",
+        "sourceIds": [
+          "upper-iowa-campus-bsba-current",
+          "upper-iowa-campus-catalog-policies-2025-26"
+        ],
+        "scope": "Traditional 120-credit BSBA only."
+      },
+      "upperDivisionTransferMaxCredits": {
+        "value": 12,
+        "creditSystem": "semester",
+        "sourceIds": [
+          "upper-iowa-campus-bsba-current",
+          "upper-iowa-campus-catalog-policies-2025-26"
+        ],
+        "scope": "Traditional 120-credit BSBA only; accepted upper-division level must be established by the award."
+      }
+    },
+    "transferPolicy": {
+      "minimumGrade": "C-",
+      "sourceIds": [
+        "upper-iowa-campus-catalog-policies-2025-26"
+      ],
+      "notes": [
+        "No transfer grade below C- is accepted, including standalone transferred general education.",
+        "ACE/NCCRS recommendations establish eligibility for evaluation; they do not establish a particular degree placement.",
+        "AA/AS block treatment in the community-college guide is not inherited by Sophia coursework."
+      ]
+    },
+    "curriculumSections": [
+      {
+        "id": "ppe",
+        "title": "Peacock Professional Experience",
+        "parentId": "general",
+        "requirementIds": [
+          "fys-120",
+          "eng-101",
+          "eng-102",
+          "comm-105",
+          "rel-120",
+          "math-107",
+          "es-161",
+          "psy-190",
+          "ps-100",
+          "art-212"
+        ],
+        "sourceId": "upper-iowa-campus-catalog-ppe-2025-26"
+      },
+      {
+        "id": "business-core",
+        "title": "Business core — 39 credits",
+        "parentId": "major",
+        "requirementIds": [
+          "econ-160",
+          "econ-161",
+          "acct-201",
+          "acct-202",
+          "mkt-208",
+          "ba-210",
+          "ba-222",
+          "math-220",
+          "ba-302",
+          "fin-341",
+          "ba-356",
+          "ba-374",
+          "ba-460"
+        ],
+        "sourceId": "upper-iowa-campus-bsba-current"
+      },
+      {
+        "id": "bsba-core",
+        "title": "Business Administration core — 9 credits",
+        "parentId": "major",
+        "requirementIds": [
+          "ba-361",
+          "ba-370",
+          "ba-423"
+        ],
+        "sourceId": "upper-iowa-campus-bsba-current"
+      },
+      {
+        "id": "general-business-emphasis",
+        "title": "General Business emphasis — 12 credits",
+        "parentId": "major",
+        "requirementIds": [
+          "ba-352",
+          "fin-310",
+          "ba-411",
+          "fin-448"
+        ],
+        "sourceId": "upper-iowa-campus-bsba-current"
+      },
+      {
+        "id": "additional-electives",
+        "title": "Additional electives — 30 credits in this baseline",
+        "parentId": "elective",
+        "requirementIds": [
+          "elective-anth-110",
+          "elective-comm-107",
+          "elective-comm-221",
+          "elective-phil-202",
+          "elective-soc-240",
+          "elective-art-100",
+          "elective-eng-125",
+          "elective-mus-100",
+          "elective-phil-150",
+          "elective-soc-110"
+        ],
+        "sourceId": "upper-iowa-campus-dmacc120-guide-2026"
+      }
+    ],
+    "rulesNotes": [
+      "This traditional bachelor’s degree requires 120 total credits; the separate Express BSBA requires 90 and has a different transfer ceiling.",
+      "This baseline deliberately uses ten distinct PPE courses (30 credits), twenty distinct major courses (60 credits) and ten distinct elective courses (30 credits). No earned credits are counted twice.",
+      "The 30 elective credits are the balance for this baseline’s distinct 30-credit PPE and 60-credit major selections; they are not a universal fixed elective requirement. An approved overlap, waived course or different selection changes the individual balance to 120.",
+      "The March 2026 traditional BSBA guide confirms a 39-credit business core, nine-credit BSBA core, 12-credit General Business emphasis and additional electives. Its DMACC transfer awards and seven-credit elective balance are not inherited.",
+      "General Business requires four 300–400-level business courses and at least two at the 400 level. BA 352, FIN 310, BA 411 and FIN 448 are the named baseline choices.",
+      "The model retains MATH 107 before MATH 220; published placement-score and transfer-equivalent alternatives remain individual eligibility decisions.",
+      "Sophia FIN 341 and BA 361 matches transfer as lower-division credit. Their upper-level contribution is explicitly zero.",
+      "Only exact named Sophia receiving matches are eligible to join elective rows; no generic elective award or another university’s award is inferred.",
+      "No Study.com or StraighterLine options are inferred from partnership marketing.",
+      "The 30-UIU-credit graduation floor is not a promise that this particular provider pathway leaves only 30 credits.",
+      "BA 460 is retained among the final nine credits. A conventional 120-credit student can meet the published 90-earned-credit senior threshold before reaching that point.",
+      "A one-year finish is not established: remaining course requirements, exact course numbering, prerequisites and the current schedule must all fit."
+    ],
+    "unresolved": [
+      "The authoritative digital catalog is inaccessible to the source capture, and the current curriculum and Fayette schedule disagree on BA 302/203 and BA 374/274.",
+      "Current Fayette-specific confirmation of any major-residency and final-credit residency requirements is still needed.",
+      "Institutional per-course graduation minimums, overall and major GPA requirements need current degree-policy confirmation; the transfer C- rule is separately documented.",
+      "The additional named elective courses are published university courses, but their future Fayette offerings and applicable prerequisites must be checked before registration."
+    ],
+    "campusFinishStrategy": {
+      "status": "conditional-course-plan",
+      "campus": "Fayette, Iowa",
+      "sourceIds": [
+        "upper-iowa-campus-fayette-current",
+        "upper-iowa-campus-bsba-current",
+        "upper-iowa-campus-dmacc120-guide-2026",
+        "upper-iowa-campus-course-ba-356",
+        "upper-iowa-campus-course-ba-460",
+        "upper-iowa-campus-catalog-ppe-2025-26"
+      ],
+      "outsideCreditsInNamedScenario": 51,
+      "remainingUniversityCreditsInNamedScenario": 69,
+      "outsideUpperCreditsInNamedScenario": 0,
+      "remainingUniversityUpperCreditsInNamedScenario": 30,
+      "admissionPreparation": [
+        "Have UIU evaluate the exact Sophia course versions, including the two named elective matches, and award lower-division credit for FIN 341 and BA 361.",
+        "Complete or establish eligibility for MATH 107 before MATH 220, and complete MATH 220 before the fall session 2 BA 356 offering.",
+        "Confirm the BA 302/203 and BA 374/274 numbering differences, all remaining elective prerequisites and the actual offered schedule before committing to a finish date."
+      ],
+      "publishedSessionAnchors": [
+        {
+          "session": 1,
+          "courses": [
+            "FYS 120",
+            "MATH 107",
+            "BA 352"
+          ]
+        },
+        {
+          "session": 2,
+          "courses": [
+            "COMM 105",
+            "BA 356",
+            "BA 370",
+            "FIN 310"
+          ]
+        },
+        {
+          "session": 3,
+          "courses": [
+            "BA 222",
+            "MATH 220"
+          ]
+        },
+        {
+          "session": 4,
+          "courses": [
+            "COMM 105",
+            "MATH 220",
+            "BA 411",
+            "BA 423",
+            "FIN 448",
+            "BA 460"
+          ]
+        }
+      ],
+      "schedulingNotes": [
+        "These are published 2026–2027 availability anchors, not a registration schedule or future seat guarantee.",
+        "BA 356 is listed in fall session 2, while campus MATH 220 is listed in spring sessions 3 and 4. A student who still needs statistics cannot assume the listed campus sequence finishes within one academic year.",
+        "The named scenario contains 51 conditional Sophia credits and 69 remaining UIU credits, including 30 actual upper-division UIU credits. The extra elective choices are part of the 69, not extra degree requirements.",
+        "The baseline elective scenario applies only the exact published Sophia matches to PHIL 202 and SOC 110. The other eight named electives remain UIU courses; none receives an inferred generic provider award.",
+        "A campus plan can blend UIU online/self-paced courses, as the Fayette page states, but this model does not promise specific online term availability.",
+        "BA 302 and BA 374 have no exact entry in the retrieved 2026–2027 Fayette schedule. BA 203 and BA 274 are held as different course codes until UIU establishes their equivalence.",
+        "Place BA 460 within the final nine credits after reaching senior standing. The 120-credit total allows the published 90-earned-credit threshold to be met; seats and actual eligibility remain subject to UIU registration.",
+        "The 30-credit UIU minimum is a university floor. It is not the result of this 51-credit Sophia scenario.",
+        "BA 411 and FIN 448 share the published session 4 9:25–10:40 M/T/R/F classroom time. They require different terms or a separately confirmed UIU distance-learning arrangement."
+      ],
+      "oneYearCompletionVerified": false
+    },
+    "policyReview": [
+      {
+        "field": "currentDegreeCompletionRules",
+        "status": "unverified",
+        "message": "Current Fayette BSBA institutional per-course graduation minimums, overall and major GPA, major residency and final-credit residency need degree-specific confirmation. The separately documented C- transfer minimum does not resolve those rules.",
+        "sourceIds": [
+          "upper-iowa-campus-catalog-policies-2025-26",
+          "upper-iowa-campus-bsba-current"
+        ]
+      },
+      {
+        "field": "requiredCourseNumbering",
+        "status": "unresolved",
+        "message": "The current BSBA curriculum names BA 302 and BA 374, while the published Fayette schedule names BA 203 and BA 274. Exact equivalence, applicability and level are not established.",
+        "sourceIds": [
+          "upper-iowa-campus-bsba-current",
+          "upper-iowa-campus-fayette-current"
+        ]
+      }
+    ]
+  },
+  "requirements": [
+    {
+      "id": "fys-120",
+      "code": "FYS 120",
+      "title": "First Year Seminar",
+      "credits": 3,
+      "category": "general",
+      "group": "success",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "upper-iowa-campus-catalog-ppe-2025-26",
+        "upper-iowa-campus-course-fys-120"
+      ],
+      "quotes": [
+        {
+          "sourceId": "upper-iowa-campus-catalog-ppe-2025-26",
+          "text": "FYS 120 - First Year Seminar 3 Credit(s)"
+        }
+      ],
+      "selectionRequired": false,
+      "notes": "Three-credit Fayette First Year Seminar retained. The 24-transfer-credit expectation does not establish an automatic waiver, and the NIACC guide’s one-credit figure conflicts with the catalog and course page."
+    },
+    {
+      "id": "eng-101",
+      "code": "ENG 101",
+      "title": "English Composition I",
+      "credits": 3,
+      "category": "general",
+      "group": "written",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "upper-iowa-campus-catalog-ppe-2025-26"
+      ],
+      "quotes": [
+        {
+          "sourceId": "upper-iowa-campus-catalog-ppe-2025-26",
+          "text": "ENG 101 - English Composition I 3 Credit(s)"
+        }
+      ],
+      "selectionRequired": false
+    },
+    {
+      "id": "eng-102",
+      "code": "ENG 102",
+      "title": "English Composition II",
+      "credits": 3,
+      "category": "general",
+      "group": "written",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "upper-iowa-campus-catalog-ppe-2025-26"
+      ],
+      "quotes": [
+        {
+          "sourceId": "upper-iowa-campus-catalog-ppe-2025-26",
+          "text": "ENG 102 - English Composition II 3 Credit(s)"
+        }
+      ],
+      "selectionRequired": false,
+      "prerequisites": [
+        "eng-101"
+      ],
+      "prerequisiteSourceIds": [
+        "upper-iowa-campus-fayette-current"
+      ]
+    },
+    {
+      "id": "comm-105",
+      "code": "COMM 105",
+      "title": "Public Speaking",
+      "credits": 3,
+      "category": "general",
+      "group": "oral",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "upper-iowa-campus-catalog-ppe-2025-26",
+        "upper-iowa-campus-course-comm-105"
+      ],
+      "quotes": [
+        {
+          "sourceId": "upper-iowa-campus-catalog-ppe-2025-26",
+          "text": "COMM 105 - Public Speaking 3 Credit(s)"
+        }
+      ],
+      "selectionRequired": false
+    },
+    {
+      "id": "rel-120",
+      "code": "REL 120",
+      "title": "Introduction to World Religions",
+      "credits": 3,
+      "category": "general",
+      "group": "human-values-cultural-perspectives",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "upper-iowa-campus-catalog-ppe-2025-26",
+        "upper-iowa-campus-course-rel-120"
+      ],
+      "quotes": [
+        {
+          "sourceId": "upper-iowa-campus-catalog-ppe-2025-26",
+          "text": "REL 120 - Introduction to World Religions 3 Credit(s)"
+        }
+      ],
+      "selectionRequired": false,
+      "notes": "Named baseline choice from this published PPE category. An approved alternative in the same category may replace this course."
+    },
+    {
+      "id": "math-107",
+      "code": "MATH 107",
+      "title": "College Algebra",
+      "credits": 3,
+      "category": "general",
+      "group": "quantitative-reasoning",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "upper-iowa-campus-catalog-ppe-2025-26",
+        "upper-iowa-campus-course-math-107"
+      ],
+      "quotes": [
+        {
+          "sourceId": "upper-iowa-campus-catalog-ppe-2025-26",
+          "text": "MATH 107 - College Algebra 3 Credit(s)"
+        }
+      ],
+      "selectionRequired": false,
+      "notes": "Named baseline choice from this published PPE category. An approved alternative in the same category may replace this course."
+    },
+    {
+      "id": "es-161",
+      "code": "ES 161",
+      "title": "Introduction to Environmental Science",
+      "credits": 3,
+      "category": "general",
+      "group": "science",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "upper-iowa-campus-catalog-ppe-2025-26",
+        "upper-iowa-campus-course-es-161"
+      ],
+      "quotes": [
+        {
+          "sourceId": "upper-iowa-campus-catalog-ppe-2025-26",
+          "text": "ES 161 - Introduction to Environmental Science 3 Credit(s)"
+        }
+      ],
+      "selectionRequired": false,
+      "notes": "Named baseline choice from this published PPE category. An approved alternative in the same category may replace this course."
+    },
+    {
+      "id": "psy-190",
+      "code": "PSY 190",
+      "title": "General Psychology",
+      "credits": 3,
+      "category": "general",
+      "group": "social-science",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "upper-iowa-campus-catalog-ppe-2025-26",
+        "upper-iowa-campus-course-psy-190"
+      ],
+      "quotes": [
+        {
+          "sourceId": "upper-iowa-campus-catalog-ppe-2025-26",
+          "text": "PSY 190 - General Psychology 3 Credit(s)"
+        }
+      ],
+      "selectionRequired": false,
+      "notes": "Named baseline choice from this published PPE category. An approved alternative in the same category may replace this course."
+    },
+    {
+      "id": "ps-100",
+      "code": "PS 100",
+      "title": "U.S. Government",
+      "credits": 3,
+      "category": "general",
+      "group": "civics-ethics-citizenship",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "upper-iowa-campus-catalog-ppe-2025-26",
+        "upper-iowa-campus-course-ps-100"
+      ],
+      "quotes": [
+        {
+          "sourceId": "upper-iowa-campus-catalog-ppe-2025-26",
+          "text": "PS 100 - U.S. Government 3 Credit(s)"
+        }
+      ],
+      "selectionRequired": false,
+      "notes": "Named baseline choice from this published PPE category. An approved alternative in the same category may replace this course."
+    },
+    {
+      "id": "art-212",
+      "code": "ART 212",
+      "title": "Art History II",
+      "credits": 3,
+      "category": "general",
+      "group": "creative-expression",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "upper-iowa-campus-catalog-ppe-2025-26",
+        "upper-iowa-campus-course-art-212"
+      ],
+      "quotes": [
+        {
+          "sourceId": "upper-iowa-campus-catalog-ppe-2025-26",
+          "text": "ART 212 - Art History II 3 Credit(s)"
+        }
+      ],
+      "selectionRequired": false,
+      "notes": "Named baseline choice from this published PPE category. An approved alternative in the same category may replace this course."
+    },
+    {
+      "id": "econ-160",
+      "code": "ECON 160",
+      "title": "Principles of Microeconomics",
+      "credits": 3,
+      "category": "major",
+      "group": "business-core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "upper-iowa-campus-bsba-current",
+        "upper-iowa-campus-dmacc120-guide-2026"
+      ],
+      "quotes": [
+        {
+          "sourceId": "upper-iowa-campus-bsba-current",
+          "text": "ECON 160"
+        }
+      ],
+      "selectionRequired": false
+    },
+    {
+      "id": "econ-161",
+      "code": "ECON 161",
+      "title": "Principles of Macroeconomics",
+      "credits": 3,
+      "category": "major",
+      "group": "business-core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "upper-iowa-campus-bsba-current",
+        "upper-iowa-campus-dmacc120-guide-2026"
+      ],
+      "quotes": [
+        {
+          "sourceId": "upper-iowa-campus-bsba-current",
+          "text": "ECON 161"
+        }
+      ],
+      "selectionRequired": false,
+      "prerequisites": [
+        "econ-160"
+      ],
+      "prerequisiteSourceIds": [
+        "upper-iowa-campus-fayette-current"
+      ]
+    },
+    {
+      "id": "acct-201",
+      "code": "ACCT 201",
+      "title": "Accounting Principles I",
+      "credits": 3,
+      "category": "major",
+      "group": "business-core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "upper-iowa-campus-bsba-current",
+        "upper-iowa-campus-dmacc120-guide-2026"
+      ],
+      "quotes": [
+        {
+          "sourceId": "upper-iowa-campus-bsba-current",
+          "text": "ACCT 201"
+        }
+      ],
+      "selectionRequired": false,
+      "prerequisites": [
+        "math-107"
+      ],
+      "prerequisiteSourceIds": [
+        "upper-iowa-campus-fayette-current"
+      ]
+    },
+    {
+      "id": "acct-202",
+      "code": "ACCT 202",
+      "title": "Accounting Principles II",
+      "credits": 3,
+      "category": "major",
+      "group": "business-core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "upper-iowa-campus-bsba-current",
+        "upper-iowa-campus-dmacc120-guide-2026"
+      ],
+      "quotes": [
+        {
+          "sourceId": "upper-iowa-campus-bsba-current",
+          "text": "ACCT 202"
+        }
+      ],
+      "selectionRequired": false,
+      "prerequisites": [
+        "acct-201"
+      ],
+      "prerequisiteSourceIds": [
+        "upper-iowa-campus-fayette-current"
+      ]
+    },
+    {
+      "id": "mkt-208",
+      "code": "MKT 208",
+      "title": "Marketing Principles",
+      "credits": 3,
+      "category": "major",
+      "group": "business-core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "upper-iowa-campus-bsba-current",
+        "upper-iowa-campus-dmacc120-guide-2026"
+      ],
+      "quotes": [
+        {
+          "sourceId": "upper-iowa-campus-bsba-current",
+          "text": "MKT 208"
+        }
+      ],
+      "selectionRequired": false
+    },
+    {
+      "id": "ba-210",
+      "code": "BA 210",
+      "title": "Management Principles",
+      "credits": 3,
+      "category": "major",
+      "group": "business-core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "upper-iowa-campus-bsba-current",
+        "upper-iowa-campus-dmacc120-guide-2026"
+      ],
+      "quotes": [
+        {
+          "sourceId": "upper-iowa-campus-bsba-current",
+          "text": "BA 210"
+        }
+      ],
+      "selectionRequired": false
+    },
+    {
+      "id": "ba-222",
+      "code": "BA 222",
+      "title": "Management Information Systems",
+      "credits": 3,
+      "category": "major",
+      "group": "business-core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "upper-iowa-campus-bsba-current",
+        "upper-iowa-campus-dmacc120-guide-2026",
+        "upper-iowa-campus-course-ba-222"
+      ],
+      "quotes": [
+        {
+          "sourceId": "upper-iowa-campus-course-ba-222",
+          "text": "BA 222"
+        }
+      ],
+      "selectionRequired": false,
+      "prerequisites": [
+        "ba-210"
+      ],
+      "prerequisiteSourceIds": [
+        "upper-iowa-campus-course-ba-222"
+      ]
+    },
+    {
+      "id": "math-220",
+      "code": "MATH 220",
+      "title": "Elementary Statistics",
+      "credits": 3,
+      "category": "major",
+      "group": "business-core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "upper-iowa-campus-bsba-current",
+        "upper-iowa-campus-dmacc120-guide-2026",
+        "upper-iowa-campus-course-math-220"
+      ],
+      "quotes": [
+        {
+          "sourceId": "upper-iowa-campus-course-math-220",
+          "text": "MATH 220"
+        }
+      ],
+      "selectionRequired": false,
+      "prerequisites": [
+        "math-107"
+      ],
+      "prerequisiteSourceIds": [
+        "upper-iowa-campus-course-math-220"
+      ],
+      "notes": "Named baseline choice for the published BA 256 or MATH 220 business-core requirement. MATH 107 supplies the listed mathematics prerequisite."
+    },
+    {
+      "id": "ba-302",
+      "code": "BA 302",
+      "title": "Business Law and Ethics",
+      "credits": 3,
+      "category": "major",
+      "group": "business-core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "upper-iowa-campus-bsba-current",
+        "upper-iowa-campus-dmacc120-guide-2026",
+        "upper-iowa-campus-course-ba-302"
+      ],
+      "quotes": [
+        {
+          "sourceId": "upper-iowa-campus-course-ba-302",
+          "text": "BA 302"
+        }
+      ],
+      "selectionRequired": false,
+      "notes": "The current degree page and March 2026 traditional guide name this course. Fayette’s 2026–2027 schedule instead lists BA 203/BA 274; their equivalency is unresolved. No Sophia award for the differently numbered course is applied here."
+    },
+    {
+      "id": "fin-341",
+      "code": "FIN 341",
+      "title": "Corporate Financial Management",
+      "credits": 3,
+      "category": "major",
+      "group": "business-core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "upper-iowa-campus-bsba-current",
+        "upper-iowa-campus-dmacc120-guide-2026",
+        "upper-iowa-campus-course-fin-341"
+      ],
+      "quotes": [
+        {
+          "sourceId": "upper-iowa-campus-course-fin-341",
+          "text": "FIN 341"
+        }
+      ],
+      "selectionRequired": false,
+      "prerequisites": [
+        "econ-161",
+        "acct-202"
+      ],
+      "prerequisiteSourceIds": [
+        "upper-iowa-campus-course-fin-341"
+      ]
+    },
+    {
+      "id": "ba-356",
+      "code": "BA 356",
+      "title": "Quantitative Analysis for Business II",
+      "credits": 3,
+      "category": "major",
+      "group": "business-core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "upper-iowa-campus-bsba-current",
+        "upper-iowa-campus-dmacc120-guide-2026",
+        "upper-iowa-campus-course-ba-356"
+      ],
+      "quotes": [
+        {
+          "sourceId": "upper-iowa-campus-course-ba-356",
+          "text": "BA 356"
+        }
+      ],
+      "selectionRequired": false,
+      "prerequisites": [
+        "math-220"
+      ],
+      "prerequisiteSourceIds": [
+        "upper-iowa-campus-course-ba-356"
+      ]
+    },
+    {
+      "id": "ba-374",
+      "code": "BA 374",
+      "title": "Business Communication",
+      "credits": 3,
+      "category": "major",
+      "group": "business-core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "upper-iowa-campus-bsba-current",
+        "upper-iowa-campus-dmacc120-guide-2026",
+        "upper-iowa-campus-course-ba-374"
+      ],
+      "quotes": [
+        {
+          "sourceId": "upper-iowa-campus-course-ba-374",
+          "text": "BA 374"
+        }
+      ],
+      "selectionRequired": false,
+      "prerequisites": [
+        "eng-102"
+      ],
+      "prerequisiteSourceIds": [
+        "upper-iowa-campus-course-ba-374"
+      ],
+      "notes": "The current degree page and March 2026 traditional guide name this course. Fayette’s 2026–2027 schedule instead lists BA 203/BA 274; their equivalency is unresolved. No Sophia award for the differently numbered course is applied here."
+    },
+    {
+      "id": "ba-460",
+      "code": "BA 460",
+      "title": "Strategic Management",
+      "credits": 3,
+      "category": "major",
+      "group": "business-core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "upper-iowa-campus-bsba-current",
+        "upper-iowa-campus-dmacc120-guide-2026",
+        "upper-iowa-campus-course-ba-460"
+      ],
+      "quotes": [
+        {
+          "sourceId": "upper-iowa-campus-course-ba-460",
+          "text": "BA 460"
+        }
+      ],
+      "selectionRequired": false,
+      "notes": "Senior standing and within nine credit hours of program completion are required. In this 120-credit plan, schedule BA 460 in the final nine credits after reaching the published 90-earned-credit senior threshold; do not infer a guaranteed term or seat."
+    },
+    {
+      "id": "ba-361",
+      "code": "BA 361",
+      "title": "Human Resources Management",
+      "credits": 3,
+      "category": "major",
+      "group": "bsba-core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "upper-iowa-campus-bsba-current",
+        "upper-iowa-campus-dmacc120-guide-2026"
+      ],
+      "quotes": [
+        {
+          "sourceId": "upper-iowa-campus-bsba-current",
+          "text": "BA 361"
+        }
+      ],
+      "selectionRequired": false
+    },
+    {
+      "id": "ba-370",
+      "code": "BA 370",
+      "title": "Entrepreneurship and Small Business Management",
+      "credits": 3,
+      "category": "major",
+      "group": "bsba-core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "upper-iowa-campus-bsba-current",
+        "upper-iowa-campus-dmacc120-guide-2026",
+        "upper-iowa-campus-course-ba-370"
+      ],
+      "quotes": [
+        {
+          "sourceId": "upper-iowa-campus-course-ba-370",
+          "text": "BA 370"
+        }
+      ],
+      "selectionRequired": false,
+      "prerequisites": [
+        "ba-210"
+      ],
+      "prerequisiteSourceIds": [
+        "upper-iowa-campus-course-ba-370"
+      ]
+    },
+    {
+      "id": "ba-423",
+      "code": "BA 423",
+      "title": "Production and Operations Management",
+      "credits": 3,
+      "category": "major",
+      "group": "bsba-core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "upper-iowa-campus-bsba-current",
+        "upper-iowa-campus-dmacc120-guide-2026",
+        "upper-iowa-campus-course-ba-423"
+      ],
+      "quotes": [
+        {
+          "sourceId": "upper-iowa-campus-course-ba-423",
+          "text": "BA 423"
+        }
+      ],
+      "selectionRequired": false,
+      "prerequisites": [
+        "ba-210",
+        "math-220"
+      ],
+      "prerequisiteSourceIds": [
+        "upper-iowa-campus-course-ba-423"
+      ]
+    },
+    {
+      "id": "ba-352",
+      "code": "BA 352",
+      "title": "Risk Management",
+      "credits": 3,
+      "category": "major",
+      "group": "general-business-emphasis",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "upper-iowa-campus-bsba-current",
+        "upper-iowa-campus-dmacc120-guide-2026",
+        "upper-iowa-campus-course-ba-352",
+        "upper-iowa-campus-fayette-current"
+      ],
+      "quotes": [
+        {
+          "sourceId": "upper-iowa-campus-course-ba-352",
+          "text": "BA 352"
+        }
+      ],
+      "selectionRequired": false,
+      "notes": "Named baseline choice for the four-course General Business emphasis: 300–400-level ACCT/BA/ECON/FIN/HSA/MKT/SA/SCM courses, including at least two at the 400 level. Listed in the 2026–2027 Fayette schedule; future scheduling is subject to change."
+    },
+    {
+      "id": "fin-310",
+      "code": "FIN 310",
+      "title": "Money and Capital Markets",
+      "credits": 3,
+      "category": "major",
+      "group": "general-business-emphasis",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "upper-iowa-campus-bsba-current",
+        "upper-iowa-campus-dmacc120-guide-2026",
+        "upper-iowa-campus-course-fin-310",
+        "upper-iowa-campus-fayette-current"
+      ],
+      "quotes": [
+        {
+          "sourceId": "upper-iowa-campus-course-fin-310",
+          "text": "FIN 310"
+        }
+      ],
+      "selectionRequired": false,
+      "prerequisites": [
+        "econ-161"
+      ],
+      "prerequisiteSourceIds": [
+        "upper-iowa-campus-course-fin-310"
+      ],
+      "notes": "Named baseline choice for the four-course General Business emphasis: 300–400-level ACCT/BA/ECON/FIN/HSA/MKT/SA/SCM courses, including at least two at the 400 level. Listed in the 2026–2027 Fayette schedule; future scheduling is subject to change."
+    },
+    {
+      "id": "ba-411",
+      "code": "BA 411",
+      "title": "Labor Relations and Negotiation",
+      "credits": 3,
+      "category": "major",
+      "group": "general-business-emphasis",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "upper-iowa-campus-bsba-current",
+        "upper-iowa-campus-dmacc120-guide-2026",
+        "upper-iowa-campus-course-ba-411",
+        "upper-iowa-campus-fayette-current"
+      ],
+      "quotes": [
+        {
+          "sourceId": "upper-iowa-campus-course-ba-411",
+          "text": "BA 411"
+        }
+      ],
+      "selectionRequired": false,
+      "prerequisites": [
+        "ba-210",
+        "ba-361"
+      ],
+      "prerequisiteSourceIds": [
+        "upper-iowa-campus-course-ba-411"
+      ],
+      "notes": "Named baseline choice for the four-course General Business emphasis: 300–400-level ACCT/BA/ECON/FIN/HSA/MKT/SA/SCM courses, including at least two at the 400 level. Listed in the 2026–2027 Fayette schedule; future scheduling is subject to change."
+    },
+    {
+      "id": "fin-448",
+      "code": "FIN 448",
+      "title": "Options Futures and Derivatives",
+      "credits": 3,
+      "category": "major",
+      "group": "general-business-emphasis",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "upper-iowa-campus-bsba-current",
+        "upper-iowa-campus-dmacc120-guide-2026",
+        "upper-iowa-campus-course-fin-448",
+        "upper-iowa-campus-fayette-current"
+      ],
+      "quotes": [
+        {
+          "sourceId": "upper-iowa-campus-course-fin-448",
+          "text": "FIN 448"
+        }
+      ],
+      "selectionRequired": false,
+      "prerequisites": [
+        "fin-341"
+      ],
+      "prerequisiteSourceIds": [
+        "upper-iowa-campus-course-fin-448"
+      ],
+      "notes": "Named baseline choice for the four-course General Business emphasis: 300–400-level ACCT/BA/ECON/FIN/HSA/MKT/SA/SCM courses, including at least two at the 400 level. Listed in the 2026–2027 Fayette schedule; future scheduling is subject to change."
+    },
+    {
+      "id": "elective-anth-110",
+      "code": "ANTH 110",
+      "title": "Introduction to Cultural Anthropology",
+      "credits": 3,
+      "category": "elective",
+      "group": "additional-electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "upper-iowa-campus-catalog-ppe-2025-26",
+        "upper-iowa-campus-dmacc120-guide-2026"
+      ],
+      "quotes": [
+        {
+          "sourceId": "upper-iowa-campus-catalog-ppe-2025-26",
+          "text": "ANTH 110 - Introduction to Cultural Anthropology 3 Credit(s)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "ANTH 110",
+          "title": "Introduction to Cultural Anthropology",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "upper-iowa-campus-catalog-ppe-2025-26"
+          ]
+        }
+      ],
+      "selectionRequired": false,
+      "notes": "Named baseline elective chosen from the published UIU PPE course list, outside this baseline’s distinct PPE and major choices. This allocation fills the 120-credit degree balance and does not create an additional PPE category requirement. Any replacement must be nonduplicative, applicable to the degree and approved by UIU."
+    },
+    {
+      "id": "elective-comm-107",
+      "code": "COMM 107",
+      "title": "Human Communication",
+      "credits": 3,
+      "category": "elective",
+      "group": "additional-electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "upper-iowa-campus-catalog-ppe-2025-26",
+        "upper-iowa-campus-dmacc120-guide-2026"
+      ],
+      "quotes": [
+        {
+          "sourceId": "upper-iowa-campus-catalog-ppe-2025-26",
+          "text": "COMM 107 - Human Communication 3 Credit(s)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "COMM 107",
+          "title": "Human Communication",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "upper-iowa-campus-catalog-ppe-2025-26"
+          ]
+        }
+      ],
+      "selectionRequired": false,
+      "notes": "Named baseline elective chosen from the published UIU PPE course list, outside this baseline’s distinct PPE and major choices. This allocation fills the 120-credit degree balance and does not create an additional PPE category requirement. Any replacement must be nonduplicative, applicable to the degree and approved by UIU."
+    },
+    {
+      "id": "elective-comm-221",
+      "code": "COMM 221",
+      "title": "Intercultural Communication",
+      "credits": 3,
+      "category": "elective",
+      "group": "additional-electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "upper-iowa-campus-catalog-ppe-2025-26",
+        "upper-iowa-campus-dmacc120-guide-2026"
+      ],
+      "quotes": [
+        {
+          "sourceId": "upper-iowa-campus-catalog-ppe-2025-26",
+          "text": "COMM 221 - Intercultural Communication 3 Credit(s)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "COMM 221",
+          "title": "Intercultural Communication",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "upper-iowa-campus-catalog-ppe-2025-26"
+          ]
+        }
+      ],
+      "selectionRequired": false,
+      "notes": "Named baseline elective chosen from the published UIU PPE course list, outside this baseline’s distinct PPE and major choices. This allocation fills the 120-credit degree balance and does not create an additional PPE category requirement. Any replacement must be nonduplicative, applicable to the degree and approved by UIU."
+    },
+    {
+      "id": "elective-phil-202",
+      "code": "PHIL 202",
+      "title": "Contemporary Ethics",
+      "credits": 3,
+      "category": "elective",
+      "group": "additional-electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "upper-iowa-campus-catalog-ppe-2025-26",
+        "upper-iowa-campus-dmacc120-guide-2026"
+      ],
+      "quotes": [
+        {
+          "sourceId": "upper-iowa-campus-catalog-ppe-2025-26",
+          "text": "PHIL 202 - Contemporary Ethics 3 Credit(s)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "PHIL 202",
+          "title": "Contemporary Ethics",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "upper-iowa-campus-catalog-ppe-2025-26"
+          ]
+        }
+      ],
+      "selectionRequired": false,
+      "notes": "Named baseline elective chosen from the published UIU PPE course list, outside this baseline’s distinct PPE and major choices. This allocation fills the 120-credit degree balance and does not create an additional PPE category requirement. Any replacement must be nonduplicative, applicable to the degree and approved by UIU."
+    },
+    {
+      "id": "elective-soc-240",
+      "code": "SOC 240",
+      "title": "Diversity in the United States",
+      "credits": 3,
+      "category": "elective",
+      "group": "additional-electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "upper-iowa-campus-catalog-ppe-2025-26",
+        "upper-iowa-campus-dmacc120-guide-2026"
+      ],
+      "quotes": [
+        {
+          "sourceId": "upper-iowa-campus-catalog-ppe-2025-26",
+          "text": "SOC 240 - Diversity in the United States 3 Credit(s)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "SOC 240",
+          "title": "Diversity in the United States",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "upper-iowa-campus-catalog-ppe-2025-26"
+          ]
+        }
+      ],
+      "selectionRequired": false,
+      "notes": "Named baseline elective chosen from the published UIU PPE course list, outside this baseline’s distinct PPE and major choices. This allocation fills the 120-credit degree balance and does not create an additional PPE category requirement. Any replacement must be nonduplicative, applicable to the degree and approved by UIU."
+    },
+    {
+      "id": "elective-art-100",
+      "code": "ART 100",
+      "title": "Introduction to Art",
+      "credits": 3,
+      "category": "elective",
+      "group": "additional-electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "upper-iowa-campus-catalog-ppe-2025-26",
+        "upper-iowa-campus-dmacc120-guide-2026"
+      ],
+      "quotes": [
+        {
+          "sourceId": "upper-iowa-campus-catalog-ppe-2025-26",
+          "text": "ART 100 - Introduction to Art 3 Credit(s)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "ART 100",
+          "title": "Introduction to Art",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "upper-iowa-campus-catalog-ppe-2025-26"
+          ]
+        }
+      ],
+      "selectionRequired": false,
+      "notes": "Named baseline elective chosen from the published UIU PPE course list, outside this baseline’s distinct PPE and major choices. This allocation fills the 120-credit degree balance and does not create an additional PPE category requirement. Any replacement must be nonduplicative, applicable to the degree and approved by UIU."
+    },
+    {
+      "id": "elective-eng-125",
+      "code": "ENG 125",
+      "title": "Introduction to Literature",
+      "credits": 3,
+      "category": "elective",
+      "group": "additional-electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "upper-iowa-campus-catalog-ppe-2025-26",
+        "upper-iowa-campus-dmacc120-guide-2026"
+      ],
+      "quotes": [
+        {
+          "sourceId": "upper-iowa-campus-catalog-ppe-2025-26",
+          "text": "ENG 125 - Introduction to Literature 3 Credit(s)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "ENG 125",
+          "title": "Introduction to Literature",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "upper-iowa-campus-catalog-ppe-2025-26"
+          ]
+        }
+      ],
+      "selectionRequired": false,
+      "notes": "Named baseline elective chosen from the published UIU PPE course list, outside this baseline’s distinct PPE and major choices. This allocation fills the 120-credit degree balance and does not create an additional PPE category requirement. Any replacement must be nonduplicative, applicable to the degree and approved by UIU."
+    },
+    {
+      "id": "elective-mus-100",
+      "code": "MUS 100",
+      "title": "Introduction to Music",
+      "credits": 3,
+      "category": "elective",
+      "group": "additional-electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "upper-iowa-campus-catalog-ppe-2025-26",
+        "upper-iowa-campus-dmacc120-guide-2026"
+      ],
+      "quotes": [
+        {
+          "sourceId": "upper-iowa-campus-catalog-ppe-2025-26",
+          "text": "MUS 100 - Introduction to Music 3 Credit(s)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "MUS 100",
+          "title": "Introduction to Music",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "upper-iowa-campus-catalog-ppe-2025-26"
+          ]
+        }
+      ],
+      "selectionRequired": false,
+      "notes": "Named baseline elective chosen from the published UIU PPE course list, outside this baseline’s distinct PPE and major choices. This allocation fills the 120-credit degree balance and does not create an additional PPE category requirement. Any replacement must be nonduplicative, applicable to the degree and approved by UIU."
+    },
+    {
+      "id": "elective-phil-150",
+      "code": "PHIL 150",
+      "title": "Introduction to Philosophy",
+      "credits": 3,
+      "category": "elective",
+      "group": "additional-electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "upper-iowa-campus-catalog-ppe-2025-26",
+        "upper-iowa-campus-dmacc120-guide-2026"
+      ],
+      "quotes": [
+        {
+          "sourceId": "upper-iowa-campus-catalog-ppe-2025-26",
+          "text": "PHIL 150 - Introduction to Philosophy 3 Credit(s)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "PHIL 150",
+          "title": "Introduction to Philosophy",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "upper-iowa-campus-catalog-ppe-2025-26"
+          ]
+        }
+      ],
+      "selectionRequired": false,
+      "notes": "Named baseline elective chosen from the published UIU PPE course list, outside this baseline’s distinct PPE and major choices. This allocation fills the 120-credit degree balance and does not create an additional PPE category requirement. Any replacement must be nonduplicative, applicable to the degree and approved by UIU."
+    },
+    {
+      "id": "elective-soc-110",
+      "code": "SOC 110",
+      "title": "Principles of Sociology",
+      "credits": 3,
+      "category": "elective",
+      "group": "additional-electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "upper-iowa-campus-catalog-ppe-2025-26",
+        "upper-iowa-campus-dmacc120-guide-2026"
+      ],
+      "quotes": [
+        {
+          "sourceId": "upper-iowa-campus-catalog-ppe-2025-26",
+          "text": "SOC 110 - Principles of Sociology 3 Credit(s)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "SOC 110",
+          "title": "Principles of Sociology",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "upper-iowa-campus-catalog-ppe-2025-26"
+          ]
+        }
+      ],
+      "selectionRequired": false,
+      "notes": "Named baseline elective chosen from the published UIU PPE course list, outside this baseline’s distinct PPE and major choices. This allocation fills the 120-credit degree balance and does not create an additional PPE category requirement. Any replacement must be nonduplicative, applicable to the degree and approved by UIU."
+    }
+  ],
+  "sources": [
+    {
+      "id": "upper-iowa-campus-dmacc120-guide-2026",
+      "title": "March 2026 DMACC articulation: traditional 120-credit Business Administration, General Business",
+      "url": "https://uiu.edu/wp-content/uploads/DMACC-Business-Admin-Entrepre-AAS-to-Business-Admin-General-2025-26.pdf",
+      "checked": "2026-11-29",
+      "kind": "university",
+      "publisher": "Upper Iowa University",
+      "roles": [
+        "curriculum",
+        "degree-requirements",
+        "elective-balance",
+        "upper-level-policy"
+      ],
+      "scope": "Traditional 120-credit General Business BSBA; the example transfer ledger does not determine this model’s individual elective balance.",
+      "retrieval": "Official six-page PDF read with native web and captured from an actual HTTP 200 response on 2026-11-29; the named business curriculum, Additional Electives and 120-credit total were checked against the preserved text.",
+      "capture": "content/source-captures/upper-iowa-campus-2026-11-29/683ea3d9b892f814.txt",
+      "sha256": "683ea3d9b892f81481ce5165df28aa5db63b931aab9920320e1aa3465e0d546c"
+    }
+  ]
+}

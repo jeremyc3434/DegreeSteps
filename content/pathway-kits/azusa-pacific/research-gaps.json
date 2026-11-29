@@ -1,0 +1,68 @@
+{
+  "kind": "campus-pathway-research-gaps",
+  "version": 1,
+  "checkedOn": "2026-11-29",
+  "modelId": "curriculum-azusa-pacific-business-management-bs-campus",
+  "publication": "held",
+  "unchangedPublicationMinimumOutsideFraction": 0.5,
+  "requiredApplicableOutsideCredits": 60,
+  "verifiedCurrentOutsideCredits": 27,
+  "additionalApplicableOutsideCreditsNeeded": 33,
+  "candidateInvestigations": [
+    {
+      "provider": "CLEP",
+      "providerCode": "CLEP-0039",
+      "exam": "Financial Accounting",
+      "receivingCode": "ACCT 120",
+      "publishedAwardCredits": 4,
+      "currentRequirementCredits": 3,
+      "status": "candidate-not-awarded",
+      "source": "https://catalog.apu.edu/student-resources/undergraduate/academic-resources/testing-proctoring-services/testing-services/clep/clep.pdf",
+      "gap": "Reconcile the one-credit surplus against the current three-credit major requirement without clipping the published award or inventing a split."
+    },
+    {
+      "sendingInstitution": "Citrus College",
+      "source": "https://www.apu.edu/files/apu_transfer_plan_citrus.pdf",
+      "effectiveCatalog": "2022\u20132023",
+      "status": "historical-category-candidates-only",
+      "incomingCandidates": [
+        "ENGL 101: historical Writing 1 category",
+        "SPCH 100 or SPCH 101: historical Oral Communication category",
+        "BIOL 105 or BIOL 109: historical Natural Sciences category",
+        "PHIL 106: historical Philosophy category"
+      ],
+      "gap": "APU's 2026 Core differs from this historical guide. Obtain current category/course awards and separately verify each sending course's identity and original credit quantity."
+    },
+    {
+      "sendingInstitution": "Citrus College",
+      "officialCurrentLinkingPage": "https://www.apu.edu/transfer/associate/programs/",
+      "linkedDocument": "https://drive.google.com/file/d/1SKZXhSqoltSV1JAEb9oag5rwkpuL8SDE/view?usp=drivesdk",
+      "status": "current-linked-older-ADT-document-needs-review",
+      "gap": "The official directory locates Business Management at Azusa, but the linked PDF filename is dated 2018. Do not infer current course awards or claim a 60-credit transfer basket from its presence."
+    },
+    {
+      "provider": "Sophia / Study.com / StraighterLine",
+      "status": "not-awarded",
+      "source": "https://catalog.apu.edu/policies-procedures/undergraduate/transfer-work/",
+      "gap": "The traditional campus policy requires a regionally accredited host university for courses through online agencies/services. APOU, LAPU/APU Global and APUS policies are outside this institution and modality."
+    }
+  ],
+  "remainingLedgerReview": [
+    "Confirm math placement for BUSI 111; remedial MATH 90 and MATH 95 do not count toward 120 academic credits.",
+    "Confirm internship eligibility and actual offerings before any calendar-duration estimate.",
+    "Preserve 15 upper-major APU units and 16 of the final 24 APU units when future institutional awards are added."
+  ],
+  "resolvedLedgerReview": [
+    {
+      "sourceId": "apu-campus-business-courses",
+      "status": "captured-and-bound",
+      "finding": "All twenty selected business course identities and three-credit quantities are in the current business course capture. ECON 251 requires MATH 110 or MATH 165 with C\u2212 or better, or ALEKS 60; the baseline retains MATH 110. ACCT 331 requires ACCT 121, which remains in the baseline."
+    },
+    {
+      "sourceId": "apu-campus-spanish",
+      "status": "captured-and-bound",
+      "finding": "SPAN 101 and SPAN 102 are each three credits; both remain named in the full-Core baseline."
+    }
+  ],
+  "examCoverageReview": "exam-coverage-review.json"
+}

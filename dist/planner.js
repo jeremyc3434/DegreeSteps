@@ -35,6 +35,49 @@
   const isUniversity = row => row.option && row.option.provider === 'University';
   const hasInstitutionalCredit = row => isUniversity(row) && !row.institutionUnknown;
   const creditSystem = p => p.creditSystem || 'semester';
+  const hasFourYearMinimum = program => Object.prototype.hasOwnProperty.call(program, 'fourYearInstitutionMinCredits');
+  const includesReceivingFourYearInstitution = program => program.fourYearInstitutionMinimumIncludesReceivingInstitution === true || program.fourYearInstitutionMinimumIncludesTiffin === true;
+  function universityEvidence(program, ids) {
+    if (!Array.isArray(ids) || !ids.length || new Set(ids).size !== ids.length) return false;
+    return ids.every(id => {
+      const matches = (program.sources || []).filter(source => typeof id === 'string' && id.trim() === id && id && source.id === id);
+      if (matches.length !== 1 || ![matches[0].kind, matches[0].type].includes('university')) return false;
+      try {const url = new URL(matches[0].url); return url.protocol === 'https:' && !url.username && !url.password;} catch {return false;}
+    });
+  }
+  function fourYearInstitutionMinimum(program) {
+    if (!hasFourYearMinimum(program)) return 0;
+    const minimum = program.fourYearInstitutionMinCredits, policy = program.policyEvidence?.fourYearInstitutionMinCredits;
+    const current = program.fourYearInstitutionMinimumIncludesReceivingInstitution, legacy = program.fourYearInstitutionMinimumIncludesTiffin;
+    if (!finite(minimum) || minimum < 0 || !finite(program.totalCredits) || minimum > program.totalCredits ||
+        typeof current !== 'boolean' && typeof legacy !== 'boolean' ||
+        current !== undefined && typeof current !== 'boolean' || legacy !== undefined && typeof legacy !== 'boolean' ||
+        current !== undefined && legacy !== undefined && current !== legacy ||
+        !policy || !finite(policy.value) || !near(policy.value, minimum) || policy.creditSystem !== creditSystem(program) || !universityEvidence(program, policy.sourceIds)) return null;
+    return minimum;
+  }
+  const sourceInstitutionIdentity = option => {
+    const issuer = option?.sourceInstitution;
+    return issuer && typeof issuer === 'object' && !Array.isArray(issuer) ? [issuer.name ?? null, issuer.type ?? null, issuer.accreditation ?? null, issuer.reviewStatus ?? null, issuer.sourceIds ?? null] : issuer ?? null;
+  };
+  const copyOption = option => Object.assign({}, option, option.sourceInstitution && typeof option.sourceInstitution === 'object' ? {sourceInstitution:JSON.parse(JSON.stringify(option.sourceInstitution))} : {});
+  function hasFourYearInstitutionCredit(program, row) {
+    if (!hasFourYearMinimum(program) || !row.option || row.unknownProvenance || row.institutionUnknown) return false;
+    const requirement = (program.requirements || []).find(requirement => requirement.id === row.requirementId);
+    const option = (requirement?.options || []).find(option => option.id === row.option.id && option.provider === row.option.provider && option.code === row.option.code);
+    if (!option || !['published', 'conditional'].includes(option.evidence)) return false;
+    if (hasInstitutionalCredit(row)) return includesReceivingFourYearInstitution(program);
+    // Course level and a generic institutional origin do not establish the
+    // original issuing institution's type. Use only its reviewed source facts.
+    const issuer = option.sourceInstitution, origin = String(option.creditOrigin || option.sourceType || '').toLowerCase().replace(/[\s_]/g, '-');
+    return !['Sophia', 'Study.com', 'CLEP', 'DSST', 'Saylor', 'StraighterLine'].includes(option.provider) &&
+      ['institutional', 'institutional-credit', 'college', 'college-issued', 'regionally-accredited', 'university'].includes(origin) &&
+      issuer?.type === 'four-year' && issuer.accreditation === 'accredited' && issuer.reviewStatus === 'reviewed' &&
+      typeof issuer.name === 'string' && Boolean(issuer.name.trim()) && universityEvidence(program, issuer.sourceIds) &&
+      finite(option.sourceCredits) && option.sourceCredits > 0 && option.sourceCredits + 0.001 >= row.credits &&
+      option.sourceCreditSystem === creditSystem(program) && option.creditSystem === creditSystem(program) &&
+      (!option.bundleId || finite(option.bundleCredits) && option.bundleCredits <= option.sourceCredits + 0.001) && option.sourceCreditStatus !== 'unknown';
+  }
   const comparableTimingCache = new WeakMap();
   const tuitionAssumptionsCache = new WeakMap();
   const coursePurchaseReviewCache = new WeakMap();
@@ -416,7 +459,7 @@
 
   function availableOptions(program, requirementId, input) {
     const requirement = (program.requirements || []).find(requirement => requirement.id === requirementId);
-    return requirement ? optionsFor(program, requirement, normalizedInput(input)).map(option => Object.assign({}, option)) : [];
+    return requirement ? optionsFor(program, requirement, normalizedInput(input)).map(copyOption) : [];
   }
 
   function makeRow(req, option, status = 'planned', program, suppliedPolicy) {
@@ -425,7 +468,7 @@
     return {
       requirementId: req.id, code: req.code, title: req.title, credits: derived || variable ? option ? option.credits : 0 : reqCredits(req), category: req.category,
       ...(derived || variable ? {nativeRequirementCredits:reqCredits(req),...(derived ? {creditBalanceDerived:true} : {})} : {}),
-      subgroup: req.subgroup || req.group || null, option: option ? Object.assign({}, option) : null, status,
+      subgroup: req.subgroup || req.group || null, option: option ? copyOption(option) : null, status,
       selectionRequired: Boolean(req.selectionRequired || (option && option.selectionRequired)),
       institutional: Boolean(option && option.provider === 'University'), upper: Boolean(option && option.upper),
       conditions: option && option.conditions ? [...option.conditions] : [], sourceIds: option && option.sourceIds ? [...option.sourceIds] : [],
@@ -448,7 +491,8 @@
       alternative: sum(available.filter(row => isAlternative(row.option) || row.unknownProvenance), row => row.credits),
       institutional: sum(available.filter(hasInstitutionalCredit), row => row.credits),
       upper: sum(available.filter(row => row.upper), row => row.credits),
-      majorInstitutional: sum(available.filter(row => row.category === 'major' && hasInstitutionalCredit(row)), row => row.credits)
+      majorInstitutional: sum(available.filter(row => row.category === 'major' && hasInstitutionalCredit(row)), row => row.credits),
+      ...(hasFourYearMinimum(program) ? {fourYearInstitutional:sum(available.filter(row => hasFourYearInstitutionCredit(program, row)), row => row.credits)} : {})
     };
   }
 
@@ -639,6 +683,11 @@
     const institutionMinimum = institutionResidencyMinimum(program);
     if (institutionMinimum === null) errors.push({code:'institution_residency_policy',message:'The institutional residency rule needs a source-bound credit calculation.'});
     else if (t.institutional + 0.001 < institutionMinimum) errors.push({ code: 'institution_residency', message: program.residencyPolicy ? 'This route needs at least ' + institutionMinimum + ' university competency units to meet the ' + (program.residencyPolicy.interpretationStatus === 'verified-additional-capstone' ? 'published degree-fraction-plus-capstone rule.' : 'conservative capstone-exclusion calculation.') : 'At least ' + institutionMinimum + ' credits must be earned through the university.' });
+    if (hasFourYearMinimum(program)) {
+      const fourYearMinimum = fourYearInstitutionMinimum(program);
+      if (fourYearMinimum === null) errors.push({code:'four_year_institution_policy',message:'The four-year institution minimum needs its reviewed university policy, exact credit units and receiving-institution treatment.'});
+      else if (t.fourYearInstitutional + 0.001 < fourYearMinimum) errors.push({code:'four_year_institution_minimum',message:'At least ' + fourYearMinimum + ' credits must come from accredited four-year institutions; only ' + t.fourYearInstitutional + ' credits have qualifying original-issuer evidence.'});
+    }
     const majorMinimum = majorResidencyMinimum(program);
     if (majorMinimum === null) errors.push({ code: 'major_residency_policy', message: 'Confirm the major-residency policy values. Any fraction needs its positive major-credit basis within the degree total; an absolute minimum must be a nonnegative number.' });
     else if (t.majorInstitutional + 0.001 < majorMinimum) errors.push({ code: 'major_residency', message: 'At least ' + majorMinimum + ' major credits must be earned through the university in this model.' });
@@ -867,6 +916,8 @@
     const externalLimit = finite(program.externalMaxCredits) ? program.externalMaxCredits : Infinity;
     const alternativeLimit = finite(program.alternativeMaxCredits) ? program.alternativeMaxCredits : Infinity;
     const institutionMinimum = institutionResidencyMinimum(program) ?? Infinity, majorMinimum = majorResidencyMinimum(program) ?? Infinity;
+    const fourYearEnabled = hasFourYearMinimum(program), fourYearMinimum = fourYearInstitutionMinimum(program) ?? Infinity;
+    const groupStart = fourYearEnabled ? 7 : 6;
     const externalMinimum = number(program.appliedTransferWaiver?.minimumQualifyingTransferCredits);
     const units = base.filter(row => row.credits > 0).map(row => row.credits * 1000);
     const gcd = (a, b) => b ? gcd(b, a % b) : a;
@@ -881,6 +932,7 @@
       return [filled && !institutional ? row.credits : 0, filled && (isAlternative(row.option) || row.unknownProvenance) ? row.credits : 0,
         institutional ? row.credits : 0, institutional && row.category === 'major' ? row.credits : 0,
         filled && row.upper ? row.credits : 0, row.status === 'planned' && institutional ? row.credits : 0,
+        ...(fourYearEnabled ? [hasFourYearInstitutionCredit(program, row) ? row.credits : 0] : []),
         ...groups.map(group => group.valid && filled && row.upper && group.names.includes(row.subgroup) ? row.credits : 0)];
     };
     const metaFor = row => {
@@ -910,9 +962,11 @@
     allMenus.flat().forEach(meta => { if (meta.source) frequencies.set(meta.source, (frequencies.get(meta.source) || 0) + 1); });
     decisions.sort((a, b) => a.choices.length - b.choices.length || Math.max(0, ...b.choices.map(meta => frequencies.get(meta.source) || 0)) - Math.max(0, ...a.choices.map(meta => frequencies.get(meta.source) || 0)) || a.index - b.index);
     for (const decision of decisions) decision.choices.sort((a, b) => Number(b.row.option?.id === initial[decision.index].option?.id) - Number(a.row.option?.id === initial[decision.index].option?.id) || b.parts[0] - a.parts[0]);
-    const dimensions = 6 + groups.length, count = decisions.length;
+    const dimensions = groupStart + groups.length, count = decisions.length;
     const minimum = Array.from({ length: count + 1 }, () => Array(dimensions).fill(0));
     const maximum = Array.from({ length: count + 1 }, () => Array(dimensions).fill(0));
+    const maximumExternalFourYear = Array(count + 1).fill(0);
+    if (fourYearEnabled) for (let depth = count - 1; depth >= 0; depth--) maximumExternalFourYear[depth] = maximumExternalFourYear[depth + 1] + Math.max(...decisions[depth].choices.map(meta => hasInstitutionalCredit(meta.row) ? 0 : meta.parts[6]));
     for (let depth = count - 1; depth >= 0; depth--) for (let part = 0; part < dimensions; part++) {
       minimum[depth][part] = minimum[depth + 1][part] + Math.min(...decisions[depth].choices.map(meta => meta.parts[part]));
       maximum[depth][part] = maximum[depth + 1][part] + Math.max(...decisions[depth].choices.map(meta => meta.parts[part]));
@@ -987,11 +1041,13 @@
       const low = minimum[depth], high = maximum[depth];
       if (current[0] + low[0] > externalLimit + 0.001 + pruningTolerance || current[1] + low[1] > alternativeLimit + 0.001 + pruningTolerance || current[2] + high[2] + 0.001 + pruningTolerance < institutionMinimum || current[3] + high[3] + 0.001 + pruningTolerance < majorMinimum || current[4] + high[4] + 0.001 + pruningTolerance < number(program.upperMinCredits)) return null;
       if (current[0] + high[0] + 0.001 + pruningTolerance < externalMinimum) return null;
-      for (let group = 0; group < groups.length; group++) if (current[6 + group] + high[6 + group] + 0.001 + pruningTolerance < number(groups[group].credits)) return null;
+      if (fourYearEnabled && current[6] + high[6] + 0.001 + pruningTolerance < fourYearMinimum) return null;
+      for (let group = 0; group < groups.length; group++) if (current[groupStart + group] + high[groupStart + group] + 0.001 + pruningTolerance < number(groups[group].credits)) return null;
       // Validation accepts a 0.001-credit policy tolerance. Relax by exactly
       // that amount, then use the ledger's credit lattice when available; a
       // bound must never reject an award accepted by the academic validator.
-      const minInstitutional = snapUp(Math.max(current[2] + low[2], institutionMinimum - 0.001, majorMinimum - 0.001, eligibleCredits - externalLimit - 0.001));
+      const fourYearReceivingFloor = fourYearEnabled && includesReceivingFourYearInstitution(program) ? fourYearMinimum - (current[6] - current[2] + maximumExternalFourYear[depth]) : 0;
+      const minInstitutional = snapUp(Math.max(current[2] + low[2], institutionMinimum - 0.001, majorMinimum - 0.001, fourYearReceivingFloor - 0.001, eligibleCredits - externalLimit - 0.001));
       const maxExternal = snapDown(Math.min(current[0] + high[0], externalLimit + 0.001, eligibleCredits - minInstitutional));
       const minUniversity = snapUp(Math.max(current[5] + low[5], minInstitutional - nonplannedInstitutional, 0));
       let universityLower = universityRate > 0 ? minUniversity * universityRate : minUniversity > 0 && tuition.sourceBound && subscription && subscriptionTerms ? Number(pricing.amount) * subscriptionTerms : 0;
@@ -1436,7 +1492,7 @@
       const canonical = requirement && (requirement.options || []).find(option => row.option && option.id === row.option.id && option.provider === row.option.provider && option.code === row.option.code);
       if (!['planned', 'reported', 'confirmed', 'unresolved'].includes(row.status)) errors.push({ code: 'invalid_status', message: 'The requirement has an unknown completion state.', requirementId: row.requirementId });
       if (requirement && (row.category !== requirement.category || (row.subgroup || null) !== (requirement.subgroup || requirement.group || null))) errors.push({ code: 'requirement_classification', message: 'The requirement category or subgroup differs from the reviewed catalog ledger.', requirementId: row.requirementId });
-      const academicIdentity = option => ['creditSystem', 'sourceCreditSystem', 'sourceCredits', 'sourceUpper', 'creditOrigin', 'sourceType', 'bundleId', 'bundleCredits'].map(field => option[field] ?? null);
+      const academicIdentity = option => [...['creditSystem', 'sourceCreditSystem', 'sourceCredits', 'sourceUpper', 'creditOrigin', 'sourceType', 'bundleId', 'bundleCredits'].map(field => option[field] ?? null), ...(hasFourYearMinimum(program) ? [sourceInstitutionIdentity(option)] : [])];
       if (canonical && (!near(number(canonical.credits), number(row.option.credits)) || Boolean(canonical.upper) !== Boolean(row.option.upper) || JSON.stringify(canonical.sourceIds || []) !== JSON.stringify(row.option.sourceIds || []) || JSON.stringify(academicIdentity(canonical)) !== JSON.stringify(academicIdentity(row.option)))) errors.push({ code: 'mapping_tampered', message: 'The selected award amount, level, source type, source quantity, bundle or evidence differs from its reviewed mapping.', requirementId: row.requirementId });
       if (creditBalancePolicy(program) && canonical && JSON.stringify(row.sourceIds || []) !== JSON.stringify(canonical.sourceIds || [])) errors.push({code:'mapping_tampered',message:'The row evidence must retain its reviewed source identities.',requirementId:row.requirementId});
       if (requirement && number(row.minimumCompletedCredits) !== number(requirement.minimumCompletedCredits)) errors.push({code:'prerequisite_tampered', message:'The completed-credit prerequisite differs from the reviewed requirement.', requirementId:row.requirementId});
@@ -1455,7 +1511,7 @@
     if (program.appliedTransferWaiver) errors.push({ code: 'waiver_confirmation', message: 'The university must confirm the transfer-triggered waiver, the qualifying approved transfer total, and degree applicability of its replacement elective credits before this waiver scenario is actionable.' });
     const unresolved = unresolvedItems(program,plan.rows); errors.push(...unresolved.errors);
     const policies = policyIssues(program); errors.push(...policies);
-    return { valid: !errors.length, academicCountsValid: !academic.length, policyChecksComplete:!policies.length && !academic.some(error => ['major_residency_policy','institution_residency_policy'].includes(error.code)), errors, warnings, researchNotes:unresolved.researchNotes, personalTasks:unresolved.personalTasks, resolvedNotes:unresolved.resolvedNotes };
+    return { valid: !errors.length, academicCountsValid: !academic.length, policyChecksComplete:!policies.length && !academic.some(error => ['major_residency_policy','institution_residency_policy','four_year_institution_policy'].includes(error.code)), errors, warnings, researchNotes:unresolved.researchNotes, personalTasks:unresolved.personalTasks, resolvedNotes:unresolved.resolvedNotes };
   }
 
   function nextActions(program, plan) {

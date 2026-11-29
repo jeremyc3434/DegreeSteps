@@ -1,0 +1,80 @@
+{
+  "kind": "cumberlands-campus-graduation-allocation-gap",
+  "version": 1,
+  "checkedOn": "2026-11-29",
+  "school": "cumberlands",
+  "programScope": "2026-2027 Bachelor of Science in Business Administration, on-campus undergraduate program in Williamsburg, Kentucky",
+  "status": "needs-current-receiving-university-degree-requirements",
+  "publicationAllowed": false,
+  "campusObligationsReceipt": "content/pathway-kits/cumberlands/reviews/cumberlands-campus-graduation-obligations-2026-11-29.json",
+  "finalResearchOutcome": "The current business and general-education pages still reconcile 76 credits only. Current university service and UC Engage rules are now fully captured and quoted, but do not establish the remaining 44-credit allocation. Keep the school research-only until current degree requirements and receiving awards resolve these gaps.",
+  "calculation": {
+    "publishedDegreeMinimum": 120,
+    "publishedBusinessCore": 24,
+    "publishedMajorFoundation": 9,
+    "publishedMajorUpperElectives": 6,
+    "publishedBachelorGeneralEducation": 37,
+    "distinctKnownComponents": 76,
+    "unresolvedAllocation": 44,
+    "creditSystem": "semester",
+    "basis": "The research selections use distinct GE culture/social courses instead of reusing major-required BADM 138 or BADM 133. No unverified double-counting changes the 76-credit reconciliation."
+  },
+  "currentPrimaryEvidence": [
+    {"sourceId":"cumberlands-campus-business-program-2026-11-29","capture":"content/source-captures/cumberlands-campus-2026-11-29/3e2257a3b01f78d5.txt","supports":"120-credit bachelor minimum; 24-credit core; 9-credit foundation; 6 credits of 300/400-level BADM electives; MATH 132 prerequisite to BADM 300. The page explicitly says it covers program-specific requirements, not all graduation credits."},
+    {"sourceId":"cumberlands-campus-general-education-2026-11-29","capture":"content/source-captures/cumberlands-campus-2026-11-29/5784e865cd4cdf4c.txt","supports":"Bachelor's 37-credit GE for new full-time undergraduates in the current term; Christian Faith choice restriction; different-department restrictions in Aesthetic Appreciation and Social and Professional Awareness."},
+    {"sourceId":"cumberlands-campus-transfer-2026-11-29","capture":"content/source-captures/cumberlands-campus-2026-11-29/7ba65bcf1d162b2c.txt","supports":"75 percent overall transfer maximum explicitly for campus and online; at least 25 percent university coursework; one-third of major/minor course requirements at UC for junior/senior transfer entrants, subject to department rules."}
+  ],
+  "actionableSourceRequests": [
+    {
+      "id":"current-campus-business-completion-ledger",
+      "requiredArtifact":"The university's 2026-2027 BS Business Administration planned program, degree-audit template, semester plan, or equivalent complete undergraduate graduation requirements applying to campus transfer students.",
+      "requiredFacts":["Reconcile every credit after the 39-credit major and 37-credit GE within the 120-credit minimum.","Specify whether a minor, second major, concentration or restricted-elective block is required; state allowed subjects, minimum credits, overlap and level restrictions.","Identify any orientation, convocation, community-service or other degree obligations, their credits and transfer-entry exemptions.","State the degree-wide upper-level total, grade minimums and exact institutional/major/minor residency.","Give a valid named university baseline for the remaining allocation; a bare 44-credit free-elective assumption is insufficient."],
+      "authoritativePublicLocations":["https://catalog.ucumberlands.edu/content.php?catoid=13&navoid=423","https://catalog.ucumberlands.edu/preview_program.php?catoid=13&poid=2604&returnto=428"],
+      "accessObserved":"Both exact current catalog locations returned HTTP 403 through native web and the central origin capture. The catalog index's archives link redirects to university Microsoft authentication.",
+      "contactStatus":"No university contact or external message sent. This is an internal evidence request."
+    },
+    {
+      "id":"university-provider-award-confirmation",
+      "requiredArtifact":"Exact university-maintained TES or registrar equivalency rows for the campus BS and applicable catalog, together with provider/nontraditional credit policy.",
+      "authoritativePublicLocation":"https://tes.collegesource.com/publicview/TES_publicview01.aspx?aid=91480d7a-c5c6-4306-b5e3-48dc63860ced&rid=472cc93f-988f-4de0-884b-5d7ae231436e",
+      "requiredFacts":["Resolve each provider table's receiving 3-credit label versus its 4.5 Credits cell without an assumed conversion.","Confirm original provider identities, receiving semester awards, upper-level treatment, applicability to the campus BS, shared alternative-credit cap, passing grades and after-enrollment restrictions."],
+      "priorityMajorReceivingCodes":["BADM 133","BADM 300","BADM 313","BADM 331","BADM 333","BADM 334"],
+      "accessObserved":"The university transfer page links this TES view. Both native web and the central normal origin fetch returned HTTP 403."
+    },
+    {
+      "id":"two-term-campus-finish-sequence",
+      "requiredArtifact":"Official campus offerings or course rotation, together with prerequisites and capstone eligibility, covering every course remaining after an approved transfer evaluation.",
+      "requiredFacts":["Demonstrate actual availability and prerequisite order in two campus terms.","Keep university-only and major/minor residency obligations satisfied.","Do not derive one-year completion solely from the 90-credit overall transfer ceiling."],
+      "universityPublicEntryPoints":["https://www.ucumberlands.edu/academics/registrar","https://uofcumberlands.simplesyllabus.com/"],
+      "accessObserved":"Registrar registration resources lead to MyUC/Workday. The university-linked Simple Syllabus public root has no readable native-rendered lines. No complete public business course rotation found."
+    }
+  ],
+  "reviewedAlternatives": [
+    {
+      "url":"https://www.ucumberlands.edu/admissions/transfer-students/kctcs-transfer-partnership",
+      "result":"Current university page lists Accounting, Criminal Justice, Education and Information Technology academic plans, with SharePoint links. No Business Administration completion plan is listed. The generic 75 percent transfer policy does not allocate degree credits."
+    },
+    {
+      "url":"https://www.ucumberlands.edu/news/cumberlands-and-kctcs-strengthen-partnership-simplify-transfer-process",
+      "dated":"2026-11-10",
+      "result":"Latest partnership update changes transcript retrieval costs/processes. It supplies no business curriculum or graduation allocation."
+    },
+    {
+      "url":"https://www.ctcd.edu/sites/ctcd/assets/File/Faculty%26Staff/IACS/Crosswalks/univ-of-the-cumberlands/cumberlands-business-admin.pdf",
+      "result":"Official sending-college crosswalk explicitly covers AAS Business Management to ONLINE BAS Business Administration. It uses a 21-credit business core, older integrated-studies GE and a different completion layout. Its 15 restricted-elective provision and 120-credit total cannot be transplanted into the current campus BS."
+    },
+    {
+      "url":"https://www.pstcc.edu/transfer/",
+      "result":"The current Pellissippi transfer hub lists a generic Cumberlands transfer guide and an IT articulation agreement. Its business pathway agreements elsewhere on the page belong to Bellevue, not Cumberlands."
+    },
+    {
+      "url":"https://www.ucumberlands.edu/student-life/student-services",
+      "result":"The current university student-handbook link redirects to Microsoft authentication; its contents are not assumed."
+    },
+    {
+      "url":"https://studyres.com/doc/15986139/undergraduate-catalog---university-of-the-cumberlands",
+      "result":"Historical third-party catalog mirror requires 128 credits and differs from the current 120-credit degree. It is not current primary evidence and supplies no applied policy values."
+    }
+  ],
+  "requiredPublicationResult": "Keep the school as research-only until a complete current degree ledger and valid outside awards pass the existing factory and campus scheduling checks."
+}

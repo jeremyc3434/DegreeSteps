@@ -1,0 +1,75 @@
+{
+  "kind": "campus-pathway-build-receipt",
+  "version": 1,
+  "checkedOn": "2026-11-29",
+  "modelId": "curriculum-azusa-pacific-business-management-bs-campus",
+  "requirements": 40,
+  "credits": 120,
+  "documentedOutsideCredits": 27,
+  "capturedPrimarySources": [
+    {
+      "id": "apu-campus-major",
+      "capture": "content/source-captures/azusa-pacific-campus-2026-11-29/0de29793fdb1942b.txt",
+      "sha256": "0de29793fdb1942bc7856f110c3fa328e069cbb844144637f11f1768def4ec2a"
+    },
+    {
+      "id": "apu-campus-business-courses",
+      "capture": "content/source-captures/azusa-pacific-campus-2026-11-29/978be6ae856668e5.txt",
+      "sha256": "978be6ae856668e549c19be99e1c6b23fd8f032a6a39a5203e3d70fbf6856211"
+    },
+    {
+      "id": "apu-campus-ge",
+      "capture": "content/source-captures/azusa-pacific-campus-2026-11-29/f1d308113c0766b8.txt",
+      "sha256": "f1d308113c0766b875e73e3b4bd55e9d1387eb2f6204ca2991d645215cadadca"
+    },
+    {
+      "id": "apu-campus-clep",
+      "capture": "content/source-captures/azusa-pacific-campus-2026-11-29/a1d07539a238cece.txt",
+      "sha256": "a1d07539a238cece416a74b727e2d60a771ef9d3a7ac1c76a3c196f5155f176c"
+    },
+    {
+      "id": "apu-campus-dsst",
+      "capture": "content/source-captures/azusa-pacific-campus-2026-11-29/2aab105206222572.txt",
+      "sha256": "2aab105206222572b1ec1221eaa32cb3e063b5ac34d395587bffdc90c336b164"
+    },
+    {
+      "id": "apu-campus-graduation",
+      "capture": "content/source-captures/azusa-pacific-campus-2026-11-29/ff3038cb6721bb1a.txt",
+      "sha256": "ff3038cb6721bb1a06284d661e099c5e007e0c43fd8163b1ba7abb435778229b"
+    },
+    {
+      "id": "apu-campus-transfer",
+      "capture": "content/source-captures/azusa-pacific-campus-2026-11-29/b21c959bc8bf025c.txt",
+      "sha256": "b21c959bc8bf025cb2e793a07276379201209a989554b4a73399c7517907f635"
+    },
+    {
+      "id": "apu-campus-exams",
+      "capture": "content/source-captures/azusa-pacific-campus-2026-11-29/2f6df17289154c1f.txt",
+      "sha256": "2f6df17289154c1f761dbe618290963e554ef64682b9bf5220ca778d41f99beb"
+    },
+    {
+      "id": "apu-campus-spanish",
+      "capture": "content/source-captures/azusa-pacific-campus-2026-11-29/8f156614c6d5d0a7.txt",
+      "sha256": "8f156614c6d5d0a7016346aa66dd3aa715ea118fbc16990ff64c668ab155cdd1"
+    },
+    {
+      "id": "apu-campus-identity",
+      "capture": "content/source-captures/azusa-pacific-campus-2026-11-29/7410c7bbc9f77358.txt",
+      "sha256": "7410c7bbc9f7735820765bc3d9c1d2a6fe23110a2700761ee2586e900b6bb4e2"
+    }
+  ],
+  "factoryVerify": {
+    "errors": 0,
+    "warnings": 0,
+    "candidates": 1
+  },
+  "targetedTests": "node --test scripts/apu-campus-baseline.test.mjs scripts/cbu-campus-baseline.test.mjs",
+  "targetedTestsPassed": true,
+  "publication": {
+    "status": "held",
+    "minimumOutsideFraction": 0.5,
+    "thresholdRelaxed": false,
+    "publishTargetDeclared": false
+  },
+  "notes": "Reviewed complete named university ledger with current exact outside options only. See research-gaps.json for unresolved receiving maps, personal prerequisite eligibility and calendar limitations. No unsupported publication, college contact or paid AI."
+}

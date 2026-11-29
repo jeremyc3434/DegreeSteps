@@ -57,7 +57,7 @@ const BUCKET=/\b(electives?|transfer|general education|gen\.? ?ed\.?|categor(y|i
  * Classifies verbatim receiving text. Returns {kind:'course', code, title, qualifiers} for exactly one named receiving
  * course, else {kind:'candidate', reason}. Never guesses: anything with a choice, a bucket word or no code is a candidate.
  */
-export function classifyReceiving(text,{aliases=[]}={}){
+export function classifyReceiving(text,{aliases=[],awardCredits,awardCreditSystem}={}){
   const raw=String(text||'').trim();
   if(!raw)return {kind:'candidate',reason:'no-receiving-course'};
   if(/\/\/|\s\|\s|\bor\b|;/i.test(raw))return {kind:'candidate',reason:'choice-or-multiple'};
@@ -75,8 +75,14 @@ export function classifyReceiving(text,{aliases=[]}={}){
   if(BUCKET.test(title||'')||BUCKET.test(raw.replace(/\([^()]*\)/g,''))||qualifiers.some(q=>BUCKET.test(q)))return {kind:'candidate',reason:'elective-or-category'};
   // A second course code ("ACCT100 … /ACCT105", "BUS 215/FIN 215", a requisite note) means more than one course is involved.
   if([title||'',...qualifiers].some(part=>new RegExp(CODE).test(part)))return {kind:'candidate',reason:'choice-or-multiple'};
-  // A qualifier with a number ("5 Qtr Credits", "Upper Level, 6 Qtr Credits") states a quantity that may differ from the listed award.
-  if(qualifiers.some(q=>/\d/.test(q)))return {kind:'candidate',reason:'quantity-qualifier'};
+  // A redundant credit label is safe only after it agrees with this row's
+  // separately established receiving quantity and units. Complex restrictions
+  // and conflicting quantities stay candidates; course numbering gives no level.
+  const creditLabel=/^(\d+(?:\.\d+)?)\s+(?:(semester|sem|quarter|qtr)\s+)?(?:credits?|credit\s+hours?|hours?)$/i;
+  if(qualifiers.filter(q=>/\d/.test(q)).some(q=>{
+    const label=creditLabel.exec(q),units=label?.[2]?headerUnits(label[2]):null;
+    return !label||!Number.isFinite(awardCredits)||awardCredits<=0||!creditSystems.includes(awardCreditSystem)||Math.abs(Number(label[1])-awardCredits)>=EPS||units!==null&&units!==awardCreditSystem;
+  }))return {kind:'candidate',reason:'quantity-qualifier'};
   // "SCI 201 (Unlocking the Secrets of Science)": a lone parenthetical after a bare code is the course title, not a restriction.
   if(!title&&qualifiers.length===1&&!/\b(only|no|not|credit|level|division|lab|lecture|requisite)\b/i.test(qualifiers[0])){title=qualifiers.pop();}
   if(aliases.some(a=>a.replace(/[ -]/g,'').toUpperCase()===code.replace(/[ -]/g,'').toUpperCase()))return {kind:'candidate',reason:'sophia-own-course-code'};
@@ -111,7 +117,7 @@ export function buildRows(parsed,{school,schoolName,partner,creditSystem,sophia,
       if(!quote){report.skipped.push({code,title:row.sophiaTitle,reason:'row text not found in the capture'});continue;}
       if(!(row.credits>0)){report.skipped.push({code,title:row.sophiaTitle,reason:'no credit quantity listed'});continue;}
       const units=rowUnits(row,course.sourceCredits);
-      let verdict=variants.length>1?{kind:'candidate',reason:'conflicting-rows-for-one-course'}:classifyReceiving(row.receiving,{aliases:list(course.codeAliases)});
+      let verdict=variants.length>1?{kind:'candidate',reason:'conflicting-rows-for-one-course'}:classifyReceiving(row.receiving,{aliases:list(course.codeAliases),awardCredits:row.credits,awardCreditSystem:units});
       if(verdict.kind==='course'&&!units)verdict={kind:'candidate',reason:'award-units-unstated'};
       if(verdict.kind==='course'&&units!==creditSystem)verdict={kind:'candidate',reason:'award-units-differ-from-school'};
       const base={provider:'Sophia',code,credits:row.credits,creditSystem:units||'semester',sourceIds:[sourceId],evidence:'conditional',evidenceType:IMPORT_EVIDENCE_TYPE,creditOrigin:'alternative',sourceType:'alternative',conditionIds:[CONDITION_ID],mappingChecked:checked,mappingReviewId:reviewIdFor(partner),quotes:[{sourceId,text:quote}],scope:{all:true}};

@@ -1,0 +1,55 @@
+{
+  "kind": "campus-pathway-build-receipt",
+  "version": 1,
+  "checkedOn": "2026-11-29",
+  "modelId": "curriculum-california-baptist-business-administration-management-bs-campus",
+  "requirements": 42,
+  "credits": 124,
+  "documentedOutsideCredits": 0,
+  "capturedPrimarySources": [
+    {
+      "id": "cbu-campus-major",
+      "capture": "content/source-captures/california-baptist-campus-2026-11-29/0331e883add126c8.txt",
+      "sha256": "0331e883add126c889c15ed2a33abec2979de97b82e220908f25f1c5825f3f30"
+    },
+    {
+      "id": "cbu-campus-ge",
+      "capture": "content/source-captures/california-baptist-campus-2026-11-29/543ea596ed908ad2.txt",
+      "sha256": "543ea596ed908ad2f9567ca62efe76a33062fa1208aaf3ad0b6e6bef1247ec93"
+    },
+    {
+      "id": "cbu-campus-graduation",
+      "capture": "content/source-captures/california-baptist-campus-2026-11-29/6d53ca47b9ccba14.txt",
+      "sha256": "6d53ca47b9ccba145461b35a155524aba9974cc4ae4d8b885d8fff8c6734c74b"
+    },
+    {
+      "id": "cbu-campus-transfer",
+      "capture": "content/source-captures/california-baptist-campus-2026-11-29/083e463c30387437.txt",
+      "sha256": "083e463c30387437c477ef46cf4a8d2c961b81191afd515d6b0af80781a866a1"
+    },
+    {
+      "id": "cbu-campus-approved-ge",
+      "capture": "content/source-captures/california-baptist-campus-2026-11-29/63669c349f66de2e.txt",
+      "sha256": "63669c349f66de2e1c7277730ec2b6658a590d0695544e9c081a57555b859b84"
+    },
+    {
+      "id": "cbu-campus-course-identities",
+      "capture": "content/source-captures/california-baptist-campus-2026-11-29/a20038e3c37ace4e.txt",
+      "sha256": "a20038e3c37ace4e8f14185be3bb8190433663bb085f29def0a76172978c2dd4"
+    }
+  ],
+  "factoryVerify": {
+    "errors": 0,
+    "warnings": 0,
+    "candidates": 0
+  },
+  "targetedTests": "node --test scripts/apu-campus-baseline.test.mjs scripts/cbu-campus-baseline.test.mjs",
+  "targetedTestsPassed": true,
+  "publication": {
+    "status": "held",
+    "minimumOutsideFraction": 0.5,
+    "thresholdRelaxed": false,
+    "publishTargetDeclared": false
+  },
+  "notes": "Reviewed complete named university ledger with current exact outside options only. See research-gaps.json for unresolved receiving maps, personal prerequisite eligibility and calendar limitations. No unsupported publication, college contact or paid AI."
+}

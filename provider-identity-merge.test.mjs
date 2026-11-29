@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
 import {loadKit,mergeProviderIdentity,clone,list,awardFields,kitDirs} from './scripts/pathway-factory/lib.mjs';
 import {compileOption} from './scripts/pathway-factory/compile.mjs';
 import {verifyKit} from './scripts/pathway-factory/verify.mjs';
@@ -8,6 +9,7 @@ const kit=await loadKit('content/pathway-kits/liberty');
 const course=kit.providers.get('CLEP').courses.find(course=>course.code==='CLEP-0039');
 const legacyRows=kit.equivalencies.equivalencies.filter(row=>row.provider==='CLEP'&&row.code===course.code);
 const priorMerge=(course,row)=>{const identity={...clone(course),...clone(row.identity||{})};for(const field of list(row.identityOmit))delete identity[field];return identity;};
+const existingRows=JSON.parse(await readFile(new URL('./test-support/fixtures/provider-identity-merge/nov26-existing-rows.json',import.meta.url),'utf8'));
 
 test('the four canonical Financial Accounting rows retain exact original evidence and all receiving awards',()=>{
   assert.equal(legacyRows.length,4);
@@ -65,12 +67,14 @@ test('unreviewed, mismatched, incomplete and inactive shared originals are not p
 });
 
 test('all fresh CLEP identity collisions are resolved without changing row order or other school overrides',async()=>{
-  let reviewedRows=0,normalized=0;
+  let reviewedRows=0,normalized=0;const reviewedBySchool=new Map();
   for(const dir of await kitDirs()){
     const school=await loadKit(dir),ids=school.equivalencies.equivalencies.map(row=>row.id),provider=school.providers.get('CLEP');
     for(const row of school.equivalencies.equivalencies.filter(row=>row.provider==='CLEP')){
       const original=provider?.courses.find(course=>course.code===row.code);
-      if(original?.identityReviewId!=='clep-current-independent-identities-2026-11-26')continue;
+      if(original?.identityReviewId!==existingRows.identityReviewId)continue;
+      if(!reviewedBySchool.has(school.school.id))reviewedBySchool.set(school.school.id,[]);
+      reviewedBySchool.get(school.school.id).push(row.id);
       reviewedRows++;const prior=priorMerge(original,row),identity=mergeProviderIdentity(original,row);
       if(school.school.id==='liberty'){
         normalized++;assert(original.identitySourceIds.every(id=>identity.identitySourceIds.includes(id)));
@@ -79,8 +83,14 @@ test('all fresh CLEP identity collisions are resolved without changing row order
     }
     assert.deepEqual(school.equivalencies.equivalencies.map(row=>row.id),ids);
   }
-  assert.equal(reviewedRows,62);
-  assert.equal(normalized,40);
+  // Preserve the original reviewed rows and their relative order while new
+  // school kits and new mappings extend the inventory without a global cap.
+  for(const [school,ids] of Object.entries(existingRows.schools)){
+    const retained=new Set(ids);
+    assert.deepEqual((reviewedBySchool.get(school)||[]).filter(id=>retained.has(id)),ids,school+' retains every baseline row in order');
+  }
+  assert(reviewedRows>=Object.values(existingRows.schools).reduce((count,ids)=>count+ids.length,0));
+  assert.equal(normalized,reviewedBySchool.get('liberty').length);
 });
 
 test('the verifier checks newly inherited original evidence instead of the stale row-only list',async()=>{
