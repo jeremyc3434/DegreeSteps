@@ -2,7 +2,7 @@
   "version": 1,
   "reviewedOn": "2026-11-29",
   "reviewScope": "Editorial source, calculation and student-reader review of five Research reports; not academic peer review, an individual credit evaluation or an institutional cost quote.",
-  "reviewedContentSha256": "c33fb1d620feaa3fd295fc4fae6b1af5110c26c60d9389a8138c229c37e194ed",
+  "reviewedContentSha256": "125e83e56bc71490b5bd86f8e612087ef9879ae9483b314a5452bd3d7be6d100",
   "decision": "No unresolved material factual or editorial issue found in the reviewed manifest.",
   "reportCount": 5,
   "datasetRowCount": 23,
@@ -58,7 +58,8 @@
       "The adult-return story starts with an old-school/alternative comparison and uses the 65.6 finding as context rather than leading with large population counts.",
       "The community-college story moves the separate 71.2 cohort and clock to methods, keeping its main reading path on the written degree plan.",
       "The transfer-policy story leads with APU’s 90/60 distinction and corrects the Liberty calculation to subtract the 30-credit institutional requirement.",
-      "Billing periods, source categories, hypothetical placement and unpriced expenses remain visible without making the main prose a sequence of disclaimers."
+      "Billing periods, source categories, hypothetical placement and unpriced expenses remain visible without making the main prose a sequence of disclaimers.",
+      "Browser QA found that the UMPI age and degree-holder exception paragraph lacked an inline citation. The existing official admissions source was independently reopened and the paragraph now cites umpi-yourpace-eligibility; no prose, dataset or source-record change was needed."
     ],
     "optionalRemainingPreference": "The flagship’s UMGC and New Jersey examples could follow the final purchase checklist for an even tighter narrative, but the current section has a clear purpose and does not prevent understanding."
   },
@@ -106,5 +107,20 @@
   "presentationReview": {
     "previewTitle": "Two terms at TESU, with fewer credits in each",
     "result": "The hub title accurately describes the two leading TESU rows and was already present in the exact manifest covered by this review hash."
+  },
+  "citationRepairReview": {
+    "previousReviewedContentSha256": "c33fb1d620feaa3fd295fc4fae6b1af5110c26c60d9389a8138c229c37e194ed",
+    "reviewedContentSha256": "125e83e56bc71490b5bd86f8e612087ef9879ae9483b314a5452bd3d7be6d100",
+    "reportId": "cbe-billing-periods-2026",
+    "location": "limitations[1]",
+    "change": {
+      "sourceIds": [
+        "umpi-yourpace-eligibility"
+      ]
+    },
+    "sourceUrl": "https://www.umpi.edu/yourpace/admissions-requirements/",
+    "sourceVerification": "Independently reopened November 29, 2026. The official policy supports age 20 or older at application and under-20 consideration by exception for the stated degree holders.",
+    "unchangedContentVerification": "Removing only the added citation field exactly reproduces the prior reviewed whole-manifest SHA-256. All five dataset and source-record hashes remain unchanged.",
+    "result": "The citation repair is correct; no unresolved material issue remains."
   }
 }
