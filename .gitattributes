@@ -11,4 +11,4 @@ test-support/fixtures/course-import/*.pdf binary
 content/source-captures/** -text -whitespace
 
 # Research downloads use RFC 4180 record separators.
-dist/research/data/*.csv text eol=crlf whitespace=cr-at-eol
+dist/research/data/*.csv -text whitespace=cr-at-eol
