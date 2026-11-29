@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "reviewedOn": "2026-11-29",
+  "reviewScope": "Published pricing, billing units, included fees, source selection and calculated scenarios; not an individual degree or financial-aid quote.",
+  "reports": [
+    {
+      "reportId": "thirty-credit-university-finish-costs-2026",
+      "datasetSha256": "929a33bee8d2164154430868ac45226870a4234f5ed4a4f95872ee019d752da1",
+      "sourcesSha256": "fa02ce4b7b770074308ee2d5f4c08928360c1ae01eec14ddd6e4dab2441e9514",
+      "verifiedScenarioRows": 4
+    },
+    {
+      "reportId": "cbe-billing-periods-2026",
+      "datasetSha256": "066f2f9fde6b2e902615ae978ee06f8890be91d748d83dce7123b14fddb0ea11",
+      "sourcesSha256": "200386b15a6e5e3a1de421095514fed7b57d134786c3a8ec2b4805d48d3c725b",
+      "verifiedScenarioRows": 6
+    }
+  ],
+  "sourceDecisions": [
+    {
+      "subject": "WGU Business Management",
+      "decision": "Use the current November 2026 catalog rate schedule effective October 1, 2026, corroborated by the exact Business Management program page. The general business marketing page still presents a January schedule and its later-rate link returned 404. Project Management is a separate program and is not the research scenario.",
+      "urls": [
+        "https://www.wgu.edu/about/institutional-catalog.html",
+        "https://www.wgu.edu/online-business-degrees/business-management-bachelors-program.html"
+      ]
+    },
+    {
+      "subject": "UMPI YourPace",
+      "decision": "The fee fields record charges included in the examples. No unverified graduation amount is assigned a zero price; that item is excluded. Eight-week sessions retain their own billing unit.",
+      "urls": [
+        "https://www.umpi.edu/yourpace/tuition/",
+        "https://www.umpi.edu/student-financial-services/student-accounts/tuition-a-fees/"
+      ]
+    },
+    {
+      "subject": "TESU",
+      "decision": "Apply the current automatic 9–18-credit flat-rate rule to each modeled 15-credit term; do not multiply the part-time per-credit rate by all remaining credits. Current effective-date tuition information takes precedence over a stray wording inconsistency in the general catalog fee description.",
+      "urls": [
+        "https://www.tesu.edu/tuition-financial-aid/tuition-fees/undergraduate.php"
+      ]
+    },
+    {
+      "subject": "UMass Global MyPath",
+      "decision": "Not included in this price comparison: the available pages differ in billing-period descriptions and the catalog could not be retrieved reliably enough to resolve current fees. No price or period is inferred for publication.",
+      "urls": [
+        "https://www.umassglobal.edu/academic-programs/bba-business-administration-self-paced",
+        "https://www.umassglobal.edu/tuition-and-aid/tuition",
+        "https://catalog.umassglobal.edu/tuition-fees/"
+      ]
+    }
+  ]
+}
