@@ -82,7 +82,10 @@ export function transferOpportunities(kit,program){
     const target=exact.length===1?exact[0]:null;
     if(target?.institutionalOnly)gaps.push('institutional-only-requirement');
     if(target&&row.credits!==target.credits)gaps.push('requirement-quantity-mismatch');
-    if(target&&(target.upper===true||target.upperOnly===true)&&row.extra?.upper!==true)gaps.push('receiving-level-does-not-meet-requirement');
+    // A named university course's level does not override an exact receiving
+    // award. Only an explicit upper-only restriction excludes lower credit;
+    // the existing optimizer still enforces the degree's upper-credit total.
+    if(target?.upperOnly===true&&row.extra?.upper!==true)gaps.push('receiving-level-does-not-meet-requirement');
     if((idCounts.get(row.id)||0)>1)gaps.push('duplicate-row-id');
     if((awardCounts.get(origin(row,identity)+'|'+code)||0)>1)gaps.push('duplicate-receiving-award');
     const elsewhere=unique([...(usedOrigins.get(origin(row,identity))||[])].filter(id=>id!==target?.id));

@@ -52,6 +52,21 @@ test('scope changes exclude awards rather than inventing another program, catalo
   }
 });
 
+test('an exact lower-division award can satisfy a named upper-level course without satisfying an upper-only restriction',async()=>{
+  const kit=await loadKit('content/pathway-kits/upper-iowa');
+  const program=structuredClone(kit.programs.find(program=>program.slug.includes('120')));
+  const requirement=program.requirements.find(row=>row.code==='BA 474');
+  assert.equal(requirement.upper,true);requirement.optionRows=[];
+  let lead=transferOpportunities(kit,program).omittedRequirementMatches.find(row=>row.receivingCode==='BA 474');
+  assert.ok(lead);assert.equal(lead.evidenceEligible,true);
+  const award=kit.equivalencies.equivalencies.find(row=>row.id===lead.rowId);
+  assert.equal(award.extra.upper,false);assert.equal(award.identity.sourceUpper,true);
+  requirement.upperOnly=true;
+  lead=transferOpportunities(kit,program).omittedRequirementMatches.find(row=>row.receivingCode==='BA 474');
+  assert.equal(lead.evidenceEligible,false);assert.ok(lead.heldReasons.includes('receiving-level-does-not-meet-requirement'));
+  assert.equal(award.extra.upper,false);assert.equal(award.identity.sourceUpper,true);
+});
+
 test('uncertain or contradictory credit facts remain visible with a reason and never become evidence-eligible',()=>{
   const mutations=[
     [f=>f.row.status='candidate','receiving-award-held'],
@@ -65,7 +80,7 @@ test('uncertain or contradictory credit facts remain visible with a reason and n
     [f=>f.row.credits=4,'receiving-award-exceeds-original'],
     [f=>f.program.requirements[0].institutionalOnly=true,'institutional-only-requirement'],
     [f=>f.program.requirements[0].credits=4,'requirement-quantity-mismatch'],
-    [f=>f.program.requirements[0].upper=true,'receiving-level-does-not-meet-requirement'],
+    [f=>f.program.requirements[0].upperOnly=true,'receiving-level-does-not-meet-requirement'],
     [f=>f.row.placements={business:{requirementId:'nonexistent'}},'explicit-placement-does-not-match-receiving-course'],
     [f=>f.kit.providers.clear(),'provider-identity-missing'],
     [f=>f.kit.school.sources[0].kind='article','receiving-source-kind-unsupported'],
