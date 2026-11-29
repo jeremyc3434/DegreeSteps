@@ -25,6 +25,15 @@ const number = value => typeof value === 'number' ? new Intl.NumberFormat('en-US
 const paragraph = value => typeof value === 'string' ? value : value.text;
 const hasType = (schema, type) => [].concat(schema['@type'] || []).includes(type);
 
+function measuredValue(text, value, unit) {
+  const displayed = normalized(text), amount = displayed.match(/^\$?([\d,]+(?:\.\d+)?)/);
+  assert(amount, 'A chart value is readable as a number.');
+  assert.equal(Number(amount[1].replaceAll(',', '')), Number(value.toFixed(6)), 'The visible chart value matches its declared data.');
+  if (unit === 'USD') assert(displayed.startsWith('$'), 'Money is explicitly marked as currency.');
+  else if (unit === '%' || unit === 'percent') assert(displayed.includes('%'), 'Percentage values retain their unit.');
+  else if (unit) assert(displayed.includes(unit), 'The value retains its declared unit.');
+}
+
 // Parse the delivered CSV independently of the publisher's CSV serializer.
 // Quoted commas, escaped quotes, CRLF and embedded line breaks retain their value.
 function parseCSV(input) {
@@ -224,33 +233,63 @@ async function hub(page, reports) {
   await navigate(page, '/research/');
   assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), PUBLIC + '/research/');
   assert.equal(await page.locator('main .research-report-card').count(), reports.length);
+  assert.equal(await page.locator('.step-trail').count(), 0, 'The editorial hub does not introduce a progress step bar.');
+  assert(await page.locator('main [data-no-step-trail]').count());
   for (const report of reports) {
     const card = page.locator('.research-report-card').filter({has: page.getByRole('heading', {name: report.title, exact: true})});
     assert.equal(await card.count(), 1, 'Every report is discoverable once on the hub.');
-    assert((await card.innerText()).includes(report.dataPeriod), 'A hub card identifies its actual data period.');
+    assert((await card.innerText()).includes(report.payoff || report.description), 'The card explains what the reader will get from the story.');
+    assert.equal(await card.locator('.research-card-number,.research-card-period,.research-findings').count(), 0, 'Story cards do not repeat the former metric and data-period panels.');
     assert(await card.getByRole('link', {name: report.title, exact: true}).isVisible());
   }
+  const feature = page.locator('.research-feature-story'), first = reports[0], chart = first.dataset.chart;
+  assert.equal(await feature.count(), 1, 'One story leads the hub.');
+  assert.equal(await feature.getByRole('link', {name: first.title, exact: true}).getAttribute('href'), reportPath(first));
+  assert.equal(normalized(await feature.locator('.research-feature-proof figcaption').innerText()), normalized(first.previewTitle || 'From this analysis'), 'The preview caption describes the two rows it actually shows.');
+  const series = chart.series || [{key: chart.valueKey, label: ''}], rows = feature.locator('.research-preview-row');
+  assert.equal(await rows.count(), 2 * series.length, 'The feature preview shows only two real rows.');
+  for (let rowIndex = 0; rowIndex < 2; rowIndex++) {
+    for (let seriesIndex = 0; seriesIndex < series.length; seriesIndex++) {
+      const row = first.dataset.rows[rowIndex], item = series[seriesIndex], preview = rows.nth(rowIndex * series.length + seriesIndex);
+      assert((await preview.locator('.research-preview-label').innerText()).includes(row[chart.labelKey]));
+      const unit = chart.unit || first.dataset.columns.find(column => column.key === item.key).unit || '';
+      measuredValue(await preview.locator('strong').innerText(), row[item.key], unit);
+      const overlap = await preview.evaluate(element => {
+        const bounds = selector => {
+          const range = document.createRange(); range.selectNodeContents(element.querySelector(selector));
+          return range.getBoundingClientRect();
+        };
+        const label = bounds('.research-preview-label'), value = bounds('strong');
+        return {width: Math.min(label.right, value.right) - Math.max(label.left, value.left), height: Math.min(label.bottom, value.bottom) - Math.max(label.top, value.top)};
+      });
+      assert(overlap.width <= 1 || overlap.height <= 1, 'The feature\'s label and value text must not overlap.');
+    }
+  }
+  assert.equal(await feature.locator(`a[href="${reportPath(first)}#sources"]`).count(), 1, 'The preview links its story\'s sources.');
+  assert.equal(await page.locator('.research-report-card:not(.research-feature-story) .research-feature-proof').count(), 0);
+  assert.equal(await page.locator('main a[href^="#source-"]').count(), 0, 'Hub citations do not point to missing source anchors.');
   await responsive(page, '/research/');
 }
 
 async function methodology(page) {
   await navigate(page, '/research/methodology/');
   const text = await page.locator('main').innerText();
-  for (const term of [/population/i, /data period/i, /calculation/i, /limitation/i, /correction/i]) assert.match(text, term, 'Publication standards explain their scope.');
-  const reportsLink = page.getByRole('link', {name: 'Explore research reports', exact: true});
+  for (const term of [/population|group/i, /data period/i, /calculation/i, /limitation/i, /correction/i]) assert.match(text, term, 'Publication standards explain their scope.');
+  const reportsLink = page.getByRole('link', {name: 'Back to the stories', exact: true});
   assert(await reportsLink.isVisible(), 'Publication standards return readers to the reports.');
   assert.equal(await reportsLink.getAttribute('href'), '/research/');
+  assert.equal(await page.locator('.step-trail').count(), 0);
   await responsive(page, '/research/methodology/');
 }
 
 async function reportTools(page, report, {interactive = false, device} = {}) {
   if (!report.toolLinks?.length) return;
   const tools = page.locator('#tools');
-  assert(await tools.getByRole('heading', {name: 'Explore your own tuition scenario', exact: true}).isVisible());
+  assert(await tools.getByRole('heading', {name: 'Try the numbers for yourself', exact: true}).isVisible());
   const scope = normalized(await tools.locator(':scope > p').innerText());
-  assert.match(scope, /tuition and an optional outside-course budget/i);
+  assert.match(scope, /outside-course budget.*tuition comparison/i);
   assert.match(scope, /excludes most fees/i, 'The tuition tool must not appear to reproduce the report\'s fee-inclusive totals.');
-  assert.match(scope, /assumptions can differ from this report/i, 'The report and tool retain their own program and rate assumptions.');
+  assert.match(scope, /program and rate assumptions before comparing it with this story/i, 'The story and tool retain their own program and rate assumptions.');
   assert.equal(await tools.locator('li').count(), report.toolLinks.length);
   for (const link of report.toolLinks) {
     const action = tools.getByRole('link', {name: link.label, exact: true});
@@ -320,10 +359,20 @@ async function reportContent(page, report, {downloads = false, device = 'no-js'}
   assert.equal(normalized(await page.locator('main h1').innerText()), normalized(report.title));
   assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), PUBLIC + pathname);
   const meta = page.locator('.research-header-copy');
-  assert((await meta.innerText()).includes(report.dataPeriod), 'Data period is visible next to the publication metadata.');
+  assert((await meta.innerText()).includes(report.displayDataPeriod || report.dataPeriod), 'Data period is visible next to the publication metadata.');
   assert(await meta.locator(`time[datetime="${report.publishedOn}"]`).first().isVisible());
   assert(await meta.locator('a[href^="/authors/"]').isVisible(), 'A real byline is available.');
   await reportTools(page, report, {interactive: downloads, device});
+  assert.equal(await page.locator('.research-report[data-no-step-trail]').count(), 1);
+  assert.equal(await page.locator('.step-trail').count(), 0, 'A story reads without the global step bar.');
+  assert.equal(await page.locator('.research-header .research-actions,.research-header .research-findings').count(), 0, 'The story opens with its introduction instead of action and metric panels.');
+  const story = page.locator('.research-story'), evidence = page.locator('#behind-the-numbers');
+  assert.equal(await story.count(), 1);
+  assert.equal(await story.locator('.research-story-section').count(), report.sections.length);
+  assert.equal(await story.locator('.research-pullfact').count(), 1, 'One relevant finding interrupts the prose.');
+  assert.equal(await story.locator('.research-pullfact').evaluate(element => element.previousElementSibling.id), report.sections[0].id, 'The first section establishes the story before its pull fact.');
+  assert((await story.locator('.research-pullfact').innerText()).includes(report.findings[0].label));
+  assert(await evidence.evaluate(element => Boolean(element.previousElementSibling?.classList.contains('research-story'))), 'Supporting evidence follows the complete story.');
   for (const section of report.sections) {
     const body = page.locator(`main #${section.id}`);
     assert(await body.getByRole('heading', {name: section.title, exact: true}).isVisible(), 'The report interpretation has a readable section heading.');
@@ -331,9 +380,14 @@ async function reportContent(page, report, {downloads = false, device = 'no-js'}
     for (const item of section.paragraphs) assert(text.includes(normalized(paragraph(item))), 'Every reviewed interpretation paragraph remains readable.');
   }
 
-  const chart = page.locator('#chart figure'), table = page.locator('#data table');
+  await activate(page, page.getByRole('navigation', {name: 'In this story', exact: true}).getByRole('link', {name: 'Behind the numbers', exact: true}));
+  await page.waitForURL(ORIGIN + pathname + '#behind-the-numbers');
+  const chart = evidence.locator('#chart figure'), disclosure = evidence.locator('details#data'), table = disclosure.locator('table');
+  assert.equal(await disclosure.count(), 1, 'The complete data table lives in a native disclosure.');
+  assert.equal(await disclosure.evaluate(element => element.open), false, 'The table starts closed so it does not interrupt the story.');
+  assert.equal(await table.isVisible(), false);
   assert(await chart.isVisible());
-  assert.equal(normalized(await chart.locator('figcaption h2').innerText()), normalized(dataset.chart.title));
+  assert.equal(normalized(await chart.locator('figcaption h3').innerText()), normalized(dataset.chart.title));
   assert((await chart.innerText()).includes(dataset.period), 'The chart retains its measurement period.');
   const series = dataset.chart.series || [{key: dataset.chart.valueKey, label: ''}];
   const bars = chart.locator('.research-bar-row');
@@ -342,7 +396,8 @@ async function reportContent(page, report, {downloads = false, device = 'no-js'}
     for (let seriesIndex = 0; seriesIndex < series.length; seriesIndex++) {
       const row = dataset.rows[rowIndex], item = series[seriesIndex], bar = bars.nth(rowIndex * series.length + seriesIndex);
       assert((await bar.locator('.research-bar-label').innerText()).includes(row[dataset.chart.labelKey]), 'Each bar has a readable category.');
-      assert((await bar.locator('.research-bar-value').innerText()).startsWith(number(row[item.key])), 'Each bar states its exact value as text.');
+      const unit = dataset.chart.unit || dataset.columns.find(column => column.key === item.key).unit || '';
+      measuredValue(await bar.locator('.research-bar-value').innerText(), row[item.key], unit);
       assert.equal(await bar.locator('.research-bar-track').getAttribute('aria-hidden'), 'true', 'Decorative bars do not replace the readable value.');
       const bounds = await bar.evaluate(element => {
         const textBounds = selector => {
@@ -359,8 +414,10 @@ async function reportContent(page, report, {downloads = false, device = 'no-js'}
       assert(horizontalOverlap <= 1 || verticalOverlap <= 1, 'Chart label and value text must not overlap: ' + row[dataset.chart.labelKey]);
     }
   }
-  await activate(page, chart.getByRole('link', {name: 'Read the data table', exact: true}));
+  await activate(page, chart.getByRole('link', {name: 'See the data table', exact: true}));
   await page.waitForURL(ORIGIN + pathname + '#data');
+  if (!await disclosure.evaluate(element => element.open)) await activate(page, disclosure.locator('summary'));
+  assert.equal(await disclosure.evaluate(element => element.open), true, 'Readers can open the table natively, including without JavaScript.');
   assert(await table.isVisible(), 'The semantic data table is readable without a script.');
   assert((await table.locator('caption').innerText()).includes(dataset.title));
   assert.equal(await table.locator('thead th[scope="col"]').count(), dataset.columns.length + 1);
@@ -394,6 +451,9 @@ async function reportContent(page, report, {downloads = false, device = 'no-js'}
     assert(lastColumn.x >= region.x - 1 && lastColumn.x + lastColumn.width <= region.x + region.width + 1, 'Horizontal scrolling reveals the final Sources column inside the table region.');
     await tableRegion.evaluate(element => { element.scrollLeft = 0; });
   }
+  await activate(page, disclosure.locator('summary'));
+  assert.equal(await disclosure.evaluate(element => element.open), false, 'The data table also collapses natively.');
+  assert.equal(await table.isVisible(), false);
 
   for (const [id, paragraphs] of [['methods', report.methods], ['limitations', report.limitations]]) {
     const detail = page.locator(`#${id}`);
@@ -427,7 +487,7 @@ async function reportContent(page, report, {downloads = false, device = 'no-js'}
       await download.saveAs(path.join(OUTPUT, `${device}-${download.suggestedFilename()}`));
     }
   }
-  const allReports = page.getByRole('link', {name: 'All research reports', exact: true});
+  const allReports = page.getByRole('link', {name: 'More stories', exact: true});
   assert(await allReports.isVisible(), 'The report offers an explicit return to the research hub.');
   assert.equal(await allReports.getAttribute('href'), '/research/');
   await responsive(page, pathname);
@@ -487,7 +547,7 @@ async function reportContent(page, report, {downloads = false, device = 'no-js'}
         }
         await hub(page, reports);
         if (['desktop', 'phone'].includes(device)) await page.screenshot({path: path.join(OUTPUT, `hub-${device}.png`), fullPage: true});
-        await activate(page, page.getByRole('link', {name: 'Our publication standards', exact: true}));
+        await activate(page, page.getByRole('link', {name: 'How we check the numbers', exact: true}));
         await page.waitForURL(ORIGIN + '/research/methodology/');
         await methodology(page);
         journeys++; console.log(`PASS ${device} research hub and publication standards`);

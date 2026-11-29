@@ -28,10 +28,11 @@ test('published cost data and source references match their dated review receipt
   }
 });
 
-test('the 30-credit scenarios use the flat-rate band or per-credit price that matches the stated load', () => {
+test('remaining-credit scenarios use the flat-rate band or per-credit price that matches each stated load', () => {
   assert(finish);
-  assert.equal(finish.findings[0].unit, 'for 30 university credits', 'The hub price range retains the workload it prices.');
-  assert.equal(finish.dataset.rows.length, 4);
+  assert.equal(finish.findings[0].value, '$0');
+  assert.equal(finish.findings[0].unit, 'tuition and listed fees saved');
+  assert.equal(finish.dataset.rows.length, 5);
   const tesu = comparisons.entries.find(entry => entry.id === 'tesu-standard');
   assert(tesu);
   for (const row of finish.dataset.rows) {
@@ -41,14 +42,20 @@ test('the 30-credit scenarios use the flat-rate band or per-credit price that ma
       const entry = structuredClone(tesu);
       entry.model.termRate = isNJ ? 3595 : 4652;
       entry.model.partTimeRate = isNJ ? 449 : 584;
-      const result = Cost.calculate(entry, {transferUnits:90, unitsPerTerm:15, outsideBudget:0});
-      assert.deepEqual(result.afterLoads, [15, 15]);
+      const load = row.remainingCredits / 2;
+      assert([12,15].includes(load));
+      // Financial cross-check only: 96 prior credits require an eligible source mix,
+      // and do not change the published calculator's 90-credit scenario limit.
+      entry.scenarioTransferLimit = 120 - row.remainingCredits;
+      const result = Cost.calculate(entry, {transferUnits:120-row.remainingCredits, unitsPerTerm:load, outsideBudget:0});
+      assert.deepEqual(result.afterLoads, [load, load]);
       tuition = result.afterTuition;
       assert.equal(row.standardFees, 50 + 98, 'Application and graduation audit are included once.');
-      assert.notEqual(tuition, 30 * entry.model.partTimeRate, 'The 15-credit load must receive automatic flat-rate tuition.');
+      assert.notEqual(tuition, row.remainingCredits * entry.model.partTimeRate, 'Both 12- and 15-credit loads receive automatic flat-rate tuition.');
       assert.match(row.programSchedule, /January 2027.*May 2027/);
     } else {
       assert(row.scenario.startsWith('UMGC'));
+      assert.equal(row.remainingCredits,30);
       const rate = row.scenario.includes('Maryland') ? 337 : 499;
       const result = Cost.calculate({model:{type:'per-credit', rate}, totalUnits:120, scenarioTransferLimit:90, pace:{defaultUnits:15, min:1, max:18}}, {transferUnits:90, unitsPerTerm:15, outsideBudget:0});
       tuition = result.afterTuition;
@@ -59,7 +66,12 @@ test('the 30-credit scenarios use the flat-rate band or per-credit price that ma
     assert.equal(row.modeledSubtotal, tuition + row.standardFees);
     assert(row.excludedCosts.length > 40, 'Unpriced and individual costs remain explicit.');
   }
-  assert.deepEqual(finish.dataset.rows.map(row => row.modeledSubtotal).sort((a,b) => a-b), [7338, 9452, 10660, 15520]);
+  assert.deepEqual(finish.dataset.rows.slice(0,2).map(row=>row.remainingCredits),[30,24]);
+  assert.equal(finish.dataset.rows[0].modeledSubtotal,finish.dataset.rows[1].modeledSubtotal);
+  assert.match(prose(finish), /96.*eligible mix|eligible.*mix.*96/);
+  assert.match(prose(finish), /combined limit.*90|90-credit combined noncollegiate cap/);
+  assert.equal(tesu.scenarioTransferLimit,90,'An illustrative mixed-source case must not expand the live outside-credit calculator.');
+  assert.deepEqual(finish.dataset.rows.map(row => row.modeledSubtotal).sort((a,b) => a-b), [7338, 9452, 9452, 10660, 15520]);
 });
 
 test('the UMGC residency comparison holds the credit load and included fees constant', () => {
@@ -94,9 +106,9 @@ test('CBE examples keep billing durations and fee frequency instead of convertin
     assert.equal(rows[2].tuitionAndIncludedFees - rows[1].tuitionAndIncludedFees, program === 'UMPI' ? 1800 : 4050, 'The application charge is not repeated for another term.');
   }
   assert.match(prose(cbe), /fewer than 12/);
-  assert.match(prose(cbe), /fees remain at their full amounts/);
-  assert.match(prose(cbe), /not by months/);
-  assert.match(prose(cbe), /do not convert eight weeks to calendar months/);
+  assert.match(prose(cbe), /fees stay full|fees remain at their full amounts/);
+  assert.match(prose(cbe), /according to those units|not by months/);
+  assert.match(prose(cbe), /no month, workload or credit conversion|do not convert eight weeks to calendar months/);
 });
 
 test('unpriced UMPI charges are excluded rather than represented as a verified zero fee schedule', () => {
@@ -113,7 +125,7 @@ test('the WGU price is tied to the current catalog and exact degree instead of a
   assert.equal(sources.get('wgu-current-catalog').url, 'https://www.wgu.edu/about/institutional-catalog.html');
   assert.match(sources.get('wgu-november-2026-billing').url, /2026\/WGU%20Institutional%20Catalog%20-%20November%202026\.pdf$/);
   assert.equal(Object.hasOwn(sources.get('wgu-november-2026-billing'), 'publishedOn'), false, 'A footer copyright date is not a publication date.');
-  assert.match(prose(cbe), /October 1, 2026/);
+  assert.match(prose(cbe), /rates effective October 1/);
 });
 
 test('every research tool link selects a published comparison entry and preserves the tuition-only boundary', () => {

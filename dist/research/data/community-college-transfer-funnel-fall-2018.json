@@ -1,7 +1,7 @@
 {
   "report": {
     "id": "community-college-transfer-outcomes-2026",
-    "title": "Two checkpoints on the community college path to a bachelor’s degree",
+    "title": "Will your community college classes count toward the degree you want?",
     "path": "/research/community-college-transfer-outcomes-2026/",
     "publishedOn": "2026-11-29",
     "updatedOn": "2026-11-29",
@@ -9,13 +9,25 @@
     "dataPeriod": "Fall 2018 community college entrants followed for six years; separately, 2018–19 entering transfer students followed for six years after transfer",
     "methods": [
       {
-        "text": "All chart rows use first-time-ever fall 2018 community college entrants and six years from initial entry. The normalized base is 100%; transfer is reported at 31.6%. Bachelor’s completion is calculated as 31.6 × 48.7 ÷ 100 = 15.3892%, rounded to 15.4%. Rounding in both inputs affects the result.",
+        "text": "The chart follows first-time-ever fall 2018 community college entrants for six years from entry, starting at 100%. Transfer is reported at 31.6%; 48.7% of those transfers completed a bachelor’s in that same window. The share of original students completing is calculated: 31.6 × 48.7 ÷ 100 = 15.3892%, rounded to 15.4%. Both inputs are rounded.",
         "sourceIds": [
           "nsc-tracking-transfer-2026"
         ]
       },
       {
         "text": "The dataset contains our small curated selection and calculation, not student-level data or the complete NSC data product. The nested bars must not be summed. The conditional 48.7% and separately defined 71.2% are explained in prose rather than plotted against the original cohort."
+      },
+      {
+        "text": "A separate group in the report entered public four-year institutions after community college transfer in 2018–19. Of those students, 71.2% completed a bachelor’s within six years after transfer. Their six years begin after the move; the chart’s six years begin at initial community college enrollment. The two groups and starting points differ, so the rates are not interchangeable.",
+        "sourceIds": [
+          "nsc-tracking-transfer-2026"
+        ]
+      },
+      {
+        "text": "The GAO report was published in 2017 and examines 2004–09 data. It provides historical context and does not supply a current credit-loss rate.",
+        "sourceIds": [
+          "gao-transfer-2017"
+        ]
       }
     ],
     "limitations": [

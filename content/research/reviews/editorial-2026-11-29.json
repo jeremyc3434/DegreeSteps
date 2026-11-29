@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "reviewedOn": "2026-11-29",
+  "reviewScope": "Editorial source, calculation and student-reader review of five Research reports; not academic peer review, an individual credit evaluation or an institutional cost quote.",
+  "reviewedContentSha256": "c33fb1d620feaa3fd295fc4fae6b1af5110c26c60d9389a8138c229c37e194ed",
+  "decision": "No unresolved material factual or editorial issue found in the reviewed manifest.",
+  "reportCount": 5,
+  "datasetRowCount": 23,
+  "factChecks": [
+    "Independently opened current official TESU tuition, fee, noncollegiate-credit, residency, course-load and calendar sources for the added comparison.",
+    "Both 15+15 and 12+12 eligible nonresident TESU schedules incur two 4652 tuition bills: 9304 tuition plus the same 50 application and 98 graduation-audit charges gives 9452.",
+    "The 24-credit case explicitly assumes 96 applicable prior credits from eligible sources within the combined 90-credit noncollegiate cap; it does not imply 96 Sophia, ACE/NCCRS or other credits in that capped category.",
+    "Both loads fit the ordinary 16-concurrent-credit limit and the illustrated January and May 2027 terms do not overlap. Course placement, availability and the approved individual sequence remain assumptions.",
+    "One 24-credit row and a remaining-credit column were added; the four existing 30-credit prices remain unchanged. All five cost-row sums and six CBE-row sums independently recompute.",
+    "The other four datasets and all their source records are unchanged from the previously reviewed publication. All citation IDs resolve. The current cost review receipt matches canonical dataset and source hashes.",
+    "NSC returning-student populations and years remain distinct. The 65.6 complement and derived 15.4 original-cohort share preserve their denominators; the separately defined 71.2 transfer-entry cohort remains in methods.",
+    "GAO remains historical context, with the 2017 publication and 2004–09 study period identified; no current credit-loss rate is asserted.",
+    "WGU retains its current November 2026 catalog and exact-program rate evidence, six-month period, one-time application assumption and CU-based final-term tuition adjustment with full fees.",
+    "Unpriced charges remain excluded, rather than assigned zero. The flagship zero-saving figure is specifically limited to tuition and listed fees. No price comparison asserts a personal award, cheapest route, tuition freeze or graduation time."
+  ],
+  "editorialReview": {
+    "overall": "Each report now opens with a concrete student question or decision, explains a useful finding and ends with a specific next action. The central finding is stated before dataset construction and technical caveats.",
+    "readerOutcomes": [
+      {
+        "reportId": "thirty-credit-university-finish-costs-2026",
+        "reasonToRead": "Will another transfer course actually reduce what I pay?",
+        "lesson": "Six approved credits can remove coursework while two flat-rate tuition bills stay unchanged.",
+        "nextAction": "Ask the receiving university whether the extra credits remove a bill, lower one or lighten the workload; include the outside purchase in the comparison."
+      },
+      {
+        "reportId": "cbe-billing-periods-2026",
+        "reasonToRead": "What does the advertised 1800 session price cover?",
+        "lesson": "UMPI sells eight-week sessions; a second session adds another tuition bill. WGU uses a different six-month billing period and has a final-term adjustment.",
+        "nextAction": "Get the remaining course plan and itemized charges, then budget a slower-progress case before committing to a one-session finish."
+      },
+      {
+        "reportId": "returning-to-college-2026",
+        "reasonToRead": "Should I return to my old college or compare another option?",
+        "lesson": "The useful comparison is the evaluated work, schedule and charges remaining at each school, rather than familiarity or accepted-credit totals.",
+        "nextAction": "Send the same transcript and intended degree to two colleges and request the remaining courses, timing and charges."
+      },
+      {
+        "reportId": "community-college-transfer-outcomes-2026",
+        "reasonToRead": "Will my community college classes serve the bachelor’s degree I want?",
+        "lesson": "Admission to a university and finishing the intended bachelor’s are separate planning steps; a course must satisfy a named degree requirement.",
+        "nextAction": "Obtain a written course map to the university and major, then price and schedule the work that will remain after transfer."
+      },
+      {
+        "reportId": "transfer-policy-caps-2026",
+        "reasonToRead": "Why might a 90-credit transfer headline leave more courses than expected?",
+        "lesson": "APU’s 90-credit overall allowance contains a 60-credit nontraditional limit; source categories, residency and degree placement can limit usable credit.",
+        "nextAction": "Request the receiving award and degree requirement for each proposed outside course before purchasing it."
+      }
+    ],
+    "criticismResolved": [
+      "The flagship’s concrete 30-versus-24-credit example replaces a generic price-range opening, while preserving the value of lighter workload.",
+      "The flagship zero-saving label names only the charges shown, and its calculator action clearly refers to the 30-credit DegreeSteps example rather than suggesting an official TESU tool or unsupported 96-credit calculation.",
+      "The adult-return story starts with an old-school/alternative comparison and uses the 65.6 finding as context rather than leading with large population counts.",
+      "The community-college story moves the separate 71.2 cohort and clock to methods, keeping its main reading path on the written degree plan.",
+      "The transfer-policy story leads with APU’s 90/60 distinction and corrects the Liberty calculation to subtract the 30-credit institutional requirement.",
+      "Billing periods, source categories, hypothetical placement and unpriced expenses remain visible without making the main prose a sequence of disclaimers."
+    ],
+    "optionalRemainingPreference": "The flagship’s UMGC and New Jersey examples could follow the final purchase checklist for an even tighter narrative, but the current section has a clear purpose and does not prevent understanding."
+  },
+  "reviewedReports": [
+    {
+      "reportId": "thirty-credit-university-finish-costs-2026",
+      "datasetSha256": "510df330250cf1cbe9a11e112f65b14d230ae12e16afb66162025e8e2267c8e8",
+      "sourcesSha256": "16770d92ad21987c185cf012c36c906e1c6691fa460f88eedd101e06720bdd33",
+      "rows": 5
+    },
+    {
+      "reportId": "cbe-billing-periods-2026",
+      "datasetSha256": "066f2f9fde6b2e902615ae978ee06f8890be91d748d83dce7123b14fddb0ea11",
+      "sourcesSha256": "200386b15a6e5e3a1de421095514fed7b57d134786c3a8ec2b4805d48d3c725b",
+      "rows": 6
+    },
+    {
+      "reportId": "returning-to-college-2026",
+      "datasetSha256": "e2fe5801e78ead7c9b848bf301ecf3d27d3951a03889da0174b5a26011e4c068",
+      "sourcesSha256": "20afda6abe3a8b874f618b31952927a5382cc4c46d3a010640a40c30117ede8b",
+      "rows": 2
+    },
+    {
+      "reportId": "community-college-transfer-outcomes-2026",
+      "datasetSha256": "6a6681667be418c766d6b885f74aed610f9b03d2c18f5d8b1db31fd5b8ccf256",
+      "sourcesSha256": "e045fc907bc5d203d03a22f2a22553d0fde4aad308640648f55cff8c705c1672",
+      "rows": 3
+    },
+    {
+      "reportId": "transfer-policy-caps-2026",
+      "datasetSha256": "043dbdb2ff5a31f7b0fd7268841ba576520dc72476ba6fdbbb8328d3cfd17521",
+      "sourcesSha256": "2ad28624af1c02f6d84afb50f8c2dd7420b6d3df1cd3706896ddf1532c80589c",
+      "rows": 7
+    }
+  ],
+  "primarySourcesForAddedClaim": [
+    "https://www.tesu.edu/tuition-financial-aid/tuition-fees/undergraduate.php",
+    "https://www.tesu.edu/tuition-financial-aid/tuition-fees/university-fees/index.php",
+    "https://www.tesu.edu/admissions/faqs/transfer-credits.php",
+    "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/university-policies-and-procedures/undergraduate-academic-policies/enrollment/residency-requirements",
+    "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/university-policies-and-procedures/undergraduate-course-policies/course-load",
+    "https://www.tesu.edu/student-resources/academic-calendars/undergraduate.php"
+  ],
+  "unresolvedMaterialIssues": [],
+  "presentationReview": {
+    "previewTitle": "Two terms at TESU, with fewer credits in each",
+    "result": "The hub title accurately describes the two leading TESU rows and was already present in the exact manifest covered by this review hash."
+  }
+}

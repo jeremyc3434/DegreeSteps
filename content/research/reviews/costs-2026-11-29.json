@@ -5,9 +5,9 @@
   "reports": [
     {
       "reportId": "thirty-credit-university-finish-costs-2026",
-      "datasetSha256": "929a33bee8d2164154430868ac45226870a4234f5ed4a4f95872ee019d752da1",
-      "sourcesSha256": "fa02ce4b7b770074308ee2d5f4c08928360c1ae01eec14ddd6e4dab2441e9514",
-      "verifiedScenarioRows": 4
+      "datasetSha256": "510df330250cf1cbe9a11e112f65b14d230ae12e16afb66162025e8e2267c8e8",
+      "sourcesSha256": "16770d92ad21987c185cf012c36c906e1c6691fa460f88eedd101e06720bdd33",
+      "verifiedScenarioRows": 5
     },
     {
       "reportId": "cbe-billing-periods-2026",
@@ -35,9 +35,12 @@
     },
     {
       "subject": "TESU",
-      "decision": "Apply the current automatic 9–18-credit flat-rate rule to each modeled 15-credit term; do not multiply the part-time per-credit rate by all remaining credits. Current effective-date tuition information takes precedence over a stray wording inconsistency in the general catalog fee description.",
+      "decision": "Apply the current automatic 9–18-credit flat-rate rule to both 15+15 and 12+12 nonresident schedules. Both cost $9,304 in tuition plus the same $148 listed one-time fees. The 96-prior-credit example needs an eligible source mix within the 90-credit combined noncollegiate cap; it is not 96 ACE/Sophia credits or an individualized approved schedule. Normal concurrent-load and institutional-residency policies support the stated quantities, while actual course placement and availability remain individual.",
       "urls": [
-        "https://www.tesu.edu/tuition-financial-aid/tuition-fees/undergraduate.php"
+        "https://www.tesu.edu/tuition-financial-aid/tuition-fees/undergraduate.php",
+        "https://www.tesu.edu/admissions/faqs/transfer-credits.php",
+        "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/university-policies-and-procedures/undergraduate-course-policies/course-load",
+        "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/university-policies-and-procedures/undergraduate-academic-policies/enrollment/residency-requirements"
       ]
     },
     {

@@ -22,6 +22,7 @@ test('research validation rejects ungrounded rows, unsafe identifiers and mislea
   data=>{data.reports[0].dataset.chart.max=50;},
   data=>{data.reports[0].findings[0].sourceId='missing-source';},
   data=>{data.reports[0].sections[0].id='sources';},
+  data=>{data.reports[0].sections[0].id='behind-the-numbers';},
   data=>{data.reports[0].correctedOn='2026-11-29';}
  ]){const manifest=fixture();mutate(manifest);assert.throws(()=>validate(manifest));}
  const duplicate=fixture();duplicate.reports.push(structuredClone(duplicate.reports[0]));assert.throws(()=>validate(duplicate));
@@ -29,7 +30,7 @@ test('research validation rejects ungrounded rows, unsafe identifiers and mislea
 
 test('charts, tables and downloads retain the same values, citations and missing-data distinctions',()=>{
  const report=validate(fixture()).reports[0],chart=renderResearchChart(report),table=renderResearchTable(report),csv=renderResearchCSV(report),download=JSON.parse(renderResearchJSON(report));
- assert.match(chart,/Scale: 0–100 %/);assert.match(chart,/--research-bar-size:60\.000%/);assert.match(chart,/--research-bar-size:40\.000%/);
+ assert.match(chart,/Scale: 0 to 100%/);assert.match(chart,/--research-bar-size:60\.000%/);assert.match(chart,/--research-bar-size:40\.000%/);
  assert.match(chart,/href="#source-official-example"/);assert.match(chart,/href="https:\/\/example\.edu\/research\?year=2024&amp;view=all"/);
  assert.match(table,/<caption>Synthetic example dataset · 2024–25<\/caption>/);assert.match(table,/<th scope="row">Group A, &quot;quoted&quot;<\/th>/);assert.match(table,/Not reported/);
  assert.equal(csv,'group,share,count,derived,sourceIds\r\n"Group A, ""quoted""",60,6,false,official-example\r\nGroup B,40,,true,official-example\r\n');
@@ -56,13 +57,46 @@ test('Article and Dataset schema separate actual publication dates from data yea
  assert.equal(article.hasPart['@id'],dataset['@id']);assert.deepEqual(dataset.distribution.map(item=>item.contentUrl),['https://preview.example/research/data/sample-analysis-data.csv','https://preview.example/research/data/sample-analysis-data.json']);assert.deepEqual(article.citation,report.sources.map(source=>source.url));
 });
 
+test('the story leads while proof, source access and downloads stay available without JavaScript',()=>{
+ const manifest=fixture(),report=manifest.reports[0];
+ report.sections.push({id:'next-question',title:'The next question to ask',paragraphs:[{text:'Check the remaining requirement before paying for another course.'}]});
+ report.findings.push({label:'A secondary figure belongs with the evidence.',value:4,unit:'per full billing period',sourceId:'official-example'});
+ validate(manifest);const html=renderResearchReport(report),header=html.match(/<header class="site-container research-header">([\s\S]*?)<\/header>/)[1];
+ assert.match(html,/<nav class="research-story-footer"[^>]*><a href="\/degree-plans\/">Explore degree plans<\/a>/);assert.match(html,/<article class="research-report" data-no-step-trail>/);assert.doesNotMatch(header,/Research report|research-actions|research-findings|research-finding-value/);
+ assert(html.indexOf('id="interpretation"')<html.indexOf('class="research-pullfact"'));
+ assert(html.indexOf('class="research-pullfact"')<html.indexOf('id="next-question"'));
+ assert(html.indexOf('id="next-question"')<html.indexOf('id="behind-the-numbers"'));
+ assert(html.indexOf('id="behind-the-numbers"')<html.indexOf('id="chart"'));
+ assert(html.indexOf('A secondary figure belongs with the evidence.')>html.indexOf('id="behind-the-numbers"'));
+ assert.equal((html.match(/class="research-pullfact"/g)||[]).length,1);
+ const toc=html.match(/<nav class="research-toc"[^>]*>([\s\S]*?)<\/nav>/)[1];
+ assert.deepEqual([...toc.matchAll(/href="#([^"]+)"/g)].map(match=>match[1]),['interpretation','next-question','behind-the-numbers']);
+ const data=html.match(/<details id="data"([^>]*)>/)[1];assert(!/\bopen\b/.test(data),'The large table starts closed behind a native disclosure.');
+ assert.match(html,/<summary>See the full data table/);assert.match(html,/<h3 id="research-chart-title">/);
+ assert(html.indexOf('id="sources"')>html.indexOf('</details>',html.indexOf('id="limitations"')),'Inline source targets remain outside closed disclosures.');
+ assert(html.indexOf('id="downloads"')<html.indexOf('id="data"'),'Downloads remain visible independently of the closed data table.');
+ assert.match(html,/research-finding-unit--inline">%<\/span>/);assert.match(html,/<span class="research-finding-unit"> per full billing period<\/span>/);
+});
+
+test('the editorial hub previews actual rows and gives every story a headline and payoff',()=>{
+ const manifest=fixture(),first=manifest.reports[0],second=structuredClone(first);
+ first.previewTitle='Two real rows, with their stated values';second.id='second-analysis';second.slug='second-analysis';second.dataset.id='second-analysis-data';second.title='Another useful question';second.payoff='A short reason to read this story.';manifest.reports.push(second);validate(manifest);
+ const html=renderResearchHub(manifest.reports),preview=html.match(/<figure class="research-feature-proof">([\s\S]*?)<\/figure>/)[1];
+ assert.match(html,/<footer class="research-hub-footer">[\s\S]*href="\/degree-plans\/">Explore degree plans<\/a>/);assert.match(html,/data-no-step-trail/);assert.equal((html.match(/class="research-report-card(?: |")/g)||[]).length,2);
+ assert.match(preview,/<figcaption>Two real rows, with their stated values<\/figcaption>/);assert.match(html,/research-feature-story/);assert.match(html,/A short reason to read this story\./);assert.doesNotMatch(html,/research-card-number|research-card-period|href="#source-/);
+ for(const row of first.dataset.rows){assert(preview.includes(row.group.replaceAll('"','&quot;')));assert(preview.includes(row.share+'%'));}
+ assert.match(preview,/href="\/research\/sample-analysis\/#sources"/);
+ const currency=structuredClone(first);currency.dataset.chart.unit='USD';currency.dataset.rows[0].share=9452;currency.dataset.rows[1].share=9452;currency.dataset.chart.max=16000;
+ const billedPreview=renderResearchHub([currency]);assert.equal((billedPreview.match(/<strong>\$9,452<\/strong>/g)||[]).length,2);
+});
+
 test('optional contextual tool links reuse only narrowly scoped internal tuition comparisons',()=>{
  const manifest=fixture(),report=manifest.reports[0],withoutTools=renderResearchReport(report);
- assert.doesNotMatch(withoutTools,/id="tools"|href="#tools"|Explore your own tuition scenario/);
+ assert.doesNotMatch(withoutTools,/id="tools"|href="#tools"|Try the numbers for yourself/);
  report.toolLinks=[];validate(manifest);assert.equal(renderResearchReport(report),withoutTools,'An absent or empty field preserves existing report markup.');
  report.toolLinks=[{label:'Edit the UMPI tuition assumptions',href:'/compare/?school=umpi-yourpace#compare-costs',description:'Enter paid sessions and an outside-course budget. Most fees are excluded, so this is not the report’s tuition-plus-fees total.'},{label:'<script>escaped label</script>',href:'/compare/?school=tesu-standard#compare-costs',description:'<img src=x onerror=alert(1)> is plain text.'}];
  validate(manifest);const html=renderResearchReport(report);
- assert.equal((html.match(/id="tools"/g)||[]).length,1);assert.match(html,/href="#tools">Explore tuition scenarios/);assert.match(html,/href="\/compare\/\?school=umpi-yourpace#compare-costs"/);
+ assert.equal((html.match(/id="tools"/g)||[]).length,1);assert.doesNotMatch(html,/href="#tools"/);assert.match(html,/href="\/compare\/\?school=umpi-yourpace#compare-costs"/);
  assert.match(html,/It excludes most fees\./);assert.match(html,/&lt;script&gt;escaped label&lt;\/script&gt;/);assert.match(html,/&lt;img src=x onerror=alert\(1\)&gt;/);assert.doesNotMatch(html,/<script>|<img src=x/);
  assert(html.indexOf('id="tools"')>html.indexOf('id="interpretation"'));assert(html.indexOf('id="tools"')<html.indexOf('id="data"'));
  const unsafe=['https://degreesteps.com/compare/?school=umpi-yourpace#compare-costs','//degreesteps.com/compare/?school=umpi-yourpace#compare-costs','javascript:alert(1)','/compare/?school=umpi-yourpace&other=1#compare-costs','/compare/?school=umpi-yourpace&school=tesu-standard#compare-costs','/compare/?school=umpi-yourpace#other','/compare/?school=umpi-yourpace','/compare/?school=%75mpi-yourpace#compare-costs','/compare/?school=../portal#compare-costs','/research/?school=umpi-yourpace#compare-costs','/api/portal/profile'];
