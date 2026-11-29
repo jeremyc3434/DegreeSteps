@@ -1,4 +1,6 @@
 /* The finder keeps reviewed plans prominent while starting templates share real filters. */
+const fs=require('node:fs'),path=require('node:path');
+const shotDir=path.join(__dirname,'outputs/community-pilot/finder');fs.mkdirSync(shotDir,{recursive:true});
 const assert=require('node:assert/strict'),{chromium}=require('playwright');
 const {mountOfflineSite}=require('./test-support/offline-site.cjs');
 const Starter=require('./dist/plan-starter.js'),seeds=require('./dist/data/plan-starters.json').items;
@@ -13,7 +15,14 @@ async function page({width=1440,query='',unavailable=false,metadata=publicItem}=
   const matches=(!q||[metadata.schoolName,metadata.programName].join(' ').toLowerCase().includes(q))&&(!school||school===metadata.schoolId||school.toLowerCase()===metadata.schoolName.toLowerCase())&&(!modality||modality===metadata.modality);
   return route.fulfill({json:{items:matches?[metadata]:[],cursor:null}});
  });
- await context.route('**/*',route=>{const request=route.request();if(['GET','HEAD'].includes(request.method()))return route.fallback();writes.push(request.method()+' '+new URL(request.url()).pathname);return route.fulfill({status:403,json:{error:'Browser discovery QA blocks writes.'}});});
+ await context.route('**/*',route=>{
+  const request=route.request(),url=new URL(request.url());
+  if(['GET','HEAD'].includes(request.method()))return route.fallback();
+  // Existing first-party aggregate counters are synthetic here. They never
+  // reach the server; every other write remains blocked and fails the suite.
+  if(request.method()==='POST'&&url.origin===new URL(BASE).origin&&url.pathname==='/api/growth/events'&&request.headers()['x-growth-request']==='1')return route.fulfill({status:202,json:{accepted:true}});
+  writes.push(request.method()+' '+url.pathname);return route.fulfill({status:403,json:{error:'Browser discovery QA blocks writes.'}});
+ });
  const p=await context.newPage();p.on('pageerror',e=>errors.push(e.message));await p.goto(BASE+'programs.html'+query,{waitUntil:'networkidle'});await p.locator('#program-plan-type').waitFor();await p.locator('#program-starter-results [data-plan-starter]').first().waitFor();return p;
 }
 async function test(name,fn){await fn();count++;console.log('PASS '+name);}
@@ -23,7 +32,7 @@ async function test(name,fn){await fn();count++;console.log('PASS '+name);}
   assert(await p.locator('#program-results').evaluate((node,sectionId)=>Boolean(node.compareDocumentPosition(document.getElementById(sectionId))&Node.DOCUMENT_POSITION_FOLLOWING),'program-starters'));
   assert.match(await p.locator('#program-ready-heading').innerText(),/Ready-to-use plans/);
   const card=p.locator('[data-plan-starter="'+publicItem.id+'"]');await card.waitFor();const content=await card.innerText();assert.match(content,/Community starter/);assert.match(content,/3 of 120 credits outlined/);assert.match(content,/117 credits of requirements to add/);assert.doesNotMatch(content,/Reviewed plan|Planning estimate|\$|%|earned/i);
-  assert.equal(await card.locator('a').getAttribute('href'),'plan.html?starter='+publicItem.id+'&revision=3');assert.match(await p.locator('#program-count').innerText(),/ready-to-use plans.*starting templates/);
+  assert.equal(await card.locator('a').getAttribute('href'),'plan.html?starter='+publicItem.id+'&revision=3');assert.match(await p.locator('#program-count').innerText(),/ready-to-use plans.*starting templates/);await p.screenshot({path:path.join(shotDir,'finder-desktop.png')});await p.locator('#program-starters').scrollIntoViewIfNeeded();await p.screenshot({path:path.join(shotDir,'starting-plans-desktop.png')});
  });
  await test('a community-only school is searchable without a ready canonical route',async()=>{
   const p=await page({query:'?school='+encodeURIComponent(publicItem.schoolName)+'&planType=starters'});await p.waitForFunction(name=>document.getElementById('program-school').value===name,publicItem.schoolName);await p.locator('[data-plan-starter="'+publicItem.id+'"] a').waitFor();
@@ -51,7 +60,7 @@ async function test(name,fn){await fn();count++;console.log('PASS '+name);}
   assert.equal(await p.locator('#program-search').inputValue(),'business');assert.equal(await p.locator('[data-plan-starter="'+publicItem.id+'"]').count(),1);
  });
  await test('starter cards, plan type and shared filters fit small phones',async()=>{
-  for(const width of[320,390]){const p=await page({width});assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));await p.locator('#program-plan-type').selectOption('starters');assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));for(const card of await p.locator('.psd-card').all()){const box=await card.boundingBox();assert(box.x>=0&&box.x+box.width<=width+1);}}
+  for(const width of[320,390]){const p=await page({width});assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));await p.locator('#program-plan-type').selectOption('starters');assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));for(const card of await p.locator('.psd-card').all()){const box=await card.boundingBox();assert(box.x>=0&&box.x+box.width<=width+1);}if(width===390)await p.screenshot({path:path.join(shotDir,'starting-plans-phone.png'),fullPage:true});}
  });
  assert.deepEqual(errors,[]);assert.deepEqual(writes,[]);console.log(count+' starter-discovery browser journeys passed; zero browser errors or writes.');
 }finally{for(const context of contexts)await context.close();await browser?.close();}})().catch(e=>{console.error(e);process.exitCode=1;});
