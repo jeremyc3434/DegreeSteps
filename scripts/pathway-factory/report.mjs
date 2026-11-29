@@ -6,6 +6,7 @@
 import {resolve} from 'node:path';
 import {list,inScope,matchRequirement,parsePlacement,rowStatus,loadKit,kitDirs,resolveKitDir,readJSON,parseArgs,isMain,root} from './lib.mjs';
 import {publishable} from './compile.mjs';
+import {transferOpportunities} from './transfer-opportunities.mjs';
 
 const pct=(n,d)=>d?Math.round(1000*n/d)/10:0;
 export function programCoverage(kit,program){
@@ -23,7 +24,7 @@ export function programCoverage(kit,program){
     else open.push({id:r.id,code:r.code,title:r.title,credits:r.credits});
   }
   const total=program.totalCredits||0;
-  return {slug:program.slug,title:program.title,status:program.review?.status||'missing',compiles:publishable(program),totalCredits:total,creditSystem:program.creditSystem||kit.school.creditSystem,coveredCredits:covered,coveredPercent:pct(covered,total),candidateCredits:candidate,candidatePercent:pct(candidate,total),institutionalOnlyCredits:institutional,openCredits:total-covered-candidate-institutional,reuseCandidates:reuse,openRequirements:open};
+  return {slug:program.slug,title:program.title,status:program.review?.status||'missing',compiles:publishable(program),totalCredits:total,creditSystem:program.creditSystem||kit.school.creditSystem,coveredCredits:covered,coveredPercent:pct(covered,total),candidateCredits:candidate,candidatePercent:pct(candidate,total),institutionalOnlyCredits:institutional,openCredits:total-covered-candidate-institutional,reuseCandidates:reuse,openRequirements:open,transferOpportunities:transferOpportunities(kit,program)};
 }
 export function schoolReport(kit,catalog){
   const school=kit.school,kitRoutes=new Set(kit.programs.flatMap(p=>list(p.routeIds)));
@@ -38,6 +39,15 @@ export function schoolReport(kit,catalog){
 export function formatReport(report){
   const lines=[`## ${report.name} (${report.school})`,`Directory programs: ${report.directoryPrograms}; kit programs: ${report.kitPrograms}; equivalency rows: ${report.equivalencies}`,'',`Kit programs (covered = in-scope equivalencies; candidate = only documented for other programs or held; reuse candidates = provider courses documented elsewhere for the same receiving course):`];
   for(const p of report.programs)lines.push(`  ${String(p.coveredPercent).padStart(5)}% covered  ${String(p.candidatePercent).padStart(5)}% candidate  ${p.slug} [${p.status}${p.compiles?'':', not compiled'}] ${p.coveredCredits}/${p.totalCredits} ${p.creditSystem}, ${p.openRequirements.length} open requirement(s), ${p.reuseCandidates} reuse candidate(s)`);
+  lines.push('','Transfer placement research (never automatic credit or a proven maximum):');
+  for(const p of report.programs){
+    const audit=p.transferOpportunities;if(!audit)continue;
+    const summary=audit.summary;
+    lines.push(`  ${p.slug}: ${summary.omittedRequirementMatches} omitted exact match(es), ${summary.unallocatedReceivingAwards} unused named receiving award(s); ${summary.evidenceEligible} with complete evidence metadata, ${summary.held} held for evidence or allocation review.`);
+    const candidates=[...audit.omittedRequirementMatches,...audit.unallocatedReceivingAwards];
+    for(const row of candidates.slice(0,5))lines.push(`    ${row.provider} ${row.sourceCourseCode} -> ${row.receivingCode}${row.requirementId?' ('+row.requirementId+')':''}: ${row.evidenceEligible?'review placement and prerequisites':row.heldReasons.join(', ')}`);
+    if(candidates.length>5)lines.push(`    ${candidates.length-5} more research leads in --json output.`);
+  }
   lines.push('',`Directory programs with no kit yet (${report.programsWithoutKit.length}):`);
   for(const p of report.programsWithoutKit)lines.push(`  - [${p.level}] ${p.title}  ${p.id}  ${p.url||''}`);
   return lines.join('\n');

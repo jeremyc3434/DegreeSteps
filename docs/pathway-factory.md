@@ -244,6 +244,10 @@ Email plan alerts (`server/plan-alerts.mjs`) already fire when a saved plan's fi
 
 Per school kit: directory programs (`dist/data/program-catalog.json`, same `schoolId`) with no kit program, and for each kit program the share of requirement credits covered by in-scope published rows, credits covered only by candidates, institution-only credits, open requirements, and "reuse candidates" (provider courses documented for the same receiving course in another program). WGU today: 47 of 66 directory programs have no kit; 32 cross-program reuse candidates exist among the 20 modeled programs.
 
+The report also audits transfer opportunities that coverage percentages can miss: exact matches omitted from an explicit requirement option list, and school-specific receiving awards absent from the named degree ledger. The latter are research leads, including possible elective choices; acceptance by the school does not establish eligibility for an elective, major, general education category, or another catalog year.
+
+Run `npm run factory:report -- upper-iowa --json` for the structured findings. The same bounded summary appears in automated draft pull requests through the existing leverage report. Review each lead's scope, original course quantity and units, receiving evidence, prerequisites, duplication and degree restrictions before changing a kit. Missing evidence stays visible as a held lead. Candidate counts are not additional transferable credits, savings, an optimized plan, or publication approval. This audit performs no writes and changes no compiler or publication gates.
+
 ## Publishing (WGU and Excelsior are live on the factory)
 
 A school kit whose `school.json` has `publish.path` is the **source of truth** for that curriculum document. Since 2026-11-20 WGU publishes `content/curricula/wgu.json` from `content/pathway-kits/wgu`; `scripts/import-wgu-curricula.py` is retired.
