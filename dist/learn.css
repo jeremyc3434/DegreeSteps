@@ -49,8 +49,9 @@ body[data-writing-project=true] .learning-project-view{scroll-margin-top:24px}
 .learning-paper-next p{margin:3px 0 0;color:#435574;font-size:.875rem;line-height:1.55;overflow-wrap:anywhere}
 .learning-paper-next .ds-btn{flex-shrink:0;min-height:44px;margin:0}
 .learning-writing-workspace{display:grid;grid-template-columns:minmax(0,1fr) 304px;gap:20px;align-items:start;min-width:0}
-.learning-writing-document{min-width:0;border:1px solid #d5dfea;border-radius:14px;background:#fff;box-shadow:0 5px 24px #172b4905;overflow:hidden}
-.learning-paper-toolbar{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:68px;padding:12px 20px;border-bottom:1px solid #e2e8f0;background:#fff}
+.learning-writing-document{min-width:0;border:1px solid #d5dfea;border-radius:14px;background:#fff;box-shadow:0 5px 24px #172b4905;overflow:clip}
+.learning-writing-document,#learning-paper-editor-host{scroll-margin-top:calc(var(--dp-header-height,72px) + 16px)}
+.learning-paper-toolbar{position:sticky;top:calc(var(--dp-header-height,72px) + 16px);z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:68px;padding:12px 20px;border-bottom:1px solid #e2e8f0;background:#fff}
 .learning-paper-toolbar>div{min-width:0}
 .learning-paper-toolbar strong,.learning-paper-toolbar h4{margin:0;font-size:1rem;font-weight:700;line-height:1.4}
 .learning-paper-toolbar .learning-actions{gap:8px;justify-content:flex-end}
@@ -176,4 +177,22 @@ body[data-writing-project=true]>.learning-dialog.learning-draft-review-dialog{wi
 @media(max-width:360px){.learning-paper-next{flex-direction:column}.learning-paper-next .ds-btn{max-width:none;width:100%}.learning-paper-toolbar{flex-wrap:wrap}.learning-paper-toolbar>.learning-actions{margin-left:auto}.learning-paper-inspector #learning-paper-tabs [data-paper-tab]{font-size:.875rem}}
 @media(max-width:550px){.learning-paper-toolbar{display:block}.learning-paper-toolbar>div:first-child{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}.learning-paper-toolbar>.learning-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.learning-paper-toolbar>.learning-actions .ds-btn{width:100%;padding-inline:6px;white-space:normal}.learning-paper-toolbar #learning-paper-save-state{margin:0;text-align:right}#learning-paper-ideas-host{max-height:60dvh}#learning-paper-editor-error{margin:12px 16px}}
 @media(max-width:550px){#learning-paper-load-error{margin:14px 16px}#learning-paper-conflict{padding:14px 16px}#learning-paper-conflict .ds-btn{width:100%;justify-content:center;text-align:center}#learning-paper-conflict-instructions{max-height:100px}}
+/* In a paper project, the app navigation and project title supply the context. */
+body[data-writing-project=true] .learning-main{padding-top:16px}
+body[data-writing-project=true] .learning-header{display:none}
+body[data-writing-project=true] #learning-status{padding:0;margin:0 0 8px;border:0;border-radius:0;background:transparent;color:var(--tok-muted,#4e5e74);font-size:.875rem;line-height:1.5}
+body[data-writing-project=true] .learning-course-header{min-height:20px;margin:0 0 2px;gap:8px}
+body[data-writing-project=true] .learning-course-header h2{font-size:.875rem;font-weight:600;line-height:1.4;color:var(--tok-muted,#4e5e74)}
+body[data-writing-project=true] .learning-course-header .learning-actions{display:none}
+body[data-writing-project=true] #learning-back-projects{min-height:40px;margin:0 0 2px -10px;padding:6px 10px;font-size:.875rem;line-height:1.4}
+body[data-writing-project=true] .learning-project-header{margin:2px 0 12px}
+body[data-writing-project=true] .learning-project-header h3{font-size:1.5rem;line-height:1.3}
+body[data-writing-project=true] .learning-paper-next{padding:10px 14px;margin-bottom:12px;gap:14px;background:#f0f4ff}
+body[data-writing-project=true] .learning-paper-next p{margin-top:2px;line-height:1.5}
+body[data-writing-project=true] .learning-paper-toolbar{min-height:64px;padding:10px 18px}
+body[data-writing-project=true] #learning-review-draft{border-color:transparent;background:transparent;box-shadow:none;color:var(--tok-cobalt,#3458d4)}
+body[data-writing-project=true] #learning-review-draft:hover{background:var(--tok-cobalt-soft,#edf1ff)}
+body[data-writing-project=true] #learning-paper-editor-host label[for=learning-draft-body]{padding-top:8px;line-height:1.4}
+body[data-writing-project=true] #learning-paper-editor-host #learning-draft-body{padding-top:18px}
+@media(max-width:550px){body[data-writing-project=true] .learning-main{padding-top:14px}body[data-writing-project=true] .learning-project-header h3{font-size:1.35rem}body[data-writing-project=true] .learning-project-header .learning-state{font-size:.875rem}body[data-writing-project=true] .learning-paper-next{gap:10px;padding:10px 12px}body[data-writing-project=true] .learning-paper-next .ds-btn{max-width:106px;padding-inline:10px}body[data-writing-project=true] .learning-paper-toolbar{padding:10px 14px}body[data-writing-project=true] .learning-paper-toolbar>.learning-actions .ds-btn{padding-inline:4px;letter-spacing:-.01em}body[data-writing-project=true] #learning-paper-editor-host #learning-draft-body{padding-top:16px}}
 @media print{body[data-writing-project=true] .learning-paper-next,body[data-writing-project=true] .learning-paper-inspector,body[data-writing-project=true] .learning-paper-toolbar,body[data-writing-project=true] #learning-revision-note,body[data-writing-project=true] #learning-draft-body-hint,body[data-writing-project=true] #learning-draft-review-status{display:none!important}.learning-writing-workspace{display:block}.learning-writing-document{border:0;box-shadow:none;overflow:visible}#learning-paper-editor-host #learning-draft-body{height:auto;max-height:none;overflow:visible;border:0}}
