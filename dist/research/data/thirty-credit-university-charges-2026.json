@@ -1,0 +1,237 @@
+{
+  "report": {
+    "id": "thirty-credit-university-finish-costs-2026",
+    "title": "30 credits left: comparing university tuition and fees",
+    "path": "/research/thirty-credit-university-finish-costs-2026/",
+    "publishedOn": "2026-11-29",
+    "updatedOn": "2026-11-29",
+    "reviewedOn": "2026-11-29",
+    "dataPeriod": "Rates reviewed November 29, 2026; UMGC Fall 2026/Spring 2027; TESU January/May 2027 modeled at rates effective August 2026",
+    "methods": [
+      {
+        "text": "We reviewed official pages on November 29, 2026 and calculated four selected scenarios; this is not a survey or a lowest-cost ranking. Tuition arithmetic was cross-checked with DegreeSteps’ existing cost engine using 120 total credits, 90 applicable prior credits and 15 university credits per term. Fees were added separately. All amounts are nominal U.S. dollars."
+      },
+      {
+        "text": "UMGC uses 15 credits in Fall 2026 and 15 in Spring 2027 at the published rates for those semesters. It is an academic-year billing illustration, not a claim that a new applicant can now enroll retroactively. TESU uses 15 online credits in its January and May 2027 terms; the current August 2026 rates are held constant for that illustration, subject to change.",
+        "sourceIds": [
+          "umgc-tuition-2026",
+          "tesu-tuition-2026",
+          "tesu-calendar"
+        ]
+      },
+      {
+        "text": "Both universities impose academic requirements beyond total credits. UMGC requires 30 credits at UMGC, including at least 15 upper-level credits, and half the major at UMGC. TESU’s flat-rate policy requires 15 university residency credits. The hypothetical approved 30-credit schedules must satisfy those requirements and all applicable degree rules. Academic residency here means coursework, distinct from tuition residency classification.",
+        "sourceIds": [
+          "umgc-degree-requirements",
+          "tesu-fee-policy"
+        ]
+      }
+    ],
+    "limitations": [
+      {
+        "text": "This is a tuition-and-listed-fees subtotal, not a complete invoice or total degree price. UMGC course materials can cost extra; its Shady Grove charges and MRKT 311 fee are outside the online scenario. TESU clinical/practicum, assessment and other conditional services are outside the Liberal Studies online-course scenario. We assume timely registration and payment without installments, extensions, repeats or optional services.",
+        "sourceIds": [
+          "umgc-tuition-2026",
+          "tesu-fees-2026"
+        ]
+      },
+      {
+        "text": "A 15-credit term and a 30-credit remainder are assumptions, not completion forecasts. We did not verify a student's transcript, reserve course seats or establish an individualized sequence. Aid, eligibility, institutional charges and catalog requirements can change. Recheck all inputs before committing funds; a different load, start date or requirement can change both the tuition formula and the subtotal."
+      }
+    ]
+  },
+  "dataset": {
+    "id": "thirty-credit-university-charges-2026",
+    "title": "Four 30-credit tuition and standard-fee scenarios",
+    "description": "All rows are DegreeSteps calculations for an assumed approved 30-semester-credit university remainder. They include the listed technology, application and graduation/diploma charges where applicable. Variable materials, aid, living costs and prior/outside study costs are excluded. Program, rate classification and modeled schedule differ as stated; this is not a full-degree price comparison.",
+    "period": "UMGC Fall 2026/Spring 2027; TESU January/May 2027 using rates effective August 2026, held constant",
+    "temporalCoverage": "2026/2027",
+    "columns": [
+      {
+        "key": "scenario",
+        "label": "Scenario / tuition classification",
+        "type": "string"
+      },
+      {
+        "key": "programSchedule",
+        "label": "Program and assumed 30-credit schedule",
+        "type": "string"
+      },
+      {
+        "key": "tuition",
+        "label": "Modeled tuition",
+        "type": "number",
+        "unit": "USD"
+      },
+      {
+        "key": "standardFees",
+        "label": "Listed standard fees included",
+        "type": "number",
+        "unit": "USD"
+      },
+      {
+        "key": "modeledSubtotal",
+        "label": "Tuition plus listed standard fees",
+        "type": "number",
+        "unit": "USD"
+      },
+      {
+        "key": "calculation",
+        "label": "DegreeSteps calculation / included charges",
+        "type": "string"
+      },
+      {
+        "key": "excludedCosts",
+        "label": "Costs excluded or dependent on individual courses",
+        "type": "string"
+      },
+      {
+        "key": "sourceUrls",
+        "label": "Official pricing source URLs",
+        "type": "string"
+      }
+    ],
+    "rows": [
+      {
+        "scenario": "TESU — New Jersey flat-rate classification",
+        "programSchedule": "BA Liberal Studies; nonmilitary matriculated student; 15 online credits January 2027 + 15 May 2027; current rates held constant",
+        "tuition": 7190,
+        "standardFees": 148,
+        "modeledSubtotal": 7338,
+        "calculation": "2 × $3,595 flat-rate terms + $50 application + $98 graduation audit = $7,338; all 30 remaining credits completed at TESU; no waivers",
+        "excludedCosts": "Books/materials, conditional course/service fees, payment-plan or late fees, prior/outside credits, living costs and financing; aid not deducted",
+        "sourceUrls": "https://www.tesu.edu/tuition-financial-aid/tuition-fees/undergraduate.php ; https://www.tesu.edu/tuition-financial-aid/tuition-fees/university-fees/index.php",
+        "sourceIds": [
+          "tesu-tuition-2026",
+          "tesu-fees-2026",
+          "tesu-fee-policy",
+          "tesu-calendar",
+          "tesu-liberal-program"
+        ]
+      },
+      {
+        "scenario": "TESU — out-of-state flat-rate classification",
+        "programSchedule": "BA Liberal Studies; nonmilitary matriculated student; 15 online credits January 2027 + 15 May 2027; current rates held constant",
+        "tuition": 9304,
+        "standardFees": 148,
+        "modeledSubtotal": 9452,
+        "calculation": "2 × $4,652 flat-rate terms + $50 application + $98 graduation audit = $9,452; all 30 remaining credits completed at TESU; no waivers",
+        "excludedCosts": "Books/materials, conditional course/service fees, payment-plan or late fees, prior/outside credits, living costs and financing; aid not deducted",
+        "sourceUrls": "https://www.tesu.edu/tuition-financial-aid/tuition-fees/undergraduate.php ; https://www.tesu.edu/tuition-financial-aid/tuition-fees/university-fees/index.php",
+        "sourceIds": [
+          "tesu-tuition-2026",
+          "tesu-fees-2026",
+          "tesu-fee-policy",
+          "tesu-calendar",
+          "tesu-liberal-program"
+        ]
+      },
+      {
+        "scenario": "UMGC — Maryland/in-state classification",
+        "programSchedule": "BS Business Administration and Management; 2026–27 entry; nonmilitary stateside online; 15 credits Fall 2026 + 15 Spring 2027",
+        "tuition": 10110,
+        "standardFees": 550,
+        "modeledSubtotal": 10660,
+        "calculation": "30 × $337 tuition + 30 × $15 technology + $50 application + $50 diploma = $10,660; no discounts or waivers",
+        "excludedCosts": "Variable books/materials and any course-specific extra; no Shady Grove or MRKT 311; prior/outside credits, living costs and financing; aid not deducted",
+        "sourceUrls": "https://www.umgc.edu/tuition-financial-assistance/tuition",
+        "sourceIds": [
+          "umgc-tuition-2026",
+          "umgc-business-program",
+          "umgc-degree-requirements",
+          "umgc-residency"
+        ]
+      },
+      {
+        "scenario": "UMGC — standard out-of-state classification",
+        "programSchedule": "BS Business Administration and Management; 2026–27 entry; nonmilitary stateside online; 15 credits Fall 2026 + 15 Spring 2027",
+        "tuition": 14970,
+        "standardFees": 550,
+        "modeledSubtotal": 15520,
+        "calculation": "30 × $499 tuition + 30 × $15 technology + $50 application + $50 diploma = $15,520; no discounts or waivers",
+        "excludedCosts": "Variable books/materials and any course-specific extra; no Shady Grove or MRKT 311; prior/outside credits, living costs and financing; aid not deducted",
+        "sourceUrls": "https://www.umgc.edu/tuition-financial-assistance/tuition",
+        "sourceIds": [
+          "umgc-tuition-2026",
+          "umgc-business-program",
+          "umgc-degree-requirements",
+          "umgc-residency"
+        ]
+      }
+    ],
+    "chart": {
+      "type": "bar",
+      "labelKey": "scenario",
+      "valueKey": "modeledSubtotal",
+      "title": "Thirty credits, four defined university-charge scenarios",
+      "description": "Calculated tuition plus listed standard fees for the stated programs and schedules, before aid. Materials, conditional fees, living costs and prior/outside study are additional. The bars do not represent complete degree prices.",
+      "unit": "USD",
+      "max": 16000
+    }
+  },
+  "sources": [
+    {
+      "id": "umgc-tuition-2026",
+      "title": "Tuition Rates and Fees: Fall 2026/Spring 2027 standard undergraduate rates and Summer 2026–Spring 2027 fees",
+      "url": "https://www.umgc.edu/tuition-financial-assistance/tuition",
+      "publisher": "University of Maryland Global Campus",
+      "accessedOn": "2026-11-29"
+    },
+    {
+      "id": "umgc-business-program",
+      "title": "B.S. in Business Administration and Management: 2026–2027 requirements",
+      "url": "https://www.umgc.edu/online-degrees/bachelors/business-administration-management",
+      "publisher": "University of Maryland Global Campus",
+      "accessedOn": "2026-11-29"
+    },
+    {
+      "id": "umgc-degree-requirements",
+      "title": "Bachelor’s Degree Requirements: 2026–2027",
+      "url": "https://www.umgc.edu/online-degrees/bachelors/requirements",
+      "publisher": "University of Maryland Global Campus",
+      "accessedOn": "2026-11-29"
+    },
+    {
+      "id": "umgc-residency",
+      "title": "Qualifying for In-State Rates",
+      "url": "https://www.umgc.edu/tuition-financial-assistance/tuition/qualify-in-state-rates",
+      "publisher": "University of Maryland Global Campus",
+      "accessedOn": "2026-11-29"
+    },
+    {
+      "id": "tesu-tuition-2026",
+      "title": "Undergraduate Tuition for Non-Military and Veteran Students: rates effective August 2026",
+      "url": "https://www.tesu.edu/tuition-financial-aid/tuition-fees/undergraduate.php",
+      "publisher": "Thomas Edison State University",
+      "accessedOn": "2026-11-29"
+    },
+    {
+      "id": "tesu-fees-2026",
+      "title": "University Fees: rates effective August 2026",
+      "url": "https://www.tesu.edu/tuition-financial-aid/tuition-fees/university-fees/index.php",
+      "publisher": "Thomas Edison State University",
+      "accessedOn": "2026-11-29"
+    },
+    {
+      "id": "tesu-fee-policy",
+      "title": "Undergraduate Tuition and Fee Descriptions: residency and graduation audit requirements",
+      "url": "https://tesu.smartcatalogiq.com/current/undergraduate-catalog/university-policies-and-procedures/undergraduate-academic-policies/enrollment/undergraduate-tuition-and-fee-descriptions/",
+      "publisher": "Thomas Edison State University",
+      "accessedOn": "2026-11-29"
+    },
+    {
+      "id": "tesu-calendar",
+      "title": "12-Week Undergraduate Academic Calendar: January and May 2027 terms",
+      "url": "https://www.tesu.edu/student-resources/academic-calendars/undergraduate.php",
+      "publisher": "Thomas Edison State University",
+      "accessedOn": "2026-11-29"
+    },
+    {
+      "id": "tesu-liberal-program",
+      "title": "B.A. in Liberal Studies",
+      "url": "https://www.tesu.edu/degrees-programs/bachelors/ba-liberal-studies.php",
+      "publisher": "Thomas Edison State University",
+      "accessedOn": "2026-11-29"
+    }
+  ]
+}

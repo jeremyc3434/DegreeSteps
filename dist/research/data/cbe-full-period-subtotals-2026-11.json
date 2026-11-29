@@ -1,0 +1,281 @@
+{
+  "report": {
+    "id": "cbe-billing-periods-2026",
+    "title": "Competency-based tuition: what another billing period costs",
+    "path": "/research/competency-based-tuition-billing-2026/",
+    "publishedOn": "2026-11-29",
+    "updatedOn": "2026-11-29",
+    "reviewedOn": "2026-11-29",
+    "dataPeriod": "Rates and policies reviewed November 29, 2026: UMPI academic year 2026–27 and WGU November 2026 catalog.",
+    "methods": [
+      {
+        "text": "We reviewed official pricing and policy pages on November 29, 2026. WGU’s catalog landing page identifies November 2026 as the current edition; that catalog’s October 1, 2026 rate schedule and the exact Business Management program page support the WGU amounts used here.",
+        "sourceIds": [
+          "wgu-current-catalog",
+          "wgu-november-2026-billing",
+          "wgu-business-rate"
+        ]
+      },
+      {
+        "text": "Each subtotal equals full billing periods × (tuition + recurring fees included in the table) + one-time charges included. UMPI’s fee input is zero because this table adds no additional recurring fee; other possible or unresolved charges remain excluded."
+      },
+      {
+        "text": "All scenarios hold the reviewed rates constant. Later periods may fall outside the current price schedule; no future rate freeze is assumed as an institutional promise. We do not convert eight weeks to calendar months, or competency units to another institution’s credits."
+      }
+    ],
+    "limitations": [
+      {
+        "text": "These subtotals cover the listed charges, not the full cost of attendance or a guaranteed graduation price. Prior credit, eligibility, academic progress and current account status determine the applicable personal case."
+      },
+      {
+        "text": "Housing, living costs, aid, discounts, scholarships, optional services, special course charges and unresolved charges are excluded. UMPI campus residence would add charges. WGU application waivers and qualifying final-term adjustments change the illustrated bill."
+      },
+      {
+        "text": "The chart compares one to three full bills within each program. It is not a prediction that any student will finish in one, two or three periods. Neither program’s billing duration is a completion-time promise."
+      }
+    ]
+  },
+  "dataset": {
+    "id": "cbe-full-period-subtotals-2026-11",
+    "title": "Full billing period scenarios at two selected programs",
+    "description": "Six constant-rate examples. UMPI uses eight-week sessions; WGU uses six-calendar-month terms. Each subtotal includes only the charges specified in that row.",
+    "period": "November 2026 price snapshot",
+    "temporalCoverage": "2026-11-29",
+    "columns": [
+      {
+        "key": "scenario",
+        "label": "Full billing period scenario",
+        "type": "string"
+      },
+      {
+        "key": "program",
+        "label": "Program and applicant scope",
+        "type": "string"
+      },
+      {
+        "key": "billingPeriod",
+        "label": "Published billing period",
+        "type": "string"
+      },
+      {
+        "key": "fullPeriods",
+        "label": "Full periods billed",
+        "type": "integer"
+      },
+      {
+        "key": "tuitionPerPeriod",
+        "label": "Tuition per period",
+        "type": "number",
+        "unit": "USD"
+      },
+      {
+        "key": "recurringFeesIncludedPerPeriod",
+        "label": "Recurring fees included per period",
+        "type": "number",
+        "unit": "USD"
+      },
+      {
+        "key": "knownOneTimeChargesIncluded",
+        "label": "Known one-time charges included",
+        "type": "number",
+        "unit": "USD"
+      },
+      {
+        "key": "tuitionAndIncludedFees",
+        "label": "Tuition plus included fees",
+        "type": "number",
+        "unit": "USD"
+      },
+      {
+        "key": "formula",
+        "label": "Calculation",
+        "type": "string"
+      },
+      {
+        "key": "scope",
+        "label": "Rate and cost boundaries",
+        "type": "string"
+      }
+    ],
+    "rows": [
+      {
+        "scenario": "UMPI: 1 full eight-week session",
+        "program": "UMPI YourPace undergraduate Business Administration; online, off campus",
+        "billingPeriod": "8 weeks",
+        "fullPeriods": 1,
+        "tuitionPerPeriod": 1800,
+        "knownOneTimeChargesIncluded": 0,
+        "formula": "1 × ($1,800 + $0) + $0 = $1,800",
+        "scope": "AY2026–27 rate held constant; no additional universal recurring program fee identified; application free; unverified graduation charges, housing, optional fees and aid excluded.",
+        "sourceIds": [
+          "umpi-yourpace-2026-tuition",
+          "umpi-yourpace-fee-table",
+          "umpi-yourpace-materials",
+          "umpi-yourpace-business-admission"
+        ],
+        "recurringFeesIncludedPerPeriod": 0,
+        "tuitionAndIncludedFees": 1800
+      },
+      {
+        "scenario": "UMPI: 2 full eight-week sessions",
+        "program": "UMPI YourPace undergraduate Business Administration; online, off campus",
+        "billingPeriod": "8 weeks",
+        "fullPeriods": 2,
+        "tuitionPerPeriod": 1800,
+        "knownOneTimeChargesIncluded": 0,
+        "formula": "2 × ($1,800 + $0) + $0 = $3,600",
+        "scope": "AY2026–27 rate held constant; no additional universal recurring program fee identified; application free; unverified graduation charges, housing, optional fees and aid excluded.",
+        "sourceIds": [
+          "umpi-yourpace-2026-tuition",
+          "umpi-yourpace-fee-table",
+          "umpi-yourpace-materials",
+          "umpi-yourpace-business-admission"
+        ],
+        "recurringFeesIncludedPerPeriod": 0,
+        "tuitionAndIncludedFees": 3600
+      },
+      {
+        "scenario": "UMPI: 3 full eight-week sessions",
+        "program": "UMPI YourPace undergraduate Business Administration; online, off campus",
+        "billingPeriod": "8 weeks",
+        "fullPeriods": 3,
+        "tuitionPerPeriod": 1800,
+        "knownOneTimeChargesIncluded": 0,
+        "formula": "3 × ($1,800 + $0) + $0 = $5,400",
+        "scope": "AY2026–27 rate held constant; no additional universal recurring program fee identified; application free; unverified graduation charges, housing, optional fees and aid excluded.",
+        "sourceIds": [
+          "umpi-yourpace-2026-tuition",
+          "umpi-yourpace-fee-table",
+          "umpi-yourpace-materials",
+          "umpi-yourpace-business-admission"
+        ],
+        "recurringFeesIncludedPerPeriod": 0,
+        "tuitionAndIncludedFees": 5400
+      },
+      {
+        "scenario": "WGU: 1 full six-month term",
+        "program": "WGU B.S. Business Management; new applicant with unwaived application fee",
+        "billingPeriod": "6 calendar months",
+        "fullPeriods": 1,
+        "tuitionPerPeriod": 3850,
+        "knownOneTimeChargesIncluded": 65,
+        "formula": "1 × ($3,850 + $200) + $65 = $4,115",
+        "scope": "November 2026 rates held constant; full-billed terms only; $65 application included once; paid in full without card/payment-plan charges; proration, aid and other costs excluded.",
+        "sourceIds": [
+          "wgu-business-rate",
+          "wgu-november-2026-billing",
+          "wgu-final-term-proration"
+        ],
+        "recurringFeesIncludedPerPeriod": 200,
+        "tuitionAndIncludedFees": 4115
+      },
+      {
+        "scenario": "WGU: 2 full six-month terms",
+        "program": "WGU B.S. Business Management; new applicant with unwaived application fee",
+        "billingPeriod": "6 calendar months",
+        "fullPeriods": 2,
+        "tuitionPerPeriod": 3850,
+        "knownOneTimeChargesIncluded": 65,
+        "formula": "2 × ($3,850 + $200) + $65 = $8,165",
+        "scope": "November 2026 rates held constant; full-billed terms only; $65 application included once; paid in full without card/payment-plan charges; proration, aid and other costs excluded.",
+        "sourceIds": [
+          "wgu-business-rate",
+          "wgu-november-2026-billing",
+          "wgu-final-term-proration"
+        ],
+        "recurringFeesIncludedPerPeriod": 200,
+        "tuitionAndIncludedFees": 8165
+      },
+      {
+        "scenario": "WGU: 3 full six-month terms",
+        "program": "WGU B.S. Business Management; new applicant with unwaived application fee",
+        "billingPeriod": "6 calendar months",
+        "fullPeriods": 3,
+        "tuitionPerPeriod": 3850,
+        "knownOneTimeChargesIncluded": 65,
+        "formula": "3 × ($3,850 + $200) + $65 = $12,215",
+        "scope": "November 2026 rates held constant; full-billed terms only; $65 application included once; paid in full without card/payment-plan charges; proration, aid and other costs excluded.",
+        "sourceIds": [
+          "wgu-business-rate",
+          "wgu-november-2026-billing",
+          "wgu-final-term-proration"
+        ],
+        "recurringFeesIncludedPerPeriod": 200,
+        "tuitionAndIncludedFees": 12215
+      }
+    ],
+    "chart": {
+      "type": "bar",
+      "labelKey": "scenario",
+      "valueKey": "tuitionAndIncludedFees",
+      "title": "The cost of one, two or three full billing periods",
+      "description": "The periods have different lengths and do not represent equal workloads. WGU totals include one unwaived $65 application fee. These examples do not predict graduation dates.",
+      "unit": "USD"
+    }
+  },
+  "sources": [
+    {
+      "id": "umpi-yourpace-2026-tuition",
+      "title": "YourPace tuition: academic year 2026–2027",
+      "url": "https://www.umpi.edu/yourpace/tuition/",
+      "publisher": "University of Maine at Presque Isle",
+      "accessedOn": "2026-11-29"
+    },
+    {
+      "id": "umpi-yourpace-fee-table",
+      "title": "Student Financial Services: tuition, enrollment fees and campus housing",
+      "url": "https://www.umpi.edu/student-financial-services/student-accounts/tuition-a-fees/",
+      "publisher": "University of Maine at Presque Isle",
+      "accessedOn": "2026-11-29"
+    },
+    {
+      "id": "umpi-yourpace-materials",
+      "title": "What is YourPace? Tuition, materials and completion conditions",
+      "url": "https://www.umpi.edu/yourpace/what-is-yourpace/",
+      "publisher": "University of Maine at Presque Isle",
+      "accessedOn": "2026-11-29"
+    },
+    {
+      "id": "umpi-yourpace-business-admission",
+      "title": "YourPace Business Administration: application fee and admission requirements",
+      "url": "https://www.umpi.edu/yourpace/academic_programs/business-administration/",
+      "publisher": "University of Maine at Presque Isle",
+      "accessedOn": "2026-11-29"
+    },
+    {
+      "id": "umpi-yourpace-eligibility",
+      "title": "YourPace admission requirements",
+      "url": "https://www.umpi.edu/yourpace/admissions-requirements/",
+      "publisher": "University of Maine at Presque Isle",
+      "accessedOn": "2026-11-29"
+    },
+    {
+      "id": "wgu-business-rate",
+      "title": "B.S. Business Management: tuition, term length and resource charge",
+      "url": "https://www.wgu.edu/online-business-degrees/business-management-bachelors-program.html",
+      "publisher": "Western Governors University",
+      "accessedOn": "2026-11-29"
+    },
+    {
+      "id": "wgu-november-2026-billing",
+      "title": "November 2026 Institutional Catalog: tuition, fees and final term students",
+      "url": "https://www.wgu.edu/content/dam/wgu-65-assets/western-governors/documents/institutional-catalog/2026/WGU%20Institutional%20Catalog%20-%20November%202026.pdf",
+      "publisher": "Western Governors University",
+      "accessedOn": "2026-11-29"
+    },
+    {
+      "id": "wgu-final-term-proration",
+      "title": "Tuition Information for Part-Time Enrollment",
+      "url": "https://cm.wgu.edu/t5/Financial-Services/Tuition-Information-for-Part-Time-Enrollment/ta-p/107",
+      "publisher": "Western Governors University",
+      "accessedOn": "2026-11-29"
+    },
+    {
+      "id": "wgu-current-catalog",
+      "title": "Institutional Catalog: current November 2026 edition",
+      "url": "https://www.wgu.edu/about/institutional-catalog.html",
+      "publisher": "Western Governors University",
+      "accessedOn": "2026-11-29"
+    }
+  ]
+}

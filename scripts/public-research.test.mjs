@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {validateResearchContent,researchPath,researchDownloadPath,renderResearchHub,renderResearchReport,renderResearchChart,renderResearchTable,researchSchemas,renderResearchCSV,renderResearchJSON} from './public-research.mjs';
+import {validateResearchContent,researchPath,researchDownloadPath,safeResearchToolHref,renderResearchHub,renderResearchReport,renderResearchChart,renderResearchTable,researchSchemas,renderResearchCSV,renderResearchJSON} from './public-research.mjs';
 import {safeEditorialHref} from './public-editorial.mjs';
 
 const fixture=()=>({reports:[{id:'sample-analysis',slug:'sample-analysis',title:'A reviewed sample',description:'A small synthetic report used to verify research publication and accessible data rendering.',publishedOn:'2026-11-28',updatedOn:'2026-11-29',dataPeriod:'2024–25 cohort',category:'Transfer research',readingMinutes:5,findings:[{label:'Share in this synthetic example',value:60,unit:'%',sourceId:'official-example'}],sections:[{id:'interpretation',title:'What this means',paragraphs:[{text:'The example describes this cohort, not an individual outcome.',sourceIds:['official-example']}]}],methods:[{text:'Divide the reported example count by its stated denominator.',sourceIds:['official-example']}],limitations:['This is a synthetic sample.'],sources:[{id:'official-example',title:'Official example data',publisher:'Example publisher',url:'https://example.edu/research?year=2024&view=all',publishedOn:'2026-11-01',accessedOn:'2026-11-29'}],dataset:{id:'sample-analysis-data',title:'Synthetic example dataset',description:'The selected values used in the synthetic example chart.',period:'2024–25',temporalCoverage:'2024/2025',columns:[{key:'group',label:'Group',type:'string'},{key:'share',label:'Share',type:'number',unit:'%'},{key:'count',label:'Count',type:'integer',nullable:true},{key:'derived',label:'Calculated',type:'boolean'}],rows:[{group:'Group A, "quoted"',share:60,count:6,derived:false,sourceIds:['official-example']},{group:'Group B',share:40,count:null,derived:true,sourceIds:['official-example']}],chart:{type:'bar',labelKey:'group',valueKey:'share',title:'Shares in the example cohort',description:'The two groups share the same denominator.',unit:'%'}}}]});
@@ -54,6 +54,27 @@ test('Article and Dataset schema separate actual publication dates from data yea
  const report=validate(fixture()).reports[0],[article,dataset]=researchSchemas(report,{origin:'https://preview.example'});
  assert.deepEqual(article['@type'],['Article','Report']);assert.equal(article.datePublished,'2026-11-28');assert.equal(article.dateModified,'2026-11-29');assert.equal(dataset.temporalCoverage,'2024/2025');assert.equal(dataset.name,report.dataset.title);assert(!Object.hasOwn(dataset,'license'));
  assert.equal(article.hasPart['@id'],dataset['@id']);assert.deepEqual(dataset.distribution.map(item=>item.contentUrl),['https://preview.example/research/data/sample-analysis-data.csv','https://preview.example/research/data/sample-analysis-data.json']);assert.deepEqual(article.citation,report.sources.map(source=>source.url));
+});
+
+test('optional contextual tool links reuse only narrowly scoped internal tuition comparisons',()=>{
+ const manifest=fixture(),report=manifest.reports[0],withoutTools=renderResearchReport(report);
+ assert.doesNotMatch(withoutTools,/id="tools"|href="#tools"|Explore your own tuition scenario/);
+ report.toolLinks=[];validate(manifest);assert.equal(renderResearchReport(report),withoutTools,'An absent or empty field preserves existing report markup.');
+ report.toolLinks=[{label:'Edit the UMPI tuition assumptions',href:'/compare/?school=umpi-yourpace#compare-costs',description:'Enter paid sessions and an outside-course budget. Most fees are excluded, so this is not the report’s tuition-plus-fees total.'},{label:'<script>escaped label</script>',href:'/compare/?school=tesu-standard#compare-costs',description:'<img src=x onerror=alert(1)> is plain text.'}];
+ validate(manifest);const html=renderResearchReport(report);
+ assert.equal((html.match(/id="tools"/g)||[]).length,1);assert.match(html,/href="#tools">Explore tuition scenarios/);assert.match(html,/href="\/compare\/\?school=umpi-yourpace#compare-costs"/);
+ assert.match(html,/It excludes most fees\./);assert.match(html,/&lt;script&gt;escaped label&lt;\/script&gt;/);assert.match(html,/&lt;img src=x onerror=alert\(1\)&gt;/);assert.doesNotMatch(html,/<script>|<img src=x/);
+ assert(html.indexOf('id="tools"')>html.indexOf('id="interpretation"'));assert(html.indexOf('id="tools"')<html.indexOf('id="data"'));
+ const unsafe=['https://degreesteps.com/compare/?school=umpi-yourpace#compare-costs','//degreesteps.com/compare/?school=umpi-yourpace#compare-costs','javascript:alert(1)','/compare/?school=umpi-yourpace&other=1#compare-costs','/compare/?school=umpi-yourpace&school=tesu-standard#compare-costs','/compare/?school=umpi-yourpace#other','/compare/?school=umpi-yourpace','/compare/?school=%75mpi-yourpace#compare-costs','/compare/?school=../portal#compare-costs','/research/?school=umpi-yourpace#compare-costs','/api/portal/profile'];
+ for(const href of unsafe){assert.equal(safeResearchToolHref(href),'',href);const bad=fixture();bad.reports[0].toolLinks=[{label:'Comparison',href,description:'Tuition only.'}];assert.throws(()=>validate(bad),href);}
+ for(const mutate of [
+  data=>{data.reports[0].toolLinks=Array.from({length:4},()=>report.toolLinks[0]);},
+  data=>{data.reports[0].toolLinks=[report.toolLinks[0],report.toolLinks[0]];},
+  data=>{data.reports[0].toolLinks=[{...report.toolLinks[0],label:''}];},
+  data=>{data.reports[0].toolLinks=[{...report.toolLinks[0],description:'x'.repeat(1001)}];},
+  data=>{data.reports[0].toolLinks=[{...report.toolLinks[0],onclick:'alert(1)'}];},
+  data=>{data.reports[0].sections[0].id='tools';}
+ ]){const bad=fixture();mutate(bad);assert.throws(()=>validate(bad));}
 });
 
 test('published research manifest and built exports match their visible pages and sitemap dates',async()=>{

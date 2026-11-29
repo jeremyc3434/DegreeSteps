@@ -10,6 +10,8 @@ const fs = require('node:fs/promises');
 const http = require('node:http');
 const path = require('node:path');
 const {mountOfflineSite} = require('./test-support/offline-site.cjs');
+const Cost = require('./dist/cost-engine.js');
+const costData = require('./dist/data/cost-comparisons.json');
 
 const ROOT = __dirname;
 let ORIGIN = 'http://127.0.0.1:8133';
@@ -125,7 +127,7 @@ async function fixtures(reports) {
 }
 
 async function startDownloadServer(reports, events) {
-  // Only these six built files are exposed. A real HTTP response avoids the
+  // Only the declared built exports are exposed. A real HTTP response avoids the
   // canceled download bodies Chromium can produce for synthetic route.fulfill.
   const files = new Map(await Promise.all(reports.flatMap(report => ['csv', 'json'].map(async format => {
     const pathname = dataPath(report, format);
@@ -241,6 +243,77 @@ async function methodology(page) {
   await responsive(page, '/research/methodology/');
 }
 
+async function reportTools(page, report, {interactive = false, device} = {}) {
+  if (!report.toolLinks?.length) return;
+  const tools = page.locator('#tools');
+  assert(await tools.getByRole('heading', {name: 'Explore your own tuition scenario', exact: true}).isVisible());
+  const scope = normalized(await tools.locator(':scope > p').innerText());
+  assert.match(scope, /tuition and an optional outside-course budget/i);
+  assert.match(scope, /excludes most fees/i, 'The tuition tool must not appear to reproduce the report\'s fee-inclusive totals.');
+  assert.match(scope, /assumptions can differ from this report/i, 'The report and tool retain their own program and rate assumptions.');
+  assert.equal(await tools.locator('li').count(), report.toolLinks.length);
+  for (const link of report.toolLinks) {
+    const action = tools.getByRole('link', {name: link.label, exact: true});
+    assert(await action.isVisible(), 'The contextual tool label is visible.');
+    assert.equal(await action.getAttribute('href'), link.href);
+    const description = tools.locator('li').filter({has: page.getByRole('link', {name: link.label, exact: true})}).locator('p');
+    assert(await description.isVisible(), 'The contextual tool description is visible.');
+    assert.equal(normalized(await description.innerText()), normalized(link.description));
+    const target = new URL(link.href, ORIGIN), schoolId = target.searchParams.get('school');
+    assert.equal(target.origin, ORIGIN);
+    assert.equal(target.pathname, '/compare/');
+    assert.equal(target.hash, '#compare-costs');
+    const entry = costData.entries.find(item => item.id === schoolId);
+    assert(entry, 'The report links an existing published comparison entry: ' + schoolId);
+    if (!interactive) continue;
+
+    const privateDraft = await page.evaluate(() => localStorage.getItem('degreepath-guide-v3'));
+    await activate(page, action);
+    await page.waitForURL(target.href);
+    await page.waitForLoadState('networkidle');
+    const widget = page.locator('#compare-costs[data-cost-comparison]'), school = widget.locator('[data-cost-school]');
+    assert(await school.isVisible());
+    assert(await school.isEnabled(), 'The existing comparison loads its editable controls.');
+    assert.equal(await school.inputValue(), schoolId, 'The report\'s link selects its named school instead of the default college.');
+    const embedded = JSON.parse(await page.locator('#degree-cost-data').textContent());
+    assert.deepEqual(embedded.entries.find(item => item.id === schoolId), entry, 'The tool uses the published comparison entry.');
+    const toolScope = normalized(await widget.locator('.cost-scope').first().innerText());
+    assert.match(toolScope, /tuition examples/i);
+    assert.match(toolScope, /fees, books and living costs are extra/i);
+    const details = widget.locator('details.cost-details');
+    if (!await details.evaluate(element => element.open)) await activate(page, details.locator('summary'));
+    assert.equal(await details.evaluate(element => element.open), true);
+    assert.equal(normalized(await widget.locator('[data-cost-program]').innerText()), normalized(entry.programReference));
+    assert.equal(normalized(await widget.locator('[data-cost-fees]').innerText()), normalized(entry.feesNote), 'The selected entry discloses its actual fee exclusions.');
+    assert.match(await widget.locator('[data-cost-fees]').innerText(), /exclud/i);
+
+    const initial = Cost.calculate(entry, {outsideBudget: costData.defaultOutsideBudget});
+    for (const [field, amount] of [['before', initial.beforeTotal], ['after', initial.afterTotal], ['savings', Math.abs(initial.savings)]]) {
+      assert.equal(normalized(await widget.locator(`[data-cost-${field}]`).innerText()), Cost.money(amount), 'The selected school starts with its own published example.');
+    }
+    const budget = widget.locator('[data-cost-budget]');
+    await budget.fill('0');
+    await budget.press('Tab');
+    const input = {transferUnits: Number(await widget.locator('[data-cost-transfer]').inputValue()), outsideBudget: 0};
+    if (entry.model.type === 'paid-term') {
+      input.beforeTerms = Number(await widget.locator('[data-cost-before-terms]').inputValue());
+      input.afterTerms = Number(await widget.locator('[data-cost-after-terms]').inputValue());
+    } else input.unitsPerTerm = Number(await widget.locator('[data-cost-pace]').inputValue());
+    const expected = Cost.calculate(entry, input);
+    assert.equal(await budget.inputValue(), '0');
+    for (const [field, amount] of [['before', expected.beforeTotal], ['after', expected.afterTotal], ['savings', Math.abs(expected.savings)]]) {
+      assert.equal(normalized(await widget.locator(`[data-cost-${field}]`).innerText()), Cost.money(amount), 'The existing calculator updates from the entered outside budget.');
+    }
+    assert.equal(await widget.locator('[data-cost-error]').isVisible(), false);
+    await responsive(page, target.pathname + target.search);
+    await page.goBack({waitUntil: 'networkidle'});
+    await page.waitForURL(ORIGIN + reportPath(report));
+    assert.equal(normalized(await page.locator('main h1').innerText()), normalized(report.title), 'Browser Back returns to the originating report.');
+    assert.equal(await page.evaluate(() => localStorage.getItem('degreepath-guide-v3')), privateDraft, 'Exploring a public tuition scenario does not write the private degree draft.');
+    console.log(`CHECK ${device} ${reportPath(report)} links ${schoolId} with explicit fee scope and editable published costs`);
+  }
+}
+
 async function reportContent(page, report, {downloads = false, device = 'no-js'} = {}) {
   const pathname = reportPath(report), {dataset} = report;
   await navigate(page, pathname);
@@ -250,6 +323,7 @@ async function reportContent(page, report, {downloads = false, device = 'no-js'}
   assert((await meta.innerText()).includes(report.dataPeriod), 'Data period is visible next to the publication metadata.');
   assert(await meta.locator(`time[datetime="${report.publishedOn}"]`).first().isVisible());
   assert(await meta.locator('a[href^="/authors/"]').isVisible(), 'A real byline is available.');
+  await reportTools(page, report, {interactive: downloads, device});
   for (const section of report.sections) {
     const body = page.locator(`main #${section.id}`);
     assert(await body.getByRole('heading', {name: section.title, exact: true}).isVisible(), 'The report interpretation has a readable section heading.');
