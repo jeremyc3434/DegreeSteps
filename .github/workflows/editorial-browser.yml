@@ -54,6 +54,17 @@ on:
       - 'dist/public-plan-preview.css'
       - 'campus-finish-tools.test.mjs'
       - 'campus-strategy-browser.test.cjs'
+      - 'dist/plan-starter.js'
+      - 'dist/plan-starter-workspace.js'
+      - 'dist/plan-starter-workspace.css'
+      - 'dist/plan-starter-discovery.js'
+      - 'dist/plan-starter-discovery.css'
+      - 'dist/transfer-capacity.js'
+      - 'dist/starter-course-suggestions.js'
+      - 'dist/data/plan-starters.json'
+      - 'server/plan-starters.mjs'
+      - 'plan-starter-discovery-browser.test.cjs'
+      - 'community-starter-pilot-browser.test.cjs'
       - 'issue56-public-browser.test.cjs'
       - 'shared-transfer-browser.test.cjs'
       - 'student-scenarios-browser.test.cjs'
@@ -89,6 +100,8 @@ jobs:
         run: |
           export CHROMIUM_PATH="$(command -v google-chrome)"
           test -n "$CHROMIUM_PATH"
+          node community-starter-pilot-browser.test.cjs
+          node plan-starter-discovery-browser.test.cjs
           node issue56-public-browser.test.cjs
           node shared-transfer-browser.test.cjs
           node student-scenarios-browser.test.cjs
@@ -102,5 +115,6 @@ jobs:
             outputs/issue56/browser
             outputs/student-scenarios/browser
             outputs/campus-strategy/browser
+            outputs/community-pilot
           if-no-files-found: ignore
           retention-days: 14

@@ -12,7 +12,7 @@ if(typeof module==='object'&&module.exports)module.exports={publishedFinderRows:
 (function(){'use strict';
 if(typeof window==='undefined'||typeof document==='undefined')return;
 const $=id=>document.getElementById(id),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),norm=v=>String(v||'').toLowerCase(),P=window.DegreeProgramOpportunities;
-let catalog,data,rows=[],limit=30,format='',restoreFocus=null,splits=new Map(),index={plans:{},subjects:{}},freshness={},schools=[];
+let catalog,data,rows=[],limit=30,format='',restoreFocus=null,splits=new Map(),index={plans:{},subjects:{}},freshness={},schools=[],starterDiscovery=null;
 let personalClient=null,personalAvailable=false,personalProblem=false,personalPhase='idle',personalScope='',personalTicket=0,personalTimer=null,personalResults=new Map(),personalPublished=new Set(),personalTotal=0;
 const levels={associate:'Associate',bachelor:'Bachelor’s',master:'Master’s',doctorate:'Doctoral',specialist:'Specialist'};
 const mark=school=>({'Western Governors University':'WGU','Liberty University':'LU','Thomas Edison State University':'TESU','Grand Canyon University':'GCU','Southern New Hampshire University':'SNHU'})[school]||String(school||'').split(/\s+/).filter(w=>/^[A-Z]/.test(w)).map(w=>w[0]).join('').slice(0,4);
@@ -23,7 +23,16 @@ const schoolFor=p=>P.schoolFor(data,p),price=p=>fit(p).tuitionLabel||P.priceText
 const info=p=>index.plans[p.id]||{tier:'reviewed',subjects:[],questions:[]},needsConfirmation=p=>info(p).tier==='confirmation',shareOf=p=>{const s=splits.get(p.id);return s?Math.round(s.outside/s.total*100):null;};
 const fit=p=>{const f=info(p).fit,edition=value=>String(value||'').replace(/[–—]/g,'-');return f&&f.modelId===p.modelId&&(!f.modality||(p.modalities||[]).includes(f.modality))&&(!p.catalog||edition(f.catalogYear)===edition(p.catalog))?f:typeof P.fitFacts==='function'?P.fitFacts(p,schoolFor(p)):{};};
 const pace=p=>fit(p).paceLabel||P.paceText(p),isSelf=p=>fit(p).selfPaced===true;
-const fieldIds={q:'program-search',school:'program-school',level:'program-level',subject:'program-subject',pace:'program-pace',billing:'program-billing',cbe:'program-cbe',share:'program-share',credit:'program-credit',budget:'program-budget'};
+const fieldIds={q:'program-search',school:'program-school',level:'program-level',subject:'program-subject',pace:'program-pace',billing:'program-billing',cbe:'program-cbe',share:'program-share',credit:'program-credit',budget:'program-budget',...(window.DegreePlanStarterDiscovery?{planType:'program-plan-type'}:{})};
+function mergeStarterSchools(){
+ const previous=$('program-school').value;
+ const next=[...new Set([...rows.map(p=>p.school),...(starterDiscovery?.schoolNames()||[])])].sort();
+ if(JSON.stringify(next)===JSON.stringify(schools))return;
+ schools=next;
+ $('program-school').innerHTML='<option value="">All schools</option>'+schools.map(s=>'<option value="'+esc(s)+'">'+esc(s)+'</option>').join('');
+ if(schools.includes(previous))$('program-school').value=previous;
+ else{const requested=new URLSearchParams(location.search).get('school');if(schools.includes(requested))$('program-school').value=requested;}
+}
 const billingNames={'per-credit':'Per credit',subscription:'Subscription tuition','flat-term':'Flat tuition per term',annual:'Annual tuition'};
 function fitFilters(){return{competencyBased:$('program-cbe').checked?true:undefined,selfPaced:$('program-pace').value==='self-paced'?true:$('program-pace').value==='scheduled'?false:undefined,billing:$('program-billing').value||undefined};}
 function fits(p){
@@ -84,6 +93,7 @@ function applyUrl(){
  if(['50','60','70'].includes(params.get('share')))$('program-share').value=params.get('share');
  if(['institutional','ace','nccrs'].includes(params.get('credit')))$('program-credit').value=params.get('credit');
  if(['15000','25000','40000'].includes(params.get('budget')))$('program-budget').value=params.get('budget');
+ if($('program-plan-type')&&['ready','starters'].includes(params.get('planType')))$('program-plan-type').value=params.get('planType');
  $('program-personal').checked=personalAvailable&&params.get('fit')!=='0';
  if(['outside','cost','az','school'].includes(params.get('sort')))$('program-sort').value=params.get('sort');else if(personalEnabled())$('program-sort').value='fit';
  $('program-more-filters').open=Boolean($('program-level').value||$('program-pace').value||$('program-billing').value||$('program-cbe').checked||$('program-share').value||$('program-credit').value||$('program-budget').value);
@@ -191,6 +201,7 @@ function render(){
   return '<article class="pf-program" data-program="'+esc(p.id)+'"><div class="pf-main-col"><div class="pf-school-row"><span class="pf-mark" aria-hidden="true">'+esc(mark(p.school))+'</span><span class="pf-school">'+esc(p.school)+'</span></div><h2>'+esc(p.title)+'</h2><p class="pf-meta">'+esc(levels[p.level]||p.level)+' · '+esc(formats)+'</p><div class="pf-badges">'+fitBadges(p)+(needsConfirmation(p)?confirmBadge:'<span class="pf-badge pf-badge-ready">Reviewed plan</span>')+'</div>'+(choiceCount>0?'<p class="pf-choice-note">'+choiceCount+' course choice'+(choiceCount===1?'':'s')+' to make in this plan</p>':'')+tuitionBasis(p)+freshnessNote(p)+personalCard(p)+(needsConfirmation(p)?'<p class="pf-confirm-note"><strong>Open question:</strong> '+esc(info(p).questions[0]||'Some details still need confirmation with the school.')+(info(p).questions.length>1?' <span>+'+(info(p).questions.length-1)+' more in details</span>':'')+'</p>':'')+'</div><div class="pf-side"><div class="pf-price">'+priceHTML(p)+'</div><a class="pf-button pf-button-primary'+(personalized?'':' pf-open-plan')+'"'+(personalized?' data-personal-review="'+esc(p.id)+'"':'')+' href="'+esc(href)+'">'+(personalized?'Review my plan':'See courses')+'</a><button type="button" data-program-details="'+esc(p.id)+'">College &amp; transfer details</button></div></article>';
  }).join('')||'<div class="pf-empty"><h2>No course plan matches these filters.</h2><p>Remove a filter to explore other plans, or create a plan for your exact degree.</p><button type="button" id="program-reset">Clear filters</button><a class="pf-plan-link" href="request-plan.html">Build from a degree link</a></div>';
  $('program-more').hidden=filtered.length<=limit;
+ starterDiscovery?.update({readyCount:filtered.length,readySchools:rows.map(p=>({schoolName:p.school,schoolId:p.schoolId})),filters:{q:$('program-search').value,school:$('program-school').value,level:$('program-level').value,subject:$('program-subject').value,pace:$('program-pace').value,billing:$('program-billing').value,cbe:$('program-cbe').checked,share:$('program-share').value,credit:$('program-credit').value,budget:$('program-budget').value,format,planType:$('program-plan-type')?.value||''}});
 }
 function details(id){
  const p=rows.find(p=>p.id===id);if(!p)return;
@@ -230,6 +241,7 @@ function removeFilter(name){
 // Anonymous aggregate counter (growth-metrics.js): the finder was used to narrow plans. No filter values are sent.
 const growth=(event,extra={})=>{try{window.dispatchEvent(new CustomEvent('DegreeSteps:growth',{detail:{event,context:'workspace',...extra}}));}catch{/* Measurement never blocks the page. */}};
 const finderUsed=()=>growth('finder_used');
+starterDiscovery=window.DegreePlanStarterDiscovery?.mount({onChange:()=>{if(!catalog)return;const previous=$('program-school').value;mergeStarterSchools();if(previous!==$('program-school').value)render();}})||null;
 $('program-filters').addEventListener('submit',e=>{e.preventDefault();limit=30;render();syncUrl();finderUsed();});
 // The search box already re-renders on input; its change event fires on blur and would replace the
 // card a student is tapping, losing that tap.
@@ -258,8 +270,7 @@ $('program-dialog').addEventListener('close',()=>restoreFocus?.isConnected&&rest
  for(const [id,entry]of Object.entries(index.plans)){const s=entry.start;if(Number.isFinite(s?.outside)&&Number.isFinite(s?.university)&&Number.isFinite(s?.total)&&s.total>0)splits.set(id,{outside:s.outside,university:s.university,total:s.total});}
  try{const r=await fetch('data/baseline-index.json');const baselineIndex=r.ok?await r.json():null;for(const b of Object.values(baselineIndex?.baselines||{})){if(splits.has(b.pathwayId))continue;const t=b.summary||{};if(!Number.isFinite(t.transferCredits)||!Number.isFinite(t.universityCredits))continue;splits.set(b.pathwayId,{outside:t.transferCredits,university:t.universityCredits,total:Number.isFinite(t.totalCredits)?t.totalCredits:t.transferCredits+t.universityCredits});}}catch{}
  const subjectIds=[...new Set(rows.flatMap(p=>info(p).subjects))];$('program-subject').innerHTML='<option value="">All subjects</option>'+Object.entries(index.subjects).filter(([id])=>subjectIds.includes(id)).map(([id,label])=>'<option value="'+esc(id)+'">'+esc(label)+'</option>').join('');
- schools=[...new Set(rows.map(p=>p.school))].sort();
- $('program-school').innerHTML='<option value="">All schools</option>'+schools.map(s=>'<option value="'+esc(s)+'">'+esc(s)+'</option>').join('');
+ mergeStarterSchools();
  setupPersonal();applyUrl();
  $('program-coverage').querySelector('div').innerHTML='<p>'+rows.length+' complete, reviewed degree plans at '+schools.length+' schools. Each includes the full requirements, documented outside-course matches and required university coursework.</p><p>Your school records the final transfer-credit award.</p><p>Need a different degree? <a href="request-plan.html">Build a plan from its degree link</a>, or <a href="degree-audit.html">build your own plan</a>.</p>';
  render();

@@ -1,0 +1,38 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {buildPlanStarters} from './scripts/build-plan-starters.mjs';
+import Starter from './dist/plan-starter.js';
+
+test('editorial starting outlines preserve published categories without preselecting baseline courses',async()=>{
+ const data=await buildPlanStarters();
+ assert.equal(data.items.length,2);
+ const uiu=data.items.find(item=>item.schoolId==='upper-iowa'),uc=data.items.find(item=>item.schoolId==='cumberlands');
+ assert.equal(uiu.outlinedCredits,120);assert.equal(uiu.unallocatedCredits,0);
+ assert.equal(uc.outlinedCredits,76);assert.equal(uc.unallocatedCredits,44);
+ for(const item of data.items){
+  assert.equal(item.author.alias,'DegreeSteps Research');assert.equal(item.reviewStatus,'community');
+  assert.deepEqual(item.snapshot.choices,[]);
+  const entry=Starter.createEntry(item.snapshot,{templateId:item.id,revision:item.revision});
+  assert.equal(entry.model.completeExecutablePathway,false);
+  assert.ok(entry.model.requirements.every(row=>row.options.length===0&&row.starterChoices.length===0));
+  assert.equal(entry.model.auditProvenance.independentlyVerified,false);
+ }
+ for(const code of ['REL 120','MATH 107','ES 161','PSY 190','PS 100','ART 212','BA 352','FIN 310','BA 411','FIN 448','ART 211','HIST 110','BA 474'])assert.ok(!uiu.snapshot.requirements.some(row=>row.code===code),code+' is a baseline choice, not an unconditional degree requirement');
+ assert.equal(uiu.snapshot.requirements.find(row=>row.id==='additional-electives').credits,30);
+ assert.match(uiu.snapshot.requirements.find(row=>row.id==='general-business-emphasis').details,/at least two.*400/);
+ assert.ok(uiu.snapshot.requirements.some(row=>row.code==='ENG 101'));
+ assert.match(uc.snapshot.requirements.find(row=>row.id==='christian-faith').details,/MSMN 135 or MSMN 136/);
+ assert.match(uc.snapshot.requirements.find(row=>row.id==='business-core').details,/BADM 436/);
+ assert.ok(!uc.snapshot.requirements.some(row=>row.title==='Electives'&&row.credits===44));
+ assert.equal(uc.snapshot.policies.alternativeMaxCredits.value,null);
+ assert.equal(uiu.snapshot.policies.majorMinInstitutionCredits.value,null);
+});
+
+test('starter publication leaves original academic draft holds and reviewed library unchanged',async()=>{
+ const ui=JSON.parse(await readFile('content/pathway-kits/upper-iowa/programs/bsba-general-business-120-fayette.json','utf8'));
+ assert.equal(ui.review.status,'draft');
+ const index=JSON.parse(await readFile('dist/data/plan-library-index.json','utf8'));
+ assert.ok(!Object.keys(index.plans).some(id=>id.startsWith('seed-')));
+ const data=await buildPlanStarters();assert.deepEqual(data,await buildPlanStarters());
+});

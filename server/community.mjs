@@ -14,6 +14,7 @@ const STARTER_GUIDES = new Map([
 const STARTER_AUTHOR_SQL = [...STARTER_GUIDES.keys()].map(value=>"'"+value+"'").join(',');
 const guideAliasKey = value => value.normalize('NFKC').trim().replace(/\s+/g,' ').toLowerCase();
 const STARTER_GUIDE_ALIASES = new Set([...STARTER_GUIDES.values()].map(guideAliasKey));
+STARTER_GUIDE_ALIASES.add(guideAliasKey('DegreeSteps Research'));
 function publicAuthor(authorId,alias,user) {
   const guide=STARTER_GUIDES.get(authorId);
   return {alias:guide||alias,isYou:authorId===user?.id,...(guide?{kind:'degreesteps-guide'}:{})};

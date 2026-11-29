@@ -8,6 +8,7 @@ import { readFile, mkdir, stat } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { resolve, sep } from 'node:path';
 import { handleCommunity } from './community.mjs';
+import {handlePlanStarters,isPlanStartersPath} from './plan-starters.mjs';
 import { handlePortal } from './portal.mjs';
 import { handleAuth, resolvePortalIdentity } from './auth.mjs';
 import { handleCoach } from './coach.mjs';
@@ -109,7 +110,7 @@ const server=http.createServer(async(req,res)=>{
       const response=await handlePlanAlerts(request,alertEnv);
       res.writeHead(response.status,Object.fromEntries(response.headers));res.end(req.method==='HEAD'?undefined:Buffer.from(await response.arrayBuffer()));return;
     }
-    if(target.pathname.startsWith('/api/community/')||target.pathname.startsWith('/api/portal/')||target.pathname.startsWith('/api/auth/')||target.pathname.startsWith('/auth/')){
+    if(isPlanStartersPath(target.pathname)||target.pathname.startsWith('/api/community/')||target.pathname.startsWith('/api/portal/')||target.pathname.startsWith('/api/auth/')||target.pathname.startsWith('/auth/')){
       const headers=new Headers();for(const [key,value]of Object.entries(req.headers))if(value&&!key.startsWith('oai-authenticated-'))headers.set(key,String(value));
       const match=(req.headers.cookie||'').match(/(?:^|;\s*)degreepath_preview_user=([A-Za-z0-9_-]+)/),user=users[match?.[1]];
       if(user){headers.set('oai-authenticated-user-id',user.id);headers.set('oai-authenticated-user-email',user.email);}
@@ -118,7 +119,7 @@ const server=http.createServer(async(req,res)=>{
       const request=new Request(target,{method:req.method,headers,...(!['GET','HEAD'].includes(req.method)&&body?{body}:{} )});
       let response;
       if(target.pathname.startsWith('/api/auth/')||target.pathname.startsWith('/auth/'))response=await handleAuth(request,env);
-      else{const identity=await resolvePortalIdentity(request,env);const requestEnv={...env,PORTAL_USER:user||identity.user,PORTAL_AUTH_REQUIRED:true,PORTAL_AUTH_CONFIGURED:!!user||identity.configured};response=target.pathname.startsWith('/api/portal/')?await handlePortal(request,requestEnv):await handleCommunity(request,env,{waitUntil:promise=>promise.catch(console.error)});}
+      else{const identity=await resolvePortalIdentity(request,env);const requestEnv={...env,PORTAL_USER:user||identity.user,PORTAL_AUTH_REQUIRED:true,PORTAL_AUTH_CONFIGURED:!!user||identity.configured};response=isPlanStartersPath(target.pathname)?await handlePlanStarters(request,{...requestEnv,PLAN_STARTER_SEEDS:async()=>JSON.parse(await readFile(resolve(staticRoot,'data/plan-starters.json'),'utf8')).items}):target.pathname.startsWith('/api/portal/')?await handlePortal(request,requestEnv):await handleCommunity(request,env,{waitUntil:promise=>promise.catch(console.error)});}
       if(!response){res.writeHead(404);res.end();return;}
       const responseHeaders=Object.fromEntries(response.headers);const setCookies=response.headers.getSetCookie();if(setCookies.length)responseHeaders['Set-Cookie']=setCookies;res.writeHead(response.status,responseHeaders);res.end(Buffer.from(await response.arrayBuffer()));return;
     }

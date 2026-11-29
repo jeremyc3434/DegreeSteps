@@ -8,12 +8,14 @@ const card=(p,id)=>p.locator('[data-program="'+id+'"]'),saved=p=>p.evaluate(k=>J
 async function details(p,id){await p.locator('[data-program-details="'+id+'"]').click();await p.locator('#program-dialog').waitFor();}
 async function test(name,fn){await fn();count++;console.log('PASS '+name);}
 (async()=>{try{browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',args:['--no-sandbox']});
-// Only schools with a complete course plan are offered; directory-only schools are not listed until a plan exists.
-await test('only schools with a complete degree plan are selectable, and each shows its plans',async()=>{const p=await page();const options=(await p.locator('#program-school option').allTextContents()).filter(name=>name!=='All schools');
+// Reviewed plans and explicit starting templates are offered; a directory listing alone still grants neither.
+await test('reviewed schools retain their complete plans and extra schools have an explicit starter',async()=>{const p=await page();const options=(await p.locator('#program-school option').allTextContents()).filter(name=>name!=='All schools');
  const planned=new Set(available.map(route=>route.school));
- assert.deepEqual([...options].sort(),[...planned].sort());
- for(const school of data.schools.filter(school=>!planned.has(school.name)))assert(!options.includes(school.name),school.name+' has no plan and must not be listed');
- for(const name of options){await p.locator('#program-school').selectOption(name);assert((await p.locator('.pf-program').count())>0,name);assert((await p.locator('.pf-school').allTextContents()).every(text=>text===name),name);}});
+ for(const name of planned)assert(options.includes(name),name+' reviewed plans remain discoverable');
+ const starting=new Set(require('./dist/data/plan-starters.json').items.map(item=>item.snapshot.schoolName));
+ for(const name of options)assert(planned.has(name)||starting.has(name),name+' needs an actual plan or starter');
+ for(const school of data.schools.filter(school=>!planned.has(school.name)&&!starting.has(school.name)))assert(!options.includes(school.name),school.name+' has only a directory listing');
+ for(const name of planned){await p.locator('#program-school').selectOption(name);assert((await p.locator('.pf-program').count())>0,name);assert((await p.locator('.pf-school').allTextContents()).every(text=>text===name),name);}});
 const index=require('./dist/data/plan-library-index.json'),planIds=new Set(available.map(route=>route.id));
 await test('directory programs without a complete course plan never appear in the finder',async()=>{const p=await page();
  const shown=await p.locator('.pf-program').evaluateAll(cards=>cards.map(card=>card.dataset.program));assert(shown.length>0);for(const id of shown)assert(planIds.has(id),id+' has no complete plan');

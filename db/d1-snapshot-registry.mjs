@@ -884,6 +884,169 @@ export const D1_SNAPSHOT_TABLES = Object.freeze([
     ]
   },
   {
+    "name": "community_plan_starter_reports",
+    "columns": [
+      {
+        "name": "id",
+        "type": "text"
+      },
+      {
+        "name": "starter_id",
+        "type": "text"
+      },
+      {
+        "name": "user_id",
+        "type": "text"
+      },
+      {
+        "name": "reason",
+        "type": "text"
+      },
+      {
+        "name": "status",
+        "type": "text"
+      },
+      {
+        "name": "created_at",
+        "type": "integer"
+      },
+      {
+        "name": "updated_at",
+        "type": "integer"
+      },
+      {
+        "name": "reviewed_at",
+        "type": "integer"
+      },
+      {
+        "name": "reviewed_by",
+        "type": "text"
+      }
+    ]
+  },
+  {
+    "name": "community_plan_starter_revisions",
+    "columns": [
+      {
+        "name": "starter_id",
+        "type": "text"
+      },
+      {
+        "name": "revision",
+        "type": "integer"
+      },
+      {
+        "name": "snapshot_json",
+        "type": "text"
+      },
+      {
+        "name": "created_at",
+        "type": "integer"
+      }
+    ]
+  },
+  {
+    "name": "community_plan_starters",
+    "columns": [
+      {
+        "name": "id",
+        "type": "text"
+      },
+      {
+        "name": "user_id",
+        "type": "text"
+      },
+      {
+        "name": "revision",
+        "type": "integer"
+      },
+      {
+        "name": "snapshot_json",
+        "type": "text"
+      },
+      {
+        "name": "school_id",
+        "type": "text"
+      },
+      {
+        "name": "school_name",
+        "type": "text"
+      },
+      {
+        "name": "program_name",
+        "type": "text"
+      },
+      {
+        "name": "level",
+        "type": "text"
+      },
+      {
+        "name": "modality",
+        "type": "text"
+      },
+      {
+        "name": "catalog_year",
+        "type": "text"
+      },
+      {
+        "name": "credit_system",
+        "type": "text"
+      },
+      {
+        "name": "total_milli",
+        "type": "integer"
+      },
+      {
+        "name": "outlined_milli",
+        "type": "integer"
+      },
+      {
+        "name": "requirement_count",
+        "type": "integer"
+      },
+      {
+        "name": "choice_count",
+        "type": "integer"
+      },
+      {
+        "name": "open_choice_count",
+        "type": "integer"
+      },
+      {
+        "name": "parent_json",
+        "type": "text"
+      },
+      {
+        "name": "request_id",
+        "type": "text"
+      },
+      {
+        "name": "request_hash",
+        "type": "text"
+      },
+      {
+        "name": "change_token",
+        "type": "text"
+      },
+      {
+        "name": "created_at",
+        "type": "integer"
+      },
+      {
+        "name": "updated_at",
+        "type": "integer"
+      },
+      {
+        "name": "hidden_at",
+        "type": "integer"
+      },
+      {
+        "name": "hidden_reason",
+        "type": "text"
+      }
+    ]
+  },
+  {
     "name": "community_posts",
     "columns": [
       {
@@ -2796,6 +2959,36 @@ export const D1_SNAPSHOT_SCHEMA = Object.freeze([
   },
   {
     "type": "index",
+    "name": "community_plan_starter_reports_queue",
+    "tbl_name": "community_plan_starter_reports",
+    "sql": "CREATE INDEX community_plan_starter_reports_queue ON community_plan_starter_reports(status,created_at DESC,id DESC)"
+  },
+  {
+    "type": "index",
+    "name": "community_plan_starters_author",
+    "tbl_name": "community_plan_starters",
+    "sql": "CREATE INDEX community_plan_starters_author ON community_plan_starters(user_id,hidden_at,created_at DESC,id DESC)"
+  },
+  {
+    "type": "index",
+    "name": "community_plan_starters_feed",
+    "tbl_name": "community_plan_starters",
+    "sql": "CREATE INDEX community_plan_starters_feed ON community_plan_starters(hidden_at,created_at DESC,id DESC)"
+  },
+  {
+    "type": "index",
+    "name": "community_plan_starters_school",
+    "tbl_name": "community_plan_starters",
+    "sql": "CREATE INDEX community_plan_starters_school ON community_plan_starters(hidden_at,school_id,modality,catalog_year,created_at DESC,id DESC)"
+  },
+  {
+    "type": "index",
+    "name": "community_plan_starters_school_name",
+    "tbl_name": "community_plan_starters",
+    "sql": "CREATE INDEX community_plan_starters_school_name ON community_plan_starters(hidden_at,school_name COLLATE NOCASE,created_at DESC,id DESC)"
+  },
+  {
+    "type": "index",
     "name": "community_posts_author",
     "tbl_name": "community_posts",
     "sql": "CREATE INDEX `community_posts_author` ON `community_posts` (`user_id`,`deleted_at`,`created_at`,`id`)"
@@ -3276,6 +3469,36 @@ export const D1_SNAPSHOT_SCHEMA = Object.freeze([
   },
   {
     "type": "index",
+    "name": "sqlite_autoindex_community_plan_starter_reports_1",
+    "tbl_name": "community_plan_starter_reports",
+    "sql": null
+  },
+  {
+    "type": "index",
+    "name": "sqlite_autoindex_community_plan_starter_reports_2",
+    "tbl_name": "community_plan_starter_reports",
+    "sql": null
+  },
+  {
+    "type": "index",
+    "name": "sqlite_autoindex_community_plan_starter_revisions_1",
+    "tbl_name": "community_plan_starter_revisions",
+    "sql": null
+  },
+  {
+    "type": "index",
+    "name": "sqlite_autoindex_community_plan_starters_1",
+    "tbl_name": "community_plan_starters",
+    "sql": null
+  },
+  {
+    "type": "index",
+    "name": "sqlite_autoindex_community_plan_starters_2",
+    "tbl_name": "community_plan_starters",
+    "sql": null
+  },
+  {
+    "type": "index",
     "name": "sqlite_autoindex_community_posts_1",
     "tbl_name": "community_posts",
     "sql": null
@@ -3741,6 +3964,24 @@ export const D1_SNAPSHOT_SCHEMA = Object.freeze([
     "name": "community_evidence_flags",
     "tbl_name": "community_evidence_flags",
     "sql": "CREATE TABLE \"community_evidence_flags\" (\n `evidence_id` text NOT NULL REFERENCES \"community_evidence\"(`id`),\n `user_id` text NOT NULL REFERENCES `community_users`(`id`),\n `reason` text NOT NULL,\n `created_at` integer NOT NULL,\n `resolved_at` integer,\n PRIMARY KEY (`evidence_id`,`user_id`),\n CONSTRAINT \"community_evidence_flag_reason_length\" CHECK(length(`reason`) BETWEEN 3 AND 1000)\n)"
+  },
+  {
+    "type": "table",
+    "name": "community_plan_starter_reports",
+    "tbl_name": "community_plan_starter_reports",
+    "sql": "CREATE TABLE community_plan_starter_reports (\n id TEXT PRIMARY KEY,\n starter_id TEXT NOT NULL REFERENCES community_plan_starters(id),\n user_id TEXT NOT NULL REFERENCES community_users(id),\n reason TEXT NOT NULL CHECK(length(reason) BETWEEN 3 AND 1000),\n status TEXT NOT NULL DEFAULT 'open' CHECK(status IN ('open','reviewed','dismissed')),\n created_at INTEGER NOT NULL,\n updated_at INTEGER NOT NULL,\n reviewed_at INTEGER,\n reviewed_by TEXT REFERENCES community_users(id),\n UNIQUE(starter_id,user_id)\n)"
+  },
+  {
+    "type": "table",
+    "name": "community_plan_starter_revisions",
+    "tbl_name": "community_plan_starter_revisions",
+    "sql": "CREATE TABLE community_plan_starter_revisions (\n starter_id TEXT NOT NULL REFERENCES community_plan_starters(id),\n revision INTEGER NOT NULL CHECK(revision>=1),\n snapshot_json TEXT NOT NULL,\n created_at INTEGER NOT NULL,\n PRIMARY KEY(starter_id,revision)\n)"
+  },
+  {
+    "type": "table",
+    "name": "community_plan_starters",
+    "tbl_name": "community_plan_starters",
+    "sql": "CREATE TABLE community_plan_starters (\n id TEXT PRIMARY KEY,\n user_id TEXT NOT NULL REFERENCES community_users(id),\n revision INTEGER NOT NULL CHECK(revision>=1),\n snapshot_json TEXT NOT NULL,\n school_id TEXT NOT NULL,\n school_name TEXT NOT NULL,\n program_name TEXT NOT NULL,\n level TEXT NOT NULL,\n modality TEXT NOT NULL,\n catalog_year TEXT NOT NULL,\n credit_system TEXT NOT NULL,\n total_milli INTEGER NOT NULL CHECK(total_milli>0 AND total_milli<=500000),\n outlined_milli INTEGER NOT NULL CHECK(outlined_milli>0 AND outlined_milli<=total_milli+1),\n requirement_count INTEGER NOT NULL CHECK(requirement_count>=1 AND requirement_count<=500),\n choice_count INTEGER NOT NULL CHECK(choice_count>=0 AND choice_count<=500),\n open_choice_count INTEGER NOT NULL CHECK(open_choice_count>=0 AND open_choice_count<=requirement_count),\n parent_json TEXT CHECK(parent_json IS NULL OR json_valid(parent_json)),\n request_id TEXT,\n request_hash TEXT NOT NULL CHECK(length(request_hash)=64),\n change_token TEXT NOT NULL,\n created_at INTEGER NOT NULL,\n updated_at INTEGER NOT NULL,\n hidden_at INTEGER,\n hidden_reason TEXT CHECK(hidden_reason IN ('author','moderation')),\n UNIQUE(user_id,request_id),\n CHECK((hidden_at IS NULL AND hidden_reason IS NULL) OR (hidden_at IS NOT NULL AND hidden_reason IS NOT NULL))\n)"
   },
   {
     "type": "table",

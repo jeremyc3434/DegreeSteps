@@ -1,0 +1,537 @@
+{
+  "version": 1,
+  "checkedOn": "2026-11-29",
+  "items": [
+    {
+      "id": "seed-uiu-business-campus-120",
+      "revision": 1,
+      "origin": "degreesteps-research",
+      "author": {
+        "alias": "DegreeSteps Research",
+        "kind": "degreesteps-research"
+      },
+      "schoolId": "upper-iowa",
+      "schoolName": "Upper Iowa University",
+      "programName": "Business Administration, B.S. — General Business",
+      "modality": "campus",
+      "catalogYear": "2025–2026 catalog / March 2026 traditional guide",
+      "creditSystem": "semester",
+      "totalCredits": 120,
+      "outlinedCredits": 120,
+      "unallocatedCredits": 0,
+      "requirementCount": 28,
+      "choiceCount": 0,
+      "openChoiceCount": 28,
+      "reviewStatus": "community",
+      "snapshot": {
+        "kind": "degree-plan-starter",
+        "version": 1,
+        "schoolId": "upper-iowa",
+        "schoolName": "Upper Iowa University",
+        "programName": "Business Administration, B.S. — General Business",
+        "programId": "upper-iowa-bsba-general-business-120-fayette",
+        "catalogYear": "2025–2026 catalog / March 2026 traditional guide",
+        "modality": "campus",
+        "level": "bachelor",
+        "creditSystem": "semester",
+        "totalCredits": 120,
+        "sourceUrl": "https://uiu.edu/academics/programs/business-administration/",
+        "details": "Traditional 120-credit Fayette campus outline, separate from the 90-credit Express degree. Sources disagree on BA 302/203 and BA 374/274; the published requirement numbers are retained without assuming equivalent transfer awards. Current degree-policy and registration questions remain open. A one-year finish is not established.",
+        "requirements": [
+          {
+            "id": "fys-120",
+            "code": "FYS 120",
+            "title": "First Year Seminar",
+            "credits": 3,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://uiu.edu/wp-content/uploads/000-25-26-Print-Catalog-V1.3-Combined-No-Course-Desc.pdf#pages=25-28,234-239",
+            "details": "Three-credit Fayette First Year Seminar retained. The 24-transfer-credit expectation does not establish an automatic waiver, and the NIACC guide’s one-credit figure conflicts with the catalog and course page."
+          },
+          {
+            "id": "eng-101",
+            "code": "ENG 101",
+            "title": "English Composition I",
+            "credits": 3,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://uiu.edu/wp-content/uploads/000-25-26-Print-Catalog-V1.3-Combined-No-Course-Desc.pdf#pages=25-28,234-239"
+          },
+          {
+            "id": "eng-102",
+            "code": "ENG 102",
+            "title": "English Composition II",
+            "credits": 3,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://uiu.edu/wp-content/uploads/000-25-26-Print-Catalog-V1.3-Combined-No-Course-Desc.pdf#pages=25-28,234-239"
+          },
+          {
+            "id": "comm-105",
+            "code": "COMM 105",
+            "title": "Public Speaking",
+            "credits": 3,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://uiu.edu/wp-content/uploads/000-25-26-Print-Catalog-V1.3-Combined-No-Course-Desc.pdf#pages=25-28,234-239"
+          },
+          {
+            "id": "rel-120",
+            "title": "Human Values and Cultural Perspectives",
+            "credits": 3,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://uiu.edu/wp-content/uploads/000-25-26-Print-Catalog-V1.3-Combined-No-Course-Desc.pdf#pages=25-28,234-239",
+            "details": "Choose an eligible course from this published general education category. Major prerequisites must also be satisfied."
+          },
+          {
+            "id": "math-107",
+            "title": "Quantitative Reasoning",
+            "credits": 3,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://uiu.edu/wp-content/uploads/000-25-26-Print-Catalog-V1.3-Combined-No-Course-Desc.pdf#pages=25-28,234-239",
+            "details": "Choose an eligible course from this published general education category. Major prerequisites must also be satisfied."
+          },
+          {
+            "id": "es-161",
+            "title": "Science",
+            "credits": 3,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://uiu.edu/wp-content/uploads/000-25-26-Print-Catalog-V1.3-Combined-No-Course-Desc.pdf#pages=25-28,234-239",
+            "details": "Choose an eligible course from this published general education category. Major prerequisites must also be satisfied."
+          },
+          {
+            "id": "psy-190",
+            "title": "Social Science",
+            "credits": 3,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://uiu.edu/wp-content/uploads/000-25-26-Print-Catalog-V1.3-Combined-No-Course-Desc.pdf#pages=25-28,234-239",
+            "details": "Choose an eligible course from this published general education category. Major prerequisites must also be satisfied."
+          },
+          {
+            "id": "ps-100",
+            "title": "Civics, Ethics and Citizenship",
+            "credits": 3,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://uiu.edu/wp-content/uploads/000-25-26-Print-Catalog-V1.3-Combined-No-Course-Desc.pdf#pages=25-28,234-239",
+            "details": "Choose an eligible course from this published general education category. Major prerequisites must also be satisfied."
+          },
+          {
+            "id": "art-212",
+            "title": "Creative Expression",
+            "credits": 3,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://uiu.edu/wp-content/uploads/000-25-26-Print-Catalog-V1.3-Combined-No-Course-Desc.pdf#pages=25-28,234-239",
+            "details": "Choose an eligible course from this published general education category. Major prerequisites must also be satisfied."
+          },
+          {
+            "id": "econ-160",
+            "code": "ECON 160",
+            "title": "Principles of Microeconomics",
+            "credits": 3,
+            "section": "Business core",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://uiu.edu/academics/programs/business-administration/"
+          },
+          {
+            "id": "econ-161",
+            "code": "ECON 161",
+            "title": "Principles of Macroeconomics",
+            "credits": 3,
+            "section": "Business core",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://uiu.edu/academics/programs/business-administration/"
+          },
+          {
+            "id": "acct-201",
+            "code": "ACCT 201",
+            "title": "Accounting Principles I",
+            "credits": 3,
+            "section": "Business core",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://uiu.edu/academics/programs/business-administration/"
+          },
+          {
+            "id": "acct-202",
+            "code": "ACCT 202",
+            "title": "Accounting Principles II",
+            "credits": 3,
+            "section": "Business core",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://uiu.edu/academics/programs/business-administration/"
+          },
+          {
+            "id": "mkt-208",
+            "code": "MKT 208",
+            "title": "Marketing Principles",
+            "credits": 3,
+            "section": "Business core",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://uiu.edu/academics/programs/business-administration/"
+          },
+          {
+            "id": "ba-210",
+            "code": "BA 210",
+            "title": "Management Principles",
+            "credits": 3,
+            "section": "Business core",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://uiu.edu/academics/programs/business-administration/"
+          },
+          {
+            "id": "ba-222",
+            "code": "BA 222",
+            "title": "Management Information Systems",
+            "credits": 3,
+            "section": "Business core",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://uiu.edu/academics/programs/business-administration/"
+          },
+          {
+            "id": "math-220",
+            "title": "Business statistics requirement",
+            "credits": 3,
+            "section": "Business core",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://uiu.edu/academics/programs/business-administration/",
+            "details": "The published business core permits BA 256 or MATH 220. No course has been selected."
+          },
+          {
+            "id": "ba-302",
+            "code": "BA 302",
+            "title": "Business Law and Ethics",
+            "credits": 3,
+            "section": "Business core",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://uiu.edu/academics/programs/business-administration/",
+            "details": "The current degree page and March 2026 traditional guide name this course. Fayette’s 2026–2027 schedule instead lists BA 203/BA 274; their equivalency is unresolved. No Sophia award for the differently numbered course is applied here."
+          },
+          {
+            "id": "fin-341",
+            "code": "FIN 341",
+            "title": "Corporate Financial Management",
+            "credits": 3,
+            "section": "Business core",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://uiu.edu/academics/programs/business-administration/"
+          },
+          {
+            "id": "ba-356",
+            "code": "BA 356",
+            "title": "Quantitative Analysis for Business II",
+            "credits": 3,
+            "section": "Business core",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://uiu.edu/academics/programs/business-administration/"
+          },
+          {
+            "id": "ba-374",
+            "code": "BA 374",
+            "title": "Business Communication",
+            "credits": 3,
+            "section": "Business core",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://uiu.edu/academics/programs/business-administration/",
+            "details": "The current degree page and March 2026 traditional guide name this course. Fayette’s 2026–2027 schedule instead lists BA 203/BA 274; their equivalency is unresolved. No Sophia award for the differently numbered course is applied here."
+          },
+          {
+            "id": "ba-460",
+            "code": "BA 460",
+            "title": "Strategic Management",
+            "credits": 3,
+            "section": "Business core",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://uiu.edu/academics/programs/business-administration/",
+            "details": "Senior standing and within nine credit hours of program completion are required. In this 120-credit plan, schedule BA 460 in the final nine credits after reaching the published 90-earned-credit senior threshold; do not infer a guaranteed term or seat."
+          },
+          {
+            "id": "ba-361",
+            "code": "BA 361",
+            "title": "Human Resources Management",
+            "credits": 3,
+            "section": "Business Administration core",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://uiu.edu/academics/programs/business-administration/"
+          },
+          {
+            "id": "ba-370",
+            "code": "BA 370",
+            "title": "Entrepreneurship and Small Business Management",
+            "credits": 3,
+            "section": "Business Administration core",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://uiu.edu/academics/programs/business-administration/"
+          },
+          {
+            "id": "ba-423",
+            "code": "BA 423",
+            "title": "Production and Operations Management",
+            "credits": 3,
+            "section": "Business Administration core",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://uiu.edu/academics/programs/business-administration/"
+          },
+          {
+            "id": "general-business-emphasis",
+            "title": "General Business emphasis",
+            "credits": 12,
+            "section": "General Business emphasis",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://uiu.edu/academics/programs/business-administration/",
+            "details": "Choose four 300- or 400-level courses in ACCT, BA, ECON, FIN, HSA, MKT, SA or SCM; at least two must be at the 400 level. Choices must be distinct from courses already used in the degree. No course has been selected."
+          },
+          {
+            "id": "additional-electives",
+            "title": "Additional elective credits",
+            "credits": 30,
+            "section": "Electives",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://uiu.edu/wp-content/uploads/DMACC-Business-Admin-Entrepre-AAS-to-Business-Admin-General-2025-26.pdf",
+            "details": "This is the published 30-credit balance in the traditional 120-credit General Business guide. Choose applicable, nonduplicative electives while meeting the degree’s upper-level and residency rules. No course has been selected."
+          }
+        ],
+        "policies": {
+          "externalMaxCredits": {
+            "value": 90,
+            "status": "published",
+            "sourceUrl": "https://uiu.edu/academics/programs/business-administration/"
+          },
+          "institutionMinCredits": {
+            "value": 30,
+            "status": "published",
+            "sourceUrl": "https://uiu.edu/wp-content/uploads/000-25-26-Print-Catalog-V1.3-Combined-No-Course-Desc.pdf#pages=25-28,234-239"
+          },
+          "upperMinCredits": {
+            "value": 30,
+            "status": "published",
+            "sourceUrl": "https://uiu.edu/academics/programs/business-administration/"
+          },
+          "alternativeMaxCredits": {
+            "value": 90,
+            "status": "published",
+            "sourceUrl": "https://uiu.edu/wp-content/uploads/000-25-26-Print-Catalog-V1.3-Combined-No-Course-Desc.pdf#pages=25-28,234-239"
+          },
+          "lowerDivisionTransferMaxCredits": {
+            "value": 78,
+            "status": "published",
+            "sourceUrl": "https://uiu.edu/academics/programs/business-administration/"
+          },
+          "upperDivisionTransferMaxCredits": {
+            "value": 12,
+            "status": "published",
+            "sourceUrl": "https://uiu.edu/academics/programs/business-administration/"
+          },
+          "majorMinInstitutionCredits": {
+            "value": null,
+            "status": "unknown"
+          }
+        },
+        "choices": []
+      }
+    },
+    {
+      "id": "seed-cumberlands-business-campus",
+      "revision": 1,
+      "origin": "degreesteps-research",
+      "author": {
+        "alias": "DegreeSteps Research",
+        "kind": "degreesteps-research"
+      },
+      "schoolId": "cumberlands",
+      "schoolName": "University of the Cumberlands",
+      "programName": "Business Administration, B.S.",
+      "modality": "campus",
+      "catalogYear": "",
+      "creditSystem": "semester",
+      "totalCredits": 120,
+      "outlinedCredits": 76,
+      "unallocatedCredits": 44,
+      "requirementCount": 11,
+      "choiceCount": 0,
+      "openChoiceCount": 11,
+      "reviewStatus": "community",
+      "snapshot": {
+        "kind": "degree-plan-starter",
+        "version": 1,
+        "schoolId": "cumberlands",
+        "schoolName": "University of the Cumberlands",
+        "programName": "Business Administration, B.S.",
+        "catalogYear": "",
+        "modality": "campus",
+        "level": "bachelor",
+        "creditSystem": "semester",
+        "totalCredits": 120,
+        "sourceUrl": "https://www.ucumberlands.edu/academics/undergraduate/business-administration",
+        "details": "Partial campus outline from the public degree and general education pages: 37 general education and 39 business credits are identified; 44 credits still need their exact requirement allocation. Those credits are not assumed to be electives. The applicable catalog year needs confirmation. Campus community-service and UC Engage requirements also apply. No transfer-course choices or completion timeline are proposed.",
+        "requirements": [
+          {
+            "id": "christian-faith",
+            "title": "Christian Faith",
+            "credits": 6,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://www.ucumberlands.edu/academics",
+            "details": "Three credit hours must be from either MSMN 135 or MSMN 136 At least 3 credits must be from MSMN 135 or MSMN 136. Published eligible course list: MSMN 133, MSMN 135, MSMN 136, MSMN 233, MSMN 239."
+          },
+          {
+            "id": "writing-competence",
+            "title": "Writing Competence",
+            "credits": 6,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://www.ucumberlands.edu/academics",
+            "details": "Published required courses: ENGL 131 English Composition I; ENGL 132 English Composition II. Individual course quantities have not been assigned from the block total."
+          },
+          {
+            "id": "mathematics",
+            "title": "Mathematics",
+            "credits": 3,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://www.ucumberlands.edu/academics",
+            "details": "MATH 132 is a required prerequisite course for BADM 300"
+          },
+          {
+            "id": "science",
+            "title": "Science",
+            "credits": 4,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://www.ucumberlands.edu/academics",
+            "details": "CHEM 131 - Introduction to General Chemistry AND CHEM 110 - Introduction to General Chemistry Laboratory"
+          },
+          {
+            "id": "history",
+            "title": "History",
+            "credits": 3,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://www.ucumberlands.edu/academics"
+          },
+          {
+            "id": "culture",
+            "title": "Culture",
+            "credits": 3,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://www.ucumberlands.edu/academics"
+          },
+          {
+            "id": "aesthetic-appreciation",
+            "title": "Aesthetic Appreciation",
+            "credits": 6,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://www.ucumberlands.edu/academics",
+            "details": "Credit must be earned from two different departments Credit must come from 2 different departments."
+          },
+          {
+            "id": "social-professional-awareness",
+            "title": "Social and Professional Awareness",
+            "credits": 6,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://www.ucumberlands.edu/academics",
+            "details": "Credit must be earned from two different departments Credit must come from 2 different departments."
+          },
+          {
+            "id": "business-core",
+            "title": "Business Core",
+            "credits": 24,
+            "section": "Business major",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://www.ucumberlands.edu/academics/undergraduate/business-administration",
+            "details": "Published required courses: BADM 133 Introduction to Business; BADM 138 Essentials of Micro and Macro Economics; BADM 250 Strategic Career Development; BADM 300 Business Statistics; BADM 330 Legal Environment of Business; BADM 331 Principles of Management; BADM 333 Business Analytics; BADM 436 Capstone: Global Business. Individual course quantities have not been assigned from the block total."
+          },
+          {
+            "id": "major-foundation",
+            "title": "Major Foundation",
+            "credits": 9,
+            "section": "Business major",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://www.ucumberlands.edu/academics/undergraduate/business-administration",
+            "details": "Published required courses: BACC 130 Fundamentals of Accounting; BADM 313 Operations Management; BADM 334 Principles of Marketing. Individual course quantities have not been assigned from the block total."
+          },
+          {
+            "id": "major-upper-electives",
+            "title": "Upper-level business electives",
+            "credits": 6,
+            "section": "Business major",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://www.ucumberlands.edu/academics/undergraduate/business-administration",
+            "details": "Chose any two upper level (300 or 400 level) BADM courses"
+          }
+        ],
+        "policies": {
+          "externalMaxCredits": {
+            "value": 90,
+            "status": "published",
+            "sourceUrl": "https://www.ucumberlands.edu/admissions/transfer-students"
+          },
+          "institutionMinCredits": {
+            "value": 30,
+            "status": "published",
+            "sourceUrl": "https://www.ucumberlands.edu/admissions/transfer-students"
+          },
+          "alternativeMaxCredits": {
+            "value": null,
+            "status": "unknown"
+          },
+          "upperMinCredits": {
+            "value": null,
+            "status": "unknown"
+          },
+          "majorMinInstitutionCredits": {
+            "value": null,
+            "status": "unknown"
+          }
+        },
+        "choices": []
+      }
+    }
+  ]
+}

@@ -350,6 +350,11 @@ async function coachResponse(request,env){
 }
 // School inquiries and plan review requests (both off unless their flag is 1): plan titles and school names from the
 // public coach index, and the allowlist and offer from /data/lead-settings.json. Never plans, rankings or accounts.
+let planStarterSeedSnapshot;
+async function planStarterSeeds(){
+  if(!planStarterSeedSnapshot){const asset=assets['/data/plan-starters.json'];if(!asset)return [];const data=JSON.parse(await decodeStaticAsset(asset));planStarterSeedSnapshot=Array.isArray(data.items)?data.items:[];}
+  return planStarterSeedSnapshot;
+}
 let leadsDataSnapshot;
 async function leadsData(){
   if(!leadsDataSnapshot){
@@ -517,15 +522,18 @@ export default {
       if (authResponse) return authResponse;
     }
     const templateAPI=target.pathname==='/api/templates'||target.pathname.startsWith('/api/templates/')||target.pathname==='/api/admin/templates'||target.pathname.startsWith('/api/admin/templates/');
+    const starterAPI=target.pathname==='/api/plan-starters'||target.pathname.startsWith('/api/plan-starters/');
     const connectionAPI=target.pathname==='/api/admin/ai-connection'||target.pathname==='/api/admin/ai-connection/test';
     const collegeAPI=target.pathname.startsWith('/api/colleges/')||target.pathname==='/api/admin/colleges';
     const transcriptAPI=target.pathname==='/api/portal/transcript-import';
     const coverageAPI=target.pathname==='/api/admin/academic-coverage'||target.pathname.startsWith('/api/admin/academic-coverage/');
     const growthAPI=target.pathname==='/api/admin/growth-summary';
     const ownerAPI=target.pathname==='/api/owner'||target.pathname.startsWith('/api/owner/'),supportAPI=target.pathname.startsWith('/api/support/'),adminAPI=target.pathname.startsWith('/api/admin/');
-    if (target.pathname.startsWith('/api/portal/') || target.pathname.startsWith('/api/community/') || templateAPI || collegeAPI || connectionAPI || coverageAPI || growthAPI || ownerAPI || supportAPI || adminAPI) {
+    if (target.pathname.startsWith('/api/portal/') || target.pathname.startsWith('/api/community/') || starterAPI || templateAPI || collegeAPI || connectionAPI || coverageAPI || growthAPI || ownerAPI || supportAPI || adminAPI) {
       const publicTemplateRead=request.method==='GET'&&(target.pathname==='/api/templates'||/^\/api\/templates\/tpl-[a-z0-9-]{5,80}$/.test(target.pathname));
-      const identity = publicTemplateRead ? {configured:true,user:null,setCookies:[]} : await resolvePortalIdentity(request,env);
+      const publicStarterRead=starterAPI&&request.method==='GET'&&!target.searchParams.has('mine');
+      let identity = publicTemplateRead ? {configured:true,user:null,setCookies:[]} : await resolvePortalIdentity(request,env);
+      if(publicStarterRead&&identity.unavailable)identity={configured:true,user:null,setCookies:[]};
       if(identity.unavailable)return Response.json({error:'Sign-in is temporarily unavailable. Your saved plans have not changed. Please try again.',code:'auth_unavailable'},{status:503,headers:{'Cache-Control':'private, no-store','Vary':'Cookie','X-Content-Type-Options':'nosniff','Retry-After':'15'}});
       const publicDiscussionCache=await publicCommunityCache(request,identity);
       if(publicDiscussionCache?.hit)return publicDiscussionCache.hit;
@@ -537,7 +545,7 @@ export default {
       if(templateAPI)Object.assign(portalEnv,await researchEnvironment(env));
       if(transcriptAPI){try{const connection=await resolveAIConnection(env,{includeKey:false});portalEnv.TRANSCRIPT_AI_CONFIGURED=connection.configured;}catch{portalEnv.TRANSCRIPT_AI_CONFIGURED=false;}if(request.method==='POST')portalEnv.TRANSCRIPT_AI_RESOLVE_KEY=async()=>{const connection=await resolveAIConnection(env,{includeKey:true});return{apiKey:connection.apiKey,model:connection.model};};}
       let routedRequest=request;
-      if (target.pathname.startsWith('/api/community/')) {
+      if (target.pathname.startsWith('/api/community/') || starterAPI) {
         const headers=new Headers(request.headers);
         headers.delete('oai-authenticated-user-id');
         headers.delete('oai-authenticated-user-email');
@@ -547,7 +555,7 @@ export default {
       // The coverage handler authorizes the platform administrator before
       // invoking this immutable-asset loader. Student and guest traffic do not
       // load the research graph or read administrative review records.
-      const response=ownerDenied|| (ownerAPI ? await business.handleOwnerConsole(routedRequest,ownerEnvironment(portalEnv,business)) : supportAPI ? await business.handleSupport(routedRequest,portalEnv) : growthAPI ? await handleGrowthMetrics(routedRequest,portalEnv) : coverageAPI ? await handleAcademicCoverage(routedRequest,portalEnv,academicCoverageData) : connectionAPI ? await handleAIConnections(routedRequest,portalEnv) : transcriptAPI ? await handleTranscriptImport(routedRequest,portalEnv) : templateAPI ? await handleTemplateResearch(routedRequest,portalEnv,ctx) : collegeAPI ? await handleCollegeAccess(routedRequest,portalEnv) : adminAPI ? Response.json({error:'Not found.'},{status:404,headers:{'Cache-Control':'private, no-store','X-Robots-Tag':'noindex'}}) : target.pathname.startsWith('/api/portal/') ? await handlePortal(routedRequest,portalEnv,ctx) : await handleCommunity(routedRequest,portalEnv,ctx));
+      const response=ownerDenied|| (ownerAPI ? await business.handleOwnerConsole(routedRequest,ownerEnvironment(portalEnv,business)) : supportAPI ? await business.handleSupport(routedRequest,portalEnv) : growthAPI ? await handleGrowthMetrics(routedRequest,portalEnv) : coverageAPI ? await handleAcademicCoverage(routedRequest,portalEnv,academicCoverageData) : connectionAPI ? await handleAIConnections(routedRequest,portalEnv) : transcriptAPI ? await handleTranscriptImport(routedRequest,portalEnv) : starterAPI ? await (await loadStarterModule()).handlePlanStarters(routedRequest,{...portalEnv,PLAN_STARTER_SEEDS:planStarterSeeds},ctx): templateAPI ? await handleTemplateResearch(routedRequest,portalEnv,ctx) : collegeAPI ? await handleCollegeAccess(routedRequest,portalEnv) : adminAPI ? Response.json({error:'Not found.'},{status:404,headers:{'Cache-Control':'private, no-store','X-Robots-Tag':'noindex'}}) : target.pathname.startsWith('/api/portal/') ? await handlePortal(routedRequest,portalEnv,ctx) : await handleCommunity(routedRequest,portalEnv,ctx));
       publicDiscussionCache?.store(response,ctx);
       // Deleting a saved plan or all portal data also removes its email alerts (whether or not alerts are on).
       const deletedPlan=request.method==='DELETE'&&response.ok&&identity.user?.id&&target.pathname.match(/^\/api\/portal\/(?:plans\/([^/]+)|profile)$/);

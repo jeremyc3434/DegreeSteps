@@ -5,15 +5,15 @@ import {pathToFileURL} from 'node:url';
 import {faviconLinks} from '../server/site-icons.mjs';
 
 const dist=resolve(import.meta.dirname,'../dist');
-const workspacePages=new Set(['owner.html','help.html','account.html','admin.html','audit.html','campuses.html','community.html','compare-plans.html','courses.html','coverage.html','degree-audit.html','growth.html','guided.html','import-courses.html','library.html','plan.html','portal.html','programs.html','credits-worth.html','request-plan.html','school.html','start.html','template-import.html']);
+const workspacePages=new Set(['owner.html','help.html','account.html','admin.html','audit.html','campuses.html','community.html','compare-plans.html','courses.html','coverage.html','degree-audit.html','growth.html','guided.html','import-courses.html','library.html','plan.html','portal.html','programs.html','credits-worth.html','request-plan.html','school.html','start.html','template-import.html','plan-starter-review.html']);
 const savePages=new Set(['plan.html','portal.html','courses.html','compare-plans.html','import-courses.html','credits-worth.html','degree-audit.html']);
 const families=new Map([
   ...['portal.html','start.html','programs.html','credits-worth.html','request-plan.html','guided.html','audit.html','degree-audit.html','school.html','campuses.html'].map(name=>[name,'discovery']),
   ...['courses.html','import-courses.html','template-import.html'].map(name=>[name,'collection']),
   ['compare-plans.html','comparison'],['community.html','community'],
-  ...['owner.html','help.html','account.html','admin.html','coverage.html','growth.html'].map(name=>[name,'settings'])
+  ...['owner.html','help.html','account.html','admin.html','coverage.html','growth.html','plan-starter-review.html'].map(name=>[name,'settings'])
 ]);
-const managedStyles=new Set(['ds-tokens.css','ds-components.css','brand.css','experience.css','workspace-design.css','discovery-design.css','collection-design.css','comparison-design.css','community-design.css','settings-design.css','public-design.css','plan-design.css','plan-redesign.css','plan-save.css','home-steps.css','plan-alerts.css','ds-overlays.css','provider-offers.css']);
+const managedStyles=new Set(['ds-tokens.css','ds-components.css','brand.css','experience.css','workspace-design.css','discovery-design.css','collection-design.css','comparison-design.css','community-design.css','settings-design.css','public-design.css','plan-design.css','plan-redesign.css','plan-save.css','home-steps.css','plan-alerts.css','ds-overlays.css','provider-offers.css','plan-starter-workspace.css','plan-starter-discovery.css','plan-starter-review.css']);
 const managedScripts=new Set(['site-header.js','growth-metrics.js','plan-save.js','task-calendar.js','coach.js','leads.js','plan-alerts.js','provider-registry.js','provider-offers.js','provider-offer-view.js']);
 // Email plan alerts: the script renders nothing unless /api/alerts is enabled (EMAIL_ALERTS_ENABLED=1).
 const offerPages=new Set(['courses.html','plan.html','portal.html']);
@@ -37,7 +37,9 @@ export function pageExperience(name,source){
   if(family){classes.push('ds-'+family+'-page');styles.push(family+'-design.css');}
   if(savePages.has(name))styles.push('plan-save.css');
   if(offerPages.has(name))styles.push('provider-offers.css');
-  if(name==='plan.html')styles.push('plan-design.css');
+  if(name==='plan.html')styles.push('plan-design.css','plan-starter-workspace.css');
+  if(name==='programs.html')styles.push('plan-starter-discovery.css');
+  if(name==='plan-starter-review.html')styles.push('plan-starter-review.css');
   if(name==='index.html'&&publicPage)styles.push('home-steps.css');
   styles.push('ds-overlays.css');
   return {publicPage,workspace,family,styles,classes:[...new Set(classes)]};
