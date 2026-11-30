@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "researchedOn": "2026-11-30",
+  "officialDatabase": {
+    "url": "https://ope.ed.gov/dapip/#/home",
+    "publisher": "U.S. Department of Education, Office of Postsecondary Education",
+    "observed": "Official JavaScript application opened by connected public web search; no readable lines were exposed.",
+    "dataMeaning": "Accreditation relationships reported by recognized agencies; agency data may lag and must not be treated as a government endorsement."
+  },
+  "officialRecognitionList": {
+    "url": "https://www.ed.gov/laws-and-policy/higher-education-laws-and-policy/college-accreditation/institutional-accrediting-agencies",
+    "observation": "Indexed official list retrieved in public web search on 2026-11-30; direct source opening returned HTTP 403.",
+    "agencyCodes": [
+      "ACCJC",
+      "HLC",
+      "MSCHE",
+      "NECHE",
+      "NWCCU",
+      "SACSCOC",
+      "WSCUC"
+    ]
+  },
+  "candidateBulkExport": {
+    "url": "https://ope.ed.gov/dapip/api/downloadFiles/accreditationDataFiles",
+    "method": "POST",
+    "body": {
+      "CSVChecked": true,
+      "ExcelChecked": false
+    },
+    "expectedFiles": [
+      "InstitutionCampus.csv",
+      "AccreditationRecords.csv",
+      "AccreditationActions.csv"
+    ],
+    "endpointDiscoverySource": "https://pypi.org/project/heronhex-accreditation/",
+    "endpointDiscoveryType": "public third-party technical documentation; not used as accreditation evidence",
+    "status": "Official root download verified HTTP 200 on 2026-11-30. Exact source ZIP and CSV member hashes are retained in source-manifest.json; canonical status and identity facts are in accreditation.json.",
+    "sha256": "feaa0181849767c87d6221e3010693c6e93ed916025eb49ec43a3cd35cf63e52"
+  },
+  "fallback": {
+    "path": "content/rankings/accreditation/profile-evidence.json",
+    "records": 10,
+    "sourceDatesPreserved": true,
+    "scope": "Previously reviewed official profile evidence retained for audit; all 10 exact named institutions also appear in the current official DAPIP output."
+  },
+  "matchingPolicy": [
+    "IPEDS UNITID explicitly present on the DAPIP location record, or exact full eight-character OPEID matching a unique IPEDS location.",
+    "No six-digit OPEID-only join, parent record propagation, fuzzy institution names or shared domain inference.",
+    "Fallback source statements require exact institution name and exact official hostname to one IPEDS institution.",
+    "An absent or unresolved record means not verified, never unaccredited."
+  ]
+}

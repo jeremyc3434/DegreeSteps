@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "downloadedOn": "2026-11-30",
+  "source": {
+    "id": "usdoe-dapip-2026-11-30",
+    "url": "https://ope.ed.gov/dapip/#/download-data-files",
+    "title": "U.S. Department of Education DAPIP public accreditation CSV export",
+    "kind": "official",
+    "checkedOn": "2026-11-30",
+    "downloadUrl": "https://ope.ed.gov/dapip/api/downloadFiles/accreditationDataFiles",
+    "requestMethod": "POST",
+    "requestBody": {
+      "CSVChecked": true,
+      "ExcelChecked": false
+    },
+    "sha256": "feaa0181849767c87d6221e3010693c6e93ed916025eb49ec43a3cd35cf63e52",
+    "retrieval": "Root downloaded the public official CSV ZIP; HTTP 200.",
+    "scope": "Reported institutional/location accreditation relationships, not a government endorsement or a program/licensure approval."
+  },
+  "bytes": 3746995,
+  "requestBodySha256": "32143ed4d1c0473e1b63786ab017de3898e733634c27f1a5332e835e0e0ae0de",
+  "members": {
+    "InstitutionCampus.csv": {
+      "bytes": 8622917,
+      "sha256": "9fa0eb670d753cbb93842c5c1125f8db653c705d419f44731310bad82241bb26"
+    },
+    "AccreditationRecords.csv": {
+      "bytes": 13723420,
+      "sha256": "42b158b6bd962b92e7a9720a54d2439194e5625dfb8959326fdbed6f6a6bc55d"
+    },
+    "AccreditationActions.csv": {
+      "bytes": 26573602,
+      "sha256": "296abfe5d28268d2c6ebabf63c01e06a59e24bc065b330d238fa377f8f997c51"
+    }
+  },
+  "sourceRows": {
+    "InstitutionCampus.csv": 45900,
+    "AccreditationRecords.csv": 65789,
+    "AccreditationActions.csv": 90901
+  },
+  "parser": "scripts/import-rankings-accreditation.py",
+  "privacy": "Canonical output omits administrator names, emails, telephone numbers and narrative action justifications.",
+  "rawRetention": "Raw ZIP is an ignored local audit input and is not required for application or CI builds."
+}

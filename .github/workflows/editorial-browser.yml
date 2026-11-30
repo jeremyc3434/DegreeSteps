@@ -83,6 +83,13 @@ on:
       - 'community-starter-pilot-browser.test.cjs'
       - 'issue56-public-browser.test.cjs'
       - 'research-browser.test.cjs'
+      - 'content/rankings/**'
+      - 'scripts/*rankings*'
+      - 'dist/rankings*'
+      - 'dist/data/college-rankings.json'
+      - 'dist/data/rankings-expansion-priorities.json'
+      - 'rankings-browser.test.cjs'
+      - 'rankings-school-flow.test.cjs'
       - 'browser-device-pool.test.cjs'
       - 'test-support/browser-device-pool.cjs'
       - 'transfer-coverage-browser.test.cjs'
@@ -123,6 +130,7 @@ jobs:
         run: |
           export CHROMIUM_PATH="$(command -v google-chrome)"
           test -n "$CHROMIUM_PATH"
+          node rankings-browser.test.cjs
           node finder-loading-browser.test.cjs
           node wgu-source-reuse-browser.test.cjs
           node transfer-coverage-browser.test.cjs
@@ -139,6 +147,7 @@ jobs:
         with:
           name: editorial-public-browser
           path: |
+            outputs/rankings/browser
             outputs/finder-loading/browser
             outputs/wgu-source-reuse/browser
             outputs/transfer-coverage/browser
