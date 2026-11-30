@@ -13,6 +13,7 @@ const destinations=html=>[...html.matchAll(/data-header-destination="([a-z]+)"/g
 const hrefs=html=>new Set([...html.matchAll(/href="([^"]+)"/g)].map(m=>m[1].replace(/&amp;/g,'&')));
 const FIVE=['degrees','transfer','community','plan','account'];
 const PUBLIC_WITH_RESEARCH=['degrees','transfer','research','community','plan','account'];
+const PUBLIC_WITH_RANKINGS=['degrees','rankings','transfer','research','community','plan','account'];
 
 test('the shared header names the five destinations on both surfaces',()=>{
  const pub=Header.html({surface:'public',current:'degrees'}),app=Header.html({surface:'app',current:'plan'});
@@ -33,13 +34,21 @@ test('My plan points to the plan only when this device holds a chosen degree, an
  assert.equal(Header.hasPlan(store(JSON.stringify({profile:{pathwayId:'wgu-psychology'}}))),true);
 });
 
+test('public college rankings navigation is explicit, current and keeps workspace destinations intact',()=>{
+ const pub=Header.html({surface:'public',publicResearch:true,publicRankings:true,current:'rankings'});
+ assert.deepEqual(destinations(pub),PUBLIC_WITH_RANKINGS);
+ assert.match(pub,/href="\/rankings\/"[^>]*aria-current="page"/);
+ assert.equal((pub.match(/data-header-destination="rankings"/g)||[]).length,1);
+ assert.deepEqual(destinations(Header.html({surface:'app',publicResearch:true,publicRankings:true})),FIVE);
+});
+
 test('every public page renders the shared header, and every earlier header or footer destination is still linked',()=>{
  const pages=walk(dist).filter(p=>p.endsWith('.html')).map(p=>({path:p.slice(dist.length),html:readFileSync(p,'utf8')})).filter(p=>/<body\b[^>]*class="[^"]*\bpublic-page\b/.test(p.html));
  assert(pages.length>=250,'all generated public pages are checked');
  const earlier=['/how-it-works/','/degree-plans/','/resources/','/account.html','/portal.html','/campuses.html','/compare/','/about/','/courses.html','/guides/','/schools/','/credit-sources/','/transfer/','/research/','/blog/','/faq/','/community.html','/privacy/','/terms/','/why-its-free/'];
  for(const page of pages){
   assert.equal((page.html.match(/data-ds-header/g)||[]).length,1,page.path+' has one shared header');
-  assert.deepEqual(destinations(page.html),PUBLIC_WITH_RESEARCH,page.path);
+  assert.deepEqual(destinations(page.html),PUBLIC_WITH_RANKINGS,page.path);
   const links=hrefs(page.html);for(const target of earlier)assert(links.has(target),page.path+' still links '+target);
   assert(page.html.includes('<script src="/site-header.js" defer></script>'),page.path+' loads the header script');
  }
