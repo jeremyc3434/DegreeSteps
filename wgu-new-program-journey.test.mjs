@@ -25,8 +25,8 @@ test('the five new canonical WGU plans are Journey review-ready while student ta
     assert.equal(draft.plan?.readiness,'review-ready',JSON.stringify(draft.plan?.validation));assert.deepEqual(draft.targetIssues,[]);assert.deepEqual(draft.targetUnknowns,[]);assert.deepEqual(draft.plan.validation.errors,[]);
     assert.equal(draft.plan.validation.academicCountsValid,true);assert.equal(draft.plan.validation.policyChecksComplete,true);
     assert.equal(draft.plan.totals.reported,0);assert.equal(draft.plan.totals.confirmed,0);
-    assert.equal(draft.plan.totals.external,model.id==='curriculum-wgu-bs-data-analytics-reviewed'?62:34);
-    assert.equal(draft.plan.totals.institutional,model.id==='curriculum-wgu-bs-data-analytics-reviewed'?60:model.totalCredits===109?75:78);
+    assert.equal(draft.plan.totals.external,model.id==='curriculum-wgu-bs-data-analytics-reviewed'?65:37);
+    assert.equal(draft.plan.totals.institutional,model.id==='curriculum-wgu-bs-data-analytics-reviewed'?57:model.totalCredits===109?72:75);
     assert(model.unresolved.every(note=>note.owner==='student'&&note.status==='personal-task'));
     assert(draft.plan.personalTasks.some(task=>/admission/.test(task.message)&&task.sourceIds.length>0));
     assert(model.rulesNotes.some(note=>/additional approved provider matches may exist/.test(note)));assert.equal(model.transferEvidenceReview.allPossibleSourcesGloballyReviewed,false);

@@ -13,10 +13,14 @@ const paths={
  activeSources:'content/pathway-kits/wgu/school.json',
  activeSnapshot:'content/curricula/snapshots/wgu/sophia-business-current-web.txt'
 };
-// Preserve the exact input reviewed on November 24 as the active school kit gains new programs.
-const historicalInputs={'content/pathway-kits/wgu/school.json':'content/curricula/snapshots/wgu/school-provider-input-2026-11-24.json'};
+// Preserve the exact November 24 inputs as active school and provider coverage expands.
+const historicalInputs={
+ 'content/pathway-kits/wgu/school.json':'content/curricula/snapshots/wgu/school-provider-input-2026-11-24.json',
+ 'content/reuse/wgu-sophia-provider-identities.json':'content/curricula/snapshots/wgu/provider-identities-input-2026-11-24.json'
+};
+const readHistorical=path=>read(historicalInputs[path]||path);
 const review=read('content/catalog/liberty-extra-sophia-identities-reviewed-2026-11-24.json');
-const global=read(paths.global),original=read(paths.original),receiving=read(paths.receiving);
+const global=readHistorical(paths.global),original=read(paths.original),receiving=read(paths.receiving);
 const sources=new Map(review.sources.map(source=>[source.id,source]));
 const expected=[
  ['SOPH-0005','STAT1001',5,'2024-10-01','2027-09-30','MATH 201'],
@@ -35,7 +39,7 @@ test('local rereview binds its immutable inputs and preserves current source met
  assert.equal(review.studentCreditsAwarded,0);
  assert.deepEqual(Object.keys(review.inputFingerprints).sort(),[...Object.values(paths),'content/source-captures/c934c7f174a51a06.txt','content/source-captures/c934c7f174a51a06.json'].sort());
  for(const [path,fingerprint] of Object.entries(review.inputFingerprints))assert.equal(hash(historicalInputs[path]||path),fingerprint,path);
- const originals=new Map([...global.sources,...receiving.sources,...read(paths.activeSources).sources].map(source=>[source.id,source]));
+ const originals=new Map([...global.sources,...receiving.sources,...readHistorical(paths.activeSources).sources].map(source=>[source.id,source]));
  assert.equal(sources.size,review.sources.length);
  for(const source of review.sources){
   if(source.id==='liberty-online-math-201-course-title-2026-11-24'){
