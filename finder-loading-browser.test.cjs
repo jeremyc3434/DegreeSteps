@@ -71,7 +71,10 @@ async function splitOnCard(page,route){
  const unit=route.school==='Western Governors University'?'competency units':'credits';
  assert.equal(normalized(await card.locator('.pf-split-value strong').innerText()),wanted.outside+' / '+wanted.total+' '+unit,route.id+' outside amount, total and receiving unit');
  assert.equal(Number(await card.locator('.pf-split-text > strong').innerText()),wanted.university,route.id+' university amount');
- assert.match(await card.locator('.pf-split-text').innerText(),new RegExp(Math.round(wanted.outside/wanted.total*100)+'% proposed outside'));
+ // The approved discovery layout hides the redundant percentage label. Check
+ // its DOM value and the rendered track independently of the visible amounts.
+ assert.match(await card.locator('.pf-split-text > span').textContent(),new RegExp(Math.round(wanted.outside/wanted.total*100)+'% proposed outside'));
+ assert.deepEqual(await card.locator('.pf-split-track > span').evaluateAll(nodes=>nodes.map(node=>Number(getComputedStyle(node).flexGrow))),[wanted.outside,wanted.university],route.id+' displayed track keeps the receiving-credit split');
  assertPlanLink(await card.locator('.pf-open-plan').getAttribute('href'),route);
 }
 
