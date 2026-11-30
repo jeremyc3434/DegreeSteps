@@ -220,7 +220,7 @@ async function national(page, device, data, byId) {
   await keyboardDialog(page, wguCard.locator('[data-rating-id]'), page.locator('#rankings-evidence'), async dialog => {
     const content = normal(await dialog.innerText());
     assert(content.includes(normal(reviewedPolicy.label)) && content.includes(normal(reviewedPolicy.note)), 'The policy retains its degree example and theoretical-bound qualification.');
-    const transferComponent = dialog.locator('.rankings-component-list > div').filter({has: dialog.getByText('Transfer opportunity', {exact: true})});
+    const transferComponent = dialog.locator('.rankings-component-list > div').filter({hasText: 'Transfer opportunity'});
     assert.equal(await transferComponent.count(), 1);
     assert.match(normal(await transferComponent.innerText()), /Unknown.*neutral prior/i, 'Showing the reviewed WGU policy does not invent a comparable transfer score.');
     const links = await dialog.locator('a[href]').evaluateAll(nodes => nodes.map(node => node.href));
