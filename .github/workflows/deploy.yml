@@ -43,6 +43,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: deploy-${{ github.event_name == 'workflow_dispatch' && inputs.target || 'staging' }}
@@ -93,7 +94,9 @@ jobs:
           PLAN_REVIEW_ENABLED: ${{ vars.PLAN_REVIEW_ENABLED }}
         run: npm run build
       - name: Core tests
-        run: node scripts/test-core.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/run-release-core-checks.mjs
       - name: Production configuration check
         if: env.TARGET == 'production'
         env:
