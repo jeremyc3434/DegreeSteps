@@ -1293,6 +1293,83 @@
       "originalSourceId": "wgu-global-sophia--sophia-ace-current-organization-2026-11-19",
       "upstreamOriginalSourceId": "sophia-ace-current-organization-2026-11-19",
       "copiedFrom": "content/reuse/wgu-sophia-provider-identities.json"
+    },
+    {
+      "id": "shared-sophia--liberty-core-soph-0009-current-ace-2026-11-24",
+      "kind": "ace",
+      "provider": "Sophia",
+      "title": "ACE SOPH-0009 version 5 exact source identity and recommendation period",
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=fa4aa190-e3df-ef11-8eea-6045bd043849&oid=76099b28-9016-e811-810f-5065f38bf0e1&org=SOPHIA+Learning%2C+LLC",
+      "checkedOn": "2026-11-24",
+      "retrievedOn": "2026-11-24",
+      "retrieval": "Exact ACE course body independently reviewed from the bound normalized capture; source retrieval time is retained separately from local review date.",
+      "roles": [
+        "provider-identity",
+        "recommendation-period"
+      ],
+      "scope": "Original provider identity, version, lower-division semester quantity, minimum passing score and exact current recommendation period; receiving awards remain separate.",
+      "capture": "content/source-captures/8de97c3ee2bad27a.txt",
+      "captureMetadataPath": "content/source-captures/8de97c3ee2bad27a.json",
+      "sha256": "8de97c3ee2bad27ac4c51e1555635f0c7761995810599f73f7b38e585fb10593",
+      "sourceContentHash": "sha256:8de97c3ee2bad27ac4c51e1555635f0c7761995810599f73f7b38e585fb10593",
+      "courseCodes": [
+        "SOPH-0009",
+        "COMM1005 (formerly VisComm1001)"
+      ],
+      "originalSourceId": "wgu-global-sophia--liberty-core-soph-0009-current-ace-2026-11-24",
+      "upstreamOriginalSourceId": "liberty-core-soph-0009-current-ace-2026-11-24",
+      "copiedFrom": "content/reuse/wgu-sophia-provider-identities.json"
+    },
+    {
+      "id": "shared-sophia--liberty-core-soph-0024-current-ace-2026-11-24",
+      "kind": "ace",
+      "provider": "Sophia",
+      "title": "ACE SOPH-0024 version 5 exact source identity and recommendation period",
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2C+LLC&cid=00952ba0-0a23-f111-8341-000d3a3063b4&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+      "checkedOn": "2026-11-24",
+      "retrievedOn": "2026-11-20",
+      "retrieval": "Exact ACE course body independently reviewed from the bound normalized capture; source retrieval time is retained separately from local review date.",
+      "roles": [
+        "provider-identity",
+        "recommendation-period"
+      ],
+      "scope": "Original provider identity, version, lower-division semester quantity, minimum passing score and exact current recommendation period; receiving awards remain separate.",
+      "capture": "content/source-captures/fab9edb38527cfd3.txt",
+      "captureMetadataPath": "content/source-captures/fab9edb38527cfd3.json",
+      "sha256": "fab9edb38527cfd30462b5ba8d94d1cde2e5473943e10607a195e7ac3b2db821",
+      "sourceContentHash": "sha256:fab9edb38527cfd30462b5ba8d94d1cde2e5473943e10607a195e7ac3b2db821",
+      "courseCodes": [
+        "SOPH-0024",
+        "COMM1002"
+      ],
+      "originalSourceId": "wgu-global-sophia--liberty-core-soph-0024-current-ace-2026-11-24",
+      "upstreamOriginalSourceId": "liberty-core-soph-0024-current-ace-2026-11-24",
+      "copiedFrom": "content/reuse/wgu-sophia-provider-identities.json"
+    },
+    {
+      "id": "shared-sophia--liberty-core-soph-0024-current-syllabus-2026-11-24",
+      "kind": "provider",
+      "provider": "Sophia",
+      "title": "Sophia Public Speaking provider-linked current syllabus",
+      "url": "https://cdn2.sophia.org/spcc_courses/362/syllabus_pdf/2b6d8d5b16810ac0394e4e3882ae9ec0.pdf",
+      "checkedOn": "2026-11-24",
+      "retrievedOn": "2026-11-20",
+      "retrieval": "Existing normalized provider-linked syllabus capture independently reviewed locally; original capture time is retained.",
+      "roles": [
+        "provider-identity"
+      ],
+      "scope": "Exact provider code, ACE ID, original 3 lower-division semester credits and minimum passing score; source effective wording does not infer an ACE end date.",
+      "capture": "content/source-captures/e2b56e57bb4bbf64.txt",
+      "captureMetadataPath": "content/source-captures/e2b56e57bb4bbf64.json",
+      "sha256": "e2b56e57bb4bbf64f34e661648747502e8c13a35d24d7f694aa02dc3ee1905cb",
+      "sourceContentHash": "sha256:e2b56e57bb4bbf64f34e661648747502e8c13a35d24d7f694aa02dc3ee1905cb",
+      "courseCodes": [
+        "SOPH-0024",
+        "COMM1002"
+      ],
+      "originalSourceId": "wgu-global-sophia--liberty-core-soph-0024-current-syllabus-2026-11-24",
+      "upstreamOriginalSourceId": "liberty-core-soph-0024-current-syllabus-2026-11-24",
+      "copiedFrom": "content/reuse/wgu-sophia-provider-identities.json"
     }
   ],
   "courses": [
@@ -1322,7 +1399,7 @@
     {"code":"SOPH-0005","title":"Introduction to Statistics","sourceCredits":3,"sourceCreditSystem":"semester","url":"https://www.sophia.org/online-courses/math/introduction-to-statistics/","identitySourceIds":["wgu-sophia-business-current"],"sourceCreditStatus":"verified","sourceCreditVerification":{"credits":3,"creditSystem":"semester","sourceIds":["wgu-sophia-business-current"]},"sourceCreditBasis":"Original source semester credits are independently retained from the provider page or current linked syllabus; they are not copied from the WGU CU award."},
     {"code":"SOPH-0006","title":"Art History I","codeAliases":["ARTHIST1001"],"sourceCredits":3,"sourceCreditSystem":"semester","url":"https://www.sophia.org/online-courses/humanities/art-history-i/","identitySourceIds":["wgu-global-sophia--soph-0006-current-provider-2026-11-18","wgu-global-sophia--soph-0006-current-ace-2026-11-18","wgu-global-sophia--soph-0006-current-syllabus-2026-11-18"],"sourceCreditStatus":"verified","sourceCreditVerification":{"credits":3,"creditSystem":"semester","sourceIds":["wgu-global-sophia--soph-0006-current-provider-2026-11-18","wgu-global-sophia--soph-0006-current-ace-2026-11-18","wgu-global-sophia--soph-0006-current-syllabus-2026-11-18"]},"sourceCreditBasis":"Exact original Sophia/ACE identity and semester quantity from independently reviewed provider or accreditor records; receiving-school mappings are excluded.","sourceUpper":false,"providerCourseEffectiveDates":"April 2024 - Present","aceId":"SOPH-0006","recommendationStart":"2024-04-01","recommendationEnd":"2027-03-31","recommendationPeriodSourceIds":["wgu-global-sophia--soph-0006-current-ace-2026-11-18"],"providerCourseCode":"ARTHIST1001","identityReviewId":"sophia-liberty-baseline-identities-2026-11-18","identityCheckedOn":"2026-11-18","courseVersion":4,"providerCoursePassingPercent":70},
     {"code":"SOPH-0008","title":"Approaches to Studying Religions","sourceCredits":3,"sourceCreditSystem":"semester","url":"https://www.sophia.org/online-courses/humanities/approaches-to-studying-religions/"},
-    {"code":"SOPH-0009","title":"Visual Communications","sourceCredits":3,"sourceCreditSystem":"semester","url":"https://www.sophia.org/online-courses/english-and-communication/visual-communications/"},
+    {"code":"SOPH-0009","title":"Visual Communications","sourceCredits":3,"sourceCreditSystem":"semester","url":"https://www.sophia.org/online-courses/english-and-communication/visual-communications/","aceId":"SOPH-0009","providerCourseCode":"COMM1005 (formerly VisComm1001)","codeAliases":["COMM1005","VisComm1001"],"sourceUpper":false,"identitySourceIds":["shared-sophia--liberty-core-soph-0009-current-ace-2026-11-24"],"sourceCreditStatus":"verified","sourceCreditVerification":{"credits":3,"creditSystem":"semester","sourceIds":["shared-sophia--liberty-core-soph-0009-current-ace-2026-11-24"]},"sourceCreditBasis":"Exact original Sophia/ACE identity and semester quantity from independently reviewed provider or accreditor records; receiving-school mappings are excluded.","courseVersion":5,"recommendationStart":"2025-05-01","recommendationEnd":"2028-04-30","recommendationPeriodSourceIds":["shared-sophia--liberty-core-soph-0009-current-ace-2026-11-24"],"identityCheckedOn":"2026-11-24","identityReviewId":"liberty-core-sophia-identities-2026-11-24","providerCoursePassingPercent":70,"minScore":70,"minScoreSourceIds":["shared-sophia--liberty-core-soph-0009-current-ace-2026-11-24"]},
     {"code":"SOPH-0010","title":"Financial Accounting","codeAliases":["BUSI1010"],"sourceCredits":3,"sourceCreditSystem":"semester","url":"https://www.sophia.org/online-courses/business/financial-accounting/","identitySourceIds":["sophia-soph-0010-syllabus-2026-11-20"],"sourceCreditStatus":"verified","sourceCreditVerification":{"credits":3,"creditSystem":"semester","sourceIds":["sophia-soph-0010-syllabus-2026-11-20"]}},
     {"code":"SOPH-0011","title":"Microeconomics","sourceCredits":3,"sourceCreditSystem":"semester","url":"https://www.sophia.org/online-courses/social-science/microeconomics/","identitySourceIds":["wgu-sophia-business-current"],"sourceCreditStatus":"verified","sourceCreditVerification":{"credits":3,"creditSystem":"semester","sourceIds":["wgu-sophia-business-current"]},"sourceCreditBasis":"Original source semester credits are independently retained from the provider page or current linked syllabus; they are not copied from the WGU CU award."},
     {"code":"SOPH-0012","title":"Macroeconomics","sourceCredits":3,"sourceCreditSystem":"semester","url":"https://www.sophia.org/online-courses/social-science/macroeconomics/","identitySourceIds":["wgu-sophia-business-current"],"sourceCreditStatus":"verified","sourceCreditVerification":{"credits":3,"creditSystem":"semester","sourceIds":["wgu-sophia-business-current"]},"sourceCreditBasis":"Original source semester credits are independently retained from the provider page or current linked syllabus; they are not copied from the WGU CU award."},
@@ -1334,7 +1411,7 @@
     {"code":"SOPH-0021","title":"Developing Effective Teams","sourceCredits":1,"sourceCreditSystem":"semester","aceId":"SOPH-0021","providerCourseCode":"BUS1200","codeAliases":["BUS1200"],"sourceUpper":false,"url":"https://www.sophia.org/online-courses/career-success/developing-effective-teams/","identitySourceIds":["shared-sophia--soph-0021-current-provider-2026-11-18","shared-sophia--soph-0021-current-ace-2026-11-18","shared-sophia--soph-0021-current-syllabus-2026-11-18"],"sourceCreditStatus":"verified","sourceCreditVerification":{"credits":1,"creditSystem":"semester","sourceIds":["shared-sophia--soph-0021-current-provider-2026-11-18","shared-sophia--soph-0021-current-ace-2026-11-18","shared-sophia--soph-0021-current-syllabus-2026-11-18"]},"sourceCreditBasis":"Exact original Sophia/ACE identity and semester quantity from independently reviewed provider or accreditor records; receiving-school mappings are excluded.","courseVersion":4,"recommendationStart":"2024-10-01","recommendationEnd":"2027-09-30","recommendationPeriodSourceIds":["shared-sophia--soph-0021-current-ace-2026-11-18"],"identityCheckedOn":"2026-11-18","identityReviewId":"sophia-liberty-baseline-identities-2026-11-18","providerCoursePassingPercent":70,"providerCourseEffectiveDates":"October 2024 - Present"},
     {"code":"SOPH-0022","title":"U.S. History I","sourceCredits":3,"sourceCreditSystem":"semester","url":"https://www.sophia.org/online-courses/social-science/us-history-i/","identitySourceIds":["wgu-sophia-business-current"],"sourceCreditStatus":"verified","sourceCreditVerification":{"credits":3,"creditSystem":"semester","sourceIds":["wgu-sophia-business-current"]},"sourceCreditBasis":"Original source semester credits are independently retained from the provider page or current linked syllabus; they are not copied from the WGU CU award."},
     {"code":"SOPH-0023","title":"Introduction to Information Technology","sourceCredits":3,"sourceCreditSystem":"semester","url":"https://www.sophia.org/online-courses/computer-science-and-it/introduction-to-information-technology/"},
-    {"code":"SOPH-0024","title":"Public Speaking","sourceCredits":3,"sourceCreditSystem":"semester","url":"https://www.sophia.org/online-courses/english-and-communication/public-speaking/"},
+    {"code":"SOPH-0024","title":"Public Speaking","sourceCredits":3,"sourceCreditSystem":"semester","url":"https://www.sophia.org/online-courses/english-and-communication/public-speaking/","aceId":"SOPH-0024","providerCourseCode":"COMM1002","codeAliases":["COMM1002"],"sourceUpper":false,"identitySourceIds":["shared-sophia--liberty-core-soph-0024-current-ace-2026-11-24","shared-sophia--liberty-core-soph-0024-current-syllabus-2026-11-24"],"sourceCreditStatus":"verified","sourceCreditVerification":{"credits":3,"creditSystem":"semester","sourceIds":["shared-sophia--liberty-core-soph-0024-current-ace-2026-11-24","shared-sophia--liberty-core-soph-0024-current-syllabus-2026-11-24"]},"sourceCreditBasis":"Exact original Sophia/ACE identity and semester quantity from independently reviewed provider or accreditor records; receiving-school mappings are excluded.","courseVersion":5,"recommendationStart":"2026-08-01","recommendationEnd":"2029-07-31","recommendationPeriodSourceIds":["shared-sophia--liberty-core-soph-0024-current-ace-2026-11-24"],"identityCheckedOn":"2026-11-24","identityReviewId":"liberty-core-sophia-identities-2026-11-24","providerCoursePassingPercent":70,"minScore":70,"minScoreSourceIds":["shared-sophia--liberty-core-soph-0024-current-ace-2026-11-24"]},
     {"code":"SOPH-0025","title":"U.S. History II","sourceCredits":3,"sourceCreditSystem":"semester","url":"https://www.sophia.org/online-courses/social-science/us-history-ii/","identitySourceIds":["wgu-sophia-business-current"],"sourceCreditStatus":"verified","sourceCreditVerification":{"credits":3,"creditSystem":"semester","sourceIds":["wgu-sophia-business-current"]},"sourceCreditBasis":"Original source semester credits are independently retained from the provider page or current linked syllabus; they are not copied from the WGU CU award."},
     {"code":"SOPH-0027","title":"Ancient Greek Philosophers","codeAliases":["PHIL1001"],"sourceCredits":3,"sourceCreditSystem":"semester","url":"https://www.sophia.org/online-courses/humanities/ancient-greek-philosophers/","identitySourceIds":["wgu-global-sophia--soph-0027-current-provider-2026-11-18","wgu-global-sophia--soph-0027-current-ace-2026-11-18","wgu-global-sophia--soph-0027-current-syllabus-2026-11-18"],"sourceCreditStatus":"verified","sourceCreditVerification":{"credits":3,"creditSystem":"semester","sourceIds":["wgu-global-sophia--soph-0027-current-provider-2026-11-18","wgu-global-sophia--soph-0027-current-ace-2026-11-18","wgu-global-sophia--soph-0027-current-syllabus-2026-11-18"]},"sourceCreditBasis":"Exact original Sophia/ACE identity and semester quantity from independently reviewed provider or accreditor records; receiving-school mappings are excluded.","sourceUpper":false,"providerCourseEffectiveDates":"June 2024 - Present","aceId":"SOPH-0027","recommendationStart":"2024-06-01","recommendationEnd":"2027-05-31","recommendationPeriodSourceIds":["wgu-global-sophia--soph-0027-current-ace-2026-11-18"],"providerCourseCode":"PHIL1001","identityReviewId":"sophia-liberty-baseline-identities-2026-11-18","identityCheckedOn":"2026-11-18","courseVersion":3,"providerCoursePassingPercent":70},
     {"code":"SOPH-0029","title":"Art History II","codeAliases":["HUMA1012"],"sourceCredits":3,"sourceCreditSystem":"semester","url":"https://www.sophia.org/online-courses/humanities/art-history-ii/","identitySourceIds":["wgu-global-sophia--soph-0029-current-provider-2026-11-18","wgu-global-sophia--soph-0029-current-ace-2026-11-18","wgu-global-sophia--soph-0029-current-syllabus-2026-11-18"],"sourceCreditStatus":"verified","sourceCreditVerification":{"credits":3,"creditSystem":"semester","sourceIds":["wgu-global-sophia--soph-0029-current-provider-2026-11-18","wgu-global-sophia--soph-0029-current-ace-2026-11-18","wgu-global-sophia--soph-0029-current-syllabus-2026-11-18"]},"sourceCreditBasis":"Exact original Sophia/ACE identity and semester quantity from independently reviewed provider or accreditor records; receiving-school mappings are excluded.","sourceUpper":false,"providerCourseEffectiveDates":"May 2025 - Present","aceId":"SOPH-0029","recommendationStart":"2025-05-01","recommendationEnd":"2028-04-30","recommendationPeriodSourceIds":["wgu-global-sophia--soph-0029-current-ace-2026-11-18"],"providerCourseCode":"HUMA1012","identityReviewId":"sophia-liberty-baseline-identities-2026-11-18","identityCheckedOn":"2026-11-18","courseVersion":3,"providerCoursePassingPercent":70},

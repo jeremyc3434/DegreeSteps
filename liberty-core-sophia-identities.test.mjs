@@ -13,10 +13,14 @@ const paths={
  activeSources:'content/pathway-kits/wgu/school.json',
  activeSnapshot:'content/curricula/snapshots/wgu/sophia-business-current-web.txt'
 };
-// Preserve the exact input reviewed on November 24 as the active school kit gains new programs.
-const historicalInputs={'content/pathway-kits/wgu/school.json':'content/curricula/snapshots/wgu/school-provider-input-2026-11-24.json'};
+// Preserve the exact November 24 inputs as active school and provider coverage expands.
+const historicalInputs={
+ 'content/pathway-kits/wgu/school.json':'content/curricula/snapshots/wgu/school-provider-input-2026-11-24.json',
+ 'content/reuse/wgu-sophia-provider-identities.json':'content/curricula/snapshots/wgu/provider-identities-input-2026-11-24.json'
+};
+const readHistorical=path=>read(historicalInputs[path]||path);
 const review=read('content/catalog/liberty-core-sophia-identities-reviewed-2026-11-24.json');
-const receiving=read(paths.receiving),original=read(paths.original),global=read(paths.global);
+const receiving=read(paths.receiving),original=read(paths.original),global=readHistorical(paths.global);
 const sources=new Map(review.sources.map(source=>[source.id,source]));
 const expectedAwards=[
  ['SOPH-0015','ENGL 101'],
@@ -57,7 +61,7 @@ test('core Sophia packet fingerprints its independent inputs and preserves origi
   assert.match(fingerprint,/^[a-f0-9]{64}$/);
   assert.equal(hash(historicalInputs[path]||path),fingerprint,path);
  }
- const originals=new Map([...global.sources,...receiving.sources,...read(paths.activeSources).sources].map(source=>[source.id,source]));
+ const originals=new Map([...global.sources,...receiving.sources,...readHistorical(paths.activeSources).sources].map(source=>[source.id,source]));
  for(const source of review.sources){
   assert(source.id&&source.url);
   if(originals.has(source.id))assert.deepEqual(source,originals.get(source.id),'Imported source metadata must retain its original review date: '+source.id);

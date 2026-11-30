@@ -2,12 +2,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
+import {readFileSync} from 'node:fs';
+import {buildSophiaIdentityBundle,inputPaths} from './scripts/build-wgu-sophia-identities.mjs';
+const legacySophia=buildSophiaIdentityBundle(Object.fromEntries(Object.entries(inputPaths).filter(([name])=>name!=='core').map(([name,path])=>[name,JSON.parse(readFileSync(path,'utf8'))])));
 const common=`import sys,json,copy
 from pathlib import Path
 sys.path.insert(0,str(Path('scripts').resolve()))
 from wgu_business_batch import apply_business_awards,validate_batch,reviewed_provider_identities,PRESERVED_MODELS,PROVIDERS,source_expression
 packet=json.loads(Path('content/reuse/wgu-business-awards.json').read_text())
 document=json.loads(Path('content/curricula/wgu.json').read_text())
+historical_sophia=json.loads(${JSON.stringify(JSON.stringify(legacySophia))})
 def rejected(fn):
  try:fn()
  except (AssertionError,KeyError,ValueError,StopIteration):return
@@ -171,6 +175,8 @@ assert apply_business_awards(result,packet,bundles)[0]==result
 
 test('all four captured providers have explicit selectable versus unknown and multi-source coverage accounting',()=>check(`
 bundles=[json.loads(Path('content/reuse',name).read_text())for name in ['wgu-provider-identities.json','wgu-sophia-provider-identities.json','wgu-saylor-provider-identities.json','wgu-straighterline-provider-identities.json']]
+rejected(lambda:apply_business_awards(document,packet,bundles)) # A Nov20 receiving review cannot borrow the later Nov24 identity review.
+bundles=[historical_sophia if b['provider']=='Sophia' else b for b in bundles]
 result,report=apply_business_awards(document,packet,bundles)
 assert len(report['programs'])==8
 for item in report['programs']:
@@ -187,7 +193,12 @@ for item in report['programs']:
 test('all four static identity bundles compose without inherited provider awards or runtime file reads',()=>check(`
 from unittest.mock import patch
 bundles=[json.loads(Path('content/reuse',name).read_text())for name in ['wgu-provider-identities.json','wgu-sophia-provider-identities.json','wgu-saylor-provider-identities.json','wgu-straighterline-provider-identities.json']]
-assert {b['provider']:len(b['courses'])for b in bundles}=={'Study.com':23,'Sophia':18,'Saylor':29,'StraighterLine':2}
+assert {b['provider']:len(b['courses'])for b in bundles}=={'Study.com':23,'Sophia':20,'Saylor':29,'StraighterLine':2}
+sophia=next(b for b in bundles if b['provider']=='Sophia')
+assert {(c['code'],c['courseVersion'],c['sourceCredits'],c['sourceCreditSystem'])for c in sophia['courses']if c['code']in {'SOPH-0009','SOPH-0024'}}=={('SOPH-0009',5,3,'semester'),('SOPH-0024',5,3,'semester')}
+rejected(lambda:apply_business_awards(document,packet,bundles))
+bundles=[historical_sophia if b['provider']=='Sophia' else b for b in bundles]
+assert len(next(b for b in bundles if b['provider']=='Sophia')['courses'])==18
 d=copy.deepcopy(document)
 for model in d['models']:
  for row in model['requirements']:

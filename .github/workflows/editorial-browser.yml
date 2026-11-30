@@ -3,6 +3,9 @@ on:
   pull_request:
     paths:
       - 'content/public-content.json'
+      - 'content/pathway-kits/**'
+      - 'content/reuse/**'
+      - 'content/curricula/**'
       - 'content/research/**'
       - 'content/issue56-editorial-inventory.json'
       - 'dist/data/credit-sources.json'
@@ -80,6 +83,7 @@ on:
       - 'issue56-public-browser.test.cjs'
       - 'research-browser.test.cjs'
       - 'transfer-coverage-browser.test.cjs'
+      - 'wgu-source-reuse-browser.test.cjs'
       - 'shared-transfer-browser.test.cjs'
       - 'student-scenarios-browser.test.cjs'
       - 'test-support/offline-site.cjs'
@@ -115,6 +119,7 @@ jobs:
         run: |
           export CHROMIUM_PATH="$(command -v google-chrome)"
           test -n "$CHROMIUM_PATH"
+          node wgu-source-reuse-browser.test.cjs
           node transfer-coverage-browser.test.cjs
           node research-browser.test.cjs
           node community-starter-pilot-browser.test.cjs
@@ -129,6 +134,7 @@ jobs:
         with:
           name: editorial-public-browser
           path: |
+            outputs/wgu-source-reuse/browser
             outputs/transfer-coverage/browser
             outputs/research/browser
             outputs/issue56/browser

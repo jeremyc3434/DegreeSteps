@@ -13,7 +13,7 @@ const Planner=require('./dist/planner.js'),Journey=require('./dist/journey-engin
 const review=await read(REVIEW_PATH),kit=await loadKit('content/pathway-kits/wgu'),compiled=compileKit(kit).doc;
 const expected=new Map([
   ['accounting-bs',[121,72,30.25]],['information-technology-management-bs',[112,64,28]],
-  ['computer-science-bs',[121,51,30.25]],['software-engineering',[120,61,30]],['information-technology',[110,47,27.5]]
+  ['computer-science-bs',[121,51,30.25]],['software-engineering',[120,61,30]],['information-technology',[110,50,27.5]]
 ]);
 function normalizedModel(id){const m=clone(compiled.models.find(model=>model.id===id));if(!m.sources)m.sources=clone(compiled.sources);for(const r of m.requirements)r.options.push({id:'university-'+r.id,provider:'University',code:r.code,title:r.title,credits:r.credits,creditSystem:'competency-unit',creditOrigin:'institutional',sourceIds:r.sourceIds,evidence:'published'});return m;}
 
@@ -37,7 +37,7 @@ test('the newer BSIT guide is bound to 202608 rather than silently inheriting th
   assert.throws(()=>parseGuideCourseTable(body,{...proof,catalog:'202604',expectedRows:program.requirements}),/same program edition/);
 });
 
-test('all five plans are complete and ready with the previously researched outside mix and no student awards',()=>{
+test('all five plans are complete and ready with the current reviewed outside mix and no student awards',()=>{
   for(const proof of review.programs){
     const model=normalizedModel(proof.modelId),[total,outside,floor]=expected.get(proof.slug),providers=[...new Set(model.requirements.flatMap(row=>row.options.map(option=>option.provider)).filter(provider=>provider!=='University'))];
     const plan=Planner.generate(model,{providers,allowConditional:false,completed:[],optimizationNodeBudget:12000});

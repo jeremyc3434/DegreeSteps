@@ -254,7 +254,7 @@
         "programId": 167,
         "catalog": "202406",
         "receivingClaimsReviewed": 55,
-        "sourceIdentitiesReusedByExactProviderCode": 43,
+        "sourceIdentitiesReusedByExactProviderCode": 44,
         "sourceIds": [
           "wgu-bshs-sophia-7111-v281",
           "wgu-bshs-study-4426-v186",
@@ -276,6 +276,7 @@
               "SOPH-0015",
               "SOPH-0016",
               "SOPH-0022",
+              "SOPH-0024",
               "SOPH-0025",
               "SOPH-0027",
               "SOPH-0029",
@@ -285,12 +286,11 @@
               "SOPH-0076",
               "SOPH-0080"
             ],
-            "selectableReceivingPlacements": 18,
+            "selectableReceivingPlacements": 19,
             "unknownSourceIdentityCodesHeld": [
               "SOPH-0001",
               "SOPH-0008",
               "SOPH-0020",
-              "SOPH-0024",
               "SOPH-0034",
               "SOPH-0048",
               "SOPH-0050",
@@ -1397,6 +1397,57 @@
           "provider": "Sophia",
           "originalSourceId": "wgu-global-sophia--soph-0065-current-syllabus-2026-11-18",
           "upstreamOriginalSourceId": "soph-0065-current-syllabus-2026-11-18",
+          "copiedFrom": "content/reuse/wgu-sophia-provider-identities.json"
+        },
+        {
+          "id": "shared-sophia--liberty-core-soph-0024-current-ace-2026-11-24",
+          "kind": "ace",
+          "provider": "Sophia",
+          "title": "ACE SOPH-0024 version 5 exact source identity and recommendation period",
+          "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2C+LLC&cid=00952ba0-0a23-f111-8341-000d3a3063b4&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+          "checkedOn": "2026-11-24",
+          "retrievedOn": "2026-11-20",
+          "retrieval": "Exact ACE course body independently reviewed from the bound normalized capture; source retrieval time is retained separately from local review date.",
+          "roles": [
+            "provider-identity",
+            "recommendation-period"
+          ],
+          "scope": "Original provider identity, version, lower-division semester quantity, minimum passing score and exact current recommendation period; receiving awards remain separate.",
+          "capture": "content/source-captures/fab9edb38527cfd3.txt",
+          "captureMetadataPath": "content/source-captures/fab9edb38527cfd3.json",
+          "sha256": "fab9edb38527cfd30462b5ba8d94d1cde2e5473943e10607a195e7ac3b2db821",
+          "sourceContentHash": "sha256:fab9edb38527cfd30462b5ba8d94d1cde2e5473943e10607a195e7ac3b2db821",
+          "courseCodes": [
+            "SOPH-0024",
+            "COMM1002"
+          ],
+          "originalSourceId": "wgu-global-sophia--liberty-core-soph-0024-current-ace-2026-11-24",
+          "upstreamOriginalSourceId": "liberty-core-soph-0024-current-ace-2026-11-24",
+          "copiedFrom": "content/reuse/wgu-sophia-provider-identities.json"
+        },
+        {
+          "id": "shared-sophia--liberty-core-soph-0024-current-syllabus-2026-11-24",
+          "kind": "provider",
+          "provider": "Sophia",
+          "title": "Sophia Public Speaking provider-linked current syllabus",
+          "url": "https://cdn2.sophia.org/spcc_courses/362/syllabus_pdf/2b6d8d5b16810ac0394e4e3882ae9ec0.pdf",
+          "checkedOn": "2026-11-24",
+          "retrievedOn": "2026-11-20",
+          "retrieval": "Existing normalized provider-linked syllabus capture independently reviewed locally; original capture time is retained.",
+          "roles": [
+            "provider-identity"
+          ],
+          "scope": "Exact provider code, ACE ID, original 3 lower-division semester credits and minimum passing score; source effective wording does not infer an ACE end date.",
+          "capture": "content/source-captures/e2b56e57bb4bbf64.txt",
+          "captureMetadataPath": "content/source-captures/e2b56e57bb4bbf64.json",
+          "sha256": "e2b56e57bb4bbf64f34e661648747502e8c13a35d24d7f694aa02dc3ee1905cb",
+          "sourceContentHash": "sha256:e2b56e57bb4bbf64f34e661648747502e8c13a35d24d7f694aa02dc3ee1905cb",
+          "courseCodes": [
+            "SOPH-0024",
+            "COMM1002"
+          ],
+          "originalSourceId": "wgu-global-sophia--liberty-core-soph-0024-current-syllabus-2026-11-24",
+          "upstreamOriginalSourceId": "liberty-core-soph-0024-current-syllabus-2026-11-24",
           "copiedFrom": "content/reuse/wgu-sophia-provider-identities.json"
         },
         {
@@ -3138,6 +3189,97 @@
             "ledgerSha256": "872ab6210137e3d06e484df66bb2d553ac8f431bf8f8c795ab243db476a8bffe"
           },
           "options": [
+            {
+              "id": "wgu-bshs-soph-0024-d268",
+              "provider": "Sophia",
+              "code": "SOPH-0024",
+              "title": "Public Speaking",
+              "sourceCredits": 3,
+              "sourceCreditSystem": "semester",
+              "url": "https://www.sophia.org/online-courses/english-and-communication/public-speaking/",
+              "aceId": "SOPH-0024",
+              "providerCourseCode": "COMM1002",
+              "codeAliases": [
+                "COMM1002"
+              ],
+              "sourceUpper": false,
+              "identitySourceIds": [
+                "shared-sophia--liberty-core-soph-0024-current-ace-2026-11-24",
+                "shared-sophia--liberty-core-soph-0024-current-syllabus-2026-11-24"
+              ],
+              "sourceCreditStatus": "verified",
+              "sourceCreditVerification": {
+                "credits": 3,
+                "creditSystem": "semester",
+                "sourceIds": [
+                  "shared-sophia--liberty-core-soph-0024-current-ace-2026-11-24",
+                  "shared-sophia--liberty-core-soph-0024-current-syllabus-2026-11-24"
+                ]
+              },
+              "sourceCreditBasis": "Exact original Sophia/ACE identity and semester quantity from independently reviewed provider or accreditor records; receiving-school mappings are excluded.",
+              "courseVersion": 5,
+              "recommendationStart": "2026-08-01",
+              "recommendationEnd": "2029-07-31",
+              "recommendationPeriodSourceIds": [
+                "shared-sophia--liberty-core-soph-0024-current-ace-2026-11-24"
+              ],
+              "identityCheckedOn": "2026-11-24",
+              "identityReviewId": "liberty-core-sophia-identities-2026-11-24",
+              "providerCoursePassingPercent": 70,
+              "minScore": 70,
+              "minScoreSourceIds": [
+                "shared-sophia--liberty-core-soph-0024-current-ace-2026-11-24"
+              ],
+              "credits": 3,
+              "creditSystem": "competency-unit",
+              "receivingCode": "D268",
+              "receivingTitle": "Introduction to Communication: Connecting with Others",
+              "sourceIds": [
+                "wgu-bshs-sophia-7111-v281"
+              ],
+              "evidence": "published",
+              "evidenceType": "official-receiving-school-equivalency",
+              "creditOrigin": "alternative",
+              "sourceType": "alternative",
+              "conditionSourceIds": [
+                "wgu-bshs-202406-metadata-20261123"
+              ],
+              "mappingChecked": "2026-11-23",
+              "mappingReviewId": "wgu-current-agreement-ledgers-2026-11-23",
+              "universityMapRecord": {
+                "programId": 167,
+                "catalogTerm": "202406",
+                "agreementId": 7111,
+                "agreementRecordVersion": 281,
+                "pathwayId": 71112979,
+                "pathwayRecordVersion": 62,
+                "mappingId": 24652648197,
+                "mappingRecordVersion": 0
+              },
+              "conditions": [
+                "This exact published match applies to WGU BSHS catalog202406/program167. Complete coursework and send original issuer records before starting at WGU.",
+                "One original source course may satisfy only one WGU requirement; alternative placements do not create duplicate credit."
+              ],
+              "mappingEvidence": {
+                "schoolName": "Western Governors University",
+                "programName": "Health Science – B.S.",
+                "level": "bachelor",
+                "modality": "online",
+                "catalogYear": "202406",
+                "provider": "Sophia",
+                "providerCourseCode": "SOPH-0024",
+                "receivingCode": "D268",
+                "credits": 3,
+                "creditSystem": "competency-unit",
+                "creditOrigin": "alternative",
+                "sourceIds": [
+                  "wgu-bshs-sophia-7111-v281"
+                ],
+                "programId": 167,
+                "agreementId": 7111,
+                "mappingId": 24652648197
+              }
+            },
             {
               "id": "wgu-bshs-sdcm-0052-d268",
               "provider": "Study.com",
@@ -5734,7 +5876,7 @@
         "programId": 168,
         "catalog": "202409",
         "receivingClaimsReviewed": 34,
-        "sourceIdentitiesReusedByExactProviderCode": 18,
+        "sourceIdentitiesReusedByExactProviderCode": 19,
         "sourceIds": [
           "wgu-bsph-sophia-7111-v281",
           "wgu-bsph-study-4426-v186",
@@ -5754,14 +5896,14 @@
               "SOPH-0012",
               "SOPH-0015",
               "SOPH-0022",
+              "SOPH-0024",
               "SOPH-0025",
               "SOPH-0051",
               "SOPH-0065",
               "SOPH-0080"
             ],
-            "selectableReceivingPlacements": 11,
+            "selectableReceivingPlacements": 12,
             "unknownSourceIdentityCodesHeld": [
-              "SOPH-0024",
               "SOPH-0034",
               "SOPH-0048",
               "SOPH-0050",
@@ -6333,6 +6475,57 @@
           "copiedFrom": "content/reuse/wgu-sophia-provider-identities.json"
         },
         {
+          "id": "shared-sophia--liberty-core-soph-0024-current-ace-2026-11-24",
+          "kind": "ace",
+          "provider": "Sophia",
+          "title": "ACE SOPH-0024 version 5 exact source identity and recommendation period",
+          "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2C+LLC&cid=00952ba0-0a23-f111-8341-000d3a3063b4&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+          "checkedOn": "2026-11-24",
+          "retrievedOn": "2026-11-20",
+          "retrieval": "Exact ACE course body independently reviewed from the bound normalized capture; source retrieval time is retained separately from local review date.",
+          "roles": [
+            "provider-identity",
+            "recommendation-period"
+          ],
+          "scope": "Original provider identity, version, lower-division semester quantity, minimum passing score and exact current recommendation period; receiving awards remain separate.",
+          "capture": "content/source-captures/fab9edb38527cfd3.txt",
+          "captureMetadataPath": "content/source-captures/fab9edb38527cfd3.json",
+          "sha256": "fab9edb38527cfd30462b5ba8d94d1cde2e5473943e10607a195e7ac3b2db821",
+          "sourceContentHash": "sha256:fab9edb38527cfd30462b5ba8d94d1cde2e5473943e10607a195e7ac3b2db821",
+          "courseCodes": [
+            "SOPH-0024",
+            "COMM1002"
+          ],
+          "originalSourceId": "wgu-global-sophia--liberty-core-soph-0024-current-ace-2026-11-24",
+          "upstreamOriginalSourceId": "liberty-core-soph-0024-current-ace-2026-11-24",
+          "copiedFrom": "content/reuse/wgu-sophia-provider-identities.json"
+        },
+        {
+          "id": "shared-sophia--liberty-core-soph-0024-current-syllabus-2026-11-24",
+          "kind": "provider",
+          "provider": "Sophia",
+          "title": "Sophia Public Speaking provider-linked current syllabus",
+          "url": "https://cdn2.sophia.org/spcc_courses/362/syllabus_pdf/2b6d8d5b16810ac0394e4e3882ae9ec0.pdf",
+          "checkedOn": "2026-11-24",
+          "retrievedOn": "2026-11-20",
+          "retrieval": "Existing normalized provider-linked syllabus capture independently reviewed locally; original capture time is retained.",
+          "roles": [
+            "provider-identity"
+          ],
+          "scope": "Exact provider code, ACE ID, original 3 lower-division semester credits and minimum passing score; source effective wording does not infer an ACE end date.",
+          "capture": "content/source-captures/e2b56e57bb4bbf64.txt",
+          "captureMetadataPath": "content/source-captures/e2b56e57bb4bbf64.json",
+          "sha256": "e2b56e57bb4bbf64f34e661648747502e8c13a35d24d7f694aa02dc3ee1905cb",
+          "sourceContentHash": "sha256:e2b56e57bb4bbf64f34e661648747502e8c13a35d24d7f694aa02dc3ee1905cb",
+          "courseCodes": [
+            "SOPH-0024",
+            "COMM1002"
+          ],
+          "originalSourceId": "wgu-global-sophia--liberty-core-soph-0024-current-syllabus-2026-11-24",
+          "upstreamOriginalSourceId": "liberty-core-soph-0024-current-syllabus-2026-11-24",
+          "copiedFrom": "content/reuse/wgu-sophia-provider-identities.json"
+        },
+        {
           "id": "study-current-sdcm-0052-2026-11-20",
           "kind": "provider",
           "title": "Business 113: Business Communication — current provider identity and original semester credits",
@@ -6656,6 +6849,97 @@
             "ledgerSha256": "1c2c247cd473bc76811090eede7c3e3fa2d57f14db3b427f42986385491f5dcb"
           },
           "options": [
+            {
+              "id": "wgu-bsph-soph-0024-d268",
+              "provider": "Sophia",
+              "code": "SOPH-0024",
+              "title": "Public Speaking",
+              "sourceCredits": 3,
+              "sourceCreditSystem": "semester",
+              "url": "https://www.sophia.org/online-courses/english-and-communication/public-speaking/",
+              "aceId": "SOPH-0024",
+              "providerCourseCode": "COMM1002",
+              "codeAliases": [
+                "COMM1002"
+              ],
+              "sourceUpper": false,
+              "identitySourceIds": [
+                "shared-sophia--liberty-core-soph-0024-current-ace-2026-11-24",
+                "shared-sophia--liberty-core-soph-0024-current-syllabus-2026-11-24"
+              ],
+              "sourceCreditStatus": "verified",
+              "sourceCreditVerification": {
+                "credits": 3,
+                "creditSystem": "semester",
+                "sourceIds": [
+                  "shared-sophia--liberty-core-soph-0024-current-ace-2026-11-24",
+                  "shared-sophia--liberty-core-soph-0024-current-syllabus-2026-11-24"
+                ]
+              },
+              "sourceCreditBasis": "Exact original Sophia/ACE identity and semester quantity from independently reviewed provider or accreditor records; receiving-school mappings are excluded.",
+              "courseVersion": 5,
+              "recommendationStart": "2026-08-01",
+              "recommendationEnd": "2029-07-31",
+              "recommendationPeriodSourceIds": [
+                "shared-sophia--liberty-core-soph-0024-current-ace-2026-11-24"
+              ],
+              "identityCheckedOn": "2026-11-24",
+              "identityReviewId": "liberty-core-sophia-identities-2026-11-24",
+              "providerCoursePassingPercent": 70,
+              "minScore": 70,
+              "minScoreSourceIds": [
+                "shared-sophia--liberty-core-soph-0024-current-ace-2026-11-24"
+              ],
+              "credits": 3,
+              "creditSystem": "competency-unit",
+              "receivingCode": "D268",
+              "receivingTitle": "Introduction to Communication: Connecting with Others",
+              "sourceIds": [
+                "wgu-bsph-sophia-7111-v281"
+              ],
+              "evidence": "published",
+              "evidenceType": "official-receiving-school-equivalency",
+              "creditOrigin": "alternative",
+              "sourceType": "alternative",
+              "conditionSourceIds": [
+                "wgu-bsph-202409-metadata-20261123"
+              ],
+              "mappingChecked": "2026-11-23",
+              "mappingReviewId": "wgu-current-agreement-ledgers-2026-11-23",
+              "universityMapRecord": {
+                "programId": 168,
+                "catalogTerm": "202409",
+                "agreementId": 7111,
+                "agreementRecordVersion": 281,
+                "pathwayId": 71112979,
+                "pathwayRecordVersion": 62,
+                "mappingId": 24652648199,
+                "mappingRecordVersion": 0
+              },
+              "conditions": [
+                "This exact published match applies to WGU BSPH catalog202409/program168. Complete coursework and send original issuer records before starting at WGU.",
+                "One original source course may satisfy only one WGU requirement; alternative placements do not create duplicate credit."
+              ],
+              "mappingEvidence": {
+                "schoolName": "Western Governors University",
+                "programName": "Public Health – B.S.",
+                "level": "bachelor",
+                "modality": "online",
+                "catalogYear": "202409",
+                "provider": "Sophia",
+                "providerCourseCode": "SOPH-0024",
+                "receivingCode": "D268",
+                "credits": 3,
+                "creditSystem": "competency-unit",
+                "creditOrigin": "alternative",
+                "sourceIds": [
+                  "wgu-bsph-sophia-7111-v281"
+                ],
+                "programId": 168,
+                "agreementId": 7111,
+                "mappingId": 24652648199
+              }
+            },
             {
               "id": "wgu-bsph-sdcm-0052-d268",
               "provider": "Study.com",
@@ -8825,7 +9109,7 @@
         "programId": 212,
         "catalog": "202509",
         "receivingClaimsReviewed": 69,
-        "sourceIdentitiesReusedByExactProviderCode": 55,
+        "sourceIdentitiesReusedByExactProviderCode": 56,
         "sourceIds": [
           "wgu-bsha-sophia-7112-v190",
           "wgu-bsha-study-4429-v114",
@@ -8846,6 +9130,7 @@
               "SOPH-0013",
               "SOPH-0015",
               "SOPH-0016",
+              "SOPH-0024",
               "SOPH-0033",
               "SOPH-0051",
               "SOPH-0054",
@@ -8856,11 +9141,10 @@
               "SOPH-0083",
               "SOPH-0085"
             ],
-            "selectableReceivingPlacements": 17,
+            "selectableReceivingPlacements": 18,
             "unknownSourceIdentityCodesHeld": [
               "SOPH-0001",
               "SOPH-0014",
-              "SOPH-0024",
               "SOPH-0034",
               "SOPH-0050",
               "SOPH-0059",
@@ -9946,6 +10230,57 @@
           "provider": "Sophia",
           "originalSourceId": "wgu-global-sophia--soph-0065-current-syllabus-2026-11-18",
           "upstreamOriginalSourceId": "soph-0065-current-syllabus-2026-11-18",
+          "copiedFrom": "content/reuse/wgu-sophia-provider-identities.json"
+        },
+        {
+          "id": "shared-sophia--liberty-core-soph-0024-current-ace-2026-11-24",
+          "kind": "ace",
+          "provider": "Sophia",
+          "title": "ACE SOPH-0024 version 5 exact source identity and recommendation period",
+          "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2C+LLC&cid=00952ba0-0a23-f111-8341-000d3a3063b4&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+          "checkedOn": "2026-11-24",
+          "retrievedOn": "2026-11-20",
+          "retrieval": "Exact ACE course body independently reviewed from the bound normalized capture; source retrieval time is retained separately from local review date.",
+          "roles": [
+            "provider-identity",
+            "recommendation-period"
+          ],
+          "scope": "Original provider identity, version, lower-division semester quantity, minimum passing score and exact current recommendation period; receiving awards remain separate.",
+          "capture": "content/source-captures/fab9edb38527cfd3.txt",
+          "captureMetadataPath": "content/source-captures/fab9edb38527cfd3.json",
+          "sha256": "fab9edb38527cfd30462b5ba8d94d1cde2e5473943e10607a195e7ac3b2db821",
+          "sourceContentHash": "sha256:fab9edb38527cfd30462b5ba8d94d1cde2e5473943e10607a195e7ac3b2db821",
+          "courseCodes": [
+            "SOPH-0024",
+            "COMM1002"
+          ],
+          "originalSourceId": "wgu-global-sophia--liberty-core-soph-0024-current-ace-2026-11-24",
+          "upstreamOriginalSourceId": "liberty-core-soph-0024-current-ace-2026-11-24",
+          "copiedFrom": "content/reuse/wgu-sophia-provider-identities.json"
+        },
+        {
+          "id": "shared-sophia--liberty-core-soph-0024-current-syllabus-2026-11-24",
+          "kind": "provider",
+          "provider": "Sophia",
+          "title": "Sophia Public Speaking provider-linked current syllabus",
+          "url": "https://cdn2.sophia.org/spcc_courses/362/syllabus_pdf/2b6d8d5b16810ac0394e4e3882ae9ec0.pdf",
+          "checkedOn": "2026-11-24",
+          "retrievedOn": "2026-11-20",
+          "retrieval": "Existing normalized provider-linked syllabus capture independently reviewed locally; original capture time is retained.",
+          "roles": [
+            "provider-identity"
+          ],
+          "scope": "Exact provider code, ACE ID, original 3 lower-division semester credits and minimum passing score; source effective wording does not infer an ACE end date.",
+          "capture": "content/source-captures/e2b56e57bb4bbf64.txt",
+          "captureMetadataPath": "content/source-captures/e2b56e57bb4bbf64.json",
+          "sha256": "e2b56e57bb4bbf64f34e661648747502e8c13a35d24d7f694aa02dc3ee1905cb",
+          "sourceContentHash": "sha256:e2b56e57bb4bbf64f34e661648747502e8c13a35d24d7f694aa02dc3ee1905cb",
+          "courseCodes": [
+            "SOPH-0024",
+            "COMM1002"
+          ],
+          "originalSourceId": "wgu-global-sophia--liberty-core-soph-0024-current-syllabus-2026-11-24",
+          "upstreamOriginalSourceId": "liberty-core-soph-0024-current-syllabus-2026-11-24",
           "copiedFrom": "content/reuse/wgu-sophia-provider-identities.json"
         },
         {
@@ -14047,7 +14382,99 @@
             "catalogTerm": "202509",
             "ledgerSha256": "1a2015993e97c5a02935fe9eef0d350864a4d3ce6299932c991ddb471f6db84b"
           },
-          "options": []
+          "options": [
+            {
+              "id": "wgu-bsha-soph-0024-d268",
+              "provider": "Sophia",
+              "code": "SOPH-0024",
+              "title": "Public Speaking",
+              "sourceCredits": 3,
+              "sourceCreditSystem": "semester",
+              "url": "https://www.sophia.org/online-courses/english-and-communication/public-speaking/",
+              "aceId": "SOPH-0024",
+              "providerCourseCode": "COMM1002",
+              "codeAliases": [
+                "COMM1002"
+              ],
+              "sourceUpper": false,
+              "identitySourceIds": [
+                "shared-sophia--liberty-core-soph-0024-current-ace-2026-11-24",
+                "shared-sophia--liberty-core-soph-0024-current-syllabus-2026-11-24"
+              ],
+              "sourceCreditStatus": "verified",
+              "sourceCreditVerification": {
+                "credits": 3,
+                "creditSystem": "semester",
+                "sourceIds": [
+                  "shared-sophia--liberty-core-soph-0024-current-ace-2026-11-24",
+                  "shared-sophia--liberty-core-soph-0024-current-syllabus-2026-11-24"
+                ]
+              },
+              "sourceCreditBasis": "Exact original Sophia/ACE identity and semester quantity from independently reviewed provider or accreditor records; receiving-school mappings are excluded.",
+              "courseVersion": 5,
+              "recommendationStart": "2026-08-01",
+              "recommendationEnd": "2029-07-31",
+              "recommendationPeriodSourceIds": [
+                "shared-sophia--liberty-core-soph-0024-current-ace-2026-11-24"
+              ],
+              "identityCheckedOn": "2026-11-24",
+              "identityReviewId": "liberty-core-sophia-identities-2026-11-24",
+              "providerCoursePassingPercent": 70,
+              "minScore": 70,
+              "minScoreSourceIds": [
+                "shared-sophia--liberty-core-soph-0024-current-ace-2026-11-24"
+              ],
+              "credits": 3,
+              "creditSystem": "competency-unit",
+              "receivingCode": "D268",
+              "receivingTitle": "Introduction to Communication: Connecting with Others",
+              "sourceIds": [
+                "wgu-bsha-sophia-7112-v190"
+              ],
+              "evidence": "published",
+              "evidenceType": "official-receiving-school-equivalency",
+              "creditOrigin": "alternative",
+              "sourceType": "alternative",
+              "conditionSourceIds": [
+                "wgu-bsha-202509-metadata-20261123"
+              ],
+              "mappingChecked": "2026-11-23",
+              "mappingReviewId": "wgu-current-agreement-ledgers-2026-11-23",
+              "universityMapRecord": {
+                "programId": 212,
+                "catalogTerm": "202509",
+                "agreementId": 7112,
+                "agreementRecordVersion": 190,
+                "pathwayId": 71122979,
+                "pathwayRecordVersion": 55,
+                "mappingId": 24653030075,
+                "mappingRecordVersion": 0
+              },
+              "conditions": [
+                "This exact published match applies to WGU BSHA catalog202509/program212. Complete coursework and send original issuer records before starting at WGU.",
+                "One original source course may satisfy only one WGU requirement; alternative placements do not create duplicate credit."
+              ],
+              "mappingEvidence": {
+                "schoolName": "Western Governors University",
+                "programName": "Healthcare Administration – B.S.",
+                "level": "bachelor",
+                "modality": "online",
+                "catalogYear": "202509",
+                "provider": "Sophia",
+                "providerCourseCode": "SOPH-0024",
+                "receivingCode": "D268",
+                "credits": 3,
+                "creditSystem": "competency-unit",
+                "creditOrigin": "alternative",
+                "sourceIds": [
+                  "wgu-bsha-sophia-7112-v190"
+                ],
+                "programId": 212,
+                "agreementId": 7112,
+                "mappingId": 24653030075
+              }
+            }
+          ]
         },
         {
           "id": "bsha-human-growth-and-development",
@@ -15415,7 +15842,7 @@
         "programId": 239,
         "catalog": "202605",
         "receivingClaimsReviewed": 67,
-        "sourceIdentitiesReusedByExactProviderCode": 63,
+        "sourceIdentitiesReusedByExactProviderCode": 64,
         "sourceIds": [
           "wgu-bsscom-sophia-7112-v190",
           "wgu-bsscom-study-4429-v114",
@@ -15437,6 +15864,7 @@
               "SOPH-0015",
               "SOPH-0016",
               "SOPH-0022",
+              "SOPH-0024",
               "SOPH-0025",
               "SOPH-0032",
               "SOPH-0033",
@@ -15450,10 +15878,9 @@
               "SOPH-0085",
               "SOPH-0089"
             ],
-            "selectableReceivingPlacements": 23,
+            "selectableReceivingPlacements": 24,
             "unknownSourceIdentityCodesHeld": [
               "SOPH-0001",
-              "SOPH-0024",
               "SOPH-0050",
               "SOPH-0060",
               "SOPH-0063",
@@ -16521,6 +16948,57 @@
             "sourceUpper": false
           },
           "reviewedExtract": "【turn488search1】 [wordlim: 200] Crawled: 2 months ago; Earn 3 transferable credits with our online Political Science 102: American Government (SDCM-0042) course featuring engaging video lessons, self-paced learning, and instructor support. ... Find your school on Study.com's partner college list to see how this course transfers to your school.\nEarn 3 transferable credits with our online Political Science 102: American Government (SDCM-0042) course featuring engaging video lessons, self-paced learning, and instructor support. Start anytime and transfer to 2,000+ colleges.\nAmerican Government is an online political science course for college credit. The course transfers in for 3 semester hours as a lower-division course at most colleges and universities. Course features include:"
+        },
+        {
+          "id": "shared-sophia--liberty-core-soph-0024-current-ace-2026-11-24",
+          "kind": "ace",
+          "provider": "Sophia",
+          "title": "ACE SOPH-0024 version 5 exact source identity and recommendation period",
+          "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2C+LLC&cid=00952ba0-0a23-f111-8341-000d3a3063b4&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+          "checkedOn": "2026-11-24",
+          "retrievedOn": "2026-11-20",
+          "retrieval": "Exact ACE course body independently reviewed from the bound normalized capture; source retrieval time is retained separately from local review date.",
+          "roles": [
+            "provider-identity",
+            "recommendation-period"
+          ],
+          "scope": "Original provider identity, version, lower-division semester quantity, minimum passing score and exact current recommendation period; receiving awards remain separate.",
+          "capture": "content/source-captures/fab9edb38527cfd3.txt",
+          "captureMetadataPath": "content/source-captures/fab9edb38527cfd3.json",
+          "sha256": "fab9edb38527cfd30462b5ba8d94d1cde2e5473943e10607a195e7ac3b2db821",
+          "sourceContentHash": "sha256:fab9edb38527cfd30462b5ba8d94d1cde2e5473943e10607a195e7ac3b2db821",
+          "courseCodes": [
+            "SOPH-0024",
+            "COMM1002"
+          ],
+          "originalSourceId": "wgu-global-sophia--liberty-core-soph-0024-current-ace-2026-11-24",
+          "upstreamOriginalSourceId": "liberty-core-soph-0024-current-ace-2026-11-24",
+          "copiedFrom": "content/reuse/wgu-sophia-provider-identities.json"
+        },
+        {
+          "id": "shared-sophia--liberty-core-soph-0024-current-syllabus-2026-11-24",
+          "kind": "provider",
+          "provider": "Sophia",
+          "title": "Sophia Public Speaking provider-linked current syllabus",
+          "url": "https://cdn2.sophia.org/spcc_courses/362/syllabus_pdf/2b6d8d5b16810ac0394e4e3882ae9ec0.pdf",
+          "checkedOn": "2026-11-24",
+          "retrievedOn": "2026-11-20",
+          "retrieval": "Existing normalized provider-linked syllabus capture independently reviewed locally; original capture time is retained.",
+          "roles": [
+            "provider-identity"
+          ],
+          "scope": "Exact provider code, ACE ID, original 3 lower-division semester credits and minimum passing score; source effective wording does not infer an ACE end date.",
+          "capture": "content/source-captures/e2b56e57bb4bbf64.txt",
+          "captureMetadataPath": "content/source-captures/e2b56e57bb4bbf64.json",
+          "sha256": "e2b56e57bb4bbf64f34e661648747502e8c13a35d24d7f694aa02dc3ee1905cb",
+          "sourceContentHash": "sha256:e2b56e57bb4bbf64f34e661648747502e8c13a35d24d7f694aa02dc3ee1905cb",
+          "courseCodes": [
+            "SOPH-0024",
+            "COMM1002"
+          ],
+          "originalSourceId": "wgu-global-sophia--liberty-core-soph-0024-current-syllabus-2026-11-24",
+          "upstreamOriginalSourceId": "liberty-core-soph-0024-current-syllabus-2026-11-24",
+          "copiedFrom": "content/reuse/wgu-sophia-provider-identities.json"
         },
         {
           "id": "shared-sophia--gcu-soph-0015-ace-2026-11-19",
@@ -19045,7 +19523,99 @@
             "catalogTerm": "202605",
             "ledgerSha256": "0a742fd2266b74d20ee5c79b3160eae9c99c587762629e92b62d90dd3a5aeea1"
           },
-          "options": []
+          "options": [
+            {
+              "id": "wgu-bsscom-soph-0024-d268",
+              "provider": "Sophia",
+              "code": "SOPH-0024",
+              "title": "Public Speaking",
+              "sourceCredits": 3,
+              "sourceCreditSystem": "semester",
+              "url": "https://www.sophia.org/online-courses/english-and-communication/public-speaking/",
+              "aceId": "SOPH-0024",
+              "providerCourseCode": "COMM1002",
+              "codeAliases": [
+                "COMM1002"
+              ],
+              "sourceUpper": false,
+              "identitySourceIds": [
+                "shared-sophia--liberty-core-soph-0024-current-ace-2026-11-24",
+                "shared-sophia--liberty-core-soph-0024-current-syllabus-2026-11-24"
+              ],
+              "sourceCreditStatus": "verified",
+              "sourceCreditVerification": {
+                "credits": 3,
+                "creditSystem": "semester",
+                "sourceIds": [
+                  "shared-sophia--liberty-core-soph-0024-current-ace-2026-11-24",
+                  "shared-sophia--liberty-core-soph-0024-current-syllabus-2026-11-24"
+                ]
+              },
+              "sourceCreditBasis": "Exact original Sophia/ACE identity and semester quantity from independently reviewed provider or accreditor records; receiving-school mappings are excluded.",
+              "courseVersion": 5,
+              "recommendationStart": "2026-08-01",
+              "recommendationEnd": "2029-07-31",
+              "recommendationPeriodSourceIds": [
+                "shared-sophia--liberty-core-soph-0024-current-ace-2026-11-24"
+              ],
+              "identityCheckedOn": "2026-11-24",
+              "identityReviewId": "liberty-core-sophia-identities-2026-11-24",
+              "providerCoursePassingPercent": 70,
+              "minScore": 70,
+              "minScoreSourceIds": [
+                "shared-sophia--liberty-core-soph-0024-current-ace-2026-11-24"
+              ],
+              "credits": 3,
+              "creditSystem": "competency-unit",
+              "receivingCode": "D268",
+              "receivingTitle": "Introduction to Communication: Connecting with Others",
+              "sourceIds": [
+                "wgu-bsscom-sophia-7112-v190"
+              ],
+              "evidence": "published",
+              "evidenceType": "official-receiving-school-equivalency",
+              "creditOrigin": "alternative",
+              "sourceType": "alternative",
+              "conditionSourceIds": [
+                "wgu-bsscom-202605-metadata-20261123"
+              ],
+              "mappingChecked": "2026-11-23",
+              "mappingReviewId": "wgu-current-agreement-ledgers-2026-11-23",
+              "universityMapRecord": {
+                "programId": 239,
+                "catalogTerm": "202605",
+                "agreementId": 7112,
+                "agreementRecordVersion": 190,
+                "pathwayId": 71122979,
+                "pathwayRecordVersion": 55,
+                "mappingId": 24653030079,
+                "mappingRecordVersion": 0
+              },
+              "conditions": [
+                "This exact published match applies to WGU BSSCOM catalog202605/program239. Complete coursework and send original issuer records before starting at WGU.",
+                "One original source course may satisfy only one WGU requirement; alternative placements do not create duplicate credit."
+              ],
+              "mappingEvidence": {
+                "schoolName": "Western Governors University",
+                "programName": "Supply Chain and Operations Management – B.S.",
+                "level": "bachelor",
+                "modality": "online",
+                "catalogYear": "202605",
+                "provider": "Sophia",
+                "providerCourseCode": "SOPH-0024",
+                "receivingCode": "D268",
+                "credits": 3,
+                "creditSystem": "competency-unit",
+                "creditOrigin": "alternative",
+                "sourceIds": [
+                  "wgu-bsscom-sophia-7112-v190"
+                ],
+                "programId": 239,
+                "agreementId": 7112,
+                "mappingId": 24653030079
+              }
+            }
+          ]
         },
         {
           "id": "bsscom-data-applications",
@@ -22650,7 +23220,7 @@
         "programId": 243,
         "catalog": "202607",
         "receivingClaimsReviewed": 68,
-        "sourceIdentitiesReusedByExactProviderCode": 62,
+        "sourceIdentitiesReusedByExactProviderCode": 63,
         "sourceIds": [
           "wgu-bspm-sophia-7112-v190",
           "wgu-bspm-study-4429-v114",
@@ -22672,6 +23242,7 @@
               "SOPH-0015",
               "SOPH-0016",
               "SOPH-0022",
+              "SOPH-0024",
               "SOPH-0025",
               "SOPH-0032",
               "SOPH-0033",
@@ -22686,9 +23257,8 @@
               "SOPH-0086",
               "SOPH-0091"
             ],
-            "selectableReceivingPlacements": 24,
+            "selectableReceivingPlacements": 25,
             "unknownSourceIdentityCodesHeld": [
-              "SOPH-0024",
               "SOPH-0050",
               "SOPH-0063",
               "SOPH-0070",
@@ -23693,6 +24263,57 @@
             "sourceUpper": false
           },
           "reviewedExtract": "【turn488search1】 [wordlim: 200] Crawled: 2 months ago; Earn 3 transferable credits with our online Political Science 102: American Government (SDCM-0042) course featuring engaging video lessons, self-paced learning, and instructor support. ... Find your school on Study.com's partner college list to see how this course transfers to your school.\nEarn 3 transferable credits with our online Political Science 102: American Government (SDCM-0042) course featuring engaging video lessons, self-paced learning, and instructor support. Start anytime and transfer to 2,000+ colleges.\nAmerican Government is an online political science course for college credit. The course transfers in for 3 semester hours as a lower-division course at most colleges and universities. Course features include:"
+        },
+        {
+          "id": "shared-sophia--liberty-core-soph-0024-current-ace-2026-11-24",
+          "kind": "ace",
+          "provider": "Sophia",
+          "title": "ACE SOPH-0024 version 5 exact source identity and recommendation period",
+          "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2C+LLC&cid=00952ba0-0a23-f111-8341-000d3a3063b4&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+          "checkedOn": "2026-11-24",
+          "retrievedOn": "2026-11-20",
+          "retrieval": "Exact ACE course body independently reviewed from the bound normalized capture; source retrieval time is retained separately from local review date.",
+          "roles": [
+            "provider-identity",
+            "recommendation-period"
+          ],
+          "scope": "Original provider identity, version, lower-division semester quantity, minimum passing score and exact current recommendation period; receiving awards remain separate.",
+          "capture": "content/source-captures/fab9edb38527cfd3.txt",
+          "captureMetadataPath": "content/source-captures/fab9edb38527cfd3.json",
+          "sha256": "fab9edb38527cfd30462b5ba8d94d1cde2e5473943e10607a195e7ac3b2db821",
+          "sourceContentHash": "sha256:fab9edb38527cfd30462b5ba8d94d1cde2e5473943e10607a195e7ac3b2db821",
+          "courseCodes": [
+            "SOPH-0024",
+            "COMM1002"
+          ],
+          "originalSourceId": "wgu-global-sophia--liberty-core-soph-0024-current-ace-2026-11-24",
+          "upstreamOriginalSourceId": "liberty-core-soph-0024-current-ace-2026-11-24",
+          "copiedFrom": "content/reuse/wgu-sophia-provider-identities.json"
+        },
+        {
+          "id": "shared-sophia--liberty-core-soph-0024-current-syllabus-2026-11-24",
+          "kind": "provider",
+          "provider": "Sophia",
+          "title": "Sophia Public Speaking provider-linked current syllabus",
+          "url": "https://cdn2.sophia.org/spcc_courses/362/syllabus_pdf/2b6d8d5b16810ac0394e4e3882ae9ec0.pdf",
+          "checkedOn": "2026-11-24",
+          "retrievedOn": "2026-11-20",
+          "retrieval": "Existing normalized provider-linked syllabus capture independently reviewed locally; original capture time is retained.",
+          "roles": [
+            "provider-identity"
+          ],
+          "scope": "Exact provider code, ACE ID, original 3 lower-division semester credits and minimum passing score; source effective wording does not infer an ACE end date.",
+          "capture": "content/source-captures/e2b56e57bb4bbf64.txt",
+          "captureMetadataPath": "content/source-captures/e2b56e57bb4bbf64.json",
+          "sha256": "e2b56e57bb4bbf64f34e661648747502e8c13a35d24d7f694aa02dc3ee1905cb",
+          "sourceContentHash": "sha256:e2b56e57bb4bbf64f34e661648747502e8c13a35d24d7f694aa02dc3ee1905cb",
+          "courseCodes": [
+            "SOPH-0024",
+            "COMM1002"
+          ],
+          "originalSourceId": "wgu-global-sophia--liberty-core-soph-0024-current-syllabus-2026-11-24",
+          "upstreamOriginalSourceId": "liberty-core-soph-0024-current-syllabus-2026-11-24",
+          "copiedFrom": "content/reuse/wgu-sophia-provider-identities.json"
         },
         {
           "id": "shared-sophia--gcu-soph-0015-ace-2026-11-19",
@@ -26015,7 +26636,99 @@
             "catalogTerm": "202607",
             "ledgerSha256": "37c5fb3d5c10bc66e6056fc6a5da333bdebc7df4b165cf444ccb630114e4af5f"
           },
-          "options": []
+          "options": [
+            {
+              "id": "wgu-bspm-soph-0024-d268",
+              "provider": "Sophia",
+              "code": "SOPH-0024",
+              "title": "Public Speaking",
+              "sourceCredits": 3,
+              "sourceCreditSystem": "semester",
+              "url": "https://www.sophia.org/online-courses/english-and-communication/public-speaking/",
+              "aceId": "SOPH-0024",
+              "providerCourseCode": "COMM1002",
+              "codeAliases": [
+                "COMM1002"
+              ],
+              "sourceUpper": false,
+              "identitySourceIds": [
+                "shared-sophia--liberty-core-soph-0024-current-ace-2026-11-24",
+                "shared-sophia--liberty-core-soph-0024-current-syllabus-2026-11-24"
+              ],
+              "sourceCreditStatus": "verified",
+              "sourceCreditVerification": {
+                "credits": 3,
+                "creditSystem": "semester",
+                "sourceIds": [
+                  "shared-sophia--liberty-core-soph-0024-current-ace-2026-11-24",
+                  "shared-sophia--liberty-core-soph-0024-current-syllabus-2026-11-24"
+                ]
+              },
+              "sourceCreditBasis": "Exact original Sophia/ACE identity and semester quantity from independently reviewed provider or accreditor records; receiving-school mappings are excluded.",
+              "courseVersion": 5,
+              "recommendationStart": "2026-08-01",
+              "recommendationEnd": "2029-07-31",
+              "recommendationPeriodSourceIds": [
+                "shared-sophia--liberty-core-soph-0024-current-ace-2026-11-24"
+              ],
+              "identityCheckedOn": "2026-11-24",
+              "identityReviewId": "liberty-core-sophia-identities-2026-11-24",
+              "providerCoursePassingPercent": 70,
+              "minScore": 70,
+              "minScoreSourceIds": [
+                "shared-sophia--liberty-core-soph-0024-current-ace-2026-11-24"
+              ],
+              "credits": 3,
+              "creditSystem": "competency-unit",
+              "receivingCode": "D268",
+              "receivingTitle": "Introduction to Communication: Connecting with Others",
+              "sourceIds": [
+                "wgu-bspm-sophia-7112-v190"
+              ],
+              "evidence": "published",
+              "evidenceType": "official-receiving-school-equivalency",
+              "creditOrigin": "alternative",
+              "sourceType": "alternative",
+              "conditionSourceIds": [
+                "wgu-bspm-202607-metadata-20261123"
+              ],
+              "mappingChecked": "2026-11-23",
+              "mappingReviewId": "wgu-current-agreement-ledgers-2026-11-23",
+              "universityMapRecord": {
+                "programId": 243,
+                "catalogTerm": "202607",
+                "agreementId": 7112,
+                "agreementRecordVersion": 190,
+                "pathwayId": 71122979,
+                "pathwayRecordVersion": 55,
+                "mappingId": 24653030078,
+                "mappingRecordVersion": 0
+              },
+              "conditions": [
+                "This exact published match applies to WGU BSPM catalog202607/program243. Complete coursework and send original issuer records before starting at WGU.",
+                "One original source course may satisfy only one WGU requirement; alternative placements do not create duplicate credit."
+              ],
+              "mappingEvidence": {
+                "schoolName": "Western Governors University",
+                "programName": "Project Management – B.S.",
+                "level": "bachelor",
+                "modality": "online",
+                "catalogYear": "202607",
+                "provider": "Sophia",
+                "providerCourseCode": "SOPH-0024",
+                "receivingCode": "D268",
+                "credits": 3,
+                "creditSystem": "competency-unit",
+                "creditOrigin": "alternative",
+                "sourceIds": [
+                  "wgu-bspm-sophia-7112-v190"
+                ],
+                "programId": 243,
+                "agreementId": 7112,
+                "mappingId": 24653030078
+              }
+            }
+          ]
         },
         {
           "id": "bspm-introduction-to-business-finance",
@@ -36317,7 +37030,7 @@
         "programId": 250,
         "catalog": "202608",
         "receivingClaimsReviewed": 45,
-        "sourceIdentitiesReusedByExactProviderCode": 44,
+        "sourceIdentitiesReusedByExactProviderCode": 45,
         "sourceIds": [
           "wgu-bsit-sophia-7110-v236",
           "wgu-bsit-study-4424-v242",
@@ -36333,6 +37046,7 @@
             "independentlyVerifiedSelectableSourceCodes": [
               "SOPH-0005",
               "SOPH-0006",
+              "SOPH-0009",
               "SOPH-0013",
               "SOPH-0015",
               "SOPH-0027",
@@ -36342,11 +37056,10 @@
               "SOPH-0076",
               "SOPH-0080"
             ],
-            "selectableReceivingPlacements": 10,
+            "selectableReceivingPlacements": 11,
             "unknownSourceIdentityCodesHeld": [
               "SOPH-0001",
               "SOPH-0008",
-              "SOPH-0009",
               "SOPH-0020",
               "SOPH-0023",
               "SOPH-0043",
@@ -37422,6 +38135,32 @@
           "reviewedExtract": "Earn 3 transferable credits with our online Social Science 108: Ethics in the Social Sciences (SDCM-0185) course featuring engaging video lessons, self-paced learning, and instructor support. Start anytime and transfer to 2,000+ colleges and universities.\nSocial Science 108: Ethics in the Social Sciences is an online social science course for college credit. The course transfers in for 3 semester hours as a lower-division course at most colleges and universities.\nSocial Science 108: Ethics in the Social Sciences has been evaluated and recommended by ACE and NCCRS for 3 semester hours in the lower division baccalaureate degree category."
         },
         {
+          "id": "shared-sophia--liberty-core-soph-0009-current-ace-2026-11-24",
+          "kind": "ace",
+          "provider": "Sophia",
+          "title": "ACE SOPH-0009 version 5 exact source identity and recommendation period",
+          "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=fa4aa190-e3df-ef11-8eea-6045bd043849&oid=76099b28-9016-e811-810f-5065f38bf0e1&org=SOPHIA+Learning%2C+LLC",
+          "checkedOn": "2026-11-24",
+          "retrievedOn": "2026-11-24",
+          "retrieval": "Exact ACE course body independently reviewed from the bound normalized capture; source retrieval time is retained separately from local review date.",
+          "roles": [
+            "provider-identity",
+            "recommendation-period"
+          ],
+          "scope": "Original provider identity, version, lower-division semester quantity, minimum passing score and exact current recommendation period; receiving awards remain separate.",
+          "capture": "content/source-captures/8de97c3ee2bad27a.txt",
+          "captureMetadataPath": "content/source-captures/8de97c3ee2bad27a.json",
+          "sha256": "8de97c3ee2bad27ac4c51e1555635f0c7761995810599f73f7b38e585fb10593",
+          "sourceContentHash": "sha256:8de97c3ee2bad27ac4c51e1555635f0c7761995810599f73f7b38e585fb10593",
+          "courseCodes": [
+            "SOPH-0009",
+            "COMM1005 (formerly VisComm1001)"
+          ],
+          "originalSourceId": "wgu-global-sophia--liberty-core-soph-0009-current-ace-2026-11-24",
+          "upstreamOriginalSourceId": "liberty-core-soph-0009-current-ace-2026-11-24",
+          "copiedFrom": "content/reuse/wgu-sophia-provider-identities.json"
+        },
+        {
           "id": "shared-sophia--soph-0065-current-provider-2026-11-18",
           "kind": "provider",
           "title": "Sophia current Critical Thinking offering",
@@ -37946,7 +38685,98 @@
             "catalogTerm": "202608",
             "ledgerSha256": "617ed3960ca3ab45f14df934713aea4dad74b9eff302754834b0193ff1ae2fce"
           },
-          "options": []
+          "options": [
+            {
+              "id": "wgu-bsit-soph-0009-d246",
+              "provider": "Sophia",
+              "code": "SOPH-0009",
+              "title": "Visual Communications",
+              "sourceCredits": 3,
+              "sourceCreditSystem": "semester",
+              "url": "https://www.sophia.org/online-courses/english-and-communication/visual-communications/",
+              "aceId": "SOPH-0009",
+              "providerCourseCode": "COMM1005 (formerly VisComm1001)",
+              "codeAliases": [
+                "COMM1005",
+                "VisComm1001"
+              ],
+              "sourceUpper": false,
+              "identitySourceIds": [
+                "shared-sophia--liberty-core-soph-0009-current-ace-2026-11-24"
+              ],
+              "sourceCreditStatus": "verified",
+              "sourceCreditVerification": {
+                "credits": 3,
+                "creditSystem": "semester",
+                "sourceIds": [
+                  "shared-sophia--liberty-core-soph-0009-current-ace-2026-11-24"
+                ]
+              },
+              "sourceCreditBasis": "Exact original Sophia/ACE identity and semester quantity from independently reviewed provider or accreditor records; receiving-school mappings are excluded.",
+              "courseVersion": 5,
+              "recommendationStart": "2025-05-01",
+              "recommendationEnd": "2028-04-30",
+              "recommendationPeriodSourceIds": [
+                "shared-sophia--liberty-core-soph-0009-current-ace-2026-11-24"
+              ],
+              "identityCheckedOn": "2026-11-24",
+              "identityReviewId": "liberty-core-sophia-identities-2026-11-24",
+              "providerCoursePassingPercent": 70,
+              "minScore": 70,
+              "minScoreSourceIds": [
+                "shared-sophia--liberty-core-soph-0009-current-ace-2026-11-24"
+              ],
+              "credits": 3,
+              "creditSystem": "competency-unit",
+              "receivingCode": "D246",
+              "receivingTitle": "Influential Communication through Visual Design and Storytelling",
+              "sourceIds": [
+                "wgu-bsit-sophia-7110-v236"
+              ],
+              "evidence": "published",
+              "evidenceType": "official-receiving-school-equivalency",
+              "creditOrigin": "alternative",
+              "sourceType": "alternative",
+              "conditionSourceIds": [
+                "wgu-bsit-202608-metadata-20261123"
+              ],
+              "mappingChecked": "2026-11-23",
+              "mappingReviewId": "wgu-current-agreement-ledgers-2026-11-23",
+              "universityMapRecord": {
+                "programId": 250,
+                "catalogTerm": "202608",
+                "agreementId": 7110,
+                "agreementRecordVersion": 236,
+                "pathwayId": 246530640,
+                "pathwayRecordVersion": 62,
+                "mappingId": 24653001495,
+                "mappingRecordVersion": 0
+              },
+              "conditions": [
+                "This exact published match applies to WGU BSIT catalog202608/program250. Complete coursework and send original issuer records before starting at WGU.",
+                "One original source course may satisfy only one WGU requirement; alternative placements do not create duplicate credit."
+              ],
+              "mappingEvidence": {
+                "schoolName": "Western Governors University",
+                "programName": "Information Technology",
+                "level": "bachelor",
+                "modality": "online",
+                "catalogYear": "202608",
+                "provider": "Sophia",
+                "providerCourseCode": "SOPH-0009",
+                "receivingCode": "D246",
+                "credits": 3,
+                "creditSystem": "competency-unit",
+                "creditOrigin": "alternative",
+                "sourceIds": [
+                  "wgu-bsit-sophia-7110-v236"
+                ],
+                "programId": 250,
+                "agreementId": 7110,
+                "mappingId": 24653001495
+              }
+            }
+          ]
         },
         {
           "id": "bsit-health-fitness-and-wellness",
@@ -42465,7 +43295,7 @@
         "programId": 147,
         "catalog": "202404",
         "receivingClaimsReviewed": 50,
-        "sourceIdentitiesReusedByExactProviderCode": 32,
+        "sourceIdentitiesReusedByExactProviderCode": 34,
         "sourceIds": [
           "wgu-bspsy-sophia-7111-v281",
           "wgu-bspsy-study-4426-v186",
@@ -42481,20 +43311,20 @@
             "independentlyVerifiedSelectableSourceCodes": [
               "SOPH-0002",
               "SOPH-0005",
+              "SOPH-0009",
               "SOPH-0011",
               "SOPH-0012",
               "SOPH-0015",
               "SOPH-0022",
+              "SOPH-0024",
               "SOPH-0025",
               "SOPH-0030",
               "SOPH-0051",
               "SOPH-0065",
               "SOPH-0080"
             ],
-            "selectableReceivingPlacements": 18,
+            "selectableReceivingPlacements": 20,
             "unknownSourceIdentityCodesHeld": [
-              "SOPH-0009",
-              "SOPH-0024",
               "SOPH-0034",
               "SOPH-0048",
               "SOPH-0049",
@@ -43070,6 +43900,32 @@
           "checked": "2026-11-10"
         },
         {
+          "id": "shared-sophia--liberty-core-soph-0009-current-ace-2026-11-24",
+          "kind": "ace",
+          "provider": "Sophia",
+          "title": "ACE SOPH-0009 version 5 exact source identity and recommendation period",
+          "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=fa4aa190-e3df-ef11-8eea-6045bd043849&oid=76099b28-9016-e811-810f-5065f38bf0e1&org=SOPHIA+Learning%2C+LLC",
+          "checkedOn": "2026-11-24",
+          "retrievedOn": "2026-11-24",
+          "retrieval": "Exact ACE course body independently reviewed from the bound normalized capture; source retrieval time is retained separately from local review date.",
+          "roles": [
+            "provider-identity",
+            "recommendation-period"
+          ],
+          "scope": "Original provider identity, version, lower-division semester quantity, minimum passing score and exact current recommendation period; receiving awards remain separate.",
+          "capture": "content/source-captures/8de97c3ee2bad27a.txt",
+          "captureMetadataPath": "content/source-captures/8de97c3ee2bad27a.json",
+          "sha256": "8de97c3ee2bad27ac4c51e1555635f0c7761995810599f73f7b38e585fb10593",
+          "sourceContentHash": "sha256:8de97c3ee2bad27ac4c51e1555635f0c7761995810599f73f7b38e585fb10593",
+          "courseCodes": [
+            "SOPH-0009",
+            "COMM1005 (formerly VisComm1001)"
+          ],
+          "originalSourceId": "wgu-global-sophia--liberty-core-soph-0009-current-ace-2026-11-24",
+          "upstreamOriginalSourceId": "liberty-core-soph-0009-current-ace-2026-11-24",
+          "copiedFrom": "content/reuse/wgu-sophia-provider-identities.json"
+        },
+        {
           "id": "shared-sophia--soph-0065-current-provider-2026-11-18",
           "kind": "provider",
           "title": "Sophia current Critical Thinking offering",
@@ -43117,6 +43973,57 @@
           "provider": "Sophia",
           "originalSourceId": "wgu-global-sophia--soph-0065-current-syllabus-2026-11-18",
           "upstreamOriginalSourceId": "soph-0065-current-syllabus-2026-11-18",
+          "copiedFrom": "content/reuse/wgu-sophia-provider-identities.json"
+        },
+        {
+          "id": "shared-sophia--liberty-core-soph-0024-current-ace-2026-11-24",
+          "kind": "ace",
+          "provider": "Sophia",
+          "title": "ACE SOPH-0024 version 5 exact source identity and recommendation period",
+          "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2C+LLC&cid=00952ba0-0a23-f111-8341-000d3a3063b4&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+          "checkedOn": "2026-11-24",
+          "retrievedOn": "2026-11-20",
+          "retrieval": "Exact ACE course body independently reviewed from the bound normalized capture; source retrieval time is retained separately from local review date.",
+          "roles": [
+            "provider-identity",
+            "recommendation-period"
+          ],
+          "scope": "Original provider identity, version, lower-division semester quantity, minimum passing score and exact current recommendation period; receiving awards remain separate.",
+          "capture": "content/source-captures/fab9edb38527cfd3.txt",
+          "captureMetadataPath": "content/source-captures/fab9edb38527cfd3.json",
+          "sha256": "fab9edb38527cfd30462b5ba8d94d1cde2e5473943e10607a195e7ac3b2db821",
+          "sourceContentHash": "sha256:fab9edb38527cfd30462b5ba8d94d1cde2e5473943e10607a195e7ac3b2db821",
+          "courseCodes": [
+            "SOPH-0024",
+            "COMM1002"
+          ],
+          "originalSourceId": "wgu-global-sophia--liberty-core-soph-0024-current-ace-2026-11-24",
+          "upstreamOriginalSourceId": "liberty-core-soph-0024-current-ace-2026-11-24",
+          "copiedFrom": "content/reuse/wgu-sophia-provider-identities.json"
+        },
+        {
+          "id": "shared-sophia--liberty-core-soph-0024-current-syllabus-2026-11-24",
+          "kind": "provider",
+          "provider": "Sophia",
+          "title": "Sophia Public Speaking provider-linked current syllabus",
+          "url": "https://cdn2.sophia.org/spcc_courses/362/syllabus_pdf/2b6d8d5b16810ac0394e4e3882ae9ec0.pdf",
+          "checkedOn": "2026-11-24",
+          "retrievedOn": "2026-11-20",
+          "retrieval": "Existing normalized provider-linked syllabus capture independently reviewed locally; original capture time is retained.",
+          "roles": [
+            "provider-identity"
+          ],
+          "scope": "Exact provider code, ACE ID, original 3 lower-division semester credits and minimum passing score; source effective wording does not infer an ACE end date.",
+          "capture": "content/source-captures/e2b56e57bb4bbf64.txt",
+          "captureMetadataPath": "content/source-captures/e2b56e57bb4bbf64.json",
+          "sha256": "e2b56e57bb4bbf64f34e661648747502e8c13a35d24d7f694aa02dc3ee1905cb",
+          "sourceContentHash": "sha256:e2b56e57bb4bbf64f34e661648747502e8c13a35d24d7f694aa02dc3ee1905cb",
+          "courseCodes": [
+            "SOPH-0024",
+            "COMM1002"
+          ],
+          "originalSourceId": "wgu-global-sophia--liberty-core-soph-0024-current-syllabus-2026-11-24",
+          "upstreamOriginalSourceId": "liberty-core-soph-0024-current-syllabus-2026-11-24",
           "copiedFrom": "content/reuse/wgu-sophia-provider-identities.json"
         },
         {
@@ -43614,6 +44521,97 @@
             "ledgerSha256": "8b8b22bae9a4e9c59a491eee2d18f65ed61552ddac17e8c72a8476b486de6ad5"
           },
           "options": [
+            {
+              "id": "wgu-bspsy-soph-0024-d268",
+              "provider": "Sophia",
+              "code": "SOPH-0024",
+              "title": "Public Speaking",
+              "sourceCredits": 3,
+              "sourceCreditSystem": "semester",
+              "url": "https://www.sophia.org/online-courses/english-and-communication/public-speaking/",
+              "aceId": "SOPH-0024",
+              "providerCourseCode": "COMM1002",
+              "codeAliases": [
+                "COMM1002"
+              ],
+              "sourceUpper": false,
+              "identitySourceIds": [
+                "shared-sophia--liberty-core-soph-0024-current-ace-2026-11-24",
+                "shared-sophia--liberty-core-soph-0024-current-syllabus-2026-11-24"
+              ],
+              "sourceCreditStatus": "verified",
+              "sourceCreditVerification": {
+                "credits": 3,
+                "creditSystem": "semester",
+                "sourceIds": [
+                  "shared-sophia--liberty-core-soph-0024-current-ace-2026-11-24",
+                  "shared-sophia--liberty-core-soph-0024-current-syllabus-2026-11-24"
+                ]
+              },
+              "sourceCreditBasis": "Exact original Sophia/ACE identity and semester quantity from independently reviewed provider or accreditor records; receiving-school mappings are excluded.",
+              "courseVersion": 5,
+              "recommendationStart": "2026-08-01",
+              "recommendationEnd": "2029-07-31",
+              "recommendationPeriodSourceIds": [
+                "shared-sophia--liberty-core-soph-0024-current-ace-2026-11-24"
+              ],
+              "identityCheckedOn": "2026-11-24",
+              "identityReviewId": "liberty-core-sophia-identities-2026-11-24",
+              "providerCoursePassingPercent": 70,
+              "minScore": 70,
+              "minScoreSourceIds": [
+                "shared-sophia--liberty-core-soph-0024-current-ace-2026-11-24"
+              ],
+              "credits": 3,
+              "creditSystem": "competency-unit",
+              "receivingCode": "D268",
+              "receivingTitle": "Introduction to Communication: Connecting with Others",
+              "sourceIds": [
+                "wgu-bspsy-sophia-7111-v281"
+              ],
+              "evidence": "published",
+              "evidenceType": "official-receiving-school-equivalency",
+              "creditOrigin": "alternative",
+              "sourceType": "alternative",
+              "conditionSourceIds": [
+                "wgu-bspsy-202404-metadata-20261123"
+              ],
+              "mappingChecked": "2026-11-23",
+              "mappingReviewId": "wgu-current-agreement-ledgers-2026-11-23",
+              "universityMapRecord": {
+                "programId": 147,
+                "catalogTerm": "202404",
+                "agreementId": 7111,
+                "agreementRecordVersion": 281,
+                "pathwayId": 71112979,
+                "pathwayRecordVersion": 62,
+                "mappingId": 24652648198,
+                "mappingRecordVersion": 0
+              },
+              "conditions": [
+                "This exact published match applies to WGU BSPSY catalog202404/program147. Complete coursework and send original issuer records before starting at WGU.",
+                "One original source course may satisfy only one WGU requirement; alternative placements do not create duplicate credit."
+              ],
+              "mappingEvidence": {
+                "schoolName": "Western Governors University",
+                "programName": "Psychology – B.S.",
+                "level": "bachelor",
+                "modality": "online",
+                "catalogYear": "202404",
+                "provider": "Sophia",
+                "providerCourseCode": "SOPH-0024",
+                "receivingCode": "D268",
+                "credits": 3,
+                "creditSystem": "competency-unit",
+                "creditOrigin": "alternative",
+                "sourceIds": [
+                  "wgu-bspsy-sophia-7111-v281"
+                ],
+                "programId": 147,
+                "agreementId": 7111,
+                "mappingId": 24652648198
+              }
+            },
             {
               "id": "wgu-bspsy-sdcm-0052-d268",
               "provider": "Study.com",
@@ -44197,7 +45195,98 @@
             "catalogTerm": "202404",
             "ledgerSha256": "8b8b22bae9a4e9c59a491eee2d18f65ed61552ddac17e8c72a8476b486de6ad5"
           },
-          "options": []
+          "options": [
+            {
+              "id": "wgu-bspsy-soph-0009-d246",
+              "provider": "Sophia",
+              "code": "SOPH-0009",
+              "title": "Visual Communications",
+              "sourceCredits": 3,
+              "sourceCreditSystem": "semester",
+              "url": "https://www.sophia.org/online-courses/english-and-communication/visual-communications/",
+              "aceId": "SOPH-0009",
+              "providerCourseCode": "COMM1005 (formerly VisComm1001)",
+              "codeAliases": [
+                "COMM1005",
+                "VisComm1001"
+              ],
+              "sourceUpper": false,
+              "identitySourceIds": [
+                "shared-sophia--liberty-core-soph-0009-current-ace-2026-11-24"
+              ],
+              "sourceCreditStatus": "verified",
+              "sourceCreditVerification": {
+                "credits": 3,
+                "creditSystem": "semester",
+                "sourceIds": [
+                  "shared-sophia--liberty-core-soph-0009-current-ace-2026-11-24"
+                ]
+              },
+              "sourceCreditBasis": "Exact original Sophia/ACE identity and semester quantity from independently reviewed provider or accreditor records; receiving-school mappings are excluded.",
+              "courseVersion": 5,
+              "recommendationStart": "2025-05-01",
+              "recommendationEnd": "2028-04-30",
+              "recommendationPeriodSourceIds": [
+                "shared-sophia--liberty-core-soph-0009-current-ace-2026-11-24"
+              ],
+              "identityCheckedOn": "2026-11-24",
+              "identityReviewId": "liberty-core-sophia-identities-2026-11-24",
+              "providerCoursePassingPercent": 70,
+              "minScore": 70,
+              "minScoreSourceIds": [
+                "shared-sophia--liberty-core-soph-0009-current-ace-2026-11-24"
+              ],
+              "credits": 3,
+              "creditSystem": "competency-unit",
+              "receivingCode": "D246",
+              "receivingTitle": "Influential Communication through Visual Design and Storytelling",
+              "sourceIds": [
+                "wgu-bspsy-sophia-7111-v281"
+              ],
+              "evidence": "published",
+              "evidenceType": "official-receiving-school-equivalency",
+              "creditOrigin": "alternative",
+              "sourceType": "alternative",
+              "conditionSourceIds": [
+                "wgu-bspsy-202404-metadata-20261123"
+              ],
+              "mappingChecked": "2026-11-23",
+              "mappingReviewId": "wgu-current-agreement-ledgers-2026-11-23",
+              "universityMapRecord": {
+                "programId": 147,
+                "catalogTerm": "202404",
+                "agreementId": 7111,
+                "agreementRecordVersion": 281,
+                "pathwayId": 246530645,
+                "pathwayRecordVersion": 53,
+                "mappingId": 24652648241,
+                "mappingRecordVersion": 0
+              },
+              "conditions": [
+                "This exact published match applies to WGU BSPSY catalog202404/program147. Complete coursework and send original issuer records before starting at WGU.",
+                "One original source course may satisfy only one WGU requirement; alternative placements do not create duplicate credit."
+              ],
+              "mappingEvidence": {
+                "schoolName": "Western Governors University",
+                "programName": "Psychology – B.S.",
+                "level": "bachelor",
+                "modality": "online",
+                "catalogYear": "202404",
+                "provider": "Sophia",
+                "providerCourseCode": "SOPH-0009",
+                "receivingCode": "D246",
+                "credits": 3,
+                "creditSystem": "competency-unit",
+                "creditOrigin": "alternative",
+                "sourceIds": [
+                  "wgu-bspsy-sophia-7111-v281"
+                ],
+                "programId": 147,
+                "agreementId": 7111,
+                "mappingId": 24652648241
+              }
+            }
+          ]
         },
         {
           "id": "bspsy-cognitive-psychology",
@@ -46896,7 +47985,7 @@
         "programId": 253,
         "catalog": "202610",
         "receivingClaimsReviewed": 40,
-        "sourceIdentitiesReusedByExactProviderCode": 27,
+        "sourceIdentitiesReusedByExactProviderCode": 28,
         "sourceIds": [
           "wgu-bscsia-sophia-7110-v236",
           "wgu-bscsia-study-4424-v242",
@@ -46913,15 +48002,15 @@
               "SOPH-0005",
               "SOPH-0013",
               "SOPH-0015",
+              "SOPH-0024",
               "SOPH-0030",
               "SOPH-0065",
               "SOPH-0080"
             ],
-            "selectableReceivingPlacements": 6,
+            "selectableReceivingPlacements": 7,
             "unknownSourceIdentityCodesHeld": [
               "SOPH-0001",
               "SOPH-0023",
-              "SOPH-0024",
               "SOPH-0034",
               "SOPH-0047",
               "SOPH-0049",
@@ -47716,6 +48805,57 @@
           "provider": "Sophia",
           "originalSourceId": "wgu-global-sophia--soph-0065-current-syllabus-2026-11-18",
           "upstreamOriginalSourceId": "soph-0065-current-syllabus-2026-11-18",
+          "copiedFrom": "content/reuse/wgu-sophia-provider-identities.json"
+        },
+        {
+          "id": "shared-sophia--liberty-core-soph-0024-current-ace-2026-11-24",
+          "kind": "ace",
+          "provider": "Sophia",
+          "title": "ACE SOPH-0024 version 5 exact source identity and recommendation period",
+          "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2C+LLC&cid=00952ba0-0a23-f111-8341-000d3a3063b4&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+          "checkedOn": "2026-11-24",
+          "retrievedOn": "2026-11-20",
+          "retrieval": "Exact ACE course body independently reviewed from the bound normalized capture; source retrieval time is retained separately from local review date.",
+          "roles": [
+            "provider-identity",
+            "recommendation-period"
+          ],
+          "scope": "Original provider identity, version, lower-division semester quantity, minimum passing score and exact current recommendation period; receiving awards remain separate.",
+          "capture": "content/source-captures/fab9edb38527cfd3.txt",
+          "captureMetadataPath": "content/source-captures/fab9edb38527cfd3.json",
+          "sha256": "fab9edb38527cfd30462b5ba8d94d1cde2e5473943e10607a195e7ac3b2db821",
+          "sourceContentHash": "sha256:fab9edb38527cfd30462b5ba8d94d1cde2e5473943e10607a195e7ac3b2db821",
+          "courseCodes": [
+            "SOPH-0024",
+            "COMM1002"
+          ],
+          "originalSourceId": "wgu-global-sophia--liberty-core-soph-0024-current-ace-2026-11-24",
+          "upstreamOriginalSourceId": "liberty-core-soph-0024-current-ace-2026-11-24",
+          "copiedFrom": "content/reuse/wgu-sophia-provider-identities.json"
+        },
+        {
+          "id": "shared-sophia--liberty-core-soph-0024-current-syllabus-2026-11-24",
+          "kind": "provider",
+          "provider": "Sophia",
+          "title": "Sophia Public Speaking provider-linked current syllabus",
+          "url": "https://cdn2.sophia.org/spcc_courses/362/syllabus_pdf/2b6d8d5b16810ac0394e4e3882ae9ec0.pdf",
+          "checkedOn": "2026-11-24",
+          "retrievedOn": "2026-11-20",
+          "retrieval": "Existing normalized provider-linked syllabus capture independently reviewed locally; original capture time is retained.",
+          "roles": [
+            "provider-identity"
+          ],
+          "scope": "Exact provider code, ACE ID, original 3 lower-division semester credits and minimum passing score; source effective wording does not infer an ACE end date.",
+          "capture": "content/source-captures/e2b56e57bb4bbf64.txt",
+          "captureMetadataPath": "content/source-captures/e2b56e57bb4bbf64.json",
+          "sha256": "e2b56e57bb4bbf64f34e661648747502e8c13a35d24d7f694aa02dc3ee1905cb",
+          "sourceContentHash": "sha256:e2b56e57bb4bbf64f34e661648747502e8c13a35d24d7f694aa02dc3ee1905cb",
+          "courseCodes": [
+            "SOPH-0024",
+            "COMM1002"
+          ],
+          "originalSourceId": "wgu-global-sophia--liberty-core-soph-0024-current-syllabus-2026-11-24",
+          "upstreamOriginalSourceId": "liberty-core-soph-0024-current-syllabus-2026-11-24",
           "copiedFrom": "content/reuse/wgu-sophia-provider-identities.json"
         },
         {
@@ -50045,6 +51185,98 @@
           },
           "options": [
             {
+              "id": "wgu-bscsia-soph-0024-d268",
+              "provider": "Sophia",
+              "code": "SOPH-0024",
+              "title": "Public Speaking",
+              "sourceCredits": 3,
+              "sourceCreditSystem": "semester",
+              "url": "https://www.sophia.org/online-courses/english-and-communication/public-speaking/",
+              "aceId": "SOPH-0024",
+              "providerCourseCode": "COMM1002",
+              "codeAliases": [
+                "COMM1002"
+              ],
+              "sourceUpper": false,
+              "identitySourceIds": [
+                "shared-sophia--liberty-core-soph-0024-current-ace-2026-11-24",
+                "shared-sophia--liberty-core-soph-0024-current-syllabus-2026-11-24"
+              ],
+              "sourceCreditStatus": "verified",
+              "sourceCreditVerification": {
+                "credits": 3,
+                "creditSystem": "semester",
+                "sourceIds": [
+                  "shared-sophia--liberty-core-soph-0024-current-ace-2026-11-24",
+                  "shared-sophia--liberty-core-soph-0024-current-syllabus-2026-11-24"
+                ]
+              },
+              "sourceCreditBasis": "Exact original Sophia/ACE identity and semester quantity from independently reviewed provider or accreditor records; receiving-school mappings are excluded.",
+              "courseVersion": 5,
+              "recommendationStart": "2026-08-01",
+              "recommendationEnd": "2029-07-31",
+              "recommendationPeriodSourceIds": [
+                "shared-sophia--liberty-core-soph-0024-current-ace-2026-11-24"
+              ],
+              "identityCheckedOn": "2026-11-24",
+              "identityReviewId": "liberty-core-sophia-identities-2026-11-24",
+              "providerCoursePassingPercent": 70,
+              "minScore": 70,
+              "minScoreSourceIds": [
+                "shared-sophia--liberty-core-soph-0024-current-ace-2026-11-24"
+              ],
+              "credits": 3,
+              "creditSystem": "competency-unit",
+              "receivingCode": "D268",
+              "receivingTitle": "Introduction to Communication: Connecting with Others",
+              "sourceIds": [
+                "wgu-bscsia-sophia-7110-v236"
+              ],
+              "evidence": "published",
+              "evidenceType": "official-receiving-school-equivalency",
+              "creditOrigin": "alternative",
+              "sourceType": "alternative",
+              "conditionSourceIds": [
+                "wgu-bscsia-202610-metadata-20261123"
+              ],
+              "mappingChecked": "2026-11-23",
+              "mappingReviewId": "wgu-current-agreement-ledgers-2026-11-23",
+              "universityMapRecord": {
+                "programId": 253,
+                "catalogTerm": "202610",
+                "agreementId": 7110,
+                "agreementRecordVersion": 236,
+                "pathwayId": 71102979,
+                "pathwayRecordVersion": 69,
+                "mappingId": 24653001439,
+                "mappingRecordVersion": 0
+              },
+              "conditions": [
+                "This exact published match applies to WGU BSCSIA catalog202610/program253. Complete coursework and send original issuer records before starting at WGU.",
+                "One original source course may satisfy only one WGU requirement; alternative placements do not create duplicate credit.",
+                "All certifications, degrees, and courses must have been completed within the past five years to be considered for transfer."
+              ],
+              "mappingEvidence": {
+                "schoolName": "Western Governors University",
+                "programName": "Cybersecurity and Information Assurance",
+                "level": "bachelor",
+                "modality": "online",
+                "catalogYear": "202610",
+                "provider": "Sophia",
+                "providerCourseCode": "SOPH-0024",
+                "receivingCode": "D268",
+                "credits": 3,
+                "creditSystem": "competency-unit",
+                "creditOrigin": "alternative",
+                "sourceIds": [
+                  "wgu-bscsia-sophia-7110-v236"
+                ],
+                "programId": 253,
+                "agreementId": 7110,
+                "mappingId": 24653001439
+              }
+            },
+            {
               "id": "wgu-bscsia-sdcm-0052-d268",
               "provider": "Study.com",
               "code": "SDCM-0052",
@@ -51322,7 +52554,7 @@
         "programId": 261,
         "catalog": "202611",
         "receivingClaimsReviewed": 42,
-        "sourceIdentitiesReusedByExactProviderCode": 29,
+        "sourceIdentitiesReusedByExactProviderCode": 30,
         "sourceIds": [
           "wgu-bscs-sophia-7110-v236",
           "wgu-bscs-study-4424-v242",
@@ -51338,13 +52570,13 @@
             "independentlyVerifiedSelectableSourceCodes": [
               "SOPH-0005",
               "SOPH-0015",
+              "SOPH-0024",
               "SOPH-0030",
               "SOPH-0062",
               "SOPH-0080"
             ],
-            "selectableReceivingPlacements": 6,
+            "selectableReceivingPlacements": 7,
             "unknownSourceIdentityCodesHeld": [
-              "SOPH-0024",
               "SOPH-0034",
               "SOPH-0043",
               "SOPH-0047",
@@ -52114,6 +53346,57 @@
             "sourceUpper": false
           },
           "reviewedExtract": "【turn488search1】 [wordlim: 200] Crawled: 2 months ago; Earn 3 transferable credits with our online Political Science 102: American Government (SDCM-0042) course featuring engaging video lessons, self-paced learning, and instructor support. ... Find your school on Study.com's partner college list to see how this course transfers to your school.\nEarn 3 transferable credits with our online Political Science 102: American Government (SDCM-0042) course featuring engaging video lessons, self-paced learning, and instructor support. Start anytime and transfer to 2,000+ colleges.\nAmerican Government is an online political science course for college credit. The course transfers in for 3 semester hours as a lower-division course at most colleges and universities. Course features include:"
+        },
+        {
+          "id": "shared-sophia--liberty-core-soph-0024-current-ace-2026-11-24",
+          "kind": "ace",
+          "provider": "Sophia",
+          "title": "ACE SOPH-0024 version 5 exact source identity and recommendation period",
+          "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2C+LLC&cid=00952ba0-0a23-f111-8341-000d3a3063b4&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+          "checkedOn": "2026-11-24",
+          "retrievedOn": "2026-11-20",
+          "retrieval": "Exact ACE course body independently reviewed from the bound normalized capture; source retrieval time is retained separately from local review date.",
+          "roles": [
+            "provider-identity",
+            "recommendation-period"
+          ],
+          "scope": "Original provider identity, version, lower-division semester quantity, minimum passing score and exact current recommendation period; receiving awards remain separate.",
+          "capture": "content/source-captures/fab9edb38527cfd3.txt",
+          "captureMetadataPath": "content/source-captures/fab9edb38527cfd3.json",
+          "sha256": "fab9edb38527cfd30462b5ba8d94d1cde2e5473943e10607a195e7ac3b2db821",
+          "sourceContentHash": "sha256:fab9edb38527cfd30462b5ba8d94d1cde2e5473943e10607a195e7ac3b2db821",
+          "courseCodes": [
+            "SOPH-0024",
+            "COMM1002"
+          ],
+          "originalSourceId": "wgu-global-sophia--liberty-core-soph-0024-current-ace-2026-11-24",
+          "upstreamOriginalSourceId": "liberty-core-soph-0024-current-ace-2026-11-24",
+          "copiedFrom": "content/reuse/wgu-sophia-provider-identities.json"
+        },
+        {
+          "id": "shared-sophia--liberty-core-soph-0024-current-syllabus-2026-11-24",
+          "kind": "provider",
+          "provider": "Sophia",
+          "title": "Sophia Public Speaking provider-linked current syllabus",
+          "url": "https://cdn2.sophia.org/spcc_courses/362/syllabus_pdf/2b6d8d5b16810ac0394e4e3882ae9ec0.pdf",
+          "checkedOn": "2026-11-24",
+          "retrievedOn": "2026-11-20",
+          "retrieval": "Existing normalized provider-linked syllabus capture independently reviewed locally; original capture time is retained.",
+          "roles": [
+            "provider-identity"
+          ],
+          "scope": "Exact provider code, ACE ID, original 3 lower-division semester credits and minimum passing score; source effective wording does not infer an ACE end date.",
+          "capture": "content/source-captures/e2b56e57bb4bbf64.txt",
+          "captureMetadataPath": "content/source-captures/e2b56e57bb4bbf64.json",
+          "sha256": "e2b56e57bb4bbf64f34e661648747502e8c13a35d24d7f694aa02dc3ee1905cb",
+          "sourceContentHash": "sha256:e2b56e57bb4bbf64f34e661648747502e8c13a35d24d7f694aa02dc3ee1905cb",
+          "courseCodes": [
+            "SOPH-0024",
+            "COMM1002"
+          ],
+          "originalSourceId": "wgu-global-sophia--liberty-core-soph-0024-current-syllabus-2026-11-24",
+          "upstreamOriginalSourceId": "liberty-core-soph-0024-current-syllabus-2026-11-24",
+          "copiedFrom": "content/reuse/wgu-sophia-provider-identities.json"
         },
         {
           "id": "study-current-sdcm-0052-2026-11-20",
@@ -54177,6 +55460,97 @@
           },
           "options": [
             {
+              "id": "wgu-bscs-soph-0024-d268",
+              "provider": "Sophia",
+              "code": "SOPH-0024",
+              "title": "Public Speaking",
+              "sourceCredits": 3,
+              "sourceCreditSystem": "semester",
+              "url": "https://www.sophia.org/online-courses/english-and-communication/public-speaking/",
+              "aceId": "SOPH-0024",
+              "providerCourseCode": "COMM1002",
+              "codeAliases": [
+                "COMM1002"
+              ],
+              "sourceUpper": false,
+              "identitySourceIds": [
+                "shared-sophia--liberty-core-soph-0024-current-ace-2026-11-24",
+                "shared-sophia--liberty-core-soph-0024-current-syllabus-2026-11-24"
+              ],
+              "sourceCreditStatus": "verified",
+              "sourceCreditVerification": {
+                "credits": 3,
+                "creditSystem": "semester",
+                "sourceIds": [
+                  "shared-sophia--liberty-core-soph-0024-current-ace-2026-11-24",
+                  "shared-sophia--liberty-core-soph-0024-current-syllabus-2026-11-24"
+                ]
+              },
+              "sourceCreditBasis": "Exact original Sophia/ACE identity and semester quantity from independently reviewed provider or accreditor records; receiving-school mappings are excluded.",
+              "courseVersion": 5,
+              "recommendationStart": "2026-08-01",
+              "recommendationEnd": "2029-07-31",
+              "recommendationPeriodSourceIds": [
+                "shared-sophia--liberty-core-soph-0024-current-ace-2026-11-24"
+              ],
+              "identityCheckedOn": "2026-11-24",
+              "identityReviewId": "liberty-core-sophia-identities-2026-11-24",
+              "providerCoursePassingPercent": 70,
+              "minScore": 70,
+              "minScoreSourceIds": [
+                "shared-sophia--liberty-core-soph-0024-current-ace-2026-11-24"
+              ],
+              "credits": 3,
+              "creditSystem": "competency-unit",
+              "receivingCode": "D268",
+              "receivingTitle": "Introduction to Communication: Connecting with Others",
+              "sourceIds": [
+                "wgu-bscs-sophia-7110-v236"
+              ],
+              "evidence": "published",
+              "evidenceType": "official-receiving-school-equivalency",
+              "creditOrigin": "alternative",
+              "sourceType": "alternative",
+              "conditionSourceIds": [
+                "wgu-bscs-202611-metadata-20261123"
+              ],
+              "mappingChecked": "2026-11-23",
+              "mappingReviewId": "wgu-current-agreement-ledgers-2026-11-23",
+              "universityMapRecord": {
+                "programId": 261,
+                "catalogTerm": "202611",
+                "agreementId": 7110,
+                "agreementRecordVersion": 236,
+                "pathwayId": 71102979,
+                "pathwayRecordVersion": 69,
+                "mappingId": 24653001440,
+                "mappingRecordVersion": 0
+              },
+              "conditions": [
+                "This exact published match applies to WGU BSCS catalog202611/program261. Complete coursework and send original issuer records before starting at WGU.",
+                "One original source course may satisfy only one WGU requirement; alternative placements do not create duplicate credit."
+              ],
+              "mappingEvidence": {
+                "schoolName": "Western Governors University",
+                "programName": "Computer Science – B.S.",
+                "level": "bachelor",
+                "modality": "online",
+                "catalogYear": "202611",
+                "provider": "Sophia",
+                "providerCourseCode": "SOPH-0024",
+                "receivingCode": "D268",
+                "credits": 3,
+                "creditSystem": "competency-unit",
+                "creditOrigin": "alternative",
+                "sourceIds": [
+                  "wgu-bscs-sophia-7110-v236"
+                ],
+                "programId": 261,
+                "agreementId": 7110,
+                "mappingId": 24653001440
+              }
+            },
+            {
               "id": "wgu-bscs-sdcm-0052-d268",
               "provider": "Study.com",
               "code": "SDCM-0052",
@@ -56124,7 +57498,7 @@
         "programId": 262,
         "catalog": "202612",
         "receivingClaimsReviewed": 40,
-        "sourceIdentitiesReusedByExactProviderCode": 33,
+        "sourceIdentitiesReusedByExactProviderCode": 34,
         "sourceIds": [
           "wgu-bshim-sophia-7111-v281",
           "wgu-bshim-study-4426-v186",
@@ -56142,6 +57516,7 @@
               "SOPH-0005",
               "SOPH-0006",
               "SOPH-0015",
+              "SOPH-0024",
               "SOPH-0027",
               "SOPH-0029",
               "SOPH-0030",
@@ -56149,12 +57524,11 @@
               "SOPH-0065",
               "SOPH-0076"
             ],
-            "selectableReceivingPlacements": 11,
+            "selectableReceivingPlacements": 12,
             "unknownSourceIdentityCodesHeld": [
               "SOPH-0001",
               "SOPH-0008",
               "SOPH-0020",
-              "SOPH-0024",
               "SOPH-0034",
               "SOPH-0048",
               "SOPH-0049",
@@ -57091,6 +58465,57 @@
           "copiedFrom": "content/reuse/wgu-sophia-provider-identities.json"
         },
         {
+          "id": "shared-sophia--liberty-core-soph-0024-current-ace-2026-11-24",
+          "kind": "ace",
+          "provider": "Sophia",
+          "title": "ACE SOPH-0024 version 5 exact source identity and recommendation period",
+          "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2C+LLC&cid=00952ba0-0a23-f111-8341-000d3a3063b4&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+          "checkedOn": "2026-11-24",
+          "retrievedOn": "2026-11-20",
+          "retrieval": "Exact ACE course body independently reviewed from the bound normalized capture; source retrieval time is retained separately from local review date.",
+          "roles": [
+            "provider-identity",
+            "recommendation-period"
+          ],
+          "scope": "Original provider identity, version, lower-division semester quantity, minimum passing score and exact current recommendation period; receiving awards remain separate.",
+          "capture": "content/source-captures/fab9edb38527cfd3.txt",
+          "captureMetadataPath": "content/source-captures/fab9edb38527cfd3.json",
+          "sha256": "fab9edb38527cfd30462b5ba8d94d1cde2e5473943e10607a195e7ac3b2db821",
+          "sourceContentHash": "sha256:fab9edb38527cfd30462b5ba8d94d1cde2e5473943e10607a195e7ac3b2db821",
+          "courseCodes": [
+            "SOPH-0024",
+            "COMM1002"
+          ],
+          "originalSourceId": "wgu-global-sophia--liberty-core-soph-0024-current-ace-2026-11-24",
+          "upstreamOriginalSourceId": "liberty-core-soph-0024-current-ace-2026-11-24",
+          "copiedFrom": "content/reuse/wgu-sophia-provider-identities.json"
+        },
+        {
+          "id": "shared-sophia--liberty-core-soph-0024-current-syllabus-2026-11-24",
+          "kind": "provider",
+          "provider": "Sophia",
+          "title": "Sophia Public Speaking provider-linked current syllabus",
+          "url": "https://cdn2.sophia.org/spcc_courses/362/syllabus_pdf/2b6d8d5b16810ac0394e4e3882ae9ec0.pdf",
+          "checkedOn": "2026-11-24",
+          "retrievedOn": "2026-11-20",
+          "retrieval": "Existing normalized provider-linked syllabus capture independently reviewed locally; original capture time is retained.",
+          "roles": [
+            "provider-identity"
+          ],
+          "scope": "Exact provider code, ACE ID, original 3 lower-division semester credits and minimum passing score; source effective wording does not infer an ACE end date.",
+          "capture": "content/source-captures/e2b56e57bb4bbf64.txt",
+          "captureMetadataPath": "content/source-captures/e2b56e57bb4bbf64.json",
+          "sha256": "e2b56e57bb4bbf64f34e661648747502e8c13a35d24d7f694aa02dc3ee1905cb",
+          "sourceContentHash": "sha256:e2b56e57bb4bbf64f34e661648747502e8c13a35d24d7f694aa02dc3ee1905cb",
+          "courseCodes": [
+            "SOPH-0024",
+            "COMM1002"
+          ],
+          "originalSourceId": "wgu-global-sophia--liberty-core-soph-0024-current-syllabus-2026-11-24",
+          "upstreamOriginalSourceId": "liberty-core-soph-0024-current-syllabus-2026-11-24",
+          "copiedFrom": "content/reuse/wgu-sophia-provider-identities.json"
+        },
+        {
           "id": "study-current-sdcm-0052-2026-11-20",
           "kind": "provider",
           "title": "Business 113: Business Communication — current provider identity and original semester credits",
@@ -57716,6 +59141,97 @@
             "ledgerSha256": "b1b27a59f74d32e1df52c75111db8806d64206717f2cd8b3707f7b41ab964054"
           },
           "options": [
+            {
+              "id": "wgu-bshim-soph-0024-d268",
+              "provider": "Sophia",
+              "code": "SOPH-0024",
+              "title": "Public Speaking",
+              "sourceCredits": 3,
+              "sourceCreditSystem": "semester",
+              "url": "https://www.sophia.org/online-courses/english-and-communication/public-speaking/",
+              "aceId": "SOPH-0024",
+              "providerCourseCode": "COMM1002",
+              "codeAliases": [
+                "COMM1002"
+              ],
+              "sourceUpper": false,
+              "identitySourceIds": [
+                "shared-sophia--liberty-core-soph-0024-current-ace-2026-11-24",
+                "shared-sophia--liberty-core-soph-0024-current-syllabus-2026-11-24"
+              ],
+              "sourceCreditStatus": "verified",
+              "sourceCreditVerification": {
+                "credits": 3,
+                "creditSystem": "semester",
+                "sourceIds": [
+                  "shared-sophia--liberty-core-soph-0024-current-ace-2026-11-24",
+                  "shared-sophia--liberty-core-soph-0024-current-syllabus-2026-11-24"
+                ]
+              },
+              "sourceCreditBasis": "Exact original Sophia/ACE identity and semester quantity from independently reviewed provider or accreditor records; receiving-school mappings are excluded.",
+              "courseVersion": 5,
+              "recommendationStart": "2026-08-01",
+              "recommendationEnd": "2029-07-31",
+              "recommendationPeriodSourceIds": [
+                "shared-sophia--liberty-core-soph-0024-current-ace-2026-11-24"
+              ],
+              "identityCheckedOn": "2026-11-24",
+              "identityReviewId": "liberty-core-sophia-identities-2026-11-24",
+              "providerCoursePassingPercent": 70,
+              "minScore": 70,
+              "minScoreSourceIds": [
+                "shared-sophia--liberty-core-soph-0024-current-ace-2026-11-24"
+              ],
+              "credits": 3,
+              "creditSystem": "competency-unit",
+              "receivingCode": "D268",
+              "receivingTitle": "Introduction to Communication: Connecting with Others",
+              "sourceIds": [
+                "wgu-bshim-sophia-7111-v281"
+              ],
+              "evidence": "published",
+              "evidenceType": "official-receiving-school-equivalency",
+              "creditOrigin": "alternative",
+              "sourceType": "alternative",
+              "conditionSourceIds": [
+                "wgu-bshim-202612-metadata-20261123"
+              ],
+              "mappingChecked": "2026-11-23",
+              "mappingReviewId": "wgu-current-agreement-ledgers-2026-11-23",
+              "universityMapRecord": {
+                "programId": 262,
+                "catalogTerm": "202612",
+                "agreementId": 7111,
+                "agreementRecordVersion": 281,
+                "pathwayId": 71112979,
+                "pathwayRecordVersion": 62,
+                "mappingId": 24652648196,
+                "mappingRecordVersion": 0
+              },
+              "conditions": [
+                "This exact published match applies to WGU BSHIM catalog202612/program262. Complete coursework and send original issuer records before starting at WGU.",
+                "One original source course may satisfy only one WGU requirement; alternative placements do not create duplicate credit."
+              ],
+              "mappingEvidence": {
+                "schoolName": "Western Governors University",
+                "programName": "Health Information Management – B.S. (from the Leavitt School of Health)",
+                "level": "bachelor",
+                "modality": "online",
+                "catalogYear": "202612",
+                "provider": "Sophia",
+                "providerCourseCode": "SOPH-0024",
+                "receivingCode": "D268",
+                "credits": 3,
+                "creditSystem": "competency-unit",
+                "creditOrigin": "alternative",
+                "sourceIds": [
+                  "wgu-bshim-sophia-7111-v281"
+                ],
+                "programId": 262,
+                "agreementId": 7111,
+                "mappingId": 24652648196
+              }
+            },
             {
               "id": "wgu-bshim-sdcm-0052-d268",
               "provider": "Study.com",
@@ -61070,7 +62586,7 @@
         "programId": 92,
         "catalog": "202309",
         "receivingClaimsReviewed": 59,
-        "sourceIdentitiesReusedByExactProviderCode": 54,
+        "sourceIdentitiesReusedByExactProviderCode": 56,
         "sourceIds": [
           "wgu-bsda-sophia-7110-v236",
           "wgu-bsda-study-4424-v242",
@@ -61085,11 +62601,13 @@
             "approvedSourceCodeCount": 38,
             "independentlyVerifiedSelectableSourceCodes": [
               "SOPH-0005",
+              "SOPH-0009",
               "SOPH-0011",
               "SOPH-0012",
               "SOPH-0013",
               "SOPH-0015",
               "SOPH-0022",
+              "SOPH-0024",
               "SOPH-0025",
               "SOPH-0030",
               "SOPH-0051",
@@ -61100,11 +62618,9 @@
               "SOPH-0083",
               "SOPH-0091"
             ],
-            "selectableReceivingPlacements": 16,
+            "selectableReceivingPlacements": 18,
             "unknownSourceIdentityCodesHeld": [
               "SOPH-0001",
-              "SOPH-0009",
-              "SOPH-0024",
               "SOPH-0034",
               "SOPH-0043",
               "SOPH-0047",
@@ -61959,6 +63475,32 @@
           "reviewedExtract": "【turn491search2】 [wordlim: 200] Crawled: 6 days ago; Study.com's Intro to Psychology (Psychology 101) is a self-paced introduction to psychology online course for college credit that surveys how scientists study the mind and behavior, from the brain and the senses to social influence. ... By the end of Psychology 101: Intro to Psychology (SDCM-0017), students will be able to identify and explain key concepts in the study of psychology, including human behavior, mental processes, and major psychological perspectives.\nEarn 3 transferable credits in an ACE-recommended introduction to psychology online course (SDCM-0017). Self-paced, open-book tests, transfers to 2,000+ colleges.\nStudy.com's Intro to Psychology (Psychology 101) is a self-paced introduction to psychology online course for college credit that surveys how scientists study the mind and behavior, from the brain and the senses to social influence. The course is recommended by the American Council on Education (ACE) for 3 transferable lower-division semester hours (ACE Course ID: SDCM-0017). It has no prerequisites and transfers to 2,000+ colleges. You learn through short video lessons and open-book chapter tests, write one applied assignment, and finish at your own pace."
         },
         {
+          "id": "shared-sophia--liberty-core-soph-0009-current-ace-2026-11-24",
+          "kind": "ace",
+          "provider": "Sophia",
+          "title": "ACE SOPH-0009 version 5 exact source identity and recommendation period",
+          "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=fa4aa190-e3df-ef11-8eea-6045bd043849&oid=76099b28-9016-e811-810f-5065f38bf0e1&org=SOPHIA+Learning%2C+LLC",
+          "checkedOn": "2026-11-24",
+          "retrievedOn": "2026-11-24",
+          "retrieval": "Exact ACE course body independently reviewed from the bound normalized capture; source retrieval time is retained separately from local review date.",
+          "roles": [
+            "provider-identity",
+            "recommendation-period"
+          ],
+          "scope": "Original provider identity, version, lower-division semester quantity, minimum passing score and exact current recommendation period; receiving awards remain separate.",
+          "capture": "content/source-captures/8de97c3ee2bad27a.txt",
+          "captureMetadataPath": "content/source-captures/8de97c3ee2bad27a.json",
+          "sha256": "8de97c3ee2bad27ac4c51e1555635f0c7761995810599f73f7b38e585fb10593",
+          "sourceContentHash": "sha256:8de97c3ee2bad27ac4c51e1555635f0c7761995810599f73f7b38e585fb10593",
+          "courseCodes": [
+            "SOPH-0009",
+            "COMM1005 (formerly VisComm1001)"
+          ],
+          "originalSourceId": "wgu-global-sophia--liberty-core-soph-0009-current-ace-2026-11-24",
+          "upstreamOriginalSourceId": "liberty-core-soph-0009-current-ace-2026-11-24",
+          "copiedFrom": "content/reuse/wgu-sophia-provider-identities.json"
+        },
+        {
           "id": "shared-sophia--soph-0065-current-provider-2026-11-18",
           "kind": "provider",
           "title": "Sophia current Critical Thinking offering",
@@ -62006,6 +63548,57 @@
           "provider": "Sophia",
           "originalSourceId": "wgu-global-sophia--soph-0065-current-syllabus-2026-11-18",
           "upstreamOriginalSourceId": "soph-0065-current-syllabus-2026-11-18",
+          "copiedFrom": "content/reuse/wgu-sophia-provider-identities.json"
+        },
+        {
+          "id": "shared-sophia--liberty-core-soph-0024-current-ace-2026-11-24",
+          "kind": "ace",
+          "provider": "Sophia",
+          "title": "ACE SOPH-0024 version 5 exact source identity and recommendation period",
+          "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2C+LLC&cid=00952ba0-0a23-f111-8341-000d3a3063b4&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+          "checkedOn": "2026-11-24",
+          "retrievedOn": "2026-11-20",
+          "retrieval": "Exact ACE course body independently reviewed from the bound normalized capture; source retrieval time is retained separately from local review date.",
+          "roles": [
+            "provider-identity",
+            "recommendation-period"
+          ],
+          "scope": "Original provider identity, version, lower-division semester quantity, minimum passing score and exact current recommendation period; receiving awards remain separate.",
+          "capture": "content/source-captures/fab9edb38527cfd3.txt",
+          "captureMetadataPath": "content/source-captures/fab9edb38527cfd3.json",
+          "sha256": "fab9edb38527cfd30462b5ba8d94d1cde2e5473943e10607a195e7ac3b2db821",
+          "sourceContentHash": "sha256:fab9edb38527cfd30462b5ba8d94d1cde2e5473943e10607a195e7ac3b2db821",
+          "courseCodes": [
+            "SOPH-0024",
+            "COMM1002"
+          ],
+          "originalSourceId": "wgu-global-sophia--liberty-core-soph-0024-current-ace-2026-11-24",
+          "upstreamOriginalSourceId": "liberty-core-soph-0024-current-ace-2026-11-24",
+          "copiedFrom": "content/reuse/wgu-sophia-provider-identities.json"
+        },
+        {
+          "id": "shared-sophia--liberty-core-soph-0024-current-syllabus-2026-11-24",
+          "kind": "provider",
+          "provider": "Sophia",
+          "title": "Sophia Public Speaking provider-linked current syllabus",
+          "url": "https://cdn2.sophia.org/spcc_courses/362/syllabus_pdf/2b6d8d5b16810ac0394e4e3882ae9ec0.pdf",
+          "checkedOn": "2026-11-24",
+          "retrievedOn": "2026-11-20",
+          "retrieval": "Existing normalized provider-linked syllabus capture independently reviewed locally; original capture time is retained.",
+          "roles": [
+            "provider-identity"
+          ],
+          "scope": "Exact provider code, ACE ID, original 3 lower-division semester credits and minimum passing score; source effective wording does not infer an ACE end date.",
+          "capture": "content/source-captures/e2b56e57bb4bbf64.txt",
+          "captureMetadataPath": "content/source-captures/e2b56e57bb4bbf64.json",
+          "sha256": "e2b56e57bb4bbf64f34e661648747502e8c13a35d24d7f694aa02dc3ee1905cb",
+          "sourceContentHash": "sha256:e2b56e57bb4bbf64f34e661648747502e8c13a35d24d7f694aa02dc3ee1905cb",
+          "courseCodes": [
+            "SOPH-0024",
+            "COMM1002"
+          ],
+          "originalSourceId": "wgu-global-sophia--liberty-core-soph-0024-current-syllabus-2026-11-24",
+          "upstreamOriginalSourceId": "liberty-core-soph-0024-current-syllabus-2026-11-24",
           "copiedFrom": "content/reuse/wgu-sophia-provider-identities.json"
         },
         {
@@ -65245,6 +66838,97 @@
           },
           "options": [
             {
+              "id": "wgu-bsda-soph-0024-d268",
+              "provider": "Sophia",
+              "code": "SOPH-0024",
+              "title": "Public Speaking",
+              "sourceCredits": 3,
+              "sourceCreditSystem": "semester",
+              "url": "https://www.sophia.org/online-courses/english-and-communication/public-speaking/",
+              "aceId": "SOPH-0024",
+              "providerCourseCode": "COMM1002",
+              "codeAliases": [
+                "COMM1002"
+              ],
+              "sourceUpper": false,
+              "identitySourceIds": [
+                "shared-sophia--liberty-core-soph-0024-current-ace-2026-11-24",
+                "shared-sophia--liberty-core-soph-0024-current-syllabus-2026-11-24"
+              ],
+              "sourceCreditStatus": "verified",
+              "sourceCreditVerification": {
+                "credits": 3,
+                "creditSystem": "semester",
+                "sourceIds": [
+                  "shared-sophia--liberty-core-soph-0024-current-ace-2026-11-24",
+                  "shared-sophia--liberty-core-soph-0024-current-syllabus-2026-11-24"
+                ]
+              },
+              "sourceCreditBasis": "Exact original Sophia/ACE identity and semester quantity from independently reviewed provider or accreditor records; receiving-school mappings are excluded.",
+              "courseVersion": 5,
+              "recommendationStart": "2026-08-01",
+              "recommendationEnd": "2029-07-31",
+              "recommendationPeriodSourceIds": [
+                "shared-sophia--liberty-core-soph-0024-current-ace-2026-11-24"
+              ],
+              "identityCheckedOn": "2026-11-24",
+              "identityReviewId": "liberty-core-sophia-identities-2026-11-24",
+              "providerCoursePassingPercent": 70,
+              "minScore": 70,
+              "minScoreSourceIds": [
+                "shared-sophia--liberty-core-soph-0024-current-ace-2026-11-24"
+              ],
+              "credits": 3,
+              "creditSystem": "competency-unit",
+              "receivingCode": "D268",
+              "receivingTitle": "Introduction to Communication: Connecting with Others",
+              "sourceIds": [
+                "wgu-bsda-sophia-7110-v236"
+              ],
+              "evidence": "published",
+              "evidenceType": "official-receiving-school-equivalency",
+              "creditOrigin": "alternative",
+              "sourceType": "alternative",
+              "conditionSourceIds": [
+                "wgu-bsda-202309-metadata-20261125"
+              ],
+              "mappingChecked": "2026-11-25",
+              "mappingReviewId": "wgu-bsda-exact-program-review-2026-11-25",
+              "universityMapRecord": {
+                "programId": 92,
+                "catalogTerm": "202309",
+                "agreementId": 7110,
+                "agreementRecordVersion": 236,
+                "pathwayId": 71102979,
+                "pathwayRecordVersion": 69,
+                "mappingId": 24653001438,
+                "mappingRecordVersion": 0
+              },
+              "conditions": [
+                "This exact published match applies to WGU BSDA catalog202309/program92. Complete coursework and send original issuer records before starting at WGU.",
+                "One original source course may satisfy only one WGU requirement; alternative placements do not create duplicate credit."
+              ],
+              "mappingEvidence": {
+                "schoolName": "Western Governors University",
+                "programName": "Data Analytics – B.S.",
+                "level": "bachelor",
+                "modality": "online",
+                "catalogYear": "202309",
+                "provider": "Sophia",
+                "providerCourseCode": "SOPH-0024",
+                "receivingCode": "D268",
+                "credits": 3,
+                "creditSystem": "competency-unit",
+                "creditOrigin": "alternative",
+                "sourceIds": [
+                  "wgu-bsda-sophia-7110-v236"
+                ],
+                "programId": 92,
+                "agreementId": 7110,
+                "mappingId": 24653001438
+              }
+            },
+            {
               "id": "wgu-bsda-sdcm-0052-d268",
               "provider": "Study.com",
               "code": "SDCM-0052",
@@ -66083,7 +67767,98 @@
             "catalogTerm": "202309",
             "ledgerSha256": "7ba1776dd9a50a0531998abceebc3e4d948948086f62c8495873236f91e0e806"
           },
-          "options": []
+          "options": [
+            {
+              "id": "wgu-bsda-soph-0009-d246",
+              "provider": "Sophia",
+              "code": "SOPH-0009",
+              "title": "Visual Communications",
+              "sourceCredits": 3,
+              "sourceCreditSystem": "semester",
+              "url": "https://www.sophia.org/online-courses/english-and-communication/visual-communications/",
+              "aceId": "SOPH-0009",
+              "providerCourseCode": "COMM1005 (formerly VisComm1001)",
+              "codeAliases": [
+                "COMM1005",
+                "VisComm1001"
+              ],
+              "sourceUpper": false,
+              "identitySourceIds": [
+                "shared-sophia--liberty-core-soph-0009-current-ace-2026-11-24"
+              ],
+              "sourceCreditStatus": "verified",
+              "sourceCreditVerification": {
+                "credits": 3,
+                "creditSystem": "semester",
+                "sourceIds": [
+                  "shared-sophia--liberty-core-soph-0009-current-ace-2026-11-24"
+                ]
+              },
+              "sourceCreditBasis": "Exact original Sophia/ACE identity and semester quantity from independently reviewed provider or accreditor records; receiving-school mappings are excluded.",
+              "courseVersion": 5,
+              "recommendationStart": "2025-05-01",
+              "recommendationEnd": "2028-04-30",
+              "recommendationPeriodSourceIds": [
+                "shared-sophia--liberty-core-soph-0009-current-ace-2026-11-24"
+              ],
+              "identityCheckedOn": "2026-11-24",
+              "identityReviewId": "liberty-core-sophia-identities-2026-11-24",
+              "providerCoursePassingPercent": 70,
+              "minScore": 70,
+              "minScoreSourceIds": [
+                "shared-sophia--liberty-core-soph-0009-current-ace-2026-11-24"
+              ],
+              "credits": 3,
+              "creditSystem": "competency-unit",
+              "receivingCode": "D246",
+              "receivingTitle": "Influential Communication through Visual Design and Storytelling",
+              "sourceIds": [
+                "wgu-bsda-sophia-7110-v236"
+              ],
+              "evidence": "published",
+              "evidenceType": "official-receiving-school-equivalency",
+              "creditOrigin": "alternative",
+              "sourceType": "alternative",
+              "conditionSourceIds": [
+                "wgu-bsda-202309-metadata-20261125"
+              ],
+              "mappingChecked": "2026-11-25",
+              "mappingReviewId": "wgu-bsda-exact-program-review-2026-11-25",
+              "universityMapRecord": {
+                "programId": 92,
+                "catalogTerm": "202309",
+                "agreementId": 7110,
+                "agreementRecordVersion": 236,
+                "pathwayId": 246530640,
+                "pathwayRecordVersion": 62,
+                "mappingId": 24653001497,
+                "mappingRecordVersion": 0
+              },
+              "conditions": [
+                "This exact published match applies to WGU BSDA catalog202309/program92. Complete coursework and send original issuer records before starting at WGU.",
+                "One original source course may satisfy only one WGU requirement; alternative placements do not create duplicate credit."
+              ],
+              "mappingEvidence": {
+                "schoolName": "Western Governors University",
+                "programName": "Data Analytics – B.S.",
+                "level": "bachelor",
+                "modality": "online",
+                "catalogYear": "202309",
+                "provider": "Sophia",
+                "providerCourseCode": "SOPH-0009",
+                "receivingCode": "D246",
+                "credits": 3,
+                "creditSystem": "competency-unit",
+                "creditOrigin": "alternative",
+                "sourceIds": [
+                  "wgu-bsda-sophia-7110-v236"
+                ],
+                "programId": 92,
+                "agreementId": 7110,
+                "mappingId": 24653001497
+              }
+            }
+          ]
         },
         {
           "id": "bsda-network-and-security-foundations",
@@ -68085,7 +69860,7 @@
         "programId": 246,
         "catalog": "202608",
         "receivingClaimsReviewed": 37,
-        "sourceIdentitiesReusedByExactProviderCode": 38,
+        "sourceIdentitiesReusedByExactProviderCode": 39,
         "sourceIds": [
           "wgu-bscne-sophia-7110-v236",
           "wgu-bscne-study-4424-v242",
@@ -68101,6 +69876,7 @@
             "independentlyVerifiedSelectableSourceCodes": [
               "SOPH-0002",
               "SOPH-0005",
+              "SOPH-0009",
               "SOPH-0015",
               "SOPH-0016",
               "SOPH-0022",
@@ -68111,10 +69887,9 @@
               "SOPH-0080",
               "SOPH-0083"
             ],
-            "selectableReceivingPlacements": 11,
+            "selectableReceivingPlacements": 12,
             "unknownSourceIdentityCodesHeld": [
               "SOPH-0001",
-              "SOPH-0009",
               "SOPH-0023",
               "SOPH-0047",
               "SOPH-0049",
@@ -68925,6 +70700,32 @@
             "sourceUpper": true
           },
           "reviewedExtract": "【turn486search0】 [wordlim: 200] Crawled: 2 months ago; Earn 3 transferable credits with our online Math 301: Linear Algebra (SDCM-0253) course featuring engaging video lessons, self-paced learning, and instructor support. ... Find your school on Study.com's partner college list to see how this course transfers to your school.\nEarn 3 transferable credits with our online Math 301: Linear Algebra (SDCM-0253) course featuring engaging video lessons, self-paced learning, and instructor support. Start anytime and transfer to 2,000+ colleges.\nMath 301: Linear Algebra is an online mathematics course for college credit. The course transfers in for 3 semester hours as an upper-division course at most colleges and universities. Course features include:"
+        },
+        {
+          "id": "shared-sophia--liberty-core-soph-0009-current-ace-2026-11-24",
+          "kind": "ace",
+          "provider": "Sophia",
+          "title": "ACE SOPH-0009 version 5 exact source identity and recommendation period",
+          "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=fa4aa190-e3df-ef11-8eea-6045bd043849&oid=76099b28-9016-e811-810f-5065f38bf0e1&org=SOPHIA+Learning%2C+LLC",
+          "checkedOn": "2026-11-24",
+          "retrievedOn": "2026-11-24",
+          "retrieval": "Exact ACE course body independently reviewed from the bound normalized capture; source retrieval time is retained separately from local review date.",
+          "roles": [
+            "provider-identity",
+            "recommendation-period"
+          ],
+          "scope": "Original provider identity, version, lower-division semester quantity, minimum passing score and exact current recommendation period; receiving awards remain separate.",
+          "capture": "content/source-captures/8de97c3ee2bad27a.txt",
+          "captureMetadataPath": "content/source-captures/8de97c3ee2bad27a.json",
+          "sha256": "8de97c3ee2bad27ac4c51e1555635f0c7761995810599f73f7b38e585fb10593",
+          "sourceContentHash": "sha256:8de97c3ee2bad27ac4c51e1555635f0c7761995810599f73f7b38e585fb10593",
+          "courseCodes": [
+            "SOPH-0009",
+            "COMM1005 (formerly VisComm1001)"
+          ],
+          "originalSourceId": "wgu-global-sophia--liberty-core-soph-0009-current-ace-2026-11-24",
+          "upstreamOriginalSourceId": "liberty-core-soph-0009-current-ace-2026-11-24",
+          "copiedFrom": "content/reuse/wgu-sophia-provider-identities.json"
         },
         {
           "id": "shared-sophia--gcu-soph-0015-ace-2026-11-19",
@@ -72496,7 +74297,98 @@
             "catalogTerm": "202608",
             "ledgerSha256": "b791484f796bee7e38bd009c4358b9813a127a68e00879136c894d66b1b08d26"
           },
-          "options": []
+          "options": [
+            {
+              "id": "wgu-bscne-soph-0009-d246",
+              "provider": "Sophia",
+              "code": "SOPH-0009",
+              "title": "Visual Communications",
+              "sourceCredits": 3,
+              "sourceCreditSystem": "semester",
+              "url": "https://www.sophia.org/online-courses/english-and-communication/visual-communications/",
+              "aceId": "SOPH-0009",
+              "providerCourseCode": "COMM1005 (formerly VisComm1001)",
+              "codeAliases": [
+                "COMM1005",
+                "VisComm1001"
+              ],
+              "sourceUpper": false,
+              "identitySourceIds": [
+                "shared-sophia--liberty-core-soph-0009-current-ace-2026-11-24"
+              ],
+              "sourceCreditStatus": "verified",
+              "sourceCreditVerification": {
+                "credits": 3,
+                "creditSystem": "semester",
+                "sourceIds": [
+                  "shared-sophia--liberty-core-soph-0009-current-ace-2026-11-24"
+                ]
+              },
+              "sourceCreditBasis": "Exact original Sophia/ACE identity and semester quantity from independently reviewed provider or accreditor records; receiving-school mappings are excluded.",
+              "courseVersion": 5,
+              "recommendationStart": "2025-05-01",
+              "recommendationEnd": "2028-04-30",
+              "recommendationPeriodSourceIds": [
+                "shared-sophia--liberty-core-soph-0009-current-ace-2026-11-24"
+              ],
+              "identityCheckedOn": "2026-11-24",
+              "identityReviewId": "liberty-core-sophia-identities-2026-11-24",
+              "providerCoursePassingPercent": 70,
+              "minScore": 70,
+              "minScoreSourceIds": [
+                "shared-sophia--liberty-core-soph-0009-current-ace-2026-11-24"
+              ],
+              "credits": 3,
+              "creditSystem": "competency-unit",
+              "receivingCode": "D246",
+              "receivingTitle": "Influential Communication through Visual Design and Storytelling",
+              "sourceIds": [
+                "wgu-bscne-sophia-7110-v236"
+              ],
+              "evidence": "published",
+              "evidenceType": "official-receiving-school-equivalency",
+              "creditOrigin": "alternative",
+              "sourceType": "alternative",
+              "conditionSourceIds": [
+                "wgu-bscne-202608-metadata-20261125"
+              ],
+              "mappingChecked": "2026-11-25",
+              "mappingReviewId": "wgu-cloud-network-family-2026-11-25",
+              "universityMapRecord": {
+                "programId": 246,
+                "catalogTerm": "202608",
+                "agreementId": 7110,
+                "agreementRecordVersion": 236,
+                "pathwayId": 246530640,
+                "pathwayRecordVersion": 62,
+                "mappingId": 24653001498,
+                "mappingRecordVersion": 0
+              },
+              "conditions": [
+                "This exact published match applies to WGU BSCNE catalog202608/program246. Complete coursework and send original issuer records before starting at WGU.",
+                "One original source course may satisfy only one WGU requirement; alternative placements do not create duplicate credit."
+              ],
+              "mappingEvidence": {
+                "schoolName": "Western Governors University",
+                "programName": "Cloud and Network Engineering – B.S. (General)",
+                "level": "bachelor",
+                "modality": "online",
+                "catalogYear": "202608",
+                "provider": "Sophia",
+                "providerCourseCode": "SOPH-0009",
+                "receivingCode": "D246",
+                "credits": 3,
+                "creditSystem": "competency-unit",
+                "creditOrigin": "alternative",
+                "sourceIds": [
+                  "wgu-bscne-sophia-7110-v236"
+                ],
+                "programId": 246,
+                "agreementId": 7110,
+                "mappingId": 24653001498
+              }
+            }
+          ]
         },
         {
           "id": "bscne-it-leadership-foundations",
@@ -73331,7 +75223,7 @@
         "programId": 247,
         "catalog": "202608",
         "receivingClaimsReviewed": 37,
-        "sourceIdentitiesReusedByExactProviderCode": 38,
+        "sourceIdentitiesReusedByExactProviderCode": 39,
         "sourceIds": [
           "wgu-bscneaws-sophia-7110-v236",
           "wgu-bscneaws-study-4424-v242",
@@ -73347,6 +75239,7 @@
             "independentlyVerifiedSelectableSourceCodes": [
               "SOPH-0002",
               "SOPH-0005",
+              "SOPH-0009",
               "SOPH-0015",
               "SOPH-0016",
               "SOPH-0022",
@@ -73357,10 +75250,9 @@
               "SOPH-0080",
               "SOPH-0083"
             ],
-            "selectableReceivingPlacements": 11,
+            "selectableReceivingPlacements": 12,
             "unknownSourceIdentityCodesHeld": [
               "SOPH-0001",
-              "SOPH-0009",
               "SOPH-0023",
               "SOPH-0047",
               "SOPH-0049",
@@ -74171,6 +76063,32 @@
             "sourceUpper": true
           },
           "reviewedExtract": "【turn486search0】 [wordlim: 200] Crawled: 2 months ago; Earn 3 transferable credits with our online Math 301: Linear Algebra (SDCM-0253) course featuring engaging video lessons, self-paced learning, and instructor support. ... Find your school on Study.com's partner college list to see how this course transfers to your school.\nEarn 3 transferable credits with our online Math 301: Linear Algebra (SDCM-0253) course featuring engaging video lessons, self-paced learning, and instructor support. Start anytime and transfer to 2,000+ colleges.\nMath 301: Linear Algebra is an online mathematics course for college credit. The course transfers in for 3 semester hours as an upper-division course at most colleges and universities. Course features include:"
+        },
+        {
+          "id": "shared-sophia--liberty-core-soph-0009-current-ace-2026-11-24",
+          "kind": "ace",
+          "provider": "Sophia",
+          "title": "ACE SOPH-0009 version 5 exact source identity and recommendation period",
+          "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=fa4aa190-e3df-ef11-8eea-6045bd043849&oid=76099b28-9016-e811-810f-5065f38bf0e1&org=SOPHIA+Learning%2C+LLC",
+          "checkedOn": "2026-11-24",
+          "retrievedOn": "2026-11-24",
+          "retrieval": "Exact ACE course body independently reviewed from the bound normalized capture; source retrieval time is retained separately from local review date.",
+          "roles": [
+            "provider-identity",
+            "recommendation-period"
+          ],
+          "scope": "Original provider identity, version, lower-division semester quantity, minimum passing score and exact current recommendation period; receiving awards remain separate.",
+          "capture": "content/source-captures/8de97c3ee2bad27a.txt",
+          "captureMetadataPath": "content/source-captures/8de97c3ee2bad27a.json",
+          "sha256": "8de97c3ee2bad27ac4c51e1555635f0c7761995810599f73f7b38e585fb10593",
+          "sourceContentHash": "sha256:8de97c3ee2bad27ac4c51e1555635f0c7761995810599f73f7b38e585fb10593",
+          "courseCodes": [
+            "SOPH-0009",
+            "COMM1005 (formerly VisComm1001)"
+          ],
+          "originalSourceId": "wgu-global-sophia--liberty-core-soph-0009-current-ace-2026-11-24",
+          "upstreamOriginalSourceId": "liberty-core-soph-0009-current-ace-2026-11-24",
+          "copiedFrom": "content/reuse/wgu-sophia-provider-identities.json"
         },
         {
           "id": "shared-sophia--gcu-soph-0015-ace-2026-11-19",
@@ -77741,7 +79659,98 @@
             "catalogTerm": "202608",
             "ledgerSha256": "a5fcc6f619432ff2ef24a3d00d22aec7a62aef9e06085e6afa7f25567345292a"
           },
-          "options": []
+          "options": [
+            {
+              "id": "wgu-bscneaws-soph-0009-d246",
+              "provider": "Sophia",
+              "code": "SOPH-0009",
+              "title": "Visual Communications",
+              "sourceCredits": 3,
+              "sourceCreditSystem": "semester",
+              "url": "https://www.sophia.org/online-courses/english-and-communication/visual-communications/",
+              "aceId": "SOPH-0009",
+              "providerCourseCode": "COMM1005 (formerly VisComm1001)",
+              "codeAliases": [
+                "COMM1005",
+                "VisComm1001"
+              ],
+              "sourceUpper": false,
+              "identitySourceIds": [
+                "shared-sophia--liberty-core-soph-0009-current-ace-2026-11-24"
+              ],
+              "sourceCreditStatus": "verified",
+              "sourceCreditVerification": {
+                "credits": 3,
+                "creditSystem": "semester",
+                "sourceIds": [
+                  "shared-sophia--liberty-core-soph-0009-current-ace-2026-11-24"
+                ]
+              },
+              "sourceCreditBasis": "Exact original Sophia/ACE identity and semester quantity from independently reviewed provider or accreditor records; receiving-school mappings are excluded.",
+              "courseVersion": 5,
+              "recommendationStart": "2025-05-01",
+              "recommendationEnd": "2028-04-30",
+              "recommendationPeriodSourceIds": [
+                "shared-sophia--liberty-core-soph-0009-current-ace-2026-11-24"
+              ],
+              "identityCheckedOn": "2026-11-24",
+              "identityReviewId": "liberty-core-sophia-identities-2026-11-24",
+              "providerCoursePassingPercent": 70,
+              "minScore": 70,
+              "minScoreSourceIds": [
+                "shared-sophia--liberty-core-soph-0009-current-ace-2026-11-24"
+              ],
+              "credits": 3,
+              "creditSystem": "competency-unit",
+              "receivingCode": "D246",
+              "receivingTitle": "Influential Communication through Visual Design and Storytelling",
+              "sourceIds": [
+                "wgu-bscneaws-sophia-7110-v236"
+              ],
+              "evidence": "published",
+              "evidenceType": "official-receiving-school-equivalency",
+              "creditOrigin": "alternative",
+              "sourceType": "alternative",
+              "conditionSourceIds": [
+                "wgu-bscneaws-202608-metadata-20261125"
+              ],
+              "mappingChecked": "2026-11-25",
+              "mappingReviewId": "wgu-cloud-network-family-2026-11-25",
+              "universityMapRecord": {
+                "programId": 247,
+                "catalogTerm": "202608",
+                "agreementId": 7110,
+                "agreementRecordVersion": 236,
+                "pathwayId": 246530640,
+                "pathwayRecordVersion": 62,
+                "mappingId": 24653001499,
+                "mappingRecordVersion": 0
+              },
+              "conditions": [
+                "This exact published match applies to WGU BSCNEAWS catalog202608/program247. Complete coursework and send original issuer records before starting at WGU.",
+                "One original source course may satisfy only one WGU requirement; alternative placements do not create duplicate credit."
+              ],
+              "mappingEvidence": {
+                "schoolName": "Western Governors University",
+                "programName": "Cloud and Network Engineering – B.S. (Amazon Web Services)",
+                "level": "bachelor",
+                "modality": "online",
+                "catalogYear": "202608",
+                "provider": "Sophia",
+                "providerCourseCode": "SOPH-0009",
+                "receivingCode": "D246",
+                "credits": 3,
+                "creditSystem": "competency-unit",
+                "creditOrigin": "alternative",
+                "sourceIds": [
+                  "wgu-bscneaws-sophia-7110-v236"
+                ],
+                "programId": 247,
+                "agreementId": 7110,
+                "mappingId": 24653001499
+              }
+            }
+          ]
         },
         {
           "id": "bscneaws-introduction-to-it",
@@ -78577,7 +80586,7 @@
         "programId": 248,
         "catalog": "202608",
         "receivingClaimsReviewed": 37,
-        "sourceIdentitiesReusedByExactProviderCode": 38,
+        "sourceIdentitiesReusedByExactProviderCode": 39,
         "sourceIds": [
           "wgu-bscnecis-sophia-7110-v236",
           "wgu-bscnecis-study-4424-v242",
@@ -78593,6 +80602,7 @@
             "independentlyVerifiedSelectableSourceCodes": [
               "SOPH-0002",
               "SOPH-0005",
+              "SOPH-0009",
               "SOPH-0015",
               "SOPH-0016",
               "SOPH-0022",
@@ -78603,10 +80613,9 @@
               "SOPH-0080",
               "SOPH-0083"
             ],
-            "selectableReceivingPlacements": 11,
+            "selectableReceivingPlacements": 12,
             "unknownSourceIdentityCodesHeld": [
               "SOPH-0001",
-              "SOPH-0009",
               "SOPH-0023",
               "SOPH-0047",
               "SOPH-0049",
@@ -79417,6 +81426,32 @@
             "sourceUpper": true
           },
           "reviewedExtract": "【turn486search0】 [wordlim: 200] Crawled: 2 months ago; Earn 3 transferable credits with our online Math 301: Linear Algebra (SDCM-0253) course featuring engaging video lessons, self-paced learning, and instructor support. ... Find your school on Study.com's partner college list to see how this course transfers to your school.\nEarn 3 transferable credits with our online Math 301: Linear Algebra (SDCM-0253) course featuring engaging video lessons, self-paced learning, and instructor support. Start anytime and transfer to 2,000+ colleges.\nMath 301: Linear Algebra is an online mathematics course for college credit. The course transfers in for 3 semester hours as an upper-division course at most colleges and universities. Course features include:"
+        },
+        {
+          "id": "shared-sophia--liberty-core-soph-0009-current-ace-2026-11-24",
+          "kind": "ace",
+          "provider": "Sophia",
+          "title": "ACE SOPH-0009 version 5 exact source identity and recommendation period",
+          "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=fa4aa190-e3df-ef11-8eea-6045bd043849&oid=76099b28-9016-e811-810f-5065f38bf0e1&org=SOPHIA+Learning%2C+LLC",
+          "checkedOn": "2026-11-24",
+          "retrievedOn": "2026-11-24",
+          "retrieval": "Exact ACE course body independently reviewed from the bound normalized capture; source retrieval time is retained separately from local review date.",
+          "roles": [
+            "provider-identity",
+            "recommendation-period"
+          ],
+          "scope": "Original provider identity, version, lower-division semester quantity, minimum passing score and exact current recommendation period; receiving awards remain separate.",
+          "capture": "content/source-captures/8de97c3ee2bad27a.txt",
+          "captureMetadataPath": "content/source-captures/8de97c3ee2bad27a.json",
+          "sha256": "8de97c3ee2bad27ac4c51e1555635f0c7761995810599f73f7b38e585fb10593",
+          "sourceContentHash": "sha256:8de97c3ee2bad27ac4c51e1555635f0c7761995810599f73f7b38e585fb10593",
+          "courseCodes": [
+            "SOPH-0009",
+            "COMM1005 (formerly VisComm1001)"
+          ],
+          "originalSourceId": "wgu-global-sophia--liberty-core-soph-0009-current-ace-2026-11-24",
+          "upstreamOriginalSourceId": "liberty-core-soph-0009-current-ace-2026-11-24",
+          "copiedFrom": "content/reuse/wgu-sophia-provider-identities.json"
         },
         {
           "id": "shared-sophia--gcu-soph-0015-ace-2026-11-19",
@@ -82943,7 +84978,98 @@
             "catalogTerm": "202608",
             "ledgerSha256": "d9f4ec7367f19e43614061016c4d4e5c47dc1aa41812e4f503fe6986eff15f61"
           },
-          "options": []
+          "options": [
+            {
+              "id": "wgu-bscnecis-soph-0009-d246",
+              "provider": "Sophia",
+              "code": "SOPH-0009",
+              "title": "Visual Communications",
+              "sourceCredits": 3,
+              "sourceCreditSystem": "semester",
+              "url": "https://www.sophia.org/online-courses/english-and-communication/visual-communications/",
+              "aceId": "SOPH-0009",
+              "providerCourseCode": "COMM1005 (formerly VisComm1001)",
+              "codeAliases": [
+                "COMM1005",
+                "VisComm1001"
+              ],
+              "sourceUpper": false,
+              "identitySourceIds": [
+                "shared-sophia--liberty-core-soph-0009-current-ace-2026-11-24"
+              ],
+              "sourceCreditStatus": "verified",
+              "sourceCreditVerification": {
+                "credits": 3,
+                "creditSystem": "semester",
+                "sourceIds": [
+                  "shared-sophia--liberty-core-soph-0009-current-ace-2026-11-24"
+                ]
+              },
+              "sourceCreditBasis": "Exact original Sophia/ACE identity and semester quantity from independently reviewed provider or accreditor records; receiving-school mappings are excluded.",
+              "courseVersion": 5,
+              "recommendationStart": "2025-05-01",
+              "recommendationEnd": "2028-04-30",
+              "recommendationPeriodSourceIds": [
+                "shared-sophia--liberty-core-soph-0009-current-ace-2026-11-24"
+              ],
+              "identityCheckedOn": "2026-11-24",
+              "identityReviewId": "liberty-core-sophia-identities-2026-11-24",
+              "providerCoursePassingPercent": 70,
+              "minScore": 70,
+              "minScoreSourceIds": [
+                "shared-sophia--liberty-core-soph-0009-current-ace-2026-11-24"
+              ],
+              "credits": 3,
+              "creditSystem": "competency-unit",
+              "receivingCode": "D246",
+              "receivingTitle": "Influential Communication through Visual Design and Storytelling",
+              "sourceIds": [
+                "wgu-bscnecis-sophia-7110-v236"
+              ],
+              "evidence": "published",
+              "evidenceType": "official-receiving-school-equivalency",
+              "creditOrigin": "alternative",
+              "sourceType": "alternative",
+              "conditionSourceIds": [
+                "wgu-bscnecis-202608-metadata-20261125"
+              ],
+              "mappingChecked": "2026-11-25",
+              "mappingReviewId": "wgu-cloud-network-family-2026-11-25",
+              "universityMapRecord": {
+                "programId": 248,
+                "catalogTerm": "202608",
+                "agreementId": 7110,
+                "agreementRecordVersion": 236,
+                "pathwayId": 246530640,
+                "pathwayRecordVersion": 62,
+                "mappingId": 24653001500,
+                "mappingRecordVersion": 0
+              },
+              "conditions": [
+                "This exact published match applies to WGU BSCNECIS catalog202608/program248. Complete coursework and send original issuer records before starting at WGU.",
+                "One original source course may satisfy only one WGU requirement; alternative placements do not create duplicate credit."
+              ],
+              "mappingEvidence": {
+                "schoolName": "Western Governors University",
+                "programName": "Cloud and Network Engineering – B.S. (Cisco)",
+                "level": "bachelor",
+                "modality": "online",
+                "catalogYear": "202608",
+                "provider": "Sophia",
+                "providerCourseCode": "SOPH-0009",
+                "receivingCode": "D246",
+                "credits": 3,
+                "creditSystem": "competency-unit",
+                "creditOrigin": "alternative",
+                "sourceIds": [
+                  "wgu-bscnecis-sophia-7110-v236"
+                ],
+                "programId": 248,
+                "agreementId": 7110,
+                "mappingId": 24653001500
+              }
+            }
+          ]
         },
         {
           "id": "bscnecis-it-leadership-foundations",
@@ -83778,7 +85904,7 @@
         "programId": 249,
         "catalog": "202608",
         "receivingClaimsReviewed": 37,
-        "sourceIdentitiesReusedByExactProviderCode": 38,
+        "sourceIdentitiesReusedByExactProviderCode": 39,
         "sourceIds": [
           "wgu-bscneazr-sophia-7110-v236",
           "wgu-bscneazr-study-4424-v242",
@@ -83794,6 +85920,7 @@
             "independentlyVerifiedSelectableSourceCodes": [
               "SOPH-0002",
               "SOPH-0005",
+              "SOPH-0009",
               "SOPH-0015",
               "SOPH-0016",
               "SOPH-0022",
@@ -83804,10 +85931,9 @@
               "SOPH-0080",
               "SOPH-0083"
             ],
-            "selectableReceivingPlacements": 11,
+            "selectableReceivingPlacements": 12,
             "unknownSourceIdentityCodesHeld": [
               "SOPH-0001",
-              "SOPH-0009",
               "SOPH-0023",
               "SOPH-0047",
               "SOPH-0049",
@@ -84618,6 +86744,32 @@
             "sourceUpper": true
           },
           "reviewedExtract": "【turn486search0】 [wordlim: 200] Crawled: 2 months ago; Earn 3 transferable credits with our online Math 301: Linear Algebra (SDCM-0253) course featuring engaging video lessons, self-paced learning, and instructor support. ... Find your school on Study.com's partner college list to see how this course transfers to your school.\nEarn 3 transferable credits with our online Math 301: Linear Algebra (SDCM-0253) course featuring engaging video lessons, self-paced learning, and instructor support. Start anytime and transfer to 2,000+ colleges.\nMath 301: Linear Algebra is an online mathematics course for college credit. The course transfers in for 3 semester hours as an upper-division course at most colleges and universities. Course features include:"
+        },
+        {
+          "id": "shared-sophia--liberty-core-soph-0009-current-ace-2026-11-24",
+          "kind": "ace",
+          "provider": "Sophia",
+          "title": "ACE SOPH-0009 version 5 exact source identity and recommendation period",
+          "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=fa4aa190-e3df-ef11-8eea-6045bd043849&oid=76099b28-9016-e811-810f-5065f38bf0e1&org=SOPHIA+Learning%2C+LLC",
+          "checkedOn": "2026-11-24",
+          "retrievedOn": "2026-11-24",
+          "retrieval": "Exact ACE course body independently reviewed from the bound normalized capture; source retrieval time is retained separately from local review date.",
+          "roles": [
+            "provider-identity",
+            "recommendation-period"
+          ],
+          "scope": "Original provider identity, version, lower-division semester quantity, minimum passing score and exact current recommendation period; receiving awards remain separate.",
+          "capture": "content/source-captures/8de97c3ee2bad27a.txt",
+          "captureMetadataPath": "content/source-captures/8de97c3ee2bad27a.json",
+          "sha256": "8de97c3ee2bad27ac4c51e1555635f0c7761995810599f73f7b38e585fb10593",
+          "sourceContentHash": "sha256:8de97c3ee2bad27ac4c51e1555635f0c7761995810599f73f7b38e585fb10593",
+          "courseCodes": [
+            "SOPH-0009",
+            "COMM1005 (formerly VisComm1001)"
+          ],
+          "originalSourceId": "wgu-global-sophia--liberty-core-soph-0009-current-ace-2026-11-24",
+          "upstreamOriginalSourceId": "liberty-core-soph-0009-current-ace-2026-11-24",
+          "copiedFrom": "content/reuse/wgu-sophia-provider-identities.json"
         },
         {
           "id": "shared-sophia--gcu-soph-0015-ace-2026-11-19",
@@ -88210,7 +90362,98 @@
             "catalogTerm": "202608",
             "ledgerSha256": "731089d8d3cd791f6ce7b2673b67c3cc4ce9a3e888e8268b56cd4c9eac038ea0"
           },
-          "options": []
+          "options": [
+            {
+              "id": "wgu-bscneazr-soph-0009-d246",
+              "provider": "Sophia",
+              "code": "SOPH-0009",
+              "title": "Visual Communications",
+              "sourceCredits": 3,
+              "sourceCreditSystem": "semester",
+              "url": "https://www.sophia.org/online-courses/english-and-communication/visual-communications/",
+              "aceId": "SOPH-0009",
+              "providerCourseCode": "COMM1005 (formerly VisComm1001)",
+              "codeAliases": [
+                "COMM1005",
+                "VisComm1001"
+              ],
+              "sourceUpper": false,
+              "identitySourceIds": [
+                "shared-sophia--liberty-core-soph-0009-current-ace-2026-11-24"
+              ],
+              "sourceCreditStatus": "verified",
+              "sourceCreditVerification": {
+                "credits": 3,
+                "creditSystem": "semester",
+                "sourceIds": [
+                  "shared-sophia--liberty-core-soph-0009-current-ace-2026-11-24"
+                ]
+              },
+              "sourceCreditBasis": "Exact original Sophia/ACE identity and semester quantity from independently reviewed provider or accreditor records; receiving-school mappings are excluded.",
+              "courseVersion": 5,
+              "recommendationStart": "2025-05-01",
+              "recommendationEnd": "2028-04-30",
+              "recommendationPeriodSourceIds": [
+                "shared-sophia--liberty-core-soph-0009-current-ace-2026-11-24"
+              ],
+              "identityCheckedOn": "2026-11-24",
+              "identityReviewId": "liberty-core-sophia-identities-2026-11-24",
+              "providerCoursePassingPercent": 70,
+              "minScore": 70,
+              "minScoreSourceIds": [
+                "shared-sophia--liberty-core-soph-0009-current-ace-2026-11-24"
+              ],
+              "credits": 3,
+              "creditSystem": "competency-unit",
+              "receivingCode": "D246",
+              "receivingTitle": "Influential Communication through Visual Design and Storytelling",
+              "sourceIds": [
+                "wgu-bscneazr-sophia-7110-v236"
+              ],
+              "evidence": "published",
+              "evidenceType": "official-receiving-school-equivalency",
+              "creditOrigin": "alternative",
+              "sourceType": "alternative",
+              "conditionSourceIds": [
+                "wgu-bscneazr-202608-metadata-20261125"
+              ],
+              "mappingChecked": "2026-11-25",
+              "mappingReviewId": "wgu-cloud-network-family-2026-11-25",
+              "universityMapRecord": {
+                "programId": 249,
+                "catalogTerm": "202608",
+                "agreementId": 7110,
+                "agreementRecordVersion": 236,
+                "pathwayId": 246530640,
+                "pathwayRecordVersion": 62,
+                "mappingId": 24653001501,
+                "mappingRecordVersion": 0
+              },
+              "conditions": [
+                "This exact published match applies to WGU BSCNEAZR catalog202608/program249. Complete coursework and send original issuer records before starting at WGU.",
+                "One original source course may satisfy only one WGU requirement; alternative placements do not create duplicate credit."
+              ],
+              "mappingEvidence": {
+                "schoolName": "Western Governors University",
+                "programName": "Cloud and Network Engineering – B.S. (Microsoft Azure)",
+                "level": "bachelor",
+                "modality": "online",
+                "catalogYear": "202608",
+                "provider": "Sophia",
+                "providerCourseCode": "SOPH-0009",
+                "receivingCode": "D246",
+                "credits": 3,
+                "creditSystem": "competency-unit",
+                "creditOrigin": "alternative",
+                "sourceIds": [
+                  "wgu-bscneazr-sophia-7110-v236"
+                ],
+                "programId": 249,
+                "agreementId": 7110,
+                "mappingId": 24653001501
+              }
+            }
+          ]
         },
         {
           "id": "bscneazr-it-leadership-foundations",

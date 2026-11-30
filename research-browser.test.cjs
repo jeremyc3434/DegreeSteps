@@ -136,12 +136,14 @@ async function fixtures(reports) {
 }
 
 async function startDownloadServer(reports, events) {
-  // Only the declared built exports are exposed. A real HTTP response avoids the
-  // canceled download bodies Chromium can produce for synthetic route.fulfill.
+  // Only declared exports and the exact built favicon are exposed. Chromium's
+  // automatic favicon request can reach this server outside page interception.
+  // A real response avoids canceled synthetic route.fulfill download bodies.
   const files = new Map(await Promise.all(reports.flatMap(report => ['csv', 'json'].map(async format => {
     const pathname = dataPath(report, format);
     return [pathname, {body: await fs.readFile(path.join(ROOT, 'dist', pathname)), contentType: format === 'csv' ? 'text/csv' : 'application/json'}];
   }))));
+  const staticAssets = new Map([['/favicon.svg', {body: await fs.readFile(path.join(ROOT, 'dist/favicon.svg')), contentType: 'image/svg+xml'}]]);
   const server = http.createServer((request, response) => {
     const method = request.method, pathname = new URL(request.url, 'http://127.0.0.1').pathname;
     if (!['GET', 'HEAD'].includes(method)) {
@@ -149,13 +151,13 @@ async function startDownloadServer(reports, events) {
       response.writeHead(405, {'Content-Type': 'text/plain'});
       return response.end('Only read requests are allowed.');
     }
-    const file = files.get(pathname);
+    const file = files.get(pathname) || staticAssets.get(pathname);
     if (!file) {
       events.serverErrors.push({method, path: pathname, status: 404});
       response.writeHead(404, {'Content-Type': 'text/plain'});
       return response.end('Not found');
     }
-    events.downloadRequests.push({method, path: pathname, bytes: file.body.length});
+    if (files.has(pathname)) events.downloadRequests.push({method, path: pathname, bytes: file.body.length});
     response.writeHead(200, {'Content-Type': file.contentType + '; charset=utf-8', 'Content-Length': file.body.length, 'Cache-Control': 'no-store'});
     response.end(method === 'HEAD' ? undefined : file.body);
   });
@@ -574,7 +576,7 @@ async function reportContent(page, report, {downloads = false, device = 'no-js'}
     assert.deepEqual(events.api, [], 'Research reading needs no account or provider API.');
     assert.deepEqual(events.remote, [], 'All resources come from the real checked-out build.');
     assert.deepEqual(failures, [], 'All requested pages and assets resolve.');
-    assert.deepEqual(events.serverErrors, [], 'The download server receives only declared export paths.');
+    assert.deepEqual(events.serverErrors, [], 'The download server receives only declared exports or the exact built favicon.');
     for (const pathname of downloadServer.paths) {
       assert(events.downloadRequests.filter(request => request.path === pathname && request.method === 'GET').length >= 2, 'Desktop and phone downloads receive real HTTP bytes for ' + pathname);
     }

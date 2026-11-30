@@ -40,7 +40,7 @@ test('four complete self-paced cloud plans pass publication quality with exact C
   assert.equal(new Set(qualities.map(quality=>quality.modelId)).size,4);
 });
 
-test('five global Sophia promotions use independent global source IDs without rewriting the other verified definitions',async()=>{
+test('shared Sophia promotions use independent global source IDs without rewriting the other verified definitions',async()=>{
   await promoteSophiaIdentities({check:true});
   const provider=await read('content/pathway-kits/providers/sophia.json'),sources=new Map(provider.sources.map(source=>[source.id,source]));
   for(const code of promotedCodes){const course=provider.courses.find(course=>course.code===code);assert.equal(course.sourceCreditStatus,'verified');assert.equal(course.sourceCreditSystem,'semester');assert(course.identitySourceIds.length);for(const id of course.identitySourceIds){assert(id.startsWith('shared-sophia--'));assert(sources.has(id));assert(sources.get(id).originalSourceId.startsWith('wgu-global-sophia--'));}}
