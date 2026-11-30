@@ -8,19 +8,20 @@ const expectedModels=[...new Set(approved.map(plan=>plan.modelId))],allCount=exp
 const retained=require('./test-support/fixtures/bulk-factory/released-45-83eb4ad.json').models,additions=require('./test-support/fixtures/degree-expansion/nov27-complete-degree-cohort.json').cases;
 const publishedLibertyCount=expectedModels.filter(id=>registry.models.find(model=>model.id===id).school==='Liberty University').length;
 const source=fs.readFileSync('dist/programs.js','utf8'),html=fs.readFileSync('dist/programs.html','utf8'),original=JSON.stringify({version:3,selectedPathwayId:'umpi-catalog-22746d64f0509cd3',profile:{goal:'teacher',degreeLevel:'master',modality:'online'},learning:[{id:'private-quarter-course',credits:4,creditSystem:'quarter',status:'saved'}],sheet:{notes:{private:'Keep my note'}}});
-function fixture(search=''){
- const nodes=new Map(),clicks=[],events=new Map(),writes=[],location={search};
+function fixture(search='',options={}){
+ const nodes=new Map(),clicks=[],events=new Map(),writes=[],requests=[],location={search};
  const node=id=>{if(!nodes.has(id))nodes.set(id,{id,value:'',checked:false,hidden:false,open:false,innerHTML:'',textContent:'',dataset:{},handlers:new Map(),setAttribute(){},querySelector(){return node(id+'-child');},addEventListener(type,fn){if(!this.handlers.has(type))this.handlers.set(type,[]);this.handlers.get(type).push(fn);},focus(){},showModal(){this.open=true;},close(){this.open=false;}});return nodes.get(id);};
  for(const match of html.matchAll(/<select\b[^>]*id="([^"]+)"[^>]*>([\s\S]*?)<\/select>/g))node(match[1]).options=[...match[2].matchAll(/<option value="([^"]*)"[^>]*>([^<]*)<\/option>/g)].map(option=>({value:option[1],textContent:option[2]}));
  const payloads={'data/pathways.json':require('./dist/data/pathways.json'),'data/program-catalog.json':require('./dist/data/program-catalog.json'),'data/opportunity-catalog.json':require('./dist/data/opportunity-catalog.json'),'data/credit-sources.json':require('./dist/data/credit-sources.json'),'data/plan-library-index.json':library,'data/plan-freshness.json':{plans:{}},'data/baseline-index.json':require('./dist/data/baseline-index.json')};
- const context={console,URLSearchParams,location,history:{replaceState(_state,_title,url){location.search=new URL(url,'https://degreesteps.test/').search;}},document:{getElementById:node,querySelectorAll:()=>[],addEventListener(type,fn){if(type==='click')clicks.push(fn);}},window:{DegreeProgramOpportunities:P,dispatchEvent(){},addEventListener(type,fn){events.set(type,fn);}},DegreeProgramCatalog:{...C,loadIndex:async()=>catalog},localStorage:{getItem:()=>original,setItem(...args){writes.push(args);}},fetch:async url=>({ok:true,json:async()=>payloads[url]}),CustomEvent:class{constructor(type,options){this.type=type;this.detail=options.detail;}}};
+ Object.assign(payloads,options.payloads||{});
+ const context={console,URLSearchParams,location,history:{replaceState(_state,_title,url){location.search=new URL(url,'https://degreesteps.test/').search;}},document:{getElementById:node,querySelectorAll:()=>[],addEventListener(type,fn){if(type==='click')clicks.push(fn);}},window:{DegreeProgramOpportunities:P,dispatchEvent(){},addEventListener(type,fn){events.set(type,fn);}},DegreeProgramCatalog:{...C,loadIndex:async()=>catalog},localStorage:{getItem:()=>original,setItem(...args){writes.push(args);}},fetch:async url=>{requests.push(url);return{ok:!options.unavailable?.includes(url),json:async()=>{if(options.invalidJSON?.includes(url))throw new SyntaxError('Synthetic invalid JSON');return payloads[url];}};},CustomEvent:class{constructor(type,options){this.type=type;this.detail=options.detail;}}};
  vm.runInNewContext(source,context);
  const ready=async()=>{for(let i=0;i<6;i++)await new Promise(resolve=>setImmediate(resolve));assert.equal(node('program-error').textContent,'');};
  const shown=()=>[...node('program-results').innerHTML.matchAll(/data-program="([^"]+)"/g)].map(match=>match[1]);
  const press=(id,dataset={})=>{const button={id,dataset,hasAttribute:name=>name==='data-clear-all'&&Object.hasOwn(dataset,'clearAll'),closest:selector=>selector==='button'?button:null};for(const fn of clicks)fn({target:button,button:0});};
  const change=(id,value)=>{node(id).value=value;for(const fn of node('program-filters').handlers.get('change')||[])fn({target:node(id)});};
  const openPlan=id=>{let prevented=false;const link={closest:selector=>selector==='[data-program]'?{dataset:{program:id}}:null,getAttribute:()=> 'portal.html?usePlan='+id},target={closest:selector=>selector==='a.pf-open-plan'?link:null};for(const fn of clicks)fn({target,button:0,preventDefault(){prevented=true;}});return prevented;};
- return{ready,node,shown,press,change,openPlan,writes,location,pop(search){location.search=search;events.get('popstate')?.();}};
+ return{ready,node,shown,press,change,openPlan,writes,requests,location,pop(search){location.search=search;events.get('popstate')?.();}};
 }
 
 test('the finder selects one exact published model and leaves every incoming route alias intact',()=>{
@@ -49,4 +50,82 @@ test('current fit filters and catalog-alias search work without changing the sav
 
 test('a saved route alias opens the same actual degree without a false switch warning',async()=>{
  const f=fixture();await f.ready();assert.equal(f.openPlan('umpi-maol'),false,'The catalog alias and canonical card refer to the same actual model');assert.equal(f.node('program-switch-dialog').open,false);assert.equal(f.writes.length,0);assert.equal(f.openPlan('tesu-ba-english'),true,'Changing to a different actual model still asks before replacing the active plan');assert.equal(f.node('program-switch-dialog').open,true);assert.equal(f.writes.length,0);assert.equal(JSON.parse(original).selectedPathwayId,'umpi-catalog-22746d64f0509cd3');
+});
+
+const baselinePath='data/baseline-index.json',libraryPath='data/plan-library-index.json';
+const currentBaselines=require('./dist/data/baseline-index.json');
+const finderRoutes=publishedFinderRows(catalog.pathways,catalog);
+const baselineFor=id=>Object.values(currentBaselines.baselines).find(item=>item.pathwayId===id);
+function checkSplit(f,route){
+ const b=baselineFor(route.id);assert(b,route.id+' has a researched baseline');
+ f.pop('?q='+encodeURIComponent(route.id));
+ assert.deepEqual(f.shown(),[route.id]);
+ const html=f.node('program-results').innerHTML;
+ assert(html.includes('style="flex-grow:'+b.summary.transferCredits+'"'),route.id+' outside split');
+ assert(html.includes('style="flex-grow:'+b.summary.universityCredits+'"'),route.id+' university split');
+ assert(!/NaN|Infinity%/.test(html),route.id+' has finite displayed quantities');
+}
+
+test('the complete finder uses compact splits for every published card without requesting full baselines',async()=>{
+ const f=fixture();await f.ready();assert.equal(f.node('program-count').textContent,allCount);
+ assert.equal(f.requests.filter(url=>url===baselinePath).length,0);
+ f.press('program-more');assert.equal(f.shown().length,expectedModels.length);
+ for(const route of finderRoutes)checkSplit(f,route);
+ const maol=finderRoutes.find(route=>route.modelId==='curriculum-umpi-maol-yourpace');checkSplit(f,maol);
+ assert(f.node('program-results').innerHTML.includes('style="flex-grow:0"'),'Zero outside credit is a known split, not a missing value');
+ assert.deepEqual(f.writes,[]);
+});
+
+test('a missing split beyond the first page requests fallback once and restores its real quantities',async()=>{
+ const probe=fixture();await probe.ready();const firstPage=new Set(probe.shown()),route=finderRoutes.find(route=>!firstPage.has(route.id));assert(route,'Fixture includes more than30 published plans');
+ const partial=structuredClone(library);delete partial.plans[route.id].start;
+ const otherSchool=finderRoutes.find(item=>item.school!==route.school).school;
+ const f=fixture('?school='+encodeURIComponent(otherSchool),{payloads:{[libraryPath]:partial}});await f.ready();
+ assert(!f.shown().includes(route.id),'The fallback route is outside the active school filter as well as the first page');
+ assert.equal(f.requests.filter(url=>url===baselinePath).length,1,'All listed plans are checked before applying search, school or pagination filters');
+ checkSplit(f,route);assert.deepEqual(f.writes,[]);
+});
+
+test('missing starts on held plans and unused aliases do not cause a redundant baseline request',async()=>{
+ const partial=structuredClone(library),listed=new Set(finderRoutes.map(route=>route.id));let removed=0;
+ for(const [id,entry]of Object.entries(partial.plans))if(!listed.has(id)){delete entry.start;removed++;}
+ assert(removed>0,'Fixture retains research/alias entries outside the published finder');
+ const f=fixture('',{payloads:{[libraryPath]:partial}});await f.ready();
+ assert.equal(f.node('program-count').textContent,allCount);assert(!f.requests.includes(baselinePath));assert.deepEqual(f.writes,[]);
+});
+
+test('missing, nonnumeric and zero-total published starts keep the existing researched fallback',async()=>{
+ const route=finderRoutes[0];
+ for(const start of [undefined,{outside:null,university:39,total:120},{outside:'81',university:39,total:120},{outside:81,university:39,total:0}]){
+  const partial=structuredClone(library);partial.plans[route.id].start=start;
+  const f=fixture('',{payloads:{[libraryPath]:partial}});await f.ready();
+  assert.equal(f.requests.filter(url=>url===baselinePath).length,1);checkSplit(f,route);assert.deepEqual(f.writes,[]);
+ }
+});
+
+test('unavailable or invalid-JSON compact indexes still recover all published splits from baselines',async()=>{
+ for(const options of [{unavailable:[libraryPath]},{invalidJSON:[libraryPath]}]){
+  const f=fixture('',options);await f.ready();assert.equal(f.node('program-count').textContent,allCount);
+  assert.equal(f.requests.filter(url=>url===baselinePath).length,1);
+  for(const route of finderRoutes)checkSplit(f,route);
+  assert.deepEqual(f.writes,[]);
+ }
+});
+
+test('fallback never replaces a valid compact split and retains a missing-total legacy summary',async()=>{
+ const [valid,missing]=finderRoutes,partial=structuredClone(library);delete partial.plans[missing.id].start;
+ const baseline=structuredClone(baselineFor(missing.id));delete baseline.summary.totalCredits;
+ const poison=structuredClone(baselineFor(valid.id));poison.summary.transferCredits=999;poison.summary.universityCredits=999;poison.summary.totalCredits=1998;
+ const f=fixture('',{payloads:{[libraryPath]:partial,[baselinePath]:{baselines:{poison,baseline}}}});await f.ready();
+ assert.equal(f.requests.filter(url=>url===baselinePath).length,1);checkSplit(f,valid);checkSplit(f,missing);assert.deepEqual(f.writes,[]);
+});
+
+test('a failed fallback keeps every plan usable and unknown shares out of percentage filtering',async()=>{
+ const route=finderRoutes.find(route=>library.plans[route.id].start.outside>0),partial=structuredClone(library);delete partial.plans[route.id].start;
+ const f=fixture('',{payloads:{[libraryPath]:partial},unavailable:[baselinePath]});await f.ready();assert.equal(f.node('program-count').textContent,allCount);
+ f.pop('?sort=outside');f.press('program-more');assert.equal(f.shown().at(-1),route.id,'A missing share sorts behind known values, including known zero outside credit');
+ f.pop('?q='+encodeURIComponent(route.id));assert.deepEqual(f.shown(),[route.id]);assert(!f.node('program-results').innerHTML.includes('class="pf-split"'),'Unavailable split is not invented or displayed as zero');
+ assert.match(f.node('program-results').innerHTML,/href="portal\.html\?(?:usePlan|school)=/,'The plan remains clickable through its existing portal link');
+ f.change('program-share','50');assert.deepEqual(f.shown(),[],'An unknown percentage cannot satisfy a minimum-share filter');
+ assert.equal(f.requests.filter(url=>url===baselinePath).length,1);assert.deepEqual(f.writes,[]);
 });

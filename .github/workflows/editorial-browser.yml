@@ -32,6 +32,7 @@ on:
       - 'dist/import-courses.html'
       - 'dist/import-courses.css'
       - 'dist/program-catalog.js'
+      - 'dist/programs.js'
       - 'dist/data/pathways.json'
       - 'dist/data/program-catalog.json'
       - 'dist/data/curriculum-registry.json'
@@ -84,6 +85,7 @@ on:
       - 'research-browser.test.cjs'
       - 'transfer-coverage-browser.test.cjs'
       - 'wgu-source-reuse-browser.test.cjs'
+      - 'finder-loading-browser.test.cjs'
       - 'shared-transfer-browser.test.cjs'
       - 'student-scenarios-browser.test.cjs'
       - 'test-support/offline-site.cjs'
@@ -119,6 +121,7 @@ jobs:
         run: |
           export CHROMIUM_PATH="$(command -v google-chrome)"
           test -n "$CHROMIUM_PATH"
+          node finder-loading-browser.test.cjs
           node wgu-source-reuse-browser.test.cjs
           node transfer-coverage-browser.test.cjs
           node research-browser.test.cjs
@@ -134,6 +137,7 @@ jobs:
         with:
           name: editorial-public-browser
           path: |
+            outputs/finder-loading/browser
             outputs/wgu-source-reuse/browser
             outputs/transfer-coverage/browser
             outputs/research/browser
