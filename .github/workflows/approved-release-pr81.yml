@@ -24,7 +24,7 @@ jobs:
     env:
       RELEASE_PR_NUMBER: '81'
       REVIEWED_FEATURE_TREE: 'e3ad11dc56ff473afe3687a9331600363f0ce12e'
-      EXPECTED_MAIN_SHA: '__EXPECTED_MAIN_SHA__'
+      EXPECTED_MAIN_SHA: 'a9d48c6ff3928b9fd84d10314cfef781126a7d12'
       EDITORIAL_RUN_ID: '46329698315'
     steps:
       - name: Execute the exact approved operator mode
