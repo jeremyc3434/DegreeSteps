@@ -209,7 +209,27 @@ async function national(page, device, data, byId) {
     assert.match(content, /why this college is included/i);
     for (const reason of leadOnly.relevance.reasons) assert(content.includes(normal(reason.label)), 'The actual inclusion reason is available to the reader.');
   });
-  mark(device, 'curated list and a relevant school without a ready plan', {listedColleges: data.schools.length, schoolId: noTemplate.id, providerLeadId: leadOnly.id});
+  const wgu = byId.get('wgu'), reviewedPolicy = wgu?.transferPolicy;
+  assert(reviewedPolicy?.sourceIds.length > 0 && reviewedPolicy.levels.includes('bachelor') && reviewedPolicy.modalities.includes('online'), 'The WGU regression uses its actual reviewed undergraduate online transfer policy.');
+  await select(page, '#rankings-modality', 'online');
+  await search(page, wgu.name);
+  const wguCard = page.locator('[data-school-id="wgu"]');
+  assert.equal(normal(await wguCard.locator('.rankings-fact-text').innerText()), 'Program-specific transfer limits', 'A reviewed WGU policy remains visible without making its Project Management example a universal transfer limit.');
+  assert.match(normal(await wguCard.innerText()), /Reviewed bachelor’s online policy/i, 'The card keeps the reviewed degree level and delivery scope.');
+  assert(!normal(await wguCard.innerText()).includes(normal(reviewedPolicy.label)), 'The example-specific CU count is reserved for its qualified source disclosure.');
+  await keyboardDialog(page, wguCard.locator('[data-rating-id]'), page.locator('#rankings-evidence'), async dialog => {
+    const content = normal(await dialog.innerText());
+    assert(content.includes(normal(reviewedPolicy.label)) && content.includes(normal(reviewedPolicy.note)), 'The policy retains its degree example and theoretical-bound qualification.');
+    const transferComponent = dialog.locator('.rankings-component-list > div').filter({has: dialog.getByText('Transfer opportunity', {exact: true})});
+    assert.equal(await transferComponent.count(), 1);
+    assert.match(normal(await transferComponent.innerText()), /Unknown.*neutral prior/i, 'Showing the reviewed WGU policy does not invent a comparable transfer score.');
+    const links = await dialog.locator('a[href]').evaluateAll(nodes => nodes.map(node => node.href));
+    for (const sourceId of reviewedPolicy.sourceIds) {
+      const source = sourcesFor(data, wgu).find(source => source.id === sourceId);
+      assert(source?.kind === 'official' && links.includes(new URL(source.url).href), 'The displayed policy keeps its original official citations.');
+    }
+  });
+  mark(device, 'curated list and a relevant school without a ready plan', {listedColleges: data.schools.length, schoolId: noTemplate.id, providerLeadId: leadOnly.id, reviewedTransferPolicySchool: 'wgu'});
   return noTemplate;
 }
 
@@ -230,6 +250,27 @@ async function filters(page, device, data, byId) {
     assert((await ids(page)).length > 0, 'The national population contains ' + level + ' institutions.');
     for (const id of await ids(page)) assert(hasLevel(byId.get(id).levels, level), 'Displayed school offers the selected level.');
   }
+  const wgu = byId.get('wgu');
+  await search(page, wgu.name);
+  const graduateWgu = page.locator('[data-school-id="wgu"]');
+  assert.match(normal(await graduateWgu.locator('.rankings-fact-text').innerText()), /Not yet confirmed/i, 'WGU graduate results do not inherit the undergraduate Project Management transfer example.');
+  assert(!normal(await graduateWgu.innerText()).includes(normal(wgu.transferPolicy.label)));
+  await keyboardDialog(page, graduateWgu.locator('[data-rating-id]'), page.locator('#rankings-evidence'), async dialog => {
+    assert(!normal(await dialog.innerText()).includes(normal(wgu.transferPolicy.label)), 'The graduate source disclosure does not apply an undergraduate policy to that cohort.');
+  });
+  await select(page, '#rankings-level', 'bachelor');
+  await select(page, '#rankings-modality', 'campus');
+  const umpi = byId.get('umpi');
+  assert(umpi?.transferPolicy?.modalities.includes('online') && !umpi.transferPolicy.modalities.includes('campus'));
+  await search(page, umpi.name);
+  const campusUmpi = page.locator('[data-school-id="umpi"]');
+  assert.match(normal(await campusUmpi.locator('.rankings-fact-text').innerText()), /Not yet confirmed/i, 'A campus discovery result does not inherit the reviewed online-family transfer policy.');
+  assert(!normal(await campusUmpi.innerText()).includes(normal(umpi.transferPolicy.label)));
+  await keyboardDialog(page, campusUmpi.locator('[data-rating-id]'), page.locator('#rankings-evidence'), async dialog => {
+    assert(!normal(await dialog.innerText()).includes(normal(umpi.transferPolicy.label)), 'The campus source disclosure keeps the online policy outside the selected scope.');
+  });
+  await search(page, '');
+  await select(page, '#rankings-modality', 'any');
   mark(device, 'associate and graduate level scope');
   await select(page, '#rankings-level', 'bachelor');
   for (const modality of ['online', 'campus']) {
