@@ -10,6 +10,7 @@ const fs = require('node:fs/promises');
 const http = require('node:http');
 const path = require('node:path');
 const {mountOfflineSite} = require('./test-support/offline-site.cjs');
+const {researchConcurrency, runDevicePool} = require('./test-support/browser-device-pool.cjs');
 const Cost = require('./dist/cost-engine.js');
 const costData = require('./dist/data/cost-comparisons.json');
 
@@ -500,6 +501,7 @@ async function reportContent(page, report, {downloads = false, device = 'no-js'}
   const reports = manifest.reports;
   await fixtures(reports);
   if (process.argv.includes('--fixtures-only')) return;
+  const concurrency = researchConcurrency(process.env.RESEARCH_BROWSER_CONCURRENCY);
   const {chromium} = require('playwright');
   await fs.mkdir(OUTPUT, {recursive: true});
   const events = {growth: [], writes: [], remote: [], api: [], downloadRequests: [], serverErrors: []}, errors = [], failures = [];
@@ -507,23 +509,28 @@ async function reportContent(page, report, {downloads = false, device = 'no-js'}
   ORIGIN = downloadServer.origin;
   let browser;
   let journeys = 0;
+  const devices = [
+    ['desktop', {width: 1440, height: 1000}, true],
+    ['tablet', {width: 1024, height: 900}, true],
+    ['phone', {width: 390, height: 844}, true],
+    ['small-phone', {width: 320, height: 844}, true],
+    ['no-js-phone', {width: 390, height: 844}, false]
+  ];
+  const deviceResults = devices.map(([device, viewport, javaScriptEnabled]) => ({device, viewport, javaScriptEnabled, expectedJourneys: reports.length + 1 + (['desktop', 'phone'].includes(device) ? 3 : 0), journeys: 0, contextClosed: false}));
+  const startedAt = performance.now();
   try {
     browser = await chromium.launch({executablePath: process.env.CHROMIUM_PATH || '/usr/bin/chromium', args: ['--no-sandbox']});
-    for (const [device, viewport, javaScriptEnabled] of [
-      ['desktop', {width: 1440, height: 1000}, true],
-      ['tablet', {width: 1024, height: 900}, true],
-      ['phone', {width: 390, height: 844}, true],
-      ['small-phone', {width: 320, height: 844}, true],
-      ['no-js-phone', {width: 390, height: 844}, false]
-    ]) {
-      const context = await browser.newContext({viewport, javaScriptEnabled, serviceWorkers: 'block', acceptDownloads: true});
-      await mount(context, device, events, downloadServer.paths);
-      const page = await context.newPage();
-      if (!javaScriptEnabled) KEYBOARD_PAGES.add(page);
-      page.setDefaultTimeout(15000);
-      page.on('pageerror', error => errors.push({device, message: error.message}));
-      page.on('response', response => {if (response.status() >= 400) failures.push({device, status: response.status(), url: response.url()});});
+    const results = await runDevicePool(devices, async ([device, viewport, javaScriptEnabled], index) => {
+      const result = deviceResults[index], deviceStartedAt = performance.now();
+      let context, page;
       try {
+        context = await browser.newContext({viewport, javaScriptEnabled, serviceWorkers: 'block', acceptDownloads: true});
+        await mount(context, device, events, downloadServer.paths);
+        page = await context.newPage();
+        if (!javaScriptEnabled) KEYBOARD_PAGES.add(page);
+        page.setDefaultTimeout(15000);
+        page.on('pageerror', error => errors.push({device, message: error.message}));
+        page.on('response', response => {if (response.status() >= 400) failures.push({device, status: response.status(), url: response.url()});});
         if (['desktop', 'phone'].includes(device)) {
           for (const [pathname, selector, location] of [
             ['/', 'header[data-ds-header] a[href="/research/"]', 'the public header'],
@@ -544,7 +551,7 @@ async function reportContent(page, report, {downloads = false, device = 'no-js'}
             await activate(page, discovery);
             await page.waitForURL(ORIGIN + '/research/');
             assert.equal(await page.locator('.research-report-card').count(), reports.length);
-            journeys++; console.log(`PASS ${device} research discovery from ${location}`);
+            journeys++; result.journeys++; console.log(`PASS ${device} research discovery from ${location}`);
           }
         }
         await hub(page, reports);
@@ -552,7 +559,7 @@ async function reportContent(page, report, {downloads = false, device = 'no-js'}
         await activate(page, page.getByRole('link', {name: 'How we check the numbers', exact: true}));
         await page.waitForURL(ORIGIN + '/research/methodology/');
         await methodology(page);
-        journeys++; console.log(`PASS ${device} research hub and publication standards`);
+        journeys++; result.journeys++; console.log(`PASS ${device} research hub and publication standards`);
         for (const report of reports) {
           await hub(page, reports);
           await activate(page, page.getByRole('link', {name: report.title, exact: true}));
@@ -564,12 +571,24 @@ async function reportContent(page, report, {downloads = false, device = 'no-js'}
             await page.locator('#chart').scrollIntoViewIfNeeded();
             await page.screenshot({path: path.join(OUTPUT, `${report.slug}-chart-${device}.png`)});
           }
-          journeys++; console.log(`PASS ${device} ${reportPath(report)} citations, dates, native methods, chart, semantic table and data downloads`);
+          journeys++; result.journeys++; console.log(`PASS ${device} ${reportPath(report)} citations, dates, native methods, chart, semantic table and data downloads`);
         }
       } catch (error) {
-        await page.screenshot({path: path.join(OUTPUT, `failure-${device}.png`), fullPage: true}).catch(() => {});
+        if (page) await page.screenshot({path: path.join(OUTPUT, `failure-${device}.png`), fullPage: true}).catch(() => {});
         throw error;
-      } finally { await context.close(); }
+      } finally {
+        try { if (context) { await context.close(); result.contextClosed = true; } }
+        finally { result.durationMs = Math.round(performance.now() - deviceStartedAt); }
+      }
+    }, concurrency);
+    for (const [index, result] of results.entries()) deviceResults[index].status = result.status;
+    const browserDurationMs = Math.round(performance.now() - startedAt);
+    await fs.writeFile(path.join(OUTPUT, 'device-results.json'), JSON.stringify({concurrency, browserDurationMs, devices: deviceResults}, null, 2) + '\n');
+    const rejected = results.filter(result => result.status === 'rejected');
+    if (rejected.length) throw new AggregateError(rejected.map(result => result.reason), 'Research device checks failed after all devices completed.');
+    for (const result of deviceResults) {
+      assert.equal(result.contextClosed, true, result.device + ' closes its context before global verification.');
+      assert.equal(result.journeys, result.expectedJourneys, result.device + ' runs its complete original workload.');
     }
     assert.deepEqual(errors, [], 'Research routes have no JavaScript errors.');
     assert.deepEqual(events.writes, [], 'No unexpected write method is allowed, including non-API URLs.');
@@ -585,7 +604,7 @@ async function reportContent(page, report, {downloads = false, device = 'no-js'}
       assert.deepEqual(Object.keys(event.body).sort(), ['context', 'event'], 'Public page views must not send private records or visitor identifiers.');
       assert.equal(event.body.event, 'landing_view');
     }
-    const summary = {researchJourneys: journeys, reports: reports.length, widths: [1440, 1024, 390, 320], noJavaScript: true, browserErrors: 0, unexpectedWrites: 0, mockedGrowthEvents: events.growth.length, realDownloadRequests: events.downloadRequests.length, screenshots: 'outputs/research/browser'};
+    const summary = {researchJourneys: journeys, reports: reports.length, widths: [1440, 1024, 390, 320], noJavaScript: true, browserErrors: 0, unexpectedWrites: 0, mockedGrowthEvents: events.growth.length, realDownloadRequests: events.downloadRequests.length, screenshots: 'outputs/research/browser', concurrency, browserDurationMs, deviceResults};
     await fs.writeFile(path.join(OUTPUT, 'summary.json'), JSON.stringify(summary, null, 2) + '\n');
     console.log(JSON.stringify(summary));
   } finally {
