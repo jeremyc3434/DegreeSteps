@@ -1,0 +1,73 @@
+# Temporary bridge: only codex/staging-core-proof-pr83; never merge this branch.
+name: Staging Core reuse proof 83
+on:
+  push:
+    branches: [codex/staging-core-proof-pr83]
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: staging-core-proof-pr83
+  cancel-in-progress: false
+jobs:
+  dispatch-staging:
+    if: >-
+      github.repository == 'jeremyc3434/DegreeSteps' &&
+      github.ref == 'refs/heads/codex/staging-core-proof-pr83' &&
+      github.event.head_commit.message == 'Dispatch staging Core reuse proof #83'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    env:
+      EXPECTED_MAIN_SHA: '4e1599da39c372de034a19ab86e45f1a1d1fc0e2'
+    steps:
+      - name: Require exact-main successful Core and dispatch the existing staging workflow once
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PROOF_MODE: ${{ github.event.head_commit.message }}
+        run: |
+          node --input-type=module <<'STAGING_CORE_PROOF'
+          import assert from 'node:assert/strict';
+          const repo='jeremyc3434/DegreeSteps',sha=process.env.EXPECTED_MAIN_SHA;
+          assert.equal(process.env.GITHUB_REPOSITORY,repo);
+          assert.equal(process.env.GITHUB_REF,'refs/heads/codex/staging-core-proof-pr83');
+          assert.equal(process.env.GITHUB_EVENT_NAME,'push');
+          assert.equal(process.env.PROOF_MODE,'Dispatch staging Core reuse proof #83');
+          assert.match(sha||'',/^[a-f0-9]{40}$/);assert(process.env.GH_TOKEN);
+          const dispatch='/actions/workflows/deploy.yml/dispatches';
+          async function api(path,{method='GET',body}={}){
+            assert(path.startsWith('/')&&!path.startsWith('//'));
+            assert(method==='GET'||(method==='POST'&&path===dispatch));
+            const response=await fetch('https://api.github.com/repos/'+repo+path,{method,redirect:'error',signal:AbortSignal.timeout(5000),headers:{Authorization:'Bearer '+process.env.GH_TOKEN,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{})});
+            assert(response.ok,'GitHub metadata or dispatch unavailable');
+            assert(Number(response.headers.get('content-length')||0)<=1024*1024);
+            let size=0;const chunks=[];
+            for await(const chunk of response.body||[]){size+=chunk.byteLength;assert(size<=1024*1024);chunks.push(Buffer.from(chunk));}
+            const text=Buffer.concat(chunks).toString('utf8');return text?JSON.parse(text):null;
+          }
+          async function exactMain(){const ref=await api('/git/ref/heads/main');assert.equal(ref.object.type,'commit');assert.equal(ref.object.sha,sha,'Main moved; refuse a different staging release');}
+          await exactMain();
+          const listed=await api('/actions/workflows/ci.yml/runs?branch=main&event=push&head_sha='+sha+'&per_page=100');
+          assert(Array.isArray(listed.workflow_runs)&&listed.workflow_runs.length>0&&listed.workflow_runs.length<=100&&listed.total_count===listed.workflow_runs.length);
+          for(const run of listed.workflow_runs){
+            assert(Number.isSafeInteger(run.id)&&run.id>0&&Number.isSafeInteger(run.run_number)&&run.run_number>0&&Number.isSafeInteger(run.run_attempt)&&run.run_attempt>0);
+            assert.equal(run.repository.full_name,repo);assert.equal(run.head_repository.full_name,repo);
+            assert.equal(run.head_sha,sha);assert.equal(run.head_branch,'main');assert.equal(run.event,'push');assert.equal(run.path,'.github/workflows/ci.yml');
+          }
+          assert.equal(new Set(listed.workflow_runs.map(run=>run.id)).size,listed.workflow_runs.length);
+          assert.equal(new Set(listed.workflow_runs.map(run=>run.run_number)).size,listed.workflow_runs.length);
+          const [core]=listed.workflow_runs.sort((a,b)=>b.run_number-a.run_number||b.id-a.id);
+          assert.equal(core.status,'completed');assert.equal(core.conclusion,'success','Latest exact-main Core must succeed before this proof');
+          const result=await api('/actions/runs/'+core.id+'/jobs?filter=latest&per_page=100');
+          assert(Array.isArray(result.jobs)&&result.jobs.length<=100&&result.total_count===result.jobs.length);
+          const jobs=result.jobs.filter(job=>job.name==='core');assert.equal(jobs.length,1);
+          const job=jobs[0];assert.equal(job.run_id,core.id);assert.equal(job.head_sha,sha);assert.equal(job.run_attempt,core.run_attempt);assert.equal(job.status,'completed');assert.equal(job.conclusion,'success');
+          for(const name of ['Check tracked source safety','Build and validate generated sources','Run non-browser core tests']){
+            const steps=job.steps.filter(step=>step.name===name);assert.equal(steps.length,1);assert.equal(steps[0].status,'completed');assert.equal(steps[0].conclusion,'success');
+          }
+          const existing=await api('/actions/workflows/deploy.yml/runs?branch=main&event=workflow_dispatch&head_sha='+sha+'&per_page=100');
+          // Run metadata omits workflow inputs: conservatively refuse any exact-head manual Deploy.
+          assert(Array.isArray(existing.workflow_runs));assert.equal(existing.total_count,0);assert.equal(existing.workflow_runs.length,0,'An exact-head Deploy dispatch already exists; inspect it instead');
+          await exactMain();
+          await api(dispatch,{method:'POST',body:{ref:'main',inputs:{target:'staging',course_help_mode:'free-beta',homework_examples:'enabled',homework_cache:'enabled'}}});
+          console.log(JSON.stringify({kind:'staging-core-reuse-proof-dispatch',prNumber:83,expectedMainSha:sha,coreRunUrl:'https://github.com/'+repo+'/actions/runs/'+core.id,target:'staging',workflow:'.github/workflows/deploy.yml'}));
+          STAGING_CORE_PROOF
