@@ -1,0 +1,446 @@
+# Temporary exact-release bridge; never merge this branch.
+name: Publish approved college rankings
+on:
+  push:
+    branches: [codex/approved-rankings-release]
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: approved-rankings-release
+  cancel-in-progress: false
+jobs:
+  dispatch-production:
+    if: >-
+      github.repository == 'jeremyc3434/DegreeSteps' &&
+      github.ref == 'refs/heads/codex/approved-rankings-release' &&
+      github.event.head_commit.message == 'Publish approved college rankings'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    env:
+      EXPECTED_MAIN_SHA: '6836d67177f01b9716dfaa571c43de9ec1e0cfce'
+      REVIEWED_TREE: '69057ecc63aadcecffecd2c676ae5de170a4d8b1'
+      EDITORIAL_RUN: '46439726710'
+      COURSE_RUN: '46439726675'
+      EXPECTED_TREE: '69057ecc63aadcecffecd2c676ae5de170a4d8b1'
+      RELEASE_PR: '85'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ env.EXPECTED_MAIN_SHA }}
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: '24'
+      - name: Verify the actual staged ranking assets before production
+        env:
+          ORIGIN: https://degreesteps-staging.degreesteps-d215df9a.workers.dev
+          RECEIPT_PATH: outputs/rankings/release/staging-rankings-receipt.json
+        run: |
+          cat > "$RUNNER_TEMP/staged-rankings.mjs" <<'STAGED_RANKINGS_SOURCE'
+          /** Approved rankings release proof. Public GETs only; no account, API or student writes. */
+          import assert from 'node:assert/strict';
+          import {readFile, writeFile, mkdir} from 'node:fs/promises';
+          import {resolve, dirname} from 'node:path';
+          import {createHash} from 'node:crypto';
+          import {execFileSync} from 'node:child_process';
+          import {createRequire} from 'node:module';
+          
+          const production = 'https://degreesteps.com';
+          const staging = 'https://degreesteps-staging.degreesteps-d215df9a.workers.dev';
+          const origin = process.env.ORIGIN || production;
+          assert([production, staging].includes(origin), 'Verification origin must be an exact approved DegreeSteps host.');
+          const expectedMain = process.env.EXPECTED_MAIN_SHA;
+          const expectedTree = process.env.EXPECTED_TREE;
+          assert.match(expectedMain || '', /^[a-f0-9]{40}$/, 'Set EXPECTED_MAIN_SHA to the approved merged main commit.');
+          assert.match(expectedTree || '', /^[a-f0-9]{40}$/, 'Set EXPECTED_TREE to the approved source tree.');
+          assert.equal(execFileSync('git', ['rev-parse', 'HEAD'], {encoding:'utf8'}).trim(), expectedMain, 'Checkout must be the approved merged main commit.');
+          assert.equal(execFileSync('git', ['rev-parse', 'HEAD^{tree}'], {encoding:'utf8'}).trim(), expectedTree, 'Checkout must match the reviewed source tree.');
+          // Verify committed assets from the exact reviewed checkout; Deploy already ran
+          // the normal build and release guards. Never select stale local build outputs.
+          const localRoot = resolve('dist');
+          const hash = bytes => createHash('sha256').update(bytes).digest('hex');
+          const receipt = {kind:'college-rankings-release-verification', origin, main:expectedMain, tree:expectedTree, checkedAt:new Date().toISOString(), methods:['GET'], authenticatedRequests:0, accountRequests:0, writes:0, assets:[]};
+          const received = new Map();
+          const pages = ['/rankings/', '/rankings/campus/', '/rankings/military/', '/rankings/methodology/'];
+          const assets = [...pages, '/rankings.js', '/rankings.css', '/rankings-engine.js', '/data/college-rankings.json', '/data/rankings-expansion-priorities.json', '/school.js', '/school.css', '/site-header.js', '/programs.html', '/sitemap.xml', '/data/publication-index.json'];
+          
+          // Exact schema and host rules mirror scripts/check-production-release.mjs.
+          // Community publication can replace only the root sitemap with this index.
+          function sitemapIndex(bytes) {
+            const xml = bytes.toString('utf8'), match = xml.match(/^<\?xml version="1\.0" encoding="UTF-8"\?>\s*<sitemapindex xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">([\s\S]*)<\/sitemapindex>\s*$/);
+            if (!match) return false;
+            const row = /<sitemap>\s*<loc>([^<]+)<\/loc>\s*<\/sitemap>/g, urls = [...match[1].matchAll(row)].map(item => item[1]);
+            if (match[1].replace(row, '').trim() || urls.length < 2 || urls.length > 101 || new Set(urls).size !== urls.length || urls[0] !== production + '/sitemap-site.xml') return false;
+            return urls.slice(1).every(value => {
+              try { const url = new URL(value); return url.origin === production && !url.username && !url.password && !url.hash && url.pathname === '/sitemap-insights.xml' && (!url.search || /^\?cursor=[A-Za-z0-9_-]{1,300}$/.test(url.search)) && url.href === value; }
+              catch { return false; }
+            });
+          }
+          let staticSitemapRoute = '/sitemap.xml';
+          async function exactAsset(route, localFile) {
+            assert(route.startsWith('/') && !route.startsWith('//') && !route.includes('?'), 'Only fixed public asset paths are permitted.');
+            assert(!localFile || route === '/sitemap-site.xml' && localFile === 'sitemap.xml', 'Only the fixed sitemap child may reuse the committed sitemap asset.');
+            const filename = resolve(localRoot, localFile || '.' + route + (route.endsWith('/') ? 'index.html' : ''));
+            assert(filename.startsWith(localRoot + '/'), 'Public asset path must remain inside the build.');
+            const expected = await readFile(filename);
+            const limit = Math.min(32 * 1024 * 1024, Math.max(256 * 1024, expected.length + 65536));
+            assert(expected.length > 0 && expected.length <= limit, 'Expected public asset exceeds its bound.');
+            const response = await fetch(origin + route, {method:'GET', credentials:'omit', redirect:'error', cache:'no-store', signal:AbortSignal.timeout(20000), headers:{'Accept-Encoding':'identity','User-Agent':'DegreeSteps-Approved-Rankings-Verification/1.0 (+https://degreesteps.com)'}});
+            assert.equal(response.status, 200, 'Unexpected public status: ' + route);
+            assert(Number(response.headers.get('content-length') || 0) <= limit, 'Declared public response exceeds its bound: ' + route);
+            const chunks = []; let size = 0;
+            for await (const chunk of response.body || []) { size += chunk.byteLength; assert(size <= limit, 'Public response exceeds its bound: ' + route); chunks.push(Buffer.from(chunk)); }
+            const bytes = Buffer.concat(chunks);
+            const index = route === '/sitemap.xml' && !bytes.equals(expected) && sitemapIndex(bytes);
+            assert(bytes.equals(expected) || index, 'Published asset differs from the approved source: ' + route);
+            if (pages.includes(route) && origin === production) assert(!/\b(?:noindex|nofollow|none)\b/i.test(response.headers.get('x-robots-tag') || ''), 'Published ranking page must be indexable: ' + route);
+            receipt.assets.push({route, status:200, bytes:size, sha256:hash(bytes), expectedSha256:hash(expected), result:index ? 'approved-sitemap-index' : 'exact'});
+            received.set(route, bytes);
+            return {index};
+          }
+          for (const route of assets) {
+            const result = await exactAsset(route);
+            if (result.index) {
+              // Never follow response-supplied links. This fixed child must match the
+              // reviewed static sitemap byte-for-byte before checking ranking coverage.
+              await exactAsset('/sitemap-site.xml', 'sitemap.xml');
+              staticSitemapRoute = '/sitemap-site.xml';
+            }
+          }
+          
+          const data = JSON.parse(received.get('/data/college-rankings.json'));
+          const queue = JSON.parse(received.get('/data/rankings-expansion-priorities.json'));
+          const publication = JSON.parse(received.get('/data/publication-index.json'));
+          assert.equal(data.schools.length, 97, 'The public list contains the approved relevant colleges.');
+          assert.equal(data.summary.schools, 97);
+          assert.equal(data.privateStudentRecordsIncluded, false);
+          assert.equal(data.runtimeAiCalls, false);
+          assert.equal(queue.privateStudentRecordsIncluded, false);
+          assert.equal(queue.runtimeAiCalls, false);
+          assert.equal(queue.automaticApprovals, false);
+          assert.equal(queue.rankingRevision, data.revision);
+          assert.equal(queue.summary.eligibleSchools, 92);
+          assert.equal(queue.priorities.length, 92);
+          assert.equal(publication.privateRecordsIncluded, false);
+          assert.equal(publication.plans.length, 59, 'All approved complete plans remain present.');
+          assert.equal(data.summary.readyTemplates, 59);
+          assert.equal(data.schools.reduce((sum, school) => sum + school.actions.readyTemplates, 0), 59);
+          const ids = new Set(data.schools.map(school => school.id));
+          assert.equal(ids.size, 97, 'College identities remain unique.');
+          const agencies = new Set(['ACCJC','HLC','MSCHE','NECHE','NWCCU','SACSCOC','WSCUC']);
+          const positive = new Set(['reported-active','source-reviewed-institutional']);
+          for (const school of data.schools) {
+            const sources = [...(school.sources || []), ...(data.sources || []).filter(source => school.sourceIds.includes(source.id))];
+            assert(positive.has(school.accreditation?.status), 'Every public college needs positive institutional accreditation evidence.');
+            assert(school.accreditation.agencies.some(agency => agencies.has(agency.code) && positive.has(agency.status)), 'Every public college needs a positive in-scope agency record.');
+            assert(school.accreditation.sourceIds.length && school.accreditation.sourceIds.every(id => sources.some(source => source.id === id && source.kind === 'official')), 'Accreditation must resolve to official evidence.');
+            assert(school.relevance?.reasons.length && school.relevance.sourceIds.every(id => sources.some(source => source.id === id)), 'Every public college needs sourced strategy relevance.');
+            for (const fact of school.facts) assert.notEqual((data.factDefinitions?.[fact.definitionId] || fact).dimension, 'recognition', 'Recognition/outcomes remains unscored.');
+          }
+          const engine = createRequire(import.meta.url)(resolve('dist/rankings-engine.js'));
+          assert(engine.validate(data));
+          const all = engine.rank(data, {level:'any'}).items;
+          assert.equal(all.length, 97);
+          assert(all.every(school => school.generalRating.components.find(component => component.id === 'recognition')?.status === 'unknown'), 'No reputation or outcome score is invented.');
+          for (const route of pages) {
+            const html = received.get(route).toString('utf8');
+            assert(html.includes('rel="canonical" href="' + production + route + '"'), 'Canonical must use the official domain: ' + route);
+            if (origin === production) assert(!/<meta\b[^>]*name=["']robots["'][^>]*content=["'][^"']*\b(?:noindex|nofollow|none)\b/i.test(html), 'Public ranking page must permit indexing: ' + route);
+            assert(received.get(staticSitemapRoute).toString('utf8').includes('<loc>' + production + route + '</loc>'), 'Verified static sitemap must list the ranking page: ' + route);
+          }
+          const html = received.get('/rankings/').toString('utf8');
+          const staticIds = new Set([...html.matchAll(/href="\/school\.html\?school=([^"&]+)"/g)].map(match => decodeURIComponent(match[1])));
+          assert.equal(staticIds.size, 97, 'The static/no-script directory contains exactly the approved public set.');
+          assert([...staticIds].every(id => ids.has(id)), 'No unrelated national-directory school leaks into the static list.');
+          assert(/href=["']\/rankings\/["'][^>]*>Compare colleges</.test(received.get('/programs.html').toString('utf8')), 'The degree finder links students into college comparison.');
+          receipt.result = 'passed';
+          receipt.summary = {listedColleges:97, completePlans:59, expansionPriorities:92, assetsVerified:receipt.assets.length, sitemapMode:staticSitemapRoute === '/sitemap-site.xml' ? 'approved-index-and-exact-static-child' : 'exact-static', sourceRevision:data.revision, positiveInstitutionalAccreditation:97, recognitionScored:false, runtimeAiCalls:false};
+          const output = resolve(process.env.RECEIPT_PATH || 'outputs/rankings/release/production-verification-receipt.json');
+          await mkdir(dirname(output), {recursive:true});
+          await writeFile(output, JSON.stringify(receipt, null, 2) + '\n');
+          console.log(JSON.stringify({kind:receipt.kind, result:receipt.result, origin, main:expectedMain, tree:expectedTree, ...receipt.summary, receiptPath:output}));
+          STAGED_RANKINGS_SOURCE
+          node "$RUNNER_TEMP/staged-rankings.mjs"
+      - name: Verify exact reviewed source, Core, browser QA and staging; dispatch existing production workflow
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node --input-type=module <<'RANKINGS_RELEASE'
+          import assert from 'node:assert/strict';
+          const repo='jeremyc3434/DegreeSteps',sha=process.env.EXPECTED_MAIN_SHA,tree=process.env.REVIEWED_TREE;
+          assert.equal(process.env.GITHUB_REPOSITORY,repo);assert.equal(process.env.GITHUB_REF,'refs/heads/codex/approved-rankings-release');assert.equal(process.env.GITHUB_EVENT_NAME,'push');
+          assert.match(sha,/^[a-f0-9]{40}$/);assert.match(tree,/^[a-f0-9]{40}$/);assert.match(process.env.EDITORIAL_RUN,/^[1-9][0-9]+$/);assert.match(process.env.RELEASE_PR,/^[1-9][0-9]*$/);
+          const dispatch='/actions/workflows/deploy.yml/dispatches';
+          async function api(path,{method='GET',body}={}){
+            assert(path.startsWith('/')&&!path.startsWith('//'));assert(method==='GET'||(method==='POST'&&path===dispatch));
+            const response=await fetch('https://api.github.com/repos/'+repo+path,{method,redirect:'error',signal:AbortSignal.timeout(15000),headers:{Authorization:'Bearer '+process.env.GH_TOKEN,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{})});
+            assert(response.ok,'GitHub metadata or approved dispatch failed');let size=0;const chunks=[];for await(const part of response.body||[]){size+=part.byteLength;assert(size<=4*1024*1024);chunks.push(Buffer.from(part));}const text=Buffer.concat(chunks).toString('utf8');return text?JSON.parse(text):null;
+          }
+          async function exactMain(){const ref=await api('/git/ref/heads/main');assert.equal(ref.object.sha,sha);const commit=await api('/git/commits/'+sha);assert.equal(commit.tree.sha,tree);}
+          async function successfulRun(run,path,event,steps){
+            assert.equal(run.repository.full_name,repo);assert.equal(run.head_repository.full_name,repo);assert.equal(run.path,path);assert.equal(run.event,event);assert.equal(run.status,'completed');assert.equal(run.conclusion,'success');
+            const result=await api('/actions/runs/'+run.id+'/jobs?filter=latest&per_page=100');assert.equal(result.total_count,result.jobs.length);assert(result.jobs.length<=100);
+            for(const name of steps)assert(result.jobs.some(job=>job.conclusion==='success'&&job.steps.some(step=>step.name===name&&step.conclusion==='success')),'Required successful step missing: '+name);
+          }
+          async function latestExact(path,event){const rows=await api('/actions/workflows/'+path+'/runs?branch=main&event='+event+'&head_sha='+sha+'&per_page=100');assert.equal(rows.total_count,rows.workflow_runs.length);assert(rows.workflow_runs.length>0&&rows.workflow_runs.length<=100);for(const r of rows.workflow_runs){assert.equal(r.head_sha,sha);assert.equal(r.head_branch,'main');}return rows.workflow_runs.sort((a,b)=>b.run_number-a.run_number||b.id-a.id)[0];}
+          await exactMain();
+          const pr=await api('/pulls/'+process.env.RELEASE_PR);assert.equal(pr.merged,true);assert.equal(pr.merge_commit_sha,sha);assert.equal(pr.base.ref,'main');
+          const reviewed=await api('/git/commits/'+pr.head.sha);assert.equal(reviewed.tree.sha,tree);
+          const editorial=await api('/actions/runs/'+process.env.EDITORIAL_RUN);await successfulRun(editorial,'.github/workflows/editorial-browser.yml','pull_request',['Check desktop and phone journeys']);assert(editorial.pull_requests.some(p=>p.number===Number(process.env.RELEASE_PR)));const browserSource=await api('/git/commits/'+editorial.head_sha);assert.equal(browserSource.tree.sha,tree);
+          const course=await api('/actions/runs/'+process.env.COURSE_RUN);await successfulRun(course,'.github/workflows/learning-qa.yml','pull_request',['Check private storage, source and billing logic','Check desktop and phone course workflows']);assert(course.pull_requests.some(p=>p.number===Number(process.env.RELEASE_PR)));const courseSource=await api('/git/commits/'+course.head_sha);assert.equal(courseSource.tree.sha,tree);
+          const core=await latestExact('ci.yml','push');await successfulRun(core,'.github/workflows/ci.yml','push',['Check tracked source safety','Build and validate generated sources','Run non-browser core tests']);
+          const staging=await latestExact('deploy.yml','push');await successfulRun(staging,'.github/workflows/deploy.yml','push',['Source safety','Build','Core tests','Deploy Worker','Verify the deployed staging release']);
+          const existing=await api('/actions/workflows/deploy.yml/runs?branch=main&event=workflow_dispatch&head_sha='+sha+'&per_page=100');assert.equal(existing.total_count,0,'An exact-head manual Deploy exists; inspect it before another dispatch');assert.equal(existing.workflow_runs.length,0);
+          await exactMain();await api(dispatch,{method:'POST',body:{ref:'main',inputs:{target:'production',course_help_mode:'free-beta',homework_examples:'enabled',homework_cache:'enabled',data_migration_verified:'true'}}});
+          console.log(JSON.stringify({kind:'approved-college-rankings-production-dispatch',main:sha,tree,pr:Number(process.env.RELEASE_PR),editorial:editorial.html_url,core:core.html_url,staging:staging.html_url,target:'production',courseHelpMode:'free-beta'}));
+          RANKINGS_RELEASE
+
+      - name: Save staged rankings source proof
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: staged-rankings-release-proof
+          path: outputs/rankings/release/staging-rankings-receipt.json
+          if-no-files-found: ignore
+          retention-days: 14
+
+  verify-live:
+    if: >-
+      github.repository == 'jeremyc3434/DegreeSteps' &&
+      github.ref == 'refs/heads/codex/approved-rankings-release' &&
+      github.event.head_commit.message == 'Verify published college rankings'
+    permissions:
+      contents: read
+      actions: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      EXPECTED_MAIN_SHA: '6836d67177f01b9716dfaa571c43de9ec1e0cfce'
+      EXPECTED_TREE: '69057ecc63aadcecffecd2c676ae5de170a4d8b1'
+    steps:
+      - name: Require the successful exact-main production deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat > "$RUNNER_TEMP/rankings-metadata.mjs" <<'RANKINGS_METADATA_SOURCE'
+          import assert from 'node:assert/strict';
+          const repo='jeremyc3434/DegreeSteps',sha=process.env.EXPECTED_MAIN_SHA,tree=process.env.EXPECTED_TREE;
+          assert.equal(process.env.GITHUB_REPOSITORY,repo);assert.equal(process.env.GITHUB_REF,'refs/heads/codex/approved-rankings-release');assert.match(sha,/^[a-f0-9]{40}$/);assert.match(tree,/^[a-f0-9]{40}$/);
+          async function api(path){assert(path.startsWith('/')&&!path.startsWith('//'));const r=await fetch('https://api.github.com/repos/'+repo+path,{method:'GET',redirect:'error',signal:AbortSignal.timeout(15000),headers:{Authorization:'Bearer '+process.env.GH_TOKEN,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'}});assert(r.ok,'GitHub release metadata unavailable');let size=0;const chunks=[];for await(const part of r.body||[]){size+=part.byteLength;assert(size<=4*1024*1024);chunks.push(Buffer.from(part));}return JSON.parse(Buffer.concat(chunks).toString('utf8'));}
+          const ref=await api('/git/ref/heads/main');assert.equal(ref.object.sha,sha);const commit=await api('/git/commits/'+sha);assert.equal(commit.tree.sha,tree);
+          const listed=await api('/actions/workflows/deploy.yml/runs?branch=main&event=workflow_dispatch&head_sha='+sha+'&per_page=100');assert.equal(listed.total_count,listed.workflow_runs.length);assert(listed.workflow_runs.length>0&&listed.workflow_runs.length<=100);for(const r of listed.workflow_runs){assert.equal(r.head_sha,sha);assert.equal(r.path,'.github/workflows/deploy.yml');assert.equal(r.repository.full_name,repo);assert.equal(r.head_branch,'main');assert.equal(r.event,'workflow_dispatch');}
+          const run=listed.workflow_runs.sort((a,b)=>b.run_number-a.run_number||b.id-a.id)[0];assert.equal(run.status,'completed');assert.equal(run.conclusion,'success');
+          const result=await api('/actions/runs/'+run.id+'/jobs?filter=latest&per_page=100');assert.equal(result.total_count,result.jobs.length);const jobs=result.jobs.filter(j=>j.name==='deploy');assert.equal(jobs.length,1);const job=jobs[0];assert.equal(job.head_sha,sha);assert.equal(job.run_attempt,run.run_attempt);assert.equal(job.conclusion,'success');for(const name of ['Production gate','Source safety','Build','Core tests','Deploy Worker','Verify the deployed production release'])assert(job.steps.some(s=>s.name===name&&s.conclusion==='success'),'Missing successful production step: '+name);
+          console.log(JSON.stringify({kind:'approved-rankings-production-metadata',main:sha,tree,run:run.id,job:job.id,url:run.html_url,result:'passed'}));
+          RANKINGS_METADATA_SOURCE
+          node "$RUNNER_TEMP/rankings-metadata.mjs"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ env.EXPECTED_MAIN_SHA }}
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: '24'
+      - name: Verify exact public ranking assets and source semantics
+        run: |
+          cat > "$RUNNER_TEMP/rankings-assets.mjs" <<'RANKINGS_ASSET_SOURCE'
+          /** Approved rankings release proof. Public GETs only; no account, API or student writes. */
+          import assert from 'node:assert/strict';
+          import {readFile, writeFile, mkdir} from 'node:fs/promises';
+          import {resolve, dirname} from 'node:path';
+          import {createHash} from 'node:crypto';
+          import {execFileSync} from 'node:child_process';
+          import {createRequire} from 'node:module';
+          
+          const production = 'https://degreesteps.com';
+          const staging = 'https://degreesteps-staging.degreesteps-d215df9a.workers.dev';
+          const origin = process.env.ORIGIN || production;
+          assert([production, staging].includes(origin), 'Verification origin must be an exact approved DegreeSteps host.');
+          const expectedMain = process.env.EXPECTED_MAIN_SHA;
+          const expectedTree = process.env.EXPECTED_TREE;
+          assert.match(expectedMain || '', /^[a-f0-9]{40}$/, 'Set EXPECTED_MAIN_SHA to the approved merged main commit.');
+          assert.match(expectedTree || '', /^[a-f0-9]{40}$/, 'Set EXPECTED_TREE to the approved source tree.');
+          assert.equal(execFileSync('git', ['rev-parse', 'HEAD'], {encoding:'utf8'}).trim(), expectedMain, 'Checkout must be the approved merged main commit.');
+          assert.equal(execFileSync('git', ['rev-parse', 'HEAD^{tree}'], {encoding:'utf8'}).trim(), expectedTree, 'Checkout must match the reviewed source tree.');
+          // Verify committed assets from the exact reviewed checkout; Deploy already ran
+          // the normal build and release guards. Never select stale local build outputs.
+          const localRoot = resolve('dist');
+          const hash = bytes => createHash('sha256').update(bytes).digest('hex');
+          const receipt = {kind:'college-rankings-release-verification', origin, main:expectedMain, tree:expectedTree, checkedAt:new Date().toISOString(), methods:['GET'], authenticatedRequests:0, accountRequests:0, writes:0, assets:[]};
+          const received = new Map();
+          const pages = ['/rankings/', '/rankings/campus/', '/rankings/military/', '/rankings/methodology/'];
+          const assets = [...pages, '/rankings.js', '/rankings.css', '/rankings-engine.js', '/data/college-rankings.json', '/data/rankings-expansion-priorities.json', '/school.js', '/school.css', '/site-header.js', '/programs.html', '/sitemap.xml', '/data/publication-index.json'];
+          
+          // Exact schema and host rules mirror scripts/check-production-release.mjs.
+          // Community publication can replace only the root sitemap with this index.
+          function sitemapIndex(bytes) {
+            const xml = bytes.toString('utf8'), match = xml.match(/^<\?xml version="1\.0" encoding="UTF-8"\?>\s*<sitemapindex xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">([\s\S]*)<\/sitemapindex>\s*$/);
+            if (!match) return false;
+            const row = /<sitemap>\s*<loc>([^<]+)<\/loc>\s*<\/sitemap>/g, urls = [...match[1].matchAll(row)].map(item => item[1]);
+            if (match[1].replace(row, '').trim() || urls.length < 2 || urls.length > 101 || new Set(urls).size !== urls.length || urls[0] !== production + '/sitemap-site.xml') return false;
+            return urls.slice(1).every(value => {
+              try { const url = new URL(value); return url.origin === production && !url.username && !url.password && !url.hash && url.pathname === '/sitemap-insights.xml' && (!url.search || /^\?cursor=[A-Za-z0-9_-]{1,300}$/.test(url.search)) && url.href === value; }
+              catch { return false; }
+            });
+          }
+          let staticSitemapRoute = '/sitemap.xml';
+          async function exactAsset(route, localFile) {
+            assert(route.startsWith('/') && !route.startsWith('//') && !route.includes('?'), 'Only fixed public asset paths are permitted.');
+            assert(!localFile || route === '/sitemap-site.xml' && localFile === 'sitemap.xml', 'Only the fixed sitemap child may reuse the committed sitemap asset.');
+            const filename = resolve(localRoot, localFile || '.' + route + (route.endsWith('/') ? 'index.html' : ''));
+            assert(filename.startsWith(localRoot + '/'), 'Public asset path must remain inside the build.');
+            const expected = await readFile(filename);
+            const limit = Math.min(32 * 1024 * 1024, Math.max(256 * 1024, expected.length + 65536));
+            assert(expected.length > 0 && expected.length <= limit, 'Expected public asset exceeds its bound.');
+            const response = await fetch(origin + route, {method:'GET', credentials:'omit', redirect:'error', cache:'no-store', signal:AbortSignal.timeout(20000), headers:{'Accept-Encoding':'identity','User-Agent':'DegreeSteps-Approved-Rankings-Verification/1.0 (+https://degreesteps.com)'}});
+            assert.equal(response.status, 200, 'Unexpected public status: ' + route);
+            assert(Number(response.headers.get('content-length') || 0) <= limit, 'Declared public response exceeds its bound: ' + route);
+            const chunks = []; let size = 0;
+            for await (const chunk of response.body || []) { size += chunk.byteLength; assert(size <= limit, 'Public response exceeds its bound: ' + route); chunks.push(Buffer.from(chunk)); }
+            const bytes = Buffer.concat(chunks);
+            const index = route === '/sitemap.xml' && !bytes.equals(expected) && sitemapIndex(bytes);
+            assert(bytes.equals(expected) || index, 'Published asset differs from the approved source: ' + route);
+            if (pages.includes(route) && origin === production) assert(!/\b(?:noindex|nofollow|none)\b/i.test(response.headers.get('x-robots-tag') || ''), 'Published ranking page must be indexable: ' + route);
+            receipt.assets.push({route, status:200, bytes:size, sha256:hash(bytes), expectedSha256:hash(expected), result:index ? 'approved-sitemap-index' : 'exact'});
+            received.set(route, bytes);
+            return {index};
+          }
+          for (const route of assets) {
+            const result = await exactAsset(route);
+            if (result.index) {
+              // Never follow response-supplied links. This fixed child must match the
+              // reviewed static sitemap byte-for-byte before checking ranking coverage.
+              await exactAsset('/sitemap-site.xml', 'sitemap.xml');
+              staticSitemapRoute = '/sitemap-site.xml';
+            }
+          }
+          
+          const data = JSON.parse(received.get('/data/college-rankings.json'));
+          const queue = JSON.parse(received.get('/data/rankings-expansion-priorities.json'));
+          const publication = JSON.parse(received.get('/data/publication-index.json'));
+          assert.equal(data.schools.length, 97, 'The public list contains the approved relevant colleges.');
+          assert.equal(data.summary.schools, 97);
+          assert.equal(data.privateStudentRecordsIncluded, false);
+          assert.equal(data.runtimeAiCalls, false);
+          assert.equal(queue.privateStudentRecordsIncluded, false);
+          assert.equal(queue.runtimeAiCalls, false);
+          assert.equal(queue.automaticApprovals, false);
+          assert.equal(queue.rankingRevision, data.revision);
+          assert.equal(queue.summary.eligibleSchools, 92);
+          assert.equal(queue.priorities.length, 92);
+          assert.equal(publication.privateRecordsIncluded, false);
+          assert.equal(publication.plans.length, 59, 'All approved complete plans remain present.');
+          assert.equal(data.summary.readyTemplates, 59);
+          assert.equal(data.schools.reduce((sum, school) => sum + school.actions.readyTemplates, 0), 59);
+          const ids = new Set(data.schools.map(school => school.id));
+          assert.equal(ids.size, 97, 'College identities remain unique.');
+          const agencies = new Set(['ACCJC','HLC','MSCHE','NECHE','NWCCU','SACSCOC','WSCUC']);
+          const positive = new Set(['reported-active','source-reviewed-institutional']);
+          for (const school of data.schools) {
+            const sources = [...(school.sources || []), ...(data.sources || []).filter(source => school.sourceIds.includes(source.id))];
+            assert(positive.has(school.accreditation?.status), 'Every public college needs positive institutional accreditation evidence.');
+            assert(school.accreditation.agencies.some(agency => agencies.has(agency.code) && positive.has(agency.status)), 'Every public college needs a positive in-scope agency record.');
+            assert(school.accreditation.sourceIds.length && school.accreditation.sourceIds.every(id => sources.some(source => source.id === id && source.kind === 'official')), 'Accreditation must resolve to official evidence.');
+            assert(school.relevance?.reasons.length && school.relevance.sourceIds.every(id => sources.some(source => source.id === id)), 'Every public college needs sourced strategy relevance.');
+            for (const fact of school.facts) assert.notEqual((data.factDefinitions?.[fact.definitionId] || fact).dimension, 'recognition', 'Recognition/outcomes remains unscored.');
+          }
+          const engine = createRequire(import.meta.url)(resolve('dist/rankings-engine.js'));
+          assert(engine.validate(data));
+          const all = engine.rank(data, {level:'any'}).items;
+          assert.equal(all.length, 97);
+          assert(all.every(school => school.generalRating.components.find(component => component.id === 'recognition')?.status === 'unknown'), 'No reputation or outcome score is invented.');
+          for (const route of pages) {
+            const html = received.get(route).toString('utf8');
+            assert(html.includes('rel="canonical" href="' + production + route + '"'), 'Canonical must use the official domain: ' + route);
+            if (origin === production) assert(!/<meta\b[^>]*name=["']robots["'][^>]*content=["'][^"']*\b(?:noindex|nofollow|none)\b/i.test(html), 'Public ranking page must permit indexing: ' + route);
+            assert(received.get(staticSitemapRoute).toString('utf8').includes('<loc>' + production + route + '</loc>'), 'Verified static sitemap must list the ranking page: ' + route);
+          }
+          const html = received.get('/rankings/').toString('utf8');
+          const staticIds = new Set([...html.matchAll(/href="\/school\.html\?school=([^"&]+)"/g)].map(match => decodeURIComponent(match[1])));
+          assert.equal(staticIds.size, 97, 'The static/no-script directory contains exactly the approved public set.');
+          assert([...staticIds].every(id => ids.has(id)), 'No unrelated national-directory school leaks into the static list.');
+          assert(/href=["']\/rankings\/["'][^>]*>Compare colleges</.test(received.get('/programs.html').toString('utf8')), 'The degree finder links students into college comparison.');
+          receipt.result = 'passed';
+          receipt.summary = {listedColleges:97, completePlans:59, expansionPriorities:92, assetsVerified:receipt.assets.length, sitemapMode:staticSitemapRoute === '/sitemap-site.xml' ? 'approved-index-and-exact-static-child' : 'exact-static', sourceRevision:data.revision, positiveInstitutionalAccreditation:97, recognitionScored:false, runtimeAiCalls:false};
+          const output = resolve(process.env.RECEIPT_PATH || 'outputs/rankings/release/production-verification-receipt.json');
+          await mkdir(dirname(output), {recursive:true});
+          await writeFile(output, JSON.stringify(receipt, null, 2) + '\n');
+          console.log(JSON.stringify({kind:receipt.kind, result:receipt.result, origin, main:expectedMain, tree:expectedTree, ...receipt.summary, receiptPath:output}));
+          RANKINGS_ASSET_SOURCE
+          node "$RUNNER_TEMP/rankings-assets.mjs"
+      - name: Verify existing anonymous free-beta configuration
+        run: |
+          cat > "$RUNNER_TEMP/rankings-beta.mjs" <<'RANKINGS_BETA_SOURCE'
+          import assert from 'node:assert/strict';
+          const origin='https://degreesteps.com';
+          async function get(route){assert(['/api/learning/status','/api/learning/billing/status'].includes(route));const response=await fetch(origin+route,{method:'GET',redirect:'error',credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(20000)});assert.equal(response.status,200);let size=0;const chunks=[];for await(const part of response.body||[]){size+=part.byteLength;assert(size<=128*1024);chunks.push(Buffer.from(part));}return JSON.parse(Buffer.concat(chunks).toString('utf8'));}
+          const learning=await get('/api/learning/status');assert.equal(learning.enabled,true);assert.equal(learning.signedIn,false);assert.equal(learning.user,null);assert.equal(learning.paperExportsEnabled,false);assert.equal(learning.homework.examplesEnabled,true);assert.equal(learning.homework.cacheEnabled,true);
+          const billing=await get('/api/learning/billing/status');assert.equal(billing.enabled,true);assert.equal(billing.paymentsEnabled,false);assert.equal(billing.pilotEnabled,true);assert.equal(billing.usage,null);
+          console.log(JSON.stringify({kind:'rankings-existing-free-beta',result:'passed',anonymousPublicConfigurationGets:2,authenticatedRequests:0,accountRecordReads:0,writes:0,pilotEnabled:true,paymentsEnabled:false,paperExportsEnabled:false,homeworkExamples:true,homeworkCache:true}));
+          RANKINGS_BETA_SOURCE
+          node "$RUNNER_TEMP/rankings-beta.mjs"
+      - name: Install isolated browser verification dependency
+        run: npm install --prefix "$RUNNER_TEMP/rankings-live-browser" --ignore-scripts --no-audit --no-fund playwright@1.62.1
+      - name: Verify the live rankings on desktop and phones without student writes
+        env:
+          NODE_PATH: ${{ runner.temp }}/rankings-live-browser/node_modules
+        run: |
+          export CHROMIUM_PATH="$(command -v google-chrome)"
+          test -n "$CHROMIUM_PATH"
+          cat > "$RUNNER_TEMP/rankings-browser.cjs" <<'RANKINGS_BROWSER_SOURCE'
+          'use strict';
+          const assert=require('node:assert/strict'),fs=require('node:fs/promises'),path=require('node:path');
+          const {chromium}=require('playwright');
+          const origin='https://degreesteps.com';
+          (async()=>{
+           const out=path.resolve('outputs/rankings/release/live');await fs.mkdir(out,{recursive:true});
+           const counts={publicGets:0,blockedWrites:0,mockedAPIs:0,externalRequests:0},results=[];
+           const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/google-chrome',headless:true,args:['--no-sandbox']});
+           try{
+            for(const [name,width,height] of [['desktop',1440,1024],['phone',390,1000],['small-phone',320,900]]){
+             const context=await browser.newContext({viewport:{width,height},serviceWorkers:'block'});
+             await context.route('**/*',async route=>{
+              const req=route.request(),url=new URL(req.url());
+              if(url.origin!==origin){counts.externalRequests++;return route.abort('blockedbyclient');}
+              if(!['GET','HEAD'].includes(req.method())){counts.blockedWrites++;return route.fulfill({status:202,json:{accepted:true}});}
+              if(url.pathname.startsWith('/api/')){counts.mockedAPIs++;return route.fulfill({json:{configured:false,user:null,authConfigured:false,providers:{google:false,email:false}}});}
+              counts.publicGets++;return route.continue();
+             });
+             const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
+             async function navigate(route){const response=await page.goto(origin+route,{waitUntil:'domcontentloaded'});assert.equal(response.status(),200);await page.locator('[data-rankings-ready="true"]').waitFor();assert.equal(await page.locator('#rankings-results [data-school-id]').count(),12);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);}
+             await navigate('/rankings/');
+             assert.equal((await page.locator('[data-rankings-total]').innerText()).replaceAll(',',''),'97');
+             const wgu=page.locator('[data-school-id="wgu"]');assert.match(await wgu.innerText(),/Program-specific transfer limits/);assert.doesNotMatch(await wgu.innerText(),/32 of 120/);
+             await wgu.scrollIntoViewIfNeeded();await page.screenshot({path:path.join(out,name+'.png')});
+             const buttons=page.locator('#rankings-results [data-compare-id]');for(let i=0;i<3;i++)await buttons.nth(i).click();
+             const open=page.locator('[data-open-comparison]');await open.click();const dialog=page.locator('#rankings-comparison');await dialog.waitFor({state:'visible'});assert.equal(await dialog.locator('thead th').count(),4);await page.keyboard.press('Escape');await dialog.waitFor({state:'hidden'});
+             await navigate('/rankings/military/');assert.equal(await page.locator('[data-rankings-root]').getAttribute('data-rankings-view'),'military');assert.match(await page.locator('#rankings-results').innerText(),/Support rating/);
+             await navigate('/rankings/campus/');assert.equal(await page.locator('[data-rankings-root]').getAttribute('data-rankings-view'),'campus');assert.deepEqual(errors,[]);
+             results.push({device:name,width,listedColleges:97,views:['general','military','campus'],comparison:'passed',responsive:'passed',browserErrors:0});await context.close();
+            }
+           }finally{await browser.close();}
+           assert.equal(counts.externalRequests,0);
+           const receipt={kind:'published-rankings-browser',result:'passed',origin,main:process.env.EXPECTED_MAIN_SHA,checkedAt:new Date().toISOString(),serverWrites:0,accountReads:0,authenticatedRequests:0,counts,devices:results};await fs.writeFile(path.join(out,'receipt.json'),JSON.stringify(receipt,null,2)+'\n');console.log(JSON.stringify(receipt));
+          })().catch(e=>{console.error(e);process.exitCode=1;});
+          RANKINGS_BROWSER_SOURCE
+          node "$RUNNER_TEMP/rankings-browser.cjs"
+      - name: Emit bounded public PNG previews
+        run: |
+          python - <<'RANKINGS_PNG'
+          import json,base64,pathlib
+          for name in ['desktop','phone']:
+              p=pathlib.Path('outputs/rankings/release/live')/(name+'.png')
+              assert p.is_file() and 0<p.stat().st_size<=500000
+              raw=p.read_bytes();assert raw.startswith(b'\x89PNG\r\n\x1a\n')
+              value=base64.b64encode(raw).decode('ascii');parts=[value[i:i+12000] for i in range(0,len(value),12000)]
+              for i,part in enumerate(parts):print(json.dumps({'kind':'rankings-public-preview','name':name,'part':i,'total':len(parts),'data':part},separators=(',',':')))
+          RANKINGS_PNG
+      - name: Save live verification receipts and screenshots
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rankings-live-verification
+          path: outputs/rankings/release
+          if-no-files-found: ignore
+          retention-days: 14
