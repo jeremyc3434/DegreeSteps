@@ -19,6 +19,7 @@ import assert from 'node:assert/strict';
 import {stringifyKit,slug,isMain,root,list} from './pathway-factory/lib.mjs';
 import {loadStudyExpansion,applyStudyExpansion,studyIdentityMatchesReceivingLabel} from './wgu-study-expansion.mjs';
 import {applyReviewedResidency} from './wgu-current-ledger-residency.mjs';
+import {retainedSophiaMatchesReceivingLabel} from './sophia-retained-identity-reuse.mjs';
 
 export const REVIEW={id:'wgu-current-agreement-ledgers-2026-11-23',checkedOn:'2026-11-23',reviewer:'Claude (pathway factory)'};
 const API='https://marketing-api-gateway.wgu.edu/partner/v1/public/';
@@ -199,7 +200,7 @@ export async function buildPrograms({check=false,configs=PROGRAMS,review=REVIEW,
         if(!expression.executableAsSingleCourse){cov.multiSourceRequirementsHeld.push({receivingCode:receiving.code,partnerCourse:clean(mapping.partnerCourse),reason:'The award requires several original source courses; no single course can satisfy the complete receiving requirement.'});continue;}
         for(const code of expression.codes){
           if(!usable(identity(provider,code))){cov.held.add(code);continue;}
-          if(provider==='Study.com'&&!studyIdentityMatchesReceivingLabel(identity(provider,code),mapping.partnerCourse,code)){
+          if(provider==='Study.com'&&!studyIdentityMatchesReceivingLabel(identity(provider,code),mapping.partnerCourse,code)||provider==='Sophia'&&!retainedSophiaMatchesReceivingLabel(identity(provider,code),mapping.partnerCourse,code)){
             cov.held.add(code);cov.sourceIdentityConflictsHeld.push({receivingCode:receiving.code,sourceCode:code,partnerCourse:clean(mapping.partnerCourse),independentProviderCourse:identity(provider,code).providerCourseCode||identity(provider,code).title,reason:'The university row names a different provider course than the independently verified identifier. No correction or equivalency is inferred.'});continue;
           }
           cov.selectable.add(code);cov.selectableReceivingPlacements++;

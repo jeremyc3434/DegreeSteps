@@ -12,7 +12,8 @@ const require=createRequire(import.meta.url),Planner=require('./dist/planner.js'
 const read=async path=>JSON.parse(await readFile(path,'utf8'));
 
 test('independent provider review preserves source units, current issuer evidence and dated recommendation facts',async()=>{
-  const review=await loadDataAnalyticsIdentities();assert.equal(review.bundle.courses.length,18);
+  const review=await loadDataAnalyticsIdentities();assert.equal(review.bundle.courses.length,20);
+  assert.deepEqual(review.bundle.courses.filter(course=>['SOPH-0009','SOPH-0024'].includes(course.code)).map(course=>[course.code,course.courseVersion,course.sourceCredits,course.sourceCreditSystem]),[['SOPH-0009',5,3,'semester'],['SOPH-0024',5,3,'semester']]);
   assert.deepEqual(review.packet.courses.map(course=>[course.code,course.sourceCredits,course.sourceCreditSystem,course.sourceUpper]),[['SDCM-0210',3,'semester',false],['SDCM-0218',3,'semester',false],['SOPH-0062',3,'semester',false]]);
   for(const course of review.packet.courses){assert(!Object.hasOwn(course,'credits'));assert(!Object.hasOwn(course,'courseVersion'));assert(!Object.hasOwn(course,'recommendationEnd'));}
   for(const source of review.packet.sources.filter(source=>source.captureMethod==='native-public-web-rendered-extract')){assert.equal(source.rawBodyCaptured,false);assert(!Object.hasOwn(source,'status'));}

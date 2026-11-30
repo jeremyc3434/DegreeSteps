@@ -1,12 +1,13 @@
 {
   "version": 1,
-  "id": "wgu-sophia-independent-provider-identities-20261120",
+  "id": "wgu-sophia-independent-provider-identities-20261129",
   "provider": "Sophia",
-  "checkedOn": "2026-11-20",
+  "checkedOn": "2026-11-24",
   "scope": "Global independent provider identities. Original source credit quantities, identifiers, recommendation periods and current offering evidence only; no WGU or other receiving-school award is inherited.",
   "notes": [
     "No course was admitted merely because a receiving award was published.",
-    "Other approved Sophia source codes still require independent issuer-identity research; this bundle does not claim exhaustive Sophia coverage."
+    "Other approved Sophia source codes still require independent issuer-identity research; this bundle does not claim exhaustive Sophia coverage.",
+    "The two added identities reuse exact retained issuer captures. Their original review and retrieval dates remain unchanged; no new origin fetch is claimed."
   ],
   "sources": [
     {
@@ -140,6 +141,75 @@
       ],
       "provider": "Sophia",
       "originalSourceId": "gcu-soph-0086-ace-2026-11-19"
+    },
+    {
+      "id": "wgu-global-sophia--liberty-core-soph-0009-current-ace-2026-11-24",
+      "kind": "ace",
+      "provider": "Sophia",
+      "title": "ACE SOPH-0009 version 5 exact source identity and recommendation period",
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=fa4aa190-e3df-ef11-8eea-6045bd043849&oid=76099b28-9016-e811-810f-5065f38bf0e1&org=SOPHIA+Learning%2C+LLC",
+      "checkedOn": "2026-11-24",
+      "retrievedOn": "2026-11-24",
+      "retrieval": "Exact ACE course body independently reviewed from the bound normalized capture; source retrieval time is retained separately from local review date.",
+      "roles": [
+        "provider-identity"
+      ],
+      "scope": "Original provider identity, version, lower-division semester quantity, minimum passing score and exact current recommendation period; receiving awards remain separate.",
+      "capture": "content/source-captures/8de97c3ee2bad27a.txt",
+      "captureMetadataPath": "content/source-captures/8de97c3ee2bad27a.json",
+      "sha256": "8de97c3ee2bad27ac4c51e1555635f0c7761995810599f73f7b38e585fb10593",
+      "sourceContentHash": "sha256:8de97c3ee2bad27ac4c51e1555635f0c7761995810599f73f7b38e585fb10593",
+      "courseCodes": [
+        "SOPH-0009",
+        "COMM1005 (formerly VisComm1001)"
+      ],
+      "originalSourceId": "liberty-core-soph-0009-current-ace-2026-11-24"
+    },
+    {
+      "id": "wgu-global-sophia--liberty-core-soph-0024-current-ace-2026-11-24",
+      "kind": "ace",
+      "provider": "Sophia",
+      "title": "ACE SOPH-0024 version 5 exact source identity and recommendation period",
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2C+LLC&cid=00952ba0-0a23-f111-8341-000d3a3063b4&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+      "checkedOn": "2026-11-24",
+      "retrievedOn": "2026-11-20",
+      "retrieval": "Exact ACE course body independently reviewed from the bound normalized capture; source retrieval time is retained separately from local review date.",
+      "roles": [
+        "provider-identity"
+      ],
+      "scope": "Original provider identity, version, lower-division semester quantity, minimum passing score and exact current recommendation period; receiving awards remain separate.",
+      "capture": "content/source-captures/fab9edb38527cfd3.txt",
+      "captureMetadataPath": "content/source-captures/fab9edb38527cfd3.json",
+      "sha256": "fab9edb38527cfd30462b5ba8d94d1cde2e5473943e10607a195e7ac3b2db821",
+      "sourceContentHash": "sha256:fab9edb38527cfd30462b5ba8d94d1cde2e5473943e10607a195e7ac3b2db821",
+      "courseCodes": [
+        "SOPH-0024",
+        "COMM1002"
+      ],
+      "originalSourceId": "liberty-core-soph-0024-current-ace-2026-11-24"
+    },
+    {
+      "id": "wgu-global-sophia--liberty-core-soph-0024-current-syllabus-2026-11-24",
+      "kind": "provider",
+      "provider": "Sophia",
+      "title": "Sophia Public Speaking provider-linked current syllabus",
+      "url": "https://cdn2.sophia.org/spcc_courses/362/syllabus_pdf/2b6d8d5b16810ac0394e4e3882ae9ec0.pdf",
+      "checkedOn": "2026-11-24",
+      "retrievedOn": "2026-11-20",
+      "retrieval": "Existing normalized provider-linked syllabus capture independently reviewed locally; original capture time is retained.",
+      "roles": [
+        "provider-identity"
+      ],
+      "scope": "Exact provider code, ACE ID, original 3 lower-division semester credits and minimum passing score; source effective wording does not infer an ACE end date.",
+      "capture": "content/source-captures/e2b56e57bb4bbf64.txt",
+      "captureMetadataPath": "content/source-captures/e2b56e57bb4bbf64.json",
+      "sha256": "e2b56e57bb4bbf64f34e661648747502e8c13a35d24d7f694aa02dc3ee1905cb",
+      "sourceContentHash": "sha256:e2b56e57bb4bbf64f34e661648747502e8c13a35d24d7f694aa02dc3ee1905cb",
+      "courseCodes": [
+        "SOPH-0024",
+        "COMM1002"
+      ],
+      "originalSourceId": "liberty-core-soph-0024-current-syllabus-2026-11-24"
     },
     {
       "id": "wgu-global-sophia--soph-0006-current-ace-2026-11-18",
@@ -786,6 +856,44 @@
     },
     {
       "provider": "Sophia",
+      "title": "Visual Communications",
+      "code": "SOPH-0009",
+      "aceId": "SOPH-0009",
+      "providerCourseCode": "COMM1005 (formerly VisComm1001)",
+      "codeAliases": [
+        "COMM1005",
+        "VisComm1001"
+      ],
+      "sourceCredits": 3,
+      "sourceCreditSystem": "semester",
+      "sourceUpper": false,
+      "creditOrigin": "alternative",
+      "sourceType": "alternative",
+      "url": "https://www.sophia.org/online-courses/english-and-communication/visual-communications/",
+      "identitySourceIds": [
+        "wgu-global-sophia--liberty-core-soph-0009-current-ace-2026-11-24"
+      ],
+      "sourceCreditStatus": "verified",
+      "sourceCreditVerification": {
+        "credits": 3,
+        "creditSystem": "semester",
+        "sourceIds": [
+          "wgu-global-sophia--liberty-core-soph-0009-current-ace-2026-11-24"
+        ]
+      },
+      "sourceCreditBasis": "Exact original Sophia/ACE identity and semester quantity from independently reviewed provider or accreditor records; receiving-school mappings are excluded.",
+      "courseVersion": 5,
+      "recommendationStart": "2025-05-01",
+      "recommendationEnd": "2028-04-30",
+      "recommendationPeriodSourceIds": [
+        "wgu-global-sophia--liberty-core-soph-0009-current-ace-2026-11-24"
+      ],
+      "identityCheckedOn": "2026-11-24",
+      "identityReviewId": "liberty-core-sophia-identities-2026-11-24",
+      "providerCoursePassingPercent": 70
+    },
+    {
+      "provider": "Sophia",
       "title": "Microeconomics",
       "code": "SOPH-0011",
       "aceId": "SOPH-0011",
@@ -1032,6 +1140,45 @@
       "identityReviewId": "sophia-liberty-baseline-identities-2026-11-18",
       "providerCoursePassingPercent": 70,
       "providerCourseEffectiveDates": "July 2026 - Present"
+    },
+    {
+      "provider": "Sophia",
+      "title": "Public Speaking",
+      "code": "SOPH-0024",
+      "aceId": "SOPH-0024",
+      "providerCourseCode": "COMM1002",
+      "codeAliases": [
+        "COMM1002"
+      ],
+      "sourceCredits": 3,
+      "sourceCreditSystem": "semester",
+      "sourceUpper": false,
+      "creditOrigin": "alternative",
+      "sourceType": "alternative",
+      "url": "https://www.sophia.org/online-courses/english-and-communication/public-speaking/",
+      "identitySourceIds": [
+        "wgu-global-sophia--liberty-core-soph-0024-current-ace-2026-11-24",
+        "wgu-global-sophia--liberty-core-soph-0024-current-syllabus-2026-11-24"
+      ],
+      "sourceCreditStatus": "verified",
+      "sourceCreditVerification": {
+        "credits": 3,
+        "creditSystem": "semester",
+        "sourceIds": [
+          "wgu-global-sophia--liberty-core-soph-0024-current-ace-2026-11-24",
+          "wgu-global-sophia--liberty-core-soph-0024-current-syllabus-2026-11-24"
+        ]
+      },
+      "sourceCreditBasis": "Exact original Sophia/ACE identity and semester quantity from independently reviewed provider or accreditor records; receiving-school mappings are excluded.",
+      "courseVersion": 5,
+      "recommendationStart": "2026-08-01",
+      "recommendationEnd": "2029-07-31",
+      "recommendationPeriodSourceIds": [
+        "wgu-global-sophia--liberty-core-soph-0024-current-ace-2026-11-24"
+      ],
+      "identityCheckedOn": "2026-11-24",
+      "identityReviewId": "liberty-core-sophia-identities-2026-11-24",
+      "providerCoursePassingPercent": 70
     },
     {
       "provider": "Sophia",
@@ -1459,7 +1606,8 @@
   ],
   "inputFingerprints": {
     "liberty": "2079abe63ddfe8c282304c52efe4031c5829bce878a47063fff6f37d725aad98",
-    "gcu": "23816bba498659c8bb30d56c2d02313938ff4491b18caf82e9da1152ce55bae1"
+    "gcu": "23816bba498659c8bb30d56c2d02313938ff4491b18caf82e9da1152ce55bae1",
+    "core": "90da8fcdd516acd138685facea471576b6080ecd41f5077dcd07ae734f26e0e1"
   },
   "studentCreditsAwarded": 0,
   "publicationDecisionsMade": 0

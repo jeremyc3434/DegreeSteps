@@ -63,6 +63,7 @@ execFileSync(process.execPath,[resolve(root,'scripts/wgu-agreement-ledgers.mjs')
 for(const script of ['wgu-promote-sophia-identities.mjs','wgu-data-analytics-identities.mjs','wgu-data-analytics.mjs','wgu-cloud-network.mjs']){
   execFileSync(process.execPath,[resolve(root,'scripts',script),'--check'],{cwd:root,stdio:['ignore','ignore','inherit']});
 }
+execFileSync(process.execPath,[resolve(root,'scripts/wgu-sophia-retained-receiving-review.mjs'),'--check'],{cwd:root,stdio:['ignore','ignore','inherit']});
 execFileSync(process.execPath,[resolve(root,'scripts/wgu-mba-family.mjs'),'--check'],{cwd:root,stdio:['ignore','ignore','inherit']});
 execFileSync(process.execPath,[resolve(root,'scripts/wgu-current-ledger-residency.mjs'),'--check'],{cwd:root,stdio:['ignore','ignore','inherit']});
 // Pathway Factory: published school kits (content/pathway-kits/*/school.json "publish") are the source of their content/curricula documents.
