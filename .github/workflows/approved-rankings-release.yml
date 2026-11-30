@@ -395,14 +395,14 @@ jobs:
           const origin='https://degreesteps.com';
           (async()=>{
            const out=path.resolve('outputs/rankings/release/live');await fs.mkdir(out,{recursive:true});
-           const counts={publicGets:0,blockedWrites:0,mockedAPIs:0,externalRequests:0},results=[];
+           const counts={publicGets:0,blockedWrites:0,mockedAPIs:0,externalRequests:0,blockedAnalytics:0,unexpectedExternal:[]},results=[];
            const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/google-chrome',headless:true,args:['--no-sandbox']});
            try{
             for(const [name,width,height] of [['desktop',1440,1024],['phone',390,1000],['small-phone',320,900]]){
              const context=await browser.newContext({viewport:{width,height},serviceWorkers:'block'});
              await context.route('**/*',async route=>{
               const req=route.request(),url=new URL(req.url());
-              if(url.origin!==origin){counts.externalRequests++;return route.abort('blockedbyclient');}
+              if(url.origin!==origin){counts.externalRequests++;const expected=req.method()==='GET'&&url.hostname==='static.cloudflareinsights.com'&&url.pathname.startsWith('/beacon.min.js');if(expected)counts.blockedAnalytics++;else counts.unexpectedExternal.push({host:url.hostname,path:url.pathname,method:req.method(),type:req.resourceType()});return route.abort('blockedbyclient');}
               if(!['GET','HEAD'].includes(req.method())){counts.blockedWrites++;return route.fulfill({status:202,json:{accepted:true}});}
               if(url.pathname.startsWith('/api/')){counts.mockedAPIs++;return route.fulfill({json:{configured:false,user:null,authConfigured:false,providers:{google:false,email:false}}});}
               counts.publicGets++;return route.continue();
@@ -420,7 +420,7 @@ jobs:
              results.push({device:name,width,listedColleges:97,views:['general','military','campus'],comparison:'passed',responsive:'passed',browserErrors:0});await context.close();
             }
            }finally{await browser.close();}
-           assert.equal(counts.externalRequests,0);
+           assert.deepEqual(counts.unexpectedExternal,[],'Unexpected external requests: '+JSON.stringify(counts.unexpectedExternal));
            const receipt={kind:'published-rankings-browser',result:'passed',origin,main:process.env.EXPECTED_MAIN_SHA,checkedAt:new Date().toISOString(),serverWrites:0,accountReads:0,authenticatedRequests:0,counts,devices:results};await fs.writeFile(path.join(out,'receipt.json'),JSON.stringify(receipt,null,2)+'\n');console.log(JSON.stringify(receipt));
           })().catch(e=>{console.error(e);process.exitCode=1;});
           RANKINGS_BROWSER_SOURCE
