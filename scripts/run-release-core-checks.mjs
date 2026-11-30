@@ -11,7 +11,8 @@ const positive=value=>Number.isSafeInteger(value)&&value>0;
 export async function runReleaseCoreChecks({env=process.env,fetchImpl=globalThis.fetch,spawnImpl=spawn,log=console.log}={}){
  const head=env.GITHUB_SHA;
  const trusted=env.GITHUB_ACTIONS==='true'&&env.GITHUB_REPOSITORY===repo&&env.GITHUB_REF==='refs/heads/main'&&
-  ['push','workflow_dispatch'].includes(env.GITHUB_EVENT_NAME)&&/^[a-f0-9]{40}$/.test(head||'')&&env.GH_TOKEN;
+  ['push','workflow_dispatch'].includes(env.GITHUB_EVENT_NAME)&&/^[a-f0-9]{40}$/.test(head||'')&&env.GH_TOKEN&&
+  env.SCHOOL_INQUIRIES_ENABLED!=='1'&&env.PLAN_REVIEW_ENABLED!=='1';
  let reused=null;
  if(trusted)try{
   async function api(path){

@@ -26,6 +26,9 @@ function check({env={},runs=[run()],jobs=[job()],response,exitCode=0,signal=null
 }
 async function expectFull(options,fetches){const h=check(options);assert.deepEqual(await h.promise,{mode:'full-tests',exitCode:options?.exitCode??0});assert.equal(h.calls.spawn.length,1,'The original full Core command actually runs.');if(fetches!==undefined)assert.equal(h.calls.fetch.length,fetches);assert(!h.calls.logs.join('\n').includes(token));return h;}
 
+for(const flags of [{SCHOOL_INQUIRIES_ENABLED:'1'},{PLAN_REVIEW_ENABLED:'1'},{SCHOOL_INQUIRIES_ENABLED:'1',PLAN_REVIEW_ENABLED:'1'}])test('nondefault built disclosure settings require their own full suite: '+JSON.stringify(flags),async()=>{await expectFull({env:flags},0);});
+test('explicit disabled build settings retain exact-main reuse',async()=>{const h=check({env:{SCHOOL_INQUIRIES_ENABLED:'0',PLAN_REVIEW_ENABLED:'0'}});assert.deepEqual(await h.promise,{mode:'reused',exitCode:0});assert.equal(h.calls.spawn.length,0);});
+
 test('only successful exact-main push Core evidence reuses the completed suite',async()=>{
  const h=check();assert.deepEqual(await h.promise,{mode:'reused',exitCode:0});assert.equal(h.calls.spawn.length,0);assert.equal(h.calls.fetch.length,2);
  const summary=JSON.parse(h.calls.logs[0]);assert.equal(summary.headSha,head);assert.equal(summary.runUrl,'https://github.com/'+repo+'/actions/runs/101');assert(!JSON.stringify(h.calls.logs).includes(token));
