@@ -127,7 +127,7 @@ export function buildCollegeRankings(){
  function recordLimit(s,limit,sourceRow){
   const ev=evidenceOf(s);if(ev.limits.some(x=>x.id===limit.id))return;
   const share=Number.isFinite(limit.percent)?limit.percent:Number.isFinite(limit.credits)&&Number.isFinite(limit.degreeCredits)&&limit.degreeCredits>0?limit.credits/limit.degreeCredits*100:null;
-  ev.limits.push({id:limit.id,label:limit.label,levels:limit.levels,quote:limit.quote,...(limit.basis?{basis:limit.basis}:{}),sourceId:sourceRow,...(limit.programs?{programs:limit.programs}:{}),scored:Boolean(limit.scored&&share!=null)});
+  ev.limits.push({id:limit.id,label:limit.label,levels:limit.levels,quote:limit.quote,...(limit.basis?{basis:limit.basis}:{}),...(limit.state&&limit.state!=='published'?{state:limit.state}:{}),sourceId:sourceRow,...(limit.programs?{programs:limit.programs}:{}),scored:Boolean(limit.scored&&share!=null)});
   if(limit.scored&&share!=null)addFact(s,{id:`${s.id}-published-limit-${limit.id}`,dimension:'transfer',value:Math.min(100,Math.round(share*10)/10),levels:limit.levels,modalities:limit.modalities,sourceIds:[sourceRow],label:limit.label,note:'Published overall transfer limit divided by the degree’s total credits, or the published percentage of the degree. Source-category caps, residency, grade rules and exact program applicability remain separate; this is a planning benchmark, not a credit award.',inputFields:['content/rankings/transfer-limits','policies.transferMaxCredits'],comparisonGroup:'published-transfer-limit-share-of-degree',scopePriority:2});
   relevanceReason(s,{kind:'institutional-policy',label:'Quoted transfer limit in a retained institutional source',sourceIds:[sourceRow],scope:limit.label+'. “'+limit.quote+'”'});
  }

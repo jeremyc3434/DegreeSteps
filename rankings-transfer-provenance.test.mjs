@@ -23,3 +23,9 @@ test('no researched school is left as Not yet confirmed; schools without an over
   for(const id of researched){const s=data.schools.find(x=>x.id===id);assert(s,id);assert.notEqual(s.transferEvidence.state,'reviewed-no-limit',id);assert.notEqual(s.transferEvidence.state,'not-researched',id);}
   for(const id of ['asu','tiffin']){const s=data.schools.find(x=>x.id===id);assert.equal(s.transferEvidence.state,'partial');assert(!s.facts.some(f=>f.dimension==='transfer'),id+' has no invented transfer score');}
 });
+test('a school with no published overall cap says so on its card instead of “not captured yet”',async()=>{
+  const {createRequire}=await import('node:module');const require=createRequire(import.meta.url);
+  const Engine=require('./dist/rankings-engine.js'),UI=require('./dist/rankings.js');
+  const items=Engine.rank(data,{level:'bachelor'}).items;
+  for(const id of ['asu','tiffin']){const html=UI.renderCard(items.find(x=>x.id===id),0,{view:'general'});assert.match(html,/publishes no overall transfer cap/);assert.doesNotMatch(html,/Not yet confirmed<\/dd>/);}
+});
