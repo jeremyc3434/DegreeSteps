@@ -88,6 +88,14 @@ export function compilePathwayArtifacts({models,entries,catalog,registry,referen
    const found=mappingFinding(model,requirement,option,{asOf});
    if(found&&found.blocking!==false)review[option.id]=['conditional-award','provider-eligibility'].includes(found.code)?'conditional':'confirm';
   }
+  // A university course counts once: when a starting plan repeats one in several rows (pathway-quality
+  // open-course-choice), every one of those rows is a course the student chooses.
+  const courseKey=option=>option?.provider==='University'&&typeof option.code==='string'&&option.code.trim()?option.code.replace(/\s+/g,' ').trim().toUpperCase():null;
+  for(const baseline of Object.values(baselines).filter(item=>item.modelId===plan.modelId)){
+   const groups=new Map();
+   for(const row of list(baseline.rows)){const requirement=list(model?.requirements).find(item=>item.id===row.requirementId),option=list(requirement?.options).find(item=>item.id===row.optionId),key=courseKey(option);if(key)groups.set(key,[...(groups.get(key)||[]),option.id]);}
+   for(const ids of groups.values())if(ids.length>1)for(const id of ids)review[id]='choose';
+  }
   optionReview.models[plan.modelId]=Object.fromEntries(Object.entries(review).sort(([a],[b])=>a.localeCompare(b)));
  }
  return {report,baselineIndex,publicationIndex,optionReview};

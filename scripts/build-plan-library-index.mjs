@@ -70,13 +70,9 @@ if(import.meta.url===`file://${process.argv[1]}`){
     const review=optionReview.models?.[model.id];
     if(review){
       const counts={settled:0,choose:0,conditional:0,confirm:0};
-      // A university course counts once: rows that repeat one (see pathway-quality open-course-choice) are choices too.
-      const courseKey=option=>option?.provider==='University'&&typeof option.code==='string'&&option.code.trim()?option.code.replace(/\s+/g,' ').trim().toUpperCase():null;
-      const optionFor=row=>model.requirements.find(item=>item.id===row.requirementId)?.options?.find(item=>item.id===row.optionId);
-      const uses=new Map();for(const row of baseline.rows){const key=courseKey(optionFor(row));if(key)uses.set(key,(uses.get(key)||0)+1);}
       for(const row of baseline.rows){
         const req=model.requirements.find(item=>item.id===row.requirementId),option=req?.options?.find(item=>item.id===row.optionId);
-        if(!option||Planner.openSlotPlaceholder(req,option)||(uses.get(courseKey(option))||0)>1)counts.choose++;// the student picks the course
+        if(!option||Planner.openSlotPlaceholder(req,option))counts.choose++;// the student picks the course
         else counts[review[option.id]||'settled']++;
       }
       rowReviews[baseline.pathwayId]=counts;
