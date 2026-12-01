@@ -66,3 +66,58 @@ test('the browser can load the checklist after plan-home and still use its curre
  const invalid=JSON.parse(JSON.stringify(updated));invalid.checklist={version:1,plans:'unreadable'};
  assert.equal(context.DegreePlanHome.nextWin(invalid,Journey.buildDraft(invalid,catalog,models)).id,'service-records');
 });
+
+test('an enrolled student sees a sourced pre-approval task before an outside course',()=>{
+ const s=setup();
+ s.profile.learnerStage='enrolled';
+ s.profile.currentSchool='Thomas Edison State University';
+ s.profile.planningIntent='finish-current';
+ const draft=Journey.buildDraft(s,catalog,models);
+ draft.plan.rows=[{requirementId:'outside-1',status:'planned',option:{provider:'Sophia',title:'English Composition I',evidence:'published',preapprovalRequired:true,conditions:['If already enrolled, submit the required Future Course Request before registering at another institution.']}}];
+ const before=JSON.stringify(s),next=Home.nextWin(s,draft);
+ assert.equal(next.id,'preapproval');
+ assert.match(next.title,/Future Course Request/);
+ assert.match(next.detail,/already enrolled at Thomas Edison State University/);
+ assert.match(next.href,/action=outside-course-approval/);
+ assert.equal(JSON.stringify(s),before,'A next-step recommendation cannot rewrite the student record');
+});
+
+test('pre-approval is not shown when the student is enrolled at a different school',()=>{
+ const s=setup();
+ s.profile.learnerStage='enrolled';
+ s.profile.currentSchool='Liberty University';
+ s.profile.planningIntent='compare';
+ const draft=Journey.buildDraft(s,catalog,models);
+ draft.plan.rows=[{requirementId:'outside-1',status:'planned',option:{provider:'Sophia',title:'English Composition I',evidence:'published',preapprovalRequired:true,conditions:['If already enrolled, submit the required Future Course Request before registering at another institution.']}}];
+ const next=Home.nextWin(s,draft);
+ assert.notEqual(next.id,'preapproval');
+});
+
+test('pre-approval is not invented when the school has no sourced requirement',()=>{
+ const s=setup();
+ s.profile.learnerStage='enrolled';
+ s.profile.currentSchool='Thomas Edison State University';
+ s.profile.planningIntent='finish-current';
+ const next=win(s);
+ assert.notEqual(next.id,'preapproval');
+ assert.equal(next.id,'first-course');
+});
+
+test('a master’s plan with no graduate transfer leads with sourced admission, not undergraduate evaluation',()=>{
+ const s=setup();
+ s.profile.hasPrior='degree';
+ s.learning=[{id:'old-english',provider:'Sophia',code:'SOPH-0015',title:'English Composition I',credits:3,creditSystem:'semester',status:'earned',evaluations:[]}];
+ const draft=Journey.buildDraft(s,catalog,models);
+ draft.pathway={...draft.pathway,level:'master'};
+ draft.program={...draft.program,level:"Master's"};
+ draft.plan.rows=(draft.plan.rows||[]).map(row=>({...row,option:row.option?{...row.option,provider:'University'}:row.option}));
+ draft.match={unmatched:s.learning};
+ const admission={kind:'admission',type:'prior-degree',label:'Bachelor’s degree required',detail:'Submit transcripts verifying a bachelor’s degree from a recognized, accredited institution.',prominent:true};
+ const next=Home.nextWin(s,draft,{programRequirements:[admission]});
+ assert.equal(next.id,'admission');
+ assert.equal(next.title,'Bachelor’s degree required');
+ assert.match(next.detail,/not counted toward this degree/);
+ assert.doesNotMatch(next.title,/past courses count/);
+ assert.equal(next.href,'portal.html?view=school');
+});
+

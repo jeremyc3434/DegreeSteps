@@ -100,7 +100,7 @@
     if (!p || !c) return null;
     return (Array.isArray(learning) ? learning : []).find(record => providerKey(record.provider) === p && [record.code, ...(Array.isArray(record.codeAliases) ? record.codeAliases : [])].some(value => value && norm(value) === c)) || null;
   }
-  const progressName = status => status === 'earned' ? 'Finished' : status === 'in-progress' ? 'Taking' : 'Not started';
+  const progressName = status => ({earned:'Finished','in-progress':'Taking now',planned:'Planned',saved:'Considering'}[status] || status);
   /** Transfer course pages: show whether this course is already in My courses, or how to add it. */
   function transferHTML(view, provider, code) {
     if (!view.available || !view.readable) return '';

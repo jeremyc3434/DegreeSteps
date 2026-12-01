@@ -34,7 +34,7 @@ test('unmatched courses appear beside fit totals, with exact reasons and without
  assert.match(html,/<summary>3 courses not matched yet<\/summary>/);assert.match(html,/These courses have no placement in this degree plan yet/);assert.match(html,/A missing match does not mean the school will reject your course/);
  const placement=html.indexOf('data-course-review');assert(placement>html.indexOf('data-collection-fit-credits'));assert(placement<html.indexOf('comparison-course-coverage'));assert(placement<html.indexOf('data-remaining-cost'));
  for(const course of current.summary.reviewCourses){assert(html.includes('data-review-course="'+course.id+'"'));assert(html.includes(escapeHTML(course.reason)),'Each exact matching reason is retained');assert(html.includes(escapeHTML(course.title)));}
- for(const status of ['Completed','In progress','Saved'])assert(html.includes('Former college · '+status));
+ for(const status of ['Finished','Taking now','Considering'])assert(html.includes('Former college · '+status));
  assert.match(html,/href="courses.html\?tab=mine"/);assert.equal(JSON.stringify(result.state),before);assert.equal(JSON.stringify(learning),original);
 });
 test('unmatched disclosure uses a course count and disappears when every course is placed',()=>{

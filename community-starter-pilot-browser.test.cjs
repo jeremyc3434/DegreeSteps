@@ -203,7 +203,7 @@ async function runDevice(browser,device,viewport,events){
     assert.equal((await budget(page)).plannedCredits,6);assert.equal((await budget(page)).acceptedCredits,0);pass('two explicit 3-credit courses fill one 6-credit requirement without an academic award');
 
     await progress(page,'christian-faith',0,'finished');let current=await budget(page);assert.equal(current.acceptedCredits,0);assert.equal(current.reportedCredits,3);assert.equal(await page.getByRole('progressbar',{name:'Course credits finished'}).getAttribute('aria-valuenow'),'3');
-    await progress(page,'christian-faith',0,'not-started');assert.equal((await budget(page)).reportedCredits,0);assert.match(await requirement(page,'christian-faith').locator('[data-starter-action="progress"]').first().innerText(),/Not started/);
+    await progress(page,'christian-faith',0,'not-started');assert.equal((await budget(page)).reportedCredits,0);assert.match(await requirement(page,'christian-faith').locator('[data-starter-action="progress"]').first().innerText(),/Planned/);
     await progress(page,'christian-faith',0,'finished',true);current=await budget(page);assert.equal(current.acceptedCredits,3);assert.equal(current.reportedCredits,0);
     assert.equal(current.plannedCredits,3);pass('Finished is reversible and school acceptance remains a separate explicit record');
 

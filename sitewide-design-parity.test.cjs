@@ -328,6 +328,7 @@ const workspaceContracts={
       "account-client.js",
       "app-shell.js",
       "course-plan-view.js",
+      "course-progress-labels.js",
       "courses.js"
     ]
   },
@@ -470,6 +471,7 @@ const workspaceContracts={
       "course-import-workflow.js",
       "record-file-reader.js",
       "credit-import.js",
+      "course-progress-labels.js",
       "import-courses.js"
     ]
   },
@@ -561,6 +563,7 @@ const workspaceContracts={
       "savings-tracker.js",
       "credit-import.js",
       "student-progress.js",
+      "course-progress-labels.js",
       "plan-home.js",
       "course-plan-view.js",
       "plan-route.js",
