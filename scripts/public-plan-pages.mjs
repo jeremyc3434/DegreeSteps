@@ -32,19 +32,27 @@ export const publicPlanDefinitions=Object.freeze([
 ]);
 
 /**
- * Weekly source freshness flags (dist/data/plan-freshness.json, written by scripts/pathway-factory/freshness.mjs):
- * plan route id -> {status:"rechecking", since}. Optional: a missing, empty or malformed file changes nothing.
+ * Source freshness flags (dist/data/plan-freshness.json, written by scripts/pathway-factory/freshness.mjs):
+ * plan route id -> {status:"rechecking", since} when a weekly check found a changed school page, or
+ * {status:"due", lastChecked, dueOn} when a cited source is due for the documented 30-day recheck.
+ * Optional: a missing, empty or malformed file changes nothing. Rechecking notes never invent a page change.
  */
 export async function loadPlanFreshness(dist){
  try{const value=JSON.parse(await readFile(resolve(dist,'data/plan-freshness.json'),'utf8'));return value?.plans&&typeof value.plans==='object'&&!Array.isArray(value.plans)?value.plans:{};}catch{return {};}
 }
 export function freshnessFor(plans,id){
- const entry=plans?.[id];return entry?.status==='rechecking'&&/^\d{4}-\d{2}-\d{2}$/.test(entry.since||'')?{status:'rechecking',since:entry.since}:null;
+ const entry=plans?.[id];
+ if(entry?.status==='rechecking'&&/^\d{4}-\d{2}-\d{2}$/.test(entry.since||''))return {status:'rechecking',since:entry.since};
+ if(entry?.status==='due'&&/^\d{4}-\d{2}-\d{2}$/.test(entry.lastChecked||'')&&/^\d{4}-\d{2}-\d{2}$/.test(entry.dueOn||''))return {status:'due',lastChecked:entry.lastChecked,dueOn:entry.dueOn};
+ return null;
 }
 const longDate=value=>new Intl.DateTimeFormat('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'}).format(new Date(value+'T00:00:00Z'));
-/** The neutral note shown beside a plan's research date while a cited source page is being rechecked. */
+/** The neutral note shown beside a plan's research date when a cited source changed or is due for a scheduled recheck. */
 export function freshnessNoteHTML(freshness){
- return freshness?'<p class="public-plan-freshness" role="note">Rechecking: the school updated a source page on '+esc(longDate(freshness.since))+'.</p>':'';
+ if(!freshness)return '';
+ if(freshness.status==='rechecking')return '<p class="public-plan-freshness" role="note">Rechecking: the school updated a source page on '+esc(longDate(freshness.since))+'.</p>';
+ if(freshness.status==='due')return '<p class="public-plan-freshness" role="note">A cited source was last checked '+esc(longDate(freshness.lastChecked))+' and is due for a scheduled recheck.</p>';
+ return '';
 }
 
 export function publicPlanPath(plan){return '/degree-plans/'+plan.slug+'/';}
