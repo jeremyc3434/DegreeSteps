@@ -318,12 +318,15 @@ async function orderAndEvidenceFilters(page, device, data, byId) {
   await page.locator('[data-rankings-more]').click();
   const displayed = await cards(page).evaluateAll(nodes => nodes.map(node => ({id: node.dataset.schoolId, score: parseInt(node.querySelector('.rankings-score strong').textContent, 10)})));
   let tiedPairs = 0;
+  const tierOf = school => school.transferEvidence.state === 'published-limit' ? 0 : school.transferEvidence.tier;
   const evidenced = value => ['documented', 'reported'].includes(value.status);
   const campusPriority = school => (evidenced(school.campus) ? 1 : 0) + (evidenced(school.campus) && evidenced(school.athletics) ? 1 : 0);
   for (let index = 1; index < displayed.length; index++) {
     const before = displayed[index - 1], current = displayed[index];
-    assert(before.score >= current.score, 'Rating order is descending.');
-    if (before.score === current.score) {
+    const beforeTier = tierOf(byId.get(before.id)), currentTier = tierOf(byId.get(current.id));
+    assert(beforeTier <= currentTier, 'Colleges with a confirmed transfer policy are listed before those without one.');
+    if (beforeTier === currentTier) assert(before.score >= current.score, 'Rating order is descending within each transfer-evidence group.');
+    if (beforeTier === currentTier && before.score === current.score) {
       tiedPairs++;
       assert(campusPriority(byId.get(before.id)) >= campusPriority(byId.get(current.id)), 'Documented teaching campus and then varsity athletics break equal whole-number scores.');
     }
