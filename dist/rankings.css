@@ -8,3 +8,10 @@
 .rankings-relevance-list{padding-left:20px}.rankings-relevance-list>li{margin-block:18px}.rankings-relevance-list>li>p{font-size:14px;margin:7px 0}.rankings-relevance-list .rankings-sources{margin-bottom:16px}
 .rankings-empty-next{font-size:14px;margin:18px 0 0}
 .rankings-eligibility-note{margin:16px 0 0;padding-top:14px;border-top:1px solid #e7ebf3;font-size:14px;color:var(--rk-muted);line-height:1.7}
+
+.rankings-limit-quotes{margin:12px 0 0;border:1px solid var(--rankings-line,#d6dae1);border-radius:10px;padding:8px 12px;background:#fafbfc}
+.rankings-limit-quotes summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;align-items:center}
+.rankings-limit-quotes ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:12px}
+.rankings-limit-quotes blockquote{margin:6px 0;padding:6px 10px;border-left:3px solid #8aa0c4;background:#fff;font-size:.95rem;overflow-wrap:anywhere}
+.rankings-limit-quotes small{display:block;margin-top:4px;color:#4b5563;overflow-wrap:anywhere}
+.rankings-tier-note{margin:10px 0 0;padding:8px 10px;border-radius:8px;background:#f4f1e6;color:#4a3f10;font-size:.9rem}

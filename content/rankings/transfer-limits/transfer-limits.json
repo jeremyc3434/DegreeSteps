@@ -1,0 +1,190 @@
+{
+ "schemaVersion": 1,
+ "asOf": "2026-12-01",
+ "note": "Published transfer and residency limits copied verbatim from the school’s own pages. Every quote is checked against its retained capture at build time. Share of degree = credits ÷ degree credits (or the published percentage); it is a planning benchmark, not an award.",
+ "entries": [
+  {
+   "schoolId": "university-of-phoenix",
+   "source": {
+    "id": "phoenix-transfer-credit-limit-2026-12",
+    "url": "https://www.phoenix.edu/cost-savings/results",
+    "title": "University of Phoenix — transfer credit savings (typical limit)",
+    "capture": "content/source-captures/1e29f4a7c5283a64.txt"
+   },
+   "checkedOn": "2026-12-01",
+   "limits": [
+    {
+     "id": "bachelor-typical",
+     "levels": [
+      "bachelor"
+     ],
+     "modalities": [
+      "online",
+      "campus",
+      "hybrid"
+     ],
+     "credits": 90,
+     "degreeCredits": 120,
+     "creditSystem": "semester",
+     "scored": true,
+     "label": "Typical limit: 90 credits toward a bachelor’s degree",
+     "quote": "The typical transfer credit limit is 90 credits for bachelor’s degrees, and 45 credits for associate degrees."
+    }
+   ]
+  },
+  {
+   "schoolId": "gcu",
+   "source": {
+    "id": "gcu-policy-handbook-v6-2026-27",
+    "url": "https://www.gcu.edu/sites/default/files/media/documents/academics/handbook/2026-27/university-policy-handbook-fall-2026-v6.pdf",
+    "title": "GCU 2026–27 University Policy Handbook (v6) — undergraduate transfer limits",
+    "capture": "content/source-captures/5126400b001e680d.txt"
+   },
+   "checkedOn": "2026-12-01",
+   "limits": [
+    {
+     "id": "bachelor-overall",
+     "levels": [
+      "bachelor"
+     ],
+     "modalities": [
+      "online",
+      "campus",
+      "hybrid"
+     ],
+     "credits": 90,
+     "degreeCredits": 120,
+     "creditSystem": "semester",
+     "scored": true,
+     "label": "Up to 90 credits toward a bachelor’s degree (no more than 84 lower-division)",
+     "quote": "a maximum of 90 credits, no more than 84 credits of which can be lower-division"
+    },
+    {
+     "id": "bachelor-alternative",
+     "levels": [
+      "bachelor"
+     ],
+     "modalities": [
+      "online",
+      "campus",
+      "hybrid"
+     ],
+     "credits": 30,
+     "degreeCredits": 120,
+     "creditSystem": "semester",
+     "scored": false,
+     "label": "Alternative credit options combined: up to 30 credits",
+     "quote": "A maximum of 30 credits, combined from the list below, can come from alternative credit options"
+    }
+   ]
+  },
+  {
+   "schoolId": "regent",
+   "source": {
+    "id": "regent-transfer-credits-2026-12",
+    "url": "https://www.regent.edu/admissions-aid/transfer-credits/",
+    "title": "Regent University — transfer credits",
+    "capture": "content/source-captures/951aa1b617d3e903.txt"
+   },
+   "checkedOn": "2026-12-01",
+   "limits": [
+    {
+     "id": "bachelor-overall",
+     "levels": [
+      "bachelor"
+     ],
+     "modalities": [
+      "online",
+      "campus",
+      "hybrid"
+     ],
+     "credits": 90,
+     "degreeCredits": 120,
+     "creditSystem": "semester",
+     "scored": true,
+     "label": "Up to 90 credit hours (up to 75% of a bachelor’s degree)",
+     "quote": "Generous transfer policy — transfer up to 90 credit hours"
+    },
+    {
+     "id": "bachelor-credit-by-exam",
+     "levels": [
+      "bachelor"
+     ],
+     "modalities": [
+      "online",
+      "campus",
+      "hybrid"
+     ],
+     "credits": 30,
+     "degreeCredits": 120,
+     "creditSystem": "semester",
+     "scored": false,
+     "label": "Credit by examination: up to 30 semester hours",
+     "quote": "A maximum of 30 semester hours of credit may be applied to the bachelor’s degree"
+    }
+   ]
+  },
+  {
+   "schoolId": "purdue-global",
+   "source": {
+    "id": "purdue-global-transfer-students-2026-12",
+    "url": "https://www.purdueglobal.edu/transfer-students/",
+    "title": "Purdue Global — transfer college credits and experiential learning",
+    "capture": "content/source-captures/8dc5f69c4634f99f.txt"
+   },
+   "checkedOn": "2026-12-01",
+   "limits": [
+    {
+     "id": "undergraduate-percent",
+     "levels": [
+      "bachelor"
+     ],
+     "modalities": [
+      "online",
+      "campus",
+      "hybrid"
+     ],
+     "percent": 75,
+     "creditSystem": "quarter",
+     "scored": true,
+     "label": "Prior learning can cover up to 75% of an undergraduate degree",
+     "quote": "for up to 75% of your undergraduate degree"
+    }
+   ]
+  },
+  {
+   "schoolId": "odu",
+   "source": {
+    "id": "odu-psychology-bs-residency-2026-12",
+    "url": "https://catalog.odu.edu/undergraduate/sciences/psychology/psychology-bs/",
+    "title": "ODU catalog — Psychology B.S. residency",
+    "capture": "content/source-captures/88ec75d97bf4b8a9.txt"
+   },
+   "checkedOn": "2026-12-01",
+   "limits": [
+    {
+     "id": "psychology-residency",
+     "levels": [
+      "bachelor"
+     ],
+     "modalities": [
+      "online",
+      "campus",
+      "hybrid"
+     ],
+     "scored": false,
+     "label": "Residency rule for the B.S. in Psychology (school-wide maximum not captured)",
+     "quote": "Minimum of 30 credit hours overall and 12 credit hours of upper-level courses in the major program from Old Dominion University."
+    }
+   ]
+  }
+ ],
+ "programQuoteOverrides": [
+  {
+   "schoolId": "bellevue",
+   "level": "bachelor",
+   "sourceId": "bellevue-catalog-2025-2027-degree-requirements",
+   "quote": "minimum of 30 credit hours in residence"
+  }
+ ]
+}
