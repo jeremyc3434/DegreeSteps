@@ -6,7 +6,7 @@ import {readFile,readdir} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
 import {normalizeText} from './pathway-factory/lib.mjs';
 import {classifyModelFindings,EVIDENCE_RESOLUTIONS} from './pathway-quality.mjs';
-import {SCHOOL_STUDENT_TASKS,applySchoolStudentTasks} from './school-student-tasks.mjs';
+import {SCHOOL_STUDENT_TASKS,programTaskNotes} from './school-student-tasks.mjs';
 
 const root=resolve(import.meta.dirname,'..'),list=v=>Array.isArray(v)?v:[];
 const read=async path=>JSON.parse(await readFile(join(root,path),'utf8'));
@@ -20,17 +20,16 @@ test('every school pre-approval quote is printed in its captured catalog page',a
   }
 });
 
-test('school tasks are added once, only for the matching school, level and plans with outside courses',()=>{
-  const model={school:'Liberty University',level:'bachelor',sources:[],unresolved:['x'],requirements:[{id:'a',options:[{provider:'Sophia',code:'SOPH-1'}]}]};
-  const once=applySchoolStudentTasks(model),twice=applySchoolStudentTasks({...model,...once});
-  assert.equal(once.unresolved.filter(note=>note.id==='liberty-future-course-request').length,1);
-  assert.deepEqual(twice.unresolved,once.unresolved);assert.equal(once.sources.length,1);
-  const note=once.unresolved.at(-1);
+test('school tasks are added once, only for the matching school and undergraduate level',()=>{
+  const program={level:'bachelor',modelFields:{unresolved:['x']}};
+  const once=programTaskNotes(program,'Liberty University'),twice=programTaskNotes({...program,modelFields:{unresolved:once}},'Liberty University');
+  assert.equal(once.filter(note=>note.id==='liberty-future-course-request').length,1);
+  assert.deepEqual(twice,once);
+  const note=once.at(-1);
   assert.deepEqual([note.owner,note.status,note.kind],['student','personal-task','school-preapproval']);
-  assert.deepEqual(applySchoolStudentTasks({...model,school:'Other University'}),{});
-  assert.deepEqual(applySchoolStudentTasks({...model,level:'master'}),{});
-  assert.deepEqual(applySchoolStudentTasks({...model,requirements:[{id:'a',options:[{provider:'University',code:'BUSI 101'}]}]}),{});
-  assert.equal(model.unresolved.length,1,'the input model is not modified');
+  assert.equal(programTaskNotes(program,'Other University'),null);
+  assert.equal(programTaskNotes({...program,level:'master'},'Liberty University'),null);
+  assert.equal(program.modelFields.unresolved.length,1,'the input program is not modified');
 });
 
 test('an evidence-based resolution without its quote or linked source stays blocking',()=>{

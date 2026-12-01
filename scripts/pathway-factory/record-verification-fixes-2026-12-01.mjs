@@ -6,6 +6,8 @@
  *  - Liberty: no separate alternative-credit limit in the current catalog (online or resident); the limit is residency
  *    (25% of degree and major). The three generic catalog cautions become student tasks or a per-course evidence note.
  *  - Liberty residential Sophia guide: re-checked against the November 2026 guide; every row these plans use is unchanged.
+ *  - School pre-approval steps (Liberty Future Course Request, Strayer Request to Pursue Courses at Another Institution)
+ *    become a student task on every associate and bachelor's program of that school, with the catalog's exact wording.
  * Progress, evidence and acceptance stay separate: nothing here awards credit or says a school has accepted anything.
  * Idempotent: re-running rewrites the same values.
  */
@@ -13,7 +15,7 @@ import {join} from 'node:path';
 import {readFile,writeFile} from 'node:fs/promises';
 import {root,normalizeText,stringifyKit} from './lib.mjs';
 import {stringifyProgram} from './migrate-liberty.mjs';
-import {LIBERTY_POLICY_SOURCE} from '../school-student-tasks.mjs';
+import {LIBERTY_POLICY_SOURCE,SCHOOL_STUDENT_TASKS,programTaskNotes} from '../school-student-tasks.mjs';
 
 export const REVIEWED='2026-12-01';
 const kits=join(root,'content/pathway-kits');
@@ -38,10 +40,6 @@ export const EXCELSIOR={
     sourceId:'excelsior-transfer-credit-sources-policy',capture:'content/source-captures/311c987a81ba94ad.txt',
     quotes:['Excelsior reserves the right to evaluate and accept or deny transfer credit for non-collegiate learning experiences that have been evaluated and recommended for college credit by the National College Credit Recommendation Service (NCCRS), the American Council on Education Learning Evaluations (ACE), and non-collegiate credit that appears on an official transcript from institutionally accredited schools.','Nursing Degree Programs: Credit from these sources will be accepted in a limited amount for students with an academic policy date on or after October 1, 2012.','Technology Degree Programs: Acceptance of credit earned from Advanced Placement (AP) examinations will not be limited. Other ACE and NCCRS evaluated credit will not apply to the following program requirements.']
   },
-  // Once the open questions are resolved this plan is audited for transfer maximization. The audit's validated
-  // candidate (12 more outside-course placements, +3 outside credits, every choice a published Excelsior guide match)
-  // becomes the reviewed starting choice; the student can still change any choice.
-  baselineChoices:{'bs-liberal-arts-no-concentration':{reviewId:'excelsior-bs-liberal-arts-transfer-maximization-2026-12-01',sourceIds:['excelsior-sophia-equivalency-2025-03','excelsior-studycom-equivalency-2024-12','excelsior-straighterline-equivalency-2024-12'],optionSelections:{"inl-102": "university-inl-102", "ind-101": "university-ind-101", "eng-101a": "sophia-soph-0015-eng-101a", "eng-102a": "sophia-soph-0030-eng-102a", "ind-203": "straighterline-oosl-0041-ind-203", "comm-125": "sophia-soph-0024-comm-125", "psy-101": "sophia-soph-0048-psy-101", "his-102": "sophia-soph-0025-his-102", "ns-110": "sophia-soph-0056-ns-110", "bio-110": "sophia-soph-0063-bio-110", "mat-101": "sophia-soph-0069-mat-101", "hum-306": "university-hum-306", "hum-307": "university-hum-307", "comm-423": "university-comm-423", "la-498": "university-la-498", "arts-sciences-electives-1": "sophia-soph-0006-arts-sciences-electives", "arts-sciences-electives-2": "sophia-soph-0011-arts-sciences-electives", "arts-sciences-electives-3": "sophia-soph-0012-arts-sciences-electives", "arts-sciences-electives-4": "sophia-soph-0022-arts-sciences-electives", "arts-sciences-electives-5": "sophia-soph-0051-arts-sciences-electives", "arts-sciences-electives-6": "sophia-soph-0076-arts-sciences-electives", "electives-1": "sophia-soph-0005-electives", "electives-2": "sophia-soph-0010-electives", "electives-3": "study-com-sdcm-0151-electives", "electives-4": "sophia-soph-0023-electives", "electives-5": "sophia-soph-0054-electives", "electives-6": "sophia-soph-0078-electives", "electives-7": "sophia-soph-0079-electives", "electives-8": "sophia-soph-0083-electives", "electives-9": "study-com-sdcm-0025-electives", "electives-10": "study-com-sdcm-0026-electives", "electives-11": "study-com-sdcm-0115-electives", "electives-12": "study-com-sdcm-0168-electives", "electives-13": "study-com-sdcm-0187-electives", "electives-remainder-1": "university-bio-111", "electives-remainder-2": "university-bio-111", "upper-level-electives-1": "study-com-sdcm-0050-upper-level-electives", "upper-level-electives-2": "university-his-335", "upper-level-electives-3": "university-his-335", "upper-level-electives-4": "university-his-335", "upper-level-electives-5": "university-his-335", "upper-level-electives-6": "study-com-sdcm-0086-upper-level-electives"}}},
   timeLimit:{
     oldNote:'The 10-year transfer-credit time limit in Excelsior’s partner guides conflicts with the Grade Scale, GPA, and Credit Application policy statement that there is generally no time limit.',
     quote:'Generally, there is no time limit on the use of credit from approved sources of credit to satisfy the requirements of an Excelsior University degree program.',
@@ -63,14 +61,7 @@ async function recordExcelsior(){
       message:`Excelsior’s transfer-credit sources policy accepts ACE- and NCCRS-recommended credit and lists limits on it only for nursing and technology programs. No separate limit is published for this degree, so the plan applies the program’s overall limit of ${limit} transfer credits.`};
     mf.policyReview=[...list(mf.policyReview).filter(item=>item?.field!=='alternativeMaxCredits'),review];
     mf.unresolved=list(mf.unresolved).filter(note=>note!==t.oldNote&&note?.id!==timeNote.id).concat([timeNote]);
-    const baseline=EXCELSIOR.baselineChoices[slug];
-    if(baseline){
-      // Slots expand and university options are generated downstream, so choices are checked against the registry model (build it first).
-      const compiled=JSON.parse(await readFile(join(root,'dist/data/curricula/excelsior.json'),'utf8')).models.find(m=>m.id===program.modelId);
-      if(!compiled)throw Error('Build the curriculum registry before recording the Excelsior baseline: '+program.modelId);
-      for(const[id,optionId]of Object.entries(baseline.optionSelections))if(!compiled.requirements.some(r=>r.id===id&&list(r.options).some(o=>o.id===optionId)))throw Error('Excelsior '+slug+' baseline choice is not in the compiled model: '+id+' '+optionId);
-      mf.reviewedBaselineChoices={version:1,modelId:program.modelId,catalogYear:mf.catalogYear,format:'Online',creditSystem:'semester',totalCredits:program.totalCredits,checkedOn:REVIEWED,reviewId:baseline.reviewId,sourceIds:baseline.sourceIds,optionSelections:baseline.optionSelections};
-    }
+    delete mf.reviewedBaselineChoices; // repeated university courses keep these plans at the confirmation tier; no reviewed starting choice yet
     if(mf.policyEvidence?.alternativeMaxCredits)mf.policyEvidence.alternativeMaxCredits={value:null,status:'no-separate-limit-published',sourceIds:[a.sourceId],quotes:altQuotes,checkedOn:REVIEWED,scope:`No separate ACE/NCCRS limit is published for this program; limits are listed only for nursing and technology programs. The overall ${limit}-credit transfer limit still applies.`};
     if(await save(path,file,program))changed.push('excelsior/'+slug);
   }
@@ -135,7 +126,30 @@ async function recordLiberty(){
   return changed;
 }
 
+
+// ---------- School pre-approval tasks ----------
+async function recordSchoolTasks(){
+  const changed=[],{readdir}=await import('node:fs/promises');
+  for(const[kitId,school]of [['liberty','Liberty University'],['strayer','Strayer University']]){
+    const tasks=SCHOOL_STUDENT_TASKS.filter(task=>task.school===school);
+    for(const task of tasks)assertQuotes(await capture(task.source.capture),[task.quote],task.id);
+    const schoolPath=join(kits,kitId,'school.json'),schoolFile=await load(schoolPath),kit=schoolFile.value;
+    if(kit.name!==school)throw Error(kitId+' kit is not '+school);
+    for(const task of tasks){
+      const source=kit.sources.find(item=>item.id===task.source.id);
+      if(!source||source.url!==task.source.url.split('#')[0]&&source.url!==task.source.url)throw Error(kitId+' kit must carry the task source '+task.source.id);
+    }
+    for(const name of (await readdir(join(kits,kitId,'programs'))).filter(n=>n.endsWith('.json')).sort()){
+      const path=join(kits,kitId,'programs',name),file=await load(path),program=structuredClone(file.value);
+      const unresolved=programTaskNotes(program,school);if(!unresolved)continue;
+      program.modelFields={...program.modelFields,unresolved};
+      if(!same(program,file.value)&&await save(path,file,program))changed.push(kitId+'/'+name.replace(/\.json$/,''));
+    }
+  }
+  return changed;
+}
+
 if(import.meta.url===`file://${process.argv[1]}`){
-  const changed=[...await recordExcelsior(),...await recordLiberty()];
+  const changed=[...await recordExcelsior(),...await recordLiberty(),...await recordSchoolTasks()];
   console.log(JSON.stringify({reviewed:REVIEWED,changed}));
 }

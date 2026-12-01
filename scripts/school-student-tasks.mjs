@@ -1,5 +1,6 @@
 // School-wide steps a student must take before an outside course counts, recorded once per school
-// with the exact catalog wording. Each becomes a non-blocking student task on every matching plan;
+// with the exact catalog wording and written into each pathway-kit program by
+// scripts/pathway-factory/record-verification-fixes-2026-12-01.mjs. Each is a non-blocking student task;
 // it never awards credit and never stands in for the school's written evaluation.
 const list=value=>Array.isArray(value)?value:[];
 const clone=value=>JSON.parse(JSON.stringify(value));
@@ -41,21 +42,17 @@ export const SCHOOL_STUDENT_TASKS=Object.freeze([
     levels:['associate','bachelor'],
     source:STRAYER_CONFERRAL_SOURCE,
     quote:'Students in residence at Strayer who choose to take a course at another institution in order to transfer those credits into their program are required to submit a Request to Pursue Courses at Another Institution form to a dean/coach/advisor prior to enrolling at the outside institution.',
-    message:'If you take any outside course in this plan after you enroll at Strayer, first submit Strayer’s “Request to Pursue Courses at Another Institution” form to your dean, coach or advisor. Strayer’s catalog says students in residence “are required to submit a Request to Pursue Courses at Another Institution form to a dean/coach/advisor prior to enrolling at the outside institution.”'
+    message:'If you take any outside course in this plan after you enroll at Strayer, get approval before you enroll in it: submit Strayer’s “Request to Pursue Courses at Another Institution” form to your dean, coach or advisor. Strayer’s catalog says students in residence “are required to submit a Request to Pursue Courses at Another Institution form to a dean/coach/advisor prior to enrolling at the outside institution.”'
   }
 ]);
 
-const hasOutsideOption=model=>list(model.requirements).some(row=>list(row.options).some(option=>option.provider&&option.provider!=='University'));
+export const schoolTaskNote=task=>({id:task.id,kind:'school-preapproval',message:task.message,owner:'student',status:'personal-task',sourceIds:[task.source.id],quotes:[{sourceId:task.source.id,text:task.quote}]});
 
-/** Returns {sources, unresolved} with each matching school task added once (by id). The model is not modified. */
-export function applySchoolStudentTasks(model,tasks=SCHOOL_STUDENT_TASKS){
-  const matching=tasks.filter(task=>task.school===model.school&&task.levels.includes(model.level)&&hasOutsideOption(model));
-  if(!matching.length)return {};
-  const sources=list(model.sources).map(clone),unresolved=list(model.unresolved).map(clone);
-  for(const task of matching){
-    if(!sources.some(source=>source.id===task.source.id))sources.push(clone(task.source));
-    if(unresolved.some(note=>note&&typeof note==='object'&&note.id===task.id))continue;
-    unresolved.push({id:task.id,kind:'school-preapproval',message:task.message,owner:'student',status:'personal-task',sourceIds:[task.source.id],quotes:[{sourceId:task.source.id,text:task.quote}]});
-  }
-  return {sources,unresolved};
+/** Pathway-kit program: returns its unresolved notes with the school's task written once (by id, replacing an older wording), or null when none applies. */
+export function programTaskNotes(program,school,tasks=SCHOOL_STUDENT_TASKS){
+  const matching=tasks.filter(task=>task.school===school&&task.levels.includes(program.level));
+  if(!matching.length)return null;
+  const unresolved=list(program.modelFields?.unresolved).map(clone);
+  for(const task of matching){const at=unresolved.findIndex(note=>note&&typeof note==='object'&&note.id===task.id);if(at<0)unresolved.push(schoolTaskNote(task));else unresolved[at]=schoolTaskNote(task);}
+  return unresolved;
 }

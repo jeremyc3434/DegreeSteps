@@ -1,6 +1,6 @@
 {
   "schemaRevision": "provider-coverage-v1",
-  "revision": "provider-coverage-v1:b4867d9b03b05669826dd188eee66f4c1d048eb32c3987f731ac34962403a7c4",
+  "revision": "provider-coverage-v1:15c176c0e93ad44454890d0521e0828a6149804fa848fb831b203c3c3bf296ff",
   "registryRevision": "academic-v1:763d6e0f3d4d8dd6a894fd3aff53d96f0c1a922bfa0e94f154455de50c4f743b",
   "asOf": "2026-12-01",
   "privateStudentRecordsIncluded": false,
@@ -23,9 +23,9 @@
     "directoryOnlyProviders": 23,
     "providersWithReceivingClaims": 9,
     "providersWithInstitutionSourceBoundAwards": 6,
-    "providersUsedInReadyBaselines": 6,
+    "providersUsedInReadyBaselines": 5,
     "indexedIdentities": 566,
-    "publicationReadyPlans": 62
+    "publicationReadyPlans": 59
   },
   "providers": [
     {
@@ -920,8 +920,8 @@
       },
       "modelsWithOptions": 174,
       "modelsEnabledByDefault": 131,
-      "publicationReadyAlternativeModels": 54,
-      "publicationReadyBaselineModels": 52,
+      "publicationReadyAlternativeModels": 51,
+      "publicationReadyBaselineModels": 49,
       "assessment": {
         "knownIndexedIdentities": 90,
         "unknownIndexedIdentities": 72
@@ -941,7 +941,7 @@
       "directoryListed": true,
       "directoryStatus": "not-stated",
       "kind": "alternative-provider",
-      "stage": "used-in-ready-baseline",
+      "stage": "receiving-claims-placed",
       "indexedIdentities": 105,
       "sourceReviewedMappedIdentities": 19,
       "receivingClaims": {
@@ -958,8 +958,8 @@
       },
       "modelsWithOptions": 45,
       "modelsEnabledByDefault": 13,
-      "publicationReadyAlternativeModels": 35,
-      "publicationReadyBaselineModels": 3,
+      "publicationReadyAlternativeModels": 32,
+      "publicationReadyBaselineModels": 0,
       "assessment": {
         "knownIndexedIdentities": 19,
         "unknownIndexedIdentities": 86
@@ -970,6 +970,7 @@
         "completePriceGuaranteed": false
       },
       "gaps": [
+        "not-used-in-publication-ready-baseline",
         "no-current-provider-rate",
         "assessment-details-incomplete"
       ]
@@ -997,8 +998,8 @@
       },
       "modelsWithOptions": 60,
       "modelsEnabledByDefault": 19,
-      "publicationReadyAlternativeModels": 47,
-      "publicationReadyBaselineModels": 41,
+      "publicationReadyAlternativeModels": 44,
+      "publicationReadyBaselineModels": 38,
       "assessment": {
         "knownIndexedIdentities": 131,
         "unknownIndexedIdentities": 14
@@ -1350,9 +1351,9 @@
   "inputFingerprints": {
     "directory": "2537d14d77e9798c4f49734feba1633f017f4f08acc5ce42eb96cbfbeed16a94",
     "courseCatalogs": "81a2f737caee57397aa553a32bb1f33fbaeee249b4f3ab5524c5fa1973438067",
-    "models": "589dafb89c94e6c9fdb7ae9d2c72ace030140e4dd13c4663b18d28f2aa10e4b1",
-    "publication": "0521b8bf329a926e96ce4a06c8e33710508a95f9ca51fcfd9d0e2adf2b1a41cb",
-    "baselines": "0d391f3eedff223576b2a76f39d25711860775ac577febfc9fc35a8922bf8f55",
+    "models": "78330b8d393fc4d2cd6d686d9f6621e8faaef0f50f276050b17f64e29503477b",
+    "publication": "0422a5e7ecb98369e49532ed3d3127b69721f36f593276c0708bed003a10e28e",
+    "baselines": "3eaa29feec25d31155a8050487e7f2c740a00bda82cef2e8011ff89ff80b40bf",
     "rates": "fbc372400742b1f05999ed1f8ec55373ca16282f52529478f97884fb21358969",
     "assessment": "ac14cdc8e258aee79b3a9caca92b79109590e8ac81283dc9cf5646bc4d6995c6"
   }

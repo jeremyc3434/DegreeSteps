@@ -22,7 +22,6 @@ import {compileScopedResearchNotices} from './pathway-quality.mjs';
 import {addGCUTransferOptions} from './add-gcu-transfer-options.mjs';
 import {addGCUInstitutionalOptions} from './add-gcu-institutional-options.mjs';
 import {reviewedInstitutionFallback} from './pathway-factory/lib.mjs';
-import {applySchoolStudentTasks} from './school-student-tasks.mjs';
 const require=createRequire(import.meta.url),root=resolve(import.meta.dirname,'..');
 const Catalog=require('../dist/program-catalog.js');
 const Planner=require('../dist/planner.js');
@@ -136,8 +135,6 @@ function compile(raw,document){
     assert(audit.report.addedOptions===0&&audit.report.updatedOptions===0&&JSON.stringify(audit.models[0])===JSON.stringify(model),'Factory document '+model.id+' differs from the approved shared-award bundle; update its pathway kit');
     sharedAwardReports.push({...audit.report,modelId:model.id});
   }
-  // School-wide pre-approval steps (Liberty Future Course Request, Strayer Request to Pursue Courses) are student tasks on every matching plan.
-  Object.assign(model,applySchoolStudentTasks(model));
   model.evidenceCheckedOn=model.evidenceCheckedOn||document.checkedOn;
   model.coverageLabel=model.coverageLabel||(gap>0?'Published curriculum with specific remaining research gaps':'Published degree requirements with source-linked course choices');
   model.completeExecutablePathway=false; // Individual admission and transfer approval remain necessary.

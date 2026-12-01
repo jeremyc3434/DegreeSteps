@@ -5,6 +5,7 @@ import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {loadKit,kitsRoot,clone,parsePlacement,sourceIndex,stringifyKit} from './pathway-factory/lib.mjs';
 import {stringifyProgram} from './pathway-factory/migrate-liberty.mjs';
+import {programTaskNotes} from './school-student-tasks.mjs';
 
 export const reviewId='liberty-psychology-cognates-2026-11-27';
 export const cohortReviewPath='content/curricula/snapshots/liberty/psychology-cognates-reviewed-2026-11-27.json';
@@ -149,6 +150,8 @@ export async function authorPsychologyCognates(input){
   fields.obligations=[{title:'UNIV 104 retained',notes:'Three-credit UNIV 104 is retained and '+cfg.freeCredits+' elective credits remain within the exact degree’s printed range; no waiver is assumed.',sourceIds:[sourceId]},{title:'PSYC 491 registration',notes:'Meet the published minimum-C prerequisite grades, junior/senior standing and 18 successfully completed PSYC credits before the online capstone.',sourceIds:[localSources.psyc.id]}];
   if(cfg.key==='criminal-psychology')fields.obligations.push({title:'CJUS 340 prerequisite',notes:'CJUS 230 is selected as an unrestricted free elective so both CJUS 200 and CJUS 230 are completed before CJUS 340. It is counted once within 120 credits.',sourceIds:[sourceId,localSources.cjus.id]});
   fields.unresolved=[{id:reviewId+':'+slug+':personal-records',message:'Submit official records for Liberty’s individual transfer evaluation, admission/catalog eligibility, state-specific general-education additions and duplicate-learning review.',owner:'student',status:'personal-task',sourceIds:[sourceId,'liberty-undergraduate-catalog-online-policy-2026-2027-reviewed-2026-11-18']},{id:reviewId+':'+slug+':registration',message:'Before registration, document accepted prerequisite credit and available online sections. PSYC 491 requires minimum-C prerequisites, junior/senior standing and 18 completed PSYC credits.',owner:'student',status:'personal-task',sourceIds:[localSources.psyc.id]}];
+  // School-wide pre-approval step (Liberty Future Course Request), recorded 2026-12-01 in scripts/school-student-tasks.mjs.
+  fields.unresolved=programTaskNotes({level:'bachelor',modelFields:{unresolved:fields.unresolved}},'Liberty University');
   fields.reviewedBaselineChoices={version:1,modelId,catalogYear:'2026-2027',format:'Online',creditSystem:'semester',totalCredits:120,checkedOn:date,reviewId,sourceIds:[sourceId],optionSelections:selections};
   fields.psychologyCognateReview={id:reviewId,checkedOn:date,modelId,catalogYear:'2026-2027',modality:'online',sourceIds:p.sources.map(source=>source.id),backboneModelId:base.modelId,backboneReviewId:base.modelFields.addictionsBaselineReview.id,personalAwardsCreated:0,waiversAssumed:0};
   fields.curriculumSections=clone(base.modelFields.curriculumSections).filter(section=>section.id!=='addictions-recovery-cognate').map(section=>({...section,requirementIds:section.requirementIds.filter(id=>p.requirements.some(row=>row.id===id))}));

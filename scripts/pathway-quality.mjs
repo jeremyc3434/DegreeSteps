@@ -446,6 +446,11 @@ export function assessPathwayQuality({model,plan,route,asOf,studentPlan,minimumO
  };
  const completePlan=ledger&&balanceValid&&rows.length===requirements.length&&new Set(rows.map(row=>row.requirementId)).size===rows.length&&rows.every(completeRow)&&(!balance||near(rows.reduce((sum,row)=>sum+(finite(row.credits)?row.credits:0),0),model.totalCredits));
   if(!completePlan)add('missing-research','baseline-course-choices','A complete named, solver-checked baseline course plan is required.');
+  // A university course counts once. When a starting plan repeats one in several rows, the student must pick a
+  // different listed course for each row, so the plan stays at the confirmation tier.
+  const universityRows=new Map();
+  for(const row of rows)if(row.status==='planned'&&row.option?.provider==='University'&&text(row.option.code)){const key=row.option.code.replace(/\s+/g,' ').trim().toUpperCase();universityRows.set(key,[...(universityRows.get(key)||[]),row.requirementId]);}
+  for(const [code,requirementIds] of universityRows)if(requirementIds.length>1)add('conditional-policy','open-course-choice','The starting plan uses '+code+' in '+requirementIds.length+' rows, but a course counts once. Choose a different listed course for each of these rows and confirm it with the school.',{requirementIds,repeatedCourse:code});
  if(plan?.validation?.academicCountsValid!==true)add('missing-research','academic-feasibility','The baseline does not pass the existing academic allocation and credit-rule checks.');
  if(plan?.validation?.policyChecksComplete!==true&&!findings.some(item=>item.code==='policy-unresolved'))add('missing-research','academic-policy-scope','Required credit, residency or level policies are not fully established.');
  for(const row of rows){
