@@ -143,8 +143,7 @@ test('progress from a superseded comparison cannot change the new search status'
 test('confirming a plan never saves a comparison computed before a concurrent course edit', async () => {
   const ui = mount();
   await ui.clickUse();
-  assert.equal(ui.node('comparison-use').open, true);
-  const handlers = ui.confirm();
+  assert.equal(ui.node('comparison-use').open, false, 'no active plan means the confirm box is skipped');
   await ui.flush();
   assert.equal(ui.jobs.length, 1);
   const newer = ui.updateSaved(state => {
@@ -166,18 +165,16 @@ test('confirming a plan never saves a comparison computed before a concurrent co
     await ui.flush();
     assert.equal(ui.writes.length, 0, 'refreshing the comparison does not implicitly confirm the plan');
   }
-  await Promise.all(handlers);
 });
 
 test('a successful async confirmation preserves the latest records and applies only freshly computed choices', async () => {
   const ui = mount();
-  await ui.clickUse();
   const latest = ui.updateSaved(state => {
     state.learning[0].title = 'My corrected composition record';
     state.sheet.notes = {private:{composition:'Keep the corrected original record'}};
     state.profile.goalDetail = 'Keep this private goal';
   });
-  const handlers = ui.confirm();
+  await ui.clickUse();
   await ui.flush();
   assert.equal(ui.jobs.length, 1);
   assert.deepEqual(ui.jobs[0].payload.state.learning, latest.learning);
@@ -185,7 +182,6 @@ test('a successful async confirmation preserves the latest records and applies o
   assert.deepEqual(ui.navigations, []);
   ui.jobs[0].resolve(resultView(ui.data, 'Freshly checked degree', {'engl-101':'sophia-soph-0015'}));
   await ui.flush();
-  await Promise.all(handlers);
   const saved = ui.saved();
   assert.equal(saved.selectedPathwayId, ui.data.route.id);
   assert.deepEqual(saved.learning, latest.learning);
@@ -345,4 +341,25 @@ test('Save version checks the current degree and saves reusable settings without
   assert.deepEqual(after.learning,before.learning);assert.deepEqual(after.sheet.notes,before.sheet.notes);
   assert.deepEqual(after.scenarios,before.scenarios);assert.equal(ui.node('comparison-save').open,false);
   assert.equal(ui.node('comparison-save-form-submit').disabled,false);assert.equal(ui.writes.length,1);
+});
+
+test('Use this plan skips the confirm box when the student has no active plan yet', async () => {
+  const ui=mount();
+  await ui.clickUse();
+  assert.equal(ui.node('comparison-use').open,false);
+  await ui.flush();
+  assert.equal(ui.jobs.length,1);
+  ui.jobs[0].resolve(resultView(ui.data,'Chosen degree'));
+  await ui.flush();
+  assert.equal(ui.saved().selectedPathwayId,ui.data.route.id);
+  assert.deepEqual(ui.navigations,['plan.html']);
+});
+
+test('switching plans still asks for confirmation when an active plan already exists', async () => {
+  const ui=mount({active:true});
+  await ui.clickUse();
+  assert.equal(ui.node('comparison-use').open,true);
+  assert.match(ui.node('comparison-use-content').innerHTML,new RegExp(ui.data.route.title));
+  assert.deepEqual(ui.navigations,[]);
+  assert.equal(ui.jobs.length,0);
 });

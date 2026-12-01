@@ -103,7 +103,7 @@
 .start-quiz-options{display:flex;flex-direction:column;gap:10px}
 .start-answer-button{text-align:left;font:inherit;font-size:16px;font-weight:600;min-height:52px;padding:12px 16px;border-radius:14px;border:1.5px solid #dfe5ee;background:#fff;color:var(--tok-ink,#182230);cursor:pointer}
 .start-answer-button:hover{border-color:var(--tok-cobalt,#4054f4);background:#f6f7ff}
-@media (min-width:1050px){#start-step-degree{display:grid;grid-template-columns:260px minmax(0,1fr);grid-template-areas:"progress progress" "title title" "filters count" "filters results" "filters more" "help help";column-gap:36px;row-gap:22px}.start-progress{grid-area:progress}#start-degree-title{grid-area:title}.start-filters{grid-area:filters;align-self:start}.start-count{grid-area:count}.start-results{grid-area:results}.start-help{grid-area:help}#start-more{grid-area:more}.start-filters>.start-chips{flex-direction:column;align-items:stretch;gap:2px}.start-filters>.start-chips .start-chip{text-align:left}.start-filters .start-row{flex-direction:column;gap:18px}.start-filters .start-row-end{align-items:stretch}.start-sort{justify-content:space-between}.start-sort select{max-width:100%;min-width:0}.start-check{align-items:flex-start;line-height:1.5}.start-check input{flex:none;margin-top:2px}}
+@media (min-width:1050px){#start-step-degree{display:grid;grid-template-columns:260px minmax(0,1fr);grid-template-areas:"progress progress" "title title" "filters count" "filters results" "filters more" "help help";column-gap:36px;row-gap:22px}.start-progress{grid-area:progress}#start-degree-title{grid-area:title}.start-filter-cluster{grid-area:filters;align-self:start}.start-count{grid-area:count}.start-results{grid-area:results}.start-help{grid-area:help}#start-more{grid-area:more}.start-filters>.start-chips{flex-direction:column;align-items:stretch;gap:2px}.start-filters>.start-chips .start-chip{text-align:left}.start-filters .start-row{flex-direction:column;gap:18px}.start-filters .start-row-end{align-items:stretch}.start-sort{justify-content:space-between}.start-sort select{max-width:100%;min-width:0}.start-check{align-items:flex-start;line-height:1.5}.start-check input{flex:none;margin-top:2px}}
 @media (max-width:640px){.start-app{padding:20px 16px 48px}.start-step{gap:16px}.start-filters{gap:12px}.start-chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:5px;scrollbar-width:thin;-webkit-overflow-scrolling:touch;mask-image:linear-gradient(to right,#000 calc(100% - 18px),transparent)}.start-chips legend{float:left;width:100%}.start-chip{flex:none;white-space:nowrap;background:#fff;border-color:#dfe5ee}.start-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.start-row-end{display:flex;flex-direction:column;align-items:stretch;gap:4px}.start-sort{justify-content:space-between}.start-card{padding:20px}.start-card-actions .start-primary{flex-grow:1}.start-stats{gap:14px}.start-stats strong{font-size:20px}}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 /* A plan that still needs school confirmation can be requested, not built. */
@@ -147,3 +147,19 @@ a.start-secondary:hover{border-color:var(--tok-cobalt,#4054f4);color:var(--tok-c
 .start-licensed p{margin:0 0 10px;max-width:62ch;color:var(--tok-ink,#1d2939);line-height:1.5}
 .start-licensed .start-card-actions{margin-top:6px}
 .start-results>.start-licensed:not(.start-licensed-empty){margin-bottom:4px}
+
+.start-filter-cluster{display:flex;flex-direction:column;gap:12px;min-width:0}
+.start-filters-drawer{margin:0;border:0;padding:0}
+.start-filters-drawer>summary{display:none;width:fit-content;min-height:44px;padding:10px 0;color:var(--tok-cobalt,#4054f4);font-size:.95rem;font-weight:600;cursor:pointer}
+.start-filters-drawer>summary::-webkit-details-marker{display:none}
+@media (max-width:1049px){
+  .start-filters-drawer>summary{display:list-item}
+  .start-filters-drawer{border-bottom:1px solid #dfe5ee;padding-bottom:8px}
+  #start-step-degree.start-step{display:flex;flex-direction:column}
+  .start-filter-cluster{order:4}
+  .start-personal-tools{order:5}
+  .start-count{order:6}
+  .start-results{order:7}
+  #start-more{order:8}
+  .start-help{order:9}
+}

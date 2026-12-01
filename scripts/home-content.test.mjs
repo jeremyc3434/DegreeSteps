@@ -79,7 +79,7 @@ test('the homepage has one clear route focal point, connected course steps and n
  assert.match(hero,/See the plan/);assert.match(hero,/Sign in when you’re ready to save/);
  assert(hero.includes('href="'+example.planUrl.replace(/&/g,'&amp;')+'">Start a plan for this degree<'));
  assert.match(hero,/See the full starting plan/);assert.match(hero,/Choose your courses when you build your own plan\. This example isn’t saved\./);
- assert.match(first,/href="\/start.html">Build my plan/);assert.doesNotMatch(hero,/class="home-journey-actionbar"/,'the page never overlays a second sticky conversion action');
+ assert.match(first,/href="\/start.html">Build my plan/);assert.match(first,/home-journey-actions[\s\S]*href="\/start.html\?step=quiz">Help me choose/);assert.match(first,/href="\/import-courses.html">Use my courses/);assert.doesNotMatch(hero,/class="home-journey-actionbar"/,'the page never overlays a second sticky conversion action');
  assert.equal((hero.match(/data-home-course-choice/g)||[]).length,1);
  assert.equal((html.match(/data-home-route-example\b/g)||[]).length,1);assert.equal((html.match(/id="home-route-example-data"/g)||[]).length,1);
  assert.equal(routeData(html).personalCreditsAwarded,0);

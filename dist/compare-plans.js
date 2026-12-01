@@ -9,10 +9,21 @@
  const pendingDiscoveries=new Map(),discoveryResults=new Map(),sourceSelections=new Map();
  const readyRoutes = () => typeof DegreeProgramCatalog.planLibraryRoutes==='function'?DegreeProgramCatalog.planLibraryRoutes(catalog,models):[];
  // The picker and automatic suggestions share the unique publication-ready set.
- let planIndex=null,discoveryLinkConsumed=false;
+ let planIndex=null,discoveryLinkConsumed=false,useDialogRequired=true,linkedPlanOpened=false;
  // Discovery links preview one exact published degree without saving comparison choices.
  const linkedRoute=()=>!discoveryLinkConsumed&&params.get('from')==='courses'&&/^[A-Za-z0-9][A-Za-z0-9_-]{0,159}$/.test(params.get('degree')||'')?DegreeProgramCatalog.publishedPlans(catalog,models).find(route=>route.id===params.get('degree'))||null:null;
  const linkedFormat=()=>['online','campus'].includes(params.get('format'))&&Boolean(linkedRoute()?.modalities?.includes(params.get('format')));
+ function useConfirmationOpen(){return !useDialogRequired||$('comparison-use').open;}
+ function maybeOpenLinkedPlan(){
+  if(linkedPlanOpened||viewPending||confirming)return;
+  const route=linkedRoute();
+  if(!route)return;
+  const id='route:'+route.id,chosen=view.scenarios.find(s=>s.id===id);
+  if(!chosen?.available||!chosen.canUse)return;
+  if(needsVersionBackup(latest(),id))return;
+  linkedPlanOpened=true;
+  previewUse(id);
+ }
  function consumeDiscoveryLink(){
   discoveryLinkConsumed=true;
   if(params.has('degree')){params.delete('degree');params.delete('format');try{if(typeof history!=='undefined'&&typeof history.replaceState==='function')history.replaceState(null,'','compare-plans.html'+(params.toString()?'?'+params:'')+(location.hash||''));}catch{/* A blocked history update cannot undo explicit comparison choices. */}}
@@ -271,7 +282,7 @@
    $('compare-slot').innerHTML=(view.hasTarget?[]:['<option value="0">First option</option>']).concat(['<option value="1">Second option</option>','<option value="2">Third option</option>']).join('');
    $('comparison-status').textContent=explicitlyEmpty?'No plans selected. Choose a degree or show suggestions.':view.hasTarget?'Each plan uses your same saved courses. Choose Use this plan when you’re ready to switch.':candidate?'Course preview only. These checks do not choose a degree or record finished credits.':'Compare these options, then choose Use this plan to open its courses. Your degree stays unchosen until then.';
    $('comparison-course-fit-note').hidden=false;$('comparison-course-fit-note').innerHTML='<span>'+(['cost','tuition','terms'].includes($('compare-priority').value)&&view.scenarios.some(s=>s.available&&s.eligible&&!estimateMetric(s,$('compare-priority').value))?'Not every plan here has a reviewed planning estimate, so none is marked lowest or fastest. ':'')+'Compared '+number(view.mappedProgramsChecked)+' degree course plans using your same course collection.</span>'+(view.hasTarget?' <a href="portal.html?view=edit">Change my preferences →</a>':!candidate?' <button type="button" data-edit-goal>Change my preferences</button>':'');
-  }catch(e){if(ticket!==revision||superseded(e))return;viewPending=false;fail(e);$('comparison-results').setAttribute('aria-busy','false');$('comparison-status').textContent='Your saved courses and active plan are unchanged.';}},75);
+  maybeOpenLinkedPlan();}catch(e){if(ticket!==revision||superseded(e))return;viewPending=false;fail(e);$('comparison-results').setAttribute('aria-busy','false');$('comparison-status').textContent='Your saved courses and active plan are unchanged.';}},75);
  }
  function renderSaved(){
   const rows=state.whatIf?.snapshots||[];
@@ -309,6 +320,8 @@
   if(!chosen?.available||!chosen.canUse)throw Error('This degree needs an exact usable course map before it can become your plan.');
   pendingId=id;pendingDestination=destination;
   const stored=latest(),preview=Engine.applyScenario(stored,pendingId,catalog,{...options(),...(options().fromCourses?{collectionSelections:chosen.summary?.collectionSelections||{}}:{})});
+  if(!needsVersionBackup(stored,id)){useDialogRequired=false;return confirmUse();}
+  useDialogRequired=true;
   $('comparison-use-content').innerHTML='<strong>'+esc(chosen.draft.pathway.title)+'</strong><p>'+esc(chosen.draft.pathway.school)+'</p>'+(preview.profile.modality!==state.profile.modality?'<p>Study format changes from '+esc(state.profile.modality||'flexible')+' to '+esc(preview.profile.modality)+'.</p>':'')+(options().fromCourses?'<p>Matching unfinished courses become proposed choices. Your original course statuses and school evaluations stay the same.</p>':'')+nextStepsHTML(preview,chosen.draft)+(destination.includes('cost-time')?'<p>Choose this plan, then add your tuition quote or study pace.</p>':'');
   const note=$('comparison-use').querySelector?.(':scope > p');if(note)note.textContent='Your course records and private notes stay saved. Your current active plan will be saved as a version.';
   if(needsVersionBackup(stored,id)&&(stored.whatIf?.snapshots||[]).length>=20)showVersionCapacity(stored,preview,id);
@@ -322,9 +335,9 @@
   try{
    const stored=latest(),version=JSON.stringify(stored),selectedRoute=view.scenarios.find(s=>s.id===id)?.draft.pathway,pending=pendingDiscoveries.get(selectedRoute?.id);
    let fresh=pending?DegreeProgramCatalog.rememberDiscovery(stored,pending):stored;attachPrivateCurricula(fresh);state=fresh;
-   await ensureRouteModels(routesForComparison());if(ticket!==revision||pendingId!==id||!$('comparison-use').open)return false;
+   await ensureRouteModels(routesForComparison());if(ticket!==revision||pendingId!==id||!useConfirmationOpen())return false;
    const settings=options(),checked=await runner().run('build',{state:fresh,catalog:comparisonCatalog(fresh),models,costs,options:settings});
-   if(ticket!==revision||pendingId!==id||!$('comparison-use').open)return false;
+   if(ticket!==revision||pendingId!==id||!useConfirmationOpen())return false;
    if(JSON.stringify(latest())!==version)throw Error('Your courses or plan changed while this comparison was running. Nothing was saved. Review the updated comparison and choose your plan again.');
    const choice=checked.scenarios.find(s=>s.id===id);
    if(!choice?.available||!choice.canUse||choice.eligible===false)throw Error('This plan no longer fits the current course choices and preferences. Nothing was saved. Review the updated comparison.');

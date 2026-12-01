@@ -14,7 +14,10 @@ body.home-public .home-goal-copy .home-goal-title { margin:0; max-width:16ch; fo
 .home-goal-title>span { display:block; color:var(--journey-blue); }
 .home-goal-copy .home-journey-lede { margin:24px 0 0; color:var(--journey-muted); font-size:1.125rem; line-height:1.65; max-width:40ch; }
 .home-journey-start { display:flex; flex-direction:column; align-items:flex-start; gap:12px; margin-top:28px; }
-.home-journey-start>.site-button { min-height:50px; padding:12px 22px; font-size:1rem; border-radius:9px; }
+.home-journey-actions { display:flex; flex-wrap:wrap; align-items:center; gap:12px; }
+.home-journey-start>.site-button,.home-journey-actions>.site-button { min-height:50px; padding:12px 22px; font-size:1rem; border-radius:9px; }
+.home-journey-quiz { display:inline-flex; align-items:center; justify-content:center; min-height:50px; padding:12px 22px; border:1px solid var(--journey-blue); border-radius:9px; color:var(--journey-blue); font-size:1rem; text-decoration:none; background:#fff; }
+.home-journey-quiz:hover { background:#f4f6fb; }
 .home-journey-start>span,.home-journey-existing { color:var(--journey-muted); font-size:.875rem; line-height:1.6; }
 .home-journey-existing { margin:20px 0 0; }
 .home-journey-existing a { color:var(--journey-blue); min-height:44px; display:inline-flex; align-items:center; text-underline-offset:4px; }
