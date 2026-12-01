@@ -47,9 +47,9 @@ test('the schools Jeremy named now show a published limit, with exact URLs for E
 
 test('researched-but-unconfirmed and never-researched colleges are different states, and provider-only listings are the lowest group',()=>{
   const states=new Set(data.schools.map(school=>school.transferEvidence.state));
-  assert(states.has('not-researched')&&states.has('reviewed-no-limit'));
+  assert(states.has('not-researched'));
   for(const school of data.schools.filter(entry=>entry.transferEvidence.state==='not-researched'))assert.equal(school.relevance.providerLeadOnly,true,school.id+' is provider-only');
-  const never=expanded.find(item=>item.transferEvidence.state==='not-researched'),reviewed=expanded.find(item=>item.transferEvidence.state==='reviewed-no-limit');
+  const never=expanded.find(item=>item.transferEvidence.state==='not-researched'),reviewed=expanded.find(item=>item.transferEvidence.state==='reviewed-no-limit')||{...never,transferEvidence:{...never.transferEvidence,state:'reviewed-no-limit',tier:2}};// round 2 resolved every reviewed school, so the label is checked on a synthetic copy
   assert.equal(UI.transferUnknownLabel(never),'Not researched yet');
   assert.equal(UI.transferUnknownLabel(reviewed),'Not yet confirmed');
   assert(UI.renderCard(never,0,{view:'general'}).includes('Not researched yet'));
