@@ -846,6 +846,21 @@
       "retrieval": "public-search-index; direct course page returned HTTP 403 during this review",
       "listedCreditQuantity": 4,
       "listedCreditUnit": "credits"
+    },
+    {
+      "id": "liberty-undergraduate-catalog-policies-2026-12-01",
+      "title": "Liberty 2026–2027 Undergraduate Catalog (current revision): online and resident academic policies",
+      "url": "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf#pages=29-56&columns=2",
+      "kind": "university",
+      "roles": [
+        "policy"
+      ],
+      "checked": "2026-12-01",
+      "capture": "content/source-captures/bda2fa4ed237b6d8.txt",
+      "captureSha256": "bda2fa4ed237b6d8052e6e688acdcf4f35d969dc9d63d030673a64227bd3d26d",
+      "documentSha256": "b3859f81ae720d5ceee74e7b9e8b189c814a9de011f08e556ffd3b1e578f4aae",
+      "scope": "Academic Information and Policies for the online program (pages 29–41) and the resident program (pages 42–56) in the current catalog build, re-checked 2026-12-01.",
+      "pages": "29-56"
     }
   ],
   "requirements": [
@@ -6423,6 +6438,22 @@
       "sourceIds": [
         "liberty-interdisciplinary-degree-2026-2027-reviewed",
         "liberty-residential-academic-policy-2026-2027-reviewed"
+      ]
+    },
+    {
+      "id": "liberty-future-course-request",
+      "kind": "school-preapproval",
+      "message": "Submit a Future Course Request to Liberty before you register for any outside course in this plan. Liberty’s catalog says: “Prior to registering for any course at another institution, students must submit a Future Course Request to guarantee transferability.”",
+      "owner": "student",
+      "status": "personal-task",
+      "sourceIds": [
+        "liberty-undergraduate-catalog-policies-2026-12-01"
+      ],
+      "quotes": [
+        {
+          "sourceId": "liberty-undergraduate-catalog-policies-2026-12-01",
+          "text": "Prior to registering for any course at another institution, students must submit a Future Course Request to guarantee transferability."
+        }
       ]
     }
   ],

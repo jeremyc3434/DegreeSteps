@@ -569,7 +569,8 @@
     const baseline=Object.values(data?.baselines||{}).find(item=>item.modelId===model.id&&item.pathwayId===route.id);
     if(!baseline||baseline.summary?.totalCredits!==model.totalCredits||!Array.isArray(baseline.rows))return next;
     const selections={};
-    for(const row of baseline.rows){const req=model.requirements.find(item=>item.id===row.requirementId),option=req?.options.find(item=>item.id===row.optionId&&item.provider===row.provider&&item.credits===row.credits);if(!option)return next;if(!window.DegreePlanner.assessmentAllowsOption(model,option,{proctoringPreference:next.profile.proctoringPreference},req.id))continue;selections[req.id]=option.id;}
+    const balancePolicy=window.DegreePlanner?.creditBalancePolicy?.(model);
+    for(const row of baseline.rows){const req=model.requirements.find(item=>item.id===row.requirementId),option=req?.options.find(item=>item.id===row.optionId&&item.provider===row.provider&&item.credits===row.credits);if(!option)return next;if(balancePolicy?.balanceRequirementIds.includes(req.id))continue;if(!window.DegreePlanner.assessmentAllowsOption(model,option,{proctoringPreference:next.profile.proctoringPreference},req.id))continue;selections[req.id]=option.id;}
     const scenario=Sheet.scenario(next,model.id),explicit=Array.isArray(next.scenarios?.[model.id]?.providers);
     if(!explicit)scenario.providers=[...new Set([...scenario.providers,...model.requirements.flatMap(req=>req.options.filter(option=>selections[req.id]===option.id).map(option=>option.provider)).filter(provider=>provider&&provider!=='University')])];
     else for(const req of model.requirements){const option=req.options.find(item=>item.id===selections[req.id]);if(option&&option.provider!=='University'&&!scenario.providers.includes(option.provider))delete selections[req.id];}
@@ -637,7 +638,7 @@
         const ids=Array.isArray(baseline.rows)?baseline.rows.map(row=>row.requirementId):[];
         if(baseline.summary?.totalCredits!==model.totalCredits||ids.length!==model.requirements.length||new Set(ids).size!==ids.length||model.requirements.some(req=>!ids.includes(req.id))||publishedRoute(route)&&(baseline.qualityReady!==true||baseline.researchStatus!=='research-ready')){state=beforeState;throw Error('The complete saved course choices are temporarily unavailable. Your existing plan is still saved.');}
         const gcu=route.id==='gcu-bsba-campus'&&model.id==='curriculum-gcu-bsba-campus',planner=window.DegreePlanner;
-        const creditBalance=gcu&&planner?.creditBalancePolicy(model);
+        const creditBalance=planner?.creditBalancePolicy?.(model);
         if(gcu&&(!creditBalance||baseline.modality!=='campus'||baseline.rows.some(row=>row.status!=='planned'))){state=beforeState;throw Error('The saved course choices need an updated credit check. Your existing plan is still saved.');}
         const selections={};
         for(const row of baseline.rows||[]){
@@ -1250,8 +1251,11 @@
       state.templateOrigin = {title,context,pathwayId:route.id};
       if (publicPlan) {
         const model = models.find(m => m.id === route.modelId), selections = {}; let unmatched = 0;
+        const publicBalance = model && window.DegreePlanner?.creditBalancePolicy?.(model);
         for (const c of publicPlan.courses) {
           const req = model?.requirements.find(r => r.id === c.requirementId), option = req?.options.find(o => o.id === c.courseId && o.provider === c.provider && o.credits === c.credits);
+          // The derived university credit-balance course is allocated by the planner, never chosen.
+          if (option && publicBalance?.balanceRequirementIds.includes(req.id)) continue;
           if (option) selections[req.id] = option.id; else unmatched++;
         }
         const id = model?.id || route.id;
