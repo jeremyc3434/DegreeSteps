@@ -8,6 +8,7 @@ import {renderProviderResearchFacts} from './provider-research-facts.mjs';
 import {createRequire} from 'node:module';
 import {renderCostWidget,renderCostMethodology} from './cost-content.mjs';
 import {loadPublicPlans,removeObsoletePreviews,renderPublicPlanHub,renderPublicPlan,renderPlanCard,setTransferPaths} from './public-plan-pages.mjs';
+import {writeMergedPlanFreshness} from './pathway-factory/freshness.mjs';
 import {loadTransferCourses,renderTransferCourse,renderTransferIndex,transferDescription,removeObsoleteTransferPages} from './transfer-pages.mjs';
 import {icon,sourceCategories,sourceCategory,articleIcon,schoolMarkHTML} from './public-visuals.mjs';
 import {normalizeLeadSettings} from '../server/leads.mjs';
@@ -67,6 +68,7 @@ const example=buildHomeExample({program:exampleProgram,baseline:Object.values(ex
 // the student finder. The complete research inventory remains available to admins.
 const planScope=(index=>{assert.equal(index.selectionPolicy,'publication-ready-models-v1');const plans=Object.values(index.plans);assert(plans.every(plan=>publishedModelIds.has(plan.modelId)&&plan.start?.tier==='reviewed'));assert.equal(new Set(plans.map(plan=>plan.modelId)).size,plans.length);return {total:plans.length,schools:new Set(plans.map(plan=>plan.route.school)).size,reviewed:plans.length};})(JSON.parse(await readFile(resolve(dist,'data/plan-course-index.json'),'utf8')));
 const homeEstimate=buildHomeEstimate({example,program:exampleProgram,baseline:Object.values(exampleBaselines.baselines).find(row=>row.modelId===exampleProgram.id),Planner:createRequire(import.meta.url)(resolve(dist,'planner.js')),Estimate:createRequire(import.meta.url)(resolve(dist,'plan-estimate-engine.js')),rates:JSON.parse(await readFile(resolve(dist,'data/plan-estimate-rates.json'),'utf8')),indexEntry:JSON.parse(await readFile(resolve(dist,'data/plan-library-index.json'),'utf8')).plans[exampleProgram.id]});
+await writeMergedPlanFreshness();
 const publicPlans=await loadPublicPlans(dist);
 await removeObsoletePreviews(dist,publicPlans);
 const pages = [];

@@ -7,12 +7,17 @@ const text=path=>readFile(new URL(path,import.meta.url),'utf8');
 const json=async path=>JSON.parse(await text(path));
 const CATALOG_QUOTE='Prior to registering for any course at another institution, students must submit a Future Course Request to guarantee transferability.';
 
-test('data/plan-freshness.json exists as a valid, optional freshness file so the page request no longer 404s',async()=>{
+test('data/plan-freshness.json exists as a valid freshness file so the page request no longer 404s',async()=>{
   const file=await json('./dist/data/plan-freshness.json');
   assert.equal(file.kind,'plan-freshness');assert.equal(file.version,1);
   assert.match(file.generatedOn,/^\d{4}-\d{2}-\d{2}$/);
+  assert.equal(file.scheduledRecheckDays,30);
   assert(file.plans&&typeof file.plans==='object'&&!Array.isArray(file.plans));
-  for(const [id,entry] of Object.entries(file.plans))assert(entry.status==='rechecking'&&/^\d{4}-\d{2}-\d{2}$/.test(entry.since),id);
+  for(const [id,entry] of Object.entries(file.plans)){
+    if(entry.status==='rechecking')assert.match(entry.since,/^\d{4}-\d{2}-\d{2}$/,id);
+    else if(entry.status==='due'){assert.match(entry.lastChecked,/^\d{4}-\d{2}-\d{2}$/,id);assert.match(entry.dueOn,/^\d{4}-\d{2}-\d{2}$/,id);}
+    else assert.fail('unexpected freshness status for '+id+': '+entry.status);
+  }
 });
 
 test('standalone Liberty plans carry the sourced Future Course Request step the student sees after the enrollment question',async()=>{

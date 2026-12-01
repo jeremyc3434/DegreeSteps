@@ -93,3 +93,40 @@ test('count text explains 93 bachelor’s-degree colleges inside a research set 
   assert(page.includes('Transfer evidence groups')===false,'methodology wording lives on the methodology page');
   assert(fs.readFileSync('dist/rankings/methodology/index.html','utf8').includes('Transfer evidence groups order the list.'));
 });
+
+test('Liberty, SNHU, Cumberlands, Azusa Pacific and California Baptist show a published limit with a verbatim quote and source link',()=>{
+  const needed={
+    liberty:'With Liberty, you can transfer in up to 75% of your degree',
+    snhu:'At SNHU, you can transfer in up to 90 credits',
+    cumberlands:'Undergraduate Students may transfer up to 75 percent',
+    'azusa-pacific':'no more than 70 units of coursework from a two-year institution',
+    'california-baptist':'A maximum of 100 semester units may be accepted in transfer'
+  };
+  for(const [id,needle] of Object.entries(needed)){
+    const school=byId(id);
+    assert(school,id+' is in the rankings data');
+    const quotes=(school.transferEvidence.limits||[]).filter(limit=>limit.quote);
+    assert(quotes.length,id+' has a quoted transfer limit');
+    const card=UI.renderCard(school,0,{view:'general'});
+    assert(card.includes('rankings-limit-quotes'),id+' card has an expandable quote block');
+    assert(norm(card).includes(norm(needle)),id+' card includes the official quote');
+    const source=school.sources.find(item=>item.id===quotes[0].sourceId);
+    assert(source&&source.url,id+' quote cites a source URL');
+    assert(card.includes(source.url),id+' card links the official source');
+  }
+});
+
+test('a missing tuition benchmark is labeled as tuition and visually separated from transfer evidence',()=>{
+  const missing=data.schools.find(school=>school.id==='excelsior'||school.name.includes('Western States'));
+  const excelsior=byId('excelsior'),western=byId('ipeds-210438');
+  assert.equal(UI.tuition(excelsior).value,'Tuition: not yet confirmed');
+  assert.equal(UI.tuition(western).value,'Tuition: not yet confirmed');
+  assert.match(UI.tuition(excelsior).detail,/tuition/i);
+  const card=UI.renderCard(excelsior,0,{view:'general'});
+  assert(card.includes('rankings-fact--tuition'));
+  assert(card.includes('rankings-fact--transfer'));
+  assert(card.includes('Tuition: not yet confirmed'));
+  assert(fs.readFileSync('dist/rankings.css','utf8').includes('.rankings-fact--tuition'));
+  const priced=data.schools.find(school=>school.tuition&&Number.isFinite(school.tuition.amount));
+  assert(!UI.tuition(priced).value.startsWith('Tuition: not yet confirmed'));
+});

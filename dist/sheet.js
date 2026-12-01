@@ -544,11 +544,16 @@ if(typeof module==='object'&&module['exports'])module['exports']={reviewedBaseli
     if(!planFreshnessPromise)planFreshnessPromise=Promise.resolve().then(()=>fetch('data/plan-freshness.json')).then(response=>response.ok?response.json():null).then(data=>{planFreshness=data?.plans&&typeof data.plans==='object'&&!Array.isArray(data.plans)?data.plans:{};renderFreshness();return planFreshness;}).catch(()=>{planFreshness={};return planFreshness;});
     return planFreshnessPromise;
   }
+  function freshnessNoteText(entry){
+    const date=value=>new Intl.DateTimeFormat('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'}).format(new Date(value+'T00:00:00Z'));
+    if(entry?.status==='rechecking'&&/^\d{4}-\d{2}-\d{2}$/.test(entry.since||''))return 'Rechecking: the school updated a source page on '+date(entry.since)+'.';
+    if(entry?.status==='due'&&/^\d{4}-\d{2}-\d{2}$/.test(entry.lastChecked||''))return 'A cited source was last checked '+date(entry.lastChecked)+' and is due for a scheduled recheck.';
+    return '';
+  }
   function renderFreshness() {
-    const entry=task?null:planFreshness?.[pathway?.id],show=entry?.status==='rechecking'&&/^\d{4}-\d{2}-\d{2}$/.test(entry.since||'');
+    const entry=task?null:planFreshness?.[pathway?.id],text=freshnessNoteText(entry),show=Boolean(text);
     let node=$('sheet-freshness');
     if(!node){if(!show||!$('sheet-school-check'))return;node=document.createElement('p');node.id='sheet-freshness';node.className='sheet-freshness';node.setAttribute('role','note');$('sheet-school-check').before(node);}
-    const text=show?'Rechecking: the school updated a source page on '+new Intl.DateTimeFormat('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'}).format(new Date(entry.since+'T00:00:00Z'))+'.':'';
     if(node.textContent!==text)node.textContent=text;node.hidden=!show;
   }
   function render({persist=true}={}) {
