@@ -118,8 +118,16 @@ async function select(page, selector, value) {
 }
 
 async function search(page, query) {
-  if (await page.locator('#rankings-query').inputValue() === query) return;
-  await page.locator('#rankings-query').fill(query);
+  const input = page.locator('#rankings-query');
+  if (await input.inputValue() === query && (new URL(page.url()).searchParams.get('q') || '') === query) return;
+  // CI showed a fill('') landing while focus was still returning from a closing
+  // dialog, leaving the old name in the field, so the URL could never clear.
+  // Confirm the student-visible field holds the query before waiting on results.
+  for (let attempt = 0; attempt < 3 && await input.inputValue() !== query; attempt++) {
+    await input.focus();
+    await input.fill(query);
+  }
+  assert.equal(await input.inputValue(), query, 'The college search field holds the typed query.');
   await page.waitForFunction(value => (new URL(location.href).searchParams.get('q') || '') === value, query);
 }
 
