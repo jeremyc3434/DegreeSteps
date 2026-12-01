@@ -33,6 +33,8 @@ export function questionsFor(findings){
   const openChoices=new Set(blocking.filter(f=>f.code==='open-course-choice').flatMap(f=>f.requirementIds||[])).size;
   if(openChoices)out.push('Pick a course for '+plural(openChoices,'open course choice')+' in this plan, then ask the school to confirm '+(openChoices===1?'it counts':'they count')+'.');
   if(unmatched||!out.length)out.push(generic);
+  // A confirm-with-school student task can carry the exact question to ask; it never blocks the plan.
+  for(const f of findings.filter(f=>f.code==='personal-condition'&&typeof f.question==='string'&&f.question.trim()))out.push(f.question.trim());
   return [...new Set(out)];
 }
 

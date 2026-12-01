@@ -105,6 +105,7 @@
   function conditionText(option) {const value=list(option?.conditions).map(text).find(Boolean);if(!value)return '';const clean=value.replace(/[.;:\s]+$/,'');return clean.length>110?clean.slice(0,107).replace(/\s+\S*$/,'')+'…':clean;}
   function reviewKind(requirement, option, review) {
     if(Planner&&typeof Planner.openSlotPlaceholder==='function'&&Planner.openSlotPlaceholder(requirement,option))return 'choose';
+    if(review&&option&&option.id&&review[option.id]==='choose')return 'choose';// a repeated university course: pick a different listed course
     if(!review||!option||!option.id||option.provider==='University')return option&&option.provider==='University'?'settled':null;
     return review[option.id]==='confirm'?'confirm':review[option.id]==='conditional'?'conditional':'settled';
   }

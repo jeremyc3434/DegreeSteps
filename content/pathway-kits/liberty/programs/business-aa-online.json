@@ -38,9 +38,33 @@
       "Do not automatically remove RLGN 104 at 45 transfer credits or THEO 104 at 60 transfer credits. The source permits those waivers, but this ledger retains both courses until individual evaluation."
     ],
     "unresolved": [
-      "Confirm individual catalog eligibility, major-course residency allocation, course prerequisites, and written transfer evaluation.",
-      "Outside-course equivalencies must be sourced separately; a university requirement is not evidence that a particular accelerated course transfers.",
-      "State-specific online general-education requirements may differ; consult the applicable state degree completion plan.",
+      {
+        "id": "liberty-written-transfer-evaluation",
+        "owner": "student",
+        "status": "personal-task",
+        "sourceIds": [
+          "liberty-undergraduate-catalog-policies-2026-12-01"
+        ],
+        "message": "Send Liberty your official transcripts for its written transfer evaluation. That evaluation confirms your catalog, how outside credit counts toward the rule that 25% of your major must be taken through Liberty, and course prerequisites."
+      },
+      {
+        "id": "liberty-per-course-evidence",
+        "status": "resolved",
+        "resolution": "per-course-evidence",
+        "sourceIds": [
+          "liberty-undergraduate-catalog-policies-2026-12-01"
+        ],
+        "message": "Each outside course in this plan carries its own published or conditional match. A Liberty degree requirement on its own is never treated as proof that a particular outside course transfers."
+      },
+      {
+        "id": "liberty-state-degree-completion-plan",
+        "owner": "student",
+        "status": "personal-task",
+        "sourceIds": [
+          "liberty-undergraduate-catalog-policies-2026-12-01"
+        ],
+        "message": "If your state has its own general-education rules for online students, check Liberty’s degree completion plan for your state, and compare this plan with your Degree Completion Plan (DCP) audit once you enroll."
+      },
       {
         "id": "liberty-business-aa-online-specific-research-hold-2026-11-25",
         "message": "DegreeSteps must resolve the same published prerequisite and delivery conflict for this Business A.A. online route: required BUSI 301 has BUSI 105 as its prerequisite, and the current catalog offers BUSI 105 residentially only. An official online offering, approved substitution or exact eligible transfer award is still needed; no exemption is assumed.",
@@ -49,6 +73,22 @@
         "field": "prerequisites",
         "sourceIds": [
           "liberty-business-aa-online-specific-research-hold-2026-11-25"
+        ]
+      },
+      {
+        "id": "liberty-future-course-request",
+        "kind": "school-preapproval",
+        "message": "Submit a Future Course Request to Liberty before you register for any outside course in this plan. Liberty’s catalog says: “Prior to registering for any course at another institution, students must submit a Future Course Request to guarantee transferability.”",
+        "owner": "student",
+        "status": "personal-task",
+        "sourceIds": [
+          "liberty-undergraduate-catalog-policies-2026-12-01"
+        ],
+        "quotes": [
+          {
+            "sourceId": "liberty-undergraduate-catalog-policies-2026-12-01",
+            "text": "Prior to registering for any course at another institution, students must submit a Future Course Request to guarantee transferability."
+          }
         ]
       }
     ],

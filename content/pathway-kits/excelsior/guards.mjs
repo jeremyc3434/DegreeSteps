@@ -38,12 +38,17 @@ function residencyStaysAtExcelsior(doc){
   }
 }
 
-/** Unknown stays unknown: no non-collegiate (ACE/NCCRS) ceiling is asserted without an Excelsior source. */
+/** Unknown stays unknown: no non-collegiate (ACE/NCCRS) ceiling is asserted without an Excelsior source; the overall transfer ceiling governs. */
 function alternativeCapUnknown(doc){
   for(const m of doc.models){
     assert.equal(m.alternativeMaxCredits,undefined,`${m.title}: no ACE/NCCRS ceiling was sourced; do not invent one`);
     const evidence=m.policyEvidence?.alternativeMaxCredits;
-    assert.ok(evidence&&evidence.value===null&&evidence.status==='not-found',`${m.title}: the open ACE/NCCRS ceiling must stay recorded as not found`);
+    assert.ok(evidence&&evidence.value===null&&['not-found','no-separate-limit-published'].includes(evidence.status),`${m.title}: the ACE/NCCRS ceiling must stay recorded as not found or as no separate limit published`);
+    // "No separate limit published" is a resolution only with the quoted policy that lists limits for other programs (2026-12-01).
+    if(evidence.status==='no-separate-limit-published'){
+      const review=list(m.policyReview).find(item=>item.field==='alternativeMaxCredits');
+      assert.ok(review&&review.status==='resolved'&&review.resolution==='no-separate-limit-published'&&list(review.quotes).length&&list(review.quotes).every(q=>review.sourceIds.includes(q.sourceId)),`${m.title}: a no-separate-limit resolution needs its quoted Excelsior source`);
+    }
   }
 }
 

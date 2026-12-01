@@ -14,7 +14,7 @@ const kit={...committed,school:fresh.school,equivalencies:fresh.equivalencies,
  programs:[...fresh.programs.map(program=>({...program,file:committed.programs.find(original=>original.slug===program.slug).file})),...committed.programs.filter(program=>!migratedSlugs.has(program.slug))]};
 const target=value=>value.programs.find(program=>program.slug==='psychology-bs-online');
 const balance=program=>program.requirements.find(row=>row.id===program.modelFields.degreeCreditBalancePolicy.balanceRequirementIds[0]);
-const verify=value=>verifyKit(value,{asOf:'2026-11-29'});
+const verify=value=>verifyKit(value,{asOf:'2026-12-01'}); // kits now carry 2026-12-01 policy re-checks
 const creditErrors=result=>result.errors.filter(error=>error.code==='requirement-credits');
 
 test('the real migrated Liberty balance verifies only after production compilation validates its exact policy',async()=>{

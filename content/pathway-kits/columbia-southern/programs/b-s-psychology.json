@@ -521,18 +521,27 @@
     },
     "upperLevelMinimum": {
       "value": null,
-      "status": "not-established",
+      "status": "none-published",
       "sourceIds": [
+        "columbia-southern-catalog-2026-2028-policies-2026-11-23",
         "columbia-southern-b-s-psychology-catalog-2026-11-23"
       ],
       "quotes": [
+        {
+          "sourceId": "columbia-southern-catalog-2026-2028-policies-2026-11-23",
+          "text": "complete a minimum of 120 credit hours in a bachelor’s program."
+        },
+        {
+          "sourceId": "columbia-southern-catalog-2026-2028-policies-2026-11-23",
+          "text": "complete at least 25 percent of the courses within an undergraduate program at CSU."
+        },
         {
           "sourceId": "columbia-southern-b-s-psychology-catalog-2026-11-23",
           "text": "taking into consideration the degree program upper-level requirements."
         }
       ],
-      "basis": "The catalog asks students to choose open electives “taking into consideration the degree program upper-level requirements” but publishes no number for them.",
-      "reviewed": "2026-11-26"
+      "basis": "Columbia Southern’s 2026–2028 Graduation Requirements Policy sets a 120-credit total and 25% at CSU for a bachelor’s degree but publishes no number of upper-level credits. The program catalog asks students to pick open electives “taking into consideration the degree program upper-level requirements”.",
+      "reviewed": "2026-12-01"
     }
   },
   "modelFields": {
@@ -572,13 +581,43 @@
     "policyReview": [
       {
         "field": "upperMinCredits",
-        "status": "unverified",
-        "message": "The catalog asks students to choose open electives “taking into consideration the degree program upper-level requirements” but publishes no number for them.",
-        "question": "Ask Columbia Southern: how many upper-level (3000- and 4000-level) credits does this degree require? Its catalog refers to “the degree program upper-level requirements” for open electives but doesn’t give a number.",
+        "status": "resolved",
+        "resolution": "no-separate-limit-published",
         "sourceIds": [
+          "columbia-southern-catalog-2026-2028-policies-2026-11-23",
           "columbia-southern-b-s-psychology-catalog-2026-11-23"
         ],
-        "checkedOn": "2026-11-26"
+        "quotes": [
+          {
+            "sourceId": "columbia-southern-catalog-2026-2028-policies-2026-11-23",
+            "text": "complete a minimum of 120 credit hours in a bachelor’s program."
+          },
+          {
+            "sourceId": "columbia-southern-catalog-2026-2028-policies-2026-11-23",
+            "text": "complete at least 25 percent of the courses within an undergraduate program at CSU."
+          },
+          {
+            "sourceId": "columbia-southern-b-s-psychology-catalog-2026-11-23",
+            "text": "taking into consideration the degree program upper-level requirements."
+          }
+        ],
+        "checkedOn": "2026-12-01",
+        "message": "Columbia Southern’s 2026–2028 Graduation Requirements Policy sets a 120-credit total and 25% at CSU for a bachelor’s degree but publishes no number of upper-level credits. The program catalog asks students to pick open electives “taking into consideration the degree program upper-level requirements”."
+      }
+    ],
+    "unresolved": [
+      {
+        "id": "columbia-southern-upper-level-confirmation",
+        "message": "Confirm with Columbia Southern how many upper-level (3000- and 4000-level) credits your degree needs before you choose open electives. Its catalog refers to “the degree program upper-level requirements” but publishes no number; this plan counts only its named upper-level courses.",
+        "question": "Ask the school: how many upper-level credits does this degree require, and which upper-level courses must I take at Columbia Southern University itself?",
+        "owner": "student",
+        "status": "personal-task",
+        "kind": "confirm-with-school",
+        "field": "upperMinCredits",
+        "sourceIds": [
+          "columbia-southern-catalog-2026-2028-policies-2026-11-23",
+          "columbia-southern-b-s-psychology-catalog-2026-11-23"
+        ]
       }
     ]
   }

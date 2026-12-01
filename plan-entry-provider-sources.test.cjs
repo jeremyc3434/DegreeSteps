@@ -1,8 +1,10 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const Journey=require('./dist/journey-engine.js'),Catalog=require('./dist/program-catalog.js'),{loadData}=require('./scripts/audit-student-confirmations.cjs');
-const all=loadData(),ids=['excelsior-bs-psychology','excelsior-bs-business-no-concentration','wgu-catalog-689e417cff765fc9'],gcuId='gcu-bsba-campus';
-const subset={...all.catalog,pathways:all.catalog.pathways.filter(route=>[...ids,gcuId].includes(route.id))},publication=require('./dist/data/publication-index.json'),proof={...publication,plans:publication.plans.map(plan=>({...plan,routeIds:plan.routeIds.filter(id=>subset.pathways.some(route=>route.id===id))})).filter(plan=>plan.routeIds.length)},catalog=Catalog.attachPublicationIndex(subset,proof,require('./dist/data/curriculum-registry.json')),modelIds=new Set(catalog.pathways.map(route=>route.modelId)),models=all.models.filter(model=>modelIds.has(model.id));
+// Excelsior moved to the confirmation tier on 2026-12-01 (its policy questions have quoted answers); the negative case
+// now uses plans whose research is still genuinely open.
+const all=loadData(),ids=['excelsior-bs-psychology','excelsior-bs-business-no-concentration','wgu-catalog-689e417cff765fc9'],unfinished=['champlain-integrated-studies','odu-95aa066744a33cad'],gcuId='gcu-bsba-campus';
+const subset={...all.catalog,pathways:all.catalog.pathways.filter(route=>[...ids,...unfinished,gcuId].includes(route.id))},publication=require('./dist/data/publication-index.json'),proof={...publication,plans:publication.plans.map(plan=>({...plan,routeIds:plan.routeIds.filter(id=>subset.pathways.some(route=>route.id===id))})).filter(plan=>plan.routeIds.length)},catalog=Catalog.attachPublicationIndex(subset,proof,require('./dist/data/curriculum-registry.json')),modelIds=new Set(catalog.pathways.map(route=>route.modelId)),models=all.models.filter(model=>modelIds.has(model.id));
 const baselines=JSON.parse(fs.readFileSync(path.join(__dirname,'dist/data/baseline-index.json'),'utf8'));
 const KEY='degreepath-guide-v3',copy=value=>JSON.parse(JSON.stringify(value));
 function selected(id=ids[2]){const state=Journey.selectRoute(Journey.initialize(null,null,catalog),catalog.pathways.find(route=>route.id===id),catalog);state.journey={...state.journey,completed:true,intakeCompleted:true,view:'home'};return state;}
@@ -52,8 +54,8 @@ test('opening a plan whose browsing subject differs from its catalog field is no
  assert.doesNotThrow(()=>Journey.selectRoute(Journey.initialize(null,null,catalog),route,catalog));
 });
 
-test('unfinished Excelsior plans cannot become new public offers or replace an existing degree',async()=>{
- for(const id of ids.slice(0,2)){
+test('unfinished plans cannot become new public offers or replace an existing degree',async()=>{
+ for(const id of unfinished){
   assert.equal(isPublished(id),false,'This negative exercises a genuine unfinished research route.');
   for(const stored of [null,selected()]){
    const f=fixture({stored}),before=f.state();await assert.rejects(()=>f.api.use(id),/not available/);

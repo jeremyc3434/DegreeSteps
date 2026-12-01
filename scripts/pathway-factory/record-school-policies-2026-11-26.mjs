@@ -19,6 +19,8 @@ import {readFile} from 'node:fs/promises';
 import {root,readJSON,writeJSON,normalizeText} from './lib.mjs';
 
 export const CHECKED='2026-11-26';
+/** Verification-label fixes (2026-12-01): conservative and evidence-backed resolutions recorded with their quotes. */
+export const REVIEWED='2026-12-01';
 const src=(id,title,url,capture)=>({id,title,url,checked:CHECKED,capture:`content/source-captures/${capture}.txt`});
 const q=(sourceId,text)=>({sourceId,text});
 
@@ -61,10 +63,15 @@ export const SCHOOLS={
         q(CSU_PAGE,'Transfer credit for experiential learning may not exceed 25% of the degree program.'),
         q(CSU_SOPHIA,'Credit will be awarded based on current transfer credit policy and the ACE recommendation at the time of completion, which is subject to change.')],
       basis:'CSU lists ACE-reviewed courses, credit by examination and ACE-evaluated training as sources of transfer credit separate from “Experiential or Equivalent Learning”, which its catalog defines as a Prior Learning Assessment (PLA) review. The 25% experiential-learning cap therefore limits PLA credit, not ACE-recommended courses; CSU’s published Sophia agreement awards Sophia credit under the current transfer credit policy. So ACE/NCCRS-recommended credit is limited only by the overall transfer maximum (75% of the degree).'},
-    upper:{open:{
-      quotes:[],programQuote:'taking into consideration the degree program upper-level requirements.',
-      message:'The catalog asks students to choose open electives “taking into consideration the degree program upper-level requirements” but publishes no number for them.',
-      question:'Ask Columbia Southern: how many upper-level (3000- and 4000-level) credits does this degree require? Its catalog refers to “the degree program upper-level requirements” for open electives but doesn’t give a number.'}},
+    // 2026-12-01 (approved conservative build): the 2026–2028 Graduation Requirements Policy sets the bachelor’s total and
+    // 25% residency but publishes no upper-level number. The plan keeps its named upper-level courses and the student
+    // gets a confirm-with-school task; no number is invented.
+    upper:{resolved:{resolution:'no-separate-limit-published',reviewed:REVIEWED,
+      quotes:[q(CSU_POLICY,'complete a minimum of 120 credit hours in a bachelor’s program.'),q(CSU_POLICY,'complete at least 25 percent of the courses within an undergraduate program at CSU.')],
+      programQuote:'taking into consideration the degree program upper-level requirements.',
+      basis:'Columbia Southern’s 2026–2028 Graduation Requirements Policy sets a 120-credit total and 25% at CSU for a bachelor’s degree but publishes no number of upper-level credits. The program catalog asks students to pick open electives “taking into consideration the degree program upper-level requirements”.',
+      task:{id:'columbia-southern-upper-level-confirmation',message:'Confirm with Columbia Southern how many upper-level (3000- and 4000-level) credits your degree needs before you choose open electives. Its catalog refers to “the degree program upper-level requirements” but publishes no number; this plan counts only its named upper-level courses.',
+        question:'Ask the school: how many upper-level credits does this degree require, and which upper-level courses must I take at Columbia Southern University itself?'}}},
     notes:{
       experientialLearningMax:{value:0.25,scope:'Prior Learning Assessment (experiential learning) credit only; not ACE-recommended courses, exams or training.',sourceIds:[CSU_SOURCES,CSU_PAGE],
         quotes:[q(CSU_SOURCES,'will consider experiential learning credit through a Prior Learning Assessment (PLA) review.'),q(CSU_SOURCES,'Transfer credit for experiential learning may not exceed 25% of the degree program.'),q(CSU_PAGE,'Transfer credit for experiential learning may not exceed 25% of the degree program.')]},
@@ -139,22 +146,35 @@ export const SCHOOLS={
   bellevue:{
     sources:[],
     alternative:{
-      levels:{associate:'transfer',bachelor:{
-        message:'The catalog accepts up to 90 hours of experiential/prior learning but does not say whether ACE-recommended courses count toward that limit or only toward the 97-credit transfer maximum.',
-        question:'Ask Bellevue whether ACE-recommended courses (such as Sophia) count toward its 90-hour limit on experiential/prior learning, or only toward the overall transfer maximum.'}},
+      // 2026-12-01: the catalog does not say whether ACE-recommended courses count toward the 90-hour prior-learning
+      // limit or only toward the overall transfer maximum. Apply the lower reading (at most 90 alternative credits), so
+      // the open question cannot make a plan exceed a published limit.
+      levels:{associate:'transfer',bachelor:{conservative:{value:90,resolution:'non-binding-for-plan',reviewed:REVIEWED,
+        task:{id:'bellevue-alternative-limit-question',message:'Optional: ask Bellevue whether ACE-recommended courses such as Sophia count toward its 90-hour limit on experiential/prior learning. This plan already keeps alternative credit within 90 hours; if Bellevue says they count only toward the overall transfer maximum, you may be able to transfer more.',question:'Ask Bellevue whether ACE-recommended courses (such as Sophia) count toward its 90-hour limit on experiential/prior learning, or only toward the overall transfer maximum.'},
+        basis:'Bellevue’s catalog accepts up to 90 hours of experiential/prior learning but doesn’t say whether ACE-recommended courses count toward that limit or only toward the overall transfer maximum. DegreeSteps applies the lower reading — at most 90 alternative credits — so the open question can’t make this plan exceed a published limit.'}}},
       quotes:[q(BELLEVUE,'University will accept up to 90 hours of experiential/prior'),q(BELLEVUE,'Associate of Science (A.S.) • 60 • • 2.0 2.5 15 NA NA')],
       basis:'For an associate degree the overall transfer maximum (45 of 60 credits, after the 15-credit residency) is the binding limit: Bellevue’s only narrower published limit on prior learning is 90 hours, which is higher.'}}
 };
 
 const isUpperCode=code=>{const n=Number(String(code||'').match(/(\d{3})/)?.[1]);return n>=300&&n<500;};
-/** Named 300–499 major credits the plan always takes at the school (the compiled model offers no outside option). */
+/** 300–499 credits the plan always takes at the school (the compiled model offers no outside option): rows with an upper-level code or restricted to upper-level courses. */
 async function schoolOnlyUpperCredits(base,routeId,majorOnly){
   try{
     const doc=await readJSON(join(base,'content/curricula',routeId+'.json')),model=(doc.models||[doc])[0];
-    return model.requirements.filter(r=>r.code&&isUpperCode(r.code)&&(!majorOnly||['major','core','capstone'].includes(r.category))&&!list(r.options).some(o=>o.provider&&o.provider!=='University')).reduce((s,r)=>s+r.credits,0);
+    // 2026-12-01: a school-only row restricted to upper-level courses (e.g. "four upper-level HIST courses") counts too,
+    // not only rows that carry a 300–499 course code.
+    return model.requirements.filter(r=>(r.code&&isUpperCode(r.code)||r.upper===true)&&(!majorOnly||['major','core','capstone'].includes(r.category))&&!list(r.options).some(o=>o.provider&&o.provider!=='University')).reduce((s,r)=>s+r.credits,0);
   }catch{return 0;}
 }
 const list=value=>Array.isArray(value)?value:[];
+/** Quotes the program's own captured catalog pages (first capture containing the text). */
+async function programQuotes(base,program,text){
+  for(const source of list(program.sources).filter(s=>s.capture)){
+    const captured=normalizeText(await readFile(join(base,source.capture),'utf8').catch(()=>''));
+    if(captured.includes(normalizeText(text)))return [q(source.id,text)];
+  }
+  return [];
+}
 const sourceIdsOf=quotes=>[...new Set(quotes.map(item=>item.sourceId))];
 
 export async function record({base=root,only=null}={}){
@@ -181,6 +201,16 @@ export async function record({base=root,only=null}={}){
         const quotes=cfg.alternative.quotes;
         program.policies.alternativeMaxCredits={value:program.policies.transferMaxCredits.value,creditSystem:unit,sourceIds:sourceIdsOf(quotes),quotes,basis:cfg.alternative.basis,reviewed:CHECKED};
         row.alternativeMaxCredits=program.policies.alternativeMaxCredits.value;
+      }else if(alt?.conservative){
+        const quotes=cfg.alternative.quotes.slice(0,1),ids=sourceIdsOf(quotes),bound=alt.conservative;
+        program.policies.alternativeMaxCredits={value:bound.value,creditSystem:unit,status:'conservative-lower-limit',sourceIds:ids,quotes,basis:bound.basis,reviewed:bound.reviewed};
+        review.push({field:'alternativeMaxCredits',status:'resolved',resolution:bound.resolution,sourceIds:ids,quotes,checkedOn:bound.reviewed,message:bound.basis});
+        if(bound.task){// the conservative reading stands; asking the school is optional and can only add credit
+          const notes=list(program.modelFields.unresolved).filter(note=>note?.id!==bound.task.id);
+          notes.push({id:bound.task.id,message:bound.task.message,question:bound.task.question,owner:'student',status:'personal-task',kind:'confirm-with-school',field:'alternativeMaxCredits',sourceIds:ids});
+          program.modelFields.unresolved=notes;
+        }
+        row.alternativeMaxCredits=bound.value;
       }else if(alt){
         review.push({field:'alternativeMaxCredits',status:'unverified',message:alt.message,question:alt.question,sourceIds:sourceIdsOf(cfg.alternative.quotes),checkedOn:CHECKED});
         row.alternativeMaxCredits='open';
@@ -190,21 +220,23 @@ export async function record({base=root,only=null}={}){
         if(upper.residencyCheck){
           const check=upper.residencyCheck,credits=await schoolOnlyUpperCredits(base,routeId,check.category==='major'),need=check.credits;
           if(credits>=need)resolved={resolution:'no-degree-wide-upper-level-minimum',quotes:upper.residencyCheck.quotes,basis:`${upper.residencyCheck.basis} This plan’s ${check.label} with no outside option total ${credits} credits, so it meets that rule.`};
-          else open={quotes:upper.residencyCheck.quotes,message:`${upper.residencyCheck.basis} This plan’s ${check.label} with no outside option total ${credits} of ${need} credits, so meeting the rule depends on the student’s choices.`,question:upper.residencyCheck.question};
+          else open={quotes:upper.residencyCheck.quotes,message:`${upper.residencyCheck.basis} This plan’s ${check.label} with no outside option total ${credits} of ${need} credits, so the school needs to say how this plan meets the rule.`,question:upper.residencyCheck.question};
           row.upperMajorAtSchool=credits;
         }
         if(resolved){
-          const ids=sourceIdsOf(resolved.quotes);
-          program.policies.upperLevelMinimum={value:null,status:'none-published',sourceIds:ids,quotes:resolved.quotes,basis:resolved.basis,reviewed:CHECKED};
-          review.push({field:'upperMinCredits',status:'resolved',resolution:resolved.resolution,sourceIds:ids,checkedOn:CHECKED,message:resolved.basis});
+          let quotes=resolved.quotes;
+          if(resolved.programQuote)quotes=[...quotes,...await programQuotes(base,program,resolved.programQuote)];
+          const ids=sourceIdsOf(quotes),reviewed=resolved.reviewed||CHECKED;
+          program.policies.upperLevelMinimum={value:null,status:'none-published',sourceIds:ids,quotes,basis:resolved.basis,reviewed};
+          review.push({field:'upperMinCredits',status:'resolved',resolution:resolved.resolution,sourceIds:ids,quotes,checkedOn:reviewed,message:resolved.basis});
+          if(resolved.task){// a published rule without a number becomes the student’s confirm-with-school task
+            const notes=list(program.modelFields.unresolved).filter(note=>note?.id!==resolved.task.id);
+            notes.push({id:resolved.task.id,message:resolved.task.message,...(resolved.task.question?{question:resolved.task.question}:{}),owner:'student',status:'personal-task',kind:'confirm-with-school',field:'upperMinCredits',sourceIds:ids});
+            program.modelFields.unresolved=notes;
+          }
           row.upperMinCredits='resolved';
         }else if(open){
-          if(open.programQuote){// quote the program's own catalog pages, which state the reference to upper-level requirements
-            for(const source of list(program.sources).filter(s=>s.capture)){
-              const captured=normalizeText(await readFile(join(base,source.capture),'utf8').catch(()=>''));
-              if(captured.includes(normalizeText(open.programQuote))){open={...open,quotes:[q(source.id,open.programQuote)]};break;}
-            }
-          }
+          if(open.programQuote)open={...open,quotes:await programQuotes(base,program,open.programQuote)};
           const ids=sourceIdsOf(open.quotes);
           if(open.quotes.length)program.policies.upperLevelMinimum={value:null,status:'not-established',sourceIds:ids,quotes:open.quotes,basis:open.message,reviewed:CHECKED};
           review.push({field:'upperMinCredits',status:'unverified',message:open.message,question:open.question,sourceIds:ids,checkedOn:CHECKED});

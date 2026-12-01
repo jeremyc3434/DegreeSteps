@@ -1,21 +1,21 @@
 {
   "schemaRevision": "research-priorities-v1",
-  "revision": "research-priorities-v1:d8dca5d1d056c6b867d6706c9d69508fff39b27792b0d53193a29a36743369c0",
-  "asOf": "2026-11-29",
+  "revision": "research-priorities-v1:e8c8c88c3018f3ad65e97395aaacedea7c266129fae945031c28c4376f53f898",
+  "asOf": "2026-12-01",
   "inputFingerprints": {
     "inventory": "5641a61bc3ad2f827256cb7c64f05d9e91e5d46720938a1033ab2eb1800c60b4",
-    "models": "c3d254de53e95f634ed8807517dbff6d2c655b5c3011d138fa470ec73902acb3",
+    "models": "93856fa78364e1082b84590bc710f84389f0c7cc69c560896a4d6396ece86d3f",
     "pathways": "724ccdc082fc8c4659451d1e3e3c7b85df95e4c1a026e50bad5c7d87c8a6e1f2",
     "programCatalog": "25d1f819ca1fc56dd06793bd82e48bd8286456e09b35cba8408ce8c88bf8fbd5",
-    "providerCoverage": "b94d4121aeded15e9736e892563f6fc8affb5489f2bfbafa71173603e1605cd3",
+    "providerCoverage": "3ca90a4490913c2fd083a7529cd6e2b5020547ab22cf2487f8630143e19cbd76",
     "providerDiscovery": "3071f4db1055a48686b22f38dc16872f870026bb93941c5f8486214298eda90c",
-    "quality": "2a158c5f9a09e69d680c29662f59c600c81b73baf46748f8d5a4e62cb1799358",
+    "quality": "a4869c6e24049815cf4014aa50339992c532c2d1384732b4c3dcccdc0172db0d",
     "registry": "88e97ab6c527e93606708e53208a730b3baf91473b8da3d98bfcc4af1c0559f2",
     "schoolInsights": "f83f297787c7aec71b0375a21451e3c1b13006b7727a5365e570dc92fcf0ca85",
     "tesuExamReview": "5d9b52d81bbe4375dc9d1ad7acd2e8d1c00bf62e59b79bd4a303cbaf2505fb0e",
     "umpiPrimaryReview": "c2345e5b07e6db37f4876b2c17180e9a220aff6676f31b5dbebc99c2baaf184c"
   },
-  "academicRegistryRevision": "academic-v1:f6a1ef19ff3a5ace2d692f2c2312ad9d4a5e6ddc08278e3b110c0c94b53f3e97",
+  "academicRegistryRevision": "academic-v1:763d6e0f3d4d8dd6a894fd3aff53d96f0c1a922bfa0e94f154455de50c4f743b",
   "scope": "Cross-school research prioritization from the existing directory, exact model registry, recorded publication checks and sourced policy channels. This static backlog does not publish a degree map, grant student credit, establish popularity or start a research job.",
   "summary": {
     "schools": 28,
@@ -10043,19 +10043,20 @@
         "acceleration-not-established",
         "conditional-award",
         "mapping-evidence",
-        "open-course-choice",
-        "policy-unresolved"
+        "open-course-choice"
       ],
       "programPolicy": {
         "scope": "Exact degree model only; not a school-wide acceptance claim.",
         "degreeQuantity": 127,
         "unit": "semester",
         "totalTransferMaximum": 97,
-        "alternativeCreditMaximum": null,
+        "alternativeCreditMaximum": 90,
         "totalLimitSourceUrls": [
           "https://www.bellevue.edu/wp-content/uploads/2025/12/25-27-catalog.pdf"
         ],
-        "alternativeLimitSourceUrls": []
+        "alternativeLimitSourceUrls": [
+          "https://www.bellevue.edu/wp-content/uploads/2025/12/25-27-catalog.pdf"
+        ]
       },
       "evidenceUrls": [
         "https://bellevue.sophia.org/",
@@ -10082,7 +10083,7 @@
         },
         {
           "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, conditional-award, mapping-evidence, open-course-choice, policy-unresolved.",
+          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, conditional-award, mapping-evidence, open-course-choice.",
           "kind": "resolve-model-findings"
         }
       ],
@@ -10151,19 +10152,20 @@
       "publicationReasonCodes": [
         "acceleration-not-established",
         "mapping-evidence",
-        "open-course-choice",
-        "policy-unresolved"
+        "open-course-choice"
       ],
       "programPolicy": {
         "scope": "Exact degree model only; not a school-wide acceptance claim.",
         "degreeQuantity": 127,
         "unit": "semester",
         "totalTransferMaximum": 97,
-        "alternativeCreditMaximum": null,
+        "alternativeCreditMaximum": 90,
         "totalLimitSourceUrls": [
           "https://www.bellevue.edu/wp-content/uploads/2025/12/25-27-catalog.pdf"
         ],
-        "alternativeLimitSourceUrls": []
+        "alternativeLimitSourceUrls": [
+          "https://www.bellevue.edu/wp-content/uploads/2025/12/25-27-catalog.pdf"
+        ]
       },
       "evidenceUrls": [
         "https://bellevue.sophia.org/",
@@ -10187,7 +10189,7 @@
         },
         {
           "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, mapping-evidence, open-course-choice, policy-unresolved.",
+          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, mapping-evidence, open-course-choice.",
           "kind": "resolve-model-findings"
         }
       ],
@@ -10212,19 +10214,20 @@
       "publicationReasonCodes": [
         "acceleration-not-established",
         "mapping-evidence",
-        "open-course-choice",
-        "policy-unresolved"
+        "open-course-choice"
       ],
       "programPolicy": {
         "scope": "Exact degree model only; not a school-wide acceptance claim.",
         "degreeQuantity": 127,
         "unit": "semester",
         "totalTransferMaximum": 97,
-        "alternativeCreditMaximum": null,
+        "alternativeCreditMaximum": 90,
         "totalLimitSourceUrls": [
           "https://www.bellevue.edu/wp-content/uploads/2025/12/25-27-catalog.pdf"
         ],
-        "alternativeLimitSourceUrls": []
+        "alternativeLimitSourceUrls": [
+          "https://www.bellevue.edu/wp-content/uploads/2025/12/25-27-catalog.pdf"
+        ]
       },
       "evidenceUrls": [
         "https://bellevue.sophia.org/",
@@ -10248,7 +10251,7 @@
         },
         {
           "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, mapping-evidence, open-course-choice, policy-unresolved.",
+          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, mapping-evidence, open-course-choice.",
           "kind": "resolve-model-findings"
         }
       ],
@@ -10273,19 +10276,20 @@
       "publicationReasonCodes": [
         "acceleration-not-established",
         "mapping-evidence",
-        "open-course-choice",
-        "policy-unresolved"
+        "open-course-choice"
       ],
       "programPolicy": {
         "scope": "Exact degree model only; not a school-wide acceptance claim.",
         "degreeQuantity": 127,
         "unit": "semester",
         "totalTransferMaximum": 97,
-        "alternativeCreditMaximum": null,
+        "alternativeCreditMaximum": 90,
         "totalLimitSourceUrls": [
           "https://www.bellevue.edu/wp-content/uploads/2025/12/25-27-catalog.pdf"
         ],
-        "alternativeLimitSourceUrls": []
+        "alternativeLimitSourceUrls": [
+          "https://www.bellevue.edu/wp-content/uploads/2025/12/25-27-catalog.pdf"
+        ]
       },
       "evidenceUrls": [
         "https://bellevue.sophia.org/",
@@ -10309,7 +10313,7 @@
         },
         {
           "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, mapping-evidence, open-course-choice, policy-unresolved.",
+          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, mapping-evidence, open-course-choice.",
           "kind": "resolve-model-findings"
         }
       ],
@@ -10334,19 +10338,20 @@
       "publicationReasonCodes": [
         "acceleration-not-established",
         "mapping-evidence",
-        "open-course-choice",
-        "policy-unresolved"
+        "open-course-choice"
       ],
       "programPolicy": {
         "scope": "Exact degree model only; not a school-wide acceptance claim.",
         "degreeQuantity": 127,
         "unit": "semester",
         "totalTransferMaximum": 97,
-        "alternativeCreditMaximum": null,
+        "alternativeCreditMaximum": 90,
         "totalLimitSourceUrls": [
           "https://www.bellevue.edu/wp-content/uploads/2025/12/25-27-catalog.pdf"
         ],
-        "alternativeLimitSourceUrls": []
+        "alternativeLimitSourceUrls": [
+          "https://www.bellevue.edu/wp-content/uploads/2025/12/25-27-catalog.pdf"
+        ]
       },
       "evidenceUrls": [
         "https://bellevue.sophia.org/",
@@ -10370,7 +10375,7 @@
         },
         {
           "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, mapping-evidence, open-course-choice, policy-unresolved.",
+          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, mapping-evidence, open-course-choice.",
           "kind": "resolve-model-findings"
         }
       ],
@@ -10698,19 +10703,20 @@
       "publicationReasonCodes": [
         "acceleration-not-established",
         "mapping-evidence",
-        "open-course-choice",
-        "policy-unresolved"
+        "open-course-choice"
       ],
       "programPolicy": {
         "scope": "Exact degree model only; not a school-wide acceptance claim.",
         "degreeQuantity": 127,
         "unit": "semester",
         "totalTransferMaximum": 97,
-        "alternativeCreditMaximum": null,
+        "alternativeCreditMaximum": 90,
         "totalLimitSourceUrls": [
           "https://www.bellevue.edu/wp-content/uploads/2025/12/25-27-catalog.pdf"
         ],
-        "alternativeLimitSourceUrls": []
+        "alternativeLimitSourceUrls": [
+          "https://www.bellevue.edu/wp-content/uploads/2025/12/25-27-catalog.pdf"
+        ]
       },
       "evidenceUrls": [
         "https://bellevue.sophia.org/",
@@ -10734,7 +10740,7 @@
         },
         {
           "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, mapping-evidence, open-course-choice, policy-unresolved.",
+          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, mapping-evidence, open-course-choice.",
           "kind": "resolve-model-findings"
         }
       ],
@@ -11193,19 +11199,20 @@
       "publicationReasonCodes": [
         "acceleration-not-established",
         "mapping-evidence",
-        "open-course-choice",
-        "policy-unresolved"
+        "open-course-choice"
       ],
       "programPolicy": {
         "scope": "Exact degree model only; not a school-wide acceptance claim.",
         "degreeQuantity": 127,
         "unit": "semester",
         "totalTransferMaximum": 97,
-        "alternativeCreditMaximum": null,
+        "alternativeCreditMaximum": 90,
         "totalLimitSourceUrls": [
           "https://www.bellevue.edu/wp-content/uploads/2025/12/25-27-catalog.pdf"
         ],
-        "alternativeLimitSourceUrls": []
+        "alternativeLimitSourceUrls": [
+          "https://www.bellevue.edu/wp-content/uploads/2025/12/25-27-catalog.pdf"
+        ]
       },
       "evidenceUrls": [
         "https://bellevue.sophia.org/",
@@ -11229,7 +11236,7 @@
         },
         {
           "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, mapping-evidence, open-course-choice, policy-unresolved.",
+          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, mapping-evidence, open-course-choice.",
           "kind": "resolve-model-findings"
         }
       ],
@@ -11859,19 +11866,20 @@
       "publicationReasonCodes": [
         "acceleration-not-established",
         "mapping-evidence",
-        "open-course-choice",
-        "policy-unresolved"
+        "open-course-choice"
       ],
       "programPolicy": {
         "scope": "Exact degree model only; not a school-wide acceptance claim.",
         "degreeQuantity": 127,
         "unit": "semester",
         "totalTransferMaximum": 97,
-        "alternativeCreditMaximum": null,
+        "alternativeCreditMaximum": 90,
         "totalLimitSourceUrls": [
           "https://www.bellevue.edu/wp-content/uploads/2025/12/25-27-catalog.pdf"
         ],
-        "alternativeLimitSourceUrls": []
+        "alternativeLimitSourceUrls": [
+          "https://www.bellevue.edu/wp-content/uploads/2025/12/25-27-catalog.pdf"
+        ]
       },
       "evidenceUrls": [
         "https://bellevue.sophia.org/",
@@ -11895,7 +11903,7 @@
         },
         {
           "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, mapping-evidence, open-course-choice, policy-unresolved.",
+          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, mapping-evidence, open-course-choice.",
           "kind": "resolve-model-findings"
         }
       ],
@@ -11920,19 +11928,20 @@
       "publicationReasonCodes": [
         "acceleration-not-established",
         "mapping-evidence",
-        "open-course-choice",
-        "policy-unresolved"
+        "open-course-choice"
       ],
       "programPolicy": {
         "scope": "Exact degree model only; not a school-wide acceptance claim.",
         "degreeQuantity": 127,
         "unit": "semester",
         "totalTransferMaximum": 97,
-        "alternativeCreditMaximum": null,
+        "alternativeCreditMaximum": 90,
         "totalLimitSourceUrls": [
           "https://www.bellevue.edu/wp-content/uploads/2025/12/25-27-catalog.pdf"
         ],
-        "alternativeLimitSourceUrls": []
+        "alternativeLimitSourceUrls": [
+          "https://www.bellevue.edu/wp-content/uploads/2025/12/25-27-catalog.pdf"
+        ]
       },
       "evidenceUrls": [
         "https://bellevue.sophia.org/",
@@ -11956,7 +11965,7 @@
         },
         {
           "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, mapping-evidence, open-course-choice, policy-unresolved.",
+          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, mapping-evidence, open-course-choice.",
           "kind": "resolve-model-findings"
         }
       ],
@@ -12414,8 +12423,7 @@
       "availableTemplate": true,
       "publicationReady": false,
       "publicationReasonCodes": [
-        "policy-unresolved",
-        "unresolved-research"
+        "open-course-choice"
       ],
       "programPolicy": {
         "scope": "Exact degree model only; not a school-wide acceptance claim.",
@@ -12529,7 +12537,7 @@
         },
         {
           "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: policy-unresolved, unresolved-research.",
+          "label": "Resolve this model’s recorded publication findings: open-course-choice.",
           "kind": "resolve-model-findings"
         }
       ],
@@ -12552,8 +12560,7 @@
       "availableTemplate": true,
       "publicationReady": false,
       "publicationReasonCodes": [
-        "policy-unresolved",
-        "unresolved-research"
+        "open-course-choice"
       ],
       "programPolicy": {
         "scope": "Exact degree model only; not a school-wide acceptance claim.",
@@ -12667,7 +12674,7 @@
         },
         {
           "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: policy-unresolved, unresolved-research.",
+          "label": "Resolve this model’s recorded publication findings: open-course-choice.",
           "kind": "resolve-model-findings"
         }
       ],
@@ -12690,8 +12697,7 @@
       "availableTemplate": true,
       "publicationReady": false,
       "publicationReasonCodes": [
-        "policy-unresolved",
-        "unresolved-research"
+        "open-course-choice"
       ],
       "programPolicy": {
         "scope": "Exact degree model only; not a school-wide acceptance claim.",
@@ -12805,7 +12811,7 @@
         },
         {
           "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: policy-unresolved, unresolved-research.",
+          "label": "Resolve this model’s recorded publication findings: open-course-choice.",
           "kind": "resolve-model-findings"
         }
       ],
@@ -25965,8 +25971,7 @@
         "acceleration-not-established",
         "conditional-award",
         "mapping-evidence",
-        "open-course-choice",
-        "policy-unresolved"
+        "open-course-choice"
       ],
       "programPolicy": {
         "scope": "Exact degree model only; not a school-wide acceptance claim.",
@@ -26038,7 +26043,7 @@
         },
         {
           "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, conditional-award, mapping-evidence, open-course-choice, policy-unresolved.",
+          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, conditional-award, mapping-evidence, open-course-choice.",
           "kind": "resolve-model-findings"
         }
       ],
@@ -26064,8 +26069,7 @@
         "acceleration-not-established",
         "conditional-award",
         "mapping-evidence",
-        "open-course-choice",
-        "policy-unresolved"
+        "open-course-choice"
       ],
       "programPolicy": {
         "scope": "Exact degree model only; not a school-wide acceptance claim.",
@@ -26137,7 +26141,7 @@
         },
         {
           "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, conditional-award, mapping-evidence, open-course-choice, policy-unresolved.",
+          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, conditional-award, mapping-evidence, open-course-choice.",
           "kind": "resolve-model-findings"
         }
       ],
@@ -26503,8 +26507,7 @@
         "acceleration-not-established",
         "conditional-award",
         "mapping-evidence",
-        "open-course-choice",
-        "policy-unresolved"
+        "open-course-choice"
       ],
       "programPolicy": {
         "scope": "Exact degree model only; not a school-wide acceptance claim.",
@@ -26552,7 +26555,7 @@
         },
         {
           "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, conditional-award, mapping-evidence, open-course-choice, policy-unresolved.",
+          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, conditional-award, mapping-evidence, open-course-choice.",
           "kind": "resolve-model-findings"
         }
       ],
@@ -26578,8 +26581,7 @@
         "acceleration-not-established",
         "conditional-award",
         "mapping-evidence",
-        "open-course-choice",
-        "policy-unresolved"
+        "open-course-choice"
       ],
       "programPolicy": {
         "scope": "Exact degree model only; not a school-wide acceptance claim.",
@@ -26627,7 +26629,7 @@
         },
         {
           "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, conditional-award, mapping-evidence, open-course-choice, policy-unresolved.",
+          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, conditional-award, mapping-evidence, open-course-choice.",
           "kind": "resolve-model-findings"
         }
       ],
@@ -26653,8 +26655,7 @@
         "acceleration-not-established",
         "conditional-award",
         "mapping-evidence",
-        "open-course-choice",
-        "policy-unresolved"
+        "open-course-choice"
       ],
       "programPolicy": {
         "scope": "Exact degree model only; not a school-wide acceptance claim.",
@@ -26692,7 +26693,7 @@
         },
         {
           "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, conditional-award, mapping-evidence, open-course-choice, policy-unresolved.",
+          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, conditional-award, mapping-evidence, open-course-choice.",
           "kind": "resolve-model-findings"
         }
       ],
@@ -26717,8 +26718,7 @@
       "publicationReasonCodes": [
         "acceleration-not-established",
         "mapping-evidence",
-        "open-course-choice",
-        "policy-unresolved"
+        "open-course-choice"
       ],
       "programPolicy": {
         "scope": "Exact degree model only; not a school-wide acceptance claim.",
@@ -26764,7 +26764,7 @@
         },
         {
           "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, mapping-evidence, open-course-choice, policy-unresolved.",
+          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, mapping-evidence, open-course-choice.",
           "kind": "resolve-model-findings"
         }
       ],
@@ -26790,8 +26790,7 @@
         "acceleration-not-established",
         "conditional-award",
         "mapping-evidence",
-        "open-course-choice",
-        "policy-unresolved"
+        "open-course-choice"
       ],
       "programPolicy": {
         "scope": "Exact degree model only; not a school-wide acceptance claim.",
@@ -26837,7 +26836,7 @@
         },
         {
           "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, conditional-award, mapping-evidence, open-course-choice, policy-unresolved.",
+          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, conditional-award, mapping-evidence, open-course-choice.",
           "kind": "resolve-model-findings"
         }
       ],
@@ -26862,8 +26861,7 @@
       "publicationReasonCodes": [
         "acceleration-not-established",
         "mapping-evidence",
-        "open-course-choice",
-        "policy-unresolved"
+        "open-course-choice"
       ],
       "programPolicy": {
         "scope": "Exact degree model only; not a school-wide acceptance claim.",
@@ -26909,7 +26907,7 @@
         },
         {
           "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, mapping-evidence, open-course-choice, policy-unresolved.",
+          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, mapping-evidence, open-course-choice.",
           "kind": "resolve-model-findings"
         }
       ],
@@ -26934,8 +26932,7 @@
       "publicationReasonCodes": [
         "acceleration-not-established",
         "mapping-evidence",
-        "open-course-choice",
-        "policy-unresolved"
+        "open-course-choice"
       ],
       "programPolicy": {
         "scope": "Exact degree model only; not a school-wide acceptance claim.",
@@ -26981,7 +26978,7 @@
         },
         {
           "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, mapping-evidence, open-course-choice, policy-unresolved.",
+          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, mapping-evidence, open-course-choice.",
           "kind": "resolve-model-findings"
         }
       ],
@@ -27006,8 +27003,7 @@
       "publicationReasonCodes": [
         "acceleration-not-established",
         "mapping-evidence",
-        "open-course-choice",
-        "policy-unresolved"
+        "open-course-choice"
       ],
       "programPolicy": {
         "scope": "Exact degree model only; not a school-wide acceptance claim.",
@@ -27053,7 +27049,7 @@
         },
         {
           "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, mapping-evidence, open-course-choice, policy-unresolved.",
+          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, mapping-evidence, open-course-choice.",
           "kind": "resolve-model-findings"
         }
       ],
@@ -27079,8 +27075,7 @@
         "acceleration-not-established",
         "conditional-award",
         "mapping-evidence",
-        "open-course-choice",
-        "policy-unresolved"
+        "open-course-choice"
       ],
       "programPolicy": {
         "scope": "Exact degree model only; not a school-wide acceptance claim.",
@@ -27126,7 +27121,7 @@
         },
         {
           "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, conditional-award, mapping-evidence, open-course-choice, policy-unresolved.",
+          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, conditional-award, mapping-evidence, open-course-choice.",
           "kind": "resolve-model-findings"
         }
       ],
@@ -27152,8 +27147,7 @@
         "acceleration-not-established",
         "conditional-award",
         "mapping-evidence",
-        "open-course-choice",
-        "policy-unresolved"
+        "open-course-choice"
       ],
       "programPolicy": {
         "scope": "Exact degree model only; not a school-wide acceptance claim.",
@@ -27199,7 +27193,7 @@
         },
         {
           "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, conditional-award, mapping-evidence, open-course-choice, policy-unresolved.",
+          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, conditional-award, mapping-evidence, open-course-choice.",
           "kind": "resolve-model-findings"
         }
       ],
@@ -27225,8 +27219,7 @@
         "acceleration-not-established",
         "conditional-award",
         "mapping-evidence",
-        "open-course-choice",
-        "policy-unresolved"
+        "open-course-choice"
       ],
       "programPolicy": {
         "scope": "Exact degree model only; not a school-wide acceptance claim.",
@@ -27272,7 +27265,7 @@
         },
         {
           "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, conditional-award, mapping-evidence, open-course-choice, policy-unresolved.",
+          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, conditional-award, mapping-evidence, open-course-choice.",
           "kind": "resolve-model-findings"
         }
       ],
@@ -27297,8 +27290,7 @@
       "publicationReasonCodes": [
         "acceleration-not-established",
         "mapping-evidence",
-        "open-course-choice",
-        "policy-unresolved"
+        "open-course-choice"
       ],
       "programPolicy": {
         "scope": "Exact degree model only; not a school-wide acceptance claim.",
@@ -27344,7 +27336,7 @@
         },
         {
           "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, mapping-evidence, open-course-choice, policy-unresolved.",
+          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, mapping-evidence, open-course-choice.",
           "kind": "resolve-model-findings"
         }
       ],
@@ -27369,8 +27361,7 @@
       "publicationReasonCodes": [
         "acceleration-not-established",
         "mapping-evidence",
-        "open-course-choice",
-        "policy-unresolved"
+        "open-course-choice"
       ],
       "programPolicy": {
         "scope": "Exact degree model only; not a school-wide acceptance claim.",
@@ -27416,7 +27407,7 @@
         },
         {
           "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, mapping-evidence, open-course-choice, policy-unresolved.",
+          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, mapping-evidence, open-course-choice.",
           "kind": "resolve-model-findings"
         }
       ],
@@ -27441,8 +27432,7 @@
       "publicationReasonCodes": [
         "acceleration-not-established",
         "mapping-evidence",
-        "open-course-choice",
-        "policy-unresolved"
+        "open-course-choice"
       ],
       "programPolicy": {
         "scope": "Exact degree model only; not a school-wide acceptance claim.",
@@ -27488,7 +27478,7 @@
         },
         {
           "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, mapping-evidence, open-course-choice, policy-unresolved.",
+          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, mapping-evidence, open-course-choice.",
           "kind": "resolve-model-findings"
         }
       ],
@@ -27637,8 +27627,7 @@
       "publicationReasonCodes": [
         "acceleration-not-established",
         "conditional-award",
-        "provider-eligibility",
-        "unresolved-research"
+        "provider-eligibility"
       ],
       "programPolicy": {
         "scope": "Exact degree model only; not a school-wide acceptance claim.",
@@ -27653,6 +27642,7 @@
       },
       "evidenceUrls": [
         "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf",
+        "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf#pages=29-56&columns=2",
         "https://catalog.liberty.edu/undergraduate/admission/expenses-financial-policy-online-program/",
         "https://catalog.liberty.edu/undergraduate/colleges-schools/applied-studies-academic-success/general-education-courses-online-programs/",
         "https://catalog.liberty.edu/undergraduate/colleges-schools/applied-studies-academic-success/general-education-courses-residential-programs/",
@@ -27778,7 +27768,7 @@
         },
         {
           "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, conditional-award, provider-eligibility, unresolved-research.",
+          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, conditional-award, provider-eligibility.",
           "kind": "resolve-model-findings"
         }
       ],
@@ -27803,8 +27793,6 @@
       "publicationReasonCodes": [
         "conditional-award",
         "mapping-scope",
-        "policy-unresolved",
-        "source-review-due",
         "unresolved-research"
       ],
       "programPolicy": {
@@ -27820,6 +27808,7 @@
       },
       "evidenceUrls": [
         "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf",
+        "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf#pages=29-56&columns=2",
         "https://catalog.liberty.edu/undergraduate/academic-support/academic-information-policies-resident-program/",
         "https://catalog.liberty.edu/undergraduate/colleges-schools/applied-studies-academic-success/general-education-courses-online-programs/",
         "https://catalog.liberty.edu/undergraduate/colleges-schools/applied-studies-academic-success/general-education-courses-residential-programs/",
@@ -27944,7 +27933,7 @@
         },
         {
           "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: conditional-award, mapping-scope, policy-unresolved, source-review-due, unresolved-research.",
+          "label": "Resolve this model’s recorded publication findings: conditional-award, mapping-scope, unresolved-research.",
           "kind": "resolve-model-findings"
         }
       ],
@@ -27968,9 +27957,7 @@
       "publicationReady": false,
       "publicationReasonCodes": [
         "acceleration-not-established",
-        "conditional-award",
-        "policy-unresolved",
-        "unresolved-research"
+        "conditional-award"
       ],
       "programPolicy": {
         "scope": "Exact degree model only; not a school-wide acceptance claim.",
@@ -27985,6 +27972,7 @@
       },
       "evidenceUrls": [
         "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf",
+        "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf#pages=29-56&columns=2",
         "https://catalog.liberty.edu/programs/",
         "https://catalog.liberty.edu/undergraduate/admission/expenses-financial-policy-online-program/",
         "https://catalog.liberty.edu/undergraduate/colleges-schools/applied-studies-academic-success/general-education-courses-online-programs/",
@@ -28028,7 +28016,7 @@
         },
         {
           "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, conditional-award, policy-unresolved, unresolved-research.",
+          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, conditional-award.",
           "kind": "resolve-model-findings"
         }
       ],
@@ -28051,9 +28039,7 @@
       "availableTemplate": true,
       "publicationReady": false,
       "publicationReasonCodes": [
-        "conditional-award",
-        "policy-unresolved",
-        "unresolved-research"
+        "conditional-award"
       ],
       "programPolicy": {
         "scope": "Exact degree model only; not a school-wide acceptance claim.",
@@ -28068,6 +28054,7 @@
       },
       "evidenceUrls": [
         "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf",
+        "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf#pages=29-56&columns=2",
         "https://catalog.liberty.edu/programs/",
         "https://catalog.liberty.edu/undergraduate/admission/expenses-financial-policy-online-program/",
         "https://catalog.liberty.edu/undergraduate/colleges-schools/applied-studies-academic-success/general-education-courses-online-programs/",
@@ -28117,7 +28104,7 @@
         },
         {
           "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: conditional-award, policy-unresolved, unresolved-research.",
+          "label": "Resolve this model’s recorded publication findings: conditional-award.",
           "kind": "resolve-model-findings"
         }
       ],
@@ -28157,6 +28144,7 @@
       "evidenceUrls": [
         "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf",
         "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf#pages=103,502-503,1163-1164&columns=2",
+        "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf#pages=29-56&columns=2",
         "https://catalog.liberty.edu/undergraduate/admission/expenses-financial-policy-online-program/",
         "https://catalog.liberty.edu/undergraduate/colleges-schools/applied-studies-academic-success/general-education-courses-online-programs/",
         "https://catalog.liberty.edu/undergraduate/colleges-schools/applied-studies-academic-success/general-education-courses-residential-programs/",
@@ -28241,6 +28229,7 @@
       },
       "evidenceUrls": [
         "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf",
+        "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf#pages=29-56&columns=2",
         "https://catalog.liberty.edu/undergraduate/admission/expenses-financial-policy-online-program/",
         "https://catalog.liberty.edu/undergraduate/colleges-schools/applied-studies-academic-success/general-education-courses-online-programs/",
         "https://catalog.liberty.edu/undergraduate/colleges-schools/applied-studies-academic-success/general-education-courses-residential-programs/",
@@ -28393,10 +28382,7 @@
       "publicationReasonCodes": [
         "acceleration-not-established",
         "conditional-award",
-        "mapping-scope",
-        "policy-unresolved",
-        "source-review-due",
-        "unresolved-research"
+        "mapping-scope"
       ],
       "programPolicy": {
         "scope": "Exact degree model only; not a school-wide acceptance claim.",
@@ -28411,6 +28397,7 @@
       },
       "evidenceUrls": [
         "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf",
+        "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf#pages=29-56&columns=2",
         "https://catalog.liberty.edu/undergraduate/academic-support/academic-information-policies-resident-program/",
         "https://catalog.liberty.edu/undergraduate/colleges-schools/applied-studies-academic-success/general-education-courses-online-programs/",
         "https://catalog.liberty.edu/undergraduate/colleges-schools/applied-studies-academic-success/general-education-courses-residential-programs/",
@@ -28496,7 +28483,7 @@
         },
         {
           "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, conditional-award, mapping-scope, policy-unresolved, source-review-due, unresolved-research.",
+          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, conditional-award, mapping-scope.",
           "kind": "resolve-model-findings"
         }
       ],
@@ -28520,9 +28507,7 @@
       "publicationReady": false,
       "publicationReasonCodes": [
         "conditional-award",
-        "mapping-scope",
-        "policy-unresolved",
-        "unresolved-research"
+        "mapping-scope"
       ],
       "programPolicy": {
         "scope": "Exact degree model only; not a school-wide acceptance claim.",
@@ -28537,6 +28522,7 @@
       },
       "evidenceUrls": [
         "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf",
+        "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf#pages=29-56&columns=2",
         "https://catalog.liberty.edu/programs/",
         "https://catalog.liberty.edu/undergraduate/admission/expenses-financial-policy-online-program/",
         "https://catalog.liberty.edu/undergraduate/colleges-schools/applied-studies-academic-success/general-education-courses-online-programs/",
@@ -28582,7 +28568,7 @@
         },
         {
           "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: conditional-award, mapping-scope, policy-unresolved, unresolved-research.",
+          "label": "Resolve this model’s recorded publication findings: conditional-award, mapping-scope.",
           "kind": "resolve-model-findings"
         }
       ],
@@ -28623,6 +28609,7 @@
       "evidenceUrls": [
         "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf",
         "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf#pages=103,502-503,1163-1164&columns=2",
+        "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf#pages=29-56&columns=2",
         "https://catalog.liberty.edu/undergraduate/admission/expenses-financial-policy-online-program/",
         "https://catalog.liberty.edu/undergraduate/colleges-schools/applied-studies-academic-success/general-education-courses-online-programs/",
         "https://catalog.liberty.edu/undergraduate/colleges-schools/applied-studies-academic-success/general-education-courses-residential-programs/",
@@ -28696,9 +28683,7 @@
       "availableTemplate": true,
       "publicationReady": false,
       "publicationReasonCodes": [
-        "conditional-award",
-        "policy-unresolved",
-        "unresolved-research"
+        "conditional-award"
       ],
       "programPolicy": {
         "scope": "Exact degree model only; not a school-wide acceptance claim.",
@@ -28713,6 +28698,7 @@
       },
       "evidenceUrls": [
         "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf",
+        "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf#pages=29-56&columns=2",
         "https://catalog.liberty.edu/programs/",
         "https://catalog.liberty.edu/undergraduate/admission/expenses-financial-policy-online-program/",
         "https://catalog.liberty.edu/undergraduate/colleges-schools/applied-studies-academic-success/general-education-courses-online-programs/",
@@ -28762,7 +28748,7 @@
         },
         {
           "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: conditional-award, policy-unresolved, unresolved-research.",
+          "label": "Resolve this model’s recorded publication findings: conditional-award.",
           "kind": "resolve-model-findings"
         }
       ],
@@ -30044,8 +30030,7 @@
         "acceleration-not-established",
         "conditional-award",
         "mapping-evidence",
-        "open-course-choice",
-        "policy-unresolved"
+        "open-course-choice"
       ],
       "programPolicy": {
         "scope": "Exact degree model only; not a school-wide acceptance claim.",
@@ -30095,7 +30080,7 @@
         },
         {
           "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, conditional-award, mapping-evidence, open-course-choice, policy-unresolved.",
+          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, conditional-award, mapping-evidence, open-course-choice.",
           "kind": "resolve-model-findings"
         }
       ],
@@ -31137,8 +31122,7 @@
         "acceleration-not-established",
         "conditional-award",
         "mapping-evidence",
-        "open-course-choice",
-        "policy-unresolved"
+        "open-course-choice"
       ],
       "programPolicy": {
         "scope": "Exact degree model only; not a school-wide acceptance claim.",
@@ -31185,7 +31169,7 @@
         },
         {
           "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, conditional-award, mapping-evidence, open-course-choice, policy-unresolved.",
+          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, conditional-award, mapping-evidence, open-course-choice.",
           "kind": "resolve-model-findings"
         }
       ],
@@ -89445,6 +89429,7 @@
       },
       "evidenceUrls": [
         "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf",
+        "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf#pages=29-56&columns=2",
         "https://catalog.liberty.edu/undergraduate/admission/expenses-financial-policy-online-program/",
         "https://catalog.liberty.edu/undergraduate/colleges-schools/applied-studies-academic-success/general-education-courses-online-programs/",
         "https://catalog.liberty.edu/undergraduate/colleges-schools/business/healthcare-administration-major-bs/healthcare-administration-online/",
@@ -89600,6 +89585,7 @@
       },
       "evidenceUrls": [
         "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf",
+        "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf#pages=29-56&columns=2",
         "https://catalog.liberty.edu/undergraduate/academic-support/academic-information-policies-online-program/",
         "https://catalog.liberty.edu/undergraduate/admission/expenses-financial-policy-online-program/",
         "https://catalog.liberty.edu/undergraduate/colleges-schools/applied-studies-academic-success/general-education-courses-online-programs/",
@@ -89774,6 +89760,7 @@
       },
       "evidenceUrls": [
         "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf",
+        "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf#pages=29-56&columns=2",
         "https://catalog.liberty.edu/undergraduate/academic-support/academic-information-policies-online-program/",
         "https://catalog.liberty.edu/undergraduate/admission/expenses-financial-policy-online-program/",
         "https://catalog.liberty.edu/undergraduate/colleges-schools/applied-studies-academic-success/general-education-courses-online-programs/",
@@ -89954,6 +89941,7 @@
       "evidenceUrls": [
         "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf",
         "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf#pages=210-211,1190,1230,1262-1263,1267,1318,1340&columns=2",
+        "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf#pages=29-56&columns=2",
         "https://catalog.liberty.edu/undergraduate/admission/expenses-financial-policy-online-program/",
         "https://catalog.liberty.edu/undergraduate/colleges-schools/applied-studies-academic-success/general-education-courses-online-programs/",
         "https://catalog.liberty.edu/undergraduate/colleges-schools/applied-studies-academic-success/general-education-courses-residential-programs/",
@@ -90112,6 +90100,7 @@
       },
       "evidenceUrls": [
         "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf",
+        "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf#pages=29-56&columns=2",
         "https://catalog.liberty.edu/undergraduate/academic-support/academic-information-policies-online-program/",
         "https://catalog.liberty.edu/undergraduate/admission/expenses-financial-policy-online-program/",
         "https://catalog.liberty.edu/undergraduate/colleges-schools/applied-studies-academic-success/general-education-courses-online-programs/",
@@ -90287,6 +90276,7 @@
       },
       "evidenceUrls": [
         "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf",
+        "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf#pages=29-56&columns=2",
         "https://catalog.liberty.edu/undergraduate/academic-support/academic-information-policies-online-program/",
         "https://catalog.liberty.edu/undergraduate/admission/expenses-financial-policy-online-program/",
         "https://catalog.liberty.edu/undergraduate/colleges-schools/applied-studies-academic-success/general-education-courses-online-programs/",
@@ -90463,6 +90453,7 @@
       },
       "evidenceUrls": [
         "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf",
+        "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf#pages=29-56&columns=2",
         "https://catalog.liberty.edu/undergraduate/academic-support/academic-information-policies-online-program/",
         "https://catalog.liberty.edu/undergraduate/admission/expenses-financial-policy-online-program/",
         "https://catalog.liberty.edu/undergraduate/colleges-schools/applied-studies-academic-success/general-education-courses-online-programs/",
@@ -90638,6 +90629,7 @@
       },
       "evidenceUrls": [
         "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf",
+        "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf#pages=29-56&columns=2",
         "https://catalog.liberty.edu/undergraduate/academic-support/academic-information-policies-online-program/",
         "https://catalog.liberty.edu/undergraduate/admission/expenses-financial-policy-online-program/",
         "https://catalog.liberty.edu/undergraduate/colleges-schools/applied-studies-academic-success/general-education-courses-online-programs/",
@@ -90814,6 +90806,7 @@
       },
       "evidenceUrls": [
         "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf",
+        "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf#pages=29-56&columns=2",
         "https://catalog.liberty.edu/undergraduate/academic-support/academic-information-policies-online-program/",
         "https://catalog.liberty.edu/undergraduate/admission/expenses-financial-policy-online-program/",
         "https://catalog.liberty.edu/undergraduate/colleges-schools/applied-studies-academic-success/general-education-courses-online-programs/",
@@ -90989,6 +90982,7 @@
       },
       "evidenceUrls": [
         "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf",
+        "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf#pages=29-56&columns=2",
         "https://catalog.liberty.edu/undergraduate/academic-support/academic-information-policies-online-program/",
         "https://catalog.liberty.edu/undergraduate/admission/expenses-financial-policy-online-program/",
         "https://catalog.liberty.edu/undergraduate/colleges-schools/applied-studies-academic-success/general-education-courses-online-programs/",
@@ -91165,6 +91159,7 @@
       },
       "evidenceUrls": [
         "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf",
+        "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf#pages=29-56&columns=2",
         "https://catalog.liberty.edu/undergraduate/academic-support/academic-information-policies-online-program/",
         "https://catalog.liberty.edu/undergraduate/admission/expenses-financial-policy-online-program/",
         "https://catalog.liberty.edu/undergraduate/colleges-schools/applied-studies-academic-success/general-education-courses-online-programs/",
@@ -91323,6 +91318,7 @@
       },
       "evidenceUrls": [
         "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf",
+        "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf#pages=29-56&columns=2",
         "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf#pages=42-56,526-527&columns=2",
         "https://catalog.liberty.edu/undergraduate/academic-support/academic-information-policies-resident-program/",
         "https://catalog.liberty.edu/undergraduate/admission/expenses-financial-policy-resident-program/",
@@ -115600,9 +115596,9 @@
   },
   "providerCoverage": {
     "schemaRevision": "provider-coverage-v1",
-    "revision": "provider-coverage-v1:d2a0e91f868a7ab52fba0a53401d51516e57e93432fc029666fed20e63c9f508",
-    "registryRevision": "academic-v1:f6a1ef19ff3a5ace2d692f2c2312ad9d4a5e6ddc08278e3b110c0c94b53f3e97",
-    "asOf": "2026-11-29",
+    "revision": "provider-coverage-v1:70d31178d1ab77d6e661cfb7717baec9c0e6e12838ff0c409fc938bb95f65d4d",
+    "registryRevision": "academic-v1:763d6e0f3d4d8dd6a894fd3aff53d96f0c1a922bfa0e94f154455de50c4f743b",
+    "asOf": "2026-12-01",
     "privateStudentRecordsIncluded": false,
     "runtimeAiCalls": 0,
     "publicationAllowed": false,
@@ -116951,9 +116947,9 @@
     "inputFingerprints": {
       "directory": "2537d14d77e9798c4f49734feba1633f017f4f08acc5ce42eb96cbfbeed16a94",
       "courseCatalogs": "81a2f737caee57397aa553a32bb1f33fbaeee249b4f3ab5524c5fa1973438067",
-      "models": "4c4ec67f705e55aa7555b946f097a7f82b2405e6bdcf540ba93a1bf16b20648b",
-      "publication": "bd79caacd6fd445c0c4d21896fb5c552154b60743841c6a4a6ad32b2d5c27fa6",
-      "baselines": "e9e33307c67fcae014b3c073094045b3063a207297cd324b2b08d86a71cb43cb",
+      "models": "5635e310194cda509a1e6bd7bc7e63b3bd67267891cfe7be7b33d1896394c75e",
+      "publication": "1786af1b8bd11d398d53599c9b2e6742b709abc32574e73f52ec867d3d200c38",
+      "baselines": "3b96d0e561ebb987b4df1f7848ad1bf663bd4e3eae839efcbccf9cf65579a9f6",
       "rates": "fbc372400742b1f05999ed1f8ec55373ca16282f52529478f97884fb21358969",
       "assessment": "ac14cdc8e258aee79b3a9caca92b79109590e8ac81283dc9cf5646bc4d6995c6"
     }
