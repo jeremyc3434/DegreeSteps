@@ -179,6 +179,60 @@
    ]
   },
   {
+   "schoolId": "liberty",
+   "source": {
+    "id": "liberty-online-transfer-students-2026-12",
+    "url": "https://www.liberty.edu/online/transfer-to-liberty-university/",
+    "title": "Liberty University Online — transfer students (undergraduate credit limit)",
+    "capture": "content/source-captures/00a877ea0e306d11.txt"
+   },
+   "checkedOn": "2026-12-01",
+   "limits": [
+    {
+     "id": "undergraduate-75-percent",
+     "levels": [
+      "bachelor"
+     ],
+     "modalities": [
+      "online"
+     ],
+     "credits": 90,
+     "degreeCredits": 120,
+     "creditSystem": "semester",
+     "scored": true,
+     "label": "Up to 75% of an undergraduate degree (up to 90 credits)",
+     "quote": "With Liberty, you can transfer in up to 75% of your degree , which equals up to 90 credits for our undergraduate programs!"
+    }
+   ]
+  },
+  {
+   "schoolId": "snhu",
+   "source": {
+    "id": "snhu-transferring-credits-2026-12",
+    "url": "https://www.snhu.edu/admission/transferring-credits",
+    "title": "Southern New Hampshire University — transferring college credits (online)",
+    "capture": "content/source-captures/bd7f00cec86ea83b.txt"
+   },
+   "checkedOn": "2026-12-01",
+   "limits": [
+    {
+     "id": "online-bachelor-90",
+     "levels": [
+      "bachelor"
+     ],
+     "modalities": [
+      "online"
+     ],
+     "credits": 90,
+     "degreeCredits": 120,
+     "creditSystem": "semester",
+     "scored": true,
+     "label": "Up to 90 credits toward an online bachelor’s degree (75%)",
+     "quote": "At SNHU, you can transfer in up to 90 credits from previous college courses or other life and work experience. That's up to 75% of your SNHU online degree, which can potentially save you time and thousands of dollars on your online degree program."
+    }
+   ]
+  },
+  {
    "schoolId": "wilmington",
    "source": {
     "id": "wilmington-transfer-2026-12",
