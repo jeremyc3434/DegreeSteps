@@ -569,7 +569,7 @@
     const baseline=Object.values(data?.baselines||{}).find(item=>item.modelId===model.id&&item.pathwayId===route.id);
     if(!baseline||baseline.summary?.totalCredits!==model.totalCredits||!Array.isArray(baseline.rows))return next;
     const selections={};
-    const balancePolicy=window.DegreePlanner.creditBalancePolicy?.(model);
+    const balancePolicy=window.DegreePlanner?.creditBalancePolicy?.(model);
     for(const row of baseline.rows){const req=model.requirements.find(item=>item.id===row.requirementId),option=req?.options.find(item=>item.id===row.optionId&&item.provider===row.provider&&item.credits===row.credits);if(!option)return next;if(balancePolicy?.balanceRequirementIds.includes(req.id))continue;if(!window.DegreePlanner.assessmentAllowsOption(model,option,{proctoringPreference:next.profile.proctoringPreference},req.id))continue;selections[req.id]=option.id;}
     const scenario=Sheet.scenario(next,model.id),explicit=Array.isArray(next.scenarios?.[model.id]?.providers);
     if(!explicit)scenario.providers=[...new Set([...scenario.providers,...model.requirements.flatMap(req=>req.options.filter(option=>selections[req.id]===option.id).map(option=>option.provider)).filter(provider=>provider&&provider!=='University')])];
@@ -1251,7 +1251,7 @@
       state.templateOrigin = {title,context,pathwayId:route.id};
       if (publicPlan) {
         const model = models.find(m => m.id === route.modelId), selections = {}; let unmatched = 0;
-        const publicBalance = model && window.DegreePlanner.creditBalancePolicy?.(model);
+        const publicBalance = model && window.DegreePlanner?.creditBalancePolicy?.(model);
         for (const c of publicPlan.courses) {
           const req = model?.requirements.find(r => r.id === c.requirementId), option = req?.options.find(o => o.id === c.courseId && o.provider === c.provider && o.credits === c.credits);
           // The derived university credit-balance course is allocated by the planner, never chosen.

@@ -16,6 +16,8 @@ const task=SCHOOL_STUDENT_TASKS.find(item=>item.id==='liberty-future-course-requ
 
 export function withFutureCourseRequest(model){
   const next=structuredClone(model),source=structuredClone(task.source);
+  // The standalone models' template loader reads any `sourcePages` key as a map of source ids; a page range is plain `pages` here.
+  if('sourcePages' in source){source.pages=source.sourcePages;delete source.sourcePages;}
   next.sources=(next.sources||[]).filter(item=>item.id!==source.id).concat([source]);
   next.unresolved=(next.unresolved||[]).filter(note=>note?.id!==task.id).concat([schoolTaskNote(task)]);
   return next;

@@ -48,7 +48,7 @@ test('the derived university credit-balance course is allocated by the planner, 
 test('after a quiz the phone start page puts the first result near the top and keeps the answer-more link on the chosen goal',async()=>{
   const css=await text('./dist/start.css'),html=await text('./dist/start.html'),js=await text('./dist/start.js');
   assert.match(css,/@media \(max-width: ?640px\)[\s\S]*\.start-after-quiz \.start-paths\s*\{[^}]*display:\s*none/);
-  assert.match(js,/classList\.toggle\('start-after-quiz',Boolean\(quizIntent\)\)/);
+  assert.match(js,/classList\?\.toggle\?\.\('start-after-quiz',Boolean\(quizIntent\)\)/);
   assert.match(html,/id="start-help-more"/);
   assert.match(js,/\$\('start-help-more'\)\.href='portal\.html\?'\+more/);
 });
