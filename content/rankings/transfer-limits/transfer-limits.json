@@ -231,6 +231,618 @@
      "quote": "At SNHU, you can transfer in up to 90 credits from previous college courses or other life and work experience. That's up to 75% of your SNHU online degree, which can potentially save you time and thousands of dollars on your online degree program."
     }
    ]
+  },
+  {
+   "schoolId": "wilmington",
+   "source": {
+    "id": "wilmington-transfer-2026-12",
+    "url": "https://go.wilmu.edu/transfer",
+    "title": "Wilmington University — transfer and degree completion",
+    "capture": "content/source-captures/70deb21b9972ad37.txt",
+    "sourceType": "school transfer page",
+    "edition": "Page as accessed 2026-12-01 (2026–2027 Undergraduate Catalog states the same 90-credit maximum)",
+    "accessedOn": "2026-12-01",
+    "sha256": "70deb21b9972ad374bf3645050bac75f3d125cfb020775d31318e5f9ba584d42",
+    "recheckBy": "2027-03-01"
+   },
+   "checkedOn": "2026-12-01",
+   "limits": [
+    {
+     "id": "bachelor-overall",
+     "levels": [
+      "bachelor"
+     ],
+     "modalities": [
+      "online",
+      "campus",
+      "hybrid"
+     ],
+     "credits": 90,
+     "degreeCredits": 120,
+     "creditSystem": "semester",
+     "scored": true,
+     "state": "published",
+     "label": "Up to 90 transfer credits toward a bachelor’s degree",
+     "quote": "Save time and tuition dollars by transferring up to 90 undergraduate- or 12 graduate-level credits to your WilmU academic program.",
+     "basis": "Bachelor’s degrees at Wilmington are 120 credits; the 2026–2027 Undergraduate Catalog transfer policy also caps prior-learning credit at 75 of the 90 and requires 30 credits at Wilmington."
+    }
+   ]
+  },
+  {
+   "schoolId": "post",
+   "source": {
+    "id": "post-transfer-students-2026-12",
+    "url": "https://post.edu/admissions/transfer-students/",
+    "title": "Post University — transfer students (undergraduate transfer of credit)",
+    "capture": "content/source-captures/89bc04fd0ebf9d41.txt",
+    "sourceType": "school transfer page",
+    "edition": "Page as accessed 2026-12-01",
+    "accessedOn": "2026-12-01",
+    "sha256": "89bc04fd0ebf9d41afd76a3c7901b93744f4b4601930ae4d68c309f2a8712444",
+    "recheckBy": "2027-03-01"
+   },
+   "checkedOn": "2026-12-01",
+   "limits": [
+    {
+     "id": "bachelor-four-year",
+     "levels": [
+      "bachelor"
+     ],
+     "modalities": [
+      "online",
+      "campus",
+      "hybrid"
+     ],
+     "credits": 90,
+     "degreeCredits": 120,
+     "creditSystem": "semester",
+     "scored": true,
+     "state": "published",
+     "label": "Up to 90 credits from a four-year school toward a bachelor’s degree",
+     "quote": "4-Year Institution Bachelor’s C or higher Up to 90"
+    },
+    {
+     "id": "bachelor-two-year",
+     "levels": [
+      "bachelor"
+     ],
+     "modalities": [
+      "online",
+      "campus",
+      "hybrid"
+     ],
+     "credits": 75,
+     "degreeCredits": 120,
+     "creditSystem": "semester",
+     "scored": false,
+     "state": "published",
+     "label": "Up to 75 credits from a two-year school",
+     "quote": "2-Year Institution Bachelor’s C or higher Up to 75"
+    },
+    {
+     "id": "bachelor-prior-learning",
+     "levels": [
+      "bachelor"
+     ],
+     "modalities": [
+      "online",
+      "campus",
+      "hybrid"
+     ],
+     "percent": 25,
+     "creditSystem": "semester",
+     "scored": false,
+     "state": "published",
+     "label": "Certifications, prior learning and test-outs combined: up to 25% of the program",
+     "quote": "A maximum of 25 percent of the total program credit hours in a student’s bachelor’s or master’s degree program may be from professional certifications, prior learning assessment, and test outs."
+    }
+   ]
+  },
+  {
+   "schoolId": "upper-iowa",
+   "source": {
+    "id": "uiu-catalog-2025-26-transfer-credit",
+    "url": "https://uiu.edu/wp-content/uploads/000-25-26-Print-Catalog-V1.3-Combined-No-Course-Desc.pdf#pages=27",
+    "title": "Upper Iowa University Academic Catalog 2025–2026 — undergraduate transfer credit policy (p. 27)",
+    "capture": "content/source-captures/4dfc1d44de6fa1f0.txt",
+    "sourceType": "catalog",
+    "edition": "Academic Catalog 2025–2026 (V1.3), p. 27; PDF sha256 aa2c9133e2474265ec7e2504adbddabd08cd569fad1ce6220f30fd19872328bc",
+    "accessedOn": "2026-12-01",
+    "sha256": "4dfc1d44de6fa1f0b157ad470c0fa7a936c5fca70db89f2a9492af2d4326ab68",
+    "recheckBy": "2027-08-01"
+   },
+   "checkedOn": "2026-12-01",
+   "limits": [
+    {
+     "id": "bachelor-overall",
+     "levels": [
+      "bachelor"
+     ],
+     "modalities": [
+      "online",
+      "campus",
+      "hybrid"
+     ],
+     "credits": 90,
+     "degreeCredits": 120,
+     "creditSystem": "semester",
+     "scored": true,
+     "state": "published",
+     "label": "Up to 90 semester credits toward a 120-credit bachelor’s (no more than 78 lower-division)",
+     "quote": "Upper Iowa University may transfer an additional 12-semester credits, identified by the four-year transfer institution as upper division credit, to a transfer maximum of 90 semester credits."
+    },
+    {
+     "id": "bachelor-lower-division",
+     "levels": [
+      "bachelor"
+     ],
+     "modalities": [
+      "online",
+      "campus",
+      "hybrid"
+     ],
+     "credits": 78,
+     "degreeCredits": 120,
+     "creditSystem": "semester",
+     "scored": false,
+     "state": "published",
+     "label": "Lower-division transfer: up to 78 semester credits",
+     "quote": "Upper Iowa University may transfer up to 78 lower-division college semester credits from accredited institutions."
+    }
+   ]
+  },
+  {
+   "schoolId": "south-college",
+   "source": {
+    "id": "south-college-transfer-information-2026-12",
+    "url": "https://www.south.edu/academics/transfer-information/",
+    "title": "South College — transfer information",
+    "capture": "content/source-captures/57ed9ce4f07c4525.txt",
+    "sourceType": "policy page",
+    "edition": "Page as accessed 2026-12-01",
+    "accessedOn": "2026-12-01",
+    "sha256": "57ed9ce4f07c452527f6a130082ab40b3888b6834dff2c26ce901c8cca3d755e",
+    "recheckBy": "2027-03-01"
+   },
+   "checkedOn": "2026-12-01",
+   "limits": [
+    {
+     "id": "all-overall",
+     "levels": [
+      "bachelor",
+      "associate"
+     ],
+     "modalities": [
+      "online",
+      "campus",
+      "hybrid"
+     ],
+     "percent": 75,
+     "creditSystem": "semester",
+     "scored": true,
+     "state": "published",
+     "label": "Up to 75% of the degree’s total hours",
+     "quote": "Acceptance of credits earned at other institutions is limited to 75% of the total hours required for the particular degree or certificate program."
+    }
+   ]
+  },
+  {
+   "schoolId": "troy",
+   "source": {
+    "id": "troy-online-transfer-students-2026-12",
+    "url": "https://www.troy.edu/online/transfer-students.html",
+    "title": "TROY Online — transfer students",
+    "capture": "content/source-captures/47a3e22b7e9102b4.txt",
+    "sourceType": "school transfer page",
+    "edition": "Page as accessed 2026-12-01",
+    "accessedOn": "2026-12-01",
+    "sha256": "47a3e22b7e9102b4312e7aef09244210e0a4cd774ff8bd93f220fa3045d3e868",
+    "recheckBy": "2027-03-01"
+   },
+   "checkedOn": "2026-12-01",
+   "limits": [
+    {
+     "id": "bachelor-online-overall",
+     "levels": [
+      "bachelor"
+     ],
+     "modalities": [
+      "online"
+     ],
+     "percent": 75,
+     "creditSystem": "semester",
+     "scored": true,
+     "state": "published",
+     "label": "Up to 75% of the degree (TROY Online)",
+     "quote": "Up to 75% of your degree can be transferred into TROY."
+    },
+    {
+     "id": "bachelor-online-nontraditional",
+     "levels": [
+      "bachelor"
+     ],
+     "modalities": [
+      "online"
+     ],
+     "credits": 50,
+     "degreeCredits": 120,
+     "creditSystem": "semester",
+     "scored": false,
+     "state": "published",
+     "label": "Military, CLEP, DSST and other non-traditional credit: up to 50 hours",
+     "quote": "TROY accepts up to 50 hours of military credits, CLEP, Dantes, DSST, and other non-traditional"
+    }
+   ]
+  },
+  {
+   "schoolId": "asu",
+   "source": {
+    "id": "asu-catalog-transfer-credits-2026-27",
+    "url": "https://catalog.asu.edu/transfer",
+    "title": "ASU Academic Catalog — Transfer credits",
+    "capture": "content/source-captures/9a8dbeed36c2e694.txt",
+    "sourceType": "catalog",
+    "edition": "ASU Academic Catalog (catalog year 2026–2027)",
+    "accessedOn": "2026-12-01",
+    "sha256": "9a8dbeed36c2e694645890f533b197b059f8613868308c32203b13447f74b6cf",
+    "recheckBy": "2027-08-01"
+   },
+   "checkedOn": "2026-12-01",
+   "limits": [
+    {
+     "id": "bachelor-two-year",
+     "levels": [
+      "bachelor"
+     ],
+     "modalities": [
+      "online",
+      "campus",
+      "hybrid"
+     ],
+     "credits": 64,
+     "degreeCredits": 120,
+     "creditSystem": "semester",
+     "scored": false,
+     "state": "no-separate-limit-published",
+     "label": "From two-year colleges: up to 64 lower-division credit hours (no overall cap published)",
+     "quote": "A maximum of 64 credit hours can be accepted as lower-division credit when transferred from a regionally accredited community, junior or two-year college, with the exception of some special programs.",
+     "basis": "The catalog publishes no overall transfer cap from four-year schools. Separately, the University Undergraduate Graduation Requirements page requires 30 resident credit hours at ASU and limits exam/independent-learning credit to 60; the transfer page excludes credit for life experience and for courses taken at noncollegiate institutions."
+    }
+   ]
+  },
+  {
+   "schoolId": "asu",
+   "source": {
+    "id": "asu-catalog-undergraduate-requirements-2026-27",
+    "url": "https://catalog.asu.edu/undergraduatereq",
+    "title": "ASU Academic Catalog — University Undergraduate Graduation Requirements",
+    "capture": "content/source-captures/a74cb1b31b59f1a1.txt",
+    "sourceType": "catalog",
+    "edition": "ASU Academic Catalog (catalog year 2026–2027)",
+    "accessedOn": "2026-12-01",
+    "sha256": "a74cb1b31b59f1a15cd37e506069087425b7d8a36ce53a5cfd81f917344671da",
+    "recheckBy": "2027-08-01"
+   },
+   "checkedOn": "2026-12-01",
+   "limits": [
+    {
+     "id": "bachelor-residency",
+     "levels": [
+      "bachelor"
+     ],
+     "modalities": [
+      "online",
+      "campus",
+      "hybrid"
+     ],
+     "credits": 30,
+     "degreeCredits": 120,
+     "creditSystem": "semester",
+     "scored": false,
+     "state": "no-separate-limit-published",
+     "label": "At least 30 credit hours must be earned at ASU",
+     "quote": "Every candidate for an undergraduate degree is required to earn a minimum of 30 credit hours in resident credit courses at ASU."
+    }
+   ]
+  },
+  {
+   "schoolId": "indiana-tech",
+   "source": {
+    "id": "indiana-tech-transfer-students-2026-12",
+    "url": "https://indianatech.edu/admissions/transfer-students/",
+    "title": "Indiana Tech — transfer students",
+    "capture": "content/source-captures/27dd6036b1188299.txt",
+    "sourceType": "school transfer page",
+    "edition": "Page as accessed 2026-12-01 (text unchanged since 2026-11-26 capture)",
+    "accessedOn": "2026-12-01",
+    "sha256": "27dd6036b11882999a6b61313386b38632d445f1d750be0c353ff4a1927e03d7",
+    "recheckBy": "2027-03-01"
+   },
+   "checkedOn": "2026-12-01",
+   "limits": [
+    {
+     "id": "bachelor-overall",
+     "levels": [
+      "bachelor"
+     ],
+     "modalities": [
+      "online",
+      "campus",
+      "hybrid"
+     ],
+     "credits": 90,
+     "degreeCredits": 120,
+     "creditSystem": "semester",
+     "scored": true,
+     "state": "published",
+     "label": "Up to 90 credit hours toward a bachelor’s degree",
+     "quote": "No more than 90 credit hours can be transferred to be applied to a bachelor’s degree."
+    },
+    {
+     "id": "associate-overall",
+     "levels": [
+      "associate"
+     ],
+     "modalities": [
+      "online",
+      "campus",
+      "hybrid"
+     ],
+     "credits": 45,
+     "degreeCredits": 60,
+     "creditSystem": "semester",
+     "scored": true,
+     "state": "published",
+     "label": "Up to 45 credit hours toward an associate degree",
+     "quote": "No more than 45 credit hours can be transferred to be applied to a associate degree."
+    }
+   ]
+  },
+  {
+   "schoolId": "tiffin",
+   "source": {
+    "id": "tiffin-academic-bulletin-2026-27-transfer",
+    "url": "https://www.tiffin.edu/wp-content/uploads/2026_27-Academic-Bulletin.pdf#pages=28,50",
+    "title": "Tiffin University 2026–27 Academic Bulletin — transfer of credits and bachelor’s requirements (pp. 28, 50)",
+    "capture": "content/source-captures/9e536f13e7a3239f.txt",
+    "sourceType": "catalog",
+    "edition": "2026–27 Academic Bulletin, pp. 28 and 50; PDF sha256 0d26d764c13deaf16104cf416340b3b4c9ea762158b304d0aca16402d507499b",
+    "accessedOn": "2026-12-01",
+    "sha256": "9e536f13e7a3239fc34626223c941c11a1662403eaa627e79e8c6a8579bea5bb",
+    "recheckBy": "2027-08-01"
+   },
+   "checkedOn": "2026-12-01",
+   "limits": [
+    {
+     "id": "bachelor-residency",
+     "levels": [
+      "bachelor"
+     ],
+     "modalities": [
+      "online",
+      "campus",
+      "hybrid"
+     ],
+     "credits": 30,
+     "degreeCredits": 120,
+     "creditSystem": "semester",
+     "scored": false,
+     "state": "no-separate-limit-published",
+     "label": "No overall transfer cap published; at least 30 semester hours at Tiffin",
+     "quote": "a student must complete a minimum of 30 semester hours at Tiffin University in order to receive a Bachelor degree.",
+     "basis": "The bulletin also requires 48 semester hours at an accredited four-year college or university and caps CLEP, credit by exam, AP and prior-learning credit at 30 combined."
+    }
+   ]
+  },
+  {
+   "schoolId": "nichols",
+   "source": {
+    "id": "nichols-transfer-2026-12",
+    "url": "https://www.nichols.edu/admission/transfer/",
+    "title": "Nichols College — transfer admission",
+    "capture": "content/source-captures/e89f6edda9d724bb.txt",
+    "sourceType": "school transfer page",
+    "edition": "Page as accessed 2026-12-01 (text unchanged since earlier capture)",
+    "accessedOn": "2026-12-01",
+    "sha256": "e89f6edda9d724bbd937349c46824149f901f4dea19be90408545f29574b4837",
+    "recheckBy": "2027-03-01"
+   },
+   "checkedOn": "2026-12-01",
+   "limits": [
+    {
+     "id": "bachelor-overall",
+     "levels": [
+      "bachelor"
+     ],
+     "modalities": [
+      "online",
+      "campus",
+      "hybrid"
+     ],
+     "credits": 90,
+     "degreeCredits": 120,
+     "creditSystem": "semester",
+     "scored": true,
+     "state": "published",
+     "label": "Up to 90 transfer credits",
+     "quote": "The maximum number of transfer credits allowed is 90 credits"
+    },
+    {
+     "id": "bachelor-exam",
+     "levels": [
+      "bachelor"
+     ],
+     "modalities": [
+      "online",
+      "campus",
+      "hybrid"
+     ],
+     "credits": 30,
+     "degreeCredits": 120,
+     "creditSystem": "semester",
+     "scored": false,
+     "state": "published",
+     "label": "DANTES or CLEP: up to 30 credits",
+     "quote": "A maximum of 30 credits may be transferred from DANTES or CLEP"
+    }
+   ]
+  },
+  {
+   "schoolId": "norwich",
+   "source": {
+    "id": "norwich-online-bachelors-transfer-policy-2026-12",
+    "url": "https://online.norwich.edu/online/admissions/transfer-credit-prior-learning/norwich-university-transfer-credit-policy-bachelors-degree-programs",
+    "title": "Norwich University Online — transfer credit policy for bachelor’s degree programs",
+    "capture": "content/source-captures/e02c1950457dd56c.txt",
+    "sourceType": "policy page",
+    "edition": "Page as accessed 2026-12-01",
+    "accessedOn": "2026-12-01",
+    "sha256": "e02c1950457dd56c4226c5094338b6e5f58ce1de57dc8ef4da809ad0cb7760eb",
+    "recheckBy": "2027-03-01"
+   },
+   "checkedOn": "2026-12-01",
+   "limits": [
+    {
+     "id": "bachelor-online-overall",
+     "levels": [
+      "bachelor"
+     ],
+     "modalities": [
+      "online"
+     ],
+     "credits": 90,
+     "degreeCredits": 120,
+     "creditSystem": "semester",
+     "scored": true,
+     "state": "published",
+     "label": "Online bachelor’s: up to 90 transfer credits (course-for-course equivalents)",
+     "quote": "We will accept up to a total of 90 transfer credits if the credits are recognized as course-for-course equivalents for your program."
+    }
+   ]
+  },
+  {
+   "schoolId": "capella",
+   "source": {
+    "id": "capella-transfers-2026-12",
+    "url": "https://www.capella.edu/admissions-requirements/transfers/",
+    "title": "Capella University — transfer credit",
+    "capture": "content/source-captures/d42cae19a6ea7cde.txt",
+    "sourceType": "school transfer page",
+    "edition": "Page as accessed 2026-12-01 (University policy 3.01.09, procedure effective 2025-04-01, sets 45 quarter credits at Capella)",
+    "accessedOn": "2026-12-01",
+    "sha256": "d42cae19a6ea7cde7eeb917578895e9f97d4450ab8b3b52ae4d76f8fabc5a49f",
+    "recheckBy": "2027-03-01"
+   },
+   "checkedOn": "2026-12-01",
+   "limits": [
+    {
+     "id": "bachelor-overall",
+     "levels": [
+      "bachelor"
+     ],
+     "modalities": [
+      "online",
+      "campus",
+      "hybrid"
+     ],
+     "credits": 135,
+     "degreeCredits": 180,
+     "creditSystem": "quarter",
+     "scored": true,
+     "state": "published",
+     "label": "Up to 135 of 180 quarter credits toward a bachelor’s",
+     "quote": "A bachelor’s student can transfer in up to 135 quarter credits out of the 180 required to complete the program."
+    }
+   ]
+  },
+  {
+   "schoolId": "uagc",
+   "source": {
+    "id": "uagc-catalog-undergraduate-transfer-provisions-2026-27",
+    "url": "https://www.uagc.edu/catalog/general-academic-info-policies/undergraduate-general-transfer-credit-provisions-limitations",
+    "title": "UAGC Academic Catalog — Undergraduate General Transfer Credit Provisions and Limitations",
+    "capture": "content/source-captures/9148e6eb7074639d.txt",
+    "sourceType": "catalog",
+    "edition": "UAGC 2026–2027 Academic Catalog (web edition)",
+    "accessedOn": "2026-12-01",
+    "sha256": "9148e6eb7074639d319395c289f85f281294b063ace58fb07b6aa29d1eed193b",
+    "recheckBy": "2027-07-01"
+   },
+   "checkedOn": "2026-12-01",
+   "limits": [
+    {
+     "id": "bachelor-overall",
+     "levels": [
+      "bachelor"
+     ],
+     "modalities": [
+      "online",
+      "campus",
+      "hybrid"
+     ],
+     "credits": 90,
+     "degreeCredits": 120,
+     "creditSystem": "semester",
+     "scored": true,
+     "state": "published",
+     "label": "Up to 90 of 120 credits (traditional and prior-learning combined)",
+     "quote": "A maximum of 90 credits of combined traditional and credit for prior learning credits may be accepted and applied toward the 120 credits required for a Bachelor’s degree."
+    },
+    {
+     "id": "associate-overall",
+     "levels": [
+      "associate"
+     ],
+     "modalities": [
+      "online",
+      "campus",
+      "hybrid"
+     ],
+     "credits": 49,
+     "degreeCredits": 67,
+     "creditSystem": "semester",
+     "scored": true,
+     "state": "published",
+     "label": "67-credit associate: up to 49 credits",
+     "quote": "Students in a 67-credit associate degree program may apply a maximum of 49 credits of combined traditional and credit for prior learning transfer credits toward the degree."
+    }
+   ]
+  },
+  {
+   "schoolId": "walden-university",
+   "source": {
+    "id": "walden-handbook-transfer-credit-2026-12",
+    "url": "https://academics.waldenu.edu/handbook/transfer-credit-program",
+    "title": "Walden University Student Handbook — transfer of credit",
+    "capture": "content/source-captures/43b1ecb880a1cbe2.txt",
+    "sourceType": "catalog",
+    "edition": "Walden Student Handbook (web), accessed 2026-12-01; B.S. programs are 181 quarter credits per waldenu.edu program pages",
+    "accessedOn": "2026-12-01",
+    "sha256": "43b1ecb880a1cbe2fdbd65b6134e2382e4e2e3d1e133f44f33ffeb289ab5a785",
+    "recheckBy": "2027-03-01"
+   },
+   "checkedOn": "2026-12-01",
+   "limits": [
+    {
+     "id": "bachelor-overall",
+     "levels": [
+      "bachelor"
+     ],
+     "modalities": [
+      "online",
+      "campus",
+      "hybrid"
+     ],
+     "credits": 135,
+     "degreeCredits": 181,
+     "creditSystem": "quarter",
+     "scored": true,
+     "state": "published",
+     "label": "Up to 135 of 181 quarter credits toward a B.S.",
+     "quote": "Undergraduate Students : A maximum of 135 quarter credits may be transferred into a Walden program.",
+     "basis": "Virginia residents must complete at least 55 credits through Walden."
+    }
+   ]
   }
  ],
  "programQuoteOverrides": [

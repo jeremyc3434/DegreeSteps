@@ -62,6 +62,7 @@
     var evidence = transferEvidence(item);
     if (evidence.state === 'not-researched') return 'Only a provider (Sophia, Study.com or StraighterLine) lists this college. Its own transfer policy has not been reviewed.';
     if (evidence.partnerTable) return 'The college publishes a course table with a transfer partner, but no overall transfer limit is captured yet.';
+    if (evidence.state === 'partial' && partialAppliesHere(item) && (evidence.limits || []).some(function (limit) { return limit.state === 'no-separate-limit-published'; })) return 'The college’s own catalog publishes no overall transfer cap. The rules shown still limit what counts.';
     if (evidence.state === 'partial' && partialAppliesHere(item)) return 'A related rule is published, but the overall transfer limit is not captured yet.';
     return 'We reviewed official pages but have not captured an overall transfer limit yet.';
   }
