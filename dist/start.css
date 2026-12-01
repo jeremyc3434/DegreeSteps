@@ -163,3 +163,17 @@ a.start-secondary:hover{border-color:var(--tok-cobalt,#4054f4);color:var(--tok-c
   #start-more{order:8}
   .start-help{order:9}
 }
+
+/* After Help me choose on a phone, the first degree card sits near the top: the three starting paths step aside (they are in the
+   menu), the "closer picks" note is one line, and the active filters scroll sideways instead of wrapping. */
+@media (max-width:640px){
+  .start-after-quiz .start-paths{display:none}
+  .start-after-quiz .start-quiz-more{padding:12px 14px;gap:8px 16px}
+  .start-after-quiz .start-quiz-more p{display:none}
+  .start-after-quiz .start-quiz-more h2{margin:0;font-size:16px}
+  .start-after-quiz .start-quiz-more-actions{gap:4px 14px;width:100%;flex-wrap:nowrap;justify-content:space-between}
+  .start-after-quiz .start-quiz-more-actions .start-primary{min-height:44px;padding:10px 14px;font-size:15px}
+  .start-after-quiz .start-quiz-more-actions a:not(.start-primary){font-size:15px;white-space:nowrap}
+  .start-after-quiz .start-active-filters{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+  .start-after-quiz .start-active-filters>*{flex:none;white-space:nowrap}
+}

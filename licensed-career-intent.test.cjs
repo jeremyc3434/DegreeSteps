@@ -57,6 +57,10 @@ test('with no plan researched for the career, the results are an honest note and
  assert.doesNotMatch(html,/data-plan=/,'no general degree cards');
  assert.equal(env.elements.get('start-filters').hidden,true);assert.equal(env.elements.get('start-count').hidden,true);
  assert.equal(env.elements.get('start-quiz-more').hidden,true,'no "closer picks" promise when nothing is researched');assert.match(html,/Retake the quiz/);
+ // The always-visible "Answer more questions" link still carries the goal, so the deeper questions do not start over at "Earn a degree".
+ const help=new URL(env.elements.get('start-help-more').href,'https://degreesteps.test/');
+ assert.equal(help.pathname,'/portal.html');assert.equal(help.searchParams.get('purpose'),'licensed-career');assert.equal(help.searchParams.get('career'),'teacher');assert.equal(help.searchParams.get('from'),'quiz');
+ assert(fs.readFileSync('dist/start.html','utf8').includes('id="start-help-more"'),'the link has an id the page script can set');
  // Without a career (an older link), the student is asked to choose one; still no general degrees.
  const unknown=start('?from=quiz&purpose=licensed-career&level=bachelor');unknown.api.setRows(general);unknown.api.renderDegree();
  const ask=unknown.elements.get('start-results').innerHTML;assert.match(ask,/Which licensed career are you working toward\?/);assert.match(ask,/Retake the quiz/);assert.doesNotMatch(ask,/data-plan=|purpose=licensed-career/);

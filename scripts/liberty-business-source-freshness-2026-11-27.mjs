@@ -10,7 +10,10 @@ export const reviewPath='content/reviews/liberty-business-source-freshness-2026-
 export const modelPath='dist/data/liberty.json';
 const hash=value=>createHash('sha256').update(value).digest('hex');
 const readJSON=async path=>JSON.parse(await readFile(resolve(root,path),'utf8'));
-export function academicDigest(model){return hash(JSON.stringify({...model,sources:model.sources.filter(source=>!['degree','sophia'].includes(source.id))}));}
+// The school-wide pre-approval task (Liberty's Future Course Request, added 2026-12-01 by scripts/add-liberty-future-course-request-2026-12-01.mjs)
+// and its catalog source are a student task, not an academic value, so this pinned digest ignores exactly those two entries.
+const SCHOOL_TASK_NOTE='liberty-future-course-request',SCHOOL_TASK_SOURCE='liberty-undergraduate-catalog-policies-2026-12-01';
+export function academicDigest(model){const next={...model,sources:model.sources.filter(source=>!['degree','sophia',SCHOOL_TASK_SOURCE].includes(source.id))};if(Array.isArray(model.unresolved))next.unresolved=model.unresolved.filter(note=>note?.id!==SCHOOL_TASK_NOTE);return hash(JSON.stringify(next));}
 export function reviewedDescriptor(source,review){
  return {...source.previousDescriptor,title:source.reviewedTitle,checked:review.checkedOn,retrievedOn:source.fetchedAt.slice(0,10),capture:source.capture,captureSha256:source.sha256,sourceContentHash:'sha256:'+source.sha256,sourceHashBasis:'normalized-captured-text',originalCapturedAt:source.originalCapturedAt,latestRetrievedAt:source.fetchedAt,sourceReviewId:review.id,...(source.retrievalReceipt?{retrievalReceipt:source.retrievalReceipt,retrievalReceiptSha256:source.retrievalReceiptSha256}:{})};
 }

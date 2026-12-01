@@ -191,9 +191,17 @@ function renderDegree(){
   for(const key of ['pace','billing','share','budget'])$('start-'+key).value=filters[key];$('start-cbe').checked=filters.cbe;
   const active=[['q',filters.q?'Search: '+filters.q:''],['subject',index.subjects[filters.subject]],['level',levels[filters.level]],['format',formats[filters.format]],['pace',paceLabels[filters.pace]],['billing',billingLabels[filters.billing]],['cbe',filters.cbe?'Competency-based (CBE)':''],['share',filters.share?'At least '+filters.share+'% transfer coursework':''],['budget',filters.budget?'Plan range up to '+money(Number(filters.budget)):'']].filter(([,label])=>label);
   $('start-active-filters').innerHTML=active.map(([key,label])=>'<button type="button" data-clear-filter="'+key+'" aria-label="Remove filter: '+esc(label)+'">'+esc(label)+' <span aria-hidden="true">×</span></button>').join('')+(active.length?'<button type="button" data-clear-all>Clear filters</button>':'');
+  // After Help me choose, phones lead with the results: the three starting paths and the long note step aside (start.css).
+  $('start-step-degree').classList.toggle('start-after-quiz',Boolean(quizIntent));
   const quizLink=degreeParams();quizLink.set('step','quiz');$('start-quiz-link').href='start.html?'+quizLink;
   // Help me choose, part 2: after the quiz, the deeper portal questions are one optional step away, carrying these answers.
-  if(quizIntent&&$('start-quiz-more')){const more=new URLSearchParams({view:'preferences',from:'quiz'});for(const key of ['subject','level','format'])if(filters[key])more.set(key,filters[key]);if(quizIntent.purpose)more.set('purpose',quizIntent.purpose);if(quizIntent.priority)more.set('priority',quizIntent.priority);if(quizIntent.career)more.set('career',quizIntent.career);$('start-quiz-more-link').href='portal.html?'+more;$('start-quiz-more').hidden=licensedIntent&&!list.length;}
+  if(quizIntent){
+    const more=new URLSearchParams({view:'preferences',from:'quiz'});for(const key of ['subject','level','format'])if(filters[key])more.set(key,filters[key]);if(quizIntent.purpose)more.set('purpose',quizIntent.purpose);if(quizIntent.priority)more.set('priority',quizIntent.priority);if(quizIntent.career)more.set('career',quizIntent.career);
+    if($('start-quiz-more')){$('start-quiz-more-link').href='portal.html?'+more;$('start-quiz-more').hidden=licensedIntent&&!list.length;}
+    // The always-visible "Answer more questions" link carries the same answers, so a licensed-career result with no researched plan
+    // continues at the student's goal instead of starting over at "Earn a degree".
+    if($('start-help-more'))$('start-help-more').href='portal.html?'+more;
+  }
 }
 function syncUrl(){
   const next=degreeParams();
