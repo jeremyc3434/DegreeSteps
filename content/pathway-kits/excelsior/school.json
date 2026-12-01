@@ -11,7 +11,8 @@
   "programOrder": [
     "bs-business-no-concentration",
     "bs-psychology",
-    "bs-liberal-arts-no-concentration"
+    "bs-liberal-arts-no-concentration",
+    "bs-criminal-justice-no-concentration"
   ],
   "programDefaults": {
     "format": "Online",
@@ -243,6 +244,33 @@
       "creditUnit": "semester",
       "status": "listed",
       "checkedOn": "2026-11-20"
+    },
+    {
+      "id": "excelsior-bs-criminal-justice-no-concentration",
+      "parentId": "excelsior-bs-criminal-justice",
+      "title": "Bachelor of Science in Criminal Justice (No Concentration)",
+      "school": "Excelsior University",
+      "schoolId": "excelsior",
+      "level": "bachelor",
+      "modalities": [
+        "online"
+      ],
+      "field": "criminal-justice",
+      "fields": [
+        "criminal-justice"
+      ],
+      "goals": [
+        "any-degree",
+        "career-growth",
+        "change-career"
+      ],
+      "paceModel": "course-term",
+      "url": "https://www.excelsior.edu/program/bachelor-of-science-in-criminal-justice/",
+      "sourceId": "excelsior-catalog-2026-11",
+      "degreeCredits": 120,
+      "creditUnit": "semester",
+      "status": "listed",
+      "checkedOn": "2026-12-01"
     }
   ],
   "sources": [
@@ -326,6 +354,29 @@
         "policy"
       ],
       "checked": "2026-11-20"
+    },
+    {
+      "id": "excelsior-transfer-guide-bs-criminal-justice",
+      "title": "Excelsior BS in Criminal Justice transfer guide (requirement areas and Excelsior-only courses)",
+      "url": "https://www.excelsior.edu/transfer-guide/bachelor-of-science-in-criminal-justice/",
+      "capture": "content/source-captures/73c74f923de48067.txt",
+      "kind": "university",
+      "roles": [
+        "curriculum"
+      ],
+      "checked": "2026-12-01"
+    },
+    {
+      "id": "excelsior-program-bs-criminal-justice",
+      "title": "Excelsior BS in Criminal Justice program page (transfer ceiling and degree totals)",
+      "url": "https://www.excelsior.edu/program/bachelor-of-science-in-criminal-justice/",
+      "capture": "content/source-captures/feae42484bf99f39.txt",
+      "kind": "university",
+      "roles": [
+        "policy",
+        "curriculum"
+      ],
+      "checked": "2026-12-01"
     },
     {
       "id": "excelsior-sophia-equivalency-2025-03",

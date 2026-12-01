@@ -8,10 +8,10 @@ import {compileKit,runGuards,serializePublished} from './scripts/pathway-factory
 import {verifyKit} from './scripts/pathway-factory/verify.mjs';
 
 // Evaluate current shared provider evidence without changing Excelsior's policy dates.
-const asOf='2026-11-26';
+const asOf='2026-12-01';
 const kit=await loadKit(join(kitsRoot,'excelsior'));
 const {doc}=compileKit(kit);
-const BUS='curriculum-excelsior-bs-business-no-concentration',PSY='curriculum-excelsior-bs-psychology',LA='curriculum-excelsior-bs-liberal-arts-no-concentration';
+const BUS='curriculum-excelsior-bs-business-no-concentration',PSY='curriculum-excelsior-bs-psychology',LA='curriculum-excelsior-bs-liberal-arts-no-concentration',CJ='curriculum-excelsior-bs-criminal-justice-no-concentration';
 const model=(d,id)=>d.models.find(m=>m.id===id);
 const outside=r=>r.options.filter(o=>o.provider!=='University');
 const codes=result=>result.errors.map(e=>e.code);
@@ -24,7 +24,7 @@ test('the Excelsior kit verifies with every claim grounded and publishes exactly
   assert.equal(kit.school.publish.path,'content/curricula/excelsior.json');
   assert.equal(serializePublished(doc),await readFile(resolve(root,'content/curricula/excelsior.json'),'utf8'),'content/curricula/excelsior.json is stale; run npm run factory:publish');
   assert.equal(await runGuards(kit,doc),6);
-  assert.deepEqual(doc.models.map(m=>m.id),[BUS,PSY,LA]);
+  assert.deepEqual(doc.models.map(m=>m.id),[BUS,PSY,LA,CJ]);
   for(const program of kit.programs){
     assert.equal(program.review.status,'reviewed');
     assert.ok(program.requirements.every(r=>r.quotes?.length&&r.sourceIds.length),`${program.slug}: every requirement cites a quoted source`);
@@ -69,7 +69,7 @@ test('verification rejects ungrounded, out-of-scope, mixed-unit and residency-br
   assert.ok(codes(await mutated(k=>{const row=k.equivalencies.equivalencies.find(r=>r.code==='SOPH-0030');row.placements['bs-business-no-concentration']={requirementId:'eng-102a'};})).includes('placement-out-of-scope'),'ENG1002 is not documented for BUS');
   assert.ok(codes(await mutated(k=>{k.equivalencies.equivalencies[0].creditSystem='quarter';})).includes('mixed-units'));
   assert.ok(codes(await mutated(k=>{k.programs[0].requirements.find(r=>r.id==='electives').credits+=3;})).includes('credit-sum'));
-  assert.ok(codes(await mutated(k=>{k.school.sources.find(s=>s.id==='excelsior-catalog-2026-11').checked='2026-12-01';})).includes('source-date-future'));
+  assert.ok(codes(await mutated(k=>{k.school.sources.find(s=>s.id==='excelsior-catalog-2026-11').checked='2026-12-02';})).includes('source-date-future'));
 });
 
 test('Excelsior guards reject compiled documents that break sourced invariants',async()=>{
@@ -85,13 +85,24 @@ test('Excelsior guards reject compiled documents that break sourced invariants',
   await assert.rejects(guard(d=>{delete model(d,PSY).policyEvidence.institutionMinCredits.partnershipAlternative;}),/15-credit partnership/);
 });
 
-test('the registry lists Excelsior’s three programs as available templates on their exact directory routes',async()=>{
+test('the registry lists Excelsior’s four programs as available templates on their exact directory routes',async()=>{
   const registry=await readJSON(resolve(root,'dist/data/curriculum-registry.json')),directory=await readJSON(resolve(root,'dist/data/program-catalog.json'));
   const entries=registry.models.filter(m=>m.school==='Excelsior University');
-  assert.deepEqual(entries.map(e=>[e.id,e.readyTemplate,e.coverage,e.creditUnit,e.degreeCredits]).sort(),[[BUS,true,'complete','semester',120],[LA,true,'complete','semester',120],[PSY,true,'complete','semester',120]].sort());
+  assert.deepEqual(entries.map(e=>[e.id,e.readyTemplate,e.coverage,e.creditUnit,e.degreeCredits]).sort(),[[BUS,true,'complete','semester',120],[LA,true,'complete','semester',120],[PSY,true,'complete','semester',120],[CJ,true,'complete','semester',120]].sort());
   const listed=new Set(directory.programs.filter(p=>p.schoolId==='excelsior').map(p=>p.id));
-  assert.deepEqual([...listed].sort(),['excelsior-bs-business','excelsior-bs-liberal-arts','excelsior-bs-psychology']);
+  assert.deepEqual([...listed].sort(),['excelsior-bs-business','excelsior-bs-criminal-justice','excelsior-bs-liberal-arts','excelsior-bs-psychology']);
   const variants=registry.routes.filter(r=>r.schoolId==='excelsior');
-  assert.deepEqual(variants.map(r=>[r.id,r.parentId]).sort(),[['excelsior-bs-business-no-concentration','excelsior-bs-business'],['excelsior-bs-liberal-arts-no-concentration','excelsior-bs-liberal-arts']]);
+  assert.deepEqual(variants.map(r=>[r.id,r.parentId]).sort(),[['excelsior-bs-business-no-concentration','excelsior-bs-business'],['excelsior-bs-criminal-justice-no-concentration','excelsior-bs-criminal-justice'],['excelsior-bs-liberal-arts-no-concentration','excelsior-bs-liberal-arts']]);
   assert.ok(variants.every(r=>listed.has(r.parentId)),'concentration-free variants point at their directory listing');
+});
+
+test('Criminal Justice keeps its major in Excelsior courses and only reuses guide rows for identical requirements',()=>{
+  const cj=model(doc,CJ);
+  assert.equal(cj.requirements.reduce((a,r)=>a+r.credits,0),120);
+  assert.deepEqual(cj.requirements.filter(r=>r.institutionalOnly).map(r=>r.id),['inl-102','ind-101','cj-498'],'Excelsior’s 7 residency credits are INL 102, IND 101 and the CJ 498 capstone');
+  const major=cj.requirements.filter(r=>/^cj-|^psy-305$/.test(r.id));
+  assert.equal(major.length,14);
+  for(const r of major) assert.deepEqual(outside(r),[],`${r.id}: no outside course is published for this CJ major course`);
+  const siblings=new Set([BUS,PSY,LA].flatMap(id=>model(doc,id).requirements.map(r=>r.id)));
+  for(const r of cj.requirements) if(outside(r).length) assert.ok(siblings.has(r.id),`${r.id}: outside options come only from guide rows already reviewed for the same requirement`);
 });

@@ -1,0 +1,1734 @@
+{
+  "kind": "pathway-kit-program",
+  "version": 1,
+  "slug": "bs-criminal-justice-no-concentration",
+  "modelId": "curriculum-excelsior-bs-criminal-justice-no-concentration",
+  "routeIds": [
+    "excelsior-bs-criminal-justice-no-concentration"
+  ],
+  "title": "Bachelor of Science in Criminal Justice (No Concentration)",
+  "level": "bachelor",
+  "catalog": "Excelsior University Academic Catalog, November 2026",
+  "totalCredits": 120,
+  "review": {
+    "status": "reviewed",
+    "reviewer": "Grok Bot (research round 2)",
+    "reviewedOn": "2026-12-01"
+  },
+  "policies": {
+    "transferMaxCredits": {
+      "value": 113,
+      "creditSystem": "semester",
+      "sourceIds": [
+        "excelsior-program-bs-criminal-justice"
+      ],
+      "quotes": [
+        {
+          "sourceId": "excelsior-program-bs-criminal-justice",
+          "text": "Transfer up to 113 Credits"
+        }
+      ]
+    }
+  },
+  "quotes": [
+    {
+      "sourceId": "excelsior-catalog-2026-11",
+      "text": "Bachelor of Science in Criminal Justice Overview"
+    },
+    {
+      "sourceId": "excelsior-program-bs-criminal-justice",
+      "text": "Transfer up to 113 Credits"
+    },
+    {
+      "sourceId": "excelsior-program-bs-criminal-justice",
+      "text": "Electives (without concentration) 47 Credits"
+    },
+    {
+      "sourceId": "excelsior-catalog-2026-11",
+      "text": "Students must receive a ‘C’ or better in courses to satisfy their general education requirements at Excelsior."
+    }
+  ],
+  "modelFields": {
+    "catalogYear": "November 2026",
+    "catalogIdentity": {
+      "kind": "reviewed-current-catalog",
+      "label": "Excelsior University Academic Catalog, November 2026",
+      "sourceUrl": "https://www.excelsior.edu/wp-content/uploads/2026/11/Excelsior_University_Academic_Catalog_November_2026.pdf",
+      "checkedOn": "2026-11-20"
+    },
+    "defaultProviders": [
+      "Sophia",
+      "Study.com",
+      "StraighterLine"
+    ],
+    "institutionMinCredits": 7,
+    "upperMinCredits": 30,
+    "majorMinInstitutionCredits": 0,
+    "policyEvidence": {
+      "externalMaxCredits": {
+        "value": 113,
+        "creditSystem": "semester",
+        "sourceIds": [
+          "excelsior-program-bs-criminal-justice"
+        ],
+        "scope": "Program page transfer ceiling for this bachelor’s degree."
+      },
+      "institutionMinCredits": {
+        "value": 7,
+        "creditSystem": "semester",
+        "sourceIds": [
+          "excelsior-program-bs-criminal-justice",
+          "excelsior-catalog-2026-11",
+          "excelsior-transfer-guide-bs-criminal-justice"
+        ],
+        "scope": "Standard (non-partnership) enrollment.",
+        "calculation": "120 degree credits minus the 113-credit transfer ceiling; equal to the 7 credits of Excelsior-only courses (INL 102, IND 101 and the capstone).",
+        "partnershipAlternative": {
+          "value": 15,
+          "sourceIds": [
+            "excelsior-sophia-equivalency-2025-03",
+            "excelsior-studycom-equivalency-2024-12",
+            "excelsior-straighterline-equivalency-2024-12"
+          ],
+          "scope": "Partnership students admitted after December 31, 2024."
+        }
+      },
+      "upperMinCredits": {
+        "value": 30,
+        "creditSystem": "semester",
+        "sourceIds": [
+          "excelsior-catalog-2026-11",
+          "excelsior-straighterline-equivalency-2024-12"
+        ],
+        "scope": "All Excelsior bachelor’s degrees; external upper-level acceptance is subject to official evaluation."
+      },
+      "alternativeMaxCredits": {
+        "value": null,
+        "status": "no-separate-limit-published",
+        "sourceIds": [
+          "excelsior-transfer-credit-sources-policy"
+        ],
+        "quotes": [
+          {
+            "sourceId": "excelsior-transfer-credit-sources-policy",
+            "text": "Excelsior reserves the right to evaluate and accept or deny transfer credit for non-collegiate learning experiences that have been evaluated and recommended for college credit by the National College Credit Recommendation Service (NCCRS), the American Council on Education Learning Evaluations (ACE), and non-collegiate credit that appears on an official transcript from institutionally accredited schools."
+          },
+          {
+            "sourceId": "excelsior-transfer-credit-sources-policy",
+            "text": "Nursing Degree Programs: Credit from these sources will be accepted in a limited amount for students with an academic policy date on or after October 1, 2012."
+          },
+          {
+            "sourceId": "excelsior-transfer-credit-sources-policy",
+            "text": "Technology Degree Programs: Acceptance of credit earned from Advanced Placement (AP) examinations will not be limited. Other ACE and NCCRS evaluated credit will not apply to the following program requirements."
+          }
+        ],
+        "checkedOn": "2026-12-01",
+        "scope": "No separate ACE/NCCRS limit is published for this program; limits are listed only for nursing and technology programs. The overall 113-credit transfer limit still applies."
+      }
+    },
+    "policySourceIds": [
+      "excelsior-program-bs-criminal-justice",
+      "excelsior-catalog-2026-11",
+      "excelsior-transfer-guide-bs-criminal-justice",
+      "excelsior-transfer-credit-sources-policy",
+      "excelsior-grade-credit-application-policy"
+    ],
+    "gradePolicy": {
+      "minimumGrade": "C",
+      "scope": "all-listed-requirements",
+      "sourceIds": [
+        "excelsior-catalog-2026-11",
+        "excelsior-sophia-equivalency-2025-03"
+      ],
+      "checked": "2026-11-20",
+      "detail": "C or better for every listed requirement, including electives. Outside credit needs at least the equivalent of C- and is posted as Pass."
+    },
+    "graduationRequirements": [
+      {
+        "id": "gpa",
+        "title": "Overall GPA",
+        "description": "At least a 2.0 overall GPA for an undergraduate degree.",
+        "sourceIds": [
+          "excelsior-catalog-2026-11"
+        ]
+      },
+      {
+        "id": "arts-sciences-60",
+        "title": "Liberal arts and sciences credits",
+        "description": "Bachelor of Science degrees need at least 60 credits in the liberal arts and sciences; general education and arts and sciences electives count toward it.",
+        "sourceIds": [
+          "excelsior-catalog-2026-11"
+        ]
+      }
+    ],
+    "pricing": {
+      "model": "per-credit",
+      "amount": 510,
+      "period": "credit",
+      "currency": "USD",
+      "fees": [
+        {
+          "id": "academic-services",
+          "label": "Academic Services Fee",
+          "amount": 40,
+          "per": "credit",
+          "currency": "USD"
+        },
+        {
+          "id": "technology",
+          "label": "Technology Fee",
+          "amount": 28,
+          "per": "credit",
+          "currency": "USD"
+        },
+        {
+          "id": "graduation",
+          "label": "Graduation fee",
+          "amount": 125,
+          "frequency": "one-time",
+          "currency": "USD"
+        }
+      ],
+      "sourceIds": [
+        "excelsior-undergraduate-tuition"
+      ],
+      "sourceUrl": "https://www.excelsior.edu/costs-and-financing/undergraduate/",
+      "checkedOn": "2026-11-20",
+      "notes": [
+        "$510 per credit hour is the standard undergraduate tuition; Academic Services ($40 per credit hour) and Technology ($28 per course credit) fees are charged per Excelsior course credit, plus a one-time $125 graduation fee.",
+        "Partner tuition ($460 per credit on the Sophia partnership page) requires partner eligibility and brings the 15-Excelsior-credit partnership rule."
+      ],
+      "exclusions": [
+        "Course materials, the optional $300 post-admission credit evaluation, the 2.85% card service fee and graduation regalia are not included.",
+        "Outside-provider subscriptions are estimated separately."
+      ]
+    },
+    "coverage": "complete",
+    "completeExecutablePathway": false,
+    "coverageLabel": "Complete 120-credit Bachelor of Science in Criminal Justice (No Concentration) ledger from the November 2026 catalog, with outside options from Excelsior’s published Sophia, Study.com and StraighterLine equivalency guides.",
+    "curriculumSections": [
+      {
+        "id": "university",
+        "title": "University Requirement",
+        "parentId": "general",
+        "requirementIds": [
+          "inl-102"
+        ],
+        "sourceId": "excelsior-catalog-2026-11"
+      },
+      {
+        "id": "general-education",
+        "title": "General Education Requirements",
+        "parentId": "general",
+        "requirementIds": [
+          "ind-101",
+          "eng-101a",
+          "eng-102a",
+          "ind-203",
+          "comm-125",
+          "soc-101",
+          "psy-101",
+          "ns-110",
+          "mat-101",
+          "mat-201"
+        ],
+        "sourceId": "excelsior-catalog-2026-11"
+      },
+      {
+        "id": "major-core",
+        "title": "Major Core Requirements",
+        "parentId": "major",
+        "requirementIds": [
+          "cj-101",
+          "cj-110",
+          "cj-120",
+          "cj-228",
+          "cj-265",
+          "cj-301",
+          "cj-324",
+          "cj-330",
+          "cj-338",
+          "cj-365",
+          "cj-380",
+          "cj-432",
+          "psy-305",
+          "cj-498"
+        ],
+        "sourceId": "excelsior-catalog-2026-11"
+      },
+      {
+        "id": "no-concentration",
+        "title": "No Concentration (Optional)",
+        "parentId": "elective",
+        "requirementIds": [
+          "no-concentration"
+        ],
+        "sourceId": "excelsior-catalog-2026-11"
+      },
+      {
+        "id": "arts-sciences-electives",
+        "title": "Arts and Science Electives",
+        "parentId": "elective",
+        "requirementIds": [
+          "arts-sciences-electives"
+        ],
+        "sourceId": "excelsior-catalog-2026-11"
+      },
+      {
+        "id": "electives",
+        "title": "Electives in any academic area",
+        "parentId": "elective",
+        "requirementIds": [
+          "arts-sciences-electives-no-concentration",
+          "upper-level-electives",
+          "electives",
+          "electives-remainder-1",
+          "electives-remainder-2"
+        ],
+        "sourceId": "excelsior-catalog-2026-11"
+      }
+    ],
+    "rulesNotes": [
+      "Credit units are semester credits throughout; Excelsior counts one unit of credit as one semester credit.",
+      "Outside options come only from Excelsior’s own partner equivalency guides (Sophia March 2025; Study.com and StraighterLine December 2024). Guide rows whose Sophia course code differs from Sophia’s current syllabus are held as candidates, not options.",
+      "Elective blocks list only outside courses that Excelsior equates to a named Excelsior course, so the receiving course is explicit.",
+      "Standard enrollment needs 7 Excelsior credits (INL 102, IND 101 and the capstone); partnership enrollment after December 31, 2024 needs at least 15 Excelsior course credits.",
+      "No separate ACE/NCCRS (non-collegiate) credit ceiling was found for this program; it remains unknown rather than unlimited.",
+      "Distribution slots for natural science and mathematics accept outside courses that Excelsior’s guide classifies in that area. Other general education slots list only outside courses that Excelsior equates to the named Excelsior course or required topic.",
+      "Major core criminal justice courses are planned as Excelsior courses until an Excelsior-published equivalency for each course is reviewed; this understates, not overstates, outside credit.",
+      "Concentration variants are not modeled: Excelsior states that non-collegiate credit does not apply to a declared concentration, so the No Concentration option is used."
+    ],
+    "unresolved": [
+      {
+        "id": "excelsior-transfer-time-limit",
+        "status": "resolved",
+        "resolution": "non-binding-for-plan",
+        "field": "transferTimeLimit",
+        "sourceIds": [
+          "excelsior-grade-credit-application-policy",
+          "excelsior-catalog-2026-11"
+        ],
+        "quotes": [
+          {
+            "sourceId": "excelsior-grade-credit-application-policy",
+            "text": "Generally, there is no time limit on the use of credit from approved sources of credit to satisfy the requirements of an Excelsior University degree program."
+          },
+          {
+            "sourceId": "excelsior-catalog-2026-11",
+            "text": "Generally, there is no time limit on the use of credit from approved sources of credit to satisfy the requirements of an Excelsior University degree program."
+          }
+        ],
+        "checkedOn": "2026-12-01",
+        "message": "Excelsior’s current policy says “there is no time limit” on credit from approved sources in general (its stated exception is the Information Literacy requirement). Some older partner guides mention a 10-year limit. Outside courses you take now for this plan are new, so neither reading changes this plan; credit you earned years ago is for Excelsior’s evaluation to decide."
+      }
+    ],
+    "pricingNotes": [
+      "$510 per credit hour is the standard undergraduate tuition; Academic Services ($40 per credit hour) and Technology ($28 per course credit) fees are charged per Excelsior course credit, plus a one-time $125 graduation fee.",
+      "Partner tuition ($460 per credit on the Sophia partnership page) requires partner eligibility and brings the 15-Excelsior-credit partnership rule."
+    ],
+    "policyReview": [
+      {
+        "field": "alternativeMaxCredits",
+        "status": "resolved",
+        "resolution": "no-separate-limit-published",
+        "sourceIds": [
+          "excelsior-transfer-credit-sources-policy"
+        ],
+        "quotes": [
+          {
+            "sourceId": "excelsior-transfer-credit-sources-policy",
+            "text": "Excelsior reserves the right to evaluate and accept or deny transfer credit for non-collegiate learning experiences that have been evaluated and recommended for college credit by the National College Credit Recommendation Service (NCCRS), the American Council on Education Learning Evaluations (ACE), and non-collegiate credit that appears on an official transcript from institutionally accredited schools."
+          },
+          {
+            "sourceId": "excelsior-transfer-credit-sources-policy",
+            "text": "Nursing Degree Programs: Credit from these sources will be accepted in a limited amount for students with an academic policy date on or after October 1, 2012."
+          },
+          {
+            "sourceId": "excelsior-transfer-credit-sources-policy",
+            "text": "Technology Degree Programs: Acceptance of credit earned from Advanced Placement (AP) examinations will not be limited. Other ACE and NCCRS evaluated credit will not apply to the following program requirements."
+          }
+        ],
+        "checkedOn": "2026-12-01",
+        "message": "Excelsior’s transfer-credit sources policy accepts ACE- and NCCRS-recommended credit and lists limits on it only for nursing and technology programs. No separate limit is published for this degree, so the plan applies the program’s overall limit of 113 transfer credits."
+      }
+    ]
+  },
+  "requirements": [
+    {
+      "id": "inl-102",
+      "code": "INL 102",
+      "title": "Information Literacy",
+      "credits": 1,
+      "category": "general",
+      "group": "university",
+      "subgroup": "university",
+      "upper": false,
+      "institutionalOnly": true,
+      "minimumGrade": "C",
+      "minimumGradeSourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "sourceIds": [
+        "excelsior-catalog-2026-11",
+        "excelsior-transfer-guide-bs-criminal-justice"
+      ],
+      "notes": "Excelsior requires this course to be completed at Excelsior University. It must be completed within the first 13 semester hours attempted.",
+      "quotes": [
+        {
+          "sourceId": "excelsior-catalog-2026-11",
+          "text": "INL 102 Information Literacy"
+        },
+        {
+          "sourceId": "excelsior-transfer-guide-bs-criminal-justice",
+          "text": "Courses must be completed with Excelsior with a minimum grade of a C or higher. Course ID Course Title Requirements Credits INL 102 Information Literacy Complete within the first 13 of attempted credits"
+        }
+      ]
+    },
+    {
+      "id": "ind-101",
+      "code": "IND 101",
+      "title": "Cornerstone A: Foundations",
+      "credits": 3,
+      "category": "general",
+      "group": "general-education",
+      "subgroup": "social-sciences-history",
+      "upper": false,
+      "institutionalOnly": true,
+      "minimumGrade": "C",
+      "minimumGradeSourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "sourceIds": [
+        "excelsior-catalog-2026-11",
+        "excelsior-transfer-guide-bs-criminal-justice"
+      ],
+      "notes": "Excelsior requires this course to be completed at Excelsior University. It counts toward the Social Sciences/History distribution and must be taken in the first term.",
+      "quotes": [
+        {
+          "sourceId": "excelsior-catalog-2026-11",
+          "text": "IND 101 Cornerstone A: Foundations"
+        },
+        {
+          "sourceId": "excelsior-transfer-guide-bs-criminal-justice",
+          "text": "IND 101 Cornerstone A: Foundations Course must be completed with Excelsior University to meet the requirement."
+        }
+      ]
+    },
+    {
+      "id": "eng-101a",
+      "code": "ENG 101A",
+      "title": "Advanced Composition",
+      "credits": 3,
+      "category": "general",
+      "group": "general-education",
+      "subgroup": "written-english",
+      "upper": false,
+      "institutionalOnly": false,
+      "minimumGrade": "C",
+      "minimumGradeSourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "sourceIds": [
+        "excelsior-catalog-2026-11",
+        "excelsior-transfer-guide-bs-criminal-justice"
+      ],
+      "notes": "Written English distribution slot. Excelsior names ENG 101A as the recommended course; the partner guides identify outside courses that meet the Written English Requirement.",
+      "quotes": [
+        {
+          "sourceId": "excelsior-catalog-2026-11",
+          "text": "ENG 101A Advanced Composition"
+        },
+        {
+          "sourceId": "excelsior-transfer-guide-bs-criminal-justice",
+          "text": "Written English ENG 101A Advanced Composition"
+        }
+      ]
+    },
+    {
+      "id": "eng-102a",
+      "code": "ENG 102A",
+      "title": "Advanced Composition II",
+      "credits": 3,
+      "category": "general",
+      "group": "general-education",
+      "subgroup": "written-english",
+      "upper": false,
+      "institutionalOnly": false,
+      "minimumGrade": "C",
+      "minimumGradeSourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "sourceIds": [
+        "excelsior-catalog-2026-11",
+        "excelsior-transfer-guide-bs-criminal-justice"
+      ],
+      "notes": "Written English distribution slot. Excelsior names ENG 102A as the recommended course; the partner guides identify outside courses that meet the Written English Requirement.",
+      "quotes": [
+        {
+          "sourceId": "excelsior-catalog-2026-11",
+          "text": "ENG 102A Advanced Composition II"
+        },
+        {
+          "sourceId": "excelsior-transfer-guide-bs-criminal-justice",
+          "text": "Written English ENG 102A Advanced Composition II"
+        }
+      ]
+    },
+    {
+      "id": "ind-203",
+      "code": "IND 203",
+      "title": "Introduction to Professional Ethics",
+      "credits": 3,
+      "category": "general",
+      "group": "general-education",
+      "subgroup": "ethics",
+      "upper": false,
+      "institutionalOnly": false,
+      "minimumGrade": "C",
+      "minimumGradeSourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "sourceIds": [
+        "excelsior-catalog-2026-11",
+        "excelsior-transfer-guide-bs-criminal-justice"
+      ],
+      "notes": "Ethics distribution slot; the ethics topic is required.",
+      "quotes": [
+        {
+          "sourceId": "excelsior-catalog-2026-11",
+          "text": "IND 203 Introduction to Professional Ethics"
+        },
+        {
+          "sourceId": "excelsior-transfer-guide-bs-criminal-justice",
+          "text": "Ethics IND 203 Introduction to Professional Ethics"
+        }
+      ]
+    },
+    {
+      "id": "comm-125",
+      "code": "COMM 125",
+      "title": "Public Speaking",
+      "credits": 3,
+      "category": "general",
+      "group": "general-education",
+      "subgroup": "humanities",
+      "upper": false,
+      "institutionalOnly": false,
+      "minimumGrade": "C",
+      "minimumGradeSourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "sourceIds": [
+        "excelsior-catalog-2026-11",
+        "excelsior-transfer-guide-bs-criminal-justice"
+      ],
+      "notes": "Humanities distribution slot; DegreeSteps lists only outside courses that Excelsior equates to COMM 125.",
+      "quotes": [
+        {
+          "sourceId": "excelsior-catalog-2026-11",
+          "text": "COMM 125 Public Speaking"
+        },
+        {
+          "sourceId": "excelsior-transfer-guide-bs-criminal-justice",
+          "text": "Humanities COMM 125 Public Speaking"
+        }
+      ]
+    },
+    {
+      "id": "soc-101",
+      "code": "SOC 101",
+      "title": "Introduction to Sociology",
+      "credits": 3,
+      "category": "general",
+      "group": "general-education",
+      "subgroup": "social-sciences-history",
+      "upper": false,
+      "institutionalOnly": false,
+      "minimumGrade": "C",
+      "minimumGradeSourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "sourceIds": [
+        "excelsior-catalog-2026-11",
+        "excelsior-transfer-guide-bs-criminal-justice"
+      ],
+      "notes": "Social Sciences/History distribution slot; DegreeSteps lists only outside courses that Excelsior equates to this course.",
+      "quotes": [
+        {
+          "sourceId": "excelsior-catalog-2026-11",
+          "text": "SOC 101 Introduction to Sociology"
+        },
+        {
+          "sourceId": "excelsior-transfer-guide-bs-criminal-justice",
+          "text": "Social Sciences / History SOC 101 Introduction to Sociology"
+        }
+      ]
+    },
+    {
+      "id": "psy-101",
+      "code": "PSY 101",
+      "title": "Introduction to Psychology I",
+      "credits": 3,
+      "category": "general",
+      "group": "general-education",
+      "subgroup": "social-sciences-history",
+      "upper": false,
+      "institutionalOnly": false,
+      "minimumGrade": "C",
+      "minimumGradeSourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "sourceIds": [
+        "excelsior-catalog-2026-11",
+        "excelsior-transfer-guide-bs-criminal-justice"
+      ],
+      "quotes": [
+        {
+          "sourceId": "excelsior-catalog-2026-11",
+          "text": "PSY 101 Introduction to Psychology I 3"
+        },
+        {
+          "sourceId": "excelsior-transfer-guide-bs-criminal-justice",
+          "text": "Social Sciences / History PSY 101 Introduction to Psychology"
+        }
+      ],
+      "notes": "Social Sciences/History distribution slot in this degree. Excelsior names PSY 101 as the recommended course; only outside courses Excelsior equates to PSY 101 are listed."
+    },
+    {
+      "id": "ns-110",
+      "code": "NS 110",
+      "title": "Science in Today’s World",
+      "credits": 3,
+      "category": "general",
+      "group": "general-education",
+      "subgroup": "natural-sciences",
+      "upper": false,
+      "institutionalOnly": false,
+      "minimumGrade": "C",
+      "minimumGradeSourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "sourceIds": [
+        "excelsior-catalog-2026-11",
+        "excelsior-transfer-guide-bs-criminal-justice"
+      ],
+      "notes": "Natural Sciences/Mathematics distribution slot reserved for natural science (at least 3 natural-science credits are required). Outside options are courses Excelsior classifies as natural science.",
+      "quotes": [
+        {
+          "sourceId": "excelsior-catalog-2026-11",
+          "text": "NS 110 Science in Today’s World"
+        },
+        {
+          "sourceId": "excelsior-transfer-guide-bs-criminal-justice",
+          "text": "Natural Sciences / Mathematics NS 110 Science in Today's World"
+        }
+      ]
+    },
+    {
+      "id": "mat-101",
+      "code": "MAT 101",
+      "title": "Mathematics for Everyday Life",
+      "credits": 3,
+      "category": "general",
+      "group": "general-education",
+      "subgroup": "mathematics",
+      "upper": false,
+      "institutionalOnly": false,
+      "minimumGrade": "C",
+      "minimumGradeSourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "sourceIds": [
+        "excelsior-catalog-2026-11",
+        "excelsior-transfer-guide-bs-criminal-justice"
+      ],
+      "notes": "Natural Sciences/Mathematics distribution slot reserved for mathematics (at least 3 mathematics credits are required). Outside options are courses Excelsior classifies as a mathematics requirement.",
+      "quotes": [
+        {
+          "sourceId": "excelsior-catalog-2026-11",
+          "text": "MAT 101 Mathematics for Everyday Life"
+        },
+        {
+          "sourceId": "excelsior-transfer-guide-bs-criminal-justice",
+          "text": "Natural Sciences / Mathematics MAT 101 Mathematics for Everyday Life"
+        }
+      ]
+    },
+    {
+      "id": "mat-201",
+      "code": "MAT 201",
+      "title": "Statistics",
+      "credits": 3,
+      "category": "general",
+      "group": "general-education",
+      "subgroup": "mathematics",
+      "upper": false,
+      "institutionalOnly": false,
+      "minimumGrade": "C",
+      "minimumGradeSourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "sourceIds": [
+        "excelsior-catalog-2026-11",
+        "excelsior-transfer-guide-bs-criminal-justice"
+      ],
+      "quotes": [
+        {
+          "sourceId": "excelsior-catalog-2026-11",
+          "text": "MAT 201 Statistics 3"
+        },
+        {
+          "sourceId": "excelsior-transfer-guide-bs-criminal-justice",
+          "text": "Natural Sciences / Mathematics MAT 201 Statistics"
+        }
+      ],
+      "notes": "Statistics is a required topic in this degree’s general education (“This topic is required to meet the specified requirement”). Only outside courses Excelsior equates to MAT 201 are listed."
+    },
+    {
+      "id": "cj-101",
+      "code": "CJ 101",
+      "title": "Introduction to Criminal Justice",
+      "credits": 3,
+      "category": "major",
+      "group": "major-core",
+      "subgroup": "major-core",
+      "upper": false,
+      "institutionalOnly": false,
+      "minimumGrade": "C",
+      "minimumGradeSourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "sourceIds": [
+        "excelsior-catalog-2026-11",
+        "excelsior-transfer-guide-bs-criminal-justice"
+      ],
+      "quotes": [
+        {
+          "sourceId": "excelsior-catalog-2026-11",
+          "text": "CJ 101 Introduction to Criminal Justice 3"
+        }
+      ],
+      "notes": "Excelsior course in the major core. No Excelsior-published Sophia, Study.com or StraighterLine equivalency for this course is modeled yet, so it is planned as an Excelsior course."
+    },
+    {
+      "id": "cj-110",
+      "code": "CJ 110",
+      "title": "Introduction to Law Enforcement",
+      "credits": 3,
+      "category": "major",
+      "group": "major-core",
+      "subgroup": "major-core",
+      "upper": false,
+      "institutionalOnly": false,
+      "minimumGrade": "C",
+      "minimumGradeSourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "sourceIds": [
+        "excelsior-catalog-2026-11",
+        "excelsior-transfer-guide-bs-criminal-justice"
+      ],
+      "quotes": [
+        {
+          "sourceId": "excelsior-catalog-2026-11",
+          "text": "CJ 110 Introduction to Law Enforcement 3"
+        }
+      ],
+      "notes": "Excelsior course in the major core. No Excelsior-published Sophia, Study.com or StraighterLine equivalency for this course is modeled yet, so it is planned as an Excelsior course."
+    },
+    {
+      "id": "cj-120",
+      "code": "CJ 120",
+      "title": "Introduction to Corrections",
+      "credits": 3,
+      "category": "major",
+      "group": "major-core",
+      "subgroup": "major-core",
+      "upper": false,
+      "institutionalOnly": false,
+      "minimumGrade": "C",
+      "minimumGradeSourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "sourceIds": [
+        "excelsior-catalog-2026-11",
+        "excelsior-transfer-guide-bs-criminal-justice"
+      ],
+      "quotes": [
+        {
+          "sourceId": "excelsior-catalog-2026-11",
+          "text": "CJ 120 Introduction to Corrections 3"
+        }
+      ],
+      "notes": "Excelsior course in the major core. No Excelsior-published Sophia, Study.com or StraighterLine equivalency for this course is modeled yet, so it is planned as an Excelsior course."
+    },
+    {
+      "id": "cj-228",
+      "code": "CJ 228",
+      "title": "Multicultural Issues in Criminal Justice",
+      "credits": 3,
+      "category": "major",
+      "group": "major-core",
+      "subgroup": "major-core",
+      "upper": false,
+      "institutionalOnly": false,
+      "minimumGrade": "C",
+      "minimumGradeSourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "sourceIds": [
+        "excelsior-catalog-2026-11",
+        "excelsior-transfer-guide-bs-criminal-justice"
+      ],
+      "quotes": [
+        {
+          "sourceId": "excelsior-catalog-2026-11",
+          "text": "CJ 228 Multicultural Issues in Criminal Justice 3"
+        }
+      ],
+      "notes": "Excelsior course in the major core. No Excelsior-published Sophia, Study.com or StraighterLine equivalency for this course is modeled yet, so it is planned as an Excelsior course."
+    },
+    {
+      "id": "cj-265",
+      "code": "CJ 265",
+      "title": "Criminal Procedure and Evidence",
+      "credits": 3,
+      "category": "major",
+      "group": "major-core",
+      "subgroup": "major-core",
+      "upper": false,
+      "institutionalOnly": false,
+      "minimumGrade": "C",
+      "minimumGradeSourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "sourceIds": [
+        "excelsior-catalog-2026-11",
+        "excelsior-transfer-guide-bs-criminal-justice"
+      ],
+      "quotes": [
+        {
+          "sourceId": "excelsior-catalog-2026-11",
+          "text": "CJ 265 Criminal Procedure and Evidence 3"
+        }
+      ],
+      "notes": "Excelsior course in the major core. No Excelsior-published Sophia, Study.com or StraighterLine equivalency for this course is modeled yet, so it is planned as an Excelsior course."
+    },
+    {
+      "id": "cj-301",
+      "code": "CJ 301",
+      "title": "Juvenile Delinquency and Justice",
+      "credits": 3,
+      "category": "major",
+      "group": "major-core",
+      "subgroup": "major-core",
+      "upper": true,
+      "institutionalOnly": false,
+      "minimumGrade": "C",
+      "minimumGradeSourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "sourceIds": [
+        "excelsior-catalog-2026-11",
+        "excelsior-transfer-guide-bs-criminal-justice"
+      ],
+      "quotes": [
+        {
+          "sourceId": "excelsior-catalog-2026-11",
+          "text": "CJ 301 Juvenile Delinquency and Justice 3"
+        }
+      ],
+      "notes": "Excelsior course in the major core. No Excelsior-published Sophia, Study.com or StraighterLine equivalency for this course is modeled yet, so it is planned as an Excelsior course."
+    },
+    {
+      "id": "cj-324",
+      "code": "CJ 324",
+      "title": "Criminology",
+      "credits": 3,
+      "category": "major",
+      "group": "major-core",
+      "subgroup": "major-core",
+      "upper": true,
+      "institutionalOnly": false,
+      "minimumGrade": "C",
+      "minimumGradeSourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "sourceIds": [
+        "excelsior-catalog-2026-11",
+        "excelsior-transfer-guide-bs-criminal-justice"
+      ],
+      "quotes": [
+        {
+          "sourceId": "excelsior-catalog-2026-11",
+          "text": "CJ 324 Criminology 3"
+        }
+      ],
+      "notes": "Excelsior course in the major core. No Excelsior-published Sophia, Study.com or StraighterLine equivalency for this course is modeled yet, so it is planned as an Excelsior course."
+    },
+    {
+      "id": "cj-330",
+      "code": "CJ 330",
+      "title": "Judicial Process",
+      "credits": 3,
+      "category": "major",
+      "group": "major-core",
+      "subgroup": "major-core",
+      "upper": true,
+      "institutionalOnly": false,
+      "minimumGrade": "C",
+      "minimumGradeSourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "sourceIds": [
+        "excelsior-catalog-2026-11",
+        "excelsior-transfer-guide-bs-criminal-justice"
+      ],
+      "quotes": [
+        {
+          "sourceId": "excelsior-catalog-2026-11",
+          "text": "CJ 330 Judicial Process 3"
+        }
+      ],
+      "notes": "Excelsior course in the major core. No Excelsior-published Sophia, Study.com or StraighterLine equivalency for this course is modeled yet, so it is planned as an Excelsior course."
+    },
+    {
+      "id": "cj-338",
+      "code": "CJ 338",
+      "title": "Criminal Justice Administration",
+      "credits": 3,
+      "category": "major",
+      "group": "major-core",
+      "subgroup": "major-core",
+      "upper": true,
+      "institutionalOnly": false,
+      "minimumGrade": "C",
+      "minimumGradeSourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "sourceIds": [
+        "excelsior-catalog-2026-11",
+        "excelsior-transfer-guide-bs-criminal-justice"
+      ],
+      "quotes": [
+        {
+          "sourceId": "excelsior-catalog-2026-11",
+          "text": "CJ 338 Criminal Justice Administration 3"
+        }
+      ],
+      "notes": "Excelsior course in the major core. No Excelsior-published Sophia, Study.com or StraighterLine equivalency for this course is modeled yet, so it is planned as an Excelsior course."
+    },
+    {
+      "id": "cj-365",
+      "code": "CJ 365",
+      "title": "Police and the Community",
+      "credits": 3,
+      "category": "major",
+      "group": "major-core",
+      "subgroup": "major-core",
+      "upper": true,
+      "institutionalOnly": false,
+      "minimumGrade": "C",
+      "minimumGradeSourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "sourceIds": [
+        "excelsior-catalog-2026-11",
+        "excelsior-transfer-guide-bs-criminal-justice"
+      ],
+      "quotes": [
+        {
+          "sourceId": "excelsior-catalog-2026-11",
+          "text": "CJ 365 Police and the Community 3"
+        }
+      ],
+      "notes": "Excelsior course in the major core. No Excelsior-published Sophia, Study.com or StraighterLine equivalency for this course is modeled yet, so it is planned as an Excelsior course."
+    },
+    {
+      "id": "cj-380",
+      "code": "CJ 380",
+      "title": "Ethics in Criminal Justice",
+      "credits": 3,
+      "category": "major",
+      "group": "major-core",
+      "subgroup": "major-core",
+      "upper": true,
+      "institutionalOnly": false,
+      "minimumGrade": "C",
+      "minimumGradeSourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "sourceIds": [
+        "excelsior-catalog-2026-11",
+        "excelsior-transfer-guide-bs-criminal-justice"
+      ],
+      "quotes": [
+        {
+          "sourceId": "excelsior-catalog-2026-11",
+          "text": "CJ 380 Ethics in Criminal Justice 3"
+        }
+      ],
+      "notes": "Excelsior course in the major core. No Excelsior-published Sophia, Study.com or StraighterLine equivalency for this course is modeled yet, so it is planned as an Excelsior course."
+    },
+    {
+      "id": "cj-432",
+      "code": "CJ 432",
+      "title": "Drugs and Crime",
+      "credits": 3,
+      "category": "major",
+      "group": "major-core",
+      "subgroup": "major-core",
+      "upper": true,
+      "institutionalOnly": false,
+      "minimumGrade": "C",
+      "minimumGradeSourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "sourceIds": [
+        "excelsior-catalog-2026-11",
+        "excelsior-transfer-guide-bs-criminal-justice"
+      ],
+      "quotes": [
+        {
+          "sourceId": "excelsior-catalog-2026-11",
+          "text": "CJ 432 Drugs and Crime 3"
+        }
+      ],
+      "notes": "Excelsior course in the major core. No Excelsior-published Sophia, Study.com or StraighterLine equivalency for this course is modeled yet, so it is planned as an Excelsior course."
+    },
+    {
+      "id": "psy-305",
+      "code": "PSY 305",
+      "title": "Research Methods",
+      "credits": 3,
+      "category": "major",
+      "group": "major-core",
+      "subgroup": "major-core",
+      "upper": true,
+      "institutionalOnly": false,
+      "minimumGrade": "C",
+      "minimumGradeSourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "sourceIds": [
+        "excelsior-catalog-2026-11",
+        "excelsior-transfer-guide-bs-criminal-justice"
+      ],
+      "quotes": [
+        {
+          "sourceId": "excelsior-catalog-2026-11",
+          "text": "PSY 305 Research Methods 3"
+        }
+      ],
+      "notes": "Excelsior course in the major core. No Excelsior-published Sophia, Study.com or StraighterLine equivalency for this course is modeled yet, so it is planned as an Excelsior course."
+    },
+    {
+      "id": "cj-498",
+      "code": "CJ 498",
+      "title": "Criminal Justice Capstone",
+      "credits": 3,
+      "category": "major",
+      "group": "major-core",
+      "subgroup": "major-core",
+      "upper": true,
+      "institutionalOnly": true,
+      "minimumGrade": "C",
+      "minimumGradeSourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "sourceIds": [
+        "excelsior-catalog-2026-11",
+        "excelsior-transfer-guide-bs-criminal-justice"
+      ],
+      "notes": "Excelsior requires this course to be completed at Excelsior University.",
+      "quotes": [
+        {
+          "sourceId": "excelsior-catalog-2026-11",
+          "text": "CJ 498 Criminal Justice Capstone 3 This requirement must be completed at Excelsior University."
+        },
+        {
+          "sourceId": "excelsior-transfer-guide-bs-criminal-justice",
+          "text": "CJ 498 Criminal Justice Capstone Course must be completed with Excelsior University to meet the requirement."
+        }
+      ]
+    },
+    {
+      "id": "no-concentration",
+      "title": "No Concentration: credits in any academic area",
+      "credits": 15,
+      "category": "electives",
+      "group": "no-concentration",
+      "subgroup": "no-concentration",
+      "upper": false,
+      "institutionalOnly": false,
+      "bucket": true,
+      "excludeAlreadyUsed": true,
+      "minimumGrade": "C",
+      "minimumGradeSourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "sourceIds": [
+        "excelsior-catalog-2026-11",
+        "excelsior-transfer-guide-bs-criminal-justice",
+        "excelsior-course-bus300",
+        "excelsior-course-bus325",
+        "excelsior-course-his335"
+      ],
+      "quotes": [
+        {
+          "sourceId": "excelsior-catalog-2026-11",
+          "text": "No Concentration (Optional) Students may choose to complete this option by applying 15 additional credits in any academic area."
+        },
+        {
+          "sourceId": "excelsior-course-bus300",
+          "text": "BUS300 Introduction to Entrepreneurship Department Business Level Upper Format Online Credits 3"
+        },
+        {
+          "sourceId": "excelsior-course-bus300",
+          "text": "This course does not require any prerequisites."
+        },
+        {
+          "sourceId": "excelsior-course-bus325",
+          "text": "BUS325 Women in Business Department Business Level Upper Format Online Credits 3"
+        },
+        {
+          "sourceId": "excelsior-course-bus325",
+          "text": "This course does not require any prerequisites."
+        },
+        {
+          "sourceId": "excelsior-course-his335",
+          "text": "HIS335 United States Civil War Department History Level Upper Format Online Credits 3"
+        },
+        {
+          "sourceId": "excelsior-course-his335",
+          "text": "This course does not require any prerequisites."
+        }
+      ],
+      "notes": "Choosing No Concentration replaces the 15-credit concentration with 15 credits in any academic area. Excelsior states that non-collegiate credit does not apply to a declared concentration, so concentration variants are not modeled here. Named Excelsior courses are listed as baseline choices; any eligible course in the stated area can replace them.",
+      "institutionOptions": [
+        {
+          "code": "BUS 300",
+          "title": "Introduction to Entrepreneurship",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "excelsior-course-bus300"
+          ],
+          "url": "https://www.excelsior.edu/catalog/courses/bus300-introduction-to-entrepreneurship/"
+        },
+        {
+          "code": "BUS 325",
+          "title": "Women in Business",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "excelsior-course-bus325"
+          ],
+          "url": "https://www.excelsior.edu/catalog/courses/bus325-women-in-business/"
+        },
+        {
+          "code": "HIS 335",
+          "title": "United States Civil War",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "excelsior-course-his335"
+          ],
+          "url": "https://www.excelsior.edu/catalog/courses/his335-united-states-civil-war/"
+        }
+      ]
+    },
+    {
+      "id": "arts-sciences-electives",
+      "title": "Arts and Sciences Electives",
+      "credits": 3,
+      "category": "electives",
+      "group": "arts-sciences-electives",
+      "subgroup": "arts-sciences-electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "bucket": true,
+      "excludeAlreadyUsed": true,
+      "minimumGrade": "C",
+      "minimumGradeSourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "sourceIds": [
+        "excelsior-catalog-2026-11",
+        "excelsior-transfer-guide-bs-criminal-justice",
+        "excelsior-course-his335",
+        "excelsior-course-his350",
+        "excelsior-course-pol351"
+      ],
+      "quotes": [
+        {
+          "sourceId": "excelsior-catalog-2026-11",
+          "text": "Arts and Science Electives Requirements: 3 credits Additional credits needed in liberal arts and sciences to fulfill the program requirements."
+        },
+        {
+          "sourceId": "excelsior-course-his335",
+          "text": "HIS335 United States Civil War Department History Level Upper Format Online Credits 3"
+        },
+        {
+          "sourceId": "excelsior-course-his335",
+          "text": "This course does not require any prerequisites."
+        },
+        {
+          "sourceId": "excelsior-course-his350",
+          "text": "HIS350 World War I Department History Level Upper Format Online Credits 3"
+        },
+        {
+          "sourceId": "excelsior-course-his350",
+          "text": "This course does not require any prerequisites."
+        },
+        {
+          "sourceId": "excelsior-course-pol351",
+          "text": "POL351 War and Peace After the Cold War Department Political Science Level Upper Format Online Credits 3"
+        },
+        {
+          "sourceId": "excelsior-course-pol351",
+          "text": "This course does not require any prerequisites."
+        }
+      ],
+      "notes": "Liberal arts and sciences credit: humanities, social sciences, history, natural sciences or mathematics. Named Excelsior courses are listed as baseline choices; any eligible course in the stated area can replace them.",
+      "institutionOptions": [
+        {
+          "code": "HIS 335",
+          "title": "United States Civil War",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "excelsior-course-his335"
+          ],
+          "url": "https://www.excelsior.edu/catalog/courses/his335-united-states-civil-war/"
+        },
+        {
+          "code": "HIS 350",
+          "title": "World War I",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "excelsior-course-his350"
+          ],
+          "url": "https://www.excelsior.edu/catalog/courses/his350-world-war-i/"
+        },
+        {
+          "code": "POL 351",
+          "title": "War and Peace After the Cold War",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "excelsior-course-pol351"
+          ],
+          "url": "https://www.excelsior.edu/catalog/courses/pol351-war-and-peace-after-the-cold-war/"
+        }
+      ]
+    },
+    {
+      "id": "arts-sciences-electives-no-concentration",
+      "title": "Arts and Sciences credit within the electives (no concentration)",
+      "credits": 6,
+      "category": "electives",
+      "group": "arts-sciences-electives",
+      "subgroup": "arts-sciences-electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "bucket": true,
+      "excludeAlreadyUsed": true,
+      "minimumGrade": "C",
+      "minimumGradeSourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "sourceIds": [
+        "excelsior-catalog-2026-11",
+        "excelsior-transfer-guide-bs-criminal-justice",
+        "excelsior-course-his335",
+        "excelsior-course-his350",
+        "excelsior-course-pol351"
+      ],
+      "quotes": [
+        {
+          "sourceId": "excelsior-catalog-2026-11",
+          "text": "Elective Requirements: 29 credits Additional credits needed to fulfill the program requirements in any academic area."
+        },
+        {
+          "sourceId": "excelsior-course-his335",
+          "text": "HIS335 United States Civil War Department History Level Upper Format Online Credits 3"
+        },
+        {
+          "sourceId": "excelsior-course-his335",
+          "text": "This course does not require any prerequisites."
+        },
+        {
+          "sourceId": "excelsior-course-his350",
+          "text": "HIS350 World War I Department History Level Upper Format Online Credits 3"
+        },
+        {
+          "sourceId": "excelsior-course-his350",
+          "text": "This course does not require any prerequisites."
+        },
+        {
+          "sourceId": "excelsior-course-pol351",
+          "text": "POL351 War and Peace After the Cold War Department Political Science Level Upper Format Online Credits 3"
+        },
+        {
+          "sourceId": "excelsior-course-pol351",
+          "text": "This course does not require any prerequisites."
+        },
+        {
+          "sourceId": "excelsior-transfer-guide-bs-criminal-justice",
+          "text": "If no concentration is chosen, 6 credits in this area must be Arts and Sciences to fulfill this requirement."
+        }
+      ],
+      "notes": "Excelsior’s BS Criminal Justice transfer guide: “If no concentration is chosen, 6 credits in this area must be Arts and Sciences.” These 6 of the 29 elective credits are modeled as arts and sciences credit.",
+      "institutionOptions": [
+        {
+          "code": "HIS 335",
+          "title": "United States Civil War",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "excelsior-course-his335"
+          ],
+          "url": "https://www.excelsior.edu/catalog/courses/his335-united-states-civil-war/"
+        },
+        {
+          "code": "HIS 350",
+          "title": "World War I",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "excelsior-course-his350"
+          ],
+          "url": "https://www.excelsior.edu/catalog/courses/his350-world-war-i/"
+        },
+        {
+          "code": "POL 351",
+          "title": "War and Peace After the Cold War",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "excelsior-course-pol351"
+          ],
+          "url": "https://www.excelsior.edu/catalog/courses/pol351-war-and-peace-after-the-cold-war/"
+        }
+      ]
+    },
+    {
+      "id": "upper-level-electives",
+      "title": "Upper-level electives (part of the 29 elective credits)",
+      "credits": 3,
+      "category": "electives",
+      "group": "upper-level-electives",
+      "subgroup": "upper-level-electives",
+      "upper": true,
+      "institutionalOnly": false,
+      "bucket": true,
+      "excludeAlreadyUsed": true,
+      "minimumGrade": "C",
+      "minimumGradeSourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "sourceIds": [
+        "excelsior-catalog-2026-11",
+        "excelsior-transfer-guide-bs-criminal-justice",
+        "excelsior-course-bus300",
+        "excelsior-course-bus312",
+        "excelsior-course-bus325",
+        "excelsior-course-bus380"
+      ],
+      "quotes": [
+        {
+          "sourceId": "excelsior-catalog-2026-11",
+          "text": "Elective Requirements: 29 credits Additional credits needed to fulfill the program requirements in any academic area."
+        },
+        {
+          "sourceId": "excelsior-course-bus300",
+          "text": "BUS300 Introduction to Entrepreneurship Department Business Level Upper Format Online Credits 3"
+        },
+        {
+          "sourceId": "excelsior-course-bus300",
+          "text": "This course does not require any prerequisites."
+        },
+        {
+          "sourceId": "excelsior-course-bus312",
+          "text": "BUS312 Managing Human Resources Department Business Level Upper Format Online Credits 3"
+        },
+        {
+          "sourceId": "excelsior-course-bus312",
+          "text": "This course does not require any prerequisites."
+        },
+        {
+          "sourceId": "excelsior-course-bus325",
+          "text": "BUS325 Women in Business Department Business Level Upper Format Online Credits 3"
+        },
+        {
+          "sourceId": "excelsior-course-bus325",
+          "text": "This course does not require any prerequisites."
+        },
+        {
+          "sourceId": "excelsior-course-bus380",
+          "text": "BUS380 Managing Diversity in the Workplace Department Business Level Upper Format Online Credits 3"
+        },
+        {
+          "sourceId": "excelsior-course-bus380",
+          "text": "This course does not require any prerequisites."
+        },
+        {
+          "sourceId": "excelsior-catalog-2026-11",
+          "text": "Upper-Level Requirements: 30 credits"
+        }
+      ],
+      "notes": "Derived allocation, not a separately named catalog block: the named upper-level major courses total 27 credits, so 3 of the 29 elective credits are modeled at the upper level to meet the catalog’s 30-credit upper-level minimum.",
+      "allocationBasis": {
+        "upperMinCredits": 30,
+        "namedUpperCredits": 24,
+        "calculation": "30 - 24 = 6, taken from the 17 catalog elective credits"
+      },
+      "institutionOptions": [
+        {
+          "code": "BUS 300",
+          "title": "Introduction to Entrepreneurship",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "excelsior-course-bus300"
+          ],
+          "url": "https://www.excelsior.edu/catalog/courses/bus300-introduction-to-entrepreneurship/"
+        },
+        {
+          "code": "BUS 312",
+          "title": "Managing Human Resources",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "excelsior-course-bus312"
+          ],
+          "url": "https://www.excelsior.edu/catalog/courses/bus312-managing-human-resources/"
+        },
+        {
+          "code": "BUS 325",
+          "title": "Women in Business",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "excelsior-course-bus325"
+          ],
+          "url": "https://www.excelsior.edu/catalog/courses/bus325-women-in-business/"
+        },
+        {
+          "code": "BUS 380",
+          "title": "Managing Diversity in the Workplace",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "excelsior-course-bus380"
+          ],
+          "url": "https://www.excelsior.edu/catalog/courses/bus380-managing-diversity-in-the-workplace/"
+        }
+      ]
+    },
+    {
+      "id": "electives",
+      "title": "Electives in any academic area",
+      "credits": 18,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "bucket": true,
+      "excludeAlreadyUsed": true,
+      "minimumGrade": "C",
+      "minimumGradeSourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "sourceIds": [
+        "excelsior-catalog-2026-11",
+        "excelsior-transfer-guide-bs-criminal-justice",
+        "excelsior-course-bus300",
+        "excelsior-course-his335",
+        "excelsior-course-his350",
+        "excelsior-course-pol351",
+        "excelsior-course-hsc375"
+      ],
+      "quotes": [
+        {
+          "sourceId": "excelsior-catalog-2026-11",
+          "text": "Elective Requirements: 29 credits Additional credits needed to fulfill the program requirements in any academic area."
+        },
+        {
+          "sourceId": "excelsior-course-bus300",
+          "text": "BUS300 Introduction to Entrepreneurship Department Business Level Upper Format Online Credits 3"
+        },
+        {
+          "sourceId": "excelsior-course-bus300",
+          "text": "This course does not require any prerequisites."
+        },
+        {
+          "sourceId": "excelsior-course-his335",
+          "text": "HIS335 United States Civil War Department History Level Upper Format Online Credits 3"
+        },
+        {
+          "sourceId": "excelsior-course-his335",
+          "text": "This course does not require any prerequisites."
+        },
+        {
+          "sourceId": "excelsior-course-his350",
+          "text": "HIS350 World War I Department History Level Upper Format Online Credits 3"
+        },
+        {
+          "sourceId": "excelsior-course-his350",
+          "text": "This course does not require any prerequisites."
+        },
+        {
+          "sourceId": "excelsior-course-pol351",
+          "text": "POL351 War and Peace After the Cold War Department Political Science Level Upper Format Online Credits 3"
+        },
+        {
+          "sourceId": "excelsior-course-pol351",
+          "text": "This course does not require any prerequisites."
+        },
+        {
+          "sourceId": "excelsior-course-hsc375",
+          "text": "HSC375 Health and Wellness Department Health Sciences Level Upper Format Online Credits 3"
+        },
+        {
+          "sourceId": "excelsior-course-hsc375",
+          "text": "This course does not require any prerequisites."
+        }
+      ],
+      "allocationBasis": {
+        "remainderRequirementIds": [
+          "electives-remainder-1",
+          "electives-remainder-2"
+        ]
+      },
+      "institutionOptions": [
+        {
+          "code": "BUS 300",
+          "title": "Introduction to Entrepreneurship",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "excelsior-course-bus300"
+          ],
+          "url": "https://www.excelsior.edu/catalog/courses/bus300-introduction-to-entrepreneurship/"
+        },
+        {
+          "code": "HIS 335",
+          "title": "United States Civil War",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "excelsior-course-his335"
+          ],
+          "url": "https://www.excelsior.edu/catalog/courses/his335-united-states-civil-war/"
+        },
+        {
+          "code": "HIS 350",
+          "title": "World War I",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "excelsior-course-his350"
+          ],
+          "url": "https://www.excelsior.edu/catalog/courses/his350-world-war-i/"
+        },
+        {
+          "code": "POL 351",
+          "title": "War and Peace After the Cold War",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "excelsior-course-pol351"
+          ],
+          "url": "https://www.excelsior.edu/catalog/courses/pol351-war-and-peace-after-the-cold-war/"
+        },
+        {
+          "code": "HSC 375",
+          "title": "Health and Wellness",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "excelsior-course-hsc375"
+          ],
+          "url": "https://www.excelsior.edu/catalog/courses/hsc375-health-and-wellness/"
+        }
+      ],
+      "notes": "The catalog lists 29 elective credits: 6 are modeled as arts and sciences credit (no-concentration rule), 3 at the upper level, 18 here and the last 2 as single-credit remainders so the ledger keeps every credit explicit. Named Excelsior courses are listed as baseline choices; any eligible course can replace them."
+    },
+    {
+      "id": "electives-remainder-1",
+      "title": "Electives in any academic area (1 of the last 2 credits)",
+      "credits": 1,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "freeElective": true,
+      "excludeAlreadyUsed": true,
+      "minimumGrade": "C",
+      "minimumGradeSourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "sourceIds": [
+        "excelsior-catalog-2026-11",
+        "excelsior-transfer-guide-bs-criminal-justice",
+        "excelsior-course-bio111",
+        "excelsior-course-bio115l",
+        "excelsior-course-bio212l"
+      ],
+      "quotes": [
+        {
+          "sourceId": "excelsior-catalog-2026-11",
+          "text": "Elective Requirements: 29 credits Additional credits needed to fulfill the program requirements in any academic area."
+        },
+        {
+          "sourceId": "excelsior-course-bio111",
+          "text": "BIO111 Biology Laboratory Department Biology Level Lower Format Online Credits 1"
+        },
+        {
+          "sourceId": "excelsior-course-bio111",
+          "text": "This course does not require any prerequisites."
+        },
+        {
+          "sourceId": "excelsior-course-bio115l",
+          "text": "BIO115L Anatomy and Physiology I Lab Department Biology Level Lower Format Online Credits 1"
+        },
+        {
+          "sourceId": "excelsior-course-bio115l",
+          "text": "This course does not require any prerequisites."
+        },
+        {
+          "sourceId": "excelsior-course-bio212l",
+          "text": "BIO212L Microbiology Lab Department Biology Level Lower Format Online Credits 1"
+        },
+        {
+          "sourceId": "excelsior-course-bio212l",
+          "text": "This course does not require any prerequisites."
+        }
+      ],
+      "notes": "One of the last 2 catalog elective credits, in any academic area; the ledger keeps every credit explicit. Named Excelsior courses are listed as baseline choices; any eligible course in the stated area can replace them.",
+      "institutionOptions": [
+        {
+          "code": "BIO 111",
+          "title": "Biology Laboratory",
+          "credits": 1,
+          "upper": false,
+          "sourceIds": [
+            "excelsior-course-bio111"
+          ],
+          "url": "https://www.excelsior.edu/catalog/courses/bio111-biology-laboratory/"
+        },
+        {
+          "code": "BIO 115L",
+          "title": "Anatomy and Physiology I Lab",
+          "credits": 1,
+          "upper": false,
+          "sourceIds": [
+            "excelsior-course-bio115l"
+          ],
+          "url": "https://www.excelsior.edu/catalog/courses/bio115l-anatomy-and-physiology-i-lab/"
+        },
+        {
+          "code": "BIO 212L",
+          "title": "Microbiology Lab",
+          "credits": 1,
+          "upper": false,
+          "sourceIds": [
+            "excelsior-course-bio212l"
+          ],
+          "url": "https://www.excelsior.edu/catalog/courses/bio212l-microbiology-lab/"
+        }
+      ]
+    },
+    {
+      "id": "electives-remainder-2",
+      "title": "Electives in any academic area (1 of the last 2 credits)",
+      "credits": 1,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "freeElective": true,
+      "excludeAlreadyUsed": true,
+      "minimumGrade": "C",
+      "minimumGradeSourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "sourceIds": [
+        "excelsior-catalog-2026-11",
+        "excelsior-transfer-guide-bs-criminal-justice",
+        "excelsior-course-bio111",
+        "excelsior-course-bio115l",
+        "excelsior-course-bio212l"
+      ],
+      "quotes": [
+        {
+          "sourceId": "excelsior-catalog-2026-11",
+          "text": "Elective Requirements: 29 credits Additional credits needed to fulfill the program requirements in any academic area."
+        },
+        {
+          "sourceId": "excelsior-course-bio111",
+          "text": "BIO111 Biology Laboratory Department Biology Level Lower Format Online Credits 1"
+        },
+        {
+          "sourceId": "excelsior-course-bio111",
+          "text": "This course does not require any prerequisites."
+        },
+        {
+          "sourceId": "excelsior-course-bio115l",
+          "text": "BIO115L Anatomy and Physiology I Lab Department Biology Level Lower Format Online Credits 1"
+        },
+        {
+          "sourceId": "excelsior-course-bio115l",
+          "text": "This course does not require any prerequisites."
+        },
+        {
+          "sourceId": "excelsior-course-bio212l",
+          "text": "BIO212L Microbiology Lab Department Biology Level Lower Format Online Credits 1"
+        },
+        {
+          "sourceId": "excelsior-course-bio212l",
+          "text": "This course does not require any prerequisites."
+        }
+      ],
+      "notes": "One of the last 2 catalog elective credits, in any academic area; the ledger keeps every credit explicit. Named Excelsior courses are listed as baseline choices; any eligible course in the stated area can replace them.",
+      "institutionOptions": [
+        {
+          "code": "BIO 111",
+          "title": "Biology Laboratory",
+          "credits": 1,
+          "upper": false,
+          "sourceIds": [
+            "excelsior-course-bio111"
+          ],
+          "url": "https://www.excelsior.edu/catalog/courses/bio111-biology-laboratory/"
+        },
+        {
+          "code": "BIO 115L",
+          "title": "Anatomy and Physiology I Lab",
+          "credits": 1,
+          "upper": false,
+          "sourceIds": [
+            "excelsior-course-bio115l"
+          ],
+          "url": "https://www.excelsior.edu/catalog/courses/bio115l-anatomy-and-physiology-i-lab/"
+        },
+        {
+          "code": "BIO 212L",
+          "title": "Microbiology Lab",
+          "credits": 1,
+          "upper": false,
+          "sourceIds": [
+            "excelsior-course-bio212l"
+          ],
+          "url": "https://www.excelsior.edu/catalog/courses/bio212l-microbiology-lab/"
+        }
+      ]
+    }
+  ]
+}
