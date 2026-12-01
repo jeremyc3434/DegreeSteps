@@ -56,12 +56,13 @@
   var TIER_RANK_NOTE = 'Colleges with a published transfer limit are listed first, then colleges with a school-hosted course table, colleges with only a reviewed policy page, and colleges that only a provider lists. The rating orders colleges within each group, so a lower rating can rank above a higher one.';
   function transferEvidence(item) { return item.transferEvidence || {}; }
   function transferTier(item) { var tier = ((item.rating || {}).transferTier); return typeof tier === 'number' ? tier : 0; }
-  function transferUnknownLabel(item) { var evidence = transferEvidence(item); if (evidence.state === 'not-researched') return 'Not researched yet'; if (evidence.state === 'partial') return 'Partly confirmed'; return 'Not yet confirmed'; }
+  function partialAppliesHere(item) { var level = ((item.rating || {}).scope || {}).level; return (transferEvidence(item).limits || []).some(function (limit) { return (limit.levels || []).indexOf(level) !== -1; }); }
+  function transferUnknownLabel(item) { var evidence = transferEvidence(item); if (evidence.state === 'not-researched') return 'Not researched yet'; if (evidence.state === 'partial' && partialAppliesHere(item)) return 'Partly confirmed'; return 'Not yet confirmed'; }
   function transferUnknownDetail(item) {
     var evidence = transferEvidence(item);
     if (evidence.state === 'not-researched') return 'Only a provider (Sophia, Study.com or StraighterLine) lists this college. Its own transfer policy has not been reviewed.';
     if (evidence.partnerTable) return 'The college publishes a course table with a transfer partner, but no overall transfer limit is captured yet.';
-    if (evidence.state === 'partial') return 'A related rule is published, but the overall transfer limit is not captured yet.';
+    if (evidence.state === 'partial' && partialAppliesHere(item)) return 'A related rule is published, but the overall transfer limit is not captured yet.';
     return 'We reviewed official pages but have not captured an overall transfer limit yet.';
   }
   function sourceFor(item, id) { return (item.sources || []).find(function (source) { return source.id === id; }); }
