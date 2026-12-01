@@ -6,7 +6,7 @@
   "coverage": {
     "schoolCount": 13,
     "expectedRequestedSchoolCount": 13,
-    "programCount": 1125,
+    "programCount": 1126,
     "plannedProgramCount": 2,
     "sourceFiles": [
       "content/research/asu-programs.json",
@@ -4758,6 +4758,12 @@
           "checkedOn": "2026-11-20"
         },
         {
+          "id": "opportunity-excelsior-excelsior-bs-criminal-justice-page",
+          "title": "Excelsior Bachelor of Science in Criminal Justice program page",
+          "url": "https://www.excelsior.edu/program/bachelor-of-science-in-criminal-justice/",
+          "checkedOn": "2026-12-01"
+        },
+        {
           "id": "opportunity-excelsior-excelsior-transfer-credit-sources",
           "title": "Excelsior Transfer and Evaluated Credit Sources policy",
           "url": "https://www.excelsior.edu/policy/transfer-credit-sources/",
@@ -4772,11 +4778,11 @@
       ],
       "coverage": {
         "status": "partial",
-        "degreeEntries": 3,
-        "completeFor": "Three bachelor's programs whose program page, transfer guide and November 2026 catalog section were captured: BS in Business, BS in Psychology and BS in Liberal Arts.",
+        "degreeEntries": 4,
+        "completeFor": "Four bachelor's programs whose program page, transfer guide and November 2026 catalog section were captured: BS in Business, BS in Psychology, BS in Liberal Arts and BS in Criminal Justice.",
         "gaps": [
           "Other Excelsior associate, bachelor's, nursing, technology and graduate programs are not imported yet.",
-          "Concentration-specific BS in Business and BS in Liberal Arts course maps are not modeled; the reviewed course maps use the published No Concentration option."
+          "Concentration-specific BS in Business, BS in Liberal Arts and BS in Criminal Justice course maps are not modeled; the reviewed course maps use the published No Concentration option."
         ],
         "directoryUrl": "https://www.excelsior.edu/programs/?level=bachelor",
         "completeInventory": false
@@ -4804,6 +4810,14 @@
           "level": "bachelor",
           "status": "listed",
           "url": "https://www.excelsior.edu/program/bachelor-of-science-online-liberal-arts-degree/",
+          "paceModel": "course-term"
+        },
+        {
+          "id": "excelsior-bs-criminal-justice",
+          "title": "Bachelor of Science in Criminal Justice",
+          "level": "bachelor",
+          "status": "listed",
+          "url": "https://www.excelsior.edu/program/bachelor-of-science-in-criminal-justice/",
           "paceModel": "course-term"
         }
       ],
@@ -38443,6 +38457,55 @@
       }
     },
     {
+      "id": "excelsior-bs-criminal-justice",
+      "title": "Bachelor of Science in Criminal Justice",
+      "level": "bachelor",
+      "modalities": [
+        "online"
+      ],
+      "paceModel": "course-term",
+      "url": "https://www.excelsior.edu/program/bachelor-of-science-in-criminal-justice/",
+      "sourceId": "opportunity-excelsior-excelsior-bs-criminal-justice-page",
+      "degreeCredits": 120,
+      "creditUnit": "semester",
+      "notes": "Asynchronous online program with General, Homeland Security or No Concentration options. The program page states transfer up to 113 credits.",
+      "schoolId": "excelsior",
+      "school": "Excelsior University",
+      "status": "listed",
+      "coverage": "official-listing",
+      "courseMapStatus": "not-mapped",
+      "catalogCollection": "opportunity-expansion",
+      "checkedOn": "2026-11-20",
+      "effectivePricing": {
+        "model": "per-credit",
+        "amount": 510,
+        "currency": "USD",
+        "period": "credit",
+        "notes": "$510 per credit hour for undergraduate courses, plus a $40 per credit hour Academic Services Fee, a $28 per course credit Technology Fee and a one-time $125 graduation fee. Partner, military, nursing and BS in Business fixed-rate pricing differ.",
+        "sourceUrl": "https://www.excelsior.edu/costs-and-financing/undergraduate/"
+      },
+      "effectiveTransferPolicy": {
+        "institutional": {
+          "status": "accepted",
+          "maximumCredits": 113,
+          "minimumInstitutionalCredits": null,
+          "notes": "Each captured bachelor's program page states 'Transfer up to 113 Credits'. Outside credit needs the equivalent of C- or higher and is posted as Pass; program pages and the catalog name required Excelsior courses (Information Literacy, Cornerstone and the capstone). Students admitted through a partnership after December 31, 2024 must complete at least 15 Excelsior course credits.",
+          "sourceUrl": "https://www.excelsior.edu/program/bachelor-of-science-in-business/",
+          "applicability": "Bachelor's programs listed here; nursing and technology programs have additional restrictions that are not imported."
+        },
+        "ace": {
+          "status": "case-by-case",
+          "notes": "Excelsior reserves the right to evaluate and accept or deny ACE- and NCCRS-recommended non-collegiate credit, which must be completed during the recommendation period. Course-by-course partner guides for Sophia, Study.com and StraighterLine are published separately; no separate non-collegiate credit ceiling was found for these programs.",
+          "sourceUrl": "https://www.excelsior.edu/policy/transfer-credit-sources/"
+        },
+        "nccrs": {
+          "status": "case-by-case",
+          "notes": "Evaluated under the same Non-Collegiate Sources of Credit policy as ACE recommendations.",
+          "sourceUrl": "https://www.excelsior.edu/policy/transfer-credit-sources/"
+        }
+      }
+    },
+    {
       "id": "excelsior-bs-liberal-arts",
       "title": "Bachelor of Science in Liberal Arts",
       "level": "bachelor",
@@ -67266,7 +67329,7 @@
       "schoolId": "excelsior",
       "checkedAt": "2026-11-20",
       "catalogCollection": "opportunity-expansion",
-      "scope": "Three bachelor's programs whose program page, transfer guide and November 2026 catalog section were captured: BS in Business, BS in Psychology and BS in Liberal Arts.",
+      "scope": "Four bachelor's programs whose program page, transfer guide and November 2026 catalog section were captured: BS in Business, BS in Psychology, BS in Liberal Arts and BS in Criminal Justice.",
       "programCount": 1
     },
     {
@@ -67278,7 +67341,7 @@
       "schoolId": "excelsior",
       "checkedAt": "2026-11-20",
       "catalogCollection": "opportunity-expansion",
-      "scope": "Three bachelor's programs whose program page, transfer guide and November 2026 catalog section were captured: BS in Business, BS in Psychology and BS in Liberal Arts.",
+      "scope": "Four bachelor's programs whose program page, transfer guide and November 2026 catalog section were captured: BS in Business, BS in Psychology, BS in Liberal Arts and BS in Criminal Justice.",
       "programCount": 1
     },
     {
@@ -67290,7 +67353,19 @@
       "schoolId": "excelsior",
       "checkedAt": "2026-11-20",
       "catalogCollection": "opportunity-expansion",
-      "scope": "Three bachelor's programs whose program page, transfer guide and November 2026 catalog section were captured: BS in Business, BS in Psychology and BS in Liberal Arts.",
+      "scope": "Four bachelor's programs whose program page, transfer guide and November 2026 catalog section were captured: BS in Business, BS in Psychology, BS in Liberal Arts and BS in Criminal Justice.",
+      "programCount": 1
+    },
+    {
+      "id": "opportunity-excelsior-excelsior-bs-criminal-justice-page",
+      "title": "Excelsior Bachelor of Science in Criminal Justice program page",
+      "url": "https://www.excelsior.edu/program/bachelor-of-science-in-criminal-justice/",
+      "checkedOn": "2026-12-01",
+      "school": "Excelsior University",
+      "schoolId": "excelsior",
+      "checkedAt": "2026-12-01",
+      "catalogCollection": "opportunity-expansion",
+      "scope": "Four bachelor's programs whose program page, transfer guide and November 2026 catalog section were captured: BS in Business, BS in Psychology, BS in Liberal Arts and BS in Criminal Justice.",
       "programCount": 1
     },
     {
@@ -67302,7 +67377,7 @@
       "schoolId": "excelsior",
       "checkedAt": "2026-11-20",
       "catalogCollection": "opportunity-expansion",
-      "scope": "Three bachelor's programs whose program page, transfer guide and November 2026 catalog section were captured: BS in Business, BS in Psychology and BS in Liberal Arts.",
+      "scope": "Four bachelor's programs whose program page, transfer guide and November 2026 catalog section were captured: BS in Business, BS in Psychology, BS in Liberal Arts and BS in Criminal Justice.",
       "programCount": 0
     },
     {
@@ -67314,7 +67389,7 @@
       "schoolId": "excelsior",
       "checkedAt": "2026-11-20",
       "catalogCollection": "opportunity-expansion",
-      "scope": "Three bachelor's programs whose program page, transfer guide and November 2026 catalog section were captured: BS in Business, BS in Psychology and BS in Liberal Arts.",
+      "scope": "Four bachelor's programs whose program page, transfer guide and November 2026 catalog section were captured: BS in Business, BS in Psychology, BS in Liberal Arts and BS in Criminal Justice.",
       "programCount": 0
     }
   ]
