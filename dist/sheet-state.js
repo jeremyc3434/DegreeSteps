@@ -364,7 +364,7 @@
     for(const row of list(plan?.rows)){
       const req=list(program?.requirements).find(item=>item.id===row.requirementId),option=row.option||{};
       const unmapped=!['reported','confirmed'].includes(row.status)&&['research-gap','conditional-gap','excluded-source'].includes(row.placementReason);
-      const progress={planned:'Planned',reported:'Completed',confirmed:'Completed',unresolved:'Unresolved','in-progress':'Taking now',earned:'Finished'}[row.status]||row.status||'Unresolved';
+      const progress={planned:'Planned',reported:'Finished',confirmed:'Finished',unresolved:'Unresolved','in-progress':'Taking now',earned:'Finished'}[row.status]||row.status||'Unresolved';
       // A plan that needs school confirmation labels each row as the worksheet does (course-plan-view.js reviewLabel).
       const reviewed=!['confirmed','reported'].includes(row.status)&&typeof review==='function'?review(req,option):'';
       const label=row.status==='confirmed'?'School-confirmed placement':row.status==='reported'?'Awaiting school evaluation':reviewed || list(row.conditions).join(' | ') || (option.evidence==='conditional'?'Conditional mapping; confirm with school':option.id?'Confirm current applicability':'Course selection required');

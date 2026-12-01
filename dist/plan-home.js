@@ -37,12 +37,33 @@
   function graduateTransferOpen(plan) {
     return list(plan?.rows).some(row => row.status === 'planned' && row.option && row.option.provider !== 'University' && row.option.evidence === 'published' && row.option.preapprovalRequired !== true);
   }
-  function enrolledAtThisSchool(state, draft) {
-    const p = state.profile || {}, school = draft.program?.school || draft.pathway?.school || '';
-    if (p.learnerStage !== 'enrolled') return false;
-    if (p.planningIntent === 'compare' && p.currentSchool && !sameSchool(p.currentSchool, school)) return false;
-    if (p.currentSchool) return sameSchool(p.currentSchool, school);
-    return p.planningIntent === 'finish-current' && Boolean(school);
+  const planSchool = draft => draft.program?.school || draft.pathway?.school || '';
+  const declinedSchools = state => list(state?.journey?.notEnrolledAt).map(String);
+  // true / false when the student's answers settle it; null when we still need to ask.
+  function enrollmentAt(state, draft) {
+    const p = state.profile || {}, school = planSchool(draft);
+    if (!school) return false;
+    if (p.learnerStage === 'enrolled' && p.currentSchool) return sameSchool(p.currentSchool, school);
+    if (declinedSchools(state).includes(schoolKey(school))) return false;
+    if (['new', 'returning', 'high-school'].includes(p.learnerStage)) return false;
+    if (p.learnerStage === 'enrolled' && p.planningIntent === 'finish-current') return true;
+    return null;
+  }
+  function enrolledAtThisSchool(state, draft) { return enrollmentAt(state, draft) === true; }
+  // Records the student's own answer to "Are you currently enrolled at this school?" without touching anything else.
+  function answerEnrollment(state, draft, answer) {
+    const school = planSchool(draft), key = schoolKey(school);
+    if (!key || !['yes', 'no'].includes(answer)) throw Error('Choose yes or no.');
+    const next = JSON.parse(JSON.stringify(state || {}));
+    next.profile = next.profile || {};
+    next.journey = next.journey || {};
+    const declined = declinedSchools(next).filter(item => item !== key);
+    if (answer === 'yes') {
+      next.profile.learnerStage = 'enrolled';
+      next.profile.currentSchool = school.slice(0, 120);
+    } else declined.push(key);
+    if (declined.length) next.journey.notEnrolledAt = declined.slice(-20); else delete next.journey.notEnrolledAt;
+    return next;
   }
   function checklistTask(state, draft, id) {
     try {
@@ -51,16 +72,26 @@
     } catch { return null; }
   }
   function sourcedPreapproval(state, draft) {
-    if (!enrolledAtThisSchool(state, draft) || !draft.plan) return null;
+    if (!draft.plan) return null;
+    const enrolled = enrollmentAt(state, draft);
+    if (enrolled === false) return null;
     const task = checklistTask(state, draft, 'outside-course-approval');
     if (task && ['waiting', 'done'].includes(task.status)) return null;
-    const school = draft.program?.school || draft.pathway?.school || 'this school';
+    const school = planSchool(draft) || 'this school';
     const rows = list(draft.plan.rows).filter(row => row.status === 'planned' && row.option && row.option.provider !== 'University');
     const flagged = rows.find(row => row.option.preapprovalRequired === true);
     const fromTask = list(draft.plan.personalTasks).find(item => /future course request|pre-?approval|approval before (?:you )?(?:register|buy|taking)|get approval before/i.test(item.message || item.title || item.text || ''));
     const condition = flagged && list(flagged.option.conditions).map(String).find(text => /future course request|pre-?approval|already enrolled/i.test(text));
     if (!flagged && !fromTask) return null;
     const specific = condition || fromTask?.message || fromTask?.title || fromTask?.text || '';
+    if (enrolled === null) return {
+      id: 'enrollment',
+      title: 'Are you currently enrolled at '+school+'?',
+      detail: school+' requires approval before a current student registers for an outside course. Tell us so the right step comes first.',
+      label: 'Answer one question',
+      href: 'plan.html#plan-next-action',
+      choices: [['yes', 'Yes, I’m enrolled there'], ['no', 'No, not yet']]
+    };
     return {
       id: 'preapproval',
       title: /future course request/i.test(specific) ? 'Submit a Future Course Request before outside courses' : 'Get approval before buying outside courses',
@@ -97,17 +128,21 @@
     const preapproval = sourcedPreapproval(state, draft);
     if (preapproval) return preapproval;
     const unmatched = list(draft.match?.unmatched).filter(record => record.status === 'earned');
-    if (unmatched.length) {
-      if (isGraduate(draft) && !graduateTransferOpen(plan)) {
-        const admission = admissionFacts(draft, extras);
+    if (isGraduate(draft) && !enrolledAtThisSchool(state, draft)) {
+      const enrollTask = checklistTask(state, draft, 'enroll-at-school');
+      if (!enrollTask || !['waiting', 'done'].includes(enrollTask.status)) {
+        const admission = admissionFacts(draft, extras), transferOpen = graduateTransferOpen(plan);
         return {
           id:'admission',
           title: admission?.label || 'Confirm admission requirements',
-          detail: (admission?.detail || 'This graduate program lists a prior degree for admission.')+' Undergraduate courses in your collection are not counted toward this degree.',
-          label: 'Review admission requirements',
-          href: 'portal.html?view=school'
+          detail: (admission?.detail || 'This graduate program lists a prior degree for admission.')+(unmatched.length && !transferOpen ? ' This plan doesn’t apply the undergraduate courses in your collection toward this degree.' : ''),
+          label: 'Prepare admission questions',
+          href: 'portal.html?view=school&action=enroll-at-school'
         };
       }
+    }
+    if (unmatched.length) {
+      if (isGraduate(draft) && !graduateTransferOpen(plan)) return {id:'school',title:'Plan your graduate coursework',detail:'This plan doesn’t apply the undergraduate courses in your collection toward this degree. Your remaining courses are listed in your plan.',label:'View my remaining courses',href:'plan.html'};
       return {id:'evaluation',title:'Find out where your past courses count',detail:unmatched.length+' finished course'+(unmatched.length===1?' needs':'s need')+' a degree-specific evaluation. Unreviewed does not mean rejected.',label:'Prepare evaluation request',href:'portal.html?view=school'};
     }
     const outside = list(plan.rows).filter(row => row.status === 'planned' && row.option?.provider !== 'University' && row.option && !/gap|excluded/.test(row.placementReason || ''));
@@ -120,8 +155,10 @@
     if (document.body.classList.contains('portal-task-page')) {node.hidden = true; return;}
     node.hidden = false;
     const win = nextWin(state,draft);
-    node.innerHTML = '<section class="plan-next-win" data-next-win="'+esc(win.id)+'" aria-label="Your next step"><div class="plan-next-copy"><span class="plan-next-kicker">Your next step</span><h2>'+esc(win.title)+'</h2><p>'+esc(win.detail)+'</p></div><div class="plan-next-actions"><a class="plan-next-button" href="'+esc(win.href)+'">'+esc(win.label)+'</a>'+(win.defer?'<button type="button" data-home-defer>Do this later</button>':'')+'</div></section>';
+    const actions = win.choices ? win.choices.map(([value,label], index) => '<button type="button" class="'+(index ? '' : 'plan-next-button')+'" data-home-enrollment="'+esc(value)+'">'+esc(label)+'</button>').join('') : '<a class="plan-next-button" href="'+esc(win.href)+'">'+esc(win.label)+'</a>'+(win.defer?'<button type="button" data-home-defer>Do this later</button>':'');
+    node.innerHTML = '<section class="plan-next-win" data-next-win="'+esc(win.id)+'" aria-label="Your next step"><div class="plan-next-copy"><span class="plan-next-kicker">Your next step</span><h2>'+esc(win.title)+'</h2><p>'+esc(win.detail)+'</p></div><div class="plan-next-actions">'+actions+'</div></section>';
     node.querySelector('[data-home-defer]')?.addEventListener('click', () => options.onChange?.({...state,journey:{...state.journey,creditsDeferred:true,planReviewed:false,schoolContacted:false}}));
+    node.querySelectorAll('[data-home-enrollment]').forEach(button => button.addEventListener('click', () => options.onChange?.(answerEnrollment(state, draft, button.dataset.homeEnrollment))));
   }
-  return Object.freeze({update,nextWin});
+  return Object.freeze({update,nextWin,answerEnrollment,enrollmentAt});
 }));

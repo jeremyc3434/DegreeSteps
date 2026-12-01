@@ -116,8 +116,45 @@ test('a master’s plan with no graduate transfer leads with sourced admission, 
  const next=Home.nextWin(s,draft,{programRequirements:[admission]});
  assert.equal(next.id,'admission');
  assert.equal(next.title,'Bachelor’s degree required');
- assert.match(next.detail,/not counted toward this degree/);
+ assert.match(next.detail,/doesn’t apply the undergraduate courses/);
  assert.doesNotMatch(next.title,/past courses count/);
- assert.equal(next.href,'portal.html?view=school');
+ assert.equal(next.href,'portal.html?view=school&action=enroll-at-school');
 });
 
+test('a sourced pre-approval rule asks whether the student is enrolled at the plan’s school before outside courses',()=>{
+ const s=setup();
+ const draft=Journey.buildDraft(s,catalog,models);
+ draft.plan.rows=[{requirementId:'outside-1',status:'planned',option:{provider:'Sophia',title:'English Composition I',evidence:'published',preapprovalRequired:true,conditions:['If already enrolled, submit the required Future Course Request before registering at another institution.']}}];
+ const before=JSON.stringify(s),ask=Home.nextWin(s,draft);
+ assert.equal(ask.id,'enrollment');
+ assert.match(ask.title,/^Are you currently enrolled at Thomas Edison State University\?$/);
+ assert.deepEqual(ask.choices.map(c=>c[0]),['yes','no']);
+ assert.equal(JSON.stringify(s),before);
+ const yes=Home.answerEnrollment(s,draft,'yes');
+ assert.equal(yes.profile.learnerStage,'enrolled');assert.equal(yes.profile.currentSchool,'Thomas Edison State University');
+ assert.equal(Home.nextWin(yes,{...draft,state:yes}).id,'preapproval');
+ const no=Home.answerEnrollment(s,draft,'no');
+ assert.equal(no.profile.learnerStage,s.profile.learnerStage);assert.deepEqual(no.journey.notEnrolledAt,['thomas edison state']);
+ assert.equal(Home.nextWin(no,{...draft,state:no}).id,'first-course');
+ const back=Home.answerEnrollment(no,draft,'yes');assert.equal(back.journey.notEnrolledAt,undefined);assert.equal(Home.nextWin(back,{...draft,state:back}).id,'preapproval');
+});
+
+test('a school-wide pre-approval task from the plan asks the enrollment question too; a known new student is not asked',()=>{
+ const s=setup();
+ const draft=Journey.buildDraft(s,catalog,models);
+ draft.plan.personalTasks=[{id:'liberty-future-course-request',kind:'school-preapproval',message:'Once you are a Liberty student, submit a Future Course Request before you register for any outside course in this plan.'}];
+ assert.equal(Home.nextWin(s,draft).id,'enrollment');
+ s.profile.learnerStage='new';
+ assert.equal(Home.nextWin(s,draft).id,'first-course');
+});
+
+test('a master’s plan leads with admission even with no past courses, and never asks to evaluate undergraduate work',()=>{
+ const s=setup();
+ const draft=Journey.buildDraft(s,catalog,models);
+ draft.pathway={...draft.pathway,level:'master'};
+ draft.plan.rows=(draft.plan.rows||[]).map(row=>({...row,option:row.option?{...row.option,provider:'University'}:row.option}));
+ const next=Home.nextWin(s,draft,{programRequirements:[{kind:'admission',type:'prior-degree',label:'Bachelor’s degree required',detail:'Submit transcripts verifying a bachelor’s degree.',prominent:true}]});
+ assert.equal(next.id,'admission');
+ assert.doesNotMatch(next.detail,/undergraduate courses/);
+ assert.equal(next.href,'portal.html?view=school&action=enroll-at-school');
+});
