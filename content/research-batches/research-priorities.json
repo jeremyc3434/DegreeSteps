@@ -1,21 +1,21 @@
 {
   "schemaRevision": "research-priorities-v1",
-  "revision": "research-priorities-v1:d8dca5d1d056c6b867d6706c9d69508fff39b27792b0d53193a29a36743369c0",
-  "asOf": "2026-11-29",
+  "revision": "research-priorities-v1:4be7d8a6eef0972a7af77f73a9a23fde641dfbdf3a0cc65a214b6ef4567872f1",
+  "asOf": "2026-12-01",
   "inputFingerprints": {
     "inventory": "5641a61bc3ad2f827256cb7c64f05d9e91e5d46720938a1033ab2eb1800c60b4",
-    "models": "c3d254de53e95f634ed8807517dbff6d2c655b5c3011d138fa470ec73902acb3",
+    "models": "0b20d2ef3e8b680a61b5a8f4d189a3b36adccde4db3f938b66ad0a6f028e68a6",
     "pathways": "724ccdc082fc8c4659451d1e3e3c7b85df95e4c1a026e50bad5c7d87c8a6e1f2",
     "programCatalog": "25d1f819ca1fc56dd06793bd82e48bd8286456e09b35cba8408ce8c88bf8fbd5",
-    "providerCoverage": "b94d4121aeded15e9736e892563f6fc8affb5489f2bfbafa71173603e1605cd3",
+    "providerCoverage": "05fb849de39f382b216dd0ea8d42232d39becfd11add5cc6289962676cdb0590",
     "providerDiscovery": "3071f4db1055a48686b22f38dc16872f870026bb93941c5f8486214298eda90c",
-    "quality": "2a158c5f9a09e69d680c29662f59c600c81b73baf46748f8d5a4e62cb1799358",
+    "quality": "e6fc9b19bafe5d288a36508c6cbd2917ef8aa2a491602c6ea7a065461ae27de1",
     "registry": "88e97ab6c527e93606708e53208a730b3baf91473b8da3d98bfcc4af1c0559f2",
     "schoolInsights": "f83f297787c7aec71b0375a21451e3c1b13006b7727a5365e570dc92fcf0ca85",
     "tesuExamReview": "5d9b52d81bbe4375dc9d1ad7acd2e8d1c00bf62e59b79bd4a303cbaf2505fb0e",
     "umpiPrimaryReview": "c2345e5b07e6db37f4876b2c17180e9a220aff6676f31b5dbebc99c2baaf184c"
   },
-  "academicRegistryRevision": "academic-v1:f6a1ef19ff3a5ace2d692f2c2312ad9d4a5e6ddc08278e3b110c0c94b53f3e97",
+  "academicRegistryRevision": "academic-v1:763d6e0f3d4d8dd6a894fd3aff53d96f0c1a922bfa0e94f154455de50c4f743b",
   "scope": "Cross-school research prioritization from the existing directory, exact model registry, recorded publication checks and sourced policy channels. This static backlog does not publish a degree map, grant student credit, establish popularity or start a research job.",
   "summary": {
     "schools": 28,
@@ -23,7 +23,7 @@
     "directoryPrograms": 1633,
     "modelPrograms": 184,
     "availableTemplates": 178,
-    "publicationReady": 59,
+    "publicationReady": 62,
     "unmappedPrograms": 1589,
     "inventoryCandidates": 95,
     "priorityInventoryDegreeCandidates": 10,
@@ -52,8 +52,8 @@
       "label": "Published alternative-credit routes need maps",
       "reason": "A school publishes accepted or case-by-case alternative-credit information, but degree mappings or publication review remain incomplete. Acceptance is not a degree placement.",
       "order": 1,
-      "schoolCount": 7,
-      "programCount": 137,
+      "schoolCount": 6,
+      "programCount": 134,
       "inventoryCandidateCount": 0
     },
     {
@@ -70,7 +70,7 @@
       "label": "Finish review of existing models",
       "reason": "A degree model exists but has not passed the publication review. Resolve its actual findings rather than start another outline.",
       "order": 3,
-      "schoolCount": 9,
+      "schoolCount": 10,
       "programCount": 113,
       "inventoryCandidateCount": 0
     },
@@ -107,7 +107,7 @@
       "reason": "The exact model passed the existing publication checks. Continue source monitoring without calling all other programs at its school verified.",
       "order": 7,
       "schoolCount": 1,
-      "programCount": 60,
+      "programCount": 63,
       "inventoryCandidateCount": 0
     },
     {
@@ -630,99 +630,6 @@
         {
           "id": "resolve-existing-models",
           "label": "Resolve remaining evidence and publication findings in 11 modeled program entries.",
-          "kind": "resolve-existing-models"
-        }
-      ]
-    },
-    {
-      "id": "excelsior",
-      "name": "Excelsior University",
-      "sourceStatus": "existing-catalog-or-model",
-      "deliveryModes": [
-        "online"
-      ],
-      "paceModels": [
-        "course-term"
-      ],
-      "transferEvidence": {
-        "institutional": {
-          "status": "accepted",
-          "maximumCredits": 113,
-          "minimumInstitutionalCredits": null,
-          "notes": "Each captured bachelor's program page states 'Transfer up to 113 Credits'. Outside credit needs the equivalent of C- or higher and is posted as Pass; program pages and the catalog name required Excelsior courses (Information Literacy, Cornerstone and the capstone). Students admitted through a partnership after December 31, 2024 must complete at least 15 Excelsior course credits.",
-          "sourceUrl": "https://www.excelsior.edu/program/bachelor-of-science-in-business/",
-          "applicability": "Bachelor's programs listed here; nursing and technology programs have additional restrictions that are not imported.",
-          "reportedStatus": "accepted",
-          "reportedMaximumCredits": 113,
-          "unit": null,
-          "scope": "Reported school-level policy; exact degree, catalog, format and source applicability require review."
-        },
-        "ace": {
-          "status": "case-by-case",
-          "notes": "Excelsior reserves the right to evaluate and accept or deny ACE- and NCCRS-recommended non-collegiate credit, which must be completed during the recommendation period. Course-by-course partner guides for Sophia, Study.com and StraighterLine are published separately; no separate non-collegiate credit ceiling was found for these programs.",
-          "sourceUrl": "https://www.excelsior.edu/policy/transfer-credit-sources/",
-          "reportedStatus": "case-by-case",
-          "reportedMaximumCredits": null,
-          "maximumCredits": null,
-          "unit": null,
-          "scope": "Reported school-level policy; exact degree, catalog, format and source applicability require review."
-        },
-        "nccrs": {
-          "status": "case-by-case",
-          "notes": "Evaluated under the same Non-Collegiate Sources of Credit policy as ACE recommendations.",
-          "sourceUrl": "https://www.excelsior.edu/policy/transfer-credit-sources/",
-          "reportedStatus": "case-by-case",
-          "reportedMaximumCredits": null,
-          "maximumCredits": null,
-          "unit": null,
-          "scope": "Reported school-level policy; exact degree, catalog, format and source applicability require review."
-        },
-        "graduate": {
-          "status": "not-verified",
-          "reportedStatus": "not-verified",
-          "reportedMaximumCredits": null,
-          "maximumCredits": null,
-          "unit": null,
-          "sourceUrl": null,
-          "notes": "",
-          "scope": "Reported school-level policy; exact degree, catalog, format and source applicability require review."
-        }
-      },
-      "profileTransferSummary": null,
-      "evidenceUrls": [
-        "https://www.excelsior.edu/costs-and-financing/undergraduate/",
-        "https://www.excelsior.edu/policy/transfer-credit-sources/",
-        "https://www.excelsior.edu/program/bachelor-of-science-in-business/",
-        "https://www.excelsior.edu/program/bachelor-of-science-online-liberal-arts-degree/",
-        "https://www.excelsior.edu/program/online-bs-in-psychology-degree/",
-        "https://www.excelsior.edu/programs/?level=bachelor"
-      ],
-      "programIds": [
-        "excelsior-bs-business",
-        "excelsior-bs-business-no-concentration",
-        "excelsior-bs-liberal-arts",
-        "excelsior-bs-liberal-arts-no-concentration",
-        "excelsior-bs-psychology"
-      ],
-      "coverage": {
-        "directoryPrograms": 3,
-        "programCount": 5,
-        "models": 3,
-        "availableTemplates": 3,
-        "publicationReady": 0,
-        "unmappedPrograms": 0,
-        "needsResearchPrograms": 3
-      },
-      "groupId": "alternative-credit-map-gap",
-      "nextActions": [
-        {
-          "id": "alternative-credit-scope",
-          "label": "Review exact alternative-credit eligibility before mapping courses.",
-          "kind": "alternative-credit-scope"
-        },
-        {
-          "id": "resolve-existing-models",
-          "label": "Resolve remaining evidence and publication findings in 3 modeled program entries.",
           "kind": "resolve-existing-models"
         }
       ]
@@ -2241,6 +2148,94 @@
           "id": "resolve-existing-models",
           "label": "Resolve remaining evidence and publication findings in 16 modeled program entries.",
           "kind": "resolve-existing-models"
+        }
+      ]
+    },
+    {
+      "id": "excelsior",
+      "name": "Excelsior University",
+      "sourceStatus": "existing-catalog-or-model",
+      "deliveryModes": [
+        "online"
+      ],
+      "paceModels": [
+        "course-term"
+      ],
+      "transferEvidence": {
+        "institutional": {
+          "status": "accepted",
+          "maximumCredits": 113,
+          "minimumInstitutionalCredits": null,
+          "notes": "Each captured bachelor's program page states 'Transfer up to 113 Credits'. Outside credit needs the equivalent of C- or higher and is posted as Pass; program pages and the catalog name required Excelsior courses (Information Literacy, Cornerstone and the capstone). Students admitted through a partnership after December 31, 2024 must complete at least 15 Excelsior course credits.",
+          "sourceUrl": "https://www.excelsior.edu/program/bachelor-of-science-in-business/",
+          "applicability": "Bachelor's programs listed here; nursing and technology programs have additional restrictions that are not imported.",
+          "reportedStatus": "accepted",
+          "reportedMaximumCredits": 113,
+          "unit": null,
+          "scope": "Reported school-level policy; exact degree, catalog, format and source applicability require review."
+        },
+        "ace": {
+          "status": "case-by-case",
+          "notes": "Excelsior reserves the right to evaluate and accept or deny ACE- and NCCRS-recommended non-collegiate credit, which must be completed during the recommendation period. Course-by-course partner guides for Sophia, Study.com and StraighterLine are published separately; no separate non-collegiate credit ceiling was found for these programs.",
+          "sourceUrl": "https://www.excelsior.edu/policy/transfer-credit-sources/",
+          "reportedStatus": "case-by-case",
+          "reportedMaximumCredits": null,
+          "maximumCredits": null,
+          "unit": null,
+          "scope": "Reported school-level policy; exact degree, catalog, format and source applicability require review."
+        },
+        "nccrs": {
+          "status": "case-by-case",
+          "notes": "Evaluated under the same Non-Collegiate Sources of Credit policy as ACE recommendations.",
+          "sourceUrl": "https://www.excelsior.edu/policy/transfer-credit-sources/",
+          "reportedStatus": "case-by-case",
+          "reportedMaximumCredits": null,
+          "maximumCredits": null,
+          "unit": null,
+          "scope": "Reported school-level policy; exact degree, catalog, format and source applicability require review."
+        },
+        "graduate": {
+          "status": "not-verified",
+          "reportedStatus": "not-verified",
+          "reportedMaximumCredits": null,
+          "maximumCredits": null,
+          "unit": null,
+          "sourceUrl": null,
+          "notes": "",
+          "scope": "Reported school-level policy; exact degree, catalog, format and source applicability require review."
+        }
+      },
+      "profileTransferSummary": null,
+      "evidenceUrls": [
+        "https://www.excelsior.edu/costs-and-financing/undergraduate/",
+        "https://www.excelsior.edu/policy/transfer-credit-sources/",
+        "https://www.excelsior.edu/program/bachelor-of-science-in-business/",
+        "https://www.excelsior.edu/program/bachelor-of-science-online-liberal-arts-degree/",
+        "https://www.excelsior.edu/program/online-bs-in-psychology-degree/",
+        "https://www.excelsior.edu/programs/?level=bachelor"
+      ],
+      "programIds": [
+        "excelsior-bs-business",
+        "excelsior-bs-business-no-concentration",
+        "excelsior-bs-liberal-arts",
+        "excelsior-bs-liberal-arts-no-concentration",
+        "excelsior-bs-psychology"
+      ],
+      "coverage": {
+        "directoryPrograms": 3,
+        "programCount": 5,
+        "models": 3,
+        "availableTemplates": 3,
+        "publicationReady": 3,
+        "unmappedPrograms": 0,
+        "needsResearchPrograms": 0
+      },
+      "groupId": "existing-model-review",
+      "nextActions": [
+        {
+          "id": "alternative-credit-scope",
+          "label": "Review exact alternative-credit eligibility before mapping courses.",
+          "kind": "alternative-credit-scope"
         }
       ]
     },
@@ -10043,19 +10038,20 @@
         "acceleration-not-established",
         "conditional-award",
         "mapping-evidence",
-        "open-course-choice",
-        "policy-unresolved"
+        "open-course-choice"
       ],
       "programPolicy": {
         "scope": "Exact degree model only; not a school-wide acceptance claim.",
         "degreeQuantity": 127,
         "unit": "semester",
         "totalTransferMaximum": 97,
-        "alternativeCreditMaximum": null,
+        "alternativeCreditMaximum": 90,
         "totalLimitSourceUrls": [
           "https://www.bellevue.edu/wp-content/uploads/2025/12/25-27-catalog.pdf"
         ],
-        "alternativeLimitSourceUrls": []
+        "alternativeLimitSourceUrls": [
+          "https://www.bellevue.edu/wp-content/uploads/2025/12/25-27-catalog.pdf"
+        ]
       },
       "evidenceUrls": [
         "https://bellevue.sophia.org/",
@@ -10082,7 +10078,7 @@
         },
         {
           "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, conditional-award, mapping-evidence, open-course-choice, policy-unresolved.",
+          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, conditional-award, mapping-evidence, open-course-choice.",
           "kind": "resolve-model-findings"
         }
       ],
@@ -10151,19 +10147,20 @@
       "publicationReasonCodes": [
         "acceleration-not-established",
         "mapping-evidence",
-        "open-course-choice",
-        "policy-unresolved"
+        "open-course-choice"
       ],
       "programPolicy": {
         "scope": "Exact degree model only; not a school-wide acceptance claim.",
         "degreeQuantity": 127,
         "unit": "semester",
         "totalTransferMaximum": 97,
-        "alternativeCreditMaximum": null,
+        "alternativeCreditMaximum": 90,
         "totalLimitSourceUrls": [
           "https://www.bellevue.edu/wp-content/uploads/2025/12/25-27-catalog.pdf"
         ],
-        "alternativeLimitSourceUrls": []
+        "alternativeLimitSourceUrls": [
+          "https://www.bellevue.edu/wp-content/uploads/2025/12/25-27-catalog.pdf"
+        ]
       },
       "evidenceUrls": [
         "https://bellevue.sophia.org/",
@@ -10187,7 +10184,7 @@
         },
         {
           "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, mapping-evidence, open-course-choice, policy-unresolved.",
+          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, mapping-evidence, open-course-choice.",
           "kind": "resolve-model-findings"
         }
       ],
@@ -10212,19 +10209,20 @@
       "publicationReasonCodes": [
         "acceleration-not-established",
         "mapping-evidence",
-        "open-course-choice",
-        "policy-unresolved"
+        "open-course-choice"
       ],
       "programPolicy": {
         "scope": "Exact degree model only; not a school-wide acceptance claim.",
         "degreeQuantity": 127,
         "unit": "semester",
         "totalTransferMaximum": 97,
-        "alternativeCreditMaximum": null,
+        "alternativeCreditMaximum": 90,
         "totalLimitSourceUrls": [
           "https://www.bellevue.edu/wp-content/uploads/2025/12/25-27-catalog.pdf"
         ],
-        "alternativeLimitSourceUrls": []
+        "alternativeLimitSourceUrls": [
+          "https://www.bellevue.edu/wp-content/uploads/2025/12/25-27-catalog.pdf"
+        ]
       },
       "evidenceUrls": [
         "https://bellevue.sophia.org/",
@@ -10248,7 +10246,7 @@
         },
         {
           "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, mapping-evidence, open-course-choice, policy-unresolved.",
+          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, mapping-evidence, open-course-choice.",
           "kind": "resolve-model-findings"
         }
       ],
@@ -10273,19 +10271,20 @@
       "publicationReasonCodes": [
         "acceleration-not-established",
         "mapping-evidence",
-        "open-course-choice",
-        "policy-unresolved"
+        "open-course-choice"
       ],
       "programPolicy": {
         "scope": "Exact degree model only; not a school-wide acceptance claim.",
         "degreeQuantity": 127,
         "unit": "semester",
         "totalTransferMaximum": 97,
-        "alternativeCreditMaximum": null,
+        "alternativeCreditMaximum": 90,
         "totalLimitSourceUrls": [
           "https://www.bellevue.edu/wp-content/uploads/2025/12/25-27-catalog.pdf"
         ],
-        "alternativeLimitSourceUrls": []
+        "alternativeLimitSourceUrls": [
+          "https://www.bellevue.edu/wp-content/uploads/2025/12/25-27-catalog.pdf"
+        ]
       },
       "evidenceUrls": [
         "https://bellevue.sophia.org/",
@@ -10309,7 +10308,7 @@
         },
         {
           "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, mapping-evidence, open-course-choice, policy-unresolved.",
+          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, mapping-evidence, open-course-choice.",
           "kind": "resolve-model-findings"
         }
       ],
@@ -10334,19 +10333,20 @@
       "publicationReasonCodes": [
         "acceleration-not-established",
         "mapping-evidence",
-        "open-course-choice",
-        "policy-unresolved"
+        "open-course-choice"
       ],
       "programPolicy": {
         "scope": "Exact degree model only; not a school-wide acceptance claim.",
         "degreeQuantity": 127,
         "unit": "semester",
         "totalTransferMaximum": 97,
-        "alternativeCreditMaximum": null,
+        "alternativeCreditMaximum": 90,
         "totalLimitSourceUrls": [
           "https://www.bellevue.edu/wp-content/uploads/2025/12/25-27-catalog.pdf"
         ],
-        "alternativeLimitSourceUrls": []
+        "alternativeLimitSourceUrls": [
+          "https://www.bellevue.edu/wp-content/uploads/2025/12/25-27-catalog.pdf"
+        ]
       },
       "evidenceUrls": [
         "https://bellevue.sophia.org/",
@@ -10370,7 +10370,7 @@
         },
         {
           "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, mapping-evidence, open-course-choice, policy-unresolved.",
+          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, mapping-evidence, open-course-choice.",
           "kind": "resolve-model-findings"
         }
       ],
@@ -10698,19 +10698,20 @@
       "publicationReasonCodes": [
         "acceleration-not-established",
         "mapping-evidence",
-        "open-course-choice",
-        "policy-unresolved"
+        "open-course-choice"
       ],
       "programPolicy": {
         "scope": "Exact degree model only; not a school-wide acceptance claim.",
         "degreeQuantity": 127,
         "unit": "semester",
         "totalTransferMaximum": 97,
-        "alternativeCreditMaximum": null,
+        "alternativeCreditMaximum": 90,
         "totalLimitSourceUrls": [
           "https://www.bellevue.edu/wp-content/uploads/2025/12/25-27-catalog.pdf"
         ],
-        "alternativeLimitSourceUrls": []
+        "alternativeLimitSourceUrls": [
+          "https://www.bellevue.edu/wp-content/uploads/2025/12/25-27-catalog.pdf"
+        ]
       },
       "evidenceUrls": [
         "https://bellevue.sophia.org/",
@@ -10734,7 +10735,7 @@
         },
         {
           "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, mapping-evidence, open-course-choice, policy-unresolved.",
+          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, mapping-evidence, open-course-choice.",
           "kind": "resolve-model-findings"
         }
       ],
@@ -11193,19 +11194,20 @@
       "publicationReasonCodes": [
         "acceleration-not-established",
         "mapping-evidence",
-        "open-course-choice",
-        "policy-unresolved"
+        "open-course-choice"
       ],
       "programPolicy": {
         "scope": "Exact degree model only; not a school-wide acceptance claim.",
         "degreeQuantity": 127,
         "unit": "semester",
         "totalTransferMaximum": 97,
-        "alternativeCreditMaximum": null,
+        "alternativeCreditMaximum": 90,
         "totalLimitSourceUrls": [
           "https://www.bellevue.edu/wp-content/uploads/2025/12/25-27-catalog.pdf"
         ],
-        "alternativeLimitSourceUrls": []
+        "alternativeLimitSourceUrls": [
+          "https://www.bellevue.edu/wp-content/uploads/2025/12/25-27-catalog.pdf"
+        ]
       },
       "evidenceUrls": [
         "https://bellevue.sophia.org/",
@@ -11229,7 +11231,7 @@
         },
         {
           "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, mapping-evidence, open-course-choice, policy-unresolved.",
+          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, mapping-evidence, open-course-choice.",
           "kind": "resolve-model-findings"
         }
       ],
@@ -11859,19 +11861,20 @@
       "publicationReasonCodes": [
         "acceleration-not-established",
         "mapping-evidence",
-        "open-course-choice",
-        "policy-unresolved"
+        "open-course-choice"
       ],
       "programPolicy": {
         "scope": "Exact degree model only; not a school-wide acceptance claim.",
         "degreeQuantity": 127,
         "unit": "semester",
         "totalTransferMaximum": 97,
-        "alternativeCreditMaximum": null,
+        "alternativeCreditMaximum": 90,
         "totalLimitSourceUrls": [
           "https://www.bellevue.edu/wp-content/uploads/2025/12/25-27-catalog.pdf"
         ],
-        "alternativeLimitSourceUrls": []
+        "alternativeLimitSourceUrls": [
+          "https://www.bellevue.edu/wp-content/uploads/2025/12/25-27-catalog.pdf"
+        ]
       },
       "evidenceUrls": [
         "https://bellevue.sophia.org/",
@@ -11895,7 +11898,7 @@
         },
         {
           "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, mapping-evidence, open-course-choice, policy-unresolved.",
+          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, mapping-evidence, open-course-choice.",
           "kind": "resolve-model-findings"
         }
       ],
@@ -11920,19 +11923,20 @@
       "publicationReasonCodes": [
         "acceleration-not-established",
         "mapping-evidence",
-        "open-course-choice",
-        "policy-unresolved"
+        "open-course-choice"
       ],
       "programPolicy": {
         "scope": "Exact degree model only; not a school-wide acceptance claim.",
         "degreeQuantity": 127,
         "unit": "semester",
         "totalTransferMaximum": 97,
-        "alternativeCreditMaximum": null,
+        "alternativeCreditMaximum": 90,
         "totalLimitSourceUrls": [
           "https://www.bellevue.edu/wp-content/uploads/2025/12/25-27-catalog.pdf"
         ],
-        "alternativeLimitSourceUrls": []
+        "alternativeLimitSourceUrls": [
+          "https://www.bellevue.edu/wp-content/uploads/2025/12/25-27-catalog.pdf"
+        ]
       },
       "evidenceUrls": [
         "https://bellevue.sophia.org/",
@@ -11956,7 +11960,7 @@
         },
         {
           "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, mapping-evidence, open-course-choice, policy-unresolved.",
+          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, mapping-evidence, open-course-choice.",
           "kind": "resolve-model-findings"
         }
       ],
@@ -12393,420 +12397,6 @@
           "id": "map-transfer-options",
           "label": "Map eligible original courses to named requirements; apply source caps, residency, major and upper-level rules.",
           "kind": "map-transfer-options"
-        }
-      ],
-      "limitsAreNotCoursePlacements": true
-    },
-    {
-      "id": "excelsior-bs-business-no-concentration",
-      "parentId": "excelsior-bs-business",
-      "schoolId": "excelsior",
-      "title": "Bachelor of Science in Business (No Concentration)",
-      "level": "bachelor",
-      "catalog": "Excelsior University Academic Catalog, November 2026",
-      "modalities": [
-        "online"
-      ],
-      "sourceStatus": "official-directory-listing",
-      "coverageStatus": "available-proposed-template",
-      "groupId": "alternative-credit-map-gap",
-      "modelId": "curriculum-excelsior-bs-business-no-concentration",
-      "availableTemplate": true,
-      "publicationReady": false,
-      "publicationReasonCodes": [
-        "policy-unresolved",
-        "unresolved-research"
-      ],
-      "programPolicy": {
-        "scope": "Exact degree model only; not a school-wide acceptance claim.",
-        "degreeQuantity": 120,
-        "unit": "semester",
-        "totalTransferMaximum": 113,
-        "alternativeCreditMaximum": null,
-        "totalLimitSourceUrls": [
-          "https://www.excelsior.edu/program/bachelor-of-science-in-business/"
-        ],
-        "alternativeLimitSourceUrls": []
-      },
-      "evidenceUrls": [
-        "https://cdn2.sophia.org/spcc_courses/263/syllabus_pdf/cc5238219db5a8116938ff45dcec4978.pdf",
-        "https://cdn2.sophia.org/spcc_courses/266/syllabus_pdf/1024f60d257da0d5a876eec56516600b.pdf",
-        "https://cdn2.sophia.org/spcc_courses/267/syllabus_pdf/602ea557335a1b602722effbc692628a.pdf",
-        "https://cdn2.sophia.org/spcc_courses/272/syllabus_pdf/0d546fa22a229e55a0a8919f5db3891e.pdf",
-        "https://cdn2.sophia.org/spcc_courses/273/syllabus_pdf/e47f444981caa9b38d0fa04061ad5ea1.pdf",
-        "https://cdn2.sophia.org/spcc_courses/274/syllabus_pdf/5fd5341e247af8aaf8d241ba988749bf.pdf",
-        "https://cdn2.sophia.org/spcc_courses/280/syllabus_pdf/f69c3ad26643f08e1956762b842b99ea.pdf",
-        "https://cdn2.sophia.org/spcc_courses/284/syllabus_pdf/c3dbc7d85d1d4b4dc638b9262bc6092b.pdf",
-        "https://cdn2.sophia.org/spcc_courses/286/syllabus_pdf/a452e15d203b77080748304b71723885.pdf",
-        "https://cdn2.sophia.org/spcc_courses/312/syllabus_pdf/10ada4557389a58f37cbe0bc64ec9dbb.pdf",
-        "https://cdn2.sophia.org/spcc_courses/318/syllabus_pdf/0cd4a460c70b857939d556908c5e87d7.pdf",
-        "https://cdn2.sophia.org/spcc_courses/319/syllabus_pdf/6abd3255e0cd9cfeab7b42cfc6314ce6.pdf",
-        "https://cdn2.sophia.org/spcc_courses/320/syllabus_pdf/0323cc15afe54dc1952096a5a7687999.pdf",
-        "https://cdn2.sophia.org/spcc_courses/321/syllabus_pdf/59dc0dc2010795cc5c60abb424d98053.pdf",
-        "https://cdn2.sophia.org/spcc_courses/325/syllabus_pdf/570732fea52f098e37aedeefaaab0a5b.pdf",
-        "https://cdn2.sophia.org/spcc_courses/327/syllabus_pdf/e2f99fdbba06a5aebe19e1a43673edc0.pdf",
-        "https://cdn2.sophia.org/spcc_courses/335/syllabus_pdf/7c7de9b605602dc44b9d4da5f99e116d.pdf",
-        "https://cdn2.sophia.org/spcc_courses/353/syllabus_pdf/a5363eefee75728424920a2d26c1acdf.pdf",
-        "https://cdn2.sophia.org/spcc_courses/357/syllabus_pdf/0017b148f4126c90294ecd22a87a56ce.pdf",
-        "https://cdn2.sophia.org/spcc_courses/361/syllabus_pdf/a101cc63be34ba1b055aa459c8687715.pdf",
-        "https://cdn2.sophia.org/spcc_courses/362/syllabus_pdf/2b6d8d5b16810ac0394e4e3882ae9ec0.pdf",
-        "https://cdn2.sophia.org/spcc_courses/371/syllabus_pdf/b3c167afe478bfd26406918cf802904a.pdf",
-        "https://study.com/academy/course/accounting-102-intro-to-managerial-accounting.html",
-        "https://study.com/academy/course/algebra.html",
-        "https://study.com/academy/course/art-103-history-of-western-art-i.html",
-        "https://study.com/academy/course/art-104-history-of-western-art-ii.html",
-        "https://study.com/academy/course/business-120-international-business.html",
-        "https://study.com/academy/course/business-312-advanced-operations-management.html",
-        "https://study.com/academy/course/business-315-logistics-supply-chain-management.html",
-        "https://study.com/academy/course/business-law-course.html",
-        "https://study.com/academy/course/communications-301-diversity-and-intercultural-communication.html",
-        "https://study.com/academy/course/human-resource-management-course.html",
-        "https://study.com/academy/course/introduction-to-biology.html",
-        "https://study.com/academy/course/marketing-308-applied-marketing.html",
-        "https://study.com/academy/course/organizational-behavior-course.html",
-        "https://study.com/academy/course/precalculus-course.html",
-        "https://study.com/academy/course/principles-of-marketing-course.html",
-        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=1646a087-bf1b-f111-8341-000d3a3063b4&oid=82099b28-9016-e811-810f-5065f38bf0e1&org=Study.com%2C+LLC",
-        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=897fa92d-849e-ee11-be37-00224805fa3a&oid=76099b28-9016-e811-810f-5065f38bf0e1",
-        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=e44c3360-2ffb-ee11-a1ff-000d3a5d49ac&oid=80099b28-9016-e811-810f-5065f38bf0e1&org=StraighterLine",
-        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2C+LLC&cid=00952ba0-0a23-f111-8341-000d3a3063b4&oid=76099b28-9016-e811-810f-5065f38bf0e1",
-        "https://www.acenet.edu/National-Guide/Pages/Organization.aspx?k=SOPH-0015",
-        "https://www.acenet.edu/National-Guide/Pages/Organization.aspx?oid=76099b28-9016-e811-810f-5065f38bf0e1",
-        "https://www.excelsior.edu/catalog/courses/bio111-biology-laboratory/",
-        "https://www.excelsior.edu/catalog/courses/bio115l-anatomy-and-physiology-i-lab/",
-        "https://www.excelsior.edu/catalog/courses/bio212l-microbiology-lab/",
-        "https://www.excelsior.edu/catalog/courses/bus300-introduction-to-entrepreneurship/",
-        "https://www.excelsior.edu/catalog/courses/bus312-managing-human-resources/",
-        "https://www.excelsior.edu/catalog/courses/bus325-women-in-business/",
-        "https://www.excelsior.edu/catalog/courses/bus380-managing-diversity-in-the-workplace/",
-        "https://www.excelsior.edu/catalog/courses/his335-united-states-civil-war/",
-        "https://www.excelsior.edu/catalog/courses/his350-world-war-i/",
-        "https://www.excelsior.edu/catalog/courses/hsc375-health-and-wellness/",
-        "https://www.excelsior.edu/catalog/courses/pol351-war-and-peace-after-the-cold-war/",
-        "https://www.excelsior.edu/costs-and-financing/undergraduate/",
-        "https://www.excelsior.edu/partner/sophia/",
-        "https://www.excelsior.edu/partner/straighterline/",
-        "https://www.excelsior.edu/partner/study-com/",
-        "https://www.excelsior.edu/policy/grade-scale-gpa-and-credit-application/",
-        "https://www.excelsior.edu/policy/transfer-credit-sources/",
-        "https://www.excelsior.edu/program/bachelor-of-science-in-business/",
-        "https://www.excelsior.edu/program/bachelor-of-science-online-liberal-arts-degree/",
-        "https://www.excelsior.edu/program/online-bs-in-psychology-degree/",
-        "https://www.excelsior.edu/transfer-guide/bachelor-of-science-in-business/",
-        "https://www.excelsior.edu/transfer-guide/bachelor-of-science-in-liberal-arts/",
-        "https://www.excelsior.edu/transfer-guide/bachelor-of-science-in-psychology/",
-        "https://www.excelsior.edu/wp-content/uploads/2018/01/Sophia_Excelsior-University-Course-Equivalency-03_2025.pdf",
-        "https://www.excelsior.edu/wp-content/uploads/2018/01/Straighterline-Course-Equivalency-12_2024.pdf",
-        "https://www.excelsior.edu/wp-content/uploads/2018/01/Study.com-Course-Equivalency-12_2024.pdf",
-        "https://www.excelsior.edu/wp-content/uploads/2026/11/Excelsior_University_Academic_Catalog_November_2026.pdf",
-        "https://www.sophia.org/online-courses/business/managerial-accounting/",
-        "https://www.sophia.org/online-courses/business/organizational-behavior/",
-        "https://www.sophia.org/online-courses/business/principles-of-marketing/",
-        "https://www.straighterline.com/online-college-courses/anatomy-physiology-i/",
-        "https://www.straighterline.com/online-college-courses/business-ethics/",
-        "https://www.straighterline.com/online-college-courses/business-law/",
-        "https://www.straighterline.com/online-college-courses/business-statistics/",
-        "https://www.straighterline.com/online-college-courses/college-algebra/",
-        "https://www.straighterline.com/online-college-courses/english-composition-i/",
-        "https://www.straighterline.com/online-college-courses/english-composition-ii/",
-        "https://www.straighterline.com/online-college-courses/financial-accounting/",
-        "https://www.straighterline.com/online-college-courses/general-chemistry-i/",
-        "https://www.straighterline.com/online-college-courses/general-physics-i/",
-        "https://www.straighterline.com/online-college-courses/introduction-to-biology/",
-        "https://www.straighterline.com/online-college-courses/introduction-to-psychology/",
-        "https://www.straighterline.com/online-college-courses/introduction-to-sociology/",
-        "https://www.straighterline.com/online-college-courses/introduction-to-statistics/",
-        "https://www.straighterline.com/online-college-courses/organizational-behavior/",
-        "https://www.straighterline.com/online-college-courses/quantitative-reasoning/",
-        "https://www.straighterline.com/online-college-courses/united-states-history-i/",
-        "https://www.straighterline.com/online-college-courses/united-states-history-ii/"
-      ],
-      "nextActions": [
-        {
-          "id": "map-transfer-options",
-          "label": "Map eligible original courses to named requirements; apply source caps, residency, major and upper-level rules.",
-          "kind": "map-transfer-options"
-        },
-        {
-          "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: policy-unresolved, unresolved-research.",
-          "kind": "resolve-model-findings"
-        }
-      ],
-      "limitsAreNotCoursePlacements": true
-    },
-    {
-      "id": "excelsior-bs-liberal-arts-no-concentration",
-      "parentId": "excelsior-bs-liberal-arts",
-      "schoolId": "excelsior",
-      "title": "Bachelor of Science in Liberal Arts (No Concentration)",
-      "level": "bachelor",
-      "catalog": "Excelsior University Academic Catalog, November 2026",
-      "modalities": [
-        "online"
-      ],
-      "sourceStatus": "official-directory-listing",
-      "coverageStatus": "available-proposed-template",
-      "groupId": "alternative-credit-map-gap",
-      "modelId": "curriculum-excelsior-bs-liberal-arts-no-concentration",
-      "availableTemplate": true,
-      "publicationReady": false,
-      "publicationReasonCodes": [
-        "policy-unresolved",
-        "unresolved-research"
-      ],
-      "programPolicy": {
-        "scope": "Exact degree model only; not a school-wide acceptance claim.",
-        "degreeQuantity": 120,
-        "unit": "semester",
-        "totalTransferMaximum": 113,
-        "alternativeCreditMaximum": null,
-        "totalLimitSourceUrls": [
-          "https://www.excelsior.edu/program/bachelor-of-science-online-liberal-arts-degree/"
-        ],
-        "alternativeLimitSourceUrls": []
-      },
-      "evidenceUrls": [
-        "https://cdn2.sophia.org/spcc_courses/263/syllabus_pdf/cc5238219db5a8116938ff45dcec4978.pdf",
-        "https://cdn2.sophia.org/spcc_courses/266/syllabus_pdf/1024f60d257da0d5a876eec56516600b.pdf",
-        "https://cdn2.sophia.org/spcc_courses/267/syllabus_pdf/602ea557335a1b602722effbc692628a.pdf",
-        "https://cdn2.sophia.org/spcc_courses/272/syllabus_pdf/0d546fa22a229e55a0a8919f5db3891e.pdf",
-        "https://cdn2.sophia.org/spcc_courses/273/syllabus_pdf/e47f444981caa9b38d0fa04061ad5ea1.pdf",
-        "https://cdn2.sophia.org/spcc_courses/274/syllabus_pdf/5fd5341e247af8aaf8d241ba988749bf.pdf",
-        "https://cdn2.sophia.org/spcc_courses/280/syllabus_pdf/f69c3ad26643f08e1956762b842b99ea.pdf",
-        "https://cdn2.sophia.org/spcc_courses/284/syllabus_pdf/c3dbc7d85d1d4b4dc638b9262bc6092b.pdf",
-        "https://cdn2.sophia.org/spcc_courses/286/syllabus_pdf/a452e15d203b77080748304b71723885.pdf",
-        "https://cdn2.sophia.org/spcc_courses/312/syllabus_pdf/10ada4557389a58f37cbe0bc64ec9dbb.pdf",
-        "https://cdn2.sophia.org/spcc_courses/318/syllabus_pdf/0cd4a460c70b857939d556908c5e87d7.pdf",
-        "https://cdn2.sophia.org/spcc_courses/319/syllabus_pdf/6abd3255e0cd9cfeab7b42cfc6314ce6.pdf",
-        "https://cdn2.sophia.org/spcc_courses/320/syllabus_pdf/0323cc15afe54dc1952096a5a7687999.pdf",
-        "https://cdn2.sophia.org/spcc_courses/321/syllabus_pdf/59dc0dc2010795cc5c60abb424d98053.pdf",
-        "https://cdn2.sophia.org/spcc_courses/325/syllabus_pdf/570732fea52f098e37aedeefaaab0a5b.pdf",
-        "https://cdn2.sophia.org/spcc_courses/327/syllabus_pdf/e2f99fdbba06a5aebe19e1a43673edc0.pdf",
-        "https://cdn2.sophia.org/spcc_courses/335/syllabus_pdf/7c7de9b605602dc44b9d4da5f99e116d.pdf",
-        "https://cdn2.sophia.org/spcc_courses/353/syllabus_pdf/a5363eefee75728424920a2d26c1acdf.pdf",
-        "https://cdn2.sophia.org/spcc_courses/357/syllabus_pdf/0017b148f4126c90294ecd22a87a56ce.pdf",
-        "https://cdn2.sophia.org/spcc_courses/361/syllabus_pdf/a101cc63be34ba1b055aa459c8687715.pdf",
-        "https://cdn2.sophia.org/spcc_courses/362/syllabus_pdf/2b6d8d5b16810ac0394e4e3882ae9ec0.pdf",
-        "https://cdn2.sophia.org/spcc_courses/371/syllabus_pdf/b3c167afe478bfd26406918cf802904a.pdf",
-        "https://study.com/academy/course/accounting-102-intro-to-managerial-accounting.html",
-        "https://study.com/academy/course/algebra.html",
-        "https://study.com/academy/course/art-103-history-of-western-art-i.html",
-        "https://study.com/academy/course/art-104-history-of-western-art-ii.html",
-        "https://study.com/academy/course/business-120-international-business.html",
-        "https://study.com/academy/course/business-312-advanced-operations-management.html",
-        "https://study.com/academy/course/business-315-logistics-supply-chain-management.html",
-        "https://study.com/academy/course/business-law-course.html",
-        "https://study.com/academy/course/communications-301-diversity-and-intercultural-communication.html",
-        "https://study.com/academy/course/human-resource-management-course.html",
-        "https://study.com/academy/course/introduction-to-biology.html",
-        "https://study.com/academy/course/marketing-308-applied-marketing.html",
-        "https://study.com/academy/course/organizational-behavior-course.html",
-        "https://study.com/academy/course/precalculus-course.html",
-        "https://study.com/academy/course/principles-of-marketing-course.html",
-        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=1646a087-bf1b-f111-8341-000d3a3063b4&oid=82099b28-9016-e811-810f-5065f38bf0e1&org=Study.com%2C+LLC",
-        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=897fa92d-849e-ee11-be37-00224805fa3a&oid=76099b28-9016-e811-810f-5065f38bf0e1",
-        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=e44c3360-2ffb-ee11-a1ff-000d3a5d49ac&oid=80099b28-9016-e811-810f-5065f38bf0e1&org=StraighterLine",
-        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2C+LLC&cid=00952ba0-0a23-f111-8341-000d3a3063b4&oid=76099b28-9016-e811-810f-5065f38bf0e1",
-        "https://www.acenet.edu/National-Guide/Pages/Organization.aspx?k=SOPH-0015",
-        "https://www.acenet.edu/National-Guide/Pages/Organization.aspx?oid=76099b28-9016-e811-810f-5065f38bf0e1",
-        "https://www.excelsior.edu/catalog/courses/bio111-biology-laboratory/",
-        "https://www.excelsior.edu/catalog/courses/bio115l-anatomy-and-physiology-i-lab/",
-        "https://www.excelsior.edu/catalog/courses/bio212l-microbiology-lab/",
-        "https://www.excelsior.edu/catalog/courses/bus300-introduction-to-entrepreneurship/",
-        "https://www.excelsior.edu/catalog/courses/bus312-managing-human-resources/",
-        "https://www.excelsior.edu/catalog/courses/bus325-women-in-business/",
-        "https://www.excelsior.edu/catalog/courses/bus380-managing-diversity-in-the-workplace/",
-        "https://www.excelsior.edu/catalog/courses/his335-united-states-civil-war/",
-        "https://www.excelsior.edu/catalog/courses/his350-world-war-i/",
-        "https://www.excelsior.edu/catalog/courses/hsc375-health-and-wellness/",
-        "https://www.excelsior.edu/catalog/courses/pol351-war-and-peace-after-the-cold-war/",
-        "https://www.excelsior.edu/costs-and-financing/undergraduate/",
-        "https://www.excelsior.edu/partner/sophia/",
-        "https://www.excelsior.edu/partner/straighterline/",
-        "https://www.excelsior.edu/partner/study-com/",
-        "https://www.excelsior.edu/policy/grade-scale-gpa-and-credit-application/",
-        "https://www.excelsior.edu/policy/transfer-credit-sources/",
-        "https://www.excelsior.edu/program/bachelor-of-science-in-business/",
-        "https://www.excelsior.edu/program/bachelor-of-science-online-liberal-arts-degree/",
-        "https://www.excelsior.edu/program/online-bs-in-psychology-degree/",
-        "https://www.excelsior.edu/transfer-guide/bachelor-of-science-in-business/",
-        "https://www.excelsior.edu/transfer-guide/bachelor-of-science-in-liberal-arts/",
-        "https://www.excelsior.edu/transfer-guide/bachelor-of-science-in-psychology/",
-        "https://www.excelsior.edu/wp-content/uploads/2018/01/Sophia_Excelsior-University-Course-Equivalency-03_2025.pdf",
-        "https://www.excelsior.edu/wp-content/uploads/2018/01/Straighterline-Course-Equivalency-12_2024.pdf",
-        "https://www.excelsior.edu/wp-content/uploads/2018/01/Study.com-Course-Equivalency-12_2024.pdf",
-        "https://www.excelsior.edu/wp-content/uploads/2026/11/Excelsior_University_Academic_Catalog_November_2026.pdf",
-        "https://www.sophia.org/online-courses/business/managerial-accounting/",
-        "https://www.sophia.org/online-courses/business/organizational-behavior/",
-        "https://www.sophia.org/online-courses/business/principles-of-marketing/",
-        "https://www.straighterline.com/online-college-courses/anatomy-physiology-i/",
-        "https://www.straighterline.com/online-college-courses/business-ethics/",
-        "https://www.straighterline.com/online-college-courses/business-law/",
-        "https://www.straighterline.com/online-college-courses/business-statistics/",
-        "https://www.straighterline.com/online-college-courses/college-algebra/",
-        "https://www.straighterline.com/online-college-courses/english-composition-i/",
-        "https://www.straighterline.com/online-college-courses/english-composition-ii/",
-        "https://www.straighterline.com/online-college-courses/financial-accounting/",
-        "https://www.straighterline.com/online-college-courses/general-chemistry-i/",
-        "https://www.straighterline.com/online-college-courses/general-physics-i/",
-        "https://www.straighterline.com/online-college-courses/introduction-to-biology/",
-        "https://www.straighterline.com/online-college-courses/introduction-to-psychology/",
-        "https://www.straighterline.com/online-college-courses/introduction-to-sociology/",
-        "https://www.straighterline.com/online-college-courses/introduction-to-statistics/",
-        "https://www.straighterline.com/online-college-courses/organizational-behavior/",
-        "https://www.straighterline.com/online-college-courses/quantitative-reasoning/",
-        "https://www.straighterline.com/online-college-courses/united-states-history-i/",
-        "https://www.straighterline.com/online-college-courses/united-states-history-ii/"
-      ],
-      "nextActions": [
-        {
-          "id": "map-transfer-options",
-          "label": "Map eligible original courses to named requirements; apply source caps, residency, major and upper-level rules.",
-          "kind": "map-transfer-options"
-        },
-        {
-          "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: policy-unresolved, unresolved-research.",
-          "kind": "resolve-model-findings"
-        }
-      ],
-      "limitsAreNotCoursePlacements": true
-    },
-    {
-      "id": "excelsior-bs-psychology",
-      "parentId": null,
-      "schoolId": "excelsior",
-      "title": "Bachelor of Science in Psychology",
-      "level": "bachelor",
-      "catalog": "Excelsior University Academic Catalog, November 2026",
-      "modalities": [
-        "online"
-      ],
-      "sourceStatus": "official-directory-listing",
-      "coverageStatus": "available-proposed-template",
-      "groupId": "alternative-credit-map-gap",
-      "modelId": "curriculum-excelsior-bs-psychology",
-      "availableTemplate": true,
-      "publicationReady": false,
-      "publicationReasonCodes": [
-        "policy-unresolved",
-        "unresolved-research"
-      ],
-      "programPolicy": {
-        "scope": "Exact degree model only; not a school-wide acceptance claim.",
-        "degreeQuantity": 120,
-        "unit": "semester",
-        "totalTransferMaximum": 113,
-        "alternativeCreditMaximum": null,
-        "totalLimitSourceUrls": [
-          "https://www.excelsior.edu/program/online-bs-in-psychology-degree/"
-        ],
-        "alternativeLimitSourceUrls": []
-      },
-      "evidenceUrls": [
-        "https://cdn2.sophia.org/spcc_courses/263/syllabus_pdf/cc5238219db5a8116938ff45dcec4978.pdf",
-        "https://cdn2.sophia.org/spcc_courses/266/syllabus_pdf/1024f60d257da0d5a876eec56516600b.pdf",
-        "https://cdn2.sophia.org/spcc_courses/267/syllabus_pdf/602ea557335a1b602722effbc692628a.pdf",
-        "https://cdn2.sophia.org/spcc_courses/272/syllabus_pdf/0d546fa22a229e55a0a8919f5db3891e.pdf",
-        "https://cdn2.sophia.org/spcc_courses/273/syllabus_pdf/e47f444981caa9b38d0fa04061ad5ea1.pdf",
-        "https://cdn2.sophia.org/spcc_courses/274/syllabus_pdf/5fd5341e247af8aaf8d241ba988749bf.pdf",
-        "https://cdn2.sophia.org/spcc_courses/280/syllabus_pdf/f69c3ad26643f08e1956762b842b99ea.pdf",
-        "https://cdn2.sophia.org/spcc_courses/284/syllabus_pdf/c3dbc7d85d1d4b4dc638b9262bc6092b.pdf",
-        "https://cdn2.sophia.org/spcc_courses/286/syllabus_pdf/a452e15d203b77080748304b71723885.pdf",
-        "https://cdn2.sophia.org/spcc_courses/312/syllabus_pdf/10ada4557389a58f37cbe0bc64ec9dbb.pdf",
-        "https://cdn2.sophia.org/spcc_courses/318/syllabus_pdf/0cd4a460c70b857939d556908c5e87d7.pdf",
-        "https://cdn2.sophia.org/spcc_courses/319/syllabus_pdf/6abd3255e0cd9cfeab7b42cfc6314ce6.pdf",
-        "https://cdn2.sophia.org/spcc_courses/320/syllabus_pdf/0323cc15afe54dc1952096a5a7687999.pdf",
-        "https://cdn2.sophia.org/spcc_courses/321/syllabus_pdf/59dc0dc2010795cc5c60abb424d98053.pdf",
-        "https://cdn2.sophia.org/spcc_courses/325/syllabus_pdf/570732fea52f098e37aedeefaaab0a5b.pdf",
-        "https://cdn2.sophia.org/spcc_courses/327/syllabus_pdf/e2f99fdbba06a5aebe19e1a43673edc0.pdf",
-        "https://cdn2.sophia.org/spcc_courses/335/syllabus_pdf/7c7de9b605602dc44b9d4da5f99e116d.pdf",
-        "https://cdn2.sophia.org/spcc_courses/353/syllabus_pdf/a5363eefee75728424920a2d26c1acdf.pdf",
-        "https://cdn2.sophia.org/spcc_courses/357/syllabus_pdf/0017b148f4126c90294ecd22a87a56ce.pdf",
-        "https://cdn2.sophia.org/spcc_courses/361/syllabus_pdf/a101cc63be34ba1b055aa459c8687715.pdf",
-        "https://cdn2.sophia.org/spcc_courses/362/syllabus_pdf/2b6d8d5b16810ac0394e4e3882ae9ec0.pdf",
-        "https://cdn2.sophia.org/spcc_courses/371/syllabus_pdf/b3c167afe478bfd26406918cf802904a.pdf",
-        "https://study.com/academy/course/accounting-102-intro-to-managerial-accounting.html",
-        "https://study.com/academy/course/algebra.html",
-        "https://study.com/academy/course/art-103-history-of-western-art-i.html",
-        "https://study.com/academy/course/art-104-history-of-western-art-ii.html",
-        "https://study.com/academy/course/business-120-international-business.html",
-        "https://study.com/academy/course/business-312-advanced-operations-management.html",
-        "https://study.com/academy/course/business-315-logistics-supply-chain-management.html",
-        "https://study.com/academy/course/business-law-course.html",
-        "https://study.com/academy/course/communications-301-diversity-and-intercultural-communication.html",
-        "https://study.com/academy/course/human-resource-management-course.html",
-        "https://study.com/academy/course/introduction-to-biology.html",
-        "https://study.com/academy/course/marketing-308-applied-marketing.html",
-        "https://study.com/academy/course/organizational-behavior-course.html",
-        "https://study.com/academy/course/precalculus-course.html",
-        "https://study.com/academy/course/principles-of-marketing-course.html",
-        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=1646a087-bf1b-f111-8341-000d3a3063b4&oid=82099b28-9016-e811-810f-5065f38bf0e1&org=Study.com%2C+LLC",
-        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=897fa92d-849e-ee11-be37-00224805fa3a&oid=76099b28-9016-e811-810f-5065f38bf0e1",
-        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=e44c3360-2ffb-ee11-a1ff-000d3a5d49ac&oid=80099b28-9016-e811-810f-5065f38bf0e1&org=StraighterLine",
-        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2C+LLC&cid=00952ba0-0a23-f111-8341-000d3a3063b4&oid=76099b28-9016-e811-810f-5065f38bf0e1",
-        "https://www.acenet.edu/National-Guide/Pages/Organization.aspx?k=SOPH-0015",
-        "https://www.acenet.edu/National-Guide/Pages/Organization.aspx?oid=76099b28-9016-e811-810f-5065f38bf0e1",
-        "https://www.excelsior.edu/catalog/courses/bio111-biology-laboratory/",
-        "https://www.excelsior.edu/catalog/courses/bio115l-anatomy-and-physiology-i-lab/",
-        "https://www.excelsior.edu/catalog/courses/bio212l-microbiology-lab/",
-        "https://www.excelsior.edu/catalog/courses/bus300-introduction-to-entrepreneurship/",
-        "https://www.excelsior.edu/catalog/courses/bus312-managing-human-resources/",
-        "https://www.excelsior.edu/catalog/courses/bus325-women-in-business/",
-        "https://www.excelsior.edu/catalog/courses/bus380-managing-diversity-in-the-workplace/",
-        "https://www.excelsior.edu/catalog/courses/his335-united-states-civil-war/",
-        "https://www.excelsior.edu/catalog/courses/his350-world-war-i/",
-        "https://www.excelsior.edu/catalog/courses/hsc375-health-and-wellness/",
-        "https://www.excelsior.edu/catalog/courses/pol351-war-and-peace-after-the-cold-war/",
-        "https://www.excelsior.edu/costs-and-financing/undergraduate/",
-        "https://www.excelsior.edu/partner/sophia/",
-        "https://www.excelsior.edu/partner/straighterline/",
-        "https://www.excelsior.edu/partner/study-com/",
-        "https://www.excelsior.edu/policy/grade-scale-gpa-and-credit-application/",
-        "https://www.excelsior.edu/policy/transfer-credit-sources/",
-        "https://www.excelsior.edu/program/bachelor-of-science-in-business/",
-        "https://www.excelsior.edu/program/bachelor-of-science-online-liberal-arts-degree/",
-        "https://www.excelsior.edu/program/online-bs-in-psychology-degree/",
-        "https://www.excelsior.edu/transfer-guide/bachelor-of-science-in-business/",
-        "https://www.excelsior.edu/transfer-guide/bachelor-of-science-in-liberal-arts/",
-        "https://www.excelsior.edu/transfer-guide/bachelor-of-science-in-psychology/",
-        "https://www.excelsior.edu/wp-content/uploads/2018/01/Sophia_Excelsior-University-Course-Equivalency-03_2025.pdf",
-        "https://www.excelsior.edu/wp-content/uploads/2018/01/Straighterline-Course-Equivalency-12_2024.pdf",
-        "https://www.excelsior.edu/wp-content/uploads/2018/01/Study.com-Course-Equivalency-12_2024.pdf",
-        "https://www.excelsior.edu/wp-content/uploads/2026/11/Excelsior_University_Academic_Catalog_November_2026.pdf",
-        "https://www.sophia.org/online-courses/business/managerial-accounting/",
-        "https://www.sophia.org/online-courses/business/organizational-behavior/",
-        "https://www.sophia.org/online-courses/business/principles-of-marketing/",
-        "https://www.straighterline.com/online-college-courses/anatomy-physiology-i/",
-        "https://www.straighterline.com/online-college-courses/business-ethics/",
-        "https://www.straighterline.com/online-college-courses/business-law/",
-        "https://www.straighterline.com/online-college-courses/business-statistics/",
-        "https://www.straighterline.com/online-college-courses/college-algebra/",
-        "https://www.straighterline.com/online-college-courses/english-composition-i/",
-        "https://www.straighterline.com/online-college-courses/english-composition-ii/",
-        "https://www.straighterline.com/online-college-courses/financial-accounting/",
-        "https://www.straighterline.com/online-college-courses/general-chemistry-i/",
-        "https://www.straighterline.com/online-college-courses/general-physics-i/",
-        "https://www.straighterline.com/online-college-courses/introduction-to-biology/",
-        "https://www.straighterline.com/online-college-courses/introduction-to-psychology/",
-        "https://www.straighterline.com/online-college-courses/introduction-to-sociology/",
-        "https://www.straighterline.com/online-college-courses/introduction-to-statistics/",
-        "https://www.straighterline.com/online-college-courses/organizational-behavior/",
-        "https://www.straighterline.com/online-college-courses/quantitative-reasoning/",
-        "https://www.straighterline.com/online-college-courses/united-states-history-i/",
-        "https://www.straighterline.com/online-college-courses/united-states-history-ii/"
-      ],
-      "nextActions": [
-        {
-          "id": "map-transfer-options",
-          "label": "Map eligible original courses to named requirements; apply source caps, residency, major and upper-level rules.",
-          "kind": "map-transfer-options"
-        },
-        {
-          "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: policy-unresolved, unresolved-research.",
-          "kind": "resolve-model-findings"
         }
       ],
       "limitsAreNotCoursePlacements": true
@@ -25965,8 +25555,7 @@
         "acceleration-not-established",
         "conditional-award",
         "mapping-evidence",
-        "open-course-choice",
-        "policy-unresolved"
+        "open-course-choice"
       ],
       "programPolicy": {
         "scope": "Exact degree model only; not a school-wide acceptance claim.",
@@ -26038,7 +25627,7 @@
         },
         {
           "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, conditional-award, mapping-evidence, open-course-choice, policy-unresolved.",
+          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, conditional-award, mapping-evidence, open-course-choice.",
           "kind": "resolve-model-findings"
         }
       ],
@@ -26064,8 +25653,7 @@
         "acceleration-not-established",
         "conditional-award",
         "mapping-evidence",
-        "open-course-choice",
-        "policy-unresolved"
+        "open-course-choice"
       ],
       "programPolicy": {
         "scope": "Exact degree model only; not a school-wide acceptance claim.",
@@ -26137,7 +25725,7 @@
         },
         {
           "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, conditional-award, mapping-evidence, open-course-choice, policy-unresolved.",
+          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, conditional-award, mapping-evidence, open-course-choice.",
           "kind": "resolve-model-findings"
         }
       ],
@@ -26503,8 +26091,7 @@
         "acceleration-not-established",
         "conditional-award",
         "mapping-evidence",
-        "open-course-choice",
-        "policy-unresolved"
+        "open-course-choice"
       ],
       "programPolicy": {
         "scope": "Exact degree model only; not a school-wide acceptance claim.",
@@ -26552,7 +26139,7 @@
         },
         {
           "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, conditional-award, mapping-evidence, open-course-choice, policy-unresolved.",
+          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, conditional-award, mapping-evidence, open-course-choice.",
           "kind": "resolve-model-findings"
         }
       ],
@@ -26578,8 +26165,7 @@
         "acceleration-not-established",
         "conditional-award",
         "mapping-evidence",
-        "open-course-choice",
-        "policy-unresolved"
+        "open-course-choice"
       ],
       "programPolicy": {
         "scope": "Exact degree model only; not a school-wide acceptance claim.",
@@ -26627,7 +26213,7 @@
         },
         {
           "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, conditional-award, mapping-evidence, open-course-choice, policy-unresolved.",
+          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, conditional-award, mapping-evidence, open-course-choice.",
           "kind": "resolve-model-findings"
         }
       ],
@@ -26653,8 +26239,7 @@
         "acceleration-not-established",
         "conditional-award",
         "mapping-evidence",
-        "open-course-choice",
-        "policy-unresolved"
+        "open-course-choice"
       ],
       "programPolicy": {
         "scope": "Exact degree model only; not a school-wide acceptance claim.",
@@ -26692,7 +26277,7 @@
         },
         {
           "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, conditional-award, mapping-evidence, open-course-choice, policy-unresolved.",
+          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, conditional-award, mapping-evidence, open-course-choice.",
           "kind": "resolve-model-findings"
         }
       ],
@@ -26717,8 +26302,7 @@
       "publicationReasonCodes": [
         "acceleration-not-established",
         "mapping-evidence",
-        "open-course-choice",
-        "policy-unresolved"
+        "open-course-choice"
       ],
       "programPolicy": {
         "scope": "Exact degree model only; not a school-wide acceptance claim.",
@@ -26764,7 +26348,7 @@
         },
         {
           "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, mapping-evidence, open-course-choice, policy-unresolved.",
+          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, mapping-evidence, open-course-choice.",
           "kind": "resolve-model-findings"
         }
       ],
@@ -26790,8 +26374,7 @@
         "acceleration-not-established",
         "conditional-award",
         "mapping-evidence",
-        "open-course-choice",
-        "policy-unresolved"
+        "open-course-choice"
       ],
       "programPolicy": {
         "scope": "Exact degree model only; not a school-wide acceptance claim.",
@@ -26837,7 +26420,7 @@
         },
         {
           "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, conditional-award, mapping-evidence, open-course-choice, policy-unresolved.",
+          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, conditional-award, mapping-evidence, open-course-choice.",
           "kind": "resolve-model-findings"
         }
       ],
@@ -26862,8 +26445,7 @@
       "publicationReasonCodes": [
         "acceleration-not-established",
         "mapping-evidence",
-        "open-course-choice",
-        "policy-unresolved"
+        "open-course-choice"
       ],
       "programPolicy": {
         "scope": "Exact degree model only; not a school-wide acceptance claim.",
@@ -26909,7 +26491,7 @@
         },
         {
           "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, mapping-evidence, open-course-choice, policy-unresolved.",
+          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, mapping-evidence, open-course-choice.",
           "kind": "resolve-model-findings"
         }
       ],
@@ -26934,8 +26516,7 @@
       "publicationReasonCodes": [
         "acceleration-not-established",
         "mapping-evidence",
-        "open-course-choice",
-        "policy-unresolved"
+        "open-course-choice"
       ],
       "programPolicy": {
         "scope": "Exact degree model only; not a school-wide acceptance claim.",
@@ -26981,7 +26562,7 @@
         },
         {
           "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, mapping-evidence, open-course-choice, policy-unresolved.",
+          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, mapping-evidence, open-course-choice.",
           "kind": "resolve-model-findings"
         }
       ],
@@ -27006,8 +26587,7 @@
       "publicationReasonCodes": [
         "acceleration-not-established",
         "mapping-evidence",
-        "open-course-choice",
-        "policy-unresolved"
+        "open-course-choice"
       ],
       "programPolicy": {
         "scope": "Exact degree model only; not a school-wide acceptance claim.",
@@ -27053,7 +26633,7 @@
         },
         {
           "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, mapping-evidence, open-course-choice, policy-unresolved.",
+          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, mapping-evidence, open-course-choice.",
           "kind": "resolve-model-findings"
         }
       ],
@@ -27079,8 +26659,7 @@
         "acceleration-not-established",
         "conditional-award",
         "mapping-evidence",
-        "open-course-choice",
-        "policy-unresolved"
+        "open-course-choice"
       ],
       "programPolicy": {
         "scope": "Exact degree model only; not a school-wide acceptance claim.",
@@ -27126,7 +26705,7 @@
         },
         {
           "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, conditional-award, mapping-evidence, open-course-choice, policy-unresolved.",
+          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, conditional-award, mapping-evidence, open-course-choice.",
           "kind": "resolve-model-findings"
         }
       ],
@@ -27152,8 +26731,7 @@
         "acceleration-not-established",
         "conditional-award",
         "mapping-evidence",
-        "open-course-choice",
-        "policy-unresolved"
+        "open-course-choice"
       ],
       "programPolicy": {
         "scope": "Exact degree model only; not a school-wide acceptance claim.",
@@ -27199,7 +26777,7 @@
         },
         {
           "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, conditional-award, mapping-evidence, open-course-choice, policy-unresolved.",
+          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, conditional-award, mapping-evidence, open-course-choice.",
           "kind": "resolve-model-findings"
         }
       ],
@@ -27225,8 +26803,7 @@
         "acceleration-not-established",
         "conditional-award",
         "mapping-evidence",
-        "open-course-choice",
-        "policy-unresolved"
+        "open-course-choice"
       ],
       "programPolicy": {
         "scope": "Exact degree model only; not a school-wide acceptance claim.",
@@ -27272,7 +26849,7 @@
         },
         {
           "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, conditional-award, mapping-evidence, open-course-choice, policy-unresolved.",
+          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, conditional-award, mapping-evidence, open-course-choice.",
           "kind": "resolve-model-findings"
         }
       ],
@@ -27297,8 +26874,7 @@
       "publicationReasonCodes": [
         "acceleration-not-established",
         "mapping-evidence",
-        "open-course-choice",
-        "policy-unresolved"
+        "open-course-choice"
       ],
       "programPolicy": {
         "scope": "Exact degree model only; not a school-wide acceptance claim.",
@@ -27344,7 +26920,7 @@
         },
         {
           "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, mapping-evidence, open-course-choice, policy-unresolved.",
+          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, mapping-evidence, open-course-choice.",
           "kind": "resolve-model-findings"
         }
       ],
@@ -27369,8 +26945,7 @@
       "publicationReasonCodes": [
         "acceleration-not-established",
         "mapping-evidence",
-        "open-course-choice",
-        "policy-unresolved"
+        "open-course-choice"
       ],
       "programPolicy": {
         "scope": "Exact degree model only; not a school-wide acceptance claim.",
@@ -27416,7 +26991,7 @@
         },
         {
           "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, mapping-evidence, open-course-choice, policy-unresolved.",
+          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, mapping-evidence, open-course-choice.",
           "kind": "resolve-model-findings"
         }
       ],
@@ -27441,8 +27016,7 @@
       "publicationReasonCodes": [
         "acceleration-not-established",
         "mapping-evidence",
-        "open-course-choice",
-        "policy-unresolved"
+        "open-course-choice"
       ],
       "programPolicy": {
         "scope": "Exact degree model only; not a school-wide acceptance claim.",
@@ -27488,7 +27062,7 @@
         },
         {
           "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, mapping-evidence, open-course-choice, policy-unresolved.",
+          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, mapping-evidence, open-course-choice.",
           "kind": "resolve-model-findings"
         }
       ],
@@ -27637,8 +27211,7 @@
       "publicationReasonCodes": [
         "acceleration-not-established",
         "conditional-award",
-        "provider-eligibility",
-        "unresolved-research"
+        "provider-eligibility"
       ],
       "programPolicy": {
         "scope": "Exact degree model only; not a school-wide acceptance claim.",
@@ -27653,6 +27226,7 @@
       },
       "evidenceUrls": [
         "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf",
+        "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf#pages=29-56&columns=2",
         "https://catalog.liberty.edu/undergraduate/admission/expenses-financial-policy-online-program/",
         "https://catalog.liberty.edu/undergraduate/colleges-schools/applied-studies-academic-success/general-education-courses-online-programs/",
         "https://catalog.liberty.edu/undergraduate/colleges-schools/applied-studies-academic-success/general-education-courses-residential-programs/",
@@ -27778,7 +27352,7 @@
         },
         {
           "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, conditional-award, provider-eligibility, unresolved-research.",
+          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, conditional-award, provider-eligibility.",
           "kind": "resolve-model-findings"
         }
       ],
@@ -27803,8 +27377,6 @@
       "publicationReasonCodes": [
         "conditional-award",
         "mapping-scope",
-        "policy-unresolved",
-        "source-review-due",
         "unresolved-research"
       ],
       "programPolicy": {
@@ -27820,6 +27392,7 @@
       },
       "evidenceUrls": [
         "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf",
+        "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf#pages=29-56&columns=2",
         "https://catalog.liberty.edu/undergraduate/academic-support/academic-information-policies-resident-program/",
         "https://catalog.liberty.edu/undergraduate/colleges-schools/applied-studies-academic-success/general-education-courses-online-programs/",
         "https://catalog.liberty.edu/undergraduate/colleges-schools/applied-studies-academic-success/general-education-courses-residential-programs/",
@@ -27944,7 +27517,7 @@
         },
         {
           "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: conditional-award, mapping-scope, policy-unresolved, source-review-due, unresolved-research.",
+          "label": "Resolve this model’s recorded publication findings: conditional-award, mapping-scope, unresolved-research.",
           "kind": "resolve-model-findings"
         }
       ],
@@ -27968,9 +27541,7 @@
       "publicationReady": false,
       "publicationReasonCodes": [
         "acceleration-not-established",
-        "conditional-award",
-        "policy-unresolved",
-        "unresolved-research"
+        "conditional-award"
       ],
       "programPolicy": {
         "scope": "Exact degree model only; not a school-wide acceptance claim.",
@@ -27985,6 +27556,7 @@
       },
       "evidenceUrls": [
         "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf",
+        "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf#pages=29-56&columns=2",
         "https://catalog.liberty.edu/programs/",
         "https://catalog.liberty.edu/undergraduate/admission/expenses-financial-policy-online-program/",
         "https://catalog.liberty.edu/undergraduate/colleges-schools/applied-studies-academic-success/general-education-courses-online-programs/",
@@ -28028,7 +27600,7 @@
         },
         {
           "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, conditional-award, policy-unresolved, unresolved-research.",
+          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, conditional-award.",
           "kind": "resolve-model-findings"
         }
       ],
@@ -28051,9 +27623,7 @@
       "availableTemplate": true,
       "publicationReady": false,
       "publicationReasonCodes": [
-        "conditional-award",
-        "policy-unresolved",
-        "unresolved-research"
+        "conditional-award"
       ],
       "programPolicy": {
         "scope": "Exact degree model only; not a school-wide acceptance claim.",
@@ -28068,6 +27638,7 @@
       },
       "evidenceUrls": [
         "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf",
+        "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf#pages=29-56&columns=2",
         "https://catalog.liberty.edu/programs/",
         "https://catalog.liberty.edu/undergraduate/admission/expenses-financial-policy-online-program/",
         "https://catalog.liberty.edu/undergraduate/colleges-schools/applied-studies-academic-success/general-education-courses-online-programs/",
@@ -28117,7 +27688,7 @@
         },
         {
           "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: conditional-award, policy-unresolved, unresolved-research.",
+          "label": "Resolve this model’s recorded publication findings: conditional-award.",
           "kind": "resolve-model-findings"
         }
       ],
@@ -28157,6 +27728,7 @@
       "evidenceUrls": [
         "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf",
         "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf#pages=103,502-503,1163-1164&columns=2",
+        "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf#pages=29-56&columns=2",
         "https://catalog.liberty.edu/undergraduate/admission/expenses-financial-policy-online-program/",
         "https://catalog.liberty.edu/undergraduate/colleges-schools/applied-studies-academic-success/general-education-courses-online-programs/",
         "https://catalog.liberty.edu/undergraduate/colleges-schools/applied-studies-academic-success/general-education-courses-residential-programs/",
@@ -28241,6 +27813,7 @@
       },
       "evidenceUrls": [
         "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf",
+        "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf#pages=29-56&columns=2",
         "https://catalog.liberty.edu/undergraduate/admission/expenses-financial-policy-online-program/",
         "https://catalog.liberty.edu/undergraduate/colleges-schools/applied-studies-academic-success/general-education-courses-online-programs/",
         "https://catalog.liberty.edu/undergraduate/colleges-schools/applied-studies-academic-success/general-education-courses-residential-programs/",
@@ -28393,10 +27966,7 @@
       "publicationReasonCodes": [
         "acceleration-not-established",
         "conditional-award",
-        "mapping-scope",
-        "policy-unresolved",
-        "source-review-due",
-        "unresolved-research"
+        "mapping-scope"
       ],
       "programPolicy": {
         "scope": "Exact degree model only; not a school-wide acceptance claim.",
@@ -28411,6 +27981,7 @@
       },
       "evidenceUrls": [
         "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf",
+        "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf#pages=29-56&columns=2",
         "https://catalog.liberty.edu/undergraduate/academic-support/academic-information-policies-resident-program/",
         "https://catalog.liberty.edu/undergraduate/colleges-schools/applied-studies-academic-success/general-education-courses-online-programs/",
         "https://catalog.liberty.edu/undergraduate/colleges-schools/applied-studies-academic-success/general-education-courses-residential-programs/",
@@ -28496,7 +28067,7 @@
         },
         {
           "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, conditional-award, mapping-scope, policy-unresolved, source-review-due, unresolved-research.",
+          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, conditional-award, mapping-scope.",
           "kind": "resolve-model-findings"
         }
       ],
@@ -28520,9 +28091,7 @@
       "publicationReady": false,
       "publicationReasonCodes": [
         "conditional-award",
-        "mapping-scope",
-        "policy-unresolved",
-        "unresolved-research"
+        "mapping-scope"
       ],
       "programPolicy": {
         "scope": "Exact degree model only; not a school-wide acceptance claim.",
@@ -28537,6 +28106,7 @@
       },
       "evidenceUrls": [
         "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf",
+        "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf#pages=29-56&columns=2",
         "https://catalog.liberty.edu/programs/",
         "https://catalog.liberty.edu/undergraduate/admission/expenses-financial-policy-online-program/",
         "https://catalog.liberty.edu/undergraduate/colleges-schools/applied-studies-academic-success/general-education-courses-online-programs/",
@@ -28582,7 +28152,7 @@
         },
         {
           "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: conditional-award, mapping-scope, policy-unresolved, unresolved-research.",
+          "label": "Resolve this model’s recorded publication findings: conditional-award, mapping-scope.",
           "kind": "resolve-model-findings"
         }
       ],
@@ -28623,6 +28193,7 @@
       "evidenceUrls": [
         "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf",
         "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf#pages=103,502-503,1163-1164&columns=2",
+        "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf#pages=29-56&columns=2",
         "https://catalog.liberty.edu/undergraduate/admission/expenses-financial-policy-online-program/",
         "https://catalog.liberty.edu/undergraduate/colleges-schools/applied-studies-academic-success/general-education-courses-online-programs/",
         "https://catalog.liberty.edu/undergraduate/colleges-schools/applied-studies-academic-success/general-education-courses-residential-programs/",
@@ -28696,9 +28267,7 @@
       "availableTemplate": true,
       "publicationReady": false,
       "publicationReasonCodes": [
-        "conditional-award",
-        "policy-unresolved",
-        "unresolved-research"
+        "conditional-award"
       ],
       "programPolicy": {
         "scope": "Exact degree model only; not a school-wide acceptance claim.",
@@ -28713,6 +28282,7 @@
       },
       "evidenceUrls": [
         "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf",
+        "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf#pages=29-56&columns=2",
         "https://catalog.liberty.edu/programs/",
         "https://catalog.liberty.edu/undergraduate/admission/expenses-financial-policy-online-program/",
         "https://catalog.liberty.edu/undergraduate/colleges-schools/applied-studies-academic-success/general-education-courses-online-programs/",
@@ -28762,7 +28332,7 @@
         },
         {
           "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: conditional-award, policy-unresolved, unresolved-research.",
+          "label": "Resolve this model’s recorded publication findings: conditional-award.",
           "kind": "resolve-model-findings"
         }
       ],
@@ -30044,8 +29614,7 @@
         "acceleration-not-established",
         "conditional-award",
         "mapping-evidence",
-        "open-course-choice",
-        "policy-unresolved"
+        "open-course-choice"
       ],
       "programPolicy": {
         "scope": "Exact degree model only; not a school-wide acceptance claim.",
@@ -30095,7 +29664,7 @@
         },
         {
           "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, conditional-award, mapping-evidence, open-course-choice, policy-unresolved.",
+          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, conditional-award, mapping-evidence, open-course-choice.",
           "kind": "resolve-model-findings"
         }
       ],
@@ -31137,8 +30706,7 @@
         "acceleration-not-established",
         "conditional-award",
         "mapping-evidence",
-        "open-course-choice",
-        "policy-unresolved"
+        "open-course-choice"
       ],
       "programPolicy": {
         "scope": "Exact degree model only; not a school-wide acceptance claim.",
@@ -31185,7 +30753,7 @@
         },
         {
           "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, conditional-award, mapping-evidence, open-course-choice, policy-unresolved.",
+          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, conditional-award, mapping-evidence, open-course-choice.",
           "kind": "resolve-model-findings"
         }
       ],
@@ -89201,6 +88769,396 @@
       "limitsAreNotCoursePlacements": true
     },
     {
+      "id": "excelsior-bs-business-no-concentration",
+      "parentId": "excelsior-bs-business",
+      "schoolId": "excelsior",
+      "title": "Bachelor of Science in Business (No Concentration)",
+      "level": "bachelor",
+      "catalog": "Excelsior University Academic Catalog, November 2026",
+      "modalities": [
+        "online"
+      ],
+      "sourceStatus": "official-directory-listing",
+      "coverageStatus": "publication-ready",
+      "groupId": "maintain-publication-ready",
+      "modelId": "curriculum-excelsior-bs-business-no-concentration",
+      "availableTemplate": true,
+      "publicationReady": true,
+      "publicationReasonCodes": [],
+      "programPolicy": {
+        "scope": "Exact degree model only; not a school-wide acceptance claim.",
+        "degreeQuantity": 120,
+        "unit": "semester",
+        "totalTransferMaximum": 113,
+        "alternativeCreditMaximum": null,
+        "totalLimitSourceUrls": [
+          "https://www.excelsior.edu/program/bachelor-of-science-in-business/"
+        ],
+        "alternativeLimitSourceUrls": []
+      },
+      "evidenceUrls": [
+        "https://cdn2.sophia.org/spcc_courses/263/syllabus_pdf/cc5238219db5a8116938ff45dcec4978.pdf",
+        "https://cdn2.sophia.org/spcc_courses/266/syllabus_pdf/1024f60d257da0d5a876eec56516600b.pdf",
+        "https://cdn2.sophia.org/spcc_courses/267/syllabus_pdf/602ea557335a1b602722effbc692628a.pdf",
+        "https://cdn2.sophia.org/spcc_courses/272/syllabus_pdf/0d546fa22a229e55a0a8919f5db3891e.pdf",
+        "https://cdn2.sophia.org/spcc_courses/273/syllabus_pdf/e47f444981caa9b38d0fa04061ad5ea1.pdf",
+        "https://cdn2.sophia.org/spcc_courses/274/syllabus_pdf/5fd5341e247af8aaf8d241ba988749bf.pdf",
+        "https://cdn2.sophia.org/spcc_courses/280/syllabus_pdf/f69c3ad26643f08e1956762b842b99ea.pdf",
+        "https://cdn2.sophia.org/spcc_courses/284/syllabus_pdf/c3dbc7d85d1d4b4dc638b9262bc6092b.pdf",
+        "https://cdn2.sophia.org/spcc_courses/286/syllabus_pdf/a452e15d203b77080748304b71723885.pdf",
+        "https://cdn2.sophia.org/spcc_courses/312/syllabus_pdf/10ada4557389a58f37cbe0bc64ec9dbb.pdf",
+        "https://cdn2.sophia.org/spcc_courses/318/syllabus_pdf/0cd4a460c70b857939d556908c5e87d7.pdf",
+        "https://cdn2.sophia.org/spcc_courses/319/syllabus_pdf/6abd3255e0cd9cfeab7b42cfc6314ce6.pdf",
+        "https://cdn2.sophia.org/spcc_courses/320/syllabus_pdf/0323cc15afe54dc1952096a5a7687999.pdf",
+        "https://cdn2.sophia.org/spcc_courses/321/syllabus_pdf/59dc0dc2010795cc5c60abb424d98053.pdf",
+        "https://cdn2.sophia.org/spcc_courses/325/syllabus_pdf/570732fea52f098e37aedeefaaab0a5b.pdf",
+        "https://cdn2.sophia.org/spcc_courses/327/syllabus_pdf/e2f99fdbba06a5aebe19e1a43673edc0.pdf",
+        "https://cdn2.sophia.org/spcc_courses/335/syllabus_pdf/7c7de9b605602dc44b9d4da5f99e116d.pdf",
+        "https://cdn2.sophia.org/spcc_courses/353/syllabus_pdf/a5363eefee75728424920a2d26c1acdf.pdf",
+        "https://cdn2.sophia.org/spcc_courses/357/syllabus_pdf/0017b148f4126c90294ecd22a87a56ce.pdf",
+        "https://cdn2.sophia.org/spcc_courses/361/syllabus_pdf/a101cc63be34ba1b055aa459c8687715.pdf",
+        "https://cdn2.sophia.org/spcc_courses/362/syllabus_pdf/2b6d8d5b16810ac0394e4e3882ae9ec0.pdf",
+        "https://cdn2.sophia.org/spcc_courses/371/syllabus_pdf/b3c167afe478bfd26406918cf802904a.pdf",
+        "https://study.com/academy/course/accounting-102-intro-to-managerial-accounting.html",
+        "https://study.com/academy/course/algebra.html",
+        "https://study.com/academy/course/art-103-history-of-western-art-i.html",
+        "https://study.com/academy/course/art-104-history-of-western-art-ii.html",
+        "https://study.com/academy/course/business-120-international-business.html",
+        "https://study.com/academy/course/business-312-advanced-operations-management.html",
+        "https://study.com/academy/course/business-315-logistics-supply-chain-management.html",
+        "https://study.com/academy/course/business-law-course.html",
+        "https://study.com/academy/course/communications-301-diversity-and-intercultural-communication.html",
+        "https://study.com/academy/course/human-resource-management-course.html",
+        "https://study.com/academy/course/introduction-to-biology.html",
+        "https://study.com/academy/course/marketing-308-applied-marketing.html",
+        "https://study.com/academy/course/organizational-behavior-course.html",
+        "https://study.com/academy/course/precalculus-course.html",
+        "https://study.com/academy/course/principles-of-marketing-course.html",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=1646a087-bf1b-f111-8341-000d3a3063b4&oid=82099b28-9016-e811-810f-5065f38bf0e1&org=Study.com%2C+LLC",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=897fa92d-849e-ee11-be37-00224805fa3a&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=e44c3360-2ffb-ee11-a1ff-000d3a5d49ac&oid=80099b28-9016-e811-810f-5065f38bf0e1&org=StraighterLine",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2C+LLC&cid=00952ba0-0a23-f111-8341-000d3a3063b4&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Organization.aspx?k=SOPH-0015",
+        "https://www.acenet.edu/National-Guide/Pages/Organization.aspx?oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.excelsior.edu/catalog/courses/bio111-biology-laboratory/",
+        "https://www.excelsior.edu/catalog/courses/bio115l-anatomy-and-physiology-i-lab/",
+        "https://www.excelsior.edu/catalog/courses/bio212l-microbiology-lab/",
+        "https://www.excelsior.edu/catalog/courses/bus300-introduction-to-entrepreneurship/",
+        "https://www.excelsior.edu/catalog/courses/bus312-managing-human-resources/",
+        "https://www.excelsior.edu/catalog/courses/bus325-women-in-business/",
+        "https://www.excelsior.edu/catalog/courses/bus380-managing-diversity-in-the-workplace/",
+        "https://www.excelsior.edu/catalog/courses/his335-united-states-civil-war/",
+        "https://www.excelsior.edu/catalog/courses/his350-world-war-i/",
+        "https://www.excelsior.edu/catalog/courses/hsc375-health-and-wellness/",
+        "https://www.excelsior.edu/catalog/courses/pol351-war-and-peace-after-the-cold-war/",
+        "https://www.excelsior.edu/costs-and-financing/undergraduate/",
+        "https://www.excelsior.edu/partner/sophia/",
+        "https://www.excelsior.edu/partner/straighterline/",
+        "https://www.excelsior.edu/partner/study-com/",
+        "https://www.excelsior.edu/policy/grade-scale-gpa-and-credit-application/",
+        "https://www.excelsior.edu/policy/transfer-credit-sources/",
+        "https://www.excelsior.edu/program/bachelor-of-science-in-business/",
+        "https://www.excelsior.edu/program/bachelor-of-science-online-liberal-arts-degree/",
+        "https://www.excelsior.edu/program/online-bs-in-psychology-degree/",
+        "https://www.excelsior.edu/transfer-guide/bachelor-of-science-in-business/",
+        "https://www.excelsior.edu/transfer-guide/bachelor-of-science-in-liberal-arts/",
+        "https://www.excelsior.edu/transfer-guide/bachelor-of-science-in-psychology/",
+        "https://www.excelsior.edu/wp-content/uploads/2018/01/Sophia_Excelsior-University-Course-Equivalency-03_2025.pdf",
+        "https://www.excelsior.edu/wp-content/uploads/2018/01/Straighterline-Course-Equivalency-12_2024.pdf",
+        "https://www.excelsior.edu/wp-content/uploads/2018/01/Study.com-Course-Equivalency-12_2024.pdf",
+        "https://www.excelsior.edu/wp-content/uploads/2026/11/Excelsior_University_Academic_Catalog_November_2026.pdf",
+        "https://www.sophia.org/online-courses/business/managerial-accounting/",
+        "https://www.sophia.org/online-courses/business/organizational-behavior/",
+        "https://www.sophia.org/online-courses/business/principles-of-marketing/",
+        "https://www.straighterline.com/online-college-courses/anatomy-physiology-i/",
+        "https://www.straighterline.com/online-college-courses/business-ethics/",
+        "https://www.straighterline.com/online-college-courses/business-law/",
+        "https://www.straighterline.com/online-college-courses/business-statistics/",
+        "https://www.straighterline.com/online-college-courses/college-algebra/",
+        "https://www.straighterline.com/online-college-courses/english-composition-i/",
+        "https://www.straighterline.com/online-college-courses/english-composition-ii/",
+        "https://www.straighterline.com/online-college-courses/financial-accounting/",
+        "https://www.straighterline.com/online-college-courses/general-chemistry-i/",
+        "https://www.straighterline.com/online-college-courses/general-physics-i/",
+        "https://www.straighterline.com/online-college-courses/introduction-to-biology/",
+        "https://www.straighterline.com/online-college-courses/introduction-to-psychology/",
+        "https://www.straighterline.com/online-college-courses/introduction-to-sociology/",
+        "https://www.straighterline.com/online-college-courses/introduction-to-statistics/",
+        "https://www.straighterline.com/online-college-courses/organizational-behavior/",
+        "https://www.straighterline.com/online-college-courses/quantitative-reasoning/",
+        "https://www.straighterline.com/online-college-courses/united-states-history-i/",
+        "https://www.straighterline.com/online-college-courses/united-states-history-ii/"
+      ],
+      "nextActions": [
+        {
+          "id": "monitor-sources",
+          "label": "Maintain the reviewed source versions and rerun academic validation after changes.",
+          "kind": "monitor-sources"
+        }
+      ],
+      "limitsAreNotCoursePlacements": true
+    },
+    {
+      "id": "excelsior-bs-liberal-arts-no-concentration",
+      "parentId": "excelsior-bs-liberal-arts",
+      "schoolId": "excelsior",
+      "title": "Bachelor of Science in Liberal Arts (No Concentration)",
+      "level": "bachelor",
+      "catalog": "Excelsior University Academic Catalog, November 2026",
+      "modalities": [
+        "online"
+      ],
+      "sourceStatus": "official-directory-listing",
+      "coverageStatus": "publication-ready",
+      "groupId": "maintain-publication-ready",
+      "modelId": "curriculum-excelsior-bs-liberal-arts-no-concentration",
+      "availableTemplate": true,
+      "publicationReady": true,
+      "publicationReasonCodes": [],
+      "programPolicy": {
+        "scope": "Exact degree model only; not a school-wide acceptance claim.",
+        "degreeQuantity": 120,
+        "unit": "semester",
+        "totalTransferMaximum": 113,
+        "alternativeCreditMaximum": null,
+        "totalLimitSourceUrls": [
+          "https://www.excelsior.edu/program/bachelor-of-science-online-liberal-arts-degree/"
+        ],
+        "alternativeLimitSourceUrls": []
+      },
+      "evidenceUrls": [
+        "https://cdn2.sophia.org/spcc_courses/263/syllabus_pdf/cc5238219db5a8116938ff45dcec4978.pdf",
+        "https://cdn2.sophia.org/spcc_courses/266/syllabus_pdf/1024f60d257da0d5a876eec56516600b.pdf",
+        "https://cdn2.sophia.org/spcc_courses/267/syllabus_pdf/602ea557335a1b602722effbc692628a.pdf",
+        "https://cdn2.sophia.org/spcc_courses/272/syllabus_pdf/0d546fa22a229e55a0a8919f5db3891e.pdf",
+        "https://cdn2.sophia.org/spcc_courses/273/syllabus_pdf/e47f444981caa9b38d0fa04061ad5ea1.pdf",
+        "https://cdn2.sophia.org/spcc_courses/274/syllabus_pdf/5fd5341e247af8aaf8d241ba988749bf.pdf",
+        "https://cdn2.sophia.org/spcc_courses/280/syllabus_pdf/f69c3ad26643f08e1956762b842b99ea.pdf",
+        "https://cdn2.sophia.org/spcc_courses/284/syllabus_pdf/c3dbc7d85d1d4b4dc638b9262bc6092b.pdf",
+        "https://cdn2.sophia.org/spcc_courses/286/syllabus_pdf/a452e15d203b77080748304b71723885.pdf",
+        "https://cdn2.sophia.org/spcc_courses/312/syllabus_pdf/10ada4557389a58f37cbe0bc64ec9dbb.pdf",
+        "https://cdn2.sophia.org/spcc_courses/318/syllabus_pdf/0cd4a460c70b857939d556908c5e87d7.pdf",
+        "https://cdn2.sophia.org/spcc_courses/319/syllabus_pdf/6abd3255e0cd9cfeab7b42cfc6314ce6.pdf",
+        "https://cdn2.sophia.org/spcc_courses/320/syllabus_pdf/0323cc15afe54dc1952096a5a7687999.pdf",
+        "https://cdn2.sophia.org/spcc_courses/321/syllabus_pdf/59dc0dc2010795cc5c60abb424d98053.pdf",
+        "https://cdn2.sophia.org/spcc_courses/325/syllabus_pdf/570732fea52f098e37aedeefaaab0a5b.pdf",
+        "https://cdn2.sophia.org/spcc_courses/327/syllabus_pdf/e2f99fdbba06a5aebe19e1a43673edc0.pdf",
+        "https://cdn2.sophia.org/spcc_courses/335/syllabus_pdf/7c7de9b605602dc44b9d4da5f99e116d.pdf",
+        "https://cdn2.sophia.org/spcc_courses/353/syllabus_pdf/a5363eefee75728424920a2d26c1acdf.pdf",
+        "https://cdn2.sophia.org/spcc_courses/357/syllabus_pdf/0017b148f4126c90294ecd22a87a56ce.pdf",
+        "https://cdn2.sophia.org/spcc_courses/361/syllabus_pdf/a101cc63be34ba1b055aa459c8687715.pdf",
+        "https://cdn2.sophia.org/spcc_courses/362/syllabus_pdf/2b6d8d5b16810ac0394e4e3882ae9ec0.pdf",
+        "https://cdn2.sophia.org/spcc_courses/371/syllabus_pdf/b3c167afe478bfd26406918cf802904a.pdf",
+        "https://study.com/academy/course/accounting-102-intro-to-managerial-accounting.html",
+        "https://study.com/academy/course/algebra.html",
+        "https://study.com/academy/course/art-103-history-of-western-art-i.html",
+        "https://study.com/academy/course/art-104-history-of-western-art-ii.html",
+        "https://study.com/academy/course/business-120-international-business.html",
+        "https://study.com/academy/course/business-312-advanced-operations-management.html",
+        "https://study.com/academy/course/business-315-logistics-supply-chain-management.html",
+        "https://study.com/academy/course/business-law-course.html",
+        "https://study.com/academy/course/communications-301-diversity-and-intercultural-communication.html",
+        "https://study.com/academy/course/human-resource-management-course.html",
+        "https://study.com/academy/course/introduction-to-biology.html",
+        "https://study.com/academy/course/marketing-308-applied-marketing.html",
+        "https://study.com/academy/course/organizational-behavior-course.html",
+        "https://study.com/academy/course/precalculus-course.html",
+        "https://study.com/academy/course/principles-of-marketing-course.html",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=1646a087-bf1b-f111-8341-000d3a3063b4&oid=82099b28-9016-e811-810f-5065f38bf0e1&org=Study.com%2C+LLC",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=897fa92d-849e-ee11-be37-00224805fa3a&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=e44c3360-2ffb-ee11-a1ff-000d3a5d49ac&oid=80099b28-9016-e811-810f-5065f38bf0e1&org=StraighterLine",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2C+LLC&cid=00952ba0-0a23-f111-8341-000d3a3063b4&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Organization.aspx?k=SOPH-0015",
+        "https://www.acenet.edu/National-Guide/Pages/Organization.aspx?oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.excelsior.edu/catalog/courses/bio111-biology-laboratory/",
+        "https://www.excelsior.edu/catalog/courses/bio115l-anatomy-and-physiology-i-lab/",
+        "https://www.excelsior.edu/catalog/courses/bio212l-microbiology-lab/",
+        "https://www.excelsior.edu/catalog/courses/bus300-introduction-to-entrepreneurship/",
+        "https://www.excelsior.edu/catalog/courses/bus312-managing-human-resources/",
+        "https://www.excelsior.edu/catalog/courses/bus325-women-in-business/",
+        "https://www.excelsior.edu/catalog/courses/bus380-managing-diversity-in-the-workplace/",
+        "https://www.excelsior.edu/catalog/courses/his335-united-states-civil-war/",
+        "https://www.excelsior.edu/catalog/courses/his350-world-war-i/",
+        "https://www.excelsior.edu/catalog/courses/hsc375-health-and-wellness/",
+        "https://www.excelsior.edu/catalog/courses/pol351-war-and-peace-after-the-cold-war/",
+        "https://www.excelsior.edu/costs-and-financing/undergraduate/",
+        "https://www.excelsior.edu/partner/sophia/",
+        "https://www.excelsior.edu/partner/straighterline/",
+        "https://www.excelsior.edu/partner/study-com/",
+        "https://www.excelsior.edu/policy/grade-scale-gpa-and-credit-application/",
+        "https://www.excelsior.edu/policy/transfer-credit-sources/",
+        "https://www.excelsior.edu/program/bachelor-of-science-in-business/",
+        "https://www.excelsior.edu/program/bachelor-of-science-online-liberal-arts-degree/",
+        "https://www.excelsior.edu/program/online-bs-in-psychology-degree/",
+        "https://www.excelsior.edu/transfer-guide/bachelor-of-science-in-business/",
+        "https://www.excelsior.edu/transfer-guide/bachelor-of-science-in-liberal-arts/",
+        "https://www.excelsior.edu/transfer-guide/bachelor-of-science-in-psychology/",
+        "https://www.excelsior.edu/wp-content/uploads/2018/01/Sophia_Excelsior-University-Course-Equivalency-03_2025.pdf",
+        "https://www.excelsior.edu/wp-content/uploads/2018/01/Straighterline-Course-Equivalency-12_2024.pdf",
+        "https://www.excelsior.edu/wp-content/uploads/2018/01/Study.com-Course-Equivalency-12_2024.pdf",
+        "https://www.excelsior.edu/wp-content/uploads/2026/11/Excelsior_University_Academic_Catalog_November_2026.pdf",
+        "https://www.sophia.org/online-courses/business/managerial-accounting/",
+        "https://www.sophia.org/online-courses/business/organizational-behavior/",
+        "https://www.sophia.org/online-courses/business/principles-of-marketing/",
+        "https://www.straighterline.com/online-college-courses/anatomy-physiology-i/",
+        "https://www.straighterline.com/online-college-courses/business-ethics/",
+        "https://www.straighterline.com/online-college-courses/business-law/",
+        "https://www.straighterline.com/online-college-courses/business-statistics/",
+        "https://www.straighterline.com/online-college-courses/college-algebra/",
+        "https://www.straighterline.com/online-college-courses/english-composition-i/",
+        "https://www.straighterline.com/online-college-courses/english-composition-ii/",
+        "https://www.straighterline.com/online-college-courses/financial-accounting/",
+        "https://www.straighterline.com/online-college-courses/general-chemistry-i/",
+        "https://www.straighterline.com/online-college-courses/general-physics-i/",
+        "https://www.straighterline.com/online-college-courses/introduction-to-biology/",
+        "https://www.straighterline.com/online-college-courses/introduction-to-psychology/",
+        "https://www.straighterline.com/online-college-courses/introduction-to-sociology/",
+        "https://www.straighterline.com/online-college-courses/introduction-to-statistics/",
+        "https://www.straighterline.com/online-college-courses/organizational-behavior/",
+        "https://www.straighterline.com/online-college-courses/quantitative-reasoning/",
+        "https://www.straighterline.com/online-college-courses/united-states-history-i/",
+        "https://www.straighterline.com/online-college-courses/united-states-history-ii/"
+      ],
+      "nextActions": [
+        {
+          "id": "monitor-sources",
+          "label": "Maintain the reviewed source versions and rerun academic validation after changes.",
+          "kind": "monitor-sources"
+        }
+      ],
+      "limitsAreNotCoursePlacements": true
+    },
+    {
+      "id": "excelsior-bs-psychology",
+      "parentId": null,
+      "schoolId": "excelsior",
+      "title": "Bachelor of Science in Psychology",
+      "level": "bachelor",
+      "catalog": "Excelsior University Academic Catalog, November 2026",
+      "modalities": [
+        "online"
+      ],
+      "sourceStatus": "official-directory-listing",
+      "coverageStatus": "publication-ready",
+      "groupId": "maintain-publication-ready",
+      "modelId": "curriculum-excelsior-bs-psychology",
+      "availableTemplate": true,
+      "publicationReady": true,
+      "publicationReasonCodes": [],
+      "programPolicy": {
+        "scope": "Exact degree model only; not a school-wide acceptance claim.",
+        "degreeQuantity": 120,
+        "unit": "semester",
+        "totalTransferMaximum": 113,
+        "alternativeCreditMaximum": null,
+        "totalLimitSourceUrls": [
+          "https://www.excelsior.edu/program/online-bs-in-psychology-degree/"
+        ],
+        "alternativeLimitSourceUrls": []
+      },
+      "evidenceUrls": [
+        "https://cdn2.sophia.org/spcc_courses/263/syllabus_pdf/cc5238219db5a8116938ff45dcec4978.pdf",
+        "https://cdn2.sophia.org/spcc_courses/266/syllabus_pdf/1024f60d257da0d5a876eec56516600b.pdf",
+        "https://cdn2.sophia.org/spcc_courses/267/syllabus_pdf/602ea557335a1b602722effbc692628a.pdf",
+        "https://cdn2.sophia.org/spcc_courses/272/syllabus_pdf/0d546fa22a229e55a0a8919f5db3891e.pdf",
+        "https://cdn2.sophia.org/spcc_courses/273/syllabus_pdf/e47f444981caa9b38d0fa04061ad5ea1.pdf",
+        "https://cdn2.sophia.org/spcc_courses/274/syllabus_pdf/5fd5341e247af8aaf8d241ba988749bf.pdf",
+        "https://cdn2.sophia.org/spcc_courses/280/syllabus_pdf/f69c3ad26643f08e1956762b842b99ea.pdf",
+        "https://cdn2.sophia.org/spcc_courses/284/syllabus_pdf/c3dbc7d85d1d4b4dc638b9262bc6092b.pdf",
+        "https://cdn2.sophia.org/spcc_courses/286/syllabus_pdf/a452e15d203b77080748304b71723885.pdf",
+        "https://cdn2.sophia.org/spcc_courses/312/syllabus_pdf/10ada4557389a58f37cbe0bc64ec9dbb.pdf",
+        "https://cdn2.sophia.org/spcc_courses/318/syllabus_pdf/0cd4a460c70b857939d556908c5e87d7.pdf",
+        "https://cdn2.sophia.org/spcc_courses/319/syllabus_pdf/6abd3255e0cd9cfeab7b42cfc6314ce6.pdf",
+        "https://cdn2.sophia.org/spcc_courses/320/syllabus_pdf/0323cc15afe54dc1952096a5a7687999.pdf",
+        "https://cdn2.sophia.org/spcc_courses/321/syllabus_pdf/59dc0dc2010795cc5c60abb424d98053.pdf",
+        "https://cdn2.sophia.org/spcc_courses/325/syllabus_pdf/570732fea52f098e37aedeefaaab0a5b.pdf",
+        "https://cdn2.sophia.org/spcc_courses/327/syllabus_pdf/e2f99fdbba06a5aebe19e1a43673edc0.pdf",
+        "https://cdn2.sophia.org/spcc_courses/335/syllabus_pdf/7c7de9b605602dc44b9d4da5f99e116d.pdf",
+        "https://cdn2.sophia.org/spcc_courses/353/syllabus_pdf/a5363eefee75728424920a2d26c1acdf.pdf",
+        "https://cdn2.sophia.org/spcc_courses/357/syllabus_pdf/0017b148f4126c90294ecd22a87a56ce.pdf",
+        "https://cdn2.sophia.org/spcc_courses/361/syllabus_pdf/a101cc63be34ba1b055aa459c8687715.pdf",
+        "https://cdn2.sophia.org/spcc_courses/362/syllabus_pdf/2b6d8d5b16810ac0394e4e3882ae9ec0.pdf",
+        "https://cdn2.sophia.org/spcc_courses/371/syllabus_pdf/b3c167afe478bfd26406918cf802904a.pdf",
+        "https://study.com/academy/course/accounting-102-intro-to-managerial-accounting.html",
+        "https://study.com/academy/course/algebra.html",
+        "https://study.com/academy/course/art-103-history-of-western-art-i.html",
+        "https://study.com/academy/course/art-104-history-of-western-art-ii.html",
+        "https://study.com/academy/course/business-120-international-business.html",
+        "https://study.com/academy/course/business-312-advanced-operations-management.html",
+        "https://study.com/academy/course/business-315-logistics-supply-chain-management.html",
+        "https://study.com/academy/course/business-law-course.html",
+        "https://study.com/academy/course/communications-301-diversity-and-intercultural-communication.html",
+        "https://study.com/academy/course/human-resource-management-course.html",
+        "https://study.com/academy/course/introduction-to-biology.html",
+        "https://study.com/academy/course/marketing-308-applied-marketing.html",
+        "https://study.com/academy/course/organizational-behavior-course.html",
+        "https://study.com/academy/course/precalculus-course.html",
+        "https://study.com/academy/course/principles-of-marketing-course.html",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=1646a087-bf1b-f111-8341-000d3a3063b4&oid=82099b28-9016-e811-810f-5065f38bf0e1&org=Study.com%2C+LLC",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=897fa92d-849e-ee11-be37-00224805fa3a&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=e44c3360-2ffb-ee11-a1ff-000d3a5d49ac&oid=80099b28-9016-e811-810f-5065f38bf0e1&org=StraighterLine",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2C+LLC&cid=00952ba0-0a23-f111-8341-000d3a3063b4&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Organization.aspx?k=SOPH-0015",
+        "https://www.acenet.edu/National-Guide/Pages/Organization.aspx?oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.excelsior.edu/catalog/courses/bio111-biology-laboratory/",
+        "https://www.excelsior.edu/catalog/courses/bio115l-anatomy-and-physiology-i-lab/",
+        "https://www.excelsior.edu/catalog/courses/bio212l-microbiology-lab/",
+        "https://www.excelsior.edu/catalog/courses/bus300-introduction-to-entrepreneurship/",
+        "https://www.excelsior.edu/catalog/courses/bus312-managing-human-resources/",
+        "https://www.excelsior.edu/catalog/courses/bus325-women-in-business/",
+        "https://www.excelsior.edu/catalog/courses/bus380-managing-diversity-in-the-workplace/",
+        "https://www.excelsior.edu/catalog/courses/his335-united-states-civil-war/",
+        "https://www.excelsior.edu/catalog/courses/his350-world-war-i/",
+        "https://www.excelsior.edu/catalog/courses/hsc375-health-and-wellness/",
+        "https://www.excelsior.edu/catalog/courses/pol351-war-and-peace-after-the-cold-war/",
+        "https://www.excelsior.edu/costs-and-financing/undergraduate/",
+        "https://www.excelsior.edu/partner/sophia/",
+        "https://www.excelsior.edu/partner/straighterline/",
+        "https://www.excelsior.edu/partner/study-com/",
+        "https://www.excelsior.edu/policy/grade-scale-gpa-and-credit-application/",
+        "https://www.excelsior.edu/policy/transfer-credit-sources/",
+        "https://www.excelsior.edu/program/bachelor-of-science-in-business/",
+        "https://www.excelsior.edu/program/bachelor-of-science-online-liberal-arts-degree/",
+        "https://www.excelsior.edu/program/online-bs-in-psychology-degree/",
+        "https://www.excelsior.edu/transfer-guide/bachelor-of-science-in-business/",
+        "https://www.excelsior.edu/transfer-guide/bachelor-of-science-in-liberal-arts/",
+        "https://www.excelsior.edu/transfer-guide/bachelor-of-science-in-psychology/",
+        "https://www.excelsior.edu/wp-content/uploads/2018/01/Sophia_Excelsior-University-Course-Equivalency-03_2025.pdf",
+        "https://www.excelsior.edu/wp-content/uploads/2018/01/Straighterline-Course-Equivalency-12_2024.pdf",
+        "https://www.excelsior.edu/wp-content/uploads/2018/01/Study.com-Course-Equivalency-12_2024.pdf",
+        "https://www.excelsior.edu/wp-content/uploads/2026/11/Excelsior_University_Academic_Catalog_November_2026.pdf",
+        "https://www.sophia.org/online-courses/business/managerial-accounting/",
+        "https://www.sophia.org/online-courses/business/organizational-behavior/",
+        "https://www.sophia.org/online-courses/business/principles-of-marketing/",
+        "https://www.straighterline.com/online-college-courses/anatomy-physiology-i/",
+        "https://www.straighterline.com/online-college-courses/business-ethics/",
+        "https://www.straighterline.com/online-college-courses/business-law/",
+        "https://www.straighterline.com/online-college-courses/business-statistics/",
+        "https://www.straighterline.com/online-college-courses/college-algebra/",
+        "https://www.straighterline.com/online-college-courses/english-composition-i/",
+        "https://www.straighterline.com/online-college-courses/english-composition-ii/",
+        "https://www.straighterline.com/online-college-courses/financial-accounting/",
+        "https://www.straighterline.com/online-college-courses/general-chemistry-i/",
+        "https://www.straighterline.com/online-college-courses/general-physics-i/",
+        "https://www.straighterline.com/online-college-courses/introduction-to-biology/",
+        "https://www.straighterline.com/online-college-courses/introduction-to-psychology/",
+        "https://www.straighterline.com/online-college-courses/introduction-to-sociology/",
+        "https://www.straighterline.com/online-college-courses/introduction-to-statistics/",
+        "https://www.straighterline.com/online-college-courses/organizational-behavior/",
+        "https://www.straighterline.com/online-college-courses/quantitative-reasoning/",
+        "https://www.straighterline.com/online-college-courses/united-states-history-i/",
+        "https://www.straighterline.com/online-college-courses/united-states-history-ii/"
+      ],
+      "nextActions": [
+        {
+          "id": "monitor-sources",
+          "label": "Maintain the reviewed source versions and rerun academic validation after changes.",
+          "kind": "monitor-sources"
+        }
+      ],
+      "limitsAreNotCoursePlacements": true
+    },
+    {
       "id": "liberty-criminal-justice-residential",
       "parentId": null,
       "schoolId": "liberty",
@@ -89445,6 +89403,7 @@
       },
       "evidenceUrls": [
         "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf",
+        "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf#pages=29-56&columns=2",
         "https://catalog.liberty.edu/undergraduate/admission/expenses-financial-policy-online-program/",
         "https://catalog.liberty.edu/undergraduate/colleges-schools/applied-studies-academic-success/general-education-courses-online-programs/",
         "https://catalog.liberty.edu/undergraduate/colleges-schools/business/healthcare-administration-major-bs/healthcare-administration-online/",
@@ -89600,6 +89559,7 @@
       },
       "evidenceUrls": [
         "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf",
+        "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf#pages=29-56&columns=2",
         "https://catalog.liberty.edu/undergraduate/academic-support/academic-information-policies-online-program/",
         "https://catalog.liberty.edu/undergraduate/admission/expenses-financial-policy-online-program/",
         "https://catalog.liberty.edu/undergraduate/colleges-schools/applied-studies-academic-success/general-education-courses-online-programs/",
@@ -89774,6 +89734,7 @@
       },
       "evidenceUrls": [
         "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf",
+        "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf#pages=29-56&columns=2",
         "https://catalog.liberty.edu/undergraduate/academic-support/academic-information-policies-online-program/",
         "https://catalog.liberty.edu/undergraduate/admission/expenses-financial-policy-online-program/",
         "https://catalog.liberty.edu/undergraduate/colleges-schools/applied-studies-academic-success/general-education-courses-online-programs/",
@@ -89954,6 +89915,7 @@
       "evidenceUrls": [
         "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf",
         "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf#pages=210-211,1190,1230,1262-1263,1267,1318,1340&columns=2",
+        "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf#pages=29-56&columns=2",
         "https://catalog.liberty.edu/undergraduate/admission/expenses-financial-policy-online-program/",
         "https://catalog.liberty.edu/undergraduate/colleges-schools/applied-studies-academic-success/general-education-courses-online-programs/",
         "https://catalog.liberty.edu/undergraduate/colleges-schools/applied-studies-academic-success/general-education-courses-residential-programs/",
@@ -90112,6 +90074,7 @@
       },
       "evidenceUrls": [
         "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf",
+        "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf#pages=29-56&columns=2",
         "https://catalog.liberty.edu/undergraduate/academic-support/academic-information-policies-online-program/",
         "https://catalog.liberty.edu/undergraduate/admission/expenses-financial-policy-online-program/",
         "https://catalog.liberty.edu/undergraduate/colleges-schools/applied-studies-academic-success/general-education-courses-online-programs/",
@@ -90287,6 +90250,7 @@
       },
       "evidenceUrls": [
         "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf",
+        "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf#pages=29-56&columns=2",
         "https://catalog.liberty.edu/undergraduate/academic-support/academic-information-policies-online-program/",
         "https://catalog.liberty.edu/undergraduate/admission/expenses-financial-policy-online-program/",
         "https://catalog.liberty.edu/undergraduate/colleges-schools/applied-studies-academic-success/general-education-courses-online-programs/",
@@ -90463,6 +90427,7 @@
       },
       "evidenceUrls": [
         "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf",
+        "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf#pages=29-56&columns=2",
         "https://catalog.liberty.edu/undergraduate/academic-support/academic-information-policies-online-program/",
         "https://catalog.liberty.edu/undergraduate/admission/expenses-financial-policy-online-program/",
         "https://catalog.liberty.edu/undergraduate/colleges-schools/applied-studies-academic-success/general-education-courses-online-programs/",
@@ -90638,6 +90603,7 @@
       },
       "evidenceUrls": [
         "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf",
+        "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf#pages=29-56&columns=2",
         "https://catalog.liberty.edu/undergraduate/academic-support/academic-information-policies-online-program/",
         "https://catalog.liberty.edu/undergraduate/admission/expenses-financial-policy-online-program/",
         "https://catalog.liberty.edu/undergraduate/colleges-schools/applied-studies-academic-success/general-education-courses-online-programs/",
@@ -90814,6 +90780,7 @@
       },
       "evidenceUrls": [
         "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf",
+        "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf#pages=29-56&columns=2",
         "https://catalog.liberty.edu/undergraduate/academic-support/academic-information-policies-online-program/",
         "https://catalog.liberty.edu/undergraduate/admission/expenses-financial-policy-online-program/",
         "https://catalog.liberty.edu/undergraduate/colleges-schools/applied-studies-academic-success/general-education-courses-online-programs/",
@@ -90989,6 +90956,7 @@
       },
       "evidenceUrls": [
         "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf",
+        "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf#pages=29-56&columns=2",
         "https://catalog.liberty.edu/undergraduate/academic-support/academic-information-policies-online-program/",
         "https://catalog.liberty.edu/undergraduate/admission/expenses-financial-policy-online-program/",
         "https://catalog.liberty.edu/undergraduate/colleges-schools/applied-studies-academic-success/general-education-courses-online-programs/",
@@ -91165,6 +91133,7 @@
       },
       "evidenceUrls": [
         "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf",
+        "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf#pages=29-56&columns=2",
         "https://catalog.liberty.edu/undergraduate/academic-support/academic-information-policies-online-program/",
         "https://catalog.liberty.edu/undergraduate/admission/expenses-financial-policy-online-program/",
         "https://catalog.liberty.edu/undergraduate/colleges-schools/applied-studies-academic-success/general-education-courses-online-programs/",
@@ -91323,6 +91292,7 @@
       },
       "evidenceUrls": [
         "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf",
+        "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf#pages=29-56&columns=2",
         "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf#pages=42-56,526-527&columns=2",
         "https://catalog.liberty.edu/undergraduate/academic-support/academic-information-policies-resident-program/",
         "https://catalog.liberty.edu/undergraduate/admission/expenses-financial-policy-resident-program/",
@@ -115600,9 +115570,9 @@
   },
   "providerCoverage": {
     "schemaRevision": "provider-coverage-v1",
-    "revision": "provider-coverage-v1:d2a0e91f868a7ab52fba0a53401d51516e57e93432fc029666fed20e63c9f508",
-    "registryRevision": "academic-v1:f6a1ef19ff3a5ace2d692f2c2312ad9d4a5e6ddc08278e3b110c0c94b53f3e97",
-    "asOf": "2026-11-29",
+    "revision": "provider-coverage-v1:b4867d9b03b05669826dd188eee66f4c1d048eb32c3987f731ac34962403a7c4",
+    "registryRevision": "academic-v1:763d6e0f3d4d8dd6a894fd3aff53d96f0c1a922bfa0e94f154455de50c4f743b",
+    "asOf": "2026-12-01",
     "privateStudentRecordsIncluded": false,
     "runtimeAiCalls": 0,
     "publicationAllowed": false,
@@ -115623,9 +115593,9 @@
       "directoryOnlyProviders": 23,
       "providersWithReceivingClaims": 9,
       "providersWithInstitutionSourceBoundAwards": 6,
-      "providersUsedInReadyBaselines": 5,
+      "providersUsedInReadyBaselines": 6,
       "indexedIdentities": 566,
-      "publicationReadyPlans": 59
+      "publicationReadyPlans": 62
     },
     "providers": [
       {
@@ -116520,8 +116490,8 @@
         },
         "modelsWithOptions": 174,
         "modelsEnabledByDefault": 131,
-        "publicationReadyAlternativeModels": 51,
-        "publicationReadyBaselineModels": 49,
+        "publicationReadyAlternativeModels": 54,
+        "publicationReadyBaselineModels": 52,
         "assessment": {
           "knownIndexedIdentities": 90,
           "unknownIndexedIdentities": 72
@@ -116541,7 +116511,7 @@
         "directoryListed": true,
         "directoryStatus": "not-stated",
         "kind": "alternative-provider",
-        "stage": "receiving-claims-placed",
+        "stage": "used-in-ready-baseline",
         "indexedIdentities": 105,
         "sourceReviewedMappedIdentities": 19,
         "receivingClaims": {
@@ -116558,8 +116528,8 @@
         },
         "modelsWithOptions": 45,
         "modelsEnabledByDefault": 13,
-        "publicationReadyAlternativeModels": 32,
-        "publicationReadyBaselineModels": 0,
+        "publicationReadyAlternativeModels": 35,
+        "publicationReadyBaselineModels": 3,
         "assessment": {
           "knownIndexedIdentities": 19,
           "unknownIndexedIdentities": 86
@@ -116570,7 +116540,6 @@
           "completePriceGuaranteed": false
         },
         "gaps": [
-          "not-used-in-publication-ready-baseline",
           "no-current-provider-rate",
           "assessment-details-incomplete"
         ]
@@ -116598,8 +116567,8 @@
         },
         "modelsWithOptions": 60,
         "modelsEnabledByDefault": 19,
-        "publicationReadyAlternativeModels": 44,
-        "publicationReadyBaselineModels": 38,
+        "publicationReadyAlternativeModels": 47,
+        "publicationReadyBaselineModels": 41,
         "assessment": {
           "knownIndexedIdentities": 131,
           "unknownIndexedIdentities": 14
@@ -116951,9 +116920,9 @@
     "inputFingerprints": {
       "directory": "2537d14d77e9798c4f49734feba1633f017f4f08acc5ce42eb96cbfbeed16a94",
       "courseCatalogs": "81a2f737caee57397aa553a32bb1f33fbaeee249b4f3ab5524c5fa1973438067",
-      "models": "4c4ec67f705e55aa7555b946f097a7f82b2405e6bdcf540ba93a1bf16b20648b",
-      "publication": "bd79caacd6fd445c0c4d21896fb5c552154b60743841c6a4a6ad32b2d5c27fa6",
-      "baselines": "e9e33307c67fcae014b3c073094045b3063a207297cd324b2b08d86a71cb43cb",
+      "models": "589dafb89c94e6c9fdb7ae9d2c72ace030140e4dd13c4663b18d28f2aa10e4b1",
+      "publication": "0521b8bf329a926e96ce4a06c8e33710508a95f9ca51fcfd9d0e2adf2b1a41cb",
+      "baselines": "0d391f3eedff223576b2a76f39d25711860775ac577febfc9fc35a8922bf8f55",
       "rates": "fbc372400742b1f05999ed1f8ec55373ca16282f52529478f97884fb21358969",
       "assessment": "ac14cdc8e258aee79b3a9caca92b79109590e8ac81283dc9cf5646bc4d6995c6"
     }

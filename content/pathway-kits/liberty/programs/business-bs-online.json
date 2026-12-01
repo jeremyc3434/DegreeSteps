@@ -39,9 +39,33 @@
       "A 120-credit proposed allocation: 30 unique general-education credits, 15 foundations, 36 major-core credits, and 39 free-elective credits, including a separate 3-credit upper-level elective."
     ],
     "unresolved": [
-      "Confirm individual catalog eligibility, major-course residency allocation, course prerequisites, and written transfer evaluation.",
-      "Outside-course equivalencies must be sourced separately; a university requirement is not evidence that a particular accelerated course transfers.",
-      "State-specific online general-education requirements may differ; consult the applicable state degree completion plan.",
+      {
+        "id": "liberty-written-transfer-evaluation",
+        "owner": "student",
+        "status": "personal-task",
+        "sourceIds": [
+          "liberty-undergraduate-catalog-policies-2026-12-01"
+        ],
+        "message": "Send Liberty your official transcripts for its written transfer evaluation. That evaluation confirms your catalog, how outside credit counts toward the rule that 25% of your major must be taken through Liberty, and course prerequisites."
+      },
+      {
+        "id": "liberty-per-course-evidence",
+        "status": "resolved",
+        "resolution": "per-course-evidence",
+        "sourceIds": [
+          "liberty-undergraduate-catalog-policies-2026-12-01"
+        ],
+        "message": "Each outside course in this plan carries its own published or conditional match. A Liberty degree requirement on its own is never treated as proof that a particular outside course transfers."
+      },
+      {
+        "id": "liberty-state-degree-completion-plan",
+        "owner": "student",
+        "status": "personal-task",
+        "sourceIds": [
+          "liberty-undergraduate-catalog-policies-2026-12-01"
+        ],
+        "message": "If your state has its own general-education rules for online students, check Liberty’s degree completion plan for your state, and compare this plan with your Degree Completion Plan (DCP) audit once you enroll."
+      },
       {
         "id": "liberty-business-online-busi105-prerequisite-conflict-2026-11-19",
         "message": "DegreeSteps must resolve a published prerequisite and delivery conflict before recommending this online route: BUSI 301 requires BUSI 105, but the current catalog offers BUSI 105 residentially only. The reviewed Sophia and Study.com online guides publish no BUSI 105 or BUSI 301 award. An official online offering, approved substitution or exact eligible transfer award is still needed; no exemption is assumed.",

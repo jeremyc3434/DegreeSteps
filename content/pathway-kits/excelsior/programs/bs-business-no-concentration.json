@@ -104,11 +104,26 @@
       },
       "alternativeMaxCredits": {
         "value": null,
-        "status": "not-found",
+        "status": "no-separate-limit-published",
         "sourceIds": [
           "excelsior-transfer-credit-sources-policy"
         ],
-        "scope": "No separate ACE/NCCRS ceiling was found for this program; the overall 113-credit transfer ceiling still applies. An unknown cap is not treated as unlimited."
+        "quotes": [
+          {
+            "sourceId": "excelsior-transfer-credit-sources-policy",
+            "text": "Excelsior reserves the right to evaluate and accept or deny transfer credit for non-collegiate learning experiences that have been evaluated and recommended for college credit by the National College Credit Recommendation Service (NCCRS), the American Council on Education Learning Evaluations (ACE), and non-collegiate credit that appears on an official transcript from institutionally accredited schools."
+          },
+          {
+            "sourceId": "excelsior-transfer-credit-sources-policy",
+            "text": "Nursing Degree Programs: Credit from these sources will be accepted in a limited amount for students with an academic policy date on or after October 1, 2012."
+          },
+          {
+            "sourceId": "excelsior-transfer-credit-sources-policy",
+            "text": "Technology Degree Programs: Acceptance of credit earned from Advanced Placement (AP) examinations will not be limited. Other ACE and NCCRS evaluated credit will not apply to the following program requirements."
+          }
+        ],
+        "checkedOn": "2026-12-01",
+        "scope": "No separate ACE/NCCRS limit is published for this program; limits are listed only for nursing and technology programs. The overall 113-credit transfer limit still applies."
       }
     },
     "policySourceIds": [
@@ -289,11 +304,58 @@
       "No separate ACE/NCCRS (non-collegiate) credit ceiling was found for this program; it remains unknown rather than unlimited."
     ],
     "unresolved": [
-      "The 10-year transfer-credit time limit in Excelsior’s partner guides conflicts with the Grade Scale, GPA, and Credit Application policy statement that there is generally no time limit."
+      {
+        "id": "excelsior-transfer-time-limit",
+        "status": "resolved",
+        "resolution": "non-binding-for-plan",
+        "field": "transferTimeLimit",
+        "sourceIds": [
+          "excelsior-grade-credit-application-policy",
+          "excelsior-catalog-2026-11"
+        ],
+        "quotes": [
+          {
+            "sourceId": "excelsior-grade-credit-application-policy",
+            "text": "Generally, there is no time limit on the use of credit from approved sources of credit to satisfy the requirements of an Excelsior University degree program."
+          },
+          {
+            "sourceId": "excelsior-catalog-2026-11",
+            "text": "Generally, there is no time limit on the use of credit from approved sources of credit to satisfy the requirements of an Excelsior University degree program."
+          }
+        ],
+        "checkedOn": "2026-12-01",
+        "message": "Excelsior’s current policy says “there is no time limit” on credit from approved sources in general (its stated exception is the Information Literacy requirement). Some older partner guides mention a 10-year limit. Outside courses you take now for this plan are new, so neither reading changes this plan; credit you earned years ago is for Excelsior’s evaluation to decide."
+      }
     ],
     "pricingNotes": [
       "$510 per credit hour is the standard undergraduate tuition; Academic Services ($40 per credit hour) and Technology ($28 per course credit) fees are charged per Excelsior course credit, plus a one-time $125 graduation fee.",
       "Partner tuition ($460 per credit on the Sophia partnership page) requires partner eligibility and brings the 15-Excelsior-credit partnership rule."
+    ],
+    "policyReview": [
+      {
+        "field": "alternativeMaxCredits",
+        "status": "resolved",
+        "resolution": "no-separate-limit-published",
+        "sourceIds": [
+          "excelsior-transfer-credit-sources-policy"
+        ],
+        "quotes": [
+          {
+            "sourceId": "excelsior-transfer-credit-sources-policy",
+            "text": "Excelsior reserves the right to evaluate and accept or deny transfer credit for non-collegiate learning experiences that have been evaluated and recommended for college credit by the National College Credit Recommendation Service (NCCRS), the American Council on Education Learning Evaluations (ACE), and non-collegiate credit that appears on an official transcript from institutionally accredited schools."
+          },
+          {
+            "sourceId": "excelsior-transfer-credit-sources-policy",
+            "text": "Nursing Degree Programs: Credit from these sources will be accepted in a limited amount for students with an academic policy date on or after October 1, 2012."
+          },
+          {
+            "sourceId": "excelsior-transfer-credit-sources-policy",
+            "text": "Technology Degree Programs: Acceptance of credit earned from Advanced Placement (AP) examinations will not be limited. Other ACE and NCCRS evaluated credit will not apply to the following program requirements."
+          }
+        ],
+        "checkedOn": "2026-12-01",
+        "message": "Excelsior’s transfer-credit sources policy accepts ACE- and NCCRS-recommended credit and lists limits on it only for nursing and technology programs. No separate limit is published for this degree, so the plan applies the program’s overall limit of 113 transfer credits."
+      }
     ]
   },
   "requirements": [

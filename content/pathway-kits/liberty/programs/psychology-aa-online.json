@@ -38,9 +38,33 @@
       "Do not automatically remove RLGN 104 at 45 transfer credits or THEO 104 at 60 transfer credits. The source permits those waivers, but this ledger retains both courses until individual evaluation."
     ],
     "unresolved": [
-      "Confirm individual catalog eligibility, major-course residency allocation, course prerequisites, and written transfer evaluation.",
-      "Outside-course equivalencies must be sourced separately; a university requirement is not evidence that a particular accelerated course transfers.",
-      "State-specific online general-education requirements may differ; consult the applicable state degree completion plan.",
+      {
+        "id": "liberty-written-transfer-evaluation",
+        "owner": "student",
+        "status": "personal-task",
+        "sourceIds": [
+          "liberty-undergraduate-catalog-policies-2026-12-01"
+        ],
+        "message": "Send Liberty your official transcripts for its written transfer evaluation. That evaluation confirms your catalog, how outside credit counts toward the rule that 25% of your major must be taken through Liberty, and course prerequisites."
+      },
+      {
+        "id": "liberty-per-course-evidence",
+        "status": "resolved",
+        "resolution": "per-course-evidence",
+        "sourceIds": [
+          "liberty-undergraduate-catalog-policies-2026-12-01"
+        ],
+        "message": "Each outside course in this plan carries its own published or conditional match. A Liberty degree requirement on its own is never treated as proof that a particular outside course transfers."
+      },
+      {
+        "id": "liberty-state-degree-completion-plan",
+        "owner": "student",
+        "status": "personal-task",
+        "sourceIds": [
+          "liberty-undergraduate-catalog-policies-2026-12-01"
+        ],
+        "message": "If your state has its own general-education rules for online students, check Liberty’s degree completion plan for your state, and compare this plan with your Degree Completion Plan (DCP) audit once you enroll."
+      },
       {
         "id": "liberty-psychology-aa-online-specific-research-hold-2026-11-25",
         "message": "A 60-credit Psychology A.A. allocation retaining the three-credit UNIV 104 course has not been established. The published sequence totals 60–63 credits; this 60-credit scenario uses an individually approved zero-credit UNIV 104 determination. The catalog allows major foundational courses to overlap general education, but PSYC 101 is a major course here; it cannot replace the separate social-science requirement. No waiver or additional overlap is assumed.",

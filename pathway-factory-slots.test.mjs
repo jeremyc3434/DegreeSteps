@@ -19,7 +19,7 @@ test('slots split into course-sized choices in the school\'s own units; a remain
   assert.deepEqual(slotPieces(6,'semester'),[3,3]);assert.deepEqual(slotPieces(3,'semester'),[3]);assert.deepEqual(slotPieces(37,'semester'),[3,3,3,3,3,3,3,3,3,3,3,3,1]);
   assert.deepEqual(slotPieces(27,'quarter'),[4.5,4.5,4.5,4.5,4.5,4.5]);assert.deepEqual(slotPieces(2,'semester'),[2]);assert.deepEqual(slotPieces(15,'competency-unit'),[15]);
   assert.equal(slotUpperOnly('300+ level business elective'),true);assert.equal(slotUpperOnly('Upper-level business administration coursework (300 or above)'),true);
-  assert.equal(slotUpperOnly('Elective Requirements (lower-level 100-200 courses)'),false);assert.equal(slotUpperOnly('General Electives'),false);
+  assert.equal(slotUpperOnly('Advanced Marketing Courses (level 300-400 marketing courses)'),true);assert.equal(slotUpperOnly('Elective Requirements (lower-level 100-200 courses)'),false);assert.equal(slotUpperOnly('General Electives'),false);
 });
 
 test('the published kits verify with slots and slot placement rules',async()=>{

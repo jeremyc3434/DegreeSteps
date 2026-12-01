@@ -82,9 +82,33 @@
       "General-education electives are proposed course choices from the captured approved online list; any other listed course may be chosen."
     ],
     "unresolved": [
-      "Confirm individual catalog eligibility, major-course residency allocation, course prerequisites, and written transfer evaluation.",
-      "Outside-course equivalencies must be sourced separately; a university requirement is not evidence that a particular accelerated course transfers.",
-      "State-specific online general-education requirements may differ; consult the applicable state degree completion plan."
+      {
+        "id": "liberty-written-transfer-evaluation",
+        "owner": "student",
+        "status": "personal-task",
+        "sourceIds": [
+          "liberty-undergraduate-catalog-policies-2026-12-01"
+        ],
+        "message": "Send Liberty your official transcripts for its written transfer evaluation. That evaluation confirms your catalog, how outside credit counts toward the rule that 25% of your major must be taken through Liberty, and course prerequisites."
+      },
+      {
+        "id": "liberty-per-course-evidence",
+        "status": "resolved",
+        "resolution": "per-course-evidence",
+        "sourceIds": [
+          "liberty-undergraduate-catalog-policies-2026-12-01"
+        ],
+        "message": "Each outside course in this plan carries its own published or conditional match. A Liberty degree requirement on its own is never treated as proof that a particular outside course transfers."
+      },
+      {
+        "id": "liberty-state-degree-completion-plan",
+        "owner": "student",
+        "status": "personal-task",
+        "sourceIds": [
+          "liberty-undergraduate-catalog-policies-2026-12-01"
+        ],
+        "message": "If your state has its own general-education rules for online students, check Liberty’s degree completion plan for your state, and compare this plan with your Degree Completion Plan (DCP) audit once you enroll."
+      }
     ],
     "graduationRequirements": [
       {
@@ -207,7 +231,29 @@
         "scope": "25% of the major taken through Liberty University, as printed in this degree plan."
       }
     },
-    "evidenceCheckedOn": "2026-11-20"
+    "evidenceCheckedOn": "2026-11-20",
+    "policyReview": [
+      {
+        "field": "alternativeMaxCredits",
+        "status": "resolved",
+        "resolution": "no-separate-limit-published",
+        "sourceIds": [
+          "liberty-undergraduate-catalog-policies-2026-12-01"
+        ],
+        "quotes": [
+          {
+            "sourceId": "liberty-undergraduate-catalog-policies-2026-12-01",
+            "text": "Residency requirement: 25% of major and 25% of degree must be taken through Liberty University."
+          },
+          {
+            "sourceId": "liberty-undergraduate-catalog-policies-2026-12-01",
+            "text": "LU accepts courses from other online-course providers based on the American Council on Education (ACE) guide and the recommendations of qualified faculty members within the specific academic departments at Liberty University."
+          }
+        ],
+        "checkedOn": "2026-12-01",
+        "message": "Liberty’s current catalog publishes no separate limit on ACE-recommended or other alternative credit: it accepts courses from other online-course providers through the ACE guide and faculty review. Its limit is residency — 25% of the degree and 25% of the major must be taken through Liberty — and this plan applies that rule."
+      }
+    ]
   },
   "modelSourceIds": [
     "liberty-accounting-aa-online-2026-2027-captured",

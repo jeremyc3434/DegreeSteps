@@ -292,6 +292,12 @@ export function mappingFinding(model,requirement,option,{asOf}={}){
  return finding(model,'conditional-policy','conditional-award','The selected outside award has documented conditions that have not been cleared as enrollment-ready.',{...details,evidenceStrength:'conditional'});
 }
 
+/** Resolutions that rest on what a published source says (or does not say). Each needs its quote and a linked source. */
+export const EVIDENCE_RESOLUTIONS=Object.freeze(['no-separate-limit-published','non-binding-for-plan','published-current-catalog']);
+function quotedResolution(check,sources){
+ const quotes=list(check?.quotes),ids=list(check?.sourceIds);
+ return quotes.length>0&&bound(sources,ids)&&quotes.every(quote=>text(quote?.text)&&ids.includes(quote?.sourceId));
+}
 export function classifyModelFindings(model,{asOf,plan}={}){
  assertDate(asOf);
  const sources=sourceMap(model),items=[];
@@ -299,7 +305,13 @@ export function classifyModelFindings(model,{asOf,plan}={}){
  for(const input of [model?.policyReview,model?.unresolvedChecks]){
   const checks=Array.isArray(input)?input:plain(input)?Object.entries(input).map(([field,value])=>plain(value)?{field,...value}:{field,message:value}):typeof input==='string'?[input]:[];
   for(const check of checks){
-   if(check==null||check===false||check===true||plain(check)&&['verified','confirmed','resolved','not-applicable'].includes(check.status))continue;
+   if(check==null||check===false||check===true)continue;
+   if(plain(check)&&['verified','confirmed','resolved','not-applicable'].includes(check.status)){
+    // "No separate limit published", "doesn't affect this plan" and similar evidence-based resolutions count only
+    // when they carry the quote and a linked source that establish them.
+    if(!EVIDENCE_RESOLUTIONS.includes(check.resolution)||quotedResolution(check,sources))continue;
+    add('missing-research','policy-unresolved','This policy resolution needs the exact quote and a linked official source that establish it.',{field:check?.field||null,sourceIds:list(check?.sourceIds),resolution:check.resolution});continue;
+   }
    add('missing-research','policy-unresolved',typeof check==='string'?check:text(check?.message)||text(check?.notes)||'A degree-specific academic policy needs reviewed evidence.',{field:check?.field||null,sourceIds:list(check?.sourceIds),...(text(check?.question)?{question:text(check.question)}:{})});
   }
  }
@@ -307,7 +319,7 @@ export function classifyModelFindings(model,{asOf,plan}={}){
   const note=typeof input==='string'?{message:input}:plain(input)?input:{message:String(input)};
   const typedNotice=plain(input)&&input.kind==='degree-research-notice';
   if(!typedNotice&&!selectedNote(note,plan))continue;
-  if(!typedNotice&&note.status==='resolved'&&bound(sources,note.sourceIds))continue;
+  if(!typedNotice&&note.status==='resolved'&&bound(sources,note.sourceIds)&&(!EVIDENCE_RESOLUTIONS.includes(note.resolution)||quotedResolution(note,sources)))continue;
   if(!typedNotice&&note.appliesWhen==='transfer-waiver'&&!model.appliedTransferWaiver)continue;
   const message=text(note.message)||'A degree research item has not been classified.';
   const extra={field:note.field||null,requirementIds:list(note.requirementIds),optionIds:list(note.optionIds),sourceIds:list(note.sourceIds)};

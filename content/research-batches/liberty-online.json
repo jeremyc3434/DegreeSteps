@@ -9,7 +9,7 @@
   },
   "modality": "online",
   "inputAsOf": "2026-11-27",
-  "academicRegistryRevision": "academic-v1:f6a1ef19ff3a5ace2d692f2c2312ad9d4a5e6ddc08278e3b110c0c94b53f3e97",
+  "academicRegistryRevision": "academic-v1:763d6e0f3d4d8dd6a894fd3aff53d96f0c1a922bfa0e94f154455de50c4f743b",
   "scope": "All existing Liberty directory parents are included for delivery discovery. Only variants with explicit online modality and an exact program URL are counted as known online programs. Capturing a source does not verify its claims or publish a template.",
   "summary": {
     "directoryCandidates": 387,
@@ -126,6 +126,9 @@
         "curriculum-liberty-business-bs-online:mapping-scope:e610e45e775d5861",
         "curriculum-liberty-business-bs-online:mapping-scope:f950da89d40d5c47",
         "curriculum-liberty-business-bs-online:mapping-scope:fe8cc9c85edac894",
+        "curriculum-liberty-business-bs-online:personal-condition:00bfe9df101315e0",
+        "curriculum-liberty-business-bs-online:personal-condition:7392524a453db8d3",
+        "curriculum-liberty-business-bs-online:personal-condition:f07f02f4559673f7",
         "curriculum-liberty-business-bs-online:preapproval-required:26b1412cf3bffc98",
         "curriculum-liberty-business-bs-online:preapproval-required:375cb9ad07ea4dc7",
         "curriculum-liberty-business-bs-online:preapproval-required:4ad16bc1d62a8ffc",
@@ -187,18 +190,39 @@
         "curriculum-liberty-business-bs-online:provider-eligibility:f4eb2a8adc5a01e6",
         "curriculum-liberty-business-bs-online:provider-eligibility:f58c2bfdcda45014",
         "curriculum-liberty-business-bs-online:provider-eligibility:f869373bb4f63025",
-        "curriculum-liberty-business-bs-online:unresolved-research:04498ef2f4c60bde",
-        "curriculum-liberty-business-bs-online:unresolved-research:9118a290b511ab12",
-        "curriculum-liberty-business-bs-online:unresolved-research:adce285a63628a67",
         "curriculum-liberty-business-bs-online:unresolved-research:ceb2e51c0efb293d"
       ],
       "backlog": {
         "openPolicyFields": [],
         "unresolvedRequirementIds": [],
         "unclassifiedNotes": [
-          "Confirm individual catalog eligibility, major-course residency allocation, course prerequisites, and written transfer evaluation.",
-          "Outside-course equivalencies must be sourced separately; a university requirement is not evidence that a particular accelerated course transfers.",
-          "State-specific online general-education requirements may differ; consult the applicable state degree completion plan.",
+          {
+            "id": "liberty-written-transfer-evaluation",
+            "owner": "student",
+            "status": "personal-task",
+            "sourceIds": [
+              "liberty-undergraduate-catalog-policies-2026-12-01"
+            ],
+            "message": "Send Liberty your official transcripts for its written transfer evaluation. That evaluation confirms your catalog, how outside credit counts toward the rule that 25% of your major must be taken through Liberty, and course prerequisites."
+          },
+          {
+            "id": "liberty-per-course-evidence",
+            "status": "resolved",
+            "resolution": "per-course-evidence",
+            "sourceIds": [
+              "liberty-undergraduate-catalog-policies-2026-12-01"
+            ],
+            "message": "Each outside course in this plan carries its own published or conditional match. A Liberty degree requirement on its own is never treated as proof that a particular outside course transfers."
+          },
+          {
+            "id": "liberty-state-degree-completion-plan",
+            "owner": "student",
+            "status": "personal-task",
+            "sourceIds": [
+              "liberty-undergraduate-catalog-policies-2026-12-01"
+            ],
+            "message": "If your state has its own general-education rules for online students, check Liberty’s degree completion plan for your state, and compare this plan with your Degree Completion Plan (DCP) audit once you enroll."
+          },
           {
             "id": "liberty-business-online-busi105-prerequisite-conflict-2026-11-19",
             "message": "DegreeSteps must resolve a published prerequisite and delivery conflict before recommending this online route: BUSI 301 requires BUSI 105, but the current catalog offers BUSI 105 residentially only. The reviewed Sophia and Study.com online guides publish no BUSI 105 or BUSI 301 award. An official online offering, approved substitution or exact eligible transfer award is still needed; no exemption is assumed.",
@@ -207,6 +231,22 @@
             "field": "prerequisites",
             "sourceIds": [
               "liberty-undergraduate-catalog-online-policy-2026-2027-reviewed-2026-11-18"
+            ]
+          },
+          {
+            "id": "liberty-future-course-request",
+            "kind": "school-preapproval",
+            "message": "Once you are a Liberty student, submit a Future Course Request before you register for any outside course in this plan. Liberty’s catalog says: “Prior to registering for any course at another institution, students must submit a Future Course Request to guarantee transferability.”",
+            "owner": "student",
+            "status": "personal-task",
+            "sourceIds": [
+              "liberty-undergraduate-catalog-policies-2026-12-01"
+            ],
+            "quotes": [
+              {
+                "sourceId": "liberty-undergraduate-catalog-policies-2026-12-01",
+                "text": "Prior to registering for any course at another institution, students must submit a Future Course Request to guarantee transferability."
+              }
             ]
           }
         ]
@@ -320,6 +360,7 @@
         "curriculum-liberty-history-bs-online:mapping-scope:f89064ecd79dbece",
         "curriculum-liberty-history-bs-online:mapping-scope:fb968ba07646317b",
         "curriculum-liberty-history-bs-online:personal-condition:67da6c3d9b3b4fb4",
+        "curriculum-liberty-history-bs-online:personal-condition:7392524a453db8d3",
         "curriculum-liberty-history-bs-online:personal-condition:7ecb051a0f930a63",
         "curriculum-liberty-history-bs-online:preapproval-required:4ad16bc1d62a8ffc",
         "curriculum-liberty-history-bs-online:preapproval-required:d96ab8b15dcc7ee6",
@@ -809,6 +850,22 @@
               "liberty-history-catalog-review-2026-11-24",
               "liberty-history-policy-review-2026-11-24"
             ]
+          },
+          {
+            "id": "liberty-future-course-request",
+            "kind": "school-preapproval",
+            "message": "Once you are a Liberty student, submit a Future Course Request before you register for any outside course in this plan. Liberty’s catalog says: “Prior to registering for any course at another institution, students must submit a Future Course Request to guarantee transferability.”",
+            "owner": "student",
+            "status": "personal-task",
+            "sourceIds": [
+              "liberty-undergraduate-catalog-policies-2026-12-01"
+            ],
+            "quotes": [
+              {
+                "sourceId": "liberty-undergraduate-catalog-policies-2026-12-01",
+                "text": "Prior to registering for any course at another institution, students must submit a Future Course Request to guarantee transferability."
+              }
+            ]
           }
         ]
       }
@@ -846,21 +903,45 @@
         "curriculum-liberty-business-aa-online:conditional-award:30283b59e8593156",
         "curriculum-liberty-business-aa-online:conditional-award:c53b99cc4320110b",
         "curriculum-liberty-business-aa-online:conditional-award:f7f0a6568b81963f",
+        "curriculum-liberty-business-aa-online:personal-condition:00bfe9df101315e0",
+        "curriculum-liberty-business-aa-online:personal-condition:7392524a453db8d3",
+        "curriculum-liberty-business-aa-online:personal-condition:f07f02f4559673f7",
         "curriculum-liberty-business-aa-online:preapproval-required:4ad16bc1d62a8ffc",
         "curriculum-liberty-business-aa-online:preapproval-required:7c1222fb44f12a46",
         "curriculum-liberty-business-aa-online:preapproval-required:a8fbc4cb138fa3c9",
-        "curriculum-liberty-business-aa-online:unresolved-research:04498ef2f4c60bde",
-        "curriculum-liberty-business-aa-online:unresolved-research:50a05ab28db3b4ba",
-        "curriculum-liberty-business-aa-online:unresolved-research:9118a290b511ab12",
-        "curriculum-liberty-business-aa-online:unresolved-research:adce285a63628a67"
+        "curriculum-liberty-business-aa-online:unresolved-research:50a05ab28db3b4ba"
       ],
       "backlog": {
         "openPolicyFields": [],
         "unresolvedRequirementIds": [],
         "unclassifiedNotes": [
-          "Confirm individual catalog eligibility, major-course residency allocation, course prerequisites, and written transfer evaluation.",
-          "Outside-course equivalencies must be sourced separately; a university requirement is not evidence that a particular accelerated course transfers.",
-          "State-specific online general-education requirements may differ; consult the applicable state degree completion plan.",
+          {
+            "id": "liberty-written-transfer-evaluation",
+            "owner": "student",
+            "status": "personal-task",
+            "sourceIds": [
+              "liberty-undergraduate-catalog-policies-2026-12-01"
+            ],
+            "message": "Send Liberty your official transcripts for its written transfer evaluation. That evaluation confirms your catalog, how outside credit counts toward the rule that 25% of your major must be taken through Liberty, and course prerequisites."
+          },
+          {
+            "id": "liberty-per-course-evidence",
+            "status": "resolved",
+            "resolution": "per-course-evidence",
+            "sourceIds": [
+              "liberty-undergraduate-catalog-policies-2026-12-01"
+            ],
+            "message": "Each outside course in this plan carries its own published or conditional match. A Liberty degree requirement on its own is never treated as proof that a particular outside course transfers."
+          },
+          {
+            "id": "liberty-state-degree-completion-plan",
+            "owner": "student",
+            "status": "personal-task",
+            "sourceIds": [
+              "liberty-undergraduate-catalog-policies-2026-12-01"
+            ],
+            "message": "If your state has its own general-education rules for online students, check Liberty’s degree completion plan for your state, and compare this plan with your Degree Completion Plan (DCP) audit once you enroll."
+          },
           {
             "id": "liberty-business-aa-online-specific-research-hold-2026-11-25",
             "message": "DegreeSteps must resolve the same published prerequisite and delivery conflict for this Business A.A. online route: required BUSI 301 has BUSI 105 as its prerequisite, and the current catalog offers BUSI 105 residentially only. An official online offering, approved substitution or exact eligible transfer award is still needed; no exemption is assumed.",
@@ -869,6 +950,22 @@
             "field": "prerequisites",
             "sourceIds": [
               "liberty-business-aa-online-specific-research-hold-2026-11-25"
+            ]
+          },
+          {
+            "id": "liberty-future-course-request",
+            "kind": "school-preapproval",
+            "message": "Once you are a Liberty student, submit a Future Course Request before you register for any outside course in this plan. Liberty’s catalog says: “Prior to registering for any course at another institution, students must submit a Future Course Request to guarantee transferability.”",
+            "owner": "student",
+            "status": "personal-task",
+            "sourceIds": [
+              "liberty-undergraduate-catalog-policies-2026-12-01"
+            ],
+            "quotes": [
+              {
+                "sourceId": "liberty-undergraduate-catalog-policies-2026-12-01",
+                "text": "Prior to registering for any course at another institution, students must submit a Future Course Request to guarantee transferability."
+              }
             ]
           }
         ]
@@ -1159,7 +1256,6 @@
         "curriculum-bellevue-bachelor-of-science-in-accounting:mapping-evidence:d2607509485f3de1",
         "curriculum-bellevue-bachelor-of-science-in-accounting:mapping-evidence:d45feca18e769fbc",
         "curriculum-bellevue-bachelor-of-science-in-accounting:mapping-evidence:ee9aa3574fe644ea",
-        "curriculum-bellevue-bachelor-of-science-in-accounting:policy-unresolved:c07a5378ba32403d",
         "curriculum-bellevue-bachelor-of-science-in-healthcare-management:mapping-evidence:044c693e14f3fe96",
         "curriculum-bellevue-bachelor-of-science-in-healthcare-management:mapping-evidence:238c7eeb211ee4e6",
         "curriculum-bellevue-bachelor-of-science-in-healthcare-management:mapping-evidence:33c907c9926cdab7",
@@ -1178,7 +1274,6 @@
         "curriculum-bellevue-bachelor-of-science-in-healthcare-management:mapping-evidence:d45fa560c1e7b8e4",
         "curriculum-bellevue-bachelor-of-science-in-healthcare-management:mapping-evidence:eeffe72dded0bd90",
         "curriculum-bellevue-bachelor-of-science-in-healthcare-management:mapping-evidence:fb148b2fb300cea5",
-        "curriculum-bellevue-bachelor-of-science-in-healthcare-management:policy-unresolved:c07a5378ba32403d",
         "curriculum-bellevue-bachelor-of-science-in-management-information-systems:mapping-evidence:06a02e778d10007a",
         "curriculum-bellevue-bachelor-of-science-in-management-information-systems:mapping-evidence:0baa875cc49d9e9c",
         "curriculum-bellevue-bachelor-of-science-in-management-information-systems:mapping-evidence:15b74ccd4d7fc137",
@@ -1197,7 +1292,6 @@
         "curriculum-bellevue-bachelor-of-science-in-management-information-systems:mapping-evidence:db15ba3397bb92cc",
         "curriculum-bellevue-bachelor-of-science-in-management-information-systems:mapping-evidence:e08670ed5a9efa6f",
         "curriculum-bellevue-bachelor-of-science-in-management-information-systems:mapping-evidence:e5508934bd7c6341",
-        "curriculum-bellevue-bachelor-of-science-in-management-information-systems:policy-unresolved:c07a5378ba32403d",
         "curriculum-bellevue-bachelor-of-science-in-project-management:mapping-evidence:0015c0a0a0351b3f",
         "curriculum-bellevue-bachelor-of-science-in-project-management:mapping-evidence:0327bc7e157cc319",
         "curriculum-bellevue-bachelor-of-science-in-project-management:mapping-evidence:291a56dc03823cd3",
@@ -1216,7 +1310,6 @@
         "curriculum-bellevue-bachelor-of-science-in-project-management:mapping-evidence:e08c3ccc8e39252d",
         "curriculum-bellevue-bachelor-of-science-in-project-management:mapping-evidence:e4621fd4b482ec15",
         "curriculum-bellevue-bachelor-of-science-in-project-management:mapping-evidence:f40c70401cbe9600",
-        "curriculum-bellevue-bachelor-of-science-in-project-management:policy-unresolved:c07a5378ba32403d",
         "curriculum-bellevue-bachelor-of-science-marketing:mapping-evidence:1b0886e7cb1c9ae9",
         "curriculum-bellevue-bachelor-of-science-marketing:mapping-evidence:1e6ebdc025af3cc4",
         "curriculum-bellevue-bachelor-of-science-marketing:mapping-evidence:2898f4923d872525",
@@ -1235,7 +1328,6 @@
         "curriculum-bellevue-bachelor-of-science-marketing:mapping-evidence:e0ba1e8021aadd69",
         "curriculum-bellevue-bachelor-of-science-marketing:mapping-evidence:e38cac75c873483c",
         "curriculum-bellevue-bachelor-of-science-marketing:mapping-evidence:e8ae0adf5c312e41",
-        "curriculum-bellevue-bachelor-of-science-marketing:policy-unresolved:c07a5378ba32403d",
         "curriculum-bellevue-communication-studies:mapping-evidence:049ec857d487d67f",
         "curriculum-bellevue-communication-studies:mapping-evidence:25b27cfad99cd28e",
         "curriculum-bellevue-communication-studies:mapping-evidence:2b004942b390b237",
@@ -1254,7 +1346,6 @@
         "curriculum-bellevue-communication-studies:mapping-evidence:eddfaff176bd6e55",
         "curriculum-bellevue-communication-studies:mapping-evidence:ef1a5f6ce1ced051",
         "curriculum-bellevue-communication-studies:mapping-evidence:fd7e514b12e3f3fa",
-        "curriculum-bellevue-communication-studies:policy-unresolved:c07a5378ba32403d",
         "curriculum-bellevue-emergency-management:mapping-evidence:05159e8500824563",
         "curriculum-bellevue-emergency-management:mapping-evidence:0cf6f4d09764cf41",
         "curriculum-bellevue-emergency-management:mapping-evidence:2c935824ff3c5268",
@@ -1273,7 +1364,6 @@
         "curriculum-bellevue-emergency-management:mapping-evidence:e4e3c4bba3add7b6",
         "curriculum-bellevue-emergency-management:mapping-evidence:e69089499e663330",
         "curriculum-bellevue-emergency-management:mapping-evidence:f001eeed46bb502d",
-        "curriculum-bellevue-emergency-management:policy-unresolved:c07a5378ba32403d",
         "curriculum-bellevue-online-bachelor-s-degree-of-information-technology:mapping-evidence:022bc53b89cb5722",
         "curriculum-bellevue-online-bachelor-s-degree-of-information-technology:mapping-evidence:1f8a869f3e56ac2d",
         "curriculum-bellevue-online-bachelor-s-degree-of-information-technology:mapping-evidence:204e097050509fed",
@@ -1292,7 +1382,6 @@
         "curriculum-bellevue-online-bachelor-s-degree-of-information-technology:mapping-evidence:cf1b6b660f5f2404",
         "curriculum-bellevue-online-bachelor-s-degree-of-information-technology:mapping-evidence:e25adc2106272f21",
         "curriculum-bellevue-online-bachelor-s-degree-of-information-technology:mapping-evidence:e6b0d8a469617ca7",
-        "curriculum-bellevue-online-bachelor-s-degree-of-information-technology:policy-unresolved:c07a5378ba32403d",
         "curriculum-bellevue-online-bachelor-s-degree-of-management:mapping-evidence:0880dea4450bd8bb",
         "curriculum-bellevue-online-bachelor-s-degree-of-management:mapping-evidence:0d34a01f6baa2833",
         "curriculum-bellevue-online-bachelor-s-degree-of-management:mapping-evidence:15a4c5429b07e413",
@@ -1311,7 +1400,6 @@
         "curriculum-bellevue-online-bachelor-s-degree-of-management:mapping-evidence:a96a633365b1efd9",
         "curriculum-bellevue-online-bachelor-s-degree-of-management:mapping-evidence:d0a7ad2d9117561f",
         "curriculum-bellevue-online-bachelor-s-degree-of-management:mapping-evidence:e383ca69abc97789",
-        "curriculum-bellevue-online-bachelor-s-degree-of-management:policy-unresolved:c07a5378ba32403d",
         "curriculum-champlain-associate-of-science-in-accounting:conditional-award:16dfc576964599b2",
         "curriculum-champlain-associate-of-science-in-accounting:conditional-award:279415fe1dc92b46",
         "curriculum-champlain-associate-of-science-in-accounting:conditional-award:59dba90697b2bffa",
@@ -1575,7 +1663,7 @@
         "curriculum-champlain-integrated-studies:mapping-evidence:d3202bc0abf7971a",
         "curriculum-champlain-integrated-studies:mapping-evidence:e4635a77fc2e28d4",
         "curriculum-champlain-integrated-studies:mapping-evidence:f8fc3ac535e114df",
-        "curriculum-champlain-integrated-studies:policy-unresolved:3b536ca765641d07",
+        "curriculum-champlain-integrated-studies:policy-unresolved:0c8bd23002bdaa94",
         "curriculum-champlain-management-information-systems:conditional-award:1c6f08f8f4709a6c",
         "curriculum-champlain-management-information-systems:conditional-award:446452c49019c444",
         "curriculum-champlain-management-information-systems:conditional-award:475e3de4705cb991",
@@ -1627,7 +1715,6 @@
         "curriculum-champlain-marketing-and-communication:mapping-evidence:de4270f505957486",
         "curriculum-champlain-marketing-and-communication:mapping-evidence:ec6e4fffe308f7af",
         "curriculum-champlain-marketing-and-communication:mapping-evidence:f1d35a06fa423683",
-        "curriculum-champlain-marketing-and-communication:policy-unresolved:16caf8f80ec1c24e",
         "curriculum-champlain-marketing-management:conditional-award:43ea1685a586f018",
         "curriculum-champlain-marketing-management:conditional-award:6f261273159ea384",
         "curriculum-champlain-marketing-management:mapping-evidence:0f8d7a9c94500bea",
@@ -1649,7 +1736,6 @@
         "curriculum-champlain-marketing-management:mapping-evidence:9b66816d5f44b424",
         "curriculum-champlain-marketing-management:mapping-evidence:a88f18fd8257c586",
         "curriculum-champlain-marketing-management:mapping-evidence:cf7470050f1a97a4",
-        "curriculum-champlain-marketing-management:policy-unresolved:16caf8f80ec1c24e",
         "curriculum-champlain-sociology-bachelor-of-arts:conditional-award:51f604cff6335654",
         "curriculum-champlain-sociology-bachelor-of-arts:conditional-award:73fbb10d185dfa62",
         "curriculum-champlain-sociology-bachelor-of-arts:conditional-award:9239e398ede05081",
@@ -1765,7 +1851,7 @@
         "curriculum-columbia-southern-b-s-accounting:mapping-evidence:e20be270cc7748b1",
         "curriculum-columbia-southern-b-s-accounting:mapping-evidence:ec35739d0fc5c3e7",
         "curriculum-columbia-southern-b-s-accounting:mapping-evidence:fafbb3a46c5df178",
-        "curriculum-columbia-southern-b-s-accounting:policy-unresolved:9eeec75d3a36426a",
+        "curriculum-columbia-southern-b-s-accounting:personal-condition:2915438379e56c4c",
         "curriculum-columbia-southern-b-s-business-administration:conditional-award:2d872942b7577494",
         "curriculum-columbia-southern-b-s-business-administration:conditional-award:4fed9635a4f88d66",
         "curriculum-columbia-southern-b-s-business-administration:conditional-award:7ce657e3421f7de0",
@@ -1787,7 +1873,7 @@
         "curriculum-columbia-southern-b-s-business-administration:mapping-evidence:b80b71cd73a69bcd",
         "curriculum-columbia-southern-b-s-business-administration:mapping-evidence:e30c82237b584f33",
         "curriculum-columbia-southern-b-s-business-administration:mapping-evidence:f147a16b3fe956e8",
-        "curriculum-columbia-southern-b-s-business-administration:policy-unresolved:68d67ab114acb806",
+        "curriculum-columbia-southern-b-s-business-administration:personal-condition:d8cabfb7664993f5",
         "curriculum-columbia-southern-b-s-communication:conditional-award:42c1dc96d84a9378",
         "curriculum-columbia-southern-b-s-communication:conditional-award:5b7985a08812484d",
         "curriculum-columbia-southern-b-s-communication:conditional-award:dd93b3aedbff9244",
@@ -1799,7 +1885,7 @@
         "curriculum-columbia-southern-b-s-communication:mapping-evidence:8058b30d116810f9",
         "curriculum-columbia-southern-b-s-communication:mapping-evidence:9a2905af05572967",
         "curriculum-columbia-southern-b-s-communication:mapping-evidence:e72bc22055c6345c",
-        "curriculum-columbia-southern-b-s-communication:policy-unresolved:28d39e4261e48396",
+        "curriculum-columbia-southern-b-s-communication:personal-condition:677e0b5f6e76e521",
         "curriculum-columbia-southern-b-s-criminal-justice-administration:mapping-evidence:12f93d6b54c7de56",
         "curriculum-columbia-southern-b-s-criminal-justice-administration:mapping-evidence:15148d60a539d02a",
         "curriculum-columbia-southern-b-s-criminal-justice-administration:mapping-evidence:16b0b00be8faabfd",
@@ -1813,7 +1899,7 @@
         "curriculum-columbia-southern-b-s-criminal-justice-administration:mapping-evidence:d471fe30cfcfa89a",
         "curriculum-columbia-southern-b-s-criminal-justice-administration:mapping-evidence:d832a498b78cc05c",
         "curriculum-columbia-southern-b-s-criminal-justice-administration:mapping-evidence:dec0069e8249b8d0",
-        "curriculum-columbia-southern-b-s-criminal-justice-administration:policy-unresolved:c6c87ddb1084238a",
+        "curriculum-columbia-southern-b-s-criminal-justice-administration:personal-condition:d5afafc4415fd69f",
         "curriculum-columbia-southern-b-s-emergency-management:conditional-award:a218622ad0cc69c4",
         "curriculum-columbia-southern-b-s-emergency-management:conditional-award:cf9b01ee16dd9663",
         "curriculum-columbia-southern-b-s-emergency-management:mapping-evidence:042fef21548a5b3a",
@@ -1830,7 +1916,7 @@
         "curriculum-columbia-southern-b-s-emergency-management:mapping-evidence:cfab8a2e5db3778a",
         "curriculum-columbia-southern-b-s-emergency-management:mapping-evidence:ed186d2426046466",
         "curriculum-columbia-southern-b-s-emergency-management:mapping-evidence:f41920315c5494ce",
-        "curriculum-columbia-southern-b-s-emergency-management:policy-unresolved:787e1b6cfa70fbb8",
+        "curriculum-columbia-southern-b-s-emergency-management:personal-condition:3245aa500e33726b",
         "curriculum-columbia-southern-b-s-fire-administration:mapping-evidence:184866ac6d3d911c",
         "curriculum-columbia-southern-b-s-fire-administration:mapping-evidence:188d0e313283b8ea",
         "curriculum-columbia-southern-b-s-fire-administration:mapping-evidence:1f5a00739683c29b",
@@ -1845,7 +1931,7 @@
         "curriculum-columbia-southern-b-s-fire-administration:mapping-evidence:b846722c549c51f3",
         "curriculum-columbia-southern-b-s-fire-administration:mapping-evidence:e6c343dc9a081f01",
         "curriculum-columbia-southern-b-s-fire-administration:mapping-evidence:edc4fa33acf43b24",
-        "curriculum-columbia-southern-b-s-fire-administration:policy-unresolved:3deab10b7d6427ef",
+        "curriculum-columbia-southern-b-s-fire-administration:personal-condition:041e7a674eef9329",
         "curriculum-columbia-southern-b-s-health-care-administration:mapping-evidence:02576924e4ec9efb",
         "curriculum-columbia-southern-b-s-health-care-administration:mapping-evidence:025bbe9f96e04510",
         "curriculum-columbia-southern-b-s-health-care-administration:mapping-evidence:1efba5a9517a9d01",
@@ -1860,7 +1946,7 @@
         "curriculum-columbia-southern-b-s-health-care-administration:mapping-evidence:bf7f887d0e131eba",
         "curriculum-columbia-southern-b-s-health-care-administration:mapping-evidence:d8031bfc671e57b1",
         "curriculum-columbia-southern-b-s-health-care-administration:mapping-evidence:f69f75161026a163",
-        "curriculum-columbia-southern-b-s-health-care-administration:policy-unresolved:f8e0b1f4c862a68f",
+        "curriculum-columbia-southern-b-s-health-care-administration:personal-condition:3ee53fadf3879f6c",
         "curriculum-columbia-southern-b-s-homeland-security:mapping-evidence:16b5e0ea77a39bf8",
         "curriculum-columbia-southern-b-s-homeland-security:mapping-evidence:2bc7780940f3a29e",
         "curriculum-columbia-southern-b-s-homeland-security:mapping-evidence:48a38966697a98e6",
@@ -1874,7 +1960,7 @@
         "curriculum-columbia-southern-b-s-homeland-security:mapping-evidence:c185a0ad171638c6",
         "curriculum-columbia-southern-b-s-homeland-security:mapping-evidence:ce7c2986cc4ca6ae",
         "curriculum-columbia-southern-b-s-homeland-security:mapping-evidence:d5b67a99dbcac2bc",
-        "curriculum-columbia-southern-b-s-homeland-security:policy-unresolved:6619ab82b9f33b13",
+        "curriculum-columbia-southern-b-s-homeland-security:personal-condition:18687ecf1adf41ad",
         "curriculum-columbia-southern-b-s-human-resource-management:conditional-award:853fe58ea91b3b05",
         "curriculum-columbia-southern-b-s-human-resource-management:conditional-award:9dc7cccdf9446ad6",
         "curriculum-columbia-southern-b-s-human-resource-management:mapping-evidence:20840ce3bf555373",
@@ -1891,7 +1977,7 @@
         "curriculum-columbia-southern-b-s-human-resource-management:mapping-evidence:dd53b1cc1afb7f0c",
         "curriculum-columbia-southern-b-s-human-resource-management:mapping-evidence:e148e2aa2da9440d",
         "curriculum-columbia-southern-b-s-human-resource-management:mapping-evidence:e29d827cf1e1ae66",
-        "curriculum-columbia-southern-b-s-human-resource-management:policy-unresolved:5df1211d09a5b8cc",
+        "curriculum-columbia-southern-b-s-human-resource-management:personal-condition:2cbc034f9d79e000",
         "curriculum-columbia-southern-b-s-information-systems-and-cyber-security:conditional-award:bda093fdce4a6578",
         "curriculum-columbia-southern-b-s-information-systems-and-cyber-security:mapping-evidence:075a188e639369f9",
         "curriculum-columbia-southern-b-s-information-systems-and-cyber-security:mapping-evidence:0c17f81190c4a828",
@@ -1907,7 +1993,7 @@
         "curriculum-columbia-southern-b-s-information-systems-and-cyber-security:mapping-evidence:cdae943505617e41",
         "curriculum-columbia-southern-b-s-information-systems-and-cyber-security:mapping-evidence:e94fc84a9dc55959",
         "curriculum-columbia-southern-b-s-information-systems-and-cyber-security:mapping-evidence:ff089b3c7c0cea63",
-        "curriculum-columbia-southern-b-s-information-systems-and-cyber-security:policy-unresolved:8c49dad5b8b2700b",
+        "curriculum-columbia-southern-b-s-information-systems-and-cyber-security:personal-condition:47608c3f5d0b266f",
         "curriculum-columbia-southern-b-s-information-technology:conditional-award:664667efe59084cb",
         "curriculum-columbia-southern-b-s-information-technology:mapping-evidence:0da76677e89ca194",
         "curriculum-columbia-southern-b-s-information-technology:mapping-evidence:1918eb41f27c32cd",
@@ -1923,7 +2009,7 @@
         "curriculum-columbia-southern-b-s-information-technology:mapping-evidence:d0477936cd7417a0",
         "curriculum-columbia-southern-b-s-information-technology:mapping-evidence:d23c6944380fea19",
         "curriculum-columbia-southern-b-s-information-technology:mapping-evidence:efeede4f7a3a50d9",
-        "curriculum-columbia-southern-b-s-information-technology:policy-unresolved:91c7136c79a68253",
+        "curriculum-columbia-southern-b-s-information-technology:personal-condition:e891beae74d9a1c6",
         "curriculum-columbia-southern-b-s-occupational-safety-and-health:mapping-evidence:0919b799cd3308df",
         "curriculum-columbia-southern-b-s-occupational-safety-and-health:mapping-evidence:1e80bfb56132d97d",
         "curriculum-columbia-southern-b-s-occupational-safety-and-health:mapping-evidence:461646527e6dc107",
@@ -1934,7 +2020,7 @@
         "curriculum-columbia-southern-b-s-occupational-safety-and-health:mapping-evidence:a4aad71c66a5d6f3",
         "curriculum-columbia-southern-b-s-occupational-safety-and-health:mapping-evidence:ec48013ba43bcb1e",
         "curriculum-columbia-southern-b-s-occupational-safety-and-health:mapping-evidence:f9995e734f0ff579",
-        "curriculum-columbia-southern-b-s-occupational-safety-and-health:policy-unresolved:63ec9b667082c6db",
+        "curriculum-columbia-southern-b-s-occupational-safety-and-health:personal-condition:01672d59009b898c",
         "curriculum-columbia-southern-b-s-organizational-leadership:mapping-evidence:057a1a2424fcc18a",
         "curriculum-columbia-southern-b-s-organizational-leadership:mapping-evidence:07fd1a500ed2ac55",
         "curriculum-columbia-southern-b-s-organizational-leadership:mapping-evidence:2128df4111990625",
@@ -1948,7 +2034,7 @@
         "curriculum-columbia-southern-b-s-organizational-leadership:mapping-evidence:c3563ecf642309ca",
         "curriculum-columbia-southern-b-s-organizational-leadership:mapping-evidence:d6e4f25dfea1b870",
         "curriculum-columbia-southern-b-s-organizational-leadership:mapping-evidence:f8f4598db5c908bf",
-        "curriculum-columbia-southern-b-s-organizational-leadership:policy-unresolved:35eb82a3659a5b05",
+        "curriculum-columbia-southern-b-s-organizational-leadership:personal-condition:b3a78c86fcb760ff",
         "curriculum-columbia-southern-b-s-psychology:mapping-evidence:45775db4157a49e9",
         "curriculum-columbia-southern-b-s-psychology:mapping-evidence:4876a0702a62d799",
         "curriculum-columbia-southern-b-s-psychology:mapping-evidence:526f59b113a22ee5",
@@ -1958,21 +2044,14 @@
         "curriculum-columbia-southern-b-s-psychology:mapping-evidence:c0255d28758f3355",
         "curriculum-columbia-southern-b-s-psychology:mapping-evidence:cf9ac8d36e810113",
         "curriculum-columbia-southern-b-s-psychology:mapping-evidence:d0eed496b1360aa6",
-        "curriculum-columbia-southern-b-s-psychology:policy-unresolved:3f7517451fe11300",
-        "curriculum-excelsior-bs-business-no-concentration:policy-unresolved:7918d0dc87d15b2d",
-        "curriculum-excelsior-bs-business-no-concentration:unresolved-research:0145c403a95c49a5",
-        "curriculum-excelsior-bs-liberal-arts-no-concentration:policy-unresolved:7918d0dc87d15b2d",
-        "curriculum-excelsior-bs-liberal-arts-no-concentration:unresolved-research:0145c403a95c49a5",
-        "curriculum-excelsior-bs-psychology:policy-unresolved:7918d0dc87d15b2d",
-        "curriculum-excelsior-bs-psychology:unresolved-research:0145c403a95c49a5",
+        "curriculum-columbia-southern-b-s-psychology:personal-condition:592df90fefa6e0c1",
         "curriculum-liberty-accounting-aa-online:conditional-award:09f531c148e11a69",
         "curriculum-liberty-accounting-aa-online:conditional-award:ee4d16e688310e78",
         "curriculum-liberty-accounting-aa-online:conditional-award:f7f0a6568b81963f",
-        "curriculum-liberty-accounting-aa-online:policy-unresolved:7918d0dc87d15b2d",
+        "curriculum-liberty-accounting-aa-online:personal-condition:00bfe9df101315e0",
+        "curriculum-liberty-accounting-aa-online:personal-condition:7392524a453db8d3",
+        "curriculum-liberty-accounting-aa-online:personal-condition:f07f02f4559673f7",
         "curriculum-liberty-accounting-aa-online:preapproval-required:4ad16bc1d62a8ffc",
-        "curriculum-liberty-accounting-aa-online:unresolved-research:04498ef2f4c60bde",
-        "curriculum-liberty-accounting-aa-online:unresolved-research:9118a290b511ab12",
-        "curriculum-liberty-accounting-aa-online:unresolved-research:adce285a63628a67",
         "curriculum-liberty-accounting-bs-online:conditional-award:0ddc64b8416502e3",
         "curriculum-liberty-accounting-bs-online:conditional-award:12c19d1b142caa57",
         "curriculum-liberty-accounting-bs-online:conditional-award:2a8568d31e7686cc",
@@ -2023,6 +2102,9 @@
         "curriculum-liberty-accounting-bs-online:mapping-scope:e4c701d29f4d8ec1",
         "curriculum-liberty-accounting-bs-online:mapping-scope:f9f4be8b7cbd9eca",
         "curriculum-liberty-accounting-bs-online:mapping-scope:fceb24010b58c909",
+        "curriculum-liberty-accounting-bs-online:personal-condition:00bfe9df101315e0",
+        "curriculum-liberty-accounting-bs-online:personal-condition:7392524a453db8d3",
+        "curriculum-liberty-accounting-bs-online:personal-condition:f07f02f4559673f7",
         "curriculum-liberty-accounting-bs-online:preapproval-required:26b1412cf3bffc98",
         "curriculum-liberty-accounting-bs-online:preapproval-required:375cb9ad07ea4dc7",
         "curriculum-liberty-accounting-bs-online:preapproval-required:4ad16bc1d62a8ffc",
@@ -2084,9 +2166,6 @@
         "curriculum-liberty-accounting-bs-online:provider-eligibility:f45434082ff962e9",
         "curriculum-liberty-accounting-bs-online:provider-eligibility:fa6287ac653b9098",
         "curriculum-liberty-accounting-bs-online:provider-eligibility:ff753be85f7a8bbf",
-        "curriculum-liberty-accounting-bs-online:unresolved-research:04498ef2f4c60bde",
-        "curriculum-liberty-accounting-bs-online:unresolved-research:9118a290b511ab12",
-        "curriculum-liberty-accounting-bs-online:unresolved-research:adce285a63628a67",
         "curriculum-liberty-accounting-bs-residential:conditional-award:010c3f0b7b7c27eb",
         "curriculum-liberty-accounting-bs-residential:conditional-award:04626f59d02a8075",
         "curriculum-liberty-accounting-bs-residential:conditional-award:0d09d710fcb3e515",
@@ -2213,7 +2292,7 @@
         "curriculum-liberty-accounting-bs-residential:mapping-scope:f87c8e078317ab65",
         "curriculum-liberty-accounting-bs-residential:mapping-scope:fd66e9d741ae5c3d",
         "curriculum-liberty-accounting-bs-residential:personal-condition:6b3752a5b558d7c7",
-        "curriculum-liberty-accounting-bs-residential:policy-unresolved:7918d0dc87d15b2d",
+        "curriculum-liberty-accounting-bs-residential:personal-condition:7392524a453db8d3",
         "curriculum-liberty-accounting-bs-residential:preapproval-required:26b1412cf3bffc98",
         "curriculum-liberty-accounting-bs-residential:preapproval-required:375cb9ad07ea4dc7",
         "curriculum-liberty-accounting-bs-residential:preapproval-required:5fe9db1e06914532",
@@ -2223,7 +2302,6 @@
         "curriculum-liberty-accounting-bs-residential:preapproval-required:a8fbc4cb138fa3c9",
         "curriculum-liberty-accounting-bs-residential:preapproval-required:d870b28b0df2f221",
         "curriculum-liberty-accounting-bs-residential:preapproval-required:f20b4d7157aa403c",
-        "curriculum-liberty-accounting-bs-residential:unresolved-research:9118a290b511ab12",
         "curriculum-liberty-accounting-bs-residential:unresolved-research:d67f30a7e7e082ac",
         "curriculum-liberty-apologetics-aa-online:conditional-award:09f531c148e11a69",
         "curriculum-liberty-apologetics-aa-online:conditional-award:132822991c0d6ece",
@@ -2236,25 +2314,24 @@
         "curriculum-liberty-apologetics-aa-online:conditional-award:ee4d16e688310e78",
         "curriculum-liberty-apologetics-aa-online:mapping-scope:58f94b33d7250061",
         "curriculum-liberty-apologetics-aa-online:mapping-scope:cecb8fd7dad93a62",
-        "curriculum-liberty-apologetics-aa-online:policy-unresolved:7918d0dc87d15b2d",
+        "curriculum-liberty-apologetics-aa-online:personal-condition:00bfe9df101315e0",
+        "curriculum-liberty-apologetics-aa-online:personal-condition:7392524a453db8d3",
+        "curriculum-liberty-apologetics-aa-online:personal-condition:f07f02f4559673f7",
         "curriculum-liberty-apologetics-aa-online:preapproval-required:5fe9db1e06914532",
         "curriculum-liberty-apologetics-aa-online:preapproval-required:6e64566b993d242a",
         "curriculum-liberty-apologetics-aa-online:preapproval-required:799089ec978a1e73",
         "curriculum-liberty-apologetics-aa-online:preapproval-required:9b12bfe9d7b150ca",
         "curriculum-liberty-apologetics-aa-online:preapproval-required:d870b28b0df2f221",
-        "curriculum-liberty-apologetics-aa-online:unresolved-research:04498ef2f4c60bde",
-        "curriculum-liberty-apologetics-aa-online:unresolved-research:9118a290b511ab12",
-        "curriculum-liberty-apologetics-aa-online:unresolved-research:adce285a63628a67",
         "curriculum-liberty-business-aa-online:conditional-award:30283b59e8593156",
         "curriculum-liberty-business-aa-online:conditional-award:c53b99cc4320110b",
         "curriculum-liberty-business-aa-online:conditional-award:f7f0a6568b81963f",
+        "curriculum-liberty-business-aa-online:personal-condition:00bfe9df101315e0",
+        "curriculum-liberty-business-aa-online:personal-condition:7392524a453db8d3",
+        "curriculum-liberty-business-aa-online:personal-condition:f07f02f4559673f7",
         "curriculum-liberty-business-aa-online:preapproval-required:4ad16bc1d62a8ffc",
         "curriculum-liberty-business-aa-online:preapproval-required:7c1222fb44f12a46",
         "curriculum-liberty-business-aa-online:preapproval-required:a8fbc4cb138fa3c9",
-        "curriculum-liberty-business-aa-online:unresolved-research:04498ef2f4c60bde",
         "curriculum-liberty-business-aa-online:unresolved-research:50a05ab28db3b4ba",
-        "curriculum-liberty-business-aa-online:unresolved-research:9118a290b511ab12",
-        "curriculum-liberty-business-aa-online:unresolved-research:adce285a63628a67",
         "curriculum-liberty-business-bs-online:conditional-award:0a16b7344973ca9c",
         "curriculum-liberty-business-bs-online:conditional-award:10ba75911bdf2f0f",
         "curriculum-liberty-business-bs-online:conditional-award:12c19d1b142caa57",
@@ -2304,6 +2381,9 @@
         "curriculum-liberty-business-bs-online:mapping-scope:e610e45e775d5861",
         "curriculum-liberty-business-bs-online:mapping-scope:f950da89d40d5c47",
         "curriculum-liberty-business-bs-online:mapping-scope:fe8cc9c85edac894",
+        "curriculum-liberty-business-bs-online:personal-condition:00bfe9df101315e0",
+        "curriculum-liberty-business-bs-online:personal-condition:7392524a453db8d3",
+        "curriculum-liberty-business-bs-online:personal-condition:f07f02f4559673f7",
         "curriculum-liberty-business-bs-online:preapproval-required:26b1412cf3bffc98",
         "curriculum-liberty-business-bs-online:preapproval-required:375cb9ad07ea4dc7",
         "curriculum-liberty-business-bs-online:preapproval-required:4ad16bc1d62a8ffc",
@@ -2365,9 +2445,6 @@
         "curriculum-liberty-business-bs-online:provider-eligibility:f4eb2a8adc5a01e6",
         "curriculum-liberty-business-bs-online:provider-eligibility:f58c2bfdcda45014",
         "curriculum-liberty-business-bs-online:provider-eligibility:f869373bb4f63025",
-        "curriculum-liberty-business-bs-online:unresolved-research:04498ef2f4c60bde",
-        "curriculum-liberty-business-bs-online:unresolved-research:9118a290b511ab12",
-        "curriculum-liberty-business-bs-online:unresolved-research:adce285a63628a67",
         "curriculum-liberty-business-bs-online:unresolved-research:ceb2e51c0efb293d",
         "curriculum-liberty-computer-science-general-residential:conditional-award:132822991c0d6ece",
         "curriculum-liberty-computer-science-general-residential:conditional-award:340b987106b1222e",
@@ -2376,14 +2453,13 @@
         "curriculum-liberty-computer-science-general-residential:conditional-award:c9db1efb11561fd6",
         "curriculum-liberty-computer-science-general-residential:mapping-scope:afc5573dabd0882d",
         "curriculum-liberty-computer-science-general-residential:mapping-scope:b2420593f6152de3",
-        "curriculum-liberty-computer-science-general-residential:policy-unresolved:7918d0dc87d15b2d",
+        "curriculum-liberty-computer-science-general-residential:personal-condition:7392524a453db8d3",
+        "curriculum-liberty-computer-science-general-residential:personal-condition:f07f02f4559673f7",
         "curriculum-liberty-computer-science-general-residential:preapproval-required:5fe9db1e06914532",
         "curriculum-liberty-computer-science-general-residential:preapproval-required:6e64566b993d242a",
         "curriculum-liberty-computer-science-general-residential:preapproval-required:799089ec978a1e73",
         "curriculum-liberty-computer-science-general-residential:preapproval-required:9b12bfe9d7b150ca",
         "curriculum-liberty-computer-science-general-residential:preapproval-required:d870b28b0df2f221",
-        "curriculum-liberty-computer-science-general-residential:unresolved-research:9118a290b511ab12",
-        "curriculum-liberty-computer-science-general-residential:unresolved-research:adce285a63628a67",
         "curriculum-liberty-criminal-justice-aa-online:conditional-award:09f531c148e11a69",
         "curriculum-liberty-criminal-justice-aa-online:conditional-award:1ab54923f4f09ebc",
         "curriculum-liberty-criminal-justice-aa-online:conditional-award:888345c44dfd1d5e",
@@ -2399,11 +2475,10 @@
         "curriculum-liberty-criminal-justice-aa-online:mapping-scope:cecb8fd7dad93a62",
         "curriculum-liberty-criminal-justice-aa-online:mapping-scope:ed373cf731333313",
         "curriculum-liberty-criminal-justice-aa-online:mapping-scope:f5b33fa620445c94",
-        "curriculum-liberty-criminal-justice-aa-online:policy-unresolved:7918d0dc87d15b2d",
+        "curriculum-liberty-criminal-justice-aa-online:personal-condition:00bfe9df101315e0",
+        "curriculum-liberty-criminal-justice-aa-online:personal-condition:7392524a453db8d3",
+        "curriculum-liberty-criminal-justice-aa-online:personal-condition:f07f02f4559673f7",
         "curriculum-liberty-criminal-justice-aa-online:preapproval-required:4ad16bc1d62a8ffc",
-        "curriculum-liberty-criminal-justice-aa-online:unresolved-research:04498ef2f4c60bde",
-        "curriculum-liberty-criminal-justice-aa-online:unresolved-research:9118a290b511ab12",
-        "curriculum-liberty-criminal-justice-aa-online:unresolved-research:adce285a63628a67",
         "curriculum-liberty-healthcare-administration-bs-online:conditional-award:04626f59d02a8075",
         "curriculum-liberty-healthcare-administration-bs-online:conditional-award:0660542fbc5ea083",
         "curriculum-liberty-healthcare-administration-bs-online:conditional-award:191e1c47e65356d4",
@@ -2444,6 +2519,7 @@
         "curriculum-liberty-healthcare-administration-bs-online:mapping-scope:fa6e414a3c589730",
         "curriculum-liberty-healthcare-administration-bs-online:optional-research:a8fdcb0eb3adff5d",
         "curriculum-liberty-healthcare-administration-bs-online:personal-condition:43c6935375f6cd59",
+        "curriculum-liberty-healthcare-administration-bs-online:personal-condition:7392524a453db8d3",
         "curriculum-liberty-healthcare-administration-bs-online:personal-condition:ecd8066a32373a7d",
         "curriculum-liberty-healthcare-administration-bs-online:preapproval-required:26b1412cf3bffc98",
         "curriculum-liberty-healthcare-administration-bs-online:preapproval-required:4ad16bc1d62a8ffc",
@@ -2541,6 +2617,7 @@
         "curriculum-liberty-history-bs-online:mapping-scope:f89064ecd79dbece",
         "curriculum-liberty-history-bs-online:mapping-scope:fb968ba07646317b",
         "curriculum-liberty-history-bs-online:personal-condition:67da6c3d9b3b4fb4",
+        "curriculum-liberty-history-bs-online:personal-condition:7392524a453db8d3",
         "curriculum-liberty-history-bs-online:personal-condition:7ecb051a0f930a63",
         "curriculum-liberty-history-bs-online:preapproval-required:4ad16bc1d62a8ffc",
         "curriculum-liberty-history-bs-online:preapproval-required:d96ab8b15dcc7ee6",
@@ -3054,6 +3131,7 @@
         "curriculum-liberty-human-services-bs-online:mapping-scope:fceb24010b58c909",
         "curriculum-liberty-human-services-bs-online:optional-research:1997c07fdf579421",
         "curriculum-liberty-human-services-bs-online:personal-condition:095f4499cdd5b008",
+        "curriculum-liberty-human-services-bs-online:personal-condition:7392524a453db8d3",
         "curriculum-liberty-human-services-bs-online:personal-condition:a49d3cae43b55ddf",
         "curriculum-liberty-human-services-bs-online:personal-condition:f83285c47abb7f07",
         "curriculum-liberty-human-services-bs-online:preapproval-required:0f1cb6bb797e5382",
@@ -3215,17 +3293,18 @@
         "curriculum-liberty-interdisciplinary-aa-online:mapping-scope:f7a705a407e73737",
         "curriculum-liberty-interdisciplinary-aa-online:mapping-scope:f7b4e1f5f5ed590a",
         "curriculum-liberty-interdisciplinary-aa-online:mapping-scope:fff9893d370a648c",
+        "curriculum-liberty-interdisciplinary-aa-online:personal-condition:7392524a453db8d3",
         "curriculum-liberty-interdisciplinary-aa-online:personal-condition:cd3321a1d31aaf4f",
         "curriculum-liberty-interdisciplinary-aa-online:personal-condition:da441fefdd8d123e",
         "curriculum-liberty-interdisciplinary-aa-online:preapproval-required:4ad16bc1d62a8ffc",
         "curriculum-liberty-interdisciplinary-aa-online:preapproval-required:74df0bb33811df7b",
         "curriculum-liberty-psychology-aa-online:conditional-award:5c6cb3af9da5e134",
         "curriculum-liberty-psychology-aa-online:conditional-award:f7f0a6568b81963f",
+        "curriculum-liberty-psychology-aa-online:personal-condition:00bfe9df101315e0",
+        "curriculum-liberty-psychology-aa-online:personal-condition:7392524a453db8d3",
+        "curriculum-liberty-psychology-aa-online:personal-condition:f07f02f4559673f7",
         "curriculum-liberty-psychology-aa-online:preapproval-required:4ad16bc1d62a8ffc",
         "curriculum-liberty-psychology-aa-online:provider-eligibility:e548d3b1443517c2",
-        "curriculum-liberty-psychology-aa-online:unresolved-research:04498ef2f4c60bde",
-        "curriculum-liberty-psychology-aa-online:unresolved-research:9118a290b511ab12",
-        "curriculum-liberty-psychology-aa-online:unresolved-research:adce285a63628a67",
         "curriculum-liberty-psychology-aa-online:unresolved-research:d9f5a3d2c7d253dd",
         "curriculum-liberty-psychology-addictions-online:conditional-award:0e703af53c1c6017",
         "curriculum-liberty-psychology-addictions-online:conditional-award:123d2a20dbb6c369",
@@ -3275,6 +3354,7 @@
         "curriculum-liberty-psychology-addictions-online:optional-research:f91011e49296f6d5",
         "curriculum-liberty-psychology-addictions-online:personal-condition:213234bc05c18530",
         "curriculum-liberty-psychology-addictions-online:personal-condition:35c30efce8515273",
+        "curriculum-liberty-psychology-addictions-online:personal-condition:7392524a453db8d3",
         "curriculum-liberty-psychology-addictions-online:preapproval-required:4ad16bc1d62a8ffc",
         "curriculum-liberty-psychology-addictions-online:preapproval-required:d6dbf3886317dcbd",
         "curriculum-liberty-psychology-addictions-online:provider-eligibility:018904d60f6640b6",
@@ -3369,6 +3449,7 @@
         "curriculum-liberty-psychology-bs-online:mapping-scope:fc6b2742eaffad38",
         "curriculum-liberty-psychology-bs-online:optional-research:bab271361f603ae8",
         "curriculum-liberty-psychology-bs-online:personal-condition:518430ef09dc4915",
+        "curriculum-liberty-psychology-bs-online:personal-condition:7392524a453db8d3",
         "curriculum-liberty-psychology-bs-online:personal-condition:9ecdeba9ae57dfba",
         "curriculum-liberty-psychology-bs-online:personal-condition:b2470f07414ba98d",
         "curriculum-liberty-psychology-bs-online:personal-condition:dba75b4eca8de0ac",
@@ -3541,6 +3622,7 @@
         "curriculum-liberty-psychology-bs-residential:mapping-scope:ff1fd25e2716144b",
         "curriculum-liberty-psychology-bs-residential:mapping-scope:ffca5254961834bd",
         "curriculum-liberty-psychology-bs-residential:personal-condition:61060def85679145",
+        "curriculum-liberty-psychology-bs-residential:personal-condition:7392524a453db8d3",
         "curriculum-liberty-psychology-bs-residential:personal-condition:9ae43cfb387abeba",
         "curriculum-liberty-psychology-bs-residential:preapproval-required:33c82d1b288a8ad3",
         "curriculum-liberty-psychology-bs-residential:preapproval-required:5fe9db1e06914532",
@@ -3584,6 +3666,7 @@
         "curriculum-liberty-psychology-christian-counseling-online:mapping-scope:f751780eac44d2fb",
         "curriculum-liberty-psychology-christian-counseling-online:personal-condition:06b8deeeb45d4c30",
         "curriculum-liberty-psychology-christian-counseling-online:personal-condition:2e2eb644c4c2405e",
+        "curriculum-liberty-psychology-christian-counseling-online:personal-condition:7392524a453db8d3",
         "curriculum-liberty-psychology-christian-counseling-online:preapproval-required:0d976e5374309376",
         "curriculum-liberty-psychology-christian-counseling-online:preapproval-required:88007fffdee09d84",
         "curriculum-liberty-psychology-christian-counseling-online:provider-eligibility:031b3fb9293f5bae",
@@ -3670,6 +3753,7 @@
         "curriculum-liberty-psychology-criminal-psychology-online:mapping-scope:f853a76866d54f17",
         "curriculum-liberty-psychology-criminal-psychology-online:mapping-scope:f96b2e66b24f7287",
         "curriculum-liberty-psychology-criminal-psychology-online:personal-condition:49e99fb25bc5aca5",
+        "curriculum-liberty-psychology-criminal-psychology-online:personal-condition:7392524a453db8d3",
         "curriculum-liberty-psychology-criminal-psychology-online:personal-condition:85e812b72af86b3d",
         "curriculum-liberty-psychology-criminal-psychology-online:preapproval-required:1d1632f8ac6f13df",
         "curriculum-liberty-psychology-criminal-psychology-online:preapproval-required:5a5a0771b83f0701",
@@ -3756,6 +3840,7 @@
         "curriculum-liberty-psychology-crisis-counseling-online:mapping-scope:e7ac1186815f3159",
         "curriculum-liberty-psychology-crisis-counseling-online:mapping-scope:eee12c995636abe8",
         "curriculum-liberty-psychology-crisis-counseling-online:personal-condition:634c017c1c1a1f53",
+        "curriculum-liberty-psychology-crisis-counseling-online:personal-condition:7392524a453db8d3",
         "curriculum-liberty-psychology-crisis-counseling-online:personal-condition:f47009289cbad926",
         "curriculum-liberty-psychology-crisis-counseling-online:preapproval-required:e78a28ffb025e491",
         "curriculum-liberty-psychology-crisis-counseling-online:preapproval-required:f16d8baba7b56b7b",
@@ -3843,6 +3928,7 @@
         "curriculum-liberty-psychology-developmental-psychology-online:mapping-scope:d80ad619b767b18b",
         "curriculum-liberty-psychology-developmental-psychology-online:mapping-scope:f354db84e017d846",
         "curriculum-liberty-psychology-developmental-psychology-online:personal-condition:633462359081e960",
+        "curriculum-liberty-psychology-developmental-psychology-online:personal-condition:7392524a453db8d3",
         "curriculum-liberty-psychology-developmental-psychology-online:personal-condition:fb1ef2e7dc6bcb2a",
         "curriculum-liberty-psychology-developmental-psychology-online:preapproval-required:36ca709d839d1189",
         "curriculum-liberty-psychology-developmental-psychology-online:preapproval-required:4da7a89eeaaf5ef3",
@@ -3929,6 +4015,7 @@
         "curriculum-liberty-psychology-military-resilience-online:mapping-scope:e8ee75115666a9b8",
         "curriculum-liberty-psychology-military-resilience-online:mapping-scope:f79a6a9cb9f03e47",
         "curriculum-liberty-psychology-military-resilience-online:mapping-scope:fb8683f42e08da1d",
+        "curriculum-liberty-psychology-military-resilience-online:personal-condition:7392524a453db8d3",
         "curriculum-liberty-psychology-military-resilience-online:personal-condition:9bc516ed4f763de9",
         "curriculum-liberty-psychology-military-resilience-online:personal-condition:e9a241b0624026db",
         "curriculum-liberty-psychology-military-resilience-online:preapproval-required:80146e6d3a35aab3",
@@ -3996,15 +4083,14 @@
         "curriculum-liberty-religion-aa-online:conditional-award:ee4d16e688310e78",
         "curriculum-liberty-religion-aa-online:mapping-scope:58f94b33d7250061",
         "curriculum-liberty-religion-aa-online:mapping-scope:cecb8fd7dad93a62",
-        "curriculum-liberty-religion-aa-online:policy-unresolved:7918d0dc87d15b2d",
+        "curriculum-liberty-religion-aa-online:personal-condition:00bfe9df101315e0",
+        "curriculum-liberty-religion-aa-online:personal-condition:7392524a453db8d3",
+        "curriculum-liberty-religion-aa-online:personal-condition:f07f02f4559673f7",
         "curriculum-liberty-religion-aa-online:preapproval-required:5fe9db1e06914532",
         "curriculum-liberty-religion-aa-online:preapproval-required:6e64566b993d242a",
         "curriculum-liberty-religion-aa-online:preapproval-required:799089ec978a1e73",
         "curriculum-liberty-religion-aa-online:preapproval-required:9b12bfe9d7b150ca",
         "curriculum-liberty-religion-aa-online:preapproval-required:d870b28b0df2f221",
-        "curriculum-liberty-religion-aa-online:unresolved-research:04498ef2f4c60bde",
-        "curriculum-liberty-religion-aa-online:unresolved-research:9118a290b511ab12",
-        "curriculum-liberty-religion-aa-online:unresolved-research:adce285a63628a67",
         "curriculum-odu-95aa066744a33cad:policy-unresolved:081821afe8603f98",
         "curriculum-odu-95aa066744a33cad:policy-unresolved:2d553eeeb0e743c5",
         "curriculum-odu-95aa066744a33cad:policy-unresolved:7986fbd5d52c0fb0",
@@ -4267,6 +4353,7 @@
         "curriculum-strayer-associate-in-arts-in-accounting:mapping-evidence:6865028a1abb757f",
         "curriculum-strayer-associate-in-arts-in-accounting:mapping-evidence:d8783ff8b2bbcea8",
         "curriculum-strayer-associate-in-arts-in-accounting:mapping-evidence:e39451e7238a6c12",
+        "curriculum-strayer-associate-in-arts-in-accounting:personal-condition:e17c02f22a2fbcc2",
         "curriculum-strayer-associate-in-arts-in-business-administration:conditional-award:008080ec26e827e5",
         "curriculum-strayer-associate-in-arts-in-business-administration:conditional-award:034e13ed41f29f7a",
         "curriculum-strayer-associate-in-arts-in-business-administration:conditional-award:16435ab99cec0df8",
@@ -4279,9 +4366,11 @@
         "curriculum-strayer-associate-in-arts-in-business-administration:mapping-evidence:462e843581c84130",
         "curriculum-strayer-associate-in-arts-in-business-administration:mapping-evidence:6992eee7b44de657",
         "curriculum-strayer-associate-in-arts-in-business-administration:mapping-evidence:b38447e890e520ba",
+        "curriculum-strayer-associate-in-arts-in-business-administration:personal-condition:e17c02f22a2fbcc2",
         "curriculum-strayer-associate-in-arts-in-information-technology:conditional-award:2f2b24db2310cde6",
         "curriculum-strayer-associate-in-arts-in-information-technology:conditional-award:42a50a3abafef330",
         "curriculum-strayer-associate-in-arts-in-information-technology:conditional-award:8778436d6ab8f9df",
+        "curriculum-strayer-associate-in-arts-in-information-technology:personal-condition:e17c02f22a2fbcc2",
         "curriculum-strayer-bachelor-of-business-administration:conditional-award:0b6bbbd55accadd8",
         "curriculum-strayer-bachelor-of-business-administration:conditional-award:13e3895ea0f20424",
         "curriculum-strayer-bachelor-of-business-administration:conditional-award:52caee4ae3543eae",
@@ -4295,6 +4384,7 @@
         "curriculum-strayer-bachelor-of-business-administration:mapping-evidence:1706805afa282f88",
         "curriculum-strayer-bachelor-of-business-administration:mapping-evidence:4febfb2ae40c4cae",
         "curriculum-strayer-bachelor-of-business-administration:mapping-evidence:b0db6f48da269aa8",
+        "curriculum-strayer-bachelor-of-business-administration:personal-condition:e17c02f22a2fbcc2",
         "curriculum-strayer-bachelor-of-science-in-accounting:conditional-award:12bebe631977b2e0",
         "curriculum-strayer-bachelor-of-science-in-accounting:conditional-award:1d75f3586de3e555",
         "curriculum-strayer-bachelor-of-science-in-accounting:conditional-award:2a615825569bfaa7",
@@ -4306,6 +4396,7 @@
         "curriculum-strayer-bachelor-of-science-in-accounting:mapping-evidence:2b3ea3d190256391",
         "curriculum-strayer-bachelor-of-science-in-accounting:mapping-evidence:5a9fa650fb3f387c",
         "curriculum-strayer-bachelor-of-science-in-accounting:mapping-evidence:5d513fd6c08c0a57",
+        "curriculum-strayer-bachelor-of-science-in-accounting:personal-condition:e17c02f22a2fbcc2",
         "curriculum-strayer-bachelor-of-science-in-criminal-justice:conditional-award:658f97a3752a791e",
         "curriculum-strayer-bachelor-of-science-in-criminal-justice:conditional-award:74b9c29d245922ba",
         "curriculum-strayer-bachelor-of-science-in-criminal-justice:conditional-award:bdefdec24036401a",
@@ -4314,6 +4405,7 @@
         "curriculum-strayer-bachelor-of-science-in-criminal-justice:mapping-evidence:8ea35932323c7cec",
         "curriculum-strayer-bachelor-of-science-in-criminal-justice:mapping-evidence:9d4c4e4457053993",
         "curriculum-strayer-bachelor-of-science-in-criminal-justice:mapping-evidence:deef2fc727d1148d",
+        "curriculum-strayer-bachelor-of-science-in-criminal-justice:personal-condition:e17c02f22a2fbcc2",
         "curriculum-strayer-bachelor-of-science-in-information-technology:conditional-award:3ce0bc41c7ae369e",
         "curriculum-strayer-bachelor-of-science-in-information-technology:conditional-award:4b4ab9c35f00f183",
         "curriculum-strayer-bachelor-of-science-in-information-technology:conditional-award:8cbe073f6157c6f8",
@@ -4323,6 +4415,7 @@
         "curriculum-strayer-bachelor-of-science-in-information-technology:mapping-evidence:6763c7a747abd2af",
         "curriculum-strayer-bachelor-of-science-in-information-technology:mapping-evidence:d3fa26874828e2a6",
         "curriculum-strayer-bachelor-of-science-in-information-technology:mapping-evidence:fb158cc79374424b",
+        "curriculum-strayer-bachelor-of-science-in-information-technology:personal-condition:e17c02f22a2fbcc2",
         "curriculum-strayer-health-services-administration:conditional-award:5c309fc1b13b98e8",
         "curriculum-strayer-health-services-administration:conditional-award:6c94c80dd3a3cbdb",
         "curriculum-strayer-health-services-administration:conditional-award:70ad04f0361b5280",
@@ -4331,6 +4424,7 @@
         "curriculum-strayer-health-services-administration:mapping-evidence:795fcb000ae3c928",
         "curriculum-strayer-health-services-administration:mapping-evidence:b537c2a3377650f6",
         "curriculum-strayer-health-services-administration:mapping-evidence:e220bc2aec6d51ec",
+        "curriculum-strayer-health-services-administration:personal-condition:e17c02f22a2fbcc2",
         "curriculum-tesu-ba-english:conditional-award:0200882e88c577cb",
         "curriculum-tesu-ba-english:conditional-award:03d96b469ce3d45d",
         "curriculum-tesu-ba-english:conditional-award:05b004596d30dd6b",
@@ -6012,7 +6106,6 @@
         "curriculum-umgc-bachelor-of-arts-in-history:mapping-evidence:d6b9d6c3dfb73cbe",
         "curriculum-umgc-bachelor-of-arts-in-history:mapping-evidence:de624541f73db6a8",
         "curriculum-umgc-bachelor-of-arts-in-history:mapping-evidence:f8207142a76ff7a1",
-        "curriculum-umgc-bachelor-of-arts-in-history:policy-unresolved:61e1db46d92b575e",
         "curriculum-umgc-bachelor-of-science-in-accounting:conditional-award:0ca792459b202d3d",
         "curriculum-umgc-bachelor-of-science-in-accounting:conditional-award:441400e816ed7e47",
         "curriculum-umgc-bachelor-of-science-in-accounting:conditional-award:449cf701cb677f3f",
@@ -6227,7 +6320,6 @@
         "curriculum-umgc-bachelor-of-science-in-social-science:mapping-evidence:c114a56632b780f8",
         "curriculum-umgc-bachelor-of-science-in-social-science:mapping-evidence:c3f34bd39d20ab7d",
         "curriculum-umgc-bachelor-of-science-in-social-science:mapping-evidence:ea44cec8d9311f63",
-        "curriculum-umgc-bachelor-of-science-in-social-science:policy-unresolved:61e1db46d92b575e",
         "curriculum-umgc-bachelor-of-science-in-sustainable-value-chain:conditional-award:1be5a7aa3316a110",
         "curriculum-umgc-bachelor-of-science-in-sustainable-value-chain:conditional-award:4d6a5a22d4008582",
         "curriculum-umgc-bachelor-of-science-in-sustainable-value-chain:conditional-award:6771fb07eea47455",
@@ -6637,6 +6729,7 @@
         "curriculum-liberty-human-services-bs-online:mapping-scope:fceb24010b58c909",
         "curriculum-liberty-human-services-bs-online:optional-research:1997c07fdf579421",
         "curriculum-liberty-human-services-bs-online:personal-condition:095f4499cdd5b008",
+        "curriculum-liberty-human-services-bs-online:personal-condition:7392524a453db8d3",
         "curriculum-liberty-human-services-bs-online:personal-condition:a49d3cae43b55ddf",
         "curriculum-liberty-human-services-bs-online:personal-condition:f83285c47abb7f07",
         "curriculum-liberty-human-services-bs-online:preapproval-required:0f1cb6bb797e5382",
@@ -6739,6 +6832,22 @@
             "sourceIds": [
               "liberty-human-services-online-baseline-review-2026-11-24-degree"
             ]
+          },
+          {
+            "id": "liberty-future-course-request",
+            "kind": "school-preapproval",
+            "message": "Once you are a Liberty student, submit a Future Course Request before you register for any outside course in this plan. Liberty’s catalog says: “Prior to registering for any course at another institution, students must submit a Future Course Request to guarantee transferability.”",
+            "owner": "student",
+            "status": "personal-task",
+            "sourceIds": [
+              "liberty-undergraduate-catalog-policies-2026-12-01"
+            ],
+            "quotes": [
+              {
+                "sourceId": "liberty-undergraduate-catalog-policies-2026-12-01",
+                "text": "Prior to registering for any course at another institution, students must submit a Future Course Request to guarantee transferability."
+              }
+            ]
           }
         ]
       }
@@ -6778,20 +6887,44 @@
       "findingIds": [
         "curriculum-liberty-psychology-aa-online:conditional-award:5c6cb3af9da5e134",
         "curriculum-liberty-psychology-aa-online:conditional-award:f7f0a6568b81963f",
+        "curriculum-liberty-psychology-aa-online:personal-condition:00bfe9df101315e0",
+        "curriculum-liberty-psychology-aa-online:personal-condition:7392524a453db8d3",
+        "curriculum-liberty-psychology-aa-online:personal-condition:f07f02f4559673f7",
         "curriculum-liberty-psychology-aa-online:preapproval-required:4ad16bc1d62a8ffc",
         "curriculum-liberty-psychology-aa-online:provider-eligibility:e548d3b1443517c2",
-        "curriculum-liberty-psychology-aa-online:unresolved-research:04498ef2f4c60bde",
-        "curriculum-liberty-psychology-aa-online:unresolved-research:9118a290b511ab12",
-        "curriculum-liberty-psychology-aa-online:unresolved-research:adce285a63628a67",
         "curriculum-liberty-psychology-aa-online:unresolved-research:d9f5a3d2c7d253dd"
       ],
       "backlog": {
         "openPolicyFields": [],
         "unresolvedRequirementIds": [],
         "unclassifiedNotes": [
-          "Confirm individual catalog eligibility, major-course residency allocation, course prerequisites, and written transfer evaluation.",
-          "Outside-course equivalencies must be sourced separately; a university requirement is not evidence that a particular accelerated course transfers.",
-          "State-specific online general-education requirements may differ; consult the applicable state degree completion plan.",
+          {
+            "id": "liberty-written-transfer-evaluation",
+            "owner": "student",
+            "status": "personal-task",
+            "sourceIds": [
+              "liberty-undergraduate-catalog-policies-2026-12-01"
+            ],
+            "message": "Send Liberty your official transcripts for its written transfer evaluation. That evaluation confirms your catalog, how outside credit counts toward the rule that 25% of your major must be taken through Liberty, and course prerequisites."
+          },
+          {
+            "id": "liberty-per-course-evidence",
+            "status": "resolved",
+            "resolution": "per-course-evidence",
+            "sourceIds": [
+              "liberty-undergraduate-catalog-policies-2026-12-01"
+            ],
+            "message": "Each outside course in this plan carries its own published or conditional match. A Liberty degree requirement on its own is never treated as proof that a particular outside course transfers."
+          },
+          {
+            "id": "liberty-state-degree-completion-plan",
+            "owner": "student",
+            "status": "personal-task",
+            "sourceIds": [
+              "liberty-undergraduate-catalog-policies-2026-12-01"
+            ],
+            "message": "If your state has its own general-education rules for online students, check Liberty’s degree completion plan for your state, and compare this plan with your Degree Completion Plan (DCP) audit once you enroll."
+          },
           {
             "id": "liberty-psychology-aa-online-specific-research-hold-2026-11-25",
             "message": "A 60-credit Psychology A.A. allocation retaining the three-credit UNIV 104 course has not been established. The published sequence totals 60–63 credits; this 60-credit scenario uses an individually approved zero-credit UNIV 104 determination. The catalog allows major foundational courses to overlap general education, but PSYC 101 is a major course here; it cannot replace the separate social-science requirement. No waiver or additional overlap is assumed.",
@@ -6801,6 +6934,22 @@
             "sourceIds": [
               "liberty-psychology-aa-online-specific-research-hold-2026-11-25",
               "liberty-psychology-aa-online-specific-research-hold-2026-11-25-current-degree"
+            ]
+          },
+          {
+            "id": "liberty-future-course-request",
+            "kind": "school-preapproval",
+            "message": "Once you are a Liberty student, submit a Future Course Request before you register for any outside course in this plan. Liberty’s catalog says: “Prior to registering for any course at another institution, students must submit a Future Course Request to guarantee transferability.”",
+            "owner": "student",
+            "status": "personal-task",
+            "sourceIds": [
+              "liberty-undergraduate-catalog-policies-2026-12-01"
+            ],
+            "quotes": [
+              {
+                "sourceId": "liberty-undergraduate-catalog-policies-2026-12-01",
+                "text": "Prior to registering for any course at another institution, students must submit a Future Course Request to guarantee transferability."
+              }
             ]
           }
         ]
@@ -6899,6 +7048,7 @@
         "curriculum-liberty-healthcare-administration-bs-online:mapping-scope:fa6e414a3c589730",
         "curriculum-liberty-healthcare-administration-bs-online:optional-research:a8fdcb0eb3adff5d",
         "curriculum-liberty-healthcare-administration-bs-online:personal-condition:43c6935375f6cd59",
+        "curriculum-liberty-healthcare-administration-bs-online:personal-condition:7392524a453db8d3",
         "curriculum-liberty-healthcare-administration-bs-online:personal-condition:ecd8066a32373a7d",
         "curriculum-liberty-healthcare-administration-bs-online:preapproval-required:26b1412cf3bffc98",
         "curriculum-liberty-healthcare-administration-bs-online:preapproval-required:4ad16bc1d62a8ffc",
@@ -6986,6 +7136,22 @@
             "status": "personal-task",
             "sourceIds": [
               "liberty-health-baseline-catalog-course-review-2026-11-19"
+            ]
+          },
+          {
+            "id": "liberty-future-course-request",
+            "kind": "school-preapproval",
+            "message": "Once you are a Liberty student, submit a Future Course Request before you register for any outside course in this plan. Liberty’s catalog says: “Prior to registering for any course at another institution, students must submit a Future Course Request to guarantee transferability.”",
+            "owner": "student",
+            "status": "personal-task",
+            "sourceIds": [
+              "liberty-undergraduate-catalog-policies-2026-12-01"
+            ],
+            "quotes": [
+              {
+                "sourceId": "liberty-undergraduate-catalog-policies-2026-12-01",
+                "text": "Prior to registering for any course at another institution, students must submit a Future Course Request to guarantee transferability."
+              }
             ]
           }
         ]
@@ -7095,6 +7261,9 @@
         "curriculum-liberty-accounting-bs-online:mapping-scope:e4c701d29f4d8ec1",
         "curriculum-liberty-accounting-bs-online:mapping-scope:f9f4be8b7cbd9eca",
         "curriculum-liberty-accounting-bs-online:mapping-scope:fceb24010b58c909",
+        "curriculum-liberty-accounting-bs-online:personal-condition:00bfe9df101315e0",
+        "curriculum-liberty-accounting-bs-online:personal-condition:7392524a453db8d3",
+        "curriculum-liberty-accounting-bs-online:personal-condition:f07f02f4559673f7",
         "curriculum-liberty-accounting-bs-online:preapproval-required:26b1412cf3bffc98",
         "curriculum-liberty-accounting-bs-online:preapproval-required:375cb9ad07ea4dc7",
         "curriculum-liberty-accounting-bs-online:preapproval-required:4ad16bc1d62a8ffc",
@@ -7155,18 +7324,55 @@
         "curriculum-liberty-accounting-bs-online:provider-eligibility:f3deb5301041adb1",
         "curriculum-liberty-accounting-bs-online:provider-eligibility:f45434082ff962e9",
         "curriculum-liberty-accounting-bs-online:provider-eligibility:fa6287ac653b9098",
-        "curriculum-liberty-accounting-bs-online:provider-eligibility:ff753be85f7a8bbf",
-        "curriculum-liberty-accounting-bs-online:unresolved-research:04498ef2f4c60bde",
-        "curriculum-liberty-accounting-bs-online:unresolved-research:9118a290b511ab12",
-        "curriculum-liberty-accounting-bs-online:unresolved-research:adce285a63628a67"
+        "curriculum-liberty-accounting-bs-online:provider-eligibility:ff753be85f7a8bbf"
       ],
       "backlog": {
         "openPolicyFields": [],
         "unresolvedRequirementIds": [],
         "unclassifiedNotes": [
-          "Confirm individual catalog eligibility, major-course residency allocation, course prerequisites, and written transfer evaluation.",
-          "Outside-course equivalencies must be sourced separately; a university requirement is not evidence that a particular accelerated course transfers.",
-          "State-specific online general-education requirements may differ; consult the applicable state degree completion plan."
+          {
+            "id": "liberty-written-transfer-evaluation",
+            "owner": "student",
+            "status": "personal-task",
+            "sourceIds": [
+              "liberty-undergraduate-catalog-policies-2026-12-01"
+            ],
+            "message": "Send Liberty your official transcripts for its written transfer evaluation. That evaluation confirms your catalog, how outside credit counts toward the rule that 25% of your major must be taken through Liberty, and course prerequisites."
+          },
+          {
+            "id": "liberty-per-course-evidence",
+            "status": "resolved",
+            "resolution": "per-course-evidence",
+            "sourceIds": [
+              "liberty-undergraduate-catalog-policies-2026-12-01"
+            ],
+            "message": "Each outside course in this plan carries its own published or conditional match. A Liberty degree requirement on its own is never treated as proof that a particular outside course transfers."
+          },
+          {
+            "id": "liberty-state-degree-completion-plan",
+            "owner": "student",
+            "status": "personal-task",
+            "sourceIds": [
+              "liberty-undergraduate-catalog-policies-2026-12-01"
+            ],
+            "message": "If your state has its own general-education rules for online students, check Liberty’s degree completion plan for your state, and compare this plan with your Degree Completion Plan (DCP) audit once you enroll."
+          },
+          {
+            "id": "liberty-future-course-request",
+            "kind": "school-preapproval",
+            "message": "Once you are a Liberty student, submit a Future Course Request before you register for any outside course in this plan. Liberty’s catalog says: “Prior to registering for any course at another institution, students must submit a Future Course Request to guarantee transferability.”",
+            "owner": "student",
+            "status": "personal-task",
+            "sourceIds": [
+              "liberty-undergraduate-catalog-policies-2026-12-01"
+            ],
+            "quotes": [
+              {
+                "sourceId": "liberty-undergraduate-catalog-policies-2026-12-01",
+                "text": "Prior to registering for any course at another institution, students must submit a Future Course Request to guarantee transferability."
+              }
+            ]
+          }
         ]
       }
     },
@@ -7330,6 +7536,7 @@
         "curriculum-liberty-interdisciplinary-aa-online:mapping-scope:f7a705a407e73737",
         "curriculum-liberty-interdisciplinary-aa-online:mapping-scope:f7b4e1f5f5ed590a",
         "curriculum-liberty-interdisciplinary-aa-online:mapping-scope:fff9893d370a648c",
+        "curriculum-liberty-interdisciplinary-aa-online:personal-condition:7392524a453db8d3",
         "curriculum-liberty-interdisciplinary-aa-online:personal-condition:cd3321a1d31aaf4f",
         "curriculum-liberty-interdisciplinary-aa-online:personal-condition:da441fefdd8d123e",
         "curriculum-liberty-interdisciplinary-aa-online:preapproval-required:4ad16bc1d62a8ffc",
@@ -7356,6 +7563,22 @@
             "status": "personal-task",
             "sourceIds": [
               "liberty-interdisciplinary-aa-retained-univ-baseline-2026-11-25-catalog"
+            ]
+          },
+          {
+            "id": "liberty-future-course-request",
+            "kind": "school-preapproval",
+            "message": "Once you are a Liberty student, submit a Future Course Request before you register for any outside course in this plan. Liberty’s catalog says: “Prior to registering for any course at another institution, students must submit a Future Course Request to guarantee transferability.”",
+            "owner": "student",
+            "status": "personal-task",
+            "sourceIds": [
+              "liberty-undergraduate-catalog-policies-2026-12-01"
+            ],
+            "quotes": [
+              {
+                "sourceId": "liberty-undergraduate-catalog-policies-2026-12-01",
+                "text": "Prior to registering for any course at another institution, students must submit a Future Course Request to guarantee transferability."
+              }
             ]
           }
         ]
@@ -7464,6 +7687,7 @@
         "curriculum-liberty-psychology-addictions-online:optional-research:f91011e49296f6d5",
         "curriculum-liberty-psychology-addictions-online:personal-condition:213234bc05c18530",
         "curriculum-liberty-psychology-addictions-online:personal-condition:35c30efce8515273",
+        "curriculum-liberty-psychology-addictions-online:personal-condition:7392524a453db8d3",
         "curriculum-liberty-psychology-addictions-online:preapproval-required:4ad16bc1d62a8ffc",
         "curriculum-liberty-psychology-addictions-online:preapproval-required:d6dbf3886317dcbd",
         "curriculum-liberty-psychology-addictions-online:provider-eligibility:018904d60f6640b6",
@@ -7558,6 +7782,22 @@
             "sourceIds": [
               "liberty-addictions-catalog-review-2026-11-24"
             ]
+          },
+          {
+            "id": "liberty-future-course-request",
+            "kind": "school-preapproval",
+            "message": "Once you are a Liberty student, submit a Future Course Request before you register for any outside course in this plan. Liberty’s catalog says: “Prior to registering for any course at another institution, students must submit a Future Course Request to guarantee transferability.”",
+            "owner": "student",
+            "status": "personal-task",
+            "sourceIds": [
+              "liberty-undergraduate-catalog-policies-2026-12-01"
+            ],
+            "quotes": [
+              {
+                "sourceId": "liberty-undergraduate-catalog-policies-2026-12-01",
+                "text": "Prior to registering for any course at another institution, students must submit a Future Course Request to guarantee transferability."
+              }
+            ]
           }
         ]
       }
@@ -7651,6 +7891,7 @@
         "curriculum-liberty-psychology-christian-counseling-online:mapping-scope:f751780eac44d2fb",
         "curriculum-liberty-psychology-christian-counseling-online:personal-condition:06b8deeeb45d4c30",
         "curriculum-liberty-psychology-christian-counseling-online:personal-condition:2e2eb644c4c2405e",
+        "curriculum-liberty-psychology-christian-counseling-online:personal-condition:7392524a453db8d3",
         "curriculum-liberty-psychology-christian-counseling-online:preapproval-required:0d976e5374309376",
         "curriculum-liberty-psychology-christian-counseling-online:preapproval-required:88007fffdee09d84",
         "curriculum-liberty-psychology-christian-counseling-online:provider-eligibility:031b3fb9293f5bae",
@@ -7727,6 +7968,22 @@
             "status": "personal-task",
             "sourceIds": [
               "liberty-psychology-cognates-2026-11-27-christian-counseling-psyc"
+            ]
+          },
+          {
+            "id": "liberty-future-course-request",
+            "kind": "school-preapproval",
+            "message": "Once you are a Liberty student, submit a Future Course Request before you register for any outside course in this plan. Liberty’s catalog says: “Prior to registering for any course at another institution, students must submit a Future Course Request to guarantee transferability.”",
+            "owner": "student",
+            "status": "personal-task",
+            "sourceIds": [
+              "liberty-undergraduate-catalog-policies-2026-12-01"
+            ],
+            "quotes": [
+              {
+                "sourceId": "liberty-undergraduate-catalog-policies-2026-12-01",
+                "text": "Prior to registering for any course at another institution, students must submit a Future Course Request to guarantee transferability."
+              }
             ]
           }
         ]
@@ -7819,6 +8076,7 @@
         "curriculum-liberty-psychology-criminal-psychology-online:mapping-scope:f853a76866d54f17",
         "curriculum-liberty-psychology-criminal-psychology-online:mapping-scope:f96b2e66b24f7287",
         "curriculum-liberty-psychology-criminal-psychology-online:personal-condition:49e99fb25bc5aca5",
+        "curriculum-liberty-psychology-criminal-psychology-online:personal-condition:7392524a453db8d3",
         "curriculum-liberty-psychology-criminal-psychology-online:personal-condition:85e812b72af86b3d",
         "curriculum-liberty-psychology-criminal-psychology-online:preapproval-required:1d1632f8ac6f13df",
         "curriculum-liberty-psychology-criminal-psychology-online:preapproval-required:5a5a0771b83f0701",
@@ -7895,6 +8153,22 @@
             "status": "personal-task",
             "sourceIds": [
               "liberty-psychology-cognates-2026-11-27-criminal-psychology-psyc"
+            ]
+          },
+          {
+            "id": "liberty-future-course-request",
+            "kind": "school-preapproval",
+            "message": "Once you are a Liberty student, submit a Future Course Request before you register for any outside course in this plan. Liberty’s catalog says: “Prior to registering for any course at another institution, students must submit a Future Course Request to guarantee transferability.”",
+            "owner": "student",
+            "status": "personal-task",
+            "sourceIds": [
+              "liberty-undergraduate-catalog-policies-2026-12-01"
+            ],
+            "quotes": [
+              {
+                "sourceId": "liberty-undergraduate-catalog-policies-2026-12-01",
+                "text": "Prior to registering for any course at another institution, students must submit a Future Course Request to guarantee transferability."
+              }
             ]
           }
         ]
@@ -7988,6 +8262,7 @@
         "curriculum-liberty-psychology-crisis-counseling-online:mapping-scope:e7ac1186815f3159",
         "curriculum-liberty-psychology-crisis-counseling-online:mapping-scope:eee12c995636abe8",
         "curriculum-liberty-psychology-crisis-counseling-online:personal-condition:634c017c1c1a1f53",
+        "curriculum-liberty-psychology-crisis-counseling-online:personal-condition:7392524a453db8d3",
         "curriculum-liberty-psychology-crisis-counseling-online:personal-condition:f47009289cbad926",
         "curriculum-liberty-psychology-crisis-counseling-online:preapproval-required:e78a28ffb025e491",
         "curriculum-liberty-psychology-crisis-counseling-online:preapproval-required:f16d8baba7b56b7b",
@@ -8065,6 +8340,22 @@
             "status": "personal-task",
             "sourceIds": [
               "liberty-psychology-cognates-2026-11-27-crisis-counseling-psyc"
+            ]
+          },
+          {
+            "id": "liberty-future-course-request",
+            "kind": "school-preapproval",
+            "message": "Once you are a Liberty student, submit a Future Course Request before you register for any outside course in this plan. Liberty’s catalog says: “Prior to registering for any course at another institution, students must submit a Future Course Request to guarantee transferability.”",
+            "owner": "student",
+            "status": "personal-task",
+            "sourceIds": [
+              "liberty-undergraduate-catalog-policies-2026-12-01"
+            ],
+            "quotes": [
+              {
+                "sourceId": "liberty-undergraduate-catalog-policies-2026-12-01",
+                "text": "Prior to registering for any course at another institution, students must submit a Future Course Request to guarantee transferability."
+              }
             ]
           }
         ]
@@ -8157,6 +8448,7 @@
         "curriculum-liberty-psychology-developmental-psychology-online:mapping-scope:d80ad619b767b18b",
         "curriculum-liberty-psychology-developmental-psychology-online:mapping-scope:f354db84e017d846",
         "curriculum-liberty-psychology-developmental-psychology-online:personal-condition:633462359081e960",
+        "curriculum-liberty-psychology-developmental-psychology-online:personal-condition:7392524a453db8d3",
         "curriculum-liberty-psychology-developmental-psychology-online:personal-condition:fb1ef2e7dc6bcb2a",
         "curriculum-liberty-psychology-developmental-psychology-online:preapproval-required:36ca709d839d1189",
         "curriculum-liberty-psychology-developmental-psychology-online:preapproval-required:4da7a89eeaaf5ef3",
@@ -8234,6 +8526,22 @@
             "status": "personal-task",
             "sourceIds": [
               "liberty-psychology-cognates-2026-11-27-developmental-psychology-psyc"
+            ]
+          },
+          {
+            "id": "liberty-future-course-request",
+            "kind": "school-preapproval",
+            "message": "Once you are a Liberty student, submit a Future Course Request before you register for any outside course in this plan. Liberty’s catalog says: “Prior to registering for any course at another institution, students must submit a Future Course Request to guarantee transferability.”",
+            "owner": "student",
+            "status": "personal-task",
+            "sourceIds": [
+              "liberty-undergraduate-catalog-policies-2026-12-01"
+            ],
+            "quotes": [
+              {
+                "sourceId": "liberty-undergraduate-catalog-policies-2026-12-01",
+                "text": "Prior to registering for any course at another institution, students must submit a Future Course Request to guarantee transferability."
+              }
             ]
           }
         ]
@@ -8326,6 +8634,7 @@
         "curriculum-liberty-psychology-military-resilience-online:mapping-scope:e8ee75115666a9b8",
         "curriculum-liberty-psychology-military-resilience-online:mapping-scope:f79a6a9cb9f03e47",
         "curriculum-liberty-psychology-military-resilience-online:mapping-scope:fb8683f42e08da1d",
+        "curriculum-liberty-psychology-military-resilience-online:personal-condition:7392524a453db8d3",
         "curriculum-liberty-psychology-military-resilience-online:personal-condition:9bc516ed4f763de9",
         "curriculum-liberty-psychology-military-resilience-online:personal-condition:e9a241b0624026db",
         "curriculum-liberty-psychology-military-resilience-online:preapproval-required:80146e6d3a35aab3",
@@ -8404,6 +8713,22 @@
             "status": "personal-task",
             "sourceIds": [
               "liberty-psychology-cognates-2026-11-27-military-resilience-psyc"
+            ]
+          },
+          {
+            "id": "liberty-future-course-request",
+            "kind": "school-preapproval",
+            "message": "Once you are a Liberty student, submit a Future Course Request before you register for any outside course in this plan. Liberty’s catalog says: “Prior to registering for any course at another institution, students must submit a Future Course Request to guarantee transferability.”",
+            "owner": "student",
+            "status": "personal-task",
+            "sourceIds": [
+              "liberty-undergraduate-catalog-policies-2026-12-01"
+            ],
+            "quotes": [
+              {
+                "sourceId": "liberty-undergraduate-catalog-policies-2026-12-01",
+                "text": "Prior to registering for any course at another institution, students must submit a Future Course Request to guarantee transferability."
+              }
             ]
           }
         ]
@@ -8504,6 +8829,7 @@
         "curriculum-liberty-psychology-bs-online:mapping-scope:fc6b2742eaffad38",
         "curriculum-liberty-psychology-bs-online:optional-research:bab271361f603ae8",
         "curriculum-liberty-psychology-bs-online:personal-condition:518430ef09dc4915",
+        "curriculum-liberty-psychology-bs-online:personal-condition:7392524a453db8d3",
         "curriculum-liberty-psychology-bs-online:personal-condition:9ecdeba9ae57dfba",
         "curriculum-liberty-psychology-bs-online:personal-condition:b2470f07414ba98d",
         "curriculum-liberty-psychology-bs-online:personal-condition:dba75b4eca8de0ac",
@@ -8619,6 +8945,22 @@
               "cli-min100-current-course-identity-20261129"
             ],
             "message": "Complete eligible LES transfer-only academic admission, MIN 100 before THE 101, earn at least C− (70%), and submit the official LES transcript for Liberty degree evaluation. No personal admission, grade, credit award, zero-cost route or completion date is assumed."
+          },
+          {
+            "id": "liberty-future-course-request",
+            "kind": "school-preapproval",
+            "message": "Once you are a Liberty student, submit a Future Course Request before you register for any outside course in this plan. Liberty’s catalog says: “Prior to registering for any course at another institution, students must submit a Future Course Request to guarantee transferability.”",
+            "owner": "student",
+            "status": "personal-task",
+            "sourceIds": [
+              "liberty-undergraduate-catalog-policies-2026-12-01"
+            ],
+            "quotes": [
+              {
+                "sourceId": "liberty-undergraduate-catalog-policies-2026-12-01",
+                "text": "Prior to registering for any course at another institution, students must submit a Future Course Request to guarantee transferability."
+              }
+            ]
           }
         ]
       }
@@ -9132,7 +9474,6 @@
         "curriculum-bellevue-bachelor-of-science-in-accounting:mapping-evidence:d2607509485f3de1",
         "curriculum-bellevue-bachelor-of-science-in-accounting:mapping-evidence:d45feca18e769fbc",
         "curriculum-bellevue-bachelor-of-science-in-accounting:mapping-evidence:ee9aa3574fe644ea",
-        "curriculum-bellevue-bachelor-of-science-in-accounting:policy-unresolved:c07a5378ba32403d",
         "curriculum-bellevue-bachelor-of-science-in-healthcare-management:mapping-evidence:044c693e14f3fe96",
         "curriculum-bellevue-bachelor-of-science-in-healthcare-management:mapping-evidence:238c7eeb211ee4e6",
         "curriculum-bellevue-bachelor-of-science-in-healthcare-management:mapping-evidence:33c907c9926cdab7",
@@ -9151,7 +9492,6 @@
         "curriculum-bellevue-bachelor-of-science-in-healthcare-management:mapping-evidence:d45fa560c1e7b8e4",
         "curriculum-bellevue-bachelor-of-science-in-healthcare-management:mapping-evidence:eeffe72dded0bd90",
         "curriculum-bellevue-bachelor-of-science-in-healthcare-management:mapping-evidence:fb148b2fb300cea5",
-        "curriculum-bellevue-bachelor-of-science-in-healthcare-management:policy-unresolved:c07a5378ba32403d",
         "curriculum-bellevue-bachelor-of-science-in-management-information-systems:mapping-evidence:06a02e778d10007a",
         "curriculum-bellevue-bachelor-of-science-in-management-information-systems:mapping-evidence:0baa875cc49d9e9c",
         "curriculum-bellevue-bachelor-of-science-in-management-information-systems:mapping-evidence:15b74ccd4d7fc137",
@@ -9170,7 +9510,6 @@
         "curriculum-bellevue-bachelor-of-science-in-management-information-systems:mapping-evidence:db15ba3397bb92cc",
         "curriculum-bellevue-bachelor-of-science-in-management-information-systems:mapping-evidence:e08670ed5a9efa6f",
         "curriculum-bellevue-bachelor-of-science-in-management-information-systems:mapping-evidence:e5508934bd7c6341",
-        "curriculum-bellevue-bachelor-of-science-in-management-information-systems:policy-unresolved:c07a5378ba32403d",
         "curriculum-bellevue-bachelor-of-science-in-project-management:mapping-evidence:0015c0a0a0351b3f",
         "curriculum-bellevue-bachelor-of-science-in-project-management:mapping-evidence:0327bc7e157cc319",
         "curriculum-bellevue-bachelor-of-science-in-project-management:mapping-evidence:291a56dc03823cd3",
@@ -9189,7 +9528,6 @@
         "curriculum-bellevue-bachelor-of-science-in-project-management:mapping-evidence:e08c3ccc8e39252d",
         "curriculum-bellevue-bachelor-of-science-in-project-management:mapping-evidence:e4621fd4b482ec15",
         "curriculum-bellevue-bachelor-of-science-in-project-management:mapping-evidence:f40c70401cbe9600",
-        "curriculum-bellevue-bachelor-of-science-in-project-management:policy-unresolved:c07a5378ba32403d",
         "curriculum-bellevue-bachelor-of-science-marketing:mapping-evidence:1b0886e7cb1c9ae9",
         "curriculum-bellevue-bachelor-of-science-marketing:mapping-evidence:1e6ebdc025af3cc4",
         "curriculum-bellevue-bachelor-of-science-marketing:mapping-evidence:2898f4923d872525",
@@ -9208,7 +9546,6 @@
         "curriculum-bellevue-bachelor-of-science-marketing:mapping-evidence:e0ba1e8021aadd69",
         "curriculum-bellevue-bachelor-of-science-marketing:mapping-evidence:e38cac75c873483c",
         "curriculum-bellevue-bachelor-of-science-marketing:mapping-evidence:e8ae0adf5c312e41",
-        "curriculum-bellevue-bachelor-of-science-marketing:policy-unresolved:c07a5378ba32403d",
         "curriculum-bellevue-communication-studies:mapping-evidence:049ec857d487d67f",
         "curriculum-bellevue-communication-studies:mapping-evidence:25b27cfad99cd28e",
         "curriculum-bellevue-communication-studies:mapping-evidence:2b004942b390b237",
@@ -9227,7 +9564,6 @@
         "curriculum-bellevue-communication-studies:mapping-evidence:eddfaff176bd6e55",
         "curriculum-bellevue-communication-studies:mapping-evidence:ef1a5f6ce1ced051",
         "curriculum-bellevue-communication-studies:mapping-evidence:fd7e514b12e3f3fa",
-        "curriculum-bellevue-communication-studies:policy-unresolved:c07a5378ba32403d",
         "curriculum-bellevue-emergency-management:mapping-evidence:05159e8500824563",
         "curriculum-bellevue-emergency-management:mapping-evidence:0cf6f4d09764cf41",
         "curriculum-bellevue-emergency-management:mapping-evidence:2c935824ff3c5268",
@@ -9246,7 +9582,6 @@
         "curriculum-bellevue-emergency-management:mapping-evidence:e4e3c4bba3add7b6",
         "curriculum-bellevue-emergency-management:mapping-evidence:e69089499e663330",
         "curriculum-bellevue-emergency-management:mapping-evidence:f001eeed46bb502d",
-        "curriculum-bellevue-emergency-management:policy-unresolved:c07a5378ba32403d",
         "curriculum-bellevue-online-bachelor-s-degree-of-information-technology:mapping-evidence:022bc53b89cb5722",
         "curriculum-bellevue-online-bachelor-s-degree-of-information-technology:mapping-evidence:1f8a869f3e56ac2d",
         "curriculum-bellevue-online-bachelor-s-degree-of-information-technology:mapping-evidence:204e097050509fed",
@@ -9265,7 +9600,6 @@
         "curriculum-bellevue-online-bachelor-s-degree-of-information-technology:mapping-evidence:cf1b6b660f5f2404",
         "curriculum-bellevue-online-bachelor-s-degree-of-information-technology:mapping-evidence:e25adc2106272f21",
         "curriculum-bellevue-online-bachelor-s-degree-of-information-technology:mapping-evidence:e6b0d8a469617ca7",
-        "curriculum-bellevue-online-bachelor-s-degree-of-information-technology:policy-unresolved:c07a5378ba32403d",
         "curriculum-bellevue-online-bachelor-s-degree-of-management:mapping-evidence:0880dea4450bd8bb",
         "curriculum-bellevue-online-bachelor-s-degree-of-management:mapping-evidence:0d34a01f6baa2833",
         "curriculum-bellevue-online-bachelor-s-degree-of-management:mapping-evidence:15a4c5429b07e413",
@@ -9284,7 +9618,6 @@
         "curriculum-bellevue-online-bachelor-s-degree-of-management:mapping-evidence:a96a633365b1efd9",
         "curriculum-bellevue-online-bachelor-s-degree-of-management:mapping-evidence:d0a7ad2d9117561f",
         "curriculum-bellevue-online-bachelor-s-degree-of-management:mapping-evidence:e383ca69abc97789",
-        "curriculum-bellevue-online-bachelor-s-degree-of-management:policy-unresolved:c07a5378ba32403d",
         "curriculum-champlain-associate-of-science-in-accounting:conditional-award:16dfc576964599b2",
         "curriculum-champlain-associate-of-science-in-accounting:conditional-award:279415fe1dc92b46",
         "curriculum-champlain-associate-of-science-in-accounting:conditional-award:59dba90697b2bffa",
@@ -9548,7 +9881,7 @@
         "curriculum-champlain-integrated-studies:mapping-evidence:d3202bc0abf7971a",
         "curriculum-champlain-integrated-studies:mapping-evidence:e4635a77fc2e28d4",
         "curriculum-champlain-integrated-studies:mapping-evidence:f8fc3ac535e114df",
-        "curriculum-champlain-integrated-studies:policy-unresolved:3b536ca765641d07",
+        "curriculum-champlain-integrated-studies:policy-unresolved:0c8bd23002bdaa94",
         "curriculum-champlain-management-information-systems:conditional-award:1c6f08f8f4709a6c",
         "curriculum-champlain-management-information-systems:conditional-award:446452c49019c444",
         "curriculum-champlain-management-information-systems:conditional-award:475e3de4705cb991",
@@ -9600,7 +9933,6 @@
         "curriculum-champlain-marketing-and-communication:mapping-evidence:de4270f505957486",
         "curriculum-champlain-marketing-and-communication:mapping-evidence:ec6e4fffe308f7af",
         "curriculum-champlain-marketing-and-communication:mapping-evidence:f1d35a06fa423683",
-        "curriculum-champlain-marketing-and-communication:policy-unresolved:16caf8f80ec1c24e",
         "curriculum-champlain-marketing-management:conditional-award:43ea1685a586f018",
         "curriculum-champlain-marketing-management:conditional-award:6f261273159ea384",
         "curriculum-champlain-marketing-management:mapping-evidence:0f8d7a9c94500bea",
@@ -9622,7 +9954,6 @@
         "curriculum-champlain-marketing-management:mapping-evidence:9b66816d5f44b424",
         "curriculum-champlain-marketing-management:mapping-evidence:a88f18fd8257c586",
         "curriculum-champlain-marketing-management:mapping-evidence:cf7470050f1a97a4",
-        "curriculum-champlain-marketing-management:policy-unresolved:16caf8f80ec1c24e",
         "curriculum-champlain-sociology-bachelor-of-arts:conditional-award:51f604cff6335654",
         "curriculum-champlain-sociology-bachelor-of-arts:conditional-award:73fbb10d185dfa62",
         "curriculum-champlain-sociology-bachelor-of-arts:conditional-award:9239e398ede05081",
@@ -9738,7 +10069,7 @@
         "curriculum-columbia-southern-b-s-accounting:mapping-evidence:e20be270cc7748b1",
         "curriculum-columbia-southern-b-s-accounting:mapping-evidence:ec35739d0fc5c3e7",
         "curriculum-columbia-southern-b-s-accounting:mapping-evidence:fafbb3a46c5df178",
-        "curriculum-columbia-southern-b-s-accounting:policy-unresolved:9eeec75d3a36426a",
+        "curriculum-columbia-southern-b-s-accounting:personal-condition:2915438379e56c4c",
         "curriculum-columbia-southern-b-s-business-administration:conditional-award:2d872942b7577494",
         "curriculum-columbia-southern-b-s-business-administration:conditional-award:4fed9635a4f88d66",
         "curriculum-columbia-southern-b-s-business-administration:conditional-award:7ce657e3421f7de0",
@@ -9760,7 +10091,7 @@
         "curriculum-columbia-southern-b-s-business-administration:mapping-evidence:b80b71cd73a69bcd",
         "curriculum-columbia-southern-b-s-business-administration:mapping-evidence:e30c82237b584f33",
         "curriculum-columbia-southern-b-s-business-administration:mapping-evidence:f147a16b3fe956e8",
-        "curriculum-columbia-southern-b-s-business-administration:policy-unresolved:68d67ab114acb806",
+        "curriculum-columbia-southern-b-s-business-administration:personal-condition:d8cabfb7664993f5",
         "curriculum-columbia-southern-b-s-communication:conditional-award:42c1dc96d84a9378",
         "curriculum-columbia-southern-b-s-communication:conditional-award:5b7985a08812484d",
         "curriculum-columbia-southern-b-s-communication:conditional-award:dd93b3aedbff9244",
@@ -9772,7 +10103,7 @@
         "curriculum-columbia-southern-b-s-communication:mapping-evidence:8058b30d116810f9",
         "curriculum-columbia-southern-b-s-communication:mapping-evidence:9a2905af05572967",
         "curriculum-columbia-southern-b-s-communication:mapping-evidence:e72bc22055c6345c",
-        "curriculum-columbia-southern-b-s-communication:policy-unresolved:28d39e4261e48396",
+        "curriculum-columbia-southern-b-s-communication:personal-condition:677e0b5f6e76e521",
         "curriculum-columbia-southern-b-s-criminal-justice-administration:mapping-evidence:12f93d6b54c7de56",
         "curriculum-columbia-southern-b-s-criminal-justice-administration:mapping-evidence:15148d60a539d02a",
         "curriculum-columbia-southern-b-s-criminal-justice-administration:mapping-evidence:16b0b00be8faabfd",
@@ -9786,7 +10117,7 @@
         "curriculum-columbia-southern-b-s-criminal-justice-administration:mapping-evidence:d471fe30cfcfa89a",
         "curriculum-columbia-southern-b-s-criminal-justice-administration:mapping-evidence:d832a498b78cc05c",
         "curriculum-columbia-southern-b-s-criminal-justice-administration:mapping-evidence:dec0069e8249b8d0",
-        "curriculum-columbia-southern-b-s-criminal-justice-administration:policy-unresolved:c6c87ddb1084238a",
+        "curriculum-columbia-southern-b-s-criminal-justice-administration:personal-condition:d5afafc4415fd69f",
         "curriculum-columbia-southern-b-s-emergency-management:conditional-award:a218622ad0cc69c4",
         "curriculum-columbia-southern-b-s-emergency-management:conditional-award:cf9b01ee16dd9663",
         "curriculum-columbia-southern-b-s-emergency-management:mapping-evidence:042fef21548a5b3a",
@@ -9803,7 +10134,7 @@
         "curriculum-columbia-southern-b-s-emergency-management:mapping-evidence:cfab8a2e5db3778a",
         "curriculum-columbia-southern-b-s-emergency-management:mapping-evidence:ed186d2426046466",
         "curriculum-columbia-southern-b-s-emergency-management:mapping-evidence:f41920315c5494ce",
-        "curriculum-columbia-southern-b-s-emergency-management:policy-unresolved:787e1b6cfa70fbb8",
+        "curriculum-columbia-southern-b-s-emergency-management:personal-condition:3245aa500e33726b",
         "curriculum-columbia-southern-b-s-fire-administration:mapping-evidence:184866ac6d3d911c",
         "curriculum-columbia-southern-b-s-fire-administration:mapping-evidence:188d0e313283b8ea",
         "curriculum-columbia-southern-b-s-fire-administration:mapping-evidence:1f5a00739683c29b",
@@ -9818,7 +10149,7 @@
         "curriculum-columbia-southern-b-s-fire-administration:mapping-evidence:b846722c549c51f3",
         "curriculum-columbia-southern-b-s-fire-administration:mapping-evidence:e6c343dc9a081f01",
         "curriculum-columbia-southern-b-s-fire-administration:mapping-evidence:edc4fa33acf43b24",
-        "curriculum-columbia-southern-b-s-fire-administration:policy-unresolved:3deab10b7d6427ef",
+        "curriculum-columbia-southern-b-s-fire-administration:personal-condition:041e7a674eef9329",
         "curriculum-columbia-southern-b-s-health-care-administration:mapping-evidence:02576924e4ec9efb",
         "curriculum-columbia-southern-b-s-health-care-administration:mapping-evidence:025bbe9f96e04510",
         "curriculum-columbia-southern-b-s-health-care-administration:mapping-evidence:1efba5a9517a9d01",
@@ -9833,7 +10164,7 @@
         "curriculum-columbia-southern-b-s-health-care-administration:mapping-evidence:bf7f887d0e131eba",
         "curriculum-columbia-southern-b-s-health-care-administration:mapping-evidence:d8031bfc671e57b1",
         "curriculum-columbia-southern-b-s-health-care-administration:mapping-evidence:f69f75161026a163",
-        "curriculum-columbia-southern-b-s-health-care-administration:policy-unresolved:f8e0b1f4c862a68f",
+        "curriculum-columbia-southern-b-s-health-care-administration:personal-condition:3ee53fadf3879f6c",
         "curriculum-columbia-southern-b-s-homeland-security:mapping-evidence:16b5e0ea77a39bf8",
         "curriculum-columbia-southern-b-s-homeland-security:mapping-evidence:2bc7780940f3a29e",
         "curriculum-columbia-southern-b-s-homeland-security:mapping-evidence:48a38966697a98e6",
@@ -9847,7 +10178,7 @@
         "curriculum-columbia-southern-b-s-homeland-security:mapping-evidence:c185a0ad171638c6",
         "curriculum-columbia-southern-b-s-homeland-security:mapping-evidence:ce7c2986cc4ca6ae",
         "curriculum-columbia-southern-b-s-homeland-security:mapping-evidence:d5b67a99dbcac2bc",
-        "curriculum-columbia-southern-b-s-homeland-security:policy-unresolved:6619ab82b9f33b13",
+        "curriculum-columbia-southern-b-s-homeland-security:personal-condition:18687ecf1adf41ad",
         "curriculum-columbia-southern-b-s-human-resource-management:conditional-award:853fe58ea91b3b05",
         "curriculum-columbia-southern-b-s-human-resource-management:conditional-award:9dc7cccdf9446ad6",
         "curriculum-columbia-southern-b-s-human-resource-management:mapping-evidence:20840ce3bf555373",
@@ -9864,7 +10195,7 @@
         "curriculum-columbia-southern-b-s-human-resource-management:mapping-evidence:dd53b1cc1afb7f0c",
         "curriculum-columbia-southern-b-s-human-resource-management:mapping-evidence:e148e2aa2da9440d",
         "curriculum-columbia-southern-b-s-human-resource-management:mapping-evidence:e29d827cf1e1ae66",
-        "curriculum-columbia-southern-b-s-human-resource-management:policy-unresolved:5df1211d09a5b8cc",
+        "curriculum-columbia-southern-b-s-human-resource-management:personal-condition:2cbc034f9d79e000",
         "curriculum-columbia-southern-b-s-information-systems-and-cyber-security:conditional-award:bda093fdce4a6578",
         "curriculum-columbia-southern-b-s-information-systems-and-cyber-security:mapping-evidence:075a188e639369f9",
         "curriculum-columbia-southern-b-s-information-systems-and-cyber-security:mapping-evidence:0c17f81190c4a828",
@@ -9880,7 +10211,7 @@
         "curriculum-columbia-southern-b-s-information-systems-and-cyber-security:mapping-evidence:cdae943505617e41",
         "curriculum-columbia-southern-b-s-information-systems-and-cyber-security:mapping-evidence:e94fc84a9dc55959",
         "curriculum-columbia-southern-b-s-information-systems-and-cyber-security:mapping-evidence:ff089b3c7c0cea63",
-        "curriculum-columbia-southern-b-s-information-systems-and-cyber-security:policy-unresolved:8c49dad5b8b2700b",
+        "curriculum-columbia-southern-b-s-information-systems-and-cyber-security:personal-condition:47608c3f5d0b266f",
         "curriculum-columbia-southern-b-s-information-technology:conditional-award:664667efe59084cb",
         "curriculum-columbia-southern-b-s-information-technology:mapping-evidence:0da76677e89ca194",
         "curriculum-columbia-southern-b-s-information-technology:mapping-evidence:1918eb41f27c32cd",
@@ -9896,7 +10227,7 @@
         "curriculum-columbia-southern-b-s-information-technology:mapping-evidence:d0477936cd7417a0",
         "curriculum-columbia-southern-b-s-information-technology:mapping-evidence:d23c6944380fea19",
         "curriculum-columbia-southern-b-s-information-technology:mapping-evidence:efeede4f7a3a50d9",
-        "curriculum-columbia-southern-b-s-information-technology:policy-unresolved:91c7136c79a68253",
+        "curriculum-columbia-southern-b-s-information-technology:personal-condition:e891beae74d9a1c6",
         "curriculum-columbia-southern-b-s-occupational-safety-and-health:mapping-evidence:0919b799cd3308df",
         "curriculum-columbia-southern-b-s-occupational-safety-and-health:mapping-evidence:1e80bfb56132d97d",
         "curriculum-columbia-southern-b-s-occupational-safety-and-health:mapping-evidence:461646527e6dc107",
@@ -9907,7 +10238,7 @@
         "curriculum-columbia-southern-b-s-occupational-safety-and-health:mapping-evidence:a4aad71c66a5d6f3",
         "curriculum-columbia-southern-b-s-occupational-safety-and-health:mapping-evidence:ec48013ba43bcb1e",
         "curriculum-columbia-southern-b-s-occupational-safety-and-health:mapping-evidence:f9995e734f0ff579",
-        "curriculum-columbia-southern-b-s-occupational-safety-and-health:policy-unresolved:63ec9b667082c6db",
+        "curriculum-columbia-southern-b-s-occupational-safety-and-health:personal-condition:01672d59009b898c",
         "curriculum-columbia-southern-b-s-organizational-leadership:mapping-evidence:057a1a2424fcc18a",
         "curriculum-columbia-southern-b-s-organizational-leadership:mapping-evidence:07fd1a500ed2ac55",
         "curriculum-columbia-southern-b-s-organizational-leadership:mapping-evidence:2128df4111990625",
@@ -9921,7 +10252,7 @@
         "curriculum-columbia-southern-b-s-organizational-leadership:mapping-evidence:c3563ecf642309ca",
         "curriculum-columbia-southern-b-s-organizational-leadership:mapping-evidence:d6e4f25dfea1b870",
         "curriculum-columbia-southern-b-s-organizational-leadership:mapping-evidence:f8f4598db5c908bf",
-        "curriculum-columbia-southern-b-s-organizational-leadership:policy-unresolved:35eb82a3659a5b05",
+        "curriculum-columbia-southern-b-s-organizational-leadership:personal-condition:b3a78c86fcb760ff",
         "curriculum-columbia-southern-b-s-psychology:mapping-evidence:45775db4157a49e9",
         "curriculum-columbia-southern-b-s-psychology:mapping-evidence:4876a0702a62d799",
         "curriculum-columbia-southern-b-s-psychology:mapping-evidence:526f59b113a22ee5",
@@ -9931,21 +10262,14 @@
         "curriculum-columbia-southern-b-s-psychology:mapping-evidence:c0255d28758f3355",
         "curriculum-columbia-southern-b-s-psychology:mapping-evidence:cf9ac8d36e810113",
         "curriculum-columbia-southern-b-s-psychology:mapping-evidence:d0eed496b1360aa6",
-        "curriculum-columbia-southern-b-s-psychology:policy-unresolved:3f7517451fe11300",
-        "curriculum-excelsior-bs-business-no-concentration:policy-unresolved:7918d0dc87d15b2d",
-        "curriculum-excelsior-bs-business-no-concentration:unresolved-research:0145c403a95c49a5",
-        "curriculum-excelsior-bs-liberal-arts-no-concentration:policy-unresolved:7918d0dc87d15b2d",
-        "curriculum-excelsior-bs-liberal-arts-no-concentration:unresolved-research:0145c403a95c49a5",
-        "curriculum-excelsior-bs-psychology:policy-unresolved:7918d0dc87d15b2d",
-        "curriculum-excelsior-bs-psychology:unresolved-research:0145c403a95c49a5",
+        "curriculum-columbia-southern-b-s-psychology:personal-condition:592df90fefa6e0c1",
         "curriculum-liberty-accounting-aa-online:conditional-award:09f531c148e11a69",
         "curriculum-liberty-accounting-aa-online:conditional-award:ee4d16e688310e78",
         "curriculum-liberty-accounting-aa-online:conditional-award:f7f0a6568b81963f",
-        "curriculum-liberty-accounting-aa-online:policy-unresolved:7918d0dc87d15b2d",
+        "curriculum-liberty-accounting-aa-online:personal-condition:00bfe9df101315e0",
+        "curriculum-liberty-accounting-aa-online:personal-condition:7392524a453db8d3",
+        "curriculum-liberty-accounting-aa-online:personal-condition:f07f02f4559673f7",
         "curriculum-liberty-accounting-aa-online:preapproval-required:4ad16bc1d62a8ffc",
-        "curriculum-liberty-accounting-aa-online:unresolved-research:04498ef2f4c60bde",
-        "curriculum-liberty-accounting-aa-online:unresolved-research:9118a290b511ab12",
-        "curriculum-liberty-accounting-aa-online:unresolved-research:adce285a63628a67",
         "curriculum-liberty-accounting-bs-online:conditional-award:0ddc64b8416502e3",
         "curriculum-liberty-accounting-bs-online:conditional-award:12c19d1b142caa57",
         "curriculum-liberty-accounting-bs-online:conditional-award:2a8568d31e7686cc",
@@ -9996,6 +10320,9 @@
         "curriculum-liberty-accounting-bs-online:mapping-scope:e4c701d29f4d8ec1",
         "curriculum-liberty-accounting-bs-online:mapping-scope:f9f4be8b7cbd9eca",
         "curriculum-liberty-accounting-bs-online:mapping-scope:fceb24010b58c909",
+        "curriculum-liberty-accounting-bs-online:personal-condition:00bfe9df101315e0",
+        "curriculum-liberty-accounting-bs-online:personal-condition:7392524a453db8d3",
+        "curriculum-liberty-accounting-bs-online:personal-condition:f07f02f4559673f7",
         "curriculum-liberty-accounting-bs-online:preapproval-required:26b1412cf3bffc98",
         "curriculum-liberty-accounting-bs-online:preapproval-required:375cb9ad07ea4dc7",
         "curriculum-liberty-accounting-bs-online:preapproval-required:4ad16bc1d62a8ffc",
@@ -10057,9 +10384,6 @@
         "curriculum-liberty-accounting-bs-online:provider-eligibility:f45434082ff962e9",
         "curriculum-liberty-accounting-bs-online:provider-eligibility:fa6287ac653b9098",
         "curriculum-liberty-accounting-bs-online:provider-eligibility:ff753be85f7a8bbf",
-        "curriculum-liberty-accounting-bs-online:unresolved-research:04498ef2f4c60bde",
-        "curriculum-liberty-accounting-bs-online:unresolved-research:9118a290b511ab12",
-        "curriculum-liberty-accounting-bs-online:unresolved-research:adce285a63628a67",
         "curriculum-liberty-accounting-bs-residential:conditional-award:010c3f0b7b7c27eb",
         "curriculum-liberty-accounting-bs-residential:conditional-award:04626f59d02a8075",
         "curriculum-liberty-accounting-bs-residential:conditional-award:0d09d710fcb3e515",
@@ -10186,7 +10510,7 @@
         "curriculum-liberty-accounting-bs-residential:mapping-scope:f87c8e078317ab65",
         "curriculum-liberty-accounting-bs-residential:mapping-scope:fd66e9d741ae5c3d",
         "curriculum-liberty-accounting-bs-residential:personal-condition:6b3752a5b558d7c7",
-        "curriculum-liberty-accounting-bs-residential:policy-unresolved:7918d0dc87d15b2d",
+        "curriculum-liberty-accounting-bs-residential:personal-condition:7392524a453db8d3",
         "curriculum-liberty-accounting-bs-residential:preapproval-required:26b1412cf3bffc98",
         "curriculum-liberty-accounting-bs-residential:preapproval-required:375cb9ad07ea4dc7",
         "curriculum-liberty-accounting-bs-residential:preapproval-required:5fe9db1e06914532",
@@ -10196,7 +10520,6 @@
         "curriculum-liberty-accounting-bs-residential:preapproval-required:a8fbc4cb138fa3c9",
         "curriculum-liberty-accounting-bs-residential:preapproval-required:d870b28b0df2f221",
         "curriculum-liberty-accounting-bs-residential:preapproval-required:f20b4d7157aa403c",
-        "curriculum-liberty-accounting-bs-residential:unresolved-research:9118a290b511ab12",
         "curriculum-liberty-accounting-bs-residential:unresolved-research:d67f30a7e7e082ac",
         "curriculum-liberty-apologetics-aa-online:conditional-award:09f531c148e11a69",
         "curriculum-liberty-apologetics-aa-online:conditional-award:132822991c0d6ece",
@@ -10209,25 +10532,24 @@
         "curriculum-liberty-apologetics-aa-online:conditional-award:ee4d16e688310e78",
         "curriculum-liberty-apologetics-aa-online:mapping-scope:58f94b33d7250061",
         "curriculum-liberty-apologetics-aa-online:mapping-scope:cecb8fd7dad93a62",
-        "curriculum-liberty-apologetics-aa-online:policy-unresolved:7918d0dc87d15b2d",
+        "curriculum-liberty-apologetics-aa-online:personal-condition:00bfe9df101315e0",
+        "curriculum-liberty-apologetics-aa-online:personal-condition:7392524a453db8d3",
+        "curriculum-liberty-apologetics-aa-online:personal-condition:f07f02f4559673f7",
         "curriculum-liberty-apologetics-aa-online:preapproval-required:5fe9db1e06914532",
         "curriculum-liberty-apologetics-aa-online:preapproval-required:6e64566b993d242a",
         "curriculum-liberty-apologetics-aa-online:preapproval-required:799089ec978a1e73",
         "curriculum-liberty-apologetics-aa-online:preapproval-required:9b12bfe9d7b150ca",
         "curriculum-liberty-apologetics-aa-online:preapproval-required:d870b28b0df2f221",
-        "curriculum-liberty-apologetics-aa-online:unresolved-research:04498ef2f4c60bde",
-        "curriculum-liberty-apologetics-aa-online:unresolved-research:9118a290b511ab12",
-        "curriculum-liberty-apologetics-aa-online:unresolved-research:adce285a63628a67",
         "curriculum-liberty-business-aa-online:conditional-award:30283b59e8593156",
         "curriculum-liberty-business-aa-online:conditional-award:c53b99cc4320110b",
         "curriculum-liberty-business-aa-online:conditional-award:f7f0a6568b81963f",
+        "curriculum-liberty-business-aa-online:personal-condition:00bfe9df101315e0",
+        "curriculum-liberty-business-aa-online:personal-condition:7392524a453db8d3",
+        "curriculum-liberty-business-aa-online:personal-condition:f07f02f4559673f7",
         "curriculum-liberty-business-aa-online:preapproval-required:4ad16bc1d62a8ffc",
         "curriculum-liberty-business-aa-online:preapproval-required:7c1222fb44f12a46",
         "curriculum-liberty-business-aa-online:preapproval-required:a8fbc4cb138fa3c9",
-        "curriculum-liberty-business-aa-online:unresolved-research:04498ef2f4c60bde",
         "curriculum-liberty-business-aa-online:unresolved-research:50a05ab28db3b4ba",
-        "curriculum-liberty-business-aa-online:unresolved-research:9118a290b511ab12",
-        "curriculum-liberty-business-aa-online:unresolved-research:adce285a63628a67",
         "curriculum-liberty-business-bs-online:conditional-award:0a16b7344973ca9c",
         "curriculum-liberty-business-bs-online:conditional-award:10ba75911bdf2f0f",
         "curriculum-liberty-business-bs-online:conditional-award:12c19d1b142caa57",
@@ -10277,6 +10599,9 @@
         "curriculum-liberty-business-bs-online:mapping-scope:e610e45e775d5861",
         "curriculum-liberty-business-bs-online:mapping-scope:f950da89d40d5c47",
         "curriculum-liberty-business-bs-online:mapping-scope:fe8cc9c85edac894",
+        "curriculum-liberty-business-bs-online:personal-condition:00bfe9df101315e0",
+        "curriculum-liberty-business-bs-online:personal-condition:7392524a453db8d3",
+        "curriculum-liberty-business-bs-online:personal-condition:f07f02f4559673f7",
         "curriculum-liberty-business-bs-online:preapproval-required:26b1412cf3bffc98",
         "curriculum-liberty-business-bs-online:preapproval-required:375cb9ad07ea4dc7",
         "curriculum-liberty-business-bs-online:preapproval-required:4ad16bc1d62a8ffc",
@@ -10338,9 +10663,6 @@
         "curriculum-liberty-business-bs-online:provider-eligibility:f4eb2a8adc5a01e6",
         "curriculum-liberty-business-bs-online:provider-eligibility:f58c2bfdcda45014",
         "curriculum-liberty-business-bs-online:provider-eligibility:f869373bb4f63025",
-        "curriculum-liberty-business-bs-online:unresolved-research:04498ef2f4c60bde",
-        "curriculum-liberty-business-bs-online:unresolved-research:9118a290b511ab12",
-        "curriculum-liberty-business-bs-online:unresolved-research:adce285a63628a67",
         "curriculum-liberty-business-bs-online:unresolved-research:ceb2e51c0efb293d",
         "curriculum-liberty-computer-science-general-residential:conditional-award:132822991c0d6ece",
         "curriculum-liberty-computer-science-general-residential:conditional-award:340b987106b1222e",
@@ -10349,14 +10671,13 @@
         "curriculum-liberty-computer-science-general-residential:conditional-award:c9db1efb11561fd6",
         "curriculum-liberty-computer-science-general-residential:mapping-scope:afc5573dabd0882d",
         "curriculum-liberty-computer-science-general-residential:mapping-scope:b2420593f6152de3",
-        "curriculum-liberty-computer-science-general-residential:policy-unresolved:7918d0dc87d15b2d",
+        "curriculum-liberty-computer-science-general-residential:personal-condition:7392524a453db8d3",
+        "curriculum-liberty-computer-science-general-residential:personal-condition:f07f02f4559673f7",
         "curriculum-liberty-computer-science-general-residential:preapproval-required:5fe9db1e06914532",
         "curriculum-liberty-computer-science-general-residential:preapproval-required:6e64566b993d242a",
         "curriculum-liberty-computer-science-general-residential:preapproval-required:799089ec978a1e73",
         "curriculum-liberty-computer-science-general-residential:preapproval-required:9b12bfe9d7b150ca",
         "curriculum-liberty-computer-science-general-residential:preapproval-required:d870b28b0df2f221",
-        "curriculum-liberty-computer-science-general-residential:unresolved-research:9118a290b511ab12",
-        "curriculum-liberty-computer-science-general-residential:unresolved-research:adce285a63628a67",
         "curriculum-liberty-criminal-justice-aa-online:conditional-award:09f531c148e11a69",
         "curriculum-liberty-criminal-justice-aa-online:conditional-award:1ab54923f4f09ebc",
         "curriculum-liberty-criminal-justice-aa-online:conditional-award:888345c44dfd1d5e",
@@ -10372,11 +10693,10 @@
         "curriculum-liberty-criminal-justice-aa-online:mapping-scope:cecb8fd7dad93a62",
         "curriculum-liberty-criminal-justice-aa-online:mapping-scope:ed373cf731333313",
         "curriculum-liberty-criminal-justice-aa-online:mapping-scope:f5b33fa620445c94",
-        "curriculum-liberty-criminal-justice-aa-online:policy-unresolved:7918d0dc87d15b2d",
+        "curriculum-liberty-criminal-justice-aa-online:personal-condition:00bfe9df101315e0",
+        "curriculum-liberty-criminal-justice-aa-online:personal-condition:7392524a453db8d3",
+        "curriculum-liberty-criminal-justice-aa-online:personal-condition:f07f02f4559673f7",
         "curriculum-liberty-criminal-justice-aa-online:preapproval-required:4ad16bc1d62a8ffc",
-        "curriculum-liberty-criminal-justice-aa-online:unresolved-research:04498ef2f4c60bde",
-        "curriculum-liberty-criminal-justice-aa-online:unresolved-research:9118a290b511ab12",
-        "curriculum-liberty-criminal-justice-aa-online:unresolved-research:adce285a63628a67",
         "curriculum-liberty-healthcare-administration-bs-online:conditional-award:04626f59d02a8075",
         "curriculum-liberty-healthcare-administration-bs-online:conditional-award:0660542fbc5ea083",
         "curriculum-liberty-healthcare-administration-bs-online:conditional-award:191e1c47e65356d4",
@@ -10417,6 +10737,7 @@
         "curriculum-liberty-healthcare-administration-bs-online:mapping-scope:fa6e414a3c589730",
         "curriculum-liberty-healthcare-administration-bs-online:optional-research:a8fdcb0eb3adff5d",
         "curriculum-liberty-healthcare-administration-bs-online:personal-condition:43c6935375f6cd59",
+        "curriculum-liberty-healthcare-administration-bs-online:personal-condition:7392524a453db8d3",
         "curriculum-liberty-healthcare-administration-bs-online:personal-condition:ecd8066a32373a7d",
         "curriculum-liberty-healthcare-administration-bs-online:preapproval-required:26b1412cf3bffc98",
         "curriculum-liberty-healthcare-administration-bs-online:preapproval-required:4ad16bc1d62a8ffc",
@@ -10514,6 +10835,7 @@
         "curriculum-liberty-history-bs-online:mapping-scope:f89064ecd79dbece",
         "curriculum-liberty-history-bs-online:mapping-scope:fb968ba07646317b",
         "curriculum-liberty-history-bs-online:personal-condition:67da6c3d9b3b4fb4",
+        "curriculum-liberty-history-bs-online:personal-condition:7392524a453db8d3",
         "curriculum-liberty-history-bs-online:personal-condition:7ecb051a0f930a63",
         "curriculum-liberty-history-bs-online:preapproval-required:4ad16bc1d62a8ffc",
         "curriculum-liberty-history-bs-online:preapproval-required:d96ab8b15dcc7ee6",
@@ -11027,6 +11349,7 @@
         "curriculum-liberty-human-services-bs-online:mapping-scope:fceb24010b58c909",
         "curriculum-liberty-human-services-bs-online:optional-research:1997c07fdf579421",
         "curriculum-liberty-human-services-bs-online:personal-condition:095f4499cdd5b008",
+        "curriculum-liberty-human-services-bs-online:personal-condition:7392524a453db8d3",
         "curriculum-liberty-human-services-bs-online:personal-condition:a49d3cae43b55ddf",
         "curriculum-liberty-human-services-bs-online:personal-condition:f83285c47abb7f07",
         "curriculum-liberty-human-services-bs-online:preapproval-required:0f1cb6bb797e5382",
@@ -11188,17 +11511,18 @@
         "curriculum-liberty-interdisciplinary-aa-online:mapping-scope:f7a705a407e73737",
         "curriculum-liberty-interdisciplinary-aa-online:mapping-scope:f7b4e1f5f5ed590a",
         "curriculum-liberty-interdisciplinary-aa-online:mapping-scope:fff9893d370a648c",
+        "curriculum-liberty-interdisciplinary-aa-online:personal-condition:7392524a453db8d3",
         "curriculum-liberty-interdisciplinary-aa-online:personal-condition:cd3321a1d31aaf4f",
         "curriculum-liberty-interdisciplinary-aa-online:personal-condition:da441fefdd8d123e",
         "curriculum-liberty-interdisciplinary-aa-online:preapproval-required:4ad16bc1d62a8ffc",
         "curriculum-liberty-interdisciplinary-aa-online:preapproval-required:74df0bb33811df7b",
         "curriculum-liberty-psychology-aa-online:conditional-award:5c6cb3af9da5e134",
         "curriculum-liberty-psychology-aa-online:conditional-award:f7f0a6568b81963f",
+        "curriculum-liberty-psychology-aa-online:personal-condition:00bfe9df101315e0",
+        "curriculum-liberty-psychology-aa-online:personal-condition:7392524a453db8d3",
+        "curriculum-liberty-psychology-aa-online:personal-condition:f07f02f4559673f7",
         "curriculum-liberty-psychology-aa-online:preapproval-required:4ad16bc1d62a8ffc",
         "curriculum-liberty-psychology-aa-online:provider-eligibility:e548d3b1443517c2",
-        "curriculum-liberty-psychology-aa-online:unresolved-research:04498ef2f4c60bde",
-        "curriculum-liberty-psychology-aa-online:unresolved-research:9118a290b511ab12",
-        "curriculum-liberty-psychology-aa-online:unresolved-research:adce285a63628a67",
         "curriculum-liberty-psychology-aa-online:unresolved-research:d9f5a3d2c7d253dd",
         "curriculum-liberty-psychology-addictions-online:conditional-award:0e703af53c1c6017",
         "curriculum-liberty-psychology-addictions-online:conditional-award:123d2a20dbb6c369",
@@ -11248,6 +11572,7 @@
         "curriculum-liberty-psychology-addictions-online:optional-research:f91011e49296f6d5",
         "curriculum-liberty-psychology-addictions-online:personal-condition:213234bc05c18530",
         "curriculum-liberty-psychology-addictions-online:personal-condition:35c30efce8515273",
+        "curriculum-liberty-psychology-addictions-online:personal-condition:7392524a453db8d3",
         "curriculum-liberty-psychology-addictions-online:preapproval-required:4ad16bc1d62a8ffc",
         "curriculum-liberty-psychology-addictions-online:preapproval-required:d6dbf3886317dcbd",
         "curriculum-liberty-psychology-addictions-online:provider-eligibility:018904d60f6640b6",
@@ -11342,6 +11667,7 @@
         "curriculum-liberty-psychology-bs-online:mapping-scope:fc6b2742eaffad38",
         "curriculum-liberty-psychology-bs-online:optional-research:bab271361f603ae8",
         "curriculum-liberty-psychology-bs-online:personal-condition:518430ef09dc4915",
+        "curriculum-liberty-psychology-bs-online:personal-condition:7392524a453db8d3",
         "curriculum-liberty-psychology-bs-online:personal-condition:9ecdeba9ae57dfba",
         "curriculum-liberty-psychology-bs-online:personal-condition:b2470f07414ba98d",
         "curriculum-liberty-psychology-bs-online:personal-condition:dba75b4eca8de0ac",
@@ -11514,6 +11840,7 @@
         "curriculum-liberty-psychology-bs-residential:mapping-scope:ff1fd25e2716144b",
         "curriculum-liberty-psychology-bs-residential:mapping-scope:ffca5254961834bd",
         "curriculum-liberty-psychology-bs-residential:personal-condition:61060def85679145",
+        "curriculum-liberty-psychology-bs-residential:personal-condition:7392524a453db8d3",
         "curriculum-liberty-psychology-bs-residential:personal-condition:9ae43cfb387abeba",
         "curriculum-liberty-psychology-bs-residential:preapproval-required:33c82d1b288a8ad3",
         "curriculum-liberty-psychology-bs-residential:preapproval-required:5fe9db1e06914532",
@@ -11557,6 +11884,7 @@
         "curriculum-liberty-psychology-christian-counseling-online:mapping-scope:f751780eac44d2fb",
         "curriculum-liberty-psychology-christian-counseling-online:personal-condition:06b8deeeb45d4c30",
         "curriculum-liberty-psychology-christian-counseling-online:personal-condition:2e2eb644c4c2405e",
+        "curriculum-liberty-psychology-christian-counseling-online:personal-condition:7392524a453db8d3",
         "curriculum-liberty-psychology-christian-counseling-online:preapproval-required:0d976e5374309376",
         "curriculum-liberty-psychology-christian-counseling-online:preapproval-required:88007fffdee09d84",
         "curriculum-liberty-psychology-christian-counseling-online:provider-eligibility:031b3fb9293f5bae",
@@ -11643,6 +11971,7 @@
         "curriculum-liberty-psychology-criminal-psychology-online:mapping-scope:f853a76866d54f17",
         "curriculum-liberty-psychology-criminal-psychology-online:mapping-scope:f96b2e66b24f7287",
         "curriculum-liberty-psychology-criminal-psychology-online:personal-condition:49e99fb25bc5aca5",
+        "curriculum-liberty-psychology-criminal-psychology-online:personal-condition:7392524a453db8d3",
         "curriculum-liberty-psychology-criminal-psychology-online:personal-condition:85e812b72af86b3d",
         "curriculum-liberty-psychology-criminal-psychology-online:preapproval-required:1d1632f8ac6f13df",
         "curriculum-liberty-psychology-criminal-psychology-online:preapproval-required:5a5a0771b83f0701",
@@ -11729,6 +12058,7 @@
         "curriculum-liberty-psychology-crisis-counseling-online:mapping-scope:e7ac1186815f3159",
         "curriculum-liberty-psychology-crisis-counseling-online:mapping-scope:eee12c995636abe8",
         "curriculum-liberty-psychology-crisis-counseling-online:personal-condition:634c017c1c1a1f53",
+        "curriculum-liberty-psychology-crisis-counseling-online:personal-condition:7392524a453db8d3",
         "curriculum-liberty-psychology-crisis-counseling-online:personal-condition:f47009289cbad926",
         "curriculum-liberty-psychology-crisis-counseling-online:preapproval-required:e78a28ffb025e491",
         "curriculum-liberty-psychology-crisis-counseling-online:preapproval-required:f16d8baba7b56b7b",
@@ -11816,6 +12146,7 @@
         "curriculum-liberty-psychology-developmental-psychology-online:mapping-scope:d80ad619b767b18b",
         "curriculum-liberty-psychology-developmental-psychology-online:mapping-scope:f354db84e017d846",
         "curriculum-liberty-psychology-developmental-psychology-online:personal-condition:633462359081e960",
+        "curriculum-liberty-psychology-developmental-psychology-online:personal-condition:7392524a453db8d3",
         "curriculum-liberty-psychology-developmental-psychology-online:personal-condition:fb1ef2e7dc6bcb2a",
         "curriculum-liberty-psychology-developmental-psychology-online:preapproval-required:36ca709d839d1189",
         "curriculum-liberty-psychology-developmental-psychology-online:preapproval-required:4da7a89eeaaf5ef3",
@@ -11902,6 +12233,7 @@
         "curriculum-liberty-psychology-military-resilience-online:mapping-scope:e8ee75115666a9b8",
         "curriculum-liberty-psychology-military-resilience-online:mapping-scope:f79a6a9cb9f03e47",
         "curriculum-liberty-psychology-military-resilience-online:mapping-scope:fb8683f42e08da1d",
+        "curriculum-liberty-psychology-military-resilience-online:personal-condition:7392524a453db8d3",
         "curriculum-liberty-psychology-military-resilience-online:personal-condition:9bc516ed4f763de9",
         "curriculum-liberty-psychology-military-resilience-online:personal-condition:e9a241b0624026db",
         "curriculum-liberty-psychology-military-resilience-online:preapproval-required:80146e6d3a35aab3",
@@ -11969,15 +12301,14 @@
         "curriculum-liberty-religion-aa-online:conditional-award:ee4d16e688310e78",
         "curriculum-liberty-religion-aa-online:mapping-scope:58f94b33d7250061",
         "curriculum-liberty-religion-aa-online:mapping-scope:cecb8fd7dad93a62",
-        "curriculum-liberty-religion-aa-online:policy-unresolved:7918d0dc87d15b2d",
+        "curriculum-liberty-religion-aa-online:personal-condition:00bfe9df101315e0",
+        "curriculum-liberty-religion-aa-online:personal-condition:7392524a453db8d3",
+        "curriculum-liberty-religion-aa-online:personal-condition:f07f02f4559673f7",
         "curriculum-liberty-religion-aa-online:preapproval-required:5fe9db1e06914532",
         "curriculum-liberty-religion-aa-online:preapproval-required:6e64566b993d242a",
         "curriculum-liberty-religion-aa-online:preapproval-required:799089ec978a1e73",
         "curriculum-liberty-religion-aa-online:preapproval-required:9b12bfe9d7b150ca",
         "curriculum-liberty-religion-aa-online:preapproval-required:d870b28b0df2f221",
-        "curriculum-liberty-religion-aa-online:unresolved-research:04498ef2f4c60bde",
-        "curriculum-liberty-religion-aa-online:unresolved-research:9118a290b511ab12",
-        "curriculum-liberty-religion-aa-online:unresolved-research:adce285a63628a67",
         "curriculum-odu-95aa066744a33cad:policy-unresolved:081821afe8603f98",
         "curriculum-odu-95aa066744a33cad:policy-unresolved:2d553eeeb0e743c5",
         "curriculum-odu-95aa066744a33cad:policy-unresolved:7986fbd5d52c0fb0",
@@ -12240,6 +12571,7 @@
         "curriculum-strayer-associate-in-arts-in-accounting:mapping-evidence:6865028a1abb757f",
         "curriculum-strayer-associate-in-arts-in-accounting:mapping-evidence:d8783ff8b2bbcea8",
         "curriculum-strayer-associate-in-arts-in-accounting:mapping-evidence:e39451e7238a6c12",
+        "curriculum-strayer-associate-in-arts-in-accounting:personal-condition:e17c02f22a2fbcc2",
         "curriculum-strayer-associate-in-arts-in-business-administration:conditional-award:008080ec26e827e5",
         "curriculum-strayer-associate-in-arts-in-business-administration:conditional-award:034e13ed41f29f7a",
         "curriculum-strayer-associate-in-arts-in-business-administration:conditional-award:16435ab99cec0df8",
@@ -12252,9 +12584,11 @@
         "curriculum-strayer-associate-in-arts-in-business-administration:mapping-evidence:462e843581c84130",
         "curriculum-strayer-associate-in-arts-in-business-administration:mapping-evidence:6992eee7b44de657",
         "curriculum-strayer-associate-in-arts-in-business-administration:mapping-evidence:b38447e890e520ba",
+        "curriculum-strayer-associate-in-arts-in-business-administration:personal-condition:e17c02f22a2fbcc2",
         "curriculum-strayer-associate-in-arts-in-information-technology:conditional-award:2f2b24db2310cde6",
         "curriculum-strayer-associate-in-arts-in-information-technology:conditional-award:42a50a3abafef330",
         "curriculum-strayer-associate-in-arts-in-information-technology:conditional-award:8778436d6ab8f9df",
+        "curriculum-strayer-associate-in-arts-in-information-technology:personal-condition:e17c02f22a2fbcc2",
         "curriculum-strayer-bachelor-of-business-administration:conditional-award:0b6bbbd55accadd8",
         "curriculum-strayer-bachelor-of-business-administration:conditional-award:13e3895ea0f20424",
         "curriculum-strayer-bachelor-of-business-administration:conditional-award:52caee4ae3543eae",
@@ -12268,6 +12602,7 @@
         "curriculum-strayer-bachelor-of-business-administration:mapping-evidence:1706805afa282f88",
         "curriculum-strayer-bachelor-of-business-administration:mapping-evidence:4febfb2ae40c4cae",
         "curriculum-strayer-bachelor-of-business-administration:mapping-evidence:b0db6f48da269aa8",
+        "curriculum-strayer-bachelor-of-business-administration:personal-condition:e17c02f22a2fbcc2",
         "curriculum-strayer-bachelor-of-science-in-accounting:conditional-award:12bebe631977b2e0",
         "curriculum-strayer-bachelor-of-science-in-accounting:conditional-award:1d75f3586de3e555",
         "curriculum-strayer-bachelor-of-science-in-accounting:conditional-award:2a615825569bfaa7",
@@ -12279,6 +12614,7 @@
         "curriculum-strayer-bachelor-of-science-in-accounting:mapping-evidence:2b3ea3d190256391",
         "curriculum-strayer-bachelor-of-science-in-accounting:mapping-evidence:5a9fa650fb3f387c",
         "curriculum-strayer-bachelor-of-science-in-accounting:mapping-evidence:5d513fd6c08c0a57",
+        "curriculum-strayer-bachelor-of-science-in-accounting:personal-condition:e17c02f22a2fbcc2",
         "curriculum-strayer-bachelor-of-science-in-criminal-justice:conditional-award:658f97a3752a791e",
         "curriculum-strayer-bachelor-of-science-in-criminal-justice:conditional-award:74b9c29d245922ba",
         "curriculum-strayer-bachelor-of-science-in-criminal-justice:conditional-award:bdefdec24036401a",
@@ -12287,6 +12623,7 @@
         "curriculum-strayer-bachelor-of-science-in-criminal-justice:mapping-evidence:8ea35932323c7cec",
         "curriculum-strayer-bachelor-of-science-in-criminal-justice:mapping-evidence:9d4c4e4457053993",
         "curriculum-strayer-bachelor-of-science-in-criminal-justice:mapping-evidence:deef2fc727d1148d",
+        "curriculum-strayer-bachelor-of-science-in-criminal-justice:personal-condition:e17c02f22a2fbcc2",
         "curriculum-strayer-bachelor-of-science-in-information-technology:conditional-award:3ce0bc41c7ae369e",
         "curriculum-strayer-bachelor-of-science-in-information-technology:conditional-award:4b4ab9c35f00f183",
         "curriculum-strayer-bachelor-of-science-in-information-technology:conditional-award:8cbe073f6157c6f8",
@@ -12296,6 +12633,7 @@
         "curriculum-strayer-bachelor-of-science-in-information-technology:mapping-evidence:6763c7a747abd2af",
         "curriculum-strayer-bachelor-of-science-in-information-technology:mapping-evidence:d3fa26874828e2a6",
         "curriculum-strayer-bachelor-of-science-in-information-technology:mapping-evidence:fb158cc79374424b",
+        "curriculum-strayer-bachelor-of-science-in-information-technology:personal-condition:e17c02f22a2fbcc2",
         "curriculum-strayer-health-services-administration:conditional-award:5c309fc1b13b98e8",
         "curriculum-strayer-health-services-administration:conditional-award:6c94c80dd3a3cbdb",
         "curriculum-strayer-health-services-administration:conditional-award:70ad04f0361b5280",
@@ -12304,6 +12642,7 @@
         "curriculum-strayer-health-services-administration:mapping-evidence:795fcb000ae3c928",
         "curriculum-strayer-health-services-administration:mapping-evidence:b537c2a3377650f6",
         "curriculum-strayer-health-services-administration:mapping-evidence:e220bc2aec6d51ec",
+        "curriculum-strayer-health-services-administration:personal-condition:e17c02f22a2fbcc2",
         "curriculum-tesu-ba-english:conditional-award:0200882e88c577cb",
         "curriculum-tesu-ba-english:conditional-award:03d96b469ce3d45d",
         "curriculum-tesu-ba-english:conditional-award:05b004596d30dd6b",
@@ -13985,7 +14324,6 @@
         "curriculum-umgc-bachelor-of-arts-in-history:mapping-evidence:d6b9d6c3dfb73cbe",
         "curriculum-umgc-bachelor-of-arts-in-history:mapping-evidence:de624541f73db6a8",
         "curriculum-umgc-bachelor-of-arts-in-history:mapping-evidence:f8207142a76ff7a1",
-        "curriculum-umgc-bachelor-of-arts-in-history:policy-unresolved:61e1db46d92b575e",
         "curriculum-umgc-bachelor-of-science-in-accounting:conditional-award:0ca792459b202d3d",
         "curriculum-umgc-bachelor-of-science-in-accounting:conditional-award:441400e816ed7e47",
         "curriculum-umgc-bachelor-of-science-in-accounting:conditional-award:449cf701cb677f3f",
@@ -14200,7 +14538,6 @@
         "curriculum-umgc-bachelor-of-science-in-social-science:mapping-evidence:c114a56632b780f8",
         "curriculum-umgc-bachelor-of-science-in-social-science:mapping-evidence:c3f34bd39d20ab7d",
         "curriculum-umgc-bachelor-of-science-in-social-science:mapping-evidence:ea44cec8d9311f63",
-        "curriculum-umgc-bachelor-of-science-in-social-science:policy-unresolved:61e1db46d92b575e",
         "curriculum-umgc-bachelor-of-science-in-sustainable-value-chain:conditional-award:1be5a7aa3316a110",
         "curriculum-umgc-bachelor-of-science-in-sustainable-value-chain:conditional-award:4d6a5a22d4008582",
         "curriculum-umgc-bachelor-of-science-in-sustainable-value-chain:conditional-award:6771fb07eea47455",
@@ -18130,6 +18467,7 @@
       "url": "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf",
       "titles": [
         "Liberty 2026–2027 Undergraduate Catalog (October22,2026): online residency and transfer policy",
+        "Liberty 2026–2027 Undergraduate Catalog (current revision): online and resident academic policies",
         "Liberty 2026–2027 full undergraduate catalog: Healthcare B.S. prerequisites and course delivery",
         "Liberty 2026–2027 full undergraduate catalog: History online requirements, prerequisites and delivery",
         "Liberty 2026–2027 full undergraduate catalog: Human Services online requirements, prerequisites and delivery",
@@ -18182,62 +18520,81 @@
       ],
       "localSourceIds": [
         "curriculum-liberty-accounting-aa-online:liberty-undergraduate-catalog-online-policy-2026-2027-reviewed-2026-11-18",
+        "curriculum-liberty-accounting-aa-online:liberty-undergraduate-catalog-policies-2026-12-01",
         "curriculum-liberty-accounting-bs-online:liberty-criminal-justice-online--liberty-undergraduate-catalog-online-policy-2026-2027-reviewed-2026-11-18",
         "curriculum-liberty-accounting-bs-online:liberty-shared-source-2160c6c9c00b58dfeb1e01f0",
         "curriculum-liberty-accounting-bs-online:liberty-undergraduate-catalog-online-policy-2026-2027-reviewed-2026-11-18",
+        "curriculum-liberty-accounting-bs-online:liberty-undergraduate-catalog-policies-2026-12-01",
         "curriculum-liberty-apologetics-aa-online:liberty-undergraduate-catalog-online-policy-2026-2027-reviewed-2026-11-18",
+        "curriculum-liberty-apologetics-aa-online:liberty-undergraduate-catalog-policies-2026-12-01",
         "curriculum-liberty-business-aa-online:liberty-business-aa-online-specific-research-hold-2026-11-25",
         "curriculum-liberty-business-aa-online:liberty-undergraduate-catalog-online-policy-2026-2027-reviewed-2026-11-18",
+        "curriculum-liberty-business-aa-online:liberty-undergraduate-catalog-policies-2026-12-01",
         "curriculum-liberty-business-bs-online:liberty-criminal-justice-online--liberty-undergraduate-catalog-online-policy-2026-2027-reviewed-2026-11-18",
         "curriculum-liberty-business-bs-online:liberty-shared-source-2160c6c9c00b58dfeb1e01f0",
         "curriculum-liberty-business-bs-online:liberty-undergraduate-catalog-online-policy-2026-2027-reviewed-2026-11-18",
+        "curriculum-liberty-business-bs-online:liberty-undergraduate-catalog-policies-2026-12-01",
         "curriculum-liberty-criminal-justice-aa-online:liberty-undergraduate-catalog-online-policy-2026-2027-reviewed-2026-11-18",
+        "curriculum-liberty-criminal-justice-aa-online:liberty-undergraduate-catalog-policies-2026-12-01",
         "curriculum-liberty-healthcare-administration-bs-online:liberty-criminal-justice-online--liberty-undergraduate-catalog-online-policy-2026-2027-reviewed-2026-11-18",
         "curriculum-liberty-healthcare-administration-bs-online:liberty-health-baseline-catalog-course-review-2026-11-19",
         "curriculum-liberty-healthcare-administration-bs-online:liberty-shared-source-2160c6c9c00b58dfeb1e01f0",
         "curriculum-liberty-healthcare-administration-bs-online:liberty-undergraduate-catalog-online-policy-2026-2027-reviewed-2026-11-18",
+        "curriculum-liberty-healthcare-administration-bs-online:liberty-undergraduate-catalog-policies-2026-12-01",
         "curriculum-liberty-history-bs-online:liberty-criminal-justice-online--liberty-undergraduate-catalog-online-policy-2026-2027-reviewed-2026-11-18",
         "curriculum-liberty-history-bs-online:liberty-history-catalog-review-2026-11-24",
         "curriculum-liberty-history-bs-online:liberty-shared-source-2160c6c9c00b58dfeb1e01f0",
         "curriculum-liberty-history-bs-online:liberty-undergraduate-catalog-online-policy-2026-2027-reviewed-2026-11-18",
+        "curriculum-liberty-history-bs-online:liberty-undergraduate-catalog-policies-2026-12-01",
         "curriculum-liberty-human-services-bs-online:liberty-criminal-justice-online--liberty-undergraduate-catalog-online-policy-2026-2027-reviewed-2026-11-18",
         "curriculum-liberty-human-services-bs-online:liberty-human-services-catalog-review-2026-11-24",
         "curriculum-liberty-human-services-bs-online:liberty-shared-source-2160c6c9c00b58dfeb1e01f0",
         "curriculum-liberty-human-services-bs-online:liberty-undergraduate-catalog-online-policy-2026-2027-reviewed-2026-11-18",
+        "curriculum-liberty-human-services-bs-online:liberty-undergraduate-catalog-policies-2026-12-01",
         "curriculum-liberty-interdisciplinary-aa-online:liberty-criminal-justice-online--liberty-undergraduate-catalog-online-policy-2026-2027-reviewed-2026-11-18",
         "curriculum-liberty-interdisciplinary-aa-online:liberty-interdisciplinary-aa-retained-univ-baseline-2026-11-25-catalog",
         "curriculum-liberty-interdisciplinary-aa-online:liberty-undergraduate-catalog-online-policy-2026-2027-reviewed-2026-11-18",
+        "curriculum-liberty-interdisciplinary-aa-online:liberty-undergraduate-catalog-policies-2026-12-01",
         "curriculum-liberty-psychology-aa-online:liberty-psychology-aa-online-specific-research-hold-2026-11-25",
         "curriculum-liberty-psychology-aa-online:liberty-undergraduate-catalog-online-policy-2026-2027-reviewed-2026-11-18",
+        "curriculum-liberty-psychology-aa-online:liberty-undergraduate-catalog-policies-2026-12-01",
         "curriculum-liberty-psychology-addictions-online:liberty-addictions-catalog-review-2026-11-24",
         "curriculum-liberty-psychology-addictions-online:liberty-criminal-justice-online--liberty-undergraduate-catalog-online-policy-2026-2027-reviewed-2026-11-18",
         "curriculum-liberty-psychology-addictions-online:liberty-shared-source-2160c6c9c00b58dfeb1e01f0",
         "curriculum-liberty-psychology-addictions-online:liberty-undergraduate-catalog-online-policy-2026-2027-reviewed-2026-11-18",
+        "curriculum-liberty-psychology-addictions-online:liberty-undergraduate-catalog-policies-2026-12-01",
         "curriculum-liberty-psychology-bs-online:liberty-criminal-justice-online--liberty-undergraduate-catalog-online-policy-2026-2027-reviewed-2026-11-18",
         "curriculum-liberty-psychology-bs-online:liberty-psych-baseline-catalog-course-review-2026-11-19",
         "curriculum-liberty-psychology-bs-online:liberty-shared-source-2160c6c9c00b58dfeb1e01f0",
         "curriculum-liberty-psychology-bs-online:liberty-undergraduate-catalog-online-policy-2026-2027-reviewed-2026-11-18",
+        "curriculum-liberty-psychology-bs-online:liberty-undergraduate-catalog-policies-2026-12-01",
         "curriculum-liberty-psychology-christian-counseling-online:liberty-criminal-justice-online--liberty-undergraduate-catalog-online-policy-2026-2027-reviewed-2026-11-18",
         "curriculum-liberty-psychology-christian-counseling-online:liberty-psychology-cognates-2026-11-27-christian-counseling-foundations",
         "curriculum-liberty-psychology-christian-counseling-online:liberty-shared-source-2160c6c9c00b58dfeb1e01f0",
         "curriculum-liberty-psychology-christian-counseling-online:liberty-undergraduate-catalog-online-policy-2026-2027-reviewed-2026-11-18",
+        "curriculum-liberty-psychology-christian-counseling-online:liberty-undergraduate-catalog-policies-2026-12-01",
         "curriculum-liberty-psychology-criminal-psychology-online:liberty-criminal-justice-online--liberty-undergraduate-catalog-online-policy-2026-2027-reviewed-2026-11-18",
         "curriculum-liberty-psychology-criminal-psychology-online:liberty-psychology-cognates-2026-11-27-criminal-psychology-foundations",
         "curriculum-liberty-psychology-criminal-psychology-online:liberty-shared-source-2160c6c9c00b58dfeb1e01f0",
         "curriculum-liberty-psychology-criminal-psychology-online:liberty-undergraduate-catalog-online-policy-2026-2027-reviewed-2026-11-18",
+        "curriculum-liberty-psychology-criminal-psychology-online:liberty-undergraduate-catalog-policies-2026-12-01",
         "curriculum-liberty-psychology-crisis-counseling-online:liberty-criminal-justice-online--liberty-undergraduate-catalog-online-policy-2026-2027-reviewed-2026-11-18",
         "curriculum-liberty-psychology-crisis-counseling-online:liberty-psychology-cognates-2026-11-27-crisis-counseling-foundations",
         "curriculum-liberty-psychology-crisis-counseling-online:liberty-shared-source-2160c6c9c00b58dfeb1e01f0",
         "curriculum-liberty-psychology-crisis-counseling-online:liberty-undergraduate-catalog-online-policy-2026-2027-reviewed-2026-11-18",
+        "curriculum-liberty-psychology-crisis-counseling-online:liberty-undergraduate-catalog-policies-2026-12-01",
         "curriculum-liberty-psychology-developmental-psychology-online:liberty-criminal-justice-online--liberty-undergraduate-catalog-online-policy-2026-2027-reviewed-2026-11-18",
         "curriculum-liberty-psychology-developmental-psychology-online:liberty-psychology-cognates-2026-11-27-developmental-psychology-foundations",
         "curriculum-liberty-psychology-developmental-psychology-online:liberty-shared-source-2160c6c9c00b58dfeb1e01f0",
         "curriculum-liberty-psychology-developmental-psychology-online:liberty-undergraduate-catalog-online-policy-2026-2027-reviewed-2026-11-18",
+        "curriculum-liberty-psychology-developmental-psychology-online:liberty-undergraduate-catalog-policies-2026-12-01",
         "curriculum-liberty-psychology-military-resilience-online:liberty-criminal-justice-online--liberty-undergraduate-catalog-online-policy-2026-2027-reviewed-2026-11-18",
         "curriculum-liberty-psychology-military-resilience-online:liberty-psychology-cognates-2026-11-27-military-resilience-foundations",
         "curriculum-liberty-psychology-military-resilience-online:liberty-shared-source-2160c6c9c00b58dfeb1e01f0",
         "curriculum-liberty-psychology-military-resilience-online:liberty-undergraduate-catalog-online-policy-2026-2027-reviewed-2026-11-18",
+        "curriculum-liberty-psychology-military-resilience-online:liberty-undergraduate-catalog-policies-2026-12-01",
         "curriculum-liberty-religion-aa-online:liberty-undergraduate-catalog-online-policy-2026-2027-reviewed-2026-11-18",
+        "curriculum-liberty-religion-aa-online:liberty-undergraduate-catalog-policies-2026-12-01",
         "liberty-criminal-justice-online:liberty-undergraduate-catalog-online-policy-2026-2027-reviewed-2026-11-18"
       ],
       "roles": [
@@ -29706,7 +30063,7 @@
         "curriculum-liberty-religion-aa-online",
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:4d421dfedf87c0acc6899e8a69a72298e3d1ff948c44ecb72cd943ab42143927",
+      "inputFingerprint": "sha256:23c7531b88d55746eea454131f1dbcb2d3b0cc6bd835f04ad91cdfb42f8193d4",
       "status": "queued"
     },
     {
@@ -29756,7 +30113,7 @@
         "curriculum-liberty-religion-aa-online",
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:197c1fa5d36f700f4daa1c2ba8ecdcd563344afc5637f19daaab83474505e0d4",
+      "inputFingerprint": "sha256:60fa90f41d489b7f355af00097ee6416d8c9493e9c3ff94359bcdfbc3d73ab85",
       "status": "queued"
     },
     {
@@ -29806,7 +30163,7 @@
         "curriculum-liberty-religion-aa-online",
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:d0d3d924a7a913c219cd00da9531b849d26b3fbf9e496c13d77342d97bbb2369",
+      "inputFingerprint": "sha256:07e75775e7d3aa84cea0d5f85ec816e85a1e24b97dc99da5ef3b90de3b8ae420",
       "status": "queued"
     },
     {
@@ -29856,7 +30213,7 @@
         "curriculum-liberty-religion-aa-online",
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:f466064b3f16635ee79639a3ae1cbcdce2515a5da3387b0a7357e5b9040fffc6",
+      "inputFingerprint": "sha256:2e3bbe4b7f606a216e3f3f5400aca83fc37830f768b1a70c7db93a827750fd00",
       "status": "queued"
     },
     {
@@ -29906,7 +30263,7 @@
         "curriculum-liberty-religion-aa-online",
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:04b97c7264ce26fe9dc19dda068a7ce94f0cf575d6ff1163b054924044397f07",
+      "inputFingerprint": "sha256:c770a63ad7ab6c7507ec7900356fe9a4868e8eaa6670eafc94de2f17705439ad",
       "status": "queued"
     },
     {
@@ -29956,7 +30313,7 @@
         "curriculum-liberty-religion-aa-online",
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:d4655e9ab15cdbfac0283b066ffb36c8e8350c6d8db9793b6384adf4c20bf58d",
+      "inputFingerprint": "sha256:869f90115f1ef2e60bb3236555479248e03edf630a199b5cc62096cded2a0876",
       "status": "queued"
     },
     {
@@ -30006,7 +30363,7 @@
         "curriculum-liberty-religion-aa-online",
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:931494ff6df094b9f98c746af2485c4d31d011b242fe9e01d65382898f814ee8",
+      "inputFingerprint": "sha256:16b219955678ec10bf7b642612fe48fc1382fa225b005ab3fea51da4a8e75b0c",
       "status": "queued"
     },
     {
@@ -30054,7 +30411,7 @@
         "curriculum-liberty-psychology-military-resilience-online",
         "curriculum-liberty-religion-aa-online"
       ],
-      "inputFingerprint": "sha256:eef7f24c84bfe88da875fe074a99cff132a4a6987fa53e91789c92a508349ef0",
+      "inputFingerprint": "sha256:4550d2027af99e43cac0578496a141fd65fda7898976c667184de4e9805e73bb",
       "status": "queued"
     },
     {
@@ -30102,7 +30459,7 @@
         "curriculum-liberty-psychology-military-resilience-online",
         "curriculum-liberty-religion-aa-online"
       ],
-      "inputFingerprint": "sha256:8773831a32b11d0a1f6cf2430c8e5a07ac2b0013394ba5fdc1d0d73121ede8d2",
+      "inputFingerprint": "sha256:3ae91755b89568426f670f189d7a2c26ccb1c64e51c6ce88d442050072c6d030",
       "status": "queued"
     },
     {
@@ -30146,7 +30503,7 @@
         "curriculum-liberty-psychology-military-resilience-online",
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:47c41725ec5bd0c02711e25d725654eddddd52d51833e0875222389fdfe30d8a",
+      "inputFingerprint": "sha256:22eb40655c4482ae5076a0b3162a1d47082745808d9b4d78d5bcceaae8947d29",
       "status": "queued"
     },
     {
@@ -30190,7 +30547,7 @@
         "curriculum-liberty-psychology-military-resilience-online",
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:4afdca1dadd28638334dfc157b82a1bed0440097e9e342de0a23461181108834",
+      "inputFingerprint": "sha256:5f9b247b75790936191b70059426c5b425aa651470405852c19f7328c6168584",
       "status": "queued"
     },
     {
@@ -30238,7 +30595,7 @@
         "curriculum-liberty-psychology-military-resilience-online",
         "curriculum-liberty-religion-aa-online"
       ],
-      "inputFingerprint": "sha256:4a1910c927e841f9ffb028829e0af285fa346e3c09ea8d4e796ebf7b1af470ac",
+      "inputFingerprint": "sha256:b95a7ee57a564b558beac10d8e8cb2ca1d36ce28e2c73ffb1a1ffe90acdf1327",
       "status": "queued"
     },
     {
@@ -30286,7 +30643,7 @@
         "curriculum-liberty-psychology-military-resilience-online",
         "curriculum-liberty-religion-aa-online"
       ],
-      "inputFingerprint": "sha256:e1fa0d93e03ad89b32d0c1739e01dc149031f198c17bf060a79292dfbde97a84",
+      "inputFingerprint": "sha256:55aa6014d55aa21806409da6c7870ce545c1a25c7da647de203a4651874de0ae",
       "status": "queued"
     },
     {
@@ -30332,7 +30689,7 @@
         "curriculum-liberty-psychology-military-resilience-online",
         "curriculum-liberty-religion-aa-online"
       ],
-      "inputFingerprint": "sha256:9b4340a2db9e76a46737f114ae2f72a65d7a3abd880dd0c0b9cfc6034d4fef30",
+      "inputFingerprint": "sha256:c3f011557248cdd40a6981d5f473eae206353d871d745187963f587c29355638",
       "status": "queued"
     },
     {
@@ -30374,7 +30731,7 @@
         "curriculum-liberty-psychology-military-resilience-online",
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:b335054ba836215212ef6d35c8b7823cfd149ff428de8adfbb6bdf2cb0ea4832",
+      "inputFingerprint": "sha256:584166f9e0ab78b07daed6c6ed2e191ff0e78dfe18a3351890a801b1f4b2a59f",
       "status": "queued"
     },
     {
@@ -30416,7 +30773,7 @@
         "curriculum-liberty-psychology-military-resilience-online",
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:d940e6def0da467ae909f661d1affba043294f131839be5ac2d4bb164d6abbaa",
+      "inputFingerprint": "sha256:50f26e251e4b8d25a51b9405a198aa6d854ff528299609490494840243cfc14b",
       "status": "queued"
     },
     {
@@ -30458,7 +30815,7 @@
         "curriculum-liberty-psychology-military-resilience-online",
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:0109e72d5f3e86bd77ba4635de1ea5bf5f3dc466bfae1913343d985a8bd86373",
+      "inputFingerprint": "sha256:f710ee43c37b0d061bbc6584a36a01f7153f58da038a266ff8a5af01e688bed3",
       "status": "queued"
     },
     {
@@ -30500,7 +30857,7 @@
         "curriculum-liberty-psychology-military-resilience-online",
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:25fe596992730abc5864bcf3aac0984c6e78a6a3fe7e9e645b417e6dbcc3b078",
+      "inputFingerprint": "sha256:2d50a13942c4ed910be4232ad349bdb2a6ab5b807cefcbe656be7c026b5f8263",
       "status": "queued"
     },
     {
@@ -30542,7 +30899,7 @@
         "curriculum-liberty-psychology-military-resilience-online",
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:5f84088b828087b32fcc5cc35f696b80356175273b90fcd71a1cdea74627d458",
+      "inputFingerprint": "sha256:b588d90e8a6e4f23946429f12624aafd17612d460d7f2a299ce3eba022b222b7",
       "status": "queued"
     },
     {
@@ -30584,7 +30941,7 @@
         "curriculum-liberty-psychology-military-resilience-online",
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:d41b5108e587f4ded648577ccdacbbac17247924c93fdf0663837dece0282c3a",
+      "inputFingerprint": "sha256:d9aabb41d5456c939cca6d25a61b1574f96d3bd1888c87f0cafa874ec45c1d99",
       "status": "queued"
     },
     {
@@ -30626,7 +30983,7 @@
         "curriculum-liberty-psychology-military-resilience-online",
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:dd26351389a20879eb89eac8993e4f548f7a8cb742396da550b32532f6947a60",
+      "inputFingerprint": "sha256:44e82566ae0f7f683d585c1f856873a20bcb167bfedeb74116483462413c3ef2",
       "status": "queued"
     },
     {
@@ -30668,7 +31025,7 @@
         "curriculum-liberty-psychology-military-resilience-online",
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:7de14b100c1ad7da330f6ce3257f50e484dd9cddf66a62715b99da6726c3d6be",
+      "inputFingerprint": "sha256:908d94559391adcdae1f0ba4ed4f1dd3db76127e78b10a3e971e94864f1e2989",
       "status": "queued"
     },
     {
@@ -30710,7 +31067,7 @@
         "curriculum-liberty-psychology-military-resilience-online",
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:782b9587ae02f895aa6d7ff741fe03f6c1b476d6ddaeaa1bbb35239f4fd973cc",
+      "inputFingerprint": "sha256:b4153c0913f67e08e0d5f66608fe8aeda787fb6a9603b8d01fe7c03f00d0c8da",
       "status": "queued"
     },
     {
@@ -30752,7 +31109,7 @@
         "curriculum-liberty-psychology-military-resilience-online",
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:5975f199a6ae4f03ce91b229f82af47644a408bd926de7847a272e482b9b9814",
+      "inputFingerprint": "sha256:1320ade526c1d256925ddf1cc13e354c8994e320e0801995e25d74b79567a17c",
       "status": "queued"
     },
     {
@@ -30794,7 +31151,7 @@
         "curriculum-liberty-psychology-military-resilience-online",
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:8fbcf1e3d3806c6912dad57307e916f607bb559b921f95db728bc1650a82a7e1",
+      "inputFingerprint": "sha256:6e2707bc19098258c11717dfd31115b0ca69177e05efae8010180e2d88052e0d",
       "status": "queued"
     },
     {
@@ -30836,7 +31193,7 @@
         "curriculum-liberty-psychology-military-resilience-online",
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:485e2f7365fe908ab21f70e6209f1d2603f1c5030cc5ec7bffc51d32bd257042",
+      "inputFingerprint": "sha256:e839c344ca5355e7b4b0080dcaa92fde465dcf1982698773842d6041bef6c668",
       "status": "queued"
     },
     {
@@ -30878,7 +31235,7 @@
         "curriculum-liberty-psychology-military-resilience-online",
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:3c5948d8aeadc48cf332077e66dd54b0f430892d70ddee5478369dd8ca1e7dfa",
+      "inputFingerprint": "sha256:39ddf1a7e181e99e6bbb1888eb8f201710b875dc8e418e246ffa02fd9e574529",
       "status": "queued"
     },
     {
@@ -30920,7 +31277,7 @@
         "curriculum-liberty-psychology-military-resilience-online",
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:fd484c4810929e1871055763c6db0634875561231e7c6c1c4b2cc7066585855a",
+      "inputFingerprint": "sha256:75b7c8a313c7bfbd2d11063ad5b7c0145beca11cca7982174eadb1f88dd7788a",
       "status": "queued"
     },
     {
@@ -30962,7 +31319,7 @@
         "curriculum-liberty-psychology-military-resilience-online",
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:a8908af87082cb3c86fb720250c41fb6bec56b3745c5607989b8e20f91c42ba9",
+      "inputFingerprint": "sha256:b7e99c9da3554946929620f564cbc531fd65da83e069b3f8d50438f8d913743b",
       "status": "queued"
     },
     {
@@ -31004,7 +31361,7 @@
         "curriculum-liberty-psychology-military-resilience-online",
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:2f8352c1d3fba3d6c433897326b14dc7cb0071cf476e88eb77573c7f87740132",
+      "inputFingerprint": "sha256:96f3b0811b874104b35a3444cd12bcc880354658d8d2416678f7a590b6728705",
       "status": "queued"
     },
     {
@@ -31046,7 +31403,7 @@
         "curriculum-liberty-psychology-military-resilience-online",
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:7994799c159411fbb9eda1410febd5aec585358dd0bd2835092308d6a8b5d8ab",
+      "inputFingerprint": "sha256:46f2125c2f56929cb1895cd6b3f0d6b987948c8829b53b887025a5b35c8ddcf7",
       "status": "queued"
     },
     {
@@ -31088,7 +31445,7 @@
         "curriculum-liberty-psychology-military-resilience-online",
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:712421702639a57b284ed8f738a4660a34b1432a8fa56909c26954d68a1fa679",
+      "inputFingerprint": "sha256:38d797e4df3dda971505a68d03ac6ac15d44356bafa5ce3238c4d0449d22fce6",
       "status": "queued"
     },
     {
@@ -31130,7 +31487,7 @@
         "curriculum-liberty-psychology-military-resilience-online",
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:06dad4c5370f5c5c8b2259a70133f71fe6baed634989dbd288cdd422e5617956",
+      "inputFingerprint": "sha256:41430f9ed2b9d906654ddafc5167697cba4001f953b1b38f6180945a6ac19ab1",
       "status": "queued"
     },
     {
@@ -31174,7 +31531,7 @@
         "curriculum-liberty-psychology-military-resilience-online",
         "curriculum-liberty-religion-aa-online"
       ],
-      "inputFingerprint": "sha256:09f8b1c5396bfc8fa625c60c0b02c0aeb62c68cc2904a6d84a66cce9cc64258e",
+      "inputFingerprint": "sha256:a794e60da6812d4e2db79efd45d6a44c9dd96442d8a95363bc648c0d8199ae66",
       "status": "queued"
     },
     {
@@ -31214,7 +31571,7 @@
         "curriculum-liberty-psychology-developmental-psychology-online",
         "curriculum-liberty-psychology-military-resilience-online"
       ],
-      "inputFingerprint": "sha256:a6ffc1502eb7acb5b2fd6727a3490824158f841ff928f8866c3c065723a5102b",
+      "inputFingerprint": "sha256:bf3b3ad5a723af08e3cbedc34180e0d6ce760014c84b3813362c67d51416ac6c",
       "status": "queued"
     },
     {
@@ -31254,7 +31611,7 @@
         "curriculum-liberty-psychology-developmental-psychology-online",
         "curriculum-liberty-psychology-military-resilience-online"
       ],
-      "inputFingerprint": "sha256:6ae8b0ef5224d041a655a8d051ed250afa6fe33df959351df2c66a1caac259e6",
+      "inputFingerprint": "sha256:d58ad3e557fc0654c0c7ebb1cecedf94d2399aaab98ea1a5053a62bbebc8f1c1",
       "status": "queued"
     },
     {
@@ -31286,7 +31643,7 @@
         "curriculum-liberty-psychology-developmental-psychology-online",
         "curriculum-liberty-psychology-military-resilience-online"
       ],
-      "inputFingerprint": "sha256:f6c1ab8bbe48db2d5a8a00c5d4cf403b5bd2b5fa036d55da7e16067ea6e84cc0",
+      "inputFingerprint": "sha256:e5e20e40b0bf0653939fd9ec79d22f8f366c582245576677d4f1641e0ff9f3b1",
       "status": "queued"
     },
     {
@@ -31303,7 +31660,7 @@
       "affectedModelIds": [
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:bb031972d4d28dc84bdb22c0a2adc34019cafe465270b2a4de23be2029d171f6",
+      "inputFingerprint": "sha256:7afb9595537c898c3027995b2767a50a681c0cfd1f71aa813a362ac84d0da364",
       "status": "queued"
     },
     {
@@ -31319,7 +31676,7 @@
       "affectedModelIds": [
         "curriculum-liberty-human-services-bs-online"
       ],
-      "inputFingerprint": "sha256:71b18e905c9381be80b5c542d2f4362d32b191781173417740fce83139dc517e",
+      "inputFingerprint": "sha256:6b4cb1e525077e62b6b1e44ac2866b0396160c2fcc6ba8e847f9a1493e53362b",
       "status": "queued"
     },
     {
@@ -31335,7 +31692,7 @@
       "affectedModelIds": [
         "curriculum-liberty-psychology-christian-counseling-online"
       ],
-      "inputFingerprint": "sha256:1bfa62129428aeaa5079b6a0bf78bec8d6b3de3781c21c40461063989f2833a7",
+      "inputFingerprint": "sha256:a9289c44360377060802f38bace0d5b0e45544aa508a23ddad7c6074ae2e5121",
       "status": "queued"
     },
     {
@@ -31351,7 +31708,7 @@
       "affectedModelIds": [
         "curriculum-liberty-human-services-bs-online"
       ],
-      "inputFingerprint": "sha256:d5e8e6b8cd43a31cb749e4908392f7610713087bef4aca353ed2f83d5b98b91a",
+      "inputFingerprint": "sha256:5a401989ef4dca43e8d596a370bf224b5af21f8408c63cf2a73d738fc5877500",
       "status": "queued"
     },
     {
@@ -31367,7 +31724,7 @@
       "affectedModelIds": [
         "curriculum-liberty-interdisciplinary-aa-online"
       ],
-      "inputFingerprint": "sha256:28a2b50b247b4b7303401c765232d64b99ed161c4ccce75861ee183c1f4ea695",
+      "inputFingerprint": "sha256:57eb94cd85505b6aab879f99915c3a50be9331c931028520a4ff4142487847fd",
       "status": "queued"
     },
     {
@@ -31383,7 +31740,7 @@
       "affectedModelIds": [
         "curriculum-liberty-psychology-military-resilience-online"
       ],
-      "inputFingerprint": "sha256:21e1e2049b39939efb389cae8830a9a063449b1db68b383b8f62344fee70c230",
+      "inputFingerprint": "sha256:7a7a64d9b49698e096e4aca6506042c078da4829592f84114ab3106ca92e3ebd",
       "status": "queued"
     },
     {
@@ -31399,7 +31756,7 @@
       "affectedModelIds": [
         "curriculum-liberty-history-bs-online"
       ],
-      "inputFingerprint": "sha256:b8a832e9f3330c95db1b34bf86bd58fc711f7a460c9b3eb999fc025afa9c1e7a",
+      "inputFingerprint": "sha256:28fb483eddf4c453d92f53c05ae269524708d28fc12f74b4bd304443cf4d9c9c",
       "status": "queued"
     },
     {
@@ -31415,7 +31772,7 @@
       "affectedModelIds": [
         "curriculum-liberty-accounting-bs-online"
       ],
-      "inputFingerprint": "sha256:0161f2d848c570635e861c6ea287d899b9eb8b38b576f6ff82478789cdff6ab2",
+      "inputFingerprint": "sha256:47f88dba09e06ab477277468b3e5415469b41346a1329b914aa2e0cf597d9930",
       "status": "queued"
     },
     {
@@ -31431,7 +31788,7 @@
       "affectedModelIds": [
         "curriculum-liberty-psychology-aa-online"
       ],
-      "inputFingerprint": "sha256:1fcac41dbc680d709c49acba074c1c23fca26fdaf72dcca589546159a18226b5",
+      "inputFingerprint": "sha256:d9f427ed38785b8e8173d75a461bd3f95845f7c59dd2de3d205ec40fbea0d287",
       "status": "queued"
     },
     {
@@ -31447,7 +31804,7 @@
       "affectedModelIds": [
         "curriculum-liberty-psychology-christian-counseling-online"
       ],
-      "inputFingerprint": "sha256:9ee5b340f49b4a6581d2af5afa82b858747f1e8216d82706eca373f7971af763",
+      "inputFingerprint": "sha256:3ed577628afc8a83c2d5c10a21232791921b072f94101443ae272d928cacf9b8",
       "status": "queued"
     },
     {
@@ -31463,7 +31820,7 @@
       "affectedModelIds": [
         "curriculum-liberty-history-bs-online"
       ],
-      "inputFingerprint": "sha256:a9a6f76b3fbed0dc95015129697446596237f0bcbc601b2a73c414a7627678ff",
+      "inputFingerprint": "sha256:4d26cc627fab0b2d379f8a43389c4996b87a9404775ff3dac37530fa8811a094",
       "status": "queued"
     },
     {
@@ -31479,7 +31836,7 @@
       "affectedModelIds": [
         "curriculum-liberty-history-bs-online"
       ],
-      "inputFingerprint": "sha256:13f34b04db4a2a374813be1fd6a12de7948f21bf6b2889f98a84beedf12c1194",
+      "inputFingerprint": "sha256:60a40c111c6fec2d62cfd8cacd864b7cb079444881de8b081de53c0405f068c0",
       "status": "queued"
     },
     {
@@ -31495,7 +31852,7 @@
       "affectedModelIds": [
         "curriculum-liberty-history-bs-online"
       ],
-      "inputFingerprint": "sha256:39cafa73eb367763de8e49bd6400174c2c86c2af8a201a8559f5792528b682ba",
+      "inputFingerprint": "sha256:0067c2be51425477c15dbe524ee38139abfe348a131321a129877b06f74f7ef6",
       "status": "queued"
     },
     {
@@ -31511,7 +31868,7 @@
       "affectedModelIds": [
         "curriculum-liberty-business-bs-online"
       ],
-      "inputFingerprint": "sha256:2ddd059e684371cd7962e6d092fdcd521b8fba88125d3eb102eb33e123bc3067",
+      "inputFingerprint": "sha256:f457208c1b75a67323a864c1c0874d7cb7221f816af4167636fd0d0069ef25f1",
       "status": "queued"
     },
     {
@@ -31527,7 +31884,7 @@
       "affectedModelIds": [
         "curriculum-liberty-history-bs-online"
       ],
-      "inputFingerprint": "sha256:a85cc2ca47ed59f0ca77ddc3a04d0a8e714021cd5c672de559c1f63acc1b4ca5",
+      "inputFingerprint": "sha256:4887fc7a470a60759d360dc1a8e6e56fd9b983e96773fe04327561bdb32f4de0",
       "status": "queued"
     },
     {
@@ -31543,7 +31900,7 @@
       "affectedModelIds": [
         "curriculum-liberty-history-bs-online"
       ],
-      "inputFingerprint": "sha256:a37f1d42b426730d21efe55e5ecf0c89c8e6c500d200f6cc59290bb94263a03d",
+      "inputFingerprint": "sha256:920adfdf47755135828475bcd5bb0e8608124268b94e55fa1ab81496d3e69203",
       "status": "queued"
     },
     {
@@ -31559,7 +31916,7 @@
       "affectedModelIds": [
         "curriculum-liberty-healthcare-administration-bs-online"
       ],
-      "inputFingerprint": "sha256:f95cf0813c7a699dceada938314e1ca9c4d368bd2b0e3838beebdcc29f97ce77",
+      "inputFingerprint": "sha256:f56bd516c0d700b300b49602754b75dd166a5316a4a6b07696799a86bfa15b27",
       "status": "queued"
     },
     {
@@ -31575,7 +31932,7 @@
       "affectedModelIds": [
         "curriculum-liberty-psychology-criminal-psychology-online"
       ],
-      "inputFingerprint": "sha256:587c2a959c42cfe0ae4b7d2b157368b6968691d98a8f7a446ff7c9e482ecb845",
+      "inputFingerprint": "sha256:20f62156c7c77fd957739d12b83be1fd4047d50fab3b860376aa4489b6736456",
       "status": "queued"
     },
     {
@@ -31591,7 +31948,7 @@
       "affectedModelIds": [
         "curriculum-liberty-psychology-developmental-psychology-online"
       ],
-      "inputFingerprint": "sha256:8d43ff8895859a855233fd5699e80653ecaaf5b412f8761b88c62e6341037ea7",
+      "inputFingerprint": "sha256:03967d5df788bf1ec73050fa7d7c211dc03cd83a1ddf7e16643b4ac2e57e561e",
       "status": "queued"
     },
     {
@@ -31607,7 +31964,7 @@
       "affectedModelIds": [
         "curriculum-liberty-human-services-bs-online"
       ],
-      "inputFingerprint": "sha256:4759c54efd9b20de7c31f4844f3e9a8118f9303b46c81b0655c9298c2aef993e",
+      "inputFingerprint": "sha256:981afe256ea77349c89574505deabb788780813a415668aeffb3154a0f8082e8",
       "status": "queued"
     },
     {
@@ -31623,7 +31980,7 @@
       "affectedModelIds": [
         "curriculum-liberty-history-bs-online"
       ],
-      "inputFingerprint": "sha256:9e3a4cbb816183800973a276bee2e0fbd33c83617b5328e257690669ff092e33",
+      "inputFingerprint": "sha256:0307a8759aaee4d9b052c5c94ec37cc05bc79d101e9b74656e529e4a041dd066",
       "status": "queued"
     },
     {
@@ -31639,7 +31996,7 @@
       "affectedModelIds": [
         "curriculum-liberty-psychology-bs-online"
       ],
-      "inputFingerprint": "sha256:fac35e169c9d00b2ca80440d7593f685c6fd738196f49b0d2570024670129194",
+      "inputFingerprint": "sha256:6f37a8985830cc3a9b0ebe00303b4a7103b9ae79acafc3082375395c300dff31",
       "status": "queued"
     },
     {
@@ -31655,7 +32012,7 @@
       "affectedModelIds": [
         "curriculum-liberty-psychology-crisis-counseling-online"
       ],
-      "inputFingerprint": "sha256:b65dd7e315df0eddd6a1e3a4102568a835d9b082d153b6bc8f07bedfdffc1e94",
+      "inputFingerprint": "sha256:a3875869da8781b24c2596f28460e3ca885900447c69e67acce233ae125d41d3",
       "status": "queued"
     },
     {
@@ -31671,7 +32028,7 @@
       "affectedModelIds": [
         "curriculum-liberty-interdisciplinary-aa-online"
       ],
-      "inputFingerprint": "sha256:8b9274ed37391ed8d17f972b529063bc01ae1a6b747388d7d6d099da165347b3",
+      "inputFingerprint": "sha256:78993175d15900575dd17507daa1fe2d4902f1f57b32bce6af834ae92b7c4a00",
       "status": "queued"
     },
     {
@@ -31687,7 +32044,7 @@
       "affectedModelIds": [
         "curriculum-liberty-psychology-military-resilience-online"
       ],
-      "inputFingerprint": "sha256:73b2427dafe61cbcb740bee5a48b241160b82643d0da039d944bac67bb582a6f",
+      "inputFingerprint": "sha256:5a513c5b2ec7ae25b23fedbc8fd1d4ed5fc6a3d8442764fbb21a3e1bcc93001d",
       "status": "queued"
     },
     {
@@ -31703,7 +32060,7 @@
       "affectedModelIds": [
         "curriculum-liberty-business-aa-online"
       ],
-      "inputFingerprint": "sha256:c31529543609bcee85b3b0a8f7cfa3ddbd9bae699f070d797f2c01ea15455039",
+      "inputFingerprint": "sha256:1e9427a269cf3d4cfd1004d4c2d5f7ebc1ce45ca3801c969c640cad499975639",
       "status": "queued"
     },
     {
@@ -31719,7 +32076,7 @@
       "affectedModelIds": [
         "curriculum-liberty-psychology-crisis-counseling-online"
       ],
-      "inputFingerprint": "sha256:625ecc6ca2d3e6680b3d811f39a67c67c094e3d9e479454190b5c543b98b0514",
+      "inputFingerprint": "sha256:4fd90f094252609ea04322203a47cf042e149126d9b88e15b1b076e7383a29ee",
       "status": "queued"
     },
     {
@@ -31735,7 +32092,7 @@
       "affectedModelIds": [
         "curriculum-liberty-psychology-addictions-online"
       ],
-      "inputFingerprint": "sha256:8509bf1ea12ac1481c59c5a508bcc9f7fff99330288cc075967fb4e7b6da6f47",
+      "inputFingerprint": "sha256:3a39221f40353b77072391e907e3fb4a51ad4425d28e43666ba6d2535e111de8",
       "status": "queued"
     },
     {
@@ -31749,7 +32106,7 @@
         "liberty-dba"
       ],
       "affectedModelIds": [],
-      "inputFingerprint": "sha256:fa348209fa8527c37e20aba71a56d670c3bdb2a2e419d39b4ad26fa44632265f",
+      "inputFingerprint": "sha256:ea5bc5b0654e1c266609fd2ebc3216ca42c4c0884a27e481343025794bcf2003",
       "status": "queued"
     },
     {
@@ -32149,7 +32506,7 @@
         "liberty-catalog-ffecf16d37b96e1b"
       ],
       "affectedModelIds": [],
-      "inputFingerprint": "sha256:7a29110947f2b67cdcc4f61f41238b044aa446ccbee165930b4da959f572fcca",
+      "inputFingerprint": "sha256:86debe37f5954891ba46361ca00aff7afb0245f5b47e6a7a4b058078190336c7",
       "status": "queued"
     },
     {
@@ -34389,7 +34746,7 @@
       "affectedModelIds": [
         "curriculum-liberty-religion-aa-online"
       ],
-      "inputFingerprint": "sha256:16bbd46f30b1f1f573623ae192f11b991eee13611b9d0b7c90858a9af9612370",
+      "inputFingerprint": "sha256:7fbd0084db5ec97cd648068687daa08337eacbf08f13e84b98723a67195789e8",
       "status": "queued"
     },
     {
@@ -35327,7 +35684,7 @@
       "affectedModelIds": [
         "curriculum-liberty-criminal-justice-aa-online"
       ],
-      "inputFingerprint": "sha256:eadb68e60b7bbf4226aec7be9da0fa4285fb4147b2d012c370cd2c3bb1d9defd",
+      "inputFingerprint": "sha256:11150f966ca6437509c1be8b113b459dbfaaa5c64cbbec7f5592f3fd5315f98f",
       "status": "queued"
     },
     {
@@ -35551,7 +35908,7 @@
       "affectedModelIds": [
         "curriculum-liberty-apologetics-aa-online"
       ],
-      "inputFingerprint": "sha256:7b73389468b1c0db5d3acb6e6da9b3ef9b52cb5a73fea87c7592c12a790954c5",
+      "inputFingerprint": "sha256:f63b85081f7a0d04f7d9df56489662433fa9c14be58b1f6f37be64754878c85c",
       "status": "queued"
     },
     {
@@ -35901,7 +36258,7 @@
       "affectedModelIds": [
         "curriculum-liberty-accounting-aa-online"
       ],
-      "inputFingerprint": "sha256:5b6b772b7fa6ef70a9ef67b60e36eed6de894e961487cd3e32008a33d2b70599",
+      "inputFingerprint": "sha256:37f8ae8b8e79e00a58411afeb3e8426652c3d9df83dce4039a15d33e36c4a413",
       "status": "queued"
     },
     {
@@ -37035,7 +37392,7 @@
       "affectedModelIds": [
         "curriculum-liberty-accounting-aa-online"
       ],
-      "inputFingerprint": "sha256:b933c903611b55de295f5cc6fdf032fc0a6f68d57f60cec1b69b0f0422afaef2",
+      "inputFingerprint": "sha256:c86a824285e81ee73b85882d1bb1171e91b91c8066def8df462ec9430c30a803",
       "status": "queued"
     },
     {
@@ -37627,5 +37984,5 @@
       "status": "queued"
     }
   ],
-  "revision": "school-batch-v1:d7b82148fbaf51e5d2464c8afeefdbec29bf584eaf4252225dd73c774d4d2fb0"
+  "revision": "school-batch-v1:fa5bfbff65e571f350f0fab6550a3a23c3e095accf44c2dd4750a3631aa905a9"
 }

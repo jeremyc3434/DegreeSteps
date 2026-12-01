@@ -198,7 +198,7 @@ export const isMain=meta=>Boolean(process.argv[1])&&resolve(process.argv[1])===f
 export const slotKinds=Object.freeze(['gen-ed','major-elective','free-elective','concentration']);
 export const slotCourseSize=Object.freeze({semester:3,quarter:4.5});
 /** A slot whose own quoted label restricts it to upper-level (300/400-level, upper-division) courses. */
-export const slotUpperOnly=label=>{const text=String(label||'');return !/lower/i.test(text)&&/\b[34]00\s*\+|\b[34]00[\s-]*level|\b[34]00\s+or\s+(?:above|higher)|upper[\s-]*(?:level|division)/i.test(text);};
+export const slotUpperOnly=label=>{const text=String(label||'');return !/lower/i.test(text)&&/\b[34]00\s*\+|\b[34]00[\s-]*level|\blevel\s*[34]00\b|\b[34]00\s+or\s+(?:above|higher)|upper[\s-]*(?:level|division)/i.test(text);};
 export function slotPieces(credits,units){
   const size=slotCourseSize[units];
   if(!size||!(credits>size+1e-9))return [credits];
