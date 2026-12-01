@@ -70,7 +70,8 @@ export const SCHOOLS={
       quotes:[q(CSU_POLICY,'complete a minimum of 120 credit hours in a bachelor’s program.'),q(CSU_POLICY,'complete at least 25 percent of the courses within an undergraduate program at CSU.')],
       programQuote:'taking into consideration the degree program upper-level requirements.',
       basis:'Columbia Southern’s 2026–2028 Graduation Requirements Policy sets a 120-credit total and 25% at CSU for a bachelor’s degree but publishes no number of upper-level credits. The program catalog asks students to pick open electives “taking into consideration the degree program upper-level requirements”.',
-      task:{id:'columbia-southern-upper-level-confirmation',message:'Confirm with Columbia Southern how many upper-level (3000- and 4000-level) credits your degree needs before you choose open electives. Its catalog refers to “the degree program upper-level requirements” but publishes no number; this plan counts only its named upper-level courses.'}}},
+      task:{id:'columbia-southern-upper-level-confirmation',message:'Confirm with Columbia Southern how many upper-level (3000- and 4000-level) credits your degree needs before you choose open electives. Its catalog refers to “the degree program upper-level requirements” but publishes no number; this plan counts only its named upper-level courses.',
+        question:'Ask the school: how many upper-level credits does this degree require, and which upper-level courses must I take at Columbia Southern University itself?'}}},
     notes:{
       experientialLearningMax:{value:0.25,scope:'Prior Learning Assessment (experiential learning) credit only; not ACE-recommended courses, exams or training.',sourceIds:[CSU_SOURCES,CSU_PAGE],
         quotes:[q(CSU_SOURCES,'will consider experiential learning credit through a Prior Learning Assessment (PLA) review.'),q(CSU_SOURCES,'Transfer credit for experiential learning may not exceed 25% of the degree program.'),q(CSU_PAGE,'Transfer credit for experiential learning may not exceed 25% of the degree program.')]},
@@ -149,6 +150,7 @@ export const SCHOOLS={
       // limit or only toward the overall transfer maximum. Apply the lower reading (at most 90 alternative credits), so
       // the open question cannot make a plan exceed a published limit.
       levels:{associate:'transfer',bachelor:{conservative:{value:90,resolution:'non-binding-for-plan',reviewed:REVIEWED,
+        task:{id:'bellevue-alternative-limit-question',message:'Optional: ask Bellevue whether ACE-recommended courses such as Sophia count toward its 90-hour limit on experiential/prior learning. This plan already keeps alternative credit within 90 hours; if Bellevue says they count only toward the overall transfer maximum, you may be able to transfer more.',question:'Ask Bellevue whether ACE-recommended courses (such as Sophia) count toward its 90-hour limit on experiential/prior learning, or only toward the overall transfer maximum.'},
         basis:'Bellevue’s catalog accepts up to 90 hours of experiential/prior learning but doesn’t say whether ACE-recommended courses count toward that limit or only toward the overall transfer maximum. DegreeSteps applies the lower reading — at most 90 alternative credits — so the open question can’t make this plan exceed a published limit.'}}},
       quotes:[q(BELLEVUE,'University will accept up to 90 hours of experiential/prior'),q(BELLEVUE,'Associate of Science (A.S.) • 60 • • 2.0 2.5 15 NA NA')],
       basis:'For an associate degree the overall transfer maximum (45 of 60 credits, after the 15-credit residency) is the binding limit: Bellevue’s only narrower published limit on prior learning is 90 hours, which is higher.'}}
@@ -203,6 +205,11 @@ export async function record({base=root,only=null}={}){
         const quotes=cfg.alternative.quotes.slice(0,1),ids=sourceIdsOf(quotes),bound=alt.conservative;
         program.policies.alternativeMaxCredits={value:bound.value,creditSystem:unit,status:'conservative-lower-limit',sourceIds:ids,quotes,basis:bound.basis,reviewed:bound.reviewed};
         review.push({field:'alternativeMaxCredits',status:'resolved',resolution:bound.resolution,sourceIds:ids,quotes,checkedOn:bound.reviewed,message:bound.basis});
+        if(bound.task){// the conservative reading stands; asking the school is optional and can only add credit
+          const notes=list(program.modelFields.unresolved).filter(note=>note?.id!==bound.task.id);
+          notes.push({id:bound.task.id,message:bound.task.message,question:bound.task.question,owner:'student',status:'personal-task',kind:'confirm-with-school',field:'alternativeMaxCredits',sourceIds:ids});
+          program.modelFields.unresolved=notes;
+        }
         row.alternativeMaxCredits=bound.value;
       }else if(alt){
         review.push({field:'alternativeMaxCredits',status:'unverified',message:alt.message,question:alt.question,sourceIds:sourceIdsOf(cfg.alternative.quotes),checkedOn:CHECKED});
@@ -224,7 +231,7 @@ export async function record({base=root,only=null}={}){
           review.push({field:'upperMinCredits',status:'resolved',resolution:resolved.resolution,sourceIds:ids,quotes,checkedOn:reviewed,message:resolved.basis});
           if(resolved.task){// a published rule without a number becomes the student’s confirm-with-school task
             const notes=list(program.modelFields.unresolved).filter(note=>note?.id!==resolved.task.id);
-            notes.push({id:resolved.task.id,message:resolved.task.message,owner:'student',status:'personal-task',kind:'confirm-with-school',field:'upperMinCredits',sourceIds:ids});
+            notes.push({id:resolved.task.id,message:resolved.task.message,...(resolved.task.question?{question:resolved.task.question}:{}),owner:'student',status:'personal-task',kind:'confirm-with-school',field:'upperMinCredits',sourceIds:ids});
             program.modelFields.unresolved=notes;
           }
           row.upperMinCredits='resolved';

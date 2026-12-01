@@ -34,7 +34,7 @@ export const SCHOOL_STUDENT_TASKS=Object.freeze([
     levels:['associate','bachelor'],
     source:LIBERTY_POLICY_SOURCE,
     quote:'Prior to registering for any course at another institution, students must submit a Future Course Request to guarantee transferability.',
-    message:'Once you are a Liberty student, submit a Future Course Request before you register for any outside course in this plan. Liberty’s catalog says: “Prior to registering for any course at another institution, students must submit a Future Course Request to guarantee transferability.”'
+    message:'Submit a Future Course Request to Liberty before you register for any outside course in this plan. Liberty’s catalog says: “Prior to registering for any course at another institution, students must submit a Future Course Request to guarantee transferability.”'
   },
   {
     id:'strayer-request-to-pursue-courses',

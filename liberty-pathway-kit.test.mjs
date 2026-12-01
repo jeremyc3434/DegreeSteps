@@ -27,7 +27,7 @@ const interdisciplinaryAAAwards=new Set([
  'liberty-online-baseline-soph-0001-to-math-121',
  'liberty-online-baseline-sdcm-0047-to-cstu-101'
 ]);
-const currentDataAsOf='2026-11-29'; // Includes the separately reviewed scoped additions; original source dates remain unchanged.
+const currentDataAsOf='2026-12-01'; // Includes the scoped additions and the 2026-12-01 Liberty catalog and Sophia guide re-checks; original source dates remain unchanged.
 const cognateDocuments=[
   'content/curricula/liberty-psychology-criminal-psychology-online.json',
   'content/curricula/liberty-psychology-developmental-psychology-online.json',

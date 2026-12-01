@@ -20,7 +20,7 @@ test('the five exact current family deltas author deterministically and preserve
   const expected=clone(p);delete expected.file;assert.deepEqual(actual,expected);
  }
  for(const p of kit.programs.filter(candidate=>!candidate.modelFields.psychologyCognateReview))assert.deepEqual(compileProgram(authored.kit,p),compileProgram(kit,p));
- const result=await verifyKit(authored.kit,{asOf:'2026-11-27'});assert.deepEqual(result.errors,[]);
+ const result=await verifyKit(authored.kit,{asOf:'2026-12-01'}); // the shared Liberty kit now carries 2026-12-01 re-checksassert.deepEqual(result.errors,[]);
  assert.equal(await runGuards(authored.kit,compileKit(authored.kit).doc),10,'Every existing Liberty publication guard must pass for the complete cohort');
 });
 

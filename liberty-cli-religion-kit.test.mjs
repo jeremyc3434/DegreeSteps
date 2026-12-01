@@ -10,7 +10,7 @@ import {assessPathwayQuality} from './scripts/pathway-quality.mjs';
 import {libertyCLIShortfallReview as shortfallReview} from './scripts/liberty-cli-shortfall-review.mjs';
 
 const review=await readLibertyCLIReligionReview(),kit=await loadKit(join(kitsRoot,'liberty'));
-const currentDataAsOf='2026-11-29'; // Current factory output includes November29 evidence; the older CLI award packet is unchanged.
+const currentDataAsOf='2026-12-01'; // Current factory output includes the 2026-12-01 Liberty catalog and Sophia guide re-checks; the older CLI award packet is unchanged.
 const shortfall=shortfallReview.targets.find(target=>target.modelId==='curriculum-liberty-psychology-bs-online');
 const {doc}=compileKit(kit),awardIds=new Set(review.awards.map(award=>award.id));
 const rows=kit.equivalencies.equivalencies.filter(row=>awardIds.has(row.optionId));

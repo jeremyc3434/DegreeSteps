@@ -337,7 +337,7 @@ export function classifyModelFindings(model,{asOf,plan}={}){
   if(/duplicate.award exclusions?/i.test(message)){
    add('missing-research','duplicate-award-research',message,{...extra,blocking:true,legacyBlocking:note.blocking!==false,publicationPolicy:'complete-source-and-award-evidence'});continue;
   }
-  if(note.owner==='student'&&note.status==='personal-task'&&bound(sources,note.sourceIds))add('student-task','personal-condition',message,{...extra,blocking:false,executionRequired:true});
+  if(note.owner==='student'&&note.status==='personal-task'&&bound(sources,note.sourceIds))add('student-task','personal-condition',message,{...extra,blocking:false,executionRequired:true,...(text(note.question)?{question:text(note.question)}:{})});
   else if(typeof input==='string'&&scopeNote(message))add(scopeNote(message),'baseline-scope',message,{...extra,blocking:false,executionRequired:false,classificationBasis:'recognized-scope-statement'});
   else if(note.blocking===false&&bound(sources,note.sourceIds))add('missing-research','optional-research',message,{...extra,blocking:false});
   else add('missing-research','unresolved-research',message,extra);

@@ -130,8 +130,14 @@ test('all active source and standalone curricula load once per file and preserve
         assert.equal(row.status,'planned','Source review must not turn an unfinished course into completed learning: '+entry.id);
       }
     }else{
-      assert.equal(draft.plan.readiness,'draft','Open research or individual applicability must remain explicit: '+entry.id);
-      assert(draft.plan.validation.errors.length>0,entry.id+' needs a concrete reason for its draft status');
+      // Since 2026-12-01 a documented policy answer (quoted, linked) clears the planner's policy check. Such a plan may be
+      // planner-valid, but it still must not be publication-ready: its open course rows stay explicit at the confirmation tier.
+      const outcome=quality.programs.find(program=>program.modelId===entry.id);
+      if(draft.plan.readiness==='review-ready')assert(outcome&&outcome.publication.ready===false&&outcome.publication.buildable===true&&outcome.publication.schoolLevelBlockers.length===0&&outcome.publication.reasonCodes.length>0,'Open research or individual applicability must remain explicit: '+entry.id);
+      else{
+        assert.equal(draft.plan.readiness,'draft','Open research or individual applicability must remain explicit: '+entry.id);
+        assert(draft.plan.validation.errors.length>0,entry.id+' needs a concrete reason for its draft status');
+      }
     }
     if(legacyAPUAssociateIds.includes(entry.id)){
       assert.equal(researchedReady.has(entry.id),false,'A reviewed APU edition cannot silently promote its legacy open-slot model');

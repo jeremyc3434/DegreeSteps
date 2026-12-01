@@ -358,6 +358,20 @@
         "checkedOn": "2026-12-01",
         "message": "Bellevue’s catalog accepts up to 90 hours of experiential/prior learning but doesn’t say whether ACE-recommended courses count toward that limit or only toward the overall transfer maximum. DegreeSteps applies the lower reading — at most 90 alternative credits — so the open question can’t make this plan exceed a published limit."
       }
+    ],
+    "unresolved": [
+      {
+        "id": "bellevue-alternative-limit-question",
+        "message": "Optional: ask Bellevue whether ACE-recommended courses such as Sophia count toward its 90-hour limit on experiential/prior learning. This plan already keeps alternative credit within 90 hours; if Bellevue says they count only toward the overall transfer maximum, you may be able to transfer more.",
+        "question": "Ask Bellevue whether ACE-recommended courses (such as Sophia) count toward its 90-hour limit on experiential/prior learning, or only toward the overall transfer maximum.",
+        "owner": "student",
+        "status": "personal-task",
+        "kind": "confirm-with-school",
+        "field": "alternativeMaxCredits",
+        "sourceIds": [
+          "bellevue-catalog-2025-2027-degree-requirements"
+        ]
+      }
     ]
   }
 }
