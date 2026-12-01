@@ -12,6 +12,8 @@ let catalog,rows=[],openIds=new Set(),index={plans:{},subjects:{}},limit=12;
 let personalController=null,personalAvailable=false,personalEnabled=false,personalPending=false,personalComplete=false,personalScopeKey='',personalRevision=0,personalError='',personalChecked=0,personalTotal=0,personalResults=new Map();
 const filterDefaults={q:'',subject:'',level:'',format:'',pace:'',billing:'',cbe:false,share:'',budget:'',sort:'cost',confirm:true};
 const filters={...filterDefaults};
+function syncFiltersDrawer(){const drawer=$('start-filters-drawer');if(!drawer||typeof window.matchMedia!=='function')return;const desktop=window.matchMedia('(min-width:1050px)');if(desktop.matches)drawer.open=true;if(!syncFiltersDrawer.bound){syncFiltersDrawer.bound=true;desktop.addEventListener?.('change',syncFiltersDrawer);}}
+syncFiltersDrawer();
 const paceLabels={'self-paced':'Self-paced',scheduled:'Term-based'},billingLabels={'per-credit':'Per credit',subscription:'Subscription','flat-term':'Flat price per term',annual:'Annual tuition'};
 const purposes={any:'any-degree',grow:'career-growth',change:'change-career',licensed:'licensed-career'},priorities={cost:'cost',outside:'transfer',time:'speed'};
 // The licensed careers DegreeSteps asks about, with the same names as the deeper questions (portal.js goalChoices).
