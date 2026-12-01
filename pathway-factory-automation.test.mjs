@@ -198,17 +198,20 @@ test('plans flagged in plan-freshness.json show a neutral rechecking note; a mis
     await mkdir(join(dist,'data'),{recursive:true});
     await writeFile(join(dist,'data/plan-freshness.json'),'');
     assert.deepEqual(await loadPlanFreshness(dist),{},'empty file');
-    await writeFile(join(dist,'data/plan-freshness.json'),JSON.stringify({kind:'plan-freshness',version:1,plans:{'demo-bba':{status:'rechecking',since:'2026-11-23'},'demo-bad':{status:'rechecking',since:'soon'}}}));
+    await writeFile(join(dist,'data/plan-freshness.json'),JSON.stringify({kind:'plan-freshness',version:1,plans:{'demo-bba':{status:'rechecking',since:'2026-11-23'},'demo-due':{status:'due',lastChecked:'2026-10-28',dueOn:'2026-11-27'},'demo-bad':{status:'rechecking',since:'soon'}}}));
     const plans=await loadPlanFreshness(dist);
     assert.deepEqual(freshnessFor(plans,'demo-bba'),{status:'rechecking',since:'2026-11-23'});
+    assert.deepEqual(freshnessFor(plans,'demo-due'),{status:'due',lastChecked:'2026-10-28',dueOn:'2026-11-27'});
     assert.equal(freshnessFor(plans,'demo-bad'),null);assert.equal(freshnessFor(plans,'other'),null);
     assert.equal(freshnessNoteHTML(null),'');
     assert.equal(freshnessNoteHTML(freshnessFor(plans,'demo-bba')),'<p class="public-plan-freshness" role="note">Rechecking: the school updated a source page on November 23, 2026.</p>');
+    assert.equal(freshnessNoteHTML(freshnessFor(plans,'demo-due')),'<p class="public-plan-freshness" role="note">A cited source was last checked October 28, 2026 and is due for a scheduled recheck.</p>');
   }finally{await rm(dist,{recursive:true,force:true});}
   // The finder card and the worksheet read the same optional file and render the same wording.
   for(const file of ['dist/programs.js','dist/sheet.js']){
     const source=await readFile(file,'utf8');
     assert.match(source,/fetch\('data\/plan-freshness\.json'\)/,file);
     assert.match(source,/Rechecking: the school updated a source page on /,file);
+    assert.match(source,/A cited source was last checked /,file);
   }
 });

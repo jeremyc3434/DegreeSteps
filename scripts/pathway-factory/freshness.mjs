@@ -9,7 +9,13 @@
  *          [--plan-freshness dist/data/plan-freshness.json] [--previous <old plan-freshness.json>] [--dry-run]
  *          [--url <substring>] [--limit N] [--delay ms] [--timeout ms] [--summary-md <file>]
  * --dry-run writes only the report (to --report) and never stores new captures or plan-freshness.json.
+ *
+ * Scheduled recheck flags (separate from a detected page change) are also written into plan-freshness.json.
+ * Kits do not store recheck-by dates, so a source is due when its earliest real checked/accessed/fetched
+ * date is at least SCHEDULED_RECHECK_DAYS old. That interval is the review window already documented in
+ * docs/pathway-quality-contract.md and docs/pathway-review-workflow.md. Dates are never invented.
  */
+
 import {readFile,readdir,appendFile} from 'node:fs/promises';
 import {resolve,join} from 'node:path';
 import {tableSignature,parseRows} from './import-sophia-partner.mjs';
@@ -20,6 +26,21 @@ import {quotedClaims} from './verify.mjs';
 export const FRESHNESS_USER_AGENT='DegreeSteps-FreshnessCheck/1.0 (+https://degreesteps.com; weekly source freshness check)';
 export const reportPath=resolve(root,'content/freshness/report.json');
 export const planFreshnessPath=resolve(root,'dist/data/plan-freshness.json');
+/** Documented review window for dated kit evidence. Active evidence at least 30 days old is due for review. */
+export const SCHEDULED_RECHECK_DAYS=30;
+export const SCHEDULED_RECHECK_BASIS='Evidence at least 30 days old is due for review (docs/pathway-quality-contract.md; docs/pathway-review-workflow.md). lastChecked is the earliest dated source the plan cites; dates are never invented.';
+export function addUtcDays(iso,days=SCHEDULED_RECHECK_DAYS){
+  if(!dateOnly(iso))return '';
+  const [y,m,d]=iso.split('-').map(Number),dt=new Date(Date.UTC(y,m-1,d));
+  dt.setUTCDate(dt.getUTCDate()+Number(days));
+  return dt.toISOString().slice(0,10);
+}
+/** Earliest real YYYY-MM-DD on a source. Undated sources contribute no date. */
+export function sourceCheckedOn(source){
+  return ['checkedOn','checked','retrievedOn','accessedOn','accessed','fetchedAt'].map(key=>String(source?.[key]||'').slice(0,10)).filter(dateOnly).sort()[0]||'';
+}
+function sortPlans(plans){return Object.fromEntries(Object.entries(plans).sort(([a],[b])=>a.localeCompare(b)));}
+
 export const normalizedHash=text=>sha256(normalizeText(text));
 const rel=(path,base)=>{const full=resolve(base,path);return full.startsWith(base+'/')?full.slice(base.length+1):full;};
 
@@ -92,8 +113,84 @@ export function planFreshness(changed,{asOf,previous}={}){
   for(const entry of changed)for(const program of entry.programs)for(const id of program.routeIds){
     const since=previous?.plans?.[id]?.since;plans[id]={status:'rechecking',since:dateOnly(since)&&since<=asOf?since:asOf};
   }
-  return {kind:'plan-freshness',version:1,generatedOn:asOf,plans:Object.fromEntries(Object.entries(plans).sort(([a],[b])=>a.localeCompare(b)))};
+  return {kind:'plan-freshness',version:1,generatedOn:asOf,scheduledRecheckDays:SCHEDULED_RECHECK_DAYS,scheduledRecheckBasis:SCHEDULED_RECHECK_BASIS,plans:sortPlans(plans)};
 }
+
+/**
+ * Plans whose cited sources are due for the scheduled 30-day recheck.
+ * lastChecked is the earliest dated cited source; dueOn is lastChecked plus the documented interval.
+ */
+function flagDue(plans,ids,dates,asOf,days){
+  if(!dates.length)return;
+  const lastChecked=dates[0],dueOn=addUtcDays(lastChecked,days);
+  if(!dueOn||dueOn>asOf)return;
+  for(const id of ids){
+    if(!id)continue;
+    const prev=plans[id];
+    if(!prev||lastChecked<prev.lastChecked)plans[id]={status:'due',lastChecked,dueOn};
+  }
+}
+async function loadPublishedModel(dist,file,id){
+  const data=await readJSON(join(dist,file));
+  if(data?.id===id)return data;
+  return list(data?.models).find(model=>model.id===id)||null;
+}
+/**
+ * Plans whose cited sources are due for the scheduled 30-day recheck.
+ * lastChecked is the earliest dated cited source; dueOn is lastChecked plus the documented interval.
+ * Kit programs and published models (the IDs students actually open) are both included; a published
+ * model's own sources win for the same id because those are the sources the plan page cites.
+ */
+export async function scheduledDuePlans({base=root,kitsDir,asOf=todayDate(),days=SCHEDULED_RECHECK_DAYS,dist=resolve(base,'dist')}={}){
+  if(!dateOnly(asOf))throw Error('asOf must be YYYY-MM-DD');
+  const rootKits=kitsDir??resolve(base,'content/pathway-kits');
+  const providers=await loadProviders(join(rootKits,'providers')),plans={};
+  for(const dir of await kitDirs(rootKits)){
+    const kit=await loadKit(dir,{providers});
+    for(const program of kit.programs){
+      const index=sourceIndex(kit,program);
+      const dates=[...programSourceIds(kit,program)].map(id=>sourceCheckedOn(index.get(id)?.source)).filter(Boolean).sort();
+      flagDue(plans,[...list(program.routeIds),program.modelId],dates,asOf,days);
+    }
+  }
+  try{
+    const registry=await readJSON(join(dist,'data/curriculum-registry.json'));
+    for(const entry of list(registry.models)){
+      if(!entry?.id||!entry.path)continue;
+      const model=await loadPublishedModel(dist,entry.path,entry.id);
+      if(!model)continue;
+      const dates=list(model.sources).map(sourceCheckedOn).filter(Boolean).sort();
+      flagDue(plans,[entry.id,...list(entry.routeIds),...list(model.routeIds),model.id],dates,asOf,days);
+    }
+    const library=await readJSON(join(dist,'data/plan-library-index.json'));
+    for(const [planId,entry] of Object.entries(library.plans||{})){
+      const due=plans[entry.modelId]||plans[planId];
+      if(due)flagDue(plans,[planId,entry.modelId],[due.lastChecked],asOf,days);
+    }
+  }catch(error){
+    if(error?.code!=='ENOENT')throw error;
+  }
+  return sortPlans(plans);
+}
+
+/** Rechecking (a live page changed) wins over a scheduled-due flag for the same plan. */
+export function mergePlanFreshness(rechecking,{duePlans={},asOf}={}){
+  const plans={...duePlans};
+  for(const [id,entry] of Object.entries(rechecking?.plans||{})){
+    if(entry?.status==='rechecking'&&dateOnly(entry.since||''))plans[id]={status:'rechecking',since:entry.since};
+  }
+  return {kind:'plan-freshness',version:1,generatedOn:asOf||rechecking?.generatedOn,scheduledRecheckDays:SCHEDULED_RECHECK_DAYS,scheduledRecheckBasis:SCHEDULED_RECHECK_BASIS,plans:sortPlans(plans)};
+}
+
+export async function writeMergedPlanFreshness({asOf=todayDate(),previous,target=planFreshnessPath,base=root}={}){
+  let existing=previous;
+  if(!existing)try{existing=await readJSON(target);}catch{existing={plans:{}};}
+  const rechecking={plans:Object.fromEntries(Object.entries(existing?.plans||{}).filter(([,entry])=>entry?.status==='rechecking'&&dateOnly(entry.since||'')))};
+  const flags=mergePlanFreshness(rechecking,{duePlans:await scheduledDuePlans({base,asOf}),asOf});
+  await writeJSON(target,flags);
+  return flags;
+}
+
 
 export async function checkFreshness({base=root,kitsDir,capturesDir,asOf=todayDate(),fetchImpl=globalThis.fetch,write=true,delayMs=1000,timeoutMs=30000,filter='',limit=Infinity,sleep=ms=>new Promise(r=>setTimeout(r,ms)),log=console.log,now=()=>new Date()}={}){
   capturesDir??=resolve(base,'content/source-captures');
@@ -168,10 +265,11 @@ async function main(){
     const target=args['plan-freshness']?resolve(args['plan-freshness']):planFreshnessPath;
     let previous=null;try{previous=await readJSON(args.previous?resolve(args.previous):target);}catch{}
     let committed=null;try{committed=await readJSON(target);}catch{}
-    flags=planFreshness(report.changed,{asOf,previous});
+    const rechecking=planFreshness(report.changed,{asOf,previous});
+    flags=mergePlanFreshness(rechecking,{duePlans:await scheduledDuePlans({asOf}),asOf});
     flagsChanged=JSON.stringify(flags.plans)!==JSON.stringify(committed?.plans||{});
-    // No flags and no file: nothing to write, so the site stays exactly as it was.
-    if(Object.keys(flags.plans).length||committed)await writeJSON(target,flags);
+    // Always write the merged file so scheduled-due notes stay current even when no page changed.
+    await writeJSON(target,flags);
   }
   const md=summaryMarkdown(report,{planFlags:Object.keys(flags.plans).length});
   console.log(md);
