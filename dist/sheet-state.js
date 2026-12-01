@@ -248,7 +248,7 @@
     return next;
   }
   function correctProgress(state,recordId,progress,options={}) {
-    if(!['planned','in-progress'].includes(progress))throw new Error('Choose Not started or In progress when correcting a course.');
+    if(!['planned','in-progress'].includes(progress))throw new Error('Choose Planned or Taking now when correcting a course.');
     recordId=identifier(recordId,'learning record');
     const records=list(state?.learning).filter(record=>record?.id===recordId),existing=records[0];
     if(records.length!==1)throw new Error('Open the original course in My courses before changing its progress.');
@@ -364,7 +364,7 @@
     for(const row of list(plan?.rows)){
       const req=list(program?.requirements).find(item=>item.id===row.requirementId),option=row.option||{};
       const unmapped=!['reported','confirmed'].includes(row.status)&&['research-gap','conditional-gap','excluded-source'].includes(row.placementReason);
-      const progress={planned:'Planned',reported:'Completed',confirmed:'Completed',unresolved:'Unresolved','in-progress':'In progress',earned:'Completed'}[row.status]||row.status||'Unresolved';
+      const progress={planned:'Planned',reported:'Completed',confirmed:'Completed',unresolved:'Unresolved','in-progress':'Taking now',earned:'Finished'}[row.status]||row.status||'Unresolved';
       // A plan that needs school confirmation labels each row as the worksheet does (course-plan-view.js reviewLabel).
       const reviewed=!['confirmed','reported'].includes(row.status)&&typeof review==='function'?review(req,option):'';
       const label=row.status==='confirmed'?'School-confirmed placement':row.status==='reported'?'Awaiting school evaluation':reviewed || list(row.conditions).join(' | ') || (option.evidence==='conditional'?'Conditional mapping; confirm with school':option.id?'Confirm current applicability':'Course selection required');

@@ -38,7 +38,7 @@
   saved=result.state;storageOk=true;note('');
   return result;
  }
- const progressName=status=>status==='in-progress'?'Taking':status==='earned'?'Finished':'Not started';
+ const progressName=status=>({earned:'Finished','in-progress':'Taking now',planned:'Planned',saved:'Considering'}[status]||status);
  function addCatalog(course){
   return writeLatest(latest=>{
    const existing=Library.findRecord(latest,course);

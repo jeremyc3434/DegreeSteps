@@ -11,7 +11,65 @@
   const hasUnits = record => ['semester','quarter','competency-unit'].includes(record.creditSystem);
   const knownCredits = record => Number.isFinite(record.credits) && record.credits > 0 && hasUnits(record);
   const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg>';
-  function nextWin(state, draft) {
+  function schoolKey(value) {
+    return String(value || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').replace(/\b(?:the|university|college|univ)\b/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+  function sameSchool(a, b) {
+    const x = schoolKey(a), y = schoolKey(b);
+    return Boolean(x && y && (x === y || x.includes(y) || y.includes(x)));
+  }
+  function programLevel(draft) {
+    const raw = String(draft.pathway?.level || draft.program?.level || '').toLowerCase();
+    if (raw.startsWith('master')) return 'master';
+    if (raw.startsWith('doctor')) return 'doctorate';
+    if (raw.startsWith('special')) return 'specialist';
+    if (raw.startsWith('bachelor')) return 'bachelor';
+    if (raw.startsWith('associate')) return 'associate';
+    return raw;
+  }
+  function isGraduate(draft) { return ['master', 'doctorate', 'specialist'].includes(programLevel(draft)); }
+  function admissionFacts(draft, extras) {
+    const reqs = list(extras?.programRequirements).concat(list(draft.program?.programRequirements), list(draft.pathway?.programRequirements));
+    return reqs.find(item => item?.kind === 'admission' && (item.type === 'prior-degree' || /bachelor/i.test(item.label || '')))
+      || reqs.find(item => item?.kind === 'admission' && item.prominent)
+      || null;
+  }
+  function graduateTransferOpen(plan) {
+    return list(plan?.rows).some(row => row.status === 'planned' && row.option && row.option.provider !== 'University' && row.option.evidence === 'published' && row.option.preapprovalRequired !== true);
+  }
+  function enrolledAtThisSchool(state, draft) {
+    const p = state.profile || {}, school = draft.program?.school || draft.pathway?.school || '';
+    if (p.learnerStage !== 'enrolled') return false;
+    if (p.planningIntent === 'compare' && p.currentSchool && !sameSchool(p.currentSchool, school)) return false;
+    if (p.currentSchool) return sameSchool(p.currentSchool, school);
+    return p.planningIntent === 'finish-current' && Boolean(school);
+  }
+  function checklistTask(state, draft, id) {
+    try {
+      const checklist = getChecklist?.()?.build(state, draft);
+      return checklist?.valid ? checklist.tasks.find(item => item.id === id) : null;
+    } catch { return null; }
+  }
+  function sourcedPreapproval(state, draft) {
+    if (!enrolledAtThisSchool(state, draft) || !draft.plan) return null;
+    const task = checklistTask(state, draft, 'outside-course-approval');
+    if (task && ['waiting', 'done'].includes(task.status)) return null;
+    const school = draft.program?.school || draft.pathway?.school || 'this school';
+    const rows = list(draft.plan.rows).filter(row => row.status === 'planned' && row.option && row.option.provider !== 'University');
+    const flagged = rows.find(row => row.option.preapprovalRequired === true);
+    const fromTask = list(draft.plan.personalTasks).find(item => /future course request|pre-?approval|approval before (?:you )?(?:register|buy|taking)|get approval before/i.test(item.message || item.title || item.text || ''));
+    const condition = flagged && list(flagged.option.conditions).map(String).find(text => /future course request|pre-?approval|already enrolled/i.test(text));
+    if (!flagged && !fromTask) return null;
+    const specific = condition || fromTask?.message || fromTask?.title || fromTask?.text || '';
+    return {
+      id: 'preapproval',
+      title: /future course request/i.test(specific) ? 'Submit a Future Course Request before outside courses' : 'Get approval before buying outside courses',
+      detail: 'You’re already enrolled at '+school+'. '+(specific || 'This school’s published rules require approval before you register for an outside course.'),
+      label: 'Prepare the approval request',
+      href: 'portal.html?view=school&action=outside-course-approval'
+    };
+  }
+  function nextWin(state, draft, extras) {
     const tasks = Journey.tasks(state, draft), p = state.profile || {}, learning = list(state.learning), plan = draft.plan;
     if (!tasks[0].complete) return {id:'goal',title:'Choose where you want to go',detail:'Your course collection stays with you as your goal changes.',label:'Continue setup',href:'portal.html?view=setup'};
     if (draft.targetReviewNeeded) return {id:'goal-fit',title:'Check this degree against your goal',detail:'Your degree, career goal or study format do not currently fit together. Your courses stay saved.',label:'Review my goal',href:'portal.html?view=edit'};
@@ -36,8 +94,22 @@
     if (taking) return {id:'taking',requirementId:list(draft.collectionMatch?.placements).find(placement=>placement.learningId===taking.id&&list(plan.rows).some(row=>row.requirementId===placement.requirementId&&row.status==='planned'&&row.option?.id===placement.optionId))?.requirementId||null,title:'Keep going with '+taking.title,detail:'Record it as finished when you are done. Your school’s evaluation stays separate.',label:'Update my progress',href:'courses.html?tab=mine&record='+encodeURIComponent(taking.id)};
     // Keep a course already underway in view while unrelated past records wait for evaluation.
     // Goal, record-detail and curriculum conflicts still take precedence above.
+    const preapproval = sourcedPreapproval(state, draft);
+    if (preapproval) return preapproval;
     const unmatched = list(draft.match?.unmatched).filter(record => record.status === 'earned');
-    if (unmatched.length) return {id:'evaluation',title:'Find out where your past courses count',detail:unmatched.length+' finished course'+(unmatched.length===1?' needs':'s need')+' a degree-specific evaluation. Unreviewed does not mean rejected.',label:'Prepare evaluation request',href:'portal.html?view=school'};
+    if (unmatched.length) {
+      if (isGraduate(draft) && !graduateTransferOpen(plan)) {
+        const admission = admissionFacts(draft, extras);
+        return {
+          id:'admission',
+          title: admission?.label || 'Confirm admission requirements',
+          detail: (admission?.detail || 'This graduate program lists a prior degree for admission.')+' Undergraduate courses in your collection are not counted toward this degree.',
+          label: 'Review admission requirements',
+          href: 'portal.html?view=school'
+        };
+      }
+      return {id:'evaluation',title:'Find out where your past courses count',detail:unmatched.length+' finished course'+(unmatched.length===1?' needs':'s need')+' a degree-specific evaluation. Unreviewed does not mean rejected.',label:'Prepare evaluation request',href:'portal.html?view=school'};
+    }
     const outside = list(plan.rows).filter(row => row.status === 'planned' && row.option?.provider !== 'University' && row.option && !/gap|excluded/.test(row.placementReason || ''));
     const course = outside.find(row => row.option.evidence === 'published' && row.option.preapprovalRequired !== true) || outside[0];
     if (course) {const documented=course.option.evidence === 'published' && course.option.preapprovalRequired !== true;return {id:'first-course',requirementId:course.requirementId,title:documented?'Start '+course.option.title:'Review '+course.option.title,detail:course.option.title+' · '+course.option.provider+'. '+(documented?'See where it fits in your degree and open the course.':'DegreeSteps still needs to resolve this option’s transfer conditions. Documented alternatives are shown with their sources.'),label:documented?'View this course':'View course options',href:'plan.html?course='+encodeURIComponent(course.requirementId)};}

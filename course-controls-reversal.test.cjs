@@ -125,7 +125,7 @@ test('a deep-linked confirmed completion can be canceled or explicitly reversed 
 
 test('deep-linked progress edits retain the editor on failed save and preserve legacy planned records on inspection',async()=>{
   const initial=Library.saveCourse(Library.initialize(null),course),id=initial.learning[0].id;initial.learning[0].status='planned';
-  const inspected=mount(initial,'?tab=mine&record='+id);await inspected.ready;assert.equal(inspected.node('course-edit-progress').value,'saved');inspected.node('course-status-form').emit('submit');assert.deepEqual(inspected.saved(),initial);
+  const inspected=mount(initial,'?tab=mine&record='+id);await inspected.ready;assert.equal(inspected.node('course-edit-progress').value,'planned');inspected.node('course-status-form').emit('submit');assert.deepEqual(inspected.saved(),initial);
   const failed=mount(initial,'?tab=mine&record='+id);await failed.ready;failed.block();failed.editProgress('earned');failed.node('course-status-form').emit('submit');
   assert.deepEqual(failed.saved(),initial);assert(failed.node('course-status-dialog').open);assert.equal(failed.node('course-edit-progress').value,'earned');assert.match(failed.node('courses-error').textContent,/could not save/);
 });
