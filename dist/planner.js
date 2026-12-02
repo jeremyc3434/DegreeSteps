@@ -37,6 +37,14 @@
   const overlapContent=row=>{const option=row&&row.option;if(!option||option.provider==='University'||option.provider==='Prior learning'||option.receivingCourseRepeatable||row.selectionRequired||option.selectionRequired)return null;const key=contentKey(option.title);return key?{key,action:overlapActionKey(option)}:null;};
   /** Number of extra different courses that repeat a subject already in the rows (0 when no two differ). */
   function contentOverlapCount(rows){const groups=new Map();for(const row of rows){const c=overlapContent(row);if(!c)continue;if(!groups.has(c.key))groups.set(c.key,new Set());groups.get(c.key).add(c.action);}let n=0;for(const set of groups.values())n+=set.size-1;return n;}
+  // Overlap-avoiding second pass. The first pass keeps the long-standing objective. Only when its plan repeats a
+  // subject does a second pass look for a plan that is equal on outside credits, unpriced providers and modeled
+  // cost and that adds no outside course at any provider (so no membership month, exam or purchase count can grow
+  // under any pace or price assumption). The first plan is kept unless that second plan has strictly fewer overlaps.
+  const OVERLAP_PASS = typeof Symbol === 'function' ? Symbol('degreeContentOverlapPass') : '__degreeContentOverlapPass';
+  const overlapPassOf = input => input && Object.prototype.hasOwnProperty.call(input, OVERLAP_PASS) ? input[OVERLAP_PASS] : undefined;
+  function outsideActionCounts(rows){const actions=new Map();for(const row of rows||[]){const option=row&&row.option;if(!option||row.status!=='planned'||option.provider==='University')continue;actions.set(optionKey(option),option.provider);}const counts=new Map();for(const provider of actions.values())counts.set(provider,(counts.get(provider)||0)+1);return counts;}
+  function excessOutsideActions(counts, limits){let excess=0;for(const [provider,count] of counts)excess+=Math.max(0,count-(limits.get(provider)||0));return excess;}
   const optionKey = option => option.bundleId ? 'bundle:' + option.bundleId : (option.provider + ':' + (option.code || option.id));
   const sourceActionKey = option => option.provider + ':' + (option.code || (option.bundleId ? 'bundle:' + option.bundleId : option.id));
   const sameLearningAction = (left, right) => optionKey(left) === optionKey(right) || Boolean(left.code && left.provider === right.provider && left.code === right.code);
@@ -938,7 +946,10 @@
     // residency constraints; they never acquire an unmonitored claim.
     const assessmentTieBreak = score => input.proctoringPreference === 'avoid' ? [...(Array.isArray(score) ? score : [score]),futureActions(rows).filter(action => action.rows.some(row => (Assessment?.statusFor?.(program,row.option) || assessmentFor(program,row.option).status) === 'unknown')).length] : score;
     if (priority === 'campus') return assessmentTieBreak(t.external * 100000 + cost.knownSubtotal);
-    if (priority === 'transfer') return assessmentTieBreak([-t.external, unpricedProviders, cost.knownSubtotal, contentOverlapCount(rows), providerCount]);
+    if (priority === 'transfer') {
+      const pass = overlapPassOf(input);
+      return assessmentTieBreak(pass ? [-t.external, unpricedProviders, cost.knownSubtotal, excessOutsideActions(outsideActionCounts(rows), pass.limits), contentOverlapCount(rows), providerCount] : [-t.external, unpricedProviders, cost.knownSubtotal, providerCount]);
+    }
     if (priority === 'speed') {
       if (hasComparableTiming(program, input)) {
         const timing = timingModel(program, rows, input);
@@ -1037,8 +1048,15 @@
       minimum[depth][part] = minimum[depth + 1][part] + Math.min(...decisions[depth].choices.map(meta => meta.parts[part]));
       maximum[depth][part] = maximum[depth + 1][part] + Math.max(...decisions[depth].choices.map(meta => meta.parts[part]));
     }
-    const current = Array(dimensions).fill(0), sources = new Map(), bundles = new Map(), receiving = new Map(), providers = new Map(), actions = new Map(), actionWeeks = new Map(), exams = new Map(), unknownProviderSelections = new Map(), purchases = new Map(), contents = new Map();
-    let overlapCount = 0;
+    const current = Array(dimensions).fill(0), sources = new Map(), bundles = new Map(), receiving = new Map(), providers = new Map(), actions = new Map(), actionWeeks = new Map(), exams = new Map(), unknownProviderSelections = new Map(), purchases = new Map(), contents = new Map(), providerActions = new Map();
+    let overlapCount = 0, excessActions = 0;
+    const overlapPass = overlapPassOf(input);
+    const changeProviderActions = (provider, delta) => {
+      if (!overlapPass) return;
+      const before = providerActions.get(provider) || 0, after = before + delta, limit = overlapPass.limits.get(provider) || 0;
+      if (after) providerActions.set(provider, after); else providerActions.delete(provider);
+      excessActions += Math.max(0, after - limit) - Math.max(0, before - limit);
+    };
     const knownProviders = new Set(['University', 'Sophia', 'Study.com', 'CLEP', 'DSST']);
     const quotedProvider = provider => input.providerQuotes && typeof input.providerQuotes === 'object' && !Array.isArray(input.providerQuotes) && Object.prototype.hasOwnProperty.call(input.providerQuotes,provider);
     const settings = input.timing || {}, durations = settings.externalWeeks || {}, comparableTiming = input.priority === 'speed' && hasComparableTiming(program, input);
@@ -1101,9 +1119,9 @@
           if(prices.size)purchases.set(meta.action,prices);else purchases.delete(meta.action);
         }
         if (meta.provider === 'CLEP') increment(exams, meta.action, delta);
-        if (delta > 0 && !actions.has(meta.action)) actionWeeks.set(meta.action, number(durations[meta.provider]));
+        if (delta > 0 && !actions.has(meta.action)) { actionWeeks.set(meta.action, number(durations[meta.provider])); changeProviderActions(meta.provider, 1); }
         increment(actions, meta.action, delta);
-        if (delta < 0 && !actions.has(meta.action)) actionWeeks.delete(meta.action);
+        if (delta < 0 && !actions.has(meta.action)) { actionWeeks.delete(meta.action); changeProviderActions(meta.provider, -1); }
       }
     }
     let fixedConflict = false;
@@ -1141,7 +1159,7 @@
       cost = roundLower(cost, 100);
       let score;
       if (input.priority === 'campus') score = snapUp(Math.max(current[0] + low[0], externalMinimum - 0.001)) * 100000 + cost;
-      else if (input.priority === 'transfer') score = [-maxExternal, unpricedProviders, cost, overlapCount, providers.size];
+      else if (input.priority === 'transfer') score = overlapPass ? [-maxExternal, unpricedProviders, cost, excessActions, overlapCount, providers.size] : [-maxExternal, unpricedProviders, cost, providers.size];
       else if (input.priority === 'speed') {
         // Once the preceding university-credit bound is attained, all other
         // required future credits need external actions. Even the largest
@@ -1326,6 +1344,20 @@
     return defaults;
   }
   function generate(program, inputValue, withoutReviewedDefaults=false) {
+    if (overlapPassOf(inputValue) !== undefined || !program || typeof program !== 'object' || normalizedInput(inputValue).priority !== 'transfer') return generateOnce(program, inputValue, withoutReviewedDefaults);
+    const first = generateOnce(program, {...inputValue, [OVERLAP_PASS]: null}, withoutReviewedDefaults), firstOverlap = contentOverlapCount(first.rows);
+    if (!firstOverlap || first.validation?.academicCountsValid !== true) return first;
+    const limits = outsideActionCounts(first.rows);
+    const second = generateOnce(program, {...inputValue, [OVERLAP_PASS]: {limits}}, withoutReviewedDefaults);
+    const secondCounts = outsideActionCounts(second.rows), knownCost = plan => Number(plan.costs?.knownSubtotal);
+    const unpriced = plan => new Set(plan.rows.filter(row => row.status === 'planned' && row.option && row.option.provider !== 'University' && !(plan.costs?.providerCosts || []).some(item => item.provider === row.option.provider && finite(item.amount))).map(row => row.option.provider)).size;
+    const accepted = second.validation?.academicCountsValid === true && contentOverlapCount(second.rows) < firstOverlap &&
+      near(second.totals.external, first.totals.external) && near(second.totals.institutional, first.totals.institutional) &&
+      unpriced(second) <= unpriced(first) && finite(knownCost(first)) && finite(knownCost(second)) && knownCost(second) <= knownCost(first) + 0.001 &&
+      !excessOutsideActions(secondCounts, limits) && (second.validation?.errors || []).length <= (first.validation?.errors || []).length;
+    return accepted ? second : first;
+  }
+  function generateOnce(program, inputValue, withoutReviewedDefaults=false) {
     if (!program || typeof program !== 'object' || generatingCreditBalances.has(program)) return generateInContext(program,inputValue,withoutReviewedDefaults);
     const policy=creditBalancePolicy(program);
     generatingCreditBalances.set(program,policy);

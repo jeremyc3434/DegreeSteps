@@ -1,6 +1,8 @@
 // The default plan generator prefers an equally good plan that does not repeat a subject through two different outside
-// courses (the "Needs attention: two courses cover the same subject" notice). It never trades away outside credits,
-// provider pricing or known cost for this; when no equal alternative exists the overlap stays and the notice still shows.
+// courses (the "Needs attention: two courses cover the same subject" notice). Only when the usual plan repeats a subject
+// does it look again, and it accepts the new plan only with the same outside and school credits, no more unpriced
+// providers, no higher modeled cost and no extra outside course at any provider (so no membership month, exam or
+// purchase can be added under any pace). Otherwise the overlap stays and the notice still shows.
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const P=require('./dist/planner.js'),O=require('./dist/content-overlap.js');
 const registry=require('./dist/data/curriculum-registry.json');
@@ -64,14 +66,34 @@ test('avoiding a repeated subject never adds a provider purchase or known cost',
   assert.equal(plan.costs.knownSubtotal,before.costs.knownSubtotal);
 });
 
-test('baselines that repeated a subject now avoid it with the same outside credits and known cost',()=>{
-  for(const id of ['curriculum-excelsior-bs-criminal-justice-no-concentration','curriculum-excelsior-bs-psychology','curriculum-tesu-ba-liberal-studies','curriculum-wgu-catalog-19be0ad2d1922f49']){
+test('a repeated subject is kept when avoiding it would add an outside course at a provider already in the plan',()=>{
+  // Study.com is already used for another requirement, so the modeled subscription price would not change, but one more
+  // Study.com course can mean one more membership month at the published pace. The generator keeps the overlap.
+  const model=synthetic();model.totalCredits=12;model.externalMaxCredits=9;
+  model.requirements.splice(2,0,{id:'writing',title:'Writing',credits:3,category:'general',options:[opt('Study.com','ENG 101','English Composition I')]});
+  model.requirements[1].options=[opt('Sophia','SOPH-0099','Principles of Microeconomics'),opt('Study.com','ECON 102','Macroeconomics')];
+  const plan=P.generate(model,input);
+  assert.equal(external(plan),9);
+  assert.deepEqual(plan.rows.map(r=>r.option.code),['SOPH-0011','SOPH-0099','ENG 101','CAP']);
+  assert.equal(P.contentOverlapCount(plan.rows),1);
+});
+
+test('baselines that repeated a subject avoid it with the same outside credits, known cost and courses per provider',()=>{
+  const perProvider=plan=>{const seen=new Map();for(const r of plan.rows)if(r.option&&r.option.provider!=='University'&&r.status==='planned')seen.set(r.option.provider+'|'+r.option.code,r.option.provider);const c={};for(const p of seen.values())c[p]=(c[p]||0)+1;return c;};
+  const expected={'curriculum-excelsior-bs-criminal-justice-no-concentration':[66,334,{Sophia:17,StraighterLine:2,'Study.com':3}],'curriculum-tesu-ba-liberal-studies':[87,834,{Sophia:17,'Study.com':10,'UPI Study':2}],'curriculum-wgu-catalog-19be0ad2d1922f49':[40,334,{Saylor:3,Sophia:9,'Study.com':1}]};
+  for(const id of Object.keys(expected)){
     const m=modelById(id),plan=P.generate(m,baselineInput(m));
     assert.equal(O.overlaps(plan.rows).length,0,id);
     assert.equal(plan.validation.academicCountsValid,true,id);
-    const expected={'curriculum-excelsior-bs-criminal-justice-no-concentration':[66,334],'curriculum-excelsior-bs-psychology':[78,334],'curriculum-tesu-ba-liberal-studies':[87,834],'curriculum-wgu-catalog-19be0ad2d1922f49':[40,334]}[id];
-    assert.deepEqual([external(plan),plan.costs.knownSubtotal],expected,id);
+    assert.deepEqual([external(plan),plan.costs.knownSubtotal,perProvider(plan)],expected[id],id);
   }
   const cj=P.generate(modelById('curriculum-excelsior-bs-criminal-justice-no-concentration'),baselineInput(modelById('curriculum-excelsior-bs-criminal-justice-no-concentration')));
   assert.equal(cj.rows.filter(r=>/statistics/i.test(r.option?.title||'')&&r.option.provider!=='University').length,1);
+});
+
+test('Excelsior Psychology keeps its repeated subject because avoiding it adds a Study.com course',()=>{
+  const m=modelById('curriculum-excelsior-bs-psychology'),plan=P.generate(m,baselineInput(m));
+  assert.equal(external(plan),78);
+  assert.equal(P.contentOverlapCount(plan.rows),1);
+  assert.equal(plan.validation.academicCountsValid,true);
 });
