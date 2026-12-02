@@ -1606,6 +1606,19 @@
         "Graduation fee $150.00",
         "A maximum of 48 credits may be attempted per academic year."
       ]
+    },
+    {
+      "id": "walden-bsba-tuition-2026",
+      "title": "Walden University BS in Business Administration (course-based) tuition and program fee",
+      "url": "https://www.waldenu.edu/online-bachelors-programs/bs-in-business-administration",
+      "checkedOn": "2026-12-01",
+      "notes": "\"Tuition 181 quarter credit hours $360 per quarter hour $65,160\"; \"Program Fee Per quarter $185 $2,960\"; rates of $370 per quarter hour and a $190 program fee are listed as effective 3/1/2027. \"Books and materials are not included and may cost up to an additional $5,500.\"",
+      "reviewBasis": {
+        "type": "retained-published-tuition-and-itemized-fees",
+        "document": "content/source-captures/766ecc4e6a65790a.txt",
+        "sha256": "766ecc4e6a65790a5e89b1b5186d7d21da16f091e5574757332122242e671e30",
+        "recheckBy": "2027-03-01"
+      }
     }
   ],
   "providers": [
@@ -4652,6 +4665,50 @@
         "The $115 per-course technology fee is spread as $38.33 per credit (UAGC courses in this plan are 3 credits), about 1 cent under per course.",
         "Books and course digital materials (the catalog lists a $125 average per course), lab fees, the background check and transcript fees are not included.",
         "Undergraduate courses run 5 weeks, modeled as one 3-credit course at a time. After the first two courses, students meeting academic progress rules may take two courses at once (at most 48 credits a year), which can shorten this estimate."
+      ]
+    },
+    {
+      "id": "walden-bsba-course-based-2026",
+      "modelIds": [
+        "curriculum-walden-university-bs-business-administration"
+      ],
+      "school": "Walden University",
+      "modality": "online",
+      "creditSystem": "quarter",
+      "degreeUnits": 181,
+      "catalogs": [
+        "2025-2026"
+      ],
+      "tuition": {
+        "type": "per-credit",
+        "rate": 360
+      },
+      "feesPerTerm": 185,
+      "oneTimeFees": 0,
+      "feesPerUnit": 0,
+      "feeBreakdown": [
+        {
+          "label": "Program fee",
+          "amount": 185,
+          "frequency": "per-term"
+        }
+      ],
+      "pace": {
+        "min": 5,
+        "max": 20,
+        "defaultMin": 10,
+        "defaultMax": 15
+      },
+      "termLabel": "quarter",
+      "termMonths": 3,
+      "sourceIds": [
+        "walden-bsba-tuition-2026"
+      ],
+      "missing": [
+        "Rates listed on the program page as effective 3/1/2027 ($370 per quarter hour and a $190 quarterly program fee) are not applied; terms after that date will cost more.",
+        "Books and materials (Walden: up to an additional $5,500) are not included.",
+        "Scholarships such as the Believe & Achieve Scholarship, grants and employer aid are not applied.",
+        "Quarter loads of 2–3 courses (10–15 quarter credits) are a planning assumption."
       ]
     },
     {

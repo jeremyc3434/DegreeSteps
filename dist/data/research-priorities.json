@@ -1,28 +1,28 @@
 {
   "schemaRevision": "research-priorities-v1",
-  "revision": "research-priorities-v1:06254b398cf1b5046f761fa6ecca2d0ab683b76b7d449a00434eed2effca4d02",
+  "revision": "research-priorities-v1:eb15f691afdb2befd0a21ac62fc59812eef1dc339597286a977074e7da1580cb",
   "asOf": "2026-12-01",
   "inputFingerprints": {
     "inventory": "5641a61bc3ad2f827256cb7c64f05d9e91e5d46720938a1033ab2eb1800c60b4",
-    "models": "46e62e539c9166cb3b5cd533d85cc868086cf2fca17384677f84a1c6e2e17a8c",
+    "models": "f2d6048a652fd519f8e6706c8fe17bb18ca893e4d8216a101e77cc4cd4959fb2",
     "pathways": "724ccdc082fc8c4659451d1e3e3c7b85df95e4c1a026e50bad5c7d87c8a6e1f2",
     "programCatalog": "85ee4459fcf96c73e6ac8f900e9aa0dba8e80b89150b8d9811fdf12577d38d9a",
-    "providerCoverage": "f614cd65dd5575386d0f9e90d7f5f1dcfa8f77b62d16fd02f12cfc79f235d189",
+    "providerCoverage": "696ada6bdb7a9c4fc7471e793b864eecb9e5c027648169ee4a6004692e765f52",
     "providerDiscovery": "3071f4db1055a48686b22f38dc16872f870026bb93941c5f8486214298eda90c",
-    "quality": "25e3a4757a0b996a0026740b62d4d3e320425c6e87b0a0a679eae6a00c266eca",
-    "registry": "867b639c88955b25da8be728fa4d465bbe83ee3e815130d6a988ee4d1c42c36c",
+    "quality": "a20bca2427d2bf818e97c59bd98a37b91a6a170cecd306de1e6ffa34081e01ed",
+    "registry": "b7200cbc1974e5ac2fc20d77460fa24de8d1e8e795b35d7f11390d71d13abe59",
     "schoolInsights": "f83f297787c7aec71b0375a21451e3c1b13006b7727a5365e570dc92fcf0ca85",
     "tesuExamReview": "5d9b52d81bbe4375dc9d1ad7acd2e8d1c00bf62e59b79bd4a303cbaf2505fb0e",
     "umpiPrimaryReview": "c2345e5b07e6db37f4876b2c17180e9a220aff6676f31b5dbebc99c2baaf184c"
   },
-  "academicRegistryRevision": "academic-v1:8e4b879511ad530e89e4185cb4d6428ba4d3c6dde0bd607ca65d43358c5defe1",
+  "academicRegistryRevision": "academic-v1:204ba336ff059080e3d859b0c8e9ecfca76eead000f5789e60a287dcb80bb2a8",
   "scope": "Cross-school research prioritization from the existing directory, exact model registry, recorded publication checks and sourced policy channels. This static backlog does not publish a degree map, grant student credit, establish popularity or start a research job.",
   "summary": {
     "schools": 29,
-    "programs": 1788,
+    "programs": 1789,
     "directoryPrograms": 1634,
-    "modelPrograms": 186,
-    "availableTemplates": 180,
+    "modelPrograms": 187,
+    "availableTemplates": 181,
     "publicationReady": 59,
     "unmappedPrograms": 1589,
     "inventoryCandidates": 95,
@@ -53,7 +53,7 @@
       "reason": "A school publishes accepted or case-by-case alternative-credit information, but degree mappings or publication review remain incomplete. Acceptance is not a degree placement.",
       "order": 1,
       "schoolCount": 7,
-      "programCount": 138,
+      "programCount": 139,
       "inventoryCandidateCount": 0
     },
     {
@@ -1130,7 +1130,8 @@
         "online"
       ],
       "paceModels": [
-        "competency-subscription"
+        "competency-subscription",
+        "course-term"
       ],
       "transferEvidence": {
         "institutional": {
@@ -1209,16 +1210,17 @@
         "walden-tempo-ms-industrial-organizational-psychology",
         "walden-tempo-ms-psychology",
         "walden-tempo-msn",
-        "walden-tempo-rn-bsn"
+        "walden-tempo-rn-bsn",
+        "walden-university-bs-business-administration"
       ],
       "coverage": {
         "directoryPrograms": 15,
-        "programCount": 15,
-        "models": 0,
-        "availableTemplates": 0,
+        "programCount": 16,
+        "models": 1,
+        "availableTemplates": 1,
         "publicationReady": 0,
         "unmappedPrograms": 15,
-        "needsResearchPrograms": 0
+        "needsResearchPrograms": 1
       },
       "groupId": "alternative-credit-map-gap",
       "nextActions": [
@@ -1231,6 +1233,11 @@
           "id": "map-directory-gaps",
           "label": "Build exact degree maps for 15 directory or curated program entries without models.",
           "kind": "map-directory-gaps"
+        },
+        {
+          "id": "resolve-existing-models",
+          "label": "Resolve remaining evidence and publication findings in 1 modeled program entries.",
+          "kind": "resolve-existing-models"
         }
       ]
     },
@@ -16638,6 +16645,99 @@
           "id": "map-transfer-options",
           "label": "Map eligible original courses to named requirements; apply source caps, residency, major and upper-level rules.",
           "kind": "map-transfer-options"
+        }
+      ],
+      "limitsAreNotCoursePlacements": true
+    },
+    {
+      "id": "walden-university-bs-business-administration",
+      "parentId": null,
+      "schoolId": "walden-university",
+      "title": "BS in Business Administration",
+      "level": "bachelor",
+      "catalog": "Walden University Catalog 2025-2026 (February 2026)",
+      "modalities": [
+        "online"
+      ],
+      "sourceStatus": "existing-degree-model",
+      "coverageStatus": "available-proposed-template",
+      "groupId": "alternative-credit-map-gap",
+      "modelId": "curriculum-walden-university-bs-business-administration",
+      "availableTemplate": true,
+      "publicationReady": false,
+      "publicationReasonCodes": [
+        "conditional-award"
+      ],
+      "programPolicy": {
+        "scope": "Exact degree model only; not a school-wide acceptance claim.",
+        "degreeQuantity": 181,
+        "unit": "quarter",
+        "totalTransferMaximum": 135,
+        "alternativeCreditMaximum": null,
+        "totalLimitSourceUrls": [
+          "https://academics.waldenu.edu/handbook/transfer-credit-program",
+          "https://lgapi-us.libapps.com/widget_box.php?site_id=23915&widget_type=8&output_format=2&widget_title=BS+in+Business+Administration&widget_height=&widget_width=&widget_embed_type=1&guide_id=1282017&box_id=29959528&map_id=35244640&content_only=0&include_jquery=0&config_id=1773325780903&bs5_widget=0"
+        ],
+        "alternativeLimitSourceUrls": []
+      },
+      "evidenceUrls": [
+        "https://academicguides.waldenu.edu/degreeacceleration/alternatecredit/sign-up",
+        "https://academicguides.waldenu.edu/degreeacceleration/alternatecredit/sophia-learning",
+        "https://academics.waldenu.edu/c.php?g=1282356&p=11015992",
+        "https://academics.waldenu.edu/catalog/courses/busi/4925",
+        "https://academics.waldenu.edu/catalog/interdisciplinary-undergraduate-studies/business-administration",
+        "https://academics.waldenu.edu/handbook/transfer-credit-program",
+        "https://academics.waldenu.edu/ld.php?content_id=84025776#pages=1,1221-1227",
+        "https://cdn2.sophia.org/spcc_courses/231/syllabus_pdf/f8789831cad6f8796990dabcd19d5da0.pdf",
+        "https://cdn2.sophia.org/spcc_courses/266/syllabus_pdf/1024f60d257da0d5a876eec56516600b.pdf",
+        "https://cdn2.sophia.org/spcc_courses/267/syllabus_pdf/602ea557335a1b602722effbc692628a.pdf",
+        "https://cdn2.sophia.org/spcc_courses/270/syllabus_pdf/88a60251b597479a35a6ea5a8cc5e005.pdf",
+        "https://cdn2.sophia.org/spcc_courses/273/syllabus_pdf/e47f444981caa9b38d0fa04061ad5ea1.pdf",
+        "https://cdn2.sophia.org/spcc_courses/283/syllabus_pdf/5845534b35f4ff8e1b521c0dbee6143d.pdf",
+        "https://cdn2.sophia.org/spcc_courses/289/syllabus_pdf/65e53b85a6f63e6e17f38692cdca063d.pdf",
+        "https://cdn2.sophia.org/spcc_courses/294/syllabus_pdf/894b07fa5579ca85384628f65e21e136.pdf",
+        "https://cdn2.sophia.org/spcc_courses/304/syllabus_pdf/2f6d8ec75f264abcf395d416b21a5bb0.pdf",
+        "https://cdn2.sophia.org/spcc_courses/312/syllabus_pdf/10ada4557389a58f37cbe0bc64ec9dbb.pdf",
+        "https://cdn2.sophia.org/spcc_courses/347/syllabus_pdf/4d60798f81f5bbbfd5d9f3eea0205ac9.pdf",
+        "https://cdn2.sophia.org/spcc_courses/360/syllabus_pdf/6b61edd10d803b8636c326958612952e.pdf",
+        "https://cdn2.sophia.org/spcc_courses/362/syllabus_pdf/2b6d8d5b16810ac0394e4e3882ae9ec0.pdf",
+        "https://cdn2.sophia.org/spcc_courses/371/syllabus_pdf/b3c167afe478bfd26406918cf802904a.pdf",
+        "https://lgapi-us.libapps.com/widget_box.php?site_id=23915&widget_type=8&output_format=2&widget_title=BS+in+Business+Administration&widget_height=&widget_width=&widget_embed_type=1&guide_id=1282017&box_id=29959528&map_id=35244640&content_only=0&include_jquery=0&config_id=1773325780903&bs5_widget=0",
+        "https://wgucollegeofbusiness.sophia.org/",
+        "https://wgucollegeofbusiness.sophia.org/online-courses/business-law-3",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=3c12d02f-fa71-f011-bec3-002248094d08&oid=76099b28-9016-e811-810f-5065f38bf0e1&org=SOPHIA+Learning%2C+LLC",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=447a204a-f9c4-ee11-9079-00224805fa3a&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=897fa92d-849e-ee11-be37-00224805fa3a&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=90281669-d25b-ee11-be6f-00224805fa3a&oid=76099b28-9016-e811-810f-5065f38bf0e1&org=SOPHIA+Learning%2C+LLC",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=fa4aa190-e3df-ef11-8eea-6045bd043849&oid=76099b28-9016-e811-810f-5065f38bf0e1&org=SOPHIA+Learning%2C+LLC",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=fcba050f-f137-f011-8c4e-002248094d08&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=ff2dbbd7-e1be-ef11-b8e9-6045bd043849&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2C+LLC&cid=00952ba0-0a23-f111-8341-000d3a3063b4&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Organization.aspx?k=SOPH-0015",
+        "https://www.acenet.edu/National-Guide/Pages/Organization.aspx?oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.sophia.org/online-courses/business/business-law/",
+        "https://www.sophia.org/online-courses/business/human-resource-management/",
+        "https://www.sophia.org/online-courses/business/managerial-accounting/",
+        "https://www.sophia.org/online-courses/business/operations-management/",
+        "https://www.sophia.org/online-courses/business/principles-of-finance/",
+        "https://www.sophia.org/online-courses/business/principles-of-marketing/",
+        "https://www.sophia.org/online-courses/computer-science-and-it/introduction-to-java-programming/",
+        "https://www.sophia.org/online-courses/humanities/ancient-greek-philosophers/",
+        "https://www.sophia.org/online-courses/humanities/art-history-i/",
+        "https://www.sophia.org/online-courses/humanities/art-history-ii/",
+        "https://www.sophia.org/online-courses/humanities/critical-thinking/",
+        "https://www.waldenu.edu/online-bachelors-programs/bs-in-business-administration"
+      ],
+      "nextActions": [
+        {
+          "id": "map-transfer-options",
+          "label": "Map eligible original courses to named requirements; apply source caps, residency, major and upper-level rules.",
+          "kind": "map-transfer-options"
+        },
+        {
+          "id": "resolve-model-findings",
+          "label": "Resolve this model’s recorded publication findings: conditional-award.",
+          "kind": "resolve-model-findings"
         }
       ],
       "limitsAreNotCoursePlacements": true
@@ -115954,8 +116054,8 @@
   },
   "providerCoverage": {
     "schemaRevision": "provider-coverage-v1",
-    "revision": "provider-coverage-v1:08ee75a953b1800260360443114d649a8dbfc457187fa0029ca80d900dcf7284",
-    "registryRevision": "academic-v1:8e4b879511ad530e89e4185cb4d6428ba4d3c6dde0bd607ca65d43358c5defe1",
+    "revision": "provider-coverage-v1:ea1bb870f0232a94e7e8ef9eaa0a92ebcc03f28ab7bf9b7f4f75a9662c5a9530",
+    "registryRevision": "academic-v1:204ba336ff059080e3d859b0c8e9ecfca76eead000f5789e60a287dcb80bb2a8",
     "asOf": "2026-12-01",
     "privateStudentRecordsIncluded": false,
     "runtimeAiCalls": 0,
@@ -116863,17 +116963,17 @@
         "receivingClaims": {
           "institutionSourceBound": 522,
           "providerPublished": 412,
-          "unresolved": 335,
-          "total": 1269
+          "unresolved": 373,
+          "total": 1307
         },
         "placements": {
           "institutionSourceBound": 2190,
           "providerPublished": 2367,
-          "unresolved": 4402,
-          "total": 8959
+          "unresolved": 4440,
+          "total": 8997
         },
-        "modelsWithOptions": 176,
-        "modelsEnabledByDefault": 133,
+        "modelsWithOptions": 177,
+        "modelsEnabledByDefault": 134,
         "publicationReadyAlternativeModels": 51,
         "publicationReadyBaselineModels": 49,
         "assessment": {
@@ -117304,11 +117404,11 @@
     ],
     "inputFingerprints": {
       "directory": "2537d14d77e9798c4f49734feba1633f017f4f08acc5ce42eb96cbfbeed16a94",
-      "courseCatalogs": "e797485e60ec7a7c0b174c5473d95f98a10f80b378369e93e55a2a7477ebb35a",
-      "models": "80befc4e6c88c63575540fa8ccb0eaa8e0a2a6b03e2dc63f45252d68ee0f84d5",
-      "publication": "aa29f08d871d0a35f6927a37a6e5968eedbb5c6bc29b2102a2b7a4ff8bee6ca0",
-      "baselines": "75cd0e61303dda81acc56d94187abafaae587611088dccd4322b0c5b86efaf95",
-      "rates": "667887543a641ef22f399684d370d371c587ade4394007f29272d9883575b7ff",
+      "courseCatalogs": "be784fec269d9e6c637a227e2d24d45a8cdb4f1a9f8df09c18a31aff44b37030",
+      "models": "4822c1cd3925445022aa0db57cd4bd8a9fa35bac4b9a1f91f551bcade35e5697",
+      "publication": "07efbe847bac28f155271ce4b02e65ec6a8243d7c2e050db295f789f6f03adee",
+      "baselines": "5ca80d0f1cd74e1405df4b42b960122003f2076d89ca0c5c3f0b7195a659d067",
+      "rates": "1e54b44bf65e594b9a7dbaa26680537a9cae029e032e68bab33828ca2749a281",
       "assessment": "ac14cdc8e258aee79b3a9caca92b79109590e8ac81283dc9cf5646bc4d6995c6"
     }
   }
