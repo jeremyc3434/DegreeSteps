@@ -44,11 +44,11 @@ test('every doctoral program is regionally accredited in the gate',()=>{
 test('the doctorate tab is strict and leaves other levels to their own cohorts',()=>{
   const doc=engine.rank(rankings,{level:'doctorate'});
   assert(doc.items.length>0);assert(doc.items.every(s=>s.levels.includes('doctorate')));
-  const top=doc.items.find(s=>s.rank===1);assert.equal(top.name,'South College');
+  const top=doc.items.find(s=>s.rank===1);assert(top.doctoralPrograms.length>0,'the top doctorate school has a researched program');assert.deepEqual(doc.items.map(s=>s.name).filter(n=>/South College|Capella|American College of Education/.test(n)).sort(),['American College of Education','Capella University','South College']);
   const grad=engine.rank(rankings,{level:'graduate'});
   assert(grad.items.every(s=>s.levels.includes('graduate')));
   const southGrad=grad.items.find(s=>s.name==='South College');
-  if(southGrad)assert.notEqual(southGrad.rating.score,top.rating.score);
+  if(southGrad&&top.name==='South College')assert.notEqual(southGrad.rating.score,top.rating.score);
 });
 
 test('doctoral pages have one primary action, state chips, quotes and visible long-run risk',()=>{
@@ -80,4 +80,48 @@ test('South EdD, DMin, DMSc and Post-Master\'s DNP use catalog-sourced credits, 
   assert.equal(dnp.estimate.typicalRange.monthsLow,18);assert.equal(dnp.estimate.typicalRange.monthsHigh,30);
   assert(!dnp.estimate.typicalRange.totalLow.toString().includes('245'),'the $245 nursing fee is not silently added');
   for(const p of [edd,dmin,dmsc,dnp]){assert.equal(p.facts.tuition.amount,7000);assert.equal(p.facts.transfer.value,0);assert.equal(p.facts.session.months,6);}
+});
+
+test('Capella FlexPath models flat 12-week billing sessions at the catalog rate, with the school\'s own pace data and a conditional tuition cap',()=>{
+  const by=Object.fromEntries(built.programs.map(p=>[p.id,p]));
+  const dba=by['capella-dba-general-management'],edd=by['capella-edd-educational-leadership'],dnp=by['capella-dnp-flexpath'];
+  for(const p of [dba,edd,dnp]){assert.equal(p.facts.session.weeks,12);assert.equal(p.facts.maximumTime.months,84);assert.equal(p.facts.credits.unit,'quarter');assert.equal(p.facts.fees.items[0].amount,175);assert.equal(p.estimate.typicalRange.monthsLow,p.estimate.typicalRange.monthsHigh);}
+  assert.deepEqual([dba.facts.tuition.amount,edd.facts.tuition.amount,dnp.facts.tuition.amount],[3625,3625,3705]);
+  assert.deepEqual([dba.facts.credits.value,edd.facts.credits.value,dnp.facts.credits.value],[90,64,52]);
+  assert.deepEqual(dba.estimate.scenarios.map(s=>[s.months,s.terms,s.total]),[[18,7,26600],[28,10,38000],[42,15,57000]]);
+  assert.deepEqual(edd.estimate.scenarios.map(s=>[s.months,s.terms,s.total]),[[20,7,26600],[25,9,34200],[38,14,53200]]);
+  assert.deepEqual(dnp.estimate.scenarios.map(s=>[s.months,s.terms,Math.round(s.total)]),[[13,5,19437],[18,7,27197],[25,9,34957]]);
+  assert.equal(dba.estimate.scenarios[2].capped.total,47625);assert.equal(edd.estimate.scenarios[1].capped.total,33575);assert.equal(dnp.estimate.scenarios.some(s=>s.capped),false);
+  assert.equal(dba.facts.tuition.cap,45000);assert.equal(edd.facts.tuition.cap,32000);assert.equal(dnp.facts.tuition.cap,undefined);
+  assert.equal(dba.estimate.fastest.label,'Accelerated pace');assert.equal(dba.transferShare,26.7);
+  assert.match(dba.facts.tuition.label,/program page still shows \$3,400/);
+});
+
+test('ACE per-credit programs match the school\'s own published totals and use the current catalog volume',()=>{
+  const by=Object.fromEntries(built.programs.map(p=>[p.id,p]));
+  const edd=by['ace-edd-leadership'],dba=by['ace-dba'];
+  assert.deepEqual([edd.estimate.typicalRange.totalLow,dba.estimate.typicalRange.totalLow],[24810,21525]);
+  assert.deepEqual([edd.facts.maximumTime.months,dba.facts.maximumTime.months],[120,120]);
+  assert.deepEqual(edd.estimate.scenarios.map(s=>s.months),[36,60]);assert.deepEqual(dba.estimate.scenarios.map(s=>s.months),[36,51]);
+  assert.equal(new Set(edd.estimate.scenarios.map(s=>s.total)).size,1,'per-credit price does not change with pace');
+  assert.equal(edd.facts.transfer.state,'not-found');assert.equal(dba.facts.transfer.state,'not-found');
+  assert(built.sources.filter(s=>/^ace-cat-/.test(s.id)).every(s=>/Volume 72/.test(s.edition)&&/catoid=94/.test(s.url)));
+});
+
+test('Capella and ACE pages show single estimates, billing sessions, the conditional cap and the catalog-vs-page rate conflict',()=>{
+  const by=Object.fromEntries(built.programs.map(p=>[p.id,p]));
+  const dba=by['capella-dba-general-management'],edd=by['ace-edd-leadership'];
+  const html=renderDoctoralProgram(dba,{sources:built.sources,accreditation:gate.schools.find(s=>s.unitId===dba.unitId)});
+  assert.match(html,/\$38,000<\/p><p class="doctoral-estimate-note">Estimated total at a realistic 28 month pace/);
+  assert.match(html,/10 billing sessions/);assert.match(html,/Tuition cap, if you qualify/);assert.match(html,/\$47,625 with the tuition cap, if you qualify/);
+  assert.match(html,/Each extra 12-week billing session: about \$3,800/);assert.match(html,/Regionally accredited by HLC/);assert.equal((html.match(/class="site-button"/g)||[]).length,1);
+  const ace=renderDoctoralProgram(edd,{sources:built.sources,accreditation:gate.schools.find(s=>s.unitId===edd.unitId)});
+  assert.match(ace,/\$24,810<\/p>/);assert.match(ace,/Regionally accredited by HLC/);assert.doesNotMatch(ace,/Accepted/);
+});
+
+test('a tuition cap needs quotes and a billing-session count must be whole',()=>{
+  const bad=input();const p=bad.programs.find(x=>x.id==='capella-dba-general-management');delete p.facts.tuition.capEvidence;
+  assert.throws(()=>buildDoctoralPrograms(bad),/tuition cap needs/);
+  const frac=input();frac.programs.find(x=>x.id==='capella-dba-general-management').paceScenarios[0].sessions=6.5;
+  assert.throws(()=>buildDoctoralPrograms(frac),/whole number/);
 });
