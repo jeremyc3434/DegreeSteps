@@ -59,14 +59,14 @@ test('records whose source says there was no admission or finding show that quot
   const noAdmission = entries().filter(({entry}) => entry.noAdmission);
   assert(noAdmission.length >= 8);
   for (const {entry} of noAdmission) {
-    assert.match(entry.admissionQuote || entry.quote, /neither admit nor deny|without admitting or denying|Nothing in this Agreement constitutes an admission|denying any liability or wrongdoing|expressly deny|no binding or official determination of misconduct/i, `${entry.id} quotes the no-admission language`);
+    assert.match(entry.admissionQuote || entry.quote, /neither admit nor deny|without admitting or denying|Nothing in this Agreement constitutes an admission|denying any liability or wrongdoing|expressly deny|denied the allegations|no binding or official determination of misconduct/i, `${entry.id} quotes the no-admission language`);
     assert(entry.admission, `${entry.id} says plainly that there was no admission`);
     const html = Rep.legalHTML({legal: {state: 'records', openCount: 0, entries: [entry], sourcesChecked: []}}, reputation, {compact: true});
     assert(html.includes('Admission of wrongdoing:'), `${entry.id} shows the admission note on cards`);
   }
   for (const id of ['liberty', 'uagc', 'university-of-phoenix']) assert(entries().some(({school, entry}) => school.id === id && entry.admissionQuote && /^https:/.test(entry.admissionUrl)), `${id} links the admission language`);
   const sweet = entries().filter(({entry}) => /Sweet v\. Cardona/.test(entry.title));
-  assert.deepEqual(sweet.map(({school}) => school.id).sort(), ['capella', 'gcu', 'purdue-global', 'uagc', 'university-of-phoenix', 'walden-university']);
+  assert.deepEqual(sweet.map(({school}) => school.id).sort(), ['capella', 'gcu', 'ipeds-126827', 'ipeds-454227', 'purdue-global', 'uagc', 'university-of-phoenix', 'walden-university']);
   for (const {entry} of sweet) assert.match(entry.summary, /was not a party to the case/);
   for (const {entry} of sweet) assert.equal(entry.quote, 'Here, there is no binding or official determination of misconduct against the schools.');
   const gcu = entries().filter(({school, entry}) => school.id === 'gcu' && entry.kind === 'regulator');
