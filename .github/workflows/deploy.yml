@@ -84,7 +84,25 @@ jobs:
       - name: Source safety
         run: node scripts/check-source-safety.mjs
       - name: Install
-        run: npm ci --ignore-scripts
+        # Wrangler (and its workerd binary) now come from package-lock.json instead of an ad-hoc npx download. A
+        # transient registry stall once left workerd's platform package missing mid-deploy (run 46835136584), so the
+        # install is retried and Wrangler is proven to start before anything is built or applied.
+        env:
+          npm_config_fetch_retries: '5'
+          npm_config_fetch_timeout: '60000'
+        run: |
+          for attempt in 1 2 3; do
+            if npm ci --ignore-scripts && node -e "require('workerd')" && npx --no-install wrangler --version; then
+              break
+            fi
+            if [ "$attempt" = 3 ]; then
+              echo "::error::Dependencies, Wrangler or workerd could not be installed from package-lock.json after 3 attempts."
+              exit 1
+            fi
+            echo "::warning::Install attempt $attempt failed; retrying."
+            rm -rf node_modules
+            sleep 15
+          done
       - name: Build
         # Optional revenue features, off unless the environment variable is 1 (Settings > Environments > staging or
         # production > Environment variables). At build time the flags add the disclosure copy and the /plan-review/
@@ -118,7 +136,7 @@ jobs:
           fi
 
       - name: Apply database migrations
-        run: npx --yes wrangler@4.164.0 d1 migrations apply "$D1_NAME" --remote --config "$WRANGLER_CONFIG"
+        run: npx --no-install wrangler d1 migrations apply "$D1_NAME" --remote --config "$WRANGLER_CONFIG"
 
       - name: Deploy Worker
         # wrangler deploy replaces the Worker's plain variables with these, so every flag and setting is passed on
@@ -185,7 +203,7 @@ jobs:
           if [ "$EMAIL_ALERTS_ENABLED" = "1" ] && [ -z "$EMAIL_POSTAL_ADDRESS" ]; then
             echo "::warning::EMAIL_ALERTS_ENABLED is 1 but EMAIL_POSTAL_ADDRESS is not set; alert emails will not be sent."
           fi
-          npx --yes wrangler@4.164.0 deploy --config "$WRANGLER_CONFIG" "${flags[@]}"
+          npx --no-install wrangler deploy --config "$WRANGLER_CONFIG" "${flags[@]}"
 
       - name: Set Claude API key secret
         env:
@@ -195,7 +213,7 @@ jobs:
             echo "No ANTHROPIC_API_KEY repository secret; leaving the Worker secret unchanged."
             exit 0
           fi
-          printf '%s' "$ANTHROPIC_API_KEY" | npx --yes wrangler@4.164.0 secret put ANTHROPIC_API_KEY --config "$WRANGLER_CONFIG" >/dev/null
+          printf '%s' "$ANTHROPIC_API_KEY" | npx --no-install wrangler secret put ANTHROPIC_API_KEY --config "$WRANGLER_CONFIG" >/dev/null
           echo "ANTHROPIC_API_KEY updated on $WORKER_NAME."
 
       - name: Set optional learning checkout secrets
@@ -205,7 +223,7 @@ jobs:
         run: |
           for name in LEARNING_STRIPE_SECRET_KEY LEARNING_STRIPE_WEBHOOK_SECRET; do
             if [ -n "${!name}" ]; then
-              printf '%s' "${!name}" | npx --yes wrangler@4.164.0 secret put "$name" --config "$WRANGLER_CONFIG" >/dev/null
+              printf '%s' "${!name}" | npx --no-install wrangler secret put "$name" --config "$WRANGLER_CONFIG" >/dev/null
               echo "$name updated on $WORKER_NAME."
             fi
           done
@@ -218,7 +236,7 @@ jobs:
             echo "No RESEND_API_KEY repository secret; leaving the Worker secret unchanged."
             exit 0
           fi
-          printf '%s' "$RESEND_API_KEY" | npx --yes wrangler@4.164.0 secret put RESEND_API_KEY --config "$WRANGLER_CONFIG" >/dev/null
+          printf '%s' "$RESEND_API_KEY" | npx --no-install wrangler secret put RESEND_API_KEY --config "$WRANGLER_CONFIG" >/dev/null
           echo "RESEND_API_KEY updated on $WORKER_NAME."
 
       - name: Set hashing salt secrets
@@ -231,7 +249,7 @@ jobs:
               echo "No $name repository secret; leaving the Worker secret unchanged."
               continue
             fi
-            printf '%s' "${!name}" | npx --yes wrangler@4.164.0 secret put "$name" --config "$WRANGLER_CONFIG" >/dev/null
+            printf '%s' "${!name}" | npx --no-install wrangler secret put "$name" --config "$WRANGLER_CONFIG" >/dev/null
             echo "$name updated on $WORKER_NAME."
           done
 
@@ -240,7 +258,7 @@ jobs:
         # Guarded upserts preserve real participation and moderator removals.
         run: |
           node scripts/build-community-starters.mjs --check
-          npx --yes wrangler@4.164.0 d1 execute "$D1_NAME" --remote --config "$WRANGLER_CONFIG" --file content/community/starter-library.sql --yes
+          npx --no-install wrangler d1 execute "$D1_NAME" --remote --config "$WRANGLER_CONFIG" --file content/community/starter-library.sql --yes
 
       - name: Verify the deployed staging release
         if: env.TARGET == 'staging'
