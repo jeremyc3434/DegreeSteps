@@ -95,7 +95,7 @@ const nav = (page,name) => {
     assert.equal(await money(page),expected);
     assert(!/74,170/.test(await page.locator('#sheet-savings').innerText()));
     assert.equal(await nav(page,'plan').getAttribute('aria-current'),'page');
-    assert.equal(await nav(page,'credits').getAttribute('href'),'courses.html?tab=mine');
+    assert.equal(await page.locator('#degree-app-shell a[href="courses.html?tab=mine"]').count()>0,true,'My courses stays one tap away under My plan');
     assert.match(await page.locator('.dp-shell-save:visible').innerText(),/Sign in to save|Not saved to your account|Saved to your account|Changes to save|Save plan/);
   });
   await test('comparing a course previews a real tuition change before Apply and preserves private learning when applied',async () => {
@@ -148,12 +148,12 @@ const nav = (page,name) => {
   await test('workspace navigation preserves original records and returns credit tasks to the plan',async () => {
     const page = await fresh('plan.html',seed(true));await planReady(page);
     const before = await stored(page);
-    await nav(page,'credits').click();
+    await page.goto(BASE+'courses.html?tab=mine');
     await page.waitForURL(url=>url.pathname.endsWith('/courses.html'));
     await page.locator('#courses-results').waitFor();
     await page.locator('#courses-add-manual').click();
     await page.locator('#sheet-dialog[open] #sheet-learning-form').waitFor();
-    assert.equal(await nav(page,'credits').getAttribute('aria-current'),'page');
+    assert.equal(await nav(page,'plan').getAttribute('aria-current'),'page','My courses lives under My plan');
     assert.match(await page.locator('#sheet-dialog-content').innerText(),/My original private course/);
     await page.locator('#close-sheet-dialog').click();await page.waitForURL(url=>url.pathname.endsWith('/courses.html'));
     await nav(page,'plan').click();await planReady(page);
@@ -200,7 +200,7 @@ const nav = (page,name) => {
       const close = await page.locator('#close-sheet-dialog').boundingBox();
       assert(close.x>=0 && close.y>=0 && close.x+close.width<=width+1 && close.y+close.height<=844);
       await page.locator('#close-sheet-dialog').click();
-      await nav(page,'credits').click();
+      await page.goto(BASE+'courses.html?tab=mine');
       await page.waitForURL(url=>url.pathname.endsWith('/courses.html'));
     await page.locator('#courses-results').waitFor();
     await page.locator('#courses-add-manual').click();

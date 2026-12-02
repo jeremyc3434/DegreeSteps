@@ -1,0 +1,4102 @@
+{
+ "schemaVersion": 1,
+ "checkedOn": "2026-12-01",
+ "window": "Records dated January 1, 2012 or later.",
+ "affectsRatings": false,
+ "purpose": "Official legal and regulatory records shown as context. They never change a rating, rank or list order.",
+ "statusLabels": {
+  "open": "Open",
+  "settled": "Settled",
+  "resolved": "Resolved",
+  "closed": "Closed"
+ },
+ "olderBefore": "2021-12-01",
+ "sources": {
+  "dapip": {
+   "title": "Database of Accredited Postsecondary Institutions and Programs (DAPIP): accreditation actions export",
+   "publisher": "U.S. Department of Education",
+   "url": "https://ope.ed.gov/dapip/#/download-data-files",
+   "accessed": "2026-12-01",
+   "sha256": "5166db3c095636f84c85fd74e2dfaf29f05e823685d32610b19daaebd78b3909",
+   "hashBasis": "Downloaded export file (dapip.zip)",
+   "note": "All institutional accreditation actions reported to the Department. Routine monitoring and focused reviews are not listed here because they are not sanctions."
+  },
+  "hcm": {
+   "title": "Schools on Heightened Cash Monitoring, quarterly lists from March 1, 2015 to June 1, 2026 (46 lists)",
+   "publisher": "Federal Student Aid, U.S. Department of Education",
+   "url": "https://studentaid.gov/data-center/school/hcm",
+   "accessed": "2026-12-01",
+   "sha256": "35058c0fa827d3458c9c056c35db724cb253a99c580cb852dd36fe8b6fd0cbb5",
+   "hashBasis": "Page data listing the quarterly files; each file hash is kept with its entry",
+   "note": "Matched by 8-digit OPE ID."
+  },
+  "cfpb": {
+   "title": "Enforcement actions search",
+   "publisher": "Consumer Financial Protection Bureau",
+   "url": "https://www.consumerfinance.gov/enforcement/actions/",
+   "accessed": "2026-12-01",
+   "sha256": null,
+   "hashBasis": "Each search results page is hashed in the research log",
+   "note": "Searched by college name, former names and parent-company names."
+  },
+  "sweet": {
+   "title": "Sweet v. Cardona settlement agreement (Exhibit C) and order granting final approval",
+   "publisher": "U.S. Department of Education / U.S. District Court, N.D. Cal.",
+   "url": "https://studentaid.gov/sites/default/files/sweet-v-cardona-settlement-agreement.pdf",
+   "accessed": "2026-12-01",
+   "sha256": "f5afe06d5a7a0e38937963dcb76dd2347bb480a82d23c6f25cb3897f218a86c5",
+   "hashBasis": "Downloaded PDF",
+   "note": "Exhibit C lists the schools whose borrowers received automatic loan relief under the settlement."
+  },
+  "bd": {
+   "title": "Borrower defense updates and group discharge announcements",
+   "publisher": "Federal Student Aid, U.S. Department of Education",
+   "url": "https://studentaid.gov/announcements-events/borrower-defense-update",
+   "accessed": "2026-12-01",
+   "sha256": "d02410946b8a8d52e399fc289f05a02138f7f46a80fcacf9a99bf470e7119368",
+   "hashBasis": "Page data (borrower-defense-update.json)",
+   "note": "Lists group discharges and borrower-defense approvals by school."
+  },
+  "accreditor": {
+   "title": "Institutional accreditors’ own public lists of institutions on warning, probation, notice or show cause",
+   "publisher": "SACSCOC, HLC, MSCHE, NECHE, NWCCU, WSCUC and ACCJC",
+   "url": "https://www.neche.org/institutions-on-warning-probation-or-show-cause/",
+   "accessed": "2026-12-02",
+   "sha256": null,
+   "hashBasis": "Each capture is kept in content/rankings/reputation/accreditor-captures/ with its URL, accessed date and SHA-256 (manifest.json)",
+   "note": "Every Rankings college was checked against its own accreditor’s current list, because the Department’s export can lag or label a warning as heightened monitoring. SACSCOC roll current as of October 29, 2026; HLC (current Public Disclosure Notices, page updated November 11, 2026), NECHE, MSCHE, WSCUC and NWCCU pages as of December 2, 2026; ACCJC lists no college in Rankings.",
+   "captures": [
+    {
+     "file": "sacscoc-roll-2026-10-29.txt",
+     "agency": "SACSCOC",
+     "title": "SACSCOC Roll of Member and Candidate Institutions, current as of October 29, 2026",
+     "url": "https://commissioncu.org/wp-content/uploads/2026/10/Roll_of_Member_and_Candidate_Institutions_2026.pdf",
+     "accessed": "2026-12-02",
+     "asOf": "2026-10-29",
+     "textSha256": "8298db3ac5c3d675e51e5c039a1f0601d8436919fbe45a68141f83582b859fe0",
+     "originalSha256": "317cd96fe4c8632511f4e237966c933508bc475935380bd0d5af5fcd7f341f69",
+     "hashBasis": "Downloaded PDF (text extracted with pdftotext -layout)"
+    },
+    {
+     "file": "neche-warning-list.txt",
+     "agency": "NECHE",
+     "title": "NECHE: Institutions on Warning, Probation, or Show Cause",
+     "url": "https://www.neche.org/institutions-on-warning-probation-or-show-cause/",
+     "accessed": "2026-12-02",
+     "asOf": "2026-12-02",
+     "textSha256": "84062e6a75ac1401e69a811c0e0d3bc777d1b328f9a04467123d7f39b9688b02",
+     "originalSha256": "3e07dd95fa3d93a300a0f404845830750daf63cb1a4e529a781cece90d9dbefb",
+     "hashBasis": "Downloaded page (text extracted)"
+    },
+    {
+     "file": "msche-noncompliance.txt",
+     "agency": "MSCHE",
+     "title": "MSCHE: Non-Compliance and Adverse Actions by Status",
+     "url": "https://www.msche.org/non-compliance-and-adverse-actions-by-status/",
+     "accessed": "2026-12-02",
+     "asOf": "2026-12-02",
+     "textSha256": "8e18ee318f3ec47d2a3ba0fcdbf1b533d549286f9c534422c500b015628cd908",
+     "originalSha256": "4daeb685e07173fd0e22c942e24d216d03ad84647070052ee5076b67094cb129",
+     "hashBasis": "Downloaded page (text extracted)"
+    },
+    {
+     "file": "wscuc-accredited-on-warning.txt",
+     "agency": "WSCUC",
+     "title": "WSCUC: Accreditation Statuses: Accredited on Warning",
+     "url": "https://www.wscuc.org/?accreditation_status=accredited-on-warning",
+     "accessed": "2026-12-02",
+     "asOf": "2026-12-02",
+     "textSha256": "5f97e98f2ed8149629aeb551e27251162c983e19054c3bc068e29cfc7ee07cd2",
+     "originalSha256": "e5a7fcdef80ec2628018b53e7327509505971c12ef39eaf42b2275ee7d858334",
+     "hashBasis": "Downloaded page (text extracted)"
+    },
+    {
+     "file": "wscuc-accredited-on-probation.txt",
+     "agency": "WSCUC",
+     "title": "WSCUC: Accreditation Statuses: Accredited on Probation",
+     "url": "https://www.wscuc.org/?accreditation_status=accredited-on-probation",
+     "accessed": "2026-12-02",
+     "asOf": "2026-12-02",
+     "textSha256": "14b2536ebe36a726035e4b5d727c2a7db1c1dcb3fe0d65445851327c19843525",
+     "originalSha256": "1fad5eec2b2fe3a10dc29781d54264a656a9437c9d7ca7b9550cd5d38c91ea62",
+     "hashBasis": "Downloaded page (text extracted)"
+    },
+    {
+     "file": "wscuc-accredited-on-show-cause.txt",
+     "agency": "WSCUC",
+     "title": "WSCUC: Accreditation Statuses: Accredited on Show Cause",
+     "url": "https://www.wscuc.org/?accreditation_status=accredited-on-show-cause",
+     "accessed": "2026-12-02",
+     "asOf": "2026-12-02",
+     "textSha256": "17c1dac2c87dc7750a89ee6504c62c444cd6cc03df610838afcdf8320a7526cd",
+     "originalSha256": "5dd4e2eeab81656d66224e27c5d6fcddd02d7bc77b3ad7aaa19528b60c4b9235",
+     "hashBasis": "Downloaded page (text extracted)"
+    },
+    {
+     "file": "wscuc-accredited-with-notice-of-concern.txt",
+     "agency": "WSCUC",
+     "title": "WSCUC: Accreditation Statuses: Accredited with Notice of Concern",
+     "url": "https://www.wscuc.org/?accreditation_status=accredited-with-notice-of-concern",
+     "accessed": "2026-12-02",
+     "asOf": "2026-12-02",
+     "textSha256": "d68ee77062b2327d10316e53649f8de7671017e55d0d840b6f1289fe14c58411",
+     "originalSha256": "87bab6bf1a21529debe3f9f0695d18c69367ef47bfecd4f6004733f3fe507327",
+     "hashBasis": "Downloaded page (text extracted)"
+    },
+    {
+     "file": "wscuc-feb-2025-actions.txt",
+     "agency": "WSCUC",
+     "title": "WSCUC: February 2025 Commission Actions",
+     "url": "https://www.wscuc.org/post/february-2025-commission-actions/",
+     "accessed": "2026-12-02",
+     "asOf": "2025-02-27",
+     "textSha256": "89edc5820bffd0488ca14cc045e668a6bd9b1fff166d3f8f9f2bf35a79b97783",
+     "originalSha256": "b4ad8d0c8684e7111aa1fe86bea4b9532a05e8b0f3233b777f64858b77a9ea93",
+     "hashBasis": "Downloaded page (text extracted)"
+    },
+    {
+     "file": "wscuc-pacific-college.txt",
+     "agency": "WSCUC",
+     "title": "WSCUC directory: Pacific College",
+     "url": "https://www.wscuc.org/institutions/pacific-college/",
+     "accessed": "2026-12-02",
+     "asOf": "2026-12-02",
+     "textSha256": "d10b7a20ff4563bc4af544aa5071e52a754ef4bc41275d1c0690468c89f6975f",
+     "originalSha256": "15bd498b10d3941864a4699b54ec27cc94311a76b3bded2cdc481b088928b4e0",
+     "hashBasis": "Downloaded page (text extracted)"
+    },
+    {
+     "file": "hlc-public-disclosure-notices.txt",
+     "agency": "HLC",
+     "title": "HLC: Accreditation Actions, Current Public Disclosure Notices",
+     "url": "https://www.hlcommission.org/for-students/accreditation-actions/",
+     "accessed": "2026-12-02",
+     "asOf": "2026-12-02",
+     "textSha256": "8d78d4234de738f41381cb4681467d58594e71db73e5b0e345e659c5198d4127",
+     "originalSha256": null,
+     "hashBasis": "Text capture of the page (the site blocks automated downloads)"
+    },
+    {
+     "file": "hlc-greenville-financial-issue-designation.txt",
+     "agency": "HLC",
+     "title": "HLC Public Disclosure Notice: Greenville University, Financial Issue designation",
+     "url": "https://www.hlcommission.org/wp-content/uploads/PublicDisclosureNotice-Greenville-University.pdf",
+     "accessed": "2026-12-02",
+     "asOf": "2026-02-02",
+     "textSha256": "e7f5939de7631841b3de477d63f0b3d3d974fe410ba7f89a5e5ed4b9c9d9b3ab",
+     "originalSha256": null,
+     "hashBasis": "Text capture of the PDF (the site blocks automated downloads)"
+    },
+    {
+     "file": "nwccu-institutional-directory.txt",
+     "agency": "NWCCU",
+     "title": "NWCCU Institutional Directory: Accreditation Report for the five NWCCU colleges in Rankings",
+     "url": "https://nwccu.org/institutional-directory/",
+     "accessed": "2026-12-02",
+     "asOf": "2026-12-02",
+     "textSha256": "2e0748bd968bad208ccc64c5b47976e3e1c7ffd96ebd9257ff044079656fea77",
+     "originalSha256": null,
+     "hashBasis": "Text capture of the pages (the site blocks automated downloads)"
+    },
+    {
+     "file": "sou-nwccu-letter-2026-08-05.txt",
+     "agency": "NWCCU",
+     "title": "NWCCU action letter to Southern Oregon University, August 5, 2026 (hosted by the university)",
+     "url": "https://institutionalresearch.sou.edu/wp-content/uploads/2026/08/Commission_Letter-Southern-Oregon-University-2026-07-09-2.pdf",
+     "accessed": "2026-12-02",
+     "asOf": "2026-08-05",
+     "textSha256": "b9c199f19c63d5c3cf50f96702b093f40db65e9dc29924b7b1264d074bbe4089",
+     "originalSha256": "3010c9f209a35f3afcb3e39bdca5377b23666b48a3fcb00bf611dda2b36693f9",
+     "hashBasis": "Downloaded PDF (text extracted with pdftotext -layout)"
+    },
+    {
+     "file": "accjc-actions-june-2026.txt",
+     "agency": "ACCJC",
+     "title": "ACCJC Commission Actions on Institutions, June 2026",
+     "url": "https://accjc.org/wp-content/uploads/ACCJC-Commission-Actions-on-Institutions-June-2026.pdf",
+     "accessed": "2026-12-02",
+     "asOf": "2026-06",
+     "textSha256": "5c30c18c2f9885227dff372c7590008b8ca84d6cd53ad8cc8f0ef27c0b977df5",
+     "originalSha256": "2b79fee50158a0a3e4aa30177cb2f1638a01a32157fcf30a2438df27f1238914",
+     "hashBasis": "Downloaded PDF (text extracted with pdftotext -layout)"
+    },
+    {
+     "file": "accjc-commission-actions.txt",
+     "agency": "ACCJC",
+     "title": "ACCJC: Commission Actions on Institutions (list of reports)",
+     "url": "https://accjc.org/commission-actions/",
+     "accessed": "2026-12-02",
+     "asOf": "2026-12-02",
+     "textSha256": "c145c07613dda975af2e89be7f9a7dc4b18211ae3a39ca4d9ecb1d022d4a26a2",
+     "originalSha256": "fb52999e0686478739a8847c66d23145f355637e4fbd659b9b7d514e3267d7ac",
+     "hashBasis": "Downloaded page (text extracted)"
+    }
+   ]
+  },
+  "targeted": {
+   "title": "Targeted searches for FTC, state attorney general, Department of Education fine and court records",
+   "publisher": "DegreeSteps research",
+   "url": null,
+   "accessed": "2026-12-01",
+   "sha256": null,
+   "hashBasis": null,
+   "note": "Run for for-profit colleges and colleges with large online enrollment. Only official agency or court documents are recorded."
+  }
+ },
+ "exclusions": [
+  "FTC 2021 Notices of Penalty Offenses: sent to many colleges as notices, not allegations against any one college.",
+  "Private lawsuits and class actions between students and colleges: not official actions.",
+  "State licensing-agency citations (for example, California BPPE administrative citations): outside the agencies listed for this record.",
+  "Program-level accreditation actions and routine accreditor monitoring or focused reviews: not sanctions on the institution.",
+  "Actions against a different college owned by the same company (for example, Kaplan Career Institute in Massachusetts, Spencerian College in Kentucky).",
+  "Securities (SEC) matters about parent companies: about investors and company accounting, not the college.",
+  "Records dated before 2012."
+ ],
+ "summary": {
+  "schools": 127,
+  "withRecords": 39,
+  "withOpenRecords": 16,
+  "noneFound": 88,
+  "entries": 63
+ },
+ "schools": [
+  {
+   "id": "ipeds-449889",
+   "name": "American College of Education",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor",
+    "targeted"
+   ],
+   "cfpbQueries": [
+    "American College of Education"
+   ],
+   "entries": []
+  },
+  {
+   "id": "ipeds-445027",
+   "name": "American InterContinental University System",
+   "state": "records",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor",
+    "targeted"
+   ],
+   "cfpbQueries": [
+    "American InterContinental University System",
+    "Career Education Corporation",
+    "Perdoceo",
+    "American InterContinental"
+   ],
+   "entries": [
+    {
+     "kind": "court",
+     "date": "2022-11-16",
+     "agency": "U.S. District Court, N.D. Cal. (settlement with the U.S. Department of Education)",
+     "title": "Named on a student-loan settlement list (Sweet v. Cardona)",
+     "summary": "Students sued the Department of Education over slow borrower-defense decisions. In the settlement, the Department cancelled the federal loans of class members who attended schools on a list. That list includes American InterContinental University. The college was not a party to the case.",
+     "status": "settled",
+     "statusDetail": "The court approved the settlement on November 16, 2022.",
+     "amount": null,
+     "url": "https://studentaid.gov/sites/default/files/sweet-order-granting-final-settlement-approval.pdf",
+     "sourceTitle": "Order granting final approval of settlement, Sweet v. Cardona, No. 19-cv-03674 (N.D. Cal.)",
+     "quote": "Here, there is no binding or official determination of misconduct against the schools.",
+     "sha256": "204a875b918ee25ff71b7823b2f17f56232ebef690fab4c082954c91e162567a",
+     "hashBasis": "Downloaded PDF",
+     "noAdmission": true,
+     "admission": "None. The college was not a party, and the court said there is no binding or official finding of misconduct against the schools on the list.",
+     "relatedUrl": "https://studentaid.gov/sites/default/files/sweet-v-cardona-settlement-agreement.pdf",
+     "accessed": "2026-12-01",
+     "recheckBy": "2027-12-01",
+     "id": "ipeds-445027-court-2022-11-16-0",
+     "older": false
+    },
+    {
+     "kind": "regulator",
+     "date": "2019-08-27",
+     "agency": "Federal Trade Commission (FTC)",
+     "title": "FTC settlement over lead-generator marketing",
+     "admission": "None. The university and its parent company neither admitted nor denied the FTC’s allegations.",
+     "summary": "The FTC alleged that companies generating sales leads for the university’s parent company, Career Education Corporation, used misleading marketing, such as implying ties to the military. The parent company and its two American InterContinental University companies (American InterContinental University, Inc. and AIU Online, LLC) settled.",
+     "status": "settled",
+     "statusDetail": "Stipulated court order filed August 27, 2019, with a $30 million monetary judgment.",
+     "amount": "$30,000,000",
+     "url": "https://www.ftc.gov/system/files/documents/cases/career_education_corporation_proposed_stipulated_order_for_permanent_injunction_8-27-19.pdf",
+     "sourceTitle": "Stipulated order for permanent injunction and monetary judgment, FTC v. Career Education Corporation et al. (N.D. Ill.)",
+     "quote": "Defendants neither admit nor deny any of the allegations in the Complaint, except as specifically stated in this Order.",
+     "noAdmission": true,
+     "sha256": "0cfd49c7c25ceacbc12e1627334300b7c9374ef7a1a597b2c69a5ed86adc7866",
+     "hashBasis": "Downloaded file",
+     "accessed": "2026-12-01",
+     "recheckBy": "2027-12-01",
+     "id": "ipeds-445027-regulator-2019-08-27-1",
+     "older": true
+    },
+    {
+     "kind": "state",
+     "date": "2019-01-03",
+     "agency": "49 state attorneys general (multistate agreement)",
+     "title": "Multistate attorney general settlement over recruiting",
+     "admission": "None. The parent company denied the allegations.",
+     "summary": "Attorneys general alleged that the university’s parent company, Career Education Corporation, used unfair recruiting and enrollment practices at its schools, which offered online courses primarily through American InterContinental University and Colorado Technical University. The company agreed to change its practices, stop collecting certain student debts and pay the states.",
+     "status": "settled",
+     "statusDetail": "Agreement signed January 3, 2019; $5 million to the states and about $493.7 million in student debts no longer collected.",
+     "amount": "$5 million to the states; about $493.7 million in debts not collected",
+     "url": "https://www.tn.gov/attorneygeneral/news/2019/1/3/pr19-01.html",
+     "sourceTitle": "Tennessee Attorney General press release, January 3, 2019 (one of the 49 participating states)",
+     "quote": "CEC denied the allegations of the attorneys general but agreed to resolve the claims through this multi-state settlement.",
+     "noAdmission": true,
+     "sha256": "1d0d336b5951dacf55ecdcc0a0d4678dd0f82ed90bc2ab5f3e03ce777cb5ae92",
+     "hashBasis": "Downloaded file",
+     "accessed": "2026-12-01",
+     "recheckBy": "2027-12-01",
+     "id": "ipeds-445027-state-2019-01-03-2",
+     "older": true
+    },
+    {
+     "kind": "hcm",
+     "date": "2015-03-01",
+     "agency": "Federal Student Aid, U.S. Department of Education",
+     "title": "Federal student aid: Heightened Cash Monitoring 1 (HCM1)",
+     "summary": "Heightened Cash Monitoring (HCM) is extra oversight of how a college receives federal student aid. Under HCM1, the college pays aid to students from its own money first and then draws the funds from the Department, instead of receiving them in advance. Listed reason: Administrative Capability.",
+     "status": "resolved",
+     "statusDetail": "Not on the June 1, 2026 list. Listed on 15 of the 46 quarterly lists checked, from the March 2015 list to the September 2018 list.",
+     "amount": null,
+     "url": "https://studentaid.gov/sites/default/files/fsawg/datacenter/library/HCM/SchoolsonHCM1orHCM209012018.xlsx",
+     "sourceTitle": "Institutions on HCM1 or HCM2 as of 9-01-2018",
+     "quote": "American InterContinental University: HCM - Cash Monitoring 1; reason: Administrative Capability",
+     "reasonDescription": "Concerns about the institution’s ability to manage the Title IV programs including student file maintenance, record retention, and verification.",
+     "namesOnList": [
+      "American InterContinental University"
+     ],
+     "context": "Federal Student Aid: “Heightened Cash Monitoring is a step that FSA can take with institutions to provide additional oversight for a number of financial or federal compliance issues, some of which may be serious and others that may be less troublesome.”",
+     "sha256": "76985df84e0ff6e0312a9933f8444f758f5a99dc451c9636caf8df4b944b9219",
+     "hashBasis": "Downloaded quarterly list file",
+     "noAdmission": false,
+     "lastListed": "2018-09-01",
+     "accessed": "2026-12-01",
+     "recheckBy": "2027-12-01",
+     "id": "ipeds-445027-hcm-2015-03-01-3",
+     "older": true
+    }
+   ]
+  },
+  {
+   "id": "apus",
+   "name": "American Public University System",
+   "state": "records",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor",
+    "targeted"
+   ],
+   "cfpbQueries": [
+    "American Public University System",
+    "American Public Education"
+   ],
+   "entries": [
+    {
+     "kind": "hcm",
+     "date": "2024-06-01",
+     "agency": "Federal Student Aid, U.S. Department of Education",
+     "title": "Federal student aid: Heightened Cash Monitoring 1 (HCM1)",
+     "summary": "Heightened Cash Monitoring (HCM) is extra oversight of how a college receives federal student aid. Under HCM1, the college pays aid to students from its own money first and then draws the funds from the Department, instead of receiving them in advance. Listed reason: Financial Responsibility.",
+     "status": "resolved",
+     "statusDetail": "Not on the June 1, 2026 list. Listed on 8 of the 46 quarterly lists checked, from the June 2024 list to the March 2026 list.",
+     "amount": null,
+     "url": "https://studentaid.gov/sites/default/files/Schools-on-hcm-mar-2026.xlsx",
+     "sourceTitle": "Institutions on Heightened Cash Monitoring as of 03-01-2026",
+     "quote": "American Public University System: HCM - Cash Monitoring 1; reason: Financial Responsibility",
+     "reasonDescription": "School has a failing or a zone composite score or other concerns such as unreconciled accounts.",
+     "namesOnList": [
+      "American Public University System"
+     ],
+     "context": "Federal Student Aid: “Heightened Cash Monitoring is a step that FSA can take with institutions to provide additional oversight for a number of financial or federal compliance issues, some of which may be serious and others that may be less troublesome.”",
+     "sha256": "ba7fbdc6193152adfbd8a6deb259e9cf1ae33d08186b06368ceb43c2f9efc2ff",
+     "hashBasis": "Downloaded quarterly list file",
+     "noAdmission": false,
+     "lastListed": "2026-03-01",
+     "accessed": "2026-12-01",
+     "recheckBy": "2027-12-01",
+     "id": "apus-hcm-2024-06-01-0",
+     "older": false
+    },
+    {
+     "kind": "state",
+     "date": "2018-08-08",
+     "agency": "Massachusetts Attorney General",
+     "title": "State settlement over disclosures and recruiting calls",
+     "summary": "Massachusetts alleged that the university, which runs American Military University, did not give some required disclosures before enrollment and made excessive recruiting calls. The university agreed to pay and change its disclosures.",
+     "status": "settled",
+     "statusDetail": "Assurance of discontinuance filed in Suffolk Superior Court, August 2018.",
+     "amount": "$270,000",
+     "url": "https://www.mass.gov/news/american-military-university-pays-270000-for-alleged-failure-to-disclose-job-prospects-high-pressure-enrollment-tactics",
+     "sourceTitle": "Massachusetts Attorney General press release, August 8, 2018",
+     "quote": "Under the terms of this settlement, the American Public University System will pay a total of $270,000 to the AG’s Office to provide relief to eligible AMU students, and has agreed to change its disclosures to prospective students.",
+     "hashBasis": "Text capture of the page (the site blocks automated downloads)",
+     "noAdmission": false,
+     "sha256": "a2b6dd9c0843f3c2a71951e08d4dd033eea0ac715bd698affc5012820a83d046",
+     "accessed": "2026-12-01",
+     "recheckBy": "2027-12-01",
+     "id": "apus-state-2018-08-08-1",
+     "older": true
+    }
+   ]
+  },
+  {
+   "id": "ipeds-245892",
+   "name": "Antioch University",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "Antioch University",
+    "Antioch"
+   ],
+   "entries": []
+  },
+  {
+   "id": "asu",
+   "name": "Arizona State University Campus Immersion",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "Arizona State University Campus Immersion"
+   ],
+   "entries": []
+  },
+  {
+   "id": "ipeds-483124",
+   "name": "Arizona State University Digital Immersion",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "Arizona State University Digital Immersion",
+    "Arizona State University"
+   ],
+   "entries": []
+  },
+  {
+   "id": "ipeds-100812",
+   "name": "Athens State University",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "Athens State University"
+   ],
+   "entries": []
+  },
+  {
+   "id": "azusa-pacific",
+   "name": "Azusa Pacific University",
+   "state": "records",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "Azusa Pacific University"
+   ],
+   "entries": [
+    {
+     "kind": "accreditor",
+     "date": "2022-06-24",
+     "agency": "WASC Senior College and University Commission (WSCUC)",
+     "title": "Accreditor warning",
+     "summary": "The college’s institutional accreditor placed it on warning. The college stayed accredited while it was on warning.",
+     "status": "resolved",
+     "statusDetail": "WSCUC lists Azusa Pacific as “Accredited” (most recent Commission action June 26, 2026). In 2024 the Department’s export records focused monitoring in place of the warning.",
+     "amount": null,
+     "url": "https://ope.ed.gov/dapip/#/institution-profile/102605",
+     "sourceTitle": "DAPIP accreditation actions export (U.S. Department of Education)",
+     "quote": "Warning or Equivalent-Factors Affecting Academic Quality. Justification: Concerns about issues affecting academic quality",
+     "sha256": "5166db3c095636f84c85fd74e2dfaf29f05e823685d32610b19daaebd78b3909",
+     "hashBasis": "DAPIP export file",
+     "noAdmission": false,
+     "resolvedOn": "2024-06-28",
+     "accessed": "2026-12-01",
+     "recheckBy": "2027-03-01",
+     "statusUrl": "https://www.wscuc.org/institutions/azusa-pacific-university/",
+     "statusSha256": "95ccffa4c4e1997895e08e36bfa1b67ed1ff85f014dcf6342e7c4bbe41fc70ca",
+     "id": "azusa-pacific-accreditor-2022-06-24-0",
+     "older": false
+    }
+   ]
+  },
+  {
+   "id": "ipeds-168847",
+   "name": "Baker College",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "Baker College"
+   ],
+   "entries": []
+  },
+  {
+   "id": "ipeds-235547",
+   "name": "Bastyr University",
+   "state": "records",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "Bastyr University"
+   ],
+   "entries": [
+    {
+     "kind": "accreditor",
+     "date": "2024-11-06",
+     "agency": "Northwest Commission on Colleges and Universities (NWCCU)",
+     "title": "Accreditor show-cause order",
+     "summary": "The college’s institutional accreditor ordered it to show cause why its accreditation should not be withdrawn. The college stayed accredited while the order was in place.",
+     "status": "resolved",
+     "statusDetail": "NWCCU removed the show-cause order on February 6, 2026: “Has satisfactorily addressed all compliance concerns from previous actions”.",
+     "amount": null,
+     "url": "https://ope.ed.gov/dapip/#/institution-profile/148779",
+     "sourceTitle": "DAPIP accreditation actions export (U.S. Department of Education)",
+     "quote": "Probation or Equivalent or a More Severe Status: Show Cause. Justification: Significantly out of compliance - fiscal and administrative capacity",
+     "sha256": "5166db3c095636f84c85fd74e2dfaf29f05e823685d32610b19daaebd78b3909",
+     "hashBasis": "DAPIP export file",
+     "noAdmission": false,
+     "resolvedOn": "2026-02-06",
+     "accessed": "2026-12-01",
+     "recheckBy": "2027-12-01",
+     "id": "ipeds-235547-accreditor-2024-11-06-0",
+     "older": false
+    }
+   ]
+  },
+  {
+   "id": "ipeds-164632",
+   "name": "Bay Path University",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "Bay Path University"
+   ],
+   "entries": []
+  },
+  {
+   "id": "bellevue",
+   "name": "Bellevue University",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "Bellevue University"
+   ],
+   "entries": []
+  },
+  {
+   "id": "ipeds-200022",
+   "name": "Bismarck State College",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "Bismarck State College"
+   ],
+   "entries": []
+  },
+  {
+   "id": "ipeds-143297",
+   "name": "Blessing Rieman College of Nursing and Health Sciences",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "Blessing Rieman College of Nursing and Health Sciences"
+   ],
+   "entries": []
+  },
+  {
+   "id": "ipeds-175430",
+   "name": "Blue Mountain Christian University",
+   "state": "open",
+   "openCount": 1,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "Blue Mountain Christian University"
+   ],
+   "entries": [
+    {
+     "kind": "accreditor",
+     "date": "2025-12-07",
+     "agency": "Southern Association of Colleges and Schools Commission on Colleges (SACSCOC)",
+     "title": "Accreditor warning",
+     "summary": "The college’s institutional accreditor placed it on warning. The college stayed accredited while it was on warning.",
+     "status": "open",
+     "accessed": "2026-12-02",
+     "statusDetail": "SACSCOC’s roll of institutions, current as of October 29, 2026, lists the college on Warning. The Department’s accreditation-actions export dates the action December 7, 2025.",
+     "amount": null,
+     "url": "https://commissioncu.org/wp-content/uploads/2026/10/Roll_of_Member_and_Candidate_Institutions_2026.pdf",
+     "sourceTitle": "SACSCOC Roll of Member and Candidate Institutions, current as of October 29, 2026",
+     "quote": "Blue Mountain Christian University, Blue Mountain, MS Warning 1927 2025 2035 Private, Not-For-Profit III B, M",
+     "hashBasis": "Downloaded PDF",
+     "noAdmission": false,
+     "relatedUrl": "https://ope.ed.gov/dapip/#/download-data-files",
+     "sha256": "317cd96fe4c8632511f4e237966c933508bc475935380bd0d5af5fcd7f341f69",
+     "recheckBy": "2027-03-01",
+     "id": "ipeds-175430-accreditor-2025-12-07-0",
+     "older": false
+    },
+    {
+     "kind": "hcm",
+     "date": "2019-09-01",
+     "agency": "Federal Student Aid, U.S. Department of Education",
+     "title": "Federal student aid: Heightened Cash Monitoring 1 (HCM1)",
+     "summary": "Heightened Cash Monitoring (HCM) is extra oversight of how a college receives federal student aid. Under HCM1, the college pays aid to students from its own money first and then draws the funds from the Department, instead of receiving them in advance. Listed reason: Financial Responsibility.",
+     "status": "resolved",
+     "statusDetail": "Not on the June 1, 2026 list. Listed on 17 of the 46 quarterly lists checked, from the September 2019 list to the September 2023 list.",
+     "amount": null,
+     "url": "https://studentaid.gov/sites/default/files/Schools-on-HCM-September2023.xlsx",
+     "sourceTitle": "Institutions on Heightened Cash Monitoring as of 09-01-2023",
+     "quote": "Blue Mountain Christian University: HCM - Cash Monitoring 1; reason: Financial Responsibility",
+     "reasonDescription": "School has a failing or a zone composite score or other concerns such as unreconciled accounts.",
+     "namesOnList": [
+      "Blue Mountain Christian University",
+      "Blue Mountain College"
+     ],
+     "context": "Federal Student Aid: “Heightened Cash Monitoring is a step that FSA can take with institutions to provide additional oversight for a number of financial or federal compliance issues, some of which may be serious and others that may be less troublesome.”",
+     "sha256": "f2290c20213952349750153ca7d7b5e41b5db5dcf97de5f9eaef7682fe18b77f",
+     "hashBasis": "Downloaded quarterly list file",
+     "noAdmission": false,
+     "lastListed": "2023-09-01",
+     "accessed": "2026-12-01",
+     "recheckBy": "2027-12-01",
+     "id": "ipeds-175430-hcm-2019-09-01-1",
+     "older": false
+    }
+   ]
+  },
+  {
+   "id": "california-baptist",
+   "name": "California Baptist University",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "California Baptist University"
+   ],
+   "entries": []
+  },
+  {
+   "id": "capella",
+   "name": "Capella University",
+   "state": "records",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor",
+    "targeted"
+   ],
+   "cfpbQueries": [
+    "Capella University",
+    "Capella",
+    "Strategic Education"
+   ],
+   "entries": [
+    {
+     "kind": "court",
+     "date": "2022-11-16",
+     "agency": "U.S. District Court, N.D. Cal. (settlement with the U.S. Department of Education)",
+     "title": "Named on a student-loan settlement list (Sweet v. Cardona)",
+     "summary": "Students sued the Department of Education over slow borrower-defense decisions. In the settlement, the Department cancelled the federal loans of class members who attended schools on a list. That list includes Capella University. The college was not a party to the case.",
+     "status": "settled",
+     "statusDetail": "The court approved the settlement on November 16, 2022.",
+     "amount": null,
+     "url": "https://studentaid.gov/sites/default/files/sweet-order-granting-final-settlement-approval.pdf",
+     "sourceTitle": "Order granting final approval of settlement, Sweet v. Cardona, No. 19-cv-03674 (N.D. Cal.)",
+     "quote": "Here, there is no binding or official determination of misconduct against the schools.",
+     "sha256": "204a875b918ee25ff71b7823b2f17f56232ebef690fab4c082954c91e162567a",
+     "hashBasis": "Downloaded PDF",
+     "noAdmission": true,
+     "admission": "None. The college was not a party, and the court said there is no binding or official finding of misconduct against the schools on the list.",
+     "relatedUrl": "https://studentaid.gov/sites/default/files/sweet-v-cardona-settlement-agreement.pdf",
+     "accessed": "2026-12-01",
+     "recheckBy": "2027-12-01",
+     "id": "capella-court-2022-11-16-0",
+     "older": false
+    }
+   ]
+  },
+  {
+   "id": "ipeds-162061",
+   "name": "Capitol Technology University",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "Capitol Technology University"
+   ],
+   "entries": []
+  },
+  {
+   "id": "ipeds-187532",
+   "name": "Central New Mexico Community College",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "Central New Mexico Community College"
+   ],
+   "entries": []
+  },
+  {
+   "id": "ipeds-211477",
+   "name": "Central Penn College",
+   "state": "records",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor",
+    "targeted"
+   ],
+   "cfpbQueries": [
+    "Central Penn College"
+   ],
+   "entries": [
+    {
+     "kind": "accreditor",
+     "date": "2024-11-21",
+     "agency": "Middle States Commission on Higher Education (MSCHE)",
+     "title": "Accreditor warning",
+     "summary": "The college’s institutional accreditor placed it on warning. The college stayed accredited while it was on warning.",
+     "status": "resolved",
+     "statusDetail": "MSCHE removed the warning on June 25, 2026: “Is in compliance with all of the agency's accreditation standards”.",
+     "amount": null,
+     "url": "https://ope.ed.gov/dapip/#/institution-profile/139092",
+     "sourceTitle": "DAPIP accreditation actions export (U.S. Department of Education)",
+     "quote": "Probation or Equivalent or a More Severe Status: Warning. Justification: Fails to meet agency standards for initial or renewed accreditation",
+     "sha256": "5166db3c095636f84c85fd74e2dfaf29f05e823685d32610b19daaebd78b3909",
+     "hashBasis": "DAPIP export file",
+     "noAdmission": false,
+     "resolvedOn": "2026-06-25",
+     "accessed": "2026-12-01",
+     "recheckBy": "2027-12-01",
+     "id": "ipeds-211477-accreditor-2024-11-21-0",
+     "older": false
+    }
+   ]
+  },
+  {
+   "id": "ipeds-454227",
+   "name": "Chamberlain University-Illinois",
+   "state": "open",
+   "openCount": 1,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor",
+    "targeted"
+   ],
+   "cfpbQueries": [
+    "Chamberlain University-Illinois",
+    "Chamberlain",
+    "Adtalem"
+   ],
+   "entries": [
+    {
+     "kind": "hcm",
+     "date": "2025-12-01",
+     "agency": "Federal Student Aid, U.S. Department of Education",
+     "title": "Federal student aid: Heightened Cash Monitoring 1 (HCM1)",
+     "summary": "Heightened Cash Monitoring (HCM) is extra oversight of how a college receives federal student aid. Under HCM1, the college pays aid to students from its own money first and then draws the funds from the Department, instead of receiving them in advance. Listed reason: Financial Responsibility.",
+     "status": "open",
+     "statusDetail": "On the June 1, 2026 list, the latest published. Listed on 3 of the 46 quarterly lists checked, from the December 2025 list to the June 2026 list.",
+     "amount": null,
+     "url": "https://studentaid.gov/sites/default/files/Schools-on-hcm-jun-2026.xlsx",
+     "sourceTitle": "Institutions on Heightened Cash Monitoring as of 06-01-2026",
+     "quote": "Chamberlain University: HCM - Cash Monitoring 1; reason: Financial Responsibility",
+     "reasonDescription": "School has a failing or a zone composite score or other concerns such as unreconciled accounts.",
+     "namesOnList": [
+      "Chamberlain University"
+     ],
+     "context": "Federal Student Aid: “Heightened Cash Monitoring is a step that FSA can take with institutions to provide additional oversight for a number of financial or federal compliance issues, some of which may be serious and others that may be less troublesome.”",
+     "sha256": "6c8ae6940b0a9081db37451f42495c355ba299d504d0051efa1d4e170c58f4c6",
+     "hashBasis": "Downloaded quarterly list file",
+     "noAdmission": false,
+     "lastListed": "2026-06-01",
+     "accessed": "2026-12-01",
+     "recheckBy": "2027-01-15",
+     "id": "ipeds-454227-hcm-2025-12-01-0",
+     "older": false
+    },
+    {
+     "kind": "court",
+     "date": "2022-11-16",
+     "agency": "U.S. District Court, N.D. Cal. (settlement with the U.S. Department of Education)",
+     "title": "Named on a student-loan settlement list (Sweet v. Cardona)",
+     "summary": "Students sued the Department of Education over slow borrower-defense decisions. In the settlement, the Department cancelled the federal loans of class members who attended schools on a list. That list includes Chamberlain University. The college was not a party to the case.",
+     "status": "settled",
+     "statusDetail": "The court approved the settlement on November 16, 2022.",
+     "amount": null,
+     "url": "https://studentaid.gov/sites/default/files/sweet-order-granting-final-settlement-approval.pdf",
+     "sourceTitle": "Order granting final approval of settlement, Sweet v. Cardona, No. 19-cv-03674 (N.D. Cal.)",
+     "quote": "Here, there is no binding or official determination of misconduct against the schools.",
+     "sha256": "204a875b918ee25ff71b7823b2f17f56232ebef690fab4c082954c91e162567a",
+     "hashBasis": "Downloaded PDF",
+     "noAdmission": true,
+     "admission": "None. The college was not a party, and the court said there is no binding or official finding of misconduct against the schools on the list.",
+     "relatedUrl": "https://studentaid.gov/sites/default/files/sweet-v-cardona-settlement-agreement.pdf",
+     "accessed": "2026-12-01",
+     "recheckBy": "2027-12-01",
+     "id": "ipeds-454227-court-2022-11-16-1",
+     "older": false
+    }
+   ]
+  },
+  {
+   "id": "champlain",
+   "name": "Champlain College",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "Champlain College"
+   ],
+   "entries": []
+  },
+  {
+   "id": "charter-oak",
+   "name": "Charter Oak State College",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "Charter Oak State College"
+   ],
+   "entries": []
+  },
+  {
+   "id": "ipeds-488387",
+   "name": "Claremont Lincoln University",
+   "state": "records",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "Claremont Lincoln University"
+   ],
+   "entries": [
+    {
+     "kind": "hcm",
+     "date": "2025-09-01",
+     "agency": "Federal Student Aid, U.S. Department of Education",
+     "title": "Federal student aid: Heightened Cash Monitoring 1 (HCM1)",
+     "summary": "Heightened Cash Monitoring (HCM) is extra oversight of how a college receives federal student aid. Under HCM1, the college pays aid to students from its own money first and then draws the funds from the Department, instead of receiving them in advance. Listed reason: Financial Responsibility.",
+     "status": "resolved",
+     "statusDetail": "Not on the June 1, 2026 list. Listed on 3 of the 46 quarterly lists checked, from the September 2025 list to the March 2026 list.",
+     "amount": null,
+     "url": "https://studentaid.gov/sites/default/files/Schools-on-hcm-mar-2026.xlsx",
+     "sourceTitle": "Institutions on Heightened Cash Monitoring as of 03-01-2026",
+     "quote": "Claremont Lincoln University: HCM - Cash Monitoring 1; reason: Financial Responsibility",
+     "reasonDescription": "School has a failing or a zone composite score or other concerns such as unreconciled accounts.",
+     "namesOnList": [
+      "Claremont Lincoln University"
+     ],
+     "context": "Federal Student Aid: “Heightened Cash Monitoring is a step that FSA can take with institutions to provide additional oversight for a number of financial or federal compliance issues, some of which may be serious and others that may be less troublesome.”",
+     "sha256": "ba7fbdc6193152adfbd8a6deb259e9cf1ae33d08186b06368ceb43c2f9efc2ff",
+     "hashBasis": "Downloaded quarterly list file",
+     "noAdmission": false,
+     "lastListed": "2026-03-01",
+     "accessed": "2026-12-01",
+     "recheckBy": "2027-12-01",
+     "id": "ipeds-488387-hcm-2025-09-01-0",
+     "older": false
+    }
+   ]
+  },
+  {
+   "id": "ipeds-169327",
+   "name": "Cleary University",
+   "state": "open",
+   "openCount": 1,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "Cleary University"
+   ],
+   "entries": [
+    {
+     "kind": "hcm",
+     "date": "2024-03-01",
+     "agency": "Federal Student Aid, U.S. Department of Education",
+     "title": "Federal student aid: Heightened Cash Monitoring 1 (HCM1)",
+     "summary": "Heightened Cash Monitoring (HCM) is extra oversight of how a college receives federal student aid. Under HCM1, the college pays aid to students from its own money first and then draws the funds from the Department, instead of receiving them in advance. Listed reason: Financial Responsibility.",
+     "status": "open",
+     "statusDetail": "On the June 1, 2026 list, the latest published. Listed on 10 of the 46 quarterly lists checked, from the March 2024 list to the June 2026 list.",
+     "amount": null,
+     "url": "https://studentaid.gov/sites/default/files/Schools-on-hcm-jun-2026.xlsx",
+     "sourceTitle": "Institutions on Heightened Cash Monitoring as of 06-01-2026",
+     "quote": "Cleary University: HCM - Cash Monitoring 1; reason: Financial Responsibility",
+     "reasonDescription": "School has a failing or a zone composite score or other concerns such as unreconciled accounts.",
+     "namesOnList": [
+      "Cleary University"
+     ],
+     "context": "Federal Student Aid: “Heightened Cash Monitoring is a step that FSA can take with institutions to provide additional oversight for a number of financial or federal compliance issues, some of which may be serious and others that may be less troublesome.”",
+     "sha256": "6c8ae6940b0a9081db37451f42495c355ba299d504d0051efa1d4e170c58f4c6",
+     "hashBasis": "Downloaded quarterly list file",
+     "noAdmission": false,
+     "lastListed": "2026-06-01",
+     "accessed": "2026-12-01",
+     "recheckBy": "2027-01-15",
+     "id": "ipeds-169327-hcm-2024-03-01-0",
+     "older": false
+    }
+   ]
+  },
+  {
+   "id": "ipeds-126669",
+   "name": "Colorado Christian University",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor",
+    "targeted"
+   ],
+   "cfpbQueries": [
+    "Colorado Christian University"
+   ],
+   "entries": []
+  },
+  {
+   "id": "csu-global",
+   "name": "Colorado State University Global",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "Colorado State University Global",
+    "Colorado State University"
+   ],
+   "entries": []
+  },
+  {
+   "id": "ipeds-126827",
+   "name": "Colorado Technical University-Colorado Springs",
+   "state": "records",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor",
+    "targeted"
+   ],
+   "cfpbQueries": [
+    "Colorado Technical University-Colorado Springs",
+    "Colorado Technical University",
+    "Perdoceo",
+    "Career Education Corporation"
+   ],
+   "entries": [
+    {
+     "kind": "court",
+     "date": "2022-11-16",
+     "agency": "U.S. District Court, N.D. Cal. (settlement with the U.S. Department of Education)",
+     "title": "Named on a student-loan settlement list (Sweet v. Cardona)",
+     "summary": "Students sued the Department of Education over slow borrower-defense decisions. In the settlement, the Department cancelled the federal loans of class members who attended schools on a list. That list includes Colorado Technical University. The college was not a party to the case.",
+     "status": "settled",
+     "statusDetail": "The court approved the settlement on November 16, 2022.",
+     "amount": null,
+     "url": "https://studentaid.gov/sites/default/files/sweet-order-granting-final-settlement-approval.pdf",
+     "sourceTitle": "Order granting final approval of settlement, Sweet v. Cardona, No. 19-cv-03674 (N.D. Cal.)",
+     "quote": "Here, there is no binding or official determination of misconduct against the schools.",
+     "sha256": "204a875b918ee25ff71b7823b2f17f56232ebef690fab4c082954c91e162567a",
+     "hashBasis": "Downloaded PDF",
+     "noAdmission": true,
+     "admission": "None. The college was not a party, and the court said there is no binding or official finding of misconduct against the schools on the list.",
+     "relatedUrl": "https://studentaid.gov/sites/default/files/sweet-v-cardona-settlement-agreement.pdf",
+     "accessed": "2026-12-01",
+     "recheckBy": "2027-12-01",
+     "id": "ipeds-126827-court-2022-11-16-0",
+     "older": false
+    },
+    {
+     "kind": "regulator",
+     "date": "2019-08-27",
+     "agency": "Federal Trade Commission (FTC)",
+     "title": "FTC settlement over lead-generator marketing",
+     "admission": "None. The university and its parent company neither admitted nor denied the FTC’s allegations.",
+     "summary": "The FTC alleged that companies generating sales leads for the university’s then parent company, Career Education Corporation, used misleading marketing, such as implying ties to the military. The parent company and the university settled.",
+     "status": "settled",
+     "statusDetail": "Stipulated court order filed August 27, 2019, with a $30 million monetary judgment.",
+     "amount": "$30,000,000",
+     "url": "https://www.ftc.gov/system/files/documents/cases/career_education_corporation_proposed_stipulated_order_for_permanent_injunction_8-27-19.pdf",
+     "sourceTitle": "Stipulated order for permanent injunction and monetary judgment, FTC v. Career Education Corporation et al. (N.D. Ill.)",
+     "quote": "Defendants neither admit nor deny any of the allegations in the Complaint, except as specifically stated in this Order.",
+     "noAdmission": true,
+     "sha256": "0cfd49c7c25ceacbc12e1627334300b7c9374ef7a1a597b2c69a5ed86adc7866",
+     "hashBasis": "Downloaded file",
+     "accessed": "2026-12-01",
+     "recheckBy": "2027-12-01",
+     "id": "ipeds-126827-regulator-2019-08-27-1",
+     "older": true
+    },
+    {
+     "kind": "state",
+     "date": "2019-01-03",
+     "agency": "49 state attorneys general (multistate agreement)",
+     "title": "Multistate attorney general settlement over recruiting",
+     "admission": "None. The parent company denied the allegations.",
+     "summary": "Attorneys general alleged that the university’s then parent company, Career Education Corporation, used unfair recruiting and enrollment practices at its schools, including Colorado Technical University. The company agreed to change its practices, stop collecting certain student debts and pay the states.",
+     "status": "settled",
+     "statusDetail": "Agreement signed January 3, 2019; $5 million to the states and about $493.7 million in student debts no longer collected.",
+     "amount": "$5 million to the states; about $493.7 million in debts not collected",
+     "url": "https://www.tn.gov/attorneygeneral/news/2019/1/3/pr19-01.html",
+     "sourceTitle": "Tennessee Attorney General press release, January 3, 2019 (one of the 49 participating states)",
+     "quote": "CEC denied the allegations of the attorneys general but agreed to resolve the claims through this multi-state settlement.",
+     "noAdmission": true,
+     "sha256": "1d0d336b5951dacf55ecdcc0a0d4678dd0f82ed90bc2ab5f3e03ce777cb5ae92",
+     "hashBasis": "Downloaded file",
+     "accessed": "2026-12-01",
+     "recheckBy": "2027-12-01",
+     "id": "ipeds-126827-state-2019-01-03-2",
+     "older": true
+    },
+    {
+     "kind": "hcm",
+     "date": "2015-03-01",
+     "agency": "Federal Student Aid, U.S. Department of Education",
+     "title": "Federal student aid: Heightened Cash Monitoring 1 (HCM1)",
+     "summary": "Heightened Cash Monitoring (HCM) is extra oversight of how a college receives federal student aid. Under HCM1, the college pays aid to students from its own money first and then draws the funds from the Department, instead of receiving them in advance. Listed reason: Administrative Capability.",
+     "status": "resolved",
+     "statusDetail": "Not on the June 1, 2026 list. Listed on 15 of the 46 quarterly lists checked, from the March 2015 list to the September 2018 list.",
+     "amount": null,
+     "url": "https://studentaid.gov/sites/default/files/fsawg/datacenter/library/HCM/SchoolsonHCM1orHCM209012018.xlsx",
+     "sourceTitle": "Institutions on HCM1 or HCM2 as of 9-01-2018",
+     "quote": "Colorado Technical University: HCM - Cash Monitoring 1; reason: Administrative Capability",
+     "reasonDescription": "Concerns about the institution’s ability to manage the Title IV programs including student file maintenance, record retention, and verification.",
+     "namesOnList": [
+      "Colorado Technical University"
+     ],
+     "context": "Federal Student Aid: “Heightened Cash Monitoring is a step that FSA can take with institutions to provide additional oversight for a number of financial or federal compliance issues, some of which may be serious and others that may be less troublesome.”",
+     "sha256": "76985df84e0ff6e0312a9933f8444f758f5a99dc451c9636caf8df4b944b9219",
+     "hashBasis": "Downloaded quarterly list file",
+     "noAdmission": false,
+     "lastListed": "2018-09-01",
+     "accessed": "2026-12-01",
+     "recheckBy": "2027-12-01",
+     "id": "ipeds-126827-hcm-2015-03-01-3",
+     "older": true
+    }
+   ]
+  },
+  {
+   "id": "columbia-southern",
+   "name": "Columbia Southern University",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor",
+    "targeted"
+   ],
+   "cfpbQueries": [
+    "Columbia Southern University"
+   ],
+   "entries": []
+  },
+  {
+   "id": "ipeds-173328",
+   "name": "Concordia University-Saint Paul",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor",
+    "targeted"
+   ],
+   "cfpbQueries": [
+    "Concordia University-Saint Paul"
+   ],
+   "entries": []
+  },
+  {
+   "id": "ipeds-224615",
+   "name": "Dallas College",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "Dallas College"
+   ],
+   "entries": []
+  },
+  {
+   "id": "davenport",
+   "name": "Davenport University",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "Davenport University"
+   ],
+   "entries": []
+  },
+  {
+   "id": "ipeds-454856",
+   "name": "Denver College of Nursing",
+   "state": "open",
+   "openCount": 1,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor",
+    "targeted"
+   ],
+   "cfpbQueries": [
+    "Denver College of Nursing"
+   ],
+   "entries": [
+    {
+     "kind": "hcm",
+     "date": "2021-03-01",
+     "agency": "Federal Student Aid, U.S. Department of Education",
+     "title": "Federal student aid: Heightened Cash Monitoring 1 (HCM1)",
+     "summary": "Heightened Cash Monitoring (HCM) is extra oversight of how a college receives federal student aid. Under HCM1, the college pays aid to students from its own money first and then draws the funds from the Department, instead of receiving them in advance. Listed reason: Financial Responsibility.",
+     "status": "open",
+     "statusDetail": "On the June 1, 2026 list, the latest published. Listed on 22 of the 46 quarterly lists checked, from the March 2021 list to the June 2026 list.",
+     "amount": null,
+     "url": "https://studentaid.gov/sites/default/files/Schools-on-hcm-jun-2026.xlsx",
+     "sourceTitle": "Institutions on Heightened Cash Monitoring as of 06-01-2026",
+     "quote": "Denver College of Nursing: HCM - Cash Monitoring 1; reason: Financial Responsibility",
+     "reasonDescription": "School has a failing or a zone composite score or other concerns such as unreconciled accounts.",
+     "namesOnList": [
+      "Denver College of Nursing"
+     ],
+     "context": "Federal Student Aid: “Heightened Cash Monitoring is a step that FSA can take with institutions to provide additional oversight for a number of financial or federal compliance issues, some of which may be serious and others that may be less troublesome.”",
+     "sha256": "6c8ae6940b0a9081db37451f42495c355ba299d504d0051efa1d4e170c58f4c6",
+     "hashBasis": "Downloaded quarterly list file",
+     "noAdmission": false,
+     "lastListed": "2026-06-01",
+     "accessed": "2026-12-01",
+     "recheckBy": "2027-01-15",
+     "id": "ipeds-454856-hcm-2021-03-01-0",
+     "older": false
+    }
+   ]
+  },
+  {
+   "id": "east-texas-a-m-university",
+   "name": "East Texas A&M University",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "East Texas A&M University"
+   ],
+   "entries": []
+  },
+  {
+   "id": "ipeds-426314",
+   "name": "Embry-Riddle Aeronautical University-Worldwide",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "Embry-Riddle Aeronautical University-Worldwide",
+    "Embry-Riddle"
+   ],
+   "entries": []
+  },
+  {
+   "id": "empire-state",
+   "name": "Empire State University",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "Empire State University"
+   ],
+   "entries": []
+  },
+  {
+   "id": "excelsior",
+   "name": "Excelsior University",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "Excelsior University"
+   ],
+   "entries": []
+  },
+  {
+   "id": "ipeds-165802",
+   "name": "Fisher College",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "Fisher College"
+   ],
+   "entries": []
+  },
+  {
+   "id": "ipeds-155061",
+   "name": "Fort Hays State University",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "Fort Hays State University"
+   ],
+   "entries": []
+  },
+  {
+   "id": "ipeds-182795",
+   "name": "Franklin Pierce University",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "Franklin Pierce University"
+   ],
+   "entries": []
+  },
+  {
+   "id": "franklin",
+   "name": "Franklin University",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "Franklin University"
+   ],
+   "entries": []
+  },
+  {
+   "id": "ipeds-129154",
+   "name": "Goodwin University",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "Goodwin University"
+   ],
+   "entries": []
+  },
+  {
+   "id": "ipeds-150677",
+   "name": "Grace College and Theological Seminary",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor",
+    "targeted"
+   ],
+   "cfpbQueries": [
+    "Grace College and Theological Seminary"
+   ],
+   "entries": []
+  },
+  {
+   "id": "ipeds-159009",
+   "name": "Grambling State University",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "Grambling State University"
+   ],
+   "entries": []
+  },
+  {
+   "id": "gcu",
+   "name": "Grand Canyon University",
+   "state": "records",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor",
+    "targeted"
+   ],
+   "cfpbQueries": [
+    "Grand Canyon University",
+    "Grand Canyon"
+   ],
+   "entries": [
+    {
+     "kind": "regulator",
+     "date": "2025-08-15",
+     "agency": "Federal Trade Commission (FTC)",
+     "title": "FTC lawsuit dismissed",
+     "summary": "The FTC dismissed the lawsuit it filed in 2023 against Grand Canyon Education and its CEO. Courts had already dismissed the university itself from the case.",
+     "status": "closed",
+     "statusDetail": "Dismissed by the Commission on August 15, 2025.",
+     "amount": null,
+     "url": "https://www.ftc.gov/system/files/ftc_gov/pdf/statement-of-chairman-feguson-joined-by-commissioners-holyoak-and-meador-on-grand-canyon-education-inc.pdf",
+     "sourceTitle": "Statement of Chairman Ferguson joined by Commissioners Holyoak and Meador on Grand Canyon Education, Inc., August 15, 2025",
+     "quote": "Today, the Commission dismissed its complaint against Grand Canyon Education, Inc., and its CEO, Brian Mueller.",
+     "noAdmission": false,
+     "sha256": "daac21825e9e72061c6cc47db769ee4b8662999cc4d2ee0df460ace36ca6f4fe",
+     "hashBasis": "Downloaded file",
+     "accessed": "2026-12-01",
+     "recheckBy": "2027-12-01",
+     "id": "gcu-regulator-2025-08-15-0",
+     "older": false
+    },
+    {
+     "kind": "federal-aid",
+     "date": "2023-10-31",
+     "agency": "Federal Student Aid, U.S. Department of Education",
+     "title": "Proposed federal fine (later rescinded)",
+     "summary": "The Department proposed a fine over how the university described the total cost of some doctoral programs. The Department later rescinded the fine.",
+     "status": "closed",
+     "statusDetail": "Rescinded in May 2025. The FTC’s August 15, 2025 statement notes that “the Department of Education rescinded a massive fine levied on related grounds.”",
+     "amount": "$37,735,000 proposed; rescinded",
+     "url": "https://www.ed.gov/sites/ed/files/policy/gen/leg/foia/grand-canyon-university-10-31-23-redacted.pdf",
+     "sourceTitle": "Department of Education letter to Grand Canyon University, October 31, 2023 (redacted)",
+     "quote": "This letter is to inform you that the U.S. Department of Education (“Department”) intends to fine Grand Canyon University (“GCU”) a total of $37,735,000",
+     "hashBasis": "Downloaded PDF (scanned; quote transcribed from page 1)",
+     "noAdmission": false,
+     "sha256": "152a5da44f57089490d4171daadf28a38ca2d3e7106da7a592c26c58c480510b",
+     "accessed": "2026-12-01",
+     "recheckBy": "2027-12-01",
+     "id": "gcu-federal-aid-2023-10-31-1",
+     "older": false
+    },
+    {
+     "kind": "court",
+     "date": "2022-11-16",
+     "agency": "U.S. District Court, N.D. Cal. (settlement with the U.S. Department of Education)",
+     "title": "Named on a student-loan settlement list (Sweet v. Cardona)",
+     "summary": "Students sued the Department of Education over slow borrower-defense decisions. In the settlement, the Department cancelled the federal loans of class members who attended schools on a list. That list includes Grand Canyon University. The college was not a party to the case.",
+     "status": "settled",
+     "statusDetail": "The court approved the settlement on November 16, 2022.",
+     "amount": null,
+     "url": "https://studentaid.gov/sites/default/files/sweet-order-granting-final-settlement-approval.pdf",
+     "sourceTitle": "Order granting final approval of settlement, Sweet v. Cardona, No. 19-cv-03674 (N.D. Cal.)",
+     "quote": "Here, there is no binding or official determination of misconduct against the schools.",
+     "sha256": "204a875b918ee25ff71b7823b2f17f56232ebef690fab4c082954c91e162567a",
+     "hashBasis": "Downloaded PDF",
+     "noAdmission": true,
+     "admission": "None. The college was not a party, and the court said there is no binding or official finding of misconduct against the schools on the list.",
+     "relatedUrl": "https://studentaid.gov/sites/default/files/sweet-v-cardona-settlement-agreement.pdf",
+     "accessed": "2026-12-01",
+     "recheckBy": "2027-12-01",
+     "id": "gcu-court-2022-11-16-2",
+     "older": false
+    }
+   ]
+  },
+  {
+   "id": "ipeds-145372",
+   "name": "Greenville University",
+   "state": "open",
+   "openCount": 1,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "Greenville University"
+   ],
+   "entries": [
+    {
+     "kind": "accreditor",
+     "date": "2026-02-02",
+     "agency": "Higher Learning Commission (HLC)",
+     "title": "Accreditor financial-issue designation",
+     "summary": "The college’s institutional accreditor assigned it a Financial Issue designation after the college declared financial exigency. HLC says a designation tells the public that conditions at an accredited college raise potential concerns about its resource base. The college stays accredited while the designation is in place.",
+     "status": "open",
+     "accessed": "2026-12-02",
+     "statusDetail": "HLC’s Accreditation Actions page, which lists current Public Disclosure Notices (page updated November 11, 2026), still lists Greenville University under Institutional Designations on December 2, 2026. HLC expected the designation to stay until its comprehensive evaluation on November 2–3, 2026 concludes.",
+     "amount": null,
+     "url": "https://www.hlcommission.org/wp-content/uploads/PublicDisclosureNotice-Greenville-University.pdf",
+     "sourceTitle": "HLC Public Disclosure Notice: Greenville University, Financial Issue designation, effective February 2, 2026",
+     "quote": "The Higher Learning Commission (HLC) has assigned a Financial Issue designation to Greenville University in Greenville, IL, based on the institution having declared financial exigency.",
+     "hashBasis": "Text capture of the PDF (the site blocks automated downloads)",
+     "noAdmission": false,
+     "statusUrl": "https://www.hlcommission.org/for-students/accreditation-actions/",
+     "statusSha256": "8d78d4234de738f41381cb4681467d58594e71db73e5b0e345e659c5198d4127",
+     "sha256": "e7f5939de7631841b3de477d63f0b3d3d974fe410ba7f89a5e5ed4b9c9d9b3ab",
+     "recheckBy": "2027-03-01",
+     "id": "ipeds-145372-accreditor-2026-02-02-0",
+     "older": false
+    },
+    {
+     "kind": "accreditor",
+     "date": "2016-11-03",
+     "agency": "Higher Learning Commission (HLC)",
+     "title": "Accreditor warning",
+     "summary": "The college’s institutional accreditor placed it on warning. The college stayed accredited while it was on warning.",
+     "status": "resolved",
+     "statusDetail": "HLC removed the warning on November 1, 2018: “Has satisfactorily addressed all compliance concerns from previous actions”.",
+     "amount": null,
+     "url": "https://ope.ed.gov/dapip/#/institution-profile/113041",
+     "sourceTitle": "DAPIP accreditation actions export (U.S. Department of Education)",
+     "quote": "Probation or Equivalent or a More Severe Status: Warning. Justification: Other - Provide unlisted or multiple justifications (The Board took this action because of a number of concerns including \nthose related to quality, resources and support of teaching and learning; evaluation and improvement of teaching and learning; resources, planning and institutional effectiveness.)",
+     "sha256": "5166db3c095636f84c85fd74e2dfaf29f05e823685d32610b19daaebd78b3909",
+     "hashBasis": "DAPIP export file",
+     "noAdmission": false,
+     "resolvedOn": "2018-11-01",
+     "accessed": "2026-12-01",
+     "recheckBy": "2027-12-01",
+     "id": "ipeds-145372-accreditor-2016-11-03-1",
+     "older": true
+    }
+   ]
+  },
+  {
+   "id": "ipeds-446640",
+   "name": "Harrisburg University of Science and Technology",
+   "state": "open",
+   "openCount": 1,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "Harrisburg University of Science and Technology"
+   ],
+   "entries": [
+    {
+     "kind": "hcm",
+     "date": "2015-03-01",
+     "agency": "Federal Student Aid, U.S. Department of Education",
+     "title": "Federal student aid: Heightened Cash Monitoring 1 (HCM1)",
+     "summary": "Heightened Cash Monitoring (HCM) is extra oversight of how a college receives federal student aid. Under HCM1, the college pays aid to students from its own money first and then draws the funds from the Department, instead of receiving them in advance. Listed reason: Financial Responsibility.",
+     "status": "open",
+     "statusDetail": "On the June 1, 2026 list, the latest published. Listed on 20 of the 46 quarterly lists checked, from the March 2015 list to the June 2026 list.",
+     "amount": null,
+     "url": "https://studentaid.gov/sites/default/files/Schools-on-hcm-jun-2026.xlsx",
+     "sourceTitle": "Institutions on Heightened Cash Monitoring as of 06-01-2026",
+     "quote": "Harrisburg University of Science and Technology: HCM - Cash Monitoring 1; reason: Financial Responsibility",
+     "reasonDescription": "School has a failing or a zone composite score or other concerns such as unreconciled accounts.",
+     "namesOnList": [
+      "Harrisburg University of Science and Technology"
+     ],
+     "context": "Federal Student Aid: “Heightened Cash Monitoring is a step that FSA can take with institutions to provide additional oversight for a number of financial or federal compliance issues, some of which may be serious and others that may be less troublesome.”",
+     "sha256": "6c8ae6940b0a9081db37451f42495c355ba299d504d0051efa1d4e170c58f4c6",
+     "hashBasis": "Downloaded quarterly list file",
+     "noAdmission": false,
+     "lastListed": "2026-06-01",
+     "accessed": "2026-12-01",
+     "recheckBy": "2027-01-15",
+     "id": "ipeds-446640-hcm-2015-03-01-0",
+     "older": false
+    }
+   ]
+  },
+  {
+   "id": "herzing",
+   "name": "Herzing University-Madison",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "Herzing University-Madison",
+    "Herzing"
+   ],
+   "entries": []
+  },
+  {
+   "id": "indiana-tech",
+   "name": "Indiana Institute of Technology",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "Indiana Institute of Technology"
+   ],
+   "entries": []
+  },
+  {
+   "id": "ipeds-488679",
+   "name": "Indiana Wesleyan University-National & Global",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "Indiana Wesleyan University-National & Global",
+    "Indiana Wesleyan"
+   ],
+   "entries": []
+  },
+  {
+   "id": "ipeds-150987",
+   "name": "Ivy Tech Community College",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor",
+    "targeted"
+   ],
+   "cfpbQueries": [
+    "Ivy Tech Community College"
+   ],
+   "entries": []
+  },
+  {
+   "id": "ipeds-225876",
+   "name": "Jacksonville College-Main Campus",
+   "state": "records",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "Jacksonville College-Main Campus"
+   ],
+   "entries": [
+    {
+     "kind": "hcm",
+     "date": "2015-03-01",
+     "agency": "Federal Student Aid, U.S. Department of Education",
+     "title": "Federal student aid: Heightened Cash Monitoring 1 (HCM1)",
+     "summary": "Heightened Cash Monitoring (HCM) is extra oversight of how a college receives federal student aid. Under HCM1, the college pays aid to students from its own money first and then draws the funds from the Department, instead of receiving them in advance. Listed reason: Financial Responsibility.",
+     "status": "resolved",
+     "statusDetail": "Not on the June 1, 2026 list. Listed on 15 of the 46 quarterly lists checked, from the March 2015 list to the June 2020 list.",
+     "amount": null,
+     "url": "https://studentaid.gov/sites/default/files/Schools-on-HCM-June-2020.xls",
+     "sourceTitle": "Institutions on Heightened Cash Monitoring as of 06/01/2020",
+     "quote": "Jacksonville College: HCM - Cash Monitoring 1; reason: Financial Responsibility",
+     "reasonDescription": "School has a failing or a zone composite score or other concerns such as unreconciled accounts.",
+     "namesOnList": [
+      "Jacksonville College"
+     ],
+     "context": "Federal Student Aid: “Heightened Cash Monitoring is a step that FSA can take with institutions to provide additional oversight for a number of financial or federal compliance issues, some of which may be serious and others that may be less troublesome.”",
+     "sha256": "c135f9248ea81ecba96c4a69faf277451d6f7525ce160f67b63e6b274df95e00",
+     "hashBasis": "Downloaded quarterly list file",
+     "noAdmission": false,
+     "lastListed": "2020-06-01",
+     "accessed": "2026-12-01",
+     "recheckBy": "2027-12-01",
+     "id": "ipeds-225876-hcm-2015-03-01-0",
+     "older": true
+    }
+   ]
+  },
+  {
+   "id": "ipeds-166452",
+   "name": "Lesley University",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "Lesley University"
+   ],
+   "entries": []
+  },
+  {
+   "id": "liberty",
+   "name": "Liberty University",
+   "state": "records",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor",
+    "targeted"
+   ],
+   "cfpbQueries": [
+    "Liberty University"
+   ],
+   "entries": [
+    {
+     "kind": "federal-aid",
+     "date": "2024-03-05",
+     "agency": "Federal Student Aid, U.S. Department of Education",
+     "title": "Campus-safety (Clery Act) fine",
+     "summary": "After a campus-safety reporting review, the university agreed to pay a fine, spend $2 million on campus-safety improvements, and accept two years of monitoring.",
+     "admission": "None beyond the compliance concerns the university had already acknowledged to the Department.",
+     "admissionQuote": "Nothing in this Agreement constitutes an admission of liability or wrongdoing by the University beyond the compliance concerns acknowledged by the University in its prior correspondence with the Department.",
+     "admissionUrl": "https://studentaid.gov/sites/default/files/Liberty-Settlement-Agreement-2024.pdf",
+     "admissionSource": "Settlement agreement, page 3 (scanned; transcribed)",
+     "status": "settled",
+     "statusDetail": "Settlement signed March 5, 2024. Post-review monitoring ran until April 15, 2026.",
+     "amount": "$14,000,000 fine",
+     "url": "https://studentaid.gov/sites/default/files/Liberty-Settlement-Agreement-2024.pdf",
+     "sourceTitle": "Settlement agreement between Liberty University and the U.S. Department of Education, March 5, 2024",
+     "quote": "The University agrees that it will pay the Department a fine in the amount of $14,000,000.00",
+     "hashBasis": "Downloaded PDF (scanned; quote transcribed from page 2)",
+     "noAdmission": true,
+     "relatedUrl": "https://studentaid.gov/sites/default/files/Liberty-FPRD-2024.pdf",
+     "sha256": "d4e0880a98c2ed2c80bf1f9c2f9a6e2f209ee243913b0b8a72d73581fb95f298",
+     "accessed": "2026-12-01",
+     "recheckBy": "2027-12-01",
+     "id": "liberty-federal-aid-2024-03-05-0",
+     "older": false
+    }
+   ]
+  },
+  {
+   "id": "ipeds-117104",
+   "name": "Life Pacific University",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "Life Pacific University"
+   ],
+   "entries": []
+  },
+  {
+   "id": "ipeds-159717",
+   "name": "McNeese State University",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "McNeese State University"
+   ],
+   "entries": []
+  },
+  {
+   "id": "ipeds-178244",
+   "name": "Missouri Baptist University",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "Missouri Baptist University"
+   ],
+   "entries": []
+  },
+  {
+   "id": "ipeds-193308",
+   "name": "Monroe University",
+   "state": "records",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor",
+    "targeted"
+   ],
+   "cfpbQueries": [
+    "Monroe University"
+   ],
+   "entries": [
+    {
+     "kind": "accreditor",
+     "date": "2016-11-17",
+     "agency": "Middle States Commission on Higher Education (MSCHE)",
+     "title": "Accreditor warning removed",
+     "summary": "The accreditor removed an earlier warning. The export does not include the date the warning began.",
+     "status": "resolved",
+     "statusDetail": "Warning removed on November 17, 2016.",
+     "amount": null,
+     "url": "https://ope.ed.gov/dapip/#/institution-profile/131201",
+     "sourceTitle": "DAPIP accreditation actions export (U.S. Department of Education)",
+     "quote": "Accreditation Reaffirmed: Warning Removed. Justification: Is in compliance with all of the agency's accreditation standards",
+     "sha256": "5166db3c095636f84c85fd74e2dfaf29f05e823685d32610b19daaebd78b3909",
+     "hashBasis": "DAPIP export file",
+     "noAdmission": false,
+     "accessed": "2026-12-01",
+     "recheckBy": "2027-12-01",
+     "id": "ipeds-193308-accreditor-2016-11-17-0",
+     "older": true
+    }
+   ]
+  },
+  {
+   "id": "ipeds-204194",
+   "name": "Mount Vernon Nazarene University",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "Mount Vernon Nazarene University"
+   ],
+   "entries": []
+  },
+  {
+   "id": "ipeds-219204",
+   "name": "National American University-Rapid City",
+   "state": "open",
+   "openCount": 1,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor",
+    "targeted"
+   ],
+   "cfpbQueries": [
+    "National American University-Rapid City",
+    "National American University"
+   ],
+   "entries": [
+    {
+     "kind": "hcm",
+     "date": "2019-09-01",
+     "agency": "Federal Student Aid, U.S. Department of Education",
+     "title": "Federal student aid: Heightened Cash Monitoring 1 (HCM1)",
+     "summary": "Heightened Cash Monitoring (HCM) is extra oversight of how a college receives federal student aid. Under HCM1, the college pays aid to students from its own money first and then draws the funds from the Department, instead of receiving them in advance. Listed reason: Financial Responsibility.",
+     "status": "open",
+     "statusDetail": "On the June 1, 2026 list, the latest published. Listed on 28 of the 46 quarterly lists checked, from the September 2019 list to the June 2026 list.",
+     "amount": null,
+     "url": "https://studentaid.gov/sites/default/files/Schools-on-hcm-jun-2026.xlsx",
+     "sourceTitle": "Institutions on Heightened Cash Monitoring as of 06-01-2026",
+     "quote": "National American University: HCM - Cash Monitoring 1; reason: Financial Responsibility",
+     "reasonDescription": "School has a failing or a zone composite score or other concerns such as unreconciled accounts.",
+     "namesOnList": [
+      "National American University"
+     ],
+     "context": "Federal Student Aid: “Heightened Cash Monitoring is a step that FSA can take with institutions to provide additional oversight for a number of financial or federal compliance issues, some of which may be serious and others that may be less troublesome.”",
+     "sha256": "6c8ae6940b0a9081db37451f42495c355ba299d504d0051efa1d4e170c58f4c6",
+     "hashBasis": "Downloaded quarterly list file",
+     "noAdmission": false,
+     "lastListed": "2026-06-01",
+     "accessed": "2026-12-01",
+     "recheckBy": "2027-01-15",
+     "id": "ipeds-219204-hcm-2019-09-01-0",
+     "older": false
+    }
+   ]
+  },
+  {
+   "id": "ipeds-147536",
+   "name": "National Louis University",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "National Louis University"
+   ],
+   "entries": []
+  },
+  {
+   "id": "national-university",
+   "name": "National University",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor",
+    "targeted"
+   ],
+   "cfpbQueries": [
+    "National University",
+    "National University"
+   ],
+   "entries": []
+  },
+  {
+   "id": "ipeds-182980",
+   "name": "New England College",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "New England College"
+   ],
+   "entries": []
+  },
+  {
+   "id": "nichols",
+   "name": "Nichols College",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "Nichols College"
+   ],
+   "entries": []
+  },
+  {
+   "id": "ipeds-193751",
+   "name": "Northeast College of Health Sciences",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "Northeast College of Health Sciences"
+   ],
+   "entries": []
+  },
+  {
+   "id": "ipeds-488730",
+   "name": "Northeast Lakeview College",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "Northeast Lakeview College"
+   ],
+   "entries": []
+  },
+  {
+   "id": "ipeds-105330",
+   "name": "Northern Arizona University",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "Northern Arizona University"
+   ],
+   "entries": []
+  },
+  {
+   "id": "ipeds-174507",
+   "name": "Northwestern Health Sciences University",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "Northwestern Health Sciences University"
+   ],
+   "entries": []
+  },
+  {
+   "id": "norwich",
+   "name": "Norwich University",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "Norwich University"
+   ],
+   "entries": []
+  },
+  {
+   "id": "odu",
+   "name": "Old Dominion University",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "Old Dominion University"
+   ],
+   "entries": []
+  },
+  {
+   "id": "ipeds-442842",
+   "name": "Pacific College of Health and Science",
+   "state": "open",
+   "openCount": 1,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "Pacific College of Health and Science",
+    "Pacific College",
+    "Pacific College of Oriental Medicine"
+   ],
+   "entries": [
+    {
+     "kind": "accreditor",
+     "date": "2025-02-27",
+     "agency": "WASC Senior College and University Commission (WSCUC)",
+     "title": "Accreditor notice of concern",
+     "summary": "The college’s institutional accreditor issued a Notice of Concern after a special visit. WSCUC describes it as a finding that the institution currently meets its standards but is in danger of being found out of compliance with one or more of them. The college stayed accredited.",
+     "status": "open",
+     "accessed": "2026-12-02",
+     "statusDetail": "WSCUC’s directory lists Pacific College (the college’s current name; it was Pacific College of Health and Science) as “Accredited with Notice of Concern,” most recent Commission action June 26, 2026 (a change of ownership). The February 2025 actions were posted February 27, 2025; the exact vote date is in the Commission’s action letter.",
+     "amount": null,
+     "url": "https://www.wscuc.org/post/february-2025-commission-actions/",
+     "sourceTitle": "WSCUC: February 2025 Commission Actions, posted February 27, 2025",
+     "quote": "Following a Special Visit – Issue a Notice of Concern: Pacific College",
+     "hashBasis": "Downloaded page",
+     "noAdmission": false,
+     "statusUrl": "https://www.wscuc.org/institutions/pacific-college/",
+     "statusSha256": "15bd498b10d3941864a4699b54ec27cc94311a76b3bded2cdc481b088928b4e0",
+     "sha256": "b4ad8d0c8684e7111aa1fe86bea4b9532a05e8b0f3233b777f64858b77a9ea93",
+     "recheckBy": "2027-03-01",
+     "id": "ipeds-442842-accreditor-2025-02-27-0",
+     "older": false
+    },
+    {
+     "kind": "hcm",
+     "date": "2019-03-01",
+     "agency": "Federal Student Aid, U.S. Department of Education",
+     "title": "Federal student aid: Heightened Cash Monitoring 1 (HCM1)",
+     "summary": "Heightened Cash Monitoring (HCM) is extra oversight of how a college receives federal student aid. Under HCM1, the college pays aid to students from its own money first and then draws the funds from the Department, instead of receiving them in advance. Listed reason: Financial Responsibility.",
+     "status": "resolved",
+     "statusDetail": "Not on the June 1, 2026 list. Listed on 9 of the 46 quarterly lists checked, from the March 2019 list to the March 2021 list.",
+     "amount": null,
+     "url": "https://studentaid.gov/sites/default/files/Schools-on-HCM-March-2021.xls",
+     "sourceTitle": "Institutions on Heightened Cash Monitoring as of 03-01-2021",
+     "quote": "Pacific College of Health and Science: HCM - Cash Monitoring 1; reason: Financial Responsibility",
+     "reasonDescription": "School has a failing or a zone composite score or other concerns such as unreconciled accounts.",
+     "namesOnList": [
+      "Pacific College of Health and Science",
+      "Pacific College of Oriental Medicine"
+     ],
+     "context": "Federal Student Aid: “Heightened Cash Monitoring is a step that FSA can take with institutions to provide additional oversight for a number of financial or federal compliance issues, some of which may be serious and others that may be less troublesome.”",
+     "sha256": "0947d26b2d6e59421293a96a5789af4285982e68792ea0010d278cff75399929",
+     "hashBasis": "Downloaded quarterly list file",
+     "noAdmission": false,
+     "lastListed": "2021-03-01",
+     "accessed": "2026-12-01",
+     "recheckBy": "2027-12-01",
+     "id": "ipeds-442842-hcm-2019-03-01-1",
+     "older": true
+    }
+   ]
+  },
+  {
+   "id": "ipeds-120768",
+   "name": "Pacific Oaks College",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "Pacific Oaks College"
+   ],
+   "entries": []
+  },
+  {
+   "id": "ipeds-495916",
+   "name": "Pathways College",
+   "state": "open",
+   "openCount": 1,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "Pathways College"
+   ],
+   "entries": [
+    {
+     "kind": "accreditor",
+     "date": "2026-02-13",
+     "agency": "WASC Senior College and University Commission (WSCUC)",
+     "title": "Accreditor show-cause order",
+     "summary": "The college’s institutional accreditor ordered it to show cause why its accreditation should not be withdrawn. The college stayed accredited while the order was in place.",
+     "status": "open",
+     "statusDetail": "WSCUC lists Pathways College as “Accredited on Show Cause” (most recent Commission action February 13, 2026).",
+     "amount": null,
+     "url": "https://ope.ed.gov/dapip/#/institution-profile/250072",
+     "sourceTitle": "DAPIP accreditation actions export (U.S. Department of Education)",
+     "quote": "Probation or Equivalent or a More Severe Status: Show Cause. Justification: Significantly out of compliance - fiscal and administrative capacity",
+     "sha256": "5166db3c095636f84c85fd74e2dfaf29f05e823685d32610b19daaebd78b3909",
+     "hashBasis": "DAPIP export file",
+     "noAdmission": false,
+     "resolvedOn": null,
+     "accessed": "2026-12-01",
+     "recheckBy": "2027-03-01",
+     "statusUrl": "https://www.wscuc.org/institutions/pathways-college/",
+     "statusSha256": "492c5cce8a2c2e43c560b690a73105449623f9de80dcb52173bff7ada508fcd1",
+     "id": "ipeds-495916-accreditor-2026-02-13-0",
+     "older": false
+    }
+   ]
+  },
+  {
+   "id": "ipeds-194392",
+   "name": "Paul Smiths College of Arts and Science",
+   "state": "records",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "Paul Smiths College of Arts and Science"
+   ],
+   "entries": [
+    {
+     "kind": "hcm",
+     "date": "2022-12-01",
+     "agency": "Federal Student Aid, U.S. Department of Education",
+     "title": "Federal student aid: Heightened Cash Monitoring 2 (HCM2)",
+     "summary": "Heightened Cash Monitoring (HCM) is extra oversight of how a college receives federal student aid. Under HCM2, the college no longer receives aid in advance; after it pays students from its own money, it must send the Department a reimbursement request for those funds. Listed reason: Administrative Capability.",
+     "status": "resolved",
+     "statusDetail": "Not on the June 1, 2026 list. Listed on 5 of the 46 quarterly lists checked, from the December 2022 list to the December 2023 list.",
+     "amount": null,
+     "url": "https://studentaid.gov/sites/default/files/Schools-on-HCM-December2023.xlsx",
+     "sourceTitle": "Institutions on Heightened Cash Monitoring as of 12-01-2023",
+     "quote": "Paul Smith's College of Arts & Sciences: HCM - Cash Monitoring 2; reason: Administrative Capability",
+     "reasonDescription": "Concerns about the institution’s ability to manage the Title IV programs including student file maintenance, record retention, and verification.",
+     "namesOnList": [
+      "Paul Smith's College of Arts & Sciences"
+     ],
+     "context": "Federal Student Aid: “Heightened Cash Monitoring is a step that FSA can take with institutions to provide additional oversight for a number of financial or federal compliance issues, some of which may be serious and others that may be less troublesome.”",
+     "sha256": "2d68d12e61ecdf0d4f584dec45538c9bf14b52f72f91cc15e1b06fae175e7272",
+     "hashBasis": "Downloaded quarterly list file",
+     "noAdmission": false,
+     "lastListed": "2023-12-01",
+     "accessed": "2026-12-01",
+     "recheckBy": "2027-12-01",
+     "id": "ipeds-194392-hcm-2022-12-01-0",
+     "older": false
+    }
+   ]
+  },
+  {
+   "id": "ipeds-121309",
+   "name": "Point Loma Nazarene University",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "Point Loma Nazarene University"
+   ],
+   "entries": []
+  },
+  {
+   "id": "post",
+   "name": "Post University",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor",
+    "targeted"
+   ],
+   "cfpbQueries": [
+    "Post University",
+    "Post University"
+   ],
+   "entries": []
+  },
+  {
+   "id": "purdue-global",
+   "name": "Purdue University Global",
+   "state": "records",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor",
+    "targeted"
+   ],
+   "cfpbQueries": [
+    "Purdue University Global",
+    "Kaplan"
+   ],
+   "entries": [
+    {
+     "kind": "court",
+     "date": "2022-11-16",
+     "agency": "U.S. District Court, N.D. Cal. (settlement with the U.S. Department of Education)",
+     "title": "Named on a student-loan settlement list (Sweet v. Cardona)",
+     "summary": "Students sued the Department of Education over slow borrower-defense decisions. In the settlement, the Department cancelled the federal loans of class members who attended schools on a list. That list includes Purdue University Global. The college was not a party to the case.",
+     "status": "settled",
+     "statusDetail": "The court approved the settlement on November 16, 2022.",
+     "amount": null,
+     "url": "https://studentaid.gov/sites/default/files/sweet-order-granting-final-settlement-approval.pdf",
+     "sourceTitle": "Order granting final approval of settlement, Sweet v. Cardona, No. 19-cv-03674 (N.D. Cal.)",
+     "quote": "Here, there is no binding or official determination of misconduct against the schools.",
+     "sha256": "204a875b918ee25ff71b7823b2f17f56232ebef690fab4c082954c91e162567a",
+     "hashBasis": "Downloaded PDF",
+     "noAdmission": true,
+     "admission": "None. The college was not a party, and the court said there is no binding or official finding of misconduct against the schools on the list.",
+     "relatedUrl": "https://studentaid.gov/sites/default/files/sweet-v-cardona-settlement-agreement.pdf",
+     "accessed": "2026-12-01",
+     "recheckBy": "2027-12-01",
+     "id": "purdue-global-court-2022-11-16-0",
+     "older": false
+    }
+   ]
+  },
+  {
+   "id": "regent",
+   "name": "Regent University",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "Regent University"
+   ],
+   "entries": []
+  },
+  {
+   "id": "ipeds-127918",
+   "name": "Regis University",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "Regis University"
+   ],
+   "entries": []
+  },
+  {
+   "id": "ipeds-105668",
+   "name": "Rio Salado College",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "Rio Salado College"
+   ],
+   "entries": []
+  },
+  {
+   "id": "ipeds-127945",
+   "name": "Rocky Mountain College of Art and Design",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor",
+    "targeted"
+   ],
+   "cfpbQueries": [
+    "Rocky Mountain College of Art and Design",
+    "Rocky Mountain College of Art"
+   ],
+   "entries": []
+  },
+  {
+   "id": "ipeds-445735",
+   "name": "Roseman University of Health Sciences",
+   "state": "records",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "Roseman University of Health Sciences"
+   ],
+   "entries": [
+    {
+     "kind": "hcm",
+     "date": "2015-03-01",
+     "agency": "Federal Student Aid, U.S. Department of Education",
+     "title": "Federal student aid: Heightened Cash Monitoring 1 (HCM1)",
+     "summary": "Heightened Cash Monitoring (HCM) is extra oversight of how a college receives federal student aid. Under HCM1, the college pays aid to students from its own money first and then draws the funds from the Department, instead of receiving them in advance. Listed reason: Financial Responsibility.",
+     "status": "resolved",
+     "statusDetail": "Not on the June 1, 2026 list. Listed on 1 of the 46 quarterly lists checked, from the March 2015 list to the March 2015 list.",
+     "amount": null,
+     "url": "https://studentaid.gov/sites/default/files/SchoolsonHCM1orHCM2.xls",
+     "sourceTitle": "Schools on HCM1 or HCM2 as of 3/1/2015",
+     "quote": "Roseman University of Health Sciences: HCM - Cash Monitoring 1; reason: Financial Responsibility",
+     "reasonDescription": "School has a failing or a zone composite score or other concerns such as unreconciled accounts.",
+     "namesOnList": [
+      "Roseman University of Health Sciences"
+     ],
+     "context": "Federal Student Aid: “Heightened Cash Monitoring is a step that FSA can take with institutions to provide additional oversight for a number of financial or federal compliance issues, some of which may be serious and others that may be less troublesome.”",
+     "sha256": "b0947569d04c0a2bdd83ec7b1c1a0280e9d4a2d223de01f11c56cf7e4034375d",
+     "hashBasis": "Downloaded quarterly list file",
+     "noAdmission": false,
+     "lastListed": "2015-03-01",
+     "accessed": "2026-12-01",
+     "recheckBy": "2027-12-01",
+     "id": "ipeds-445735-hcm-2015-03-01-0",
+     "older": true
+    }
+   ]
+  },
+  {
+   "id": "ipeds-215691",
+   "name": "Rosemont College",
+   "state": "records",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "Rosemont College"
+   ],
+   "entries": [
+    {
+     "kind": "accreditor",
+     "date": "2022-11-17",
+     "agency": "Middle States Commission on Higher Education (MSCHE)",
+     "title": "Accreditor warning",
+     "summary": "The college’s institutional accreditor placed it on warning. The college stayed accredited while it was on warning.",
+     "status": "resolved",
+     "statusDetail": "MSCHE removed the warning on November 16, 2023: “Is in compliance with all of the agency's accreditation standards”.",
+     "amount": null,
+     "url": "https://ope.ed.gov/dapip/#/institution-profile/141200",
+     "sourceTitle": "DAPIP accreditation actions export (U.S. Department of Education)",
+     "quote": "Probation or Equivalent or a More Severe Status: Warning. Justification: Fails to meet agency standards for initial or renewed accreditation",
+     "sha256": "5166db3c095636f84c85fd74e2dfaf29f05e823685d32610b19daaebd78b3909",
+     "hashBasis": "DAPIP export file",
+     "noAdmission": false,
+     "resolvedOn": "2023-11-16",
+     "accessed": "2026-12-01",
+     "recheckBy": "2027-12-01",
+     "id": "ipeds-215691-accreditor-2022-11-17-0",
+     "older": false
+    }
+   ]
+  },
+  {
+   "id": "ipeds-148575",
+   "name": "Saint Francis Medical Center College of Nursing",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "Saint Francis Medical Center College of Nursing"
+   ],
+   "entries": []
+  },
+  {
+   "id": "ipeds-161518",
+   "name": "Saint Joseph's College of Maine",
+   "state": "open",
+   "openCount": 1,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor",
+    "targeted"
+   ],
+   "cfpbQueries": [
+    "Saint Joseph's College of Maine"
+   ],
+   "entries": [
+    {
+     "kind": "accreditor",
+     "date": "2024-11-21",
+     "agency": "New England Commission of Higher Education (NECHE)",
+     "title": "Accreditor warning",
+     "summary": "The college’s institutional accreditor placed it on warning for the Institutional Resources standard. The Commission called this action a “Notation” until September 2026. The college stayed accredited while it was on warning.",
+     "status": "open",
+     "accessed": "2026-12-02",
+     "statusDetail": "NECHE’s list of institutions on warning, probation or show cause shows the college on Warning; the Commission continued the action on March 5, 2026.",
+     "amount": null,
+     "url": "https://www.neche.org/institutions-on-warning-probation-or-show-cause/",
+     "sourceTitle": "NECHE: Institutions on Warning, Probation, or Show Cause",
+     "quote": "March 5, 2026: a continued Notation be issued to Saint Joseph’s College of Maine that is in danger of not meeting the Commission’s standard on Institutional Resources.",
+     "hashBasis": "Downloaded page",
+     "noAdmission": false,
+     "relatedUrl": "https://www.sjcme.edu/wp-content/uploads/2026/06/Joint-Statement-NECHE-SJC.pdf",
+     "sha256": "3e07dd95fa3d93a300a0f404845830750daf63cb1a4e529a781cece90d9dbefb",
+     "recheckBy": "2027-03-01",
+     "id": "ipeds-161518-accreditor-2024-11-21-0",
+     "older": false
+    }
+   ]
+  },
+  {
+   "id": "ipeds-227881",
+   "name": "Sam Houston State University",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "Sam Houston State University"
+   ],
+   "entries": []
+  },
+  {
+   "id": "ipeds-493895",
+   "name": "SANS Technology Institute",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "SANS Technology Institute"
+   ],
+   "entries": []
+  },
+  {
+   "id": "ipeds-123457",
+   "name": "Simpson University",
+   "state": "records",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "Simpson University"
+   ],
+   "entries": [
+    {
+     "kind": "hcm",
+     "date": "2019-09-01",
+     "agency": "Federal Student Aid, U.S. Department of Education",
+     "title": "Federal student aid: Heightened Cash Monitoring 1 (HCM1)",
+     "summary": "Heightened Cash Monitoring (HCM) is extra oversight of how a college receives federal student aid. Under HCM1, the college pays aid to students from its own money first and then draws the funds from the Department, instead of receiving them in advance. Listed reason: Financial Responsibility.",
+     "status": "resolved",
+     "statusDetail": "Not on the June 1, 2026 list. Listed on 17 of the 46 quarterly lists checked, from the September 2019 list to the September 2023 list.",
+     "amount": null,
+     "url": "https://studentaid.gov/sites/default/files/Schools-on-HCM-September2023.xlsx",
+     "sourceTitle": "Institutions on Heightened Cash Monitoring as of 09-01-2023",
+     "quote": "Simpson University: HCM - Cash Monitoring 1; reason: Financial Responsibility",
+     "reasonDescription": "School has a failing or a zone composite score or other concerns such as unreconciled accounts.",
+     "namesOnList": [
+      "Simpson University"
+     ],
+     "context": "Federal Student Aid: “Heightened Cash Monitoring is a step that FSA can take with institutions to provide additional oversight for a number of financial or federal compliance issues, some of which may be serious and others that may be less troublesome.”",
+     "sha256": "f2290c20213952349750153ca7d7b5e41b5db5dcf97de5f9eaef7682fe18b77f",
+     "hashBasis": "Downloaded quarterly list file",
+     "noAdmission": false,
+     "lastListed": "2023-09-01",
+     "accessed": "2026-12-01",
+     "recheckBy": "2027-12-01",
+     "id": "ipeds-123457-hcm-2019-09-01-0",
+     "older": false
+    },
+    {
+     "kind": "accreditor",
+     "date": "2017-02-17",
+     "agency": "WASC Senior College and University Commission (WSCUC)",
+     "title": "Accreditor probation",
+     "summary": "The college’s institutional accreditor placed it on probation. The college stayed accredited while it was on probation.",
+     "status": "resolved",
+     "statusDetail": "WSCUC removed the probation on February 22, 2019: “Has satisfactorily addressed all compliance concerns from previous actions”.",
+     "amount": null,
+     "url": "https://ope.ed.gov/dapip/#/institution-profile/106607",
+     "sourceTitle": "DAPIP accreditation actions export (U.S. Department of Education)",
+     "quote": "Probation or Equivalent or a More Severe Status: Probation. Justification: Fails to meet agency standards for initial or renewed accreditation",
+     "sha256": "5166db3c095636f84c85fd74e2dfaf29f05e823685d32610b19daaebd78b3909",
+     "hashBasis": "DAPIP export file",
+     "noAdmission": false,
+     "resolvedOn": "2019-02-22",
+     "accessed": "2026-12-01",
+     "recheckBy": "2027-12-01",
+     "id": "ipeds-123457-accreditor-2017-02-17-1",
+     "older": true
+    }
+   ]
+  },
+  {
+   "id": "south-college",
+   "name": "South College",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor",
+    "targeted"
+   ],
+   "cfpbQueries": [
+    "South College",
+    "South College"
+   ],
+   "entries": []
+  },
+  {
+   "id": "ipeds-160612",
+   "name": "Southeastern Louisiana University",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "Southeastern Louisiana University"
+   ],
+   "entries": []
+  },
+  {
+   "id": "ipeds-117672",
+   "name": "Southern California University of Health Sciences",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "Southern California University of Health Sciences"
+   ],
+   "entries": []
+  },
+  {
+   "id": "snhu",
+   "name": "Southern New Hampshire University",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor",
+    "targeted"
+   ],
+   "cfpbQueries": [
+    "Southern New Hampshire University"
+   ],
+   "entries": []
+  },
+  {
+   "id": "ipeds-210146",
+   "name": "Southern Oregon University",
+   "state": "open",
+   "openCount": 1,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "Southern Oregon University"
+   ],
+   "entries": [
+    {
+     "kind": "accreditor",
+     "date": "2026-08-05",
+     "agency": "Northwest Commission on Colleges and Universities (NWCCU)",
+     "title": "Accreditor probation",
+     "summary": "The college’s institutional accreditor placed it on probation. The college stayed accredited while it was on probation.",
+     "status": "open",
+     "statusDetail": "NWCCU’s August 5, 2026 letter issues the sanction of probation because of “significant financial issues” and sets an ad hoc review with a visit in fall 2027.",
+     "amount": null,
+     "url": "https://ope.ed.gov/dapip/#/institution-profile/138497",
+     "sourceTitle": "DAPIP accreditation actions export (U.S. Department of Education)",
+     "quote": "Probation or Equivalent or a More Severe Status: Probation. Justification: Significantly out of compliance - fiscal and administrative capacity",
+     "sha256": "5166db3c095636f84c85fd74e2dfaf29f05e823685d32610b19daaebd78b3909",
+     "hashBasis": "DAPIP export file",
+     "noAdmission": false,
+     "resolvedOn": null,
+     "accessed": "2026-12-01",
+     "recheckBy": "2027-03-01",
+     "statusUrl": "https://institutionalresearch.sou.edu/wp-content/uploads/2026/08/Commission_Letter-Southern-Oregon-University-2026-07-09-2.pdf",
+     "statusSha256": "3010c9f209a35f3afcb3e39bdca5377b23666b48a3fcb00bf611dda2b36693f9",
+     "id": "ipeds-210146-accreditor-2026-08-05-0",
+     "older": false
+    }
+   ]
+  },
+  {
+   "id": "ipeds-164173",
+   "name": "Stevenson University",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor",
+    "targeted"
+   ],
+   "cfpbQueries": [
+    "Stevenson University"
+   ],
+   "entries": []
+  },
+  {
+   "id": "strayer",
+   "name": "Strayer University-Global Region",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor",
+    "targeted"
+   ],
+   "cfpbQueries": [
+    "Strayer University-Global Region",
+    "Strayer",
+    "Strategic Education"
+   ],
+   "entries": []
+  },
+  {
+   "id": "ipeds-157793",
+   "name": "Sullivan University",
+   "state": "open",
+   "openCount": 1,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor",
+    "targeted"
+   ],
+   "cfpbQueries": [
+    "Sullivan University"
+   ],
+   "entries": [
+    {
+     "kind": "accreditor",
+     "date": "2025-12-07",
+     "agency": "Southern Association of Colleges and Schools Commission on Colleges (SACSCOC)",
+     "title": "Accreditor warning",
+     "summary": "The college’s institutional accreditor placed it on warning. The college stayed accredited while it was on warning.",
+     "status": "open",
+     "accessed": "2026-12-02",
+     "statusDetail": "SACSCOC’s roll of institutions, current as of October 29, 2026, lists the college on Warning. The Department’s accreditation-actions export dates the action December 7, 2025.",
+     "amount": null,
+     "url": "https://commissioncu.org/wp-content/uploads/2026/10/Roll_of_Member_and_Candidate_Institutions_2026.pdf",
+     "sourceTitle": "SACSCOC Roll of Member and Candidate Institutions, current as of October 29, 2026",
+     "quote": "Sullivan University, Louisville, KY Warning 1979 2025 2035 Private, For-Profit V A, B, M, D",
+     "hashBasis": "Downloaded PDF",
+     "noAdmission": false,
+     "relatedUrl": "https://ope.ed.gov/dapip/#/download-data-files",
+     "sha256": "317cd96fe4c8632511f4e237966c933508bc475935380bd0d5af5fcd7f341f69",
+     "recheckBy": "2027-03-01",
+     "id": "ipeds-157793-accreditor-2025-12-07-0",
+     "older": false
+    }
+   ]
+  },
+  {
+   "id": "ipeds-221838",
+   "name": "Tennessee State University",
+   "state": "records",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "Tennessee State University"
+   ],
+   "entries": [
+    {
+     "kind": "accreditor",
+     "date": "2019-06-11",
+     "agency": "Southern Association of Colleges and Schools Commission on Colleges (SACSCOC)",
+     "title": "Accreditor probation",
+     "summary": "The college’s institutional accreditor placed it on probation. The college stayed accredited while it was on probation.",
+     "status": "resolved",
+     "statusDetail": "SACSCOC removed the probation on September 3, 2020: “Is in compliance with all of the agency's accreditation standards”.",
+     "amount": null,
+     "url": "https://ope.ed.gov/dapip/#/institution-profile/144078",
+     "sourceTitle": "DAPIP accreditation actions export (U.S. Department of Education)",
+     "quote": "Probation or Equivalent or a More Severe Status: Probation. Justification: Additional oversight is required to ensure a resolution of compliance issues",
+     "sha256": "5166db3c095636f84c85fd74e2dfaf29f05e823685d32610b19daaebd78b3909",
+     "hashBasis": "DAPIP export file",
+     "noAdmission": false,
+     "resolvedOn": "2020-09-03",
+     "accessed": "2026-12-01",
+     "recheckBy": "2027-12-01",
+     "id": "ipeds-221838-accreditor-2019-06-11-0",
+     "older": true
+    }
+   ]
+  },
+  {
+   "id": "ipeds-487320",
+   "name": "Texas State Technical College",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "Texas State Technical College"
+   ],
+   "entries": []
+  },
+  {
+   "id": "uagc",
+   "name": "The University of Arizona Global Campus",
+   "state": "open",
+   "openCount": 1,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor",
+    "targeted"
+   ],
+   "cfpbQueries": [
+    "The University of Arizona Global Campus",
+    "Bridgepoint",
+    "Ashford",
+    "Zovio"
+   ],
+   "entries": [
+    {
+     "kind": "state",
+     "date": "2024-02-20",
+     "agency": "California Attorney General / California Court of Appeal",
+     "title": "State court judgment (as Ashford University)",
+     "summary": "After a trial, a California court found that Ashford University and its then parent company Zovio made false and misleading statements to prospective students, breaking state consumer-protection laws. The appeals court upheld the judgment and lowered the penalty slightly.",
+     "status": "closed",
+     "statusDetail": "The Court of Appeal affirmed the March 2022 judgment on February 20, 2024, reducing the penalty by $933,453 to $21,442,329. The appeal did not challenge the trial court’s finding of liability.",
+     "amount": "More than $21 million in penalties",
+     "url": "https://oag.ca.gov/news/press-releases/attorney-general-bonta-celebrates-latest-win-upholding-21-million-penalty",
+     "sourceTitle": "California Attorney General press release, February 20, 2024",
+     "quote": "the court affirmed the trial court’s judgment in all but one respect and ordered Ashford University and Zovio to pay more than $21 million in penalties",
+     "noAdmission": false,
+     "relatedUrl": "https://oag.ca.gov/system/files/attachments/press-docs/Ashford%20.pdf",
+     "sha256": "19051330af559e36ba05f7b2563954730fa7a304905d09079f41e7432c01198a",
+     "hashBasis": "Downloaded file",
+     "accessed": "2026-12-01",
+     "recheckBy": "2027-12-01",
+     "id": "uagc-state-2024-02-20-0",
+     "older": false
+    },
+    {
+     "kind": "federal-aid",
+     "date": "2023-08-30",
+     "agency": "U.S. Department of Education",
+     "title": "Borrower-defense group discharge (as Ashford University)",
+     "summary": "The Department approved federal loan discharges for Ashford University borrowers who enrolled from March 1, 2009 to April 30, 2020.",
+     "status": "closed",
+     "statusDetail": "Discharges approved for borrowers in the covered period.",
+     "amount": "$72 million for more than 2,300 borrowers (Department announcement)",
+     "url": "https://studentaid.gov/sites/default/files/ashford-executive-summary.pdf",
+     "sourceTitle": "Ashford University borrower defense executive summary",
+     "quote": "The U.S. Department of Education (ED) has determined that, based on a preponderance of the evidence standard, Ashford University (Ashford) made substantial misrepresentations to federal student loan borrowers from March 1, 2009, through April 30, 2020",
+     "noAdmission": false,
+     "sha256": "790bf11ad2dc247969f4e942635bf728810d3a8c195698048969ff3463b028b7",
+     "hashBasis": "Downloaded file",
+     "accessed": "2026-12-01",
+     "recheckBy": "2027-12-01",
+     "id": "uagc-federal-aid-2023-08-30-1",
+     "older": false
+    },
+    {
+     "kind": "court",
+     "date": "2022-11-16",
+     "agency": "U.S. District Court, N.D. Cal. (settlement with the U.S. Department of Education)",
+     "title": "Named on a student-loan settlement list (Sweet v. Cardona)",
+     "summary": "Students sued the Department of Education over slow borrower-defense decisions. In the settlement, the Department cancelled the federal loans of class members who attended schools on a list. That list includes Ashford University (now The University of Arizona Global Campus). The college was not a party to the case.",
+     "status": "settled",
+     "statusDetail": "The court approved the settlement on November 16, 2022.",
+     "amount": null,
+     "url": "https://studentaid.gov/sites/default/files/sweet-order-granting-final-settlement-approval.pdf",
+     "sourceTitle": "Order granting final approval of settlement, Sweet v. Cardona, No. 19-cv-03674 (N.D. Cal.)",
+     "quote": "Here, there is no binding or official determination of misconduct against the schools.",
+     "sha256": "204a875b918ee25ff71b7823b2f17f56232ebef690fab4c082954c91e162567a",
+     "hashBasis": "Downloaded PDF",
+     "noAdmission": true,
+     "admission": "None. The college was not a party, and the court said there is no binding or official finding of misconduct against the schools on the list.",
+     "relatedUrl": "https://studentaid.gov/sites/default/files/sweet-v-cardona-settlement-agreement.pdf",
+     "accessed": "2026-12-01",
+     "recheckBy": "2027-12-01",
+     "id": "uagc-court-2022-11-16-2",
+     "older": false
+    },
+    {
+     "kind": "hcm",
+     "date": "2022-03-01",
+     "agency": "Federal Student Aid, U.S. Department of Education",
+     "title": "Federal student aid: Heightened Cash Monitoring 1 (HCM1)",
+     "summary": "Heightened Cash Monitoring (HCM) is extra oversight of how a college receives federal student aid. Under HCM1, the college pays aid to students from its own money first and then draws the funds from the Department, instead of receiving them in advance. Listed reason: Financial Responsibility.",
+     "status": "open",
+     "statusDetail": "On the June 1, 2026 list, the latest published. Listed on 18 of the 46 quarterly lists checked, from the March 2022 list to the June 2026 list.",
+     "amount": null,
+     "url": "https://studentaid.gov/sites/default/files/Schools-on-hcm-jun-2026.xlsx",
+     "sourceTitle": "Institutions on Heightened Cash Monitoring as of 06-01-2026",
+     "quote": "University of Arizona Global Campus (The): HCM - Cash Monitoring 1; reason: Financial Responsibility",
+     "reasonDescription": "School has a failing or a zone composite score or other concerns such as unreconciled accounts.",
+     "namesOnList": [
+      "Ashford University",
+      "University of Arizona Global Campus (The)"
+     ],
+     "context": "Federal Student Aid: “Heightened Cash Monitoring is a step that FSA can take with institutions to provide additional oversight for a number of financial or federal compliance issues, some of which may be serious and others that may be less troublesome.”",
+     "sha256": "6c8ae6940b0a9081db37451f42495c355ba299d504d0051efa1d4e170c58f4c6",
+     "hashBasis": "Downloaded quarterly list file",
+     "noAdmission": false,
+     "lastListed": "2026-06-01",
+     "accessed": "2026-12-01",
+     "recheckBy": "2027-01-15",
+     "id": "uagc-hcm-2022-03-01-3",
+     "older": false
+    },
+    {
+     "kind": "regulator",
+     "date": "2016-09-12",
+     "agency": "Consumer Financial Protection Bureau (CFPB)",
+     "title": "CFPB consent order over private student loans (as Ashford University)",
+     "summary": "The CFPB ordered the parent company, Bridgepoint Education, to cancel and refund private loans it made to students and to pay a penalty.",
+     "admission": "None. The company neither admitted nor denied the CFPB’s findings, apart from the facts needed for the CFPB’s jurisdiction.",
+     "admissionQuote": "without admitting or denying any of the findings of fact or conclusions of law, except that Respondent admits the facts necessary to establish the Bureau’s jurisdiction over Respondent and the subject matter of this action",
+     "admissionUrl": "https://files.consumerfinance.gov/f/documents/092016_cfpb_BridgepointConsentOrder.pdf",
+     "admissionSource": "CFPB consent order, In re Bridgepoint Education, Inc., 2016-CFPB-0016",
+     "status": "closed",
+     "statusDetail": "The CFPB lists the action as “Expired/Terminated/Dismissed.”",
+     "amount": "Over $23.5 million in relief and an $8 million civil penalty",
+     "url": "https://www.consumerfinance.gov/enforcement/actions/bridgepoint-education-inc/",
+     "sourceTitle": "CFPB enforcement action: Bridgepoint Education, Inc. (2016-CFPB-0016)",
+     "quote": "Loan forgiveness and refunds and will total over $23.5 million in automatic consumer relief. Bridgepoint must also pay an $8 million civil penalty to the Bureau.",
+     "noAdmission": true,
+     "sha256": "fcc3895e12ea6f8b2ade4eebfbd284e53030638a04637bd24e1e2d1bbb1f38f8",
+     "hashBasis": "Downloaded file",
+     "accessed": "2026-12-01",
+     "recheckBy": "2027-12-01",
+     "id": "uagc-regulator-2016-09-12-4",
+     "older": true
+    },
+    {
+     "kind": "state",
+     "date": "2014-05-16",
+     "agency": "Iowa Attorney General",
+     "title": "State settlement (as Ashford University)",
+     "summary": "Iowa and Ashford University’s parent company signed an agreement on enrollment practices. The company paid the state and denied wrongdoing.",
+     "admission": "None. The company denied wrongdoing.",
+     "status": "settled",
+     "statusDetail": "Assurance of Voluntary Compliance, May 2014.",
+     "amount": "$7,250,000",
+     "url": "https://www.iowaattorneygeneral.gov/media/cms/Bridgepoint_Ashford_Iowa_Attorney_G_F0271005A595B.pdf",
+     "sourceTitle": "Assurance of Voluntary Compliance, State of Iowa and Bridgepoint Education, Inc. and Ashford University",
+     "quote": "nothing contained herein shall constitute or may be construed as an admission or concession of any violation of law, or of any other matter of fact or law, or of any liability or wrongdoing, all of which Respondents expressly deny",
+     "noAdmission": true,
+     "sha256": "20612aa3f0623b3b3a919f1326c8066e6de204e8c311fcd8b791f337a734eb6c",
+     "hashBasis": "Downloaded file",
+     "accessed": "2026-12-01",
+     "recheckBy": "2027-12-01",
+     "id": "uagc-state-2014-05-16-5",
+     "older": true
+    }
+   ]
+  },
+  {
+   "id": "tesu",
+   "name": "Thomas Edison State University",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "Thomas Edison State University"
+   ],
+   "entries": []
+  },
+  {
+   "id": "tiffin",
+   "name": "Tiffin University",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "Tiffin University"
+   ],
+   "entries": []
+  },
+  {
+   "id": "ipeds-459727",
+   "name": "Touro University Worldwide",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "Touro University Worldwide"
+   ],
+   "entries": []
+  },
+  {
+   "id": "ipeds-221892",
+   "name": "Trevecca Nazarene University",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "Trevecca Nazarene University"
+   ],
+   "entries": []
+  },
+  {
+   "id": "troy",
+   "name": "Troy University",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "Troy University"
+   ],
+   "entries": []
+  },
+  {
+   "id": "ipeds-128744",
+   "name": "University of Bridgeport",
+   "state": "records",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "University of Bridgeport"
+   ],
+   "entries": [
+    {
+     "kind": "hcm",
+     "date": "2020-09-01",
+     "agency": "Federal Student Aid, U.S. Department of Education",
+     "title": "Federal student aid: Heightened Cash Monitoring 1 (HCM1)",
+     "summary": "Heightened Cash Monitoring (HCM) is extra oversight of how a college receives federal student aid. Under HCM1, the college pays aid to students from its own money first and then draws the funds from the Department, instead of receiving them in advance. Listed reason: Financial Responsibility.",
+     "status": "resolved",
+     "statusDetail": "Not on the June 1, 2026 list. Listed on 8 of the 46 quarterly lists checked, from the September 2020 list to the June 2022 list.",
+     "amount": null,
+     "url": "https://studentaid.gov/sites/default/files/Schools-on-HCM-June%202022.xlsx",
+     "sourceTitle": "Institutions on Heightened Cash Monitoring as of 06-01-2022",
+     "quote": "University of Bridgeport: HCM - Cash Monitoring 1; reason: Financial Responsibility",
+     "reasonDescription": "School has a failing or a zone composite score or other concerns such as unreconciled accounts.",
+     "namesOnList": [
+      "University of Bridgeport"
+     ],
+     "context": "Federal Student Aid: “Heightened Cash Monitoring is a step that FSA can take with institutions to provide additional oversight for a number of financial or federal compliance issues, some of which may be serious and others that may be less troublesome.”",
+     "sha256": "4b3cf6a7018448aba22b75c36328b1e0ca9d864f041dfce9fe898c6182a59aea",
+     "hashBasis": "Downloaded quarterly list file",
+     "noAdmission": false,
+     "lastListed": "2022-06-01",
+     "accessed": "2026-12-01",
+     "recheckBy": "2027-12-01",
+     "id": "ipeds-128744-hcm-2020-09-01-0",
+     "older": false
+    }
+   ]
+  },
+  {
+   "id": "ipeds-176965",
+   "name": "University of Central Missouri",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "University of Central Missouri"
+   ],
+   "entries": []
+  },
+  {
+   "id": "ipeds-155317",
+   "name": "University of Kansas",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "University of Kansas"
+   ],
+   "entries": []
+  },
+  {
+   "id": "umpi",
+   "name": "University of Maine at Presque Isle",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "University of Maine at Presque Isle"
+   ],
+   "entries": []
+  },
+  {
+   "id": "umgc",
+   "name": "University of Maryland Global Campus",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "University of Maryland Global Campus"
+   ],
+   "entries": []
+  },
+  {
+   "id": "umass-global",
+   "name": "University of Massachusetts Global",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "University of Massachusetts Global"
+   ],
+   "entries": []
+  },
+  {
+   "id": "ipeds-161457",
+   "name": "University of New England",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "University of New England"
+   ],
+   "entries": []
+  },
+  {
+   "id": "university-of-phoenix",
+   "name": "University of Phoenix-Arizona",
+   "state": "records",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor",
+    "targeted"
+   ],
+   "cfpbQueries": [
+    "University of Phoenix",
+    "Apollo Education",
+    "University of Phoenix"
+   ],
+   "entries": [
+    {
+     "kind": "state",
+     "date": "2024-04-25",
+     "agency": "California Attorney General",
+     "title": "State settlement over military recruiting",
+     "summary": "California alleged that the university’s recruiting of service members, veterans and their families from 2012 through 2015 broke state consumer-protection laws and military rules. The university and its parent company settled.",
+     "admission": "None. The university and its parent company denied any liability or wrongdoing.",
+     "admissionQuote": "with Defendants denying any liability or wrongdoing",
+     "admissionUrl": "https://oag.ca.gov/system/files/attachments/press-docs/Proposed%20Stipulated%20Judgment.pdf",
+     "admissionSource": "Proposed final judgment and permanent injunction, People v. Apollo Education Group, Inc. (San Diego Superior Court)",
+     "status": "settled",
+     "statusDetail": "Settlement announced April 25, 2024.",
+     "amount": "$4.5 million",
+     "url": "https://oag.ca.gov/news/press-releases/attorney-general-bonta-announces-45-million-settlement-university-phoenix",
+     "sourceTitle": "California Attorney General press release, April 25, 2024",
+     "quote": "Under the settlement, the University of Phoenix must pay $4.5 million in penalties and other monetary relief and comply with strong injunctive terms.",
+     "noAdmission": true,
+     "sha256": "f4c62f4a86b938c4432b78ad21c0dbfdf6d1a34f006a4307825941223c52476f",
+     "hashBasis": "Downloaded file",
+     "accessed": "2026-12-01",
+     "recheckBy": "2027-12-01",
+     "id": "university-of-phoenix-state-2024-04-25-0",
+     "older": false
+    },
+    {
+     "kind": "federal-aid",
+     "date": "2023-09-20",
+     "agency": "U.S. Department of Education",
+     "title": "Borrower-defense loan discharges",
+     "summary": "The Department approved federal loan discharges for borrowers who enrolled from September 21, 2012 to December 31, 2014, based on advertising about employer partnerships.",
+     "status": "closed",
+     "statusDetail": "Discharges approved for borrowers in the covered period.",
+     "amount": "About $37 million for more than 1,200 borrowers (Department announcement)",
+     "url": "https://studentaid.gov/sites/default/files/phoenix-executive-summary.pdf",
+     "sourceTitle": "University of Phoenix borrower defense executive summary",
+     "quote": "The U.S. Department of Education (ED) has determined that, based on a preponderance of the evidence standard, the University of Phoenix (Phoenix) made substantial misrepresentations to federal student loan borrowers from Sept. 21, 2012, through Dec. 31, 2014",
+     "noAdmission": false,
+     "sha256": "a572c8d0ba30989a08eb67d36fcf40e205a3d4b0df41c6710b72f4938d8d0260",
+     "hashBasis": "Downloaded file",
+     "accessed": "2026-12-01",
+     "recheckBy": "2027-12-01",
+     "id": "university-of-phoenix-federal-aid-2023-09-20-1",
+     "older": false
+    },
+    {
+     "kind": "court",
+     "date": "2022-11-16",
+     "agency": "U.S. District Court, N.D. Cal. (settlement with the U.S. Department of Education)",
+     "title": "Named on a student-loan settlement list (Sweet v. Cardona)",
+     "summary": "Students sued the Department of Education over slow borrower-defense decisions. In the settlement, the Department cancelled the federal loans of class members who attended schools on a list. That list includes University of Phoenix. The college was not a party to the case.",
+     "status": "settled",
+     "statusDetail": "The court approved the settlement on November 16, 2022.",
+     "amount": null,
+     "url": "https://studentaid.gov/sites/default/files/sweet-order-granting-final-settlement-approval.pdf",
+     "sourceTitle": "Order granting final approval of settlement, Sweet v. Cardona, No. 19-cv-03674 (N.D. Cal.)",
+     "quote": "Here, there is no binding or official determination of misconduct against the schools.",
+     "sha256": "204a875b918ee25ff71b7823b2f17f56232ebef690fab4c082954c91e162567a",
+     "hashBasis": "Downloaded PDF",
+     "noAdmission": true,
+     "admission": "None. The college was not a party, and the court said there is no binding or official finding of misconduct against the schools on the list.",
+     "relatedUrl": "https://studentaid.gov/sites/default/files/sweet-v-cardona-settlement-agreement.pdf",
+     "accessed": "2026-12-01",
+     "recheckBy": "2027-12-01",
+     "id": "university-of-phoenix-court-2022-11-16-2",
+     "older": false
+    },
+    {
+     "kind": "regulator",
+     "date": "2019-12-20",
+     "agency": "Federal Trade Commission (FTC)",
+     "title": "FTC settlement over advertising",
+     "admission": "None. The university and its parent company neither admitted nor denied the FTC’s allegations.",
+     "summary": "The FTC sued over ads suggesting job partnerships with well-known employers. The university and its parent company settled.",
+     "status": "settled",
+     "statusDetail": "Court order entered; $50 million payment plus $140,966,806 in student debt cancellation.",
+     "amount": "$190,966,806 total ($50,000,000 payment and $140,966,806 debt cancellation)",
+     "url": "https://www.ftc.gov/system/files/documents/cases/de_15_stipulated_order_for_permanent_injunction_and_monetary_judgment.pdf",
+     "sourceTitle": "Stipulated order for permanent injunction and monetary judgment, FTC v. Apollo Education Group, No. 2:19-cv-05772 (D. Ariz.)",
+     "quote": "Defendants neither admit nor deny any of the allegations in the Complaint, except as specifically stated in this Order.",
+     "noAdmission": true,
+     "sha256": "755a972245ec0cca2d3f47d3539efce0d8a961f285ae2699d7dbc25009cac854",
+     "hashBasis": "Downloaded file",
+     "accessed": "2026-12-01",
+     "recheckBy": "2027-12-01",
+     "id": "university-of-phoenix-regulator-2019-12-20-3",
+     "older": true
+    },
+    {
+     "kind": "accreditor",
+     "date": "2013-06-27",
+     "agency": "Higher Learning Commission (HLC)",
+     "title": "Accreditor notice",
+     "summary": "The Higher Learning Commission kept the university accredited and placed it “on Notice.” The Department’s export records this as a warning-level action.",
+     "status": "resolved",
+     "statusDetail": "HLC renewed the university’s accreditation on January 9, 2023: “Is in compliance with all of the agency’s accreditation standards.”",
+     "amount": null,
+     "url": "https://ope.ed.gov/dapip/#/institution-profile/101435",
+     "sourceTitle": "DAPIP accreditation actions export (U.S. Department of Education)",
+     "quote": "Probation or Equivalent or a More Severe Status: Warning. Justification: Other - Provide unlisted or multiple justifications (HLC continued the accreditation of the University and placed the University on Notice because the University is pursuing a course of action that, if continued, could lead it to be out of compliance with the Criteria for Accreditation.)",
+     "sha256": "5166db3c095636f84c85fd74e2dfaf29f05e823685d32610b19daaebd78b3909",
+     "hashBasis": "DAPIP export file",
+     "noAdmission": false,
+     "resolvedOn": "2023-01-09",
+     "accessed": "2026-12-01",
+     "recheckBy": "2027-03-01",
+     "id": "university-of-phoenix-accreditor-2013-06-27-4",
+     "older": false
+    }
+   ]
+  },
+  {
+   "id": "cumberlands",
+   "name": "University of the Cumberlands",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "University of the Cumberlands"
+   ],
+   "entries": []
+  },
+  {
+   "id": "ipeds-225627",
+   "name": "University of the Incarnate Word",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "University of the Incarnate Word"
+   ],
+   "entries": []
+  },
+  {
+   "id": "ipeds-488846",
+   "name": "University of the People",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "University of the People"
+   ],
+   "entries": []
+  },
+  {
+   "id": "ipeds-188182",
+   "name": "University of the Southwest",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "University of the Southwest"
+   ],
+   "entries": []
+  },
+  {
+   "id": "ipeds-210438",
+   "name": "University of Western States",
+   "state": "records",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "University of Western States"
+   ],
+   "entries": [
+    {
+     "kind": "accreditor",
+     "date": "2018-02-01",
+     "agency": "Northwest Commission on Colleges and Universities (NWCCU)",
+     "title": "Accreditor warning removed",
+     "summary": "The accreditor removed an earlier warning. The export does not include the date the warning began.",
+     "status": "resolved",
+     "statusDetail": "Warning removed on February 1, 2018.",
+     "amount": null,
+     "url": "https://ope.ed.gov/dapip/#/institution-profile/138619",
+     "sourceTitle": "DAPIP accreditation actions export (U.S. Department of Education)",
+     "quote": "Accreditation Reaffirmed: Warning Removed. Justification: Has satisfactorily addressed all compliance concerns from previous actions",
+     "sha256": "5166db3c095636f84c85fd74e2dfaf29f05e823685d32610b19daaebd78b3909",
+     "hashBasis": "DAPIP export file",
+     "noAdmission": false,
+     "accessed": "2026-12-01",
+     "recheckBy": "2027-12-01",
+     "id": "ipeds-210438-accreditor-2018-02-01-0",
+     "older": true
+    }
+   ]
+  },
+  {
+   "id": "upper-iowa",
+   "name": "Upper Iowa University",
+   "state": "records",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "Upper Iowa University"
+   ],
+   "entries": [
+    {
+     "kind": "accreditor",
+     "date": "2017-02-23",
+     "agency": "Higher Learning Commission (HLC)",
+     "title": "Accreditor warning",
+     "summary": "The college’s institutional accreditor placed it on warning. The college stayed accredited while it was on warning.",
+     "status": "resolved",
+     "statusDetail": "HLC removed the warning on February 28, 2019: “Has satisfactorily addressed all compliance concerns from previous actions”.",
+     "amount": null,
+     "url": "https://ope.ed.gov/dapip/#/institution-profile/116493",
+     "sourceTitle": "DAPIP accreditation actions export (U.S. Department of Education)",
+     "quote": "Probation or Equivalent or a More Severe Status: Warning. Justification: Other - Provide unlisted or multiple justifications (HLC took this action because it determined that the University is at risk of not meeting HLC's Criteria for Accreditation related to institutional integrity.)",
+     "sha256": "5166db3c095636f84c85fd74e2dfaf29f05e823685d32610b19daaebd78b3909",
+     "hashBasis": "DAPIP export file",
+     "noAdmission": false,
+     "resolvedOn": "2019-02-28",
+     "accessed": "2026-12-01",
+     "recheckBy": "2027-12-01",
+     "id": "upper-iowa-accreditor-2017-02-23-0",
+     "older": true
+    }
+   ]
+  },
+  {
+   "id": "ipeds-429128",
+   "name": "Urban College of Boston",
+   "state": "open",
+   "openCount": 1,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "Urban College of Boston"
+   ],
+   "entries": [
+    {
+     "kind": "hcm",
+     "date": "2018-09-01",
+     "agency": "Federal Student Aid, U.S. Department of Education",
+     "title": "Federal student aid: Heightened Cash Monitoring 1 (HCM1)",
+     "summary": "Heightened Cash Monitoring (HCM) is extra oversight of how a college receives federal student aid. Under HCM1, the college pays aid to students from its own money first and then draws the funds from the Department, instead of receiving them in advance. Listed reasons: Audit Late/Missing, Compliance Audit Late or Missing.",
+     "status": "open",
+     "statusDetail": "On the June 1, 2026 list, the latest published. Listed on 32 of the 46 quarterly lists checked, from the September 2018 list to the June 2026 list.",
+     "amount": null,
+     "url": "https://studentaid.gov/sites/default/files/Schools-on-hcm-jun-2026.xlsx",
+     "sourceTitle": "Institutions on Heightened Cash Monitoring as of 06-01-2026",
+     "quote": "Urban College of Boston: HCM - Cash Monitoring 1; reason: Compliance Audit Late or Missing",
+     "reasonDescription": "School did not submit their audit by the due date and is considered not financially responsible.",
+     "namesOnList": [
+      "Urban College of Boston"
+     ],
+     "context": "Federal Student Aid: “Heightened Cash Monitoring is a step that FSA can take with institutions to provide additional oversight for a number of financial or federal compliance issues, some of which may be serious and others that may be less troublesome.”",
+     "sha256": "6c8ae6940b0a9081db37451f42495c355ba299d504d0051efa1d4e170c58f4c6",
+     "hashBasis": "Downloaded quarterly list file",
+     "noAdmission": false,
+     "lastListed": "2026-06-01",
+     "accessed": "2026-12-01",
+     "recheckBy": "2027-01-15",
+     "id": "ipeds-429128-hcm-2018-09-01-0",
+     "older": false
+    }
+   ]
+  },
+  {
+   "id": "ipeds-123651",
+   "name": "Vanguard University of Southern California",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "Vanguard University of Southern California"
+   ],
+   "entries": []
+  },
+  {
+   "id": "walden-university",
+   "name": "Walden University",
+   "state": "open",
+   "openCount": 1,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor",
+    "targeted"
+   ],
+   "cfpbQueries": [
+    "Walden University",
+    "Laureate",
+    "Adtalem",
+    "Walden"
+   ],
+   "entries": [
+    {
+     "kind": "court",
+     "date": "2022-11-16",
+     "agency": "U.S. District Court, N.D. Cal. (settlement with the U.S. Department of Education)",
+     "title": "Named on a student-loan settlement list (Sweet v. Cardona)",
+     "summary": "Students sued the Department of Education over slow borrower-defense decisions. In the settlement, the Department cancelled the federal loans of class members who attended schools on a list. That list includes Walden University. The college was not a party to the case.",
+     "status": "settled",
+     "statusDetail": "The court approved the settlement on November 16, 2022.",
+     "amount": null,
+     "url": "https://studentaid.gov/sites/default/files/sweet-order-granting-final-settlement-approval.pdf",
+     "sourceTitle": "Order granting final approval of settlement, Sweet v. Cardona, No. 19-cv-03674 (N.D. Cal.)",
+     "quote": "Here, there is no binding or official determination of misconduct against the schools.",
+     "sha256": "204a875b918ee25ff71b7823b2f17f56232ebef690fab4c082954c91e162567a",
+     "hashBasis": "Downloaded PDF",
+     "noAdmission": true,
+     "admission": "None. The college was not a party, and the court said there is no binding or official finding of misconduct against the schools on the list.",
+     "relatedUrl": "https://studentaid.gov/sites/default/files/sweet-v-cardona-settlement-agreement.pdf",
+     "accessed": "2026-12-01",
+     "recheckBy": "2027-12-01",
+     "id": "walden-university-court-2022-11-16-0",
+     "older": false
+    },
+    {
+     "kind": "hcm",
+     "date": "2015-03-01",
+     "agency": "Federal Student Aid, U.S. Department of Education",
+     "title": "Federal student aid: Heightened Cash Monitoring 1 (HCM1)",
+     "summary": "Heightened Cash Monitoring (HCM) is extra oversight of how a college receives federal student aid. Under HCM1, the college pays aid to students from its own money first and then draws the funds from the Department, instead of receiving them in advance. Listed reason: Financial Responsibility.",
+     "status": "open",
+     "statusDetail": "On the June 1, 2026 list, the latest published. Listed on 46 of the 46 quarterly lists checked, from the March 2015 list to the June 2026 list.",
+     "amount": null,
+     "url": "https://studentaid.gov/sites/default/files/Schools-on-hcm-jun-2026.xlsx",
+     "sourceTitle": "Institutions on Heightened Cash Monitoring as of 06-01-2026",
+     "quote": "Walden University: HCM - Cash Monitoring 1; reason: Financial Responsibility",
+     "reasonDescription": "School has a failing or a zone composite score or other concerns such as unreconciled accounts.",
+     "namesOnList": [
+      "Walden University"
+     ],
+     "context": "Federal Student Aid: “Heightened Cash Monitoring is a step that FSA can take with institutions to provide additional oversight for a number of financial or federal compliance issues, some of which may be serious and others that may be less troublesome.”",
+     "sha256": "6c8ae6940b0a9081db37451f42495c355ba299d504d0051efa1d4e170c58f4c6",
+     "hashBasis": "Downloaded quarterly list file",
+     "noAdmission": false,
+     "lastListed": "2026-06-01",
+     "accessed": "2026-12-01",
+     "recheckBy": "2027-01-15",
+     "id": "walden-university-hcm-2015-03-01-1",
+     "older": false
+    }
+   ]
+  },
+  {
+   "id": "waldorf",
+   "name": "Waldorf University",
+   "state": "open",
+   "openCount": 1,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "Waldorf University"
+   ],
+   "entries": [
+    {
+     "kind": "hcm",
+     "date": "2025-03-01",
+     "agency": "Federal Student Aid, U.S. Department of Education",
+     "title": "Federal student aid: Heightened Cash Monitoring 1 (HCM1)",
+     "summary": "Heightened Cash Monitoring (HCM) is extra oversight of how a college receives federal student aid. Under HCM1, the college pays aid to students from its own money first and then draws the funds from the Department, instead of receiving them in advance. Listed reason: Compliance Audit Late or Missing.",
+     "status": "open",
+     "statusDetail": "On the June 1, 2026 list, the latest published. Listed on 6 of the 46 quarterly lists checked, from the March 2025 list to the June 2026 list.",
+     "amount": null,
+     "url": "https://studentaid.gov/sites/default/files/Schools-on-hcm-jun-2026.xlsx",
+     "sourceTitle": "Institutions on Heightened Cash Monitoring as of 06-01-2026",
+     "quote": "Waldorf University: HCM - Cash Monitoring 1; reason: Compliance Audit Late or Missing",
+     "reasonDescription": "School did not submit their audit by the due date and is considered not financially responsible.",
+     "namesOnList": [
+      "Waldorf University"
+     ],
+     "context": "Federal Student Aid: “Heightened Cash Monitoring is a step that FSA can take with institutions to provide additional oversight for a number of financial or federal compliance issues, some of which may be serious and others that may be less troublesome.”",
+     "sha256": "6c8ae6940b0a9081db37451f42495c355ba299d504d0051efa1d4e170c58f4c6",
+     "hashBasis": "Downloaded quarterly list file",
+     "noAdmission": false,
+     "lastListed": "2026-06-01",
+     "accessed": "2026-12-01",
+     "recheckBy": "2027-01-15",
+     "id": "waldorf-hcm-2025-03-01-0",
+     "older": false
+    }
+   ]
+  },
+  {
+   "id": "ipeds-490133",
+   "name": "Westcliff University",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor",
+    "targeted"
+   ],
+   "cfpbQueries": [
+    "Westcliff University"
+   ],
+   "entries": []
+  },
+  {
+   "id": "wgu",
+   "name": "Western Governors University",
+   "state": "records",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor",
+    "targeted"
+   ],
+   "cfpbQueries": [
+    "Western Governors University"
+   ],
+   "entries": [
+    {
+     "kind": "federal-aid",
+     "date": "2019-01-11",
+     "agency": "Federal Student Aid, U.S. Department of Education",
+     "title": "Federal audit: repayment not required",
+     "summary": "The Department’s Inspector General said WGU’s courses did not meet a distance-education rule in 2013–14. Federal Student Aid decided WGU would not have to return federal aid.",
+     "status": "closed",
+     "statusDetail": "Final audit determination issued January 11, 2019.",
+     "amount": null,
+     "url": "https://www.ed.gov/media/document/20190111-wgu-auditpdf-44092.pdf",
+     "sourceTitle": "Final audit determination, ED-OIG/A05M0009, January 11, 2019",
+     "quote": "FSA finds that it would not be appropriate to require WGU to return Title IV funds for violating the institutional eligibility requirements under 34 C.F.R. § 600.7(a)(1).",
+     "hashBasis": "Downloaded PDF (scanned; quote transcribed from page 8)",
+     "noAdmission": false,
+     "sha256": "1f85900a0728a2eb52e33d11190a86502a1c43ad804c8dd54fe584eaed38d3f8",
+     "accessed": "2026-12-01",
+     "recheckBy": "2027-12-01",
+     "id": "wgu-federal-aid-2019-01-11-0",
+     "older": true
+    }
+   ]
+  },
+  {
+   "id": "wilmington",
+   "name": "Wilmington University",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "Wilmington University"
+   ],
+   "entries": []
+  },
+  {
+   "id": "winthrop-university",
+   "name": "Winthrop University",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "Winthrop University"
+   ],
+   "entries": []
+  },
+  {
+   "id": "ipeds-181853",
+   "name": "York University",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "York University"
+   ],
+   "entries": []
+  }
+ ]
+}

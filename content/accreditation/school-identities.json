@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-01",
+  "purpose": "Reviewed name-to-IPEDS identities for schools that DegreeSteps shows under a name that is not an exact IPEDS or Rankings name. Every other shown school must match exactly one Rankings or IPEDS name. No fuzzy matching, parent propagation or shared-domain inference.",
+  "pins": [
+    {"name": "American Public University", "unitId": 449339, "basis": "American Public University is a program brand of American Public University System (IPEDS 449339). The Rankings build already ties APUS /apu/ catalog routes to this institution."},
+    {"name": "Strayer University", "unitId": 459994, "basis": "Strayer's online programs are reported by Strayer University-Global Region (IPEDS 459994). Every Strayer location in IPEDS reports the same MSCHE relationship, so this choice cannot change the accreditation result."},
+    {"name": "Pierpont Community & Technical College", "unitId": 443492, "basis": "IPEDS spells the name Pierpont Community and Technical College (443492)."},
+    {"name": "Pacific College of Health and Science", "unitId": 442842, "basis": "IPEDS has two units with this name (378576 San Diego, 442842 Chicago). The Rankings entry is the Chicago unit 442842; WSCUC lists Pacific College of Health and Science Chicago as an active additional location (content/accreditation/reviewed-accreditor-links.json)."}
+  ]
+}

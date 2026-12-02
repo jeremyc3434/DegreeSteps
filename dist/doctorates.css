@@ -1,0 +1,38 @@
+/* Doctoral program pages. Uses the public design tokens; one primary action per page. */
+.doctoral-accreditation{margin:.25rem 0 1.25rem;color:var(--ds-muted,#4a5568);font-size:.95rem}
+.doctoral-accreditation a{color:inherit}
+.doctoral-estimate-value{font-size:clamp(1.9rem,6vw,2.6rem);font-weight:750;line-height:1.1;margin:.25rem 0}
+.doctoral-estimate-note,.doctoral-fine{color:var(--ds-muted,#4a5568);font-size:.93rem}
+.doctoral-table-wrap{overflow-x:auto;margin:1rem 0}
+.doctoral-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.doctoral-table th,.doctoral-table td{padding:.65rem .5rem;border-bottom:1px solid var(--ds-border,#e2e8f0);text-align:right;vertical-align:top}
+.doctoral-table th[scope=row],.doctoral-table thead th:first-child{text-align:left}
+.doctoral-table th small{display:block;font-weight:400;color:var(--ds-muted,#4a5568)}
+.doctoral-row-risk{background:#fff8e6}
+.doctoral-risk{border-left:4px solid var(--ds-warning,#c98a00);background:#fff8e6;padding:.85rem 1rem;border-radius:.5rem;margin:1rem 0}
+.doctoral-risk h3{margin:0 0 .35rem;font-size:1.02rem}
+.doctoral-risk p{margin:.25rem 0}
+.doctoral-facts{display:grid;gap:.1rem;margin:0}
+.doctoral-fact{display:grid;grid-template-columns:minmax(8.5rem,11rem) 1fr;gap:1rem;padding:.7rem 0;border-bottom:1px solid var(--ds-border,#e2e8f0)}
+.doctoral-fact dt{font-weight:650}
+.doctoral-fact dd{margin:0}
+.doctoral-state{display:inline-block;margin-left:.5rem;padding:.05rem .5rem;border-radius:999px;font-size:.78rem;background:var(--ds-soft-blue,#eef2ff);color:var(--ds-ink,#1a202c);white-space:nowrap}
+.doctoral-state--conflict,.doctoral-state--not-found,.doctoral-state--not-researched{background:#fff8e6}
+.doctoral-quote{margin-top:.35rem;font-size:.9rem}
+.doctoral-quote summary{cursor:pointer;color:var(--ds-cobalt,#3458d4)}
+.doctoral-quote ul{margin:.4rem 0 0;padding-left:1rem}
+.doctoral-quote q{display:block;font-style:italic;margin-bottom:.15rem}
+.doctoral-sources small{display:block;color:var(--ds-muted,#4a5568)}
+.doctoral-grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));padding-bottom:3rem}
+.doctoral-card{border:1px solid var(--ds-border,#e2e8f0);border-radius:.9rem;padding:1.1rem;background:var(--ds-surface,#fff)}
+.doctoral-card h2{font-size:1.15rem;margin:.2rem 0 .4rem}
+.doctoral-card dl{margin:.6rem 0 0}
+.doctoral-card dl div{display:flex;justify-content:space-between;gap:1rem;padding:.3rem 0;border-top:1px solid var(--ds-border,#e2e8f0)}
+.doctoral-card dt{color:var(--ds-muted,#4a5568)}
+.doctoral-card dd{margin:0;text-align:right;font-weight:600}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:560px){.doctoral-col-detail{display:none}.doctoral-table td{white-space:nowrap}.doctoral-fact{grid-template-columns:1fr;gap:.2rem}.doctoral-state{margin-left:0;margin-top:.3rem}}
+.doctoral-row-default{background:var(--ds-soft-blue,#eef2ff)}
+.doctoral-table td{white-space:nowrap}
+.doctoral-table th .doctoral-pace-note{font-size:.85rem;margin-top:.15rem;white-space:normal;max-width:34rem}
+.doctoral-table td .doctoral-cap-total{font-weight:400;font-size:.82rem;color:var(--ds-muted,#4a5568)}

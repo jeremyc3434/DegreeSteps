@@ -7,7 +7,7 @@ import {loadKit,kitsRoot,root} from './scripts/pathway-factory/lib.mjs';
 import {compileKit,serializePublished} from './scripts/pathway-factory/compile.mjs';
 import {verifyKit} from './scripts/pathway-factory/verify.mjs';
 
-const asOf='2026-12-01',ID='curriculum-walden-university-bs-business-administration',ROUTE='walden-university-bs-business-administration';
+const asOf='2026-12-02',ID='curriculum-walden-university-bs-business-administration',ROUTE='walden-university-bs-business-administration';
 const kit=await loadKit(join(kitsRoot,'walden-university'));
 const {doc}=compileKit(kit);
 const model=doc.models.find(m=>m.id===ID);
@@ -17,7 +17,7 @@ const norm=t=>String(t||'').normalize('NFKC').replace(/[\u2018\u2019]/g,"'").rep
 test('the Walden kit verifies and publishes exactly content/curricula/walden-university.json',async()=>{
   assert.deepEqual((await verifyKit(kit,{asOf})).errors,[]);
   assert.equal(serializePublished(doc),await readFile(resolve(root,'content/curricula/walden-university.json'),'utf8'),'stale; run the Walden add script and npm run factory:publish');
-  assert.deepEqual(doc.models.map(m=>m.id),[ID]);
+  assert.deepEqual(doc.models.map(m=>m.id),[ID,`${ID}-tempo`,'curriculum-walden-university-bs-criminal-justice-tempo','curriculum-walden-university-bs-early-childhood-studies-tempo','curriculum-walden-university-bs-public-health-tempo','curriculum-walden-university-bs-nursing-rn-bsn-tempo','curriculum-walden-university-mba-tempo','curriculum-walden-university-ms-human-resource-management-tempo'],'course-based BSBA plus the five undergraduate and two graduate Tempo Learning® plans');
   for(const program of kit.programs)assert.ok(program.requirements.every(r=>r.quotes?.length&&r.sourceIds.length),`${program.slug}: every requirement cites a quoted source`);
 });
 
@@ -27,7 +27,7 @@ test('every Walden source stores URL, edition, checked date, document hash, rech
   const text={};
   for(const s of own){
     assert.match(s.url,/^https:\/\/(academics\.waldenu\.edu|academicguides\.waldenu\.edu|www\.waldenu\.edu|lgapi-us\.libapps\.com)\//,s.id);
-    assert.ok(s.edition&&s.checked==='2026-12-01'&&/^[0-9a-f]{64}$/.test(s.documentSha256)&&/^20\d\d-\d\d-\d\d$/.test(s.recheckBy),s.id);
+    assert.ok(s.edition&&/^2026-12-0[12]$/.test(s.checked)&&/^[0-9a-f]{64}$/.test(s.documentSha256)&&/^20\d\d-\d\d-\d\d$/.test(s.recheckBy),s.id);
     text[s.id]=norm(await readFile(resolve(root,s.capture),'utf8'));
   }
   let n=0;const walk=o=>{if(Array.isArray(o))o.forEach(walk);else if(o&&typeof o==='object'){if(o.sourceId&&typeof o.text==='string'&&text[o.sourceId]){n++;assert.ok(text[o.sourceId].includes(norm(o.text)),o.sourceId+': '+o.text.slice(0,60));}Object.values(o).forEach(walk);}};

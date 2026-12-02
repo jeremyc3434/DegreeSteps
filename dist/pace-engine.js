@@ -143,6 +143,7 @@
     if(rank(goalState)>rank(result.state))result.state=goalState;
     result.reasons.push('At '+pace.hoursPerWeek+' hours a week, the estimate passes your goal date of '+pace.goalDate+'.');
    }
+   if(needed!==null&&needed>LIMITS.maxHours&&finish>goal)result.reasons.push('Reaching that goal would take about '+needed+' hours a week, so a later goal is more realistic.');
    if(needed!==null&&needed<=LIMITS.maxHours&&needed!==pace.hoursPerWeek&&finish>goal)result.options.push({type:'more-hours',hoursPerWeek:needed,goalDate:pace.goalDate});
    if(finish>goal)result.options.push({type:'move-goal',hoursPerWeek:pace.hoursPerWeek,goalDate:result.finishDate});
   }

@@ -1,0 +1,330 @@
+{
+  "checkedOn": "2026-12-01",
+  "scope": "Coverage-audit gap fill, Phase 2 (2026-12-01): documented competency-based or self-paced formats at schools not previously on Rankings. A listed format is an opportunity, not a pace or completion-time prediction. Control, legal and sentiment signals never enter ratings.",
+  "schools": [
+    {
+      "id": "east-texas-a-m-university",
+      "name": "East Texas A&M University",
+      "deliveryModes": [
+        "online"
+      ],
+      "paceModels": [
+        "competency-subscription"
+      ],
+      "sources": [
+        {
+          "id": "etamu-baas-orgl-cbe-2026-12",
+          "title": "East Texas A&M University — Organizational Leadership (BAAS), competency-based",
+          "url": "https://www.etamu.edu/programs/organizational-leadership-baas-orgl/",
+          "kind": "official",
+          "checkedOn": "2026-12-01",
+          "sha256": "8b9c17ab904fa1328e966b0bc5c72edb393bd541bda137f553f6bf95b098dc44",
+          "capturePath": "content/source-captures/8b9c17ab904fa132.txt",
+          "edition": "etamu.edu program page (web), accessed 2026-12-01",
+          "recheckBy": "2027-03-01",
+          "quotes": [
+            "You can accelerate an unlimited number of times in a given term.",
+            "All competency-based programs are offered in two seven-week terms per traditional semester, with a break between each term."
+          ]
+        },
+        {
+          "id": "etamu-cbe-cost-2026-12",
+          "title": "East Texas A&M University — cost and aid for competency-based students",
+          "url": "https://www.etamu.edu/cbe/cost-and-aid/",
+          "kind": "official",
+          "checkedOn": "2026-12-01",
+          "sha256": "2043dd0b6111814a96a1b2f4582821f856028b09b6c02ab2602c2cf7d0ac2f10",
+          "capturePath": "content/source-captures/2043dd0b6111814a.txt",
+          "edition": "etamu.edu CBE cost page (web), accessed 2026-12-01",
+          "recheckBy": "2027-03-01",
+          "quotes": [
+            "Our competency-based programs offer fixed tuition, which includes digital versions of your textbooks.",
+            "In-State (Texas resident)\n$1,000"
+          ]
+        }
+      ],
+      "programs": [
+        {
+          "id": "etamu-baas-organizational-leadership-cbe",
+          "title": "Organizational Leadership (BAAS), competency-based",
+          "level": "bachelor",
+          "modalities": [
+            "online"
+          ],
+          "paceModel": "competency-subscription",
+          "url": "https://www.etamu.edu/programs/organizational-leadership-baas-orgl/",
+          "sourceId": "etamu-baas-orgl-cbe-2026-12",
+          "evidence": [
+            {
+              "sourceId": "etamu-baas-orgl-cbe-2026-12",
+              "text": "Organizational Leadership (BAAS) Competency-Based"
+            },
+            {
+              "sourceId": "etamu-baas-orgl-cbe-2026-12",
+              "text": "You can accelerate an unlimited number of times in a given term."
+            }
+          ],
+          "notes": [
+            "Format opportunity only: fixed tuition per seven-week term ($1,000 for Texas residents on the school’s cost page); acceleration depends on finishing current courses early."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ipeds-487320",
+      "name": "Texas State Technical College",
+      "deliveryModes": [
+        "online"
+      ],
+      "paceModels": [
+        "self-paced"
+      ],
+      "sources": [
+        {
+          "id": "tstc-pbe-2026-12",
+          "title": "Texas State Technical College — Performance-Based Education",
+          "url": "https://www.tstc.edu/pbe/",
+          "kind": "official",
+          "checkedOn": "2026-12-01",
+          "sha256": "f618a1401a24dfd3df55c85b9ba1f0167ab96c19abd59b698d9d4b40cbfd2792",
+          "capturePath": "content/source-captures/f618a1401a24dfd3.txt",
+          "edition": "tstc.edu PBE page (web), accessed 2026-12-01",
+          "recheckBy": "2027-03-01",
+          "quotes": [
+            "Take assessments when you are ready to prove your grasp of industry-relevant information.",
+            "Move through your courses at a flexible pace"
+          ]
+        }
+      ],
+      "programs": [
+        {
+          "id": "tstc-performance-based-education",
+          "title": "Performance-Based Education programs (associate level)",
+          "level": "associate",
+          "modalities": [
+            "online"
+          ],
+          "paceModel": "self-paced",
+          "url": "https://www.tstc.edu/pbe/",
+          "sourceId": "tstc-pbe-2026-12",
+          "evidence": [
+            {
+              "sourceId": "tstc-pbe-2026-12",
+              "text": "Take assessments when you are ready to prove your grasp of industry-relevant information."
+            },
+            {
+              "sourceId": "tstc-pbe-2026-12",
+              "text": "Move through your courses at a flexible pace"
+            }
+          ],
+          "notes": [
+            "Format opportunity only: TSTC says PBE content is online and assessments are taken when ready; which programs use PBE varies."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ipeds-105330",
+      "name": "Northern Arizona University",
+      "deliveryModes": [
+        "online"
+      ],
+      "paceModels": [
+        "competency-subscription"
+      ],
+      "sources": [
+        {
+          "id": "nau-personalized-learning-processes-2026-12",
+          "title": "Northern Arizona University — Personalized Learning subscription processes and costs",
+          "url": "https://in.nau.edu/office-scholarships-financial-aid/personalized-learning-processes/",
+          "kind": "official",
+          "checkedOn": "2026-12-01",
+          "sha256": "911091eb7e2b685beb0bb8d8e52eac2cbac0a54c9602d015daca1bfb60779bc4",
+          "capturePath": "content/source-captures/911091eb7e2b685b.txt",
+          "edition": "in.nau.edu Personalized Learning financial-aid processes page (web), accessed 2026-12-01",
+          "recheckBy": "2027-03-01",
+          "quotes": [
+            "For students in the CIT (undergraduate and graduate), SBA, LA, and Management programs, the cost of a six-month subscription is $3,200.",
+            "For students in the Nursing (undergraduate and graduate) programs, the cost of a six-month subscription is $3,950.",
+            "Subscriptions begin every Wednesday."
+          ]
+        }
+      ],
+      "programs": [
+        {
+          "id": "nau-personalized-learning-undergraduate",
+          "title": "Personalized Learning undergraduate programs (CIT, SBA, LA, Management and Nursing, as NAU lists them)",
+          "level": "bachelor",
+          "modalities": [
+            "online"
+          ],
+          "paceModel": "competency-subscription",
+          "url": "https://in.nau.edu/office-scholarships-financial-aid/personalized-learning-processes/",
+          "sourceId": "nau-personalized-learning-processes-2026-12",
+          "evidence": [
+            {
+              "sourceId": "nau-personalized-learning-processes-2026-12",
+              "text": "For students in the CIT (undergraduate and graduate), SBA, LA, and Management programs, the cost of a six-month subscription is $3,200."
+            },
+            {
+              "sourceId": "nau-personalized-learning-processes-2026-12",
+              "text": "For students in the Nursing (undergraduate and graduate) programs, the cost of a six-month subscription is $3,950."
+            }
+          ],
+          "notes": [
+            "Format opportunity only: Personalized Learning bills a flat six-month subscription; program names are abbreviated as NAU lists them."
+          ]
+        },
+        {
+          "id": "nau-personalized-learning-graduate",
+          "title": "Personalized Learning graduate programs (CIT and Nursing)",
+          "level": "master",
+          "modalities": [
+            "online"
+          ],
+          "paceModel": "competency-subscription",
+          "url": "https://in.nau.edu/office-scholarships-financial-aid/personalized-learning-processes/",
+          "sourceId": "nau-personalized-learning-processes-2026-12",
+          "evidence": [
+            {
+              "sourceId": "nau-personalized-learning-processes-2026-12",
+              "text": "For students in the CIT (undergraduate and graduate), SBA, LA, and Management programs, the cost of a six-month subscription is $3,200."
+            },
+            {
+              "sourceId": "nau-personalized-learning-processes-2026-12",
+              "text": "For students in the Nursing (undergraduate and graduate) programs, the cost of a six-month subscription is $3,950."
+            }
+          ],
+          "notes": [
+            "Format opportunity only: Personalized Learning bills a flat six-month subscription; program names are abbreviated as NAU lists them."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ipeds-227881",
+      "name": "Sam Houston State University",
+      "deliveryModes": [
+        "online"
+      ],
+      "paceModels": [
+        "self-paced"
+      ],
+      "sources": [
+        {
+          "id": "shsu-baas-cj-cbe-2026-12",
+          "title": "Sam Houston State University — BAAS in Criminal Justice (competency-based)",
+          "url": "https://www.shsu.edu/admissions/apply/cj-baas",
+          "kind": "official",
+          "checkedOn": "2026-12-01",
+          "sha256": "006709ceb5a7758a23ce797e77ae56c87038c4c64821209325d14bf07be3c355",
+          "capturePath": "content/source-captures/006709ceb5a7758a.txt",
+          "edition": "shsu.edu BAAS Criminal Justice page (web), accessed 2026-12-01",
+          "recheckBy": "2027-03-01",
+          "quotes": [
+            "our competency-based courses let you move through material at your own pace.",
+            "At $178 per credit hour for competency-based courses, this program offers an affordable path to earning your degree."
+          ]
+        }
+      ],
+      "programs": [
+        {
+          "id": "shsu-baas-criminal-justice-cbe",
+          "title": "Bachelor of Applied Arts and Sciences (BAAS) in Criminal Justice, competency-based",
+          "level": "bachelor",
+          "modalities": [
+            "online"
+          ],
+          "paceModel": "self-paced",
+          "url": "https://www.shsu.edu/admissions/apply/cj-baas",
+          "sourceId": "shsu-baas-cj-cbe-2026-12",
+          "evidence": [
+            {
+              "sourceId": "shsu-baas-cj-cbe-2026-12",
+              "text": "our competency-based courses let you move through material at your own pace."
+            }
+          ],
+          "notes": [
+            "Format opportunity only: the school lists $178 per credit hour for the competency-based courses."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ipeds-155317",
+      "name": "University of Kansas",
+      "deliveryModes": [
+        "online"
+      ],
+      "paceModels": [
+        "self-paced"
+      ],
+      "sources": [
+        {
+          "id": "ku-jayhawk-flex-2026-12",
+          "title": "University of Kansas — Jayhawk Flex competency-based online master’s degrees",
+          "url": "https://online.ku.edu/jayhawk-flex",
+          "kind": "official",
+          "checkedOn": "2026-12-01",
+          "sha256": "e052f31253fddd0c4f4ffe1100c5790ffba01a7d7658b46a45a637ce2efc85ff",
+          "capturePath": "content/source-captures/e052f31253fddd0c.txt",
+          "edition": "online.ku.edu Jayhawk Flex page (web), accessed 2026-12-01",
+          "recheckBy": "2027-03-01",
+          "quotes": [
+            "Jayhawk Flex offers competency-based, fully online master’s degrees for working professionals. Demonstrate what you know and progress at your own pace."
+          ]
+        }
+      ],
+      "programs": [
+        {
+          "id": "ku-jayhawk-flex-project-management",
+          "title": "Project Management (Jayhawk Flex master’s)",
+          "level": "master",
+          "modalities": [
+            "online"
+          ],
+          "paceModel": "self-paced",
+          "url": "https://online.ku.edu/jayhawk-flex",
+          "sourceId": "ku-jayhawk-flex-2026-12",
+          "evidence": [
+            {
+              "sourceId": "ku-jayhawk-flex-2026-12",
+              "text": "Project Management"
+            },
+            {
+              "sourceId": "ku-jayhawk-flex-2026-12",
+              "text": "Jayhawk Flex offers competency-based, fully online master’s degrees for working professionals. Demonstrate what you know and progress at your own pace."
+            }
+          ],
+          "notes": [
+            "Format opportunity only: Jayhawk Flex is KU’s competency-based online master’s format; pace varies by student."
+          ]
+        },
+        {
+          "id": "ku-jayhawk-flex-human-and-organization-performance-effectiveness-hope",
+          "title": "Human and Organization Performance Effectiveness (HOPE) (Jayhawk Flex master’s)",
+          "level": "master",
+          "modalities": [
+            "online"
+          ],
+          "paceModel": "self-paced",
+          "url": "https://online.ku.edu/jayhawk-flex",
+          "sourceId": "ku-jayhawk-flex-2026-12",
+          "evidence": [
+            {
+              "sourceId": "ku-jayhawk-flex-2026-12",
+              "text": "Human and Organization Performance Effectiveness (HOPE)"
+            },
+            {
+              "sourceId": "ku-jayhawk-flex-2026-12",
+              "text": "Jayhawk Flex offers competency-based, fully online master’s degrees for working professionals. Demonstrate what you know and progress at your own pace."
+            }
+          ],
+          "notes": [
+            "Format opportunity only: Jayhawk Flex is KU’s competency-based online master’s format; pace varies by student."
+          ]
+        }
+      ]
+    }
+  ]
+}
