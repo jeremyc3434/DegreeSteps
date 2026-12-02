@@ -19,10 +19,10 @@
   "sha256": "feaa0181849767c87d6221e3010693c6e93ed916025eb49ec43a3cd35cf63e52"
  },
  "summary": {
-  "shownSchools": 133,
-  "passing": 133,
+  "shownSchools": 135,
+  "passing": 135,
   "failing": 0,
-  "rankingsHidden": 14
+  "rankingsHidden": 12
  },
  "schools": [
   {
@@ -109,6 +109,29 @@
    "sourceId": "usdoe-dapip-2026-11-30",
    "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/182962",
    "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Antioch University",
+   "unitId": 245892,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "HLC",
+     "name": "Higher Learning Commission",
+     "status": "reported-active",
+     "since": "1927-01-01",
+     "nextReview": "2035-08-31",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/170596"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-12-02",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/170596",
+   "accreditorDirectoryUrl": "https://www.hlcommission.org/institution/1527/",
+   "accreditorIdentityBasis": "HLC lists Antioch University's main campus at 900 Dayton Street, Yellow Springs, OH 45387, the IPEDS 245892 address (IPEDS name 'Antioch University', OPEID 00301000, website antioch.edu). DAPIP institution 170596 has the same name and address.",
+   "checkedOn": "2026-12-02"
   },
   {
    "name": "Arizona State University",
@@ -1560,6 +1583,29 @@
    "checkedOn": "2026-11-30"
   },
   {
+   "name": "Pacific College of Health and Science",
+   "unitId": 442842,
+   "identityBasis": "reviewed-pin: IPEDS has two units with this name (378576 San Diego, 442842 Chicago). The Rankings entry is the Chicago unit 442842; WSCUC lists Pacific College of Health and Science Chicago as an active additional location (content/accreditation/reviewed-accreditor-links.json).",
+   "surfaces": [
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "WSCUC",
+     "name": "WASC Senior College and University Commission",
+     "status": "reported-active",
+     "since": "2015-02-28",
+     "nextReview": "2028-02-18",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/156903/156903002"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-12-02",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/156903/156903002",
+   "accreditorDirectoryUrl": "https://www.wscuc.org/institutions/pacific-college-of-health-and-science/",
+   "accreditorIdentityBasis": "WSCUC lists Pacific College of Health and Science Chicago as an active additional location at 230 W. Monroe St., the IPEDS 442842 address (IPEDS name 'Pacific College of Health and Science', Chicago, OPEID 03027702, website pacificcollege.edu). WSCUC institutional accreditation covers its listed active locations.",
+   "checkedOn": "2026-12-02"
+  },
+  {
    "name": "Pacific Oaks College",
    "unitId": 120768,
    "identityBasis": "exact-ipeds-name",
@@ -2890,19 +2936,6 @@
    "reason": "No DAPIP regional accreditation record matched this exact institution."
   },
   {
-   "id": "ipeds-245892",
-   "name": "Antioch University",
-   "unitid": "245892",
-   "status": "reported-no-active-regional-record",
-   "agencies": [
-    {
-     "code": "HLC",
-     "status": "reported-ended"
-    }
-   ],
-   "reason": "DAPIP does not report an active regional institutional accreditation."
-  },
-  {
    "id": "ipeds-142090",
    "name": "Boise Bible College",
    "unitid": "142090",
@@ -2946,14 +2979,6 @@
    "id": "ipeds-496405",
    "name": "Newlane University",
    "unitid": "496405",
-   "status": "not-found",
-   "agencies": [],
-   "reason": "No DAPIP regional accreditation record matched this exact institution."
-  },
-  {
-   "id": "ipeds-442842",
-   "name": "Pacific College of Health and Science",
-   "unitid": "442842",
    "status": "not-found",
    "agencies": [],
    "reason": "No DAPIP regional accreditation record matched this exact institution."

@@ -14,7 +14,7 @@ test('every school shown anywhere on DegreeSteps has an active regional institut
   for(const school of gate.schools){
     assert(Number.isInteger(school.unitId)&&school.unitId>0,school.name);
     assert(school.accreditors.length&&school.accreditors.every(a=>REGIONAL.includes(a.code)&&a.status==='reported-active'&&/^https:\/\/ope\.ed\.gov\/dapip\//.test(a.sourceUrl)),school.name);
-    assert.match(school.checkedOn,/^\d{4}-\d{2}-\d{2}$/);assert.equal(school.sourceId,'usdoe-dapip-2026-11-30');
+    assert.match(school.checkedOn,/^\d{4}-\d{2}-\d{2}$/);assert(['usdoe-dapip-2026-11-30','usdoe-dapip-2026-12-02'].includes(school.sourceId),school.name);
   }
   assert.equal(await readFile(OUTPUT,'utf8'),JSON.stringify(gate,null,1)+'\n','Run node scripts/build-accreditation-gate.mjs');
 });

@@ -1,0 +1,111 @@
+{
+  "schemaRevision": "rankings-display-names-v1",
+  "asOf": "2026-12-02",
+  "note": "Public display names for Rankings cards and school headings when a school's own site uses a shorter institution name than the IPEDS INSTNM. The IPEDS name stays in the data and as a tooltip. Names are never shortened automatically from suffixes such as “-Main Campus” or “-Global Campus”; each entry is sourced from the school's own site, and units whose official site keeps a distinctive campus or modality name are left unchanged.",
+  "entries": [
+    {
+      "id": "university-of-phoenix",
+      "displayName": "University of Phoenix",
+      "ipedsName": "University of Phoenix-Arizona",
+      "source": {
+        "id": "phoenix-homepage-display-name-2026-12-02",
+        "url": "https://www.phoenix.edu/",
+        "title": "University of Phoenix homepage: official public name",
+        "quote": "University of Phoenix",
+        "checkedOn": "2026-12-02",
+        "capture": "content/source-captures/7c694d4ec275755d.txt",
+        "sha256": "7c694d4ec275755dee1e56bad2a93ffdae02236819c13326a06df2f0a16de3e4",
+        "recheckBy": "2027-03-02"
+      }
+    },
+    {
+      "id": "herzing",
+      "displayName": "Herzing University",
+      "ipedsName": "Herzing University-Madison",
+      "source": {
+        "id": "herzing-homepage-display-name-2026-12-02",
+        "url": "https://www.herzing.edu/",
+        "title": "Herzing University homepage: official public name",
+        "quote": "Herzing University",
+        "checkedOn": "2026-12-02",
+        "capture": "content/source-captures/d78c38bd82383c17.txt",
+        "sha256": "d78c38bd82383c17cdec890da3d55b418062326133963a96c1621fb53bdc1291",
+        "recheckBy": "2027-03-02"
+      }
+    },
+    {
+      "id": "strayer",
+      "displayName": "Strayer University",
+      "ipedsName": "Strayer University-Global Region",
+      "source": {
+        "id": "strayer-homepage-display-name-2026-12-02",
+        "url": "https://www.strayer.edu/",
+        "title": "Strayer University homepage: official public name",
+        "quote": "Strayer University",
+        "checkedOn": "2026-12-02",
+        "capture": "content/source-captures/ef75d683df5ebf28.txt",
+        "sha256": "ef75d683df5ebf28b3f9cf100b0fa5b506dac07ff3cb93f188745593c17c92b0",
+        "recheckBy": "2027-03-02"
+      }
+    },
+    {
+      "id": "ipeds-454227",
+      "displayName": "Chamberlain University",
+      "ipedsName": "Chamberlain University-Illinois",
+      "source": {
+        "id": "chamberlain-homepage-display-name-2026-12-02",
+        "url": "https://www.chamberlain.edu/",
+        "title": "Chamberlain University homepage: official public name",
+        "quote": "Chamberlain University",
+        "checkedOn": "2026-12-02",
+        "capture": "content/source-captures/d470de6128e3cc14.txt",
+        "sha256": "d470de6128e3cc14021df7656605b97ea0c0a884bc3a1346973fa231e5a23e97",
+        "recheckBy": "2027-03-02"
+      }
+    }
+  ],
+  "reviewedUnchanged": [
+    {
+      "id": "asu",
+      "ipedsName": "Arizona State University Campus Immersion",
+      "reason": "A second listed unit, Arizona State University Digital Immersion, would share the same public name if both were shortened to “Arizona State University.” The IPEDS names keep the two cards distinct."
+    },
+    {
+      "id": "ipeds-483124",
+      "ipedsName": "Arizona State University Digital Immersion",
+      "reason": "Kept distinct from Arizona State University Campus Immersion, which is a separate listed unit."
+    },
+    {
+      "id": "ipeds-426314",
+      "ipedsName": "Embry-Riddle Aeronautical University-Worldwide",
+      "url": "https://worldwide.erau.edu/",
+      "reason": "The unit’s own site brands this campus as the Worldwide & Online Campus, so the Worldwide identifier is part of the public name."
+    },
+    {
+      "id": "ipeds-488679",
+      "ipedsName": "Indiana Wesleyan University-National & Global",
+      "reason": "National & Global is the official name of this unit, not only an IPEDS reporting suffix; shortening it to “Indiana Wesleyan University” would mix it with the residential university."
+    },
+    {
+      "id": "ipeds-126827",
+      "ipedsName": "Colorado Technical University-Colorado Springs",
+      "url": "https://www.coloradotech.edu/Colorado-Springs",
+      "reason": "The unit’s listed page uses “Colorado Technical University at Colorado Springs,” so the location is part of that page’s public name."
+    },
+    {
+      "id": "uagc",
+      "ipedsName": "The University of Arizona Global Campus",
+      "reason": "“Global Campus” is the official institution name, not a suffix to drop."
+    },
+    {
+      "id": "umgc",
+      "ipedsName": "University of Maryland Global Campus",
+      "reason": "“Global Campus” is the official institution name, not a suffix to drop."
+    },
+    {
+      "id": "ipeds-459727",
+      "ipedsName": "Touro University Worldwide",
+      "reason": "“Worldwide” is the official institution name of this unit, not a suffix to drop."
+    }
+  ]
+}

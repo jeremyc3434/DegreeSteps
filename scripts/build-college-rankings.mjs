@@ -4,6 +4,7 @@ import crypto from 'node:crypto';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import {browserSourceUrl} from './browser-source-url.mjs';
+import {loadAccreditation} from './accreditation-links.mjs';
 const require=createRequire(import.meta.url);
 const engine=require('../dist/rankings-engine.js');
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
@@ -25,6 +26,35 @@ const aliases={
 // aius.education; the AIUS Consumer Information Guide on aius.education points students to the AIU catalog “@AIUniv.edu”, so
 // AIU's own catalog site counts as the school's domain for quoted transfer limits. Nothing else is relaxed.
 const reviewedSchoolDomains={'ipeds-445027':{domains:['aiuniv.edu'],basis:'AIUS Consumer Information Guide (aius.education) names the AIU catalog at AIUniv.edu.'}};
+const REPORTED_CAMPUS_LABEL='Not all programs fully online (2025)';
+const REPORTED_CAMPUS_NOTE='The institution reported to IPEDS (DISTNCED) that not all of its programs are offered completely through distance education. That is not confirmation of a named teaching campus, a residential experience, or campus availability for any selected degree.';
+function applyDisplayNames(schools,sharedSources){
+ const catalog=read('content/rankings/display-names/display-names.json');
+ const quotes=new Map();
+ for(const entry of list(catalog.entries)){
+  if(!entry||!entry.id||!entry.displayName||!entry.ipedsName||!entry.source?.url||!entry.source.quote||!entry.source.capture||!entry.source.sha256)throw new Error('Display-name entries need an id, public name, IPEDS name and a sourced capture.');
+  if(entry.displayName===entry.ipedsName)throw new Error(`Display name for ${entry.id} is identical to the IPEDS name.`);
+  const text=fs.readFileSync(path.join(root,entry.source.capture),'utf8');
+  const digest=hash(text);
+  if(digest!==entry.source.sha256)throw new Error(`Display-name capture hash mismatch for ${entry.id}.`);
+  if(!text.includes(entry.source.quote))throw new Error(`Display-name quote is not in the retained capture for ${entry.id}.`);
+  const school=schools.find(s=>s.id===entry.id);
+  if(!school)throw new Error(`Display-name entry ${entry.id} is not in the published rankings set.`);
+  if(school.name!==entry.ipedsName)throw new Error(`Display-name IPEDS name for ${entry.id} does not match the directory name.`);
+  school.displayName=entry.displayName;
+  school.ipedsName=school.name;
+  const sid=addSource(school,entry.source,entry.source.checkedOn);
+  if(sid){school.displayNameSourceIds=uniq([sid]);if(!sharedSources.some(x=>x.id===sid))sharedSources.push(school.sources.find(x=>x.id===sid));}
+  school.aliases=uniq([...list(school.aliases),entry.displayName]);
+  quotes.set(entry.id,entry.displayName);
+ }
+ return quotes;
+}
+function applyReportedCampusLabels(schools){
+ for(const school of schools){
+  if(school.campus?.status==='reported')school.campus={...school.campus,label:REPORTED_CAMPUS_LABEL,note:REPORTED_CAMPUS_NOTE,inputFields:uniq([...list(school.campus.inputFields),'DISTNCED'])};
+ }
+}
 function shortId(s){return String(s.id||s.name).replace(/[^a-z0-9]+/gi,'-').replace(/^-|-$/g,'').toLowerCase();}
 function newSchool(id,name){return{id,name,aliases:[],status:'qualified-degree-institution',state:null,city:null,levels:[],modalities:[],programScopes:[],website:null,tuition:null,campus:{status:'unknown',label:'Teaching campus not yet documented',sourceIds:[]},athletics:{status:'unknown',label:'Varsity athletics not yet documented',sourceIds:[]},military:{badges:[],facts:[]},facts:[],sourceIds:[],sources:[],actions:{readyTemplates:0,startingPlans:0,href:`school.html?school=${encodeURIComponent(id)}`}};}
 function rootDomain(value){try{return new URL(value).hostname.toLowerCase().split('.').slice(-2).join('.');}catch{return null;}}
@@ -57,7 +87,7 @@ export function buildCollegeRankings(){
  const campuses=read('dist/data/campus-facts.json');
  const registry=read('dist/data/academic-registry.json');
  const starters=read('dist/data/plan-starters.json');
- const accreditation=read('content/rankings/accreditation/accreditation.json',true);
+ const accreditation=loadAccreditation(root,file=>read(file));
  const publication=read('dist/data/publication-index.json');
  const baseline=read('dist/data/requirements-baselines.json');
  inputFingerprints['scripts/build-college-rankings.mjs']=hash(fs.readFileSync(fileURLToPath(import.meta.url)));
@@ -213,6 +243,8 @@ export function buildCollegeRankings(){
  const explainedCandidates={};for(const c of excludedCandidates){const e=identityExplanations.get(c.id);if(e)explainedCandidates[e.disposition]=(explainedCandidates[e.disposition]||0)+1;}
  const researchCandidatesAwaitingIdentity=excludedCandidates.length;excludedCandidates.splice(0,excludedCandidates.length);
  const curation={active:true,version:'relevant-opportunities-v1',researchUniverseInstitutions,publishedInstitutions:schools.length,providerLeadOnly:schools.filter(s=>s.relevance.providerLeadOnly).length,researchCandidatesAwaitingIdentity,researchCandidatesExplained:explainedCandidates,criteria:'Positive regional institutional-accreditation evidence and an exact national identity, plus reviewed receiving-institution transfer/prior-learning policy, a documented self-paced/competency format, or a current provider-published partner research lead. Historical HFCC-only entries and unresolved institution-name/branch ambiguities do not qualify. No numerical quota, tuition cutoff or plan-availability gate is used.',leadPolicy:'A provider directory entry is a research lead, not receiving-school acceptance, an exact program agreement or a verified course placement.'};
+ applyDisplayNames(schools,sharedSources);
+ applyReportedCampusLabels(schools);
  schools.sort((a,b)=>a.name.localeCompare(b.name)||a.id.localeCompare(b.id));
  const methodology={title:'Provisional transfer and completion opportunity assessments',weights:engine.weights,militaryWeights:engine.militaryWeights,unknownPrior:50,scoreType:'Preliminary planning assessment; not an academic-quality or reputation ranking',unknowns:'Unknown dimensions contribute an explicit neutral 50/100 prior. Fixed weights are never redistributed. The score interval replaces each unknown with 0–100; it is a sensitivity bound, not a statistical confidence interval.',coverage:'Sum of fixed weights with comparable documented inputs. Limited: under45%; developing:45–74%; strong:75%+. Limited-evidence entries have no ordinal rank.',cohorts:'Filter degree level and format before comparing. All-level discovery groups institutions by their primary cohort (bachelor if offered, otherwise associate, otherwise graduate); its scores are ordered within those groups, not across them. The same historical institution-wide undergraduate annual tuition benchmark is retained across school-level format filters; it is never presented as an online-specific, graduate or selected-program price. Program prices may differ. Online/campus filters surface school-level opportunities. An institution-wide options label does not establish the selected degree format; verified degree-level program scope is displayed separately. Addresses and administrative offices do not establish a teaching campus.',tuition:'Historical IPEDS published annual undergraduate tuition plus required fees. A fixed $5,000–$45,000 range sets the 100–0 cost rubric. No degree price is imputed; aid, housing, program charges and student residency can change actual costs.',transfer:'Comparable reviewed overall percentages or a documented semester-credit ceiling against a fixed120-credit planning reference; no promise that credits satisfy a particular degree. Source-category, residency and upper-level limits still apply.',acceleration:'100 for a documented self-paced/competency option;40 for documented scheduled courses in the reviewed cohort. Format opportunity does not promise a finish date.',flexibility:'100 for a documented online route;80 for a hybrid route;60 for a documented campus route in the same degree cohort. Unknown delivery stays unknown.',recognition:'Recognition and outcomes is currently unscored and uses the explicit neutral prior. Institutional accreditation, varsity sports and office locations are not prestige scores.',campus:'Reported campus study means the institution selected No for all programs being completely via distance education (IC2025 DISTNCED=2). It is a preliminary in-person opportunity signal, not verification of a named teaching campus, housing, residence or selected-degree campus access. Reported and locally documented campus signals share the same secondary tie rule; source confidence stays visible.',military:'A separate provisional military-support view uses only documented military-credit policy(30), dedicated contact(25), veteran organization(15), Yellow Ribbon participation(15), and military tuition benefit(15). Generic VA benefit acceptance is not a support rating. Unknown or missing military inputs remain unknown.',ordering:'Core integer score descending; reported or documented campus study then campus-plus-varsity athletics break ties inside the same integer score band. Name and stableID complete ties. Ready templates and starting plans are action metadata only.',selection:curation.criteria,providerLeads:curation.leadPolicy,scope:'A curated set of relevant transfer, prior-learning and accelerated-study opportunities, using historical institutional facts plus dated policy and program evidence. A listing is not admission, program availability in your state, credit approval or a completed academic plan.',nationalSource:national.scope||national.methodology||'See linked official IPEDS source tables.'};
  // Publish the reviewed official-domain exceptions with their basis so any reader can audit them.
