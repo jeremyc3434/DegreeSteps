@@ -843,6 +843,182 @@
      "basis": "Virginia residents must complete at least 55 credits through Walden."
     }
    ]
+  },
+  {
+   "schoolId": "franklin",
+   "source": {
+    "id": "franklin-transfer-credit-policy-2026-12",
+    "url": "https://www.franklin.edu/about-us/policy-information/transfer-credit-policy-procedures",
+    "title": "Franklin University — Transfer Credit Policy & Procedures",
+    "capture": "content/source-captures/dadd257864f5fb82.txt",
+    "sourceType": "policy-page",
+    "edition": "Franklin University transfer credit policy page (web), accessed 2026-12-01; bachelor’s degrees total 124 credits per franklin.edu program pages (capture aba709e371e6c06e)",
+    "sha256": "dadd257864f5fb82dc8e3e5fc54560bac7f37b57e3246be09170a19f1a2313b6",
+    "accessedOn": "2026-12-01",
+    "recheckBy": "2027-03-01"
+   },
+   "checkedOn": "2026-12-01",
+   "limits": [
+    {
+     "levels": [
+      "bachelor"
+     ],
+     "modalities": [
+      "online",
+      "campus",
+      "hybrid"
+     ],
+     "creditSystem": "semester",
+     "scored": true,
+     "state": "published",
+     "id": "bachelor-overall",
+     "credits": 94,
+     "degreeCredits": 124,
+     "label": "Up to 94 of 124 semester credits toward a bachelor’s degree",
+     "quote": "students must complete 30 semester hours of residency at Franklin, but the transfer student may transfer in as many as 94 semester hours of coursework.",
+     "basis": "At least 30 semester hours must be completed at Franklin; proficiency-exam and portfolio credit do not reduce the residency requirement."
+    }
+   ]
+  },
+  {
+   "schoolId": "national-university",
+   "source": {
+    "id": "national-university-transfer-credit-policy",
+    "url": "https://www.nu.edu/wp-content/uploads/2023/03/Transfer-Credit-Policy.pdf",
+    "title": "National University — Transfer Credit Policy (PDF)",
+    "capture": "content/source-captures/d0f5c97ef578ab59.txt",
+    "sourceType": "policy-page",
+    "edition": "National University Transfer Credit Policy PDF (posted 2023-03; still published on nu.edu), accessed 2026-12-01; General Catalog 88 bachelor’s programs require at least 180 quarter units with 45 in residence",
+    "documentSha256": "12527c1cddc04cd7caeab9f9adbb31ce90da6b28f65d95418380657cf6e2dde7",
+    "recheckBy": "2027-01-15",
+    "sha256": "d0f5c97ef578ab598d3388df2b40703be24b4a688a789f55f354986add1fd476",
+    "accessedOn": "2026-12-01"
+   },
+   "checkedOn": "2026-12-01",
+   "limits": [
+    {
+     "levels": [
+      "bachelor"
+     ],
+     "modalities": [
+      "online",
+      "campus",
+      "hybrid"
+     ],
+     "creditSystem": "quarter",
+     "scored": true,
+     "state": "published",
+     "id": "bachelor-overall",
+     "credits": 135,
+     "degreeCredits": 180,
+     "label": "Up to 135 of 180 quarter units toward a bachelor’s degree",
+     "quote": "Do not exceed a maximum of 90 lower and upper division semester credits or 135 lower and upper division quarter credits unless programmatic accreditation requires otherwise.",
+     "basis": "Category caps apply inside the 135 (for example lower-division and vocational credit). The policy PDF is dated 2023; recheck against the current catalog."
+    }
+   ]
+  },
+  {
+   "schoolId": "ipeds-488846",
+   "source": {
+    "id": "uopeople-catalog-transfer-students-2026-27",
+    "url": "https://catalog.uopeople.edu/ug_term1_item/undergraduate-admissions/transfer-students",
+    "title": "University of the People Undergraduate Catalog — transfer students",
+    "capture": "content/source-captures/03069030c0a4b435.txt",
+    "sourceType": "catalog",
+    "edition": "UoPeople Undergraduate Catalog AY2026-2027 (web), accessed 2026-12-01; bachelor’s degrees require 120 credits (122 in Health Science) per catalog degree requirements (capture 393b2cb0b889a4ca)",
+    "sha256": "03069030c0a4b435bb436cc3dca99c40741e9770e99a5432c823cb1249895d88",
+    "accessedOn": "2026-12-01",
+    "recheckBy": "2027-03-01"
+   },
+   "checkedOn": "2026-12-01",
+   "limits": [
+    {
+     "levels": [
+      "bachelor"
+     ],
+     "modalities": [
+      "online"
+     ],
+     "creditSystem": "semester",
+     "scored": true,
+     "state": "published",
+     "id": "bachelor-standard-50",
+     "percent": 50,
+     "label": "Normally up to 50% of a bachelor’s degree (up to 90 credits only by exception)",
+     "quote": "UoPeople may award 50 percent of the credits required for an undergraduate degree program (exceptions may be made in special cases to a maximum of 75 percent).",
+     "basis": "The catalog’s 90-credit bachelor’s maximum is the exception ceiling; the standard award of 50% is what the rating uses."
+    }
+   ]
+  },
+  {
+   "schoolId": "ipeds-449889",
+   "source": {
+    "id": "ace-ba-education-studies-transfer-2026-12",
+    "url": "https://ace.edu/degree-programs/bachelors-degrees/bachelors-education/bachelor-of-arts-in-education-studies/",
+    "title": "American College of Education — B.A. in Education Studies (bachelor’s completion transfer rules)",
+    "capture": "content/source-captures/5550fb39567f3403.txt",
+    "sourceType": "policy-page",
+    "edition": "ace.edu program page (web), accessed 2026-12-01. ACE’s catalog site blocks automated retrieval.",
+    "sha256": "5550fb39567f3403860c3c4e0addadf16250545890da5d6f2beccfa3dd5412e3",
+    "accessedOn": "2026-12-01",
+    "recheckBy": "2027-03-01"
+   },
+   "checkedOn": "2026-12-01",
+   "limits": [
+    {
+     "levels": [
+      "bachelor"
+     ],
+     "modalities": [
+      "online"
+     ],
+     "creditSystem": "semester",
+     "scored": true,
+     "state": "published",
+     "id": "bachelor-completion-90",
+     "credits": 90,
+     "degreeCredits": 120,
+     "label": "Up to 90 of 120 credits in ACE bachelor’s-completion programs (60 needed to be admitted)",
+     "quote": "ACE allows a maximum of 90 credits for transfer consideration",
+     "basis": "All ACE undergraduate programs are degree-completion programs requiring an associate degree or at least 60 credits to be admitted; the 120 total is 90 transfer plus the 30-credit ACE program."
+    }
+   ]
+  },
+  {
+   "schoolId": "ipeds-155061",
+   "source": {
+    "id": "fhsu-transfer-admissions-2026-12",
+    "url": "https://www.fhsu.edu/admissions/admissions-application/transfer-returning",
+    "title": "Fort Hays State University — transfer students (how many credits transfer)",
+    "capture": "content/source-captures/106e9925b957b14d.txt",
+    "sourceType": "policy-page",
+    "edition": "fhsu.edu transfer admissions page (web), accessed 2026-12-01; bachelor’s degrees require 120 credit hours (FHSU catalog 2026–27; catalog.fhsu.edu blocks automated retrieval). Residency: at least 30 credits (registrar policy page, capture c8e9035f9f773f2d)",
+    "sha256": "106e9925b957b14d09dfef240eb034b99a9508badeb4278aab64a5b3343eb8f7",
+    "accessedOn": "2026-12-01",
+    "recheckBy": "2027-03-01"
+   },
+   "checkedOn": "2026-12-01",
+   "limits": [
+    {
+     "levels": [
+      "bachelor"
+     ],
+     "modalities": [
+      "online",
+      "campus",
+      "hybrid"
+     ],
+     "creditSystem": "semester",
+     "scored": true,
+     "state": "published",
+     "id": "bachelor-overall",
+     "credits": 90,
+     "degreeCredits": 120,
+     "label": "Up to 90 of 120 credit hours toward a bachelor’s degree",
+     "quote": "Up to 90 credit hours can be applied to a degree program",
+     "basis": "At least 30 credit hours must be completed at FHSU (FHSU Online counts)."
+    }
+   ]
   }
  ],
  "programQuoteOverrides": [
