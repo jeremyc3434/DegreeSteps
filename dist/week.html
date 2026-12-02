@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="same-origin">
+  <title>This week | DegreeSteps</title>
+  <link rel="stylesheet" href="/app-shell.css"><link rel="stylesheet" href="/week.css">
+  <script src="/course-assessment.js" defer></script><script src="/planner.js" defer></script><script src="/provider-registry.js" defer></script><script src="/guide-engine.js" defer></script><script src="/sheet-state.js" defer></script><script src="/journey-engine.js" defer></script><script src="/program-catalog.js" defer></script><script src="/plan-starter.js" defer></script><script src="/audit-curriculum.js" defer></script><script src="/course-plan-view.js" defer></script><script src="/pace-engine.js" defer></script>
+  <script src="/account-client.js" defer></script><script src="/site-header.js" defer></script><script src="/app-shell.js" defer></script><script src="/week.js" defer></script>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" type="image/vnd.microsoft.icon"><link rel="icon" href="/favicon-96x96.png" sizes="96x96" type="image/png"><link rel="icon" href="/favicon.svg" sizes="any" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180"><link rel="stylesheet" href="/ds-tokens.css"><link rel="stylesheet" href="/brand.css"><link rel="stylesheet" href="/experience.css"><link rel="stylesheet" href="/ds-components.css"><link rel="stylesheet" href="/workspace-design.css"><link rel="stylesheet" href="/ds-overlays.css"><script src="/growth-metrics.js" defer></script></head>
+<body class="week-page ds-experience ds-workspace-page">
+<a class="skip-link" href="#week-main">Skip to this week</a>
+<main id="week-main" class="week-main" aria-labelledby="week-title">
+  <header class="week-header"><h1 id="week-title">This week</h1><p id="week-range" class="week-range"></p></header>
+  <p id="week-status" class="week-notice" role="status" aria-live="polite">Opening your plan…</p>
+  <div id="week-error" class="week-notice week-notice-error" role="alert" hidden></div>
+
+  <section id="week-noplan" class="week-card" hidden aria-labelledby="week-noplan-title">
+    <h2 id="week-noplan-title">Build your plan first</h2>
+    <p>Your weekly targets come from your degree plan. It takes about 5 minutes.</p>
+    <div class="week-actions"><a class="ds-btn ds-btn-primary" href="start.html">Build my plan</a></div>
+  </section>
+
+  <section id="week-setup" class="week-card" hidden aria-labelledby="week-setup-title">
+    <h2 id="week-setup-title">Set your weekly pace</h2>
+    <p class="week-small" id="week-setup-plan"></p>
+    <form id="week-setup-form" novalidate>
+      <label for="week-hours">Study hours a week</label>
+      <input id="week-hours" name="hours" type="number" inputmode="numeric" min="1" max="80" step="1" required>
+      <fieldset class="week-format"><legend>How your school runs courses</legend>
+        <label><input type="radio" name="format" value="term" checked> Terms with set dates</label>
+        <label><input type="radio" name="format" value="self-paced"> Self-paced or competency-based</label>
+      </fieldset>
+      <div class="week-term-fields">
+        <div><label for="week-term-start">Current term start <span class="week-optional">(optional)</span></label><input id="week-term-start" name="termStart" type="date"></div>
+        <div><label for="week-term-weeks">Term length in weeks <span class="week-optional">(with a start date)</span></label><input id="week-term-weeks" name="termWeeks" type="number" inputmode="numeric" min="1" max="52" step="1"></div>
+      </div>
+      <label for="week-goal">Goal finish date <span class="week-optional">(optional)</span></label>
+      <input id="week-goal" name="goalDate" type="date">
+      <p id="week-setup-error" class="week-form-error" role="alert" hidden></p>
+      <div class="week-actions"><button type="submit" class="ds-btn ds-btn-primary">Show my week</button><button type="button" id="week-setup-cancel" class="week-link" hidden>Cancel</button></div>
+    </form>
+  </section>
+
+  <div id="week-view" hidden>
+    <section id="week-state" class="week-card week-state" aria-live="polite"></section>
+    <section id="week-courses" class="week-card" aria-labelledby="week-courses-title"></section>
+    <div class="week-actions week-primary-row" id="week-primary"></div>
+    <section id="week-replan" class="week-card" hidden aria-labelledby="week-replan-title"></section>
+    <details class="week-more" id="week-next"><summary>Coming up in your plan</summary><div id="week-next-list"></div></details>
+    <p class="week-foot week-small">Hours and dates are planning estimates from the hours you enter, about 45 hours of work per semester credit (30 per quarter credit). Your school’s calendar and your course progress decide your real pace. <button type="button" id="week-edit" class="week-link">Change my pace</button></p>
+  </div>
+</main>
+<noscript><p class="week-notice">Enable JavaScript to see your weekly plan. You can still <a href="/plan.html">open My plan</a>.</p></noscript>
+</body>
+</html>
