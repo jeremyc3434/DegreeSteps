@@ -34,3 +34,5 @@
 @media (max-width:560px){.doctoral-col-detail{display:none}.doctoral-table td{white-space:nowrap}.doctoral-fact{grid-template-columns:1fr;gap:.2rem}.doctoral-state{margin-left:0;margin-top:.3rem}}
 .doctoral-row-default{background:var(--ds-soft-blue,#eef2ff)}
 .doctoral-table td{white-space:nowrap}
+.doctoral-table th .doctoral-pace-note{font-size:.85rem;margin-top:.15rem;white-space:normal;max-width:34rem}
+.doctoral-table td .doctoral-cap-total{font-weight:400;font-size:.82rem;color:var(--ds-muted,#4a5568)}
