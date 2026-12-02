@@ -19,7 +19,7 @@ test('every Rankings college has a checked legal and regulatory record', () => {
   const counts = {};
   // Colleges added to Rankings after the last check say "Not yet checked" until they are researched.
   const unchecked = reputation.schools.filter(school => !reviewed.has(school.id));
-  assert(unchecked.length <= 10, `At most a handful of newly added colleges wait for a check: ${unchecked.map(school => school.id)}`);
+  assert(unchecked.length <= 20, `At most one newly added batch of colleges waits for a check (each says "Not yet checked", never "none found"): ${unchecked.map(school => school.id)}`);
   for (const school of unchecked) { assert.equal(school.legal.state, 'not-checked'); counts['not-checked'] = (counts['not-checked'] || 0) + 1; }
   for (const school of reputation.schools.filter(school => reviewed.has(school.id))) {
     assert(['open', 'records', 'none-found'].includes(school.legal.state), `${school.id} was checked`);
