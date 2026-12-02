@@ -429,6 +429,19 @@
     if(entry.tier!=='confirmation'||!Array.isArray(entry.questions))return [];
     return entry.questions.slice(0,12).filter(question=>typeof question==='string'&&question.trim()).map(question=>{const value=bounded(question,400).replace(/^ask the school:\s*/i,'');return value.charAt(0).toUpperCase()+value.slice(1);}).filter(Boolean);
   }
+  /** What a student reads first on a plan that needs school confirmation: one line, then the detail behind a disclosure.
+   * Built only from the plan's own open questions, so nothing is added or dropped. options: {school}. Returns null when nothing is open.
+   * Handbook rows quoted by a disclosed source conflict ("Handbook rule, <when> (<n> <unit> credits): “quote”") are split out with their units. */
+  function schoolNotice(index,routeId,options={}){
+    const questions=schoolQuestions(index,routeId);if(!questions.length)return null;
+    const entry=object(object(object(index).plans)[text(routeId)]),school=bounded(text(options.school),120)||'The school';
+    const rows=[],asks=[];
+    for(const question of questions){const match=question.match(/^Handbook rule, (.+?) \((\d+(?:\.\d+)?) (quarter|semester) credits\): “([\s\S]*)”$/);if(match)rows.push({label:match[1],credits:Number(match[2]),unit:match[3],quote:match[4]});else asks.push(question);}
+    const conflict=entry.disclosedConflict===true&&rows.length===2;
+    const lead=conflict?school+' lists two transfer rules for this program. Ask which one applies to you before you count transfer credit.':'Some rules for this program aren’t confirmed in '+(options.school?school+'’s':'the school’s')+' published policy. Ask before you pay for courses.';
+    const short=school.replace(/ (University|College)$/,'');
+    return {lead,conflict,rows,asks,detailsLabel:conflict?'See '+short+'’s handbook rules':'See the '+(questions.length===1?'question':questions.length+' questions')+' to ask',count:questions.length};
+  }
   /** A short email a student can send the school, in their own voice, built from the plan's open questions.
    * At most three plain questions; checks the student does with a provider (enrollment terms) are left out.
    * options: {title, school, format, courses:[course titles]} — all optional. Returns null when nothing is open. */
@@ -439,7 +452,8 @@
     'Liberty University':{online:{email:'luotransfer@liberty.edu',office:'Liberty University Online transfer evaluators',source:'https://liberty.edu/online/transfer-students'},campus:{email:'undergradtransfer@liberty.edu',office:'Liberty University transfer evaluations',source:'https://www.liberty.edu/registrar/transferring-courses/consultations'}},
     'Excelsior University':{email:'admissions@excelsior.edu',office:'Excelsior University admissions',source:'https://www.excelsior.edu/start-with-more-credit/'},
     'Thomas Edison State University':{email:'registrar@tesu.edu',office:'TESU Office of the Registrar, Director of Transfer Evaluations',source:'https://tesu.smartcatalogiq.com/current/undergraduate-catalog/methods-of-learning-and-earning-credit/transfer-credit/'},
-    'University of Phoenix':{email:'',office:'University of Phoenix enrollment',source:'https://www.phoenix.edu/about/contact-us.html',contactPage:'https://www.phoenix.edu/request/email-us'}
+    'University of Phoenix':{email:'',office:'University of Phoenix enrollment',source:'https://www.phoenix.edu/about/contact-us.html',contactPage:'https://www.phoenix.edu/request/email-us'},
+    'Walden University':{email:'',office:'Walden University Enrollment Specialists',source:'https://www.waldenu.edu/admissions/transfer-of-credit',contactPage:'https://www.waldenu.edu/contact-us'}
   });
   /** The school's published transfer contact for a plan, or null. options: {school, modalities}. */
   function schoolTransferContact(options={}){
@@ -495,5 +509,5 @@
     let changed=false;const pathways=catalog.pathways.map(route=>{const entry=route&&Object.hasOwn(plans,route.id)?object(plans[route.id]):{},subjects=entry.subjects;if(!Array.isArray(subjects)||!subjects.every(id=>typeof id==='string')||JSON.stringify(route.subjects)===JSON.stringify(subjects))return route;changed=true;return {...route,subjects:[...subjects]};});
     return changed?{...catalog,pathways}:catalog;
   }
-  return Object.freeze({schoolEmail,schoolTransferContact,initialize,selectPathway,savedTarget,targetMatches,targetRoute,restoreTarget,scenario,setCourse,setNote,slotChoice,setSlotChoice,recordProgress,correctProgress,assignLearning,updateLearning,parseCSV,mergeLearning,exportCSV,publicPlan,compareBaseline,catalogYear,programCatalog,creditUnit,routeCreditDifference,residencyAlternative,schoolQuestions,subjectChoices,attachRouteSubjects});
+  return Object.freeze({schoolEmail,schoolTransferContact,initialize,selectPathway,savedTarget,targetMatches,targetRoute,restoreTarget,scenario,setCourse,setNote,slotChoice,setSlotChoice,recordProgress,correctProgress,assignLearning,updateLearning,parseCSV,mergeLearning,exportCSV,publicPlan,compareBaseline,catalogYear,programCatalog,creditUnit,routeCreditDifference,residencyAlternative,schoolQuestions,schoolNotice,subjectChoices,attachRouteSubjects});
 }));

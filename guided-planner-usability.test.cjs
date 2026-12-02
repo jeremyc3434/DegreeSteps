@@ -129,7 +129,7 @@ test('a chosen degree skips the goal question and keeps the saved goal',async()=
 });
 test('an existing private unfinished plan retains its research questions',()=>{
  const f=portal({publicationReady:false});f.api.choose();const html=f.api.check(f.d.route);
- assert.match(html,/Before you pay for courses, ask the school:/);
+ assert.match(html,/<h3>Confirm with the school first<\/h3>/);assert.match(html,/Ask before you pay for courses\./,'one line says what to do');assert.match(html,/<details class="portal-school-details"><summary>See the 2 questions to ask<\/summary>/,'the questions stay one tap away');
  assert.match(html,/<li>Is there a time limit on how old transfer credit can be\?<\/li>/,'the repeated "Ask the school:" prefix is removed');
  assert.match(html,/<li>Ask the school to confirm 2 proposed course matches/);
  assert.equal(f.api.check({id:'other'}),'','reviewed plans show no confirmation box');
@@ -140,7 +140,7 @@ test('the finding status becomes a result summary once results render',()=>{
  const html=f.api.results();f.api.notice();
  assert.equal(f.node('portal-notice').textContent,'Found 1 course plan for your choices.');
  // A stale confirmation label cannot downgrade a publication-ready result.
- assert.doesNotMatch(html,/portal-tier-confirm">Needs school confirmation/);assert.doesNotMatch(html,/Before you pay for courses \(2\)/);assert.match(html,/Reviewed plan/);
+ assert.doesNotMatch(html,/portal-tier-confirm">Needs school confirmation/);assert.doesNotMatch(html,/Confirm with the school first/);assert.match(html,/Reviewed plan/);
  state.journey.step='prior';f.api.set(state);f.api.notice();assert.equal(f.node('portal-notice').textContent,'','leaving results clears the summary');
 });
 

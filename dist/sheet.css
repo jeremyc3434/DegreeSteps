@@ -494,10 +494,19 @@ body.course-plan-page #sheet-school-check { padding: 0; margin: 0 0 18px; }
 .portal-tier-confirm { background: #fff4e5; color: #8a4b0f; }
 
 /* Student's own email to the school, from the open questions */
+.sheet-school-lead{margin:0 0 2px;font-size:16px;line-height:1.5;font-weight:600;color:#3f3217}
+.sheet-school-details{margin-top:12px;padding-top:4px;border-top:1px solid #eaddc4}
+.sheet-school-details>summary{display:flex;align-items:center;min-height:44px;cursor:pointer;font-size:14px;font-weight:600;color:#5a3e12}
+.sheet-school-details>summary:focus-visible{outline:3px solid #b7791f;outline-offset:2px}
+.sheet-school-details ul{margin:0 0 10px}
+.sheet-school-rules{list-style:none;padding-left:0!important}
+.sheet-school-rules li{margin:0 0 10px}
+.sheet-school-rules q{display:block;margin-top:2px;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
 .sheet-school-email{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:10px}
 .sheet-school-email .button{min-height:44px;display:inline-flex;align-items:center}
 .sheet-school-email-hint{flex-basis:100%;margin:0;font-size:.875rem;color:#5b6b82}
 .sheet-school-check .sheet-school-email a.button{color:#fff;text-decoration:none}
+.sheet-page .sheet-school-check .sheet-school-email .button:not(.ghost){color:#fff;border-color:transparent}
 .sheet-freshness { margin: 12px 0 0; padding: 8px 12px; border-left: 3px solid #c9d3e2; background: #f6f8fb; color: #5b6b80; font-size: 14px; line-height: 1.5; }
 .sheet-freshness[hidden] { display: none; }
 /* Open course slots: the student picks the course. */

@@ -37,7 +37,7 @@ async function targetsAtLeast44(p,selector){for(const box of await p.locator(sel
   }
   for(const viewport of VIEWPORTS){
     const label=viewport.width+'px';
-    // Worksheet: the contact button sits with the school questions, next to "Email the school these questions".
+    // Worksheet: the contact button sits with the school questions, below the notice's primary action.
     const p=await open(ON,'plan.html?editor=1',viewport);await p.locator('tr.sheet-row').first().waitFor();
     if(viewport.width<700){const fold=p.locator('[data-phone-fold="school"]');await fold.waitFor();await fold.click();}
     const trigger=p.locator('.sheet-school-check [data-lead-action="school-inquiry"]');await trigger.waitFor();

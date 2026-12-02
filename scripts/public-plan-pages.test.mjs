@@ -27,7 +27,7 @@ test('crawlable course tables contain every requirement once and keep shared ref
   const ids=[...html.matchAll(/data-requirement-ids="([^"]+)"/g)].flatMap(match=>match[1].split(' '));
   assert.equal(ids.length,plan.model.requirements.length);assert.equal(new Set(ids).size,ids.length);
   for(const requirement of plan.model.requirements)assert(ids.includes(requirement.id),requirement.id);
-  assert(html.includes('data-growth-plan="'+plan.id+'"'));assert(html.includes(plan.useHref));assert.match(html,/No account or transcript needed/);
+  assert(html.includes('data-growth-plan="'+plan.id+'"'));assert(html.includes(plan.useHref));assert.match(html,/Free, no account needed/);
   assert(!html.includes('data-growth-plan="'+plan.modelId+'"')||plan.modelId===plan.id);
   assert(!/\$334\b|guaranteed graduation|School confirmed/i.test(html));
  }
@@ -58,8 +58,8 @@ test('public plan prices use their actual selected courses with visible assumpti
   assert.equal(plan.estimate.available,true,plan.id);assert.equal(plan.estimate.costs.complete,false);
   assert.equal(plan.estimate.counts.totalUnits,plan.total);
   const html=renderPublicPlan(plan,plans);
-  assert.match(html,/Cost & timing/);assert.match(html,/Before aid/);assert.match(html,/Rates, pace assumptions &amp; exclusions|Rates, pace assumptions & exclusions/);
-  assert.match(html,/not a complete cost of attendance/);assert.match(html,/No account or transcript needed/);
+  assert.match(html,/Estimated cost and time/);assert.match(html,/Before aid/);assert.match(html,/Rates, pace assumptions &amp; exclusions|Rates, pace assumptions & exclusions/);
+  assert.match(html,/not a complete cost of attendance/);assert.match(html,/Free, no account needed/);
  }
 });
 
