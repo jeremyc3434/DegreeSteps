@@ -104,8 +104,13 @@ async function keyboardDialog(page, opener, dialog, check) {
   assert(await dialog.evaluate(element => element.contains(document.activeElement)), 'Keyboard focus moves into the dialog.');
   if (check) await check(dialog);
   await responsive(page, 'an open rankings dialog');
+  // The dialog's native close event is queued after Escape and restores focus to
+  // the opener a second time. Wait for it so the next step's typing cannot be
+  // redirected to the opener (the cause of an intermittent search('') timeout).
+  await dialog.evaluate(element => { element.dataset.testClosed = 'false'; element.addEventListener('close', () => { element.dataset.testClosed = 'true'; }, {once: true}); });
   await page.keyboard.press('Escape');
   await dialog.waitFor({state: 'hidden'});
+  await dialog.evaluate(element => new Promise(resolve => { if (element.dataset.testClosed === 'true') resolve(); else element.addEventListener('close', resolve, {once: true}); }));
   assert(await opener.evaluate(element => element === document.activeElement), 'Escape closes the dialog and restores its initiating control.');
 }
 
@@ -118,8 +123,16 @@ async function select(page, selector, value) {
 }
 
 async function search(page, query) {
-  if (await page.locator('#rankings-query').inputValue() === query) return;
-  await page.locator('#rankings-query').fill(query);
+  const input = page.locator('#rankings-query');
+  if (await input.inputValue() === query && (new URL(page.url()).searchParams.get('q') || '') === query) return;
+  // A fill('') once landed while focus was still returning from a closing dialog,
+  // leaving the old name in the field, so the URL could never clear. Confirm the
+  // student-visible field holds the query before waiting on results.
+  for (let attempt = 0; attempt < 3 && await input.inputValue() !== query; attempt++) {
+    await input.focus();
+    await input.fill(query);
+  }
+  assert.equal(await input.inputValue(), query, 'The college search field holds the typed query.');
   await page.waitForFunction(value => (new URL(location.href).searchParams.get('q') || '') === value, query);
 }
 
