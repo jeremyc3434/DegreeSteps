@@ -35,8 +35,8 @@
     const term=count=>termWord(pace.termLabel,pace.termMonths,count),units=count=>unitWord(pace.creditSystem,count);
     const realistic=choices.filter(item=>item.realistic&&finite(item.total)&&finite(item.university?.total)&&finite(item.outside?.months));
     const months=count=>number(count)+' month'+(count===1?'':'s');
-    const fastest=Math.max(...choices.map(item=>finite(item.fastestMonths)?item.fastestMonths:0));
-    const a=value.assumptions||{},assumed=finite(a.universityUnitsPerTermMin)&&finite(a.universityUnitsPerTermMax)&&value.counts?.remainingUniversityUnits>0?'<p class="plan-estimate-note">The range above assumes '+esc(range({min:a.universityUnitsPerTermMin,max:a.universityUnitsPerTermMax},number))+' '+esc(units(a.universityUnitsPerTermMax))+' per '+esc(term(1))+'. Pick a finish time to see the cost at other paces within this school’s limits.</p>':'';
+    const fastest=Math.max(...choices.map(item=>finite(item.fastestUniversityMonths)?item.fastestUniversityMonths:0));
+    const assumed='<p class="plan-estimate-note">Each choice is time enrolled at the university, where tuition is billed. Outside courses come first and are listed separately.</p>';
     const notes=[];
     if(pace.billing==='paid-term')notes.push(pace.termMonths===6?'A started term is billed in full: finishing 4 months into a 6-month term costs the same as finishing in 6.':'A started '+term(1)+' is billed in full, so finishing partway through one costs the same as using all of it.');
     if(pace.billing==='per-credit')notes.push('Tuition is charged per credit, so pace mostly changes how long you study and any per-term fees, not tuition.');
@@ -44,7 +44,9 @@
     if(subscriptions.length)notes.push(subscriptions.join(' and ')+(subscriptions.length===1?' bills':' bill')+' by the month, so finishing outside courses sooner costs less.');
     notes.push('Planning estimate, not a promise. Your real pace, start dates and course availability decide the timeline.');
     const notesHTML=notes.map(item=>'<p class="plan-estimate-note">'+esc(item)+'</p>').join('');
-    if(!realistic.length)return '<section class="plan-pace" aria-label="How fast will you go?"><h3 class="plan-pace-title">How fast will you go?</h3><p class="plan-pace-none">6, 12 and 18 months are not realistic at this school’s limits.</p>'+(fastest>0?'<p class="plan-estimate-note">At the fastest pace this estimate uses, the remaining work takes about '+esc(months(Math.ceil(fastest-.000001)))+'.</p>':'')+'</section>';
+    const time=pace.publishedTime,timeURL=time?safeURL(time.url):'';
+    const publishedHTML=time&&timeURL&&finite(time.months)?'<p class="plan-estimate-note plan-pace-published">'+esc((time.school||'This school')+(time.statistic==='median'?' reports a median of '+time.months+' months to finish a '+(time.level==='master'?'master’s':'bachelor’s')+' degree':' says '+(time.level==='master'?'master’s':'bachelor’s')+' students finish in '+time.months+' months'+(time.qualifier==='or-less'?' or less':'')+' on average')+' (whole degree, all graduates, not only transfer students). ')+'<a href="'+esc(timeURL)+'" target="_blank" rel="noopener noreferrer">Source</a>'+(time.accessedOn?' <span>checked '+esc(time.accessedOn)+'</span>':'')+'</p>':'';
+    if(!realistic.length)return '<section class="plan-pace" aria-label="How fast will you go?"><h3 class="plan-pace-title">How fast will you go?</h3><p class="plan-pace-none">6, 12 and 18 months at the university are not realistic at this school’s limits.</p>'+(fastest>0?'<p class="plan-estimate-note">At the highest load this estimate uses for this school, the university coursework takes about '+esc(months(Math.ceil(fastest-.000001)))+'.</p>':'')+publishedHTML+'</section>';
     const selected=choices.some(item=>item.months===pace.defaultMonths&&item.realistic)?pace.defaultMonths:realistic[0].months;
     const label=item=>item.complete===false?'Known charges':'Planning estimate';
     const inputs=choices.map(item=>'<input type="radio" class="plan-pace-input plan-pace-input-'+item.months+'" name="'+id+'" id="'+id+'-'+item.months+'" value="'+item.months+'"'+(item.months===selected?' checked':'')+'>').join('');
@@ -53,15 +55,15 @@
       let body;
       if(realistic.includes(item)){
         const u=item.university,o=item.outside,uni=u.terms>0?number(u.terms)+' '+term(u.terms)+' · '+(u.terms===1?'':'about ')+number(u.unitsPerTerm)+' '+units(u.unitsPerTerm)+(u.terms===1?'':' each'):'No university coursework left';
-        const outsideRow=o.months>0?'<div><dt>Outside courses<small>'+esc(months(o.months)+' · about '+number(o.coursesPerMonth)+' course'+(o.coursesPerMonth===1?'':'s')+' a month')+'</small></dt><dd>'+esc(finite(o.cost)?money(o.cost):'Not all included')+'</dd></div>':'';
-        body='<div class="plan-estimate-heading plan-pace-total"><span>'+esc(label(item))+' for '+esc(months(item.months))+'</span><strong>'+esc(money(item.total))+'</strong></div><dl class="plan-estimate-breakdown plan-pace-breakdown"><div><dt>University tuition &amp; fees<small>'+esc(uni)+'</small></dt><dd>'+esc(money(u.total))+'</dd></div>'+outsideRow+'</dl><p class="plan-estimate-note">Finishes in about '+esc(months(Math.round(item.elapsedMonths)))+(o.months>0&&u.terms>0?', with outside courses first':'')+(item.complete===false?'. Some outside course prices are not included':'')+'.</p>';
+        const outsideRow=o.months>0?'<div><dt>Outside courses first<small>'+esc(months(o.months)+' · about '+number(o.coursesPerMonth)+' course'+(o.coursesPerMonth===1?'':'s')+' a month')+'</small></dt><dd>'+esc(finite(o.cost)?money(o.cost):'Not all included')+'</dd></div>':'';
+        body='<div class="plan-estimate-heading plan-pace-total"><span>'+esc(label(item)+' · '+months(item.months)+' at the university')+'</span><strong>'+esc(money(item.total))+'</strong></div><dl class="plan-estimate-breakdown plan-pace-breakdown"><div><dt>University tuition &amp; fees<small>'+esc(uni)+'</small></dt><dd>'+esc(money(u.total))+'</dd></div>'+outsideRow+'</dl><p class="plan-estimate-note">'+esc(o.months>0&&u.terms>0?'About '+months(Math.round(item.elapsedMonths))+' in total: '+months(o.months)+' of outside courses, then about '+months(Math.round(item.universityMonths))+' at the university':'About '+months(Math.round(item.elapsedMonths))+' in total')+(item.complete===false?'. Some outside course prices are not included':'')+'.</p>';
       }else{
-        const reason=item.reason==='outside-pace'&&finite(item.fastestOutsideMonths)?'Your outside courses alone take about '+months(item.fastestOutsideMonths)+' at '+number(pace.outsideCoursesPerMonth?.max)+' courses a month, the fastest pace this estimate uses.':finite(item.fastestMonths)?'Even at '+number(pace.outsideCoursesPerMonth?.max)+' outside courses a month and '+number(pace.unitMax)+' '+units(pace.unitMax)+' per '+term(1)+' (the highest load this estimate uses for this school), the remaining work takes about '+months(Math.ceil(item.fastestMonths-.000001))+'.':'The remaining work does not fit in this time at this school’s limits.';
+        const reason=finite(item.fastestUniversityMonths)?'Finishing the university coursework in '+months(item.months)+' would need more than '+number(pace.unitMax)+' '+units(pace.unitMax)+' per '+term(1)+', the highest load this estimate uses for this school. The fastest is about '+months(Math.ceil(item.fastestUniversityMonths-.000001))+'.':'The university coursework does not fit in this time at this school’s limits.';
         body='<p class="plan-pace-none">Not realistic at this school’s limits</p><p class="plan-estimate-note">'+esc(reason)+'</p>';
       }
       return '<div class="plan-pace-panel plan-pace-panel-'+item.months+'">'+body+'</div>';
     }).join('');
-    return '<fieldset class="plan-pace"><legend class="plan-pace-title">How fast will you go?</legend>'+assumed+inputs+options+panels+notesHTML+'</fieldset>';
+    return '<fieldset class="plan-pace"><legend class="plan-pace-title">How fast will you go?</legend>'+assumed+inputs+options+panels+publishedHTML+notesHTML+'</fieldset>';
   }
   function render(value,{compact=false}={}){
     if(!available(value))return '';

@@ -37,22 +37,46 @@ test('a finish time that would need more than the school load maximum is reporte
  const f=universityLeft(fixture(WGU),30),capped=structuredClone(rates),entry=capped.entries.find(item=>item.modelIds.includes(WGU));
  entry.pace.max=24;entry.pace.defaultMax=24;
  const result=Estimate.calculate({...f,rates:capped}),six=choice(result,6);
- assert.equal(six.realistic,false);assert.equal(six.reason,'school-limits');assert.equal(six.total,undefined);assert.equal(six.fastestMonths,12);
+ assert.equal(six.realistic,false);assert.equal(six.reason,'school-limits');assert.equal(six.total,undefined);assert.equal(six.fastestUniversityMonths,12);
  assert.equal(choice(result,12).university.terms,2);
  const html=View.render(result);
- assert.match(html,/Not realistic at this school’s limits/);assert.match(html,/24 competency units per six-month term/);
+ assert.match(html,/Not realistic at this school’s limits/);assert.match(html,/more than 24 competency units per six-month term/);assert.match(html,/The fastest is about 12 months/);
 });
 
-test('the paid-term range shown elsewhere is unchanged; the finish choices are additive',()=>{
+test('the paid-term range shown elsewhere is unchanged; 6 months is real whenever the remaining CUs fit one term within pace.max',()=>{
  const result=Estimate.calculate(fixture(WGU));
  assert.deepEqual(result.costs.knownRange,{min:9169,max:18036});assert.deepEqual(result.timing.totalMonths,{min:19,max:36});
- // 23 outside courses at 4 a month take 7 months on their own, so 6 months cannot fit; 7 + one term is 13 months, so 12 cannot either.
- assert.equal(choice(result,6).realistic,false);assert.equal(choice(result,6).reason,'outside-pace');assert.equal(choice(result,6).fastestOutsideMonths,7);
- assert.equal(choice(result,12).realistic,false);assert.equal(choice(result,12).reason,'school-limits');assert.equal(choice(result,12).fastestMonths,13);
- const eighteen=choice(result,18);assert.equal(eighteen.realistic,true);assert(eighteen.elapsedMonths<=18);
- assert.equal(eighteen.university.unitsPerTerm<=60,true);
- assert.equal(eighteen.total,eighteen.university.total+eighteen.outside.cost);
- assert.equal(result.paceChoices.defaultMonths,18,'Default is the realistic choice nearest the middle of the existing range');
+ assert.equal(result.counts.remainingUniversityUnits,41);
+ const six=choice(result,6),twelve=choice(result,12),eighteen=choice(result,18);
+ assert.equal(six.realistic,true);assert.equal(six.university.terms,1);assert.equal(six.university.unitsPerTerm,41);assert.equal(six.university.total,3850+200+65);
+ assert.equal(six.outside.coursesPerMonth,4,'the fastest choice uses the fastest modelled outside pace');assert.equal(eighteen.outside.coursesPerMonth,2);assert.equal(twelve.outside.coursesPerMonth,3);
+ assert.equal(twelve.university.terms,2);assert.equal(eighteen.university.terms,3);
+ for(const item of [six,twelve,eighteen]){assert(item.universityMonths<=item.months);assert.equal(item.total,item.university.total+item.outside.cost);assert.equal(item.elapsedMonths,item.outside.months+item.universityMonths);}
+ // Above pace.max a single term is not offered.
+ const capped=structuredClone(rates);capped.entries.find(item=>item.modelIds.includes(WGU)).pace.max=40;
+ assert.equal(choice(Estimate.calculate({...fixture(WGU),rates:capped}),6).realistic,false);
+});
+
+test('WGU defaults come from WGU’s own published time to degree, with a sourced line',()=>{
+ const result=Estimate.calculate(fixture(WGU)),time=result.paceChoices.publishedTime;
+ assert.equal(result.paceChoices.defaultBasis,'published-time');
+ assert.deepEqual([time.level,time.statistic,time.months],['bachelor','median',24]);assert.equal(time.url,'https://www.wgu.edu/');
+ assert.match(time.quote,/median time to complete a bachelor's degree at WGU was 24 months/);assert.match(time.population,/not specific to transfer students/);
+ assert.equal(result.paceChoices.defaultMonths,18,'24 months is nearest the 18-month choice');
+ const html=View.render(result);
+ assert.match(html,/Western Governors University reports a median of 24 months to finish a bachelor’s degree \(whole degree, all graduates, not only transfer students\)\. <a href="https:\/\/www\.wgu\.edu\/"/);
+ // Every WGU estimate entry carries reviewed evidence; MBA entries use the master's statement.
+ for(const entry of rates.entries.filter(item=>item.school==='Western Governors University')){
+  assert(entry.publishedTime,entry.id);assert.equal(entry.publishedTime.level,entry.id.startsWith('wgu-mba')?'master':'bachelor');
+  assert(entry.publishedTime.recheckBy>entry.publishedTime.accessedOn);assert.match(entry.publishedTime.sha256,/^[a-f0-9]{64}$/);
+ }
+ const mba=rates.entries.find(item=>item.id==='wgu-mba-business-administration-current-2026-11-26').publishedTime;
+ assert.deepEqual([mba.statistic,mba.months,mba.qualifier],['average',18,'or-less']);
+ // Without evidence the default stays at the middle of the existing range.
+ const bare=structuredClone(rates);delete bare.entries.find(item=>item.modelIds.includes(WGU)).publishedTime;
+ const fallback=Estimate.calculate({...fixture(WGU),rates:bare});assert.equal(fallback.paceChoices.defaultBasis,'estimate-middle');assert.equal(fallback.paceChoices.publishedTime,undefined);
+ // Malformed evidence is rejected.
+ const broken=structuredClone(rates);broken.entries.find(item=>item.modelIds.includes(WGU)).publishedTime.quote='';assert.throws(()=>Estimate.assertRates(broken),/published time to degree/);
 });
 
 test('per-credit tuition does not change with pace; per-term fees and time do',()=>{
@@ -62,7 +86,7 @@ test('per-credit tuition does not change with pace; per-term fees and time do',(
  const realistic=result.paceChoices.choices.filter(item=>item.realistic);
  assert.equal(result.paceChoices.creditSystem,'quarter');assert.equal(result.paceChoices.billing,'per-credit');
  for(const item of realistic)assert.equal(item.university.tuition,realistic[0].university.tuition,'per-credit tuition is pace-independent');
- for(const item of realistic)assert(item.elapsedMonths<=item.months);
+ for(const item of realistic)assert(item.universityMonths<=item.months+1e-6);
  const html=View.render(result);
  assert.match(html,/Tuition is charged per credit, so pace mostly changes how long you study and any per-term fees, not tuition\./);
  assert.match(html,/quarter credits/);assert.doesNotMatch(html,/competency units/);
