@@ -87,3 +87,22 @@ test('the actual deployment shell explicitly activates or disables free course h
  }
  for(const mode of['unknown','free-beta; echo unexpected']){const capture=join(root,'invalid-'+mode.length+'.json'),result=spawnSync('bash',['--noprofile','--norc','-e','-c',script],{env:{...base,COURSE_HELP_MODE:mode,CAPTURE_PATH:capture},encoding:'utf8',timeout:5000});assert.notEqual(result.status,0);await assert.rejects(readFile(capture),{code:'ENOENT'},'Unknown modes must stop before invoking the CLI');assert(!result.stdout.includes('unexpected\n'));}
 });
+
+test('a release that is still propagating settles once the new bytes arrive, but a release that never arrives still fails',async t=>{
+ const f=await fixture(t),fresh=f.bodies.get('/sitemap.xml'),stale=fresh.replace('</urlset>','<!-- previous release --></urlset>');
+ let sitemapCalls=0;
+ const staleThenFresh=async(url,options)=>{const route=new URL(url).pathname;if(route==='/sitemap.xml'&&++sitemapCalls<=5)return new Response(stale,{headers:responseHeaders(route)});return f.options.fetchImpl(url,options);};
+ await assert.rejects(checkProductionRelease({...f.options,fetchImpl:staleThenFresh}),{code:'release-bytes-mismatch',route:'/sitemap.xml'});
+ sitemapCalls=0;f.logs.length=0;
+ const results=await checkProductionRelease({...f.options,fetchImpl:staleThenFresh,attempts:3,propagationAttempts:8,propagationDelayMs:0});
+ assert.equal(results.find(item=>item.route==='/sitemap.xml').sha256,results.find(item=>item.route==='/sitemap.xml').expectedSha256);
+ assert.equal(f.logs.filter(entry=>entry.route==='/sitemap.xml'&&entry.result==='release-bytes-pending').length,5);assert(!JSON.stringify(f.logs).includes('previous release'));
+ let stubborn=0;await assert.rejects(checkProductionRelease({...f.options,fetchImpl:async(url,options)=>{if(new URL(url).pathname==='/sitemap.xml'){stubborn++;return new Response(stale,{headers:responseHeaders('/sitemap.xml')});}return f.options.fetchImpl(url,options);},attempts:3,propagationAttempts:4,propagationDelayMs:0}),{code:'release-bytes-mismatch',route:'/sitemap.xml'});
+ assert.equal(stubborn,5);
+ for(const override of [{propagationAttempts:37},{propagationAttempts:-1},{propagationDelayMs:10001}])await assert.rejects(checkProductionRelease({...f.options,...override}),{code:'invalid-check-bounds'});
+});
+test('only non-mismatch failures keep the short retry budget and the deploy CLI polls for propagation',async t=>{
+ const f=await fixture(t);let calls=0;
+ await assert.rejects(checkProductionRelease({...f.options,attempts:3,propagationAttempts:10,propagationDelayMs:0,fetchImpl:async()=>{calls++;return new Response('x',{status:503});}}),{code:'unexpected-status'});assert.equal(calls,3);
+ const source=await readFile(new URL('./check-production-release.mjs',import.meta.url),'utf8');assert.match(source,/propagationAttempts:24,propagationDelayMs:5000/);
+});
