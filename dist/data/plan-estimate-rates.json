@@ -4738,6 +4738,54 @@
       ]
     },
     {
+      "id": "walden-bsba-tempo-2026",
+      "modelIds": [
+        "curriculum-walden-university-bs-business-administration-tempo"
+      ],
+      "school": "Walden University",
+      "modality": "online",
+      "creditSystem": "quarter",
+      "degreeUnits": 181,
+      "catalogs": [
+        "2025-2026"
+      ],
+      "tuition": {
+        "type": "paid-term",
+        "termRate": 2900,
+        "defaultBeforeTerms": 12,
+        "defaultAfterTerms": 6
+      },
+      "feesPerTerm": 185,
+      "oneTimeFees": 0,
+      "feeBreakdown": [
+        {
+          "label": "Program fee",
+          "amount": 185,
+          "frequency": "per-term"
+        }
+      ],
+      "pace": {
+        "min": 5,
+        "max": 60,
+        "defaultMin": 15,
+        "defaultMax": 30
+      },
+      "termLabel": "3-month Tempo subscription period",
+      "termMonths": 3,
+      "sourceIds": [
+        "walden-tempo-bsba-tuition-2026",
+        "walden-tempo-program-fee-2026"
+      ],
+      "missing": [
+        "Rates listed as effective on or after March 1, 2027 ($3,000 per subscription period and a $190 program fee) are not applied; periods after that date will cost more.",
+        "Books, resources and scholarships are not included or applied.",
+        "Quarter credits completed per 3-month subscription period are your own scenario; Walden publishes no completion time for Tempo Learning®."
+      ],
+      "notes": [
+        "Walden does not price Tempo Learning® per credit; tuition is a flat rate per 3-month subscription period. The number of paid periods is a student scenario, not a predicted pace."
+      ]
+    },
+    {
       "id": "phoenix-mba-graduate-2026-2027-reviewed",
       "modelIds": [
         "curriculum-phoenix-cb-mba"
@@ -4959,54 +5007,6 @@
         "University scheduling, assessment mastery and the capstone completed-credit prerequisite control the actual course sequence.",
         "Only two, three or four three-CU courses are scheduled per term; the maximum is twelve CUs per term and thirty-nine graduate CUs in twelve months. This range is three to six paid terms for the full thirty-six-CU plan.",
         "This Direct Assessment psychology program does not qualify for Title IV federal financial aid or psychologist licensure."
-      ]
-    },
-    {
-      "id": "walden-bsba-tempo-2026",
-      "modelIds": [
-        "curriculum-walden-university-bs-business-administration-tempo"
-      ],
-      "school": "Walden University",
-      "modality": "online",
-      "creditSystem": "quarter",
-      "degreeUnits": 181,
-      "catalogs": [
-        "2025-2026"
-      ],
-      "tuition": {
-        "type": "paid-term",
-        "termRate": 2900,
-        "defaultBeforeTerms": 12,
-        "defaultAfterTerms": 6
-      },
-      "feesPerTerm": 185,
-      "oneTimeFees": 0,
-      "feeBreakdown": [
-        {
-          "label": "Program fee",
-          "amount": 185,
-          "frequency": "per-term"
-        }
-      ],
-      "pace": {
-        "min": 5,
-        "max": 60,
-        "defaultMin": 15,
-        "defaultMax": 30
-      },
-      "termLabel": "3-month Tempo subscription period",
-      "termMonths": 3,
-      "sourceIds": [
-        "walden-tempo-bsba-tuition-2026",
-        "walden-tempo-program-fee-2026"
-      ],
-      "missing": [
-        "Rates listed as effective on or after March 1, 2027 ($3,000 per subscription period and a $190 program fee) are not applied; periods after that date will cost more.",
-        "Books, resources and scholarships are not included or applied.",
-        "Quarter credits completed per 3-month subscription period are your own scenario; Walden publishes no completion time for Tempo Learning®."
-      ],
-      "notes": [
-        "Walden does not price Tempo Learning® per credit; tuition is a flat rate per 3-month subscription period. The number of paid periods is a student scenario, not a predicted pace."
       ]
     }
   ],
