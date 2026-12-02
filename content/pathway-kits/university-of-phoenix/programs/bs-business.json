@@ -1,0 +1,1728 @@
+{
+  "kind": "pathway-kit-program",
+  "version": 1,
+  "slug": "bs-business",
+  "modelId": "curriculum-university-of-phoenix-bs-business",
+  "routeIds": [
+    "university-of-phoenix-bs-business"
+  ],
+  "title": "Bachelor of Science in Business",
+  "level": "bachelor",
+  "catalog": "University of Phoenix Online Academic Catalog 2026-2027 (Volume 60)",
+  "totalCredits": 120,
+  "review": {
+    "status": "reviewed",
+    "reviewer": "Grok Bot (research round 2)",
+    "reviewedOn": "2026-12-01"
+  },
+  "policies": {
+    "transferMaxCredits": {
+      "value": 90,
+      "creditSystem": "semester",
+      "derived": true,
+      "sourceIds": [
+        "phoenix-catalog-2026-27-bsb"
+      ],
+      "quotes": [
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "The University requires that a minimum of 30 credits from a combination of required course of study,"
+        },
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "elective courses must be completed at UOPX."
+        }
+      ]
+    },
+    "oneAwardPerSourceCourse": {
+      "value": true,
+      "basis": "UOPX does not accept transfer courses that duplicate other transfer credit already applying to the program, so each Sophia course in this plan awards one requirement; a course listed under a general-education area and an elective is used for only one of them.",
+      "sourceIds": [
+        "phoenix-catalog-2026-27-transfer-gened-policies"
+      ],
+      "quotes": [
+        {
+          "sourceId": "phoenix-catalog-2026-27-transfer-gened-policies",
+          "text": "Transfer courses that duplicate other transfer credit already applying to the program"
+        }
+      ]
+    }
+  },
+  "quotes": [
+    {
+      "sourceId": "phoenix-catalog-2026-27-bsb",
+      "text": "Completion of a minimum of 120 credits that include the following distribution:"
+    },
+    {
+      "sourceId": "phoenix-catalog-2026-27-bsb",
+      "text": "General Education: 36 credits"
+    },
+    {
+      "sourceId": "phoenix-catalog-2026-27-bsb",
+      "text": "Electives: 42 credits"
+    },
+    {
+      "sourceId": "phoenix-catalog-2026-27-bsb",
+      "text": "Required Course of Study: 42 credits"
+    },
+    {
+      "sourceId": "phoenix-catalog-2026-27-bsb",
+      "text": "A minimum of 30 upper division credits."
+    },
+    {
+      "sourceId": "phoenix-catalog-2026-27-bsb",
+      "text": "A minimum grade point average (GPA) of 2.0."
+    },
+    {
+      "sourceId": "phoenix-catalog-2026-27-bsb",
+      "text": "A minimum of 36 of the 120 credits must be in the general educa- tion areas approved by the University."
+    },
+    {
+      "sourceId": "phoenix-catalog-2026-27-bsb",
+      "text": "The University reserves the right to modify the required course of study."
+    },
+    {
+      "sourceId": "phoenix-catalog-2026-27-bsb",
+      "text": "Students in this program may waive a maximum of 12 credits from the required course of study."
+    },
+    {
+      "sourceId": "phoenix-catalog-2026-27-bsb",
+      "text": "Applicants who meet any of the following criteria will be placed in Pathway A; all other applicants will be placed in Pathway B."
+    },
+    {
+      "sourceId": "phoenix-catalog-2026-27-bsb",
+      "text": "Provide documentation of 39 or more transferrable credits from a college or university with approved institutional accreditation through official transcripts"
+    },
+    {
+      "sourceId": "phoenix-catalog-2026-27-bsb",
+      "text": "Have 39 or more successfully completed credits on their University of Phoenix student record, including transferrable credits previously evaluated by UOPX and credits successfully completed at UOPX"
+    },
+    {
+      "sourceId": "phoenix-catalog-2026-27-transfer-gened-policies",
+      "text": "Pathway B students must satisfy the Phoenix Success Series (PSS) categories below. PSS credits count toward general education and elective requirements."
+    },
+    {
+      "sourceId": "phoenix-catalog-2026-27-transfer-gened-policies",
+      "text": "must be met within the first six courses of the program and before starting any required course of study courses."
+    },
+    {
+      "sourceId": "phoenix-catalog-2026-27-transfer-gened-policies",
+      "text": "Acceptable transfer credits will be transferred as semester credit hours."
+    },
+    {
+      "sourceId": "phoenix-catalog-2026-27-transfer-gened-policies",
+      "text": "Transfer courses that duplicate UOPX courses already apply- ing to the program"
+    },
+    {
+      "sourceId": "phoenix-catalog-2026-27-transfer-gened-policies",
+      "text": "Transfer courses that duplicate other transfer credit already applying to the program"
+    },
+    {
+      "sourceId": "phoenix-catalog-2026-27-transfer-gened-policies",
+      "text": "Unof- ficial evaluations are not binding and are subject to change."
+    },
+    {
+      "sourceId": "phoenix-sophia-partner-table",
+      "text": "Before taking any courses, work with an academic counselor from your school to discuss your options."
+    },
+    {
+      "sourceId": "phoenix-sophia-partner-table",
+      "text": "University of Phoenix will evaluate your courses to determine how credits may transfer to your program."
+    },
+    {
+      "sourceId": "phoenix-alternative-credit-options",
+      "text": "We have pre-evaluated courses from a number of online partners. If you have successfully completed eligible courses with any of our following partners, we can transfer college credit for prior learning to us."
+    },
+    {
+      "sourceId": "phoenix-alternative-credit-options",
+      "text": "Make sure that the specific courses that you wish to transfer apply to your degree."
+    },
+    {
+      "sourceId": "phoenix-catalog-2026-27-course-format",
+      "text": "typically take one five-week or six-week course at a time"
+    }
+  ],
+  "modelFields": {
+    "catalogYear": "2026-2027",
+    "catalogIdentity": {
+      "kind": "reviewed-current-catalog",
+      "label": "University of Phoenix Online Academic Catalog 2026-2027 (Volume 60, updates added December 1, 2026)",
+      "sourceUrl": "https://www.phoenix.edu/content/dam/edu/degrees/doc/academic-catalog/online.pdf",
+      "checkedOn": "2026-12-01"
+    },
+    "defaultProviders": [
+      "Sophia"
+    ],
+    "institutionMinCredits": 30,
+    "upperMinCredits": 30,
+    "majorMinInstitutionCredits": 0,
+    "policyEvidence": {
+      "externalMaxCredits": {
+        "value": 90,
+        "creditSystem": "semester",
+        "derived": true,
+        "sourceIds": [
+          "phoenix-catalog-2026-27-bsb",
+          "phoenix-catalog-2026-27-transfer-gened-policies"
+        ],
+        "quotes": [
+          {
+            "sourceId": "phoenix-catalog-2026-27-bsb",
+            "text": "The University requires that a minimum of 30 credits from a combination of required course of study,"
+          },
+          {
+            "sourceId": "phoenix-catalog-2026-27-bsb",
+            "text": "elective courses must be completed at UOPX."
+          },
+          {
+            "sourceId": "phoenix-catalog-2026-27-transfer-gened-policies",
+            "text": "Undergraduate students cannot have more than 75% of their program requirements met by transfer credit"
+          }
+        ],
+        "scope": "No separate transfer maximum is published for the BSB; the 30-credit UOPX residency leaves at most 90 of 120 credits in transfer. Georgia residents: at most 75% of program requirements by transfer credit."
+      },
+      "institutionMinCredits": {
+        "value": 30,
+        "creditSystem": "semester",
+        "sourceIds": [
+          "phoenix-catalog-2026-27-bsb"
+        ],
+        "quotes": [
+          {
+            "sourceId": "phoenix-catalog-2026-27-bsb",
+            "text": "The University requires that a minimum of 30 credits from a combination of required course of study,"
+          },
+          {
+            "sourceId": "phoenix-catalog-2026-27-bsb",
+            "text": "elective courses must be completed at UOPX."
+          }
+        ],
+        "scope": "At least 30 credits completed at UOPX."
+      },
+      "upperMinCredits": {
+        "value": 30,
+        "creditSystem": "semester",
+        "sourceIds": [
+          "phoenix-catalog-2026-27-bsb",
+          "phoenix-catalog-2026-27-transfer-gened-policies"
+        ],
+        "quotes": [
+          {
+            "sourceId": "phoenix-catalog-2026-27-bsb",
+            "text": "A minimum of 30 upper division credits."
+          },
+          {
+            "sourceId": "phoenix-catalog-2026-27-transfer-gened-policies",
+            "text": "Credit is transferred based on the course level (i.e., lower division, upper division, graduate, doctoral) used by the issuing"
+          }
+        ],
+        "scope": "30 upper-division credits. Sophia credit transfers at the level Sophia assigns (lower division here), so the ten 300- and 400-level required courses at UOPX provide them."
+      },
+      "alternativeMaxCredits": {
+        "value": null,
+        "status": "no-separate-limit-published",
+        "sourceIds": [
+          "phoenix-catalog-2026-27-transfer-gened-policies",
+          "phoenix-catalog-2026-27-bsb"
+        ],
+        "quotes": [
+          {
+            "sourceId": "phoenix-catalog-2026-27-transfer-gened-policies",
+            "text": "Credit recommendations from the American Council on Educa- tion (ACE)"
+          },
+          {
+            "sourceId": "phoenix-catalog-2026-27-bsb",
+            "text": "The University requires that a minimum of 30 credits from a combination of required course of study,"
+          }
+        ],
+        "checkedOn": "2026-12-01",
+        "scope": "ACE credit recommendations are an accepted transfer credit type; the catalog publishes no separate limit for ACE or alternative credit beyond the 30-credit residency (and the Georgia 75% rule)."
+      }
+    },
+    "pricing": {
+      "model": "per-credit",
+      "amount": 426,
+      "period": "credit",
+      "currency": "USD",
+      "fees": [
+        {
+          "id": "resource-fee",
+          "label": "Undergraduate resource fee",
+          "amount": 180,
+          "per": "course",
+          "currency": "USD"
+        }
+      ],
+      "sourceIds": [
+        "phoenix-catalog-2026-27-online-tuition-fees",
+        "phoenix-tuition-page"
+      ],
+      "sourceUrl": "https://www.phoenix.edu/content/dam/edu/degrees/doc/academic-catalog/online.pdf",
+      "checkedOn": "2026-12-01",
+      "quotes": [
+        {
+          "sourceId": "phoenix-catalog-2026-27-online-tuition-fees",
+          "text": "Bachelor’s Degree Programs (except Competency-Based $426.00"
+        },
+        {
+          "sourceId": "phoenix-catalog-2026-27-online-tuition-fees",
+          "text": "Undergraduate† $180.00"
+        },
+        {
+          "sourceId": "phoenix-catalog-2026-27-online-tuition-fees",
+          "text": "Beginning November 2, 2026, all new students will be charged the same tuition rates and resource fees in effect for their enrolled"
+        },
+        {
+          "sourceId": "phoenix-tuition-page",
+          "text": "The tuition rates and resource fees shown below are applicable to students enrolling on or after November 2, 2026."
+        },
+        {
+          "sourceId": "phoenix-tuition-page",
+          "text": "$1,458 / course"
+        }
+      ],
+      "notes": [
+        "$426 per credit is the standard bachelor’s tuition for students enrolling on or after November 2, 2026, locked for the enrolled program; a $180 resource fee is charged per undergraduate course ($1,458 per 3-credit course).",
+        "Military, alumni, transfer and other reduced rates, grants and scholarships are not applied."
+      ],
+      "exclusions": [
+        "Additional textbooks for the few courses not covered by the resource fee are not included.",
+        "Outside-provider subscriptions are estimated separately."
+      ]
+    },
+    "policySourceIds": [
+      "phoenix-catalog-2026-27-bsb",
+      "phoenix-catalog-2026-27-transfer-gened-policies",
+      "phoenix-alternative-credit-options"
+    ],
+    "coverage": "complete",
+    "completeExecutablePathway": false,
+    "coverageLabel": "Complete 120-credit Bachelor of Science in Business ledger from the University of Phoenix 2026-2027 online catalog, with outside options only from the Sophia partner table University of Phoenix links.",
+    "curriculumSections": [
+      {
+        "id": "general-education",
+        "title": "General Education Requirements (36 credits)",
+        "parentId": "general",
+        "requirementIds": [
+          "gen-201",
+          "gen-comm-composition",
+          "gen-comm-research-writing",
+          "gen-math-1",
+          "gen-math-2",
+          "gen-science-phys-bio",
+          "gen-science-technology",
+          "gen-hum-critical-thinking",
+          "gen-humanities",
+          "gen-soc-psychology",
+          "gen-social-science",
+          "gen-additional-liberal-arts"
+        ],
+        "sourceId": "phoenix-catalog-2026-27-bsb"
+      },
+      {
+        "id": "required-course-of-study",
+        "title": "Required Course of Study (42 credits)",
+        "parentId": "major",
+        "requirementIds": [
+          "com-295",
+          "bis-221",
+          "mgt-312",
+          "mgt-316",
+          "acc-290",
+          "acc-291",
+          "ldr-321t",
+          "eth-321",
+          "eco-365",
+          "eco-372",
+          "fin-370",
+          "mkt-421",
+          "qnt-375",
+          "bus-475"
+        ],
+        "sourceId": "phoenix-catalog-2026-27-bsb"
+      },
+      {
+        "id": "electives",
+        "title": "Electives (42 credits)",
+        "parentId": "elective",
+        "requirementIds": [
+          "electives-1",
+          "electives-2",
+          "electives-3",
+          "electives-4",
+          "electives-5",
+          "electives-6",
+          "electives-7",
+          "electives-8",
+          "electives-9",
+          "electives-10",
+          "electives-11",
+          "electives-12",
+          "electives-13",
+          "electives-14"
+        ],
+        "sourceId": "phoenix-catalog-2026-27-bsb"
+      }
+    ],
+    "rulesNotes": [
+      "Credits are semester credits; UOPX transfers acceptable credit as semester credit hours.",
+      "Outside options come only from the Sophia partner table for University of Phoenix (phoenix.sophia.org), which University of Phoenix’s alternative-credit page links. The table gives a University of Phoenix Education Category for each Sophia course, not a course match, so every Sophia row needs confirmation by University of Phoenix.",
+      "University of Phoenix asks students to talk with an Academic Counselor before taking Sophia courses; unofficial evaluations are not binding.",
+      "Sophia courses that duplicate a required BSB course (Business Communication, Computer Applications, Organizational Behavior, Financial and Managerial Accounting, Principles of Leadership, Business Ethics, Business Law, Microeconomics, Macroeconomics, Principles of Finance, Principles of Marketing, Business Data Analytics) are not used: UOPX does not accept transfer credit that duplicates a UOPX course applying to the program.",
+      "Pathway placement: Pathway A needs 39+ transferable credits from an accredited college or university, an associate degree, or 39+ credits on the UOPX record. Sophia credit may not count toward placement before it is evaluated, so the general-education picks also cover the Pathway B Phoenix Success Series content areas (composition and research writing, critical thinking, psychology, science). Ask an Academic Counselor which pathway applies.",
+      "GEN 201 is taken at UOPX first. Up to 12 credits of the required course of study may be waived with comparable prior credit (not BUS 475); this plan assumes no waivers.",
+      "Georgia residents can meet at most 75% of program requirements with transfer credit (not modeled).",
+      "Cost is an estimate: $426 per credit plus the $180 per-course resource fee for students enrolling on or after November 2, 2026, before any reduced rate or aid. Courses run five weeks, typically one at a time."
+    ],
+    "unresolved": [],
+    "policyReview": [
+      {
+        "field": "alternativeMaxCredits",
+        "status": "resolved",
+        "resolution": "no-separate-limit-published",
+        "sourceIds": [
+          "phoenix-catalog-2026-27-transfer-gened-policies",
+          "phoenix-catalog-2026-27-bsb"
+        ],
+        "quotes": [
+          {
+            "sourceId": "phoenix-catalog-2026-27-transfer-gened-policies",
+            "text": "Credit recommendations from the American Council on Educa- tion (ACE)"
+          },
+          {
+            "sourceId": "phoenix-catalog-2026-27-bsb",
+            "text": "The University requires that a minimum of 30 credits from a combination of required course of study,"
+          }
+        ],
+        "checkedOn": "2026-12-01",
+        "message": "University of Phoenix accepts ACE credit recommendations and publishes no separate alternative-credit limit for the BSB; the 30-credit UOPX residency caps transfer at 90 of 120 credits."
+      }
+    ]
+  },
+  "requirements": [
+    {
+      "category": "general",
+      "group": "general-education",
+      "upper": false,
+      "institutionalOnly": true,
+      "credits": 3,
+      "id": "gen-201",
+      "code": "GEN 201",
+      "title": "Foundations for University Success",
+      "subgroup": "additional-liberal-arts",
+      "sourceIds": [
+        "phoenix-catalog-2026-27-bsb",
+        "phoenix-catalog-2026-27-transfer-gened-policies"
+      ],
+      "quotes": [
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "Additional Liberal Arts, 6 credits Must include: GEN 201"
+        },
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "With the exception of GEN 201, general education and elective course requirements may be satisfied using any of the following means:"
+        },
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "Students placed in Pathway A or Pathway B are required to successfully complete GEN 201 prior to proceeding into additional coursework in their programs."
+        },
+        {
+          "sourceId": "phoenix-catalog-2026-27-transfer-gened-policies",
+          "text": "Pathway A and Pathway B students must complete GEN/201 before proceeding into any other course in their program."
+        },
+        {
+          "sourceId": "phoenix-catalog-2026-27-transfer-gened-policies",
+          "text": "Foundations for University Success 3 GEN 201"
+        }
+      ],
+      "notes": "Required at UOPX (the only general-education course that cannot be met in transfer) and taken first: no other UOPX course in the program starts before it."
+    },
+    {
+      "category": "general",
+      "group": "general-education",
+      "upper": false,
+      "institutionalOnly": false,
+      "credits": 3,
+      "id": "gen-comm-composition",
+      "title": "Communication Arts: college composition",
+      "subgroup": "communication-arts",
+      "areaRequirement": true,
+      "sourceIds": [
+        "phoenix-catalog-2026-27-bsb",
+        "phoenix-catalog-2026-27-transfer-gened-policies",
+        "phoenix-sophia-partner-table"
+      ],
+      "quotes": [
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "Communication Arts, 6 credits Pathway A must include: 3 credits of college composition Pathway B must include: 6 credits of college-level research and writing"
+        },
+        {
+          "sourceId": "phoenix-catalog-2026-27-transfer-gened-policies",
+          "text": "Pathway A students must complete three credits of College Composition."
+        },
+        {
+          "sourceId": "phoenix-catalog-2026-27-transfer-gened-policies",
+          "text": "ENG 110"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "ENG 110",
+          "title": "English Composition I",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "phoenix-catalog-2026-27-transfer-gened-policies"
+          ]
+        }
+      ],
+      "notes": "Communication Arts (6 credits) must include 3 credits of college composition (Pathway A). This plan uses Sophia English Composition I."
+    },
+    {
+      "category": "general",
+      "group": "general-education",
+      "upper": false,
+      "institutionalOnly": false,
+      "credits": 3,
+      "id": "gen-comm-research-writing",
+      "title": "Communication Arts: college-level research and writing",
+      "subgroup": "communication-arts",
+      "areaRequirement": true,
+      "sourceIds": [
+        "phoenix-catalog-2026-27-bsb",
+        "phoenix-catalog-2026-27-transfer-gened-policies",
+        "phoenix-sophia-partner-table"
+      ],
+      "quotes": [
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "Communication Arts, 6 credits Pathway A must include: 3 credits of college composition Pathway B must include: 6 credits of college-level research and writing"
+        },
+        {
+          "sourceId": "phoenix-catalog-2026-27-transfer-gened-policies",
+          "text": "Pathway B students must satisfy the Phoenix Success Series (PSS) categories below. PSS credits count toward general education and elective requirements."
+        },
+        {
+          "sourceId": "phoenix-catalog-2026-27-transfer-gened-policies",
+          "text": "College-Level Writing & College- 6 ENG 110"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "ENG 210",
+          "title": "English Composition II",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "phoenix-catalog-2026-27-transfer-gened-policies"
+          ]
+        }
+      ],
+      "notes": "The second Communication Arts course. Sophia English Composition II is chosen so the 6 credits of college-level research and writing required of Pathway B students are also covered."
+    },
+    {
+      "category": "general",
+      "group": "general-education",
+      "upper": false,
+      "institutionalOnly": false,
+      "credits": 3,
+      "id": "gen-math-1",
+      "title": "Mathematics (college algebra pathway)",
+      "subgroup": "mathematics",
+      "areaRequirement": true,
+      "sourceIds": [
+        "phoenix-catalog-2026-27-bsb",
+        "phoenix-catalog-2026-27-transfer-gened-policies",
+        "phoenix-sophia-partner-table"
+      ],
+      "quotes": [
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "Mathematics, 6 credits Coursework must be in an acceptable area of Mathematics, as described in the University's Mathematics General Education policy."
+        },
+        {
+          "sourceId": "phoenix-catalog-2026-27-transfer-gened-policies",
+          "text": "students may satisfy the Mathematics general education requirement for their program with any combination of UOPX or transfer courses that are applicable to the math pathways listed above, and that do not duplicate, or regress from, courses previ- ously completed."
+        },
+        {
+          "sourceId": "phoenix-catalog-2026-27-transfer-gened-policies",
+          "text": "nor does it include mathematics foundation courses below the level of college algebra."
+        },
+        {
+          "sourceId": "phoenix-catalog-2026-27-transfer-gened-policies",
+          "text": "other sources of transfer credit recommended by the American Council on Education (ACE),"
+        },
+        {
+          "sourceId": "phoenix-catalog-2026-27-transfer-gened-policies",
+          "text": "is worth at least two semester credits • counts toward general education requirements"
+        }
+      ],
+      "notes": "Mathematics (6 credits) uses the catalog’s math pathways (quantitative reasoning, statistics, college algebra, calculus). This course also meets the University math proficiency requirement, which QNT 375 lists as its prerequisite, when it is an ACE-recommended general-education course of at least two semester credits."
+    },
+    {
+      "category": "general",
+      "group": "general-education",
+      "upper": false,
+      "institutionalOnly": false,
+      "credits": 3,
+      "id": "gen-math-2",
+      "title": "Mathematics (statistics pathway)",
+      "subgroup": "mathematics",
+      "areaRequirement": true,
+      "sourceIds": [
+        "phoenix-catalog-2026-27-bsb",
+        "phoenix-catalog-2026-27-transfer-gened-policies",
+        "phoenix-sophia-partner-table"
+      ],
+      "quotes": [
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "Mathematics, 6 credits Coursework must be in an acceptable area of Mathematics, as described in the University's Mathematics General Education policy."
+        },
+        {
+          "sourceId": "phoenix-catalog-2026-27-transfer-gened-policies",
+          "text": "students may satisfy the Mathematics general education requirement for their program with any combination of UOPX or transfer courses that are applicable to the math pathways listed above, and that do not duplicate, or regress from, courses previ- ously completed."
+        }
+      ],
+      "notes": "The second Mathematics course; Sophia Introduction to Statistics is in a different math pathway from college algebra, so it does not duplicate or regress from it."
+    },
+    {
+      "category": "general",
+      "group": "general-education",
+      "upper": false,
+      "institutionalOnly": false,
+      "credits": 3,
+      "id": "gen-science-phys-bio",
+      "title": "Science and Technology: physical or biological science",
+      "subgroup": "science-technology",
+      "areaRequirement": true,
+      "sourceIds": [
+        "phoenix-catalog-2026-27-bsb",
+        "phoenix-catalog-2026-27-transfer-gened-policies",
+        "phoenix-sophia-partner-table"
+      ],
+      "quotes": [
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "Science and Technology, 6 credits Must include: 3 credits of physical or biological science Pathway B must include: 3 credits of science"
+        },
+        {
+          "sourceId": "phoenix-catalog-2026-27-transfer-gened-policies",
+          "text": "All students must complete a minimum of three credits in the physical/biological sciences as part of the Sci- ence/Technology requirement."
+        },
+        {
+          "sourceId": "phoenix-catalog-2026-27-transfer-gened-policies",
+          "text": "Science 3 SCI 163T"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "SCI 163T",
+          "title": "Elements of Health and Wellness",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "phoenix-catalog-2026-27-transfer-gened-policies"
+          ]
+        }
+      ],
+      "notes": "Science and Technology (6 credits) must include 3 credits of physical or biological science, which also meets the Pathway B science content area. Sophia’s Health, Fitness, and Wellness is not used (UOPX transfers at most four physical education credits)."
+    },
+    {
+      "category": "general",
+      "group": "general-education",
+      "upper": false,
+      "institutionalOnly": false,
+      "credits": 3,
+      "id": "gen-science-technology",
+      "title": "Science and Technology (second course)",
+      "subgroup": "science-technology",
+      "areaRequirement": true,
+      "sourceIds": [
+        "phoenix-catalog-2026-27-bsb",
+        "phoenix-catalog-2026-27-transfer-gened-policies",
+        "phoenix-sophia-partner-table"
+      ],
+      "quotes": [
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "Science and Technology, 6 credits Must include: 3 credits of physical or biological science Pathway B must include: 3 credits of science"
+        }
+      ],
+      "notes": "The second Science and Technology course, from Sophia rows University of Phoenix places in Science/Technology."
+    },
+    {
+      "category": "general",
+      "group": "general-education",
+      "upper": false,
+      "institutionalOnly": false,
+      "credits": 3,
+      "id": "gen-hum-critical-thinking",
+      "title": "Humanities: critical thinking",
+      "subgroup": "humanities",
+      "areaRequirement": true,
+      "sourceIds": [
+        "phoenix-catalog-2026-27-bsb",
+        "phoenix-catalog-2026-27-transfer-gened-policies",
+        "phoenix-sophia-partner-table"
+      ],
+      "quotes": [
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "Humanities, 6 credits Pathway B must include: 3 credits of critical thinking"
+        },
+        {
+          "sourceId": "phoenix-catalog-2026-27-transfer-gened-policies",
+          "text": "Critical Thinking 3 HUM 115"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "HUM 115",
+          "title": "Critical Thinking in Everyday Life",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "phoenix-catalog-2026-27-transfer-gened-policies"
+          ]
+        }
+      ],
+      "notes": "Humanities (6 credits); Sophia Critical Thinking is chosen so the Pathway B critical-thinking content area is also covered."
+    },
+    {
+      "category": "general",
+      "group": "general-education",
+      "upper": false,
+      "institutionalOnly": false,
+      "credits": 3,
+      "id": "gen-humanities",
+      "title": "Humanities (second course)",
+      "subgroup": "humanities",
+      "areaRequirement": true,
+      "sourceIds": [
+        "phoenix-catalog-2026-27-bsb",
+        "phoenix-catalog-2026-27-transfer-gened-policies",
+        "phoenix-sophia-partner-table"
+      ],
+      "quotes": [
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "Humanities, 6 credits Pathway B must include: 3 credits of critical thinking"
+        }
+      ],
+      "notes": "The second Humanities course."
+    },
+    {
+      "category": "general",
+      "group": "general-education",
+      "upper": false,
+      "institutionalOnly": false,
+      "credits": 3,
+      "id": "gen-soc-psychology",
+      "title": "Social Science: psychology",
+      "subgroup": "social-science",
+      "areaRequirement": true,
+      "sourceIds": [
+        "phoenix-catalog-2026-27-bsb",
+        "phoenix-catalog-2026-27-transfer-gened-policies",
+        "phoenix-sophia-partner-table"
+      ],
+      "quotes": [
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "Social Science, 6 credits Pathway B must include: 3 credits of psychology"
+        },
+        {
+          "sourceId": "phoenix-catalog-2026-27-transfer-gened-policies",
+          "text": "Psychology 3 PSY 110"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "PSY 110",
+          "title": "Psychology of Learning",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "phoenix-catalog-2026-27-transfer-gened-policies"
+          ]
+        }
+      ],
+      "notes": "Social Science (6 credits); Sophia Introduction to Psychology is chosen so the Pathway B psychology content area is also covered."
+    },
+    {
+      "category": "general",
+      "group": "general-education",
+      "upper": false,
+      "institutionalOnly": false,
+      "credits": 3,
+      "id": "gen-social-science",
+      "title": "Social Science (second course)",
+      "subgroup": "social-science",
+      "areaRequirement": true,
+      "sourceIds": [
+        "phoenix-catalog-2026-27-bsb",
+        "phoenix-catalog-2026-27-transfer-gened-policies",
+        "phoenix-sophia-partner-table"
+      ],
+      "quotes": [
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "Social Science, 6 credits Pathway B must include: 3 credits of psychology"
+        },
+        {
+          "sourceId": "phoenix-catalog-2026-27-transfer-gened-policies",
+          "text": "Transfer courses that duplicate UOPX courses already apply- ing to the program"
+        }
+      ],
+      "notes": "The second Social Science course. Sophia Microeconomics and Macroeconomics are not used because they duplicate ECO 365 and ECO 372 in the required course of study."
+    },
+    {
+      "category": "general",
+      "group": "general-education",
+      "upper": false,
+      "institutionalOnly": false,
+      "credits": 3,
+      "id": "gen-additional-liberal-arts",
+      "title": "Additional Liberal Arts (with GEN 201)",
+      "subgroup": "additional-liberal-arts",
+      "areaRequirement": true,
+      "sourceIds": [
+        "phoenix-catalog-2026-27-bsb",
+        "phoenix-catalog-2026-27-transfer-gened-policies",
+        "phoenix-sophia-partner-table"
+      ],
+      "quotes": [
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "Additional Liberal Arts, 6 credits Must include: GEN 201"
+        },
+        {
+          "sourceId": "phoenix-catalog-2026-27-transfer-gened-policies",
+          "text": "Students will pursue additional breadth in the Liberal Arts by selecting courses from any of the categories listed above."
+        }
+      ],
+      "notes": "Additional Liberal Arts (6 credits) includes GEN 201; the other 3 credits may come from any general-education category (catalog: “selecting courses from any of the categories listed above”). Sophia Communication Arts rows are used here."
+    },
+    {
+      "id": "com-295",
+      "code": "COM 295",
+      "title": "Business Communications",
+      "credits": 3,
+      "category": "major",
+      "group": "major",
+      "subgroup": "required-course-of-study",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "phoenix-catalog-2026-27-bsb"
+      ],
+      "quotes": [
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "Required Course of Study: 42 credits"
+        },
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "Business Communications"
+        }
+      ],
+      "prerequisites": [
+        "gen-201",
+        "gen-comm-composition",
+        "gen-comm-research-writing",
+        "gen-hum-critical-thinking",
+        "gen-soc-psychology",
+        "gen-science-phys-bio"
+      ],
+      "prerequisiteSourceIds": [
+        "phoenix-catalog-2026-27-bsb",
+        "phoenix-catalog-2026-27-transfer-gened-policies"
+      ],
+      "prerequisiteNotes": "No course prerequisite is listed; GEN 201 comes first, and Pathway B students must meet the Phoenix Success Series content areas before any required course of study course.",
+      "notes": "Planned at UOPX. Up to 12 credits of the required course of study can be waived with comparable prior credit; this plan does not assume any waiver."
+    },
+    {
+      "id": "bis-221",
+      "code": "BIS 221",
+      "title": "Introduction to Computer Applications and Systems",
+      "credits": 3,
+      "category": "major",
+      "group": "major",
+      "subgroup": "required-course-of-study",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "phoenix-catalog-2026-27-bsb"
+      ],
+      "quotes": [
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "Required Course of Study: 42 credits"
+        },
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "Introduction to Computer Applications and Systems"
+        }
+      ],
+      "prerequisites": [
+        "gen-201",
+        "gen-comm-composition",
+        "gen-comm-research-writing",
+        "gen-hum-critical-thinking",
+        "gen-soc-psychology",
+        "gen-science-phys-bio"
+      ],
+      "prerequisiteSourceIds": [
+        "phoenix-catalog-2026-27-bsb",
+        "phoenix-catalog-2026-27-transfer-gened-policies"
+      ],
+      "prerequisiteNotes": "No course prerequisite is listed; GEN 201 comes first, and Pathway B students must meet the Phoenix Success Series content areas before any required course of study course.",
+      "notes": "Planned at UOPX. Up to 12 credits of the required course of study can be waived with comparable prior credit; this plan does not assume any waiver."
+    },
+    {
+      "id": "mgt-312",
+      "code": "MGT 312",
+      "title": "Organizational Behavior for Managers",
+      "credits": 3,
+      "category": "major",
+      "group": "major",
+      "subgroup": "required-course-of-study",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "phoenix-catalog-2026-27-bsb"
+      ],
+      "quotes": [
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "Required Course of Study: 42 credits"
+        },
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "Organizational Behavior for Managers Prerequisite(s): COM 295"
+        }
+      ],
+      "prerequisites": [
+        "com-295"
+      ],
+      "prerequisiteSourceIds": [
+        "phoenix-catalog-2026-27-bsb",
+        "phoenix-catalog-2026-27-transfer-gened-policies"
+      ],
+      "prerequisiteNotes": "Catalog prerequisite(s): COM 295.",
+      "notes": "Planned at UOPX. Up to 12 credits of the required course of study can be waived with comparable prior credit; this plan does not assume any waiver."
+    },
+    {
+      "id": "mgt-316",
+      "code": "MGT 316",
+      "title": "Managing with a Global Mindset",
+      "credits": 3,
+      "category": "major",
+      "group": "major",
+      "subgroup": "required-course-of-study",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "phoenix-catalog-2026-27-bsb"
+      ],
+      "quotes": [
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "Required Course of Study: 42 credits"
+        },
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "Managing with a Global Mindset Prerequisite(s): COM 295"
+        }
+      ],
+      "prerequisites": [
+        "com-295"
+      ],
+      "prerequisiteSourceIds": [
+        "phoenix-catalog-2026-27-bsb",
+        "phoenix-catalog-2026-27-transfer-gened-policies"
+      ],
+      "prerequisiteNotes": "Catalog prerequisite(s): COM 295.",
+      "notes": "Planned at UOPX. Up to 12 credits of the required course of study can be waived with comparable prior credit; this plan does not assume any waiver."
+    },
+    {
+      "id": "acc-290",
+      "code": "ACC 290",
+      "title": "Principles of Accounting I",
+      "credits": 3,
+      "category": "major",
+      "group": "major",
+      "subgroup": "required-course-of-study",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "phoenix-catalog-2026-27-bsb"
+      ],
+      "quotes": [
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "Required Course of Study: 42 credits"
+        },
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "Principles of Accounting I Prerequisite(s): BIS 221"
+        }
+      ],
+      "prerequisites": [
+        "bis-221"
+      ],
+      "prerequisiteSourceIds": [
+        "phoenix-catalog-2026-27-bsb",
+        "phoenix-catalog-2026-27-transfer-gened-policies"
+      ],
+      "prerequisiteNotes": "Catalog prerequisite(s): BIS 221.",
+      "notes": "Planned at UOPX. Up to 12 credits of the required course of study can be waived with comparable prior credit; this plan does not assume any waiver."
+    },
+    {
+      "id": "acc-291",
+      "code": "ACC 291",
+      "title": "Principles of Accounting II",
+      "credits": 3,
+      "category": "major",
+      "group": "major",
+      "subgroup": "required-course-of-study",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "phoenix-catalog-2026-27-bsb"
+      ],
+      "quotes": [
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "Required Course of Study: 42 credits"
+        },
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "Principles of Accounting II Prerequisite(s): ACC 290"
+        }
+      ],
+      "prerequisites": [
+        "acc-290"
+      ],
+      "prerequisiteSourceIds": [
+        "phoenix-catalog-2026-27-bsb",
+        "phoenix-catalog-2026-27-transfer-gened-policies"
+      ],
+      "prerequisiteNotes": "Catalog prerequisite(s): ACC 290.",
+      "notes": "Planned at UOPX. Up to 12 credits of the required course of study can be waived with comparable prior credit; this plan does not assume any waiver."
+    },
+    {
+      "id": "ldr-321t",
+      "code": "LDR 321T",
+      "title": "Modern Leadership",
+      "credits": 3,
+      "category": "major",
+      "group": "major",
+      "subgroup": "required-course-of-study",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "phoenix-catalog-2026-27-bsb"
+      ],
+      "quotes": [
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "Required Course of Study: 42 credits"
+        },
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "Modern Leadership Prerequisite(s): MGT 312"
+        }
+      ],
+      "prerequisites": [
+        "mgt-312"
+      ],
+      "prerequisiteSourceIds": [
+        "phoenix-catalog-2026-27-bsb",
+        "phoenix-catalog-2026-27-transfer-gened-policies"
+      ],
+      "prerequisiteNotes": "Catalog prerequisite(s): MGT 312.",
+      "notes": "Planned at UOPX. Up to 12 credits of the required course of study can be waived with comparable prior credit; this plan does not assume any waiver."
+    },
+    {
+      "id": "eth-321",
+      "code": "ETH 321",
+      "title": "Ethical and Legal Topics in Business",
+      "credits": 3,
+      "category": "major",
+      "group": "major",
+      "subgroup": "required-course-of-study",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "phoenix-catalog-2026-27-bsb"
+      ],
+      "quotes": [
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "Required Course of Study: 42 credits"
+        },
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "Ethical and Legal Topics in Business Prerequisite(s): COM 295"
+        }
+      ],
+      "prerequisites": [
+        "com-295"
+      ],
+      "prerequisiteSourceIds": [
+        "phoenix-catalog-2026-27-bsb",
+        "phoenix-catalog-2026-27-transfer-gened-policies"
+      ],
+      "prerequisiteNotes": "Catalog prerequisite(s): COM 295.",
+      "notes": "Planned at UOPX. Up to 12 credits of the required course of study can be waived with comparable prior credit; this plan does not assume any waiver."
+    },
+    {
+      "id": "eco-365",
+      "code": "ECO 365",
+      "title": "Principles of Microeconomics",
+      "credits": 3,
+      "category": "major",
+      "group": "major",
+      "subgroup": "required-course-of-study",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "phoenix-catalog-2026-27-bsb"
+      ],
+      "quotes": [
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "Required Course of Study: 42 credits"
+        },
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "Principles of Microeconomics Prerequisite(s): BIS 221"
+        }
+      ],
+      "prerequisites": [
+        "bis-221"
+      ],
+      "prerequisiteSourceIds": [
+        "phoenix-catalog-2026-27-bsb",
+        "phoenix-catalog-2026-27-transfer-gened-policies"
+      ],
+      "prerequisiteNotes": "Catalog prerequisite(s): BIS 221.",
+      "notes": "Planned at UOPX. Up to 12 credits of the required course of study can be waived with comparable prior credit; this plan does not assume any waiver."
+    },
+    {
+      "id": "eco-372",
+      "code": "ECO 372",
+      "title": "Principles of Macroeconomics",
+      "credits": 3,
+      "category": "major",
+      "group": "major",
+      "subgroup": "required-course-of-study",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "phoenix-catalog-2026-27-bsb"
+      ],
+      "quotes": [
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "Required Course of Study: 42 credits"
+        },
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "Principles of Macroeconomics Prerequisite(s): BIS 221"
+        }
+      ],
+      "prerequisites": [
+        "bis-221"
+      ],
+      "prerequisiteSourceIds": [
+        "phoenix-catalog-2026-27-bsb",
+        "phoenix-catalog-2026-27-transfer-gened-policies"
+      ],
+      "prerequisiteNotes": "Catalog prerequisite(s): BIS 221.",
+      "notes": "Planned at UOPX. Up to 12 credits of the required course of study can be waived with comparable prior credit; this plan does not assume any waiver."
+    },
+    {
+      "id": "fin-370",
+      "code": "FIN 370",
+      "title": "Finance for Business",
+      "credits": 3,
+      "category": "major",
+      "group": "major",
+      "subgroup": "required-course-of-study",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "phoenix-catalog-2026-27-bsb"
+      ],
+      "quotes": [
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "Required Course of Study: 42 credits"
+        },
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "Finance for Business Prerequisite(s): ACC 291"
+        }
+      ],
+      "prerequisites": [
+        "acc-291"
+      ],
+      "prerequisiteSourceIds": [
+        "phoenix-catalog-2026-27-bsb",
+        "phoenix-catalog-2026-27-transfer-gened-policies"
+      ],
+      "prerequisiteNotes": "Catalog prerequisite(s): ACC 291.",
+      "notes": "Planned at UOPX. Up to 12 credits of the required course of study can be waived with comparable prior credit; this plan does not assume any waiver."
+    },
+    {
+      "id": "mkt-421",
+      "code": "MKT 421",
+      "title": "Marketing",
+      "credits": 3,
+      "category": "major",
+      "group": "major",
+      "subgroup": "required-course-of-study",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "phoenix-catalog-2026-27-bsb"
+      ],
+      "quotes": [
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "Required Course of Study: 42 credits"
+        },
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "Marketing Prerequisite(s): FIN 370"
+        }
+      ],
+      "prerequisites": [
+        "fin-370"
+      ],
+      "prerequisiteSourceIds": [
+        "phoenix-catalog-2026-27-bsb",
+        "phoenix-catalog-2026-27-transfer-gened-policies"
+      ],
+      "prerequisiteNotes": "Catalog prerequisite(s): FIN 370.",
+      "notes": "Planned at UOPX. Up to 12 credits of the required course of study can be waived with comparable prior credit; this plan does not assume any waiver."
+    },
+    {
+      "id": "qnt-375",
+      "code": "QNT 375",
+      "title": "Business Data Analytics",
+      "credits": 3,
+      "category": "major",
+      "group": "major",
+      "subgroup": "required-course-of-study",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "phoenix-catalog-2026-27-bsb"
+      ],
+      "quotes": [
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "Required Course of Study: 42 credits"
+        },
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "Business Data Analytics Prerequisite(s): Math Proficiency"
+        }
+      ],
+      "prerequisites": [
+        "gen-201",
+        "gen-math-1"
+      ],
+      "prerequisiteSourceIds": [
+        "phoenix-catalog-2026-27-bsb",
+        "phoenix-catalog-2026-27-transfer-gened-policies"
+      ],
+      "prerequisiteNotes": "Catalog prerequisite: Math Proficiency. The University Proficiency policy accepts an ACE-recommended transfer course of at least two semester credits that counts toward general education, so the plan schedules it after the first Mathematics course.",
+      "notes": "Planned at UOPX. Up to 12 credits of the required course of study can be waived with comparable prior credit; this plan does not assume any waiver."
+    },
+    {
+      "id": "bus-475",
+      "code": "BUS 475",
+      "title": "Integrated Business Topics",
+      "credits": 3,
+      "category": "major",
+      "group": "major",
+      "subgroup": "capstone",
+      "upper": true,
+      "institutionalOnly": true,
+      "sourceIds": [
+        "phoenix-catalog-2026-27-bsb"
+      ],
+      "quotes": [
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "Required Course of Study: 42 credits"
+        },
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "Integrated Business Topics Prerequisite(s): MKT 421, ECO 365, ECO 372, ETH 321, MGT 316, QNT 375, LDR 321T, FIN 370"
+        },
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "The following course(s) may not be waived: BUS 475"
+        }
+      ],
+      "prerequisites": [
+        "mkt-421",
+        "eco-365",
+        "eco-372",
+        "eth-321",
+        "mgt-316",
+        "qnt-375",
+        "ldr-321t",
+        "fin-370"
+      ],
+      "prerequisiteSourceIds": [
+        "phoenix-catalog-2026-27-bsb",
+        "phoenix-catalog-2026-27-transfer-gened-policies"
+      ],
+      "prerequisiteNotes": "Catalog prerequisite(s): MKT 421, ECO 365, ECO 372, ETH 321, MGT 316, QNT 375, LDR 321T, FIN 370.",
+      "notes": "Capstone, taken at UOPX: the catalog says BUS 475 may not be waived."
+    },
+    {
+      "id": "electives-1",
+      "title": "Elective in any area · course 1 of 14",
+      "credits": 3,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "electives",
+      "sourceIds": [
+        "phoenix-catalog-2026-27-bsb",
+        "phoenix-sophia-partner-table"
+      ],
+      "quotes": [
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "Electives: 42 credits"
+        },
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "With the exception of GEN 201, general education and elective course requirements may be satisfied using any of the following means:"
+        },
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "Activities that are acceptable in transfer to the University"
+        }
+      ],
+      "notes": "Electives (42 credits) can be met with UOPX courses or credit acceptable in transfer. Outside options here are Sophia rows University of Phoenix places in Interdisciplinary/Elective (or Communication Arts), excluding Sophia courses that duplicate a required BSB course."
+    },
+    {
+      "id": "electives-2",
+      "title": "Elective in any area · course 2 of 14",
+      "credits": 3,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "electives",
+      "sourceIds": [
+        "phoenix-catalog-2026-27-bsb",
+        "phoenix-sophia-partner-table"
+      ],
+      "quotes": [
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "Electives: 42 credits"
+        },
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "With the exception of GEN 201, general education and elective course requirements may be satisfied using any of the following means:"
+        },
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "Activities that are acceptable in transfer to the University"
+        }
+      ],
+      "notes": "Electives (42 credits) can be met with UOPX courses or credit acceptable in transfer. Outside options here are Sophia rows University of Phoenix places in Interdisciplinary/Elective (or Communication Arts), excluding Sophia courses that duplicate a required BSB course."
+    },
+    {
+      "id": "electives-3",
+      "title": "Elective in any area · course 3 of 14",
+      "credits": 3,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "electives",
+      "sourceIds": [
+        "phoenix-catalog-2026-27-bsb",
+        "phoenix-sophia-partner-table"
+      ],
+      "quotes": [
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "Electives: 42 credits"
+        },
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "With the exception of GEN 201, general education and elective course requirements may be satisfied using any of the following means:"
+        },
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "Activities that are acceptable in transfer to the University"
+        }
+      ],
+      "notes": "Electives (42 credits) can be met with UOPX courses or credit acceptable in transfer. Outside options here are Sophia rows University of Phoenix places in Interdisciplinary/Elective (or Communication Arts), excluding Sophia courses that duplicate a required BSB course."
+    },
+    {
+      "id": "electives-4",
+      "title": "Elective in any area · course 4 of 14",
+      "credits": 3,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "electives",
+      "sourceIds": [
+        "phoenix-catalog-2026-27-bsb",
+        "phoenix-sophia-partner-table"
+      ],
+      "quotes": [
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "Electives: 42 credits"
+        },
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "With the exception of GEN 201, general education and elective course requirements may be satisfied using any of the following means:"
+        },
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "Activities that are acceptable in transfer to the University"
+        }
+      ],
+      "notes": "Electives (42 credits) can be met with UOPX courses or credit acceptable in transfer. Outside options here are Sophia rows University of Phoenix places in Interdisciplinary/Elective (or Communication Arts), excluding Sophia courses that duplicate a required BSB course."
+    },
+    {
+      "id": "electives-5",
+      "title": "Elective in any area · course 5 of 14",
+      "credits": 3,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "electives",
+      "sourceIds": [
+        "phoenix-catalog-2026-27-bsb",
+        "phoenix-sophia-partner-table"
+      ],
+      "quotes": [
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "Electives: 42 credits"
+        },
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "With the exception of GEN 201, general education and elective course requirements may be satisfied using any of the following means:"
+        },
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "Activities that are acceptable in transfer to the University"
+        }
+      ],
+      "notes": "Electives (42 credits) can be met with UOPX courses or credit acceptable in transfer. Outside options here are Sophia rows University of Phoenix places in Interdisciplinary/Elective (or Communication Arts), excluding Sophia courses that duplicate a required BSB course."
+    },
+    {
+      "id": "electives-6",
+      "title": "Elective in any area · course 6 of 14",
+      "credits": 3,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "electives",
+      "sourceIds": [
+        "phoenix-catalog-2026-27-bsb",
+        "phoenix-sophia-partner-table"
+      ],
+      "quotes": [
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "Electives: 42 credits"
+        },
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "With the exception of GEN 201, general education and elective course requirements may be satisfied using any of the following means:"
+        },
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "Activities that are acceptable in transfer to the University"
+        }
+      ],
+      "notes": "Electives (42 credits) can be met with UOPX courses or credit acceptable in transfer. Outside options here are Sophia rows University of Phoenix places in Interdisciplinary/Elective (or Communication Arts), excluding Sophia courses that duplicate a required BSB course."
+    },
+    {
+      "id": "electives-7",
+      "title": "Elective in any area · course 7 of 14",
+      "credits": 3,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "electives",
+      "sourceIds": [
+        "phoenix-catalog-2026-27-bsb",
+        "phoenix-sophia-partner-table"
+      ],
+      "quotes": [
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "Electives: 42 credits"
+        },
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "With the exception of GEN 201, general education and elective course requirements may be satisfied using any of the following means:"
+        },
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "Activities that are acceptable in transfer to the University"
+        }
+      ],
+      "notes": "Electives (42 credits) can be met with UOPX courses or credit acceptable in transfer. Outside options here are Sophia rows University of Phoenix places in Interdisciplinary/Elective (or Communication Arts), excluding Sophia courses that duplicate a required BSB course."
+    },
+    {
+      "id": "electives-8",
+      "title": "Elective in any area · course 8 of 14",
+      "credits": 3,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "electives",
+      "sourceIds": [
+        "phoenix-catalog-2026-27-bsb",
+        "phoenix-sophia-partner-table"
+      ],
+      "quotes": [
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "Electives: 42 credits"
+        },
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "With the exception of GEN 201, general education and elective course requirements may be satisfied using any of the following means:"
+        },
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "Activities that are acceptable in transfer to the University"
+        }
+      ],
+      "notes": "Electives (42 credits) can be met with UOPX courses or credit acceptable in transfer. Outside options here are Sophia rows University of Phoenix places in Interdisciplinary/Elective (or Communication Arts), excluding Sophia courses that duplicate a required BSB course."
+    },
+    {
+      "id": "electives-9",
+      "title": "Elective in any area · course 9 of 14",
+      "credits": 3,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "electives",
+      "sourceIds": [
+        "phoenix-catalog-2026-27-bsb",
+        "phoenix-sophia-partner-table"
+      ],
+      "quotes": [
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "Electives: 42 credits"
+        },
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "With the exception of GEN 201, general education and elective course requirements may be satisfied using any of the following means:"
+        },
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "Activities that are acceptable in transfer to the University"
+        }
+      ],
+      "notes": "Electives (42 credits) can be met with UOPX courses or credit acceptable in transfer. Outside options here are Sophia rows University of Phoenix places in Interdisciplinary/Elective (or Communication Arts), excluding Sophia courses that duplicate a required BSB course."
+    },
+    {
+      "id": "electives-10",
+      "title": "Elective in any area · course 10 of 14",
+      "credits": 3,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "electives",
+      "sourceIds": [
+        "phoenix-catalog-2026-27-bsb",
+        "phoenix-sophia-partner-table"
+      ],
+      "quotes": [
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "Electives: 42 credits"
+        },
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "With the exception of GEN 201, general education and elective course requirements may be satisfied using any of the following means:"
+        },
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "Activities that are acceptable in transfer to the University"
+        }
+      ],
+      "notes": "Electives (42 credits) can be met with UOPX courses or credit acceptable in transfer. Outside options here are Sophia rows University of Phoenix places in Interdisciplinary/Elective (or Communication Arts), excluding Sophia courses that duplicate a required BSB course."
+    },
+    {
+      "id": "electives-11",
+      "title": "Elective in any area · course 11 of 14",
+      "credits": 3,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "electives",
+      "sourceIds": [
+        "phoenix-catalog-2026-27-bsb",
+        "phoenix-sophia-partner-table"
+      ],
+      "quotes": [
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "Electives: 42 credits"
+        },
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "With the exception of GEN 201, general education and elective course requirements may be satisfied using any of the following means:"
+        },
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "Activities that are acceptable in transfer to the University"
+        }
+      ],
+      "notes": "Electives (42 credits) can be met with UOPX courses or credit acceptable in transfer. Outside options here are Sophia rows University of Phoenix places in Interdisciplinary/Elective (or Communication Arts), excluding Sophia courses that duplicate a required BSB course."
+    },
+    {
+      "id": "electives-12",
+      "title": "Elective in any area · course 12 of 14",
+      "credits": 3,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "electives",
+      "sourceIds": [
+        "phoenix-catalog-2026-27-bsb",
+        "phoenix-sophia-partner-table"
+      ],
+      "quotes": [
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "Electives: 42 credits"
+        },
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "With the exception of GEN 201, general education and elective course requirements may be satisfied using any of the following means:"
+        },
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "Activities that are acceptable in transfer to the University"
+        }
+      ],
+      "notes": "Electives (42 credits) can be met with UOPX courses or credit acceptable in transfer. Outside options here are Sophia rows University of Phoenix places in Interdisciplinary/Elective (or Communication Arts), excluding Sophia courses that duplicate a required BSB course."
+    },
+    {
+      "id": "electives-13",
+      "title": "Elective in any area · course 13 of 14",
+      "credits": 3,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "electives",
+      "sourceIds": [
+        "phoenix-catalog-2026-27-bsb",
+        "phoenix-sophia-partner-table"
+      ],
+      "quotes": [
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "Electives: 42 credits"
+        },
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "With the exception of GEN 201, general education and elective course requirements may be satisfied using any of the following means:"
+        },
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "Activities that are acceptable in transfer to the University"
+        }
+      ],
+      "notes": "Electives (42 credits) can be met with UOPX courses or credit acceptable in transfer. Outside options here are Sophia rows University of Phoenix places in Interdisciplinary/Elective (or Communication Arts), excluding Sophia courses that duplicate a required BSB course."
+    },
+    {
+      "id": "electives-14",
+      "title": "Elective in any area · course 14 of 14",
+      "credits": 3,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "electives",
+      "sourceIds": [
+        "phoenix-catalog-2026-27-bsb",
+        "phoenix-sophia-partner-table"
+      ],
+      "quotes": [
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "Electives: 42 credits"
+        },
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "With the exception of GEN 201, general education and elective course requirements may be satisfied using any of the following means:"
+        },
+        {
+          "sourceId": "phoenix-catalog-2026-27-bsb",
+          "text": "Activities that are acceptable in transfer to the University"
+        }
+      ],
+      "notes": "Electives (42 credits) can be met with UOPX courses or credit acceptable in transfer. Outside options here are Sophia rows University of Phoenix places in Interdisciplinary/Elective (or Communication Arts), excluding Sophia courses that duplicate a required BSB course."
+    }
+  ]
+}
