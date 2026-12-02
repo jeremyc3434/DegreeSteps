@@ -113,7 +113,7 @@ test('Capella and ACE pages show single estimates, billing sessions, the conditi
   const dba=by['capella-dba-general-management'],edd=by['ace-edd-leadership'];
   const html=renderDoctoralProgram(dba,{sources:built.sources,accreditation:gate.schools.find(s=>s.unitId===dba.unitId)});
   assert.match(html,/\$38,000<\/p><p class="doctoral-estimate-note">Estimated total at a realistic 28 month pace/);
-  assert.match(html,/10 billing sessions/);assert.match(html,/Tuition cap, if you qualify/);assert.match(html,/\$47,625 with the tuition cap, if you qualify/);
+  assert.match(html,/10 billing sessions/);assert.match(html,/Tuition cap, if you qualify/);assert.match(html,/\$47,625 with cap\*/);
   assert.match(html,/Each extra 12-week billing session: about \$3,800/);assert.match(html,/Regionally accredited by HLC/);assert.equal((html.match(/class="site-button"/g)||[]).length,1);
   const ace=renderDoctoralProgram(edd,{sources:built.sources,accreditation:gate.schools.find(s=>s.unitId===edd.unitId)});
   assert.match(ace,/\$24,810<\/p>/);assert.match(ace,/Regionally accredited by HLC/);assert.doesNotMatch(ace,/Accepted/);
