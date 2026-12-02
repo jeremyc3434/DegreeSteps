@@ -28,7 +28,7 @@ export function estimate(program,months,sessions=null){
   const terms=sessions!==null?sessions:Number.isFinite(termMonths)&&termMonths>0?Math.ceil(months/termMonths):null;
   const fees=list(f.fees?.items);let tuition=0;
   if(t.model==='flat-term'){if(!terms)throw new TypeError(`${program.id}: flat-term tuition needs a published session length or billing-session count.`);tuition=terms*t.amount;}
-  else if(t.model==='per-credit'){const transfer=f.transfer?.state==='published'&&Number.isFinite(f.transfer.value)?f.transfer.value:0;tuition=(f.credits.value-transfer)*t.amount;}
+  else if(t.model==='per-credit'){const transfer=f.transfer?.state==='published'&&f.transfer.applyToEstimate===true&&Number.isFinite(f.transfer.value)?f.transfer.value:0;tuition=(f.credits.value-transfer)*t.amount;}
   else throw new TypeError(`${program.id}: unsupported tuition model ${t.model}.`);
   const perTerm=fees.filter(x=>x.per==='term').reduce((n,x)=>n+x.amount,0),once=fees.filter(x=>x.per==='once').reduce((n,x)=>n+x.amount,0);
   const cents=n=>Math.round(n*100)/100,termFees=terms?terms*perTerm:0,total=cents(tuition+termFees+once),out={months,terms,tuition,fees:cents(termFees+once),total};
@@ -36,6 +36,9 @@ export function estimate(program,months,sessions=null){
   if(Number.isFinite(t.cap)&&tuition>t.cap)out.capped={tuition:t.cap,total:cents(t.cap+termFees+once)};
   return out;
 }
+
+/** A school-reported graduate outcome (for example a median time and median tuition-and-fees total) found by its months. */
+function graduateOf(program,months){return list(program.facts.graduateOutcome?.items).find(i=>i.months===months&&Number.isFinite(i.total))||null;}
 
 function verify(data){
   const errors=[],captures=new Map(),sources=new Map();
@@ -67,12 +70,14 @@ function verify(data){
     checkEvidence(`${p.id}.tuition.cap`,f.tuition?.capEvidence,false);
     if(f.tuition?.state==='published'&&(!Number.isFinite(f.tuition.amount)||!['flat-term','per-credit'].includes(f.tuition.model)||!f.tuition.year))errors.push(`${p.id}: tuition needs model, amount and year`);
     for(const item of list(f.fees?.items)){if(!item.label||!Number.isFinite(item.amount)||!['term','once'].includes(item.per))errors.push(`${p.id}: fee ${item.label} needs amount and per (term or once)`);checkEvidence(`${p.id}.fees.${item.label}`,item.evidence,true);}
+    for(const item of list(f.graduateOutcome?.items)){if(!Number.isFinite(item.months)||!Number.isFinite(item.total)||!item.label)errors.push(`${p.id}: a graduate outcome needs months, total and a label`);checkEvidence(`${p.id}.graduateOutcome.${item.label}`,item.evidence,true);}
     if(f.transfer?.state==='published'&&(!Number.isFinite(f.transfer.value)||f.transfer.value<0||f.transfer.value>f.credits?.value))errors.push(`${p.id}: transfer must be a credit value within the program`);
     if(!list(p.paceScenarios).length)errors.push(`${p.id}: at least one pace scenario is needed`);
     for(const s of list(p.paceScenarios)){if(!['example-fast-pace','published-minimum','school-pace-fast','school-pace-slow','published-typical-low','published-typical-high','realistic-low','realistic-high','published-maximum'].includes(s.basis))errors.push(`${p.id}: unknown pace basis ${s.basis}`);
       if(s.basis==='published-typical-low'&&s.months!==f.typicalTime?.monthsLow||s.basis==='published-typical-high'&&s.months!==f.typicalTime?.monthsHigh||s.basis==='published-maximum'&&s.months!==f.maximumTime?.months||s.basis==='published-minimum'&&s.months!==f.minimumTime?.months||s.basis==='school-pace-fast'&&s.months!==f.schoolPace?.fastMonths||s.basis==='school-pace-slow'&&s.months!==f.schoolPace?.slowMonths)errors.push(`${p.id}: pace ${s.months} does not match its published ${s.basis}`);
+      if(s.graduateTotal&&(f.graduateOutcome?.state!=='published'||!graduateOf(p,s.months)))errors.push(`${p.id}: a graduate-reported scenario at ${s.months} months needs a published graduateOutcome item with that month count and a total`);
       if(/^realistic-/.test(s.basis)&&!p.realisticDefault)errors.push(`${p.id}: realistic pace ${s.months} needs a realisticDefault`);
-      try{estimate(p,s.months,s.sessions??null);}catch(e){errors.push(e.message);}}
+      if(!s.graduateTotal)try{estimate(p,s.months,s.sessions??null);}catch(e){errors.push(e.message);}}
     // Realistic default (2026-12-01): the headline estimate. It must cite who reported it and, when the school publishes a typical range, sit inside it.
     const r=p.realisticDefault;
     if(r){if(!Number.isFinite(r.monthsLow)||!Number.isFinite(r.monthsHigh)||r.monthsLow>r.monthsHigh||!['graduate-report','published-typical'].includes(r.basis)||!r.note)errors.push(`${p.id}: realisticDefault needs monthsLow<=monthsHigh, basis (graduate-report or published-typical) and a note`);
@@ -86,7 +91,7 @@ export function buildDoctoralPrograms(data=JSON.parse(fs.readFileSync(path.join(
   const errors=verify(data);if(errors.length)throw new Error('Doctoral program evidence failed:\n'+errors.join('\n'));
   const usedSources=new Set();
   const programs=data.programs.map(p=>{
-    const scenarios=p.paceScenarios.map(s=>{const{sessions,...rest}=s;return{...rest,...estimate(p,s.months,sessions??null)};});
+    const scenarios=p.paceScenarios.map(s=>{const{sessions,graduateTotal,...rest}=s;if(graduateTotal){const g=graduateOf(p,s.months);return{...rest,months:s.months,terms:null,tuition:null,fees:null,total:g.total,graduateReported:true};}return{...rest,...estimate(p,s.months,sessions??null)};});
     const realistic=scenarios.filter(s=>p.realisticDefault&&(s.months===p.realisticDefault.monthsLow||s.months===p.realisticDefault.monthsHigh)),typical=realistic.length?realistic:scenarios.filter(s=>/^published-typical/.test(s.basis)),longest=scenarios.find(s=>s.basis==='published-maximum');
     const termMonths=p.facts.session?.months,termWeeks=p.facts.session?.weeks,perTerm=list(p.facts.fees?.items).filter(x=>x.per==='term').reduce((n,x)=>n+x.amount,0);
     const extraTerm=p.facts.tuition.model==='flat-term'&&(termMonths||termWeeks)?{months:termMonths||null,weeks:termWeeks||null,cost:p.facts.tuition.amount+perTerm}:null;
