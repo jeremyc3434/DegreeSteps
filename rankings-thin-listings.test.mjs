@@ -25,7 +25,7 @@ test('University of the People is scored on its standard 50%, not the exception 
   assert.deepEqual(t.map(f=>f.value),[50]);assert.match(t[0].label,/by exception/);
 });
 
-test('the six thin listings are no longer provider-only',async()=>{
+test('five thin listings are no longer provider-only (Rio Salado blocks automated retrieval and stays in the research backlog)',async()=>{
   const data=await json('dist/data/college-rankings.json');
   for(const id of [...Object.keys(want),'ipeds-488846'])assert.equal(data.schools.find(x=>x.id===id).transferEvidence.state,'published-limit',id);
 });
