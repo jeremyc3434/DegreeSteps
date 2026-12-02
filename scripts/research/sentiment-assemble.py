@@ -1,5 +1,11 @@
 import json,re,html,os,sys
-sys.path.insert(0,'.'); from spec import SPEC
+# Research helper (not run in CI). Run inside the research folder that holds notes/, df_threads*.json and spec.py.
+sys.path.insert(0,'.')
+try:
+    from spec import SPEC
+except ImportError:
+    import importlib.util
+    _spec=importlib.util.spec_from_file_location('spec',os.path.join(os.path.dirname(__file__),'sentiment-spec.py')); _m=importlib.util.module_from_spec(_spec); _spec.loader.exec_module(_m); SPEC=_m.SPEC
 norm=lambda s:re.sub(r'\s+',' ',s.replace('’',"'").replace('‘',"'").replace('“','"').replace('”','"')).strip().lower()
 df={}
 for f in ['df_threads.json','df_threads2.json']:
