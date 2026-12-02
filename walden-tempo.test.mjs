@@ -1,4 +1,4 @@
-/** Walden Tempo Learning® plans (BSBA, BS in Criminal Justice, BS in Early Childhood Studies and BS in Public Health): competency-based, subscription-priced, quarter credits. No network. */
+/** Walden Tempo Learning® plans (BSBA, BS in Criminal Justice, BS in Early Childhood Studies, BS in Public Health and RN-BSN, quarter credits; MBA and MS in Human Resource Management, semester credits): competency-based, subscription-priced. No network. */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
@@ -16,6 +16,8 @@ const PLANS=[
   {id:'curriculum-walden-university-bs-early-childhood-studies-tempo',route:'walden-university-bs-early-childhood-studies-tempo',credits:180,walden:['educ-1101tl','educ-3404tl','educ-4120tl','educ-4121tl','educ-4220tl'],rate:1650,later:'$1,700'},
   // BS Public Health: only the PUBH 4900 capstone is on the handbook's no-transfer list (HMNT 1001, HMNT 1002 and PUBH 4925 are not in the Tempo ledger).
   {id:'curriculum-walden-university-bs-public-health-tempo',route:'walden-university-bs-public-health-tempo',credits:180,walden:['pubh-4900'],rate:2900,later:'$3,000',upper:55},
+  // RN-BSN: handbook accepts no transfer credit for NURS 3021 or NURS 4300 (its NURS 3100/4210/4220 entries are not in the Tempo core ledger).
+  {id:'curriculum-walden-university-bs-nursing-rn-bsn-tempo',route:'walden-university-bs-nursing-rn-bsn-tempo',credits:180,walden:['nurs-3021','nurs-4300'],rate:3750,later:'$3,850'},
 ];
 
 for(const p of PLANS)test(`${p.route}: real quarter credits, handbook transfer box, Sophia only from Walden's list`,()=>{
@@ -45,4 +47,40 @@ test('every Tempo plan stay at the confirmation tier with an estimate and no acc
     assert.ok(plan.estimate.min>0&&plan.estimate.max>=plan.estimate.min);
     assert.ok(!/accepted/i.test(JSON.stringify(plan.questions)));
   }
+});
+
+// Graduate Tempo plans are semester-credit, Walden-only ledgers: no Sophia or other outside provider, no incoming award proposed.
+const GRAD=[
+  {id:'curriculum-walden-university-mba-tempo',route:'walden-university-mba-tempo',rate:3100,later:'$3,100',walden:['wmba-6000a','wmba-6990a'],fee:'$190'},
+  {id:'curriculum-walden-university-ms-human-resource-management-tempo',route:'walden-university-ms-human-resource-management-tempo',rate:4000,later:'$4,100',walden:['mhrm-6101','mhrm-6901'],fee:'$190'},
+];
+for(const p of GRAD)test(`${p.route}: 30 real semester credits, Walden-only, handbook transfer ambiguity disclosed, subscription estimate`,()=>{
+  const m=doc.models.find(x=>x.id===p.id);assert.ok(m);
+  assert.equal(m.level,'master');assert.equal(m.creditSystem,'semester');assert.equal(m.totalCredits,30);
+  assert.equal(m.requirements.length,10);assert.ok(m.requirements.every(r=>r.credits===3&&r.upper!==true));
+  assert.equal(m.requirements.reduce((s,r)=>s+r.credits,0),30,'real semester units add up to the degree');
+  assert.equal(m.externalMaxCredits,15);assert.equal(m.institutionMinCredits,15);
+  assert.deepEqual(m.requirements.filter(r=>r.institutionalOnly).map(r=>r.id).sort(),p.walden);
+  const outside=m.requirements.flatMap(r=>(r.options||[]).filter(o=>o.provider!=='University'));
+  assert.equal(outside.length,0,'no outside provider credit is proposed for a master’s program');
+  assert.equal(m.paceModel,'competency-subscription');assert.equal(m.learningFormat,'Tempo Learning®');
+  assert.equal(m.pricing.model,'subscription');assert.equal(m.pricing.amount,p.rate);assert.equal(m.pricing.period,'3 months');assert.equal(m.pricing.fees[0].amount,185);
+  assert.ok(m.pricing.notes.some(n=>n.includes(p.later)&&/March 1, 2027/.test(n)&&n.includes('$190')),'the March 2027 increase is disclosed');
+  assert.ok(m.pricing.notes.some(n=>/student’s own scenario/.test(n)),'the number of subscription periods is a scenario, not a predicted pace');
+  const rules=m.rulesNotes.join(' ');
+  assert.match(rules,/25 quarter credits/);assert.match(rules,/15 semester credits/);assert.match(rules,/confirm with Walden/,'the two handbook transfer rows are disclosed, not guessed');
+  assert.ok(!/accepted/i.test(rules));
+});
+
+test('graduate Tempo plans publish estimates and appear in the plan library without any accepted course',async()=>{
+  const plans=(await json('dist/data/plan-library-index.json')).plans;
+  for(const p of GRAD){
+    const plan=plans[p.route];assert.ok(plan,p.route);
+    assert.equal(plan.tier,'confirmation');assert.equal(plan.published,false);assert.equal(plan.start.total,30);assert.equal(plan.start.outside,0);
+    assert.equal(plan.fit.creditSystem,'semester');assert.equal(plan.fit.tuitionLabel,`$${p.rate.toLocaleString('en-US')} per 3 months`);
+    assert.ok(plan.estimate.min>0&&plan.estimate.max>=plan.estimate.min);
+    assert.ok(!/accepted/i.test(JSON.stringify(plan.questions)));
+  }
+  const rates=(await json('content/estimates/plan-estimate-rates.json')).entries;
+  for(const [id,rate] of [['walden-mba-tempo-2026',3100],['walden-mshrm-tempo-2026',4000]]){const e=rates.find(x=>x.id===id);assert.ok(e&&e.creditSystem==='semester'&&e.degreeUnits===30&&e.tuition.termRate===rate&&e.feesPerTerm===185);}
 });
