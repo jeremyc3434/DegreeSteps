@@ -1029,82 +1029,96 @@
     {
       "modelId": null,
       "creditFacts": {
-        "totalCredits": null,
-        "creditUnit": null,
-        "maxTransferCredits": null,
-        "maxTransferPercent": null,
-        "institutionalMinCredits": null,
+        "totalCredits": 90,
+        "creditUnit": "quarter",
+        "maxTransferCredits": 0,
+        "maxTransferPercent": 0,
+        "institutionalMinCredits": 90,
         "alternativeMaxCredits": null,
-        "notes": [],
-        "sources": []
+        "notes": [
+          "90 quarter credits in 11 courses, including a 9-credit Dissertation in Practice or Capstone.",
+          "The catalog lists graduate transfer credit only for programs that allow it, and the DBA entry has none, so all 90 credits are earned at South College."
+        ],
+        "sources": [
+          {
+            "title": "South College 2026-2028 Catalog: Business Administration, DBA",
+            "url": "https://catalog.south.edu/preview_program.php?catoid=8&poid=2195",
+            "type": "official-reviewed",
+            "checkedOn": "2026-12-01"
+          },
+          {
+            "title": "South College 2026-2028 Catalog: Admissions (graduate transfer credit)",
+            "url": "https://catalog.south.edu/content.php?catoid=8&navoid=416",
+            "type": "official-reviewed",
+            "checkedOn": "2026-12-01"
+          }
+        ]
       },
       "id": "south-college-dba",
       "school": "South College",
-      "title": "DBA: competency-based doctoral option to investigate",
+      "title": "Doctor of Business Administration (DBA): online, competency-based",
       "level": "doctorate",
       "field": "business",
       "modalities": [
         "online"
       ],
-      "modalityNeedsConfirmation": true,
       "coverage": "school-profile",
       "goals": [
         "any-degree",
         "career-growth"
       ],
-      "summary": "The doctoral research identifies South College as a DBA candidate with competency-based delivery. Establish current availability, entry credentials and the research sequence before building a doctoral plan.",
+      "summary": "South College’s 2026–2028 catalog lists a 90-quarter-credit online DBA taught through competency-based education. Tuition is a flat $7,000 per 6-month term (2026–2027) plus a $695 technology fee each term, so a faster pace means fewer terms to pay for. The school says many students finish in 18–30 months, and a realistic plan is 18–24 months (about $23,435–$31,130). 12 months (about $15,740) is possible but demanding. The program must be finished within 54 months.",
       "constraints": [
-        "No current DBA curriculum or program-specific primary page was verified locally.",
-        "Admission credentials, doctoral transfer and minimum remaining institutional work are unknown here.",
-        "Research, supervision and approval milestones can control completion time."
+        "No transfer credit: the catalog lists graduate transfer credit only for programs that allow it, and the DBA entry has none.",
+        "One course at a time: each course must reach Mastery before the next one opens.",
+        "Complete at least 8 credits each 6-month term to stay in good standing, and one full competency in your first 28 days."
       ],
       "mechanisms": [
-        "Conditional competency-based doctoral study",
-        "Eligible graduate-work evaluation",
-        "Research milestone planning"
+        "Competency-based: you move on as soon as you show mastery",
+        "A flat price for each 6-month term, so finishing sooner costs less",
+        "The Dissertation in Practice or Capstone is one 9-credit course inside the 90 credits"
       ],
       "sources": [
         {
-          "title": "Doctoral pathways and research requirements",
-          "url": "https://degreeforum.miraheze.org/wiki/Doctoral_studies",
-          "type": "community-research",
-          "checkedOn": "2026-10-30"
+          "title": "South College 2026-2028 Catalog: Business Administration, DBA",
+          "url": "https://catalog.south.edu/preview_program.php?catoid=8&poid=2195",
+          "type": "official-reviewed",
+          "checkedOn": "2026-12-01"
         },
         {
-          "title": "Competency-based program discovery directory",
-          "url": "https://degreeforum.miraheze.org/wiki/Competency-Based_Programs",
-          "type": "community-research",
-          "checkedOn": "2026-10-30"
+          "title": "South College 2026-2028 Catalog: 2026-2027 tuition and fees",
+          "url": "https://catalog.south.edu/content.php?catoid=8&navoid=407",
+          "type": "official-reviewed",
+          "checkedOn": "2026-12-01"
         },
         {
-          "title": "South College tuition: official reference cited by doctoral research",
-          "url": "https://www.south.edu/admissions/financial-aid/tuition-and-fees/",
-          "type": "official-reference",
-          "checkedOn": null
+          "title": "South College 2026-2028 Catalog: Admissions (graduate transfer credit)",
+          "url": "https://catalog.south.edu/content.php?catoid=8&navoid=416",
+          "type": "official-reviewed",
+          "checkedOn": "2026-12-01"
         },
         {
-          "title": "South College accreditations and approvals: official reference cited by research",
-          "url": "https://www.south.edu/about/accreditations-and-approvals/",
-          "type": "official-reference",
-          "checkedOn": null
+          "title": "South College DBA program page",
+          "url": "https://www.south.edu/program/doctor-of-business-administration-dba-program/",
+          "type": "official-reviewed",
+          "checkedOn": "2026-12-01"
         }
       ],
       "eligibilityNotes": [
-        "Obtain current doctoral admission and location eligibility.",
-        "Confirm recognition for intended employment, teaching or further study."
+        "A master’s degree in the field or a related field, with a 2.75 GPA in post-baccalaureate coursework.",
+        "Three years’ experience in the field for the Accounting, Healthcare Administration, Human Resources, Information Technology and Public Administration specializations.",
+        "Not all online programs are available to residents of every U.S. state; confirm yours with South College."
       ],
       "finishWork": [
-        "Confirm current DBA availability and delivery format.",
-        "Obtain admission rules, curriculum and doctoral handbook.",
-        "Get a written prior-graduate/doctoral transfer decision.",
-        "Identify coursework, research preparation, supervision and approvals.",
-        "Price the complete payable-term/research sequence with review time.",
-        "Complete final research, required defense/project, audit and conferral."
+        "Apply, choose a specialization and confirm your start date.",
+        "Complete one full competency in your first 28 days.",
+        "Work through the core and specialization courses one at a time.",
+        "Complete DBA 7905 Dissertation in Practice or DBA 7906 Capstone.",
+        "Pass the dissertation or capstone and apply to graduate."
       ],
       "proposedActions": [
-        "Request the current DBA catalog and research handbook.",
-        "Ask for an official transfer and minimum-remaining-work decision.",
-        "Compare research support and full cost before choosing a term-based doctorate."
+        "See time and cost by pace on the doctoral plan.",
+        "Ask admissions whether your specialization needs documented experience."
       ],
       "routeType": "degree-route"
     },

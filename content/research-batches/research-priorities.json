@@ -1,13 +1,13 @@
 {
   "schemaRevision": "research-priorities-v1",
-  "revision": "research-priorities-v1:bc16361e81b9a589e3f99eb23dc5a4f35aeb3b0ab5558eb4ad8dca0cabfb95f3",
+  "revision": "research-priorities-v1:e0c58c0aa05c33a0fe4cd674a1978acecc9c43cf1ff6b9108bd1e6d6502d28fe",
   "asOf": "2026-12-01",
   "inputFingerprints": {
     "inventory": "5641a61bc3ad2f827256cb7c64f05d9e91e5d46720938a1033ab2eb1800c60b4",
     "models": "9ae247586842b1e16559866b6ed3b5983af7a085e645f35465c1ba64c4bcb4bb",
-    "pathways": "724ccdc082fc8c4659451d1e3e3c7b85df95e4c1a026e50bad5c7d87c8a6e1f2",
+    "pathways": "35a06b9bdbde8accc95b880bd8a8c0e80e9ff68cbca594cd32265183e4563e19",
     "programCatalog": "85ee4459fcf96c73e6ac8f900e9aa0dba8e80b89150b8d9811fdf12577d38d9a",
-    "providerCoverage": "cca0fcbd3eb8aad4adff83522fd76612017a54c816e2d8bbc018157f94312ecf",
+    "providerCoverage": "f2117d2da12632b23e2b674b101860d613931ba171dcb19c5b10701593a24629",
     "providerDiscovery": "3071f4db1055a48686b22f38dc16872f870026bb93941c5f8486214298eda90c",
     "quality": "d81de3d2b1158ebee328082347cea4000d0035b5b2cc6a43fb19842b5be85b39",
     "registry": "6de1e8b4b48ead0ea973a61e7cc54969d07881368c6d51bc9f852017ce6aac28",
@@ -17262,52 +17262,6 @@
       "limitsAreNotCoursePlacements": true
     },
     {
-      "id": "south-college-dba",
-      "parentId": null,
-      "schoolId": "south-college",
-      "title": "DBA: competency-based doctoral option to investigate",
-      "level": "doctorate",
-      "catalog": null,
-      "modalities": [
-        "online"
-      ],
-      "sourceStatus": "curated-pathway",
-      "coverageStatus": "directory-only",
-      "groupId": "competency-self-paced-map-gap",
-      "modelId": null,
-      "availableTemplate": false,
-      "publicationReady": false,
-      "publicationReasonCodes": [],
-      "programPolicy": {
-        "scope": "Exact degree model only; not a school-wide acceptance claim.",
-        "degreeQuantity": null,
-        "unit": null,
-        "totalTransferMaximum": null,
-        "alternativeCreditMaximum": null,
-        "totalLimitSourceUrls": [],
-        "alternativeLimitSourceUrls": []
-      },
-      "evidenceUrls": [
-        "https://degreeforum.miraheze.org/wiki/Competency-Based_Programs",
-        "https://degreeforum.miraheze.org/wiki/Doctoral_studies",
-        "https://www.south.edu/about/accreditations-and-approvals/",
-        "https://www.south.edu/admissions/financial-aid/tuition-and-fees/"
-      ],
-      "nextActions": [
-        {
-          "id": "map-degree-requirements",
-          "label": "Capture the exact degree requirements, catalog and remaining university coursework.",
-          "kind": "map-degree-requirements"
-        },
-        {
-          "id": "map-transfer-options",
-          "label": "Map eligible original courses to named requirements; apply source caps, residency, major and upper-level rules.",
-          "kind": "map-transfer-options"
-        }
-      ],
-      "limitsAreNotCoursePlacements": true
-    },
-    {
       "id": "south-cbe-dba",
       "parentId": null,
       "schoolId": "south-college",
@@ -17335,6 +17289,52 @@
       },
       "evidenceUrls": [
         "https://www.south.edu/location/cbe-competency-based-education/",
+        "https://www.south.edu/program/doctor-of-business-administration-dba-program/"
+      ],
+      "nextActions": [
+        {
+          "id": "map-degree-requirements",
+          "label": "Capture the exact degree requirements, catalog and remaining university coursework.",
+          "kind": "map-degree-requirements"
+        },
+        {
+          "id": "map-transfer-options",
+          "label": "Map eligible original courses to named requirements; apply source caps, residency, major and upper-level rules.",
+          "kind": "map-transfer-options"
+        }
+      ],
+      "limitsAreNotCoursePlacements": true
+    },
+    {
+      "id": "south-college-dba",
+      "parentId": null,
+      "schoolId": "south-college",
+      "title": "Doctor of Business Administration (DBA): online, competency-based",
+      "level": "doctorate",
+      "catalog": null,
+      "modalities": [
+        "online"
+      ],
+      "sourceStatus": "curated-pathway",
+      "coverageStatus": "directory-only",
+      "groupId": "competency-self-paced-map-gap",
+      "modelId": null,
+      "availableTemplate": false,
+      "publicationReady": false,
+      "publicationReasonCodes": [],
+      "programPolicy": {
+        "scope": "Exact degree model only; not a school-wide acceptance claim.",
+        "degreeQuantity": null,
+        "unit": null,
+        "totalTransferMaximum": null,
+        "alternativeCreditMaximum": null,
+        "totalLimitSourceUrls": [],
+        "alternativeLimitSourceUrls": []
+      },
+      "evidenceUrls": [
+        "https://catalog.south.edu/content.php?catoid=8&navoid=407",
+        "https://catalog.south.edu/content.php?catoid=8&navoid=416",
+        "https://catalog.south.edu/preview_program.php?catoid=8&poid=2195",
         "https://www.south.edu/program/doctor-of-business-administration-dba-program/"
       ],
       "nextActions": [
@@ -116138,7 +116138,7 @@
   },
   "providerCoverage": {
     "schemaRevision": "provider-coverage-v1",
-    "revision": "provider-coverage-v1:784477a6d109ac9b312c69ec9553e94a992477a04a34613ec100e31258981c62",
+    "revision": "provider-coverage-v1:e42589487677457140f6c477eb581e97396553dfc286d9d2120087d553797a75",
     "registryRevision": "academic-v1:920ff9684c50a382a4181d9b642195c30aa358538a3a94ccc6c8359a081bad77",
     "asOf": "2026-12-01",
     "privateStudentRecordsIncluded": false,
@@ -117491,7 +117491,7 @@
       "courseCatalogs": "d5fab44742cf3e554d09b33f038cbd5c3cab16943ddcd517b7de0abb57a05f40",
       "models": "6e6d6b71d56ae3c22f0bce56a3c72bc5a644100d01f5a2e4af74f547e28b4a71",
       "publication": "6c541e30e95d313891cefd694310ba8529d0fce3d62d8697a60baa29162482a9",
-      "baselines": "c1931d57e15f460be5043c311b564c2745fcfe2c1996ef535b903e63b44998ef",
+      "baselines": "0b2c822e95c449bb2ad5746082e7efecacabb2abaa264404ecc35cfc6d1425c2",
       "rates": "fc742ffe6d59044a47d55244479987e70db75564bbd8126e285b6a9f61b9ce4c",
       "assessment": "ac14cdc8e258aee79b3a9caca92b79109590e8ac81283dc9cf5646bc4d6995c6"
     }

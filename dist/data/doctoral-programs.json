@@ -1,0 +1,407 @@
+{
+ "schemaVersion": 1,
+ "reviewedOn": "2026-12-01",
+ "scope": "Researched doctoral programs at regionally accredited institutions. Every fact keeps its source, verbatim quote, edition, accessed date, capture hash and recheck-by date. Cost and time are planning estimates, not quotes or predictions.",
+ "states": [
+  "published",
+  "no-separate-limit",
+  "does-not-affect-plan",
+  "student-choice",
+  "conflict",
+  "not-found",
+  "not-researched"
+ ],
+ "sources": [
+  {
+   "id": "south-catalog-2026-dba",
+   "school": "South College",
+   "sourceType": "catalog",
+   "title": "South College 2026-2028 Catalog: Business Administration, DBA",
+   "url": "https://catalog.south.edu/preview_program.php?catoid=8&poid=2195&print",
+   "edition": "2026-2028 Catalog Volume XXXII Ver 1",
+   "accessedOn": "2026-12-01",
+   "capture": "content/source-captures/c00384415c410b3f.txt",
+   "sha256": "c00384415c410b3f7ca652886056f3552a6b1259261894d82a6174e39409239d",
+   "recheckBy": "2027-06-01"
+  },
+  {
+   "id": "south-catalog-2026-financial",
+   "school": "South College",
+   "sourceType": "catalog",
+   "title": "South College 2026-2028 Catalog: Financial Information (2026-2027 tuition and fees)",
+   "url": "https://catalog.south.edu/content.php?catoid=8&navoid=407&print",
+   "edition": "2026-2028 Catalog Volume XXXII Ver 1; 2026-2027 tuition tables",
+   "accessedOn": "2026-12-01",
+   "capture": "content/source-captures/e263f9b1376f65ea.txt",
+   "sha256": "e263f9b1376f65ea8acb42f8c42eaffc700d98109da49a43c3d1a98712e6253e",
+   "recheckBy": "2027-06-01"
+  },
+  {
+   "id": "south-catalog-2026-admissions",
+   "school": "South College",
+   "sourceType": "catalog",
+   "title": "South College 2026-2028 Catalog: Admissions (transfer credit)",
+   "url": "https://catalog.south.edu/content.php?catoid=8&navoid=416&print",
+   "edition": "2026-2028 Catalog Volume XXXII Ver 1",
+   "accessedOn": "2026-12-01",
+   "capture": "content/source-captures/fac9043c24ad7b86.txt",
+   "sha256": "fac9043c24ad7b866839026cdac9ec4cd5d4699ebefb6abb1405399d4b53579e",
+   "recheckBy": "2027-06-01"
+  },
+  {
+   "id": "south-dba-program-page",
+   "school": "South College",
+   "sourceType": "school-guide",
+   "title": "South College: Doctor of Business Administration program page",
+   "url": "https://www.south.edu/program/doctor-of-business-administration-dba-program/",
+   "edition": "Web page, undated",
+   "accessedOn": "2026-12-01",
+   "capture": "content/source-captures/b74501d9a274e7e4.txt",
+   "sha256": "b74501d9a274e7e411b7efaef3b54254e2b0c83a52a329abb221a6e2aa93e6d8",
+   "recheckBy": "2027-03-01"
+  }
+ ],
+ "programs": [
+  {
+   "id": "south-college-dba",
+   "school": "South College",
+   "unitId": 220552,
+   "title": "Doctor of Business Administration (DBA)",
+   "degree": "DBA",
+   "field": "business",
+   "modalities": [
+    "online"
+   ],
+   "format": "competency-based",
+   "programUrl": "https://www.south.edu/program/doctor-of-business-administration-dba-program/",
+   "catalogUrl": "https://catalog.south.edu/preview_program.php?catoid=8&poid=2195",
+   "summary": "Online competency-based DBA. You pay a flat price for each 6-month term and move to the next course as soon as you show mastery, so a faster pace means fewer terms to pay for.",
+   "facts": {
+    "credits": {
+     "state": "published",
+     "value": 90,
+     "unit": "quarter",
+     "label": "90 quarter credits (about 60 semester credits)",
+     "evidence": [
+      {
+       "sourceId": "south-catalog-2026-dba",
+       "quote": "The Doctor of Business Administration program requires successful completion of 11 courses (90 quarter credit hours)."
+      }
+     ]
+    },
+    "courses": {
+     "state": "conflict",
+     "value": 11,
+     "label": "11 courses in the catalog. The program page says 10; the catalog is used.",
+     "evidence": [
+      {
+       "sourceId": "south-catalog-2026-dba",
+       "quote": "requires successful completion of 11 courses (90 quarter credit hours)"
+      },
+      {
+       "sourceId": "south-dba-program-page",
+       "quote": "you’ll move through the program’s 10 online courses"
+      }
+     ]
+    },
+    "transfer": {
+     "state": "published",
+     "value": 0,
+     "derived": true,
+     "label": "No transfer credit. The catalog lists transfer credit only for programs that allow it, and the DBA entry has none.",
+     "evidence": [
+      {
+       "sourceId": "south-catalog-2026-admissions",
+       "quote": "Graduate - Policies for the acceptance of any graduate level transfer credit are determined by the associated program faculty within guidelines determined by the institution. Please review information in the section of the catalog dedicated to the program. Only those programs allowing transfer credit include the topic in the catalog information."
+      }
+     ]
+    },
+    "session": {
+     "state": "published",
+     "months": 6,
+     "label": "6-month terms",
+     "evidence": [
+      {
+       "sourceId": "south-catalog-2026-dba",
+       "quote": "Students’ academic progress is monitored each 6-month term to ensure satisfactory progression which is considered mastery of at least 8 credits per 6 month term."
+      }
+     ]
+    },
+    "concurrentCourses": {
+     "state": "published",
+     "value": 1,
+     "label": "One course at a time. Each course must reach Mastery before the next one opens.",
+     "evidence": [
+      {
+       "sourceId": "south-dba-program-page",
+       "quote": "Each course requires successful completion of specific formative/summative tasks per competency that must meet or exceed Mastery level in order to progress to the next course."
+      }
+     ]
+    },
+    "minimumPace": {
+     "state": "published",
+     "label": "At least 8 credits each 6-month term to stay in good standing",
+     "evidence": [
+      {
+       "sourceId": "south-catalog-2026-dba",
+       "quote": "Failure to complete a minimum of 8 credits (Example two 4.5 credit courses, two 4 credit courses or one 9 credit course), per 6-month subscription with a final grade of A will result in the student being placed on academic probation."
+      }
+     ]
+    },
+    "residency": {
+     "state": "not-found",
+     "label": "No in-person residency is listed. The catalog says the program is offered online (CBE).",
+     "evidence": [
+      {
+       "sourceId": "south-catalog-2026-dba",
+       "quote": "The Doctor of Business Administration program is offered Online (CBE)."
+      }
+     ]
+    },
+    "dissertation": {
+     "state": "published",
+     "structure": "embedded-course",
+     "credits": 9,
+     "label": "Built into the 90 credits: one 9-credit course, either Dissertation in Practice (DBA 7905) or Capstone (DBA 7906)",
+     "evidence": [
+      {
+       "sourceId": "south-catalog-2026-dba",
+       "quote": "Students choose one (1): DBA 7905 Dissertation in Practice Credits: 9 DBA 7906 Capstone Credits: 9"
+      }
+     ]
+    },
+    "minimumTime": {
+     "state": "not-found",
+     "label": "No minimum time is published. Pace depends on how quickly you show mastery."
+    },
+    "typicalTime": {
+     "state": "published",
+     "monthsLow": 18,
+     "monthsHigh": 30,
+     "label": "Many students finish in 18–30 months (school’s program page)",
+     "evidence": [
+      {
+       "sourceId": "south-dba-program-page",
+       "quote": "Many students will complete our DBA program within 18-30 months."
+      }
+     ]
+    },
+    "maximumTime": {
+     "state": "published",
+     "months": 54,
+     "label": "Must be finished within 54 months",
+     "evidence": [
+      {
+       "sourceId": "south-catalog-2026-dba",
+       "quote": "The program must be completed within a maximum timeframe of 54 months."
+      }
+     ]
+    },
+    "continuationFees": {
+     "state": "not-found",
+     "label": "No separate dissertation continuation fee is listed. If the work runs long, each extra 6-month term costs another term’s tuition and technology fee, up to the 54-month limit."
+    },
+    "tuition": {
+     "state": "published",
+     "model": "flat-term",
+     "amount": 7000,
+     "period": "6-month term",
+     "year": "2026-2027",
+     "label": "$7,000 per 6-month term (2026–2027 CBE term tuition)",
+     "evidence": [
+      {
+       "sourceId": "south-catalog-2026-financial",
+       "quote": "Competency Based-Education (CBE) Programs: Doctor of Business Administration (Including Concentrations)"
+      },
+      {
+       "sourceId": "south-catalog-2026-financial",
+       "quote": "2026-2027 Term Tuition 1+ Credit Hours $7,000"
+      }
+     ]
+    },
+    "fees": {
+     "state": "published",
+     "items": [
+      {
+       "label": "Technology/Services fee",
+       "amount": 695,
+       "per": "term",
+       "evidence": [
+        {
+         "sourceId": "south-catalog-2026-financial",
+         "quote": "Each student is charged a $695 non-refundable Technology/Services Fee at the beginning of each term of enrollment."
+        }
+       ]
+      },
+      {
+       "label": "Application fee",
+       "amount": 50,
+       "per": "once",
+       "evidence": [
+        {
+         "sourceId": "south-catalog-2026-financial",
+         "quote": "Application $95 PA $60 DPT & OTD $50 All Other Programs"
+        }
+       ]
+      },
+      {
+       "label": "Graduation fee",
+       "amount": 300,
+       "per": "once",
+       "evidence": [
+        {
+         "sourceId": "south-catalog-2026-financial",
+         "quote": "Graduation $300"
+        }
+       ]
+      }
+     ]
+    },
+    "selfPaced": {
+     "state": "published",
+     "value": true,
+     "label": "Competency-based: move on as soon as you show mastery",
+     "evidence": [
+      {
+       "sourceId": "south-catalog-2026-dba",
+       "quote": "The courses for this program are conducted in an online delivery format through a competency-based education (CBE) approach."
+      }
+     ]
+    },
+    "admission": {
+     "state": "published",
+     "label": "A master’s degree in the field or a related field, a 2.75 post-baccalaureate GPA, and 3 years’ experience for some specializations",
+     "evidence": [
+      {
+       "sourceId": "south-catalog-2026-dba",
+       "quote": "Submit an official transcript evidencing earning of a Master’s degree in the field or related field from an accredited institution of higher education."
+      },
+      {
+       "sourceId": "south-catalog-2026-dba",
+       "quote": "Evidence of earning of a minimum grade point average (GPA) of 2.75 on a 4.0 scale in all post-baccalaureate degree coursework."
+      }
+     ]
+    }
+   },
+   "paceScenarios": [
+    {
+     "months": 12,
+     "basis": "example-fast-pace",
+     "label": "Fastest documented",
+     "note": "Possible but demanding: a South College DBA graduate finished in 12 months. The school does not publish a minimum time."
+    },
+    {
+     "months": 18,
+     "basis": "realistic-low",
+     "label": "Realistic, faster end"
+    },
+    {
+     "months": 24,
+     "basis": "realistic-high",
+     "label": "Realistic, slower end"
+    },
+    {
+     "months": 30,
+     "basis": "published-typical-high",
+     "label": "School’s typical range, slower end"
+    },
+    {
+     "months": 54,
+     "basis": "published-maximum",
+     "label": "Longest allowed"
+    }
+   ],
+   "realisticDefault": {
+    "monthsLow": 18,
+    "monthsHigh": 24,
+    "basis": "graduate-report",
+    "note": "Realistic default from a South College DBA graduate: most students take 18–24 months. That sits inside the school’s published 18–30 month typical range.",
+    "reportedOn": "2026-12-01"
+   },
+   "estimate": {
+    "basis": "Planning estimate from published tuition and fees. Not a quote, a financial-aid figure or a prediction of how fast you will finish.",
+    "scenarios": [
+     {
+      "months": 12,
+      "basis": "example-fast-pace",
+      "label": "Fastest documented",
+      "note": "Possible but demanding: a South College DBA graduate finished in 12 months. The school does not publish a minimum time.",
+      "terms": 2,
+      "tuition": 14000,
+      "fees": 1740,
+      "total": 15740
+     },
+     {
+      "months": 18,
+      "basis": "realistic-low",
+      "label": "Realistic, faster end",
+      "terms": 3,
+      "tuition": 21000,
+      "fees": 2435,
+      "total": 23435
+     },
+     {
+      "months": 24,
+      "basis": "realistic-high",
+      "label": "Realistic, slower end",
+      "terms": 4,
+      "tuition": 28000,
+      "fees": 3130,
+      "total": 31130
+     },
+     {
+      "months": 30,
+      "basis": "published-typical-high",
+      "label": "School’s typical range, slower end",
+      "terms": 5,
+      "tuition": 35000,
+      "fees": 3825,
+      "total": 38825
+     },
+     {
+      "months": 54,
+      "basis": "published-maximum",
+      "label": "Longest allowed",
+      "terms": 9,
+      "tuition": 63000,
+      "fees": 6605,
+      "total": 69605
+     }
+    ],
+    "typicalRange": {
+     "monthsLow": 18,
+     "monthsHigh": 24,
+     "totalLow": 23435,
+     "totalHigh": 31130,
+     "basis": "graduate-report",
+     "note": "Realistic default from a South College DBA graduate: most students take 18–24 months. That sits inside the school’s published 18–30 month typical range."
+    },
+    "fastest": {
+     "months": 12,
+     "basis": "example-fast-pace",
+     "label": "Fastest documented",
+     "note": "Possible but demanding: a South College DBA graduate finished in 12 months. The school does not publish a minimum time.",
+     "terms": 2,
+     "tuition": 14000,
+     "fees": 1740,
+     "total": 15740
+    },
+    "longest": {
+     "months": 54,
+     "basis": "published-maximum",
+     "label": "Longest allowed",
+     "terms": 9,
+     "tuition": 63000,
+     "fees": 6605,
+     "total": 69605
+    },
+    "extraTerm": {
+     "months": 6,
+     "cost": 7695
+    },
+    "continuationRisk": "If the work runs long, each extra 6-month term adds about $7,695."
+   },
+   "transferShare": 0
+  }
+ ]
+}
