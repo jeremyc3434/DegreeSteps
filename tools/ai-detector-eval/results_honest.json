@@ -1,0 +1,500 @@
+[
+ {
+  "model": "Hello-SimpleAI/chatgpt-detector-roberta",
+  "thresholds": {
+   "strong": 0.9992363452911377,
+   "some": 0.9888116121292114,
+   "binary": 0.30564039945602417
+  },
+  "test_esl_strong": [
+   0,
+   71
+  ],
+  "test_esl_some": [
+   4,
+   71
+  ],
+  "all_esl_strong": [
+   0,
+   141
+  ],
+  "test_human_strong": [
+   0,
+   101
+  ],
+  "test_ai_strong": [
+   0,
+   23
+  ],
+  "test_ai_low": [
+   11,
+   23
+  ],
+  "test_mixed_strong": [
+   0,
+   11
+  ],
+  "auroc": 0.917,
+  "auroc_esl": 0.891,
+  "binary_accuracy": 0.798,
+  "binary_esl_fp": [
+   23,
+   71
+  ],
+  "by_group": {
+   "ai-gpt3-college": [
+    0,
+    14,
+    7
+   ],
+   "ai-modern-essay": [
+    0,
+    9,
+    5
+   ],
+   "human-esl-ellipse": [
+    0,
+    27,
+    0
+   ],
+   "human-esl-toefl": [
+    0,
+    44,
+    4
+   ],
+   "human-native-college": [
+    0,
+    14,
+    0
+   ],
+   "human-native-k12": [
+    0,
+    16,
+    0
+   ],
+   "mixed-esl-polished": [
+    0,
+    11,
+    0
+   ]
+  },
+  "includes_extra_set": false,
+  "passes_esl_bar": true,
+  "useful": false
+ },
+ {
+  "model": "binoculars-qwen0.5",
+  "thresholds": {
+   "strong": -0.8249428761089594,
+   "some": -0.9052018747127181,
+   "binary": -0.9581474108582843
+  },
+  "test_esl_strong": [
+   2,
+   71
+  ],
+  "test_esl_some": [
+   6,
+   71
+  ],
+  "all_esl_strong": [
+   2,
+   141
+  ],
+  "test_human_strong": [
+   2,
+   101
+  ],
+  "test_ai_strong": [
+   2,
+   23
+  ],
+  "test_ai_low": [
+   16,
+   23
+  ],
+  "test_mixed_strong": [
+   0,
+   11
+  ],
+  "auroc": 0.756,
+  "auroc_esl": 0.701,
+  "binary_accuracy": 0.798,
+  "binary_esl_fp": [
+   18,
+   71
+  ],
+  "by_group": {
+   "ai-gpt3-college": [
+    2,
+    14,
+    5
+   ],
+   "ai-modern-essay": [
+    0,
+    9,
+    0
+   ],
+   "human-esl-ellipse": [
+    0,
+    27,
+    0
+   ],
+   "human-esl-toefl": [
+    2,
+    44,
+    6
+   ],
+   "human-native-college": [
+    0,
+    14,
+    0
+   ],
+   "human-native-k12": [
+    0,
+    16,
+    0
+   ],
+   "mixed-esl-polished": [
+    0,
+    11,
+    1
+   ]
+  },
+  "includes_extra_set": false,
+  "passes_esl_bar": false,
+  "useful": false
+ },
+ {
+  "model": "binoculars-qwen1.5-bf16",
+  "thresholds": {
+   "strong": -0.8522197200471742,
+   "some": -0.9145988934922767,
+   "binary": -0.9583734266900835
+  },
+  "test_esl_strong": [
+   2,
+   71
+  ],
+  "test_esl_some": [
+   6,
+   71
+  ],
+  "all_esl_strong": [
+   2,
+   141
+  ],
+  "test_human_strong": [
+   2,
+   101
+  ],
+  "test_ai_strong": [
+   0,
+   23
+  ],
+  "test_ai_low": [
+   18,
+   23
+  ],
+  "test_mixed_strong": [
+   0,
+   11
+  ],
+  "auroc": 0.638,
+  "auroc_esl": 0.588,
+  "binary_accuracy": 0.742,
+  "binary_esl_fp": [
+   19,
+   71
+  ],
+  "by_group": {
+   "ai-gpt3-college": [
+    0,
+    14,
+    4
+   ],
+   "ai-modern-essay": [
+    0,
+    9,
+    1
+   ],
+   "human-esl-ellipse": [
+    0,
+    27,
+    0
+   ],
+   "human-esl-toefl": [
+    2,
+    44,
+    6
+   ],
+   "human-native-college": [
+    0,
+    14,
+    0
+   ],
+   "human-native-k12": [
+    0,
+    16,
+    0
+   ],
+   "mixed-esl-polished": [
+    0,
+    11,
+    1
+   ]
+  },
+  "includes_extra_set": false,
+  "passes_esl_bar": false,
+  "useful": false
+ },
+ {
+  "model": "fakespot-ai/roberta-base-ai-text-detection-v1",
+  "thresholds": {
+   "strong": 0.9997803568840027,
+   "some": 0.9879710078239441,
+   "binary": 0.9998204112052917
+  },
+  "test_esl_strong": [
+   0,
+   71
+  ],
+  "test_esl_some": [
+   11,
+   71
+  ],
+  "all_esl_strong": [
+   0,
+   141
+  ],
+  "test_human_strong": [
+   6,
+   151
+  ],
+  "test_ai_strong": [
+   71,
+   103
+  ],
+  "test_ai_low": [
+   6,
+   103
+  ],
+  "test_mixed_strong": [
+   8,
+   11
+  ],
+  "auroc": 0.954,
+  "auroc_esl": 0.976,
+  "binary_accuracy": 0.85,
+  "binary_esl_fp": [
+   0,
+   71
+  ],
+  "by_group": {
+   "ai-claude-persuasion": [
+    27,
+    50,
+    17
+   ],
+   "ai-gpt3-college": [
+    14,
+    14,
+    0
+   ],
+   "ai-gpt4-alpaca": [
+    21,
+    30,
+    9
+   ],
+   "ai-modern-essay": [
+    9,
+    9,
+    0
+   ],
+   "human-esl-ellipse": [
+    0,
+    27,
+    0
+   ],
+   "human-esl-toefl": [
+    0,
+    44,
+    11
+   ],
+   "human-native-college": [
+    1,
+    14,
+    1
+   ],
+   "human-native-k12": [
+    0,
+    16,
+    0
+   ],
+   "human-persuasion-crowd": [
+    5,
+    50,
+    13
+   ],
+   "mixed-esl-polished": [
+    8,
+    11,
+    3
+   ]
+  },
+  "includes_extra_set": true,
+  "passes_esl_bar": false,
+  "useful": true,
+  "highlights": {
+   "window>doc_strong": {
+    "threshold": 0.9998,
+    "esl_human": {
+     "docs_with_highlight": [
+      1,
+      71
+     ],
+     "mean_share_sentences_highlighted": 0.004
+    },
+    "all_human": {
+     "docs_with_highlight": [
+      11,
+      151
+     ],
+     "mean_share_sentences_highlighted": 0.013
+    },
+    "ai": {
+     "docs_with_highlight": [
+      74,
+      103
+     ],
+     "mean_share_sentences_highlighted": 0.368
+    },
+    "mixed": {
+     "docs_with_highlight": [
+      8,
+      11
+     ],
+     "mean_share_sentences_highlighted": 0.292
+    }
+   },
+   "window>p99_cal_human_window": {
+    "threshold": 0.9997,
+    "esl_human": {
+     "docs_with_highlight": [
+      1,
+      71
+     ],
+     "mean_share_sentences_highlighted": 0.004
+    },
+    "all_human": {
+     "docs_with_highlight": [
+      13,
+      151
+     ],
+     "mean_share_sentences_highlighted": 0.019
+    },
+    "ai": {
+     "docs_with_highlight": [
+      84,
+      103
+     ],
+     "mean_share_sentences_highlighted": 0.441
+    },
+    "mixed": {
+     "docs_with_highlight": [
+      10,
+      11
+     ],
+     "mean_share_sentences_highlighted": 0.37
+    }
+   }
+  },
+  "latency_s_cpu": {
+   "300w": 0.162,
+   "long512tok": 0.369
+  }
+ },
+ {
+  "model": "openai-community/roberta-base-openai-detector",
+  "thresholds": {
+   "strong": 0.9996918439865112,
+   "some": 0.9662575125694275,
+   "binary": 0.00026205761241726577
+  },
+  "test_esl_strong": [
+   4,
+   71
+  ],
+  "test_esl_some": [
+   4,
+   71
+  ],
+  "all_esl_strong": [
+   4,
+   141
+  ],
+  "test_human_strong": [
+   4,
+   101
+  ],
+  "test_ai_strong": [
+   5,
+   23
+  ],
+  "test_ai_low": [
+   14,
+   23
+  ],
+  "test_mixed_strong": [
+   0,
+   11
+  ],
+  "auroc": 0.604,
+  "auroc_esl": 0.543,
+  "binary_accuracy": 0.419,
+  "binary_esl_fp": [
+   52,
+   71
+  ],
+  "by_group": {
+   "ai-gpt3-college": [
+    5,
+    14,
+    4
+   ],
+   "ai-modern-essay": [
+    0,
+    9,
+    0
+   ],
+   "human-esl-ellipse": [
+    0,
+    27,
+    0
+   ],
+   "human-esl-toefl": [
+    4,
+    44,
+    4
+   ],
+   "human-native-college": [
+    0,
+    14,
+    0
+   ],
+   "human-native-k12": [
+    0,
+    16,
+    1
+   ],
+   "mixed-esl-polished": [
+    0,
+    11,
+    0
+   ]
+  },
+  "includes_extra_set": false,
+  "passes_esl_bar": false,
+  "useful": false
+ }
+]
