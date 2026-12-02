@@ -1,4 +1,4 @@
-/** Walden Tempo Learning® plans (BSBA, BS in Criminal Justice and BS in Early Childhood Studies): competency-based, subscription-priced, quarter credits. No network. */
+/** Walden Tempo Learning® plans (BSBA, BS in Criminal Justice, BS in Early Childhood Studies and BS in Public Health): competency-based, subscription-priced, quarter credits. No network. */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
@@ -14,13 +14,15 @@ const PLANS=[
   {id:'curriculum-walden-university-bs-criminal-justice-tempo',route:'walden-university-bs-criminal-justice-tempo',credits:180,walden:[],rate:2900,later:'$3,000'},
   // BS ECS: the handbook accepts no transfer credit for EDUC 1101, 3404, 4120, 4121 or 4220, so their Tempo versions stay at Walden.
   {id:'curriculum-walden-university-bs-early-childhood-studies-tempo',route:'walden-university-bs-early-childhood-studies-tempo',credits:180,walden:['educ-1101tl','educ-3404tl','educ-4120tl','educ-4121tl','educ-4220tl'],rate:1650,later:'$1,700'},
+  // BS Public Health: only the PUBH 4900 capstone is on the handbook's no-transfer list (HMNT 1001, HMNT 1002 and PUBH 4925 are not in the Tempo ledger).
+  {id:'curriculum-walden-university-bs-public-health-tempo',route:'walden-university-bs-public-health-tempo',credits:180,walden:['pubh-4900'],rate:2900,later:'$3,000',upper:55},
 ];
 
 for(const p of PLANS)test(`${p.route}: real quarter credits, handbook transfer box, Sophia only from Walden's list`,()=>{
   const m=doc.models.find(x=>x.id===p.id);assert.ok(m);
   assert.equal(m.creditSystem,'quarter');assert.equal(m.totalCredits,p.credits);
   assert.equal(m.requirements.reduce((s,r)=>s+r.credits,0),p.credits,'real units add up to the degree');
-  assert.equal(m.externalMaxCredits,135);assert.equal(m.institutionMinCredits,45);assert.equal(m.upperMinCredits,60);
+  assert.equal(m.externalMaxCredits,135);assert.equal(m.institutionMinCredits,45);assert.equal(m.upperMinCredits,p.upper??60);
   assert.deepEqual(m.requirements.filter(r=>r.institutionalOnly).map(r=>r.id).sort(),p.walden);
   assert.equal(m.paceModel,'competency-subscription');assert.equal(m.learningFormat,'Tempo Learning®');
   const outside=m.requirements.flatMap(r=>(r.options||[]).filter(o=>o.provider!=='University'));

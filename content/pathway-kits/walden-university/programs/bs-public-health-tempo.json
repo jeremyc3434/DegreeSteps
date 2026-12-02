@@ -1,0 +1,1805 @@
+{
+  "kind": "pathway-kit-program",
+  "version": 1,
+  "slug": "bs-public-health-tempo",
+  "modelId": "curriculum-walden-university-bs-public-health-tempo",
+  "routeIds": [
+    "walden-university-bs-public-health-tempo"
+  ],
+  "title": "BS in Public Health (Tempo Learning®)",
+  "level": "bachelor",
+  "catalog": "Walden University Catalog 2025-2026 (February 2026)",
+  "totalCredits": 180,
+  "review": {
+    "status": "reviewed",
+    "reviewer": "Grok Bot (coverage gap fill)",
+    "reviewedOn": "2026-12-02"
+  },
+  "policies": {
+    "transferMaxCredits": {
+      "value": 135,
+      "creditSystem": "quarter",
+      "sourceIds": [
+        "walden-handbook-bsph-transfer"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-handbook-bsph-transfer",
+          "text": "A maximum of 135 quarter credits may be transferred."
+        }
+      ]
+    }
+  },
+  "quotes": [
+    {
+      "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+      "text": "180 total credits"
+    },
+    {
+      "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+      "text": "General education courses (45 credits)"
+    },
+    {
+      "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+      "text": "Core competencies (80 credits)"
+    },
+    {
+      "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+      "text": "Electives (50 or 25 credits)"
+    },
+    {
+      "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+      "text": "Capstone competencies (5 credits)"
+    },
+    {
+      "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+      "text": "A minimum of 55 quarter credits must be completed at the 3000 or 4000 level in order to meet program requirements."
+    },
+    {
+      "sourceId": "walden-catalog-web-tempo-general-education",
+      "text": "Only Tempo® students may enroll in Tempo® courses, which means they must be enrolled in a Tempo® program"
+    },
+    {
+      "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+      "text": "Students earn the same Walden degree whether they choose the course-based or the competency based modality."
+    },
+    {
+      "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+      "text": "Concentration competencies (0 credits) or"
+    },
+    {
+      "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+      "text": "Elective courses (50 credits) or"
+    },
+    {
+      "sourceId": "walden-oda-sophia-list",
+      "text": "Please use the course list here on this Office of Degree Acceleration webpage for the official list of courses that will transfer."
+    },
+    {
+      "sourceId": "walden-oda-alternative-credit-sign-up",
+      "text": "Only the equivalent courses listed on the Office of Degree Acceleration website should be used when determining which alternative credit courses to take."
+    },
+    {
+      "sourceId": "walden-oda-alternative-credit-sign-up",
+      "text": "Your advisor or coach will confirm the exact course name at Straighterline or Sophia and the Equivalent Walden Course Name."
+    },
+    {
+      "sourceId": "walden-handbook-tempo-tuition",
+      "text": "Walden's Tempo Learning® programs follow a subscription-based pricing format. Students are billed a flat-rate for each 3-month subscription term."
+    }
+  ],
+  "modelFields": {
+    "catalogYear": "2025-2026",
+    "catalogIdentity": {
+      "kind": "reviewed-current-catalog",
+      "label": "Walden University Catalog 2025-2026 (February 2026), Tempo Learning® Curriculum",
+      "sourceUrl": "https://academics.waldenu.edu/ld.php?content_id=84025776",
+      "checkedOn": "2026-12-02"
+    },
+    "defaultProviders": [
+      "Sophia"
+    ],
+    "institutionMinCredits": 45,
+    "upperMinCredits": 55,
+    "majorMinInstitutionCredits": 0,
+    "policyEvidence": {
+      "externalMaxCredits": {
+        "value": 135,
+        "creditSystem": "quarter",
+        "sourceIds": [
+          "walden-handbook-bsph-transfer",
+          "walden-handbook-transfer-maximum"
+        ],
+        "quotes": [
+          {
+            "sourceId": "walden-handbook-bsph-transfer",
+            "text": "A maximum of 135 quarter credits may be transferred."
+          },
+          {
+            "sourceId": "walden-handbook-transfer-maximum",
+            "text": "Undergraduate Students : A maximum of 135 quarter credits may be transferred into a Walden program."
+          }
+        ],
+        "scope": "Up to 135 of 180 quarter credits in transfer (Virginia residents: at least 55 credits at Walden). The handbook entry is for the BS in Public Health (course-based and Tempo Learning®)."
+      },
+      "institutionMinCredits": {
+        "value": 45,
+        "creditSystem": "quarter",
+        "sourceIds": [
+          "walden-handbook-bsph-transfer"
+        ],
+        "quotes": [
+          {
+            "sourceId": "walden-handbook-bsph-transfer",
+            "text": "Students must earn at least 45 credits at Walden."
+          }
+        ],
+        "scope": "At least 45 quarter credits at Walden."
+      },
+      "upperMinCredits": {
+        "value": 55,
+        "creditSystem": "quarter",
+        "sourceIds": [
+          "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "walden-catalog-web-tempo-general-education"
+        ],
+        "quotes": [
+          {
+            "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+            "text": "A minimum of 55 quarter credits must be completed at the 3000 or 4000 level in order to meet program requirements."
+          },
+          {
+            "sourceId": "walden-catalog-web-tempo-general-education",
+            "text": "A minimum of 60 quarter credits* must be completed at the 3000 or 4000 level in order to meet program requirements."
+          }
+        ],
+        "scope": "The program note requires 55 quarter credits at the 3000/4000 level (the general Tempo page says 60 for Tempo programs generally). The core and capstone in this plan already carry 65, which meets both. Sophia credit is not counted toward them in this plan."
+      },
+      "alternativeMaxCredits": {
+        "value": null,
+        "status": "no-separate-limit-published",
+        "sourceIds": [
+          "walden-oda-alternative-credit-sign-up",
+          "walden-handbook-bsph-transfer"
+        ],
+        "quotes": [
+          {
+            "sourceId": "walden-oda-alternative-credit-sign-up",
+            "text": "Please note: the maximum allowable transfer of credit into an undergraduate program is 135 quarter credits."
+          },
+          {
+            "sourceId": "walden-handbook-bsph-transfer",
+            "text": "A maximum of 135 quarter credits may be transferred."
+          }
+        ],
+        "checkedOn": "2026-12-02",
+        "scope": "Walden’s alternative-credit sign-up page applies the same 135-quarter-credit undergraduate maximum; no separate limit for Sophia or other alternative credit is published."
+      }
+    },
+    "pricing": {
+      "model": "subscription",
+      "amount": 2900,
+      "currency": "USD",
+      "period": "3 months",
+      "fees": [
+        {
+          "id": "program-fee",
+          "label": "Program fee",
+          "amount": 185,
+          "per": "subscription period",
+          "currency": "USD"
+        }
+      ],
+      "sourceIds": [
+        "walden-handbook-tempo-tuition",
+        "walden-handbook-program-fees"
+      ],
+      "sourceUrl": "https://academics.waldenu.edu/handbook/tuition/tempo",
+      "checkedOn": "2026-12-02",
+      "quotes": [
+        {
+          "sourceId": "walden-handbook-tempo-tuition",
+          "text": "Walden's Tempo Learning® programs follow a subscription-based pricing format. Students are billed a flat-rate for each 3-month subscription term."
+        },
+        {
+          "sourceId": "walden-handbook-tempo-tuition",
+          "text": "BS in Public Health Tuition rates effective on or after March 1, 2027 $3,000 per 3-Month Subscription Period Tuition rates effective before March 1, 2027 $2,900 per 3-Month Subscription Period"
+        },
+        {
+          "sourceId": "walden-handbook-tempo-tuition",
+          "text": "Walden University does not use a cost per credit hour calculation in the Tempo program to determine tuition charges."
+        },
+        {
+          "sourceId": "walden-handbook-program-fees",
+          "text": "Program fee effective before March 1, 2027 $185 per Subscription Period Program Fee"
+        },
+        {
+          "sourceId": "walden-handbook-program-fees",
+          "text": "Program fee effective on or after March 1, 2027 $190 per Subscription Period Program Fee"
+        }
+      ],
+      "notes": [
+        "$2,900 per 3-month subscription period is the published Tempo BS in Public Health tuition before March 1, 2027, plus a $185 program fee each subscription period. The handbook lists $3,000 and a $190 fee on or after March 1, 2027.",
+        "The number of paid subscription periods is the student’s own scenario input; Walden does not price Tempo per credit."
+      ],
+      "exclusions": [
+        "Books, resources and any other fees not named on the handbook pages are not included.",
+        "Outside-provider subscriptions are estimated separately.",
+        "Scholarships and employer aid are not applied."
+      ]
+    },
+    "paceModel": "competency-subscription",
+    "learningFormat": "Tempo Learning®",
+    "competencyBased": true,
+    "selfPaced": true,
+    "pacePolicy": {
+      "subscriptionMonths": 3,
+      "sourceIds": [
+        "walden-handbook-tempo-tuition",
+        "walden-catalog-2025-26-feb-2026-tempo-bsph"
+      ],
+      "basis": "Self-paced, competency-based Tempo Learning® progression billed in 3-month subscription periods. This is a format opportunity: Walden publishes no completion time, and the number of subscription periods depends on the student."
+    },
+    "paceSourceUrl": "https://academics.waldenu.edu/handbook/tuition/tempo",
+    "policySourceIds": [
+      "walden-catalog-2025-26-feb-2026-tempo-bsph",
+      "walden-catalog-web-tempo-general-education",
+      "walden-handbook-bsph-transfer",
+      "walden-handbook-transfer-maximum",
+      "walden-oda-alternative-credit-sign-up"
+    ],
+    "coverage": "complete",
+    "completeExecutablePathway": false,
+    "coverageLabel": "Complete 180-quarter-credit Tempo Learning® BS in Public Health ledger (no concentration, 50 elective credits) from the Walden 2025-2026 catalog (February 2026) and the current Tempo general-education page, with outside options only from Walden’s Office of Degree Acceleration Sophia list.",
+    "curriculumSections": [
+      {
+        "id": "general-education",
+        "title": "General Education courses (45 credits)",
+        "parentId": "general",
+        "requirementIds": [
+          "engl-1015s",
+          "gen-communication-2",
+          "gen-humanities-1",
+          "gen-humanities-2",
+          "gen-math-science-1",
+          "gen-math-science-2",
+          "gen-social-science-1",
+          "gen-social-science-2",
+          "gen-additional-1"
+        ],
+        "sourceId": "walden-catalog-web-tempo-general-education"
+      },
+      {
+        "id": "core",
+        "title": "Core Competencies (80 credits)",
+        "parentId": "major",
+        "requirementIds": [
+          "hlth-1005",
+          "hlth-2110",
+          "hlth-2500",
+          "hlth-3100",
+          "hlth-3115",
+          "hlth-4000",
+          "hlth-4200",
+          "hlth-4205",
+          "hlth-4530",
+          "pubh-1000",
+          "pubh-3000",
+          "pubh-3100",
+          "pubh-4000",
+          "pubh-4030",
+          "pubh-4100",
+          "pubh-4200"
+        ],
+        "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph"
+      },
+      {
+        "id": "electives",
+        "title": "Electives (50 credits)",
+        "parentId": "elective",
+        "requirementIds": [
+          "electives-1",
+          "electives-2",
+          "electives-3",
+          "electives-4",
+          "electives-5",
+          "electives-6",
+          "electives-7",
+          "electives-8",
+          "electives-9",
+          "electives-10"
+        ],
+        "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph"
+      },
+      {
+        "id": "capstone-competency",
+        "title": "Capstone Competencies (5 credits)",
+        "parentId": "major",
+        "requirementIds": [
+          "pubh-4900"
+        ],
+        "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph"
+      }
+    ],
+    "rulesNotes": [
+      "Credit units are quarter credits throughout. Walden’s Sophia list awards 5 quarter credits for a course it equates to a 5-credit Walden course; its 4.5-credit “Lower Level Elective Only” rows are not used.",
+      "Tempo Learning® is competency-based: students progress by passing competency assessments, and the degree is the same Walden degree as the course-based program. The self-paced format is an opportunity, not a predicted completion time.",
+      "Outside options come only from Walden’s Office of Degree Acceleration Sophia list, which Walden calls “the official list of courses that will transfer”, including rows Walden marks for Tempo students only. Walden’s Sophia list is shared by course-based and Tempo Learning® programs; confirm with your Tempo academic coach that each Sophia course applies to the named Tempo competency course before enrolling.",
+      "Sophia credit is not counted toward Walden’s 55 upper-level (3000/4000) credits in this plan, even where Walden’s list names a 3000-level course; ask Walden whether it counts.",
+      "This plan uses the catalog’s “Concentration competencies (0 credits)” and “Elective courses (50 credits)” option. The Health Promotion and Wellness and Healthcare Management concentrations (25 credits each) are not modeled. In the course-based section the catalog marks the Healthcare Management concentration “not currently accepting new students”, but the Tempo section prints no such notice; that unresolved difference is another reason it is not modeled.",
+      "Walden’s handbook accepts no transfer credit for HMNT 1001, HMNT 1002, PUBH 4900 or PUBH 4925; the capstone (PUBH 4900) is completed at Walden in this plan. HMNT 1001, HMNT 1002 and PUBH 4925 are not part of the Tempo program ledger.",
+      "The 80 core competency credits (sixteen HLTH and PUBH courses) are completed at Walden in this plan: Walden’s Sophia list names no Sophia course for any of them.",
+      "The catalog’s program note requires 55 quarter credits at the 3000/4000 level; the general Tempo page says 60. The core and capstone carry 65 upper-level credits, so both are met.",
+      "Walden’s Sophia list names PSYC 2003 Human Development: Adulthood among the options for Sophia’s Lifespan Development, and BIOL 2320C Nutritional Science for Introduction to Nutrition; those rows stay conditional like every other.",
+      "General-education category credit from Sophia is applied only to general-education requirements here, not reused as elective credit.",
+      "Virginia residents must complete at least 55 credits through Walden (not modeled).",
+      "Cost is an estimate: $2,900 per 3-month subscription period plus the $185 program fee each period, times the number of periods you enter. Rates rise to $3,000 and $190 on or after March 1, 2027. Books and aid are not included."
+    ],
+    "unresolved": [],
+    "policyReview": [
+      {
+        "field": "alternativeMaxCredits",
+        "status": "resolved",
+        "resolution": "no-separate-limit-published",
+        "sourceIds": [
+          "walden-oda-alternative-credit-sign-up",
+          "walden-handbook-bsph-transfer"
+        ],
+        "quotes": [
+          {
+            "sourceId": "walden-oda-alternative-credit-sign-up",
+            "text": "Please note: the maximum allowable transfer of credit into an undergraduate program is 135 quarter credits."
+          },
+          {
+            "sourceId": "walden-handbook-bsph-transfer",
+            "text": "A maximum of 135 quarter credits may be transferred."
+          }
+        ],
+        "checkedOn": "2026-12-02",
+        "message": "Walden publishes one undergraduate transfer maximum, “135 quarter credits”, which its alternative-credit page applies to Sophia and other providers. No separate alternative-credit limit is published."
+      }
+    ]
+  },
+  "requirements": [
+    {
+      "category": "general",
+      "group": "general-education",
+      "upper": false,
+      "institutionalOnly": false,
+      "id": "engl-1015s",
+      "code": "ENGL 1015S",
+      "title": "English Composition (Tempo Learning®)",
+      "credits": 5,
+      "subgroup": "communication",
+      "areaRequirement": true,
+      "sourceIds": [
+        "walden-catalog-web-tempo-general-education"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "( Minimum of two courses; ENGL 1015S is required )"
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "ENGL 1015S - English Composition (5 credits)"
+        }
+      ],
+      "notes": "Required Communication course for Tempo Learning® programs (the general-education page says ENGL 1015S is required)."
+    },
+    {
+      "category": "general",
+      "group": "general-education",
+      "upper": false,
+      "institutionalOnly": false,
+      "id": "gen-communication-2",
+      "title": "Written and Oral Communications · second course",
+      "credits": 5,
+      "subgroup": "communication",
+      "areaRequirement": true,
+      "selectionRequired": true,
+      "sourceIds": [
+        "walden-catalog-web-tempo-general-education",
+        "walden-oda-sophia-list"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "( Minimum of two courses; ENGL 1015S is required )"
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "COMM 1008 - Communicating Within and Across Cultures (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "COMM 4001 - Intercultural Communication (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "ENGL 2002 - Professional Writing for Successful Communication* (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "COMM 1008",
+          "title": "Communicating Within and Across Cultures",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        },
+        {
+          "code": "COMM 4001",
+          "title": "Intercultural Communication",
+          "credits": 5,
+          "upper": true,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        },
+        {
+          "code": "ENGL 2002",
+          "title": "Professional Writing for Successful Communication",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        }
+      ],
+      "notes": "The Tempo general-education page requires at least two Written and Oral Communications courses, one of them ENGL 1015S."
+    },
+    {
+      "category": "general",
+      "group": "general-education",
+      "upper": false,
+      "institutionalOnly": false,
+      "id": "gen-humanities-1",
+      "title": "Humanities · course 1 of 2",
+      "credits": 5,
+      "subgroup": "humanities",
+      "areaRequirement": true,
+      "selectionRequired": true,
+      "allocationOf": "gen-humanities",
+      "sourceIds": [
+        "walden-catalog-web-tempo-general-education",
+        "walden-oda-sophia-list"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "( Minimum of two courses )"
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "HMNT 3001C - Modern Popular Culture (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "PHIL 2001C - Ethics (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "HMNT 3001C",
+          "title": "Modern Popular Culture",
+          "credits": 5,
+          "upper": true,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        },
+        {
+          "code": "PHIL 2001C",
+          "title": "Ethics",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        }
+      ],
+      "notes": "At least two Humanities courses."
+    },
+    {
+      "category": "general",
+      "group": "general-education",
+      "upper": false,
+      "institutionalOnly": false,
+      "id": "gen-humanities-2",
+      "title": "Humanities · course 2 of 2",
+      "credits": 5,
+      "subgroup": "humanities",
+      "areaRequirement": true,
+      "selectionRequired": true,
+      "allocationOf": "gen-humanities",
+      "sourceIds": [
+        "walden-catalog-web-tempo-general-education",
+        "walden-oda-sophia-list"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "( Minimum of two courses )"
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "PHIL 1001S - Introduction to Philosophy (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "RELG 2001 - World Religions (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "PHIL 1001S",
+          "title": "Introduction to Philosophy",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        },
+        {
+          "code": "RELG 2001",
+          "title": "World Religions",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        }
+      ],
+      "notes": "At least two Humanities courses."
+    },
+    {
+      "category": "general",
+      "group": "general-education",
+      "upper": false,
+      "institutionalOnly": false,
+      "id": "gen-math-science-1",
+      "title": "Mathematics/Natural Sciences · first course",
+      "credits": 5,
+      "subgroup": "mathematics-natural-sciences",
+      "areaRequirement": true,
+      "selectionRequired": true,
+      "sourceIds": [
+        "walden-catalog-web-tempo-general-education",
+        "walden-oda-sophia-list"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "( Minimum of two courses )"
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "MATH 1030 - College Math (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "BIOL 1001 - Introduction to Biology (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "MATH 1030",
+          "title": "College Math",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        },
+        {
+          "code": "BIOL 1001",
+          "title": "Introduction to Biology",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        }
+      ],
+      "notes": "At least two Mathematics/Natural Sciences courses. The catalog names no program-specific mathematics course for the Tempo BS in Public Health."
+    },
+    {
+      "category": "general",
+      "group": "general-education",
+      "upper": false,
+      "institutionalOnly": false,
+      "id": "gen-math-science-2",
+      "title": "Mathematics/Natural Sciences · second course",
+      "credits": 5,
+      "subgroup": "mathematics-natural-sciences",
+      "areaRequirement": true,
+      "selectionRequired": true,
+      "sourceIds": [
+        "walden-catalog-web-tempo-general-education",
+        "walden-oda-sophia-list"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "( Minimum of two courses )"
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "BIOL 3020 - Essentials of Human Anatomy and Physiology (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "STAT 3001 - Statistical Methods and Applications (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "BIOL 3020",
+          "title": "Essentials of Human Anatomy and Physiology",
+          "credits": 5,
+          "upper": true,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        },
+        {
+          "code": "STAT 3001",
+          "title": "Statistical Methods and Applications",
+          "credits": 5,
+          "upper": true,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        }
+      ],
+      "notes": "At least two Mathematics/Natural Sciences courses. Sophia credit is not counted toward Walden’s 55 upper-level (3000/4000) credits in this plan, even where Walden’s list names a 3000-level course; ask Walden whether it counts."
+    },
+    {
+      "category": "general",
+      "group": "general-education",
+      "upper": false,
+      "institutionalOnly": false,
+      "id": "gen-social-science-1",
+      "title": "Social Sciences · course 1 of 2",
+      "credits": 5,
+      "subgroup": "social-sciences",
+      "areaRequirement": true,
+      "selectionRequired": true,
+      "allocationOf": "gen-social-science",
+      "sourceIds": [
+        "walden-catalog-web-tempo-general-education",
+        "walden-oda-sophia-list"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "( Minimum of two courses )"
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "ANTH 3001C - Contemporary Indigenous Cultures (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "SOCI 1001S - Introduction to Sociology (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "ANTH 3001C",
+          "title": "Contemporary Indigenous Cultures",
+          "credits": 5,
+          "upper": true,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        },
+        {
+          "code": "SOCI 1001S",
+          "title": "Introduction to Sociology",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        }
+      ],
+      "notes": "At least two Social Sciences courses."
+    },
+    {
+      "category": "general",
+      "group": "general-education",
+      "upper": false,
+      "institutionalOnly": false,
+      "id": "gen-social-science-2",
+      "title": "Social Sciences · course 2 of 2",
+      "credits": 5,
+      "subgroup": "social-sciences",
+      "areaRequirement": true,
+      "selectionRequired": true,
+      "allocationOf": "gen-social-science",
+      "sourceIds": [
+        "walden-catalog-web-tempo-general-education",
+        "walden-oda-sophia-list"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "( Minimum of two courses )"
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "POLI 1001 - American Government (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "SOCI 4080C - Social Movements: Opportunities to Create Positive Social Change (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "POLI 1001",
+          "title": "American Government",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        },
+        {
+          "code": "SOCI 4080C",
+          "title": "Social Movements: Opportunities to Create Positive Social Change",
+          "credits": 5,
+          "upper": true,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        }
+      ],
+      "notes": "At least two Social Sciences courses."
+    },
+    {
+      "category": "general",
+      "group": "general-education",
+      "upper": false,
+      "institutionalOnly": false,
+      "id": "gen-additional-1",
+      "title": "Additional general education (any area)",
+      "credits": 5,
+      "subgroup": "additional-general-education",
+      "selectionRequired": true,
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsph",
+        "walden-catalog-web-tempo-general-education",
+        "walden-oda-sophia-list"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "General education courses (45 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "( Minimum of 45 credits total )"
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "COMM 3002 - Persuasion and Negotiation (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "BUSI 3002 - Ethical Leadership (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "BUSI 3005 - Critical Thinking (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "COMM 3002",
+          "title": "Persuasion and Negotiation",
+          "credits": 5,
+          "upper": true,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        },
+        {
+          "code": "BUSI 3002",
+          "title": "Ethical Leadership",
+          "credits": 5,
+          "upper": true,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        },
+        {
+          "code": "BUSI 3005",
+          "title": "Critical Thinking",
+          "credits": 5,
+          "upper": true,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        }
+      ],
+      "notes": "Eight area courses total 40 credits; one more 5-credit general-education course brings the total to the required 45."
+    },
+    {
+      "id": "hlth-1005",
+      "code": "HLTH 1005",
+      "title": "Context of Healthcare Delivery",
+      "credits": 5,
+      "category": "major",
+      "group": "major",
+      "subgroup": "core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsph"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "Core competencies (80 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "HLTH 1005 - Context of Healthcare Delivery* (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "Students progress through the Tempo Learning® model by successfully passing competency assessments."
+        }
+      ]
+    },
+    {
+      "id": "hlth-2110",
+      "code": "HLTH 2110",
+      "title": "Behavioral and Cultural Issues in Healthcare",
+      "credits": 5,
+      "category": "major",
+      "group": "major",
+      "subgroup": "core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsph"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "Core competencies (80 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "HLTH 2110 - Behavioral and Cultural Issues in Healthcare* (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "Students progress through the Tempo Learning® model by successfully passing competency assessments."
+        }
+      ]
+    },
+    {
+      "id": "hlth-2500",
+      "code": "HLTH 2500",
+      "title": "Theories of Health Behavior",
+      "credits": 5,
+      "category": "major",
+      "group": "major",
+      "subgroup": "core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsph"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "Core competencies (80 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "HLTH 2500 - Theories of Health Behavior (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "Students progress through the Tempo Learning® model by successfully passing competency assessments."
+        }
+      ]
+    },
+    {
+      "id": "hlth-3100",
+      "code": "HLTH 3100",
+      "title": "Ethical and Legal Issues in Healthcare",
+      "credits": 5,
+      "category": "major",
+      "group": "major",
+      "subgroup": "core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsph"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "Core competencies (80 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "HLTH 3100 - Ethical and Legal Issues in Healthcare* (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "Students progress through the Tempo Learning® model by successfully passing competency assessments."
+        }
+      ],
+      "notes": "Sophia credit is not counted toward Walden’s 55 upper-level (3000/4000) credits in this plan, even where Walden’s list names a 3000-level course; ask Walden whether it counts."
+    },
+    {
+      "id": "hlth-3115",
+      "code": "HLTH 3115",
+      "title": "Public and Global Health",
+      "credits": 5,
+      "category": "major",
+      "group": "major",
+      "subgroup": "core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsph"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "Core competencies (80 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "HLTH 3115 - Public and Global Health* (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "Students progress through the Tempo Learning® model by successfully passing competency assessments."
+        }
+      ],
+      "notes": "Sophia credit is not counted toward Walden’s 55 upper-level (3000/4000) credits in this plan, even where Walden’s list names a 3000-level course; ask Walden whether it counts."
+    },
+    {
+      "id": "hlth-4000",
+      "code": "HLTH 4000",
+      "title": "Introduction to Healthcare Management",
+      "credits": 5,
+      "category": "major",
+      "group": "major",
+      "subgroup": "core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsph"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "Core competencies (80 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "HLTH 4000 - Introduction to Healthcare Management* (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "Students progress through the Tempo Learning® model by successfully passing competency assessments."
+        }
+      ],
+      "notes": "Sophia credit is not counted toward Walden’s 55 upper-level (3000/4000) credits in this plan, even where Walden’s list names a 3000-level course; ask Walden whether it counts."
+    },
+    {
+      "id": "hlth-4200",
+      "code": "HLTH 4200",
+      "title": "Principles of Epidemiology",
+      "credits": 5,
+      "category": "major",
+      "group": "major",
+      "subgroup": "core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsph"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "Core competencies (80 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "HLTH 4200 - Principles of Epidemiology (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "Students progress through the Tempo Learning® model by successfully passing competency assessments."
+        }
+      ],
+      "notes": "Sophia credit is not counted toward Walden’s 55 upper-level (3000/4000) credits in this plan, even where Walden’s list names a 3000-level course; ask Walden whether it counts."
+    },
+    {
+      "id": "hlth-4205",
+      "code": "HLTH 4205",
+      "title": "Introduction to Research Methods and Analysis",
+      "credits": 5,
+      "category": "major",
+      "group": "major",
+      "subgroup": "core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsph"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "Core competencies (80 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "HLTH 4205 - Introduction to Research Methods and Analysis (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "Students progress through the Tempo Learning® model by successfully passing competency assessments."
+        }
+      ],
+      "notes": "Sophia credit is not counted toward Walden’s 55 upper-level (3000/4000) credits in this plan, even where Walden’s list names a 3000-level course; ask Walden whether it counts."
+    },
+    {
+      "id": "hlth-4530",
+      "code": "HLTH 4530",
+      "title": "Healthcare Economics From a Population Health Perspective",
+      "credits": 5,
+      "category": "major",
+      "group": "major",
+      "subgroup": "core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsph"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "Core competencies (80 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "HLTH 4530 - Healthcare Economics From a Population Health Perspective (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "Students progress through the Tempo Learning® model by successfully passing competency assessments."
+        }
+      ],
+      "notes": "Sophia credit is not counted toward Walden’s 55 upper-level (3000/4000) credits in this plan, even where Walden’s list names a 3000-level course; ask Walden whether it counts."
+    },
+    {
+      "id": "pubh-1000",
+      "code": "PUBH 1000",
+      "title": "Foundations of Public Health",
+      "credits": 5,
+      "category": "major",
+      "group": "major",
+      "subgroup": "core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsph"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "Core competencies (80 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "PUBH 1000 - Foundations of Public Health* (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "Students progress through the Tempo Learning® model by successfully passing competency assessments."
+        }
+      ]
+    },
+    {
+      "id": "pubh-3000",
+      "code": "PUBH 3000",
+      "title": "Environmental Health",
+      "credits": 5,
+      "category": "major",
+      "group": "major",
+      "subgroup": "core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsph"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "Core competencies (80 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "PUBH 3000 - Environmental Health* (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "Students progress through the Tempo Learning® model by successfully passing competency assessments."
+        }
+      ],
+      "notes": "Sophia credit is not counted toward Walden’s 55 upper-level (3000/4000) credits in this plan, even where Walden’s list names a 3000-level course; ask Walden whether it counts."
+    },
+    {
+      "id": "pubh-3100",
+      "code": "PUBH 3100",
+      "title": "Human Disease and Prevention",
+      "credits": 5,
+      "category": "major",
+      "group": "major",
+      "subgroup": "core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsph"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "Core competencies (80 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "PUBH 3100 - Human Disease and Prevention* (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "Students progress through the Tempo Learning® model by successfully passing competency assessments."
+        }
+      ],
+      "notes": "Sophia credit is not counted toward Walden’s 55 upper-level (3000/4000) credits in this plan, even where Walden’s list names a 3000-level course; ask Walden whether it counts."
+    },
+    {
+      "id": "pubh-4000",
+      "code": "PUBH 4000",
+      "title": "Public Health Education and Communication",
+      "credits": 5,
+      "category": "major",
+      "group": "major",
+      "subgroup": "core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsph"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "Core competencies (80 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "PUBH 4000 - Public Health Education and Communication* (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "Students progress through the Tempo Learning® model by successfully passing competency assessments."
+        }
+      ],
+      "notes": "Sophia credit is not counted toward Walden’s 55 upper-level (3000/4000) credits in this plan, even where Walden’s list names a 3000-level course; ask Walden whether it counts."
+    },
+    {
+      "id": "pubh-4030",
+      "code": "PUBH 4030",
+      "title": "Planning Public Health Programs",
+      "credits": 5,
+      "category": "major",
+      "group": "major",
+      "subgroup": "core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsph"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "Core competencies (80 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "PUBH 4030 - Planning Public Health Programs* (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "Students progress through the Tempo Learning® model by successfully passing competency assessments."
+        }
+      ],
+      "notes": "Sophia credit is not counted toward Walden’s 55 upper-level (3000/4000) credits in this plan, even where Walden’s list names a 3000-level course; ask Walden whether it counts."
+    },
+    {
+      "id": "pubh-4100",
+      "code": "PUBH 4100",
+      "title": "Evaluating Public Health Programs",
+      "credits": 5,
+      "category": "major",
+      "group": "major",
+      "subgroup": "core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsph"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "Core competencies (80 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "PUBH 4100 - Evaluating Public Health Programs* (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "Students progress through the Tempo Learning® model by successfully passing competency assessments."
+        }
+      ],
+      "notes": "Sophia credit is not counted toward Walden’s 55 upper-level (3000/4000) credits in this plan, even where Walden’s list names a 3000-level course; ask Walden whether it counts."
+    },
+    {
+      "id": "pubh-4200",
+      "code": "PUBH 4200",
+      "title": "Public Health Policy for Social Change",
+      "credits": 5,
+      "category": "major",
+      "group": "major",
+      "subgroup": "core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsph"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "Core competencies (80 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "PUBH 4200 - Public Health Policy for Social Change* (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "Students progress through the Tempo Learning® model by successfully passing competency assessments."
+        }
+      ],
+      "notes": "Sophia credit is not counted toward Walden’s 55 upper-level (3000/4000) credits in this plan, even where Walden’s list names a 3000-level course; ask Walden whether it counts."
+    },
+    {
+      "id": "electives-1",
+      "title": "Elective in any area · course 1 of 10",
+      "credits": 5,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "electives",
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsph",
+        "walden-catalog-web-tempo-general-education"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "Electives (50 or 25 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "Students choosing the competency-based program are to select 10 or five additional courses (based on their concentration) to fulfill the elective requirement. Students may choose courses from General Education, BS in Health Studies, or other Walden bachelor’s degree programs."
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "Students may also be eligible to transfer previous credit to meet their elective requirements."
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "PHIL 2001C - Ethics (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "PHIL 2001C",
+          "title": "Ethics",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        }
+      ],
+      "notes": "Ten elective courses (50 credits) apply when no concentration is chosen. Outside options here are only Sophia courses Walden’s list equates to a named Walden course; general-education category credit is not reused as elective credit in this plan."
+    },
+    {
+      "id": "electives-2",
+      "title": "Elective in any area · course 2 of 10",
+      "credits": 5,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "electives",
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsph",
+        "walden-catalog-web-tempo-general-education"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "Electives (50 or 25 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "Students choosing the competency-based program are to select 10 or five additional courses (based on their concentration) to fulfill the elective requirement. Students may choose courses from General Education, BS in Health Studies, or other Walden bachelor’s degree programs."
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "Students may also be eligible to transfer previous credit to meet their elective requirements."
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "RELG 2001 - World Religions (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "RELG 2001",
+          "title": "World Religions",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        }
+      ],
+      "notes": "Ten elective courses (50 credits) apply when no concentration is chosen. Outside options here are only Sophia courses Walden’s list equates to a named Walden course; general-education category credit is not reused as elective credit in this plan."
+    },
+    {
+      "id": "electives-3",
+      "title": "Elective in any area · course 3 of 10",
+      "credits": 5,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "electives",
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsph",
+        "walden-catalog-web-tempo-general-education"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "Electives (50 or 25 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "Students choosing the competency-based program are to select 10 or five additional courses (based on their concentration) to fulfill the elective requirement. Students may choose courses from General Education, BS in Health Studies, or other Walden bachelor’s degree programs."
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "Students may also be eligible to transfer previous credit to meet their elective requirements."
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "BIOL 1001 - Introduction to Biology (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "BIOL 1001",
+          "title": "Introduction to Biology",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        }
+      ],
+      "notes": "Ten elective courses (50 credits) apply when no concentration is chosen. Outside options here are only Sophia courses Walden’s list equates to a named Walden course; general-education category credit is not reused as elective credit in this plan."
+    },
+    {
+      "id": "electives-4",
+      "title": "Elective in any area · course 4 of 10",
+      "credits": 5,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "electives",
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsph",
+        "walden-catalog-web-tempo-general-education"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "Electives (50 or 25 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "Students choosing the competency-based program are to select 10 or five additional courses (based on their concentration) to fulfill the elective requirement. Students may choose courses from General Education, BS in Health Studies, or other Walden bachelor’s degree programs."
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "Students may also be eligible to transfer previous credit to meet their elective requirements."
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "POLI 1001 - American Government (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "POLI 1001",
+          "title": "American Government",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        }
+      ],
+      "notes": "Ten elective courses (50 credits) apply when no concentration is chosen. Outside options here are only Sophia courses Walden’s list equates to a named Walden course; general-education category credit is not reused as elective credit in this plan."
+    },
+    {
+      "id": "electives-5",
+      "title": "Elective in any area · course 5 of 10",
+      "credits": 5,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "electives",
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsph",
+        "walden-catalog-web-tempo-general-education"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "Electives (50 or 25 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "Students choosing the competency-based program are to select 10 or five additional courses (based on their concentration) to fulfill the elective requirement. Students may choose courses from General Education, BS in Health Studies, or other Walden bachelor’s degree programs."
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "Students may also be eligible to transfer previous credit to meet their elective requirements."
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "SOCI 1001S - Introduction to Sociology (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "SOCI 1001S",
+          "title": "Introduction to Sociology",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        }
+      ],
+      "notes": "Ten elective courses (50 credits) apply when no concentration is chosen. Outside options here are only Sophia courses Walden’s list equates to a named Walden course; general-education category credit is not reused as elective credit in this plan."
+    },
+    {
+      "id": "electives-6",
+      "title": "Elective in any area · course 6 of 10",
+      "credits": 5,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "electives",
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsph",
+        "walden-catalog-web-tempo-general-education"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "Electives (50 or 25 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "Students choosing the competency-based program are to select 10 or five additional courses (based on their concentration) to fulfill the elective requirement. Students may choose courses from General Education, BS in Health Studies, or other Walden bachelor’s degree programs."
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "Students may also be eligible to transfer previous credit to meet their elective requirements."
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "COMM 1008 - Communicating Within and Across Cultures (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "COMM 1008",
+          "title": "Communicating Within and Across Cultures",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        }
+      ],
+      "notes": "Ten elective courses (50 credits) apply when no concentration is chosen. Outside options here are only Sophia courses Walden’s list equates to a named Walden course; general-education category credit is not reused as elective credit in this plan."
+    },
+    {
+      "id": "electives-7",
+      "title": "Elective in any area · course 7 of 10",
+      "credits": 5,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "electives",
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsph",
+        "walden-catalog-web-tempo-general-education"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "Electives (50 or 25 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "Students choosing the competency-based program are to select 10 or five additional courses (based on their concentration) to fulfill the elective requirement. Students may choose courses from General Education, BS in Health Studies, or other Walden bachelor’s degree programs."
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "Students may also be eligible to transfer previous credit to meet their elective requirements."
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "ENGL 2002 - Professional Writing for Successful Communication* (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "ENGL 2002",
+          "title": "Professional Writing for Successful Communication",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        }
+      ],
+      "notes": "Ten elective courses (50 credits) apply when no concentration is chosen. Outside options here are only Sophia courses Walden’s list equates to a named Walden course; general-education category credit is not reused as elective credit in this plan."
+    },
+    {
+      "id": "electives-8",
+      "title": "Elective in any area · course 8 of 10",
+      "credits": 5,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "electives",
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsph",
+        "walden-catalog-web-tempo-general-education"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "Electives (50 or 25 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "Students choosing the competency-based program are to select 10 or five additional courses (based on their concentration) to fulfill the elective requirement. Students may choose courses from General Education, BS in Health Studies, or other Walden bachelor’s degree programs."
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "Students may also be eligible to transfer previous credit to meet their elective requirements."
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "BUSI 1002 - Introduction to Management (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "BUSI 1002",
+          "title": "Introduction to Management",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        }
+      ],
+      "notes": "Ten elective courses (50 credits) apply when no concentration is chosen. Outside options here are only Sophia courses Walden’s list equates to a named Walden course; general-education category credit is not reused as elective credit in this plan."
+    },
+    {
+      "id": "electives-9",
+      "title": "Elective in any area · course 9 of 10",
+      "credits": 5,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "electives",
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsph",
+        "walden-catalog-web-tempo-general-education"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "Electives (50 or 25 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "Students choosing the competency-based program are to select 10 or five additional courses (based on their concentration) to fulfill the elective requirement. Students may choose courses from General Education, BS in Health Studies, or other Walden bachelor’s degree programs."
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "Students may also be eligible to transfer previous credit to meet their elective requirements."
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "BUSI 2001 - Business Law (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "BUSI 2001",
+          "title": "Business Law",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        }
+      ],
+      "notes": "Ten elective courses (50 credits) apply when no concentration is chosen. Outside options here are only Sophia courses Walden’s list equates to a named Walden course; general-education category credit is not reused as elective credit in this plan."
+    },
+    {
+      "id": "electives-10",
+      "title": "Elective in any area · course 10 of 10",
+      "credits": 5,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "electives",
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsph",
+        "walden-catalog-web-tempo-general-education"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "Electives (50 or 25 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "Students choosing the competency-based program are to select 10 or five additional courses (based on their concentration) to fulfill the elective requirement. Students may choose courses from General Education, BS in Health Studies, or other Walden bachelor’s degree programs."
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "Students may also be eligible to transfer previous credit to meet their elective requirements."
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "ECON 1002 - Microeconomics (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "ECON 1002",
+          "title": "Microeconomics",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        }
+      ],
+      "notes": "Ten elective courses (50 credits) apply when no concentration is chosen. Outside options here are only Sophia courses Walden’s list equates to a named Walden course; general-education category credit is not reused as elective credit in this plan."
+    },
+    {
+      "id": "pubh-4900",
+      "code": "PUBH 4900",
+      "title": "Capstone in Public Health",
+      "credits": 5,
+      "category": "major",
+      "group": "major",
+      "subgroup": "capstone",
+      "upper": true,
+      "institutionalOnly": true,
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsph",
+        "walden-handbook-bsph-transfer"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "Capstone competencies (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+          "text": "PUBH 4900 - Capstone in Public Health (5 credits)"
+        },
+        {
+          "sourceId": "walden-handbook-bsph-transfer",
+          "text": "No transfer of credit is accepted for : HMNT 1001, HMNT 1002, PUBH 4900, and PUBH 4925."
+        }
+      ],
+      "notes": "Capstone competency, planned last and completed at Walden (the handbook accepts no transfer credit for PUBH 4900).",
+      "prerequisites": [
+        "hlth-1005",
+        "hlth-2110",
+        "hlth-2500",
+        "hlth-3100",
+        "hlth-3115",
+        "hlth-4000",
+        "hlth-4200",
+        "hlth-4205",
+        "hlth-4530",
+        "pubh-1000",
+        "pubh-3000",
+        "pubh-3100",
+        "pubh-4000",
+        "pubh-4030",
+        "pubh-4100",
+        "pubh-4200"
+      ],
+      "prerequisiteSourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsph"
+      ],
+      "prerequisiteNotes": "Planned last, after the core competencies (the catalog lists it as the Capstone Competency)."
+    }
+  ]
+}
