@@ -1,0 +1,382 @@
+[
+ {
+  "model": "Hello-SimpleAI/chatgpt-detector-roberta",
+  "seconds": 1434,
+  "auroc_all": 0.782,
+  "auroc_esl_vs_ai": 0.732,
+  "test_esl_strong": [
+   0,
+   71
+  ],
+  "test_native_strong": [
+   0,
+   41
+  ],
+  "test_human_strong": [
+   0,
+   112
+  ],
+  "test_esl_some": [
+   4,
+   71
+  ],
+  "test_ai_strong": [
+   0,
+   73
+  ],
+  "test_ai_low": [
+   55,
+   73
+  ],
+  "test_mixed_strong": [
+   0,
+   11
+  ],
+  "binary_accuracy_test": 0.681,
+  "binary_esl_false_positive_test": [
+   36,
+   71
+  ],
+  "all_esl_above_strong_threshold": [
+   0,
+   141
+  ],
+  "test_esl_250plus_strong": [
+   0,
+   27
+  ],
+  "test_human_250plus_strong": [
+   0,
+   63
+  ],
+  "test_ai_250plus_strong": [
+   0,
+   23
+  ],
+  "groups_ai_strong": {
+   "ai-gpt3-college": [
+    0,
+    14
+   ],
+   "ai-modern-essay": [
+    0,
+    9
+   ],
+   "ai-paraphrased": [
+    0,
+    12
+   ],
+   "ai-raid": [
+    0,
+    38
+   ]
+  },
+  "passes_esl_bar": true,
+  "useful": false,
+  "passes": false
+ },
+ {
+  "model": "binoculars-qwen0.5",
+  "seconds": 1436,
+  "auroc_all": 0.88,
+  "auroc_esl_vs_ai": 0.842,
+  "test_esl_strong": [
+   2,
+   71
+  ],
+  "test_native_strong": [
+   0,
+   41
+  ],
+  "test_human_strong": [
+   2,
+   112
+  ],
+  "test_esl_some": [
+   6,
+   71
+  ],
+  "test_ai_strong": [
+   29,
+   73
+  ],
+  "test_ai_low": [
+   25,
+   73
+  ],
+  "test_mixed_strong": [
+   0,
+   11
+  ],
+  "binary_accuracy_test": 0.811,
+  "binary_esl_false_positive_test": [
+   14,
+   71
+  ],
+  "all_esl_above_strong_threshold": [
+   2,
+   141
+  ],
+  "test_esl_250plus_strong": [
+   0,
+   27
+  ],
+  "test_human_250plus_strong": [
+   0,
+   63
+  ],
+  "test_ai_250plus_strong": [
+   7,
+   23
+  ],
+  "groups_ai_strong": {
+   "ai-gpt3-college": [
+    2,
+    14
+   ],
+   "ai-modern-essay": [
+    0,
+    9
+   ],
+   "ai-paraphrased": [
+    8,
+    12
+   ],
+   "ai-raid": [
+    19,
+    38
+   ]
+  },
+  "passes_esl_bar": false,
+  "useful": false,
+  "passes": false
+ },
+ {
+  "model": "binoculars-qwen1.5-bf16",
+  "seconds": 2908,
+  "auroc_all": 0.842,
+  "auroc_esl_vs_ai": 0.813,
+  "test_esl_strong": [
+   2,
+   71
+  ],
+  "test_native_strong": [
+   0,
+   41
+  ],
+  "test_human_strong": [
+   2,
+   112
+  ],
+  "test_esl_some": [
+   7,
+   71
+  ],
+  "test_ai_strong": [
+   36,
+   73
+  ],
+  "test_ai_low": [
+   23,
+   73
+  ],
+  "test_mixed_strong": [
+   0,
+   11
+  ],
+  "binary_accuracy_test": 0.827,
+  "binary_esl_false_positive_test": [
+   9,
+   71
+  ],
+  "all_esl_above_strong_threshold": [
+   2,
+   141
+  ],
+  "test_esl_250plus_strong": [
+   0,
+   27
+  ],
+  "test_human_250plus_strong": [
+   0,
+   63
+  ],
+  "test_ai_250plus_strong": [
+   8,
+   23
+  ],
+  "groups_ai_strong": {
+   "ai-gpt3-college": [
+    0,
+    14
+   ],
+   "ai-modern-essay": [
+    0,
+    9
+   ],
+   "ai-paraphrased": [
+    10,
+    12
+   ],
+   "ai-raid": [
+    26,
+    38
+   ]
+  },
+  "passes_esl_bar": false,
+  "useful": false,
+  "passes": false
+ },
+ {
+  "model": "fakespot-ai/roberta-base-ai-text-detection-v1",
+  "seconds": 650,
+  "auroc_all": 0.978,
+  "auroc_esl_vs_ai": 0.971,
+  "test_esl_strong": [
+   0,
+   71
+  ],
+  "test_native_strong": [
+   1,
+   41
+  ],
+  "test_human_strong": [
+   1,
+   112
+  ],
+  "test_esl_some": [
+   11,
+   71
+  ],
+  "test_ai_strong": [
+   60,
+   73
+  ],
+  "test_ai_low": [
+   6,
+   73
+  ],
+  "test_mixed_strong": [
+   8,
+   11
+  ],
+  "binary_accuracy_test": 0.93,
+  "binary_esl_false_positive_test": [
+   0,
+   71
+  ],
+  "all_esl_above_strong_threshold": [
+   0,
+   141
+  ],
+  "test_esl_250plus_strong": [
+   0,
+   27
+  ],
+  "test_human_250plus_strong": [
+   1,
+   63
+  ],
+  "test_ai_250plus_strong": [
+   21,
+   23
+  ],
+  "groups_ai_strong": {
+   "ai-gpt3-college": [
+    14,
+    14
+   ],
+   "ai-modern-essay": [
+    9,
+    9
+   ],
+   "ai-paraphrased": [
+    4,
+    12
+   ],
+   "ai-raid": [
+    33,
+    38
+   ]
+  },
+  "passes_esl_bar": true,
+  "useful": true,
+  "passes": true
+ },
+ {
+  "model": "openai-community/roberta-base-openai-detector",
+  "seconds": 957,
+  "auroc_all": 0.649,
+  "auroc_esl_vs_ai": 0.563,
+  "test_esl_strong": [
+   4,
+   71
+  ],
+  "test_native_strong": [
+   0,
+   41
+  ],
+  "test_human_strong": [
+   4,
+   112
+  ],
+  "test_esl_some": [
+   4,
+   71
+  ],
+  "test_ai_strong": [
+   15,
+   73
+  ],
+  "test_ai_low": [
+   47,
+   73
+  ],
+  "test_mixed_strong": [
+   0,
+   11
+  ],
+  "binary_accuracy_test": 0.686,
+  "binary_esl_false_positive_test": [
+   6,
+   71
+  ],
+  "all_esl_above_strong_threshold": [
+   4,
+   141
+  ],
+  "test_esl_250plus_strong": [
+   0,
+   27
+  ],
+  "test_human_250plus_strong": [
+   0,
+   63
+  ],
+  "test_ai_250plus_strong": [
+   8,
+   23
+  ],
+  "groups_ai_strong": {
+   "ai-gpt3-college": [
+    5,
+    14
+   ],
+   "ai-modern-essay": [
+    0,
+    9
+   ],
+   "ai-paraphrased": [
+    3,
+    12
+   ],
+   "ai-raid": [
+    7,
+    38
+   ]
+  },
+  "passes_esl_bar": false,
+  "useful": false,
+  "passes": false
+ }
+]
