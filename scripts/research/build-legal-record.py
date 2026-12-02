@@ -5,6 +5,9 @@ import os, sys
 RESEARCH = os.environ.get('LEGAL_RESEARCH_DIR', os.path.join(os.path.dirname(__file__), '..', '..', '.legal-research')).rstrip('/') + '/'
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')) + '/'
 import json, re, hashlib, datetime, collections, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import accreditor_lists as AL
+CAPDIR=str(AL.CAP)+'/'
 W=RESEARCH+'work/'; R=RESEARCH+'raw/'; D=R+'docs/'
 CHECKED='2026-12-01'
 rank=json.load(open(REPO+'dist/data/college-rankings.json'))
@@ -18,12 +21,9 @@ SOURCES={
  'cfpb':{'title':'Enforcement actions search','publisher':'Consumer Financial Protection Bureau','url':'https://www.consumerfinance.gov/enforcement/actions/','accessed':CHECKED,'sha256':None,'hashBasis':'Each search results page is hashed in the research log','note':'Searched by college name, former names and parent-company names.'},
  'sweet':{'title':'Sweet v. Cardona settlement agreement (Exhibit C) and order granting final approval','publisher':'U.S. Department of Education / U.S. District Court, N.D. Cal.','url':'https://studentaid.gov/sites/default/files/sweet-v-cardona-settlement-agreement.pdf','accessed':CHECKED,'sha256':sha(R+'sweet.pdf'),'hashBasis':'Downloaded PDF','note':'Exhibit C lists the schools whose borrowers received automatic loan relief under the settlement.'},
  'bd':{'title':'Borrower defense updates and group discharge announcements','publisher':'Federal Student Aid, U.S. Department of Education','url':'https://studentaid.gov/announcements-events/borrower-defense-update','accessed':CHECKED,'sha256':sha(D+'fsa-bd-update.json'),'hashBasis':'Page data (borrower-defense-update.json)','note':'Lists group discharges and borrower-defense approvals by school.'},
- 'accreditor':{'title':'Institutional accreditors’ own public lists of institutions on warning, probation, notice or show cause','publisher':'SACSCOC, NECHE, HLC, MSCHE and WSCUC','url':'https://www.neche.org/institutions-on-warning-probation-or-show-cause/','accessed':'2026-12-02','sha256':None,'hashBasis':'Each page or PDF is kept with its entry or in the research log','note':'Read for the colleges listed because the Department’s export can lag or label a warning as heightened monitoring. SACSCOC roll current as of October 29, 2026; NECHE, HLC (through November 2026 actions), MSCHE and WSCUC pages as of December 2, 2026.'},
+ 'accreditor':{'title':'Institutional accreditors’ own public lists of institutions on warning, probation, notice or show cause','publisher':'SACSCOC, HLC, MSCHE, NECHE, NWCCU, WSCUC and ACCJC','url':'https://www.neche.org/institutions-on-warning-probation-or-show-cause/','accessed':'2026-12-02','sha256':None,'hashBasis':'Each capture is kept in content/rankings/reputation/accreditor-captures/ with its URL, accessed date and SHA-256 (manifest.json)','note':'Every Rankings college was checked against its own accreditor’s current list, because the Department’s export can lag or label a warning as heightened monitoring. SACSCOC roll current as of October 29, 2026; HLC (current Public Disclosure Notices, page updated November 11, 2026), NECHE, MSCHE, WSCUC and NWCCU pages as of December 2, 2026; ACCJC lists no college in Rankings.','captures':[{k:c[k] for k in ('file','agency','title','url','accessed','asOf','textSha256','originalSha256','hashBasis')} for c in AL.load_manifest()['captures']]},
  'targeted':{'title':'Targeted searches for FTC, state attorney general, Department of Education fine and court records','publisher':'DegreeSteps research','url':None,'accessed':CHECKED,'sha256':None,'hashBasis':None,'note':'Run for for-profit colleges and colleges with large online enrollment. Only official agency or court documents are recorded.'},
 }
-# Colleges whose institutional accreditor's own public sanction list was also read on 2026-12-02, because the Department's export can lag
-# or label some warnings as 'heightened monitoring' (SACSCOC, NECHE). Sullivan University was added after that check corrected its record.
-ACCREDITOR_LIST_CHECKED={'ipeds-445027','ipeds-143297','ipeds-175430','ipeds-126669','ipeds-173328','ipeds-150677','ipeds-150987','ipeds-225876','ipeds-219204','ipeds-194392','ipeds-127945','ipeds-161518','ipeds-164173','ipeds-123651','ipeds-157793'}
 TARGETED={'ipeds-449889','apus','capella','ipeds-211477','columbia-southern','ipeds-454856','ipeds-193308','post','south-college','ipeds-157793','university-of-phoenix','walden-university','ipeds-490133','gcu','liberty','wgu','snhu','national-university','purdue-global','uagc','strayer','ipeds-126827','ipeds-454227','ipeds-445027','ipeds-219204','ipeds-127945','ipeds-126669','ipeds-150677','ipeds-173328','ipeds-165167','ipeds-164173','ipeds-150987','ipeds-161518'}
 
 def recheck(status, kind):
@@ -40,6 +40,8 @@ def add(sid, **e):
 # ---------- Accreditor sanctions from DAPIP ----------
 dap=json.load(open(W+'dapip-actions.json'))
 zipsha=dap['zipSha256']
+AGENCY_HLC='Higher Learning Commission (HLC)'
+AGENCY_WSCUC='WASC Senior College and University Commission (WSCUC)'
 AGENCY={'WSCUC':'WASC Senior College and University Commission (WSCUC)','NWCCU':'Northwest Commission on Colleges and Universities (NWCCU)','MSCHE':'Middle States Commission on Higher Education (MSCHE)','HLC':'Higher Learning Commission (HLC)','SACSCOC':'Southern Association of Colleges and Schools Commission on Colleges (SACSCOC)','NECHE':'New England Commission of Higher Education (NECHE)'}
 def kindof(desc):
     tail=desc.split(':')[-1] if ':' in desc else desc
@@ -214,6 +216,19 @@ M=[
    url='https://commissioncu.org/wp-content/uploads/2026/10/Roll_of_Member_and_Candidate_Institutions_2026.pdf', sourceTitle='SACSCOC Roll of Member and Candidate Institutions, current as of October 29, 2026',
    quote='Sullivan University, Louisville, KY Warning 1979 2025 2035 Private, For-Profit V A, B, M, D', file=D+'sacscoc-roll-2026-10.pdf', hashBasis='Downloaded PDF', noAdmission=False,
    relatedUrl='https://ope.ed.gov/dapip/#/download-data-files')),
+ ('ipeds-145372', dict(kind='accreditor', date='2026-02-02', agency=AGENCY_HLC, title='Accreditor financial-issue designation',
+   summary='The college’s institutional accreditor assigned it a Financial Issue designation after the college declared financial exigency. HLC says a designation tells the public that conditions at an accredited college raise potential concerns about its resource base. The college stays accredited while the designation is in place.',
+   status='open', accessed='2026-12-02', statusDetail='HLC’s Accreditation Actions page, which lists current Public Disclosure Notices (page updated November 11, 2026), still lists Greenville University under Institutional Designations on December 2, 2026. HLC expected the designation to stay until its comprehensive evaluation on November 2–3, 2026 concludes.', amount=None,
+   url='https://www.hlcommission.org/wp-content/uploads/PublicDisclosureNotice-Greenville-University.pdf', sourceTitle='HLC Public Disclosure Notice: Greenville University, Financial Issue designation, effective February 2, 2026',
+   quote='The Higher Learning Commission (HLC) has assigned a Financial Issue designation to Greenville University in Greenville, IL, based on the institution having declared financial exigency.',
+   file=CAPDIR+'hlc-greenville-financial-issue-designation.txt', hashBasis='Text capture of the PDF (the site blocks automated downloads)', noAdmission=False,
+   statusUrl='https://www.hlcommission.org/for-students/accreditation-actions/', statusSha256=sha(CAPDIR+'hlc-public-disclosure-notices.txt'))),
+ ('ipeds-442842', dict(kind='accreditor', date='2025-02-27', agency=AGENCY_WSCUC, title='Accreditor notice of concern',
+   summary='The college’s institutional accreditor issued a Notice of Concern after a special visit. WSCUC describes it as a finding that the institution currently meets its standards but is in danger of being found out of compliance with one or more of them. The college stayed accredited.',
+   status='open', accessed='2026-12-02', statusDetail='WSCUC’s directory lists Pacific College (the college’s current name; it was Pacific College of Health and Science) as “Accredited with Notice of Concern,” most recent Commission action June 26, 2026 (a change of ownership). The February 2025 actions were posted February 27, 2025; the exact vote date is in the Commission’s action letter.', amount=None,
+   url='https://www.wscuc.org/post/february-2025-commission-actions/', sourceTitle='WSCUC: February 2025 Commission Actions, posted February 27, 2025',
+   quote='Following a Special Visit – Issue a Notice of Concern: Pacific College', file=D+'wscuc-feb-2025-actions.html', hashBasis='Downloaded page', noAdmission=False,
+   statusUrl='https://www.wscuc.org/institutions/pacific-college/', statusSha256=sha(D+'wscuc-pacific-college.html'))),
  ('ipeds-161518', dict(kind='accreditor', date='2024-11-21', agency='New England Commission of Higher Education (NECHE)', title='Accreditor warning',
    summary='The college’s institutional accreditor placed it on warning for the Institutional Resources standard. The Commission called this action a “Notation” until September 2026. The college stayed accredited while it was on warning.',
    status='open', accessed='2026-12-02', statusDetail='NECHE’s list of institutions on warning, probation or show cause shows the college on Warning; the Commission continued the action on March 5, 2026.', amount=None,
@@ -301,6 +316,34 @@ for sid,e in M:
     f=e.pop('file'); e['sha256']=sha(f); e.setdefault('hashBasis','Downloaded file')
     add(sid, **e)
 
+
+# ---------- Reconcile with the accreditors' own current lists (captured under content/rankings/reputation/accreditor-captures) ----------
+matches, near = AL.match_all(schools)
+problems=[]
+for e,sid in near:
+    problems.append(f"{e['agency']} list name '{e['name']}' looks like Rankings college {sid} ({schools[sid]['name']}); match it in IDENTITY or dismiss it in DISMISSED after review")
+for e,sid,how in matches:
+    if e['kind'] in AL.FLAG_KINDS:
+        have=[x for x in entries.get(sid,[]) if x['kind']=='accreditor' and x['status']=='open' and AL.AGENCY_CODE.get(x['agency'])==e['agency']]
+        if not have:
+            problems.append(f"{sid} ({schools[sid]['name']}) is on {e['agency']}'s list ({e['label']}) but has no open accreditor entry; add one with the accreditor page as its source")
+# an open accreditor entry with no flag on the accreditor's own list is stale or mislabeled (the lists above cover every agency that publishes one)
+flagged={(sid,e['agency']) for e,sid,how in matches if e['kind'] in AL.FLAG_KINDS}
+for sid,es in entries.items():
+    for x in es:
+        if x['kind']=='accreditor' and x['status']=='open' and (sid,AL.AGENCY_CODE.get(x['agency'])) not in flagged and x.get('title')!='Accreditor warning removed':
+            problems.append(f"{sid} has an open accreditor entry ({x['agency']}, {x['date']}) that is not on the accreditor's current list; resolve it or fix the list capture")
+# every Rankings college must be covered by a captured list for each of its accreditors
+for sid,s in schools.items():
+    codes={a['code'] for a in s['accreditation']['agencies']}
+    if not codes or not codes<=AL.COVERED_AGENCIES: problems.append(f"{sid} has accreditor(s) {sorted(codes)} without a captured list")
+if problems:
+    print('\n'.join(problems)); sys.exit(1)
+mm={}
+for e,sid,how in matches: mm[(e['agency'],e['name'])]=(sid,how)
+lst=[dict(e, matchedSchool=mm.get((e['agency'],e['name']),(None,None))[0], matchBasis=mm.get((e['agency'],e['name']),(None,None))[1]) for e in AL.parse_all()]
+json.dump({'schemaVersion':1,'accessed':AL.ACC,'purpose':'Every institution each accreditor lists as on a sanction or flagged status, parsed by scripts/research/accreditor_lists.py from the captures in this folder, with the Rankings college it matches (if any).','entries':lst},open(str(AL.CAP)+'/lists.json','w'),indent=1,ensure_ascii=False)
+
 # ---------- Per-school record ----------
 cfpb={}
 for k,x in json.load(open(W+'cfpb.json')).items():
@@ -314,7 +357,7 @@ for sid,s in schools.items():
         e['id']=f"{sid}-{e['kind']}-{e['date']}-{i}"
         last=max(x for x in (e['date'],e.get('resolvedOn'),e.get('lastListed')) if x)
         e['older']= e['status']!='open' and last<OLD_BEFORE
-    checked=['dapip','hcm','cfpb','sweet','bd']+(['accreditor'] if sid in ACCREDITOR_LIST_CHECKED else [])+(['targeted'] if sid in TARGETED else [])
+    checked=['dapip','hcm','cfpb','sweet','bd']+['accreditor']+(['targeted'] if sid in TARGETED else [])
     openN=sum(e['status']=='open' for e in es)
     state='none-found' if not es else ('open' if openN else 'records')
     counts[state]+=1
