@@ -1,7 +1,7 @@
 {
   "schemaRevision": "provider-coverage-v1",
-  "revision": "provider-coverage-v1:ef8b8987ce4aafce08f88bef21ac86250c30033a8e5a9efe77a42e99190b372d",
-  "registryRevision": "academic-v1:10f257f0b8570e2d8c4797b41031c8a546ae4d28f1274d2a4bde5bf3363c0249",
+  "revision": "provider-coverage-v1:c050324284af7f5a036be92d05b38f497eee3b84c171a8e21352e2744dece5e6",
+  "registryRevision": "academic-v1:e982bd8a603bb0f292e45c12d8fc0089d978efa79c9278966e49d2f641780a1f",
   "asOf": "2026-12-01",
   "privateStudentRecordsIncluded": false,
   "runtimeAiCalls": 0,
@@ -909,17 +909,17 @@
       "receivingClaims": {
         "institutionSourceBound": 522,
         "providerPublished": 450,
-        "unresolved": 380,
-        "total": 1352
+        "unresolved": 381,
+        "total": 1353
       },
       "placements": {
         "institutionSourceBound": 2190,
         "providerPublished": 2424,
-        "unresolved": 4483,
-        "total": 9097
+        "unresolved": 4503,
+        "total": 9117
       },
-      "modelsWithOptions": 180,
-      "modelsEnabledByDefault": 137,
+      "modelsWithOptions": 181,
+      "modelsEnabledByDefault": 138,
       "publicationReadyAlternativeModels": 51,
       "publicationReadyBaselineModels": 49,
       "assessment": {
@@ -1350,11 +1350,11 @@
   ],
   "inputFingerprints": {
     "directory": "2537d14d77e9798c4f49734feba1633f017f4f08acc5ce42eb96cbfbeed16a94",
-    "courseCatalogs": "2baeb24a882a162d2e361ef650bbbe2bea63b53242d550716f024ae32685bf4e",
-    "models": "2c472b4f01b45373aa149e5f9aa40ac05701c4c0ac581edbd6783e5ffc388994",
-    "publication": "3653425dabe03b59ea697baae92e44e6a97b74ebf98e6198a8b5f20592d65a44",
-    "baselines": "ce3e2e9f88184785d4c41a490843456e23141b2d742961fd90b86baa18250888",
-    "rates": "4aaf4a2f940938e5bb11d47f8f4bc700414cbc0570ce54831e38597c07f42ef0",
+    "courseCatalogs": "98f948a0c657a9d41a80bec16cd3a1bec35b5537155b0e897270f63d585b7611",
+    "models": "cffc4ecd1d27de99ed10537d4cda69a7327e66250dbc4f7dbbc2191e566011b1",
+    "publication": "63ce96acea7efaf6eb79b41438130b5f308b8d622b0af6ad7b2248473f17d2b4",
+    "baselines": "4d975d0d62c6e20141795d5106d968593dac7a0d069571689591fec23da9cead",
+    "rates": "35fbfdd8da089fa9ec8f8fa990055c597d2b91f663aa6b66a671f152d361c3b7",
     "assessment": "ac14cdc8e258aee79b3a9caca92b79109590e8ac81283dc9cf5646bc4d6995c6"
   }
 }
