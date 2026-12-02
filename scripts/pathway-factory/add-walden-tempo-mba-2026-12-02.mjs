@@ -98,7 +98,7 @@ const mf={
   'Master’s program: Walden’s Office of Degree Acceleration Sophia list is an undergraduate list and is not used. This plan proposes no incoming award.',
   'WMBA 4990 Business Essentials carries 0 semester credits and is not a separate plan row (catalog: “WMBA 4990 - Business Essentials (0 semester credits)”).',
   'Cost is an estimate: $3,100 per 3-month subscription period plus the $185 program fee each period, times the number of periods you enter. The handbook lists the same $3,100 on or after March 1, 2027; the program fee rises to $190. Books and aid are not included.'],
- unresolved:[]};
+ unresolved:[{message:'The handbook MBA transfer box has two rows (15 semester credits for students who began before May 2024; 25 quarter credits for May 2024 or later, with different course codes) and does not say which applies to Tempo students; confirm with Walden before relying on any transfer allowance.',status:'source-conflict-noted',sourceIds:[HB,TCAT]}]};
 const program={kind:'pathway-kit-program',version:1,slug:SLUG,modelId:`curriculum-${ID}-${SLUG}`,routeIds:[`${ID}-${SLUG}`],title:'Master of Business Administration (MBA) (Tempo Learning®)',level:'master',creditSystem:'semester',catalog:'Walden University Catalog 2025-2026 (February 2026)',totalCredits:30,
  review:{status:'reviewed',reviewer:'Grok Bot (coverage gap fill)',reviewedOn:CHECKED},
  policies:{transferMaxCredits:{value:15,creditSystem:'semester',sourceIds:[HB],quotes:[q.hbSem]}},

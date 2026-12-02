@@ -76,7 +76,7 @@ test('graduate Tempo plans publish estimates and appear in the plan library with
   const plans=(await json('dist/data/plan-library-index.json')).plans;
   for(const p of GRAD){
     const plan=plans[p.route];assert.ok(plan,p.route);
-    assert.equal(plan.start.total,30);assert.equal(plan.start.outside,0);
+    assert.equal(plan.tier,'confirmation');assert.equal(plan.published,false);assert.equal(plan.start.total,30);assert.equal(plan.start.outside,0);
     assert.equal(plan.fit.creditSystem,'semester');assert.equal(plan.fit.tuitionLabel,`$${p.rate.toLocaleString('en-US')} per 3 months`);
     assert.ok(plan.estimate.min>0&&plan.estimate.max>=plan.estimate.min);
     assert.ok(!/accepted/i.test(JSON.stringify(plan.questions)));
