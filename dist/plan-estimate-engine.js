@@ -29,6 +29,10 @@
    if(entry.feesPerUnit!==undefined&&(!finite(entry.feesPerUnit)||entry.feesPerUnit<0))throw Error('An estimate entry needs exact degree identities and nonnegative sourced fees.');
    const fees=list(entry.feeBreakdown);if(!fees.length||fees.some(fee=>!text(fee.label)||!finite(fee.amount)||fee.amount<0||!['per-term','one-time','per-unit'].includes(fee.frequency))||!near(fees.filter(fee=>fee.frequency==='per-term').reduce((sum,fee)=>sum+fee.amount,0),entry.feesPerTerm)||!near(fees.filter(fee=>fee.frequency==='one-time').reduce((sum,fee)=>sum+fee.amount,0),entry.oneTimeFees)||!near(fees.filter(fee=>fee.frequency==='per-unit').reduce((sum,fee)=>sum+fee.amount,0),entry.feesPerUnit??0))throw Error('Reviewed university fees must reconcile with their named components.');
    if(entry.populationLabel!==undefined&&(!text(entry.populationLabel)||entry.populationLabel.length>250)||entry.notes!==undefined&&(!Array.isArray(entry.notes)||entry.notes.some(note=>!text(note)||note.length>2000))||entry.institutionMinimumUnits!==undefined&&(!finite(entry.institutionMinimumUnits)||entry.institutionMinimumUnits<0||entry.institutionMinimumUnits>entry.degreeUnits))throw Error('A tuition population and residency scenario need valid, bounded labels and quantities.');
+   if(entry.publishedTime!==undefined){
+    const time=entry.publishedTime,keys=['level','statistic','months','qualifier','population','quote','sourceId','accessedOn','recheckBy','sha256'];
+    if(!time||typeof time!=='object'||Object.keys(time).some(key=>!keys.includes(key))||!['bachelor','master'].includes(time.level)||!['median','average'].includes(time.statistic)||!Number.isInteger(time.months)||time.months<1||time.months>120||time.qualifier!==undefined&&time.qualifier!=='or-less'||!text(time.population)||time.population.length>300||!text(time.quote)||time.quote.length>600||!sources.has(time.sourceId)||!validDate(time.accessedOn)||!validDate(time.recheckBy)||time.recheckBy<=time.accessedOn||!/^[a-f0-9]{64}$/.test(time.sha256||''))throw Error('A published time to degree needs its level, statistic, months, population, exact quote, source, access date, recheck date and capture hash.');
+   }
    const price=entry.tuition,keys=price.type==='banded-term'?['termRate','partTimeRate']:price.type==='threshold-credit'?['fullTimeRate','partTimeRate']:price.type==='paid-term'?['termRate']:price.type==='per-credit'?['rate']:null;
    if(!keys||keys.some(key=>!finite(price[key])||price[key]<=0)||price.type==='banded-term'&&(!Number.isInteger(price.bandMin)||!Number.isInteger(price.bandMax)||price.bandMin<1||price.bandMax<price.bandMin||entry.pace.max>price.bandMax)||price.type==='threshold-credit'&&(!Number.isInteger(price.fullTimeMin)||price.fullTimeMin<1))throw Error('A reviewed university rate must have a supported, positive billing basis.');
   }
@@ -67,6 +71,56 @@
   for(let paid=1;paid<=limit;paid++)for(const item of packages)if(paid>=item.months)prices[paid]=Math.min(prices[paid],prices[paid-item.months]+item.amount);
   // Buying a prepaid package can cost less even when some included months are unused.
   return money(Math.min(...prices.slice(months)));
+ }
+ // "How fast will you go?" Each target is the time enrolled at the university, where flat-rate tuition is
+ // billed. For each target the lightest university load within the school's own limits that finishes in time
+ // is used. Outside courses come first at a pace that matches the choice (fastest for 6 months, slowest for
+ // 18) and are shown separately, with the total. A target that would need more than the school's maximum
+ // load is reported as not realistic instead of a number. Planning estimate, not a promise.
+ const PACE_TARGETS=[6,12,18];
+ function termLength(entry){
+  if(finite(entry.termMonths)&&entry.termMonths>0)return{months:entry.termMonths,basis:'months'};
+  // Weekly billing sessions are fitted as whole back-to-back sessions (weeks x 12/52, the convention used for week-based terms).
+  if(finite(entry.termWeeks)&&entry.termWeeks>0&&entry.termWeeks<=52)return{months:entry.termWeeks*12/52,basis:'weeks',weeks:entry.termWeeks};
+  return null;
+ }
+ function finishPaceChoices({entry,program,providers,outsideMin,outsideMax,remainingUniversity,universityScenario,currentMonths,sources}){
+  const length=termLength(entry);if(!length)return null;
+  const tolerance=.000001,termMonths=length.months;
+  const paces=unique([outsideMin,...Array.from({length:Math.max(0,Math.floor(outsideMax)-Math.ceil(outsideMin)+1)},(_,index)=>Math.ceil(outsideMin)+index),outsideMax]).filter(value=>value>=outsideMin&&value<=outsideMax).sort((a,b)=>a-b);
+  const outsideAt=pace=>{
+   let months=0,cost=0,priced=true;const breakdown=[];
+   for(const item of providers){
+    const providerMonths=item.courses?Math.ceil(item.courses/pace):0;months+=providerMonths;
+    let providerCost=null;
+    if(item.price&&item.price.type==='subscription')providerCost=subscriptionCost(item.price,providerMonths);
+    else if(item.cost)providerCost=item.cost.min; // exam and per-course prices do not depend on pace
+    if(providerCost===null)priced=false;else cost+=providerCost;
+    breakdown.push({provider:item.provider,courses:item.courses,months:providerMonths,cost:providerCost===null?null:money(providerCost)});
+   }
+   return{months,cost:money(cost),priced,breakdown,coursesPerMonth:pace};
+  };
+  const fastestUniversity=remainingUniversity===0?0:money(Math.ceil(remainingUniversity/entry.pace.max)*termMonths),loads=[];
+  for(let load=entry.pace.min;load<=entry.pace.max;load++)loads.push(load);
+  const outsidePace=index=>index===0?outsideMax:index===PACE_TARGETS.length-1?outsideMin:paces.reduce((best,value)=>Math.abs(value-(outsideMin+outsideMax)/2)<Math.abs(best-(outsideMin+outsideMax)/2)?value:best,paces[0]);
+  const choices=PACE_TARGETS.map((months,index)=>{
+   const outside=outsideAt(outsidePace(index));
+   for(const load of remainingUniversity===0?[null]:loads){
+    const university=load===null?{unitsPerTerm:0,terms:0,tuition:0,fees:money(entry.oneTimeFees)}:universityScenario(load);
+    const universityMonths=university.terms*termMonths;
+    if(universityMonths>months+tolerance)continue;
+    const universityTotal=money(university.tuition+university.fees);
+    return{months,realistic:true,universityMonths:money(universityMonths),elapsedMonths:money(outside.months+universityMonths),university:{terms:university.terms,unitsPerTerm:load===null?0:Math.min(load,remainingUniversity),tuition:money(university.tuition),fees:university.fees,total:universityTotal},outside:{months:outside.months,coursesPerMonth:outside.coursesPerMonth,cost:outside.priced?outside.cost:null,knownCost:outside.cost,breakdown:outside.breakdown},total:money(universityTotal+outside.cost),complete:outside.priced};
+   }
+   return{months,realistic:false,reason:'school-limits',fastestUniversityMonths:fastestUniversity};
+  });
+  // Start on the realistic target nearest the school's own published typical time when one is reviewed;
+  // otherwise nearest the middle of the university range shown above. Ties go to the slower pace.
+  const published=entry.publishedTime?{...entry.publishedTime,school:entry.school,url:sources?.get(entry.publishedTime.sourceId)?.url||null,sourceTitle:sources?.get(entry.publishedTime.sourceId)?.title||null}:null;
+  const middle=published?published.months:(currentMonths.terms.min+currentMonths.terms.max)/2*termMonths;
+  const realistic=choices.filter(item=>item.realistic);
+  const selected=realistic.length?realistic.reduce((best,item)=>Math.abs(item.months-middle)<Math.abs(best.months-middle)-tolerance||near(Math.abs(item.months-middle),Math.abs(best.months-middle))&&item.months>best.months?item:best).months:null;
+  return{choices,defaultMonths:selected,defaultBasis:published?'published-time':'estimate-middle',...(published?{publishedTime:published}:{}),termLabel:entry.termLabel,termMonths:length.basis==='months'?termMonths:null,termWeeks:length.basis==='weeks'?length.weeks:null,billing:entry.tuition.type,creditSystem:program.creditSystem,unitMin:entry.pace.min,unitMax:entry.pace.max,outsideCoursesPerMonth:{min:outsideMin,max:outsideMax},subscriptionProviders:providers.filter(item=>item.price?.type==='subscription'&&item.courses>0).map(item=>item.provider)};
  }
  function calculate(input){
   try{
@@ -131,14 +185,17 @@
     outsideCosts=add(outsideCosts,cost);providerBreakdown.push({provider,courses:count,months,cost,priceLabel:price.label});
     missing.push(...list(price.missing));
    }
-   const universityScenarios=[];
-   for(let load=universityMin;load<=universityMax;load++){
+   // One university load, billed exactly as the shared cost engine bills it (whole terms for flat-rate schools).
+   const universityScenario=load=>{
     const terms=remainingUniversity===0?0:Math.ceil(remainingUniversity/load);
     const comparison={id:entry.id,...(program.creditSystem==='quarter'?{unitStep:0.25}:{}),totalUnits:program.totalCredits,scenarioTransferLimit:program.totalCredits,defaultTransferUnits:program.totalCredits-remainingUniversity,model:entry.tuition,pace:{min:entry.pace.min,max:entry.pace.max,defaultUnits:load}};
     const billed=entry.tuition.type==='paid-term'?Cost.calculate(comparison,{transferUnits:program.totalCredits-remainingUniversity,outsideBudget:0,beforeTerms:Math.max(1,Math.ceil(program.totalCredits/load)),afterTerms:Math.max(1,terms)}):Cost.calculate(comparison,{transferUnits:program.totalCredits-remainingUniversity,outsideBudget:0,unitsPerTerm:load});
-    universityScenarios.push({unitsPerTerm:load,terms,tuition:terms===0?0:billed.afterTuition,fees:money(terms*entry.feesPerTerm+remainingUniversity*(entry.feesPerUnit??0)+entry.oneTimeFees)});
-   }
+    return{unitsPerTerm:load,terms,tuition:terms===0?0:billed.afterTuition,fees:money(terms*entry.feesPerTerm+remainingUniversity*(entry.feesPerUnit??0)+entry.oneTimeFees)};
+   };
+   const universityScenarios=[];
+   for(let load=universityMin;load<=universityMax;load++)universityScenarios.push(universityScenario(load));
    const universityTuition=range(universityScenarios.map(item=>item.tuition)),universityFees=range(universityScenarios.map(item=>item.fees)),universityCombined=range(universityScenarios.map(item=>money(item.tuition+item.fees))),universityTerms=range(universityScenarios.map(item=>item.terms));
+   const paceChoices=finishPaceChoices({entry,program,providers:providerBreakdown.map(item=>({provider:item.provider,courses:item.courses,price:rates.providers.find(price=>price.provider===item.provider)||null,cost:item.cost})),outsideMin,outsideMax,remainingUniversity,universityScenario,currentMonths:{outside:outsideMonths,terms:universityTerms},sources:new Map(rates.sources.map(source=>[source.id,source]))});
    missing.push(...list(entry.missing),...list(rates.exclusions));
    const assumptionsText=[outsideMin+'–'+outsideMax+' completed outside courses per month is a planning assumption, not a provider promise.',universityMin+'–'+universityMax+' '+(program.creditSystem==='competency-unit'?'competency units':program.creditSystem==='quarter'?'quarter credits':'credits')+' per university '+entry.termLabel+' is a planning assumption.','Outside providers are studied one after another in this scenario; overlapping study can change the elapsed time.','University loads use unit totals. Prerequisites, whole-course scheduling, start dates, breaks and registration availability can add time.','One-time university fees are included once; subtract charges you have already paid.'];
    const notes=['Rates are before financial aid, military benefits, scholarships, discounts and future price changes.','Completed or reported courses are excluded from new course charges; school acceptance of reported credit remains separate.','This is a range of known tuition, required university fees and selected outside-course charges, not a complete cost of attendance or a graduation-date promise.'];
@@ -151,7 +208,7 @@
     costs:{knownRange:add(universityCombined,outsideCosts),universityTuition,universityFees,outsideCourses:providerBreakdown.some(item=>!item.cost)?null:outsideCosts,providerBreakdown,missing:unique(missing),currency:'USD',complete:false,scope:'known-remaining-course-charges-before-aid'},
     timing:{outsideMonths,universityTerms,termLabel:entry.termLabel,universityTermMonths:entry.termMonths,totalMonths:entry.termMonths===null?null:{min:money(outsideMonths.min+universityTerms.min*entry.termMonths),max:money(outsideMonths.max+universityTerms.max*entry.termMonths)},assumptions:assumptionsText},
     counts:{totalUnits:total,outsideUnits:outside,universityUnits:university,remainingUniversityUnits:remainingUniversity,finishedUnits:finished,remainingOutsideCourses:courses.size,creditSystem:program.creditSystem},
-    sources:rates.sources.filter(source=>sourceIds.has(source.id)).map(source=>({...source})),notes,assumptions:{outsideCoursesPerMonthMin:outsideMin,outsideCoursesPerMonthMax:outsideMax,universityUnitsPerTermMin:universityMin,universityUnitsPerTermMax:universityMax}};
+    ...(paceChoices?{paceChoices}:{}),sources:rates.sources.filter(source=>sourceIds.has(source.id)).map(source=>({...source})),notes,assumptions:{outsideCoursesPerMonthMin:outsideMin,outsideCoursesPerMonthMax:outsideMax,universityUnitsPerTermMin:universityMin,universityUnitsPerTermMax:universityMax}};
   }catch(error){return unavailable(error?.message||'The plan estimate could not be calculated.','estimate-needs-review');}
  }
  return Object.freeze({calculate,assertRates});
