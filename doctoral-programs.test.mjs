@@ -153,3 +153,24 @@ test('a graduate-reported scenario needs a published graduate outcome with that 
   const worse=input();worse.programs.find(x=>x.id==='gcu-dba').facts.graduateOutcome.items[0].evidence[0].quote='These program graduates paid an average of $1.';
   assert.throws(()=>buildDoctoralPrograms(worse),/quote not found/);
 });
+
+test('batch 3 shows no default pace when a school publishes none, and flags Purdue Global’s EdD tuition conflict',()=>{
+  const by=Object.fromEntries(built.programs.map(p=>[p.id,p]));
+  for(const id of ['walden-edd','liberty-dba','csp-edd']){
+    const p=by[id];
+    assert.equal(p.estimate.typicalRange,null,id+' must not invent a typical pace');assert.equal(p.facts.typicalTime.state,'not-found',id);assert(!p.realisticDefault,id);
+    assert(p.estimate.fastest&&p.estimate.fastest.months>0,id+' keeps its documented fastest pace');
+    const html=renderDoctoralProgram(p,{sources:built.sources,accreditation:gate.schools.find(s=>s.unitId===p.unitId)});
+    assert.match(html,/No default pace/);assert.match(html,/we do not guess one/);assert.doesNotMatch(html,/Estimated total at a realistic/);
+  }
+  assert.deepEqual([by['walden-edd'].estimate.fastest.months,by['walden-edd'].estimate.fastest.total],[24,44420],'matches Walden’s published total');
+  assert.deepEqual([by['liberty-dba'].estimate.fastest.months,by['liberty-dba'].estimate.fastest.total],[32,40592]);
+  const pg=by['purdue-global-edd'];
+  assert.equal(pg.facts.transfer.state,'conflict');assert(pg.facts.transfer.evidence.length>=3);assert.equal(pg.facts.continuationFees.state,'conflict');
+  assert.deepEqual([pg.estimate.typicalRange.monthsLow,pg.estimate.typicalRange.totalLow],[30,41950]);
+  assert.deepEqual([by['trevecca-edd'].estimate.typicalRange.monthsLow,by['trevecca-edd'].estimate.typicalRange.totalLow],[27,46050]);
+  const hub=renderDoctoralHub(built);assert.match(hub,/No default pace\. Fastest documented: about \$44,420/);
+  // ranking never uses a fastest-case cost as a typical cost
+  const school=rankings.schools.find(s=>String(s.unitid)==='232557');
+  assert(!school.facts.some(f=>(rankings.factDefinitions[f.definitionId]||f).id?.startsWith?.('doctoral-cost-liberty-dba')),'no doctoral cost fact without a default pace');
+});
