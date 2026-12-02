@@ -34,13 +34,14 @@ test('every Purdue Global and South College quote is retained verbatim in its ca
   assert.equal(south.state,'not-found');for(const q of south.quotes)assert.ok(st.includes(norm(q)),q);
 });
 
-test('Purdue Global gets catalog-listed ExcelTrack format facts at both levels; South stays graduate-only; no pace prediction',async()=>{
+test('Purdue Global gets catalog-listed ExcelTrack format facts at both levels; South stays graduate and doctorate only (catalog-sourced DBA); no pace prediction',async()=>{
   const data=await json('dist/data/college-rankings.json'),defs=data.factDefinitions;
   const accel=s=>s.facts.map(f=>defs[f.definitionId]||f).filter(f=>f.dimension==='acceleration');
   const pg=data.schools.find(s=>s.id==='purdue-global'),south=data.schools.find(s=>s.id==='south-college');
   const pgLevels=new Set(accel(pg).flatMap(f=>f.levels));assert.deepEqual([...pgLevels].sort(),['bachelor','graduate']);
   assert.ok(accel(pg).every(f=>f.modalities.join()==='online'&&f.sourceIds.includes('purdue-global-catalog-2026-27-exceltrack')&&/Format opportunity only/.test(f.note)));
-  assert.deepEqual([...new Set(accel(south).flatMap(f=>f.levels))],['graduate']);
+  assert.deepEqual([...new Set(accel(south).flatMap(f=>f.levels))].sort(),['doctorate','graduate']);
+  assert.ok(accel(south).filter(f=>f.levels.includes('doctorate')).every(f=>f.sourceIds.includes('south-catalog-2026-dba')&&/not a completion prediction/.test(f.note)),'South doctorate format comes from the DBA catalog entry');
   const R=createRequire(import.meta.url)('./dist/rankings-engine.js');
   const row=R.profile(data,'purdue-global',{level:'bachelor'});assert.ok(row.rating.coverage>55,'acceleration is now documented for the bachelor cohort');
 });
