@@ -52,3 +52,17 @@ test('the voice guide keeps the audit rules and the journey steps',()=>{
   const guide=fs.readFileSync(path.join(__dirname,'docs/voice-guide.md'),'utf8');
   for(const phrase of ['Never call a future course "Accepted"','Real units','estimates','Sources and quotes stay available','No invented badges','School-confirmation needs stay visible','Find a program','Check transfer credit','Estimate cost and time','Confirm with the school','Enroll','Plan courses','Finish','60 characters or fewer','155 characters or fewer'])assert(guide.includes(phrase),phrase);
 });
+test('transfer course pages: one qualifier line stays visible, the long explanation is folded not deleted, no personal award is claimed',()=>{
+  const html=fs.readFileSync(path.join(dist,'transfer/asu-universal-learner/cis105-computer-applications-and-information-technology/index.html'),'utf8');
+  assert.match(html,/Published school guidance, not credit awarded to you\./);
+  assert.match(html,/The school reviews your transcript before it gives credit\./);
+  assert.match(html,/<details class="transfer-more"><summary>What a listing means<\/summary>[\s\S]*not itself a school award/);
+  assert.doesNotMatch(html,/Each school evaluates your official transcript, completion dates and eligibility before it gives credit\./);
+  assert.match(html,/<h1>Where [^<]{1,90} counts<\/h1>/);
+  const visible=html.replace(/<details[\s\S]*?<\/details>/g,'');assert.doesNotMatch(visible,/\bAccepted\b/);
+});
+test('school pages and the journal keep school confirmation visible while the repeated blocks are short or folded',()=>{
+  const school=fs.readFileSync(path.join(dist,'schools/east-texas-aandm-university/index.html'),'utf8');
+  assert.match(school,/Ask the school to evaluate your records\./);assert.match(school,/written confirmation/);
+  assert.match(school,/what to confirm with the school before you transfer credit/);
+});
