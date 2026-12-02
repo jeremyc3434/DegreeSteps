@@ -59,12 +59,179 @@
   },
   "accreditor": {
    "title": "Institutional accreditors’ own public lists of institutions on warning, probation, notice or show cause",
-   "publisher": "SACSCOC, NECHE, HLC, MSCHE and WSCUC",
+   "publisher": "SACSCOC, HLC, MSCHE, NECHE, NWCCU, WSCUC and ACCJC",
    "url": "https://www.neche.org/institutions-on-warning-probation-or-show-cause/",
    "accessed": "2026-12-02",
    "sha256": null,
-   "hashBasis": "Each page or PDF is kept with its entry or in the research log",
-   "note": "Read for the colleges listed because the Department’s export can lag or label a warning as heightened monitoring. SACSCOC roll current as of October 29, 2026; NECHE, HLC (through November 2026 actions), MSCHE and WSCUC pages as of December 2, 2026."
+   "hashBasis": "Each capture is kept in content/rankings/reputation/accreditor-captures/ with its URL, accessed date and SHA-256 (manifest.json)",
+   "note": "Every Rankings college was checked against its own accreditor’s current list, because the Department’s export can lag or label a warning as heightened monitoring. SACSCOC roll current as of October 29, 2026; HLC (current Public Disclosure Notices, page updated November 11, 2026), NECHE, MSCHE, WSCUC and NWCCU pages as of December 2, 2026; ACCJC lists no college in Rankings.",
+   "captures": [
+    {
+     "file": "sacscoc-roll-2026-10-29.txt",
+     "agency": "SACSCOC",
+     "title": "SACSCOC Roll of Member and Candidate Institutions, current as of October 29, 2026",
+     "url": "https://commissioncu.org/wp-content/uploads/2026/10/Roll_of_Member_and_Candidate_Institutions_2026.pdf",
+     "accessed": "2026-12-02",
+     "asOf": "2026-10-29",
+     "textSha256": "8298db3ac5c3d675e51e5c039a1f0601d8436919fbe45a68141f83582b859fe0",
+     "originalSha256": "317cd96fe4c8632511f4e237966c933508bc475935380bd0d5af5fcd7f341f69",
+     "hashBasis": "Downloaded PDF (text extracted with pdftotext -layout)"
+    },
+    {
+     "file": "neche-warning-list.txt",
+     "agency": "NECHE",
+     "title": "NECHE: Institutions on Warning, Probation, or Show Cause",
+     "url": "https://www.neche.org/institutions-on-warning-probation-or-show-cause/",
+     "accessed": "2026-12-02",
+     "asOf": "2026-12-02",
+     "textSha256": "84062e6a75ac1401e69a811c0e0d3bc777d1b328f9a04467123d7f39b9688b02",
+     "originalSha256": "3e07dd95fa3d93a300a0f404845830750daf63cb1a4e529a781cece90d9dbefb",
+     "hashBasis": "Downloaded page (text extracted)"
+    },
+    {
+     "file": "msche-noncompliance.txt",
+     "agency": "MSCHE",
+     "title": "MSCHE: Non-Compliance and Adverse Actions by Status",
+     "url": "https://www.msche.org/non-compliance-and-adverse-actions-by-status/",
+     "accessed": "2026-12-02",
+     "asOf": "2026-12-02",
+     "textSha256": "8e18ee318f3ec47d2a3ba0fcdbf1b533d549286f9c534422c500b015628cd908",
+     "originalSha256": "4daeb685e07173fd0e22c942e24d216d03ad84647070052ee5076b67094cb129",
+     "hashBasis": "Downloaded page (text extracted)"
+    },
+    {
+     "file": "wscuc-accredited-on-warning.txt",
+     "agency": "WSCUC",
+     "title": "WSCUC: Accreditation Statuses: Accredited on Warning",
+     "url": "https://www.wscuc.org/?accreditation_status=accredited-on-warning",
+     "accessed": "2026-12-02",
+     "asOf": "2026-12-02",
+     "textSha256": "5f97e98f2ed8149629aeb551e27251162c983e19054c3bc068e29cfc7ee07cd2",
+     "originalSha256": "e5a7fcdef80ec2628018b53e7327509505971c12ef39eaf42b2275ee7d858334",
+     "hashBasis": "Downloaded page (text extracted)"
+    },
+    {
+     "file": "wscuc-accredited-on-probation.txt",
+     "agency": "WSCUC",
+     "title": "WSCUC: Accreditation Statuses: Accredited on Probation",
+     "url": "https://www.wscuc.org/?accreditation_status=accredited-on-probation",
+     "accessed": "2026-12-02",
+     "asOf": "2026-12-02",
+     "textSha256": "14b2536ebe36a726035e4b5d727c2a7db1c1dcb3fe0d65445851327c19843525",
+     "originalSha256": "1fad5eec2b2fe3a10dc29781d54264a656a9437c9d7ca7b9550cd5d38c91ea62",
+     "hashBasis": "Downloaded page (text extracted)"
+    },
+    {
+     "file": "wscuc-accredited-on-show-cause.txt",
+     "agency": "WSCUC",
+     "title": "WSCUC: Accreditation Statuses: Accredited on Show Cause",
+     "url": "https://www.wscuc.org/?accreditation_status=accredited-on-show-cause",
+     "accessed": "2026-12-02",
+     "asOf": "2026-12-02",
+     "textSha256": "17c1dac2c87dc7750a89ee6504c62c444cd6cc03df610838afcdf8320a7526cd",
+     "originalSha256": "5dd4e2eeab81656d66224e27c5d6fcddd02d7bc77b3ad7aaa19528b60c4b9235",
+     "hashBasis": "Downloaded page (text extracted)"
+    },
+    {
+     "file": "wscuc-accredited-with-notice-of-concern.txt",
+     "agency": "WSCUC",
+     "title": "WSCUC: Accreditation Statuses: Accredited with Notice of Concern",
+     "url": "https://www.wscuc.org/?accreditation_status=accredited-with-notice-of-concern",
+     "accessed": "2026-12-02",
+     "asOf": "2026-12-02",
+     "textSha256": "d68ee77062b2327d10316e53649f8de7671017e55d0d840b6f1289fe14c58411",
+     "originalSha256": "87bab6bf1a21529debe3f9f0695d18c69367ef47bfecd4f6004733f3fe507327",
+     "hashBasis": "Downloaded page (text extracted)"
+    },
+    {
+     "file": "wscuc-feb-2025-actions.txt",
+     "agency": "WSCUC",
+     "title": "WSCUC: February 2025 Commission Actions",
+     "url": "https://www.wscuc.org/post/february-2025-commission-actions/",
+     "accessed": "2026-12-02",
+     "asOf": "2025-02-27",
+     "textSha256": "89edc5820bffd0488ca14cc045e668a6bd9b1fff166d3f8f9f2bf35a79b97783",
+     "originalSha256": "b4ad8d0c8684e7111aa1fe86bea4b9532a05e8b0f3233b777f64858b77a9ea93",
+     "hashBasis": "Downloaded page (text extracted)"
+    },
+    {
+     "file": "wscuc-pacific-college.txt",
+     "agency": "WSCUC",
+     "title": "WSCUC directory: Pacific College",
+     "url": "https://www.wscuc.org/institutions/pacific-college/",
+     "accessed": "2026-12-02",
+     "asOf": "2026-12-02",
+     "textSha256": "d10b7a20ff4563bc4af544aa5071e52a754ef4bc41275d1c0690468c89f6975f",
+     "originalSha256": "15bd498b10d3941864a4699b54ec27cc94311a76b3bded2cdc481b088928b4e0",
+     "hashBasis": "Downloaded page (text extracted)"
+    },
+    {
+     "file": "hlc-public-disclosure-notices.txt",
+     "agency": "HLC",
+     "title": "HLC: Accreditation Actions, Current Public Disclosure Notices",
+     "url": "https://www.hlcommission.org/for-students/accreditation-actions/",
+     "accessed": "2026-12-02",
+     "asOf": "2026-12-02",
+     "textSha256": "8d78d4234de738f41381cb4681467d58594e71db73e5b0e345e659c5198d4127",
+     "originalSha256": null,
+     "hashBasis": "Text capture of the page (the site blocks automated downloads)"
+    },
+    {
+     "file": "hlc-greenville-financial-issue-designation.txt",
+     "agency": "HLC",
+     "title": "HLC Public Disclosure Notice: Greenville University, Financial Issue designation",
+     "url": "https://www.hlcommission.org/wp-content/uploads/PublicDisclosureNotice-Greenville-University.pdf",
+     "accessed": "2026-12-02",
+     "asOf": "2026-02-02",
+     "textSha256": "e7f5939de7631841b3de477d63f0b3d3d974fe410ba7f89a5e5ed4b9c9d9b3ab",
+     "originalSha256": null,
+     "hashBasis": "Text capture of the PDF (the site blocks automated downloads)"
+    },
+    {
+     "file": "nwccu-institutional-directory.txt",
+     "agency": "NWCCU",
+     "title": "NWCCU Institutional Directory: Accreditation Report for the five NWCCU colleges in Rankings",
+     "url": "https://nwccu.org/institutional-directory/",
+     "accessed": "2026-12-02",
+     "asOf": "2026-12-02",
+     "textSha256": "2e0748bd968bad208ccc64c5b47976e3e1c7ffd96ebd9257ff044079656fea77",
+     "originalSha256": null,
+     "hashBasis": "Text capture of the pages (the site blocks automated downloads)"
+    },
+    {
+     "file": "sou-nwccu-letter-2026-08-05.txt",
+     "agency": "NWCCU",
+     "title": "NWCCU action letter to Southern Oregon University, August 5, 2026 (hosted by the university)",
+     "url": "https://institutionalresearch.sou.edu/wp-content/uploads/2026/08/Commission_Letter-Southern-Oregon-University-2026-07-09-2.pdf",
+     "accessed": "2026-12-02",
+     "asOf": "2026-08-05",
+     "textSha256": "b9c199f19c63d5c3cf50f96702b093f40db65e9dc29924b7b1264d074bbe4089",
+     "originalSha256": "3010c9f209a35f3afcb3e39bdca5377b23666b48a3fcb00bf611dda2b36693f9",
+     "hashBasis": "Downloaded PDF (text extracted with pdftotext -layout)"
+    },
+    {
+     "file": "accjc-actions-june-2026.txt",
+     "agency": "ACCJC",
+     "title": "ACCJC Commission Actions on Institutions, June 2026",
+     "url": "https://accjc.org/wp-content/uploads/ACCJC-Commission-Actions-on-Institutions-June-2026.pdf",
+     "accessed": "2026-12-02",
+     "asOf": "2026-06",
+     "textSha256": "5c30c18c2f9885227dff372c7590008b8ca84d6cd53ad8cc8f0ef27c0b977df5",
+     "originalSha256": "2b79fee50158a0a3e4aa30177cb2f1638a01a32157fcf30a2438df27f1238914",
+     "hashBasis": "Downloaded PDF (text extracted with pdftotext -layout)"
+    },
+    {
+     "file": "accjc-commission-actions.txt",
+     "agency": "ACCJC",
+     "title": "ACCJC: Commission Actions on Institutions (list of reports)",
+     "url": "https://accjc.org/commission-actions/",
+     "accessed": "2026-12-02",
+     "asOf": "2026-12-02",
+     "textSha256": "c145c07613dda975af2e89be7f9a7dc4b18211ae3a39ca4d9ecb1d022d4a26a2",
+     "originalSha256": "fb52999e0686478739a8847c66d23145f355637e4fbd659b9b7d514e3267d7ac",
+     "hashBasis": "Downloaded page (text extracted)"
+    }
+   ]
   },
   "targeted": {
    "title": "Targeted searches for FTC, state attorney general, Department of Education fine and court records",
@@ -86,11 +253,11 @@
   "Records dated before 2012."
  ],
  "summary": {
-  "schools": 125,
-  "withRecords": 38,
-  "withOpenRecords": 14,
-  "noneFound": 87,
-  "entries": 60
+  "schools": 127,
+  "withRecords": 39,
+  "withOpenRecords": 16,
+  "noneFound": 88,
+  "entries": 63
  },
  "schools": [
   {
@@ -104,6 +271,7 @@
     "cfpb",
     "sweet",
     "bd",
+    "accreditor",
     "targeted"
    ],
    "cfpbQueries": [
@@ -235,6 +403,7 @@
     "cfpb",
     "sweet",
     "bd",
+    "accreditor",
     "targeted"
    ],
    "cfpbQueries": [
@@ -291,6 +460,25 @@
    ]
   },
   {
+   "id": "ipeds-245892",
+   "name": "Antioch University",
+   "state": "none-found",
+   "openCount": 0,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "Antioch University",
+    "Antioch"
+   ],
+   "entries": []
+  },
+  {
    "id": "asu",
    "name": "Arizona State University Campus Immersion",
    "state": "none-found",
@@ -300,7 +488,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "Arizona State University Campus Immersion"
@@ -317,7 +506,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "Arizona State University Digital Immersion",
@@ -335,7 +525,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "Athens State University"
@@ -352,7 +543,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "Azusa Pacific University"
@@ -393,7 +585,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "Baker College"
@@ -410,7 +603,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "Bastyr University"
@@ -449,7 +643,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "Bay Path University"
@@ -466,7 +661,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "Bellevue University"
@@ -483,7 +679,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "Bismarck State College"
@@ -585,7 +782,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "California Baptist University"
@@ -603,6 +801,7 @@
     "cfpb",
     "sweet",
     "bd",
+    "accreditor",
     "targeted"
    ],
    "cfpbQueries": [
@@ -645,7 +844,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "Capitol Technology University"
@@ -662,7 +862,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "Central New Mexico Community College"
@@ -680,6 +881,7 @@
     "cfpb",
     "sweet",
     "bd",
+    "accreditor",
     "targeted"
    ],
    "cfpbQueries": [
@@ -720,6 +922,7 @@
     "cfpb",
     "sweet",
     "bd",
+    "accreditor",
     "targeted"
    ],
    "cfpbQueries": [
@@ -788,7 +991,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "Champlain College"
@@ -805,7 +1009,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "Charter Oak State College"
@@ -822,7 +1027,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "Claremont Lincoln University"
@@ -866,7 +1072,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "Cleary University"
@@ -929,7 +1136,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "Colorado State University Global",
@@ -948,6 +1156,7 @@
     "cfpb",
     "sweet",
     "bd",
+    "accreditor",
     "targeted"
    ],
    "cfpbQueries": [
@@ -1060,6 +1269,7 @@
     "cfpb",
     "sweet",
     "bd",
+    "accreditor",
     "targeted"
    ],
    "cfpbQueries": [
@@ -1096,7 +1306,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "Dallas College"
@@ -1113,7 +1324,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "Davenport University"
@@ -1131,6 +1343,7 @@
     "cfpb",
     "sweet",
     "bd",
+    "accreditor",
     "targeted"
    ],
    "cfpbQueries": [
@@ -1175,7 +1388,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "East Texas A&M University"
@@ -1192,7 +1406,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "Embry-Riddle Aeronautical University-Worldwide",
@@ -1210,7 +1425,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "Empire State University"
@@ -1227,7 +1443,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "Excelsior University"
@@ -1244,7 +1461,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "Fisher College"
@@ -1261,7 +1479,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "Fort Hays State University"
@@ -1278,7 +1497,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "Franklin Pierce University"
@@ -1295,7 +1515,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "Franklin University"
@@ -1312,7 +1533,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "Goodwin University"
@@ -1348,7 +1570,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "Grambling State University"
@@ -1366,6 +1589,7 @@
     "cfpb",
     "sweet",
     "bd",
+    "accreditor",
     "targeted"
    ],
    "cfpbQueries": [
@@ -1440,19 +1664,42 @@
   {
    "id": "ipeds-145372",
    "name": "Greenville University",
-   "state": "records",
-   "openCount": 0,
+   "state": "open",
+   "openCount": 1,
    "sourcesChecked": [
     "dapip",
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "Greenville University"
    ],
    "entries": [
+    {
+     "kind": "accreditor",
+     "date": "2026-02-02",
+     "agency": "Higher Learning Commission (HLC)",
+     "title": "Accreditor financial-issue designation",
+     "summary": "The college’s institutional accreditor assigned it a Financial Issue designation after the college declared financial exigency. HLC says a designation tells the public that conditions at an accredited college raise potential concerns about its resource base. The college stays accredited while the designation is in place.",
+     "status": "open",
+     "accessed": "2026-12-02",
+     "statusDetail": "HLC’s Accreditation Actions page, which lists current Public Disclosure Notices (page updated November 11, 2026), still lists Greenville University under Institutional Designations on December 2, 2026. HLC expected the designation to stay until its comprehensive evaluation on November 2–3, 2026 concludes.",
+     "amount": null,
+     "url": "https://www.hlcommission.org/wp-content/uploads/PublicDisclosureNotice-Greenville-University.pdf",
+     "sourceTitle": "HLC Public Disclosure Notice: Greenville University, Financial Issue designation, effective February 2, 2026",
+     "quote": "The Higher Learning Commission (HLC) has assigned a Financial Issue designation to Greenville University in Greenville, IL, based on the institution having declared financial exigency.",
+     "hashBasis": "Text capture of the PDF (the site blocks automated downloads)",
+     "noAdmission": false,
+     "statusUrl": "https://www.hlcommission.org/for-students/accreditation-actions/",
+     "statusSha256": "8d78d4234de738f41381cb4681467d58594e71db73e5b0e345e659c5198d4127",
+     "sha256": "e7f5939de7631841b3de477d63f0b3d3d974fe410ba7f89a5e5ed4b9c9d9b3ab",
+     "recheckBy": "2027-03-01",
+     "id": "ipeds-145372-accreditor-2026-02-02-0",
+     "older": false
+    },
     {
      "kind": "accreditor",
      "date": "2016-11-03",
@@ -1471,7 +1718,7 @@
      "resolvedOn": "2018-11-01",
      "accessed": "2026-12-01",
      "recheckBy": "2027-12-01",
-     "id": "ipeds-145372-accreditor-2016-11-03-0",
+     "id": "ipeds-145372-accreditor-2016-11-03-1",
      "older": true
     }
    ]
@@ -1486,7 +1733,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "Harrisburg University of Science and Technology"
@@ -1530,7 +1778,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "Herzing University-Madison",
@@ -1548,7 +1797,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "Indiana Institute of Technology"
@@ -1565,7 +1815,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "Indiana Wesleyan University-National & Global",
@@ -1647,7 +1898,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "Lesley University"
@@ -1665,6 +1917,7 @@
     "cfpb",
     "sweet",
     "bd",
+    "accreditor",
     "targeted"
    ],
    "cfpbQueries": [
@@ -1708,7 +1961,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "Life Pacific University"
@@ -1725,7 +1979,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "McNeese State University"
@@ -1742,7 +1997,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "Missouri Baptist University"
@@ -1760,6 +2016,7 @@
     "cfpb",
     "sweet",
     "bd",
+    "accreditor",
     "targeted"
    ],
    "cfpbQueries": [
@@ -1798,7 +2055,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "Mount Vernon Nazarene University"
@@ -1862,7 +2120,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "National Louis University"
@@ -1880,6 +2139,7 @@
     "cfpb",
     "sweet",
     "bd",
+    "accreditor",
     "targeted"
    ],
    "cfpbQueries": [
@@ -1898,7 +2158,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "New England College"
@@ -1915,7 +2176,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "Nichols College"
@@ -1932,7 +2194,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "Northeast College of Health Sciences"
@@ -1949,7 +2212,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "Northeast Lakeview College"
@@ -1966,7 +2230,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "Northern Arizona University"
@@ -1983,7 +2248,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "Northwestern Health Sciences University"
@@ -2000,7 +2266,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "Norwich University"
@@ -2017,12 +2284,83 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "Old Dominion University"
    ],
    "entries": []
+  },
+  {
+   "id": "ipeds-442842",
+   "name": "Pacific College of Health and Science",
+   "state": "open",
+   "openCount": 1,
+   "sourcesChecked": [
+    "dapip",
+    "hcm",
+    "cfpb",
+    "sweet",
+    "bd",
+    "accreditor"
+   ],
+   "cfpbQueries": [
+    "Pacific College of Health and Science",
+    "Pacific College",
+    "Pacific College of Oriental Medicine"
+   ],
+   "entries": [
+    {
+     "kind": "accreditor",
+     "date": "2025-02-27",
+     "agency": "WASC Senior College and University Commission (WSCUC)",
+     "title": "Accreditor notice of concern",
+     "summary": "The college’s institutional accreditor issued a Notice of Concern after a special visit. WSCUC describes it as a finding that the institution currently meets its standards but is in danger of being found out of compliance with one or more of them. The college stayed accredited.",
+     "status": "open",
+     "accessed": "2026-12-02",
+     "statusDetail": "WSCUC’s directory lists Pacific College (the college’s current name; it was Pacific College of Health and Science) as “Accredited with Notice of Concern,” most recent Commission action June 26, 2026 (a change of ownership). The February 2025 actions were posted February 27, 2025; the exact vote date is in the Commission’s action letter.",
+     "amount": null,
+     "url": "https://www.wscuc.org/post/february-2025-commission-actions/",
+     "sourceTitle": "WSCUC: February 2025 Commission Actions, posted February 27, 2025",
+     "quote": "Following a Special Visit – Issue a Notice of Concern: Pacific College",
+     "hashBasis": "Downloaded page",
+     "noAdmission": false,
+     "statusUrl": "https://www.wscuc.org/institutions/pacific-college/",
+     "statusSha256": "15bd498b10d3941864a4699b54ec27cc94311a76b3bded2cdc481b088928b4e0",
+     "sha256": "b4ad8d0c8684e7111aa1fe86bea4b9532a05e8b0f3233b777f64858b77a9ea93",
+     "recheckBy": "2027-03-01",
+     "id": "ipeds-442842-accreditor-2025-02-27-0",
+     "older": false
+    },
+    {
+     "kind": "hcm",
+     "date": "2019-03-01",
+     "agency": "Federal Student Aid, U.S. Department of Education",
+     "title": "Federal student aid: Heightened Cash Monitoring 1 (HCM1)",
+     "summary": "Heightened Cash Monitoring (HCM) is extra oversight of how a college receives federal student aid. Under HCM1, the college pays aid to students from its own money first and then draws the funds from the Department, instead of receiving them in advance. Listed reason: Financial Responsibility.",
+     "status": "resolved",
+     "statusDetail": "Not on the June 1, 2026 list. Listed on 9 of the 46 quarterly lists checked, from the March 2019 list to the March 2021 list.",
+     "amount": null,
+     "url": "https://studentaid.gov/sites/default/files/Schools-on-HCM-March-2021.xls",
+     "sourceTitle": "Institutions on Heightened Cash Monitoring as of 03-01-2021",
+     "quote": "Pacific College of Health and Science: HCM - Cash Monitoring 1; reason: Financial Responsibility",
+     "reasonDescription": "School has a failing or a zone composite score or other concerns such as unreconciled accounts.",
+     "namesOnList": [
+      "Pacific College of Health and Science",
+      "Pacific College of Oriental Medicine"
+     ],
+     "context": "Federal Student Aid: “Heightened Cash Monitoring is a step that FSA can take with institutions to provide additional oversight for a number of financial or federal compliance issues, some of which may be serious and others that may be less troublesome.”",
+     "sha256": "0947d26b2d6e59421293a96a5789af4285982e68792ea0010d278cff75399929",
+     "hashBasis": "Downloaded quarterly list file",
+     "noAdmission": false,
+     "lastListed": "2021-03-01",
+     "accessed": "2026-12-01",
+     "recheckBy": "2027-12-01",
+     "id": "ipeds-442842-hcm-2019-03-01-1",
+     "older": true
+    }
+   ]
   },
   {
    "id": "ipeds-120768",
@@ -2034,7 +2372,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "Pacific Oaks College"
@@ -2051,7 +2390,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "Pathways College"
@@ -2137,7 +2477,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "Point Loma Nazarene University"
@@ -2155,6 +2496,7 @@
     "cfpb",
     "sweet",
     "bd",
+    "accreditor",
     "targeted"
    ],
    "cfpbQueries": [
@@ -2174,6 +2516,7 @@
     "cfpb",
     "sweet",
     "bd",
+    "accreditor",
     "targeted"
    ],
    "cfpbQueries": [
@@ -2215,7 +2558,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "Regent University"
@@ -2232,7 +2576,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "Regis University"
@@ -2249,7 +2594,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "Rio Salado College"
@@ -2286,7 +2632,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "Roseman University of Health Sciences"
@@ -2330,7 +2677,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "Rosemont College"
@@ -2369,7 +2717,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "Saint Francis Medical Center College of Nursing"
@@ -2427,7 +2776,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "Sam Houston State University"
@@ -2444,7 +2794,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "SANS Technology Institute"
@@ -2461,7 +2812,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "Simpson University"
@@ -2527,6 +2879,7 @@
     "cfpb",
     "sweet",
     "bd",
+    "accreditor",
     "targeted"
    ],
    "cfpbQueries": [
@@ -2545,7 +2898,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "Southeastern Louisiana University"
@@ -2562,7 +2916,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "Southern California University of Health Sciences"
@@ -2580,6 +2935,7 @@
     "cfpb",
     "sweet",
     "bd",
+    "accreditor",
     "targeted"
    ],
    "cfpbQueries": [
@@ -2597,7 +2953,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "Southern Oregon University"
@@ -2658,6 +3015,7 @@
     "cfpb",
     "sweet",
     "bd",
+    "accreditor",
     "targeted"
    ],
    "cfpbQueries": [
@@ -2718,7 +3076,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "Tennessee State University"
@@ -2757,7 +3116,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "Texas State Technical College"
@@ -2775,6 +3135,7 @@
     "cfpb",
     "sweet",
     "bd",
+    "accreditor",
     "targeted"
    ],
    "cfpbQueries": [
@@ -2931,7 +3292,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "Thomas Edison State University"
@@ -2948,7 +3310,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "Tiffin University"
@@ -2965,7 +3328,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "Touro University Worldwide"
@@ -2982,7 +3346,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "Trevecca Nazarene University"
@@ -2999,7 +3364,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "Troy University"
@@ -3016,7 +3382,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "University of Bridgeport"
@@ -3060,7 +3427,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "University of Central Missouri"
@@ -3077,7 +3445,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "University of Kansas"
@@ -3094,7 +3463,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "University of Maine at Presque Isle"
@@ -3111,7 +3481,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "University of Maryland Global Campus"
@@ -3128,7 +3499,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "University of Massachusetts Global"
@@ -3145,7 +3517,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "University of New England"
@@ -3163,6 +3536,7 @@
     "cfpb",
     "sweet",
     "bd",
+    "accreditor",
     "targeted"
    ],
    "cfpbQueries": [
@@ -3291,7 +3665,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "University of the Cumberlands"
@@ -3308,7 +3683,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "University of the Incarnate Word"
@@ -3325,7 +3701,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "University of the People"
@@ -3342,7 +3719,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "University of the Southwest"
@@ -3359,7 +3737,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "University of Western States"
@@ -3397,7 +3776,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "Upper Iowa University"
@@ -3436,7 +3816,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "Urban College of Boston"
@@ -3499,6 +3880,7 @@
     "cfpb",
     "sweet",
     "bd",
+    "accreditor",
     "targeted"
    ],
    "cfpbQueries": [
@@ -3568,7 +3950,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "Waldorf University"
@@ -3613,6 +3996,7 @@
     "cfpb",
     "sweet",
     "bd",
+    "accreditor",
     "targeted"
    ],
    "cfpbQueries": [
@@ -3631,6 +4015,7 @@
     "cfpb",
     "sweet",
     "bd",
+    "accreditor",
     "targeted"
    ],
    "cfpbQueries": [
@@ -3669,7 +4054,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "Wilmington University"
@@ -3686,7 +4072,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "Winthrop University"
@@ -3703,7 +4090,8 @@
     "hcm",
     "cfpb",
     "sweet",
-    "bd"
+    "bd",
+    "accreditor"
    ],
    "cfpbQueries": [
     "York University"
