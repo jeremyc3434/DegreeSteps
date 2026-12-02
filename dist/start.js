@@ -138,7 +138,9 @@ function sorted(list){
 }
 // A plan that opens while it needs school confirmation: say how many rows are unsettled and what to ask first.
 function confirmNote(p){
-  const r=info(p).rows,open=r?(r.choose||0)+(r.conditional||0)+(r.confirm||0):0;
+  const entry=info(p),r=entry.rows,open=r?(r.choose||0)+(r.conditional||0)+(r.confirm||0):0;
+  // A disclosed source conflict (the school's published sources give two transfer rules) is named plainly; nothing else is implied.
+  if(entry.disclosedConflict===true)return '<p class="start-confirm-note" id="start-confirm-'+esc(p.id)+'"><strong>Two transfer rules to check with the school.</strong> Your plan quotes both; the estimate assumes no transfer.</p>';
   const detail=r&&open?esc(open+' of '+(open+(r.settled||0))+' courses to check with the school')+(r.settled?' · '+esc(r.settled+' settled'):''):'Some courses need checking with the school';
   return '<p class="start-confirm-note" id="start-confirm-'+esc(p.id)+'"><strong>'+detail+'.</strong> Each one is labelled in your plan.</p>';
 }

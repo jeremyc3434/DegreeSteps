@@ -24,6 +24,8 @@ const plural=(n,word)=>n+' '+word+(n===1?'':/(ch|sh|s|x)$/.test(word)?'es':'s');
 export function questionsFor(findings){
   const blocking=findings.filter(f=>f.blocking),out=[];let unmatched=false;
   for(const f of blocking.filter(f=>f.code==='policy-unresolved'))out.push(f.question||policyQuestion[f.field]||generic);
+  // A reviewed, disclosed source conflict carries its own plain-language notice with the school's rows quoted.
+  for(const f of blocking.filter(f=>f.code==='disclosed-source-conflict'))out.push(...(Array.isArray(f.questions)?f.questions:[]).filter(q=>typeof q==='string'&&q.trim()));
   for(const f of blocking.filter(f=>f.code==='unresolved-research')){const hit=researchQuestion.find(([re])=>re.test(f.message||''));if(hit)out.push(hit[1]);else unmatched=true;}
   const optionsFor=codes=>new Set(blocking.filter(f=>codes.includes(f.code)).flatMap(f=>f.optionIds?.length?f.optionIds:[f.code+':'+(f.requirementIds||[]).join(',')]));
   const matches=optionsFor(['mapping-evidence','mapping-status','mapping-scope','mapping-applicability','conditional-award']).size,providers=optionsFor(['provider-eligibility']).size;
@@ -45,7 +47,7 @@ export function buildIndex({registry,quality,estimates={},starts={},timings={},f
     if(!report||model.readyTemplate!==true||report.research?.status==='unavailable')continue;
     const reviewed=report.publication?.ready===true||report.research?.status==='research-ready';
     const questions=reviewed?[]:questionsFor(report.findings||[]);
-    for(const routeId of model.routeIds||[])plans[routeId]={modelId:model.id,tier:reviewed?'reviewed':'confirmation',published:report.publication?.ready===true,level:levelOf(model.level),subjects:subjectsFor(model.title),questions,openItems:reviewed?0:(report.findings||[]).filter(f=>f.blocking).length,...(reviewed?{}:report.publication?.buildable===true?{buildable:true,...(rowReviews[routeId]?{rows:rowReviews[routeId]}:{})}:{buildable:false,blockers:report.publication?.schoolLevelBlockers||[]}),...(starts[routeId]?{start:starts[routeId]}:{}),...(estimates[routeId]?{estimate:estimates[routeId]}:{}),...(timings[routeId]?{timing:timings[routeId]}:{}),...(fits[routeId]?{fit:fits[routeId]}:{}),...(pages.has(routeId)?{page:pages.get(routeId)}:{})};
+    for(const routeId of model.routeIds||[])plans[routeId]={modelId:model.id,tier:reviewed?'reviewed':'confirmation',published:report.publication?.ready===true,level:levelOf(model.level),subjects:subjectsFor(model.title),questions,...(!reviewed&&(report.findings||[]).some(f=>f.code==='disclosed-source-conflict')?{disclosedConflict:true}:{}),openItems:reviewed?0:(report.findings||[]).filter(f=>f.blocking).length,...(reviewed?{}:report.publication?.buildable===true?{buildable:true,...(rowReviews[routeId]?{rows:rowReviews[routeId]}:{})}:{buildable:false,blockers:report.publication?.schoolLevelBlockers||[]}),...(starts[routeId]?{start:starts[routeId]}:{}),...(estimates[routeId]?{estimate:estimates[routeId]}:{}),...(timings[routeId]?{timing:timings[routeId]}:{}),...(fits[routeId]?{fit:fits[routeId]}:{}),...(pages.has(routeId)?{page:pages.get(routeId)}:{})};
   }
   return {kind:'degreesteps-plan-library-index',version:1,registryRevision:quality.registryRevision,asOf:quality.asOf,subjects:Object.fromEntries(subjectAreas.map(s=>[s.id,s.label])),plans:Object.fromEntries(Object.entries(plans).sort(([a],[b])=>a.localeCompare(b)))};
 }

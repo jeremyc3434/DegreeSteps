@@ -122,6 +122,18 @@ test('tools: built from the plan library, with tiers, verbatim questions, cost l
   assert.match(C.runTool('search_plans',{},{...data,index:{...data.index,registryRevision:'stale'}}).error,/being updated/);
 });
 
+test('a held (not buildable) confirmation plan is never listed, summarized or offered, and a buildable one still is',()=>{
+  const id='excelsior-bs-psychology',held='held-confirmation-plan';
+  const withHeld={...data,library:{...data.library,plans:{...data.library.plans,[held]:{...data.library.plans[id],buildable:false,blockers:['unresolved-research']}}},index:{...data.index,plans:{...data.index.plans,[held]:data.index.plans[id]}}};
+  assert.equal(C.runTool('get_plan',{plan_id:id},withHeld).plan.status,'Needs school confirmation');
+  assert.match(C.runTool('get_plan',{plan_id:held},withHeld).error,/No researched DegreeSteps plan/);
+  assert(!C.runTool('search_plans',{subject:'psychology'},withHeld).plans.some(plan=>plan.plan_id===held));
+  const credit=C.runTool('find_course_credit',{provider:'sophia',course:'Intro to Psychology'},withHeld);
+  assert(!JSON.stringify(credit).includes(held),'a held plan is never emitted as a course-credit match or a planner link');
+  const unflagged={...withHeld,library:{...withHeld.library,plans:{...withHeld.library.plans,[held]:{...withHeld.library.plans[id],buildable:undefined}}}};
+  assert.match(C.runTool('get_plan',{plan_id:held},unflagged).error,/No researched DegreeSteps plan/,'a missing buildable flag fails closed');
+});
+
 test('tool inputs are validated server-side and invalid calls come back as tool errors',async t=>{
   const bad=[['search_plans',{level:'phd'}],['search_plans',{format:'hybrid'}],['search_plans',{subject:'x'.repeat(81)}],['search_plans',{reviewed_only:'yes'}],['search_plans',{sql:'DROP'}],['search_plans',null],
     ['get_plan',{}],['get_plan',{plan_id:'../../etc'}],['get_plan',{plan_id:'A'}],['find_course_credit',{provider:'Sophia'}],['find_course_credit',{course:'the of'}],['explain',{topic:'everything'}],['web_search',{q:'x'}]];

@@ -454,6 +454,7 @@
     const courses=(Array.isArray(options.courses)?options.courses:[]).map(item=>bounded(text(item),80)).filter(Boolean);
     const slotPicks=(Array.isArray(options.slotChoices)?options.slotChoices:[]).map(item=>bounded(text(item),160)).filter(Boolean);
     const rules=[
+      [/which transfer rule applies to you/i,()=>'Your student handbook gives two transfer rules for this program (one for students starting May 2024 or later, one for earlier starts), and the catalog doesn’t say which applies to Tempo Learning. Which rule applies to me, and how many transfer credits can I count?'],
       [/ACE- or NCCRS/i,()=>'What is the most credit you accept toward this degree from ACE- or NCCRS-evaluated courses and exams (for example Sophia, Study.com or CLEP)?'],
       [/90-hour limit on experiential/i,()=>'Do ACE-recommended courses (such as Sophia) count toward your 90-hour limit on experiential/prior learning, or only toward the overall transfer maximum?'],
       [/upper-level/i,()=>'How many upper-level credits does this degree require, and which upper-level courses must I take at '+school+' itself?'],

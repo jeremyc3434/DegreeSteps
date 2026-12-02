@@ -298,6 +298,36 @@ function quotedResolution(check,sources){
  const quotes=list(check?.quotes),ids=list(check?.sourceIds);
  return quotes.length>0&&bound(sources,ids)&&quotes.every(quote=>text(quote?.text)&&ids.includes(quote?.sourceId));
 }
+// A disclosed source conflict is the one reviewed way a school-level research note stops blocking a plan from opening. It is narrow
+// on purpose: Walden's two handbook transfer rows for a master's program that proposes no incoming award, priced with no transfer.
+// The plan stays confirm-with-school (never publication-ready); every other unresolved note keeps blocking, and any missing proof
+// below returns null so the note falls back to the ordinary blocking research item.
+const DISCLOSED_ROWS={'may-2024-or-later':{label:'May 2024 or later',creditSystem:'quarter'},'before-may-2024':{label:'Before May 2024',creditSystem:'semester'}};
+const squash=value=>text(value).normalize('NFKC').replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/\s+/g,' ').toLowerCase();
+function waldenHandbookSource(source,asOf,{host=false}={}){
+ try{const url=new URL(source?.url);return source.kind==='university'&&url.protocol==='https:'&&!url.username&&!url.password&&(!host||url.hostname==='waldenu.edu'||url.hostname.endsWith('.waldenu.edu'))&&currentSource(source,asOf);}catch{return false;}
+}
+export function disclosedConflictProof(model,input,{asOf}={}){
+ if(!plain(input)||input.kind!=='disclosed-source-conflict'||input.topic!=='handbook-transfer-rows'||input.status!=='disclosed'||input.resolution!=='confirm-with-school'||input.estimateAssumesNoTransfer!==true)return null;
+ if(model?.school!=='Walden University'||level(model.level)!=='master'||format(model.format)!=='online'||model.creditSystem!=='semester'||model.pricing?.model!=='subscription'||!plain(model.policyEvidence?.externalMaxCredits))return null;
+ // No incoming award may be proposed: the conflict only matters to a student who counts transfer credit, which this plan never does.
+ if(list(model.requirements).some(row=>list(row.options).some(option=>option?.provider!=='University')))return null;
+ const sources=sourceMap(model),rows=list(input.rows),catalog=sources.get(input.catalogSourceId);
+ if(rows.length!==2||new Set(rows.map(row=>row?.id)).size!==2||!rows.every(row=>plain(row)&&Object.hasOwn(DISCLOSED_ROWS,row.id)))return null;
+ if(!waldenHandbookSource(catalog,asOf,{host:true})||!list(model.policySourceIds).includes(catalog.id)||catalog.id===rows[0].sourceId)return null;
+ const out=[];
+ for(const row of rows){
+  const spec=DISCLOSED_ROWS[row.id],source=sources.get(row.sourceId),quote=squash(row.quote),excluded=list(row.excludedCourses);
+  if(!waldenHandbookSource(source,asOf)||!list(model.policySourceIds).includes(row.sourceId)||row.creditSystem!==spec.creditSystem||!finite(row.credits)||row.credits<=0||!excluded.length||!excluded.every(code=>text(code)&&quote.includes(squash(code))))return null;
+  if(!quote.includes(squash(row.credits+' '+row.creditSystem+' credits'))||!/starting|beginning/.test(quote)||!quote.includes(squash(row.id==='may-2024-or-later'?'May 2024 or later':'prior to May 2024'))||text(row.quote).length>300)return null;
+  out.push({...spec,id:row.id,sourceId:row.sourceId,quote:text(row.quote),credits:row.credits});
+ }
+ if(new Set(out.map(row=>row.creditSystem)).size!==2)return null;
+ const sourceIds=unique([...out.map(row=>row.sourceId),catalog.id]);
+ const questions=['Which transfer rule applies to you? Walden’s student handbook gives two for this program, and Walden’s catalog doesn’t say which one applies to Tempo Learning students. Confirm with Walden before counting any transfer credit; this estimate assumes no transfer.',
+  ...['may-2024-or-later','before-may-2024'].map(id=>{const row=out.find(item=>item.id===id);return 'Handbook rule, '+row.label+' ('+row.credits+' '+row.creditSystem+' credits): “'+row.quote.replace(/\s*\n\s*/g,' / ')+'”';})];
+ return {rows:out,sourceIds,questions};
+}
 export function classifyModelFindings(model,{asOf,plan}={}){
  assertDate(asOf);
  const sources=sourceMap(model),items=[];
@@ -317,6 +347,12 @@ export function classifyModelFindings(model,{asOf,plan}={}){
  }
  for(const input of list(model?.unresolved)){
   const note=typeof input==='string'?{message:input}:plain(input)?input:{message:String(input)};
+  if(plain(input)&&input.kind==='disclosed-source-conflict'){
+   const proof=disclosedConflictProof(model,input,{asOf}),message=text(input.message)||'The school’s published sources disagree on a transfer rule.';
+   if(proof)add('conditional-policy','disclosed-source-conflict',message,{field:'handbook-transfer-rows',sourceIds:proof.sourceIds,questions:proof.questions,rows:proof.rows,classificationBasis:'reviewed-disclosed-source-conflict'});
+   else add('missing-research','unresolved-research',message,{field:input.field||null,sourceIds:list(input.sourceIds),classificationBasis:'disclosed-conflict-proof-not-established'});
+   continue;
+  }
   const typedNotice=plain(input)&&input.kind==='degree-research-notice';
   if(!typedNotice&&!selectedNote(note,plan))continue;
   if(!typedNotice&&note.status==='resolved'&&bound(sources,note.sourceIds)&&(!EVIDENCE_RESOLUTIONS.includes(note.resolution)||quotedResolution(note,sources)))continue;
@@ -411,7 +447,7 @@ function derivedValidationFindings(model,plan,findings){
 // condition, or its match for this exact degree is not published). They never block building a plan; each row is
 // labelled in the worksheet and the student confirms it with the school. Every other blocking finding is a school-level
 // rule (credit caps, residency, catalog identity, unresolved research, an incomplete or invalid ledger) and blocks.
-export const COURSE_LEVEL_FINDINGS=Object.freeze(['open-course-choice','conditional-award','provider-eligibility','mapping-evidence','mapping-scope','mapping-applicability','mapping-status']);
+export const COURSE_LEVEL_FINDINGS=Object.freeze(['disclosed-source-conflict','open-course-choice','conditional-award','provider-eligibility','mapping-evidence','mapping-scope','mapping-applicability','mapping-status']);
 export function assessPathwayQuality({model,plan,route,asOf,studentPlan,minimumOutsideFraction=0.5}={}){
  assertDate(asOf);
  if(!finite(minimumOutsideFraction)||minimumOutsideFraction<0||minimumOutsideFraction>1)throw Error('Use a transfer-coverage fraction between zero and one.');

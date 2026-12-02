@@ -125,7 +125,7 @@ const coachApi=(()=>{
     return summary;
   }
   // Exactly the plans the finder lists: reviewed and published, or complete plans that need school confirmation.
-  const listed=info=>object(info)&&(info.tier==='confirmation'||info.tier==='reviewed'&&info.published===true);
+  const listed=info=>object(info)&&(info.tier==='confirmation'&&info.buildable===true||info.tier==='reviewed'&&info.published===true);
   function planIds(data){return Object.keys(data.library.plans).filter(id=>object(data.index.plans[id])&&listed(data.library.plans[id]));}
 
   function validateText(value,name,max=80){

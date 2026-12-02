@@ -58,7 +58,7 @@ test('five prior TESU identities retain their exact rereview while separately so
 
 test('every TESU contextual fact is source-backed, compact and scoped to the applicable school policy',async()=>{
  for(const source of packet.sources)await verifyCapture(source);
- const loaded=await loadProgramRequirementReviews();assert.equal(loaded.length,6);assert(loaded.some(value=>value.reviews.length===3&&value.reviews.every(review=>review.modelIds.every(id=>id.startsWith('curriculum-apus-')&&id.endsWith('-reviewed-2026')))),'The new APU annotations stay scoped to the three separately reviewed editions');assert(loaded.some(value=>value.reviews.some(review=>review.id===packet.reviews[0].id)));
+ const loaded=await loadProgramRequirementReviews();assert.equal(loaded.length,7);assert(loaded.some(value=>value.reviews.some(review=>review.id==='walden-tempo-mba-requirements-2026-12-02')&&value.reviews.every(review=>review.modelIds.every(id=>id.startsWith('curriculum-walden-university-')))),'The Walden Tempo master’s packet stays scoped to its two Walden models');assert(loaded.some(value=>value.reviews.length===3&&value.reviews.every(review=>review.modelIds.every(id=>id.startsWith('curriculum-apus-')&&id.endsWith('-reviewed-2026')))),'The new APU annotations stay scoped to the three separately reviewed editions');assert(loaded.some(value=>value.reviews.some(review=>review.id===packet.reviews[0].id)));
  for(const model of models){
   const before=JSON.stringify(model),facts=assembleProgramRequirements(model,[packet]);assert.equal(facts.length,3,model.id);
   assert.deepEqual(new Set(facts.map(fact=>fact.kind)),new Set(['attendance','assessment']));

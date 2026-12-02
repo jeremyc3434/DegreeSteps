@@ -79,7 +79,13 @@ test('graduate Tempo plans publish estimates and appear in the plan library with
     assert.equal(plan.tier,'confirmation');assert.equal(plan.published,false);assert.equal(plan.start.total,30);assert.equal(plan.start.outside,0);
     assert.equal(plan.fit.creditSystem,'semester');assert.equal(plan.fit.tuitionLabel,`$${p.rate.toLocaleString('en-US')} per 3 months`);
     assert.ok(plan.estimate.min>0&&plan.estimate.max>=plan.estimate.min);
-    assert.ok(!/accepted/i.test(JSON.stringify(plan.questions)));
+    // The school’s own rows are quoted verbatim (“…is accepted for…”); outside the quotes nothing says a course is accepted.
+    assert.ok(!/accept/i.test(plan.questions.map(q=>q.replace(/“[^”]*”/g,'')).join(' ')));
+    assert.equal(plan.buildable,true,'the disclosed handbook conflict does not hold the plan back');
+    assert.equal(plan.questions.length,3);
+    assert.match(plan.questions[0],/Walden’s catalog doesn’t say which one applies to Tempo Learning students\. Confirm with Walden before counting any transfer credit; this estimate assumes no transfer\./);
+    assert.match(plan.questions[1],/May 2024 or later \(25 quarter credits\): “Students beginning program in May 2024 or later\./);assert.match(plan.questions[1],/No transfer of credit is accepted for ?: (?:MBAX 4990|MSHR 6101)/);
+    assert.match(plan.questions[2],/Before May 2024 \(15 semester credits\): “Students beginning program prior to May 2024/);assert.match(plan.questions[2],/(?:WMBA 6000|MHRM 6100)/);
   }
   const rates=(await json('content/estimates/plan-estimate-rates.json')).entries;
   for(const [id,rate] of [['walden-mba-tempo-2026',3100],['walden-mshrm-tempo-2026',4000]]){const e=rates.find(x=>x.id===id);assert.ok(e&&e.creditSystem==='semester'&&e.degreeUnits===30&&e.tuition.termRate===rate&&e.feesPerTerm===185);}

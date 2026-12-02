@@ -36,7 +36,7 @@ const q={
  total:must(TCAT,'30 total credits'),core:must(TCAT,'Core Competencies (27 credits)'),capstone:must(TCAT,'Capstone Competencies (3 credits)'),
  cbe:must(TCAT,'Students progress through the Tempo Learning® model by successfully passing competency assessments.'),
  same:must(TCAT,'Students earn the same Walden degree whether they choose the course-based or the'),
- hbSem:must(HB,'Students beginning program prior to May 2024 Eligible for Transfer: 15 semester credits'),hbNo:must(HB,'No transfer of credit is accepted for: MHRM 6100, MHRM 6101, MHRM 6900, MHRM 6901, and MHRM 6902.'),hbNew:must(HB,'Students beginning program in May 2024 or later. Eligible for Transfer: 25 quarter credits'),
+ hbSem:must(HB,'Students beginning program prior to May 2024 Eligible for Transfer: 15 semester credits'),hbNo:must(HB,'No transfer of credit is accepted for: MHRM 6100, MHRM 6101, MHRM 6900, MHRM 6901, and MHRM 6902.'),hbNew:must(HB,'Students beginning program in May 2024 or later. Eligible for Transfer: 25 quarter credits'),hbRow1:must(HB,'Students beginning program in May 2024 or later.\nEligible for Transfer: 25 quarter credits\nNo transfer of credit is accepted for: MSHR 6101, MSHR 6901, and MSHR 6902.'),hbRow2:must(HB,'Students beginning program prior to May 2024\nEligible for Transfer: 15 semester credits\nNo transfer of credit is accepted for: MHRM 6100, MHRM 6101, MHRM 6900, MHRM 6901, and MHRM 6902.'),
  subscription:must(TUIT,'Walden\'s Tempo Learning® programs follow a subscription-based pricing format. Students are billed a flat-rate for each 3-month subscription term.'),
  noPerCredit:must(TUIT,'Walden University does not use a cost per credit hour calculation in the Tempo program to determine tuition charges.'),
  feeNow:must(FEES,'Program fee effective before March 1, 2027 $185 per Subscription Period Program Fee'),
@@ -74,7 +74,7 @@ const mf={
  defaultProviders:[],
  institutionMinCredits:15,majorMinInstitutionCredits:0,
  policyEvidence:{
-  externalMaxCredits:{value:15,creditSystem:'semester',sourceIds:[HB],quotes:[q.hbSem],scope:'Up to 15 semester credits. The handbook box for students who began before May 2024 is the only row stated in semester credits and it names the MHRM course family the Tempo ledger uses; the row for students beginning in May 2024 or later states 25 quarter credits and names MSHR codes. The handbook does not say which row governs a new Tempo student, so this plan proposes no incoming award.'},
+  externalMaxCredits:{value:15,creditSystem:'semester',sourceIds:[HB],quotes:[q.hbSem],scope:'Handbook rule conflict: 15 semester credits for students beginning before May 2024, or 25 quarter credits for students beginning in May 2024 or later. Walden’s catalog does not say which applies to Tempo students, so the lower figure is shown. This plan proposes no incoming award and its estimate assumes no transfer.'},
   institutionMinCredits:{value:15,creditSystem:'semester',sourceIds:[HB,TCAT],quotes:[q.hbSem,q.total],basis:'30 required semester credits less no more than 15 transferable semester credits. This arithmetic floor is not a published residency rule.'}},
  pricing:{model:'subscription',amount:4000,currency:'USD',period:'3 months',
   fees:[{id:'program-fee',label:'Program fee',amount:185,per:'subscription period',currency:'USD'}],
@@ -94,15 +94,18 @@ const mf={
   'Credit units are semester credits throughout (the Tempo master’s ledger prints “semester credits”).',
   'Tempo Learning® is competency-based: students progress by passing competency assessments, and the degree is the same Walden degree as the course-based program. The self-paced format is an opportunity, not a predicted completion time.',
   'Walden’s handbook MS in Human Resource Management transfer box lists “15 semester credits” (students who began before May 2024; MHRM codes) and “25 quarter credits” (students beginning in May 2024 or later; MSHR codes). The Tempo ledger uses MHRM codes and semester credits, so the 15-semester-credit row is shown, but the handbook does not say which row governs Tempo students; confirm with Walden.',
-  'Unresolved: The handbook MS in Human Resource Management transfer box has two rows (15 semester credits for students who began before May 2024; 25 quarter credits for May 2024 or later, with different course codes) and does not say which applies to Tempo students; confirm with Walden before relying on any transfer allowance.',
+  'Disclosed source conflict: Walden’s student handbook gives two transfer rules for the MS in Human Resource Management: 25 quarter credits for students beginning in May 2024 or later, and 15 semester credits for students who began before May 2024, each with different excluded courses. Walden’s catalog does not say which applies to Tempo Learning students. Confirm with Walden before counting any transfer credit. The estimate assumes no transfer.',
   'Master’s program: Walden’s Office of Degree Acceleration Sophia list is an undergraduate list and is not used. This plan proposes no incoming award.',
   'The Tempo master’s in Human Resource Management is available for Track 1 only (catalog note). The capstone is a choice of MHRM 6901 or MHRM 6902 (catalog: “Choose one of the options below”); MHRM 6901 is shown. The handbook box also says this program “currently allows 15 internal credits to Transfer of Credit”, which is not modeled.',
   'Cost is an estimate: $4,000 per 3-month subscription period plus the $185 program fee each period, times the number of periods you enter. Rates rise to $4,100 and $190 on or after March 1, 2027. Students who started before March 2026 pay a different published rate; this estimate is for students starting on or after March 2026. Books and aid are not included.'],
- unresolved:[{message:'The handbook MS in Human Resource Management transfer box has two rows (15 semester credits for students who began before May 2024; 25 quarter credits for May 2024 or later, with different course codes) and does not say which applies to Tempo students; confirm with Walden before relying on any transfer allowance.',status:'source-conflict-noted',sourceIds:[HB,TCAT]}]};
+ unresolved:[{kind:'disclosed-source-conflict',topic:'handbook-transfer-rows',status:'disclosed',owner:'DegreeSteps',resolution:'confirm-with-school',estimateAssumesNoTransfer:true,
+  message:'Walden’s student handbook gives two transfer rules for the MS in Human Resource Management: 25 quarter credits for students beginning in May 2024 or later, and 15 semester credits for students who began before May 2024, each with different excluded courses. Walden’s catalog does not say which applies to Tempo Learning students. Confirm with Walden before counting any transfer credit. The estimate assumes no transfer.',catalogSourceId:TCAT,sourceIds:[HB,TCAT],
+  rows:[{id:'may-2024-or-later',credits:25,creditSystem:'quarter',excludedCourses:["MSHR 6101", "MSHR 6901", "MSHR 6902"],sourceId:HB,quote:q.hbRow1.text},
+   {id:'before-may-2024',credits:15,creditSystem:'semester',excludedCourses:["MHRM 6100", "MHRM 6101", "MHRM 6900", "MHRM 6901", "MHRM 6902"],sourceId:HB,quote:q.hbRow2.text}]}]};
 const program={kind:'pathway-kit-program',version:1,slug:SLUG,modelId:`curriculum-${ID}-${SLUG}`,routeIds:[`${ID}-${SLUG}`],title:'MS in Human Resource Management (Tempo Learning®)',level:'master',creditSystem:'semester',catalog:'Walden University Catalog 2025-2026 (February 2026)',totalCredits:30,
  review:{status:'reviewed',reviewer:'Grok Bot (coverage gap fill)',reviewedOn:CHECKED},
  policies:{transferMaxCredits:{value:15,creditSystem:'semester',sourceIds:[HB],quotes:[q.hbSem]}},
- quotes:[q.total,q.core,q.capstone,q.same,q.hbSem,q.hbNo,q.hbNew,q.subscription],
+ quotes:[q.total,q.core,q.capstone,q.same,q.hbSem,q.hbNo,q.hbNew,q.hbRow1,q.hbRow2,q.subscription],
  modelFields:mf,requirements:req};
 write(`programs/${SLUG}.json`,program);
 
