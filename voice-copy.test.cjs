@@ -52,3 +52,8 @@ test('the voice guide keeps the audit rules and the journey steps',()=>{
   const guide=fs.readFileSync(path.join(__dirname,'docs/voice-guide.md'),'utf8');
   for(const phrase of ['Never call a future course "Accepted"','Real units','estimates','Sources and quotes stay available','No invented badges','School-confirmation needs stay visible','Find a program','Check transfer credit','Estimate cost and time','Confirm with the school','Enroll','Plan courses','Finish','60 characters or fewer','155 characters or fewer'])assert(guide.includes(phrase),phrase);
 });
+test('the plan screen labels school-confirmed credits as confirmed by the school, never "Already accepted"',()=>{
+  const source=fs.readFileSync(path.join(dist,'plan-starter-workspace.js'),'utf8');
+  assert.match(source,/<dt>Confirmed by the school<\/dt>/);
+  assert.doesNotMatch(source,/Already accepted/);
+});
