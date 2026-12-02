@@ -66,7 +66,7 @@ test('records whose source says there was no admission or finding show that quot
   }
   for (const id of ['liberty', 'uagc', 'university-of-phoenix']) assert(entries().some(({school, entry}) => school.id === id && entry.admissionQuote && /^https:/.test(entry.admissionUrl)), `${id} links the admission language`);
   const sweet = entries().filter(({entry}) => /Sweet v\. Cardona/.test(entry.title));
-  assert.deepEqual(sweet.map(({school}) => school.id).sort(), ['capella', 'gcu', 'ipeds-126827', 'ipeds-454227', 'purdue-global', 'uagc', 'university-of-phoenix', 'walden-university']);
+  assert.deepEqual(sweet.map(({school}) => school.id).sort(), ['capella', 'gcu', 'ipeds-126827', 'ipeds-445027', 'ipeds-454227', 'purdue-global', 'uagc', 'university-of-phoenix', 'walden-university']);
   for (const {entry} of sweet) assert.match(entry.summary, /was not a party to the case/);
   for (const {entry} of sweet) assert.equal(entry.quote, 'Here, there is no binding or official determination of misconduct against the schools.');
   const gcu = entries().filter(({school, entry}) => school.id === 'gcu' && entry.kind === 'regulator');
@@ -159,7 +159,9 @@ test('heightened cash monitoring entries match the latest list and say what the 
   for (const {entry} of hcm) {
     assert.match(entry.url, /^https:\/\/studentaid\.gov\/sites\/default\/files\//);
     assert.match(entry.context, /some of which may be serious and others that may be less troublesome/);
-    assert.match(entry.summary, /^Heightened Cash Monitoring \(HCM\) is extra oversight of how a college receives federal student aid\. Under HCM1, the college pays aid to students from its own money first/);
+    const level = /Heightened Cash Monitoring 2 \(HCM2\)/.test(entry.title) ? /Under HCM2, the college no longer receives aid in advance; after it pays students from its own money, it must send the Department a reimbursement request/ : /Under HCM1, the college pays aid to students from its own money first/;
+    assert.match(entry.summary, /^Heightened Cash Monitoring \(HCM\) is extra oversight of how a college receives federal student aid\. /);
+    assert.match(entry.summary, level);
     if (entry.status === 'open') assert.match(entry.statusDetail, /On the June 1, 2026 list/);
     else assert.match(entry.statusDetail, /Not on the June 1, 2026 list/);
   }

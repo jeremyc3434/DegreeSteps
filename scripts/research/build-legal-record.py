@@ -18,9 +18,13 @@ SOURCES={
  'cfpb':{'title':'Enforcement actions search','publisher':'Consumer Financial Protection Bureau','url':'https://www.consumerfinance.gov/enforcement/actions/','accessed':CHECKED,'sha256':None,'hashBasis':'Each search results page is hashed in the research log','note':'Searched by college name, former names and parent-company names.'},
  'sweet':{'title':'Sweet v. Cardona settlement agreement (Exhibit C) and order granting final approval','publisher':'U.S. Department of Education / U.S. District Court, N.D. Cal.','url':'https://studentaid.gov/sites/default/files/sweet-v-cardona-settlement-agreement.pdf','accessed':CHECKED,'sha256':sha(R+'sweet.pdf'),'hashBasis':'Downloaded PDF','note':'Exhibit C lists the schools whose borrowers received automatic loan relief under the settlement.'},
  'bd':{'title':'Borrower defense updates and group discharge announcements','publisher':'Federal Student Aid, U.S. Department of Education','url':'https://studentaid.gov/announcements-events/borrower-defense-update','accessed':CHECKED,'sha256':sha(D+'fsa-bd-update.json'),'hashBasis':'Page data (borrower-defense-update.json)','note':'Lists group discharges and borrower-defense approvals by school.'},
+ 'accreditor':{'title':'Institutional accreditors’ own public lists of institutions on warning, probation, notice or show cause','publisher':'SACSCOC, NECHE, HLC, MSCHE and WSCUC','url':'https://www.neche.org/institutions-on-warning-probation-or-show-cause/','accessed':'2026-12-02','sha256':None,'hashBasis':'Each page or PDF is kept with its entry or in the research log','note':'Read for the colleges listed because the Department’s export can lag or label a warning as heightened monitoring. SACSCOC roll current as of October 29, 2026; NECHE, HLC (through November 2026 actions), MSCHE and WSCUC pages as of December 2, 2026.'},
  'targeted':{'title':'Targeted searches for FTC, state attorney general, Department of Education fine and court records','publisher':'DegreeSteps research','url':None,'accessed':CHECKED,'sha256':None,'hashBasis':None,'note':'Run for for-profit colleges and colleges with large online enrollment. Only official agency or court documents are recorded.'},
 }
-TARGETED={'ipeds-449889','apus','capella','ipeds-211477','columbia-southern','ipeds-454856','ipeds-193308','post','south-college','ipeds-157793','university-of-phoenix','walden-university','ipeds-490133','gcu','liberty','wgu','snhu','national-university','purdue-global','uagc','strayer','ipeds-126827','ipeds-454227'}
+# Colleges whose institutional accreditor's own public sanction list was also read on 2026-12-02, because the Department's export can lag
+# or label some warnings as 'heightened monitoring' (SACSCOC, NECHE). Sullivan University was added after that check corrected its record.
+ACCREDITOR_LIST_CHECKED={'ipeds-445027','ipeds-143297','ipeds-175430','ipeds-126669','ipeds-173328','ipeds-150677','ipeds-150987','ipeds-225876','ipeds-219204','ipeds-194392','ipeds-127945','ipeds-161518','ipeds-164173','ipeds-123651','ipeds-157793'}
+TARGETED={'ipeds-449889','apus','capella','ipeds-211477','columbia-southern','ipeds-454856','ipeds-193308','post','south-college','ipeds-157793','university-of-phoenix','walden-university','ipeds-490133','gcu','liberty','wgu','snhu','national-university','purdue-global','uagc','strayer','ipeds-126827','ipeds-454227','ipeds-445027','ipeds-219204','ipeds-127945','ipeds-126669','ipeds-150677','ipeds-173328','ipeds-165167','ipeds-164173','ipeds-150987','ipeds-161518'}
 
 def recheck(status, kind):
     if status=='open': return '2027-01-15' if kind=='hcm' else '2027-03-01'
@@ -114,6 +118,8 @@ for sid,code,date,just in [('ipeds-193308','MSCHE','2016-11-17',"Is in complianc
 # ---------- Heightened Cash Monitoring ----------
 HCM_PLAIN=('Heightened Cash Monitoring (HCM) is extra oversight of how a college receives federal student aid. '
   'Under HCM1, the college pays aid to students from its own money first and then draws the funds from the Department, instead of receiving them in advance.')
+HCM2_PLAIN=('Heightened Cash Monitoring (HCM) is extra oversight of how a college receives federal student aid. '
+  'Under HCM2, the college no longer receives aid in advance; after it pays students from its own money, it must send the Department a reimbursement request for those funds.')
 hcm=json.load(open(W+'hcm.json')); page=open(R+'hcm.json').read()
 href={}
 for h,v in re.findall(r'"href": "([^"]+)", "id": null, "target": null, "value": "([^"]+)"',page):
@@ -141,13 +147,14 @@ for sid,ms in hcm['matches'].items():
     fname=lastm['file']; url=href.get(fname.lower().replace(' ','_'))
     assert url, fname
     status='open' if last==latest else 'resolved'
-    assert 'Monitoring 1' in method, (sid, method)
+    assert 'Monitoring 1' in method or 'Monitoring 2' in method, (sid, method)
+    plain=HCM_PLAIN if 'Monitoring 1' in method else HCM2_PLAIN
     lvl='Heightened Cash Monitoring 1 (HCM1)' if 'Monitoring 1' in method else ('Heightened Cash Monitoring 2 (HCM2)' if 'Monitoring 2' in method else method)
     allreasons=sorted({reasonof(m['row']) for _,m in rows})
     span=f"Listed on {len(dates)} of the {nfiles} quarterly lists checked, from the {datetime.date.fromisoformat(first).strftime('%B %Y')} list to the {datetime.date.fromisoformat(last).strftime('%B %Y')} list."
     add(sid, kind='hcm', date=first, agency='Federal Student Aid, U.S. Department of Education',
         title=f'Federal student aid: {lvl}',
-        summary=f'{HCM_PLAIN} Listed reason: {reason}.' if len(allreasons)==1 else f'{HCM_PLAIN} Listed reasons: {", ".join(allreasons)}.',
+        summary=f'{plain} Listed reason: {reason}.' if len(allreasons)==1 else f'{plain} Listed reasons: {", ".join(allreasons)}.',
         status=status,
         statusDetail=(f'On the June 1, 2026 list, the latest published. {span}' if status=='open' else f'Not on the June 1, 2026 list. {span}'),
         amount=None, url=url, sourceTitle=lastm['title'].split('\n')[0],
@@ -157,7 +164,7 @@ for sid,ms in hcm['matches'].items():
         sha256=hcm['files'][fname]['sha256'], hashBasis='Downloaded quarterly list file', noAdmission=False, lastListed=last)
 
 # ---------- Sweet v. Cardona Exhibit C ----------
-SWEET={'university-of-phoenix':'University of Phoenix','uagc':'Ashford University (now The University of Arizona Global Campus)','capella':'Capella University','purdue-global':'Purdue University Global','gcu':'Grand Canyon University','walden-university':'Walden University','ipeds-126827':'Colorado Technical University','ipeds-454227':'Chamberlain University'}
+SWEET={'university-of-phoenix':'University of Phoenix','uagc':'Ashford University (now The University of Arizona Global Campus)','capella':'Capella University','purdue-global':'Purdue University Global','gcu':'Grand Canyon University','walden-university':'Walden University','ipeds-126827':'Colorado Technical University','ipeds-454227':'Chamberlain University','ipeds-445027':'American InterContinental University'}
 for sid,nm in SWEET.items():
     add(sid, kind='court', date='2022-11-16', agency='U.S. District Court, N.D. Cal. (settlement with the U.S. Department of Education)',
         title='Named on a student-loan settlement list (Sweet v. Cardona)',
@@ -183,6 +190,36 @@ M=[
    status='settled', statusDetail='Agreement signed January 3, 2019; $5 million to the states and about $493.7 million in student debts no longer collected.', amount='$5 million to the states; about $493.7 million in debts not collected',
    url='https://www.tn.gov/attorneygeneral/news/2019/1/3/pr19-01.html', sourceTitle='Tennessee Attorney General press release, January 3, 2019 (one of the 49 participating states)',
    quote='CEC denied the allegations of the attorneys general but agreed to resolve the claims through this multi-state settlement.', file=D+'tn-cec-2019.html', noAdmission=True)),
+ ('ipeds-445027', dict(kind='regulator', date='2019-08-27', agency='Federal Trade Commission (FTC)', title='FTC settlement over lead-generator marketing',
+   admission='None. The university and its parent company neither admitted nor denied the FTC’s allegations.',
+   summary='The FTC alleged that companies generating sales leads for the university’s parent company, Career Education Corporation, used misleading marketing, such as implying ties to the military. The parent company and its two American InterContinental University companies (American InterContinental University, Inc. and AIU Online, LLC) settled.',
+   status='settled', statusDetail='Stipulated court order filed August 27, 2019, with a $30 million monetary judgment.', amount='$30,000,000',
+   url='https://www.ftc.gov/system/files/documents/cases/career_education_corporation_proposed_stipulated_order_for_permanent_injunction_8-27-19.pdf', sourceTitle='Stipulated order for permanent injunction and monetary judgment, FTC v. Career Education Corporation et al. (N.D. Ill.)',
+   quote='Defendants neither admit nor deny any of the allegations in the Complaint, except as specifically stated in this Order.', file=D+'ftc-cec-order.pdf', noAdmission=True)),
+ ('ipeds-445027', dict(kind='state', date='2019-01-03', agency='49 state attorneys general (multistate agreement)', title='Multistate attorney general settlement over recruiting',
+   admission='None. The parent company denied the allegations.',
+   summary='Attorneys general alleged that the university’s parent company, Career Education Corporation, used unfair recruiting and enrollment practices at its schools, which offered online courses primarily through American InterContinental University and Colorado Technical University. The company agreed to change its practices, stop collecting certain student debts and pay the states.',
+   status='settled', statusDetail='Agreement signed January 3, 2019; $5 million to the states and about $493.7 million in student debts no longer collected.', amount='$5 million to the states; about $493.7 million in debts not collected',
+   url='https://www.tn.gov/attorneygeneral/news/2019/1/3/pr19-01.html', sourceTitle='Tennessee Attorney General press release, January 3, 2019 (one of the 49 participating states)',
+   quote='CEC denied the allegations of the attorneys general but agreed to resolve the claims through this multi-state settlement.', file=D+'tn-cec-2019.html', noAdmission=True)),
+ ('ipeds-175430', dict(kind='accreditor', date='2025-12-07', agency='Southern Association of Colleges and Schools Commission on Colleges (SACSCOC)', title='Accreditor warning',
+   summary='The college’s institutional accreditor placed it on warning. The college stayed accredited while it was on warning.',
+   status='open', accessed='2026-12-02', statusDetail='SACSCOC’s roll of institutions, current as of October 29, 2026, lists the college on Warning. The Department’s accreditation-actions export dates the action December 7, 2025.', amount=None,
+   url='https://commissioncu.org/wp-content/uploads/2026/10/Roll_of_Member_and_Candidate_Institutions_2026.pdf', sourceTitle='SACSCOC Roll of Member and Candidate Institutions, current as of October 29, 2026',
+   quote='Blue Mountain Christian University, Blue Mountain, MS Warning 1927 2025 2035 Private, Not-For-Profit III B, M', file=D+'sacscoc-roll-2026-10.pdf', hashBasis='Downloaded PDF', noAdmission=False,
+   relatedUrl='https://ope.ed.gov/dapip/#/download-data-files')),
+ ('ipeds-157793', dict(kind='accreditor', date='2025-12-07', agency='Southern Association of Colleges and Schools Commission on Colleges (SACSCOC)', title='Accreditor warning',
+   summary='The college’s institutional accreditor placed it on warning. The college stayed accredited while it was on warning.',
+   status='open', accessed='2026-12-02', statusDetail='SACSCOC’s roll of institutions, current as of October 29, 2026, lists the college on Warning. The Department’s accreditation-actions export dates the action December 7, 2025.', amount=None,
+   url='https://commissioncu.org/wp-content/uploads/2026/10/Roll_of_Member_and_Candidate_Institutions_2026.pdf', sourceTitle='SACSCOC Roll of Member and Candidate Institutions, current as of October 29, 2026',
+   quote='Sullivan University, Louisville, KY Warning 1979 2025 2035 Private, For-Profit V A, B, M, D', file=D+'sacscoc-roll-2026-10.pdf', hashBasis='Downloaded PDF', noAdmission=False,
+   relatedUrl='https://ope.ed.gov/dapip/#/download-data-files')),
+ ('ipeds-161518', dict(kind='accreditor', date='2024-11-21', agency='New England Commission of Higher Education (NECHE)', title='Accreditor warning',
+   summary='The college’s institutional accreditor placed it on warning for the Institutional Resources standard. The Commission called this action a “Notation” until September 2026. The college stayed accredited while it was on warning.',
+   status='open', accessed='2026-12-02', statusDetail='NECHE’s list of institutions on warning, probation or show cause shows the college on Warning; the Commission continued the action on March 5, 2026.', amount=None,
+   url='https://www.neche.org/institutions-on-warning-probation-or-show-cause/', sourceTitle='NECHE: Institutions on Warning, Probation, or Show Cause',
+   quote='March 5, 2026: a continued Notation be issued to Saint Joseph’s College of Maine that is in danger of not meeting the Commission’s standard on Institutional Resources.', file=D+'neche-warning-list.html', hashBasis='Downloaded page', noAdmission=False,
+   relatedUrl='https://www.sjcme.edu/wp-content/uploads/2026/06/Joint-Statement-NECHE-SJC.pdf')),
  ('university-of-phoenix', dict(kind='regulator', date='2019-12-20', agency='Federal Trade Commission (FTC)', title='FTC settlement over advertising',
    admission='None. The university and its parent company neither admitted nor denied the FTC’s allegations.',
    summary='The FTC sued over ads suggesting job partnerships with well-known employers. The university and its parent company settled.',
@@ -277,7 +314,7 @@ for sid,s in schools.items():
         e['id']=f"{sid}-{e['kind']}-{e['date']}-{i}"
         last=max(x for x in (e['date'],e.get('resolvedOn'),e.get('lastListed')) if x)
         e['older']= e['status']!='open' and last<OLD_BEFORE
-    checked=['dapip','hcm','cfpb','sweet','bd']+(['targeted'] if sid in TARGETED else [])
+    checked=['dapip','hcm','cfpb','sweet','bd']+(['accreditor'] if sid in ACCREDITOR_LIST_CHECKED else [])+(['targeted'] if sid in TARGETED else [])
     openN=sum(e['status']=='open' for e in es)
     state='none-found' if not es else ('open' if openN else 'records')
     counts[state]+=1

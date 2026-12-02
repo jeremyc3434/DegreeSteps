@@ -1447,6 +1447,96 @@
      "quote": "At least 25% of the total required credit hours for your program must be earned directly at TSTC."
     }
    ]
+  },
+  {
+   "schoolId": "ipeds-445027",
+   "source": {
+    "id": "aiu-catalog-2026-institutional-transfer-credit",
+    "url": "https://smartcatalogiq.aiuniv.edu/en/2026/catalog/academic-matters/registrar-services-and-student-records/transfer-of-college-credit-military-credit-and-prior-learning-assessment/institutional-transfer-credit",
+    "title": "American InterContinental University 2026 University Catalog — Institutional Transfer Credit",
+    "capture": "content/source-captures/9ebbdde8c0ce994b.txt",
+    "sourceType": "catalog",
+    "edition": "2026 AIU University Catalog (web), accessed 2026-12-01. Residency table on the catalog’s Residency Requirement page (capture 21c4a0c0358ac505). IPEDS reports AIU under “American InterContinental University System” (website aius.education); aiuniv.edu is AIU’s own catalog site.",
+    "sha256": "9ebbdde8c0ce994b20f2a21e8e8b508a8bcfcfe78ff30a029cae73b506afdcb8",
+    "accessedOn": "2026-12-01",
+    "recheckBy": "2027-03-01"
+   },
+   "checkedOn": "2026-12-01",
+   "limits": [
+    {
+     "levels": [
+      "bachelor"
+     ],
+     "modalities": [
+      "online",
+      "campus",
+      "hybrid"
+     ],
+     "creditSystem": "quarter",
+     "scored": true,
+     "state": "published",
+     "id": "bachelor-180-overall",
+     "credits": 135,
+     "degreeCredits": 180,
+     "label": "Up to 135 of 180 quarter credits toward a bachelor’s degree (75%)",
+     "quote": "Students enrolled in 180-credit Bachelor's degree programs may have up to 135 quarter credits, or 75% of their degree program credits applied as institutional transfer credit.",
+     "basis": "Institutional transfer and military credit share this maximum; prior learning assessment (AIU Accelerate®) can reduce it, per the catalog’s Residency Requirement policy. Reduced-credit 135-credit bachelor’s formats allow up to 99 quarter credits."
+    },
+    {
+     "levels": [
+      "associate"
+     ],
+     "modalities": [
+      "online",
+      "campus",
+      "hybrid"
+     ],
+     "creditSystem": "quarter",
+     "scored": true,
+     "state": "published",
+     "id": "associate-90-overall",
+     "credits": 67.5,
+     "degreeCredits": 90,
+     "label": "Up to 67.5 of 90 quarter credits toward an associate degree (75%)",
+     "quote": "Students enrolled in Associate degree programs may have up to 67.5 quarter credits, or 75% of their degree program credits applied as institutional transfer credit.",
+     "basis": "Same shared maximum as the bachelor’s rule."
+    }
+   ]
+  },
+  {
+   "schoolId": "ipeds-150987",
+   "source": {
+    "id": "ivytech-student-handbook-graduation-residency",
+    "url": "https://www.ivytech.edu/student-services/support-services/student-handbook/",
+    "title": "Ivy Tech Community College Student Handbook — graduation requirements (residency)",
+    "capture": "content/source-captures/5880bb58d7fa2405.txt",
+    "sourceType": "policy-page",
+    "edition": "Ivy Tech Student Handbook (web), accessed 2026-12-01",
+    "sha256": "5880bb58d7fa240571cc35402742979d2109b273fce49b59497e13e7e6f1332f",
+    "accessedOn": "2026-12-01",
+    "recheckBy": "2027-03-01"
+   },
+   "checkedOn": "2026-12-01",
+   "limits": [
+    {
+     "levels": [
+      "associate"
+     ],
+     "modalities": [
+      "online",
+      "campus",
+      "hybrid"
+     ],
+     "creditSystem": "semester",
+     "scored": false,
+     "state": "no-separate-limit-published",
+     "id": "associate-residency-15",
+     "credits": 15,
+     "label": "At least 15 degree credits must be earned as a regular Ivy Tech student (no separate transfer cap published)",
+     "quote": "Meet the residency requirement by completion of at least 15 degree credits as a regular student of Ivy Tech and not through test-out or other means of advanced placement",
+     "basis": "Residency rule only. Associate degrees generally require 60 credits; test-outs and advanced placement do not count toward the 15."
+    }
+   ]
   }
  ],
  "programQuoteOverrides": [
