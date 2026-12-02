@@ -1,0 +1,193 @@
+{
+  "kind": "pathway-kit-school",
+  "version": 1,
+  "id": "university-of-phoenix",
+  "name": "University of Phoenix",
+  "creditSystem": "semester",
+  "checkedOn": "2026-12-01",
+  "sources": [
+    {
+      "id": "phoenix-catalog-2026-27-bsb",
+      "title": "University of Phoenix Online Academic Catalog 2026-2027: Bachelor of Science in Business (BSB) program requirements, general education, residency and waivers",
+      "capture": "content/source-captures/7035231b97fcd5bd.txt",
+      "kind": "university",
+      "roles": [
+        "curriculum",
+        "policy"
+      ],
+      "checked": "2026-12-01",
+      "edition": "University of Phoenix Online Academic Catalog, Volume 60: “Effective July 1, 2026 Through June 30, 2027 With Updates Added: December 1, 2026”",
+      "recheckBy": "2027-03-01",
+      "url": "https://www.phoenix.edu/content/dam/edu/degrees/doc/academic-catalog/online.pdf#pages=1,183-185&columns=2",
+      "documentSha256": "fa11655d957c20f4b5e3a7a0443ddaacee1745c20c1b30c76af1069994bde0dd",
+      "captureSha256": "7035231b97fcd5bd4056a8d37c5d141dc37bd3bb529dcc34e5e6443a943bf4f4"
+    },
+    {
+      "id": "phoenix-catalog-2026-27-transfer-gened-policies",
+      "title": "University of Phoenix Online Academic Catalog 2026-2027: Acceptable Transfer Credit, Evaluation of Transfer Credit, Phoenix Success Series, University Proficiency, Mathematics General Education and General Education categories",
+      "capture": "content/source-captures/daec15460956a4b0.txt",
+      "kind": "university",
+      "roles": [
+        "policy",
+        "curriculum"
+      ],
+      "checked": "2026-12-01",
+      "edition": "University of Phoenix Online Academic Catalog, Volume 60: “Effective July 1, 2026 Through June 30, 2027 With Updates Added: December 1, 2026”",
+      "recheckBy": "2027-03-01",
+      "url": "https://www.phoenix.edu/content/dam/edu/degrees/doc/academic-catalog/online.pdf#pages=1,121-122,148-151&columns=2",
+      "documentSha256": "fa11655d957c20f4b5e3a7a0443ddaacee1745c20c1b30c76af1069994bde0dd",
+      "captureSha256": "daec15460956a4b0701dc18c81fc4d38c74c6d4911f7d11bdd188e4d2513f4bb"
+    },
+    {
+      "id": "phoenix-catalog-2026-27-online-tuition-fees",
+      "title": "University of Phoenix Online Academic Catalog 2026-2027: online tuition rates and resource fees (Locked In Pricing Guarantee)",
+      "capture": "content/source-captures/c5cc111f4c9459cf.txt",
+      "kind": "university",
+      "roles": [
+        "pricing"
+      ],
+      "checked": "2026-12-01",
+      "edition": "University of Phoenix Online Academic Catalog, Volume 60: “Effective July 1, 2026 Through June 30, 2027 With Updates Added: December 1, 2026”",
+      "recheckBy": "2027-03-01",
+      "url": "https://www.phoenix.edu/content/dam/edu/degrees/doc/academic-catalog/online.pdf#pages=471,475",
+      "documentSha256": "fa11655d957c20f4b5e3a7a0443ddaacee1745c20c1b30c76af1069994bde0dd",
+      "captureSha256": "c5cc111f4c9459cf864b3073223cb645e402f168ee6304415094e47266ee010b"
+    },
+    {
+      "id": "phoenix-catalog-2026-27-course-format",
+      "title": "University of Phoenix Online Academic Catalog 2026-2027: online course format (one five- or six-week course at a time)",
+      "capture": "content/source-captures/e87bed9221d912fd.txt",
+      "kind": "university",
+      "roles": [
+        "policy"
+      ],
+      "checked": "2026-12-01",
+      "edition": "University of Phoenix Online Academic Catalog, Volume 60: “Effective July 1, 2026 Through June 30, 2027 With Updates Added: December 1, 2026”",
+      "recheckBy": "2027-03-01",
+      "url": "https://www.phoenix.edu/content/dam/edu/degrees/doc/academic-catalog/online.pdf#pages=1,22&columns=2",
+      "documentSha256": "fa11655d957c20f4b5e3a7a0443ddaacee1745c20c1b30c76af1069994bde0dd",
+      "captureSha256": "e87bed9221d912fd3b1492a9f9c8321ef7603764f7cad06b5c5730d8ebe991d3"
+    },
+    {
+      "id": "phoenix-sophia-partner-table",
+      "title": "Sophia partner page for University of Phoenix: Sophia courses and their University of Phoenix Education Category",
+      "capture": "content/source-captures/ba76ea16ca1337ee.txt",
+      "kind": "provider",
+      "roles": [
+        "transfer-equivalency"
+      ],
+      "checked": "2026-12-01",
+      "edition": "phoenix.sophia.org partner page (web, undated), accessed 2026-12-01",
+      "recheckBy": "2027-03-01",
+      "publisher": "Sophia Learning",
+      "evidenceType": "provider-published-equivalency",
+      "scope": "Provider-hosted table for University of Phoenix, linked from University of Phoenix’s alternative-credit page; University of Phoenix decides transfer credit when it evaluates the Sophia transcript.",
+      "url": "https://phoenix.sophia.org/",
+      "documentSha256": "ba76ea16ca1337eec8b3cc0077e563f6ac0b768c5f127e5c209ddaf82bdaff26",
+      "captureSha256": "ba76ea16ca1337eec8b3cc0077e563f6ac0b768c5f127e5c209ddaf82bdaff26",
+      "documentHashBasis": "sha256 of the captured page text"
+    },
+    {
+      "id": "phoenix-alternative-credit-options",
+      "title": "University of Phoenix: Alternative credit options (pre-evaluated partner courses; links Sophia’s course list)",
+      "capture": "content/source-captures/67d2927d1aa6bcb5.txt",
+      "kind": "university",
+      "roles": [
+        "policy"
+      ],
+      "checked": "2026-12-01",
+      "edition": "phoenix.edu page (web, undated), accessed 2026-12-01",
+      "recheckBy": "2027-03-01",
+      "url": "https://www.phoenix.edu/tuition-financial-aid/alternative-credit-options.html",
+      "documentSha256": "67d2927d1aa6bcb5bd6faf5988f915617b6495304d5902850ffb9eb0ec56798d",
+      "captureSha256": "67d2927d1aa6bcb5bd6faf5988f915617b6495304d5902850ffb9eb0ec56798d",
+      "documentHashBasis": "sha256 of the captured page text"
+    },
+    {
+      "id": "phoenix-tuition-page",
+      "title": "University of Phoenix: Tuition cost per course (students enrolling on or after November 2, 2026)",
+      "capture": "content/source-captures/902ab59d098f1635.txt",
+      "kind": "university",
+      "roles": [
+        "pricing"
+      ],
+      "checked": "2026-12-01",
+      "edition": "phoenix.edu tuition page (web), accessed 2026-12-01",
+      "recheckBy": "2027-03-01",
+      "url": "https://www.phoenix.edu/tuition.html",
+      "documentSha256": "902ab59d098f16356472c2a8fd01aa02612ff0d88def4dc9662172fdac2fd26b",
+      "captureSha256": "902ab59d098f16356472c2a8fd01aa02612ff0d88def4dc9662172fdac2fd26b",
+      "documentHashBasis": "sha256 of the captured page text"
+    },
+    {
+      "id": "wgu-sophia-business-current",
+      "title": "Sophia WGU business current partnership table and March2026 change notice",
+      "url": "https://wgucollegeofbusiness.sophia.org/",
+      "checked": "2026-11-15",
+      "copiedFor": "phoenix-sophia-partner-review-2026-12-01:provider-identity",
+      "copiedFrom": "wgu/school.json"
+    },
+    {
+      "id": "sophia-soph-0086-current-offer",
+      "kind": "provider",
+      "title": "Sophia current Operations Management offering and source semester credits",
+      "url": "https://www.sophia.org/online-courses/business/operations-management/",
+      "checkedOn": "2026-11-17",
+      "retrieval": "full-public-course-page-opened",
+      "copiedFor": "phoenix-sophia-partner-review-2026-12-01:provider-identity",
+      "copiedFrom": "liberty/school.json"
+    },
+    {
+      "id": "sophia-soph-0086-current-offer-syllabus",
+      "kind": "provider",
+      "title": "Current syllabus linked by Sophia Operations Management course page",
+      "url": "https://cdn2.sophia.org/spcc_courses/283/syllabus_pdf/5845534b35f4ff8e1b521c0dbee6143d.pdf",
+      "checkedOn": "2026-11-17",
+      "retrieval": "Current provider-linked public PDF captured by root and read from local text extraction; independently checked code/ACE ID/3 semester hours.",
+      "sha256": "d3b6aea422fdd0414cd0b93b34fcf8dea4f7786148f8b843c11ade7a8186e55f",
+      "copiedFor": "phoenix-sophia-partner-review-2026-12-01:provider-identity",
+      "copiedFrom": "liberty/school.json"
+    }
+  ],
+  "publish": {
+    "path": "content/curricula/university-of-phoenix.json"
+  },
+  "programOrder": [
+    "bs-business"
+  ],
+  "programDefaults": {
+    "format": "Online",
+    "modalities": [
+      "online"
+    ],
+    "paceModel": "course-term"
+  },
+  "routes": [
+    {
+      "id": "university-of-phoenix-bs-business",
+      "title": "Bachelor of Science in Business",
+      "school": "University of Phoenix",
+      "schoolId": "university-of-phoenix",
+      "level": "bachelor",
+      "modalities": [
+        "online"
+      ],
+      "field": "business",
+      "fields": [
+        "business"
+      ],
+      "goals": [
+        "any-degree",
+        "career-growth",
+        "change-career"
+      ],
+      "paceModel": "course-term",
+      "url": "https://www.phoenix.edu/content/dam/edu/degrees/doc/academic-catalog/online.pdf#page=183",
+      "sourceId": "phoenix-catalog-2026-27-bsb",
+      "degreeCredits": 120,
+      "creditUnit": "semester",
+      "status": "listed",
+      "checkedOn": "2026-12-01"
+    }
+  ]
+}
