@@ -69,7 +69,7 @@ test('cards, dialogs and school pages show the caveat, sample and links but no s
   const school = themed()[0];
   const html = Rep.sentimentHTML(school, reputation, {compact: true});
   assert.match(html, /self-selected posts, not a survey/);
-  assert.match(html, /Sample: \d+ public threads reviewed, dated [A-Z][a-z]+ \d{4} to [A-Z][a-z]+ \d{4}\. Checked December 1, 2026\./);
+  assert.match(html, /Sample: \d+ public threads reviewed, dated [A-Z][a-z]+ \d{4} to [A-Z][a-z]+ \d{4}\. Checked [A-Z][a-z]+ \d{1,2}, \d{4}\./);
   assert.match(html, /rel="noopener noreferrer nofollow"/);
   assert.doesNotMatch(html.replace(/<q>[\s\S]*?<\/q>/g, ''), /\b\d+(\.\d+)?\s*\/\s*(5|10)\b|★/);
   assert.match(Rep.schoolSectionHTML(school, reputation), /<h3>What students say online<\/h3>/);

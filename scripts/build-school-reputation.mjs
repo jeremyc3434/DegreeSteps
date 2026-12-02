@@ -71,6 +71,7 @@ export function sentimentRecord(rankings){
   if(!ids.has(school.id))continue;
   if(seen.has(school.id))fail(`${school.id} appears twice.`);seen.add(school.id);
   if(!['themes','thin'].includes(school.state))fail(`${school.id} has an unknown state.`);
+  if(school.checkedOn!==undefined&&!ISO.test(school.checkedOn))fail(`${school.id} checkedOn must be an ISO date.`);
   if(!Array.isArray(school.searched)||!school.searched.length)fail(`${school.id} must list where we looked.`);
   if(!Number.isInteger(school.threadsReviewed)||school.threadsReviewed<0)fail(`${school.id} needs a thread count.`);
   const themes=(school.themes||[]).map((theme,i)=>{
@@ -90,7 +91,7 @@ export function sentimentRecord(rankings){
   if(school.state==='themes'&&(themes.length<2||themes.length>5))fail(`${school.id} needs 2 to 5 themes.`);
   if(school.state==='thin'&&themes.length)fail(`${school.id} is thin but lists themes.`);
   const dates=themes.flatMap(theme=>theme.threads.map(thread=>thread.date)).filter(Boolean).sort();
-  schools.set(school.id,{state:school.state,checkedOn:doc.checkedOn,threadsReviewed:school.threadsReviewed,dateRange:dates.length?{from:dates[0],to:dates[dates.length-1]}:null,searched:school.searched,themes});
+  schools.set(school.id,{state:school.state,checkedOn:school.checkedOn||doc.checkedOn,threadsReviewed:school.threadsReviewed,dateRange:dates.length?{from:dates[0],to:dates[dates.length-1]}:null,searched:school.searched,themes});
  }
  return {checkedOn:doc.checkedOn,caveat:doc.caveat,method:doc.method||null,schools};
 }
