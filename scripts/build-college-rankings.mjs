@@ -3,6 +3,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import {browserSourceUrl} from './browser-source-url.mjs';
 const require=createRequire(import.meta.url);
 const engine=require('../dist/rankings-engine.js');
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
@@ -10,7 +11,7 @@ const asOf='2026-11-30';
 const list=v=>Array.isArray(v)?v:[],uniq=v=>[...new Set(v.filter(Boolean))],normal=v=>String(v||'').normalize('NFKC').toLowerCase().replace(/[^a-z0-9]/g,''),hash=v=>crypto.createHash('sha256').update(v).digest('hex');
 const inputFingerprints={};
 function read(file,optional=false){const p=path.join(root,file);if(optional&&!fs.existsSync(p))return null;const raw=fs.readFileSync(p,'utf8');inputFingerprints[file]=hash(raw);return JSON.parse(raw);}
-function source(s,checkedOn=asOf){let url;try{url=new URL(s.url);}catch{return null;}if(!['http:','https:'].includes(url.protocol)||url.username||url.password)return null;return{id:s.id||`source-${hash(url.href).slice(0,16)}`,url:url.href,title:s.title||s.label||'Published source',kind:['provider','community'].includes(s.kind)?s.kind:(!s.kind&&/(^|\.)(sophia\.org|study\.com|straighterline\.com|saylor\.org)$/.test(url.hostname)?'provider':'official'),checkedOn:s.checkedOn||s.checked||checkedOn,...(s.academicYear?{academicYear:s.academicYear}:{}),...(s.sha256?{sha256:s.sha256}:{}),...(s.capturePath?{capturePath:s.capturePath}:{})};}
+function source(s,checkedOn=asOf){let url;try{url=new URL(s.url);}catch{return null;}if(!['http:','https:'].includes(url.protocol)||url.username||url.password)return null;return{id:s.id||`source-${hash(url.href).slice(0,16)}`,url:browserSourceUrl(url.href),title:s.title||s.label||'Published source',kind:['provider','community'].includes(s.kind)?s.kind:(!s.kind&&/(^|\.)(sophia\.org|study\.com|straighterline\.com|saylor\.org)$/.test(url.hostname)?'provider':'official'),checkedOn:s.checkedOn||s.checked||checkedOn,...(s.academicYear?{academicYear:s.academicYear}:{}),...(s.sha256?{sha256:s.sha256}:{}),...(s.capturePath?{capturePath:s.capturePath}:{})};}
 const level=v=>['master','doctorate','specialist','graduate'].includes(v)?'graduate':v;
 const modes=v=>uniq(list(v).map(x=>String(x).toLowerCase()).map(x=>x==='residential'?'campus':x).filter(x=>['online','campus','hybrid'].includes(x)));
 function addSource(school,s,checkedOn){const row=source(s,checkedOn);if(row&&!school.sources.some(x=>x.id===row.id))school.sources.push(row);return row?.id;}
