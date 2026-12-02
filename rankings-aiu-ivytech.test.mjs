@@ -9,6 +9,7 @@ test('AIU is listed with its 2026 catalog transfer maximum and Ivy Tech with its
   const data=await json('dist/data/college-rankings.json'),defs=data.factDefinitions;
   const aiu=data.schools.find(s=>s.id==='ipeds-445027'),ivy=data.schools.find(s=>s.id==='ipeds-150987');
   assert.ok(aiu&&ivy);
+  assert.deepEqual(aiu.reviewedOfficialDomains.map(d=>d.domain),['aiuniv.edu']);assert.ok(aiu.reviewedOfficialDomains[0].basis.includes('aius.education'));assert.equal(ivy.reviewedOfficialDomains,undefined);
   assert.equal(aiu.transferEvidence.tier,0);assert.ok(aiu.facts.some(f=>defs[f.definitionId].dimension==='transfer'));
   assert.equal(ivy.facts.some(f=>defs[f.definitionId].dimension==='transfer'),false);
   for(const l of ivy.transferEvidence.limits){assert.equal(l.scored,false);assert.equal(l.state,'no-separate-limit-published');}
