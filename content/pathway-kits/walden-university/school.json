@@ -1,0 +1,255 @@
+{
+  "kind": "pathway-kit-school",
+  "version": 1,
+  "id": "walden-university",
+  "name": "Walden University",
+  "creditSystem": "quarter",
+  "checkedOn": "2026-12-01",
+  "sources": [
+    {
+      "id": "walden-catalog-2025-26-feb-2026",
+      "title": "Walden University Catalog 2025-2026 (February 2026): General Education areas and the BS in Business Administration (course-based)",
+      "capture": "content/source-captures/5d1fbf37e4f6301f.txt",
+      "kind": "university",
+      "roles": [
+        "curriculum",
+        "policy"
+      ],
+      "checked": "2026-12-01",
+      "edition": "Walden University Catalog 2025-2026 (February 2026): “This document reflects the student catalog as of February 24, 2026.”",
+      "recheckBy": "2027-03-01",
+      "url": "https://academics.waldenu.edu/ld.php?content_id=84025776#pages=1,1221-1227",
+      "documentSha256": "7921d6a01e262020037e54f969425fa7d26f89b8c3de05a9a3508aa5d2ec3516"
+    },
+    {
+      "id": "walden-catalog-web-bsba",
+      "title": "Walden University online catalog: BS in Business Administration (College of Interdisciplinary Undergraduate Studies)",
+      "capture": "content/source-captures/99eea3c857783ca0.txt",
+      "kind": "university",
+      "roles": [
+        "curriculum"
+      ],
+      "checked": "2026-12-01",
+      "edition": "Walden University online Student Catalog (current version), accessed 2026-12-01",
+      "recheckBy": "2027-03-01",
+      "url": "https://academics.waldenu.edu/catalog/interdisciplinary-undergraduate-studies/business-administration",
+      "documentSha256": "99eea3c857783ca0aa2b560af544bf4e190cae4070fce13b6acfeabaf95bc08e",
+      "documentHashBasis": "sha256 of the captured page text"
+    },
+    {
+      "id": "walden-catalog-web-general-education",
+      "title": "Walden University online catalog: General Education Curriculum",
+      "capture": "content/source-captures/19eb99c49592a0f5.txt",
+      "kind": "university",
+      "roles": [
+        "curriculum"
+      ],
+      "checked": "2026-12-01",
+      "edition": "Walden University online Student Catalog (current version), accessed 2026-12-01",
+      "recheckBy": "2027-03-01",
+      "url": "https://academics.waldenu.edu/c.php?g=1282356&p=11015992",
+      "documentSha256": "19eb99c49592a0f5a08b5735e7b26eafcf35aafd9a6a6ef9aa672f102021cbf8",
+      "documentHashBasis": "sha256 of the captured page text"
+    },
+    {
+      "id": "walden-handbook-bsba-transfer",
+      "title": "Walden University Student Handbook: Transfer of Credit by Program, BS in Business Administration",
+      "capture": "content/source-captures/189cb41a82c7831d.txt",
+      "kind": "university",
+      "roles": [
+        "policy"
+      ],
+      "checked": "2026-12-01",
+      "edition": "Walden Student Handbook (web), accessed 2026-12-01",
+      "recheckBy": "2027-03-01",
+      "url": "https://lgapi-us.libapps.com/widget_box.php?site_id=23915&widget_type=8&output_format=2&widget_title=BS+in+Business+Administration&widget_height=&widget_width=&widget_embed_type=1&guide_id=1282017&box_id=29959528&map_id=35244640&content_only=0&include_jquery=0&config_id=1773325780903&bs5_widget=0",
+      "documentSha256": "189cb41a82c7831d2133c7ebdafe6e1c851398a7a041f66c0ef58213b5bca2d0",
+      "documentHashBasis": "sha256 of the captured page text"
+    },
+    {
+      "id": "walden-handbook-transfer-maximum",
+      "title": "Walden University Student Handbook: Transfer of Credits by Program (undergraduate maximum)",
+      "capture": "content/source-captures/43b1ecb880a1cbe2.txt",
+      "kind": "university",
+      "roles": [
+        "policy"
+      ],
+      "checked": "2026-12-01",
+      "edition": "Walden Student Handbook (web), accessed 2026-12-01",
+      "recheckBy": "2027-03-01",
+      "url": "https://academics.waldenu.edu/handbook/transfer-credit-program",
+      "documentSha256": "43b1ecb880a1cbe2fdbd65b6134e2382e4e2e3d1e133f44f33ffeb289ab5a785",
+      "documentHashBasis": "sha256 of the captured page text"
+    },
+    {
+      "id": "walden-oda-sophia-list",
+      "title": "Walden Office of Degree Acceleration: Alternative Credit Options, Sophia Learning (official list of Sophia courses that transfer)",
+      "capture": "content/source-captures/f5c9a53145eb1a6f.txt",
+      "kind": "university",
+      "roles": [
+        "transfer-equivalency"
+      ],
+      "checked": "2026-12-01",
+      "edition": "Office of Degree Acceleration guide page (web, undated), accessed 2026-12-01",
+      "recheckBy": "2027-03-01",
+      "url": "https://academicguides.waldenu.edu/degreeacceleration/alternatecredit/sophia-learning",
+      "documentSha256": "f5c9a53145eb1a6f81482f2c0a68cff787b784baeb66dfc3b80f22db77d15ebc",
+      "documentHashBasis": "sha256 of the captured page text"
+    },
+    {
+      "id": "walden-oda-alternative-credit-sign-up",
+      "title": "Walden Office of Degree Acceleration: Alternative Credit Options, How to Sign Up",
+      "capture": "content/source-captures/1797f49bf234c304.txt",
+      "kind": "university",
+      "roles": [
+        "policy"
+      ],
+      "checked": "2026-12-01",
+      "edition": "Office of Degree Acceleration guide page (web, undated), accessed 2026-12-01",
+      "recheckBy": "2027-03-01",
+      "url": "https://academicguides.waldenu.edu/degreeacceleration/alternatecredit/sign-up",
+      "documentSha256": "1797f49bf234c304d61454d995191b310df1fe5c08f7c5b2095082c469445f6f",
+      "documentHashBasis": "sha256 of the captured page text"
+    },
+    {
+      "id": "walden-bsba-program-page-tuition",
+      "title": "Walden University BS in Business Administration program page: course-based tuition and program fee",
+      "capture": "content/source-captures/766ecc4e6a65790a.txt",
+      "kind": "university",
+      "roles": [
+        "pricing",
+        "policy"
+      ],
+      "checked": "2026-12-01",
+      "edition": "waldenu.edu program page, accessed 2026-12-01 (lists current rates and rates effective 3/1/2027)",
+      "recheckBy": "2027-03-01",
+      "url": "https://www.waldenu.edu/online-bachelors-programs/bs-in-business-administration",
+      "documentSha256": "766ecc4e6a65790a5e89b1b5186d7d21da16f091e5574757332122242e671e30",
+      "documentHashBasis": "sha256 of the captured page text"
+    },
+    {
+      "id": "walden-course-busi-4925",
+      "title": "Walden University catalog course page: BUSI 4925 Seminar in Reflective and Applied Learning",
+      "capture": "content/source-captures/3475a6622d790515.txt",
+      "kind": "university",
+      "roles": [
+        "course"
+      ],
+      "checked": "2026-12-01",
+      "edition": "Walden University online Student Catalog (current version), accessed 2026-12-01",
+      "recheckBy": "2027-03-01",
+      "url": "https://academics.waldenu.edu/catalog/courses/busi/4925",
+      "documentSha256": "3475a6622d790515de411bcfde310ea66b5c24968008b141c8854b66e4d6c04b",
+      "documentHashBasis": "sha256 of the captured page text"
+    },
+    {
+      "id": "wgu-sophia-business-current",
+      "title": "Sophia WGU business current partnership table and March2026 change notice",
+      "url": "https://wgucollegeofbusiness.sophia.org/",
+      "checked": "2026-11-15",
+      "copiedFor": "walden-oda-sophia-list-review-2026-12-01:provider-identity",
+      "copiedFrom": "wgu/school.json"
+    },
+    {
+      "id": "sophia-soph-0086-current-offer",
+      "kind": "provider",
+      "title": "Sophia current Operations Management offering and source semester credits",
+      "url": "https://www.sophia.org/online-courses/business/operations-management/",
+      "checkedOn": "2026-11-17",
+      "retrieval": "full-public-course-page-opened",
+      "copiedFor": "walden-oda-sophia-list-review-2026-12-01:provider-identity",
+      "copiedFrom": "liberty/school.json"
+    },
+    {
+      "id": "sophia-soph-0086-current-offer-syllabus",
+      "kind": "provider",
+      "title": "Current syllabus linked by Sophia Operations Management course page",
+      "url": "https://cdn2.sophia.org/spcc_courses/283/syllabus_pdf/5845534b35f4ff8e1b521c0dbee6143d.pdf",
+      "checkedOn": "2026-11-17",
+      "retrieval": "Current provider-linked public PDF captured by root and read from local text extraction; independently checked code/ACE ID/3 semester hours.",
+      "sha256": "d3b6aea422fdd0414cd0b93b34fcf8dea4f7786148f8b843c11ade7a8186e55f",
+      "copiedFor": "walden-oda-sophia-list-review-2026-12-01:provider-identity",
+      "copiedFrom": "liberty/school.json"
+    },
+    {
+      "id": "sophia-soph-0033-current-offer",
+      "kind": "provider",
+      "title": "Sophia current Principles of Finance offering and source semester credits",
+      "url": "https://www.sophia.org/online-courses/business/principles-of-finance/",
+      "checkedOn": "2026-11-17",
+      "retrieval": "full-public-course-page-opened",
+      "checked": "2026-11-17",
+      "roles": [
+        "provider-identity"
+      ],
+      "provider": "Sophia",
+      "courseCodes": [
+        "SOPH-0033",
+        "BUSI1015"
+      ],
+      "copiedFor": "walden-oda-sophia-list-review-2026-12-01:provider-identity",
+      "copiedFrom": "wgu/school.json"
+    },
+    {
+      "id": "sophia-soph-0033-current-offer-syllabus",
+      "kind": "provider",
+      "title": "Current syllabus linked by Sophia Principles of Finance course page",
+      "url": "https://cdn2.sophia.org/spcc_courses/347/syllabus_pdf/4d60798f81f5bbbfd5d9f3eea0205ac9.pdf",
+      "checkedOn": "2026-11-17",
+      "retrieval": "Current provider-linked public PDF captured by root and read from local text extraction; independently checked code/ACE ID/3 semester hours.",
+      "sha256": "65ce55c2e74c5f2da1050652641913788cabe640f3deda2aec8a79ce0b7ce617",
+      "checked": "2026-11-17",
+      "roles": [
+        "provider-identity"
+      ],
+      "provider": "Sophia",
+      "courseCodes": [
+        "SOPH-0033",
+        "BUSI1015"
+      ],
+      "copiedFor": "walden-oda-sophia-list-review-2026-12-01:provider-identity",
+      "copiedFrom": "wgu/school.json"
+    }
+  ],
+  "publish": {
+    "path": "content/curricula/walden-university.json"
+  },
+  "programOrder": [
+    "bs-business-administration"
+  ],
+  "programDefaults": {
+    "format": "Online",
+    "modalities": [
+      "online"
+    ],
+    "paceModel": "course-term"
+  },
+  "routes": [
+    {
+      "id": "walden-university-bs-business-administration",
+      "title": "BS in Business Administration",
+      "school": "Walden University",
+      "schoolId": "walden-university",
+      "level": "bachelor",
+      "modalities": [
+        "online"
+      ],
+      "field": "business",
+      "fields": [
+        "business"
+      ],
+      "goals": [
+        "any-degree",
+        "career-growth",
+        "change-career"
+      ],
+      "paceModel": "course-term",
+      "url": "https://academics.waldenu.edu/catalog/interdisciplinary-undergraduate-studies/business-administration",
+      "sourceId": "walden-catalog-web-bsba",
+      "degreeCredits": 181,
+      "creditUnit": "quarter",
+      "status": "listed",
+      "checkedOn": "2026-12-01"
+    }
+  ]
+}
