@@ -98,7 +98,10 @@ test('the sourced Liberal Studies allocation still expands a nonduplicating bask
  assert.equal(oldPlan.totals.external,81);assert.equal(newPlan.totals.external,87);assert.equal(newPlan.totals.alternative,87);assert.equal(newPlan.totals.institutional,33);
  assert.equal(newPlan.validation.academicCountsValid,true);assert.equal(newPlan.validation.policyChecksComplete,true);
  const additions=newPlan.rows.filter(row=>row.option?.provider==='UPI Study'&&row.option?.allocationType==='liberal-arts-area');
- assert.deepEqual(additions.map(row=>row.option.receivingCode).sort(),['COS-2050','ECO-2700']);
+ // The generator now skips UPI Principles of Statistics (ECO-2700) because Sophia Introduction to Statistics is already in
+ // the plan; UPI Advanced Technical Writing (ENG-2010) adds the same six credits at the same modeled cost.
+ assert.deepEqual(additions.map(row=>row.option.receivingCode).sort(),['COS-2050','ENG-2010']);
+ assert.equal(Planner.contentOverlapCount(newPlan.rows),0,'No two different outside courses repeat one subject.');
  assert(additions.every(row=>row.option.evidence==='conditional'&&row.option.mappingResearchClosed===false));
  const upperArea=newPlan.rows.filter(row=>after.liberalArtsAllocation.requirementIds.includes(row.requirementId)||row.requirementId===after.liberalArtsAllocation.capstoneRequirementId).filter(row=>row.option?.upper).reduce((sum,row)=>sum+row.credits,0);
  assert(upperArea>=18);assert(newPlan.totals.alternative<=90);
