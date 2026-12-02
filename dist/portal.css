@@ -434,3 +434,9 @@ a.portal-degree-option { text-decoration:none; }
 .portal-research-list li{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid #e1e8f2}
 .portal-research-list li span{display:flex;flex-direction:column}
 .portal-research-other{margin:6px 0 0}
+
+.portal-school-lead{margin:0 0 4px;font-size:16px;line-height:1.5;font-weight:600;color:#3f3217}
+.portal-school-details{margin-top:10px;border-top:1px solid #eaddc4}
+.portal-school-details>summary{display:flex;align-items:center;min-height:44px;cursor:pointer;font-size:14px;font-weight:600;color:#5a3e12}
+.portal-school-rules{list-style:none;padding-left:0!important}
+.portal-school-rules q{display:block;margin-top:2px;font-size:13px;overflow-wrap:anywhere}

@@ -454,10 +454,12 @@ test('a plan that needs school confirmation shows its open questions on the work
   await ui.api.loadPlanIndex();
   const index=require('./dist/data/plan-library-index.json').plans['tesu-general-management'];assert.equal(index.tier,'confirmation');
   const html=slot.innerHTML;assert.equal(slot.hidden,false);
-  assert.match(html,/<h2 id="sheet-school-check-title">Before you pay for courses, ask the school:<\/h2>/);
+  assert.match(html,/<h2 id="sheet-school-check-title">Confirm with the school first<\/h2>/);
+  assert.match(html,/<p class="sheet-school-lead">[^<]*Ask before you pay for courses\.<\/p>/,'one line says what to do');
+  assert.match(html,/<details class="sheet-school-details"><summary>See the \d+ questions to ask<\/summary>/,'the questions are folded, not removed');
   assert.equal((html.match(/<li>/g)||[]).length,index.questions.length,'every open question is listed');
   assert.doesNotMatch(html,/<li>Ask the school:/i,'the repeated prefix is removed');
-  assert.match(html,/This course plan is complete, but these points are not yet confirmed in the school’s published rules\./);
+  assert.doesNotMatch(html,/This course plan is complete, but/,'the repeated explanation is gone');
   assert.match(html,/data-action="hide-school-check" aria-expanded="true"/);
   ui.api.handleAction('hide-school-check');
   assert.match(slot.innerHTML,/is-collapsed/);assert.match(slot.innerHTML,new RegExp(index.questions.length+' questions to ask the school'));

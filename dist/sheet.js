@@ -311,22 +311,31 @@ if(typeof module==='object'&&module['exports'])module['exports']={reviewedBaseli
   // Where the email goes, named with the school page the address came from; a school with no published address gets its contact page.
   function schoolEmailHint(email) {
     const c=email.contact;
-    if(c&&c.email)return 'A short email in your words, addressed to '+esc(c.office)+' ('+esc(c.email)+', <a href="'+esc(c.source)+'" target="_blank" rel="noopener">published by the school</a>).';
-    if(c&&c.contactPage)return 'This school doesn’t publish a transfer email. Copy the email and send it through <a href="'+esc(c.contactPage)+'" target="_blank" rel="noopener">its contact form</a>.';
-    return 'A short email in your words, ready to send to the school’s admissions or transfer-credit office.';
+    if(c&&c.email)return 'Goes to '+esc(c.office)+' ('+esc(c.email)+', <a href="'+esc(c.source)+'" target="_blank" rel="noopener">published by the school</a>).';
+    if(c&&c.contactPage)return 'Paste it into <a href="'+esc(c.contactPage)+'" target="_blank" rel="noopener">'+esc(c.office.replace(/ (Enrollment Specialists|enrollment)$/,''))+'’s contact form</a>.';
+    return 'Send it to the school’s admissions or transfer office.';
   }
+  // One primary action: email the school when it publishes an address, otherwise copy the ready-made question.
   function schoolEmailActionsHTML() {
     const email=studentSchoolEmail();if(!email)return '';
-    return '<div class="sheet-school-email"><a class="button small" href="'+esc(email.mailto)+'" data-school-email="open">Email the school these questions</a><button type="button" class="button ghost small" data-action="copy-school-email">Copy the email</button><p class="sheet-school-email-hint">'+schoolEmailHint(email)+'</p></div>';
+    const asks=email.questions.length,copy=asks===1?'Copy my question':'Copy my '+asks+' questions',hasAddress=!!email.contact?.email;
+    const primary=hasAddress?'<a class="button" href="'+esc(email.mailto)+'" data-school-email="open">Email the school</a><button type="button" class="button ghost small" data-action="copy-school-email">Copy the email</button>':'<button type="button" class="button" data-action="copy-school-email" data-school-email="copy">'+copy+'</button>';
+    return '<div class="sheet-school-email">'+primary+'<p class="sheet-school-email-hint">'+schoolEmailHint(email)+'</p></div>';
+  }
+  // The questions and any quoted handbook rows stay available, folded behind one line.
+  function schoolDetailsHTML(notice) {
+    const asks=notice.asks.length?'<ul class="sheet-school-asks">'+notice.asks.map(question=>'<li>'+esc(question)+'</li>').join('')+'</ul>':'';
+    const rows=notice.rows.length?'<ul class="sheet-school-rules">'+notice.rows.map(row=>'<li><strong>'+esc(row.label)+': '+esc(String(row.credits))+' '+esc(row.unit)+' credits</strong><q>'+esc(row.quote)+'</q></li>').join('')+'</ul>':'';
+    return '<details class="sheet-school-details"><summary>'+esc(notice.detailsLabel)+'</summary>'+asks+rows+rowReviewSummaryHTML()+'</details>';
   }
   function schoolCheckHTML() {
-    const routeId=pathway?.id,questions=Sheet.schoolQuestions(planIndex,routeId);if(!questions.length)return '';
+    const routeId=pathway?.id,notice=Sheet.schoolNotice(planIndex,routeId,{school:pathway?.school}),questions=Sheet.schoolQuestions(planIndex,routeId);if(!notice)return '';
     if(schoolCheckHidden().includes(routeId))return '<section class="sheet-school-check is-collapsed" aria-label="Needs school confirmation"><p><strong>'+questions.length+' question'+(questions.length===1?'':'s')+' to ask the school</strong> before you pay for courses.</p><button type="button" class="button ghost small" data-action="show-school-check" aria-expanded="false" aria-controls="sheet-school-check">Show questions</button></section>';
-    return '<section class="sheet-school-check" aria-labelledby="sheet-school-check-title"><div class="sheet-school-check-head"><h2 id="sheet-school-check-title">Before you pay for courses, ask the school:</h2><button type="button" class="button ghost small" data-action="hide-school-check" aria-expanded="true" aria-controls="sheet-school-check">Hide</button></div><ul>'+questions.map(question=>'<li>'+esc(question)+'</li>').join('')+'</ul><p>This course plan is complete, but these points are not yet confirmed in the school’s published rules.</p>'+rowReviewSummaryHTML()+schoolEmailActionsHTML()+leadActionsHTML()+'</section>';
+    return '<section class="sheet-school-check" aria-labelledby="sheet-school-check-title"><div class="sheet-school-check-head"><h2 id="sheet-school-check-title">Confirm with the school first</h2><button type="button" class="button ghost small" data-action="hide-school-check" aria-expanded="true" aria-controls="sheet-school-check">Hide</button></div><p class="sheet-school-lead">'+esc(notice.lead)+'</p>'+schoolEmailActionsHTML()+leadActionsHTML()+schoolDetailsHTML(notice)+'</section>';
   }
   // Optional extra actions from leads.js (school contact request, Plan review link). Empty unless a feature is on;
   // they never change the plan, its courses or their order.
-  // They sit inside the school questions, next to "Email the school these questions", or on their own when the plan has none.
+  // They sit inside the school notice, below its one primary action, or on their own when the plan has none.
   function leadActionsHTML() {
     return task||!pathway?'':(window.DegreeLeads?.actionsHTML({planId:pathway.id,school:pathway.school,title:pathway.title})||'');
   }
