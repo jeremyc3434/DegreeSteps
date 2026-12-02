@@ -16,6 +16,7 @@ const OUTPUT = path.join(ROOT, 'outputs/rankings/browser');
 const DATA_PATH = '/data/college-rankings.json', RANKINGS_PATH = '/rankings/';
 const GUIDE_KEY = 'degreepath-guide-v3';
 const normal = value => String(value ?? '').replace(/\s+/g, ' ').trim();
+const publicName = school => school.displayName || school.name;
 const isoDate = value => /^\d{4}-\d{2}-\d{2}$/.test(String(value));
 const ids = page => page.locator('#rankings-results [data-school-id]').evaluateAll(nodes => nodes.map(node => node.dataset.schoolId));
 const cards = page => page.locator('#rankings-results [data-school-id]');
@@ -324,7 +325,7 @@ async function orderAndEvidenceFilters(page, device, data, byId) {
   await reset(page);
   const initial = await ids(page);
   await select(page, '#rankings-sort', 'name');
-  const alphabetical = (await ids(page)).map(id => byId.get(id).name);
+  const alphabetical = (await ids(page)).map(id => publicName(byId.get(id)));
   assert.deepEqual(alphabetical, [...alphabetical].sort((a, b) => a.localeCompare(b)), 'Name sort produces the requested alphabetic order.');
   await select(page, '#rankings-sort', 'rating');
   assert.deepEqual(await ids(page), initial, 'Returning to rating restores the same stable school order.');
@@ -406,7 +407,7 @@ async function compare(page, device, byId) {
   assert.equal(new URL(page.url()).searchParams.get('compare'), first.join(','), 'A shared URL retains the selected school identities.');
   await keyboardDialog(page, page.locator('[data-open-comparison]'), page.locator('#rankings-comparison'), async dialog => {
     const columns = await dialog.locator('thead th[scope="col"] a').allInnerTexts();
-    assert.deepEqual(columns, first.map(id => byId.get(id).name), 'The comparison keeps all three chosen colleges in order.');
+    assert.deepEqual(columns, first.map(id => publicName(byId.get(id))), 'The comparison keeps all three chosen colleges in order.');
     const content = normal(await dialog.innerText());
     for (const term of [/Evidence coverage/i, /Possible score range/i, /Published tuition/i, /Transfer opportunity/i, /Teaching campus/i, /Military evidence/i, /Your next step/i]) assert.match(content, term);
     assert.match(content, /institutional accreditation/i, 'Institutional accreditation is a separate comparison fact.');
@@ -437,7 +438,7 @@ async function disclosures(page, device, data, byId) {
   });
   const id = (await ids(page))[0], school = byId.get(id);
   await keyboardDialog(page, page.locator(`[data-rating-id="${id}"]`), page.locator('#rankings-evidence'), async dialog => {
-    assert.equal(normal(await dialog.locator('h2').innerText()), school.name);
+    assert.equal(normal(await dialog.locator('h2').innerText()), publicName(school));
     const content = normal(await dialog.innerText());
     for (const term of [/provisional/i, /evidence confidence/i, /possible score range/i, /unknown.*neutral prior/i, /not.*statistical confidence interval/i, /not.*personalized cost to finish|separate from.*personalized cost to finish/i]) assert.match(content, term);
     const range = content.match(/possible score range is (\d+)–(\d+)/i);

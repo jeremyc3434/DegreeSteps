@@ -45,17 +45,17 @@
   }
   return true;
  }
- function profile(data,value,options={}){const wanted=normal(value);const school=list(data?.schools).find(s=>[s.id,s.unitid,s.name,...list(s.aliases)].some(v=>normal(v)===wanted));return school?decorate(school,options,data.sources,data.factDefinitions,data.militaryBadgeDefinitions):null;}
+ function profile(data,value,options={}){const wanted=normal(value);const school=list(data?.schools).find(s=>[s.id,s.unitid,s.name,s.displayName,s.ipedsName,...list(s.aliases)].some(v=>normal(v)===wanted));return school?decorate(school,options,data.sources,data.factDefinitions,data.militaryBadgeDefinitions):null;}
  function rank(data,options={}){
   const filters={level:options.level||'bachelor',modality:options.modality||'any',view:options.view||'general',query:options.query||'',state:options.state||'',minCoverage:Number(options.minCoverage)||0,templateStatus:options.templateStatus||'any'};
   if(filters.view==='campus'){filters.view='general';filters.modality='campus';}
   const query=normal(filters.query),state=String(filters.state).toUpperCase();
-  let items=list(data?.schools).filter(s=>s.status==='qualified-degree-institution'&&levelMatches(s.levels,filters.level)&&(!state||s.state===state)&&(!query||normal([s.name,s.city,s.state,...list(s.aliases)].join(' ')).includes(query)));
+  let items=list(data?.schools).filter(s=>s.status==='qualified-degree-institution'&&levelMatches(s.levels,filters.level)&&(!state||s.state===state)&&(!query||normal([s.name,s.displayName,s.ipedsName,s.city,s.state,...list(s.aliases)].join(' ')).includes(query)));
   if(filters.modality!=='any')items=items.filter(s=>list(s.modalities).includes(filters.modality)||list(s.programScopes).some(p=>levelMatches(p.levels,filters.level)&&list(p.modalities).includes(filters.modality)));
   const eligibleCount=items.length;
   items=items.map(s=>decorate(s,filters,data.sources,data.factDefinitions,data.militaryBadgeDefinitions)).filter(s=>s.rating.coverage>=filters.minCoverage&&(filters.templateStatus!=='ready'||s.actions.readyTemplates>0)&&(filters.templateStatus!=='starting'||s.actions.startingPlans>0));
   const campusTie=s=>(['documented','reported'].includes(s.campus?.status)?1:0)+(['documented','reported'].includes(s.campus?.status)&&['documented','reported'].includes(s.athletics?.status)?1:0);
-  const cohortOrder={bachelor:0,associate:1,graduate:2,doctorate:3};items.sort((a,b)=>(filters.level==='any'?(cohortOrder[a.rating.scope.level]-cohortOrder[b.rating.scope.level]):0)||(filters.view==='military'?0:a.rating.transferTier-b.rating.transferTier)||b.rating.score-a.rating.score||campusTie(b)-campusTie(a)||a.name.localeCompare(b.name)||a.id.localeCompare(b.id));
+  const cohortOrder={bachelor:0,associate:1,graduate:2,doctorate:3};items.sort((a,b)=>(filters.level==='any'?(cohortOrder[a.rating.scope.level]-cohortOrder[b.rating.scope.level]):0)||(filters.view==='military'?0:a.rating.transferTier-b.rating.transferTier)||b.rating.score-a.rating.score||campusTie(b)-campusTie(a)||(a.displayName||a.name).localeCompare(b.displayName||b.name)||a.id.localeCompare(b.id));
   const cohortPositions={};items.forEach((s,index)=>{const c=s.rating.scope.level;cohortPositions[c]=(cohortPositions[c]||0)+1;s.position=index+1;s.cohortPosition=cohortPositions[c];s.cohortLabel=c==='bachelor'?'Bachelor’s cohort':c==='associate'?'Associate cohort':c==='doctorate'?'Doctorate cohort':'Graduate cohort';s.rank=s.rating.coverage>=45?cohortPositions[c]:null;});
   const groups=Object.keys(cohortPositions).map(level=>({level,count:cohortPositions[level]}));return{items,groups,total:items.length,eligibleCount,excludedCount:list(data?.excludedCandidates).length,methodology:clone(data?.methodology||{}),filters};
  }
