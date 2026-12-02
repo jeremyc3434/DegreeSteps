@@ -137,14 +137,16 @@ async function fixtures(reports) {
 }
 
 async function startDownloadServer(reports, events) {
-  // Only declared exports and the exact built favicon are exposed. Chromium's
+  // Only declared exports and the exact built icon files are exposed. Chromium's
   // automatic favicon request can reach this server outside page interception.
   // A real response avoids canceled synthetic route.fulfill download bodies.
   const files = new Map(await Promise.all(reports.flatMap(report => ['csv', 'json'].map(async format => {
     const pathname = dataPath(report, format);
     return [pathname, {body: await fs.readFile(path.join(ROOT, 'dist', pathname)), contentType: format === 'csv' ? 'text/csv' : 'application/json'}];
   }))));
-  const staticAssets = new Map([['/favicon.svg', {body: await fs.readFile(path.join(ROOT, 'dist/favicon.svg')), contentType: 'image/svg+xml'}]]);
+  // Pages declare several icons (ico, png, svg, apple-touch); Chromium may fetch any of them, so serve each exact built file.
+  const iconTypes = {'/favicon.ico': 'image/vnd.microsoft.icon', '/favicon-96x96.png': 'image/png', '/favicon.svg': 'image/svg+xml', '/apple-touch-icon.png': 'image/png'};
+  const staticAssets = new Map(await Promise.all(Object.entries(iconTypes).map(async ([pathname, contentType]) => [pathname, {body: await fs.readFile(path.join(ROOT, 'dist', pathname)), contentType}])));
   const server = http.createServer((request, response) => {
     const method = request.method, pathname = new URL(request.url, 'http://127.0.0.1').pathname;
     if (!['GET', 'HEAD'].includes(method)) {
@@ -595,7 +597,7 @@ async function reportContent(page, report, {downloads = false, device = 'no-js'}
     assert.deepEqual(events.api, [], 'Research reading needs no account or provider API.');
     assert.deepEqual(events.remote, [], 'All resources come from the real checked-out build.');
     assert.deepEqual(failures, [], 'All requested pages and assets resolve.');
-    assert.deepEqual(events.serverErrors, [], 'The download server receives only declared exports or the exact built favicon.');
+    assert.deepEqual(events.serverErrors, [], 'The download server receives only declared exports or the exact built icon files.');
     for (const pathname of downloadServer.paths) {
       assert(events.downloadRequests.filter(request => request.path === pathname && request.method === 'GET').length >= 2, 'Desktop and phone downloads receive real HTTP bytes for ' + pathname);
     }
