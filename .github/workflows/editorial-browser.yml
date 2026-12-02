@@ -42,6 +42,12 @@ on:
       - 'dist/data/baseline-index.json'
       - 'dist/planner.js'
       - 'dist/course-plan-view.js'
+      - 'dist/week.html'
+      - 'dist/week.js'
+      - 'dist/week.css'
+      - 'dist/pace-engine.js'
+      - 'dist/app-shell.js'
+      - 'this-week-browser.test.cjs'
       - 'dist/degree-audit.js'
       - 'dist/degree-audit.html'
       - 'dist/degree-audit.css'
@@ -146,6 +152,7 @@ jobs:
           node shared-transfer-browser.test.cjs
           node student-scenarios-browser.test.cjs
           node campus-strategy-browser.test.cjs
+          node this-week-browser.test.cjs
       - name: Save public screenshots
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
