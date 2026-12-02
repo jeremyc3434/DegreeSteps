@@ -287,5 +287,6 @@ console.log(JSON.stringify({program:SLUG,requirements:req.length,credits:total,u
    'Additional textbooks for the few courses the resource fee does not cover are not included.',
    'UOPX courses run five weeks (some six), typically one at a time, modeled as one 3-credit course every five weeks.']};
  const si=rates.sources.findIndex(s=>s.id===source.id);if(si>=0)rates.sources[si]=source;else rates.sources.push(source);
- const ei=rates.entries.findIndex(r=>r.id===entry.id);if(ei>=0)rates.entries[ei]=entry;else rates.entries.push(entry);
+ // Keep the reviewed Phoenix graduate entries last: scripts/phoenix-graduate-metadata.mjs re-appends them and checks the bytes.
+ rates.entries=rates.entries.filter(r=>r.id!==entry.id);const gi=rates.entries.findIndex(r=>/^phoenix-.*-graduate-/.test(r.id));if(gi>=0)rates.entries.splice(gi,0,entry);else rates.entries.push(entry);
  fs.writeFileSync(f,JSON.stringify(rates,null,2)+'\n');}
