@@ -1537,6 +1537,61 @@
      "basis": "Residency rule only. Associate degrees generally require 60 credits; test-outs and advanced placement do not count toward the 15."
     }
    ]
+  },
+  {
+   "schoolId": "ipeds-105668",
+   "source": {
+    "id": "rio-salado-catalog-2026-27-transfer-residency",
+    "url": "https://riosalado.catalog.maricopa.edu/#catalog-pdf-pages=13,14,37,38",
+    "title": "Rio Salado College Catalog 2026–2027 (PDF) — Prior Learning Assessment and General Graduation Requirements (administrative regulations 2.2.4 and 2.3.9, PDF pp. 13–14, 37–38)",
+    "capture": "content/source-captures/f22d12a719f61f1a.txt",
+    "sourceType": "catalog",
+    "edition": "Rio Salado College Catalog 2026–2027 (riosalado.catalog.maricopa.edu, “Download Catalog as PDF”, https://coursedog-pdfs-public-prod.s3.us-east-2.amazonaws.com/maricopa_peoplesoft_direct/catalog/4b0bd3aa-b4d7-4b6b-af57-3c247bd43c28-maricopa_peoplesoft_direct-catalog-1788472261921.pdf, 1,325 pages); PDF sha256 797e168eb7cfcafdb9d42fe6f282d329cefb530208152890ea13a7c7993b2135. riosalado.edu and maricopa.edu answer automated requests with a Cloudflare challenge; the catalog site and its PDF do not.",
+    "sha256": "f22d12a719f61f1af985a0980feb2168661f1589701ed55d1128f5c2225e13d7",
+    "accessedOn": "2026-12-02",
+    "recheckBy": "2027-08-01"
+   },
+   "checkedOn": "2026-12-02",
+   "limits": [
+    {
+     "id": "associate-residency",
+     "levels": [
+      "associate"
+     ],
+     "modalities": [
+      "online",
+      "campus",
+      "hybrid"
+     ],
+     "credits": 15,
+     "degreeCredits": 60,
+     "creditSystem": "semester",
+     "scored": false,
+     "state": "no-separate-limit-published",
+     "label": "No overall transfer cap published; at least 15 credits at Rio Salado for an associate degree",
+     "quote": "For Associate’s degrees, at least 15 credits applicable to the degree must be completed at the awarding college.",
+     "basis": "Evaluated credit and credit awarded for prior learning do not count as hours in residence. Associate degrees require at least 60 credits (administrative regulation 2.3.9)."
+    },
+    {
+     "id": "associate-prior-learning-cap",
+     "levels": [
+      "associate"
+     ],
+     "modalities": [
+      "online",
+      "campus",
+      "hybrid"
+     ],
+     "credits": 45,
+     "degreeCredits": 60,
+     "creditSystem": "semester",
+     "scored": false,
+     "state": "published",
+     "label": "Up to 45 credit hours through Prior Learning Assessment toward an associate degree",
+     "quote": "Students seeking an associate degree may be awarded no more than 45 credit hours through Prior Learning Assessment",
+     "basis": "“Unless required by a specific program of study within the Maricopa Community Colleges.” Evaluated credit from other post-secondary institutions and military credit on Joint Service transcripts, CCAF and Air University are not included in this limit; no more than 20 credit hours may be applied to the Arizona General Education Curriculum."
+    }
+   ]
   }
  ],
  "programQuoteOverrides": [

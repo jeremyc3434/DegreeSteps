@@ -16,11 +16,11 @@ test('AIU is listed with its 2026 catalog transfer maximum and Ivy Tech with its
   for(const s of [aiu,ivy]){assert.equal(s.relevance.providerLeadOnly,false);assert.equal(s.accreditation.status,'reported-active');}
 });
 
-test('the only extra official domain is AIU’s catalog site, backed by the AIUS consumer guide',async()=>{
+test('the only extra official domains are AIU’s catalog site (AIUS consumer guide) and Rio Salado’s district catalog host (Maricopa)',async()=>{
   const src=await readFile(resolve(root,'scripts/build-college-rankings.mjs'),'utf8');
   const m=src.match(/const reviewedSchoolDomains=(\{.*\});/);assert.ok(m);
   const allow=Function(`return ${m[1]}`)();
-  assert.deepEqual(Object.keys(allow),['ipeds-445027']);assert.deepEqual(allow['ipeds-445027'].domains,['aiuniv.edu']);
+  assert.deepEqual(Object.keys(allow),['ipeds-445027','ipeds-105668']);assert.deepEqual(allow['ipeds-105668'].domains,['maricopa.edu']);assert.match(allow['ipeds-105668'].basis,/riosalado\.catalog\.maricopa\.edu/);assert.deepEqual(allow['ipeds-445027'].domains,['aiuniv.edu']);
   const e=(await json('content/rankings/transfer-limits/transfer-limits.json')).entries.find(x=>x.schoolId==='ipeds-445027');
   assert.equal(new URL(e.source.url).hostname,'smartcatalogiq.aiuniv.edu');assert.equal(e.source.sourceType,'catalog');
 });
