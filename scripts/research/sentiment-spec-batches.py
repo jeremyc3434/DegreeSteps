@@ -122,3 +122,82 @@ school('excelsior',[
   (D+'Excelsior-Bachelor%E2%80%99s-LA','Excelsior is my second choice; TESU wins this one...'),
   (D+'Computer-Science-in-EU','Does the TESU BACS finally have a viable challenger?')]),
 ])
+
+# ---- batch 2 ----
+L=R+'LibertyUniversity/comments/'
+school('liberty',[
+ (L+'fohv5c/lus_administration_reputation_effect_anyone_in/','LUs administration reputation effect anyone in job search?','2020-03-25'),
+ (L+'enwje8/employers_perception_of_lu_and_luo/','Employer\'s Perception of LU and LUO','2020-01-13'),
+ (L+'yrrvx4/what_is_your_opinion_of_liberty/','What is Your Opinion of Liberty?','2022-11-11'),
+ (L+'1663wcp/lu_reputation/','LU Reputation','2023-08-31'),
+ (L+'i483cc/students_and_grads_how_has_a_liberty_degree/','Students and Grads: How has a Liberty Degree treated you in the real word?','2020-08-05'),
+],[
+ ('Many say experience matters more than the school name','mixed','Graduates in several threads say employers mostly look for the degree and experience, and that most employers do not know or care much where it came from.',[
+  (L+'fohv5c/lus_administration_reputation_effect_anyone_in/','At the end of the day, your work performance and experience eventually trumps your education in my opinion.'),
+  (L+'i483cc/students_and_grads_how_has_a_liberty_degree/','It has not been limiting in any way. Most employers really value experience anyway.'),
+  (L+'1663wcp/lu_reputation/','An accredited degree is just that: an accredited degree.')]),
+ ('Some report the school name has been a barrier','concern','Other graduates say the school name has come up in interviews or affected a job search, mostly depending on the region or field, and that grad school or academia may be harder.',[
+  (L+'i483cc/students_and_grads_how_has_a_liberty_degree/','I put it far down on my resume. It has come up in job interviews especially when the company is located in Virginia.'),
+  (L+'yrrvx4/what_is_your_opinion_of_liberty/','I heavily suspect it\'s because of the stigma that comes with going here.'),
+  (L+'enwje8/employers_perception_of_lu_and_luo/','It will absolutely be a disadvantage if you’re going into academia or want to do a grad program')]),
+])
+
+S=R+'SNHU/comments/'
+school('snhu',[
+ (S+'n98nud/is_online_snhu_worth_it_officially_an_alumni/','Is online SNHU worth it? (Officially an Alumni)','2021-05-10'),
+ (S+'1b5pb64/accounting_graduates_was_it_worth_it/','Accounting graduates. Was it worth it?','2024-03-03'),
+ (S+'1cb83ge/jobs_after_school/','Jobs after school','2024-04-23'),
+ (S+'1fvnt4d/for_those_doubting_the_validity_of_a_snhu_degree/','For those doubting the validity of a SNHU degree',''),
+],[
+ ('Graduates report jobs and say the degree was accepted','praise','Graduates describe finding jobs after the degree and say employers treated it as a normal bachelor’s.',[
+  (S+'1b5pb64/accounting_graduates_was_it_worth_it/','SNHU prepared me to do my job well.'),
+  (S+'1cb83ge/jobs_after_school/','I got a full time remote job on a software development team based on my GPA at SNHU.'),
+  (S+'1fvnt4d/for_those_doubting_the_validity_of_a_snhu_degree/','They did ask me if I had a bachelor’s degree, but did not once ask where it came from.')]),
+ ('Flexible, but a lot of work','mixed','Students describe a flexible schedule with two classes at a time, and also a heavy weekly workload for people with jobs and families.',[
+  (S+'n98nud/is_online_snhu_worth_it_officially_an_alumni/','As long as you set time aside, whether it\'s a couple of hours every day or just all day Saturday or Sunday, you can make it work.'),
+  (S+'1fvnt4d/for_those_doubting_the_validity_of_a_snhu_degree/','It felt like absolute hell at times while I was going through it- as a full-time IT worker solo parenting my two young kids.')]),
+ ('Results depend on field experience','mixed','Students say the degree helped most when paired with work in the field, and one student without field experience could not get interviews.',[
+  (S+'1b5pb64/accounting_graduates_was_it_worth_it/','I think this program would be more beneficial to people already working in a related job role or already working in the industry'),
+  (S+'1fvnt4d/for_those_doubting_the_validity_of_a_snhu_degree/','I already had a job working in tech, but my boss pulled me aside one day and told me not having a bachelor’s degree could limit the type of projects available to me despite my skill sets.')]),
+])
+
+U=R+'UoPeople/comments/'
+school('ipeds-488846',[
+ (U+'1jzsj1o/is_university_of_the_people_a_good_choice_looking/','Is University of the People a good choice? Looking for honest feedback','2025-04-15'),
+ (U+'1khvlhp/is_university_of_the_people_legit_and_worth_it/','Is University of the People legit and worth it? (want to start next term)','2025-05-08'),
+ (U+'1cmv4a3/overall_experience_with_uopeople_mba/','Overall experience with UoPeople MBA','2024-05-08'),
+],[
+ ('Valued for very low cost','praise','Students call it worthwhile for the cost and say the per-course assessment fee is small compared with other colleges.',[
+  (U+'1jzsj1o/is_university_of_the_people_a_good_choice_looking/','It is tuition free, but you will pay a $140 assessment fee per course at the end of each.'),
+  (U+'1khvlhp/is_university_of_the_people_legit_and_worth_it/','I\'m taking two classes and it\'s very manageable for me personally.'),
+  (U+'1cmv4a3/overall_experience_with_uopeople_mba/','Overall for the cost I love it.')]),
+ ('Mostly self-directed, with limited instructor support','concern','Several students say the program is largely self-study with little instructor contact, including one master’s student.',[
+  (U+'1jzsj1o/is_university_of_the_people_a_good_choice_looking/','The support from instructors is minimal at best, if not non-existent.'),
+  (U+'1cmv4a3/overall_experience_with_uopeople_mba/','I see it as an alternative to self-study, one that provides structure and due dates.')]),
+ ('Weekly deadlines and writing do not suit everyone','mixed','Students mention weekly deadlines and regular writing, which suited some and not others.',[
+  (U+'1jzsj1o/is_university_of_the_people_a_good_choice_looking/','They have hard deadlines every week, they don\'t accept late work'),
+  (U+'1khvlhp/is_university_of_the_people_legit_and_worth_it/','Especially with all the writing you have to turn in every week.')]),
+])
+
+M=R+'UMGC/comments/'
+school('umgc',[
+ (M+'13av02s/is_it_difficult_to_find_employment_after/','Is it difficult to find employment after graduating from UMGC, especially considering how it is an online school?','2023-05-08'),
+ (M+'ol4iqw/umgc_review/','UMGC Review','2021-07-15'),
+ (M+'lljjlp/is_umgc_worth_it/','Is UMGC worth it?','2021-02-17'),
+ (R+'cscareerquestions/comments/clkxbr/umuc_umgcs_reputation_in_cs/','UMUC / UMGC\'s reputation in CS','2019-08-03'),
+ (M+'1moj91b/honest_question/','Honest Question','2025-08-12'),
+],[
+ ('Graduates say experience matters more than the school name','mixed','Alumni who found jobs credit internships and work experience, and several say employers mostly need to see the degree.',[
+  (M+'13av02s/is_it_difficult_to_find_employment_after/','It\'s your experiences that makes up most of your resume.'),
+  (M+'ol4iqw/umgc_review/','I had about 2 internships experience using my UMGC degree on my resume before I graduated so those experiences helped me out.'),
+  (M+'1moj91b/honest_question/','I think a lot of people overestimate how much it matters where the degree comes from for most jobs.')]),
+ ('Seen as a fit for government and military-to-civilian careers','praise','Commenters say many people in government and contractor jobs hold UMGC degrees, and that it clears the degree requirement.',[
+  (M+'1moj91b/honest_question/','The school has secured its spot in the military to civilian pipeline.'),
+  (M+'lljjlp/is_umgc_worth_it/','Will it check that diploma box to get you to the interview? You betcha.')]),
+ ('Some say employers view online or less selective schools differently','concern','A few commenters say some employers see online degrees or UMGC as less competitive than other Maryland schools, while noting the online format is often not visible on a resume.',[
+  (M+'ol4iqw/umgc_review/','Of course, UMD is a more reputable school in a lot of employers eyes but it really depends on what you do with your degree and your past experiences.'),
+  (R+'cscareerquestions/comments/clkxbr/umuc_umgcs_reputation_in_cs/','So I would say there is a bit of discrimination against online degrees as they are looked as less than degrees from brick and mortar schools')]),
+ ('Career support experiences differ','mixed','One graduate called career, alumni and mentorship services weak; another found advisors helpful with resume feedback.',[
+  (M+'13av02s/is_it_difficult_to_find_employment_after/','Alumni Services, Career Services, and the Mentorship programs are all pretty weak.'),
+  (M+'ol4iqw/umgc_review/','the advisors were really helpful with my resume feedback and career search.')]),
+])
