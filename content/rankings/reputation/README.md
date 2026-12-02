@@ -28,6 +28,10 @@ found in those sources, not that none exists.
 - **For every college:** the Department of Education DAPIP accreditation-actions export, the 46 Federal Student Aid heightened
   cash monitoring lists (March 2015 to June 2026), a CFPB enforcement search by name and parent company, *Sweet v. Cardona*
   Exhibit C, and the Federal Student Aid borrower-defense announcements.
+- **For colleges added in December 2026 (and Sullivan University, corrected by the same check):** the institutional accreditor's own public
+  list of colleges on warning, probation, notice or show cause (SACSCOC roll, NECHE, HLC, MSCHE and WSCUC pages), because the Department's
+  export can lag and labels some SACSCOC and NECHE warnings “Heightened Monitoring or Focused Review.” Backlog: run the same read for the
+  other colleges.
 - **For for-profit colleges and large online colleges:** targeted searches for FTC, state attorney general, Department of Education
   fine and court records.
 
