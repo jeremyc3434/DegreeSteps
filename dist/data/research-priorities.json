@@ -1,28 +1,28 @@
 {
   "schemaRevision": "research-priorities-v1",
-  "revision": "research-priorities-v1:edcf51f21f67e718607160f59f802029d8450efa1d27aa340e8a7d2ea531c8c6",
+  "revision": "research-priorities-v1:06254b398cf1b5046f761fa6ecca2d0ab683b76b7d449a00434eed2effca4d02",
   "asOf": "2026-12-01",
   "inputFingerprints": {
     "inventory": "5641a61bc3ad2f827256cb7c64f05d9e91e5d46720938a1033ab2eb1800c60b4",
-    "models": "af1f91abb9d938ef139f830bd16accb8e47c05a04a22a91b14ba2a88bc0a07a2",
+    "models": "46e62e539c9166cb3b5cd533d85cc868086cf2fca17384677f84a1c6e2e17a8c",
     "pathways": "724ccdc082fc8c4659451d1e3e3c7b85df95e4c1a026e50bad5c7d87c8a6e1f2",
     "programCatalog": "85ee4459fcf96c73e6ac8f900e9aa0dba8e80b89150b8d9811fdf12577d38d9a",
-    "providerCoverage": "9b3be2aa7ffac61799413dcc5f3660b5b66c0901aa0906db3d2adc13a82ac8fb",
+    "providerCoverage": "f614cd65dd5575386d0f9e90d7f5f1dcfa8f77b62d16fd02f12cfc79f235d189",
     "providerDiscovery": "3071f4db1055a48686b22f38dc16872f870026bb93941c5f8486214298eda90c",
-    "quality": "fb0c66ab708135fffd6dd4062d859fcf3f6220384ab6b77483dba17f8ef8d9cd",
-    "registry": "37abfab905f03946d0b8c40c131784e5c3aeba3bcf8ce12f7ad8f228cf4c1869",
+    "quality": "25e3a4757a0b996a0026740b62d4d3e320425c6e87b0a0a679eae6a00c266eca",
+    "registry": "867b639c88955b25da8be728fa4d465bbe83ee3e815130d6a988ee4d1c42c36c",
     "schoolInsights": "f83f297787c7aec71b0375a21451e3c1b13006b7727a5365e570dc92fcf0ca85",
     "tesuExamReview": "5d9b52d81bbe4375dc9d1ad7acd2e8d1c00bf62e59b79bd4a303cbaf2505fb0e",
     "umpiPrimaryReview": "c2345e5b07e6db37f4876b2c17180e9a220aff6676f31b5dbebc99c2baaf184c"
   },
-  "academicRegistryRevision": "academic-v1:6d9442d9d32847e565e61134722fe951cf68fae79c0b231ba5419e032ab05146",
+  "academicRegistryRevision": "academic-v1:8e4b879511ad530e89e4185cb4d6428ba4d3c6dde0bd607ca65d43358c5defe1",
   "scope": "Cross-school research prioritization from the existing directory, exact model registry, recorded publication checks and sourced policy channels. This static backlog does not publish a degree map, grant student credit, establish popularity or start a research job.",
   "summary": {
-    "schools": 28,
-    "programs": 1787,
+    "schools": 29,
+    "programs": 1788,
     "directoryPrograms": 1634,
-    "modelPrograms": 185,
-    "availableTemplates": 179,
+    "modelPrograms": 186,
+    "availableTemplates": 180,
     "publicationReady": 59,
     "unmappedPrograms": 1589,
     "inventoryCandidates": 95,
@@ -70,8 +70,8 @@
       "label": "Finish review of existing models",
       "reason": "A degree model exists but has not passed the publication review. Resolve its actual findings rather than start another outline.",
       "order": 3,
-      "schoolCount": 9,
-      "programCount": 114,
+      "schoolCount": 10,
+      "programCount": 115,
       "inventoryCandidateCount": 0
     },
     {
@@ -3909,6 +3909,81 @@
         "privateStudentRecordsIncluded": false,
         "runtimeAiCalls": 0
       }
+    },
+    {
+      "id": "university-of-arizona-global-campus",
+      "name": "University of Arizona Global Campus",
+      "sourceStatus": "existing-catalog-or-model",
+      "deliveryModes": [
+        "online"
+      ],
+      "paceModels": [
+        "course-term"
+      ],
+      "transferEvidence": {
+        "institutional": {
+          "status": "not-verified",
+          "reportedStatus": "not-verified",
+          "reportedMaximumCredits": null,
+          "maximumCredits": null,
+          "unit": null,
+          "sourceUrl": null,
+          "notes": "",
+          "scope": "Reported school-level policy; exact degree, catalog, format and source applicability require review."
+        },
+        "ace": {
+          "status": "not-verified",
+          "reportedStatus": "not-verified",
+          "reportedMaximumCredits": null,
+          "maximumCredits": null,
+          "unit": null,
+          "sourceUrl": null,
+          "notes": "",
+          "scope": "Reported school-level policy; exact degree, catalog, format and source applicability require review."
+        },
+        "nccrs": {
+          "status": "not-verified",
+          "reportedStatus": "not-verified",
+          "reportedMaximumCredits": null,
+          "maximumCredits": null,
+          "unit": null,
+          "sourceUrl": null,
+          "notes": "",
+          "scope": "Reported school-level policy; exact degree, catalog, format and source applicability require review."
+        },
+        "graduate": {
+          "status": "not-verified",
+          "reportedStatus": "not-verified",
+          "reportedMaximumCredits": null,
+          "maximumCredits": null,
+          "unit": null,
+          "sourceUrl": null,
+          "notes": "",
+          "scope": "Reported school-level policy; exact degree, catalog, format and source applicability require review."
+        }
+      },
+      "profileTransferSummary": null,
+      "evidenceUrls": [],
+      "programIds": [
+        "uagc-ba-business-administration"
+      ],
+      "coverage": {
+        "directoryPrograms": 0,
+        "programCount": 1,
+        "models": 1,
+        "availableTemplates": 1,
+        "publicationReady": 0,
+        "unmappedPrograms": 0,
+        "needsResearchPrograms": 1
+      },
+      "groupId": "existing-model-review",
+      "nextActions": [
+        {
+          "id": "resolve-existing-models",
+          "label": "Resolve remaining evidence and publication findings in 1 modeled program entries.",
+          "kind": "resolve-existing-models"
+        }
+      ]
     },
     {
       "id": "university-of-maryland-global-campus",
@@ -30049,6 +30124,97 @@
         {
           "id": "resolve-model-findings",
           "label": "Resolve this model’s recorded publication findings: conditional-award, unresolved-research.",
+          "kind": "resolve-model-findings"
+        }
+      ],
+      "limitsAreNotCoursePlacements": true
+    },
+    {
+      "id": "uagc-ba-business-administration",
+      "parentId": null,
+      "schoolId": "university-of-arizona-global-campus",
+      "title": "Bachelor of Arts in Business Administration",
+      "level": "bachelor",
+      "catalog": "University of Arizona Global Campus 2026–2027 Academic Catalog",
+      "modalities": [
+        "online"
+      ],
+      "sourceStatus": "existing-degree-model",
+      "coverageStatus": "available-proposed-template",
+      "groupId": "existing-model-review",
+      "modelId": "curriculum-uagc-ba-business-administration",
+      "availableTemplate": true,
+      "publicationReady": false,
+      "publicationReasonCodes": [
+        "open-course-choice"
+      ],
+      "programPolicy": {
+        "scope": "Exact degree model only; not a school-wide acceptance claim.",
+        "degreeQuantity": 120,
+        "unit": "semester",
+        "totalTransferMaximum": 90,
+        "alternativeCreditMaximum": null,
+        "totalLimitSourceUrls": [
+          "https://uagcmedia.static.arizona.edu/Catalog/2026-2027_UAGC_Academic_Catalog.pdf#pages=83-85,107-108,132-133,141-142,215&columns=2"
+        ],
+        "alternativeLimitSourceUrls": []
+      },
+      "evidenceUrls": [
+        "https://cdn2.sophia.org/spcc_courses/263/syllabus_pdf/cc5238219db5a8116938ff45dcec4978.pdf",
+        "https://cdn2.sophia.org/spcc_courses/266/syllabus_pdf/1024f60d257da0d5a876eec56516600b.pdf",
+        "https://cdn2.sophia.org/spcc_courses/267/syllabus_pdf/602ea557335a1b602722effbc692628a.pdf",
+        "https://cdn2.sophia.org/spcc_courses/270/syllabus_pdf/88a60251b597479a35a6ea5a8cc5e005.pdf",
+        "https://cdn2.sophia.org/spcc_courses/273/syllabus_pdf/e47f444981caa9b38d0fa04061ad5ea1.pdf",
+        "https://cdn2.sophia.org/spcc_courses/283/syllabus_pdf/5845534b35f4ff8e1b521c0dbee6143d.pdf",
+        "https://cdn2.sophia.org/spcc_courses/289/syllabus_pdf/65e53b85a6f63e6e17f38692cdca063d.pdf",
+        "https://cdn2.sophia.org/spcc_courses/294/syllabus_pdf/894b07fa5579ca85384628f65e21e136.pdf",
+        "https://cdn2.sophia.org/spcc_courses/295/syllabus_pdf/b885384fd1fca0a56e76b2f0065cde6a.pdf",
+        "https://cdn2.sophia.org/spcc_courses/304/syllabus_pdf/2f6d8ec75f264abcf395d416b21a5bb0.pdf",
+        "https://cdn2.sophia.org/spcc_courses/312/syllabus_pdf/10ada4557389a58f37cbe0bc64ec9dbb.pdf",
+        "https://cdn2.sophia.org/spcc_courses/321/syllabus_pdf/59dc0dc2010795cc5c60abb424d98053.pdf",
+        "https://cdn2.sophia.org/spcc_courses/347/syllabus_pdf/4d60798f81f5bbbfd5d9f3eea0205ac9.pdf",
+        "https://cdn2.sophia.org/spcc_courses/360/syllabus_pdf/6b61edd10d803b8636c326958612952e.pdf",
+        "https://cdn2.sophia.org/spcc_courses/362/syllabus_pdf/2b6d8d5b16810ac0394e4e3882ae9ec0.pdf",
+        "https://cdn2.sophia.org/spcc_courses/371/syllabus_pdf/b3c167afe478bfd26406918cf802904a.pdf",
+        "https://uagc.sophia.org/",
+        "https://uagcmedia.static.arizona.edu/Catalog/2026-2027_UAGC_Academic_Catalog.pdf",
+        "https://uagcmedia.static.arizona.edu/Catalog/2026-2027_UAGC_Academic_Catalog.pdf#pages=215,218-220,225-226,234,240,243,245,248,250,256-257,260-262,270-272,279-281&columns=2",
+        "https://uagcmedia.static.arizona.edu/Catalog/2026-2027_UAGC_Academic_Catalog.pdf#pages=52,64,92&columns=2",
+        "https://uagcmedia.static.arizona.edu/Catalog/2026-2027_UAGC_Academic_Catalog.pdf#pages=83-85,107-108,132-133,141-142,215&columns=2",
+        "https://uagcmedia.static.arizona.edu/Transfer_Guides/Sophia_Learning_Transfer_Guide.pdf",
+        "https://wgucollegeofbusiness.sophia.org/",
+        "https://wgucollegeofbusiness.sophia.org/online-courses/business-law-3",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=3c12d02f-fa71-f011-bec3-002248094d08&oid=76099b28-9016-e811-810f-5065f38bf0e1&org=SOPHIA+Learning%2C+LLC",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=447a204a-f9c4-ee11-9079-00224805fa3a&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=897fa92d-849e-ee11-be37-00224805fa3a&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=90281669-d25b-ee11-be6f-00224805fa3a&oid=76099b28-9016-e811-810f-5065f38bf0e1&org=SOPHIA+Learning%2C+LLC",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=fcba050f-f137-f011-8c4e-002248094d08&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=ff2dbbd7-e1be-ef11-b8e9-6045bd043849&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2C+LLC&cid=00952ba0-0a23-f111-8341-000d3a3063b4&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Organization.aspx?k=SOPH-0015",
+        "https://www.acenet.edu/National-Guide/Pages/Organization.aspx?oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.sophia.org/online-courses/business/business-data-analytics/",
+        "https://www.sophia.org/online-courses/business/business-law/",
+        "https://www.sophia.org/online-courses/business/human-resource-management/",
+        "https://www.sophia.org/online-courses/business/managerial-accounting/",
+        "https://www.sophia.org/online-courses/business/operations-management/",
+        "https://www.sophia.org/online-courses/business/organizational-behavior/",
+        "https://www.sophia.org/online-courses/business/principles-of-finance/",
+        "https://www.sophia.org/online-courses/business/principles-of-marketing/",
+        "https://www.sophia.org/online-courses/humanities/ancient-greek-philosophers/",
+        "https://www.sophia.org/online-courses/humanities/art-history-i/",
+        "https://www.sophia.org/online-courses/humanities/art-history-ii/",
+        "https://www.sophia.org/online-courses/humanities/critical-thinking/"
+      ],
+      "nextActions": [
+        {
+          "id": "map-transfer-options",
+          "label": "Map eligible original courses to named requirements; apply source caps, residency, major and upper-level rules.",
+          "kind": "map-transfer-options"
+        },
+        {
+          "id": "resolve-model-findings",
+          "label": "Resolve this model’s recorded publication findings: open-course-choice.",
           "kind": "resolve-model-findings"
         }
       ],
@@ -115788,8 +115954,8 @@
   },
   "providerCoverage": {
     "schemaRevision": "provider-coverage-v1",
-    "revision": "provider-coverage-v1:18949b35f5d6aa60d304f0f00af527b229b7ad1514544f5d849718df0759ac69",
-    "registryRevision": "academic-v1:6d9442d9d32847e565e61134722fe951cf68fae79c0b231ba5419e032ab05146",
+    "revision": "provider-coverage-v1:08ee75a953b1800260360443114d649a8dbfc457187fa0029ca80d900dcf7284",
+    "registryRevision": "academic-v1:8e4b879511ad530e89e4185cb4d6428ba4d3c6dde0bd607ca65d43358c5defe1",
     "asOf": "2026-12-01",
     "privateStudentRecordsIncluded": false,
     "runtimeAiCalls": 0,
@@ -116697,17 +116863,17 @@
         "receivingClaims": {
           "institutionSourceBound": 522,
           "providerPublished": 412,
-          "unresolved": 285,
-          "total": 1219
+          "unresolved": 335,
+          "total": 1269
         },
         "placements": {
           "institutionSourceBound": 2190,
           "providerPublished": 2367,
-          "unresolved": 4157,
-          "total": 8714
+          "unresolved": 4402,
+          "total": 8959
         },
-        "modelsWithOptions": 175,
-        "modelsEnabledByDefault": 132,
+        "modelsWithOptions": 176,
+        "modelsEnabledByDefault": 133,
         "publicationReadyAlternativeModels": 51,
         "publicationReadyBaselineModels": 49,
         "assessment": {
@@ -117138,11 +117304,11 @@
     ],
     "inputFingerprints": {
       "directory": "2537d14d77e9798c4f49734feba1633f017f4f08acc5ce42eb96cbfbeed16a94",
-      "courseCatalogs": "b259a7e9943334c59646451304858ef121666644b50742eecb337a0ee4e6205e",
-      "models": "4b34cf68fc40e3bdb4771c8292c620fad518a09b08bad310b3851f2c4d0c8b98",
-      "publication": "69023512db66cbeec0ce4b83a5862011bc07155bf3873963300867418933bec6",
-      "baselines": "3a99ac3341600954718a94cfb473305646045f76cbebbdd1b31383c36add6c85",
-      "rates": "70e466ef82f2fb7719e3c8cbb9c9727db358c3864355a39d85806a8afe10c1db",
+      "courseCatalogs": "e797485e60ec7a7c0b174c5473d95f98a10f80b378369e93e55a2a7477ebb35a",
+      "models": "80befc4e6c88c63575540fa8ccb0eaa8e0a2a6b03e2dc63f45252d68ee0f84d5",
+      "publication": "aa29f08d871d0a35f6927a37a6e5968eedbb5c6bc29b2102a2b7a4ff8bee6ca0",
+      "baselines": "75cd0e61303dda81acc56d94187abafaae587611088dccd4322b0c5b86efaf95",
+      "rates": "667887543a641ef22f399684d370d371c587ade4394007f29272d9883575b7ff",
       "assessment": "ac14cdc8e258aee79b3a9caca92b79109590e8ac81283dc9cf5646bc4d6995c6"
     }
   }
