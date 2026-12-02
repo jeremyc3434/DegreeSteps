@@ -1376,6 +1376,77 @@
      "quote": "Every candidate for an undergraduate degree is required to earn a minimum of 30 credit hours in resident credit courses at ASU."
     }
    ]
+  },
+  {
+   "schoolId": "ipeds-105330",
+   "source": {
+    "id": "nau-catalog-2026-27-university-requirements",
+    "url": "https://catalog.nau.edu/Catalog/details?catalogYear=2627&plan=PHYBS",
+    "title": "Northern Arizona University 2026–2027 Academic Catalog — university requirements for a bachelor’s degree",
+    "capture": "content/source-captures/3ec6c038bac26bed.txt",
+    "sourceType": "catalog",
+    "edition": "NAU Academic Catalog 2026-2027 (university requirements shown on each bachelor’s plan page), accessed 2026-12-01",
+    "accessedOn": "2026-12-01",
+    "recheckBy": "2027-03-01",
+    "sha256": "3ec6c038bac26bedb93731b5eb6dbd26b2bef0472ae99977ce07f64da72d545f"
+   },
+   "checkedOn": "2026-12-01",
+   "limits": [
+    {
+     "id": "bachelor-residency",
+     "levels": [
+      "bachelor"
+     ],
+     "modalities": [
+      "online",
+      "campus",
+      "hybrid"
+     ],
+     "credits": 30,
+     "degreeCredits": 120,
+     "creditSystem": "semester",
+     "scored": false,
+     "state": "no-separate-limit-published",
+     "label": "No overall transfer cap on this page; at least 30 of 120 units must be taken through NAU",
+     "quote": "At least 30 units of coursework taken through Northern Arizona University, of which at least 18 must be upper-division courses (300-level or above).",
+     "basis": "Credit by exam and transfer coursework do not count toward the 30 units."
+    }
+   ]
+  },
+  {
+   "schoolId": "ipeds-487320",
+   "source": {
+    "id": "tstc-catalog-2026-27-residency",
+    "url": "https://www.tstc.edu/wp-content/uploads/2026/08/2026-2027-College-Catalog-Student-Handbook-Web.pdf#pages=1,88",
+    "title": "Texas State Technical College 2026–2027 Catalog & Student Handbook — residency for graduation",
+    "capture": "content/source-captures/e7e8c1da96f800ed.txt",
+    "sourceType": "catalog",
+    "edition": "TSTC 2026-2027 College Catalog & Student Handbook (PDF), accessed 2026-12-01",
+    "documentSha256": "7b3b56f6efcb1e7e4300102fe08f7076cf2396a234f0865cc2b1f346d93e7ef1",
+    "accessedOn": "2026-12-01",
+    "recheckBy": "2027-08-31",
+    "sha256": "e7e8c1da96f800ede24b124c033fba5097055c904e55e1d8f30f67d5224d0512"
+   },
+   "checkedOn": "2026-12-01",
+   "limits": [
+    {
+     "id": "associate-residency",
+     "levels": [
+      "associate"
+     ],
+     "modalities": [
+      "online",
+      "campus",
+      "hybrid"
+     ],
+     "percent": 25,
+     "creditSystem": "semester",
+     "scored": false,
+     "state": "no-separate-limit-published",
+     "label": "No overall transfer cap published; at least 25% of program credits must be earned at TSTC",
+     "quote": "At least 25% of the total required credit hours for your program must be earned directly at TSTC."
+    }
+   ]
   }
  ],
  "programQuoteOverrides": [
