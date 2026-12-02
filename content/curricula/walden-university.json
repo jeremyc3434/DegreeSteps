@@ -328,6 +328,51 @@
       "documentHashBasis": "sha256 of the captured page text"
     },
     {
+      "id": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+      "title": "Walden University Catalog 2025-2026 (February 2026): BS in Early Childhood Studies (Tempo Learning® only)",
+      "capture": "content/source-captures/9bacba4bfa22f815.txt",
+      "kind": "university",
+      "roles": [
+        "curriculum",
+        "policy"
+      ],
+      "checked": "2026-12-01",
+      "edition": "Walden University Catalog 2025-2026 (February 2026): “This document reflects the student catalog as of February 24, 2026.” Pages 175-183.",
+      "recheckBy": "2027-03-01",
+      "url": "https://academics.waldenu.edu/ld.php?content_id=84025776#pages=175-183",
+      "documentSha256": "7921d6a01e262020037e54f969425fa7d26f89b8c3de05a9a3508aa5d2ec3516"
+    },
+    {
+      "id": "walden-catalog-web-tempo-bsecs-general-education",
+      "title": "Walden University online catalog: Tempo Learning® BS in Early Childhood Studies required general-education courses",
+      "capture": "content/source-captures/8c4989f19d0d9890.txt",
+      "kind": "university",
+      "roles": [
+        "curriculum"
+      ],
+      "checked": "2026-12-01",
+      "edition": "Walden University online Student Catalog (current version), accessed 2026-12-01",
+      "recheckBy": "2027-03-01",
+      "url": "https://lgapi-us.libapps.com/widget_box.php?site_id=23915&widget_type=8&output_format=2&widget_title=Tempo+Learning%26amp%3Breg%3B+BS+in+Early+Childhood+Studies&widget_height=&widget_width=&widget_embed_type=1&guide_id=1282356&box_id=35054842&map_id=41248634&content_only=0&include_jquery=0&config_id=1759335909344",
+      "documentSha256": "8c4989f19d0d9890758fc0860f7bcd3c91b7b115ed501134d6f421727deb7d44",
+      "documentHashBasis": "sha256 of the captured page text"
+    },
+    {
+      "id": "walden-handbook-bsecs-transfer",
+      "title": "Walden University Student Handbook: BS in Early Childhood Studies transfer of credit",
+      "capture": "content/source-captures/f81302a2e2342dc7.txt",
+      "kind": "university",
+      "roles": [
+        "policy"
+      ],
+      "checked": "2026-12-01",
+      "edition": "Walden Student Handbook (web), accessed 2026-12-01",
+      "recheckBy": "2027-03-01",
+      "url": "https://lgapi-us.libapps.com/widget_box.php?site_id=23915&widget_type=8&output_format=2&widget_title=BS+in+Early+Childhood+Studies&widget_height=&widget_width=&widget_embed_type=1&guide_id=1282017&box_id=29813082&map_id=35077061&content_only=0&include_jquery=0&config_id=1773325907432&bs5_widget=0",
+      "documentSha256": "f81302a2e2342dc730035e41313a815f061a00bf48ce25f06131f8dce92b196e",
+      "documentHashBasis": "sha256 of the captured page text"
+    },
+    {
       "id": "sophia-soph-0079-current-offer",
       "kind": "provider",
       "title": "Sophia current Managerial Accounting offering and source semester credits",
@@ -9632,6 +9677,2323 @@
           "options": []
         }
       ]
+    },
+    {
+      "format": "Online",
+      "modalities": [
+        "online"
+      ],
+      "paceModel": "competency-subscription",
+      "id": "curriculum-walden-university-bs-early-childhood-studies-tempo",
+      "routeIds": [
+        "walden-university-bs-early-childhood-studies-tempo"
+      ],
+      "school": "Walden University",
+      "title": "BS in Early Childhood Studies (Tempo Learning®)",
+      "level": "bachelor",
+      "catalog": "Walden University Catalog 2025-2026 (February 2026)",
+      "totalCredits": 180,
+      "creditSystem": "quarter",
+      "externalMaxCredits": 135,
+      "catalogYear": "2025-2026",
+      "catalogIdentity": {
+        "kind": "reviewed-current-catalog",
+        "label": "Walden University Catalog 2025-2026 (February 2026), Tempo Learning® Curriculum",
+        "sourceUrl": "https://academics.waldenu.edu/ld.php?content_id=84025776",
+        "checkedOn": "2026-12-01"
+      },
+      "defaultProviders": [
+        "Sophia"
+      ],
+      "institutionMinCredits": 45,
+      "upperMinCredits": 60,
+      "majorMinInstitutionCredits": 0,
+      "upperGroupMinimums": [
+        {
+          "groups": [
+            "electives",
+            "electives-upper"
+          ],
+          "credits": 5
+        }
+      ],
+      "policyEvidence": {
+        "externalMaxCredits": {
+          "value": 135,
+          "creditSystem": "quarter",
+          "sourceIds": [
+            "walden-handbook-bsecs-transfer",
+            "walden-handbook-transfer-maximum"
+          ],
+          "quotes": [
+            {
+              "sourceId": "walden-handbook-bsecs-transfer",
+              "text": "A maximum of 135 quarter credits may be transferred."
+            },
+            {
+              "sourceId": "walden-handbook-transfer-maximum",
+              "text": "Undergraduate Students : A maximum of 135 quarter credits may be transferred into a Walden program."
+            }
+          ],
+          "scope": "Up to 135 of 180 quarter credits in transfer (Virginia residents: at least 55 credits at Walden). The handbook entry is for the BS in Early Childhood Studies, which is offered only in Tempo Learning®."
+        },
+        "institutionMinCredits": {
+          "value": 45,
+          "creditSystem": "quarter",
+          "sourceIds": [
+            "walden-handbook-bsecs-transfer"
+          ],
+          "quotes": [
+            {
+              "sourceId": "walden-handbook-bsecs-transfer",
+              "text": "Students must earn at least 45 credits at Walden."
+            }
+          ],
+          "scope": "At least 45 quarter credits at Walden."
+        },
+        "upperMinCredits": {
+          "value": 60,
+          "creditSystem": "quarter",
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education",
+            "walden-catalog-2025-26-feb-2026-tempo-bsecs"
+          ],
+          "quotes": [
+            {
+              "sourceId": "walden-catalog-web-tempo-general-education",
+              "text": "A minimum of 60 quarter credits* must be completed at the 3000 or 4000 level in order to meet program requirements."
+            },
+            {
+              "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+              "text": "A minimum of 60 quarter credits must be completed at the 3000 or 4000 level in order to meet program requirements."
+            },
+            {
+              "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+              "text": "At least one course (5 elective credits) must be at the 3000–4000 level."
+            }
+          ],
+          "scope": "60 quarter credits at the 3000/4000 level, including at least one 5-credit elective at the 3000–4000 level. Sophia credit is not counted toward them in this plan."
+        },
+        "alternativeMaxCredits": {
+          "value": null,
+          "status": "no-separate-limit-published",
+          "sourceIds": [
+            "walden-oda-alternative-credit-sign-up",
+            "walden-handbook-bsecs-transfer"
+          ],
+          "quotes": [
+            {
+              "sourceId": "walden-oda-alternative-credit-sign-up",
+              "text": "Please note: the maximum allowable transfer of credit into an undergraduate program is 135 quarter credits."
+            },
+            {
+              "sourceId": "walden-handbook-bsecs-transfer",
+              "text": "A maximum of 135 quarter credits may be transferred."
+            }
+          ],
+          "checkedOn": "2026-12-01",
+          "scope": "Walden’s alternative-credit sign-up page applies the same 135-quarter-credit undergraduate maximum; no separate limit for Sophia or other alternative credit is published."
+        }
+      },
+      "pricing": {
+        "model": "subscription",
+        "amount": 1650,
+        "currency": "USD",
+        "period": "3 months",
+        "fees": [
+          {
+            "id": "program-fee",
+            "label": "Program fee",
+            "amount": 185,
+            "per": "subscription period",
+            "currency": "USD"
+          }
+        ],
+        "sourceIds": [
+          "walden-handbook-tempo-tuition",
+          "walden-handbook-program-fees"
+        ],
+        "sourceUrl": "https://academics.waldenu.edu/handbook/tuition/tempo",
+        "checkedOn": "2026-12-01",
+        "quotes": [
+          {
+            "sourceId": "walden-handbook-tempo-tuition",
+            "text": "Walden's Tempo Learning® programs follow a subscription-based pricing format. Students are billed a flat-rate for each 3-month subscription term."
+          },
+          {
+            "sourceId": "walden-handbook-tempo-tuition",
+            "text": "BS in Early Childhood Studies Tuition rates effective on or after March 1, 2027 $1,700 per 3-Month Subscription Period Tuition rates effective before March 1, 2027 $1,650 per 3-Month Subscription Period"
+          },
+          {
+            "sourceId": "walden-handbook-tempo-tuition",
+            "text": "Walden University does not use a cost per credit hour calculation in the Tempo program to determine tuition charges."
+          },
+          {
+            "sourceId": "walden-handbook-program-fees",
+            "text": "Program fee effective before March 1, 2027 $185 per Subscription Period Program Fee"
+          },
+          {
+            "sourceId": "walden-handbook-program-fees",
+            "text": "Program fee effective on or after March 1, 2027 $190 per Subscription Period Program Fee"
+          }
+        ],
+        "notes": [
+          "$1,650 per 3-month subscription period is the published Tempo BS in Early Childhood Studies tuition before March 1, 2027, plus a $185 program fee each subscription period. The handbook lists $1,700 and a $190 fee on or after March 1, 2027.",
+          "The number of paid subscription periods is the student’s own scenario input; Walden does not price Tempo per credit."
+        ],
+        "exclusions": [
+          "Books, resources and any other fees not named on the handbook pages are not included.",
+          "Outside-provider subscriptions are estimated separately.",
+          "Scholarships and employer aid are not applied."
+        ]
+      },
+      "learningFormat": "Tempo Learning®",
+      "competencyBased": true,
+      "selfPaced": true,
+      "pacePolicy": {
+        "subscriptionMonths": 3,
+        "sourceIds": [
+          "walden-handbook-tempo-tuition",
+          "walden-catalog-2025-26-feb-2026-tempo-bsecs"
+        ],
+        "basis": "Self-paced, competency-based Tempo Learning® progression billed in 3-month subscription periods. This is a format opportunity: Walden publishes no completion time, and the number of subscription periods depends on the student."
+      },
+      "paceSourceUrl": "https://academics.waldenu.edu/handbook/tuition/tempo",
+      "policySourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+        "walden-catalog-web-tempo-general-education",
+        "walden-handbook-bsecs-transfer",
+        "walden-handbook-transfer-maximum",
+        "walden-oda-alternative-credit-sign-up"
+      ],
+      "coverage": "complete",
+      "completeExecutablePathway": false,
+      "coverageLabel": "Complete 180-quarter-credit Tempo Learning® BS in Early Childhood Studies ledger from the Walden 2025-2026 catalog (February 2026) and the current Tempo general-education page, with outside options only from Walden’s Office of Degree Acceleration Sophia list.",
+      "curriculumSections": [
+        {
+          "id": "general-education",
+          "title": "General Education courses (45 credits)",
+          "parentId": "general",
+          "requirementIds": [
+            "engl-1015s",
+            "gen-communication-2",
+            "gen-humanities-1",
+            "gen-humanities-2",
+            "gen-math-science-1",
+            "gen-math-science-2",
+            "gen-social-science-1",
+            "gen-social-science-2",
+            "gen-additional-1"
+          ],
+          "sourceId": "walden-catalog-web-tempo-general-education"
+        },
+        {
+          "id": "core",
+          "title": "Core Competencies (75 credits)",
+          "parentId": "major",
+          "requirementIds": [
+            "educ-1005tl",
+            "educ-1101tl",
+            "educ-1102tl",
+            "educ-2102tl",
+            "educ-2403tl",
+            "educ-3013tl",
+            "educ-3401tl",
+            "educ-3402tl",
+            "educ-3403tl",
+            "educ-3404tl",
+            "educ-4019tl",
+            "educ-4120tl",
+            "educ-4121tl",
+            "educ-4122tl"
+          ],
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs"
+        },
+        {
+          "id": "electives",
+          "title": "Electives (55 credits)",
+          "parentId": "elective",
+          "requirementIds": [
+            "electives-upper-1",
+            "electives-1",
+            "electives-2",
+            "electives-3",
+            "electives-4",
+            "electives-5",
+            "electives-6",
+            "electives-7",
+            "electives-8",
+            "electives-9",
+            "electives-10"
+          ],
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs"
+        },
+        {
+          "id": "capstone-competency",
+          "title": "Capstone Competencies (5 credits)",
+          "parentId": "major",
+          "requirementIds": [
+            "educ-4220tl"
+          ],
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs"
+        }
+      ],
+      "rulesNotes": [
+        "Credit units are quarter credits throughout. Walden’s Sophia list awards 5 quarter credits for a course it equates to a 5-credit Walden course; its 4.5-credit “Lower Level Elective Only” rows are not used.",
+        "Tempo Learning® is competency-based: students progress by passing competency assessments, and the degree is the same Walden degree as the course-based program. The self-paced format is an opportunity, not a predicted completion time.",
+        "Outside options come only from Walden’s Office of Degree Acceleration Sophia list, which Walden calls “the official list of courses that will transfer”, including rows Walden marks for Tempo students only. Walden’s Sophia list is shared by course-based and Tempo Learning® programs; confirm with your Tempo academic coach that each Sophia course applies to the named Tempo competency course before enrolling.",
+        "Sophia credit is not counted toward Walden’s 60 upper-level (3000/4000) credits in this plan, even where Walden’s list names a 3000-level course; ask Walden whether it counts.",
+        "The BS in Early Childhood Studies is offered only in Tempo Learning®. It does not lead to teacher licensure or certification (catalog note).",
+        "Walden’s handbook accepts no transfer credit for EDUC 1101, EDUC 3404, EDUC 4120, EDUC 4121 or EDUC 4220; their Tempo competency versions and the capstone are completed at Walden in this plan.",
+        "Walden’s Sophia list names EDUC 1102TL Early Childhood Development for Sophia’s Lifespan Development; that row stays conditional like every other.",
+        "General-education category credit from Sophia is applied only to general-education requirements here, not reused as elective credit.",
+        "Virginia residents must complete at least 55 credits through Walden (not modeled).",
+        "Cost is an estimate: $1,650 per 3-month subscription period plus the $185 program fee each period, times the number of periods you enter. Rates rise to $1,700 and $190 on or after March 1, 2027. Books and aid are not included."
+      ],
+      "unresolved": [],
+      "policyReview": [
+        {
+          "field": "alternativeMaxCredits",
+          "status": "resolved",
+          "resolution": "no-separate-limit-published",
+          "sourceIds": [
+            "walden-oda-alternative-credit-sign-up",
+            "walden-handbook-bsecs-transfer"
+          ],
+          "quotes": [
+            {
+              "sourceId": "walden-oda-alternative-credit-sign-up",
+              "text": "Please note: the maximum allowable transfer of credit into an undergraduate program is 135 quarter credits."
+            },
+            {
+              "sourceId": "walden-handbook-bsecs-transfer",
+              "text": "A maximum of 135 quarter credits may be transferred."
+            }
+          ],
+          "checkedOn": "2026-12-01",
+          "message": "Walden publishes one undergraduate transfer maximum, “135 quarter credits”, which its alternative-credit page applies to Sophia and other providers. No separate alternative-credit limit is published."
+        }
+      ],
+      "requirements": [
+        {
+          "category": "general",
+          "group": "general-education",
+          "upper": false,
+          "institutionalOnly": false,
+          "id": "engl-1015s",
+          "code": "ENGL 1015S",
+          "title": "English Composition (Tempo Learning®)",
+          "credits": 5,
+          "subgroup": "communication",
+          "areaRequirement": true,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education",
+            "walden-catalog-web-tempo-bsecs-general-education"
+          ],
+          "notes": "Required Communication course for Tempo Learning® programs (the general-education page says ENGL 1015S is required).",
+          "options": [
+            {
+              "id": "sophia-soph-0015-engl-1015s",
+              "provider": "Sophia",
+              "code": "SOPH-0015",
+              "title": "English Composition I",
+              "sourceCredits": 3,
+              "sourceCreditSystem": "semester",
+              "url": "https://www.sophia.org/online-courses/english-and-communication/english-composition-i/",
+              "aceId": "SOPH-0015",
+              "providerCourseCode": "ENG1001",
+              "codeAliases": [
+                "ENG1001"
+              ],
+              "sourceUpper": false,
+              "identitySourceIds": [
+                "shared-sophia--gcu-soph-0015-ace-2026-11-19",
+                "shared-sophia--gcu-soph-0015-provider-syllabus-2026-11-19"
+              ],
+              "sourceCreditStatus": "verified",
+              "sourceCreditVerification": {
+                "credits": 3,
+                "creditSystem": "semester",
+                "sourceIds": [
+                  "shared-sophia--gcu-soph-0015-ace-2026-11-19",
+                  "shared-sophia--gcu-soph-0015-provider-syllabus-2026-11-19"
+                ]
+              },
+              "sourceCreditBasis": "Exact original Sophia/ACE identity and semester quantity from independently reviewed provider or accreditor records; receiving-school mappings are excluded.",
+              "courseVersion": 4,
+              "recommendationStart": "2024-04-01",
+              "recommendationEnd": "2027-03-31",
+              "recommendationPeriodSourceIds": [
+                "shared-sophia--sophia-ace-composition-i-period-2026-11-19"
+              ],
+              "identityCheckedOn": "2026-11-19",
+              "identityReviewId": "gcu-sophia-review-2026-11-19",
+              "providerCoursePassingPercent": 70,
+              "credits": 5,
+              "creditSystem": "quarter",
+              "receivingCode": "ENGL 1015S",
+              "receivingTitle": "Composition for College: Principles of Reading and Writing",
+              "sourceIds": [
+                "walden-oda-sophia-list"
+              ],
+              "evidence": "conditional",
+              "evidenceType": "official-receiving-school-equivalency",
+              "creditOrigin": "alternative",
+              "sourceType": "alternative",
+              "mappingChecked": "2026-12-01",
+              "mappingReviewId": "walden-oda-sophia-list-tempo-bsecs-review-2026-12-01",
+              "conditions": [
+                "Walden applies alternative credit after it receives the official Sophia transcript and the Student Success Advisor processes it.",
+                "Walden asks students to confirm the exact Sophia course and the equivalent Walden course with their Student Success Advisor before signing up.",
+                "Walden’s Sophia list is shared by course-based and Tempo Learning® programs; confirm with your Tempo academic coach that the Sophia course applies to this Tempo competency course.",
+                "Walden’s list: students who have taken Discover the Writer in You should not enroll in English Composition I."
+              ],
+              "upper": false,
+              "receivingClassification": "Lower level (as counted in this plan)",
+              "sophiaListCode": "ENG1001",
+              "modality": "Tempo Learning®",
+              "placementBasis": "Walden’s Sophia list names ENGL 1015S for this Sophia course."
+            }
+          ]
+        },
+        {
+          "category": "general",
+          "group": "general-education",
+          "upper": false,
+          "institutionalOnly": false,
+          "id": "gen-communication-2",
+          "title": "Written and Oral Communications · second course",
+          "credits": 5,
+          "subgroup": "communication",
+          "areaRequirement": true,
+          "selectionRequired": true,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education",
+            "walden-oda-sophia-list"
+          ],
+          "notes": "The Tempo general-education page requires at least two Written and Oral Communications courses, one of them ENGL 1015S.",
+          "options": [
+            {
+              "id": "sophia-soph-0049-gen-communication-2",
+              "provider": "Sophia",
+              "code": "SOPH-0049",
+              "title": "Workplace Writing II",
+              "sourceCredits": 3,
+              "sourceCreditSystem": "semester",
+              "url": "https://www.sophia.org/online-courses/career-success/workplace-writing-ii/",
+              "credits": 5,
+              "creditSystem": "quarter",
+              "receivingCode": "ENGL 2002",
+              "receivingTitle": "Professional Writing for Successful Communication",
+              "sourceIds": [
+                "walden-oda-sophia-list"
+              ],
+              "evidence": "conditional",
+              "evidenceType": "official-receiving-school-equivalency",
+              "creditOrigin": "alternative",
+              "sourceType": "alternative",
+              "mappingChecked": "2026-12-01",
+              "mappingReviewId": "walden-oda-sophia-list-tempo-bsecs-review-2026-12-01",
+              "conditions": [
+                "Walden applies alternative credit after it receives the official Sophia transcript and the Student Success Advisor processes it.",
+                "Walden asks students to confirm the exact Sophia course and the equivalent Walden course with their Student Success Advisor before signing up.",
+                "Walden’s Sophia list is shared by course-based and Tempo Learning® programs; confirm with your Tempo academic coach that the Sophia course applies to this Tempo competency course."
+              ],
+              "upper": false,
+              "receivingClassification": "Lower level (as counted in this plan)",
+              "sophiaListCode": "ENG1020",
+              "modality": "Tempo Learning®",
+              "placementBasis": "Walden’s Sophia list names ENGL 2002 for this Sophia course."
+            },
+            {
+              "id": "university-comm-1008",
+              "provider": "University",
+              "code": "COMM 1008",
+              "title": "Communicating Within and Across Cultures",
+              "credits": 5,
+              "upper": false,
+              "creditSystem": "quarter",
+              "creditOrigin": "institutional",
+              "sourceIds": [
+                "walden-catalog-web-tempo-general-education"
+              ],
+              "evidence": "published"
+            },
+            {
+              "id": "university-comm-4001",
+              "provider": "University",
+              "code": "COMM 4001",
+              "title": "Intercultural Communication",
+              "credits": 5,
+              "upper": true,
+              "creditSystem": "quarter",
+              "creditOrigin": "institutional",
+              "sourceIds": [
+                "walden-catalog-web-tempo-general-education"
+              ],
+              "evidence": "published"
+            },
+            {
+              "id": "university-engl-2002",
+              "provider": "University",
+              "code": "ENGL 2002",
+              "title": "Professional Writing for Successful Communication",
+              "credits": 5,
+              "upper": false,
+              "creditSystem": "quarter",
+              "creditOrigin": "institutional",
+              "sourceIds": [
+                "walden-catalog-web-tempo-general-education"
+              ],
+              "evidence": "published"
+            }
+          ]
+        },
+        {
+          "category": "general",
+          "group": "general-education",
+          "upper": false,
+          "institutionalOnly": false,
+          "id": "gen-humanities-1",
+          "title": "Humanities · course 1 of 2",
+          "credits": 5,
+          "subgroup": "humanities",
+          "areaRequirement": true,
+          "selectionRequired": true,
+          "allocationOf": "gen-humanities",
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education",
+            "walden-oda-sophia-list"
+          ],
+          "notes": "At least two Humanities courses.",
+          "options": [
+            {
+              "id": "sophia-soph-0020-gen-humanities-1",
+              "provider": "Sophia",
+              "code": "SOPH-0020",
+              "title": "Introduction to Ethics",
+              "sourceCredits": 3,
+              "sourceCreditSystem": "semester",
+              "url": "https://www.sophia.org/online-courses/humanities/introduction-to-ethics/",
+              "credits": 5,
+              "creditSystem": "quarter",
+              "receivingCode": "PHIL 2001C",
+              "receivingTitle": "Ethics",
+              "sourceIds": [
+                "walden-oda-sophia-list"
+              ],
+              "evidence": "conditional",
+              "evidenceType": "official-receiving-school-equivalency",
+              "creditOrigin": "alternative",
+              "sourceType": "alternative",
+              "mappingChecked": "2026-12-01",
+              "mappingReviewId": "walden-oda-sophia-list-tempo-bsecs-review-2026-12-01",
+              "conditions": [
+                "Walden applies alternative credit after it receives the official Sophia transcript and the Student Success Advisor processes it.",
+                "Walden asks students to confirm the exact Sophia course and the equivalent Walden course with their Student Success Advisor before signing up.",
+                "Walden’s Sophia list is shared by course-based and Tempo Learning® programs; confirm with your Tempo academic coach that the Sophia course applies to this Tempo competency course."
+              ],
+              "upper": false,
+              "receivingClassification": "Lower level (as counted in this plan)",
+              "sophiaListCode": "PHIL1002",
+              "modality": "Tempo Learning®",
+              "placementBasis": "Walden’s Sophia list names PHIL 2001C for this Sophia course."
+            },
+            {
+              "id": "university-hmnt-3001c",
+              "provider": "University",
+              "code": "HMNT 3001C",
+              "title": "Modern Popular Culture",
+              "credits": 5,
+              "upper": true,
+              "creditSystem": "quarter",
+              "creditOrigin": "institutional",
+              "sourceIds": [
+                "walden-catalog-web-tempo-general-education"
+              ],
+              "evidence": "published"
+            },
+            {
+              "id": "university-phil-2001c",
+              "provider": "University",
+              "code": "PHIL 2001C",
+              "title": "Ethics",
+              "credits": 5,
+              "upper": false,
+              "creditSystem": "quarter",
+              "creditOrigin": "institutional",
+              "sourceIds": [
+                "walden-catalog-web-tempo-general-education"
+              ],
+              "evidence": "published"
+            }
+          ]
+        },
+        {
+          "category": "general",
+          "group": "general-education",
+          "upper": false,
+          "institutionalOnly": false,
+          "id": "gen-humanities-2",
+          "title": "Humanities · course 2 of 2",
+          "credits": 5,
+          "subgroup": "humanities",
+          "areaRequirement": true,
+          "selectionRequired": true,
+          "allocationOf": "gen-humanities",
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education",
+            "walden-oda-sophia-list"
+          ],
+          "notes": "At least two Humanities courses.",
+          "options": [
+            {
+              "id": "sophia-soph-0008-gen-humanities-2",
+              "provider": "Sophia",
+              "code": "SOPH-0008",
+              "title": "Approaches to Studying Religions",
+              "sourceCredits": 3,
+              "sourceCreditSystem": "semester",
+              "url": "https://www.sophia.org/online-courses/humanities/approaches-to-studying-religions/",
+              "credits": 5,
+              "creditSystem": "quarter",
+              "receivingTitle": "Arts and Humanities General Education (AHTR)",
+              "sourceIds": [
+                "walden-oda-sophia-list"
+              ],
+              "evidence": "conditional",
+              "evidenceType": "official-receiving-school-equivalency",
+              "creditOrigin": "alternative",
+              "sourceType": "alternative",
+              "mappingChecked": "2026-12-01",
+              "mappingReviewId": "walden-oda-sophia-list-tempo-bsecs-review-2026-12-01",
+              "conditions": [
+                "Walden applies alternative credit after it receives the official Sophia transcript and the Student Success Advisor processes it.",
+                "Walden asks students to confirm the exact Sophia course and the equivalent Walden course with their Student Success Advisor before signing up.",
+                "Walden’s Sophia list is shared by course-based and Tempo Learning® programs; confirm with your Tempo academic coach that the Sophia course applies to this Tempo competency course."
+              ],
+              "allocationType": "general-category",
+              "receivingCategory": "Arts and Humanities General Education (AHTR)",
+              "categoryPlacementReviewed": true,
+              "categoryPlacementReviewId": "walden-oda-sophia-list-tempo-bsecs-review-2026-12-01",
+              "receivingMapStatus": "published-institutional-category",
+              "mappingResearchClosed": true,
+              "degreePlacementEvidence": {
+                "modelId": "curriculum-walden-university-bs-early-childhood-studies-tempo",
+                "schoolName": "Walden University",
+                "programName": "BS in Early Childhood Studies (Tempo Learning®)",
+                "catalogYear": "2025-2026",
+                "modality": "online",
+                "requirementId": "gen-humanities-2",
+                "receivingCategory": "Arts and Humanities General Education (AHTR)",
+                "credits": 5,
+                "actualAllocatedCredits": 5,
+                "creditSystem": "quarter",
+                "placementType": "general-category",
+                "sourceIds": [
+                  "walden-catalog-web-tempo-general-education",
+                  "walden-oda-sophia-list"
+                ],
+                "scope": "The Tempo general-education areas apply to this program; Walden’s Sophia list places the course in the named category. A Sophia course is placed in one requirement only."
+              },
+              "upper": false,
+              "receivingClassification": "Lower level (as counted in this plan)",
+              "sophiaListCode": "REL1001",
+              "modality": "Tempo Learning®",
+              "placementBasis": "Walden’s Sophia list names “Arts and Humanities General Education (AHTR)” for this Sophia course.",
+              "mappingEvidence": {
+                "schoolName": "Walden University",
+                "publisher": "Walden University",
+                "provider": "Sophia",
+                "providerCourseCode": "SOPH-0008",
+                "receivingCategory": "Arts and Humanities General Education (AHTR)",
+                "credits": 5,
+                "creditSystem": "quarter",
+                "sourceIds": [
+                  "walden-oda-sophia-list"
+                ],
+                "claimOrigin": "receiving-school-published",
+                "scope": "Walden’s Office of Degree Acceleration Sophia list (“the official list of courses that will transfer”) names this receiving category for the Sophia course."
+              }
+            },
+            {
+              "id": "university-phil-1001s",
+              "provider": "University",
+              "code": "PHIL 1001S",
+              "title": "Introduction to Philosophy",
+              "credits": 5,
+              "upper": false,
+              "creditSystem": "quarter",
+              "creditOrigin": "institutional",
+              "sourceIds": [
+                "walden-catalog-web-tempo-general-education"
+              ],
+              "evidence": "published"
+            },
+            {
+              "id": "university-relg-2001",
+              "provider": "University",
+              "code": "RELG 2001",
+              "title": "World Religions",
+              "credits": 5,
+              "upper": false,
+              "creditSystem": "quarter",
+              "creditOrigin": "institutional",
+              "sourceIds": [
+                "walden-catalog-web-tempo-general-education"
+              ],
+              "evidence": "published"
+            }
+          ]
+        },
+        {
+          "category": "general",
+          "group": "general-education",
+          "upper": false,
+          "institutionalOnly": false,
+          "id": "gen-math-science-1",
+          "title": "Mathematics/Natural Sciences · first course",
+          "credits": 5,
+          "subgroup": "mathematics-natural-sciences",
+          "areaRequirement": true,
+          "selectionRequired": true,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education",
+            "walden-oda-sophia-list"
+          ],
+          "notes": "At least two Mathematics/Natural Sciences courses. The Tempo BS in Early Childhood Studies box names no required mathematics course.",
+          "options": [
+            {
+              "id": "sophia-soph-0055-gen-math-science-1",
+              "provider": "Sophia",
+              "code": "SOPH-0055",
+              "title": "Introduction to College Mathematics",
+              "sourceCredits": 3,
+              "sourceCreditSystem": "semester",
+              "credits": 5,
+              "creditSystem": "quarter",
+              "receivingCode": "MATH 1030",
+              "receivingTitle": "College Math",
+              "sourceIds": [
+                "walden-oda-sophia-list"
+              ],
+              "evidence": "conditional",
+              "evidenceType": "official-receiving-school-equivalency",
+              "creditOrigin": "alternative",
+              "sourceType": "alternative",
+              "mappingChecked": "2026-12-01",
+              "mappingReviewId": "walden-oda-sophia-list-tempo-bsecs-review-2026-12-01",
+              "conditions": [
+                "Walden applies alternative credit after it receives the official Sophia transcript and the Student Success Advisor processes it.",
+                "Walden asks students to confirm the exact Sophia course and the equivalent Walden course with their Student Success Advisor before signing up.",
+                "Walden’s Sophia list is shared by course-based and Tempo Learning® programs; confirm with your Tempo academic coach that the Sophia course applies to this Tempo competency course."
+              ],
+              "upper": false,
+              "receivingClassification": "Lower level (as counted in this plan)",
+              "sophiaListCode": "MATH1020",
+              "modality": "Tempo Learning®",
+              "placementBasis": "Walden’s Sophia list names MATH 1030 for this Sophia course."
+            },
+            {
+              "id": "university-math-1030",
+              "provider": "University",
+              "code": "MATH 1030",
+              "title": "College Math",
+              "credits": 5,
+              "upper": false,
+              "creditSystem": "quarter",
+              "creditOrigin": "institutional",
+              "sourceIds": [
+                "walden-catalog-web-tempo-general-education"
+              ],
+              "evidence": "published"
+            },
+            {
+              "id": "university-biol-1001",
+              "provider": "University",
+              "code": "BIOL 1001",
+              "title": "Introduction to Biology",
+              "credits": 5,
+              "upper": false,
+              "creditSystem": "quarter",
+              "creditOrigin": "institutional",
+              "sourceIds": [
+                "walden-catalog-web-tempo-general-education"
+              ],
+              "evidence": "published"
+            }
+          ]
+        },
+        {
+          "category": "general",
+          "group": "general-education",
+          "upper": false,
+          "institutionalOnly": false,
+          "id": "gen-math-science-2",
+          "title": "Mathematics/Natural Sciences · second course",
+          "credits": 5,
+          "subgroup": "mathematics-natural-sciences",
+          "areaRequirement": true,
+          "selectionRequired": true,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education",
+            "walden-oda-sophia-list"
+          ],
+          "notes": "At least two Mathematics/Natural Sciences courses. Sophia credit is not counted toward Walden’s 60 upper-level (3000/4000) credits in this plan, even where Walden’s list names a 3000-level course; ask Walden whether it counts.",
+          "options": [
+            {
+              "id": "sophia-soph-0016-gen-math-science-2",
+              "provider": "Sophia",
+              "code": "SOPH-0016",
+              "title": "Environmental Science",
+              "sourceCredits": 3,
+              "sourceCreditSystem": "semester",
+              "url": "https://www.sophia.org/online-courses/science/environmental-science/",
+              "identitySourceIds": [
+                "wgu-sophia-business-current"
+              ],
+              "sourceCreditStatus": "verified",
+              "sourceCreditVerification": {
+                "credits": 3,
+                "creditSystem": "semester",
+                "sourceIds": [
+                  "wgu-sophia-business-current"
+                ]
+              },
+              "sourceCreditBasis": "Original source semester credits are independently retained from the provider page or current linked syllabus; they are not copied from the WGU CU award.",
+              "credits": 5,
+              "creditSystem": "quarter",
+              "receivingTitle": "Math and Natural Sciences General Education (MNTR)",
+              "sourceIds": [
+                "walden-oda-sophia-list"
+              ],
+              "evidence": "conditional",
+              "evidenceType": "official-receiving-school-equivalency",
+              "creditOrigin": "alternative",
+              "sourceType": "alternative",
+              "mappingChecked": "2026-12-01",
+              "mappingReviewId": "walden-oda-sophia-list-tempo-bsecs-review-2026-12-01",
+              "conditions": [
+                "Walden applies alternative credit after it receives the official Sophia transcript and the Student Success Advisor processes it.",
+                "Walden asks students to confirm the exact Sophia course and the equivalent Walden course with their Student Success Advisor before signing up.",
+                "Walden’s Sophia list is shared by course-based and Tempo Learning® programs; confirm with your Tempo academic coach that the Sophia course applies to this Tempo competency course."
+              ],
+              "allocationType": "general-category",
+              "receivingCategory": "Math and Natural Sciences General Education (MNTR)",
+              "categoryPlacementReviewed": true,
+              "categoryPlacementReviewId": "walden-oda-sophia-list-tempo-bsecs-review-2026-12-01",
+              "receivingMapStatus": "published-institutional-category",
+              "mappingResearchClosed": true,
+              "degreePlacementEvidence": {
+                "modelId": "curriculum-walden-university-bs-early-childhood-studies-tempo",
+                "schoolName": "Walden University",
+                "programName": "BS in Early Childhood Studies (Tempo Learning®)",
+                "catalogYear": "2025-2026",
+                "modality": "online",
+                "requirementId": "gen-math-science-2",
+                "receivingCategory": "Math and Natural Sciences General Education (MNTR)",
+                "credits": 5,
+                "actualAllocatedCredits": 5,
+                "creditSystem": "quarter",
+                "placementType": "general-category",
+                "sourceIds": [
+                  "walden-catalog-web-tempo-general-education",
+                  "walden-oda-sophia-list"
+                ],
+                "scope": "The Tempo general-education areas apply to this program; Walden’s Sophia list places the course in the named category. A Sophia course is placed in one requirement only."
+              },
+              "upper": false,
+              "receivingClassification": "Lower level (as counted in this plan)",
+              "sophiaListCode": "SCIE1005",
+              "modality": "Tempo Learning®",
+              "placementBasis": "Walden’s Sophia list names “Math and Natural Sciences General Education (MNTR)” for this Sophia course.",
+              "mappingEvidence": {
+                "schoolName": "Walden University",
+                "publisher": "Walden University",
+                "provider": "Sophia",
+                "providerCourseCode": "SOPH-0016",
+                "receivingCategory": "Math and Natural Sciences General Education (MNTR)",
+                "credits": 5,
+                "creditSystem": "quarter",
+                "sourceIds": [
+                  "walden-oda-sophia-list"
+                ],
+                "claimOrigin": "receiving-school-published",
+                "scope": "Walden’s Office of Degree Acceleration Sophia list (“the official list of courses that will transfer”) names this receiving category for the Sophia course."
+              }
+            },
+            {
+              "id": "university-biol-3020",
+              "provider": "University",
+              "code": "BIOL 3020",
+              "title": "Essentials of Human Anatomy and Physiology",
+              "credits": 5,
+              "upper": true,
+              "creditSystem": "quarter",
+              "creditOrigin": "institutional",
+              "sourceIds": [
+                "walden-catalog-web-tempo-general-education"
+              ],
+              "evidence": "published"
+            },
+            {
+              "id": "university-stat-3001",
+              "provider": "University",
+              "code": "STAT 3001",
+              "title": "Statistical Methods and Applications",
+              "credits": 5,
+              "upper": true,
+              "creditSystem": "quarter",
+              "creditOrigin": "institutional",
+              "sourceIds": [
+                "walden-catalog-web-tempo-general-education"
+              ],
+              "evidence": "published"
+            }
+          ]
+        },
+        {
+          "category": "general",
+          "group": "general-education",
+          "upper": false,
+          "institutionalOnly": false,
+          "id": "gen-social-science-1",
+          "title": "Social Sciences · course 1 of 2",
+          "credits": 5,
+          "subgroup": "social-sciences",
+          "areaRequirement": true,
+          "selectionRequired": true,
+          "allocationOf": "gen-social-science",
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education",
+            "walden-oda-sophia-list"
+          ],
+          "notes": "At least two Social Sciences courses.",
+          "options": [
+            {
+              "id": "sophia-soph-0051-gen-social-science-1",
+              "provider": "Sophia",
+              "code": "SOPH-0051",
+              "title": "Introduction to Sociology",
+              "sourceCredits": 3,
+              "sourceCreditSystem": "semester",
+              "url": "https://www.sophia.org/online-courses/social-science/introduction-to-sociology/",
+              "identitySourceIds": [
+                "wgu-sophia-business-current"
+              ],
+              "sourceCreditStatus": "verified",
+              "sourceCreditVerification": {
+                "credits": 3,
+                "creditSystem": "semester",
+                "sourceIds": [
+                  "wgu-sophia-business-current"
+                ]
+              },
+              "sourceCreditBasis": "Original source semester credits are independently retained from the provider page or current linked syllabus; they are not copied from the WGU CU award.",
+              "credits": 5,
+              "creditSystem": "quarter",
+              "receivingCode": "SOCI 1001",
+              "receivingTitle": "Introduction to Sociology",
+              "sourceIds": [
+                "walden-oda-sophia-list"
+              ],
+              "evidence": "conditional",
+              "evidenceType": "official-receiving-school-equivalency",
+              "creditOrigin": "alternative",
+              "sourceType": "alternative",
+              "mappingChecked": "2026-12-01",
+              "mappingReviewId": "walden-oda-sophia-list-tempo-bsecs-review-2026-12-01",
+              "conditions": [
+                "Walden applies alternative credit after it receives the official Sophia transcript and the Student Success Advisor processes it.",
+                "Walden asks students to confirm the exact Sophia course and the equivalent Walden course with their Student Success Advisor before signing up.",
+                "Walden’s Sophia list is shared by course-based and Tempo Learning® programs; confirm with your Tempo academic coach that the Sophia course applies to this Tempo competency course."
+              ],
+              "upper": false,
+              "receivingClassification": "Lower level (as counted in this plan)",
+              "sophiaListCode": "SOCI1010",
+              "modality": "Tempo Learning®",
+              "placementBasis": "Walden’s Sophia list names SOCI 1001 for this Sophia course."
+            },
+            {
+              "id": "university-anth-3001c",
+              "provider": "University",
+              "code": "ANTH 3001C",
+              "title": "Contemporary Indigenous Cultures",
+              "credits": 5,
+              "upper": true,
+              "creditSystem": "quarter",
+              "creditOrigin": "institutional",
+              "sourceIds": [
+                "walden-catalog-web-tempo-general-education"
+              ],
+              "evidence": "published"
+            },
+            {
+              "id": "university-soci-1001s",
+              "provider": "University",
+              "code": "SOCI 1001S",
+              "title": "Introduction to Sociology",
+              "credits": 5,
+              "upper": false,
+              "creditSystem": "quarter",
+              "creditOrigin": "institutional",
+              "sourceIds": [
+                "walden-catalog-web-tempo-general-education"
+              ],
+              "evidence": "published"
+            }
+          ]
+        },
+        {
+          "category": "general",
+          "group": "general-education",
+          "upper": false,
+          "institutionalOnly": false,
+          "id": "gen-social-science-2",
+          "title": "Social Sciences · course 2 of 2",
+          "credits": 5,
+          "subgroup": "social-sciences",
+          "areaRequirement": true,
+          "selectionRequired": true,
+          "allocationOf": "gen-social-science",
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education",
+            "walden-oda-sophia-list"
+          ],
+          "notes": "At least two Social Sciences courses.",
+          "options": [
+            {
+              "id": "sophia-soph-0071-gen-social-science-2",
+              "provider": "Sophia",
+              "code": "SOPH-0071",
+              "title": "U.S. Government",
+              "sourceCredits": 3,
+              "sourceCreditSystem": "semester",
+              "credits": 5,
+              "creditSystem": "quarter",
+              "receivingCode": "POLI 1001",
+              "receivingTitle": "American Government and Politics",
+              "sourceIds": [
+                "walden-oda-sophia-list"
+              ],
+              "evidence": "conditional",
+              "evidenceType": "official-receiving-school-equivalency",
+              "creditOrigin": "alternative",
+              "sourceType": "alternative",
+              "mappingChecked": "2026-12-01",
+              "mappingReviewId": "walden-oda-sophia-list-tempo-bsecs-review-2026-12-01",
+              "conditions": [
+                "Walden applies alternative credit after it receives the official Sophia transcript and the Student Success Advisor processes it.",
+                "Walden asks students to confirm the exact Sophia course and the equivalent Walden course with their Student Success Advisor before signing up.",
+                "Walden’s Sophia list is shared by course-based and Tempo Learning® programs; confirm with your Tempo academic coach that the Sophia course applies to this Tempo competency course."
+              ],
+              "upper": false,
+              "receivingClassification": "Lower level (as counted in this plan)",
+              "sophiaListCode": "HIST1020",
+              "modality": "Tempo Learning®",
+              "placementBasis": "Walden’s Sophia list names POLI 1001 for this Sophia course."
+            },
+            {
+              "id": "university-poli-1001",
+              "provider": "University",
+              "code": "POLI 1001",
+              "title": "American Government",
+              "credits": 5,
+              "upper": false,
+              "creditSystem": "quarter",
+              "creditOrigin": "institutional",
+              "sourceIds": [
+                "walden-catalog-web-tempo-general-education"
+              ],
+              "evidence": "published"
+            },
+            {
+              "id": "university-soci-4080c",
+              "provider": "University",
+              "code": "SOCI 4080C",
+              "title": "Social Movements: Opportunities to Create Positive Social Change",
+              "credits": 5,
+              "upper": true,
+              "creditSystem": "quarter",
+              "creditOrigin": "institutional",
+              "sourceIds": [
+                "walden-catalog-web-tempo-general-education"
+              ],
+              "evidence": "published"
+            }
+          ]
+        },
+        {
+          "category": "general",
+          "group": "general-education",
+          "upper": false,
+          "institutionalOnly": false,
+          "id": "gen-additional-1",
+          "title": "Additional general education (any area)",
+          "credits": 5,
+          "subgroup": "additional-general-education",
+          "selectionRequired": true,
+          "sourceIds": [
+            "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+            "walden-catalog-web-tempo-general-education",
+            "walden-oda-sophia-list"
+          ],
+          "notes": "Eight area courses total 40 credits; one more 5-credit general-education course brings the total to the required 45.",
+          "options": [
+            {
+              "id": "sophia-soph-0048-gen-additional-1",
+              "provider": "Sophia",
+              "code": "SOPH-0048",
+              "title": "Introduction to Psychology",
+              "sourceCredits": 3,
+              "sourceCreditSystem": "semester",
+              "url": "https://www.sophia.org/online-courses/social-science/introduction-to-psychology/",
+              "credits": 5,
+              "creditSystem": "quarter",
+              "receivingTitle": "Social and Behavioral Sciences General Education (SBTR)",
+              "sourceIds": [
+                "walden-oda-sophia-list"
+              ],
+              "evidence": "conditional",
+              "evidenceType": "official-receiving-school-equivalency",
+              "creditOrigin": "alternative",
+              "sourceType": "alternative",
+              "mappingChecked": "2026-12-01",
+              "mappingReviewId": "walden-oda-sophia-list-tempo-bsecs-review-2026-12-01",
+              "conditions": [
+                "Walden applies alternative credit after it receives the official Sophia transcript and the Student Success Advisor processes it.",
+                "Walden asks students to confirm the exact Sophia course and the equivalent Walden course with their Student Success Advisor before signing up.",
+                "Walden’s Sophia list is shared by course-based and Tempo Learning® programs; confirm with your Tempo academic coach that the Sophia course applies to this Tempo competency course."
+              ],
+              "allocationType": "general-category",
+              "receivingCategory": "Social and Behavioral Sciences General Education (SBTR)",
+              "categoryPlacementReviewed": true,
+              "categoryPlacementReviewId": "walden-oda-sophia-list-tempo-bsecs-review-2026-12-01",
+              "receivingMapStatus": "published-institutional-category",
+              "mappingResearchClosed": true,
+              "degreePlacementEvidence": {
+                "modelId": "curriculum-walden-university-bs-early-childhood-studies-tempo",
+                "schoolName": "Walden University",
+                "programName": "BS in Early Childhood Studies (Tempo Learning®)",
+                "catalogYear": "2025-2026",
+                "modality": "online",
+                "requirementId": "gen-additional-1",
+                "receivingCategory": "Social and Behavioral Sciences General Education (SBTR)",
+                "credits": 5,
+                "actualAllocatedCredits": 5,
+                "creditSystem": "quarter",
+                "placementType": "general-category",
+                "sourceIds": [
+                  "walden-catalog-web-tempo-general-education",
+                  "walden-oda-sophia-list"
+                ],
+                "scope": "The Tempo general-education areas apply to this program; Walden’s Sophia list places the course in the named category. A Sophia course is placed in one requirement only."
+              },
+              "upper": false,
+              "receivingClassification": "Lower level (as counted in this plan)",
+              "sophiaListCode": "PSY1010",
+              "modality": "Tempo Learning®",
+              "placementBasis": "Walden’s Sophia list names “Social and Behavioral Sciences General Education (SBTR)” for this Sophia course.",
+              "mappingEvidence": {
+                "schoolName": "Walden University",
+                "publisher": "Walden University",
+                "provider": "Sophia",
+                "providerCourseCode": "SOPH-0048",
+                "receivingCategory": "Social and Behavioral Sciences General Education (SBTR)",
+                "credits": 5,
+                "creditSystem": "quarter",
+                "sourceIds": [
+                  "walden-oda-sophia-list"
+                ],
+                "claimOrigin": "receiving-school-published",
+                "scope": "Walden’s Office of Degree Acceleration Sophia list (“the official list of courses that will transfer”) names this receiving category for the Sophia course."
+              }
+            },
+            {
+              "id": "university-comm-3002",
+              "provider": "University",
+              "code": "COMM 3002",
+              "title": "Persuasion and Negotiation",
+              "credits": 5,
+              "upper": true,
+              "creditSystem": "quarter",
+              "creditOrigin": "institutional",
+              "sourceIds": [
+                "walden-catalog-web-tempo-general-education"
+              ],
+              "evidence": "published"
+            },
+            {
+              "id": "university-busi-3002",
+              "provider": "University",
+              "code": "BUSI 3002",
+              "title": "Ethical Leadership",
+              "credits": 5,
+              "upper": true,
+              "creditSystem": "quarter",
+              "creditOrigin": "institutional",
+              "sourceIds": [
+                "walden-catalog-web-tempo-general-education"
+              ],
+              "evidence": "published"
+            },
+            {
+              "id": "university-busi-3005",
+              "provider": "University",
+              "code": "BUSI 3005",
+              "title": "Critical Thinking",
+              "credits": 5,
+              "upper": true,
+              "creditSystem": "quarter",
+              "creditOrigin": "institutional",
+              "sourceIds": [
+                "walden-catalog-web-tempo-general-education"
+              ],
+              "evidence": "published"
+            }
+          ]
+        },
+        {
+          "id": "educ-1005tl",
+          "code": "EDUC 1005TL",
+          "title": "Health and Safety for Young Children",
+          "credits": 5,
+          "category": "major",
+          "group": "major",
+          "subgroup": "core",
+          "upper": false,
+          "institutionalOnly": false,
+          "sourceIds": [
+            "walden-catalog-2025-26-feb-2026-tempo-bsecs"
+          ],
+          "options": []
+        },
+        {
+          "id": "educ-1101tl",
+          "code": "EDUC 1101TL",
+          "title": "Becoming an Early Childhood Professional",
+          "credits": 5,
+          "category": "major",
+          "group": "major",
+          "subgroup": "core",
+          "upper": false,
+          "institutionalOnly": true,
+          "sourceIds": [
+            "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+            "walden-handbook-bsecs-transfer"
+          ],
+          "notes": "Walden’s handbook accepts no transfer credit for EDUC 1101, so this competency is completed at Walden.",
+          "options": []
+        },
+        {
+          "id": "educ-1102tl",
+          "code": "EDUC 1102TL",
+          "title": "Early Childhood Development",
+          "credits": 5,
+          "category": "major",
+          "group": "major",
+          "subgroup": "core",
+          "upper": false,
+          "institutionalOnly": false,
+          "sourceIds": [
+            "walden-catalog-2025-26-feb-2026-tempo-bsecs"
+          ],
+          "options": [
+            {
+              "id": "sophia-soph-0078-educ-1102tl",
+              "provider": "Sophia",
+              "code": "SOPH-0078",
+              "title": "Lifespan Development",
+              "sourceCredits": 3,
+              "sourceCreditSystem": "semester",
+              "credits": 5,
+              "creditSystem": "quarter",
+              "receivingCode": "EDUC 1102TL",
+              "receivingTitle": "Early Childhood Development",
+              "sourceIds": [
+                "walden-oda-sophia-list"
+              ],
+              "evidence": "conditional",
+              "evidenceType": "official-receiving-school-equivalency",
+              "creditOrigin": "alternative",
+              "sourceType": "alternative",
+              "mappingChecked": "2026-12-01",
+              "mappingReviewId": "walden-oda-sophia-list-tempo-bsecs-review-2026-12-01",
+              "conditions": [
+                "Walden applies alternative credit after it receives the official Sophia transcript and the Student Success Advisor processes it.",
+                "Walden asks students to confirm the exact Sophia course and the equivalent Walden course with their Student Success Advisor before signing up.",
+                "Walden’s Sophia list is shared by course-based and Tempo Learning® programs; confirm with your Tempo academic coach that the Sophia course applies to this Tempo competency course."
+              ],
+              "upper": false,
+              "receivingClassification": "Lower level (as counted in this plan)",
+              "sophiaListCode": "HLTH1020",
+              "modality": "Tempo Learning®",
+              "placementBasis": "Walden’s Sophia list names EDUC 1102TL for this Sophia course."
+            }
+          ]
+        },
+        {
+          "id": "educ-2102tl",
+          "code": "EDUC 2102TL",
+          "title": "Children With Exceptionalities",
+          "credits": 5,
+          "category": "major",
+          "group": "major",
+          "subgroup": "core",
+          "upper": false,
+          "institutionalOnly": false,
+          "sourceIds": [
+            "walden-catalog-2025-26-feb-2026-tempo-bsecs"
+          ],
+          "options": []
+        },
+        {
+          "id": "educ-2403tl",
+          "code": "EDUC 2403TL",
+          "title": "Child, Family, and Community Relationships",
+          "credits": 5,
+          "category": "major",
+          "group": "major",
+          "subgroup": "core",
+          "upper": false,
+          "institutionalOnly": false,
+          "sourceIds": [
+            "walden-catalog-2025-26-feb-2026-tempo-bsecs"
+          ],
+          "options": []
+        },
+        {
+          "id": "educ-3013tl",
+          "code": "EDUC 3013TL",
+          "title": "Culturally Responsive Practice",
+          "credits": 5,
+          "category": "major",
+          "group": "major",
+          "subgroup": "core",
+          "upper": true,
+          "institutionalOnly": false,
+          "sourceIds": [
+            "walden-catalog-2025-26-feb-2026-tempo-bsecs"
+          ],
+          "notes": "Sophia credit is not counted toward Walden’s 60 upper-level (3000/4000) credits in this plan, even where Walden’s list names a 3000-level course; ask Walden whether it counts.",
+          "options": []
+        },
+        {
+          "id": "educ-3401tl",
+          "code": "EDUC 3401TL",
+          "title": "Social-Emotional Development and Positive Guidance",
+          "credits": 5,
+          "category": "major",
+          "group": "major",
+          "subgroup": "core",
+          "upper": true,
+          "institutionalOnly": false,
+          "sourceIds": [
+            "walden-catalog-2025-26-feb-2026-tempo-bsecs"
+          ],
+          "notes": "Sophia credit is not counted toward Walden’s 60 upper-level (3000/4000) credits in this plan, even where Walden’s list names a 3000-level course; ask Walden whether it counts.",
+          "options": []
+        },
+        {
+          "id": "educ-3402tl",
+          "code": "EDUC 3402TL",
+          "title": "Effective Practices for Quality Programs Serving Young Children",
+          "credits": 5,
+          "category": "major",
+          "group": "major",
+          "subgroup": "core",
+          "upper": true,
+          "institutionalOnly": false,
+          "sourceIds": [
+            "walden-catalog-2025-26-feb-2026-tempo-bsecs"
+          ],
+          "notes": "Sophia credit is not counted toward Walden’s 60 upper-level (3000/4000) credits in this plan, even where Walden’s list names a 3000-level course; ask Walden whether it counts.",
+          "options": []
+        },
+        {
+          "id": "educ-3403tl",
+          "code": "EDUC 3403TL",
+          "title": "Early Literacy",
+          "credits": 5,
+          "category": "major",
+          "group": "major",
+          "subgroup": "core",
+          "upper": true,
+          "institutionalOnly": false,
+          "sourceIds": [
+            "walden-catalog-2025-26-feb-2026-tempo-bsecs"
+          ],
+          "notes": "Sophia credit is not counted toward Walden’s 60 upper-level (3000/4000) credits in this plan, even where Walden’s list names a 3000-level course; ask Walden whether it counts.",
+          "options": []
+        },
+        {
+          "id": "educ-3404tl",
+          "code": "EDUC 3404TL",
+          "title": "Observation, Assessment, and Planning",
+          "credits": 5,
+          "category": "major",
+          "group": "major",
+          "subgroup": "core",
+          "upper": true,
+          "institutionalOnly": true,
+          "sourceIds": [
+            "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+            "walden-handbook-bsecs-transfer"
+          ],
+          "notes": "Walden’s handbook accepts no transfer credit for EDUC 3404, so this competency is completed at Walden. Sophia credit is not counted toward Walden’s 60 upper-level (3000/4000) credits in this plan, even where Walden’s list names a 3000-level course; ask Walden whether it counts.",
+          "options": []
+        },
+        {
+          "id": "educ-4019tl",
+          "code": "EDUC 4019TL",
+          "title": "Play, Creativity, and the Arts",
+          "credits": 5,
+          "category": "major",
+          "group": "major",
+          "subgroup": "core",
+          "upper": true,
+          "institutionalOnly": false,
+          "sourceIds": [
+            "walden-catalog-2025-26-feb-2026-tempo-bsecs"
+          ],
+          "notes": "Sophia credit is not counted toward Walden’s 60 upper-level (3000/4000) credits in this plan, even where Walden’s list names a 3000-level course; ask Walden whether it counts.",
+          "options": []
+        },
+        {
+          "id": "educ-4120tl",
+          "code": "EDUC 4120TL",
+          "title": "Effective Practices for Infants and Toddlers",
+          "credits": 5,
+          "category": "major",
+          "group": "major",
+          "subgroup": "core",
+          "upper": true,
+          "institutionalOnly": true,
+          "sourceIds": [
+            "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+            "walden-handbook-bsecs-transfer"
+          ],
+          "notes": "Walden’s handbook accepts no transfer credit for EDUC 4120, so this competency is completed at Walden. Sophia credit is not counted toward Walden’s 60 upper-level (3000/4000) credits in this plan, even where Walden’s list names a 3000-level course; ask Walden whether it counts.",
+          "options": []
+        },
+        {
+          "id": "educ-4121tl",
+          "code": "EDUC 4121TL",
+          "title": "Meaningful Learning Experiences",
+          "credits": 10,
+          "category": "major",
+          "group": "major",
+          "subgroup": "core",
+          "upper": true,
+          "institutionalOnly": true,
+          "sourceIds": [
+            "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+            "walden-handbook-bsecs-transfer"
+          ],
+          "notes": "Walden’s handbook accepts no transfer credit for EDUC 4121, so this competency is completed at Walden. Sophia credit is not counted toward Walden’s 60 upper-level (3000/4000) credits in this plan, even where Walden’s list names a 3000-level course; ask Walden whether it counts.",
+          "options": []
+        },
+        {
+          "id": "educ-4122tl",
+          "code": "EDUC 4122TL",
+          "title": "Learning and Teaching in Inclusive Early Childhood Settings",
+          "credits": 5,
+          "category": "major",
+          "group": "major",
+          "subgroup": "core",
+          "upper": true,
+          "institutionalOnly": false,
+          "sourceIds": [
+            "walden-catalog-2025-26-feb-2026-tempo-bsecs"
+          ],
+          "notes": "Sophia credit is not counted toward Walden’s 60 upper-level (3000/4000) credits in this plan, even where Walden’s list names a 3000-level course; ask Walden whether it counts.",
+          "options": []
+        },
+        {
+          "id": "electives-upper-1",
+          "title": "Elective at the 3000–4000 level",
+          "credits": 5,
+          "category": "electives",
+          "group": "electives",
+          "subgroup": "electives-upper",
+          "upper": true,
+          "institutionalOnly": false,
+          "selectionRequired": true,
+          "allocationOf": "electives-upper",
+          "sourceIds": [
+            "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+            "walden-catalog-web-tempo-general-education"
+          ],
+          "notes": "At least one of the 11 elective courses (5 credits) must be at the 3000–4000 level. Walden Tempo courses at that level are listed as a baseline; any eligible upper-level Walden course can replace them. Sophia credit is not counted toward Walden’s 60 upper-level (3000/4000) credits in this plan, even where Walden’s list names a 3000-level course; ask Walden whether it counts.",
+          "options": [
+            {
+              "id": "university-comm-3002",
+              "provider": "University",
+              "code": "COMM 3002",
+              "title": "Persuasion and Negotiation",
+              "credits": 5,
+              "upper": true,
+              "creditSystem": "quarter",
+              "creditOrigin": "institutional",
+              "sourceIds": [
+                "walden-catalog-web-tempo-general-education"
+              ],
+              "evidence": "published"
+            },
+            {
+              "id": "university-busi-3005",
+              "provider": "University",
+              "code": "BUSI 3005",
+              "title": "Critical Thinking",
+              "credits": 5,
+              "upper": true,
+              "creditSystem": "quarter",
+              "creditOrigin": "institutional",
+              "sourceIds": [
+                "walden-catalog-web-tempo-general-education"
+              ],
+              "evidence": "published"
+            },
+            {
+              "id": "university-comm-4001",
+              "provider": "University",
+              "code": "COMM 4001",
+              "title": "Intercultural Communication",
+              "credits": 5,
+              "upper": true,
+              "creditSystem": "quarter",
+              "creditOrigin": "institutional",
+              "sourceIds": [
+                "walden-catalog-web-tempo-general-education"
+              ],
+              "evidence": "published"
+            },
+            {
+              "id": "university-soci-4080c",
+              "provider": "University",
+              "code": "SOCI 4080C",
+              "title": "Social Movements: Opportunities to Create Positive Social Change",
+              "credits": 5,
+              "upper": true,
+              "creditSystem": "quarter",
+              "creditOrigin": "institutional",
+              "sourceIds": [
+                "walden-catalog-web-tempo-general-education"
+              ],
+              "evidence": "published"
+            }
+          ]
+        },
+        {
+          "id": "electives-1",
+          "title": "Elective in any area · course 1 of 10",
+          "credits": 5,
+          "category": "electives",
+          "group": "electives",
+          "subgroup": "electives",
+          "upper": false,
+          "institutionalOnly": false,
+          "selectionRequired": true,
+          "allocationOf": "electives",
+          "sourceIds": [
+            "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+            "walden-catalog-web-tempo-general-education"
+          ],
+          "notes": "The remaining 50 elective credits may be at any level. Outside options here are only Sophia courses Walden’s list equates to a named Walden course; general-education category credit is not reused as elective credit in this plan.",
+          "options": [
+            {
+              "id": "sophia-soph-0054-electives-1",
+              "provider": "Sophia",
+              "code": "SOPH-0054",
+              "title": "Principles of Management",
+              "sourceCredits": 3,
+              "sourceCreditSystem": "semester",
+              "url": "https://www.sophia.org/online-courses/business/principles-of-management/",
+              "identitySourceIds": [
+                "wgu-sophia-business-current"
+              ],
+              "sourceCreditStatus": "verified",
+              "sourceCreditVerification": {
+                "credits": 3,
+                "creditSystem": "semester",
+                "sourceIds": [
+                  "wgu-sophia-business-current"
+                ]
+              },
+              "sourceCreditBasis": "Original source semester credits are independently retained from the provider page or current linked syllabus; they are not copied from the WGU CU award.",
+              "credits": 5,
+              "creditSystem": "quarter",
+              "receivingCode": "BUSI 1002",
+              "receivingTitle": "Introduction to Management",
+              "sourceIds": [
+                "walden-oda-sophia-list"
+              ],
+              "evidence": "conditional",
+              "evidenceType": "official-receiving-school-equivalency",
+              "creditOrigin": "alternative",
+              "sourceType": "alternative",
+              "mappingChecked": "2026-12-01",
+              "mappingReviewId": "walden-oda-sophia-list-tempo-bsecs-review-2026-12-01",
+              "conditions": [
+                "Walden applies alternative credit after it receives the official Sophia transcript and the Student Success Advisor processes it.",
+                "Walden asks students to confirm the exact Sophia course and the equivalent Walden course with their Student Success Advisor before signing up.",
+                "Walden’s Sophia list is shared by course-based and Tempo Learning® programs; confirm with your Tempo academic coach that the Sophia course applies to this Tempo competency course."
+              ],
+              "upper": false,
+              "receivingClassification": "Lower level (as counted in this plan)",
+              "sophiaListCode": "BUSI1013",
+              "modality": "Tempo Learning®",
+              "placementBasis": "Walden’s Sophia list names BUSI 1002 for this Sophia course."
+            },
+            {
+              "id": "university-phil-2001c",
+              "provider": "University",
+              "code": "PHIL 2001C",
+              "title": "Ethics",
+              "credits": 5,
+              "upper": false,
+              "creditSystem": "quarter",
+              "creditOrigin": "institutional",
+              "sourceIds": [
+                "walden-catalog-web-tempo-general-education"
+              ],
+              "evidence": "published"
+            }
+          ]
+        },
+        {
+          "id": "electives-2",
+          "title": "Elective in any area · course 2 of 10",
+          "credits": 5,
+          "category": "electives",
+          "group": "electives",
+          "subgroup": "electives",
+          "upper": false,
+          "institutionalOnly": false,
+          "selectionRequired": true,
+          "allocationOf": "electives",
+          "sourceIds": [
+            "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+            "walden-catalog-web-tempo-general-education"
+          ],
+          "notes": "The remaining 50 elective credits may be at any level. Outside options here are only Sophia courses Walden’s list equates to a named Walden course; general-education category credit is not reused as elective credit in this plan.",
+          "options": [
+            {
+              "id": "sophia-soph-0032-electives-2",
+              "provider": "Sophia",
+              "code": "SOPH-0032",
+              "title": "Business Law",
+              "codeAliases": [
+                "BUSI1050"
+              ],
+              "sourceCredits": 3,
+              "sourceCreditSystem": "semester",
+              "url": "https://wgucollegeofbusiness.sophia.org/online-courses/business-law-3",
+              "identitySourceIds": [
+                "wgu-sophia-business-current",
+                "wgu-sophia-business-law-2026-11"
+              ],
+              "sourceCreditStatus": "verified",
+              "sourceCreditVerification": {
+                "credits": 3,
+                "creditSystem": "semester",
+                "sourceIds": [
+                  "wgu-sophia-business-current",
+                  "wgu-sophia-business-law-2026-11"
+                ]
+              },
+              "sourceCreditBasis": "Original source semester credits are independently retained from the provider page or current linked syllabus; they are not copied from the WGU CU award.",
+              "credits": 5,
+              "creditSystem": "quarter",
+              "receivingCode": "BUSI 2001",
+              "receivingTitle": "Business Law",
+              "sourceIds": [
+                "walden-oda-sophia-list"
+              ],
+              "evidence": "conditional",
+              "evidenceType": "official-receiving-school-equivalency",
+              "creditOrigin": "alternative",
+              "sourceType": "alternative",
+              "mappingChecked": "2026-12-01",
+              "mappingReviewId": "walden-oda-sophia-list-tempo-bsecs-review-2026-12-01",
+              "conditions": [
+                "Walden applies alternative credit after it receives the official Sophia transcript and the Student Success Advisor processes it.",
+                "Walden asks students to confirm the exact Sophia course and the equivalent Walden course with their Student Success Advisor before signing up.",
+                "Walden’s Sophia list is shared by course-based and Tempo Learning® programs; confirm with your Tempo academic coach that the Sophia course applies to this Tempo competency course."
+              ],
+              "upper": false,
+              "receivingClassification": "Lower level (as counted in this plan)",
+              "sophiaListCode": "BUSI1050",
+              "modality": "Tempo Learning®",
+              "placementBasis": "Walden’s Sophia list names BUSI 2001 for this Sophia course."
+            },
+            {
+              "id": "university-relg-2001",
+              "provider": "University",
+              "code": "RELG 2001",
+              "title": "World Religions",
+              "credits": 5,
+              "upper": false,
+              "creditSystem": "quarter",
+              "creditOrigin": "institutional",
+              "sourceIds": [
+                "walden-catalog-web-tempo-general-education"
+              ],
+              "evidence": "published"
+            }
+          ]
+        },
+        {
+          "id": "electives-3",
+          "title": "Elective in any area · course 3 of 10",
+          "credits": 5,
+          "category": "electives",
+          "group": "electives",
+          "subgroup": "electives",
+          "upper": false,
+          "institutionalOnly": false,
+          "selectionRequired": true,
+          "allocationOf": "electives",
+          "sourceIds": [
+            "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+            "walden-catalog-web-tempo-general-education"
+          ],
+          "notes": "The remaining 50 elective credits may be at any level. Outside options here are only Sophia courses Walden’s list equates to a named Walden course; general-education category credit is not reused as elective credit in this plan.",
+          "options": [
+            {
+              "id": "sophia-soph-0011-electives-3",
+              "provider": "Sophia",
+              "code": "SOPH-0011",
+              "title": "Microeconomics",
+              "sourceCredits": 3,
+              "sourceCreditSystem": "semester",
+              "url": "https://www.sophia.org/online-courses/social-science/microeconomics/",
+              "identitySourceIds": [
+                "wgu-sophia-business-current"
+              ],
+              "sourceCreditStatus": "verified",
+              "sourceCreditVerification": {
+                "credits": 3,
+                "creditSystem": "semester",
+                "sourceIds": [
+                  "wgu-sophia-business-current"
+                ]
+              },
+              "sourceCreditBasis": "Original source semester credits are independently retained from the provider page or current linked syllabus; they are not copied from the WGU CU award.",
+              "credits": 5,
+              "creditSystem": "quarter",
+              "receivingCode": "ECON 1002",
+              "receivingTitle": "Microeconomics",
+              "sourceIds": [
+                "walden-oda-sophia-list"
+              ],
+              "evidence": "conditional",
+              "evidenceType": "official-receiving-school-equivalency",
+              "creditOrigin": "alternative",
+              "sourceType": "alternative",
+              "mappingChecked": "2026-12-01",
+              "mappingReviewId": "walden-oda-sophia-list-tempo-bsecs-review-2026-12-01",
+              "conditions": [
+                "Walden applies alternative credit after it receives the official Sophia transcript and the Student Success Advisor processes it.",
+                "Walden asks students to confirm the exact Sophia course and the equivalent Walden course with their Student Success Advisor before signing up.",
+                "Walden’s Sophia list is shared by course-based and Tempo Learning® programs; confirm with your Tempo academic coach that the Sophia course applies to this Tempo competency course."
+              ],
+              "upper": false,
+              "receivingClassification": "Lower level (as counted in this plan)",
+              "sophiaListCode": "ECON1002",
+              "modality": "Tempo Learning®",
+              "placementBasis": "Walden’s Sophia list names ECON 1002 for this Sophia course."
+            },
+            {
+              "id": "university-biol-1001",
+              "provider": "University",
+              "code": "BIOL 1001",
+              "title": "Introduction to Biology",
+              "credits": 5,
+              "upper": false,
+              "creditSystem": "quarter",
+              "creditOrigin": "institutional",
+              "sourceIds": [
+                "walden-catalog-web-tempo-general-education"
+              ],
+              "evidence": "published"
+            }
+          ]
+        },
+        {
+          "id": "electives-4",
+          "title": "Elective in any area · course 4 of 10",
+          "credits": 5,
+          "category": "electives",
+          "group": "electives",
+          "subgroup": "electives",
+          "upper": false,
+          "institutionalOnly": false,
+          "selectionRequired": true,
+          "allocationOf": "electives",
+          "sourceIds": [
+            "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+            "walden-catalog-web-tempo-general-education"
+          ],
+          "notes": "The remaining 50 elective credits may be at any level. Outside options here are only Sophia courses Walden’s list equates to a named Walden course; general-education category credit is not reused as elective credit in this plan.",
+          "options": [
+            {
+              "id": "sophia-soph-0010-electives-4",
+              "provider": "Sophia",
+              "code": "SOPH-0010",
+              "title": "Financial Accounting",
+              "codeAliases": [
+                "BUSI1010"
+              ],
+              "sourceCredits": 3,
+              "sourceCreditSystem": "semester",
+              "url": "https://www.sophia.org/online-courses/business/financial-accounting/",
+              "identitySourceIds": [
+                "sophia-soph-0010-syllabus-2026-11-20"
+              ],
+              "sourceCreditStatus": "verified",
+              "sourceCreditVerification": {
+                "credits": 3,
+                "creditSystem": "semester",
+                "sourceIds": [
+                  "sophia-soph-0010-syllabus-2026-11-20"
+                ]
+              },
+              "credits": 5,
+              "creditSystem": "quarter",
+              "receivingCode": "ACCT 1004S",
+              "receivingTitle": "Fundamentals of Accounting",
+              "sourceIds": [
+                "walden-oda-sophia-list"
+              ],
+              "evidence": "conditional",
+              "evidenceType": "official-receiving-school-equivalency",
+              "creditOrigin": "alternative",
+              "sourceType": "alternative",
+              "mappingChecked": "2026-12-01",
+              "mappingReviewId": "walden-oda-sophia-list-tempo-bsecs-review-2026-12-01",
+              "conditions": [
+                "Walden applies alternative credit after it receives the official Sophia transcript and the Student Success Advisor processes it.",
+                "Walden asks students to confirm the exact Sophia course and the equivalent Walden course with their Student Success Advisor before signing up.",
+                "Walden’s Sophia list is shared by course-based and Tempo Learning® programs; confirm with your Tempo academic coach that the Sophia course applies to this Tempo competency course."
+              ],
+              "upper": false,
+              "receivingClassification": "Lower level (as counted in this plan)",
+              "sophiaListCode": "BUSI1010",
+              "modality": "Tempo Learning®",
+              "placementBasis": "Walden’s Sophia list names ACCT 1004S for this Sophia course."
+            },
+            {
+              "id": "university-poli-1001",
+              "provider": "University",
+              "code": "POLI 1001",
+              "title": "American Government",
+              "credits": 5,
+              "upper": false,
+              "creditSystem": "quarter",
+              "creditOrigin": "institutional",
+              "sourceIds": [
+                "walden-catalog-web-tempo-general-education"
+              ],
+              "evidence": "published"
+            }
+          ]
+        },
+        {
+          "id": "electives-5",
+          "title": "Elective in any area · course 5 of 10",
+          "credits": 5,
+          "category": "electives",
+          "group": "electives",
+          "subgroup": "electives",
+          "upper": false,
+          "institutionalOnly": false,
+          "selectionRequired": true,
+          "allocationOf": "electives",
+          "sourceIds": [
+            "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+            "walden-catalog-web-tempo-general-education"
+          ],
+          "notes": "The remaining 50 elective credits may be at any level. Outside options here are only Sophia courses Walden’s list equates to a named Walden course; general-education category credit is not reused as elective credit in this plan.",
+          "options": [
+            {
+              "id": "sophia-soph-0079-electives-5",
+              "provider": "Sophia",
+              "code": "SOPH-0079",
+              "title": "Managerial Accounting",
+              "codeAliases": [
+                "BUSI1011"
+              ],
+              "sourceCredits": 3,
+              "sourceCreditSystem": "semester",
+              "url": "https://www.sophia.org/online-courses/business/managerial-accounting/",
+              "identitySourceIds": [
+                "sophia-soph-0079-current-offer",
+                "sophia-soph-0079-current-offer-syllabus"
+              ],
+              "sourceCreditStatus": "verified",
+              "sourceCreditVerification": {
+                "credits": 3,
+                "creditSystem": "semester",
+                "sourceIds": [
+                  "sophia-soph-0079-current-offer",
+                  "sophia-soph-0079-current-offer-syllabus"
+                ]
+              },
+              "sourceCreditBasis": "Original source semester credits are independently retained from the provider page or current linked syllabus; they are not copied from the WGU CU award.",
+              "sourceUpper": false,
+              "providerCourseEffectiveDates": "November 2026 - Present",
+              "credits": 5,
+              "creditSystem": "quarter",
+              "receivingCode": "ACCT 2002",
+              "receivingTitle": "Managerial Accounting - Introduction to Financial Planning and Analysis",
+              "sourceIds": [
+                "walden-oda-sophia-list"
+              ],
+              "evidence": "conditional",
+              "evidenceType": "official-receiving-school-equivalency",
+              "creditOrigin": "alternative",
+              "sourceType": "alternative",
+              "mappingChecked": "2026-12-01",
+              "mappingReviewId": "walden-oda-sophia-list-tempo-bsecs-review-2026-12-01",
+              "conditions": [
+                "Walden applies alternative credit after it receives the official Sophia transcript and the Student Success Advisor processes it.",
+                "Walden asks students to confirm the exact Sophia course and the equivalent Walden course with their Student Success Advisor before signing up.",
+                "Walden’s Sophia list is shared by course-based and Tempo Learning® programs; confirm with your Tempo academic coach that the Sophia course applies to this Tempo competency course."
+              ],
+              "upper": false,
+              "receivingClassification": "Lower level (as counted in this plan)",
+              "sophiaListCode": "BUSI1011",
+              "modality": "Tempo Learning®",
+              "placementBasis": "Walden’s Sophia list names ACCT 2002 for this Sophia course."
+            },
+            {
+              "id": "university-soci-1001s",
+              "provider": "University",
+              "code": "SOCI 1001S",
+              "title": "Introduction to Sociology",
+              "credits": 5,
+              "upper": false,
+              "creditSystem": "quarter",
+              "creditOrigin": "institutional",
+              "sourceIds": [
+                "walden-catalog-web-tempo-general-education"
+              ],
+              "evidence": "published"
+            }
+          ]
+        },
+        {
+          "id": "electives-6",
+          "title": "Elective in any area · course 6 of 10",
+          "credits": 5,
+          "category": "electives",
+          "group": "electives",
+          "subgroup": "electives",
+          "upper": false,
+          "institutionalOnly": false,
+          "selectionRequired": true,
+          "allocationOf": "electives",
+          "sourceIds": [
+            "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+            "walden-catalog-web-tempo-general-education"
+          ],
+          "notes": "The remaining 50 elective credits may be at any level. Outside options here are only Sophia courses Walden’s list equates to a named Walden course; general-education category credit is not reused as elective credit in this plan.",
+          "options": [
+            {
+              "id": "sophia-soph-0023-electives-6",
+              "provider": "Sophia",
+              "code": "SOPH-0023",
+              "title": "Introduction to Information Technology",
+              "sourceCredits": 3,
+              "sourceCreditSystem": "semester",
+              "url": "https://www.sophia.org/online-courses/computer-science-and-it/introduction-to-information-technology/",
+              "credits": 5,
+              "creditSystem": "quarter",
+              "receivingCode": "ITEC 1010",
+              "receivingTitle": "IT Infrastructure",
+              "sourceIds": [
+                "walden-oda-sophia-list"
+              ],
+              "evidence": "conditional",
+              "evidenceType": "official-receiving-school-equivalency",
+              "creditOrigin": "alternative",
+              "sourceType": "alternative",
+              "mappingChecked": "2026-12-01",
+              "mappingReviewId": "walden-oda-sophia-list-tempo-bsecs-review-2026-12-01",
+              "conditions": [
+                "Walden applies alternative credit after it receives the official Sophia transcript and the Student Success Advisor processes it.",
+                "Walden asks students to confirm the exact Sophia course and the equivalent Walden course with their Student Success Advisor before signing up.",
+                "Walden’s Sophia list is shared by course-based and Tempo Learning® programs; confirm with your Tempo academic coach that the Sophia course applies to this Tempo competency course."
+              ],
+              "upper": false,
+              "receivingClassification": "Lower level (as counted in this plan)",
+              "sophiaListCode": "CS1001",
+              "modality": "Tempo Learning®",
+              "placementBasis": "Walden’s Sophia list names ITEC 1010 for this Sophia course."
+            },
+            {
+              "id": "university-comm-1008",
+              "provider": "University",
+              "code": "COMM 1008",
+              "title": "Communicating Within and Across Cultures",
+              "credits": 5,
+              "upper": false,
+              "creditSystem": "quarter",
+              "creditOrigin": "institutional",
+              "sourceIds": [
+                "walden-catalog-web-tempo-general-education"
+              ],
+              "evidence": "published"
+            }
+          ]
+        },
+        {
+          "id": "electives-7",
+          "title": "Elective in any area · course 7 of 10",
+          "credits": 5,
+          "category": "electives",
+          "group": "electives",
+          "subgroup": "electives",
+          "upper": false,
+          "institutionalOnly": false,
+          "selectionRequired": true,
+          "allocationOf": "electives",
+          "sourceIds": [
+            "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+            "walden-catalog-web-tempo-general-education"
+          ],
+          "notes": "The remaining 50 elective credits may be at any level. Outside options here are only Sophia courses Walden’s list equates to a named Walden course; general-education category credit is not reused as elective credit in this plan.",
+          "options": [
+            {
+              "id": "sophia-soph-0062-electives-7",
+              "provider": "Sophia",
+              "code": "SOPH-0062",
+              "title": "Introduction to Java Programming",
+              "providerCourseCode": "CS1101",
+              "codeAliases": [
+                "CS1101"
+              ],
+              "aceId": "SOPH-0062",
+              "sourceCredits": 3,
+              "sourceCreditSystem": "semester",
+              "sourceUpper": false,
+              "url": "https://www.sophia.org/online-courses/computer-science-and-it/introduction-to-java-programming/",
+              "identitySourceIds": [
+                "wgu-bsda-independent-soph-0062-20261125",
+                "wgu-bsda-java-current-syllabus-20261125"
+              ],
+              "sourceCreditStatus": "verified",
+              "sourceCreditVerification": {
+                "credits": 3,
+                "creditSystem": "semester",
+                "sourceIds": [
+                  "wgu-bsda-independent-soph-0062-20261125",
+                  "wgu-bsda-java-current-syllabus-20261125"
+                ]
+              },
+              "sourceCreditBasis": "Current independent original-provider evidence establishes this exact course and original semester-hour quantity. Receiving competency units are separate.",
+              "identityReviewId": "wgu-data-analytics-independent-identities-2026-11-25",
+              "identityCheckedOn": "2026-11-25",
+              "providerCoursePassingPercent": 70,
+              "providerCourseEffectiveDates": "September 2025 - Present",
+              "credits": 5,
+              "creditSystem": "quarter",
+              "receivingCode": "ITEC 1030",
+              "receivingTitle": "Introduction to Programming",
+              "sourceIds": [
+                "walden-oda-sophia-list"
+              ],
+              "evidence": "conditional",
+              "evidenceType": "official-receiving-school-equivalency",
+              "creditOrigin": "alternative",
+              "sourceType": "alternative",
+              "mappingChecked": "2026-12-01",
+              "mappingReviewId": "walden-oda-sophia-list-tempo-bsecs-review-2026-12-01",
+              "conditions": [
+                "Walden applies alternative credit after it receives the official Sophia transcript and the Student Success Advisor processes it.",
+                "Walden asks students to confirm the exact Sophia course and the equivalent Walden course with their Student Success Advisor before signing up.",
+                "Walden’s Sophia list is shared by course-based and Tempo Learning® programs; confirm with your Tempo academic coach that the Sophia course applies to this Tempo competency course."
+              ],
+              "upper": false,
+              "receivingClassification": "Lower level (as counted in this plan)",
+              "sophiaListCode": "CS1101",
+              "modality": "Tempo Learning®",
+              "placementBasis": "Walden’s Sophia list names ITEC 1030 for this Sophia course."
+            },
+            {
+              "id": "university-engl-2002",
+              "provider": "University",
+              "code": "ENGL 2002",
+              "title": "Professional Writing for Successful Communication",
+              "credits": 5,
+              "upper": false,
+              "creditSystem": "quarter",
+              "creditOrigin": "institutional",
+              "sourceIds": [
+                "walden-catalog-web-tempo-general-education"
+              ],
+              "evidence": "published"
+            }
+          ]
+        },
+        {
+          "id": "electives-8",
+          "title": "Elective in any area · course 8 of 10",
+          "credits": 5,
+          "category": "electives",
+          "group": "electives",
+          "subgroup": "electives",
+          "upper": false,
+          "institutionalOnly": false,
+          "selectionRequired": true,
+          "allocationOf": "electives",
+          "sourceIds": [
+            "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+            "walden-catalog-web-tempo-general-education"
+          ],
+          "notes": "The remaining 50 elective credits may be at any level. Outside options here are only Sophia courses Walden’s list equates to a named Walden course; general-education category credit is not reused as elective credit in this plan.",
+          "options": [
+            {
+              "id": "sophia-soph-0022-electives-8",
+              "provider": "Sophia",
+              "code": "SOPH-0022",
+              "title": "U.S. History I",
+              "sourceCredits": 3,
+              "sourceCreditSystem": "semester",
+              "url": "https://www.sophia.org/online-courses/social-science/us-history-i/",
+              "identitySourceIds": [
+                "wgu-sophia-business-current"
+              ],
+              "sourceCreditStatus": "verified",
+              "sourceCreditVerification": {
+                "credits": 3,
+                "creditSystem": "semester",
+                "sourceIds": [
+                  "wgu-sophia-business-current"
+                ]
+              },
+              "sourceCreditBasis": "Original source semester credits are independently retained from the provider page or current linked syllabus; they are not copied from the WGU CU award.",
+              "credits": 5,
+              "creditSystem": "quarter",
+              "receivingCode": "HIST 2050C",
+              "receivingTitle": "US History Through the Lens of Social Change",
+              "sourceIds": [
+                "walden-oda-sophia-list"
+              ],
+              "evidence": "conditional",
+              "evidenceType": "official-receiving-school-equivalency",
+              "creditOrigin": "alternative",
+              "sourceType": "alternative",
+              "mappingChecked": "2026-12-01",
+              "mappingReviewId": "walden-oda-sophia-list-tempo-bsecs-review-2026-12-01",
+              "conditions": [
+                "Walden applies alternative credit after it receives the official Sophia transcript and the Student Success Advisor processes it.",
+                "Walden asks students to confirm the exact Sophia course and the equivalent Walden course with their Student Success Advisor before signing up.",
+                "Walden’s Sophia list is shared by course-based and Tempo Learning® programs; confirm with your Tempo academic coach that the Sophia course applies to this Tempo competency course."
+              ],
+              "upper": false,
+              "receivingClassification": "Lower level (as counted in this plan)",
+              "sophiaListCode": "HIST1001",
+              "modality": "Tempo Learning®",
+              "placementBasis": "Walden’s Sophia list names HIST 2050C for this Sophia course."
+            },
+            {
+              "id": "university-busi-1002",
+              "provider": "University",
+              "code": "BUSI 1002",
+              "title": "Introduction to Management",
+              "credits": 5,
+              "upper": false,
+              "creditSystem": "quarter",
+              "creditOrigin": "institutional",
+              "sourceIds": [
+                "walden-catalog-web-tempo-general-education"
+              ],
+              "evidence": "published"
+            }
+          ]
+        },
+        {
+          "id": "electives-9",
+          "title": "Elective in any area · course 9 of 10",
+          "credits": 5,
+          "category": "electives",
+          "group": "electives",
+          "subgroup": "electives",
+          "upper": false,
+          "institutionalOnly": false,
+          "selectionRequired": true,
+          "allocationOf": "electives",
+          "sourceIds": [
+            "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+            "walden-catalog-web-tempo-general-education"
+          ],
+          "notes": "The remaining 50 elective credits may be at any level. Outside options here are only Sophia courses Walden’s list equates to a named Walden course; general-education category credit is not reused as elective credit in this plan.",
+          "options": [
+            {
+              "id": "sophia-soph-0005-electives-9",
+              "provider": "Sophia",
+              "code": "SOPH-0005",
+              "title": "Introduction to Statistics",
+              "sourceCredits": 3,
+              "sourceCreditSystem": "semester",
+              "url": "https://www.sophia.org/online-courses/math/introduction-to-statistics/",
+              "identitySourceIds": [
+                "wgu-sophia-business-current"
+              ],
+              "sourceCreditStatus": "verified",
+              "sourceCreditVerification": {
+                "credits": 3,
+                "creditSystem": "semester",
+                "sourceIds": [
+                  "wgu-sophia-business-current"
+                ]
+              },
+              "sourceCreditBasis": "Original source semester credits are independently retained from the provider page or current linked syllabus; they are not copied from the WGU CU award.",
+              "credits": 5,
+              "creditSystem": "quarter",
+              "receivingCode": "STAT 2002",
+              "receivingTitle": "Business Statistics",
+              "sourceIds": [
+                "walden-oda-sophia-list"
+              ],
+              "evidence": "conditional",
+              "evidenceType": "official-receiving-school-equivalency",
+              "creditOrigin": "alternative",
+              "sourceType": "alternative",
+              "mappingChecked": "2026-12-01",
+              "mappingReviewId": "walden-oda-sophia-list-tempo-bsecs-review-2026-12-01",
+              "conditions": [
+                "Walden applies alternative credit after it receives the official Sophia transcript and the Student Success Advisor processes it.",
+                "Walden asks students to confirm the exact Sophia course and the equivalent Walden course with their Student Success Advisor before signing up.",
+                "Walden’s Sophia list is shared by course-based and Tempo Learning® programs; confirm with your Tempo academic coach that the Sophia course applies to this Tempo competency course.",
+                "Walden’s list: students who have already completed STAT 2002, PSYC 3002, STAT 2001 or STAT 3001 should not take Sophia’s Introduction to Statistics."
+              ],
+              "upper": false,
+              "receivingClassification": "Lower level (as counted in this plan)",
+              "sophiaListCode": "STAT1001",
+              "modality": "Tempo Learning®",
+              "placementBasis": "Walden’s Sophia list names STAT 2002 for this Sophia course."
+            },
+            {
+              "id": "university-busi-2001",
+              "provider": "University",
+              "code": "BUSI 2001",
+              "title": "Business Law",
+              "credits": 5,
+              "upper": false,
+              "creditSystem": "quarter",
+              "creditOrigin": "institutional",
+              "sourceIds": [
+                "walden-catalog-web-tempo-general-education"
+              ],
+              "evidence": "published"
+            }
+          ]
+        },
+        {
+          "id": "electives-10",
+          "title": "Elective in any area · course 10 of 10",
+          "credits": 5,
+          "category": "electives",
+          "group": "electives",
+          "subgroup": "electives",
+          "upper": false,
+          "institutionalOnly": false,
+          "selectionRequired": true,
+          "allocationOf": "electives",
+          "sourceIds": [
+            "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+            "walden-catalog-web-tempo-general-education"
+          ],
+          "notes": "The remaining 50 elective credits may be at any level. Outside options here are only Sophia courses Walden’s list equates to a named Walden course; general-education category credit is not reused as elective credit in this plan.",
+          "options": [
+            {
+              "id": "sophia-soph-0090-electives-10",
+              "provider": "Sophia",
+              "code": "SOPH-0090",
+              "title": "Intro to Criminal Justice",
+              "sourceCredits": 3,
+              "sourceCreditSystem": "semester",
+              "credits": 5,
+              "creditSystem": "quarter",
+              "receivingCode": "CRJS 1001",
+              "receivingTitle": "Contemporary Criminal Justice Systems",
+              "sourceIds": [
+                "walden-oda-sophia-list"
+              ],
+              "evidence": "conditional",
+              "evidenceType": "official-receiving-school-equivalency",
+              "creditOrigin": "alternative",
+              "sourceType": "alternative",
+              "mappingChecked": "2026-12-01",
+              "mappingReviewId": "walden-oda-sophia-list-tempo-bsecs-review-2026-12-01",
+              "conditions": [
+                "Walden applies alternative credit after it receives the official Sophia transcript and the Student Success Advisor processes it.",
+                "Walden asks students to confirm the exact Sophia course and the equivalent Walden course with their Student Success Advisor before signing up.",
+                "Walden’s Sophia list is shared by course-based and Tempo Learning® programs; confirm with your Tempo academic coach that the Sophia course applies to this Tempo competency course."
+              ],
+              "upper": false,
+              "receivingClassification": "Lower level (as counted in this plan)",
+              "sophiaListCode": "CRIM1001",
+              "modality": "Tempo Learning®",
+              "placementBasis": "Walden’s Sophia list names CRJS 1001 for this Sophia course."
+            },
+            {
+              "id": "university-econ-1002",
+              "provider": "University",
+              "code": "ECON 1002",
+              "title": "Microeconomics",
+              "credits": 5,
+              "upper": false,
+              "creditSystem": "quarter",
+              "creditOrigin": "institutional",
+              "sourceIds": [
+                "walden-catalog-web-tempo-general-education"
+              ],
+              "evidence": "published"
+            }
+          ]
+        },
+        {
+          "id": "educ-4220tl",
+          "code": "EDUC 4220TL",
+          "title": "Early Childhood Professionalism",
+          "credits": 5,
+          "category": "major",
+          "group": "major",
+          "subgroup": "capstone",
+          "upper": true,
+          "institutionalOnly": true,
+          "sourceIds": [
+            "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+            "walden-handbook-bsecs-transfer"
+          ],
+          "notes": "Capstone competency, planned last and completed at Walden (the handbook accepts no transfer credit for EDUC 4220).",
+          "prerequisites": [
+            "educ-1005tl",
+            "educ-1101tl",
+            "educ-1102tl",
+            "educ-2102tl",
+            "educ-2403tl",
+            "educ-3013tl",
+            "educ-3401tl",
+            "educ-3402tl",
+            "educ-3403tl",
+            "educ-3404tl",
+            "educ-4019tl",
+            "educ-4120tl",
+            "educ-4121tl",
+            "educ-4122tl"
+          ],
+          "prerequisiteSourceIds": [
+            "walden-catalog-2025-26-feb-2026-tempo-bsecs"
+          ],
+          "prerequisiteNotes": "Planned last, after the core competencies (the catalog lists it as the Capstone Competency).",
+          "options": []
+        }
+      ]
     }
   ],
   "routes": [
@@ -9711,6 +12073,34 @@
       "learningFormat": "Tempo Learning®",
       "url": "https://academics.waldenu.edu/ld.php?content_id=84025776",
       "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bscj",
+      "degreeUnits": 180,
+      "degreeCredits": 180,
+      "creditUnit": "quarter",
+      "status": "listed",
+      "checkedOn": "2026-12-01"
+    },
+    {
+      "id": "walden-university-bs-early-childhood-studies-tempo",
+      "title": "BS in Early Childhood Studies (Tempo Learning®)",
+      "school": "Walden University",
+      "schoolId": "walden-university",
+      "level": "bachelor",
+      "modalities": [
+        "online"
+      ],
+      "field": "education",
+      "fields": [
+        "education"
+      ],
+      "goals": [
+        "any-degree",
+        "career-growth",
+        "change-career"
+      ],
+      "paceModel": "competency-subscription",
+      "learningFormat": "Tempo Learning®",
+      "url": "https://academics.waldenu.edu/ld.php?content_id=84025776",
+      "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
       "degreeUnits": 180,
       "degreeCredits": 180,
       "creditUnit": "quarter",
