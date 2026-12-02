@@ -39,6 +39,18 @@
   const field = (name,label,value = '',attributes = '') => '<label class="portal-field"><span>' + esc(label) + '</span><input name="' + name + '" value="' + esc(value) + '" ' + attributes + '></label>';
   function notice(message) {$('account-status').textContent = message;}
   function error(message) {$('account-error').hidden = !message; $('account-error').textContent = message || '';}
+  function clearPasswordError(form) {
+    const input = form?.querySelector?.('[name="password"]'), target = form?.querySelector?.('#account-password-error');
+    if (target) {target.textContent = ''; target.hidden = true;}
+    input?.removeAttribute?.('aria-invalid');
+  }
+  // A rejected password is explained right under the password field. The typed
+  // values stay in place, the field takes focus and the form stays usable.
+  function passwordError(form,message) {
+    const input = form?.querySelector?.('[name="password"]'), target = form?.querySelector?.('#account-password-error');
+    if (!input || !target) {formError(form,message); return;}
+    target.textContent = message; target.hidden = false; input.setAttribute('aria-invalid','true'); input.focus();
+  }
   function formError(form,message) {const target = form?.querySelector('.account-form-error'); if (target) target.textContent = message; else error(message);}
   function storageDraft() {return Account.deviceDraft();}
   function date(value) {const d = new Date(typeof value === 'number' && value < 1e12 ? value * 1000 : value); return Number.isNaN(d.valueOf()) ? 'Date unavailable' : d.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});}
@@ -73,7 +85,7 @@
     const providers = authStatus.providers || [], emailEnabled = providers.includes('email');
     const tabs = !forgot && !recovery ? '<div class="account-tabs" role="group" aria-label="Account access"><button type="button" aria-pressed="' + !signup + '" data-action="login-mode">Sign in</button><button type="button" aria-pressed="' + signup + '" data-action="signup-mode">Create account</button></div>' : '';
     const google = providers.includes('google') && !forgot && !recovery ? '<a class="portal-secondary account-google" href="/auth/google?returnTo=' + esc(encodeURIComponent(returnPath)) + '" target="_top">Continue with Google</a>' + (emailEnabled ? '<div class="account-divider">or use email</div>' : '') : '';
-    const emailForm = emailEnabled || recovery ? '<form id="account-auth-form">' + (!recovery ? field('email','Email address','', 'type="email" autocomplete="email" maxlength="254" required') : '') + (!forgot ? field('password',recovery ? 'New password' : 'Password','', 'type="password" autocomplete="' + (signup || recovery ? 'new-password' : 'current-password') + '" minlength="' + (signup || recovery ? '12' : '1') + '" maxlength="128" required') : '') + (signup || recovery ? '<p class="account-meta">Use at least 12 characters.</p>' : '') + '<p class="account-form-error" role="alert"></p><button class="portal-primary" type="submit">' + (recovery ? 'Save new password' : forgot ? 'Send reset link' : signup ? 'Create account' : 'Sign in') + '</button></form>' : '';
+    const emailForm = emailEnabled || recovery ? '<form id="account-auth-form">' + (!recovery ? field('email','Email address','', 'type="email" autocomplete="email" maxlength="254" required') : '') + (!forgot ? field('password',recovery ? 'New password' : 'Password','', 'type="password" autocomplete="' + (signup || recovery ? 'new-password' : 'current-password') + '" minlength="' + (signup || recovery ? '12' : '1') + '" maxlength="128" aria-describedby="account-password-error' + (signup || recovery ? ' account-password-hint' : '') + '" required') + '<p class="account-field-error" id="account-password-error" role="alert" hidden></p>' : '') + (signup || recovery ? '<p class="account-meta" id="account-password-hint">Use at least 12 characters. Passwords that have appeared in a known data breach aren’t accepted.</p>' : '') + '<p class="account-form-error" role="alert"></p><button class="portal-primary" type="submit">' + (recovery ? 'Save new password' : forgot ? 'Send reset link' : signup ? 'Create account' : 'Sign in') + '</button></form>' : '';
     return '<div class="account-shell account-auth"><h1>' + title + '</h1><p class="account-lede">' + subtitle + '</p>' + tabs + google + emailForm + '<div class="portal-links">' + (!signup && !forgot && !recovery && emailEnabled ? '<button type="button" data-action="forgot-mode">Forgot password?</button>' : '') + (forgot || recovery ? '<button type="button" data-action="login-mode">Back to sign in</button>' : '') + '<a href="portal.html">Explore without signing in</a>' + (!forgot && !recovery ? '<a href="portal.html?view=preferences">My preferences</a>' : '') + '</div><p class="account-meta">Your account plans are private. Publishing a community plan is a separate choice. Read our <a href="privacy/">privacy information</a>.</p></div>';
   }
   function confirmHTML(kind,item) {
@@ -188,10 +200,12 @@
     });
     else if (b.dataset.downloadPlan) run(async () => {const result = await Account.api('/plans/' + encodeURIComponent(b.dataset.downloadPlan)); download(result.item.state,'degreesteps-saved-plan.json');});
   });
+  document.addEventListener('input',event => {if (event.target?.name === 'password' && event.target.form?.id === 'account-auth-form') clearPasswordError(event.target.form);});
   document.addEventListener('submit',event => {
     const form = event.target; if (!form.id?.startsWith('account-')) return;
-    event.preventDefault(); if (actionPending) return; error('');
+    event.preventDefault(); if (actionPending) return; error(''); clearPasswordError(form);
     const data = new FormData(form), submitter = event.submitter, originalText = submitter?.textContent;
+    const recoveryAttempt = form.id === 'account-auth-form' && mode === 'recovery' && authStatus.recovery;
     actionPending = true; if (submitter) {submitter.disabled = true; submitter.textContent = 'Working…';}
     (async () => {
       try {
@@ -222,6 +236,8 @@
           migrationNotice = 'Your saved plans changed while we were moving them. Nothing on this device was changed. Review the latest list and keep a backup before trying again.';
           await loadMigration({keepNotice:true}); render(); notice('The move was paused so we can keep every saved plan safe.');
         } else if (e.status === 409 && form.id === 'account-save-form') {conflict = true; render(); notice('This account plan changed on another device. Save a new copy or open the latest version.');}
+        else if (form.id === 'account-auth-form' && e.field === 'password') passwordError(form,e.message);
+        else if (form.id === 'account-auth-form' && recoveryAttempt && e.status === 401) {mode = 'forgot'; authStatus.recovery = false; error(''); render(true); notice('That reset link has expired. Enter your email and we’ll send a new one.');}
         else formError(form,e.message);
       } finally {actionPending = false; if (submitter?.isConnected) {submitter.disabled = false; submitter.textContent = originalText;}}
     })();

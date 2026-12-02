@@ -26,7 +26,9 @@ In Supabase Authentication URL configuration:
 - Site URL: `https://degreepath-open-2026.ccollins203.chatgpt.site`.
 - Allowed redirect URL: `https://degreepath-open-2026.ccollins203.chatgpt.site/auth/complete`.
 
-Enable email/password sign-in and email confirmation. PKCE signup requires confirmation to be enabled. Use a suitable minimum password policy; the DegreePath form requires at least 10 characters. Before public promotion, configure a verified sender/custom SMTP service and check Supabase’s current email restrictions, rate limits and deliverability guidance. The default sender is intended for limited testing, not a large student launch.
+Enable email/password sign-in and email confirmation. PKCE signup requires confirmation to be enabled. Use a suitable minimum password policy; the DegreeSteps form and server require at least 12 characters. Leaked-password protection (Supabase Auth → Sign In / Providers → Email → “Prevent use of leaked passwords”, a Pro-plan setting) only checks passwords when they are set at sign-up, password change and password reset; it never affects signing in. The account page shows a plain message under the password field when a password is rejected (`weak_password` with reason `pwned`), keeps what the student typed and leaves the form usable. Supabase reports the reason in `error_code`; the server reads that, not the numeric `code`.
+
+Before public promotion, configure a verified sender/custom SMTP service and check Supabase’s current email restrictions, rate limits and deliverability guidance. The default sender is intended for limited testing, not a large student launch.
 
 The email flow uses Supabase’s standard PKCE protocol. Students must open confirmation and reset links in the browser where they started the request, within the allowed time. The form and confirmation messages disclose this. Email links opened on a different device/browser fail safely and require a new request. This implementation does not claim automatic cross-device email-link completion.
 

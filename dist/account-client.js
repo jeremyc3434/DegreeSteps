@@ -19,7 +19,7 @@
     let body; try {body = await response.json();} catch {body = {};}
     if (!response.ok) {
       const error = new Error(typeof body.error === 'string' ? body.error : typeof body.message === 'string' ? body.message : 'That account action could not be completed. Please try again.');
-      error.status = response.status; error.code = body.code; throw error;
+      error.status = response.status; error.code = body.code; if (typeof body.field === 'string') error.field = body.field; throw error;
     }
     return body;
   }
