@@ -64,16 +64,16 @@ function shellMarkup({withHeader,search='',page='/plan.html'}){
  return shell.innerHTML;
 }
 
-test('the workspace has five persistent destinations, with course help, preferences, resources and account reachable',()=>{
+test('the workspace has three persistent destinations (This week, My plan, Explore), with courses, course help, community, preferences, resources and account reachable',()=>{
  const markup=shellMarkup({withHeader:true});
  assert.doesNotMatch(markup,/data-ds-header|dp-shell-subnav/,'the app has its own task header rather than stacked website navigation');
  for(const selector of ['dp-shell-nav','dp-shell-bottom']){
   const nav=markup.match(new RegExp('<nav class="'+selector+'"[^>]*>([\\s\\S]*?)<\\/nav>'))?.[1];assert(nav,selector);
-  assert.deepEqual([...nav.matchAll(/data-shell-nav="([a-z]+)"/g)].map(m=>m[1]),['plan','credits','learning','programs','community']);
+  assert.deepEqual([...nav.matchAll(/data-shell-nav="([a-z]+)"/g)].map(m=>m[1]),['week','plan','programs']);
   assert.equal((nav.match(/aria-current="page"/g)||[]).length,1,'only the actual page is current');
  }
  const links=hrefs(markup);
- for(const target of ['plan.html','courses.html?tab=mine','learn.html','programs.html','community.html?tab=feed','portal.html?view=preferences','compare-plans.html','account.html','library.html','/transfer/','/'])assert(links.has(target),'still linked: '+target);
+ for(const target of ['week.html','plan.html','courses.html?tab=mine','learn.html','programs.html','community.html?tab=feed','portal.html?view=preferences','compare-plans.html','account.html','library.html','/transfer/','/'])assert(links.has(target),'still linked: '+target);
  for(const hook of ['data-shell-account-label','data-shell-account-detail','dp-shell-avatar','dp-shell-save-account','dp-shell-save"','id="dp-shell-page-title"'])assert(markup.includes(hook),hook);
  assert.equal((markup.match(/id="dp-shell-page-title"/g)||[]).length,1);
  assert.equal((markup.match(/data-shell-account-label/g)||[]).length,1,'account identity has one source of presentation');
