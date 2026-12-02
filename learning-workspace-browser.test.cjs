@@ -33,13 +33,14 @@ assert.equal(layoutPaper.trim().split(/\s+/).length,2500);
 
 
 async function check(name, fn) {
+  if (process.env.LEARNING_BROWSER_ONLY && !name.includes(process.env.LEARNING_BROWSER_ONLY)) return;
   await fn(); passed++; console.log('PASS ' + name);
 }
 async function screenshot(page, name) {
   await page.evaluate(() => window.scrollTo({ top: 0, left: 0, behavior: 'instant' }));
   await page.screenshot({ path: path.join(screenshotRoot, name), fullPage: true });
 }
-async function fixture({ signedIn = true, enabled = true, width = 1440, failFirstRun = false, terminalFailure = false, injectedContent = false, structuredIntroOnly = false, quizItems = null, quizReview = null, delayFeedback = false, failFeedback = false, delayProjectSave = false, delayDraftSave = false, assignmentFormat = null, reviewFlags = [], paperExportsEnabled = true, longPaper = false } = {}) {
+async function fixture({ signedIn = true, enabled = true, width = 1440, failFirstRun = false, terminalFailure = false, injectedContent = false, structuredIntroOnly = false, quizItems = null, quizReview = null, delayFeedback = false, failFeedback = false, delayProjectSave = false, delayDraftSave = false, assignmentFormat = null, reviewFlags = [], paperExportsEnabled = true, longPaper = false, draftsRetired = false } = {}) {
   const context = await browser.newContext({ viewport: { width, height: width < 600 ? 844 : 1100 }, acceptDownloads: true });
   contexts.push(context);
   const page = await context.newPage();
@@ -81,7 +82,7 @@ async function fixture({ signedIn = true, enabled = true, width = 1440, failFirs
     if (data) state.writes.push({ path: p, method, body: copy(data), headers: request.headers() }); else state.reads.push(p);
     if (p === '/api/auth/session' || p === '/api/portal/session') return json({ user: signedIn ? { id: 'sb-11111111-1111-4111-8111-111111111111', alias: 'Avery', displayName: 'Avery' } : null, authConfigured: true });
     if (p === '/api/auth/status') return json({ configured: true, providers: ['email', 'google'] });
-    if (p === '/api/learning/status') return json({ enabled, signedIn, authenticated: signedIn, user: signedIn ? { id: 'sb-11111111-1111-4111-8111-111111111111', displayName: 'Avery' } : null, storageReady: true, paperExportsEnabled: state.paperExportsEnabled, aiConfigured: true, kinds: ['writing', 'study', 'quiz', 'flashcards', 'presentation', 'discussion'], actions: ['plan', 'draft', 'review', 'study', 'quiz', 'flashcards', 'presentation', 'discussion'], limits: { courses: 50, projects: 100, syllabus: 24000, prompt: 12000 }, usage:copy(betaUsage) });
+    if (p === '/api/learning/status') return json({ enabled, signedIn, authenticated: signedIn, user: signedIn ? { id: 'sb-11111111-1111-4111-8111-111111111111', displayName: 'Avery' } : null, storageReady: true, paperExportsEnabled: state.paperExportsEnabled, ...(draftsRetired?{draftsEnabled:false,retiredActions:['draft','presentation','discussion'],retiredKinds:['presentation','flashcards']}:{}), aiConfigured: true, kinds: ['writing', 'study', 'quiz', 'flashcards', 'presentation', 'discussion'], actions: ['plan', 'draft', 'review', 'study', 'quiz', 'flashcards', 'presentation', 'discussion'], limits: { courses: 50, projects: 100, syllabus: 24000, prompt: 12000 }, usage:copy(betaUsage) });
     if (p === '/api/learning/billing/status') return json({ checkoutEnabled: false, paymentsEnabled: false, pilotEnabled: true, enabled: true, currency: 'USD', products:copy(disabledPaymentProducts), usage:copy(betaUsage), message:'All six tools are included in the free beta.' });
     if (p.startsWith('/api/learning/billing/')) return json({error:'Purchases are not available during the beta.',code:'payments_disabled'},503);
     if (!signedIn && p.startsWith('/api/learning/')) return json({ error: 'Sign in to open your private course workspace.', code: 'sign_in_required' }, 401);
@@ -776,6 +777,34 @@ async function openSavedHistory(page,id,expected){
       await createProject(page,'writing',{title:'Paper B current work'});await runAction(page,'draft');await waitForPaper(page);const second=state.projects[1],calls=state.modelCalls;
       await page.locator('#learning-back-projects').click();state.holdHistoryProjectId=first.id;const older=page.waitForResponse(response=>new URL(response.url()).pathname==='/api/learning/projects/'+first.id+'/history');await openSavedProject(page,first.id);await waitUntil(()=>typeof state.releaseHistoryOpen==='function','The delayed saved-paper lookup did not start');await page.locator('#learning-back-projects').click();await openSavedProject(page,second.id);await waitForPaper(page);
       const text=studentPaper+'\n\nThis unsaved paragraph belongs only to the second current project.';await page.locator('#learning-draft-body').fill(text);state.releaseHistoryOpen();await(await older).finished();await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));assert.equal(new URL(page.url()).searchParams.get('project'),second.id);assert.equal(await page.locator('#learning-project-title').innerText(),second.title);assert.equal(await page.locator('#learning-draft-body').inputValue(),text);assert.equal(state.modelCalls,calls);assert.notEqual(second.artifact.content,text,'New typing remains unsaved until the student saves it');await decideUnsaved(page,false,()=>page.locator('#learning-back-projects').click());assert.equal(await page.locator('#learning-draft-body').inputValue(),text);
+    });
+
+
+    await check('retired drafting hides paper, post and slide generation, offers an outline, and keeps earlier AI drafts read-only',async()=>{
+      for(const width of[1440,390]){
+        const {page,state}=await fixture({width,draftsRetired:true});await createCourse(page);
+        assert(await page.locator('#learning-retired-notice').isVisible(),'retirement notice is visible');
+        assert.equal(await page.locator('#learning-retired-notice a[href="/integrity/"]').count(),1);
+        const visible=await page.locator('[data-new-kind]').evaluateAll(nodes=>nodes.filter(node=>!node.hidden&&node.getClientRects().length).map(node=>node.dataset.newKind).sort());
+        assert.deepEqual(visible,['discussion','quiz','study','writing']);
+        await createProject(page,'writing');
+        if(await page.locator('#learning-writing-workspace').isVisible()){await paperPanel(page,'review');const tools=page.locator('#learning-paper-ai-actions');if(!await tools.evaluate(node=>node.open))await tools.locator(':scope > summary').click();}
+        const actions=await page.locator('[data-run-action]').evaluateAll(nodes=>nodes.map(node=>node.dataset.runAction));
+        assert(!actions.includes('draft'),'no draft action: '+actions.join(','));assert(actions.includes('plan'));
+        assert.equal(await page.locator('#learning-paper-next-action').innerText(),'Build my outline');
+        assert.equal(await page.locator('#learning-paper-next-action').getAttribute('data-paper-action'),'outline');
+        assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'retired workspace overflows at '+width);
+        await screenshot(page,'degreesteps-learning-retired-'+width+'.png');
+        if(await page.locator('#learning-build-draft').isVisible())assert.equal(await page.locator('#learning-build-draft').innerText(),'Add to my outline');
+        assert(!state.writes.some(row=>row.body?.action==='draft'),'no draft request was sent');
+        const item=state.projects.at(-1);item.artifact={...item.artifact,action:'draft',content:'An earlier AI-generated beta paper about flexible work.'};item.revision+=1;
+        await page.goto(origin+'/learn.html?course='+item.courseId+'&project='+item.id);await page.locator('#learning-project-view').waitFor();
+        await page.waitForFunction(()=>document.getElementById('learning-draft-body')?.value.includes('earlier AI-generated'));
+        assert.equal(await page.locator('#learning-draft-body').evaluate(node=>node.readOnly),true,'earlier AI draft is read-only');
+        assert.match(await page.locator('#learning-project-state').innerText(),/AI-generated \(beta\) · read-only/);
+        for(const id of['learning-draft-save','learning-paper-review-button'])assert.equal(await page.locator('#'+id).isVisible(),false,id+' hidden');
+        assert.equal(await page.locator('#learning-paper-next-action').getAttribute('data-paper-action'),'ideas');
+      }
     });
 
     await check('desktop and phone keep readable task controls within the viewport', async () => {
