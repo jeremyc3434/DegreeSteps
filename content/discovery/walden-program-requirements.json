@@ -1,0 +1,102 @@
+{
+ "schemaVersion": 1,
+ "sources": [
+  {
+   "id": "walden-tempo-mba-catalog-assessments-2026-12-02",
+   "kind": "university",
+   "url": "https://academics.waldenu.edu/ld.php?content_id=84025776#pages=739-742",
+   "title": "Walden catalog 2025-2026 (February 2026): Tempo Learning MBA competency assessments",
+   "checkedOn": "2026-12-02",
+   "quote": "A student must successfully achieve or master all competency assessments to graduate from the program.",
+   "capture": "content/source-captures/66d74b80b5a4e1eb.txt",
+   "sha256": "66d74b80b5a4e1eb251bdc1291f667f479c952589dedb39ea1be8deb2d8c3a5a"
+  },
+  {
+   "id": "walden-tempo-mshrm-catalog-assessments-2026-12-02",
+   "kind": "university",
+   "url": "https://academics.waldenu.edu/ld.php?content_id=84025776#pages=749-754",
+   "title": "Walden catalog 2025-2026 (February 2026): Tempo Learning MS in Human Resource Management competency assessments",
+   "checkedOn": "2026-12-02",
+   "quote": "A student must successfully achieve or master all competency assessments to graduate from the program.",
+   "capture": "content/source-captures/ec6e52e1faa41e67.txt",
+   "sha256": "ec6e52e1faa41e67ad979daac3ef3eb22ff904f6041a92895bc4d5148c3e133b"
+  },
+  {
+   "id": "walden-tempo-mshrm-catalog-track-2026-12-02",
+   "kind": "university",
+   "url": "https://academics.waldenu.edu/ld.php?content_id=84025776#pages=749-754",
+   "title": "Walden catalog 2025-2026 (February 2026): Tempo Learning MS in Human Resource Management track note",
+   "checkedOn": "2026-12-02",
+   "quote": "is available for Track 1 only",
+   "capture": "content/source-captures/ec6e52e1faa41e67.txt",
+   "sha256": "ec6e52e1faa41e67ad979daac3ef3eb22ff904f6041a92895bc4d5148c3e133b"
+  }
+ ],
+ "reviews": [
+  {
+   "id": "walden-tempo-mba-requirements-2026-12-02",
+   "modelIds": [
+    "curriculum-walden-university-mba-tempo"
+   ],
+   "catalogYear": "2025-2026",
+   "modality": "online",
+   "programBindings": [
+    {
+     "modelId": "curriculum-walden-university-mba-tempo",
+     "degreeUrl": "https://academics.waldenu.edu/ld.php?content_id=84025776#pages=739-742"
+    }
+   ],
+   "facts": [
+    {
+     "id": "walden-tempo-mba-competency-assessments",
+     "kind": "assessment",
+     "scope": "program",
+     "label": "Pass every competency assessment",
+     "detail": "Walden’s catalog says a student must achieve or master all competency assessments to graduate from the Tempo Learning program. This is a graduation requirement. The catalog excerpt does not state a passing score or how assessments are monitored, and it does not establish any transfer credit.",
+     "prominent": false,
+     "sourceIds": [
+      "walden-tempo-mba-catalog-assessments-2026-12-02"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "walden-tempo-mshrm-requirements-2026-12-02",
+   "modelIds": [
+    "curriculum-walden-university-ms-human-resource-management-tempo"
+   ],
+   "catalogYear": "2025-2026",
+   "modality": "online",
+   "programBindings": [
+    {
+     "modelId": "curriculum-walden-university-ms-human-resource-management-tempo",
+     "degreeUrl": "https://academics.waldenu.edu/ld.php?content_id=84025776#pages=749-754"
+    }
+   ],
+   "facts": [
+    {
+     "id": "walden-tempo-mshrm-competency-assessments",
+     "kind": "assessment",
+     "scope": "program",
+     "label": "Pass every competency assessment",
+     "detail": "Walden’s catalog says a student must achieve or master all competency assessments to graduate from the Tempo Learning program. This is a graduation requirement. The catalog excerpt does not state a passing score or how assessments are monitored, and it does not establish any transfer credit.",
+     "prominent": false,
+     "sourceIds": [
+      "walden-tempo-mshrm-catalog-assessments-2026-12-02"
+     ]
+    },
+    {
+     "id": "walden-tempo-mshrm-track-1-only",
+     "kind": "admission",
+     "scope": "program",
+     "label": "Tempo is offered for Track 1 only",
+     "detail": "Walden’s catalog note says the competency-based MS in Human Resource Management is available for Track 1 only. The excerpt does not say who is in Track 1, so ask Walden whether you qualify before you enroll. Walden makes the admission decision.",
+     "sourceIds": [
+      "walden-tempo-mshrm-catalog-track-2026-12-02"
+     ],
+     "prominent": false
+    }
+   ]
+  }
+ ]
+}

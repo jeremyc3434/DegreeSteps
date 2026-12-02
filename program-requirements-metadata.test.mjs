@@ -192,9 +192,9 @@ test('the research loader keeps exact registered metadata separate from public p
   assert(Array.isArray(packets)&&packets.length>0);
   assert(packets.some(packet=>packet.reviews.some(review=>review.id==='umpi-maol-graduate-requirements-2026-11-25')));
   packets.forEach(packet=>assert.doesNotThrow(()=>validateProgramRequirementPacket(packet)));
-  const registry=read('dist/data/curriculum-registry.json'),publication=read('dist/data/publication-index.json'),quality=read('dist/data/pathway-quality-report.json'),researchOnlyId='curriculum-tesu-bsba-marketing';
+  const registry=read('dist/data/curriculum-registry.json'),publication=read('dist/data/publication-index.json'),quality=read('dist/data/pathway-quality-report.json'),researchOnlyId='curriculum-tesu-bsba-marketing',disclosedIds=['curriculum-walden-university-mba-tempo','curriculum-walden-university-ms-human-resource-management-tempo'];
   const published=new Set(publication.plans.map(plan=>plan.modelId)),files=new Map(),models=new Map();
-  for(const entry of registry.models.filter(entry=>published.has(entry.id)||entry.id===researchOnlyId)){
+  for(const entry of registry.models.filter(entry=>published.has(entry.id)||entry.id===researchOnlyId||disclosedIds.includes(entry.id))){
     if(!files.has(entry.path))files.set(entry.path,readFileSync(new URL('dist/'+entry.path,import.meta.url)));
     const document=JSON.parse(files.get(entry.path)),actual=(Array.isArray(document)?document:document.models||[document]).find(model=>model.id===entry.id);
     assert(actual,entry.id);models.set(entry.id,actual);
@@ -206,7 +206,7 @@ test('the research loader keeps exact registered metadata separate from public p
   const before=JSON.stringify({registry,publication,packets,models:[...models]}),fits={};let factCount=0;
   for(const packet of packets)for(const review of packet.reviews){
     for(const id of review.modelIds){
-      if(!published.has(id))assert.equal(id,researchOnlyId,'Only the independently verified, explicitly held Marketing curriculum may carry research-only metadata');
+      if(!published.has(id))assert(id===researchOnlyId||disclosedIds.includes(id),'Only the held Marketing curriculum and the two buildable Walden Tempo master’s plans may carry metadata without being published');
       const model=models.get(id);assert.equal(edition(model.catalogYear||model.catalog),edition(review.catalogIdentity?.label||review.catalogYear));
       assert.equal(/^online$/i.test(model.format)?'online':/^(residential|campus|on campus)$/i.test(model.format)?'campus':null,review.modality);
       const binding=review.programBindings.find(binding=>binding.modelId===id);assert(binding&&model.sources.some(source=>source.url===binding.degreeUrl),id+' has its exact degree source');
@@ -217,7 +217,7 @@ test('the research loader keeps exact registered metadata separate from public p
     const facts=assembleProgramRequirements(model,packets);assert(facts.length>0,model.id+' has researched facts');factCount+=facts.length;
     assert(!facts.some(fact=>fact.eligible===true||fact.admitted===true||fact.awardsCredit===true));
     const fit=buildProgramFit({model,requirementReviews:packets});assert.deepEqual(fit.programRequirements,facts,'The shared fit metadata emits the reviewed requirements');
-    const routeIds=published.has(model.id)?publication.plans.find(plan=>plan.modelId===model.id).routeIds:registry.models.find(entry=>entry.id===researchOnlyId).routeIds;
+    const routeIds=published.has(model.id)?publication.plans.find(plan=>plan.modelId===model.id).routeIds:registry.models.find(entry=>entry.id===model.id).routeIds;
     for(const routeId of routeIds)fits[routeId]=fit;
   }
   assert(factCount>=models.size);
@@ -226,6 +226,7 @@ test('the research loader keeps exact registered metadata separate from public p
   assert.deepEqual([...new Set(Object.values(index.plans).filter(plan=>plan.published).map(plan=>plan.modelId))].sort(),[...published].sort(),'Requirements annotations cannot expand publication eligibility');
   const heldEntries=Object.values(index.plans).filter(plan=>plan.modelId===researchOnlyId);assert.equal(heldEntries.length,registry.models.find(model=>model.id===researchOnlyId).routeIds.length,'The actual research routes and contextual facts remain available without becoming public recommendations');
   for(const entry of heldEntries){assert.equal(entry.published,false);assert.equal(entry.tier,'confirmation');assert.deepEqual(entry.fit.programRequirements,fits[registry.models.find(model=>model.id===researchOnlyId).routeIds[0]].programRequirements);}
+  for(const id of disclosedIds)for(const routeId of registry.models.find(model=>model.id===id).routeIds){const entry=index.plans[routeId];assert.equal(entry.published,false);assert.equal(entry.tier,'confirmation');assert.equal(entry.buildable,true,'The disclosed Walden conflict does not hold the plan back');assert(entry.fit.programRequirements.some(fact=>fact.kind==='assessment'),routeId+' carries its reviewed requirement facts');assert(!published.has(id));}
   assert.equal(JSON.stringify({registry,publication,packets,models:[...models]}),before);
   for(const [path,bytes]of files){const current=readFileSync(new URL('dist/'+path,import.meta.url));assert.equal(createHash('sha256').update(current).digest('hex'),createHash('sha256').update(bytes).digest('hex'));}
   assert.deepEqual(read('dist/data/publication-index.json'),publication,'Research annotations cannot promote any program');
