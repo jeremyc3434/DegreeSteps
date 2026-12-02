@@ -1,0 +1,2430 @@
+{
+ "schemaVersion": 1,
+ "asOf": "2026-11-30",
+ "rule": "Only institutions with an active institutional accreditation from ACCJC, HLC, MSCHE, NECHE, NWCCU, SACSCOC or WSCUC are shown. National-only accreditation does not pass. Program accreditation and licensure are separate and must be checked for the exact program.",
+ "regionalAccreditors": [
+  "ACCJC",
+  "HLC",
+  "MSCHE",
+  "NECHE",
+  "NWCCU",
+  "SACSCOC",
+  "WSCUC"
+ ],
+ "source": {
+  "id": "usdoe-dapip-2026-11-30",
+  "title": "U.S. Department of Education DAPIP public accreditation CSV export",
+  "url": "https://ope.ed.gov/dapip/#/download-data-files",
+  "checkedOn": "2026-11-30",
+  "sha256": "feaa0181849767c87d6221e3010693c6e93ed916025eb49ec43a3cd35cf63e52"
+ },
+ "summary": {
+  "shownSchools": 106,
+  "passing": 106,
+  "failing": 0,
+  "rankingsHidden": 14
+ },
+ "schools": [
+  {
+   "name": "American College of Education",
+   "unitId": 449889,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "HLC",
+     "name": "Higher Learning Commission",
+     "status": "reported-active",
+     "since": "1943-07-01",
+     "nextReview": "2035-08-31",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/185305"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/185305",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "American Public University",
+   "unitId": 449339,
+   "identityBasis": "reviewed-pin: American Public University is a program brand of American Public University System (IPEDS 449339). The Rankings build already ties APUS /apu/ catalog routes to this institution.",
+   "surfaces": [
+    "plans"
+   ],
+   "accreditors": [
+    {
+     "code": "HLC",
+     "name": "Higher Learning Commission",
+     "status": "reported-active",
+     "since": "2006-01-01",
+     "nextReview": "2031-08-31",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/182962"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/182962",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "American Public University System",
+   "unitId": 449339,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "plans",
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "HLC",
+     "name": "Higher Learning Commission",
+     "status": "reported-active",
+     "since": "2006-01-01",
+     "nextReview": "2031-08-31",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/182962"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/182962",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Arizona State University",
+   "unitId": 104151,
+   "identityBasis": "rankings-reviewed-identity",
+   "surfaces": [
+    "campus-facts",
+    "program-directory"
+   ],
+   "accreditors": [
+    {
+     "code": "HLC",
+     "name": "Higher Learning Commission",
+     "status": "reported-active",
+     "since": "1931-01-01",
+     "nextReview": "2033-08-31",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/101019"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/101019",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Arizona State University Campus Immersion",
+   "unitId": 104151,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "HLC",
+     "name": "Higher Learning Commission",
+     "status": "reported-active",
+     "since": "1931-01-01",
+     "nextReview": "2033-08-31",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/101019"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/101019",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Athens State University",
+   "unitId": 100812,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "SACSCOC",
+     "name": "Southern Association of Colleges and Schools Commission on Colleges",
+     "status": "reported-active",
+     "since": "1955-01-01",
+     "nextReview": "2027-06-01",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/100104"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/100104",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Azusa Pacific University",
+   "unitId": 109785,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "WSCUC",
+     "name": "WASC Senior College and University Commission",
+     "status": "reported-active",
+     "since": "1961-02-28",
+     "nextReview": "2030-06-28",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/102605"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/102605",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Baker College",
+   "unitId": 168847,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "HLC",
+     "name": "Higher Learning Commission",
+     "status": "reported-active",
+     "since": "1977-09-01",
+     "nextReview": "2030-08-31",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/122162"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/122162",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Bastyr University",
+   "unitId": 235547,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "NWCCU",
+     "name": "Northwest Commission on Colleges and Universities",
+     "status": "reported-active",
+     "since": "1989-11-01",
+     "nextReview": "2026-10-01",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/148779"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/148779",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Bay Path University",
+   "unitId": 164632,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "NECHE",
+     "name": "New England Commission of Higher Education",
+     "status": "reported-active",
+     "since": "1965-10-01",
+     "nextReview": "2036-12-31",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/120689"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/120689",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Bellevue University",
+   "unitId": 180814,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "plans",
+    "program-directory",
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "HLC",
+     "name": "Higher Learning Commission",
+     "status": "reported-active",
+     "since": "1977-01-01",
+     "nextReview": "2035-08-31",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/126757"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/126757",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Bismarck State College",
+   "unitId": 200022,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "HLC",
+     "name": "Higher Learning Commission",
+     "status": "reported-active",
+     "since": "1966-01-01",
+     "nextReview": "2029-08-31",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/134440"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/134440",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "California Baptist University",
+   "unitId": 110361,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "campus-facts",
+    "program-directory",
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "WSCUC",
+     "name": "WASC Senior College and University Commission",
+     "status": "reported-active",
+     "since": "1961-10-31",
+     "nextReview": "2035-06-29",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/102766"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/102766",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Capella University",
+   "unitId": 413413,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "HLC",
+     "name": "Higher Learning Commission",
+     "status": "reported-active",
+     "since": "1997-01-01",
+     "nextReview": "2033-08-31",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/160959"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/160959",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Capitol Technology University",
+   "unitId": 162061,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "MSCHE",
+     "name": "Middle States Commission on Higher Education",
+     "status": "reported-active",
+     "since": "1976-01-01",
+     "nextReview": "2029-01-01",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/119890"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/119890",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Central New Mexico Community College",
+   "unitId": 187532,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "HLC",
+     "name": "Higher Learning Commission",
+     "status": "reported-active",
+     "since": "1978-01-01",
+     "nextReview": "2034-08-31",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/128902"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/128902",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Central Penn College",
+   "unitId": 211477,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "MSCHE",
+     "name": "Middle States Commission on Higher Education",
+     "status": "reported-active",
+     "since": "1977-07-01",
+     "nextReview": "2030-01-01",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/139092"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/139092",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Champlain College",
+   "unitId": 230852,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "NECHE",
+     "name": "New England Commission of Higher Education",
+     "status": "reported-active",
+     "since": "1990-09-26",
+     "nextReview": "2027-06-30",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/147095"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/147095",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Champlain College Online",
+   "unitId": 230852,
+   "identityBasis": "rankings-reviewed-identity",
+   "surfaces": [
+    "plans"
+   ],
+   "accreditors": [
+    {
+     "code": "NECHE",
+     "name": "New England Commission of Higher Education",
+     "status": "reported-active",
+     "since": "1990-09-26",
+     "nextReview": "2027-06-30",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/147095"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/147095",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Charter Oak State College",
+   "unitId": 128780,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "cost-comparisons",
+    "rankings",
+    "school-pages"
+   ],
+   "accreditors": [
+    {
+     "code": "NECHE",
+     "name": "New England Commission of Higher Education",
+     "status": "reported-active",
+     "since": "1981-10-01",
+     "nextReview": "2027-06-30",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/108056"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/108056",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Claremont Lincoln University",
+   "unitId": 488387,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "WSCUC",
+     "name": "WASC Senior College and University Commission",
+     "status": "reported-active",
+     "since": "2016-02-19",
+     "nextReview": "2029-02-16",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/231411"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/231411",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Cleary University",
+   "unitId": 169327,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "HLC",
+     "name": "Higher Learning Commission",
+     "status": "reported-active",
+     "since": "1988-01-01",
+     "nextReview": "2027-08-31",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/122269"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/122269",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Columbia Southern University",
+   "unitId": 450933,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "plans",
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "SACSCOC",
+     "name": "Southern Association of Colleges and Schools Commission on Colleges",
+     "status": "reported-active",
+     "since": "2022-01-01",
+     "nextReview": "2027-12-01",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/183099"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/183099",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Dallas College",
+   "unitId": 224615,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "SACSCOC",
+     "name": "Southern Association of Colleges and Schools Commission on Colleges",
+     "status": "reported-active",
+     "since": "1968-01-01",
+     "nextReview": "2030-12-01",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/144883"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/144883",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Davenport University",
+   "unitId": 169479,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "HLC",
+     "name": "Higher Learning Commission",
+     "status": "reported-active",
+     "since": "1976-01-01",
+     "nextReview": "2033-08-31",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/122302"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/122302",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Denver College of Nursing",
+   "unitId": 454856,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "HLC",
+     "name": "Higher Learning Commission",
+     "status": "reported-active",
+     "since": "2013-10-31",
+     "nextReview": "2034-08-31",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/212948"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/212948",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "East Texas A&M University",
+   "unitId": 224554,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "school-pages"
+   ],
+   "accreditors": [
+    {
+     "code": "SACSCOC",
+     "name": "Southern Association of Colleges and Schools Commission on Colleges",
+     "status": "reported-active",
+     "since": "1925-01-01",
+     "nextReview": "2034-12-01",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/144865"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/144865",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Excelsior University",
+   "unitId": 196680,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "plans",
+    "program-directory",
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "MSCHE",
+     "name": "Middle States Commission on Higher Education",
+     "status": "reported-active",
+     "since": "1977-01-01",
+     "nextReview": "2030-01-01",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/132709"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/132709",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Fisher College",
+   "unitId": 165802,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "NECHE",
+     "name": "New England Commission of Higher Education",
+     "status": "reported-active",
+     "since": "1970-07-01",
+     "nextReview": "2030-12-31",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/121062"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/121062",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Fort Hays State University",
+   "unitId": 155061,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "HLC",
+     "name": "Higher Learning Commission",
+     "status": "reported-active",
+     "since": "1915-01-01",
+     "nextReview": "2034-08-31",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/116828"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/116828",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Franklin Pierce University",
+   "unitId": 182795,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "NECHE",
+     "name": "New England Commission of Higher Education",
+     "status": "reported-active",
+     "since": "1968-12-01",
+     "nextReview": "2028-06-30",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/127440"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/127440",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Franklin University",
+   "unitId": 202806,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "HLC",
+     "name": "Higher Learning Commission",
+     "status": "reported-active",
+     "since": "1976-01-01",
+     "nextReview": "2028-08-31",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/135577"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/135577",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Goodwin University",
+   "unitId": 129154,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "NECHE",
+     "name": "New England Commission of Higher Education",
+     "status": "reported-active",
+     "since": "2004-10-20",
+     "nextReview": "2030-12-31",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/108126"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/108126",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Grambling State University",
+   "unitId": 159009,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "SACSCOC",
+     "name": "Southern Association of Colleges and Schools Commission on Colleges",
+     "status": "reported-active",
+     "since": "1949-01-01",
+     "nextReview": "2027-06-01",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/118541"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/118541",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Grand Canyon University",
+   "unitId": 104717,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "campus-facts",
+    "plans",
+    "program-directory",
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "HLC",
+     "name": "Higher Learning Commission",
+     "status": "reported-active",
+     "since": "1968-01-01",
+     "nextReview": "2027-08-31",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/101204"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/101204",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Greenville University",
+   "unitId": 145372,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "HLC",
+     "name": "Higher Learning Commission",
+     "status": "reported-active",
+     "since": "1948-01-01",
+     "nextReview": "2027-08-31",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/113041"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/113041",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Harrisburg University of Science and Technology",
+   "unitId": 446640,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "MSCHE",
+     "name": "Middle States Commission on Higher Education",
+     "status": "reported-active",
+     "since": "2009-06-25",
+     "nextReview": "2030-01-01",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/214485"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/214485",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Indiana Institute of Technology",
+   "unitId": 151290,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "HLC",
+     "name": "Higher Learning Commission",
+     "status": "reported-active",
+     "since": "1962-01-01",
+     "nextReview": "2028-08-31",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/115074"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/115074",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Lesley University",
+   "unitId": 166452,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "NECHE",
+     "name": "New England Commission of Higher Education",
+     "status": "reported-active",
+     "since": "1952-12-01",
+     "nextReview": "2026-12-31",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/121275"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/121275",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Liberty University",
+   "unitId": 232557,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "campus-facts",
+    "cost-comparisons",
+    "plans",
+    "rankings",
+    "school-pages"
+   ],
+   "accreditors": [
+    {
+     "code": "SACSCOC",
+     "name": "Southern Association of Colleges and Schools Commission on Colleges",
+     "status": "reported-active",
+     "since": "1980-01-01",
+     "nextReview": "2026-12-01",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/147703"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/147703",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Life Pacific University",
+   "unitId": 117104,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "WSCUC",
+     "name": "WASC Senior College and University Commission",
+     "status": "reported-active",
+     "since": "2004-06-18",
+     "nextReview": "2027-02-12",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/104610"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/104610",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "McNeese State University",
+   "unitId": 159717,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "SACSCOC",
+     "name": "Southern Association of Colleges and Schools Commission on Colleges",
+     "status": "reported-active",
+     "since": "1954-01-01",
+     "nextReview": "2027-12-01",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/118824"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/118824",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Missouri Baptist University",
+   "unitId": 178244,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "HLC",
+     "name": "Higher Learning Commission",
+     "status": "reported-active",
+     "since": "1978-01-01",
+     "nextReview": "2027-08-31",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/125736"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/125736",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Monroe University",
+   "unitId": 193308,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "MSCHE",
+     "name": "Middle States Commission on Higher Education",
+     "status": "reported-active",
+     "since": "1990-07-01",
+     "nextReview": "2028-01-01",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/131201"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/131201",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Mount Vernon Nazarene University",
+   "unitId": 204194,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "HLC",
+     "name": "Higher Learning Commission",
+     "status": "reported-active",
+     "since": "1972-01-01",
+     "nextReview": "2029-08-31",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/136181"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/136181",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "National Louis University",
+   "unitId": 147536,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "HLC",
+     "name": "Higher Learning Commission",
+     "status": "reported-active",
+     "since": "1946-01-01",
+     "nextReview": "2032-08-31",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/113777"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/113777",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "National University",
+   "unitId": 119605,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "WSCUC",
+     "name": "WASC Senior College and University Commission",
+     "status": "reported-active",
+     "since": "1977-02-28",
+     "nextReview": "2028-06-30",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/105516"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/105516",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "New England College",
+   "unitId": 182980,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "NECHE",
+     "name": "New England Commission of Higher Education",
+     "status": "reported-active",
+     "since": "1967-12-01",
+     "nextReview": "2034-12-31",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/127547"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/127547",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Nichols College",
+   "unitId": 167260,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "NECHE",
+     "name": "New England Commission of Higher Education",
+     "status": "reported-active",
+     "since": "1965-12-01",
+     "nextReview": "2035-06-30",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/121664"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/121664",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Northeast College of Health Sciences",
+   "unitId": 193751,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "MSCHE",
+     "name": "Middle States Commission on Higher Education",
+     "status": "reported-active",
+     "since": "1985-07-01",
+     "nextReview": "2033-01-01",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/131353"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/131353",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Northeast Lakeview College",
+   "unitId": 488730,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "SACSCOC",
+     "name": "Southern Association of Colleges and Schools Commission on Colleges",
+     "status": "reported-active",
+     "since": "2017-12-03",
+     "nextReview": "2027-12-01",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/239062"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/239062",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Northwestern Health Sciences University",
+   "unitId": 174507,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "HLC",
+     "name": "Higher Learning Commission",
+     "status": "reported-active",
+     "since": "1988-01-01",
+     "nextReview": "2030-08-31",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/124104"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/124104",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Norwich University",
+   "unitId": 230995,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "NECHE",
+     "name": "New England Commission of Higher Education",
+     "status": "reported-active",
+     "since": "1933-12-01",
+     "nextReview": "2031-06-30",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/147183"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/147183",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Old Dominion University",
+   "unitId": 232982,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "campus-facts",
+    "plans",
+    "program-directory",
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "SACSCOC",
+     "name": "Southern Association of Colleges and Schools Commission on Colleges",
+     "status": "reported-active",
+     "since": "1951-01-01",
+     "nextReview": "2029-06-01",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/147864"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/147864",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Pacific Oaks College",
+   "unitId": 120768,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "WSCUC",
+     "name": "WASC Senior College and University Commission",
+     "status": "reported-active",
+     "since": "1959-02-28",
+     "nextReview": "2034-06-23",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/105765"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/105765",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Pathways College",
+   "unitId": 495916,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "WSCUC",
+     "name": "WASC Senior College and University Commission",
+     "status": "reported-active",
+     "since": "2022-02-25",
+     "nextReview": "2028-02-18",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/250072"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/250072",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Pierpont Community & Technical College",
+   "unitId": 443492,
+   "identityBasis": "reviewed-pin: IPEDS spells the name Pierpont Community and Technical College (443492).",
+   "surfaces": [
+    "school-pages"
+   ],
+   "accreditors": [
+    {
+     "code": "HLC",
+     "name": "Higher Learning Commission",
+     "status": "reported-active",
+     "since": "2003-01-01",
+     "nextReview": "2028-08-31",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/171580"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/171580",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Point Loma Nazarene University",
+   "unitId": 121309,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "WSCUC",
+     "name": "WASC Senior College and University Commission",
+     "status": "reported-active",
+     "since": "1949-02-28",
+     "nextReview": "2028-02-18",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/105941"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/105941",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Post University",
+   "unitId": 130183,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "NECHE",
+     "name": "New England Commission of Higher Education",
+     "status": "reported-active",
+     "since": "1972-09-01",
+     "nextReview": "2027-12-31",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/108454"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/108454",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Purdue Global",
+   "unitId": 489779,
+   "identityBasis": "rankings-reviewed-identity",
+   "surfaces": [
+    "school-pages"
+   ],
+   "accreditors": [
+    {
+     "code": "HLC",
+     "name": "Higher Learning Commission",
+     "status": "reported-active",
+     "since": "1997-01-01",
+     "nextReview": "2033-08-31",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/243692"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/243692",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Purdue University Global",
+   "unitId": 489779,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "HLC",
+     "name": "Higher Learning Commission",
+     "status": "reported-active",
+     "since": "1997-01-01",
+     "nextReview": "2033-08-31",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/243692"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/243692",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Regent University",
+   "unitId": 231651,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "campus-facts",
+    "program-directory",
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "SACSCOC",
+     "name": "Southern Association of Colleges and Schools Commission on Colleges",
+     "status": "reported-active",
+     "since": "1984-01-01",
+     "nextReview": "2027-06-01",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/147411"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/147411",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Regis University",
+   "unitId": 127918,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "HLC",
+     "name": "Higher Learning Commission",
+     "status": "reported-active",
+     "since": "1952-01-01",
+     "nextReview": "2029-08-31",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/107804"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/107804",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Rio Salado College",
+   "unitId": 105668,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "HLC",
+     "name": "Higher Learning Commission",
+     "status": "reported-active",
+     "since": "1981-01-01",
+     "nextReview": "2032-08-31",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/189246"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/189246",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Roseman University of Health Sciences",
+   "unitId": 445735,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "NWCCU",
+     "name": "Northwest Commission on Colleges and Universities",
+     "status": "reported-active",
+     "since": "2008-09-01",
+     "nextReview": "2027-10-01",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/183558"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/183558",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Rosemont College",
+   "unitId": 215691,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "MSCHE",
+     "name": "Middle States Commission on Higher Education",
+     "status": "reported-active",
+     "since": "1930-01-01",
+     "nextReview": "2029-01-01",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/141200"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/141200",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Saint Francis Medical Center College of Nursing",
+   "unitId": 148575,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "HLC",
+     "name": "Higher Learning Commission",
+     "status": "reported-active",
+     "since": "1991-01-01",
+     "nextReview": "2029-08-31",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/114105"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/114105",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "SANS Technology Institute",
+   "unitId": 493895,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "MSCHE",
+     "name": "Middle States Commission on Higher Education",
+     "status": "reported-active",
+     "since": "2013-11-21",
+     "nextReview": "2027-01-01",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/214689"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/214689",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Simpson University",
+   "unitId": 123457,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "WSCUC",
+     "name": "WASC Senior College and University Commission",
+     "status": "reported-active",
+     "since": "1969-01-31",
+     "nextReview": "2033-02-25",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/106607"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/106607",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "South College",
+   "unitId": 220552,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "program-directory",
+    "rankings",
+    "school-pages"
+   ],
+   "accreditors": [
+    {
+     "code": "SACSCOC",
+     "name": "Southern Association of Colleges and Schools Commission on Colleges",
+     "status": "reported-active",
+     "since": "2000-01-01",
+     "nextReview": "2027-06-01",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/143473"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/143473",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Southeastern Louisiana University",
+   "unitId": 160612,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "SACSCOC",
+     "name": "Southern Association of Colleges and Schools Commission on Colleges",
+     "status": "reported-active",
+     "since": "1946-01-01",
+     "nextReview": "2031-06-01",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/119234"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/119234",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Southern California University of Health Sciences",
+   "unitId": 117672,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "WSCUC",
+     "name": "WASC Senior College and University Commission",
+     "status": "reported-active",
+     "since": "1993-06-24",
+     "nextReview": "2031-06-27",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/104762"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/104762",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Southern New Hampshire University",
+   "unitId": 183026,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "cost-comparisons",
+    "plans",
+    "rankings",
+    "school-pages"
+   ],
+   "accreditors": [
+    {
+     "code": "NECHE",
+     "name": "New England Commission of Higher Education",
+     "status": "reported-active",
+     "since": "1973-12-01",
+     "nextReview": "2029-06-30",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/127565"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/127565",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Southern Oregon University",
+   "unitId": 210146,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "NWCCU",
+     "name": "Northwest Commission on Colleges and Universities",
+     "status": "reported-active",
+     "since": "1928-04-01",
+     "nextReview": "2030-10-01",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/138497"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/138497",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Strayer University",
+   "unitId": 459994,
+   "identityBasis": "reviewed-pin: Strayer's online programs are reported by Strayer University-Global Region (IPEDS 459994). Every Strayer location in IPEDS reports the same MSCHE relationship, so this choice cannot change the accreditation result.",
+   "surfaces": [
+    "plans"
+   ],
+   "accreditors": [
+    {
+     "code": "MSCHE",
+     "name": "Middle States Commission on Higher Education",
+     "status": "reported-active",
+     "since": "1981-07-01",
+     "nextReview": "2033-01-01",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/108968/108968097"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/108968/108968097",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Sullivan University",
+   "unitId": 157793,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "SACSCOC",
+     "name": "Southern Association of Colleges and Schools Commission on Colleges",
+     "status": "reported-active",
+     "since": "1979-01-01",
+     "nextReview": "2031-06-01",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/118143"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/118143",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Tennessee State University",
+   "unitId": 221838,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "SACSCOC",
+     "name": "Southern Association of Colleges and Schools Commission on Colleges",
+     "status": "reported-active",
+     "since": "1946-01-01",
+     "nextReview": "2026-06-01",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/144078"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/144078",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "The University of Arizona Global Campus",
+   "unitId": 154022,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "WSCUC",
+     "name": "WASC Senior College and University Commission",
+     "status": "reported-active",
+     "since": "2013-11-08",
+     "nextReview": "2031-06-27",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/235228"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/235228",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Thomas Edison State University",
+   "unitId": 187046,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "cost-comparisons",
+    "plans",
+    "rankings",
+    "school-pages"
+   ],
+   "accreditors": [
+    {
+     "code": "MSCHE",
+     "name": "Middle States Commission on Higher Education",
+     "status": "reported-active",
+     "since": "1977-01-01",
+     "nextReview": "2030-01-01",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/128814"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/128814",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Tiffin University",
+   "unitId": 206048,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "HLC",
+     "name": "Higher Learning Commission",
+     "status": "reported-active",
+     "since": "1985-01-01",
+     "nextReview": "2030-08-31",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/136987"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/136987",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Touro University Worldwide",
+   "unitId": 459727,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "WSCUC",
+     "name": "WASC Senior College and University Commission",
+     "status": "reported-active",
+     "since": "2005-02-28",
+     "nextReview": "2033-06-24",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/239415"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/239415",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Trevecca Nazarene University",
+   "unitId": 221892,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "SACSCOC",
+     "name": "Southern Association of Colleges and Schools Commission on Colleges",
+     "status": "reported-active",
+     "since": "1969-01-01",
+     "nextReview": "2029-06-01",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/144102"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/144102",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Troy University",
+   "unitId": 102368,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "program-directory",
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "SACSCOC",
+     "name": "Southern Association of Colleges and Schools Commission on Colleges",
+     "status": "reported-active",
+     "since": "1934-01-01",
+     "nextReview": "2026-06-01",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/100733"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/100733",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "University of Arizona Global Campus",
+   "unitId": 154022,
+   "identityBasis": "rankings-reviewed-identity",
+   "surfaces": [
+    "plans"
+   ],
+   "accreditors": [
+    {
+     "code": "WSCUC",
+     "name": "WASC Senior College and University Commission",
+     "status": "reported-active",
+     "since": "2013-11-08",
+     "nextReview": "2031-06-27",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/235228"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/235228",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "University of Bridgeport",
+   "unitId": 128744,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "NECHE",
+     "name": "New England Commission of Higher Education",
+     "status": "reported-active",
+     "since": "1951-12-01",
+     "nextReview": "2035-12-31",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/108029"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/108029",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "University of Central Missouri",
+   "unitId": 176965,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "HLC",
+     "name": "Higher Learning Commission",
+     "status": "reported-active",
+     "since": "1915-01-01",
+     "nextReview": "2034-08-31",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/125134"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/125134",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "University of Maine at Presque Isle",
+   "unitId": 161341,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "cost-comparisons",
+    "plans",
+    "rankings",
+    "school-pages"
+   ],
+   "accreditors": [
+    {
+     "code": "NECHE",
+     "name": "New England Commission of Higher Education",
+     "status": "reported-active",
+     "since": "1968-12-01",
+     "nextReview": "2033-06-30",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/255615/255615006"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/255615/255615006",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "University of Maryland Global Campus",
+   "unitId": 163204,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "plans",
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "MSCHE",
+     "name": "Middle States Commission on Higher Education",
+     "status": "reported-active",
+     "since": "1946-07-01",
+     "nextReview": "2033-01-01",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/120184"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/120184",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "University of Massachusetts Global",
+   "unitId": 262086,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "plans",
+    "program-directory",
+    "rankings",
+    "school-pages"
+   ],
+   "accreditors": [
+    {
+     "code": "WSCUC",
+     "name": "WASC Senior College and University Commission",
+     "status": "reported-active",
+     "since": "1956-03-31",
+     "nextReview": "2031-02-14",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/216825"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/216825",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "University of New England",
+   "unitId": 161457,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "NECHE",
+     "name": "New England Commission of Higher Education",
+     "status": "reported-active",
+     "since": "1966-12-01",
+     "nextReview": "2027-12-31",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/119641"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/119641",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "University of Phoenix",
+   "unitId": 484613,
+   "identityBasis": "rankings-reviewed-identity",
+   "surfaces": [
+    "plans",
+    "program-directory"
+   ],
+   "accreditors": [
+    {
+     "code": "HLC",
+     "name": "Higher Learning Commission",
+     "status": "reported-active",
+     "since": "1978-01-01",
+     "nextReview": "2033-08-31",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/101435"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/101435",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "University of Phoenix-Arizona",
+   "unitId": 484613,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "HLC",
+     "name": "Higher Learning Commission",
+     "status": "reported-active",
+     "since": "1978-01-01",
+     "nextReview": "2033-08-31",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/101435"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/101435",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "University of the Cumberlands",
+   "unitId": 156541,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "plan-starters",
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "SACSCOC",
+     "name": "Southern Association of Colleges and Schools Commission on Colleges",
+     "status": "reported-active",
+     "since": "1931-01-01",
+     "nextReview": "2026-12-01",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/117502"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/117502",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "University of the Incarnate Word",
+   "unitId": 225627,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "SACSCOC",
+     "name": "Southern Association of Colleges and Schools Commission on Colleges",
+     "status": "reported-active",
+     "since": "1925-01-01",
+     "nextReview": "2031-06-01",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/145178"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/145178",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "University of the People",
+   "unitId": 488846,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "WSCUC",
+     "name": "WASC Senior College and University Commission",
+     "status": "reported-active",
+     "since": "2024-07-31",
+     "nextReview": "2031-02-14",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/233675"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/233675",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "University of the Southwest",
+   "unitId": 188182,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "HLC",
+     "name": "Higher Learning Commission",
+     "status": "reported-active",
+     "since": "1980-01-01",
+     "nextReview": "2034-08-31",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/129181"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/129181",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "University of Western States",
+   "unitId": 210438,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "NWCCU",
+     "name": "Northwest Commission on Colleges and Universities",
+     "status": "reported-active",
+     "since": "1986-12-01",
+     "nextReview": "2030-04-01",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/138619"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/138619",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Upper Iowa University",
+   "unitId": 154493,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "plan-starters",
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "HLC",
+     "name": "Higher Learning Commission",
+     "status": "reported-active",
+     "since": "1951-01-01",
+     "nextReview": "2030-08-31",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/116493"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/116493",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Urban College of Boston",
+   "unitId": 429128,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "NECHE",
+     "name": "New England Commission of Higher Education",
+     "status": "reported-active",
+     "since": "2001-03-20",
+     "nextReview": "2035-12-31",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/164535"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/164535",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Walden University",
+   "unitId": 125231,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "plans",
+    "program-directory",
+    "rankings",
+    "school-pages"
+   ],
+   "accreditors": [
+    {
+     "code": "HLC",
+     "name": "Higher Learning Commission",
+     "status": "reported-active",
+     "since": "1990-01-01",
+     "nextReview": "2033-08-31",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/107044"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/107044",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Waldorf University",
+   "unitId": 154518,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "HLC",
+     "name": "Higher Learning Commission",
+     "status": "reported-active",
+     "since": "1948-01-01",
+     "nextReview": "2027-08-31",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/116518"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/116518",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Westcliff University",
+   "unitId": 490133,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "WSCUC",
+     "name": "WASC Senior College and University Commission",
+     "status": "reported-active",
+     "since": "2018-06-29",
+     "nextReview": "2030-06-28",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/234678"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/234678",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Western Governors University",
+   "unitId": 433387,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "cost-comparisons",
+    "plans",
+    "rankings",
+    "school-pages"
+   ],
+   "accreditors": [
+    {
+     "code": "NWCCU",
+     "name": "Northwest Commission on Colleges and Universities",
+     "status": "reported-active",
+     "since": "2003-02-13",
+     "nextReview": "2030-10-01",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/165820"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/165820",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Wilmington University",
+   "unitId": 131113,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "MSCHE",
+     "name": "Middle States Commission on Higher Education",
+     "status": "reported-active",
+     "since": "1975-07-01",
+     "nextReview": "2032-01-01",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/108807"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/108807",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Winthrop University",
+   "unitId": 218964,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "program-directory",
+    "rankings",
+    "school-pages"
+   ],
+   "accreditors": [
+    {
+     "code": "SACSCOC",
+     "name": "Southern Association of Colleges and Schools Commission on Colleges",
+     "status": "reported-active",
+     "since": "1923-01-01",
+     "nextReview": "2028-06-01",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/142735"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/142735",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "York University",
+   "unitId": 181853,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "rankings"
+   ],
+   "accreditors": [
+    {
+     "code": "HLC",
+     "name": "Higher Learning Commission",
+     "status": "reported-active",
+     "since": "1970-01-01",
+     "nextReview": "2034-08-31",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/127228"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/127228",
+   "checkedOn": "2026-11-30"
+  }
+ ],
+ "failing": [],
+ "rankingsHidden": [
+  {
+   "id": "ipeds-488031",
+   "name": "Abraham Lincoln University",
+   "unitid": "488031",
+   "status": "not-found",
+   "agencies": [],
+   "reason": "No DAPIP regional accreditation record matched this exact institution."
+  },
+  {
+   "id": "ipeds-475714",
+   "name": "American Medical Academy",
+   "unitid": "475714",
+   "status": "not-found",
+   "agencies": [],
+   "reason": "No DAPIP regional accreditation record matched this exact institution."
+  },
+  {
+   "id": "ipeds-245892",
+   "name": "Antioch University",
+   "unitid": "245892",
+   "status": "reported-no-active-regional-record",
+   "agencies": [
+    {
+     "code": "HLC",
+     "status": "reported-ended"
+    }
+   ],
+   "reason": "DAPIP does not report an active regional institutional accreditation."
+  },
+  {
+   "id": "ipeds-142090",
+   "name": "Boise Bible College",
+   "unitid": "142090",
+   "status": "not-found",
+   "agencies": [],
+   "reason": "No DAPIP regional accreditation record matched this exact institution."
+  },
+  {
+   "id": "ipeds-447014",
+   "name": "Daytona College",
+   "unitid": "447014",
+   "status": "not-found",
+   "agencies": [],
+   "reason": "No DAPIP regional accreditation record matched this exact institution."
+  },
+  {
+   "id": "ipeds-434441",
+   "name": "Florida College of Integrative Medicine",
+   "unitid": "434441",
+   "status": "not-found",
+   "agencies": [],
+   "reason": "No DAPIP regional accreditation record matched this exact institution."
+  },
+  {
+   "id": "ipeds-498623",
+   "name": "Justice University",
+   "unitid": "498623",
+   "status": "not-found",
+   "agencies": [],
+   "reason": "No DAPIP regional accreditation record matched this exact institution."
+  },
+  {
+   "id": "ipeds-457536",
+   "name": "Midwestern Career College",
+   "unitid": "457536",
+   "status": "not-found",
+   "agencies": [],
+   "reason": "No DAPIP regional accreditation record matched this exact institution."
+  },
+  {
+   "id": "ipeds-496405",
+   "name": "Newlane University",
+   "unitid": "496405",
+   "status": "not-found",
+   "agencies": [],
+   "reason": "No DAPIP regional accreditation record matched this exact institution."
+  },
+  {
+   "id": "ipeds-442842",
+   "name": "Pacific College of Health and Science",
+   "unitid": "442842",
+   "status": "not-found",
+   "agencies": [],
+   "reason": "No DAPIP regional accreditation record matched this exact institution."
+  },
+  {
+   "id": "ipeds-233408",
+   "name": "Riverside College of Health Sciences",
+   "unitid": "233408",
+   "status": "not-found",
+   "agencies": [],
+   "reason": "No DAPIP regional accreditation record matched this exact institution."
+  },
+  {
+   "id": "ipeds-490160",
+   "name": "Sacramento Ultrasound Institute",
+   "unitid": "490160",
+   "status": "not-found",
+   "agencies": [],
+   "reason": "No DAPIP regional accreditation record matched this exact institution."
+  },
+  {
+   "id": "ipeds-430704",
+   "name": "Texas Health and Science University",
+   "unitid": "430704",
+   "status": "reported-no-active-regional-record",
+   "agencies": [
+    {
+     "code": "NWCCU",
+     "status": "reported-not-accredited"
+    }
+   ],
+   "reason": "DAPIP does not report an active regional institutional accreditation."
+  },
+  {
+   "id": "ipeds-442569",
+   "name": "University of Arkansas Grantham",
+   "unitid": "442569",
+   "status": "not-found",
+   "agencies": [],
+   "reason": "No DAPIP regional accreditation record matched this exact institution."
+  }
+ ]
+}
