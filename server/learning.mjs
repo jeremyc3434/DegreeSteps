@@ -52,6 +52,12 @@ const learningApi=(()=>{
     for(const[key,min,max]of[['title',1,160],['prompt',1,LIMITS.prompt],['rubric',0,LIMITS.rubric],['studentNotes',0,LIMITS.studentNotes]])if(Object.hasOwn(body,key)||!partial)out[key]=text(body[key]??'',key,min,max);
     if(Object.hasOwn(body,'sources')||!partial)out.sources=sources(body.sources||[]);if(partial&&!Object.keys(out).length)fail(400,'Choose an assignment detail to change.','invalid_request');return out;
   }
+  // Course Help no longer generates submittable work (papers, posts, slides). Legacy
+  // generation is available only to tests or an explicit operator opt-in.
+  const RETIRED_ACTIONS=Object.freeze(['draft','presentation','discussion']),RETIRED_KINDS=Object.freeze(['presentation','flashcards']);
+  const draftsEnabled=env=>env.LEARNING_DRAFTS_ENABLED==='1';
+  function retiredAction(env,action){if(RETIRED_ACTIONS.includes(action)&&!draftsEnabled(env))fail(410,'Course help no longer writes papers, posts or slides for you. Outline your ideas, write in your own words, then check your draft.','drafting_retired');}
+  function readOnlyDraft(env){if(!draftsEnabled(env))fail(409,'Earlier AI-generated drafts are read-only. Start your own draft in your words; your notes and sources are still saved.','draft_read_only');}
   function configured(env){if(typeof env.LEARNING_AI_CONFIGURED==='boolean')return env.LEARNING_AI_CONFIGURED;return typeof env.LEARNING_RESOLVE_KEY==='function'||typeof env.ANTHROPIC_API_KEY==='string'&&env.ANTHROPIC_API_KEY.length>=20;}
   function homeworkConfiguration(env){const examplesEnabled=env.LEARNING_HOMEWORK_EXAMPLES_ENABLED==='1';return{examplesEnabled,cacheEnabled:env.LEARNING_HOMEWORK_CACHE_ENABLED==='1',promptVersion:examplesEnabled?HOMEWORK_PROMPT_VERSION:'homework-base-v1'};}
   async function runReceipt(env,user,projectId,requestId){try{return await getLearningRunUsage(env,user.id,projectId,requestId);}catch(error){if(error?.status===404)return null;throw error;}}
@@ -374,6 +380,7 @@ const learningApi=(()=>{
     const runDeadline=performance.now()+250000;
     only(body,['revision','action','message','requestId']);const expected=revision(body.revision),requestId=id(body.requestId),action=body.action,message=text(body.message||'','Follow-up',0,4000);
     if(!ACTIONS.includes(action))fail(400,'Choose a supported next step.','invalid_request');
+    retiredAction(env,action);
     const project=await learningGetProject(env,user,projectId);
     const allowed=project.kind==='writing'?['plan','draft','review']:project.kind==='presentation'?['plan','presentation','review']:project.kind==='discussion'?['plan','discussion','review']:['study','quiz','flashcards','plan'];
     if(!allowed.includes(action))fail(400,'This activity belongs in a different project type.','invalid_request');
@@ -421,7 +428,7 @@ const learningApi=(()=>{
     const user=learningActor(env);
     if(path==='/status'&&method==='GET'){
       let storageReady=false;try{learningStorageConfiguration(env);storageReady=!!user;}catch{}
-      return json({enabled:true,authenticated:!!user,signedIn:!!user,user,storageReady,paperExportsEnabled:env.LEARNING_PAPER_EXPORTS_ENABLED==='1',aiConfigured:configured(env),limits:LIMITS,kinds:KINDS,actions:ACTIONS,homework:homeworkConfiguration(env),...(user?{usage:await getLearningUsage(env,user.id)}:{})});
+      return json({enabled:true,authenticated:!!user,signedIn:!!user,user,storageReady,paperExportsEnabled:env.LEARNING_PAPER_EXPORTS_ENABLED==='1',draftsEnabled:draftsEnabled(env),retiredActions:draftsEnabled(env)?[]:RETIRED_ACTIONS,retiredKinds:draftsEnabled(env)?[]:RETIRED_KINDS,aiConfigured:configured(env),limits:LIMITS,kinds:KINDS,actions:ACTIONS,homework:homeworkConfiguration(env),...(user?{usage:await getLearningUsage(env,user.id)}:{})});
     }
     if(!user)fail(401,'Sign in to open your private course workspace.','sign_in_required');
     learningStorageConfiguration(env);
@@ -436,10 +443,10 @@ const learningApi=(()=>{
     if(match){const courseId=id(match[1]);if(method==='GET')return json({item:await learningGetCourse(env,user,courseId)});if(method==='PATCH')return json({item:learningCourseView(await learningMutate(env,'course_update',courseId,revision(body.revision),courseData(body,true)))});if(method==='DELETE'){only(body,['revision']);return json(await learningMutate(env,'course_delete',courseId,revision(body.revision),{}));}fail(405,'Method not allowed.','method_not_allowed');}
     if(path==='/projects'){
       if(method==='GET'){if([...url.searchParams.keys()].some(k=>k!=='courseId')||url.searchParams.getAll('courseId').length>1)fail(400,'Choose a valid course filter.','invalid_request');return json({items:await learningListProjects(env,user,url.searchParams.has('courseId')?id(url.searchParams.get('courseId')):null)});}
-      if(method==='POST'){const data=projectData(body);await learningGetCourse(env,user,data.courseId);return json({item:learningProjectView(await learningMutate(env,'project_create',null,null,data))},201);}fail(405,'Method not allowed.','method_not_allowed');
+      if(method==='POST'){const data=projectData(body);if(RETIRED_KINDS.includes(data.kind)&&!draftsEnabled(env))fail(410,'Presentations and flashcards are no longer offered. Start a paper, discussion post or homework project instead.','kind_retired');await learningGetCourse(env,user,data.courseId);return json({item:learningProjectView(await learningMutate(env,'project_create',null,null,data))},201);}fail(405,'Method not allowed.','method_not_allowed');
     }
     let writingMatch=path.match(/^\/projects\/([^/]+)\/(draft|export-review)$/);
-    if(writingMatch){const projectId=id(writingMatch[1]);if(writingMatch[2]==='draft'){if(method!=='PATCH')fail(405,'Method not allowed.','method_not_allowed');return saveStudentDraft(env,user,projectId,body);}if(method!=='POST')fail(405,'Method not allowed.','method_not_allowed');return saveExportReview(env,user,projectId,body);}
+    if(writingMatch){const projectId=id(writingMatch[1]);readOnlyDraft(env);if(writingMatch[2]==='draft'){if(method!=='PATCH')fail(405,'Method not allowed.','method_not_allowed');return saveStudentDraft(env,user,projectId,body);}if(method!=='POST')fail(405,'Method not allowed.','method_not_allowed');return saveExportReview(env,user,projectId,body);}
     match=path.match(/^\/projects\/([^/]+)\/history\/([^/]+)\/feedback$/);
     if(match){if(method!=='POST')fail(405,'Method not allowed.','method_not_allowed');const projectId=id(match[1]),requestId=id(match[2]);await learningGetProject(env,user,projectId);only(body,['rating','reason']);if(!['helpful','nothelpful','clear'].includes(body.rating)||body.reason!=null&&!['wrong_answer','unclear_steps','missed_question','source_issue','unnatural_style','other'].includes(body.reason))fail(400,'Choose a supported feedback option.','invalid_request');const receipt=await getLearningRunUsage(env,user.id,projectId,requestId);if(receipt.workflow!=='learning-homework')fail(400,'Feedback is currently available for homework help.','invalid_request');return json({runUsage:await setLearningRunFeedback(env,{userId:user.id,projectId,requestId,rating:body.rating,reason:body.reason??null})});}
     match=path.match(/^\/projects\/([^/]+)\/history(?:\/([^/]+))?$/);
