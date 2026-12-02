@@ -1,0 +1,831 @@
+{
+ "schemaVersion": 1,
+ "reviewedOn": "2026-12-01",
+ "recheckBy": "2027-03-01",
+ "method": "A provider directory candidate is attached to a national institution only when the current provider page links the institution's own website domain (the IPEDS website root domain or a reviewed school domain) and that institution is the reviewed identity. Branch-ambiguous domains are never resolved by guess. Attaching an identity makes the provider page a research lead only; it does not establish transfer acceptance, and the regional-accreditation gate still applies.",
+ "reviews": [
+  {
+   "candidateId": "provider-school-260d00051b669393",
+   "candidateName": "American Intercontinental University",
+   "schoolId": "ipeds-445027",
+   "providerUrl": "https://www.straighterline.com/colleges/american-intercontinental-university/",
+   "relation": "partner-school",
+   "quote": "StraighterLine: Affordable college courses, guaranteed to transfer to American InterContinental University.",
+   "capture": "content/source-captures/6df04e614e0771fc.txt",
+   "sha256": "6df04e614e0771fc053e9c360ac51be7e9538d903e774d2968775339682eb06b",
+   "htmlSha256": "52992b64987387b442728e46fc3738189d1d160023e9bdfcf71329995f05ac0a",
+   "accessedOn": "2026-12-01",
+   "linkedSchoolUrl": "https://www.aiuniv.edu/",
+   "recheckBy": "2027-03-01"
+  },
+  {
+   "candidateId": "provider-school-b34aefa52d94024e",
+   "candidateName": "American Military University",
+   "schoolId": "apus",
+   "providerUrl": "https://www.straighterline.com/colleges/american-military-university/",
+   "relation": "partner-school",
+   "quote": "StraighterLine: Affordable college courses, guaranteed to transfer to American Military University.",
+   "capture": "content/source-captures/a1ae78fba9cc2ecd.txt",
+   "sha256": "a1ae78fba9cc2ecd6db25cdd68595c03b3e67f151a7ac77921e9b4ad1e520327",
+   "htmlSha256": "4f8df120eae6ec93668e2c1d69f1f93a31ce49faa2501e8c188ae4fa460fcd9e",
+   "accessedOn": "2026-12-01",
+   "linkedSchoolUrl": "https://www.amu.apus.edu/",
+   "recheckBy": "2027-03-01"
+  },
+  {
+   "candidateId": "provider-school-f3dfa200f3ff351f",
+   "candidateName": "American Public University",
+   "schoolId": "apus",
+   "providerUrl": "https://www.straighterline.com/colleges/american-public-university/",
+   "relation": "partner-school",
+   "quote": "StraighterLine: Affordable college courses, guaranteed to transfer to American Public University.",
+   "capture": "content/source-captures/f136d8f8bc2028ea.txt",
+   "sha256": "f136d8f8bc2028ea7a52c6cf97eaea75ca1ed6eabdb5fc1857c39683c7a4f4a0",
+   "htmlSha256": "5bc17b26a0be423fc813ab92ec810c78c56a625e8e76b7380904e282a0c79997",
+   "accessedOn": "2026-12-01",
+   "linkedSchoolUrl": "https://catalog.apus.edu/",
+   "recheckBy": "2027-03-01"
+  },
+  {
+   "candidateId": "provider-school-e8b3023595e4885a",
+   "candidateName": "Blessing-Rieman College of Nursing & Health Sciences",
+   "schoolId": "ipeds-143297",
+   "providerUrl": "https://www.straighterline.com/colleges/blessing-rieman-college/",
+   "relation": "partner-school",
+   "quote": "StraighterLine: Affordable college courses, guaranteed to transfer to Blessing‑Rieman College of Nursing & Health Sciences.",
+   "capture": "content/source-captures/4cf5d01e9a2184ab.txt",
+   "sha256": "4cf5d01e9a2184ab2848d42efdf86c70467b006e08919890294b575fee3a9585",
+   "htmlSha256": "e9ee30f3cb33c9f40dee213ae5130f6a81b123818dda7e2d32c459c6746e4d1a",
+   "accessedOn": "2026-12-01",
+   "linkedSchoolUrl": "https://brcn.edu/",
+   "recheckBy": "2027-03-01"
+  },
+  {
+   "candidateId": "provider-school-33f172ebcf06e1fd",
+   "candidateName": "Blue Mountain College",
+   "schoolId": "ipeds-175430",
+   "providerUrl": "https://www.straighterline.com/colleges/blue-mountain-college/",
+   "relation": "partner-school",
+   "quote": "StraighterLine: Affordable college courses, guaranteed to transfer to Blue Mountain College.",
+   "capture": "content/source-captures/6edc1551ef0690ed.txt",
+   "sha256": "6edc1551ef0690ed5d93e372c96dd98a3d73007344156383bbcd0361d3243b76",
+   "htmlSha256": "72825bbb6340e8b79152f226d159ed01be6e47c65479dab1b7988275fc4476d0",
+   "accessedOn": "2026-12-01",
+   "linkedSchoolUrl": "https://www.bmc.edu/",
+   "recheckBy": "2027-03-01"
+  },
+  {
+   "candidateId": "provider-school-86adfd972fea35af",
+   "candidateName": "Cambridge College Global",
+   "schoolId": "ipeds-165167",
+   "providerUrl": "https://www.straighterline.com/colleges/new-england-college-of-business/",
+   "relation": "partner-school",
+   "quote": "StraighterLine: Affordable college courses, guaranteed to transfer to Cambridge College Global.",
+   "capture": "content/source-captures/6c4695671addb244.txt",
+   "sha256": "6c4695671addb2448a0eadd9d158927892067015b6e0159525050ebe0bf0a926",
+   "htmlSha256": "dda2d1773cb1ec64b45d38e18b84be832b463bcc3d7f0d0bad079d1def877f92",
+   "accessedOn": "2026-12-01",
+   "linkedSchoolUrl": "https://www.cambridgecollege.edu/",
+   "recheckBy": "2027-03-01"
+  },
+  {
+   "candidateId": "provider-school-fceb025a2c0a1f20",
+   "candidateName": "Cedar Valley College",
+   "schoolId": "ipeds-224615",
+   "providerUrl": "https://www.straighterline.com/colleges/cedar-valley-college/",
+   "relation": "partner-school",
+   "quote": "StraighterLine: Affordable college courses, guaranteed to transfer to Dallas College Cedar Valley.",
+   "capture": "content/source-captures/54039e37357f063b.txt",
+   "sha256": "54039e37357f063be310c38c1560ea2255425df70ff494b5fdfb2a835e418c5c",
+   "htmlSha256": "dd3bd1b3f9dc784a6e555921e4088fe273e6f903fd23261b2ea976bb7918a4c5",
+   "accessedOn": "2026-12-01",
+   "linkedSchoolUrl": "https://www.dallascollege.edu/classes-degrees/",
+   "recheckBy": "2027-03-01"
+  },
+  {
+   "candidateId": "provider-school-a5c4d3292c949678",
+   "candidateName": "Colorado Christian University Online",
+   "schoolId": "ipeds-126669",
+   "providerUrl": "https://www.straighterline.com/colleges/colorado-christian-university/",
+   "relation": "partner-school",
+   "quote": "StraighterLine: Affordable college courses, guaranteed to transfer to Colorado Christian University.",
+   "capture": "content/source-captures/b20523bb91b94603.txt",
+   "sha256": "b20523bb91b94603d9c437e261ae868496cb64a973256c868929fd3b95680b4b",
+   "htmlSha256": "3611362eb1d46d104fd37112c73fc6438520eda7e9e574106a71fab3801f2032",
+   "accessedOn": "2026-12-01",
+   "linkedSchoolUrl": "https://www.ccu.edu/",
+   "recheckBy": "2027-03-01"
+  },
+  {
+   "candidateId": "provider-school-1e8c5ee2395ba56d",
+   "candidateName": "Colorado State University – Global Campus",
+   "schoolId": "csu-global",
+   "providerUrl": "https://www.straighterline.com/colleges/colorado-state-university-global-campus/",
+   "relation": "partner-school",
+   "quote": "StraighterLine: Affordable college courses, guaranteed to transfer to Colorado State University Global.",
+   "capture": "content/source-captures/d2b1672aba0d72f3.txt",
+   "sha256": "d2b1672aba0d72f3dde337e38ab378f051a4efdac60e8a6662e3f57228b29188",
+   "htmlSha256": "4de99ee5ac8e4d0265aeb52e24c78984d3fecbe8021311b6f7f9e03d86285b2c",
+   "accessedOn": "2026-12-01",
+   "linkedSchoolUrl": "https://csuglobal.edu/",
+   "recheckBy": "2027-03-01"
+  },
+  {
+   "candidateId": "provider-school-3b5df866349e75c8",
+   "candidateName": "Colorado Technical University",
+   "schoolId": "ipeds-126827",
+   "providerUrl": "https://www.straighterline.com/colleges/colorado-technical-university/",
+   "relation": "transfer-track-record",
+   "quote": "StraighterLine: Affordable college courses, with a strong track record of credit transfer to Colorado Technical University.",
+   "capture": "content/source-captures/9beb4ca7df3f0ad2.txt",
+   "sha256": "9beb4ca7df3f0ad2a089e50787780df2721c1dc3267f78aed358907777f59c46",
+   "htmlSha256": "9887734f7456eff05f775cdde3960af0867cc0c767ea1b541443ef85e5191ddf",
+   "accessedOn": "2026-12-01",
+   "linkedSchoolUrl": "http://coloradotech.edu/",
+   "recheckBy": "2027-03-01"
+  },
+  {
+   "candidateId": "provider-school-d6753efdc7591052",
+   "candidateName": "Concordia University St. Paul",
+   "schoolId": "ipeds-173328",
+   "providerUrl": "https://www.straighterline.com/colleges/concordia-university-stpaul/",
+   "relation": "partner-school",
+   "quote": "StraighterLine: Affordable college courses, guaranteed to transfer to Concordia University, St. Paul.",
+   "capture": "content/source-captures/c817b57eded841a5.txt",
+   "sha256": "c817b57eded841a582db21fa31081dc714cf4abd89e9e4202cb34866beec9802",
+   "htmlSha256": "564a9edd011ef7c858fae362122aade10b1ad311c395b287bed5dc27d4b0a030",
+   "accessedOn": "2026-12-01",
+   "linkedSchoolUrl": "http://csp.edu/",
+   "recheckBy": "2027-03-01"
+  },
+  {
+   "candidateId": "provider-school-e0428110d5925708",
+   "candidateName": "Grace College",
+   "schoolId": "ipeds-150677",
+   "providerUrl": "https://www.straighterline.com/colleges/grace-college/",
+   "relation": "partner-school",
+   "quote": "StraighterLine: Affordable college courses, guaranteed to transfer to Grace College.",
+   "capture": "content/source-captures/3de69987ae51be8d.txt",
+   "sha256": "3de69987ae51be8d01ca24fb08d3849c795ba258677ae4c71af7b210021edcdc",
+   "htmlSha256": "b054009c23f622acaeb13d303eb19761de1c96e38f4b2a9c3aa6c1978f598849",
+   "accessedOn": "2026-12-01",
+   "linkedSchoolUrl": "http://grace.edu/",
+   "recheckBy": "2027-03-01"
+  },
+  {
+   "candidateId": "provider-school-bfd28fb6ece43cd6",
+   "candidateName": "Jacksonville College",
+   "schoolId": "ipeds-225876",
+   "providerUrl": "https://www.straighterline.com/colleges/jacksonville-college/",
+   "relation": "partner-school",
+   "quote": "StraighterLine: Affordable college courses, guaranteed to transfer to Jacksonville College.",
+   "capture": "content/source-captures/d7712841057e9636.txt",
+   "sha256": "d7712841057e9636dca67ceda07dabad0580f627804c3f67ed679be5e63ee72e",
+   "htmlSha256": "9e99481ab9e7abf32582638285ea0e55820b59bfb3f2251b8c04cd4f21e19817",
+   "accessedOn": "2026-12-01",
+   "linkedSchoolUrl": "https://www.jacksonvillecollege.edu/",
+   "recheckBy": "2027-03-01"
+  },
+  {
+   "candidateId": "provider-school-49e9b79d56696adb",
+   "candidateName": "Kendall College",
+   "schoolId": "ipeds-147536",
+   "providerUrl": "https://www.straighterline.com/colleges/kendall-college/",
+   "relation": "partner-school",
+   "quote": "StraighterLine: Affordable college courses, guaranteed to transfer to Kendall College.",
+   "capture": "content/source-captures/39df79071b59064f.txt",
+   "sha256": "39df79071b59064f601d93bd08768f9690eb1dfa5f1e4d220cf30d8f73dfbf01",
+   "htmlSha256": "5a600d67abe3c1bff6c89e6d74c1ea6ec3fdf45c4c9993eda2b9ec8ec9465e20",
+   "accessedOn": "2026-12-01",
+   "linkedSchoolUrl": "https://nl.edu/kendall-college/",
+   "recheckBy": "2027-03-01"
+  },
+  {
+   "candidateId": "provider-school-d8797deac279866e",
+   "candidateName": "Liberty University – Online Programs",
+   "schoolId": "liberty",
+   "providerUrl": "https://www.straighterline.com/colleges/liberty-university-online/",
+   "relation": "partner-school",
+   "quote": "StraighterLine: Affordable college courses, guaranteed to transfer to Liberty University.",
+   "capture": "content/source-captures/eb589b9823e7d9af.txt",
+   "sha256": "eb589b9823e7d9afbd321d37ff2b2fff42f72761e577079cd988b71e764f7f74",
+   "htmlSha256": "972cb54fcf7debe5cf5bb00159212230177232f7374238b013305e9542812c68",
+   "accessedOn": "2026-12-01",
+   "linkedSchoolUrl": "https://www.liberty.edu",
+   "recheckBy": "2027-03-01"
+  },
+  {
+   "candidateId": "provider-school-79db0bc2082ac57d",
+   "candidateName": "National American University",
+   "schoolId": "ipeds-219204",
+   "providerUrl": "https://www.straighterline.com/colleges/national-american-university/",
+   "relation": "partner-school",
+   "quote": "StraighterLine: Affordable college courses, guaranteed to transfer to National American University.",
+   "capture": "content/source-captures/2583689193bbf522.txt",
+   "sha256": "2583689193bbf522c8d2ed47318f1a15553c32c9010abe99398bc5c5de1388da",
+   "htmlSha256": "9b8f728fe4554cd014468bfcbbd7bd1f0b5756c73a744c34e835155c58730c74",
+   "accessedOn": "2026-12-01",
+   "linkedSchoolUrl": "https://www.national.edu/",
+   "recheckBy": "2027-03-01"
+  },
+  {
+   "candidateId": "provider-school-4993d1fe77cf411c",
+   "candidateName": "Paul Smith’s College",
+   "schoolId": "ipeds-194392",
+   "providerUrl": "https://www.straighterline.com/colleges/paul-smiths-college/",
+   "relation": "partner-school",
+   "quote": "StraighterLine: Affordable college courses, guaranteed to transfer to Paul Smith's College.",
+   "capture": "content/source-captures/467fbd485f72d653.txt",
+   "sha256": "467fbd485f72d6530d6e8b9967cf7d4d41cee617e5be17f1729a4370883cbe6b",
+   "htmlSha256": "56082b66200fbe26b4142a7803f0f094252e2e17c0408fff479dda83257907a4",
+   "accessedOn": "2026-12-01",
+   "linkedSchoolUrl": "https://www.paulsmiths.edu/",
+   "recheckBy": "2027-03-01"
+  },
+  {
+   "candidateId": "provider-school-93bc57c93f5ab06e",
+   "candidateName": "Rocky Mountain College of Art & Design",
+   "schoolId": "ipeds-127945",
+   "providerUrl": "https://www.straighterline.com/colleges/rocky-mountain-college-art-design/",
+   "relation": "partner-school",
+   "quote": "StraighterLine: Affordable online courses that can help eligible RMCAD students make progress toward their degree.",
+   "capture": "content/source-captures/ff2b26262c5b85cd.txt",
+   "sha256": "ff2b26262c5b85cd9cf3d3dfebd2bb4f08e1d5bce671ec3f73388fa984ae937c",
+   "htmlSha256": "3b1f4d25454e8815ac3ef9de8a83ef5679a7cb16433d3ebe34ccff7679c41021",
+   "accessedOn": "2026-12-01",
+   "linkedSchoolUrl": "https://rmcad.edu/",
+   "recheckBy": "2027-03-01"
+  },
+  {
+   "candidateId": "provider-school-33da356eb8c18ebc",
+   "candidateName": "SUNY Empire State College",
+   "schoolId": "empire-state",
+   "providerUrl": "https://www.straighterline.com/colleges/suny-empire-state-college/",
+   "relation": "partner-school",
+   "quote": "StraighterLine: Affordable college courses, guaranteed to transfer to SUNY Empire State University.",
+   "capture": "content/source-captures/22a2c828683a17b6.txt",
+   "sha256": "22a2c828683a17b6a90353259e71ca0aa580957381faa7393a66698266ec3524",
+   "htmlSha256": "878c7d31246e418612c7771ab48c842446209724c676a3e89dc5fbe118a13cd7",
+   "accessedOn": "2026-12-01",
+   "linkedSchoolUrl": "https://www.sunyempire.edu/academics/explore-all-programs.html?type=undergrad&amp;aoi=&amp;degree=&amp;length=",
+   "recheckBy": "2027-03-01"
+  },
+  {
+   "candidateId": "provider-school-df12504b40963956",
+   "candidateName": "Saint Joseph’s College",
+   "schoolId": "ipeds-161518",
+   "providerUrl": "https://www.straighterline.com/colleges/saint-josephs-college/",
+   "relation": "partner-school",
+   "quote": "StraighterLine: Affordable college courses, guaranteed to transfer to Saint Joseph's College.",
+   "capture": "content/source-captures/9021fde8379df903.txt",
+   "sha256": "9021fde8379df903faa9cac0aebca6402516193d296e0822b8a3831e0b8e651b",
+   "htmlSha256": "8692a398e655282b68ff8ea0ab48224c5027229b8e9c2675efafc16f525df413",
+   "accessedOn": "2026-12-01",
+   "linkedSchoolUrl": "https://www.sjcme.edu/",
+   "recheckBy": "2027-03-01"
+  },
+  {
+   "candidateId": "provider-school-79bea8b8ee6d6b98",
+   "candidateName": "Stevenson University Online",
+   "schoolId": "ipeds-164173",
+   "providerUrl": "https://www.straighterline.com/colleges/stevenson-university-online/",
+   "relation": "partner-school",
+   "quote": "StraighterLine: Affordable college courses, guaranteed to transfer to Stevenson University Online.",
+   "capture": "content/source-captures/b002c2c2a18f49c1.txt",
+   "sha256": "b002c2c2a18f49c1497519980ddfbe67739c4f0f0757402933d282b62cbbe56b",
+   "htmlSha256": "0c4889a3e462ea5112210273a96c99d357fda5f8b2155987e779c9ede6d683ab",
+   "accessedOn": "2026-12-01",
+   "linkedSchoolUrl": "https://www.stevenson.edu/academics/",
+   "recheckBy": "2027-03-01"
+  },
+  {
+   "candidateId": "provider-school-e65ded515b2501df",
+   "candidateName": "University of Maryland Global Campus (UMGC)",
+   "schoolId": "umgc",
+   "providerUrl": "https://www.straighterline.com/colleges/university-of-maryland-global-campus/",
+   "relation": "partner-school",
+   "quote": "With StraighterLine’s self-paced online courses that are pre-approved for transfer, you can save on GenEds and prerequisites. Transferring your credits is easy, so you can enroll with confidence that your progress will help get you closer to graduation day.",
+   "capture": "content/source-captures/0405660ef8b95900.txt",
+   "sha256": "0405660ef8b9590014653b836ace22b2adf33973390b852ce02c1b21c584e4d0",
+   "htmlSha256": "b29dcbc480d478fa476d97520429f11562a4310e496dfc6c36f1e2fb0f7e4a13",
+   "accessedOn": "2026-12-01",
+   "linkedSchoolUrl": "http://umgc.edu/",
+   "recheckBy": "2027-03-01"
+  },
+  {
+   "candidateId": "provider-school-67e575c3c7cc90e4",
+   "candidateName": "Vanguard University School for Professional Studies",
+   "schoolId": "ipeds-123651",
+   "providerUrl": "https://www.straighterline.com/colleges/vanguard-university-of-southern-california/",
+   "relation": "partner-school",
+   "quote": "StraighterLine: Affordable college courses, guaranteed to transfer to Vanguard University — Professional Studies.",
+   "capture": "content/source-captures/38e2a4aa05d42cf6.txt",
+   "sha256": "38e2a4aa05d42cf65fa6cd8780bd0228700a8002c90d4c96c7b5126da3452850",
+   "htmlSha256": "9dbf64ef45ab9d9d16de700e38945d2afce51c2cff8d39e0624bc43e2d6366ce",
+   "accessedOn": "2026-12-01",
+   "linkedSchoolUrl": "https://www.vanguard.edu/",
+   "recheckBy": "2027-03-01"
+  }
+ ],
+ "explanations": [
+  {
+   "candidateId": "provider-school-3c2647e4664eabbe",
+   "candidateName": "Berkeley College",
+   "disposition": "ambiguous-branch",
+   "reason": "berkeleycollege.edu is shared by 2 IPEDS units (Woodland Park, NJ and New York); the provider page names no campus."
+  },
+  {
+   "candidateId": "provider-school-c67bde15569ab3e7",
+   "candidateName": "DeVry University",
+   "disposition": "ambiguous-branch",
+   "reason": "devry.edu is shared by 12 IPEDS DeVry units and DAPIP 2026-11-30 shows an active regional record for only some of them; the provider page names no campus, so no branch is chosen."
+  },
+  {
+   "candidateId": "provider-school-4f70f281906b585e",
+   "candidateName": "The Chicago School Of Professional Psychology",
+   "disposition": "ambiguous-branch",
+   "reason": "thechicagoschool.edu is shared by 9 IPEDS units; the provider page names no campus."
+  },
+  {
+   "candidateId": "provider-school-76884c4c414ca0fa",
+   "candidateName": "University Of The Potomac",
+   "disposition": "ambiguous-branch",
+   "reason": "potomac.edu is shared by 2 IPEDS units (Washington DC and Virginia); the provider page names no campus."
+  },
+  {
+   "candidateId": "provider-school-840ea51d5648447b",
+   "candidateName": "West Coast University",
+   "disposition": "ambiguous-branch",
+   "reason": "westcoastuniversity.edu is shared by 7 IPEDS units; the provider page names no campus."
+  },
+  {
+   "candidateId": "provider-school-85ae797607ec9b80",
+   "candidateName": "Rasmussen University",
+   "disposition": "consolidated",
+   "reason": "Rasmussen University voluntarily resigned its own HLC accreditation effective August 4, 2026 and became a component of American Public University System (listed). Its StraighterLine page links rasmussen.edu, whose transfer rules are not APUS-wide rules, so the lead is not attached to APUS.",
+   "sourceUrl": "https://www.hlcommission.org/institution/2115/"
+  },
+  {
+   "candidateId": "provider-school-275b3378b2074cb6",
+   "candidateName": "Alabama State University (Alabama)",
+   "disposition": "historical-lead-only",
+   "reason": "Only a historical (2021) third-party matrix lists this name and no current provider page does; historical leads never qualify a school, so no identity is assigned."
+  },
+  {
+   "candidateId": "provider-school-9bc987165f722d6d",
+   "candidateName": "Alderson Broaddus University (West Virginia)",
+   "disposition": "historical-lead-only",
+   "reason": "Only a historical (2021) third-party matrix lists this name and no current provider page does; historical leads never qualify a school, so no identity is assigned."
+  },
+  {
+   "candidateId": "provider-school-0dbdaf753292dd35",
+   "candidateName": "American Business & Technology University (Missouri)",
+   "disposition": "historical-lead-only",
+   "reason": "Only a historical (2021) third-party matrix lists this name and no current provider page does; historical leads never qualify a school, so no identity is assigned."
+  },
+  {
+   "candidateId": "provider-school-1f54a9700afa2aa8",
+   "candidateName": "American College of Education (Indiana)",
+   "disposition": "historical-lead-only",
+   "reason": "Only a historical (2021) third-party matrix lists this name and no current provider page does; historical leads never qualify a school, so no identity is assigned."
+  },
+  {
+   "candidateId": "provider-school-b986c791b7428d17",
+   "candidateName": "American Intercontinental University (Illinois)",
+   "disposition": "historical-lead-only",
+   "reason": "Only a historical (2021) third-party matrix lists this name and no current provider page does; historical leads never qualify a school, so no identity is assigned."
+  },
+  {
+   "candidateId": "provider-school-909db260d824dc53",
+   "candidateName": "American Military University (West Virginia)",
+   "disposition": "historical-lead-only",
+   "reason": "Only a historical (2021) third-party matrix lists this name and no current provider page does; historical leads never qualify a school, so no identity is assigned."
+  },
+  {
+   "candidateId": "provider-school-2032b44cb80b54fc",
+   "candidateName": "American Public University (West Virginia)",
+   "disposition": "historical-lead-only",
+   "reason": "Only a historical (2021) third-party matrix lists this name and no current provider page does; historical leads never qualify a school, so no identity is assigned."
+  },
+  {
+   "candidateId": "provider-school-84cdadfedb6ce3d5",
+   "candidateName": "American Sentinel University (Colorado)",
+   "disposition": "historical-lead-only",
+   "reason": "Only a historical (2021) third-party matrix lists this name and no current provider page does; historical leads never qualify a school, so no identity is assigned."
+  },
+  {
+   "candidateId": "provider-school-697288626df73299",
+   "candidateName": "Antioch University (Ohio)",
+   "disposition": "historical-lead-only",
+   "reason": "Only a historical (2021) third-party matrix lists this name and no current provider page does; historical leads never qualify a school, so no identity is assigned."
+  },
+  {
+   "candidateId": "provider-school-c4e9e6b7bacee850",
+   "candidateName": "Art Institutes (multiple locations)",
+   "disposition": "historical-lead-only",
+   "reason": "Only a historical (2021) third-party matrix lists this name and no current provider page does; historical leads never qualify a school, so no identity is assigned."
+  },
+  {
+   "candidateId": "provider-school-1c430900387cfe0b",
+   "candidateName": "Bay State College",
+   "disposition": "historical-lead-only",
+   "reason": "Only a historical (2021) third-party matrix lists this name and no current provider page does; historical leads never qualify a school, so no identity is assigned."
+  },
+  {
+   "candidateId": "provider-school-6239b4babc27074c",
+   "candidateName": "Benjamin Franklin Institute of Technology",
+   "disposition": "historical-lead-only",
+   "reason": "Only a historical (2021) third-party matrix lists this name and no current provider page does; historical leads never qualify a school, so no identity is assigned."
+  },
+  {
+   "candidateId": "provider-school-f86106920a733d72",
+   "candidateName": "Bergin Colege of Canine Studies",
+   "disposition": "historical-lead-only",
+   "reason": "Only a historical (2021) third-party matrix lists this name and no current provider page does; historical leads never qualify a school, so no identity is assigned."
+  },
+  {
+   "candidateId": "provider-school-18c4ba865be5c256",
+   "candidateName": "Bismark State College",
+   "disposition": "historical-lead-only",
+   "reason": "Only a historical (2021) third-party matrix lists this name and no current provider page does; historical leads never qualify a school, so no identity is assigned."
+  },
+  {
+   "candidateId": "provider-school-2ed612af928abc1e",
+   "candidateName": "Brandman University",
+   "disposition": "historical-lead-only",
+   "reason": "Only a historical (2021) third-party matrix lists this name and no current provider page does; historical leads never qualify a school, so no identity is assigned."
+  },
+  {
+   "candidateId": "provider-school-2ebc64a94c0e92d5",
+   "candidateName": "CUNY School of Professional Studies",
+   "disposition": "historical-lead-only",
+   "reason": "Only a historical (2021) third-party matrix lists this name and no current provider page does; historical leads never qualify a school, so no identity is assigned."
+  },
+  {
+   "candidateId": "provider-school-bf6045e637c387a7",
+   "candidateName": "Cheyney University",
+   "disposition": "historical-lead-only",
+   "reason": "Only a historical (2021) third-party matrix lists this name and no current provider page does; historical leads never qualify a school, so no identity is assigned."
+  },
+  {
+   "candidateId": "provider-school-ec8a1041039bc344",
+   "candidateName": "Excelsior University (formerly Excelsior College)",
+   "disposition": "historical-lead-only",
+   "reason": "Only a historical (2021) third-party matrix lists this name and no current provider page does; historical leads never qualify a school, so no identity is assigned."
+  },
+  {
+   "candidateId": "provider-school-3bcc164b9f985073",
+   "candidateName": "Golden Gate University (GGU)",
+   "disposition": "historical-lead-only",
+   "reason": "Only a historical (2021) third-party matrix lists this name and no current provider page does; historical leads never qualify a school, so no identity is assigned."
+  },
+  {
+   "candidateId": "provider-school-fbbdc8821c1728d4",
+   "candidateName": "Goodwin College",
+   "disposition": "historical-lead-only",
+   "reason": "Only a historical (2021) third-party matrix lists this name and no current provider page does; historical leads never qualify a school, so no identity is assigned."
+  },
+  {
+   "candidateId": "provider-school-fbf264948dc8fc54",
+   "candidateName": "Granite State College",
+   "disposition": "historical-lead-only",
+   "reason": "Only a historical (2021) third-party matrix lists this name and no current provider page does; historical leads never qualify a school, so no identity is assigned."
+  },
+  {
+   "candidateId": "provider-school-24016d9ed6dcb133",
+   "candidateName": "Houston Community College",
+   "disposition": "historical-lead-only",
+   "reason": "Only a historical (2021) third-party matrix lists this name and no current provider page does; historical leads never qualify a school, so no identity is assigned."
+  },
+  {
+   "candidateId": "provider-school-750169c7deb32b6f",
+   "candidateName": "Indiana Wesleyan University",
+   "disposition": "historical-lead-only",
+   "reason": "Only a historical (2021) third-party matrix lists this name and no current provider page does; historical leads never qualify a school, so no identity is assigned."
+  },
+  {
+   "candidateId": "provider-school-68a52319338d9c96",
+   "candidateName": "International College for Christian Studies",
+   "disposition": "historical-lead-only",
+   "reason": "Only a historical (2021) third-party matrix lists this name and no current provider page does; historical leads never qualify a school, so no identity is assigned."
+  },
+  {
+   "candidateId": "provider-school-9eaabf8d115262fc",
+   "candidateName": "Jarvis Christian College",
+   "disposition": "historical-lead-only",
+   "reason": "Only a historical (2021) third-party matrix lists this name and no current provider page does; historical leads never qualify a school, so no identity is assigned."
+  },
+  {
+   "candidateId": "provider-school-3f781f7bebe05c24",
+   "candidateName": "Johnson and Wales University",
+   "disposition": "historical-lead-only",
+   "reason": "Only a historical (2021) third-party matrix lists this name and no current provider page does; historical leads never qualify a school, so no identity is assigned."
+  },
+  {
+   "candidateId": "provider-school-9f639e004cfb06df",
+   "candidateName": "Louisiana’s Community & Technical Colleges",
+   "disposition": "historical-lead-only",
+   "reason": "Only a historical (2021) third-party matrix lists this name and no current provider page does; historical leads never qualify a school, so no identity is assigned."
+  },
+  {
+   "candidateId": "provider-school-6533e3d6a4985bcc",
+   "candidateName": "Monroe College",
+   "disposition": "historical-lead-only",
+   "reason": "Only a historical (2021) third-party matrix lists this name and no current provider page does; historical leads never qualify a school, so no identity is assigned."
+  },
+  {
+   "candidateId": "provider-school-14500d8c38ade3f0",
+   "candidateName": "National Paralegal College",
+   "disposition": "historical-lead-only",
+   "reason": "Only a historical (2021) third-party matrix lists this name and no current provider page does; historical leads never qualify a school, so no identity is assigned."
+  },
+  {
+   "candidateId": "provider-school-8e59c8f02c715f96",
+   "candidateName": "New England Institute of Business at Cambridge College",
+   "disposition": "historical-lead-only",
+   "reason": "Only a historical (2021) third-party matrix lists this name and no current provider page does; historical leads never qualify a school, so no identity is assigned."
+  },
+  {
+   "candidateId": "provider-school-fbba79859035e755",
+   "candidateName": "New York Chiropractic College",
+   "disposition": "historical-lead-only",
+   "reason": "Only a historical (2021) third-party matrix lists this name and no current provider page does; historical leads never qualify a school, so no identity is assigned."
+  },
+  {
+   "candidateId": "provider-school-dc7adc5c1b042c31",
+   "candidateName": "Patten University",
+   "disposition": "historical-lead-only",
+   "reason": "Only a historical (2021) third-party matrix lists this name and no current provider page does; historical leads never qualify a school, so no identity is assigned."
+  },
+  {
+   "candidateId": "provider-school-96edc1163b1f5689",
+   "candidateName": "Philander Smith College",
+   "disposition": "historical-lead-only",
+   "reason": "Only a historical (2021) third-party matrix lists this name and no current provider page does; historical leads never qualify a school, so no identity is assigned."
+  },
+  {
+   "candidateId": "provider-school-dc87125fa94095de",
+   "candidateName": "Pine Manor College",
+   "disposition": "historical-lead-only",
+   "reason": "Only a historical (2021) third-party matrix lists this name and no current provider page does; historical leads never qualify a school, so no identity is assigned."
+  },
+  {
+   "candidateId": "provider-school-a59827a6377c23ae",
+   "candidateName": "South Florida College of Nursing",
+   "disposition": "historical-lead-only",
+   "reason": "Only a historical (2021) third-party matrix lists this name and no current provider page does; historical leads never qualify a school, so no identity is assigned."
+  },
+  {
+   "candidateId": "provider-school-00f1911e009c8592",
+   "candidateName": "Southern New Hampshire University (SNHU)",
+   "disposition": "historical-lead-only",
+   "reason": "Only a historical (2021) third-party matrix lists this name and no current provider page does; historical leads never qualify a school, so no identity is assigned."
+  },
+  {
+   "candidateId": "provider-school-72601188fbdd08f0",
+   "candidateName": "The American Women’s College of Bay Path University",
+   "disposition": "historical-lead-only",
+   "reason": "Only a historical (2021) third-party matrix lists this name and no current provider page does; historical leads never qualify a school, so no identity is assigned."
+  },
+  {
+   "candidateId": "provider-school-c7ddacf9cca995ee",
+   "candidateName": "The University of Memphis",
+   "disposition": "historical-lead-only",
+   "reason": "Only a historical (2021) third-party matrix lists this name and no current provider page does; historical leads never qualify a school, so no identity is assigned."
+  },
+  {
+   "candidateId": "provider-school-072a7b155193e3e8",
+   "candidateName": "Trident University",
+   "disposition": "historical-lead-only",
+   "reason": "Only a historical (2021) third-party matrix lists this name and no current provider page does; historical leads never qualify a school, so no identity is assigned."
+  },
+  {
+   "candidateId": "provider-school-205a18a065149c30",
+   "candidateName": "Trident at AIU",
+   "disposition": "historical-lead-only",
+   "reason": "Only a historical (2021) third-party matrix lists this name and no current provider page does; historical leads never qualify a school, so no identity is assigned."
+  },
+  {
+   "candidateId": "provider-school-c11cba4b2ef40e6f",
+   "candidateName": "Union Institute & University",
+   "disposition": "historical-lead-only",
+   "reason": "Only a historical (2021) third-party matrix lists this name and no current provider page does; historical leads never qualify a school, so no identity is assigned."
+  },
+  {
+   "candidateId": "provider-school-ef9ca857f69d39aa",
+   "candidateName": "United State Sports Academy",
+   "disposition": "historical-lead-only",
+   "reason": "Only a historical (2021) third-party matrix lists this name and no current provider page does; historical leads never qualify a school, so no identity is assigned."
+  },
+  {
+   "candidateId": "provider-school-a7c104095e4bcebe",
+   "candidateName": "Universitas Terbuka",
+   "disposition": "historical-lead-only",
+   "reason": "Only a historical (2021) third-party matrix lists this name and no current provider page does; historical leads never qualify a school, so no identity is assigned."
+  },
+  {
+   "candidateId": "provider-school-53c9721f21c0cd53",
+   "candidateName": "University of Louisiana Monroe",
+   "disposition": "historical-lead-only",
+   "reason": "Only a historical (2021) third-party matrix lists this name and no current provider page does; historical leads never qualify a school, so no identity is assigned."
+  },
+  {
+   "candidateId": "provider-school-adad4b21f25de5a5",
+   "candidateName": "University of the Bahamas",
+   "disposition": "historical-lead-only",
+   "reason": "Only a historical (2021) third-party matrix lists this name and no current provider page does; historical leads never qualify a school, so no identity is assigned."
+  },
+  {
+   "candidateId": "provider-school-c7918aec29b13514",
+   "candidateName": "York College",
+   "disposition": "historical-lead-only",
+   "reason": "Only a historical (2021) third-party matrix lists this name and no current provider page does; historical leads never qualify a school, so no identity is assigned."
+  },
+  {
+   "candidateId": "provider-school-6737b4ec88c91e8f",
+   "candidateName": "1 on 1 Technical & Theological College",
+   "disposition": "no-national-identity",
+   "reason": "No exact degree-granting IPEDS HD2025 identity matches this name (foreign, non-Title IV, closed, renamed without a reviewed link, or not degree-granting), so accreditation cannot be established."
+  },
+  {
+   "candidateId": "provider-school-85d68170f959174a",
+   "candidateName": "Bottega University",
+   "disposition": "no-national-identity",
+   "reason": "No exact degree-granting IPEDS HD2025 identity matches this name (foreign, non-Title IV, closed, renamed without a reviewed link, or not degree-granting), so accreditation cannot be established."
+  },
+  {
+   "candidateId": "provider-school-d036a7bf4133b1c4",
+   "candidateName": "California Institute of Applied Technology",
+   "disposition": "no-national-identity",
+   "reason": "No exact degree-granting IPEDS HD2025 identity matches this name (foreign, non-Title IV, closed, renamed without a reviewed link, or not degree-granting), so accreditation cannot be established."
+  },
+  {
+   "candidateId": "provider-school-47c6d950e40d7cf5",
+   "candidateName": "California Southern University",
+   "disposition": "no-national-identity",
+   "reason": "No exact degree-granting IPEDS HD2025 identity matches this name (foreign, non-Title IV, closed, renamed without a reviewed link, or not degree-granting), so accreditation cannot be established."
+  },
+  {
+   "candidateId": "provider-school-b42afd2c1f42e215",
+   "candidateName": "Capscare Academy for Health Care Education",
+   "disposition": "no-national-identity",
+   "reason": "No exact degree-granting IPEDS HD2025 identity matches this name (foreign, non-Title IV, closed, renamed without a reviewed link, or not degree-granting), so accreditation cannot be established."
+  },
+  {
+   "candidateId": "provider-school-231538aa3c45e1a2",
+   "candidateName": "Dunlap‑Stone University",
+   "disposition": "no-national-identity",
+   "reason": "No exact degree-granting IPEDS HD2025 identity matches this name (foreign, non-Title IV, closed, renamed without a reviewed link, or not degree-granting), so accreditation cannot be established."
+  },
+  {
+   "candidateId": "provider-school-2948e5ac03d51de0",
+   "candidateName": "Eternity Bible College",
+   "disposition": "no-national-identity",
+   "reason": "No exact degree-granting IPEDS HD2025 identity matches this name (foreign, non-Title IV, closed, renamed without a reviewed link, or not degree-granting), so accreditation cannot be established."
+  },
+  {
+   "candidateId": "provider-school-de03ce1353b92a65",
+   "candidateName": "Gladstone College of Nursing",
+   "disposition": "no-national-identity",
+   "reason": "No exact degree-granting IPEDS HD2025 identity matches this name (foreign, non-Title IV, closed, renamed without a reviewed link, or not degree-granting), so accreditation cannot be established."
+  },
+  {
+   "candidateId": "provider-school-2c995257636d8fd2",
+   "candidateName": "Gracelyn University",
+   "disposition": "no-national-identity",
+   "reason": "No exact degree-granting IPEDS HD2025 identity matches this name (foreign, non-Title IV, closed, renamed without a reviewed link, or not degree-granting), so accreditation cannot be established."
+  },
+  {
+   "candidateId": "provider-school-1d98dfe4a38bc78e",
+   "candidateName": "International College of Christian Studies",
+   "disposition": "no-national-identity",
+   "reason": "No exact degree-granting IPEDS HD2025 identity matches this name (foreign, non-Title IV, closed, renamed without a reviewed link, or not degree-granting), so accreditation cannot be established."
+  },
+  {
+   "candidateId": "provider-school-eb7de20fb0f57a9c",
+   "candidateName": "International College of Health Sciences",
+   "disposition": "no-national-identity",
+   "reason": "No exact degree-granting IPEDS HD2025 identity matches this name (foreign, non-Title IV, closed, renamed without a reviewed link, or not degree-granting), so accreditation cannot be established."
+  },
+  {
+   "candidateId": "provider-school-d76b23f61cdde344",
+   "candidateName": "Kenner University",
+   "disposition": "no-national-identity",
+   "reason": "No exact degree-granting IPEDS HD2025 identity matches this name (foreign, non-Title IV, closed, renamed without a reviewed link, or not degree-granting), so accreditation cannot be established."
+  },
+  {
+   "candidateId": "provider-school-9011224f786a6c19",
+   "candidateName": "Mercy in Action College of Midwifery",
+   "disposition": "no-national-identity",
+   "reason": "No exact degree-granting IPEDS HD2025 identity matches this name (foreign, non-Title IV, closed, renamed without a reviewed link, or not degree-granting), so accreditation cannot be established."
+  },
+  {
+   "candidateId": "provider-school-85fe674273af85b9",
+   "candidateName": "New Zealand College of Chiropractic",
+   "disposition": "no-national-identity",
+   "reason": "No exact degree-granting IPEDS HD2025 identity matches this name (foreign, non-Title IV, closed, renamed without a reviewed link, or not degree-granting), so accreditation cannot be established."
+  },
+  {
+   "candidateId": "provider-school-8de1ebd6ec0f6791",
+   "candidateName": "Nexford University",
+   "disposition": "no-national-identity",
+   "reason": "No exact degree-granting IPEDS HD2025 identity matches this name (foreign, non-Title IV, closed, renamed without a reviewed link, or not degree-granting), so accreditation cannot be established."
+  },
+  {
+   "candidateId": "provider-school-39bcfc2c459cefa2",
+   "candidateName": "Palm Beach Career School of Nursing",
+   "disposition": "no-national-identity",
+   "reason": "No exact degree-granting IPEDS HD2025 identity matches this name (foreign, non-Title IV, closed, renamed without a reviewed link, or not degree-granting), so accreditation cannot be established."
+  },
+  {
+   "candidateId": "provider-school-d3e93b60b92257d4",
+   "candidateName": "Progressive Careers Institute",
+   "disposition": "no-national-identity",
+   "reason": "No exact degree-granting IPEDS HD2025 identity matches this name (foreign, non-Title IV, closed, renamed without a reviewed link, or not degree-granting), so accreditation cannot be established."
+  },
+  {
+   "candidateId": "provider-school-265486242abc7c90",
+   "candidateName": "Rome Business School",
+   "disposition": "no-national-identity",
+   "reason": "No exact degree-granting IPEDS HD2025 identity matches this name (foreign, non-Title IV, closed, renamed without a reviewed link, or not degree-granting), so accreditation cannot be established."
+  },
+  {
+   "candidateId": "provider-school-ecc614c6b8a996fb",
+   "candidateName": "Rome Business School – by Ducere Global Business School",
+   "disposition": "no-national-identity",
+   "reason": "No exact degree-granting IPEDS HD2025 identity matches this name (foreign, non-Title IV, closed, renamed without a reviewed link, or not degree-granting), so accreditation cannot be established."
+  },
+  {
+   "candidateId": "provider-school-ee29749002b79d48",
+   "candidateName": "St. John's College of Nursing",
+   "disposition": "no-national-identity",
+   "reason": "No exact degree-granting IPEDS HD2025 identity matches this name (foreign, non-Title IV, closed, renamed without a reviewed link, or not degree-granting), so accreditation cannot be established."
+  },
+  {
+   "candidateId": "provider-school-ebec4b3d94684262",
+   "candidateName": "Strive Community Health Institute",
+   "disposition": "no-national-identity",
+   "reason": "No exact degree-granting IPEDS HD2025 identity matches this name (foreign, non-Title IV, closed, renamed without a reviewed link, or not degree-granting), so accreditation cannot be established."
+  },
+  {
+   "candidateId": "provider-school-b05baee92435e580",
+   "candidateName": "Tampa Medical College",
+   "disposition": "no-national-identity",
+   "reason": "No exact degree-granting IPEDS HD2025 identity matches this name (foreign, non-Title IV, closed, renamed without a reviewed link, or not degree-granting), so accreditation cannot be established."
+  },
+  {
+   "candidateId": "provider-school-52f886ae98d0b73c",
+   "candidateName": "The Continental States University",
+   "disposition": "no-national-identity",
+   "reason": "No exact degree-granting IPEDS HD2025 identity matches this name (foreign, non-Title IV, closed, renamed without a reviewed link, or not degree-granting), so accreditation cannot be established."
+  },
+  {
+   "candidateId": "provider-school-f736732874982321",
+   "candidateName": "The Continents States University",
+   "disposition": "no-national-identity",
+   "reason": "No exact degree-granting IPEDS HD2025 identity matches this name (foreign, non-Title IV, closed, renamed without a reviewed link, or not degree-granting), so accreditation cannot be established."
+  },
+  {
+   "candidateId": "provider-school-460eef512fc65c21",
+   "candidateName": "The Technical College of the Rockies",
+   "disposition": "no-national-identity",
+   "reason": "No exact degree-granting IPEDS HD2025 identity matches this name (foreign, non-Title IV, closed, renamed without a reviewed link, or not degree-granting), so accreditation cannot be established."
+  },
+  {
+   "candidateId": "provider-school-c82b123edfa832c2",
+   "candidateName": "United States Sports Academy",
+   "disposition": "no-national-identity",
+   "reason": "No exact degree-granting IPEDS HD2025 identity matches this name (foreign, non-Title IV, closed, renamed without a reviewed link, or not degree-granting), so accreditation cannot be established."
+  },
+  {
+   "candidateId": "provider-school-d2fd7cad31316452",
+   "candidateName": "Florida School of Traditional Midwifery",
+   "disposition": "not-active-degree-granting",
+   "reason": "HD2025 lists Florida School of Traditional Midwifery (UNITID 457350) but not as an active degree-granting institution, so it is outside the national universe."
+  },
+  {
+   "candidateId": "provider-school-cc9eeeca47f2db50",
+   "candidateName": "Graham Hospital School of Nursing",
+   "disposition": "not-active-degree-granting",
+   "reason": "HD2025 lists Graham Hospital School of Nursing (UNITID 145354) but not as an active degree-granting institution, so it is outside the national universe."
+  },
+  {
+   "candidateId": "provider-school-34cd1c09ac0ed3dc",
+   "candidateName": "Maryland University of Integrative Health",
+   "disposition": "not-active-degree-granting",
+   "reason": "HD2025 lists Maryland University of Integrative Health (UNITID 164085) but not as an active degree-granting institution, so it is outside the national universe."
+  },
+  {
+   "candidateId": "provider-school-d6a5d4fec710f563",
+   "candidateName": "Aviator College of Aeronautical Science & Technology",
+   "disposition": "not-regionally-accredited",
+   "reason": "The exact IPEDS identity (Aviator College of Aeronautical Science and Technology, UNITID 447847) has no active regional institutional accreditation record in DAPIP 2026-11-30, so the regional-accreditation rule excludes it."
+  },
+  {
+   "candidateId": "provider-school-353da9be43fa105a",
+   "candidateName": "Hope College of Arts & Sciences",
+   "disposition": "not-regionally-accredited",
+   "reason": "The exact IPEDS identity (Hope College of Arts and Sciences, UNITID 488332) has no active regional institutional accreditation record in DAPIP 2026-11-30, so the regional-accreditation rule excludes it."
+  }
+ ]
+}
