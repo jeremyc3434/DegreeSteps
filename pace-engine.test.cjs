@@ -48,6 +48,12 @@ test('goal date behind gives two re-plan options: more hours or a later goal',()
  assert.equal(r.options[1].goalDate,r.finishDate);
 });
 
+test('an unreachable goal explains why and offers a later goal',()=>{
+ const r=Pace.plan({today:'2026-12-01',pace:{hoursPerWeek:10,goalDate:'2027-01-01'},courses:Array.from({length:10},(_,i)=>course('U'+i,3,'planned'))});
+ assert.equal(r.state,'behind');assert.match(r.reasons[1],/about 305 hours a week/);
+ assert.deepEqual(r.options.map(o=>o.type),['move-goal','more-hours']);
+});
+
 test('on track offers a faster and a lighter option',()=>{
  const r=Pace.plan({today:'2026-12-01',pace:{hoursPerWeek:12},courses:[course('A',3,'in-progress'),course('B',3,'planned')]});
  assert.equal(r.state,'on-track');assert.deepEqual(r.options.map(o=>o.type),['more-hours','fewer-hours']);
