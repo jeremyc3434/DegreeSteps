@@ -106,7 +106,7 @@ async function setup({configured = true,signedIn = true,recovery = false,link = 
       const {page,state} = await setup({signedIn:false,viewport,reject:BREACH});
       await page.getByRole('button',{name:'Create account',exact:true}).click();
       assert.match(await page.locator('#account-password-hint').innerText(),/at least 12 characters/);
-      assert.match(await page.locator('#account-password-hint').innerText(),/data breach/);
+      assert.doesNotMatch(await page.locator('#account-password-hint').innerText(),/data breach/,'the hint never promises a breach check that may be off');
       assert.equal(await page.locator('#account-password-error').isVisible(),false);
       await page.locator('[name="email"]').fill('student@example.invalid'); await page.locator('[name="password"]').fill('password1234');
       const submit = page.locator('#account-auth-form button[type="submit"]'); await submit.click();
