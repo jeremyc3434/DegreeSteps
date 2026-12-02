@@ -14,6 +14,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {loadAccreditation} from './accreditation-links.mjs';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 export const REGIONAL=Object.freeze(['ACCJC','HLC','MSCHE','NECHE','NWCCU','SACSCOC','WSCUC']);
@@ -40,7 +41,7 @@ export function shownSchools(){
 }
 
 export function buildAccreditationGate(){
-  const accreditation=read('content/rankings/accreditation/accreditation.json'),national=read('content/rankings/national/national-facts.json'),rankings=read('dist/data/college-rankings.json'),identities=read('content/accreditation/school-identities.json');
+  const accreditation=loadAccreditation(root,file=>read(file)),national=read('content/rankings/national/national-facts.json'),rankings=read('dist/data/college-rankings.json'),identities=read('content/accreditation/school-identities.json');
   const source=list(accreditation.sources).find(s=>s.id==='usdoe-dapip-2026-11-30')||null;
   const records=new Map(list(accreditation.records).map(r=>[Number(r.unitId),r]));
   const byName=new Map();const note=(name,unitId,basis)=>{const key=normal(name);if(!key)return;if(!byName.has(key))byName.set(key,new Map());byName.get(key).set(Number(unitId),basis);};
@@ -55,7 +56,7 @@ export function buildAccreditationGate(){
     if(!unitId){failing.push({...shown,reason:'No exact Rankings or IPEDS identity; add a reviewed pin in content/accreditation/school-identities.json.'});continue;}
     const record=records.get(unitId),regional=record?.regionalInstitutionalAccreditation,agencies=regionalAccreditors(record);
     if(!agencies.length){failing.push({...shown,unitId,reason:record?'DAPIP does not report an active regional institutional accreditation for this institution.':'No DAPIP accreditation record for this institution.',status:regional?.status||'not-found'});continue;}
-    schools.push({name:shown.name,unitId,identityBasis:basis,surfaces:shown.surfaces,accreditors:agencies.map(a=>({code:a.code,name:a.name,status:a.status,since:a.accreditationDate||null,nextReview:a.reviewDate||null,sourceUrl:a.url})),sourceId:source?.id||'usdoe-dapip-2026-11-30',sourceUrl:agencies[0].url,checkedOn:regional.checkedOn});
+    schools.push({name:shown.name,unitId,identityBasis:basis,surfaces:shown.surfaces,accreditors:agencies.map(a=>({code:a.code,name:a.name,status:a.status,since:a.accreditationDate||null,nextReview:a.reviewDate||null,sourceUrl:a.url})),sourceId:agencies[0].matchBasis==='reviewed-accreditor-link'?agencies[0].sourceIds[0]:source?.id||'usdoe-dapip-2026-11-30',sourceUrl:agencies[0].url,...(agencies[0].accreditorDirectoryUrl?{accreditorDirectoryUrl:agencies[0].accreditorDirectoryUrl,accreditorIdentityBasis:agencies[0].identityBasis}:{}),checkedOn:regional.checkedOn});
   }
   const rankingsHidden=list(rankings.accreditationGate?.hidden);
   return{schemaVersion:1,asOf:accreditation.generatedOn,rule:'Only institutions with an active institutional accreditation from ACCJC, HLC, MSCHE, NECHE, NWCCU, SACSCOC or WSCUC are shown. National-only accreditation does not pass. Program accreditation and licensure are separate and must be checked for the exact program.',regionalAccreditors:REGIONAL,source:source?{id:source.id,title:source.title,url:source.url,checkedOn:source.checkedOn,sha256:source.sha256}:null,summary:{shownSchools:schools.length+failing.length,passing:schools.length,failing:failing.length,rankingsHidden:rankingsHidden.length},schools,failing,rankingsHidden};

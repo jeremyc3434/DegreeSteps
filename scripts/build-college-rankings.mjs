@@ -4,6 +4,7 @@ import crypto from 'node:crypto';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import {browserSourceUrl} from './browser-source-url.mjs';
+import {loadAccreditation} from './accreditation-links.mjs';
 const require=createRequire(import.meta.url);
 const engine=require('../dist/rankings-engine.js');
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
@@ -78,7 +79,7 @@ export function buildCollegeRankings(){
  const campuses=read('dist/data/campus-facts.json');
  const registry=read('dist/data/academic-registry.json');
  const starters=read('dist/data/plan-starters.json');
- const accreditation=read('content/rankings/accreditation/accreditation.json',true);
+ const accreditation=loadAccreditation(root,file=>read(file));
  const publication=read('dist/data/publication-index.json');
  const baseline=read('dist/data/requirements-baselines.json');
  inputFingerprints['scripts/build-college-rankings.mjs']=hash(fs.readFileSync(fileURLToPath(import.meta.url)));
