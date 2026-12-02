@@ -1,0 +1,552 @@
+{
+  "kind": "pathway-kit-program",
+  "version": 1,
+  "slug": "mba-tempo",
+  "modelId": "curriculum-walden-university-mba-tempo",
+  "routeIds": [
+    "walden-university-mba-tempo"
+  ],
+  "title": "Master of Business Administration (MBA) (Tempo Learning®)",
+  "level": "master",
+  "creditSystem": "semester",
+  "catalog": "Walden University Catalog 2025-2026 (February 2026)",
+  "totalCredits": 30,
+  "review": {
+    "status": "reviewed",
+    "reviewer": "Grok Bot (coverage gap fill)",
+    "reviewedOn": "2026-12-02"
+  },
+  "policies": {
+    "transferMaxCredits": {
+      "value": 15,
+      "creditSystem": "semester",
+      "sourceIds": [
+        "walden-handbook-mba-transfer"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-handbook-mba-transfer",
+          "text": "Students beginning program prior to May 2024 Eligible for Transfer : 15 semester credits"
+        }
+      ]
+    }
+  },
+  "quotes": [
+    {
+      "sourceId": "walden-catalog-2025-26-feb-2026-tempo-mba",
+      "text": "30 total semester credits"
+    },
+    {
+      "sourceId": "walden-catalog-2025-26-feb-2026-tempo-mba",
+      "text": "Core competencies (27 semester credits)"
+    },
+    {
+      "sourceId": "walden-catalog-2025-26-feb-2026-tempo-mba",
+      "text": "Capstone Competency (3 semester credits)"
+    },
+    {
+      "sourceId": "walden-catalog-2025-26-feb-2026-tempo-mba",
+      "text": "Students earn the same Walden degree whether they choose the course-based or the competency based modality."
+    },
+    {
+      "sourceId": "walden-handbook-mba-transfer",
+      "text": "Students beginning program prior to May 2024 Eligible for Transfer : 15 semester credits"
+    },
+    {
+      "sourceId": "walden-handbook-mba-transfer",
+      "text": "No waiver or transfer of credit accepted for : WMBA 6000 or WMBA 6990."
+    },
+    {
+      "sourceId": "walden-handbook-mba-transfer",
+      "text": "Students beginning program in May 2024 or later. Eligible for Transfer : 25 quarter credits"
+    },
+    {
+      "sourceId": "walden-handbook-tempo-tuition",
+      "text": "Walden's Tempo Learning® programs follow a subscription-based pricing format. Students are billed a flat-rate for each 3-month subscription term."
+    }
+  ],
+  "modelFields": {
+    "catalogYear": "2025-2026",
+    "catalogIdentity": {
+      "kind": "reviewed-current-catalog",
+      "label": "Walden University Catalog 2025-2026 (February 2026), Tempo Learning® Curriculum",
+      "sourceUrl": "https://academics.waldenu.edu/ld.php?content_id=84025776",
+      "checkedOn": "2026-12-02"
+    },
+    "defaultProviders": [],
+    "institutionMinCredits": 15,
+    "majorMinInstitutionCredits": 0,
+    "policyEvidence": {
+      "externalMaxCredits": {
+        "value": 15,
+        "creditSystem": "semester",
+        "sourceIds": [
+          "walden-handbook-mba-transfer"
+        ],
+        "quotes": [
+          {
+            "sourceId": "walden-handbook-mba-transfer",
+            "text": "Students beginning program prior to May 2024 Eligible for Transfer : 15 semester credits"
+          }
+        ],
+        "scope": "Up to 15 semester credits. The handbook box for students who began before May 2024 is the only row stated in semester credits and it names the WMBA course family the Tempo ledger uses; the row for students beginning in May 2024 or later states 25 quarter credits and names MBAX codes. The handbook does not say which row governs a new Tempo student, so this plan proposes no incoming award."
+      },
+      "institutionMinCredits": {
+        "value": 15,
+        "creditSystem": "semester",
+        "sourceIds": [
+          "walden-handbook-mba-transfer",
+          "walden-catalog-2025-26-feb-2026-tempo-mba"
+        ],
+        "quotes": [
+          {
+            "sourceId": "walden-handbook-mba-transfer",
+            "text": "Students beginning program prior to May 2024 Eligible for Transfer : 15 semester credits"
+          },
+          {
+            "sourceId": "walden-catalog-2025-26-feb-2026-tempo-mba",
+            "text": "30 total semester credits"
+          }
+        ],
+        "basis": "30 required semester credits less no more than 15 transferable semester credits. This arithmetic floor is not a published residency rule."
+      }
+    },
+    "pricing": {
+      "model": "subscription",
+      "amount": 3100,
+      "currency": "USD",
+      "period": "3 months",
+      "fees": [
+        {
+          "id": "program-fee",
+          "label": "Program fee",
+          "amount": 185,
+          "per": "subscription period",
+          "currency": "USD"
+        }
+      ],
+      "sourceIds": [
+        "walden-handbook-tempo-tuition",
+        "walden-handbook-program-fees"
+      ],
+      "sourceUrl": "https://academics.waldenu.edu/handbook/tuition/tempo",
+      "checkedOn": "2026-12-02",
+      "quotes": [
+        {
+          "sourceId": "walden-handbook-tempo-tuition",
+          "text": "Walden's Tempo Learning® programs follow a subscription-based pricing format. Students are billed a flat-rate for each 3-month subscription term."
+        },
+        {
+          "sourceId": "walden-handbook-tempo-tuition",
+          "text": "Master of Business Administration Tuition rates effective on or after March 1, 2027 $3,100 per 3-Month Subscription Period Tuition rates effective before March 1, 2027 $3,100 per 3-Month Subscription Period"
+        },
+        {
+          "sourceId": "walden-handbook-tempo-tuition",
+          "text": "Walden University does not use a cost per credit hour calculation in the Tempo program to determine tuition charges."
+        },
+        {
+          "sourceId": "walden-handbook-program-fees",
+          "text": "Program fee effective before March 1, 2027 $185 per Subscription Period Program Fee"
+        },
+        {
+          "sourceId": "walden-handbook-program-fees",
+          "text": "Program fee effective on or after March 1, 2027 $190 per Subscription Period Program Fee"
+        }
+      ],
+      "notes": [
+        "$3,100 per 3-month subscription period is the published Tempo Master of Business Administration tuition before March 1, 2027, plus a $185 program fee each subscription period. The handbook lists $3,100 and a $190 fee on or after March 1, 2027.",
+        "The number of paid subscription periods is the student’s own scenario input; Walden does not price Tempo per credit."
+      ],
+      "exclusions": [
+        "Books, resources and any other fees not named on the handbook pages are not included.",
+        "Scholarships and employer aid are not applied."
+      ]
+    },
+    "paceModel": "competency-subscription",
+    "learningFormat": "Tempo Learning®",
+    "competencyBased": true,
+    "selfPaced": true,
+    "pacePolicy": {
+      "subscriptionMonths": 3,
+      "sourceIds": [
+        "walden-handbook-tempo-tuition",
+        "walden-catalog-2025-26-feb-2026-tempo-mba"
+      ],
+      "basis": "Self-paced, competency-based Tempo Learning® progression billed in 3-month subscription periods. This is a format opportunity: Walden publishes no completion time, and the number of subscription periods depends on the student."
+    },
+    "paceSourceUrl": "https://academics.waldenu.edu/handbook/tuition/tempo",
+    "policySourceIds": [
+      "walden-catalog-2025-26-feb-2026-tempo-mba",
+      "walden-handbook-mba-transfer"
+    ],
+    "coverage": "complete",
+    "completeExecutablePathway": false,
+    "coverageLabel": "Complete 30-semester-credit Tempo Learning® Master of Business Administration (MBA) ledger from the Walden 2025-2026 catalog (February 2026). Master’s program: no outside provider credit is proposed.",
+    "curriculumSections": [
+      {
+        "id": "core",
+        "title": "Core Competencies (27 semester credits)",
+        "parentId": "major",
+        "requirementIds": [
+          "wmba-6000a",
+          "wmba-6010a",
+          "wmba-6020a",
+          "wmba-6030a",
+          "wmba-6695",
+          "wmba-6040a",
+          "wmba-6050a",
+          "wmba-6060a",
+          "wmba-6070a"
+        ],
+        "sourceId": "walden-catalog-2025-26-feb-2026-tempo-mba"
+      },
+      {
+        "id": "capstone-competency",
+        "title": "Capstone Competency (3 semester credits)",
+        "parentId": "major",
+        "requirementIds": [
+          "wmba-6990a"
+        ],
+        "sourceId": "walden-catalog-2025-26-feb-2026-tempo-mba"
+      }
+    ],
+    "rulesNotes": [
+      "Credit units are semester credits throughout (the Tempo master’s ledger prints “semester credits”).",
+      "Tempo Learning® is competency-based: students progress by passing competency assessments, and the degree is the same Walden degree as the course-based program. The self-paced format is an opportunity, not a predicted completion time.",
+      "Walden’s handbook MBA transfer box lists “15 semester credits” (students who began before May 2024; no waiver or transfer for WMBA 6000 or WMBA 6990) and “25 quarter credits” (students beginning in May 2024 or later; MBAX codes). The Tempo ledger uses WMBA codes and semester credits, so the 15-semester-credit row is shown, but the handbook does not say which row governs Tempo students; confirm with Walden.",
+      "Unresolved: The handbook MBA transfer box has two rows (15 semester credits for students who began before May 2024; 25 quarter credits for May 2024 or later, with different course codes) and does not say which applies to Tempo students; confirm with Walden before relying on any transfer allowance.",
+      "Master’s program: Walden’s Office of Degree Acceleration Sophia list is an undergraduate list and is not used. This plan proposes no incoming award.",
+      "WMBA 4990 Business Essentials carries 0 semester credits and is not a separate plan row (catalog: “WMBA 4990 - Business Essentials (0 semester credits)”).",
+      "Cost is an estimate: $3,100 per 3-month subscription period plus the $185 program fee each period, times the number of periods you enter. The handbook lists the same $3,100 on or after March 1, 2027; the program fee rises to $190. Books and aid are not included."
+    ],
+    "unresolved": [
+      {
+        "message": "The handbook MBA transfer box has two rows (15 semester credits for students who began before May 2024; 25 quarter credits for May 2024 or later, with different course codes) and does not say which applies to Tempo students; confirm with Walden before relying on any transfer allowance.",
+        "status": "source-conflict-noted",
+        "sourceIds": [
+          "walden-handbook-mba-transfer",
+          "walden-catalog-2025-26-feb-2026-tempo-mba"
+        ]
+      }
+    ]
+  },
+  "requirements": [
+    {
+      "id": "wmba-6000a",
+      "code": "WMBA 6000A",
+      "title": "Dynamic Leadership",
+      "credits": 3,
+      "category": "major",
+      "group": "major",
+      "subgroup": "core",
+      "upper": false,
+      "institutionalOnly": true,
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-mba",
+        "walden-handbook-mba-transfer"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-mba",
+          "text": "Core competencies (27 semester credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-mba",
+          "text": "WMBA 6000A - Dynamic Leadership (3 semester credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-mba",
+          "text": "Students progress through the Tempo Learning® model by successfully passing competency assessments."
+        },
+        {
+          "sourceId": "walden-handbook-mba-transfer",
+          "text": "No waiver or transfer of credit accepted for : WMBA 6000 or WMBA 6990."
+        }
+      ],
+      "institutionOptions": [],
+      "notes": "Walden’s handbook accepts no transfer or waiver for this course family, so the competency is completed at Walden."
+    },
+    {
+      "id": "wmba-6010a",
+      "code": "WMBA 6010A",
+      "title": "Managing People and Promoting Collaboration",
+      "credits": 3,
+      "category": "major",
+      "group": "major",
+      "subgroup": "core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-mba"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-mba",
+          "text": "Core competencies (27 semester credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-mba",
+          "text": "WMBA 6010A - Managing People and Promoting Collaboration (3 semester credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-mba",
+          "text": "Students progress through the Tempo Learning® model by successfully passing competency assessments."
+        }
+      ],
+      "institutionOptions": []
+    },
+    {
+      "id": "wmba-6020a",
+      "code": "WMBA 6020A",
+      "title": "Fostering a Culture of Innovation",
+      "credits": 3,
+      "category": "major",
+      "group": "major",
+      "subgroup": "core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-mba"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-mba",
+          "text": "Core competencies (27 semester credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-mba",
+          "text": "WMBA 6020A - Fostering a Culture of Innovation (3 semester credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-mba",
+          "text": "Students progress through the Tempo Learning® model by successfully passing competency assessments."
+        }
+      ],
+      "institutionOptions": []
+    },
+    {
+      "id": "wmba-6030a",
+      "code": "WMBA 6030A",
+      "title": "Managing Business Information Systems",
+      "credits": 3,
+      "category": "major",
+      "group": "major",
+      "subgroup": "core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-mba"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-mba",
+          "text": "Core competencies (27 semester credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-mba",
+          "text": "WMBA 6030A - Managing Business Information Systems (3 semester credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-mba",
+          "text": "Students progress through the Tempo Learning® model by successfully passing competency assessments."
+        }
+      ],
+      "institutionOptions": []
+    },
+    {
+      "id": "wmba-6695",
+      "code": "WMBA 6695",
+      "title": "Communication for Leaders and Managers",
+      "credits": 3,
+      "category": "major",
+      "group": "major",
+      "subgroup": "core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-mba"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-mba",
+          "text": "Core competencies (27 semester credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-mba",
+          "text": "WMBA 6695 - Communication for Leaders and Managers* (3 semester credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-mba",
+          "text": "Students progress through the Tempo Learning® model by successfully passing competency assessments."
+        }
+      ],
+      "institutionOptions": []
+    },
+    {
+      "id": "wmba-6040a",
+      "code": "WMBA 6040A",
+      "title": "Improving Business Performance",
+      "credits": 3,
+      "category": "major",
+      "group": "major",
+      "subgroup": "core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-mba"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-mba",
+          "text": "Core competencies (27 semester credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-mba",
+          "text": "WMBA 6040A - Improving Business Performance* (3 semester credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-mba",
+          "text": "Students progress through the Tempo Learning® model by successfully passing competency assessments."
+        }
+      ],
+      "institutionOptions": []
+    },
+    {
+      "id": "wmba-6050a",
+      "code": "WMBA 6050A",
+      "title": "Accounting for Management Decision Making",
+      "credits": 3,
+      "category": "major",
+      "group": "major",
+      "subgroup": "core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-mba"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-mba",
+          "text": "Core competencies (27 semester credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-mba",
+          "text": "WMBA 6050A - Accounting for Management Decision Making (3 semester credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-mba",
+          "text": "Students progress through the Tempo Learning® model by successfully passing competency assessments."
+        }
+      ],
+      "institutionOptions": []
+    },
+    {
+      "id": "wmba-6060a",
+      "code": "WMBA 6060A",
+      "title": "Marketing for Competitiveness",
+      "credits": 3,
+      "category": "major",
+      "group": "major",
+      "subgroup": "core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-mba"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-mba",
+          "text": "Core competencies (27 semester credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-mba",
+          "text": "WMBA 6060A - Marketing for Competitiveness (3 semester credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-mba",
+          "text": "Students progress through the Tempo Learning® model by successfully passing competency assessments."
+        }
+      ],
+      "institutionOptions": []
+    },
+    {
+      "id": "wmba-6070a",
+      "code": "WMBA 6070A",
+      "title": "Managerial Finance",
+      "credits": 3,
+      "category": "major",
+      "group": "major",
+      "subgroup": "core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-mba"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-mba",
+          "text": "Core competencies (27 semester credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-mba",
+          "text": "WMBA 6070A - Managerial Finance (3 semester credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-mba",
+          "text": "Students progress through the Tempo Learning® model by successfully passing competency assessments."
+        }
+      ],
+      "institutionOptions": []
+    },
+    {
+      "id": "wmba-6990a",
+      "code": "WMBA 6990A",
+      "title": "Capstone: Sustainable Business Practices and Strategies",
+      "credits": 3,
+      "category": "major",
+      "group": "major",
+      "subgroup": "capstone",
+      "upper": false,
+      "institutionalOnly": true,
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-mba",
+        "walden-handbook-mba-transfer"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-mba",
+          "text": "Capstone Competency (3 semester credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-mba",
+          "text": "WMBA 6990A - Capstone: Sustainable Business Practices and Strategies (3 semester credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-mba",
+          "text": "Students progress through the Tempo Learning® model by successfully passing competency assessments."
+        },
+        {
+          "sourceId": "walden-handbook-mba-transfer",
+          "text": "No waiver or transfer of credit accepted for : WMBA 6000 or WMBA 6990."
+        }
+      ],
+      "institutionOptions": [],
+      "notes": "Walden’s handbook accepts no transfer or waiver for this course family, so the competency is completed at Walden.",
+      "prerequisites": [
+        "wmba-6000a",
+        "wmba-6010a",
+        "wmba-6020a",
+        "wmba-6030a",
+        "wmba-6695",
+        "wmba-6040a",
+        "wmba-6050a",
+        "wmba-6060a",
+        "wmba-6070a"
+      ],
+      "prerequisiteSourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-mba"
+      ],
+      "prerequisiteNotes": "Planned last, after the core competencies (the catalog lists it as the capstone)."
+    }
+  ]
+}
