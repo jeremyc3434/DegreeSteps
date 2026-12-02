@@ -75,20 +75,6 @@
    "recheckBy": "2027-03-01"
   },
   {
-   "candidateId": "provider-school-86adfd972fea35af",
-   "candidateName": "Cambridge College Global",
-   "schoolId": "ipeds-165167",
-   "providerUrl": "https://www.straighterline.com/colleges/new-england-college-of-business/",
-   "relation": "partner-school",
-   "quote": "StraighterLine: Affordable college courses, guaranteed to transfer to Cambridge College Global.",
-   "capture": "content/source-captures/6c4695671addb244.txt",
-   "sha256": "6c4695671addb2448a0eadd9d158927892067015b6e0159525050ebe0bf0a926",
-   "htmlSha256": "dda2d1773cb1ec64b45d38e18b84be832b463bcc3d7f0d0bad079d1def877f92",
-   "accessedOn": "2026-12-01",
-   "linkedSchoolUrl": "https://www.cambridgecollege.edu/",
-   "recheckBy": "2027-03-01"
-  },
-  {
    "candidateId": "provider-school-fceb025a2c0a1f20",
    "candidateName": "Cedar Valley College",
    "schoolId": "ipeds-224615",
@@ -826,6 +812,13 @@
    "candidateName": "Hope College of Arts & Sciences",
    "disposition": "not-regionally-accredited",
    "reason": "The exact IPEDS identity (Hope College of Arts and Sciences, UNITID 488332) has no active regional institutional accreditation record in DAPIP 2026-11-30, so the regional-accreditation rule excludes it."
+  },
+  {
+   "candidateId": "provider-school-86adfd972fea35af",
+   "candidateName": "Cambridge College Global",
+   "disposition": "consolidated",
+   "reason": "Cambridge College (IPEDS 165167) ceased to be approved as a separate institution of higher education on August 31, 2026, when it was absorbed into Bay Path University; after that date it has no authority to confer degrees or take part in federal student aid programs. A school that no longer awards its own degrees is not listed.",
+   "sourceUrl": "https://www.mass.edu/bhe/documents/Public-Notice-Cambridge-College-Revocation-2928.pdf"
   }
  ]
 }

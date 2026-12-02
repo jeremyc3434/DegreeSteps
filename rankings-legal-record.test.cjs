@@ -19,7 +19,7 @@ test('every Rankings college has a checked legal and regulatory record', () => {
   const counts = {};
   // Colleges added to Rankings after the last check say "Not yet checked" until they are researched.
   const unchecked = reputation.schools.filter(school => !reviewed.has(school.id));
-  assert(unchecked.length <= 20, `At most one newly added batch of colleges waits for a check (each says "Not yet checked", never "none found"): ${unchecked.map(school => school.id)}`);
+  assert(unchecked.length <= 10, `At most a handful of newly added colleges wait for a check: ${unchecked.map(school => school.id)}`);
   for (const school of unchecked) { assert.equal(school.legal.state, 'not-checked'); counts['not-checked'] = (counts['not-checked'] || 0) + 1; }
   for (const school of reputation.schools.filter(school => reviewed.has(school.id))) {
     assert(['open', 'records', 'none-found'].includes(school.legal.state), `${school.id} was checked`);
@@ -66,7 +66,7 @@ test('records whose source says there was no admission or finding show that quot
   }
   for (const id of ['liberty', 'uagc', 'university-of-phoenix']) assert(entries().some(({school, entry}) => school.id === id && entry.admissionQuote && /^https:/.test(entry.admissionUrl)), `${id} links the admission language`);
   const sweet = entries().filter(({entry}) => /Sweet v\. Cardona/.test(entry.title));
-  assert.deepEqual(sweet.map(({school}) => school.id).sort(), ['capella', 'gcu', 'ipeds-126827', 'ipeds-454227', 'purdue-global', 'uagc', 'university-of-phoenix', 'walden-university']);
+  assert.deepEqual(sweet.map(({school}) => school.id).sort(), ['capella', 'gcu', 'ipeds-126827', 'ipeds-445027', 'ipeds-454227', 'purdue-global', 'uagc', 'university-of-phoenix', 'walden-university']);
   for (const {entry} of sweet) assert.match(entry.summary, /was not a party to the case/);
   for (const {entry} of sweet) assert.equal(entry.quote, 'Here, there is no binding or official determination of misconduct against the schools.');
   const gcu = entries().filter(({school, entry}) => school.id === 'gcu' && entry.kind === 'regulator');
@@ -159,7 +159,9 @@ test('heightened cash monitoring entries match the latest list and say what the 
   for (const {entry} of hcm) {
     assert.match(entry.url, /^https:\/\/studentaid\.gov\/sites\/default\/files\//);
     assert.match(entry.context, /some of which may be serious and others that may be less troublesome/);
-    assert.match(entry.summary, /^Heightened Cash Monitoring \(HCM\) is extra oversight of how a college receives federal student aid\. Under HCM1, the college pays aid to students from its own money first/);
+    const level = /Heightened Cash Monitoring 2 \(HCM2\)/.test(entry.title) ? /Under HCM2, the college no longer receives aid in advance; after it pays students from its own money, it must send the Department a reimbursement request/ : /Under HCM1, the college pays aid to students from its own money first/;
+    assert.match(entry.summary, /^Heightened Cash Monitoring \(HCM\) is extra oversight of how a college receives federal student aid\. /);
+    assert.match(entry.summary, level);
     if (entry.status === 'open') assert.match(entry.statusDetail, /On the June 1, 2026 list/);
     else assert.match(entry.statusDetail, /Not on the June 1, 2026 list/);
   }
