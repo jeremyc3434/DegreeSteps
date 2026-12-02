@@ -136,7 +136,7 @@ const mf={
   institutionMinCredits:{value:45,creditSystem:'quarter',sourceIds:[HB],quotes:[q.resHB],scope:'At least 45 quarter credits at Walden.'},
   upperMinCredits:{value:60,creditSystem:'quarter',sourceIds:[CAT],quotes:[q.upper60,q.elective35],scope:'60 quarter credits at the 3000/4000 level, including at least 35 elective credits. Sophia credit is not counted toward them in this plan.'},
   alternativeMaxCredits:{value:null,status:'no-separate-limit-published',sourceIds:[SIGNUP,HB],quotes:[q.signupMax,q.maxHB],checkedOn:CHECKED,scope:'Walden’s alternative-credit sign-up page applies the same 135-quarter-credit undergraduate maximum; no separate limit for Sophia or other alternative credit is published for this program.'}},
- pricing:{model:'per-credit',amount:360,period:'credit',currency:'USD',
+ pricing:{model:'per-credit',amount:360,period:'quarter credit',currency:'USD',
   fees:[{id:'program-fee',label:'Program fee',amount:185,per:'quarter',currency:'USD'}],
   sourceIds:[PRICE],sourceUrl:'https://www.waldenu.edu/online-bachelors-programs/bs-in-business-administration',checkedOn:CHECKED,quotes:[q.tuition,q.fee,q.books],
   notes:['$360 per quarter credit hour is the published course-based tuition, plus a $185 program fee each quarter. The page also lists $370 per quarter hour and a $190 program fee effective 3/1/2027.','The Believe & Achieve Scholarship and other awards are not applied.'],
