@@ -20,7 +20,7 @@ SOURCES={
  'bd':{'title':'Borrower defense updates and group discharge announcements','publisher':'Federal Student Aid, U.S. Department of Education','url':'https://studentaid.gov/announcements-events/borrower-defense-update','accessed':CHECKED,'sha256':sha(D+'fsa-bd-update.json'),'hashBasis':'Page data (borrower-defense-update.json)','note':'Lists group discharges and borrower-defense approvals by school.'},
  'targeted':{'title':'Targeted searches for FTC, state attorney general, Department of Education fine and court records','publisher':'DegreeSteps research','url':None,'accessed':CHECKED,'sha256':None,'hashBasis':None,'note':'Run for for-profit colleges and colleges with large online enrollment. Only official agency or court documents are recorded.'},
 }
-TARGETED={'ipeds-449889','apus','capella','ipeds-211477','columbia-southern','ipeds-454856','ipeds-193308','post','south-college','ipeds-157793','university-of-phoenix','walden-university','ipeds-490133','gcu','liberty','wgu','snhu','national-university','purdue-global','uagc'}
+TARGETED={'ipeds-449889','apus','capella','ipeds-211477','columbia-southern','ipeds-454856','ipeds-193308','post','south-college','ipeds-157793','university-of-phoenix','walden-university','ipeds-490133','gcu','liberty','wgu','snhu','national-university','purdue-global','uagc','strayer','ipeds-126827','ipeds-454227'}
 
 def recheck(status, kind):
     if status=='open': return '2027-01-15' if kind=='hcm' else '2027-03-01'
@@ -157,7 +157,7 @@ for sid,ms in hcm['matches'].items():
         sha256=hcm['files'][fname]['sha256'], hashBasis='Downloaded quarterly list file', noAdmission=False, lastListed=last)
 
 # ---------- Sweet v. Cardona Exhibit C ----------
-SWEET={'university-of-phoenix':'University of Phoenix','uagc':'Ashford University (now The University of Arizona Global Campus)','capella':'Capella University','purdue-global':'Purdue University Global','gcu':'Grand Canyon University','walden-university':'Walden University'}
+SWEET={'university-of-phoenix':'University of Phoenix','uagc':'Ashford University (now The University of Arizona Global Campus)','capella':'Capella University','purdue-global':'Purdue University Global','gcu':'Grand Canyon University','walden-university':'Walden University','ipeds-126827':'Colorado Technical University','ipeds-454227':'Chamberlain University'}
 for sid,nm in SWEET.items():
     add(sid, kind='court', date='2022-11-16', agency='U.S. District Court, N.D. Cal. (settlement with the U.S. Department of Education)',
         title='Named on a student-loan settlement list (Sweet v. Cardona)',
@@ -171,6 +171,18 @@ for sid,nm in SWEET.items():
 
 # ---------- Individually reviewed official records ----------
 M=[
+ ('ipeds-126827', dict(kind='regulator', date='2019-08-27', agency='Federal Trade Commission (FTC)', title='FTC settlement over lead-generator marketing',
+   admission='None. The university and its parent company neither admitted nor denied the FTC’s allegations.',
+   summary='The FTC alleged that companies generating sales leads for the university’s then parent company, Career Education Corporation, used misleading marketing, such as implying ties to the military. The parent company and the university settled.',
+   status='settled', statusDetail='Stipulated court order filed August 27, 2019, with a $30 million monetary judgment.', amount='$30,000,000',
+   url='https://www.ftc.gov/system/files/documents/cases/career_education_corporation_proposed_stipulated_order_for_permanent_injunction_8-27-19.pdf', sourceTitle='Stipulated order for permanent injunction and monetary judgment, FTC v. Career Education Corporation et al. (N.D. Ill.)',
+   quote='Defendants neither admit nor deny any of the allegations in the Complaint, except as specifically stated in this Order.', file=D+'ftc-cec-order.pdf', noAdmission=True)),
+ ('ipeds-126827', dict(kind='state', date='2019-01-03', agency='49 state attorneys general (multistate agreement)', title='Multistate attorney general settlement over recruiting',
+   admission='None. The parent company denied the allegations.',
+   summary='Attorneys general alleged that the university’s then parent company, Career Education Corporation, used unfair recruiting and enrollment practices at its schools, including Colorado Technical University. The company agreed to change its practices, stop collecting certain student debts and pay the states.',
+   status='settled', statusDetail='Agreement signed January 3, 2019; $5 million to the states and about $493.7 million in student debts no longer collected.', amount='$5 million to the states; about $493.7 million in debts not collected',
+   url='https://www.tn.gov/attorneygeneral/news/2019/1/3/pr19-01.html', sourceTitle='Tennessee Attorney General press release, January 3, 2019 (one of the 49 participating states)',
+   quote='CEC denied the allegations of the attorneys general but agreed to resolve the claims through this multi-state settlement.', file=D+'tn-cec-2019.html', noAdmission=True)),
  ('university-of-phoenix', dict(kind='regulator', date='2019-12-20', agency='Federal Trade Commission (FTC)', title='FTC settlement over advertising',
    admission='None. The university and its parent company neither admitted nor denied the FTC’s allegations.',
    summary='The FTC sued over ads suggesting job partnerships with well-known employers. The university and its parent company settled.',

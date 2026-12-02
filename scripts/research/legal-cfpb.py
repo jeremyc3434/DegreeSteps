@@ -6,7 +6,7 @@ RESEARCH = os.environ.get('LEGAL_RESEARCH_DIR', os.path.join(os.path.dirname(__f
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')) + '/'
 import json,subprocess,re,time,urllib.parse,hashlib,datetime
 d=json.load(open(REPO+'dist/data/college-rankings.json'))
-extra={'apus':['American Public Education'],'university-of-phoenix':['Apollo Education','University of Phoenix'],'uagc':['Bridgepoint','Ashford','Zovio'],'purdue-global':['Kaplan'],'walden-university':['Laureate','Adtalem','Walden'],'capella':['Capella','Strategic Education'],'gcu':['Grand Canyon'],'national-university':['National University'],'south-college':['South College'],'post':['Post University']}
+extra={'apus':['American Public Education'],'university-of-phoenix':['Apollo Education','University of Phoenix'],'uagc':['Bridgepoint','Ashford','Zovio'],'purdue-global':['Kaplan'],'walden-university':['Laureate','Adtalem','Walden'],'capella':['Capella','Strategic Education'],'gcu':['Grand Canyon'],'national-university':['National University'],'south-college':['South College'],'post':['Post University'],'strayer':['Strayer','Strategic Education'],'ipeds-126827':['Colorado Technical University','Perdoceo','Career Education Corporation'],'ipeds-454227':['Chamberlain','Adtalem'],'herzing':['Herzing'],'ipeds-426314':['Embry-Riddle'],'ipeds-488679':['Indiana Wesleyan'],'ipeds-483124':['Arizona State University'],'csu-global':['Colorado State University']}
 out={}
 queries=[]
 for s in d['schools']:
