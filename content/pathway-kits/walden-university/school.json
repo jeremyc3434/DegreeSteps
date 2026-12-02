@@ -330,6 +330,51 @@
       "url": "https://lgapi-us.libapps.com/widget_box.php?site_id=23915&widget_type=8&output_format=2&widget_title=BS+in+Criminal+Justice&widget_height=&widget_width=&widget_embed_type=1&guide_id=1282017&box_id=30224304&map_id=35555336&content_only=0&include_jquery=0&config_id=1773325878024&bs5_widget=0",
       "documentSha256": "3ee605a4eea386861355b0d0be051d3fd22c5334d100943dd48c3d782e06e75d",
       "documentHashBasis": "sha256 of the captured page text"
+    },
+    {
+      "id": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+      "title": "Walden University Catalog 2025-2026 (February 2026): BS in Early Childhood Studies (Tempo Learning® only)",
+      "capture": "content/source-captures/9bacba4bfa22f815.txt",
+      "kind": "university",
+      "roles": [
+        "curriculum",
+        "policy"
+      ],
+      "checked": "2026-12-01",
+      "edition": "Walden University Catalog 2025-2026 (February 2026): “This document reflects the student catalog as of February 24, 2026.” Pages 175-183.",
+      "recheckBy": "2027-03-01",
+      "url": "https://academics.waldenu.edu/ld.php?content_id=84025776#pages=175-183",
+      "documentSha256": "7921d6a01e262020037e54f969425fa7d26f89b8c3de05a9a3508aa5d2ec3516"
+    },
+    {
+      "id": "walden-catalog-web-tempo-bsecs-general-education",
+      "title": "Walden University online catalog: Tempo Learning® BS in Early Childhood Studies required general-education courses",
+      "capture": "content/source-captures/8c4989f19d0d9890.txt",
+      "kind": "university",
+      "roles": [
+        "curriculum"
+      ],
+      "checked": "2026-12-01",
+      "edition": "Walden University online Student Catalog (current version), accessed 2026-12-01",
+      "recheckBy": "2027-03-01",
+      "url": "https://lgapi-us.libapps.com/widget_box.php?site_id=23915&widget_type=8&output_format=2&widget_title=Tempo+Learning%26amp%3Breg%3B+BS+in+Early+Childhood+Studies&widget_height=&widget_width=&widget_embed_type=1&guide_id=1282356&box_id=35054842&map_id=41248634&content_only=0&include_jquery=0&config_id=1759335909344",
+      "documentSha256": "8c4989f19d0d9890758fc0860f7bcd3c91b7b115ed501134d6f421727deb7d44",
+      "documentHashBasis": "sha256 of the captured page text"
+    },
+    {
+      "id": "walden-handbook-bsecs-transfer",
+      "title": "Walden University Student Handbook: BS in Early Childhood Studies transfer of credit",
+      "capture": "content/source-captures/f81302a2e2342dc7.txt",
+      "kind": "university",
+      "roles": [
+        "policy"
+      ],
+      "checked": "2026-12-01",
+      "edition": "Walden Student Handbook (web), accessed 2026-12-01",
+      "recheckBy": "2027-03-01",
+      "url": "https://lgapi-us.libapps.com/widget_box.php?site_id=23915&widget_type=8&output_format=2&widget_title=BS+in+Early+Childhood+Studies&widget_height=&widget_width=&widget_embed_type=1&guide_id=1282017&box_id=29813082&map_id=35077061&content_only=0&include_jquery=0&config_id=1773325907432&bs5_widget=0",
+      "documentSha256": "f81302a2e2342dc730035e41313a815f061a00bf48ce25f06131f8dce92b196e",
+      "documentHashBasis": "sha256 of the captured page text"
     }
   ],
   "publish": {
@@ -338,7 +383,8 @@
   "programOrder": [
     "bs-business-administration",
     "bs-business-administration-tempo",
-    "bs-criminal-justice-tempo"
+    "bs-criminal-justice-tempo",
+    "bs-early-childhood-studies-tempo"
   ],
   "programDefaults": {
     "format": "Online",
@@ -424,6 +470,34 @@
       "learningFormat": "Tempo Learning®",
       "url": "https://academics.waldenu.edu/ld.php?content_id=84025776",
       "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bscj",
+      "degreeUnits": 180,
+      "degreeCredits": 180,
+      "creditUnit": "quarter",
+      "status": "listed",
+      "checkedOn": "2026-12-01"
+    },
+    {
+      "id": "walden-university-bs-early-childhood-studies-tempo",
+      "title": "BS in Early Childhood Studies (Tempo Learning®)",
+      "school": "Walden University",
+      "schoolId": "walden-university",
+      "level": "bachelor",
+      "modalities": [
+        "online"
+      ],
+      "field": "education",
+      "fields": [
+        "education"
+      ],
+      "goals": [
+        "any-degree",
+        "career-growth",
+        "change-career"
+      ],
+      "paceModel": "competency-subscription",
+      "learningFormat": "Tempo Learning®",
+      "url": "https://academics.waldenu.edu/ld.php?content_id=84025776",
+      "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
       "degreeUnits": 180,
       "degreeCredits": 180,
       "creditUnit": "quarter",
