@@ -1589,6 +1589,23 @@
       "checkedOn": "2026-11-27",
       "capture": "content/source-captures/8626cc32cd96f2ad.txt",
       "sha256": "8626cc32cd96f2ad357c2819457e185b67dd2f897cd5bbcccde9aed4cef6c89d"
+    },
+    {
+      "id": "uagc-catalog-2026-27-tuition-fees",
+      "title": "UAGC 2026–2027 Academic Catalog: undergraduate tuition and fees, 5-week undergraduate courses, concurrent registration and the 48-credit yearly maximum",
+      "url": "https://uagcmedia.static.arizona.edu/Catalog/2026-2027_UAGC_Academic_Catalog.pdf#pages=52,64,92&columns=2",
+      "checkedOn": "2026-12-01",
+      "capture": "content/source-captures/add8864823785e04.txt",
+      "sha256": "add8864823785e0468a24e8d9056741a659b0999e95631ca619bb6c50353f303",
+      "edition": "2026–2027 Academic Catalog, effective July 1, 2026 to June 30, 2027",
+      "documentSha256": "9e9dc656d24ca489dc7cfd5735e254b519035591e10ad6229cfcfb121b572dcf",
+      "recheckBy": "2027-07-01",
+      "quotes": [
+        "100- to 400-level Courses $460.00",
+        "Technology Fee (per course)* $115.00",
+        "Graduation fee $150.00",
+        "A maximum of 48 credits may be attempted per academic year."
+      ]
     }
   ],
   "providers": [
@@ -4587,6 +4604,55 @@
         "liberty-online-tuition-fees"
       ],
       "missing": []
+    },
+    {
+      "id": "uagc-online-2026-27-120",
+      "modelIds": [
+        "curriculum-uagc-ba-business-administration"
+      ],
+      "school": "University of Arizona Global Campus",
+      "modality": "online",
+      "creditSystem": "semester",
+      "degreeUnits": 120,
+      "catalogs": [
+        "2026-2027"
+      ],
+      "tuition": {
+        "type": "per-credit",
+        "rate": 460
+      },
+      "feesPerUnit": 38.33,
+      "feesPerTerm": 0,
+      "oneTimeFees": 150,
+      "feeBreakdown": [
+        {
+          "label": "Technology fee ($115 per 3-credit course)",
+          "amount": 38.33,
+          "frequency": "per-unit"
+        },
+        {
+          "label": "Graduation fee",
+          "amount": 150,
+          "frequency": "one-time"
+        }
+      ],
+      "pace": {
+        "min": 3,
+        "max": 3,
+        "defaultMin": 3,
+        "defaultMax": 3
+      },
+      "termLabel": "5-week course",
+      "termMonths": 1.15384615,
+      "sourceIds": [
+        "uagc-catalog-2026-27-tuition-fees"
+      ],
+      "missing": [
+        "Uses the catalog’s standard $460 per-credit undergraduate tuition. Military, first responder and other grants or reduced rates are not applied.",
+        "The $115 per-course technology fee is spread as $38.33 per credit (UAGC courses in this plan are 3 credits), about 1 cent under per course.",
+        "Books and course digital materials (the catalog lists a $125 average per course), lab fees, the background check and transcript fees are not included.",
+        "Undergraduate courses run 5 weeks, modeled as one 3-credit course at a time. After the first two courses, students meeting academic progress rules may take two courses at once (at most 48 credits a year), which can shorten this estimate."
+      ]
     },
     {
       "id": "phoenix-mba-graduate-2026-2027-reviewed",

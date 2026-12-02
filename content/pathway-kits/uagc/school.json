@@ -4,7 +4,7 @@
   "id": "uagc",
   "name": "University of Arizona Global Campus",
   "creditSystem": "semester",
-  "checkedOn": "2026-11-23",
+  "checkedOn": "2026-12-01",
   "sources": [
     {
       "id": "uagc-sophia-partner-page",
@@ -88,6 +88,106 @@
       "checked": "2026-11-15",
       "copiedFor": "sophia-partner-import-uagc:provider-identity",
       "copiedFrom": "wgu/school.json"
+    },
+    {
+      "id": "uagc-catalog-2026-27",
+      "title": "UAGC 2026–2027 Academic Catalog: Global Campus Foundations, undergraduate transfer provisions, bachelor’s degree requirements and the BA in Business Administration",
+      "url": "https://uagcmedia.static.arizona.edu/Catalog/2026-2027_UAGC_Academic_Catalog.pdf#pages=83-85,107-108,132-133,141-142,215&columns=2",
+      "capture": "content/source-captures/95bd9f0f1e5aeb96.txt",
+      "kind": "university",
+      "roles": [
+        "curriculum",
+        "policy"
+      ],
+      "checked": "2026-12-01",
+      "edition": "2026–2027 Academic Catalog, effective July 1, 2026 to June 30, 2027",
+      "documentSha256": "9e9dc656d24ca489dc7cfd5735e254b519035591e10ad6229cfcfb121b572dcf",
+      "recheckBy": "2027-07-01"
+    },
+    {
+      "id": "uagc-catalog-2026-27-courses",
+      "title": "UAGC 2026–2027 Academic Catalog: course descriptions (credits, prerequisites and course numbering)",
+      "url": "https://uagcmedia.static.arizona.edu/Catalog/2026-2027_UAGC_Academic_Catalog.pdf#pages=215,218-220,225-226,234,240,243,245,248,250,256-257,260-262,270-272,279-281&columns=2",
+      "capture": "content/source-captures/71084cef959a08c2.txt",
+      "kind": "university",
+      "roles": [
+        "curriculum"
+      ],
+      "checked": "2026-12-01",
+      "edition": "2026–2027 Academic Catalog, effective July 1, 2026 to June 30, 2027",
+      "documentSha256": "9e9dc656d24ca489dc7cfd5735e254b519035591e10ad6229cfcfb121b572dcf",
+      "recheckBy": "2027-07-01"
+    },
+    {
+      "id": "uagc-sophia-transfer-guide-2026-11",
+      "title": "UAGC Sophia Learning Transfer Guide (Office of the Registrar, 11.24.26, COM-13484)",
+      "url": "https://uagcmedia.static.arizona.edu/Transfer_Guides/Sophia_Learning_Transfer_Guide.pdf",
+      "capture": "content/source-captures/4e3e8abe87083054.txt",
+      "kind": "university",
+      "roles": [
+        "transfer-equivalency",
+        "policy"
+      ],
+      "checked": "2026-12-01",
+      "edition": "11.24.26 (COM-13484)",
+      "documentSha256": "3aa85dc11c5a6e35e4ef9b9af63ae0a5eef22f01c9aa559390743ef5a6796795",
+      "recheckBy": "2027-03-01"
+    },
+    {
+      "id": "uagc-catalog-2026-27-tuition-fees",
+      "title": "UAGC 2026–2027 Academic Catalog: undergraduate tuition and fees, 5-week undergraduate courses, concurrent registration and the 48-credit yearly maximum",
+      "url": "https://uagcmedia.static.arizona.edu/Catalog/2026-2027_UAGC_Academic_Catalog.pdf#pages=52,64,92&columns=2",
+      "capture": "content/source-captures/add8864823785e04.txt",
+      "kind": "university",
+      "roles": [
+        "pricing",
+        "policy"
+      ],
+      "checked": "2026-12-01",
+      "edition": "2026–2027 Academic Catalog, effective July 1, 2026 to June 30, 2027",
+      "documentSha256": "9e9dc656d24ca489dc7cfd5735e254b519035591e10ad6229cfcfb121b572dcf",
+      "recheckBy": "2027-07-01"
+    }
+  ],
+  "publish": {
+    "path": "content/curricula/uagc.json"
+  },
+  "programOrder": [
+    "ba-business-administration"
+  ],
+  "programDefaults": {
+    "format": "Online",
+    "modalities": [
+      "online"
+    ],
+    "paceModel": "course-term"
+  },
+  "routes": [
+    {
+      "id": "uagc-ba-business-administration",
+      "title": "Bachelor of Arts in Business Administration",
+      "school": "University of Arizona Global Campus",
+      "schoolId": "uagc",
+      "level": "bachelor",
+      "modalities": [
+        "online"
+      ],
+      "field": "business",
+      "fields": [
+        "business"
+      ],
+      "goals": [
+        "any-degree",
+        "career-growth",
+        "change-career"
+      ],
+      "paceModel": "course-term",
+      "url": "https://uagcmedia.static.arizona.edu/Catalog/2026-2027_UAGC_Academic_Catalog.pdf",
+      "sourceId": "uagc-catalog-2026-27",
+      "degreeCredits": 120,
+      "creditUnit": "semester",
+      "status": "listed",
+      "checkedOn": "2026-12-01"
     }
   ]
 }

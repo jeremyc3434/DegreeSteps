@@ -1,0 +1,1705 @@
+{
+  "kind": "pathway-kit-program",
+  "version": 1,
+  "slug": "ba-business-administration",
+  "modelId": "curriculum-uagc-ba-business-administration",
+  "routeIds": [
+    "uagc-ba-business-administration"
+  ],
+  "title": "Bachelor of Arts in Business Administration",
+  "level": "bachelor",
+  "catalog": "University of Arizona Global Campus 2026–2027 Academic Catalog",
+  "totalCredits": 120,
+  "review": {
+    "status": "reviewed",
+    "reviewer": "Grok Bot (research round 2)",
+    "reviewedOn": "2026-12-01"
+  },
+  "policies": {
+    "transferMaxCredits": {
+      "value": 90,
+      "creditSystem": "semester",
+      "sourceIds": [
+        "uagc-catalog-2026-27"
+      ],
+      "quotes": [
+        {
+          "sourceId": "uagc-catalog-2026-27",
+          "text": "A maximum of 90 credits of combined traditional and credit for prior learning credits may be accepted and applied toward the 120 credits required for a Bachelor’s degree."
+        }
+      ]
+    },
+    "oneAwardPerSourceCourse": {
+      "value": true,
+      "basis": "UAGC’s Sophia guide applies an incoming course to one area of recommendation unless it carries enough credit for more; each Sophia course in this plan awards one requirement.",
+      "sourceIds": [
+        "uagc-sophia-transfer-guide-2026-11"
+      ],
+      "quotes": [
+        {
+          "sourceId": "uagc-sophia-transfer-guide-2026-11",
+          "text": "Incoming options that meet more than one area of recommendation can only be applied to one area, unless the option carries sufficient credit for additional area(s)."
+        }
+      ]
+    }
+  },
+  "quotes": [
+    {
+      "sourceId": "uagc-catalog-2026-27",
+      "text": "Bachelor of Arts in Business Administration"
+    },
+    {
+      "sourceId": "uagc-catalog-2026-27",
+      "text": "Total number of credits required: 120 credits"
+    },
+    {
+      "sourceId": "uagc-catalog-2026-27",
+      "text": "Global Campus Foundations Requirements: *33 credits"
+    },
+    {
+      "sourceId": "uagc-catalog-2026-27",
+      "text": "Major Course Requirements: *48 credits"
+    },
+    {
+      "sourceId": "uagc-catalog-2026-27",
+      "text": "*In this program, 9 credits from the major may also satisfy Global Campus Foundations requirements."
+    },
+    {
+      "sourceId": "uagc-catalog-2026-27",
+      "text": "Minimum cumulative grade point average of 2.00 in all coursework attempted at the University"
+    },
+    {
+      "sourceId": "uagc-catalog-2026-27",
+      "text": "Bachelor students who transfer in with less than 30 transferable credits will be scheduled to take GEN 104 as their 2nd course following GEN 101. GEN 104 will satisfy 3 credits of elective requirements."
+    },
+    {
+      "sourceId": "uagc-sophia-transfer-guide-2026-11",
+      "text": "Credit is not guaranteed until official transcripts are reviewed and credit is applied to a student’s official degree requirements."
+    },
+    {
+      "sourceId": "uagc-sophia-transfer-guide-2026-11",
+      "text": "Before completing additional Sophia Learning courses, students should confirm any ACE recommendation is still active and work with their Academic Advisor to confirm applicability to students’ unique remaining degree requirements."
+    },
+    {
+      "sourceId": "uagc-sophia-transfer-guide-2026-11",
+      "text": "Incoming options that meet more than one area of recommendation can only be applied to one area, unless the option carries sufficient credit for additional area(s)."
+    },
+    {
+      "sourceId": "uagc-sophia-transfer-guide-2026-11",
+      "text": "For recommendations marked with an asterisk (*), additional information must be confirmed before credit may be applied."
+    },
+    {
+      "sourceId": "uagc-sophia-transfer-guide-2026-11",
+      "text": "Semester Credits listed is the maximum number of credits students may receive at UAGC from the incoming option(s)."
+    },
+    {
+      "sourceId": "uagc-catalog-2026-27-courses",
+      "text": "Upper Division"
+    }
+  ],
+  "modelFields": {
+    "catalogYear": "2026–2027",
+    "catalogIdentity": {
+      "kind": "reviewed-current-catalog",
+      "label": "University of Arizona Global Campus 2026–2027 Academic Catalog",
+      "sourceUrl": "https://uagcmedia.static.arizona.edu/Catalog/2026-2027_UAGC_Academic_Catalog.pdf",
+      "checkedOn": "2026-12-01"
+    },
+    "defaultProviders": [
+      "Sophia"
+    ],
+    "institutionMinCredits": 30,
+    "upperMinCredits": 30,
+    "majorMinInstitutionCredits": 0,
+    "upperGroupMinimums": [
+      {
+        "group": "major",
+        "credits": 18
+      }
+    ],
+    "policyEvidence": {
+      "externalMaxCredits": {
+        "value": 90,
+        "creditSystem": "semester",
+        "sourceIds": [
+          "uagc-catalog-2026-27"
+        ],
+        "quotes": [
+          {
+            "sourceId": "uagc-catalog-2026-27",
+            "text": "A maximum of 90 credits of combined traditional and credit for prior learning credits may be accepted and applied toward the 120 credits required for a Bachelor’s degree."
+          }
+        ],
+        "scope": "Combined traditional transfer and credit for prior learning toward a 120-credit bachelor’s degree."
+      },
+      "institutionMinCredits": {
+        "value": 30,
+        "creditSystem": "semester",
+        "sourceIds": [
+          "uagc-catalog-2026-27"
+        ],
+        "quotes": [
+          {
+            "sourceId": "uagc-catalog-2026-27",
+            "text": "At least 30 credits included in the degree must be the University of Arizona Global Campus credits."
+          },
+          {
+            "sourceId": "uagc-catalog-2026-27",
+            "text": "Credits earned through Prior Learning Assessment are not included in the 30-credit calculation."
+          }
+        ],
+        "scope": "At least 30 UAGC credits; prior learning assessment credit does not count toward them."
+      },
+      "upperMinCredits": {
+        "value": 30,
+        "creditSystem": "semester",
+        "sourceIds": [
+          "uagc-catalog-2026-27",
+          "uagc-sophia-transfer-guide-2026-11"
+        ],
+        "quotes": [
+          {
+            "sourceId": "uagc-catalog-2026-27",
+            "text": "Students must earn a minimum of 30 upper-division credits."
+          },
+          {
+            "sourceId": "uagc-catalog-2026-27",
+            "text": "A minimum of 30 credits of upper-division coursework, including 18 credits of upper-division coursework in the chosen major"
+          },
+          {
+            "sourceId": "uagc-sophia-transfer-guide-2026-11",
+            "text": "Lower-division credits will not apply to the upper-division credit requirement."
+          }
+        ],
+        "scope": "30 upper-division credits, including 18 upper-division credits in the major. Lower-division transfer credit applied to an upper-division UAGC course does not count toward the upper-division minimum."
+      },
+      "alternativeMaxCredits": {
+        "value": null,
+        "status": "no-separate-limit-published",
+        "sourceIds": [
+          "uagc-catalog-2026-27"
+        ],
+        "quotes": [
+          {
+            "sourceId": "uagc-catalog-2026-27",
+            "text": "A maximum of 90 credits of combined traditional and credit for prior learning credits may be accepted and applied toward the 120 credits required for a Bachelor’s degree."
+          }
+        ],
+        "checkedOn": "2026-12-01",
+        "scope": "Credit for prior learning (which includes ACE-recommended Sophia credit) shares the combined 90-credit bachelor’s maximum; no separate ACE limit is published for this degree."
+      }
+    },
+    "pricing": {
+      "model": "per-credit",
+      "amount": 460,
+      "period": "credit",
+      "currency": "USD",
+      "fees": [
+        {
+          "id": "technology",
+          "label": "Technology Fee",
+          "amount": 115,
+          "per": "course",
+          "currency": "USD"
+        },
+        {
+          "id": "graduation",
+          "label": "Graduation fee",
+          "amount": 150,
+          "frequency": "one-time",
+          "currency": "USD"
+        }
+      ],
+      "sourceIds": [
+        "uagc-catalog-2026-27-tuition-fees"
+      ],
+      "sourceUrl": "https://uagcmedia.static.arizona.edu/Catalog/2026-2027_UAGC_Academic_Catalog.pdf",
+      "checkedOn": "2026-12-01",
+      "quotes": [
+        {
+          "sourceId": "uagc-catalog-2026-27-tuition-fees",
+          "text": "100- to 400-level Courses $460.00"
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27-tuition-fees",
+          "text": "Technology Fee (per course)* $115.00"
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27-tuition-fees",
+          "text": "Graduation fee $150.00"
+        }
+      ],
+      "notes": [
+        "$460 per credit is the catalog’s standard undergraduate tuition for 100- to 400-level courses; a $115 Technology Fee is charged per course, plus a one-time $150 graduation fee.",
+        "Military, first responder and other UAGC grants or reduced rates are not applied."
+      ],
+      "exclusions": [
+        "Books and course digital materials (the catalog lists a $125 average per course), lab fees, the background check and transcript fees are not included.",
+        "Outside-provider subscriptions are estimated separately."
+      ]
+    },
+    "policySourceIds": [
+      "uagc-catalog-2026-27",
+      "uagc-sophia-transfer-guide-2026-11"
+    ],
+    "graduationRequirements": [
+      {
+        "id": "gpa",
+        "title": "Overall GPA",
+        "description": "Minimum cumulative GPA of 2.00 in all coursework attempted at UAGC.",
+        "sourceIds": [
+          "uagc-catalog-2026-27"
+        ]
+      }
+    ],
+    "coverage": "complete",
+    "completeExecutablePathway": false,
+    "coverageLabel": "Complete 120-credit Bachelor of Arts in Business Administration ledger from the UAGC 2026–2027 catalog, with outside options only from UAGC’s own Sophia Learning Transfer Guide (November 24, 2026).",
+    "curriculumSections": [
+      {
+        "id": "foundations",
+        "title": "Global Campus Foundations Requirements",
+        "parentId": "general",
+        "requirementIds": [
+          "gen-103",
+          "eng-121",
+          "eng-122",
+          "quantitative-reasoning",
+          "artist-humanist",
+          "natural-scientist",
+          "critical-thinking",
+          "pol-202"
+        ],
+        "sourceId": "uagc-catalog-2026-27"
+      },
+      {
+        "id": "major",
+        "title": "Major Course Requirements",
+        "parentId": "major",
+        "requirementIds": [
+          "mgt-330",
+          "bus-303",
+          "eco-203",
+          "eco-204",
+          "inf-220",
+          "acc-201",
+          "acc-202",
+          "bus-340",
+          "bus-330",
+          "bus-311",
+          "bus-308",
+          "mgt-302",
+          "bus-357",
+          "mgt-435",
+          "bus-401",
+          "bus-402"
+        ],
+        "sourceId": "uagc-catalog-2026-27"
+      },
+      {
+        "id": "electives",
+        "title": "Electives",
+        "parentId": "elective",
+        "requirementIds": [
+          "electives"
+        ],
+        "sourceId": "uagc-catalog-2026-27"
+      }
+    ],
+    "rulesNotes": [
+      "Credit units are semester credits throughout.",
+      "Global Campus Foundations total 33 credits; 9 of them (Digital Fluency, Social Scientist Perspective and Oral Communication) are met by the starred major courses INF 220, ECO 203 and BUS 340, so the ledger lists 24 separate Foundations credits.",
+      "Outside options come only from UAGC’s Registrar-published Sophia Learning Transfer Guide (11.24.26). A guide row is used only where it names the UAGC course or Foundations area in this ledger, or “Elective”. Rows marked with an asterisk need extra information confirmed before credit is applied.",
+      "Rows the guide marks with a cross (†) are lower-division credit applied to an upper-division UAGC course: they satisfy the course but not the 30-credit upper-division minimum, so more upper-division electives may be needed.",
+      "GEN 101 is required as the first UAGC course unless 30 transferable credits are shown before enrollment; students with fewer than 30 transfer credits also take GEN 104, which counts as 3 elective credits.",
+      "UAGC progression rule: Information, Research and Inquiry and Written Communication must be complete, with at least 30 credits earned, before 300/400-level courses.",
+      "Credit is not guaranteed until UAGC reviews official transcripts; students should confirm with their Academic Advisor that each ACE recommendation is still active before taking more Sophia courses.",
+      "Cost is an estimate: the catalog’s $460 per-credit undergraduate tuition, the $115 per-course Technology Fee and the $150 graduation fee, before aid. Books and course materials are not included."
+    ],
+    "unresolved": [],
+    "policyReview": [
+      {
+        "field": "alternativeMaxCredits",
+        "status": "resolved",
+        "resolution": "no-separate-limit-published",
+        "sourceIds": [
+          "uagc-catalog-2026-27"
+        ],
+        "quotes": [
+          {
+            "sourceId": "uagc-catalog-2026-27",
+            "text": "A maximum of 90 credits of combined traditional and credit for prior learning credits may be accepted and applied toward the 120 credits required for a Bachelor’s degree."
+          }
+        ],
+        "checkedOn": "2026-12-01",
+        "message": "UAGC’s catalog sets one combined limit: “A maximum of 90 credits of combined traditional and credit for prior learning credits” toward a bachelor’s degree. No separate limit for ACE-recommended credit is published for this degree, so the plan applies the 90-credit combined limit."
+      }
+    ]
+  },
+  "requirements": [
+    {
+      "category": "general",
+      "group": "general-education",
+      "upper": false,
+      "institutionalOnly": false,
+      "id": "gen-103",
+      "code": "GEN 103",
+      "title": "Information Literacy",
+      "credits": 3,
+      "subgroup": "information-research-inquiry",
+      "sourceIds": [
+        "uagc-catalog-2026-27",
+        "uagc-catalog-2026-27-courses"
+      ],
+      "quotes": [
+        {
+          "sourceId": "uagc-catalog-2026-27",
+          "text": "GEN 103 Information Literacy (3 credits)"
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27-courses",
+          "text": "GEN 103 Information Literacy 3 Credits"
+        }
+      ],
+      "notes": "Information, Research, and Inquiry area. UAGC’s Sophia guide lists no Sophia course for this area, so it is planned as a UAGC course."
+    },
+    {
+      "category": "general",
+      "group": "general-education",
+      "upper": false,
+      "institutionalOnly": false,
+      "id": "eng-121",
+      "code": "ENG 121",
+      "title": "English Composition I",
+      "credits": 3,
+      "subgroup": "written-communication",
+      "sourceIds": [
+        "uagc-catalog-2026-27",
+        "uagc-catalog-2026-27-courses",
+        "uagc-sophia-transfer-guide-2026-11"
+      ],
+      "quotes": [
+        {
+          "sourceId": "uagc-catalog-2026-27",
+          "text": "ENG 121 Composition I (3 credits)"
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27-courses",
+          "text": "ENG 121 English Composition I 3 Credits"
+        }
+      ],
+      "notes": "Written Communication (6 credits): the first course. UAGC’s Sophia guide names this area “Written Communication I”."
+    },
+    {
+      "category": "general",
+      "group": "general-education",
+      "upper": false,
+      "institutionalOnly": false,
+      "id": "eng-122",
+      "code": "ENG 122",
+      "title": "English Composition II",
+      "credits": 3,
+      "subgroup": "written-communication",
+      "sourceIds": [
+        "uagc-catalog-2026-27",
+        "uagc-catalog-2026-27-courses",
+        "uagc-sophia-transfer-guide-2026-11"
+      ],
+      "quotes": [
+        {
+          "sourceId": "uagc-catalog-2026-27",
+          "text": "ENG 122 Composition II (3 credits)"
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27-courses",
+          "text": "ENG 122 English Composition II 3 Credits"
+        }
+      ],
+      "prerequisites": [
+        "eng-121"
+      ],
+      "prerequisiteSourceIds": [
+        "uagc-catalog-2026-27-courses"
+      ],
+      "prerequisiteNotes": "ENG 121 or equivalent with a grade of C- or better.",
+      "notes": "Written Communication (6 credits): the second course. UAGC’s Sophia guide names this area “Written Communication II”."
+    },
+    {
+      "category": "general",
+      "group": "general-education",
+      "upper": false,
+      "institutionalOnly": false,
+      "id": "quantitative-reasoning",
+      "title": "Quantitative Reasoning (Global Campus Foundations)",
+      "credits": 3,
+      "subgroup": "quantitative-reasoning",
+      "areaRequirement": true,
+      "sourceIds": [
+        "uagc-catalog-2026-27",
+        "uagc-catalog-2026-27-courses",
+        "uagc-sophia-transfer-guide-2026-11"
+      ],
+      "quotes": [
+        {
+          "sourceId": "uagc-catalog-2026-27",
+          "text": "Quantitative Reasoning 3 credits"
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27",
+          "text": "• MAT 205 Quantitative Explorations in Everyday Life (3 credits)"
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27",
+          "text": "• MAT 222 Intermediate Algebra (3 credits)"
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27",
+          "text": "• MAT 232 Statistical Literacy (3 credits)"
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27",
+          "text": "• MAT 233 Statistics and Discrete Mathematics (3 credits)"
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27-courses",
+          "text": "MAT 205 Quantitative Explorations in Everyday Life 3 Credits"
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27-courses",
+          "text": "MAT 222 Intermediate Algebra 3 Credits"
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27-courses",
+          "text": "MAT 232 Statistical Literacy 3 Credits"
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27-courses",
+          "text": "MAT 233 Statistics and Discrete Mathematics 3 Credits"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "MAT 205",
+          "title": "Quantitative Explorations in Everyday Life",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "uagc-catalog-2026-27-courses"
+          ]
+        },
+        {
+          "code": "MAT 222",
+          "title": "Intermediate Algebra",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "uagc-catalog-2026-27-courses"
+          ]
+        },
+        {
+          "code": "MAT 232",
+          "title": "Statistical Literacy",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "uagc-catalog-2026-27-courses"
+          ]
+        },
+        {
+          "code": "MAT 233",
+          "title": "Statistics and Discrete Mathematics",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "uagc-catalog-2026-27-courses"
+          ]
+        }
+      ],
+      "notes": "One course in the Quantitative Reasoning area. The program marks BUS 308, MGT 302 and BUS 401 “^ Quantitative Reasoning requirement must be met before taking these courses”, so this area is planned early."
+    },
+    {
+      "category": "general",
+      "group": "general-education",
+      "upper": false,
+      "institutionalOnly": false,
+      "id": "artist-humanist",
+      "title": "Artist and Humanist Perspective (Global Campus Foundations)",
+      "credits": 3,
+      "subgroup": "artist-humanist",
+      "areaRequirement": true,
+      "sourceIds": [
+        "uagc-catalog-2026-27",
+        "uagc-catalog-2026-27-courses",
+        "uagc-sophia-transfer-guide-2026-11"
+      ],
+      "quotes": [
+        {
+          "sourceId": "uagc-catalog-2026-27",
+          "text": "Artist and Humanist Perspective 3 credits"
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27",
+          "text": "One artist and humanist perspective course, 3 credits, is required."
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27-courses",
+          "text": "INS 200 Ways of Knowing: Interdisciplinary Humanities 3 Credits"
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27-courses",
+          "text": "ART 101 Art Appreciation 3 Credits"
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27-courses",
+          "text": "ENG 125 Introduction to Literature 3 Credits"
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27-courses",
+          "text": "ENG 225 Introduction to Film 3 Credits"
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27-courses",
+          "text": "HIS 103 World Civilizations I 3 Credits"
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27-courses",
+          "text": "HIS 104 World Civilizations II 3 Credits"
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27-courses",
+          "text": "LIB 101 The Art of Being Human 3 Credits"
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27-courses",
+          "text": "LIB 102 Human Questions 3 Credits"
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27-courses",
+          "text": "PHI 208 Ethics and Moral Reasoning 3 Credits"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "INS 200",
+          "title": "Ways of Knowing: Interdisciplinary Humanities",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "uagc-catalog-2026-27-courses"
+          ]
+        },
+        {
+          "code": "ART 101",
+          "title": "Art Appreciation",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "uagc-catalog-2026-27-courses"
+          ]
+        },
+        {
+          "code": "ENG 125",
+          "title": "Introduction to Literature",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "uagc-catalog-2026-27-courses"
+          ]
+        },
+        {
+          "code": "ENG 225",
+          "title": "Introduction to Film",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "uagc-catalog-2026-27-courses"
+          ]
+        },
+        {
+          "code": "HIS 103",
+          "title": "World Civilizations I",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "uagc-catalog-2026-27-courses"
+          ]
+        },
+        {
+          "code": "HIS 104",
+          "title": "World Civilizations II",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "uagc-catalog-2026-27-courses"
+          ]
+        },
+        {
+          "code": "LIB 101",
+          "title": "The Art of Being Human",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "uagc-catalog-2026-27-courses"
+          ]
+        },
+        {
+          "code": "LIB 102",
+          "title": "Human Questions",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "uagc-catalog-2026-27-courses"
+          ]
+        },
+        {
+          "code": "PHI 208",
+          "title": "Ethics and Moral Reasoning",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "uagc-catalog-2026-27-courses"
+          ]
+        }
+      ],
+      "notes": "One course in the Artist and Humanist Perspective area. Listed UAGC options have no course prerequisite in the catalog."
+    },
+    {
+      "category": "general",
+      "group": "general-education",
+      "upper": false,
+      "institutionalOnly": false,
+      "id": "natural-scientist",
+      "title": "Natural Scientist Perspective (Global Campus Foundations)",
+      "credits": 3,
+      "subgroup": "natural-scientist",
+      "areaRequirement": true,
+      "sourceIds": [
+        "uagc-catalog-2026-27",
+        "uagc-catalog-2026-27-courses",
+        "uagc-sophia-transfer-guide-2026-11"
+      ],
+      "quotes": [
+        {
+          "sourceId": "uagc-catalog-2026-27",
+          "text": "Natural Scientist Perspective 3 credits"
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27",
+          "text": "• SCI 205 Introduction to Environmental Sustainability (3 credits)"
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27-courses",
+          "text": "SCI 205 Introduction to Environmental Sustainability 3 Credits"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "SCI 205",
+          "title": "Introduction to Environmental Sustainability",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "uagc-catalog-2026-27-courses"
+          ]
+        }
+      ],
+      "notes": "One course in the Natural Scientist Perspective area. SCI 205 is the 3-credit UAGC option; SCI 207, HIM 205 and HPR 205 carry 4 credits and are not planned here."
+    },
+    {
+      "category": "general",
+      "group": "general-education",
+      "upper": false,
+      "institutionalOnly": false,
+      "id": "critical-thinking",
+      "title": "Interdisciplinary Critical Thinking (Global Campus Foundations)",
+      "credits": 3,
+      "subgroup": "critical-thinking",
+      "areaRequirement": true,
+      "sourceIds": [
+        "uagc-catalog-2026-27",
+        "uagc-catalog-2026-27-courses",
+        "uagc-sophia-transfer-guide-2026-11"
+      ],
+      "quotes": [
+        {
+          "sourceId": "uagc-catalog-2026-27",
+          "text": "Interdisciplinary Critical Thinking 3 credits"
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27",
+          "text": "• BUS 114 Principles of Supervision (3 credits)"
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27",
+          "text": "• PHI 103 Informal Logic (3 credits)"
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27",
+          "text": "• PSY 101 Introduction to Psychology (3 credits)"
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27-courses",
+          "text": "BUS 114 Principles of Supervision 3 Credits"
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27-courses",
+          "text": "PHI 103 Informal Logic 3 Credits"
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27-courses",
+          "text": "PSY 101 Introduction to Psychology 3 Credits"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "BUS 114",
+          "title": "Principles of Supervision",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "uagc-catalog-2026-27-courses"
+          ]
+        },
+        {
+          "code": "PHI 103",
+          "title": "Informal Logic",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "uagc-catalog-2026-27-courses"
+          ]
+        },
+        {
+          "code": "PSY 101",
+          "title": "Introduction to Psychology",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "uagc-catalog-2026-27-courses"
+          ]
+        }
+      ],
+      "notes": "One course in the Interdisciplinary Critical Thinking area."
+    },
+    {
+      "category": "general",
+      "group": "general-education",
+      "upper": false,
+      "institutionalOnly": false,
+      "id": "pol-202",
+      "code": "POL 202",
+      "title": "The American Republic: Principles, Ideals, Institutions, and Society",
+      "credits": 3,
+      "subgroup": "civic-institutions",
+      "sourceIds": [
+        "uagc-catalog-2026-27",
+        "uagc-catalog-2026-27-courses",
+        "uagc-sophia-transfer-guide-2026-11"
+      ],
+      "quotes": [
+        {
+          "sourceId": "uagc-catalog-2026-27",
+          "text": "Interdisciplinary Civic Institutions 3 credits"
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27-courses",
+          "text": "POL 202 The American Republic: Principles, Ideals, Institutions, and Society 3 Credits"
+        }
+      ],
+      "notes": "Interdisciplinary Civic Institutions area. UAGC’s catalog lists POL 202; UAGC’s Sophia guide also places a Sophia course in this area."
+    },
+    {
+      "id": "mgt-330",
+      "code": "MGT 330",
+      "title": "Management for Organizations",
+      "credits": 3,
+      "category": "major",
+      "group": "major",
+      "subgroup": "major",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "uagc-catalog-2026-27",
+        "uagc-catalog-2026-27-courses"
+      ],
+      "quotes": [
+        {
+          "sourceId": "uagc-catalog-2026-27",
+          "text": "MGT 330 Management for Organizations (3 credits)"
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27-courses",
+          "text": "MGT 330 Management for Organizations 3 Credits"
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27",
+          "text": "Once students meet the above requirements and successfully earn at least 30 credits, they will be allowed to take 300 or 400 level courses"
+        }
+      ],
+      "minimumCompletedCredits": 30,
+      "prerequisites": [
+        "gen-103",
+        "eng-121",
+        "eng-122"
+      ],
+      "prerequisiteSourceIds": [
+        "uagc-catalog-2026-27",
+        "uagc-catalog-2026-27-courses"
+      ],
+      "prerequisiteNotes": "UAGC progression rule: Information, Research and Inquiry and Written Communication must be complete, with at least 30 credits earned, before 300/400-level courses."
+    },
+    {
+      "id": "bus-303",
+      "code": "BUS 303",
+      "title": "Human Resource Management",
+      "credits": 3,
+      "category": "major",
+      "group": "major",
+      "subgroup": "major",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "uagc-catalog-2026-27",
+        "uagc-catalog-2026-27-courses"
+      ],
+      "quotes": [
+        {
+          "sourceId": "uagc-catalog-2026-27",
+          "text": "BUS 303 Human Resource Management (3 credits)"
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27-courses",
+          "text": "BUS 303 Human Resource Management 3 Credits"
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27",
+          "text": "Once students meet the above requirements and successfully earn at least 30 credits, they will be allowed to take 300 or 400 level courses"
+        }
+      ],
+      "minimumCompletedCredits": 30,
+      "prerequisites": [
+        "gen-103",
+        "eng-121",
+        "eng-122",
+        "quantitative-reasoning"
+      ],
+      "prerequisiteSourceIds": [
+        "uagc-catalog-2026-27",
+        "uagc-catalog-2026-27-courses"
+      ],
+      "prerequisiteNotes": "UAGC progression rule: Information, Research and Inquiry and Written Communication must be complete, with at least 30 credits earned, before 300/400-level courses. Course description: “Prerequisite: Fulfillment of Quantitative Reasoning Requirement.”"
+    },
+    {
+      "id": "eco-203",
+      "code": "ECO 203",
+      "title": "Principles of Macroeconomics",
+      "credits": 3,
+      "category": "major",
+      "group": "major",
+      "subgroup": "major",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "uagc-catalog-2026-27",
+        "uagc-catalog-2026-27-courses"
+      ],
+      "quotes": [
+        {
+          "sourceId": "uagc-catalog-2026-27",
+          "text": "*ECO 203 Principles of Macroeconomics (3 credits)"
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27-courses",
+          "text": "ECO 203 Principles of Macroeconomics 3 Credits"
+        }
+      ],
+      "notes": "Starred course: also satisfies the Social Scientist Perspective area of Global Campus Foundations (the program’s 9 shared credits)."
+    },
+    {
+      "id": "eco-204",
+      "code": "ECO 204",
+      "title": "Principles of Microeconomics",
+      "credits": 3,
+      "category": "major",
+      "group": "major",
+      "subgroup": "major",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "uagc-catalog-2026-27",
+        "uagc-catalog-2026-27-courses"
+      ],
+      "quotes": [
+        {
+          "sourceId": "uagc-catalog-2026-27",
+          "text": "ECO 204 Principles of Microeconomics (3 credits)"
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27-courses",
+          "text": "ECO 204 Principles of Microeconomics 3 Credits"
+        }
+      ]
+    },
+    {
+      "id": "inf-220",
+      "code": "INF 220",
+      "title": "IS Principles",
+      "credits": 3,
+      "category": "major",
+      "group": "major",
+      "subgroup": "major",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "uagc-catalog-2026-27",
+        "uagc-catalog-2026-27-courses"
+      ],
+      "quotes": [
+        {
+          "sourceId": "uagc-catalog-2026-27",
+          "text": "*INF 220 IS Principles (3 credits)"
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27-courses",
+          "text": "INF 220 IS Principles 3 Credits"
+        }
+      ],
+      "notes": "Starred course: also satisfies the Digital Fluency area of Global Campus Foundations. UAGC lists the prerequisite “INF 103, TEC 100, or permission of instructor; or GEN 102 (BABA students only)”; a student taking INF 220 at UAGC without one of these should ask the advisor about permission or add GEN 102 as an elective."
+    },
+    {
+      "id": "acc-201",
+      "code": "ACC 201",
+      "title": "Principles of Financial Accounting",
+      "credits": 3,
+      "category": "major",
+      "group": "major",
+      "subgroup": "major",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "uagc-catalog-2026-27",
+        "uagc-catalog-2026-27-courses"
+      ],
+      "quotes": [
+        {
+          "sourceId": "uagc-catalog-2026-27",
+          "text": "ACC 201 Principles of Financial Accounting (3 credits)"
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27-courses",
+          "text": "ACC 201 Principles of Financial Accounting 3 Credits"
+        }
+      ]
+    },
+    {
+      "id": "acc-202",
+      "code": "ACC 202",
+      "title": "Principles of Managerial Accounting",
+      "credits": 3,
+      "category": "major",
+      "group": "major",
+      "subgroup": "major",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "uagc-catalog-2026-27",
+        "uagc-catalog-2026-27-courses"
+      ],
+      "quotes": [
+        {
+          "sourceId": "uagc-catalog-2026-27",
+          "text": "ACC 202 Principles of Managerial Accounting (3 credits)"
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27-courses",
+          "text": "ACC 202 Principles of Managerial Accounting 3 Credits"
+        }
+      ]
+    },
+    {
+      "id": "bus-340",
+      "code": "BUS 340",
+      "title": "Business Communications",
+      "credits": 3,
+      "category": "major",
+      "group": "major",
+      "subgroup": "major",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "uagc-catalog-2026-27",
+        "uagc-catalog-2026-27-courses"
+      ],
+      "quotes": [
+        {
+          "sourceId": "uagc-catalog-2026-27",
+          "text": "*BUS 340 Business Communications (3 credits)"
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27-courses",
+          "text": "BUS 340 Business Communications 3 Credits"
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27",
+          "text": "Once students meet the above requirements and successfully earn at least 30 credits, they will be allowed to take 300 or 400 level courses"
+        }
+      ],
+      "minimumCompletedCredits": 30,
+      "prerequisites": [
+        "gen-103",
+        "eng-121",
+        "eng-122"
+      ],
+      "prerequisiteSourceIds": [
+        "uagc-catalog-2026-27",
+        "uagc-catalog-2026-27-courses"
+      ],
+      "prerequisiteNotes": "UAGC progression rule: Information, Research and Inquiry and Written Communication must be complete, with at least 30 credits earned, before 300/400-level courses.",
+      "notes": "Starred course: also satisfies the Interdisciplinary Oral Communication area of Global Campus Foundations."
+    },
+    {
+      "id": "bus-330",
+      "code": "BUS 330",
+      "title": "Principles of Marketing",
+      "credits": 3,
+      "category": "major",
+      "group": "major",
+      "subgroup": "major",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "uagc-catalog-2026-27",
+        "uagc-catalog-2026-27-courses"
+      ],
+      "quotes": [
+        {
+          "sourceId": "uagc-catalog-2026-27",
+          "text": "BUS 330 Principles of Marketing (3 credits)"
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27-courses",
+          "text": "BUS 330 Principles of Marketing 3 Credits"
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27",
+          "text": "Once students meet the above requirements and successfully earn at least 30 credits, they will be allowed to take 300 or 400 level courses"
+        }
+      ],
+      "minimumCompletedCredits": 30,
+      "prerequisites": [
+        "gen-103",
+        "eng-121",
+        "eng-122"
+      ],
+      "prerequisiteSourceIds": [
+        "uagc-catalog-2026-27",
+        "uagc-catalog-2026-27-courses"
+      ],
+      "prerequisiteNotes": "UAGC progression rule: Information, Research and Inquiry and Written Communication must be complete, with at least 30 credits earned, before 300/400-level courses."
+    },
+    {
+      "id": "bus-311",
+      "code": "BUS 311",
+      "title": "Business Law I",
+      "credits": 3,
+      "category": "major",
+      "group": "major",
+      "subgroup": "major",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "uagc-catalog-2026-27",
+        "uagc-catalog-2026-27-courses"
+      ],
+      "quotes": [
+        {
+          "sourceId": "uagc-catalog-2026-27",
+          "text": "BUS 311 Business Law I (3 credits)"
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27-courses",
+          "text": "BUS 311 Business Law I 3 Credits"
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27",
+          "text": "Once students meet the above requirements and successfully earn at least 30 credits, they will be allowed to take 300 or 400 level courses"
+        }
+      ],
+      "minimumCompletedCredits": 30,
+      "prerequisites": [
+        "gen-103",
+        "eng-121",
+        "eng-122"
+      ],
+      "prerequisiteSourceIds": [
+        "uagc-catalog-2026-27",
+        "uagc-catalog-2026-27-courses"
+      ],
+      "prerequisiteNotes": "UAGC progression rule: Information, Research and Inquiry and Written Communication must be complete, with at least 30 credits earned, before 300/400-level courses."
+    },
+    {
+      "id": "bus-308",
+      "code": "BUS 308",
+      "title": "Statistics for Managers",
+      "credits": 3,
+      "category": "major",
+      "group": "major",
+      "subgroup": "major",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "uagc-catalog-2026-27",
+        "uagc-catalog-2026-27-courses"
+      ],
+      "quotes": [
+        {
+          "sourceId": "uagc-catalog-2026-27",
+          "text": "^BUS 308 Statistics for Managers (3 credits)"
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27-courses",
+          "text": "BUS 308 Statistics for Managers 3 Credits"
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27",
+          "text": "Once students meet the above requirements and successfully earn at least 30 credits, they will be allowed to take 300 or 400 level courses"
+        }
+      ],
+      "minimumCompletedCredits": 30,
+      "prerequisites": [
+        "gen-103",
+        "eng-121",
+        "eng-122",
+        "quantitative-reasoning"
+      ],
+      "prerequisiteSourceIds": [
+        "uagc-catalog-2026-27",
+        "uagc-catalog-2026-27-courses"
+      ],
+      "prerequisiteNotes": "UAGC progression rule: Information, Research and Inquiry and Written Communication must be complete, with at least 30 credits earned, before 300/400-level courses. “^ Quantitative Reasoning requirement must be met before taking these courses.”"
+    },
+    {
+      "id": "mgt-302",
+      "code": "MGT 302",
+      "title": "Foundations of Production and Operations Management",
+      "credits": 3,
+      "category": "major",
+      "group": "major",
+      "subgroup": "major",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "uagc-catalog-2026-27",
+        "uagc-catalog-2026-27-courses"
+      ],
+      "quotes": [
+        {
+          "sourceId": "uagc-catalog-2026-27",
+          "text": "^MGT 302 Foundations of Productions and Operations Management (3 credits) Prerequisites: ACC 206 or ACC 202, BUS 308 and MGT 330."
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27-courses",
+          "text": "MGT 302 Foundations of Production and Operations Management 3 Credits"
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27",
+          "text": "Once students meet the above requirements and successfully earn at least 30 credits, they will be allowed to take 300 or 400 level courses"
+        }
+      ],
+      "minimumCompletedCredits": 30,
+      "prerequisites": [
+        "gen-103",
+        "eng-121",
+        "eng-122",
+        "quantitative-reasoning",
+        "acc-202",
+        "bus-308",
+        "mgt-330"
+      ],
+      "prerequisiteSourceIds": [
+        "uagc-catalog-2026-27",
+        "uagc-catalog-2026-27-courses"
+      ],
+      "prerequisiteNotes": "UAGC progression rule: Information, Research and Inquiry and Written Communication must be complete, with at least 30 credits earned, before 300/400-level courses. “^ Quantitative Reasoning requirement must be met before taking these courses.”"
+    },
+    {
+      "id": "bus-357",
+      "code": "BUS 357",
+      "title": "International Business",
+      "credits": 3,
+      "category": "major",
+      "group": "major",
+      "subgroup": "major",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "uagc-catalog-2026-27",
+        "uagc-catalog-2026-27-courses"
+      ],
+      "quotes": [
+        {
+          "sourceId": "uagc-catalog-2026-27",
+          "text": "BUS 357 International Business (3 credits)"
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27-courses",
+          "text": "BUS 357 International Business 3 Credits"
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27",
+          "text": "Once students meet the above requirements and successfully earn at least 30 credits, they will be allowed to take 300 or 400 level courses"
+        }
+      ],
+      "minimumCompletedCredits": 30,
+      "prerequisites": [
+        "gen-103",
+        "eng-121",
+        "eng-122"
+      ],
+      "prerequisiteSourceIds": [
+        "uagc-catalog-2026-27",
+        "uagc-catalog-2026-27-courses"
+      ],
+      "prerequisiteNotes": "UAGC progression rule: Information, Research and Inquiry and Written Communication must be complete, with at least 30 credits earned, before 300/400-level courses."
+    },
+    {
+      "id": "mgt-435",
+      "code": "MGT 435",
+      "title": "Organizational Change",
+      "credits": 3,
+      "category": "major",
+      "group": "major",
+      "subgroup": "major",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "uagc-catalog-2026-27",
+        "uagc-catalog-2026-27-courses"
+      ],
+      "quotes": [
+        {
+          "sourceId": "uagc-catalog-2026-27",
+          "text": "MGT 435 Organizational Change (3 credits)"
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27-courses",
+          "text": "MGT 435 Organizational Change 3 Credits"
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27",
+          "text": "Once students meet the above requirements and successfully earn at least 30 credits, they will be allowed to take 300 or 400 level courses"
+        }
+      ],
+      "minimumCompletedCredits": 30,
+      "prerequisites": [
+        "gen-103",
+        "eng-121",
+        "eng-122"
+      ],
+      "prerequisiteSourceIds": [
+        "uagc-catalog-2026-27",
+        "uagc-catalog-2026-27-courses"
+      ],
+      "prerequisiteNotes": "UAGC progression rule: Information, Research and Inquiry and Written Communication must be complete, with at least 30 credits earned, before 300/400-level courses."
+    },
+    {
+      "id": "bus-401",
+      "code": "BUS 401",
+      "title": "Principles of Finance",
+      "credits": 3,
+      "category": "major",
+      "group": "major",
+      "subgroup": "major",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "uagc-catalog-2026-27",
+        "uagc-catalog-2026-27-courses"
+      ],
+      "quotes": [
+        {
+          "sourceId": "uagc-catalog-2026-27",
+          "text": "^BUS 401 Principles of Finance (3 credits) Prerequisites: ACC 201 or ACC 205 or ACC 208 or ACC 281"
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27-courses",
+          "text": "BUS 401 Principles of Finance 3 Credits"
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27",
+          "text": "Once students meet the above requirements and successfully earn at least 30 credits, they will be allowed to take 300 or 400 level courses"
+        }
+      ],
+      "minimumCompletedCredits": 30,
+      "prerequisites": [
+        "gen-103",
+        "eng-121",
+        "eng-122",
+        "quantitative-reasoning",
+        "acc-201"
+      ],
+      "prerequisiteSourceIds": [
+        "uagc-catalog-2026-27",
+        "uagc-catalog-2026-27-courses"
+      ],
+      "prerequisiteNotes": "UAGC progression rule: Information, Research and Inquiry and Written Communication must be complete, with at least 30 credits earned, before 300/400-level courses. “^ Quantitative Reasoning requirement must be met before taking these courses.”"
+    },
+    {
+      "id": "bus-402",
+      "code": "BUS 402",
+      "title": "Strategic Management and Business Policy",
+      "credits": 3,
+      "category": "capstone",
+      "group": "major",
+      "subgroup": "major",
+      "upper": true,
+      "institutionalOnly": true,
+      "sourceIds": [
+        "uagc-catalog-2026-27",
+        "uagc-catalog-2026-27-courses"
+      ],
+      "quotes": [
+        {
+          "sourceId": "uagc-catalog-2026-27",
+          "text": "^^BUS 402 Strategic Management and Business Policy (3 credits)"
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27-courses",
+          "text": "BUS 402 Strategic Management and Business Policy 3 Credits"
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27",
+          "text": "Once students meet the above requirements and successfully earn at least 30 credits, they will be allowed to take 300 or 400 level courses"
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27",
+          "text": "Capstone courses must be taken at the University of Arizona Global Campus."
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27",
+          "text": "^^ This course must be taken last in the program."
+        }
+      ],
+      "minimumCompletedCredits": 30,
+      "prerequisites": [
+        "gen-103",
+        "eng-121",
+        "eng-122",
+        "quantitative-reasoning",
+        "mgt-330",
+        "bus-303",
+        "eco-203",
+        "eco-204",
+        "inf-220",
+        "acc-201",
+        "acc-202",
+        "bus-340",
+        "bus-330",
+        "bus-311",
+        "bus-308",
+        "mgt-302",
+        "bus-357",
+        "mgt-435",
+        "bus-401"
+      ],
+      "prerequisiteSourceIds": [
+        "uagc-catalog-2026-27",
+        "uagc-catalog-2026-27-courses"
+      ],
+      "prerequisiteNotes": "UAGC progression rule: Information, Research and Inquiry and Written Communication must be complete, with at least 30 credits earned, before 300/400-level courses. “^ Quantitative Reasoning requirement must be met before taking these courses.” Taken last in the program (all other requirements first, including Foundations and electives).",
+      "notes": "Capstone. UAGC: “Capstone courses must be taken at the University of Arizona Global Campus” and “This course must be taken last in the program.”"
+    },
+    {
+      "id": "electives",
+      "title": "Electives in any academic area",
+      "credits": 48,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "bucket": true,
+      "excludeAlreadyUsed": true,
+      "sourceIds": [
+        "uagc-catalog-2026-27",
+        "uagc-catalog-2026-27-courses",
+        "uagc-sophia-transfer-guide-2026-11"
+      ],
+      "quotes": [
+        {
+          "sourceId": "uagc-catalog-2026-27",
+          "text": "Electives: 48 credits"
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27",
+          "text": "Students must earn a minimum of 30 upper-division credits."
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27-courses",
+          "text": "GEN 101 Developing Skills and Strategies for Success 3 Credits"
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27-courses",
+          "text": "CRJ 201 Introduction to Criminal Justice 3 Credits"
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27-courses",
+          "text": "SOC 101 Introduction to Sociology 3 Credits"
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27-courses",
+          "text": "HIM 105 Medical Terminology 3 Credits"
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27-courses",
+          "text": "CPT 200 Fundamentals of Programming Languages 3 Credits"
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27-courses",
+          "text": "FIN 215 Personal Financial Management 3 Credits"
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27-courses",
+          "text": "HIS 205 United States History I 3 Credits"
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27-courses",
+          "text": "POL 201 American National Government 3 Credits"
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27-courses",
+          "text": "SPE 103 Oral Communication 3 Credits"
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27-courses",
+          "text": "PRM 300 Introduction to Project Management 3 Credits"
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27-courses",
+          "text": "BUS 362 Introduction to Entrepreneurship 3 Credits"
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27-courses",
+          "text": "INT 301 Computer Networking 3 Credits"
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27-courses",
+          "text": "MGT 380 Leadership for Organizations 3 Credits"
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27-courses",
+          "text": "COM 200 Interpersonal Communication 3 Credits"
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27-courses",
+          "text": "BUS 117 Introduction to Organizational Dynamics 3 Credits"
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27-courses",
+          "text": "BUS 250 Corporate and Social Responsibility 3 Credits"
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27-courses",
+          "text": "BUS 317 Introduction to Advertising 3 Credits"
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27-courses",
+          "text": "BUS 352 e-Business 3 Credits"
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27-courses",
+          "text": "COM 425 Communication in Organizations 3 Credits"
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27-courses",
+          "text": "HIS 340 Recent American History 3 Credits"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "GEN 101",
+          "title": "Developing Skills and Strategies for Success",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "uagc-catalog-2026-27-courses"
+          ],
+          "notes": "Required first course unless 30 transferable credits are shown before enrollment; counts as elective credit."
+        },
+        {
+          "code": "CRJ 201",
+          "title": "Introduction to Criminal Justice",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "uagc-catalog-2026-27-courses"
+          ]
+        },
+        {
+          "code": "SOC 101",
+          "title": "Introduction to Sociology",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "uagc-catalog-2026-27-courses"
+          ]
+        },
+        {
+          "code": "HIM 105",
+          "title": "Medical Terminology",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "uagc-catalog-2026-27-courses"
+          ]
+        },
+        {
+          "code": "CPT 200",
+          "title": "Fundamentals of Programming Languages",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "uagc-catalog-2026-27-courses"
+          ]
+        },
+        {
+          "code": "FIN 215",
+          "title": "Personal Financial Management",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "uagc-catalog-2026-27-courses"
+          ]
+        },
+        {
+          "code": "HIS 205",
+          "title": "United States History I",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "uagc-catalog-2026-27-courses"
+          ]
+        },
+        {
+          "code": "POL 201",
+          "title": "American National Government",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "uagc-catalog-2026-27-courses"
+          ]
+        },
+        {
+          "code": "SPE 103",
+          "title": "Oral Communication",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "uagc-catalog-2026-27-courses"
+          ]
+        },
+        {
+          "code": "PRM 300",
+          "title": "Introduction to Project Management",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "uagc-catalog-2026-27-courses"
+          ]
+        },
+        {
+          "code": "BUS 362",
+          "title": "Introduction to Entrepreneurship",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "uagc-catalog-2026-27-courses"
+          ]
+        },
+        {
+          "code": "INT 301",
+          "title": "Computer Networking",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "uagc-catalog-2026-27-courses"
+          ]
+        },
+        {
+          "code": "MGT 380",
+          "title": "Leadership for Organizations",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "uagc-catalog-2026-27-courses"
+          ],
+          "notes": "UAGC lists BUS 119 as a prerequisite only for the BA Business Leadership and BA Organizational Management programs."
+        },
+        {
+          "code": "COM 200",
+          "title": "Interpersonal Communication",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "uagc-catalog-2026-27-courses"
+          ]
+        },
+        {
+          "code": "BUS 117",
+          "title": "Introduction to Organizational Dynamics",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "uagc-catalog-2026-27-courses"
+          ]
+        },
+        {
+          "code": "BUS 250",
+          "title": "Corporate and Social Responsibility",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "uagc-catalog-2026-27-courses"
+          ]
+        },
+        {
+          "code": "BUS 317",
+          "title": "Introduction to Advertising",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "uagc-catalog-2026-27-courses"
+          ]
+        },
+        {
+          "code": "BUS 352",
+          "title": "e-Business",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "uagc-catalog-2026-27-courses"
+          ]
+        },
+        {
+          "code": "COM 425",
+          "title": "Communication in Organizations",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "uagc-catalog-2026-27-courses"
+          ]
+        },
+        {
+          "code": "HIS 340",
+          "title": "Recent American History",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "uagc-catalog-2026-27-courses"
+          ]
+        }
+      ],
+      "notes": "48 elective credits in any area. If upper-division credit from the major falls short of the 30-credit minimum (for example when lower-division Sophia credit is applied to an upper-division course), the remainder must come from upper-division electives. 300/400-level UAGC electives follow the progression rule (GEN 103, ENG 121, ENG 122 and 30 earned credits first)."
+    }
+  ]
+}
