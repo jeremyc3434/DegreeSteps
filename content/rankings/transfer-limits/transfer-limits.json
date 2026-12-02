@@ -843,6 +843,217 @@
      "basis": "Virginia residents must complete at least 55 credits through Walden."
     }
    ]
+  },
+  {
+   "schoolId": "ipeds-488679",
+   "source": {
+    "id": "iwu-online-transfer-2026-12",
+    "url": "https://www.indwes.edu/admissions/online/online-transfer",
+    "title": "Indiana Wesleyan University (National & Global) — online transfer credit",
+    "capture": "content/source-captures/6ef4838e3d72ccf0.txt",
+    "sourceType": "policy-page",
+    "edition": "indwes.edu online transfer page (web), accessed 2026-12-01",
+    "recheckBy": "2027-03-01",
+    "sha256": "6ef4838e3d72ccf0170a50a2633f7fa7061dec1200030f8a7673a7b90c109d45",
+    "accessedOn": "2026-12-01"
+   },
+   "checkedOn": "2026-12-01",
+   "limits": [
+    {
+     "id": "bachelor-90-of-120",
+     "levels": [
+      "bachelor"
+     ],
+     "modalities": [
+      "online"
+     ],
+     "credits": 90,
+     "degreeCredits": 120,
+     "creditSystem": "semester",
+     "scored": true,
+     "state": "published",
+     "label": "Up to 90 of 120 credits toward an eligible bachelor’s degree",
+     "quote": "Depending on your program and past courses, up to 90 credits may transfer toward an eligible 120-credit bachelor's degree.",
+     "basis": "The page also says up to 40 credit hours of portfolio credit can be documented for most programs. Credit counts depend on the program and the courses."
+    }
+   ]
+  },
+  {
+   "schoolId": "ipeds-126827",
+   "source": {
+    "id": "ctu-transfer-students-2026-12",
+    "url": "https://www.coloradotech.edu/admissions/transfer-students",
+    "title": "Colorado Technical University — transfer students (maximum transfer credit)",
+    "capture": "content/source-captures/017f5abc73cbb0e4.txt",
+    "sourceType": "policy-page",
+    "edition": "coloradotech.edu transfer students page (web), accessed 2026-12-01; the page points to the University Catalog for transfer credit policies",
+    "recheckBy": "2027-03-01",
+    "sha256": "017f5abc73cbb0e4faac6d806d2c0961493e9822b4f683c1abee57dc23f2d368",
+    "accessedOn": "2026-12-01"
+   },
+   "checkedOn": "2026-12-01",
+   "limits": [
+    {
+     "id": "undergraduate-residency-25",
+     "levels": [
+      "associate",
+      "bachelor"
+     ],
+     "modalities": [
+      "online",
+      "campus",
+      "hybrid"
+     ],
+     "percent": 25,
+     "creditSystem": "quarter",
+     "scored": false,
+     "state": "no-separate-limit-published",
+     "label": "At least 25% of undergraduate program credits must be completed at CTU (no separate transfer cap on this page)",
+     "quote": "A student must complete a minimum of 25% of the total credit hours for an undergraduate degree program at CTU.",
+     "basis": "Under established articulation agreements, the page allows a maximum of 75% of required program credits. Footnote: “Fast Track program credits are non-transferable.” Credits earned through CTU Fast Track exams may not transfer to another school."
+    }
+   ]
+  },
+  {
+   "schoolId": "ipeds-454227",
+   "source": {
+    "id": "chamberlain-rn-bsn-2026-12",
+    "url": "https://www.chamberlain.edu/nursing-programs/rn-to-bsn",
+    "title": "Chamberlain University — online RN to BSN option",
+    "capture": "content/source-captures/9c026350a4e4c8f5.txt",
+    "sourceType": "policy-page",
+    "edition": "chamberlain.edu RN to BSN program page (web), accessed 2026-12-01",
+    "recheckBy": "2027-03-01",
+    "sha256": "9c026350a4e4c8f54f7c7f32859933924c638653b7322a11a1de30d7504049e7",
+    "accessedOn": "2026-12-01"
+   },
+   "checkedOn": "2026-12-01",
+   "limits": [
+    {
+     "id": "rn-bsn-75-percent",
+     "levels": [
+      "bachelor"
+     ],
+     "modalities": [
+      "online"
+     ],
+     "percent": 75,
+     "creditSystem": "semester",
+     "scored": true,
+     "state": "published",
+     "label": "Up to 75% of required credits in the online RN to BSN option",
+     "quote": "Transfer up to 75% of required credits for the online RN to BSN option.",
+     "basis": "Program-scoped (licensed RNs only). The page says licensed RNs may receive 77 proficiency credits plus up to 15 more transfer credits, and at least 30 credit hours must be completed with Chamberlain.",
+     "programs": {
+      "count": 1,
+      "examples": [
+       "RN to BSN (online)"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "schoolId": "ipeds-426314",
+   "source": {
+    "id": "erau-catalog-2026-27-graduation-ww",
+    "url": "https://catalog.erau.edu/academic-policies-and-procedures/undergraduate/graduation-requirements/",
+    "title": "Embry-Riddle Aeronautical University 2026–2027 Catalog — undergraduate graduation requirements (Worldwide & Online)",
+    "capture": "content/source-captures/c9fbee04826fccd3.txt",
+    "sourceType": "catalog",
+    "edition": "ERAU Academic Catalog 2026-2027, Worldwide & Online tab, accessed 2026-12-01",
+    "recheckBy": "2027-08-01",
+    "sha256": "c9fbee04826fccd39b24fe6b8cfe259f4baea21a1c458a94ad42a05b586583f8",
+    "accessedOn": "2026-12-01"
+   },
+   "checkedOn": "2026-12-01",
+   "limits": [
+    {
+     "id": "undergraduate-residency-25",
+     "levels": [
+      "associate",
+      "bachelor"
+     ],
+     "modalities": [
+      "online",
+      "campus",
+      "hybrid"
+     ],
+     "percent": 25,
+     "creditSystem": "semester",
+     "scored": false,
+     "state": "no-separate-limit-published",
+     "label": "At least 25% of undergraduate credits must be earned through ERAU instruction (no overall transfer cap published)",
+     "quote": "Undergraduate students are required to complete at least 25% of semester credit hours through ERAU instruction to achieve residency."
+    }
+   ]
+  },
+  {
+   "schoolId": "ipeds-483124",
+   "source": {
+    "id": "asu-catalog-transfer-credits-2026-27-digital-immersion",
+    "url": "https://catalog.asu.edu/transfer",
+    "title": "ASU Academic Catalog — Transfer credits",
+    "capture": "content/source-captures/9a8dbeed36c2e694.txt",
+    "sourceType": "catalog",
+    "edition": "ASU Academic Catalog (catalog year 2026–2027)",
+    "accessedOn": "2026-12-01",
+    "sha256": "9a8dbeed36c2e694645890f533b197b059f8613868308c32203b13447f74b6cf",
+    "recheckBy": "2027-08-01"
+   },
+   "checkedOn": "2026-12-01",
+   "limits": [
+    {
+     "id": "bachelor-two-year",
+     "levels": [
+      "bachelor"
+     ],
+     "modalities": [
+      "online"
+     ],
+     "credits": 64,
+     "degreeCredits": 120,
+     "creditSystem": "semester",
+     "scored": false,
+     "state": "no-separate-limit-published",
+     "label": "From two-year colleges: up to 64 lower-division credit hours (no overall cap published)",
+     "quote": "A maximum of 64 credit hours can be accepted as lower-division credit when transferred from a regionally accredited community, junior or two-year college, with the exception of some special programs.",
+     "basis": "The catalog publishes no overall transfer cap from four-year schools. Separately, the University Undergraduate Graduation Requirements page requires 30 resident credit hours at ASU and limits exam/independent-learning credit to 60; the transfer page excludes credit for life experience and for courses taken at noncollegiate institutions."
+    }
+   ]
+  },
+  {
+   "schoolId": "ipeds-483124",
+   "source": {
+    "id": "asu-catalog-undergraduate-requirements-2026-27-digital-immersion",
+    "url": "https://catalog.asu.edu/undergraduatereq",
+    "title": "ASU Academic Catalog — University Undergraduate Graduation Requirements",
+    "capture": "content/source-captures/a74cb1b31b59f1a1.txt",
+    "sourceType": "catalog",
+    "edition": "ASU Academic Catalog (catalog year 2026–2027)",
+    "accessedOn": "2026-12-01",
+    "sha256": "a74cb1b31b59f1a15cd37e506069087425b7d8a36ce53a5cfd81f917344671da",
+    "recheckBy": "2027-08-01"
+   },
+   "checkedOn": "2026-12-01",
+   "limits": [
+    {
+     "id": "bachelor-residency",
+     "levels": [
+      "bachelor"
+     ],
+     "modalities": [
+      "online"
+     ],
+     "credits": 30,
+     "degreeCredits": 120,
+     "creditSystem": "semester",
+     "scored": false,
+     "state": "no-separate-limit-published",
+     "label": "At least 30 credit hours must be earned at ASU",
+     "quote": "Every candidate for an undergraduate degree is required to earn a minimum of 30 credit hours in resident credit courses at ASU."
+    }
+   ]
   }
  ],
  "programQuoteOverrides": [
