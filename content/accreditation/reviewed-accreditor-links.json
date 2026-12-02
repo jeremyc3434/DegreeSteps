@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-02",
+  "purpose": "Reviewed identity links for IPEDS institutions that the automatic DAPIP join attached to the wrong DAPIP row (an ended or stale additional-location record) while the accreditor's own directory lists the same institution or location as currently accredited. Each link needs the accreditor's own directory page (verbatim quotes checked against a retained capture), an identity match on address, and the DAPIP institution record. No name-only, parent-brand or website-similarity inference.",
+  "sources": [
+    {"id": "usdoe-dapip-2026-12-02", "title": "U.S. Department of Education DAPIP public accreditation CSV export (refresh used to review identity links)", "url": "https://ope.ed.gov/dapip/#/download-data-files", "kind": "official", "accessedOn": "2026-12-02", "downloadUrl": "https://ope.ed.gov/dapip/api/downloadFiles/accreditationDataFiles", "sha256": "3d728186808dc5660ee1fa6b391b9ca2eeb1505969b7e35504a93d480062567f", "members": {"InstitutionCampus.csv": "8daea95b75ca2185237f1db14a9b518c1d603657a8c6bc572bb578f02fe29f4b", "AccreditationRecords.csv": "feabc21986d32d5f4da16227e634e3eb3bf176c0f0eb016d1107c8772dee54ff"}, "recheckBy": "2027-03-01"},
+    {"id": "hlc-directory-antioch-university-2026-12-02", "title": "HLC Statement of Accreditation Status: Antioch University", "url": "https://www.hlcommission.org/institution/1527/", "kind": "official", "edition": "Statement of Accreditation Status as of December 2, 2026", "accessedOn": "2026-12-02", "capture": "content/source-captures/f6bd59365ba3d651.txt", "sha256": "f6bd59365ba3d6510e891aac1b9a149f3ec12b84cd39edbdf85185885a77e829", "recheckBy": "2027-06-01"},
+    {"id": "antioch-accreditation-page-2026-12-02", "title": "Antioch University: Accreditation", "url": "https://www.antioch.edu/info/antioch-university/accreditation/", "kind": "official", "edition": "Web page, undated", "accessedOn": "2026-12-02", "capture": "content/source-captures/3291856b68072fff.txt", "sha256": "3291856b68072fff4b77d85c9af0fe39fbd1ae6e66afcf3f1a033ebe590baf35", "recheckBy": "2027-06-01"},
+    {"id": "wscuc-directory-pacific-college-2026-12-02", "title": "WSCUC directory: Pacific College of Health and Science", "url": "https://www.wscuc.org/institutions/pacific-college-of-health-and-science/", "kind": "official", "edition": "Web page, most recent Commission action June 30, 2023", "accessedOn": "2026-12-02", "capture": "content/source-captures/e4b1c991b08b9a56.txt", "sha256": "e4b1c991b08b9a563ac372f7477b38113bb476e8518e8781a40596c9f7999129", "recheckBy": "2027-06-01"},
+    {"id": "wscuc-location-pacific-college-chicago-2026-12-02", "title": "WSCUC directory location: Pacific College of Health and Science Chicago", "url": "https://www.wscuc.org/locations/pacific-college-of-health-and-science-chicago/", "kind": "official", "edition": "Web page, undated", "accessedOn": "2026-12-02", "capture": "content/source-captures/a6bc909bf95985c7.txt", "sha256": "a6bc909bf95985c79fdf0506f2f1684c331e4044df59455546de22fa16e6bbe5", "recheckBy": "2027-06-01"}
+  ],
+  "links": [
+    {
+      "unitId": 245892,
+      "ipedsName": "Antioch University",
+      "ipedsIdentity": {"address": "900 Dayton St", "city": "Yellow Springs", "state": "OH", "opeId": "00301000", "website": "www.antioch.edu/"},
+      "agency": "HLC",
+      "problem": "The automatic join attached IPEDS 245892 to DAPIP additional location 170596021 'Antioch University Midwest' (same UNITID listed there), whose HLC relationship ended 2025-08-07. The DAPIP institution record 170596 'Antioch University' at the same address lists a stale UNITID (442392), so its active HLC record was never joined.",
+      "dapip": {"sourceId": "usdoe-dapip-2026-12-02", "dapipId": "170596", "url": "https://ope.ed.gov/dapip/#/institution-profile/170596", "institutionRow": "\"170596\",\"00301010\",\"442392\",\"Antioch University\",\"-\",\"-\",\"Institution\",\"900 Dayton Street, Yellow Springs, OH 45387\"", "accreditationRow": "\"170596\",\"4\",\"Higher Learning Commission\",\"1\",\"Institutional Accreditation\",\"1\",\"Estimated\",\"1/1/1927 12:00:00 AM\",\"Accredited\",\"08/31/2035\",\"\",\"\",\"\"", "accreditationDate": "1927-01-01", "reviewDate": "2035-08-31"},
+      "evidence": [
+        {"sourceId": "hlc-directory-antioch-university-2026-12-02", "quotes": ["Current status: Accredited", "Next reaffirmation of accreditation: 2034 - 2035", "900 Dayton Street, Yellow Springs, OH 45387"]},
+        {"sourceId": "antioch-accreditation-page-2026-12-02", "quotes": ["Antioch University is accredited by the Higher Learning Commission."]}
+      ],
+      "identityBasis": "HLC lists Antioch University's main campus at 900 Dayton Street, Yellow Springs, OH 45387, the IPEDS 245892 address (IPEDS name 'Antioch University', OPEID 00301000, website antioch.edu). DAPIP institution 170596 has the same name and address."
+    },
+    {
+      "unitId": 442842,
+      "ipedsName": "Pacific College of Health and Science",
+      "ipedsIdentity": {"address": "230 West Monroe Street", "city": "Chicago", "state": "IL", "opeId": "03027702", "website": "www.pacificcollege.edu/"},
+      "agency": "WSCUC",
+      "problem": "The automatic join attached IPEDS 442842 to DAPIP 170958 'Pacific College of Oriental Medicine' (Chicago), which only carries an ACCSC record that ended 2015-09-25. DAPIP lists the Chicago campus separately as additional location 156903002 of Pacific College of Health and Science (WSCUC) without a UNITID, so the WSCUC relationship was never joined.",
+      "dapip": {"sourceId": "usdoe-dapip-2026-12-02", "dapipId": "156903", "url": "https://ope.ed.gov/dapip/#/institution-profile/156903/156903002", "institutionRow": "\"156903002\",\"\",\"\",\"Pacific College of Oriental Medicine - Chicago\",\"Pacific College of Health and Science\",\"156903\",\"Additional Location\"", "accreditationRow": "\"156903\",\"10\",\"WASC Senior College and University Commission\",\"1\",\"Institutional Accreditation\",\"1\",\"Estimated\",\"2/28/2015 12:00:00 AM\",\"Accredited\",\"02/18/2028\",\"\",\"\",\"\"", "accreditationDate": "2015-02-28", "reviewDate": "2028-02-18"},
+      "evidence": [
+        {"sourceId": "wscuc-directory-pacific-college-2026-12-02", "quotes": ["Current Accreditation Status: Accredited", "03027700 Pacific College of Health and Science Chicago Chicago Additional Active"]},
+        {"sourceId": "wscuc-location-pacific-college-chicago-2026-12-02", "quotes": ["Institution: Pacific College of Health and Science", "Location Type: Additional", "230 W. Monroe St., Suite 900"]}
+      ],
+      "identityBasis": "WSCUC lists Pacific College of Health and Science Chicago as an active additional location at 230 W. Monroe St., the IPEDS 442842 address (IPEDS name 'Pacific College of Health and Science', Chicago, OPEID 03027702, website pacificcollege.edu). WSCUC institutional accreditation covers its listed active locations."
+    }
+  ]
+}
