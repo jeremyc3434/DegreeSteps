@@ -6,7 +6,9 @@
    It does not decide what a school awards. A school's published tables can list each course on its own, and the
    school's rules may still say nothing about taking both. So an overlap is shown as "needs attention: confirm with
    the school", never as an error, and it never changes a plan's counts or which plans are published. Courses that
-   only share a subject area (Microeconomics and Macroeconomics, Composition I and II) are not overlaps. */
+   only share a subject area (Microeconomics and Macroeconomics, Composition I and II) are not overlaps. The plan
+   generator (planner.js) uses the same key to prefer an otherwise equal plan without an overlap; it never gives up
+   outside credits, provider pricing or known cost to do so, so an overlap that remains is shown here. */
 (function(root,factory){'use strict';const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.DegreeContentOverlap=api;}(typeof globalThis!=='undefined'?globalThis:this,function(){
   'use strict';
   const list=value=>Array.isArray(value)?value:[];
