@@ -845,6 +845,152 @@
    ]
   },
   {
+   "schoolId": "csu-global",
+   "source": {
+    "id": "csu-global-transfer-students-2026-12",
+    "url": "https://csuglobal.edu/admissions/transfer-students",
+    "title": "Colorado State University Global — transfer students (transfer credit limits)",
+    "capture": "content/source-captures/cdab3c57284c96c6.txt",
+    "sourceType": "policy-page",
+    "edition": "CSU Global admissions transfer page (web), accessed 2026-12-01; bachelor’s degrees total 120 credits per csuglobal.edu program pages (capture 2409ccd401710f81)",
+    "accessedOn": "2026-12-01",
+    "recheckBy": "2027-03-01",
+    "sha256": "cdab3c57284c96c67eb21a0333b4cf11cbc32944b55546a24c072e5a90c183c5"
+   },
+   "checkedOn": "2026-12-01",
+   "limits": [
+    {
+     "id": "bachelor-overall",
+     "levels": [
+      "bachelor"
+     ],
+     "modalities": [
+      "online"
+     ],
+     "credits": 90,
+     "degreeCredits": 120,
+     "creditSystem": "semester",
+     "scored": true,
+     "state": "published",
+     "label": "Up to 90 of 120 semester credits toward a bachelor’s degree",
+     "quote": "Up to 90 total transfer credits may be accepted, including up to 64 credits from community colleges and up to 60 credits from non-traditional sources such as credit-by-exam or prior learning experiences.",
+     "basis": "Source caps inside the 90: up to 64 community-college credits and up to 60 non-traditional credits (credit by exam, prior learning)."
+    }
+   ]
+  },
+  {
+   "schoolId": "empire-state",
+   "source": {
+    "id": "empire-state-catalog-earning-degree-2026-27",
+    "url": "https://catalog.sunyempire.edu/undergraduate/earning-undergraduate-degree/",
+    "title": "SUNY Empire Undergraduate Catalog 2026–2027 — earning an undergraduate degree",
+    "capture": "content/source-captures/5317de166e51217f.txt",
+    "sourceType": "catalog",
+    "edition": "SUNY Empire Academic Catalog, Undergraduate, 2026-2027 Edition",
+    "accessedOn": "2026-12-01",
+    "recheckBy": "2027-03-01",
+    "sha256": "5317de166e51217fcea6ce207e1ecb862c06e4577957dcfd066676aa1e094743"
+   },
+   "checkedOn": "2026-12-01",
+   "limits": [
+    {
+     "id": "bachelor-overall",
+     "levels": [
+      "bachelor"
+     ],
+     "modalities": [
+      "online",
+      "campus",
+      "hybrid"
+     ],
+     "credits": 94,
+     "degreeCredits": 124,
+     "creditSystem": "semester",
+     "scored": true,
+     "state": "published",
+     "label": "Up to 94 credits of transfer and prior learning toward a 120–124-credit bachelor’s degree",
+     "quote": "Students may include up to 94 credits of transfer and/or other prior learning (advanced standing).",
+     "basis": "Bachelor’s degrees require 120–124 credits depending on the program, with at least 30 earned at Empire State University; the share uses 124 (the more conservative total)."
+    }
+   ]
+  },
+  {
+   "schoolId": "strayer",
+   "source": {
+    "id": "strayer-catalog-undergraduate-admission-2026-12",
+    "url": "https://coursecatalog.strayer.edu/undergraduate-admission",
+    "title": "Strayer University Course Catalog — undergraduate admission (transfer credit limits)",
+    "capture": "content/source-captures/99fbc2ca5bf0ebb6.txt",
+    "sourceType": "catalog",
+    "edition": "Strayer University Course Catalog (web), accessed 2026-12-01; bachelor’s degrees require 180 quarter credit hours (catalog graduation page, capture d70243623ec81146)",
+    "accessedOn": "2026-12-01",
+    "recheckBy": "2027-03-01",
+    "sha256": "99fbc2ca5bf0ebb695d882a2feb3b0eb064cf0da537d4e2cce6b593aeeb2e7c0"
+   },
+   "checkedOn": "2026-12-01",
+   "limits": [
+    {
+     "id": "bachelor-overall",
+     "levels": [
+      "bachelor"
+     ],
+     "modalities": [
+      "online",
+      "campus",
+      "hybrid"
+     ],
+     "credits": 126,
+     "degreeCredits": 180,
+     "creditSystem": "quarter",
+     "scored": true,
+     "state": "published",
+     "label": "Up to 126 of 180 quarter credits toward a bachelor’s degree",
+     "quote": "No more than 126 quarter hours of transfer credit from all sources may be applied toward a bachelor’s degree",
+     "basis": "At least 54 quarter credit hours must be completed in residence; no more than 30% of the degree may come from life or work experience."
+    }
+   ]
+  },
+  {
+   "schoolId": "herzing",
+   "source": {
+    "id": "herzing-legal-studies-transfer-2026-11",
+    "url": "https://www.herzing.edu/legal-studies/bachelors-degree/transfer-credit",
+    "title": "Herzing University — B.S. Legal Studies transfer credit",
+    "capture": "content/source-captures/186563c0cee673a7.txt",
+    "sourceType": "policy-page",
+    "edition": "herzing.edu program transfer-credit page (web), accessed 2026-11-26. The institution-wide catalog (catalog.herzing.edu) blocks automated retrieval, so this program page is the retained source.",
+    "accessedOn": "2026-11-26",
+    "sha256": "186563c0cee673a7ca2d2f2871ad1dea63a90506f31e42347c02a9b183513de3",
+    "recheckBy": "2027-03-01"
+   },
+   "checkedOn": "2026-11-26",
+   "limits": [
+    {
+     "id": "bachelor-legal-studies",
+     "levels": [
+      "bachelor"
+     ],
+     "modalities": [
+      "online"
+     ],
+     "credits": 90,
+     "degreeCredits": 120,
+     "creditSystem": "semester",
+     "scored": true,
+     "state": "published",
+     "label": "Up to 90 of 120 semester credits in the reviewed B.S. Legal Studies program",
+     "quote": "You can potentially transfer up to 90 approved credits from prior college coursework into the Bachelor of Science in Legal Studies program.",
+     "basis": "Program-specific page; other Herzing programs may differ.",
+     "programs": {
+      "count": 1,
+      "examples": [
+       "Bachelor of Science in Legal Studies"
+      ]
+     }
+    }
+   ]
+  },
+  {
    "schoolId": "franklin",
    "source": {
     "id": "franklin-transfer-credit-policy-2026-12",
