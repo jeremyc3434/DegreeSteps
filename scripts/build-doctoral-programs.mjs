@@ -91,7 +91,7 @@ export function buildDoctoralPrograms(data=JSON.parse(fs.readFileSync(path.join(
   const errors=verify(data);if(errors.length)throw new Error('Doctoral program evidence failed:\n'+errors.join('\n'));
   const usedSources=new Set();
   const programs=data.programs.map(p=>{
-    const scenarios=p.paceScenarios.map(s=>{const{sessions,graduateTotal,...rest}=s;if(graduateTotal){const g=graduateOf(p,s.months);return{...rest,months:s.months,terms:null,tuition:null,fees:null,total:g.total,graduateReported:true};}return{...rest,...estimate(p,s.months,sessions??null)};});
+    const scenarios=p.paceScenarios.map(s=>{const{sessions,graduateTotal,tuitionOnly,...rest}=s;if(graduateTotal){const g=graduateOf(p,s.months);return{...rest,months:s.months,terms:null,tuition:null,fees:null,total:g.total,graduateReported:true};}const est=estimate(p,s.months,sessions??null);return tuitionOnly?{...rest,...est,fees:null,tuitionOnly:true}:{...rest,...est};});
     const realistic=scenarios.filter(s=>p.realisticDefault&&(s.months===p.realisticDefault.monthsLow||s.months===p.realisticDefault.monthsHigh)),typical=realistic.length?realistic:scenarios.filter(s=>/^published-typical/.test(s.basis)),longest=scenarios.find(s=>s.basis==='published-maximum');
     const termMonths=p.facts.session?.months,termWeeks=p.facts.session?.weeks,perTerm=list(p.facts.fees?.items).filter(x=>x.per==='term').reduce((n,x)=>n+x.amount,0);
     const extraTerm=p.facts.tuition.model==='flat-term'&&(termMonths||termWeeks)?{months:termMonths||null,weeks:termWeeks||null,cost:p.facts.tuition.amount+perTerm}:null;

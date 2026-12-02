@@ -174,3 +174,17 @@ test('batch 3 shows no default pace when a school publishes none, and flags Purd
   const school=rankings.schools.find(s=>String(s.unitid)==='232557');
   assert(!school.facts.some(f=>(rankings.factDefinitions[f.definitionId]||f).id?.startsWith?.('doctoral-cost-liberty-dba')),'no doctoral cost fact without a default pace');
 });
+
+test('batch 4 keeps UMass Global and Baker as school-designed paces, and tuition-only totals show fees as unknown, never $0',()=>{
+  const by=Object.fromEntries(built.programs.map(p=>[p.id,p]));
+  const um=by['umass-global-edd-organizational-leadership'],bk=by['baker-dba'];
+  assert.deepEqual([um.estimate.typicalRange.monthsLow,um.estimate.typicalRange.totalLow],[24,64980]);
+  assert.deepEqual([bk.estimate.typicalRange.monthsLow,bk.estimate.typicalRange.totalLow],[36,39000]);
+  for(const id of ['umass-global-edd-organizational-leadership','baker-dba','csp-edd']){
+    const p=by[id],sc=p.estimate.scenarios[0];
+    assert.equal(sc.fees,null,id);assert.equal(sc.tuitionOnly,true,id);assert.equal(sc.total,sc.tuition,id);
+    const html=renderDoctoralProgram(p,{sources:built.sources,accreditation:gate.schools.find(s=>s.unitId===p.unitId)});
+    assert.match(html,/Tuition only/);assert.doesNotMatch(html,/<td[^>]*>\$0<\/td>/);
+  }
+  assert.match(bk.estimate.typicalRange.note,/technology fee/);
+});
