@@ -25,7 +25,7 @@ const aliases={
 // Reviewed official domains beyond the IPEDS website (2026-12-01). IPEDS lists American InterContinental University System at
 // aius.education; the AIUS Consumer Information Guide on aius.education points students to the AIU catalog “@AIUniv.edu”, so
 // AIU's own catalog site counts as the school's domain for quoted transfer limits. Nothing else is relaxed.
-const reviewedSchoolDomains={'ipeds-445027':{domains:['aiuniv.edu'],basis:'AIUS Consumer Information Guide (aius.education) names the AIU catalog at AIUniv.edu.'}};
+const reviewedSchoolDomains={'ipeds-445027':{domains:['aiuniv.edu'],basis:'AIUS Consumer Information Guide (aius.education) names the AIU catalog at AIUniv.edu.'},'ipeds-105668':{domains:['maricopa.edu'],basis:'Rio Salado College is one of the Maricopa Community Colleges; its catalog is published on the district catalog host riosalado.catalog.maricopa.edu (linked from riosalado.edu).'}};
 const REPORTED_CAMPUS_LABEL='Not all programs fully online (2025)';
 const REPORTED_CAMPUS_NOTE='The institution reported to IPEDS (DISTNCED) that not all of its programs are offered completely through distance education. That is not confirmation of a named teaching campus, a residential experience, or campus availability for any selected degree.';
 function applyDisplayNames(schools,sharedSources){
