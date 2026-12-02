@@ -127,3 +127,11 @@ After (about 25 words visible, one action, everything else one tap away):
 - [ ] Sources and exact quotes still reachable.
 - [ ] H1 has the search phrase; title <= 60; meta <= 155; link text descriptive.
 - [ ] Same caveat not repeated on the page.
+
+## Search titles and descriptions
+
+- Title: 60 characters or fewer including the brand. Lead with what the student searches for. `scripts/seo-copy.mjs` adds " | DegreeSteps" only when it fits.
+- Description: 50–155 characters. Say what the page helps them do, then the one fact that matters. No trailing hedges.
+- Hand-written pages (guides, articles, research, hubs): set `title` and `description` in `content/seo/page-copy.json`, keyed by path. The H1 on the page does not change.
+- Generated pages (transfer courses, doctorates, credit sources, schools, plans): the build tries ordered candidates and picks the first that fits and is unique. It fails the build if none fits.
+- `scripts/seo-copy.test.mjs` fails on any indexable page over the limits, or with a duplicate title or description. Signed-in app pages (noindex) are exempt.
