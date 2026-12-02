@@ -1,7 +1,7 @@
 {
   "schemaRevision": "provider-coverage-v1",
-  "revision": "provider-coverage-v1:52a5eceda0c320610618c60b4543542aedbd1fc8a5400883dff459257666b756",
-  "registryRevision": "academic-v1:78508132029d4a4c838417b89db6e719f34ea927a46cfd52db87b04da3fbaf9a",
+  "revision": "provider-coverage-v1:ea1bb870f0232a94e7e8ef9eaa0a92ebcc03f28ab7bf9b7f4f75a9662c5a9530",
+  "registryRevision": "academic-v1:204ba336ff059080e3d859b0c8e9ecfca76eead000f5789e60a287dcb80bb2a8",
   "asOf": "2026-12-01",
   "privateStudentRecordsIncluded": false,
   "runtimeAiCalls": 0,
@@ -25,7 +25,7 @@
     "providersWithInstitutionSourceBoundAwards": 6,
     "providersUsedInReadyBaselines": 5,
     "indexedIdentities": 566,
-    "publicationReadyPlans": 60
+    "publicationReadyPlans": 59
   },
   "providers": [
     {
@@ -920,8 +920,8 @@
       },
       "modelsWithOptions": 177,
       "modelsEnabledByDefault": 134,
-      "publicationReadyAlternativeModels": 52,
-      "publicationReadyBaselineModels": 50,
+      "publicationReadyAlternativeModels": 51,
+      "publicationReadyBaselineModels": 49,
       "assessment": {
         "knownIndexedIdentities": 90,
         "unknownIndexedIdentities": 72
@@ -1351,9 +1351,9 @@
   "inputFingerprints": {
     "directory": "2537d14d77e9798c4f49734feba1633f017f4f08acc5ce42eb96cbfbeed16a94",
     "courseCatalogs": "be784fec269d9e6c637a227e2d24d45a8cdb4f1a9f8df09c18a31aff44b37030",
-    "models": "4e681f74be4d0766b2acb032c810c4cd4ebd61a44bbf2bf00e7eac5506d2c773",
-    "publication": "a485c0400d846c6a6bf327f284668f4806780a55afb3286108a4e71920d40be1",
-    "baselines": "7a17993b8b7a21d12cd50f745d4f76eb426af167c543b731683c60d9e3f6d851",
+    "models": "4822c1cd3925445022aa0db57cd4bd8a9fa35bac4b9a1f91f551bcade35e5697",
+    "publication": "07efbe847bac28f155271ce4b02e65ec6a8243d7c2e050db295f789f6f03adee",
+    "baselines": "5ca80d0f1cd74e1405df4b42b960122003f2076d89ca0c5c3f0b7195a659d067",
     "rates": "1e54b44bf65e594b9a7dbaa26680537a9cae029e032e68bab33828ca2749a281",
     "assessment": "ac14cdc8e258aee79b3a9caca92b79109590e8ac81283dc9cf5646bc4d6995c6"
   }

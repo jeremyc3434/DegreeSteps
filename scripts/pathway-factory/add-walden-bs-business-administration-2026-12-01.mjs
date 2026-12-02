@@ -6,7 +6,8 @@
  * Outside options: ONLY rows of Walden's own Office of Degree Acceleration Sophia Learning list, which Walden
  * calls "the official list of courses that will transfer", and only where the row names a Walden course or
  * general-education area used in this ledger, or "Lower Level Elective Only". Rows marked TEMPO-only are not used.
- * Conservative choices: Sophia credit is never counted toward the 60 upper-level (3000/4000) credits, and general-
+ * Conservative choices: rows Walden's list places on a 3000-level course stay conditional (Walden has not published whether
+ * that credit counts toward the 60 upper-level credits), so the plan is at the confirmation tier. Sophia credit is never counted toward the 60 upper-level (3000/4000) credits, and general-
  * education category credit is not reused as elective credit. Idempotent: re-running rewrites the same files.
  */
 import fs from 'node:fs';
@@ -230,7 +231,7 @@ for(const [listCode,ace,credits,reqId,code,title,token,extra=[]] of G){
  if(target==='electives')target=`electives-${(elecTurn++%11)+1}`;
  const r=req.find(x=>x.id===target);if(!r)throw Error('No requirement '+target);const toUpperCourse=code&&Number(code.match(/\d+/)[0])>=3000;
  const conds=['walden-official-evaluation','walden-advisor-confirm',...extra,...(toUpperCourse||r.upper?['walden-lower-level']:[])];
- const row={id:`walden-oda-${ace.toLowerCase()}`,status:'published',provider:'Sophia',code:ace,credits,creditSystem:'quarter',sourceIds:[ODA],evidence:'published',evidenceType:'official-receiving-school-equivalency',creditOrigin:'alternative',sourceType:'alternative',conditionIds:conds,mappingChecked:CHECKED,mappingReviewId:REVIEW,quotes:[quote],scope:{programs:[SLUG]},placements:{[SLUG]:{requirementId:target}},
+ const row={id:`walden-oda-${ace.toLowerCase()}`,status:'published',provider:'Sophia',code:ace,credits,creditSystem:'quarter',sourceIds:[ODA],evidence:(toUpperCourse||r.upper)?'conditional':'published',evidenceType:'official-receiving-school-equivalency',creditOrigin:'alternative',sourceType:'alternative',conditionIds:conds,mappingChecked:CHECKED,mappingReviewId:REVIEW,quotes:[quote],scope:{programs:[SLUG]},placements:{[SLUG]:{requirementId:target}},
   ...(code?{receivingCode:code}:{}),receivingTitle:title,
   ...(code?{}:{mappingEvidence:{schoolName:school.name,publisher:school.name,provider:'Sophia',providerCourseCode:ace,receivingCategory:title,credits,creditSystem:'quarter',sourceIds:[ODA],claimOrigin:'receiving-school-published',scope:'Walden’s Office of Degree Acceleration Sophia list (“the official list of courses that will transfer”) names this receiving category for the Sophia course.'}}),
   extra:{...(code?{}:{allocationType:'general-category',receivingCategory:title,categoryPlacementReviewed:true,categoryPlacementReviewId:REVIEW,receivingMapStatus:'published-institutional-category',mappingResearchClosed:true,

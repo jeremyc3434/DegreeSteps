@@ -43,6 +43,9 @@ test('handbook and catalog policies stay exact in quarter credits',()=>{
   const outside=model.requirements.flatMap(r=>(r.options||[]).filter(o=>o.provider!=='University'));
   assert.ok(outside.length>0&&outside.every(o=>o.provider==='Sophia'),'outside options come only from Walden’s own Sophia list');
   assert.ok(outside.every(o=>o.upper===false),'Sophia credit never counts toward the 60 upper-level credits');
+  const upperPlaced=model.requirements.filter(r=>r.upper).flatMap(r=>(r.options||[]).filter(o=>o.provider==='Sophia'));
+  assert.ok(upperPlaced.length>0&&upperPlaced.every(o=>o.evidence==='conditional'),'rows placed on 3000-level courses are conditional');
+  assert.ok(model.requirements.filter(r=>!r.upper).flatMap(r=>(r.options||[]).filter(o=>o.provider==='Sophia')).every(o=>o.evidence==='published'),'every other row is a published school-list match');
 });
 
 test('take-next keeps the capstone last',()=>{
@@ -50,13 +53,14 @@ test('take-next keeps the capstone last',()=>{
   assert.equal(cap.prerequisites.length,model.requirements.length-1);
 });
 
-test('cost is an estimate from the published course-based tuition; quarter units are labeled',async()=>{
+test('cost is an estimate from the published course-based tuition; quarter units are labeled; the plan stays at the confirmation tier',async()=>{
   assert.equal(model.pricing.amount,360);assert.equal(model.pricing.period,'quarter credit');
   const rates=await json('dist/data/plan-estimate-rates.json'),entry=rates.entries.find(e=>e.modelIds.includes(ID));
   assert.equal(entry.tuition.rate,360);assert.equal(entry.feesPerTerm,185);assert.equal(entry.creditSystem,'quarter');
   assert.ok(entry.missing.some(m=>/3\/1\/2027/.test(m)),'the higher March 2027 rate is disclosed');
   const plan=(await json('dist/data/plan-library-index.json')).plans[ROUTE];
-  assert.equal(plan.tier,'reviewed');assert.equal(plan.openItems,0);
+  assert.equal(plan.tier,'confirmation');assert.equal(plan.published,false);assert.equal(plan.buildable,true);
+  assert.deepEqual(plan.questions,['Ask the school to confirm 3 proposed course matches for this exact program before paying for them.'],'Sophia rows on 3000-level Walden courses stay explicit: Walden has not published whether they count as upper level');
   assert.deepEqual(plan.start,{outside:105,university:76,total:181});
   assert.equal(plan.fit.tuitionLabel,'$360 per quarter credit');
   assert.ok(plan.estimate.min>27360&&plan.estimate.max>=plan.estimate.min);
