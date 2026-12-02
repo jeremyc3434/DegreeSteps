@@ -23,6 +23,20 @@
   const sum = (items, fn) => items.reduce((s, item) => s + fn(item), 0);
   const near = (a, b) => Math.abs(a - b) < 0.001;
   const reqCredits = req => number(req.credits);
+  // Same comparison key as content-overlap.js (kept in step by content-overlap-planner.test.cjs). Two different outside
+  // courses with one key teach the same subject; the generator avoids pairing them when an equally good plan exists.
+  const overlapFiller=/\b(?:principles|principle|introduction|intro|fundamentals|foundations|essentials|basics|survey|concepts|elements)\s+(?:of|to|in)\b/g;
+  const overlapGeneric=/^(?:elective|free elective|general elective|special topics?|topics|independent study|seminar|capstone|internship|practicum|lab|laboratory|course|credit|transfer credit|prior learning)$/;
+  const overlapNumerals={'1':'i','2':'ii','3':'iii','4':'iv'};
+  function contentKey(title){
+    const text=String(title||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/&/g,' and ').replace(/\([^)]*\)/g,' ')
+      .replace(/[^a-z0-9]+/g,' ').replace(overlapFiller,' ').replace(/\b([1-4])\b/g,(m,d)=>overlapNumerals[d]).replace(/^\s*(?:the|an|a)\s+/,'').replace(/\s+/g,' ').trim();
+    return text.length>=4&&!overlapGeneric.test(text)?text:'';
+  }
+  const overlapActionKey=option=>String(option?.provider||'').toLowerCase()+'|'+String(option?.code||'').toUpperCase();
+  const overlapContent=row=>{const option=row&&row.option;if(!option||option.provider==='University'||option.provider==='Prior learning'||option.receivingCourseRepeatable||row.selectionRequired||option.selectionRequired)return null;const key=contentKey(option.title);return key?{key,action:overlapActionKey(option)}:null;};
+  /** Number of extra different courses that repeat a subject already in the rows (0 when no two differ). */
+  function contentOverlapCount(rows){const groups=new Map();for(const row of rows){const c=overlapContent(row);if(!c)continue;if(!groups.has(c.key))groups.set(c.key,new Set());groups.get(c.key).add(c.action);}let n=0;for(const set of groups.values())n+=set.size-1;return n;}
   const optionKey = option => option.bundleId ? 'bundle:' + option.bundleId : (option.provider + ':' + (option.code || option.id));
   const sourceActionKey = option => option.provider + ':' + (option.code || (option.bundleId ? 'bundle:' + option.bundleId : option.id));
   const sameLearningAction = (left, right) => optionKey(left) === optionKey(right) || Boolean(left.code && left.provider === right.provider && left.code === right.code);
@@ -924,7 +938,7 @@
     // residency constraints; they never acquire an unmonitored claim.
     const assessmentTieBreak = score => input.proctoringPreference === 'avoid' ? [...(Array.isArray(score) ? score : [score]),futureActions(rows).filter(action => action.rows.some(row => (Assessment?.statusFor?.(program,row.option) || assessmentFor(program,row.option).status) === 'unknown')).length] : score;
     if (priority === 'campus') return assessmentTieBreak(t.external * 100000 + cost.knownSubtotal);
-    if (priority === 'transfer') return assessmentTieBreak([-t.external, unpricedProviders, cost.knownSubtotal, providerCount]);
+    if (priority === 'transfer') return assessmentTieBreak([-t.external, unpricedProviders, cost.knownSubtotal, contentOverlapCount(rows), providerCount]);
     if (priority === 'speed') {
       if (hasComparableTiming(program, input)) {
         const timing = timingModel(program, rows, input);
@@ -993,7 +1007,7 @@
       return { row, parts: partsFor(row), source, bundle: source && option.bundleId, receiving: typeof code === 'string' && code.trim() ? code.toUpperCase().replace(/[^A-Z0-9]/g, '') : null,
         provider: option && row.status === 'planned' && option.provider !== 'University' ? option.provider : null,
         action: option && row.status === 'planned' && option.provider !== 'University' ? optionKey(option) : null,
-        purchase: option && row.status === 'planned' ? reviewedUPICoursePurchase(program,option,input) : null };
+        purchase: option && row.status === 'planned' ? reviewedUPICoursePurchase(program,option,input) : null, content: overlapContent(row) };
     };
     const allMenus = menus.map(menu => menu.map(metaFor));
     const maximumBundleLimits = new Map();
@@ -1023,7 +1037,8 @@
       minimum[depth][part] = minimum[depth + 1][part] + Math.min(...decisions[depth].choices.map(meta => meta.parts[part]));
       maximum[depth][part] = maximum[depth + 1][part] + Math.max(...decisions[depth].choices.map(meta => meta.parts[part]));
     }
-    const current = Array(dimensions).fill(0), sources = new Map(), bundles = new Map(), receiving = new Map(), providers = new Map(), actions = new Map(), actionWeeks = new Map(), exams = new Map(), unknownProviderSelections = new Map(), purchases = new Map();
+    const current = Array(dimensions).fill(0), sources = new Map(), bundles = new Map(), receiving = new Map(), providers = new Map(), actions = new Map(), actionWeeks = new Map(), exams = new Map(), unknownProviderSelections = new Map(), purchases = new Map(), contents = new Map();
+    let overlapCount = 0;
     const knownProviders = new Set(['University', 'Sophia', 'Study.com', 'CLEP', 'DSST']);
     const quotedProvider = provider => input.providerQuotes && typeof input.providerQuotes === 'object' && !Array.isArray(input.providerQuotes) && Object.prototype.hasOwnProperty.call(input.providerQuotes,provider);
     const settings = input.timing || {}, durations = settings.externalWeeks || {}, comparableTiming = input.priority === 'speed' && hasComparableTiming(program, input);
@@ -1059,6 +1074,13 @@
           previous.count += delta;
           if (previous.count) bundles.set(meta.bundle, previous); else bundles.delete(meta.bundle);
         }
+      }
+      if (meta.content) {
+        // Count distinct actions per subject; each extra distinct action is one overlap.
+        const actionsForKey = contents.get(meta.content.key) || new Map(), before = actionsForKey.size;
+        increment(actionsForKey, meta.content.action, delta);
+        if (actionsForKey.size) contents.set(meta.content.key, actionsForKey); else contents.delete(meta.content.key);
+        overlapCount += Math.max(0, actionsForKey.size - 1) - Math.max(0, before - 1);
       }
       if (meta.receiving) {
         const award = receiving.get(meta.receiving) || { count: 0, external: 0 };
@@ -1119,7 +1141,7 @@
       cost = roundLower(cost, 100);
       let score;
       if (input.priority === 'campus') score = snapUp(Math.max(current[0] + low[0], externalMinimum - 0.001)) * 100000 + cost;
-      else if (input.priority === 'transfer') score = [-maxExternal, unpricedProviders, cost, providers.size];
+      else if (input.priority === 'transfer') score = [-maxExternal, unpricedProviders, cost, overlapCount, providers.size];
       else if (input.priority === 'speed') {
         // Once the preceding university-credit bound is attained, all other
         // required future credits need external actions. Even the largest
@@ -1646,7 +1668,7 @@
   function openSlotPlaceholder(requirement, option) {
     return Boolean(isOpenSlot(requirement) && option && option.provider === 'University' && option.selectionRequired === true && !(typeof option.code === 'string' && option.code.trim()) && Math.abs(Number(option.credits) - Number(requirement.credits)) < 0.001 && (requirement.options || []).some(item => item.id === option.id && item.provider === 'University'));
   }
-  const api = Object.freeze({ generate, compare, validate, availableOptions, assessmentFor, assessmentAllowsOption, providerPricing, providerQuoteKeys, institutionResidencyMinimum, creditBalancePolicy, isOpenSlot, openSlotPlaceholder });
+  const api = Object.freeze({ generate, compare, validate, availableOptions, assessmentFor, assessmentAllowsOption, providerPricing, providerQuoteKeys, institutionResidencyMinimum, creditBalancePolicy, isOpenSlot, openSlotPlaceholder, contentOverlapCount });
   root.DegreePlanner = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
