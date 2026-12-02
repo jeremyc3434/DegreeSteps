@@ -29,7 +29,7 @@ test('Rankings shows documented formats at each degree level, as a format opport
   const data=await json('dist/data/college-rankings.json'),defs=data.factDefinitions;
   const accel=id=>{const s=data.schools.find(x=>x.id===id);return s.facts.map(f=>({...defs[f.definitionId],value:f.value})).filter(f=>f.dimension==='acceleration'&&f.value===100);};
   const levels=id=>new Set(accel(id).flatMap(f=>f.levels));
-  assert.deepEqual([...levels('capella')].sort(),['bachelor','graduate']);
+  assert.deepEqual([...levels('capella')].sort(),['bachelor','doctorate','graduate']);
   assert.ok(levels('wgu').has('graduate'));assert.ok(levels('umpi').has('graduate')&&levels('umpi').has('associate'));
   assert.ok(levels('ipeds-224615').has('bachelor'));
   for(const id of ['capella','wgu','umpi','ipeds-224615'])for(const f of accel(id))assert.match(f.note,/not predict|not a promised|format opportunity/i);
