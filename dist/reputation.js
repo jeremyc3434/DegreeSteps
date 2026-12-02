@@ -64,11 +64,87 @@
       : '<p>Ownership was not reported in the IPEDS directory used here. This is not a finding about the college.</p>';
     return '<' + tag + '>Ownership</' + tag + '>' + body + '<p class="reputation-method">IPEDS “control” describes who operates the college: a public agency, a private nonprofit organization or a private for-profit company. Another agency, such as federal student aid, can classify a college differently. ' + esc(INDEPENDENCE_NOTE) + '</p>' + (source ? '<p class="reputation-method">Source: ' + sourceLink(source) + (source.checkedOn ? ' · checked ' + esc(source.checkedOn) : '') + '</p>' : '');
   }
+  var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  /** Formats an ISO date the same way on the server and in every browser, e.g. "June 1, 2026". */
+  function formatDate(iso) {
+    var match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
+    return match ? MONTHS[Number(match[2]) - 1] + ' ' + Number(match[3]) + ', ' + match[1] : String(iso || '');
+  }
+  var STATUS_LABELS = {open:'Open', settled:'Settled', resolved:'Resolved', closed:'Closed'};
+  var LEGAL_FILTERS = [['any','All records'],['no-open','No open official actions'],['none-found','None found in checked sources']];
+  var LEGAL_CAVEAT = 'Official records only, from the agencies and courts linked here. A record is not a finding of wrongdoing unless the source says so. Many settlements state that the college did not admit wrongdoing.';
+  var NONE_FOUND_NOTE = 'None found means nothing turned up in the sources listed. It does not mean no record exists.';
+  /** Legal and regulatory record for one school, or a "not checked" placeholder. */
+  function legalInfo(entry) {
+    var legal = entry && entry.legal;
+    if (!legal || !legal.state) return {state:'not-checked', openCount:0, entries:[], sourcesChecked:[], checkedOn:null};
+    return {state:legal.state, openCount:legal.openCount || 0, entries:list(legal.entries), sourcesChecked:list(legal.sourcesChecked), checkedOn:legal.checkedOn || null};
+  }
+  function legalMatches(entry, wanted) {
+    if (!wanted || wanted === 'any') return true;
+    var state = legalInfo(entry).state;
+    if (wanted === 'no-open') return state === 'records' || state === 'none-found';
+    if (wanted === 'none-found') return state === 'none-found';
+    return true;
+  }
+  function plural(count, word) { return count + ' ' + word + (count === 1 ? '' : 's'); }
+  /** Short label for the collapsed record, e.g. "1 open · 4 records". */
+  function legalLabel(entry) {
+    var info = legalInfo(entry), total = info.entries.length;
+    if (info.state === 'not-checked') return 'Not yet checked';
+    if (info.state === 'none-found') return 'None found in checked sources';
+    if (info.openCount) return info.openCount + ' open · ' + plural(total, 'record');
+    return plural(total, 'record') + ', none open';
+  }
+  function legalSources(data) { return list(data && data.legal && data.legal.sources); }
+  function legalSourceList(info, data) {
+    var all = legalSources(data);
+    var items = info.sourcesChecked.map(function (id) { return all.find(function (source) { return source.id === id; }); }).filter(Boolean);
+    if (!items.length) return '';
+    return '<p class="reputation-legal-sources-title">Sources checked</p><ul class="reputation-legal-sources">' + items.map(function (source) {
+      var url = safeURL(source.url);
+      return '<li>' + (url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(source.title) + '</a>' : esc(source.title)) + (source.publisher ? ' <span class="reputation-source-note">(' + esc(source.publisher) + ')</span>' : '') + '</li>';
+    }).join('') + '</ul>';
+  }
+  function legalEntryHTML(item, compact) {
+    var url = safeURL(item.url), statusURL = safeURL(item.statusUrl), relatedURL = safeURL(item.relatedUrl);
+    var meta = '<span class="reputation-status reputation-status--' + esc(item.status) + '">' + esc(STATUS_LABELS[item.status] || item.status) + '</span>' + (item.older ? ' <span class="reputation-older">Older record</span>' : '') + ' <time datetime="' + esc(item.date) + '">' + esc(formatDate(item.date)) + '</time> · ' + esc(item.agency);
+    var source = 'Source: ' + (url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(item.sourceTitle) + '</a>' : esc(item.sourceTitle)) +
+      (relatedURL ? ' · <a href="' + esc(relatedURL) + '" target="_blank" rel="noopener noreferrer">Related document</a>' : '') +
+      (statusURL ? ' · <a href="' + esc(statusURL) + '" target="_blank" rel="noopener noreferrer">Current status page</a>' : '') +
+      ' · Accessed ' + esc(formatDate(item.accessed)) + ' · Recheck by ' + esc(formatDate(item.recheckBy)) +
+      (compact ? '' : ' · <span class="reputation-hash">SHA-256 <code>' + esc(String(item.sha256).slice(0, 12)) + '…</code></span>');
+    return '<li class="reputation-legal-entry" data-status="' + esc(item.status) + '"' + (item.older ? ' data-older="true"' : '') + '>' +
+      '<p class="reputation-legal-meta">' + meta + '</p>' +
+      '<p class="reputation-legal-entry-title"><strong>' + esc(item.title) + '</strong></p>' +
+      '<p>' + esc(item.summary) + '</p>' +
+      '<p class="reputation-legal-status"><span class="reputation-label">Status:</span> ' + esc(item.statusDetail) + (item.amount ? ' <span class="reputation-label">Amount stated:</span> ' + esc(item.amount) + '.' : '') + '</p>' +
+      '<blockquote class="reputation-quote"><p>“' + esc(item.quote) + '”</p></blockquote>' +
+      (item.admission ? '<p class="reputation-admission"><span class="reputation-label">Admission of wrongdoing:</span> ' + esc(item.admission) + (item.admissionQuote ? ' The source says: “' + esc(item.admissionQuote) + '”' + (safeURL(item.admissionUrl) ? ' (<a href="' + esc(safeURL(item.admissionUrl)) + '" target="_blank" rel="noopener noreferrer">' + esc(item.admissionSource || 'source') + '</a>)' : '') : '') + '</p>' : '') +
+      (!compact && item.reasonDescription ? '<p class="reputation-method">Federal Student Aid describes this reason as: “' + esc(item.reasonDescription) + '”</p>' : '') +
+      (!compact && item.context ? '<p class="reputation-method">' + esc(item.context) + '</p>' : '') +
+      '<p class="reputation-legal-source">' + source + '</p></li>';
+  }
+  /** Collapsed "Legal and regulatory record" section for cards, the rating dialog and school pages. */
+  function legalHTML(entry, data, options) {
+    options = options || {};
+    var info = legalInfo(entry), compact = !!options.compact;
+    if (info.state === 'not-checked' && !options.showUnchecked) return '';
+    var body;
+    if (info.state === 'not-checked') body = '<p>This college has not been checked yet.</p>';
+    else if (info.state === 'none-found') body = '<p><strong>None found in checked sources</strong> as of ' + esc(formatDate(info.checkedOn)) + '. ' + esc(NONE_FOUND_NOTE) + '</p>';
+    else body = '<ol class="reputation-legal-list">' + info.entries.map(function (item) { return legalEntryHTML(item, compact); }).join('') + '</ol>';
+    var scope = data && data.legal && data.legal.window ? ' ' + data.legal.window : '';
+    return '<details class="reputation-legal" data-legal-state="' + esc(info.state) + '"><summary><span class="reputation-legal-title">Legal and regulatory record</span> <span class="reputation-legal-count">' + esc(legalLabel(entry)) + '</span></summary><div class="reputation-legal-body">' +
+      '<p class="reputation-method">' + esc(LEGAL_CAVEAT + scope) + '</p>' + body + legalSourceList(info, data) +
+      '<p class="reputation-method">' + esc(INDEPENDENCE_NOTE) + ' <a href="/rankings/methodology/#context-signals">How this record is checked</a></p></div></details>';
+  }
   /** School-page section. The school page may not have the ranking data, so this reads the separate reputation file. */
   function schoolSectionHTML(entry, data) {
     if (!entry) return '';
-    // While ownership is the only signal, the section heading names it once; no repeated subheading.
-    return '<section class="school-section school-card reputation-section" aria-labelledby="reputation-heading"><h2 id="reputation-heading">Ownership</h2>' + controlDetailHTML(entry, data, 3).replace(/^<h3>Ownership<\/h3>/, '') + '</section>';
+    var legal = legalHTML(entry, data, {compact:false});
+    if (!legal) return '<section class="school-section school-card reputation-section" aria-labelledby="reputation-heading"><h2 id="reputation-heading">Ownership</h2>' + controlDetailHTML(entry, data, 3).replace(/^<h3>Ownership<\/h3>/, '') + '</section>';
+    return '<section class="school-section school-card reputation-section" aria-labelledby="reputation-heading"><h2 id="reputation-heading">Ownership and public record</h2>' + controlDetailHTML(entry, data, 3) + '<h3>Legal and regulatory record</h3>' + legal + '</section>';
   }
-  return {CONTROL:CONTROL, CONTROL_FILTERS:CONTROL_FILTERS, INDEPENDENCE_NOTE:INDEPENDENCE_NOTE, find:find, controlInfo:controlInfo, controlMatches:controlMatches, controlInline:controlInline, controlDetailHTML:controlDetailHTML, schoolSectionHTML:schoolSectionHTML, esc:esc, safeURL:safeURL};
+  return {CONTROL:CONTROL, CONTROL_FILTERS:CONTROL_FILTERS, LEGAL_FILTERS:LEGAL_FILTERS, STATUS_LABELS:STATUS_LABELS, LEGAL_CAVEAT:LEGAL_CAVEAT, INDEPENDENCE_NOTE:INDEPENDENCE_NOTE, find:find, controlInfo:controlInfo, controlMatches:controlMatches, controlInline:controlInline, controlDetailHTML:controlDetailHTML, legalInfo:legalInfo, legalMatches:legalMatches, legalLabel:legalLabel, legalHTML:legalHTML, formatDate:formatDate, schoolSectionHTML:schoolSectionHTML, esc:esc, safeURL:safeURL};
 });
