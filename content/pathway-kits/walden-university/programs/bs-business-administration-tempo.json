@@ -1,0 +1,1824 @@
+{
+  "kind": "pathway-kit-program",
+  "version": 1,
+  "slug": "bs-business-administration-tempo",
+  "modelId": "curriculum-walden-university-bs-business-administration-tempo",
+  "routeIds": [
+    "walden-university-bs-business-administration-tempo"
+  ],
+  "title": "BS in Business Administration (Tempo Learning®)",
+  "level": "bachelor",
+  "catalog": "Walden University Catalog 2025-2026 (February 2026)",
+  "totalCredits": 181,
+  "review": {
+    "status": "reviewed",
+    "reviewer": "Grok Bot (coverage gap fill)",
+    "reviewedOn": "2026-12-01"
+  },
+  "policies": {
+    "transferMaxCredits": {
+      "value": 135,
+      "creditSystem": "quarter",
+      "sourceIds": [
+        "walden-handbook-bsba-transfer"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-handbook-bsba-transfer",
+          "text": "A maximum of 135 quarter credits may be transferred."
+        }
+      ]
+    }
+  },
+  "quotes": [
+    {
+      "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba",
+      "text": "181 total quarter credit hours"
+    },
+    {
+      "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba",
+      "text": "General Education courses (45 credits)"
+    },
+    {
+      "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba",
+      "text": "Core Competencies (61 credits)"
+    },
+    {
+      "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba",
+      "text": "Electives (70 credits)"
+    },
+    {
+      "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba",
+      "text": "Capstone Competency (5 credits)"
+    },
+    {
+      "sourceId": "walden-catalog-web-tempo-general-education",
+      "text": "A minimum of 60 quarter credits* must be completed at the 3000 or 4000 level in order to meet program requirements."
+    },
+    {
+      "sourceId": "walden-catalog-web-tempo-general-education",
+      "text": "Only Tempo® students may enroll in Tempo® courses, which means they must be enrolled in a Tempo® program"
+    },
+    {
+      "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba",
+      "text": "Students earn the same Walden degree whether they choose the course-based or the competencybased modality."
+    },
+    {
+      "sourceId": "walden-oda-sophia-list",
+      "text": "Please use the course list here on this Office of Degree Acceleration webpage for the official list of courses that will transfer."
+    },
+    {
+      "sourceId": "walden-oda-alternative-credit-sign-up",
+      "text": "Only the equivalent courses listed on the Office of Degree Acceleration website should be used when determining which alternative credit courses to take."
+    },
+    {
+      "sourceId": "walden-oda-alternative-credit-sign-up",
+      "text": "Your advisor or coach will confirm the exact course name at Straighterline or Sophia and the Equivalent Walden Course Name."
+    },
+    {
+      "sourceId": "walden-handbook-tempo-tuition",
+      "text": "Walden's Tempo Learning® programs follow a subscription-based pricing format. Students are billed a flat-rate for each 3-month subscription term."
+    }
+  ],
+  "modelFields": {
+    "catalogYear": "2025-2026",
+    "catalogIdentity": {
+      "kind": "reviewed-current-catalog",
+      "label": "Walden University Catalog 2025-2026 (February 2026), Tempo Learning® Curriculum",
+      "sourceUrl": "https://academics.waldenu.edu/ld.php?content_id=84025776",
+      "checkedOn": "2026-12-01"
+    },
+    "defaultProviders": [
+      "Sophia"
+    ],
+    "institutionMinCredits": 45,
+    "upperMinCredits": 60,
+    "majorMinInstitutionCredits": 0,
+    "upperGroupMinimums": [
+      {
+        "groups": [
+          "electives",
+          "electives-upper"
+        ],
+        "credits": 30
+      }
+    ],
+    "policyEvidence": {
+      "externalMaxCredits": {
+        "value": 135,
+        "creditSystem": "quarter",
+        "sourceIds": [
+          "walden-handbook-bsba-transfer",
+          "walden-handbook-transfer-maximum"
+        ],
+        "quotes": [
+          {
+            "sourceId": "walden-handbook-bsba-transfer",
+            "text": "A maximum of 135 quarter credits may be transferred."
+          },
+          {
+            "sourceId": "walden-handbook-transfer-maximum",
+            "text": "Undergraduate Students : A maximum of 135 quarter credits may be transferred into a Walden program."
+          }
+        ],
+        "scope": "Up to 135 of 181 quarter credits in transfer (Virginia residents: at least 55 credits at Walden). The handbook entry is for the BS in Business Administration and does not distinguish modality."
+      },
+      "institutionMinCredits": {
+        "value": 45,
+        "creditSystem": "quarter",
+        "sourceIds": [
+          "walden-handbook-bsba-transfer"
+        ],
+        "quotes": [
+          {
+            "sourceId": "walden-handbook-bsba-transfer",
+            "text": "Students must earn at least 45 credits at Walden."
+          }
+        ],
+        "scope": "At least 45 quarter credits at Walden."
+      },
+      "upperMinCredits": {
+        "value": 60,
+        "creditSystem": "quarter",
+        "sourceIds": [
+          "walden-catalog-web-tempo-general-education",
+          "walden-catalog-2025-26-feb-2026-tempo-bsba"
+        ],
+        "quotes": [
+          {
+            "sourceId": "walden-catalog-web-tempo-general-education",
+            "text": "A minimum of 60 quarter credits* must be completed at the 3000 or 4000 level in order to meet program requirements."
+          },
+          {
+            "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba",
+            "text": "At least 30 credits must be at the 3000 level or higher."
+          }
+        ],
+        "scope": "60 quarter credits at the 3000/4000 level, including at least 30 elective credits. Sophia credit is not counted toward them in this plan."
+      },
+      "alternativeMaxCredits": {
+        "value": null,
+        "status": "no-separate-limit-published",
+        "sourceIds": [
+          "walden-oda-alternative-credit-sign-up",
+          "walden-handbook-bsba-transfer"
+        ],
+        "quotes": [
+          {
+            "sourceId": "walden-oda-alternative-credit-sign-up",
+            "text": "Please note: the maximum allowable transfer of credit into an undergraduate program is 135 quarter credits."
+          },
+          {
+            "sourceId": "walden-handbook-bsba-transfer",
+            "text": "A maximum of 135 quarter credits may be transferred."
+          }
+        ],
+        "checkedOn": "2026-12-01",
+        "scope": "Walden’s alternative-credit sign-up page applies the same 135-quarter-credit undergraduate maximum; no separate limit for Sophia or other alternative credit is published."
+      }
+    },
+    "pricing": {
+      "model": "subscription",
+      "amount": 2900,
+      "currency": "USD",
+      "period": "3 months",
+      "fees": [
+        {
+          "id": "program-fee",
+          "label": "Program fee",
+          "amount": 185,
+          "per": "subscription period",
+          "currency": "USD"
+        }
+      ],
+      "sourceIds": [
+        "walden-handbook-tempo-tuition",
+        "walden-handbook-program-fees"
+      ],
+      "sourceUrl": "https://academics.waldenu.edu/handbook/tuition/tempo",
+      "checkedOn": "2026-12-01",
+      "quotes": [
+        {
+          "sourceId": "walden-handbook-tempo-tuition",
+          "text": "Walden's Tempo Learning® programs follow a subscription-based pricing format. Students are billed a flat-rate for each 3-month subscription term."
+        },
+        {
+          "sourceId": "walden-handbook-tempo-tuition",
+          "text": "BS in Business Administration Tuition rates effective on or after March 1, 2027 $3.000 per 3-Month Subscription Period Tuition rates effective before March 1, 2027 $2,900 per 3-Month Subscription Period"
+        },
+        {
+          "sourceId": "walden-handbook-tempo-tuition",
+          "text": "Walden University does not use a cost per credit hour calculation in the Tempo program to determine tuition charges."
+        },
+        {
+          "sourceId": "walden-handbook-program-fees",
+          "text": "Program fee effective before March 1, 2027 $185 per Subscription Period Program Fee"
+        },
+        {
+          "sourceId": "walden-handbook-program-fees",
+          "text": "Program fee effective on or after March 1, 2027 $190 per Subscription Period Program Fee"
+        }
+      ],
+      "notes": [
+        "$2,900 per 3-month subscription period is the published Tempo BSBA tuition before March 1, 2027, plus a $185 program fee each subscription period. The handbook lists $3,000 (printed “$3.000”) and a $190 fee on or after March 1, 2027.",
+        "The number of paid subscription periods is the student’s own scenario input; Walden does not price Tempo per credit."
+      ],
+      "exclusions": [
+        "Books, resources and any other fees not named on the handbook pages are not included.",
+        "Outside-provider subscriptions are estimated separately.",
+        "Scholarships and employer aid are not applied."
+      ]
+    },
+    "pacePolicy": {
+      "subscriptionMonths": 3,
+      "sourceIds": [
+        "walden-handbook-tempo-tuition",
+        "walden-catalog-2025-26-feb-2026-tempo-bsba"
+      ],
+      "basis": "Self-paced, competency-based Tempo Learning® progression billed in 3-month subscription periods. This is a format opportunity: Walden publishes no completion time, and the number of subscription periods depends on the student."
+    },
+    "paceSourceUrl": "https://academics.waldenu.edu/handbook/tuition/tempo",
+    "policySourceIds": [
+      "walden-catalog-2025-26-feb-2026-tempo-bsba",
+      "walden-catalog-web-tempo-general-education",
+      "walden-handbook-bsba-transfer",
+      "walden-handbook-transfer-maximum",
+      "walden-oda-alternative-credit-sign-up"
+    ],
+    "coverage": "complete",
+    "completeExecutablePathway": false,
+    "coverageLabel": "Complete 181-quarter-credit Tempo Learning® BS in Business Administration ledger from the Walden 2025-2026 catalog (February 2026) and the current Tempo general-education page, with outside options only from Walden’s Office of Degree Acceleration Sophia list.",
+    "curriculumSections": [
+      {
+        "id": "general-education",
+        "title": "General Education courses (45 credits)",
+        "parentId": "general",
+        "requirementIds": [
+          "engl-1015s",
+          "gen-communication-2",
+          "gen-humanities-1",
+          "gen-humanities-2",
+          "math-1030",
+          "gen-math-science-2",
+          "gen-social-science-1",
+          "gen-social-science-2",
+          "gen-additional-1"
+        ],
+        "sourceId": "walden-catalog-web-tempo-general-education"
+      },
+      {
+        "id": "core",
+        "title": "Core Competencies (61 credits)",
+        "parentId": "major",
+        "requirementIds": [
+          "acct-1004",
+          "busi-1002",
+          "busi-2001",
+          "busi-3001",
+          "dsci-2010",
+          "econ-1002",
+          "fnce-3001",
+          "hrmg-3001",
+          "isys-3001",
+          "ldrs-1001",
+          "mrkt-3001",
+          "stat-2002"
+        ],
+        "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba"
+      },
+      {
+        "id": "electives",
+        "title": "Electives (70 credits)",
+        "parentId": "elective",
+        "requirementIds": [
+          "electives-upper-1",
+          "electives-upper-2",
+          "electives-upper-3",
+          "electives-upper-4",
+          "electives-upper-5",
+          "electives-upper-6",
+          "electives-1",
+          "electives-2",
+          "electives-3",
+          "electives-4",
+          "electives-5",
+          "electives-6",
+          "electives-7",
+          "electives-8"
+        ],
+        "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba"
+      },
+      {
+        "id": "capstone-competency",
+        "title": "Capstone Competency (5 credits)",
+        "parentId": "major",
+        "requirementIds": [
+          "busi-4900"
+        ],
+        "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba"
+      }
+    ],
+    "rulesNotes": [
+      "Credit units are quarter credits throughout. Walden’s Sophia list awards 5 quarter credits for a course it equates to a 5-credit Walden course; its 4.5-credit “Lower Level Elective Only” rows are not used.",
+      "Tempo Learning® is competency-based: students progress by passing competency assessments, and the degree is the same Walden degree as the course-based program. The self-paced format is an opportunity, not a predicted completion time.",
+      "Outside options come only from Walden’s Office of Degree Acceleration Sophia list, which Walden calls “the official list of courses that will transfer”, including rows Walden marks for Tempo students only. Walden’s Sophia list is shared by course-based and Tempo Learning® programs; confirm with your Tempo academic coach that each Sophia course applies to the named Tempo competency course before enrolling.",
+      "Sophia credit is not counted toward Walden’s 60 upper-level (3000/4000) credits in this plan, even where Walden’s list names a 3000-level course; ask Walden whether it counts.",
+      "Source conflict, resolved conservatively: the February 2026 catalog lists STAT 2002 Business Statistics as a Tempo BSBA core competency, while the current Tempo general-education page says BSBA students take STAT 3001 in their core. This plan follows the catalog and does not offer STAT 3001 for general education.",
+      "General-education category credit from Sophia is applied only to general-education requirements here, not reused as elective credit.",
+      "Virginia residents must complete at least 55 credits through Walden (not modeled).",
+      "Cost is an estimate: $2,900 per 3-month subscription period plus the $185 program fee each period, times the number of periods you enter. Rates rise to $3,000 and $190 on or after March 1, 2027. Books and aid are not included."
+    ],
+    "unresolved": [],
+    "policyReview": [
+      {
+        "field": "alternativeMaxCredits",
+        "status": "resolved",
+        "resolution": "no-separate-limit-published",
+        "sourceIds": [
+          "walden-oda-alternative-credit-sign-up",
+          "walden-handbook-bsba-transfer"
+        ],
+        "quotes": [
+          {
+            "sourceId": "walden-oda-alternative-credit-sign-up",
+            "text": "Please note: the maximum allowable transfer of credit into an undergraduate program is 135 quarter credits."
+          },
+          {
+            "sourceId": "walden-handbook-bsba-transfer",
+            "text": "A maximum of 135 quarter credits may be transferred."
+          }
+        ],
+        "checkedOn": "2026-12-01",
+        "message": "Walden publishes one undergraduate transfer maximum, “135 quarter credits”, which its alternative-credit page applies to Sophia and other providers. No separate alternative-credit limit is published."
+      }
+    ]
+  },
+  "requirements": [
+    {
+      "category": "general",
+      "group": "general-education",
+      "upper": false,
+      "institutionalOnly": false,
+      "id": "engl-1015s",
+      "code": "ENGL 1015S",
+      "title": "English Composition (Tempo Learning®)",
+      "credits": 5,
+      "subgroup": "communication",
+      "areaRequirement": true,
+      "sourceIds": [
+        "walden-catalog-web-tempo-general-education",
+        "walden-catalog-web-tempo-bsba-general-education"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "( Minimum of two courses; ENGL 1015S is required )"
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-bsba-general-education",
+          "text": "ENGL 1015S - English Composition (ONLY Tempo Learning® students) (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "ENGL 1015S - English Composition (5 credits)"
+        }
+      ],
+      "notes": "Required Communication course for the Tempo BSBA (ENGL 1015S is for Tempo Learning® students only)."
+    },
+    {
+      "category": "general",
+      "group": "general-education",
+      "upper": false,
+      "institutionalOnly": false,
+      "id": "gen-communication-2",
+      "title": "Written and Oral Communications · second course",
+      "credits": 5,
+      "subgroup": "communication",
+      "areaRequirement": true,
+      "selectionRequired": true,
+      "sourceIds": [
+        "walden-catalog-web-tempo-general-education",
+        "walden-oda-sophia-list"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "( Minimum of two courses; ENGL 1015S is required )"
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "COMM 1008 - Communicating Within and Across Cultures (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "COMM 4001 - Intercultural Communication (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "ENGL 2002 - Professional Writing for Successful Communication* (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "COMM 1008",
+          "title": "Communicating Within and Across Cultures",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        },
+        {
+          "code": "COMM 4001",
+          "title": "Intercultural Communication",
+          "credits": 5,
+          "upper": true,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        },
+        {
+          "code": "ENGL 2002",
+          "title": "Professional Writing for Successful Communication",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        }
+      ],
+      "notes": "The Tempo general-education page requires at least two Written and Oral Communications courses, one of them ENGL 1015S."
+    },
+    {
+      "category": "general",
+      "group": "general-education",
+      "upper": false,
+      "institutionalOnly": false,
+      "id": "gen-humanities-1",
+      "title": "Humanities · course 1 of 2",
+      "credits": 5,
+      "subgroup": "humanities",
+      "areaRequirement": true,
+      "selectionRequired": true,
+      "allocationOf": "gen-humanities",
+      "sourceIds": [
+        "walden-catalog-web-tempo-general-education",
+        "walden-oda-sophia-list"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "( Minimum of two courses )"
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "HMNT 3001C - Modern Popular Culture (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "PHIL 2001C - Ethics (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "HMNT 3001C",
+          "title": "Modern Popular Culture",
+          "credits": 5,
+          "upper": true,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        },
+        {
+          "code": "PHIL 2001C",
+          "title": "Ethics",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        }
+      ],
+      "notes": "At least two Humanities courses."
+    },
+    {
+      "category": "general",
+      "group": "general-education",
+      "upper": false,
+      "institutionalOnly": false,
+      "id": "gen-humanities-2",
+      "title": "Humanities · course 2 of 2",
+      "credits": 5,
+      "subgroup": "humanities",
+      "areaRequirement": true,
+      "selectionRequired": true,
+      "allocationOf": "gen-humanities",
+      "sourceIds": [
+        "walden-catalog-web-tempo-general-education",
+        "walden-oda-sophia-list"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "( Minimum of two courses )"
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "PHIL 1001S - Introduction to Philosophy (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "RELG 2001 - World Religions (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "PHIL 1001S",
+          "title": "Introduction to Philosophy",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        },
+        {
+          "code": "RELG 2001",
+          "title": "World Religions",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        }
+      ],
+      "notes": "At least two Humanities courses."
+    },
+    {
+      "category": "general",
+      "group": "general-education",
+      "upper": false,
+      "institutionalOnly": false,
+      "id": "math-1030",
+      "code": "MATH 1030",
+      "title": "College Math",
+      "credits": 5,
+      "subgroup": "mathematics-natural-sciences",
+      "areaRequirement": true,
+      "sourceIds": [
+        "walden-catalog-web-tempo-general-education",
+        "walden-catalog-web-tempo-bsba-general-education"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "( Minimum of two courses )"
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-bsba-general-education",
+          "text": "MATH 1030 - College Math (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "MATH 1030 - College Math (5 credits)"
+        }
+      ],
+      "notes": "Required Mathematics/Natural Sciences course for the Tempo BSBA."
+    },
+    {
+      "category": "general",
+      "group": "general-education",
+      "upper": false,
+      "institutionalOnly": false,
+      "id": "gen-math-science-2",
+      "title": "Mathematics/Natural Sciences · second course",
+      "credits": 5,
+      "subgroup": "mathematics-natural-sciences",
+      "areaRequirement": true,
+      "selectionRequired": true,
+      "sourceIds": [
+        "walden-catalog-web-tempo-general-education",
+        "walden-oda-sophia-list"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "( Minimum of two courses )"
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "Note: BSBA students take STAT 3001 course as part of their core requirements and must choose another General Education Mathematics/Natural Sciences Course"
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "BIOL 1001 - Introduction to Biology (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "BIOL 3020 - Essentials of Human Anatomy and Physiology (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "BIOL 1001",
+          "title": "Introduction to Biology",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        },
+        {
+          "code": "BIOL 3020",
+          "title": "Essentials of Human Anatomy and Physiology",
+          "credits": 5,
+          "upper": true,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        }
+      ],
+      "notes": "At least two Mathematics/Natural Sciences courses. Walden’s note says BSBA students take a statistics course in the core and must choose another course here, so STAT 3001 is not offered for this slot. Sophia credit is not counted toward Walden’s 60 upper-level (3000/4000) credits in this plan, even where Walden’s list names a 3000-level course; ask Walden whether it counts."
+    },
+    {
+      "category": "general",
+      "group": "general-education",
+      "upper": false,
+      "institutionalOnly": false,
+      "id": "gen-social-science-1",
+      "title": "Social Sciences · course 1 of 2",
+      "credits": 5,
+      "subgroup": "social-sciences",
+      "areaRequirement": true,
+      "selectionRequired": true,
+      "allocationOf": "gen-social-science",
+      "sourceIds": [
+        "walden-catalog-web-tempo-general-education",
+        "walden-oda-sophia-list"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "( Minimum of two courses )"
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "BSBA students take BUSI 1002 course as part of their core requirements and must choose another General Education Social Science course."
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "ANTH 3001C - Contemporary Indigenous Cultures (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "SOCI 1001S - Introduction to Sociology (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "ANTH 3001C",
+          "title": "Contemporary Indigenous Cultures",
+          "credits": 5,
+          "upper": true,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        },
+        {
+          "code": "SOCI 1001S",
+          "title": "Introduction to Sociology",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        }
+      ],
+      "notes": "At least two Social Sciences courses. BUSI 1002, BUSI 2001 and ECON 1002 are BSBA core courses, so Walden says BSBA students choose other Social Sciences courses; they are not offered here."
+    },
+    {
+      "category": "general",
+      "group": "general-education",
+      "upper": false,
+      "institutionalOnly": false,
+      "id": "gen-social-science-2",
+      "title": "Social Sciences · course 2 of 2",
+      "credits": 5,
+      "subgroup": "social-sciences",
+      "areaRequirement": true,
+      "selectionRequired": true,
+      "allocationOf": "gen-social-science",
+      "sourceIds": [
+        "walden-catalog-web-tempo-general-education",
+        "walden-oda-sophia-list"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "( Minimum of two courses )"
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "BSBA students take BUSI 1002 course as part of their core requirements and must choose another General Education Social Science course."
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "POLI 1001 - American Government (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "SOCI 4080C - Social Movements: Opportunities to Create Positive Social Change (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "POLI 1001",
+          "title": "American Government",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        },
+        {
+          "code": "SOCI 4080C",
+          "title": "Social Movements: Opportunities to Create Positive Social Change",
+          "credits": 5,
+          "upper": true,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        }
+      ],
+      "notes": "At least two Social Sciences courses. BUSI 1002, BUSI 2001 and ECON 1002 are BSBA core courses, so Walden says BSBA students choose other Social Sciences courses; they are not offered here."
+    },
+    {
+      "category": "general",
+      "group": "general-education",
+      "upper": false,
+      "institutionalOnly": false,
+      "id": "gen-additional-1",
+      "title": "Additional general education (any area)",
+      "credits": 5,
+      "subgroup": "additional-general-education",
+      "selectionRequired": true,
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsba",
+        "walden-catalog-web-tempo-general-education",
+        "walden-oda-sophia-list"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba",
+          "text": "General Education courses (45 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "( Minimum of 45 credits total )"
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "COMM 3002 - Persuasion and Negotiation (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "BUSI 3002 - Ethical Leadership (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "BUSI 3005 - Critical Thinking (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "COMM 3002",
+          "title": "Persuasion and Negotiation",
+          "credits": 5,
+          "upper": true,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        },
+        {
+          "code": "BUSI 3002",
+          "title": "Ethical Leadership",
+          "credits": 5,
+          "upper": true,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        },
+        {
+          "code": "BUSI 3005",
+          "title": "Critical Thinking",
+          "credits": 5,
+          "upper": true,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        }
+      ],
+      "notes": "Eight area courses total 40 credits; one more 5-credit general-education course brings the total to the required 45."
+    },
+    {
+      "id": "acct-1004",
+      "code": "ACCT 1004",
+      "title": "Fundamentals of Accounting",
+      "credits": 5,
+      "category": "major",
+      "group": "major",
+      "subgroup": "core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsba"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba",
+          "text": "Core Competencies (61 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba",
+          "text": "ACCT 1004 - Fundamentals of Accounting* (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba",
+          "text": "Students progress through the Tempo Learning® model by successfully passing competency assessments."
+        }
+      ]
+    },
+    {
+      "id": "busi-1002",
+      "code": "BUSI 1002",
+      "title": "Introduction to Management",
+      "credits": 5,
+      "category": "major",
+      "group": "major",
+      "subgroup": "core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsba"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba",
+          "text": "Core Competencies (61 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba",
+          "text": "BUSI 1002 - Introduction to Management* (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba",
+          "text": "Students progress through the Tempo Learning® model by successfully passing competency assessments."
+        }
+      ]
+    },
+    {
+      "id": "busi-2001",
+      "code": "BUSI 2001",
+      "title": "Business Law",
+      "credits": 5,
+      "category": "major",
+      "group": "major",
+      "subgroup": "core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsba"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba",
+          "text": "Core Competencies (61 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba",
+          "text": "BUSI 2001 - Business Law* (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba",
+          "text": "Students progress through the Tempo Learning® model by successfully passing competency assessments."
+        }
+      ]
+    },
+    {
+      "id": "busi-3001",
+      "code": "BUSI 3001",
+      "title": "Knowledge Management and Organizational Change",
+      "credits": 5,
+      "category": "major",
+      "group": "major",
+      "subgroup": "core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsba"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba",
+          "text": "Core Competencies (61 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba",
+          "text": "BUSI 3001 - Knowledge Management and Organizational Change* (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba",
+          "text": "Students progress through the Tempo Learning® model by successfully passing competency assessments."
+        }
+      ],
+      "notes": "Sophia credit is not counted toward Walden’s 60 upper-level (3000/4000) credits in this plan, even where Walden’s list names a 3000-level course; ask Walden whether it counts."
+    },
+    {
+      "id": "dsci-2010",
+      "code": "DSCI 2010",
+      "title": "Data Science Essentials",
+      "credits": 5,
+      "category": "major",
+      "group": "major",
+      "subgroup": "core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsba"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba",
+          "text": "Core Competencies (61 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba",
+          "text": "DSCI 2010 - Data Science Essentials* (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba",
+          "text": "Students progress through the Tempo Learning® model by successfully passing competency assessments."
+        }
+      ]
+    },
+    {
+      "id": "econ-1002",
+      "code": "ECON 1002",
+      "title": "Microeconomics",
+      "credits": 5,
+      "category": "major",
+      "group": "major",
+      "subgroup": "core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsba"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba",
+          "text": "Core Competencies (61 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba",
+          "text": "ECON 1002 - Microeconomics* (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba",
+          "text": "Students progress through the Tempo Learning® model by successfully passing competency assessments."
+        }
+      ]
+    },
+    {
+      "id": "fnce-3001",
+      "code": "FNCE 3001",
+      "title": "Financial Management",
+      "credits": 5,
+      "category": "major",
+      "group": "major",
+      "subgroup": "core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsba"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba",
+          "text": "Core Competencies (61 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba",
+          "text": "FNCE 3001 - Financial Management* (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba",
+          "text": "Students progress through the Tempo Learning® model by successfully passing competency assessments."
+        }
+      ],
+      "notes": "Sophia credit is not counted toward Walden’s 60 upper-level (3000/4000) credits in this plan, even where Walden’s list names a 3000-level course; ask Walden whether it counts."
+    },
+    {
+      "id": "hrmg-3001",
+      "code": "HRMG 3001",
+      "title": "Human Resource Management",
+      "credits": 5,
+      "category": "major",
+      "group": "major",
+      "subgroup": "core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsba"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba",
+          "text": "Core Competencies (61 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba",
+          "text": "HRMG 3001 - Human Resource Management* (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba",
+          "text": "Students progress through the Tempo Learning® model by successfully passing competency assessments."
+        }
+      ],
+      "notes": "Sophia credit is not counted toward Walden’s 60 upper-level (3000/4000) credits in this plan, even where Walden’s list names a 3000-level course; ask Walden whether it counts."
+    },
+    {
+      "id": "isys-3001",
+      "code": "ISYS 3001",
+      "title": "Information Systems in Enterprise",
+      "credits": 5,
+      "category": "major",
+      "group": "major",
+      "subgroup": "core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsba"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba",
+          "text": "Core Competencies (61 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba",
+          "text": "ISYS 3001 - Information Systems in Enterprise* (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba",
+          "text": "Students progress through the Tempo Learning® model by successfully passing competency assessments."
+        }
+      ],
+      "notes": "Sophia credit is not counted toward Walden’s 60 upper-level (3000/4000) credits in this plan, even where Walden’s list names a 3000-level course; ask Walden whether it counts."
+    },
+    {
+      "id": "ldrs-1001",
+      "code": "LDRS 1001",
+      "title": "Personal and Organizational Leadership",
+      "credits": 6,
+      "category": "major",
+      "group": "major",
+      "subgroup": "core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsba"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba",
+          "text": "Core Competencies (61 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba",
+          "text": "LDRS 1001 - Personal and Organizational Leadership (6 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba",
+          "text": "Students progress through the Tempo Learning® model by successfully passing competency assessments."
+        }
+      ]
+    },
+    {
+      "id": "mrkt-3001",
+      "code": "MRKT 3001",
+      "title": "Marketing",
+      "credits": 5,
+      "category": "major",
+      "group": "major",
+      "subgroup": "core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsba"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba",
+          "text": "Core Competencies (61 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba",
+          "text": "MRKT 3001 - Marketing* (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba",
+          "text": "Students progress through the Tempo Learning® model by successfully passing competency assessments."
+        }
+      ],
+      "notes": "Sophia credit is not counted toward Walden’s 60 upper-level (3000/4000) credits in this plan, even where Walden’s list names a 3000-level course; ask Walden whether it counts."
+    },
+    {
+      "id": "stat-2002",
+      "code": "STAT 2002",
+      "title": "Business Statistics",
+      "credits": 5,
+      "category": "major",
+      "group": "major",
+      "subgroup": "core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsba"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba",
+          "text": "Core Competencies (61 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba",
+          "text": "STAT 2002 - Business Statistics* (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba",
+          "text": "Students progress through the Tempo Learning® model by successfully passing competency assessments."
+        }
+      ]
+    },
+    {
+      "id": "electives-upper-1",
+      "title": "Elective at the 3000 level or higher · course 1 of 6",
+      "credits": 5,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives-upper",
+      "upper": true,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "electives-upper",
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsba",
+        "walden-catalog-web-tempo-general-education"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba",
+          "text": "Electives (70 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba",
+          "text": "At least 30 credits must be at the 3000 level or higher."
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba",
+          "text": "Students are to select 14 additional courses to fulfill the elective requirement."
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "COMM 3002 - Persuasion and Negotiation (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "COMM 3002",
+          "title": "Persuasion and Negotiation",
+          "credits": 5,
+          "upper": true,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        }
+      ],
+      "notes": "At least 30 of the 70 elective credits must be at the 3000 level or higher. A Walden Tempo course at that level is listed as a baseline; any eligible 3000/4000-level Walden course can replace it. Sophia credit is not counted toward Walden’s 60 upper-level (3000/4000) credits in this plan, even where Walden’s list names a 3000-level course; ask Walden whether it counts."
+    },
+    {
+      "id": "electives-upper-2",
+      "title": "Elective at the 3000 level or higher · course 2 of 6",
+      "credits": 5,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives-upper",
+      "upper": true,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "electives-upper",
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsba",
+        "walden-catalog-web-tempo-general-education"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba",
+          "text": "Electives (70 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba",
+          "text": "At least 30 credits must be at the 3000 level or higher."
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba",
+          "text": "Students are to select 14 additional courses to fulfill the elective requirement."
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "BUSI 3003 - Dynamics of Change (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "BUSI 3003",
+          "title": "Dynamics of Change",
+          "credits": 5,
+          "upper": true,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        }
+      ],
+      "notes": "At least 30 of the 70 elective credits must be at the 3000 level or higher. A Walden Tempo course at that level is listed as a baseline; any eligible 3000/4000-level Walden course can replace it. Sophia credit is not counted toward Walden’s 60 upper-level (3000/4000) credits in this plan, even where Walden’s list names a 3000-level course; ask Walden whether it counts."
+    },
+    {
+      "id": "electives-upper-3",
+      "title": "Elective at the 3000 level or higher · course 3 of 6",
+      "credits": 5,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives-upper",
+      "upper": true,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "electives-upper",
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsba",
+        "walden-catalog-web-tempo-general-education"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba",
+          "text": "Electives (70 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba",
+          "text": "At least 30 credits must be at the 3000 level or higher."
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba",
+          "text": "Students are to select 14 additional courses to fulfill the elective requirement."
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "COMM 4001 - Intercultural Communication (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "COMM 4001",
+          "title": "Intercultural Communication",
+          "credits": 5,
+          "upper": true,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        }
+      ],
+      "notes": "At least 30 of the 70 elective credits must be at the 3000 level or higher. A Walden Tempo course at that level is listed as a baseline; any eligible 3000/4000-level Walden course can replace it. Sophia credit is not counted toward Walden’s 60 upper-level (3000/4000) credits in this plan, even where Walden’s list names a 3000-level course; ask Walden whether it counts."
+    },
+    {
+      "id": "electives-upper-4",
+      "title": "Elective at the 3000 level or higher · course 4 of 6",
+      "credits": 5,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives-upper",
+      "upper": true,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "electives-upper",
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsba",
+        "walden-catalog-web-tempo-general-education"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba",
+          "text": "Electives (70 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba",
+          "text": "At least 30 credits must be at the 3000 level or higher."
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba",
+          "text": "Students are to select 14 additional courses to fulfill the elective requirement."
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "HMNT 3001C - Modern Popular Culture (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "HMNT 3001C",
+          "title": "Modern Popular Culture",
+          "credits": 5,
+          "upper": true,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        }
+      ],
+      "notes": "At least 30 of the 70 elective credits must be at the 3000 level or higher. A Walden Tempo course at that level is listed as a baseline; any eligible 3000/4000-level Walden course can replace it. Sophia credit is not counted toward Walden’s 60 upper-level (3000/4000) credits in this plan, even where Walden’s list names a 3000-level course; ask Walden whether it counts."
+    },
+    {
+      "id": "electives-upper-5",
+      "title": "Elective at the 3000 level or higher · course 5 of 6",
+      "credits": 5,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives-upper",
+      "upper": true,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "electives-upper",
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsba",
+        "walden-catalog-web-tempo-general-education"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba",
+          "text": "Electives (70 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba",
+          "text": "At least 30 credits must be at the 3000 level or higher."
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba",
+          "text": "Students are to select 14 additional courses to fulfill the elective requirement."
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "ANTH 3001C - Contemporary Indigenous Cultures (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "ANTH 3001C",
+          "title": "Contemporary Indigenous Cultures",
+          "credits": 5,
+          "upper": true,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        }
+      ],
+      "notes": "At least 30 of the 70 elective credits must be at the 3000 level or higher. A Walden Tempo course at that level is listed as a baseline; any eligible 3000/4000-level Walden course can replace it. Sophia credit is not counted toward Walden’s 60 upper-level (3000/4000) credits in this plan, even where Walden’s list names a 3000-level course; ask Walden whether it counts."
+    },
+    {
+      "id": "electives-upper-6",
+      "title": "Elective at the 3000 level or higher · course 6 of 6",
+      "credits": 5,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives-upper",
+      "upper": true,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "electives-upper",
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsba",
+        "walden-catalog-web-tempo-general-education"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba",
+          "text": "Electives (70 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba",
+          "text": "At least 30 credits must be at the 3000 level or higher."
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba",
+          "text": "Students are to select 14 additional courses to fulfill the elective requirement."
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "SOCI 4080C - Social Movements: Opportunities to Create Positive Social Change (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "SOCI 4080C",
+          "title": "Social Movements: Opportunities to Create Positive Social Change",
+          "credits": 5,
+          "upper": true,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        }
+      ],
+      "notes": "At least 30 of the 70 elective credits must be at the 3000 level or higher. A Walden Tempo course at that level is listed as a baseline; any eligible 3000/4000-level Walden course can replace it. Sophia credit is not counted toward Walden’s 60 upper-level (3000/4000) credits in this plan, even where Walden’s list names a 3000-level course; ask Walden whether it counts."
+    },
+    {
+      "id": "electives-1",
+      "title": "Elective in any area · course 1 of 8",
+      "credits": 5,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "electives",
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsba",
+        "walden-catalog-web-tempo-general-education"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba",
+          "text": "Electives (70 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba",
+          "text": "Students are to select 14 additional courses to fulfill the elective requirement."
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "PHIL 1001S - Introduction to Philosophy (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "PHIL 1001S",
+          "title": "Introduction to Philosophy",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        }
+      ],
+      "notes": "The remaining 40 elective credits may be at any level. Outside options here are only Sophia courses Walden’s list equates to a named Walden course; general-education category credit is not reused as elective credit in this plan."
+    },
+    {
+      "id": "electives-2",
+      "title": "Elective in any area · course 2 of 8",
+      "credits": 5,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "electives",
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsba",
+        "walden-catalog-web-tempo-general-education"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba",
+          "text": "Electives (70 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba",
+          "text": "Students are to select 14 additional courses to fulfill the elective requirement."
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "PHIL 2001C - Ethics (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "PHIL 2001C",
+          "title": "Ethics",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        }
+      ],
+      "notes": "The remaining 40 elective credits may be at any level. Outside options here are only Sophia courses Walden’s list equates to a named Walden course; general-education category credit is not reused as elective credit in this plan."
+    },
+    {
+      "id": "electives-3",
+      "title": "Elective in any area · course 3 of 8",
+      "credits": 5,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "electives",
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsba",
+        "walden-catalog-web-tempo-general-education"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba",
+          "text": "Electives (70 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba",
+          "text": "Students are to select 14 additional courses to fulfill the elective requirement."
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "RELG 2001 - World Religions (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "RELG 2001",
+          "title": "World Religions",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        }
+      ],
+      "notes": "The remaining 40 elective credits may be at any level. Outside options here are only Sophia courses Walden’s list equates to a named Walden course; general-education category credit is not reused as elective credit in this plan."
+    },
+    {
+      "id": "electives-4",
+      "title": "Elective in any area · course 4 of 8",
+      "credits": 5,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "electives",
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsba",
+        "walden-catalog-web-tempo-general-education"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba",
+          "text": "Electives (70 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba",
+          "text": "Students are to select 14 additional courses to fulfill the elective requirement."
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "BIOL 1001 - Introduction to Biology (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "BIOL 1001",
+          "title": "Introduction to Biology",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        }
+      ],
+      "notes": "The remaining 40 elective credits may be at any level. Outside options here are only Sophia courses Walden’s list equates to a named Walden course; general-education category credit is not reused as elective credit in this plan."
+    },
+    {
+      "id": "electives-5",
+      "title": "Elective in any area · course 5 of 8",
+      "credits": 5,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "electives",
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsba",
+        "walden-catalog-web-tempo-general-education"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba",
+          "text": "Electives (70 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba",
+          "text": "Students are to select 14 additional courses to fulfill the elective requirement."
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "POLI 1001 - American Government (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "POLI 1001",
+          "title": "American Government",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        }
+      ],
+      "notes": "The remaining 40 elective credits may be at any level. Outside options here are only Sophia courses Walden’s list equates to a named Walden course; general-education category credit is not reused as elective credit in this plan."
+    },
+    {
+      "id": "electives-6",
+      "title": "Elective in any area · course 6 of 8",
+      "credits": 5,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "electives",
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsba",
+        "walden-catalog-web-tempo-general-education"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba",
+          "text": "Electives (70 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba",
+          "text": "Students are to select 14 additional courses to fulfill the elective requirement."
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "SOCI 1001S - Introduction to Sociology (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "SOCI 1001S",
+          "title": "Introduction to Sociology",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        }
+      ],
+      "notes": "The remaining 40 elective credits may be at any level. Outside options here are only Sophia courses Walden’s list equates to a named Walden course; general-education category credit is not reused as elective credit in this plan."
+    },
+    {
+      "id": "electives-7",
+      "title": "Elective in any area · course 7 of 8",
+      "credits": 5,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "electives",
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsba",
+        "walden-catalog-web-tempo-general-education"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba",
+          "text": "Electives (70 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba",
+          "text": "Students are to select 14 additional courses to fulfill the elective requirement."
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "COMM 1008 - Communicating Within and Across Cultures (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "COMM 1008",
+          "title": "Communicating Within and Across Cultures",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        }
+      ],
+      "notes": "The remaining 40 elective credits may be at any level. Outside options here are only Sophia courses Walden’s list equates to a named Walden course; general-education category credit is not reused as elective credit in this plan."
+    },
+    {
+      "id": "electives-8",
+      "title": "Elective in any area · course 8 of 8",
+      "credits": 5,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "electives",
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsba",
+        "walden-catalog-web-tempo-general-education"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba",
+          "text": "Electives (70 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba",
+          "text": "Students are to select 14 additional courses to fulfill the elective requirement."
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "ENGL 2002 - Professional Writing for Successful Communication* (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "ENGL 2002",
+          "title": "Professional Writing for Successful Communication",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        }
+      ],
+      "notes": "The remaining 40 elective credits may be at any level. Outside options here are only Sophia courses Walden’s list equates to a named Walden course; general-education category credit is not reused as elective credit in this plan."
+    },
+    {
+      "id": "busi-4900",
+      "code": "BUSI 4900",
+      "title": "Capstone: Strategic Business Management",
+      "credits": 5,
+      "category": "major",
+      "group": "major",
+      "subgroup": "capstone",
+      "upper": true,
+      "institutionalOnly": true,
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsba",
+        "walden-handbook-bsba-transfer"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba",
+          "text": "Capstone Competency (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsba",
+          "text": "BUSI 4900 - Capstone: Strategic Business Management (5 credits)"
+        },
+        {
+          "sourceId": "walden-handbook-bsba-transfer",
+          "text": "No transfer credit is accepted for : HMNT 1001, HMNT 1002, BUSI 4900, and BUSI 4925."
+        }
+      ],
+      "notes": "Capstone competency, taken at Walden (no transfer credit is accepted for BUSI 4900).",
+      "prerequisites": [
+        "acct-1004",
+        "busi-1002",
+        "busi-2001",
+        "busi-3001",
+        "dsci-2010",
+        "econ-1002",
+        "fnce-3001",
+        "hrmg-3001",
+        "isys-3001",
+        "ldrs-1001",
+        "mrkt-3001",
+        "stat-2002"
+      ],
+      "prerequisiteSourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsba"
+      ],
+      "prerequisiteNotes": "Planned last, after the core competencies (the catalog lists it as the Capstone Competency)."
+    }
+  ]
+}
