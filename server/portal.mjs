@@ -1,4 +1,4 @@
-import { handlePortalPostgres } from './portal-postgres.mjs';
+import { handlePortalPostgres, planPaceError } from './portal-postgres.mjs';
 /** Private degree-plan API. The Worker supplies verified identity, never a request body. */
 const portalApi = (() => {
   const PREFIX='/api/portal', MAX_PLANS=10, MAX_STATE_BYTES=524288, MAX_REQUEST_BYTES=MAX_STATE_BYTES+4096;
@@ -56,6 +56,7 @@ const portalApi = (() => {
     object(value,'Plan state');
     if(value.version!==3||!value.profile||typeof value.profile!=='object'||Array.isArray(value.profile)||!Array.isArray(value.learning))fail(400,'Use a current DegreeSteps draft with a profile and original learning records.');
     if(value.learning.length>2000)fail(400,'A saved plan can include at most 2,000 learning records.');
+    const paceError=planPaceError(value.pace);if(paceError)fail(400,paceError);
     let nodes=0;
     function inspect(item,depth=0) {
       if(depth>30||++nodes>50000)fail(400,'The plan structure is too complex.');

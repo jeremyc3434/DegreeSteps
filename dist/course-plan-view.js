@@ -204,6 +204,27 @@
       remainingPercent:totalCredits ? remainingCredits/totalCredits*100 : 0,
       valid:Boolean(totalCredits && !duplicateRequirement && draft?.plan?.validation?.academicCountsValid === true && Math.abs(accountedCredits-totalCredits)<0.001)};
   }
+  /* Courses still to do, in plan order, for the This week pace planner. Uses the same deduplication and progress
+     rules as progressLedger; finished courses are left out and units stay in the degree's own credit system. */
+  function paceCourses(source) {
+    const draft = creditProjection(source).draft, program = draft?.program || {}, rows = list(draft?.plan?.rows), records = list(draft?.state?.learning), matches = list(draft?.match?.completed);
+    if (!['semester','quarter','competency-unit'].includes(program.creditSystem)) return [];
+    const seen = new Set(), out = [];
+    for (const row of rows) {
+      if (!row.requirementId || seen.has(row.requirementId)) continue;
+      seen.add(row.requirementId);
+      const requirement = list(program.requirements).find(req => req.id === row.requirementId);
+      if (!requirement || !known(row.credits) || row.credits <= 0) continue;
+      const native = typeof requirement.credits === 'number' && Number.isFinite(requirement.credits) && requirement.credits >= 0 ? requirement.credits : row.credits;
+      const credits = Math.min(row.credits,native), option = row.option || {}, group = groupFor(row,requirement,program);
+      if (!(credits > 0)) continue;
+      const status = progressState(row,option,program,recordFor(row,option,program,records,matches,group),group);
+      if (status === 'completed') continue;
+      const code = text(option.code), title = text(option.title) || text(requirement.title) || row.requirementId;
+      out.push({id:row.requirementId,title:code && !title.startsWith(code) ? code+' · '+title : title,credits,unit:program.creditSystem,status:status === 'in-progress' ? 'in-progress' : 'planned',provider:text(option.provider) || 'University'});
+    }
+    return out;
+  }
   const sectionLabels = {general:'General education',core:'Core requirements',major:'Major requirements','area-of-study':'Area of study',concentration:'Concentration',minor:'Minor requirements',elective:'Free electives',institutional:'University requirements'};
   const sectionOrder = ['general','core','major','area-of-study','concentration','minor','elective','institutional'];
   const sectionId = category => text(category) === 'electives' ? 'elective' : text(category) || 'other';
@@ -397,5 +418,5 @@
     const curriculum=curriculumHierarchy(draft,sections(draft,allocations),allocations);
     return {groups,totals,progress:progressLedger(draft),sections:curriculum.sections,curriculumIssues:curriculum.issues};
   }
-  return Object.freeze({build,progress,visibleRows,reviewKind,reviewLabel,reviewMap,courseLinks:(course,catalog)=>links(course,course?.provider,catalog)});
+  return Object.freeze({build,progress,paceCourses,visibleRows,reviewKind,reviewLabel,reviewMap,courseLinks:(course,catalog)=>links(course,course?.provider,catalog)});
 }));

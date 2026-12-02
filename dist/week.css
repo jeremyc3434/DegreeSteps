@@ -1,0 +1,54 @@
+/* This week: one column, one primary action. */
+.week-page{font-family:var(--tok-font,system-ui,sans-serif);color:var(--tok-ink,#192840);background:var(--tok-canvas,#f1f4f9);line-height:1.55}
+.week-page *{box-sizing:border-box}
+.week-page>.skip-link{position:absolute;top:8px;left:16px;z-index:10000;transform:translateY(-200%);padding:12px 16px;border:2px solid var(--tok-cobalt,#3458d4);border-radius:8px;background:#fff;color:var(--tok-ink,#192840)}
+.week-page>.skip-link:focus{transform:none}
+.week-main{max-width:640px;margin:0 auto;padding:32px 20px 96px}
+.week-header h1{margin:0;font-size:1.75rem;letter-spacing:-.02em;line-height:1.2}
+.week-range{margin:4px 0 20px;color:var(--tok-muted,#5b6b82);font-size:.9375rem}
+.week-notice{padding:14px 16px;border-radius:10px;background:#fff;border:1px solid var(--tok-border,#d9e1ec)}
+.week-notice-error{border-color:#e7b4b4;background:#fff5f5;color:#8a1f1f}
+.week-card{margin:0 0 16px;padding:20px;border:1px solid var(--tok-border,#d9e1ec);border-radius:14px;background:#fff;overflow-wrap:anywhere}
+.week-card h2{margin:0 0 10px;font-size:1.125rem}
+.week-card p{margin:0 0 10px}
+.week-small{font-size:.875rem;color:var(--tok-muted,#5b6b82)}
+.week-optional{font-weight:400;color:var(--tok-muted,#5b6b82)}
+.week-state{border-width:1px 1px 1px 6px}
+.week-state-on-track{border-left-color:#2f8f5b;background:#f3fbf6}
+.week-state-tight{border-left-color:#c98a12;background:#fffaf0}
+.week-state-behind{border-left-color:#c2410c;background:#fff6f1}
+.week-state-no-courses{border-left-color:var(--tok-border,#d9e1ec)}
+.week-badge{display:inline-block;margin:0 0 6px!important;font-weight:750;font-size:1.0625rem}
+.week-hours strong{font-size:1.25rem}
+.week-finish strong{font-weight:700}
+.week-reasons{margin:6px 0 10px;padding-left:20px;font-size:.9375rem}
+.week-course-list,.week-next-list{margin:0;padding:0;list-style:none}
+.week-course-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:12px 0;border-top:1px solid var(--tok-border-soft,#e3e9f1)}
+.week-course-list li:first-child{border-top:0;padding-top:0}
+.week-course-title{font-weight:600}
+.week-course-meta{grid-column:1;font-size:.875rem;color:var(--tok-muted,#5b6b82)}
+.week-course-hours{grid-column:2;grid-row:1 / span 2;align-self:center;white-space:nowrap}
+.week-next-list{list-style:decimal;padding-left:20px}
+.week-next-list li{padding:4px 0}
+.week-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:16px}
+.week-primary-row{margin:0 0 16px}
+.week-primary-row .ds-btn,.week-card .ds-btn-primary{min-height:48px;flex:1 1 100%;justify-content:center;text-align:center}
+.week-link{min-height:44px;padding:0;border:0;background:none;color:var(--tok-cobalt,#3458d4);font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.week-actions .week-link{margin:0 auto}
+.week-more{margin:0 0 16px;padding:4px 20px;border:1px solid var(--tok-border,#d9e1ec);border-radius:14px;background:#fff}
+.week-more summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
+.week-more[hidden]{display:none}
+.week-foot{margin-top:24px}
+#week-setup-form label{display:block;margin:14px 0 6px;font-weight:600}
+#week-setup-form input[type=number],#week-setup-form input[type=date]{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--tok-control-border,#b8c4d6);border-radius:10px;font:inherit;background:#fff}
+.week-format{margin:16px 0 0;padding:0;border:0;min-width:0}
+.week-format legend{font-weight:600;margin-bottom:6px;padding:0}
+.week-format label{display:flex!important;align-items:center;gap:10px;min-height:44px;margin:0!important;font-weight:400!important}
+.week-format input,.week-option input{width:20px;height:20px;flex:none}
+.week-term-fields{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.week-form-error{color:#8a1f1f;font-weight:600;margin-top:12px}
+.week-option{display:flex;gap:12px;align-items:flex-start;padding:14px;margin:0 0 10px;border:1px solid var(--tok-border,#d9e1ec);border-radius:12px;cursor:pointer}
+.week-option:has(input:checked){border-color:var(--tok-cobalt,#3458d4);box-shadow:0 0 0 1px var(--tok-cobalt,#3458d4)}
+.week-option span{display:flex;flex-direction:column}
+.week-option small{color:var(--tok-muted,#5b6b82);font-size:.875rem}
+@media(max-width:480px){.week-main{padding:20px 16px 110px}.week-term-fields{grid-template-columns:1fr}.week-header h1{font-size:1.5rem}}
