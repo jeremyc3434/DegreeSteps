@@ -1,0 +1,543 @@
+{
+  "kind": "pathway-kit-program",
+  "version": 1,
+  "slug": "ms-human-resource-management-tempo",
+  "modelId": "curriculum-walden-university-ms-human-resource-management-tempo",
+  "routeIds": [
+    "walden-university-ms-human-resource-management-tempo"
+  ],
+  "title": "MS in Human Resource Management (Tempo Learning®)",
+  "level": "master",
+  "creditSystem": "semester",
+  "catalog": "Walden University Catalog 2025-2026 (February 2026)",
+  "totalCredits": 30,
+  "review": {
+    "status": "reviewed",
+    "reviewer": "Grok Bot (coverage gap fill)",
+    "reviewedOn": "2026-12-02"
+  },
+  "policies": {
+    "transferMaxCredits": {
+      "value": 15,
+      "creditSystem": "semester",
+      "sourceIds": [
+        "walden-handbook-mshrm-transfer"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-handbook-mshrm-transfer",
+          "text": "Students beginning program prior to May 2024 Eligible for Transfer: 15 semester credits"
+        }
+      ]
+    }
+  },
+  "quotes": [
+    {
+      "sourceId": "walden-catalog-2025-26-feb-2026-tempo-mshrm",
+      "text": "30 total credits"
+    },
+    {
+      "sourceId": "walden-catalog-2025-26-feb-2026-tempo-mshrm",
+      "text": "Core Competencies (27 credits)"
+    },
+    {
+      "sourceId": "walden-catalog-2025-26-feb-2026-tempo-mshrm",
+      "text": "Capstone Competencies (3 credits)"
+    },
+    {
+      "sourceId": "walden-catalog-2025-26-feb-2026-tempo-mshrm",
+      "text": "Students earn the same Walden degree whether they choose the course-based or the"
+    },
+    {
+      "sourceId": "walden-handbook-mshrm-transfer",
+      "text": "Students beginning program prior to May 2024 Eligible for Transfer: 15 semester credits"
+    },
+    {
+      "sourceId": "walden-handbook-mshrm-transfer",
+      "text": "No transfer of credit is accepted for: MHRM 6100, MHRM 6101, MHRM 6900, MHRM 6901, and MHRM 6902."
+    },
+    {
+      "sourceId": "walden-handbook-mshrm-transfer",
+      "text": "Students beginning program in May 2024 or later. Eligible for Transfer: 25 quarter credits"
+    },
+    {
+      "sourceId": "walden-handbook-tempo-tuition",
+      "text": "Walden's Tempo Learning® programs follow a subscription-based pricing format. Students are billed a flat-rate for each 3-month subscription term."
+    }
+  ],
+  "modelFields": {
+    "catalogYear": "2025-2026",
+    "catalogIdentity": {
+      "kind": "reviewed-current-catalog",
+      "label": "Walden University Catalog 2025-2026 (February 2026), Tempo Learning® Curriculum",
+      "sourceUrl": "https://academics.waldenu.edu/ld.php?content_id=84025776",
+      "checkedOn": "2026-12-02"
+    },
+    "defaultProviders": [],
+    "institutionMinCredits": 15,
+    "majorMinInstitutionCredits": 0,
+    "policyEvidence": {
+      "externalMaxCredits": {
+        "value": 15,
+        "creditSystem": "semester",
+        "sourceIds": [
+          "walden-handbook-mshrm-transfer"
+        ],
+        "quotes": [
+          {
+            "sourceId": "walden-handbook-mshrm-transfer",
+            "text": "Students beginning program prior to May 2024 Eligible for Transfer: 15 semester credits"
+          }
+        ],
+        "scope": "Up to 15 semester credits. The handbook box for students who began before May 2024 is the only row stated in semester credits and it names the MHRM course family the Tempo ledger uses; the row for students beginning in May 2024 or later states 25 quarter credits and names MSHR codes. The handbook does not say which row governs a new Tempo student, so this plan proposes no incoming award."
+      },
+      "institutionMinCredits": {
+        "value": 15,
+        "creditSystem": "semester",
+        "sourceIds": [
+          "walden-handbook-mshrm-transfer",
+          "walden-catalog-2025-26-feb-2026-tempo-mshrm"
+        ],
+        "quotes": [
+          {
+            "sourceId": "walden-handbook-mshrm-transfer",
+            "text": "Students beginning program prior to May 2024 Eligible for Transfer: 15 semester credits"
+          },
+          {
+            "sourceId": "walden-catalog-2025-26-feb-2026-tempo-mshrm",
+            "text": "30 total credits"
+          }
+        ],
+        "basis": "30 required semester credits less no more than 15 transferable semester credits. This arithmetic floor is not a published residency rule."
+      }
+    },
+    "pricing": {
+      "model": "subscription",
+      "amount": 4000,
+      "currency": "USD",
+      "period": "3 months",
+      "fees": [
+        {
+          "id": "program-fee",
+          "label": "Program fee",
+          "amount": 185,
+          "per": "subscription period",
+          "currency": "USD"
+        }
+      ],
+      "sourceIds": [
+        "walden-handbook-tempo-tuition",
+        "walden-handbook-program-fees"
+      ],
+      "sourceUrl": "https://academics.waldenu.edu/handbook/tuition/tempo",
+      "checkedOn": "2026-12-02",
+      "quotes": [
+        {
+          "sourceId": "walden-handbook-tempo-tuition",
+          "text": "Walden's Tempo Learning® programs follow a subscription-based pricing format. Students are billed a flat-rate for each 3-month subscription term."
+        },
+        {
+          "sourceId": "walden-handbook-tempo-tuition",
+          "text": "MS in Human Resource Management For students starting on or after March 2026 Tuition rates effective on or after March 1, 2027 $4,100 per 3-Month Subscription Period Tuition rates effective before March 1, 2027 $4,000 per 3-Month Subscription Period"
+        },
+        {
+          "sourceId": "walden-handbook-tempo-tuition",
+          "text": "Walden University does not use a cost per credit hour calculation in the Tempo program to determine tuition charges."
+        },
+        {
+          "sourceId": "walden-handbook-program-fees",
+          "text": "Program fee effective before March 1, 2027 $185 per Subscription Period Program Fee"
+        },
+        {
+          "sourceId": "walden-handbook-program-fees",
+          "text": "Program fee effective on or after March 1, 2027 $190 per Subscription Period Program Fee"
+        }
+      ],
+      "notes": [
+        "$4,000 per 3-month subscription period is the published Tempo MS in Human Resource Management (students starting on or after March 2026) tuition before March 1, 2027, plus a $185 program fee each subscription period. The handbook lists $4,100 and a $190 fee on or after March 1, 2027.",
+        "The number of paid subscription periods is the student’s own scenario input; Walden does not price Tempo per credit."
+      ],
+      "exclusions": [
+        "Books, resources and any other fees not named on the handbook pages are not included.",
+        "Scholarships and employer aid are not applied."
+      ]
+    },
+    "paceModel": "competency-subscription",
+    "learningFormat": "Tempo Learning®",
+    "competencyBased": true,
+    "selfPaced": true,
+    "pacePolicy": {
+      "subscriptionMonths": 3,
+      "sourceIds": [
+        "walden-handbook-tempo-tuition",
+        "walden-catalog-2025-26-feb-2026-tempo-mshrm"
+      ],
+      "basis": "Self-paced, competency-based Tempo Learning® progression billed in 3-month subscription periods. This is a format opportunity: Walden publishes no completion time, and the number of subscription periods depends on the student."
+    },
+    "paceSourceUrl": "https://academics.waldenu.edu/handbook/tuition/tempo",
+    "policySourceIds": [
+      "walden-catalog-2025-26-feb-2026-tempo-mshrm",
+      "walden-handbook-mshrm-transfer"
+    ],
+    "coverage": "complete",
+    "completeExecutablePathway": false,
+    "coverageLabel": "Complete 30-semester-credit Tempo Learning® MS in Human Resource Management ledger from the Walden 2025-2026 catalog (February 2026). Master’s program: no outside provider credit is proposed.",
+    "curriculumSections": [
+      {
+        "id": "core",
+        "title": "Core Competencies (27 semester credits)",
+        "parentId": "major",
+        "requirementIds": [
+          "mhrm-6101",
+          "mhrm-6201",
+          "mhrm-6301",
+          "mhrm-6401",
+          "mhrm-6501",
+          "mhrm-6601",
+          "mhrm-6701",
+          "mhrm-6751",
+          "mhrm-6801"
+        ],
+        "sourceId": "walden-catalog-2025-26-feb-2026-tempo-mshrm"
+      },
+      {
+        "id": "capstone-competency",
+        "title": "Capstone Competency (3 semester credits)",
+        "parentId": "major",
+        "requirementIds": [
+          "mhrm-6901"
+        ],
+        "sourceId": "walden-catalog-2025-26-feb-2026-tempo-mshrm"
+      }
+    ],
+    "rulesNotes": [
+      "Credit units are semester credits throughout (the Tempo master’s ledger prints “semester credits”).",
+      "Tempo Learning® is competency-based: students progress by passing competency assessments, and the degree is the same Walden degree as the course-based program. The self-paced format is an opportunity, not a predicted completion time.",
+      "Walden’s handbook MS in Human Resource Management transfer box lists “15 semester credits” (students who began before May 2024; MHRM codes) and “25 quarter credits” (students beginning in May 2024 or later; MSHR codes). The Tempo ledger uses MHRM codes and semester credits, so the 15-semester-credit row is shown, but the handbook does not say which row governs Tempo students; confirm with Walden.",
+      "Unresolved: The handbook MS in Human Resource Management transfer box has two rows (15 semester credits for students who began before May 2024; 25 quarter credits for May 2024 or later, with different course codes) and does not say which applies to Tempo students; confirm with Walden before relying on any transfer allowance.",
+      "Master’s program: Walden’s Office of Degree Acceleration Sophia list is an undergraduate list and is not used. This plan proposes no incoming award.",
+      "The Tempo master’s in Human Resource Management is available for Track 1 only (catalog note). The capstone is a choice of MHRM 6901 or MHRM 6902 (catalog: “Choose one of the options below”); MHRM 6901 is shown. The handbook box also says this program “currently allows 15 internal credits to Transfer of Credit”, which is not modeled.",
+      "Cost is an estimate: $4,000 per 3-month subscription period plus the $185 program fee each period, times the number of periods you enter. Rates rise to $4,100 and $190 on or after March 1, 2027. Students who started before March 2026 pay a different published rate; this estimate is for students starting on or after March 2026. Books and aid are not included."
+    ],
+    "unresolved": []
+  },
+  "requirements": [
+    {
+      "id": "mhrm-6101",
+      "code": "MHRM 6101",
+      "title": "Foundations of Human Resource Management",
+      "credits": 3,
+      "category": "major",
+      "group": "major",
+      "subgroup": "core",
+      "upper": false,
+      "institutionalOnly": true,
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-mshrm",
+        "walden-handbook-mshrm-transfer"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-mshrm",
+          "text": "Core Competencies (27 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-mshrm",
+          "text": "MHRM 6101 - Foundations of Human Resource Management* (3 semester credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-mshrm",
+          "text": "Students progress through the Tempo Learning® model by successfully passing competency assessments."
+        },
+        {
+          "sourceId": "walden-handbook-mshrm-transfer",
+          "text": "No transfer of credit is accepted for: MHRM 6100, MHRM 6101, MHRM 6900, MHRM 6901, and MHRM 6902."
+        }
+      ],
+      "institutionOptions": [],
+      "notes": "Walden’s handbook accepts no transfer or waiver for this course family, so the competency is completed at Walden."
+    },
+    {
+      "id": "mhrm-6201",
+      "code": "MHRM 6201",
+      "title": "Individual and Organizational Performance Management",
+      "credits": 3,
+      "category": "major",
+      "group": "major",
+      "subgroup": "core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-mshrm"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-mshrm",
+          "text": "Core Competencies (27 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-mshrm",
+          "text": "MHRM 6201 - Individual and Organizational Performance Management* (3 semester credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-mshrm",
+          "text": "Students progress through the Tempo Learning® model by successfully passing competency assessments."
+        }
+      ],
+      "institutionOptions": []
+    },
+    {
+      "id": "mhrm-6301",
+      "code": "MHRM 6301",
+      "title": "Legal and Regulatory Environment",
+      "credits": 3,
+      "category": "major",
+      "group": "major",
+      "subgroup": "core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-mshrm"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-mshrm",
+          "text": "Core Competencies (27 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-mshrm",
+          "text": "MHRM 6301 - Legal and Regulatory Environment* (3 semester credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-mshrm",
+          "text": "Students progress through the Tempo Learning® model by successfully passing competency assessments."
+        }
+      ],
+      "institutionOptions": []
+    },
+    {
+      "id": "mhrm-6401",
+      "code": "MHRM 6401",
+      "title": "Human Resource Analytics",
+      "credits": 3,
+      "category": "major",
+      "group": "major",
+      "subgroup": "core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-mshrm"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-mshrm",
+          "text": "Core Competencies (27 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-mshrm",
+          "text": "MHRM 6401 - Human Resource Analytics* (3 semester credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-mshrm",
+          "text": "Students progress through the Tempo Learning® model by successfully passing competency assessments."
+        }
+      ],
+      "institutionOptions": []
+    },
+    {
+      "id": "mhrm-6501",
+      "code": "MHRM 6501",
+      "title": "Conflict Management and Negotiation",
+      "credits": 3,
+      "category": "major",
+      "group": "major",
+      "subgroup": "core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-mshrm"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-mshrm",
+          "text": "Core Competencies (27 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-mshrm",
+          "text": "MHRM 6501 - Conflict Management and Negotiation* (3 semester credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-mshrm",
+          "text": "Students progress through the Tempo Learning® model by successfully passing competency assessments."
+        }
+      ],
+      "institutionOptions": []
+    },
+    {
+      "id": "mhrm-6601",
+      "code": "MHRM 6601",
+      "title": "Benefits, Compensation, and Resource Allocation",
+      "credits": 3,
+      "category": "major",
+      "group": "major",
+      "subgroup": "core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-mshrm"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-mshrm",
+          "text": "Core Competencies (27 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-mshrm",
+          "text": "MHRM 6601 - Benefits, Compensation, and Resource Allocation* (3 semester credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-mshrm",
+          "text": "Students progress through the Tempo Learning® model by successfully passing competency assessments."
+        }
+      ],
+      "institutionOptions": []
+    },
+    {
+      "id": "mhrm-6701",
+      "code": "MHRM 6701",
+      "title": "Strategic Positioning and Social Change",
+      "credits": 3,
+      "category": "major",
+      "group": "major",
+      "subgroup": "core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-mshrm"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-mshrm",
+          "text": "Core Competencies (27 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-mshrm",
+          "text": "MHRM 6701 - Strategic Positioning and Social Change* (3 semester credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-mshrm",
+          "text": "Students progress through the Tempo Learning® model by successfully passing competency assessments."
+        }
+      ],
+      "institutionOptions": []
+    },
+    {
+      "id": "mhrm-6751",
+      "code": "MHRM 6751",
+      "title": "Global and Cultural Effectiveness",
+      "credits": 3,
+      "category": "major",
+      "group": "major",
+      "subgroup": "core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-mshrm"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-mshrm",
+          "text": "Core Competencies (27 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-mshrm",
+          "text": "MHRM 6751 - Global and Cultural Effectiveness* (3 semester credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-mshrm",
+          "text": "Students progress through the Tempo Learning® model by successfully passing competency assessments."
+        }
+      ],
+      "institutionOptions": []
+    },
+    {
+      "id": "mhrm-6801",
+      "code": "MHRM 6801",
+      "title": "Organizational Effectiveness and Leadership",
+      "credits": 3,
+      "category": "major",
+      "group": "major",
+      "subgroup": "core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-mshrm"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-mshrm",
+          "text": "Core Competencies (27 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-mshrm",
+          "text": "MHRM 6801 - Organizational Effectiveness and Leadership* (3 semester credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-mshrm",
+          "text": "Students progress through the Tempo Learning® model by successfully passing competency assessments."
+        }
+      ],
+      "institutionOptions": []
+    },
+    {
+      "id": "mhrm-6901",
+      "code": "MHRM 6901",
+      "title": "Capstone: Strategic Human Resource Management",
+      "credits": 3,
+      "category": "major",
+      "group": "major",
+      "subgroup": "capstone",
+      "upper": false,
+      "institutionalOnly": true,
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-mshrm",
+        "walden-handbook-mshrm-transfer"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-mshrm",
+          "text": "Capstone Competencies (3 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-mshrm",
+          "text": "MHRM 6901 - Capstone: Strategic Human Resource Management (3 semester credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-mshrm",
+          "text": "Students progress through the Tempo Learning® model by successfully passing competency assessments."
+        },
+        {
+          "sourceId": "walden-handbook-mshrm-transfer",
+          "text": "No transfer of credit is accepted for: MHRM 6100, MHRM 6101, MHRM 6900, MHRM 6901, and MHRM 6902."
+        }
+      ],
+      "institutionOptions": [],
+      "notes": "Walden’s handbook accepts no transfer or waiver for this course family, so the competency is completed at Walden.",
+      "prerequisites": [
+        "mhrm-6101",
+        "mhrm-6201",
+        "mhrm-6301",
+        "mhrm-6401",
+        "mhrm-6501",
+        "mhrm-6601",
+        "mhrm-6701",
+        "mhrm-6751",
+        "mhrm-6801"
+      ],
+      "prerequisiteSourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-mshrm"
+      ],
+      "prerequisiteNotes": "Planned last, after the core competencies (the catalog lists it as the capstone)."
+    }
+  ]
+}

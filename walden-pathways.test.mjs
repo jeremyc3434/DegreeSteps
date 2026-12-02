@@ -17,7 +17,7 @@ const norm=t=>String(t||'').normalize('NFKC').replace(/[\u2018\u2019]/g,"'").rep
 test('the Walden kit verifies and publishes exactly content/curricula/walden-university.json',async()=>{
   assert.deepEqual((await verifyKit(kit,{asOf})).errors,[]);
   assert.equal(serializePublished(doc),await readFile(resolve(root,'content/curricula/walden-university.json'),'utf8'),'stale; run the Walden add script and npm run factory:publish');
-  assert.deepEqual(doc.models.map(m=>m.id),[ID,`${ID}-tempo`,'curriculum-walden-university-bs-criminal-justice-tempo','curriculum-walden-university-bs-early-childhood-studies-tempo','curriculum-walden-university-bs-public-health-tempo'],'course-based BSBA plus the four Tempo Learning® plans');
+  assert.deepEqual(doc.models.map(m=>m.id),[ID,`${ID}-tempo`,'curriculum-walden-university-bs-criminal-justice-tempo','curriculum-walden-university-bs-early-childhood-studies-tempo','curriculum-walden-university-bs-public-health-tempo','curriculum-walden-university-bs-nursing-rn-bsn-tempo','curriculum-walden-university-mba-tempo','curriculum-walden-university-ms-human-resource-management-tempo'],'course-based BSBA plus the five undergraduate and two graduate Tempo Learning® plans');
   for(const program of kit.programs)assert.ok(program.requirements.every(r=>r.quotes?.length&&r.sourceIds.length),`${program.slug}: every requirement cites a quoted source`);
 });
 
