@@ -318,3 +318,55 @@ test('Worker-supported manual redirects discover email and reject token redirect
  const redirected=fixture(call=>{assert.equal(call.init.redirect,'manual');return new Response(null,{status:302,headers:{Location:'https://attacker.example/collect'}});});
  const login=await call(redirected.env,'/api/auth/login',{method:'POST',body:{email:'student@example.com',password:'long-password'}});assert.equal(login.status,503);assert.equal(redirected.calls.length,1);assert.equal(redirected.calls[0].url.origin,providerOrigin);assert(!JSON.stringify(login.data).includes(redirected.env.PORTAL_SUPABASE_PUBLISHABLE_KEY));assert.equal(login.response.headers.getSetCookie().length,0);
 });
+
+// Supabase Auth reports the reason in `error_code`; `code` is the numeric HTTP status.
+const weak=reasons=>({code:422,error_code:'weak_password',msg:'Private provider diagnostic',weak_password:{reasons}});
+const BREACH='This password has shown up in a known data breach, so it isn’t safe to use. Please choose a different one.';
+
+test('a breached password at sign-up gets a plain, field-level message and creates nothing',async()=>{
+ const {env,calls}=fixture(()=>answer(weak(['pwned']),422));
+ const result=await call(env,'/api/auth/signup',{method:'POST',body:{email:'student@example.com',password:'password1234'}});
+ assert.equal(result.status,400);assert.equal(result.data.error,BREACH);assert.equal(result.data.field,'password');assert.equal(result.data.code,'password_breached');
+ assert.equal(result.data.needsConfirmation,undefined);assert.equal(result.response.headers.getSetCookie().length,0);
+ assert(!JSON.stringify(result.data).includes('Private provider diagnostic'));assert(!JSON.stringify(result.data).includes('pwned'));assert.equal(calls.length,1);
+});
+
+test('other weak-password reasons and real Supabase error shapes map to plain field messages',async()=>{
+ for(const [reasons,code,pattern] of [[['length'],'password_weak',/at least 12 characters/],[['characters'],'password_characters',/mix of letters, numbers and symbols/],[['length','pwned'],'password_breached',/data breach/],[[],'password_weak',/too easy to guess/]]){
+  const {env}=fixture(()=>answer(weak(reasons),422));
+  const result=await call(env,'/api/auth/signup',{method:'POST',body:{email:'student@example.com',password:'password1234'}});
+  assert.equal(result.status,400,code);assert.equal(result.data.code,code);assert.equal(result.data.field,'password');assert.match(result.data.error,pattern);
+ }
+ // Real provider shape for other failures must be recognised too (error_code, numeric code).
+ const disabled=fixture(()=>answer({code:422,error_code:'signup_disabled',msg:'x'},422));
+ assert.equal((await call(disabled.env,'/api/auth/signup',{method:'POST',body:{email:'student@example.com',password:'password1234'}})).status,503);
+ const exists=fixture(()=>answer({code:422,error_code:'user_already_exists',msg:'x'},422));
+ const duplicate=await call(exists.env,'/api/auth/signup',{method:'POST',body:{email:'student@example.com',password:'password1234'}});assert.equal(duplicate.status,201);assert.equal(duplicate.data.field,undefined);
+});
+
+test('a short password is rejected before the provider is called, with the same 12-character rule the form shows',async()=>{
+ const {env,calls}=fixture(()=>answer({}));
+ const result=await call(env,'/api/auth/signup',{method:'POST',body:{email:'student@example.com',password:'elevenchars'}});
+ assert.equal(result.status,400);assert.equal(result.data.error,'Use a password with at least 12 characters.');assert.equal(result.data.field,'password');assert.equal(calls.length,0);
+ const ok=fixture(()=>answer({id:uuid}));
+ assert.equal((await call(ok.env,'/api/auth/signup',{method:'POST',body:{email:'student@example.com',password:'twelve chars'}})).status,201);
+});
+
+test('a breached or reused password during reset keeps the reset session so the student can try again',async()=>{
+ let mode='pwned';
+ const {env}=fixture(c=>c.url.pathname.endsWith('/recover')?answer({}):c.url.pathname.endsWith('/logout')?answer({}):c.init.method==='PUT'?(mode==='pwned'?answer(weak(['pwned']),422):mode==='same'?answer({code:422,error_code:'same_password',msg:'x'},422):answer(verified)):answer(verified));
+ const cookie='__Host-degreepath_access='+tokens.access_token+'; __Host-degreepath_refresh='+tokens.refresh_token;
+ const pwned=await call(env,'/api/auth/passwordchange',{method:'POST',body:{password:'password1234'},cookie});
+ assert.equal(pwned.status,400);assert.equal(pwned.data.error,BREACH);assert.equal(pwned.data.field,'password');assert.equal(pwned.response.headers.getSetCookie().length,0,'session cookies untouched');
+ mode='same';
+ const same=await call(env,'/api/auth/passwordchange',{method:'POST',body:{password:'my current password'},cookie});
+ assert.equal(same.status,400);assert.equal(same.data.code,'password_same');assert.match(same.data.error,/different from your current one/);assert.equal(same.data.field,'password');
+ mode='ok';
+ const done=await call(env,'/api/auth/passwordchange',{method:'POST',body:{password:'brand new long password'},cookie});assert.equal(done.status,200);
+});
+
+test('sign-in is never blocked by the breached-password check: login never reads weak_password',async()=>{
+ const {env}=fixture(c=>c.url.pathname==='/auth/v1/token'?answer(tokens):answer(verified));
+ const result=await call(env,'/api/auth/login',{method:'POST',body:{email:'student@example.com',password:'password123'}});
+ assert.equal(result.status,200);
+});

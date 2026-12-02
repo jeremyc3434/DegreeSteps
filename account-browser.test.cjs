@@ -9,10 +9,10 @@ const savedState = {version:3,profile:{school:'Saved College',degree:'Saved degr
 const metadata = {id:'plan-1',title:'A saved plan',school:'Saved College',degree:'Saved degree',revision:2,createdAt:Date.now(),updatedAt:Date.now()};
 let browser, passed = 0; const contexts = [], errors = [];
 async function test(name, fn) {await fn(); passed++; console.log('PASS ' + name);}
-async function setup({configured = true,signedIn = true,recovery = false,link = null,conflict = false,viewport = {width:1440,height:1000},title = metadata.title} = {}) {
+async function setup({configured = true,signedIn = true,recovery = false,link = null,conflict = false,viewport = {width:1440,height:1000},title = metadata.title,reject = null,expired = false} = {}) {
   const context = await browser.newContext({viewport}); contexts.push(context);
   await context.addInitScript(({key,linkKey,state,link}) => {if (!localStorage.getItem(key)) localStorage.setItem(key,JSON.stringify(state)); if (link && !localStorage.getItem(linkKey)) localStorage.setItem(linkKey,JSON.stringify(link));}, {key:KEY,linkKey:LINK,state:draft,link});
-  const state = {signedIn,plans:[{...metadata,title}],writes:[],profile:'Student'};
+  const state = {signedIn,plans:[{...metadata,title}],writes:[],profile:'Student',reject,expired};
   const page = await context.newPage(); page.on('pageerror',e => errors.push(e.message));
   await page.route(ORIGIN + '/**',async route => {
     const request = route.request(), url = new URL(request.url()), method = request.method();
@@ -28,6 +28,9 @@ async function setup({configured = true,signedIn = true,recovery = false,link = 
     if (url.pathname === '/api/auth/status') return json({configured,providers:configured ? ['email','google'] : [],recovery});
     if (url.pathname === '/api/auth/login') {state.signedIn = true; return json({ok:true,message:'Signed in.'});}
     if (url.pathname === '/api/auth/logout') {state.signedIn = false; return json({ok:true});}
+    if (url.pathname === '/api/auth/signup') return state.reject ? json({error:state.reject,field:'password',code:'password_breached'},400) : json({ok:true,needsConfirmation:true,message:'Check your email for a confirmation link. Open it in this browser to finish creating your account.'},201);
+    if (url.pathname === '/api/auth/passwordchange' && state.expired) return json({error:'Your reset or sign-in session has expired. Request a new reset link.'},401);
+    if (url.pathname === '/api/auth/passwordchange' && state.reject) return json({error:state.reject,field:'password',code:'password_breached'},400);
     if (url.pathname === '/api/auth/passwordchange') {state.signedIn = false; return json({ok:true,message:'Sign in with your new password.'});}
     if (url.pathname === '/api/portal/session') return json({user:state.signedIn ? {id:'student-a',alias:state.profile} : null,authConfigured:configured,limits:{maxPlans:10,maxStateBytes:524288}});
     if (url.pathname === '/api/portal/plans' && method === 'GET') return json({items:state.plans});
@@ -95,6 +98,56 @@ async function setup({configured = true,signedIn = true,recovery = false,link = 
     assert.equal(await page.locator('h1').innerText(),'Choose a new password');
     await page.locator('[name="password"]').fill('my replacement password'); await page.locator('#account-auth-form button[type="submit"]').click();
     await page.getByRole('heading',{name:'Welcome back.',exact:true}).waitFor(); assert.equal(state.writes[0].url,'/api/auth/passwordchange');
+  });
+  const BREACH = 'This password has shown up in a known data breach, so it isn’t safe to use. Please choose a different one.';
+  const SHOTS = process.env.PWNED_SHOTS;
+  for (const [label,viewport] of [['desktop 1280',{width:1280,height:900}],['mobile 390',{width:390,height:844}]]) {
+    await test('a breached password at sign-up is explained under the password field and nothing is lost (' + label + ')',async () => {
+      const {page,state} = await setup({signedIn:false,viewport,reject:BREACH});
+      await page.getByRole('button',{name:'Create account',exact:true}).click();
+      assert.match(await page.locator('#account-password-hint').innerText(),/at least 12 characters/);
+      assert.match(await page.locator('#account-password-hint').innerText(),/data breach/);
+      assert.equal(await page.locator('#account-password-error').isVisible(),false);
+      await page.locator('[name="email"]').fill('student@example.invalid'); await page.locator('[name="password"]').fill('password1234');
+      const submit = page.locator('#account-auth-form button[type="submit"]'); await submit.click();
+      await page.locator('#account-password-error:not([hidden])').waitFor();
+      assert.equal(await page.locator('#account-password-error').innerText(),BREACH);
+      assert.equal(await page.locator('[name="password"]').getAttribute('aria-invalid'),'true');
+      assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('name')),'password','password field is focused');
+      assert.equal(await page.locator('[name="password"]').inputValue(),'password1234'); assert.equal(await page.locator('[name="email"]').inputValue(),'student@example.invalid');
+      assert.equal(await submit.isEnabled(),true); assert.equal(await submit.innerText(),'Create account');
+      assert.equal(await page.locator('#account-error').isVisible(),false); assert.equal(await page.locator('.account-form-error').innerText(),'');
+      const gap = await page.evaluate(() => {const i = document.querySelector('[name="password"]').getBoundingClientRect(), e = document.querySelector('#account-password-error').getBoundingClientRect(); return {gap:e.top - i.bottom,visible:e.top >= 0 && e.bottom <= innerHeight,overflow:document.documentElement.scrollWidth - innerWidth};});
+      assert(gap.gap >= 0 && gap.gap < 40,'message sits directly under the field: ' + gap.gap); assert(gap.visible,'message is in view without scrolling'); assert(gap.overflow <= 1);
+      assert.match(await page.locator('[name="password"]').getAttribute('aria-describedby'),/account-password-error/);
+      if (SHOTS) await page.screenshot({path:path.join(SHOTS,'signup-breached-' + viewport.width + '.png')});
+      // Editing the password clears the message; a different password then goes through.
+      await page.locator('[name="password"]').fill('a much longer fresh passphrase'); assert.equal(await page.locator('#account-password-error').isVisible(),false);
+      assert.equal(await page.locator('[name="password"]').getAttribute('aria-invalid'),null);
+      state.reject = null; await submit.click(); await page.waitForFunction(() => /confirmation link/.test(document.getElementById('account-status').textContent));
+      assert.equal(state.writes.filter(write => write.url === '/api/auth/signup').length,2);
+    });
+  }
+  for (const [label,viewport] of [['desktop 1280',{width:1280,height:900}],['mobile 390',{width:390,height:844}]]) {
+    await test('a breached reset password keeps the reset form open and usable (' + label + ')',async () => {
+      const {page,state} = await setup({recovery:true,viewport,reject:BREACH});
+      assert.match(await page.locator('#account-password-hint').innerText(),/at least 12 characters/);
+      await page.locator('[name="password"]').fill('password1234'); await page.locator('#account-auth-form button[type="submit"]').click();
+      await page.locator('#account-password-error:not([hidden])').waitFor();
+      assert.equal(await page.locator('#account-password-error').innerText(),BREACH); assert.equal(await page.locator('h1').innerText(),'Choose a new password');
+      assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('name')),'password'); assert.equal(await page.locator('[name="password"]').inputValue(),'password1234');
+      assert.equal(await page.locator('#account-auth-form button[type="submit"]').isEnabled(),true);
+      if (SHOTS) await page.screenshot({path:path.join(SHOTS,'reset-breached-' + viewport.width + '.png')});
+      state.reject = null; await page.locator('[name="password"]').fill('a much longer fresh passphrase'); await page.locator('#account-auth-form button[type="submit"]').click();
+      await page.getByRole('heading',{name:'Welcome back.',exact:true}).waitFor();
+    });
+  }
+  await test('an expired reset link leads straight to requesting a new one, never a dead end',async () => {
+    const {page} = await setup({recovery:true,expired:true,signedIn:false,viewport:{width:390,height:844}});
+    await page.locator('[name="password"]').fill('a much longer fresh passphrase'); await page.locator('#account-auth-form button[type="submit"]').click();
+    await page.getByRole('heading',{name:'Reset your password',exact:true}).waitFor();
+    assert.match(await page.locator('#account-status').innerText(),/reset link has expired/); assert(await page.locator('[name="email"]').isVisible());
+    assert(await page.getByRole('button',{name:'Send reset link',exact:true}).isEnabled());
   });
   await test('saved titles render as plain text and account controls fit a 320px viewport',async () => {
     const title = '<img src=x onerror="window.accountXSS=true">';

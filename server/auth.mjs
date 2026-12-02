@@ -5,8 +5,25 @@ const DegreePathAuth = (() => {
   const FLOW = '__Host-degreepath_flow', RECOVERY = '__Host-degreepath_recovery';
   const PREFIX = '/api/auth/', MAX_BODY = 16384, UUID = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i;
   const allowedReturn = new Set(['/account.html', '/portal.html', '/plan.html', '/request-plan.html', '/admin.html', '/coverage.html', '/growth.html', '/campuses.html', '/school.html', '/community.html', '/courses.html', '/programs.html', '/compare-plans.html', '/degree-audit.html', '/template-import.html', '/owner.html', '/help.html', '/learn.html', '/week.html']);
-  class AuthError extends Error {constructor(status, message) {super(message); this.status = status;}}
-  const error = (status, message) => {throw new AuthError(status, message);};
+  class AuthError extends Error {constructor(status, message, extra = {}) {super(message); this.status = status; this.extra = extra;}}
+  const error = (status, message, extra) => {throw new AuthError(status, message, extra);};
+  // Supabase Auth reports its machine-readable reason in `error_code`; `code` is the numeric HTTP status there.
+  const providerCode = data => typeof data?.error_code === 'string' ? data.error_code : typeof data?.code === 'string' ? data.code : '';
+  const PASSWORD_MESSAGES = {
+    password_breached:'This password has shown up in a known data breach, so it isn’t safe to use. Please choose a different one.',
+    password_characters:'This password doesn’t meet the character requirements. Add a mix of letters, numbers and symbols, then try again.',
+    password_weak:'This password is too easy to guess. Please choose a different one with at least 12 characters.',
+    password_same:'Your new password must be different from your current one.'
+  };
+  // Returns the plain, field-level reason a password was rejected, or null when the failure is something else.
+  function passwordRejection(result) {
+    const code = providerCode(result.data);
+    if (code === 'same_password') return 'password_same';
+    if (code !== 'weak_password') return null;
+    const reasons = Array.isArray(result.data?.weak_password?.reasons) ? result.data.weak_password.reasons : [];
+    return reasons.includes('pwned') ? 'password_breached' : reasons.includes('characters') ? 'password_characters' : 'password_weak';
+  }
+  const rejectPassword = reason => error(400,PASSWORD_MESSAGES[reason],{code:reason,field:'password'});
   function configuration(env) {
     try {
       const url = new URL(String(env.PORTAL_SUPABASE_URL || ''));
@@ -175,7 +192,7 @@ const DegreePathAuth = (() => {
     return result;
   }
   function email(value) {if (typeof value !== 'string' || value.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim())) error(400,'Enter a valid email address.'); return value.trim();}
-  function password(value, strong = true) {if (typeof value !== 'string' || value.length > 256 || value.length < (strong ? 10 : 1)) error(400,strong ? 'Use a password with at least 10 characters.' : 'Enter your password.'); return value;}
+  function password(value, strong = true) {if (typeof value !== 'string' || value.length > 256 || value.length < (strong ? 12 : 1)) error(400,strong ? 'Use a password with at least 12 characters.' : 'Enter your password.',strong ? {code:'password_short',field:'password'} : {field:'password'}); return value;}
   function signInFailure(result) {
     if (result.status === 429) error(429,'Too many sign-in attempts. Please wait and try again.');
     if (result.status >= 500) error(503,'The sign-in service is temporarily unavailable. Please try again.');
@@ -242,11 +259,11 @@ const DegreePathAuth = (() => {
         const value=await body(request,['email','password','returnTo']), flow=await newFlow(value.returnTo,'signup');
         const result=await provider(env,config,'/signup?redirect_to='+encodeURIComponent(url.origin+'/auth/complete'),{method:'POST',body:{email:email(value.email),password:password(value.password),code_challenge:flow.challenge,code_challenge_method:'s256'}});
         if (!result.ok) {
-          if (result.data?.code === 'weak_password') error(400,'Choose a stronger password with at least 10 characters.');
-          if (['signup_disabled','email_provider_disabled'].includes(result.data?.code)) error(503,'New email accounts are not enabled yet. Please try again later.');
+          const rejected = passwordRejection(result); if (rejected) rejectPassword(rejected);
+          if (['signup_disabled','email_provider_disabled'].includes(providerCode(result.data))) error(503,'New email accounts are not enabled yet. Please try again later.');
           if (result.status === 429) error(429,'Too many account requests. Please wait and try again.');
-          if ([401,403].includes(result.status) || result.status >= 500 || ['invalid_api_key','email_address_not_authorized'].includes(result.data?.code)) error(503,'Email account creation is not available yet. Please try again later.');
-          if (['user_already_exists','email_exists'].includes(result.data?.code)) {
+          if ([401,403].includes(result.status) || result.status >= 500 || ['invalid_api_key','email_address_not_authorized'].includes(providerCode(result.data))) error(503,'Email account creation is not available yet. Please try again later.');
+          if (['user_already_exists','email_exists'].includes(providerCode(result.data))) {
             // The same message avoids exposing account existence; it does not
             // assert that this request sent a fresh message.
             return json({ok:true,needsConfirmation:true,message:'Check your email for a confirmation link, or sign in if you already have an account. Open any confirmation link in this browser.'},201,[flow.cookie]);
@@ -260,7 +277,7 @@ const DegreePathAuth = (() => {
         const value=await body(request,['email','returnTo']), flow=await newFlow('/account.html','recovery');
         const result=await provider(env,config,'/recover?redirect_to='+encodeURIComponent(url.origin+'/auth/complete'),{method:'POST',body:{email:email(value.email),code_challenge:flow.challenge,code_challenge_method:'s256'}});
         if (result.status === 429) error(429,'Too many reset requests. Please wait and try again.');
-        if ([401,403].includes(result.status) || result.status >= 500 || ['invalid_api_key','email_address_not_authorized','email_provider_disabled'].includes(result.data?.code)) error(503,'Password reset email is temporarily unavailable. Please try again later.');
+        if ([401,403].includes(result.status) || result.status >= 500 || ['invalid_api_key','email_address_not_authorized','email_provider_disabled'].includes(providerCode(result.data))) error(503,'Password reset email is temporarily unavailable. Please try again later.');
         return json({ok:true,message:'If an account exists for that email, you’ll receive a reset link. Open it in this browser.'},200,[flow.cookie]);
       }
       if (path === '/api/auth/passwordchange') {
@@ -268,14 +285,14 @@ const DegreePathAuth = (() => {
         if (identity.unavailable) return json({error:'The sign-in service is temporarily unavailable. Please try again.'},503);
         if (!identity.user) return json({error:'Your reset or sign-in session has expired. Request a new reset link.'},401,identity.setCookies);
         const result=await provider(env,config,'/user',{method:'PUT',body:{password:password(value.password)},token:identity.accessToken});
-        if (!result.ok) {if(result.status === 429) error(429,'Too many requests. Please wait and try again.'); error(400,'We couldn’t update that password. Try a different password or request a new reset link.');}
+        if (!result.ok) {const rejected = passwordRejection(result); if (rejected) rejectPassword(rejected); if(result.status === 429) error(429,'Too many requests. Please wait and try again.'); if(result.status === 401) error(401,'Your reset or sign-in session has expired. Request a new reset link.'); error(400,'We couldn’t update that password. Try a different password or request a new reset link.');}
         try {await provider(env,config,'/logout?scope=global',{method:'POST',token:identity.accessToken});} catch {/* password change succeeded; clear local session regardless */}
         return json({ok:true,message:'Your password is updated. Sign in with your new password.'},200,clearAll());
       }
       return json({error:'That sign-in route was not found.'},404);
     } catch (err) {
       if (path === '/auth/complete' || path === '/auth/google') return redirect('/account.html?authError=unavailable',[cookie(FLOW,'',0)]);
-      return json({error:err instanceof AuthError ? err.message : 'We couldn’t complete that sign-in request. Please try again.'},err instanceof AuthError ? err.status : 500);
+      return json({error:err instanceof AuthError ? err.message : 'We couldn’t complete that sign-in request. Please try again.',...(err instanceof AuthError ? err.extra : {})},err instanceof AuthError ? err.status : 500);
     }
   }
   return {handleAuth,resolvePortalIdentity};

@@ -51,6 +51,8 @@
 .account-settings .portal-links { margin-top: 12px; }
 .account-form-error { color: #942b21; font-size:14px; line-height: 1.7; }
 .account-form-error:empty { display: none; }
+.account-field-error { margin: -14px 0 14px; color: #942b21; font-size:14px; line-height: 1.6; font-weight: 600; }
+.account-field-error[hidden] { display: none; }
 .account-page .portal-primary[disabled], .account-page .portal-secondary[disabled] { opacity: .5; cursor: default; }
 @media (max-width: 800px) { .account-layout { grid-template-columns: minmax(0, 1fr); gap: 24px; } .account-shell { max-width: 680px; margin-top: 36px; } .account-auth { max-width: 480px; } }
 @media (max-width: 480px) { .account-shell { width: calc(100% - 40px); margin-top: 30px; } .account-panel { padding: 23px 20px; } .account-shell h1 { font-size: 31px; } .account-lede { font-size: 14px; } .account-auth .portal-links { gap: 4px 18px; } .account-plan .portal-actions { align-items: stretch; } .account-panel .portal-actions > button { flex: 1 1 auto; } #account-status:not(:empty), #account-error { width: calc(100% - 40px); } }
