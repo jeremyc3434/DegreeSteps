@@ -125,3 +125,31 @@ test('a tuition cap needs quotes and a billing-session count must be whole',()=>
   const frac=input();frac.programs.find(x=>x.id==='capella-dba-general-management').paceScenarios[0].sessions=6.5;
   assert.throws(()=>buildDoctoralPrograms(frac),/whole number/);
 });
+
+test('batch 2 (Walden, GCU, Purdue Global, Franklin) uses school-published graduate outcomes, per-term fees and no assumed transfer',()=>{
+  const by=Object.fromEntries(built.programs.map(p=>[p.id,p]));
+  const w=by['walden-dba'],gdba=by['gcu-dba'],gedd=by['gcu-edd-organizational-leadership'],pg=by['purdue-global-dba'],fr=by['franklin-dba'];
+  // Walden: modeled fastest total matches Walden's own published $54,530; graduate medians are school-reported totals.
+  assert.deepEqual(w.estimate.scenarios.map(s=>[s.months,s.total]),[[27,54530],[54,72559],[58,79477]]);
+  assert(w.estimate.scenarios.filter(s=>s.graduateReported).every(s=>s.tuition===null&&s.fees===null));
+  assert.deepEqual([w.estimate.typicalRange.monthsLow,w.estimate.typicalRange.monthsHigh],[54,58]);
+  assert.deepEqual([gdba.estimate.typicalRange.totalLow,gedd.estimate.typicalRange.totalLow],[53160,53796]);
+  assert.deepEqual([gdba.estimate.typicalRange.monthsLow,gedd.estimate.typicalRange.monthsLow],[72,78]);
+  assert.equal(gdba.estimate.fastest.months,39);assert.equal(gdba.estimate.fastest.total,48230);
+  assert.deepEqual(pg.estimate.scenarios.map(s=>[s.months,s.terms,s.total]),[[39,13,48685],[42,14,48980]]);
+  assert.deepEqual(fr.estimate.scenarios.map(s=>[s.months,s.terms,s.total]),[[36,9,50780]]);
+  // A published "up to" transfer limit is never subtracted unless the data says to; Franklin's two limits stay a conflict.
+  assert.equal(gdba.facts.transfer.value,9);assert.equal(gdba.estimate.fastest.tuition,45600);
+  assert.equal(fr.facts.transfer.state,'conflict');assert(fr.facts.transfer.evidence.length>=3);
+  assert.equal(fr.facts.maximumTime.state,'not-found');
+  assert(built.sources.filter(s=>/^(walden|gcu|purdue-global|franklin)-/.test(s.id)).every(s=>/captured 2026-12-02|2026/.test(s.edition)));
+  const html=renderDoctoralProgram(w,{sources:built.sources,accreditation:gate.schools.find(s=>s.unitId===w.unitId)});
+  assert.match(html,/\$72,559–\$79,477/);assert.match(html,/Regionally accredited by HLC|Regionally accredited by/);
+});
+
+test('a graduate-reported scenario needs a published graduate outcome with that month count',()=>{
+  const bad=input();bad.programs.find(x=>x.id==='gcu-dba').paceScenarios.find(s=>s.graduateTotal).months=70;
+  assert.throws(()=>buildDoctoralPrograms(bad),/graduate-reported scenario/);
+  const worse=input();worse.programs.find(x=>x.id==='gcu-dba').facts.graduateOutcome.items[0].evidence[0].quote='These program graduates paid an average of $1.';
+  assert.throws(()=>buildDoctoralPrograms(worse),/quote not found/);
+});
