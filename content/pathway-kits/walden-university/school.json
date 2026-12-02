@@ -4,7 +4,7 @@
   "id": "walden-university",
   "name": "Walden University",
   "creditSystem": "quarter",
-  "checkedOn": "2026-12-01",
+  "checkedOn": "2026-12-02",
   "sources": [
     {
       "id": "walden-catalog-2025-26-feb-2026",
@@ -375,6 +375,36 @@
       "url": "https://lgapi-us.libapps.com/widget_box.php?site_id=23915&widget_type=8&output_format=2&widget_title=BS+in+Early+Childhood+Studies&widget_height=&widget_width=&widget_embed_type=1&guide_id=1282017&box_id=29813082&map_id=35077061&content_only=0&include_jquery=0&config_id=1773325907432&bs5_widget=0",
       "documentSha256": "f81302a2e2342dc730035e41313a815f061a00bf48ce25f06131f8dce92b196e",
       "documentHashBasis": "sha256 of the captured page text"
+    },
+    {
+      "id": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+      "title": "Walden University Catalog 2025-2026 (February 2026): BS in Public Health, Tempo Learning® Program",
+      "capture": "content/source-captures/95b0b70899a5593e.txt",
+      "kind": "university",
+      "roles": [
+        "curriculum",
+        "policy"
+      ],
+      "checked": "2026-12-02",
+      "edition": "Walden University Catalog 2025-2026 (February 2026): “This document reflects the student catalog as of February 24, 2026.” Pages 1323-1338.",
+      "recheckBy": "2027-03-01",
+      "url": "https://academics.waldenu.edu/ld.php?content_id=84025776#pages=1323-1338",
+      "documentSha256": "7921d6a01e262020037e54f969425fa7d26f89b8c3de05a9a3508aa5d2ec3516"
+    },
+    {
+      "id": "walden-handbook-bsph-transfer",
+      "title": "Walden University Student Handbook: BS in Public Health transfer of credit",
+      "capture": "content/source-captures/445cbee261f3a908.txt",
+      "kind": "university",
+      "roles": [
+        "policy"
+      ],
+      "checked": "2026-12-02",
+      "edition": "Walden Student Handbook (web), accessed 2026-12-02",
+      "recheckBy": "2027-03-01",
+      "url": "https://lgapi-us.libapps.com/widget_box.php?site_id=23915&widget_type=8&output_format=2&widget_title=BS+in+Public+Health&widget_height=&widget_width=&widget_embed_type=1&guide_id=1282017&box_id=29815837&map_id=35080527&content_only=0&include_jquery=0&config_id=1773323927222&bs5_widget=0",
+      "documentSha256": "445cbee261f3a908b2045cb4703428c2d9d9091a7c72e2ece63845e44e3575d7",
+      "documentHashBasis": "sha256 of the captured page text"
     }
   ],
   "publish": {
@@ -384,7 +414,8 @@
     "bs-business-administration",
     "bs-business-administration-tempo",
     "bs-criminal-justice-tempo",
-    "bs-early-childhood-studies-tempo"
+    "bs-early-childhood-studies-tempo",
+    "bs-public-health-tempo"
   ],
   "programDefaults": {
     "format": "Online",
@@ -503,6 +534,34 @@
       "creditUnit": "quarter",
       "status": "listed",
       "checkedOn": "2026-12-01"
+    },
+    {
+      "id": "walden-university-bs-public-health-tempo",
+      "title": "BS in Public Health (Tempo Learning®)",
+      "school": "Walden University",
+      "schoolId": "walden-university",
+      "level": "bachelor",
+      "modalities": [
+        "online"
+      ],
+      "field": "health",
+      "fields": [
+        "health"
+      ],
+      "goals": [
+        "any-degree",
+        "career-growth",
+        "change-career"
+      ],
+      "paceModel": "competency-subscription",
+      "learningFormat": "Tempo Learning®",
+      "url": "https://academics.waldenu.edu/ld.php?content_id=84025776",
+      "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsph",
+      "degreeUnits": 180,
+      "degreeCredits": 180,
+      "creditUnit": "quarter",
+      "status": "listed",
+      "checkedOn": "2026-12-02"
     }
   ]
 }
