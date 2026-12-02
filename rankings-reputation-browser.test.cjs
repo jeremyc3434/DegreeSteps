@@ -151,6 +151,24 @@ async function journeys(browser, device, viewport, data) {
     await dialog.waitFor({state: 'hidden'});
     results.push({device, journey: 'rating dialog includes the legal record'});
 
+    await page.goto(ORIGIN + '/rankings/?discussion=has-themes&show=200');
+    await ready(page);
+    assert.equal(await page.locator('#rankings-discussion').inputValue(), 'has-themes', 'A shared link restores the discussion filter');
+    const themedRows = await cardRows(page);
+    const themedIds = new Set(reputation.schools.filter(school => school.sentiment && school.sentiment.state === 'themes').map(school => school.id));
+    assert(themedRows.length > 0 && themedRows.every(row => themedIds.has(row.id)), 'Only colleges with a discussion summary remain');
+    const allRows = new Map(expected.map(item => [item.id, item.rank == null ? '—' : String(item.rank)]));
+    for (const row of themedRows) if (allRows.has(row.id)) assert.equal(row.position, allRows.get(row.id), `${row.id} keeps its rank number`);
+    const sentiment = page.locator('#rankings-results details.reputation-sentiment').first();
+    await sentiment.locator('summary').click();
+    const sentimentText = (await sentiment.innerText()).replace(/\s+/g, ' ');
+    assert.match(sentimentText, /self-selected posts, not a survey/);
+    assert.match(sentimentText, /Sample: \d+ public threads reviewed/);
+    assert.doesNotMatch(sentimentText, /★|\b\d(\.\d)?\s*\/\s*5\b/);
+    await fits(page, `${device} discussion themes`);
+    await page.screenshot({path: path.join(OUTPUT, `sentiment-card-${device}.png`)});
+    results.push({device, journey: 'discussion filter keeps rank numbers; themes show caveat and sample, no score'});
+
     for (const [school, pattern] of [['university-of-phoenix', /neither admit nor deny/], ['wgu', /would not be appropriate to require WGU to return Title IV funds/], ['ipeds-100812', /None found in checked sources/]]) {
       await page.goto(ORIGIN + '/school.html?school=' + encodeURIComponent(school));
       const section = page.locator('.reputation-section');

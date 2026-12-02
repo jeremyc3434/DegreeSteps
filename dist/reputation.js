@@ -139,12 +139,54 @@
       '<p class="reputation-method">' + esc(LEGAL_CAVEAT + scope) + '</p>' + body + legalSourceList(info, data) +
       '<p class="reputation-method">' + esc(INDEPENDENCE_NOTE) + ' <a href="/rankings/methodology/#context-signals">How this record is checked</a></p></div></details>';
   }
+
+  var SENTIMENT_FILTERS = [['any','All colleges'],['has-themes','Has a student discussion summary']];
+  var TONE_LABELS = {praise:'Often praised', concern:'Common concern', mixed:'Mixed views'};
+  var SENTIMENT_CAVEAT = 'Recurring themes from public posts on Reddit and DegreeForum. These are self-selected posts, not a survey, and one person’s experience may not match yours. Themes are summaries with links, not scores.';
+  function monthYear(iso) { var match = /^(\d{4})-(\d{2})/.exec(String(iso || '')); return match ? MONTHS[Number(match[2]) - 1] + ' ' + match[1] : ''; }
+  /** Student discussion themes for one school, or a "not checked" placeholder. */
+  function sentimentInfo(entry) {
+    var value = entry && entry.sentiment;
+    if (!value || !value.state) return {state:'not-checked', themes:[], threadsReviewed:0, dateRange:null, searched:[], checkedOn:null};
+    return {state:value.state, themes:list(value.themes), threadsReviewed:value.threadsReviewed || 0, dateRange:value.dateRange || null, searched:list(value.searched), checkedOn:value.checkedOn || null};
+  }
+  function sentimentMatches(entry, wanted) {
+    if (!wanted || wanted === 'any') return true;
+    if (wanted === 'has-themes') return sentimentInfo(entry).state === 'themes';
+    return true;
+  }
+  function sentimentLabel(entry) {
+    var info = sentimentInfo(entry);
+    if (info.state === 'not-checked') return 'Not yet checked';
+    if (info.state === 'thin') return 'Not enough discussion found';
+    return plural(info.themes.length, 'recurring theme') + ' · ' + plural(info.threadsReviewed, 'thread') + ' reviewed';
+  }
+  function sentimentSample(info) {
+    var range = info.dateRange && info.dateRange.from ? (monthYear(info.dateRange.from) === monthYear(info.dateRange.to) ? ', from ' + monthYear(info.dateRange.from) : ', dated ' + monthYear(info.dateRange.from) + ' to ' + monthYear(info.dateRange.to)) : '';
+    return 'Sample: ' + plural(info.threadsReviewed, 'public thread') + ' reviewed' + range + '. Checked ' + formatDate(info.checkedOn) + '.';
+  }
+  /** Collapsed "What students say online" section for cards, the rating dialog and school pages. Never a score. */
+  function sentimentHTML(entry, data, options) {
+    options = options || {};
+    var info = sentimentInfo(entry);
+    if (info.state === 'not-checked') return '';
+    var caveat = (data && data.sentiment && data.sentiment.caveat) || SENTIMENT_CAVEAT, body;
+    if (info.state === 'thin') body = '<p><strong>Not enough discussion found.</strong> ' + esc(sentimentSample(info)) + ' Looked in: ' + esc(info.searched.join('; ')) + '.</p>';
+    else body = '<ol class="reputation-sentiment-list">' + info.themes.map(function (theme) {
+      return '<li class="reputation-sentiment-theme" data-tone="' + esc(theme.tone) + '"><p><span class="reputation-tone reputation-tone--' + esc(theme.tone) + '">' + esc(TONE_LABELS[theme.tone] || theme.tone) + '</span> <strong>' + esc(theme.label) + '</strong></p><p>' + esc(theme.summary) + '</p><ul class="reputation-sentiment-threads">' + list(theme.threads).map(function (thread) {
+        var url = safeURL(thread.url);
+        return '<li><q>' + esc(thread.quote) + '</q> <span class="reputation-source-note">— ' + (url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer nofollow">' + esc(thread.title) + '</a>' : esc(thread.title)) + ' (' + esc(thread.site) + (thread.date ? ', ' + esc(monthYear(thread.date)) : '') + ')</span></li>';
+      }).join('') + '</ul></li>';
+    }).join('') + '</ol><p class="reputation-method">' + esc(sentimentSample(info)) + '</p>';
+    return '<details class="reputation-sentiment" data-sentiment-state="' + esc(info.state) + '"><summary><span class="reputation-sentiment-title">What students say online</span> <span class="reputation-legal-count">' + esc(sentimentLabel(entry)) + '</span></summary><div class="reputation-sentiment-body"><p class="reputation-method">' + esc(caveat) + '</p>' + body +
+      '<p class="reputation-method">' + esc(INDEPENDENCE_NOTE) + ' <a href="/rankings/methodology/#student-discussion">How themes are gathered</a></p></div></details>';
+  }
   /** School-page section. The school page may not have the ranking data, so this reads the separate reputation file. */
   function schoolSectionHTML(entry, data) {
     if (!entry) return '';
-    var legal = legalHTML(entry, data, {compact:false});
-    if (!legal) return '<section class="school-section school-card reputation-section" aria-labelledby="reputation-heading"><h2 id="reputation-heading">Ownership</h2>' + controlDetailHTML(entry, data, 3).replace(/^<h3>Ownership<\/h3>/, '') + '</section>';
-    return '<section class="school-section school-card reputation-section" aria-labelledby="reputation-heading"><h2 id="reputation-heading">Ownership and public record</h2>' + controlDetailHTML(entry, data, 3) + '<h3>Legal and regulatory record</h3>' + legal + '</section>';
+    var legal = legalHTML(entry, data, {compact:false}), sentiment = sentimentHTML(entry, data, {compact:false});
+    if (!legal && !sentiment) return '<section class="school-section school-card reputation-section" aria-labelledby="reputation-heading"><h2 id="reputation-heading">Ownership</h2>' + controlDetailHTML(entry, data, 3).replace(/^<h3>Ownership<\/h3>/, '') + '</section>';
+    return '<section class="school-section school-card reputation-section" aria-labelledby="reputation-heading"><h2 id="reputation-heading">Ownership and public record</h2>' + controlDetailHTML(entry, data, 3) + (legal ? '<h3>Legal and regulatory record</h3>' + legal : '') + (sentiment ? '<h3>What students say online</h3>' + sentiment : '') + '</section>';
   }
-  return {CONTROL:CONTROL, CONTROL_FILTERS:CONTROL_FILTERS, LEGAL_FILTERS:LEGAL_FILTERS, STATUS_LABELS:STATUS_LABELS, LEGAL_CAVEAT:LEGAL_CAVEAT, INDEPENDENCE_NOTE:INDEPENDENCE_NOTE, find:find, controlInfo:controlInfo, controlMatches:controlMatches, controlInline:controlInline, controlDetailHTML:controlDetailHTML, legalInfo:legalInfo, legalMatches:legalMatches, legalLabel:legalLabel, legalHTML:legalHTML, formatDate:formatDate, schoolSectionHTML:schoolSectionHTML, esc:esc, safeURL:safeURL};
+  return {CONTROL:CONTROL, CONTROL_FILTERS:CONTROL_FILTERS, LEGAL_FILTERS:LEGAL_FILTERS, STATUS_LABELS:STATUS_LABELS, LEGAL_CAVEAT:LEGAL_CAVEAT, INDEPENDENCE_NOTE:INDEPENDENCE_NOTE, find:find, controlInfo:controlInfo, controlMatches:controlMatches, controlInline:controlInline, controlDetailHTML:controlDetailHTML, legalInfo:legalInfo, legalMatches:legalMatches, legalLabel:legalLabel, legalHTML:legalHTML, formatDate:formatDate, schoolSectionHTML:schoolSectionHTML, SENTIMENT_FILTERS:SENTIMENT_FILTERS, SENTIMENT_CAVEAT:SENTIMENT_CAVEAT, TONE_LABELS:TONE_LABELS, sentimentInfo:sentimentInfo, sentimentMatches:sentimentMatches, sentimentLabel:sentimentLabel, sentimentHTML:sentimentHTML, esc:esc, safeURL:safeURL};
 });
