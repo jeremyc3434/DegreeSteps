@@ -84,7 +84,7 @@ function shellFixture(search=''){
 }
 test('preferences remain reachable from the workspace before account services are available',()=>{
  const markup=shellFixture();assert.match(markup,/class="dp-shell-website dp-shell-preferences" href="portal.html\?view=preferences">My preferences/);
- assert.match(markup,/data-shell-nav="plan"/);assert.match(markup,/data-shell-nav="credits"/);assert.match(markup,/data-shell-nav="programs"/);assert.match(markup,/data-shell-nav="community"/);
+ assert.match(markup,/data-shell-nav="week"/);assert.match(markup,/data-shell-nav="plan"/);assert.match(markup,/data-shell-nav="programs"/);assert.match(markup,/href="courses.html\?tab=mine"/);assert.match(markup,/href="community.html\?tab=feed"/);
 });
 test('the preferences route is identified without marking My plan as the current screen',()=>{
  const markup=shellFixture('?view=preferences');assert.match(markup,/href="portal.html\?view=preferences" aria-current="page">My preferences/);
