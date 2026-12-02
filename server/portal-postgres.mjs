@@ -1,3 +1,22 @@
+/** Bounded validation for saved pace settings (plan state.pace). Mirrors dist/pace-engine.js validatePace.
+    Lives here because the Worker build concatenates server modules; portal.mjs imports it from this file. */
+const PLAN_PACE_KEYS=['hoursPerWeek','termStart','termWeeks','goalDate','format','updatedAt'];
+function planPaceDate(value){if(typeof value!=='string'||!/^20\d{2}-\d{2}-\d{2}$/.test(value))return false;const date=new Date(value+'T00:00:00Z');return Number.isFinite(date.getTime())&&date.toISOString().slice(0,10)===value;}
+/** Returns an error message, or null when the pace settings are absent or valid. */
+export function planPaceError(pace){
+  if(pace===undefined)return null;
+  if(!pace||typeof pace!=='object'||Array.isArray(pace))return 'Pace settings must be an object.';
+  if(Object.keys(pace).some(key=>!PLAN_PACE_KEYS.includes(key)))return 'Pace settings contain an unsupported field.';
+  const {hoursPerWeek,termStart=null,termWeeks=null,goalDate=null,format='term',updatedAt=null}=pace;
+  if(!Number.isInteger(hoursPerWeek)||hoursPerWeek<1||hoursPerWeek>80)return 'Choose between 1 and 80 study hours a week.';
+  if(termStart!==null&&!planPaceDate(termStart))return 'Use a real term start date.';
+  if(termWeeks!==null&&(!Number.isInteger(termWeeks)||termWeeks<1||termWeeks>52))return 'A term must be 1 to 52 weeks long.';
+  if((termStart===null)!==(termWeeks===null))return 'Add both the term start date and the term length, or neither.';
+  if(goalDate!==null&&!planPaceDate(goalDate))return 'Use a real goal date.';
+  if(!['term','self-paced'].includes(format))return 'Choose a term-based or self-paced format.';
+  if(updatedAt!==null&&(!Number.isSafeInteger(updatedAt)||updatedAt<0))return 'The pace update time is invalid.';
+  return null;
+}
 /** Supabase Postgres private storage. Requests retain the verified user's JWT and RLS. */
 const portalPostgresApi=(()=>{
   const PREFIX='/api/portal',MAX_PLANS=10,MAX_STATE_BYTES=524288,MAX_REQUEST_BYTES=528384,MAX_RESPONSE_BYTES=1048576;
@@ -20,7 +39,7 @@ const portalPostgresApi=(()=>{
   async function payload(request){if((request.headers.get('Content-Type')||'').split(';')[0].trim().toLowerCase()!=='application/json')fail(415,'Send application/json.');return object(await boundedJSON(request,MAX_REQUEST_BYTES,true));}
   function validateState(value){
     object(value,'Plan state');if(value.version!==3||!value.profile||typeof value.profile!=='object'||Array.isArray(value.profile)||!Array.isArray(value.learning))fail(400,'Use a current DegreeSteps draft with a profile and original learning records.');
-    if(value.learning.length>2000)fail(400,'A saved plan can include at most 2,000 learning records.');let nodes=0;
+    if(value.learning.length>2000)fail(400,'A saved plan can include at most 2,000 learning records.');const paceError=planPaceError(value.pace);if(paceError)fail(400,paceError);let nodes=0;
     function inspect(item,depth=0){if(depth>30||++nodes>50000)fail(400,'The plan structure is too complex.');if(item===null||typeof item==='boolean'||typeof item==='string')return;if(typeof item==='number'){if(!Number.isFinite(item))fail(400,'Plan numbers must be finite.');return;}if(typeof item!=='object')fail(400,'The plan must contain JSON values.');if(Array.isArray(item)){for(const child of item)inspect(child,depth+1);return;}for(const[key,child]of Object.entries(item)){if(key.length>256||['__proto__','prototype','constructor'].includes(key))fail(400,'The plan contains an unsupported field.');inspect(child,depth+1);}}
     inspect(value);if(new TextEncoder().encode(JSON.stringify(value)).byteLength>MAX_STATE_BYTES)fail(413,'This plan is larger than 512 KB. Keep a private backup and reduce its size before saving to your account.');
     text(value.profile.school||value.profile.schoolChoice||'','School',0,120);text(value.profile.degree||'','Degree',0,200);return value;
