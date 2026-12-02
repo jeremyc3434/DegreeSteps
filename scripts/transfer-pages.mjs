@@ -1,6 +1,7 @@
 /* Public "where does this course count?" pages, generated from the same source-backed plans the planner uses.
  * Only published receiving-school equivalencies in plans a student can open are listed; nothing is inferred from titles. */
 import {readFile,readdir,unlink,rmdir} from 'node:fs/promises';
+import {pickTitle,pickDescription} from './seo-copy.mjs';
 import {resolve} from 'node:path';
 import {icon} from './public-visuals.mjs';
 import {createRequire} from 'node:module';
@@ -65,6 +66,23 @@ export async function loadTransferCourses(dist,{publicPlans=[]}={}){
 
 const plural=(n,word)=>n+' '+word+(n===1?'':'s');
 const andList=items=>items.length<3?items.join(' and '):items.slice(0,-1).join(', ')+' and '+items[items.length-1];
+export function transferSeoTitle(course,taken){
+  const full=course.provider+' '+course.title;
+  return pickTitle([full+': where it counts',full+' transfer credit',course.title+' transfer credit ('+course.provider+')',course.title+': where it counts',course.title+' transfer credit',full,course.title,course.provider+' '+course.code+': where it counts',course.provider+' '+course.code],taken);
+}
+export function transferSeoDescription(course,taken){
+  const first='Which degree plans list '+course.provider+' '+course.title+' ('+course.code+')? ';
+  const schools=course.schools.length>2?plural(course.schools.length,'school'):andList(course.schools);
+  const tail='the requirement it fills and the source.';
+  const plans=plural(course.plans,'researched plan');
+  return pickDescription([
+    first+'See '+plans+' at '+andList(course.schools)+', '+tail,
+    first+'See '+plans+' at '+schools+', '+tail,
+    'See where '+course.provider+' '+course.title+' counts: '+plans+' at '+schools+', with '+tail,
+    course.provider+' '+course.title+' is listed in '+plans+' at '+schools+', with '+tail,
+    course.provider+' '+course.title+' is listed in '+plans+', with '+tail
+  ],taken);
+}
 export function transferDescription(course){return 'See where '+course.provider+' '+course.title+' ('+course.code+') is listed in a school’s published transfer guidance: '+plural(course.plans,'researched degree plan')+' at '+andList(course.schools)+', with the requirement it fills and the source.';}
 
 /** The shared course list on a transfer page: without JavaScript a link to save the course in My courses;
