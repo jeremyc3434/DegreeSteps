@@ -40,6 +40,8 @@ export function importNational({check=false}={}){
   if(codedValue(icDict,c,'LEVEL3')===true||!ic.has(h.UNITID)&&(h.HDEGOFR1==='40'||h.ICLEVEL==='2'))levels.push('associate');
   if(codedValue(icDict,c,'LEVEL5')===true||!ic.has(h.UNITID)&&(h.HDEGOFR1==='30'||h.INSTCAT==='2'&&h.UGOFFER==='1'))levels.push('bachelor');
   if(['LEVEL7','LEVEL17','LEVEL18','LEVEL19'].some(f=>codedValue(icDict,c,f)===true)||!ic.has(h.UNITID)&&h.GROFFER==='1')levels.push('graduate');
+  // Doctorate is a separate cohort (2026-12-01): IC2025 doctor's-degree award levels, or the HD highest-degree code when IC is absent. It never replaces graduate.
+  if(['LEVEL17','LEVEL18','LEVEL19'].some(f=>codedValue(icDict,c,f)===true)||!ic.has(h.UNITID)&&['11','12','13','14'].includes(h.HDEGOFR1))levels.push('doctorate');
   if(!levels.length)throw Error(`Degree level unresolved for ${h.UNITID}`);
   const sourceIds=['nces-hd2025',...(ic.has(h.UNITID)?['nces-ic2025']:[]),...(cost.has(h.UNITID)?['nces-cost1-2024']:[])],modalities=[],programScopes=[];
   const delivery={undergraduate:{courses:codedValue(icDict,c,'DSTNUGC'),programs:codedValue(icDict,c,'DSTNUGP'),none:codedValue(icDict,c,'DSTNUGN')},graduate:{courses:codedValue(icDict,c,'DSTNGC'),programs:codedValue(icDict,c,'DSTNGP'),none:codedValue(icDict,c,'DSTNGN')},exclusivelyDistance:codedValue(icDict,c,'DISTNCED'),sourceIds:ic.has(h.UNITID)?['nces-ic2025']:[]};
