@@ -578,6 +578,54 @@
       "capture": "content/source-captures/3492e9e3424e0ea7.txt",
       "sha256": "3492e9e3424e0ea7c2c055e862d95106911d455a0349547f0096b888eea87415",
       "recheckBy": "2027-06-02"
+    },
+    {
+      "id": "umass-global-page-edd",
+      "school": "University of Massachusetts Global",
+      "sourceType": "school-guide",
+      "title": "UMass Global: Ed.D. in Organizational Leadership program page",
+      "url": "https://www.umassglobal.edu/academic-programs/doctor-education-organizational-leadership",
+      "edition": "Program page captured 2026-12-02",
+      "accessedOn": "2026-12-02",
+      "capture": "content/source-captures/b5f03d11ff24e460.txt",
+      "sha256": "b5f03d11ff24e46056876b199daadda7828e1ae337e693717526a6f6acf867da",
+      "recheckBy": "2027-06-02"
+    },
+    {
+      "id": "umass-global-tuition",
+      "school": "University of Massachusetts Global",
+      "sourceType": "policy-page",
+      "title": "UMass Global: Tuition costs and payment options",
+      "url": "https://www.umassglobal.edu/tuition-and-aid/tuition",
+      "edition": "Tuition page captured 2026-12-02",
+      "accessedOn": "2026-12-02",
+      "capture": "content/source-captures/f2e4b7277b902a48.txt",
+      "sha256": "f2e4b7277b902a4818b2f26d67ff0ac9cf925ee8895d83f5889e51829a946d88",
+      "recheckBy": "2027-06-02"
+    },
+    {
+      "id": "baker-page-dba",
+      "school": "Baker College",
+      "sourceType": "school-guide",
+      "title": "Baker College: Online Doctor of Business Administration (DBA) program page",
+      "url": "https://www.baker.edu/academics/graduate-studies/college-of-business/business-administration-dba/",
+      "edition": "Program page captured 2026-12-02",
+      "accessedOn": "2026-12-02",
+      "capture": "content/source-captures/32609a091710285a.txt",
+      "sha256": "32609a091710285ae1a3e9cc284659f1ceeae184d5ccfd09ce029ec36f37a6af",
+      "recheckBy": "2027-06-02"
+    },
+    {
+      "id": "baker-tuition",
+      "school": "Baker College",
+      "sourceType": "policy-page",
+      "title": "Baker College: Tuition and fees",
+      "url": "https://www.baker.edu/affordability/tuition/",
+      "edition": "Tuition page captured 2026-12-02",
+      "accessedOn": "2026-12-02",
+      "capture": "content/source-captures/a933b57a13e35728.txt",
+      "sha256": "a933b57a13e3572852d77a2a4f0205a7bc59848c902c348af3fd503098a5fc08",
+      "recheckBy": "2027-06-02"
     }
   ],
   "programs": [
@@ -5270,9 +5318,351 @@
           "months": 36,
           "basis": "published-minimum",
           "label": "Fastest documented (3 years)",
-          "note": "Concordia’s “possible in 3 years” with continuous enrollment. Tuition only: 61 credits at $615; other university fees were not researched. There is no default pace."
+          "note": "Concordia’s “possible in 3 years” with continuous enrollment. Tuition only: 61 credits at $615; other university fees were not researched. There is no default pace.",
+          "tuitionOnly": true
         }
       ]
+    },
+    {
+      "id": "umass-global-edd-organizational-leadership",
+      "school": "University of Massachusetts Global",
+      "unitId": 262086,
+      "title": "Doctor of Education (EdD) in Organizational Leadership",
+      "degree": "EdD",
+      "field": "education",
+      "modalities": [
+        "online"
+      ],
+      "format": "cohort",
+      "programUrl": "https://www.umassglobal.edu/academic-programs/doctor-education-organizational-leadership",
+      "catalogUrl": "https://www.umassglobal.edu/tuition-and-aid/tuition",
+      "summary": "Online, instructor-led cohort EdD of 57 credits at $1,140 a credit, with the research and dissertation embedded in the coursework so you can finish in two years. UMass Global lets students with a master’s degree transfer up to 12 credits. Tuition only: UMass Global says its calculator excludes textbooks and university fees.",
+      "facts": {
+        "credits": {
+          "state": "published",
+          "value": 57,
+          "unit": "semester",
+          "label": "57 credits.",
+          "evidence": [
+            {
+              "sourceId": "umass-global-page-edd",
+              "quote": "57 Credits"
+            }
+          ]
+        },
+        "transfer": {
+          "state": "published",
+          "value": 12,
+          "unit": "semester",
+          "label": "Up to 12 credits for students with a master’s degree and/or an active CA Clear Administrative Services Credential, case by case at UMass Global’s discretion. The estimates assume none.",
+          "evidence": [
+            {
+              "sourceId": "umass-global-page-edd",
+              "quote": "Students with a master's degree and/or an active CA Clear Administrative Services Credential (CASC) can transfer up to 12 credits toward the Ed.D. in Organizational Leadership."
+            },
+            {
+              "sourceId": "umass-global-page-edd",
+              "quote": "UMass Global cannot guarantee the transfer of credits."
+            }
+          ]
+        },
+        "session": {
+          "state": "published",
+          "label": "Three starts a year (Fall 1, Spring 1, Summer 1), with courses in sessions (Fall I and II, Spring I and II, Summer I and II).",
+          "evidence": [
+            {
+              "sourceId": "umass-global-page-edd",
+              "quote": "Start your online Ed.D. in Organizational Leadership three times a year: Fall 1, Spring 1, or Summer 1."
+            }
+          ]
+        },
+        "concurrentCourses": {
+          "state": "published",
+          "value": 2,
+          "label": "Two courses in each session on UMass Global’s two-year timeline.",
+          "evidence": [
+            {
+              "sourceId": "umass-global-page-edd",
+              "quote": "This timeframe assumes the student will take two courses in each session"
+            }
+          ]
+        },
+        "residency": {
+          "state": "not-found",
+          "label": "The program page describes the Ed.D. as online and instructor-led and lists no residency requirement.",
+          "evidence": [
+            {
+              "sourceId": "umass-global-page-edd",
+              "quote": "Online: Instructor-Led"
+            }
+          ]
+        },
+        "dissertation": {
+          "state": "published",
+          "label": "Research and dissertation are embedded in the coursework, so the dissertation can be finished within the two years.",
+          "evidence": [
+            {
+              "sourceId": "umass-global-page-edd",
+              "quote": "We’ve embedded your research and dissertation into your coursework, so you can complete your doctoral dissertation in two years."
+            }
+          ]
+        },
+        "minimumTime": {
+          "state": "not-found",
+          "label": "No minimum time is published apart from the two-year design pace.",
+          "evidence": []
+        },
+        "typicalTime": {
+          "state": "published",
+          "monthsLow": 24,
+          "monthsHigh": 24,
+          "label": "Two years (24 months), UMass Global’s designed pace. It assumes two courses in each session. UMass Global says most institutions take three to four years for this doctorate. This is the school’s plan, not a report of what graduates actually took.",
+          "evidence": [
+            {
+              "sourceId": "umass-global-page-edd",
+              "quote": "Earn Your Ed.D. in Just Two Years"
+            },
+            {
+              "sourceId": "umass-global-page-edd",
+              "quote": "This timeframe assumes the student will take two courses in each session"
+            }
+          ]
+        },
+        "maximumTime": {
+          "state": "not-found",
+          "label": "The program page does not state a maximum time to finish.",
+          "evidence": []
+        },
+        "continuationFees": {
+          "state": "not-found",
+          "label": "No separate dissertation continuation fee is listed on the pages reviewed.",
+          "evidence": []
+        },
+        "tuition": {
+          "state": "published",
+          "model": "per-credit",
+          "amount": 1140,
+          "period": "credit",
+          "year": "2026-27 (page captured Dec. 2, 2026)",
+          "label": "$1,140 per credit. UMass Global says its time-and-cost calculator does not include textbooks or university fees, which were not researched.",
+          "evidence": [
+            {
+              "sourceId": "umass-global-page-edd",
+              "quote": "$1140/Credit"
+            },
+            {
+              "sourceId": "umass-global-tuition",
+              "quote": "Doctorate of Education $1,140"
+            }
+          ]
+        },
+        "fees": {
+          "state": "not-researched",
+          "items": []
+        },
+        "selfPaced": {
+          "state": "not-researched",
+          "label": "Not researched yet.",
+          "evidence": []
+        },
+        "admission": {
+          "state": "published",
+          "label": "A master’s degree with a minimum GPA of 2.75, a resume showing leadership experience, and other documents.",
+          "evidence": [
+            {
+              "sourceId": "umass-global-page-edd",
+              "quote": "Transcripts documenting successful attainment of a master's degree with a minimum GPA of 2.75"
+            }
+          ]
+        }
+      },
+      "paceScenarios": [
+        {
+          "months": 24,
+          "basis": "published-typical-low",
+          "label": "Two-year design pace (24 months)",
+          "note": "UMass Global’s embedded-dissertation timeline of two courses per session. Tuition only: 57 credits at $1,140; textbooks and university fees were not researched.",
+          "tuitionOnly": true
+        }
+      ],
+      "realisticDefault": {
+        "monthsLow": 24,
+        "monthsHigh": 24,
+        "basis": "published-typical",
+        "note": "UMass Global publishes a two-year designed pace and no graduate completion data, so that is the default. It is the school’s plan, not a graduate report.",
+        "reportedOn": "2026-12-02"
+      }
+    },
+    {
+      "id": "baker-dba",
+      "school": "Baker College",
+      "unitId": 168847,
+      "title": "Doctor of Business Administration (DBA)",
+      "degree": "DBA",
+      "field": "business",
+      "modalities": [
+        "online"
+      ],
+      "format": "scheduled",
+      "programUrl": "https://www.baker.edu/academics/graduate-studies/college-of-business/business-administration-dba/",
+      "catalogUrl": "https://www.baker.edu/affordability/tuition/",
+      "summary": "Online DBA of 52 credit hours at $750 a credit with a dissertation or capstone track, taking one course at a time over about three years. Baker also charges a $375 technology fee each semester; it does not say how many semesters the three years contain, so the total here is tuition only.",
+      "facts": {
+        "credits": {
+          "state": "published",
+          "value": 52,
+          "unit": "semester",
+          "label": "52 credit hours.",
+          "evidence": [
+            {
+              "sourceId": "baker-page-dba",
+              "quote": "The Baker College Doctorate of Business Administration is a 3-year program consisting of 52 credit hours."
+            }
+          ]
+        },
+        "transfer": {
+          "state": "published",
+          "value": 9,
+          "unit": "semester",
+          "label": "Up to 9 master’s-level credits into the Capstone Project Track from a business-related master’s degree. The estimates assume none.",
+          "evidence": [
+            {
+              "sourceId": "baker-page-dba",
+              "quote": "may transfer up to 9 master’s-level credits into the DBA Capstone Project Track or the DBA-ABD Capstone Project Track, subject to credit review."
+            }
+          ]
+        },
+        "session": {
+          "state": "published",
+          "weeks": 8,
+          "label": "8-week semesters online, taking one course at a time.",
+          "evidence": [
+            {
+              "sourceId": "baker-page-dba",
+              "quote": "100% online, this format offers flexible scheduling with 8-week semesters"
+            },
+            {
+              "sourceId": "baker-page-dba",
+              "quote": "taking one course at a time"
+            }
+          ]
+        },
+        "concurrentCourses": {
+          "state": "published",
+          "value": 1,
+          "label": "One course at a time.",
+          "evidence": [
+            {
+              "sourceId": "baker-page-dba",
+              "quote": "taking one course at a time"
+            }
+          ]
+        },
+        "residency": {
+          "state": "not-found",
+          "label": "The program page describes the DBA as 100% online and mentions no residency requirement.",
+          "evidence": [
+            {
+              "sourceId": "baker-page-dba",
+              "quote": "Complete the entire DBA degree online in just three years"
+            }
+          ]
+        },
+        "dissertation": {
+          "state": "published",
+          "label": "Two tracks: a Dissertation Track (original research, completed in a series of courses) or a Capstone Project Track (a substantial applied capstone).",
+          "evidence": [
+            {
+              "sourceId": "baker-page-dba",
+              "quote": "Students who choose the dissertation track will complete their dissertations in a series of courses."
+            },
+            {
+              "sourceId": "baker-page-dba",
+              "quote": "Students who choose the capstone project track will have the opportunity to choose a concentration and complete their projects in another series of courses."
+            }
+          ]
+        },
+        "minimumTime": {
+          "state": "not-found",
+          "label": "No minimum time is published; Baker lists three years on average.",
+          "evidence": []
+        },
+        "typicalTime": {
+          "state": "published",
+          "monthsLow": 36,
+          "monthsHigh": 36,
+          "label": "About three years on average, taking one course at a time. Baker’s page lists “3 Years (Avg.)”. This is the school’s stated average, not a graduate report.",
+          "evidence": [
+            {
+              "sourceId": "baker-page-dba",
+              "quote": "52 Credit Hours 3 Years (Avg.)"
+            },
+            {
+              "sourceId": "baker-page-dba",
+              "quote": "3-Year Completion: Complete the entire DBA degree online in just three years"
+            }
+          ]
+        },
+        "maximumTime": {
+          "state": "not-found",
+          "label": "The program page does not state a maximum time to finish.",
+          "evidence": []
+        },
+        "continuationFees": {
+          "state": "not-found",
+          "label": "No separate dissertation continuation fee is listed on the pages reviewed. Each extra semester adds the $375 graduate technology fee.",
+          "evidence": [
+            {
+              "sourceId": "baker-tuition",
+              "quote": "Graduate Technology Fee (per semester) $375"
+            }
+          ]
+        },
+        "tuition": {
+          "state": "published",
+          "model": "per-credit",
+          "amount": 750,
+          "period": "credit hour",
+          "year": "2026-27 (page captured Dec. 2, 2026)",
+          "label": "$750 per credit hour. Military rate is $500. The $375 graduate technology fee each semester is NOT in the total because Baker does not say how many semesters the three years contain.",
+          "evidence": [
+            {
+              "sourceId": "baker-tuition",
+              "quote": "Doctorate Degree Programs $750"
+            }
+          ]
+        },
+        "fees": {
+          "state": "not-researched",
+          "items": []
+        },
+        "selfPaced": {
+          "state": "not-researched",
+          "label": "Not researched yet.",
+          "evidence": []
+        },
+        "admission": {
+          "state": "not-researched",
+          "label": "Not researched yet.",
+          "evidence": []
+        }
+      },
+      "paceScenarios": [
+        {
+          "months": 36,
+          "basis": "published-typical-low",
+          "label": "About 3 years (36 months)",
+          "note": "Baker’s stated average. Tuition only: 52 credits at $750. The $375 technology fee per semester is extra and the semester count is not published.",
+          "tuitionOnly": true
+        }
+      ],
+      "realisticDefault": {
+        "monthsLow": 36,
+        "monthsHigh": 36,
+        "basis": "published-typical",
+        "note": "Baker lists three years on average, so that is the default. It is the school’s stated average, and the total leaves out the $375 technology fee each semester.",
+        "reportedOn": "2026-12-02"
+      }
     }
   ]
 }
