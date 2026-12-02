@@ -49,7 +49,8 @@ async function boundedBody(response,limit){
  return Buffer.concat(chunks);
 }
 
-export async function checkStagingRelease({publicRoot=resolve(import.meta.dirname,'../outputs/cloudflare/public'),fetchImpl=globalThis.fetch,log=()=>{},attempts=3,timeoutMs=10000,retryDelayMs=2000}={}){
+export async function checkStagingRelease({publicRoot=resolve(import.meta.dirname,'../outputs/cloudflare/public'),fetchImpl=globalThis.fetch,log=()=>{},attempts=3,timeoutMs=10000,retryDelayMs=2000,propagationAttempts=0,propagationDelayMs=5000}={}){
+ if(!Number.isInteger(propagationAttempts)||propagationAttempts<0||propagationAttempts>36||!Number.isInteger(propagationDelayMs)||propagationDelayMs<0||propagationDelayMs>10000)throw fail('invalid-check-bounds');
  if(!Number.isInteger(attempts)||attempts<1||attempts>3||!Number.isInteger(timeoutMs)||timeoutMs<1||timeoutMs>30000||!Number.isInteger(retryDelayMs)||retryDelayMs<0||retryDelayMs>5000)throw fail('invalid-check-bounds');
  // Complete the local preflight before any hosted request. Optional editorial
  // routes are checked whenever their built assets belong to this release.
@@ -61,7 +62,11 @@ export async function checkStagingRelease({publicRoot=resolve(import.meta.dirnam
  }
  async function verify({route,bytes}){
   const expectedSha256=hash(bytes),limit=Math.max(256*1024,bytes.length+64*1024);
-  for(let attempt=1;attempt<=attempts;attempt++){
+  // A freshly deployed Worker version can take a short while to replace the previous one at every edge location,
+  // so a byte mismatch gets extra, bounded polling before it fails the release (see check-production-release.mjs).
+  let attempt=0,settling=0;
+  for(;;){
+   attempt++;
    const controller=new AbortController();let timer,status=null,sha256=null;
    try{
     const timeout=new Promise((_,reject)=>{timer=setTimeout(()=>{reject(fail('request-timeout'));controller.abort();},timeoutMs);});
@@ -76,8 +81,10 @@ export async function checkStagingRelease({publicRoot=resolve(import.meta.dirnam
     const result=await Promise.race([received,timeout]);log({route,status,sha256,expectedSha256,result:result.index?'sitemap-index':'verified'});return result;
    }catch(error){
     const code=error.code&&/^(?:request-timeout|unexpected-status|staging-privacy-headers|response-too-large|empty-response|robots-disallow-all|release-bytes-mismatch)$/.test(error.code)?error.code:'request-failed';
-    log({route,status,sha256,expectedSha256,result:code});
-    if(attempt===attempts)throw fail(code,{route,status,sha256,expectedSha256});
+    const settle=code==='release-bytes-mismatch'&&settling<propagationAttempts;
+    log({route,status,sha256,expectedSha256,result:settle?'release-bytes-pending':code});
+    if(settle){settling++;clearTimeout(timer);controller.abort();await pause(propagationDelayMs);continue;}
+    if(attempt>=attempts)throw fail(code,{route,status,sha256,expectedSha256});
    }finally{clearTimeout(timer);controller.abort();}
    await pause(retryDelayMs);
   }
@@ -92,6 +99,6 @@ export async function checkStagingRelease({publicRoot=resolve(import.meta.dirnam
  return results;
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
- try{if(process.argv.length!==2)throw fail('unsupported-arguments');await checkStagingRelease({log:entry=>console.log(JSON.stringify(entry))});}
+ try{if(process.argv.length!==2)throw fail('unsupported-arguments');await checkStagingRelease({log:entry=>console.log(JSON.stringify(entry)),propagationAttempts:24,propagationDelayMs:5000});}
  catch(error){console.error(JSON.stringify({route:error.route||null,status:error.status??null,sha256:error.sha256||null,result:error.code||'check-failed'}));process.exitCode=1;}
 }
