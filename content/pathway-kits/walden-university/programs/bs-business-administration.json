@@ -1,0 +1,1990 @@
+{
+  "kind": "pathway-kit-program",
+  "version": 1,
+  "slug": "bs-business-administration",
+  "modelId": "curriculum-walden-university-bs-business-administration",
+  "routeIds": [
+    "walden-university-bs-business-administration"
+  ],
+  "title": "BS in Business Administration",
+  "level": "bachelor",
+  "catalog": "Walden University Catalog 2025-2026 (February 2026)",
+  "totalCredits": 181,
+  "review": {
+    "status": "reviewed",
+    "reviewer": "Grok Bot (research round 2)",
+    "reviewedOn": "2026-12-01"
+  },
+  "policies": {
+    "transferMaxCredits": {
+      "value": 135,
+      "creditSystem": "quarter",
+      "sourceIds": [
+        "walden-handbook-bsba-transfer"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-handbook-bsba-transfer",
+          "text": "A maximum of 135 quarter credits may be transferred."
+        }
+      ]
+    }
+  },
+  "quotes": [
+    {
+      "sourceId": "walden-catalog-2025-26-feb-2026",
+      "text": "181 total quarter credit hours"
+    },
+    {
+      "sourceId": "walden-catalog-2025-26-feb-2026",
+      "text": "General Education courses (46 credits)"
+    },
+    {
+      "sourceId": "walden-catalog-2025-26-feb-2026",
+      "text": "Core Courses (40 credits)"
+    },
+    {
+      "sourceId": "walden-catalog-2025-26-feb-2026",
+      "text": "Electives (90 credits)"
+    },
+    {
+      "sourceId": "walden-catalog-2025-26-feb-2026",
+      "text": "A minimum of 60 quarter credits must be completed at the 3000 or 4000 level in order to meet program requirements."
+    },
+    {
+      "sourceId": "walden-oda-sophia-list",
+      "text": "Please use the course list here on this Office of Degree Acceleration webpage for the official list of courses that will transfer."
+    },
+    {
+      "sourceId": "walden-oda-alternative-credit-sign-up",
+      "text": "Only the equivalent courses listed on the Office of Degree Acceleration website should be used when determining which alternative credit courses to take."
+    },
+    {
+      "sourceId": "walden-oda-alternative-credit-sign-up",
+      "text": "Your advisor or coach will confirm the exact course name at Straighterline or Sophia and the Equivalent Walden Course Name."
+    },
+    {
+      "sourceId": "walden-oda-alternative-credit-sign-up",
+      "text": "Submit a request with the alternative credit course provider for an official transcript to be sent to electronictranscripts@mail.waldenu.edu."
+    },
+    {
+      "sourceId": "walden-catalog-web-bsba",
+      "text": "Business courses (40 credits)"
+    }
+  ],
+  "modelFields": {
+    "catalogYear": "2025-2026",
+    "catalogIdentity": {
+      "kind": "reviewed-current-catalog",
+      "label": "Walden University Catalog 2025-2026 (February 2026)",
+      "sourceUrl": "https://academics.waldenu.edu/ld.php?content_id=84025776",
+      "checkedOn": "2026-12-01"
+    },
+    "defaultProviders": [
+      "Sophia"
+    ],
+    "institutionMinCredits": 45,
+    "upperMinCredits": 60,
+    "majorMinInstitutionCredits": 0,
+    "upperGroupMinimums": [
+      {
+        "groups": [
+          "electives",
+          "electives-upper"
+        ],
+        "credits": 35
+      }
+    ],
+    "policyEvidence": {
+      "externalMaxCredits": {
+        "value": 135,
+        "creditSystem": "quarter",
+        "sourceIds": [
+          "walden-handbook-bsba-transfer",
+          "walden-handbook-transfer-maximum"
+        ],
+        "quotes": [
+          {
+            "sourceId": "walden-handbook-bsba-transfer",
+            "text": "A maximum of 135 quarter credits may be transferred."
+          },
+          {
+            "sourceId": "walden-handbook-transfer-maximum",
+            "text": "Undergraduate Students : A maximum of 135 quarter credits may be transferred into a Walden program."
+          }
+        ],
+        "scope": "Up to 135 of 181 quarter credits in transfer (Virginia residents: at least 55 credits at Walden)."
+      },
+      "institutionMinCredits": {
+        "value": 45,
+        "creditSystem": "quarter",
+        "sourceIds": [
+          "walden-handbook-bsba-transfer"
+        ],
+        "quotes": [
+          {
+            "sourceId": "walden-handbook-bsba-transfer",
+            "text": "Students must earn at least 45 credits at Walden."
+          }
+        ],
+        "scope": "At least 45 quarter credits at Walden."
+      },
+      "upperMinCredits": {
+        "value": 60,
+        "creditSystem": "quarter",
+        "sourceIds": [
+          "walden-catalog-2025-26-feb-2026"
+        ],
+        "quotes": [
+          {
+            "sourceId": "walden-catalog-2025-26-feb-2026",
+            "text": "A minimum of 60 quarter credits must be completed at the 3000 or 4000 level in order to meet program requirements."
+          },
+          {
+            "sourceId": "walden-catalog-2025-26-feb-2026",
+            "text": "At least 35 credits must be at the 3000 level or higher."
+          }
+        ],
+        "scope": "60 quarter credits at the 3000/4000 level, including at least 35 elective credits. Sophia credit is not counted toward them in this plan."
+      },
+      "alternativeMaxCredits": {
+        "value": null,
+        "status": "no-separate-limit-published",
+        "sourceIds": [
+          "walden-oda-alternative-credit-sign-up",
+          "walden-handbook-bsba-transfer"
+        ],
+        "quotes": [
+          {
+            "sourceId": "walden-oda-alternative-credit-sign-up",
+            "text": "Please note: the maximum allowable transfer of credit into an undergraduate program is 135 quarter credits."
+          },
+          {
+            "sourceId": "walden-handbook-bsba-transfer",
+            "text": "A maximum of 135 quarter credits may be transferred."
+          }
+        ],
+        "checkedOn": "2026-12-01",
+        "scope": "Walden’s alternative-credit sign-up page applies the same 135-quarter-credit undergraduate maximum; no separate limit for Sophia or other alternative credit is published for this program."
+      }
+    },
+    "pricing": {
+      "model": "per-credit",
+      "amount": 360,
+      "period": "quarter credit",
+      "currency": "USD",
+      "fees": [
+        {
+          "id": "program-fee",
+          "label": "Program fee",
+          "amount": 185,
+          "per": "quarter",
+          "currency": "USD"
+        }
+      ],
+      "sourceIds": [
+        "walden-bsba-program-page-tuition"
+      ],
+      "sourceUrl": "https://www.waldenu.edu/online-bachelors-programs/bs-in-business-administration",
+      "checkedOn": "2026-12-01",
+      "quotes": [
+        {
+          "sourceId": "walden-bsba-program-page-tuition",
+          "text": "Tuition 181 quarter credit hours $360 per quarter hour $65,160"
+        },
+        {
+          "sourceId": "walden-bsba-program-page-tuition",
+          "text": "Program Fee Per quarter $185 $2,960"
+        },
+        {
+          "sourceId": "walden-bsba-program-page-tuition",
+          "text": "Books and materials are not included and may cost up to an additional $5,500."
+        }
+      ],
+      "notes": [
+        "$360 per quarter credit hour is the published course-based tuition, plus a $185 program fee each quarter. The page also lists $370 per quarter hour and a $190 program fee effective 3/1/2027.",
+        "The Believe & Achieve Scholarship and other awards are not applied."
+      ],
+      "exclusions": [
+        "Books and materials (Walden: “may cost up to an additional $5,500”) are not included.",
+        "Outside-provider subscriptions are estimated separately."
+      ]
+    },
+    "policySourceIds": [
+      "walden-catalog-2025-26-feb-2026",
+      "walden-handbook-bsba-transfer",
+      "walden-handbook-transfer-maximum",
+      "walden-oda-alternative-credit-sign-up"
+    ],
+    "coverage": "complete",
+    "completeExecutablePathway": false,
+    "coverageLabel": "Complete 181-quarter-credit BS in Business Administration (course-based) ledger from the Walden 2025-2026 catalog (February 2026), with outside options only from Walden’s Office of Degree Acceleration Sophia list.",
+    "curriculumSections": [
+      {
+        "id": "general-education",
+        "title": "General Education Courses (46 credits)",
+        "parentId": "general",
+        "requirementIds": [
+          "hmnt-1001",
+          "gen-communication",
+          "gen-math-science",
+          "gen-social-science",
+          "gen-additional-1",
+          "gen-additional-2",
+          "gen-additional-3",
+          "gen-additional-4",
+          "gen-additional-5"
+        ],
+        "sourceId": "walden-catalog-2025-26-feb-2026"
+      },
+      {
+        "id": "core",
+        "title": "Core Courses (40 credits)",
+        "parentId": "major",
+        "requirementIds": [
+          "busi-1015",
+          "busi-2001",
+          "busi-3010",
+          "dsci-2010",
+          "econ-1002",
+          "fnce-3001",
+          "hrmg-3001",
+          "mrkt-3001"
+        ],
+        "sourceId": "walden-catalog-2025-26-feb-2026"
+      },
+      {
+        "id": "electives",
+        "title": "Electives (90 credits)",
+        "parentId": "elective",
+        "requirementIds": [
+          "electives-upper-1",
+          "electives-upper-2",
+          "electives-upper-3",
+          "electives-upper-4",
+          "electives-upper-5",
+          "electives-upper-6",
+          "electives-upper-7",
+          "electives-1",
+          "electives-2",
+          "electives-3",
+          "electives-4",
+          "electives-5",
+          "electives-6",
+          "electives-7",
+          "electives-8",
+          "electives-9",
+          "electives-10",
+          "electives-11"
+        ],
+        "sourceId": "walden-catalog-2025-26-feb-2026"
+      },
+      {
+        "id": "capstone-course",
+        "title": "Capstone Course (5 credits)",
+        "parentId": "major",
+        "requirementIds": [
+          "busi-4925"
+        ],
+        "sourceId": "walden-catalog-2025-26-feb-2026"
+      }
+    ],
+    "rulesNotes": [
+      "Credit units are quarter credits throughout (Walden: 1 semester credit equals 1.5 quarter credits). Walden’s Sophia list awards 5 quarter credits for a course it equates to a 5-credit Walden course and 4.5 for “Lower Level Elective Only” rows, which this plan does not use.",
+      "Outside options come only from Walden’s Office of Degree Acceleration Sophia list, which Walden calls “the official list of courses that will transfer”. Rows marked “For TEMPO-based students only” are not used in this course-based plan.",
+      "Walden asks students to confirm each course with their Student Success Advisor before signing up and to send an official Sophia transcript to electronictranscripts@mail.waldenu.edu.",
+      "Sophia credit is not counted toward Walden’s 60 upper-level (3000/4000) credits in this plan, even where Walden’s list names a 3000-level course; ask Walden’s Office of Degree Acceleration whether it counts.",
+      "General-education category credit from Sophia is applied only to general-education requirements here, not reused as elective credit; ask Walden whether extra general-education credit can count as electives.",
+      "Virginia residents must complete at least 55 credits through Walden (not modeled).",
+      "Cost is an estimate: $360 per quarter credit plus the $185 quarterly program fee (rates on the program page; $370 and $190 from 3/1/2027), before scholarships. Books are not included."
+    ],
+    "unresolved": [],
+    "policyReview": [
+      {
+        "field": "alternativeMaxCredits",
+        "status": "resolved",
+        "resolution": "no-separate-limit-published",
+        "sourceIds": [
+          "walden-oda-alternative-credit-sign-up",
+          "walden-handbook-bsba-transfer"
+        ],
+        "quotes": [
+          {
+            "sourceId": "walden-oda-alternative-credit-sign-up",
+            "text": "Please note: the maximum allowable transfer of credit into an undergraduate program is 135 quarter credits."
+          },
+          {
+            "sourceId": "walden-handbook-bsba-transfer",
+            "text": "A maximum of 135 quarter credits may be transferred."
+          }
+        ],
+        "checkedOn": "2026-12-01",
+        "message": "Walden publishes one undergraduate transfer maximum, “135 quarter credits”, which its alternative-credit page applies to Sophia and other providers. No separate alternative-credit limit is published for this program."
+      }
+    ]
+  },
+  "requirements": [
+    {
+      "category": "general",
+      "group": "general-education",
+      "upper": false,
+      "institutionalOnly": true,
+      "id": "hmnt-1001",
+      "code": "HMNT 1001",
+      "title": "Living and Learning in the Technological World (or HMNT 1002 Thriving in a Technological World)",
+      "credits": 6,
+      "subgroup": "humanities",
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026",
+        "walden-handbook-bsba-transfer"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "(Minimum of one course; HMNT 1001 or HMNT 1002 is required)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "HMNT 1001 - Living and Learning in the Technological World (6 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "HMNT 1002 - Thriving in a Technological World (6 credits)"
+        },
+        {
+          "sourceId": "walden-handbook-bsba-transfer",
+          "text": "No transfer credit is accepted for : HMNT 1001, HMNT 1002, BUSI 4900, and BUSI 4925."
+        }
+      ],
+      "notes": "Required Humanities course (HMNT 1001 or HMNT 1002, 6 quarter credits). Walden accepts no transfer credit for it, so it is taken at Walden; it also meets the Humanities minimum."
+    },
+    {
+      "category": "general",
+      "group": "general-education",
+      "upper": false,
+      "institutionalOnly": false,
+      "id": "gen-communication",
+      "title": "Written and Oral Communications (general education)",
+      "credits": 5,
+      "subgroup": "communication",
+      "areaRequirement": true,
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026",
+        "walden-oda-sophia-list"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "Written and Oral Communications (Minimum of one course)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "COMM 1010 - Introduction to Communication* (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "COMM 2002 - Fundamentals of Public Speaking* (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "ENGL 1010 - Writing With Confidence and Purpose* (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "ENGL 2002C - Professional Writing for Successful Communication* (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "COMM 1010",
+          "title": "Introduction to Communication",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-2025-26-feb-2026"
+          ]
+        },
+        {
+          "code": "COMM 2002",
+          "title": "Fundamentals of Public Speaking",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-2025-26-feb-2026"
+          ]
+        },
+        {
+          "code": "ENGL 1010",
+          "title": "Writing With Confidence and Purpose",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-2025-26-feb-2026"
+          ]
+        },
+        {
+          "code": "ENGL 2002C",
+          "title": "Professional Writing for Successful Communication",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-2025-26-feb-2026"
+          ]
+        }
+      ],
+      "notes": "At least one Written and Oral Communications course."
+    },
+    {
+      "category": "general",
+      "group": "general-education",
+      "upper": false,
+      "institutionalOnly": false,
+      "id": "gen-math-science",
+      "title": "Mathematics/Natural Sciences (general education)",
+      "credits": 5,
+      "subgroup": "mathematics-natural-sciences",
+      "areaRequirement": true,
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026",
+        "walden-oda-sophia-list"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "Mathematics/Natural Sciences (Minimum of one course)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "MATH 1030 - College Math* (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "MATH 1040 - College Algebra Concepts* (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "BIOL 1001 - Introduction to Biology* (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "NASC 1001S - Environmental Science* (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "MATH 1030",
+          "title": "College Math",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-2025-26-feb-2026"
+          ]
+        },
+        {
+          "code": "MATH 1040",
+          "title": "College Algebra Concepts",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-2025-26-feb-2026"
+          ]
+        },
+        {
+          "code": "BIOL 1001",
+          "title": "Introduction to Biology",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-2025-26-feb-2026"
+          ]
+        },
+        {
+          "code": "NASC 1001S",
+          "title": "Environmental Science",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-2025-26-feb-2026"
+          ]
+        }
+      ],
+      "notes": "At least one Mathematics/Natural Sciences course."
+    },
+    {
+      "category": "general",
+      "group": "general-education",
+      "upper": false,
+      "institutionalOnly": false,
+      "id": "gen-social-science",
+      "title": "Social Sciences (general education)",
+      "credits": 5,
+      "subgroup": "social-sciences",
+      "areaRequirement": true,
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026",
+        "walden-oda-sophia-list"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "Social Sciences (Minimum of one course)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "PSYC 1001 - Introduction to Psychology* (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "SOCI 1001S - Introduction to Sociology* (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "POLI 1001S - American Government and Politics* (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "GEOG 1001 - World Regional Geography* (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "PSYC 1001",
+          "title": "Introduction to Psychology",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-2025-26-feb-2026"
+          ]
+        },
+        {
+          "code": "SOCI 1001S",
+          "title": "Introduction to Sociology",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-2025-26-feb-2026"
+          ]
+        },
+        {
+          "code": "POLI 1001S",
+          "title": "American Government and Politics",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-2025-26-feb-2026"
+          ]
+        },
+        {
+          "code": "GEOG 1001",
+          "title": "World Regional Geography",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-2025-26-feb-2026"
+          ]
+        }
+      ],
+      "notes": "At least one Social Sciences course."
+    },
+    {
+      "category": "general",
+      "group": "general-education",
+      "upper": false,
+      "institutionalOnly": false,
+      "id": "gen-additional-1",
+      "title": "Additional general education (any area) · course 1 of 5",
+      "credits": 5,
+      "subgroup": "additional-general-education",
+      "selectionRequired": true,
+      "allocationOf": "gen-additional",
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026",
+        "walden-oda-sophia-list"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "General Education courses (46 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "(Minimum of 45 credits total, see individual program requirements)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "HMNT 1050C - Humanities Through the Arts* (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "PHSC 1001C - Earth Science* (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "HMNT 1050C",
+          "title": "Humanities Through the Arts",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-2025-26-feb-2026"
+          ]
+        },
+        {
+          "code": "PHSC 1001C",
+          "title": "Earth Science",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-2025-26-feb-2026"
+          ]
+        }
+      ],
+      "notes": "The program requires 46 general-education credits: HMNT 1001/1002 (6) plus one course in each required area (15) leaves 25 credits (five 5-credit courses) in any general-education area."
+    },
+    {
+      "category": "general",
+      "group": "general-education",
+      "upper": false,
+      "institutionalOnly": false,
+      "id": "gen-additional-2",
+      "title": "Additional general education (any area) · course 2 of 5",
+      "credits": 5,
+      "subgroup": "additional-general-education",
+      "selectionRequired": true,
+      "allocationOf": "gen-additional",
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026",
+        "walden-oda-sophia-list"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "General Education courses (46 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "(Minimum of 45 credits total, see individual program requirements)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "PHIL 1001S - Introduction to Philosophy* (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "PHIL 1001S",
+          "title": "Introduction to Philosophy",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-2025-26-feb-2026"
+          ]
+        }
+      ],
+      "notes": "The program requires 46 general-education credits: HMNT 1001/1002 (6) plus one course in each required area (15) leaves 25 credits (five 5-credit courses) in any general-education area."
+    },
+    {
+      "category": "general",
+      "group": "general-education",
+      "upper": false,
+      "institutionalOnly": false,
+      "id": "gen-additional-3",
+      "title": "Additional general education (any area) · course 3 of 5",
+      "credits": 5,
+      "subgroup": "additional-general-education",
+      "selectionRequired": true,
+      "allocationOf": "gen-additional",
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026",
+        "walden-oda-sophia-list"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "General Education courses (46 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "(Minimum of 45 credits total, see individual program requirements)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "RELG 2001C - World Religions* (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "RELG 2001C",
+          "title": "World Religions",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-2025-26-feb-2026"
+          ]
+        }
+      ],
+      "notes": "The program requires 46 general-education credits: HMNT 1001/1002 (6) plus one course in each required area (15) leaves 25 credits (five 5-credit courses) in any general-education area."
+    },
+    {
+      "category": "general",
+      "group": "general-education",
+      "upper": false,
+      "institutionalOnly": false,
+      "id": "gen-additional-4",
+      "title": "Additional general education (any area) · course 4 of 5",
+      "credits": 5,
+      "subgroup": "additional-general-education",
+      "selectionRequired": true,
+      "allocationOf": "gen-additional",
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026",
+        "walden-oda-sophia-list"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "General Education courses (46 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "(Minimum of 45 credits total, see individual program requirements)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "HIST 2005 - World History 1900–1945* (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "HIST 2005",
+          "title": "World History 1900–1945",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-2025-26-feb-2026"
+          ]
+        }
+      ],
+      "notes": "The program requires 46 general-education credits: HMNT 1001/1002 (6) plus one course in each required area (15) leaves 25 credits (five 5-credit courses) in any general-education area."
+    },
+    {
+      "category": "general",
+      "group": "general-education",
+      "upper": false,
+      "institutionalOnly": false,
+      "id": "gen-additional-5",
+      "title": "Additional general education (any area) · course 5 of 5",
+      "credits": 5,
+      "subgroup": "additional-general-education",
+      "selectionRequired": true,
+      "allocationOf": "gen-additional",
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026",
+        "walden-oda-sophia-list"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "General Education courses (46 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "(Minimum of 45 credits total, see individual program requirements)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "COMM 1008 - Interpersonal Communication for Personal and Professional Success* (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "COMM 1008",
+          "title": "Interpersonal Communication for Personal and Professional Success",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-2025-26-feb-2026"
+          ]
+        }
+      ],
+      "notes": "The program requires 46 general-education credits: HMNT 1001/1002 (6) plus one course in each required area (15) leaves 25 credits (five 5-credit courses) in any general-education area."
+    },
+    {
+      "id": "busi-1015",
+      "code": "BUSI 1015",
+      "title": "Exploring Your Path: Foundations Across Fields",
+      "credits": 5,
+      "category": "major",
+      "group": "major",
+      "subgroup": "core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026",
+        "walden-catalog-web-bsba"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "Core Courses (40 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "BUSI 1015 - Exploring Your Path: Foundations Across Fields* (5 credits)"
+        }
+      ]
+    },
+    {
+      "id": "busi-2001",
+      "code": "BUSI 2001",
+      "title": "Business Law",
+      "credits": 5,
+      "category": "major",
+      "group": "major",
+      "subgroup": "core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026",
+        "walden-catalog-web-bsba"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "Core Courses (40 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "BUSI 2001 - Business Law* (5 credits)"
+        }
+      ]
+    },
+    {
+      "id": "busi-3010",
+      "code": "BUSI 3010",
+      "title": "Operations Management",
+      "credits": 5,
+      "category": "major",
+      "group": "major",
+      "subgroup": "core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026",
+        "walden-catalog-web-bsba"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "Core Courses (40 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "BUSI 3010 - Operations Management* (5 credits)"
+        }
+      ],
+      "notes": "Sophia credit is not counted toward Walden’s 60 upper-level (3000/4000) credits in this plan, even where Walden’s list names a 3000-level course; ask Walden’s Office of Degree Acceleration whether it counts."
+    },
+    {
+      "id": "dsci-2010",
+      "code": "DSCI 2010",
+      "title": "Data Science Essentials (or BUSI 3014 Data Driven Decision Making Workplace Certificate)",
+      "credits": 5,
+      "category": "major",
+      "group": "major",
+      "subgroup": "core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026",
+        "walden-catalog-web-bsba"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "Core Courses (40 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "DSCI 2010 - Data Science Essentials* (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "OR"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "BUSI 3014 - Data Driven Decision Making Workplace Certificate (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "DSCI 2010",
+          "title": "Data Science Essentials",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-2025-26-feb-2026"
+          ]
+        },
+        {
+          "code": "BUSI 3014",
+          "title": "Data Driven Decision Making Workplace Certificate",
+          "credits": 5,
+          "upper": true,
+          "sourceIds": [
+            "walden-catalog-2025-26-feb-2026"
+          ]
+        }
+      ],
+      "notes": "Either DSCI 2010 or BUSI 3014 meets this core requirement."
+    },
+    {
+      "id": "econ-1002",
+      "code": "ECON 1002",
+      "title": "Microeconomics",
+      "credits": 5,
+      "category": "major",
+      "group": "major",
+      "subgroup": "core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026",
+        "walden-catalog-web-bsba"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "Core Courses (40 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "ECON 1002 - Microeconomics* (5 credits)"
+        }
+      ]
+    },
+    {
+      "id": "fnce-3001",
+      "code": "FNCE 3001",
+      "title": "Financial Management (or BUSI 3016 Finance Essentials Workplace Certificate)",
+      "credits": 5,
+      "category": "major",
+      "group": "major",
+      "subgroup": "core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026",
+        "walden-catalog-web-bsba"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "Core Courses (40 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "FNCE 3001 - Financial Management* (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "OR"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "BUSI 3016 - Finance Essentials Workplace Certificate (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "FNCE 3001",
+          "title": "Financial Management",
+          "credits": 5,
+          "upper": true,
+          "sourceIds": [
+            "walden-catalog-2025-26-feb-2026"
+          ]
+        },
+        {
+          "code": "BUSI 3016",
+          "title": "Finance Essentials Workplace Certificate",
+          "credits": 5,
+          "upper": true,
+          "sourceIds": [
+            "walden-catalog-2025-26-feb-2026"
+          ]
+        }
+      ],
+      "notes": "Either FNCE 3001 or BUSI 3016 meets this core requirement. Sophia credit is not counted toward Walden’s 60 upper-level (3000/4000) credits in this plan, even where Walden’s list names a 3000-level course; ask Walden’s Office of Degree Acceleration whether it counts."
+    },
+    {
+      "id": "hrmg-3001",
+      "code": "HRMG 3001",
+      "title": "Human Resource Management",
+      "credits": 5,
+      "category": "major",
+      "group": "major",
+      "subgroup": "core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026",
+        "walden-catalog-web-bsba"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "Core Courses (40 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "HRMG 3001 - Human Resource Management* (5 credits)"
+        }
+      ],
+      "notes": "Sophia credit is not counted toward Walden’s 60 upper-level (3000/4000) credits in this plan, even where Walden’s list names a 3000-level course; ask Walden’s Office of Degree Acceleration whether it counts."
+    },
+    {
+      "id": "mrkt-3001",
+      "code": "MRKT 3001",
+      "title": "Marketing",
+      "credits": 5,
+      "category": "major",
+      "group": "major",
+      "subgroup": "core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026",
+        "walden-catalog-web-bsba"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "Core Courses (40 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "MRKT 3001 - Marketing* (5 credits)"
+        }
+      ],
+      "notes": "Sophia credit is not counted toward Walden’s 60 upper-level (3000/4000) credits in this plan, even where Walden’s list names a 3000-level course; ask Walden’s Office of Degree Acceleration whether it counts."
+    },
+    {
+      "id": "electives-upper-1",
+      "title": "Elective at the 3000 level or higher · course 1 of 7",
+      "credits": 5,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives-upper",
+      "upper": true,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "electives-upper",
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "Electives (90 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "At least 35 credits must be at the 3000 level or higher."
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "Choose 18 courses from General Education, Walden bachelor’s degree programs, Micro Credentials, or Accelerate Into Master’s (AIM) courses."
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "COMM 3005 - Business Communication* (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "SOCI 4080C - Social Responsibility (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "COMM 3005",
+          "title": "Business Communication",
+          "credits": 5,
+          "upper": true,
+          "sourceIds": [
+            "walden-catalog-2025-26-feb-2026"
+          ]
+        },
+        {
+          "code": "SOCI 4080C",
+          "title": "Social Responsibility",
+          "credits": 5,
+          "upper": true,
+          "sourceIds": [
+            "walden-catalog-2025-26-feb-2026"
+          ]
+        }
+      ],
+      "notes": "At least 35 of the 90 elective credits must be at the 3000 level or higher. Walden general-education courses at that level are listed as baseline choices; any eligible 3000/4000-level Walden course can replace them. Sophia credit is not counted toward Walden’s 60 upper-level (3000/4000) credits in this plan, even where Walden’s list names a 3000-level course; ask Walden’s Office of Degree Acceleration whether it counts."
+    },
+    {
+      "id": "electives-upper-2",
+      "title": "Elective at the 3000 level or higher · course 2 of 7",
+      "credits": 5,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives-upper",
+      "upper": true,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "electives-upper",
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "Electives (90 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "At least 35 credits must be at the 3000 level or higher."
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "Choose 18 courses from General Education, Walden bachelor’s degree programs, Micro Credentials, or Accelerate Into Master’s (AIM) courses."
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "COMM 3001 - Applied Interpersonal Communication* (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "ANTH 3001 - Indigenous Peoples in the Modern World* (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "COMM 3001",
+          "title": "Applied Interpersonal Communication",
+          "credits": 5,
+          "upper": true,
+          "sourceIds": [
+            "walden-catalog-2025-26-feb-2026"
+          ]
+        },
+        {
+          "code": "ANTH 3001",
+          "title": "Indigenous Peoples in the Modern World",
+          "credits": 5,
+          "upper": true,
+          "sourceIds": [
+            "walden-catalog-2025-26-feb-2026"
+          ]
+        }
+      ],
+      "notes": "At least 35 of the 90 elective credits must be at the 3000 level or higher. Walden general-education courses at that level are listed as baseline choices; any eligible 3000/4000-level Walden course can replace them. Sophia credit is not counted toward Walden’s 60 upper-level (3000/4000) credits in this plan, even where Walden’s list names a 3000-level course; ask Walden’s Office of Degree Acceleration whether it counts."
+    },
+    {
+      "id": "electives-upper-3",
+      "title": "Elective at the 3000 level or higher · course 3 of 7",
+      "credits": 5,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives-upper",
+      "upper": true,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "electives-upper",
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "Electives (90 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "At least 35 credits must be at the 3000 level or higher."
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "Choose 18 courses from General Education, Walden bachelor’s degree programs, Micro Credentials, or Accelerate Into Master’s (AIM) courses."
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "COMM 4001 - Intercultural Communication* (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "COMM 4001",
+          "title": "Intercultural Communication",
+          "credits": 5,
+          "upper": true,
+          "sourceIds": [
+            "walden-catalog-2025-26-feb-2026"
+          ]
+        }
+      ],
+      "notes": "At least 35 of the 90 elective credits must be at the 3000 level or higher. Walden general-education courses at that level are listed as baseline choices; any eligible 3000/4000-level Walden course can replace them. Sophia credit is not counted toward Walden’s 60 upper-level (3000/4000) credits in this plan, even where Walden’s list names a 3000-level course; ask Walden’s Office of Degree Acceleration whether it counts."
+    },
+    {
+      "id": "electives-upper-4",
+      "title": "Elective at the 3000 level or higher · course 4 of 7",
+      "credits": 5,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives-upper",
+      "upper": true,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "electives-upper",
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "Electives (90 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "At least 35 credits must be at the 3000 level or higher."
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "Choose 18 courses from General Education, Walden bachelor’s degree programs, Micro Credentials, or Accelerate Into Master’s (AIM) courses."
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "HMNT 3001C - Modern Popular Culture* (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "HMNT 3001C",
+          "title": "Modern Popular Culture",
+          "credits": 5,
+          "upper": true,
+          "sourceIds": [
+            "walden-catalog-2025-26-feb-2026"
+          ]
+        }
+      ],
+      "notes": "At least 35 of the 90 elective credits must be at the 3000 level or higher. Walden general-education courses at that level are listed as baseline choices; any eligible 3000/4000-level Walden course can replace them. Sophia credit is not counted toward Walden’s 60 upper-level (3000/4000) credits in this plan, even where Walden’s list names a 3000-level course; ask Walden’s Office of Degree Acceleration whether it counts."
+    },
+    {
+      "id": "electives-upper-5",
+      "title": "Elective at the 3000 level or higher · course 5 of 7",
+      "credits": 5,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives-upper",
+      "upper": true,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "electives-upper",
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "Electives (90 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "At least 35 credits must be at the 3000 level or higher."
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "Choose 18 courses from General Education, Walden bachelor’s degree programs, Micro Credentials, or Accelerate Into Master’s (AIM) courses."
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "PHIL 3010 - Science and Spirituality* (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "PHIL 3010",
+          "title": "Science and Spirituality",
+          "credits": 5,
+          "upper": true,
+          "sourceIds": [
+            "walden-catalog-2025-26-feb-2026"
+          ]
+        }
+      ],
+      "notes": "At least 35 of the 90 elective credits must be at the 3000 level or higher. Walden general-education courses at that level are listed as baseline choices; any eligible 3000/4000-level Walden course can replace them. Sophia credit is not counted toward Walden’s 60 upper-level (3000/4000) credits in this plan, even where Walden’s list names a 3000-level course; ask Walden’s Office of Degree Acceleration whether it counts."
+    },
+    {
+      "id": "electives-upper-6",
+      "title": "Elective at the 3000 level or higher · course 6 of 7",
+      "credits": 5,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives-upper",
+      "upper": true,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "electives-upper",
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "Electives (90 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "At least 35 credits must be at the 3000 level or higher."
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "Choose 18 courses from General Education, Walden bachelor’s degree programs, Micro Credentials, or Accelerate Into Master’s (AIM) courses."
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "SCNC 4001C - Analyzing Contemporary Scientific Controversies* (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "SCNC 4001C",
+          "title": "Analyzing Contemporary Scientific Controversies",
+          "credits": 5,
+          "upper": true,
+          "sourceIds": [
+            "walden-catalog-2025-26-feb-2026"
+          ]
+        }
+      ],
+      "notes": "At least 35 of the 90 elective credits must be at the 3000 level or higher. Walden general-education courses at that level are listed as baseline choices; any eligible 3000/4000-level Walden course can replace them. Sophia credit is not counted toward Walden’s 60 upper-level (3000/4000) credits in this plan, even where Walden’s list names a 3000-level course; ask Walden’s Office of Degree Acceleration whether it counts."
+    },
+    {
+      "id": "electives-upper-7",
+      "title": "Elective at the 3000 level or higher · course 7 of 7",
+      "credits": 5,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives-upper",
+      "upper": true,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "electives-upper",
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "Electives (90 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "At least 35 credits must be at the 3000 level or higher."
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "Choose 18 courses from General Education, Walden bachelor’s degree programs, Micro Credentials, or Accelerate Into Master’s (AIM) courses."
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "STAT 3001 - Statistical Methods and Applications* (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "STAT 3001",
+          "title": "Statistical Methods and Applications",
+          "credits": 5,
+          "upper": true,
+          "sourceIds": [
+            "walden-catalog-2025-26-feb-2026"
+          ]
+        }
+      ],
+      "notes": "At least 35 of the 90 elective credits must be at the 3000 level or higher. Walden general-education courses at that level are listed as baseline choices; any eligible 3000/4000-level Walden course can replace them. Sophia credit is not counted toward Walden’s 60 upper-level (3000/4000) credits in this plan, even where Walden’s list names a 3000-level course; ask Walden’s Office of Degree Acceleration whether it counts."
+    },
+    {
+      "id": "electives-1",
+      "title": "Elective in any area · course 1 of 11",
+      "credits": 5,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "electives",
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "Electives (90 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "Choose 18 courses from General Education, Walden bachelor’s degree programs, Micro Credentials, or Accelerate Into Master’s (AIM) courses."
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "Students may also be eligible to transfer previous credit to meet their elective requirements."
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "WLDN 2010 - What's Your Problem?* (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "WLDN 2010",
+          "title": "What's Your Problem?",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-2025-26-feb-2026"
+          ]
+        }
+      ],
+      "notes": "The remaining 55 elective credits may be at any level. Outside options here are only Sophia courses Walden’s list equates to a named Walden course; general-education category credit is not reused as elective credit in this plan."
+    },
+    {
+      "id": "electives-2",
+      "title": "Elective in any area · course 2 of 11",
+      "credits": 5,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "electives",
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "Electives (90 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "Choose 18 courses from General Education, Walden bachelor’s degree programs, Micro Credentials, or Accelerate Into Master’s (AIM) courses."
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "Students may also be eligible to transfer previous credit to meet their elective requirements."
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "HIST 2006 - World History 1945–2000* (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "HIST 2006",
+          "title": "World History 1945–2000",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-2025-26-feb-2026"
+          ]
+        }
+      ],
+      "notes": "The remaining 55 elective credits may be at any level. Outside options here are only Sophia courses Walden’s list equates to a named Walden course; general-education category credit is not reused as elective credit in this plan."
+    },
+    {
+      "id": "electives-3",
+      "title": "Elective in any area · course 3 of 11",
+      "credits": 5,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "electives",
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "Electives (90 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "Choose 18 courses from General Education, Walden bachelor’s degree programs, Micro Credentials, or Accelerate Into Master’s (AIM) courses."
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "Students may also be eligible to transfer previous credit to meet their elective requirements."
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "ENGL 2110 - Creative Writing: Fundamentals of Short Fiction* (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "ENGL 2110",
+          "title": "Creative Writing: Fundamentals of Short Fiction",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-2025-26-feb-2026"
+          ]
+        }
+      ],
+      "notes": "The remaining 55 elective credits may be at any level. Outside options here are only Sophia courses Walden’s list equates to a named Walden course; general-education category credit is not reused as elective credit in this plan."
+    },
+    {
+      "id": "electives-4",
+      "title": "Elective in any area · course 4 of 11",
+      "credits": 5,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "electives",
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "Electives (90 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "Choose 18 courses from General Education, Walden bachelor’s degree programs, Micro Credentials, or Accelerate Into Master’s (AIM) courses."
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "Students may also be eligible to transfer previous credit to meet their elective requirements."
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "BIOL 2320C - Nutritional Science* (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "BIOL 2320C",
+          "title": "Nutritional Science",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-2025-26-feb-2026"
+          ]
+        }
+      ],
+      "notes": "The remaining 55 elective credits may be at any level. Outside options here are only Sophia courses Walden’s list equates to a named Walden course; general-education category credit is not reused as elective credit in this plan."
+    },
+    {
+      "id": "electives-5",
+      "title": "Elective in any area · course 5 of 11",
+      "credits": 5,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "electives",
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "Electives (90 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "Choose 18 courses from General Education, Walden bachelor’s degree programs, Micro Credentials, or Accelerate Into Master’s (AIM) courses."
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "Students may also be eligible to transfer previous credit to meet their elective requirements."
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "ARTS 2001C - Fundamentals of Photographic Arts* (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "ARTS 2001C",
+          "title": "Fundamentals of Photographic Arts",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-2025-26-feb-2026"
+          ]
+        }
+      ],
+      "notes": "The remaining 55 elective credits may be at any level. Outside options here are only Sophia courses Walden’s list equates to a named Walden course; general-education category credit is not reused as elective credit in this plan."
+    },
+    {
+      "id": "electives-6",
+      "title": "Elective in any area · course 6 of 11",
+      "credits": 5,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "electives",
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "Electives (90 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "Choose 18 courses from General Education, Walden bachelor’s degree programs, Micro Credentials, or Accelerate Into Master’s (AIM) courses."
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "Students may also be eligible to transfer previous credit to meet their elective requirements."
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "COMM 1006 - Stereotypes and Scandals: Exploring the Power of Mass Communication and Mass Media* (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "COMM 1006",
+          "title": "Stereotypes and Scandals: Exploring the Power of Mass Communication and Mass Media",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-2025-26-feb-2026"
+          ]
+        }
+      ],
+      "notes": "The remaining 55 elective credits may be at any level. Outside options here are only Sophia courses Walden’s list equates to a named Walden course; general-education category credit is not reused as elective credit in this plan."
+    },
+    {
+      "id": "electives-7",
+      "title": "Elective in any area · course 7 of 11",
+      "credits": 5,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "electives",
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "Electives (90 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "Choose 18 courses from General Education, Walden bachelor’s degree programs, Micro Credentials, or Accelerate Into Master’s (AIM) courses."
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "Students may also be eligible to transfer previous credit to meet their elective requirements."
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "ENGL 2050C - Women's Literature and Social Change* (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "ENGL 2050C",
+          "title": "Women's Literature and Social Change",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-2025-26-feb-2026"
+          ]
+        }
+      ],
+      "notes": "The remaining 55 elective credits may be at any level. Outside options here are only Sophia courses Walden’s list equates to a named Walden course; general-education category credit is not reused as elective credit in this plan."
+    },
+    {
+      "id": "electives-8",
+      "title": "Elective in any area · course 8 of 11",
+      "credits": 5,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "electives",
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "Electives (90 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "Choose 18 courses from General Education, Walden bachelor’s degree programs, Micro Credentials, or Accelerate Into Master’s (AIM) courses."
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "Students may also be eligible to transfer previous credit to meet their elective requirements."
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "COMM 3004 - Communication Theory* (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "COMM 3004",
+          "title": "Communication Theory",
+          "credits": 5,
+          "upper": true,
+          "sourceIds": [
+            "walden-catalog-2025-26-feb-2026"
+          ]
+        }
+      ],
+      "notes": "The remaining 55 elective credits may be at any level. Outside options here are only Sophia courses Walden’s list equates to a named Walden course; general-education category credit is not reused as elective credit in this plan."
+    },
+    {
+      "id": "electives-9",
+      "title": "Elective in any area · course 9 of 11",
+      "credits": 5,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "electives",
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "Electives (90 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "Choose 18 courses from General Education, Walden bachelor’s degree programs, Micro Credentials, or Accelerate Into Master’s (AIM) courses."
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "Students may also be eligible to transfer previous credit to meet their elective requirements."
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "COMM 3020 - Digital Storytelling* (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "COMM 3020",
+          "title": "Digital Storytelling",
+          "credits": 5,
+          "upper": true,
+          "sourceIds": [
+            "walden-catalog-2025-26-feb-2026"
+          ]
+        }
+      ],
+      "notes": "The remaining 55 elective credits may be at any level. Outside options here are only Sophia courses Walden’s list equates to a named Walden course; general-education category credit is not reused as elective credit in this plan."
+    },
+    {
+      "id": "electives-10",
+      "title": "Elective in any area · course 10 of 11",
+      "credits": 5,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "electives",
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "Electives (90 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "Choose 18 courses from General Education, Walden bachelor’s degree programs, Micro Credentials, or Accelerate Into Master’s (AIM) courses."
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "Students may also be eligible to transfer previous credit to meet their elective requirements."
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "ENGL 3110C - Creative Writing: Nonfiction and Poetry* (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "ENGL 3110C",
+          "title": "Creative Writing: Nonfiction and Poetry",
+          "credits": 5,
+          "upper": true,
+          "sourceIds": [
+            "walden-catalog-2025-26-feb-2026"
+          ]
+        }
+      ],
+      "notes": "The remaining 55 elective credits may be at any level. Outside options here are only Sophia courses Walden’s list equates to a named Walden course; general-education category credit is not reused as elective credit in this plan."
+    },
+    {
+      "id": "electives-11",
+      "title": "Elective in any area · course 11 of 11",
+      "credits": 5,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "electives",
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "Electives (90 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "Choose 18 courses from General Education, Walden bachelor’s degree programs, Micro Credentials, or Accelerate Into Master’s (AIM) courses."
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "Students may also be eligible to transfer previous credit to meet their elective requirements."
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "PHIL 2001C - Ethics* (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "PHIL 2001C",
+          "title": "Ethics",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-2025-26-feb-2026"
+          ]
+        }
+      ],
+      "notes": "The remaining 55 elective credits may be at any level. Outside options here are only Sophia courses Walden’s list equates to a named Walden course; general-education category credit is not reused as elective credit in this plan."
+    },
+    {
+      "id": "busi-4925",
+      "code": "BUSI 4925",
+      "title": "Seminar in Reflective and Applied Learning",
+      "credits": 5,
+      "category": "major",
+      "group": "major",
+      "subgroup": "capstone",
+      "upper": true,
+      "institutionalOnly": true,
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026",
+        "walden-handbook-bsba-transfer",
+        "walden-course-busi-4925"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "Capstone Course (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026",
+          "text": "BUSI 4925 - Seminar in Reflective and Applied Learning (5 credits)"
+        },
+        {
+          "sourceId": "walden-handbook-bsba-transfer",
+          "text": "No transfer credit is accepted for : HMNT 1001, HMNT 1002, BUSI 4900, and BUSI 4925."
+        },
+        {
+          "sourceId": "walden-course-busi-4925",
+          "text": "All required core and concentration courses"
+        },
+        {
+          "sourceId": "walden-course-busi-4925",
+          "text": "Note: Students complete this course after they meet all other requirements in the program."
+        }
+      ],
+      "notes": "Capstone, taken at Walden (no transfer credit is accepted for it), after all other program requirements.",
+      "prerequisites": [
+        "hmnt-1001",
+        "gen-communication",
+        "gen-math-science",
+        "gen-social-science",
+        "gen-additional-1",
+        "gen-additional-2",
+        "gen-additional-3",
+        "gen-additional-4",
+        "gen-additional-5",
+        "busi-1015",
+        "busi-2001",
+        "busi-3010",
+        "dsci-2010",
+        "econ-1002",
+        "fnce-3001",
+        "hrmg-3001",
+        "mrkt-3001",
+        "electives-upper-1",
+        "electives-upper-2",
+        "electives-upper-3",
+        "electives-upper-4",
+        "electives-upper-5",
+        "electives-upper-6",
+        "electives-upper-7",
+        "electives-1",
+        "electives-2",
+        "electives-3",
+        "electives-4",
+        "electives-5",
+        "electives-6",
+        "electives-7",
+        "electives-8",
+        "electives-9",
+        "electives-10",
+        "electives-11"
+      ],
+      "prerequisiteSourceIds": [
+        "walden-course-busi-4925"
+      ],
+      "prerequisiteNotes": "“All required core and concentration courses”; “Students complete this course after they meet all other requirements in the program.”"
+    }
+  ]
+}
