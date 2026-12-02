@@ -1,0 +1,1861 @@
+{
+  "kind": "pathway-kit-program",
+  "version": 1,
+  "slug": "bs-early-childhood-studies-tempo",
+  "modelId": "curriculum-walden-university-bs-early-childhood-studies-tempo",
+  "routeIds": [
+    "walden-university-bs-early-childhood-studies-tempo"
+  ],
+  "title": "BS in Early Childhood Studies (Tempo Learning®)",
+  "level": "bachelor",
+  "catalog": "Walden University Catalog 2025-2026 (February 2026)",
+  "totalCredits": 180,
+  "review": {
+    "status": "reviewed",
+    "reviewer": "Grok Bot (coverage gap fill)",
+    "reviewedOn": "2026-12-01"
+  },
+  "policies": {
+    "transferMaxCredits": {
+      "value": 135,
+      "creditSystem": "quarter",
+      "sourceIds": [
+        "walden-handbook-bsecs-transfer"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-handbook-bsecs-transfer",
+          "text": "A maximum of 135 quarter credits may be transferred."
+        }
+      ]
+    }
+  },
+  "quotes": [
+    {
+      "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+      "text": "180 total quarter credits"
+    },
+    {
+      "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+      "text": "General education courses (45 credits)"
+    },
+    {
+      "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+      "text": "Core competencies (75 credits)"
+    },
+    {
+      "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+      "text": "Elective courses (55 credits)"
+    },
+    {
+      "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+      "text": "Capstone competencies (5 credits)"
+    },
+    {
+      "sourceId": "walden-catalog-web-tempo-general-education",
+      "text": "A minimum of 60 quarter credits* must be completed at the 3000 or 4000 level in order to meet program requirements."
+    },
+    {
+      "sourceId": "walden-catalog-web-tempo-general-education",
+      "text": "Only Tempo® students may enroll in Tempo® courses, which means they must be enrolled in a Tempo® program"
+    },
+    {
+      "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+      "text": "Note: The BS in Early Childhood Studies is only offered in Walden’s competency-based education modality, Tempo Learning®"
+    },
+    {
+      "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+      "text": "This program does not lead to teacher licensure or certification."
+    },
+    {
+      "sourceId": "walden-oda-sophia-list",
+      "text": "Please use the course list here on this Office of Degree Acceleration webpage for the official list of courses that will transfer."
+    },
+    {
+      "sourceId": "walden-oda-alternative-credit-sign-up",
+      "text": "Only the equivalent courses listed on the Office of Degree Acceleration website should be used when determining which alternative credit courses to take."
+    },
+    {
+      "sourceId": "walden-oda-alternative-credit-sign-up",
+      "text": "Your advisor or coach will confirm the exact course name at Straighterline or Sophia and the Equivalent Walden Course Name."
+    },
+    {
+      "sourceId": "walden-handbook-tempo-tuition",
+      "text": "Walden's Tempo Learning® programs follow a subscription-based pricing format. Students are billed a flat-rate for each 3-month subscription term."
+    }
+  ],
+  "modelFields": {
+    "catalogYear": "2025-2026",
+    "catalogIdentity": {
+      "kind": "reviewed-current-catalog",
+      "label": "Walden University Catalog 2025-2026 (February 2026), Tempo Learning® Curriculum",
+      "sourceUrl": "https://academics.waldenu.edu/ld.php?content_id=84025776",
+      "checkedOn": "2026-12-01"
+    },
+    "defaultProviders": [
+      "Sophia"
+    ],
+    "institutionMinCredits": 45,
+    "upperMinCredits": 60,
+    "majorMinInstitutionCredits": 0,
+    "upperGroupMinimums": [
+      {
+        "groups": [
+          "electives",
+          "electives-upper"
+        ],
+        "credits": 5
+      }
+    ],
+    "policyEvidence": {
+      "externalMaxCredits": {
+        "value": 135,
+        "creditSystem": "quarter",
+        "sourceIds": [
+          "walden-handbook-bsecs-transfer",
+          "walden-handbook-transfer-maximum"
+        ],
+        "quotes": [
+          {
+            "sourceId": "walden-handbook-bsecs-transfer",
+            "text": "A maximum of 135 quarter credits may be transferred."
+          },
+          {
+            "sourceId": "walden-handbook-transfer-maximum",
+            "text": "Undergraduate Students : A maximum of 135 quarter credits may be transferred into a Walden program."
+          }
+        ],
+        "scope": "Up to 135 of 180 quarter credits in transfer (Virginia residents: at least 55 credits at Walden). The handbook entry is for the BS in Early Childhood Studies, which is offered only in Tempo Learning®."
+      },
+      "institutionMinCredits": {
+        "value": 45,
+        "creditSystem": "quarter",
+        "sourceIds": [
+          "walden-handbook-bsecs-transfer"
+        ],
+        "quotes": [
+          {
+            "sourceId": "walden-handbook-bsecs-transfer",
+            "text": "Students must earn at least 45 credits at Walden."
+          }
+        ],
+        "scope": "At least 45 quarter credits at Walden."
+      },
+      "upperMinCredits": {
+        "value": 60,
+        "creditSystem": "quarter",
+        "sourceIds": [
+          "walden-catalog-web-tempo-general-education",
+          "walden-catalog-2025-26-feb-2026-tempo-bsecs"
+        ],
+        "quotes": [
+          {
+            "sourceId": "walden-catalog-web-tempo-general-education",
+            "text": "A minimum of 60 quarter credits* must be completed at the 3000 or 4000 level in order to meet program requirements."
+          },
+          {
+            "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+            "text": "A minimum of 60 quarter credits must be completed at the 3000 or 4000 level in order to meet program requirements."
+          },
+          {
+            "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+            "text": "At least one course (5 elective credits) must be at the 3000–4000 level."
+          }
+        ],
+        "scope": "60 quarter credits at the 3000/4000 level, including at least one 5-credit elective at the 3000–4000 level. Sophia credit is not counted toward them in this plan."
+      },
+      "alternativeMaxCredits": {
+        "value": null,
+        "status": "no-separate-limit-published",
+        "sourceIds": [
+          "walden-oda-alternative-credit-sign-up",
+          "walden-handbook-bsecs-transfer"
+        ],
+        "quotes": [
+          {
+            "sourceId": "walden-oda-alternative-credit-sign-up",
+            "text": "Please note: the maximum allowable transfer of credit into an undergraduate program is 135 quarter credits."
+          },
+          {
+            "sourceId": "walden-handbook-bsecs-transfer",
+            "text": "A maximum of 135 quarter credits may be transferred."
+          }
+        ],
+        "checkedOn": "2026-12-01",
+        "scope": "Walden’s alternative-credit sign-up page applies the same 135-quarter-credit undergraduate maximum; no separate limit for Sophia or other alternative credit is published."
+      }
+    },
+    "pricing": {
+      "model": "subscription",
+      "amount": 1650,
+      "currency": "USD",
+      "period": "3 months",
+      "fees": [
+        {
+          "id": "program-fee",
+          "label": "Program fee",
+          "amount": 185,
+          "per": "subscription period",
+          "currency": "USD"
+        }
+      ],
+      "sourceIds": [
+        "walden-handbook-tempo-tuition",
+        "walden-handbook-program-fees"
+      ],
+      "sourceUrl": "https://academics.waldenu.edu/handbook/tuition/tempo",
+      "checkedOn": "2026-12-01",
+      "quotes": [
+        {
+          "sourceId": "walden-handbook-tempo-tuition",
+          "text": "Walden's Tempo Learning® programs follow a subscription-based pricing format. Students are billed a flat-rate for each 3-month subscription term."
+        },
+        {
+          "sourceId": "walden-handbook-tempo-tuition",
+          "text": "BS in Early Childhood Studies Tuition rates effective on or after March 1, 2027 $1,700 per 3-Month Subscription Period Tuition rates effective before March 1, 2027 $1,650 per 3-Month Subscription Period"
+        },
+        {
+          "sourceId": "walden-handbook-tempo-tuition",
+          "text": "Walden University does not use a cost per credit hour calculation in the Tempo program to determine tuition charges."
+        },
+        {
+          "sourceId": "walden-handbook-program-fees",
+          "text": "Program fee effective before March 1, 2027 $185 per Subscription Period Program Fee"
+        },
+        {
+          "sourceId": "walden-handbook-program-fees",
+          "text": "Program fee effective on or after March 1, 2027 $190 per Subscription Period Program Fee"
+        }
+      ],
+      "notes": [
+        "$1,650 per 3-month subscription period is the published Tempo BS in Early Childhood Studies tuition before March 1, 2027, plus a $185 program fee each subscription period. The handbook lists $1,700 and a $190 fee on or after March 1, 2027.",
+        "The number of paid subscription periods is the student’s own scenario input; Walden does not price Tempo per credit."
+      ],
+      "exclusions": [
+        "Books, resources and any other fees not named on the handbook pages are not included.",
+        "Outside-provider subscriptions are estimated separately.",
+        "Scholarships and employer aid are not applied."
+      ]
+    },
+    "paceModel": "competency-subscription",
+    "learningFormat": "Tempo Learning®",
+    "competencyBased": true,
+    "selfPaced": true,
+    "pacePolicy": {
+      "subscriptionMonths": 3,
+      "sourceIds": [
+        "walden-handbook-tempo-tuition",
+        "walden-catalog-2025-26-feb-2026-tempo-bsecs"
+      ],
+      "basis": "Self-paced, competency-based Tempo Learning® progression billed in 3-month subscription periods. This is a format opportunity: Walden publishes no completion time, and the number of subscription periods depends on the student."
+    },
+    "paceSourceUrl": "https://academics.waldenu.edu/handbook/tuition/tempo",
+    "policySourceIds": [
+      "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+      "walden-catalog-web-tempo-general-education",
+      "walden-handbook-bsecs-transfer",
+      "walden-handbook-transfer-maximum",
+      "walden-oda-alternative-credit-sign-up"
+    ],
+    "coverage": "complete",
+    "completeExecutablePathway": false,
+    "coverageLabel": "Complete 180-quarter-credit Tempo Learning® BS in Early Childhood Studies ledger from the Walden 2025-2026 catalog (February 2026) and the current Tempo general-education page, with outside options only from Walden’s Office of Degree Acceleration Sophia list.",
+    "curriculumSections": [
+      {
+        "id": "general-education",
+        "title": "General Education courses (45 credits)",
+        "parentId": "general",
+        "requirementIds": [
+          "engl-1015s",
+          "gen-communication-2",
+          "gen-humanities-1",
+          "gen-humanities-2",
+          "gen-math-science-1",
+          "gen-math-science-2",
+          "gen-social-science-1",
+          "gen-social-science-2",
+          "gen-additional-1"
+        ],
+        "sourceId": "walden-catalog-web-tempo-general-education"
+      },
+      {
+        "id": "core",
+        "title": "Core Competencies (75 credits)",
+        "parentId": "major",
+        "requirementIds": [
+          "educ-1005tl",
+          "educ-1101tl",
+          "educ-1102tl",
+          "educ-2102tl",
+          "educ-2403tl",
+          "educ-3013tl",
+          "educ-3401tl",
+          "educ-3402tl",
+          "educ-3403tl",
+          "educ-3404tl",
+          "educ-4019tl",
+          "educ-4120tl",
+          "educ-4121tl",
+          "educ-4122tl"
+        ],
+        "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs"
+      },
+      {
+        "id": "electives",
+        "title": "Electives (55 credits)",
+        "parentId": "elective",
+        "requirementIds": [
+          "electives-upper-1",
+          "electives-1",
+          "electives-2",
+          "electives-3",
+          "electives-4",
+          "electives-5",
+          "electives-6",
+          "electives-7",
+          "electives-8",
+          "electives-9",
+          "electives-10"
+        ],
+        "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs"
+      },
+      {
+        "id": "capstone-competency",
+        "title": "Capstone Competencies (5 credits)",
+        "parentId": "major",
+        "requirementIds": [
+          "educ-4220tl"
+        ],
+        "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs"
+      }
+    ],
+    "rulesNotes": [
+      "Credit units are quarter credits throughout. Walden’s Sophia list awards 5 quarter credits for a course it equates to a 5-credit Walden course; its 4.5-credit “Lower Level Elective Only” rows are not used.",
+      "Tempo Learning® is competency-based: students progress by passing competency assessments, and the degree is the same Walden degree as the course-based program. The self-paced format is an opportunity, not a predicted completion time.",
+      "Outside options come only from Walden’s Office of Degree Acceleration Sophia list, which Walden calls “the official list of courses that will transfer”, including rows Walden marks for Tempo students only. Walden’s Sophia list is shared by course-based and Tempo Learning® programs; confirm with your Tempo academic coach that each Sophia course applies to the named Tempo competency course before enrolling.",
+      "Sophia credit is not counted toward Walden’s 60 upper-level (3000/4000) credits in this plan, even where Walden’s list names a 3000-level course; ask Walden whether it counts.",
+      "The BS in Early Childhood Studies is offered only in Tempo Learning®. It does not lead to teacher licensure or certification (catalog note).",
+      "Walden’s handbook accepts no transfer credit for EDUC 1101, EDUC 3404, EDUC 4120, EDUC 4121 or EDUC 4220; their Tempo competency versions and the capstone are completed at Walden in this plan.",
+      "Walden’s Sophia list names EDUC 1102TL Early Childhood Development for Sophia’s Lifespan Development; that row stays conditional like every other.",
+      "General-education category credit from Sophia is applied only to general-education requirements here, not reused as elective credit.",
+      "Virginia residents must complete at least 55 credits through Walden (not modeled).",
+      "Cost is an estimate: $1,650 per 3-month subscription period plus the $185 program fee each period, times the number of periods you enter. Rates rise to $1,700 and $190 on or after March 1, 2027. Books and aid are not included."
+    ],
+    "unresolved": [],
+    "policyReview": [
+      {
+        "field": "alternativeMaxCredits",
+        "status": "resolved",
+        "resolution": "no-separate-limit-published",
+        "sourceIds": [
+          "walden-oda-alternative-credit-sign-up",
+          "walden-handbook-bsecs-transfer"
+        ],
+        "quotes": [
+          {
+            "sourceId": "walden-oda-alternative-credit-sign-up",
+            "text": "Please note: the maximum allowable transfer of credit into an undergraduate program is 135 quarter credits."
+          },
+          {
+            "sourceId": "walden-handbook-bsecs-transfer",
+            "text": "A maximum of 135 quarter credits may be transferred."
+          }
+        ],
+        "checkedOn": "2026-12-01",
+        "message": "Walden publishes one undergraduate transfer maximum, “135 quarter credits”, which its alternative-credit page applies to Sophia and other providers. No separate alternative-credit limit is published."
+      }
+    ]
+  },
+  "requirements": [
+    {
+      "category": "general",
+      "group": "general-education",
+      "upper": false,
+      "institutionalOnly": false,
+      "id": "engl-1015s",
+      "code": "ENGL 1015S",
+      "title": "English Composition (Tempo Learning®)",
+      "credits": 5,
+      "subgroup": "communication",
+      "areaRequirement": true,
+      "sourceIds": [
+        "walden-catalog-web-tempo-general-education",
+        "walden-catalog-web-tempo-bsecs-general-education"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "( Minimum of two courses; ENGL 1015S is required )"
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "ENGL 1015S - English Composition (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-bsecs-general-education",
+          "text": "ENGL 1015S - English Composition (ONLY Tempo Learning® students) (5 credits)"
+        }
+      ],
+      "notes": "Required Communication course for Tempo Learning® programs (the general-education page says ENGL 1015S is required)."
+    },
+    {
+      "category": "general",
+      "group": "general-education",
+      "upper": false,
+      "institutionalOnly": false,
+      "id": "gen-communication-2",
+      "title": "Written and Oral Communications · second course",
+      "credits": 5,
+      "subgroup": "communication",
+      "areaRequirement": true,
+      "selectionRequired": true,
+      "sourceIds": [
+        "walden-catalog-web-tempo-general-education",
+        "walden-oda-sophia-list"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "( Minimum of two courses; ENGL 1015S is required )"
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "COMM 1008 - Communicating Within and Across Cultures (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "COMM 4001 - Intercultural Communication (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "ENGL 2002 - Professional Writing for Successful Communication* (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "COMM 1008",
+          "title": "Communicating Within and Across Cultures",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        },
+        {
+          "code": "COMM 4001",
+          "title": "Intercultural Communication",
+          "credits": 5,
+          "upper": true,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        },
+        {
+          "code": "ENGL 2002",
+          "title": "Professional Writing for Successful Communication",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        }
+      ],
+      "notes": "The Tempo general-education page requires at least two Written and Oral Communications courses, one of them ENGL 1015S."
+    },
+    {
+      "category": "general",
+      "group": "general-education",
+      "upper": false,
+      "institutionalOnly": false,
+      "id": "gen-humanities-1",
+      "title": "Humanities · course 1 of 2",
+      "credits": 5,
+      "subgroup": "humanities",
+      "areaRequirement": true,
+      "selectionRequired": true,
+      "allocationOf": "gen-humanities",
+      "sourceIds": [
+        "walden-catalog-web-tempo-general-education",
+        "walden-oda-sophia-list"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "( Minimum of two courses )"
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "HMNT 3001C - Modern Popular Culture (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "PHIL 2001C - Ethics (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "HMNT 3001C",
+          "title": "Modern Popular Culture",
+          "credits": 5,
+          "upper": true,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        },
+        {
+          "code": "PHIL 2001C",
+          "title": "Ethics",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        }
+      ],
+      "notes": "At least two Humanities courses."
+    },
+    {
+      "category": "general",
+      "group": "general-education",
+      "upper": false,
+      "institutionalOnly": false,
+      "id": "gen-humanities-2",
+      "title": "Humanities · course 2 of 2",
+      "credits": 5,
+      "subgroup": "humanities",
+      "areaRequirement": true,
+      "selectionRequired": true,
+      "allocationOf": "gen-humanities",
+      "sourceIds": [
+        "walden-catalog-web-tempo-general-education",
+        "walden-oda-sophia-list"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "( Minimum of two courses )"
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "PHIL 1001S - Introduction to Philosophy (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "RELG 2001 - World Religions (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "PHIL 1001S",
+          "title": "Introduction to Philosophy",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        },
+        {
+          "code": "RELG 2001",
+          "title": "World Religions",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        }
+      ],
+      "notes": "At least two Humanities courses."
+    },
+    {
+      "category": "general",
+      "group": "general-education",
+      "upper": false,
+      "institutionalOnly": false,
+      "id": "gen-math-science-1",
+      "title": "Mathematics/Natural Sciences · first course",
+      "credits": 5,
+      "subgroup": "mathematics-natural-sciences",
+      "areaRequirement": true,
+      "selectionRequired": true,
+      "sourceIds": [
+        "walden-catalog-web-tempo-general-education",
+        "walden-oda-sophia-list"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "( Minimum of two courses )"
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "MATH 1030 - College Math (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "BIOL 1001 - Introduction to Biology (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "MATH 1030",
+          "title": "College Math",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        },
+        {
+          "code": "BIOL 1001",
+          "title": "Introduction to Biology",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        }
+      ],
+      "notes": "At least two Mathematics/Natural Sciences courses. The Tempo BS in Early Childhood Studies box names no required mathematics course."
+    },
+    {
+      "category": "general",
+      "group": "general-education",
+      "upper": false,
+      "institutionalOnly": false,
+      "id": "gen-math-science-2",
+      "title": "Mathematics/Natural Sciences · second course",
+      "credits": 5,
+      "subgroup": "mathematics-natural-sciences",
+      "areaRequirement": true,
+      "selectionRequired": true,
+      "sourceIds": [
+        "walden-catalog-web-tempo-general-education",
+        "walden-oda-sophia-list"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "( Minimum of two courses )"
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "BIOL 3020 - Essentials of Human Anatomy and Physiology (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "STAT 3001 - Statistical Methods and Applications (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "BIOL 3020",
+          "title": "Essentials of Human Anatomy and Physiology",
+          "credits": 5,
+          "upper": true,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        },
+        {
+          "code": "STAT 3001",
+          "title": "Statistical Methods and Applications",
+          "credits": 5,
+          "upper": true,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        }
+      ],
+      "notes": "At least two Mathematics/Natural Sciences courses. Sophia credit is not counted toward Walden’s 60 upper-level (3000/4000) credits in this plan, even where Walden’s list names a 3000-level course; ask Walden whether it counts."
+    },
+    {
+      "category": "general",
+      "group": "general-education",
+      "upper": false,
+      "institutionalOnly": false,
+      "id": "gen-social-science-1",
+      "title": "Social Sciences · course 1 of 2",
+      "credits": 5,
+      "subgroup": "social-sciences",
+      "areaRequirement": true,
+      "selectionRequired": true,
+      "allocationOf": "gen-social-science",
+      "sourceIds": [
+        "walden-catalog-web-tempo-general-education",
+        "walden-oda-sophia-list"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "( Minimum of two courses )"
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "ANTH 3001C - Contemporary Indigenous Cultures (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "SOCI 1001S - Introduction to Sociology (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "ANTH 3001C",
+          "title": "Contemporary Indigenous Cultures",
+          "credits": 5,
+          "upper": true,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        },
+        {
+          "code": "SOCI 1001S",
+          "title": "Introduction to Sociology",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        }
+      ],
+      "notes": "At least two Social Sciences courses."
+    },
+    {
+      "category": "general",
+      "group": "general-education",
+      "upper": false,
+      "institutionalOnly": false,
+      "id": "gen-social-science-2",
+      "title": "Social Sciences · course 2 of 2",
+      "credits": 5,
+      "subgroup": "social-sciences",
+      "areaRequirement": true,
+      "selectionRequired": true,
+      "allocationOf": "gen-social-science",
+      "sourceIds": [
+        "walden-catalog-web-tempo-general-education",
+        "walden-oda-sophia-list"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "( Minimum of two courses )"
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "POLI 1001 - American Government (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "SOCI 4080C - Social Movements: Opportunities to Create Positive Social Change (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "POLI 1001",
+          "title": "American Government",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        },
+        {
+          "code": "SOCI 4080C",
+          "title": "Social Movements: Opportunities to Create Positive Social Change",
+          "credits": 5,
+          "upper": true,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        }
+      ],
+      "notes": "At least two Social Sciences courses."
+    },
+    {
+      "category": "general",
+      "group": "general-education",
+      "upper": false,
+      "institutionalOnly": false,
+      "id": "gen-additional-1",
+      "title": "Additional general education (any area)",
+      "credits": 5,
+      "subgroup": "additional-general-education",
+      "selectionRequired": true,
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+        "walden-catalog-web-tempo-general-education",
+        "walden-oda-sophia-list"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+          "text": "General education courses (45 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "( Minimum of 45 credits total )"
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "COMM 3002 - Persuasion and Negotiation (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "BUSI 3002 - Ethical Leadership (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "BUSI 3005 - Critical Thinking (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "COMM 3002",
+          "title": "Persuasion and Negotiation",
+          "credits": 5,
+          "upper": true,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        },
+        {
+          "code": "BUSI 3002",
+          "title": "Ethical Leadership",
+          "credits": 5,
+          "upper": true,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        },
+        {
+          "code": "BUSI 3005",
+          "title": "Critical Thinking",
+          "credits": 5,
+          "upper": true,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        }
+      ],
+      "notes": "Eight area courses total 40 credits; one more 5-credit general-education course brings the total to the required 45."
+    },
+    {
+      "id": "educ-1005tl",
+      "code": "EDUC 1005TL",
+      "title": "Health and Safety for Young Children",
+      "credits": 5,
+      "category": "major",
+      "group": "major",
+      "subgroup": "core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsecs"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+          "text": "Core competencies (75 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+          "text": "EDUC 1005TL - Health and Safety for Young Children [Tempo Learning®-Specific Course] (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+          "text": "Students progress through the Tempo Learning® model by successfully passing competency assessments."
+        }
+      ]
+    },
+    {
+      "id": "educ-1101tl",
+      "code": "EDUC 1101TL",
+      "title": "Becoming an Early Childhood Professional",
+      "credits": 5,
+      "category": "major",
+      "group": "major",
+      "subgroup": "core",
+      "upper": false,
+      "institutionalOnly": true,
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+        "walden-handbook-bsecs-transfer"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+          "text": "Core competencies (75 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+          "text": "EDUC 1101TL - Becoming an Early Childhood Professional [Tempo Learning®-Specific Course] (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+          "text": "Students progress through the Tempo Learning® model by successfully passing competency assessments."
+        },
+        {
+          "sourceId": "walden-handbook-bsecs-transfer",
+          "text": "No transfer credit is accepted for :EDUC 1101, EDUC 3404, EDUC 4120, EDUC 4121, or EDUC 4220."
+        }
+      ],
+      "notes": "Walden’s handbook accepts no transfer credit for EDUC 1101, so this competency is completed at Walden."
+    },
+    {
+      "id": "educ-1102tl",
+      "code": "EDUC 1102TL",
+      "title": "Early Childhood Development",
+      "credits": 5,
+      "category": "major",
+      "group": "major",
+      "subgroup": "core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsecs"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+          "text": "Core competencies (75 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+          "text": "EDUC 1102TL - Early Childhood Development [Tempo Learning®-Specific Course] (5 cr.)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+          "text": "Students progress through the Tempo Learning® model by successfully passing competency assessments."
+        }
+      ]
+    },
+    {
+      "id": "educ-2102tl",
+      "code": "EDUC 2102TL",
+      "title": "Children With Exceptionalities",
+      "credits": 5,
+      "category": "major",
+      "group": "major",
+      "subgroup": "core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsecs"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+          "text": "Core competencies (75 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+          "text": "EDUC 2102TL - Children With Exceptionalities [Tempo Learning®-Specific Course] (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+          "text": "Students progress through the Tempo Learning® model by successfully passing competency assessments."
+        }
+      ]
+    },
+    {
+      "id": "educ-2403tl",
+      "code": "EDUC 2403TL",
+      "title": "Child, Family, and Community Relationships",
+      "credits": 5,
+      "category": "major",
+      "group": "major",
+      "subgroup": "core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsecs"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+          "text": "Core competencies (75 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+          "text": "EDUC 2403TL - Child, Family, and Community Relationships [Tempo Learning®-Specific Course] (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+          "text": "Students progress through the Tempo Learning® model by successfully passing competency assessments."
+        }
+      ]
+    },
+    {
+      "id": "educ-3013tl",
+      "code": "EDUC 3013TL",
+      "title": "Culturally Responsive Practice",
+      "credits": 5,
+      "category": "major",
+      "group": "major",
+      "subgroup": "core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsecs"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+          "text": "Core competencies (75 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+          "text": "EDUC 3013TL - Culturally Responsive Practice [Tempo Learning®-Specific Course] (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+          "text": "Students progress through the Tempo Learning® model by successfully passing competency assessments."
+        }
+      ],
+      "notes": "Sophia credit is not counted toward Walden’s 60 upper-level (3000/4000) credits in this plan, even where Walden’s list names a 3000-level course; ask Walden whether it counts."
+    },
+    {
+      "id": "educ-3401tl",
+      "code": "EDUC 3401TL",
+      "title": "Social-Emotional Development and Positive Guidance",
+      "credits": 5,
+      "category": "major",
+      "group": "major",
+      "subgroup": "core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsecs"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+          "text": "Core competencies (75 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+          "text": "EDUC 3401TL - Social-Emotional Development and Positive Guidance [Tempo Learning®- Specific Course] (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+          "text": "Students progress through the Tempo Learning® model by successfully passing competency assessments."
+        }
+      ],
+      "notes": "Sophia credit is not counted toward Walden’s 60 upper-level (3000/4000) credits in this plan, even where Walden’s list names a 3000-level course; ask Walden whether it counts."
+    },
+    {
+      "id": "educ-3402tl",
+      "code": "EDUC 3402TL",
+      "title": "Effective Practices for Quality Programs Serving Young Children",
+      "credits": 5,
+      "category": "major",
+      "group": "major",
+      "subgroup": "core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsecs"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+          "text": "Core competencies (75 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+          "text": "EDUC 3402TL - Effective Practices for Quality Programs Serving Young Children [Tempo Learning®-Specific Course] (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+          "text": "Students progress through the Tempo Learning® model by successfully passing competency assessments."
+        }
+      ],
+      "notes": "Sophia credit is not counted toward Walden’s 60 upper-level (3000/4000) credits in this plan, even where Walden’s list names a 3000-level course; ask Walden whether it counts."
+    },
+    {
+      "id": "educ-3403tl",
+      "code": "EDUC 3403TL",
+      "title": "Early Literacy",
+      "credits": 5,
+      "category": "major",
+      "group": "major",
+      "subgroup": "core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsecs"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+          "text": "Core competencies (75 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+          "text": "EDUC 3403TL - Early Literacy [Tempo Learning®-Specific Course] (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+          "text": "Students progress through the Tempo Learning® model by successfully passing competency assessments."
+        }
+      ],
+      "notes": "Sophia credit is not counted toward Walden’s 60 upper-level (3000/4000) credits in this plan, even where Walden’s list names a 3000-level course; ask Walden whether it counts."
+    },
+    {
+      "id": "educ-3404tl",
+      "code": "EDUC 3404TL",
+      "title": "Observation, Assessment, and Planning",
+      "credits": 5,
+      "category": "major",
+      "group": "major",
+      "subgroup": "core",
+      "upper": true,
+      "institutionalOnly": true,
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+        "walden-handbook-bsecs-transfer"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+          "text": "Core competencies (75 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+          "text": "EDUC 3404TL - Observation, Assessment, and Planning [Tempo Learning®-Specific Course] (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+          "text": "Students progress through the Tempo Learning® model by successfully passing competency assessments."
+        },
+        {
+          "sourceId": "walden-handbook-bsecs-transfer",
+          "text": "No transfer credit is accepted for :EDUC 1101, EDUC 3404, EDUC 4120, EDUC 4121, or EDUC 4220."
+        }
+      ],
+      "notes": "Walden’s handbook accepts no transfer credit for EDUC 3404, so this competency is completed at Walden. Sophia credit is not counted toward Walden’s 60 upper-level (3000/4000) credits in this plan, even where Walden’s list names a 3000-level course; ask Walden whether it counts."
+    },
+    {
+      "id": "educ-4019tl",
+      "code": "EDUC 4019TL",
+      "title": "Play, Creativity, and the Arts",
+      "credits": 5,
+      "category": "major",
+      "group": "major",
+      "subgroup": "core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsecs"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+          "text": "Core competencies (75 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+          "text": "EDUC 4019TL - Play, Creativity, and the Arts [Tempo Learning®-Specific Course] (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+          "text": "Students progress through the Tempo Learning® model by successfully passing competency assessments."
+        }
+      ],
+      "notes": "Sophia credit is not counted toward Walden’s 60 upper-level (3000/4000) credits in this plan, even where Walden’s list names a 3000-level course; ask Walden whether it counts."
+    },
+    {
+      "id": "educ-4120tl",
+      "code": "EDUC 4120TL",
+      "title": "Effective Practices for Infants and Toddlers",
+      "credits": 5,
+      "category": "major",
+      "group": "major",
+      "subgroup": "core",
+      "upper": true,
+      "institutionalOnly": true,
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+        "walden-handbook-bsecs-transfer"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+          "text": "Core competencies (75 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+          "text": "EDUC 4120TL - Effective Practices for Infants and Toddlers [Tempo Learning®-Specific Course] (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+          "text": "Students progress through the Tempo Learning® model by successfully passing competency assessments."
+        },
+        {
+          "sourceId": "walden-handbook-bsecs-transfer",
+          "text": "No transfer credit is accepted for :EDUC 1101, EDUC 3404, EDUC 4120, EDUC 4121, or EDUC 4220."
+        }
+      ],
+      "notes": "Walden’s handbook accepts no transfer credit for EDUC 4120, so this competency is completed at Walden. Sophia credit is not counted toward Walden’s 60 upper-level (3000/4000) credits in this plan, even where Walden’s list names a 3000-level course; ask Walden whether it counts."
+    },
+    {
+      "id": "educ-4121tl",
+      "code": "EDUC 4121TL",
+      "title": "Meaningful Learning Experiences",
+      "credits": 10,
+      "category": "major",
+      "group": "major",
+      "subgroup": "core",
+      "upper": true,
+      "institutionalOnly": true,
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+        "walden-handbook-bsecs-transfer"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+          "text": "Core competencies (75 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+          "text": "EDUC 4121TL - Meaningful Learning Experiences [Tempo Learning®-Specific Course] (10 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+          "text": "Students progress through the Tempo Learning® model by successfully passing competency assessments."
+        },
+        {
+          "sourceId": "walden-handbook-bsecs-transfer",
+          "text": "No transfer credit is accepted for :EDUC 1101, EDUC 3404, EDUC 4120, EDUC 4121, or EDUC 4220."
+        }
+      ],
+      "notes": "Walden’s handbook accepts no transfer credit for EDUC 4121, so this competency is completed at Walden. Sophia credit is not counted toward Walden’s 60 upper-level (3000/4000) credits in this plan, even where Walden’s list names a 3000-level course; ask Walden whether it counts."
+    },
+    {
+      "id": "educ-4122tl",
+      "code": "EDUC 4122TL",
+      "title": "Learning and Teaching in Inclusive Early Childhood Settings",
+      "credits": 5,
+      "category": "major",
+      "group": "major",
+      "subgroup": "core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsecs"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+          "text": "Core competencies (75 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+          "text": "EDUC 4122TL - Learning and Teaching in Inclusive Early Childhood Settings [Tempo Learning®Specific Course] (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+          "text": "Students progress through the Tempo Learning® model by successfully passing competency assessments."
+        }
+      ],
+      "notes": "Sophia credit is not counted toward Walden’s 60 upper-level (3000/4000) credits in this plan, even where Walden’s list names a 3000-level course; ask Walden whether it counts."
+    },
+    {
+      "id": "electives-upper-1",
+      "title": "Elective at the 3000–4000 level",
+      "credits": 5,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives-upper",
+      "upper": true,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "electives-upper",
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+        "walden-catalog-web-tempo-general-education"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+          "text": "Elective courses (55 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+          "text": "At least one course (5 elective credits) must be at the 3000–4000 level."
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+          "text": "Choose 11 courses from either General Education or other Walden bachelor’s degree programs."
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "COMM 3002 - Persuasion and Negotiation (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "BUSI 3005 - Critical Thinking (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "COMM 4001 - Intercultural Communication (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "SOCI 4080C - Social Movements: Opportunities to Create Positive Social Change (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "COMM 3002",
+          "title": "Persuasion and Negotiation",
+          "credits": 5,
+          "upper": true,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        },
+        {
+          "code": "BUSI 3005",
+          "title": "Critical Thinking",
+          "credits": 5,
+          "upper": true,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        },
+        {
+          "code": "COMM 4001",
+          "title": "Intercultural Communication",
+          "credits": 5,
+          "upper": true,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        },
+        {
+          "code": "SOCI 4080C",
+          "title": "Social Movements: Opportunities to Create Positive Social Change",
+          "credits": 5,
+          "upper": true,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        }
+      ],
+      "notes": "At least one of the 11 elective courses (5 credits) must be at the 3000–4000 level. Walden Tempo courses at that level are listed as a baseline; any eligible upper-level Walden course can replace them. Sophia credit is not counted toward Walden’s 60 upper-level (3000/4000) credits in this plan, even where Walden’s list names a 3000-level course; ask Walden whether it counts."
+    },
+    {
+      "id": "electives-1",
+      "title": "Elective in any area · course 1 of 10",
+      "credits": 5,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "electives",
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+        "walden-catalog-web-tempo-general-education"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+          "text": "Elective courses (55 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+          "text": "Choose 11 courses from either General Education or other Walden bachelor’s degree programs."
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+          "text": "Students may also be eligible to transfer previous credit to meet their elective requirements."
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "PHIL 2001C - Ethics (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "PHIL 2001C",
+          "title": "Ethics",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        }
+      ],
+      "notes": "The remaining 50 elective credits may be at any level. Outside options here are only Sophia courses Walden’s list equates to a named Walden course; general-education category credit is not reused as elective credit in this plan."
+    },
+    {
+      "id": "electives-2",
+      "title": "Elective in any area · course 2 of 10",
+      "credits": 5,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "electives",
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+        "walden-catalog-web-tempo-general-education"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+          "text": "Elective courses (55 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+          "text": "Choose 11 courses from either General Education or other Walden bachelor’s degree programs."
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+          "text": "Students may also be eligible to transfer previous credit to meet their elective requirements."
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "RELG 2001 - World Religions (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "RELG 2001",
+          "title": "World Religions",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        }
+      ],
+      "notes": "The remaining 50 elective credits may be at any level. Outside options here are only Sophia courses Walden’s list equates to a named Walden course; general-education category credit is not reused as elective credit in this plan."
+    },
+    {
+      "id": "electives-3",
+      "title": "Elective in any area · course 3 of 10",
+      "credits": 5,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "electives",
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+        "walden-catalog-web-tempo-general-education"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+          "text": "Elective courses (55 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+          "text": "Choose 11 courses from either General Education or other Walden bachelor’s degree programs."
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+          "text": "Students may also be eligible to transfer previous credit to meet their elective requirements."
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "BIOL 1001 - Introduction to Biology (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "BIOL 1001",
+          "title": "Introduction to Biology",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        }
+      ],
+      "notes": "The remaining 50 elective credits may be at any level. Outside options here are only Sophia courses Walden’s list equates to a named Walden course; general-education category credit is not reused as elective credit in this plan."
+    },
+    {
+      "id": "electives-4",
+      "title": "Elective in any area · course 4 of 10",
+      "credits": 5,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "electives",
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+        "walden-catalog-web-tempo-general-education"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+          "text": "Elective courses (55 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+          "text": "Choose 11 courses from either General Education or other Walden bachelor’s degree programs."
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+          "text": "Students may also be eligible to transfer previous credit to meet their elective requirements."
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "POLI 1001 - American Government (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "POLI 1001",
+          "title": "American Government",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        }
+      ],
+      "notes": "The remaining 50 elective credits may be at any level. Outside options here are only Sophia courses Walden’s list equates to a named Walden course; general-education category credit is not reused as elective credit in this plan."
+    },
+    {
+      "id": "electives-5",
+      "title": "Elective in any area · course 5 of 10",
+      "credits": 5,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "electives",
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+        "walden-catalog-web-tempo-general-education"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+          "text": "Elective courses (55 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+          "text": "Choose 11 courses from either General Education or other Walden bachelor’s degree programs."
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+          "text": "Students may also be eligible to transfer previous credit to meet their elective requirements."
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "SOCI 1001S - Introduction to Sociology (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "SOCI 1001S",
+          "title": "Introduction to Sociology",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        }
+      ],
+      "notes": "The remaining 50 elective credits may be at any level. Outside options here are only Sophia courses Walden’s list equates to a named Walden course; general-education category credit is not reused as elective credit in this plan."
+    },
+    {
+      "id": "electives-6",
+      "title": "Elective in any area · course 6 of 10",
+      "credits": 5,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "electives",
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+        "walden-catalog-web-tempo-general-education"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+          "text": "Elective courses (55 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+          "text": "Choose 11 courses from either General Education or other Walden bachelor’s degree programs."
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+          "text": "Students may also be eligible to transfer previous credit to meet their elective requirements."
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "COMM 1008 - Communicating Within and Across Cultures (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "COMM 1008",
+          "title": "Communicating Within and Across Cultures",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        }
+      ],
+      "notes": "The remaining 50 elective credits may be at any level. Outside options here are only Sophia courses Walden’s list equates to a named Walden course; general-education category credit is not reused as elective credit in this plan."
+    },
+    {
+      "id": "electives-7",
+      "title": "Elective in any area · course 7 of 10",
+      "credits": 5,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "electives",
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+        "walden-catalog-web-tempo-general-education"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+          "text": "Elective courses (55 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+          "text": "Choose 11 courses from either General Education or other Walden bachelor’s degree programs."
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+          "text": "Students may also be eligible to transfer previous credit to meet their elective requirements."
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "ENGL 2002 - Professional Writing for Successful Communication* (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "ENGL 2002",
+          "title": "Professional Writing for Successful Communication",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        }
+      ],
+      "notes": "The remaining 50 elective credits may be at any level. Outside options here are only Sophia courses Walden’s list equates to a named Walden course; general-education category credit is not reused as elective credit in this plan."
+    },
+    {
+      "id": "electives-8",
+      "title": "Elective in any area · course 8 of 10",
+      "credits": 5,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "electives",
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+        "walden-catalog-web-tempo-general-education"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+          "text": "Elective courses (55 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+          "text": "Choose 11 courses from either General Education or other Walden bachelor’s degree programs."
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+          "text": "Students may also be eligible to transfer previous credit to meet their elective requirements."
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "BUSI 1002 - Introduction to Management (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "BUSI 1002",
+          "title": "Introduction to Management",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        }
+      ],
+      "notes": "The remaining 50 elective credits may be at any level. Outside options here are only Sophia courses Walden’s list equates to a named Walden course; general-education category credit is not reused as elective credit in this plan."
+    },
+    {
+      "id": "electives-9",
+      "title": "Elective in any area · course 9 of 10",
+      "credits": 5,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "electives",
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+        "walden-catalog-web-tempo-general-education"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+          "text": "Elective courses (55 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+          "text": "Choose 11 courses from either General Education or other Walden bachelor’s degree programs."
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+          "text": "Students may also be eligible to transfer previous credit to meet their elective requirements."
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "BUSI 2001 - Business Law (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "BUSI 2001",
+          "title": "Business Law",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        }
+      ],
+      "notes": "The remaining 50 elective credits may be at any level. Outside options here are only Sophia courses Walden’s list equates to a named Walden course; general-education category credit is not reused as elective credit in this plan."
+    },
+    {
+      "id": "electives-10",
+      "title": "Elective in any area · course 10 of 10",
+      "credits": 5,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "electives",
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+        "walden-catalog-web-tempo-general-education"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+          "text": "Elective courses (55 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+          "text": "Choose 11 courses from either General Education or other Walden bachelor’s degree programs."
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+          "text": "Students may also be eligible to transfer previous credit to meet their elective requirements."
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "ECON 1002 - Microeconomics (5 credits)"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "ECON 1002",
+          "title": "Microeconomics",
+          "credits": 5,
+          "upper": false,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education"
+          ]
+        }
+      ],
+      "notes": "The remaining 50 elective credits may be at any level. Outside options here are only Sophia courses Walden’s list equates to a named Walden course; general-education category credit is not reused as elective credit in this plan."
+    },
+    {
+      "id": "educ-4220tl",
+      "code": "EDUC 4220TL",
+      "title": "Early Childhood Professionalism",
+      "credits": 5,
+      "category": "major",
+      "group": "major",
+      "subgroup": "capstone",
+      "upper": true,
+      "institutionalOnly": true,
+      "sourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+        "walden-handbook-bsecs-transfer"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+          "text": "Capstone competencies (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+          "text": "EDUC 4220TL - Early Childhood Professionalism [Tempo Learning®-Specific Course] (5 credits)"
+        },
+        {
+          "sourceId": "walden-handbook-bsecs-transfer",
+          "text": "No transfer credit is accepted for :EDUC 1101, EDUC 3404, EDUC 4120, EDUC 4121, or EDUC 4220."
+        }
+      ],
+      "notes": "Capstone competency, planned last and completed at Walden (the handbook accepts no transfer credit for EDUC 4220).",
+      "prerequisites": [
+        "educ-1005tl",
+        "educ-1101tl",
+        "educ-1102tl",
+        "educ-2102tl",
+        "educ-2403tl",
+        "educ-3013tl",
+        "educ-3401tl",
+        "educ-3402tl",
+        "educ-3403tl",
+        "educ-3404tl",
+        "educ-4019tl",
+        "educ-4120tl",
+        "educ-4121tl",
+        "educ-4122tl"
+      ],
+      "prerequisiteSourceIds": [
+        "walden-catalog-2025-26-feb-2026-tempo-bsecs"
+      ],
+      "prerequisiteNotes": "Planned last, after the core competencies (the catalog lists it as the Capstone Competency)."
+    }
+  ]
+}
