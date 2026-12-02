@@ -61,3 +61,23 @@ test('doctoral pages have one primary action, state chips, quotes and visible lo
   assert.doesNotMatch(html,/Accepted/);
   const hub=renderDoctoralHub(built);assert.equal((hub.match(/class="site-button"/g)||[]).length,1);assert.match(hub,/\/doctorates\/south-college-dba\//);
 });
+
+test('South EdD, DMin, DMSc and Post-Master\'s DNP use catalog-sourced credits, the CBE term rate and the school\'s own typical range',()=>{
+  const by=Object.fromEntries(built.programs.map(p=>[p.id,p]));
+  const edd=by['south-college-edd'],dmin=by['south-college-dmin'],dmsc=by['south-college-dmsc'],dnp=by['south-college-dnp-post-masters'];
+  assert.deepEqual([edd.facts.credits.value,edd.facts.credits.unit,edd.facts.maximumTime.months], [90,'quarter',54]);
+  assert.equal(edd.facts.courses.state,'conflict');
+  assert.deepEqual(edd.estimate.typicalRange.monthsLow,18);assert.equal(edd.estimate.typicalRange.monthsHigh,30);
+  assert.equal(edd.estimate.typicalRange.totalLow,23435);assert.equal(edd.estimate.typicalRange.totalHigh,38825);
+  assert.equal(edd.estimate.longest.total,69605);
+  assert.deepEqual([dmin.facts.credits.value,dmin.facts.credits.unit],[45,'quarter']);
+  assert.equal(dmin.facts.maximumTime.state,'not-found');
+  assert.equal(dmin.estimate.typicalRange.totalLow,23435);
+  assert.deepEqual([dmsc.facts.credits.value,dmsc.facts.courses.value],[50,10]);
+  assert.deepEqual([dmsc.estimate.typicalRange.monthsLow,dmsc.estimate.typicalRange.monthsHigh],[18,24]);
+  assert.equal(dmsc.estimate.typicalRange.totalHigh,31130);
+  assert.equal(dnp.facts.credits.value,60);assert.equal(dnp.facts.typicalTime.state,'conflict');
+  assert.equal(dnp.estimate.typicalRange.monthsLow,18);assert.equal(dnp.estimate.typicalRange.monthsHigh,30);
+  assert(!dnp.estimate.typicalRange.totalLow.toString().includes('245'),'the $245 nursing fee is not silently added');
+  for(const p of [edd,dmin,dmsc,dnp]){assert.equal(p.facts.tuition.amount,7000);assert.equal(p.facts.transfer.value,0);assert.equal(p.facts.session.months,6);}
+});
