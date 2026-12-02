@@ -156,7 +156,7 @@ async function test(name, fn) {await fn(); count++; console.log('PASS '+name);}
       const estimate = page.locator('#sheet-planning-range .plan-estimate');
       assert(await estimate.isVisible(),'The planning estimate is visible on a phone');
       assert.match(await estimate.innerText(),/Before aid/);
-      assert.match(await estimate.innerText(),/Study pace is an assumption/);
+      assert.match(await estimate.textContent(),/Study pace is an assumption/);
       const basis = page.locator('#sheet-savings .savings-simple-basis');
       assert(await basis.isVisible(),'Rate basis and scope must remain visible on a phone');
       assert.match(await basis.innerText(),/standard published tuition/);
