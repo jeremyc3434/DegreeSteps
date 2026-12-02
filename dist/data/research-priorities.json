@@ -1,28 +1,28 @@
 {
   "schemaRevision": "research-priorities-v1",
-  "revision": "research-priorities-v1:94679f35cfa36940748a13638293e23a12cc2a73b31414885cd020ff6d5cfac3",
+  "revision": "research-priorities-v1:278400f779eca1b24f63a8b1fbd02bb53e957922ef1a9cdc2494399e2cb3d881",
   "asOf": "2026-12-01",
   "inputFingerprints": {
     "inventory": "5641a61bc3ad2f827256cb7c64f05d9e91e5d46720938a1033ab2eb1800c60b4",
-    "models": "22c8eb70ca8a9e33f2316ae38830a81966820358a3e0a7407c1f139cec7e962b",
+    "models": "156695f895df63b3203c9a7c420b8338380c2b9086d118375832c4df31295ea6",
     "pathways": "724ccdc082fc8c4659451d1e3e3c7b85df95e4c1a026e50bad5c7d87c8a6e1f2",
     "programCatalog": "85ee4459fcf96c73e6ac8f900e9aa0dba8e80b89150b8d9811fdf12577d38d9a",
-    "providerCoverage": "7b662dd742b1a4d6263d76dc0ec5a06be65209f91d7cb42e1bc8043b8e6abb9a",
+    "providerCoverage": "54371ada0fffe12d035256ab61add10feaad816dcfd3320752453441d19954b5",
     "providerDiscovery": "3071f4db1055a48686b22f38dc16872f870026bb93941c5f8486214298eda90c",
-    "quality": "138e5f79129df8383770ba5ccccfa3543d67c88a4ed32cbc4011860edddeda08",
-    "registry": "ac3253bd50c3307cef5f2241ead49edc901c6ec9675255458147b9a4da3b4175",
+    "quality": "9e7dad91887690ce824176cb126c7b35faf400f49d0c8e6dba4c63ca2473fa34",
+    "registry": "60de52237f037cfef9ebaa45eebb24c93591626547924c70aff62af230b65796",
     "schoolInsights": "f83f297787c7aec71b0375a21451e3c1b13006b7727a5365e570dc92fcf0ca85",
     "tesuExamReview": "5d9b52d81bbe4375dc9d1ad7acd2e8d1c00bf62e59b79bd4a303cbaf2505fb0e",
     "umpiPrimaryReview": "c2345e5b07e6db37f4876b2c17180e9a220aff6676f31b5dbebc99c2baaf184c"
   },
-  "academicRegistryRevision": "academic-v1:571f286fa0a736ef90c18f3b2ad643b0da1366e68c91926593668c9eb03b3815",
+  "academicRegistryRevision": "academic-v1:10f257f0b8570e2d8c4797b41031c8a546ae4d28f1274d2a4bde5bf3363c0249",
   "scope": "Cross-school research prioritization from the existing directory, exact model registry, recorded publication checks and sourced policy channels. This static backlog does not publish a degree map, grant student credit, establish popularity or start a research job.",
   "summary": {
     "schools": 29,
-    "programs": 1791,
+    "programs": 1792,
     "directoryPrograms": 1634,
-    "modelPrograms": 189,
-    "availableTemplates": 183,
+    "modelPrograms": 190,
+    "availableTemplates": 184,
     "publicationReady": 59,
     "unmappedPrograms": 1589,
     "inventoryCandidates": 95,
@@ -53,7 +53,7 @@
       "reason": "A school publishes accepted or case-by-case alternative-credit information, but degree mappings or publication review remain incomplete. Acceptance is not a degree placement.",
       "order": 1,
       "schoolCount": 7,
-      "programCount": 141,
+      "programCount": 142,
       "inventoryCandidateCount": 0
     },
     {
@@ -1031,6 +1031,7 @@
       ],
       "paceModels": [
         "competency-subscription",
+        "course-term",
         "self-paced"
       ],
       "transferEvidence": {
@@ -1092,16 +1093,17 @@
         "phoenix-cb-rn-bsn",
         "phoenix-da-bs-health-management",
         "phoenix-da-bs-information-technology",
-        "phoenix-da-ms-psychology"
+        "phoenix-da-ms-psychology",
+        "university-of-phoenix-bs-business"
       ],
       "coverage": {
         "directoryPrograms": 7,
-        "programCount": 7,
-        "models": 6,
-        "availableTemplates": 4,
+        "programCount": 8,
+        "models": 7,
+        "availableTemplates": 5,
         "publicationReady": 4,
         "unmappedPrograms": 1,
-        "needsResearchPrograms": 2
+        "needsResearchPrograms": 3
       },
       "groupId": "alternative-credit-map-gap",
       "nextActions": [
@@ -1117,7 +1119,7 @@
         },
         {
           "id": "resolve-existing-models",
-          "label": "Resolve remaining evidence and publication findings in 2 modeled program entries.",
+          "label": "Resolve remaining evidence and publication findings in 3 modeled program entries.",
           "kind": "resolve-existing-models"
         }
       ]
@@ -16407,6 +16409,88 @@
           "id": "map-transfer-options",
           "label": "Map eligible original courses to named requirements; apply source caps, residency, major and upper-level rules.",
           "kind": "map-transfer-options"
+        }
+      ],
+      "limitsAreNotCoursePlacements": true
+    },
+    {
+      "id": "university-of-phoenix-bs-business",
+      "parentId": null,
+      "schoolId": "university-of-phoenix",
+      "title": "Bachelor of Science in Business",
+      "level": "bachelor",
+      "catalog": "University of Phoenix Online Academic Catalog 2026-2027 (Volume 60)",
+      "modalities": [
+        "online"
+      ],
+      "sourceStatus": "existing-degree-model",
+      "coverageStatus": "available-proposed-template",
+      "groupId": "alternative-credit-map-gap",
+      "modelId": "curriculum-university-of-phoenix-bs-business",
+      "availableTemplate": true,
+      "publicationReady": false,
+      "publicationReasonCodes": [
+        "mapping-evidence"
+      ],
+      "programPolicy": {
+        "scope": "Exact degree model only; not a school-wide acceptance claim.",
+        "degreeQuantity": 120,
+        "unit": "semester",
+        "totalTransferMaximum": 90,
+        "alternativeCreditMaximum": null,
+        "totalLimitSourceUrls": [
+          "https://www.phoenix.edu/content/dam/edu/degrees/doc/academic-catalog/online.pdf#pages=1,121-122,148-151&columns=2",
+          "https://www.phoenix.edu/content/dam/edu/degrees/doc/academic-catalog/online.pdf#pages=1,183-185&columns=2"
+        ],
+        "alternativeLimitSourceUrls": []
+      },
+      "evidenceUrls": [
+        "https://cdn2.sophia.org/spcc_courses/231/syllabus_pdf/f8789831cad6f8796990dabcd19d5da0.pdf",
+        "https://cdn2.sophia.org/spcc_courses/266/syllabus_pdf/1024f60d257da0d5a876eec56516600b.pdf",
+        "https://cdn2.sophia.org/spcc_courses/267/syllabus_pdf/602ea557335a1b602722effbc692628a.pdf",
+        "https://cdn2.sophia.org/spcc_courses/270/syllabus_pdf/88a60251b597479a35a6ea5a8cc5e005.pdf",
+        "https://cdn2.sophia.org/spcc_courses/283/syllabus_pdf/5845534b35f4ff8e1b521c0dbee6143d.pdf",
+        "https://cdn2.sophia.org/spcc_courses/289/syllabus_pdf/65e53b85a6f63e6e17f38692cdca063d.pdf",
+        "https://cdn2.sophia.org/spcc_courses/294/syllabus_pdf/894b07fa5579ca85384628f65e21e136.pdf",
+        "https://cdn2.sophia.org/spcc_courses/304/syllabus_pdf/2f6d8ec75f264abcf395d416b21a5bb0.pdf",
+        "https://cdn2.sophia.org/spcc_courses/362/syllabus_pdf/2b6d8d5b16810ac0394e4e3882ae9ec0.pdf",
+        "https://phoenix.sophia.org/",
+        "https://wgucollegeofbusiness.sophia.org/",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=3c12d02f-fa71-f011-bec3-002248094d08&oid=76099b28-9016-e811-810f-5065f38bf0e1&org=SOPHIA+Learning%2C+LLC",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=447a204a-f9c4-ee11-9079-00224805fa3a&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=897fa92d-849e-ee11-be37-00224805fa3a&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=90281669-d25b-ee11-be6f-00224805fa3a&oid=76099b28-9016-e811-810f-5065f38bf0e1&org=SOPHIA+Learning%2C+LLC",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=fa4aa190-e3df-ef11-8eea-6045bd043849&oid=76099b28-9016-e811-810f-5065f38bf0e1&org=SOPHIA+Learning%2C+LLC",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=fcba050f-f137-f011-8c4e-002248094d08&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=ff2dbbd7-e1be-ef11-b8e9-6045bd043849&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2C+LLC&cid=00952ba0-0a23-f111-8341-000d3a3063b4&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Organization.aspx?k=SOPH-0015",
+        "https://www.acenet.edu/National-Guide/Pages/Organization.aspx?oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.phoenix.edu/content/dam/edu/degrees/doc/academic-catalog/online.pdf#page=183",
+        "https://www.phoenix.edu/content/dam/edu/degrees/doc/academic-catalog/online.pdf#pages=1,121-122,148-151&columns=2",
+        "https://www.phoenix.edu/content/dam/edu/degrees/doc/academic-catalog/online.pdf#pages=1,183-185&columns=2",
+        "https://www.phoenix.edu/content/dam/edu/degrees/doc/academic-catalog/online.pdf#pages=1,22&columns=2",
+        "https://www.phoenix.edu/content/dam/edu/degrees/doc/academic-catalog/online.pdf#pages=471,475",
+        "https://www.phoenix.edu/tuition-financial-aid/alternative-credit-options.html",
+        "https://www.phoenix.edu/tuition.html",
+        "https://www.sophia.org/online-courses/business/human-resource-management/",
+        "https://www.sophia.org/online-courses/business/operations-management/",
+        "https://www.sophia.org/online-courses/computer-science-and-it/introduction-to-java-programming/",
+        "https://www.sophia.org/online-courses/humanities/ancient-greek-philosophers/",
+        "https://www.sophia.org/online-courses/humanities/art-history-i/",
+        "https://www.sophia.org/online-courses/humanities/art-history-ii/",
+        "https://www.sophia.org/online-courses/humanities/critical-thinking/"
+      ],
+      "nextActions": [
+        {
+          "id": "map-transfer-options",
+          "label": "Map eligible original courses to named requirements; apply source caps, residency, major and upper-level rules.",
+          "kind": "map-transfer-options"
+        },
+        {
+          "id": "resolve-model-findings",
+          "label": "Resolve this model’s recorded publication findings: mapping-evidence.",
+          "kind": "resolve-model-findings"
         }
       ],
       "limitsAreNotCoursePlacements": true
@@ -116268,8 +116352,8 @@
   },
   "providerCoverage": {
     "schemaRevision": "provider-coverage-v1",
-    "revision": "provider-coverage-v1:43d21b2bc3bb991225a56aac31a7accffd3d9c4f99c0daef838a51e72ebbb7c6",
-    "registryRevision": "academic-v1:571f286fa0a736ef90c18f3b2ad643b0da1366e68c91926593668c9eb03b3815",
+    "revision": "provider-coverage-v1:95b33b803c9b3194222185dc67439402f55cea3d664405c21d756f8909bb8ab8",
+    "registryRevision": "academic-v1:10f257f0b8570e2d8c4797b41031c8a546ae4d28f1274d2a4bde5bf3363c0249",
     "asOf": "2026-12-01",
     "privateStudentRecordsIncluded": false,
     "runtimeAiCalls": 0,
@@ -117176,18 +117260,18 @@
         "sourceReviewedMappedIdentities": 77,
         "receivingClaims": {
           "institutionSourceBound": 522,
-          "providerPublished": 412,
+          "providerPublished": 450,
           "unresolved": 380,
-          "total": 1314
+          "total": 1352
         },
         "placements": {
           "institutionSourceBound": 2190,
-          "providerPublished": 2367,
+          "providerPublished": 2424,
           "unresolved": 4483,
-          "total": 9040
+          "total": 9097
         },
-        "modelsWithOptions": 179,
-        "modelsEnabledByDefault": 136,
+        "modelsWithOptions": 180,
+        "modelsEnabledByDefault": 137,
         "publicationReadyAlternativeModels": 51,
         "publicationReadyBaselineModels": 49,
         "assessment": {
@@ -117618,11 +117702,11 @@
     ],
     "inputFingerprints": {
       "directory": "2537d14d77e9798c4f49734feba1633f017f4f08acc5ce42eb96cbfbeed16a94",
-      "courseCatalogs": "be606d7c88f0ce42440d8f329b7382e2c70e941a16e8d5f05641acc2504e3197",
-      "models": "1f3a4a08240222766603153dafc312944fb5c093dc0c2e09a54f38279af69982",
-      "publication": "ee618f3c549249ac98581aa3a578d6aa6de1893a4e89c63b0093f390ae3b993e",
-      "baselines": "068e0f58a14f1055cde776431aac0fb712460d42b366fc53afbe829e9dbcf095",
-      "rates": "5592810f19a772524ed7e4c7f5792ab414bae72c1bbed6afb685f32070191c75",
+      "courseCatalogs": "2baeb24a882a162d2e361ef650bbbe2bea63b53242d550716f024ae32685bf4e",
+      "models": "2c472b4f01b45373aa149e5f9aa40ac05701c4c0ac581edbd6783e5ffc388994",
+      "publication": "3653425dabe03b59ea697baae92e44e6a97b74ebf98e6198a8b5f20592d65a44",
+      "baselines": "2db05916d26fa41adc2263bc1bacd80782e201cfefc6dcfe9eb7b627a88eb15e",
+      "rates": "4aaf4a2f940938e5bb11d47f8f4bc700414cbc0570ce54831e38597c07f42ef0",
       "assessment": "ac14cdc8e258aee79b3a9caca92b79109590e8ac81283dc9cf5646bc4d6995c6"
     }
   }
