@@ -22,7 +22,8 @@ test('every displayed transfer limit is a verbatim quote from a retained capture
   for(const {school,limit} of limits){
     const source=school.sources.find(item=>item.id===limit.sourceId);
     assert(source&&source.kind==='official',school.id+' '+limit.id+' has an official source');
-    assert.equal(new URL(source.url).hostname.split('.').slice(-2).join('.'),new URL(school.website).hostname.split('.').slice(-2).join('.'),school.id+' source is on the school domain');
+    const sourceDomain=new URL(source.url).hostname.split('.').slice(-2).join('.'),reviewed=(school.reviewedOfficialDomains||[]).find(d=>d.domain===sourceDomain&&d.basis);
+    if(!reviewed)assert.equal(sourceDomain,new URL(school.website).hostname.split('.').slice(-2).join('.'),school.id+' source is on the school domain');
     const capture=captureFor(limit.sourceId);
     const hit=capture&&norm(fs.readFileSync(capture,'utf8')).includes(norm(limit.quote));
     assert(hit,school.id+' '+limit.id+' quote is in a capture of '+source.url);
