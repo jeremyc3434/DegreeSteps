@@ -83,3 +83,11 @@ test('the deadline aborts a stalled request and provider diagnostics are not log
 test('a missing mandatory build artifact fails before any network request',async t=>{
  for(const route of ['/data/program-catalog.json','/courses.html','/courses.js','/data/course-catalog.json','/portal.html','/portal.js','/guide-engine.js','/sheet-state.js','/student-checklist.js','/journey-engine.js','/school.js','/degree-audit.html','/degree-audit.js','/requirements-baselines.js','/data/requirements-baselines.json','/sheet.js']){const f=await fixture(t);await rm(join(f.root,route));await assert.rejects(checkStagingRelease(f.options),{code:'built-asset-unavailable',route});assert.deepEqual(f.calls,[]);}
 });
+test('a staging release that is still propagating settles once the new bytes arrive',async t=>{
+ const f=await fixture(t);let seen=0;
+ const staleThenFresh=async(url,options)=>{if(new URL(url).pathname==='/brand.css'&&++seen<=3)return new Response('body { color: red; }',{headers});return f.options.fetchImpl(url,options);};
+ await assert.rejects(checkStagingRelease({...f.options,fetchImpl:staleThenFresh}),{code:'release-bytes-mismatch',route:'/brand.css'});
+ seen=0;const results=await checkStagingRelease({...f.options,fetchImpl:staleThenFresh,attempts:2,propagationAttempts:6,propagationDelayMs:0});
+ assert(results.every(item=>item.sha256===item.expectedSha256||item.index));assert.equal(f.logs.filter(entry=>entry.result==='release-bytes-pending').length,3);
+ for(const override of [{propagationAttempts:37},{propagationDelayMs:10001}])await assert.rejects(checkStagingRelease({...f.options,...override}),{code:'invalid-check-bounds'});
+});
