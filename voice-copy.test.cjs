@@ -66,3 +66,8 @@ test('school pages and the journal keep school confirmation visible while the re
   assert.match(school,/Ask the school to evaluate your records\./);assert.match(school,/written confirmation/);
   assert.match(school,/what to confirm with the school before you transfer credit/);
 });
+test('the plan screen labels school-confirmed credits as confirmed by the school, never "Already accepted"',()=>{
+  const source=fs.readFileSync(path.join(dist,'plan-starter-workspace.js'),'utf8');
+  assert.match(source,/<dt>Confirmed by the school<\/dt>/);
+  assert.doesNotMatch(source,/Already accepted/);
+});
