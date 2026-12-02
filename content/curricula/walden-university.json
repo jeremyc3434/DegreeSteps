@@ -4761,7 +4761,7 @@
       "modalities": [
         "online"
       ],
-      "paceModel": "course-term",
+      "paceModel": "competency-subscription",
       "id": "curriculum-walden-university-bs-business-administration-tempo",
       "routeIds": [
         "walden-university-bs-business-administration-tempo"
@@ -4921,6 +4921,9 @@
           "Scholarships and employer aid are not applied."
         ]
       },
+      "learningFormat": "Tempo Learning®",
+      "competencyBased": true,
+      "selfPaced": true,
       "pacePolicy": {
         "subscriptionMonths": 3,
         "sourceIds": [

@@ -134,6 +134,7 @@ const mf={
   sourceIds:[TUIT,FEES],sourceUrl:'https://academics.waldenu.edu/handbook/tuition/tempo',checkedOn:CHECKED,quotes:[q.subscription,rateBlock,q.noPerCredit,q.feeNow,q.feeLater],
   notes:['$2,900 per 3-month subscription period is the published Tempo BSBA tuition before March 1, 2027, plus a $185 program fee each subscription period. The handbook lists $3,000 (printed “$3.000”) and a $190 fee on or after March 1, 2027.','The number of paid subscription periods is the student’s own scenario input; Walden does not price Tempo per credit.'],
   exclusions:['Books, resources and any other fees not named on the handbook pages are not included.','Outside-provider subscriptions are estimated separately.','Scholarships and employer aid are not applied.']},
+ paceModel:'competency-subscription',learningFormat:'Tempo Learning®',competencyBased:true,selfPaced:true,
  pacePolicy:{subscriptionMonths:3,sourceIds:[TUIT,TCAT],basis:'Self-paced, competency-based Tempo Learning® progression billed in 3-month subscription periods. This is a format opportunity: Walden publishes no completion time, and the number of subscription periods depends on the student.'},
  paceSourceUrl:'https://academics.waldenu.edu/handbook/tuition/tempo',
  policySourceIds:[TCAT,TGE,HB,HBALL,SIGNUP],
