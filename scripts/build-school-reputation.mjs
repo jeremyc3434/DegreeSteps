@@ -53,22 +53,66 @@ export function legalRecord(rankings){
  const sources=Object.entries(legal.sources).map(([id,source])=>({id,title:source.title,publisher:source.publisher,url:source.url&&httpsURL(source.url)?source.url:null,accessed:source.accessed,note:source.note||null}));
  return{checkedOn:legal.checkedOn,window:legal.window,olderBefore:legal.olderBefore,sources,exclusions:legal.exclusions||[],schools};
 }
+const SENTIMENT_FILE='content/rankings/reputation/student-sentiment.json';
+const TONES=new Set(['praise','concern','mixed']);
+const FORUM_HOSTS=/^(?:www\.|old\.)?(?:reddit\.com|degreeforum\.net)$/;
+const USERNAME=/(?:^|[\s(])\/?u\/[A-Za-z0-9_-]{3,}|@[A-Za-z0-9_]{3,}/;
+const SCORE=/\b\d+(?:\.\d+)?\s*(?:\/\s*(?:5|10|100)|stars?|out of)\b/i;
+/** Validates the reviewed student-discussion themes. Themes are context only: no scores, no usernames, 2+ linked threads each. */
+export function sentimentRecord(rankings){
+ const doc=readJSON(SENTIMENT_FILE,true);
+ if(!doc)return null;
+ const fail=message=>{throw new Error(`${SENTIMENT_FILE}: ${message}`);};
+ if(doc.affectsRatings!==false)fail('affectsRatings must be false.');
+ if(!ISO.test(doc.checkedOn))fail('checkedOn must be an ISO date.');
+ if(!doc.caveat||!/self-selected/i.test(doc.caveat))fail('the caveat must say the sample is self-selected.');
+ const ids=new Set(rankings.schools.map(school=>school.id)),seen=new Set(),schools=new Map();
+ for(const school of doc.schools||[]){
+  if(!ids.has(school.id))continue;
+  if(seen.has(school.id))fail(`${school.id} appears twice.`);seen.add(school.id);
+  if(!['themes','thin'].includes(school.state))fail(`${school.id} has an unknown state.`);
+  if(!Array.isArray(school.searched)||!school.searched.length)fail(`${school.id} must list where we looked.`);
+  if(!Number.isInteger(school.threadsReviewed)||school.threadsReviewed<0)fail(`${school.id} needs a thread count.`);
+  const themes=(school.themes||[]).map((theme,i)=>{
+   const where=`${school.id} theme ${i+1}`;
+   if(!theme.label||!theme.summary||!TONES.has(theme.tone))fail(`${where} needs a label, summary and tone.`);
+   const threads=(theme.threads||[]);
+   if(new Set(threads.map(thread=>thread.url)).size<2)fail(`${where} needs at least two different linked threads.`);
+   for(const thread of threads){
+    let host='';try{host=new URL(thread.url).hostname;}catch{}
+    if(!httpsURL(thread.url)||!FORUM_HOSTS.test(host))fail(`${where} links must be https Reddit or DegreeForum threads.`);
+    if(!thread.title||!thread.quote||thread.quote.length>220)fail(`${where} needs a thread title and a short quote.`);
+    if(thread.date&&!ISO.test(thread.date))fail(`${where} thread date must be ISO.`);
+   }
+   for(const text of [theme.label,theme.summary,...threads.flatMap(thread=>[thread.title,thread.quote])]){if(USERNAME.test(text))fail(`${where} must not include usernames.`);if(SCORE.test(text))fail(`${where} must not include star or numeric scores.`);}
+   return {label:theme.label,tone:theme.tone,summary:theme.summary,threads:threads.map(thread=>({url:thread.url,site:/reddit/.test(new URL(thread.url).hostname)?'Reddit':'DegreeForum',title:thread.title,date:thread.date||null,quote:thread.quote}))};
+  });
+  if(school.state==='themes'&&(themes.length<2||themes.length>5))fail(`${school.id} needs 2 to 5 themes.`);
+  if(school.state==='thin'&&themes.length)fail(`${school.id} is thin but lists themes.`);
+  const dates=themes.flatMap(theme=>theme.threads.map(thread=>thread.date)).filter(Boolean).sort();
+  schools.set(school.id,{state:school.state,checkedOn:doc.checkedOn,threadsReviewed:school.threadsReviewed,dateRange:dates.length?{from:dates[0],to:dates[dates.length-1]}:null,searched:school.searched,themes});
+ }
+ return {checkedOn:doc.checkedOn,caveat:doc.caveat,method:doc.method||null,schools};
+}
 const readJSON=(file,optional=false)=>{const p=path.join(root,file);if(optional&&!fs.existsSync(p))return null;return JSON.parse(fs.readFileSync(p,'utf8'));};
 export function buildSchoolReputation(){
  const rankings=readJSON('dist/data/college-rankings.json');
  const hd=(rankings.sources||[]).find(source=>source.id==='nces-hd2025');
  if(!hd)throw new Error('The IPEDS HD2025 directory source is missing from the ranking data.');
  const legal=legalRecord(rankings);
+ const sentiment=sentimentRecord(rankings);
  const schools=rankings.schools.map(school=>{
   const value=CONTROL.has(school.control)?school.control:'unknown';
   const entry={id:school.id,unitid:school.unitid??null,name:school.name,aliases:school.aliases||[],control:{value,field:'CONTROL',dataYear:hd.academicYear||'2025',sourceIds:value==='unknown'?[]:['nces-hd2025']}};
   if(legal)entry.legal=legal.schools.get(school.id)||{state:'not-checked',openCount:0,checkedOn:null,sourcesChecked:[],entries:[]};
+  if(sentiment)entry.sentiment=sentiment.schools.get(school.id)||{state:'not-checked',checkedOn:null,threadsReviewed:0,dateRange:null,searched:[],themes:[]};
   return entry;
  }).sort((a,b)=>a.name.localeCompare(b.name)||a.id.localeCompare(b.id));
  const counts={};for(const school of schools)counts[school.control.value]=(counts[school.control.value]||0)+1;
  const legalCounts={};if(legal)for(const school of schools)legalCounts[school.legal.state]=(legalCounts[school.legal.state]||0)+1;
  const doc={schemaVersion:1,asOf:rankings.asOf,purpose:'Informational school signals. Never used in ratings, rank numbers or ordering.',affectsRatings:false,sources:[{id:hd.id,url:hd.url,title:hd.title,kind:hd.kind,checkedOn:hd.checkedOn,academicYear:hd.academicYear,sha256:hd.sha256}],summary:{schools:schools.length,control:counts},schools};
  if(legal){doc.summary.legal=legalCounts;doc.legal={checkedOn:legal.checkedOn,window:legal.window,olderBefore:legal.olderBefore,sources:legal.sources,exclusions:legal.exclusions};}
+ if(sentiment){const c={};for(const school of schools)c[school.sentiment.state]=(c[school.sentiment.state]||0)+1;doc.summary.sentiment=c;doc.sentiment={checkedOn:sentiment.checkedOn,caveat:sentiment.caveat,method:sentiment.method};}
  return doc;
 }
 function writeOrCheck(data,check){const rendered=JSON.stringify(data)+'\n',p=path.join(root,OUTPUT);if(check){if(!fs.existsSync(p)||fs.readFileSync(p,'utf8')!==rendered)throw new Error(`${OUTPUT} is stale; run node scripts/build-school-reputation.mjs`);}else fs.writeFileSync(p,rendered);}
