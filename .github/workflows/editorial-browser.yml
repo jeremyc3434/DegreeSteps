@@ -90,6 +90,10 @@ on:
       - 'dist/data/rankings-expansion-priorities.json'
       - 'rankings-browser.test.cjs'
       - 'rankings-school-flow.test.cjs'
+      - 'dist/reputation.js'
+      - 'dist/data/school-reputation.json'
+      - 'scripts/*reputation*'
+      - 'rankings-reputation-browser.test.cjs'
       - 'browser-device-pool.test.cjs'
       - 'test-support/browser-device-pool.cjs'
       - 'transfer-coverage-browser.test.cjs'
@@ -131,6 +135,7 @@ jobs:
           export CHROMIUM_PATH="$(command -v google-chrome)"
           test -n "$CHROMIUM_PATH"
           node rankings-browser.test.cjs
+          node rankings-reputation-browser.test.cjs
           node finder-loading-browser.test.cjs
           node wgu-source-reuse-browser.test.cjs
           node transfer-coverage-browser.test.cjs
@@ -148,6 +153,7 @@ jobs:
           name: editorial-public-browser
           path: |
             outputs/rankings/browser
+            outputs/rankings/reputation-browser
             outputs/finder-loading/browser
             outputs/wgu-source-reuse/browser
             outputs/transfer-coverage/browser
