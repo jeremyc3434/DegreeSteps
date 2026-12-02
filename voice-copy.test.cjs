@@ -59,3 +59,8 @@ test('articles: the long author bio is folded behind "How we research" and the c
   assert.doesNotMatch(html,/Keep the exact program in view/);
   assert.match(html,/id="sources"/,'sources stay on the page');
 });
+test('the plan screen labels school-confirmed credits as confirmed by the school, never "Already accepted"',()=>{
+  const source=fs.readFileSync(path.join(dist,'plan-starter-workspace.js'),'utf8');
+  assert.match(source,/<dt>Confirmed by the school<\/dt>/);
+  assert.doesNotMatch(source,/Already accepted/);
+});
