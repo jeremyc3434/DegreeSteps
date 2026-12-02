@@ -28,10 +28,14 @@ found in those sources, not that none exists.
 - **For every college:** the Department of Education DAPIP accreditation-actions export, the 46 Federal Student Aid heightened
   cash monitoring lists (March 2015 to June 2026), a CFPB enforcement search by name and parent company, *Sweet v. Cardona*
   Exhibit C, and the Federal Student Aid borrower-defense announcements.
-- **For colleges added in December 2026 (and Sullivan University, corrected by the same check):** the institutional accreditor's own public
-  list of colleges on warning, probation, notice or show cause (SACSCOC roll, NECHE, HLC, MSCHE and WSCUC pages), because the Department's
-  export can lag and labels some SACSCOC and NECHE warnings “Heightened Monitoring or Focused Review.” Backlog: run the same read for the
-  other colleges.
+- **For every college:** the institutional accreditor's own current public list of colleges on warning, probation, notice or show
+  cause (SACSCOC roll, HLC Public Disclosure Notices, MSCHE non-compliance list, NECHE list, WSCUC status pages, NWCCU directory
+  pages; ACCJC lists no Rankings college), because the Department's export can lag and labels some SACSCOC and NECHE warnings
+  “Heightened Monitoring or Focused Review.” Each page or PDF is kept as text in `accreditor-captures/` with `manifest.json` (URL, accessed
+  date, SHA-256 of the text and of the downloaded original, quote) and `lists.json` (every listed institution and the Rankings college it
+  matches). HLC's and NWCCU's sites block automated downloads from the research box, so those are text captures (hash of the text only).
+  `build-legal-record.py` reads the captures and stops if a Rankings college is flagged on its accreditor's list without an open record,
+  if an open record is not on the list, or if a list name looks like a Rankings college but is not matched or dismissed.
 - **For for-profit colleges and large online colleges:** targeted searches for FTC, state attorney general, Department of Education
   fine and court records.
 
@@ -41,7 +45,8 @@ lawsuits, state licensing citations, program-level accreditation and routine acc
 different college owned by the same company, parent-company SEC matters, and records dated before 2012.
 
 ## Updating
-1. Download the raw inputs into a research folder outside the repo, and set `LEGAL_RESEARCH_DIR` to it.
+1. Download the raw inputs into a research folder outside the repo, and set `LEGAL_RESEARCH_DIR` to it. Re-capture every accreditor list
+   (replace the text files in `accreditor-captures/`, then run `python3 scripts/research/accreditor_lists.py --write-manifest <folders holding the downloaded originals>`).
 2. Run `scripts/research/legal-dapip-actions.py`, `legal-hcm.py` and `legal-cfpb.py`, then `build-legal-record.py`.
    The Python needs `openpyxl` and `xlrd`.
 3. Review each new entry against its source. Copy the output here, run `node scripts/build-school-reputation.mjs`, then run
