@@ -62,6 +62,11 @@
 .cost-details > summary { display: flex; align-items: center; justify-content: space-between; gap: 19px; min-height: 55px; padding: 16px 0 3px; color: #3f5b83; font-size: 14px; font-weight: 600; line-height: 1.6; list-style: none; cursor: pointer; }
 .cost-details > summary::-webkit-details-marker { display: none; }
 .cost-details > summary::after { content: '+'; flex-shrink: 0; color: #6987b3; font-size: 23px; font-weight: 400; line-height: 1; }
+.cost-methodology-more { margin-top: 23px; border-top: 1px solid #dfe5ee; }
+.cost-methodology-more > summary { display: flex; align-items: center; justify-content: space-between; gap: 19px; min-height: 55px; padding: 16px 0 3px; color: #3f5b83; font-size: 15px; font-weight: 600; list-style: none; cursor: pointer; }
+.cost-methodology-more > summary::-webkit-details-marker { display: none; }
+.cost-methodology-more > summary::after { content: '+'; color: #6987b3; font-size: 23px; font-weight: 400; line-height: 1; }
+.cost-methodology-more[open] > summary::after { content: '\2212'; }
 .cost-details[open] > summary::after { content: '−'; }
 .cost-details-content { padding-top: 20px; }
 .cost-details-content h3 { margin: 0 0 14px; color: #2b4365; font-size: 19px; line-height: 1.4; letter-spacing: -.3px; }
