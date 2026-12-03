@@ -33,7 +33,7 @@
   results={};
   if(project.artifact?.coach?.step)results[project.artifact.action]=project.artifact;
   const history=(await client.api('/projects/'+encodeURIComponent(project.id)+'/history')).items||[];
-  for(const action of ['understand','outline']){
+  for(const action of ['understand','outline','check']){
    if(results[action])continue;
    const latest=history.find(item=>item.action===action&&item.status==='completed');
    if(latest){const saved=await client.api('/projects/'+encodeURIComponent(project.id)+'/history/'+encodeURIComponent(latest.id));if(saved.item?.artifact?.coach)results[action]=saved.item.artifact;}
@@ -44,7 +44,9 @@
   if(flow()==='paper')draft.versions=(await client.api('/projects/'+encodeURIComponent(project.id)+'/versions')).items||[];
  }
  async function markOutline(){const outline=results.outline;if(outline?.coach?.notesDigest)outline.changed=outline.coach.notesDigest!==await sha256(project.studentNotes||'');}
- const done=id=>['understand','outline'].includes(id)?Boolean(results[id]):id==='write'?draft.versions.length>0:false;
+ const done=id=>['understand','outline'].includes(id)?Boolean(results[id]):id==='write'?draft.versions.length>0:id==='check'?checkCurrent()&&!results.check.coach.fix.length:false;
+ // A check counts only for the latest saved version.
+ const checkCurrent=()=>Boolean(results.check?.coach&&draft.versions[0]&&results.check.coach.contentHash===draft.versions[0].contentHash);
  // The first step not yet done, stopping at the first step the stepper can't mark done yet.
  function suggested(){for(const step of steps()){if(!done(step.id))return step.id;}return steps()[steps().length-1].id;}
 
@@ -152,7 +154,7 @@
     if(!response.unchanged)draft.versions=[response.item,...draft.versions].slice(0,50);
     return true;
    }catch(error){draft.message='Not saved. '+(error.message||'Try again.');return false;}
-   finally{draft.saving=null;updateMeta();}
+   finally{draft.saving=null;if(current==='check'&&!busy)render();else updateMeta();}
   })();
   updateMeta();return draft.saving;
  }
@@ -172,6 +174,43 @@
   try{const item=(await client.api('/projects/'+encodeURIComponent(project.id)+'/versions/'+encodeURIComponent(versionId))).item;draft.text=item.content;draft.origin='typed';const index=draft.versions.findIndex(v=>v.id===versionId);draft.message='Opened version '+(draft.versions.length-index)+'. Save to make it your latest.';render();updateMeta();}
   catch(error){fail(error.message||'That version couldn’t open. Try again.');}
  }
+ // Step 4: deterministic checks plus rubric and structure feedback on the latest saved version. No AI-writing estimate.
+ function checkItem(item,index,button=true){
+  return '<li class="assignment-check assignment-check-'+item.severity+'"><strong>'+esc(item.title)+'</strong>'+(item.detail?'<span>'+esc(item.detail)+'</span>':'')+(item.quote?'<q>'+esc(item.quote.length>160?item.quote.slice(0,157)+'…':item.quote)+'</q>':'')+(button&&item.quote&&item.severity!=='ok'?'<button type="button" class="assignment-link" data-fix="'+index+'">Show in my draft</button>':'')+'</li>';
+ }
+ function checkPanel(){
+  const result=results.check?.coach;
+  if(busy)return '<h2>Ready to submit?</h2><p class="assignment-working">Checking your draft…</p><p class="assignment-small">This takes about 30 seconds.</p>';
+  if(!draft.versions.length)return '<h2>Ready to submit?</h2><p>Save your draft first. The check reads your latest saved version.</p><div class="assignment-actions"><button type="button" class="ds-btn ds-btn-primary" data-primary data-step-go="write">Go to my draft</button></div>';
+  if(!result)return '<h2>Ready to submit?</h2><p>Check your latest saved draft against the assignment, rubric and citations.</p><div class="assignment-actions"><button type="button" class="ds-btn ds-btn-primary" data-primary data-action="check">Check my draft</button></div>';
+  const current=checkCurrent(),items=[...result.fix,...result.consider];
+  const stale=current?'':'<p class="assignment-small" role="note">Your draft changed since this check. <button type="button" class="assignment-link" data-action="check">Check again</button></p>';
+  const list=(title,group,offset,open)=>group.length?'<details class="assignment-more"'+(open?' open':'')+'><summary>'+esc(title)+' ('+group.length+')</summary><ul class="assignment-checks">'+group.map((item,i)=>checkItem(item,offset+i)).join('')+'</ul></details>':'';
+  const stats=result.stats||{};
+  const info='<details class="assignment-more"><summary>Readability</summary><p class="assignment-small">'+[stats.words!=null?stats.words.toLocaleString()+' words':'',stats.sentences?stats.sentences+' sentences, about '+stats.averageWords+' words each':'',stats.paragraphs?stats.paragraphs+' paragraphs':''].filter(Boolean).map(esc).join(' · ')+'</p><p class="assignment-small">Shown for information, not as a grade.</p></details>';
+  const head=result.fix.length?'<h2>'+result.fix.length+' to fix before you submit</h2>':'<h2>Looks ready to submit</h2>';
+  const first=result.fix[0];
+  const top=first?'<ul class="assignment-checks">'+checkItem(first,0,false)+'</ul>':'<p>Follow your school’s steps to submit. Your saved versions show how you wrote it.</p>';
+  const action=first?(first.quote?'<button type="button" class="ds-btn ds-btn-primary" data-primary data-fix="0">Fix the first issue</button>':'<button type="button" class="ds-btn ds-btn-primary" data-primary data-step-go="write">Fix the first issue</button>'):'<a class="ds-btn ds-btn-primary" data-primary href="week.html">Back to This week</a>';
+  return head+stale+top
+   +list('Also to fix',result.fix.slice(1),1,false)
+   +list('Worth a look',result.consider,result.fix.length,false)
+   +list('Passed',result.passed,items.length,false)
+   +info
+   +'<p class="assignment-small">Feedback points to your own text. It never rewrites it.</p>'
+   +'<div class="assignment-actions">'+action+(current?'<button type="button" class="assignment-link" data-action="check">Check again</button>':'')+'</div>';
+ }
+ // "Fix" opens the draft with the passage selected.
+ async function showInDraft(index){
+  const result=results.check?.coach;const all=[...result.fix,...result.consider,...result.passed];const item=all[index];
+  go('write');
+  const quote=item?.quote;if(!quote)return;
+  const started=Date.now();while(!$('assignment-draft')&&Date.now()-started<5000)await new Promise(resolve=>setTimeout(resolve,50));
+  const area=$('assignment-draft');if(!area)return;const at=area.value.indexOf(quote);
+  if(at<0){draft.message='That passage changed since the check.';updateMeta(false);return;}
+  area.focus();area.setSelectionRange(at,at+quote.length);
+  const lines=area.value.slice(0,at).split('\n').length;area.scrollTop=Math.max(0,(lines-3)*parseFloat(getComputedStyle(area).lineHeight||'24'));
+ }
  // Steps not yet in the stepper open the current course workspace for this assignment.
  function workspacePanel(step){
   const copy={outline:['Outline your ideas','Turn your notes into an outline in your course workspace.'],write:['Write your draft','Write in your own words in your course workspace. Every save is kept.'],check:['Check before you submit','Review your draft against the rubric in your course workspace.'],work:['Work the problems','Work each problem with step-by-step help in your course workspace.'],answers:['Check your answers','Check your work in your course workspace.']}[step];
@@ -179,7 +218,7 @@
  }
  function render(){
   renderSteps();
-  $('assignment-panel').innerHTML=current==='understand'?understandPanel():current==='outline'?outlinePanel():current==='write'?writePanel():workspacePanel(current);
+  $('assignment-panel').innerHTML=current==='understand'?understandPanel():current==='outline'?outlinePanel():current==='write'?writePanel():current==='check'?checkPanel():workspacePanel(current);
   show('view');
   if(current==='write'){if(draft.loaded)updateMeta(false);else void openDraft();}
  }
@@ -192,7 +231,7 @@
    busy=true;render();
    try{if(notes!==(project.studentNotes||'')){project=(await client.api('/projects/'+encodeURIComponent(project.id),{method:'PATCH',body:{revision:project.revision,studentNotes:notes}})).item;await markOutline();}draftNotes=null;}
    catch(error){busy=false;if(error.code==='revision_conflict'){try{project=(await client.api('/projects/'+encodeURIComponent(project.id))).item;}catch{}}draftNotes=notes;render();fail(error.message||'Your notes couldn’t be saved. Try again.');return;}
-  }else{busy=true;render();}
+  }else{if(action==='check'&&draft.saving)await draft.saving;busy=true;render();}
   try{
    const response=await client.api('/projects/'+encodeURIComponent(project.id)+'/run',{method:'POST',body:{revision:project.revision,action,requestId:crypto.randomUUID()}});
    project=response.item;results[action]=response.item.artifact;results[action].changed=false;if(action==='outline')notesOpen=false;
@@ -215,6 +254,7 @@
  $('assignment-panel').addEventListener('click',event=>{
   const action=event.target.closest('[data-action]');if(action){if(action.closest('[data-notes]'))notesOpen=true;runCoach(action.dataset.action);return;}
   const step=event.target.closest('[data-step-go]');if(step){go(step.dataset.stepGo);return;}
+  const fix=event.target.closest('[data-fix]');if(fix){void showInDraft(Number(fix.dataset.fix));return;}
   if(event.target.closest('[data-save-version]')){clearError();void saveVersion();return;}
   const version=event.target.closest('[data-open-version]');if(version){void openVersion(version.dataset.openVersion);return;}
   if(event.target.closest('[data-write-check]')){clearError();if(!draft.text.trim()&&!draft.versions.length){fail('Write or import your draft first.');$('assignment-draft')?.focus();return;}void saveVersion({quiet:true}).then(ok=>{if(ok!==false)go('check');});}
