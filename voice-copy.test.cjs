@@ -59,6 +59,20 @@ test('articles: the long author bio is folded behind "How we research" and the c
   assert.doesNotMatch(html,/Keep the exact program in view/);
   assert.match(html,/id="sources"/,'sources stay on the page');
 });
+test('transfer course pages: one qualifier line stays visible, the long explanation is folded not deleted, no personal award is claimed',()=>{
+  const html=fs.readFileSync(path.join(dist,'transfer/asu-universal-learner/cis105-computer-applications-and-information-technology/index.html'),'utf8');
+  assert.match(html,/Published school guidance, not credit awarded to you\./);
+  assert.match(html,/The school reviews your transcript before it gives credit\./);
+  assert.match(html,/<details class="transfer-more"><summary>What a listing means<\/summary>[\s\S]*not itself a school award/);
+  assert.doesNotMatch(html,/Each school evaluates your official transcript, completion dates and eligibility before it gives credit\./);
+  assert.match(html,/<h1>Where [^<]{1,90} counts<\/h1>/);
+  const visible=html.replace(/<details[\s\S]*?<\/details>/g,'');assert.doesNotMatch(visible,/\bAccepted\b/);
+});
+test('school pages and the journal keep school confirmation visible while the repeated blocks are short or folded',()=>{
+  const school=fs.readFileSync(path.join(dist,'schools/east-texas-aandm-university/index.html'),'utf8');
+  assert.match(school,/Ask the school to evaluate your records\./);assert.match(school,/written confirmation/);
+  assert.match(school,/what to confirm with the school before you transfer credit/);
+});
 test('the plan screen labels school-confirmed credits as confirmed by the school, never "Already accepted"',()=>{
   const source=fs.readFileSync(path.join(dist,'plan-starter-workspace.js'),'utf8');
   assert.match(source,/<dt>Confirmed by the school<\/dt>/);

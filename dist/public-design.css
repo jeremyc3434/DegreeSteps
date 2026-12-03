@@ -596,6 +596,8 @@ body.public-page .transfer-status { display:inline-block; padding:3px 8px; borde
 body.public-page .transfer-status-reviewed { background:#eaf6ef; color:#1e6141; }
 body.public-page .transfer-status-confirm { background:#fff4e5; color:#8a4b0f; }
 body.public-page .transfer-conditions { margin:0 0 16px; padding-left:20px; color:var(--public-muted); font-size:.9375rem; }
+body.public-page .transfer-more { max-width:75ch; margin:18px 0 0; border-top:1px solid #dfe5ee; }
+body.public-page .transfer-more > summary { min-height:44px; display:flex; align-items:center; color:var(--public-cobalt); font-weight:600; cursor:pointer; }
 body.public-page .transfer-note { max-width:75ch; margin:12px 0 0; color:var(--public-muted); font-size:.875rem; }
 body.public-page .transfer-qualifier { max-width:75ch; margin:0 0 14px; padding:10px 14px; border-left:3px solid var(--public-cobalt); background:#f3f6fc; color:var(--public-ink); border-radius:0 8px 8px 0; font-size:.95rem; line-height:1.5; }
 body.public-page .transfer-groups { padding-bottom:24px; }
