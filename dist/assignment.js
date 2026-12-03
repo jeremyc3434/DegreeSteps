@@ -17,6 +17,9 @@
  // Step 3 draft: text lives in memory only; saved text lives in the student's versions.
  const draft={versions:[],text:'',savedText:'',loaded:false,origin:'typed',saving:null,message:'',timer:null};
  const AUTOSAVE_MS=3*60*1000;
+ // Get unstuck (problem sets): one problem at a time, in memory; results live in the project's history.
+ const unstuck={problem:'',graded:true,photo:null,items:[],answer:'',checks:null,history:[]};
+ const PHOTO_MAX=150000;
  const NOTES_MIN=20,NOTES_MAX=12000;
  const flow=()=>project?.kind==='study'?'problems':'paper';
  const steps=()=>STEPS[flow()];
@@ -41,10 +44,11 @@
   const brief=results.understand;
   if(brief?.coach?.basisDigest)brief.changed=brief.coach.basisDigest!==await sha256(JSON.stringify([project.prompt,project.rubric]));
   await markOutline();
+  if(flow()==='problems')await loadUnstuck(history);
   if(flow()==='paper')draft.versions=(await client.api('/projects/'+encodeURIComponent(project.id)+'/versions')).items||[];
  }
  async function markOutline(){const outline=results.outline;if(outline?.coach?.notesDigest)outline.changed=outline.coach.notesDigest!==await sha256(project.studentNotes||'');}
- const done=id=>['understand','outline'].includes(id)?Boolean(results[id]):id==='write'?draft.versions.length>0:id==='check'?checkCurrent()&&!results.check.coach.fix.length:false;
+ const done=id=>id==='work'?unstuck.history.some(item=>item.action==='hint'||item.action==='answer_check'):id==='answers'?unstuck.history.some(item=>item.action==='answer_check'):['understand','outline'].includes(id)?Boolean(results[id]):id==='write'?draft.versions.length>0:id==='check'?checkCurrent()&&!results.check.coach.fix.length:false;
  // A check counts only for the latest saved version.
  const checkCurrent=()=>Boolean(results.check?.coach&&draft.versions[0]&&results.check.coach.contentHash===draft.versions[0].contentHash);
  // The first step not yet done, stopping at the first step the stepper can't mark done yet.
@@ -211,14 +215,86 @@
   area.focus();area.setSelectionRange(at,at+quote.length);
   const lines=area.value.slice(0,at).split('\n').length;area.scrollTop=Math.max(0,(lines-3)*parseFloat(getComputedStyle(area).lineHeight||'24'));
  }
- // Steps not yet in the stepper open the current course workspace for this assignment.
- function workspacePanel(step){
-  const copy={outline:['Outline your ideas','Turn your notes into an outline in your course workspace.'],write:['Write your draft','Write in your own words in your course workspace. Every save is kept.'],check:['Check before you submit','Review your draft against the rubric in your course workspace.'],work:['Work the problems','Work each problem with step-by-step help in your course workspace.'],answers:['Check your answers','Check your work in your course workspace.']}[step];
-  return '<h2>'+esc(copy[0])+'</h2><p>'+esc(copy[1])+'</p><div class="assignment-actions"><a class="ds-btn ds-btn-primary" data-primary href="'+esc(workspaceURL())+'">Open course workspace</a></div>';
+ // Step 2 for problem sets: hints, a similar example, a full solution (practice only, after 2 hints) and answer checks.
+ const VERDICT={correct:'Correct',partly:'Partly right',incorrect:'Not yet',unclear:'Can’t tell yet'};
+ async function loadUnstuck(history){
+  unstuck.history=history.filter(item=>item.action==='hint'||item.action==='answer_check');
+  const latest=project.artifact?.coach?.step==='unstuck'?project.artifact.coach:null;if(!latest)return;
+  unstuck.problem=latest.problemText;unstuck.graded=latest.graded;unstuck.items=[];
+  for(const item of unstuck.history.slice(0,8)){
+   try{const saved=(await client.api('/projects/'+encodeURIComponent(project.id)+'/history/'+encodeURIComponent(item.id))).item?.artifact?.coach;if(saved?.problemHash===latest.problemHash)unstuck.items.unshift(saved);}catch{}
+  }
+ }
+ const hintsUsed=()=>unstuck.items.filter(item=>item.mode==='hint').length;
+ function unstuckItem(item){
+  if(item.mode==='hint')return '<li class="assignment-help"><strong>Hint '+item.level+' of 3</strong><span>'+esc(item.hint)+'</span></li>';
+  if(item.mode==='check')return '<li class="assignment-help assignment-help-'+esc(item.verdict)+'"><strong>'+esc(VERDICT[item.verdict]||'Checked')+'</strong>'+(item.where?'<span>'+esc(item.where)+'</span>':'')+(item.nextStep?'<span>Next: '+esc(item.nextStep)+'</span>':'')+'</li>';
+  const steps='<ol>'+item.steps.map(step=>'<li>'+esc(step)+'</li>').join('')+'</ol><p><strong>Answer:</strong> '+esc(item.answer)+'</p>';
+  if(item.mode==='example')return '<li class="assignment-help"><strong>Similar example</strong><span>'+esc(item.exampleProblem)+'</span>'+steps+'</li>';
+  return '<li class="assignment-help"><strong>Full solution</strong>'+steps+'</li>';
+ }
+ function workPanel(){
+  if(busy)return '<h2>Get unstuck</h2><p class="assignment-working">Working on it…</p>';
+  const graded=unstuck.graded;
+  if(!unstuck.problem&&!unstuck.photo){
+   return '<h2>Get unstuck</h2><p>Paste one problem. Graded work gets hints, not answers.</p>'
+    +'<label class="assignment-label" for="unstuck-problem">Your problem</label><textarea id="unstuck-problem" class="assignment-notes" rows="5" maxlength="4000" placeholder="Type or paste the problem"></textarea>'
+    +'<p class="assignment-small"><label class="assignment-link" for="unstuck-photo">Or snap a photo</label><input id="unstuck-photo" class="ds-visually-hidden" type="file" accept="image/jpeg,image/png,image/webp" capture="environment"></p>'
+    +'<fieldset class="assignment-choice"><legend>This problem is</legend><label><input type="radio" name="unstuck-graded" value="graded"'+(graded?' checked':'')+'> Graded <span class="assignment-small">hints only</span></label><label><input type="radio" name="unstuck-graded" value="practice"'+(graded?'':' checked')+'> Practice <span class="assignment-small">full solution after 2 hints</span></label></fieldset>'
+    +'<div class="assignment-actions"><button type="button" class="ds-btn ds-btn-primary" data-primary data-unstuck="hint">Get a hint</button></div>';
+  }
+  const used=hintsUsed(),solutionShown=unstuck.items.some(item=>item.mode==='solution'),exampleShown=unstuck.items.some(item=>item.mode==='example');
+  const problem=unstuck.photo&&!unstuck.problem?'<p class="assignment-small">Photo added. Your first hint will read it.</p><img class="assignment-photo" alt="Your problem photo" src="'+unstuck.photo.url+'">':'<p class="assignment-problem">'+esc(unstuck.problem)+'</p>';
+  const links=[used<3&&!solutionShown?'<button type="button" class="assignment-link" data-unstuck="hint">'+(used?'Another hint':'Get a hint')+'</button>':'',!exampleShown&&!solutionShown&&unstuck.problem?'<button type="button" class="assignment-link" data-unstuck="example">Similar example</button>':''].filter(Boolean).join('');
+  const solution=!graded&&used>=2&&!solutionShown?'<details class="assignment-more"><summary>Show full solution</summary><p class="assignment-small">Practice only. Try the problem once more first.</p><button type="button" class="assignment-link" data-unstuck="solution">Show the solution</button></details>':'';
+  return '<h2>Get unstuck</h2>'
+   +'<div class="assignment-problem-head"><span class="assignment-tag">'+(graded?'Graded · hints only':'Practice')+'</span><button type="button" class="assignment-link" data-unstuck-new>New problem</button></div>'+problem
+   +(unstuck.items.length?'<ul class="assignment-help-list">'+unstuck.items.map(unstuckItem).join('')+'</ul>':'')
+   +(unstuck.problem?'<label class="assignment-label" for="unstuck-answer">Your answer and work</label><textarea id="unstuck-answer" class="assignment-notes" rows="4" maxlength="4000" placeholder="Show your steps so the check can find where they go off track">'+esc(unstuck.answer)+'</textarea>':'')
+   +solution
+   +'<div class="assignment-actions">'+(unstuck.problem?'<button type="button" class="ds-btn ds-btn-primary" data-primary data-unstuck="check">Check my answer</button>':'<button type="button" class="ds-btn ds-btn-primary" data-primary data-unstuck="hint">Get a hint</button>')+(unstuck.problem?links:'')+'</div>';
+ }
+ async function answersPanel(){
+  const checks=unstuck.history.filter(item=>item.action==='answer_check');
+  if(!checks.length)return '<h2>Check your answers</h2><p>Check each answer as you work. Your results show here.</p><div class="assignment-actions"><button type="button" class="ds-btn ds-btn-primary" data-primary data-step-go="work">Work a problem</button></div>';
+  if(!unstuck.checks){unstuck.checks=[];for(const item of checks.slice(0,10)){try{const saved=(await client.api('/projects/'+encodeURIComponent(project.id)+'/history/'+encodeURIComponent(item.id))).item?.artifact?.coach;if(saved)unstuck.checks.push(saved);}catch{}}}
+  const right=unstuck.checks.filter(item=>item.verdict==='correct').length;
+  return '<h2>'+right+' of '+unstuck.checks.length+' correct</h2><ul class="assignment-help-list">'+unstuck.checks.map(item=>'<li class="assignment-help assignment-help-'+esc(item.verdict)+'"><strong>'+esc(VERDICT[item.verdict]||'Checked')+'</strong><span>'+esc(item.problemText.length>140?item.problemText.slice(0,137)+'…':item.problemText)+'</span></li>').join('')+'</ul><p class="assignment-small">Results from the answer checker. Your instructor’s grading may differ.</p><div class="assignment-actions"><button type="button" class="ds-btn ds-btn-primary" data-primary data-unstuck-new>Work the next problem</button></div>';
+ }
+ async function photoData(file){
+  if(!/^image\/(jpeg|png|webp)$/.test(file.type))throw Error('Use a JPEG or PNG photo.');
+  const bitmap=await createImageBitmap(file);let scale=Math.min(1,1400/Math.max(bitmap.width,bitmap.height));
+  for(let quality=.8;;){
+   const canvas=document.createElement('canvas');canvas.width=Math.round(bitmap.width*scale);canvas.height=Math.round(bitmap.height*scale);canvas.getContext('2d').drawImage(bitmap,0,0,canvas.width,canvas.height);
+   const url=canvas.toDataURL('image/jpeg',quality),data=url.slice(url.indexOf(',')+1);
+   if(data.length<=PHOTO_MAX)return{url,data,mediaType:'image/jpeg'};
+   if(quality>.5)quality-=.15;else scale*=.75;if(scale<.15)throw Error('This photo is too large. Crop it to one problem.');
+  }
+ }
+ async function runUnstuck(mode){
+  if(busy)return;clearError();
+  const field=$('unstuck-problem');if(field)unstuck.problem=field.value.trim();
+  const choice=document.querySelector('input[name="unstuck-graded"]:checked');if(choice)unstuck.graded=choice.value==='graded';
+  const answerField=$('unstuck-answer');if(answerField)unstuck.answer=answerField.value;
+  if(!unstuck.problem&&!unstuck.photo){fail('Paste the problem or add a photo of it.');field?.focus();return;}
+  if(mode==='check'&&!unstuck.answer.trim()){fail('Add your answer and work first.');answerField?.focus();return;}
+  const action=mode==='check'?'answer_check':'hint';
+  const body=action==='hint'?{problem:unstuck.problem,graded:unstuck.graded,mode,...(unstuck.photo&&!unstuck.problem?{image:{mediaType:unstuck.photo.mediaType,data:unstuck.photo.data}}:{})}:{problem:unstuck.problem,graded:unstuck.graded,answer:unstuck.answer.trim()};
+  busy=true;render();
+  try{
+   const response=await client.api('/projects/'+encodeURIComponent(project.id)+'/run',{method:'POST',body:{revision:project.revision,action,requestId:crypto.randomUUID(),unstuck:body}});
+   project=response.item;const result=project.artifact.coach;
+   if(!unstuck.problem){unstuck.problem=result.problemText;unstuck.photo=null;}
+   unstuck.items.push(result);unstuck.history.unshift({id:project.lastRunId,action,status:'completed'});unstuck.checks=null;
+  }catch(error){
+   if(error.code==='revision_conflict'){try{project=(await client.api('/projects/'+encodeURIComponent(project.id))).item;}catch{}}
+   fail(error.message||'Help couldn’t finish. Your work is saved. Try again.');
+  }finally{busy=false;render();}
  }
  function render(){
   renderSteps();
-  $('assignment-panel').innerHTML=current==='understand'?understandPanel():current==='outline'?outlinePanel():current==='write'?writePanel():current==='check'?checkPanel():workspacePanel(current);
+  $('assignment-panel').innerHTML=current==='understand'?understandPanel():current==='outline'?outlinePanel():current==='write'?writePanel():current==='check'?checkPanel():current==='work'?workPanel():'<p class="assignment-working">Loading your results…</p>';
+  if(current==='answers')void answersPanel().then(html=>{if(current==='answers'&&!busy)$('assignment-panel').innerHTML=html;});
   show('view');
   if(current==='write'){if(draft.loaded)updateMeta(false);else void openDraft();}
  }
@@ -243,17 +319,21 @@
 
  // Unsaved notes survive switching steps on this page (memory only, never browser storage).
  $('assignment-panel').addEventListener('input',event=>{
+  if(event.target.id==='unstuck-answer')unstuck.answer=event.target.value;
   if(event.target.id==='assignment-notes')draftNotes=event.target.value;
   if(event.target.id==='assignment-draft'){const was=dirty();draft.text=event.target.value;draft.message='';updateMeta(was!==dirty());scheduleAutosave();}
  });
  $('assignment-panel').addEventListener('paste',event=>{if(event.target.id==='assignment-draft'&&draft.origin!=='uploaded'&&(event.clipboardData?.getData('text')||'').trim().length>=40)draft.origin='pasted';});
- $('assignment-panel').addEventListener('change',event=>{if(event.target.id==='assignment-import'&&event.target.files[0])void importDocx(event.target.files[0]);});
+ $('assignment-panel').addEventListener('change',event=>{
+  if(event.target.id==='unstuck-photo'&&event.target.files[0]){const file=event.target.files[0];const text=$('unstuck-problem');if(text)unstuck.problem=text.value.trim();const choice=document.querySelector('input[name="unstuck-graded"]:checked');if(choice)unstuck.graded=choice.value==='graded';clearError();void photoData(file).then(photo=>{unstuck.photo=photo;render();}).catch(error=>fail(error.message||'This photo couldn’t be read.'));return;}if(event.target.id==='assignment-import'&&event.target.files[0])void importDocx(event.target.files[0]);});
  addEventListener('beforeunload',event=>{if(dirty()||draft.saving){event.preventDefault();event.returnValue='';}});
  $('assignment-panel').addEventListener('toggle',event=>{if(event.target.matches?.('[data-notes]'))notesOpen=event.target.open;if(event.target.id==='assignment-versions')draft.versionsOpen=event.target.open;},true);
  $('assignment-steps').addEventListener('click',event=>{const button=event.target.closest('[data-step]');if(button&&!busy)go(button.dataset.step);});
  $('assignment-panel').addEventListener('click',event=>{
   const action=event.target.closest('[data-action]');if(action){if(action.closest('[data-notes]'))notesOpen=true;runCoach(action.dataset.action);return;}
   const step=event.target.closest('[data-step-go]');if(step){go(step.dataset.stepGo);return;}
+  const help=event.target.closest('[data-unstuck]');if(help){void runUnstuck(help.dataset.unstuck);return;}
+  if(event.target.closest('[data-unstuck-new]')){clearError();Object.assign(unstuck,{problem:'',photo:null,items:[],answer:''});go('work');$('unstuck-problem')?.focus();return;}
   const fix=event.target.closest('[data-fix]');if(fix){void showInDraft(Number(fix.dataset.fix));return;}
   if(event.target.closest('[data-save-version]')){clearError();void saveVersion();return;}
   const version=event.target.closest('[data-open-version]');if(version){void openVersion(version.dataset.openVersion);return;}

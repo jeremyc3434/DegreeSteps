@@ -12,7 +12,7 @@ const learningBillingApi=(()=>{
   ]);
   const PRICES=Object.freeze({'claude-sonnet-5-5':{input:2,output:10,write:2.5,hour:4,read:.1},'claude-opus-5-5':{input:4,output:20,write:5,hour:8,read:.2}});
   const LEASE=10*60*1000,MAX_RUNS=12,MAX_CALLS=50,PILOT_WRITING=3,PILOT_STUDY=10;
-  const WORKFLOWS=['legacy','plan','draft','review','study','quiz','flashcards','presentation','discussion','learning-homework','understand','outline','check'];
+  const WORKFLOWS=['legacy','plan','draft','review','study','quiz','flashcards','presentation','discussion','learning-homework','understand','outline','check','hint','answer_check'];
   const CACHE_MODES=['off','explicit-5m','unknown'],CACHE_STATUSES=['disabled','verified','below-minimum','verification-failed','unknown-model','unknown'];
   const FEEDBACK_REASONS=['wrong_answer','unclear_steps','missed_question','source_issue','unnatural_style','other'];
   class Problem extends Error{constructor(status,message,code){super(message);this.status=status;this.code=code;}}
@@ -93,7 +93,7 @@ const learningBillingApi=(()=>{
   async function reserve(env,input){
     if(env.LEARNING_ENABLED!=='1')fail(404,'Course help is not available.','not_found');
     const userId=actor(env,input.userId),db=requireDB(env),projectId=uuid(input.projectId,'project ID'),requestId=uuid(input.requestId,'request ID'),kind=bucket(input.kind),action=String(input.action||'');
-    if(!['plan','draft','review','study','quiz','flashcards','presentation','discussion','understand','outline','check'].includes(action))fail(400,'Choose a supported project action.','invalid_request');
+    if(!['plan','draft','review','study','quiz','flashcards','presentation','discussion','understand','outline','check','hint','answer_check'].includes(action))fail(400,'Choose a supported project action.','invalid_request');
     const max=input.maxCostMicroUsd;
     if(!Number.isSafeInteger(max)||max<1||max>5000000)fail(503,'A safe project budget is required before starting AI.','billing_configuration');
     const prior=await first(db,'SELECT * FROM learning_billing_runs WHERE user_id=? AND request_id=?',userId,requestId);
