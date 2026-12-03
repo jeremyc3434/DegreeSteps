@@ -163,7 +163,7 @@ test('operator backup restores fractional credit snapshots, public revisions and
  const item=await f.create('alice',{snapshot:source});assert.equal(item.totalCredits,120.5);assert.equal(item.outlinedCredits,3.5);assert.equal(item.unallocatedCredits,117);
  const update=await f.call('/'+item.id,{method:'PATCH',user:'alice',body:{snapshot:{...source,programName:'Updated fractional outline'},consent:true,expectedRevision:1}});assert.equal(update.status,200);
  const exported=readDatabaseSnapshot(f.DB.sqlite,{sourceOrigin:origin}),restored=restoreSnapshot(exported);t.after(()=>restored.database.close());
- assert.equal(restored.report.tableCount,66);assert.equal(restored.report.foreignKeyViolations,0);assert.equal(restored.database.prepare('SELECT COUNT(*) AS n FROM community_plan_starter_revisions').get().n,2);
+ assert.equal(restored.report.tableCount,67);assert.equal(restored.report.foreignKeyViolations,0);assert.equal(restored.database.prepare('SELECT COUNT(*) AS n FROM community_plan_starter_revisions').get().n,2);
  assert.equal(JSON.parse(restored.database.prepare('SELECT snapshot_json FROM community_plan_starter_revisions WHERE starter_id=? AND revision=1').get(item.id).snapshot_json).requirements[0].credits,3.5);
  assert.equal(restored.database.prepare('SELECT total_milli FROM community_plan_starters WHERE id=?').get(item.id).total_milli,120500);assert.equal(restored.database.prepare("SELECT alias FROM community_users WHERE id='alice'").get().alias,'Alice Learner');
 });
