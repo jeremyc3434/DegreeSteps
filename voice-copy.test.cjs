@@ -52,6 +52,13 @@ test('the voice guide keeps the audit rules and the journey steps',()=>{
   const guide=fs.readFileSync(path.join(__dirname,'docs/voice-guide.md'),'utf8');
   for(const phrase of ['Never call a future course "Accepted"','Real units','estimates','Sources and quotes stay available','No invented badges','School-confirmation needs stay visible','Find a program','Check transfer credit','Estimate cost and time','Confirm with the school','Enroll','Plan courses','Finish','60 characters or fewer','155 characters or fewer'])assert(guide.includes(phrase),phrase);
 });
+test('articles: the long author bio is folded behind "How we research" and the closing note stays short and visible',()=>{
+  const html=fs.readFileSync(path.join(dist,'guides/ace-nccrs-and-accreditation/index.html'),'utf8');
+  assert.match(html,/<details><summary>How we research<\/summary><p>We explain educational choices using university catalogs/);
+  assert.match(html,/<strong>Check your own records\.<\/strong><p>Examples name their school and degree\. Your records and the school’s evaluation decide what applies to you\.<\/p>/);
+  assert.doesNotMatch(html,/Keep the exact program in view/);
+  assert.match(html,/id="sources"/,'sources stay on the page');
+});
 test('transfer course pages: one qualifier line stays visible, the long explanation is folded not deleted, no personal award is claimed',()=>{
   const html=fs.readFileSync(path.join(dist,'transfer/asu-universal-learner/cis105-computer-applications-and-information-technology/index.html'),'utf8');
   assert.match(html,/Published school guidance, not credit awarded to you\./);
