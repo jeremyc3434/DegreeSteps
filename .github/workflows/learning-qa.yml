@@ -11,6 +11,7 @@ on:
       - 'dist/learn*'
       - 'dist/assignment*'
       - 'assignment-stepper-browser.test.cjs'
+      - 'course-plan-browser.test.cjs'
       - 'dist/app-shell.*'
       - 'dist/account-return.js'
       - 'dist/account.js'
@@ -18,6 +19,7 @@ on:
       - 'worker/**'
       - 'db/postgres/learning.sql'
       - 'db/learning-billing-schema.mjs'
+      - 'db/learning-subscriptions-schema.mjs'
       - 'drizzle/**'
       - 'scripts/build-community.mjs'
       - '*learning*.test.*'
@@ -56,6 +58,7 @@ jobs:
           test -n "$CHROMIUM_PATH"
           node learning-workspace-browser.test.cjs
           node assignment-stepper-browser.test.cjs
+          node course-plan-browser.test.cjs
       - name: Save course workspace screenshots
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -64,5 +67,6 @@ jobs:
           path: |
             outputs/learning/browser
             outputs/assignment/browser
+            outputs/learning/plan-browser
           if-no-files-found: ignore
           retention-days: 14
