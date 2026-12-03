@@ -3,6 +3,7 @@ import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createRequire} from 'node:module';
+import {SOURCE_FRESHNESS_MS} from './source-freshness.mjs';
 const require=createRequire(import.meta.url),Catalog=require('../dist/program-catalog.js'),Journey=require('../dist/journey-engine.js'),Planner=require('../dist/planner.js');
 const root=resolve(import.meta.dirname,'..'),list=value=>Array.isArray(value)?value:[],finite=value=>typeof value==='number'&&Number.isFinite(value),near=(a,b)=>Math.abs(a-b)<0.001;
 export const priorityCandidates=Object.freeze([
@@ -30,7 +31,7 @@ export function inspectDraft(draft,{asOf=new Date().toISOString().slice(0,10)}={
   const unknownPolicies=list(program.policyReview).filter(rule=>['unverified','unknown','needs-review'].includes(rule.status));
   const policySourceIds=[...new Set([...list(program.policySourceIds),...list(program.residencyPolicy?.sourceIds),...Object.values(program.policyEvidence||{}).flatMap(rule=>list(rule?.sourceIds))])];
   const stalePolicySources=[],undatedPolicySources=[],unboundPolicySources=[];
-  for(const id of policySourceIds){const source=sources.get(id),checked=source?.checked||source?.checkedOn||source?.checkedAt;if(!source||!https(source.url))unboundPolicySources.push(id);else if(!validDay(checked))undatedPolicySources.push(id);else if(Date.parse(asOf)-Date.parse(checked)>=30*86400000||Date.parse(checked)>Date.parse(asOf))stalePolicySources.push(id);}
+  for(const id of policySourceIds){const source=sources.get(id),checked=source?.checked||source?.checkedOn||source?.checkedAt;if(!source||!https(source.url))unboundPolicySources.push(id);else if(!validDay(checked))undatedPolicySources.push(id);else if(Date.parse(asOf)-Date.parse(checked)>=SOURCE_FRESHNESS_MS||Date.parse(checked)>Date.parse(asOf))stalePolicySources.push(id);}
   const freshPolicies=!stalePolicySources.length&&!undatedPolicySources.length&&!unboundPolicySources.length;
   if(!freshPolicies)issues.push({code:'policy-review-due',message:'Recheck the explicit policy evidence before treating its residency and transfer calculation as current.',sourceIds:[...stalePolicySources,...undatedPolicySources,...unboundPolicySources]});
   const fractionalRule=program.residencyPolicy?.type==='institution-fraction-with-capstone-exclusion',institutionBound=Planner.institutionResidencyMinimum(program),institutionKnown=finite(program.institutionMinCredits)||fractionalRule&&finite(institutionBound)&&list(program.residencyPolicy.sourceIds).length>0&&program.residencyPolicy.sourceIds.every(id=>https(sources.get(id)?.url));

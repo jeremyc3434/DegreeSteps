@@ -11,7 +11,7 @@ The queue lists:
 - Programs missing an exact requirement model, with their official directory link.
 - Unresolved requirement allocations and undergraduate requirements without researched outside options.
 - Academic policy questions that still need exact degree-specific evidence.
-- Model evidence checks due after 30 days, plus shared source URLs that are stale, undated or have future dates.
+- Model evidence checks due after 90 days (`SOURCE_FRESHNESS_DAYS`, `scripts/source-freshness.mjs`), plus shared source URLs that are stale, undated or have future dates.
 
 The initial priority schools are Liberty, TESU, SNHU, WGU and UMPI. This is an operations priority, not a filter on student access or an assertion that every listed degree qualifies for alternative credit. Source URLs shared by several models are grouped so a reviewer can reuse an official source check across the appropriate programs. One newly checked reference does not conceal an older or undated reference elsewhere.
 

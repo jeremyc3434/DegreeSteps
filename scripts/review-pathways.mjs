@@ -4,6 +4,7 @@ import {resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 import {createRequire} from 'node:module';
+import {SOURCE_FRESHNESS_DAYS} from './source-freshness.mjs';
 const require=createRequire(import.meta.url),Catalog=require('../dist/program-catalog.js');
 const root=resolve(import.meta.dirname,'..'),day=86400000,list=v=>Array.isArray(v)?v:[];
 const prioritySchools=new Set(['Liberty University','Thomas Edison State University','Southern New Hampshire University','Western Governors University','University of Maine at Presque Isle']);
@@ -48,13 +49,13 @@ export function buildReviewQueue({catalog,models,registry={models:[]},asOf}){
       const checked=source.checkedOn||source.checked||source.checkedAt;
       if(date(checked)!==null)record.dates.push(checked);else record.hasUndatedReference=true;
     }
-    const checkedOn=model.evidenceCheckedOn||entry.checkedOn||null,checkedStamp=date(checkedOn),due=checkedStamp===null||stamp-checkedStamp>=30*day||checkedStamp>stamp;
-    if(due)problems.push({kind:'monthly-review',detail:checkedStamp===null?'The model needs a dated evidence review.':checkedStamp>stamp?'The model has a future evidence date; review the source metadata.':'The model evidence review is at least 30 days old.'});
+    const checkedOn=model.evidenceCheckedOn||entry.checkedOn||null,checkedStamp=date(checkedOn),due=checkedStamp===null||stamp-checkedStamp>=SOURCE_FRESHNESS_DAYS*day||checkedStamp>stamp;
+    if(due)problems.push({kind:'monthly-review',detail:checkedStamp===null?'The model needs a dated evidence review.':checkedStamp>stamp?'The model has a future evidence date; review the source metadata.':'The model evidence review is at least '+SOURCE_FRESHNESS_DAYS+' days old.'});
     reviews.push({modelId:model.id,routeIds:routes.map(route=>route.id),school:model.school,title:model.title,creditSystem:model.creditSystem||null,totalCredits:model.totalCredits,allocatedRequirementCredits:allocated,unresolvedRequirementCredits:unresolved,requirementLedgerComplete:ledgerComplete,candidateReceivingCredits:candidateCredits,requirementsWithoutOutsideOptionCredits:withoutOutside,policyQuestions:policies.map(rule=>({field:rule.field,message:rule.message||''})),evidenceCheckedOn:checkedOn,reviewDue:due,requirementsFingerprint:requirementsFingerprint(model),sourceUrls:[...new Set(sourceIds)],problems,priority:(prioritySchools.has(model.school)?100:0)+(ledgerComplete?0:50)+(due?20:0)+(policies.length?10:0)+Math.min(19,Math.round(withoutOutside/(model.totalCredits||1)*19))});
   }
   const unmapped=list(catalog.pathways).filter(route=>!byId.has(route.modelId)&&route.routeType!=='career-guide'&&!['planned','upcoming','inactive','approval-pending'].includes(route.status));
   const directoryQueue=unmapped.map(route=>({routeId:route.id,school:route.school,title:route.title,level:route.level||'unsure',modalities:list(route.modalities),sourceUrl:url(route.url)||null,prioritySchool:prioritySchools.has(route.school),nextAction:'Import exact requirements and degree-specific transfer policies from the official catalog; do not reuse another degree map.'})).sort((a,b)=>Number(b.prioritySchool)-Number(a.prioritySchool)||a.school.localeCompare(b.school)||a.title.localeCompare(b.title));
-  const sources=[...sourceMap.values()].map(source=>{const dates=[...new Set(source.dates)].sort(),oldest=dates[0]||null;return{...source,dates,oldestCheckedOn:oldest,reviewDue:source.hasUndatedReference||!oldest||stamp-date(oldest)>=30*day||dates.some(value=>date(value)>stamp)};}).sort((a,b)=>Number(b.reviewDue)-Number(a.reviewDue)||b.modelIds.length-a.modelIds.length||a.url.localeCompare(b.url));
+  const sources=[...sourceMap.values()].map(source=>{const dates=[...new Set(source.dates)].sort(),oldest=dates[0]||null;return{...source,dates,oldestCheckedOn:oldest,reviewDue:source.hasUndatedReference||!oldest||stamp-date(oldest)>=SOURCE_FRESHNESS_DAYS*day||dates.some(value=>date(value)>stamp)};}).sort((a,b)=>Number(b.reviewDue)-Number(a.reviewDue)||b.modelIds.length-a.modelIds.length||a.url.localeCompare(b.url));
   reviews.sort((a,b)=>b.priority-a.priority||a.school.localeCompare(b.school)||a.title.localeCompare(b.title));
   return{version:1,asOf,reviewCadenceDays:30,scope:'Research queue, not transfer approval or a count of execution-ready pathways.',summary:{directoryRoutes:list(catalog.pathways).length,requirementModels:reviews.length,balancedRequirementLedgers:reviews.filter(row=>row.requirementLedgerComplete).length,modelsDueForReview:reviews.filter(row=>row.reviewDue).length,directoryRoutesWithoutModel:directoryQueue.length,sourceUrls:sources.length,sourceUrlsDueForReview:sources.filter(source=>source.reviewDue).length},models:reviews,directoryQueue,sources};
 }

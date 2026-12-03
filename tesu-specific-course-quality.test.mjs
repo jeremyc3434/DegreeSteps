@@ -41,7 +41,7 @@ test('a course-specific resolution cannot legitimize a substituted primary sourc
  for(const change of [source=>{source.url='https://study.com/university-map';},source=>{source.capture='../../outside.txt';},source=>{source.kind='provider';},source=>{source.sha256='0'.repeat(64);},source=>{source.checked='2026-12-01';}]){
   const value=clone(model),source=value.sources.find(source=>source.id===option.courseEligibilityResolution.receivingSourceIds[0]);change(source);assert.equal(hasReviewedCourseEligibility(value,requirement,option,{asOf}),false);
  }
- assert.equal(hasReviewedCourseEligibility(model,requirement,option,{asOf:'2026-12-27'}),false);
+ assert.equal(hasReviewedCourseEligibility(model,requirement,option,{asOf:'2027-03-01'}),false);
 });
 test('joint declaration changes cannot substitute partial receiving codes or another organization course ID',()=>{
  const receiving=option.receivingCode,prefix=receiving.split('-')[0];

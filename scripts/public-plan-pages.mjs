@@ -35,7 +35,7 @@ export const publicPlanDefinitions=Object.freeze([
 /**
  * Source freshness flags (dist/data/plan-freshness.json, written by scripts/pathway-factory/freshness.mjs):
  * plan route id -> {status:"rechecking", since} when a weekly check found a changed school page, or
- * {status:"due", lastChecked, dueOn} when a cited source is due for the documented 30-day recheck.
+ * {status:"due", lastChecked, dueOn} when a cited source is due for the documented recheck window (SOURCE_FRESHNESS_DAYS, 90 days).
  * Optional: a missing, empty or malformed file changes nothing. Rechecking notes never invent a page change.
  */
 export async function loadPlanFreshness(dist){

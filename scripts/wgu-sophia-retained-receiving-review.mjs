@@ -5,6 +5,7 @@ import {createHash} from 'node:crypto';
 import {resolve} from 'node:path';
 import {root,loadKit,isMain} from './pathway-factory/lib.mjs';
 import {renamedSophiaSource} from './wgu-promote-sophia-identities.mjs';
+import {SOURCE_FRESHNESS_DAYS,SOURCE_FRESHNESS_MS} from './source-freshness.mjs';
 
 export const retainedSophiaReceivingReviewId='wgu-two-sophia-retained-receiving-review-2026-11-29';
 export const retainedSophiaReceivingContexts=[
@@ -341,7 +342,7 @@ const expectedIdentities={
  'SOPH-0009':{providerCode:'COMM1005',start:'2025-05-01',end:'2028-04-30',sources:{'wgu-global-sophia--liberty-core-soph-0009-current-ace-2026-11-24':'8de97c3ee2bad27ac4c51e1555635f0c7761995810599f73f7b38e585fb10593'}}
 };
 const stamp=value=>{assert(/^20\d\d-\d\d-\d\d$/.test(value||''));const n=Date.parse(value+'T00:00:00Z');assert(Number.isFinite(n)&&new Date(n).toISOString().slice(0,10)===value);return n;};
-function current(value,asOf){const age=stamp(asOf)-stamp(value);assert(age>=0&&age<30*86400000,'Use a current reviewed source within the existing 30-day rule.');}
+function current(value,asOf){const age=stamp(asOf)-stamp(value);assert(age>=0&&age<SOURCE_FRESHNESS_MS,`Use a current reviewed source within the ${SOURCE_FRESHNESS_DAYS}-day rule.`);}
 function refs(value){
  if(Array.isArray(value))return value.map(refs);
  if(!value||typeof value!=='object')return value;

@@ -3,6 +3,7 @@ import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import Planner from '../dist/planner.js';
+import {SOURCE_FRESHNESS_DAYS} from './source-freshness.mjs';
 
 const list=value=>Array.isArray(value)?value:[];
 const finite=value=>typeof value==='number'&&Number.isFinite(value);
@@ -47,7 +48,7 @@ const wguNoticeTopics=new Map([
 ]);
 function currentSource(source,asOf){
  const checked=date(sourceDate(source)),now=date(asOf);
- return https(source?.url)&&checked!==null&&checked<=now&&now-checked<30*day;
+ return https(source?.url)&&checked!==null&&checked<=now&&now-checked<SOURCE_FRESHNESS_DAYS*day;
 }
 function officialWgu(source){
  try{const url=new URL(source?.url);return source.kind==='university'&&url.protocol==='https:'&&!url.username&&!url.password&&(url.hostname==='wgu.edu'||url.hostname.endsWith('.wgu.edu'));}catch{return false;}
@@ -57,7 +58,7 @@ function reviewedWguLedger(model,sources,asOf){
  if(model?.school!=='Western Governors University'||level(model.level)!=='bachelor'||format(model.format)!=='online'||model.creditSystem!=='competency-unit'||model.auditProvenance?.status==='student-provided'||!/^20\d{2}(?:0[1-9]|1[0-2])$/.test(catalog))return null;
  if(review?.status!=='current-complete-named-ledger'||review.catalog!==catalog||!Number.isInteger(review.programId)||review.programId<=0||!text(review.programCode)||!Number.isInteger(review.recordVersion)||review.recordVersion<=0||!/^[a-f0-9]{64}$/.test(review.ledgerSha256||''))return null;
  const reviewDate=date(review.checkedOn),now=date(asOf),ids=list(review.sourceIds);
- if(reviewDate===null||reviewDate>now||now-reviewDate>=30*day||ids.length<2||new Set(ids).size!==ids.length)return null;
+ if(reviewDate===null||reviewDate>now||now-reviewDate>=SOURCE_FRESHNESS_DAYS*day||ids.length<2||new Set(ids).size!==ids.length)return null;
  const scoped=source=>officialWgu(source)&&currentSource(source,asOf)&&sourceDate(source)===review.checkedOn&&source.scope?.schoolName===model.school&&source.scope?.programId===review.programId&&source.scope?.programCode===review.programCode&&source.scope?.catalogYear===catalog&&source.scope?.level==='bachelor'&&source.scope?.modality==='online'&&source.scope?.creditSystem==='competency-unit';
  const evidence=ids.map(id=>sources.get(id));
  if(!evidence.every(scoped)||!evidence.some(source=>source.publicRecordId===review.programId&&source.publicRecordVersion===review.recordVersion&&source.approvalStatus==='Approved'&&source.inactiveProgram===0))return null;
@@ -125,7 +126,7 @@ function reviewedSelectedAwards(model,plan,sources,asOf){
  if(!selected.length)return false;
  return selected.every(({requirement,option})=>{
   const award=option.mappingEvidence,identity=option.sourceCreditVerification,awardIds=list(award?.sourceIds),identityIds=list(option.identitySourceIds);
-  if(mappingFinding(model,requirement,option,{asOf})||option.evidence!=='published'||option.evidenceType!=='official-receiving-school-equivalency'||!text(option.mappingReviewId)||date(option.mappingChecked)===null||date(option.mappingChecked)>date(asOf)||date(asOf)-date(option.mappingChecked)>=30*day||option.eligibilityReview?.providerReviewPending===true&&!hasReviewedCourseEligibility(model,requirement,option,{asOf})||option.eligibilityReview?.eligibleToStart===false)return false;
+  if(mappingFinding(model,requirement,option,{asOf})||option.evidence!=='published'||option.evidenceType!=='official-receiving-school-equivalency'||!text(option.mappingReviewId)||date(option.mappingChecked)===null||date(option.mappingChecked)>date(asOf)||date(asOf)-date(option.mappingChecked)>=SOURCE_FRESHNESS_DAYS*day||option.eligibilityReview?.providerReviewPending===true&&!hasReviewedCourseEligibility(model,requirement,option,{asOf})||option.eligibilityReview?.eligibleToStart===false)return false;
   if(award?.schoolName!==model.school||award.programName!==model.title||award.catalogYear!==text(model.catalogYear||model.catalog)||award.level!=='bachelor'||award.modality!=='online'||award.provider!==option.provider||award.providerCourseCode!==option.code||award.receivingCode!==requirement.code||!near(award.credits,option.credits)||award.creditSystem!==model.creditSystem||!bound(sources,awardIds)||!awardIds.every(id=>list(option.sourceIds).includes(id)))return false;
   if(!awardIds.every(id=>{const source=sources.get(id);return officialWgu(source)&&currentSource(source,asOf)&&source.scope?.schoolName===model.school&&source.scope?.programName===model.title&&source.scope?.catalogYear===award.catalogYear&&source.scope?.level==='bachelor'&&source.scope?.modality==='online'&&list(source.roles).includes('receiving-map');}))return false;
   return option.sourceCreditStatus==='verified'&&finite(option.sourceCredits)&&option.sourceCredits>0&&['semester','quarter','competency-unit'].includes(option.sourceCreditSystem)&&near(identity?.credits,option.sourceCredits)&&identity?.creditSystem===option.sourceCreditSystem&&bound(sources,identityIds)&&identityIds.every(id=>!awardIds.includes(id)&&isIndependentProviderIdentitySource(sources.get(id),option,{asOf}))&&bound(sources,identity?.sourceIds)&&identity.sourceIds.every(id=>!awardIds.includes(id)&&isIndependentProviderIdentitySource(sources.get(id),option,{asOf}));
@@ -221,7 +222,7 @@ export function hasReviewedCourseEligibility(model,requirement,option,{asOf}={})
  const r=option?.courseEligibilityResolution,a=option?.mappingEvidence,e=option?.eligibilityReview,sources=sourceMap(model),catalog=text(model?.catalogYear||model?.catalog);
  if(model?.school!=='Thomas Edison State University'||model.auditProvenance?.status==='student-provided'||model.creditSystem!=='semester'||!['bachelor','associate'].includes(level(model.level))||!['online','campus'].includes(format(model.format)))return false;
  if(r?.kind!=='institution-submitted-course-award'||r.status!=='resolved'||!text(r.reviewId)||r.individualApproval!==false||r.providerApprovalStatusUnchanged!==true||r.enrollmentPermission!=='not-established-by-this-course-map'||e?.eligibleToStart===false)return false;
- if(date(r.checkedOn)===null||date(r.checkedOn)>date(asOf)||date(asOf)-date(r.checkedOn)>=30*day||r.schoolName!==model.school||r.targetCatalog!==catalog||r.provider!==option.provider||r.creditSystem!==model.creditSystem||r.creditOrigin!=='alternative')return false;
+ if(date(r.checkedOn)===null||date(r.checkedOn)>date(asOf)||date(asOf)-date(r.checkedOn)>=SOURCE_FRESHNESS_DAYS*day||r.schoolName!==model.school||r.targetCatalog!==catalog||r.provider!==option.provider||r.creditSystem!==model.creditSystem||r.creditOrigin!=='alternative')return false;
  if(a?.claimOrigin!=='receiving-institution-submitted'||a.publisher!=='American Council on Education'||a.scope!=='university-course-equivalency'||a.individualApproval!==false||option.mappingResearchClosed!==true||option.receivingMapStatus!=='published-school-submitted'||option.evidenceType!=='school-submitted-equivalency')return false;
  for(const key of ['schoolName','provider','providerCourseCode','providerOrganizationCode','courseVersion','catalogYear','receivingCode','credits','creditSystem','creditOrigin'])if(r[key]!==a[key])return false;
  if(!/^20\d{2}-20\d{2}$/.test(r.catalogYear)||!Number.isInteger(r.courseVersion)||r.courseVersion<1||!finite(r.credits)||r.credits<=0||!near(r.credits,option.credits)||!/^[A-Z]+-\d{4}$/.test(text(r.receivingCode))||r.receivingCode!==option.receivingCode||proofCode(r.providerCourseCode)!==proofCode(option.aceId||option.code)||r.providerOrganizationCode!==option.providerCourseCode||r.courseVersion!==option.courseVersion)return false;
@@ -498,7 +499,7 @@ export function assessPathwayQuality({model,plan,route,asOf,studentPlan,minimumO
  for(const id of usedIds){
   const source=sources.get(id),review=sourceDate(source),stamp=date(review);
   if(!https(source?.url))add('missing-research','source-reference','An active evidence reference is missing or invalid.',{sourceIds:[id]});
-  else if(stamp===null||stamp>date(asOf)||date(asOf)-stamp>=30*day)add('missing-research','source-review-due','An active evidence reference needs a real current review date.',{sourceIds:[id]});
+  else if(stamp===null||stamp>date(asOf)||date(asOf)-stamp>=SOURCE_FRESHNESS_DAYS*day)add('missing-research','source-review-due','An active evidence reference needs a real current review date.',{sourceIds:[id]});
  }
  const outside=rows.filter(row=>row.option&&row.option.provider!=='University'),sum=values=>values.reduce((total,row)=>total+(finite(row.credits)?row.credits:0),0),outsideCredits=sum(outside),outsideFraction=ledger?outsideCredits/model.totalCredits:null;
  const price=model?.pricing||{},selfPaced=/(?:competency|self.paced|direct.assessment)/.test(String(model?.paceModel||route?.paceModel||model?.learningFormat||'').toLowerCase())&&bound(sources,price.sourceIds)&&https(price.sourceUrl)&&[...sources.values()].some(source=>https(source.url)===https(price.sourceUrl));

@@ -53,7 +53,7 @@ test('a verified additional-capstone rule reports its derived minimum and constr
   draft.program.residencyPolicy.calculatedMinimumInstitutionCUs=8;draft.plan=Planner.generate(draft.program,draft.input);const inconsistent=inspectDraft(draft,{asOf:'2026-11-17'});assert.equal(inconsistent.proposedPlanFullySpecified,false);assert.equal(inconsistent.limits.derivedInstitutionMinimum,null);
 });
 test('stale, future or undated explicit policy sources block a complete-plan claim despite valid credit arithmetic',()=>{
-  for(const date of ['2026-10-01','2026-12-01',undefined]){
+  for(const date of ['2026-08-01','2026-12-01',undefined]){
     const draft=fractionalDraft(date);if(date===undefined)delete draft.program.sources[0].checked;
     const report=inspectDraft(draft,{asOf:'2026-11-17'});assert.equal(report.checks.academicCreditRules,true);assert.equal(report.checks.freshExplicitPolicySources,false);assert.equal(report.proposedPlanFullySpecified,false);assert.equal(report.status,'needs-policy-review');assert(report.issues.some(issue=>issue.code==='policy-review-due'));
   }

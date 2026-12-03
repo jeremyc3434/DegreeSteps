@@ -5,6 +5,7 @@ import {resolve, dirname} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {createHash} from 'node:crypto';
 import {createRequire} from 'node:module';
+import {SOURCE_FRESHNESS_MS} from './source-freshness.mjs';
 const require=createRequire(import.meta.url),Assessment=require('../dist/course-assessment.js');
 const root=resolve(import.meta.dirname,'..'),list=value=>Array.isArray(value)?value:[];
 const text=value=>typeof value==='string'?value.trim():'',norm=value=>text(value).normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
@@ -12,7 +13,7 @@ const sorted=values=>[...values].sort((a,b)=>String(a).localeCompare(String(b),'
 const digest=value=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
 const validCount=value=>Number.isSafeInteger(value)&&value>=0;
 const day=value=>{const s=text(value).slice(0,10);if(!/^20\d{2}-\d{2}-\d{2}$/.test(s))return null;const d=Date.parse(s+'T00:00:00Z');return Number.isFinite(d)&&new Date(d).toISOString().slice(0,10)===s?s:null;};
-const fresh=(value,asOf)=>{const d=day(value);return Boolean(d&&d<=asOf&&Date.parse(asOf)-Date.parse(d)<30*86400000);};
+const fresh=(value,asOf)=>{const d=day(value);return Boolean(d&&d<=asOf&&Date.parse(asOf)-Date.parse(d)<SOURCE_FRESHNESS_MS);};
 const sourceDay=source=>source?.checkedOn||source?.checked||source?.checkedAt;
 const https=value=>{try{const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password?u.href:null;}catch{return null;}};
 const near=(a,b)=>typeof a==='number'&&Number.isFinite(a)&&typeof b==='number'&&Number.isFinite(b)&&Math.abs(a-b)<0.000001;

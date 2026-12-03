@@ -79,7 +79,7 @@ test('failed compiled notice proofs block even when a prior artifact says nonblo
   const model=copy(compiled);change(model);let findings=classifyModelFindings(model,{asOf});assert(findings.some(item=>item.code==='unresolved-research'&&item.blocking),'No optional/personal/resolved fallback may suppress a failed typed proof');
   const reset=compileScopedResearchNotices(model,{asOf});assert(reset.unresolved.some(note=>note.blocking===true&&note.status==='unresolved'),'Recompilation makes a failed prior artifact blocking for Planner too');
  }
- const later=classifyModelFindings(compiled,{asOf:'2026-12-19'});assert(later.some(item=>item.blocking));
+ const later=classifyModelFindings(compiled,{asOf:'2027-03-01'});assert(later.some(item=>item.blocking));
 });
 
 test('changing a compiled course choice to conditional still requires review and a new genuine question remains blocking',()=>{
