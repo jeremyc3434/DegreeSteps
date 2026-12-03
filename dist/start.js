@@ -108,7 +108,7 @@ function queuePersonal(){
 }
 function refreshPersonal(){
   if(!catalog||!personalController)return;personalController.cancel();++personalRevision;personalScopeKey='';personalResults=new Map();personalPending=false;personalComplete=false;personalError='';
-  try{const wasAvailable=personalAvailable;personalAvailable=personalController.hasCourses();personalEnabled=personalAvailable&&(wasAvailable?personalEnabled:new URLSearchParams(location.search).get('fit')!=='0');if(!personalAvailable&&filters.sort==='fit')filters.sort=filterDefaults.sort;}
+  try{const wasAvailable=personalAvailable;personalAvailable=personalController.hasCourses();personalEnabled=personalAvailable&&(wasAvailable?personalEnabled:new URLSearchParams(location.search).get('fit')!=='0');if(!wasAvailable&&personalEnabled&&filters.sort===filterDefaults.sort&&!new URLSearchParams(location.search).has('sort'))filters.sort='fit';if(!personalAvailable&&filters.sort==='fit')filters.sort=filterDefaults.sort;}
   catch{personalAvailable=false;personalEnabled=false;personalError='Your course collection could not be reopened. Open My courses to continue.';}
   renderDegree();
 }
