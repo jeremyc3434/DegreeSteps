@@ -22,11 +22,11 @@ function fixture({user={id:'student-a',alias:'Alex'},storageAvailable=true,ident
   while(statusText.textContent!==expected&&performance.now()<deadline)await new Promise(resolve=>setImmediate(resolve));
   assert.equal(statusText.textContent,expected,'The shell must acknowledge its asynchronous account state within two seconds');
  };
- return{context,account:context.DegreeAccount,state,values,calls,nodes,icon,status,waitForStatus,text:()=>statusText.textContent,action:()=>nodes.get('.dp-shell-save-account').textContent,
+ return{context,account:context.DegreeAccount,state,values,calls,nodes,icon,status,waitForStatus,text:()=>statusText.textContent,statusHidden:()=>status.hidden,action:()=>nodes.get('.dp-shell-save-account').textContent,
   event(type,detail){context.dispatchEvent(new context.CustomEvent(type,{detail}));}};
 }
 test('the workspace shows sign-in, save, acknowledged saved and unsaved changes with an honest checkmark',async()=>{
- const f=fixture({user:null});await f.waitForStatus('Sign in to save');assert.equal(f.text(),'Sign in to save');assert.equal(f.action(),'Save plan');assert.equal(f.icon.style.display,'none');
+ const f=fixture({user:null});await f.waitForStatus('Sign in to save');assert.equal(f.text(),'Sign in to save');assert.equal(f.action(),'Save plan');assert.equal(f.statusHidden(),true,'signed out, Save plan is the one save action');assert.equal(f.icon.style.display,'none');
  f.state.user={id:'student-a',alias:'Alex'};f.event('degreepath:account');await f.waitForStatus('Not saved to your account');assert.equal(f.text(),'Not saved to your account');assert.equal(f.icon.style.display,'none');
  assert.equal(f.calls.filter(call=>call.options.method==='POST').length,0);
  await f.account.uploadDraft({title:'My degree',consent:true});await f.waitForStatus('Saved to your account');assert.equal(f.text(),'Saved to your account');assert.equal(f.status.dataset.saveState,'saved');assert.equal(f.icon.style.display,'');

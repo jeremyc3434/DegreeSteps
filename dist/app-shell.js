@@ -23,7 +23,8 @@
   const wordmark = '<span class="ds-wordmark">Degree<span class="ds-wordmark-steps">Steps</span></span>';
   // Three destinations only: This week (coursework), My plan (degree, credits, courses) and Explore (degrees, schools,
   // community). Everything else is reached from inside one of them, the More menu or the account avatar.
-  const active = ['learn.html','week.html','assignment.html'].includes(page) ? 'week' : preferenceView ? 'preferences' : page === 'help.html' ? 'help' : page === 'account.html' ? 'account' : ['admin.html','growth.html','coverage.html'].includes(page) ? 'admin' : ['programs.html','credits-worth.html','school.html','request-plan.html','campuses.html','guided.html','library.html','community.html','template-import.html'].includes(page) ? 'programs' : 'plan';
+  // Course help lives in the secondary links (sidebar) and the More menu (phone), so no main tab claims it.
+  const active = page === 'learn.html' ? 'learn' : ['week.html','assignment.html'].includes(page) ? 'week' : preferenceView ? 'preferences' : page === 'help.html' ? 'help' : page === 'account.html' ? 'account' : ['admin.html','growth.html','coverage.html'].includes(page) ? 'admin' : ['programs.html','credits-worth.html','school.html','request-plan.html','campuses.html','guided.html','library.html','community.html','template-import.html'].includes(page) ? 'programs' : 'plan';
   const links = [
     {id:'week',title:'This week',href:'week.html',icon:'week'},
     {id:'plan',title:'My plan',href:'plan.html',icon:'plan'},
@@ -85,13 +86,14 @@
     if(!target)return;
     // The account status sits beside the Save action, so it shows only on the pages that offer it.
     if(!meaningful||!SAVE_PAGES.includes(page)){target.hidden=true;return;}
-    let state={label:signedIn?'Not saved to your account':'Sign in to save',action:'Save plan',kind:'unsaved'};
+    let state={label:signedIn?'Not saved to your account':'Sign in to save',action:'Save plan',kind:signedIn?'unsaved':'signed-out'};
     try {if(window.DegreeAccount?.saveState)state=await window.DegreeAccount.saveState(accountUser);}catch{}
     if(!accountIdentityKnown)state={kind:'unknown',label:'Check sign-in to save',action:'Save plan'};
     else if(accountUser&&!accountStorageAvailable)state={kind:'unavailable',label:'Saved plans unavailable',action:'Save plan'};
     if(request!==savePresentationId)return;
     const label=localSaveAvailable?state.label:'Changes could not be saved';
-    target.querySelector('span').textContent=label;target.hidden=false;
+    // Signed out, the Save plan button is the one save action; the status text appears once there is an account to save to.
+    target.querySelector('span').textContent=label;target.hidden=localSaveAvailable&&state.kind==='signed-out';
     target.dataset.saveState=localSaveAvailable?state.kind:'unavailable';
     const check=target.querySelector('svg');if(check?.style)check.style.display=localSaveAvailable&&state.kind==='saved'?'':'none';
     target.classList.toggle('dp-shell-save-warning',!localSaveAvailable||state.kind==='changed');

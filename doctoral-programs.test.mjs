@@ -55,7 +55,7 @@ test('doctoral pages have one primary action, state chips, quotes and visible lo
   const g=gate.schools.find(s=>s.unitId===south.unitId);
   const html=renderDoctoralProgram(south,{sources:built.sources,accreditation:g});
   assert.equal((html.match(/class="site-button"/g)||[]).length,1);
-  assert.match(html,/Open the official program page/);assert.match(html,/Regionally accredited by SACSCOC/);
+  assert.match(html,/<div class="doctoral-actions"><a class="site-button" href="\/rankings\/\?level=doctorate">Compare doctorates<\/a><a class="doctoral-official"[^>]*target="_blank" rel="noopener">Official program page <span aria-hidden="true">↗<\/span>/);assert.doesNotMatch(html,/Open the official program page/);assert.match(html,/Regionally accredited by SACSCOC/);
   assert.match(html,/\$23,435–\$31,130/);assert.match(html,/Fastest documented: 1 year, about \$15,740/);
   assert.match(html,/Each extra 6-month term: about \$7,695/);assert.match(html,/Sources disagree/);assert.match(html,/Recheck by/);
   assert.doesNotMatch(html,/Accepted/);

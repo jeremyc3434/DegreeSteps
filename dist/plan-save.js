@@ -23,18 +23,20 @@
     } catch {return null;}
   }
   function clearPending() {try {storage()?.removeItem(KEY);} catch {}}
-  function rememberIntent(path, store = storage(), now = Date.now()) {
+  // consent: the student chose "Create free account" or "sign in" in the save dialog, which names what is saved, so the
+  // plan saves right after sign-in without asking twice. Without it the dialog reopens and asks, as before.
+  function rememberIntent(path, store = storage(), now = Date.now(), consent = false) {
     const safe = safePage(path);
     if (!safe || !store) return false;
-    try {store.setItem(KEY,JSON.stringify({version:1,path:safe,expiresAt:now+TTL})); return true;} catch {return false;}
+    try {store.setItem(KEY,JSON.stringify({version:1,path:safe,expiresAt:now+TTL,...(consent===true?{consent:true}:{})})); return true;} catch {return false;}
   }
   function readIntent(store = storage(), now = Date.now()) {
     try {
       const raw = store?.getItem(KEY); if (!raw) return null;
       if (raw.length > 500) throw Error('Invalid save intent.');
       const value = JSON.parse(raw), path = safePage(value?.path);
-      if (!value || Object.keys(value).some(key=>!['version','path','expiresAt'].includes(key)) || value.version !== 1 || !path || path !== value.path || !Number.isFinite(value.expiresAt) || value.expiresAt <= now || value.expiresAt > now+TTL) throw Error('Expired save intent.');
-      return {version:1,path,expiresAt:value.expiresAt};
+      if (!value || Object.keys(value).some(key=>!['version','path','expiresAt','consent'].includes(key)) || value.version !== 1 || !path || path !== value.path || !Number.isFinite(value.expiresAt) || value.expiresAt <= now || value.expiresAt > now+TTL || ('consent' in value && value.consent !== true)) throw Error('Expired save intent.');
+      return {version:1,path,expiresAt:value.expiresAt,consent:value.consent===true};
     } catch {try {store?.removeItem(KEY);} catch {} return null;}
   }
   function meaningfulDraft(value) {
@@ -94,7 +96,7 @@
     if (model.loading) body = '<p role="status">Opening your plan…</p>' + cancel;
     else if (model.success) body = '<p class="plan-save-success" role="status">Saved to your account.</p><p>'+esc(model.review.title)+'</p>'+(model.linkWarning?'<p>This browser could not link this saved plan. You can open it from My account.</p>':'')+'<div class="plan-save-actions"><button type="button" class="plan-save-primary" data-plan-save-cancel>Continue with my plan</button><a href="account.html">My saved plans</a></div>';
     else if (!model.review || model.uncertain) body = '<p class="plan-save-error" role="alert">'+esc(model.error || 'Your private save options could not load.')+'</p><div class="plan-save-actions">'+(model.uncertain?'<a href="account.html">Check my saved plans</a>':'')+'<button type="button" class="plan-save-primary" data-plan-save-retry>'+(model.uncertain?'Reload save options':'Try again')+'</button>'+cancel+'</div>';
-    else if (!model.review.user) body = '<p>Sign in to save your plan.</p><div class="plan-save-target"><strong>'+esc(model.review.title)+'</strong>'+(model.review.draft.profile.school?'<span>'+esc(model.review.draft.profile.school)+'</span>':'')+'</div><p>Your progress is here. Sign in, then choose to save your plan, courses and notes to your account.</p><div class="plan-save-actions"><button type="button" class="plan-save-primary" data-plan-save-signin>Sign in to save</button>'+cancel+'</div>';
+    else if (!model.review.user) body = '<p>Free. Pick up on any device.</p><div class="plan-save-target"><strong>'+esc(model.review.title)+'</strong>'+(model.review.draft.profile.school?'<span>'+esc(model.review.draft.profile.school)+'</span>':'')+'</div><p class="plan-save-note">Your plan, courses and notes save privately to your account.</p><div class="plan-save-actions"><button type="button" class="plan-save-primary" data-plan-save-signup>Create free account</button><button type="button" class="plan-save-secondary" data-plan-save-signin>I have an account: sign in</button></div>';
     else {
       const review = model.review, name = review.user.displayName || review.user.alias || 'your signed-in account';
       body = '<p>Private to '+esc(name)+'.</p><div class="plan-save-target"><strong>'+esc(review.title)+'</strong>'+(review.draft.profile.school?'<span>'+esc(review.draft.profile.school)+'</span>':'')+'<span>'+review.draft.learning.length+' saved course'+(review.draft.learning.length===1?'':'s')+'</span></div>'+
@@ -117,12 +119,14 @@
       const review = await prepareReview(root.DegreeAccount);
       if (request !== revision || !model) return false;
       model = {loading:false,saving:false,review,error:'',notice:options.notice || ''};render();dialog.querySelector('h2')?.focus();
+      // Back from sign-in after choosing to save: save now, unless there is a newer account copy to review first.
+      if (options.consent === true && review.user && !review.conflict && !review.metadataUnavailable) await save(null,false,true);
       return true;
     } catch (error) {if(request===revision&&model){model.loading=false;model.error=error.message;render();}return false;}
   }
-  async function save(form, asCopy=false) {
+  async function save(form, asCopy=false, remembered=false) {
     if (!model?.review || model.saving) return;
-    const consent = form?.querySelector('[name="consent"]')?.checked === true;
+    const consent = remembered === true || form?.querySelector('[name="consent"]')?.checked === true;
     if (!consent) {model.error='Choose to save this private plan before continuing.';render();dialog.querySelector('[name="consent"]')?.focus();return;}
     model.saving=true;model.error='';render();
     try {
@@ -144,14 +148,14 @@
     if (initialized || !root.document || !safePage(root.location?.pathname,root.location?.origin)) return;
     initialized=true;
     root.document.addEventListener('click',event=>{
-      const button=event.target?.closest?.('[data-open-plan-save],[data-plan-save-cancel],[data-plan-save-retry],[data-plan-save-signin],[data-plan-save-copy]');if(!button)return;
+      const button=event.target?.closest?.('[data-open-plan-save],[data-plan-save-cancel],[data-plan-save-retry],[data-plan-save-signin],[data-plan-save-signup],[data-plan-save-copy]');if(!button)return;
       const has=name=>Object.prototype.hasOwnProperty.call(button.dataset || {},name);
       if(has('openPlanSave')){event.preventDefault();open();}
       else if(has('planSaveCancel'))close();
       else if(has('planSaveRetry'))open();
-      else if(has('planSaveSignin')){
+      else if(has('planSaveSignin')||has('planSaveSignup')){
         const path=safePage(root.location.pathname,root.location.origin);if(!path)return;
-        rememberIntent(path);root.location.assign('/account.html?returnTo='+encodeURIComponent(path));
+        rememberIntent(path,storage(),Date.now(),true);root.location.assign('/account.html?'+(has('planSaveSignup')?'mode=signup&':'')+'returnTo='+encodeURIComponent(path));
       }else if(has('planSaveCopy'))save(dialog.querySelector('form'),true);
     });
     root.document.addEventListener('submit',event=>{if(event.target?.id!=='plan-save-form')return;event.preventDefault();save(event.target);});
@@ -159,7 +163,7 @@
       if(!dialog?.open||!model?.review||model.saving||model.success||![root.DegreeAccount?.DRAFT_KEY,null].includes(event.key))return;
       if(JSON.stringify(root.DegreeAccount.deviceDraft())!==model.review.snapshot){model.review=null;model.error='Your plan changed in another tab. Reload the save options to review the current version.';render();}
     });
-    const pending=readIntent();if(pending&&pending.path===safePage(root.location.pathname,root.location.origin))open();
+    const pending=readIntent();if(pending&&pending.path===safePage(root.location.pathname,root.location.origin))open({consent:pending.consent});
   }
   return Object.freeze({KEY,TTL,safePage,rememberIntent,readIntent,meaningfulDraft,prepareReview,guardedUpload,open,init,clearPending});
 }));

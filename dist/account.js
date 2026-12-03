@@ -6,7 +6,7 @@
   const params = new URLSearchParams(location.search), Return = window.DegreeAccountReturn;
   let returnStorage = null; try {returnStorage = window.sessionStorage;} catch { /* Sign-in works when session storage is blocked. */ }
   const returnPath = Return?.resolve(location.search,returnStorage,location.origin) || '/account.html';
-  let user = null, items = [], authStatus = {configured:false,providers:[]}, mode = params.get('mode') === 'recovery' ? 'recovery' : 'login', pending = null, conflict = false;
+  let user = null, items = [], authStatus = {configured:false,providers:[]}, mode = params.get('mode') === 'recovery' ? 'recovery' : params.get('mode') === 'signup' ? 'signup' : 'login', pending = null, conflict = false;
   let actionPending = false, migration = null, migrationNotice = '', accountUnavailable = false, verifiedIdentity = null;
   let ownerEntry = {userId:null,checked:false,authorized:false}, ownerEntrySequence = 0;
   async function checkOwnerEntry(identity) {
