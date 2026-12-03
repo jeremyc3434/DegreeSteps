@@ -4,6 +4,8 @@ on:
   pull_request:
   push:
     branches: [main, master]
+  # Lets anyone with write access rerun the required core check by hand from the Actions tab.
+  workflow_dispatch:
 
 permissions:
   contents: read

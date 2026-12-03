@@ -35,6 +35,9 @@ test('the public homepage explains the product and offers a clear separate build
   assert(strip(home.html).split(/\s+/).length>=200,'The explanation is crawlable without client rendering');
   const headline=strip(home.html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1]||'');
   assert.match(headline,/^Finish your degree faster for less$/i,'The first message states the student search intent');
+  assert.match(home.html,/<title>Finish your degree faster for less \| DegreeSteps<\/title>/,'The search title matches the headline');
+  assert.match(home.html,/<meta property="og:title" content="Finish your degree faster for less">/,'The social title matches the headline');
+  assert.match(home.html,/<meta name="twitter:title" content="Finish your degree faster for less">/,'The social card title matches the headline');
   assert.match(home.html,/<h1 id="home-title" class="home-goal-title">/i,'The page title keeps its accessible id');
   assert.match(strip(home.html.match(/<p class="home-goal-subtitle">([\s\S]*?)<\/p>/i)?.[1]||''),/^Your degree\. Within reach\.$/i,'The brand line stays as a subtitle under the title');
   assert.match(strip(home.html.match(/<h2 id="home-steps-title"[^>]*>([\s\S]*?)<\/h2>/i)?.[1]||''),/^Liberty University$/i,'The visual example identifies the actual receiving university');
