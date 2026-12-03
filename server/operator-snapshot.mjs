@@ -38,11 +38,11 @@ const OperatorSnapshotApi=(()=>{
     let value;try{value=JSON.parse(raw||'{}');}catch{fail(400,'Use an empty JSON object.','snapshot_invalid_request');}
     if(!value||typeof value!=='object'||Array.isArray(value)||Object.keys(value).length)fail(400,'No snapshot filters or SQL are accepted.','snapshot_invalid_request');
   }
-  function rowExpression(table){return'json_object('+table.columns.flatMap(column=>[literal(column.name),column.type==='integer'?'CAST('+identifier(column.name)+' AS TEXT)':identifier(column.name)]).join(',')+')';}
+  function rowExpression(table){return'json_object('+table.columns.flatMap(column=>[literal(column.name),column.type==='integer'?"''||"+identifier(column.name):identifier(column.name)]).join(',')+')';}
   function tableStats(table){
     const limit=table.name===AGGREGATE_TABLE?MAX_AGGREGATE_ROWS:MAX_ROWS;
     const columns=table.columns.map((column,i)=>i<26?String.fromCharCode(97+i):'c'+i),projection=table.columns.map((column,i)=>identifier(column.name)+' '+columns[i]);
-    const row='json_array('+table.columns.map((column,i)=>column.type==='integer'?'CAST('+columns[i]+' AS TEXT)':columns[i]).join(',')+')',keyBytes=table.columns.reduce((sum,column)=>sum+JSON.stringify(column.name).length+1,0);
+    const row='json_array('+table.columns.map((column,i)=>column.type==='integer'?"''||"+columns[i]:columns[i]).join(',')+')',keyBytes=table.columns.reduce((sum,column)=>sum+JSON.stringify(column.name).length+1,0);
     // Concatenation treats each NULL as empty and uses the same decimal text
     // conversion for integers as CAST(... AS BLOB). Measure the concatenated
     // bytes once, preserving embedded NUL/UTF-8 bytes while keeping growing
