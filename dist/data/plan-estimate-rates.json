@@ -1746,6 +1746,38 @@
         "sha256": "74b46959dc2da9f8d486aed2c891f465b01562251c0cb7221b0bae94cf955e35",
         "recheckBy": "2027-03-01"
       }
+    },
+    {
+      "id": "snhu-online-tuition-2026-27",
+      "title": "SNHU: Online tuition and financial aid (undergraduate $354 per credit; $100 conferral fee)",
+      "url": "https://www.snhu.edu/tuition-and-financial-aid/online",
+      "checkedOn": "2026-12-03",
+      "capture": "content/source-captures/69542403f414284a.txt",
+      "sha256": "69542403f414284a620cc7dbafeebfd60a0bf2d181b39260b5321e049c40e56a",
+      "edition": "snhu.edu page (web, undated), accessed 2026-12-03",
+      "recheckBy": "2027-03-03",
+      "quotes": [
+        "$354/credit for undergraduate degrees",
+        "online undergraduate credits are $354 each, and you’ll need 60 credits for an associate degree and 120 for a bachelor’s.",
+        "All students who petition to graduate will be assessed a $100 conferral fee."
+      ]
+    },
+    {
+      "id": "asu-fall-2026-online-nonresident-tuition",
+      "title": "ASU Academic Catalog: Fall 2026 non-resident undergraduate online degree program tuition and fees",
+      "url": "https://catalog.asu.edu/tuitionandfees/fall26UndergradOnlineNonResident",
+      "checkedOn": "2026-12-03",
+      "capture": "content/source-captures/e88d866f936d5fe3.txt",
+      "sha256": "e88d866f936d5fe3eb61759c1b26ae09bde358fbac35e0f726bfa41a2919eee8",
+      "edition": "ASU Academic Catalog page (web), accessed 2026-12-03",
+      "recheckBy": "2027-03-03",
+      "quotes": [
+        "Non-Resident Online Undergraduate Tuition $580 $1,160",
+        "Online tuition for non-resident students is billed per credit hour with no cap.",
+        "Student-initiated Fee (7) 48 48 48 48 48 48 78 78",
+        "Advanced Technology Fee (8) 50 50 50 50 50 50 100 100",
+        "represent tuition and fees as currently approved for the 2026-2027 academic year."
+      ]
     }
   ],
   "providers": [
@@ -5517,6 +5549,318 @@
       ],
       "notes": [
         "Walden does not price Tempo Learning® per credit; tuition is a flat rate per 3-month subscription period. The number of paid periods is a student scenario, not a predicted pace."
+      ]
+    },
+    {
+      "id": "snhu-online-2026-27-bachelors",
+      "modelIds": [
+        "curriculum-snhu-bs-business-administration",
+        "curriculum-snhu-ba-psychology",
+        "curriculum-snhu-bs-information-technologies",
+        "curriculum-snhu-bs-healthcare-administration",
+        "curriculum-snhu-bs-criminal-justice"
+      ],
+      "school": "Southern New Hampshire University",
+      "modality": "online",
+      "creditSystem": "semester",
+      "degreeUnits": 120,
+      "catalogs": [
+        "2026-2027"
+      ],
+      "tuition": {
+        "type": "per-credit",
+        "rate": 354
+      },
+      "feesPerUnit": 0,
+      "feesPerTerm": 0,
+      "oneTimeFees": 100,
+      "feeBreakdown": [
+        {
+          "label": "Conferral fee",
+          "amount": 100,
+          "frequency": "one-time"
+        }
+      ],
+      "pace": {
+        "min": 3,
+        "max": 6,
+        "defaultMin": 6,
+        "defaultMax": 6
+      },
+      "termLabel": "8-week term",
+      "termMonths": 1.84615385,
+      "sourceIds": [
+        "snhu-online-tuition-2026-27"
+      ],
+      "missing": [
+        "Uses SNHU’s standard $354 per-credit online undergraduate tuition. Grants, scholarships, military and partner rates are not applied.",
+        "Textbooks and course materials are not included.",
+        "SNHU online undergraduate terms are 8 weeks; the default pace assumes two 3-credit courses per term."
+      ]
+    },
+    {
+      "id": "asu-online-2026-27-ba-business-administration",
+      "modelIds": [
+        "curriculum-asu-ba-business-administration"
+      ],
+      "school": "Arizona State University",
+      "modality": "online",
+      "creditSystem": "semester",
+      "degreeUnits": 120,
+      "catalogs": [
+        "2026-2027"
+      ],
+      "tuition": {
+        "type": "per-credit",
+        "rate": 580
+      },
+      "feesPerUnit": 140,
+      "feesPerTerm": 178,
+      "oneTimeFees": 0,
+      "feeBreakdown": [
+        {
+          "label": "Undergraduate college fee (category 5)",
+          "amount": 140,
+          "frequency": "per-unit"
+        },
+        {
+          "label": "Student-initiated fee (7+ credits)",
+          "amount": 78,
+          "frequency": "per-term"
+        },
+        {
+          "label": "Advanced Technology Fee (7+ credits)",
+          "amount": 100,
+          "frequency": "per-term"
+        }
+      ],
+      "pace": {
+        "min": 3,
+        "max": 15,
+        "defaultMin": 6,
+        "defaultMax": 12
+      },
+      "termLabel": "semester (two 7.5-week sessions)",
+      "termMonths": 4,
+      "sourceIds": [
+        "asu-fall-2026-online-nonresident-tuition"
+      ],
+      "missing": [
+        "Uses fall 2026 non-resident ASU Online tuition ($580 per credit, no cap). Arizona residents can pay less at 11 or more credits; grants and scholarships are not applied.",
+        "Per-semester fees assume 7 or more credits ($78 student-initiated fee and $100 Advanced Technology Fee); at 6 or fewer credits they are $48 and $50.",
+        "ASU Online classes run 7.5 weeks; a semester has two sessions. Textbooks are not included."
+      ]
+    },
+    {
+      "id": "asu-online-2026-27-bs-psychology",
+      "modelIds": [
+        "curriculum-asu-bs-psychology"
+      ],
+      "school": "Arizona State University",
+      "modality": "online",
+      "creditSystem": "semester",
+      "degreeUnits": 120,
+      "catalogs": [
+        "2026-2027"
+      ],
+      "tuition": {
+        "type": "per-credit",
+        "rate": 580
+      },
+      "feesPerUnit": 45,
+      "feesPerTerm": 178,
+      "oneTimeFees": 0,
+      "feeBreakdown": [
+        {
+          "label": "Undergraduate college fee (category 2)",
+          "amount": 45,
+          "frequency": "per-unit"
+        },
+        {
+          "label": "Student-initiated fee (7+ credits)",
+          "amount": 78,
+          "frequency": "per-term"
+        },
+        {
+          "label": "Advanced Technology Fee (7+ credits)",
+          "amount": 100,
+          "frequency": "per-term"
+        }
+      ],
+      "pace": {
+        "min": 3,
+        "max": 15,
+        "defaultMin": 6,
+        "defaultMax": 12
+      },
+      "termLabel": "semester (two 7.5-week sessions)",
+      "termMonths": 4,
+      "sourceIds": [
+        "asu-fall-2026-online-nonresident-tuition"
+      ],
+      "missing": [
+        "Uses fall 2026 non-resident ASU Online tuition ($580 per credit, no cap). Arizona residents can pay less at 11 or more credits; grants and scholarships are not applied.",
+        "Per-semester fees assume 7 or more credits ($78 student-initiated fee and $100 Advanced Technology Fee); at 6 or fewer credits they are $48 and $50.",
+        "ASU Online classes run 7.5 weeks; a semester has two sessions. Textbooks are not included."
+      ]
+    },
+    {
+      "id": "asu-online-2026-27-bs-information-technology",
+      "modelIds": [
+        "curriculum-asu-bs-information-technology"
+      ],
+      "school": "Arizona State University",
+      "modality": "online",
+      "creditSystem": "semester",
+      "degreeUnits": 120,
+      "catalogs": [
+        "2026-2027"
+      ],
+      "tuition": {
+        "type": "per-credit",
+        "rate": 580
+      },
+      "feesPerUnit": 140,
+      "feesPerTerm": 178,
+      "oneTimeFees": 0,
+      "feeBreakdown": [
+        {
+          "label": "Undergraduate college fee (category 5)",
+          "amount": 140,
+          "frequency": "per-unit"
+        },
+        {
+          "label": "Student-initiated fee (7+ credits)",
+          "amount": 78,
+          "frequency": "per-term"
+        },
+        {
+          "label": "Advanced Technology Fee (7+ credits)",
+          "amount": 100,
+          "frequency": "per-term"
+        }
+      ],
+      "pace": {
+        "min": 3,
+        "max": 15,
+        "defaultMin": 6,
+        "defaultMax": 12
+      },
+      "termLabel": "semester (two 7.5-week sessions)",
+      "termMonths": 4,
+      "sourceIds": [
+        "asu-fall-2026-online-nonresident-tuition"
+      ],
+      "missing": [
+        "Uses fall 2026 non-resident ASU Online tuition ($580 per credit, no cap). Arizona residents can pay less at 11 or more credits; grants and scholarships are not applied.",
+        "Per-semester fees assume 7 or more credits ($78 student-initiated fee and $100 Advanced Technology Fee); at 6 or fewer credits they are $48 and $50.",
+        "ASU Online classes run 7.5 weeks; a semester has two sessions. Textbooks are not included."
+      ]
+    },
+    {
+      "id": "asu-online-2026-27-bs-criminology-criminal-justice",
+      "modelIds": [
+        "curriculum-asu-bs-criminology-criminal-justice"
+      ],
+      "school": "Arizona State University",
+      "modality": "online",
+      "creditSystem": "semester",
+      "degreeUnits": 120,
+      "catalogs": [
+        "2026-2027"
+      ],
+      "tuition": {
+        "type": "per-credit",
+        "rate": 580
+      },
+      "feesPerUnit": 67,
+      "feesPerTerm": 178,
+      "oneTimeFees": 0,
+      "feeBreakdown": [
+        {
+          "label": "Undergraduate college fee (category 3)",
+          "amount": 67,
+          "frequency": "per-unit"
+        },
+        {
+          "label": "Student-initiated fee (7+ credits)",
+          "amount": 78,
+          "frequency": "per-term"
+        },
+        {
+          "label": "Advanced Technology Fee (7+ credits)",
+          "amount": 100,
+          "frequency": "per-term"
+        }
+      ],
+      "pace": {
+        "min": 3,
+        "max": 15,
+        "defaultMin": 6,
+        "defaultMax": 12
+      },
+      "termLabel": "semester (two 7.5-week sessions)",
+      "termMonths": 4,
+      "sourceIds": [
+        "asu-fall-2026-online-nonresident-tuition"
+      ],
+      "missing": [
+        "Uses fall 2026 non-resident ASU Online tuition ($580 per credit, no cap). Arizona residents can pay less at 11 or more credits; grants and scholarships are not applied.",
+        "Per-semester fees assume 7 or more credits ($78 student-initiated fee and $100 Advanced Technology Fee); at 6 or fewer credits they are $48 and $50.",
+        "ASU Online classes run 7.5 weeks; a semester has two sessions. Textbooks are not included."
+      ]
+    },
+    {
+      "id": "asu-online-2026-27-bs-health-care-administration-policy",
+      "modelIds": [
+        "curriculum-asu-bs-health-care-administration-policy"
+      ],
+      "school": "Arizona State University",
+      "modality": "online",
+      "creditSystem": "semester",
+      "degreeUnits": 120,
+      "catalogs": [
+        "2026-2027"
+      ],
+      "tuition": {
+        "type": "per-credit",
+        "rate": 580
+      },
+      "feesPerUnit": 132,
+      "feesPerTerm": 178,
+      "oneTimeFees": 0,
+      "feeBreakdown": [
+        {
+          "label": "Undergraduate college fee (category 4)",
+          "amount": 132,
+          "frequency": "per-unit"
+        },
+        {
+          "label": "Student-initiated fee (7+ credits)",
+          "amount": 78,
+          "frequency": "per-term"
+        },
+        {
+          "label": "Advanced Technology Fee (7+ credits)",
+          "amount": 100,
+          "frequency": "per-term"
+        }
+      ],
+      "pace": {
+        "min": 3,
+        "max": 15,
+        "defaultMin": 6,
+        "defaultMax": 12
+      },
+      "termLabel": "semester (two 7.5-week sessions)",
+      "termMonths": 4,
+      "sourceIds": [
+        "asu-fall-2026-online-nonresident-tuition"
+      ],
+      "missing": [
+        "Uses fall 2026 non-resident ASU Online tuition ($580 per credit, no cap). Arizona residents can pay less at 11 or more credits; grants and scholarships are not applied.",
+        "Per-semester fees assume 7 or more credits ($78 student-initiated fee and $100 Advanced Technology Fee); at 6 or fewer credits they are $48 and $50.",
+        "ASU Online classes run 7.5 weeks; a semester has two sessions. Textbooks are not included."
       ]
     },
     {

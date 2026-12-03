@@ -2742,7 +2742,7 @@
       "url": "https://degreesteps.com/degree-plans/",
       "minimum": 0,
       "checkedAt": null,
-      "count": 132,
+      "count": 133,
       "status": "plan-identities",
       "scope": "Outside courses named in DegreeSteps degree plans, with the provider, course code and source links each plan publishes. Credit recommendations and school acceptance require review."
     }
@@ -15785,6 +15785,35 @@
       ],
       "originalSemesterCreditRoute": "les-transfer-only",
       "routeReviewScope": "Provider transcript routes only; original identity dates, credit quantities, university mappings and individual admission remain separate."
+    },
+    {
+      "id": "studycom-plan-sdcm0053",
+      "provider": "Study.com",
+      "providerId": "studycom",
+      "title": "Leadership and Organizational Behavior",
+      "url": null,
+      "code": "SDCM-0053",
+      "mappingCode": "SDCM-0053",
+      "codeAliases": [],
+      "credits": 3,
+      "creditSystem": "semester",
+      "creditBasis": "plan-course-identity",
+      "subject": null,
+      "assessment": null,
+      "price": null,
+      "priceNote": "Membership and/or course fees apply; check the provider’s current terms.",
+      "sourceId": "plan-course-identities",
+      "checkedAt": null,
+      "recommendationStatus": "requires-review",
+      "mappingStatus": "plan-course-identity",
+      "mappedCourseIds": [],
+      "planIdentitySourceIds": [
+        "snhu-catalog-fall-2026-bs-business-administration",
+        "snhu-catalog-fall-2026-bs-healthcare-administration",
+        "snhu-catalog-fall-2026-credit-for-prior-learning-policy",
+        "snhu-cpl-experience-bkstmnlqxg",
+        "snhu-credit-for-prior-learning-page"
+      ]
     }
   ]
 }
