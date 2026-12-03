@@ -27,7 +27,7 @@ const stored=page=>page.evaluate(key=>localStorage.getItem(key),KEY);
   await test('home: search-first hero, quiz link and 3-step explainer, with every search section and tag kept',async()=>{
     const {page,errors}=await open(390,'');
     assert.equal(await page.locator('main h1').count(),1);
-    assert.equal((await page.locator('main h1').innerText()).trim(),'A degree that fits your life.');
+    assert.equal((await page.locator('main h1').innerText()).trim(),'Finish your degree faster for less');
     const form=page.locator('form.home-search-form');
     assert.equal(await form.getAttribute('action'),'/start.html');
     assert(await page.getByLabel('What do you want to study?').isVisible());
@@ -37,7 +37,7 @@ const stored=page=>page.evaluate(key=>localStorage.getItem(key),KEY);
     // Search content below the hero is kept: the example chapters, the cost tool, guides, FAQ, founder story.
     for(const id of ['#home-step-1','#home-step-2','#home-step-3','.home-proof-story','.home-reading','.home-questions','.home-final'])assert(await page.locator(id).count(),id+' is kept');
     assert(await page.locator('#home-steps-title').count(),'the example chapter heading is kept (as an h2)');
-    assert.match(await page.title(),/College planning, credits & costs/);
+    assert.match(await page.title(),/^Finish your degree faster for less \| DegreeSteps$/);
     assert(await page.locator('meta[name="description"]').getAttribute('content'));
     assert(await page.locator('link[rel="canonical"]').count());
     assert(await page.locator('meta[property="og:title"]').count());
