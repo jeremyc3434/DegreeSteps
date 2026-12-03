@@ -13,12 +13,13 @@
   paper:[{id:'understand',label:'Understand'},{id:'outline',label:'Outline'},{id:'write',label:'Write'},{id:'check',label:'Check'}],
   problems:[{id:'understand',label:'Understand'},{id:'work',label:'Work it'},{id:'answers',label:'Check answers'}]
  };
- let project=null,course=null,results={},current='understand',busy=false;
+ let project=null,course=null,results={},current='understand',busy=false,notesOpen=false,draftNotes=null;
+ const NOTES_MIN=20,NOTES_MAX=12000;
  const flow=()=>project?.kind==='study'?'problems':'paper';
  const steps=()=>STEPS[flow()];
 
  function show(id){$('assignment-status').hidden=true;$('assignment-gate').hidden=id!=='gate';$('assignment-view').hidden=id!=='view';}
- function fail(message){$('assignment-status').hidden=true;$('assignment-error').textContent=message;$('assignment-error').hidden=false;}
+ function fail(message){$('assignment-status').hidden=true;$('assignment-error').textContent=message;$('assignment-error').hidden=false;$('assignment-error').scrollIntoView({block:'nearest'});}
  function clearError(){$('assignment-error').hidden=true;$('assignment-error').textContent='';}
  function gate(title,detail,label,href){$('assignment-gate-title').textContent=title;$('assignment-gate-detail').textContent=detail;const a=$('assignment-gate-action');a.textContent=label;a.href=href;show('gate');}
  const workspaceURL=()=>'learn.html?course='+encodeURIComponent(project.courseId)+'&project='+encodeURIComponent(project.id);
@@ -29,16 +30,19 @@
   results={};
   if(project.artifact?.coach?.step)results[project.artifact.action]=project.artifact;
   const history=(await client.api('/projects/'+encodeURIComponent(project.id)+'/history')).items||[];
-  for(const action of ['understand']){
+  for(const action of ['understand','outline']){
    if(results[action])continue;
    const latest=history.find(item=>item.action===action&&item.status==='completed');
    if(latest){const saved=await client.api('/projects/'+encodeURIComponent(project.id)+'/history/'+encodeURIComponent(latest.id));if(saved.item?.artifact?.coach)results[action]=saved.item.artifact;}
   }
   const brief=results.understand;
   if(brief?.coach?.basisDigest)brief.changed=brief.coach.basisDigest!==await sha256(JSON.stringify([project.prompt,project.rubric]));
+  await markOutline();
  }
- const done=id=>id==='understand'?Boolean(results.understand):false;
- function suggested(){return done('understand')?steps()[1].id:'understand';}
+ async function markOutline(){const outline=results.outline;if(outline?.coach?.notesDigest)outline.changed=outline.coach.notesDigest!==await sha256(project.studentNotes||'');}
+ const done=id=>['understand','outline'].includes(id)?Boolean(results[id]):false;
+ // The first step not yet done, stopping at the first step the stepper can't mark done yet.
+ function suggested(){for(const step of steps()){if(!done(step.id))return step.id;}return steps()[steps().length-1].id;}
 
  function renderSteps(){
   const list=steps();$('assignment-steps').style.setProperty('--steps',list.length);
@@ -65,6 +69,26 @@
    +'<p class="assignment-small">Coaching from your assignment text. Your instructor’s instructions come first.</p>'
    +'<div class="assignment-actions"><button type="button" class="ds-btn ds-btn-primary" data-primary data-step-go="'+next.id+'">'+(problemSet?'Start the first problem':'Start my outline')+'</button></div>';
  }
+ // Step 2: the coach organizes the student's own notes and asks where they're thin. It never writes the paper.
+ function notesField(){
+  const value=draftNotes??project.studentNotes??'';
+  return '<label class="assignment-label" for="assignment-notes">Your notes</label><textarea id="assignment-notes" class="assignment-notes" rows="8" maxlength="'+NOTES_MAX+'" aria-describedby="assignment-notes-hint" placeholder="Your main point, examples, concepts from class, sources you plan to use">'+esc(value)+'</textarea><p id="assignment-notes-hint" class="assignment-small">Your own words. Bullet points are fine.</p>';
+ }
+ function outlinePanel(){
+  const outline=results.outline?.coach;
+  if(busy)return '<h2>Outline from your notes</h2><p class="assignment-working">Organizing your notes…</p><p class="assignment-small">This takes about 30 seconds.</p>';
+  if(!outline)return '<h2>Outline from your notes</h2><p>Add your ideas. The coach puts them in order and asks where they’re thin.</p>'+notesField()+promptDetails()+'<div class="assignment-actions"><button type="button" class="ds-btn ds-btn-primary" data-primary data-action="outline">Build my outline</button></div>';
+  const questionsOnly=outline.mode==='questions-only';
+  const sections='<ol class="assignment-outline">'+outline.sections.map(section=>'<li><h3>'+esc(section.heading)+'</h3>'+(section.points.length?'<ul>'+section.points.map(point=>'<li>'+esc(point)+'</li>').join('')+'</ul>':'')+(section.gap?'<p class="assignment-gap"><span aria-hidden="true">⚑ </span><span class="ds-visually-hidden">Question: </span>'+esc(section.gap)+'</p>':'')+'</li>').join('')+'</ol>';
+  const missing=outline.rubricMissing.length?'<details class="assignment-more"><summary>Rubric items not in your notes yet ('+outline.rubricMissing.length+')</summary><ul>'+outline.rubricMissing.map(item=>'<li>'+esc(item)+'</li>').join('')+'</ul></details>':'';
+  return '<h2>Your outline</h2>'
+   +(questionsOnly?'<p>Answer these questions in your notes, then update your outline.</p>':'')
+   +(results.outline.changed?'<p class="assignment-small" role="note">Your notes changed since this outline. <button type="button" class="assignment-link" data-action="outline">Update my outline</button></p>':'')
+   +sections+missing
+   +'<details class="assignment-more" data-notes'+(notesOpen?' open':'')+'><summary>Edit my notes</summary>'+notesField()+'<div class="assignment-actions"><button type="button" class="ds-btn ds-btn-secondary" data-action="outline">Update my outline</button></div></details>'
+   +'<p class="assignment-small">Built from your notes. The writing is yours.</p>'
+   +'<div class="assignment-actions"><button type="button" class="ds-btn ds-btn-primary" data-primary data-step-go="write">Start writing</button></div>';
+ }
  // Steps not yet in the stepper open the current course workspace for this assignment.
  function workspacePanel(step){
   const copy={outline:['Outline your ideas','Turn your notes into an outline in your course workspace.'],write:['Write your draft','Write in your own words in your course workspace. Every save is kept.'],check:['Check before you submit','Review your draft against the rubric in your course workspace.'],work:['Work the problems','Work each problem with step-by-step help in your course workspace.'],answers:['Check your answers','Check your work in your course workspace.']}[step];
@@ -72,25 +96,34 @@
  }
  function render(){
   renderSteps();
-  $('assignment-panel').innerHTML=current==='understand'?understandPanel():workspacePanel(current);
+  $('assignment-panel').innerHTML=current==='understand'?understandPanel():current==='outline'?outlinePanel():workspacePanel(current);
   show('view');
  }
  function go(step,focus=true){if(!steps().some(item=>item.id===step))return;current=step;const url=new URL(location.href);url.searchParams.set('step',step);history.replaceState(null,'',url.pathname+url.search);render();if(focus)$('assignment-panel').focus({preventScroll:false});}
 
  async function runCoach(action){
-  if(busy)return;clearError();busy=true;render();
+  if(busy)return;clearError();
+  if(action==='outline'){const field=$('assignment-notes');const notes=field?field.value:project.studentNotes||'';
+   if(notes.trim().length<NOTES_MIN){fail('Add a few more of your own ideas first (at least '+NOTES_MIN+' characters).');field?.focus();return;}
+   busy=true;render();
+   try{if(notes!==(project.studentNotes||'')){project=(await client.api('/projects/'+encodeURIComponent(project.id),{method:'PATCH',body:{revision:project.revision,studentNotes:notes}})).item;await markOutline();}draftNotes=null;}
+   catch(error){busy=false;if(error.code==='revision_conflict'){try{project=(await client.api('/projects/'+encodeURIComponent(project.id))).item;}catch{}}draftNotes=notes;render();fail(error.message||'Your notes couldn’t be saved. Try again.');return;}
+  }else{busy=true;render();}
   try{
    const response=await client.api('/projects/'+encodeURIComponent(project.id)+'/run',{method:'POST',body:{revision:project.revision,action,requestId:crypto.randomUUID()}});
-   project=response.item;results[action]=response.item.artifact;results[action].changed=false;
+   project=response.item;results[action]=response.item.artifact;results[action].changed=false;if(action==='outline')notesOpen=false;
   }catch(error){
    if(error.code==='revision_conflict'){try{project=(await client.api('/projects/'+encodeURIComponent(project.id))).item;}catch{}}
    fail(error.message||'The coach couldn’t finish. Your assignment is saved. Try again.');
   }finally{busy=false;render();}
  }
 
+ // Unsaved notes survive switching steps on this page (memory only, never browser storage).
+ $('assignment-panel').addEventListener('input',event=>{if(event.target.id==='assignment-notes')draftNotes=event.target.value;});
+ $('assignment-panel').addEventListener('toggle',event=>{if(event.target.matches?.('[data-notes]'))notesOpen=event.target.open;},true);
  $('assignment-steps').addEventListener('click',event=>{const button=event.target.closest('[data-step]');if(button&&!busy)go(button.dataset.step);});
  $('assignment-panel').addEventListener('click',event=>{
-  const action=event.target.closest('[data-action]');if(action){runCoach(action.dataset.action);return;}
+  const action=event.target.closest('[data-action]');if(action){if(action.closest('[data-notes]'))notesOpen=true;runCoach(action.dataset.action);return;}
   const step=event.target.closest('[data-step-go]');if(step)go(step.dataset.stepGo);
  });
 

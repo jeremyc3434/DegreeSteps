@@ -15,7 +15,7 @@ import { validateLearningArtifact, LEARNING_RESPONSE_LIMITS } from './learning-a
 import { findLearningQuizAmbiguities } from './learning-quiz-quality.mjs';
 import {measureWritingReview,findReviewMeasurementConflicts,createLengthOnlyReview} from './learning-review-measurement.mjs';
 import {buildWritingExportReadiness,validateStudentExportReview,hashWritingContent} from './learning-export-review.mjs';
-import {COACH_ACTIONS,coachActionAllowed,coachSettings,coachRequest,coachArtifact} from './learning-coach.mjs';
+import {COACH_ACTIONS,coachActionAllowed,coachSettings,coachRequest,coachArtifact,validateOutline,questionsOnly,outlineArtifact} from './learning-coach.mjs';
 
 const learningApi=(()=>{
   const PREFIX='/api/learning',UUID=/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i;
@@ -378,11 +378,25 @@ const learningApi=(()=>{
     return artifact;
   }
   // Stepper actions: one short structured call, validated into a brief. No research and no prose drafting.
-  async function coachGenerate(env,project,course,action,usage){
+  const sha256Hex=async value=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',encoder.encode(value))),v=>v.toString(16).padStart(2,'0')).join('');
+  async function coachCall(env,apiKey,body,usage){
+    const data=await provider(env,apiKey,body,usage,{phase:'synthesis',deadlineMs:90000});
+    try{return JSON.parse(providerOutput(data).replace(/^```(?:json)?\s*/,'').replace(/\s*```$/,''));}catch{fail(502,'The coach could not finish a usable result. Your saved work is intact. Try again.','invalid_ai_response',{validationField:'json',validationReason:'json_syntax'});}
+  }
+  async function latestCoachResult(env,user,project,action){
+    const latest=(await learningProjectHistory(env,user,project.id)).find(item=>item.action===action&&item.status==='completed');if(!latest)return null;
+    const saved=await learningGetRun(env,user,latest.id);return saved?.project_id===project.id&&saved.status==='completed'&&saved.artifact?.coach?.step===action?saved.artifact.coach:null;
+  }
+  async function coachGenerate(env,user,project,course,action,usage){
     const apiKey=await key(env);Object.assign(usage,{workflow:action,promptVersion:coachSettings(action).promptVersion});
-    const data=await provider(env,apiKey,coachRequest(action,{model:MODEL,project,course}),usage,{phase:'synthesis',deadlineMs:90000});
-    let parsed;try{parsed=JSON.parse(providerOutput(data).replace(/^```(?:json)?\s*/,'').replace(/\s*```$/,''));}catch{fail(502,'The coach could not finish a usable result. Your saved work is intact. Try again.','invalid_ai_response',{validationField:'json',validationReason:'json_syntax'});}
-    const artifact=coachArtifact(action,parsed,{project,course});
+    let artifact;
+    if(action==='outline'){
+      // One repair pass for broken prose limits, then fall back to questions only (plan §9.2).
+      const brief=await latestCoachResult(env,user,project,'understand');
+      let result=validateOutline(await coachCall(env,apiKey,coachRequest('outline',{model:MODEL,project,course,brief}),usage),{project}),repaired=false;
+      if(result.problem){const retry=validateOutline(await coachCall(env,apiKey,coachRequest('outline',{model:MODEL,project,course,brief,repair:result.problem}),usage),{project});repaired=true;result=retry.problem?{outline:questionsOnly(retry.outline)}:retry;}
+      artifact=outlineArtifact(result.outline,{notesDigest:await sha256Hex(project.studentNotes)});artifact.coach.repaired=repaired;
+    }else artifact=coachArtifact(action,await coachCall(env,apiKey,coachRequest(action,{model:MODEL,project,course}),usage),{project,course});
     artifact.coach.basisDigest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',encoder.encode(JSON.stringify([project.prompt,project.rubric])))),v=>v.toString(16).padStart(2,'0')).join('');
     artifact.createdAt=Date.now();artifact.inputRevision=project.revision;artifact.inputDigest=await digestInputs(project,course);artifact.stale=false;
     return artifact;
@@ -396,7 +410,7 @@ const learningApi=(()=>{
     const allowed=project.kind==='writing'?['plan','draft','review']:project.kind==='presentation'?['plan','presentation','review']:project.kind==='discussion'?['plan','discussion','review']:['study','quiz','flashcards','plan'];
     const coach=COACH_ACTIONS.includes(action);
     if(coach?!coachActionAllowed(action,project.kind):!allowed.includes(action))fail(400,'This activity belongs in a different project type.','invalid_request');
-    if(['draft','discussion'].includes(action)&&project.studentNotes.trim().length<20)fail(400,'Add your ideas or answer the project questions first so this work reflects your thinking.','student_input_needed');
+    if(['draft','discussion','outline'].includes(action)&&project.studentNotes.trim().length<20)fail(400,'Add your ideas or answer the project questions first so this work reflects your thinking.','student_input_needed');
     if(!configured(env))fail(503,'AI help is not connected yet. Your assignment is saved.','ai_unavailable');
     const writing=['writing','presentation','discussion'].includes(project.kind),usage={input_tokens:0,output_tokens:0,cache_creation_input_tokens:0,cache_read_input_tokens:0,server_tool_use:{web_search_requests:0}};
     const studyResearchRequired=!writing&&!selfContainedCalculation(project,message);
@@ -420,7 +434,7 @@ const learningApi=(()=>{
         const earlier=(await learningProjectHistory(env,user,project.id)).find(item=>item.action===targetAction);
         if(earlier){const saved=await learningGetRun(env,user,earlier.id);if(saved?.project_id===project.id&&saved.status==='completed')previousArtifact=saved.artifact;}
       }
-      const artifact=coach?await coachGenerate(env,project,course,action,usage):await generate(env,project,course,action,message,usage,recent,previousArtifact,studyResearchRequired,calculation,runDeadline);
+      const artifact=coach?await coachGenerate(env,user,project,course,action,usage):await generate(env,project,course,action,message,usage,recent,previousArtifact,studyResearchRequired,calculation,runDeadline);
       let item;
       try{item=learningProjectView(await learningMutate(env,'run_finish',projectId,claimed.revision,{requestId,artifact}));}
       catch(error){const recovered=await learningGetProject(env,user,projectId).catch(()=>null);if(recovered?.lastRunId!==requestId)throw error;item=recovered;}
