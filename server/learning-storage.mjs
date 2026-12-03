@@ -15,6 +15,7 @@ const learningStorageApi=(()=>{
     workspace_limit:[409,'Your course workspace is full. Export and remove older work before adding more.'],
     write_limit:[429,'You made many workspace changes. Try again after the hourly limit resets.'],
     course_not_found:[404,'Course not found.'],project_not_found:[404,'Project not found.'],
+    version_not_found:[404,'Saved version not found.'],
     owner_mismatch:[403,'This sign-in session cannot open the requested work.'],
     owner_immutable:[403,'The owner of saved work cannot be changed.'],
     sign_in_required:[401,'Sign in to open your course workspace.'],
@@ -90,5 +91,10 @@ export async function learningCourseContext(env,user,courseId,excludeProjectId){
   const rows=await learningStorageApi.list(env,'degreesteps_learning_projects',user,'&course_id=eq.'+courseId+'&id=neq.'+excludeProjectId,'id,kind,title,student_notes,artifact_summary:artifact->>summary,artifact_checks:artifact->checks',4);
   return rows.map(row=>({id:row.id,kind:row.kind,title:String(row.title||'').slice(0,160),studentNotes:String(row.student_notes||'').slice(0,1500),previousAssistanceSummary:String(row.artifact_summary||'').slice(0,700),previousChecks:Array.isArray(row.artifact_checks)?row.artifact_checks.slice(0,3).map(check=>({label:String(check?.label||'').slice(0,120),status:['pass','review','missing'].includes(check?.status)?check.status:'review',detail:String(check?.detail||'').slice(0,400)})):[]}));
 }
+// Saved versions of the student's own writing (S1). Lists never include content.
+const VERSION_FIELDS='id,project_id,word_count,content_hash,origin,created_at';
+export function learningVersionView(row){return{id:row.id,projectId:row.project_id,wordCount:row.word_count,contentHash:row.content_hash,origin:row.origin,createdAt:row.created_at,...(typeof row.content==='string'?{content:row.content}:{})};}
+export async function learningListVersions(env,user,projectId,limit=50){return(await learningStorageApi.list(env,'degreesteps_learning_versions',user,'&project_id=eq.'+projectId,VERSION_FIELDS,limit)).map(learningVersionView);}
+export async function learningGetVersion(env,user,projectId,versionId){const rows=await learningStorageApi.list(env,'degreesteps_learning_versions',user,'&project_id=eq.'+projectId+'&id=eq.'+versionId,VERSION_FIELDS+',content',1);return rows[0]?learningVersionView(rows[0]):null;}
 export async function learningMutate(env,operation,id,revision,data){return learningStorageApi.mutate(env,operation,id,revision,data);}
 export async function learningProjectOwned(env,projectId){if(typeof projectId!=='string'||!/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(projectId))return false;try{const user=learningStorageApi.actor(env);if(!user)return false;await learningStorageApi.get(env,'degreesteps_learning_projects',user,projectId);return true;}catch(error){if(error.status===404||error.status===401)return false;throw error;}}

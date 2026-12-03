@@ -1,7 +1,7 @@
 /** Synthetic account/AI adapters for local learning tests. Never shipped to the Worker. */
 import { DatabaseSync } from 'node:sqlite';
 import { readFileSync } from 'node:fs';
-import { randomUUID } from 'node:crypto';
+import { randomUUID, createHash } from 'node:crypto';
 
 export const learningTestOrigin='https://degreesteps.example';
 export const learningTestAlice='11111111-1111-4111-8111-111111111111';
@@ -15,14 +15,14 @@ export function learningTestD1(t){
   return{sqlite,prepare(sql){const stmt=sqlite.prepare(sql);return{bind(...values){return{first:async()=>stmt.get(...values)||null,all:async()=>({results:stmt.all(...values)}),run:async()=>({meta:{changes:Number(stmt.run(...values).changes)}})};}};},async batch(statements){sqlite.exec('BEGIN');try{const out=[];for(const stmt of statements)out.push(await stmt.run());sqlite.exec('COMMIT');return out;}catch(error){sqlite.exec('ROLLBACK');throw error;}}};
 }
 export function learningMemoryStorage(){
-  const courses=new Map(),projects=new Map(),runs=new Map(),calls=[],failBefore=new Map(),failAfter=new Map();let clock=100;
+  const courses=new Map(),projects=new Map(),runs=new Map(),versions=new Map(),calls=[],failBefore=new Map(),failAfter=new Map();let clock=100;
   const key=(owner,id)=>owner+':'+id;
   const error=(message,status=409)=>Response.json({message},{status});
   async function fetcher(url,options){
     const parsed=new URL(url),resource=parsed.pathname.split('/').at(-1),owner=options.headers.Authorization==='Bearer token-alice'?learningTestAlice:options.headers.Authorization==='Bearer token-bob'?learningTestBob:null;
     const body=options.body?JSON.parse(options.body):null;calls.push({url:parsed,options,body});if(!owner)return error('sign_in_required',401);
     if(resource!=='degreesteps_learning_mutate'){
-      const table=resource==='degreesteps_learning_courses'?courses:resource==='degreesteps_learning_projects'?projects:resource==='degreesteps_learning_runs'?runs:null;
+      const table=resource==='degreesteps_learning_courses'?courses:resource==='degreesteps_learning_projects'?projects:resource==='degreesteps_learning_runs'?runs:resource==='degreesteps_learning_versions'?versions:null;
       if(!table)throw Error('Unexpected synthetic storage table '+resource);
       if(parsed.searchParams.get('user_id')!=='eq.'+owner)return Response.json([]);
       let rows=[...table.values()].filter(row=>row.user_id===owner);
@@ -41,10 +41,20 @@ export function learningMemoryStorage(){
     else if(op==='project_create'){
       if(!courses.has(key(owner,d.courseId)))return error('course_not_found',404);
       const row={user_id:owner,id:randomUUID(),course_id:d.courseId,kind:d.kind,title:d.title,prompt:d.prompt,rubric:d.rubric||'',student_notes:d.studentNotes||'',sources:d.sources||[],artifact:null,export_review:null,status:'draft',active_run_id:null,active_until:null,last_run_id:null,revision:1,created_at:stamp(),updated_at:clock};projects.set(key(owner,row.id),row);out=row;
-    }else if(op==='delete_all'){for(const table of[courses,projects,runs])for(const[k,row]of table)if(row.user_id===owner)table.delete(k);out={deleted:true};}
+    }else if(op==='delete_all'){for(const table of[courses,projects,runs,versions])for(const[k,row]of table)if(row.user_id===owner)table.delete(k);out={deleted:true};}
+    else if(op==='version_create'||op==='version_delete'){
+      const project=projects.get(key(owner,id));if(!project)return error('project_not_found',404);
+      if(op==='version_create'){
+        if(!['writing','discussion'].includes(project.kind))return error('invalid_workspace',400);
+        if([...versions.values()].filter(row=>row.user_id===owner&&row.project_id===id).length>=200)return error('workspace_limit');
+        const content=String(d.content??''),trimmed=content.trim();
+        const row={user_id:owner,id:randomUUID(),project_id:id,content,word_count:trimmed?trimmed.split(/\s+/).length:0,content_hash:createHash('sha256').update(content,'utf8').digest('hex'),origin:d.origin||'typed',created_at:stamp(),updated_at:clock};
+        versions.set(key(owner,row.id),row);const {content:_omit,...meta}=row;out=meta;
+      }else{const row=versions.get(key(owner,d.versionId));if(!row||row.project_id!==id)return error('version_not_found',404);versions.delete(key(owner,d.versionId));out={deleted:true};}
+    }
     else if(op.startsWith('course_')){
       const row=courses.get(key(owner,id));if(!row)return error('course_not_found',404);if(row.revision!==revision)return error('revision_conflict');
-      if(op==='course_delete'){courses.delete(key(owner,id));for(const[k,p]of projects)if(p.user_id===owner&&p.course_id===id){projects.delete(k);for(const[rk,r]of runs)if(r.user_id===owner&&r.project_id===p.id)runs.delete(rk);}out={deleted:true};}
+      if(op==='course_delete'){courses.delete(key(owner,id));for(const[k,p]of projects)if(p.user_id===owner&&p.course_id===id){projects.delete(k);for(const[rk,r]of runs)if(r.user_id===owner&&r.project_id===p.id)runs.delete(rk);for(const[vk,v]of versions)if(v.user_id===owner&&v.project_id===p.id)versions.delete(vk);}out={deleted:true};}
       else{Object.assign(row,d,{revision:row.revision+1,updated_at:stamp()});for(const p of projects.values())if(p.user_id===owner&&p.course_id===id)Object.assign(p,{status:'draft',export_review:null,revision:p.revision+1});out=row;}
     }else{
       const row=projects.get(key(owner,id));if(!row)return error('project_not_found',404);
@@ -59,7 +69,7 @@ export function learningMemoryStorage(){
         Object.assign(row,{active_run_id:null,active_until:null,revision:row.revision+1,updated_at:stamp()});out=row;
       }else{
         if(row.revision!==revision)return error('revision_conflict');if(row.active_until>Date.now())return error('run_in_progress');
-        if(op==='project_delete'){projects.delete(key(owner,id));for(const[k,r]of runs)if(r.user_id===owner&&r.project_id===id)runs.delete(k);out={deleted:true};}
+        if(op==='project_delete'){projects.delete(key(owner,id));for(const[k,r]of runs)if(r.user_id===owner&&r.project_id===id)runs.delete(k);for(const[k,v]of versions)if(v.user_id===owner&&v.project_id===id)versions.delete(k);out={deleted:true};}
         else if(op==='project_update'){for(const[field,value]of Object.entries(d))row[field==='studentNotes'?'student_notes':field]=value;Object.assign(row,{status:'draft',export_review:null,revision:row.revision+1,updated_at:stamp()});out=row;}
         else if(op==='student_draft_save'){
           const base=runs.get(key(owner,d.baseRunId));if(row.kind!=='writing'||!base||base.project_id!==id||base.status!=='completed'||base.action!=='draft')return error('student_revision_needed');
@@ -77,7 +87,7 @@ export function learningMemoryStorage(){
     if(failAfter.has(op)){const fail=failAfter.get(op);failAfter.delete(op);throw fail;}
     return Response.json(clone(out));
   }
-  return{courses,projects,runs,calls,fetcher,failBefore,failAfter,key};
+  return{courses,projects,runs,versions,calls,fetcher,failBefore,failAfter,key};
 }
 export function learningProviderFixture({artifact,usage}={}){
   const calls=[];let override=null;

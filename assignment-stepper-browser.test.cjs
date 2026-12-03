@@ -16,15 +16,35 @@ const crypto=require('node:crypto');
 const basis=(p,r)=>crypto.createHash('sha256').update(JSON.stringify([p,r])).digest('hex');
 function brief(kind,p=prompt,r=rubric){return{action:'understand',summary:'Write a case analysis of one company decision using two course concepts.',content:'',nextStep:'',questions:[],checks:[],quiz:[],flashcards:[],slides:[],sources:[],coach:{version:1,step:'understand',promptVersion:'understand-v1-2026-12-02',task:kind==='study'?'Solve each problem and show your work.':'Write a case analysis of one company decision using two course concepts.',wants:['Pick one specific company decision','Apply two course concepts accurately','Support claims with scholarly sources'],requirements:[{label:'Length',value:'1,000-1,250 words'},{label:'Style',value:'APA'},{label:'Sources',value:'At least 2 scholarly sources'}],rubric:[{criterion:'Analysis (40%)',lookFor:'Both concepts applied accurately to the decision.'},{criterion:'Evidence (30%)',lookFor:'Claims cite scholarly sources.'}],questions:['Which decision do you know well enough to analyze?'],unclear:['Does the word cap include references?'],basisDigest:basis(p,r)}};}
 function outlineResult(notes){return{action:'outline',summary:'Outline from your notes',content:'',nextStep:'Write the SWOT section first.',questions:[],checks:[],quiz:[],flashcards:[],slides:[],sources:[],coach:{version:1,step:'outline',promptVersion:'outline-v1-2026-12-02',mode:'outline',sections:[{heading:'Intro: your claim',points:['Netflix decision to stop DVD rentals'],gap:'What is your main claim about this decision?'},{heading:'SWOT strengths',points:['streaming brand was the strength'],gap:''},{heading:'Threats and rivals',points:['threat was cheaper rivals'],gap:''}],rubricMissing:['Evidence (30%)'],nextStep:'Write the SWOT section first.',droppedPoints:0,notesDigest:crypto.createHash('sha256').update(notes).digest('hex')}};}
+// A minimal .docx (zip with word/document.xml, deflated) built in memory for the import check.
+function docx(paragraphs){
+ const zlib=require('node:zlib');const W='http://schemas.openxmlformats.org/wordprocessingml/2006/main';
+ const xml='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="'+W+'"><w:body>'+paragraphs.map(text=>'<w:p><w:r><w:t xml:space="preserve">'+text.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</w:t></w:r></w:p>').join('')+'<w:p><w:del><w:r><w:delText>deleted text</w:delText></w:r></w:del></w:p></w:body></w:document>';
+ const files=[['[Content_Types].xml',Buffer.from('<Types/>')],['word/document.xml',Buffer.from(xml)]];
+ const locals=[],centrals=[];let offset=0;
+ for(const [name,data] of files){const packed=zlib.deflateRawSync(data),nameBytes=Buffer.from(name),crc=zlib.crc32?zlib.crc32(data):0;
+  const local=Buffer.alloc(30);local.writeUInt32LE(0x04034b50,0);local.writeUInt16LE(20,4);local.writeUInt16LE(8,8);local.writeUInt32LE(crc,14);local.writeUInt32LE(packed.length,18);local.writeUInt32LE(data.length,22);local.writeUInt16LE(nameBytes.length,26);
+  const central=Buffer.alloc(46);central.writeUInt32LE(0x02014b50,0);central.writeUInt16LE(20,4);central.writeUInt16LE(20,6);central.writeUInt16LE(8,10);central.writeUInt32LE(crc,16);central.writeUInt32LE(packed.length,20);central.writeUInt32LE(data.length,24);central.writeUInt16LE(nameBytes.length,28);central.writeUInt32LE(offset,42);
+  locals.push(local,nameBytes,packed);centrals.push(central,nameBytes);offset+=30+nameBytes.length+packed.length;}
+ const directory=Buffer.concat(centrals),end=Buffer.alloc(22);end.writeUInt32LE(0x06054b50,0);end.writeUInt16LE(files.length,8);end.writeUInt16LE(files.length,10);end.writeUInt32LE(directory.length,12);end.writeUInt32LE(offset,16);
+ return Buffer.concat([...locals,directory,end]);
+}
 const NOTES='Netflix decision to stop DVD rentals. SWOT: streaming brand was the strength, threat was cheaper rivals.';
 function account({signedIn=true,projects}){
- const state={projects:new Map(projects.map(item=>[item.id,{revision:1,courseId:COURSE,rubric,prompt,studentNotes:'',sources:[],artifact:null,status:'draft',...item}])),history:new Map(),runs:[],failNext:false};
+  const state={projects:new Map(projects.map(item=>[item.id,{revision:1,courseId:COURSE,rubric,prompt,studentNotes:'',sources:[],artifact:null,status:'draft',...item}])),history:new Map(),runs:[],failNext:false,versions:new Map(),versionPosts:[],clock:Date.parse('2026-12-02T23:00:00-05:00')};
  return{state,async handle(route){
   const request=route.request(),url=new URL(request.url()),p=url.pathname.replace('/api/learning','');
   const json=(body,status=200)=>route.fulfill({status,contentType:'application/json',body:JSON.stringify(body)});
   if(p==='/status')return json({enabled:true,authenticated:signedIn,signedIn,user:signedIn?{id:'synthetic'}:null,storageReady:true});
   if(!signedIn)return json({error:'Sign in to open your private course workspace.',code:'sign_in_required'},401);
   if(p==='/courses/'+COURSE)return json({item:{id:COURSE,title:'BUS 210 · Strategy',provider:'Synthetic College',syllabus:'',revision:1}});
+  let v=p.match(/^\/projects\/([^/]+)\/versions(?:\/([^/]+))?$/);
+  if(v){const list=state.versions.get(v[1])||[];
+   if(v[2]){const item=list.find(entry=>entry.id===v[2]);return item?json({item}):json({error:'Saved version not found.',code:'version_not_found'},404);}
+   if(request.method()==='POST'){const body=JSON.parse(request.postData());state.versionPosts.push(body);if(state.failVersion){state.failVersion=false;return json({error:'Your course workspace is temporarily unavailable. Try again shortly.',code:'storage_unavailable'},503);}
+    const hash=crypto.createHash('sha256').update(body.content).digest('hex');if(list[0]?.contentHash===hash){const {content,...meta}=list[0];return json({item:meta,unchanged:true});}
+    const item={id:crypto.randomUUID(),projectId:v[1],content:body.content,wordCount:body.content.trim().split(/\s+/).length,contentHash:hash,origin:body.origin||'typed',createdAt:state.clock+=60000};state.versions.set(v[1],[item,...list]);const {content,...meta}=item;return json({item:meta},201);}
+   return json({items:list.map(({content,...meta})=>meta)});}
   let m=p.match(/^\/projects\/([^/]+)$/);if(m){const item=state.projects.get(m[1]);if(!item)return json({error:'Not found.',code:'project_not_found'},404);
    if(request.method()==='PATCH'){const body=JSON.parse(request.postData());assert.deepEqual(Object.keys(body).sort(),['revision','studentNotes']);assert.equal(body.revision,item.revision);state.patches=(state.patches||0)+1;const next={...item,studentNotes:body.studentNotes,revision:item.revision+1};state.projects.set(item.id,next);return json({item:next});}
    return json({item});}
@@ -72,7 +92,7 @@ async function test(name,fn){await fn();passed++;console.log('PASS '+name);}
   await page.screenshot({path:path.join(OUTPUT,'understand-brief-1280.png'),fullPage:true});
   await primaries(page).click();assert.equal(await page.locator('#assignment-steps [aria-current="step"]').getAttribute('data-step'),'outline');
   assert.match(page.url(),/step=outline/);assert.equal(await primaries(page).count(),1);assert.equal(await primaries(page).textContent(),'Build my outline');
-  await page.locator('[data-step="write"]').click();assert.equal(await primaries(page).getAttribute('href'),'learn.html?course='+COURSE+'&project='+PAPER,'Write opens the course workspace until it ships');
+  await page.locator('[data-step="check"]').click();assert.equal(await primaries(page).getAttribute('href'),'learn.html?course='+COURSE+'&project='+PAPER,'Check opens the course workspace until it ships');
   await page.locator('[data-step="check"]').click();assert.equal(await page.locator('#assignment-steps [aria-current="step"]').getAttribute('data-step'),'check','Steps are never locked');
   await page.locator('[data-step="understand"]').click();await page.locator('.assignment-task').waitFor();
   assert(await noOverflow(page));await context.close();
@@ -128,6 +148,54 @@ async function test(name,fn){await fn();passed++;console.log('PASS '+name);}
   assert.equal(await page.locator('[role="note"]').count(),1,'Changed notes offer an outline update');assert.equal(await primaries(page).count(),1);
   assert(await noOverflow(page));const box=await primaries(page).boundingBox();assert(box.height>=44);
   await page.evaluate(()=>scrollTo(0,0));await page.screenshot({path:path.join(OUTPUT,'outline-result-390.png'),fullPage:true});
+  await page.setViewportSize({width:360,height:740});assert(await noOverflow(page));await context.close();
+ });
+ await test('write: one editor with word count, saves become versions, typing and imports are kept, and Check saves first',async()=>{
+  const acct=account({projects:[{id:PAPER,kind:'writing',title:'Case analysis',studentNotes:NOTES}]});
+  acct.state.history.set(PAPER,[{id:'eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee',action:'outline',status:'completed',artifact:outlineResult(NOTES)},{id:RUN,action:'understand',status:'completed',artifact:brief('writing')}]);
+  const {context,page}=await open({width:1280,height:900},acct,'?id='+PAPER);
+  await page.locator('#assignment-draft').waitFor();
+  assert.equal(await page.locator('#assignment-steps [aria-current="step"]').getAttribute('data-step'),'write','After the outline, Write is suggested');
+  assert.equal(await primaries(page).count(),1);assert.equal(await primaries(page).textContent(),'Check my draft');
+  assert.equal(await page.locator('#assignment-panel details[open]').count(),0,'Outline, import and versions start collapsed');
+  assert.match(await page.locator('#assignment-word-count').textContent(),/^0 words · goal 1,000-1,250 words$/);
+  await page.locator('#assignment-draft').fill('Netflix stopped renting DVDs because streaming was its strength.');
+  assert.match(await page.locator('#assignment-word-count').textContent(),/^9 words/);assert.equal(await page.locator('#assignment-save-state').textContent(),'Not saved yet');
+  await page.locator('[data-save-version]').click();await page.waitForFunction(()=>/^Saved /.test(document.querySelector('#assignment-save-state').textContent));
+  assert.equal(acct.state.versionPosts.length,1);assert.equal(acct.state.versionPosts[0].origin,'typed');
+  assert.equal(await page.locator('#assignment-steps li.is-done').count(),3,'A saved version marks Write done');
+  assert.match(await page.locator('#assignment-versions summary').textContent(),/Saved versions \(1\)/);
+  await page.locator('[data-save-version]').click();await page.locator('#assignment-save-state',{hasText:'No changes since your last save'}).waitFor();assert.equal(acct.state.versionPosts.length,1,'Unchanged text is not saved twice');
+  await page.screenshot({path:path.join(OUTPUT,'write-1280.png'),fullPage:true});
+  await page.locator('#assignment-draft').fill('Netflix stopped renting DVDs because streaming was its strength. Rivals were cheaper.');acct.state.failVersion=true;
+  await page.locator('[data-save-version]').click();await page.locator('#assignment-save-state',{hasText:'Not saved.'}).waitFor();
+  assert.match(await page.locator('#assignment-draft').inputValue(),/Rivals were cheaper/,'A failed save keeps the text');
+  await page.locator('#assignment-panel details summary',{hasText:'Import from Word'}).click();
+  await page.locator('#assignment-import').setInputFiles({name:'case-analysis.docx',mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',buffer:docx(['Netflix & the DVD decision','Streaming was the strength. Rivals were cheaper.'])});
+  await page.locator('#assignment-save-state',{hasText:'Imported case-analysis.docx'}).waitFor();
+  assert.equal(await page.locator('#assignment-draft').inputValue(),'Netflix & the DVD decision\n\nStreaming was the strength. Rivals were cheaper.','Paragraphs import; tracked deletions do not');
+  assert.equal(acct.state.versionPosts.length,3,'The typed text was saved before the import replaced it');
+  await primaries(page).click();await page.waitForFunction(()=>document.querySelector('#assignment-steps [aria-current="step"]')?.dataset.step==='check');
+  assert.equal(acct.state.versionPosts.at(-1).origin,'uploaded','Check my draft saves the imported text as an uploaded version first');
+  await page.locator('[data-step="write"]').click();await page.locator('#assignment-draft').waitFor();
+  assert.match(await page.locator('#assignment-draft').inputValue(),/^Netflix & the DVD decision/);
+  await page.locator('#assignment-versions summary').click();assert.equal(await page.locator('[data-open-version]').count(),2,'The latest version has no Open link');
+  await page.locator('[data-open-version]').last().click();await page.locator('#assignment-save-state',{hasText:'Opened version 1'}).waitFor();
+  assert.equal(await page.locator('#assignment-draft').inputValue(),'Netflix stopped renting DVDs because streaming was its strength.');
+  assert.equal(await page.locator('#assignment-versions[open]').count(),1,'The versions list stays open');
+  assert(await noOverflow(page));await context.close();
+ });
+ await test('write on a phone: a saved draft loads, paste is recorded, and nothing overflows at 390 or 360px',async()=>{
+  const acct=account({projects:[{id:PAPER,kind:'discussion',title:'Week 3 discussion'}]});
+  acct.state.versions.set(PAPER,[{id:'ffffffff-ffff-4fff-8fff-ffffffffffff',projectId:PAPER,content:'My first saved paragraph.',wordCount:4,contentHash:crypto.createHash('sha256').update('My first saved paragraph.').digest('hex'),origin:'typed',createdAt:Date.parse('2026-12-02T22:10:00-05:00')}]);
+  const {context,page}=await open({width:390,height:844},acct,'?id='+PAPER+'&step=write');
+  await page.locator('#assignment-draft').waitFor();assert.equal(await page.locator('#assignment-draft').inputValue(),'My first saved paragraph.');
+  assert.match(await page.locator('#assignment-save-state').textContent(),/^Saved Dec 2, 10:10/);
+  await page.evaluate(()=>{const area=document.querySelector('#assignment-draft'),data=new DataTransfer();data.setData('text/plain',' A pasted sentence that is long enough to count as a paste.');area.dispatchEvent(new ClipboardEvent('paste',{clipboardData:data,bubbles:true}));area.value+=data.getData('text/plain');area.dispatchEvent(new Event('input',{bubbles:true}));});
+  await page.locator('[data-save-version]').click();await page.waitForFunction(()=>/^Saved /.test(document.querySelector('#assignment-save-state').textContent));
+  assert.equal(acct.state.versionPosts[0].origin,'pasted');
+  assert.equal(await primaries(page).count(),1);const box=await primaries(page).boundingBox();assert(box.height>=44);assert(await noOverflow(page));
+  await page.evaluate(()=>scrollTo(0,0));await page.screenshot({path:path.join(OUTPUT,'write-390.png'),fullPage:true});
   await page.setViewportSize({width:360,height:740});assert(await noOverflow(page));await context.close();
  });
  await test('problem sets use the shorter flow',async()=>{

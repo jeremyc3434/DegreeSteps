@@ -1,6 +1,6 @@
 /** Course-aware study and assignment workspace. Private storage, scoped usage
  * reservations and real provider responses are required; there is no fake AI fallback. */
-import { learningActor, learningStorageConfiguration, learningListCourses, learningGetCourse, learningListProjects, learningGetProject, learningGetRun, learningMutate, learningCourseView, learningProjectView, learningProjectOwned, learningCourseContext, learningProjectHistory } from './learning-storage.mjs';
+import { learningActor, learningStorageConfiguration, learningListCourses, learningGetCourse, learningListProjects, learningGetProject, learningGetRun, learningMutate, learningCourseView, learningProjectView, learningListVersions, learningGetVersion, learningProjectOwned, learningCourseContext, learningProjectHistory } from './learning-storage.mjs';
 import { normalizeLearningSources, checkLearningSources } from './learning-sources.mjs';
 import { reserveLearningRun, settleLearningRun, getLearningUsage, getLearningRunUsage, setLearningRunFeedback } from './learning-billing.mjs';
 import { prepareAnthropicPromptCache } from './ai-prompt-cache.mjs';
@@ -401,6 +401,28 @@ const learningApi=(()=>{
     artifact.createdAt=Date.now();artifact.inputRevision=project.revision;artifact.inputDigest=await digestInputs(project,course);artifact.stale=false;
     return artifact;
   }
+  // Step 3 Write: the student's own text, saved as append-only versions (the process record). No AI here.
+  const VERSION_MAX=120000,ORIGINS=['typed','pasted','uploaded'];
+  async function versions(env,user,projectId,versionId,method,body){
+    const project=await learningGetProject(env,user,projectId);
+    if(!['writing','discussion'].includes(project.kind))fail(400,'Saved versions are for papers and discussion posts.','invalid_request');
+    if(versionId){if(method!=='GET')fail(405,'Method not allowed.','method_not_allowed');const item=await learningGetVersion(env,user,projectId,versionId);if(!item)fail(404,'Saved version not found.','version_not_found');return json({item});}
+    if(method==='GET')return json({items:await learningListVersions(env,user,projectId)});
+    if(method!=='POST')fail(405,'Method not allowed.','method_not_allowed');
+    only(body,['content','origin']);
+    if(typeof body.content!=='string')fail(400,'Your draft must be text.','invalid_request');
+    const content=body.content.replaceAll('\r\n','\n');
+    if(!content.trim())fail(400,'Write something before saving a version.','invalid_request');
+    if(content.length>VERSION_MAX)fail(400,'Your draft is longer than 120,000 characters. Split it before saving.','invalid_request');
+    if(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(content))fail(400,'Your draft contains characters that can’t be saved. Paste it as plain text.','invalid_request');
+    const origin=body.origin??'typed';if(!ORIGINS.includes(origin))fail(400,'Choose a supported version source.','invalid_request');
+    // Saving the same text twice keeps one version.
+    const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',encoder.encode(content))),v=>v.toString(16).padStart(2,'0')).join('');
+    const [latest]=await learningListVersions(env,user,projectId,1);
+    if(latest?.contentHash===hash)return json({item:latest,unchanged:true});
+    const saved=await learningMutate(env,'version_create',projectId,null,{content,origin});
+    return json({item:{id:saved.id,projectId:saved.project_id,wordCount:saved.word_count,contentHash:saved.content_hash,origin:saved.origin,createdAt:saved.created_at}},201);
+  }
   async function run(request,env,user,projectId,body){
     const runDeadline=performance.now()+250000;
     only(body,['revision','action','message','requestId']);const expected=revision(body.revision),requestId=id(body.requestId),action=body.action,message=text(body.message||'','Follow-up',0,4000);
@@ -471,6 +493,8 @@ const learningApi=(()=>{
       if(method==='GET'){if([...url.searchParams.keys()].some(k=>k!=='courseId')||url.searchParams.getAll('courseId').length>1)fail(400,'Choose a valid course filter.','invalid_request');return json({items:await learningListProjects(env,user,url.searchParams.has('courseId')?id(url.searchParams.get('courseId')):null)});}
       if(method==='POST'){const data=projectData(body);if(RETIRED_KINDS.includes(data.kind)&&!draftsEnabled(env))fail(410,'Presentations and flashcards are no longer offered. Start a paper, discussion post or homework project instead.','kind_retired');await learningGetCourse(env,user,data.courseId);return json({item:learningProjectView(await learningMutate(env,'project_create',null,null,data))},201);}fail(405,'Method not allowed.','method_not_allowed');
     }
+    match=path.match(/^\/projects\/([^/]+)\/versions(?:\/([^/]+))?$/);
+    if(match)return versions(env,user,id(match[1]),match[2]?id(match[2]):null,method,body);
     let writingMatch=path.match(/^\/projects\/([^/]+)\/(draft|export-review)$/);
     if(writingMatch){const projectId=id(writingMatch[1]);readOnlyDraft(env);if(writingMatch[2]==='draft'){if(method!=='PATCH')fail(405,'Method not allowed.','method_not_allowed');return saveStudentDraft(env,user,projectId,body);}if(method!=='POST')fail(405,'Method not allowed.','method_not_allowed');return saveExportReview(env,user,projectId,body);}
     match=path.match(/^\/projects\/([^/]+)\/history\/([^/]+)\/feedback$/);
