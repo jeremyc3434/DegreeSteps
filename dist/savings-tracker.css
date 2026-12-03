@@ -39,7 +39,7 @@
 .savings-settings { display:flex; flex-wrap:wrap; gap:10px; align-items:flex-end; padding:12px; border:1px solid #e5ebf4; border-radius:8px; background:#fbfaf7; max-width:650px; }
 .savings-settings label { display:flex; flex:1 1 160px; flex-direction:column; min-width:0; gap:5px; font-size:14px; color:#33455f; }
 .savings-settings input { width:100%; box-sizing:border-box; min-height:42px; border:1px solid #bdcadf; border-radius:6px; padding:8px 10px; background:#fff; color:#15243b; font:inherit; font-size:16px; }
-.savings-apply { min-height:42px; padding:8px 18px; border:0; border-radius:6px; background:#EB6600; color:var(--tok-on-acc,#0b1220); font:inherit; font-size:14px; cursor:pointer; }
+.savings-apply { min-height:42px; padding:8px 18px; border:0; border-radius:6px; background:var(--tok-acc-btn,#C84A00); color:#fff; font:inherit; font-size:14px; cursor:pointer; }
 .savings-setting-error { flex-basis:100%; color:#a13f30; font-size:14px; }
 .savings-setting-error:empty { display:none; }
 .savings-sources { font-size:14px; color:#52637a; }

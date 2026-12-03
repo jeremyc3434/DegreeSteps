@@ -23,7 +23,7 @@
 .momentum-badge svg { width:23px; height:23px; }
 .momentum-milestones [data-earned="true"] { color:#243b60; }
 .momentum-milestones [data-earned="true"] .momentum-badge { border:1px solid #eedba8; background:#fff7df; color:#9d721e; }
-.momentum-check { position:absolute; bottom:-4px; right:-4px; display:flex; align-items:center; justify-content:center; width:15px; height:15px; border:2px solid #fff; border-radius:50%; background:#EB6600; color:var(--tok-on-acc,#0b1220); font-size:9px; line-height:1; }
+.momentum-check { position:absolute; bottom:-4px; right:-4px; display:flex; align-items:center; justify-content:center; width:15px; height:15px; border:2px solid #fff; border-radius:50%; background:var(--tok-acc-btn,#C84A00); color:#fff; font-size:9px; line-height:1; }
 .momentum-earned-label { color:#697b94; font-size:14px; }
 .momentum-body .momentum-note { margin:15px 0 0; padding-top:10px; border-top:1px solid #edf0f6; color:#7a879a; font-size:14px; line-height:1.5; }
 .momentum-announcement { color:#385b30; font-size:14px; line-height:1.5; }

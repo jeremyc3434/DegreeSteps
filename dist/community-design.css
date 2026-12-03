@@ -42,7 +42,7 @@ body.community-page :is(.community-primary-actions .button,.community-filters .b
 body.community-page .community-workspace-top { gap:18px; padding-top:10px; border-color:var(--community-line); }
 body.community-page .community-tabs { max-width:100%; gap:28px; }
 body.community-page .community-tab { min-height:58px; font-size:1rem; font-weight:550; color:var(--community-muted); }
-body.community-page .community-tab[aria-selected="true"] { color:var(--tok-acc-text,#B84F00); border-bottom-color:var(--community-blue); font-weight:650; }
+body.community-page .community-tab[aria-selected="true"] { color:var(--tok-acc-text,#B84F00); border-bottom-color:var(--tok-acc-btn,#C84A00); font-weight:650; }
 body.community-page .community-toolbar { padding:22px 0 8px; }
 body.community-page .community-filters { align-items:end; gap:14px; }
 body.community-page .community-filters > label { min-width:150px; }
@@ -82,7 +82,7 @@ body.community-page :is(.community-post > p,.post-description,.post-excerpt,.pos
 body.community-page .engagement-bar { gap:8px 10px; border-color:var(--community-line); margin-top:20px; padding-top:12px; }
 body.community-page .engagement-bar :is(button,a) { min-height:44px; border-radius:var(--ds-radius-control,6px); color:var(--community-muted); font-size:.875rem; }
 body.community-page .engagement-bar :is(button,a):hover { background:var(--ds-soft-blue,#FFF0E3); color:var(--tok-acc-text,#B84F00); }
-body.community-page .engagement-bar .button { color:var(--tok-on-acc,#0b1220); background:var(--community-blue); border-color:var(--community-blue); }
+body.community-page .engagement-bar .button { color:#fff; background:var(--tok-acc-btn,#C84A00); border-color:var(--tok-acc-btn,#C84A00); }
 body.community-page .engagement-bar .button.secondary { background:var(--community-paper); color:var(--community-ink); border-color:var(--community-line); }
 body.community-page .vote-button[aria-pressed="true"],body.community-page .vote-button.active { background:var(--ds-soft-blue,#FFF0E3); color:var(--tok-acc-text,#B84F00); border-color:#FFB27A; }
 body.community-page .rating-control { flex-wrap:wrap; }

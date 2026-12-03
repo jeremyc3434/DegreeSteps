@@ -5,8 +5,8 @@
 .plan-next-copy h2 { margin:0; color:var(--ds-navy,#192840); font-size:1.25rem; font-weight:650; line-height:1.35; letter-spacing:-.02em; }
 .plan-next-copy p { margin:6px 0 0; color:var(--ds-muted,#4e5e74); font-size:.875rem; line-height:1.6; }
 .plan-next-actions { display:flex; align-items:center; flex-wrap:wrap; gap:10px; flex-shrink:0; }
-.plan-next-button { display:inline-flex; align-items:center; justify-content:center; max-width:100%; min-height:44px; padding:11px 16px; border:1px solid var(--ds-cobalt,#EB6600); border-radius:8px; background:var(--ds-cobalt,#EB6600); color:var(--tok-on-acc,#0b1220); font:inherit; font-size:.875rem; font-weight:600; line-height:1.4; text-decoration:none; }
-.plan-next-button:hover { border-color:var(--tok-cobalt-hover,#EB6600); background:var(--tok-cobalt-hover,#EB6600); }
+.plan-next-button { display:inline-flex; align-items:center; justify-content:center; max-width:100%; min-height:44px; padding:11px 16px; border:1px solid var(--tok-acc-btn,#C84A00); border-radius:8px; background:var(--tok-acc-btn,#C84A00); color:#fff; font:inherit; font-size:.875rem; font-weight:600; line-height:1.4; text-decoration:none; }
+.plan-next-button:hover { border-color:var(--tok-acc-btn-hover,#A83F00); background:var(--tok-acc-btn-hover,#A83F00); }
 .plan-next-actions > button { min-height:44px; padding:8px 0; border:0; background:transparent; color:var(--tok-acc-text,#B84F00); font:inherit; font-size:.875rem; text-decoration:underline; text-underline-offset:3px; }
 .plan-next-actions :focus-visible { outline:3px solid var(--ds-cobalt,#EB6600); outline-offset:4px; }
 .sheet-unmapped-task { max-width:640px; padding:28px 24px; color:var(--ds-navy,#192840); }

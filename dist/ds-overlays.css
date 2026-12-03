@@ -110,9 +110,9 @@ body.ds-experience :is(#sheet-dialog,#evidence-dialog,#program-dialog,#program-s
   white-space:normal;
 }
 body.ds-experience :is(#sheet-dialog,#evidence-dialog,#program-dialog,#program-switch-dialog,#course-details-dialog,#course-status-dialog,#course-remove-dialog,#comparison-save,#comparison-use,#cw-build-dialog,#publish-dialog,#thread-dialog,#learning-dialog,#source-dialog,#degree-plan-save-dialog,.lead-dialog) :is(.button.primary,.pf-button-primary,.courses-primary,.plan-save-primary,.lead-primary,.comparison-dialog-actions > button:last-child) {
-  background:var(--overlay-blue);
-  border-color:var(--overlay-blue);
-  color:var(--tok-on-acc,#0b1220);
+  background:var(--tok-acc-btn,#C84A00);
+  border-color:var(--tok-acc-btn,#C84A00);
+  color:#fff;
 }
 body.ds-experience :is(#sheet-dialog,#evidence-dialog,#program-dialog,#program-switch-dialog,#course-details-dialog,#course-status-dialog,#course-remove-dialog,#comparison-save,#comparison-use,#cw-build-dialog,#publish-dialog,#thread-dialog,#learning-dialog,#source-dialog,#degree-plan-save-dialog,.lead-dialog) :is(.dialog-topline,.evidence-topline,.lead-dialog-head,.pf-dialog-heading) {
   display:flex;
@@ -199,3 +199,7 @@ body.ds-experience.portal-task-page #sheet-dialog #close-sheet-dialog { display:
 body .ds-logo-tile.ds-logo-tile { display:inline-grid; place-items:center; flex:none; box-sizing:border-box; background:#fff; border:1px solid var(--tok-border,#d9e1ec); border-radius:8px; color:var(--tok-ink,#0b1220); font-family:var(--tok-font-mono); font-weight:700; letter-spacing:.02em; overflow:hidden; }
 body .ds-logo-tile.is-logo { padding:6px 8px; }
 body .ds-logo-tile img { display:block; max-width:100%; max-height:100%; width:auto; height:auto; object-fit:contain; }
+
+/* Buttons (Rise): white 600 label on the button orange; pressed state one step deeper than hover. */
+:is(.ds-btn-primary,.site-button,.start-primary,.pf-button-primary,.plan-next-button,.tw-button,.cv-button,.portal-primary,.import-button,.test-primary,.ti-primary,.owner-button):not(:disabled):active { background:var(--tok-acc-btn-active,#8f3500); border-color:var(--tok-acc-btn-active,#8f3500); color:#fff; }
+:is(.ds-btn-primary,.site-button,.start-primary,.pf-button-primary,.plan-next-button,.tw-button,.cv-button,.portal-primary,.import-button,.test-primary,.ti-primary,.owner-button):focus-visible { outline:3px solid var(--tok-acc-btn,#c84a00); outline-offset:3px; }

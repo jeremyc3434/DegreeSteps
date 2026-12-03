@@ -10,7 +10,7 @@
 .community-tabs { display: flex; align-items: stretch; gap: 28px; overflow-x: auto; }
 .community-tab { display: inline-flex; align-items: center; justify-content: center; min-height: 57px; padding: 14px 1px; border: 0; border-bottom: 3px solid transparent; border-radius: 0; background: transparent; color: var(--muted); font-size: 14px; font-weight: 550; white-space: nowrap; }
 .community-tab:hover { color: var(--ink); }
-.community-tab.active, .community-tab[aria-selected="true"] { color: var(--tok-acc-text,#B84F00); border-bottom-color: var(--blue); font-weight: 650; }
+.community-tab.active, .community-tab[aria-selected="true"] { color: var(--tok-acc-text,#B84F00); border-bottom-color: var(--tok-acc-btn,#C84A00); font-weight: 650; }
 .community-toolbar { padding: 22px 0 8px; }
 .community-toolbar:empty { display: none; }
 .community-filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; }
@@ -68,7 +68,7 @@
 .engagement-bar button, .engagement-bar a { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 48px; padding: 8px 11px; border: 1px solid transparent; border-radius: 7px; background: transparent; color: var(--muted); font-size:14px; text-decoration: none; }
 .engagement-bar button:hover, .engagement-bar a:hover { color: var(--tok-acc-text,#B84F00); background: #f9f8f5; }
 .engagement-bar svg { width: 17px; height: 17px; }
-.engagement-bar .button { color:var(--tok-on-acc,#0b1220); background: var(--blue); border-color: var(--blue); }
+.engagement-bar .button { color:#fff; background: var(--tok-acc-btn,#C84A00); border-color: var(--tok-acc-btn,#C84A00); }
 .engagement-bar .button.secondary { color: var(--ink); background: white; border-color: var(--line-strong); }
 .engagement-bar .vote-button { border-color: var(--line); background: #f8fafc; }
 .vote-button.active, .vote-button[aria-pressed="true"] { border-color: #FFB27A; background: var(--ds-soft-blue); color: var(--tok-acc-text,#B84F00); }

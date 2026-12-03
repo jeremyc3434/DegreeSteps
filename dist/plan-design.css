@@ -32,8 +32,8 @@ body.course-plan-page .plan-next-action h2 { margin:0; color:var(--plan-ink); fo
 body.course-plan-page .plan-next-action p { margin:6px 0 0; max-width:65ch; color:var(--plan-muted); font-size:.875rem; line-height:1.55; }
 body.course-plan-page .plan-next-action-buttons { display:flex; flex:none; flex-direction:column; align-items:center; justify-content:center; gap:7px; }
 body.course-plan-page .plan-next-action-buttons .button { min-height:44px; padding:10px 15px; border-radius:8px; font-size:.875rem; white-space:normal; }
-body.course-plan-page .plan-next-action-buttons .primary { border:1px solid var(--plan-cobalt); background:var(--plan-cobalt); color:var(--tok-on-acc,#0b1220); }
-body.course-plan-page .plan-next-action-buttons .primary:hover { background:var(--tok-cobalt-hover,#EB6600); }
+body.course-plan-page .plan-next-action-buttons .primary { border:1px solid var(--tok-acc-btn,#C84A00); background:var(--tok-acc-btn,#C84A00); color:#fff; }
+body.course-plan-page .plan-next-action-buttons .primary:hover { background:var(--tok-acc-btn-hover,#A83F00); }
 body.course-plan-page .plan-next-action-buttons .ghost { padding:4px 0; border:0; background:transparent; color:var(--tok-acc-text,#B84F00); text-decoration:underline; text-underline-offset:4px; }
 body.course-plan-page .plan-summary-overview { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr); gap:24px; align-items:start; }
 body.course-plan-page #sheet-titlebar .plan-summary-progress.degree-progress { display:flex; flex-direction:column; gap:8px; min-width:0; margin:0; padding:0; border:0; border-radius:0; box-shadow:none; background:transparent; color:var(--plan-ink); }

@@ -20,7 +20,7 @@
 .dc-next-copy > .dc-status { display:inline-block; margin-top:5px; }
 .student-checklist .dc-next-button { display:inline-flex; flex:0 0 auto; justify-content:center; align-items:center; gap:9px; min-height:40px; max-width:100%; padding:9px 13px; border:1px solid #FFB27A; border-radius:7px; background:#fff; color:#B84F00; font-size:14px; font-weight:650; line-height:1.5; text-align:center; text-decoration:none; }
 .student-checklist .dc-next-button svg { width:14px; height:14px; flex:0 0 14px; }
-.student-checklist .dc-next-button:hover { border-color:#EB6600; background:#EB6600; color:var(--tok-on-acc,#0b1220); }
+.student-checklist .dc-next-button:hover { border-color:var(--tok-acc-btn-hover,#A83F00); background:var(--tok-acc-btn-hover,#A83F00); color:#fff; }
 .student-checklist .dc-checklist > summary { padding:8px 22px; border-bottom:1px solid #e6ebf3; }
 .dc-checklist > summary > strong { color:#314563; font-size:14px; font-weight:650; }
 .dc-checklist > summary .dc-progress-copy { margin-left:auto; color:#63758f; font-size:14px; white-space:nowrap; }
@@ -133,8 +133,8 @@
 .dc-next-copy h2 { font-size:18px; line-height:1.45; }
 .dc-next-copy p { font-size:14px; color:#526984; }
 .dc-next-kicker { font-size:14px; }
-.student-checklist .dc-next-button { min-height:48px; padding:12px 18px; border-color:var(--ds-cobalt); background:var(--ds-cobalt); color:var(--tok-on-acc,#0b1220); font-size:16px; }
-.student-checklist .dc-next-button:hover { border-color:#EB6600; background:#EB6600; color:var(--tok-on-acc,#0b1220); }
+.student-checklist .dc-next-button { min-height:48px; padding:12px 18px; border-color:var(--tok-acc-btn,#C84A00); background:var(--tok-acc-btn,#C84A00); color:#fff; font-size:16px; }
+.student-checklist .dc-next-button:hover { border-color:var(--tok-acc-btn-hover,#A83F00); background:var(--tok-acc-btn-hover,#A83F00); color:#fff; }
 .student-checklist :is(.dc-save,.dc-delete), .student-checklist summary, .dc-task-tools > a { min-height:44px; }
 .student-checklist :is(.dc-edit-form,.dc-add-form) :is(input,select,textarea) { min-height:44px; font-size:16px; }
 .student-checklist .dc-check { min-height:44px; align-items:center; }

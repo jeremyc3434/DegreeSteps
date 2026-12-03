@@ -4,11 +4,11 @@
 :root {
   color-scheme:light;
   /* Color */
-  /* One accent. Fills, rules, focus and marks use --tok-acc (3.26:1 on white) with ink labels (5.74:1);
-     text in the accent family uses --tok-acc-text (5.05:1 on white, 4.53:1 on the soft tint). White on orange is not used. */
-  --tok-acc:#eb6600; --tok-acc-hover:#d95d00; --tok-acc-text:#b84f00; --tok-acc-2:#ffb27a; --tok-acc-soft:#fff0e3; --tok-on-acc:#0b1220;
+  /* One accent. Marks, rules, bars and the logo use --tok-acc (3.26:1 on white; never carries text). Buttons: white labels (600) on --tok-acc-btn #c84a00 (4.73:1), hover #a83f00 (6.22:1), active #8f3500;
+     text in the accent family uses --tok-acc-text (5.05:1 on white, 4.53:1 on the soft tint). White text goes only on the button orange, never on --tok-acc. */
+  --tok-acc:#eb6600; --tok-acc-hover:#a83f00; --tok-acc-btn:#c84a00; --tok-acc-btn-hover:#a83f00; --tok-acc-btn-active:#8f3500; --tok-acc-text:#b84f00; --tok-acc-2:#ffb27a; --tok-acc-soft:#fff0e3; --tok-on-acc:#ffffff;
   /* Legacy names kept so existing rules follow the accent. */
-  --tok-cobalt:#eb6600; --tok-cobalt-hover:#d95d00; --tok-cobalt-soft:#fff0e3;
+  --tok-cobalt:#eb6600; --tok-cobalt-hover:#a83f00; --tok-cobalt-soft:#fff0e3;
   --tok-ink:#0b1220; --tok-navy:#13213d; --tok-muted:#4e5e74; --tok-slate:#c9d3e6;
   --tok-surface:#ffffff; --tok-canvas:#f7f6f3; --tok-nav:#ffffff; --tok-hero:#f7f6f3;
   --tok-border:#d9e1ec; --tok-border-soft:#e3e9f1; --tok-control-border:#7b899b;
@@ -35,7 +35,7 @@
   --tok-shadow-panel:0 20px 48px rgb(25 40 64 / 16%);
   /* Interaction */
   --tok-target:44px;
-  --tok-focus-ring:0 0 0 3px #fff,0 0 0 6px var(--tok-acc);
+  --tok-focus-ring:0 0 0 3px #fff,0 0 0 6px var(--tok-acc-btn);
   --tok-duration-fast:120ms; --tok-duration-normal:180ms;
   --tok-content-width:1200px;
 }

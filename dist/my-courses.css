@@ -9,8 +9,8 @@
 .ds-my-courses-note{margin-top:4px!important;color:var(--tok-muted,#4e5e74);font-size:.875rem!important}
 .ds-my-courses-actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
 .ds-my-courses-actions a{display:inline-flex;align-items:center;min-height:44px;color:var(--tok-acc-text,#B84F00);font-weight:600;font-size:.9375rem;text-underline-offset:3px}
-.ds-my-courses-actions a.ds-my-courses-upload{padding:0 16px;border-radius:var(--tok-radius-md,9px);background:var(--tok-cobalt,#EB6600);color:var(--tok-on-acc,#0b1220);text-decoration:none}
-.ds-my-courses-actions a.ds-my-courses-upload:hover{background:var(--tok-cobalt-hover,#EB6600)}
+.ds-my-courses-actions a.ds-my-courses-upload{padding:0 16px;border-radius:var(--tok-radius-md,9px);background:var(--tok-acc-btn,#C84A00);color:#fff;text-decoration:none}
+.ds-my-courses-actions a.ds-my-courses-upload:hover{background:var(--tok-acc-btn-hover,#A83F00)}
 .ds-my-courses-has .ds-my-courses-actions a.ds-my-courses-upload{background:transparent;color:var(--tok-acc-text,#B84F00);padding:0;text-decoration:underline}
 .ds-my-courses-actions a:focus-visible{outline:3px solid var(--tok-cobalt,#EB6600);outline-offset:2px}
 @media (max-width:640px){.ds-my-courses{padding:14px}.ds-my-courses-actions{width:100%}.ds-my-courses-actions a.ds-my-courses-upload{flex:1 1 100%;justify-content:center}}

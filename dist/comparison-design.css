@@ -97,7 +97,7 @@ body.dp-app-shell #comparison-app :is(.comparison-advanced,.comparison-alternati
 }
 body.dp-app-shell #comparison-controls { padding:20px; border-color:var(--decision-line); border-radius:7px; }
 body.dp-app-shell #comparison-add { gap:14px; }
-body.dp-app-shell #comparison-add > button { background:var(--decision-blue); border-color:var(--decision-blue); color:var(--tok-on-acc,#0b1220); }
+body.dp-app-shell #comparison-add > button { background:var(--tok-acc-btn,#C84A00); border-color:var(--tok-acc-btn,#C84A00); color:#fff; }
 body.dp-app-shell #comparison-app .comparison-preferences { gap:10px 20px; border-color:var(--decision-line); }
 body.dp-app-shell #comparison-app .comparison-preferences > label:first-child { color:var(--decision-ink); font-size:.9375rem; }
 body.dp-app-shell #comparison-app .comparison-preferences > span { display:inline; color:var(--decision-muted); font-size:.875rem; }
@@ -188,8 +188,8 @@ body.dp-app-shell #comparison-app :is(.comparison-source,.comparison-cost-detail
 body.dp-app-shell #comparison-app .comparison-review li { padding:13px 0; border-color:var(--decision-line); }
 body.dp-app-shell #comparison-app .comparison-review li:is(strong,p,span) { color:var(--decision-muted); font-size:.875rem; }
 body.dp-app-shell #comparison-app .comparison-review li strong { color:var(--decision-ink); font-size:.9375rem; }
-body.dp-app-shell #comparison-app :is(.comparison-use-button,.comparison-open-plan) { min-height:48px; padding:12px 16px; border-color:var(--decision-blue); border-radius:8px; background:var(--decision-blue); color:var(--tok-on-acc,#0b1220); font-size:1rem; line-height:1.5; box-shadow:0 2px 6px rgb(235 102 0 / 12%); }
-body.dp-app-shell #comparison-app :is(.comparison-use-button,.comparison-open-plan):hover { background:#EB6600; border-color:#EB6600; color:var(--tok-on-acc,#0b1220); }
+body.dp-app-shell #comparison-app :is(.comparison-use-button,.comparison-open-plan) { min-height:48px; padding:12px 16px; border-color:var(--tok-acc-btn,#C84A00); border-radius:8px; background:var(--tok-acc-btn,#C84A00); color:#fff; font-size:1rem; line-height:1.5; box-shadow:0 2px 6px rgb(235 102 0 / 12%); }
+body.dp-app-shell #comparison-app :is(.comparison-use-button,.comparison-open-plan):hover { background:var(--tok-acc-btn-hover,#A83F00); border-color:var(--tok-acc-btn-hover,#A83F00); color:#fff; }
 body.dp-app-shell #comparison-app .comparison-open-plan { display:flex; align-items:center; justify-content:center; }
 body.dp-app-shell #comparison-app .comparison-next-steps { padding:17px 0; border:0; border-top:1px solid var(--decision-line); border-radius:0; background:transparent; }
 body.dp-app-shell #comparison-app .comparison-next-steps h3 { color:var(--decision-ink); font-size:.9375rem; }

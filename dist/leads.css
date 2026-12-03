@@ -10,7 +10,7 @@
 .lead-button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;border:1px solid var(--lead-control);border-radius:var(--lead-radius-control);background:var(--lead-surface);color:var(--lead-ink);font:inherit;font-size:.9375rem;font-weight:600;line-height:1.25;cursor:pointer;max-width:100%;white-space:normal;text-align:center}
 .lead-button:hover{border-color:var(--lead-accent)}
 .lead-button:focus-visible,.lead-close:focus-visible,.lead-form :is(input,select,textarea):focus-visible{outline:3px solid var(--lead-accent);outline-offset:2px}
-.lead-button.lead-primary{background:var(--lead-accent);border-color:var(--lead-accent);color:var(--tok-on-acc,#0b1220)}
+.lead-button.lead-primary{background:var(--tok-acc-btn,#C84A00);border-color:var(--tok-acc-btn,#C84A00);color:#fff}
 .lead-button[disabled]{opacity:.7;cursor:progress}
 .lead-dialog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .lead-dialog h2,.lead-review-page h2{margin:0 0 8px;font-size:22px;line-height:1.25}

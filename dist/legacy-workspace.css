@@ -19,7 +19,7 @@ body > div:first-child[style] { background: #FFF0E3 !important; border-bottom: 1
 body > div:first-child[style] a { color: #B84F00; display: inline-flex; align-items: center; min-height: 32px; margin-left: 6px; }
 header { height: 76px; max-width: none; padding-inline: max(28px, calc((100% - 1216px) / 2)); background: white; gap: 25px; }
 .brand { font-size: 23px; letter-spacing: -.85px; font-weight: 750; white-space: nowrap; color: var(--ink); }
-.brand-mark { display: inline-grid; place-items: center; width: 34px; height: 34px; padding: 0; border-radius: 9px; background: var(--ds-cobalt); color:var(--tok-on-acc,#0b1220); }
+.brand-mark { display: inline-grid; place-items: center; width: 34px; height: 34px; padding: 0; border-radius: 9px; background: var(--tok-acc-btn,#C84A00); color:#fff; }
 header nav { display: flex; align-items: center; gap: 24px; font-size:14px; }
 header nav a { display: inline-flex; align-items: center; min-height: 48px; color: var(--muted); white-space: nowrap; }
 header nav a:hover, header nav .active { color: var(--tok-acc-text); }
@@ -51,8 +51,8 @@ input:hover, select:hover, textarea:hover { border-color: #94a3b8; }
 input:focus, select:focus, textarea:focus { border-color: var(--ds-cobalt); }
 input[type="checkbox"], input[type="radio"] { width: 18px; height: 18px; min-height: 18px; accent-color: var(--ds-cobalt); flex-shrink: 0; }
 button, .button, .button.small, .outline, .secondary { min-height: 48px; font-size: 14px; }
-.button { align-items: center; justify-content: center; background: var(--ds-cobalt); color:var(--tok-on-acc,#0b1220); border-radius: 8px; padding: 11px 20px; gap: 15px; }
-.button:hover { background: #EB6600; }
+.button { align-items: center; justify-content: center; background: var(--tok-acc-btn,#C84A00); color:#fff; border-radius: 8px; padding: 11px 20px; gap: 15px; }
+.button:hover { background: var(--tok-acc-btn-hover,#A83F00); }
 .button.small { font-size:14px; padding: 11px 16px; }
 .outline, .secondary { background: white; color: var(--ink); border-color: #cbd5e1; border-radius: 8px; padding: 10px 15px; }
 .outline:hover, .secondary:hover { background: #faf9f6; border-color: #FFB27A; }
@@ -82,8 +82,8 @@ button, .button, .button.small, .outline, .secondary { min-height: 48px; font-si
 .closing { border: 1px solid var(--line); border-radius: 12px; background: white; color: var(--ink); margin-bottom: 32px; }
 .closing h2 { font-size: 29px; }
 .closing .eyebrow { color: var(--muted); }
-.closing .button { background: var(--ds-cobalt); color:var(--tok-on-acc,#0b1220); }
-.closing .button:hover { background: #EB6600; }
+.closing .button { background: var(--tok-acc-btn,#C84A00); color:#fff; }
+.closing .button:hover { background: var(--tok-acc-btn-hover,#A83F00); }
 footer { background: white; padding-block: 26px; }
 footer p, footer > span, footer > a:last-child { color: var(--muted); }
 footer .brand { color: var(--ink); }
@@ -94,7 +94,7 @@ footer .brand { color: var(--ink); }
 .intro-note h2 { font-size: 18px; letter-spacing: -.35px; }
 .intro-note p { font-size:14px; }
 .path-dots span { border-color: #F5D5BC; background: #FFF0E3; color: var(--tok-acc-text); }
-.path-dots span:last-child { background: var(--ds-cobalt); color:var(--tok-on-acc,#0b1220); }
+.path-dots span:last-child { background: var(--tok-acc-btn,#C84A00); color:#fff; }
 .path-dots i { border-color: #FFB27A; }
 .builder { border-radius: 12px; border-color: var(--line); }
 .builder-heading { padding-block: 17px; }
@@ -136,7 +136,7 @@ summary span { color: var(--muted); }
 .notice { border-color: #F5D5BC; background: #faf9f6; }
 .notice.amber { border-color: #f0dba6; background: #fffdf7; }
 .tabs button { min-height: 55px; font-size:14px; }
-.tabs button[aria-selected="true"] { color: var(--tok-acc-text); border-color: var(--ds-cobalt); }
+.tabs button[aria-selected="true"] { color: var(--tok-acc-text); border-color: var(--tok-acc-btn,#C84A00); }
 .tabs button span { background: #f4f3f0; color: var(--muted); }
 .ledger-toolbar select { min-height: 48px; font-size: 16px; }
 .group-label { color: #526784; }

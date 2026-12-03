@@ -8,7 +8,7 @@
 .plan-save-actions { display:flex; align-items:center; flex-wrap:wrap; gap:12px; margin:18px 0 0; }
 .plan-save-dialog button { cursor:pointer; }
 .plan-save-dialog :is(.plan-save-primary,.plan-save-secondary) { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:11px 17px; border:1px solid var(--ds-cobalt,#EB6600); border-radius:6px; line-height:1.5; font-weight:600; }
-.plan-save-dialog .plan-save-primary { background:var(--ds-cobalt,#EB6600); color:var(--tok-on-acc,#0b1220); }
+.plan-save-dialog .plan-save-primary { background:var(--tok-acc-btn,#C84A00); color:#fff; }
 .plan-save-dialog .plan-save-secondary { color:#334862; border-color:#bac6d7; background:#fff; }
 .plan-save-dialog :is(button,a):focus-visible { outline:3px solid var(--ds-cobalt,#EB6600); outline-offset:3px; }
 .plan-save-dialog button:disabled { opacity:.65; cursor:wait; }

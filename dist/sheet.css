@@ -361,7 +361,7 @@ details.sheet-detail[open] > summary::after { content: '−'; }
 .sheet-course-pick-facts { display:block; margin-top:5px; color:#63738b; font-size:14px; line-height:1.6; }
 .sheet-option-evidence { display:block; margin-top:4px; color:#7d6940; font-size:14px; line-height:1.5; }
 .sheet-pick-indicator { display:grid; place-items:center; flex-shrink:0; width:19px; height:19px; margin-top:2px; border:1px solid #c6d2e5; border-radius:50%; color:transparent; font-size:14px; font-weight:700; }
-.is-selected .sheet-pick-indicator { border-color:#EB6600; background:#EB6600; color:var(--tok-on-acc,#0b1220); }
+.is-selected .sheet-pick-indicator { border-color:var(--tok-acc-btn,#C84A00); background:var(--tok-acc-btn,#C84A00); color:#fff; }
 .sheet-comparison-impact { margin-top:18px; padding:17px 16px; border:1px solid #F5D5BC; border-radius:10px; background:#f9f8f5; }
 .sheet-comparison-stats { display:grid; grid-template-columns:1.6fr 1fr 1fr; gap:12px; margin-top:11px; }
 .sheet-comparison-stats > div { display:flex; flex-direction:column; min-width:0; }

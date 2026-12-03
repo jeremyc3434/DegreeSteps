@@ -86,7 +86,7 @@ body.ds-discovery-page .portal-footer { color:var(--discovery-muted); font-size:
 body.ds-discovery-page .portal-profile-progress { margin:0 0 24px; color:var(--discovery-muted); font-size:.9375rem; line-height:1.5; }
 body.ds-discovery-page .portal-profile-progress ol { display:flex; list-style:none; padding:0; margin:0 0 10px; gap:8px; }
 body.ds-discovery-page .portal-profile-progress li { flex:1; min-width:0; padding-top:10px; border-top:3px solid var(--discovery-line); font-size:.875rem; }
-body.ds-discovery-page .portal-profile-progress li[aria-current=step] { color:var(--tok-acc-text,#B84F00); border-top-color:var(--discovery-blue); font-weight:600; }
+body.ds-discovery-page .portal-profile-progress li[aria-current=step] { color:var(--tok-acc-text,#B84F00); border-top-color:var(--tok-acc-btn,#C84A00); font-weight:600; }
 body.ds-discovery-page .portal-profile-progress p { margin:0; font-size:.875rem; }
 body.ds-discovery-page .portal-profile-progress progress { appearance:none; width:120px; height:6px; border:0; border-radius:3px; overflow:hidden; background:var(--discovery-line); }
 body.ds-discovery-page .portal-profile-progress progress::-webkit-progress-bar { background:var(--discovery-line); }
@@ -205,7 +205,7 @@ body.ds-discovery-page .link-entry { padding:27px 28px; margin-bottom:26px; bord
 body.ds-discovery-page .link-entry label { color:var(--discovery-ink); font-size:1rem; font-weight:550; margin-bottom:12px; }
 body.ds-discovery-page .link-entry-row { gap:12px; }
 body.ds-discovery-page .link-entry-row input { min-height:54px!important; padding:14px!important; border:1px solid #9aaec8!important; border-radius:5px!important; background:var(--discovery-paper); color:var(--discovery-ink); font-size:1rem!important; }
-body.ds-discovery-page .link-entry-row>.tw-button { min-height:54px; padding:13px 20px; border-color:var(--discovery-blue); border-radius:7px; background:var(--discovery-blue); color:var(--tok-on-acc,#0b1220); font-size:1rem; }
+body.ds-discovery-page .link-entry-row>.tw-button { min-height:54px; padding:13px 20px; border-color:var(--tok-acc-btn,#C84A00); border-radius:7px; background:var(--tok-acc-btn,#C84A00); color:#fff; font-size:1rem; }
 body.ds-discovery-page .link-entry-row>.tw-button>span[aria-hidden=true] { display:none; }
 body.ds-discovery-page .link-entry .link-help,
 body.ds-discovery-page .link-entry .link-account-note { color:var(--discovery-navy-muted); font-size:.875rem; line-height:1.6; }
@@ -322,8 +322,8 @@ body.ds-discovery-page .school-hero p { color:var(--discovery-navy-muted); font-
 body.ds-discovery-page .school-hero a:not(.school-button) { color:var(--tok-acc-text,#B84F00); }
 body.ds-discovery-page .school-hero :is(a,button):focus-visible { outline-color:var(--discovery-navy-accent); }
 body.ds-discovery-page .school-button { min-height:46px; padding:11px 17px; border-radius:5px; color:var(--discovery-ink); background:var(--discovery-paper); border-color:var(--discovery-line); font-size:.9375rem; font-weight:600; }
-body.ds-discovery-page .school-button.primary { color:var(--tok-on-acc,#0b1220); background:var(--discovery-blue); border-color:var(--discovery-blue); }
-body.ds-discovery-page .school-hero .school-button.primary { background:var(--discovery-blue); border-color:var(--discovery-blue); color:var(--tok-on-acc,#0b1220); }
+body.ds-discovery-page .school-button.primary { color:#fff; background:var(--tok-acc-btn,#C84A00); border-color:var(--tok-acc-btn,#C84A00); }
+body.ds-discovery-page .school-hero .school-button.primary { background:var(--tok-acc-btn,#C84A00); border-color:var(--tok-acc-btn,#C84A00); color:#fff; }
 body.ds-discovery-page .school-highlight-grid { gap:0; margin-block:24px; border-block:1px solid var(--discovery-line); background:var(--discovery-paper); }
 body.ds-discovery-page .school-highlight { padding:22px; border:0; border-right:1px solid var(--discovery-line); border-radius:0; background:transparent; }
 body.ds-discovery-page .school-highlight:last-child { border-right:0; }

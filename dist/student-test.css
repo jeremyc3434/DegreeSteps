@@ -17,8 +17,8 @@
 .test-privacy p:last-child { margin:0; }
 .test-start,.test-feedback-actions { display:flex; flex-wrap:wrap; gap:12px; margin:26px 0 16px; }
 .student-test-page .test-primary,.student-test-page .test-secondary { display:inline-flex; min-height:48px; align-items:center; justify-content:center; padding:11px 20px; border-radius:10px; font:inherit; font-weight:650; text-decoration:none; line-height:1.4; cursor:pointer; }
-.student-test-page .test-primary { color:var(--tok-on-acc,#0b1220); background:#EB6600; border:1px solid #EB6600; }
-.student-test-page .test-primary:hover { background:#EB6600; }
+.student-test-page .test-primary { color:#fff; background:var(--tok-acc-btn,#C84A00); border:1px solid var(--tok-acc-btn,#C84A00); }
+.student-test-page .test-primary:hover { background:var(--tok-acc-btn-hover,#A83F00); }
 .student-test-page .test-secondary { color:#192840; background:#fff; border:1px solid #b4c1d5; }
 .student-test-page .test-secondary:hover { background:#efeeeb; }
 .test-new-tab { font-weight:400; margin-left:6px; font-size:14px; }
