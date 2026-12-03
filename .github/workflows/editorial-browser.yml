@@ -1,124 +1,8 @@
 name: Editorial browser QA
 on:
+  # Always runs so the required public-pages check reports on every pull request. The scope step
+  # skips the browser suite (and passes) when no listed file changed: see .github/public-pages-paths.txt.
   pull_request:
-    paths:
-      - 'content/public-content.json'
-      - 'content/pathway-kits/**'
-      - 'content/reuse/**'
-      - 'content/curricula/**'
-      - 'content/research/**'
-      - 'content/issue56-editorial-inventory.json'
-      - 'dist/data/credit-sources.json'
-      - 'dist/data/course-catalog.json'
-      - 'dist/courses.js'
-      - 'dist/courses.html'
-      - 'dist/courses.css'
-      - 'dist/course-library-engine.js'
-      - 'dist/sheet-state.js'
-      - 'dist/guide-engine.js'
-      - 'dist/journey-engine.js'
-      - 'dist/portal.js'
-      - 'dist/school.js'
-      - 'dist/school.html'
-      - 'dist/portal.html'
-      - 'dist/portal.css'
-      - 'dist/student-checklist.js'
-      - 'dist/student-checklist-view.js'
-      - 'dist/student-checklist.css'
-      - 'dist/plan.html'
-      - 'dist/sheet.js'
-      - 'dist/sheet.css'
-      - 'dist/import-courses.js'
-      - 'dist/import-courses.html'
-      - 'dist/import-courses.css'
-      - 'dist/program-catalog.js'
-      - 'dist/programs.js'
-      - 'dist/data/pathways.json'
-      - 'dist/data/program-catalog.json'
-      - 'dist/data/curriculum-registry.json'
-      - 'dist/data/curricula/wgu.json'
-      - 'dist/data/curricula/liberty.json'
-      - 'dist/data/publication-index.json'
-      - 'dist/data/baseline-index.json'
-      - 'dist/planner.js'
-      - 'dist/course-plan-view.js'
-      - 'dist/week.html'
-      - 'dist/week.js'
-      - 'dist/week.css'
-      - 'dist/pace-engine.js'
-      - 'dist/app-shell.js'
-      - 'this-week-browser.test.cjs'
-      - 'dist/degree-audit.js'
-      - 'dist/degree-audit.html'
-      - 'dist/degree-audit.css'
-      - 'dist/audit-curriculum.js'
-      - 'dist/degree-template-workspace.js'
-      - 'dist/requirements-baselines.js'
-      - 'dist/data/requirements-baselines.json'
-      - 'content/catalog/umass-global-mypath-bba-requirements-2024-2025.json'
-      - 'requirements-baselines.test.cjs'
-      - 'dist/provider-registry.js'
-      - 'content/catalog/christian-leaders-course-identities-reviewed-2026-11-27.json'
-      - 'scripts/cli-course-catalog.mjs'
-      - 'scripts/liberty-human-services-study-review.mjs'
-      - 'scripts/liberty-cli-shortfall-review.mjs'
-      - 'content/research-batches/liberty-human-services-psyc316-reviewed-2026-11-29.json'
-      - 'content/research-batches/liberty-cli-shortfall-reviewed-2026-11-29.json'
-      - 'scripts/build-community.mjs'
-      - 'scripts/import-course-catalog.py'
-      - 'scripts/build-public-site.mjs'
-      - 'scripts/home-content.mjs'
-      - 'scripts/home-content.test.mjs'
-      - 'dist/index.html'
-      - 'dist/home-steps.css'
-      - 'dist/home-steps.js'
-      - 'dist/home.css'
-      - 'public-site.test.mjs'
-      - 'scripts/public-research*'
-      - 'dist/research.css'
-      - 'scripts/public-editorial.mjs'
-      - 'scripts/campus-editorial.test.mjs'
-      - 'scripts/provider-research-facts.mjs'
-      - 'dist/public-plan-preview.js'
-      - 'dist/public-plan-preview.css'
-      - 'campus-finish-tools.test.mjs'
-      - 'campus-strategy-browser.test.cjs'
-      - 'dist/plan-starter.js'
-      - 'dist/plan-starter-workspace.js'
-      - 'dist/plan-starter-workspace.css'
-      - 'dist/plan-starter-discovery.js'
-      - 'dist/plan-starter-discovery.css'
-      - 'dist/transfer-capacity.js'
-      - 'dist/starter-course-suggestions.js'
-      - 'dist/data/plan-starters.json'
-      - 'server/plan-starters.mjs'
-      - 'plan-starter-discovery-browser.test.cjs'
-      - 'community-starter-pilot-browser.test.cjs'
-      - 'issue56-public-browser.test.cjs'
-      - 'research-browser.test.cjs'
-      - 'content/rankings/**'
-      - 'scripts/*rankings*'
-      - 'dist/rankings*'
-      - 'dist/data/college-rankings.json'
-      - 'dist/data/rankings-expansion-priorities.json'
-      - 'rankings-browser.test.cjs'
-      - 'rankings-school-flow.test.cjs'
-      - 'dist/reputation.js'
-      - 'dist/data/school-reputation.json'
-      - 'scripts/*reputation*'
-      - 'rankings-reputation-browser.test.cjs'
-      - 'content/rankings/reputation/**'
-      - 'browser-device-pool.test.cjs'
-      - 'test-support/browser-device-pool.cjs'
-      - 'transfer-coverage-browser.test.cjs'
-      - 'wgu-source-reuse-browser.test.cjs'
-      - 'finder-loading-browser.test.cjs'
-      - 'shared-transfer-browser.test.cjs'
-      - 'student-scenarios-browser.test.cjs'
-      - 'test-support/offline-site.cjs'
-      - 'package.json'
-      - 'package-lock.json'
-      - '.github/workflows/editorial-browser.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -134,15 +18,27 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+          fetch-depth: 0
+      - name: Decide whether public pages changed
+        id: scope
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: node .github/public-pages-scope.mjs
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        if: steps.scope.outputs.relevant == 'true'
         with:
           node-version: 24
           cache: npm
       - run: npm ci --ignore-scripts
+        if: steps.scope.outputs.relevant == 'true'
       - run: npm run build
+        if: steps.scope.outputs.relevant == 'true'
       - name: Install isolated browser test dependency
+        if: steps.scope.outputs.relevant == 'true'
         run: npm install --prefix "$RUNNER_TEMP/degreesteps-browser" --ignore-scripts --no-audit --no-fund playwright@1.62.1
       - name: Check desktop and phone journeys
+        if: steps.scope.outputs.relevant == 'true'
         env:
           NODE_PATH: ${{ runner.temp }}/degreesteps-browser/node_modules
         run: |
@@ -162,7 +58,7 @@ jobs:
           node campus-strategy-browser.test.cjs
           node this-week-browser.test.cjs
       - name: Save public screenshots
-        if: always()
+        if: always() && steps.scope.outputs.relevant == 'true'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: editorial-public-browser
