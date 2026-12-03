@@ -177,3 +177,15 @@ a.start-secondary:hover{border-color:var(--tok-cobalt,#4054f4);color:var(--tok-c
   .start-after-quiz .start-active-filters{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}
   .start-after-quiz .start-active-filters>*{flex:none;white-space:nowrap}
 }
+
+/* Search stays visible above the Filters drawer on every screen; sort and the confirmation toggle sit under the drawer. */
+.start-search-block{display:flex;flex-direction:column;gap:8px;min-width:0}
+.start-search-block[hidden],.start-sort-row[hidden]{display:none}
+body.ds-discovery-page .start-search input:focus-visible,.start-search input:focus{outline:none}
+body.ds-discovery-page .start-search:focus-within{outline:3px solid var(--discovery-blue,#3458d4);outline-offset:3px;box-shadow:none}
+.start-empty-search{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
+.start-sort-row{display:flex;flex-direction:column}
+body .start-search input#start-q{border:0;border-radius:0;box-shadow:none;background:transparent;padding:0;min-height:48px;font-size:16px}
+body .start-search input#start-q:focus-visible{outline:none}
+button.start-text-link{background:none;border:0;padding:0 4px;font:inherit;font-weight:600;color:var(--tok-cobalt,#4054f4);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:640px){.start-searching .start-paths{display:none}}

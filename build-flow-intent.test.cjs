@@ -33,7 +33,7 @@ test('partial prices identify missing charges in both the degree card and credit
  env.api.openCredits(p);assert.match(env.elements.get('start-picked').innerHTML,/Known charges so far/);assert.match(env.elements.get('start-picked').innerHTML,/StraighterLine prices not included/);
 });
 test('an incomplete cheaper price cannot outrank a complete planning range',()=>{
- const env=start();const data={plans:{partial:{estimate:{min:10,max:20,partial:true}},complete:{estimate:{min:500,max:600}},missing:{}}};env.api.setIndex(data);
+ const env=start();env.api.filters.sort='cost';const data={plans:{partial:{estimate:{min:10,max:20,partial:true}},complete:{estimate:{min:500,max:600}},missing:{}}};env.api.setIndex(data);
  const items=['partial','missing','complete'].map(id=>({id,title:id,school:'School'})),before=JSON.stringify(items);
  assert.deepEqual(plain(env.api.sorted(items)).map(p=>p.id),['complete','partial','missing']);assert.equal(JSON.stringify(items),before);
 });
@@ -58,4 +58,10 @@ test('ordinary degree links preserve saved preferences and reject unrecognized q
  const state=seed('apus-bachelor-of-arts-in-psychology');state.profile.goal='career-growth';state.profile.priority='cost';
  for(const query of ['', '?purpose=change-career&priority=speed','?from=quiz&purpose=administrator&priority=unlimited']){const env=portal(query),intent=env.api.builderIntent();assert.equal(intent,null);assert.equal(env.api.applyBuilderIntent(state,intent),state);}
  const env=portal('?from=quiz&purpose=licensed-career&priority=speed&career=administrator');assert.equal(env.api.builderIntent().career,null);
+});
+
+test('with no courses on file the builder sorts by most credits for less, and the URL stays clean for that default',()=>{
+ const env=start();assert.equal(env.api.filters.sort,'outside');
+ env.api.syncUrl();assert.doesNotMatch(env.location.assigned||'',/sort=/);
+ env.api.filters.sort='cost';env.api.syncUrl();assert.match(env.location.assigned,/sort=cost/);
 });
