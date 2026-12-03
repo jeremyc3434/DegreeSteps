@@ -76,6 +76,41 @@ async function test(name,fn){await fn();passed++;console.log('PASS '+name);}
    await context.close();
   });
  }
+ await test('signed in: assignments due in the next 7 days lead the week, and the calendar file holds them',async()=>{
+  const ids=['11111111-1111-4111-8111-111111111111','22222222-2222-4222-8222-222222222222','33333333-3333-4333-8333-333333333333'],course='44444444-4444-4444-8444-444444444444';
+  const etDate=offset=>{const now=new Date(Date.now()+offset*86400000),parts=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now).map(p=>[p.type,p.value]));return parts.year+'-'+parts.month+'-'+parts.day;};
+  const endOfDay=date=>{const guess=Date.parse(date+'T23:59:59-05:00');return Number.isFinite(guess)?guess:0;};
+  const items=[{id:ids[0],courseId:course,kind:'writing',title:'Case analysis',dueAt:endOfDay(etDate(2))},{id:ids[1],courseId:course,kind:'study',title:'Unit 4 problem set',dueAt:endOfDay(etDate(0))},{id:ids[2],courseId:course,kind:'discussion',title:'Week 6 post',dueAt:endOfDay(etDate(12))}];
+  const {state}=seed();state.pace={hoursPerWeek:10,termStart:null,termWeeks:null,goalDate:'2027-06-01',format:'self-paced',updatedAt:1};
+  const context=await browser.newContext({viewport:{width:390,height:844},timezoneId:'America/New_York',acceptDownloads:true});await mountOfflineSite(context,{origin:ORIGIN});
+  await context.route('**/api/learning/**',route=>{const p=new URL(route.request().url()).pathname.replace('/api/learning','');const body=p==='/status'?{enabled:true,authenticated:true,signedIn:true,user:{id:'synthetic'},storageReady:true}:p==='/courses'?{items:[{id:course,title:'BUS 210 · Strategy'}]}:p==='/projects'?{items}:null;return route.fulfill({status:body?200:404,contentType:'application/json',body:JSON.stringify(body||{error:'Not found.'})});});
+  await context.addInitScript(([key,value])=>{if(!sessionStorage.getItem('seeded')){localStorage.setItem(key,value);sessionStorage.setItem('seeded','1');}},[KEY,JSON.stringify(state)]);
+  const page=await context.newPage();page.on('pageerror',error=>errors.push(error.message));await page.goto(ORIGIN+'/week.html');
+  await page.locator('#week-due:not([hidden])').waitFor();
+  assert.deepEqual(await page.locator('#week-due .week-course-title').allTextContents(),['Unit 4 problem set','Case analysis'],'Soonest first, only the next 7 days');
+  assert.equal(await page.locator('#week-due .week-due-day').first().textContent(),'Today');
+  assert.equal(await page.locator('#week-due a').first().getAttribute('href'),'assignment.html?id='+ids[1]);
+  assert.equal(await primaries(page).count(),1);assert.equal(await primaries(page).first().textContent(),'Continue: Unit 4 problem set');
+  assert.equal(await primaries(page).first().getAttribute('href'),'assignment.html?id='+ids[1]);
+  assert(await noOverflow(page));await page.screenshot({path:path.join(OUTPUT,'phone-due.png'),fullPage:true});
+  await page.locator('#week-calendar summary').click();
+  const [download]=await Promise.all([page.waitForEvent('download'),page.locator('#week-ics').click()]);
+  assert.equal(download.suggestedFilename(),'degreesteps-calendar.ics');
+  const ics=fs.readFileSync(await download.path(),'utf8').replace(/\r\n /g,'');
+  assert.equal((ics.match(/BEGIN:VEVENT/g)||[]).length,4,'3 due dates plus the weekly study reminder');
+  assert.match(ics,new RegExp('DTSTART;VALUE=DATE:'+etDate(12).replace(/-/g,'')));assert.match(ics,/SUMMARY:Due: Week 6 post/);assert.match(ics,/RRULE:FREQ=WEEKLY;UNTIL=20270601/);
+  assert.match(ics,/SUMMARY:Study target: 10 hours this week/);
+  await page.screenshot({path:path.join(OUTPUT,'phone-calendar.png'),fullPage:true});
+  await page.setViewportSize({width:1280,height:900});await page.screenshot({path:path.join(OUTPUT,'desktop-due.png'),fullPage:true});
+  await context.close();
+ });
+ await test('signed out, This week has no due list and still offers the calendar reminder',async()=>{
+  const {state}=seed();state.pace={hoursPerWeek:10,termStart:null,termWeeks:null,goalDate:null,format:'self-paced',updatedAt:1};
+  const {context,page}=await open(state,{width:390,height:844});await page.locator('#week-view').waitFor();
+  assert.equal(await page.locator('#week-due').isHidden(),true);assert.match(await primaries(page).first().textContent(),/^Continue: /);
+  assert.match(await page.locator('#week-calendar-detail').textContent(),/weekly study reminder/);
+  await context.close();
+ });
  await test('My courses, Course help and Community stay reachable from the More menu',async()=>{
   const {context,page}=await open(seed().state,{width:390,height:844});
   await page.locator('#week-setup').waitFor();

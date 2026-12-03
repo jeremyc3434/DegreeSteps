@@ -85,3 +85,13 @@
  .assignment-actions .ds-btn{width:100%;justify-content:center}
  .assignment-draft{min-height:16rem}
 }
+.assignment-due{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:-8px 0 16px;font-size:.9375rem}
+.assignment-due[hidden]{display:none}
+.assignment-due-date{font-weight:600;color:var(--tok-ink,#14213d)}
+.assignment-due-date.is-late{color:#9a3412}
+.assignment-due .assignment-link{min-height:44px}
+.assignment-due-form{width:100%;max-width:420px}
+.assignment-due-row{display:flex;gap:8px}
+.assignment-due-row input{flex:1 1 auto;min-width:0;min-height:44px;padding:8px 12px;border:1px solid var(--tok-border,#d9e1ec);border-radius:10px;font:inherit}
+.assignment-due-row .ds-btn{min-height:44px;flex:none}
+.assignment-due-links{display:flex;gap:16px}
