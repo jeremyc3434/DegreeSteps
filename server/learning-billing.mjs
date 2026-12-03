@@ -35,11 +35,11 @@ const learningBillingApi=(()=>{
     return{dailyMicroUsdCap:amount('LEARNING_DAILY_USD_CAP',10000000,1000),accountDailyMicroUsdCap:amount('LEARNING_ACCOUNT_DAILY_USD_CAP',4000000,100),subscriberDailyMicroUsdCap:amount('LEARNING_SUBSCRIBER_DAILY_USD_CAP',5000000,100),subscriberMonthlyMicroUsdCap:amount('LEARNING_SUBSCRIBER_MONTHLY_USD_CAP',20000000,1000),dailyPerSubscriberMicroUsd:amount('LEARNING_DAILY_USD_PER_SUBSCRIBER',2000000,100),dailyCeilingMicroUsd:amount('LEARNING_DAILY_USD_CEILING',60000000,10000),maxRunsPerProject:MAX_RUNS,maxCallsPerDay:MAX_CALLS};
   }
   function pilot(env){return env.LEARNING_PILOT_ENABLED==='1';}
-  const PLAN_ACCESS="('active','trialing','past_due')";
+  const PLAN_ACCESS="('active','trialing')";
   const liveMode=env=>env.LEARNING_STRIPE_MODE==='live'?1:0;
   function planView(env,row,stamp=now(env)){
-    if(!row)return null;const entitled=row.livemode===liveMode(env)&&['active','trialing','past_due'].includes(row.status)&&row.access_until>stamp;
-    return{id:'monthly-plan',status:row.status,entitled,livemode:row.livemode===1,customerId:row.customer_id,accessUntil:row.access_until,currentPeriodEnd:row.current_period_end,cancelAtPeriodEnd:row.cancel_at_period_end===1,paymentIssue:entitled&&row.status==='past_due'};
+    if(!row)return null;const sameMode=row.livemode===liveMode(env),entitled=sameMode&&['active','trialing'].includes(row.status)&&row.access_until>stamp;
+    return{id:'monthly-plan',status:row.status,entitled,livemode:row.livemode===1,customerId:row.customer_id,accessUntil:row.access_until,currentPeriodEnd:row.current_period_end,cancelAtPeriodEnd:row.cancel_at_period_end===1,paymentIssue:sameMode&&['past_due','unpaid'].includes(row.status)};
   }
   // Reads tolerate a database that has not applied D1-0026 yet (no plan, no extra budget).
   async function subscriptionRow(db,userId){try{return await first(db,'SELECT * FROM learning_subscriptions WHERE user_id=?',userId);}catch(error){if(/no such table/i.test(String(error?.message)))return null;throw error;}}
@@ -48,7 +48,7 @@ const learningBillingApi=(()=>{
   // A second subscription for the same account never replaces one that still grants access.
   async function saveSubscription(env,input){
     const db=requireDB(env),userId=String(input.userId||'').toLowerCase();if(!USER.test(userId))fail(400,'The plan receipt is invalid.','invalid_receipt');
-    const stamp=now(env),live=input.livemode?1:0,entitles=live===liveMode(env)&&['active','trialing','past_due'].includes(input.status)&&input.accessUntil>stamp?1:0;
+    const stamp=now(env),live=input.livemode?1:0,entitles=live===liveMode(env)&&['active','trialing'].includes(input.status)&&input.accessUntil>stamp?1:0;
     await db.batch([stmt(db,`INSERT INTO learning_subscriptions(user_id,customer_id,subscription_id,price_id,status,livemode,current_period_end,access_until,cancel_at_period_end,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?,?)
       ON CONFLICT(user_id) DO UPDATE SET customer_id=excluded.customer_id,subscription_id=excluded.subscription_id,price_id=excluded.price_id,status=excluded.status,livemode=excluded.livemode,current_period_end=excluded.current_period_end,access_until=excluded.access_until,cancel_at_period_end=excluded.cancel_at_period_end,updated_at=excluded.updated_at
       WHERE learning_subscriptions.subscription_id=excluded.subscription_id OR ?=1 OR NOT (learning_subscriptions.livemode=? AND learning_subscriptions.status IN ${PLAN_ACCESS} AND learning_subscriptions.access_until>?)`,userId,input.customerId,input.subscriptionId,input.priceId,input.status,live,input.currentPeriodEnd,input.accessUntil,input.cancelAtPeriodEnd?1:0,stamp,stamp,entitles,liveMode(env),stamp)]);

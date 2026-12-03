@@ -42,7 +42,7 @@ async function check(name,fn){await fn();passed++;console.log('PASS '+name);}
       await check(width+' plan offer: one primary, packs secondary, checkout hand-off',async()=>{
         const {context,page,state}=await open(width);
         await page.locator('#learning-more-help').click();await page.locator('#learning-billing-dialog').waitFor();
-        const text=await page.locator('#learning-billing-dialog').innerText();assert.match(text,/Get unlimited course help/);assert.match(text,/\$9\.99\s*\/month/);assert.match(text,/Cancel anytime/);assert.match(text,/Or pay once/);
+        const text=await page.locator('#learning-billing-dialog').innerText();assert.match(text,/Get unlimited course help/);assert.match(text,/\$9\.99\s*\/month/);assert.match(text,/Cancel anytime/);assert.match(text,/Or pay once/);assert.doesNotMatch(text,/allowance is confirmed/);
         assert.equal(await primaries(page,'#learning-billing-dialog').count(),1);assert.equal(await primaries(page,'#learning-billing-dialog').innerText(),'Start monthly plan');
         assert.equal(await page.locator('#learning-billing-dialog [data-buy-product].ds-btn-secondary').count(),2);
         assert.equal(await page.locator('#learning-billing-dialog .learning-plan-terms[open]').count(),0,'plan details start collapsed');
@@ -73,8 +73,8 @@ async function check(name,fn){await fn();passed++;console.log('PASS '+name);}
         await context.close();
       });
       await check(width+' failed payment: alert and Update card flow; cancelled plan says when it ends',async()=>{
-        let {context,page,state}=await open(width,{usage:planUsage({status:'past_due',paymentIssue:true,accessUntil:now+10*DAY})});
-        await page.locator('#learning-usage [data-plan-portal="update_card"]').waitFor();assert.match(await page.locator('#learning-usage [role="alert"]').innerText(),/last payment didn’t go through\. You keep access until Dec 13/);
+        let {context,page,state}=await open(width,{usage:{...planUsage({status:'past_due',paymentIssue:true,entitled:false,accessUntil:now-DAY}),unlimited:false,label:'Purchased allowance'}});
+        await page.locator('#learning-usage [data-plan-portal="update_card"]').waitFor();assert.match(await page.locator('#learning-usage [role="alert"]').innerText(),/last payment didn’t go through\. Update your card to restart it\./);assert.match(await page.locator('#learning-usage').innerText(),/on hold/);assert.doesNotMatch(await page.locator('#learning-usage').innerText(),/keep access/);assert.equal(await page.locator('#learning-usage [data-plan-portal="manage"]').count(),0);assert(await noOverflow(page));
         await page.screenshot({path:path.join(shots,width+'-update-card.png')});
         const nav=page.waitForURL(/billing\.stripe\.com/);await page.locator('#learning-usage [data-plan-portal="update_card"]').click();await nav;assert.deepEqual(state.writes.find(row=>row.path==='/api/learning/billing/portal').body,{flow:'update_card'});
         await context.close();
@@ -87,7 +87,7 @@ async function check(name,fn){await fn();passed++;console.log('PASS '+name);}
     }
     await check('terms explain cancellation, refunds, failed payments and fair use',async()=>{
       const html=fs.readFileSync(path.join(staticRoot,'terms','index.html'),'utf8');assert.match(html,/id="course-help-plan"/);
-      for(const phrase of [/\$9\.99 a month/,/Cancel anytime/,/Partial months are not refunded/,/within 14 days of the charge/,/up to 14 days while you update your card/,/fair-use limits/])assert.match(html,phrase);
+      for(const phrase of [/\$9\.99 a month/,/Cancel anytime/,/Partial months are not refunded/,/within 14 days of the charge/,/your access ends with the period you paid for/,/fair-use limits/])assert.match(html,phrase);
       assert.match(fs.readFileSync(path.join(staticRoot,'privacy','index.html'),'utf8'),/Stripe processes the payment/);
     });
     assert.deepEqual(errors,[]);console.log(passed+' course plan browser checks passed.');
