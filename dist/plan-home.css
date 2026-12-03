@@ -1,18 +1,18 @@
 /* The same light next-action component on the alternate plan home. */
-.plan-next-win { display:flex; align-items:center; justify-content:space-between; gap:20px; margin:0; padding:20px 22px; border:0; border-left:4px solid var(--ds-cobalt,#3458d4); border-radius:0 9px 9px 0; background:#e5edff; color:var(--ds-navy,#192840); }
+.plan-next-win { display:flex; align-items:center; justify-content:space-between; gap:20px; margin:0; padding:20px 22px; border:0; border-left:4px solid var(--ds-cobalt,#EB6600); border-radius:0 9px 9px 0; background:#FFF0E3; color:var(--ds-navy,#192840); }
 .plan-next-copy { flex:1; min-width:0; }
 .plan-next-kicker { display:block; margin-bottom:5px; color:var(--ds-muted,#4e5e74); font-size:.875rem; font-weight:450; letter-spacing:0; }
 .plan-next-copy h2 { margin:0; color:var(--ds-navy,#192840); font-size:1.25rem; font-weight:650; line-height:1.35; letter-spacing:-.02em; }
 .plan-next-copy p { margin:6px 0 0; color:var(--ds-muted,#4e5e74); font-size:.875rem; line-height:1.6; }
 .plan-next-actions { display:flex; align-items:center; flex-wrap:wrap; gap:10px; flex-shrink:0; }
-.plan-next-button { display:inline-flex; align-items:center; justify-content:center; max-width:100%; min-height:44px; padding:11px 16px; border:1px solid var(--ds-cobalt,#3458d4); border-radius:8px; background:var(--ds-cobalt,#3458d4); color:#fff; font:inherit; font-size:.875rem; font-weight:600; line-height:1.4; text-decoration:none; }
-.plan-next-button:hover { border-color:var(--tok-cobalt-hover,#2947b6); background:var(--tok-cobalt-hover,#2947b6); }
-.plan-next-actions > button { min-height:44px; padding:8px 0; border:0; background:transparent; color:var(--ds-cobalt,#3458d4); font:inherit; font-size:.875rem; text-decoration:underline; text-underline-offset:3px; }
-.plan-next-actions :focus-visible { outline:3px solid var(--ds-cobalt,#3458d4); outline-offset:4px; }
+.plan-next-button { display:inline-flex; align-items:center; justify-content:center; max-width:100%; min-height:44px; padding:11px 16px; border:1px solid var(--tok-acc-btn,#C84A00); border-radius:8px; background:var(--tok-acc-btn,#C84A00); color:#fff; font:inherit; font-size:.875rem; font-weight:600; line-height:1.4; text-decoration:none; }
+.plan-next-button:hover { border-color:var(--tok-acc-btn-hover,#A83F00); background:var(--tok-acc-btn-hover,#A83F00); }
+.plan-next-actions > button { min-height:44px; padding:8px 0; border:0; background:transparent; color:var(--tok-acc-text,#B84F00); font:inherit; font-size:.875rem; text-decoration:underline; text-underline-offset:3px; }
+.plan-next-actions :focus-visible { outline:3px solid var(--ds-cobalt,#EB6600); outline-offset:4px; }
 .sheet-unmapped-task { max-width:640px; padding:28px 24px; color:var(--ds-navy,#192840); }
 .sheet-unmapped-task h2 { margin:0 0 10px; font-size:1.25rem; line-height:1.4; }
 .sheet-unmapped-task p { color:var(--ds-muted,#4e5e74); font-size:1rem; line-height:1.6; }
-.sheet-unmapped-task a { color:var(--ds-cobalt,#3458d4); font-size:.875rem; text-underline-offset:3px; }
+.sheet-unmapped-task a { color:var(--tok-acc-text,#B84F00); font-size:.875rem; text-underline-offset:3px; }
 @media (max-width:850px) {
  .plan-next-win { align-items:flex-start; flex-wrap:wrap; gap:14px; padding:18px 16px; }
  .plan-next-copy { flex-basis:100%; }

@@ -135,11 +135,11 @@ test('tokens: brand names map onto the new tokens and text colors stay readable'
  const value=name=>tokens.match(new RegExp('--tok-'+name+':(#[0-9a-f]{6})','i'))[1];
  const lum=hex=>hex.replace('#','').match(/../g).map(x=>parseInt(x,16)/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);
  const ratio=(a,b)=>{const [x,y]=[lum(a),lum(b)].sort((p,q)=>q-p);return(x+.05)/(y+.05);};
- for(const fg of ['ink','navy','muted','cobalt','cobalt-hover','success-text','pick-text','error'])for(const bg of ['surface','canvas','nav'])assert(ratio(value(fg),value(bg))>=4.5,fg+' on '+bg+' '+ratio(value(fg),value(bg)).toFixed(2));
- assert(ratio(value('cobalt-hover'),value('cobalt-soft'))>=4.5,'chip text on the soft blue');
+ for(const fg of ['ink','navy','muted','acc-text','success-text','pick-text','error'])for(const bg of ['surface','canvas','nav'])assert(ratio(value(fg),value(bg))>=4.5,fg+' on '+bg+' '+ratio(value(fg),value(bg)).toFixed(2));
+ assert(ratio(value('acc-text'),value('acc-soft'))>=4.5,'chip text on the soft accent');for(const bg of ['surface','canvas','nav'])assert(ratio(value('acc'),value(bg))>=3,'accent fills, rules and focus on '+bg);for(const fill of ['acc-btn','acc-btn-hover','acc-btn-active'])assert(ratio(value('on-acc'),value(fill))>=4.5,'white labels on '+fill);
  assert(ratio(value('control-border'),value('surface'))>=3,'form boundaries remain visible');
- assert.match(tokens,/color-scheme:light/);assert.match(tokens,/--tok-cobalt:#3458d4/);assert.match(tokens,/--tok-canvas:#f1f4f9/);assert.match(tokens,/--tok-nav:#e9eef7/);
- const metadata=JSON.parse(read('dist/brand-tokens.json'));for(const [name,actual] of [['ink',metadata.color.ink],['muted',metadata.color.muted],['canvas',metadata.color.canvas],['nav',metadata.color.navigation],['cobalt',metadata.brand.cobalt],['navy',metadata.brand.navy]])assert.equal(value(name),actual.toLowerCase(),name+' metadata matches rendered tokens');
+ assert.match(tokens,/color-scheme:light/);assert.match(tokens,/--tok-acc:#eb6600/);assert.match(tokens,/--tok-acc-text:#b84f00/);assert.match(tokens,/--tok-cobalt:#eb6600/);assert.match(tokens,/--tok-canvas:#f7f6f3/);assert.match(tokens,/--tok-nav:#ffffff/);assert.match(tokens,/font-family:"Geist";src:url\("\/fonts\/geist-latin\.woff2"\)/);
+ const metadata=JSON.parse(read('dist/brand-tokens.json'));for(const [name,actual] of [['ink',metadata.color.ink],['muted',metadata.color.muted],['canvas',metadata.color.canvas],['nav',metadata.color.navigation],['acc',metadata.brand.accent],['acc-text',metadata.brand.accentText],['navy',metadata.brand.navy]])assert.equal(value(name),actual.toLowerCase(),name+' metadata matches rendered tokens');
  for(const name of ['--ds-navy','--ds-cobalt','--ds-ink','--ds-muted','--ds-border','--ds-radius-control','--ds-radius-card'])assert.match(brand,new RegExp(name+':var\\(--tok-'),name+' maps onto a token');
  assert.match(tokens,/prefers-reduced-motion/);
 });

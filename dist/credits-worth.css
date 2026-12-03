@@ -4,32 +4,32 @@ body.credits-worth-page.ds-discovery-page .cw-heading{margin:0 0 20px;padding:0 
 body.credits-worth-page.ds-discovery-page .cw-heading::before{content:none}
 body.credits-worth-page.ds-discovery-page .cw-heading h1{color:var(--ds-navy,#192c43);font-size:clamp(2rem,2.8vw,2.5rem);font-weight:650;line-height:1.15;letter-spacing:-.035em}
 body.credits-worth-page.ds-discovery-page .cw-heading p{color:var(--ds-muted,#526174);max-width:62ch;font-size:1rem;line-height:1.6}
-body.credits-worth-page.ds-discovery-page .cw-heading .pf-plan-link{color:var(--ds-cobalt,#4054f4);font-size:.9375rem;text-decoration:underline;text-underline-offset:4px}
-.cw-proposal{margin:0 0 22px;padding:12px 14px;border:1px solid #cfe0f7;border-left:4px solid var(--ds-cobalt,#4054f4);border-radius:0 8px 8px 0;background:#f3f7ff;color:#2a4364;font-size:.9375rem;line-height:1.55}
+body.credits-worth-page.ds-discovery-page .cw-heading .pf-plan-link{color:var(--tok-acc-text,#B84F00);font-size:.9375rem;text-decoration:underline;text-underline-offset:4px}
+.cw-proposal{margin:0 0 22px;padding:12px 14px;border:1px solid #FFB27A;border-left:4px solid var(--ds-cobalt,#EB6600);border-radius:0 8px 8px 0;background:#f8f7f4;color:#2a4364;font-size:.9375rem;line-height:1.55}
 .cw-layout{display:grid;grid-template-columns:minmax(280px,360px) minmax(0,1fr);gap:24px;align-items:start}
 .cw-layout>*{min-width:0}
 .cw-courses{position:sticky;top:16px;background:#fff;border:1px solid #dfe6f1;border-radius:12px;padding:20px}
 .cw-section-head{display:flex;align-items:center;gap:10px}
 .cw-section-head h2,.cw-results-title{font-size:1.125rem;line-height:1.35;margin:0;color:#1c304e}
 .cw-results-title{margin-bottom:12px}
-.cw-pill{display:inline-block;min-width:26px;padding:2px 8px;border-radius:999px;background:#eef4ff;color:var(--ds-cobalt,#4054f4);font-size:.875rem;font-weight:600;text-align:center}
+.cw-pill{display:inline-block;min-width:26px;padding:2px 8px;border-radius:999px;background:#FFF0E3;color:var(--tok-acc-text,#B84F00);font-size:.875rem;font-weight:600;text-align:center}
 .cw-note,.cw-hint{font-size:.875rem;line-height:1.55;color:#5b7090;margin:10px 0 0}
 .cw-error{font-size:.875rem;color:#a33a3a;margin:6px 0 0;min-height:0}
 .cw-error:empty{display:none}
 .cw-error-box{padding:14px;border:1px solid #e8bebe;background:#fff6f6;border-radius:8px;color:#984242;font-size:.875rem;margin-bottom:12px}
 .cw-records{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
-.cw-record{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid #e3e9f3;border-radius:8px;background:#fbfcfe}
+.cw-record{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid #e3e9f3;border-radius:8px;background:#fdfcf9}
 .cw-record>div{min-width:0;display:flex;flex-direction:column;gap:3px}
 .cw-record strong{font-size:.9375rem;color:#233d61;overflow-wrap:anywhere}
 .cw-record-meta{font-size:.875rem;color:var(--ds-muted,#526174);overflow-wrap:anywhere}
-.cw-tag{align-self:flex-start;font-size:.875rem;line-height:1.5;padding:2px 7px;border-radius:4px;background:#eef4ff;color:#3d5f93}
+.cw-tag{align-self:flex-start;font-size:.875rem;line-height:1.5;padding:2px 7px;border-radius:4px;background:#FFF0E3;color:#3d5f93}
 .cw-tag-unsaved{background:#fff4e5;color:#8a4b0f}
 .cw-outcome{font-size:.875rem;line-height:1.45}
 .cw-outcome-match{color:#1f6b47}
 .cw-outcome-review{color:#8a4b0f}
 .cw-outcome-none{color:#5b6b82}
 .cw-outcome-pending{color:var(--ds-muted,#526174)}
-.cw-remove,.cw-edit{align-self:flex-start;min-height:44px;min-width:44px;padding:8px 10px;border:1px solid #d1ddf0;border-radius:6px;background:#fff;color:var(--ds-cobalt,#4054f4);font-size:.875rem;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.cw-remove,.cw-edit{align-self:flex-start;min-height:44px;min-width:44px;padding:8px 10px;border:1px solid #FFB27A;border-radius:6px;background:#fff;color:var(--tok-acc-text,#B84F00);font-size:.875rem;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
 .cw-courses-empty p{font-size:.875rem;color:#5b7090;line-height:1.55;margin:12px 0 0}
 .cw-save-bar{margin-top:14px;padding:12px;border-radius:8px;background:#fffaf2;border:1px solid #f0d8b5}
 .cw-save-bar p{margin:0 0 10px;font-size:.875rem;color:#5c3a12;line-height:1.5}
@@ -49,7 +49,7 @@ body.credits-worth-page.ds-discovery-page .cw-heading .pf-plan-link{color:var(--
 .cw-check{grid-column:1/-1;min-height:44px}
 .cw-check input{width:20px;height:20px}
 .cw-progress-wrap{display:flex;align-items:center;gap:12px;margin-top:14px;font-size:.875rem;color:#5b7090}
-.cw-progress-wrap progress{flex:1;max-width:280px;height:8px;accent-color:var(--ds-cobalt,#4054f4)}
+.cw-progress-wrap progress{flex:1;max-width:280px;height:8px;accent-color:var(--ds-cobalt,#EB6600)}
 .cw-empty,.cw-nomatch{padding:22px;border:1px dashed #c9d6ea;border-radius:11px;background:#fff;margin-bottom:12px}
 .cw-nomatch{border-style:solid;border-color:#f0d8b5;background:#fffaf2}
 .cw-empty h3,.cw-nomatch h3{margin:0 0 8px;font-size:1.0625rem;color:#233d61}
@@ -65,14 +65,14 @@ body.credits-worth-page .cw-card .pf-badge{font-size:.875rem;line-height:1.5}
 .cw-bar{display:flex;height:10px;border-radius:999px;overflow:hidden;background:#eef2f8;gap:2px}
 .cw-bar span{min-width:3px}
 .cw-bar-fill{background:#2f9e6a}
-.cw-bar-outside{background:#9db8f0}
+.cw-bar-outside{background:#FFB27A}
 .cw-bar-university{background:#c7cfdc}
 .cw-bar-open{background:repeating-linear-gradient(45deg,#e4e9f1 0 4px,#fff 4px 8px)}
 .cw-left{margin:8px 0 0;font-size:.875rem;color:#4f6584;line-height:1.5}
 .cw-left-label{font-weight:600}
 .cw-none-line{margin:10px 0 0;font-size:.875rem;color:var(--ds-muted,#526174)}
 .cw-matched,.cw-questions{margin-top:10px;font-size:.875rem;color:#3f5675}
-.cw-matched>summary,.cw-questions>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--ds-cobalt,#4054f4)}
+.cw-matched>summary,.cw-questions>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--tok-acc-text,#B84F00)}
 .cw-matched ul,.cw-questions ul{margin:4px 0 0;padding-left:18px;line-height:1.55}
 .cw-matched li{overflow-wrap:anywhere}
 .cw-matched li span{color:var(--ds-muted,#526174)}
@@ -102,6 +102,6 @@ body.credits-worth-page .cw-card .pf-badge{font-size:.875rem;line-height:1.5}
 @media (prefers-reduced-motion:reduce){
  .credits-worth-page *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
 }
-.cw-from-guided{margin:0 0 14px;padding:10px 14px;border-radius:7px;background:#f4f8fd;font-size:15px}
+.cw-from-guided{margin:0 0 14px;padding:10px 14px;border-radius:7px;background:#f9f8f5;font-size:15px}
 .cw-from-guided a{font-weight:600;margin-right:6px}
 .cw-courses-empty:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:10px}.cw-courses-empty p{flex-basis:100%}.cw-courses-empty .pf-button{margin-top:2px;min-height:48px}.cw-empty .pf-button{margin:8px 4px 0}

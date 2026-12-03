@@ -1,25 +1,32 @@
 {
   "brand": {
-    "navy": "#192840",
-    "cobalt": "#3458D4"
+    "navy": "#13213D",
+    "accent": "#EB6600",
+    "accentText": "#B84F00"
   },
   "color": {
-    "ink": "#192840",
+    "ink": "#0B1220",
     "muted": "#4E5E74",
     "surface": "#FFFFFF",
-    "canvas": "#F1F4F9",
-    "softBlue": "#EDF1FF",
+    "canvas": "#F7F6F3",
     "border": "#D9E1EC",
     "borderSoft": "#E3E9F1",
     "controlBorder": "#7B899B",
-    "cobaltHover": "#2846B1",
     "success": "#166534",
     "successMarker": "#22C55E",
     "pickMarker": "#F59E0B",
     "warning": "#92400E",
     "error": "#B42318",
-    "navigation": "#E9EEF7",
-    "hero": "#EDF2FF"
+    "navigation": "#FFFFFF",
+    "hero": "#F7F6F3",
+    "accentSoft": "#FFF0E3",
+    "accentTint": "#FFB27A",
+    "accentHover": "#A83F00",
+    "accentButton": "#C84A00",
+    "accentButtonHover": "#A83F00",
+    "accentButtonActive": "#8F3500",
+    "onButton": "#FFFFFF",
+    "onAccent": "#FFFFFF"
   },
   "spacingPx": [
     4,
@@ -46,7 +53,8 @@
     "gutterDesktopPx": 32
   },
   "typography": {
-    "recommendedFamily": "Inter",
+    "recommendedFamily": "Geist",
+    "monoFamily": "Geist Mono",
     "fallback": "system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif",
     "bodyPx": 16,
     "bodyLineHeight": 1.55,

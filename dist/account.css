@@ -10,9 +10,9 @@
 .account-heading-row > button { flex: 0 0 auto; }
 .account-loading { width: calc(100% - 48px); max-width: 680px; margin: 70px auto; color: var(--portal-muted); }
 #account-status:empty { display: none; }
-#account-status:not(:empty), #account-error { width: calc(100% - 48px); max-width: 1040px; margin: 24px auto 0; padding: 14px 18px; border-radius: 9px; border: 1px solid #dbe6fa; background: var(--portal-soft); color: #365b91; font-size: 14px; line-height: 1.65; }
+#account-status:not(:empty), #account-error { width: calc(100% - 48px); max-width: 1040px; margin: 24px auto 0; padding: 14px 18px; border-radius: 9px; border: 1px solid #F5D5BC; background: var(--portal-soft); color: #B84F00; font-size: 14px; line-height: 1.65; }
 #account-error { border-color: #f0c9c3; background: #fff9f8; color: #942b21; }
-.account-tabs { display: flex; gap: 8px; padding: 5px; margin-bottom: 24px; border-radius: 10px; background: #f3f6fb; }
+.account-tabs { display: flex; gap: 8px; padding: 5px; margin-bottom: 24px; border-radius: 10px; background: #f7f6f3; }
 .account-tabs button { flex: 1; min-height: 44px; padding: 10px 18px; border: 0; border-radius: 7px; background: transparent; color: var(--portal-muted); font-size: 14px; font-weight: 600; }
 .account-tabs button[aria-pressed="true"] { background: #fff; color: var(--portal-ink); box-shadow: 0 1px 4px rgb(20 33 58 / 8%); }
 .account-auth form { margin: 25px 0; }
@@ -37,7 +37,7 @@
 .account-plan p { margin-bottom: 8px; color: var(--portal-muted); font-size:14px; line-height: 1.65; overflow-wrap: anywhere; }
 .account-plan .portal-actions { margin-top: 16px; gap: 8px; }
 .account-plan .portal-primary, .account-plan .portal-secondary { min-height: 44px; padding: 9px 15px; font-size:14px; }
-.account-text-button { min-height: 44px; padding: 8px 0; border: 0; background: transparent; color: var(--portal-blue); font-size:14px; text-align: left; }
+.account-text-button { min-height: 44px; padding: 8px 0; border: 0; background: transparent; color: var(--tok-acc-text,#B84F00); font-size:14px; text-align: left; }
 .account-text-button:hover { text-decoration: underline; text-underline-offset: 4px; }
 .account-consent { display: flex; gap: 10px; align-items: flex-start; margin: 22px 0; color: #4f5f76; font-size:14px; line-height: 1.7; }
 .account-consent input { width: 20px; height: 20px; flex-shrink: 0; margin: 2px 0 0; accent-color: var(--portal-blue); }
@@ -45,7 +45,7 @@
 .account-inline-confirm p { margin-bottom: 14px; color: #705d3c; font-size:14px; line-height: 1.7; }
 .account-inline-confirm .portal-actions { margin-top: 15px; }
 .account-danger { color: #a53228; }
-.account-current { display: inline-flex; margin: 0 0 8px; padding: 3px 8px; border-radius: 5px; background: var(--portal-soft); color: var(--portal-blue); font-size:14px; font-weight: 600; }
+.account-current { display: inline-flex; margin: 0 0 8px; padding: 3px 8px; border-radius: 5px; background: var(--portal-soft); color: var(--tok-acc-text,#B84F00); font-size:14px; font-weight: 600; }
 .account-settings { margin-top: 32px; border-top: 1px solid var(--portal-line); }
 .account-settings > summary { padding: 20px 0; color: var(--portal-muted); font-size: 14px; cursor: pointer; }
 .account-settings .portal-links { margin-top: 12px; }

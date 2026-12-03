@@ -16,10 +16,10 @@
 .doctoral-fact{display:grid;grid-template-columns:minmax(8.5rem,11rem) 1fr;gap:1rem;padding:.7rem 0;border-bottom:1px solid var(--ds-border,#e2e8f0)}
 .doctoral-fact dt{font-weight:650}
 .doctoral-fact dd{margin:0}
-.doctoral-state{display:inline-block;margin-left:.5rem;padding:.05rem .5rem;border-radius:999px;font-size:.78rem;background:var(--ds-soft-blue,#eef2ff);color:var(--ds-ink,#1a202c);white-space:nowrap}
+.doctoral-state{display:inline-block;margin-left:.5rem;padding:.05rem .5rem;border-radius:999px;font-size:.78rem;background:var(--ds-soft-blue,#FFF0E3);color:var(--ds-ink,#1a202c);white-space:nowrap}
 .doctoral-state--conflict,.doctoral-state--not-found,.doctoral-state--not-researched{background:#fff8e6}
 .doctoral-quote{margin-top:.35rem;font-size:.9rem}
-.doctoral-quote summary{cursor:pointer;color:var(--ds-cobalt,#3458d4)}
+.doctoral-quote summary{cursor:pointer;color:var(--tok-acc-text,#B84F00)}
 .doctoral-quote ul{margin:.4rem 0 0;padding-left:1rem}
 .doctoral-quote q{display:block;font-style:italic;margin-bottom:.15rem}
 .doctoral-sources small{display:block;color:var(--ds-muted,#4a5568)}
@@ -32,12 +32,12 @@
 .doctoral-card dd{margin:0;text-align:right;font-weight:600}
 .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (max-width:560px){.doctoral-col-detail{display:none}.doctoral-table td{white-space:nowrap}.doctoral-fact{grid-template-columns:1fr;gap:.2rem}.doctoral-state{margin-left:0;margin-top:.3rem}}
-.doctoral-row-default{background:var(--ds-soft-blue,#eef2ff)}
+.doctoral-row-default{background:var(--ds-soft-blue,#FFF0E3)}
 .doctoral-table td{white-space:nowrap}
 .doctoral-table th .doctoral-pace-note{font-size:.85rem;margin-top:.15rem;white-space:normal;max-width:34rem}
 .doctoral-table td .doctoral-cap-total{font-weight:400;font-size:.82rem;color:var(--ds-muted,#4a5568)}
 
 /* One primary action (Compare doctorates) with the school's page as a secondary link. */
 .doctoral-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px}
-.doctoral-official{display:inline-flex;align-items:center;gap:4px;min-height:44px;font-weight:600;color:var(--blue,#3458d4);text-underline-offset:3px}
+.doctoral-official{display:inline-flex;align-items:center;gap:4px;min-height:44px;font-weight:600;color:var(--tok-acc-text,#B84F00);text-underline-offset:3px}
 .breadcrumbs [aria-current="page"]{color:#4f6380}

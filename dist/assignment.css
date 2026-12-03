@@ -1,10 +1,10 @@
 /* Assignment stepper: one column, one primary action per step. */
 .assignment-page{font-family:var(--tok-font,system-ui,sans-serif);color:var(--tok-ink,#192840);background:var(--tok-canvas,#f1f4f9);line-height:1.55}
 .assignment-page *{box-sizing:border-box}
-.assignment-page>.skip-link{position:absolute;top:8px;left:16px;z-index:10000;transform:translateY(-200%);padding:12px 16px;border:2px solid var(--tok-cobalt,#3458d4);border-radius:8px;background:#fff;color:var(--tok-ink,#192840)}
+.assignment-page>.skip-link{position:absolute;top:8px;left:16px;z-index:10000;transform:translateY(-200%);padding:12px 16px;border:2px solid var(--tok-cobalt,#EB6600);border-radius:8px;background:#fff;color:var(--tok-ink,#192840)}
 .assignment-page>.skip-link:focus{transform:none}
 .assignment-main{max-width:680px;margin:0 auto;padding:24px 20px 96px}
-.assignment-back{display:inline-block;margin:0 0 12px;color:var(--tok-cobalt,#3458d4);font-size:.9375rem;text-decoration:none}
+.assignment-back{display:inline-block;margin:0 0 12px;color:var(--tok-acc-text,#B84F00);font-size:.9375rem;text-decoration:none}
 .assignment-back:hover{text-decoration:underline}
 .assignment-course{margin:0;color:var(--tok-muted,#5b6b82);font-size:.9375rem}
 .assignment-header h1{margin:2px 0 16px;font-size:1.625rem;letter-spacing:-.02em;line-height:1.2;overflow-wrap:anywhere}
@@ -20,8 +20,8 @@
 .assignment-small{font-size:.875rem;color:var(--tok-muted,#5b6b82)}
 .assignment-steps ol{display:grid;grid-template-columns:repeat(var(--steps,4),minmax(0,1fr));gap:6px;margin:0 0 16px;padding:0;list-style:none;counter-reset:step}
 .assignment-steps button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-height:52px;padding:8px 10px;border:1px solid var(--tok-border,#d9e1ec);border-radius:10px;background:#fff;color:inherit;font:inherit;font-size:.875rem;text-align:left;cursor:pointer}
-.assignment-steps button:hover{border-color:var(--tok-cobalt,#3458d4)}
-.assignment-steps button[aria-current="step"]{border-color:var(--tok-cobalt,#3458d4);box-shadow:inset 0 0 0 1px var(--tok-cobalt,#3458d4);background:#f4f7ff}
+.assignment-steps button:hover{border-color:var(--tok-cobalt,#EB6600)}
+.assignment-steps button[aria-current="step"]{border-color:var(--tok-cobalt,#EB6600);box-shadow:inset 0 0 0 1px var(--tok-cobalt,#EB6600);background:#f8f7f4}
 .assignment-step-number{font-size:.75rem;font-weight:700;color:var(--tok-muted,#5b6b82)}
 .assignment-step-label{font-weight:650;line-height:1.25}
 .assignment-steps .is-done .assignment-step-number::after{content:" ✓";color:#2f8f5b}
@@ -34,21 +34,21 @@
 .assignment-more[open] summary{margin-bottom:6px}
 .assignment-more pre{white-space:pre-wrap;font:inherit;font-size:.9375rem;margin:0;max-height:320px;overflow:auto}
 .assignment-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:18px}
-.assignment-link{padding:0;border:0;background:none;color:var(--tok-cobalt,#3458d4);font:inherit;font-size:.9375rem;text-decoration:underline;cursor:pointer}
+.assignment-link{padding:0;border:0;background:none;color:var(--tok-acc-text,#B84F00);font:inherit;font-size:.9375rem;text-decoration:underline;cursor:pointer}
 .assignment-working{display:flex;align-items:center;gap:10px}
-.assignment-working::before{content:"";width:18px;height:18px;border:2px solid var(--tok-border,#d9e1ec);border-top-color:var(--tok-cobalt,#3458d4);border-radius:50%;animation:assignment-spin 1s linear infinite}
+.assignment-working::before{content:"";width:18px;height:18px;border:2px solid var(--tok-border,#d9e1ec);border-top-color:var(--tok-cobalt,#EB6600);border-radius:50%;animation:assignment-spin 1s linear infinite}
 @keyframes assignment-spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.assignment-working::before{animation:none}}
 .assignment-label{display:block;font-weight:650;margin:14px 0 6px}
 .assignment-notes{display:block;box-sizing:border-box;width:100%;min-height:9rem;padding:10px 12px;border:1px solid var(--tok-border,#d9e1ec);border-radius:10px;font:inherit;font-size:1rem;line-height:1.45;resize:vertical}
-.assignment-notes:focus{outline:2px solid var(--tok-cobalt,#3458d4);outline-offset:1px}
+.assignment-notes:focus{outline:2px solid var(--tok-cobalt,#EB6600);outline-offset:1px}
 .assignment-outline{margin:8px 0 0;padding-left:1.4rem}
 .assignment-outline>li{margin:0 0 12px}
 .assignment-outline h3{margin:0 0 4px;font-size:1rem}
 .assignment-outline ul{margin:0;padding-left:1.1rem}
 .assignment-gap{margin:6px 0 0;padding:6px 10px;border-left:3px solid #c98a12;background:#fff7e6;border-radius:0 8px 8px 0;font-size:.9375rem}
 .assignment-draft{display:block;box-sizing:border-box;width:100%;min-height:22rem;margin-top:8px;padding:12px 14px;border:1px solid var(--tok-border,#d9e1ec);border-radius:10px;font:inherit;font-size:1rem;line-height:1.6;resize:vertical}
-.assignment-draft:focus{outline:2px solid var(--tok-cobalt,#3458d4);outline-offset:1px}
+.assignment-draft:focus{outline:2px solid var(--tok-cobalt,#EB6600);outline-offset:1px}
 .assignment-draft-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;margin:6px 0 0;font-size:.875rem;color:var(--tok-muted,#5b6b82)}
 .assignment-version-list{margin:0;padding-left:1.1rem}
 .assignment-version-list li{margin:0 0 6px;font-size:.9375rem}
@@ -64,13 +64,13 @@
 .assignment-choice{display:grid;gap:8px;margin:14px 0 0;padding:0;border:0}
 .assignment-choice legend{font-weight:650;margin-bottom:6px;padding:0}
 .assignment-choice label{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 12px;border:1px solid var(--tok-border,#d9e1ec);border-radius:10px;cursor:pointer}
-.assignment-choice label:has(input:checked){border-color:var(--tok-cobalt,#3458d4);background:#f3f6ff}
+.assignment-choice label:has(input:checked){border-color:var(--tok-cobalt,#EB6600);background:#f7f6f3}
 .assignment-problem-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .assignment-tag{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--tok-canvas,#f1f4f9);font-size:.8125rem;font-weight:650}
 .assignment-problem{white-space:pre-wrap;margin:10px 0;padding:10px 12px;border-radius:10px;background:var(--tok-canvas,#f6f8fb)}
 .assignment-photo{display:block;max-width:100%;max-height:320px;margin:10px 0;border-radius:10px}
 .assignment-help-list{list-style:none;margin:10px 0 0;padding:0!important}
-.assignment-help{display:grid;gap:4px;margin:0 0 10px;padding:10px 12px;border-radius:10px;border-left:4px solid var(--tok-cobalt,#3458d4);background:#f6f8ff}
+.assignment-help{display:grid;gap:4px;margin:0 0 10px;padding:10px 12px;border-radius:10px;border-left:4px solid var(--tok-cobalt,#EB6600);background:#f9f8f5}
 .assignment-help ol{margin:4px 0;padding-left:1.2rem}
 .assignment-help p{margin:0}
 .assignment-help-correct{border-left-color:#2f8f5b;background:#f1faf4}

@@ -1,6 +1,6 @@
 /* Workspace content primitives. app-shell.css owns navigation; page families own task layouts and dialogs. */
 body.dp-app-shell [hidden] { display:none!important; }
-body.dp-app-shell :is(a,button,input,select,textarea,summary):focus-visible { outline:3px solid var(--ds-cobalt,#3458d4); outline-offset:3px; }
+body.dp-app-shell :is(a,button,input,select,textarea,summary):focus-visible { outline:3px solid var(--ds-cobalt,#EB6600); outline-offset:3px; }
 
 /* Comfortable, familiar controls. The complete degree worksheet retains its own row and progress controls. */
 body.dp-app-shell:not(.course-plan-page) :is(button,input,select,textarea) { font-family:inherit; }
@@ -17,7 +17,7 @@ body.dp-app-shell:not(.course-plan-page) :is(input,select,textarea):not([type="c
 }
 body.dp-app-shell:not(.course-plan-page) :is(input,textarea)::placeholder { color:var(--ds-muted,#4e5e74); opacity:1; }
 body.dp-app-shell:not(.course-plan-page) :is(input,select,textarea):disabled { color:var(--ds-muted,#4e5e74); background-color:var(--ds-canvas,#f1f4f9); }
-body.dp-app-shell:not(.course-plan-page) :is(input[type="checkbox"],input[type="radio"]) { accent-color:var(--ds-cobalt,#3458d4); }
+body.dp-app-shell:not(.course-plan-page) :is(input[type="checkbox"],input[type="radio"]) { accent-color:var(--ds-cobalt,#EB6600); }
 
 /* The policy library keeps its full researched content in a readable workspace. */
 body.dp-app-shell.dp-explore-page main { max-width:1480px; min-width:0; margin:0 auto; padding:32px 32px 44px; }
@@ -33,11 +33,11 @@ body.dp-app-shell.dp-explore-page .cards { gap:18px; }
 body.dp-app-shell.dp-explore-page .card { padding:24px; border-color:var(--ds-border,#d9e1ec); border-radius:var(--ds-radius-card,12px); background:var(--ds-surface,#fff); box-shadow:none; }
 body.dp-app-shell.dp-explore-page .card h3 { color:var(--ds-ink,#192840); font-size:1.25rem; line-height:1.35; letter-spacing:-.02em; }
 body.dp-app-shell.dp-explore-page .card p { color:var(--ds-muted,#4e5e74); font-size:1rem; line-height:1.55; }
-body.dp-app-shell.dp-explore-page .card .monogram { color:var(--ds-cobalt,#3458d4); background:var(--ds-soft-blue,#edf1ff); }
-body.dp-app-shell.dp-explore-page .card .ceiling { color:var(--ds-cobalt,#3458d4); font-size:2rem; font-weight:650; letter-spacing:-.035em; font-variant-numeric:tabular-nums; }
+body.dp-app-shell.dp-explore-page .card .monogram { color:var(--tok-acc-text,#B84F00); background:var(--ds-soft-blue,#FFF0E3); }
+body.dp-app-shell.dp-explore-page .card .ceiling { color:var(--tok-acc-text,#B84F00); font-size:2rem; font-weight:650; letter-spacing:-.035em; font-variant-numeric:tabular-nums; }
 body.dp-app-shell.dp-explore-page .card :is(small,.label,.card-bottom) { color:var(--ds-muted,#4e5e74); font-size:.875rem; line-height:1.5; }
-body.dp-app-shell.dp-explore-page .card-bottom button { min-height:44px; padding-block:10px; color:var(--ds-cobalt,#3458d4); font-size:.875rem; text-decoration:underline; text-underline-offset:4px; }
-body.dp-app-shell.dp-explore-page .bar span { background:var(--ds-cobalt,#3458d4); }
+body.dp-app-shell.dp-explore-page .card-bottom button { min-height:44px; padding-block:10px; color:var(--tok-acc-text,#B84F00); font-size:.875rem; text-decoration:underline; text-underline-offset:4px; }
+body.dp-app-shell.dp-explore-page .bar span { background:var(--ds-cobalt,#EB6600); }
 body.dp-app-shell.dp-explore-page :is(.note,.resources) { color:var(--ds-muted,#4e5e74); font-size:.875rem; line-height:1.6; }
 body.dp-app-shell.dp-explore-page #learn { margin-top:32px; padding-top:24px; border-top:1px solid var(--ds-border,#d9e1ec); }
 body.dp-app-shell.dp-explore-page .resources { margin:0; border-color:var(--ds-border,#d9e1ec); }

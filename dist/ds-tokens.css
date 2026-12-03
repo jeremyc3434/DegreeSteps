@@ -1,10 +1,16 @@
-/* DegreeSteps light design system. brand.css maps semantic --ds-* names onto these values. */
+/* DegreeSteps light design system (Rise). brand.css maps semantic --ds-* names onto these values. */
+@font-face{font-family:"Geist";src:url("/fonts/geist-latin.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Geist Mono";src:url("/fonts/geist-mono-latin.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root {
   color-scheme:light;
   /* Color */
-  --tok-cobalt:#3458d4; --tok-cobalt-hover:#2846b1; --tok-cobalt-soft:#edf1ff;
-  --tok-ink:#192840; --tok-navy:#192840; --tok-muted:#4e5e74;
-  --tok-surface:#ffffff; --tok-canvas:#f1f4f9; --tok-nav:#e9eef7; --tok-hero:#edf2ff;
+  /* One accent. Marks, rules, bars and the logo use --tok-acc (3.26:1 on white; never carries text). Buttons: white labels (600) on --tok-acc-btn #c84a00 (4.73:1), hover #a83f00 (6.22:1), active #8f3500;
+     text in the accent family uses --tok-acc-text (5.05:1 on white, 4.53:1 on the soft tint). White text goes only on the button orange, never on --tok-acc. */
+  --tok-acc:#eb6600; --tok-acc-hover:#a83f00; --tok-acc-btn:#c84a00; --tok-acc-btn-hover:#a83f00; --tok-acc-btn-active:#8f3500; --tok-acc-text:#b84f00; --tok-acc-2:#ffb27a; --tok-acc-soft:#fff0e3; --tok-on-acc:#ffffff;
+  /* Legacy names kept so existing rules follow the accent. */
+  --tok-cobalt:#eb6600; --tok-cobalt-hover:#a83f00; --tok-cobalt-soft:#fff0e3;
+  --tok-ink:#0b1220; --tok-navy:#13213d; --tok-muted:#4e5e74; --tok-slate:#c9d3e6;
+  --tok-surface:#ffffff; --tok-canvas:#f7f6f3; --tok-nav:#ffffff; --tok-hero:#f7f6f3;
   --tok-border:#d9e1ec; --tok-border-soft:#e3e9f1; --tok-control-border:#7b899b;
   /* Status: the bright hues are markers only; text uses the dark shade of each family. */
   --tok-success:#22c55e; --tok-success-text:#166534; --tok-success-soft:#eaf8ef;
@@ -12,7 +18,8 @@
   --tok-school:#5b6b83;
   --tok-error:#b42318; --tok-warning:#92400e;
   /* Type */
-  --tok-font:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --tok-font:"Geist",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --tok-font-mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   --tok-text-h1:clamp(2.25rem,1.9rem + 1vw,2.5rem); /* 36 to 40 */
   --tok-text-h2:1.625rem; /* 26 */
   --tok-text-h3:1.1875rem; /* 19 */
@@ -28,7 +35,7 @@
   --tok-shadow-panel:0 20px 48px rgb(25 40 64 / 16%);
   /* Interaction */
   --tok-target:44px;
-  --tok-focus-ring:0 0 0 3px #fff,0 0 0 6px var(--tok-cobalt);
+  --tok-focus-ring:0 0 0 3px #fff,0 0 0 6px var(--tok-acc-btn);
   --tok-duration-fast:120ms; --tok-duration-normal:180ms;
   --tok-content-width:1200px;
 }
