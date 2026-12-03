@@ -1804,6 +1804,51 @@ export const D1_SNAPSHOT_TABLES = Object.freeze([
     ]
   },
   {
+    "name": "learning_reminders",
+    "columns": [
+      {
+        "name": "user_id",
+        "type": "text"
+      },
+      {
+        "name": "email",
+        "type": "text"
+      },
+      {
+        "name": "opt_in",
+        "type": "integer"
+      },
+      {
+        "name": "weekday",
+        "type": "integer"
+      },
+      {
+        "name": "local_hour",
+        "type": "integer"
+      },
+      {
+        "name": "timezone",
+        "type": "text"
+      },
+      {
+        "name": "digest_json",
+        "type": "text"
+      },
+      {
+        "name": "digest_updated_at",
+        "type": "integer"
+      },
+      {
+        "name": "last_sent_week",
+        "type": "text"
+      },
+      {
+        "name": "unsubscribe_token_hash",
+        "type": "text"
+      }
+    ]
+  },
+  {
     "name": "owner_content_records",
     "columns": [
       {
@@ -3115,6 +3160,18 @@ export const D1_SNAPSHOT_SCHEMA = Object.freeze([
   },
   {
     "type": "index",
+    "name": "learning_reminders_due",
+    "tbl_name": "learning_reminders",
+    "sql": "CREATE INDEX `learning_reminders_due` ON `learning_reminders` (`opt_in`,`weekday`)"
+  },
+  {
+    "type": "index",
+    "name": "learning_reminders_unsubscribe",
+    "tbl_name": "learning_reminders",
+    "sql": "CREATE UNIQUE INDEX `learning_reminders_unsubscribe` ON `learning_reminders` (`unsubscribe_token_hash`)"
+  },
+  {
+    "type": "index",
     "name": "learning_run_day",
     "tbl_name": "learning_billing_runs",
     "sql": "CREATE INDEX `learning_run_day` ON `learning_billing_runs` (`day`,`status`)"
@@ -3597,6 +3654,12 @@ export const D1_SNAPSHOT_SCHEMA = Object.freeze([
     "type": "index",
     "name": "sqlite_autoindex_learning_billing_user_days_1",
     "tbl_name": "learning_billing_user_days",
+    "sql": null
+  },
+  {
+    "type": "index",
+    "name": "sqlite_autoindex_learning_reminders_1",
+    "tbl_name": "learning_reminders",
     "sql": null
   },
   {
@@ -4084,6 +4147,12 @@ export const D1_SNAPSHOT_SCHEMA = Object.freeze([
     "name": "learning_billing_user_days",
     "tbl_name": "learning_billing_user_days",
     "sql": "CREATE TABLE `learning_billing_user_days` (\n\t`user_id` text NOT NULL,\n\t`day` text NOT NULL,\n\t`actual_micro_usd` integer DEFAULT 0 NOT NULL,\n\t`reserved_micro_usd` integer DEFAULT 0 NOT NULL,\n\t`calls` integer DEFAULT 0 NOT NULL,\n\tPRIMARY KEY(`user_id`, `day`),\n\tCONSTRAINT \"learning_user_day_spend\" CHECK(\"learning_billing_user_days\".\"actual_micro_usd\">=0 AND \"learning_billing_user_days\".\"reserved_micro_usd\">=0 AND \"learning_billing_user_days\".\"calls\">=0)\n)"
+  },
+  {
+    "type": "table",
+    "name": "learning_reminders",
+    "tbl_name": "learning_reminders",
+    "sql": "CREATE TABLE `learning_reminders` (\n\t`user_id` text PRIMARY KEY NOT NULL,\n\t`email` text NOT NULL,\n\t`opt_in` integer DEFAULT 0 NOT NULL,\n\t`weekday` integer DEFAULT 1 NOT NULL,\n\t`local_hour` integer DEFAULT 9 NOT NULL,\n\t`timezone` text NOT NULL,\n\t`digest_json` text,\n\t`digest_updated_at` integer,\n\t`last_sent_week` text,\n\t`unsubscribe_token_hash` text,\n\tCONSTRAINT \"learning_reminders_opt_in\" CHECK(\"learning_reminders\".\"opt_in\" IN (0,1)),\n\tCONSTRAINT \"learning_reminders_schedule\" CHECK(\"learning_reminders\".\"weekday\" BETWEEN 0 AND 6 AND \"learning_reminders\".\"local_hour\" BETWEEN 0 AND 23),\n\tCONSTRAINT \"learning_reminders_timezone\" CHECK(length(\"learning_reminders\".\"timezone\") BETWEEN 1 AND 64),\n\tCONSTRAINT \"learning_reminders_email\" CHECK(length(\"learning_reminders\".\"email\") BETWEEN 3 AND 320),\n\tCONSTRAINT \"learning_reminders_digest\" CHECK(\"learning_reminders\".\"digest_json\" IS NULL OR (json_valid(\"learning_reminders\".\"digest_json\") AND length(\"learning_reminders\".\"digest_json\")<=1000)),\n\tCONSTRAINT \"learning_reminders_week\" CHECK(\"learning_reminders\".\"last_sent_week\" IS NULL OR length(\"learning_reminders\".\"last_sent_week\") BETWEEN 7 AND 10),\n\tCONSTRAINT \"learning_reminders_token\" CHECK(\"learning_reminders\".\"unsubscribe_token_hash\" IS NULL OR length(\"learning_reminders\".\"unsubscribe_token_hash\")=64)\n)"
   },
   {
     "type": "table",
