@@ -1,0 +1,2311 @@
+{
+  "kind": "pathway-kit-program",
+  "version": 1,
+  "slug": "bs-health-care-administration-policy-campus",
+  "modelId": "curriculum-asu-bs-health-care-administration-policy-campus",
+  "routeIds": [
+    "asu-bs-health-care-administration-policy-campus"
+  ],
+  "title": "Bachelor of Science in Health Care Administration and Policy (Downtown Phoenix campus)",
+  "level": "bachelor",
+  "catalog": "ASU 2026-2027 curriculum checksheet (NHHCDBS)",
+  "totalCredits": 120,
+  "review": {
+    "status": "reviewed",
+    "reviewer": "Grok Bot (research round 3, on-campus)",
+    "reviewedOn": "2026-12-03"
+  },
+  "policies": {
+    "oneAwardPerSourceCourse": {
+      "value": true,
+      "basis": "ASU does not give exam credit that duplicates credit already earned or accepted, so each exam in this plan counts for one requirement.",
+      "sourceIds": [
+        "asu-catalog-credit-by-exam"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-catalog-credit-by-exam",
+          "text": "CLEP examination credit is not given if it duplicates credit previously earned by the student at the university or accepted by the university for work done elsewhere."
+        }
+      ]
+    }
+  },
+  "quotes": [
+    {
+      "sourceId": "asu-checksheet-2026-nhhcdbs",
+      "text": "Health Care Administration and Policy, BS"
+    },
+    {
+      "sourceId": "asu-checksheet-2026-nhhcdbs",
+      "text": "Plan Code: NHHCDBS"
+    },
+    {
+      "sourceId": "asu-checksheet-2026-nhhcdbs",
+      "text": "Catalog Year: 2026 - 2027"
+    },
+    {
+      "sourceId": "asu-checksheet-2026-nhhcdbs",
+      "text": "120 minimum credit hours"
+    },
+    {
+      "sourceId": "asu-checksheet-2026-nhhcdbs",
+      "text": "All ASU graduate and undergraduate academic programs are fully accredited by the Higher Learning Commission"
+    },
+    {
+      "sourceId": "asu-catalog-undergraduate-requirements",
+      "text": "Students must have completed a minimum of 120 credit hours to graduate with a baccalaureate degree; at least 45 credit hours must be in upper-division courses."
+    },
+    {
+      "sourceId": "asu-catalog-general-studies-gold",
+      "text": "All students enrolled in a baccalaureate or associate degree program must successfully complete a minimum of 35 credit hours of approved general studies courses."
+    },
+    {
+      "sourceId": "asu-catalog-general-studies-gold",
+      "text": "A well-planned program should enable a student to concurrently satisfy requirements at the university, college or school levels, and within their major."
+    },
+    {
+      "sourceId": "asu-catalog-transfer-credit",
+      "text": "The applicability of a specific transfer course toward an ASU degree program depends on the requirements of the department, division, college or school in which the student is enrolled at ASU."
+    },
+    {
+      "sourceId": "asu-catalog-transfer-credit",
+      "text": "The ASU college of a student's major determines how transfer courses fulfill the degree requirements of the ASU major."
+    },
+    {
+      "sourceId": "asu-catalog-general-studies-gold",
+      "text": "students must complete, per university graduation requirements , ENG 101 and ENG 102, or ENG 105 with a grade of \"C\" (2.00) or higher"
+    },
+    {
+      "sourceId": "asu-online-page-nhhcdbs",
+      "text": "Total credit hours: 120"
+    },
+    {
+      "sourceId": "asu-degree-page-nhhcdbs",
+      "text": "Locations Downtown Phoenix (opens in new window) , Online (opens in new window)"
+    },
+    {
+      "sourceId": "asu-fall-2026-campus-nonresident-tuition",
+      "text": "Non-Resident Undergraduate Tuition $1,488 $2,976 $4,464 $5,952 $7,440 $8,928 $10,416 $11,904 $13,392 $14,880 $16,368 $17,858"
+    },
+    {
+      "sourceId": "asu-wue-2026",
+      "text": "Beginning with students admitted for fall 2026, ASU will no longer participate in the WUE program."
+    },
+    {
+      "sourceId": "asu-yourtuition-2026-27",
+      "text": "For nonresident students enrolled in an on-campus undergraduate degree program at ASU’s Downtown Phoenix, Polytechnic, Tempe or West Valley campus, base tuition will be $35,715."
+    }
+  ],
+  "modelFields": {
+    "catalogYear": "2026-2027",
+    "catalogIdentity": {
+      "kind": "reviewed-current-catalog",
+      "label": "ASU 2026-2027 curriculum checksheet: Health Care Administration and Policy, BS (NHHCDBS)",
+      "sourceUrl": "https://degrees.apps.asu.edu/checksheet/2026/CHL/NHHCDBS/null",
+      "checkedOn": "2026-12-03"
+    },
+    "defaultProviders": [
+      "CLEP",
+      "DSST",
+      "ASU Universal Learner"
+    ],
+    "institutionMinCredits": 30,
+    "upperMinCredits": 45,
+    "majorMinInstitutionCredits": 0,
+    "externalMaxCredits": 90,
+    "policyEvidence": {
+      "externalMaxCredits": {
+        "value": 90,
+        "creditSystem": "semester",
+        "derived": true,
+        "sourceIds": [
+          "asu-catalog-undergraduate-requirements"
+        ],
+        "quotes": [
+          {
+            "sourceId": "asu-catalog-undergraduate-requirements",
+            "text": "Every candidate for an undergraduate degree is required to earn a minimum of 30 credit hours in resident credit courses at ASU."
+          },
+          {
+            "sourceId": "asu-catalog-undergraduate-requirements",
+            "text": "Students must have completed a minimum of 120 credit hours to graduate with a baccalaureate degree; at least 45 credit hours must be in upper-division courses."
+          }
+        ],
+        "scope": "ASU requires at least 30 resident credits for a bachelor’s degree, so at most 90 of 120 credits can come from outside ASU."
+      },
+      "institutionMinCredits": {
+        "value": 30,
+        "creditSystem": "semester",
+        "sourceIds": [
+          "asu-catalog-undergraduate-requirements"
+        ],
+        "quotes": [
+          {
+            "sourceId": "asu-catalog-undergraduate-requirements",
+            "text": "Every candidate for an undergraduate degree is required to earn a minimum of 30 credit hours in resident credit courses at ASU."
+          },
+          {
+            "sourceId": "asu-catalog-undergraduate-requirements",
+            "text": "Credit earned through independent learning, Advanced Placement testing, the College-Level Examination Program or an International Baccalaureate exam is excluded when calculating ASU resident hours."
+          }
+        ],
+        "scope": "At least 30 resident credits at ASU; CLEP credit does not count as resident credit."
+      },
+      "upperMinCredits": {
+        "value": 45,
+        "creditSystem": "semester",
+        "sourceIds": [
+          "asu-catalog-undergraduate-requirements",
+          "asu-checksheet-2026-nhhcdbs"
+        ],
+        "quotes": [
+          {
+            "sourceId": "asu-catalog-undergraduate-requirements",
+            "text": "Students must have completed a minimum of 120 credit hours to graduate with a baccalaureate degree; at least 45 credit hours must be in upper-division courses."
+          }
+        ],
+        "scope": "At least 45 upper-division credits."
+      },
+      "alternativeMaxCredits": {
+        "value": 60,
+        "creditSystem": "semester",
+        "sourceIds": [
+          "asu-catalog-undergraduate-requirements"
+        ],
+        "quotes": [
+          {
+            "sourceId": "asu-catalog-undergraduate-requirements",
+            "text": "No more than 60 credit hours earned in independent learning courses or earned by comprehensive examination (including Advanced Placement, College-Level Examination Program, DANTES Subject Standardized Test, Cambridge International exam and International Baccalaureate exams) are accepted for credit toward the baccalaureate degree."
+          }
+        ],
+        "checkedOn": "2026-12-03",
+        "scope": "At most 60 credits by comprehensive examination (CLEP, DSST, AP, IB and others) or independent learning count toward a bachelor’s degree."
+      }
+    },
+    "alternativeMaxCredits": 60,
+    "alternativeCapSourceIds": [
+      "asu-catalog-undergraduate-requirements"
+    ],
+    "pricing": {
+      "model": "banded-term",
+      "termRate": 17858,
+      "partTimeRate": 1488,
+      "bandMin": 12,
+      "bandMax": 18,
+      "period": "semester",
+      "currency": "USD",
+      "fees": [
+        {
+          "id": "tuition-surcharge",
+          "label": "Tuition surcharge (7 or more credits)",
+          "amount": 175,
+          "per": "semester",
+          "currency": "USD"
+        },
+        {
+          "id": "college-fee",
+          "label": "Undergraduate college fee (category 3, 12 or more credits)",
+          "amount": 745,
+          "per": "semester",
+          "currency": "USD"
+        },
+        {
+          "id": "student-initiated-fee",
+          "label": "Student-initiated fee (7 or more credits)",
+          "amount": 404,
+          "per": "semester",
+          "currency": "USD"
+        },
+        {
+          "id": "advanced-technology-fee",
+          "label": "Advanced Technology Fee (7 or more credits)",
+          "amount": 100,
+          "per": "semester",
+          "currency": "USD"
+        }
+      ],
+      "sourceIds": [
+        "asu-fall-2026-campus-nonresident-tuition",
+        "asu-fall-2026-campus-resident-tuition",
+        "asu-wue-2026",
+        "asu-yourtuition-2026-27",
+        "asu-tuition-cost-2026"
+      ],
+      "sourceUrl": "https://catalog.asu.edu/tuitionandfees/fall26undergraddegreeprogallcampusnonresident",
+      "checkedOn": "2026-12-03",
+      "quotes": [
+        {
+          "sourceId": "asu-fall-2026-campus-nonresident-tuition",
+          "text": "Non-Resident Undergraduate Tuition $1,488 $2,976 $4,464 $5,952 $7,440 $8,928 $10,416 $11,904 $13,392 $14,880 $16,368 $17,858"
+        },
+        {
+          "sourceId": "asu-fall-2026-campus-nonresident-tuition",
+          "text": "Tuition Surcharge 25 50 75 100 125 150 175 175 175 175 175 175"
+        },
+        {
+          "sourceId": "asu-fall-2026-campus-nonresident-tuition",
+          "text": "Undergraduate College Fee 3 62 124 186 248 310 372 434 496 558 620 682 745"
+        },
+        {
+          "sourceId": "asu-fall-2026-campus-nonresident-tuition",
+          "text": "Health Solutions, Technology for Public Health"
+        },
+        {
+          "sourceId": "asu-fall-2026-campus-nonresident-tuition",
+          "text": "Student-initiated Fee (4) 203 203 203 203 203 203 404 404 404 404 404 404"
+        },
+        {
+          "sourceId": "asu-fall-2026-campus-nonresident-tuition",
+          "text": "Advanced Technology Fee (6) 50 50 50 50 50 50 100 100 100 100 100 100"
+        },
+        {
+          "sourceId": "asu-fall-2026-campus-nonresident-tuition",
+          "text": "represent tuition and fees as currently approved for the 2026-2027 academic year."
+        },
+        {
+          "sourceId": "asu-yourtuition-2026-27",
+          "text": "For nonresident students enrolled in an on-campus undergraduate degree program at ASU’s Downtown Phoenix, Polytechnic, Tempe or West Valley campus, base tuition will be $35,715."
+        },
+        {
+          "sourceId": "asu-yourtuition-2026-27",
+          "text": "For Arizona residents enrolled in an on-campus undergraduate degree program at ASU’s Downtown Phoenix, Polytechnic, Tempe or West Valley campus, base tuition will be $12,177."
+        },
+        {
+          "sourceId": "asu-fall-2026-campus-resident-tuition",
+          "text": "Resident Undergraduate Tuition $870 $1,740 $2,610 $3,480 $4,350 $5,220 $6,089"
+        },
+        {
+          "sourceId": "asu-wue-2026",
+          "text": "Beginning with students admitted for fall 2026, ASU will no longer participate in the WUE program."
+        },
+        {
+          "sourceId": "asu-tuition-cost-2026",
+          "text": "First-year and sophomore students in the Polytechnic School and New College receive 10% discount on tuition."
+        }
+      ],
+      "notes": [
+        "Estimate for a nonresident student on the official fall 2026 all-campus schedule: $1,488 per credit, capped at $17,858 at 12 or more credits, plus a $175 tuition surcharge (7 or more credits), a $745 undergraduate college fee at 12 or more credits (College of Health Solutions), a $404 student-initiated fee and a $100 Advanced Technology Fee (both at 7 or more credits). This planning estimate uses a 12-to-15 credit semester load, so those full-time amounts apply.",
+        "Arizona-resident on-campus base tuition is $870 per credit, capped at $6,089 at 7 or more credits ($12,177 for two full-time semesters). Resident college fees and the same surcharge and student fees apply at the resident schedule. Grants and scholarships are not applied.",
+        "The Western Undergraduate Exchange (WUE) rate does not apply to students admitted for fall 2026 or later: ASU no longer participates in WUE beginning with fall 2026 admission. This estimate uses the official nonresident on-campus rate, not a WUE rate.",
+        "First-year and sophomore students in the Polytechnic School and New College may receive a 10% tuition discount if they take all classes at the campus of their major. This estimate uses the standard all-campus schedule, because remaining university coursework after Universal Learner and exam credit may be at junior standing, and ASU’s bill decides.",
+        "Official on-campus location is the Downtown Phoenix campus (College of Health Solutions). This major is not offered at Tempe."
+      ],
+      "exclusions": [
+        "Textbooks and course materials are not included.",
+        "Exam fees for CLEP and DSST, and ASU Universal Learner course fees, are estimated separately.",
+        "Barrett Honors College fees and excess-hours tuition are not included.",
+        "Scholarships, including the ASU Commitment Scholarship and the New American University Scholarship, are not applied."
+      ]
+    },
+    "policySourceIds": [
+      "asu-catalog-undergraduate-requirements",
+      "asu-catalog-transfer-credit",
+      "asu-catalog-credit-by-exam",
+      "asu-catalog-general-studies-gold"
+    ],
+    "coverage": "complete",
+    "completeExecutablePathway": false,
+    "coverageLabel": "Complete 120-credit Bachelor of Science in Health Care Administration and Policy on-campus ledger (Downtown Phoenix campus) from ASU’s 2026-2027 curriculum checksheet and General Studies Gold, with outside options only from ASU’s CLEP and DSST credit tables, plus ASU Universal Learner Courses taken before admission.",
+    "curriculumSections": [
+      {
+        "id": "general-studies",
+        "title": "General Studies Gold areas not carried by required courses",
+        "parentId": "general",
+        "requirementIds": [
+          "gs-scit-1",
+          "gs-scit-2",
+          "gs-amit",
+          "gs-sust"
+        ],
+        "sourceId": "asu-catalog-general-studies-gold"
+      },
+      {
+        "id": "major-core",
+        "title": "Major Core Courses (45 credits)",
+        "parentId": "major",
+        "requirementIds": [
+          "hcd-201",
+          "hcd-302",
+          "hcd-303",
+          "hcd-304",
+          "hcd-330",
+          "hcd-332",
+          "hcd-402",
+          "hcd-403",
+          "hcd-404",
+          "hcd-420",
+          "hsc-310",
+          "hsc-432",
+          "med-320",
+          "med-450",
+          "pbh-422"
+        ],
+        "sourceId": "asu-checksheet-2026-nhhcdbs"
+      },
+      {
+        "id": "major-electives",
+        "title": "Major Electives (6 credits)",
+        "parentId": "major",
+        "requirementIds": [
+          "hcap-major-elective-1",
+          "hcap-major-elective-2"
+        ],
+        "sourceId": "asu-checksheet-2026-nhhcdbs"
+      },
+      {
+        "id": "college-requirements",
+        "title": "College of Health Solutions and foundational courses (24 credits)",
+        "parentId": "major",
+        "requirementIds": [
+          "chs-100",
+          "experiential-learning",
+          "hcd-300",
+          "hsc-210",
+          "mat-114-or-117",
+          "phi-105",
+          "pop-100",
+          "soc-101"
+        ],
+        "sourceId": "asu-checksheet-2026-nhhcdbs"
+      },
+      {
+        "id": "first-year-composition",
+        "title": "First-Year Composition (6 credits) and first-year seminar",
+        "parentId": "general",
+        "requirementIds": [
+          "chs-101",
+          "eng-101",
+          "eng-102"
+        ],
+        "sourceId": "asu-checksheet-2026-nhhcdbs"
+      },
+      {
+        "id": "university-electives",
+        "title": "University electives",
+        "parentId": "elective",
+        "requirementIds": [
+          "university-elective-1",
+          "university-elective-2",
+          "university-elective-3",
+          "university-elective-4",
+          "university-elective-5",
+          "university-elective-6",
+          "university-elective-7",
+          "university-elective-8"
+        ],
+        "sourceId": "asu-checksheet-2026-nhhcdbs"
+      }
+    ],
+    "rulesNotes": [
+      "Credits are semester credits.",
+      "Outside options come only from ASU’s CLEP and DSST credit tables. When the ASU course an exam earns is one this program names, the option is a school-published match; elective and rule-based placements need ASU’s confirmation.",
+      "ASU Universal Learner Courses are ASU’s own courses ($25 to enroll plus $400 to add the credit to an ASU transcript). They are only for learners not yet admitted to an ASU degree, so take them first. DegreeSteps counts them as outside credit, together with CLEP and DSST toward the 60-credit independent-learning and exam cap, until ASU confirms whether they count as resident credit.",
+      "ASU publishes no course equivalencies for Sophia, Study.com, StraighterLine or similar providers, so this plan does not use them. Ask ASU before counting on that credit.",
+      "At least 30 credits must be ASU resident credit (CLEP credit does not count as resident credit); at most 60 credits by examination; at least 45 upper-division credits.",
+      "General Studies Gold (35 credits) is planned as the checksheet’s designated courses plus separate requirements for the Gold areas the named required courses do not carry. One course can count toward a Gold area and another requirement at the same time; ASU’s degree audit decides.",
+      "CLEP credit cannot meet the Scientific Thinking in Natural Sciences (SCIT) area.",
+      "Cost and pace are estimates: nonresident on-campus tuition and fees for fall 2026 (all campuses), billed by the semester. Official on-campus location is the Downtown Phoenix campus (College of Health Solutions). This major is not offered at Tempe. WUE does not apply for students admitted fall 2026 or later."
+    ],
+    "unresolved": [],
+    "policyReview": [
+      {
+        "field": "alternativeMaxCredits",
+        "status": "resolved",
+        "resolution": "published-limit",
+        "sourceIds": [
+          "asu-catalog-undergraduate-requirements"
+        ],
+        "quotes": [
+          {
+            "sourceId": "asu-catalog-undergraduate-requirements",
+            "text": "No more than 60 credit hours earned in independent learning courses or earned by comprehensive examination (including Advanced Placement, College-Level Examination Program, DANTES Subject Standardized Test, Cambridge International exam and International Baccalaureate exams) are accepted for credit toward the baccalaureate degree."
+          }
+        ],
+        "checkedOn": "2026-12-03",
+        "message": "ASU accepts at most 60 credits by examination toward a bachelor’s degree."
+      }
+    ]
+  },
+  "requirements": [
+    {
+      "id": "hcd-201",
+      "title": "Economics for Health Majors",
+      "credits": 3,
+      "category": "major",
+      "group": "major-core",
+      "subgroup": "major-core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "asu-checksheet-2026-nhhcdbs"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-checksheet-2026-nhhcdbs",
+          "text": "Major Core Courses"
+        },
+        {
+          "sourceId": "asu-checksheet-2026-nhhcdbs",
+          "text": "HCD 201 Economics for Health Majors"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "HCD 201",
+          "title": "Economics for Health Majors",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "asu-checksheet-2026-nhhcdbs"
+          ]
+        }
+      ],
+      "notes": "Required course.",
+      "code": "HCD 201",
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-hcd-201",
+            "provider": "University",
+            "code": "HCD 201",
+            "title": "Economics for Health Majors",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "asu-checksheet-2026-nhhcdbs"
+            ],
+            "evidence": "published"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hcd-302",
+      "title": "Health Care Management",
+      "credits": 3,
+      "category": "major",
+      "group": "major-core",
+      "subgroup": "major-core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "asu-checksheet-2026-nhhcdbs"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-checksheet-2026-nhhcdbs",
+          "text": "HCD 302 Health Care Management"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "HCD 302",
+          "title": "Health Care Management",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "asu-checksheet-2026-nhhcdbs"
+          ]
+        }
+      ],
+      "notes": "Required course.",
+      "code": "HCD 302",
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-hcd-302",
+            "provider": "University",
+            "code": "HCD 302",
+            "title": "Health Care Management",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "asu-checksheet-2026-nhhcdbs"
+            ],
+            "evidence": "published"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hcd-303",
+      "title": "Global Health Care Systems",
+      "credits": 3,
+      "category": "major",
+      "group": "major-core",
+      "subgroup": "major-core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "asu-checksheet-2026-nhhcdbs"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-checksheet-2026-nhhcdbs",
+          "text": "HCD 303 Global Health Care Systems"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "HCD 303",
+          "title": "Global Health Care Systems",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "asu-checksheet-2026-nhhcdbs"
+          ]
+        }
+      ],
+      "notes": "Required course.",
+      "code": "HCD 303",
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-hcd-303",
+            "provider": "University",
+            "code": "HCD 303",
+            "title": "Global Health Care Systems",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "asu-checksheet-2026-nhhcdbs"
+            ],
+            "evidence": "published"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hcd-304",
+      "title": "Health Care Finance",
+      "credits": 3,
+      "category": "major",
+      "group": "major-core",
+      "subgroup": "major-core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "asu-checksheet-2026-nhhcdbs"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-checksheet-2026-nhhcdbs",
+          "text": "HCD 304 Health Care Finance"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "HCD 304",
+          "title": "Health Care Finance",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "asu-checksheet-2026-nhhcdbs"
+          ]
+        }
+      ],
+      "notes": "Required course.",
+      "code": "HCD 304",
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-hcd-304",
+            "provider": "University",
+            "code": "HCD 304",
+            "title": "Health Care Finance",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "asu-checksheet-2026-nhhcdbs"
+            ],
+            "evidence": "published"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hcd-330",
+      "title": "Health Care Systems in the U.S.",
+      "credits": 3,
+      "category": "major",
+      "group": "major-core",
+      "subgroup": "major-core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "asu-checksheet-2026-nhhcdbs"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-checksheet-2026-nhhcdbs",
+          "text": "HCD 330 Health Care Systems in the U.S."
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "HCD 330",
+          "title": "Health Care Systems in the U.S.",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "asu-checksheet-2026-nhhcdbs"
+          ]
+        }
+      ],
+      "notes": "Required course.",
+      "code": "HCD 330",
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-hcd-330",
+            "provider": "University",
+            "code": "HCD 330",
+            "title": "Health Care Systems in the U.S.",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "asu-checksheet-2026-nhhcdbs"
+            ],
+            "evidence": "published"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hcd-332",
+      "title": "Population Health Policy and Legislation",
+      "credits": 3,
+      "category": "major",
+      "group": "major-core",
+      "subgroup": "major-core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "asu-checksheet-2026-nhhcdbs"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-checksheet-2026-nhhcdbs",
+          "text": "HCD 332 Population Health Policy and Legislation"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "HCD 332",
+          "title": "Population Health Policy and Legislation",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "asu-checksheet-2026-nhhcdbs"
+          ]
+        }
+      ],
+      "notes": "Required course.",
+      "code": "HCD 332",
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-hcd-332",
+            "provider": "University",
+            "code": "HCD 332",
+            "title": "Population Health Policy and Legislation",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "asu-checksheet-2026-nhhcdbs"
+            ],
+            "evidence": "published"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hcd-402",
+      "title": "Health Economics",
+      "credits": 3,
+      "category": "major",
+      "group": "major-core",
+      "subgroup": "major-core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "asu-checksheet-2026-nhhcdbs"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-checksheet-2026-nhhcdbs",
+          "text": "HCD 402 Health Economics"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "HCD 402",
+          "title": "Health Economics",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "asu-checksheet-2026-nhhcdbs"
+          ]
+        }
+      ],
+      "notes": "Required course.",
+      "code": "HCD 402",
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-hcd-402",
+            "provider": "University",
+            "code": "HCD 402",
+            "title": "Health Economics",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "asu-checksheet-2026-nhhcdbs"
+            ],
+            "evidence": "published"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hcd-403",
+      "title": "Process Engineering",
+      "credits": 3,
+      "category": "major",
+      "group": "major-core",
+      "subgroup": "major-core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "asu-checksheet-2026-nhhcdbs"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-checksheet-2026-nhhcdbs",
+          "text": "HCD 403 Process Engineering"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "HCD 403",
+          "title": "Process Engineering",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "asu-checksheet-2026-nhhcdbs"
+          ]
+        }
+      ],
+      "notes": "Required course.",
+      "code": "HCD 403",
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-hcd-403",
+            "provider": "University",
+            "code": "HCD 403",
+            "title": "Process Engineering",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "asu-checksheet-2026-nhhcdbs"
+            ],
+            "evidence": "published"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hcd-404",
+      "title": "Advanced Concepts in Health Care Administration and Policy",
+      "credits": 3,
+      "category": "major",
+      "group": "major-core",
+      "subgroup": "major-core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "asu-checksheet-2026-nhhcdbs"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-checksheet-2026-nhhcdbs",
+          "text": "HCD 404 Advanced Concepts in Health Care Administration and Policy"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "HCD 404",
+          "title": "Advanced Concepts in Health Care Administration and Policy",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "asu-checksheet-2026-nhhcdbs"
+          ]
+        }
+      ],
+      "notes": "Required course.",
+      "code": "HCD 404",
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-hcd-404",
+            "provider": "University",
+            "code": "HCD 404",
+            "title": "Advanced Concepts in Health Care Administration and Policy",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "asu-checksheet-2026-nhhcdbs"
+            ],
+            "evidence": "published"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hcd-420",
+      "title": "Population Health Management",
+      "credits": 3,
+      "category": "major",
+      "group": "major-core",
+      "subgroup": "major-core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "asu-checksheet-2026-nhhcdbs"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-checksheet-2026-nhhcdbs",
+          "text": "HCD 420 Population Health Management"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "HCD 420",
+          "title": "Population Health Management",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "asu-checksheet-2026-nhhcdbs"
+          ]
+        }
+      ],
+      "notes": "Required course.",
+      "code": "HCD 420",
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-hcd-420",
+            "provider": "University",
+            "code": "HCD 420",
+            "title": "Population Health Management",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "asu-checksheet-2026-nhhcdbs"
+            ],
+            "evidence": "published"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hsc-310",
+      "title": "Health Communication",
+      "credits": 3,
+      "category": "major",
+      "group": "major-core",
+      "subgroup": "major-core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "asu-checksheet-2026-nhhcdbs"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-checksheet-2026-nhhcdbs",
+          "text": "HSC 310 Health Communication"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "HSC 310",
+          "title": "Health Communication",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "asu-checksheet-2026-nhhcdbs"
+          ]
+        }
+      ],
+      "notes": "Required course.",
+      "code": "HSC 310",
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-hsc-310",
+            "provider": "University",
+            "code": "HSC 310",
+            "title": "Health Communication",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "asu-checksheet-2026-nhhcdbs"
+            ],
+            "evidence": "published"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hsc-432",
+      "title": "Legal Issues in Health Care",
+      "credits": 3,
+      "category": "major",
+      "group": "major-core",
+      "subgroup": "major-core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "asu-checksheet-2026-nhhcdbs"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-checksheet-2026-nhhcdbs",
+          "text": "HSC 432 Legal Issues in Health Care"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "HSC 432",
+          "title": "Legal Issues in Health Care",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "asu-checksheet-2026-nhhcdbs"
+          ]
+        }
+      ],
+      "notes": "Required course.",
+      "code": "HSC 432",
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-hsc-432",
+            "provider": "University",
+            "code": "HSC 432",
+            "title": "Legal Issues in Health Care",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "asu-checksheet-2026-nhhcdbs"
+            ],
+            "evidence": "published"
+          }
+        }
+      ]
+    },
+    {
+      "id": "med-320",
+      "title": "Applied Medical/Health Care Ethics",
+      "credits": 3,
+      "category": "major",
+      "group": "major-core",
+      "subgroup": "major-core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "asu-checksheet-2026-nhhcdbs"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-checksheet-2026-nhhcdbs",
+          "text": "MED 320 Applied Medical/Health Care Ethics"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "MED 320",
+          "title": "Applied Medical/Health Care Ethics",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "asu-checksheet-2026-nhhcdbs"
+          ]
+        }
+      ],
+      "notes": "Required course.",
+      "code": "MED 320",
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-med-320",
+            "provider": "University",
+            "code": "MED 320",
+            "title": "Applied Medical/Health Care Ethics",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "asu-checksheet-2026-nhhcdbs"
+            ],
+            "evidence": "published"
+          }
+        }
+      ]
+    },
+    {
+      "id": "med-450",
+      "title": "Leadership and Professionalism",
+      "credits": 3,
+      "category": "major",
+      "group": "major-core",
+      "subgroup": "major-core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "asu-checksheet-2026-nhhcdbs"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-checksheet-2026-nhhcdbs",
+          "text": "MED 450 Leadership and Professionalism"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "MED 450",
+          "title": "Leadership and Professionalism",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "asu-checksheet-2026-nhhcdbs"
+          ]
+        }
+      ],
+      "notes": "Required course.",
+      "code": "MED 450",
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-med-450",
+            "provider": "University",
+            "code": "MED 450",
+            "title": "Leadership and Professionalism",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "asu-checksheet-2026-nhhcdbs"
+            ],
+            "evidence": "published"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pbh-422",
+      "title": "Health Disparities and Access to Health",
+      "credits": 3,
+      "category": "major",
+      "group": "major-core",
+      "subgroup": "major-core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "asu-checksheet-2026-nhhcdbs"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-checksheet-2026-nhhcdbs",
+          "text": "PBH 422 Health Disparities and Access to Health"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "PBH 422",
+          "title": "Health Disparities and Access to Health",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "asu-checksheet-2026-nhhcdbs"
+          ]
+        }
+      ],
+      "notes": "Required course.",
+      "code": "PBH 422",
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-pbh-422",
+            "provider": "University",
+            "code": "PBH 422",
+            "title": "Health Disparities and Access to Health",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "asu-checksheet-2026-nhhcdbs"
+            ],
+            "evidence": "published"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hcap-major-elective-1",
+      "title": "Major elective (checksheet list) · 1 of 2",
+      "credits": 3,
+      "category": "major",
+      "group": "major-electives",
+      "subgroup": "major-electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "asu-checksheet-2026-nhhcdbs"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-checksheet-2026-nhhcdbs",
+          "text": "Major Electives"
+        },
+        {
+          "sourceId": "asu-checksheet-2026-nhhcdbs",
+          "text": "ASB 462 Medical Anthropology: Culture and Health"
+        },
+        {
+          "sourceId": "asu-checksheet-2026-nhhcdbs",
+          "text": "PMG 320 Project Approaches"
+        }
+      ],
+      "notes": "Six credits from the Major Electives list (an internship counts for at most three).",
+      "slot": {
+        "kind": "major-elective",
+        "label": "Major elective (checksheet list)"
+      }
+    },
+    {
+      "id": "hcap-major-elective-2",
+      "title": "Major elective (checksheet list) · 2 of 2",
+      "credits": 3,
+      "category": "major",
+      "group": "major-electives",
+      "subgroup": "major-electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "asu-checksheet-2026-nhhcdbs"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-checksheet-2026-nhhcdbs",
+          "text": "Major Electives"
+        },
+        {
+          "sourceId": "asu-checksheet-2026-nhhcdbs",
+          "text": "ASB 462 Medical Anthropology: Culture and Health"
+        },
+        {
+          "sourceId": "asu-checksheet-2026-nhhcdbs",
+          "text": "PMG 320 Project Approaches"
+        }
+      ],
+      "notes": "Six credits from the Major Electives list (an internship counts for at most three).",
+      "slot": {
+        "kind": "major-elective",
+        "label": "Major elective (checksheet list)"
+      }
+    },
+    {
+      "id": "chs-100",
+      "title": "CHS 100 Optimizing Your Health and Performance or CHS 300 An Exploration of Well-Being",
+      "credits": 3,
+      "category": "major",
+      "group": "college-requirements",
+      "subgroup": "college-requirements",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "asu-checksheet-2026-nhhcdbs"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-checksheet-2026-nhhcdbs",
+          "text": "College of Health Solutions Requirements"
+        },
+        {
+          "sourceId": "asu-checksheet-2026-nhhcdbs",
+          "text": "CHS 100 Optimizing Your Health and Performance"
+        },
+        {
+          "sourceId": "asu-checksheet-2026-nhhcdbs",
+          "text": "CHS 300 An Exploration of Well-Being"
+        },
+        {
+          "sourceId": "asu-checksheet-2026-nhhcdbs",
+          "text": "First-year students should take CHS 100. Students who enter with more than 30 credits should take CHS 300."
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "CHS 100",
+          "title": "Optimizing Your Health and Performance",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "asu-checksheet-2026-nhhcdbs"
+          ]
+        },
+        {
+          "code": "CHS 300",
+          "title": "An Exploration of Well-Being",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "asu-checksheet-2026-nhhcdbs"
+          ]
+        }
+      ],
+      "notes": "CHS 100 for first-year students; CHS 300 for students who enter with more than 30 credits.",
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-chs-100",
+            "provider": "University",
+            "code": "CHS 100",
+            "title": "Optimizing Your Health and Performance",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "asu-checksheet-2026-nhhcdbs"
+            ],
+            "evidence": "published"
+          }
+        },
+        {
+          "inline": {
+            "id": "university-chs-300",
+            "provider": "University",
+            "code": "CHS 300",
+            "title": "An Exploration of Well-Being",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "asu-checksheet-2026-nhhcdbs"
+            ],
+            "evidence": "published"
+          }
+        }
+      ]
+    },
+    {
+      "id": "experiential-learning",
+      "title": "Experiential learning course",
+      "credits": 3,
+      "category": "major",
+      "group": "college-requirements",
+      "subgroup": "college-requirements",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "asu-checksheet-2026-nhhcdbs"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-checksheet-2026-nhhcdbs",
+          "text": "Experiential Learning Course"
+        },
+        {
+          "sourceId": "asu-checksheet-2026-nhhcdbs",
+          "text": "CHS 280 Experiential Community Health and Research"
+        }
+      ],
+      "notes": "One course from the experiential learning list.",
+      "slot": {
+        "kind": "major-elective",
+        "label": "Experiential learning course"
+      }
+    },
+    {
+      "id": "hcd-300",
+      "title": "Biostatistics",
+      "credits": 3,
+      "category": "major",
+      "group": "college-requirements",
+      "subgroup": "college-requirements",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "asu-checksheet-2026-nhhcdbs"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-checksheet-2026-nhhcdbs",
+          "text": "Foundational Courses"
+        },
+        {
+          "sourceId": "asu-checksheet-2026-nhhcdbs",
+          "text": "HCD 300 Biostatistics"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "HCD 300",
+          "title": "Biostatistics",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "asu-checksheet-2026-nhhcdbs"
+          ]
+        }
+      ],
+      "notes": "Required course.",
+      "code": "HCD 300",
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-hcd-300",
+            "provider": "University",
+            "code": "HCD 300",
+            "title": "Biostatistics",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "asu-checksheet-2026-nhhcdbs"
+            ],
+            "evidence": "published"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hsc-210",
+      "title": "Cultural Aspects of Health",
+      "credits": 3,
+      "category": "major",
+      "group": "college-requirements",
+      "subgroup": "college-requirements",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "asu-checksheet-2026-nhhcdbs"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-checksheet-2026-nhhcdbs",
+          "text": "HSC 210 Cultural Aspects of Health"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "HSC 210",
+          "title": "Cultural Aspects of Health",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "asu-checksheet-2026-nhhcdbs"
+          ]
+        }
+      ],
+      "notes": "Required course.",
+      "code": "HSC 210",
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-hsc-210",
+            "provider": "University",
+            "code": "HSC 210",
+            "title": "Cultural Aspects of Health",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "asu-checksheet-2026-nhhcdbs"
+            ],
+            "evidence": "published"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mat-114-or-117",
+      "title": "MAT 114 College Mathematics or MAT 117 College Algebra",
+      "credits": 3,
+      "category": "major",
+      "group": "college-requirements",
+      "subgroup": "college-requirements",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "asu-checksheet-2026-nhhcdbs"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-checksheet-2026-nhhcdbs",
+          "text": "MAT 114 College Mathematics"
+        },
+        {
+          "sourceId": "asu-checksheet-2026-nhhcdbs",
+          "text": "MAT 117 College Algebra"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "MAT 114",
+          "title": "College Mathematics",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "asu-checksheet-2026-nhhcdbs"
+          ]
+        },
+        {
+          "code": "MAT 117",
+          "title": "College Algebra",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "asu-checksheet-2026-nhhcdbs"
+          ]
+        }
+      ],
+      "notes": "MAT 114 or MAT 117 (both carry MATH).",
+      "optionRows": [
+        "asu-clep-clep-0013@asu-exact-named-course",
+        "asu-dsst-dant-0076@asu-exact-named-course",
+        "asu-ulc-mat-114@asu-ulc-exact-course",
+        "asu-ulc-mat-117@asu-ulc-exact-course",
+        {
+          "inline": {
+            "id": "university-mat-114",
+            "provider": "University",
+            "code": "MAT 114",
+            "title": "College Mathematics",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "asu-checksheet-2026-nhhcdbs"
+            ],
+            "evidence": "published"
+          }
+        },
+        {
+          "inline": {
+            "id": "university-mat-117",
+            "provider": "University",
+            "code": "MAT 117",
+            "title": "College Algebra",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "asu-checksheet-2026-nhhcdbs"
+            ],
+            "evidence": "published"
+          }
+        }
+      ]
+    },
+    {
+      "id": "phi-105",
+      "title": "Intro to Ethics",
+      "credits": 3,
+      "category": "major",
+      "group": "college-requirements",
+      "subgroup": "college-requirements",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "asu-checksheet-2026-nhhcdbs"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-checksheet-2026-nhhcdbs",
+          "text": "PHI 105 Intro to Ethics"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "PHI 105",
+          "title": "Intro to Ethics",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "asu-checksheet-2026-nhhcdbs"
+          ]
+        }
+      ],
+      "notes": "Required course.",
+      "code": "PHI 105",
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-phi-105",
+            "provider": "University",
+            "code": "PHI 105",
+            "title": "Intro to Ethics",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "asu-checksheet-2026-nhhcdbs"
+            ],
+            "evidence": "published"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pop-100",
+      "title": "Introduction to Population Health",
+      "credits": 3,
+      "category": "major",
+      "group": "college-requirements",
+      "subgroup": "college-requirements",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "asu-checksheet-2026-nhhcdbs"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-checksheet-2026-nhhcdbs",
+          "text": "POP 100 Introduction to Population Health"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "POP 100",
+          "title": "Introduction to Population Health",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "asu-checksheet-2026-nhhcdbs"
+          ]
+        }
+      ],
+      "notes": "Required course.",
+      "code": "POP 100",
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-pop-100",
+            "provider": "University",
+            "code": "POP 100",
+            "title": "Introduction to Population Health",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "asu-checksheet-2026-nhhcdbs"
+            ],
+            "evidence": "published"
+          }
+        }
+      ]
+    },
+    {
+      "id": "soc-101",
+      "title": "Introductory Sociology",
+      "credits": 3,
+      "category": "major",
+      "group": "college-requirements",
+      "subgroup": "college-requirements",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "asu-checksheet-2026-nhhcdbs"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-checksheet-2026-nhhcdbs",
+          "text": "SOC 101 Introductory Sociology"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "SOC 101",
+          "title": "Introductory Sociology",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "asu-checksheet-2026-nhhcdbs"
+          ]
+        }
+      ],
+      "notes": "Required course.",
+      "code": "SOC 101",
+      "optionRows": [
+        "asu-clep-clep-0026@asu-exact-named-course",
+        "asu-ulc-soc-101@asu-ulc-exact-course",
+        {
+          "inline": {
+            "id": "university-soc-101",
+            "provider": "University",
+            "code": "SOC 101",
+            "title": "Introductory Sociology",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "asu-checksheet-2026-nhhcdbs"
+            ],
+            "evidence": "published"
+          }
+        }
+      ]
+    },
+    {
+      "id": "chs-101",
+      "title": "The ASU Experience for Health Solutions Students",
+      "credits": 1,
+      "category": "general",
+      "group": "first-year-composition",
+      "subgroup": "first-year-composition",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "asu-checksheet-2026-nhhcdbs"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-checksheet-2026-nhhcdbs",
+          "text": "ASU 101 or College-Specific First-Year Seminar"
+        },
+        {
+          "sourceId": "asu-checksheet-2026-nhhcdbs",
+          "text": "CHS 101 The ASU Experience for Health Solutions Students"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "CHS 101",
+          "title": "The ASU Experience for Health Solutions Students",
+          "credits": 1,
+          "upper": false,
+          "sourceIds": [
+            "asu-checksheet-2026-nhhcdbs"
+          ]
+        }
+      ],
+      "notes": "First-year seminar (1 credit), required of first-year students.",
+      "code": "CHS 101",
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-chs-101",
+            "provider": "University",
+            "code": "CHS 101",
+            "title": "The ASU Experience for Health Solutions Students",
+            "credits": 1,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "asu-checksheet-2026-nhhcdbs"
+            ],
+            "evidence": "published"
+          }
+        }
+      ]
+    },
+    {
+      "id": "eng-101",
+      "title": "ENG 101 First-Year Composition or ENG 105 Advanced First-Year Composition or ENG 107 First-Year Composition",
+      "credits": 3,
+      "category": "general",
+      "group": "first-year-composition",
+      "subgroup": "first-year-composition",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "asu-checksheet-2026-nhhcdbs"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-checksheet-2026-nhhcdbs",
+          "text": "First-Year Composition"
+        },
+        {
+          "sourceId": "asu-checksheet-2026-nhhcdbs",
+          "text": "ENG 101 First-Year Composition"
+        },
+        {
+          "sourceId": "asu-checksheet-2026-nhhcdbs",
+          "text": "ENG 105 Advanced First-Year Composition"
+        },
+        {
+          "sourceId": "asu-checksheet-2026-nhhcdbs",
+          "text": "ENG 107 First-Year Composition"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "ENG 101",
+          "title": "First-Year Composition",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "asu-checksheet-2026-nhhcdbs"
+          ]
+        },
+        {
+          "code": "ENG 105",
+          "title": "Advanced First-Year Composition",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "asu-checksheet-2026-nhhcdbs"
+          ]
+        },
+        {
+          "code": "ENG 107",
+          "title": "First-Year Composition",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "asu-checksheet-2026-nhhcdbs"
+          ]
+        }
+      ],
+      "notes": "First-year composition: ENG 101 and ENG 102, or ENG 105 alone, or ENG 107 and ENG 108.",
+      "optionRows": [
+        "asu-ulc-eng-101@asu-ulc-exact-course",
+        {
+          "inline": {
+            "id": "university-eng-101",
+            "provider": "University",
+            "code": "ENG 101",
+            "title": "First-Year Composition",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "asu-checksheet-2026-nhhcdbs"
+            ],
+            "evidence": "published"
+          }
+        },
+        {
+          "inline": {
+            "id": "university-eng-105",
+            "provider": "University",
+            "code": "ENG 105",
+            "title": "Advanced First-Year Composition",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "asu-checksheet-2026-nhhcdbs"
+            ],
+            "evidence": "published"
+          }
+        },
+        {
+          "inline": {
+            "id": "university-eng-107",
+            "provider": "University",
+            "code": "ENG 107",
+            "title": "First-Year Composition",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "asu-checksheet-2026-nhhcdbs"
+            ],
+            "evidence": "published"
+          }
+        }
+      ]
+    },
+    {
+      "id": "eng-102",
+      "title": "ENG 102 First-Year Composition or ENG 108 First-Year Composition",
+      "credits": 3,
+      "category": "general",
+      "group": "first-year-composition",
+      "subgroup": "first-year-composition",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "asu-checksheet-2026-nhhcdbs"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-checksheet-2026-nhhcdbs",
+          "text": "ENG 102 First-Year Composition"
+        },
+        {
+          "sourceId": "asu-checksheet-2026-nhhcdbs",
+          "text": "ENG 108 First-Year Composition"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "ENG 102",
+          "title": "First-Year Composition",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "asu-checksheet-2026-nhhcdbs"
+          ]
+        },
+        {
+          "code": "ENG 108",
+          "title": "First-Year Composition",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "asu-checksheet-2026-nhhcdbs"
+          ]
+        }
+      ],
+      "notes": "Second first-year composition course (not needed after ENG 105).",
+      "optionRows": [
+        "asu-ulc-eng-102@asu-ulc-exact-course",
+        {
+          "inline": {
+            "id": "university-eng-102",
+            "provider": "University",
+            "code": "ENG 102",
+            "title": "First-Year Composition",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "asu-checksheet-2026-nhhcdbs"
+            ],
+            "evidence": "published"
+          }
+        },
+        {
+          "inline": {
+            "id": "university-eng-108",
+            "provider": "University",
+            "code": "ENG 108",
+            "title": "First-Year Composition",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "asu-checksheet-2026-nhhcdbs"
+            ],
+            "evidence": "published"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gs-scit-1",
+      "title": "General Studies Gold: Scientific Thinking in Natural Sciences (SCIT) · 1 of 2",
+      "credits": 4,
+      "category": "general",
+      "group": "general-studies",
+      "subgroup": "general-studies",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "asu-checksheet-2026-nhhcdbs",
+        "asu-catalog-general-studies-gold"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-catalog-general-studies-gold",
+          "text": "Scientific Thinking in Natural Sciences (eight credit hours - two courses)"
+        },
+        {
+          "sourceId": "asu-catalog-general-studies-gold",
+          "text": "All students enrolled in a baccalaureate or associate degree program must successfully complete a minimum of 35 credit hours of approved general studies courses."
+        },
+        {
+          "sourceId": "asu-catalog-general-studies-gold",
+          "text": "A well-planned program should enable a student to concurrently satisfy requirements at the university, college or school levels, and within their major."
+        },
+        {
+          "sourceId": "asu-catalog-general-studies-gold",
+          "text": "Credits earned through College-Level Examination Program may be applied to General Studies Gold requirements, with the exception of Scientific Thinking in Natural Sciences."
+        }
+      ],
+      "notes": "General Studies Gold requires eight credit hours - two courses of SCIT; none of this program’s named required courses carries SCIT on the checksheet, so it is planned separately. A course can count here and toward another requirement at the same time when it carries the designation. CLEP credit cannot be used for SCIT.",
+      "slot": {
+        "kind": "gen-ed",
+        "label": "General Studies Gold: Scientific Thinking in Natural Sciences (SCIT)"
+      }
+    },
+    {
+      "id": "gs-scit-2",
+      "title": "General Studies Gold: Scientific Thinking in Natural Sciences (SCIT) · 2 of 2",
+      "credits": 4,
+      "category": "general",
+      "group": "general-studies",
+      "subgroup": "general-studies",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "asu-checksheet-2026-nhhcdbs",
+        "asu-catalog-general-studies-gold"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-catalog-general-studies-gold",
+          "text": "Scientific Thinking in Natural Sciences (eight credit hours - two courses)"
+        },
+        {
+          "sourceId": "asu-catalog-general-studies-gold",
+          "text": "All students enrolled in a baccalaureate or associate degree program must successfully complete a minimum of 35 credit hours of approved general studies courses."
+        },
+        {
+          "sourceId": "asu-catalog-general-studies-gold",
+          "text": "A well-planned program should enable a student to concurrently satisfy requirements at the university, college or school levels, and within their major."
+        },
+        {
+          "sourceId": "asu-catalog-general-studies-gold",
+          "text": "Credits earned through College-Level Examination Program may be applied to General Studies Gold requirements, with the exception of Scientific Thinking in Natural Sciences."
+        }
+      ],
+      "notes": "General Studies Gold requires eight credit hours - two courses of SCIT; none of this program’s named required courses carries SCIT on the checksheet, so it is planned separately. A course can count here and toward another requirement at the same time when it carries the designation. CLEP credit cannot be used for SCIT.",
+      "slot": {
+        "kind": "gen-ed",
+        "label": "General Studies Gold: Scientific Thinking in Natural Sciences (SCIT)"
+      }
+    },
+    {
+      "id": "gs-amit",
+      "title": "General Studies Gold: American Institutions (AMIT)",
+      "credits": 3,
+      "category": "general",
+      "group": "general-studies",
+      "subgroup": "general-studies",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "asu-checksheet-2026-nhhcdbs",
+        "asu-catalog-general-studies-gold"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-catalog-general-studies-gold",
+          "text": "American Institutions (three credit hours)"
+        },
+        {
+          "sourceId": "asu-catalog-general-studies-gold",
+          "text": "All students enrolled in a baccalaureate or associate degree program must successfully complete a minimum of 35 credit hours of approved general studies courses."
+        },
+        {
+          "sourceId": "asu-catalog-general-studies-gold",
+          "text": "A well-planned program should enable a student to concurrently satisfy requirements at the university, college or school levels, and within their major."
+        }
+      ],
+      "notes": "General Studies Gold requires three credit hours of AMIT; none of this program’s named required courses carries AMIT on the checksheet, so it is planned separately. A course can count here and toward another requirement at the same time when it carries the designation.",
+      "slot": {
+        "kind": "gen-ed",
+        "label": "General Studies Gold: American Institutions (AMIT)"
+      }
+    },
+    {
+      "id": "gs-sust",
+      "title": "General Studies Gold: Sustainability (SUST)",
+      "credits": 3,
+      "category": "general",
+      "group": "general-studies",
+      "subgroup": "general-studies",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "asu-checksheet-2026-nhhcdbs",
+        "asu-catalog-general-studies-gold"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-catalog-general-studies-gold",
+          "text": "Sustainability (three credit hours)"
+        },
+        {
+          "sourceId": "asu-catalog-general-studies-gold",
+          "text": "All students enrolled in a baccalaureate or associate degree program must successfully complete a minimum of 35 credit hours of approved general studies courses."
+        },
+        {
+          "sourceId": "asu-catalog-general-studies-gold",
+          "text": "A well-planned program should enable a student to concurrently satisfy requirements at the university, college or school levels, and within their major."
+        }
+      ],
+      "notes": "General Studies Gold requires three credit hours of SUST; none of this program’s named required courses carries SUST on the checksheet, so it is planned separately. A course can count here and toward another requirement at the same time when it carries the designation.",
+      "slot": {
+        "kind": "gen-ed",
+        "label": "General Studies Gold: Sustainability (SUST)"
+      }
+    },
+    {
+      "freeElective": true,
+      "id": "university-elective-1",
+      "title": "University elective · 1 of 8",
+      "credits": 3,
+      "category": "electives",
+      "group": "university-electives",
+      "subgroup": "university-electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "university-electives",
+      "sourceIds": [
+        "asu-checksheet-2026-nhhcdbs",
+        "asu-catalog-undergraduate-requirements"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-catalog-undergraduate-requirements",
+          "text": "Students must have completed a minimum of 120 credit hours to graduate with a baccalaureate degree; at least 45 credit hours must be in upper-division courses."
+        }
+      ],
+      "notes": "Elective credit to reach 120 credits.",
+      "optionRows": [
+        "asu-clep-clep-0003-bs-health-care-administration-policy@asu-elective-category",
+        "asu-clep-clep-0027@asu-elective-placement"
+      ]
+    },
+    {
+      "freeElective": true,
+      "id": "university-elective-2",
+      "title": "University elective · 2 of 8",
+      "credits": 3,
+      "category": "electives",
+      "group": "university-electives",
+      "subgroup": "university-electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "university-electives",
+      "sourceIds": [
+        "asu-checksheet-2026-nhhcdbs",
+        "asu-catalog-undergraduate-requirements"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-catalog-undergraduate-requirements",
+          "text": "Students must have completed a minimum of 120 credit hours to graduate with a baccalaureate degree; at least 45 credit hours must be in upper-division courses."
+        }
+      ],
+      "notes": "Elective credit to reach 120 credits.",
+      "optionRows": [
+        "asu-clep-clep-0007@asu-elective-placement",
+        "asu-clep-clep-0030@asu-elective-placement"
+      ]
+    },
+    {
+      "freeElective": true,
+      "id": "university-elective-3",
+      "title": "University elective · 3 of 8",
+      "credits": 3,
+      "category": "electives",
+      "group": "university-electives",
+      "subgroup": "university-electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "university-electives",
+      "sourceIds": [
+        "asu-checksheet-2026-nhhcdbs",
+        "asu-catalog-undergraduate-requirements"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-catalog-undergraduate-requirements",
+          "text": "Students must have completed a minimum of 120 credit hours to graduate with a baccalaureate degree; at least 45 credit hours must be in upper-division courses."
+        }
+      ],
+      "notes": "Elective credit to reach 120 credits.",
+      "optionRows": [
+        "asu-clep-clep-0008@asu-elective-placement",
+        "asu-clep-clep-0039-bs-health-care-administration-policy@asu-elective-category"
+      ]
+    },
+    {
+      "freeElective": true,
+      "id": "university-elective-4",
+      "title": "University elective · 4 of 8",
+      "credits": 3,
+      "category": "electives",
+      "group": "university-electives",
+      "subgroup": "university-electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "university-electives",
+      "sourceIds": [
+        "asu-checksheet-2026-nhhcdbs",
+        "asu-catalog-undergraduate-requirements"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-catalog-undergraduate-requirements",
+          "text": "Students must have completed a minimum of 120 credit hours to graduate with a baccalaureate degree; at least 45 credit hours must be in upper-division courses."
+        }
+      ],
+      "notes": "Elective credit to reach 120 credits.",
+      "optionRows": [
+        "asu-clep-clep-0009@asu-elective-placement",
+        "asu-dsst-dant-0037-bs-health-care-administration-policy@asu-elective-category"
+      ]
+    },
+    {
+      "freeElective": true,
+      "id": "university-elective-5",
+      "title": "University elective · 5 of 8",
+      "credits": 3,
+      "category": "electives",
+      "group": "university-electives",
+      "subgroup": "university-electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "university-electives",
+      "sourceIds": [
+        "asu-checksheet-2026-nhhcdbs",
+        "asu-catalog-undergraduate-requirements"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-catalog-undergraduate-requirements",
+          "text": "Students must have completed a minimum of 120 credit hours to graduate with a baccalaureate degree; at least 45 credit hours must be in upper-division courses."
+        }
+      ],
+      "notes": "Elective credit to reach 120 credits.",
+      "optionRows": [
+        "asu-clep-clep-0011-bs-health-care-administration-policy@asu-elective-category",
+        "asu-dsst-dant-0066-bs-health-care-administration-policy@asu-elective-category"
+      ]
+    },
+    {
+      "freeElective": true,
+      "id": "university-elective-6",
+      "title": "University elective · 6 of 8",
+      "credits": 3,
+      "category": "electives",
+      "group": "university-electives",
+      "subgroup": "university-electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "university-electives",
+      "sourceIds": [
+        "asu-checksheet-2026-nhhcdbs",
+        "asu-catalog-undergraduate-requirements"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-catalog-undergraduate-requirements",
+          "text": "Students must have completed a minimum of 120 credit hours to graduate with a baccalaureate degree; at least 45 credit hours must be in upper-division courses."
+        }
+      ],
+      "notes": "Elective credit to reach 120 credits.",
+      "optionRows": [
+        "asu-clep-clep-0020@asu-elective-placement"
+      ]
+    },
+    {
+      "freeElective": true,
+      "id": "university-elective-7",
+      "title": "University elective · 7 of 8",
+      "credits": 3,
+      "category": "electives",
+      "group": "university-electives",
+      "subgroup": "university-electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "university-electives",
+      "sourceIds": [
+        "asu-checksheet-2026-nhhcdbs",
+        "asu-catalog-undergraduate-requirements"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-catalog-undergraduate-requirements",
+          "text": "Students must have completed a minimum of 120 credit hours to graduate with a baccalaureate degree; at least 45 credit hours must be in upper-division courses."
+        }
+      ],
+      "notes": "Elective credit to reach 120 credits.",
+      "optionRows": [
+        "asu-clep-clep-0021@asu-elective-placement"
+      ]
+    },
+    {
+      "freeElective": true,
+      "id": "university-elective-8",
+      "title": "University elective · 8 of 8",
+      "credits": 3,
+      "category": "electives",
+      "group": "university-electives",
+      "subgroup": "university-electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "university-electives",
+      "sourceIds": [
+        "asu-checksheet-2026-nhhcdbs",
+        "asu-catalog-undergraduate-requirements"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-catalog-undergraduate-requirements",
+          "text": "Students must have completed a minimum of 120 credit hours to graduate with a baccalaureate degree; at least 45 credit hours must be in upper-division courses."
+        }
+      ],
+      "notes": "Elective credit to reach 120 credits.",
+      "optionRows": [
+        "asu-clep-clep-0025@asu-elective-placement"
+      ]
+    }
+  ],
+  "format": "On campus",
+  "modalities": [
+    "campus"
+  ]
+}

@@ -1794,6 +1794,80 @@
         "Although Universal Learner Courses aren’t eligible for federal financial aid, you can register for just $25 per course.",
         "You have one year from the date you complete your course to purchase credit."
       ]
+    },
+    {
+      "id": "asu-fall-2026-campus-nonresident-tuition",
+      "title": "ASU Academic Catalog: Fall 2026 non-resident undergraduate degree program tuition and fees (all campuses)",
+      "url": "https://catalog.asu.edu/tuitionandfees/fall26undergraddegreeprogallcampusnonresident",
+      "checkedOn": "2026-12-03",
+      "capture": "content/source-captures/34928834b89ec095.txt",
+      "sha256": "34928834b89ec095f888f88699bfe70307cc41edb2d99c7c8ab41cb0df840843",
+      "edition": "ASU Academic Catalog page (web), accessed 2026-12-03",
+      "recheckBy": "2027-03-03",
+      "quotes": [
+        "Non-Resident Undergraduate Tuition $1,488 $2,976 $4,464 $5,952 $7,440 $8,928 $10,416 $11,904 $13,392 $14,880 $16,368 $17,858",
+        "Tuition Surcharge 25 50 75 100 125 150 175 175 175 175 175 175",
+        "Student-initiated Fee (4) 203 203 203 203 203 203 404 404 404 404 404 404",
+        "Advanced Technology Fee (6) 50 50 50 50 50 50 100 100 100 100 100 100",
+        "represent tuition and fees as currently approved for the 2026-2027 academic year.",
+        "Non-Resident Undergraduate Degree Program and Nondegree-seeking All Campuses"
+      ]
+    },
+    {
+      "id": "asu-fall-2026-campus-resident-tuition",
+      "title": "ASU Academic Catalog: Fall 2026 resident undergraduate degree program tuition and fees (all campuses)",
+      "url": "https://catalog.asu.edu/tuitionandfees/fall26undergraddegreeprogallcampusresident",
+      "checkedOn": "2026-12-03",
+      "capture": "content/source-captures/81c7608719d99bbe.txt",
+      "sha256": "81c7608719d99bbe10c61eeebc2d73df368e6ecc7e73c3b85144c0c82049aa60",
+      "edition": "ASU Academic Catalog page (web), accessed 2026-12-03",
+      "recheckBy": "2027-03-03",
+      "quotes": [
+        "Resident Undergraduate Tuition $870 $1,740 $2,610 $3,480 $4,350 $5,220 $6,089",
+        "For Arizona residents enrolled in an on-campus undergraduate degree program at ASU’s Downtown Phoenix, Polytechnic, Tempe or West Valley campus, base tuition will be $12,177."
+      ]
+    },
+    {
+      "id": "asu-wue-2026",
+      "title": "ASU Admission: Western Undergraduate Exchange (WUE)",
+      "url": "https://admission.asu.edu/cost-aid/wue",
+      "checkedOn": "2026-12-03",
+      "capture": "content/source-captures/5142324c074c8af2.txt",
+      "sha256": "5142324c074c8af2cdaf6a51a11566efe6fc52dac45fde2224345fa49e7787e4",
+      "edition": "ASU Admission page (web), accessed 2026-12-03",
+      "recheckBy": "2027-03-03",
+      "quotes": [
+        "Beginning with students admitted for fall 2026, ASU will no longer participate in the WUE program.",
+        "Students admitted to ASU under the Western Undergraduate Exchange, or WUE, program in spring 2026 or earlier will continue to receive the WUE tuition rate for the duration of their undergraduate program, provided they maintain continuous enrollment and meet renewal criteria.",
+        "Unlike WUE, the ASU Commitment Scholarship is open to f irst-year * , out-of-state (not Arizona) U.S. citizens , regardless of their state of residency, campus choice or major."
+      ]
+    },
+    {
+      "id": "asu-tuition-cost-2026",
+      "title": "ASU Tuition: Standard tuition costs",
+      "url": "https://tuition.asu.edu/cost",
+      "checkedOn": "2026-12-03",
+      "capture": "content/source-captures/cc97c8d90f1e21ee.txt",
+      "sha256": "cc97c8d90f1e21ee50042a00930a2eed0f333b2ddf6d6bc3d20cbfc8cd946ff6",
+      "edition": "ASU tuition.asu.edu page (web), accessed 2026-12-03",
+      "recheckBy": "2027-03-03",
+      "quotes": [
+        "First-year and sophomore students in the Polytechnic School and New College receive 10% discount on tuition."
+      ]
+    },
+    {
+      "id": "asu-yourtuition-2026-27",
+      "title": "ASU Students: 2026-2027 tuition update",
+      "url": "https://students.asu.edu/yourtuition",
+      "checkedOn": "2026-12-03",
+      "capture": "content/source-captures/e785451c972fffb3.txt",
+      "sha256": "e785451c972fffb36b0f66cf3b90b8d0062c85dbae4188a0346d4def38ec92f1",
+      "edition": "ASU students.asu.edu page (web), accessed 2026-12-03",
+      "recheckBy": "2027-03-03",
+      "quotes": [
+        "For nonresident students enrolled in an on-campus undergraduate degree program at ASU’s Downtown Phoenix, Polytechnic, Tempe or West Valley campus, base tuition will be $35,715.",
+        "For Arizona residents enrolled in an on-campus undergraduate degree program at ASU’s Downtown Phoenix, Polytechnic, Tempe or West Valley campus, base tuition will be $12,177."
+      ]
     }
   ],
   "providers": [
@@ -5891,6 +5965,321 @@
         "Uses fall 2026 non-resident ASU Online tuition ($580 per credit, no cap). Arizona residents can pay less at 11 or more credits; grants and scholarships are not applied.",
         "Per-semester fees assume 7 or more credits ($78 student-initiated fee and $100 Advanced Technology Fee); at 6 or fewer credits they are $48 and $50.",
         "ASU Online classes run 7.5 weeks; a semester has two sessions. Textbooks are not included."
+      ]
+    },
+    {
+      "id": "asu-campus-2026-27-ba-business-administration-campus",
+      "modelIds": [
+        "curriculum-asu-ba-business-administration-campus"
+      ],
+      "school": "Arizona State University",
+      "modality": "campus",
+      "creditSystem": "semester",
+      "degreeUnits": 120,
+      "catalogs": [
+        "2026-2027"
+      ],
+      "tuition": {
+        "type": "banded-term",
+        "termRate": 17858,
+        "partTimeRate": 1488,
+        "bandMin": 12,
+        "bandMax": 18
+      },
+      "feesPerTerm": 1774,
+      "oneTimeFees": 0,
+      "feeBreakdown": [
+        {
+          "label": "Tuition surcharge (7+ credits)",
+          "amount": 175,
+          "frequency": "per-term"
+        },
+        {
+          "label": "Undergraduate college fee (category 5, 12 or more credits)",
+          "amount": 1095,
+          "frequency": "per-term"
+        },
+        {
+          "label": "Student-initiated fee (7+ credits)",
+          "amount": 404,
+          "frequency": "per-term"
+        },
+        {
+          "label": "Advanced Technology Fee (7+ credits)",
+          "amount": 100,
+          "frequency": "per-term"
+        }
+      ],
+      "pace": {
+        "min": 6,
+        "max": 18,
+        "defaultMin": 12,
+        "defaultMax": 15
+      },
+      "termLabel": "semester",
+      "termMonths": 4,
+      "sourceIds": [
+        "asu-fall-2026-campus-nonresident-tuition",
+        "asu-wue-2026",
+        "asu-yourtuition-2026-27"
+      ],
+      "missing": [
+        "Uses fall 2026 nonresident on-campus tuition for all metro Phoenix campuses: $1,488 per credit, capped at $17,858 at 12 or more credits. Arizona-resident on-campus tuition is $870 per credit, capped at $6,089 at 7 or more credits ($12,177 for two full-time semesters). Grants and scholarships are not applied.",
+        "Per-semester fees in this estimate assume 12 or more credits: $175 tuition surcharge, $1095 undergraduate college fee (category 5), $404 student-initiated fee and $100 Advanced Technology Fee (total $1774). At fewer than 12 credits the college fee is lower; at fewer than 7 credits the surcharge, student-initiated fee and Advanced Technology Fee are lower.",
+        "WUE does not apply for students admitted fall 2026 or later (ASU no longer participates in WUE beginning with that term). The ASU Commitment Scholarship and other awards are not applied; transfer students are not eligible for the ASU Commitment Scholarship.",
+        "First-year and sophomore students in the Polytechnic School and New College may receive a 10% tuition discount; this estimate uses the standard all-campus schedule. Textbooks are not included. Classes follow a semester calendar."
+      ]
+    },
+    {
+      "id": "asu-campus-2026-27-bs-psychology-campus",
+      "modelIds": [
+        "curriculum-asu-bs-psychology-campus"
+      ],
+      "school": "Arizona State University",
+      "modality": "campus",
+      "creditSystem": "semester",
+      "degreeUnits": 120,
+      "catalogs": [
+        "2026-2027"
+      ],
+      "tuition": {
+        "type": "banded-term",
+        "termRate": 17858,
+        "partTimeRate": 1488,
+        "bandMin": 12,
+        "bandMax": 18
+      },
+      "feesPerTerm": 884,
+      "oneTimeFees": 0,
+      "feeBreakdown": [
+        {
+          "label": "Tuition surcharge (7+ credits)",
+          "amount": 175,
+          "frequency": "per-term"
+        },
+        {
+          "label": "Undergraduate college fee (category 2, 12 or more credits)",
+          "amount": 205,
+          "frequency": "per-term"
+        },
+        {
+          "label": "Student-initiated fee (7+ credits)",
+          "amount": 404,
+          "frequency": "per-term"
+        },
+        {
+          "label": "Advanced Technology Fee (7+ credits)",
+          "amount": 100,
+          "frequency": "per-term"
+        }
+      ],
+      "pace": {
+        "min": 6,
+        "max": 18,
+        "defaultMin": 12,
+        "defaultMax": 15
+      },
+      "termLabel": "semester",
+      "termMonths": 4,
+      "sourceIds": [
+        "asu-fall-2026-campus-nonresident-tuition",
+        "asu-wue-2026",
+        "asu-yourtuition-2026-27"
+      ],
+      "missing": [
+        "Uses fall 2026 nonresident on-campus tuition for all metro Phoenix campuses: $1,488 per credit, capped at $17,858 at 12 or more credits. Arizona-resident on-campus tuition is $870 per credit, capped at $6,089 at 7 or more credits ($12,177 for two full-time semesters). Grants and scholarships are not applied.",
+        "Per-semester fees in this estimate assume 12 or more credits: $175 tuition surcharge, $205 undergraduate college fee (category 2), $404 student-initiated fee and $100 Advanced Technology Fee (total $884). At fewer than 12 credits the college fee is lower; at fewer than 7 credits the surcharge, student-initiated fee and Advanced Technology Fee are lower.",
+        "WUE does not apply for students admitted fall 2026 or later (ASU no longer participates in WUE beginning with that term). The ASU Commitment Scholarship and other awards are not applied; transfer students are not eligible for the ASU Commitment Scholarship.",
+        "First-year and sophomore students in the Polytechnic School and New College may receive a 10% tuition discount; this estimate uses the standard all-campus schedule. Textbooks are not included. Classes follow a semester calendar."
+      ]
+    },
+    {
+      "id": "asu-campus-2026-27-bs-information-technology-campus",
+      "modelIds": [
+        "curriculum-asu-bs-information-technology-campus"
+      ],
+      "school": "Arizona State University",
+      "modality": "campus",
+      "creditSystem": "semester",
+      "degreeUnits": 120,
+      "catalogs": [
+        "2026-2027"
+      ],
+      "tuition": {
+        "type": "banded-term",
+        "termRate": 17858,
+        "partTimeRate": 1488,
+        "bandMin": 12,
+        "bandMax": 18
+      },
+      "feesPerTerm": 1774,
+      "oneTimeFees": 0,
+      "feeBreakdown": [
+        {
+          "label": "Tuition surcharge (7+ credits)",
+          "amount": 175,
+          "frequency": "per-term"
+        },
+        {
+          "label": "Undergraduate college fee (category 5, 12 or more credits)",
+          "amount": 1095,
+          "frequency": "per-term"
+        },
+        {
+          "label": "Student-initiated fee (7+ credits)",
+          "amount": 404,
+          "frequency": "per-term"
+        },
+        {
+          "label": "Advanced Technology Fee (7+ credits)",
+          "amount": 100,
+          "frequency": "per-term"
+        }
+      ],
+      "pace": {
+        "min": 6,
+        "max": 18,
+        "defaultMin": 12,
+        "defaultMax": 15
+      },
+      "termLabel": "semester",
+      "termMonths": 4,
+      "sourceIds": [
+        "asu-fall-2026-campus-nonresident-tuition",
+        "asu-wue-2026",
+        "asu-yourtuition-2026-27"
+      ],
+      "missing": [
+        "Uses fall 2026 nonresident on-campus tuition for all metro Phoenix campuses: $1,488 per credit, capped at $17,858 at 12 or more credits. Arizona-resident on-campus tuition is $870 per credit, capped at $6,089 at 7 or more credits ($12,177 for two full-time semesters). Grants and scholarships are not applied.",
+        "Per-semester fees in this estimate assume 12 or more credits: $175 tuition surcharge, $1095 undergraduate college fee (category 5), $404 student-initiated fee and $100 Advanced Technology Fee (total $1774). At fewer than 12 credits the college fee is lower; at fewer than 7 credits the surcharge, student-initiated fee and Advanced Technology Fee are lower.",
+        "WUE does not apply for students admitted fall 2026 or later (ASU no longer participates in WUE beginning with that term). The ASU Commitment Scholarship and other awards are not applied; transfer students are not eligible for the ASU Commitment Scholarship.",
+        "First-year and sophomore students in the Polytechnic School and New College may receive a 10% tuition discount; this estimate uses the standard all-campus schedule. Textbooks are not included. Classes follow a semester calendar."
+      ]
+    },
+    {
+      "id": "asu-campus-2026-27-bs-criminology-criminal-justice-campus",
+      "modelIds": [
+        "curriculum-asu-bs-criminology-criminal-justice-campus"
+      ],
+      "school": "Arizona State University",
+      "modality": "campus",
+      "creditSystem": "semester",
+      "degreeUnits": 120,
+      "catalogs": [
+        "2026-2027"
+      ],
+      "tuition": {
+        "type": "banded-term",
+        "termRate": 17858,
+        "partTimeRate": 1488,
+        "bandMin": 12,
+        "bandMax": 18
+      },
+      "feesPerTerm": 884,
+      "oneTimeFees": 0,
+      "feeBreakdown": [
+        {
+          "label": "Tuition surcharge (7+ credits)",
+          "amount": 175,
+          "frequency": "per-term"
+        },
+        {
+          "label": "Undergraduate college fee (category 2, 12 or more credits)",
+          "amount": 205,
+          "frequency": "per-term"
+        },
+        {
+          "label": "Student-initiated fee (7+ credits)",
+          "amount": 404,
+          "frequency": "per-term"
+        },
+        {
+          "label": "Advanced Technology Fee (7+ credits)",
+          "amount": 100,
+          "frequency": "per-term"
+        }
+      ],
+      "pace": {
+        "min": 6,
+        "max": 18,
+        "defaultMin": 12,
+        "defaultMax": 15
+      },
+      "termLabel": "semester",
+      "termMonths": 4,
+      "sourceIds": [
+        "asu-fall-2026-campus-nonresident-tuition",
+        "asu-wue-2026",
+        "asu-yourtuition-2026-27"
+      ],
+      "missing": [
+        "Uses fall 2026 nonresident on-campus tuition for all metro Phoenix campuses: $1,488 per credit, capped at $17,858 at 12 or more credits. Arizona-resident on-campus tuition is $870 per credit, capped at $6,089 at 7 or more credits ($12,177 for two full-time semesters). Grants and scholarships are not applied.",
+        "Per-semester fees in this estimate assume 12 or more credits: $175 tuition surcharge, $205 undergraduate college fee (category 2), $404 student-initiated fee and $100 Advanced Technology Fee (total $884). At fewer than 12 credits the college fee is lower; at fewer than 7 credits the surcharge, student-initiated fee and Advanced Technology Fee are lower.",
+        "WUE does not apply for students admitted fall 2026 or later (ASU no longer participates in WUE beginning with that term). The ASU Commitment Scholarship and other awards are not applied; transfer students are not eligible for the ASU Commitment Scholarship.",
+        "First-year and sophomore students in the Polytechnic School and New College may receive a 10% tuition discount; this estimate uses the standard all-campus schedule. Textbooks are not included. Classes follow a semester calendar."
+      ]
+    },
+    {
+      "id": "asu-campus-2026-27-bs-health-care-administration-policy-campus",
+      "modelIds": [
+        "curriculum-asu-bs-health-care-administration-policy-campus"
+      ],
+      "school": "Arizona State University",
+      "modality": "campus",
+      "creditSystem": "semester",
+      "degreeUnits": 120,
+      "catalogs": [
+        "2026-2027"
+      ],
+      "tuition": {
+        "type": "banded-term",
+        "termRate": 17858,
+        "partTimeRate": 1488,
+        "bandMin": 12,
+        "bandMax": 18
+      },
+      "feesPerTerm": 1424,
+      "oneTimeFees": 0,
+      "feeBreakdown": [
+        {
+          "label": "Tuition surcharge (7+ credits)",
+          "amount": 175,
+          "frequency": "per-term"
+        },
+        {
+          "label": "Undergraduate college fee (category 3, 12 or more credits)",
+          "amount": 745,
+          "frequency": "per-term"
+        },
+        {
+          "label": "Student-initiated fee (7+ credits)",
+          "amount": 404,
+          "frequency": "per-term"
+        },
+        {
+          "label": "Advanced Technology Fee (7+ credits)",
+          "amount": 100,
+          "frequency": "per-term"
+        }
+      ],
+      "pace": {
+        "min": 6,
+        "max": 18,
+        "defaultMin": 12,
+        "defaultMax": 15
+      },
+      "termLabel": "semester",
+      "termMonths": 4,
+      "sourceIds": [
+        "asu-fall-2026-campus-nonresident-tuition",
+        "asu-wue-2026",
+        "asu-yourtuition-2026-27"
+      ],
+      "missing": [
+        "Uses fall 2026 nonresident on-campus tuition for all metro Phoenix campuses: $1,488 per credit, capped at $17,858 at 12 or more credits. Arizona-resident on-campus tuition is $870 per credit, capped at $6,089 at 7 or more credits ($12,177 for two full-time semesters). Grants and scholarships are not applied.",
+        "Per-semester fees in this estimate assume 12 or more credits: $175 tuition surcharge, $745 undergraduate college fee (category 3), $404 student-initiated fee and $100 Advanced Technology Fee (total $1424). At fewer than 12 credits the college fee is lower; at fewer than 7 credits the surcharge, student-initiated fee and Advanced Technology Fee are lower.",
+        "WUE does not apply for students admitted fall 2026 or later (ASU no longer participates in WUE beginning with that term). The ASU Commitment Scholarship and other awards are not applied; transfer students are not eligible for the ASU Commitment Scholarship.",
+        "First-year and sophomore students in the Polytechnic School and New College may receive a 10% tuition discount; this estimate uses the standard all-campus schedule. Textbooks are not included. Classes follow a semester calendar."
       ]
     },
     {

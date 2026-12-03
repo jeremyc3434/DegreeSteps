@@ -1,0 +1,1935 @@
+{
+  "kind": "pathway-kit-program",
+  "version": 1,
+  "slug": "bs-psychology-campus",
+  "modelId": "curriculum-asu-bs-psychology-campus",
+  "routeIds": [
+    "asu-bs-psychology-campus"
+  ],
+  "title": "Bachelor of Science in Psychology (West Valley campus)",
+  "level": "bachelor",
+  "catalog": "ASU 2026-2027 curriculum checksheet (ASPGSBS)",
+  "totalCredits": 120,
+  "review": {
+    "status": "reviewed",
+    "reviewer": "Grok Bot (research round 3, on-campus)",
+    "reviewedOn": "2026-12-03"
+  },
+  "policies": {
+    "oneAwardPerSourceCourse": {
+      "value": true,
+      "basis": "ASU does not give exam credit that duplicates credit already earned or accepted, so each exam in this plan counts for one requirement.",
+      "sourceIds": [
+        "asu-catalog-credit-by-exam"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-catalog-credit-by-exam",
+          "text": "CLEP examination credit is not given if it duplicates credit previously earned by the student at the university or accepted by the university for work done elsewhere."
+        }
+      ]
+    }
+  },
+  "quotes": [
+    {
+      "sourceId": "asu-checksheet-2026-aspgsbs",
+      "text": "Psychology, BS"
+    },
+    {
+      "sourceId": "asu-checksheet-2026-aspgsbs",
+      "text": "Plan Code: ASPGSBS"
+    },
+    {
+      "sourceId": "asu-checksheet-2026-aspgsbs",
+      "text": "Catalog Year: 2026 - 2027"
+    },
+    {
+      "sourceId": "asu-checksheet-2026-aspgsbs",
+      "text": "120 minimum credit hours"
+    },
+    {
+      "sourceId": "asu-checksheet-2026-aspgsbs",
+      "text": "All ASU graduate and undergraduate academic programs are fully accredited by the Higher Learning Commission"
+    },
+    {
+      "sourceId": "asu-catalog-undergraduate-requirements",
+      "text": "Students must have completed a minimum of 120 credit hours to graduate with a baccalaureate degree; at least 45 credit hours must be in upper-division courses."
+    },
+    {
+      "sourceId": "asu-catalog-general-studies-gold",
+      "text": "All students enrolled in a baccalaureate or associate degree program must successfully complete a minimum of 35 credit hours of approved general studies courses."
+    },
+    {
+      "sourceId": "asu-catalog-general-studies-gold",
+      "text": "A well-planned program should enable a student to concurrently satisfy requirements at the university, college or school levels, and within their major."
+    },
+    {
+      "sourceId": "asu-catalog-transfer-credit",
+      "text": "The applicability of a specific transfer course toward an ASU degree program depends on the requirements of the department, division, college or school in which the student is enrolled at ASU."
+    },
+    {
+      "sourceId": "asu-catalog-transfer-credit",
+      "text": "The ASU college of a student's major determines how transfer courses fulfill the degree requirements of the ASU major."
+    },
+    {
+      "sourceId": "asu-catalog-general-studies-gold",
+      "text": "students must complete, per university graduation requirements , ENG 101 and ENG 102, or ENG 105 with a grade of \"C\" (2.00) or higher"
+    },
+    {
+      "sourceId": "asu-online-page-aspgsbs",
+      "text": "Total credit hours: 120"
+    },
+    {
+      "sourceId": "asu-degree-page-aspgsbs",
+      "text": "Locations West Valley (opens in new window) , Online (opens in new window)"
+    },
+    {
+      "sourceId": "asu-fall-2026-campus-nonresident-tuition",
+      "text": "Non-Resident Undergraduate Tuition $1,488 $2,976 $4,464 $5,952 $7,440 $8,928 $10,416 $11,904 $13,392 $14,880 $16,368 $17,858"
+    },
+    {
+      "sourceId": "asu-wue-2026",
+      "text": "Beginning with students admitted for fall 2026, ASU will no longer participate in the WUE program."
+    },
+    {
+      "sourceId": "asu-yourtuition-2026-27",
+      "text": "For nonresident students enrolled in an on-campus undergraduate degree program at ASU’s Downtown Phoenix, Polytechnic, Tempe or West Valley campus, base tuition will be $35,715."
+    }
+  ],
+  "modelFields": {
+    "catalogYear": "2026-2027",
+    "catalogIdentity": {
+      "kind": "reviewed-current-catalog",
+      "label": "ASU 2026-2027 curriculum checksheet: Psychology, BS (ASPGSBS)",
+      "sourceUrl": "https://degrees.apps.asu.edu/checksheet/2026/CAS/ASPGSBS/null",
+      "checkedOn": "2026-12-03"
+    },
+    "defaultProviders": [
+      "CLEP",
+      "DSST",
+      "ASU Universal Learner"
+    ],
+    "institutionMinCredits": 30,
+    "upperMinCredits": 45,
+    "majorMinInstitutionCredits": 0,
+    "externalMaxCredits": 90,
+    "policyEvidence": {
+      "externalMaxCredits": {
+        "value": 90,
+        "creditSystem": "semester",
+        "derived": true,
+        "sourceIds": [
+          "asu-catalog-undergraduate-requirements"
+        ],
+        "quotes": [
+          {
+            "sourceId": "asu-catalog-undergraduate-requirements",
+            "text": "Every candidate for an undergraduate degree is required to earn a minimum of 30 credit hours in resident credit courses at ASU."
+          },
+          {
+            "sourceId": "asu-catalog-undergraduate-requirements",
+            "text": "Students must have completed a minimum of 120 credit hours to graduate with a baccalaureate degree; at least 45 credit hours must be in upper-division courses."
+          }
+        ],
+        "scope": "ASU requires at least 30 resident credits for a bachelor’s degree, so at most 90 of 120 credits can come from outside ASU."
+      },
+      "institutionMinCredits": {
+        "value": 30,
+        "creditSystem": "semester",
+        "sourceIds": [
+          "asu-catalog-undergraduate-requirements"
+        ],
+        "quotes": [
+          {
+            "sourceId": "asu-catalog-undergraduate-requirements",
+            "text": "Every candidate for an undergraduate degree is required to earn a minimum of 30 credit hours in resident credit courses at ASU."
+          },
+          {
+            "sourceId": "asu-catalog-undergraduate-requirements",
+            "text": "Credit earned through independent learning, Advanced Placement testing, the College-Level Examination Program or an International Baccalaureate exam is excluded when calculating ASU resident hours."
+          }
+        ],
+        "scope": "At least 30 resident credits at ASU; CLEP credit does not count as resident credit."
+      },
+      "upperMinCredits": {
+        "value": 45,
+        "creditSystem": "semester",
+        "sourceIds": [
+          "asu-catalog-undergraduate-requirements",
+          "asu-checksheet-2026-aspgsbs"
+        ],
+        "quotes": [
+          {
+            "sourceId": "asu-catalog-undergraduate-requirements",
+            "text": "Students must have completed a minimum of 120 credit hours to graduate with a baccalaureate degree; at least 45 credit hours must be in upper-division courses."
+          }
+        ],
+        "scope": "At least 45 upper-division credits."
+      },
+      "alternativeMaxCredits": {
+        "value": 60,
+        "creditSystem": "semester",
+        "sourceIds": [
+          "asu-catalog-undergraduate-requirements"
+        ],
+        "quotes": [
+          {
+            "sourceId": "asu-catalog-undergraduate-requirements",
+            "text": "No more than 60 credit hours earned in independent learning courses or earned by comprehensive examination (including Advanced Placement, College-Level Examination Program, DANTES Subject Standardized Test, Cambridge International exam and International Baccalaureate exams) are accepted for credit toward the baccalaureate degree."
+          }
+        ],
+        "checkedOn": "2026-12-03",
+        "scope": "At most 60 credits by comprehensive examination (CLEP, DSST, AP, IB and others) or independent learning count toward a bachelor’s degree."
+      }
+    },
+    "alternativeMaxCredits": 60,
+    "alternativeCapSourceIds": [
+      "asu-catalog-undergraduate-requirements"
+    ],
+    "pricing": {
+      "model": "banded-term",
+      "termRate": 17858,
+      "partTimeRate": 1488,
+      "bandMin": 12,
+      "bandMax": 18,
+      "period": "semester",
+      "currency": "USD",
+      "fees": [
+        {
+          "id": "tuition-surcharge",
+          "label": "Tuition surcharge (7 or more credits)",
+          "amount": 175,
+          "per": "semester",
+          "currency": "USD"
+        },
+        {
+          "id": "college-fee",
+          "label": "Undergraduate college fee (category 2, 12 or more credits)",
+          "amount": 205,
+          "per": "semester",
+          "currency": "USD"
+        },
+        {
+          "id": "student-initiated-fee",
+          "label": "Student-initiated fee (7 or more credits)",
+          "amount": 404,
+          "per": "semester",
+          "currency": "USD"
+        },
+        {
+          "id": "advanced-technology-fee",
+          "label": "Advanced Technology Fee (7 or more credits)",
+          "amount": 100,
+          "per": "semester",
+          "currency": "USD"
+        }
+      ],
+      "sourceIds": [
+        "asu-fall-2026-campus-nonresident-tuition",
+        "asu-fall-2026-campus-resident-tuition",
+        "asu-wue-2026",
+        "asu-yourtuition-2026-27",
+        "asu-tuition-cost-2026"
+      ],
+      "sourceUrl": "https://catalog.asu.edu/tuitionandfees/fall26undergraddegreeprogallcampusnonresident",
+      "checkedOn": "2026-12-03",
+      "quotes": [
+        {
+          "sourceId": "asu-fall-2026-campus-nonresident-tuition",
+          "text": "Non-Resident Undergraduate Tuition $1,488 $2,976 $4,464 $5,952 $7,440 $8,928 $10,416 $11,904 $13,392 $14,880 $16,368 $17,858"
+        },
+        {
+          "sourceId": "asu-fall-2026-campus-nonresident-tuition",
+          "text": "Tuition Surcharge 25 50 75 100 125 150 175 175 175 175 175 175"
+        },
+        {
+          "sourceId": "asu-fall-2026-campus-nonresident-tuition",
+          "text": "Undergraduate College Fee 2 17 34 51 68 85 102 119 136 153 170 187 205"
+        },
+        {
+          "sourceId": "asu-fall-2026-campus-nonresident-tuition",
+          "text": "The College humanities and social sciences, New College sciences, CISA sciences, Public Service and Community Solutions, Global Futures and University College"
+        },
+        {
+          "sourceId": "asu-fall-2026-campus-nonresident-tuition",
+          "text": "Student-initiated Fee (4) 203 203 203 203 203 203 404 404 404 404 404 404"
+        },
+        {
+          "sourceId": "asu-fall-2026-campus-nonresident-tuition",
+          "text": "Advanced Technology Fee (6) 50 50 50 50 50 50 100 100 100 100 100 100"
+        },
+        {
+          "sourceId": "asu-fall-2026-campus-nonresident-tuition",
+          "text": "represent tuition and fees as currently approved for the 2026-2027 academic year."
+        },
+        {
+          "sourceId": "asu-yourtuition-2026-27",
+          "text": "For nonresident students enrolled in an on-campus undergraduate degree program at ASU’s Downtown Phoenix, Polytechnic, Tempe or West Valley campus, base tuition will be $35,715."
+        },
+        {
+          "sourceId": "asu-yourtuition-2026-27",
+          "text": "For Arizona residents enrolled in an on-campus undergraduate degree program at ASU’s Downtown Phoenix, Polytechnic, Tempe or West Valley campus, base tuition will be $12,177."
+        },
+        {
+          "sourceId": "asu-fall-2026-campus-resident-tuition",
+          "text": "Resident Undergraduate Tuition $870 $1,740 $2,610 $3,480 $4,350 $5,220 $6,089"
+        },
+        {
+          "sourceId": "asu-wue-2026",
+          "text": "Beginning with students admitted for fall 2026, ASU will no longer participate in the WUE program."
+        },
+        {
+          "sourceId": "asu-tuition-cost-2026",
+          "text": "First-year and sophomore students in the Polytechnic School and New College receive 10% discount on tuition."
+        }
+      ],
+      "notes": [
+        "Estimate for a nonresident student on the official fall 2026 all-campus schedule: $1,488 per credit, capped at $17,858 at 12 or more credits, plus a $175 tuition surcharge (7 or more credits), a $205 undergraduate college fee at 12 or more credits (New College of Interdisciplinary Arts and Sciences), a $404 student-initiated fee and a $100 Advanced Technology Fee (both at 7 or more credits). This planning estimate uses a 12-to-15 credit semester load, so those full-time amounts apply.",
+        "Arizona-resident on-campus base tuition is $870 per credit, capped at $6,089 at 7 or more credits ($12,177 for two full-time semesters). Resident college fees and the same surcharge and student fees apply at the resident schedule. Grants and scholarships are not applied.",
+        "The Western Undergraduate Exchange (WUE) rate does not apply to students admitted for fall 2026 or later: ASU no longer participates in WUE beginning with fall 2026 admission. This estimate uses the official nonresident on-campus rate, not a WUE rate.",
+        "First-year and sophomore students in the Polytechnic School and New College may receive a 10% tuition discount if they take all classes at the campus of their major. This estimate uses the standard all-campus schedule, because remaining university coursework after Universal Learner and exam credit may be at junior standing, and ASU’s bill decides.",
+        "Category 2 is the official all-campus schedule for New College sciences, Public Service and Community Solutions, and related colleges. ASU’s bill uses the category for the student’s program.",
+        "Official on-campus location is the West Valley campus (New College). This is the same plan code as the Online major (ASPGSBS), not the separate Polytechnic CISA psychology plan. This major is not offered at Tempe."
+      ],
+      "exclusions": [
+        "Textbooks and course materials are not included.",
+        "Exam fees for CLEP and DSST, and ASU Universal Learner course fees, are estimated separately.",
+        "Barrett Honors College fees and excess-hours tuition are not included.",
+        "Scholarships, including the ASU Commitment Scholarship and the New American University Scholarship, are not applied."
+      ]
+    },
+    "policySourceIds": [
+      "asu-catalog-undergraduate-requirements",
+      "asu-catalog-transfer-credit",
+      "asu-catalog-credit-by-exam",
+      "asu-catalog-general-studies-gold"
+    ],
+    "coverage": "complete",
+    "completeExecutablePathway": false,
+    "coverageLabel": "Complete 120-credit Bachelor of Science in Psychology on-campus ledger (West Valley campus) from ASU’s 2026-2027 curriculum checksheet and General Studies Gold, with outside options only from ASU’s CLEP and DSST credit tables, plus ASU Universal Learner Courses taken before admission.",
+    "curriculumSections": [
+      {
+        "id": "general-studies",
+        "title": "General Studies Gold areas not carried by required courses",
+        "parentId": "general",
+        "requirementIds": [
+          "gs-huad-1",
+          "gs-huad-2",
+          "gs-amit",
+          "gs-civi",
+          "gs-gcsi",
+          "gs-sust"
+        ],
+        "sourceId": "asu-catalog-general-studies-gold"
+      },
+      {
+        "id": "psychology-core",
+        "title": "Psychology Core (13 credits)",
+        "parentId": "major",
+        "requirementIds": [
+          "psy-101",
+          "psy-230",
+          "psy-290",
+          "psy-330"
+        ],
+        "sourceId": "asu-checksheet-2026-aspgsbs"
+      },
+      {
+        "id": "psychology-electives",
+        "title": "Psychology Electives (27 credits)",
+        "parentId": "major",
+        "requirementIds": [
+          "psy-elective-any-level",
+          "psy-upper-elective-1",
+          "psy-upper-elective-2",
+          "psy-upper-elective-3",
+          "psy-upper-elective-4",
+          "cognitive-science-elective-1",
+          "cognitive-science-elective-2",
+          "social-developmental-elective-1",
+          "social-developmental-elective-2"
+        ],
+        "sourceId": "asu-checksheet-2026-aspgsbs"
+      },
+      {
+        "id": "new-college",
+        "title": "New College and interdisciplinary requirements (26 credits)",
+        "parentId": "major",
+        "requirementIds": [
+          "new-college-global-civic-1",
+          "new-college-global-civic-2",
+          "interdisciplinary-requirement",
+          "life-science-lecture-lab",
+          "additional-scit",
+          "math-mat-119-or-170",
+          "psychology-related-area",
+          "first-year-seminar"
+        ],
+        "sourceId": "asu-checksheet-2026-aspgsbs"
+      },
+      {
+        "id": "first-year-composition",
+        "title": "First-Year Composition (6 credits)",
+        "parentId": "general",
+        "requirementIds": [
+          "eng-101",
+          "eng-102"
+        ],
+        "sourceId": "asu-checksheet-2026-aspgsbs"
+      },
+      {
+        "id": "university-electives",
+        "title": "University electives",
+        "parentId": "elective",
+        "requirementIds": [
+          "university-elective-1",
+          "university-elective-2",
+          "university-elective-3",
+          "university-elective-4",
+          "university-elective-5",
+          "university-elective-6",
+          "university-elective-7",
+          "university-elective-8",
+          "university-elective-9",
+          "university-elective-10"
+        ],
+        "sourceId": "asu-checksheet-2026-aspgsbs"
+      }
+    ],
+    "rulesNotes": [
+      "Credits are semester credits.",
+      "Outside options come only from ASU’s CLEP and DSST credit tables. When the ASU course an exam earns is one this program names, the option is a school-published match; elective and rule-based placements need ASU’s confirmation.",
+      "ASU Universal Learner Courses are ASU’s own courses ($25 to enroll plus $400 to add the credit to an ASU transcript). They are only for learners not yet admitted to an ASU degree, so take them first. DegreeSteps counts them as outside credit, together with CLEP and DSST toward the 60-credit independent-learning and exam cap, until ASU confirms whether they count as resident credit.",
+      "ASU publishes no course equivalencies for Sophia, Study.com, StraighterLine or similar providers, so this plan does not use them. Ask ASU before counting on that credit.",
+      "At least 30 credits must be ASU resident credit (CLEP credit does not count as resident credit); at most 60 credits by examination; at least 45 upper-division credits.",
+      "General Studies Gold (35 credits) is planned as the checksheet’s designated courses plus separate requirements for the Gold areas the named required courses do not carry. One course can count toward a Gold area and another requirement at the same time; ASU’s degree audit decides.",
+      "CLEP credit cannot meet the Scientific Thinking in Natural Sciences (SCIT) area.",
+      "Cost and pace are estimates: nonresident on-campus tuition and fees for fall 2026 (all campuses), billed by the semester. Official on-campus location is the West Valley campus (New College). This is the same plan code as the Online major (ASPGSBS), not the separate Polytechnic CISA psychology plan. This major is not offered at Tempe. WUE does not apply for students admitted fall 2026 or later."
+    ],
+    "unresolved": [],
+    "policyReview": [
+      {
+        "field": "alternativeMaxCredits",
+        "status": "resolved",
+        "resolution": "published-limit",
+        "sourceIds": [
+          "asu-catalog-undergraduate-requirements"
+        ],
+        "quotes": [
+          {
+            "sourceId": "asu-catalog-undergraduate-requirements",
+            "text": "No more than 60 credit hours earned in independent learning courses or earned by comprehensive examination (including Advanced Placement, College-Level Examination Program, DANTES Subject Standardized Test, Cambridge International exam and International Baccalaureate exams) are accepted for credit toward the baccalaureate degree."
+          }
+        ],
+        "checkedOn": "2026-12-03",
+        "message": "ASU accepts at most 60 credits by examination toward a bachelor’s degree."
+      }
+    ]
+  },
+  "requirements": [
+    {
+      "id": "psy-101",
+      "title": "Introduction to Psychology",
+      "credits": 3,
+      "category": "major",
+      "group": "psychology-core",
+      "subgroup": "psychology-core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "asu-checksheet-2026-aspgsbs"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-checksheet-2026-aspgsbs",
+          "text": "Psychology Core"
+        },
+        {
+          "sourceId": "asu-checksheet-2026-aspgsbs",
+          "text": "PSY 101 Introduction to Psychology"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "PSY 101",
+          "title": "Introduction to Psychology",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "asu-checksheet-2026-aspgsbs"
+          ]
+        }
+      ],
+      "notes": "Required course.",
+      "code": "PSY 101",
+      "optionRows": [
+        "asu-clep-clep-0020@asu-exact-named-course",
+        "asu-ulc-psy-101@asu-ulc-exact-course",
+        {
+          "inline": {
+            "id": "university-psy-101",
+            "provider": "University",
+            "code": "PSY 101",
+            "title": "Introduction to Psychology",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "asu-checksheet-2026-aspgsbs"
+            ],
+            "evidence": "published"
+          }
+        }
+      ]
+    },
+    {
+      "id": "psy-230",
+      "title": "Introduction to Statistics",
+      "credits": 3,
+      "category": "major",
+      "group": "psychology-core",
+      "subgroup": "psychology-core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "asu-checksheet-2026-aspgsbs"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-checksheet-2026-aspgsbs",
+          "text": "PSY 230 Introduction to Statistics"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "PSY 230",
+          "title": "Introduction to Statistics",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "asu-checksheet-2026-aspgsbs"
+          ]
+        }
+      ],
+      "notes": "Required course.",
+      "code": "PSY 230",
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-psy-230",
+            "provider": "University",
+            "code": "PSY 230",
+            "title": "Introduction to Statistics",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "asu-checksheet-2026-aspgsbs"
+            ],
+            "evidence": "published"
+          }
+        }
+      ]
+    },
+    {
+      "id": "psy-290",
+      "title": "Research Methods",
+      "credits": 4,
+      "category": "major",
+      "group": "psychology-core",
+      "subgroup": "psychology-core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "asu-checksheet-2026-aspgsbs"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-checksheet-2026-aspgsbs",
+          "text": "PSY 290 Research Methods"
+        },
+        {
+          "sourceId": "asu-checksheet-2026-aspgsbs",
+          "text": "PSY 290 Research Methods (SCIT) 4 credit hours"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "PSY 290",
+          "title": "Research Methods",
+          "credits": 4,
+          "upper": false,
+          "sourceIds": [
+            "asu-checksheet-2026-aspgsbs"
+          ]
+        }
+      ],
+      "notes": "Required course (4 credits); carries the Scientific Thinking in Natural Sciences (SCIT) designation.",
+      "code": "PSY 290",
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-psy-290",
+            "provider": "University",
+            "code": "PSY 290",
+            "title": "Research Methods",
+            "credits": 4,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "asu-checksheet-2026-aspgsbs"
+            ],
+            "evidence": "published"
+          }
+        }
+      ]
+    },
+    {
+      "id": "psy-330",
+      "title": "Statistical Methods",
+      "credits": 3,
+      "category": "major",
+      "group": "psychology-core",
+      "subgroup": "psychology-core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "asu-checksheet-2026-aspgsbs"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-checksheet-2026-aspgsbs",
+          "text": "PSY 330 Statistical Methods"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "PSY 330",
+          "title": "Statistical Methods",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "asu-checksheet-2026-aspgsbs"
+          ]
+        }
+      ],
+      "notes": "Required course.",
+      "code": "PSY 330",
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-psy-330",
+            "provider": "University",
+            "code": "PSY 330",
+            "title": "Statistical Methods",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "asu-checksheet-2026-aspgsbs"
+            ],
+            "evidence": "published"
+          }
+        }
+      ]
+    },
+    {
+      "id": "psy-elective-any-level",
+      "title": "PSY elective (200-, 300- or 400-level list)",
+      "credits": 3,
+      "category": "major",
+      "group": "psychology-electives",
+      "subgroup": "psychology-electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "asu-checksheet-2026-aspgsbs"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-checksheet-2026-aspgsbs",
+          "text": "Psychology Electives"
+        },
+        {
+          "sourceId": "asu-checksheet-2026-aspgsbs",
+          "text": "200-Level"
+        },
+        {
+          "sourceId": "asu-checksheet-2026-aspgsbs",
+          "text": "PSY 211 The Criminal Mind"
+        },
+        {
+          "sourceId": "asu-checksheet-2026-aspgsbs",
+          "text": "PSY 215 Psychology of Work"
+        }
+      ],
+      "notes": "One psychology elective from the checksheet’s 200-, 300- or 400-level lists.",
+      "slot": {
+        "kind": "major-elective",
+        "label": "PSY elective (200-, 300- or 400-level list)"
+      }
+    },
+    {
+      "id": "psy-upper-elective-1",
+      "title": "Upper-division psychology elective · 1 of 4",
+      "credits": 3,
+      "category": "major",
+      "group": "psychology-electives",
+      "subgroup": "psychology-electives",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "asu-checksheet-2026-aspgsbs"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-checksheet-2026-aspgsbs",
+          "text": "Up to 3 credit hours of experiential learning (PSY 384/399/484/493/499) may apply toward this requirement."
+        }
+      ],
+      "notes": "12 upper-division credits from the checksheet’s 300- and 400-level PSY lists.",
+      "slot": {
+        "kind": "major-elective",
+        "label": "Upper-division psychology elective"
+      }
+    },
+    {
+      "id": "psy-upper-elective-2",
+      "title": "Upper-division psychology elective · 2 of 4",
+      "credits": 3,
+      "category": "major",
+      "group": "psychology-electives",
+      "subgroup": "psychology-electives",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "asu-checksheet-2026-aspgsbs"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-checksheet-2026-aspgsbs",
+          "text": "Up to 3 credit hours of experiential learning (PSY 384/399/484/493/499) may apply toward this requirement."
+        }
+      ],
+      "notes": "12 upper-division credits from the checksheet’s 300- and 400-level PSY lists.",
+      "slot": {
+        "kind": "major-elective",
+        "label": "Upper-division psychology elective"
+      }
+    },
+    {
+      "id": "psy-upper-elective-3",
+      "title": "Upper-division psychology elective · 3 of 4",
+      "credits": 3,
+      "category": "major",
+      "group": "psychology-electives",
+      "subgroup": "psychology-electives",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "asu-checksheet-2026-aspgsbs"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-checksheet-2026-aspgsbs",
+          "text": "Up to 3 credit hours of experiential learning (PSY 384/399/484/493/499) may apply toward this requirement."
+        }
+      ],
+      "notes": "12 upper-division credits from the checksheet’s 300- and 400-level PSY lists.",
+      "slot": {
+        "kind": "major-elective",
+        "label": "Upper-division psychology elective"
+      }
+    },
+    {
+      "id": "psy-upper-elective-4",
+      "title": "Upper-division psychology elective · 4 of 4",
+      "credits": 3,
+      "category": "major",
+      "group": "psychology-electives",
+      "subgroup": "psychology-electives",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "asu-checksheet-2026-aspgsbs"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-checksheet-2026-aspgsbs",
+          "text": "Up to 3 credit hours of experiential learning (PSY 384/399/484/493/499) may apply toward this requirement."
+        }
+      ],
+      "notes": "12 upper-division credits from the checksheet’s 300- and 400-level PSY lists.",
+      "slot": {
+        "kind": "major-elective",
+        "label": "Upper-division psychology elective"
+      }
+    },
+    {
+      "id": "cognitive-science-elective-1",
+      "title": "Upper-division Cognitive Science elective · 1 of 2",
+      "credits": 3,
+      "category": "major",
+      "group": "psychology-electives",
+      "subgroup": "psychology-electives",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "asu-checksheet-2026-aspgsbs"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-checksheet-2026-aspgsbs",
+          "text": "Cognitive Science Electives"
+        },
+        {
+          "sourceId": "asu-checksheet-2026-aspgsbs",
+          "text": "PSY 470 Psychopharmacology"
+        }
+      ],
+      "notes": "6 upper-division credits from the Cognitive Science list.",
+      "slot": {
+        "kind": "major-elective",
+        "label": "Upper-division Cognitive Science elective"
+      }
+    },
+    {
+      "id": "cognitive-science-elective-2",
+      "title": "Upper-division Cognitive Science elective · 2 of 2",
+      "credits": 3,
+      "category": "major",
+      "group": "psychology-electives",
+      "subgroup": "psychology-electives",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "asu-checksheet-2026-aspgsbs"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-checksheet-2026-aspgsbs",
+          "text": "Cognitive Science Electives"
+        },
+        {
+          "sourceId": "asu-checksheet-2026-aspgsbs",
+          "text": "PSY 470 Psychopharmacology"
+        }
+      ],
+      "notes": "6 upper-division credits from the Cognitive Science list.",
+      "slot": {
+        "kind": "major-elective",
+        "label": "Upper-division Cognitive Science elective"
+      }
+    },
+    {
+      "id": "social-developmental-elective-1",
+      "title": "Upper-division Social and Developmental Psychology elective · 1 of 2",
+      "credits": 3,
+      "category": "major",
+      "group": "psychology-electives",
+      "subgroup": "psychology-electives",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "asu-checksheet-2026-aspgsbs"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-checksheet-2026-aspgsbs",
+          "text": "Social and Developmental Psychology Electives"
+        },
+        {
+          "sourceId": "asu-checksheet-2026-aspgsbs",
+          "text": "PSY 443 Child and Adolescent Psychological Disorders"
+        }
+      ],
+      "notes": "6 upper-division credits from the Social and Developmental Psychology list.",
+      "slot": {
+        "kind": "major-elective",
+        "label": "Upper-division Social and Developmental Psychology elective"
+      }
+    },
+    {
+      "id": "social-developmental-elective-2",
+      "title": "Upper-division Social and Developmental Psychology elective · 2 of 2",
+      "credits": 3,
+      "category": "major",
+      "group": "psychology-electives",
+      "subgroup": "psychology-electives",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "asu-checksheet-2026-aspgsbs"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-checksheet-2026-aspgsbs",
+          "text": "Social and Developmental Psychology Electives"
+        },
+        {
+          "sourceId": "asu-checksheet-2026-aspgsbs",
+          "text": "PSY 443 Child and Adolescent Psychological Disorders"
+        }
+      ],
+      "notes": "6 upper-division credits from the Social and Developmental Psychology list.",
+      "slot": {
+        "kind": "major-elective",
+        "label": "Upper-division Social and Developmental Psychology elective"
+      }
+    },
+    {
+      "id": "new-college-global-civic-1",
+      "title": "New College proficiency: upper-division GCSI or CIVI course · 1 of 2",
+      "credits": 3,
+      "category": "major",
+      "group": "new-college",
+      "subgroup": "new-college",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "asu-checksheet-2026-aspgsbs"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-checksheet-2026-aspgsbs",
+          "text": "New College Proficiency - Global and Civic Engagement"
+        },
+        {
+          "sourceId": "asu-checksheet-2026-aspgsbs",
+          "text": "satisfied through completion of six credits of upper-division courses with a Global Communities, Societies and Individuals (GCSI) or Governance and Civic Engagement (CIVI) designation, in addition to the courses used to meet the university general studies"
+        }
+      ],
+      "notes": "Six upper-division credits carrying GCSI or CIVI, in addition to the courses that meet General Studies Gold.",
+      "slot": {
+        "kind": "major-elective",
+        "label": "New College proficiency: upper-division GCSI or CIVI course"
+      }
+    },
+    {
+      "id": "new-college-global-civic-2",
+      "title": "New College proficiency: upper-division GCSI or CIVI course · 2 of 2",
+      "credits": 3,
+      "category": "major",
+      "group": "new-college",
+      "subgroup": "new-college",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "asu-checksheet-2026-aspgsbs"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-checksheet-2026-aspgsbs",
+          "text": "New College Proficiency - Global and Civic Engagement"
+        },
+        {
+          "sourceId": "asu-checksheet-2026-aspgsbs",
+          "text": "satisfied through completion of six credits of upper-division courses with a Global Communities, Societies and Individuals (GCSI) or Governance and Civic Engagement (CIVI) designation, in addition to the courses used to meet the university general studies"
+        }
+      ],
+      "notes": "Six upper-division credits carrying GCSI or CIVI, in addition to the courses that meet General Studies Gold.",
+      "slot": {
+        "kind": "major-elective",
+        "label": "New College proficiency: upper-division GCSI or CIVI course"
+      }
+    },
+    {
+      "id": "interdisciplinary-requirement",
+      "title": "Interdisciplinary requirement (ACO 100, CIS 105, CSE 180 or EDT 180)",
+      "credits": 3,
+      "category": "major",
+      "group": "new-college",
+      "subgroup": "new-college",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": false,
+      "sourceIds": [
+        "asu-checksheet-2026-aspgsbs"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-checksheet-2026-aspgsbs",
+          "text": "Interdisciplinary Requirements"
+        },
+        {
+          "sourceId": "asu-checksheet-2026-aspgsbs",
+          "text": "ACO 100 All About Data: Design, Query, and Visualization"
+        },
+        {
+          "sourceId": "asu-checksheet-2026-aspgsbs",
+          "text": "EDT 180 Technology Literacy: Problem Solving using Digital Technology Applications"
+        }
+      ],
+      "notes": "",
+      "institutionOptions": [
+        {
+          "code": "ACO 100",
+          "title": "All About Data: Design, Query, and Visualization",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "asu-checksheet-2026-aspgsbs"
+          ]
+        },
+        {
+          "code": "CIS 105",
+          "title": "Computer Applications and Information Technology",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "asu-checksheet-2026-aspgsbs"
+          ]
+        },
+        {
+          "code": "CSE 180",
+          "title": "Computing, Data and AI Literacy",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "asu-checksheet-2026-aspgsbs"
+          ]
+        },
+        {
+          "code": "EDT 180",
+          "title": "Technology Literacy: Problem Solving using Digital Technology Applications",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "asu-checksheet-2026-aspgsbs"
+          ]
+        }
+      ],
+      "optionRows": [
+        "asu-ulc-cis-105@asu-ulc-exact-course",
+        {
+          "inline": {
+            "id": "university-aco-100",
+            "provider": "University",
+            "code": "ACO 100",
+            "title": "All About Data: Design, Query, and Visualization",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "asu-checksheet-2026-aspgsbs"
+            ],
+            "evidence": "published"
+          }
+        },
+        {
+          "inline": {
+            "id": "university-cis-105",
+            "provider": "University",
+            "code": "CIS 105",
+            "title": "Computer Applications and Information Technology",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "asu-checksheet-2026-aspgsbs"
+            ],
+            "evidence": "published"
+          }
+        },
+        {
+          "inline": {
+            "id": "university-cse-180",
+            "provider": "University",
+            "code": "CSE 180",
+            "title": "Computing, Data and AI Literacy",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "asu-checksheet-2026-aspgsbs"
+            ],
+            "evidence": "published"
+          }
+        },
+        {
+          "inline": {
+            "id": "university-edt-180",
+            "provider": "University",
+            "code": "EDT 180",
+            "title": "Technology Literacy: Problem Solving using Digital Technology Applications",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "asu-checksheet-2026-aspgsbs"
+            ],
+            "evidence": "published"
+          }
+        }
+      ]
+    },
+    {
+      "id": "life-science-lecture-lab",
+      "title": "Life Science lecture and lab (SCIT; BCH, BIO, FOR, LSC or MIC)",
+      "credits": 4,
+      "category": "major",
+      "group": "new-college",
+      "subgroup": "new-college",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "asu-checksheet-2026-aspgsbs"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-checksheet-2026-aspgsbs",
+          "text": "Life Science Lecture and Lab"
+        },
+        {
+          "sourceId": "asu-checksheet-2026-aspgsbs",
+          "text": "Students must complete a lecture and lab combination with the General Studies SCIT designation from one of the above subject codes."
+        }
+      ],
+      "notes": "A lecture and lab with SCIT from BCH, BIO, FOR, LSC or MIC. CLEP credit cannot meet SCIT.",
+      "slot": {
+        "kind": "major-elective",
+        "label": "Life Science lecture and lab (SCIT; BCH, BIO, FOR, LSC or MIC)"
+      }
+    },
+    {
+      "id": "additional-scit",
+      "title": "Scientific Thinking in Natural Sciences (SCIT), second course",
+      "credits": 4,
+      "category": "major",
+      "group": "new-college",
+      "subgroup": "new-college",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "asu-checksheet-2026-aspgsbs"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-checksheet-2026-aspgsbs",
+          "text": "Scientific Thinking in Natural Sciences (SCIT)"
+        },
+        {
+          "sourceId": "asu-checksheet-2026-aspgsbs",
+          "text": "PSY 290 does not count towards this requirement."
+        }
+      ],
+      "notes": "A second SCIT course (PSY 290 does not count). CLEP credit cannot meet SCIT.",
+      "slot": {
+        "kind": "major-elective",
+        "label": "Scientific Thinking in Natural Sciences (SCIT), second course"
+      }
+    },
+    {
+      "id": "math-mat-119-or-170",
+      "title": "MAT 119 Finite Mathematics or MAT 170 Precalculus",
+      "credits": 3,
+      "category": "major",
+      "group": "new-college",
+      "subgroup": "new-college",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "asu-checksheet-2026-aspgsbs"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-checksheet-2026-aspgsbs",
+          "text": "MAT 119 Finite Mathematics"
+        },
+        {
+          "sourceId": "asu-checksheet-2026-aspgsbs",
+          "text": "MAT 170 Precalculus"
+        },
+        {
+          "sourceId": "asu-checksheet-2026-aspgsbs",
+          "text": "or higher level MATH general studies course"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "MAT 119",
+          "title": "Finite Mathematics",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "asu-checksheet-2026-aspgsbs"
+          ]
+        },
+        {
+          "code": "MAT 170",
+          "title": "Precalculus",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "asu-checksheet-2026-aspgsbs"
+          ]
+        }
+      ],
+      "notes": "MAT 119, MAT 170 or a higher-level MATH general studies course.",
+      "optionRows": [
+        "asu-ulc-mat-170@asu-ulc-exact-course",
+        {
+          "inline": {
+            "id": "university-mat-119",
+            "provider": "University",
+            "code": "MAT 119",
+            "title": "Finite Mathematics",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "asu-checksheet-2026-aspgsbs"
+            ],
+            "evidence": "published"
+          }
+        },
+        {
+          "inline": {
+            "id": "university-mat-170",
+            "provider": "University",
+            "code": "MAT 170",
+            "title": "Precalculus",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "asu-checksheet-2026-aspgsbs"
+            ],
+            "evidence": "published"
+          }
+        }
+      ]
+    },
+    {
+      "id": "psychology-related-area",
+      "title": "Psychology related area elective (ASB, … or SOC)",
+      "credits": 3,
+      "category": "major",
+      "group": "new-college",
+      "subgroup": "new-college",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "psychology-related-area",
+      "areaRequirement": true,
+      "sourceIds": [
+        "asu-checksheet-2026-aspgsbs"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-checksheet-2026-aspgsbs",
+          "text": "Psychology Related Area Electives"
+        },
+        {
+          "sourceId": "asu-checksheet-2026-aspgsbs",
+          "text": "SOC Elective"
+        }
+      ],
+      "notes": "One course from the related-area subjects the checksheet lists (for example SOC).",
+      "optionRows": [
+        "asu-clep-clep-0026@asu-rule-placement"
+      ]
+    },
+    {
+      "id": "first-year-seminar",
+      "title": "First-year seminar: NEW 101 (first-year students) or IAS 300 (transfer students)",
+      "credits": 3,
+      "category": "general",
+      "group": "new-college",
+      "subgroup": "new-college",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "asu-checksheet-2026-aspgsbs"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-checksheet-2026-aspgsbs",
+          "text": "NEW 101 (or other ASU college equivalent) is required for all first-year students. IAS 300 is required for all transfer students in New College."
+        }
+      ],
+      "notes": "Listed as 1–3 credits. Planned at 3 credits because IAS 300, which New College requires of transfer students, is a 3-credit course; first-year students take NEW 101 instead.",
+      "slot": {
+        "kind": "gen-ed",
+        "label": "First-year seminar: NEW 101 (first-year students) or IAS 300 (transfer students)"
+      }
+    },
+    {
+      "id": "eng-101",
+      "title": "ENG 101 First-Year Composition or ENG 105 Advanced First-Year Composition or ENG 107 First-Year Composition",
+      "credits": 3,
+      "category": "general",
+      "group": "first-year-composition",
+      "subgroup": "first-year-composition",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "asu-checksheet-2026-aspgsbs"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-checksheet-2026-aspgsbs",
+          "text": "First-Year Composition"
+        },
+        {
+          "sourceId": "asu-checksheet-2026-aspgsbs",
+          "text": "ENG 101 First-Year Composition"
+        },
+        {
+          "sourceId": "asu-checksheet-2026-aspgsbs",
+          "text": "ENG 105 Advanced First-Year Composition"
+        },
+        {
+          "sourceId": "asu-checksheet-2026-aspgsbs",
+          "text": "ENG 107 First-Year Composition"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "ENG 101",
+          "title": "First-Year Composition",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "asu-checksheet-2026-aspgsbs"
+          ]
+        },
+        {
+          "code": "ENG 105",
+          "title": "Advanced First-Year Composition",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "asu-checksheet-2026-aspgsbs"
+          ]
+        },
+        {
+          "code": "ENG 107",
+          "title": "First-Year Composition",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "asu-checksheet-2026-aspgsbs"
+          ]
+        }
+      ],
+      "notes": "First-year composition: ENG 101 and ENG 102, or ENG 105 alone, or ENG 107 and ENG 108.",
+      "optionRows": [
+        "asu-ulc-eng-101@asu-ulc-exact-course",
+        {
+          "inline": {
+            "id": "university-eng-101",
+            "provider": "University",
+            "code": "ENG 101",
+            "title": "First-Year Composition",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "asu-checksheet-2026-aspgsbs"
+            ],
+            "evidence": "published"
+          }
+        },
+        {
+          "inline": {
+            "id": "university-eng-105",
+            "provider": "University",
+            "code": "ENG 105",
+            "title": "Advanced First-Year Composition",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "asu-checksheet-2026-aspgsbs"
+            ],
+            "evidence": "published"
+          }
+        },
+        {
+          "inline": {
+            "id": "university-eng-107",
+            "provider": "University",
+            "code": "ENG 107",
+            "title": "First-Year Composition",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "asu-checksheet-2026-aspgsbs"
+            ],
+            "evidence": "published"
+          }
+        }
+      ]
+    },
+    {
+      "id": "eng-102",
+      "title": "ENG 102 First-Year Composition or ENG 108 First-Year Composition",
+      "credits": 3,
+      "category": "general",
+      "group": "first-year-composition",
+      "subgroup": "first-year-composition",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "asu-checksheet-2026-aspgsbs"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-checksheet-2026-aspgsbs",
+          "text": "ENG 102 First-Year Composition"
+        },
+        {
+          "sourceId": "asu-checksheet-2026-aspgsbs",
+          "text": "ENG 108 First-Year Composition"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "ENG 102",
+          "title": "First-Year Composition",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "asu-checksheet-2026-aspgsbs"
+          ]
+        },
+        {
+          "code": "ENG 108",
+          "title": "First-Year Composition",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "asu-checksheet-2026-aspgsbs"
+          ]
+        }
+      ],
+      "notes": "Second first-year composition course (not needed after ENG 105).",
+      "optionRows": [
+        "asu-ulc-eng-102@asu-ulc-exact-course",
+        {
+          "inline": {
+            "id": "university-eng-102",
+            "provider": "University",
+            "code": "ENG 102",
+            "title": "First-Year Composition",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "asu-checksheet-2026-aspgsbs"
+            ],
+            "evidence": "published"
+          }
+        },
+        {
+          "inline": {
+            "id": "university-eng-108",
+            "provider": "University",
+            "code": "ENG 108",
+            "title": "First-Year Composition",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "asu-checksheet-2026-aspgsbs"
+            ],
+            "evidence": "published"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gs-huad-1",
+      "title": "General Studies Gold: Humanities, Arts and Design (HUAD) · 1 of 2",
+      "credits": 3,
+      "category": "general",
+      "group": "general-studies",
+      "subgroup": "general-studies",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "asu-checksheet-2026-aspgsbs",
+        "asu-catalog-general-studies-gold"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-catalog-general-studies-gold",
+          "text": "Humanities, Arts and Design (six credit hours - two courses)"
+        },
+        {
+          "sourceId": "asu-catalog-general-studies-gold",
+          "text": "All students enrolled in a baccalaureate or associate degree program must successfully complete a minimum of 35 credit hours of approved general studies courses."
+        },
+        {
+          "sourceId": "asu-catalog-general-studies-gold",
+          "text": "A well-planned program should enable a student to concurrently satisfy requirements at the university, college or school levels, and within their major."
+        }
+      ],
+      "notes": "General Studies Gold requires six credit hours - two courses of HUAD; none of this program’s named required courses carries HUAD on the checksheet, so it is planned separately. A course can count here and toward another requirement at the same time when it carries the designation.",
+      "slot": {
+        "kind": "gen-ed",
+        "label": "General Studies Gold: Humanities, Arts and Design (HUAD)"
+      }
+    },
+    {
+      "id": "gs-huad-2",
+      "title": "General Studies Gold: Humanities, Arts and Design (HUAD) · 2 of 2",
+      "credits": 3,
+      "category": "general",
+      "group": "general-studies",
+      "subgroup": "general-studies",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "asu-checksheet-2026-aspgsbs",
+        "asu-catalog-general-studies-gold"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-catalog-general-studies-gold",
+          "text": "Humanities, Arts and Design (six credit hours - two courses)"
+        },
+        {
+          "sourceId": "asu-catalog-general-studies-gold",
+          "text": "All students enrolled in a baccalaureate or associate degree program must successfully complete a minimum of 35 credit hours of approved general studies courses."
+        },
+        {
+          "sourceId": "asu-catalog-general-studies-gold",
+          "text": "A well-planned program should enable a student to concurrently satisfy requirements at the university, college or school levels, and within their major."
+        }
+      ],
+      "notes": "General Studies Gold requires six credit hours - two courses of HUAD; none of this program’s named required courses carries HUAD on the checksheet, so it is planned separately. A course can count here and toward another requirement at the same time when it carries the designation.",
+      "slot": {
+        "kind": "gen-ed",
+        "label": "General Studies Gold: Humanities, Arts and Design (HUAD)"
+      }
+    },
+    {
+      "id": "gs-amit",
+      "title": "General Studies Gold: American Institutions (AMIT)",
+      "credits": 3,
+      "category": "general",
+      "group": "general-studies",
+      "subgroup": "general-studies",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "asu-checksheet-2026-aspgsbs",
+        "asu-catalog-general-studies-gold"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-catalog-general-studies-gold",
+          "text": "American Institutions (three credit hours)"
+        },
+        {
+          "sourceId": "asu-catalog-general-studies-gold",
+          "text": "All students enrolled in a baccalaureate or associate degree program must successfully complete a minimum of 35 credit hours of approved general studies courses."
+        },
+        {
+          "sourceId": "asu-catalog-general-studies-gold",
+          "text": "A well-planned program should enable a student to concurrently satisfy requirements at the university, college or school levels, and within their major."
+        }
+      ],
+      "notes": "General Studies Gold requires three credit hours of AMIT; none of this program’s named required courses carries AMIT on the checksheet, so it is planned separately. A course can count here and toward another requirement at the same time when it carries the designation.",
+      "slot": {
+        "kind": "gen-ed",
+        "label": "General Studies Gold: American Institutions (AMIT)"
+      }
+    },
+    {
+      "id": "gs-civi",
+      "title": "General Studies Gold: Governance and Civic Engagement (CIVI)",
+      "credits": 3,
+      "category": "general",
+      "group": "general-studies",
+      "subgroup": "general-studies",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "asu-checksheet-2026-aspgsbs",
+        "asu-catalog-general-studies-gold"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-catalog-general-studies-gold",
+          "text": "Governance and Civic Engagement (three credit hours)"
+        },
+        {
+          "sourceId": "asu-catalog-general-studies-gold",
+          "text": "All students enrolled in a baccalaureate or associate degree program must successfully complete a minimum of 35 credit hours of approved general studies courses."
+        },
+        {
+          "sourceId": "asu-catalog-general-studies-gold",
+          "text": "A well-planned program should enable a student to concurrently satisfy requirements at the university, college or school levels, and within their major."
+        }
+      ],
+      "notes": "General Studies Gold requires three credit hours of CIVI; none of this program’s named required courses carries CIVI on the checksheet, so it is planned separately. A course can count here and toward another requirement at the same time when it carries the designation.",
+      "slot": {
+        "kind": "gen-ed",
+        "label": "General Studies Gold: Governance and Civic Engagement (CIVI)"
+      }
+    },
+    {
+      "id": "gs-gcsi",
+      "title": "General Studies Gold: Global Communities, Societies and Individuals (GCSI)",
+      "credits": 3,
+      "category": "general",
+      "group": "general-studies",
+      "subgroup": "general-studies",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "asu-checksheet-2026-aspgsbs",
+        "asu-catalog-general-studies-gold"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-catalog-general-studies-gold",
+          "text": "Global Communities, Societies and Individuals (three credit hours)"
+        },
+        {
+          "sourceId": "asu-catalog-general-studies-gold",
+          "text": "All students enrolled in a baccalaureate or associate degree program must successfully complete a minimum of 35 credit hours of approved general studies courses."
+        },
+        {
+          "sourceId": "asu-catalog-general-studies-gold",
+          "text": "A well-planned program should enable a student to concurrently satisfy requirements at the university, college or school levels, and within their major."
+        }
+      ],
+      "notes": "General Studies Gold requires three credit hours of GCSI; none of this program’s named required courses carries GCSI on the checksheet, so it is planned separately. A course can count here and toward another requirement at the same time when it carries the designation.",
+      "slot": {
+        "kind": "gen-ed",
+        "label": "General Studies Gold: Global Communities, Societies and Individuals (GCSI)"
+      }
+    },
+    {
+      "id": "gs-sust",
+      "title": "General Studies Gold: Sustainability (SUST)",
+      "credits": 3,
+      "category": "general",
+      "group": "general-studies",
+      "subgroup": "general-studies",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "asu-checksheet-2026-aspgsbs",
+        "asu-catalog-general-studies-gold"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-catalog-general-studies-gold",
+          "text": "Sustainability (three credit hours)"
+        },
+        {
+          "sourceId": "asu-catalog-general-studies-gold",
+          "text": "All students enrolled in a baccalaureate or associate degree program must successfully complete a minimum of 35 credit hours of approved general studies courses."
+        },
+        {
+          "sourceId": "asu-catalog-general-studies-gold",
+          "text": "A well-planned program should enable a student to concurrently satisfy requirements at the university, college or school levels, and within their major."
+        }
+      ],
+      "notes": "General Studies Gold requires three credit hours of SUST; none of this program’s named required courses carries SUST on the checksheet, so it is planned separately. A course can count here and toward another requirement at the same time when it carries the designation.",
+      "slot": {
+        "kind": "gen-ed",
+        "label": "General Studies Gold: Sustainability (SUST)"
+      }
+    },
+    {
+      "freeElective": true,
+      "id": "university-elective-1",
+      "title": "University elective (upper division) · 1 of 10",
+      "credits": 3,
+      "category": "electives",
+      "group": "university-electives",
+      "subgroup": "university-electives",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "asu-checksheet-2026-aspgsbs",
+        "asu-catalog-undergraduate-requirements"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-catalog-undergraduate-requirements",
+          "text": "Students must have completed a minimum of 120 credit hours to graduate with a baccalaureate degree; at least 45 credit hours must be in upper-division courses."
+        }
+      ],
+      "notes": "Upper-division elective: the named upper-division requirements do not reach the 45 upper-division credits ASU requires.",
+      "slot": {
+        "kind": "free-elective",
+        "label": "Upper-division university elective"
+      }
+    },
+    {
+      "freeElective": true,
+      "id": "university-elective-2",
+      "title": "University elective (upper division) · 2 of 10",
+      "credits": 3,
+      "category": "electives",
+      "group": "university-electives",
+      "subgroup": "university-electives",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "asu-checksheet-2026-aspgsbs",
+        "asu-catalog-undergraduate-requirements"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-catalog-undergraduate-requirements",
+          "text": "Students must have completed a minimum of 120 credit hours to graduate with a baccalaureate degree; at least 45 credit hours must be in upper-division courses."
+        }
+      ],
+      "notes": "Upper-division elective: the named upper-division requirements do not reach the 45 upper-division credits ASU requires.",
+      "slot": {
+        "kind": "free-elective",
+        "label": "Upper-division university elective"
+      }
+    },
+    {
+      "freeElective": true,
+      "id": "university-elective-3",
+      "title": "University elective (upper division) · 3 of 10",
+      "credits": 3,
+      "category": "electives",
+      "group": "university-electives",
+      "subgroup": "university-electives",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "asu-checksheet-2026-aspgsbs",
+        "asu-catalog-undergraduate-requirements"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-catalog-undergraduate-requirements",
+          "text": "Students must have completed a minimum of 120 credit hours to graduate with a baccalaureate degree; at least 45 credit hours must be in upper-division courses."
+        }
+      ],
+      "notes": "Upper-division elective: the named upper-division requirements do not reach the 45 upper-division credits ASU requires.",
+      "slot": {
+        "kind": "free-elective",
+        "label": "Upper-division university elective"
+      }
+    },
+    {
+      "freeElective": true,
+      "id": "university-elective-4",
+      "title": "University elective (upper division) · 4 of 10",
+      "credits": 3,
+      "category": "electives",
+      "group": "university-electives",
+      "subgroup": "university-electives",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "asu-checksheet-2026-aspgsbs",
+        "asu-catalog-undergraduate-requirements"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-catalog-undergraduate-requirements",
+          "text": "Students must have completed a minimum of 120 credit hours to graduate with a baccalaureate degree; at least 45 credit hours must be in upper-division courses."
+        }
+      ],
+      "notes": "Upper-division elective: the named upper-division requirements do not reach the 45 upper-division credits ASU requires.",
+      "slot": {
+        "kind": "free-elective",
+        "label": "Upper-division university elective"
+      }
+    },
+    {
+      "freeElective": true,
+      "id": "university-elective-5",
+      "title": "University elective · 5 of 10",
+      "credits": 3,
+      "category": "electives",
+      "group": "university-electives",
+      "subgroup": "university-electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "university-electives",
+      "sourceIds": [
+        "asu-checksheet-2026-aspgsbs",
+        "asu-catalog-undergraduate-requirements"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-catalog-undergraduate-requirements",
+          "text": "Students must have completed a minimum of 120 credit hours to graduate with a baccalaureate degree; at least 45 credit hours must be in upper-division courses."
+        }
+      ],
+      "notes": "Elective credit to reach 120 credits.",
+      "optionRows": [
+        "asu-clep-clep-0003-bs-psychology@asu-elective-category",
+        "asu-clep-clep-0021@asu-elective-placement",
+        "asu-dsst-dant-0066-bs-psychology@asu-elective-category"
+      ]
+    },
+    {
+      "freeElective": true,
+      "id": "university-elective-6",
+      "title": "University elective · 6 of 10",
+      "credits": 3,
+      "category": "electives",
+      "group": "university-electives",
+      "subgroup": "university-electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "university-electives",
+      "sourceIds": [
+        "asu-checksheet-2026-aspgsbs",
+        "asu-catalog-undergraduate-requirements"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-catalog-undergraduate-requirements",
+          "text": "Students must have completed a minimum of 120 credit hours to graduate with a baccalaureate degree; at least 45 credit hours must be in upper-division courses."
+        }
+      ],
+      "notes": "Elective credit to reach 120 credits.",
+      "optionRows": [
+        "asu-clep-clep-0007@asu-elective-placement",
+        "asu-clep-clep-0025@asu-elective-placement",
+        "asu-dsst-dant-0076@asu-elective-placement"
+      ]
+    },
+    {
+      "freeElective": true,
+      "id": "university-elective-7",
+      "title": "University elective · 7 of 10",
+      "credits": 3,
+      "category": "electives",
+      "group": "university-electives",
+      "subgroup": "university-electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "university-electives",
+      "sourceIds": [
+        "asu-checksheet-2026-aspgsbs",
+        "asu-catalog-undergraduate-requirements"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-catalog-undergraduate-requirements",
+          "text": "Students must have completed a minimum of 120 credit hours to graduate with a baccalaureate degree; at least 45 credit hours must be in upper-division courses."
+        }
+      ],
+      "notes": "Elective credit to reach 120 credits.",
+      "optionRows": [
+        "asu-clep-clep-0008@asu-elective-placement",
+        "asu-clep-clep-0027@asu-elective-placement"
+      ]
+    },
+    {
+      "freeElective": true,
+      "id": "university-elective-8",
+      "title": "University elective · 8 of 10",
+      "credits": 3,
+      "category": "electives",
+      "group": "university-electives",
+      "subgroup": "university-electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "university-electives",
+      "sourceIds": [
+        "asu-checksheet-2026-aspgsbs",
+        "asu-catalog-undergraduate-requirements"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-catalog-undergraduate-requirements",
+          "text": "Students must have completed a minimum of 120 credit hours to graduate with a baccalaureate degree; at least 45 credit hours must be in upper-division courses."
+        }
+      ],
+      "notes": "Elective credit to reach 120 credits.",
+      "optionRows": [
+        "asu-clep-clep-0009@asu-elective-placement",
+        "asu-clep-clep-0030@asu-elective-placement"
+      ]
+    },
+    {
+      "freeElective": true,
+      "id": "university-elective-9",
+      "title": "University elective · 9 of 10",
+      "credits": 3,
+      "category": "electives",
+      "group": "university-electives",
+      "subgroup": "university-electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "university-electives",
+      "sourceIds": [
+        "asu-checksheet-2026-aspgsbs",
+        "asu-catalog-undergraduate-requirements"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-catalog-undergraduate-requirements",
+          "text": "Students must have completed a minimum of 120 credit hours to graduate with a baccalaureate degree; at least 45 credit hours must be in upper-division courses."
+        }
+      ],
+      "notes": "Elective credit to reach 120 credits.",
+      "optionRows": [
+        "asu-clep-clep-0011-bs-psychology@asu-elective-category",
+        "asu-clep-clep-0039-bs-psychology@asu-elective-category"
+      ]
+    },
+    {
+      "freeElective": true,
+      "id": "university-elective-10",
+      "title": "University elective · 10 of 10",
+      "credits": 3,
+      "category": "electives",
+      "group": "university-electives",
+      "subgroup": "university-electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "university-electives",
+      "sourceIds": [
+        "asu-checksheet-2026-aspgsbs",
+        "asu-catalog-undergraduate-requirements"
+      ],
+      "quotes": [
+        {
+          "sourceId": "asu-catalog-undergraduate-requirements",
+          "text": "Students must have completed a minimum of 120 credit hours to graduate with a baccalaureate degree; at least 45 credit hours must be in upper-division courses."
+        }
+      ],
+      "notes": "Elective credit to reach 120 credits.",
+      "optionRows": [
+        "asu-clep-clep-0013@asu-elective-placement",
+        "asu-dsst-dant-0037-bs-psychology@asu-elective-category"
+      ]
+    }
+  ],
+  "format": "On campus",
+  "modalities": [
+    "campus"
+  ]
+}

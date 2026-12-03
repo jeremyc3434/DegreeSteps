@@ -17,7 +17,8 @@ const norm=t=>String(t||'').normalize('NFKC').replace(/&amp;/g,'&').replace(/[\u
 test('the ASU kit verifies and publishes exactly content/curricula/asu-pathway-kit.json',async()=>{
   assert.deepEqual((await verifyKit(kit,{asOf})).errors,[]);
   assert.equal(serializePublished(doc),await readFile(resolve(root,'content/curricula/asu-pathway-kit.json'),'utf8'),'stale; run scripts/pathway-factory/add-asu-online-bachelors-2026-12-03.mjs and compile');
-  assert.deepEqual(doc.models.map(m=>m.id),models.map(m=>m?.id));
+  assert.deepEqual(SLUGS.map(slug=>`curriculum-asu-${slug}`),models.map(m=>m?.id));
+  assert.ok(SLUGS.every(slug=>doc.models.some(m=>m.id===`curriculum-asu-${slug}`)));
   for(const program of kit.programs)assert.ok(program.requirements.every(r=>r.quotes?.length&&r.sourceIds.length),`${program.slug}: every requirement cites a quoted source`);
 });
 
