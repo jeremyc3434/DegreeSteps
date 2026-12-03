@@ -53,6 +53,14 @@
 .assignment-version-list{margin:0;padding-left:1.1rem}
 .assignment-version-list li{margin:0 0 6px;font-size:.9375rem}
 .assignment-more input[type=file]{max-width:100%;font:inherit;font-size:.9375rem}
+.assignment-checks{list-style:none;margin:8px 0 0;padding:0!important}
+.assignment-check{display:grid;gap:4px;margin:0 0 10px;padding:10px 12px;border-radius:10px;border-left:4px solid var(--tok-border,#d9e1ec);background:var(--tok-canvas,#f6f8fb)}
+.assignment-check-fix{border-left-color:#c2410c}
+.assignment-check-consider{border-left-color:#c98a12}
+.assignment-check-ok{border-left-color:#2f8f5b}
+.assignment-check span{font-size:.9375rem}
+.assignment-check q{font-size:.875rem;color:var(--tok-muted,#5b6b82);font-style:italic}
+.assignment-check .assignment-link{justify-self:start}
 @media (max-width:520px){
  .assignment-main{padding:16px 14px 96px}
  .assignment-header h1{font-size:1.375rem}

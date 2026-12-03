@@ -29,6 +29,9 @@ function docx(paragraphs){
  const directory=Buffer.concat(centrals),end=Buffer.alloc(22);end.writeUInt32LE(0x06054b50,0);end.writeUInt16LE(files.length,8);end.writeUInt16LE(files.length,10);end.writeUInt32LE(directory.length,12);end.writeUInt32LE(offset,16);
  return Buffer.concat([...locals,directory,end]);
 }
+function checkResult(version){return{action:'check',summary:'2 to fix before you submit',content:'',nextStep:'',questions:[],checks:[],quiz:[],flashcards:[],slides:[],sources:[],coach:{version:1,step:'check',promptVersion:'readiness-v1-2026-12-02',versionId:version.id,contentHash:version.contentHash,
+ fix:[{id:'rubric-0',kind:'rubric',severity:'fix',title:'Needs more: Analysis (40%)',detail:'Name your second course concept and apply it to the decision.',quote:'streaming was its strength'},{id:'length',kind:'length',severity:'fix',title:'Add about 990 words',detail:'Your paper has 10 words. The assignment asks for 1,000–1,250 words (references not counted).'}],
+ consider:[{id:'issue-0',kind:'evidence',severity:'consider',title:'Which source shows rivals were cheaper?',detail:''}],passed:[{id:'thesis',kind:'structure',severity:'ok',title:'Main point stated',detail:'',quote:'Netflix stopped renting DVDs'}],stats:{words:10,sentences:1,averageWords:10,paragraphs:1}}};}
 const NOTES='Netflix decision to stop DVD rentals. SWOT: streaming brand was the strength, threat was cheaper rivals.';
 function account({signedIn=true,projects}){
   const state={projects:new Map(projects.map(item=>[item.id,{revision:1,courseId:COURSE,rubric,prompt,studentNotes:'',sources:[],artifact:null,status:'draft',...item}])),history:new Map(),runs:[],failNext:false,versions:new Map(),versionPosts:[],clock:Date.parse('2026-12-02T23:00:00-05:00')};
@@ -55,7 +58,7 @@ function account({signedIn=true,projects}){
    assert.equal(body.revision,item.revision);assert.match(body.requestId,/^[a-f0-9-]{36}$/);
    await new Promise(resolve=>setTimeout(resolve,300));
    if(state.failNext){state.failNext=false;return json({error:'The coach returned a result that needs another attempt. Your saved work is intact.',code:'invalid_ai_response'},502);}
-   const artifact=body.action==='outline'?outlineResult(item.studentNotes):brief(item.kind,item.prompt,item.rubric);const next={...item,artifact,revision:item.revision+2,status:'ready'};state.projects.set(item.id,next);
+   const artifact=body.action==='check'?checkResult(state.versions.get(item.id)[0]):body.action==='outline'?outlineResult(item.studentNotes):brief(item.kind,item.prompt,item.rubric);const next={...item,artifact,revision:item.revision+2,status:'ready'};state.projects.set(item.id,next);
    state.history.set(item.id,[{id:body.requestId,action:body.action,status:'completed',artifact},...(state.history.get(item.id)||[])]);return json({item:next});
   }
   return json({error:'Not found.',code:'not_found'},404);
@@ -92,7 +95,7 @@ async function test(name,fn){await fn();passed++;console.log('PASS '+name);}
   await page.screenshot({path:path.join(OUTPUT,'understand-brief-1280.png'),fullPage:true});
   await primaries(page).click();assert.equal(await page.locator('#assignment-steps [aria-current="step"]').getAttribute('data-step'),'outline');
   assert.match(page.url(),/step=outline/);assert.equal(await primaries(page).count(),1);assert.equal(await primaries(page).textContent(),'Build my outline');
-  await page.locator('[data-step="check"]').click();assert.equal(await primaries(page).getAttribute('href'),'learn.html?course='+COURSE+'&project='+PAPER,'Check opens the course workspace until it ships');
+  await page.locator('[data-step="check"]').click();assert.equal(await primaries(page).textContent(),'Go to my draft','Check needs a saved draft first');
   await page.locator('[data-step="check"]').click();assert.equal(await page.locator('#assignment-steps [aria-current="step"]').getAttribute('data-step'),'check','Steps are never locked');
   await page.locator('[data-step="understand"]').click();await page.locator('.assignment-task').waitFor();
   assert(await noOverflow(page));await context.close();
@@ -196,6 +199,39 @@ async function test(name,fn){await fn();passed++;console.log('PASS '+name);}
   assert.equal(acct.state.versionPosts[0].origin,'pasted');
   assert.equal(await primaries(page).count(),1);const box=await primaries(page).boundingBox();assert(box.height>=44);assert(await noOverflow(page));
   await page.evaluate(()=>scrollTo(0,0));await page.screenshot({path:path.join(OUTPUT,'write-390.png'),fullPage:true});
+  await page.setViewportSize({width:360,height:740});assert(await noOverflow(page));await context.close();
+ });
+ await test('check: runs on the latest saved version, leads with one issue, and Fix the first issue selects it in the draft',async()=>{
+  const acct=account({projects:[{id:PAPER,kind:'writing',title:'Case analysis',studentNotes:NOTES}]});
+  const text='Netflix stopped renting DVDs because streaming was its strength.';
+  acct.state.versions.set(PAPER,[{id:'ffffffff-ffff-4fff-8fff-ffffffffffff',projectId:PAPER,content:text,wordCount:9,contentHash:crypto.createHash('sha256').update(text).digest('hex'),origin:'typed',createdAt:Date.parse('2026-12-02T22:10:00-05:00')}]);
+  acct.state.history.set(PAPER,[{id:'eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee',action:'outline',status:'completed',artifact:outlineResult(NOTES)},{id:RUN,action:'understand',status:'completed',artifact:brief('writing')}]);
+  const {context,page}=await open({width:1280,height:900},acct,'?id='+PAPER+'&step=check');
+  await page.locator('#assignment-view').waitFor();assert.equal(await primaries(page).textContent(),'Check my draft');
+  await primaries(page).click();await page.locator('.assignment-working').waitFor();
+  await page.locator('#assignment-panel h2',{hasText:'2 to fix before you submit'}).waitFor();
+  assert.equal(acct.state.runs.at(-1).action,'check');assert.equal(await primaries(page).count(),1);assert.equal(await primaries(page).textContent(),'Fix the first issue');
+  assert.equal(await page.locator('#assignment-panel details[open]').count(),0,'Everything after the first issue is collapsed');
+  assert.equal(await page.locator('[role="note"]').count(),0);assert.equal(await page.locator('#assignment-steps li.is-done').count(),3,'Check is not done while issues remain');
+  assert.equal(await page.locator('#assignment-panel',{hasText:/detector|AI-writing|likelihood/i}).count(),0,'No AI-writing estimate');
+  await page.screenshot({path:path.join(OUTPUT,'check-1280.png'),fullPage:true});
+  await primaries(page).click();await page.locator('#assignment-draft').waitFor();
+  await page.waitForFunction(()=>{const a=document.querySelector('#assignment-draft');return a&&a.value.slice(a.selectionStart,a.selectionEnd)==='streaming was its strength';});
+  assert.equal(await page.locator('#assignment-steps [aria-current="step"]').getAttribute('data-step'),'write');
+  await page.locator('#assignment-draft').fill(text+' Rivals were cheaper.');await page.locator('[data-step="check"]').click();
+  await page.locator('[role="note"]').waitFor();assert.match(await page.locator('[role="note"]').textContent(),/changed since this check/);
+  assert.equal(acct.state.versionPosts.length,1,'Leaving Write saved the change');
+  assert(await noOverflow(page));await context.close();
+ });
+ await test('check on a phone: one primary, collapsed groups, no overflow',async()=>{
+  const acct=account({projects:[{id:PAPER,kind:'writing',title:'Case analysis'}]});
+  const text='Netflix stopped renting DVDs because streaming was its strength.',version={id:'ffffffff-ffff-4fff-8fff-ffffffffffff',projectId:PAPER,content:text,wordCount:9,contentHash:crypto.createHash('sha256').update(text).digest('hex'),origin:'typed',createdAt:Date.parse('2026-12-02T22:10:00-05:00')};
+  acct.state.versions.set(PAPER,[version]);acct.state.history.set(PAPER,[{id:RUN,action:'check',status:'completed',artifact:checkResult(version)}]);
+  const {context,page}=await open({width:390,height:844},acct,'?id='+PAPER+'&step=check');
+  await page.locator('#assignment-panel h2',{hasText:'2 to fix'}).waitFor();assert.equal(await primaries(page).count(),1);
+  const box=await primaries(page).boundingBox();assert(box.height>=44);assert(await noOverflow(page));
+  await page.evaluate(()=>scrollTo(0,0));await page.screenshot({path:path.join(OUTPUT,'check-390.png'),fullPage:true});
+  await page.locator('#assignment-panel details summary',{hasText:'Worth a look'}).click();await page.screenshot({path:path.join(OUTPUT,'check-open-390.png'),fullPage:true});
   await page.setViewportSize({width:360,height:740});assert(await noOverflow(page));await context.close();
  });
  await test('problem sets use the shorter flow',async()=>{

@@ -31,7 +31,7 @@ test('the stored artifact mirrors the brief into legacy fields for older views',
   assert.equal(artifact.coach.step,'understand');assert.equal(artifact.coach.promptVersion,UNDERSTAND_PROMPT_VERSION);
   assert.deepEqual(artifact.checks.map(c=>c.status),['review','review']);for(const key of ['quiz','flashcards','slides','sources'])assert.deepEqual(artifact[key],[]);
   assert.match(understandArtifact(validateUnderstand(brief,{project}),{kind:'study'}).nextStep,/first problem/);
-  assert.equal(coachActionAllowed('understand','writing'),true);assert.equal(coachActionAllowed('understand','quiz'),false);assert.equal(coachActionAllowed('outline','writing'),true);assert.equal(coachActionAllowed('outline','discussion'),true);assert.equal(coachActionAllowed('outline','study'),false);
+  assert.equal(coachActionAllowed('understand','writing'),true);assert.equal(coachActionAllowed('understand','quiz'),false);assert.equal(coachActionAllowed('outline','writing'),true);assert.equal(coachActionAllowed('outline','discussion'),true);assert.equal(coachActionAllowed('outline','study'),false);assert.equal(coachActionAllowed('check','writing'),true);assert.equal(coachActionAllowed('check','study'),false);
 });
 
 function fixture(t){
