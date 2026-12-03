@@ -1778,6 +1778,22 @@
         "Advanced Technology Fee (8) 50 50 50 50 50 50 100 100",
         "represent tuition and fees as currently approved for the 2026-2027 academic year."
       ]
+    },
+    {
+      "id": "asu-ulc-faq",
+      "title": "ASU Universal Learner Courses: FAQs (fees, transcript, eligibility)",
+      "url": "https://ulc.asu.edu/help-center/faqs/",
+      "checkedOn": "2026-12-03",
+      "capture": "content/source-captures/4ecfef1866af31e4.txt",
+      "sha256": "4ecfef1866af31e48bbddc93232728acd6ca25f08c15fd4698d8a28d0a214a95",
+      "edition": "ASU Universal Learner Courses page (web), accessed 2026-12-03",
+      "recheckBy": "2027-03-03",
+      "quotes": [
+        "You’ll pay a $25 course enrollment fee to reserve your place in the course.",
+        "If you’d like to add the course to your ASU transcript for college credit, you’ll need to pay a fee of $400 following the completion of your course if you are satisfied with your grade.",
+        "Although Universal Learner Courses aren’t eligible for federal financial aid, you can register for just $25 per course.",
+        "You have one year from the date you complete your course to purchase credit."
+      ]
     }
   ],
   "providers": [
@@ -2214,6 +2230,20 @@
       "notes": [
         "UPI uses exact individual-course purchase quotes, without assuming US, military or enrolled-TESU-student membership eligibility.",
         "Prices exclude discounts and transcript charges; eligible memberships, bundles or current offers may cost less."
+      ]
+    },
+    {
+      "provider": "ASU Universal Learner",
+      "type": "exam",
+      "amount": 425,
+      "currency": "USD",
+      "label": "$425 per course: $25 to enroll plus $400 to add the credit to an ASU transcript",
+      "sourceIds": [
+        "asu-ulc-faq"
+      ],
+      "missing": [
+        "ASU Universal Learner Courses are not eligible for federal financial aid.",
+        "Each course runs 8 weeks in a session, or at least 6 weeks on demand; several can be taken at once."
       ]
     }
   ],

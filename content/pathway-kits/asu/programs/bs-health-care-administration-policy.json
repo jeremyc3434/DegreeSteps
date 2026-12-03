@@ -94,7 +94,8 @@
     },
     "defaultProviders": [
       "CLEP",
-      "DSST"
+      "DSST",
+      "ASU Universal Learner"
     ],
     "institutionMinCredits": 30,
     "upperMinCredits": 45,
@@ -238,7 +239,7 @@
       ],
       "exclusions": [
         "Textbooks and course materials are not included.",
-        "Exam fees for CLEP and DSST are estimated separately."
+        "Exam fees for CLEP and DSST, and ASU Universal Learner course fees, are estimated separately."
       ]
     },
     "policySourceIds": [
@@ -249,7 +250,7 @@
     ],
     "coverage": "complete",
     "completeExecutablePathway": false,
-    "coverageLabel": "Complete 120-credit Bachelor of Science in Health Care Administration and Policy ledger from ASU’s 2026-2027 curriculum checksheet and General Studies Gold, with outside options only from ASU’s CLEP and DSST credit tables.",
+    "coverageLabel": "Complete 120-credit Bachelor of Science in Health Care Administration and Policy ledger from ASU’s 2026-2027 curriculum checksheet and General Studies Gold, with outside options only from ASU’s CLEP and DSST credit tables, plus ASU Universal Learner Courses taken before admission.",
     "curriculumSections": [
       {
         "id": "general-studies",
@@ -343,6 +344,7 @@
     "rulesNotes": [
       "Credits are semester credits.",
       "Outside options come only from ASU’s CLEP and DSST credit tables. When the ASU course an exam earns is one this program names, the option is a school-published match; elective and rule-based placements need ASU’s confirmation.",
+      "ASU Universal Learner Courses are ASU’s own courses ($25 to enroll plus $400 to add the credit to an ASU transcript). They are only for learners not yet admitted to an ASU degree, so take them first. DegreeSteps counts them as outside credit until ASU confirms whether they count as resident credit.",
       "ASU publishes no course equivalencies for Sophia, Study.com, StraighterLine or similar providers, so this plan does not use them. Ask ASU before counting on that credit.",
       "At least 30 credits must be ASU resident credit (CLEP credit does not count as resident credit); at most 60 credits by examination; at least 45 upper-division credits.",
       "General Studies Gold (35 credits) is planned as the checksheet’s designated courses plus separate requirements for the Gold areas the named required courses do not carry. One course can count toward a Gold area and another requirement at the same time; ASU’s degree audit decides.",
@@ -1452,6 +1454,8 @@
       "optionRows": [
         "asu-clep-clep-0013@asu-exact-named-course",
         "asu-dsst-dant-0076@asu-exact-named-course",
+        "asu-ulc-mat-114@asu-ulc-exact-course",
+        "asu-ulc-mat-117@asu-ulc-exact-course",
         {
           "inline": {
             "id": "university-mat-114",
@@ -1619,6 +1623,7 @@
       "code": "SOC 101",
       "optionRows": [
         "asu-clep-clep-0026@asu-exact-named-course",
+        "asu-ulc-soc-101@asu-ulc-exact-course",
         {
           "inline": {
             "id": "university-soc-101",
@@ -1752,6 +1757,7 @@
       ],
       "notes": "First-year composition: ENG 101 and ENG 102, or ENG 105 alone, or ENG 107 and ENG 108.",
       "optionRows": [
+        "asu-ulc-eng-101@asu-ulc-exact-course",
         {
           "inline": {
             "id": "university-eng-101",
@@ -1846,6 +1852,7 @@
       ],
       "notes": "Second first-year composition course (not needed after ENG 105).",
       "optionRows": [
+        "asu-ulc-eng-102@asu-ulc-exact-course",
         {
           "inline": {
             "id": "university-eng-102",
@@ -1889,6 +1896,9 @@
       "subgroup": "general-studies",
       "upper": false,
       "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "gs-scit",
+      "areaRequirement": true,
       "sourceIds": [
         "asu-checksheet-2026-nhhcdbs",
         "asu-catalog-general-studies-gold"
@@ -1912,10 +1922,12 @@
         }
       ],
       "notes": "General Studies Gold requires eight credit hours - two courses of SCIT; none of this program’s named required courses carries SCIT on the checksheet, so it is planned separately. A course can count here and toward another requirement at the same time when it carries the designation. CLEP credit cannot be used for SCIT.",
-      "slot": {
-        "kind": "gen-ed",
-        "label": "General Studies Gold: Scientific Thinking in Natural Sciences (SCIT)"
-      }
+      "optionRows": [
+        "asu-ulc-asm-246@asu-ulc-gold-placement",
+        "asu-ulc-bio-100@asu-ulc-gold-placement",
+        "asu-ulc-bio-145@asu-ulc-gold-placement",
+        "asu-ulc-chm-101@asu-ulc-gold-placement"
+      ]
     },
     {
       "id": "gs-scit-2",
@@ -1926,6 +1938,9 @@
       "subgroup": "general-studies",
       "upper": false,
       "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "gs-scit",
+      "areaRequirement": true,
       "sourceIds": [
         "asu-checksheet-2026-nhhcdbs",
         "asu-catalog-general-studies-gold"
@@ -1949,10 +1964,12 @@
         }
       ],
       "notes": "General Studies Gold requires eight credit hours - two courses of SCIT; none of this program’s named required courses carries SCIT on the checksheet, so it is planned separately. A course can count here and toward another requirement at the same time when it carries the designation. CLEP credit cannot be used for SCIT.",
-      "slot": {
-        "kind": "gen-ed",
-        "label": "General Studies Gold: Scientific Thinking in Natural Sciences (SCIT)"
-      }
+      "optionRows": [
+        "asu-ulc-ast-111@asu-ulc-gold-placement",
+        "asu-ulc-bio-130@asu-ulc-gold-placement",
+        "asu-ulc-bio-160@asu-ulc-gold-placement",
+        "asu-ulc-chm-114@asu-ulc-gold-placement"
+      ]
     },
     {
       "id": "gs-amit",
@@ -1963,6 +1980,9 @@
       "subgroup": "general-studies",
       "upper": false,
       "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "gs-amit",
+      "areaRequirement": true,
       "sourceIds": [
         "asu-checksheet-2026-nhhcdbs",
         "asu-catalog-general-studies-gold"
@@ -1982,10 +2002,12 @@
         }
       ],
       "notes": "General Studies Gold requires three credit hours of AMIT; none of this program’s named required courses carries AMIT on the checksheet, so it is planned separately. A course can count here and toward another requirement at the same time when it carries the designation.",
-      "slot": {
-        "kind": "gen-ed",
-        "label": "General Studies Gold: American Institutions (AMIT)"
-      }
+      "optionRows": [
+        "asu-ulc-hst-109@asu-ulc-gold-placement",
+        "asu-ulc-mvs-100@asu-ulc-gold-placement",
+        "asu-ulc-paf-112@asu-ulc-gold-placement",
+        "asu-ulc-pos-110@asu-ulc-gold-placement"
+      ]
     },
     {
       "id": "gs-sust",
@@ -1996,6 +2018,9 @@
       "subgroup": "general-studies",
       "upper": false,
       "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "gs-sust",
+      "areaRequirement": true,
       "sourceIds": [
         "asu-checksheet-2026-nhhcdbs",
         "asu-catalog-general-studies-gold"
@@ -2015,10 +2040,12 @@
         }
       ],
       "notes": "General Studies Gold requires three credit hours of SUST; none of this program’s named required courses carries SUST on the checksheet, so it is planned separately. A course can count here and toward another requirement at the same time when it carries the designation.",
-      "slot": {
-        "kind": "gen-ed",
-        "label": "General Studies Gold: Sustainability (SUST)"
-      }
+      "optionRows": [
+        "asu-ulc-cee-181@asu-ulc-gold-placement",
+        "asu-ulc-pmg-203@asu-ulc-gold-placement",
+        "asu-ulc-sea-201@asu-ulc-gold-placement",
+        "asu-ulc-sos-100@asu-ulc-gold-placement"
+      ]
     },
     {
       "freeElective": true,
@@ -2045,7 +2072,12 @@
       "notes": "Elective credit to reach 120 credits.",
       "optionRows": [
         "asu-clep-clep-0003-bs-health-care-administration-policy@asu-elective-category",
-        "asu-clep-clep-0027@asu-elective-placement"
+        "asu-clep-clep-0027@asu-elective-placement",
+        "asu-ulc-ame-160@asu-ulc-elective-placement",
+        "asu-ulc-cse-110@asu-ulc-elective-placement",
+        "asu-ulc-hep-100@asu-ulc-elective-placement",
+        "asu-ulc-mat-265@asu-ulc-elective-placement",
+        "asu-ulc-tel-111@asu-ulc-elective-placement"
       ]
     },
     {
@@ -2073,7 +2105,11 @@
       "notes": "Elective credit to reach 120 credits.",
       "optionRows": [
         "asu-clep-clep-0007@asu-elective-placement",
-        "asu-clep-clep-0030@asu-elective-placement"
+        "asu-clep-clep-0030@asu-elective-placement",
+        "asu-ulc-ars-101@asu-ulc-elective-placement",
+        "asu-ulc-ecn-211@asu-ulc-elective-placement",
+        "asu-ulc-hst-100@asu-ulc-elective-placement",
+        "asu-ulc-ogl-200@asu-ulc-elective-placement"
       ]
     },
     {
@@ -2101,7 +2137,11 @@
       "notes": "Elective credit to reach 120 credits.",
       "optionRows": [
         "asu-clep-clep-0008@asu-elective-placement",
-        "asu-clep-clep-0039-bs-health-care-administration-policy@asu-elective-category"
+        "asu-clep-clep-0039-bs-health-care-administration-policy@asu-elective-category",
+        "asu-ulc-art-110@asu-ulc-elective-placement",
+        "asu-ulc-ecn-212@asu-ulc-elective-placement",
+        "asu-ulc-hst-101@asu-ulc-elective-placement",
+        "asu-ulc-ogl-220@asu-ulc-elective-placement"
       ]
     },
     {
@@ -2129,7 +2169,11 @@
       "notes": "Elective credit to reach 120 credits.",
       "optionRows": [
         "asu-clep-clep-0009@asu-elective-placement",
-        "asu-dsst-dant-0037-bs-health-care-administration-policy@asu-elective-category"
+        "asu-dsst-dant-0037-bs-health-care-administration-policy@asu-elective-category",
+        "asu-ulc-cap-150@asu-ulc-elective-placement",
+        "asu-ulc-eng-110@asu-ulc-elective-placement",
+        "asu-ulc-hst-102@asu-ulc-elective-placement",
+        "asu-ulc-psy-101@asu-ulc-elective-placement"
       ]
     },
     {
@@ -2157,7 +2201,11 @@
       "notes": "Elective credit to reach 120 credits.",
       "optionRows": [
         "asu-clep-clep-0011-bs-health-care-administration-policy@asu-elective-category",
-        "asu-dsst-dant-0066-bs-health-care-administration-policy@asu-elective-category"
+        "asu-dsst-dant-0066-bs-health-care-administration-policy@asu-elective-category",
+        "asu-ulc-cis-105@asu-ulc-elective-placement",
+        "asu-ulc-esc-110@asu-ulc-elective-placement",
+        "asu-ulc-hst-110@asu-ulc-elective-placement",
+        "asu-ulc-ras-210@asu-ulc-elective-placement"
       ]
     },
     {
@@ -2184,7 +2232,11 @@
       ],
       "notes": "Elective credit to reach 120 credits.",
       "optionRows": [
-        "asu-clep-clep-0020@asu-elective-placement"
+        "asu-clep-clep-0020@asu-elective-placement",
+        "asu-ulc-com-100@asu-ulc-elective-placement",
+        "asu-ulc-fin-294@asu-ulc-elective-placement",
+        "asu-ulc-jus-210@asu-ulc-elective-placement",
+        "asu-ulc-rel-101@asu-ulc-elective-placement"
       ]
     },
     {
@@ -2211,7 +2263,11 @@
       ],
       "notes": "Elective credit to reach 120 credits.",
       "optionRows": [
-        "asu-clep-clep-0021@asu-elective-placement"
+        "asu-clep-clep-0021@asu-elective-placement",
+        "asu-ulc-com-225@asu-ulc-elective-placement",
+        "asu-ulc-hcr-210@asu-ulc-elective-placement",
+        "asu-ulc-mat-170@asu-ulc-elective-placement",
+        "asu-ulc-stp-226@asu-ulc-elective-placement"
       ]
     },
     {
@@ -2238,7 +2294,11 @@
       ],
       "notes": "Elective credit to reach 120 credits.",
       "optionRows": [
-        "asu-clep-clep-0025@asu-elective-placement"
+        "asu-clep-clep-0025@asu-elective-placement",
+        "asu-ulc-crj-100@asu-ulc-elective-placement",
+        "asu-ulc-hcr-230@asu-ulc-elective-placement",
+        "asu-ulc-mat-210@asu-ulc-elective-placement",
+        "asu-ulc-swu-171@asu-ulc-elective-placement"
       ]
     }
   ]
