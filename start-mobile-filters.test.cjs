@@ -16,3 +16,12 @@ test('degree results keep a collapsed Filters control on the phone and a visible
   assert.match(css,/\.start-results\{order:7\}/);
   assert.match(css,/\.start-filter-cluster\{grid-area:filters/);
 });
+test('the search box sits outside the Filters drawer so it is always visible, and sort sits under the drawer',()=>{
+  const drawerStart=html.indexOf('<details class="start-filters-drawer"'),drawerEnd=html.indexOf('</details>\n    <div class="start-sort-row"');
+  assert(drawerStart>0&&drawerEnd>drawerStart,'drawer and sort row found');
+  const search=html.indexOf('id="start-q"'),sort=html.indexOf('id="start-sort"'),confirm=html.indexOf('id="start-confirm"');
+  assert(search>0&&search<drawerStart,'search is above and outside the drawer');
+  assert(sort>drawerEnd,'sort is outside the drawer');assert(confirm>drawerStart&&confirm<drawerEnd,'the confirmation toggle is a filter');
+  for(const id of ['start-subjects','start-levels','start-formats','start-pace','start-billing'])assert(html.indexOf('id="'+id+'"')>drawerStart&&html.indexOf('id="'+id+'"')<drawerEnd,id+' stays inside Filters');
+  assert(html.indexOf('id="start-search-block"')<html.indexOf('id="start-results"'));
+});
