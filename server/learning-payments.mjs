@@ -12,7 +12,7 @@ function configuration(env){
 }
 export function learningPaymentsConfigured(env={}){return Boolean(configuration(env));}
 // The monthly plan also needs the Stripe price ID (a public identifier, not a secret).
-const PLAN_APP='degreesteps-learning-plan',PLAN_CENTS=999,PLAN_GRACE_MS=14*24*60*60*1000;
+const PLAN_APP='degreesteps-learning-plan',PLAN_CENTS=999;
 const PLAN_STATUSES=['incomplete','incomplete_expired','trialing','active','past_due','unpaid','canceled','paused'];
 function planPrice(env){const value=env.LEARNING_STRIPE_PRICE_ID;return typeof value==='string'&&/^price_[A-Za-z0-9]{8,200}$/.test(value)?value:null;}
 export function learningPlanConfigured(env={}){return Boolean(configuration(env)&&planPrice(env));}
@@ -25,7 +25,7 @@ export async function handleLearningPayments(request,env={},context={}){
   if(path.endsWith('/portal'))return await portal(request,env,context,config);
   if(path.endsWith('/plan/confirm'))return await confirmPlan(request,env,context,config);
   fail(404,'Payment route not found.','not_found');
- }catch(error){const known=error instanceof PaymentError||Number.isInteger(error?.status)&&[400,401,403,404,409,429].includes(error.status)&&['invalid_request','request_conflict','purchase_closed','checkout_limit','purchase_limit','receipt_conflict','receipt_mismatch','invalid_product','not_found','sign_in_required','plan_active','plan_not_found','plan_unavailable'].includes(error.code);return json({error:known?error.message:'Payment processing is temporarily unavailable. Try again shortly.',code:known?error.code:'payments_unavailable'},known?error.status:503);}
+ }catch(error){const known=error instanceof PaymentError||Number.isInteger(error?.status)&&[400,401,403,404,409,429].includes(error.status)&&['invalid_request','request_conflict','purchase_closed','checkout_limit','purchase_limit','receipt_conflict','receipt_mismatch','invalid_product','not_found','sign_in_required','plan_active','plan_payment_due','plan_not_found','plan_unavailable'].includes(error.code);return json({error:known?error.message:'Payment processing is temporarily unavailable. Try again shortly.',code:known?error.code:'payments_unavailable'},known?error.status:503);}
 }
 
 async function bodyText(request){
@@ -82,6 +82,7 @@ async function planCheckout(request,env,context,config,input,owner){
  if(input.projectId!==undefined)fail(400,'The monthly plan covers every course. Remove the project.','invalid_request');
  const price=planPrice(env);if(!price)fail(503,'The monthly plan is not open yet. No payment was taken.','plan_unavailable');
  const current=await findPlan(context,owner);if(current?.entitled)fail(409,'You already have the monthly plan. Use Manage plan to change it.','plan_active');
+ if(current?.paymentIssue&&current.livemode===config.live)fail(409,'Your last payment didn’t go through. Update your card to restart your plan.','plan_payment_due');
  const origin=paymentOrigin(request,env),form=new URLSearchParams({mode:'subscription','line_items[0][price]':price,'line_items[0][quantity]':'1',client_reference_id:owner,success_url:origin+'/learn.html?plan=success&session_id={CHECKOUT_SESSION_ID}',cancel_url:origin+'/learn.html?plan=cancelled'});
  if(current?.customerId&&current.livemode===config.live)form.set('customer',current.customerId);
  for(const[key,value]of Object.entries({application:PLAN_APP,learning_user_id:owner})){form.set('metadata['+key+']',value);form.set('subscription_data[metadata]['+key+']',value);}
@@ -101,9 +102,10 @@ async function syncPlan(env,context,config,subscriptionId,expectedOwner){
  const items=Array.isArray(sub.items?.data)?sub.items.data:[],item=items[0],price=item?.price;
  if(sub.livemode!==config.live||items.length!==1||!object(price)||price.unit_amount!==PLAN_CENTS||String(price.currency).toLowerCase()!=='usd'||price.recurring?.interval!=='month'||price.recurring?.interval_count!==1||(item.quantity??1)!==1||!PLAN_STATUSES.includes(sub.status))fail(400,'The plan receipt does not match the monthly plan.','receipt_mismatch');
  const end=seconds(sub.current_period_end??item.current_period_end),start=seconds(sub.current_period_start??item.current_period_start);if(end===null||start===null||start>end)fail(400,'The plan receipt is invalid.','invalid_receipt');
- // Active or trialing: through the paid period. Past due (a renewal failed): keep
- // access while Stripe retries, for at most 14 days into the unpaid period.
- const accessUntil=['active','trialing'].includes(sub.status)?end:sub.status==='past_due'?Math.min(end,start+PLAN_GRACE_MS):0;
+ // Active or trialing: through the paid period. A failed renewal (past_due or unpaid)
+ // ends access when the paid period ends. Stripe rolls the period at renewal, so the
+ // period that was paid for ends where the unpaid one starts. No grace window.
+ const accessUntil=['active','trialing'].includes(sub.status)?end:['past_due','unpaid'].includes(sub.status)?Math.min(end,start):0;
  const record={userId:owner,customerId:stripeRef(sub.customer,'cus_'),subscriptionId:id,priceId:stripeRef(price.id,'price_'),status:sub.status,livemode:config.live,currentPeriodEnd:end,accessUntil,cancelAtPeriodEnd:sub.cancel_at_period_end===true||Number.isSafeInteger(sub.cancel_at)};
  return{plan:await context.saveSubscription(record)};
 }

@@ -101,15 +101,19 @@ test('bad signatures, stale events and forged subscriptions never grant access',
   assert.equal(row(f),undefined);assert.equal((await getLearningUsage(f.env,USER)).unlimited,false);
 });
 
-test('a failed renewal keeps access for at most 14 days and shows an update-card state; paid invoices restore it',async t=>{
+test('a failed renewal ends access when the paid period ends, keeps Update card, blocks a second plan; paid invoices restore it',async t=>{
   const f=fixture(t);await deliver(f.env,event('customer.subscription.created',{id:'sub_test0001'}));
   const start=Math.floor((stamp-DAY)/1000),end=Math.floor((stamp+29*DAY)/1000);
   f.stripe.subs.set('sub_test0001',subscription({status:'past_due'},{current_period_start:start,current_period_end:end}));
   const failed=await deliver(f.env,event('invoice.payment_failed',{id:'in_test0001',parent:{subscription_details:{subscription:'sub_test0001'}}}));assert.equal(failed.status,200,JSON.stringify(failed.body));
-  assert.equal(row(f).access_until,start*1000+14*DAY);let usage=await getLearningUsage(f.env,USER);assert.equal(usage.unlimited,true);assert.equal(usage.plan.paymentIssue,true);
-  assert.equal((await getLearningUsage({...f.env,LEARNING_NOW:()=>start*1000+14*DAY+1},USER)).unlimited,false,'access ends after the grace window even though Stripe still retries');
+  assert.equal(row(f).access_until,start*1000,'access ends where the unpaid period starts, with no grace');
+  let usage=await getLearningUsage(f.env,USER);assert.equal(usage.unlimited,false);assert.equal(usage.plan.entitled,false);assert.equal(usage.plan.paymentIssue,true,'Update card stays available');assert.notEqual(usage.label,'Monthly plan');
+  {const before=f.stripe.calls.length,blocked=await handleLearningBilling(post('checkout',{productId:'monthly-plan',requestId:crypto.randomUUID()}),f.env);assert.equal(blocked.status,409);assert.equal((await blocked.json()).code,'plan_payment_due');assert.equal(f.stripe.calls.some((c,i)=>i>=before&&/checkout\/sessions/.test(c.url)),false,'no second subscription checkout is created');}
+  assert.equal((await getLearningUsage({...f.env,LEARNING_NOW:()=>start*1000-1},USER)).unlimited,false,'a past_due status never grants access on its own');
+  f.stripe.subs.set('sub_test0001',subscription({status:'unpaid'},{current_period_start:start,current_period_end:end}));await deliver(f.env,event('customer.subscription.updated',{id:'sub_test0001'}));
+  usage=await getLearningUsage(f.env,USER);assert.equal(row(f).access_until,start*1000);assert.equal(usage.unlimited,false);assert.equal(usage.plan.paymentIssue,true);
   f.stripe.subs.set('sub_test0001',subscription());await deliver(f.env,event('invoice.paid',{id:'in_test0001',subscription:'sub_test0001'}));
-  usage=await getLearningUsage(f.env,USER);assert.equal(usage.plan.paymentIssue,false);assert.equal(row(f).access_until,end*1000);
+  usage=await getLearningUsage(f.env,USER);assert.equal(usage.plan.paymentIssue,false);assert.equal(usage.unlimited,true);assert.equal(row(f).access_until,end*1000);
   assert.equal((await deliver(f.env,event('invoice.paid',{id:'in_test0002'}))).body.ignored,true,'invoices without a subscription are ignored');
 });
 
