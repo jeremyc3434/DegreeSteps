@@ -1,21 +1,21 @@
 {
   "schemaRevision": "research-priorities-v1",
-  "revision": "research-priorities-v1:cf09fb8534d0a4fcf469da42e62f34b0e9c99f0f7997c43710ab07fcc25dcb34",
+  "revision": "research-priorities-v1:e7fed529bacdfc01222bb32964f2839638cc6d2ffecc0411d74409db88ad1509",
   "asOf": "2026-12-03",
   "inputFingerprints": {
     "inventory": "5641a61bc3ad2f827256cb7c64f05d9e91e5d46720938a1033ab2eb1800c60b4",
-    "models": "6ffbe4fa5f087018281296a025cd0a7c4f1b47c24b3c51e97d5940cf0c930729",
+    "models": "c1bd45d26c688c8f378afc477101e95a66a138cf41cfaaf447b26ccae803e08b",
     "pathways": "35a06b9bdbde8accc95b880bd8a8c0e80e9ff68cbca594cd32265183e4563e19",
     "programCatalog": "85ee4459fcf96c73e6ac8f900e9aa0dba8e80b89150b8d9811fdf12577d38d9a",
-    "providerCoverage": "5fae0d5cec8f12046472cc592f1c2e45603b49057a3bedeca1187d0220639535",
+    "providerCoverage": "20965379a693e2a533de4974bd24540f5186ff1fc44a53e6364647291d2ba717",
     "providerDiscovery": "3071f4db1055a48686b22f38dc16872f870026bb93941c5f8486214298eda90c",
-    "quality": "9aba6747895acded72573e2b8f1b3d0d3f19f6ef682b35cbbbc27ab4001efd72",
-    "registry": "33e4f2c12e397caa75438d227a6fe0a1847eb0aa5ef69a878792d45ab8c57275",
+    "quality": "d29e2e78ea1c1534207168d9e0b4ad567879a9ee0c75ef85f3077dbe5842a6ce",
+    "registry": "4dc47cbeef8c1336ed49e289f994f2e8bb0f09e0ce5cff6b05707b24c47b10c7",
     "schoolInsights": "f83f297787c7aec71b0375a21451e3c1b13006b7727a5365e570dc92fcf0ca85",
     "tesuExamReview": "5d9b52d81bbe4375dc9d1ad7acd2e8d1c00bf62e59b79bd4a303cbaf2505fb0e",
     "umpiPrimaryReview": "c2345e5b07e6db37f4876b2c17180e9a220aff6676f31b5dbebc99c2baaf184c"
   },
-  "academicRegistryRevision": "academic-v1:536e299946365a389815e55d18bbd0f13128c25aaca0cc5db0c463653cc5c6f7",
+  "academicRegistryRevision": "academic-v1:32c5a4e10c6d225dc5bda813d91d4a6b569149883e774d046d23b527f729268f",
   "scope": "Cross-school research prioritization from the existing directory, exact model registry, recorded publication checks and sourced policy channels. This static backlog does not publish a degree map, grant student credit, establish popularity or start a research job.",
   "summary": {
     "schools": 29,
@@ -25329,6 +25329,7 @@
       "publicationReasonCodes": [
         "acceleration-not-established",
         "conditional-award",
+        "mapping-evidence",
         "open-course-choice"
       ],
       "programPolicy": {
@@ -25447,7 +25448,7 @@
         },
         {
           "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, conditional-award, open-course-choice.",
+          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, conditional-award, mapping-evidence, open-course-choice.",
           "kind": "resolve-model-findings"
         }
       ],
@@ -25472,6 +25473,7 @@
       "publicationReasonCodes": [
         "acceleration-not-established",
         "conditional-award",
+        "mapping-evidence",
         "open-course-choice"
       ],
       "programPolicy": {
@@ -25590,7 +25592,7 @@
         },
         {
           "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, conditional-award, open-course-choice.",
+          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, conditional-award, mapping-evidence, open-course-choice.",
           "kind": "resolve-model-findings"
         }
       ],
@@ -25615,6 +25617,7 @@
       "publicationReasonCodes": [
         "acceleration-not-established",
         "conditional-award",
+        "mapping-evidence",
         "open-course-choice"
       ],
       "programPolicy": {
@@ -25733,7 +25736,7 @@
         },
         {
           "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, conditional-award, open-course-choice.",
+          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, conditional-award, mapping-evidence, open-course-choice.",
           "kind": "resolve-model-findings"
         }
       ],
@@ -25758,6 +25761,7 @@
       "publicationReasonCodes": [
         "acceleration-not-established",
         "conditional-award",
+        "mapping-evidence",
         "open-course-choice"
       ],
       "programPolicy": {
@@ -25876,7 +25880,7 @@
         },
         {
           "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, conditional-award, open-course-choice.",
+          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, conditional-award, mapping-evidence, open-course-choice.",
           "kind": "resolve-model-findings"
         }
       ],
@@ -25900,6 +25904,7 @@
       "publicationReady": false,
       "publicationReasonCodes": [
         "conditional-award",
+        "mapping-evidence",
         "open-course-choice"
       ],
       "programPolicy": {
@@ -26018,7 +26023,7 @@
         },
         {
           "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: conditional-award, open-course-choice.",
+          "label": "Resolve this model’s recorded publication findings: conditional-award, mapping-evidence, open-course-choice.",
           "kind": "resolve-model-findings"
         }
       ],
@@ -119313,8 +119318,8 @@
   },
   "providerCoverage": {
     "schemaRevision": "provider-coverage-v1",
-    "revision": "provider-coverage-v1:7d6847c89f2d020599f06bc50eef35e35b53f3618923398034257faada1f9bf5",
-    "registryRevision": "academic-v1:536e299946365a389815e55d18bbd0f13128c25aaca0cc5db0c463653cc5c6f7",
+    "revision": "provider-coverage-v1:7021c8b8702b0c60b389acc25c4c983db9520a3db276a834cfcb086bdef32b72",
+    "registryRevision": "academic-v1:32c5a4e10c6d225dc5bda813d91d4a6b569149883e774d046d23b527f729268f",
     "asOf": "2026-12-03",
     "privateStudentRecordsIncluded": false,
     "runtimeAiCalls": 0,
@@ -119337,7 +119342,7 @@
       "providersWithReceivingClaims": 9,
       "providersWithInstitutionSourceBoundAwards": 6,
       "providersUsedInReadyBaselines": 5,
-      "indexedIdentities": 615,
+      "indexedIdentities": 599,
       "publicationReadyPlans": 59
     },
     "providers": [
@@ -119432,19 +119437,19 @@
         "directoryStatus": "not-stated",
         "kind": "institutional-course",
         "stage": "receiving-claims-placed",
-        "indexedIdentities": 56,
-        "sourceReviewedMappedIdentities": 56,
+        "indexedIdentities": 40,
+        "sourceReviewedMappedIdentities": 40,
         "receivingClaims": {
           "institutionSourceBound": 7,
           "providerPublished": 0,
-          "unresolved": 56,
-          "total": 63
+          "unresolved": 36,
+          "total": 43
         },
         "placements": {
           "institutionSourceBound": 16,
           "providerPublished": 0,
-          "unresolved": 278,
-          "total": 294
+          "unresolved": 158,
+          "total": 174
         },
         "modelsWithOptions": 6,
         "modelsEnabledByDefault": 6,
@@ -119452,7 +119457,7 @@
         "publicationReadyBaselineModels": 0,
         "assessment": {
           "knownIndexedIdentities": 0,
-          "unknownIndexedIdentities": 56
+          "unknownIndexedIdentities": 40
         },
         "pricing": {
           "currentSourceBoundProviderRates": 1,
@@ -120662,10 +120667,10 @@
     ],
     "inputFingerprints": {
       "directory": "2537d14d77e9798c4f49734feba1633f017f4f08acc5ce42eb96cbfbeed16a94",
-      "courseCatalogs": "22a81331c9a9b0b6ff904741dd24f638e417294a543c9625cde5b039349318b4",
-      "models": "65374ff3b6a2c1dc667244e1febb6ef9775ebd9d276ed107973be2156e90d622",
-      "publication": "bce7dbc1bf48ef5cc2b61097886f8789bb0e4f78e409eb6c7d3691704626b693",
-      "baselines": "85c3242530a7a271d79d28375bbc0d0bac56fe97711b3f6ead06f91b3a5e50eb",
+      "courseCatalogs": "129ae1d2c48b3cc7821a332f76a9ff1af29c8693fc219a2382087e46b4751dd6",
+      "models": "dd64e6e0d8ccc5582b14c977283eff7c9539eaf92b1a28e92644fa5259a28eef",
+      "publication": "84c9c404d838c2c3922151574e3bdb9ef76362c000bd8c86ebadff083a0adea2",
+      "baselines": "1fba3e30cacf95109ec935732d9dfca506ba742e1715eec24ed6ee6fd25ec4ce",
       "rates": "26e662add687f51d9aff3e0c4b0b3186153f9579a80eff444fe3c7bf978f8c41",
       "assessment": "ac14cdc8e258aee79b3a9caca92b79109590e8ac81283dc9cf5646bc4d6995c6"
     }

@@ -62,18 +62,26 @@ test('ASU Universal Learner Courses are ASU’s own courses at $25 + $400, taken
   for(const model of models){
     assert.ok(model.defaultProviders.includes('ASU Universal Learner'));
     const ulc=model.requirements.flatMap(r=>(r.options||[]).map(o=>({r,o}))).filter(({o})=>o.provider==='ASU Universal Learner');
-    assert.ok(ulc.length>=20,model.id);
+    assert.ok(ulc.length>=10,model.id);
     for(const {r,o} of ulc){
       const c=byCode.get(o.code);assert.ok(c,o.code);
-      assert.equal(o.credits,c.credits);assert.equal(o.credits,r.credits);assert.equal(o.receivingCode,c.code);
+      assert.equal(o.credits,c.credits);assert.equal(o.credits,r.credits);if(o.receivingCode)assert.equal(o.receivingCode,c.code);else assert.notEqual(o.evidence,'published','open-slot placements are never school-published');
       assert.equal(o.creditOrigin,'institutional');assert.equal(o.cost,425);assert.equal(o.costEvidence.enrollmentFee+o.costEvidence.creditConversionFee,425);
-      assert.ok((o.conditions||[]).some(t=>/not yet admitted/.test(t)),'before-admission rule shown');
-      assert.ok((o.conditions||[]).some(t=>/resident credits/.test(t)),'residency needs confirmation');
+      assert.ok((o.conditions||[]).some(t=>/cannot take ULCs/.test(t)),'before-admission rule shown');
+      assert.ok((o.conditions||[]).some(t=>/resident credit/.test(t)&&/Needs school confirmation/.test(t)),'residency needs confirmation');assert.equal(o.countsTowardAlternativeCap,true);assert.match(o.conditions[0],/^Take before you are admitted to ASU.*\$425 per course.*Resident-credit status is unconfirmed/);
       const same=r.code===c.code||(r.options||[]).some(u=>u.provider==='University'&&u.code===c.code);
       if(o.evidence==='published')assert.ok(same,`${o.id} is published only on the same ASU course`);
       else assert.ok((o.conditions||[]).some(t=>/Needs school confirmation/.test(t)),o.id);
       if(/scientific thinking/i.test(r.title)&&!same)assert.match(c.designation,/^SCIT:/);
     }
+  }
+});
+
+test('the conservative residency case holds: ULC and exam credit together stay within 60, outside credit within 90, and 30 resident credits remain',()=>{
+  for(const model of models){
+    assert.equal(model.institutionMinCredits,30);assert.equal(model.externalMaxCredits,90);assert.equal(model.alternativeMaxCredits,60);
+    assert.ok(model.rulesNotes.some(t=>/60-credit independent-learning and exam cap/.test(t)));
+    assert.ok(model.rulesNotes.some(t=>/Universal Learner/.test(t)&&/not yet admitted/.test(t)&&/\$25/.test(t)&&/\$400/.test(t)));
   }
 });
 

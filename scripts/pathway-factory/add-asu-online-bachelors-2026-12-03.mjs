@@ -91,8 +91,6 @@ const GOLD_NAMES={HUAD:'Humanities, Arts and Design',SOBE:'Social and Behavioral
 const upperOf=code=>Number((code.match(/\d{3}/)||['0'])[0])>=300;
 const idOf=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 // Designations the checksheets print for courses an ASU exam award can equal (used only for rule placements).
-// desigOf: exam awards use the checksheet designations below; ULC rows use the designation ASU prints on each course page.
-let ULC_MODE=false,ULC_DESIG={};const desigOf=c=>ULC_MODE?ULC_DESIG[c]:DESIG[c];
 const DESIG={'PSY 101':'SOBE','SOC 101':'SOBE','ECN 211':'SOBE','ECN 212':'SOBE','MAT 117':'MATH','MAT 114':'MATH'};
 function programBuilder(p){
  const req=[],SRC=p.src,qs=t=>must(SRC,t);
@@ -113,7 +111,7 @@ function programBuilder(p){
  // FYC (6) and the first-year seminar are on every checksheet.
  for(const [area,credits] of Object.entries(p.goldGaps)){
   block('general-studies',`gs-${area.toLowerCase()}`,`General Studies Gold: ${GOLD_NAMES[area]} (${area})`,credits,{category:'general',piece:area==='SCIT'?4:3,sources:[S.gold],quotes:[must(S.gold,GOLD[area]),q.goldTotal,q.concurrent,...(area==='SCIT'?[q.goldClep]:[])],
-   accepts:code=>desigOf(code)===area&&(area!=='SCIT'||ULC_MODE),notes:`General Studies Gold requires ${GOLD[area].replace(/^[^(]+\(/,'').replace(/\)$/,'')} of ${area}; none of this program’s named required courses carries ${area} on the checksheet, so it is planned separately. A course can count here and toward another requirement at the same time when it carries the designation.`+(area==='SCIT'?' CLEP credit cannot be used for SCIT.':'')});}
+   accepts:code=>DESIG[code]===area&&area!=='SCIT',notes:`General Studies Gold requires ${GOLD[area].replace(/^[^(]+\(/,'').replace(/\)$/,'')} of ${area}; none of this program’s named required courses carries ${area} on the checksheet, so it is planned separately. A course can count here and toward another requirement at the same time when it carries the designation.`+(area==='SCIT'?' CLEP credit cannot be used for SCIT.':'')});}
  const sum=()=>req.reduce((n,r)=>n+r.credits,0),upperSum=()=>req.filter(r=>r.upper).reduce((n,r)=>n+r.credits,0);
  const electives=120-sum();if(electives<0)throw Error(p.slug+' over 120: '+sum());
  const upperNeed=Math.max(0,45-upperSum());
@@ -161,8 +159,8 @@ const PROGRAMS=[
     notes:'Second math course: MAT 210 after MAT 117, or a quantitative course (MAT 211, ACO 100, EDS 223, EDT 180) after MAT 210.'});
    course('other-business','COM 259','Communication in Business and the Professions',{head:'Other Business Courses'});
    course('other-business','ENG 302','Business Writing');
-   block('other-business','psy-elective','PSY elective with the Social and Behavioral Sciences (SOBE) designation',3,{quotes:['PSY Elective AND Social and Behavioral Sciences (SOBE)'],accepts:c=>c.startsWith('PSY ')&&desigOf(c)==='SOBE',notes:'Any PSY course that carries SOBE.'});
-   block('other-business','soc-elective','SOC elective with the Social and Behavioral Sciences (SOBE) designation',3,{quotes:['SOC Elective AND Social and Behavioral Sciences (SOBE)'],accepts:c=>c.startsWith('SOC ')&&desigOf(c)==='SOBE',notes:'Any SOC course that carries SOBE.'});
+   block('other-business','psy-elective','PSY elective with the Social and Behavioral Sciences (SOBE) designation',3,{quotes:['PSY Elective AND Social and Behavioral Sciences (SOBE)'],accepts:c=>c.startsWith('PSY ')&&DESIG[c]==='SOBE',notes:'Any PSY course that carries SOBE.'});
+   block('other-business','soc-elective','SOC elective with the Social and Behavioral Sciences (SOBE) designation',3,{quotes:['SOC Elective AND Social and Behavioral Sciences (SOBE)'],accepts:c=>c.startsWith('SOC ')&&DESIG[c]==='SOBE',notes:'Any SOC course that carries SOBE.'});
    block('other-business','wpc-150-or-elective','WPC 150 Business and Society (first-year students) or 3 elective credits (transfer students)',3,{quotes:['WPC 150 Business and Society','Transfer students will not be required to complete WPC 150 and instead will complete three hours of elective credit.'],
     notes:'First-year business students take WPC 150; transfer students complete three elective credits instead.'});
    course('other-business','WPC 101','Student Success in Business',{credits:1,category:'general',head:'ASU 101 or College-Specific First-Year Seminar',quotes:['WPC 101 is the W. P. Carey School of Business course that satisfies ASU 101.'],notes:'First-year seminar (1 credit), required of first-year students.'});
@@ -184,8 +182,8 @@ const PROGRAMS=[
    block('new-college','interdisciplinary-requirement','Interdisciplinary requirement (ACO 100, CIS 105, CSE 180 or EDT 180)',3,{quotes:['Interdisciplinary Requirements','ACO 100 All About Data: Design, Query, and Visualization','EDT 180 Technology Literacy: Problem Solving using Digital Technology Applications'],
     options:[['ACO 100','All About Data: Design, Query, and Visualization'],['CIS 105','Computer Applications and Information Technology'],['CSE 180','Computing, Data and AI Literacy'],['EDT 180','Technology Literacy: Problem Solving using Digital Technology Applications']]});
    block('new-college','life-science-lecture-lab','Life Science lecture and lab (SCIT; BCH, BIO, FOR, LSC or MIC)',4,{piece:4,quotes:['Life Science Lecture and Lab','Students must complete a lecture and lab combination with the General Studies SCIT designation from one of the above subject codes.'],notes:'A lecture and lab with SCIT from BCH, BIO, FOR, LSC or MIC. CLEP credit cannot meet SCIT.'});
-   block('new-college','additional-scit','Scientific Thinking in Natural Sciences (SCIT), second course',4,{piece:4,quotes:['Scientific Thinking in Natural Sciences (SCIT)','PSY 290 does not count towards this requirement.'],accepts:c=>ULC_MODE&&desigOf(c)==='SCIT',notes:'A second SCIT course (PSY 290 does not count). CLEP credit cannot meet SCIT.'});
-   course('new-college','MAT 119','Finite Mathematics',{id:'math-mat-119-or-170',alts:[['MAT 170','Precalculus']],quotes:['or higher level MATH general studies course'],accepts:c=>desigOf(c)==='MATH'&&c!=='MAT 114'&&c!=='MAT 117',notes:'MAT 119, MAT 170 or a higher-level MATH general studies course.'});
+   block('new-college','additional-scit','Scientific Thinking in Natural Sciences (SCIT), second course',4,{piece:4,quotes:['Scientific Thinking in Natural Sciences (SCIT)','PSY 290 does not count towards this requirement.'],notes:'A second SCIT course (PSY 290 does not count). CLEP credit cannot meet SCIT.'});
+   course('new-college','MAT 119','Finite Mathematics',{id:'math-mat-119-or-170',alts:[['MAT 170','Precalculus']],quotes:['or higher level MATH general studies course'],accepts:c=>DESIG[c]==='MATH'&&c!=='MAT 114'&&c!=='MAT 117',notes:'MAT 119, MAT 170 or a higher-level MATH general studies course.'});
    block('new-college','psychology-related-area','Psychology related area elective (ASB, … or SOC)',3,{quotes:['Psychology Related Area Electives','SOC Elective'],accepts:c=>c==='SOC 101',notes:'One course from the related-area subjects the checksheet lists (for example SOC).'});
    block('new-college','first-year-seminar','First-year seminar: NEW 101 (first-year students) or IAS 300 (transfer students)',3,{category:'general',quotes:['NEW 101 (or other ASU college equivalent) is required for all first-year students. IAS 300 is required for all transfer students in New College.'],
     notes:'Listed as 1–3 credits. Planned at 3 credits because IAS 300, which New College requires of transfer students, is a 3-credit course; first-year students take NEW 101 instead.'});
@@ -214,7 +212,7 @@ const PROGRAMS=[
    block('major-electives','crj-400-elective','400-level CRJ elective',12,{upper:true,quotes:['400-Level CRJ Elective 12 credit hours']});
    block('college-requirements','solution-based-learning','Solution-Based Learning (SBL) course',3,{quotes:['Solution-Based Learning (SBL)','Successful completion of three credits of SBL-designated coursework will satisfy this requirement.'],notes:'Three credits of SBL-designated coursework (for example CRD 301 or NLM 160).'});
    block('college-requirements','watts-interdisciplinary','Watts interdisciplinary course (two different areas)',6,{quotes:['Interdisciplinary Requirement','Students can choose courses from any of the four Watts interdisciplinary areas. To meet the requirement, students must take two courses from at least two different groups.'],notes:'Two courses from at least two of the four Watts areas (CRD/NLM/PRM/RTH/TDM, PAF, SWU, CPP).'});
-   block('college-requirements','math-proficiency','Math proficiency: a Mathematics (MATH) course (MAT 114 recommended)',3,{quotes:['Math Proficiency Mathematics (MATH) Recommended: MAT 114'],options:[['MAT 114','College Mathematics']],optionSource:S.hcap,sources:[S.hcap],accepts:c=>desigOf(c)==='MATH',notes:'Math proficiency: a Mathematics (MATH) course; the checksheet recommends MAT 114 (its title, College Mathematics, is from the Health Care Administration and Policy checksheet).'});
+   block('college-requirements','math-proficiency','Math proficiency: a Mathematics (MATH) course (MAT 114 recommended)',3,{quotes:['Math Proficiency Mathematics (MATH) Recommended: MAT 114'],options:[['MAT 114','College Mathematics']],optionSource:S.hcap,sources:[S.hcap],accepts:c=>DESIG[c]==='MATH',notes:'Math proficiency: a Mathematics (MATH) course; the checksheet recommends MAT 114 (its title, College Mathematics, is from the Health Care Administration and Policy checksheet).'});
    block('college-requirements','related-area','Upper-division related area course',9,{upper:true,quotes:['Related Area Upper Division Related Area','ASB 305 Poverty and Global Health'],notes:'Nine upper-division credits from the related-area list.'});
    course('first-year-composition','ASU 101','The ASU Experience',{id:'asu-101-cpp',credits:1,category:'general',head:'ASU 101 or College-Specific First-Year Seminar',skipAuto:true,quotes:['ASU 101-CPP The ASU Experience'],notes:'First-year seminar (1 credit), required of first-year students.'});
    FYC({course});}},
@@ -307,7 +305,7 @@ for(const [provider,code,award,awardTitle,line,minScore] of EXAMS){
 // ASU prints) and the ULC FAQ (fees, transcript, eligibility). A ULC whose code is a course this program names is the same
 // ASU course (school-published); a placement by General Studies designation or as a university elective needs ASU's
 // confirmation. ULC credit is counted as outside credit (not resident credit) until ASU confirms how it counts.
-const ULC_PROVIDER='ASU Universal Learner',ULC_COST={enroll:25,convert:400,total:425};
+const list0=v=>Array.isArray(v)?v:[];const ULC_PROVIDER='ASU Universal Learner',ULC_COST={enroll:25,convert:400,total:425};
 const ulcCaps=JSON.parse(fs.readFileSync(path.join(root,'content/research/asu-ulc-courses-2026-12-03.json'),'utf8'));
 const ULC_SRC={faq:'asu-ulc-faq',transfer:'asu-ulc-transfer-credits',pathway:'asu-ulc-degree-pathway-business-administration',catalog:'asu-ulc-course-catalog'};
 const ULC_PAGE='ASU Universal Learner Courses page (web), accessed 2026-12-03';
@@ -325,51 +323,60 @@ const uq={
  aid:must(ULC_SRC.faq,'Although Universal Learner Courses aren’t eligible for federal financial aid, you can register for just $25 per course.'),
  pathway:must(ULC_SRC.pathway,'Universal Learner Courses recommended through Degree Pathways can fulfill both specific degree requirements as well as general education requirements to help you make progress toward your degree.')};
 Object.assign(eq.conditionLibrary,{
- 'asu-ulc-before-admission':'ASU Universal Learner Courses are for learners not yet admitted to an ASU degree; admitted, degree-seeking ASU students cannot take them. Take them before you are admitted.',
- 'asu-ulc-fees':'$25 to enroll, then $400 to add the credit to your ASU transcript if you are satisfied with your grade ($425 per course). You have one year after finishing to add it. Not eligible for federal financial aid.',
- 'asu-ulc-residency':'The credit is posted on an ASU transcript as the same ASU course. ASU’s ULC pages do not say whether it counts toward the 30 ASU resident credits, so DegreeSteps counts it as outside credit. Needs school confirmation.',
- 'asu-ulc-gold-placement':'Placed here because ASU’s course page lists this General Studies designation for the course. Needs school confirmation.',
- 'asu-ulc-elective-placement':'Placed as a university elective; ASU’s degree audit decides how it applies. Needs school confirmation.'});
+ 'asu-ulc-before-admission':'Take before you are admitted to ASU: admitted, degree-seeking students cannot take ULCs. $425 per course ($25 to enroll plus $400 to convert), paid for converted courses only. Resident-credit status is unconfirmed.',
+ 'asu-ulc-fees':'Details: $25 enrollment per course; $400 credit conversion only if you are satisfied with your grade and add it to your ASU transcript, within one year of finishing. Not eligible for federal financial aid.',
+ 'asu-ulc-residency':'Posted on an ASU transcript as the same ASU course, but ASU does not say whether it counts as resident credit. DegreeSteps holds it outside the 30 resident credits and counts it with CLEP and DSST toward the 60-credit independent-learning and exam cap until ASU confirms. Needs school confirmation.'});
 Object.assign(eq.placementModes,{
- 'asu-ulc-exact-course':{placementEvidence:{placementType:'exact-named-requirement',citeInOption:true}},
- 'asu-ulc-gold-placement':{set:{placementType:'rule-placement',evidence:'conditional'},appendConditionIds:['asu-ulc-gold-placement'],placementEvidence:{placementType:'rule-placement',citeInOption:true}},
- 'asu-ulc-elective-placement':{set:{placementType:'elective',evidence:'conditional'},appendConditionIds:['asu-ulc-elective-placement'],placementEvidence:{placementType:'free-elective',citeInOption:true}}});
-const ULC_AREAS=new Set(['HUAD','SOBE','SCIT','QTRS','MATH','AMIT','CIVI','GCSI','SUST']);
+ 'asu-ulc-exact-course':{placementEvidence:{placementType:'exact-named-requirement',citeInOption:true}}});
+const ULC_AREA_TEXT={HUAD:'HUAD: Humanities, Arts and Design',SOBE:'SOBE: Social and Behavioral Sciences',SCIT:'SCIT: Scientific Thinking in Natural Sciences',QTRS:'QTRS: Quantitative Reasoning',MATH:'MATH: Mathematics',AMIT:'AMIT: American Institutions',CIVI:'CIVI: Governance and Civic Engagement',GCSI:'GCSI: Global Communities, Societies and Individuals',SUST:'SUST: Sustainability'};
 const ulcCourses=[];
 for(const c of ulcCaps.courses){
  const id='asu-ulc-'+idOf(c.code),s={...src(id,`ASU Universal Learner Courses: ${c.code} - ${c.title}`,c.capture,['catalog','pricing'],ULC_PAGE),url:c.url,documentSha256:c.sha256,captureSha256:c.sha256,documentHashBasis:'sha256 of the captured page text'};
  {const i=school.sources.findIndex(x=>x.id===id);if(i>=0)school.sources[i]=s;else school.sources.push(s);}
- const area=(c.designation.match(/^([A-Z]{4}):/)||[])[1];
- const quotes=[must(id,`${c.code} - ${c.title}`),must(id,`${c.credits} credits $25 + $400 ${c.designation}`),must(id,'This course appears on your transcript identically to how it appears on the transcript of an enrolled ASU student who has taken the course on one of ASU’s campuses.')];
- ulcCourses.push({...c,sourceId:id,area:ULC_AREAS.has(area)?area:null,quotes,upper:upperOf(c.code)});
- if(ULC_AREAS.has(area))ULC_DESIG[c.code]=area;}
-ULC_MODE=true;
-const ulcRows=[],ulcStats={published:0,conditional:0,byProgram:{}},ulcProvider={kind:'pathway-kit-provider',version:1,provider:ULC_PROVIDER,sources:[],courses:[]};
-for(const {p,req} of built){
- const used=new Set(),rr={};const next=(k,list)=>{rr[k]=(rr[k]||0)+1;return list[(rr[k]-1)%list.length];};
- for(const c of ulcCourses){
-  let target=req.find(r=>r.code===c.code||(r.institutionOptions||[]).some(o=>o.code===c.code)),mode=target?'asu-ulc-exact-course':null;
-  if(target&&target.credits!==c.credits){target=null;mode=null;}
-  if(!target){const cands=req.filter(r=>r.accepts?.(c.code)&&r.credits===c.credits&&r.upper===c.upper);if(cands.length){target=next('rule:'+cands.map(r=>r.id).join(),cands);mode='asu-ulc-gold-placement';}}
-  if(!target){const free=req.filter(r=>r.allocationOf==='university-electives'&&r.credits===c.credits&&Boolean(r.upper)===c.upper);if(free.length){target=next('elective:'+c.upper,free);mode='asu-ulc-elective-placement';}}
+ const area=(c.designation.match(/^([A-Z]{4}):/)||[])[1],gold=ULC_AREA_TEXT[area]?area:null;
+ const designationQuote=`${c.credits} credits $25 + $400 ${c.designation}`;
+ const quotes=[must(id,`${c.code} - ${c.title}`),must(id,designationQuote),must(id,'This course appears on your transcript identically to how it appears on the transcript of an enrolled ASU student who has taken the course on one of ASU’s campuses.')];
+ ulcCourses.push({...c,sourceId:id,gold,upper:upperOf(c.code),quotes,designationQuote});}
+// A ULC course joins a program two ways: as the exact ASU course a requirement names (school-published), or as a course that
+// fills an open General Studies or free-elective choice through an explicit slot rule (needs ASU's confirmation).
+const ulcRows=[],ulcRules=new Map();
+const ulcRowCommon=c=>({status:'published',provider:ULC_PROVIDER,code:c.code.replace(/\s+/g,''),credits:c.credits,creditSystem:'semester',sourceIds:[c.sourceId,ULC_SRC.faq,ULC_SRC.pathway],evidenceType:'official-receiving-school-equivalency',
+  creditOrigin:'institutional',sourceType:'institutional',conditionIds:['asu-ulc-before-admission','asu-ulc-fees','asu-ulc-residency'],mappingChecked:CHECKED,mappingReviewId:ULC_REVIEW,
+  quotes:[...c.quotes,uq.enroll,uq.convert,uq.admitted,uq.identical,uq.year,uq.majorMaps,uq.pathway]});
+const ulcExtra=(c,basis)=>({upper:c.upper,url:c.url,receivingClassification:c.upper?'Upper division (ASU course number 300 or above)':'Lower division (ASU course number below 300)',placementBasis:basis+(c.prerequisite?` Recommended preparation: ${c.prerequisite}.`:''),
+ // Conservative case: ASU’s ULC pages do not say whether ULC counts as resident credit, so it is held outside the 30 resident credits and counted against the 60-credit independent-learning and examination cap.
+ countsTowardAlternativeCap:true,
+ planNotice:'ASU Universal Learner Courses: take before you are admitted to ASU. $425 per course, converted courses only. Resident-credit status unconfirmed.',
+ cost:ULC_COST.total,costVerified:true,costStatus:'reviewed-provider-course-fees',costEvidence:{currency:'USD',enrollmentFee:ULC_COST.enroll,creditConversionFee:ULC_COST.convert,totalCourseCost:ULC_COST.total,basis:'per-course',sourceIds:[ULC_SRC.faq,c.sourceId]}});
+const ulcProvider={kind:'pathway-kit-provider',version:1,provider:ULC_PROVIDER,sources:[],courses:[]},ulcStats={exact:0,byProgram:{}};
+for(const c of ulcCourses){
+ const exactPrograms=[];
+ for(const {p,req} of built){
+  const target=req.find(r=>r.credits===c.credits&&(r.code===c.code||(r.institutionOptions||[]).some(o=>o.code===c.code)));
   if(!target)continue;
-  const rowId='asu-ulc-'+idOf(c.code);(target.optionRows??=[]).push(`${rowId}@${mode}`);used.add(c.code);
-  c.placements??={};c.placements[p.slug]={requirementId:target.id};
-  const pub=mode==='asu-ulc-exact-course';ulcStats[pub?'published':'conditional']++;const b=ulcStats.byProgram[p.slug]??={published:0,conditional:0};b[pub?'published':'conditional']++;}}
-for(const c of ulcCourses){if(!c.placements)continue;
- const code=c.code.replace(/\s+/g,''),programs=Object.keys(c.placements);
- // ENG 101 and ENG 102 share one official title; the code keeps them apart (content-overlap keys on titles).
- const shared=ulcCourses.filter(x=>x.title===c.title).length>1;
- ulcProvider.courses.push({code,title:shared?`${c.code} ${c.title}`:c.title,codeType:'university-course-code',providerCourseCode:code,codeAliases:[c.code,c.code.replace(/\s+/,'-')],sourceCredits:c.credits,sourceCreditStatus:'verified',sourceCreditSystem:'semester',sourceUpper:c.upper,
+  (target.optionRows??=[]).push(`asu-ulc-${idOf(c.code)}@asu-ulc-exact-course`);exactPrograms.push(p.slug);
+  c.placements??={};c.placements[p.slug]={requirementId:target.id};ulcStats.exact++;ulcStats.byProgram[p.slug]=(ulcStats.byProgram[p.slug]||0)+1;}
+ const code=c.code.replace(/\s+/g,'');
+ // The content-overlap check compares titles; ENG 101 and ENG 102 share one, so a shared title keeps its code.
+ ulcProvider.courses.push({code,title:ulcCourses.filter(x=>x.title===c.title).length>1?`${c.code} ${c.title}`:c.title,codeType:'university-course-code',providerCourseCode:code,codeAliases:[c.code,c.code.replace(/\s+/,'-')],sourceCredits:c.credits,sourceCreditStatus:'verified',sourceCreditSystem:'semester',sourceUpper:c.upper,
   identityCheckedOn:CHECKED,identityReviewId:ULC_REVIEW,identitySourceIds:[c.sourceId],sourceCreditVerification:{credits:c.credits,creditSystem:'semester',sourceIds:[c.sourceId]},
   sourceCreditBasis:'ASU’s Universal Learner course page lists the ASU course code, title and semester credits. The credit is ASU’s own course credit, posted on an ASU transcript.'});
- ulcRows.push({id:'asu-ulc-'+idOf(c.code),status:'published',provider:ULC_PROVIDER,code,credits:c.credits,creditSystem:'semester',sourceIds:[c.sourceId,ULC_SRC.faq,ULC_SRC.pathway],evidence:'published',evidenceType:'official-receiving-school-equivalency',
-  creditOrigin:'institutional',sourceType:'institutional',conditionIds:['asu-ulc-before-admission','asu-ulc-fees','asu-ulc-residency'],mappingChecked:CHECKED,mappingReviewId:ULC_REVIEW,
-  quotes:[...c.quotes,uq.enroll,uq.convert,uq.admitted,uq.identical,uq.year,uq.majorMaps,uq.pathway],scope:{programs},placements:c.placements,receivingCode:c.code,receivingTitle:c.title,
-  extra:{upper:c.upper,url:c.url,receivingClassification:c.upper?'Upper division (ASU course number 300 or above)':'Lower division (ASU course number below 300)',
-   placementBasis:`ASU Universal Learner course ${c.code} is the ASU course itself; ASU lists ${c.credits} credits${c.area?' and the '+c.area+' General Studies designation':''}.`+(c.prerequisite?` Recommended preparation: ${c.prerequisite}.`:''),
-   cost:ULC_COST.total,costVerified:true,costStatus:'reviewed-provider-course-fees',costEvidence:{currency:'USD',enrollmentFee:ULC_COST.enroll,creditConversionFee:ULC_COST.convert,totalCourseCost:ULC_COST.total,basis:'per-course',sourceIds:[ULC_SRC.faq,c.sourceId]}}});}
-ULC_MODE=false;
+ if(exactPrograms.length)ulcRows.push({id:'asu-ulc-'+idOf(c.code),...ulcRowCommon(c),evidence:'published',scope:{programs:exactPrograms},placements:c.placements,receivingCode:c.code,receivingTitle:c.title,
+  extra:ulcExtra(c,`ASU Universal Learner course ${c.code} is the ASU course itself; ASU lists ${c.credits} credits${c.gold?' and the '+c.gold+' General Studies designation':''}.`)});
+ // Open-choice row: only in programs where the course is not already the named requirement.
+ const rest=built.map(b=>b.p.slug).filter(slug=>!exactPrograms.includes(slug));
+ if(rest.length){
+  const text=c.gold?ULC_AREA_TEXT[c.gold]:(c.upper?'Elective (300-level)':'Elective');
+  if(!ulcRules.has(text)){
+   const quote={sourceId:c.sourceId,text:c.designationQuote};
+   ulcRules.set(text,c.gold
+    ?{id:'asu-ulc-gs-'+c.gold.toLowerCase(),receivingText:text,slotKinds:['gen-ed','major-elective'],labelPattern:c.gold==='SCIT'?'Scientific Thinking in Natural Sciences \\(SCIT\\)':`^General Studies Gold: .*\\(${c.gold}\\)`,lowerDivision:true,sourceIds:[c.sourceId],quotes:[quote],
+      condition:`ASU’s course page lists the ${text} General Studies designation. ASU’s degree audit decides whether this ULC fills the requirement; needs school confirmation.`,basis:'ASU prints the General Studies designation on each Universal Learner course page; the checksheet’s General Studies Gold area is an open choice.'}
+    :{id:c.upper?'asu-ulc-elective-upper':'asu-ulc-elective',receivingText:text,slotKinds:['free-elective'],lowerDivision:!c.upper,sourceIds:[c.sourceId],quotes:[quote],
+      condition:`ASU lists this ULC as elective credit with no General Studies designation. It fills an open university elective; ASU’s degree audit decides how it applies, so it needs school confirmation.`,basis:'ASU prints no General Studies designation for this course; the checksheet’s 120 credits include open university electives.'});}
+  ulcRows.push({id:'asu-ulc-'+idOf(c.code)+'-open',...ulcRowCommon(c),evidence:'conditional',scope:{programs:rest},receivingTitle:text,
+   extra:ulcExtra(c,`ASU lists ${c.credits} credits${c.gold?' and the '+c.gold+' General Studies designation':' and elective credit'} for ASU Universal Learner course ${c.code}.`)});}}
+eq.slotPlacements=[...list0(eq.slotPlacements).filter(r=>!/^asu-ulc-/.test(r.id)),...ulcRules.values()];
 eq.equivalencies.push(...ulcRows);
 fs.writeFileSync(path.join(root,'content/pathway-kits/providers/asu-universal-learner.json'),JSON.stringify(ulcProvider,null,2)+'\n');
 for(const {req} of built)for(const r of req){
@@ -426,7 +433,7 @@ for(const {p,req} of built){
   curriculumSections:sections,
   rulesNotes:['Credits are semester credits.',
    'Outside options come only from ASU’s CLEP and DSST credit tables. When the ASU course an exam earns is one this program names, the option is a school-published match; elective and rule-based placements need ASU’s confirmation.',
-   'ASU Universal Learner Courses are ASU’s own courses ($25 to enroll plus $400 to add the credit to an ASU transcript). They are only for learners not yet admitted to an ASU degree, so take them first. DegreeSteps counts them as outside credit until ASU confirms whether they count as resident credit.',
+   'ASU Universal Learner Courses are ASU’s own courses ($25 to enroll plus $400 to add the credit to an ASU transcript). They are only for learners not yet admitted to an ASU degree, so take them first. DegreeSteps counts them as outside credit, together with CLEP and DSST toward the 60-credit independent-learning and exam cap, until ASU confirms whether they count as resident credit.',
    'ASU publishes no course equivalencies for Sophia, Study.com, StraighterLine or similar providers, so this plan does not use them. Ask ASU before counting on that credit.',
    'At least 30 credits must be ASU resident credit (CLEP credit does not count as resident credit); at most 60 credits by examination; at least 45 upper-division credits.',
    'General Studies Gold (35 credits) is planned as the checksheet’s designated courses plus separate requirements for the Gold areas the named required courses do not carry. One course can count toward a Gold area and another requirement at the same time; ASU’s degree audit decides.',
@@ -461,4 +468,4 @@ if(needSources.size){const kits=fs.readdirSync(path.join(root,'content/pathway-k
   const inProvider=Object.values(providers).some(pr=>pr.sources?.some(s=>s.id===id));if(found&&!inProvider){school.sources.push(found);copied.add(id);}}}
 write('school.json',school);
 {const head=JSON.stringify({...eq,equivalencies:'__ROWS__'},null,2);fs.writeFileSync(path.join(kitDir,'equivalencies.json'),head.replace('"__ROWS__"','[\n'+eq.equivalencies.map(r=>'    '+JSON.stringify(r)).join(',\n')+'\n  ]')+'\n');}
-console.log(JSON.stringify({programs:built.map(b=>b.p.slug),requirements:built.map(b=>b.req.length),rows:rows.length,placements:stats,ulcRows:ulcRows.length,ulcPlacements:ulcStats}));
+console.log(JSON.stringify({programs:built.map(b=>b.p.slug),requirements:built.map(b=>b.req.length),rows:rows.length,placements:stats,ulcRows:ulcRows.length,ulcExact:ulcStats,ulcRules:ulcRules.size}));
