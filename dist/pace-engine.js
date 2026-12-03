@@ -172,5 +172,33 @@
   return (Array.isArray(assignments)?assignments:[]).filter(item=>Number.isSafeInteger(item?.dueAt)&&startOfDay(item.dueAt)>=start&&item.dueAt<end).sort((a,b)=>a.dueAt-b.dueAt);
  }
 
- return Object.freeze({HOURS_PER_UNIT,LIMITS,validatePace,plan,dueThisWeek});
+ /* An iCalendar file (RFC 5545) built on the device: one all-day event per due date and, optionally, one
+    weekly all-day study reminder until the goal or estimated finish date. Dates are the student's local dates. */
+ const icsText=value=>String(value??'').replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g,'').replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n');
+ const icsDate=value=>value.replace(/-/g,'');
+ function icsFold(line){
+  const parts=[];let current='',size=0;
+  for(const char of line){const bytes=new TextEncoder().encode(char).length;if(size+bytes>(parts.length?74:75)){parts.push(current);current='';size=0;}current+=char;size+=bytes;}
+  parts.push(current);return parts.join('\r\n ');
+ }
+ function calendarFile({items=[],study=null,stamp,origin='https://degreesteps.com'}={}){
+  if(!Number.isSafeInteger(stamp)||stamp<0)throw Error('A creation time is required.');
+  const dtstamp=new Date(stamp).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
+  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//DegreeSteps//This week//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:DegreeSteps'];
+  const event=(uid,date,summary,description,extra=[])=>{const next=toDate(toTime(date)+DAY);lines.push('BEGIN:VEVENT','UID:'+uid+'@degreesteps.com','DTSTAMP:'+dtstamp,'DTSTART;VALUE=DATE:'+icsDate(date),'DTEND;VALUE=DATE:'+icsDate(next),...extra,'SUMMARY:'+icsText(summary),...(description?['DESCRIPTION:'+icsText(description)]:[]),'TRANSP:TRANSPARENT','END:VEVENT');};
+  for(const item of (Array.isArray(items)?items:[]).slice(0,200)){
+   if(!item||!validDate(item.date)||typeof item.id!=='string'||!/^[a-z0-9-]{1,64}$/i.test(item.id))continue;
+   const title=text(item.title).slice(0,160)||'Assignment';
+   event('due-'+item.id,item.date,'Due: '+title,[text(item.course).slice(0,160),'Due date you entered in DegreeSteps.',origin+'/assignment.html?id='+item.id].filter(Boolean).join('\n'));
+  }
+  if(study&&validDate(study.start)&&Number.isInteger(study.hoursPerWeek)&&study.hoursPerWeek>=LIMITS.minHours&&study.hoursPerWeek<=LIMITS.maxHours){
+   const until=validDate(study.until)&&study.until>study.start?study.until:toDate(toTime(study.start)+51*WEEK);
+   const last=Math.min(toTime(until),toTime(study.start)+103*WEEK);
+   event('study-'+icsDate(study.start),study.start,'Study target: '+study.hoursPerWeek+' hours this week','Planning estimate from the hours you entered in DegreeSteps.\n'+origin+'/week.html',['RRULE:FREQ=WEEKLY;UNTIL='+icsDate(toDate(last))]);
+  }
+  lines.push('END:VCALENDAR');
+  return lines.map(icsFold).join('\r\n')+'\r\n';
+ }
+
+ return Object.freeze({HOURS_PER_UNIT,LIMITS,validatePace,plan,dueThisWeek,calendarFile});
 }));

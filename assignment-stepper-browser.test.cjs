@@ -48,6 +48,7 @@ function account({signedIn=true,projects}){
     const hash=crypto.createHash('sha256').update(body.content).digest('hex');if(list[0]?.contentHash===hash){const {content,...meta}=list[0];return json({item:meta,unchanged:true});}
     const item={id:crypto.randomUUID(),projectId:v[1],content:body.content,wordCount:body.content.trim().split(/\s+/).length,contentHash:hash,origin:body.origin||'typed',createdAt:state.clock+=60000};state.versions.set(v[1],[item,...list]);const {content,...meta}=item;return json({item:meta},201);}
    return json({items:list.map(({content,...meta})=>meta)});}
+  let sch=p.match(/^\/projects\/([^/]+)\/schedule$/);if(sch){const item=state.projects.get(sch[1]),body=JSON.parse(request.postData());assert.equal(request.method(),'PATCH');assert.equal(body.revision,item.revision);state.schedules=(state.schedules||[]);state.schedules.push(body);const next={...item,dueAt:body.dueAt,revision:item.revision+1};state.projects.set(item.id,next);return json({item:next});}
   let m=p.match(/^\/projects\/([^/]+)$/);if(m){const item=state.projects.get(m[1]);if(!item)return json({error:'Not found.',code:'project_not_found'},404);
    if(request.method()==='PATCH'){const body=JSON.parse(request.postData());assert.deepEqual(Object.keys(body).sort(),['revision','studentNotes']);assert.equal(body.revision,item.revision);state.patches=(state.patches||0)+1;const next={...item,studentNotes:body.studentNotes,revision:item.revision+1};state.projects.set(item.id,next);return json({item:next});}
    return json({item});}
@@ -273,6 +274,23 @@ async function test(name,fn){await fn();passed++;console.log('PASS '+name);}
   assert.equal(await primaries(page).count(),1);const box=await primaries(page).boundingBox();assert(box.height>=44);assert(await noOverflow(page));
   await page.evaluate(()=>scrollTo(0,0));await page.screenshot({path:path.join(OUTPUT,'unstuck-practice-390.png'),fullPage:true});
   await page.setViewportSize({width:360,height:740});assert(await noOverflow(page));await context.close();
+ });
+ await test('due date: add, change and remove it from the assignment header without leaving the step',async()=>{
+  const acct=account({projects:[{id:PAPER,kind:'writing',title:'Case analysis'}]}),{context,page}=await open({width:390,height:844},acct,'?id='+PAPER);
+  await page.locator('#assignment-view').waitFor();await page.locator('#assignment-due [data-due-edit]').waitFor();
+  assert.equal(await page.locator('#assignment-due').textContent(),'Add a due date');
+  await page.locator('#assignment-due [data-due-edit]').click();await page.locator('#assignment-due-date').fill('2027-01-15');
+  assert.equal(await primaries(page).count(),1,'Saving a date is not a second primary action');
+  await page.locator('#assignment-due button[type=submit]').click();await page.locator('#assignment-due .assignment-due-date').waitFor();
+  assert.equal(await page.locator('#assignment-due .assignment-due-date').textContent(),'Due Fri, Jan 15');
+  assert.equal(acct.state.schedules[0].dueAt,new Date('2027-01-15T23:59:59-05:00').getTime(),'Stored as the student’s local end of day');
+  assert(await noOverflow(page));await page.screenshot({path:path.join(OUTPUT,'due-date-390.png')});
+  await page.locator('#assignment-due [data-due-edit]').click();assert.equal(await page.locator('#assignment-due-date').inputValue(),'2027-01-15');
+  await page.locator('#assignment-due [data-due-clear]').click();await page.locator('#assignment-due [data-due-edit]',{hasText:'Add a due date'}).waitFor();
+  assert.equal(acct.state.schedules[1].dueAt,null);assert.equal(acct.state.projects.get(PAPER).revision,3);
+  await primaries(page).click();await page.locator('.assignment-working').waitFor();await page.locator('.assignment-task').waitFor();
+  assert.equal(acct.state.runs[0].revision,3,'Later steps use the new revision');
+  await context.close();
  });
  await test('problem sets use the shorter flow',async()=>{
   const acct=account({projects:[{id:SET,kind:'study',title:'Unit 4 problem set'}]}),{context,page}=await open({width:390,height:844},acct,'?id='+SET);

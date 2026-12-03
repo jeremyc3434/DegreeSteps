@@ -31,6 +31,10 @@ const learningApi=(()=>{
   function only(value,keys){if(!object(value)||Object.keys(value).some(key=>!keys.includes(key)))fail(400,'The request contains unsupported fields.','invalid_request');}
   function text(value,name,min,max){if(typeof value!=='string')fail(400,name+' must be text.','invalid_request');const out=value.replaceAll('\r\n','\n').trim();if(out.length<min||out.length>max||/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(out))fail(400,name+' must be '+min+'–'+max+' characters.','invalid_request');return out;}
   function id(value){if(typeof value!=='string'||!UUID.test(value))fail(400,'Choose a valid course or project.','invalid_request');return value.toLowerCase();}
+  // Due dates are epoch ms (the student's local end of day); 2000-01-01 to 2100-01-01 keeps typos out.
+  function dueAt(value){if(value===null)return null;if(!Number.isSafeInteger(value)||value<946684800000||value>4102444800000)fail(400,'Choose a valid due date.','invalid_request');return value;}
+  function graded(value){if(typeof value!=='boolean')fail(400,'Choose graded or practice.','invalid_request');return value;}
+  function scheduleData(body){only(body,['revision','dueAt','graded']);const out={};if(Object.hasOwn(body,'dueAt'))out.dueAt=dueAt(body.dueAt);if(Object.hasOwn(body,'graded'))out.graded=graded(body.graded);if(!Object.keys(out).length)fail(400,'Choose a due date or graded setting to change.','invalid_request');return out;}
   function revision(value){if(!Number.isSafeInteger(value)||value<1)fail(400,'Include the latest saved revision.','invalid_request');return value;}
   function writes(request){if(request.headers.get('Origin')!==new URL(request.url).origin||request.headers.get('X-Learning-Request')!=='1')fail(403,'Use the DegreeSteps course workspace to make this change.','cross_origin');const site=request.headers.get('Sec-Fetch-Site');if(site&&!['same-origin','none'].includes(site))fail(403,'Use the DegreeSteps course workspace to make this change.','cross_origin');}
   async function readJSON(response,limit,provider=false,signal){
@@ -49,7 +53,8 @@ const learningApi=(()=>{
   }
   function courseData(body,partial=false){only(body,partial?['revision','title','provider','syllabus']:['title','provider','syllabus']);const out={};for(const[key,min,max]of[['title',1,160],['provider',0,120],['syllabus',0,LIMITS.syllabus]])if(Object.hasOwn(body,key)||!partial)out[key]=text(body[key]??'',key,min,max);if(partial&&!Object.keys(out).length)fail(400,'Choose a course detail to change.','invalid_request');return out;}
   function projectData(body,partial=false){
-    only(body,partial?['revision','title','prompt','rubric','studentNotes','sources']:['courseId','kind','title','prompt','rubric','studentNotes','sources']);const out={};
+    only(body,partial?['revision','title','prompt','rubric','studentNotes','sources']:['courseId','kind','title','prompt','rubric','studentNotes','sources','dueAt','graded']);const out={};
+    if(!partial){if(Object.hasOwn(body,'dueAt')&&body.dueAt!==null)out.dueAt=dueAt(body.dueAt);if(Object.hasOwn(body,'graded'))out.graded=graded(body.graded);}
     if(!partial){out.courseId=id(body.courseId);if(!KINDS.includes(body.kind))fail(400,'Choose a supported assignment or study activity.','invalid_request');out.kind=body.kind;}
     for(const[key,min,max]of[['title',1,160],['prompt',1,LIMITS.prompt],['rubric',0,LIMITS.rubric],['studentNotes',0,LIMITS.studentNotes]])if(Object.hasOwn(body,key)||!partial)out[key]=text(body[key]??'',key,min,max);
     if(Object.hasOwn(body,'sources')||!partial)out.sources=sources(body.sources||[]);if(partial&&!Object.keys(out).length)fail(400,'Choose an assignment detail to change.','invalid_request');return out;
@@ -519,6 +524,8 @@ const learningApi=(()=>{
       if(method==='GET'){if([...url.searchParams.keys()].some(k=>k!=='courseId')||url.searchParams.getAll('courseId').length>1)fail(400,'Choose a valid course filter.','invalid_request');return json({items:await learningListProjects(env,user,url.searchParams.has('courseId')?id(url.searchParams.get('courseId')):null)});}
       if(method==='POST'){const data=projectData(body);if(RETIRED_KINDS.includes(data.kind)&&!draftsEnabled(env))fail(410,'Presentations and flashcards are no longer offered. Start a paper, discussion post or homework project instead.','kind_retired');await learningGetCourse(env,user,data.courseId);return json({item:learningProjectView(await learningMutate(env,'project_create',null,null,data))},201);}fail(405,'Method not allowed.','method_not_allowed');
     }
+    match=path.match(/^\/projects\/([^/]+)\/schedule$/);
+    if(match){if(method!=='PATCH')fail(405,'Method not allowed.','method_not_allowed');const projectId=id(match[1]);return json(await projectEnvelope(env,await decorateProject(env,user,learningProjectView(await learningMutate(env,'project_schedule',projectId,revision(body.revision),scheduleData(body))))));}
     match=path.match(/^\/projects\/([^/]+)\/versions(?:\/([^/]+))?$/);
     if(match)return versions(env,user,id(match[1]),match[2]?id(match[2]):null,method,body);
     let writingMatch=path.match(/^\/projects\/([^/]+)\/(draft|export-review)$/);

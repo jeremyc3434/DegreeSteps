@@ -328,6 +328,43 @@
   if(event.target.id==='unstuck-photo'&&event.target.files[0]){const file=event.target.files[0];const text=$('unstuck-problem');if(text)unstuck.problem=text.value.trim();const choice=document.querySelector('input[name="unstuck-graded"]:checked');if(choice)unstuck.graded=choice.value==='graded';clearError();void photoData(file).then(photo=>{unstuck.photo=photo;render();}).catch(error=>fail(error.message||'This photo couldn’t be read.'));return;}if(event.target.id==='assignment-import'&&event.target.files[0])void importDocx(event.target.files[0]);});
  addEventListener('beforeunload',event=>{if(dirty()||draft.saving){event.preventDefault();event.returnValue='';}});
  $('assignment-panel').addEventListener('toggle',event=>{if(event.target.matches?.('[data-notes]'))notesOpen=event.target.open;if(event.target.id==='assignment-versions')draft.versionsOpen=event.target.open;},true);
+ // Due date: the student's own date, saved to the assignment. Stored as local end of day (epoch ms).
+ let dueEditing=false,dueSaving=false;
+ const pad2=value=>String(value).padStart(2,'0');
+ const dateValue=time=>{const d=new Date(time);return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate());};
+ function dueLabel(time){
+  const today=new Date();today.setHours(0,0,0,0);const day=new Date(time);day.setHours(0,0,0,0);const diff=Math.round((day-today)/86400000);
+  const date=new Date(time).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+  return diff===0?'Due today':diff===1?'Due tomorrow':diff<0?'Was due '+date:'Due '+date;
+ }
+ function renderDue(){
+  const box=$('assignment-due');if(!project){box.hidden=true;return;}
+  box.hidden=false;
+  if(dueEditing){
+   box.innerHTML='<form id="assignment-due-form" class="assignment-due-form"><label class="assignment-label" for="assignment-due-date">Due date</label><div class="assignment-due-row"><input id="assignment-due-date" type="date" required value="'+(project.dueAt?dateValue(project.dueAt):'')+'"><button type="submit" class="ds-btn ds-btn-secondary"'+(dueSaving?' disabled':'')+'>Save date</button></div><div class="assignment-due-links">'+(project.dueAt?'<button type="button" class="assignment-link" data-due-clear>Remove date</button>':'')+'<button type="button" class="assignment-link" data-due-cancel>Cancel</button></div></form>';
+   return;
+  }
+  box.innerHTML=project.dueAt?'<span class="assignment-due-date'+(new Date(project.dueAt)<new Date(new Date().setHours(0,0,0,0))?' is-late':'')+'">'+esc(dueLabel(project.dueAt))+'</span> <button type="button" class="assignment-link" data-due-edit>Change</button>':'<button type="button" class="assignment-link" data-due-edit>Add a due date</button>';
+ }
+ async function saveDue(dueAt){
+  if(dueSaving)return;dueSaving=true;clearError();renderDue();
+  try{project=(await client.api('/projects/'+encodeURIComponent(project.id)+'/schedule',{method:'PATCH',body:{revision:project.revision,dueAt}})).item;dueEditing=false;}
+  catch(error){fail(error.code==='revision_conflict'?'This assignment changed in another tab. Reload the page, then set the date again.':error.code==='run_in_progress'?'Wait for the current step to finish, then set the date.':error.message||'The due date couldn’t be saved.');}
+  finally{dueSaving=false;renderDue();if(!dueEditing)$('assignment-due').querySelector('[data-due-edit]')?.focus();}
+ }
+ $('assignment-due').addEventListener('click',event=>{
+  if(event.target.closest('[data-due-edit]')){dueEditing=true;renderDue();$('assignment-due-date')?.focus();}
+  else if(event.target.closest('[data-due-cancel]')){dueEditing=false;renderDue();$('assignment-due').querySelector('[data-due-edit]')?.focus();}
+  else if(event.target.closest('[data-due-clear]'))void saveDue(null);
+ });
+ $('assignment-due').addEventListener('submit',event=>{
+  event.preventDefault();const value=$('assignment-due-date').value,match=/^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+  if(!match){fail('Choose a due date.');$('assignment-due-date').focus();return;}
+  const time=new Date(Number(match[1]),Number(match[2])-1,Number(match[3]),23,59,59).getTime();
+  if(!(time>=946684800000&&time<=4102444800000)){fail('Choose a due date between 2000 and 2099.');return;}
+  void saveDue(time);
+ });
+
  $('assignment-steps').addEventListener('click',event=>{const button=event.target.closest('[data-step]');if(button&&!busy)go(button.dataset.step);});
  $('assignment-panel').addEventListener('click',event=>{
   const action=event.target.closest('[data-action]');if(action){if(action.closest('[data-notes]'))notesOpen=true;runCoach(action.dataset.action);return;}
@@ -350,6 +387,7 @@
    if(!['writing','discussion','study'].includes(project.kind)){location.replace(workspaceURL());return;}
    try{course=(await client.api('/courses/'+encodeURIComponent(project.courseId))).item;}catch{course=null;}
    document.title=project.title+' | DegreeSteps';$('assignment-title').textContent=project.title;$('assignment-course').textContent=course?.title||'';
+   renderDue();
    await loadResults();
    const requested=params.get('step');current=steps().some(step=>step.id===requested)?requested:suggested();
    render();

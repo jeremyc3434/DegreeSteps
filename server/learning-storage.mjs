@@ -63,7 +63,7 @@ const learningStorageApi=(()=>{
     }catch(error){if(error instanceof StorageError)throw error;fail(503,'Your course workspace is temporarily unavailable. Try again shortly.','storage_unavailable');}finally{clearTimeout(timer);}
   }
   function courseView(row){return{id:row.id,title:row.title,provider:row.provider,syllabus:row.syllabus,revision:row.revision,createdAt:row.created_at,updatedAt:row.updated_at};}
-  function projectView(row){return{id:row.id,courseId:row.course_id,kind:row.kind,title:row.title,prompt:row.prompt,rubric:row.rubric,studentNotes:row.student_notes,sources:row.sources,artifact:row.artifact,exportReview:row.export_review||null,status:row.status,revision:row.revision,createdAt:row.created_at,updatedAt:row.updated_at,activeRunId:row.active_run_id||null,activeUntil:row.active_until||null,lastRunId:row.last_run_id||null};}
+  function projectView(row){return{id:row.id,courseId:row.course_id,kind:row.kind,title:row.title,prompt:row.prompt,rubric:row.rubric,studentNotes:row.student_notes,sources:row.sources,artifact:row.artifact,exportReview:row.export_review||null,status:row.status,revision:row.revision,createdAt:row.created_at,updatedAt:row.updated_at,activeRunId:row.active_run_id||null,activeUntil:row.active_until||null,lastRunId:row.last_run_id||null,dueAt:row.due_at==null?null:Number(row.due_at),graded:row.graded!==false};}
   async function list(env,table,user,extra='',select='*',limit=101){
     const rows=await request(env,table+'?user_id=eq.'+user.uuid+'&select='+encodeURIComponent(select)+'&order=updated_at.desc,id&limit='+limit+extra);
     if(!Array.isArray(rows))fail(503,'Private storage returned an invalid list.','storage_unavailable');
@@ -80,7 +80,7 @@ export function learningCourseView(row){return learningStorageApi.courseView(row
 export function learningProjectView(row){return learningStorageApi.projectView(row);}
 export async function learningListCourses(env,user){return(await learningStorageApi.list(env,'degreesteps_learning_courses',user,'','id,title,provider,revision,created_at,updated_at',51)).map(learningStorageApi.courseView);}
 export async function learningGetCourse(env,user,id){return learningStorageApi.courseView(await learningStorageApi.get(env,'degreesteps_learning_courses',user,id));}
-export async function learningListProjects(env,user,courseId){return(await learningStorageApi.list(env,'degreesteps_learning_projects',user,courseId?'&course_id=eq.'+courseId:'','id,course_id,kind,title,status,revision,created_at,updated_at,active_run_id,active_until,last_run_id',101)).map(learningStorageApi.projectView);}
+export async function learningListProjects(env,user,courseId){return(await learningStorageApi.list(env,'degreesteps_learning_projects',user,courseId?'&course_id=eq.'+courseId:'','id,course_id,kind,title,status,revision,created_at,updated_at,active_run_id,active_until,last_run_id,due_at,graded',101)).map(learningStorageApi.projectView);}
 export async function learningGetProject(env,user,id){return learningStorageApi.projectView(await learningStorageApi.get(env,'degreesteps_learning_projects',user,id));}
 export async function learningGetRun(env,user,id){const rows=await learningStorageApi.list(env,'degreesteps_learning_runs',user,'&id=eq.'+id,'*',1);return rows[0]||null;}
 export async function learningProjectHistory(env,user,projectId){

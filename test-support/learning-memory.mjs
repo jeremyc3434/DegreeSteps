@@ -40,7 +40,7 @@ export function learningMemoryStorage(){
     if(op==='course_create'){const row={user_id:owner,id:randomUUID(),title:d.title,provider:d.provider||'',syllabus:d.syllabus||'',revision:1,created_at:stamp(),updated_at:clock};courses.set(key(owner,row.id),row);out=row;}
     else if(op==='project_create'){
       if(!courses.has(key(owner,d.courseId)))return error('course_not_found',404);
-      const row={user_id:owner,id:randomUUID(),course_id:d.courseId,kind:d.kind,title:d.title,prompt:d.prompt,rubric:d.rubric||'',student_notes:d.studentNotes||'',sources:d.sources||[],artifact:null,export_review:null,status:'draft',active_run_id:null,active_until:null,last_run_id:null,revision:1,created_at:stamp(),updated_at:clock};projects.set(key(owner,row.id),row);out=row;
+      const row={user_id:owner,id:randomUUID(),course_id:d.courseId,kind:d.kind,title:d.title,prompt:d.prompt,rubric:d.rubric||'',student_notes:d.studentNotes||'',sources:d.sources||[],due_at:d.dueAt??null,graded:d.graded??true,artifact:null,export_review:null,status:'draft',active_run_id:null,active_until:null,last_run_id:null,revision:1,created_at:stamp(),updated_at:clock};projects.set(key(owner,row.id),row);out=row;
     }else if(op==='delete_all'){for(const table of[courses,projects,runs,versions])for(const[k,row]of table)if(row.user_id===owner)table.delete(k);out={deleted:true};}
     else if(op==='version_create'||op==='version_delete'){
       const project=projects.get(key(owner,id));if(!project)return error('project_not_found',404);
@@ -70,6 +70,7 @@ export function learningMemoryStorage(){
       }else{
         if(row.revision!==revision)return error('revision_conflict');if(row.active_until>Date.now())return error('run_in_progress');
         if(op==='project_delete'){projects.delete(key(owner,id));for(const[k,r]of runs)if(r.user_id===owner&&r.project_id===id)runs.delete(k);for(const[k,v]of versions)if(v.user_id===owner&&v.project_id===id)versions.delete(k);out={deleted:true};}
+        else if(op==='project_schedule'){if(Object.hasOwn(d,'dueAt'))row.due_at=d.dueAt;if(Object.hasOwn(d,'graded'))row.graded=d.graded;Object.assign(row,{revision:row.revision+1,updated_at:stamp()});out=row;}
         else if(op==='project_update'){for(const[field,value]of Object.entries(d))row[field==='studentNotes'?'student_notes':field]=value;Object.assign(row,{status:'draft',export_review:null,revision:row.revision+1,updated_at:stamp()});out=row;}
         else if(op==='student_draft_save'){
           const base=runs.get(key(owner,d.baseRunId));if(row.kind!=='writing'||!base||base.project_id!==id||base.status!=='completed'||base.action!=='draft')return error('student_revision_needed');

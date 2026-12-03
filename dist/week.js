@@ -14,7 +14,12 @@
  const asDate=value=>new Date(value+'T12:00:00Z');
  const day=value=>asDate(value).toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'});
  const month=value=>asDate(value).toLocaleDateString('en-US',{month:'long',year:'numeric',timeZone:'UTC'});
- let state=null,raw=null,context=null,editing=false;
+ let state=null,raw=null,context=null,editing=false,lastResult=null;
+ // Assignments with due dates come from the student's private course workspace when signed in. Nothing is stored here.
+ const due={items:[],courses:new Map(),loaded:false};
+ const localDate=time=>{const d=new Date(time);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());};
+ const addDays=(value,days)=>new Date(asDate(value).getTime()+days*86400000).toISOString().slice(0,10);
+ const weekday=value=>asDate(value).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'});
 
  function show(id){for(const section of ['week-noplan','week-setup','week-view'])$(section).hidden=section!==id;$('week-status').hidden=true;}
  function fail(message){$('week-status').hidden=true;$('week-error').textContent=message;$('week-error').hidden=false;}
@@ -80,8 +85,36 @@
   const planned=result.courses.filter(course=>course.status==='planned');
   $('week-next').hidden=!planned.length;
   $('week-next-list').innerHTML='<ol class="week-next-list">'+planned.slice(0,5).map(course=>'<li>'+esc(course.title)+' <span class="week-course-meta">'+number(course.credits)+' '+esc(unitWord(course.unit,course.credits))+'</span></li>').join('')+'</ol>'+(planned.length>5?'<p class="week-small">'+(planned.length-5)+' more in <a href="plan.html">My plan</a>.</p>':'');
-  const first=taking[0];
-  $('week-primary').innerHTML=first?'<a class="ds-btn ds-btn-primary" href="learn.html">Continue: '+esc(first.title.length>40?first.title.slice(0,39)+'…':first.title)+'</a>':'<a class="ds-btn ds-btn-primary" href="plan.html">Choose my current course</a>';
+  const first=taking[0],next=dueSoon()[0];
+  $('week-primary').innerHTML=next?'<a class="ds-btn ds-btn-primary" href="assignment.html?id='+encodeURIComponent(next.id)+'">Continue: '+esc(next.title.length>40?next.title.slice(0,39)+'…':next.title)+'</a>':first?'<a class="ds-btn ds-btn-primary" href="learn.html">Continue: '+esc(first.title.length>40?first.title.slice(0,39)+'…':first.title)+'</a>':'<a class="ds-btn ds-btn-primary" href="plan.html">Choose my current course</a>';
+ }
+
+ // Due in the next 7 days (today included), soonest first, by the student's local date.
+ function dueSoon(){const today=localToday(),end=addDays(today,6);return due.items.filter(item=>item.date>=today&&item.date<=end).sort((a,b)=>a.dueAt-b.dueAt);}
+ function dueCard(){
+  const section=$('week-due');if(!due.loaded){section.hidden=true;return;}
+  const items=dueSoon(),today=localToday(),label=item=>item.date===today?'Today':item.date===addDays(today,1)?'Tomorrow':weekday(item.date);
+  section.innerHTML='<h2 id="week-due-title">Due this week</h2>'+(items.length?'<ul class="week-due-list">'+items.map(item=>'<li><a href="assignment.html?id='+encodeURIComponent(item.id)+'"><span class="week-course-title">'+esc(item.title)+'</span><span class="week-course-meta">'+esc(item.course)+'</span></a><span class="week-due-day">'+esc(label(item))+'</span></li>').join('')+'</ul>':'<p class="week-small">Nothing due in the next 7 days. Add a due date on an assignment to see it here.</p>');
+  section.hidden=false;
+ }
+ async function loadDue(){
+  const Learning=window.DegreeLearning;if(!Learning)return;
+  try{
+   const client=Learning.create(),status=await client.api('/status');
+   if(!status.enabled||!(status.authenticated||status.signedIn||status.user)||status.storageReady===false)return;
+   const [courses,projects]=await Promise.all([client.api('/courses'),client.api('/projects')]);
+   due.courses=new Map((courses.items||[]).map(course=>[course.id,course.title||'']));
+   due.items=(projects.items||[]).filter(item=>Number.isSafeInteger(item.dueAt)&&['writing','discussion','study'].includes(item.kind)).map(item=>({id:item.id,title:item.title||'Assignment',course:due.courses.get(item.courseId)||'',dueAt:item.dueAt,date:localDate(item.dueAt)}));
+   due.loaded=true;
+  }catch{due.loaded=false;}
+ }
+ function downloadCalendar(){
+  if(!lastResult)return;
+  const today=localToday(),monday=addDays(today,(8-asDate(today).getUTCDay())%7||0);
+  const items=due.items.filter(item=>item.date>=today).map(item=>({id:item.id,title:item.title,course:item.course,date:item.date}));
+  const file=Pace.calendarFile({items,study:{hoursPerWeek:lastResult.hoursPerWeek,start:monday,until:state.pace?.goalDate||lastResult.finishDate||null},stamp:Date.now(),origin:location.origin});
+  const url=URL.createObjectURL(new Blob([file],{type:'text/calendar;charset=utf-8'})),link=document.createElement('a');
+  link.href=url;link.download='degreesteps-calendar.ics';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
  }
 
  function replanCard(result){
@@ -105,7 +138,8 @@
   if(!state.pace||editing){setupForm();return;}
   let pace;try{pace=Pace.validatePace(state.pace);}catch{setupForm();return;}
   const result=Pace.plan({today:localToday(),pace,courses:context.courses});
-  stateCard(result);coursesCard(result);replanCard(result);toggleReplan(false);
+  lastResult=result;stateCard(result);coursesCard(result);dueCard();replanCard(result);toggleReplan(false);
+  $('week-calendar-detail').textContent=(due.loaded?'Download a calendar file with your due dates and a weekly study reminder.':'Download a calendar file with a weekly study reminder.')+' It’s made on this device and works with Google, Apple and Outlook calendars.';
   $('week-replan-open')?.addEventListener('click',()=>toggleReplan(true));
   show('week-view');
  }
@@ -122,6 +156,7 @@
  });
  $('week-setup-cancel').addEventListener('click',()=>{editing=false;render();});
  $('week-edit').addEventListener('click',()=>{editing=true;render();$('week-hours').focus();});
+$('week-ics').addEventListener('click',downloadCalendar);
  window.addEventListener('storage',event=>{if(event.key===KEY){try{const next=read();if(JSON.stringify(next?.pace)!==JSON.stringify(state?.pace)||next?.selectedPathwayId!==state?.selectedPathwayId){location.reload();}}catch{}}});
 
  (async()=>{
@@ -130,6 +165,7 @@
    if(!hasPlan(state)){render();return;}
    context=await planCourses(state);
    render();
+   await loadDue();if(due.loaded&&state.pace&&!editing)render();
   }catch(error){fail(error?.message||'This week couldn’t open. Your plan is unchanged.');}
  })();
 }());
