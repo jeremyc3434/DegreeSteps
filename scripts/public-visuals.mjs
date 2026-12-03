@@ -37,10 +37,23 @@ export function sourceCategory(kind){return sourceCategories.find(category=>cate
 const articleIcons=[[/transfer basics|transfer decisions/i,'route'],[/credit sources|choosing courses|more ways/i,'layers'],[/residential|campus/i,'campus'],[/degree planning|course-by-course/i,'checklist'],[/military/i,'shield'],[/time and cost/i,'clock'],[/getting started|returning/i,'flag'],[/community|real experiences/i,'people'],[/graduate/i,'cap']];
 export function articleIcon(category){return (articleIcons.find(([pattern])=>pattern.test(category||''))||[null,'article'])[1];}
 
-/** A text monogram, never a reproduction of a school's logo. */
+/** Per-organisation logo switch. A logo shows only when `logo` is 'on' and `logoFile` is set; ship 'off'
+ * until written permission or a public brand kit allows use (ASU, GCU, Liberty and TESU need permission).
+ * Off, or no file, falls back to the name plate: a text abbreviation in the same neutral tile. */
+export const orgLogos=Object.freeze({
+ 'Arizona State University':{logo:'off'},
+ 'Grand Canyon University':{logo:'off'},
+ 'Liberty University':{logo:'off'},
+ 'Thomas Edison State University':{logo:'off'},
+ 'Sophia Learning':{logo:'on',logoFile:'/images/brands/sophia.svg'},
+ 'Study.com':{logo:'off'}
+});
+export function orgLogo(name){const entry=orgLogos[name];return entry&&entry.logo==='on'&&entry.logoFile?entry.logoFile:'';}
+
+/** A text monogram (name plate), never a reproduction of a school's logo unless its switch is on. */
 const knownMarks={'Western Governors University':'WGU','Liberty University':'LU','Thomas Edison State University':'TESU','University of Maine at Presque Isle':'UMPI','Grand Canyon University':'GCU','Southern New Hampshire University':'SNHU'};
 export function schoolMark(name){return knownMarks[name]||String(name||'').split(/\s+/).filter(word=>/^[A-Z]/.test(word)).map(word=>word[0]).join('').slice(0,4)||'U';}
-export function schoolMarkHTML(name,className='ds-school-mark'){const mark=schoolMark(name);return '<span class="'+className+(mark.length>3?' is-long':'')+'" aria-hidden="true">'+esc(mark)+'</span>';}
+export function schoolMarkHTML(name,className='ds-school-mark'){const file=orgLogo(name);if(file)return '<span class="'+className+' ds-logo-tile is-logo" aria-hidden="true"><img src="'+esc(file)+'" alt="" loading="lazy" decoding="async"></span>';const mark=schoolMark(name);return '<span class="'+className+' ds-logo-tile'+(mark.length>3?' is-long':'')+'" aria-hidden="true">'+esc(mark)+'</span>';}
 
 /** Horizontal outside-vs-university bar. The bar is decorative; the legend is the text equivalent. */
 export function creditSplit({outside,university,total,schoolLabel='the university',unit='credits',className=''}){

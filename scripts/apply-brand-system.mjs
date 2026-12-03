@@ -3,6 +3,8 @@ import {readFile,writeFile,readdir} from 'node:fs/promises';
 import {resolve,relative} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {faviconLinks} from '../server/site-icons.mjs';
+// Geist (self-hosted, OFL) is the body face; preloading it keeps the swap early and layout shift low.
+const fontPreload='<link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>';
 
 const dist=resolve(import.meta.dirname,'../dist');
 const workspacePages=new Set(['owner.html','help.html','account.html','admin.html','audit.html','campuses.html','community.html','compare-plans.html','courses.html','coverage.html','degree-audit.html','growth.html','guided.html','import-courses.html','library.html','plan.html','portal.html','programs.html','credits-worth.html','request-plan.html','school.html','start.html','template-import.html','plan-starter-review.html']);
@@ -52,6 +54,7 @@ export function applyExperience(source,name){
   if(!/<\/head>/i.test(source)||!/<body\b/i.test(source))throw Error('A complete HTML document is required: '+name);
   let next=source.replace(/<head\b[\s\S]*?<\/head>/i,head=>head.replace(/<script\b[^>]*\bsrc=["']([^"']+)["'][^>]*>\s*<\/script>/gi,(tag,src)=>managedScripts.has(src.replace(/^\//,'').split('?')[0])?'':tag).replace(/<link\b[^>]*>/gi,tag=>{
     if(/\brel=["'](?:icon|shortcut icon|apple-touch-icon)["']/i.test(tag))return '';
+    if(/\brel=["']preload["']/i.test(tag)&&/\bhref=["']\/fonts\//i.test(tag))return '';
     if(!/\brel=["']stylesheet["']/i.test(tag))return tag;
     const href=tag.match(/\bhref=["']([^"']+)["']/i)?.[1];
     return href&&managedStyles.has(href.replace(/^\//,'').split('?')[0])?'':tag;
@@ -77,14 +80,14 @@ export function applyExperience(source,name){
   // Reachable workspace tools share the same navigation, including pages that previously omitted it.
   if(selected.workspace&&!['owner.html','audit.html','guided.html'].includes(name)&&!shellTag.test(next))next=next.replace(/<\/head>/i,'<script src="/app-shell.js" defer></script></head>');
   if(!localFeedback&&!privateConsole){if(shellTag.test(next))next=next.replace(shellTag,tag=>'<script src="/site-header.js" defer></script>'+tag);else scripts.unshift('site-header.js');}
-  next=next.replace(/<\/head>/i,faviconLinks+selected.styles.map(name=>'<link rel="stylesheet" href="/'+name+'">').join('')+scripts.map(name=>'<script src="/'+name+'" defer></script>').join('')+'</head>');
+  next=next.replace(/<\/head>/i,fontPreload+faviconLinks+selected.styles.map(name=>'<link rel="stylesheet" href="/'+name+'">').join('')+scripts.map(name=>'<script src="/'+name+'" defer></script>').join('')+'</head>');
   next=next.replace(/<body\b([^>]*)>/i,(tag,attributes)=>{
     const match=attributes.match(/\bclass=(["'])(.*?)\1/i);
     const existing=match?match[2].split(/\s+/).filter(value=>value&&!managedClasses.has(value)):[];
     const value=[...new Set([...existing,...selected.classes])].join(' ');
     return '<body'+(match?attributes.replace(match[0],'class="'+value+'"'):attributes+' class="'+value+'"')+'>';
   });
-  next=next.replace(/(<meta\b[^>]*name=["']theme-color["'][^>]*content=)["'][^"']*["']/gi,'$1"#3458d4"');
+  next=next.replace(/(<meta\b[^>]*name=["']theme-color["'][^>]*content=)["'][^"']*["']/gi,'$1"#ffffff"');
   return {html:next,...selected};
 }
 

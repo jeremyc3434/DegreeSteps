@@ -7,7 +7,7 @@
 .momentum-summary-icon { display:inline-flex; color:#9c6d17; }
 .momentum-summary-icon svg { width:18px; height:18px; }
 .momentum-summary > strong { font-size:14px; font-weight:650; white-space:nowrap; }
-.momentum-count { padding:2px 7px; border-radius:20px; background:#f3f6fb; color:#607089; font-size:14px; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.momentum-count { padding:2px 7px; border-radius:20px; background:#f7f6f3; color:#607089; font-size:14px; white-space:nowrap; font-variant-numeric:tabular-nums; }
 .momentum-summary-next { margin-left:auto; color:#718096; font-size:14px; }
 .momentum-chevron { color:#718096; margin-left:auto; }
 .momentum-summary-next + .momentum-chevron { margin-left:3px; }
@@ -18,18 +18,18 @@
 .momentum-milestones li > div { min-width:0; }
 .momentum-milestones strong { display:block; font-size:14px; font-weight:650; line-height:1.45; }
 .momentum-milestones p { margin:5px 0 7px; font-size:14px; line-height:1.6; color:#748196; }
-.momentum-milestones a { font-size:14px; color:#205bd6; text-underline-offset:3px; }
-.momentum-badge { position:relative; display:inline-flex; width:36px; height:36px; align-items:center; justify-content:center; border:1px dashed #ccd5e3; border-radius:11px; color:#a0acc0; background:#f8faff; }
+.momentum-milestones a { font-size:14px; color:#B84F00; text-underline-offset:3px; }
+.momentum-badge { position:relative; display:inline-flex; width:36px; height:36px; align-items:center; justify-content:center; border:1px dashed #ccd5e3; border-radius:11px; color:#a0acc0; background:#fbfaf7; }
 .momentum-badge svg { width:23px; height:23px; }
 .momentum-milestones [data-earned="true"] { color:#243b60; }
 .momentum-milestones [data-earned="true"] .momentum-badge { border:1px solid #eedba8; background:#fff7df; color:#9d721e; }
-.momentum-check { position:absolute; bottom:-4px; right:-4px; display:flex; align-items:center; justify-content:center; width:15px; height:15px; border:2px solid #fff; border-radius:50%; background:#205bd6; color:#fff; font-size:9px; line-height:1; }
+.momentum-check { position:absolute; bottom:-4px; right:-4px; display:flex; align-items:center; justify-content:center; width:15px; height:15px; border:2px solid #fff; border-radius:50%; background:#EB6600; color:var(--tok-on-acc,#0b1220); font-size:9px; line-height:1; }
 .momentum-earned-label { color:#697b94; font-size:14px; }
 .momentum-body .momentum-note { margin:15px 0 0; padding-top:10px; border-top:1px solid #edf0f6; color:#7a879a; font-size:14px; line-height:1.5; }
 .momentum-announcement { color:#385b30; font-size:14px; line-height:1.5; }
 .momentum-announcement:not(:empty) { position:fixed; z-index:180; right:24px; bottom:24px; box-sizing:border-box; width:max-content; max-width:min(400px,calc(100vw - 48px)); padding:12px 16px; border:1px solid #d7e9cd; border-radius:12px; margin:0; background:#f5faef; box-shadow:0 8px 30px #2032521c; pointer-events:none; }
 .momentum-announcement.is-celebrating { animation:momentum-reveal .25s ease-out; }
-.momentum-summary:focus-visible, .momentum-panel a:focus-visible { outline:3px solid #9dbdf8; outline-offset:3px; }
+.momentum-summary:focus-visible, .momentum-panel a:focus-visible { outline:3px solid #FFB27A; outline-offset:3px; }
 .momentum-compact .momentum-summary { min-height:34px; padding:5px 12px; }
 .momentum-compact .momentum-summary > strong { font-size:14px; }
 .momentum-compact .momentum-summary-next { display:none; }

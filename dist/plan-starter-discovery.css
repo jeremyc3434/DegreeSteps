@@ -10,7 +10,7 @@
 .psd-card-main{min-width:0;flex:1}
 .psd-card-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:10px}
 .psd-school{margin:0;color:#53657c;font-size:.9375rem;line-height:1.5;font-weight:600}
-.psd-badge{display:inline-flex;align-items:center;min-height:28px;padding:3px 9px;border:1px solid #d4deeb;border-radius:5px;background:#f3f6fb;color:#405876;font-size:.875rem;line-height:1.4}
+.psd-badge{display:inline-flex;align-items:center;min-height:28px;padding:3px 9px;border:1px solid #d4deeb;border-radius:5px;background:#f7f6f3;color:#405876;font-size:.875rem;line-height:1.4}
 .psd-card h3{margin:0 0 7px;font-size:1.25rem;line-height:1.4;overflow-wrap:anywhere}
 .psd-meta,.psd-open,.psd-author{margin:6px 0;color:#53657c;font-size:.875rem;line-height:1.5;overflow-wrap:anywhere}
 .psd-outline{margin:14px 0 4px;font-size:1rem;line-height:1.5}
@@ -18,8 +18,8 @@
 .psd-author{margin-top:12px}
 .psd-open-plan{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;max-width:100%;min-height:48px;flex:0 0 auto;font-size:1rem;padding:12px 18px;text-align:center;white-space:normal}
 .psd-status{margin:0 0 16px;color:#53657c;font-size:.9375rem;line-height:1.5}
-.psd-status button,.psd-more{min-height:44px;border:1px solid #c8d5e7;border-radius:6px;background:#fff;color:var(--ds-cobalt,#3458d4);padding:9px 14px;font:inherit;font-size:.9375rem;cursor:pointer}
+.psd-status button,.psd-more{min-height:44px;border:1px solid #c8d5e7;border-radius:6px;background:#fff;color:var(--tok-acc-text,#B84F00);padding:9px 14px;font:inherit;font-size:.9375rem;cursor:pointer}
 .psd-status button{margin-left:8px}.psd-more{display:block;margin:20px auto 0}
 .psd-type-filter select{min-height:48px;font-size:1rem}
-.psd-section :focus-visible{outline:3px solid #98b9f4;outline-offset:3px}
+.psd-section :focus-visible{outline:3px solid #FFB27A;outline-offset:3px}
 @media(max-width:700px){.psd-section{margin-top:28px;padding-top:22px}.psd-heading{align-items:flex-start;flex-wrap:wrap;gap:8px}.psd-card{display:block;padding:18px}.psd-open-plan{display:flex;margin-top:18px;width:100%}.psd-card h3{font-size:1.1875rem}.psd-status button{margin:8px 0 0}.psd-card-top{align-items:flex-start}}
