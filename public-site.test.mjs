@@ -34,7 +34,9 @@ test('the public homepage explains the product and offers a clear separate build
   assert(links.some(h=>new URL(h,home.url).pathname==='/account.html'),'A real account entry is available');
   assert(strip(home.html).split(/\s+/).length>=200,'The explanation is crawlable without client rendering');
   const headline=strip(home.html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1]||'');
-  assert.match(headline,/^Your degree\. Within reach\.$/i,'The first message states the outcome');
+  assert.match(headline,/^Finish your degree faster for less$/i,'The first message states the student search intent');
+  assert.match(home.html,/<h1 id="home-title" class="home-goal-title">/i,'The page title keeps its accessible id');
+  assert.match(strip(home.html.match(/<p class="home-goal-subtitle">([\s\S]*?)<\/p>/i)?.[1]||''),/^Your degree\. Within reach\.$/i,'The brand line stays as a subtitle under the title');
   assert.match(strip(home.html.match(/<h2 id="home-steps-title"[^>]*>([\s\S]*?)<\/h2>/i)?.[1]||''),/^Liberty University$/i,'The visual example identifies the actual receiving university');
   assert.match(strip(home.html),/Start with affordable courses\. Finish with a degree from your university\./,'The supporting sentence states the student outcome and course flexibility');
   const chapters=[...home.html.matchAll(/<section\b(?=[^>]*\bdata-home-step(?:\s|>))[^>]*>/gi)];

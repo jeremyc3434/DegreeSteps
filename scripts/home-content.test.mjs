@@ -57,7 +57,11 @@ test('a wrong provider, unsupported baseline option or completed record cannot b
 
 test('the homepage has one clear route focal point, connected course steps and no carousel controls',()=>{
  const html=render(),hero=html.split('<section class="home-credit-strip"')[0];
- assert.match(textOnly(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1]||''),/^Your degree\. Within reach\.$/);
+ assert.match(html,/<h1 id="home-title" class="home-goal-title">Finish your degree faster for less<\/h1>/);
+ assert.match(textOnly(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1]||''),/^Finish your degree faster for less$/);
+ assert.match(textOnly(html.match(/<p class="home-goal-subtitle">([\s\S]*?)<\/p>/)?.[1]||''),/^Your degree\. Within reach\.$/);
+ assert.doesNotMatch(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[0]||'',/Your degree/);
+ assert.equal((html.match(/<h[1-6]\b[^>]*>Your degree\. Within reach\.</g)||[]).length,0,'The supporting line is not a heading');
  assert.equal((html.match(/<h1\b/g)||[]).length,1,'one page title');
  assert.equal(textOnly(hero.match(/<h2 id="home-steps-title"[^>]*>([\s\S]*?)<\/h2>/)?.[1]||''),example.school);assert.match(hero,/class="home-outside-focus"/);assert.match(hero,/credits through lower-cost courses/);
  assert.match(html,/<form class="home-search-form" action="\/start.html" method="get"/);assert.match(html,/href="\/start.html\?step=quiz"/);assert.equal((html.match(/class="home-search-chip"/g)||[]).length,5);
