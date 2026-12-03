@@ -6,7 +6,10 @@ import {createHash} from 'node:crypto';
 import {getTableConfig} from 'drizzle-orm/sqlite-core';
 import * as schema from '../db/schema.mjs';
 import {D1_SNAPSHOT_TABLES,D1_SNAPSHOT_SCHEMA} from '../db/d1-snapshot-registry.mjs';
-import {handleOperatorSnapshot} from './operator-snapshot.mjs';
+import {handleOperatorSnapshot,OPERATOR_SNAPSHOT_LAYOUT} from './operator-snapshot.mjs';
+const PAGES=OPERATOR_SNAPSHOT_LAYOUT.pages,STATEMENTS=OPERATOR_SNAPSHOT_LAYOUT.statements;
+const READS=PAGES>1?2:1,PREPARED=STATEMENTS+(PAGES>1?PAGES:0);
+const statsRows=(DB,sqls)=>sqls.slice(-STATEMENTS).slice(0,PAGES).flatMap(sql=>DB.sqlite.prepare(sql).all()),dataRows=(DB,sqls)=>sqls.slice(-STATEMENTS).slice(PAGES,2*PAGES).flatMap(sql=>DB.sqlite.prepare(sql).all());
 
 const origin='https://operator-source.synthetic.invalid',key='a'.repeat(64);
 const tokenHash=createHash('sha256').update(key).digest('hex');
@@ -14,9 +17,9 @@ const journal=JSON.parse(readFileSync(new URL('../drizzle/meta/_journal.json',im
 const canonical=value=>value===null||typeof value!=='object'?JSON.stringify(value):Array.isArray(value)?'['+value.map(canonical).join(',')+']':'{'+Object.keys(value).sort().map(key=>JSON.stringify(key)+':'+canonical(value[key])).join(',')+'}';
 const hash=value=>createHash('sha256').update(canonical(value)).digest('hex');
 class D1 {
-  constructor(){this.sqlite=new DatabaseSync(':memory:');this.prepared=[];this.batches=0;this.returnedDataRows=null;this.sqlite.exec('PRAGMA foreign_keys=ON');for(const migration of journal.entries)this.sqlite.exec(readFileSync(new URL('../drizzle/'+migration.tag+'.sql',import.meta.url),'utf8'));}
+  constructor(){this.sqlite=new DatabaseSync(':memory:');this.prepared=[];this.batches=0;this.returnedDataRows=[];this.sqlite.exec('PRAGMA foreign_keys=ON');for(const migration of journal.entries)this.sqlite.exec(readFileSync(new URL('../drizzle/'+migration.tag+'.sql',import.meta.url),'utf8'));}
   prepare(sql){this.prepared.push(sql);assert.match(sql,/^(?:WITH|SELECT)\b/);return{sql};}
-  async batch(statements){this.batches++;assert.equal(statements.length,3);this.sqlite.exec('BEGIN');try{const results=statements.map(statement=>({success:true,results:this.sqlite.prepare(statement.sql).all()}));this.returnedDataRows=results[1].results;this.sqlite.exec('COMMIT');return results;}catch(error){this.sqlite.exec('ROLLBACK');throw error;}}
+  async batch(statements){this.batches++;assert([PAGES,STATEMENTS].includes(statements.length));this.sqlite.exec('BEGIN');try{const results=statements.map(statement=>({success:true,results:this.sqlite.prepare(statement.sql).all()}));if(statements.length===STATEMENTS)this.returnedDataRows=results.slice(PAGES,2*PAGES).flatMap(result=>result.results);this.sqlite.exec('COMMIT');return results;}catch(error){this.sqlite.exec('ROLLBACK');throw error;}}
 }
 function fixture(t,overrides={}){const DB=new D1();t.after(()=>DB.sqlite.close());return{DB,env:{DB,OPERATOR_EXPORT_TOKEN_SHA256:tokenHash,OPERATOR_EXPORT_EXPIRES_AT:new Date(Date.now()+20*60000).toISOString(),OPERATOR_EXPORT_ORIGIN:origin,...overrides}};}
 const request=({url=origin+'/api/operations/snapshot',method='POST',body={},headers={}}={})=>new Request(url,{method,headers:{'X-DegreeSteps-Export-Key':key,'Content-Type':'application/json',...headers},...(['GET','HEAD'].includes(method)?{}:{body:typeof body==='string'?body:JSON.stringify(body)})});
@@ -26,7 +29,7 @@ function seedTemplate(DB,{id='tpl-'+('1'.repeat(32)),artifact=JSON.stringify({ti
 
 test('fixed registry exactly covers every migration-owned table and column type',t=>{
   const f=fixture(t),expected=Object.values(schema).map(table=>{const value=getTableConfig(table);return{name:value.name,columns:value.columns.map(column=>({name:column.name,type:column.getSQLType()}))};}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0);
-  assert.equal(expected.length,67);assert.deepEqual(D1_SNAPSHOT_TABLES,expected);
+  assert.equal(expected.length,68);assert.deepEqual(D1_SNAPSHOT_TABLES,expected);
   const actual=f.DB.sqlite.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name NOT GLOB 'sqlite_*' ORDER BY name").all().map(row=>row.name);assert.deepEqual(actual,expected.map(table=>table.name));
   for(const table of expected)assert.deepEqual(f.DB.sqlite.prepare('PRAGMA table_info("'+table.name+'")').all().map(column=>({name:column.name,type:column.type.toLowerCase()})),table.columns);
   assert.deepEqual(D1_SNAPSHOT_SCHEMA.map(row=>({...row})),f.DB.sqlite.prepare("SELECT type,name,tbl_name,sql FROM sqlite_master ORDER BY type,name").all().filter(row=>actual.includes(row.tbl_name)&&['table','index','trigger'].includes(row.type)).map(row=>({...row})));
@@ -50,8 +53,8 @@ test('one atomic read batch preserves complete large text, nulls, exact int64 va
   assert(Buffer.byteLength(large)>100000);seedUser(f.DB,'synthetic-user','Synthetic owner',9223372036854775807n);seedTemplate(f.DB,{artifact:large});
   f.DB.sqlite.prepare("INSERT INTO ai_service_connections(id,ciphertext,iv,revision,verified_at,updated_by,created_at,updated_at) VALUES ('anthropic',?, ?,1,1,'synthetic-user',1,2)").run('ciphertext-fixture-'.repeat(4),'a'.repeat(24));
   const before=f.DB.sqlite.prepare('SELECT total_changes() AS n').get().n,result=await call(f.env);assert.equal(result.status,200,JSON.stringify(result.data));
-  assert.equal(f.DB.batches,1);assert.equal(f.DB.prepared.length,3);assert(f.DB.prepared.every(sql=>sql.length<100000),'D1 statement text remains under its documented bound: '+f.DB.prepared.map(sql=>sql.length).join(','));assert(f.DB.prepared.every(sql=>!(/\bUNION\b/i.test(sql))),'Avoid Cloudflare compound-SELECT limits rather than relying on local SQLite limits');assert.equal(f.DB.sqlite.prepare('SELECT total_changes() AS n').get().n,before);
-  assert.equal(result.data.format,'degreesteps-d1-snapshot');assert.equal(result.data.version,1);assert.equal(result.data.integerEncoding,'decimal-string');assert.equal(result.data.tables.length,67);assert.equal(result.data.sourceOrigin,origin);assert(!Number.isNaN(Date.parse(result.data.createdAt)));
+  assert.equal(f.DB.batches,READS);assert.equal(f.DB.prepared.length,PREPARED);assert(f.DB.prepared.every(sql=>sql.length<100000),'D1 statement text remains under its documented bound: '+f.DB.prepared.map(sql=>sql.length).join(','));assert(f.DB.prepared.every(sql=>!(/\bUNION\b/i.test(sql))),'Avoid Cloudflare compound-SELECT limits rather than relying on local SQLite limits');assert.equal(f.DB.sqlite.prepare('SELECT total_changes() AS n').get().n,before);
+  assert.equal(result.data.format,'degreesteps-d1-snapshot');assert.equal(result.data.version,1);assert.equal(result.data.integerEncoding,'decimal-string');assert.equal(result.data.tables.length,68);assert.equal(result.data.sourceOrigin,origin);assert(!Number.isNaN(Date.parse(result.data.createdAt)));
   const templates=result.data.tables.find(table=>table.name==='degree_templates');assert.equal(templates.rows[0].artifact_json,large);assert.equal(templates.rows[0].source_url,null);
   assert.equal(result.data.tables.find(table=>table.name==='community_users').rows[0].created_at,'9223372036854775807');assert.equal(result.data.tables.find(table=>table.name==='ai_service_connections').rows[0].ciphertext,'ciphertext-fixture-'.repeat(4));
   assert(result.data.schema.some(row=>row.type==='index'&&row.sql===null));assert(!result.data.schema.some(row=>row.tbl_name==='sqlite_sequence'));
@@ -63,14 +66,14 @@ test('one atomic read batch preserves complete large text, nulls, exact int64 va
 test('compact statistics measure the exact exported object bytes for quotes, Unicode, nulls and int64 strings',async t=>{
   const f=fixture(t);seedUser(f.DB,'bytes-user','Quoted " 🧭',9223372036854775807n);seedTemplate(f.DB,{artifact:JSON.stringify({text:'Quoted " Unicode 🧭 newline\n and slash\\'})});
   const result=await call(f.env);assert.equal(result.status,200);
-  const stats=f.DB.sqlite.prepare(f.DB.prepared[0]).all(),rows=f.DB.sqlite.prepare(f.DB.prepared[1]).all();
+  const stats=statsRows(f.DB,f.DB.prepared),rows=dataRows(f.DB,f.DB.prepared);
   for(const stat of stats){const lengths=rows.filter(row=>row.table_name===stat.name).map(row=>Buffer.byteLength(row.row_json));assert.equal(stat.encoded_bytes,lengths.reduce((sum,n)=>sum+n,0),stat.name);assert.equal(stat.max_row_bytes,lengths.length?Math.max(...lengths):0,stat.name);}
 });
 
 test('compact raw-byte statistics match an independent byte oracle including embedded NUL, UTF-8, null and int64',async t=>{
   const f=fixture(t);seedUser(f.DB,'byte-oracle','Quoted "\u0000 🧭 漢字',9223372036854775807n);seedTemplate(f.DB,{artifact:JSON.stringify({text:'Backslash\\ newline\n Unicode 🧭 漢字',empty:'',nil:null})});
   const result=await call(f.env);assert.equal(result.status,200,JSON.stringify(result.data));
-  const stats=new Map(f.DB.sqlite.prepare(f.DB.prepared[0]).all().map(row=>[row.name,row]));
+  const stats=new Map(statsRows(f.DB,f.DB.prepared).map(row=>[row.name,row]));
   for(const table of D1_SNAPSHOT_TABLES){
     const query=f.DB.sqlite.prepare('SELECT * FROM "'+table.name+'"');query.setReadBigInts(true);
     const expected=query.all().reduce((total,row)=>total+Object.values(row).reduce((bytes,value)=>bytes+(value===null?0:value instanceof Uint8Array?value.byteLength:Buffer.byteLength(String(value))),0),0);
@@ -153,14 +156,14 @@ test('schema mismatch exposes bounded operator-only DDL metadata without any sto
 
 test('the exact managed Sites migration table is internal while other unknown tables still fail closed',async t=>{
   const f=fixture(t);f.DB.sqlite.exec('CREATE TABLE __appgarden_migrations(id text PRIMARY KEY,metadata text)');f.DB.sqlite.prepare('INSERT INTO __appgarden_migrations(id,metadata) VALUES (?,?)').run('synthetic-platform-migration','INTERNAL PLATFORM METADATA');
-  const result=await call(f.env);assert.equal(result.status,200);assert.equal(result.data.tables.length,67);assert.equal(result.data.schema.length,237);assert(!result.data.tables.some(table=>table.name==='__appgarden_migrations'));assert(!result.data.schema.some(row=>row.name==='__appgarden_migrations'));assert(!JSON.stringify(result.data).includes('INTERNAL PLATFORM METADATA'));
+  const result=await call(f.env);assert.equal(result.status,200);assert.equal(result.data.tables.length,68);assert.equal(result.data.schema.length,242);assert(!result.data.tables.some(table=>table.name==='__appgarden_migrations'));assert(!result.data.schema.some(row=>row.name==='__appgarden_migrations'));assert(!JSON.stringify(result.data).includes('INTERNAL PLATFORM METADATA'));
   f.DB.sqlite.exec('CREATE TABLE __appgarden_other_records(id text)');const unknown=await call(f.env);assert.equal(unknown.status,503);assert.equal(unknown.data.code,'snapshot_schema_mismatch');
 });
 
 test('oversized schema diagnostics are omitted completely rather than truncated or returned with data',async t=>{
   for(const kind of ['entries','bytes']){
     const f=fixture(t),batch=f.DB.batch.bind(f.DB);
-    f.DB.batch=async statements=>{const results=await batch(statements);if(kind==='entries')for(let n=0;n<256;n++)results[2].results.push({type:'index',name:'synthetic_extra_'+n,tbl_name:'community_users',sql:'CREATE INDEX synthetic_extra_'+n+' ON community_users(id)'});else results[2].results[0].sql='CREATE INDEX synthetic_extra ON community_users(id) /*'+'x'.repeat(129*1024)+'*/';return results;};
+    f.DB.batch=async statements=>{const results=await batch(statements);if(results.length!==STATEMENTS)return results;if(kind==='entries')for(let n=0;n<256;n++)results[STATEMENTS-1].results.push({type:'index',name:'synthetic_extra_'+n,tbl_name:'community_users',sql:'CREATE INDEX synthetic_extra_'+n+' ON community_users(id)'});else results[STATEMENTS-1].results[0].sql='CREATE INDEX synthetic_extra ON community_users(id) /*'+'x'.repeat(129*1024)+'*/';return results;};
     const result=await call(f.env);assert.equal(result.status,503);assert.equal(result.data.code,'snapshot_schema_mismatch');assert(!Object.hasOwn(result.data,'operatorSchema'));assert(!Object.hasOwn(result.data,'tables'));assert(Buffer.byteLength(JSON.stringify(result.data))<1024);
   }
 });
@@ -181,4 +184,16 @@ test('authorized D1 failure diagnostics expose fixed categories without raw SQL,
     const result=await call(f.env);assert.equal(result.status,503);assert.equal(result.data.operatorDiagnostic,expected);assert(!JSON.stringify(result.data).includes('private_'));assert(!JSON.stringify(result.data).includes(key));
     const unauthorized=await call(f.env,{headers:{'X-DegreeSteps-Export-Key':'b'.repeat(64)}});assert.equal(unauthorized.status,401);assert(!Object.hasOwn(unauthorized.data,'operatorDiagnostic'));
   }
+});
+
+test('the fixed registry is paged so every statement keeps D1 statement headroom as tables are added',async t=>{
+  assert(OPERATOR_SNAPSHOT_LAYOUT.pages>=2,'68 tables need more than one page');assert.equal(OPERATOR_SNAPSHOT_LAYOUT.statements,2*OPERATOR_SNAPSHOT_LAYOUT.pages+1);assert(OPERATOR_SNAPSHOT_LAYOUT.maxStatementBytes<=80000,'statement bytes '+OPERATOR_SNAPSHOT_LAYOUT.maxStatementBytes);
+  const f=fixture(t);seedUser(f.DB);f.DB.sqlite.prepare("INSERT INTO learning_subscriptions(user_id,customer_id,subscription_id,price_id,status,livemode,current_period_end,access_until,cancel_at_period_end,created_at,updated_at) VALUES ('sb-synthetic','cus_synthetic1','sub_synthetic1','price_synthetic1','active',0,2000,2000,0,1,2)").run();
+  const result=await call(f.env);assert.equal(result.status,200,JSON.stringify(result.data));assert.equal(f.DB.batches,2);
+  assert(f.DB.prepared.every(sql=>Buffer.byteLength(sql)<=80000));
+  assert.equal(result.data.tables.find(table=>table.name==='community_users').count,1);assert.equal(result.data.tables.find(table=>table.name==='learning_subscriptions').rows[0].access_until,'2000');
+  // A page whose own tables exceed a limit withholds its rows inside SQL, and the Worker rejects the export.
+  const big=fixture(t);const insert=big.DB.sqlite.prepare("INSERT INTO learning_subscriptions(user_id,customer_id,subscription_id,price_id,status,livemode,current_period_end,access_until,cancel_at_period_end,created_at,updated_at) VALUES (?,?,?,'price_synthetic1','active',0,2000,2000,0,1,2)");
+  for(let n=0;n<1001;n++)insert.run('sb-'+n,'cus_synthetic'+n,'sub_synthetic'+n);
+  const refused=await call(big.env);assert.equal(refused.status,413);assert(!big.DB.returnedDataRows.some(row=>row.table_name==='learning_subscriptions'));
 });

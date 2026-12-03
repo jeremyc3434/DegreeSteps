@@ -7,8 +7,8 @@ const journal=JSON.parse(readFileSync(new URL('../drizzle/meta/_journal.json',im
 const migrate=()=>{const db=new DatabaseSync(':memory:');for(const m of journal.entries)db.exec(readFileSync(new URL('../drizzle/'+m.tag+'.sql',import.meta.url),'utf8'));return db;};
 const insert=(db,row={})=>{const r={user_id:'u1',email:'student@example.invalid',opt_in:1,weekday:1,local_hour:9,timezone:'America/New_York',digest_json:'{"due":3,"behind":0}',digest_updated_at:1,last_sent_week:'2026-W49',unsubscribe_token_hash:'a'.repeat(64),...row};const keys=Object.keys(r);db.prepare('INSERT INTO learning_reminders('+keys.join(',')+') VALUES ('+keys.map(()=>'?').join(',')+')').run(...Object.values(r));};
 
-test('D1-0025 is additive: one new table, the last journal entry, no existing table touched',()=>{
-  const last=journal.entries.at(-1);assert.equal(last.tag,'0025_learning_reminders');
+test('D1-0025 is additive: one new table, journal entry 25, no existing table touched',()=>{
+  assert.equal(journal.entries.find(entry=>entry.idx===25)?.tag,'0025_learning_reminders');
   const sql=readFileSync(new URL('../drizzle/0025_learning_reminders.sql',import.meta.url),'utf8');
   assert.doesNotMatch(sql,/\b(?:ALTER|DROP|UPDATE|DELETE|INSERT)\b/i);
   assert.deepEqual([...sql.matchAll(/CREATE (?:UNIQUE )?(?:TABLE|INDEX) `([a-z_]+)`/g)].map(m=>m[1]),['learning_reminders','learning_reminders_due','learning_reminders_unsubscribe']);

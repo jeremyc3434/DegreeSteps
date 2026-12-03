@@ -61,16 +61,36 @@ const OperatorSnapshotApi=(()=>{
   // registry and CASE subqueries avoid UNION terms while keeping one read batch.
   // Array keys select fixed branches compactly; names still come from the same
   // immutable registry and cannot be supplied by a request.
-  const tableNames=literal(JSON.stringify(tables.map(table=>table.name)));
   const fields=['row_count','raw_bytes','bad_types','encoded_bytes','max_row_bytes'];
-  const statsSql='WITH snapshot_statistics AS MATERIALIZED (SELECT value AS name,CASE key '+tables.map((table,i)=>'WHEN '+i+' THEN '+tableStats(table)).join(' ')+' END AS metadata_json FROM json_each('+tableNames+')),snapshot_stats AS (SELECT name,'+fields.map((field,i)=>'json_extract(metadata_json,'+literal('$['+i+']')+') AS '+field).join(',')+' FROM snapshot_statistics) ';
   const aggregate=literal(AGGREGATE_TABLE),limitRows='CASE WHEN name='+aggregate+' THEN '+MAX_AGGREGATE_ROWS+' ELSE '+MAX_ROWS+' END',limitBytes='CASE WHEN name='+aggregate+' THEN '+MAX_AGGREGATE_BYTES+' ELSE '+MAX_TABLE_BYTES+' END';
-  const valid='count(*)='+tables.length+' AND sum(CASE WHEN name='+aggregate+' THEN 0 ELSE row_count END)<='+MAX_TOTAL_ROWS+' AND sum(CASE WHEN name='+aggregate+' THEN row_count ELSE 0 END)<='+MAX_AGGREGATE_ROWS+' AND sum(CASE WHEN name='+aggregate+' THEN 0 ELSE COALESCE(encoded_bytes,'+(MAX_DATA_BYTES+1)+') END)<='+MAX_DATA_BYTES+' AND sum(CASE WHEN name='+aggregate+' THEN COALESCE(encoded_bytes,'+(MAX_AGGREGATE_BYTES+1)+') ELSE 0 END)<='+MAX_AGGREGATE_BYTES+' AND sum(CASE WHEN row_count>('+limitRows+') OR bad_types<>0 OR encoded_bytes IS NULL OR encoded_bytes>('+limitBytes+') OR max_row_bytes>'+MAX_ROW_BYTES+' THEN 1 ELSE 0 END)=0';
-  const queries=[
-    statsSql+'SELECT * FROM snapshot_stats ORDER BY name',
-    statsSql+', snapshot_allowed AS (SELECT CASE WHEN '+valid+' THEN 1 ELSE 0 END AS ok FROM snapshot_stats) SELECT registry.value AS table_name,packed.value AS row_json FROM json_each('+tableNames+') AS registry CROSS JOIN json_each(CASE WHEN (SELECT ok FROM snapshot_allowed)=1 THEN CASE registry.key '+tables.map((table,i)=>'WHEN '+i+' THEN (SELECT json_group_array(json('+rowExpression(table)+')) FROM '+identifier(table.name)+')').join(' ')+' ELSE \'[]\' END ELSE \'[]\' END) AS packed',
-    "SELECT type,name,tbl_name,sql FROM sqlite_master WHERE (type='table' AND name NOT GLOB 'sqlite_*' AND name NOT IN ('_cf_KV','_cf_METADATA','d1_migrations','__drizzle_migrations','__appgarden_migrations')) OR type='view' OR (type IN ('index','trigger') AND tbl_name IN ("+tables.map(table=>literal(table.name)).join(',')+')) ORDER BY type,name'
-  ];
+  // The fixed registry is split into contiguous pages so every statement stays
+  // well below D1's 100 KB statement limit as tables are added. Each page has a
+  // statistics statement and a data statement; the data statement re-measures
+  // only its own tables and returns no rows unless every per-table limit holds
+  // and the page alone stays inside the global totals. The Worker then checks the
+  // combined statistics against the global totals before anything is returned.
+  // All statements still run in one atomic read batch.
+  function pageQueries(group){
+    const tableNames=literal(JSON.stringify(group.map(table=>table.name)));
+    const statsSql='WITH snapshot_statistics AS MATERIALIZED (SELECT value AS name,CASE key '+group.map((table,i)=>'WHEN '+i+' THEN '+tableStats(table)).join(' ')+' END AS metadata_json FROM json_each('+tableNames+')),snapshot_stats AS (SELECT name,'+fields.map((field,i)=>'json_extract(metadata_json,'+literal('$['+i+']')+') AS '+field).join(',')+' FROM snapshot_statistics) ';
+    const valid='count(*)='+group.length+' AND sum(CASE WHEN name='+aggregate+' THEN 0 ELSE row_count END)<='+MAX_TOTAL_ROWS+' AND sum(CASE WHEN name='+aggregate+' THEN row_count ELSE 0 END)<='+MAX_AGGREGATE_ROWS+' AND sum(CASE WHEN name='+aggregate+' THEN 0 ELSE COALESCE(encoded_bytes,'+(MAX_DATA_BYTES+1)+') END)<='+MAX_DATA_BYTES+' AND sum(CASE WHEN name='+aggregate+' THEN COALESCE(encoded_bytes,'+(MAX_AGGREGATE_BYTES+1)+') ELSE 0 END)<='+MAX_AGGREGATE_BYTES+' AND sum(CASE WHEN row_count>('+limitRows+') OR bad_types<>0 OR encoded_bytes IS NULL OR encoded_bytes>('+limitBytes+') OR max_row_bytes>'+MAX_ROW_BYTES+' THEN 1 ELSE 0 END)=0';
+    return[
+      statsSql+'SELECT * FROM snapshot_stats ORDER BY name',
+      statsSql+', snapshot_allowed AS (SELECT CASE WHEN '+valid+' THEN 1 ELSE 0 END AS ok FROM snapshot_stats) SELECT registry.value AS table_name,packed.value AS row_json FROM json_each('+tableNames+') AS registry CROSS JOIN json_each(CASE WHEN (SELECT ok FROM snapshot_allowed)=1 THEN CASE registry.key '+group.map((table,i)=>'WHEN '+i+' THEN (SELECT json_group_array(json('+rowExpression(table)+')) FROM '+identifier(table.name)+')').join(' ')+' ELSE \'[]\' END ELSE \'[]\' END) AS packed'
+    ];
+  }
+  const MAX_STATEMENT_BYTES=80000;
+  function layout(){
+    for(let count=1;count<=tables.length;count++){
+      const size=Math.ceil(tables.length/count),groups=[];for(let i=0;i<tables.length;i+=size)groups.push(tables.slice(i,i+size));
+      const pages=groups.map(pageQueries);if(pages.flat().every(sql=>encoder.encode(sql).byteLength<=MAX_STATEMENT_BYTES))return pages;
+    }
+    throw Error('A snapshot table is too wide for one D1 statement');
+  }
+  const pages=layout(),pageCount=pages.length;
+  const schemaSql="SELECT type,name,tbl_name,sql FROM sqlite_master WHERE (type='table' AND name NOT GLOB 'sqlite_*' AND name NOT IN ('_cf_KV','_cf_METADATA','d1_migrations','__drizzle_migrations','__appgarden_migrations')) OR type='view' OR (type IN ('index','trigger') AND tbl_name IN ("+tables.map(table=>literal(table.name)).join(',')+')) ORDER BY type,name';
+  // Order: every statistics page, every data page, then the schema projection.
+  const queries=[...pages.map(page=>page[0]),...pages.map(page=>page[1]),schemaSql];
   function validateStats(rows){
     if(!Array.isArray(rows)||rows.length!==tables.length)fail(503,'The application schema changed. Review the export before continuing.','snapshot_schema_mismatch');
     let count=0,bytes=0,aggregateCount=0,aggregateBytes=0;
@@ -109,15 +129,23 @@ const OperatorSnapshotApi=(()=>{
   }
   async function snapshot(env,origin){
     if(typeof env.DB?.batch!=='function'||typeof env.DB?.prepare!=='function')fail(503,'The migration database is not available.','snapshot_unavailable');
-    let answer,timer;
-    try{answer=await Promise.race([env.DB.batch(queries.map(sql=>env.DB.prepare(sql))),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('snapshot_timeout')),25000);})]);}
-    catch(error){throw new SnapshotError(503,'The migration snapshot could not be created.','snapshot_unavailable',databaseDiagnostic(error));}finally{clearTimeout(timer);}
-    if(!Array.isArray(answer)||answer.length!==3||answer.some(result=>result.success===false||!Array.isArray(result.results)))fail(503,'The migration snapshot could not be verified.','snapshot_invalid_result');
-    const stats=answer[0].results;validateStats(stats);
-    const schema=answer[2].results.map(row=>({type:row.type,name:row.name,tbl_name:row.tbl_name,sql:row.sql})).sort((a,b)=>lexical(a.type,b.type)||lexical(a.name,b.name));
+    async function read(list){
+      let answer,timer;
+      try{answer=await Promise.race([env.DB.batch(list.map(sql=>env.DB.prepare(sql))),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('snapshot_timeout')),25000);})]);}
+      catch(error){throw new SnapshotError(503,'The migration snapshot could not be created.','snapshot_unavailable',databaseDiagnostic(error));}finally{clearTimeout(timer);}
+      if(!Array.isArray(answer)||answer.length!==list.length||answer.some(result=>result.success===false||!Array.isArray(result.results)))fail(503,'The migration snapshot could not be verified.','snapshot_invalid_result');
+      return answer;
+    }
+    // With more than one page, a statistics-only read checks the global totals
+    // first, so an oversized database transfers no rows at all. The export itself
+    // is still one atomic batch and is re-validated from its own statistics.
+    if(pageCount>1)validateStats((await read(queries.slice(0,pageCount))).flatMap(result=>result.results));
+    const answer=await read(queries);
+    const stats=answer.slice(0,pageCount).flatMap(result=>result.results);validateStats(stats);
+    const schema=answer[queries.length-1].results.map(row=>({type:row.type,name:row.name,tbl_name:row.tbl_name,sql:row.sql})).sort((a,b)=>lexical(a.type,b.type)||lexical(a.name,b.name));
     if(schema.some(row=>!['table','index','trigger'].includes(row.type)||!tables.some(table=>table.name===row.tbl_name)||typeof row.name!=='string'||(row.sql!==null&&typeof row.sql!=='string'))||canonical(schema)!==canonical(D1_SNAPSHOT_SCHEMA))throw new SnapshotError(503,'The application schema changed. Review the export before continuing.','snapshot_schema_mismatch',undefined,schemaDiagnostic(schema));
     const grouped=new Map(tables.map(table=>[table.name,[]]));
-    for(const item of answer[1].results){
+    for(const item of answer.slice(pageCount,2*pageCount).flatMap(result=>result.results)){
       if(!grouped.has(item.table_name)||typeof item.row_json!=='string')fail(503,'The migration snapshot could not be verified.','snapshot_invalid_result');
       let row;try{row=JSON.parse(item.row_json);}catch{fail(503,'The migration snapshot could not be verified.','snapshot_invalid_result');}
       const table=tables.find(table=>table.name===item.table_name),keys=Object.keys(row||{}).sort();
@@ -136,7 +164,7 @@ const OperatorSnapshotApi=(()=>{
     const serialized=JSON.stringify(value);if(encoder.encode(serialized).byteLength>MAX_HTTP_BYTES)fail(413,'This database exceeds the bounded snapshot limits. Use a provider export.','snapshot_too_large');
     return new Response(serialized,{headers:headers({'Content-Disposition':'attachment; filename="degreesteps-d1-snapshot.json"'})});
   }
-  return async(request,env={})=>{
+  const handle=async(request,env={})=>{
     const url=new URL(request.url);if(url.pathname!==PATH)return null;
     try{
       const config=configuration(env,url);if(!config)return response({error:'Not found.'},404);
@@ -146,6 +174,9 @@ const OperatorSnapshotApi=(()=>{
       await body(request);return await snapshot(env,config.origin);
     }catch(error){if(error instanceof SnapshotError)return response({error:error.message,code:error.code,...(error.diagnostic?{operatorDiagnostic:error.diagnostic}:{}),...(error.code==='snapshot_schema_mismatch'&&error.operatorSchema?{operatorSchema:error.operatorSchema}:{})},error.status);return response({error:'The migration snapshot could not be created.',code:'snapshot_unavailable'},503);}
   };
+  return{handle,pageCount,statementCount:queries.length,maxStatementBytes:Math.max(...queries.map(sql=>encoder.encode(sql).byteLength))};
 })();
 
-export async function handleOperatorSnapshot(request,env){return OperatorSnapshotApi(request,env);}
+export async function handleOperatorSnapshot(request,env){return OperatorSnapshotApi.handle(request,env);}
+// Read-only layout facts for tests and operator docs (no SQL text is exposed to requests).
+export const OPERATOR_SNAPSHOT_LAYOUT=Object.freeze({pages:OperatorSnapshotApi.pageCount,statements:OperatorSnapshotApi.statementCount,maxStatementBytes:OperatorSnapshotApi.maxStatementBytes});
