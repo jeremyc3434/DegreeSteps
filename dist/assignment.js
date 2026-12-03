@@ -14,6 +14,9 @@
   problems:[{id:'understand',label:'Understand'},{id:'work',label:'Work it'},{id:'answers',label:'Check answers'}]
  };
  let project=null,course=null,results={},current='understand',busy=false,notesOpen=false,draftNotes=null;
+ // Step 3 draft: text lives in memory only; saved text lives in the student's versions.
+ const draft={versions:[],text:'',savedText:'',loaded:false,origin:'typed',saving:null,message:'',timer:null};
+ const AUTOSAVE_MS=3*60*1000;
  const NOTES_MIN=20,NOTES_MAX=12000;
  const flow=()=>project?.kind==='study'?'problems':'paper';
  const steps=()=>STEPS[flow()];
@@ -38,9 +41,10 @@
   const brief=results.understand;
   if(brief?.coach?.basisDigest)brief.changed=brief.coach.basisDigest!==await sha256(JSON.stringify([project.prompt,project.rubric]));
   await markOutline();
+  if(flow()==='paper')draft.versions=(await client.api('/projects/'+encodeURIComponent(project.id)+'/versions')).items||[];
  }
  async function markOutline(){const outline=results.outline;if(outline?.coach?.notesDigest)outline.changed=outline.coach.notesDigest!==await sha256(project.studentNotes||'');}
- const done=id=>['understand','outline'].includes(id)?Boolean(results[id]):false;
+ const done=id=>['understand','outline'].includes(id)?Boolean(results[id]):id==='write'?draft.versions.length>0:false;
  // The first step not yet done, stopping at the first step the stepper can't mark done yet.
  function suggested(){for(const step of steps()){if(!done(step.id))return step.id;}return steps()[steps().length-1].id;}
 
@@ -89,6 +93,85 @@
    +'<p class="assignment-small">Built from your notes. The writing is yours.</p>'
    +'<div class="assignment-actions"><button type="button" class="ds-btn ds-btn-primary" data-primary data-step-go="write">Start writing</button></div>';
  }
+ // Step 3: the student writes (or pastes, or imports a .docx). Every save is a version. No AI on this step.
+ const countWords=value=>{const trimmed=value.trim();return trimmed?trimmed.split(/\s+/).length:0;};
+ const dirty=()=>draft.loaded&&draft.text!==draft.savedText&&Boolean(draft.text.trim());
+ const when=value=>new Date(value).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+ const ORIGIN_LABEL={typed:'typed',pasted:'pasted',uploaded:'imported'};
+ function lengthGoal(){const item=(results.understand?.coach?.requirements||[]).find(req=>/length|word/i.test(req.label));return item?item.value:'';}
+ function saveState(){
+  if(draft.saving)return 'Saving…';
+  if(draft.message)return draft.message;
+  if(dirty())return 'Not saved yet';
+  const latest=draft.versions[0];return latest?'Saved '+when(latest.createdAt):'';
+ }
+ function updateMeta(list=true){
+  renderSteps();
+  const words=$('assignment-word-count');if(!words)return;
+  const goal=lengthGoal();words.textContent=countWords(draft.text).toLocaleString()+' words'+(goal?' · goal '+goal:'');
+  $('assignment-save-state').textContent=saveState();
+  if(list){const node=$('assignment-versions');if(node)node.outerHTML=versionsList();}
+ }
+ function versionsList(){
+  if(!draft.versions.length)return '<div id="assignment-versions"></div>';
+  const total=draft.versions.length;
+  return '<details class="assignment-more" id="assignment-versions"'+(draft.versionsOpen?' open':'')+'><summary>Saved versions ('+total+')</summary><ul class="assignment-version-list">'+draft.versions.map((version,index)=>'<li><span>Version '+(total-index)+' · '+esc(when(version.createdAt))+' · '+version.wordCount.toLocaleString()+' words · '+esc(ORIGIN_LABEL[version.origin]||version.origin)+'</span>'+(index===0&&!dirty()?'':' <button type="button" class="assignment-link" data-open-version="'+esc(version.id)+'">Open</button>')+'</li>').join('')+'</ul><p class="assignment-small">Your saved versions show how your paper developed.</p></details>';
+ }
+ function outlineReference(){
+  const outline=results.outline?.coach;if(!outline)return '';
+  return '<details class="assignment-more"><summary>Your outline</summary><ol class="assignment-outline">'+outline.sections.map(section=>'<li><h3>'+esc(section.heading)+'</h3>'+(section.points.length?'<ul>'+section.points.map(point=>'<li>'+esc(point)+'</li>').join('')+'</ul>':'')+(section.gap?'<p class="assignment-gap"><span aria-hidden="true">⚑ </span>'+esc(section.gap)+'</p>':'')+'</li>').join('')+'</ol></details>';
+ }
+ function writePanel(){
+  if(!draft.loaded)return '<h2>Write your draft</h2><p class="assignment-working">Opening your draft…</p>';
+  return '<h2>Write your draft</h2><p class="assignment-small">Your own words. Every save is kept as a version.</p>'
+   +'<label class="ds-visually-hidden" for="assignment-draft">Your draft</label><textarea id="assignment-draft" class="assignment-draft" rows="18" spellcheck="true" maxlength="120000" placeholder="Start with the section you know best.">'+esc(draft.text)+'</textarea>'
+   +'<p class="assignment-draft-meta"><span id="assignment-word-count"></span><span id="assignment-save-state" role="status" aria-live="polite"></span></p>'
+   +'<div class="assignment-actions"><button type="button" class="ds-btn ds-btn-primary" data-primary data-write-check>Check my draft</button><button type="button" class="assignment-link" data-save-version>Save version</button></div>'
+   +outlineReference()
+   +'<details class="assignment-more"><summary>Import from Word</summary><label class="assignment-label" for="assignment-import">Choose a .docx file</label><input id="assignment-import" type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document"><p class="assignment-small">The file is read on your device. Your current text is saved as a version first.</p></details>'
+   +versionsList();
+ }
+ async function openDraft(){
+  if(draft.loaded)return;
+  try{
+   const latest=draft.versions[0];
+   if(latest){const item=(await client.api('/projects/'+encodeURIComponent(project.id)+'/versions/'+encodeURIComponent(latest.id))).item;draft.text=draft.savedText=item.content;}
+   draft.loaded=true;
+  }catch(error){fail(error.message||'Your draft couldn’t open. Your saved versions are safe. Reload to try again.');return;}
+  if(current==='write'){render();updateMeta();}
+ }
+ // Saves the editor text as a new version. Typing during a save is kept and saved next time.
+ async function saveVersion({quiet=false}={}){
+  if(draft.saving)return draft.saving;
+  if(!dirty()){if(!quiet&&draft.text.trim()){draft.message='No changes since your last save';updateMeta();}return true;}
+  const text=draft.text,origin=draft.origin;draft.message='';
+  draft.saving=(async()=>{
+   try{
+    const response=await client.api('/projects/'+encodeURIComponent(project.id)+'/versions',{method:'POST',body:{content:text,origin}});
+    draft.savedText=text;if(draft.text===text)draft.origin='typed';
+    if(!response.unchanged)draft.versions=[response.item,...draft.versions].slice(0,50);
+    return true;
+   }catch(error){draft.message='Not saved. '+(error.message||'Try again.');return false;}
+   finally{draft.saving=null;updateMeta();}
+  })();
+  updateMeta();return draft.saving;
+ }
+ function scheduleAutosave(){if(draft.timer)return;draft.timer=setTimeout(()=>{draft.timer=null;if(dirty())void saveVersion({quiet:true});},AUTOSAVE_MS);}
+ async function importDocx(file){
+  clearError();
+  if(!/\.docx$/i.test(file.name)){fail('Choose a Word .docx file, or paste your text.');return;}
+  let text;try{text=await window.DegreeDocx.extractText(await file.arrayBuffer());}catch(error){fail(error.code==='docx_unreadable'?error.message:'This Word file couldn’t be read. Paste the text instead.');return;}
+  if(text.length>120000){fail('This document is longer than 120,000 characters. Import a shorter file.');return;}
+  if(dirty()&&!(await saveVersion({quiet:true}))){fail('Your current text couldn’t be saved, so nothing was replaced. Try again.');return;}
+  draft.text=text;draft.origin='uploaded';draft.message='Imported '+file.name+'. Save to keep it.';
+  render();updateMeta();$('assignment-draft')?.focus();
+ }
+ async function openVersion(versionId){
+  clearError();
+  if(dirty()&&!(await saveVersion({quiet:true}))){fail('Your current text couldn’t be saved, so the version wasn’t opened. Try again.');return;}
+  try{const item=(await client.api('/projects/'+encodeURIComponent(project.id)+'/versions/'+encodeURIComponent(versionId))).item;draft.text=item.content;draft.origin='typed';const index=draft.versions.findIndex(v=>v.id===versionId);draft.message='Opened version '+(draft.versions.length-index)+'. Save to make it your latest.';render();updateMeta();}
+  catch(error){fail(error.message||'That version couldn’t open. Try again.');}
+ }
  // Steps not yet in the stepper open the current course workspace for this assignment.
  function workspacePanel(step){
   const copy={outline:['Outline your ideas','Turn your notes into an outline in your course workspace.'],write:['Write your draft','Write in your own words in your course workspace. Every save is kept.'],check:['Check before you submit','Review your draft against the rubric in your course workspace.'],work:['Work the problems','Work each problem with step-by-step help in your course workspace.'],answers:['Check your answers','Check your work in your course workspace.']}[step];
@@ -96,10 +179,11 @@
  }
  function render(){
   renderSteps();
-  $('assignment-panel').innerHTML=current==='understand'?understandPanel():current==='outline'?outlinePanel():workspacePanel(current);
+  $('assignment-panel').innerHTML=current==='understand'?understandPanel():current==='outline'?outlinePanel():current==='write'?writePanel():workspacePanel(current);
   show('view');
+  if(current==='write'){if(draft.loaded)updateMeta(false);else void openDraft();}
  }
- function go(step,focus=true){if(!steps().some(item=>item.id===step))return;current=step;const url=new URL(location.href);url.searchParams.set('step',step);history.replaceState(null,'',url.pathname+url.search);render();if(focus)$('assignment-panel').focus({preventScroll:false});}
+ function go(step,focus=true){if(!steps().some(item=>item.id===step))return;if(current==='write'&&step!=='write'&&dirty())void saveVersion({quiet:true});current=step;const url=new URL(location.href);url.searchParams.set('step',step);history.replaceState(null,'',url.pathname+url.search);render();if(focus)$('assignment-panel').focus({preventScroll:false});}
 
  async function runCoach(action){
   if(busy)return;clearError();
@@ -119,12 +203,21 @@
  }
 
  // Unsaved notes survive switching steps on this page (memory only, never browser storage).
- $('assignment-panel').addEventListener('input',event=>{if(event.target.id==='assignment-notes')draftNotes=event.target.value;});
- $('assignment-panel').addEventListener('toggle',event=>{if(event.target.matches?.('[data-notes]'))notesOpen=event.target.open;},true);
+ $('assignment-panel').addEventListener('input',event=>{
+  if(event.target.id==='assignment-notes')draftNotes=event.target.value;
+  if(event.target.id==='assignment-draft'){const was=dirty();draft.text=event.target.value;draft.message='';updateMeta(was!==dirty());scheduleAutosave();}
+ });
+ $('assignment-panel').addEventListener('paste',event=>{if(event.target.id==='assignment-draft'&&draft.origin!=='uploaded'&&(event.clipboardData?.getData('text')||'').trim().length>=40)draft.origin='pasted';});
+ $('assignment-panel').addEventListener('change',event=>{if(event.target.id==='assignment-import'&&event.target.files[0])void importDocx(event.target.files[0]);});
+ addEventListener('beforeunload',event=>{if(dirty()||draft.saving){event.preventDefault();event.returnValue='';}});
+ $('assignment-panel').addEventListener('toggle',event=>{if(event.target.matches?.('[data-notes]'))notesOpen=event.target.open;if(event.target.id==='assignment-versions')draft.versionsOpen=event.target.open;},true);
  $('assignment-steps').addEventListener('click',event=>{const button=event.target.closest('[data-step]');if(button&&!busy)go(button.dataset.step);});
  $('assignment-panel').addEventListener('click',event=>{
   const action=event.target.closest('[data-action]');if(action){if(action.closest('[data-notes]'))notesOpen=true;runCoach(action.dataset.action);return;}
-  const step=event.target.closest('[data-step-go]');if(step)go(step.dataset.stepGo);
+  const step=event.target.closest('[data-step-go]');if(step){go(step.dataset.stepGo);return;}
+  if(event.target.closest('[data-save-version]')){clearError();void saveVersion();return;}
+  const version=event.target.closest('[data-open-version]');if(version){void openVersion(version.dataset.openVersion);return;}
+  if(event.target.closest('[data-write-check]')){clearError();if(!draft.text.trim()&&!draft.versions.length){fail('Write or import your draft first.');$('assignment-draft')?.focus();return;}void saveVersion({quiet:true}).then(ok=>{if(ok!==false)go('check');});}
  });
 
  (async()=>{
