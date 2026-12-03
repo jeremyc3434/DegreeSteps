@@ -27,7 +27,9 @@
     return{paused,reviewed,canReview};
   }
   function safeURL(value){try{if(typeof value!=='string'||value.length>1500)return null;const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password?u.href:null;}catch{return null;}}
-  function checkoutURL(value){try{if(typeof value!=='string'||value.length>4096)return null;const u=new URL(value);return u.protocol==='https:'&&u.hostname==='checkout.stripe.com'&&!u.username&&!u.password&&!u.port?u.href:null;}catch{return null;}}
+  function stripeURL(value,host){try{if(typeof value!=='string'||value.length>4096)return null;const u=new URL(value);return u.protocol==='https:'&&u.hostname===host&&!u.username&&!u.password&&!u.port?u.href:null;}catch{return null;}}
+  function checkoutURL(value){return stripeURL(value,'checkout.stripe.com');}
+  function portalURL(value){return stripeURL(value,'billing.stripe.com');}
   function escape(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
   function items(value){return Array.isArray(value)?value:[];}
   function sourceValues(entries){const values=[];for(const entry of entries){const url=String(entry.url||'').trim(),title=String(entry.title||'').trim(),excerpt=String(entry.excerpt||'').trim();if(!url&&!title&&!excerpt)continue;if(!safeURL(url))throw Error('Add a full https:// link for each source.');if(!title)throw Error('Give each source a title.');if(title.length>200||excerpt.length>4000)throw Error('Keep source titles under 200 characters and passages under 4,000.');values.push({url,title,...(excerpt?{excerpt}:{})});}if(values.length>8)throw Error('Use up to eight sources for this project.');return values;}
@@ -39,5 +41,5 @@
     async function api(path,options={}){const method=options.method||'GET';let response;try{response=await fetcher('/api/learning'+path,{method,credentials:'same-origin',cache:'no-store',redirect:'error',headers:{Accept:'application/json',...(method!=='GET'?{'Content-Type':'application/json','X-Learning-Request':'1'}:{})},...(options.body===undefined?{}:{body:JSON.stringify(options.body)})});}catch{const error=Error('We couldn’t reach your course workspace. Your saved projects are still in your account.');error.code='network_error';throw error;}let data;try{if(!(response.headers.get('Content-Type')||'').toLowerCase().includes('application/json'))throw Error();data=await response.json();if(!data||typeof data!=='object'||Array.isArray(data))throw Error();}catch{const error=Error('Your workspace returned an unreadable response. Try checking your saved project again.');error.status=response.status;error.code='invalid_response';throw error;}if(!response.ok){const error=Error(typeof data.error==='string'?data.error:'Your course workspace is temporarily unavailable.');error.status=response.status;error.code=data.code;error.details=data;throw error;}return data;}
     return Object.freeze({api});
   }
-  return Object.freeze({create,safeURL,checkoutURL,escape,items,sourceValues,artifactText,markdown,filename,feedbackReceipt,feedbackBody,feedbackController,wordMetadata,reviewFlags,researchRetryAction,exportReviewGate,studentReviewState,feedbackReasons:FEEDBACK_REASONS,kinds:KINDS});
+  return Object.freeze({create,safeURL,checkoutURL,portalURL,escape,items,sourceValues,artifactText,markdown,filename,feedbackReceipt,feedbackBody,feedbackController,wordMetadata,reviewFlags,researchRetryAction,exportReviewGate,studentReviewState,feedbackReasons:FEEDBACK_REASONS,kinds:KINDS});
 }));

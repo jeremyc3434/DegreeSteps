@@ -46,6 +46,8 @@ test('source input requires an explicit HTTPS URL and source title',()=>{
 test('checkout redirects accept only the expected secure hosted-checkout origin',()=>{
   assert.equal(Learning.checkoutURL('https://checkout.stripe.com/c/pay/cs_test_fixture'),'https://checkout.stripe.com/c/pay/cs_test_fixture');
   for(const value of ['http://checkout.stripe.com/c/pay/one','https://checkout.stripe.com.evil.example/pay','https://evil.example/?next=checkout.stripe.com','https://user:secret@checkout.stripe.com/c/pay/one','javascript:alert(1)','/billing/success','https://checkout.stripe.com:444/c/pay/one'])assert.equal(Learning.checkoutURL(value),null,value);
+  assert.equal(Learning.portalURL('https://billing.stripe.com/p/session/test_fixture'),'https://billing.stripe.com/p/session/test_fixture');assert.equal(Learning.portalURL('https://checkout.stripe.com/c/pay/cs_test_fixture'),null);
+  for(const value of ['http://billing.stripe.com/p/session/one','https://billing.stripe.com.evil.example/p','https://user:secret@billing.stripe.com/p/session/one','javascript:alert(1)','https://billing.stripe.com:444/p/session/one'])assert.equal(Learning.portalURL(value),null,value);
 });
 
 test('untrusted student and model content is escaped rather than executed as markup',()=>{

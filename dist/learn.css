@@ -198,3 +198,16 @@ body[data-writing-project=true] #learning-paper-editor-host #learning-draft-body
 @media print{body[data-writing-project=true] .learning-paper-next,body[data-writing-project=true] .learning-paper-inspector,body[data-writing-project=true] .learning-paper-toolbar,body[data-writing-project=true] #learning-revision-note,body[data-writing-project=true] #learning-draft-body-hint,body[data-writing-project=true] #learning-draft-review-status{display:none!important}.learning-writing-workspace{display:block}.learning-writing-document{border:0;box-shadow:none;overflow:visible}#learning-paper-editor-host #learning-draft-body{height:auto;max-height:none;overflow:visible;border:0}}
 
 .learning-retired-notice{margin:0 0 16px;padding:10px 14px;border-radius:10px;background:#eef3ff;color:#1c2b5a;font-size:.95rem;line-height:1.5}.learning-retired-notice a{color:#2642ad;font-weight:600}
+/* Monthly plan */
+.learning-plan-card{border-color:var(--tok-cobalt,#3458d4);background:#fff}
+.learning-product-price span{font-size:.9375rem;font-weight:600;color:var(--tok-muted,#4e5e74)}
+.learning-plan-terms{margin-top:14px;font-size:.9375rem;color:var(--tok-muted,#4e5e74)}
+.learning-plan-terms summary{cursor:pointer;font-weight:600;color:var(--tok-ink,#192840)}
+.learning-plan-terms ul{margin:10px 0 0;padding-left:20px}
+.learning-plan-terms li{margin:4px 0}
+.learning-pay-once{margin:26px 0 0;font-size:1rem;color:var(--tok-muted,#4e5e74)}
+.learning-product-secondary{background:#fff;padding:18px 22px}
+.learning-plan-dialog{width:min(480px,calc(100% - 32px))}
+.learning-plan-points{margin:14px 0 22px;padding-left:20px}
+.learning-plan-points li{margin:6px 0}
+.learning-plan-actions .ds-btn{width:100%}
