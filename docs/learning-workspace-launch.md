@@ -211,6 +211,20 @@ Payment configuration is implemented in `server/learning-payments.mjs`:
 | `POST /api/learning/billing/checkout` | Signed-in, same-origin request with `X-Learning-Request: 1`; server-catalog offer and idempotent purchase UUID. Writing purchases require an owned project. Only an HTTPS `checkout.stripe.com` URL is returned. |
 | `POST /api/learning/billing/webhook` | Raw-body signature/timestamp verification, mode validation, and Stripe receipt re-fetch before granting or revoking units. A browser return never fulfills a purchase. |
 
+### Monthly plan ($9.99/month, D1-0026)
+
+| Setting or route | Contract |
+| --- | --- |
+| `LEARNING_STRIPE_PRICE_ID` | Public Stripe price ID (`price_...`) for the $9.99 USD monthly price. Plain Worker variable, not a secret; set it as a GitHub environment variable (the deploy step passes it when present). The plan is offered only when payments are configured and this is set. |
+| `POST /api/learning/billing/checkout` with `productId:"monthly-plan"` | Signed-in, same-origin. Creates a `mode=subscription` Checkout session for that price, with the account ID as `client_reference_id` and subscription metadata. Refuses a second plan while one grants access. |
+| `POST /api/learning/billing/plan/confirm` | The "You're in" screen sends the returned `session_id`. The server re-fetches the session and subscription; it only confirms the signed-in account's own checkout. |
+| `POST /api/learning/billing/portal` | Opens the Stripe billing portal (Manage plan). `{"flow":"update_card"}` opens the update-payment-method flow. |
+| Webhook events | Add `customer.subscription.created`, `customer.subscription.updated`, `customer.subscription.deleted`, `customer.subscription.paused`, `customer.subscription.resumed`, `invoice.paid` and `invoice.payment_failed` to the endpoint. Every event re-fetches the subscription and overwrites one `learning_subscriptions` row, so replays and out-of-order delivery converge. |
+
+Access: `active`/`trialing` through the current period end; `past_due` (failed renewal) for at most 14 days into the unpaid period while Stripe retries, with an Update card prompt; anything else has no plan access. Cancel at period end keeps access until that date. Test-mode subscriptions never grant access when `LEARNING_STRIPE_MODE=live`.
+
+Plan accounts start unlimited projects without spending free or purchased units (12 AI steps per project still apply). Fair-use caps: `LEARNING_SUBSCRIBER_DAILY_USD_CAP` (default $5/day per account; free accounts stay at $4) and `LEARNING_SUBSCRIBER_MONTHLY_USD_CAP` (default $20/month). The sitewide breaker is `LEARNING_DAILY_USD_CAP` ($10) plus `LEARNING_DAILY_USD_PER_SUBSCRIBER` ($2) per active plan, never above `LEARNING_DAILY_USD_CEILING` ($60).
+
 The adapter uses Stripe API `2026-11-18.endive`. Configure delivery for `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`, `checkout.session.expired`, `charge.refunded`, `refund.updated`, `charge.dispute.created`, and `charge.dispute.funds_withdrawn`. Completed/async-success events grant only after the re-fetched session is paid and its amount, currency, owner, product, project, and order match. Duplicates do not replenish spent units. Failed/expired unpaid sessions do not grant access.
 
 Any verified positive refund currently revokes the order's remaining units and projects activated from that order, including for a partial refund; a verified dispute event revokes the order as well. Saved work is retained, but further generation is blocked for revoked projects. The adapter receives these events; it does not initiate refunds. Confirm this scope against the published purchase/refund terms and test partial/full refunds before commercial activation.

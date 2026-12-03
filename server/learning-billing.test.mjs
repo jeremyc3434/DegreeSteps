@@ -79,7 +79,7 @@ test('preflight caps include all outstanding reservations and release unused spe
  assert.equal(env.DB.row('learning_billing_days').reserved_micro_usd,350000);assert.equal(env.DB.row('learning_billing_days').actual_micro_usd,3000);
 });
 test('expanded beta retains the default four-dollar account and ten-dollar global daily reservation caps',async t=>{
- const env=fixture(t);assert.deepEqual(learningBillingInternals().limits(env),{dailyMicroUsdCap:10000000,accountDailyMicroUsdCap:4000000,maxRunsPerProject:12,maxCallsPerDay:50});
+ const env=fixture(t);assert.deepEqual(learningBillingInternals().limits(env),{dailyMicroUsdCap:10000000,accountDailyMicroUsdCap:4000000,subscriberDailyMicroUsdCap:5000000,subscriberMonthlyMicroUsdCap:20000000,dailyPerSubscriberMicroUsd:2000000,dailyCeilingMicroUsd:60000000,maxRunsPerProject:12,maxCallsPerDay:50});
  await reserveLearningRun(env,input({maxCostMicroUsd:3000000}));
  await assert.rejects(()=>reserveLearningRun(env,input({kind:'study',action:'study',maxCostMicroUsd:2000000})),e=>e.code==='spend_limit');
  for(const id of [OTHER,'sb-33333333-3333-4333-8333-333333333333'])await reserveLearningRun({...env,PORTAL_USER:{id}},input({userId:id,maxCostMicroUsd:3000000}));

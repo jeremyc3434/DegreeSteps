@@ -155,6 +155,7 @@ jobs:
           LEARNING_DAILY_USD_CAP: ${{ vars.LEARNING_DAILY_USD_CAP }}
           LEARNING_ACCOUNT_DAILY_USD_CAP: ${{ vars.LEARNING_ACCOUNT_DAILY_USD_CAP }}
           LEARNING_STRIPE_MODE: ${{ vars.LEARNING_STRIPE_MODE }}
+          LEARNING_STRIPE_PRICE_ID: ${{ vars.LEARNING_STRIPE_PRICE_ID }}
           LEARNING_HOMEWORK_EXAMPLES_ENABLED: ${{ vars.LEARNING_HOMEWORK_EXAMPLES_ENABLED }}
           LEARNING_HOMEWORK_CACHE_ENABLED: ${{ vars.LEARNING_HOMEWORK_CACHE_ENABLED }}
           HOMEWORK_EXAMPLES_OVERRIDE: ${{ inputs.homework_examples }}
@@ -197,7 +198,7 @@ jobs:
             disabled) flags+=(--var "LEARNING_HOMEWORK_CACHE_ENABLED:0") ;;
           esac
           # Optional settings: passed only when set as GitHub environment variables.
-          for name in EMAIL_POSTAL_ADDRESS COACH_DAILY_USD_CAP COACH_MODEL EMAIL_FROM EMAIL_DAILY_CAP LEARNING_DAILY_USD_CAP LEARNING_ACCOUNT_DAILY_USD_CAP LEARNING_STRIPE_MODE; do
+          for name in EMAIL_POSTAL_ADDRESS COACH_DAILY_USD_CAP COACH_MODEL EMAIL_FROM EMAIL_DAILY_CAP LEARNING_DAILY_USD_CAP LEARNING_ACCOUNT_DAILY_USD_CAP LEARNING_STRIPE_MODE LEARNING_STRIPE_PRICE_ID; do
             if [ -n "${!name}" ]; then flags+=(--var "$name:${!name}"); fi
           done
           if [ "$EMAIL_ALERTS_ENABLED" = "1" ] && [ -z "$EMAIL_POSTAL_ADDRESS" ]; then

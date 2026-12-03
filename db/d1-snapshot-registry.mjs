@@ -1849,6 +1849,55 @@ export const D1_SNAPSHOT_TABLES = Object.freeze([
     ]
   },
   {
+    "name": "learning_subscriptions",
+    "columns": [
+      {
+        "name": "user_id",
+        "type": "text"
+      },
+      {
+        "name": "customer_id",
+        "type": "text"
+      },
+      {
+        "name": "subscription_id",
+        "type": "text"
+      },
+      {
+        "name": "price_id",
+        "type": "text"
+      },
+      {
+        "name": "status",
+        "type": "text"
+      },
+      {
+        "name": "livemode",
+        "type": "integer"
+      },
+      {
+        "name": "current_period_end",
+        "type": "integer"
+      },
+      {
+        "name": "access_until",
+        "type": "integer"
+      },
+      {
+        "name": "cancel_at_period_end",
+        "type": "integer"
+      },
+      {
+        "name": "created_at",
+        "type": "integer"
+      },
+      {
+        "name": "updated_at",
+        "type": "integer"
+      }
+    ]
+  },
+  {
     "name": "owner_content_records",
     "columns": [
       {
@@ -3190,6 +3239,24 @@ export const D1_SNAPSHOT_SCHEMA = Object.freeze([
   },
   {
     "type": "index",
+    "name": "learning_subscriptions_access",
+    "tbl_name": "learning_subscriptions",
+    "sql": "CREATE INDEX `learning_subscriptions_access` ON `learning_subscriptions` (`livemode`,`status`,`access_until`)"
+  },
+  {
+    "type": "index",
+    "name": "learning_subscriptions_customer",
+    "tbl_name": "learning_subscriptions",
+    "sql": "CREATE UNIQUE INDEX `learning_subscriptions_customer` ON `learning_subscriptions` (`customer_id`)"
+  },
+  {
+    "type": "index",
+    "name": "learning_subscriptions_subscription",
+    "tbl_name": "learning_subscriptions",
+    "sql": "CREATE UNIQUE INDEX `learning_subscriptions_subscription` ON `learning_subscriptions` (`subscription_id`)"
+  },
+  {
+    "type": "index",
     "name": "owner_content_list",
     "tbl_name": "owner_content_records",
     "sql": "CREATE INDEX `owner_content_list` ON `owner_content_records` (`type`,`status`,`updated_at`,`id`)"
@@ -3660,6 +3727,12 @@ export const D1_SNAPSHOT_SCHEMA = Object.freeze([
     "type": "index",
     "name": "sqlite_autoindex_learning_reminders_1",
     "tbl_name": "learning_reminders",
+    "sql": null
+  },
+  {
+    "type": "index",
+    "name": "sqlite_autoindex_learning_subscriptions_1",
+    "tbl_name": "learning_subscriptions",
     "sql": null
   },
   {
@@ -4153,6 +4226,12 @@ export const D1_SNAPSHOT_SCHEMA = Object.freeze([
     "name": "learning_reminders",
     "tbl_name": "learning_reminders",
     "sql": "CREATE TABLE `learning_reminders` (\n\t`user_id` text PRIMARY KEY NOT NULL,\n\t`email` text NOT NULL,\n\t`opt_in` integer DEFAULT 0 NOT NULL,\n\t`weekday` integer DEFAULT 1 NOT NULL,\n\t`local_hour` integer DEFAULT 9 NOT NULL,\n\t`timezone` text NOT NULL,\n\t`digest_json` text,\n\t`digest_updated_at` integer,\n\t`last_sent_week` text,\n\t`unsubscribe_token_hash` text,\n\tCONSTRAINT \"learning_reminders_opt_in\" CHECK(\"learning_reminders\".\"opt_in\" IN (0,1)),\n\tCONSTRAINT \"learning_reminders_schedule\" CHECK(\"learning_reminders\".\"weekday\" BETWEEN 0 AND 6 AND \"learning_reminders\".\"local_hour\" BETWEEN 0 AND 23),\n\tCONSTRAINT \"learning_reminders_timezone\" CHECK(length(\"learning_reminders\".\"timezone\") BETWEEN 1 AND 64),\n\tCONSTRAINT \"learning_reminders_email\" CHECK(length(\"learning_reminders\".\"email\") BETWEEN 3 AND 320),\n\tCONSTRAINT \"learning_reminders_digest\" CHECK(\"learning_reminders\".\"digest_json\" IS NULL OR (json_valid(\"learning_reminders\".\"digest_json\") AND length(\"learning_reminders\".\"digest_json\")<=1000)),\n\tCONSTRAINT \"learning_reminders_week\" CHECK(\"learning_reminders\".\"last_sent_week\" IS NULL OR length(\"learning_reminders\".\"last_sent_week\") BETWEEN 7 AND 10),\n\tCONSTRAINT \"learning_reminders_token\" CHECK(\"learning_reminders\".\"unsubscribe_token_hash\" IS NULL OR length(\"learning_reminders\".\"unsubscribe_token_hash\")=64)\n)"
+  },
+  {
+    "type": "table",
+    "name": "learning_subscriptions",
+    "tbl_name": "learning_subscriptions",
+    "sql": "CREATE TABLE `learning_subscriptions` (\n\t`user_id` text PRIMARY KEY NOT NULL,\n\t`customer_id` text NOT NULL,\n\t`subscription_id` text NOT NULL,\n\t`price_id` text NOT NULL,\n\t`status` text NOT NULL,\n\t`livemode` integer NOT NULL,\n\t`current_period_end` integer NOT NULL,\n\t`access_until` integer NOT NULL,\n\t`cancel_at_period_end` integer DEFAULT 0 NOT NULL,\n\t`created_at` integer NOT NULL,\n\t`updated_at` integer NOT NULL,\n\tCONSTRAINT \"learning_subscriptions_status\" CHECK(\"learning_subscriptions\".\"status\" IN ('incomplete','incomplete_expired','trialing','active','past_due','unpaid','canceled','paused')),\n\tCONSTRAINT \"learning_subscriptions_ids\" CHECK(\"learning_subscriptions\".\"customer_id\" GLOB 'cus_*' AND length(\"learning_subscriptions\".\"customer_id\") BETWEEN 8 AND 255 AND \"learning_subscriptions\".\"subscription_id\" GLOB 'sub_*' AND length(\"learning_subscriptions\".\"subscription_id\") BETWEEN 8 AND 255 AND \"learning_subscriptions\".\"price_id\" GLOB 'price_*' AND length(\"learning_subscriptions\".\"price_id\") BETWEEN 10 AND 255),\n\tCONSTRAINT \"learning_subscriptions_flags\" CHECK(\"learning_subscriptions\".\"livemode\" IN (0,1) AND \"learning_subscriptions\".\"cancel_at_period_end\" IN (0,1)),\n\tCONSTRAINT \"learning_subscriptions_dates\" CHECK(\"learning_subscriptions\".\"current_period_end\">=0 AND \"learning_subscriptions\".\"access_until\">=0 AND \"learning_subscriptions\".\"access_until\"<=\"learning_subscriptions\".\"current_period_end\")\n)"
   },
   {
     "type": "table",
