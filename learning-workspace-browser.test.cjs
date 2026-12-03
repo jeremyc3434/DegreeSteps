@@ -783,7 +783,8 @@ async function openSavedHistory(page,id,expected){
     await check('retired drafting hides paper, post and slide generation, offers an outline, and keeps earlier AI drafts read-only',async()=>{
       for(const width of[1440,390]){
         const {page,state}=await fixture({width,draftsRetired:true});await createCourse(page);
-        assert(await page.locator('#learning-retired-notice').isVisible(),'retirement notice is visible');
+        assert.equal(await page.locator('#learning-retired-notice').isVisible(),false,'no retirement note without an earlier AI draft');
+        assert.equal(await page.locator('#learning-coach-line').innerText(),'You write, we coach: hints, explanations and feedback on your draft.');
         assert.equal(await page.locator('#learning-retired-notice a[href="/integrity/"]').count(),1);
         const visible=await page.locator('[data-new-kind]').evaluateAll(nodes=>nodes.filter(node=>!node.hidden&&node.getClientRects().length).map(node=>node.dataset.newKind).sort());
         assert.deepEqual(visible,['discussion','quiz','study','writing']);
@@ -801,6 +802,7 @@ async function openSavedHistory(page,id,expected){
         await page.goto(origin+'/learn.html?course='+item.courseId+'&project='+item.id);await page.locator('#learning-project-view').waitFor();
         await page.waitForFunction(()=>document.getElementById('learning-draft-body')?.value.includes('earlier AI-generated'));
         assert.equal(await page.locator('#learning-draft-body').evaluate(node=>node.readOnly),true,'earlier AI draft is read-only');
+        assert(await page.locator('#learning-retired-notice').isVisible(),'the retirement note shows once the student has an earlier AI draft');
         assert.match(await page.locator('#learning-project-state').innerText(),/AI-generated \(beta\) · read-only/);
         for(const id of['learning-draft-save','learning-paper-review-button'])assert.equal(await page.locator('#'+id).isVisible(),false,id+' hidden');
         assert.equal(await page.locator('#learning-paper-next-action').getAttribute('data-paper-action'),'ideas');

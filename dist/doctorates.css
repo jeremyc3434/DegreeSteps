@@ -36,3 +36,8 @@
 .doctoral-table td{white-space:nowrap}
 .doctoral-table th .doctoral-pace-note{font-size:.85rem;margin-top:.15rem;white-space:normal;max-width:34rem}
 .doctoral-table td .doctoral-cap-total{font-weight:400;font-size:.82rem;color:var(--ds-muted,#4a5568)}
+
+/* One primary action (Compare doctorates) with the school's page as a secondary link. */
+.doctoral-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px}
+.doctoral-official{display:inline-flex;align-items:center;gap:4px;min-height:44px;font-weight:600;color:var(--blue,#3458d4);text-underline-offset:3px}
+.breadcrumbs [aria-current="page"]{color:#4f6380}

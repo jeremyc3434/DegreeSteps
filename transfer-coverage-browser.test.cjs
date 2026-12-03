@@ -149,7 +149,7 @@ async function journey(name, fn) {
           assert.match(await theology.innerText(), /Christian Leaders Institute/);
           assert.equal(text(await theology.locator('.course-plan-credits').innerText()), '3');
           assert.equal(text(await theology.locator('.course-plan-evidence').innerText()), 'School-listed match');
-          assert.equal(text(await page.locator('#sheet-transfer-capacity .starter-capacity-room dd').innerText()), '9');
+          assert.equal(text(await page.locator('#sheet-transfer-capacity .starter-capacity-room dd').innerText()), '9 credits');
           assert.doesNotMatch(await page.locator('#sheet-transfer-capacity').innerText(), /Not set|Add the school’s transfer limit/);
           await page.waitForFunction(()=>document.querySelector('[data-summary-cost-label]')?.textContent==='Known charges');
           assert.match(await page.locator('[data-summary-cost-basis]').innerText(), /some prices excluded/);
@@ -170,7 +170,7 @@ async function journey(name, fn) {
           const apply = page.locator(`[data-apply-course="${cliTarget.requirementId}"][data-option="${psychology.university.id}"]`);
           assert(await apply.isEnabled()); await apply.click(); await closeDialog(page);
           await ledger(page, {outside: 78, university: 42, total: 120});
-          assert.equal(text(await page.locator('#sheet-transfer-capacity .starter-capacity-room dd').innerText()), '12');
+          assert.equal(text(await page.locator('#sheet-transfer-capacity .starter-capacity-room dd').innerText()), '12 credits');
           await page.waitForFunction(()=>document.querySelector('[data-summary-cost-label]')?.textContent==='Planning estimate');
           assert.equal(await row(page, cliTarget.balance.requirementId).count(), 0, 'No inactive top-up row is displayed.');
           assert.equal(text(await row(page, cliTarget.requirementId).locator('.course-plan-credits').innerText()), '4');
@@ -189,7 +189,7 @@ async function journey(name, fn) {
           assert.match(await row(page, studyPlacement.requirementId).innerText(), /Study\.com/);
           assert.equal(text(await row(page, studyPlacement.requirementId).locator('.course-plan-credits').innerText()), '3');
           assert.deepEqual(result.state.learning, []);
-          assert.equal(text(await page.locator('#sheet-transfer-capacity .starter-capacity-room dd').innerText()), '27');
+          assert.equal(text(await page.locator('#sheet-transfer-capacity .starter-capacity-room dd').innerText()), '27 credits');
           await screenshot(page, `human-services-reviewed-${device}`);
           await screenshot(page, `human-services-reviewed-complete-${device}`, {fullPage: true});
         });

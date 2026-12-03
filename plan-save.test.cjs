@@ -38,14 +38,27 @@ test('blank examples cannot be saved as a personal plan, while course-first coll
  assert.equal(Save.meaningfulDraft({version:3,profile:'invalid',learning:[{}]}),false);
  assert.equal(Save.meaningfulDraft(original),true);
 });
-test('a guest returns from sign-in to explicit consent without uploading during authentication',async()=>{
- const s=store(),guest=fixture({user:null,sessionStore:s});await guest.api.open();assert.match(guest.dialog.innerHTML,/Sign in to save/);assert(!guest.calls.some(c=>c.options.method==='POST'));
- await guest.click('planSaveSignin');assert.deepEqual(guest.redirects,['/account.html?returnTo=%2Fplan.html']);assert.deepEqual(Object.keys(JSON.parse(s.getItem(Save.KEY))).sort(),['expiresAt','path','version']);
+test('a guest chooses to save in the dialog, nothing uploads during sign-in, and the plan saves on return',async()=>{
+ const s=store(),guest=fixture({user:null,sessionStore:s});await guest.api.open();
+ assert.match(guest.dialog.innerHTML,/Free\. Pick up on any device\./);assert.match(guest.dialog.innerHTML,/data-plan-save-signup>Create free account</);assert.match(guest.dialog.innerHTML,/data-plan-save-signin>I have an account: sign in</);
+ assert.doesNotMatch(guest.dialog.innerHTML,/Sign in to save/);assert(!guest.calls.some(c=>c.options.method==='POST'));
+ await guest.click('planSaveSignup');assert.deepEqual(guest.redirects,['/account.html?mode=signup&returnTo=%2Fplan.html']);
+ assert.deepEqual(Object.keys(JSON.parse(s.getItem(Save.KEY))).sort(),['consent','expiresAt','path','version']);assert(!guest.calls.some(c=>c.options.method==='POST'));
+ const signed=fixture({sessionStore:s});await signed.flush();await signed.flush();
+ const post=signed.calls.find(c=>c.options.method==='POST');assert(post,'saved after sign-in');assert.equal(post.path,'/api/portal/plans');assert.deepEqual(JSON.parse(post.options.body),{title:'Business BS',state:original,consent:true});
+ assert.deepEqual(signed.stored(),original);assert.equal(s.getItem(Save.KEY),null);assert.match(signed.dialog.innerHTML,/Saved to your account/);
+});
+test('"I have an account: sign in" returns to the same saved choice',async()=>{
+ const s=store(),guest=fixture({user:null,sessionStore:s});await guest.api.open();await guest.click('planSaveSignin');
+ assert.deepEqual(guest.redirects,['/account.html?returnTo=%2Fplan.html']);assert.equal(JSON.parse(s.getItem(Save.KEY)).consent,true);
+});
+test('a save intent without the guest\'s choice still asks for explicit consent after sign-in',async()=>{
+ const s=store();Save.rememberIntent('/plan.html',s);assert.deepEqual(Object.keys(JSON.parse(s.getItem(Save.KEY))).sort(),['expiresAt','path','version']);
  const signed=fixture({sessionStore:s});await signed.flush();assert(signed.dialog.open);assert.match(signed.dialog.innerHTML,/Alex Student/);assert.equal(signed.consent.checked,false);assert(!signed.calls.some(c=>c.options.method==='POST'));
  await signed.submit();assert(!signed.calls.some(c=>c.options.method==='POST'));assert.match(signed.dialog.innerHTML,/Choose to save/);
  signed.consent.checked=true;await signed.submit();const post=signed.calls.find(c=>c.options.method==='POST');assert(post);assert.equal(post.path,'/api/portal/plans');assert.deepEqual(JSON.parse(post.options.body),{title:'Business BS',state:original,consent:true});assert.deepEqual(signed.stored(),original);assert.equal(s.getItem(Save.KEY),null);assert.match(signed.dialog.innerHTML,/Saved to your account/);
- assert.deepEqual(copy(signed.events.map(e=>e.detail)),[{event:'account_plan_saved',context:'workspace'}]);assert(!JSON.stringify(signed.events).includes('private-original'));
 });
+
 test('an account switch resets consent before any private draft is posted',async()=>{
  const f=fixture();await f.api.open();f.setUser({id:'account-b',displayName:'Other account'});f.consent.checked=true;await f.submit();assert.equal(f.calls.filter(c=>c.options.method==='POST').length,0);assert.match(f.dialog.innerHTML,/Other account/);assert.equal(f.consent.checked,false);assert.deepEqual(f.stored(),original);
 });

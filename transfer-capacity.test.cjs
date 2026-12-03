@@ -170,7 +170,7 @@ test('the actual reviewed Liberty three-plus-one plan shows nine credits of room
  assert.equal(result.completeRequirementLedger,true);assert.equal(result.unallocatedRequirementCredits,0);assert.equal(result.verifiedPolicy,true);
  assert(!result.eligibleOpenRequirementIds.includes(value.target.balance.requirementId));assert.deepEqual(result.warnings,[]);
  const html=require('./dist/plan-starter-workspace.js').capacityHTML(value);
- assert.match(html,/<dt>Room under limit<\/dt><dd>9<\/dd>/);assert.doesNotMatch(html,/<dt>Room under limit<\/dt><dd>Not set/);
+ assert.match(html,/<dt>Room under limit<\/dt><dd>9 credits<\/dd>/);assert.doesNotMatch(html,/<dt>Room under limit<\/dt><dd>Not set/);
  assert.equal(JSON.stringify(value),snapshot,'Capacity projection leaves the native four-credit map, actual three-credit source and one-credit balance unchanged.');
 });
 
@@ -212,4 +212,12 @@ test('unknown or changed balance evidence cannot authorize zero-native-credit ex
  const forged={...row(0),credits:1,creditBalanceDerived:true,nativeRequirementCredits:0,option:{...row(0).option,provider:'University',credits:1}};
  const result=Capacity.evaluate({program,plan:{rows:[forged]}});
  assert.equal(result.remainingCapacity,null);assert(result.warnings.some(row=>row.code==='credit-quantity-or-units'));
+});
+
+test('the transfer-room numbers carry the plan\'s own unit: CUs for competency-unit plans, credits otherwise',()=>{
+ const value=reviewedLiberty(),html=require('./dist/plan-starter-workspace.js').capacityHTML(value);
+ assert.match(html,/<dt>Planned outside<\/dt><dd>81 credits<\/dd>/);assert.match(html,/<dt>Confirmed by the school<\/dt><dd>0 credits<\/dd>/);
+ assert.doesNotMatch(html,/Courses planned/);assert.doesNotMatch(html,/<dd>\d+(?:\.\d+)?<\/dd>/,'no bare number');
+ const cu=require('./dist/plan-starter-workspace.js').capacityHTML({...value,program:{...value.program,creditSystem:'competency-unit'}});
+ assert.match(cu,/<dt>Planned outside<\/dt><dd>\d+(?:\.\d+)? CUs<\/dd>/);assert.match(cu,/<dt>Overall transfer limit<\/dt><dd>90 CUs<\/dd>/);assert.doesNotMatch(cu,/<dd>\d+(?:\.\d+)? credits<\/dd>/);
 });
