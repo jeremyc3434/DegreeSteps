@@ -58,6 +58,10 @@ function account({signedIn=true,projects}){
    assert.equal(body.revision,item.revision);assert.match(body.requestId,/^[a-f0-9-]{36}$/);
    await new Promise(resolve=>setTimeout(resolve,300));
    if(state.failNext){state.failNext=false;return json({error:'The coach returned a result that needs another attempt. Your saved work is intact.',code:'invalid_ai_response'},502);}
+   if(body.action==='hint'||body.action==='answer_check'){state.unstuck=(state.unstuck||[]);state.unstuck.push(body.unstuck);const u=body.unstuck,problemText=u.problem||'A train travels 240 miles in 4 hours. What is its speed?',prior=(state.history.get(item.id)||[]).filter(h=>h.action==='hint'&&h.artifact.coach.problemText===problemText&&h.artifact.coach.mode==='hint').length;
+    const coach=body.action==='answer_check'?{mode:'check',verdict:'incorrect',where:'You multiplied instead of dividing.',nextStep:'Divide the distance by the time.'}:u.mode==='hint'?{mode:'hint',level:prior+1,hint:'Hint '+(prior+1)+': which formula links distance and time?'}:u.mode==='example'?{mode:'example',exampleProblem:'A car goes 150 miles in 3 hours. Speed?',steps:['Speed = distance / time.','150 / 3 = 50.'],answer:'50 mph'}:{mode:'solution',steps:['Speed = distance / time.','240 / 4 = 60.'],answer:'60 mph'};
+    const artifact={action:body.action,summary:'',content:'',nextStep:'',questions:[],checks:[],quiz:[],flashcards:[],slides:[],sources:[],coach:{version:1,step:'unstuck',graded:u.graded,problemHash:crypto.createHash('sha256').update(problemText).digest('hex'),problemText,...coach}};
+    const next={...item,artifact,revision:item.revision+2,status:'ready',lastRunId:body.requestId};state.projects.set(item.id,next);state.history.set(item.id,[{id:body.requestId,action:body.action,status:'completed',artifact},...(state.history.get(item.id)||[])]);return json({item:next});}
    const artifact=body.action==='check'?checkResult(state.versions.get(item.id)[0]):body.action==='outline'?outlineResult(item.studentNotes):brief(item.kind,item.prompt,item.rubric);const next={...item,artifact,revision:item.revision+2,status:'ready'};state.projects.set(item.id,next);
    state.history.set(item.id,[{id:body.requestId,action:body.action,status:'completed',artifact},...(state.history.get(item.id)||[])]);return json({item:next});
   }
@@ -232,6 +236,42 @@ async function test(name,fn){await fn();passed++;console.log('PASS '+name);}
   const box=await primaries(page).boundingBox();assert(box.height>=44);assert(await noOverflow(page));
   await page.evaluate(()=>scrollTo(0,0));await page.screenshot({path:path.join(OUTPUT,'check-390.png'),fullPage:true});
   await page.locator('#assignment-panel details summary',{hasText:'Worth a look'}).click();await page.screenshot({path:path.join(OUTPUT,'check-open-390.png'),fullPage:true});
+  await page.setViewportSize({width:360,height:740});assert(await noOverflow(page));await context.close();
+ });
+ await test('get unstuck: graded problems get a hint ladder and answer checks, never a solution, and results show in Check answers',async()=>{
+  const acct=account({projects:[{id:SET,kind:'study',title:'Unit 4 problem set'}]}),{context,page}=await open({width:1280,height:900},acct,'?id='+SET+'&step=work');
+  await page.locator('#unstuck-problem').waitFor();assert.equal(await primaries(page).count(),1);assert.equal(await primaries(page).textContent(),'Get a hint');
+  assert.equal(await page.locator('input[name="unstuck-graded"][value="graded"]').isChecked(),true,'Graded is the default');
+  await page.screenshot({path:path.join(OUTPUT,'unstuck-empty-1280.png'),fullPage:true});
+  await primaries(page).click();await page.locator('#assignment-error').waitFor({state:'visible'});assert.equal(acct.state.runs.length,0,'No run without a problem');
+  const problem='A train travels 240 miles in 4 hours. What is its speed?';
+  await page.locator('#unstuck-problem').fill(problem);await primaries(page).click();await page.locator('.assignment-help').first().waitFor();
+  assert.deepEqual(acct.state.unstuck[0],{problem,graded:true,mode:'hint'});assert.match(await page.locator('.assignment-help').first().textContent(),/Hint 1 of 3/);
+  assert.equal(await primaries(page).textContent(),'Check my answer');assert.equal(await page.locator('text=Show full solution').count(),0,'Graded work never offers a solution');
+  await page.locator('[data-unstuck="hint"]').click();await page.locator('.assignment-help',{hasText:'Hint 2 of 3'}).waitFor();
+  assert.equal(await page.locator('text=Show full solution').count(),0);
+  await page.locator('[data-unstuck="example"]').click();await page.locator('.assignment-help',{hasText:'Similar example'}).waitFor();
+  await primaries(page).click();await page.locator('#assignment-error',{hasText:'Add your answer'}).waitFor();
+  await page.locator('#unstuck-answer').fill('960 mph because 240 x 4');await primaries(page).click();await page.locator('.assignment-help',{hasText:'Not yet'}).waitFor();
+  assert.equal(acct.state.unstuck.at(-1).answer,'960 mph because 240 x 4');assert.equal(await primaries(page).count(),1);
+  await page.screenshot({path:path.join(OUTPUT,'unstuck-graded-1280.png'),fullPage:true});
+  await page.locator('[data-step="answers"]').click();await page.locator('#assignment-panel h2',{hasText:'0 of 1 correct'}).waitFor();
+  assert.equal(await primaries(page).textContent(),'Work the next problem');await primaries(page).click();await page.locator('#unstuck-problem').waitFor();
+  assert.equal(await page.locator('#assignment-steps li.is-done').count(),2);assert(await noOverflow(page));await context.close();
+ });
+ await test('get unstuck on a phone: practice opens a full solution after 2 hints, photos are read on the first hint, and it fits 390px',async()=>{
+  const acct=account({projects:[{id:SET,kind:'study',title:'Unit 4 problem set'}]}),{context,page}=await open({width:390,height:844},acct,'?id='+SET+'&step=work');
+  await page.locator('#unstuck-problem').waitFor();await page.locator('input[name="unstuck-graded"][value="practice"]').check();
+  const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAEklEQVR4nGP4z8CAFWEXHbQSACj/P8Fu7N9hAAAAAElFTkSuQmCC','base64');
+  await page.locator('#unstuck-photo').setInputFiles({name:'problem.png',mimeType:'image/png',buffer:png});await page.locator('.assignment-photo').waitFor();
+  await primaries(page).click();await page.locator('.assignment-help',{hasText:'Hint 1 of 3'}).waitFor();
+  assert.equal(acct.state.unstuck[0].image.mediaType,'image/jpeg');assert.equal(acct.state.unstuck[0].problem,'');assert.equal(acct.state.unstuck[0].graded,false);
+  assert.match(await page.locator('.assignment-problem').textContent(),/240 miles/,'The transcribed problem replaces the photo');
+  await page.locator('[data-unstuck="hint"]').click();await page.locator('.assignment-help',{hasText:'Hint 2 of 3'}).waitFor();
+  assert.equal(acct.state.unstuck[1].image,undefined,'Later hints send the text, not the photo');
+  await page.locator('summary',{hasText:'Show full solution'}).click();await page.locator('[data-unstuck="solution"]').click();await page.locator('.assignment-help',{hasText:'Full solution'}).waitFor();
+  assert.equal(await primaries(page).count(),1);const box=await primaries(page).boundingBox();assert(box.height>=44);assert(await noOverflow(page));
+  await page.evaluate(()=>scrollTo(0,0));await page.screenshot({path:path.join(OUTPUT,'unstuck-practice-390.png'),fullPage:true});
   await page.setViewportSize({width:360,height:740});assert(await noOverflow(page));await context.close();
  });
  await test('problem sets use the shorter flow',async()=>{

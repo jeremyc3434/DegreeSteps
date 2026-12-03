@@ -15,7 +15,7 @@ import { validateLearningArtifact, LEARNING_RESPONSE_LIMITS } from './learning-a
 import { findLearningQuizAmbiguities } from './learning-quiz-quality.mjs';
 import {measureWritingReview,findReviewMeasurementConflicts,createLengthOnlyReview} from './learning-review-measurement.mjs';
 import {buildWritingExportReadiness,validateStudentExportReview,hashWritingContent} from './learning-export-review.mjs';
-import {COACH_ACTIONS,coachActionAllowed,coachSettings,coachRequest,coachArtifact,validateOutline,questionsOnly,outlineArtifact,validateReadiness,readinessArtifact} from './learning-coach.mjs';
+import {COACH_ACTIONS,coachActionAllowed,coachSettings,coachRequest,coachArtifact,validateOutline,questionsOnly,outlineArtifact,validateReadiness,readinessArtifact,unstuckInput,unstuckRequest,validateUnstuck,validateAnswerCheck,unstuckArtifact,problemKey} from './learning-coach.mjs';
 import {readinessChecks} from './learning-readiness.mjs';
 
 const learningApi=(()=>{
@@ -388,7 +388,7 @@ const learningApi=(()=>{
     const latest=(await learningProjectHistory(env,user,project.id)).find(item=>item.action===action&&item.status==='completed');if(!latest)return null;
     const saved=await learningGetRun(env,user,latest.id);return saved?.project_id===project.id&&saved.status==='completed'&&saved.artifact?.coach?.step===action?saved.artifact.coach:null;
   }
-  async function coachGenerate(env,user,project,course,action,usage,version=null){
+  async function coachGenerate(env,user,project,course,action,usage,version=null,unstuck=null){
     const apiKey=await key(env);Object.assign(usage,{workflow:action,promptVersion:coachSettings(action).promptVersion});
     let artifact;
     if(action==='outline'){
@@ -397,6 +397,11 @@ const learningApi=(()=>{
       let result=validateOutline(await coachCall(env,apiKey,coachRequest('outline',{model:MODEL,project,course,brief}),usage),{project}),repaired=false;
       if(result.problem){const retry=validateOutline(await coachCall(env,apiKey,coachRequest('outline',{model:MODEL,project,course,brief,repair:result.problem}),usage),{project});repaired=true;result=retry.problem?{outline:questionsOnly(retry.outline)}:retry;}
       artifact=outlineArtifact(result.outline,{notesDigest:await sha256Hex(project.studentNotes)});artifact.coach.repaired=repaired;
+    }else if(action==='hint'||action==='answer_check'){
+      // Get unstuck: one bounded call. Graded hints never carry the answer (decision D5).
+      const raw=await coachCall(env,apiKey,unstuckRequest({model:MODEL,project,mode:action==='hint'?unstuck.input.mode:'check',level:unstuck.level,input:unstuck.input}),usage);
+      const result=action==='hint'?validateUnstuck(raw,{mode:unstuck.input.mode,level:unstuck.level,input:unstuck.input}):validateAnswerCheck(raw,{input:unstuck.input});
+      artifact=unstuckArtifact(result,{graded:unstuck.graded,problemHash:unstuck.problemHash||await sha256Hex(problemKey(result.problemText))});
     }else if(action==='check'){
       // Deterministic checks plus one bounded rubric and structure call on the latest saved version. No AI-writing estimate.
       const brief=await latestCoachResult(env,user,project,'understand');
@@ -431,7 +436,7 @@ const learningApi=(()=>{
   }
   async function run(request,env,user,projectId,body){
     const runDeadline=performance.now()+250000;
-    only(body,['revision','action','message','requestId']);const expected=revision(body.revision),requestId=id(body.requestId),action=body.action,message=text(body.message||'','Follow-up',0,4000);
+    only(body,['revision','action','message','requestId','unstuck']);if(body.unstuck!==undefined&&!['hint','answer_check'].includes(body.action))fail(400,'The request contains unsupported fields.','invalid_request');const expected=revision(body.revision),requestId=id(body.requestId),action=body.action,message=text(body.message||'','Follow-up',0,4000);
     if(!ACTIONS.includes(action))fail(400,'Choose a supported next step.','invalid_request');
     retiredAction(env,action);
     const project=await learningGetProject(env,user,projectId);
@@ -439,7 +444,20 @@ const learningApi=(()=>{
     const coach=COACH_ACTIONS.includes(action);
     if(coach?!coachActionAllowed(action,project.kind):!allowed.includes(action))fail(400,'This activity belongs in a different project type.','invalid_request');
     if(['draft','discussion','outline'].includes(action)&&project.studentNotes.trim().length<20)fail(400,'Add your ideas or answer the project questions first so this work reflects your thinking.','student_input_needed');
-    let checkVersion=null;
+    let checkVersion=null,unstuck=null;
+    if(['hint','answer_check'].includes(action)&&coachActionAllowed(action,project.kind)){
+      let input;try{input=unstuckInput(action,body.unstuck);}catch(error){fail(400,error.message,'invalid_request');}
+      const problemHash=input.problem?await sha256Hex(problemKey(input.problem)):null;
+      // Earlier hints for this same problem set the hint level and whether a full solution may open.
+      let hints=0,graded=input.graded;
+      if(problemHash){
+        const earlier=(await learningProjectHistory(env,user,projectId)).filter(item=>item.action==='hint').slice(0,10);
+        for(const item of earlier){const saved=await learningGetRun(env,user,item.id);const coachResult=saved?.artifact?.coach;if(saved?.project_id!==projectId||coachResult?.problemHash!==problemHash)continue;if(coachResult.mode==='hint')hints++;if(coachResult.graded)graded=true;}
+      }
+      if(action==='hint'&&input.mode==='hint'&&hints>=3)fail(409,'You’ve used all 3 hints for this problem. Try a similar example or check your answer.','hints_used');
+      if(action==='hint'&&input.mode==='solution'&&(graded||hints<2))fail(403,graded?'Full solutions are for practice problems. Graded work gets hints only.':'Try 2 hints first. Then the full solution opens for practice problems.','solution_locked');
+      unstuck={input,problemHash,graded,level:Math.min(hints+1,3)};
+    }
     if(action==='check'&&coachActionAllowed(action,project.kind)){const [latest]=await learningListVersions(env,user,projectId,1);checkVersion=latest?await learningGetVersion(env,user,projectId,latest.id):null;if(!checkVersion)fail(400,'Save your draft before checking it.','student_input_needed');}
     if(!configured(env))fail(503,'AI help is not connected yet. Your assignment is saved.','ai_unavailable');
     const writing=['writing','presentation','discussion'].includes(project.kind),usage={input_tokens:0,output_tokens:0,cache_creation_input_tokens:0,cache_read_input_tokens:0,server_tool_use:{web_search_requests:0}};
@@ -464,7 +482,7 @@ const learningApi=(()=>{
         const earlier=(await learningProjectHistory(env,user,project.id)).find(item=>item.action===targetAction);
         if(earlier){const saved=await learningGetRun(env,user,earlier.id);if(saved?.project_id===project.id&&saved.status==='completed')previousArtifact=saved.artifact;}
       }
-      const artifact=coach?await coachGenerate(env,user,project,course,action,usage,checkVersion):await generate(env,project,course,action,message,usage,recent,previousArtifact,studyResearchRequired,calculation,runDeadline);
+      const artifact=coach?await coachGenerate(env,user,project,course,action,usage,checkVersion,unstuck):await generate(env,project,course,action,message,usage,recent,previousArtifact,studyResearchRequired,calculation,runDeadline);
       let item;
       try{item=learningProjectView(await learningMutate(env,'run_finish',projectId,claimed.revision,{requestId,artifact}));}
       catch(error){const recovered=await learningGetProject(env,user,projectId).catch(()=>null);if(recovered?.lastRunId!==requestId)throw error;item=recovered;}

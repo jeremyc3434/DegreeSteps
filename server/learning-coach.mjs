@@ -6,11 +6,12 @@ import { UNDERSTAND_PROMPT_VERSION, UNDERSTAND_SYSTEM, UNDERSTAND_SCHEMA } from 
 import { OUTLINE_PROMPT_VERSION, OUTLINE_SYSTEM, OUTLINE_SCHEMA } from './prompts/outline-v1.mjs';
 import { READINESS_PROMPT_VERSION, READINESS_SYSTEM, READINESS_SCHEMA } from './prompts/readiness-v1.mjs';
 import { readinessChecks, splitReferences, READINESS_CHECK_VERSION } from './learning-readiness.mjs';
+import { UNSTUCK_PROMPT_VERSION, UNSTUCK_SYSTEM, UNSTUCK_SCHEMA } from './prompts/unstuck-v1.mjs';
 
 const MESSAGE='The coach returned a result that needs another attempt. Your saved work is intact.';
-export const COACH_ACTIONS=Object.freeze(['understand','outline','check']);
-const KINDS=Object.freeze({understand:['writing','discussion','study'],outline:['writing','discussion'],check:['writing','discussion']});
-const SETTINGS=Object.freeze({understand:{maxTokens:6000,reserveMicroUsd:400000,promptVersion:UNDERSTAND_PROMPT_VERSION},outline:{maxTokens:8000,reserveMicroUsd:700000,promptVersion:OUTLINE_PROMPT_VERSION,notesMin:20},check:{maxTokens:8000,reserveMicroUsd:900000,promptVersion:READINESS_PROMPT_VERSION}});
+export const COACH_ACTIONS=Object.freeze(['understand','outline','check','hint','answer_check']);
+const KINDS=Object.freeze({understand:['writing','discussion','study'],outline:['writing','discussion'],check:['writing','discussion'],hint:['study'],answer_check:['study']});
+const SETTINGS=Object.freeze({understand:{maxTokens:6000,reserveMicroUsd:400000,promptVersion:UNDERSTAND_PROMPT_VERSION},outline:{maxTokens:8000,reserveMicroUsd:700000,promptVersion:OUTLINE_PROMPT_VERSION,notesMin:20},check:{maxTokens:8000,reserveMicroUsd:900000,promptVersion:READINESS_PROMPT_VERSION},hint:{maxTokens:4000,reserveMicroUsd:400000,promptVersion:UNSTUCK_PROMPT_VERSION},answer_check:{maxTokens:4000,reserveMicroUsd:400000,promptVersion:UNSTUCK_PROMPT_VERSION}});
 // Plan §9.2 hard limits: each outline bullet at most 25 words, no paragraphs, no run of prose over 120 words.
 export const OUTLINE_LIMITS=Object.freeze({bulletWords:25,proseWords:120,sections:7,discussionSections:3,points:5});
 
@@ -181,4 +182,84 @@ export function readinessArtifact({checks,review,version}){
     questions:[],checks:[...fix,...consider].slice(0,12).map(item=>({label:item.title,status:item.severity==='fix'?'missing':'review',detail:item.detail})),
     quiz:[],flashcards:[],slides:[],sources:[],
     coach:{version:1,step:'check',promptVersion:READINESS_PROMPT_VERSION,checksVersion:READINESS_CHECK_VERSION,versionId:version.id,contentHash:version.contentHash,fix:fix.slice(0,12),consider:consider.slice(0,8),passed:passed.slice(0,12),stats:checks.stats}};
+}
+
+// Get unstuck --------------------------------------------------------------------------------
+export const UNSTUCK_LIMITS=Object.freeze({problem:4000,answer:4000,image:160000,hints:3});
+const IMAGE_TYPES=['image/jpeg','image/png','image/webp'];
+function badInput(message){const error=Error(message);error.status=400;error.code='invalid_request';throw error;}
+/** Validates body.unstuck for a hint or answer_check run. */
+export function unstuckInput(action,raw){
+  if(!object(raw))badInput('Add the problem you are working on.');
+  const keys=action==='hint'?['problem','image','graded','mode']:['problem','graded','answer'];
+  if(Object.keys(raw).some(key=>!keys.includes(key)))badInput('The request contains unsupported fields.');
+  const problem=typeof raw.problem==='string'?raw.problem.replaceAll('\r\n','\n').trim():'';
+  if(problem.length>UNSTUCK_LIMITS.problem)badInput('Shorten the problem to 4,000 characters.');
+  if(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(problem))badInput('The problem contains characters that can’t be read. Paste it as plain text.');
+  if(typeof raw.graded!=='boolean')badInput('Say whether this problem is graded or practice.');
+  let image=null;
+  if(raw.image!=null){
+    if(!object(raw.image)||!IMAGE_TYPES.includes(raw.image.mediaType)||typeof raw.image.data!=='string'||!/^[A-Za-z0-9+/]+={0,2}$/.test(raw.image.data)||raw.image.data.length>UNSTUCK_LIMITS.image)badInput('Use a JPEG or PNG photo under about 120 KB.');
+    image={mediaType:raw.image.mediaType,data:raw.image.data};
+  }
+  if(!problem&&!image)badInput('Paste the problem or add a photo of it.');
+  if(action==='hint'){const mode=raw.mode;if(!['hint','example','solution'].includes(mode))badInput('Choose a hint, an example or a solution.');if(image&&mode!=='hint')badInput('Start with a hint for a photo.');return{problem,image,graded:raw.graded,mode};}
+  const answer=typeof raw.answer==='string'?raw.answer.replaceAll('\r\n','\n').trim():'';
+  if(!answer)badInput('Add your answer and work first.');if(answer.length>UNSTUCK_LIMITS.answer)badInput('Shorten your answer to 4,000 characters.');
+  if(image)badInput('Paste the problem text to check an answer.');
+  return{problem,graded:raw.graded,answer};
+}
+export const problemKey=text=>squash(text).replace(/[^a-z0-9+\-*/^=().,%]/g,'');
+export function unstuckRequest({model,project,mode,level,input}){
+  const text={mode,level,graded:input.graded,assignment:{title:project.title,prompt:project.prompt.slice(0,6000)},problem:input.problem,...(input.answer?{studentAnswerAndWork:input.answer}:{})};
+  const content=[...(input.image?[{type:'image',source:{type:'base64',media_type:input.image.mediaType,data:input.image.data}}]:[]),{type:'text',text:JSON.stringify(text)}];
+  return{model,max_tokens:SETTINGS.hint.maxTokens,thinking:{type:'adaptive'},system:UNSTUCK_SYSTEM,messages:[{role:'user',content}],output_config:{effort:'low',format:{type:'json_schema',schema:UNSTUCK_SCHEMA}}};
+}
+// True when text gives away the answer: the whole answer appears as its own token (case and spacing ignored).
+export function revealsAnswer(text,finalAnswer){
+  const whole=squash(finalAnswer).replace(/\s+/g,'').replace(/\.$/,'');if(/^[a-z]=.+/.test(whole)&&squash(text).replace(/\s+/g,'').includes(whole))return true;
+  const answer=squash(finalAnswer).replace(/^[a-z]\s*=\s*/,'').replace(/\.$/,'');if(answer.length<2&&!/^\d{2,}$/.test(answer))return false;
+  const hay=squash(text).replace(/,(?=\d{3})/g,'');const needle=answer.replace(/,(?=\d{3})/g,'').replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  return new RegExp('(?:^|[^a-z0-9.])'+needle+'(?![a-z0-9]|\\.\\d)').test(hay);
+}
+const SAFE_HINTS=['Re-read the problem. What exactly is it asking you to find, and which idea from this unit fits?','Write down what you know and what you need. Which formula or rule connects them?','Do just the next step from where you are, then check it before going on.'];
+/** Validates a model result for a hint run. Graded hints that reveal the answer are replaced with a safe hint. */
+export function validateUnstuck(raw,{mode,level,input}){
+  if(!object(raw))invalid('type');
+  const problemText=(typeof raw.problemText==='string'?raw.problemText.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g,'').trim().slice(0,1500):'')||input.problem.slice(0,1500);
+  if(!problemText)invalid('missing_activity');
+  const finalAnswer=typeof raw.finalAnswer==='string'?raw.finalAnswer.trim().slice(0,200):'';
+  const steps=list(raw.steps,10).map(value=>line(value,45,400)).filter(Boolean).slice(0,10);
+  const answer=line(raw.answer,40,300);
+  if(mode==='hint'){
+    let hint=line(raw.hint,70,600),replaced=false;if(!hint)invalid('missing_activity');
+    if(input.graded&&revealsAnswer(hint,finalAnswer)){hint=SAFE_HINTS[Math.min(level,3)-1];replaced=true;}
+    return{problemText,mode,level,hint,replaced};
+  }
+  if(mode==='example'){
+    const exampleProblem=line(raw.exampleProblem,120,900);if(!exampleProblem||steps.length<2)invalid('missing_activity');
+    // The example must be a different problem: not the student's text and not the same numbers.
+    if(problemKey(exampleProblem)===problemKey(problemText)||(numbers(problemText).length&&numbers(exampleProblem).join()===numbers(problemText).join()))invalid('example_not_different');
+    if(input.graded&&finalAnswer&&steps.concat(answer).some(step=>revealsAnswer(step,finalAnswer)))invalid('example_reveals_answer');
+    return{problemText,mode,exampleProblem,steps:steps.slice(0,8),answer};
+  }
+  if(steps.length<1||!answer)invalid('missing_activity');
+  return{problemText,mode:'solution',steps,answer};
+}
+export function validateAnswerCheck(raw,{input}){
+  if(!object(raw))invalid('type');
+  const verdict=['correct','partly','incorrect','unclear'].includes(raw.verdict)?raw.verdict:'';if(!verdict)invalid('missing_activity');
+  const finalAnswer=typeof raw.finalAnswer==='string'?raw.finalAnswer.trim().slice(0,200):'';
+  let where=verdict==='correct'?'':line(raw.where,50,400),nextStep=line(raw.nextStep,40,300),withheld=false;
+  if(input.graded&&verdict!=='correct'&&!revealsAnswer(input.answer,finalAnswer)){
+    if(revealsAnswer(where,finalAnswer)){where='Your work goes off track before the final answer. Recheck each step from the start.';withheld=true;}
+    if(revealsAnswer(nextStep,finalAnswer)){nextStep='Find the first step where your result changes, and redo it.';withheld=true;}
+  }
+  const problemText=(typeof raw.problemText==='string'?raw.problemText.trim().slice(0,1500):'')||input.problem.slice(0,1500);
+  return{problemText,mode:'check',verdict,where,nextStep,withheld};
+}
+export function unstuckArtifact(result,{graded,problemHash}){
+  const lines=result.mode==='hint'?['**Hint '+result.level+' of 3**',result.hint]:result.mode==='check'?['**'+({correct:'Correct',partly:'Partly right',incorrect:'Not yet',unclear:'Can’t tell yet'}[result.verdict])+'**',...(result.where?[result.where]:[]),...(result.nextStep?['Next: '+result.nextStep]:[])]:[...(result.exampleProblem?['**Similar example:** '+result.exampleProblem]:['**Worked solution**']),...result.steps.map((step,index)=>(index+1)+'. '+step),'**Answer:** '+result.answer];
+  return{action:result.mode==='check'?'answer_check':'hint',summary:lines[0].replace(/\*\*/g,''),content:lines.join('\n'),nextStep:result.mode==='check'?result.nextStep:'',questions:[],checks:[],quiz:[],flashcards:[],slides:[],sources:[],
+    coach:{version:1,step:'unstuck',promptVersion:UNSTUCK_PROMPT_VERSION,graded,problemHash,...result}};
 }
