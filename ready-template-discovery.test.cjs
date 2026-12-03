@@ -9,7 +9,7 @@ test('default discovery offers only complete reviewed requirement plans from the
  for(const route of ready){assert(route.modelId);assert.equal(Catalog.modelReadiness(models.find(model=>model.id===route.modelId)).available,true);assert.equal(route.curriculumCoverage,'complete');}
  assert(ready.some(route=>route.modelId==='curriculum-liberty-healthcare-administration-bs-online'));
  assert(ready.some(route=>route.modelId==='curriculum-liberty-psychology-bs-residential'));
- assert(ready.some(route=>route.id==='liberty-business-residential'));assert(!ready.some(route=>route.school==='Old Dominion University'));assert(!ready.some(route=>route.school==='Southern New Hampshire University'));
+ assert(ready.some(route=>route.id==='liberty-business-residential'));assert(!ready.some(route=>route.school==='Old Dominion University'));assert(ready.filter(route=>route.school==='Southern New Hampshire University').every(route=>/^curriculum-snhu-/.test(route.modelId)));assert.equal(ready.filter(route=>route.school==='Southern New Hampshire University').length,5);
  assert(!ready.some(route=>route.modelId==='curriculum-phoenix-da-bs-information-technology'));
  assert.equal(JSON.stringify(catalog),before,'Filtering must not remove saved targets or official source records from the underlying catalog');
 });
