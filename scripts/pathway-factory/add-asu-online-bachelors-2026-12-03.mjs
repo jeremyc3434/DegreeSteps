@@ -12,6 +12,9 @@
  * program names is a school-published match; an exam awarded as elective or department-elective credit, or used under a
  * category rule, is marked as needing ASU's confirmation. ASU publishes no Sophia, Study.com, StraighterLine or similar
  * course equivalencies, so none are used.
+ * ASU Universal Learner Courses (ULC): ASU's own courses for learners not yet admitted, from the captured course pages
+ * (content/research/asu-ulc-courses-2026-12-03.json) and the ULC FAQ ($25 + $400 per course). Same-course matches are
+ * published; General Studies and elective placements need ASU's confirmation. ULC credit is counted as outside credit.
  * General Studies Gold: the checksheets list a course's Gold designation next to it, and ASU says one course can meet
  * university, college and major requirements at once. Gold areas that the named required courses do not already carry
  * are added as their own requirements; the rest of the 120 credits are university electives, with enough upper-division
@@ -26,7 +29,7 @@ const ID='asu',kitDir=path.join(root,'content/pathway-kits',ID);
 fs.mkdirSync(path.join(kitDir,'programs'),{recursive:true});
 const readOr=(f,d)=>fs.existsSync(path.join(kitDir,f))?JSON.parse(fs.readFileSync(path.join(kitDir,f),'utf8')):d;
 const write=(f,v)=>fs.writeFileSync(path.join(kitDir,f),JSON.stringify(v,null,2)+'\n');
-const CHECKED='2026-12-03',RECHECK='2027-03-03',REVIEW='asu-credit-exam-review-2026-12-03';
+const CHECKED='2026-12-03',RECHECK='2027-03-03',REVIEW='asu-credit-exam-review-2026-12-03',ULC_REVIEW='asu-universal-learner-review-2026-12-03';
 const norm=t=>String(t||'').normalize('NFKC').replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/[\u2013\u2014]/g,'-').replace(/\s+/g,' ').trim().toLowerCase();
 
 // 1. Sources.
@@ -265,7 +268,7 @@ Object.assign(eq.placementModes,{
  'asu-exact-named-course':{placementEvidence:{placementType:'exact-named-requirement',citeInOption:true}},
  'asu-rule-placement':{set:{placementType:'rule-placement',evidence:'conditional'},appendConditionIds:['asu-rule-placement'],placementEvidence:{placementType:'rule-placement',citeInOption:true}},
  'asu-elective-placement':{set:{placementType:'elective',evidence:'conditional'},appendConditionIds:['asu-elective-placement'],placementEvidence:{placementType:'free-elective',citeInOption:true}}});
-eq.equivalencies=eq.equivalencies.filter(r=>r.mappingReviewId!==REVIEW);
+eq.equivalencies=eq.equivalencies.filter(r=>r.mappingReviewId!==REVIEW&&r.mappingReviewId!==ULC_REVIEW);
 const providers={CLEP:JSON.parse(fs.readFileSync(path.join(root,'content/pathway-kits/providers/clep.json'),'utf8')),DSST:JSON.parse(fs.readFileSync(path.join(root,'content/pathway-kits/providers/dsst.json'),'utf8'))};
 const built=PROGRAMS.map(p=>({p,req:programBuilder(p)}));
 const rows=[],stats={published:0,conditional:0,byProgram:{}},turn={},needSources=new Set(),copied=new Set(school.sources.map(s=>s.id));
@@ -297,6 +300,85 @@ for(const [provider,code,award,awardTitle,line,minScore] of EXAMS){
     degreePlacementEvidence:{modelId:`curriculum-${ID}-${p.slug}`,schoolName:school.name,programName:p.title,catalogYear:'2026-2027',modality:'online',requirementId,receivingCategory:category,credits:3,actualAllocatedCredits:3,creditSystem:'semester',placementType:'free-elective-category',sourceIds:[S.exam,p.src],scope:'ASU lists this exam as elective credit; the checksheet’s 120 credits include university electives. Placed as one university elective; ASU’s degree audit decides how it applies.'}}});}
  for(const id of course.identitySourceIds||[])if(!copied.has(id))needSources.add(id);
 }
+// 3b. ASU Universal Learner Courses (ULC): ASU's own courses, open to learners not yet admitted to an ASU degree.
+// Evidence: each course page on courses.ulc.asu.edu (code, title, credits, $25 + $400, the General Studies designation
+// ASU prints) and the ULC FAQ (fees, transcript, eligibility). A ULC whose code is a course this program names is the same
+// ASU course (school-published); a placement by General Studies designation or as a university elective needs ASU's
+// confirmation. ULC credit is counted as outside credit (not resident credit) until ASU confirms how it counts.
+const list0=v=>Array.isArray(v)?v:[];const ULC_PROVIDER='ASU Universal Learner',ULC_COST={enroll:25,convert:400,total:425};
+const ulcCaps=JSON.parse(fs.readFileSync(path.join(root,'content/research/asu-ulc-courses-2026-12-03.json'),'utf8'));
+const ULC_SRC={faq:'asu-ulc-faq',transfer:'asu-ulc-transfer-credits',pathway:'asu-ulc-degree-pathway-business-administration',catalog:'asu-ulc-course-catalog'};
+const ULC_PAGE='ASU Universal Learner Courses page (web), accessed 2026-12-03';
+for(const [key,id,title,roles] of [['faq',ULC_SRC.faq,'ASU Universal Learner Courses: FAQs (fees, transcript, eligibility)',['policy','pricing']],['transfer',ULC_SRC.transfer,'ASU Universal Learner Courses: Transfer credits',['policy']],
+ ['pathway',ULC_SRC.pathway,'ASU Universal Learner Courses: Business (Business Administration), BA degree pathway',['policy']],['catalog',ULC_SRC.catalog,'ASU Universal Learner Courses: Full course catalog',['catalog']]]){
+ const c=ulcCaps.pages[key],s={...src(id,title,c.capture,roles,ULC_PAGE),url:c.url,documentSha256:c.sha256,captureSha256:c.sha256,documentHashBasis:'sha256 of the captured page text'};
+ const i=school.sources.findIndex(x=>x.id===id);if(i>=0)school.sources[i]=s;else school.sources.push(s);}
+const uq={
+ enroll:must(ULC_SRC.faq,'You’ll pay a $25 course enrollment fee to reserve your place in the course.'),
+ convert:must(ULC_SRC.faq,'If you’d like to add the course to your ASU transcript for college credit, you’ll need to pay a fee of $400 following the completion of your course if you are satisfied with your grade.'),
+ admitted:must(ULC_SRC.faq,'Admitted, degree-seeking ASU students cannot take ULCs as they are designed for learners who are not yet enrolled at ASU.'),
+ identical:must(ULC_SRC.faq,'These courses appear identically to a course you would take online or on campus as an enrolled ASU student.'),
+ year:must(ULC_SRC.faq,'You have one year from the date you complete your course to purchase credit.'),
+ majorMaps:must(ULC_SRC.faq,'That means courses you have taken previously with ULC will still apply to ASU major maps.'),
+ aid:must(ULC_SRC.faq,'Although Universal Learner Courses aren’t eligible for federal financial aid, you can register for just $25 per course.'),
+ pathway:must(ULC_SRC.pathway,'Universal Learner Courses recommended through Degree Pathways can fulfill both specific degree requirements as well as general education requirements to help you make progress toward your degree.')};
+Object.assign(eq.conditionLibrary,{
+ 'asu-ulc-before-admission':'Take before you are admitted to ASU: admitted, degree-seeking students cannot take ULCs. $425 per course ($25 to enroll plus $400 to convert), paid for converted courses only. Resident-credit status is unconfirmed.',
+ 'asu-ulc-fees':'Details: $25 enrollment per course; $400 credit conversion only if you are satisfied with your grade and add it to your ASU transcript, within one year of finishing. Not eligible for federal financial aid.',
+ 'asu-ulc-residency':'Posted on an ASU transcript as the same ASU course, but ASU does not say whether it counts as resident credit. DegreeSteps holds it outside the 30 resident credits and counts it with CLEP and DSST toward the 60-credit independent-learning and exam cap until ASU confirms. Needs school confirmation.'});
+Object.assign(eq.placementModes,{
+ 'asu-ulc-exact-course':{placementEvidence:{placementType:'exact-named-requirement',citeInOption:true}}});
+const ULC_AREA_TEXT={HUAD:'HUAD: Humanities, Arts and Design',SOBE:'SOBE: Social and Behavioral Sciences',SCIT:'SCIT: Scientific Thinking in Natural Sciences',QTRS:'QTRS: Quantitative Reasoning',MATH:'MATH: Mathematics',AMIT:'AMIT: American Institutions',CIVI:'CIVI: Governance and Civic Engagement',GCSI:'GCSI: Global Communities, Societies and Individuals',SUST:'SUST: Sustainability'};
+const ulcCourses=[];
+for(const c of ulcCaps.courses){
+ const id='asu-ulc-'+idOf(c.code),s={...src(id,`ASU Universal Learner Courses: ${c.code} - ${c.title}`,c.capture,['catalog','pricing'],ULC_PAGE),url:c.url,documentSha256:c.sha256,captureSha256:c.sha256,documentHashBasis:'sha256 of the captured page text'};
+ {const i=school.sources.findIndex(x=>x.id===id);if(i>=0)school.sources[i]=s;else school.sources.push(s);}
+ const area=(c.designation.match(/^([A-Z]{4}):/)||[])[1],gold=ULC_AREA_TEXT[area]?area:null;
+ const designationQuote=`${c.credits} credits $25 + $400 ${c.designation}`;
+ const quotes=[must(id,`${c.code} - ${c.title}`),must(id,designationQuote),must(id,'This course appears on your transcript identically to how it appears on the transcript of an enrolled ASU student who has taken the course on one of ASU’s campuses.')];
+ ulcCourses.push({...c,sourceId:id,gold,upper:upperOf(c.code),quotes,designationQuote});}
+// A ULC course joins a program two ways: as the exact ASU course a requirement names (school-published), or as a course that
+// fills an open General Studies or free-elective choice through an explicit slot rule (needs ASU's confirmation).
+const ulcRows=[],ulcRules=new Map();
+const ulcRowCommon=c=>({status:'published',provider:ULC_PROVIDER,code:c.code.replace(/\s+/g,''),credits:c.credits,creditSystem:'semester',sourceIds:[c.sourceId,ULC_SRC.faq,ULC_SRC.pathway],evidenceType:'official-receiving-school-equivalency',
+  creditOrigin:'institutional',sourceType:'institutional',conditionIds:['asu-ulc-before-admission','asu-ulc-fees','asu-ulc-residency'],mappingChecked:CHECKED,mappingReviewId:ULC_REVIEW,
+  quotes:[...c.quotes,uq.enroll,uq.convert,uq.admitted,uq.identical,uq.year,uq.majorMaps,uq.pathway]});
+const ulcExtra=(c,basis)=>({upper:c.upper,url:c.url,receivingClassification:c.upper?'Upper division (ASU course number 300 or above)':'Lower division (ASU course number below 300)',placementBasis:basis+(c.prerequisite?` Recommended preparation: ${c.prerequisite}.`:''),
+ // Conservative case: ASU’s ULC pages do not say whether ULC counts as resident credit, so it is held outside the 30 resident credits and counted against the 60-credit independent-learning and examination cap.
+ countsTowardAlternativeCap:true,
+ planNotice:'ASU Universal Learner Courses: take before you are admitted to ASU. $425 per course, converted courses only. Resident-credit status unconfirmed.',
+ cost:ULC_COST.total,costVerified:true,costStatus:'reviewed-provider-course-fees',costEvidence:{currency:'USD',enrollmentFee:ULC_COST.enroll,creditConversionFee:ULC_COST.convert,totalCourseCost:ULC_COST.total,basis:'per-course',sourceIds:[ULC_SRC.faq,c.sourceId]}});
+const ulcProvider={kind:'pathway-kit-provider',version:1,provider:ULC_PROVIDER,sources:[],courses:[]},ulcStats={exact:0,byProgram:{}};
+for(const c of ulcCourses){
+ const exactPrograms=[];
+ for(const {p,req} of built){
+  const target=req.find(r=>r.credits===c.credits&&(r.code===c.code||(r.institutionOptions||[]).some(o=>o.code===c.code)));
+  if(!target)continue;
+  (target.optionRows??=[]).push(`asu-ulc-${idOf(c.code)}@asu-ulc-exact-course`);exactPrograms.push(p.slug);
+  c.placements??={};c.placements[p.slug]={requirementId:target.id};ulcStats.exact++;ulcStats.byProgram[p.slug]=(ulcStats.byProgram[p.slug]||0)+1;}
+ const code=c.code.replace(/\s+/g,'');
+ // The content-overlap check compares titles; ENG 101 and ENG 102 share one, so a shared title keeps its code.
+ ulcProvider.courses.push({code,title:ulcCourses.filter(x=>x.title===c.title).length>1?`${c.code} ${c.title}`:c.title,codeType:'university-course-code',providerCourseCode:code,codeAliases:[c.code,c.code.replace(/\s+/,'-')],sourceCredits:c.credits,sourceCreditStatus:'verified',sourceCreditSystem:'semester',sourceUpper:c.upper,
+  identityCheckedOn:CHECKED,identityReviewId:ULC_REVIEW,identitySourceIds:[c.sourceId],sourceCreditVerification:{credits:c.credits,creditSystem:'semester',sourceIds:[c.sourceId]},
+  sourceCreditBasis:'ASU’s Universal Learner course page lists the ASU course code, title and semester credits. The credit is ASU’s own course credit, posted on an ASU transcript.'});
+ if(exactPrograms.length)ulcRows.push({id:'asu-ulc-'+idOf(c.code),...ulcRowCommon(c),evidence:'published',scope:{programs:exactPrograms},placements:c.placements,receivingCode:c.code,receivingTitle:c.title,
+  extra:ulcExtra(c,`ASU Universal Learner course ${c.code} is the ASU course itself; ASU lists ${c.credits} credits${c.gold?' and the '+c.gold+' General Studies designation':''}.`)});
+ // Open-choice row: only in programs where the course is not already the named requirement.
+ const rest=built.map(b=>b.p.slug).filter(slug=>!exactPrograms.includes(slug));
+ if(rest.length){
+  const text=c.gold?ULC_AREA_TEXT[c.gold]:(c.upper?'Elective (300-level)':'Elective');
+  if(!ulcRules.has(text)){
+   const quote={sourceId:c.sourceId,text:c.designationQuote};
+   ulcRules.set(text,c.gold
+    ?{id:'asu-ulc-gs-'+c.gold.toLowerCase(),receivingText:text,slotKinds:['gen-ed','major-elective'],labelPattern:c.gold==='SCIT'?'Scientific Thinking in Natural Sciences \\(SCIT\\)':`^General Studies Gold: .*\\(${c.gold}\\)`,lowerDivision:true,sourceIds:[c.sourceId],quotes:[quote],
+      condition:`ASU’s course page lists the ${text} General Studies designation. ASU’s degree audit decides whether this ULC fills the requirement; needs school confirmation.`,basis:'ASU prints the General Studies designation on each Universal Learner course page; the checksheet’s General Studies Gold area is an open choice.'}
+    :{id:c.upper?'asu-ulc-elective-upper':'asu-ulc-elective',receivingText:text,slotKinds:['free-elective'],lowerDivision:!c.upper,sourceIds:[c.sourceId],quotes:[quote],
+      condition:`ASU lists this ULC as elective credit with no General Studies designation. It fills an open university elective; ASU’s degree audit decides how it applies, so it needs school confirmation.`,basis:'ASU prints no General Studies designation for this course; the checksheet’s 120 credits include open university electives.'});}
+  ulcRows.push({id:'asu-ulc-'+idOf(c.code)+'-open',...ulcRowCommon(c),evidence:'conditional',scope:{programs:rest},receivingTitle:text,
+   extra:ulcExtra(c,`ASU lists ${c.credits} credits${c.gold?' and the '+c.gold+' General Studies designation':' and elective credit'} for ASU Universal Learner course ${c.code}.`)});}}
+eq.slotPlacements=[...list0(eq.slotPlacements).filter(r=>!/^asu-ulc-/.test(r.id)),...ulcRules.values()];
+eq.equivalencies.push(...ulcRows);
+fs.writeFileSync(path.join(root,'content/pathway-kits/providers/asu-universal-learner.json'),JSON.stringify(ulcProvider,null,2)+'\n');
 for(const {req} of built)for(const r of req){
  const inl=(r.institutionOptions||[]).map(c=>({inline:{id:'university-'+idOf(c.code),provider:'University',code:c.code,title:c.title,credits:c.credits,upper:Boolean(c.upper),creditSystem:'semester',creditOrigin:'institutional',sourceIds:[...c.sourceIds],evidence:'published'}}));
  r.optionRows=[...(r.optionRows||[]),...inl];delete r.accepts;
@@ -313,6 +395,11 @@ const fm=JSON.parse(fs.readFileSync(path.join(root,'content/source-captures/e88d
 const rateSource={id:'asu-fall-2026-online-nonresident-tuition',title:'ASU Academic Catalog: Fall 2026 non-resident undergraduate online degree program tuition and fees',url:fm.url,checkedOn:CHECKED,capture:'content/source-captures/e88d866f936d5fe3.txt',sha256:fm.sha256,edition:CAT,recheckBy:RECHECK,
  quotes:[q.tuition.text,q.noCap.text,q.sif.text,q.atf.text,q.feeYear.text]};
 {const si=rates.sources.findIndex(s=>s.id===rateSource.id);if(si>=0)rates.sources[si]=rateSource;else rates.sources.push(rateSource);}
+{const f=school.sources.find(x=>x.id===ULC_SRC.faq),ulcRate={id:ULC_SRC.faq,title:f.title,url:f.url,checkedOn:CHECKED,capture:f.capture,sha256:f.captureSha256,edition:ULC_PAGE,recheckBy:RECHECK,quotes:[uq.enroll.text,uq.convert.text,uq.aid.text,uq.year.text]};
+ const si=rates.sources.findIndex(s=>s.id===ulcRate.id);if(si>=0)rates.sources[si]=ulcRate;else rates.sources.push(ulcRate);
+ const ulcPrice={provider:ULC_PROVIDER,type:'exam',amount:ULC_COST.total,currency:'USD',label:'$425 per course: $25 to enroll plus $400 to add the credit to an ASU transcript',sourceIds:[ULC_SRC.faq],
+  missing:['ASU Universal Learner Courses are not eligible for federal financial aid.','Each course runs 8 weeks in a session, or at least 6 weeks on demand; several can be taken at once.']};
+ const pi=rates.providers.findIndex(x=>x.provider===ULC_PROVIDER);if(pi>=0)rates.providers[pi]=ulcPrice;else rates.providers.push(ulcPrice);}
 for(const {p,req} of built){
  const SRC=p.src,PG=p.page;
  const head=must(SRC,p.checksheetTitle),plan=must(SRC,`Plan Code: ${p.plan}`),hlc=must(SRC,'All ASU graduate and undergraduate academic programs are fully accredited by the Higher Learning Commission'),catYear=must(SRC,'Catalog Year: 2026 - 2027'),
@@ -326,7 +413,7 @@ for(const {p,req} of built){
  const mf={
   catalogYear:'2026-2027',
   catalogIdentity:{kind:'reviewed-current-catalog',label:`ASU 2026-2027 curriculum checksheet: ${p.checksheetTitle} (${p.plan})`,sourceUrl:school.sources.find(s=>s.id===SRC).url,checkedOn:CHECKED},
-  defaultProviders:['CLEP','DSST'],
+  defaultProviders:['CLEP','DSST','ASU Universal Learner'],
   institutionMinCredits:30,upperMinCredits:45,majorMinInstitutionCredits:0,
   externalMaxCredits:90,// derived: 120 total minus the 30 resident credits (policyEvidence.externalMaxCredits)
   policyEvidence:{
@@ -339,13 +426,14 @@ for(const {p,req} of built){
    fees:[{id:'college-fee',label:`Undergraduate college fee (category ${p.feeTier})`,amount:p.feePerCredit,per:'credit',currency:'USD'},{id:'student-initiated-fee',label:'Student-initiated fee (7 or more credits)',amount:78,per:'semester',currency:'USD'},{id:'advanced-technology-fee',label:'Advanced Technology Fee (7 or more credits)',amount:100,per:'semester',currency:'USD'}],
    sourceIds:[S.fees],sourceUrl:fm.url,checkedOn:CHECKED,quotes:[q.tuition,q.noCap,feeQ,q.sif,q.atf,q.feeYear],
    notes:[`Estimate: $580 per credit non-resident ASU Online tuition plus the $${p.feePerCredit} per-credit college fee for ${p.college}, and $178 per semester in student-initiated and Advanced Technology fees at 7 or more credits ($98 at 6 or fewer).`,'Arizona-resident online tuition is capped per semester at 11 or more credits and can be lower; grants and scholarships are not applied.'],
-   exclusions:['Textbooks and course materials are not included.','Exam fees for CLEP and DSST are estimated separately.']},
+   exclusions:['Textbooks and course materials are not included.','Exam fees for CLEP and DSST, and ASU Universal Learner course fees, are estimated separately.']},
   policySourceIds:[S.ugreq,S.transfer,S.exam,S.gold],
   coverage:'complete',completeExecutablePathway:false,
-  coverageLabel:`Complete 120-credit ${p.title} ledger from ASU’s 2026-2027 curriculum checksheet and General Studies Gold, with outside options only from ASU’s CLEP and DSST credit tables.`,
+  coverageLabel:`Complete 120-credit ${p.title} ledger from ASU’s 2026-2027 curriculum checksheet and General Studies Gold, with outside options only from ASU’s CLEP and DSST credit tables, plus ASU Universal Learner Courses taken before admission.`,
   curriculumSections:sections,
   rulesNotes:['Credits are semester credits.',
    'Outside options come only from ASU’s CLEP and DSST credit tables. When the ASU course an exam earns is one this program names, the option is a school-published match; elective and rule-based placements need ASU’s confirmation.',
+   'ASU Universal Learner Courses are ASU’s own courses ($25 to enroll plus $400 to add the credit to an ASU transcript). They are only for learners not yet admitted to an ASU degree, so take them first. DegreeSteps counts them as outside credit, together with CLEP and DSST toward the 60-credit independent-learning and exam cap, until ASU confirms whether they count as resident credit.',
    'ASU publishes no course equivalencies for Sophia, Study.com, StraighterLine or similar providers, so this plan does not use them. Ask ASU before counting on that credit.',
    'At least 30 credits must be ASU resident credit (CLEP credit does not count as resident credit); at most 60 credits by examination; at least 45 upper-division credits.',
    'General Studies Gold (35 credits) is planned as the checksheet’s designated courses plus separate requirements for the Gold areas the named required courses do not carry. One course can count toward a Gold area and another requirement at the same time; ASU’s degree audit decides.',
@@ -380,4 +468,4 @@ if(needSources.size){const kits=fs.readdirSync(path.join(root,'content/pathway-k
   const inProvider=Object.values(providers).some(pr=>pr.sources?.some(s=>s.id===id));if(found&&!inProvider){school.sources.push(found);copied.add(id);}}}
 write('school.json',school);
 {const head=JSON.stringify({...eq,equivalencies:'__ROWS__'},null,2);fs.writeFileSync(path.join(kitDir,'equivalencies.json'),head.replace('"__ROWS__"','[\n'+eq.equivalencies.map(r=>'    '+JSON.stringify(r)).join(',\n')+'\n  ]')+'\n');}
-console.log(JSON.stringify({programs:built.map(b=>b.p.slug),requirements:built.map(b=>b.req.length),rows:rows.length,placements:stats}));
+console.log(JSON.stringify({programs:built.map(b=>b.p.slug),requirements:built.map(b=>b.req.length),rows:rows.length,placements:stats,ulcRows:ulcRows.length,ulcExact:ulcStats,ulcRules:ulcRules.size}));

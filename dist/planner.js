@@ -49,6 +49,8 @@
   const sourceActionKey = option => option.provider + ':' + (option.code || (option.bundleId ? 'bundle:' + option.bundleId : option.id));
   const sameLearningAction = (left, right) => optionKey(left) === optionKey(right) || Boolean(left.code && left.provider === right.provider && left.code === right.code);
   const isAlternative = option => {
+    // A reviewed conservative reading: this course is a university course, but the school has not said it is resident credit, so it is also counted against the school's cap on independent-learning and examination credit.
+    if (option && option.countsTowardAlternativeCap === true) return true;
     const origin = String(option.creditOrigin || option.sourceType || '').toLowerCase().replace(/[\s_]/g, '-');
     if (['institutional', 'institutional-credit', 'college', 'college-issued', 'regionally-accredited', 'university'].includes(origin)) return false;
     if (['ace', 'ace-recommended', 'nccrs', 'nccrs-recommended', 'alternative', 'alternative-credit', 'noncollegiate', 'non-collegiate', 'exam', 'credit-by-exam'].includes(origin)) return true;

@@ -94,7 +94,8 @@
     },
     "defaultProviders": [
       "CLEP",
-      "DSST"
+      "DSST",
+      "ASU Universal Learner"
     ],
     "institutionMinCredits": 30,
     "upperMinCredits": 45,
@@ -238,7 +239,7 @@
       ],
       "exclusions": [
         "Textbooks and course materials are not included.",
-        "Exam fees for CLEP and DSST are estimated separately."
+        "Exam fees for CLEP and DSST, and ASU Universal Learner course fees, are estimated separately."
       ]
     },
     "policySourceIds": [
@@ -249,7 +250,7 @@
     ],
     "coverage": "complete",
     "completeExecutablePathway": false,
-    "coverageLabel": "Complete 120-credit Bachelor of Science in Criminology and Criminal Justice ledger from ASU’s 2026-2027 curriculum checksheet and General Studies Gold, with outside options only from ASU’s CLEP and DSST credit tables.",
+    "coverageLabel": "Complete 120-credit Bachelor of Science in Criminology and Criminal Justice ledger from ASU’s 2026-2027 curriculum checksheet and General Studies Gold, with outside options only from ASU’s CLEP and DSST credit tables, plus ASU Universal Learner Courses taken before admission.",
     "curriculumSections": [
       {
         "id": "general-studies",
@@ -343,6 +344,7 @@
     "rulesNotes": [
       "Credits are semester credits.",
       "Outside options come only from ASU’s CLEP and DSST credit tables. When the ASU course an exam earns is one this program names, the option is a school-published match; elective and rule-based placements need ASU’s confirmation.",
+      "ASU Universal Learner Courses are ASU’s own courses ($25 to enroll plus $400 to add the credit to an ASU transcript). They are only for learners not yet admitted to an ASU degree, so take them first. DegreeSteps counts them as outside credit, together with CLEP and DSST toward the 60-credit independent-learning and exam cap, until ASU confirms whether they count as resident credit.",
       "ASU publishes no course equivalencies for Sophia, Study.com, StraighterLine or similar providers, so this plan does not use them. Ask ASU before counting on that credit.",
       "At least 30 credits must be ASU resident credit (CLEP credit does not count as resident credit); at most 60 credits by examination; at least 45 upper-division credits.",
       "General Studies Gold (35 credits) is planned as the checksheet’s designated courses plus separate requirements for the Gold areas the named required courses do not carry. One course can count toward a Gold area and another requirement at the same time; ASU’s degree audit decides.",
@@ -406,6 +408,7 @@
       "notes": "Required course.",
       "code": "CRJ 100",
       "optionRows": [
+        "asu-ulc-crj-100@asu-ulc-exact-course",
         {
           "inline": {
             "id": "university-crj-100",
@@ -1111,6 +1114,7 @@
       "optionRows": [
         "asu-clep-clep-0013@asu-rule-placement",
         "asu-dsst-dant-0076@asu-exact-named-course",
+        "asu-ulc-mat-114@asu-ulc-exact-course",
         {
           "inline": {
             "id": "university-mat-114",
@@ -1328,6 +1332,7 @@
       ],
       "notes": "First-year composition: ENG 101 and ENG 102, or ENG 105 alone, or ENG 107 and ENG 108.",
       "optionRows": [
+        "asu-ulc-eng-101@asu-ulc-exact-course",
         {
           "inline": {
             "id": "university-eng-101",
@@ -1422,6 +1427,7 @@
       ],
       "notes": "Second first-year composition course (not needed after ENG 105).",
       "optionRows": [
+        "asu-ulc-eng-102@asu-ulc-exact-course",
         {
           "inline": {
             "id": "university-eng-102",

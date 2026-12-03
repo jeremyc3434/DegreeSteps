@@ -396,6 +396,7 @@
         ...(group === 'unmapped' ? {courseUrl:null,providerUrl:null,providerLinkLabel:''} : links(record || option,provider,courseCatalog)),
         evidenceUrl:source.map(item => safeURL(item.url)).find(Boolean) || (group === 'unmapped' ? null : safeURL(option.url)),
         evidenceLabel:(group!=='completed'&&!['confirmed','reported'].includes(row.status)&&(group!=='unmapped'||reviewKind(requirement,option,null)==='choose')&&reviewLabel(requirement,option,reviewMap(program)))||mappingEvidence(row,option,source,group,creditView.balance),
+        ...(text(option.planNotice)?{planNotice:text(option.planNotice)}:{}),
         conditions:unique([...list(row.conditions),...list(option.conditions),text(row.notes),text(row.prerequisiteNotes),text(requirement?.prerequisiteNotes)]),
         status:group === 'completed' ? row.status : progressState(row,option,program,record,group) === 'in-progress' ? 'in-progress' : row.status,
         progressState:progressState(row,option,program,record,group),
