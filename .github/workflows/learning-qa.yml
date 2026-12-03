@@ -9,6 +9,8 @@ on:
       - 'server/prompts/**'
       - 'test-support/homework-evaluation.mjs'
       - 'dist/learn*'
+      - 'dist/assignment*'
+      - 'assignment-stepper-browser.test.cjs'
       - 'dist/app-shell.*'
       - 'dist/account-return.js'
       - 'dist/account.js'
@@ -53,11 +55,14 @@ jobs:
           export CHROMIUM_PATH="$(command -v google-chrome)"
           test -n "$CHROMIUM_PATH"
           node learning-workspace-browser.test.cjs
+          node assignment-stepper-browser.test.cjs
       - name: Save course workspace screenshots
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: course-workspace-browser
-          path: outputs/learning/browser
+          path: |
+            outputs/learning/browser
+            outputs/assignment/browser
           if-no-files-found: ignore
           retention-days: 14

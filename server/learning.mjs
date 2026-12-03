@@ -15,10 +15,11 @@ import { validateLearningArtifact, LEARNING_RESPONSE_LIMITS } from './learning-a
 import { findLearningQuizAmbiguities } from './learning-quiz-quality.mjs';
 import {measureWritingReview,findReviewMeasurementConflicts,createLengthOnlyReview} from './learning-review-measurement.mjs';
 import {buildWritingExportReadiness,validateStudentExportReview,hashWritingContent} from './learning-export-review.mjs';
+import {COACH_ACTIONS,coachActionAllowed,coachSettings,coachRequest,coachArtifact} from './learning-coach.mjs';
 
 const learningApi=(()=>{
   const PREFIX='/api/learning',UUID=/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i;
-  const KINDS=['writing','study','quiz','flashcards','presentation','discussion'],ACTIONS=['plan','draft','review','study','quiz','flashcards','presentation','discussion'];
+  const KINDS=['writing','study','quiz','flashcards','presentation','discussion'],ACTIONS=['plan','draft','review','study','quiz','flashcards','presentation','discussion',...COACH_ACTIONS];
   const LIMITS=Object.freeze({courses:50,projects:100,workspaceBytes:26214400,syllabus:24000,prompt:12000,rubric:8000,studentNotes:12000,sources:8,sourceExcerpt:4000,sourceTitle:200,sourceURL:1500,followUpsPerProject:12});
   const MODEL='claude-sonnet-5-5',API='https://api.anthropic.com/v1/messages',MAX_REQUEST=180000,MAX_PROVIDER=1500000;
   const encoder=new TextEncoder();
@@ -376,6 +377,16 @@ const learningApi=(()=>{
     if(encoder.encode(JSON.stringify(artifact)).byteLength>290000)fail(502,'The result is too large to save in one step. Your earlier work is still saved.','result_too_large');
     return artifact;
   }
+  // Stepper actions: one short structured call, validated into a brief. No research and no prose drafting.
+  async function coachGenerate(env,project,course,action,usage){
+    const apiKey=await key(env);Object.assign(usage,{workflow:action,promptVersion:coachSettings(action).promptVersion});
+    const data=await provider(env,apiKey,coachRequest(action,{model:MODEL,project,course}),usage,{phase:'synthesis',deadlineMs:90000});
+    let parsed;try{parsed=JSON.parse(providerOutput(data).replace(/^```(?:json)?\s*/,'').replace(/\s*```$/,''));}catch{fail(502,'The coach could not finish a usable result. Your saved work is intact. Try again.','invalid_ai_response',{validationField:'json',validationReason:'json_syntax'});}
+    const artifact=coachArtifact(action,parsed,{project,course});
+    artifact.coach.basisDigest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',encoder.encode(JSON.stringify([project.prompt,project.rubric])))),v=>v.toString(16).padStart(2,'0')).join('');
+    artifact.createdAt=Date.now();artifact.inputRevision=project.revision;artifact.inputDigest=await digestInputs(project,course);artifact.stale=false;
+    return artifact;
+  }
   async function run(request,env,user,projectId,body){
     const runDeadline=performance.now()+250000;
     only(body,['revision','action','message','requestId']);const expected=revision(body.revision),requestId=id(body.requestId),action=body.action,message=text(body.message||'','Follow-up',0,4000);
@@ -383,14 +394,15 @@ const learningApi=(()=>{
     retiredAction(env,action);
     const project=await learningGetProject(env,user,projectId);
     const allowed=project.kind==='writing'?['plan','draft','review']:project.kind==='presentation'?['plan','presentation','review']:project.kind==='discussion'?['plan','discussion','review']:['study','quiz','flashcards','plan'];
-    if(!allowed.includes(action))fail(400,'This activity belongs in a different project type.','invalid_request');
+    const coach=COACH_ACTIONS.includes(action);
+    if(coach?!coachActionAllowed(action,project.kind):!allowed.includes(action))fail(400,'This activity belongs in a different project type.','invalid_request');
     if(['draft','discussion'].includes(action)&&project.studentNotes.trim().length<20)fail(400,'Add your ideas or answer the project questions first so this work reflects your thinking.','student_input_needed');
     if(!configured(env))fail(503,'AI help is not connected yet. Your assignment is saved.','ai_unavailable');
     const writing=['writing','presentation','discussion'].includes(project.kind),usage={input_tokens:0,output_tokens:0,cache_creation_input_tokens:0,cache_read_input_tokens:0,server_tool_use:{web_search_requests:0}};
     const studyResearchRequired=!writing&&!selfContainedCalculation(project,message);
     const calculationEligible=project.kind==='study'&&action==='study'&&(!message.trim()||message.includes('=')||!studyResearchRequired);
     const calculation=calculationEligible?getLearningCalculation({project,message}):null;
-    const reservation=await reserveLearningRun(env,{userId:user.id,projectId,kind:project.kind,requestId,action,maxCostMicroUsd:writing?3000000:studyResearchRequired?1500000:calculation||project.sources.length?1000000:500000});
+    const reservation=await reserveLearningRun(env,{userId:user.id,projectId,kind:project.kind,requestId,action,maxCostMicroUsd:coach?coachSettings(action).reserveMicroUsd:writing?3000000:studyResearchRequired?1500000:calculation||project.sources.length?1000000:500000});
     if(reservation.status==='completed'){
       const prior=await learningGetRun(env,user,requestId);if(!prior||prior.status!=='completed'||prior.project_id!==projectId||prior.action!==action)fail(409,'This earlier result cannot be recovered. Open the project and start a new request.','request_conflict');
       return json(await projectEnvelope(env,await decorateProject(env,user,project),{lastResult:prior.artifact,replayed:true,usage:await getLearningUsage(env,user.id),runUsage:await runReceipt(env,user,projectId,requestId)}));
@@ -408,7 +420,7 @@ const learningApi=(()=>{
         const earlier=(await learningProjectHistory(env,user,project.id)).find(item=>item.action===targetAction);
         if(earlier){const saved=await learningGetRun(env,user,earlier.id);if(saved?.project_id===project.id&&saved.status==='completed')previousArtifact=saved.artifact;}
       }
-      const artifact=await generate(env,project,course,action,message,usage,recent,previousArtifact,studyResearchRequired,calculation,runDeadline);
+      const artifact=coach?await coachGenerate(env,project,course,action,usage):await generate(env,project,course,action,message,usage,recent,previousArtifact,studyResearchRequired,calculation,runDeadline);
       let item;
       try{item=learningProjectView(await learningMutate(env,'run_finish',projectId,claimed.revision,{requestId,artifact}));}
       catch(error){const recovered=await learningGetProject(env,user,projectId).catch(()=>null);if(recovered?.lastRunId!==requestId)throw error;item=recovered;}

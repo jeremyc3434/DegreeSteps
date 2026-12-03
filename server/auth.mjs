@@ -4,7 +4,7 @@ const DegreePathAuth = (() => {
   const ACCESS = '__Host-degreepath_access', REFRESH = '__Host-degreepath_refresh';
   const FLOW = '__Host-degreepath_flow', RECOVERY = '__Host-degreepath_recovery';
   const PREFIX = '/api/auth/', MAX_BODY = 16384, UUID = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i;
-  const allowedReturn = new Set(['/account.html', '/portal.html', '/plan.html', '/request-plan.html', '/admin.html', '/coverage.html', '/growth.html', '/campuses.html', '/school.html', '/community.html', '/courses.html', '/programs.html', '/compare-plans.html', '/degree-audit.html', '/template-import.html', '/owner.html', '/help.html', '/learn.html', '/week.html']);
+  const allowedReturn = new Set(['/account.html', '/portal.html', '/plan.html', '/request-plan.html', '/admin.html', '/coverage.html', '/growth.html', '/campuses.html', '/school.html', '/community.html', '/courses.html', '/programs.html', '/compare-plans.html', '/degree-audit.html', '/template-import.html', '/owner.html', '/help.html', '/learn.html', '/week.html', '/assignment.html']);
   class AuthError extends Error {constructor(status, message, extra = {}) {super(message); this.status = status; this.extra = extra;}}
   const error = (status, message, extra) => {throw new AuthError(status, message, extra);};
   // Supabase Auth reports its machine-readable reason in `error_code`; `code` is the numeric HTTP status there.
