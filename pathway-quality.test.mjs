@@ -61,7 +61,7 @@ test('candidate conditions are scoped to actual baseline choices and findings re
  const grouped=classifyModelFindings(input.model,{asOf:input.asOf}).find(finding=>finding.optionIds.includes(optional.id));assert.deepEqual(grouped.requirementIds,['one','third']);
 });
 test('source recheck dates affect freshness without silently refreshing evidence or changing semantic finding IDs',()=>{
- const input=fixture();input.model.sources.find(source=>source.id==='map').checked='2026-10-01';const stale=assessPathwayQuality(input);assert.equal(stale.status,'needs-research');assert(stale.findings.some(finding=>finding.code==='source-review-due'));
+ const input=fixture();input.model.sources.find(source=>source.id==='map').checked='2026-08-01';const stale=assessPathwayQuality(input);assert.equal(stale.status,'needs-research');assert(stale.findings.some(finding=>finding.code==='source-review-due'));
  const future=fixture();future.model.sources[0].checked='2026-12-01';assert.equal(assessPathwayQuality(future).status,'needs-research');
  const candidate=fixture();candidate.model.policyReview=[{field:'cap',status:'unknown',message:'Resolve the exact cap.',sourceIds:['degree']}];const first=classifyModelFindings(candidate.model,{asOf:'2026-11-18'});candidate.model.sources[0].checked='2026-11-18';const second=classifyModelFindings(candidate.model,{asOf:'2026-11-19'});assert.deepEqual(second.map(finding=>finding.id),first.map(finding=>finding.id));
  assert.throws(()=>assessPathwayQuality({...input,asOf:'2026-02-30'}),/real quality-review/);

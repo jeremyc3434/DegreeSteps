@@ -42,7 +42,7 @@ test('current captures, source quantities and exact receiving scope fail closed 
   copy=>{copy.identityBundle.courses.find(row=>row.code==='SOPH-0009').receivingCode='ARTS 209';},
   copy=>{copy.identityBundle.sources.find(row=>row.id.includes('0024-current-ace')).sha256='0'.repeat(64);}
  ]){const changed=clone(input);change(changed);await assert.rejects(build(changed));}
- await assert.rejects(build({...input,asOf:'2026-12-24'}),/30-day/);
+ await assert.rejects(build({...input,asOf:'2027-03-15'}),/90-day/);
  await assert.rejects(build({...input,read:async path=>path==='content/source-captures/2d9765176d6e88ab.txt'?Buffer.concat([await read(path),Buffer.from('\n')]):read(path)}),/bytes changed/);
 });
 

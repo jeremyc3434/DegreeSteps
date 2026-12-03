@@ -22,13 +22,14 @@ import {tableSignature,parseRows} from './import-sophia-partner.mjs';
 import {list,sha256,normalizeText,today as todayDate,dateOnly,readJSON,writeJSON,exists,loadKit,kitDirs,loadProviders,sourceRefs,sourceIndex,inScope,rowStatus,parseArgs,isMain,root} from './lib.mjs';
 import {fetchPage,storeCapture,parsePageFragment} from './capture.mjs';
 import {quotedClaims} from './verify.mjs';
+import {SOURCE_FRESHNESS_DAYS} from '../source-freshness.mjs';
 
 export const FRESHNESS_USER_AGENT='DegreeSteps-FreshnessCheck/1.0 (+https://degreesteps.com; weekly source freshness check)';
 export const reportPath=resolve(root,'content/freshness/report.json');
 export const planFreshnessPath=resolve(root,'dist/data/plan-freshness.json');
-/** Documented review window for dated kit evidence. Active evidence at least 30 days old is due for review. */
-export const SCHEDULED_RECHECK_DAYS=30;
-export const SCHEDULED_RECHECK_BASIS='Evidence at least 30 days old is due for review (docs/pathway-quality-contract.md; docs/pathway-review-workflow.md). lastChecked is the earliest dated source the plan cites; dates are never invented.';
+/** Documented review window for dated kit evidence. Active evidence at least SOURCE_FRESHNESS_DAYS days old (90) is due for review. */
+export const SCHEDULED_RECHECK_DAYS=SOURCE_FRESHNESS_DAYS;
+export const SCHEDULED_RECHECK_BASIS=`Evidence at least ${SOURCE_FRESHNESS_DAYS} days old is due for review (docs/pathway-quality-contract.md; docs/pathway-review-workflow.md). lastChecked is the earliest dated source the plan cites; dates are never invented.`;
 export function addUtcDays(iso,days=SCHEDULED_RECHECK_DAYS){
   if(!dateOnly(iso))return '';
   const [y,m,d]=iso.split('-').map(Number),dt=new Date(Date.UTC(y,m-1,d));
@@ -117,7 +118,7 @@ export function planFreshness(changed,{asOf,previous}={}){
 }
 
 /**
- * Plans whose cited sources are due for the scheduled 30-day recheck.
+ * Plans whose cited sources are due for the scheduled recheck (SOURCE_FRESHNESS_DAYS).
  * lastChecked is the earliest dated cited source; dueOn is lastChecked plus the documented interval.
  */
 function flagDue(plans,ids,dates,asOf,days){
@@ -136,7 +137,7 @@ async function loadPublishedModel(dist,file,id){
   return list(data?.models).find(model=>model.id===id)||null;
 }
 /**
- * Plans whose cited sources are due for the scheduled 30-day recheck.
+ * Plans whose cited sources are due for the scheduled recheck (SOURCE_FRESHNESS_DAYS).
  * lastChecked is the earliest dated cited source; dueOn is lastChecked plus the documented interval.
  * Kit programs and published models (the IDs students actually open) are both included; a published
  * model's own sources win for the same id because those are the sources the plan page cites.

@@ -32,7 +32,7 @@ test('the original-issuer gate rejects wrong organization, code, quantity, versi
  rejects(value=>{value.observed.sourceCredits=6;});
  rejects(value=>{value.observed.aceVersion+=1;});
  rejects(value=>{value.checkedOn='2026-11-27';});
- rejects(value=>{value.checkedOn='2026-10-26';});
+ rejects(value=>{value.checkedOn='2026-08-26';});
  rejects(value=>{value.provider='Sophia';});
  const index=packet.sources[0];assert.equal(isIndependentProviderIdentitySource(index,course,{asOf:checkedOn}),false,'The organization index cannot replace a course exhibit');
  const alias=clone(source),url=new URL(alias.url);url.searchParams.set('org','Sophia Learning LLC');alias.url=url.href;assert.equal(isIndependentProviderIdentitySource(alias,course,{asOf:checkedOn}),false);

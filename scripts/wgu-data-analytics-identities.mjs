@@ -6,6 +6,7 @@ import {createHash} from 'node:crypto';
 import {root,stringifyKit,isMain} from './pathway-factory/lib.mjs';
 import {run as checkSophiaBundle} from './build-wgu-sophia-identities.mjs';
 import {isIndependentProviderIdentitySource} from './pathway-quality.mjs';
+import {SOURCE_FRESHNESS_MS} from './source-freshness.mjs';
 export const identityPath='content/pathway-kits/wgu/reviews/data-analytics-provider-identities-2026-11-25.json';
 const read=async path=>JSON.parse(await readFile(resolve(root,path),'utf8'));
 const hash=text=>createHash('sha256').update(text).digest('hex');
@@ -36,7 +37,7 @@ export async function loadDataAnalyticsIdentities({asOf='2026-11-25'}={}){
   for(const course of [...bundle.courses,...packet.courses]){
     assert(course.sourceCreditStatus==='verified'&&course.sourceCredits>0&&course.sourceCreditSystem==='semester');
     if(course.recommendationStart)assert(course.recommendationStart<=asOf);if(course.recommendationEnd)assert(course.recommendationEnd>=asOf);
-    for(const id of course.identitySourceIds){const source=[...bundle.sources,...packet.sources].find(source=>source.id===id);assert(source);const checked=source.checked||source.checkedOn;assert(checked<=asOf&&Date.parse(asOf)-Date.parse(checked)<30*86400000,'Independent identity evidence needs a current review');}
+    for(const id of course.identitySourceIds){const source=[...bundle.sources,...packet.sources].find(source=>source.id===id);assert(source);const checked=source.checked||source.checkedOn;assert(checked<=asOf&&Date.parse(asOf)-Date.parse(checked)<SOURCE_FRESHNESS_MS,'Independent identity evidence needs a current review');}
     const reviewed=structuredClone(course);
     // An ACE index can establish a recommendation period while the actual
     // course exhibit/provider page establishes original credits. Retain every

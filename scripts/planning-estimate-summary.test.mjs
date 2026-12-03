@@ -28,7 +28,7 @@ test('missing provider charges remain an explicitly partial range, never a cheap
 test('wrong editions, stale or future active price sources, malformed dates and private records fail closed',()=>{
  const f=fixture(),initial=summarizePlanningEstimate(f);
  assert.equal(summarizePlanningEstimate({...f,model:{...f.model,catalog:'2099-2100'}}).available,false);
- for(const changedDate of ['2026-10-01','2026-12-01','2026-99-99']){
+ for(const changedDate of ['2026-08-01','2026-12-01','2026-99-99']){
   const rates=structuredClone(f.rates),source=rates.sources.find(source=>source.id===initial.sources[0].id);source.checkedOn=changedDate;
   assert.equal(summarizePlanningEstimate({...f,rates}).available,false,changedDate);
  }

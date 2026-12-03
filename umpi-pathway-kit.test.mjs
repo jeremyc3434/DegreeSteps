@@ -44,6 +44,6 @@ test('MAOL guards reject incorrect credit quantities, undergraduate policies and
 test('an unsupported current identity or stale active source cannot keep MAOL publication readiness',()=>{
   const quality=mutate=>{const model=clone(compiled().models[0]);mutate(model);return assessPathwayQuality({model,plan:Planner.generate(model,{providers:[],completed:[]}),asOf});};
   assert.equal(quality(model=>{delete model.catalogIdentity;}).publication.ready,false);
-  const stale=quality(model=>{model.sources.find(source=>source.id.includes('current-academic-map')).checkedOn='2026-10-01';});
+  const stale=quality(model=>{model.sources.find(source=>source.id.includes('current-academic-map')).checkedOn='2026-08-01';});
   assert.equal(stale.publication.ready,false);assert(stale.findings.some(finding=>finding.code==='source-review-due'));
 });

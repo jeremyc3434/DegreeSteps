@@ -46,7 +46,7 @@ test('unverified versions, units, scores, windows, offerings and source identiti
  for(const mutate of [
   r=>target(r).aceVersion=4,r=>target(r).sourceCredits=4,r=>target(r).sourceCreditSystem='quarter',r=>target(r).sourceUpper=true,r=>target(r).minScore=60,r=>target(r).activeOffering=false,r=>target(r).identityReviewId='unreviewed',r=>target(r).recommendationStart='2027-01-01',r=>target(r).recommendationEnd='2026-11-28',r=>target(r).recommendationEnd='2029-07-30',r=>target(r).providerCourseCode='COMM9999',r=>target(r).url='https://example.com/untrusted',r=>target(r).activeOfferingEvidence.sourceCheckedOn='2026-09-01',r=>target(r).identitySourceIds=['missing'],r=>{const id=target(r).identitySourceIds[0];r.sources.find(source=>source.id===id).url='https://www.liberty.edu/receiving-award/';},r=>r.studentCreditsAwarded=3,r=>r.courses.push(clone(target(r))),r=>r.courses=r.courses.filter(course=>course.code!=='SOPH-0024')
  ]){const changed=clone(review);mutate(changed);assert.throws(()=>reuse(changed),mutate.toString());}
- assert.throws(()=>reuseRetainedSophiaIdentities(review,captures,{asOf:'2027-01-01'}),'Stale source review cannot be refreshed merely by regenerating a cache.');
+ assert.throws(()=>reuseRetainedSophiaIdentities(review,captures,{asOf:'2027-03-01'}),'Stale source review cannot be refreshed merely by regenerating a cache.');
 });
 
 test('actual retained bodies and original HTTP metadata are required, including recomputed hash tampering',()=>{

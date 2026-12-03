@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {createHash} from 'node:crypto';
+import {SOURCE_FRESHNESS_MS} from './source-freshness.mjs';
 
 export const retainedSophiaPath='content/catalog/liberty-core-sophia-identities-reviewed-2026-11-24.json';
 export const retainedSophiaCodes=['SOPH-0009','SOPH-0024'];
@@ -46,7 +47,7 @@ export function reuseRetainedSophiaIdentities(review,captures,{asOf='2026-11-29'
   const courseURL=new URL(original.url);assert.equal(courseURL.protocol,'https:');assert.equal(courseURL.hostname,'www.sophia.org');assert(!courseURL.username&&!courseURL.password);
   assert.equal(courseURL.pathname,original.code==='SOPH-0024'?'/online-courses/english-and-communication/public-speaking/':'/online-courses/english-and-communication/visual-communications/');
   const active=original.activeOfferingEvidence;
-  const offeringSource=review.sources.find(source=>source.id===active.sourceId);assert(offeringSource&&original.activeOfferingSourceIds.includes(offeringSource.id));assert.equal(offeringSource.checked,active.sourceCheckedOn);assert(active.sourceCheckedOn<=asOf&&Date.parse(asOf)-Date.parse(active.sourceCheckedOn)<30*86400000);
+  const offeringSource=review.sources.find(source=>source.id===active.sourceId);assert(offeringSource&&original.activeOfferingSourceIds.includes(offeringSource.id));assert.equal(offeringSource.checked,active.sourceCheckedOn);assert(active.sourceCheckedOn<=asOf&&Date.parse(asOf)-Date.parse(active.sourceCheckedOn)<SOURCE_FRESHNESS_MS);
   const offeringURL=new URL(offeringSource.url);assert.equal(offeringURL.protocol,'https:');assert(offeringURL.hostname==='sophia.org'||offeringURL.hostname.endsWith('.sophia.org'));
   assert(safe(active.snapshotPath)&&captures[active.snapshotPath]);assert.equal(hash(captures[active.snapshotPath].body),active.snapshotSha256);assert.equal(review.inputFingerprints[active.snapshotPath],active.snapshotSha256);
   const offeringLine=captures[active.snapshotPath].body.split('\n')[active.physicalLineNumber-1];
@@ -56,7 +57,7 @@ export function reuseRetainedSophiaIdentities(review,captures,{asOf='2026-11-29'
   for(const id of needed){
    const source=review.sources.find(source=>source.id===id),capture=original.normalizedCaptures.find(capture=>capture.sourceId===id);assert(source&&capture&&safe(capture.capturePath)&&safe(capture.metadataPath));
    const saved=captures[capture.capturePath];assert(saved?.body&&saved.metadata);assert.equal(hash(saved.body),capture.sha256);assert(capture.capturePath.endsWith('/'+capture.sha256.slice(0,16)+'.txt'));assert.equal(capture.metadataPath,capture.capturePath.replace(/\.txt$/,'.json'));assert.equal(saved.metadata.sha256,capture.sha256);assert.equal(saved.metadata.status,200);assert.equal(saved.metadata.url,source.url);assert.deepEqual(saved.metadata,capture.captureMetadata,'Retain original retrieval metadata exactly.');
-   const url=new URL(source.url);assert.equal(url.protocol,'https:');assert(!url.username&&!url.password);assert.equal(source.provider,'Sophia');assert(source.checkedOn<=asOf&&Date.parse(asOf)-Date.parse(source.checkedOn)<30*86400000);
+   const url=new URL(source.url);assert.equal(url.protocol,'https:');assert(!url.username&&!url.password);assert.equal(source.provider,'Sophia');assert(source.checkedOn<=asOf&&Date.parse(asOf)-Date.parse(source.checkedOn)<SOURCE_FRESHNESS_MS);
    if(source.kind==='ace'){
     assert.equal(url.hostname,'www.acenet.edu');assert.equal(url.pathname,'/National-Guide/Pages/Course.aspx');assert.equal(url.searchParams.get('oid'),'76099b28-9016-e811-810f-5065f38bf0e1');
     assert(saved.body.includes(`ACE ID:\n${original.code}\nVersion:\n${original.aceVersion}\nOrganization's ID:\n${original.providerCourseCode}\n`));

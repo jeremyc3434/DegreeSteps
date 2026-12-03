@@ -43,7 +43,7 @@ test('fixed university-calculator awards stay distinct from issuer eligibility a
  o.calculatorAwardRange.low=3;r=buildProviderCoverageReport(input);u=r.providers.find(row=>row.id==='christian-leaders');assert.equal(u.receivingClaims.institutionSourceBound,0);
 });
 test('source binding, receiving award quantity, school and current source dates govern institutional claim counts',()=>{
- for(const change of [a=>a.sources[1].checkedOn='2026-10-26',a=>a.sources[1].checkedOn='2026-11-26',a=>a.requirements[0].options[0].mappingEvidence.credits=3,a=>a.requirements[0].options[0].mappingEvidence.schoolName='Different University',a=>a.requirements[0].options[0].mappingEvidence.sourceIds=[],a=>a.sources[1].roles=['provider-directory']]){
+ for(const change of [a=>a.sources[1].checkedOn='2026-08-26',a=>a.sources[1].checkedOn='2026-11-26',a=>a.requirements[0].options[0].mappingEvidence.credits=3,a=>a.requirements[0].options[0].mappingEvidence.schoolName='Different University',a=>a.requirements[0].options[0].mappingEvidence.sourceIds=[],a=>a.sources[1].roles=['provider-directory']]){
   const input=base(),a=model();change(a);input.models=[a];assert.equal(upi(buildProviderCoverageReport(input)).receivingClaims.institutionSourceBound,0);
  }
 });
@@ -59,7 +59,7 @@ test('ready alternatives differ from selected providers in a ready published rou
 });
 test('rates remain a separate current scoped indicator, never a complete price or academic approval',()=>{
  const input=base();input.rates={providers:[{provider:'UPI Study',amount:99,sourceIds:['price']}],sources:[{id:'price',url:'https://www.upistudy.com/pages/pricing',checkedOn:asOf}]};let u=upi(buildProviderCoverageReport(input));assert.equal(u.pricing.currentSourceBoundProviderRates,1);assert.equal(u.pricing.eligibleRateScopeRequired,true);assert.equal(u.pricing.completePriceGuaranteed,false);assert.equal(u.receivingClaims.total,0);
- input.rates.sources[0].checkedOn='2026-10-26';u=upi(buildProviderCoverageReport(input));assert.equal(u.pricing.currentSourceBoundProviderRates,0);
+ input.rates.sources[0].checkedOn='2026-08-26';u=upi(buildProviderCoverageReport(input));assert.equal(u.pricing.currentSourceBoundProviderRates,0);
 });
 test('assessment coverage uses the existing exact-code policy engine rather than directory prose',()=>{
  const input=base();input.courseCatalogs=[{courses:[course(),course({id:'other',code:'UPIS-0004'})]}];input.assessment={schemaVersion:1,sources:[{id:'exam',url:'https://www.upistudy.com/academic-integrity',title:'Assessment policy',checkedOn:asOf}],reviews:[{id:'upi-exam',provider:'UPI Study',scope:'provider-policy',courseCodes:['UPIS-0003'],status:'monitored',label:'Proctored final',detail:'Published current assessment policy.',sourceIds:['exam']}]};

@@ -11,7 +11,7 @@ test('data/plan-freshness.json exists as a valid freshness file so the page requ
   const file=await json('./dist/data/plan-freshness.json');
   assert.equal(file.kind,'plan-freshness');assert.equal(file.version,1);
   assert.match(file.generatedOn,/^\d{4}-\d{2}-\d{2}$/);
-  assert.equal(file.scheduledRecheckDays,30);
+  assert.equal(file.scheduledRecheckDays,90);
   assert(file.plans&&typeof file.plans==='object'&&!Array.isArray(file.plans));
   for(const [id,entry] of Object.entries(file.plans)){
     if(entry.status==='rechecking')assert.match(entry.since,/^\d{4}-\d{2}-\d{2}$/,id);

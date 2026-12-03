@@ -81,7 +81,7 @@ test('an incomplete, altered or out-of-scope disclosure falls back to a blocking
   assert(found.some(item=>item.code==='unresolved-research'&&item.blocking===true),id+': '+name);
   assert.equal(assess(m).publication.buildable,false,id+': '+name);
  }
- assert.equal(disclosedConflictProof(model(IDS[0]),model(IDS[0]).unresolved[0],{asOf:'2027-02-15'}),null,'a disclosure whose sources were last checked more than 30 days ago is not current');
+ assert.equal(disclosedConflictProof(model(IDS[0]),model(IDS[0]).unresolved[0],{asOf:'2027-06-01'}),null,'a disclosure whose sources were last checked more than 90 days ago is not current');
  assert.equal(disclosedConflictProof(model(IDS[0]),'plain text',{asOf}),null);
 });
 
