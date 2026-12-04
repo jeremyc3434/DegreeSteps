@@ -161,3 +161,24 @@ Static map images used in the header-photo slot when a school landing has no `ca
 - Sizes: 960×720, 780×585, 480×360, WebP
 - Caption on page: “Colorado Springs, CO · Main campus; programs are also online”
 - Why a map: no clearly licensed photo of the Colorado Technical University campus was found on Wikimedia Commons (search results are other institutions’ “CTU” or aircraft registrations).
+
+## byu-idaho-rexburg.webp
+- Subject: Flower gardens and a brick building on the BYU-Idaho campus, Rexburg, Idaho (2007)
+- Source: https://commons.wikimedia.org/wiki/File:BYU-Idaho,_Rexburg,_Idaho_(1132619717).jpg
+- Original: https://upload.wikimedia.org/wikipedia/commons/7/72/BYU-Idaho%2C_Rexburg%2C_Idaho_%281132619717%29.jpg
+- Author: Ken Lund, https://www.flickr.com/people/75683070@N00
+- License: CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/
+- Changes: Resized to 1200×900 (original 1280×960, already 4:3)
+- Checked: 2026-12-04
+
+## chamberlain-university-map.webp, chamberlain-university-map-780.webp, chamberlain-university-map-480.webp
+- Subject: Addison, Illinois, zoom 14, pin at Chamberlain University, 1221 North Swift Road (41.9499378, -88.0386069; OSM/Photon “Chamberlain University College of Nursing”)
+- Sizes: 960×720, 780×585, 480×360, WebP
+- Caption on page: “Addison, IL · Headquarters; RN to BSN coursework is online”
+- Why a map: no photo of Chamberlain University was found on Wikimedia Commons (results are the University of Birmingham’s Chamberlain Tower and people named Chamberlain).
+
+## american-intercontinental-university-map.webp, american-intercontinental-university-map-780.webp, american-intercontinental-university-map-480.webp
+- Subject: Chandler, Arizona, zoom 14, pin at American InterContinental University, 2200 East Germann Road (33.278792, -111.8041408; OSM/Photon)
+- Sizes: 960×720, 780×585, 480×360, WebP
+- Caption on page: “Chandler, AZ · Headquarters; programs are also online”
+- Why a map: the only Commons photos show a 2008 Houston facility that may no longer be in use, so the headquarters map is used instead.
