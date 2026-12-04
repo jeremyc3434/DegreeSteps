@@ -755,7 +755,7 @@ const searchContracts={
   "guides/organize-transcripts-and-credits/index.html": "13b315282fa75d940328ee014835b5268629b3db3806409f92980ee8bc96ef0f",
   "guides/transfer-credit-for-campus-degrees/index.html": "eee3f4a629418f4a7ef79df41afdb55fc573d136e691988081446a7fced4c909",
   "how-it-works/index.html": "edd7a9f2f104e5fb46c2eec11bb29455b9ee60f5fac3b037f69f012cd05f5a15",
-  "index.html": "996d3302b4e5d73097ee4168a29025df46ca3e470729ef15a095ee40be66e683",
+  "index.html": "a28017185601fec9b602bfef513e6efe04697271099301ff18aff4650ae180d5",
   "privacy/index.html": "71613ce8b934cf7cf999d2287d08675c59a3a3cde0866216ce8b4b3d7e5620c9",
   "programs.html": "6fba890a79854643b49e71b6c97c930a0602a9f8d7de5979342e3b54212328fc",
   "resources/index.html": "c95e1249b012561d5f5d3d29b088482ff635057576023e775ff65408553446ba",

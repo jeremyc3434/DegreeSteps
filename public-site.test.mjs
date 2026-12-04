@@ -43,7 +43,7 @@ test('the public homepage explains the product and offers a clear separate build
   assert.match(strip(home.html.match(/<h2 id="home-steps-title"[^>]*>([\s\S]*?)<\/h2>/i)?.[1]||''),/^Liberty University$/i,'The visual example identifies the actual receiving university');
   assert.match(strip(home.html),/Start with affordable courses\. Finish with a degree from your university\./,'The supporting sentence states the student outcome and course flexibility');
   const chapters=[...home.html.matchAll(/<section\b(?=[^>]*\bdata-home-step(?:\s|>))[^>]*>/gi)];
-  assert.deepEqual(chapters.map(chapter=>attr(chapter[0],'id')),['home-step-1','home-step-2','home-step-3'],'The journey has three ordered semantic chapters');
+  assert.deepEqual(chapters.map(chapter=>attr(chapter[0],'id')),['home-step-1','home-step-2'],'The journey has two ordered semantic chapters: the hero and how it works');
   for(const [chapter] of chapters){
     assert(!/\s(?:hidden|inert)(?:\s|=|>)/i.test(chapter),'Every chapter is available without a carousel interaction');
     assert.notEqual(attr(chapter,'aria-hidden'),'true','Every chapter remains exposed to assistive technology');

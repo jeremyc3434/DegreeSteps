@@ -3,6 +3,7 @@ import {readFile, writeFile, mkdir, rm} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import assert from 'node:assert/strict';
 import {renderHome,buildHomeExample,buildHomeEstimate} from './home-content.mjs';
+import {buildHomeSchoolCards} from './home-rise.mjs';
 import {renderStudentJourney,renderCreditMix,renderSchoolPlanCards,renderProviderFacts,providerIntroduction,renderArticleStart} from './student-public-experience.mjs';
 import {renderProviderResearchFacts} from './provider-research-facts.mjs';
 import {createRequire} from 'node:module';
@@ -92,7 +93,7 @@ const SiteHeader=createRequire(import.meta.url)('../dist/site-header.js');
 function header(current,path='') {
   const id=path.startsWith('/rankings/')?'rankings':path.startsWith('/research/')?'research':current==='plans'||path.startsWith('/degree-plans/')?'degrees':path.startsWith('/transfer/')?'transfer':'';
   // Doctoral programs are not in the plan builder, so their pages point the header action at the doctorate comparison.
-  const action=path.startsWith('/doctorates/')?'<a class="ds-btn ds-btn-primary nav-cta" href="/rankings/?level=doctorate">Compare doctorates</a>':'<a class="ds-btn ds-btn-primary nav-cta" href="/start.html">Build my plan</a>';
+  const action=path.startsWith('/doctorates/')?'<a class="ds-btn ds-btn-primary nav-cta" href="/rankings/?level=doctorate">Compare doctorates</a>':path==='/'?'<a class="ds-btn ds-btn-primary nav-cta" href="/start.html">Find my fastest path</a>':'<a class="ds-btn ds-btn-primary nav-cta" href="/start.html">Build my plan</a>';
   return SiteHeader.html({surface:'public',publicResearch:true,publicRankings:true,current:id,className:'public-header',actions:action});
 }
 function footer() {
@@ -180,7 +181,7 @@ const faq = [
 ];
 const faqMarkup = items => '<div class="faq-list">'+items.map(([q,a,link])=>'<details><summary>'+esc(q)+'</summary><p>'+esc(a)+(link?' <a href="'+esc(link[1])+'">'+esc(link[0])+'</a>':'')+'</p></details>').join('')+'</div>';
 
-await page({path:'/',title:'Finish your degree faster for less',description:'Explore affordable courses, potential transfer credits, and college options. Build a degree plan around your goals, time, and budget with DegreeSteps.',body:renderHome({cta,articleCard,guides,costSection:renderCostWidget(costData),example,estimate:homeEstimate}),schema:[{'@context':'https://schema.org','@type':'Organization',name:'DegreeSteps',url:origin+'/',description:'DegreeSteps helps students explore affordable courses, potential transfer credits, and flexible college plans.'},{'@context':'https://schema.org','@type':'WebSite',name:'DegreeSteps',url:origin+'/'}]});
+await page({path:'/',title:'Finish your degree faster for less',description:'Compare schools, lower-cost credit sources and scholarships, then build a degree plan around your goals, time and budget with DegreeSteps.',body:renderHome({cta,articleCard,guides,costSection:renderCostWidget(costData),example,estimate:homeEstimate,schoolCards:buildHomeSchoolCards({landings:schoolLandings,publicPlans})}),schema:[{'@context':'https://schema.org','@type':'Organization',name:'DegreeSteps',url:origin+'/',description:'DegreeSteps helps students explore affordable courses, potential transfer credits, and flexible college plans.'},{'@context':'https://schema.org','@type':'WebSite',name:'DegreeSteps',url:origin+'/'}]});
 
 // Transfer course directory: one page per outside course with a published receiving-school match in an openable plan.
 const transferCourses=await loadTransferCourses(dist,{publicPlans});
