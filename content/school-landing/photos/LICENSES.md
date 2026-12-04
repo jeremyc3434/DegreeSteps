@@ -122,3 +122,9 @@ Static map images used in the header-photo slot when a school landing has no `ca
 - Sizes: 960×720 (30,018 bytes), 780×585 (20,604 bytes), 480×360 (8,128 bytes), WebP
 - Caption on page: “Livingston, AL · Main campus; programs are also online”
 - Why a map: no clearly licensed photo of the University of West Alabama campus was found on Wikimedia Commons (the “Arches” photos there are the University of Western Australia).
+
+## eastern-university-map.webp, eastern-university-map-780.webp, eastern-university-map-480.webp
+- Subject: St. Davids, Pennsylvania, zoom 14, pin at the Eastern University campus (40.0505672, -75.3710933; OSM way 28023397, “Eastern College”, Wikidata Q5330550)
+- Sizes: 960×720 (52,290 bytes), 780×585 (30,904 bytes), 480×360 (10,802 bytes), WebP
+- Caption on page: “St. Davids, PA · Main campus; LifeFlex programs are online”
+- Why a map: no photo of the Eastern University (St. Davids, PA) campus was found on Wikimedia Commons; its Commons category holds only logos and a census document.
