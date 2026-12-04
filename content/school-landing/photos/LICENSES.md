@@ -58,6 +58,51 @@ Files here are copied into `dist/images/schools/` at public-site build time.
 - Checked: 2026-12-03
 - Confirmation: CSU Global’s transfer-students page lists the address as 555 17th St., Ste. 1000, Denver, CO 80202 (capture cdab3c57284c96c6, checked 2026-12-01). The photo shows the building entrance with the gold lettering “555 SEVENTEENTH STREET.”
 
+## winthrop-rock-hill.webp
+- Subject: The Hardin Family Garden at dusk, Winthrop University, Rock Hill, South Carolina
+- Source: https://commons.wikimedia.org/wiki/File:Hardin_Family_Garden_Winthrop_University.jpg
+- Original: https://upload.wikimedia.org/wikipedia/commons/b/bf/Hardin_Family_Garden_Winthrop_University.jpg
+- Author: Hashtag youre it, https://commons.wikimedia.org/wiki/User:Hashtag_youre_it
+- License: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+- Changes: Resized to 1200×900 (original was already 4:3)
+- Checked: 2026-12-04
+
+## st-cloud-state.webp
+- Subject: Lawrence Hall, a residence hall at St. Cloud State University, St. Cloud, Minnesota (June 2018)
+- Source: https://commons.wikimedia.org/wiki/File:St_Cloud_State_University%27s_Lawrence_Hall.jpg
+- Original: https://upload.wikimedia.org/wikipedia/commons/0/06/St_Cloud_State_University%27s_Lawrence_Hall.jpg
+- Author: Ryan Herrboldt
+- License: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+- Changes: Resized to 1200×900 (original was already 4:3)
+- Checked: 2026-12-04
+
+## william-paterson-wayne.webp
+- Subject: The University Commons (John Victor Machuga Student Center and Wayne Hall), William Paterson University, Wayne, New Jersey (2007)
+- Source: https://commons.wikimedia.org/wiki/File:UnivCommons.jpg
+- Original: https://upload.wikimedia.org/wikipedia/commons/f/f4/UnivCommons.jpg
+- Author: Rossrover, https://commons.wikimedia.org/wiki/User:Rossrover
+- License: CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/
+- Changes: Resized to 1200×900 (original was already 4:3)
+- Checked: 2026-12-04
+
+## umhb-belton.webp
+- Subject: Parker Academic Center, University of Mary Hardin-Baylor, Belton, Texas
+- Source: https://commons.wikimedia.org/wiki/File:Parker_Academic_Center,_Belton,_TX_IMG_5560.JPG
+- Original: https://upload.wikimedia.org/wikipedia/commons/b/b7/Parker_Academic_Center%2C_Belton%2C_TX_IMG_5560.JPG
+- Author: Billy Hathorn, https://commons.wikimedia.org/wiki/User:Billy Hathorn
+- License: CC BY-SA 3.0, https://creativecommons.org/licenses/by-sa/3.0/
+- Changes: Resized to 1200×900 (original was already 4:3)
+- Checked: 2026-12-04
+
+## westminster-salt-lake-city.webp
+- Subject: Converse Hall in spring, Westminster University (then Westminster College), Salt Lake City, Utah (April 2015)
+- Source: https://commons.wikimedia.org/wiki/File:Westminster_College_Salt_Lake_City_Utah.jpg
+- Original: https://upload.wikimedia.org/wikipedia/commons/6/63/Westminster_College_Salt_Lake_City_Utah.jpg
+- Author: Livelifelovesnow, https://commons.wikimedia.org/wiki/User:Livelifelovesnow
+- License: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+- Changes: Cropped from 16:9 to 4:3 and resized to 1200×900
+- Checked: 2026-12-04
+
 ## City-map fallback (schools with no licensed photo)
 
 Static map images used in the header-photo slot when a school landing has no `campusPhoto` but has a `cityMap` in `content/school-landing/<slug>.json`. A `campusPhoto` always takes precedence. Map data © OpenStreetMap contributors, https://www.openstreetmap.org/copyright (ODbL). The tiles are the standard OpenStreetMap raster style from tile.openstreetmap.org, fetched once (104 tiles, Dec 4, 2026) with an identifying User-Agent, stitched, desaturated and lightened, and given an orange (#C84A00) pin at the headquarters plus a city label. No live map, third-party request or API key is involved when the page loads.
@@ -71,3 +116,15 @@ Static map images used in the header-photo slot when a school landing has no `ca
 - Subject: western Albany, New York, zoom 14, pin at Excelsior University, 7 Columbia Circle (42.7053426, -73.8630317; OSM “Excelsior College”)
 - Sizes: 960×720 (47,196 bytes), 780×585 (32,994 bytes), 480×360 (12,410 bytes), WebP
 - Caption on page: “Headquarters, Albany, NY · Programs are online”
+
+## university-of-west-alabama-map.webp, university-of-west-alabama-map-780.webp, university-of-west-alabama-map-480.webp
+- Subject: Livingston, Alabama, zoom 14, pin at the University of West Alabama campus (32.5978108, -88.1872404; OSM way 571467759)
+- Sizes: 960×720 (30,018 bytes), 780×585 (20,604 bytes), 480×360 (8,128 bytes), WebP
+- Caption on page: “Livingston, AL · Main campus; programs are also online”
+- Why a map: no clearly licensed photo of the University of West Alabama campus was found on Wikimedia Commons (the “Arches” photos there are the University of Western Australia).
+
+## eastern-university-map.webp, eastern-university-map-780.webp, eastern-university-map-480.webp
+- Subject: St. Davids, Pennsylvania, zoom 14, pin at the Eastern University campus (40.0505672, -75.3710933; OSM way 28023397, “Eastern College”, Wikidata Q5330550)
+- Sizes: 960×720 (52,290 bytes), 780×585 (30,904 bytes), 480×360 (10,802 bytes), WebP
+- Caption on page: “St. Davids, PA · Main campus; LifeFlex programs are online”
+- Why a map: no photo of the Eastern University (St. Davids, PA) campus was found on Wikimedia Commons; its Commons category holds only logos and a census document.
