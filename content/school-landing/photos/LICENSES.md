@@ -47,3 +47,13 @@ Files here are copied into `dist/images/schools/` at public-site build time.
 - License: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
 - Changes: Cropped and resized to 1200×900
 - Checked: 2026-12-03
+
+## csu-global-denver.webp
+- Subject: Entrance of 555 Seventeenth Street, Denver, Colorado, the office building that houses Colorado State University Global’s headquarters (555 17th St., Suite 1000)
+- Source: https://commons.wikimedia.org/wiki/File:555-17th-st-denver.jpg
+- Original: https://upload.wikimedia.org/wikipedia/commons/a/a7/555-17th-st-denver.jpg
+- Author: Dtobias, https://commons.wikimedia.org/wiki/User:Dtobias
+- License: CC BY-SA 3.0, https://creativecommons.org/licenses/by-sa/3.0/
+- Changes: Resized to 1200×900 (original was already 4:3)
+- Checked: 2026-12-03
+- Confirmation: CSU Global’s transfer-students page lists the address as 555 17th St., Ste. 1000, Denver, CO 80202 (capture cdab3c57284c96c6, checked 2026-12-01). The photo shows the building entrance with the gold lettering “555 SEVENTEENTH STREET.”
