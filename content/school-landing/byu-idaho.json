@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "school": "Brigham Young University-Idaho",
+  "shortName": "BYU-Idaho",
+  "slug": "brigham-young-university-idaho",
+  "officialUrl": "https://www.byui.edu/financial-aid/tuition-expenses",
+  "seoTitle": "BYU-Idaho online degrees: tuition and transfer credit",
+  "description": "BYU-Idaho online degrees through BYU-Pathway: $89 per credit for Church members, $111 for others (2026–27), and at least 30 resident credits.",
+  "verdict": "A private university in Rexburg, Idaho, owned by The Church of Jesus Christ of Latter-day Saints, offering online certificates and degrees through BYU-Pathway Worldwide. Online domestic tuition for 2026–27 is $89 per credit for Church members and $111 per credit for non-members, and bachelor’s degrees require at least 30 credits taken directly from BYU-Idaho or Ensign College.",
+  "primaryAction": {
+    "label": "Build my plan at this school",
+    "href": "/portal.html?school=Brigham%20Young%20University-Idaho"
+  },
+  "actionNote": "Free to use. BYU-Idaho decides how your credit applies.",
+  "checkedOn": "2026-12-04",
+  "campusPhoto": {
+    "src": "/images/schools/byu-idaho-rexburg.webp",
+    "width": 1200,
+    "height": 900,
+    "campus": "Rexburg, Idaho campus",
+    "alt": "Flower gardens in front of a brick building on the BYU-Idaho campus in Rexburg, Idaho, with students walking on a plaza.",
+    "credit": {
+      "title": "BYU-Idaho, Rexburg, Idaho (1132619717).jpg",
+      "author": "Ken Lund",
+      "authorUrl": "https://www.flickr.com/people/75683070@N00",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:BYU-Idaho,_Rexburg,_Idaho_(1132619717).jpg",
+      "originalFile": "https://upload.wikimedia.org/wikipedia/commons/7/72/BYU-Idaho%2C_Rexburg%2C_Idaho_%281132619717%29.jpg",
+      "changes": "Resized",
+      "checkedOn": "2026-12-04"
+    }
+  },
+  "sources": [
+    {
+      "id": "usdoe-dapip",
+      "title": "U.S. Department of Education DAPIP: institutional accreditation records",
+      "url": "https://ope.ed.gov/dapip/#/download-data-files",
+      "checkedOn": "2026-11-30"
+    },
+    {
+      "id": "byui-tuition",
+      "title": "BYU-Idaho tuition and expenses, 2026–2027",
+      "url": "https://www.byui.edu/financial-aid/tuition-expenses",
+      "checkedOn": "2026-12-04"
+    },
+    {
+      "id": "byui-online",
+      "title": "BYU-Idaho online certificates and degrees (through BYU-Pathway Worldwide)",
+      "url": "https://www.byui.edu/online/",
+      "checkedOn": "2026-12-04"
+    },
+    {
+      "id": "byui-transfer",
+      "title": "BYU-Idaho transfer evaluation: my transfer credit (CLEP, AP, IB, military, religion credit)",
+      "url": "https://www.byui.edu/transfer-evaluation/my-credit-transfer",
+      "checkedOn": "2026-12-04"
+    },
+    {
+      "id": "byup-faq",
+      "title": "BYU-Pathway Worldwide help and FAQs: bachelor’s degree graduation requirements",
+      "url": "https://www.byupathway.edu/help-faqs",
+      "checkedOn": "2026-12-04"
+    }
+  ],
+  "facts": [
+    {
+      "label": "Accreditation",
+      "value": "NWCCU",
+      "note": "Northwest Commission on Colleges and Universities; reported active.",
+      "sourceIds": [
+        "usdoe-dapip"
+      ]
+    },
+    {
+      "label": "Study format",
+      "value": "Online through BYU-Pathway Worldwide",
+      "note": "BYU-Idaho online certificates and degrees are offered through BYU-Pathway Worldwide; campus programs are in Rexburg.",
+      "sourceIds": [
+        "byui-online"
+      ]
+    },
+    {
+      "label": "Tuition",
+      "value": "$89 per credit (Church members)",
+      "note": "Online domestic, 2026–27; $1,068 per semester for 12+ credits. Non-members: $111 per credit ($1,335 for 12+).",
+      "sourceIds": [
+        "byui-tuition"
+      ]
+    },
+    {
+      "label": "Residency requirement",
+      "value": "At least 30 resident credits",
+      "note": "Bachelor’s degrees require at least 30 credits directly from BYU-Idaho or Ensign College; test credits are not included.",
+      "sourceIds": [
+        "byup-faq"
+      ]
+    },
+    {
+      "label": "Transfer credit",
+      "value": "No overall cap published",
+      "note": "Transfer credit must come from an accredited institution with a C- or higher, and isn’t calculated into the BYU-Idaho GPA.",
+      "sourceIds": [
+        "byui-transfer"
+      ]
+    }
+  ],
+  "paths": {
+    "intro": "BYU-Idaho accepts transfer credit, CLEP, AP, IB and military credit under its published charts. BYU-Idaho decides each award.",
+    "sources": [
+      {
+        "name": "CLEP exams",
+        "count": "Credit as specified in BYU-Idaho’s CLEP chart",
+        "cost": "$97 exam fee, plus proctoring",
+        "condition": "Posted as CLEP credit with a pass grade; test credits don’t count toward resident credits.",
+        "href": "/credit-sources/clep/",
+        "sourceIds": [
+          "byui-transfer",
+          "byup-faq"
+        ]
+      },
+      {
+        "name": "College transfer credit",
+        "count": "From accredited institutions, C- or higher",
+        "condition": "Coursework older than 10 years may only be accepted as elective credit.",
+        "sourceIds": [
+          "byui-transfer"
+        ]
+      }
+    ],
+    "notListed": ""
+  },
+  "pros": [
+    {
+      "text": "$89 per credit online for Church members and $111 for non-members (2026–27).",
+      "sourceIds": [
+        "byui-tuition"
+      ]
+    },
+    {
+      "text": "Accepts CLEP, AP, IB and military credit under published charts.",
+      "sourceIds": [
+        "byui-transfer"
+      ]
+    }
+  ],
+  "cons": [
+    {
+      "text": "Bachelor’s degrees require at least 30 resident credits, and test credits don’t count toward them.",
+      "sourceIds": [
+        "byup-faq"
+      ]
+    },
+    {
+      "text": "Students must have a current ecclesiastical endorsement and be in good honor-code standing to graduate.",
+      "sourceIds": [
+        "byup-faq"
+      ]
+    },
+    {
+      "text": "Religion course requirements apply to all degree-seeking students.",
+      "sourceIds": [
+        "byui-transfer"
+      ]
+    }
+  ],
+  "bestFor": [
+    "Members of The Church of Jesus Christ of Latter-day Saints who want a very low-cost online degree.",
+    "Students who are comfortable with the honor code and religion requirements."
+  ],
+  "notFor": [
+    "Students who don’t want religion coursework or an ecclesiastical endorsement requirement."
+  ],
+  "faq": [
+    {
+      "question": "How much is BYU-Idaho online tuition?",
+      "answer": "BYU-Idaho’s 2026–27 tuition page lists online domestic tuition of $89 per credit ($1,068 for 12+ credits) for Church members and $111 per credit ($1,335 for 12+ credits) for non-members."
+    },
+    {
+      "question": "How many credits must I take at BYU-Idaho?",
+      "answer": "BYU-Pathway says bachelor’s degree students must complete at least 30 credits directly from BYU-Idaho or Ensign College, not counting test credits. BYU-Idaho does not publish a separate overall transfer cap on its transfer credit page."
+    },
+    {
+      "question": "Is BYU-Idaho regionally accredited?",
+      "answer": "Yes. The U.S. Department of Education’s DAPIP database reports Brigham Young University-Idaho as accredited by the Northwest Commission on Colleges and Universities (NWCCU)."
+    }
+  ],
+  "requestPlanHref": "/request-plan.html?school=Brigham%20Young%20University-Idaho"
+}
