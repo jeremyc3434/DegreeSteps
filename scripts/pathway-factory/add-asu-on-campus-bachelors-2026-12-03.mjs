@@ -46,12 +46,14 @@ const q={
  nrTuition:must(S.nr,'Non-Resident Undergraduate Tuition $1,488 $2,976 $4,464 $5,952 $7,440 $8,928 $10,416 $11,904 $13,392 $14,880 $16,368 $17,858'),
  surcharge:must(S.nr,'Tuition Surcharge 25 50 75 100 125 150 175 175 175 175 175 175'),
  fee2:must(S.nr,'Undergraduate College Fee 2 17 34 51 68 85 102 119 136 153 170 187 205'),
+ fee1:must(S.nr,'Undergraduate College Fee 1 0 0 0 0 0 0 0 0 0 0 0 0'),
  fee3:must(S.nr,'Undergraduate College Fee 3 62 124 186 248 310 372 434 496 558 620 682 745'),
  fee5:must(S.nr,'Undergraduate College Fee 5 91 182 273 364 455 546 637 728 819 910 1,001 1,095'),
  sif:must(S.nr,'Student-initiated Fee (4) 203 203 203 203 203 203 404 404 404 404 404 404'),
  atf:must(S.nr,'Advanced Technology Fee (6) 50 50 50 50 50 50 100 100 100 100 100 100'),
  feeYear:must(S.nr,'represent tuition and fees as currently approved for the 2026-2027 academic year.'),
  fee2includes:must(S.nr,'The College humanities and social sciences, New College sciences, CISA sciences, Public Service and Community Solutions, Global Futures and University College'),
+ fee1includes:must(S.nr,'Includes: Education, New College humanities and social sciences, CISA humanities and social sciences'),
  fee3includes:must(S.nr,'Health Solutions, Technology for Public Health'),
  fee5includes:must(S.nr,'Engineering (5) , Business, and Nursing and Health Innovation (5)'),
  allCampuses:must(S.nr,'Non-Resident Undergraduate Degree Program and Nondegree-seeking All Campuses'),
@@ -76,8 +78,8 @@ const PROGRAMS=[
   field:'business',fields:['business']},
  {online:'bs-psychology',slug:'bs-psychology-campus',page:S.psych,loc:q.locPsych,
   campus:'West Valley',titleSuffix:' (West Valley campus)',campusNote:'Official on-campus location is the West Valley campus (New College). This is the same plan code as the Online major (ASPGSBS), not the separate Polytechnic CISA psychology plan. This major is not offered at Tempe.',
-  feeTier:2,fee12:205,feeQuote:q.fee2,includes:q.fee2includes,feeLabel:'Undergraduate college fee (category 2, 12 or more credits)',
-  feeNote:'Category 2 is the official all-campus schedule for New College sciences, Public Service and Community Solutions, and related colleges. ASU’s bill uses the category for the student’s program.',
+  feeTier:1,fee12:0,feeQuote:q.fee1,includes:q.fee1includes,feeLabel:'Undergraduate college fee (category 1, 12 or more credits)',
+  feeNote:'Category 1 is the official all-campus schedule for New College humanities and social sciences, which includes the School of Social and Behavioral Sciences psychology programs; its college fee is $0. ASU’s bill uses the category for the student’s program.',
   field:'psychology',fields:['psychology','social-sciences']},
  {online:'bs-information-technology',slug:'bs-information-technology-campus',page:S.it,loc:q.locIt,
   campus:'Polytechnic',titleSuffix:' (Polytechnic campus)',campusNote:'Official on-campus location is the Polytechnic campus (The Polytechnic School, Ira A. Fulton Schools of Engineering). This major is not offered at Tempe.',
@@ -128,7 +130,7 @@ for(const p of PROGRAMS){
   sourceIds:[S.nr,S.res,S.wue,S.your,S.cost],sourceUrl:nrMeta.url,checkedOn:CHECKED,
   quotes:[q.nrTuition,q.surcharge,p.feeQuote,p.includes,q.sif,q.atf,q.feeYear,q.nrAnnual,q.resAnnual,q.resTuition,q.wueEnd,q.discount],
   notes:[
-   `Estimate for a nonresident student on the official fall 2026 all-campus schedule: $1,488 per credit, capped at $17,858 at 12 or more credits, plus a $175 tuition surcharge (7 or more credits), a $${p.fee12} undergraduate college fee at 12 or more credits (${online.modelFields.pricing.notes[0].includes('college fee for')?online.modelFields.pricing.notes[0].split('college fee for ')[1].split(',')[0]:'this college'}), a $404 student-initiated fee and a $100 Advanced Technology Fee (both at 7 or more credits). This planning estimate uses a 12-to-15 credit semester load, so those full-time amounts apply.`,
+   `Estimate for a nonresident student on the official fall 2026 all-campus schedule: $1,488 per credit, capped at $17,858 at 12 or more credits, plus a $175 tuition surcharge (7 or more credits), ${p.fee12?`a $${p.fee12} undergraduate college fee at 12 or more credits (${online.modelFields.pricing.notes[0].includes('college fee for')?online.modelFields.pricing.notes[0].split('college fee for ')[1].split(',')[0]:'this college'})`:`no undergraduate college fee (category ${p.feeTier}, $0, which covers New College humanities and social sciences)`}, a $404 student-initiated fee and a $100 Advanced Technology Fee (both at 7 or more credits). This planning estimate uses a 12-to-15 credit semester load, so those full-time amounts apply.`,
    'Arizona-resident on-campus base tuition is $870 per credit, capped at $6,089 at 7 or more credits ($12,177 for two full-time semesters). Resident college fees and the same surcharge and student fees apply at the resident schedule. Grants and scholarships are not applied.',
    'The Western Undergraduate Exchange (WUE) rate does not apply to students admitted for fall 2026 or later: ASU no longer participates in WUE beginning with fall 2026 admission. This estimate uses the official nonresident on-campus rate, not a WUE rate.',
    'First-year and sophomore students in the Polytechnic School and New College may receive a 10% tuition discount if they take all classes at the campus of their major. This estimate uses the standard all-campus schedule, because remaining university coursework after Universal Learner and exam credit may be at junior standing, and ASU’s bill decides.',
@@ -164,7 +166,7 @@ for(const p of PROGRAMS){
   pace:{min:6,max:18,defaultMin:12,defaultMax:15},termLabel:'semester',termMonths:4,sourceIds:[S.nr,S.wue,S.your],
   missing:[
    'Uses fall 2026 nonresident on-campus tuition for all metro Phoenix campuses: $1,488 per credit, capped at $17,858 at 12 or more credits. Arizona-resident on-campus tuition is $870 per credit, capped at $6,089 at 7 or more credits ($12,177 for two full-time semesters). Grants and scholarships are not applied.',
-   `Per-semester fees in this estimate assume 12 or more credits: $175 tuition surcharge, $${p.fee12} undergraduate college fee (category ${p.feeTier}), $404 student-initiated fee and $100 Advanced Technology Fee (total $${termFees}). At fewer than 12 credits the college fee is lower; at fewer than 7 credits the surcharge, student-initiated fee and Advanced Technology Fee are lower.`,
+   `Per-semester fees in this estimate assume 12 or more credits: $175 tuition surcharge, ${p.fee12?`$${p.fee12} undergraduate `:''}college fee (category ${p.feeTier}${p.fee12?'':', $0'}), $404 student-initiated fee and $100 Advanced Technology Fee (total $${termFees}). At fewer than 12 credits the college fee is lower; at fewer than 7 credits the surcharge, student-initiated fee and Advanced Technology Fee are lower.`,
    'WUE does not apply for students admitted fall 2026 or later (ASU no longer participates in WUE beginning with that term). The ASU Commitment Scholarship and other awards are not applied; transfer students are not eligible for the ASU Commitment Scholarship.',
    'First-year and sophomore students in the Polytechnic School and New College may receive a 10% tuition discount; this estimate uses the standard all-campus schedule. Textbooks are not included. Classes follow a semester calendar.']};
  const ei=rates.entries.findIndex(r=>r.id===entry.id);if(ei>=0)rates.entries[ei]=entry;else{const gi=rates.entries.findIndex(r=>/^phoenix-.*-graduate-/.test(r.id));if(gi>=0)rates.entries.splice(gi,0,entry);else rates.entries.push(entry);}
