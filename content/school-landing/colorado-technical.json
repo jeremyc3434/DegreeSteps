@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "school": "Colorado Technical University",
+  "shortName": "CTU",
+  "slug": "colorado-technical-university",
+  "officialUrl": "https://www.coloradotech.edu/admissions/transfer-students",
+  "seoTitle": "Colorado Technical University: transfer credit and cost",
+  "description": "Colorado Technical University online degrees: 5-week courses, at least 25% of undergraduate credits completed at CTU, and CTU Fast Track exams.",
+  "verdict": "A private for-profit university based in Colorado Springs, Colorado, with online programs on the quarter system. CTU requires students to complete at least 25% of an undergraduate program’s credit hours at CTU, and its own Fast Track exams can earn credit that does not transfer elsewhere.",
+  "primaryAction": {
+    "label": "Build my plan at this school",
+    "href": "/portal.html?school=Colorado%20Technical%20University"
+  },
+  "actionNote": "Free to use. CTU decides how your credit applies.",
+  "checkedOn": "2026-12-04",
+  "cityMap": {
+    "src": "/images/schools/colorado-technical-university-map.webp",
+    "srcset": "/images/schools/colorado-technical-university-map-480.webp 480w, /images/schools/colorado-technical-university-map-780.webp 780w, /images/schools/colorado-technical-university-map.webp 960w",
+    "sizes": "(max-width: 680px) calc(100vw - 40px), (max-width: 1280px) 38vw, 480px",
+    "width": 960,
+    "height": 720,
+    "alt": "Map of Colorado Springs, Colorado, with an orange pin at the Colorado Technical University campus on Garden of the Gods Road.",
+    "caption": "Colorado Springs, CO · Main campus; programs are also online",
+    "lat": 38.8953441,
+    "lon": -104.8571386,
+    "zoom": 14,
+    "address": "Colorado Technical University, 1575 Garden of the Gods Road, Colorado Springs, CO 80907"
+  },
+  "sources": [
+    {
+      "id": "usdoe-dapip",
+      "title": "U.S. Department of Education DAPIP: institutional accreditation records",
+      "url": "https://ope.ed.gov/dapip/#/download-data-files",
+      "checkedOn": "2026-11-30"
+    },
+    {
+      "id": "nces-ipeds-cost",
+      "title": "NCES IPEDS COST1_2024: tuition and required fees, 2024–25 (annual average for full-time out-of-state undergraduates)",
+      "url": "https://nces.ed.gov/ipeds/complete-data-files/COST1_2024.zip",
+      "checkedOn": "2026-11-30"
+    },
+    {
+      "id": "ctu-transfer",
+      "title": "Colorado Technical University: transfer students (maximum transfer credit)",
+      "url": "https://www.coloradotech.edu/admissions/transfer-students",
+      "checkedOn": "2026-12-01"
+    },
+    {
+      "id": "ctu-bsba",
+      "title": "Colorado Technical University: Bachelor of Science in Business Administration (program credits, course length)",
+      "url": "https://www.coloradotech.edu/degrees/bachelors/business-administration",
+      "checkedOn": "2026-12-04"
+    }
+  ],
+  "facts": [
+    {
+      "label": "Accreditation",
+      "value": "HLC",
+      "note": "Higher Learning Commission; reported active.",
+      "sourceIds": [
+        "usdoe-dapip"
+      ]
+    },
+    {
+      "label": "Study format",
+      "value": "Online or Colorado Springs, 5-week courses",
+      "note": "The BSBA is a 180-credit-hour (quarter) program offered online and at the Colorado campuses.",
+      "sourceIds": [
+        "ctu-bsba"
+      ]
+    },
+    {
+      "label": "Tuition benchmark (IPEDS)",
+      "value": "$12,750 per year",
+      "note": "Federal IPEDS 2024–25 annual average tuition and required fees for full-time out-of-state undergraduates. This is a sticker-price benchmark, not CTU’s per-credit online rate; check CTU’s tuition calculator for your program.",
+      "sourceIds": [
+        "nces-ipeds-cost"
+      ]
+    },
+    {
+      "label": "Residency requirement",
+      "value": "At least 25% of credits at CTU",
+      "note": "“A student must complete a minimum of 25% of the total credit hours for an undergraduate degree program at CTU.” Under established articulation agreements, up to 75% of required program credits may transfer.",
+      "sourceIds": [
+        "ctu-transfer"
+      ]
+    }
+  ],
+  "paths": {
+    "intro": "CTU evaluates transfer credit individually and offers its own Fast Track exams. CTU decides each award.",
+    "sources": [
+      {
+        "name": "College transfer credit",
+        "count": "Up to 75% of required program credits under established articulation agreements",
+        "condition": "Transfer credit is evaluated on an individual basis; not all credits are eligible to transfer.",
+        "sourceIds": [
+          "ctu-transfer",
+          "ctu-bsba"
+        ]
+      },
+      {
+        "name": "CTU Fast Track exams",
+        "count": "CTU says passing Fast Track exams can save up to 30% on time and tuition",
+        "condition": "“Fast Track program credits are non-transferable.” Not all programs are eligible.",
+        "sourceIds": [
+          "ctu-bsba",
+          "ctu-transfer"
+        ]
+      }
+    ],
+    "notListed": ""
+  },
+  "pros": [
+    {
+      "text": "5-week courses online or at the Colorado campuses.",
+      "sourceIds": [
+        "ctu-bsba"
+      ]
+    },
+    {
+      "text": "Up to 75% of required program credits can transfer under established articulation agreements.",
+      "sourceIds": [
+        "ctu-transfer"
+      ]
+    }
+  ],
+  "cons": [
+    {
+      "text": "At least 25% of undergraduate program credits must be completed at CTU.",
+      "sourceIds": [
+        "ctu-transfer"
+      ]
+    },
+    {
+      "text": "CTU Fast Track credits are non-transferable to other schools.",
+      "sourceIds": [
+        "ctu-bsba"
+      ]
+    },
+    {
+      "text": "CTU does not publish a simple per-credit undergraduate tuition rate on a page we could verify; the IPEDS figure above is a federal annual benchmark.",
+      "sourceIds": [
+        "nces-ipeds-cost"
+      ]
+    }
+  ],
+  "bestFor": [
+    "Students who can complete at least 25% of their undergraduate program at CTU.",
+    "Students who want short 5-week courses."
+  ],
+  "notFor": [
+    "Students who plan to move CTU Fast Track credit to another school."
+  ],
+  "faq": [
+    {
+      "question": "How many credits can I transfer to Colorado Technical University?",
+      "answer": "CTU’s transfer students page says a student must complete a minimum of 25% of the total credit hours for an undergraduate degree program at CTU. Under established articulation agreements, a maximum of 75% of required program credits is allowed."
+    },
+    {
+      "question": "How much is Colorado Technical University tuition?",
+      "answer": "We could not verify a published per-credit undergraduate rate on CTU’s website. The federal IPEDS 2024–25 benchmark is $12,750 per year in average tuition and required fees for full-time out-of-state undergraduates. Use CTU’s tuition calculator for a program-specific estimate."
+    },
+    {
+      "question": "Who accredits Colorado Technical University?",
+      "answer": "The U.S. Department of Education’s DAPIP database reports Colorado Technical University-Colorado Springs as accredited by the Higher Learning Commission (HLC)."
+    }
+  ],
+  "requestPlanHref": "/request-plan.html?school=Colorado%20Technical%20University"
+}

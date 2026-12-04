@@ -128,3 +128,36 @@ Static map images used in the header-photo slot when a school landing has no `ca
 - Sizes: 960×720 (52,290 bytes), 780×585 (30,904 bytes), 480×360 (10,802 bytes), WebP
 - Caption on page: “St. Davids, PA · Main campus; LifeFlex programs are online”
 - Why a map: no photo of the Eastern University (St. Davids, PA) campus was found on Wikimedia Commons; its Commons category holds only logos and a census document.
+
+## dallas-college-richland-garland.webp
+- Subject: The curved glass entrance of the Richland College Garland Campus, Garland, Texas (now part of Dallas College)
+- Source: https://commons.wikimedia.org/wiki/File:Garland_July_2015_25_(Richland_College_Garland_Campus).jpg
+- Original: https://upload.wikimedia.org/wikipedia/commons/9/90/Garland_July_2015_25_%28Richland_College_Garland_Campus%29.jpg
+- Author: Michael Barera, https://commons.wikimedia.org/wiki/User:Michael_Barera
+- License: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+- Changes: Cropped to 4:3 and resized to 1200×900 (original 6000×4000)
+- Checked: 2026-12-04
+
+## indiana-wesleyan-indianapolis.webp
+- Subject: Indiana Wesleyan University regional education center, 3777 Priority Way area, Indianapolis, Indiana
+- Source: https://commons.wikimedia.org/wiki/File:Indy_North.jpg
+- Original: https://upload.wikimedia.org/wikipedia/commons/c/c4/Indy_North.jpg
+- Author: Cameron Davis (Flickr, released to Commons with permission)
+- License: CC BY 2.5, https://creativecommons.org/licenses/by/2.5/
+- Changes: Cropped to 4:3 and resized to 1200×900 (original 6720×4480)
+- Checked: 2026-12-04
+
+## empire-state-saratoga-springs.webp
+- Subject: Empire State College (now Empire State University) building, West Ave., Saratoga Springs, New York, 2014
+- Source: https://commons.wikimedia.org/wiki/File:Empire_State_College,_West_Ave.,_Saratoga_Springs_NY_(15132832702).jpg
+- Original: https://upload.wikimedia.org/wikipedia/commons/2/2c/Empire_State_College%2C_West_Ave.%2C_Saratoga_Springs_NY_%2815132832702%29.jpg
+- Author: Peter from USA, https://www.flickr.com/people/80340800@N05
+- License: CC BY 2.0, https://creativecommons.org/licenses/by/2.0/
+- Changes: Cropped to 4:3 and resized to 1200×900 (original 3600×2400)
+- Note: the building sign shows the former name “Empire State College” (renamed Empire State University in 2023).
+
+## colorado-technical-university-map.webp, colorado-technical-university-map-780.webp, colorado-technical-university-map-480.webp
+- Subject: Colorado Springs, Colorado, zoom 14, pin at Colorado Technical University, 1575 Garden of the Gods Road (38.8953441, -104.8571386; OSM/Photon “Colorado Technicial University - Colorado Springs”, West Garden of the Gods Road)
+- Sizes: 960×720, 780×585, 480×360, WebP
+- Caption on page: “Colorado Springs, CO · Main campus; programs are also online”
+- Why a map: no clearly licensed photo of the Colorado Technical University campus was found on Wikimedia Commons (search results are other institutions’ “CTU” or aircraft registrations).
