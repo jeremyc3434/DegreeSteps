@@ -17,7 +17,7 @@ const CAMPUS={
   'bs-health-care-administration-policy-campus':'Downtown Phoenix'};
 const FEE={
   'ba-business-administration-campus':1774,
-  'bs-psychology-campus':884,
+  'bs-psychology-campus':679, // category 1 college fee ($0): New College humanities and social sciences
   'bs-information-technology-campus':1774,
   'bs-criminology-criminal-justice-campus':884,
   'bs-health-care-administration-policy-campus':1424};

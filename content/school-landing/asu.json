@@ -108,6 +108,12 @@
       "title": "ASU California Center: tuition and financial aid",
       "url": "https://california.asu.edu/degree-programs/tuition-and-financial-aid",
       "checkedOn": "2026-12-03"
+    },
+    {
+      "id": "asu-campus-resident-tuition",
+      "title": "ASU Academic Catalog: Fall 2026 resident undergraduate degree program tuition and fees (all campuses)",
+      "url": "https://catalog.asu.edu/tuitionandfees/fall26undergraddegreeprogallcampusresident",
+      "checkedOn": "2026-12-03"
     }
   ],
   "facts": [
@@ -131,10 +137,12 @@
     {
       "label": "Tuition",
       "value": "Online: $580 per credit",
-      "note": "Fall 2026 non-resident ASU Online rate, before fees. On campus, non-resident tuition is capped at $17,858 per semester at 12 or more credits.",
+      "note": "Fall 2026 non-resident ASU Online rate, before fees. On campus, non-resident tuition is capped at $17,858 per semester at 12 or more credits. Arizona-resident on-campus tuition is $870 per credit, capped at $6,089 per semester at 7 or more credits. WUE no longer applies to students admitted for fall 2026 or later; students admitted under WUE in spring 2026 or earlier keep the WUE rate if they stay continuously enrolled.",
       "sourceIds": [
         "asu-online-tuition",
-        "asu-campus-tuition"
+        "asu-campus-tuition",
+        "asu-campus-resident-tuition",
+        "asu-wue"
       ]
     },
     {
@@ -443,6 +451,14 @@
     {
       "question": "Is ASU regionally accredited?",
       "answer": "Yes. U.S. Department of Education accreditation data lists the Higher Learning Commission (HLC) as the institutional accreditor for ASU Campus Immersion and ASU Digital Immersion."
+    },
+    {
+      "question": "Does ASU still offer WUE tuition?",
+      "answer": "Not for new students. ASU says that beginning with students admitted for fall 2026, it no longer participates in the Western Undergraduate Exchange (WUE). Students admitted under WUE in spring 2026 or earlier keep the WUE rate while they stay continuously enrolled and meet renewal rules. Arizona residents pay the resident on-campus rate, $870 per credit, capped at $6,089 per semester at 7 or more credits.",
+      "sourceIds": [
+        "asu-wue",
+        "asu-campus-resident-tuition"
+      ]
     }
   ]
 }

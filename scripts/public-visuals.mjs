@@ -51,7 +51,7 @@ export const orgLogos=Object.freeze({
 export function orgLogo(name){const entry=orgLogos[name];return entry&&entry.logo==='on'&&entry.logoFile?entry.logoFile:'';}
 
 /** A text monogram (name plate), never a reproduction of a school's logo unless its switch is on. */
-const knownMarks={'Western Governors University':'WGU','Liberty University':'LU','Thomas Edison State University':'TESU','University of Maine at Presque Isle':'UMPI','Grand Canyon University':'GCU','Southern New Hampshire University':'SNHU'};
+const knownMarks={'Western Governors University':'WGU','Liberty University':'LU','Thomas Edison State University':'TESU','University of Maine at Presque Isle':'UMPI','Grand Canyon University':'GCU','Southern New Hampshire University':'SNHU','East Texas A&M University':'ETAMU'};
 export function schoolMark(name){return knownMarks[name]||String(name||'').split(/\s+/).filter(word=>/^[A-Z]/.test(word)).map(word=>word[0]).join('').slice(0,4)||'U';}
 export function schoolMarkHTML(name,className='ds-school-mark'){const file=orgLogo(name);if(file)return '<span class="'+className+' ds-logo-tile is-logo" aria-hidden="true"><img src="'+esc(file)+'" alt="" loading="lazy" decoding="async"></span>';const mark=schoolMark(name);return '<span class="'+className+' ds-logo-tile'+(mark.length>3?' is-long':'')+'" aria-hidden="true">'+esc(mark)+'</span>';}
 
