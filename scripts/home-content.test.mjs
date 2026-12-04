@@ -66,13 +66,13 @@ test('the homepage has one clear route focal point, connected course steps and n
  assert.equal(textOnly(hero.match(/<h2 id="home-steps-title"[^>]*>([\s\S]*?)<\/h2>/)?.[1]||''),example.school);assert.match(hero,/class="home-outside-focus"/);assert.match(hero,/credits through lower-cost courses/);
  assert.match(html,/<form class="home-search-form" action="\/start.html" method="get"/);assert.match(html,/href="\/start.html\?step=quiz"/);assert.equal((html.match(/class="home-search-chip"/g)||[]).length,5);
  const chapters=[...hero.matchAll(/<section\b[^>]*\bid="(home-step-\d+)"[^>]*\bdata-home-step\b[^>]*>/g)];
- assert.deepEqual(chapters.map(row=>row[1]),['home-step-1','home-step-2','home-step-3']);
- for(const [index,title] of ['Find your degree','Choose your courses','Take your next step'].entries()){
+ assert.deepEqual(chapters.map(row=>row[1]),['home-step-1','home-step-2']);
+ for(const [index,title] of ['Find your degree','Choose your courses'].entries()){
   assert(chapters[index][0].includes('data-step-title="'+title+'"'));
   assert(!/\b(?:hidden|inert|aria-hidden)\b/.test(chapters[index][0]),'Every server-rendered chapter is available');
  }
- assert.match(hero,/<h2 id="home-step-title-2">More ways to earn credit\.<\/h2>/);
- assert.match(textOnly(hero.match(/<h2 id="home-step-title-3">([\s\S]*?)<\/h2>/)?.[1]||''),/^Your route, made clear\.$/);
+ assert.match(hero,/<h2 id="home-step-title-2">From credit sources to your degree<\/h2>/);
+
  assert.doesNotMatch(hero,/data-home-step-(?:viewport|track|back|next|controls|status)\b/);
  assert.doesNotMatch(hero,/role="(?:progressbar|tablist)"|aria-roledescription="(?:carousel|slide)"/);
  assert.match(hero,/Example degree plan/);assert.match(hero,/role="img"[^>]+83 credits[\s\S]+37 credits[\s\S]+120 degree credits/);
@@ -80,10 +80,10 @@ test('the homepage has one clear route focal point, connected course steps and n
  for(const row of example.displayRows){assert(hero.includes(row.code));assert(hero.includes(row.title.replace(/&/g,'&amp;')));}
  const first=hero.slice(hero.indexOf('id="home-step-1"'),hero.indexOf('id="home-step-2"'));
  assert.match(first,/href="\/start.html"/);assert.match(first,/href="\/start.html\?step=quiz"/);assert.match(first,/href="\/import-courses.html"/);assert.match(first,/No transcript needed/);
- assert.match(hero,/See the plan/);assert.match(hero,/Sign in when you’re ready to save/);
- assert(hero.includes('href="'+example.planUrl.replace(/&/g,'&amp;')+'">Start a plan for this degree<'));
- assert.match(hero,/See the full starting plan/);assert.match(hero,/Choose your courses when you build your own plan\. This example isn’t saved\./);
- assert.match(first,/href="\/start.html">Build my plan/);assert.match(first,/home-journey-actions[\s\S]*href="\/start.html\?step=quiz">Help me choose/);assert.match(first,/href="\/import-courses.html">Use my courses/);assert.doesNotMatch(hero,/class="home-journey-actionbar"/,'the page never overlays a second sticky conversion action');
+ assert.match(hero,/See the plan/);
+
+ assert.match(hero,/See the full starting plan/);
+ assert.match(first,/href="\/start.html">Find my fastest path/);assert.match(first,/home-journey-actions[\s\S]*href="\/start.html\?step=quiz">Help me choose/);assert.match(first,/href="\/import-courses.html">Use my courses/);assert.doesNotMatch(hero,/class="home-journey-actionbar"/,'the page never overlays a second sticky conversion action');
  assert.equal((hero.match(/data-home-course-choice/g)||[]).length,1);
  assert.equal((html.match(/data-home-route-example\b/g)||[]).length,1);assert.equal((html.match(/id="home-route-example-data"/g)||[]).length,1);
  assert.equal(routeData(html).personalCreditsAwarded,0);

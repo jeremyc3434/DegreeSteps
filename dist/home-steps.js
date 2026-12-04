@@ -68,3 +68,16 @@
     }catch{stop();}
   }
 }());
+
+/* Rise stage 2: the hero credit marks follow the collapsed course-choice control (83 or 80 outside credits). */
+(function () {
+  'use strict';
+  if(typeof document.querySelector!=='function')return;
+  const select=document.querySelector('[data-home-route-example] [data-home-course-choice]');
+  const dataNode=document.getElementById('home-route-example-data');
+  const marks=[...document.querySelectorAll('[data-rise-mark]')];
+  if(!select||!dataNode||!marks.length)return;
+  let data;try{data=JSON.parse(dataNode.textContent);}catch{return;}
+  const sync=()=>{const choice=data.choices?.[select.value];if(!choice||!Number.isFinite(choice.outside))return;marks.forEach((mark,index)=>{mark.classList.toggle('o',index<choice.outside);mark.classList.toggle('u',index>=choice.outside);});};
+  select.addEventListener('change',sync);
+}());
