@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "school": "South College",
+  "shortName": "South College",
+  "slug": "south-college",
+  "officialUrl": "https://www.south.edu/",
+  "seoTitle": "South College transfer credit and degree planning",
+  "description": "South College: transfer limit, competency-based online programs, the online DBA, pros and cons, and what to confirm before you transfer credit.",
+  "verdict": "A private university with campus and online programs, including competency-based options. South College limits transfer credit to 75% of a degree’s total hours, and its online DBA lists no transfer credit.",
+  "primaryAction": {
+    "label": "Build my plan at this school",
+    "href": "/portal.html?school=South%20College"
+  },
+  "actionNote": "Free to use. South College decides how your credit applies.",
+  "checkedOn": "2026-12-03",
+  "sources": [
+    {
+      "id": "sc-accred",
+      "title": "South College official accreditation statement",
+      "url": "https://www.south.edu/about/accreditations-and-approvals/",
+      "checkedOn": "2026-11-16"
+    },
+    {
+      "id": "sc-transfer",
+      "title": "South College transfer information",
+      "url": "https://www.south.edu/academics/transfer-information/",
+      "checkedOn": "2026-12-01"
+    },
+    {
+      "id": "sc-cbe",
+      "title": "South College self-paced competency-based programs",
+      "url": "https://www.south.edu/location/cbe-competency-based-education/",
+      "checkedOn": "2026-11-03"
+    },
+    {
+      "id": "sc-dba",
+      "title": "South College 2026–2028 Catalog: Business Administration, DBA",
+      "url": "https://catalog.south.edu/preview_program.php?catoid=8&poid=2195",
+      "checkedOn": "2026-12-01"
+    },
+    {
+      "id": "sc-tuition",
+      "title": "South College 2026–2028 Catalog: 2026–2027 tuition and fees",
+      "url": "https://catalog.south.edu/content.php?catoid=8&navoid=407",
+      "checkedOn": "2026-12-01"
+    },
+    {
+      "id": "sc-grad-transfer",
+      "title": "South College 2026–2028 Catalog: admissions and graduate transfer credit",
+      "url": "https://catalog.south.edu/content.php?catoid=8&navoid=416",
+      "checkedOn": "2026-12-01"
+    }
+  ],
+  "facts": [
+    {
+      "label": "Accreditation",
+      "value": "SACSCOC",
+      "note": "Southern Association of Colleges and Schools Commission on Colleges; reported active",
+      "sourceIds": [
+        "sc-accred"
+      ]
+    },
+    {
+      "label": "Study format",
+      "value": "Online and campus",
+      "note": "Some online programs are competency-based and self-paced, billed by six-month subscription.",
+      "sourceIds": [
+        "sc-cbe"
+      ]
+    },
+    {
+      "label": "Transfer credit cap",
+      "value": "Up to 75% of the degree’s total hours",
+      "note": "South College: “Acceptance of credits earned at other institutions is limited to 75% of the total hours required for the particular degree or certificate program.”",
+      "sourceIds": [
+        "sc-transfer"
+      ]
+    },
+    {
+      "label": "Online DBA tuition",
+      "value": "$7,000 per six-month term",
+      "note": "2026–27, plus a $695 technology fee each term. Program-specific.",
+      "sourceIds": [
+        "sc-tuition"
+      ]
+    }
+  ],
+  "pros": [
+    {
+      "text": "Transfer credit can cover up to 75% of a degree’s total hours.",
+      "sourceIds": [
+        "sc-transfer"
+      ]
+    },
+    {
+      "text": "Competency-based programs let you move on as soon as you show mastery, with a flat price per six-month term.",
+      "sourceIds": [
+        "sc-cbe",
+        "sc-dba"
+      ]
+    }
+  ],
+  "cons": [
+    {
+      "text": "The online DBA lists no transfer credit, so all 90 quarter credits are earned at South College.",
+      "sourceIds": [
+        "sc-dba",
+        "sc-grad-transfer"
+      ]
+    },
+    {
+      "text": "Competency-based courses are taken one at a time, and each must reach mastery before the next opens.",
+      "sourceIds": [
+        "sc-dba"
+      ]
+    },
+    {
+      "text": "Not all online programs are available in every state.",
+      "sourceIds": [
+        "sc-dba"
+      ]
+    }
+  ],
+  "bestFor": [
+    "Students with prior college credit toward an undergraduate degree.",
+    "Self-paced graduate students who can keep a steady pace."
+  ],
+  "notFor": [
+    "DBA students hoping to transfer in graduate credit.",
+    "Students who want several courses at once."
+  ],
+  "requestPlanHref": "/request-plan.html?school=South%20College"
+}

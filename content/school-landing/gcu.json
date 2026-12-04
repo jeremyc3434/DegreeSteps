@@ -1,0 +1,308 @@
+{
+  "schemaVersion": 1,
+  "school": "Grand Canyon University",
+  "shortName": "GCU",
+  "slug": "grand-canyon-university",
+  "officialUrl": "https://www.gcu.edu/",
+  "seoTitle": "Grand Canyon University transfer credit and scholarships",
+  "description": "Grand Canyon University (GCU): transfer limits, alternative-credit cap, campus scholarships, pros and cons, and the Sophia matches in GCU’s partner table.",
+  "verdict": "A Christian university in Phoenix with campus, online and evening study. GCU allows up to 90 transfer credits toward a bachelor’s degree, but alternative credit such as Sophia shares a 30-credit limit.",
+  "primaryAction": {
+    "label": "Build my plan at this school",
+    "href": "/portal.html?school=Grand%20Canyon%20University"
+  },
+  "actionNote": "Free to use. GCU decides how your credit applies.",
+  "checkedOn": "2026-12-03",
+  "campusPhoto": {
+    "src": "/images/schools/gcu-phoenix.webp",
+    "width": 1200,
+    "height": 900,
+    "campus": "Phoenix, Arizona campus",
+    "alt": "A courtyard between residence halls on the Grand Canyon University campus in Phoenix, with palm trees and lawns.",
+    "credit": {
+      "title": "Grand Canyon University Phoenix Campus - panoramio (36).jpg",
+      "author": "davidpinter",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Grand_Canyon_University_Phoenix_Campus_-_panoramio_(36).jpg",
+      "originalFile": "https://upload.wikimedia.org/wikipedia/commons/7/75/Grand_Canyon_University_Phoenix_Campus_-_panoramio_%2836%29.jpg",
+      "changes": "Cropped and resized",
+      "checkedOn": "2026-12-03"
+    }
+  },
+  "sources": [
+    {
+      "id": "usdoe-dapip",
+      "title": "U.S. Department of Education DAPIP: institutional accreditation records",
+      "url": "https://ope.ed.gov/dapip/#/download-data-files",
+      "checkedOn": "2026-11-30"
+    },
+    {
+      "id": "gcu-handbook",
+      "title": "GCU 2026–27 University Policy Handbook (v6): undergraduate transfer limits and graduation requirements",
+      "url": "https://www.gcu.edu/sites/default/files/media/documents/academics/handbook/2026-27/university-policy-handbook-fall-2026-v6.pdf",
+      "checkedOn": "2026-12-01"
+    },
+    {
+      "id": "gcu-sophia",
+      "title": "GCU–Sophia partner page: Sophia course matches",
+      "url": "https://gcu.sophia.org/",
+      "checkedOn": "2026-11-19"
+    },
+    {
+      "id": "gcu-fy",
+      "title": "GCU scholarships for high school students",
+      "url": "https://www.gcu.edu/financial-aid/scholarships-grants/high-school-students",
+      "checkedOn": "2026-12-03"
+    },
+    {
+      "id": "gcu-transfer",
+      "title": "GCU scholarships for transfer and gap year students",
+      "url": "https://www.gcu.edu/financial-aid/scholarships-grants/gap-and-transfer-students",
+      "checkedOn": "2026-12-03"
+    },
+    {
+      "id": "gcu-online",
+      "title": "GCU scholarships for online students",
+      "url": "https://www.gcu.edu/financial-aid/scholarships-grants/online",
+      "checkedOn": "2026-12-03"
+    }
+  ],
+  "facts": [
+    {
+      "label": "Accreditation",
+      "value": "HLC",
+      "note": "Higher Learning Commission; reported active",
+      "sourceIds": [
+        "usdoe-dapip"
+      ]
+    },
+    {
+      "label": "Study format",
+      "value": "Campus, online and evening",
+      "note": "Main campus in Phoenix, Arizona",
+      "sourceIds": [
+        "gcu-online"
+      ]
+    },
+    {
+      "label": "Transfer credit cap",
+      "value": "Up to 90 of 120 credits",
+      "note": "No more than 84 of those credits can be lower-division.",
+      "sourceIds": [
+        "gcu-handbook"
+      ]
+    },
+    {
+      "label": "Residency requirement",
+      "value": "30 credits at GCU",
+      "note": "At least 30 GCU credits for a bachelor’s degree.",
+      "sourceIds": [
+        "gcu-handbook"
+      ]
+    }
+  ],
+  "paths": {
+    "intro": "GCU has a named Sophia partner table. Alternative credit from all sources combined is capped at 30 credits.",
+    "sources": [
+      {
+        "name": "Sophia",
+        "count": "22 Sophia courses with a published partner-table match",
+        "cost": "$99 per month membership",
+        "condition": "A 3-credit Sophia course can cover the content of a 4-credit GCU course; the credit difference stays in the degree.",
+        "href": "/credit-sources/sophia/",
+        "sourceIds": [
+          "gcu-sophia",
+          "gcu-handbook"
+        ]
+      }
+    ],
+    "notListed": "GCU accepts transcripts only from the original college issuer, not from third-party transcript services."
+  },
+  "scholarships": {
+    "intro": "GCU’s GPA scholarships are for traditional on-campus students. GCU Online lists program and promotional discounts instead.",
+    "items": [
+      {
+        "name": "GCU academic scholarships",
+        "amount": "$2,000–$8,250 per year",
+        "amountNote": "By GPA, 2027–28 Early Decision. The same page’s FAQ lists the lowest tier at $1,000.",
+        "who": "Traditional main-campus undergraduates starting the fall after high school.",
+        "how": "Automatic after the application and transcripts",
+        "sourceIds": [
+          "gcu-fy"
+        ]
+      },
+      {
+        "name": "GCU transfer and gap-year scholarships",
+        "amount": "$2,250–$6,250 per year",
+        "amountNote": "By high school or transfer GPA, 2027–28.",
+        "who": "Traditional on-campus undergraduates who transfer or delayed college after high school.",
+        "how": "Evaluated from transcripts",
+        "sourceIds": [
+          "gcu-transfer"
+        ]
+      },
+      {
+        "name": "GCU Online undergraduate scholarships",
+        "amount": "5%–32% off tuition",
+        "amountNote": "Depends on program and start month. No published GPA grid for online students.",
+        "who": "New online undergraduates, including nursing, psychology and teacher licensure programs.",
+        "how": "Check eligibility on GCU’s online scholarships page",
+        "sourceIds": [
+          "gcu-online"
+        ]
+      }
+    ],
+    "details": [
+      {
+        "heading": "GCU academic scholarships, 2027–28 (per year, first-year campus)",
+        "columns": [
+          "Level",
+          "GPA or test score",
+          "Per year"
+        ],
+        "rows": [
+          [
+            "Chancellor",
+            "4.0 unweighted",
+            "$8,250"
+          ],
+          [
+            "Chancellor – IB",
+            "IB Diploma",
+            "$7,250"
+          ],
+          [
+            "President",
+            "3.9+ or ACT 31 / SAT 1410 / CLT 101",
+            "$7,000"
+          ],
+          [
+            "Provost",
+            "3.7–3.89 or ACT 27 / SAT 1295 / CLT 91",
+            "$6,000"
+          ],
+          [
+            "Dean",
+            "3.3–3.69 or ACT 22 / SAT 1130 / CLT 75",
+            "$5,000"
+          ],
+          [
+            "Faculty",
+            "3.0–3.29 or ACT 19 / SAT 1000 / CLT 60",
+            "$4,000"
+          ],
+          [
+            "Antelope",
+            "2.8–2.99",
+            "$2,000"
+          ]
+        ],
+        "note": "GCU’s page has a conflict: the table lists Antelope at $2,000 per year, while the FAQ says $1,000. Confirm with GCU.",
+        "sourceIds": [
+          "gcu-fy"
+        ]
+      },
+      {
+        "heading": "GCU transfer and gap-year scholarships, 2027–28 (per year, campus)",
+        "columns": [
+          "Level",
+          "High school GPA",
+          "Transfer GPA",
+          "Per year"
+        ],
+        "rows": [
+          [
+            "Indirect President",
+            "3.9+",
+            "3.75+",
+            "$6,250"
+          ],
+          [
+            "Indirect Provost",
+            "3.7–3.89",
+            "3.5–3.74",
+            "$5,250"
+          ],
+          [
+            "Indirect Dean",
+            "3.5–3.69",
+            "3.25–3.49",
+            "$3,250"
+          ],
+          [
+            "Indirect Faculty",
+            "3.0–3.49",
+            "2.75–3.24 (6–24 credits) / 2.25–3.24 (25+)",
+            "$2,250"
+          ]
+        ],
+        "sourceIds": [
+          "gcu-transfer"
+        ]
+      }
+    ]
+  },
+  "pros": [
+    {
+      "text": "Up to 90 transfer credits can count toward a 120-credit bachelor’s degree.",
+      "sourceIds": [
+        "gcu-handbook"
+      ]
+    },
+    {
+      "text": "GCU has a Sophia partner table with published course matches.",
+      "sourceIds": [
+        "gcu-sophia"
+      ]
+    },
+    {
+      "text": "GPA scholarships are available for first-year and transfer campus students.",
+      "sourceIds": [
+        "gcu-fy",
+        "gcu-transfer"
+      ]
+    }
+  ],
+  "cons": [
+    {
+      "text": "Alternative credit, including Sophia, ACE, NCCRS and exams, is limited to 30 credits combined.",
+      "sourceIds": [
+        "gcu-handbook"
+      ]
+    },
+    {
+      "text": "A 3-credit outside course can cover the content of a 4-credit GCU course, but only 3 credits count.",
+      "sourceIds": [
+        "gcu-sophia",
+        "gcu-handbook"
+      ]
+    },
+    {
+      "text": "The GPA scholarships are for traditional on-campus students, not GCU Online.",
+      "sourceIds": [
+        "gcu-fy",
+        "gcu-online"
+      ]
+    }
+  ],
+  "bestFor": [
+    "Campus students with a strong GPA who may qualify for a merit scholarship.",
+    "Students who want a campus experience and can bring college credit."
+  ],
+  "notFor": [
+    "Students planning to earn most of a degree through Sophia or other alternative credit.",
+    "Online students looking for a GPA-based scholarship."
+  ],
+  "requestPlanHref": "/request-plan.html?school=Grand%20Canyon%20University",
+  "faq": [
+    {
+      "question": "How many transfer credits does GCU accept?",
+      "answer": "GCU allows a maximum of 90 transfer credits toward a bachelor’s degree, with no more than 84 lower-division credits. Alternative credit options combined are limited to 30 credits. At least 30 credits must be taken at GCU."
+    },
+    {
+      "question": "Does GCU accept Sophia credit?",
+      "answer": "GCU has a Sophia partner table that lists Sophia course matches. Sophia credit counts within GCU’s 30-credit limit for combined alternative credit, and GCU reviews each student’s transcript."
+    }
+  ]
+}
