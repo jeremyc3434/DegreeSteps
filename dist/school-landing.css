@@ -19,6 +19,8 @@
 .school-landing .sl-hero-photo img{display:block;width:100%;height:auto;aspect-ratio:4 / 3;object-fit:cover;border-radius:var(--tok-radius-lg,12px);background:var(--tok-border-soft,#e3e9f1)}
 .school-landing .sl-hero-credit{margin:var(--tok-space-2,8px) 0 0;font-size:.75rem;line-height:1.4;color:var(--sl-muted)}
 .school-landing .sl-hero-credit a{color:var(--sl-muted);text-decoration:underline;text-underline-offset:2px}
+/* City-map fallback: the OpenStreetMap credit stays on one line when the caption wraps. */
+.school-landing .sl-hero-map-credit{white-space:nowrap}
 
 /* Key facts strip */
 .school-landing .sl-facts{border-top:1px solid var(--sl-line);border-bottom:1px solid var(--sl-line);padding-block:var(--tok-space-6,24px)}
