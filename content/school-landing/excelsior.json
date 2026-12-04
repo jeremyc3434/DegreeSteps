@@ -1,0 +1,232 @@
+{
+  "schemaVersion": 1,
+  "school": "Excelsior University",
+  "shortName": "Excelsior",
+  "slug": "excelsior-university",
+  "officialUrl": "https://www.excelsior.edu/",
+  "seoTitle": "Excelsior University: transfer credit and tuition",
+  "description": "Excelsior University: transfer up to 113 credits, $510 per credit or a $3,200 fixed-rate trimester for the BS in Business, Sophia, Study.com and StraighterLine guides, pros and cons.",
+  "verdict": "An online, MSCHE-accredited university built for transfer. Some bachelor’s programs accept up to 113 of 120 credits, and the BS in Business offers a $3,200 all-inclusive trimester.",
+  "primaryAction": {
+    "label": "Build my plan at this school",
+    "href": "/portal.html?school=Excelsior%20University"
+  },
+  "actionNote": "Free to use. Excelsior decides how your credit applies.",
+  "checkedOn": "2026-12-03",
+  "sources": [
+    {
+      "id": "exc-tuition",
+      "title": "Excelsior undergraduate tuition and fees",
+      "url": "https://www.excelsior.edu/costs-and-financing/undergraduate/",
+      "checkedOn": "2026-11-20"
+    },
+    {
+      "id": "exc-bsb",
+      "title": "Excelsior BS in Business program page",
+      "url": "https://www.excelsior.edu/program/bachelor-of-science-in-business/",
+      "checkedOn": "2026-11-20"
+    },
+    {
+      "id": "exc-catalog",
+      "title": "Excelsior University Academic Catalog, November 2026",
+      "url": "https://www.excelsior.edu/wp-content/uploads/2026/11/Excelsior_University_Academic_Catalog_November_2026.pdf",
+      "checkedOn": "2026-11-20"
+    },
+    {
+      "id": "exc-sources-policy",
+      "title": "Excelsior transfer credit sources policy",
+      "url": "https://www.excelsior.edu/policy/transfer-credit-sources/",
+      "checkedOn": "2026-11-20"
+    },
+    {
+      "id": "exc-sophia",
+      "title": "Excelsior–Sophia course equivalency guide (March 2025)",
+      "url": "https://www.excelsior.edu/wp-content/uploads/2018/01/Sophia_Excelsior-University-Course-Equivalency-03_2025.pdf",
+      "checkedOn": "2026-11-20"
+    },
+    {
+      "id": "exc-studycom",
+      "title": "Excelsior–Study.com course equivalency guide (December 2024)",
+      "url": "https://www.excelsior.edu/wp-content/uploads/2018/01/Study.com-Course-Equivalency-12_2024.pdf",
+      "checkedOn": "2026-11-20"
+    },
+    {
+      "id": "exc-sl",
+      "title": "Excelsior–StraighterLine course equivalency guide (December 2024)",
+      "url": "https://www.excelsior.edu/wp-content/uploads/2018/01/Straighterline-Course-Equivalency-12_2024.pdf",
+      "checkedOn": "2026-11-20"
+    },
+    {
+      "id": "dapip",
+      "title": "U.S. Department of Education DAPIP accreditation data",
+      "url": "https://ope.ed.gov/dapip/#/institution-profile/132709",
+      "checkedOn": "2026-11-30"
+    }
+  ],
+  "facts": [
+    {
+      "label": "Accreditation",
+      "value": "MSCHE",
+      "note": "Middle States Commission on Higher Education; reported active",
+      "sourceIds": [
+        "dapip",
+        "exc-catalog"
+      ]
+    },
+    {
+      "label": "Study format",
+      "value": "Online, courses start every 8 weeks",
+      "note": "The BS in Business fixed rate is charged per trimester",
+      "sourceIds": [
+        "exc-bsb"
+      ]
+    },
+    {
+      "label": "Tuition",
+      "value": "$510 per credit",
+      "note": "Plus $40 academic services and $28 technology fees per credit and a $125 graduation fee",
+      "sourceIds": [
+        "exc-tuition"
+      ]
+    },
+    {
+      "label": "Fixed-rate option",
+      "value": "$3,200 per trimester",
+      "note": "BS in Business only, for eligible students; includes tuition, course materials and fees",
+      "sourceIds": [
+        "exc-tuition",
+        "exc-bsb"
+      ]
+    },
+    {
+      "label": "Transfer credit cap",
+      "value": "Up to 113 of 120 credits",
+      "note": "In reviewed bachelor’s programs such as the BS in Business",
+      "sourceIds": [
+        "exc-bsb"
+      ]
+    }
+  ],
+  "paths": {
+    "intro": "Excelsior publishes its own course-equivalency guides for Sophia, Study.com and StraighterLine.",
+    "sources": [
+      {
+        "name": "Sophia",
+        "count": "School-published equivalency guide",
+        "cost": "$99 per month membership",
+        "condition": "Partnership students admitted after December 31, 2024 take at least 15 credits at Excelsior.",
+        "href": "/credit-sources/sophia/",
+        "sourceIds": [
+          "exc-sophia"
+        ]
+      },
+      {
+        "name": "Study.com",
+        "count": "School-published equivalency guide",
+        "cost": "Study.com membership",
+        "href": "/credit-sources/study-com/",
+        "sourceIds": [
+          "exc-studycom"
+        ]
+      },
+      {
+        "name": "StraighterLine",
+        "count": "School-published equivalency guide",
+        "cost": "$99 per month plus course charges",
+        "href": "/credit-sources/straighterline/",
+        "sourceIds": [
+          "exc-sl"
+        ]
+      }
+    ],
+    "notListed": ""
+  },
+  "pros": [
+    {
+      "text": "Up to 113 of 120 credits can transfer into reviewed bachelor’s programs.",
+      "sourceIds": [
+        "exc-bsb"
+      ]
+    },
+    {
+      "text": "The BS in Business fixed rate ($3,200 per trimester) covers tuition, materials and fees, so finishing more courses per trimester costs no more.",
+      "sourceIds": [
+        "exc-tuition"
+      ]
+    },
+    {
+      "text": "Excelsior publishes its own equivalency guides for Sophia, Study.com and StraighterLine.",
+      "sourceIds": [
+        "exc-sophia",
+        "exc-studycom",
+        "exc-sl"
+      ]
+    },
+    {
+      "text": "ACE- and NCCRS-evaluated credit can be considered.",
+      "sourceIds": [
+        "exc-sources-policy"
+      ]
+    }
+  ],
+  "cons": [
+    {
+      "text": "Per-credit tuition ($510 plus $68 in per-credit fees) is high if you take many courses at Excelsior.",
+      "sourceIds": [
+        "exc-tuition"
+      ]
+    },
+    {
+      "text": "Credit evaluated after admission costs a $300 service fee.",
+      "sourceIds": [
+        "exc-tuition"
+      ]
+    },
+    {
+      "text": "Partnership students admitted after December 31, 2024 must take at least 15 credits at Excelsior.",
+      "sourceIds": [
+        "exc-sophia"
+      ]
+    }
+  ],
+  "bestFor": [
+    "Students with lots of prior credit who want to transfer almost all of it.",
+    "Business students who can move fast enough to use the fixed-rate trimester."
+  ],
+  "notFor": [
+    "Students who plan to take most of their degree at the school on per-credit tuition.",
+    "Students who want an on-campus experience."
+  ],
+  "programs": {
+    "intro": "Our researched Excelsior plans use per-credit tuition. They need Excelsior’s confirmation before you rely on them.",
+    "status": "Needs school confirmation",
+    "items": [
+      {
+        "title": "BS in Business",
+        "online": "excelsior-bs-business-no-concentration"
+      },
+      {
+        "title": "BS in Psychology",
+        "online": "excelsior-bs-psychology"
+      },
+      {
+        "title": "BS in Liberal Arts",
+        "online": "excelsior-bs-liberal-arts-no-concentration"
+      },
+      {
+        "title": "BS in Criminal Justice",
+        "online": "excelsior-bs-criminal-justice-no-concentration"
+      }
+    ]
+  },
+  "faq": [
+    {
+      "question": "How many credits can I transfer to Excelsior?",
+      "answer": "Excelsior’s BS in Business page says up to 113 of 120 credits. Partnership students admitted after December 31, 2024 must take at least 15 credits at Excelsior."
+    },
+    {
+      "question": "Is the $3,200 fixed rate cheaper than per-credit tuition?",
+      "answer": "It depends on your pace. At $510 per credit plus $68 in fees, two 3-credit courses cost $3,468, so the $3,200 trimester rate is cheaper for anyone taking two or more courses in a trimester. It applies only to the BS in Business, for eligible students. That comparison is our arithmetic from Excelsior’s prices."
+    }
+  ]
+}

@@ -1,0 +1,324 @@
+{
+  "kind": "pathway-kit-school",
+  "version": 1,
+  "id": "claremont-lincoln",
+  "name": "Claremont Lincoln University",
+  "creditSystem": "semester",
+  "checkedOn": "2026-12-03",
+  "sources": [
+    {
+      "id": "claremont-lincoln-sophia-partner-page",
+      "title": "Sophia partner page: Sophia courses that transfer to Claremont Lincoln University",
+      "url": "https://clu.sophia.org/",
+      "checked": "2026-12-03",
+      "capture": "content/source-captures/550d24ea03bb1c1d.txt",
+      "tableSha256": "615093f67a2020dcdc70e318ee0c0b19dde5860caca195a3e99abf97a0277420",
+      "kind": "provider",
+      "publisher": "Sophia Learning",
+      "evidenceType": "provider-published-equivalency",
+      "roles": [
+        "transfer-equivalency"
+      ],
+      "scope": "Provider-published course matches for Claremont Lincoln University; Claremont Lincoln University confirms transfer credit when it evaluates the transcript."
+    },
+    {
+      "id": "wgu-sophia-business-current",
+      "title": "Sophia WGU business current partnership table and March2026 change notice",
+      "url": "https://wgucollegeofbusiness.sophia.org/",
+      "checked": "2026-11-15",
+      "kind": "provider",
+      "provider": "Sophia",
+      "roles": [
+        "provider-identity",
+        "current-offering"
+      ],
+      "sourceContentHash": "sha256:87fc671a0924d31dad7305692d59cc3d68b61791e692a7fcc11f99c879e224f6",
+      "reviewedFact": "Only exact Sophia ACE identities, original source quantities and active offerings are reused. WGU receiving awards are not inherited.",
+      "copiedFor": "clu-plan-review-2026-12-03:provider-identity",
+      "copiedFrom": "liberty/school.json"
+    },
+    {
+      "id": "sophia-soph-0086-current-offer",
+      "kind": "provider",
+      "title": "Sophia current Operations Management offering and source semester credits",
+      "url": "https://www.sophia.org/online-courses/business/operations-management/",
+      "checkedOn": "2026-11-17",
+      "retrieval": "full-public-course-page-opened",
+      "copiedFor": "clu-plan-review-2026-12-03:provider-identity",
+      "copiedFrom": "liberty/school.json"
+    },
+    {
+      "id": "sophia-soph-0086-current-offer-syllabus",
+      "kind": "provider",
+      "title": "Current syllabus linked by Sophia Operations Management course page",
+      "url": "https://cdn2.sophia.org/spcc_courses/283/syllabus_pdf/5845534b35f4ff8e1b521c0dbee6143d.pdf",
+      "checkedOn": "2026-11-17",
+      "retrieval": "Current provider-linked public PDF captured by root and read from local text extraction; independently checked code/ACE ID/3 semester hours.",
+      "sha256": "d3b6aea422fdd0414cd0b93b34fcf8dea4f7786148f8b843c11ade7a8186e55f",
+      "copiedFor": "clu-plan-review-2026-12-03:provider-identity",
+      "copiedFrom": "liberty/school.json"
+    },
+    {
+      "id": "sophia-soph-0033-current-offer",
+      "kind": "provider",
+      "title": "Sophia current Principles of Finance offering and source semester credits",
+      "url": "https://www.sophia.org/online-courses/business/principles-of-finance/",
+      "checkedOn": "2026-11-17",
+      "retrieval": "full-public-course-page-opened",
+      "checked": "2026-11-17",
+      "roles": [
+        "provider-identity"
+      ],
+      "provider": "Sophia",
+      "courseCodes": [
+        "SOPH-0033",
+        "BUSI1015"
+      ],
+      "copiedFor": "clu-plan-review-2026-12-03:provider-identity",
+      "copiedFrom": "wgu/school.json"
+    },
+    {
+      "id": "sophia-soph-0033-current-offer-syllabus",
+      "kind": "provider",
+      "title": "Current syllabus linked by Sophia Principles of Finance course page",
+      "url": "https://cdn2.sophia.org/spcc_courses/347/syllabus_pdf/4d60798f81f5bbbfd5d9f3eea0205ac9.pdf",
+      "checkedOn": "2026-11-17",
+      "retrieval": "Current provider-linked public PDF captured by root and read from local text extraction; independently checked code/ACE ID/3 semester hours.",
+      "sha256": "65ce55c2e74c5f2da1050652641913788cabe640f3deda2aec8a79ce0b7ce617",
+      "checked": "2026-11-17",
+      "roles": [
+        "provider-identity"
+      ],
+      "provider": "Sophia",
+      "courseCodes": [
+        "SOPH-0033",
+        "BUSI1015"
+      ],
+      "copiedFor": "clu-plan-review-2026-12-03:provider-identity",
+      "copiedFrom": "wgu/school.json"
+    },
+    {
+      "id": "clu-catalog-2026-27",
+      "title": "Claremont Lincoln University 2026-2027 Student Catalog",
+      "url": "https://claremontlincoln.edu/wp-content/uploads/2026/07/149347368_2026-2027_student_catalog.pdf",
+      "capture": "content/source-captures/bfb4157d87f42127.txt",
+      "kind": "university",
+      "roles": [
+        "curriculum",
+        "policy",
+        "accreditation"
+      ],
+      "checked": "2026-12-03",
+      "edition": "CLU 2026-2027 Student Catalog (PDF), accessed 2026-12-03",
+      "recheckBy": "2027-03-03",
+      "documentSha256": "bfb4157d87f4212704aa10cf5b25cd86e26a789526d9d90a136693d7a73b9aa0",
+      "documentHashBasis": "sha256 of the captured page text"
+    },
+    {
+      "id": "clu-cbcm-2026",
+      "title": "Claremont Lincoln University: Course-Based Cost Model (CBCM) FAQ",
+      "url": "https://claremontlincoln.edu/cbcm/",
+      "capture": "content/source-captures/50c4946d6e710947.txt",
+      "kind": "university",
+      "roles": [
+        "pricing",
+        "policy"
+      ],
+      "checked": "2026-12-03",
+      "edition": "CLU web page, accessed 2026-12-03",
+      "recheckBy": "2027-03-03",
+      "documentSha256": "50c4946d6e71094751aab3a5b9b46899d011d1bd99bd140f1fc1188654933447",
+      "documentHashBasis": "sha256 of the captured page text"
+    },
+    {
+      "id": "clu-tuition-financial-aid-2026",
+      "title": "Claremont Lincoln University: Tuition and financial aid",
+      "url": "https://claremontlincoln.edu/tuition_financial-aid/",
+      "capture": "content/source-captures/52267922fb46ce14.txt",
+      "kind": "university",
+      "roles": [
+        "pricing"
+      ],
+      "checked": "2026-12-03",
+      "edition": "CLU web page, accessed 2026-12-03",
+      "recheckBy": "2027-03-03",
+      "documentSha256": "52267922fb46ce14277eb1312c651a7b71d8d151a6321ab7fe991f185be55f6c",
+      "documentHashBasis": "sha256 of the captured page text"
+    },
+    {
+      "id": "clu-transfer-credit-policies",
+      "title": "Claremont Lincoln University: Transfer credit policies",
+      "url": "https://claremontlincoln.edu/transfer-credit-policies/",
+      "capture": "content/source-captures/8233b820a4bb7e69.txt",
+      "kind": "university",
+      "roles": [
+        "policy"
+      ],
+      "checked": "2026-12-03",
+      "edition": "CLU web page, accessed 2026-12-03",
+      "recheckBy": "2027-03-03",
+      "documentSha256": "8233b820a4bb7e69921332118d9d08a4f2184e5f496fe2940cfe1d972b345876",
+      "documentHashBasis": "sha256 of the captured page text"
+    },
+    {
+      "id": "clu-prior-learning-assessment",
+      "title": "Claremont Lincoln University: Prior learning assessment",
+      "url": "https://claremontlincoln.edu/prior-learning-assessment/",
+      "capture": "content/source-captures/bdc4475adbeff7b9.txt",
+      "kind": "university",
+      "roles": [
+        "policy",
+        "program-page"
+      ],
+      "checked": "2026-12-03",
+      "edition": "CLU web page, accessed 2026-12-03",
+      "recheckBy": "2027-03-03",
+      "documentSha256": "bdc4475adbeff7b9af8c8d20b1006b9cadbe04a9df1aea58182fda21104a3e15",
+      "documentHashBasis": "sha256 of the captured page text"
+    },
+    {
+      "id": "clu-admissions-requirements",
+      "title": "Claremont Lincoln University: Admissions requirements",
+      "url": "https://claremontlincoln.edu/admissions-requirements/",
+      "capture": "content/source-captures/da543a10ce0b0d53.txt",
+      "kind": "university",
+      "roles": [
+        "policy"
+      ],
+      "checked": "2026-12-03",
+      "edition": "CLU web page, accessed 2026-12-03",
+      "recheckBy": "2027-03-03",
+      "documentSha256": "da543a10ce0b0d533811a9dcc70f6edc0f84c8e522a34b5d9e18b2d3057e9c15",
+      "documentHashBasis": "sha256 of the captured page text"
+    },
+    {
+      "id": "clu-admissions-overview",
+      "title": "Claremont Lincoln University: Admissions",
+      "url": "https://claremontlincoln.edu/admissions/",
+      "capture": "content/source-captures/694eb77d3b5aedd6.txt",
+      "kind": "university",
+      "roles": [
+        "program-page"
+      ],
+      "checked": "2026-12-03",
+      "edition": "CLU web page, accessed 2026-12-03",
+      "recheckBy": "2027-03-03",
+      "documentSha256": "694eb77d3b5aedd6b894bb359ded5d0329c0b4b200cc75e28fe87ded885b2df7",
+      "documentHashBasis": "sha256 of the captured page text"
+    },
+    {
+      "id": "clu-program-bol",
+      "title": "Claremont Lincoln University: Bachelor of Arts in Organizational Leadership",
+      "url": "https://claremontlincoln.edu/programs/bachelor-organizational-leadership/",
+      "capture": "content/source-captures/ca8661176749039b.txt",
+      "kind": "university",
+      "roles": [
+        "program-page"
+      ],
+      "checked": "2026-12-03",
+      "edition": "CLU web page, accessed 2026-12-03",
+      "recheckBy": "2027-03-03",
+      "documentSha256": "ca8661176749039b2db8403afd2ecb63fb22bcd824dd7c486acb6fba3ace3b1e",
+      "documentHashBasis": "sha256 of the captured page text"
+    },
+    {
+      "id": "clu-scholarships",
+      "title": "Claremont Lincoln University: Scholarships",
+      "url": "https://claremontlincoln.edu/scholarships/",
+      "capture": "content/source-captures/445a27368b1b39c1.txt",
+      "kind": "university",
+      "roles": [
+        "pricing"
+      ],
+      "checked": "2026-12-03",
+      "edition": "CLU web page, accessed 2026-12-03",
+      "recheckBy": "2027-03-03",
+      "documentSha256": "445a27368b1b39c10b732c37936f4b92275a6bb1a30d3c3436f6f95840085bf9",
+      "documentHashBasis": "sha256 of the captured page text"
+    },
+    {
+      "id": "wscuc-clu-profile",
+      "title": "WSCUC institution profile: Claremont Lincoln University",
+      "url": "https://www.wscuc.org/institutions/claremont-lincoln-university/",
+      "capture": "content/source-captures/1efcca3ef622feed.txt",
+      "kind": "accreditor",
+      "roles": [
+        "accreditation"
+      ],
+      "checked": "2026-12-03",
+      "edition": "WSCUC directory (web), accessed 2026-12-03",
+      "recheckBy": "2027-03-03",
+      "documentSha256": "1efcca3ef622feedd69a4f3869014013df553a7177a3a0d844a9028de143c8fb",
+      "documentHashBasis": "sha256 of the captured page text"
+    }
+  ],
+  "programDefaults": {
+    "format": "Online",
+    "modalities": [
+      "online"
+    ],
+    "paceModel": "course-term"
+  },
+  "publish": {
+    "path": "content/curricula/claremont-lincoln.json"
+  },
+  "programOrder": [
+    "ba-organizational-leadership-management"
+  ],
+  "policies": {
+    "oneAwardPerSourceCourse": {
+      "value": true,
+      "sourceIds": [
+        "clu-catalog-2026-27"
+      ],
+      "quotes": [
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "The course work does not duplicate, overlap, or regress previous work"
+        }
+      ],
+      "basis": "A Sophia course may be listed under several requirements, but one completion supplies its credits once: CLU does not accept duplicated coursework."
+    },
+    "transferMaxCredits": {
+      "value": 90,
+      "creditSystem": "semester",
+      "sourceIds": [
+        "clu-catalog-2026-27"
+      ],
+      "quotes": [
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "The maximum transfer limit from a combination of all sources is 90 semester credits."
+        }
+      ]
+    }
+  },
+  "routes": [
+    {
+      "id": "claremont-lincoln-ba-organizational-leadership-management",
+      "title": "B.A. in Organizational Leadership (Management concentration)",
+      "school": "Claremont Lincoln University",
+      "schoolId": "claremont-lincoln",
+      "level": "bachelor",
+      "modalities": [
+        "online"
+      ],
+      "field": "business",
+      "fields": [
+        "business"
+      ],
+      "goals": [
+        "any-degree",
+        "career-growth",
+        "finish-degree"
+      ],
+      "paceModel": "course-term",
+      "url": "https://claremontlincoln.edu/programs/bachelor-organizational-leadership/",
+      "sourceId": "clu-program-bol",
+      "degreeCredits": 120,
+      "creditUnit": "semester",
+      "status": "listed",
+      "checkedOn": "2026-12-03"
+    }
+  ]
+}

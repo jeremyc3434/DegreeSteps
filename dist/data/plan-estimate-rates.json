@@ -1868,6 +1868,18 @@
         "For nonresident students enrolled in an on-campus undergraduate degree program at ASU’s Downtown Phoenix, Polytechnic, Tempe or West Valley campus, base tuition will be $35,715.",
         "For Arizona residents enrolled in an on-campus undergraduate degree program at ASU’s Downtown Phoenix, Polytechnic, Tempe or West Valley campus, base tuition will be $12,177."
       ]
+    },
+    {
+      "id": "clu-cbcm-2026",
+      "title": "Claremont Lincoln University Course-Based Cost Model ($270 per course, $50 resource fee, $125 application fee)",
+      "url": "https://claremontlincoln.edu/cbcm/",
+      "checkedOn": "2026-12-03"
+    },
+    {
+      "id": "csu-global-tuition-cost-2026",
+      "title": "CSU Global tuition and costs ($385 per credit, $0 fees)",
+      "url": "https://csuglobal.edu/tuition-aid/tuition-cost",
+      "checkedOn": "2026-12-03"
     }
   ],
   "providers": [
@@ -6280,6 +6292,97 @@
         "Per-semester fees in this estimate assume 12 or more credits: $175 tuition surcharge, $745 undergraduate college fee (category 3), $404 student-initiated fee and $100 Advanced Technology Fee (total $1424). At fewer than 12 credits the college fee is lower; at fewer than 7 credits the surcharge, student-initiated fee and Advanced Technology Fee are lower.",
         "WUE does not apply for students admitted fall 2026 or later (ASU no longer participates in WUE beginning with that term). The ASU Commitment Scholarship and other awards are not applied; transfer students are not eligible for the ASU Commitment Scholarship.",
         "First-year and sophomore students in the Polytechnic School and New College may receive a 10% tuition discount; this estimate uses the standard all-campus schedule. Textbooks are not included. Classes follow a semester calendar."
+      ]
+    },
+    {
+      "id": "claremont-lincoln-cbcm-2026",
+      "modelIds": [
+        "curriculum-claremont-lincoln-ba-organizational-leadership-management"
+      ],
+      "school": "Claremont Lincoln University",
+      "modality": "online",
+      "creditSystem": "semester",
+      "degreeUnits": 120,
+      "catalogs": [
+        "2026-2027"
+      ],
+      "tuition": {
+        "type": "per-credit",
+        "rate": 90
+      },
+      "feesPerUnit": 16.67,
+      "feesPerTerm": 0,
+      "oneTimeFees": 125,
+      "feeBreakdown": [
+        {
+          "label": "Resource fee ($50 per 3-credit course)",
+          "amount": 16.67,
+          "frequency": "per-unit"
+        },
+        {
+          "label": "Undergraduate application fee",
+          "amount": 125,
+          "frequency": "one-time"
+        }
+      ],
+      "pace": {
+        "min": 3,
+        "max": 9,
+        "defaultMin": 6,
+        "defaultMax": 6
+      },
+      "termLabel": "8-week term",
+      "termMonths": 1.84615385,
+      "sourceIds": [
+        "clu-cbcm-2026"
+      ],
+      "missing": [
+        "CLU charges $270 per 3-credit course; the estimate shows that as $90 per credit, and the $50 per-course resource fee as about $16.67 per credit.",
+        "Textbooks (CLU estimates $100–$200 per course) are not included. Bachelor’s students under this cost model cannot add other institutional discounts.",
+        "Full-time is two courses (6 credits) per 8-week term; more needs an approved overload petition. CLU’s own completion claims differ (24 months, 13 months, 12 months)."
+      ]
+    },
+    {
+      "id": "csu-global-online-2026",
+      "modelIds": [
+        "curriculum-csu-global-bs-business-management"
+      ],
+      "school": "Colorado State University Global",
+      "modality": "online",
+      "creditSystem": "semester",
+      "degreeUnits": 120,
+      "catalogs": [
+        "Current program page, checked 2026-12-03"
+      ],
+      "tuition": {
+        "type": "per-credit",
+        "rate": 385
+      },
+      "feesPerUnit": 0,
+      "feesPerTerm": 0,
+      "oneTimeFees": 0,
+      "feeBreakdown": [
+        {
+          "label": "Fees (CSU Global lists $0)",
+          "amount": 0,
+          "frequency": "one-time"
+        }
+      ],
+      "pace": {
+        "min": 3,
+        "max": 9,
+        "defaultMin": 6,
+        "defaultMax": 6
+      },
+      "termLabel": "8-week course session",
+      "termMonths": 1.84615385,
+      "sourceIds": [
+        "csu-global-tuition-cost-2026"
+      ],
+      "missing": [
+        "Uses the $385 undergraduate rate; military and partner discounts are not applied.",
+        "Textbooks and course materials are not included.",
+        "Courses are 8 weeks with monthly starts; the default pace assumes two 3-credit courses per 8-week session."
       ]
     },
     {

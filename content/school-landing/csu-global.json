@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 1,
+  "school": "Colorado State University Global",
+  "shortName": "CSU Global",
+  "slug": "colorado-state-university-global",
+  "officialUrl": "https://csuglobal.edu/",
+  "seoTitle": "CSU Global transfer credit, cost and online degrees",
+  "description": "Colorado State University Global: $385 per credit with no fees, up to 90 transfer credits, 8-week online courses, Sophia and StraighterLine credit, pros and cons.",
+  "verdict": "A fully online, not-for-profit public university in the Colorado State University System. Tuition is $385 per credit with no fees, locked from your first class to your last, and up to 90 credits can transfer in.",
+  "primaryAction": {
+    "label": "Build my plan at this school",
+    "href": "/portal.html?school=Colorado%20State%20University%20Global"
+  },
+  "actionNote": "Free to use. CSU Global decides how your credit applies.",
+  "checkedOn": "2026-12-03",
+  "sources": [
+    {
+      "id": "csug-tuition",
+      "title": "CSU Global tuition and costs",
+      "url": "https://csuglobal.edu/tuition-aid/tuition-cost",
+      "checkedOn": "2026-12-03"
+    },
+    {
+      "id": "csug-transfer",
+      "title": "CSU Global transfer students",
+      "url": "https://csuglobal.edu/admissions/transfer-students",
+      "checkedOn": "2026-12-01"
+    },
+    {
+      "id": "csug-bm",
+      "title": "CSU Global B.S. in Business Management",
+      "url": "https://csuglobal.edu/academic-programs/undergraduate-degrees/bachelors-degree-business-management",
+      "checkedOn": "2026-12-03"
+    },
+    {
+      "id": "csug-ge",
+      "title": "CSU Global general education (gtPathways)",
+      "url": "https://csuglobal.edu/academic-programs/undergraduate-degrees/successreadyr-general-education",
+      "checkedOn": "2026-12-03"
+    },
+    {
+      "id": "csug-sophia",
+      "title": "Sophia partner page for CSU Global",
+      "url": "https://csuglobal.sophia.org/",
+      "checkedOn": "2026-11-23"
+    },
+    {
+      "id": "dapip",
+      "title": "U.S. Department of Education DAPIP accreditation data",
+      "url": "https://ope.ed.gov/dapip/#/institution-profile/219222",
+      "checkedOn": "2026-11-30"
+    }
+  ],
+  "facts": [
+    {
+      "label": "Accreditation",
+      "value": "Higher Learning Commission (HLC)",
+      "note": "Reported active",
+      "sourceIds": [
+        "dapip"
+      ]
+    },
+    {
+      "label": "Study format",
+      "value": "Online, 8-week courses",
+      "note": "Asynchronous, with start dates every month",
+      "sourceIds": [
+        "csug-bm"
+      ]
+    },
+    {
+      "label": "Tuition",
+      "value": "$385 per credit",
+      "note": "$0 fees. The rate stays the same from your first class to your last.",
+      "sourceIds": [
+        "csug-tuition"
+      ]
+    },
+    {
+      "label": "Transfer credit cap",
+      "value": "90 of 120 credits",
+      "note": "Up to 64 from community colleges and up to 60 from credit by exam or prior learning",
+      "sourceIds": [
+        "csug-transfer"
+      ]
+    },
+    {
+      "label": "Residency requirement",
+      "value": "30 credits at CSU Global",
+      "note": "Derived: 120 credits minus the 90-credit transfer cap",
+      "sourceIds": [
+        "csug-transfer"
+      ]
+    }
+  ],
+  "paths": {
+    "intro": "Sophia publishes course matches for CSU Global, and CSU Global accepts credit by exam and prior learning.",
+    "sources": [
+      {
+        "name": "Sophia",
+        "count": "58 courses on Sophia’s CSU Global page, 16 with a named course",
+        "cost": "$99 per month membership",
+        "condition": "Sophia, not CSU Global, publishes the matches. CSU Global confirms each one.",
+        "href": "/credit-sources/sophia/",
+        "sourceIds": [
+          "csug-sophia"
+        ]
+      }
+    ],
+    "notListed": ""
+  },
+  "pros": [
+    {
+      "text": "$385 per credit with no fees, and the rate is guaranteed while you’re enrolled.",
+      "sourceIds": [
+        "csug-tuition"
+      ]
+    },
+    {
+      "text": "Up to 90 transfer credits, including up to 60 from credit by exam or prior learning.",
+      "sourceIds": [
+        "csug-transfer"
+      ]
+    },
+    {
+      "text": "8-week asynchronous courses with monthly starts.",
+      "sourceIds": [
+        "csug-bm"
+      ]
+    },
+    {
+      "text": "CSU Global’s estimate with 90 transfer credits is $11,550 in tuition.",
+      "sourceIds": [
+        "csug-tuition"
+      ]
+    },
+    {
+      "text": "The B.S. in Business Management is ACBSP-accredited.",
+      "sourceIds": [
+        "csug-bm"
+      ]
+    }
+  ],
+  "cons": [
+    {
+      "text": "Not self-paced: courses follow 8-week sessions.",
+      "sourceIds": [
+        "csug-bm"
+      ]
+    },
+    {
+      "text": "No more than 60 credits can come from credit by exam, prior learning or similar sources, so Sophia alone can’t reach the 90-credit cap. The other 30 need college transfer credit or CSU Global courses.",
+      "sourceIds": [
+        "csug-transfer"
+      ]
+    },
+    {
+      "text": "Sophia’s matches come from Sophia, not CSU Global, so each needs CSU Global’s confirmation.",
+      "sourceIds": [
+        "csug-sophia"
+      ]
+    },
+    {
+      "text": "Students outside Colorado may need extra general-education credits for their state.",
+      "sourceIds": [
+        "csug-ge"
+      ]
+    }
+  ],
+  "bestFor": [
+    "Transfer students who want a public university with flat per-credit pricing and no fees.",
+    "Working adults who want short online courses and monthly starts."
+  ],
+  "notFor": [
+    "Students who want self-paced, competency-based courses.",
+    "Students who want an on-campus experience."
+  ],
+  "programs": {
+    "intro": "Our researched CSU Global plan. It needs CSU Global’s confirmation before you rely on it.",
+    "status": "Needs school confirmation",
+    "items": [
+      {
+        "title": "B.S. in Business Management",
+        "online": "csu-global-bs-business-management"
+      }
+    ]
+  },
+  "faq": [
+    {
+      "question": "How many credits can I transfer to CSU Global?",
+      "answer": "Up to 90 credits toward a 120-credit bachelor’s, including up to 64 from community colleges and up to 60 from non-traditional sources such as credit by exam or prior learning."
+    },
+    {
+      "question": "What does a CSU Global bachelor’s cost?",
+      "answer": "Tuition is $385 per credit with no fees. CSU Global estimates $11,550 with 90 transfer credits, $23,100 with 60 and $34,650 with 30, before textbooks and aid."
+    },
+    {
+      "question": "Can I transfer 90 credits from Sophia?",
+      "answer": "No. CSU Global accepts up to 60 credits from non-traditional sources such as credit by exam or prior learning. Our plan uses 60 Sophia credits and leaves 10 electives open, for credit from a regionally accredited college (up to 64 from community colleges) or CSU Global courses. Our estimate prices those 10 electives as CSU Global courses, so community-college credit would cost less."
+    }
+  ]
+}

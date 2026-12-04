@@ -1,0 +1,1603 @@
+{
+  "kind": "pathway-kit-program",
+  "version": 1,
+  "slug": "ba-organizational-leadership-management",
+  "modelId": "curriculum-claremont-lincoln-ba-organizational-leadership-management",
+  "routeIds": [
+    "claremont-lincoln-ba-organizational-leadership-management"
+  ],
+  "title": "Bachelor of Arts in Organizational Leadership (Management concentration)",
+  "level": "bachelor",
+  "catalog": "Claremont Lincoln University 2026-2027 Student Catalog",
+  "totalCredits": 120,
+  "review": {
+    "status": "reviewed",
+    "reviewer": "Grok Bot (accelerated-program sweep)",
+    "reviewedOn": "2026-12-03"
+  },
+  "policies": {
+    "transferMaxCredits": {
+      "value": 90,
+      "creditSystem": "semester",
+      "sourceIds": [
+        "clu-catalog-2026-27",
+        "clu-transfer-credit-policies"
+      ],
+      "quotes": [
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "The maximum transfer limit from a combination of all sources is 90 semester credits."
+        }
+      ]
+    }
+  },
+  "quotes": [
+    {
+      "sourceId": "clu-catalog-2026-27",
+      "text": "The Concentration in Management"
+    },
+    {
+      "sourceId": "clu-catalog-2026-27",
+      "text": "General Education/Transfer Credit/CPL 60 credits"
+    },
+    {
+      "sourceId": "clu-catalog-2026-27",
+      "text": "TOTAL 120 credits"
+    }
+  ],
+  "modelFields": {
+    "catalogYear": "2026-2027",
+    "catalogIdentity": {
+      "kind": "reviewed-current-catalog",
+      "label": "Claremont Lincoln University 2026-2027 Student Catalog",
+      "sourceUrl": "https://claremontlincoln.edu/wp-content/uploads/2026/07/149347368_2026-2027_student_catalog.pdf",
+      "checkedOn": "2026-12-03"
+    },
+    "defaultProviders": [
+      "Sophia"
+    ],
+    "institutionMinCredits": 30,
+    "upperMinCredits": 60,
+    "majorMinInstitutionCredits": 0,
+    "admissionRequirement": {
+      "minimumTransferCredits": 60,
+      "minimumGeneralEducationCredits": 28,
+      "conditionalMinimumTransferCredits": 45,
+      "creditSystem": "semester",
+      "sourceIds": [
+        "clu-catalog-2026-27",
+        "clu-admissions-requirements"
+      ],
+      "quotes": [
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "Have at least 60 transferable semester (90 quarter) credits including the necessary General Education requirements."
+        },
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "Students must have completed at least 28 general education credits to be admitted."
+        },
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "Students who possess a minimum of 45 transferable semester credits, with at least 18 credits meeting the general education requirements, may qualify for conditional admission."
+        }
+      ],
+      "note": "Degree-completion program: the first 60 credits (including 28 general-education credits) are earned before admission. CLU lists accredited colleges, CLEP, AP, DSST, IB Higher Level, and ACE- or NCCRS-approved courses as transfer sources."
+    },
+    "policyEvidence": {
+      "externalMaxCredits": {
+        "value": 90,
+        "creditSystem": "semester",
+        "sourceIds": [
+          "clu-catalog-2026-27",
+          "clu-transfer-credit-policies"
+        ],
+        "quotes": [
+          {
+            "sourceId": "clu-catalog-2026-27",
+            "text": "The maximum transfer limit from a combination of all sources is 90 semester credits."
+          },
+          {
+            "sourceId": "clu-catalog-2026-27",
+            "text": "Transfer credit for undergraduate programs is capped at 75% of the total degree requirements"
+          }
+        ],
+        "scope": "Up to 90 of 120 semester credits from all transfer and alternative sources; at most 60 lower-division credits."
+      },
+      "institutionMinCredits": {
+        "value": 30,
+        "creditSystem": "semester",
+        "sourceIds": [
+          "clu-catalog-2026-27"
+        ],
+        "quotes": [
+          {
+            "sourceId": "clu-catalog-2026-27",
+            "text": "All students must complete a minimum of 30 credits (25% of the degree) at CLU which includes the Claremont Core® courses."
+          }
+        ],
+        "scope": "At least 30 credits at CLU: BFC 3311, BFC 3312, the Claremont Core, BOL 4311 and the Senior Seminar."
+      },
+      "upperMinCredits": {
+        "value": 60,
+        "creditSystem": "semester",
+        "sourceIds": [
+          "clu-catalog-2026-27"
+        ],
+        "quotes": [
+          {
+            "sourceId": "clu-catalog-2026-27",
+            "text": "Lower-division coursework cannot fulfill upper-division requirements"
+          }
+        ],
+        "scope": "All 60 CLU program credits are 3000/4000-level courses. Lower-division transfer cannot meet them."
+      },
+      "alternativeMaxCredits": {
+        "value": null,
+        "status": "no-separate-limit-published",
+        "sourceIds": [
+          "clu-catalog-2026-27"
+        ],
+        "quotes": [
+          {
+            "sourceId": "clu-catalog-2026-27",
+            "text": "Alternative transfer credits can be used in addition to other transfer credits, but students cannot exceed the overall 90 semester credit transfer maximum."
+          }
+        ],
+        "checkedOn": "2026-12-03",
+        "scope": "Alternative credit counts inside the 90-credit transfer maximum; prior learning assessment is limited to 30 credits."
+      }
+    },
+    "pricing": {
+      "model": "per-credit",
+      "amount": 90,
+      "currency": "USD",
+      "period": "credit",
+      "fees": [
+        {
+          "id": "resource-fee",
+          "label": "Resource fee",
+          "amount": 50,
+          "per": "course",
+          "currency": "USD"
+        },
+        {
+          "id": "application-fee",
+          "label": "Undergraduate application fee (includes credit evaluation)",
+          "amount": 125,
+          "per": "one-time",
+          "currency": "USD"
+        }
+      ],
+      "sourceIds": [
+        "clu-cbcm-2026",
+        "clu-tuition-financial-aid-2026"
+      ],
+      "sourceUrl": "https://claremontlincoln.edu/cbcm/",
+      "checkedOn": "2026-12-03",
+      "quotes": [
+        {
+          "sourceId": "clu-cbcm-2026",
+          "text": "Under the CBCM, undergraduate courses are priced at $270 per course."
+        },
+        {
+          "sourceId": "clu-cbcm-2026",
+          "text": "At $270 per course, the total cost for students who require the full 60 credits is $5,400."
+        },
+        {
+          "sourceId": "clu-cbcm-2026",
+          "text": "A $50 per course resource fee is applied"
+        },
+        {
+          "sourceId": "clu-cbcm-2026",
+          "text": "New bachelor’s students pay a one-time application fee of $125"
+        }
+      ],
+      "notes": [
+        "$270 per 3-credit course ($90 per credit as arithmetic), plus a $50 resource fee per course and a one-time $125 application fee."
+      ],
+      "exclusions": [
+        "Textbooks (CLU estimates $100–$200 per course) are not included.",
+        "Bachelor’s students under the cost model cannot add other institutional discounts."
+      ]
+    },
+    "completionTimeClaims": [
+      {
+        "claim": "Full-time: 24 months",
+        "sourceIds": [
+          "clu-program-bol"
+        ],
+        "quotes": [
+          {
+            "sourceId": "clu-program-bol",
+            "text": "Full-time: 24 months"
+          }
+        ]
+      },
+      {
+        "claim": "A full-time student can earn a degree in as little as 13 months.",
+        "sourceIds": [
+          "clu-admissions-overview"
+        ],
+        "quotes": [
+          {
+            "sourceId": "clu-admissions-overview",
+            "text": "A full-time student can earn a degree in as little as 13 months."
+          }
+        ]
+      },
+      {
+        "claim": "A full-time student can earn a degree in as little as 12 months.",
+        "sourceIds": [
+          "clu-prior-learning-assessment"
+        ],
+        "quotes": [
+          {
+            "sourceId": "clu-prior-learning-assessment",
+            "text": "A full-time student can earn a degree in as little as 12 months."
+          }
+        ]
+      }
+    ],
+    "paceModel": "course-term",
+    "learningFormat": "Online, asynchronous 8-week terms",
+    "competencyBased": false,
+    "selfPaced": false,
+    "pacePolicy": {
+      "termWeeks": 8,
+      "termsPerYear": 6,
+      "fullTimeCoursesPerTerm": 2,
+      "sourceIds": [
+        "clu-catalog-2026-27"
+      ],
+      "basis": "Six 8-week terms a year; full-time is two courses per term, and more needs an approved overload petition."
+    },
+    "paceSourceUrl": "https://claremontlincoln.edu/wp-content/uploads/2026/07/149347368_2026-2027_student_catalog.pdf",
+    "policySourceIds": [
+      "clu-catalog-2026-27",
+      "clu-transfer-credit-policies",
+      "clu-admissions-requirements",
+      "clu-prior-learning-assessment",
+      "claremont-lincoln-sophia-partner-page"
+    ],
+    "coverage": "complete",
+    "completeExecutablePathway": false,
+    "coverageLabel": "Complete 120-credit B.A. in Organizational Leadership (Management) ledger from CLU’s 2026-2027 catalog: 60 transfer credits required before admission and 60 CLU upper-division credits, with outside options only from Sophia’s CLU partner page.",
+    "curriculumSections": [
+      {
+        "id": "admission-transfer",
+        "title": "Before admission: 60 transfer credits (28 general education + 32 other)",
+        "parentId": "general",
+        "requirementIds": [
+          "gen-english-1",
+          "gen-english-2",
+          "gen-quantitative-1",
+          "gen-science-1",
+          "gen-science-lab-1",
+          "gen-arts-humanities-1",
+          "gen-arts-humanities-2",
+          "gen-social-science-1",
+          "gen-social-science-2",
+          "gen-social-science-3",
+          "lower-elective-1",
+          "lower-elective-2",
+          "lower-elective-3",
+          "lower-elective-4",
+          "lower-elective-5",
+          "lower-elective-6",
+          "lower-elective-7",
+          "lower-elective-8",
+          "lower-elective-9",
+          "lower-elective-10",
+          "lower-elective-11",
+          "lower-elective-12"
+        ],
+        "sourceId": "clu-catalog-2026-27"
+      },
+      {
+        "id": "student-success",
+        "title": "Student Success Foundational Courses (6 credits, at CLU)",
+        "parentId": "general",
+        "requirementIds": [
+          "bfc-3311",
+          "bfc-3312"
+        ],
+        "sourceId": "clu-catalog-2026-27"
+      },
+      {
+        "id": "claremont-core",
+        "title": "Claremont Core® Courses (18 credits, at CLU)",
+        "parentId": "major",
+        "requirementIds": [
+          "bol-3311",
+          "bol-4314",
+          "bol-4315",
+          "bol-4316",
+          "bol-4317",
+          "bol-4318"
+        ],
+        "sourceId": "clu-catalog-2026-27"
+      },
+      {
+        "id": "major-core",
+        "title": "Major Core Courses (18 credits)",
+        "parentId": "major",
+        "requirementIds": [
+          "bol-3305",
+          "bol-3312",
+          "bol-3313",
+          "bol-3314",
+          "bol-4311",
+          "bol-4312"
+        ],
+        "sourceId": "clu-catalog-2026-27"
+      },
+      {
+        "id": "concentration",
+        "title": "Management Concentration (15 credits)",
+        "parentId": "major",
+        "requirementIds": [
+          "bmg-3301",
+          "bmg-3302",
+          "bmg-3303",
+          "bmg-4304",
+          "bmg-4305"
+        ],
+        "sourceId": "clu-catalog-2026-27"
+      },
+      {
+        "id": "senior-seminar",
+        "title": "CLU Senior Seminar (3 credits, final term)",
+        "parentId": "major",
+        "requirementIds": [
+          "bol-4310"
+        ],
+        "sourceId": "clu-catalog-2026-27"
+      }
+    ],
+    "rulesNotes": [
+      "Degree-completion program: CLU’s standard admission requires 60 transferable semester credits, including at least 28 general-education credits (conditional admission from 45 credits with 18 general-education credits).",
+      "Transfer from all sources is capped at 90 semester credits (75% of the degree) and at most 60 lower-division credits. At least 30 credits are taken at CLU: BFC 3311, BFC 3312, the six Claremont Core courses, BOL 4311 and the Senior Seminar.",
+      "Applicants must disclose all transfer credit at admission; after matriculation, remaining degree courses are taken at CLU. Outside courses in this plan are therefore finished before you apply.",
+      "Outside options come only from Sophia’s CLU partner page. CLU’s catalog lists Sophia, StraighterLine, Study.com and Coursera as accepted alternative credit but publishes no course-by-course table, so every option needs CLU’s confirmation.",
+      "CLU’s own pages give different completion times: “Full-time: 24 months” (program page), “as little as 13 months” (admissions page) and “as little as 12 months” (prior learning page). The plan does not pick one."
+    ],
+    "unresolved": [],
+    "policyReview": [
+      {
+        "field": "alternativeMaxCredits",
+        "status": "resolved",
+        "resolution": "no-separate-limit-published",
+        "sourceIds": [
+          "clu-catalog-2026-27"
+        ],
+        "quotes": [
+          {
+            "sourceId": "clu-catalog-2026-27",
+            "text": "Alternative transfer credits can be used in addition to other transfer credits, but students cannot exceed the overall 90 semester credit transfer maximum."
+          }
+        ],
+        "checkedOn": "2026-12-03",
+        "message": "Alternative credit counts inside CLU’s 90-credit transfer maximum; no separate alternative-credit limit is published."
+      }
+    ]
+  },
+  "requirements": [
+    {
+      "id": "gen-english-1",
+      "title": "English Language, Communication, and Critical Thinking · 1 of 2",
+      "credits": 3,
+      "upper": false,
+      "institutionalOnly": false,
+      "category": "general",
+      "group": "general-education",
+      "subgroup": "communication",
+      "areaRequirement": true,
+      "sourceIds": [
+        "clu-catalog-2026-27"
+      ],
+      "quotes": [
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "General Education Credits Eligible for Transfer"
+        },
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "Students must have completed at least 28 general education credits to be admitted."
+        },
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "English Language, Communication, and Critical Thinking - 9 semester credits"
+        }
+      ],
+      "notes": "Completed before admission. CLU requires 9 credits in this area; 3 of them can be BFC 3312 Writing for Impact at CLU, so 6 come in transfer."
+    },
+    {
+      "id": "gen-english-2",
+      "title": "English Language, Communication, and Critical Thinking · 2 of 2",
+      "credits": 3,
+      "upper": false,
+      "institutionalOnly": false,
+      "category": "general",
+      "group": "general-education",
+      "subgroup": "communication",
+      "areaRequirement": true,
+      "sourceIds": [
+        "clu-catalog-2026-27"
+      ],
+      "quotes": [
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "General Education Credits Eligible for Transfer"
+        },
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "Students must have completed at least 28 general education credits to be admitted."
+        },
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "English Language, Communication, and Critical Thinking - 9 semester credits"
+        }
+      ],
+      "notes": "Completed before admission. CLU requires 9 credits in this area; 3 of them can be BFC 3312 Writing for Impact at CLU, so 6 come in transfer."
+    },
+    {
+      "id": "gen-quantitative-1",
+      "title": "Quantitative reasoning (Scientific Inquiry and Quantitative Reasoning)",
+      "credits": 3,
+      "upper": false,
+      "institutionalOnly": false,
+      "category": "general",
+      "group": "general-education",
+      "subgroup": "math",
+      "areaRequirement": true,
+      "sourceIds": [
+        "clu-catalog-2026-27"
+      ],
+      "quotes": [
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "General Education Credits Eligible for Transfer"
+        },
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "Students must have completed at least 28 general education credits to be admitted."
+        },
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "Must include one Quantitative Reasoning course such as Mathematics, Statistics"
+        }
+      ],
+      "notes": "Completed before admission. CLU’s 7-credit Scientific Inquiry and Quantitative Reasoning area must include one quantitative reasoning course."
+    },
+    {
+      "id": "gen-science-1",
+      "title": "Scientific inquiry (Scientific Inquiry and Quantitative Reasoning)",
+      "credits": 3,
+      "upper": false,
+      "institutionalOnly": false,
+      "category": "general",
+      "group": "general-education",
+      "subgroup": "science",
+      "areaRequirement": true,
+      "sourceIds": [
+        "clu-catalog-2026-27"
+      ],
+      "quotes": [
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "General Education Credits Eligible for Transfer"
+        },
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "Students must have completed at least 28 general education credits to be admitted."
+        },
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "Scientific Inquiry and Quantitative Reasoning - 7 semester credits"
+        }
+      ],
+      "notes": "Completed before admission: a physical or life science course."
+    },
+    {
+      "id": "gen-science-lab-1",
+      "title": "Scientific inquiry: additional credit (Scientific Inquiry and Quantitative Reasoning)",
+      "credits": 1,
+      "upper": false,
+      "institutionalOnly": false,
+      "category": "general",
+      "group": "general-education",
+      "subgroup": "science",
+      "areaRequirement": true,
+      "sourceIds": [
+        "clu-catalog-2026-27"
+      ],
+      "quotes": [
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "General Education Credits Eligible for Transfer"
+        },
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "Students must have completed at least 28 general education credits to be admitted."
+        },
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "Scientific Inquiry and Quantitative Reasoning - 7 semester credits"
+        }
+      ],
+      "notes": "The area totals 7 credits; this plan models the seventh credit as a 1-credit science lab. Any extra science credit counts."
+    },
+    {
+      "id": "gen-arts-humanities-1",
+      "title": "Arts and Humanities · 1 of 2",
+      "credits": 3,
+      "upper": false,
+      "institutionalOnly": false,
+      "category": "general",
+      "group": "general-education",
+      "subgroup": "humanities",
+      "areaRequirement": true,
+      "sourceIds": [
+        "clu-catalog-2026-27"
+      ],
+      "quotes": [
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "General Education Credits Eligible for Transfer"
+        },
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "Students must have completed at least 28 general education credits to be admitted."
+        },
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "Arts and Humanities - 6 semester credits"
+        }
+      ],
+      "notes": "Completed before admission."
+    },
+    {
+      "id": "gen-arts-humanities-2",
+      "title": "Arts and Humanities · 2 of 2",
+      "credits": 3,
+      "upper": false,
+      "institutionalOnly": false,
+      "category": "general",
+      "group": "general-education",
+      "subgroup": "humanities",
+      "areaRequirement": true,
+      "sourceIds": [
+        "clu-catalog-2026-27"
+      ],
+      "quotes": [
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "General Education Credits Eligible for Transfer"
+        },
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "Students must have completed at least 28 general education credits to be admitted."
+        },
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "Arts and Humanities - 6 semester credits"
+        }
+      ],
+      "notes": "Completed before admission."
+    },
+    {
+      "id": "gen-social-science-1",
+      "title": "Social Sciences · 1 of 3",
+      "credits": 3,
+      "upper": false,
+      "institutionalOnly": false,
+      "category": "general",
+      "group": "general-education",
+      "subgroup": "social-science",
+      "areaRequirement": true,
+      "sourceIds": [
+        "clu-catalog-2026-27"
+      ],
+      "quotes": [
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "General Education Credits Eligible for Transfer"
+        },
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "Students must have completed at least 28 general education credits to be admitted."
+        },
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "Social Sciences - 9 semester credits"
+        }
+      ],
+      "notes": "Completed before admission."
+    },
+    {
+      "id": "gen-social-science-2",
+      "title": "Social Sciences · 2 of 3",
+      "credits": 3,
+      "upper": false,
+      "institutionalOnly": false,
+      "category": "general",
+      "group": "general-education",
+      "subgroup": "social-science",
+      "areaRequirement": true,
+      "sourceIds": [
+        "clu-catalog-2026-27"
+      ],
+      "quotes": [
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "General Education Credits Eligible for Transfer"
+        },
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "Students must have completed at least 28 general education credits to be admitted."
+        },
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "Social Sciences - 9 semester credits"
+        }
+      ],
+      "notes": "Completed before admission."
+    },
+    {
+      "id": "gen-social-science-3",
+      "title": "Social Sciences · 3 of 3",
+      "credits": 3,
+      "upper": false,
+      "institutionalOnly": false,
+      "category": "general",
+      "group": "general-education",
+      "subgroup": "social-science",
+      "areaRequirement": true,
+      "sourceIds": [
+        "clu-catalog-2026-27"
+      ],
+      "quotes": [
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "General Education Credits Eligible for Transfer"
+        },
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "Students must have completed at least 28 general education credits to be admitted."
+        },
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "Social Sciences - 9 semester credits"
+        }
+      ],
+      "notes": "Completed before admission."
+    },
+    {
+      "id": "lower-elective-1",
+      "title": "Transfer elective (lower division) · 1 of 12",
+      "credits": 3,
+      "upper": false,
+      "institutionalOnly": false,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "transfer-electives",
+      "freeElective": true,
+      "selectionRequired": true,
+      "allocationOf": "transfer-electives",
+      "sourceIds": [
+        "clu-catalog-2026-27",
+        "clu-admissions-requirements"
+      ],
+      "quotes": [
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "Have at least 60 transferable semester (90 quarter) credits including the necessary General Education requirements."
+        },
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "A maximum of 60 lower-division semester credits will transfer"
+        }
+      ],
+      "notes": "Completed before admission. Brings transfer credit to the 60 semester credits CLU requires for standard admission (28 general education + 32 other transferable credits)."
+    },
+    {
+      "id": "lower-elective-2",
+      "title": "Transfer elective (lower division) · 2 of 12",
+      "credits": 3,
+      "upper": false,
+      "institutionalOnly": false,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "transfer-electives",
+      "freeElective": true,
+      "selectionRequired": true,
+      "allocationOf": "transfer-electives",
+      "sourceIds": [
+        "clu-catalog-2026-27",
+        "clu-admissions-requirements"
+      ],
+      "quotes": [
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "Have at least 60 transferable semester (90 quarter) credits including the necessary General Education requirements."
+        },
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "A maximum of 60 lower-division semester credits will transfer"
+        }
+      ],
+      "notes": "Completed before admission. Brings transfer credit to the 60 semester credits CLU requires for standard admission (28 general education + 32 other transferable credits)."
+    },
+    {
+      "id": "lower-elective-3",
+      "title": "Transfer elective (lower division) · 3 of 12",
+      "credits": 3,
+      "upper": false,
+      "institutionalOnly": false,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "transfer-electives",
+      "freeElective": true,
+      "selectionRequired": true,
+      "allocationOf": "transfer-electives",
+      "sourceIds": [
+        "clu-catalog-2026-27",
+        "clu-admissions-requirements"
+      ],
+      "quotes": [
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "Have at least 60 transferable semester (90 quarter) credits including the necessary General Education requirements."
+        },
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "A maximum of 60 lower-division semester credits will transfer"
+        }
+      ],
+      "notes": "Completed before admission. Brings transfer credit to the 60 semester credits CLU requires for standard admission (28 general education + 32 other transferable credits)."
+    },
+    {
+      "id": "lower-elective-4",
+      "title": "Transfer elective (lower division) · 4 of 12",
+      "credits": 3,
+      "upper": false,
+      "institutionalOnly": false,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "transfer-electives",
+      "freeElective": true,
+      "selectionRequired": true,
+      "allocationOf": "transfer-electives",
+      "sourceIds": [
+        "clu-catalog-2026-27",
+        "clu-admissions-requirements"
+      ],
+      "quotes": [
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "Have at least 60 transferable semester (90 quarter) credits including the necessary General Education requirements."
+        },
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "A maximum of 60 lower-division semester credits will transfer"
+        }
+      ],
+      "notes": "Completed before admission. Brings transfer credit to the 60 semester credits CLU requires for standard admission (28 general education + 32 other transferable credits)."
+    },
+    {
+      "id": "lower-elective-5",
+      "title": "Transfer elective (lower division) · 5 of 12",
+      "credits": 3,
+      "upper": false,
+      "institutionalOnly": false,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "transfer-electives",
+      "freeElective": true,
+      "selectionRequired": true,
+      "allocationOf": "transfer-electives",
+      "sourceIds": [
+        "clu-catalog-2026-27",
+        "clu-admissions-requirements"
+      ],
+      "quotes": [
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "Have at least 60 transferable semester (90 quarter) credits including the necessary General Education requirements."
+        },
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "A maximum of 60 lower-division semester credits will transfer"
+        }
+      ],
+      "notes": "Completed before admission. Brings transfer credit to the 60 semester credits CLU requires for standard admission (28 general education + 32 other transferable credits)."
+    },
+    {
+      "id": "lower-elective-6",
+      "title": "Transfer elective (lower division) · 6 of 12",
+      "credits": 3,
+      "upper": false,
+      "institutionalOnly": false,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "transfer-electives",
+      "freeElective": true,
+      "selectionRequired": true,
+      "allocationOf": "transfer-electives",
+      "sourceIds": [
+        "clu-catalog-2026-27",
+        "clu-admissions-requirements"
+      ],
+      "quotes": [
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "Have at least 60 transferable semester (90 quarter) credits including the necessary General Education requirements."
+        },
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "A maximum of 60 lower-division semester credits will transfer"
+        }
+      ],
+      "notes": "Completed before admission. Brings transfer credit to the 60 semester credits CLU requires for standard admission (28 general education + 32 other transferable credits)."
+    },
+    {
+      "id": "lower-elective-7",
+      "title": "Transfer elective (lower division) · 7 of 12",
+      "credits": 3,
+      "upper": false,
+      "institutionalOnly": false,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "transfer-electives",
+      "freeElective": true,
+      "selectionRequired": true,
+      "allocationOf": "transfer-electives",
+      "sourceIds": [
+        "clu-catalog-2026-27",
+        "clu-admissions-requirements"
+      ],
+      "quotes": [
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "Have at least 60 transferable semester (90 quarter) credits including the necessary General Education requirements."
+        },
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "A maximum of 60 lower-division semester credits will transfer"
+        }
+      ],
+      "notes": "Completed before admission. Brings transfer credit to the 60 semester credits CLU requires for standard admission (28 general education + 32 other transferable credits)."
+    },
+    {
+      "id": "lower-elective-8",
+      "title": "Transfer elective (lower division) · 8 of 12",
+      "credits": 3,
+      "upper": false,
+      "institutionalOnly": false,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "transfer-electives",
+      "freeElective": true,
+      "selectionRequired": true,
+      "allocationOf": "transfer-electives",
+      "sourceIds": [
+        "clu-catalog-2026-27",
+        "clu-admissions-requirements"
+      ],
+      "quotes": [
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "Have at least 60 transferable semester (90 quarter) credits including the necessary General Education requirements."
+        },
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "A maximum of 60 lower-division semester credits will transfer"
+        }
+      ],
+      "notes": "Completed before admission. Brings transfer credit to the 60 semester credits CLU requires for standard admission (28 general education + 32 other transferable credits)."
+    },
+    {
+      "id": "lower-elective-9",
+      "title": "Transfer elective (lower division) · 9 of 12",
+      "credits": 3,
+      "upper": false,
+      "institutionalOnly": false,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "transfer-electives",
+      "freeElective": true,
+      "selectionRequired": true,
+      "allocationOf": "transfer-electives",
+      "sourceIds": [
+        "clu-catalog-2026-27",
+        "clu-admissions-requirements"
+      ],
+      "quotes": [
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "Have at least 60 transferable semester (90 quarter) credits including the necessary General Education requirements."
+        },
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "A maximum of 60 lower-division semester credits will transfer"
+        }
+      ],
+      "notes": "Completed before admission. Brings transfer credit to the 60 semester credits CLU requires for standard admission (28 general education + 32 other transferable credits)."
+    },
+    {
+      "id": "lower-elective-10",
+      "title": "Transfer elective (lower division) · 10 of 12",
+      "credits": 3,
+      "upper": false,
+      "institutionalOnly": false,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "transfer-electives",
+      "freeElective": true,
+      "selectionRequired": true,
+      "allocationOf": "transfer-electives",
+      "sourceIds": [
+        "clu-catalog-2026-27",
+        "clu-admissions-requirements"
+      ],
+      "quotes": [
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "Have at least 60 transferable semester (90 quarter) credits including the necessary General Education requirements."
+        },
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "A maximum of 60 lower-division semester credits will transfer"
+        }
+      ],
+      "notes": "Completed before admission. Brings transfer credit to the 60 semester credits CLU requires for standard admission (28 general education + 32 other transferable credits)."
+    },
+    {
+      "id": "lower-elective-11",
+      "title": "Transfer elective (lower division) · 11 of 12",
+      "credits": 1,
+      "upper": false,
+      "institutionalOnly": false,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "transfer-electives",
+      "freeElective": true,
+      "selectionRequired": true,
+      "allocationOf": "transfer-electives",
+      "sourceIds": [
+        "clu-catalog-2026-27",
+        "clu-admissions-requirements"
+      ],
+      "quotes": [
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "Have at least 60 transferable semester (90 quarter) credits including the necessary General Education requirements."
+        },
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "A maximum of 60 lower-division semester credits will transfer"
+        }
+      ],
+      "notes": "Completed before admission. Brings transfer credit to the 60 semester credits CLU requires for standard admission (28 general education + 32 other transferable credits)."
+    },
+    {
+      "id": "lower-elective-12",
+      "title": "Transfer elective (lower division) · 12 of 12",
+      "credits": 1,
+      "upper": false,
+      "institutionalOnly": false,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "transfer-electives",
+      "freeElective": true,
+      "selectionRequired": true,
+      "allocationOf": "transfer-electives",
+      "sourceIds": [
+        "clu-catalog-2026-27",
+        "clu-admissions-requirements"
+      ],
+      "quotes": [
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "Have at least 60 transferable semester (90 quarter) credits including the necessary General Education requirements."
+        },
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "A maximum of 60 lower-division semester credits will transfer"
+        }
+      ],
+      "notes": "Completed before admission. Brings transfer credit to the 60 semester credits CLU requires for standard admission (28 general education + 32 other transferable credits)."
+    },
+    {
+      "id": "bfc-3311",
+      "title": "Learning Strategies for Career and Personal Growth",
+      "credits": 3,
+      "upper": true,
+      "institutionalOnly": true,
+      "code": "BFC 3311",
+      "category": "general",
+      "group": "general-education",
+      "subgroup": "student-success",
+      "sourceIds": [
+        "clu-catalog-2026-27"
+      ],
+      "quotes": [
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "BFC 3311 Learning Strategies for Career and Personal Growth (3 credits"
+        },
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "CLU Student Success Courses: 6 credits (non-waivable)"
+        }
+      ],
+      "notes": "Required at CLU within the first three terms; also completes the Lifelong Learning and Self-Development general-education area."
+    },
+    {
+      "id": "bfc-3312",
+      "title": "Writing for Impact",
+      "credits": 3,
+      "upper": true,
+      "institutionalOnly": true,
+      "code": "BFC 3312",
+      "category": "general",
+      "group": "general-education",
+      "subgroup": "student-success",
+      "sourceIds": [
+        "clu-catalog-2026-27"
+      ],
+      "quotes": [
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "BFC 3312 Writing for Impact (3 credits"
+        },
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "CLU Student Success Courses: 6 credits (non-waivable)"
+        }
+      ],
+      "notes": "Required at CLU within the first three terms; also completes the last 3 credits of the English Language, Communication, and Critical Thinking area."
+    },
+    {
+      "id": "bol-3311",
+      "title": "Awareness Techniques for Effective Leadership",
+      "credits": 3,
+      "upper": true,
+      "institutionalOnly": true,
+      "code": "BOL 3311",
+      "category": "major",
+      "group": "claremont-core",
+      "subgroup": "claremont-core",
+      "sourceIds": [
+        "clu-catalog-2026-27"
+      ],
+      "quotes": [
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "BOL 3311 Awareness Techniques for Effective Leadership (3 credits"
+        },
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "Claremont Core® and Major Courses not Eligible for Transfer"
+        }
+      ],
+      "notes": "CLU residency course: taken at CLU; transfer, prior learning assessment and alternative credit cannot replace it."
+    },
+    {
+      "id": "bol-4314",
+      "title": "Strategic Leadership for Collaboration",
+      "credits": 3,
+      "upper": true,
+      "institutionalOnly": true,
+      "code": "BOL 4314",
+      "category": "major",
+      "group": "claremont-core",
+      "subgroup": "claremont-core",
+      "sourceIds": [
+        "clu-catalog-2026-27"
+      ],
+      "quotes": [
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "BOL 4314 Strategic Leadership for Collaboration (3 credits"
+        },
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "Claremont Core® and Major Courses not Eligible for Transfer"
+        }
+      ],
+      "notes": "CLU residency course: taken at CLU; transfer, prior learning assessment and alternative credit cannot replace it."
+    },
+    {
+      "id": "bol-4315",
+      "title": "Research Methods for Strategic Decisions",
+      "credits": 3,
+      "upper": true,
+      "institutionalOnly": true,
+      "code": "BOL 4315",
+      "category": "major",
+      "group": "claremont-core",
+      "subgroup": "claremont-core",
+      "sourceIds": [
+        "clu-catalog-2026-27"
+      ],
+      "quotes": [
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "BOL 4315 Research Methods for Strategic Decisions (3 credits"
+        },
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "Claremont Core® and Major Courses not Eligible for Transfer"
+        }
+      ],
+      "notes": "CLU residency course: taken at CLU; transfer, prior learning assessment and alternative credit cannot replace it."
+    },
+    {
+      "id": "bol-4316",
+      "title": "Building Relations through Dialogue",
+      "credits": 3,
+      "upper": true,
+      "institutionalOnly": true,
+      "code": "BOL 4316",
+      "category": "major",
+      "group": "claremont-core",
+      "subgroup": "claremont-core",
+      "sourceIds": [
+        "clu-catalog-2026-27"
+      ],
+      "quotes": [
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "BOL 4316 Building Relations through Dialogue (3 credits"
+        },
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "Claremont Core® and Major Courses not Eligible for Transfer"
+        }
+      ],
+      "notes": "CLU residency course: taken at CLU; transfer, prior learning assessment and alternative credit cannot replace it."
+    },
+    {
+      "id": "bol-4317",
+      "title": "Creating a Thriving Workplace",
+      "credits": 3,
+      "upper": true,
+      "institutionalOnly": true,
+      "code": "BOL 4317",
+      "category": "major",
+      "group": "claremont-core",
+      "subgroup": "claremont-core",
+      "sourceIds": [
+        "clu-catalog-2026-27"
+      ],
+      "quotes": [
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "BOL 4317 Creating a Thriving Workplace (3 credits"
+        },
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "Claremont Core® and Major Courses not Eligible for Transfer"
+        }
+      ],
+      "notes": "CLU residency course: taken at CLU; transfer, prior learning assessment and alternative credit cannot replace it."
+    },
+    {
+      "id": "bol-4318",
+      "title": "Leading Change in Dynamic Environments",
+      "credits": 3,
+      "upper": true,
+      "institutionalOnly": true,
+      "code": "BOL 4318",
+      "category": "major",
+      "group": "claremont-core",
+      "subgroup": "claremont-core",
+      "sourceIds": [
+        "clu-catalog-2026-27"
+      ],
+      "quotes": [
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "BOL 4318 Leading Change in Dynamic Environments (3 credits"
+        },
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "Claremont Core® and Major Courses not Eligible for Transfer"
+        }
+      ],
+      "notes": "CLU residency course: taken at CLU; transfer, prior learning assessment and alternative credit cannot replace it."
+    },
+    {
+      "id": "bol-3305",
+      "title": "Emotional Intelligence for Professional Growth",
+      "credits": 3,
+      "upper": true,
+      "institutionalOnly": false,
+      "code": "BOL 3305",
+      "category": "major",
+      "group": "major-core",
+      "subgroup": "major-core",
+      "sourceIds": [
+        "clu-catalog-2026-27"
+      ],
+      "quotes": [
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "BOL 3305 Emotional Intelligence for Professional Growth (3 credits"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "BOL 3305",
+          "title": "Emotional Intelligence for Professional Growth",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "clu-catalog-2026-27"
+          ]
+        }
+      ],
+      "notes": "Taken at CLU in this plan."
+    },
+    {
+      "id": "bol-3312",
+      "title": "Leadership Approaches for Modern Challenges",
+      "credits": 3,
+      "upper": true,
+      "institutionalOnly": false,
+      "code": "BOL 3312",
+      "category": "major",
+      "group": "major-core",
+      "subgroup": "major-core",
+      "sourceIds": [
+        "clu-catalog-2026-27"
+      ],
+      "quotes": [
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "BOL 3312 Leadership Approaches for Modern Challenges (3 credits"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "BOL 3312",
+          "title": "Leadership Approaches for Modern Challenges",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "clu-catalog-2026-27"
+          ]
+        }
+      ],
+      "notes": "Taken at CLU in this plan."
+    },
+    {
+      "id": "bol-3313",
+      "title": "Developing Authentic Leadership",
+      "credits": 3,
+      "upper": true,
+      "institutionalOnly": false,
+      "code": "BOL 3313",
+      "category": "major",
+      "group": "major-core",
+      "subgroup": "major-core",
+      "sourceIds": [
+        "clu-catalog-2026-27"
+      ],
+      "quotes": [
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "BOL 3313 Developing Authentic Leadership (3 credits"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "BOL 3313",
+          "title": "Developing Authentic Leadership",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "clu-catalog-2026-27"
+          ]
+        }
+      ],
+      "notes": "Taken at CLU in this plan."
+    },
+    {
+      "id": "bol-3314",
+      "title": "Maximizing Productivity through Time Management",
+      "credits": 3,
+      "upper": true,
+      "institutionalOnly": false,
+      "code": "BOL 3314",
+      "category": "major",
+      "group": "major-core",
+      "subgroup": "major-core",
+      "sourceIds": [
+        "clu-catalog-2026-27"
+      ],
+      "quotes": [
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "BOL 3314 Maximizing Productivity through Time Management (3 credits"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "BOL 3314",
+          "title": "Maximizing Productivity through Time Management",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "clu-catalog-2026-27"
+          ]
+        }
+      ],
+      "notes": "Taken at CLU in this plan."
+    },
+    {
+      "id": "bol-4311",
+      "title": "Leadership through Innovation",
+      "credits": 3,
+      "upper": true,
+      "institutionalOnly": true,
+      "code": "BOL 4311",
+      "category": "major",
+      "group": "major-core",
+      "subgroup": "major-core",
+      "sourceIds": [
+        "clu-catalog-2026-27"
+      ],
+      "quotes": [
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "BOL 4311 Leadership through Innovation (3 credits"
+        },
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "Claremont Core® and Major Courses not Eligible for Transfer"
+        }
+      ],
+      "notes": "CLU residency course: taken at CLU; transfer, prior learning assessment and alternative credit cannot replace it."
+    },
+    {
+      "id": "bol-4312",
+      "title": "Foundations of Effective Mentoring",
+      "credits": 3,
+      "upper": true,
+      "institutionalOnly": false,
+      "code": "BOL 4312",
+      "category": "major",
+      "group": "major-core",
+      "subgroup": "major-core",
+      "sourceIds": [
+        "clu-catalog-2026-27"
+      ],
+      "quotes": [
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "BOL 4312 Foundations of Effective Mentoring (3 credits"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "BOL 4312",
+          "title": "Foundations of Effective Mentoring",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "clu-catalog-2026-27"
+          ]
+        }
+      ],
+      "notes": "Taken at CLU in this plan."
+    },
+    {
+      "id": "bmg-3301",
+      "title": "Principles of Management",
+      "credits": 3,
+      "upper": true,
+      "institutionalOnly": false,
+      "code": "BMG 3301",
+      "category": "major",
+      "group": "concentration",
+      "subgroup": "management",
+      "sourceIds": [
+        "clu-catalog-2026-27"
+      ],
+      "quotes": [
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "BMG 3301 Principles of Management (3 credits"
+        },
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "The Concentration in Management"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "BMG 3301",
+          "title": "Principles of Management",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "clu-catalog-2026-27"
+          ]
+        }
+      ],
+      "notes": "Taken at CLU in this plan."
+    },
+    {
+      "id": "bmg-3302",
+      "title": "Project Management",
+      "credits": 3,
+      "upper": true,
+      "institutionalOnly": false,
+      "code": "BMG 3302",
+      "category": "major",
+      "group": "concentration",
+      "subgroup": "management",
+      "sourceIds": [
+        "clu-catalog-2026-27"
+      ],
+      "quotes": [
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "BMG 3302 Project Management (3 credits"
+        },
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "The Concentration in Management"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "BMG 3302",
+          "title": "Project Management",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "clu-catalog-2026-27"
+          ]
+        }
+      ],
+      "notes": "Taken at CLU in this plan."
+    },
+    {
+      "id": "bmg-3303",
+      "title": "Financial Management",
+      "credits": 3,
+      "upper": true,
+      "institutionalOnly": false,
+      "code": "BMG 3303",
+      "category": "major",
+      "group": "concentration",
+      "subgroup": "management",
+      "sourceIds": [
+        "clu-catalog-2026-27"
+      ],
+      "quotes": [
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "BMG 3303 Financial Management (3 credits"
+        },
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "The Concentration in Management"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "BMG 3303",
+          "title": "Financial Management",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "clu-catalog-2026-27"
+          ]
+        }
+      ],
+      "notes": "Taken at CLU in this plan."
+    },
+    {
+      "id": "bmg-4304",
+      "title": "Operations Management",
+      "credits": 3,
+      "upper": true,
+      "institutionalOnly": false,
+      "code": "BMG 4304",
+      "category": "major",
+      "group": "concentration",
+      "subgroup": "management",
+      "sourceIds": [
+        "clu-catalog-2026-27"
+      ],
+      "quotes": [
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "BMG 4304 Operations Management (3 credits"
+        },
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "The Concentration in Management"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "BMG 4304",
+          "title": "Operations Management",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "clu-catalog-2026-27"
+          ]
+        }
+      ],
+      "notes": "Taken at CLU in this plan."
+    },
+    {
+      "id": "bmg-4305",
+      "title": "Strategic Management",
+      "credits": 3,
+      "upper": true,
+      "institutionalOnly": false,
+      "code": "BMG 4305",
+      "category": "major",
+      "group": "concentration",
+      "subgroup": "management",
+      "sourceIds": [
+        "clu-catalog-2026-27"
+      ],
+      "quotes": [
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "BMG 4305 Strategic Management (3 credits"
+        },
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "The Concentration in Management"
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "BMG 4305",
+          "title": "Strategic Management",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "clu-catalog-2026-27"
+          ]
+        }
+      ],
+      "notes": "Taken at CLU in this plan."
+    },
+    {
+      "id": "bol-4310",
+      "title": "CLU Senior Seminar",
+      "credits": 3,
+      "upper": true,
+      "institutionalOnly": true,
+      "code": "BOL 4310",
+      "category": "major",
+      "group": "senior-seminar",
+      "subgroup": "senior-seminar",
+      "sourceIds": [
+        "clu-catalog-2026-27"
+      ],
+      "quotes": [
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "BOL 4310 CLU Senior Seminar (3 credits, final term registration only)"
+        },
+        {
+          "sourceId": "clu-catalog-2026-27",
+          "text": "Claremont Core® and Major Courses not Eligible for Transfer"
+        }
+      ],
+      "notes": "Final-term residency course, taken at CLU."
+    }
+  ]
+}
