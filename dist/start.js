@@ -147,23 +147,62 @@ function confirmNote(p){
   const detail=r&&open?esc(open+' of '+(open+(r.settled||0))+' courses to check with the school')+(r.settled?' · '+esc(r.settled+' settled'):''):'Some courses need checking with the school';
   return '<p class="start-confirm-note" id="start-confirm-'+esc(p.id)+'"><strong>'+detail+'.</strong> Each one is labelled in your plan.</p>';
 }
+// Head start: the share of this plan proposed through lower-cost outside courses (start.outside ÷ start.total), the same
+// DegreeSteps measure the home page uses. One mark per credit: orange for outside courses, slate for the university.
+function marksHTML(s,u){
+  const total=Math.round(s.total),outside=Math.max(0,Math.min(total,Math.round(s.outside)));if(!(total>0)||total>400)return '';
+  let cells='';for(let i=0;i<total;i++)cells+=i<outside?'<i class="o"></i>':'<i></i>';
+  return '<div class="start-marks" role="img" style="--n:'+total+';--half:'+Math.ceil(total/2)+'" aria-label="'+esc(s.outside+' of '+s.total+' '+u+' can come from low-cost courses')+'">'+cells+'</div>';
+}
+function scoreHTML(p){
+  const s=info(p).start;if(personalEnabled||!index.plans[p.id]||!s||!(s.total>0)||!(s.outside>=0)||s.outside>s.total)return '';
+  return '<div class="start-score"><p class="start-score-label">Head start<sup><a href="#start-head-start-note">1<span class="start-sr"> (what head start means)</span></a></sup></p><p class="start-score-value"><strong>'+Math.round(s.outside/s.total*100)+'</strong><span>%</span></p>'+marksHTML(s,unit(p))+'</div>';
+}
+// Estimated time, only when the plan carries both ranges: months of outside courses, then university terms.
+function timeText(p){
+  const t=info(p).timing,o=t?.outsideMonths,u=t?.universityTerms,range=r=>r.min===r.max?String(r.min):r.min+'–'+r.max;
+  if(!o||!u||!Number.isFinite(o.min)||!Number.isFinite(o.max)||!Number.isFinite(u.min)||!Number.isFinite(u.max))return '';
+  const label=String(t.termLabel||'term').toLowerCase().trim(),plural=n=>n===1?'':'s';
+  // Use the school's own term name when it is a plain word (semester, quarter); longer names become "term".
+  const noun=/^(semester|quarter|trimester|term)$/.test(label)?label:'term';
+  return range(o)+' month'+plural(o.max)+' of outside courses + '+range(u)+' university '+noun+plural(u.max);
+}
+function sourceLinks(f){
+  const out=[],seen=new Set(),date=v=>{const d=v&&new Date(v+'T12:00:00Z');return d&&!isNaN(d)?d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'';};
+  for(const [key,label] of [['billing','Tuition source'],['learning','Study format source']]){
+    const src=f.sources?.[key],url=typeof src?.url==='string'?src.url:'';if(!/^https:\/\//i.test(url)||seen.has(url))continue;seen.add(url);
+    out.push('<li><a href="'+esc(url)+'" rel="noopener" target="_blank">'+label+'</a>'+(date(src.checkedOn)?' · checked '+esc(date(src.checkedOn)):'')+'</li>');
+  }
+  return out.join('');
+}
+// Tuition, the time estimate and the sources fold into Details so the card leads with status, cost and the next step.
+function moreHTML(p,f){
+  const rows=[],time=timeText(p),sources=sourceLinks(f);
+  if(f.billing&&f.tuitionLabel)rows.push('<div><dt>University tuition</dt><dd class="start-tuition">'+esc(f.tuitionLabel)+'</dd></div>');
+  if(time)rows.push('<div><dt>Est. time</dt><dd>'+esc(time)+'</dd></div>');
+  if(!rows.length&&!sources)return '';
+  return '<details class="start-card-more"><summary>Details</summary>'+(rows.length?'<dl>'+rows.join('')+'</dl>':'')+(sources?'<ul class="start-sources">'+sources+'</ul>':'')+'<p class="start-card-fine">Estimates are before aid and exclude living costs.</p></details>';
+}
+const phoneMQ=typeof matchMedia==='function'?matchMedia('(max-width:640px)'):null;
+const foldedOnce=new WeakSet();
+function foldPhoneNotes(){if(!phoneMQ)return;for(const d of document.querySelectorAll('details[data-fold-phone]')){if(foldedOnce.has(d))continue;foldedOnce.add(d);d.open=!phoneMQ.matches;}}
+if(phoneMQ?.addEventListener)phoneMQ.addEventListener('change',foldPhoneNotes);
 function card(p){
-  const s=info(p).start,cost=costText(p),pct=s&&s.total?Math.round(s.outside/s.total*100):0,fmt=(p.modalities||[]).map(m=>formats[m]||m).join(' · ');
+  const s=info(p).start,cost=costText(p),fmt=(p.modalities||[]).map(m=>formats[m]||m).join(' · ');
   const f=fit(p),badges=[...new Set([f.competencyBased===true?'Competency-based (CBE)':'',f.selfPaced===true?'Self-paced':f.selfPaced===false?'Term-based':'',f.billing?f.billingLabel||billingLabels[f.billing]:'',...(f.requirements||[]).map(item=>item.label),...(P.requirementBadges?.(f)||[])].filter(Boolean))];
-  return '<article class="start-card" data-plan="'+esc(p.id)+'"><div class="start-card-head"><p class="start-school">'+esc(p.school)+(fmt?' · '+esc(fmt):'')+'</p><h2>'+esc(p.title)+'</h2>'
+  const score=scoreHTML(p);
+  return '<article class="start-card'+(score?' has-score':'')+'" data-plan="'+esc(p.id)+'">'+score+'<div class="start-card-main"><div class="start-card-head"><p class="start-school">'+esc(p.school)+(fmt?' · '+esc(fmt):'')+'</p><h2>'+esc(p.title)+'</h2>'
     +(needsConfirmation(p)?'<span class="start-badge">Needs school confirmation</span>':'')+'</div>'
     +(badges.length?'<ul class="start-fit-badges" aria-label="Program features">'+badges.map(label=>'<li>'+esc(label)+'</li>').join('')+'</ul>':'')
-    +(f.billing&&f.tuitionLabel?'<p class="start-tuition">University tuition: '+esc(f.tuitionLabel)+'</p>':'')
-    +(personalEnabled?personalCard(p):'<div class="start-stats"><div class="start-stat"><span>'+costLabel(p)+'</span><strong'+(cost?' title="'+esc(costRange(p))+' before aid" aria-label="'+esc(costRange(p))+' before aid"':'')+'>'+(cost?esc(cost):'Ask the school')+'</strong>'+(partialCost(p)?'<small>'+esc(costMissing(p))+'</small>':'')+'</div>'
-    +'<div class="start-stat start-stat-accent"><span>Low-cost '+unit(p)+'</span><strong>'+(s?s.outside+' of '+s.total:'—')+'</strong></div></div>'
-    +(s?'<div class="start-bar" role="img" aria-label="'+esc(s.outside+' of '+s.total+' '+unit(p)+' can come from low-cost courses')+'"><span style="width:'+pct+'%"></span></div>':'')
-    +(s?'<p class="start-college-work"><strong>'+esc(s.university)+'</strong> '+unit(p)+' at the university in this plan</p>':''))
+    +(personalEnabled?personalCard(p):'<div class="start-stats"><div class="start-stat"><span>'+costLabel(p)+'</span><strong'+(cost?' title="'+esc(costRange(p))+' before aid" aria-label="'+esc(costRange(p))+' before aid"':'')+'>'+(cost?esc(cost):'Ask the school')+'</strong>'+(partialCost(p)?'<small>'+esc(costMissing(p))+'</small>':cost?'<small>before aid</small>':'')+'</div>'
+    +'<div class="start-stat start-stat-accent"><span>Low-cost '+unit(p)+'</span><strong>'+(s?s.outside+' of '+s.total:'—')+'</strong>'+(s?'<small class="start-college-work"><b>'+esc(s.university)+'</b> '+unit(p)+' at the university in this plan</small>':'')+'</div></div>')
     +(P.requirementsHTML?.(f,{compact:true})||'')
     +(canBuild(p)&&needsConfirmation(p)?confirmNote(p):'')
-    +(canBuild(p)?'<div class="start-card-actions"><a class="start-primary" data-build-plan="'+esc(p.id)+'" href="'+esc(personalReady(p)?personalLink(p):creditsUrl(p))+'">'+(personalReady(p)?'Review my plan':'Build this plan')+'</a>'
+    +(canBuild(p)?'<div class="start-card-actions"><a class="start-card-cta" data-build-plan="'+esc(p.id)+'" href="'+esc(personalReady(p)?personalLink(p):creditsUrl(p))+'">'+(personalReady(p)?'Review my plan':'Build this plan')+'</a>'
     +(info(p).page?'<a class="start-text-link" href="'+esc(info(p).page)+'">See every course</a>':'')+'</div>'
-    :'<p class="start-request-note" id="start-request-'+esc(p.id)+'"><strong>Not ready to build yet.</strong> '+esc(info(p).questions?.[0]||'Some of the school’s published rules for this plan are still being confirmed.')+'</p>'
-    +'<div class="start-card-actions"><a class="start-secondary start-request" data-request-plan="'+esc(p.id)+'" aria-describedby="start-request-'+esc(p.id)+'" href="'+esc(DegreeProgramCatalog.planRequestHref(p))+'">Request this plan</a></div>')+'</article>';
+    :'<details class="start-request-note" id="start-request-'+esc(p.id)+'" open data-fold-phone><summary><strong>Not ready to build yet.</strong></summary><p>'+esc(info(p).questions?.[0]||'Some of the school’s published rules for this plan are still being confirmed.')+'</p></details>'
+    +'<div class="start-card-actions"><a class="start-secondary start-request" data-request-plan="'+esc(p.id)+'" aria-describedby="start-request-'+esc(p.id)+'" href="'+esc(DegreeProgramCatalog.planRequestHref(p))+'">Request this plan</a></div>')
+    +moreHTML(p,f)+'</div></article>';
 }
 // Help me choose with a licensed-career answer: plans researched for that career only, with the licensure caveat. When
 // none exists yet the honest answer is a research request, not general degrees presented as a substitute.
@@ -178,7 +217,8 @@ function licensedHTML(list){
 }
 function chipGroup(id,name,options,current){
   const el=$(id);const legend=el.querySelector('legend').outerHTML;
-  el.innerHTML=legend+[['','All'],...options].map(([value,label])=>'<button type="button" class="start-chip" data-filter="'+name+'" data-value="'+esc(value)+'" aria-pressed="'+String(value===current)+'">'+esc(label)+'</button>').join('');
+  // The chips sit in their own row so only the row scrolls sideways on a phone; the legend stays put above it.
+  el.innerHTML=legend+'<div class="start-chip-row">'+[['','All'],...options].map(([value,label])=>'<button type="button" class="start-chip" data-filter="'+name+'" data-value="'+esc(value)+'" aria-pressed="'+String(value===current)+'">'+esc(label)+'</button>').join('')+'</div>';
 }
 function renderDegree(){
   queuePersonal();
@@ -191,6 +231,7 @@ function renderDegree(){
   document.body?.classList?.toggle('start-searching',Boolean(filters.q.trim()));
   const licensedEmpty=licensedIntent&&!list.length;$('start-filters').hidden=licensedEmpty;$('start-search-block').hidden=licensedEmpty;$('start-sort-row').hidden=licensedEmpty;$('start-active-filters').hidden=licensedEmpty;$('start-count').hidden=licensedEmpty;
   $('start-more').hidden=list.length<=limit;
+  foldPhoneNotes();
   chipGroup('start-subjects','subject',Object.entries(index.subjects).filter(([id])=>rows.some(p=>(info(p).subjects||[]).includes(id))),filters.subject);
   chipGroup('start-levels','level',Object.entries(levels).filter(([id])=>rows.some(p=>p.level===id)),filters.level);
   chipGroup('start-formats','format',Object.entries(formats).filter(([id])=>rows.some(p=>(p.modalities||[]).includes(id))),filters.format);
