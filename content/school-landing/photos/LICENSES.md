@@ -57,3 +57,17 @@ Files here are copied into `dist/images/schools/` at public-site build time.
 - Changes: Resized to 1200×900 (original was already 4:3)
 - Checked: 2026-12-03
 - Confirmation: CSU Global’s transfer-students page lists the address as 555 17th St., Ste. 1000, Denver, CO 80202 (capture cdab3c57284c96c6, checked 2026-12-01). The photo shows the building entrance with the gold lettering “555 SEVENTEENTH STREET.”
+
+## City-map fallback (schools with no licensed photo)
+
+Static map images used in the header-photo slot when a school landing has no `campusPhoto` but has a `cityMap` in `content/school-landing/<slug>.json`. A `campusPhoto` always takes precedence. Map data © OpenStreetMap contributors, https://www.openstreetmap.org/copyright (ODbL). The tiles are the standard OpenStreetMap raster style from tile.openstreetmap.org, fetched once (104 tiles, Dec 4, 2026) with an identifying User-Agent, stitched, desaturated and lightened, and given an orange (#C84A00) pin at the headquarters plus a city label. No live map, third-party request or API key is involved when the page loads.
+
+## claremont-lincoln-map.webp, claremont-lincoln-map-780.webp, claremont-lincoln-map-480.webp
+- Subject: Claremont, California, zoom 14, pin at Claremont Lincoln University, 150 W. First Street (34.0943593, -117.7155895; OSM node 7840092828)
+- Sizes: 960×720 (60,692 bytes), 780×585 (42,980 bytes), 480×360 (14,536 bytes), WebP
+- Caption on page: “Headquarters, Claremont, CA · Programs are online”
+
+## excelsior-map.webp, excelsior-map-780.webp, excelsior-map-480.webp
+- Subject: western Albany, New York, zoom 14, pin at Excelsior University, 7 Columbia Circle (42.7053426, -73.8630317; OSM “Excelsior College”)
+- Sizes: 960×720 (47,196 bytes), 780×585 (32,994 bytes), 480×360 (12,410 bytes), WebP
+- Caption on page: “Headquarters, Albany, NY · Programs are online”

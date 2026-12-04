@@ -31,6 +31,12 @@ export async function loadSchoolLandings(root){
       const p=data.campusPhoto;
       assert(p.src&&p.alt&&p.width&&p.height&&p.credit?.author&&p.credit.license&&p.credit.sourceUrl&&p.credit.licenseUrl,'School landing '+file+' campus photo needs src, alt, dimensions and a credit with author, license and source.');
     }
+    if(data.cityMap){
+      const m=data.cityMap;
+      assert(m.src&&m.alt&&m.width&&m.height&&m.caption&&Number.isFinite(m.lat)&&Number.isFinite(m.lon)&&m.zoom,'School landing '+file+' city map needs src, alt, dimensions, caption, lat, lon and zoom.');
+      assert(Math.abs(m.lat)<=90&&Math.abs(m.lon)<=180,'School landing '+file+' city map coordinates are out of range.');
+      assert(!m.srcset||m.sizes,'School landing '+file+' city map srcset needs sizes.');
+    }
     const ids=new Set((data.sources||[]).map(s=>s.id));
     const refs=o=>{if(Array.isArray(o))o.forEach(refs);else if(o&&typeof o==='object'){for(const [k,v] of Object.entries(o)){if(k==='sourceIds')for(const id of v)assert(ids.has(id),'School landing '+file+' cites unknown source '+id);else refs(v);}}};
     refs(data);
@@ -62,8 +68,17 @@ function campusPhoto(photo){
   if(!photo?.src||!photo.alt||!photo.width||!photo.height)return '';
   return '<figure class="sl-hero-photo"><img src="'+esc(photo.src)+'" alt="'+esc(photo.alt)+'" width="'+Number(photo.width)+'" height="'+Number(photo.height)+'" decoding="async">'+photoCredit(photo.credit)+'</figure>';
 }
+// Fallback header image for schools with no licensed photo: a static city map (OpenStreetMap tiles,
+// rendered once and committed under content/school-landing/photos/) with a pin at the headquarters.
+// A campusPhoto always wins, so adding a photo later replaces the map without removing cityMap.
+function cityMap(map){
+  if(!map?.src||!map.alt||!map.width||!map.height)return '';
+  const responsive=map.srcset?' srcset="'+esc(map.srcset)+'" sizes="'+esc(map.sizes)+'"':'';
+  const caption=map.caption?'<span class="sl-hero-map-place">'+esc(map.caption)+'</span> ':'';
+  return '<figure class="sl-hero-photo sl-hero-map"><img src="'+esc(map.src)+'"'+responsive+' alt="'+esc(map.alt)+'" width="'+Number(map.width)+'" height="'+Number(map.height)+'" decoding="async"><figcaption class="sl-hero-credit">'+caption+'<span class="sl-hero-map-credit">'+(caption?'· ':'')+'<a href="https://www.openstreetmap.org/copyright" rel="noopener" target="_blank">© OpenStreetMap contributors</a></span></figcaption></figure>';
+}
 function hero(data,refs){
-  const a=data.primaryAction,photo=campusPhoto(data.campusPhoto);
+  const a=data.primaryAction,photo=campusPhoto(data.campusPhoto)||cityMap(data.cityMap);
   return '<section class="site-container sl-hero'+(photo?' has-photo':'')+'"><div class="sl-hero-copy"><div class="sl-hero-id">'+schoolMarkHTML(data.school,'ds-school-mark sl-mark')+'<h1>'+esc(data.school)+'</h1></div>'
     +'<p class="sl-verdict">'+esc(data.verdict)+'</p>'
     +'<div class="sl-hero-actions"><a class="site-button" href="'+esc(a.href)+'">'+esc(a.label)+'</a>'+(data.actionNote?'<p class="sl-action-note">'+esc(data.actionNote)+'</p>':'')+'</div></div>'+photo+'</section>';
