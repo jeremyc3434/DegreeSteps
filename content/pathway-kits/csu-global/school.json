@@ -4,7 +4,7 @@
   "id": "csu-global",
   "name": "Colorado State University Global",
   "creditSystem": "semester",
-  "checkedOn": "2026-11-23",
+  "checkedOn": "2026-12-03",
   "sources": [
     {
       "id": "csu-global-sophia-partner-page",
@@ -28,6 +28,198 @@
       "checked": "2026-11-15",
       "copiedFor": "sophia-partner-import-csuglobal:provider-identity",
       "copiedFrom": "wgu/school.json"
+    },
+    {
+      "id": "sophia-soph-0086-current-offer",
+      "kind": "provider",
+      "title": "Sophia current Operations Management offering and source semester credits",
+      "url": "https://www.sophia.org/online-courses/business/operations-management/",
+      "checkedOn": "2026-11-17",
+      "retrieval": "full-public-course-page-opened",
+      "copiedFor": "csug-plan-review-2026-12-03:provider-identity",
+      "copiedFrom": "liberty/school.json"
+    },
+    {
+      "id": "sophia-soph-0086-current-offer-syllabus",
+      "kind": "provider",
+      "title": "Current syllabus linked by Sophia Operations Management course page",
+      "url": "https://cdn2.sophia.org/spcc_courses/283/syllabus_pdf/5845534b35f4ff8e1b521c0dbee6143d.pdf",
+      "checkedOn": "2026-11-17",
+      "retrieval": "Current provider-linked public PDF captured by root and read from local text extraction; independently checked code/ACE ID/3 semester hours.",
+      "sha256": "d3b6aea422fdd0414cd0b93b34fcf8dea4f7786148f8b843c11ade7a8186e55f",
+      "copiedFor": "csug-plan-review-2026-12-03:provider-identity",
+      "copiedFrom": "liberty/school.json"
+    },
+    {
+      "id": "sophia-soph-0033-current-offer",
+      "kind": "provider",
+      "title": "Sophia current Principles of Finance offering and source semester credits",
+      "url": "https://www.sophia.org/online-courses/business/principles-of-finance/",
+      "checkedOn": "2026-11-17",
+      "retrieval": "full-public-course-page-opened",
+      "checked": "2026-11-17",
+      "roles": [
+        "provider-identity"
+      ],
+      "provider": "Sophia",
+      "courseCodes": [
+        "SOPH-0033",
+        "BUSI1015"
+      ],
+      "copiedFor": "csug-plan-review-2026-12-03:provider-identity",
+      "copiedFrom": "wgu/school.json"
+    },
+    {
+      "id": "sophia-soph-0033-current-offer-syllabus",
+      "kind": "provider",
+      "title": "Current syllabus linked by Sophia Principles of Finance course page",
+      "url": "https://cdn2.sophia.org/spcc_courses/347/syllabus_pdf/4d60798f81f5bbbfd5d9f3eea0205ac9.pdf",
+      "checkedOn": "2026-11-17",
+      "retrieval": "Current provider-linked public PDF captured by root and read from local text extraction; independently checked code/ACE ID/3 semester hours.",
+      "sha256": "65ce55c2e74c5f2da1050652641913788cabe640f3deda2aec8a79ce0b7ce617",
+      "checked": "2026-11-17",
+      "roles": [
+        "provider-identity"
+      ],
+      "provider": "Sophia",
+      "courseCodes": [
+        "SOPH-0033",
+        "BUSI1015"
+      ],
+      "copiedFor": "csug-plan-review-2026-12-03:provider-identity",
+      "copiedFrom": "wgu/school.json"
+    },
+    {
+      "id": "csu-global-bs-business-management-page",
+      "title": "CSU Global: Online Bachelor’s in Business Management (program requirements, cost per credit, transfer)",
+      "url": "https://csuglobal.edu/academic-programs/undergraduate-degrees/bachelors-degree-business-management",
+      "capture": "content/source-captures/d6453e6eb4250716.txt",
+      "kind": "university",
+      "roles": [
+        "curriculum",
+        "program-page",
+        "pricing"
+      ],
+      "checked": "2026-12-03",
+      "edition": "CSU Global web page, accessed 2026-12-03",
+      "recheckBy": "2027-03-03",
+      "documentSha256": "d6453e6eb4250716a2765d8fd2aa6cafd33888ef60d1bf151e5d3534e86d88b6",
+      "documentHashBasis": "sha256 of the captured page text"
+    },
+    {
+      "id": "csu-global-general-education-page",
+      "title": "CSU Global: General education requirements (gtPathways)",
+      "url": "https://csuglobal.edu/academic-programs/undergraduate-degrees/successreadyr-general-education",
+      "capture": "content/source-captures/884c53ac2c959463.txt",
+      "kind": "university",
+      "roles": [
+        "curriculum",
+        "policy"
+      ],
+      "checked": "2026-12-03",
+      "edition": "CSU Global web page, accessed 2026-12-03",
+      "recheckBy": "2027-03-03",
+      "documentSha256": "884c53ac2c95946391c648ac5fee4890fd978e2955b6a5229ea2d2fb01e3121a",
+      "documentHashBasis": "sha256 of the captured page text"
+    },
+    {
+      "id": "csu-global-tuition-cost-2026",
+      "title": "CSU Global: Tuition and costs",
+      "url": "https://csuglobal.edu/tuition-aid/tuition-cost",
+      "capture": "content/source-captures/8d964655b8595b68.txt",
+      "kind": "university",
+      "roles": [
+        "pricing"
+      ],
+      "checked": "2026-12-03",
+      "edition": "CSU Global web page, accessed 2026-12-03",
+      "recheckBy": "2027-03-03",
+      "documentSha256": "8d964655b8595b684fc326a96df3bcef584bd529781ec5a3434602700b4e3be5",
+      "documentHashBasis": "sha256 of the captured page text"
+    },
+    {
+      "id": "csu-global-transfer-students-2026-12",
+      "title": "Colorado State University Global: Transfer students (transfer credit limits)",
+      "url": "https://csuglobal.edu/admissions/transfer-students",
+      "capture": "content/source-captures/cdab3c57284c96c6.txt",
+      "kind": "university",
+      "roles": [
+        "policy"
+      ],
+      "checked": "2026-12-01",
+      "edition": "CSU Global admissions transfer page (web), accessed 2026-12-01",
+      "recheckBy": "2027-03-01",
+      "documentSha256": "cdab3c57284c96c67eb21a0333b4cf11cbc32944b55546a24c072e5a90c183c5",
+      "documentHashBasis": "sha256 of the captured page text"
+    }
+  ],
+  "programDefaults": {
+    "format": "Online",
+    "modalities": [
+      "online"
+    ],
+    "paceModel": "course-term"
+  },
+  "publish": {
+    "path": "content/curricula/csu-global.json"
+  },
+  "programOrder": [
+    "bs-business-management"
+  ],
+  "policies": {
+    "oneAwardPerSourceCourse": {
+      "value": true,
+      "sourceIds": [
+        "csu-global-bs-business-management-page"
+      ],
+      "quotes": [
+        {
+          "sourceId": "csu-global-bs-business-management-page",
+          "text": "Remaining credits to reach 120 total credits"
+        }
+      ],
+      "basis": "A provider course may be listed under several requirements, but one completion supplies its credits once toward the 120 credits."
+    },
+    "transferMaxCredits": {
+      "value": 90,
+      "creditSystem": "semester",
+      "sourceIds": [
+        "csu-global-transfer-students-2026-12"
+      ],
+      "quotes": [
+        {
+          "sourceId": "csu-global-transfer-students-2026-12",
+          "text": "Up to 90 total transfer credits may be accepted"
+        }
+      ]
+    }
+  },
+  "routes": [
+    {
+      "id": "csu-global-bs-business-management",
+      "title": "B.S. in Business Management",
+      "school": "Colorado State University Global",
+      "schoolId": "csu-global",
+      "level": "bachelor",
+      "modalities": [
+        "online"
+      ],
+      "field": "business",
+      "fields": [
+        "business"
+      ],
+      "goals": [
+        "any-degree",
+        "career-growth",
+        "change-career"
+      ],
+      "paceModel": "course-term",
+      "url": "https://csuglobal.edu/academic-programs/undergraduate-degrees/bachelors-degree-business-management",
+      "sourceId": "csu-global-bs-business-management-page",
+      "degreeCredits": 120,
+      "creditUnit": "semester",
+      "status": "listed",
+      "checkedOn": "2026-12-03"
     }
   ]
 }

@@ -1,0 +1,1616 @@
+{
+  "kind": "pathway-kit-program",
+  "version": 1,
+  "slug": "bs-business-management",
+  "modelId": "curriculum-csu-global-bs-business-management",
+  "routeIds": [
+    "csu-global-bs-business-management"
+  ],
+  "title": "Bachelor of Science in Business Management",
+  "level": "bachelor",
+  "catalog": "CSU Global B.S. in Business Management program page (web), checked 2026-12-03",
+  "totalCredits": 120,
+  "review": {
+    "status": "reviewed",
+    "reviewer": "Grok Bot (accelerated-program sweep)",
+    "reviewedOn": "2026-12-03"
+  },
+  "policies": {
+    "transferMaxCredits": {
+      "value": 90,
+      "creditSystem": "semester",
+      "sourceIds": [
+        "csu-global-transfer-students-2026-12",
+        "csu-global-bs-business-management-page"
+      ],
+      "quotes": [
+        {
+          "sourceId": "csu-global-transfer-students-2026-12",
+          "text": "Up to 90 total transfer credits may be accepted"
+        },
+        {
+          "sourceId": "csu-global-bs-business-management-page",
+          "text": "Transfer up to 90 credits, including military service and career experience."
+        }
+      ]
+    }
+  },
+  "quotes": [
+    {
+      "sourceId": "csu-global-bs-business-management-page",
+      "text": "Total credits 120"
+    },
+    {
+      "sourceId": "csu-global-bs-business-management-page",
+      "text": "Core Degree Courses 30 Credits"
+    },
+    {
+      "sourceId": "csu-global-bs-business-management-page",
+      "text": "General Education Courses 31 Credits"
+    }
+  ],
+  "modelFields": {
+    "catalogYear": "Current program page, checked 2026-12-03",
+    "catalogIdentity": {
+      "kind": "reviewed-current-catalog",
+      "label": "CSU Global B.S. in Business Management program page (web), checked 2026-12-03",
+      "sourceUrl": "https://csuglobal.edu/academic-programs/undergraduate-degrees/bachelors-degree-business-management",
+      "checkedOn": "2026-12-03"
+    },
+    "defaultProviders": [
+      "Sophia"
+    ],
+    "institutionMinCredits": 30,
+    "upperMinCredits": 0,
+    "majorMinInstitutionCredits": 0,
+    "policyEvidence": {
+      "externalMaxCredits": {
+        "value": 90,
+        "creditSystem": "semester",
+        "sourceIds": [
+          "csu-global-transfer-students-2026-12"
+        ],
+        "quotes": [
+          {
+            "sourceId": "csu-global-transfer-students-2026-12",
+            "text": "Up to 90 total transfer credits may be accepted, including up to 64 credits from community colleges and up to 60 credits from non-traditional sources such as credit-by-exam or prior learning experiences."
+          }
+        ],
+        "scope": "Up to 90 of 120 credits in transfer, including up to 60 from non-traditional sources (credit by exam, prior learning)."
+      },
+      "institutionMinCredits": {
+        "value": 30,
+        "creditSystem": "semester",
+        "sourceIds": [
+          "csu-global-transfer-students-2026-12"
+        ],
+        "quotes": [
+          {
+            "sourceId": "csu-global-transfer-students-2026-12",
+            "text": "For a program with a 30-credit major, a student could transfer in all 31 General Education requirements and 59 elective credits and only need to complete 30 major credits at CSU Global."
+          }
+        ],
+        "scope": "120 credits minus the 90-credit transfer maximum: the 30 core credits are completed at CSU Global."
+      },
+      "alternativeMaxCredits": {
+        "value": 60,
+        "creditSystem": "semester",
+        "sourceIds": [
+          "csu-global-transfer-students-2026-12"
+        ],
+        "quotes": [
+          {
+            "sourceId": "csu-global-transfer-students-2026-12",
+            "text": "up to 60 credits from non-traditional sources such as credit-by-exam or prior learning experiences"
+          }
+        ],
+        "checkedOn": "2026-12-03",
+        "scope": "CSU Global names credit by exam and prior learning as non-traditional sources (up to 60). Whether Sophia credit counts in that 60 is not stated; ask CSU Global."
+      }
+    },
+    "alternativeMaxCredits": 60,
+    "alternativeCapSourceIds": [
+      "csu-global-transfer-students-2026-12"
+    ],
+    "pricing": {
+      "model": "per-credit",
+      "amount": 385,
+      "period": "credit",
+      "currency": "USD",
+      "fees": [],
+      "sourceIds": [
+        "csu-global-tuition-cost-2026",
+        "csu-global-bs-business-management-page"
+      ],
+      "sourceUrl": "https://csuglobal.edu/tuition-aid/tuition-cost",
+      "checkedOn": "2026-12-03",
+      "quotes": [
+        {
+          "sourceId": "csu-global-tuition-cost-2026",
+          "text": "Cost Per Credit: $385"
+        },
+        {
+          "sourceId": "csu-global-tuition-cost-2026",
+          "text": "Fees: $0"
+        },
+        {
+          "sourceId": "csu-global-tuition-cost-2026",
+          "text": "Once enrolled at CSU Global, we guarantee your tuition rate will remain the same from your first class to your last."
+        }
+      ],
+      "notes": [
+        "$385 per credit with no fees; CSU Global guarantees the rate from first class to last."
+      ],
+      "exclusions": [
+        "Textbooks and course materials are not included.",
+        "Military and partner discounts are not applied."
+      ]
+    },
+    "paceModel": "course-term",
+    "learningFormat": "Online, asynchronous 8-week courses",
+    "competencyBased": false,
+    "selfPaced": false,
+    "pacePolicy": {
+      "termWeeks": 8,
+      "sourceIds": [
+        "csu-global-bs-business-management-page"
+      ],
+      "basis": "8-week asynchronous courses with monthly start dates."
+    },
+    "paceSourceUrl": "https://csuglobal.edu/academic-programs/undergraduate-degrees/bachelors-degree-business-management",
+    "policySourceIds": [
+      "csu-global-bs-business-management-page",
+      "csu-global-general-education-page",
+      "csu-global-transfer-students-2026-12",
+      "csu-global-sophia-partner-page"
+    ],
+    "coverage": "complete",
+    "completeExecutablePathway": false,
+    "coverageLabel": "Complete 120-credit B.S. in Business Management ledger from CSU Global’s program and general-education pages, with outside options only from Sophia’s CSU Global partner page.",
+    "curriculumSections": [
+      {
+        "id": "general-education",
+        "title": "General Education (31 credits)",
+        "parentId": "general",
+        "requirementIds": [
+          "eng101",
+          "eng102",
+          "gen-humanities-1",
+          "gen-humanities-2",
+          "gen-math",
+          "gen-history",
+          "gen-social-science",
+          "gen-science-1",
+          "gen-science-2",
+          "gen-science-lab",
+          "gen-flex"
+        ],
+        "sourceId": "csu-global-general-education-page"
+      },
+      {
+        "id": "prerequisites",
+        "title": "Core prerequisites (6 credits)",
+        "parentId": "major",
+        "requirementIds": [
+          "ecn210",
+          "ecn215"
+        ],
+        "sourceId": "csu-global-bs-business-management-page"
+      },
+      {
+        "id": "core",
+        "title": "Core Degree Courses (30 credits)",
+        "parentId": "major",
+        "requirementIds": [
+          "org300",
+          "mgt300",
+          "mgt305",
+          "mgt315",
+          "fin300",
+          "mgt350",
+          "mgt351",
+          "mgt410",
+          "mgt405",
+          "mgt481"
+        ],
+        "sourceId": "csu-global-bs-business-management-page"
+      },
+      {
+        "id": "electives",
+        "title": "Electives (53 credits)",
+        "parentId": "elective",
+        "requirementIds": [
+          "elective-1",
+          "elective-2",
+          "elective-3",
+          "elective-4",
+          "elective-5",
+          "elective-6",
+          "elective-7",
+          "elective-8",
+          "elective-9",
+          "elective-10",
+          "elective-11",
+          "elective-12",
+          "elective-13",
+          "elective-14",
+          "elective-15",
+          "elective-16",
+          "elective-17",
+          "elective-18",
+          "elective-19"
+        ],
+        "sourceId": "csu-global-bs-business-management-page"
+      }
+    ],
+    "rulesNotes": [
+      "CSU Global accepts up to 90 transfer credits toward a 120-credit bachelor’s, including up to 64 from community colleges and up to 60 from non-traditional sources such as credit by exam or prior learning.",
+      "The ten core courses (30 credits) are taken at CSU Global in this plan, matching CSU Global’s own example of transferring the general education and electives and completing a 30-credit major.",
+      "Outside options come only from Sophia’s CSU Global partner page. Rows that name a CSU Global course code (for example ENG101, ECN210) join that course; category rows are placed in their general-education area or as electives. Sophia, not CSU Global, publishes these matches, so each needs CSU Global’s confirmation.",
+      "CSU Global lists 31 general-education credits; this plan models them as ten 3-credit courses plus a 1-credit science lab.",
+      "Students outside Colorado may need additional general-education credits for their state."
+    ],
+    "unresolved": [],
+    "policyReview": []
+  },
+  "requirements": [
+    {
+      "id": "eng101",
+      "code": "ENG101",
+      "title": "Composition I",
+      "credits": 3,
+      "category": "general",
+      "group": "general-education",
+      "subgroup": "communication",
+      "upper": false,
+      "institutionalOnly": false,
+      "areaRequirement": false,
+      "sourceIds": [
+        "csu-global-general-education-page",
+        "csu-global-bs-business-management-page"
+      ],
+      "quotes": [
+        {
+          "sourceId": "csu-global-general-education-page",
+          "text": "CSU Global General Education classes required:"
+        },
+        {
+          "sourceId": "csu-global-bs-business-management-page",
+          "text": "General Education Courses 31 Credits"
+        },
+        {
+          "sourceId": "csu-global-general-education-page",
+          "text": "2 English"
+        }
+      ],
+      "notes": "One of the two English courses; CSU Global’s gtPathways course is ENG101 Composition I."
+    },
+    {
+      "id": "eng102",
+      "code": "ENG102",
+      "title": "Composition II",
+      "credits": 3,
+      "category": "general",
+      "group": "general-education",
+      "subgroup": "communication",
+      "upper": false,
+      "institutionalOnly": false,
+      "areaRequirement": false,
+      "sourceIds": [
+        "csu-global-general-education-page",
+        "csu-global-bs-business-management-page"
+      ],
+      "quotes": [
+        {
+          "sourceId": "csu-global-general-education-page",
+          "text": "CSU Global General Education classes required:"
+        },
+        {
+          "sourceId": "csu-global-bs-business-management-page",
+          "text": "General Education Courses 31 Credits"
+        },
+        {
+          "sourceId": "csu-global-general-education-page",
+          "text": "2 English"
+        }
+      ],
+      "notes": "The second English course; CSU Global’s gtPathways course is ENG102 Composition II."
+    },
+    {
+      "id": "gen-humanities-1",
+      "title": "Humanities · 1 of 2",
+      "credits": 3,
+      "category": "general",
+      "group": "general-education",
+      "subgroup": "humanities",
+      "upper": false,
+      "institutionalOnly": false,
+      "areaRequirement": true,
+      "sourceIds": [
+        "csu-global-general-education-page",
+        "csu-global-bs-business-management-page"
+      ],
+      "quotes": [
+        {
+          "sourceId": "csu-global-general-education-page",
+          "text": "CSU Global General Education classes required:"
+        },
+        {
+          "sourceId": "csu-global-bs-business-management-page",
+          "text": "General Education Courses 31 Credits"
+        },
+        {
+          "sourceId": "csu-global-general-education-page",
+          "text": "2 Humanities"
+        }
+      ],
+      "notes": "General-education humanities course."
+    },
+    {
+      "id": "gen-humanities-2",
+      "title": "Humanities · 2 of 2",
+      "credits": 3,
+      "category": "general",
+      "group": "general-education",
+      "subgroup": "humanities",
+      "upper": false,
+      "institutionalOnly": false,
+      "areaRequirement": true,
+      "sourceIds": [
+        "csu-global-general-education-page",
+        "csu-global-bs-business-management-page"
+      ],
+      "quotes": [
+        {
+          "sourceId": "csu-global-general-education-page",
+          "text": "CSU Global General Education classes required:"
+        },
+        {
+          "sourceId": "csu-global-bs-business-management-page",
+          "text": "General Education Courses 31 Credits"
+        },
+        {
+          "sourceId": "csu-global-general-education-page",
+          "text": "2 Humanities"
+        }
+      ],
+      "notes": "General-education humanities course."
+    },
+    {
+      "id": "gen-math",
+      "title": "Mathematics",
+      "credits": 3,
+      "category": "general",
+      "group": "general-education",
+      "subgroup": "math",
+      "upper": false,
+      "institutionalOnly": false,
+      "areaRequirement": true,
+      "sourceIds": [
+        "csu-global-general-education-page",
+        "csu-global-bs-business-management-page"
+      ],
+      "quotes": [
+        {
+          "sourceId": "csu-global-general-education-page",
+          "text": "CSU Global General Education classes required:"
+        },
+        {
+          "sourceId": "csu-global-bs-business-management-page",
+          "text": "General Education Courses 31 Credits"
+        },
+        {
+          "sourceId": "csu-global-general-education-page",
+          "text": "1 Math"
+        }
+      ],
+      "notes": "One general-education math course (CSU Global lists MTH109, MTH122 and MTH156 for gtPathways)."
+    },
+    {
+      "id": "gen-history",
+      "title": "History",
+      "credits": 3,
+      "category": "general",
+      "group": "general-education",
+      "subgroup": "history",
+      "upper": false,
+      "institutionalOnly": false,
+      "areaRequirement": true,
+      "sourceIds": [
+        "csu-global-general-education-page",
+        "csu-global-bs-business-management-page"
+      ],
+      "quotes": [
+        {
+          "sourceId": "csu-global-general-education-page",
+          "text": "CSU Global General Education classes required:"
+        },
+        {
+          "sourceId": "csu-global-bs-business-management-page",
+          "text": "General Education Courses 31 Credits"
+        },
+        {
+          "sourceId": "csu-global-general-education-page",
+          "text": "1 History"
+        }
+      ],
+      "notes": "One history course (CSU Global lists HST201 and HST202 for gtPathways)."
+    },
+    {
+      "id": "gen-social-science",
+      "title": "Social Science",
+      "credits": 3,
+      "category": "general",
+      "group": "general-education",
+      "subgroup": "social-science",
+      "upper": false,
+      "institutionalOnly": false,
+      "areaRequirement": true,
+      "sourceIds": [
+        "csu-global-general-education-page",
+        "csu-global-bs-business-management-page"
+      ],
+      "quotes": [
+        {
+          "sourceId": "csu-global-general-education-page",
+          "text": "CSU Global General Education classes required:"
+        },
+        {
+          "sourceId": "csu-global-bs-business-management-page",
+          "text": "General Education Courses 31 Credits"
+        },
+        {
+          "sourceId": "csu-global-general-education-page",
+          "text": "1 Social Science"
+        }
+      ],
+      "notes": "One social-science course."
+    },
+    {
+      "id": "gen-science-1",
+      "title": "Science · 1 of 2",
+      "credits": 3,
+      "category": "general",
+      "group": "general-education",
+      "subgroup": "science",
+      "upper": false,
+      "institutionalOnly": false,
+      "areaRequirement": true,
+      "sourceIds": [
+        "csu-global-general-education-page",
+        "csu-global-bs-business-management-page"
+      ],
+      "quotes": [
+        {
+          "sourceId": "csu-global-general-education-page",
+          "text": "CSU Global General Education classes required:"
+        },
+        {
+          "sourceId": "csu-global-bs-business-management-page",
+          "text": "General Education Courses 31 Credits"
+        },
+        {
+          "sourceId": "csu-global-general-education-page",
+          "text": "2 Science"
+        }
+      ],
+      "notes": "General-education science course."
+    },
+    {
+      "id": "gen-science-2",
+      "title": "Science · 2 of 2",
+      "credits": 3,
+      "category": "general",
+      "group": "general-education",
+      "subgroup": "science",
+      "upper": false,
+      "institutionalOnly": false,
+      "areaRequirement": true,
+      "sourceIds": [
+        "csu-global-general-education-page",
+        "csu-global-bs-business-management-page"
+      ],
+      "quotes": [
+        {
+          "sourceId": "csu-global-general-education-page",
+          "text": "CSU Global General Education classes required:"
+        },
+        {
+          "sourceId": "csu-global-bs-business-management-page",
+          "text": "General Education Courses 31 Credits"
+        },
+        {
+          "sourceId": "csu-global-general-education-page",
+          "text": "2 Science"
+        }
+      ],
+      "notes": "General-education science course."
+    },
+    {
+      "id": "gen-science-lab",
+      "title": "Science lab (1 credit)",
+      "credits": 1,
+      "category": "general",
+      "group": "general-education",
+      "subgroup": "science",
+      "upper": false,
+      "institutionalOnly": false,
+      "areaRequirement": true,
+      "sourceIds": [
+        "csu-global-general-education-page",
+        "csu-global-bs-business-management-page"
+      ],
+      "quotes": [
+        {
+          "sourceId": "csu-global-general-education-page",
+          "text": "CSU Global General Education classes required:"
+        },
+        {
+          "sourceId": "csu-global-bs-business-management-page",
+          "text": "General Education Courses 31 Credits"
+        },
+        {
+          "sourceId": "csu-global-general-education-page",
+          "text": "2 Science"
+        }
+      ],
+      "notes": "CSU Global lists 31 general-education credits across ten courses. This plan models the extra credit as a 1-credit science lab, matching the “GE Natural Science Lab Only” rows on Sophia’s CSU Global page; confirm with CSU Global."
+    },
+    {
+      "id": "gen-flex",
+      "title": "Humanities, Social Science or History",
+      "credits": 3,
+      "category": "general",
+      "group": "general-education",
+      "subgroup": "flex",
+      "upper": false,
+      "institutionalOnly": false,
+      "areaRequirement": true,
+      "sourceIds": [
+        "csu-global-general-education-page",
+        "csu-global-bs-business-management-page"
+      ],
+      "quotes": [
+        {
+          "sourceId": "csu-global-general-education-page",
+          "text": "CSU Global General Education classes required:"
+        },
+        {
+          "sourceId": "csu-global-bs-business-management-page",
+          "text": "General Education Courses 31 Credits"
+        },
+        {
+          "sourceId": "csu-global-general-education-page",
+          "text": "1 Humanities OR Social Science OR History"
+        }
+      ],
+      "notes": "One more humanities, social-science or history course."
+    },
+    {
+      "id": "ecn210",
+      "code": "ECN210",
+      "title": "Microeconomic Principles",
+      "credits": 3,
+      "category": "major",
+      "group": "prerequisites",
+      "subgroup": "prerequisites",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "csu-global-bs-business-management-page"
+      ],
+      "quotes": [
+        {
+          "sourceId": "csu-global-bs-business-management-page",
+          "text": "The Bachelor of Science in Business Management program consists of ten 3-credit courses, listed in the suggested order of completion, plus two 3-credit prerequisites, ECN210 – Microeconomic Principles and ECN215 – Macroeconomic Principles."
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "ECN210",
+          "title": "Microeconomic Principles",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "csu-global-bs-business-management-page"
+          ]
+        }
+      ],
+      "notes": "Required 3-credit prerequisite for the business management core."
+    },
+    {
+      "id": "ecn215",
+      "code": "ECN215",
+      "title": "Macroeconomic Principles",
+      "credits": 3,
+      "category": "major",
+      "group": "prerequisites",
+      "subgroup": "prerequisites",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "csu-global-bs-business-management-page"
+      ],
+      "quotes": [
+        {
+          "sourceId": "csu-global-bs-business-management-page",
+          "text": "The Bachelor of Science in Business Management program consists of ten 3-credit courses, listed in the suggested order of completion, plus two 3-credit prerequisites, ECN210 – Microeconomic Principles and ECN215 – Macroeconomic Principles."
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "ECN215",
+          "title": "Macroeconomic Principles",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "csu-global-bs-business-management-page"
+          ]
+        }
+      ],
+      "notes": "Required 3-credit prerequisite for the business management core."
+    },
+    {
+      "id": "org300",
+      "code": "ORG300",
+      "title": "Applying Leadership Principles",
+      "credits": 3,
+      "category": "major",
+      "group": "core",
+      "subgroup": "core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "csu-global-bs-business-management-page",
+        "csu-global-transfer-students-2026-12"
+      ],
+      "quotes": [
+        {
+          "sourceId": "csu-global-bs-business-management-page",
+          "text": "ORG300 - Applying Leadership Principles"
+        },
+        {
+          "sourceId": "csu-global-bs-business-management-page",
+          "text": "The Bachelor of Science in Business Management program consists of ten 3-credit courses, listed in the suggested order of completion, plus two 3-credit prerequisites, ECN210 – Microeconomic Principles and ECN215 – Macroeconomic Principles."
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "ORG300",
+          "title": "Applying Leadership Principles",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "csu-global-bs-business-management-page"
+          ]
+        }
+      ],
+      "notes": "Core course, taken at CSU Global in this plan."
+    },
+    {
+      "id": "mgt300",
+      "code": "MGT300",
+      "title": "Principles of Management",
+      "credits": 3,
+      "category": "major",
+      "group": "core",
+      "subgroup": "core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "csu-global-bs-business-management-page",
+        "csu-global-transfer-students-2026-12"
+      ],
+      "quotes": [
+        {
+          "sourceId": "csu-global-bs-business-management-page",
+          "text": "MGT300 - Principles of Management"
+        },
+        {
+          "sourceId": "csu-global-bs-business-management-page",
+          "text": "The Bachelor of Science in Business Management program consists of ten 3-credit courses, listed in the suggested order of completion, plus two 3-credit prerequisites, ECN210 – Microeconomic Principles and ECN215 – Macroeconomic Principles."
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "MGT300",
+          "title": "Principles of Management",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "csu-global-bs-business-management-page"
+          ]
+        }
+      ],
+      "notes": "Core course, taken at CSU Global in this plan."
+    },
+    {
+      "id": "mgt305",
+      "code": "MGT305",
+      "title": "Introduction to International Business",
+      "credits": 3,
+      "category": "major",
+      "group": "core",
+      "subgroup": "core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "csu-global-bs-business-management-page",
+        "csu-global-transfer-students-2026-12"
+      ],
+      "quotes": [
+        {
+          "sourceId": "csu-global-bs-business-management-page",
+          "text": "MGT305 - Introduction to International Business"
+        },
+        {
+          "sourceId": "csu-global-bs-business-management-page",
+          "text": "The Bachelor of Science in Business Management program consists of ten 3-credit courses, listed in the suggested order of completion, plus two 3-credit prerequisites, ECN210 – Microeconomic Principles and ECN215 – Macroeconomic Principles."
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "MGT305",
+          "title": "Introduction to International Business",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "csu-global-bs-business-management-page"
+          ]
+        }
+      ],
+      "notes": "Core course, taken at CSU Global in this plan."
+    },
+    {
+      "id": "mgt315",
+      "code": "MGT315",
+      "title": "Business Law",
+      "credits": 3,
+      "category": "major",
+      "group": "core",
+      "subgroup": "core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "csu-global-bs-business-management-page",
+        "csu-global-transfer-students-2026-12"
+      ],
+      "quotes": [
+        {
+          "sourceId": "csu-global-bs-business-management-page",
+          "text": "MGT315 - Business Law"
+        },
+        {
+          "sourceId": "csu-global-bs-business-management-page",
+          "text": "The Bachelor of Science in Business Management program consists of ten 3-credit courses, listed in the suggested order of completion, plus two 3-credit prerequisites, ECN210 – Microeconomic Principles and ECN215 – Macroeconomic Principles."
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "MGT315",
+          "title": "Business Law",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "csu-global-bs-business-management-page"
+          ]
+        }
+      ],
+      "notes": "Core course, taken at CSU Global in this plan."
+    },
+    {
+      "id": "fin300",
+      "code": "FIN300",
+      "title": "Principles of Finance for the Private Sector",
+      "credits": 3,
+      "category": "major",
+      "group": "core",
+      "subgroup": "core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "csu-global-bs-business-management-page",
+        "csu-global-transfer-students-2026-12"
+      ],
+      "quotes": [
+        {
+          "sourceId": "csu-global-bs-business-management-page",
+          "text": "FIN300 - Principles of Finance for the Private Sector"
+        },
+        {
+          "sourceId": "csu-global-bs-business-management-page",
+          "text": "The Bachelor of Science in Business Management program consists of ten 3-credit courses, listed in the suggested order of completion, plus two 3-credit prerequisites, ECN210 – Microeconomic Principles and ECN215 – Macroeconomic Principles."
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "FIN300",
+          "title": "Principles of Finance for the Private Sector",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "csu-global-bs-business-management-page"
+          ]
+        }
+      ],
+      "notes": "Core course, taken at CSU Global in this plan."
+    },
+    {
+      "id": "mgt350",
+      "code": "MGT350",
+      "title": "Business Policy and Strategy",
+      "credits": 3,
+      "category": "major",
+      "group": "core",
+      "subgroup": "core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "csu-global-bs-business-management-page",
+        "csu-global-transfer-students-2026-12"
+      ],
+      "quotes": [
+        {
+          "sourceId": "csu-global-bs-business-management-page",
+          "text": "MGT350 - Business Policy and Strategy"
+        },
+        {
+          "sourceId": "csu-global-bs-business-management-page",
+          "text": "The Bachelor of Science in Business Management program consists of ten 3-credit courses, listed in the suggested order of completion, plus two 3-credit prerequisites, ECN210 – Microeconomic Principles and ECN215 – Macroeconomic Principles."
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "MGT350",
+          "title": "Business Policy and Strategy",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "csu-global-bs-business-management-page"
+          ]
+        }
+      ],
+      "notes": "Core course, taken at CSU Global in this plan."
+    },
+    {
+      "id": "mgt351",
+      "code": "MGT351",
+      "title": "Organizational Innovation and Change",
+      "credits": 3,
+      "category": "major",
+      "group": "core",
+      "subgroup": "core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "csu-global-bs-business-management-page",
+        "csu-global-transfer-students-2026-12"
+      ],
+      "quotes": [
+        {
+          "sourceId": "csu-global-bs-business-management-page",
+          "text": "MGT351 - Organizational Innovation and Change"
+        },
+        {
+          "sourceId": "csu-global-bs-business-management-page",
+          "text": "The Bachelor of Science in Business Management program consists of ten 3-credit courses, listed in the suggested order of completion, plus two 3-credit prerequisites, ECN210 – Microeconomic Principles and ECN215 – Macroeconomic Principles."
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "MGT351",
+          "title": "Organizational Innovation and Change",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "csu-global-bs-business-management-page"
+          ]
+        }
+      ],
+      "notes": "Core course, taken at CSU Global in this plan."
+    },
+    {
+      "id": "mgt410",
+      "code": "MGT410",
+      "title": "Project Management",
+      "credits": 3,
+      "category": "major",
+      "group": "core",
+      "subgroup": "core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "csu-global-bs-business-management-page",
+        "csu-global-transfer-students-2026-12"
+      ],
+      "quotes": [
+        {
+          "sourceId": "csu-global-bs-business-management-page",
+          "text": "MGT410 - Project Management"
+        },
+        {
+          "sourceId": "csu-global-bs-business-management-page",
+          "text": "The Bachelor of Science in Business Management program consists of ten 3-credit courses, listed in the suggested order of completion, plus two 3-credit prerequisites, ECN210 – Microeconomic Principles and ECN215 – Macroeconomic Principles."
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "MGT410",
+          "title": "Project Management",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "csu-global-bs-business-management-page"
+          ]
+        }
+      ],
+      "notes": "Core course, taken at CSU Global in this plan."
+    },
+    {
+      "id": "mgt405",
+      "code": "MGT405",
+      "title": "Management in the Global Economy",
+      "credits": 3,
+      "category": "major",
+      "group": "core",
+      "subgroup": "core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "csu-global-bs-business-management-page",
+        "csu-global-transfer-students-2026-12"
+      ],
+      "quotes": [
+        {
+          "sourceId": "csu-global-bs-business-management-page",
+          "text": "MGT405 - Management in the Global Economy"
+        },
+        {
+          "sourceId": "csu-global-bs-business-management-page",
+          "text": "The Bachelor of Science in Business Management program consists of ten 3-credit courses, listed in the suggested order of completion, plus two 3-credit prerequisites, ECN210 – Microeconomic Principles and ECN215 – Macroeconomic Principles."
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "MGT405",
+          "title": "Management in the Global Economy",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "csu-global-bs-business-management-page"
+          ]
+        }
+      ],
+      "notes": "Core course, taken at CSU Global in this plan."
+    },
+    {
+      "id": "mgt481",
+      "code": "MGT481",
+      "title": "Capstone: Business Management and Strategy",
+      "credits": 3,
+      "category": "major",
+      "group": "core",
+      "subgroup": "core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "csu-global-bs-business-management-page",
+        "csu-global-transfer-students-2026-12"
+      ],
+      "quotes": [
+        {
+          "sourceId": "csu-global-bs-business-management-page",
+          "text": "MGT481 - Capstone: Business Management and Strategy"
+        },
+        {
+          "sourceId": "csu-global-bs-business-management-page",
+          "text": "The Bachelor of Science in Business Management program consists of ten 3-credit courses, listed in the suggested order of completion, plus two 3-credit prerequisites, ECN210 – Microeconomic Principles and ECN215 – Macroeconomic Principles."
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "MGT481",
+          "title": "Capstone: Business Management and Strategy",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "csu-global-bs-business-management-page"
+          ]
+        }
+      ],
+      "notes": "Core course, taken at CSU Global in this plan."
+    },
+    {
+      "id": "elective-1",
+      "title": "Elective · 1 of 19",
+      "credits": 3,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "freeElective": true,
+      "selectionRequired": true,
+      "allocationOf": "electives",
+      "sourceIds": [
+        "csu-global-bs-business-management-page",
+        "csu-global-transfer-students-2026-12"
+      ],
+      "quotes": [
+        {
+          "sourceId": "csu-global-bs-business-management-page",
+          "text": "Remaining credits to reach 120 total credits"
+        },
+        {
+          "sourceId": "csu-global-transfer-students-2026-12",
+          "text": "For a program with a 30-credit major, a student could transfer in all 31 General Education requirements and 59 elective credits"
+        }
+      ],
+      "notes": "Elective credit to reach 120 credits (53 credits in this plan). An optional specialization can use these credits."
+    },
+    {
+      "id": "elective-2",
+      "title": "Elective · 2 of 19",
+      "credits": 3,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "freeElective": true,
+      "selectionRequired": true,
+      "allocationOf": "electives",
+      "sourceIds": [
+        "csu-global-bs-business-management-page",
+        "csu-global-transfer-students-2026-12"
+      ],
+      "quotes": [
+        {
+          "sourceId": "csu-global-bs-business-management-page",
+          "text": "Remaining credits to reach 120 total credits"
+        },
+        {
+          "sourceId": "csu-global-transfer-students-2026-12",
+          "text": "For a program with a 30-credit major, a student could transfer in all 31 General Education requirements and 59 elective credits"
+        }
+      ],
+      "notes": "Elective credit to reach 120 credits (53 credits in this plan). An optional specialization can use these credits."
+    },
+    {
+      "id": "elective-3",
+      "title": "Elective · 3 of 19",
+      "credits": 3,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "freeElective": true,
+      "selectionRequired": true,
+      "allocationOf": "electives",
+      "sourceIds": [
+        "csu-global-bs-business-management-page",
+        "csu-global-transfer-students-2026-12"
+      ],
+      "quotes": [
+        {
+          "sourceId": "csu-global-bs-business-management-page",
+          "text": "Remaining credits to reach 120 total credits"
+        },
+        {
+          "sourceId": "csu-global-transfer-students-2026-12",
+          "text": "For a program with a 30-credit major, a student could transfer in all 31 General Education requirements and 59 elective credits"
+        }
+      ],
+      "notes": "Elective credit to reach 120 credits (53 credits in this plan). An optional specialization can use these credits."
+    },
+    {
+      "id": "elective-4",
+      "title": "Elective · 4 of 19",
+      "credits": 3,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "freeElective": true,
+      "selectionRequired": true,
+      "allocationOf": "electives",
+      "sourceIds": [
+        "csu-global-bs-business-management-page",
+        "csu-global-transfer-students-2026-12"
+      ],
+      "quotes": [
+        {
+          "sourceId": "csu-global-bs-business-management-page",
+          "text": "Remaining credits to reach 120 total credits"
+        },
+        {
+          "sourceId": "csu-global-transfer-students-2026-12",
+          "text": "For a program with a 30-credit major, a student could transfer in all 31 General Education requirements and 59 elective credits"
+        }
+      ],
+      "notes": "Elective credit to reach 120 credits (53 credits in this plan). An optional specialization can use these credits."
+    },
+    {
+      "id": "elective-5",
+      "title": "Elective · 5 of 19",
+      "credits": 3,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "freeElective": true,
+      "selectionRequired": true,
+      "allocationOf": "electives",
+      "sourceIds": [
+        "csu-global-bs-business-management-page",
+        "csu-global-transfer-students-2026-12"
+      ],
+      "quotes": [
+        {
+          "sourceId": "csu-global-bs-business-management-page",
+          "text": "Remaining credits to reach 120 total credits"
+        },
+        {
+          "sourceId": "csu-global-transfer-students-2026-12",
+          "text": "For a program with a 30-credit major, a student could transfer in all 31 General Education requirements and 59 elective credits"
+        }
+      ],
+      "notes": "Elective credit to reach 120 credits (53 credits in this plan). An optional specialization can use these credits."
+    },
+    {
+      "id": "elective-6",
+      "title": "Elective · 6 of 19",
+      "credits": 3,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "freeElective": true,
+      "selectionRequired": true,
+      "allocationOf": "electives",
+      "sourceIds": [
+        "csu-global-bs-business-management-page",
+        "csu-global-transfer-students-2026-12"
+      ],
+      "quotes": [
+        {
+          "sourceId": "csu-global-bs-business-management-page",
+          "text": "Remaining credits to reach 120 total credits"
+        },
+        {
+          "sourceId": "csu-global-transfer-students-2026-12",
+          "text": "For a program with a 30-credit major, a student could transfer in all 31 General Education requirements and 59 elective credits"
+        }
+      ],
+      "notes": "Elective credit to reach 120 credits (53 credits in this plan). An optional specialization can use these credits."
+    },
+    {
+      "id": "elective-7",
+      "title": "Elective · 7 of 19",
+      "credits": 3,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "freeElective": true,
+      "selectionRequired": true,
+      "allocationOf": "electives",
+      "sourceIds": [
+        "csu-global-bs-business-management-page",
+        "csu-global-transfer-students-2026-12"
+      ],
+      "quotes": [
+        {
+          "sourceId": "csu-global-bs-business-management-page",
+          "text": "Remaining credits to reach 120 total credits"
+        },
+        {
+          "sourceId": "csu-global-transfer-students-2026-12",
+          "text": "For a program with a 30-credit major, a student could transfer in all 31 General Education requirements and 59 elective credits"
+        }
+      ],
+      "notes": "Elective credit to reach 120 credits (53 credits in this plan). An optional specialization can use these credits."
+    },
+    {
+      "id": "elective-8",
+      "title": "Elective · 8 of 19",
+      "credits": 3,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "freeElective": true,
+      "slot": {
+        "kind": "free-elective",
+        "label": "Any elective: college transfer credit or a CSU Global course"
+      },
+      "sourceIds": [
+        "csu-global-bs-business-management-page",
+        "csu-global-transfer-students-2026-12"
+      ],
+      "quotes": [
+        {
+          "sourceId": "csu-global-bs-business-management-page",
+          "text": "Remaining credits to reach 120 total credits"
+        },
+        {
+          "sourceId": "csu-global-transfer-students-2026-12",
+          "text": "For a program with a 30-credit major, a student could transfer in all 31 General Education requirements and 59 elective credits"
+        },
+        {
+          "sourceId": "csu-global-transfer-students-2026-12",
+          "text": "up to 60 credits from non-traditional sources such as credit-by-exam or prior learning experiences"
+        }
+      ],
+      "notes": "Open elective. CSU Global accepts at most 60 non-traditional credits, and this plan already uses 60 Sophia credits, so this slot needs regionally accredited college credit (up to 64 from community colleges) or a CSU Global course."
+    },
+    {
+      "id": "elective-9",
+      "title": "Elective · 9 of 19",
+      "credits": 3,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "freeElective": true,
+      "slot": {
+        "kind": "free-elective",
+        "label": "Any elective: college transfer credit or a CSU Global course"
+      },
+      "sourceIds": [
+        "csu-global-bs-business-management-page",
+        "csu-global-transfer-students-2026-12"
+      ],
+      "quotes": [
+        {
+          "sourceId": "csu-global-bs-business-management-page",
+          "text": "Remaining credits to reach 120 total credits"
+        },
+        {
+          "sourceId": "csu-global-transfer-students-2026-12",
+          "text": "For a program with a 30-credit major, a student could transfer in all 31 General Education requirements and 59 elective credits"
+        },
+        {
+          "sourceId": "csu-global-transfer-students-2026-12",
+          "text": "up to 60 credits from non-traditional sources such as credit-by-exam or prior learning experiences"
+        }
+      ],
+      "notes": "Open elective. CSU Global accepts at most 60 non-traditional credits, and this plan already uses 60 Sophia credits, so this slot needs regionally accredited college credit (up to 64 from community colleges) or a CSU Global course."
+    },
+    {
+      "id": "elective-10",
+      "title": "Elective · 10 of 19",
+      "credits": 3,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "freeElective": true,
+      "slot": {
+        "kind": "free-elective",
+        "label": "Any elective: college transfer credit or a CSU Global course"
+      },
+      "sourceIds": [
+        "csu-global-bs-business-management-page",
+        "csu-global-transfer-students-2026-12"
+      ],
+      "quotes": [
+        {
+          "sourceId": "csu-global-bs-business-management-page",
+          "text": "Remaining credits to reach 120 total credits"
+        },
+        {
+          "sourceId": "csu-global-transfer-students-2026-12",
+          "text": "For a program with a 30-credit major, a student could transfer in all 31 General Education requirements and 59 elective credits"
+        },
+        {
+          "sourceId": "csu-global-transfer-students-2026-12",
+          "text": "up to 60 credits from non-traditional sources such as credit-by-exam or prior learning experiences"
+        }
+      ],
+      "notes": "Open elective. CSU Global accepts at most 60 non-traditional credits, and this plan already uses 60 Sophia credits, so this slot needs regionally accredited college credit (up to 64 from community colleges) or a CSU Global course."
+    },
+    {
+      "id": "elective-11",
+      "title": "Elective · 11 of 19",
+      "credits": 3,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "freeElective": true,
+      "slot": {
+        "kind": "free-elective",
+        "label": "Any elective: college transfer credit or a CSU Global course"
+      },
+      "sourceIds": [
+        "csu-global-bs-business-management-page",
+        "csu-global-transfer-students-2026-12"
+      ],
+      "quotes": [
+        {
+          "sourceId": "csu-global-bs-business-management-page",
+          "text": "Remaining credits to reach 120 total credits"
+        },
+        {
+          "sourceId": "csu-global-transfer-students-2026-12",
+          "text": "For a program with a 30-credit major, a student could transfer in all 31 General Education requirements and 59 elective credits"
+        },
+        {
+          "sourceId": "csu-global-transfer-students-2026-12",
+          "text": "up to 60 credits from non-traditional sources such as credit-by-exam or prior learning experiences"
+        }
+      ],
+      "notes": "Open elective. CSU Global accepts at most 60 non-traditional credits, and this plan already uses 60 Sophia credits, so this slot needs regionally accredited college credit (up to 64 from community colleges) or a CSU Global course."
+    },
+    {
+      "id": "elective-12",
+      "title": "Elective · 12 of 19",
+      "credits": 3,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "freeElective": true,
+      "slot": {
+        "kind": "free-elective",
+        "label": "Any elective: college transfer credit or a CSU Global course"
+      },
+      "sourceIds": [
+        "csu-global-bs-business-management-page",
+        "csu-global-transfer-students-2026-12"
+      ],
+      "quotes": [
+        {
+          "sourceId": "csu-global-bs-business-management-page",
+          "text": "Remaining credits to reach 120 total credits"
+        },
+        {
+          "sourceId": "csu-global-transfer-students-2026-12",
+          "text": "For a program with a 30-credit major, a student could transfer in all 31 General Education requirements and 59 elective credits"
+        },
+        {
+          "sourceId": "csu-global-transfer-students-2026-12",
+          "text": "up to 60 credits from non-traditional sources such as credit-by-exam or prior learning experiences"
+        }
+      ],
+      "notes": "Open elective. CSU Global accepts at most 60 non-traditional credits, and this plan already uses 60 Sophia credits, so this slot needs regionally accredited college credit (up to 64 from community colleges) or a CSU Global course."
+    },
+    {
+      "id": "elective-13",
+      "title": "Elective · 13 of 19",
+      "credits": 3,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "freeElective": true,
+      "slot": {
+        "kind": "free-elective",
+        "label": "Any elective: college transfer credit or a CSU Global course"
+      },
+      "sourceIds": [
+        "csu-global-bs-business-management-page",
+        "csu-global-transfer-students-2026-12"
+      ],
+      "quotes": [
+        {
+          "sourceId": "csu-global-bs-business-management-page",
+          "text": "Remaining credits to reach 120 total credits"
+        },
+        {
+          "sourceId": "csu-global-transfer-students-2026-12",
+          "text": "For a program with a 30-credit major, a student could transfer in all 31 General Education requirements and 59 elective credits"
+        },
+        {
+          "sourceId": "csu-global-transfer-students-2026-12",
+          "text": "up to 60 credits from non-traditional sources such as credit-by-exam or prior learning experiences"
+        }
+      ],
+      "notes": "Open elective. CSU Global accepts at most 60 non-traditional credits, and this plan already uses 60 Sophia credits, so this slot needs regionally accredited college credit (up to 64 from community colleges) or a CSU Global course."
+    },
+    {
+      "id": "elective-14",
+      "title": "Elective · 14 of 19",
+      "credits": 3,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "freeElective": true,
+      "slot": {
+        "kind": "free-elective",
+        "label": "Any elective: college transfer credit or a CSU Global course"
+      },
+      "sourceIds": [
+        "csu-global-bs-business-management-page",
+        "csu-global-transfer-students-2026-12"
+      ],
+      "quotes": [
+        {
+          "sourceId": "csu-global-bs-business-management-page",
+          "text": "Remaining credits to reach 120 total credits"
+        },
+        {
+          "sourceId": "csu-global-transfer-students-2026-12",
+          "text": "For a program with a 30-credit major, a student could transfer in all 31 General Education requirements and 59 elective credits"
+        },
+        {
+          "sourceId": "csu-global-transfer-students-2026-12",
+          "text": "up to 60 credits from non-traditional sources such as credit-by-exam or prior learning experiences"
+        }
+      ],
+      "notes": "Open elective. CSU Global accepts at most 60 non-traditional credits, and this plan already uses 60 Sophia credits, so this slot needs regionally accredited college credit (up to 64 from community colleges) or a CSU Global course."
+    },
+    {
+      "id": "elective-15",
+      "title": "Elective · 15 of 19",
+      "credits": 3,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "freeElective": true,
+      "slot": {
+        "kind": "free-elective",
+        "label": "Any elective: college transfer credit or a CSU Global course"
+      },
+      "sourceIds": [
+        "csu-global-bs-business-management-page",
+        "csu-global-transfer-students-2026-12"
+      ],
+      "quotes": [
+        {
+          "sourceId": "csu-global-bs-business-management-page",
+          "text": "Remaining credits to reach 120 total credits"
+        },
+        {
+          "sourceId": "csu-global-transfer-students-2026-12",
+          "text": "For a program with a 30-credit major, a student could transfer in all 31 General Education requirements and 59 elective credits"
+        },
+        {
+          "sourceId": "csu-global-transfer-students-2026-12",
+          "text": "up to 60 credits from non-traditional sources such as credit-by-exam or prior learning experiences"
+        }
+      ],
+      "notes": "Open elective. CSU Global accepts at most 60 non-traditional credits, and this plan already uses 60 Sophia credits, so this slot needs regionally accredited college credit (up to 64 from community colleges) or a CSU Global course."
+    },
+    {
+      "id": "elective-16",
+      "title": "Elective · 16 of 19",
+      "credits": 3,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "freeElective": true,
+      "slot": {
+        "kind": "free-elective",
+        "label": "Any elective: college transfer credit or a CSU Global course"
+      },
+      "sourceIds": [
+        "csu-global-bs-business-management-page",
+        "csu-global-transfer-students-2026-12"
+      ],
+      "quotes": [
+        {
+          "sourceId": "csu-global-bs-business-management-page",
+          "text": "Remaining credits to reach 120 total credits"
+        },
+        {
+          "sourceId": "csu-global-transfer-students-2026-12",
+          "text": "For a program with a 30-credit major, a student could transfer in all 31 General Education requirements and 59 elective credits"
+        },
+        {
+          "sourceId": "csu-global-transfer-students-2026-12",
+          "text": "up to 60 credits from non-traditional sources such as credit-by-exam or prior learning experiences"
+        }
+      ],
+      "notes": "Open elective. CSU Global accepts at most 60 non-traditional credits, and this plan already uses 60 Sophia credits, so this slot needs regionally accredited college credit (up to 64 from community colleges) or a CSU Global course."
+    },
+    {
+      "id": "elective-17",
+      "title": "Elective · 17 of 19",
+      "credits": 3,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "freeElective": true,
+      "slot": {
+        "kind": "free-elective",
+        "label": "Any elective: college transfer credit or a CSU Global course"
+      },
+      "sourceIds": [
+        "csu-global-bs-business-management-page",
+        "csu-global-transfer-students-2026-12"
+      ],
+      "quotes": [
+        {
+          "sourceId": "csu-global-bs-business-management-page",
+          "text": "Remaining credits to reach 120 total credits"
+        },
+        {
+          "sourceId": "csu-global-transfer-students-2026-12",
+          "text": "For a program with a 30-credit major, a student could transfer in all 31 General Education requirements and 59 elective credits"
+        },
+        {
+          "sourceId": "csu-global-transfer-students-2026-12",
+          "text": "up to 60 credits from non-traditional sources such as credit-by-exam or prior learning experiences"
+        }
+      ],
+      "notes": "Open elective. CSU Global accepts at most 60 non-traditional credits, and this plan already uses 60 Sophia credits, so this slot needs regionally accredited college credit (up to 64 from community colleges) or a CSU Global course."
+    },
+    {
+      "id": "elective-18",
+      "title": "Elective · 18 of 19",
+      "credits": 1,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "freeElective": true,
+      "selectionRequired": true,
+      "allocationOf": "electives",
+      "sourceIds": [
+        "csu-global-bs-business-management-page",
+        "csu-global-transfer-students-2026-12"
+      ],
+      "quotes": [
+        {
+          "sourceId": "csu-global-bs-business-management-page",
+          "text": "Remaining credits to reach 120 total credits"
+        },
+        {
+          "sourceId": "csu-global-transfer-students-2026-12",
+          "text": "For a program with a 30-credit major, a student could transfer in all 31 General Education requirements and 59 elective credits"
+        }
+      ],
+      "notes": "Elective credit to reach 120 credits (53 credits in this plan). An optional specialization can use these credits."
+    },
+    {
+      "id": "elective-19",
+      "title": "Elective · 19 of 19",
+      "credits": 1,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "freeElective": true,
+      "selectionRequired": true,
+      "allocationOf": "electives",
+      "sourceIds": [
+        "csu-global-bs-business-management-page",
+        "csu-global-transfer-students-2026-12"
+      ],
+      "quotes": [
+        {
+          "sourceId": "csu-global-bs-business-management-page",
+          "text": "Remaining credits to reach 120 total credits"
+        },
+        {
+          "sourceId": "csu-global-transfer-students-2026-12",
+          "text": "For a program with a 30-credit major, a student could transfer in all 31 General Education requirements and 59 elective credits"
+        }
+      ],
+      "notes": "Elective credit to reach 120 credits (53 credits in this plan). An optional specialization can use these credits."
+    }
+  ]
+}
