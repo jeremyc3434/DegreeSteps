@@ -189,3 +189,147 @@ body .start-search input#start-q{border:0;border-radius:0;box-shadow:none;backgr
 body .start-search input#start-q:focus-visible{outline:none}
 button.start-text-link{background:none;border:0;padding:0 4px;font:inherit;font-weight:600;color:var(--tok-acc-text,#B84F00);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 @media (max-width:640px){.start-searching .start-paths{display:none}}
+
+/* ===== Rise stage 3: results page ===== */
+/* Phone chip groups: the legend sits on its own line above a row that scrolls sideways on its own, so scrolling to a
+   chip such as "On campus" never drags the legend over the neighbouring group. */
+@media (max-width:640px){
+  .start-chips{display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:6px;overflow:visible;mask-image:none;padding-bottom:0}
+  .start-chips legend{float:none;width:auto;margin:0}
+  .start-chip-row{display:flex;flex-wrap:nowrap;gap:8px;min-width:0;max-width:100%;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:thin;-webkit-overflow-scrolling:touch;mask-image:linear-gradient(to right,#000 calc(100% - 18px),transparent)}
+}
+@media (min-width:641px){.start-chip-row{display:contents}}
+
+/* Phone: compact the header so the first result card is fully above the bottom nav. */
+@media (max-width:900px){
+  .start-app{padding-bottom:calc(32px + var(--dp-bottom-nav-height,0px))}
+}
+@media (max-width:640px){
+  .start-app{padding-top:14px}
+  #start-step-degree.start-step{gap:12px}
+  #start-step-degree .start-progress{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;min-height:0}
+  #start-step-degree h1{font-size:28px}
+  .start-paths{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .start-path{flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;gap:6px;padding:10px 6px}
+  .start-path small{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .start-path strong{font-size:14px;line-height:1.25}
+  #start-search-block{gap:6px}
+  .start-sort-row .start-sort{flex-direction:row;align-items:center;justify-content:space-between}
+}
+
+/* Rated result cards: score column (head start + credit marks) beside the plan. */
+.start-results{grid-template-columns:minmax(0,1fr);gap:16px}
+.start-card{padding:0;gap:0;border-color:#e6e2da;border-radius:16px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr)}
+.start-card.has-score{grid-template-columns:176px minmax(0,1fr)}
+.start-card-main{display:flex;flex-direction:column;gap:14px;padding:22px 24px;min-width:0}
+.start-score{display:flex;flex-direction:column;gap:6px;padding:22px 18px;background:#f3f1ec;border-right:1px solid #e6e2da;min-width:0}
+.start-score p{margin:0}
+.start-score-label,.start-stat>span{font:600 11.5px/1.4 "Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--tok-muted,#526174)}
+.start-score-label sup a{font-size:10px;color:inherit;text-decoration:none;padding:0 2px}
+.start-score-value{display:flex;align-items:baseline;gap:1px;color:var(--tok-ink,#0b1220);letter-spacing:-.04em;line-height:1}
+.start-score-value strong{font-size:44px;font-weight:700;font-variant-numeric:tabular-nums}
+.start-score-value span{font-size:22px;font-weight:650}
+.start-marks{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:2px;max-width:128px;margin-top:10px}
+.start-marks i{display:block;aspect-ratio:1;border-radius:2px;background:var(--tok-slate,#c9d3e6)}
+.start-marks i.o{background:var(--tok-acc,#eb6600)}
+.start-card .start-school{font-size:14px}
+.start-card h2{font-size:22px;letter-spacing:-.03em;color:var(--tok-ink,#0b1220)}
+.start-badge{font-weight:600;color:#7a4a12;padding:2px 9px;border:1px solid #e8cf9f;border-radius:999px;background:#fffaf0}
+.start-stats{gap:18px;padding-top:12px;border-top:1px solid #ece9e2}
+.start-stat strong{font-family:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:600;font-size:22px}
+.start-stat small{font-size:13.5px}
+.start-stat-accent strong{color:var(--tok-ink,#0b1220)}
+.start-card-actions{padding-top:0}
+.start-card-cta{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:600;color:var(--tok-acc-text,#b84f00);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
+.start-card-cta::after{content:"→";text-decoration:none}
+.start-card-cta:hover{color:#8f3d00}
+.start-card-more{border-top:1px solid #ece9e2;padding-top:4px;margin-top:2px}
+.start-card-more>summary{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;font-size:15px;font-weight:600;color:var(--tok-ink,#0b1220);list-style:none}
+.start-card-more>summary::-webkit-details-marker{display:none}
+.start-card-more>summary::before{content:"";width:7px;height:7px;border-right:2px solid var(--tok-muted,#526174);border-bottom:2px solid var(--tok-muted,#526174);transform:rotate(-45deg);transition:transform 120ms ease;margin:0 3px}
+.start-card-more[open]>summary::before{transform:rotate(45deg)}
+.start-card-more dl{margin:4px 0 8px;display:grid;gap:8px}
+.start-card-more dl>div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 14px}
+.start-card-more dt{font-size:14px;font-weight:600;color:var(--tok-muted,#526174)}
+.start-card-more dd{margin:0;font-size:14.5px;line-height:1.5}
+.start-sources{margin:4px 0 8px;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--tok-muted,#526174)}
+.start-sources a{color:var(--tok-acc-text,#b84f00);font-weight:600}
+.start-card-fine{margin:0 0 8px;font-size:13.5px;color:var(--tok-muted,#526174)}
+.start-notes{margin:8px 0 0;font-size:13.5px;line-height:1.55;color:var(--tok-muted,#526174);max-width:80ch}
+.start-notes sup{font-size:10px}
+@media (max-width:640px){
+  .start-card.has-score{grid-template-columns:minmax(0,1fr)}
+  .start-score{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:4px 16px;border-right:0;border-bottom:1px solid #e6e2da;padding:16px 18px}
+  .start-score-label{grid-column:2;align-self:end}
+  .start-score-value{grid-column:1;grid-row:1/3}
+  .start-score-value strong{font-size:38px}
+  .start-marks{grid-column:2;grid-template-columns:none;grid-template-rows:repeat(2,8px);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:1.5px;max-width:none;margin:0}
+  .start-marks i{aspect-ratio:auto;border-radius:1px}
+  .start-card-main{padding:18px}
+  .start-card-more dl>div{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:1049px){.start-notes-fold{order:10}}
+/* Phone: the three ways to start become one short row, and Filters shares a line with Sort. */
+@media (max-width:640px){
+  .start-path svg{display:none}
+  .start-path{justify-content:center;min-height:48px;padding:8px 6px}
+  .start-filter-cluster{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;row-gap:12px}
+  .start-filter-cluster>*{grid-column:1/-1}
+  .start-filter-cluster>.start-filters-drawer{grid-row:2}
+  .start-filter-cluster>.start-sort-row{grid-column:2;grid-row:2;align-self:start;position:relative;z-index:1}
+  .start-filter-cluster>.start-active-filters{grid-row:3}
+  .start-filters-drawer[open]>summary{margin-bottom:14px}
+  .start-sort-row .start-sort{gap:8px}
+  .start-sort-row .start-sort select{max-width:200px;min-height:44px}
+  .start-filters .start-row{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:900px){html:has(body.start-page.dp-app-shell){scroll-padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
+
+/* Folded page note: one compact line under the results, at the end of the list. */
+.start-notes-fold{margin:4px 0 0;font-size:13.5px;color:var(--tok-muted,#526174)}
+.start-notes-fold>summary{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;font-weight:600;color:var(--tok-acc-text,#b84f00)}
+.start-notes-fold .start-notes{margin:0 0 8px}
+
+@media (max-width:640px){
+  .start-stats{gap:12px 16px}
+  .start-stat strong{font-size:19px;letter-spacing:-.02em}
+  /* Long "not ready" explanations fold away on phones; the first line stays visible. */
+  .start-request-note>summary{display:list-item;cursor:pointer;min-height:32px}
+  .start-request-note>summary strong{font-weight:650}
+}
+.start-request-note>summary{cursor:pointer}
+.start-request-note>p{margin:4px 0 0}
+@media (min-width:641px){.start-request-note>summary{list-style:none;cursor:default;pointer-events:none}.start-request-note>summary::-webkit-details-marker{display:none}}
+@media (max-width:640px){.start-sort-row .start-sort select{font-size:15px;max-width:212px;padding:0 6px}}
+
+/* Compact the phone header a little more so the first card's main action clears the bottom nav. */
+@media (max-width:640px){
+  .start-path{min-height:44px;padding:6px}
+  #start-step-degree.start-step{gap:10px}
+  .start-filter-cluster{row-gap:8px}
+}
+@media (min-width:1050px){
+  #start-step-degree{grid-template-areas:"progress progress" "title title" "paths paths" "quizmore quizmore" "filters count" "filters results" "filters more" "help help" "note note"}
+  .start-notes-fold{grid-area:note}
+}
+.start-card .start-request-note>summary{min-height:0;padding:0;margin:0;font-size:14px}
+@media (max-width:640px){.start-card .start-request-note>summary{min-height:32px;display:flex;align-items:center;gap:8px}.start-card .start-request-note>summary::before{content:"";width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);margin:0 2px}.start-card .start-request-note[open]>summary::before{transform:rotate(45deg)}.start-card .start-request-note>summary::-webkit-details-marker{display:none}.start-card .start-request-note>summary{list-style:none}}
+
+/* Rise: primary buttons use a 600 label. */
+body.start-page .start-primary{font-weight:600}
+body.start-page .start-secondary{font-weight:600}
+/* Phone: the first card's action sits above the bottom nav on a 390×844 screen. The search keeps its label for screen
+   readers; the placeholder says the same thing on screen. */
+@media (max-width:640px){
+  #start-search-block .start-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  #start-step-degree h1{font-size:26px}
+  .start-count{font-size:13.5px;line-height:1.4}
+  .start-card-main{gap:10px;padding:14px 16px 6px}
+  .start-score{padding:12px 16px}
+  .start-stats{padding-top:10px;gap:8px 14px}
+  .start-stat{gap:2px}
+  .start-stat small{font-size:13px;line-height:1.35}
+  .start-card .start-card-head{gap:2px}
+  .start-card h2{font-size:20px}
+  .start-fit-badges{margin:0}
+}
