@@ -182,3 +182,30 @@ Static map images used in the header-photo slot when a school landing has no `ca
 - Sizes: 960×720, 780×585, 480×360, WebP
 - Caption on page: “Chandler, AZ · Headquarters; programs are also online”
 - Why a map: the only Commons photos show a 2008 Houston facility that may no longer be in use, so the headquarters map is used instead.
+
+## ivy-tech-valparaiso.webp
+- Subject: Ivy Tech Community College Valparaiso campus building, Indiana (2010)
+- Source: https://commons.wikimedia.org/wiki/File:Northwest_IVY_P7260095.jpg
+- Original: https://upload.wikimedia.org/wikipedia/commons/e/ee/Northwest_IVY_P7260095.jpg
+- Author: Chris Light, https://commons.wikimedia.org/wiki/User:Chris_Light
+- License: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+- Changes: Resized to 1200×900
+- Checked: 2026-12-04
+
+## strayer-washington-dc.webp
+- Subject: Entrance of a Strayer University building, Washington, D.C.
+- Source: https://commons.wikimedia.org/wiki/File:Strayer_University.jpg
+- Original: https://upload.wikimedia.org/wikipedia/commons/5/5d/Strayer_University.jpg
+- Author: Kurt Kaiser
+- License: CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/
+- Changes: Cropped to 4:3 and resized to 1200×900
+- Checked: 2026-12-04
+
+## embry-riddle-daytona-beach.webp
+- Subject: Embry-Riddle Aeronautical University Daytona Beach campus with Wright Flyer sculpture
+- Source: https://commons.wikimedia.org/wiki/File:Embry%E2%80%93Riddle_Daytona_Beach_campus.jpg
+- Original: https://upload.wikimedia.org/wikipedia/commons/7/7e/Embry%E2%80%93Riddle_Daytona_Beach_campus.jpg
+- Author: U.S. Navy photo by Scott A. Thornbloom
+- License: Public domain (work of a U.S. federal employee), https://creativecommons.org/publicdomain/mark/1.0/
+- Changes: Cropped to 4:3 and resized to 1200×900
+- Checked: 2026-12-04
