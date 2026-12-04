@@ -1,0 +1,214 @@
+{
+  "schemaVersion": 1,
+  "school": "Southern New Hampshire University",
+  "shortName": "SNHU",
+  "slug": "southern-new-hampshire-university",
+  "officialUrl": "https://www.snhu.edu/",
+  "seoTitle": "SNHU transfer credit, cost and scholarships",
+  "description": "SNHU: online transfer limit, 2026–27 online tuition, scholarships, pros and cons, and the Sophia and Study.com credits SNHU lists.",
+  "verdict": "An online-focused university with eight-week terms. SNHU lets you transfer up to 90 credits toward an online bachelor’s degree and lists matches for Sophia, Study.com, StraighterLine, CLEP and UPI Study.",
+  "primaryAction": {
+    "label": "Build my plan at this school",
+    "href": "/portal.html?school=Southern%20New%20Hampshire%20University"
+  },
+  "actionNote": "Free to use. SNHU decides how your credit applies.",
+  "checkedOn": "2026-12-03",
+  "sources": [
+    {
+      "id": "snhu-accred",
+      "title": "SNHU official accreditation statement",
+      "url": "https://www.snhu.edu/about-us/accreditations",
+      "checkedOn": "2026-11-16"
+    },
+    {
+      "id": "snhu-terms",
+      "title": "SNHU online term lengths and start dates",
+      "url": "https://www.snhu.edu/admission/online/term-start-dates",
+      "checkedOn": "2026-11-02"
+    },
+    {
+      "id": "snhu-transfer",
+      "title": "SNHU transferring college credits (online bachelor’s limit)",
+      "url": "https://www.snhu.edu/admission/transferring-credits",
+      "checkedOn": "2026-12-01"
+    },
+    {
+      "id": "snhu-tuition",
+      "title": "SNHU 2026–27 online undergraduate tuition",
+      "url": "https://www.snhu.edu/tuition-and-financial-aid/online",
+      "checkedOn": "2026-11-02"
+    },
+    {
+      "id": "snhu-cpl",
+      "title": "SNHU University Catalog (Fall 2026): Credit for Prior Learning",
+      "url": "https://snhu.kuali.co/api/v1/catalog/policy/69e917a2592741290eff3c61/S1Xo6NN5W",
+      "checkedOn": "2026-12-03"
+    },
+    {
+      "id": "snhu-sch",
+      "title": "SNHU ways to save on tuition (scholarships)",
+      "url": "https://www.snhu.edu/tuition-and-financial-aid/paying-for-college/ways-to-save",
+      "checkedOn": "2026-12-03"
+    }
+  ],
+  "facts": [
+    {
+      "label": "Accreditation",
+      "value": "NECHE",
+      "note": "New England Commission of Higher Education; reported active",
+      "sourceIds": [
+        "snhu-accred"
+      ]
+    },
+    {
+      "label": "Study format",
+      "value": "Online and campus",
+      "note": "Online undergraduate courses run in eight-week terms.",
+      "sourceIds": [
+        "snhu-terms"
+      ]
+    },
+    {
+      "label": "Tuition",
+      "value": "Online: $354 per credit",
+      "note": "2026–27 online undergraduate tuition, before fees.",
+      "sourceIds": [
+        "snhu-tuition"
+      ]
+    },
+    {
+      "label": "Transfer credit cap",
+      "value": "Up to 90 of 120 credits",
+      "note": "SNHU: up to 90 credits from previous college courses or other life and work experience, up to 75% of an online bachelor’s degree.",
+      "sourceIds": [
+        "snhu-transfer"
+      ]
+    }
+  ],
+  "paths": {
+    "intro": "SNHU’s Credit for Prior Learning catalog lists matches for several low-cost providers and exams.",
+    "sources": [
+      {
+        "name": "Sophia",
+        "count": "43 courses with a published match",
+        "cost": "$99 per month membership",
+        "href": "/credit-sources/sophia/",
+        "sourceIds": [
+          "snhu-cpl"
+        ]
+      },
+      {
+        "name": "Study.com",
+        "count": "43 courses with a published match",
+        "cost": "$235 per month College Saver Pro",
+        "condition": "A cheaper eligible Study.com plan may cost less.",
+        "href": "/credit-sources/study-com/",
+        "sourceIds": [
+          "snhu-cpl"
+        ]
+      },
+      {
+        "name": "StraighterLine",
+        "count": "24 courses with a published match",
+        "cost": "$99 per month plus course charges",
+        "href": "/credit-sources/straighterline/",
+        "sourceIds": [
+          "snhu-cpl"
+        ]
+      },
+      {
+        "name": "CLEP exams",
+        "count": "11 exams with a published match",
+        "cost": "$97 exam fee, plus proctoring",
+        "href": "/credit-sources/clep/",
+        "sourceIds": [
+          "snhu-cpl"
+        ]
+      },
+      {
+        "name": "UPI Study",
+        "count": "11 courses with a published match",
+        "cost": "About $250 per course",
+        "href": "/credit-sources/upi-study/",
+        "sourceIds": [
+          "snhu-cpl"
+        ]
+      }
+    ],
+    "notListed": ""
+  },
+  "scholarships": {
+    "intro": "SNHU does not publish an automatic GPA scholarship grid for online undergraduates. Its scholarships are mostly need-based or by application.",
+    "items": [
+      {
+        "name": "NH Governor’s Scholarship",
+        "amount": "$1,000–$2,000 per year",
+        "amountNote": "$2,000 for designated New Hampshire scholars; $1,000 for non-NH scholars.",
+        "who": "First-time, full-time Pell Grant recipients who meet New Hampshire residency or high school rules.",
+        "how": "Through financial aid; confirm eligibility with SNHU",
+        "sourceIds": [
+          "snhu-sch"
+        ]
+      }
+    ]
+  },
+  "pros": [
+    {
+      "text": "Up to 90 credits can transfer toward a 120-credit online bachelor’s degree.",
+      "sourceIds": [
+        "snhu-transfer"
+      ]
+    },
+    {
+      "text": "SNHU lists matches for Sophia, Study.com, StraighterLine, CLEP and UPI Study.",
+      "sourceIds": [
+        "snhu-cpl"
+      ]
+    },
+    {
+      "text": "Online undergraduate courses run in eight-week terms.",
+      "sourceIds": [
+        "snhu-terms"
+      ]
+    }
+  ],
+  "cons": [
+    {
+      "text": "Course deadlines and prerequisites still shape how fast you finish.",
+      "sourceIds": [
+        "snhu-terms"
+      ]
+    },
+    {
+      "text": "Transfer credit must also fit the requirements of your exact degree.",
+      "sourceIds": [
+        "snhu-transfer"
+      ]
+    },
+    {
+      "text": "No automatic GPA scholarship is published for online undergraduates.",
+      "sourceIds": [
+        "snhu-sch"
+      ]
+    }
+  ],
+  "bestFor": [
+    "Online students who like a regular course calendar.",
+    "Students with prior college credit or approved prior learning."
+  ],
+  "notFor": [
+    "Students looking for self-paced, subscription-priced study.",
+    "Online students counting on an automatic merit scholarship."
+  ],
+  "requestPlanHref": "/request-plan.html?school=Southern%20New%20Hampshire%20University",
+  "faq": [
+    {
+      "question": "How many transfer credits does SNHU accept?",
+      "answer": "SNHU says you can transfer in up to 90 credits from previous college courses or other life and work experience, which is up to 75% of an SNHU online bachelor’s degree."
+    },
+    {
+      "question": "Does SNHU accept Sophia and Study.com credit?",
+      "answer": "SNHU’s Credit for Prior Learning catalog lists matches for Sophia and Study.com courses, as well as StraighterLine, CLEP and UPI Study. SNHU decides which degree requirements transferred credit meets."
+    }
+  ]
+}

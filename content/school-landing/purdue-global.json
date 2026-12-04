@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "school": "Purdue Global",
+  "shortName": "Purdue Global",
+  "slug": "purdue-global",
+  "officialUrl": "https://www.purdueglobal.edu/",
+  "seoTitle": "Purdue Global transfer credit and degree planning",
+  "description": "Purdue Global: prior-learning limit, ExcelTrack competency-based study, pros and cons, and what to confirm before you transfer credit.",
+  "verdict": "Purdue University Global is an online university with ExcelTrack, a competency-based option in some programs. Purdue Global says prior learning can cover up to 75% of an undergraduate degree.",
+  "primaryAction": {
+    "label": "Build my plan at this school",
+    "href": "/portal.html?school=Purdue%20Global"
+  },
+  "actionNote": "Free to use. Purdue Global decides how your credit applies.",
+  "checkedOn": "2026-12-03",
+  "sources": [
+    {
+      "id": "usdoe-dapip",
+      "title": "U.S. Department of Education DAPIP: institutional accreditation records",
+      "url": "https://ope.ed.gov/dapip/#/download-data-files",
+      "checkedOn": "2026-11-30"
+    },
+    {
+      "id": "pg-transfer",
+      "title": "Purdue Global transfer college credits and experiential learning",
+      "url": "https://www.purdueglobal.edu/transfer-students/",
+      "checkedOn": "2026-12-01"
+    },
+    {
+      "id": "pg-catalog",
+      "title": "Purdue University Global 2026–2027 Catalog: ExcelTrack learning path",
+      "url": "https://catalog.purdueglobal.edu/pdf/pg-academic-catalog.pdf",
+      "checkedOn": "2026-12-01"
+    },
+    {
+      "id": "pg-excel",
+      "title": "Purdue Global ExcelTrack: competency-based degree offerings",
+      "url": "https://www.purdueglobal.edu/student-experience/personalized-learning/",
+      "checkedOn": "2026-12-01"
+    }
+  ],
+  "facts": [
+    {
+      "label": "Accreditation",
+      "value": "HLC",
+      "note": "Higher Learning Commission; reported active",
+      "sourceIds": [
+        "usdoe-dapip"
+      ]
+    },
+    {
+      "label": "Study format",
+      "value": "Online",
+      "note": "ExcelTrack is a competency-based, asynchronous option for some programs.",
+      "sourceIds": [
+        "pg-excel"
+      ]
+    },
+    {
+      "label": "Transfer credit cap",
+      "value": "Up to 75% of an undergraduate degree",
+      "note": "Purdue Global: prior learning can cover “up to 75% of your undergraduate degree.”",
+      "sourceIds": [
+        "pg-transfer"
+      ]
+    }
+  ],
+  "pros": [
+    {
+      "text": "Prior learning can cover up to 75% of an undergraduate degree.",
+      "sourceIds": [
+        "pg-transfer"
+      ]
+    },
+    {
+      "text": "ExcelTrack lets self-directed students accelerate, with no required class times.",
+      "sourceIds": [
+        "pg-excel",
+        "pg-catalog"
+      ]
+    }
+  ],
+  "cons": [
+    {
+      "text": "ExcelTrack is not offered for every program or academic calendar.",
+      "sourceIds": [
+        "pg-catalog"
+      ]
+    },
+    {
+      "text": "ExcelTrack savings depend on a heavy course load and rapid pace, so it is not the best fit for slower students.",
+      "sourceIds": [
+        "pg-catalog"
+      ]
+    }
+  ],
+  "bestFor": [
+    "Online students with prior college credit, certifications or work experience.",
+    "Self-directed students in a program that offers ExcelTrack."
+  ],
+  "notFor": [
+    "Students who want scheduled live classes.",
+    "Students who cannot keep a heavy course load in a term."
+  ],
+  "requestPlanHref": "/request-plan.html?school=Purdue%20Global"
+}

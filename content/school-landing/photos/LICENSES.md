@@ -1,0 +1,49 @@
+# Campus photo licenses
+
+Files here are copied into `dist/images/schools/` at public-site build time.
+
+## asu-downtown-phoenix.webp
+- Subject: Walter Cronkite School of Journalism, ASU Downtown Phoenix campus
+- Source: https://commons.wikimedia.org/wiki/File:Walter_Cronkite_School_of_Journalism.jpg
+- Original: https://upload.wikimedia.org/wikipedia/commons/6/6f/Walter_Cronkite_School_of_Journalism.jpg
+- Author: Visitor7
+- License: CC BY-SA 3.0, https://creativecommons.org/licenses/by-sa/3.0/
+- Changes: Cropped and resized to 1200×900
+- Checked: 2026-12-03
+
+## liberty-lynchburg.webp
+- Subject: Commons Lawn, Liberty University, Lynchburg, 2024
+- Source: https://commons.wikimedia.org/wiki/File:Commons_Lawn,_2024.jpg
+- Original: https://upload.wikimedia.org/wikipedia/commons/1/18/Commons_Lawn%2C_2024.jpg
+- Author: Northern-Virginia-Photographer, https://commons.wikimedia.org/wiki/User:Northern-Virginia-Photographer
+- License: CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/
+- Changes: Cropped and resized to 1200×900
+- Checked: 2026-12-03
+- Note: A construction crane remains visible in the upper right.
+
+## gcu-phoenix.webp
+- Subject: Courtyard between residence halls, Grand Canyon University, Phoenix
+- Source: https://commons.wikimedia.org/wiki/File:Grand_Canyon_University_Phoenix_Campus_-_panoramio_(36).jpg
+- Original: https://upload.wikimedia.org/wikipedia/commons/7/75/Grand_Canyon_University_Phoenix_Campus_-_panoramio_%2836%29.jpg
+- Author: davidpinter
+- License: CC BY 3.0, https://creativecommons.org/licenses/by/3.0/
+- Changes: Cropped and resized to 1200×900
+- Checked: 2026-12-03
+
+## tesu-trenton.webp
+- Subject: Kelsey Building (Kelsey Complex), Thomas Edison State University, Trenton, New Jersey
+- Source: https://commons.wikimedia.org/wiki/File:Thomas_Edison_State_University,_Kelsey_Complex,_Trenton,_NJ.jpg
+- Original: https://upload.wikimedia.org/wikipedia/commons/2/2f/Thomas_Edison_State_University%2C_Kelsey_Complex%2C_Trenton%2C_NJ.jpg
+- Author: Kellysacc0, https://commons.wikimedia.org/wiki/User:Kellysacc0
+- License: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+- Changes: Cropped and resized to 1200×900
+- Checked: 2026-12-03
+
+## etamu-commerce.webp
+- Subject: James G. Gee Library, East Texas A&M University, Commerce, Texas (photographed in 2016, when the university was named Texas A&M University–Commerce)
+- Source: https://commons.wikimedia.org/wiki/File:Texas_A%26M_University%E2%80%93Commerce_March_2016_038_(James_G._Gee_Library).jpg
+- Original: https://upload.wikimedia.org/wikipedia/commons/4/4d/Texas_A%26M_University%E2%80%93Commerce_March_2016_038_%28James_G._Gee_Library%29.jpg
+- Author: Michael Barera, https://commons.wikimedia.org/wiki/User:Michael_Barera
+- License: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+- Changes: Cropped and resized to 1200×900
+- Checked: 2026-12-03

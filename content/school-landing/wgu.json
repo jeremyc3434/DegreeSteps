@@ -1,0 +1,212 @@
+{
+  "schemaVersion": 1,
+  "school": "Western Governors University",
+  "shortName": "WGU",
+  "slug": "western-governors-university",
+  "officialUrl": "https://www.wgu.edu/",
+  "seoTitle": "WGU transfer credit, cost and scholarships",
+  "description": "WGU: competency-based six-month terms, transfer rules, tuition, pros and cons, and the Sophia, Study.com and Saylor credits WGU lists.",
+  "verdict": "An online, competency-based university with flat-rate six-month terms. WGU’s transfer ceiling is 75%, but some competencies in each degree cannot be transferred, and transfer work must be evaluated before the first term.",
+  "primaryAction": {
+    "label": "Build my plan at this school",
+    "href": "/portal.html?school=Western%20Governors%20University"
+  },
+  "actionNote": "Free to use. WGU decides how your credit applies.",
+  "checkedOn": "2026-12-03",
+  "sources": [
+    {
+      "id": "wgu-catalog",
+      "title": "WGU October 2026 catalog: transfer policy",
+      "url": "https://www.wgu.edu/content/dam/wgu-65-assets/western-governors/documents/institutional-catalog/2026/catalog-october-2026.pdf",
+      "checkedOn": "2026-11-02"
+    },
+    {
+      "id": "wgu-transfer",
+      "title": "WGU pre-enrollment transcript and transfer timing",
+      "url": "https://www.wgu.edu/admissions/transfers/transfer-to-wgu.html",
+      "checkedOn": "2026-11-02"
+    },
+    {
+      "id": "wgu-tuition",
+      "title": "WGU B.S. Project Management tuition and resource fee",
+      "url": "https://www.wgu.edu/online-business-degrees/project-management-bachelors-program.html",
+      "checkedOn": "2026-11-02"
+    },
+    {
+      "id": "wgu-accred",
+      "title": "WGU official accreditation statement",
+      "url": "https://www.wgu.edu/student-experience/how-you-learn/accreditation.html",
+      "checkedOn": "2026-11-16"
+    },
+    {
+      "id": "wgu-pathway",
+      "title": "WGU Project Management pathway: 32 nontransferable CUs",
+      "url": "https://partners.wgu.edu/transfer-pathway-agreement?collegeCode=BU&instId=3&programId=243&uniqueId=BSPM29434",
+      "checkedOn": "2026-11-02"
+    },
+    {
+      "id": "wgu-study-map",
+      "title": "WGU approved Study.com receiving map",
+      "url": "https://marketing-api-gateway.wgu.edu/partner/v1/public/partner-agreement/4429",
+      "checkedOn": "2026-11-20"
+    },
+    {
+      "id": "wgu-sophia-map",
+      "title": "WGU approved Sophia receiving map",
+      "url": "https://marketing-api-gateway.wgu.edu/partner/v1/public/partner-agreement/7110",
+      "checkedOn": "2026-11-20"
+    },
+    {
+      "id": "wgu-saylor-map",
+      "title": "WGU approved Saylor receiving map",
+      "url": "https://marketing-api-gateway.wgu.edu/partner/v1/public/partner-agreement/668",
+      "checkedOn": "2026-11-20"
+    },
+    {
+      "id": "wgu-sl-map",
+      "title": "WGU approved StraighterLine receiving map",
+      "url": "https://marketing-api-gateway.wgu.edu/partner/v1/public/partner-agreement/550",
+      "checkedOn": "2026-11-20"
+    }
+  ],
+  "facts": [
+    {
+      "label": "Accreditation",
+      "value": "NWCCU",
+      "note": "Northwest Commission on Colleges and Universities; reported active",
+      "sourceIds": [
+        "wgu-accred"
+      ]
+    },
+    {
+      "label": "Study format",
+      "value": "Online, competency-based",
+      "note": "Self-paced competency assessments within six-month terms.",
+      "sourceIds": [
+        "wgu-catalog"
+      ]
+    },
+    {
+      "label": "Tuition",
+      "value": "$4,030 per six-month term",
+      "note": "B.S. Project Management example: $3,830 tuition plus $200 resource fee. Other programs can differ.",
+      "sourceIds": [
+        "wgu-tuition"
+      ]
+    },
+    {
+      "label": "Transfer credit cap",
+      "value": "Up to 75%",
+      "note": "The Project Management pathway lists 32 nontransferable competency units, so that degree’s limit is lower.",
+      "sourceIds": [
+        "wgu-catalog",
+        "wgu-pathway"
+      ]
+    }
+  ],
+  "paths": {
+    "intro": "WGU publishes approved transfer agreements for several low-cost providers.",
+    "sources": [
+      {
+        "name": "Study.com",
+        "count": "50 courses with a published match",
+        "cost": "$235 per month College Saver Pro",
+        "condition": "A cheaper eligible Study.com plan may cost less.",
+        "href": "/credit-sources/study-com/",
+        "sourceIds": [
+          "wgu-study-map"
+        ]
+      },
+      {
+        "name": "Sophia",
+        "count": "33 courses with a published match",
+        "cost": "$99 per month membership",
+        "href": "/credit-sources/sophia/",
+        "sourceIds": [
+          "wgu-sophia-map"
+        ]
+      },
+      {
+        "name": "Saylor",
+        "count": "21 courses with a published match",
+        "cost": "$5 per proctored exam",
+        "condition": "Saylor courses are free; the credit exam is $5 per attempt.",
+        "href": "/credit-sources/saylor/",
+        "sourceIds": [
+          "wgu-saylor-map"
+        ]
+      },
+      {
+        "name": "StraighterLine",
+        "count": "5 courses with a published match",
+        "cost": "$99 per month plus course charges",
+        "href": "/credit-sources/straighterline/",
+        "sourceIds": [
+          "wgu-sl-map"
+        ]
+      }
+    ],
+    "notListed": "Transfer transcripts must be evaluated before your first term begins."
+  },
+  "pros": [
+    {
+      "text": "You move ahead by demonstrating competency, at your own pace within each term.",
+      "sourceIds": [
+        "wgu-catalog"
+      ]
+    },
+    {
+      "text": "Flat-rate terms let you finish more eligible work in a term without paying per course.",
+      "sourceIds": [
+        "wgu-tuition"
+      ]
+    },
+    {
+      "text": "WGU publishes approved transfer maps for Sophia, Study.com, Saylor and StraighterLine.",
+      "sourceIds": [
+        "wgu-sophia-map",
+        "wgu-study-map",
+        "wgu-saylor-map",
+        "wgu-sl-map"
+      ]
+    }
+  ],
+  "cons": [
+    {
+      "text": "Transfer work must be evaluated before your first term begins.",
+      "sourceIds": [
+        "wgu-transfer"
+      ]
+    },
+    {
+      "text": "Some competencies stay nontransferable in each degree.",
+      "sourceIds": [
+        "wgu-pathway"
+      ]
+    },
+    {
+      "text": "Tuition varies by program, and a resource fee is added each term.",
+      "sourceIds": [
+        "wgu-tuition"
+      ]
+    }
+  ],
+  "bestFor": [
+    "Self-directed students who can keep a steady pace.",
+    "Students with certifications or prior credit that WGU’s transfer maps list."
+  ],
+  "notFor": [
+    "Students who want to add transfer credit after starting.",
+    "Students who prefer scheduled classes and live instruction."
+  ],
+  "programs": {
+    "intro": "Researched WGU degree plans with course-by-course credit.",
+    "fromSchoolCards": true
+  },
+  "faq": [
+    {
+      "question": "How much transfer credit does WGU accept?",
+      "answer": "WGU’s institutional ceiling is 75% of a degree, but each program lists competencies that cannot be transferred. For example, the Project Management pathway lists 32 nontransferable competency units. Transfer transcripts must be evaluated before your first term begins."
+    }
+  ]
+}
