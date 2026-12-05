@@ -232,3 +232,30 @@ Static map images used in the header-photo slot when a school landing has no `ca
 - Caption on page: “Lisle, IL · Home office and online administration”
 - Map data © OpenStreetMap contributors (ODbL)
 - Why a map: Commons photos of DeVry show a 2010 Pittsburgh campus and a Brazil affiliate; neither represents the current U.S. university.
+
+## shsu-austin-hall.webp
+- Subject: Austin Hall, a white-columned Greek Revival brick building with a cupola, on the Sam Houston State University campus in Huntsville, Texas.
+- Source: https://commons.wikimedia.org/wiki/File:Austin_hall_huntsville_tx_2014.jpg
+- Original: https://upload.wikimedia.org/wikipedia/commons/e/e6/Austin_hall_huntsville_tx_2014.jpg
+- Author: Larry D. Moore
+- License: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+- Changes: Cropped to 4:3 and resized to 1200×900
+- Checked: 2026-12-04
+
+## ku-strong-hall.webp
+- Subject: The limestone facade of Strong Hall, framed by trees, on the University of Kansas campus in Lawrence.
+- Source: https://commons.wikimedia.org/wiki/File:Strong_Hall_University_of_Kansas,_Lawrence_Campus.jpg
+- Original: https://upload.wikimedia.org/wikipedia/commons/1/1b/Strong_Hall_University_of_Kansas%2C_Lawrence_Campus.jpg
+- Author: Arnhem
+- License: CC BY-SA 3.0, https://creativecommons.org/licenses/by-sa/3.0/
+- Changes: Cropped to 4:3 and resized to 1200×900
+- Checked: 2026-12-04
+
+## memphis-administration-building.webp
+- Subject: The red brick Administration Building with white columns behind a plaza and autumn trees at the University of Memphis.
+- Source: https://commons.wikimedia.org/wiki/File:Administration_Building_UofM.jpg
+- Original: https://upload.wikimedia.org/wikipedia/commons/b/ba/Administration_Building_UofM.jpg
+- Author: Bubbahotepblues
+- License: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+- Changes: Cropped to 4:3 and resized to 1200×900
+- Checked: 2026-12-04
