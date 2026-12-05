@@ -20,7 +20,7 @@ export const homeschoolCourseExamplesPage = {
   path: homeschoolPath + 'course-examples/',
   title: 'Will this dual enrollment course count?',
   breadcrumbTitle: 'Worked course examples',
-  seoTitle: 'Which Homeschool Dual Enrollment Courses Count? | DegreeSteps',
+  seoTitle: 'Homeschool Dual Enrollment Course Examples | DegreeSteps',
   description: 'See how homeschool dual enrollment courses in North Carolina, Ohio and Florida fit on a high school transcript and in specific college degrees.',
   reviewedOn: '2026-12-05'
 };
