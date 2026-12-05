@@ -242,3 +242,22 @@ test('a pilot slot has one Stripe checkout, retries resume it, and paid slots ca
  const ownerSlots=await (await call(f,get('/api/admin/plan-review-bookings'))).json();
  assert.equal(ownerSlots.slots[0].email,'student@example.invalid');
 });
+
+test('weekly coaching offers Wednesday and Friday afternoons in Pacific time across daylight saving',async t=>{
+ const f=fixture(t);
+ f.env.PLAN_REVIEW_STRIPE_KEY='sk_test_synthetic0000';
+ const beforeChange=Date.parse('2027-03-12T18:00:00Z');
+ const response=await call(f,get('/api/plan-review/slots'),beforeChange);
+ assert.equal(response.status,200);
+ const {slots}=await response.json();
+ assert.equal(slots.length,12);
+ assert.deepEqual(slots.slice(0,6).map(slot=>new Date(slot.startsAt).toISOString()),[
+  '2027-03-12T20:00:00.000Z','2027-03-12T20:45:00.000Z','2027-03-12T21:30:00.000Z',
+  '2027-03-17T19:00:00.000Z','2027-03-17T19:45:00.000Z','2027-03-17T20:30:00.000Z'
+ ]);
+ const nonSlot=await call(f,post('/api/plan-review/checkout',{
+  startsAt:Date.parse('2027-03-15T19:00:00Z'),reservationId:'11111111-1111-4111-8111-111111111111'
+ }),beforeChange);
+ assert.equal(nonSlot.status,400);
+ assert.equal(f.count('plan_review_bookings'),0);
+});

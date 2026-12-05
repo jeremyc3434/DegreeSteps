@@ -35,10 +35,29 @@ const leadsApi=(()=>{
   const STRIPE_KEY=/^(?:sk|rk)_(?:live|test)_[a-zA-Z0-9]{12,300}$/;
   const RESERVATION=/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/;
   const SESSION_MINUTES=30, HOLD_MINUTES=35;
-  function pilot(env){
-    const times=String(env.PLAN_REVIEW_PILOT_TIMES||'').split(',').map(value=>Date.parse(value)).sort((a,b)=>a-b);
+  const HOUR=3600000;
+  const pacificDate=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit'});
+  const pacificClock=new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',hour:'2-digit',hourCycle:'h23'});
+  function recurringReviewTimes(now){
+    // Calendar days advance in UTC, independent of the daylight-saving transition.
+    // At noon UTC Pacific is on the same calendar day and its daytime offset is settled.
+    const today=Date.parse(pacificDate.format(now)+'T00:00:00Z');
+    const times=[];
+    for(let day=0;day<14;day++){
+      const noonUtc=today+day*DAY+12*HOUR;
+      if(![3,5].includes(new Date(noonUtc).getUTCDay()))continue;
+      const localHour=Number(pacificClock.format(noonUtc));
+      const noonPacific=noonUtc+(12-localHour)*HOUR;
+      times.push(noonPacific,noonPacific+45*60000,noonPacific+90*60000);
+    }
+    return times;
+  }
+  function reviewSchedule(env,now){
     const key=env.PLAN_REVIEW_STRIPE_KEY;
-    if(!STRIPE_KEY.test(key||'')||times.length!==3||times.some((time,index)=>!Number.isSafeInteger(time)||index>0&&time-times[index-1]<45*60000)||times[2]-times[0]>4*3600000)return null;
+    if(!STRIPE_KEY.test(key||''))return null;
+    const explicit=String(env.PLAN_REVIEW_PILOT_TIMES||'').trim();
+    const times=explicit?explicit.split(',').map(value=>Date.parse(value)).sort((a,b)=>a-b):recurringReviewTimes(now);
+    if(explicit&&(times.length!==3||times.some((time,index)=>!Number.isSafeInteger(time)||index>0&&time-times[index-1]<45*60000)||times[2]-times[0]>4*HOUR))return null;
     return {times,key,live:key.includes('_live_')};
   }
   const salt=env=>typeof env?.LEADS_HASH_SALT==='string'&&env.LEADS_HASH_SALT.length>=16?env.LEADS_HASH_SALT:null;
@@ -105,9 +124,9 @@ const leadsApi=(()=>{
   }
 
   // ---------- Public routes ----------
-  async function status(env){
+  async function status(env,now){
     if(!ready(env))return json({enabled:false},200);
-    const booking=reviewOn(env)&&pilot(env);
+    const booking=reviewOn(env)&&reviewSchedule(env,now);
     const store=await data(env),inquiries=inquiriesOn(env)&&store.settings.schools.length>0;
     return json({enabled:true,
       schoolInquiries:inquiries?{enabled:true,schools:store.settings.schools,consentVersion:INQUIRY_CONSENT_VERSION,startTimings:START_TIMINGS}:{enabled:false},
@@ -165,7 +184,7 @@ const leadsApi=(()=>{
     return session;
   }
   async function slotRows(env,config){
-    const rows=await env.DB.prepare('SELECT * FROM plan_review_bookings WHERE starts_at IN (?,?,?)').bind(...config.times).all();
+    const rows=await env.DB.prepare('SELECT * FROM plan_review_bookings WHERE starts_at IN ('+config.times.map(()=>'?').join(',')+')').bind(...config.times).all();
     return new Map((rows.results||[]).map(row=>[row.starts_at,row]));
   }
   async function inspectSlot(env,config,row,now,{ownerView=false}={}){
@@ -192,7 +211,7 @@ const leadsApi=(()=>{
     const body=await readJson(request);
     only(body,['startsAt','reservationId']);
     const {startsAt,reservationId}=body;
-    if(!config.times.includes(startsAt)||startsAt<=now+HOLD_MINUTES*60000||typeof reservationId!=='string'||!RESERVATION.test(reservationId))fail(400,'Choose an available pilot time.','invalid_slot');
+    if(!config.times.includes(startsAt)||startsAt<=now+HOLD_MINUTES*60000||typeof reservationId!=='string'||!RESERVATION.test(reservationId))fail(400,'Choose an available appointment.','invalid_slot');
     const origin=new URL(request.url).origin;
     const allowed=env.PLAN_REVIEW_PAYMENT_ORIGIN||'https://degreesteps.com';
     if(origin!==allowed||!origin.startsWith('https://'))fail(503,'Checkout is unavailable on this site.','payment_origin');
@@ -234,8 +253,7 @@ const leadsApi=(()=>{
     const body=await readJson(request);
     only(body,['sessionId']);
     if(!SESSION.test(body.sessionId||''))fail(400,'The booking receipt is invalid.','invalid_checkout');
-    const rows=await slotRows(env,config);
-    const row=[...rows.values()].find(row=>row.session_id===body.sessionId);
+    const row=await env.DB.prepare('SELECT * FROM plan_review_bookings WHERE session_id=?').bind(body.sessionId).first();
     if(!row)return notFound();
     const result=await inspectSlot(env,config,row,Date.now(),{ownerView:true});
     return json({confirmed:result.status==='booked',startsAt:row.starts_at});
@@ -298,12 +316,12 @@ const leadsApi=(()=>{
     const route=ROUTES[path],now=Number.isFinite(context?.now)?context.now:Date.now();
     try{
       // Flags off: the feature does not exist. Nothing else is read.
-      if(route==='status'){if(!inquiriesOn(env)&&!reviewOn(env)&&!feedbackOn(env))return json({enabled:false},200);if(request.method!=='GET')fail(405,'Use GET.','method_not_allowed');return await status(env);}
+      if(route==='status'){if(!inquiriesOn(env)&&!reviewOn(env)&&!feedbackOn(env))return json({enabled:false},200);if(request.method!=='GET')fail(405,'Use GET.','method_not_allowed');return await status(env,now);}
       if((route==='inquiry'||route==='inquiries')&&!inquiriesOn(env))return notFound();
       if((route==='review'||route==='reviews')&&!reviewOn(env))return notFound();
       if((route==='submitFeedback'||route==='feedback')&&!feedbackOn(env))return notFound();
       if(['slots','checkout','confirm','bookings'].includes(route)){
-        const config=reviewOn(env)&&pilot(env);
+        const config=reviewOn(env)&&reviewSchedule(env,now);
         if(!config)return notFound();
         if(!ready(env))fail(503,'Booking is temporarily unavailable.','booking_unavailable');
         if(route==='slots'||route==='bookings')return await bookingSlots(request,env,config,now,route==='bookings');

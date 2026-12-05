@@ -172,7 +172,7 @@
     }
     async function refresh(){
       const response=await root.fetch('/api/plan-review/slots',{cache:'no-store',credentials:'same-origin',redirect:'error'});
-      if(!response.ok)throw Error('We couldn’t load the pilot times. Refresh the page to try again.');
+      if(!response.ok)throw Error('We couldn’t load the appointment times. Refresh the page to try again.');
       const {slots}=await response.json();
       select.replaceChildren();
       for(const slot of slots){
