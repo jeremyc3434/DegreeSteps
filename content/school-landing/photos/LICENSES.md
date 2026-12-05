@@ -259,3 +259,37 @@ Static map images used in the header-photo slot when a school landing has no `ca
 - License: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
 - Changes: Cropped to 4:3 and resized to 1200×900
 - Checked: 2026-12-04
+
+## broward-college-map.webp, broward-college-map-780.webp, broward-college-map-480.webp
+- Subject: Broward College, 111 East Las Olas Blvd, Fort Lauderdale, FL, zoom 14 (26.1201451, -80.1419355; OSM/Photon)
+- Sizes: 960×720, 780×585, 480×360, WebP
+- Caption on page: “Fort Lauderdale, FL · Main college address; courses are also online”
+- Map data © OpenStreetMap contributors (ODbL)
+- Why a map: the only Broward College photos on Wikimedia Commons are a 1024×768 2007 photo of the South Campus under its former name (BCC) and a 640×360 image; neither is large or current enough.
+
+## mdc-downtown.webp
+- Subject: A tall pale concrete building with palm trees along the street at Miami Dade College’s downtown campus in Miami.
+- Source: https://commons.wikimedia.org/wiki/File:Miami_Dade_College_Downtown_Campus.jpg
+- Original: https://upload.wikimedia.org/wikipedia/commons/f/fa/Miami_Dade_College_Downtown_Campus.jpg
+- Author: Phillip Pessar
+- License: CC BY 2.0, https://creativecommons.org/licenses/by/2.0/
+- Changes: Cropped to 4:3 and resized to 1200×900
+- Checked: 2026-12-04
+
+## sinclair-dayton.webp
+- Subject: A low stone sign reading Sinclair Community College on a lawn with flowering trees on the Dayton, Ohio, campus.
+- Source: https://commons.wikimedia.org/wiki/File:Sign,_Sinclair_Community_College,_3rd_Street_and_Perry_Street,_Dayton,_OH.jpg
+- Original: https://upload.wikimedia.org/wikipedia/commons/8/8b/Sign%2C_Sinclair_Community_College%2C_3rd_Street_and_Perry_Street%2C_Dayton%2C_OH.jpg
+- Author: w_lemay
+- License: CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/
+- Changes: Cropped to 4:3 and resized to 1200×900
+- Checked: 2026-12-04
+
+## stc-student-union.webp
+- Subject: A modern brick and glass Student Union building with a curved roof and landscaped walkway at South Texas College.
+- Source: https://commons.wikimedia.org/wiki/File:STCbuildingU4a.jpg
+- Original: https://upload.wikimedia.org/wikipedia/commons/e/e2/STCbuildingU4a.jpg
+- Author: Talltexan2
+- License: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+- Changes: Cropped to 4:3 and resized to 1200×900
+- Checked: 2026-12-04

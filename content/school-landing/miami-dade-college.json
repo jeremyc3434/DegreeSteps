@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "school": "Miami Dade College",
+  "shortName": "MDC",
+  "slug": "miami-dade-college",
+  "officialUrl": "https://www.mdc.edu/student-financial-services/tuition-fees/",
+  "seoTitle": "Miami Dade College: tuition per credit and transfer credit",
+  "description": "Miami Dade College: $118.22 per credit for Florida residents in associate programs, $129.89 for bachelor’s, 25% of program credits at MDC.",
+  "verdict": "A public state college in Miami, Florida, offering associate and bachelor’s degrees on campus and through MDC Online. Florida residents pay $118.22 per credit in associate programs and $129.89 in bachelor’s programs, including fees, and students must earn at least 25% of their program’s credits at MDC.",
+  "primaryAction": {
+    "label": "Build my plan at this school",
+    "href": "/portal.html?school=Miami%20Dade%20College"
+  },
+  "actionNote": "Free to use. MDC decides how your credit applies.",
+  "checkedOn": "2026-12-04",
+  "campusPhoto": {
+    "src": "/images/schools/mdc-downtown.webp",
+    "width": 1200,
+    "height": 900,
+    "campus": "Downtown campus",
+    "alt": "A tall pale concrete building with palm trees along the street at Miami Dade College’s downtown campus in Miami.",
+    "credit": {
+      "title": "Miami Dade College Downtown Campus.jpg",
+      "author": "Phillip Pessar",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Miami_Dade_College_Downtown_Campus.jpg",
+      "originalFile": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Miami_Dade_College_Downtown_Campus.jpg",
+      "changes": "Cropped to 4:3 and resized",
+      "checkedOn": "2026-12-04"
+    }
+  },
+  "sources": [
+    {
+      "id": "usdoe-dapip",
+      "title": "U.S. Department of Education DAPIP: institutional accreditation records",
+      "url": "https://ope.ed.gov/dapip/#/download-data-files",
+      "checkedOn": "2026-12-04"
+    },
+    {
+      "id": "mdc-tuition",
+      "title": "Miami Dade College: tuition and fees (per credit hour)",
+      "url": "https://www.mdc.edu/student-financial-services/tuition-fees/",
+      "checkedOn": "2026-12-04"
+    },
+    {
+      "id": "fldoe-sfrf",
+      "title": "Florida Department of Education, Division of Florida Colleges: 2026–27 student fee rate report",
+      "url": "https://cdn.fldoe.org/file/19874/2627-SFRF.pdf",
+      "checkedOn": "2026-12-04"
+    },
+    {
+      "id": "mdc-transfer",
+      "title": "Miami Dade College FAQ: does MDC accept transfer students? (residency requirements)",
+      "url": "https://faq.mdc.edu/knowledgebase/does-mdc-accept-transfer-students/",
+      "checkedOn": "2026-12-04"
+    }
+  ],
+  "facts": [
+    {
+      "label": "Accreditation",
+      "value": "SACSCOC",
+      "note": "Southern Association of Colleges and Schools Commission on Colleges; reported active.",
+      "sourceIds": [
+        "usdoe-dapip"
+      ]
+    },
+    {
+      "label": "Tuition",
+      "value": "$118.22 per credit (Florida residents, associate)",
+      "note": "Tuition plus fees per credit hour, including a $3 parking fee that is waived for MDC Online courses. Non-residents pay $402.51. Bachelor’s programs: $129.89 residents, $535.97 non-residents. The state’s 2026–27 fee report lists the same $82.78 base tuition.",
+      "sourceIds": [
+        "mdc-tuition",
+        "fldoe-sfrf"
+      ]
+    },
+    {
+      "label": "Transfer credit cap",
+      "value": "Up to 75% of program credits (derived)",
+      "note": "Derived from the 25% residency rule; transfer credit does not count toward residency.",
+      "sourceIds": [
+        "mdc-transfer"
+      ]
+    },
+    {
+      "label": "Residency requirement",
+      "value": "At least 25% of program credits at MDC",
+      "note": "Associate in Science and certificate students must also earn 50% of discipline-specific credits at MDC; bachelor’s students must earn 50% of upper-division credits at MDC.",
+      "sourceIds": [
+        "mdc-transfer"
+      ]
+    }
+  ],
+  "pros": [
+    {
+      "text": "Florida-resident tuition and fees under $130 per credit, even for bachelor’s courses.",
+      "sourceIds": [
+        "mdc-tuition"
+      ]
+    },
+    {
+      "text": "Parking fees are waived for MDC Online courses.",
+      "sourceIds": [
+        "mdc-tuition"
+      ]
+    }
+  ],
+  "cons": [
+    {
+      "text": "Bachelor’s students must take 50% of upper-division credits at MDC.",
+      "sourceIds": [
+        "mdc-transfer"
+      ]
+    },
+    {
+      "text": "Non-resident rates are more than three times the resident rate.",
+      "sourceIds": [
+        "mdc-tuition"
+      ]
+    }
+  ],
+  "bestFor": [
+    "Florida residents who want a low-cost associate or bachelor’s degree."
+  ],
+  "notFor": [
+    "Out-of-state students paying non-resident rates."
+  ],
+  "faq": [
+    {
+      "question": "How much is Miami Dade College tuition?",
+      "answer": "MDC lists $118.22 per credit hour, including fees, for Florida residents in associate and certificate programs and $129.89 in bachelor’s programs. Non-residents pay $402.51 and $535.97."
+    },
+    {
+      "question": "How many credits can I transfer to Miami Dade College?",
+      "answer": "MDC requires at least 25% of the credits for your program to be earned at MDC, so up to about 75% could come from transfer credit. Bachelor’s students must also earn half of their upper-division credits at MDC."
+    },
+    {
+      "question": "Is Miami Dade College accredited?",
+      "answer": "Yes. Miami Dade College is institutionally accredited by the Southern Association of Colleges and Schools Commission on Colleges (SACSCOC)."
+    }
+  ],
+  "requestPlanHref": "/request-plan.html?school=Miami%20Dade%20College"
+}
