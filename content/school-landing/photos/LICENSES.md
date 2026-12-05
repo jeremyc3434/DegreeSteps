@@ -345,3 +345,33 @@ Static map images used in the header-photo slot when a school landing has no `ca
 - License: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
 - Changes: Cropped to 4:3 and resized to 1200×900
 - Checked: 2026-12-04
+
+## bpcc-admin.webp
+- Subject: A two-story cream-colored administration building with a flagpole and landscaped entrance on the Bossier Parish Community College campus.
+- Source: https://commons.wikimedia.org/wiki/File:Bossier_Parish_Community_College_Administration_Building_IMG_0382.JPG
+- Original: https://upload.wikimedia.org/wikipedia/commons/4/45/Bossier_Parish_Community_College_Administration_Building_IMG_0382.JPG
+- Author: Billy Hathorn
+- License: CC BY-SA 3.0, https://creativecommons.org/licenses/by-sa/3.0/
+- Changes: Cropped to 4:3 and resized to 1200×900
+- Checked: 2026-12-04
+
+## wilkes-community-college-map.webp, wilkes-community-college-map-780.webp, wilkes-community-college-map-480.webp
+- Subject: Wilkes Community College, 1328 South Collegiate Dr., Wilkesboro, NC, zoom 14 (36.1355152, -81.1830366; OSM/Photon)
+- Sizes: 960×720, 780×585, 480×360, WebP
+- Caption on page: “Wilkesboro, NC · Main campus”
+- Map data © OpenStreetMap contributors (ODbL)
+- Why a map: the only Wilkes Community College image on Wikimedia Commons is an 800×600 2005 concert photo from MerleFest, too small and not a campus view.
+
+## south-louisiana-community-college-map.webp, south-louisiana-community-college-map-780.webp, south-louisiana-community-college-map-480.webp
+- Subject: South Louisiana Community College, 1101 Bertrand Dr., Lafayette, LA, zoom 14 (30.2180404, -92.0523588; OSM/Photon)
+- Sizes: 960×720, 780×585, 480×360, WebP
+- Caption on page: “Lafayette, LA · Lafayette Campus”
+- Map data © OpenStreetMap contributors (ODbL)
+- Why a map: Wikimedia Commons has no South Louisiana Community College campus photos.
+
+## central-louisiana-technical-community-college-map.webp, central-louisiana-technical-community-college-map-780.webp, central-louisiana-technical-community-college-map-480.webp
+- Subject: Central Louisiana Technical Community College, 516 Murray St., Alexandria, LA, zoom 14 (31.3103019, -92.4465163; OSM/Photon)
+- Sizes: 960×720, 780×585, 480×360, WebP
+- Caption on page: “Alexandria, LA · Main campus”
+- Map data © OpenStreetMap contributors (ODbL)
+- Why a map: Wikimedia Commons has no Central Louisiana Technical Community College campus photos.
