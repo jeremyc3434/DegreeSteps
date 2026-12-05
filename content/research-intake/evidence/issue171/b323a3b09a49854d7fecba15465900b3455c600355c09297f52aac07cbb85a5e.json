@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "checkedOn": "2026-12-05",
+  "mode": "read-only official-source recheck using native web tool",
+  "repository": "/workspace/improvements/degreesteps-weekly-research-2026-12-04",
+  "ledgerEdited": false,
+  "contactsMade": false,
+  "findingChecks": [
+    {
+      "findingId": "finding-a7b5e158aad2d2117032374b682166e7d295c1caa1fce347b4b80283d1e6ef65",
+      "result": "No material change observed in checked purchase/transcript/assessment/transfer boundaries versus November 27 review.",
+      "coveredFacts": [
+        "ASU $25 enrollment plus $400 optional conversion; $425/course",
+        "C or better; one year to purchase eligible completed course credit",
+        "ULC FAQ up to 14 business days posting and EA FAQ immediate posting conflict remains",
+        "On-demand minimum six weeks for 3/4 credits, four for 2, two for 1",
+        "$15 official transcript copy excluding applicable tax/delivery",
+        "Admitted degree-seeking ASU students excluded; no all-course no-proctor claim",
+        "Receiving institution controls degree applicability",
+        "Sophia $99 monthly/$299 four-month and $799 annual pricing-page versus $599 billing-tutorial conflict persists",
+        "Sophia non-proctored/open-book assessments with separate identity checks; Credly/Parchment transcript routes"
+      ],
+      "openGaps": [
+        "Full ENG101/CAP150 current syllabus assessment detail remains unresolved: CAP150 Simple Syllabus target returns zero text lines; ENG101 View syllabus has no native clickable link.",
+        "No new receiving degree map or automatic acceptance established.",
+        "No new policy effective date established."
+      ],
+      "receiptPaths": [
+        "/tmp/weekly-due-followups/asu-providers-batch1-native.json",
+        "/tmp/weekly-due-followups/asu-providers-batch2-native.json",
+        "/tmp/weekly-due-followups/asu-providers-batch3-native.json",
+        "/tmp/weekly-due-followups/asu-course-assessment-native.json",
+        "/tmp/weekly-due-followups/asu-sophia-transfer-native.json"
+      ]
+    },
+    {
+      "findingId": "finding-d4ed8381ef7ecc91f9c29eb76a6c271dce74d63b84d115ece202add2c11dd15d",
+      "result": "No material change observed in rechecked price/renewal/concurrency/assessment baseline. Narrow Study.com advertised-library copy delta observed.",
+      "coveredFacts": [
+        "Sophia $99/$299 and unresolved $799/$599 annual source conflict",
+        "Study.com $95 College Saver / $235 Pro monthly",
+        "Study.com two/three concurrent enrollments, no monthly completion cap",
+        "Study.com open-book/unproctored finals plus identity verification before each final",
+        "Saylor $5 per required proctor session; separate proctored ACE credit exam required; material exceptions remain course-specific",
+        "ASU $25+$400 and course-specific proctoring"
+      ],
+      "copyDelta": {
+        "url": "https://study.com/college/pricing.html",
+        "prior": "Retained November 27 native receipt advertised 235+ total courses / 150+ premium and upper division.",
+        "observed": "Current native extraction advertises 225+ total courses / 155+ premium and upper division, alongside 85+ general education; page counts are not internally additive.",
+        "interpretation": "Inventory marketing copy difference, no demonstrated new degree eligibility, price change or transfer policy. Avoid preserving exact outdated 235+ count as newly checked."
+      },
+      "openGaps": [
+        "Course-specific ASU syllabi incomplete as above",
+        "No checkout examination or discount eligibility verification",
+        "Exact Saylor course exceptions not comprehensively recertified"
+      ],
+      "receiptPaths": [
+        "/tmp/weekly-due-followups/asu-providers-batch1-native.json",
+        "/tmp/weekly-due-followups/asu-providers-batch2-native.json",
+        "/tmp/weekly-due-followups/asu-providers-batch3-native.json",
+        "/tmp/weekly-due-followups/asu-course-assessment-native.json"
+      ],
+      "priorReceiptPath": "content/research-intake/evidence/issue56/captures/baseline-provider-tool-receipts.json"
+    },
+    {
+      "findingId": "finding-bf2d3eafd48ef2d6aaebeeb423e3783df42f98593e6ed92346521b8408fe95a6",
+      "result": "No material change observed in checked ASU/Sophia/Florida eligibility, record and funding scope.",
+      "coveredFacts": [
+        "ASU no age restriction; identity verification needed",
+        "ASU under18 additional parental consent, birth certificate enrollment route; government ID for proctored exams",
+        "Sophia official blog still allows age13+",
+        "Florida DOE grades6–12/home-school eligibility, GPA/readiness/additional articulation criteria",
+        "Florida 2026 statute registration/tuition/lab exemption and instructional materials provision scoped to eligible dual enrollment",
+        "ASU college coursework completed in high school retains firstyear classification at ASU"
+      ],
+      "openGaps": [
+        "UMPI age20 application statement not rechecked in this subset; root handling UMPI.",
+        "Sophia high-school blog does not establish a separate parental-consent requirement; no such current claim inferred from it.",
+        "No family-specific state funding or high-school approval established."
+      ],
+      "receiptPaths": [
+        "/tmp/weekly-due-followups/asu-providers-batch1-native.json",
+        "/tmp/weekly-due-followups/highschool-batch1-native.json",
+        "/tmp/weekly-due-followups/highschool-batch2-native.json"
+      ],
+      "extraInspectedSource": "Sophia general terms inspected, but not used to infer learner eligibility or parental consent."
+    }
+  ],
+  "boundedExcerpts": [
+    {
+      "url": "https://ulc.asu.edu/how-it-works/pricing/",
+      "excerpt": "Total per course: $425"
+    },
+    {
+      "url": "https://ulc.asu.edu/how-it-works/how-to-get-college-credit/",
+      "excerpt": "Complete your course with a final grade of C or better."
+    },
+    {
+      "url": "https://ulc.asu.edu/help-center/faqs/",
+      "excerpt": "it can take up to 14 business days"
+    },
+    {
+      "url": "https://ea.asu.edu/help-center/faqs/",
+      "excerpt": "they will immediately appear on your unofficial ASU transcript"
+    },
+    {
+      "url": "https://ulc.asu.edu/help-center/proctoring/",
+      "excerpt": "Use the “proctoring” filter in the course catalog"
+    },
+    {
+      "url": "https://ulc.asu.edu/asu-universal-pathways/transfer-credits/",
+      "excerpt": "Every college or university has its own rules about accepting credits"
+    },
+    {
+      "url": "https://registrar.asu.edu/transcripts",
+      "excerpt": "Official transcripts cost $15.00 per official transcript copy requested."
+    },
+    {
+      "url": "https://asu.my.salesforce-sites.com/kb/articles/FAQ/On-Demand-Timeline-for-Credit-Conversion-and-Transcripts/?fs=RelatedArticle&l=en_US",
+      "excerpt": "3 and 4 credit on-demand courses will become available to add to your transcript 6 weeks after enrollment."
+    },
+    {
+      "url": "https://www.sophia.org/plans-and-pricing/",
+      "excerpt": "Automatically renews annually. $799"
+    },
+    {
+      "url": "https://app.sophia.org/tutorials/account-and-billing",
+      "excerpt": "12-month membership for $599"
+    },
+    {
+      "url": "https://www.sophia.org/blog/higher-education/online-learning-grading-timelines/",
+      "excerpt": "Sophia Learning has no proctored exams. All assessments are open book"
+    },
+    {
+      "url": "https://app.sophia.org/tutorials/verification-methods",
+      "excerpt": "You may be prompted to provide an ID for verification through Jumio."
+    },
+    {
+      "url": "https://app.sophia.org/tutorials/course-transfer-and-transcripts",
+      "excerpt": "You can send your ACE transcript via Credly."
+    },
+    {
+      "url": "https://www.sophia.org/blog/sophia-experience/what-colleges-accept-sophia-courses/",
+      "excerpt": "Instead of awarding college credits directly"
+    },
+    {
+      "url": "https://study.com/college/pricing.html",
+      "excerpt": "Get unlimited access to all 225+ courses"
+    },
+    {
+      "url": "https://study.com/support/solutions/articles/11000130921-what-are-study-com-s-exam-policies-for-college-credit-courses-",
+      "excerpt": "All final exams are open-book and unproctored"
+    },
+    {
+      "url": "https://study.com/support/solutions/articles/11000130197-non-proctored-college-saver-and-college-saver-pro-final-exams-faqs",
+      "excerpt": "Study.com requires identity verification before each College Saver and College Saver Pro final exam"
+    },
+    {
+      "url": "https://support.saylor.org/hc/en-us/articles/23597374410900-FAQ-Saylor-Direct-Credit",
+      "excerpt": "SmarterProctoring charges $5 USD for each exam proctoring session."
+    },
+    {
+      "url": "https://support.saylor.org/hc/en-us/articles/205651098-Allowed-materials-on-proctored-credit-exams",
+      "excerpt": "These exams are closed-book and closed-notes"
+    },
+    {
+      "url": "https://ulc.asu.edu/newsroom/how-homeschool-students-can-do-dual-enrollment-online-with-asu-universal-learner-courses/",
+      "excerpt": "with additional parental consent steps for learners under 18"
+    },
+    {
+      "url": "https://www.sophia.org/blog/higher-education/can-you-take-college-classes-in-high-school/",
+      "excerpt": "Sophia allows students as young as 13 to take college courses for future credits."
+    },
+    {
+      "url": "https://www.fldoe.org/schools/higher-ed/fl-college-system/dual-enroll-transfer/",
+      "excerpt": "Not be scheduled to graduate from high school prior to the completion of the dual enrollment course."
+    },
+    {
+      "url": "https://www.flsenate.gov/Laws/Statutes/2026/1007.271",
+      "excerpt": "Students who participate in dual enrollment programs are exempt from the payment of registration, tuition, and laboratory fees."
+    },
+    {
+      "url": "https://admission.asu.edu/apply/transfer",
+      "excerpt": "If you are completing college courses while in high school, you are considered a first-year student and not a transfer student."
+    }
+  ],
+  "dateHandling": "This is a bounded material-fact check, not complete row recertification. Do not mass-advance review/verified dates or close previously unresolved mappings. Use checked-source evidence dated 2026-12-05 for only covered facts.",
+  "relatedReturningCreditSummary": "/tmp/weekly-due-followups/returning-credit-summary.json"
+}

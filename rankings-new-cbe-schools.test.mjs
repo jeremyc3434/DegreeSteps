@@ -1,4 +1,4 @@
-/** Coverage gap fill, Phase 2 (2026-12-01): East Texas A&M, TSTC, NAU, Sam Houston State and KU reach Rankings through documented formats. No network. */
+/** Coverage gap fill, Phase 2 (2026-12-01): East Texas A&M, TSTC, Sam Houston State and KU use documented formats; historical NAU PL records remain unscored. No network. */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
@@ -6,7 +6,7 @@ import {resolve} from 'node:path';
 const root=import.meta.dirname,json=async p=>JSON.parse(await readFile(resolve(root,p),'utf8'));
 const norm=t=>String(t).normalize('NFKC').replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/[\u2013\u2014]/g,'-').replace(/\s+/g,' ').trim().toLowerCase();
 const FILE='content/research/coverage-gap-new-cbe-schools-2026-12-01.json';
-const IDS={'east-texas-a-m-university':['bachelor'],'ipeds-487320':['associate'],'ipeds-105330':['bachelor','graduate'],'ipeds-227881':['bachelor'],'ipeds-155317':['graduate']};
+const IDS={'east-texas-a-m-university':['bachelor'],'ipeds-487320':['associate'],'ipeds-105330':[],'ipeds-227881':['bachelor'],'ipeds-155317':['graduate']};
 
 test('format evidence is verbatim in retained official captures with full provenance',async()=>{
   const doc=await json(FILE);

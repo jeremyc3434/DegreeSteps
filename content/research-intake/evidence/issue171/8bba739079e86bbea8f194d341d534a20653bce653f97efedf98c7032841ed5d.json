@@ -1,0 +1,53 @@
+{
+  "checkedOn": "2026-12-05",
+  "findingId": "finding-e0b0f605d053cc32da6f553a8fc0a5b8a4a2c244e768d581c0e6532c974fd881",
+  "scope": "Delegated Liberty/TESU/WGU military tuition, eligibility and fee scope; parent handles VA/CLEP and UMass Global ambiguity.",
+  "result": "No material change observed against November 27 review and current live guide for the checked military price/eligibility facts.",
+  "checks": [
+    {
+      "institution": "Liberty",
+      "url": "https://www.liberty.edu/military/benefits/online-students/tuition-discount/",
+      "access": "Native direct open succeeded; crawled today",
+      "observed": "2026–2027 online undergraduate certificate/associate/bachelor tuition remains $250 per credit hour for qualifying verified military students and spouses. Listed categories include active duty, Guard/Reserve, eligible veterans/retirees, qualifying spouses and current DoW employees; eligible military children have a separate 15-percent regular-tuition discount. Online status, service/character-of-service criteria and institution definitions apply; residential programs excluded. Approval is required and not retroactive. Rate does not represent total cost.",
+      "excerpt": "the tuition rate is $250 per credit hour",
+      "comparison": "No material change in November 27 reviewed/live-guide claims",
+      "limitations": "Cited discount page contains no complete fee schedule; a full current Liberty fee amount audit was not conducted. No personal eligibility or automatic discount established."
+    },
+    {
+      "institution": "TESU",
+      "url": "https://www.tesu.edu/tuition-financial-aid/tuition-fees/military-veteran/index.php",
+      "access": "Native direct open succeeded; crawled today",
+      "observed": "Non-nursing undergraduate military tuition remains $250/credit, approved June 12, 2026 and effective August 2026. Eligible categories remain active-duty/Guard/Reserve service members, spouses/dependents and DoD civil employees; it is not a blanket veteran rate. Application $50 currently waived for military/veteran students; graduation audit $98; books/materials extra. Military Edison Accelerate $3,468 applies when specified TESU-source credits fall below 12 associate/24 bachelor; 15-month condition may trigger additional fee. Nursing/graduate programs excluded.",
+      "excerpt": "Military Tuition: $250 per credit",
+      "comparison": "No material change in November 27 reviewed/live-guide claims"
+    },
+    {
+      "institution": "WGU",
+      "url": "https://www.wgu.edu/student-experience/military/part-time-options.html",
+      "access": "Native direct open and find succeeded; crawled today",
+      "observed": "Military part-time still limited to service members utilizing Tuition Assistance; not regular WGU students or veterans using Montgomery GI Bill. Undergraduate part-time 6–11 CUs; graduate 4–7 CUs. Tuition proration only; resource and program fees remain full-term. Some programs require full-time terms for integrated requirements. Federal financial aid unavailable part-time. No universal $250/CU or degree-specific military cost inferred from the unlabeled native price table.",
+      "excerpt": "Part-time is only available to service members utilizing Tuition Assistance.",
+      "comparison": "No material change to November 27 reviewed eligibility boundary"
+    }
+  ],
+  "liveGuide": {
+    "url": "https://degreesteps.com/guides/military-credit-jst-ccaf/",
+    "observed": "Native direct open shows Reviewed 2026-11-27. Liberty $250 online verified-eligibility and distinct child-discount statements, TESU August-2026 $250/non-nursing and $3,468 conditional-fee statements match checked official pages. WGU part-time is ledger evidence, not an affirmative promise in guide."
+  },
+  "additionalObservation": {
+    "url": "https://www.va.gov/resources/how-do-i-get-college-credits-for-my-military-service/",
+    "observed": "Opened before delegated scope narrowed: still directs Army/Navy/Marines/Coast Guard to JST, Air/Space Force to Parchment and reserves acceptance decisions to schools. Last updated May 8, 2025; no change seen.",
+    "excerpt": "Each school then decides how many credits they’ll accept."
+  },
+  "receipts": [
+    "/tmp/weekly-due-followups/military-primary-native.json",
+    "/tmp/weekly-due-followups/military-scope-and-live-guide-native.json",
+    "/tmp/weekly-due-followups/military-live-price-native.json"
+  ],
+  "remainingGaps": [
+    "UMass Global current military-rate academic-year/modality ambiguity was not rechecked here; preserve existing scope.",
+    "CLEP, DSST and AU-ABC not rechecked here after parent narrowed assignment; parent has independent VA/CLEP receipt.",
+    "No full Liberty fee schedule or WGU degree-specific rate mapping newly verified.",
+    "Do not blanket-advance full finding verification date based solely on delegated subset."
+  ]
+}

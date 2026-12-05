@@ -4,14 +4,39 @@ import {mkdtemp,mkdir,writeFile,rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {checkStagingRelease,STAGING_ORIGIN} from './check-staging-release.mjs';
+import {STUDENT_RELEASE_ASSETS} from './student-release-assets.mjs';
+
+// Independent expected routes keep an accidentally empty or reduced required list from passing.
+const studentReleaseRoutes=[
+ '/blog/90-credit-bachelors-programs-nationwide/',
+ '/rankings/',
+ '/rankings/campus/',
+ '/rankings/military/',
+ '/rankings/methodology/',
+ '/data/college-rankings.json',
+ '/data/school-insights.json',
+ '/rankings.js',
+ '/rankings-engine.js',
+ '/rankings.css',
+ '/reputation.js',
+ '/data/school-reputation.json',
+ '/transfer/',
+ '/transfer/sophia/soph-0015-english-composition-i/',
+ '/plan.html',
+ '/plan-design.css',
+ '/public-design.css',
+ '/my-courses.js',
+ '/my-courses.css',
+ '/course-library-engine.js',
+];
 
 const headers={'X-Robots-Tag':'noindex, nofollow','Cache-Control':'no-store'};
 const sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://degreesteps.com/</loc></url></urlset>\n';
 const index='<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<sitemap><loc>https://degreesteps.com/sitemap-site.xml</loc></sitemap>\n<sitemap><loc>https://degreesteps.com/sitemap-insights.xml</loc></sitemap>\n</sitemapindex>\n';
 async function fixture(t){
  const root=await mkdtemp(join(tmpdir(),'staging-release-'));t.after(()=>rm(root,{recursive:true,force:true}));
- const bodies=new Map([['/robots.txt','User-agent: *\nDisallow: /\n'],['/','<h1>Built release</h1>'],['/brand.css','body { color: black; }'],['/data/credit-sources.json','{"sources":[]}'],['/data/program-catalog.json','{"programs":[]}'],['/courses.html','<h1>Find original courses</h1>'],['/courses.js','document.title="Original course browser";'],['/data/course-catalog.json','{"courses":[]}'],['/portal.html','<h1>Student portal</h1>'],['/portal.js','document.title="Student portal";'],['/guide-engine.js','const guideVersion=1;'],['/sheet-state.js','const sheetVersion=1;'],['/student-checklist.js','const checklistVersion=1;'],['/journey-engine.js','const journeyVersion=1;'],['/school.js','const schoolVersion=1;'],['/degree-audit.html','<h1>My degree requirements</h1>'],['/degree-audit.js','const requirementsEditorVersion=1;'],['/requirements-baselines.js','const requirementsBaselineVersion=1;'],['/data/requirements-baselines.json','{"baselines":[]}'],['/sheet.js','const sheetDisplayVersion=1;'],['/sitemap.xml',sitemap]]);
- for(const[route,body]of bodies){if(route==='/robots.txt')continue;const file=join(root,route==='/'?'index.html':route);await mkdir(join(file,'..'),{recursive:true});await writeFile(file,body);}
+ const bodies=new Map([['/robots.txt','User-agent: *\nDisallow: /\n'],['/','<h1>Built release</h1>'],['/brand.css','body { color: black; }'],['/data/credit-sources.json','{"sources":[]}'],['/data/program-catalog.json','{"programs":[]}'],['/courses.html','<h1>Find original courses</h1>'],['/courses.js','document.title="Original course browser";'],['/data/course-catalog.json','{"courses":[]}'],['/portal.html','<h1>Student portal</h1>'],['/portal.js','document.title="Student portal";'],['/guide-engine.js','const guideVersion=1;'],['/sheet-state.js','const sheetVersion=1;'],['/student-checklist.js','const checklistVersion=1;'],['/journey-engine.js','const journeyVersion=1;'],['/school.js','const schoolVersion=1;'],['/degree-audit.html','<h1>My degree requirements</h1>'],['/degree-audit.js','const requirementsEditorVersion=1;'],['/requirements-baselines.js','const requirementsBaselineVersion=1;'],['/data/requirements-baselines.json','{"baselines":[]}'],['/sheet.js','const sheetDisplayVersion=1;'],...studentReleaseRoutes.map(route=>[route,'release asset: '+route]),['/sitemap.xml',sitemap]]);
+ for(const[route,body]of bodies){if(route==='/robots.txt')continue;const file=join(root,route==='/'?'index.html':route.endsWith('/')?route+'index.html':route);await mkdir(join(file,'..'),{recursive:true});await writeFile(file,body);}
  const calls=[],logs=[];
  const fetchImpl=async(url,options)=>{
   assert.equal(new URL(url).origin,STAGING_ORIGIN);assert.equal(options.method,'GET');assert.equal(options.redirect,'error');assert.equal(options.credentials,'omit');assert.equal(options.cache,'no-store');
@@ -90,4 +115,31 @@ test('a staging release that is still propagating settles once the new bytes arr
  seen=0;const results=await checkStagingRelease({...f.options,fetchImpl:staleThenFresh,attempts:2,propagationAttempts:6,propagationDelayMs:0});
  assert(results.every(item=>item.sha256===item.expectedSha256||item.index));assert.equal(f.logs.filter(entry=>entry.result==='release-bytes-pending').length,3);
  for(const override of [{propagationAttempts:37},{propagationDelayMs:10001}])await assert.rejects(checkStagingRelease({...f.options,...override}),{code:'invalid-check-bounds'});
+});
+
+
+test('every critical student asset is mandatory and has its own exact-byte receipt',async t=>{
+ assert.equal(studentReleaseRoutes.length,20);
+ assert.deepEqual(STUDENT_RELEASE_ASSETS,studentReleaseRoutes.map(route=>[route,route.slice(1)+(route.endsWith('/')?'index.html':'')]));
+ const f=await fixture(t),results=await checkStagingRelease(f.options);
+ for(const route of studentReleaseRoutes){
+  const receipt=results.filter(item=>item.route===route);assert.equal(receipt.length,1,route+' must be verified exactly once');
+  assert.equal(receipt[0].status,200);assert.match(receipt[0].expectedSha256,/^[a-f0-9]{64}$/);assert.equal(receipt[0].sha256,receipt[0].expectedSha256);
+  assert.equal(f.logs.filter(item=>item.route===route&&item.result==='verified').length,1);
+ }
+});
+test('each critical student artifact fails closed when absent locally or stale on the host',async t=>{
+ for(const route of studentReleaseRoutes){
+  const missing=await fixture(t),file=route.endsWith('/')?route+'index.html':route;
+  await rm(join(missing.root,file));
+  await assert.rejects(checkStagingRelease(missing.options),{code:'built-asset-unavailable',route});assert.deepEqual(missing.calls,[]);
+  const stale=await fixture(t);stale.bodies.set(route,stale.bodies.get(route)+' stale');
+  await assert.rejects(checkStagingRelease(stale.options),{code:'release-bytes-mismatch',route});assert.equal(stale.calls.at(-1),route);
+ }
+});
+test('each new student asset retains staging privacy protections',async t=>{
+ for(const route of studentReleaseRoutes){
+  const f=await fixture(t),fetchImpl=f.options.fetchImpl;
+  await assert.rejects(checkStagingRelease({...f.options,fetchImpl:async(url,options)=>{const response=await fetchImpl(url,options);if(new URL(url).pathname===route)response.headers.delete('X-Robots-Tag');return response;}}),{code:'staging-privacy-headers',route});
+ }
 });

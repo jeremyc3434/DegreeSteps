@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "kind": "research-review",
+  "publicationAllowed": false,
+  "findingId": "finding-42990c527e811d24f765c2afe1afa3659a2cba0efb8f85f657e577e211e1aaad",
+  "revision": 1,
+  "previousReviewHash": null,
+  "sourceRevisions": [
+    "a62e58e7484fe6ad3c304de5ae3c50e7112853894ad52e0088e06d861075480a"
+  ],
+  "reviewer": "DegreeSteps weekly primary-source and independent product/editorial review",
+  "reviewedOn": "2026-12-05",
+  "verifiedOn": "2026-12-05",
+  "announcedOn": null,
+  "effectiveOn": null,
+  "followUpOn": "2026-12-18",
+  "triage": "WATCH",
+  "status": "watch",
+  "changeKind": "confirmation",
+  "summary": "WGU single-course page still lists most courses at$25, two-course bundles at$49 and course-specific assessment formats including proctored exams. Existing detailed source and guide already cover this. Do not duplicate content or infer 10–20 receiving-school awards; destination course maps, current program tuition and agreement-specific restrictions still need source evidence.",
+  "evidence": [
+    {
+      "id": "wgu-course-cost",
+      "url": "https://www.wgu.edu/single-courses.html",
+      "title": "WGU single-course costs and assessments",
+      "quote": "Most WGU courses cost $25 each while course bundles (consisting of two courses) cost $49 each.",
+      "kind": "university",
+      "checkedOn": "2026-12-05",
+      "capturePath": null,
+      "contentHash": null
+    }
+  ],
+  "receiptPaths": [
+    "content/research-intake/evidence/issue171/5e09a8b9cf64455568f146cd22fb2b4597f553b0fe90e8f089f348c53e6f16f8.json",
+    "content/research-intake/evidence/issue171/78ddc099d5bc00ed4bb1d3764882fd6f4db7f1b7efb9a075f48aa0a2b90b8709.json"
+  ],
+  "facts": {
+    "scope": {
+      "institution": null,
+      "program": null,
+      "level": null,
+      "modality": null,
+      "catalog": null
+    },
+    "costs": [],
+    "accreditation": [],
+    "transfer": {
+      "overallCap": null,
+      "aceCap": null,
+      "nccrsCap": null,
+      "combinedCplCap": null,
+      "externallyAssessedCap": null,
+      "residency": null,
+      "majorResidency": null,
+      "totalCredits": null
+    },
+    "aceRecommendations": [],
+    "equivalencies": [],
+    "assessments": []
+  },
+  "product": {
+    "status": "blocked",
+    "paths": [],
+    "notes": "No new exact mappings approved."
+  },
+  "release": null,
+  "editorial": {
+    "status": "not-needed",
+    "proposedUrls": [],
+    "publishedUrls": [],
+    "existingUrls": [
+      "https://degreesteps.com/credit-sources/wgu-single-courses/"
+    ],
+    "title": null,
+    "metaDescription": null,
+    "canonicalUrl": null,
+    "internalLinks": [],
+    "structuredData": null,
+    "sitemap": null,
+    "studentUsefulness": "Avoid unsupported purchases or enrollment assumptions.",
+    "novelty": "Compared with current main and existing source-bound work.",
+    "searchIntent": "Program availability, applicable credit and remaining cost.",
+    "debtFreeRelevance": "Protect existing credits and compare full remaining costs.",
+    "urgency": "Source-specific follow-up; no unsupported release.",
+    "overlapNotes": "Existing source and article inventory audited; do not duplicate prepared work.",
+    "evidenceIds": [],
+    "metrics": null
+  }
+}

@@ -1,0 +1,349 @@
+{
+  "kind": "editorial-research-evidence",
+  "version": 1,
+  "id": "weekly-2026-12-05-90-credit-bachelors",
+  "checkedOn": "2026-12-05",
+  "articleSlug": "90-credit-bachelors-programs-nationwide",
+  "articleTempPath": "/tmp/weekly-90-credit-article.json",
+  "articleSha256": "b177ec2cfe2bdb5fe493063dba9b7ebe4cdb9afae8cba98a4604408d078a577d",
+  "independentReview": {
+    "status": "no-blocking-factual-or-schema-findings",
+    "reviewedOn": "2026-12-05",
+    "nativeReceiptPath": "/tmp/creighton_program_receipts/draft-review-verification.json",
+    "nativeReceiptSha256": "0a496ff2b3ec674682f9405de4e24bdd2ee340f62b5ba666d6a89d95db066de6",
+    "note": "Separate agent checked current program status, workplace-access eligibility, schedule requirements, pending approvals and article links. Its optional GPA specificity was added afterward using the already reviewed official admissions source."
+  },
+  "scope": "Selected nationwide 90-credit bachelor's programs, current versus planned offerings, program-specific eligibility and student comparison questions. No canonical edits or GitHub actions.",
+  "retrieval": {
+    "tool": "mcp__codex_apps__search_service_web_run",
+    "nativeReceiptFiles": [
+      {
+        "path": "/tmp/weekly_90credit_receipts/ninety_initial.json",
+        "sha256": "5607a7e0e0f3ab7834c8b6db5188914e62725507b9a8f0fe94b70039dd8cfb6e"
+      },
+      {
+        "path": "/tmp/weekly_90credit_receipts/ninety_followup.json",
+        "sha256": "d185080b6be4803f6e5e01fdefa7a50ca3b47cd1240a2abc30792304e132ea27"
+      },
+      {
+        "path": "/tmp/weekly_90credit_receipts/ninety_programs.json",
+        "sha256": "946e58a725862325396db907b20d912eafeea5878fd85eeea7ee81d844a59fea"
+      },
+      {
+        "path": "/tmp/weekly_90credit_receipts/ninety_deep.json",
+        "sha256": "7f6212d02386969546e5124f32c6c4071cb19d256d020e9703ce725158345be6"
+      },
+      {
+        "path": "/tmp/weekly_90credit_receipts/ninety_confirmation.json",
+        "sha256": "2a1262118700b302dddc8aca7fd0678780fe14fff8167085ad6f1b4c69b7c8d5"
+      },
+      {
+        "path": "/tmp/weekly_90credit_receipts/ninety_gf_remaining.json",
+        "sha256": "f91cbbebd5994fa4d22ec70cd0f4a9f29b99d2b5c13182fcbe9d6c3381af509e"
+      },
+      {
+        "path": "/tmp/creighton_program_receipts/program.json",
+        "sha256": "1d9865cd0a4fc458d76c9bda50d74f6ddfb7f1f3dc966809ae38bb8c9b13247f"
+      },
+      {
+        "path": "/tmp/creighton_program_receipts/catalog-accreditation.json",
+        "sha256": "57d877482f6d3b55b9e189b7e6c8f4e41c626c3834b73be5bab8346ecc9ba4ef"
+      }
+    ],
+    "originHttpCapture": false,
+    "originHttpStatus": null,
+    "note": "Receipts retain native tool responses and extraction metadata. They are not saved original HTTP response bodies."
+  },
+  "sources": [
+    {
+      "id": "creighton-leadership",
+      "title": "Creighton Bachelor of Science in Leadership",
+      "url": "https://www.creighton.edu/academics/programs/leadership",
+      "exactExcerpts": [
+        "Through a streamlined 90-credit pathway",
+        "Applications are reviewed throughout the year for a Fall program start.",
+        "before July 15"
+      ],
+      "facts": [
+        "Current online 90-credit Bachelor of Science in Leadership degree-completion offering.",
+        "Up to 54 transfer credits; eight-week asynchronous terms; prior-learning portfolio assessment.",
+        "Fall start; application materials due before July 15."
+      ],
+      "nativeReceiptPaths": [
+        "/tmp/creighton_program_receipts/program.json"
+      ],
+      "checkedOn": "2026-12-05",
+      "authority": "official-university",
+      "retrievalMethod": "native-web-tool-extraction"
+    },
+    {
+      "id": "creighton-hlc-scope",
+      "title": "Creighton institutional accreditation",
+      "url": "https://www.creighton.edu/about/institutional-accreditation",
+      "exactExcerpts": [
+        "The Higher Learning Commission (HLC) accredits an institution as a whole, rather than individual programs within an institution."
+      ],
+      "facts": [
+        "Institutional HLC accreditation is verified.",
+        "This source does not justify a claim that HLC separately approved this specific 90-credit pathway."
+      ],
+      "nativeReceiptPaths": [
+        "/tmp/creighton_program_receipts/catalog-accreditation.json"
+      ],
+      "checkedOn": "2026-12-05",
+      "authority": "official-university",
+      "retrievalMethod": "native-web-tool-extraction"
+    },
+    {
+      "id": "creighton-news",
+      "title": "Creighton introduces new degree pathway for adult learners",
+      "url": "https://www.creighton.edu/news/creighton-introduces-new-degree-pathway-adult-learners",
+      "publishedOn": "2026-11-10",
+      "exactExcerpts": [
+        "the new degree-completion pathway features a reduced 90-credit-hour requirement"
+      ],
+      "facts": [
+        "The announcement identifies Bachelor of Science in Leadership.",
+        "Weekly readings, writing assignments and discussions; prior learning requires faculty evaluation of a portfolio."
+      ],
+      "nativeReceiptPaths": [
+        "/tmp/weekly_90credit_receipts/ninety_initial.json",
+        "/tmp/weekly_90credit_receipts/ninety_followup.json"
+      ],
+      "checkedOn": "2026-12-05",
+      "authority": "official-university",
+      "retrievalMethod": "native-web-tool-extraction"
+    },
+    {
+      "id": "gf-90-overview",
+      "title": "George Fox 90-credit bachelor's degree overview",
+      "url": "https://www.georgefox.edu/adult-degree/90-credit-degree.html",
+      "exactExcerpts": [
+        "9 Bachelor's Degrees, All 90 Credits",
+        "Bachelor of Arts Accelerated or Bachelor of Science Accelerated"
+      ],
+      "facts": [
+        "Lists Cybersecurity Management, Data Analytics, Education, General Studies, Healthcare Administration, Management & Organizational Leadership, Project Management, Psychology & Mental Health, Social Work.",
+        "Eight initial majors and added Social Work must be separated because the BSW page gives a future launch pending approval.",
+        "Five- and eight-week blocks; average 9–12 credits per semester.",
+        "Specific graduate programs and employers should be checked; the page does not establish universal acceptance."
+      ],
+      "nativeReceiptPaths": [
+        "/tmp/weekly_90credit_receipts/ninety_programs.json"
+      ],
+      "checkedOn": "2026-12-05",
+      "authority": "official-university",
+      "retrievalMethod": "native-web-tool-extraction"
+    },
+    {
+      "id": "gf-initial-approval",
+      "title": "George Fox announces 90-credit degrees",
+      "url": "https://www.georgefox.edu/news-releases/2026/90-credit-degrees.html",
+      "publishedOn": "2026-04-30",
+      "exactExcerpts": [
+        "Approved by the region’s accrediting body, the Northwest Commission on Colleges and Universities (NWCCU)"
+      ],
+      "facts": [
+        "The initial eight online majors were announced for fall 2026 with explicit NWCCU approval.",
+        "The updated note adds Social Work but its individual page supplies the pending launch condition.",
+        "The announcement calls the psychology major Psychology & Mental Health Studies and cybersecurity Cybersecurity; the current overview uses updated labels."
+      ],
+      "nativeReceiptPaths": [
+        "/tmp/weekly_90credit_receipts/ninety_initial.json"
+      ],
+      "checkedOn": "2026-12-05",
+      "authority": "official-university",
+      "retrievalMethod": "native-web-tool-extraction"
+    },
+    {
+      "id": "gf-admissions",
+      "title": "George Fox Accelerated Online Degrees admissions",
+      "url": "https://www.georgefox.edu/adult-degree/admissions/index.html",
+      "exactExcerpts": [
+        "High school diploma or GED",
+        "Cumulative 2.0 transferable GPA",
+        "Cumulative 2.5 transferable GPA"
+      ],
+      "facts": [
+        "The third excerpt applies to beginning social work or education major courses.",
+        "Education has separate admissions requirements, deadlines and application processes; BSW has an additional application.",
+        "General next start displayed January 11, 2027; do not apply this date to pending BSW."
+      ],
+      "nativeReceiptPaths": [
+        "/tmp/weekly_90credit_receipts/ninety_confirmation.json"
+      ],
+      "checkedOn": "2026-12-05",
+      "authority": "official-university",
+      "retrievalMethod": "native-web-tool-extraction"
+    },
+    {
+      "id": "gf-bsw-pending",
+      "title": "George Fox online Bachelor of Social Work",
+      "url": "https://www.georgefox.edu/adult-degree/programs/bachelor-social-work.html",
+      "exactExcerpts": [
+        "This program will launch Fall 2027, pending NWCCU approval.",
+        "online 90-credit accelerated program"
+      ],
+      "facts": [
+        "90-credit BSW is planned, not a current available offering.",
+        "The program page states 450 practical-experience hours and asynchronous coursework with a weekly rhythm.",
+        "Published first start August 2027, application deadline July 30, 2027."
+      ],
+      "nativeReceiptPaths": [
+        "/tmp/weekly_90credit_receipts/ninety_programs.json"
+      ],
+      "checkedOn": "2026-12-05",
+      "authority": "official-university",
+      "retrievalMethod": "native-web-tool-extraction"
+    },
+    {
+      "id": "gf-education",
+      "title": "George Fox accelerated education degree",
+      "url": "https://www.georgefox.edu/education/bachelors-degree-completion/index.html",
+      "exactExcerpts": [
+        "through our 90-credit accelerated program",
+        "Attend class one evening per week",
+        "a 600-hour"
+      ],
+      "facts": [
+        "Bachelor of Science Accelerated in Education includes teacher-licensure preparation.",
+        "Program has one evening per week of class and 600-hour student-teaching placement.",
+        "Online does not establish self-paced delivery."
+      ],
+      "nativeReceiptPaths": [
+        "/tmp/weekly_90credit_receipts/ninety_gf_remaining.json"
+      ],
+      "checkedOn": "2026-12-05",
+      "authority": "official-university",
+      "retrievalMethod": "native-web-tool-extraction"
+    },
+    {
+      "id": "phoenix-cja-track",
+      "title": "Phoenix 3-Year Professional Track Criminal Justice Administration",
+      "url": "https://www.phoenix.edu/online-criminal-justice-degrees/accelerated-bachelors-degree-in-criminal-justice-administration.html",
+      "exactExcerpts": [
+        "Total credits: 90 credits",
+        "3 years of relevant experience in criminal justice or security",
+        "Currently employed or access to a suitable work environment"
+      ],
+      "facts": [
+        "Current Bachelor of Science in Criminal Justice Administration professional track; online five-week courses.",
+        "Eligibility is experience plus employment or suitable workplace access, broader than the blog's current-employment wording.",
+        "Next start January 5, apply by December 29, 2026."
+      ],
+      "nativeReceiptPaths": [
+        "/tmp/weekly_90credit_receipts/ninety_deep.json"
+      ],
+      "checkedOn": "2026-12-05",
+      "authority": "official-university",
+      "retrievalMethod": "native-web-tool-extraction"
+    },
+    {
+      "id": "phoenix-it-track",
+      "title": "Phoenix 3-Year Professional Track Information Technology",
+      "url": "https://www.phoenix.edu/online-information-technology-degrees/accelerated-information-technology-bachelors-degree.html",
+      "exactExcerpts": [
+        "Total credits: 90 credits",
+        "3 years of professional experience in an IT field",
+        "Currently employed or access to a suitable IT work environment"
+      ],
+      "facts": [
+        "Current Bachelor of Science in Information Technology professional track; online five-week courses.",
+        "Three years of relevant experience plus current employment or suitable IT workplace access.",
+        "Next start January 5, apply by December 29, 2026.",
+        "Do not use the inconsistent displayed transfer maximum: the page combines 87 credits with a 70% claim."
+      ],
+      "nativeReceiptPaths": [
+        "/tmp/weekly_90credit_receipts/ninety_confirmation.json"
+      ],
+      "checkedOn": "2026-12-05",
+      "authority": "official-university",
+      "retrievalMethod": "native-web-tool-extraction"
+    },
+    {
+      "id": "phoenix-hlc-tracks",
+      "title": "Phoenix accelerated bachelor's explainer",
+      "url": "https://www.phoenix.edu/blog/how-does-an-accelerated-bachelors-degree-work.html",
+      "publishedOn": "2026-11-20",
+      "exactExcerpts": [
+        "which has approved the accelerated three-year BSCJA and BSIT degree options"
+      ],
+      "facts": [
+        "Explicit HLC approval statement covers both named professional tracks.",
+        "CJA introduced October 2026; IT launched November 2026.",
+        "The reduced-credit model shortens elective requirements instead of speeding course content."
+      ],
+      "nativeReceiptPaths": [
+        "/tmp/weekly_90credit_receipts/ninety_initial.json",
+        "/tmp/weekly_90credit_receipts/ninety_followup.json"
+      ],
+      "checkedOn": "2026-12-05",
+      "authority": "official-university",
+      "retrievalMethod": "native-web-tool-extraction"
+    },
+    {
+      "id": "uni-baps-pending",
+      "title": "UNI Bachelor of Applied Professional Studies program",
+      "url": "https://online.uni.edu/online-programs/undergraduate-programs/bachelor-applied-professional-studies",
+      "exactExcerpts": [
+        "Accelerated 90-credit degree pathway",
+        "planned Fall 2027 start",
+        "Program launch is pending final approval from the Higher Learning Commission."
+      ],
+      "facts": [
+        "BAPS is planned for fall 2027 and collecting interest; final HLC approval remains pending.",
+        "Delivery also depends on sufficient enrollment.",
+        "Recommended 24 credits from an accredited institution; minimum cumulative 2.0 GPA.",
+        "Fully asynchronous online delivery is described; this does not establish self-paced delivery."
+      ],
+      "nativeReceiptPaths": [
+        "/tmp/weekly_90credit_receipts/ninety_initial.json",
+        "/tmp/weekly_90credit_receipts/ninety_followup.json"
+      ],
+      "checkedOn": "2026-12-05",
+      "authority": "official-university",
+      "retrievalMethod": "native-web-tool-extraction"
+    },
+    {
+      "id": "uni-regents-announcement",
+      "title": "UNI Board of Regents approves new 3-year degree",
+      "url": "https://insideuni.uni.edu/campus-community/board-regents-approves-new-3-year-degree-uni",
+      "publishedOn": "2026-11-12",
+      "exactExcerpts": [
+        "expected to begin in August 2027, pending approval from the Higher Learning Commission."
+      ],
+      "facts": [
+        "Iowa Board of Regents has approved the launch; this is separate from the still-pending HLC approval.",
+        "90-credit Bachelor of Applied Professional Studies; fully online."
+      ],
+      "nativeReceiptPaths": [
+        "/tmp/weekly_90credit_receipts/ninety_initial.json"
+      ],
+      "checkedOn": "2026-12-05",
+      "authority": "official-university",
+      "retrievalMethod": "native-web-tool-extraction"
+    }
+  ],
+  "editorialBoundaries": [
+    "Do not infer self-paced delivery, ACE-course acceptance, universal graduate-school/employer equivalence or guaranteed completion dates.",
+    "90 versus 120 is 25% fewer credits, not automatic 25% savings; compare evaluated remaining requirements and costs.",
+    "90 minus applicable credits is preliminary arithmetic; institutional coursework, major level, prerequisites and capstone requirements still control graduation.",
+    "A 120-credit option may be cheaper if fewer paid required credits remain after evaluation.",
+    "George Fox BSW and UNI BAPS remain planned pending respective NWCCU and HLC approval.",
+    "Creighton HLC accreditation is institutional; no specific reduced-credit-pathway approval claim is made."
+  ],
+  "internalLinks": [
+    {
+      "href": "/blog/maine-90-credit-applied-bachelors-degrees/",
+      "validation": "Existing type:article slug in chosen public-content.json."
+    },
+    {
+      "href": "/blog/what-a-75-percent-transfer-limit-means/",
+      "validation": "Existing type:article slug; /guides/ variant is not the derived route. scripts/issue56-editorial.test.mjs pathFor maps article to blog."
+    },
+    {
+      "href": "/import-courses.html",
+      "validation": "Existing published article CTA target and permitted by safeEditorialHref in scripts/public-editorial.mjs."
+    }
+  ]
+}

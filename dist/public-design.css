@@ -612,3 +612,79 @@ body.public-page .transfer-list a span { color:var(--public-muted); font-size:.8
 body.public-page .transfer-list small { display:block; margin-top:4px; color:var(--public-muted); font-size:.8125rem; }
 body.public-page .public-plan-elsewhere { font-size:.75rem; font-weight:500; }
 @media(max-width:640px) { body.public-page .transfer-table td > span { grid-column:2; } }
+
+/* ===== Rise stage 5: transfer guide pages ===== */
+/* Same language as the Rise home, results and plan pages: warm light canvas, white 16px cards, one orange primary
+   (#C84A00, white 600 label), Geist Mono labels, sources folded. Scoped to the /transfer pages. */
+body.public-page[data-growth-context="transfer"] { --rise-line:#e6e2da; --rise-tile:#f3f1ec; --rise-ink:var(--tok-ink,#0b1220); --rise-muted:var(--tok-muted,#526174); }
+body[data-growth-context="transfer"] .ds-step-kicker { font:600 12px/1.4 "Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--tok-acc-text,#b84f00); }
+body[data-growth-context="transfer"] .page-intro h1 { letter-spacing:-.035em; color:var(--rise-ink); }
+body[data-growth-context="transfer"] .page-intro .page-lede { margin-bottom:6px; color:var(--rise-ink); font-weight:500; }
+body[data-growth-context="transfer"] .transfer-schools { max-width:68ch; margin:0 0 14px; color:var(--rise-muted); font-size:.9375rem; line-height:1.55; }
+body[data-growth-context="transfer"] .transfer-stats { display:grid; width:fit-content; max-width:100%; grid-template-columns:repeat(auto-fit,minmax(120px,max-content)); gap:0; margin:4px 0 12px; padding:0; border:1px solid var(--rise-line); border-radius:16px; background:#fff; overflow:hidden; list-style:none; }
+body[data-growth-context="transfer"] .transfer-stats li { display:flex; flex-direction:column; gap:4px; padding:14px 22px 14px 18px; }
+body[data-growth-context="transfer"] .transfer-stats li + li { border-left:1px solid var(--rise-line); }
+body[data-growth-context="transfer"] .transfer-stats span, body[data-growth-context="transfer"] .plan-hub-stats span { font:600 11px/1.4 "Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--rise-muted); }
+body[data-growth-context="transfer"] .transfer-stats strong { font-size:1.375rem; font-weight:650; letter-spacing:-.02em; color:var(--rise-ink); font-variant-numeric:tabular-nums; }
+body[data-growth-context="transfer"] .transfer-course-link { margin:0 0 4px; font-size:.9375rem; }
+body[data-growth-context="transfer"] .transfer-course-link a { font-weight:600; }
+/* The page's one primary action: save the course to My courses. */
+body[data-growth-context="transfer"] .transfer-my-course { margin-top:14px; padding:0; background:transparent; }
+body[data-growth-context="transfer"] .transfer-my-course [data-my-course-default] { display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px; }
+body[data-growth-context="transfer"] .transfer-my-course [data-my-course-default] > span { color:var(--rise-muted); font-size:.9375rem; }
+body[data-growth-context="transfer"] .transfer-my-course .site-button, body[data-growth-context="transfer"] .final-cta .site-button { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:12px 22px; border:1px solid var(--tok-acc-btn,#C84A00); border-radius:10px; background:var(--tok-acc-btn,#C84A00); color:#fff; font-weight:600; text-decoration:none; }
+body[data-growth-context="transfer"] .transfer-my-course .site-button:hover, body[data-growth-context="transfer"] .final-cta .site-button:hover { background:var(--tok-acc-btn-hover,#A83F00); filter:none; }
+body[data-growth-context="transfer"] .transfer-my-course .ds-my-course-state { margin:0 0 10px; }
+
+/* Where it counts: one white card; mono column labels; status chips match the result cards. */
+body[data-growth-context="transfer"] .transfer-matches h2 { letter-spacing:-.025em; }
+body[data-growth-context="transfer"] .transfer-qualifier { border-left:0; border:1px solid #e8cf9f; border-radius:12px; background:#fffaf0; color:#5c3a0e; padding:10px 14px; }
+body[data-growth-context="transfer"] .transfer-qualifier strong { color:#5c3a0e; }
+body[data-growth-context="transfer"] .transfer-status { padding:2px 9px; border-radius:999px; font-weight:600; }
+body[data-growth-context="transfer"] .transfer-status-confirm { border:1px solid #e8cf9f; background:#fffaf0; color:#7a4a12; }
+body[data-growth-context="transfer"] .transfer-status-reviewed { border:1px solid var(--rise-line); background:var(--rise-tile); color:#3c4a5c; }
+body[data-growth-context="transfer"] .transfer-source > summary { display:inline-flex; align-items:center; gap:6px; min-height:32px; white-space:nowrap; cursor:pointer; color:var(--tok-acc-text,#b84f00); font-weight:600; list-style:none; }
+body[data-growth-context="transfer"] .transfer-source > summary::-webkit-details-marker { display:none; }
+body[data-growth-context="transfer"] .transfer-source > summary::before { content:""; width:6px; height:6px; border-right:2px solid currentColor; border-bottom:2px solid currentColor; transform:rotate(-45deg); transition:transform 120ms ease; }
+body[data-growth-context="transfer"] .transfer-source[open] > summary::before { transform:rotate(45deg); }
+body[data-growth-context="transfer"] .transfer-source > span { display:block; padding:4px 0 6px; font-size:.875rem; line-height:1.5; }
+body[data-growth-context="transfer"] .transfer-more { border-top-color:var(--rise-line); }
+body[data-growth-context="transfer"] .transfer-more > summary { color:var(--tok-acc-text,#b84f00); }
+@media(min-width:641px) {
+  body[data-growth-context="transfer"] .transfer-table { border:1px solid var(--rise-line); border-radius:16px; background:#fff; overflow:auto; }
+  body[data-growth-context="transfer"] .transfer-table table { border-collapse:collapse; width:100%; }
+  body[data-growth-context="transfer"] .transfer-table thead th { padding:10px 14px; background:var(--rise-tile); border-bottom:1px solid var(--rise-line); font:600 11px/1.4 "Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:.06em; text-transform:uppercase; color:var(--rise-muted); text-align:left; vertical-align:bottom; overflow-wrap:normal; word-break:normal; hyphens:none; }
+  body[data-growth-context="transfer"] .transfer-table tbody th, body[data-growth-context="transfer"] .transfer-table tbody td { padding:12px 14px; border-top:1px solid #ece9e2; text-align:left; vertical-align:top; font-size:.9375rem; }
+  body[data-growth-context="transfer"] .transfer-table tbody tr:first-child > * { border-top:0; }
+  body[data-growth-context="transfer"] .transfer-table tbody th[scope="row"] { font-weight:650; color:var(--rise-ink); }
+  body[data-growth-context="transfer"] .transfer-table td[data-label="Plan"] a { white-space:nowrap; font-weight:600; }
+}
+/* Phones: each plan is a short card: school and degree, the requirement, credit and status on one line, then the
+   source fold beside the plan link. */
+@media(max-width:640px) {
+  body[data-growth-context="transfer"] .transfer-table tr { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:6px 12px; margin:0 0 10px; padding:14px 16px; border-color:var(--rise-line); border-radius:16px; }
+  body[data-growth-context="transfer"] .transfer-table th[scope="row"] { grid-column:1/-1; padding:0; font-size:1rem; font-weight:650; text-align:left; }
+  body[data-growth-context="transfer"] .transfer-table th[scope="row"] small { margin-top:2px; font-size:.875rem; }
+  body[data-growth-context="transfer"] .transfer-table td { display:block; padding:0; }
+  body[data-growth-context="transfer"] .transfer-table td::before { content:none; }
+  body[data-growth-context="transfer"] .transfer-table td[data-label="Requirement it fills"] { grid-column:1/-1; font-size:.9375rem; }
+  body[data-growth-context="transfer"] .transfer-table td[data-label="Requirement it fills"]::before { content:"Fills "; color:var(--rise-muted); }
+  body[data-growth-context="transfer"] .transfer-table td[data-label="Credit in the school’s guide"] { grid-column:1; align-self:center; font-family:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.875rem; }
+  body[data-growth-context="transfer"] .transfer-table td[data-label="Plan status"] { grid-column:2; justify-self:end; align-self:center; }
+  body[data-growth-context="transfer"] .transfer-table td[data-label="Evidence"] { grid-column:1; align-self:start; }
+  body[data-growth-context="transfer"] .transfer-table td[data-label="Plan"] { grid-column:2; justify-self:end; align-self:start; }
+  body[data-growth-context="transfer"] .transfer-table td[data-label="Plan"] a { display:inline-flex; align-items:center; min-height:32px; font-weight:600; white-space:nowrap; }
+  body[data-growth-context="transfer"] .transfer-table td > span { grid-column:auto; }
+  body[data-growth-context="transfer"] .transfer-table td[data-label="Evidence"] .transfer-source[open] { grid-column:1/-1; }
+  body[data-growth-context="transfer"] .transfer-stats { width:100%; grid-template-columns:repeat(auto-fit,minmax(0,1fr)); }
+  body[data-growth-context="transfer"] .transfer-stats li { padding:12px 12px; }
+  body[data-growth-context="transfer"] .transfer-stats strong { font-size:1.125rem; }
+  body[data-growth-context="transfer"] .transfer-my-course .site-button { width:100%; }
+}
+
+/* Directory: Rise cards and mono codes. */
+body[data-growth-context="transfer"] .transfer-group h2 span { border:1px solid var(--rise-line); background:#fff; color:var(--rise-muted); font-family:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace; }
+body[data-growth-context="transfer"] .transfer-list li { padding:14px 16px; border-color:var(--rise-line); border-radius:14px; }
+body[data-growth-context="transfer"] .transfer-list li:hover { border-color:#d3cdc2; }
+body[data-growth-context="transfer"] .transfer-list a span { font-family:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.75rem; }
+body[data-growth-context="transfer"] .resource-search input { border-radius:12px; }
