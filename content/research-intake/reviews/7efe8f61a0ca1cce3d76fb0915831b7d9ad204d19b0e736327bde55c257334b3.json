@@ -1,0 +1,489 @@
+{
+  "schemaVersion": 1,
+  "kind": "research-review",
+  "publicationAllowed": false,
+  "findingId": "finding-bf2d3eafd48ef2d6aaebeeb423e3783df42f98593e6ed92346521b8408fe95a6",
+  "revision": 3,
+  "previousReviewHash": "ce71eb35f555ce772a21a281c3c6f1b78ab2af65540b22c4abe988fa7b5737db",
+  "sourceRevisions": [
+    "6f740e4e99ed603a569888868b0aaca195794ef20ee3d2150bfb2c4c3bd6b511"
+  ],
+  "reviewer": "DegreeSteps weekly scoped follow-up with independent primary-source checks",
+  "reviewedOn": "2026-12-05",
+  "verifiedOn": "2026-11-27",
+  "announcedOn": null,
+  "effectiveOn": null,
+  "followUpOn": "2026-12-11",
+  "triage": "BOTH",
+  "status": "implemented",
+  "changeKind": "newly-discovered-existing-policy",
+  "summary": "Separate university-issued college credit, ACE recommendations and high-school credit. Implemented optional high-school context, issuing-college record guidance, and a substantive sourced six-step guide with scoped ASU/Sophia eligibility, consent/ID, Florida funding and ASU-only first-year classification. No high-school report card is asserted to establish a receiving award. Production delivery was observed on 2026-11-28 at commit 424814555ddd138a451a89fcda469f7029f36dae under the recorded approved release; matching deployed bytes were verified for the product assets and this editorial URL. December5 scoped follow-up: No material change observed in checked ASU/Sophia/Florida eligibility, record and funding scope. Rechecked: ASU no age restriction; identity verification needed; ASU under18 additional parental consent, birth certificate enrollment route; government ID for proctored exams; Sophia official blog still allows age13+; Florida DOE grades6–12/home-school eligibility, GPA/readiness/additional articulation criteria; Florida 2026 statute registration/tuition/lab exemption and instructional materials provision scoped to eligible dual enrollment; ASU college coursework completed in high school retains firstyear classification at ASU. Remaining: UMPI age20 application statement not rechecked in this subset; root handling UMPI.; Sophia high-school blog does not establish a separate parental-consent requirement; no such current claim inferred from it.; No family-specific state funding or high-school approval established.",
+  "evidence": [
+    {
+      "id": "asu-hs-access",
+      "title": "asu-hs-access",
+      "url": "https://ulc.asu.edu/help-center/faqs/",
+      "kind": "university",
+      "checkedOn": "2026-11-27",
+      "quote": "There are no age restrictions for Universal Learner Courses.",
+      "capturePath": null,
+      "contentHash": null
+    },
+    {
+      "id": "asu-homeschool-route",
+      "title": "asu-homeschool-route",
+      "url": "https://ulc.asu.edu/newsroom/how-homeschool-students-can-do-dual-enrollment-online-with-asu-universal-learner-courses/",
+      "kind": "university",
+      "checkedOn": "2026-11-27",
+      "quote": "with additional parental consent steps for learners under 18",
+      "capturePath": null,
+      "contentHash": null
+    },
+    {
+      "id": "sophia-hs-age",
+      "title": "sophia-hs-age",
+      "url": "https://www.sophia.org/blog/higher-education/can-you-take-college-classes-in-high-school/",
+      "kind": "provider",
+      "checkedOn": "2026-11-27",
+      "quote": "Sophia allows students as young as 13 to take college courses for future credits.",
+      "capturePath": null,
+      "contentHash": null
+    },
+    {
+      "id": "florida-dual-enrollment",
+      "title": "florida-dual-enrollment",
+      "url": "https://www.fldoe.org/schools/higher-ed/fl-college-system/dual-enroll-transfer/",
+      "kind": "government",
+      "checkedOn": "2026-11-27",
+      "quote": "Not be scheduled to graduate from high school prior to the completion of the dual enrollment course.",
+      "capturePath": null,
+      "contentHash": null
+    },
+    {
+      "id": "florida-funded-dual-credit",
+      "title": "florida-funded-dual-credit",
+      "url": "https://www.flsenate.gov/Laws/Statutes/2026/1007.271",
+      "kind": "government",
+      "checkedOn": "2026-11-27",
+      "quote": "Students who participate in dual enrollment programs are exempt from the payment of registration, tuition, and laboratory fees.",
+      "capturePath": null,
+      "contentHash": null
+    },
+    {
+      "id": "asu-first-year-status",
+      "title": "asu-first-year-status",
+      "url": "https://admission.asu.edu/apply/transfer",
+      "kind": "university",
+      "checkedOn": "2026-11-27",
+      "quote": "If you are completing college courses while in high school, you are considered a first-year student and not a transfer student.",
+      "capturePath": null,
+      "contentHash": null
+    },
+    {
+      "id": "umpi-enrollment-age",
+      "title": "umpi-enrollment-age",
+      "url": "https://www.umpi.edu/yourpace/",
+      "kind": "university",
+      "checkedOn": "2026-11-27",
+      "quote": "students who must be 20 years old at the time of application",
+      "capturePath": null,
+      "contentHash": null
+    },
+    {
+      "id": "dec05-check-0",
+      "url": "https://ulc.asu.edu/how-it-works/pricing/",
+      "title": "December5 scoped official-source follow-up",
+      "kind": "university",
+      "checkedOn": "2026-12-05",
+      "quote": "Total per course: $425",
+      "capturePath": null,
+      "contentHash": null
+    },
+    {
+      "id": "dec05-check-1",
+      "url": "https://ulc.asu.edu/how-it-works/how-to-get-college-credit/",
+      "title": "December5 scoped official-source follow-up",
+      "kind": "university",
+      "checkedOn": "2026-12-05",
+      "quote": "Complete your course with a final grade of C or better.",
+      "capturePath": null,
+      "contentHash": null
+    },
+    {
+      "id": "dec05-check-2",
+      "url": "https://ulc.asu.edu/help-center/faqs/",
+      "title": "December5 scoped official-source follow-up",
+      "kind": "university",
+      "checkedOn": "2026-12-05",
+      "quote": "it can take up to 14 business days",
+      "capturePath": null,
+      "contentHash": null
+    },
+    {
+      "id": "dec05-check-3",
+      "url": "https://ea.asu.edu/help-center/faqs/",
+      "title": "December5 scoped official-source follow-up",
+      "kind": "university",
+      "checkedOn": "2026-12-05",
+      "quote": "they will immediately appear on your unofficial ASU transcript",
+      "capturePath": null,
+      "contentHash": null
+    },
+    {
+      "id": "dec05-check-4",
+      "url": "https://ulc.asu.edu/help-center/proctoring/",
+      "title": "December5 scoped official-source follow-up",
+      "kind": "university",
+      "checkedOn": "2026-12-05",
+      "quote": "Use the “proctoring” filter in the course catalog",
+      "capturePath": null,
+      "contentHash": null
+    },
+    {
+      "id": "dec05-check-5",
+      "url": "https://ulc.asu.edu/asu-universal-pathways/transfer-credits/",
+      "title": "December5 scoped official-source follow-up",
+      "kind": "university",
+      "checkedOn": "2026-12-05",
+      "quote": "Every college or university has its own rules about accepting credits",
+      "capturePath": null,
+      "contentHash": null
+    },
+    {
+      "id": "dec05-check-6",
+      "url": "https://registrar.asu.edu/transcripts",
+      "title": "December5 scoped official-source follow-up",
+      "kind": "university",
+      "checkedOn": "2026-12-05",
+      "quote": "Official transcripts cost $15.00 per official transcript copy requested.",
+      "capturePath": null,
+      "contentHash": null
+    },
+    {
+      "id": "dec05-check-7",
+      "url": "https://asu.my.salesforce-sites.com/kb/articles/FAQ/On-Demand-Timeline-for-Credit-Conversion-and-Transcripts/?fs=RelatedArticle&l=en_US",
+      "title": "December5 scoped official-source follow-up",
+      "kind": "university",
+      "checkedOn": "2026-12-05",
+      "quote": "3 and 4 credit on-demand courses will become available to add to your transcript 6 weeks after enrollment.",
+      "capturePath": null,
+      "contentHash": null
+    },
+    {
+      "id": "dec05-check-8",
+      "url": "https://www.sophia.org/plans-and-pricing/",
+      "title": "December5 scoped official-source follow-up",
+      "kind": "university",
+      "checkedOn": "2026-12-05",
+      "quote": "Automatically renews annually. $799",
+      "capturePath": null,
+      "contentHash": null
+    },
+    {
+      "id": "dec05-check-9",
+      "url": "https://app.sophia.org/tutorials/account-and-billing",
+      "title": "December5 scoped official-source follow-up",
+      "kind": "university",
+      "checkedOn": "2026-12-05",
+      "quote": "12-month membership for $599",
+      "capturePath": null,
+      "contentHash": null
+    },
+    {
+      "id": "dec05-check-10",
+      "url": "https://www.sophia.org/blog/higher-education/online-learning-grading-timelines/",
+      "title": "December5 scoped official-source follow-up",
+      "kind": "university",
+      "checkedOn": "2026-12-05",
+      "quote": "Sophia Learning has no proctored exams. All assessments are open book",
+      "capturePath": null,
+      "contentHash": null
+    },
+    {
+      "id": "dec05-check-11",
+      "url": "https://app.sophia.org/tutorials/verification-methods",
+      "title": "December5 scoped official-source follow-up",
+      "kind": "university",
+      "checkedOn": "2026-12-05",
+      "quote": "You may be prompted to provide an ID for verification through Jumio.",
+      "capturePath": null,
+      "contentHash": null
+    },
+    {
+      "id": "dec05-check-12",
+      "url": "https://app.sophia.org/tutorials/course-transfer-and-transcripts",
+      "title": "December5 scoped official-source follow-up",
+      "kind": "university",
+      "checkedOn": "2026-12-05",
+      "quote": "You can send your ACE transcript via Credly.",
+      "capturePath": null,
+      "contentHash": null
+    },
+    {
+      "id": "dec05-check-13",
+      "url": "https://www.sophia.org/blog/sophia-experience/what-colleges-accept-sophia-courses/",
+      "title": "December5 scoped official-source follow-up",
+      "kind": "university",
+      "checkedOn": "2026-12-05",
+      "quote": "Instead of awarding college credits directly",
+      "capturePath": null,
+      "contentHash": null
+    },
+    {
+      "id": "dec05-check-14",
+      "url": "https://study.com/college/pricing.html",
+      "title": "December5 scoped official-source follow-up",
+      "kind": "university",
+      "checkedOn": "2026-12-05",
+      "quote": "Get unlimited access to all 225+ courses",
+      "capturePath": null,
+      "contentHash": null
+    },
+    {
+      "id": "dec05-check-15",
+      "url": "https://study.com/support/solutions/articles/11000130921-what-are-study-com-s-exam-policies-for-college-credit-courses-",
+      "title": "December5 scoped official-source follow-up",
+      "kind": "university",
+      "checkedOn": "2026-12-05",
+      "quote": "All final exams are open-book and unproctored",
+      "capturePath": null,
+      "contentHash": null
+    },
+    {
+      "id": "dec05-check-16",
+      "url": "https://study.com/support/solutions/articles/11000130197-non-proctored-college-saver-and-college-saver-pro-final-exams-faqs",
+      "title": "December5 scoped official-source follow-up",
+      "kind": "university",
+      "checkedOn": "2026-12-05",
+      "quote": "Study.com requires identity verification before each College Saver and College Saver Pro final exam",
+      "capturePath": null,
+      "contentHash": null
+    },
+    {
+      "id": "dec05-check-17",
+      "url": "https://support.saylor.org/hc/en-us/articles/23597374410900-FAQ-Saylor-Direct-Credit",
+      "title": "December5 scoped official-source follow-up",
+      "kind": "university",
+      "checkedOn": "2026-12-05",
+      "quote": "SmarterProctoring charges $5 USD for each exam proctoring session.",
+      "capturePath": null,
+      "contentHash": null
+    },
+    {
+      "id": "dec05-check-18",
+      "url": "https://support.saylor.org/hc/en-us/articles/205651098-Allowed-materials-on-proctored-credit-exams",
+      "title": "December5 scoped official-source follow-up",
+      "kind": "university",
+      "checkedOn": "2026-12-05",
+      "quote": "These exams are closed-book and closed-notes",
+      "capturePath": null,
+      "contentHash": null
+    },
+    {
+      "id": "dec05-check-19",
+      "url": "https://ulc.asu.edu/newsroom/how-homeschool-students-can-do-dual-enrollment-online-with-asu-universal-learner-courses/",
+      "title": "December5 scoped official-source follow-up",
+      "kind": "university",
+      "checkedOn": "2026-12-05",
+      "quote": "with additional parental consent steps for learners under 18",
+      "capturePath": null,
+      "contentHash": null
+    },
+    {
+      "id": "dec05-check-20",
+      "url": "https://www.sophia.org/blog/higher-education/can-you-take-college-classes-in-high-school/",
+      "title": "December5 scoped official-source follow-up",
+      "kind": "university",
+      "checkedOn": "2026-12-05",
+      "quote": "Sophia allows students as young as 13 to take college courses for future credits.",
+      "capturePath": null,
+      "contentHash": null
+    },
+    {
+      "id": "dec05-check-21",
+      "url": "https://www.fldoe.org/schools/higher-ed/fl-college-system/dual-enroll-transfer/",
+      "title": "December5 scoped official-source follow-up",
+      "kind": "government",
+      "checkedOn": "2026-12-05",
+      "quote": "Not be scheduled to graduate from high school prior to the completion of the dual enrollment course.",
+      "capturePath": null,
+      "contentHash": null
+    },
+    {
+      "id": "dec05-check-22",
+      "url": "https://www.flsenate.gov/Laws/Statutes/2026/1007.271",
+      "title": "December5 scoped official-source follow-up",
+      "kind": "government",
+      "checkedOn": "2026-12-05",
+      "quote": "Students who participate in dual enrollment programs are exempt from the payment of registration, tuition, and laboratory fees.",
+      "capturePath": null,
+      "contentHash": null
+    },
+    {
+      "id": "dec05-check-23",
+      "url": "https://admission.asu.edu/apply/transfer",
+      "title": "December5 scoped official-source follow-up",
+      "kind": "university",
+      "checkedOn": "2026-12-05",
+      "quote": "If you are completing college courses while in high school, you are considered a first-year student and not a transfer student.",
+      "capturePath": null,
+      "contentHash": null
+    }
+  ],
+  "receiptPaths": [
+    "content/research-intake/evidence/issue63/3e26aed30792b10e3a6446321a0a49c1ed0e8b88d942e714ca554411ae0314ff.json",
+    "content/research-intake/evidence/issue63/e27d06d03aaae712abcc6fe64ff6ad014972e615ca18d3f6314eba31d233fb06.json",
+    "content/research-intake/evidence/issue63/ffde1e1601e00cdcfdcd9364b77ec179103a54d9f925d22944eec567e2b85994.json",
+    "content/research-intake/evidence/issue63/06bafd7a2337b5575a86d7ac3eeb5f4e2a2fd17f5f977ff33f404356b1cb4ff9.json",
+    "content/research-intake/evidence/issue63/dd1703c34a585888ebc7252c5ae4bdbf92e9f75bf676240060cdd21698923ad5.json",
+    "content/research-intake/evidence/issue63/1c9af7dd1f8b310ca28d7b5c83364d6fcd8b555609126418ff073a0cd51eea62.json",
+    "content/research-intake/evidence/issue63/df860d01b664508ae02fe375c21f150cb4296c2d59a92e7c5921995b9bf3eb40.json",
+    "content/research-intake/evidence/issue63/7c844322cd32043cd8dccbd35602924ce583672d8f1c7bab579eaef1c23f08a5.json",
+    "content/research-intake/evidence/issue63/777223761bb0ff93f80ff9efda7fb1a122b2fad11db53717a39bc142922a5a9c.json",
+    "content/research-intake/evidence/issue63/a14133b0631119869f96dabe3e008849cdc6dbdf6b49f489bb1bd84eb95b70d4.json",
+    "content/research-intake/evidence/issue63/009d72edbc5bc716219a83626395672d01e4cd7acf009db0a4b2e6a64b04a277.json",
+    "content/research-intake/evidence/issue63/97860a124cc4d716bb375c7734fe4201f13bb064a833a2c2ffbacb14ffaf1400.json",
+    "content/research-intake/evidence/issue63/10d3489e2c8b42306c59196e99ce9b5ef06ce482cde9d4ddfd51d04b773fb6e8.json",
+    "content/research-intake/evidence/issue63/bb331cd717e669372e342f1a71763c4b9389cd920a95f1997dc5b9c46d9f9cf3.json",
+    "content/research-intake/evidence/issue63/32064601df2957caa2fa3d06e78e1eb2bf42db86c1c2d6cfb34f9ccb112a74ed.json",
+    "content/research-intake/evidence/issue171/0c0f2f56d56ae9b38d277d17fe4b04a2e9371c3d531f2e33731fda04c97ab8bf.json",
+    "content/research-intake/evidence/issue171/0cc605f09b94d8e4c2a9c5e50222280cf2b9b5b182f344ff17acc1982c7cde73.json",
+    "content/research-intake/evidence/issue171/1282441d48396d98375943167e4627e478d373f8b825303516ed5aee3364a166.json",
+    "content/research-intake/evidence/issue171/14833caf41cf649aa92613ed11d5f887ff8ed0e90777062ddebf5b007ad1bc18.json",
+    "content/research-intake/evidence/issue171/1cd9fe6654b41f29965b16ab6ef6d3999883c16b8596a647cbce793f2dd6395a.json",
+    "content/research-intake/evidence/issue171/370945cd6a51a860c3c24b5ea4b305b1151ce55a971d8b5cf151ef58aecaa17f.json",
+    "content/research-intake/evidence/issue171/4a0d7736f4f57d5a1a3ed2ef17ff6351686fe04eee9954f001b0111c5411e9b9.json",
+    "content/research-intake/evidence/issue171/5f0c30a84d5b37f1d6d926f5c0f44aac9c3d15d6087cc345262e3670a2690774.json",
+    "content/research-intake/evidence/issue171/5f7e4793c0466061fe49cf5c38aa4b1f6f737413917043ea7e79362b579df352.json",
+    "content/research-intake/evidence/issue171/83868aeb43894c2b9b162da9b9d265d93308bbd3b2b4aa2231cac26ba27278e8.json",
+    "content/research-intake/evidence/issue171/860b5bceb49370ba07b710158e7d1f06c795cb2a5585443993eabff3b7928808.json",
+    "content/research-intake/evidence/issue171/8bba739079e86bbea8f194d341d534a20653bce653f97efedf98c7032841ed5d.json",
+    "content/research-intake/evidence/issue171/9c91a56d59c8f6255eb8d224546598930367e1604e690c40961af1f1a86e646e.json",
+    "content/research-intake/evidence/issue171/9e21ae7183ca099b26a7cd14f520356ee3347a917a55877592c712d588f00ce4.json",
+    "content/research-intake/evidence/issue171/a74fffc5791bbd49213d3d2a3c5bf2ea222586cd4ed28c1057628562beedff87.json",
+    "content/research-intake/evidence/issue171/a90f0a99d34606bc7c9b88ff20d01cb3c0d33a14ea14c0dbc67654b88cc94050.json",
+    "content/research-intake/evidence/issue171/b323a3b09a49854d7fecba15465900b3455c600355c09297f52aac07cbb85a5e.json",
+    "content/research-intake/evidence/issue171/cb7c9741a7eca18ad82a7809ccef1fb8275b5eea9c90d62fe3e72cfe5459a1f9.json",
+    "content/research-intake/evidence/issue171/e09cd9f6668b919d88950ab92dac0f74d01e19c3a0b7d1c52d8687c270b28012.json",
+    "content/research-intake/evidence/issue171/f811884ccb1f6a8e77678b161acbb1be3f755422520e22086db7a8d324589a05.json"
+  ],
+  "facts": {
+    "scope": {
+      "institution": null,
+      "program": "College-credit head starts and formal dual enrollment",
+      "level": "precollege preparation",
+      "modality": null,
+      "catalog": "Provider and state-specific rules checked 2026-11-27"
+    },
+    "costs": [],
+    "accreditation": [],
+    "transfer": {
+      "overallCap": null,
+      "aceCap": null,
+      "nccrsCap": null,
+      "combinedCplCap": null,
+      "externallyAssessedCap": null,
+      "residency": null,
+      "majorResidency": null,
+      "totalCredits": null
+    },
+    "aceRecommendations": [],
+    "equivalencies": [],
+    "assessments": []
+  },
+  "product": {
+    "status": "implemented",
+    "paths": [
+      "dist/guide-engine.js",
+      "dist/sheet-state.js",
+      "dist/portal.js"
+    ],
+    "notes": "The scoped product changes are implemented and their production assets were verified under the attached release receipt. Original learning, grades, dates, units, evaluations and costs are preserved; task completion does not create a credit award, discount or benefit."
+  },
+  "release": {
+    "environment": "production",
+    "commitSha": "424814555ddd138a451a89fcda469f7029f36dae",
+    "pullRequestUrl": "https://github.com/jeremyc3434/DegreeSteps/pull/64",
+    "workflowRunUrl": "https://github.com/jeremyc3434/DegreeSteps/actions/runs/46085229183",
+    "verifiedOn": "2026-11-28",
+    "approval": "The repository owner requested an end-to-end audit through the approved publication process and authorized continued student-flow improvements. Codex manually dispatched the existing guarded production workflow after exact-head core/browser checks, unchanged protected runtime/schema/configuration source, and 34 successful staging checks. Existing manual target, migration assertion and production configuration gates were retained; no future automatic production deployment was enabled.",
+    "verifiedUrls": [
+      "https://degreesteps.com/robots.txt",
+      "https://degreesteps.com/",
+      "https://degreesteps.com/brand.css",
+      "https://degreesteps.com/data/credit-sources.json",
+      "https://degreesteps.com/data/program-catalog.json",
+      "https://degreesteps.com/courses.html",
+      "https://degreesteps.com/courses.js",
+      "https://degreesteps.com/data/course-catalog.json",
+      "https://degreesteps.com/portal.html",
+      "https://degreesteps.com/portal.js",
+      "https://degreesteps.com/guide-engine.js",
+      "https://degreesteps.com/sheet-state.js",
+      "https://degreesteps.com/student-checklist.js",
+      "https://degreesteps.com/journey-engine.js",
+      "https://degreesteps.com/school.js",
+      "https://degreesteps.com/degree-audit.html",
+      "https://degreesteps.com/degree-audit.js",
+      "https://degreesteps.com/requirements-baselines.js",
+      "https://degreesteps.com/data/requirements-baselines.json",
+      "https://degreesteps.com/sheet.js",
+      "https://degreesteps.com/sitemap.xml",
+      "https://degreesteps.com/blog/maine-90-credit-applied-bachelors-degrees/",
+      "https://degreesteps.com/blog/wgu-single-courses-prices-transfer-and-assessments/",
+      "https://degreesteps.com/blog/purdue-global-exceltrack-and-professional-studies-subscription-costs/",
+      "https://degreesteps.com/blog/umpi-yourpace-vs-umass-global-mypath-business/",
+      "https://degreesteps.com/blog/asu-universal-learner-vs-sophia/",
+      "https://degreesteps.com/credit-sources/google-certificates/",
+      "https://degreesteps.com/credit-sources/wgu-single-courses/",
+      "https://degreesteps.com/credit-sources/christian-leaders/",
+      "https://degreesteps.com/credit-sources/asu-ulc/",
+      "https://degreesteps.com/guides/ace-nccrs-and-accreditation/",
+      "https://degreesteps.com/guides/compare-transfer-credit-sources/",
+      "https://degreesteps.com/blog/plan-subscriptions-before-paying/",
+      "https://degreesteps.com/blog/sophia-study-com-straighterline-which-first/",
+      "https://degreesteps.com/guides/transfer-credit-after-enrolling/",
+      "https://degreesteps.com/guides/earn-college-credit-in-high-school/",
+      "https://degreesteps.com/guides/military-credit-jst-ccaf/",
+      "https://degreesteps.com/blog/do-old-college-credits-still-count/"
+    ],
+    "receiptPaths": [
+      "content/research-intake/evidence/issue63/32064601df2957caa2fa3d06e78e1eb2bf42db86c1c2d6cfb34f9ccb112a74ed.json"
+    ]
+  },
+  "editorial": {
+    "status": "published",
+    "proposedUrls": [
+      "https://degreesteps.com/guides/earn-college-credit-in-high-school/"
+    ],
+    "publishedUrls": [
+      "https://degreesteps.com/guides/earn-college-credit-in-high-school/"
+    ],
+    "existingUrls": [],
+    "title": "Earn college credit in high school without wasting courses",
+    "metaDescription": "Compare dual enrollment, ASU Universal Learner and Sophia. Plan around high-school approval, age rules, funding and the college degree you want.",
+    "canonicalUrl": "https://degreesteps.com/guides/earn-college-credit-in-high-school/",
+    "internalLinks": [
+      "https://degreesteps.com/courses.html?tab=browse",
+      "https://degreesteps.com/courses.html?tab=browse"
+    ],
+    "structuredData": true,
+    "sitemap": true,
+    "studentUsefulness": "Turn this learner situation into a clear next action while preserving academic and financial boundaries.",
+    "novelty": "Verified scenario-specific product flow and substantive new or refreshed resource, not a generic school list.",
+    "searchIntent": "Earn college credit in high school without wasting courses",
+    "debtFreeRelevance": "Evaluate useful existing learning and applicable funding before paying for replacement or unapproved courses; no debt-free outcome is promised.",
+    "urgency": "Prevent unnecessary purchases, discarded old credit, mistaken high-school awards or unverified tuition assumptions.",
+    "overlapNotes": "A distinct student decision with a substantive guide and links to existing import/course tools; no duplicated degree template.",
+    "evidenceIds": [
+      "asu-hs-access",
+      "asu-homeschool-route",
+      "sophia-hs-age",
+      "florida-dual-enrollment",
+      "florida-funded-dual-credit",
+      "asu-first-year-status",
+      "umpi-enrollment-age"
+    ],
+    "metrics": null
+  }
+}

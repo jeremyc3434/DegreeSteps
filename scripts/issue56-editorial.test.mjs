@@ -30,7 +30,7 @@ test('Issue 56 editorial triage covers its own submissions without claiming publ
     for (const proposed of finding.proposedUrls) {
       const article = content.articles.find(item => new URL(proposed).pathname === pathFor(item));
       assert(article, proposed);
-      assert.equal(article.reviewedOn, '2026-11-27');
+      assert(article.reviewedOn >= finding.verifiedOn, 'Later reviewed refreshes must preserve the original inventory evidence date.');
       assert(finding.evidence.length, article.slug);
       assert(finding.verifiedOn && finding.followUpOn);
     }
@@ -102,11 +102,11 @@ test('the build renders inventory routes, dated official citations, canonical me
     const html = await read('dist' + path + 'index.html');
     assert(html.includes(`rel="canonical" href="${canonical}"`), canonical);
     assert(html.includes(`<meta name="description" content="`), slug);
-    assert(sitemap.includes(`<loc>${canonical}</loc><lastmod>2026-11-27</lastmod>`), canonical);
+    assert(sitemap.includes(`<loc>${canonical}</loc><lastmod>${article.reviewedOn}</lastmod>`), canonical);
     const schemas = [...html.matchAll(/<script type="application\/ld\+json">([^]*?)<\/script>/g)].map(match => JSON.parse(match[1]));
     const schema = schemas.find(item => ['Article', 'BlogPosting'].includes(item['@type']));
     assert.equal(schema?.url, canonical);
-    assert.equal(schema?.dateModified, '2026-11-27');
+    assert.equal(schema?.dateModified, article.reviewedOn);
     assert.equal(schema?.author?.['@type'], 'Organization');
     assert(schemas.some(item => item['@type'] === 'BreadcrumbList'));
     for (const citation of article.sources.filter(source => source.checkedOn === '2026-11-27')) {
