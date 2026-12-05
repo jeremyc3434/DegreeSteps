@@ -46,3 +46,17 @@ export const leadRateLimits=sqliteTable('lead_rate_limits',{
   check('lead_rate_kind',sql`${t.kind} IN ('school_inquiry','plan_review')`),
   check('lead_rate_count_bounds',sql`${t.count} BETWEEN 0 AND 1000`)
 ]);
+
+export const plannerFeedback=sqliteTable('planner_feedback',{
+  id:text('id').primaryKey(),createdAt:integer('created_at').notNull(),note:text('note').notNull()
+},t=>[
+  index('planner_feedback_created').on(t.createdAt),
+  check('planner_feedback_note_length',sql`length(${t.note}) BETWEEN 1 AND 500`)
+]);
+
+export const planReviewBookings=sqliteTable('plan_review_bookings',{
+  startsAt:integer('starts_at').primaryKey(),
+  reservationId:text('reservation_id').notNull(),
+  expiresAt:integer('expires_at').notNull(),
+  sessionId:text('session_id')
+});

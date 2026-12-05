@@ -7,7 +7,7 @@ const data={items:[{created_at:'2026-11-22T12:00:00.000Z',school:'Western Govern
 
 test('the panel sits next to Growth, starts hidden and offers an owner CSV download',()=>{
  assert.match(html,/<section id="admin-growth"[\s\S]*?<\/section><section id="admin-leads" class="tw-card admin-growth admin-leads" aria-labelledby="admin-leads-heading" hidden>/);
- assert.match(html,/Nothing is sent automatically: download the CSV and forward each request by hand\./);
+ assert.match(html,/Use the booking email to send meeting details\./);
  assert.match(html,/<script src="admin-leads\.js" defer><\/script>/);
  assert.match(fs.readFileSync('dist/admin.js','utf8'),/window\.DegreeAdminGrowth\?\.load\(\);window\.DegreeAdminLeads\?\.load\(\);/,'Loaded only for owners, with the Growth panel');
  const out=Leads.html(Leads.LISTS[0],data);

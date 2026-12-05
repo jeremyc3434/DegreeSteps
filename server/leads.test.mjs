@@ -179,6 +179,66 @@ test('settings fall back safely: unknown values never enable schools or change t
  assert.deepEqual(normalizeLeadSettings(null),{schools:[],planReview:{price:49,currency:'USD',turnaroundDays:5,status:'waitlist'}});
  assert.deepEqual(normalizeLeadSettings({schools:['Western Governors University',' Western Governors University ',7,'x'],planReview:{price:-1,currency:'usd',turnaroundDays:0,status:'free'}}),{schools:['Western Governors University'],planReview:{price:49,currency:'USD',turnaroundDays:5,status:'waitlist'}});
  const shipped=normalizeLeadSettings({schools:JSON.parse(readFileSync(new URL('../content/monetization/schools.json',import.meta.url),'utf8')).schools,planReview:JSON.parse(readFileSync(new URL('../content/monetization/plan-review.json',import.meta.url),'utf8'))});
- assert.deepEqual(shipped,{schools:[],planReview:{price:49,currency:'USD',turnaroundDays:5,status:'waitlist'}},'The allowlist ships empty');
+ assert.deepEqual(shipped,{schools:[],planReview:{price:99,currency:'USD',turnaroundDays:5,status:'waitlist'}},'The allowlist ships empty');
  assert.deepEqual(JSON.parse(readFileSync(new URL('../dist/data/lead-settings.json',import.meta.url),'utf8')),shipped,'The built settings match the content files');
+});
+
+test('planner feedback stores only the note, rejects extra fields, and stays owner-only',async t=>{
+ const f=fixture(t,{inquiries:false,review:false});
+ f.env.PLANNER_FEEDBACK_ENABLED='1';
+ const path='/api/planner-feedback';
+ assert.equal((await (await call(f,get('/api/leads/status'))).json()).plannerFeedback.enabled,true);
+ assert.equal((await call(f,post(path,{note:'Please clarify course order.',email:'student@example.invalid'}))).status,400);
+ assert.equal((await call(f,post(path,{note:'Please clarify course order.'}))).status,201);
+ assert.equal(f.sqlite.prepare('SELECT note FROM planner_feedback').get().note,'Please clarify course order.');
+ const list='/api/admin/planner-feedback';
+ const saved=await (await call(f,get(list))).json();
+ assert.equal(saved.items[0].note,'Please clarify course order.');
+ f.env.PORTAL_USER={id:'member-1'};
+ assert.equal((await call(f,get(list))).status,403);
+ delete f.env.PLANNER_FEEDBACK_ENABLED;
+ await pruneLeads(f.env,now+366*DAY);
+ assert.equal(f.count('planner_feedback'),0);
+});
+
+test('a pilot slot has one Stripe checkout, retries resume it, and paid slots cannot be rebooked',async t=>{
+ const f=fixture(t);
+ const startsAt=now+DAY, second=startsAt+45*60000;
+ f.env.PLAN_REVIEW_PILOT_TIMES=[startsAt,second,second+45*60000].map(time=>new Date(time).toISOString()).join(',');
+ f.env.PLAN_REVIEW_PAYMENT_ORIGIN=origin;
+ f.env.PLAN_REVIEW_STRIPE_KEY='sk_test_synthetic0000';
+ const sessions=new Map();
+ let creations=0;
+ f.env.PLAN_REVIEW_STRIPE_FETCH=async(url,options)=>{
+  if(options.method==='GET')return Response.json(sessions.get(url.split('/').at(-1)));
+  creations++;
+  const form=options.body;
+  assert.equal(form.get('line_items[0][price_data][unit_amount]'),'9900');
+  assert.equal(form.get('metadata[starts_at]'),String(startsAt));
+  const id='cs_test_synthetic'+creations;
+  const session={id,mode:'payment',livemode:false,amount_total:9900,currency:'usd',status:'open',
+   client_reference_id:form.get('client_reference_id'),expires_at:Number(form.get('expires_at')),
+   metadata:{application:'degreesteps-plan-review',starts_at:String(startsAt)},url:'https://checkout.stripe.com/c/pay/'+id};
+  sessions.set(id,session);
+  return Response.json(session);
+ };
+ const slots='/api/plan-review/slots',checkout='/api/plan-review/checkout';
+ const reserve=reservationId=>post(checkout,{startsAt,reservationId});
+ const first='11111111-1111-4111-8111-111111111111',other='22222222-2222-4222-8222-222222222222';
+ assert.equal((await (await call(f,get(slots))).json()).slots.length,3);
+ const results=await Promise.all([call(f,reserve(first)),call(f,reserve(other))]);
+ assert.deepEqual(results.map(result=>result.status).sort(),[201,409]);
+ const winner=results[0].status===201?first:other;
+ assert.equal((await call(f,reserve(winner))).status,201);
+ assert.equal(creations,1);
+ const session=sessions.values().next().value;
+ Object.assign(session,{status:'complete',payment_status:'paid',customer_details:{email:'student@example.invalid',name:'Student'}});
+ const confirmed=await call(f,post('/api/plan-review/confirm',{sessionId:session.id}));
+ assert.deepEqual(await confirmed.json(),{confirmed:true,startsAt});
+ const later=now+36*60000;
+ const booked=(await (await call(f,get(slots),later)).json()).slots[0];
+ assert.deepEqual(booked,{startsAt,status:'booked'});
+ assert.equal((await call(f,reserve(other),later)).status,409);
+ const ownerSlots=await (await call(f,get('/api/admin/plan-review-bookings'))).json();
+ assert.equal(ownerSlots.slots[0].email,'student@example.invalid');
 });

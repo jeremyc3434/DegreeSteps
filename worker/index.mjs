@@ -474,8 +474,8 @@ export default {
       return coachResponse(request,env);
     }
     if(isLeadsPath(target.pathname)){
-      // With both flags unset these routes answer 404 before reading identity, data or the database.
-      if(env?.SCHOOL_INQUIRIES_ENABLED!=='1'&&env?.PLAN_REVIEW_ENABLED!=='1')return handleLeads(request,{});
+      // Disabled lead features do not need identity, assets or database access.
+      if(env?.SCHOOL_INQUIRIES_ENABLED!=='1'&&env?.PLAN_REVIEW_ENABLED!=='1'&&env?.PLANNER_FEEDBACK_ENABLED!=='1')return handleLeads(request,{});
       if(migrationReadOnly(env))return migrationReadOnlyResponse(request);
       initializePublicAssets(env);
       return leadsResponse(request,env,target.pathname);

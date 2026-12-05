@@ -78,18 +78,18 @@ async function targetsAtLeast44(p,selector){for(const box of await p.locator(sel
 
     // Plan review page, reached from the worksheet link with the plan prefilled.
     const r=await open(ON,'plan-review/?plan='+PLAN,viewport,{seed:false});
-    assert.match(await r.locator('main').textContent(),/We’ll email you to confirm before you pay anything\./);assert.match(await r.locator('.lead-review-price').textContent(),/\$49/);assert.match(await r.locator('main').textContent(),/within 5 days/);
+    assert.match(await r.locator('main').textContent(),/Join the interest list to hear when booking opens\./);assert.match(await r.locator('.lead-review-price').textContent(),/\$99/);assert.match(await r.locator('main').textContent(),/30 minutes/);
     assert.equal(await r.locator('#review-plan').inputValue(),PLAN);assert.equal(await r.locator('form[data-lead-form="plan-review"] input[name="consent"]').isChecked(),false);
     assert(await noSideScroll(r),label+' plan review');await targetsAtLeast44(r,'.lead-review-page .lead-button, .lead-review-page .lead-consent, .lead-review-page input:not([type=checkbox]):not([name=website]), .lead-review-page select');
     await r.locator('#review-name').focus();await r.keyboard.type('Sam Rivera');await r.keyboard.press('Tab');await r.keyboard.type('sam.'+viewport.width+'@example.com');
     await r.keyboard.press('Tab');assert.equal((await active(r)).id,'review-plan');await r.keyboard.press('Tab');assert.equal((await active(r)).id,'review-note');await r.keyboard.type('Two Sophia courses done.');
     await r.keyboard.press('Tab');assert.equal((await active(r)).name,'consent','The honeypot is skipped');
-    await tabTo(r,a=>a.text==='Request a review');await r.keyboard.press('Enter');
+    await tabTo(r,a=>a.text==='Join the interest list');await r.keyboard.press('Enter');
     assert.equal(await r.locator('.lead-error').textContent(),'Tick the box to agree that DegreeSteps may email you about a plan review.');assert.equal((await active(r)).name,'consent');
-    await r.keyboard.press('Space');await tabTo(r,a=>a.text==='Request a review');await r.keyboard.press('Enter');
+    await r.keyboard.press('Space');await tabTo(r,a=>a.text==='Join the interest list');await r.keyboard.press('Enter');
     await r.locator('#plan-review-done').waitFor();assert.equal(await r.locator('form[data-lead-form="plan-review"]').isVisible(),false);
     assert.equal((await active(r)).text,'Your request is in','Focus moves to the confirmation');
-    assert.match(await r.locator('#plan-review-done').textContent(),new RegExp('We’ll email you at sam\\.'+viewport.width+'@example\\.com to confirm the details before you pay anything\\.'));
+    assert.match(await r.locator('#plan-review-done').textContent(),new RegExp('We’ll email you at sam\\.'+viewport.width+'@example\\.com when booking opens\\.'));
     assert(await noSideScroll(r),label+' plan review confirmation');checks++;
   }
   // Owner view: both lists and their CSV exports, next to the Growth panel.
