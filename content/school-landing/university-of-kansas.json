@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "school": "University of Kansas",
+  "shortName": "KU",
+  "slug": "university-of-kansas",
+  "officialUrl": "https://registrar.ku.edu/non-standard-program-rates",
+  "seoTitle": "University of Kansas online: tuition and transfer credit",
+  "description": "University of Kansas online bachelor’s degree completion: $445 or $495 per credit hour for every student, 75 credits from 2-year colleges, 30 hours at KU.",
+  "verdict": "A public research university based in Lawrence, Kansas. KU’s online bachelor’s degree-completion programs charge $445 or $495 per credit hour regardless of residency, and KU applies up to 75 credits from two-year colleges, with no limit on credit from four-year schools.",
+  "primaryAction": {
+    "label": "Build my plan at this school",
+    "href": "/portal.html?school=University%20of%20Kansas"
+  },
+  "actionNote": "Free to use. KU decides how your credit applies.",
+  "checkedOn": "2026-12-04",
+  "campusPhoto": {
+    "src": "/images/schools/ku-strong-hall.webp",
+    "width": 1200,
+    "height": 900,
+    "campus": "Lawrence campus",
+    "alt": "The limestone facade of Strong Hall, framed by trees, on the University of Kansas campus in Lawrence.",
+    "credit": {
+      "title": "Strong Hall University of Kansas, Lawrence Campus.jpg",
+      "author": "Arnhem",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Strong_Hall_University_of_Kansas,_Lawrence_Campus.jpg",
+      "originalFile": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Strong_Hall_University_of_Kansas%2C_Lawrence_Campus.jpg",
+      "changes": "Cropped to 4:3 and resized",
+      "checkedOn": "2026-12-04"
+    }
+  },
+  "sources": [
+    {
+      "id": "usdoe-dapip",
+      "title": "U.S. Department of Education DAPIP: institutional accreditation records",
+      "url": "https://ope.ed.gov/dapip/#/download-data-files",
+      "checkedOn": "2026-12-04"
+    },
+    {
+      "id": "ku-rates",
+      "title": "University of Kansas Registrar: non-standard program rates 2026–2027 (online bachelor’s)",
+      "url": "https://registrar.ku.edu/non-standard-program-rates",
+      "checkedOn": "2026-12-04"
+    },
+    {
+      "id": "ku-online",
+      "title": "KU Online: online degree tuition",
+      "url": "https://online.ku.edu/affordable-online-degrees",
+      "checkedOn": "2026-12-04"
+    },
+    {
+      "id": "ku-transfer",
+      "title": "University of Kansas Registrar: transfer credit FAQ",
+      "url": "https://registrar.ku.edu/transfer-credit-faq",
+      "checkedOn": "2026-12-04"
+    }
+  ],
+  "facts": [
+    {
+      "label": "Accreditation",
+      "value": "HLC",
+      "note": "Higher Learning Commission; reported active.",
+      "sourceIds": [
+        "usdoe-dapip"
+      ]
+    },
+    {
+      "label": "Tuition",
+      "value": "$445 or $495 per credit hour (online bachelor’s)",
+      "note": "2026–27 rates for online degree-completion programs: $445 for the online BBA, $495 for most other online bachelor’s programs. The same rate applies regardless of residency.",
+      "sourceIds": [
+        "ku-rates",
+        "ku-online"
+      ]
+    },
+    {
+      "label": "Transfer credit cap",
+      "value": "75 credits from 2-year colleges; no cap from 4-year schools",
+      "note": "For students starting in Fall 2024 or later, up to 75 credits from two-year institutions can apply to degree requirements; there is no limit from four-year institutions.",
+      "sourceIds": [
+        "ku-transfer"
+      ]
+    },
+    {
+      "label": "Residency requirement",
+      "value": "30 upper-division credits at KU",
+      "note": "Students must complete at least 45 upper-division credits, 30 of them at KU.",
+      "sourceIds": [
+        "ku-transfer"
+      ]
+    }
+  ],
+  "pros": [
+    {
+      "text": "One online tuition rate for in-state and out-of-state students.",
+      "sourceIds": [
+        "ku-online"
+      ]
+    },
+    {
+      "text": "No limit on credit applied from four-year institutions.",
+      "sourceIds": [
+        "ku-transfer"
+      ]
+    }
+  ],
+  "cons": [
+    {
+      "text": "Only 75 credits from two-year colleges can apply to degree requirements.",
+      "sourceIds": [
+        "ku-transfer"
+      ]
+    },
+    {
+      "text": "30 upper-division credits must be completed at KU.",
+      "sourceIds": [
+        "ku-transfer"
+      ]
+    }
+  ],
+  "bestFor": [
+    "Students with prior credit, especially from four-year schools, who want an online bachelor’s from a public research university."
+  ],
+  "notFor": [
+    "Students with mostly community college credit beyond 75 credits."
+  ],
+  "faq": [
+    {
+      "question": "How much does KU’s online bachelor’s degree cost?",
+      "answer": "KU’s 2026–27 rates for online bachelor’s degree-completion programs are $445 per credit hour for the online BBA and $495 for most other online bachelor’s programs, the same for every student regardless of residency."
+    },
+    {
+      "question": "How many credits can I transfer to KU?",
+      "answer": "KU doesn’t limit how many transfer courses it accepts, but for students starting in Fall 2024 or later, only 75 credits from two-year institutions can apply to degree requirements. There’s no limit from four-year institutions."
+    },
+    {
+      "question": "How many credits do I need to take at KU?",
+      "answer": "You need at least 45 upper-division credits, and 30 of them must be completed at KU."
+    }
+  ],
+  "requestPlanHref": "/request-plan.html?school=University%20of%20Kansas"
+}

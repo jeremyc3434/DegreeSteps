@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "school": "University of Memphis",
+  "shortName": "Memphis",
+  "slug": "university-of-memphis",
+  "officialUrl": "https://www.memphis.edu/uofmglobal/admissions/fees.php",
+  "seoTitle": "University of Memphis online: tuition and transfer credit",
+  "description": "University of Memphis online (UofM Global): $490 per credit hour for every undergraduate, 25% residency, 30 of the final 60 hours at UofM.",
+  "verdict": "A public university in Memphis, Tennessee, whose online division, UofM Global, charges undergraduates $490 per credit hour in 2026–27 whatever their state. Students must earn at least 25% of their degree at the university, including 30 of the final 60 hours.",
+  "primaryAction": {
+    "label": "Build my plan at this school",
+    "href": "/portal.html?school=University%20of%20Memphis"
+  },
+  "actionNote": "Free to use. UofM decides how your credit applies.",
+  "checkedOn": "2026-12-04",
+  "campusPhoto": {
+    "src": "/images/schools/memphis-administration-building.webp",
+    "width": 1200,
+    "height": 900,
+    "campus": "Main campus",
+    "alt": "The red brick Administration Building with white columns behind a plaza and autumn trees at the University of Memphis.",
+    "credit": {
+      "title": "Administration Building UofM.jpg",
+      "author": "Bubbahotepblues",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Administration_Building_UofM.jpg",
+      "originalFile": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Administration_Building_UofM.jpg",
+      "changes": "Cropped to 4:3 and resized",
+      "checkedOn": "2026-12-04"
+    }
+  },
+  "sources": [
+    {
+      "id": "usdoe-dapip",
+      "title": "U.S. Department of Education DAPIP: institutional accreditation records",
+      "url": "https://ope.ed.gov/dapip/#/download-data-files",
+      "checkedOn": "2026-12-04"
+    },
+    {
+      "id": "mem-fees",
+      "title": "University of Memphis: tuition and fees 2026–2027 (UofM Global rate)",
+      "url": "https://www.memphis.edu/usbs/fees/",
+      "checkedOn": "2026-12-04"
+    },
+    {
+      "id": "mem-tcr",
+      "title": "University of Memphis: transfer credit policy and residence requirements",
+      "url": "https://www.memphis.edu/admissions/basics/tcr_instructions.php",
+      "checkedOn": "2026-12-04"
+    },
+    {
+      "id": "mem-global",
+      "title": "UofM Global: tuition, fees and cost reduction (CPL, credit by exam)",
+      "url": "https://www.memphis.edu/uofmglobal/admissions/fees.php",
+      "checkedOn": "2026-12-04"
+    }
+  ],
+  "facts": [
+    {
+      "label": "Accreditation",
+      "value": "SACSCOC",
+      "note": "Southern Association of Colleges and Schools Commission on Colleges; reported active.",
+      "sourceIds": [
+        "usdoe-dapip"
+      ]
+    },
+    {
+      "label": "Tuition",
+      "value": "$490 per credit hour (UofM Global)",
+      "note": "2026–27 undergraduate rate for UofM Global courses, the same for residents and non-residents. Tennessee residents’ tuition is capped at $5,880. Program fees may apply.",
+      "sourceIds": [
+        "mem-fees"
+      ]
+    },
+    {
+      "label": "Transfer credit cap",
+      "value": "Up to 75% of degree hours (derived)",
+      "note": "Derived from the 25% residency rule. Students transferring from a two-year college must complete at least 60 semester hours at a four-year institution.",
+      "sourceIds": [
+        "mem-tcr"
+      ]
+    },
+    {
+      "label": "Residency requirement",
+      "value": "25%, including 30 of the final 60 hours",
+      "note": "At least 25% of the credit hours required for the degree, and at least 30 of the final 60 hours, must be completed at the University of Memphis.",
+      "sourceIds": [
+        "mem-tcr"
+      ]
+    },
+    {
+      "label": "Prior learning",
+      "value": "CLEP, DSST and portfolio credit",
+      "note": "UofM Global lists credit for prior learning (military, credentials, portfolio) and credit by exam (CLEP, DSST, departmental exams).",
+      "sourceIds": [
+        "mem-global"
+      ]
+    }
+  ],
+  "pros": [
+    {
+      "text": "One online rate for in-state and out-of-state undergraduates.",
+      "sourceIds": [
+        "mem-fees"
+      ]
+    },
+    {
+      "text": "Credit for prior learning and CLEP/DSST exams can reduce the courses you take.",
+      "sourceIds": [
+        "mem-global"
+      ]
+    }
+  ],
+  "cons": [
+    {
+      "text": "30 of your final 60 hours must be completed at the University of Memphis.",
+      "sourceIds": [
+        "mem-tcr"
+      ]
+    },
+    {
+      "text": "Two-year transfer students must complete at least 60 hours at a four-year institution.",
+      "sourceIds": [
+        "mem-tcr"
+      ]
+    }
+  ],
+  "bestFor": [
+    "Students outside Tennessee who want a public university’s online bachelor’s at an in-state price."
+  ],
+  "notFor": [
+    "Students hoping to finish with mostly community college credit."
+  ],
+  "faq": [
+    {
+      "question": "How much is University of Memphis online tuition?",
+      "answer": "UofM Global’s 2026–27 undergraduate rate is $490 per credit hour for both residents and non-residents, with Tennessee residents’ tuition capped at $5,880. Program fees may apply."
+    },
+    {
+      "question": "How many credits can I transfer to the University of Memphis?",
+      "answer": "The university requires at least 25% of degree credit hours, including 30 of the final 60, to be earned at Memphis, so up to about 75% could come from outside credit. Two-year transfer students must complete at least 60 hours at a four-year institution."
+    },
+    {
+      "question": "Does the University of Memphis accept CLEP?",
+      "answer": "Yes. UofM Global lists credit by exam, including CLEP, DSST and departmental exams, along with credit for prior learning."
+    }
+  ],
+  "requestPlanHref": "/request-plan.html?school=University%20of%20Memphis"
+}
