@@ -64,7 +64,9 @@ export function renderHomeschoolHub(journeys, stateOptions, nationwidePrograms) 
       <h2 id="${journey.id}-title">${escape(journey.label)}</h2>
       <p>${escape(journey.description)}</p>${journey.id === 'find-program' ? `
       ${renderHomeschoolStatePicker(stateOptions, nationwidePrograms, online, homeschoolPath + '#hs-state-directory')}
-      ${renderHomeschoolStateTemplates(stateOptions, homeschoolPath)}` : ''}
+      <p class="hs-guide-source"><a class="text-link" href="${homeschoolPath}first-semester/">Plan your first semester</a></p>
+      ${renderHomeschoolStateTemplates(stateOptions, homeschoolPath)}` : ''}${journey.id === 'check-course' ? `
+      <p class="hs-guide-source"><a class="text-link" href="${homeschoolPath}course-examples/">See worked course examples</a></p>` : ''}
     </div>
     ${renderSteps(journey)}
   </section>`).join('\n  ')}
@@ -75,7 +77,10 @@ export function renderHomeschoolHub(journeys, stateOptions, nationwidePrograms) 
   <ul class="hs-hub-resources">
     <li><a href="${homeschoolPath}#hs-state-directory">Dual enrollment in all 50 states</a></li>
     <li><a href="${online}">Online programs for homeschoolers</a></li>
+    <li><a href="${homeschoolPath}course-examples/">Worked course examples in three states</a></li>
+    <li><a href="${homeschoolPath}first-semester/">Printable first-semester handout for families and co-ops</a></li>
     <li><a href="${worksheet}">Transcript worksheet and college email template</a></li>
+    <li><a href="${homeschoolPath}florida/">Florida homeschool dual enrollment application guide</a></li>
     <li><a href="${homeschoolPath}north-carolina/#state-example">Worked transfer example for North Carolina</a></li>
     <li><a href="${homeschoolPath}ohio/#state-example">Worked transfer example for Ohio</a></li>
     <li><a href="${homeschoolPath}">How high school and college credit work</a></li>

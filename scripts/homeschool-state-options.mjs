@@ -115,6 +115,7 @@ export function renderHomeschoolStatePicker(options, nationwidePrograms, online,
 }
 
 const detailedGuides = {
+  FL: ['florida', 'Florida'],
   NC: ['north-carolina', 'North Carolina'],
   OH: ['ohio', 'Ohio']
 };

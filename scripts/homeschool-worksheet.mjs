@@ -113,6 +113,7 @@ export const homeschoolWorksheetPage = {
   <p class="hs-worksheet-copy">If the course appears in the DegreeSteps catalog, you can save it to My courses while you wait for the college’s decision. Use the worksheet for courses you need to check directly with the school.</p>
   <ul class="hs-links">
     <li><a href="/courses.html?tab=browse&amp;from=homeschool">Browse courses to save a candidate</a></li>
+    <li><a href="/high-school/homeschool-dual-enrollment/course-examples/">See worked course examples</a></li>
     <li><a href="/high-school/homeschool-dual-enrollment/">Read the homeschool dual enrollment guide</a></li>
     <li><a href="/start.html?from=homeschool">Build my high school plan</a></li>
   </ul>

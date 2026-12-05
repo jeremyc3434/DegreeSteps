@@ -59,6 +59,7 @@ ${sections}
       <p class="hs-guide-source">${sourceLinks(guide.example.sources)}</p>
     </div>
   </div>
+  <p><a class="text-link" href="${homeschoolPath}course-examples/">See more worked course examples</a></p>
   <p class="hs-guide-source">Sources checked <time datetime="${escape(guide.reviewedOn)}">${escape(reviewDate)}</time>.</p>
 </section>
 
