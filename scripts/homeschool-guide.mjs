@@ -1,4 +1,6 @@
 /** The homeschool dual-enrollment guide. Source links follow the claims they support. */
+import {renderHomeschoolStateDirectory, renderHomeschoolStatePicker} from './homeschool-state-options.mjs';
+
 export const homeschoolPath = '/high-school/homeschool-dual-enrollment/';
 const planner = '<a class="site-button" href="/start.html?from=homeschool">Build my high school plan</a>';
 const worksheet = homeschoolPath + 'transcript-worksheet/';
@@ -8,12 +10,17 @@ export const homeschoolGuide = {
   path: homeschoolPath,
   title: 'Dual enrollment for homeschoolers',
   seoTitle: 'Dual Enrollment for Homeschoolers | DegreeSteps',
-  description: 'Find homeschool dual enrollment options, verify high school and college credit, and choose a first course that fits your intended degree.',
+  description: 'Find homeschool dual enrollment options in all 50 states and check how your first college course fits high school and your intended degree.',
   reviewedOn: '2026-12-05',
-  body: `
+  scripts: '/homeschool-state-picker.js'
+};
+
+export function renderHomeschoolGuide(stateOptions) {
+  return `
 <section class="site-container page-intro hs-hero">
   <h1>Dual enrollment for homeschoolers</h1>
   <p class="page-lede">Before you enroll in a college course, find out what it can count for on your homeschool transcript and in the degree you want.</p>
+  ${renderHomeschoolStatePicker(stateOptions, online)}
   <div class="hs-actions">${planner}<a class="text-link" href="${worksheet}">Open the course checklist</a></div>
 </section>
 
@@ -26,25 +33,6 @@ export const homeschoolGuide = {
     <li><h3>Check the exact degree requirement</h3><p>Find the issuing college and course code in your target college’s equivalency guide, then check the catalog for your intended major. Ask whether it fills a named requirement or lands as an elective. If you’re undecided, check two likely colleges.</p></li>
   </ol>
   <p class="hs-guide-source">Examples of how these rules work: <a href="https://www.doa.nc.gov/divisions/non-public-education/home-schools/faqs/grade-level-graduation">North Carolina homeschool graduation guidance</a>, <a href="https://www.flsenate.gov/Laws/Statutes/2026/1007.271">Florida dual enrollment statute</a>, and <a href="https://lsa.umich.edu/lsa/academics/lsa-academic-policies-and-procedures/transfer-information---residence-policy.html">Michigan LSA credit policy</a>.</p>
-</section>
-
-<section class="site-container hs-section" aria-labelledby="hs-local-options">
-  <h2 id="hs-local-options">Find the route that fits your state</h2>
-  <div class="resource-grid">
-    <article class="resource-card">
-      <h3><a href="${homeschoolPath}north-carolina/">North Carolina</a></h3>
-      <p>Check Career &amp; College Promise eligibility, apply through a community college, and verify which courses transfer through the state’s agreements.</p>
-    </article>
-    <article class="resource-card">
-      <h3><a href="${homeschoolPath}ohio/">Ohio</a></h3>
-      <p>Follow the homeschool application and funding steps for College Credit Plus, then check how an approved course fits a future degree.</p>
-    </article>
-    <article class="resource-card">
-      <h3><a href="${online}">Online programs</a></h3>
-      <p>Compare colleges that explicitly admit homeschool students. Check who signs off, residency rules, transcript issuer, and published costs.</p>
-    </article>
-  </div>
-  <p class="hs-guide-source">In another state? Start with your state education department’s homeschool and dual-enrollment guidance, then ask a participating college about its process for your type of homeschool.</p>
 </section>
 
 <section class="site-container hs-section" id="liberty-example" aria-labelledby="hs-liberty-title">
@@ -95,8 +83,10 @@ export const homeschoolGuide = {
   <p class="hs-guide-source">Sources checked December 5, 2026. <a href="https://www.acenet.edu/Programs-Services/Pages/Credit-Transcripts/Students.aspx">ACE credit records</a> · <a href="https://clep.collegeboard.org/scores/send-scores-transcripts">CLEP scores</a> · <a href="https://apstudents.collegeboard.org/sending-scores">AP scores</a></p>
 </section>
 
+${renderHomeschoolStateDirectory(stateOptions, homeschoolPath)}
+
 <section class="site-container final-cta">
   <div><h2>Plan one course around what it can cover.</h2><p>Explore a target degree, then use the checklist to confirm where your course fits before enrolling.</p></div>
   <div>${planner}<p>No account needed to explore.</p></div>
-</section>`
-};
+</section>`;
+}

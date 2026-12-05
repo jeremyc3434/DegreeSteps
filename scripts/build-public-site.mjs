@@ -20,7 +20,8 @@ import {renderRankingsPage,renderRankingsMethodology,rankingsPageSchema,rankings
 import {pageOverride,brandTitle,clampDescription,pickTitle,pickDescription} from './seo-copy.mjs';
 import {renderDoctoralProgram,renderDoctoralHub,doctoralPath} from './doctoral-pages.mjs';
 import {renderHighSchoolGuide,highSchoolGuideSchema} from './high-school-guide.mjs';
-import {homeschoolGuide,homeschoolPath} from './homeschool-guide.mjs';
+import {homeschoolGuide,homeschoolPath,renderHomeschoolGuide} from './homeschool-guide.mjs';
+import {loadHomeschoolStateOptions} from './homeschool-state-options.mjs';
 import {renderHomeschoolStateGuide} from './homeschool-state-guides.mjs';
 import {homeschoolWorksheetPage} from './homeschool-worksheet.mjs';
 // Partner settings affect only how outbound provider links are rendered, never which plans or courses appear.
@@ -151,7 +152,7 @@ await page({path:'/rankings/methodology/',title:'How DegreeSteps ranks college o
 const gateByUnit=new Map(accreditationGate.schools.map(x=>[x.unitId,x]));
 await page({path:highSchoolGuide.path,title:highSchoolGuide.title,seoTitle:highSchoolGuide.seoTitle,description:highSchoolGuide.description,date:highSchoolGuide.reviewedOn,section:'resources',kind:'article',crumbs:[{name:'Student guides',path:'/guides/'},{name:'Dual enrollment in high school',path:highSchoolGuide.path}],body:renderHighSchoolGuide(highSchoolGuide),schema:highSchoolGuideSchema(highSchoolGuide,origin)});
 const homeschoolPages = [
-  homeschoolGuide,
+  {...homeschoolGuide,body:renderHomeschoolGuide(await loadHomeschoolStateOptions())},
   homeschoolWorksheetPage,
   ...homeschoolStates.map(state => ({...state,body:renderHomeschoolStateGuide(state)}))
 ];

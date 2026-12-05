@@ -86,3 +86,98 @@ body.public-page .hs-guide-checklist li + li {
 body.public-page .hs-guide-checklist p {
   margin: 12px 0 0;
 }
+
+body.public-page .hs-state-finder {
+  max-width: 48rem;
+  margin-top: 24px;
+  padding: clamp(16px, 3vw, 24px);
+  border: 1px solid var(--tok-border, #d9e1ec);
+  border-radius: 12px;
+  background: #fff;
+}
+body.public-page .hs-state-finder label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 1.125rem;
+  font-weight: 650;
+}
+body.public-page .hs-state-finder select {
+  display: block;
+  width: min(100%, 22rem);
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid var(--public-muted);
+  border-radius: 8px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+body.public-page .hs-state-finder #hs-state-storage {
+  margin: 6px 0 0;
+  color: var(--public-muted);
+  font-size: .875rem;
+}
+body.public-page #hs-state-result {
+  margin-top: 16px;
+  padding: 16px 0;
+  border-block: 1px solid var(--tok-border, #d9e1ec);
+}
+body.public-page #hs-state-result-title {
+  margin: 0 0 12px;
+  font-size: 1.25rem;
+}
+body.public-page .hs-state-finder-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: 14px;
+}
+body.public-page .hs-state-finder-links a {
+  padding-block: 4px;
+}
+body.public-page .hs-state-directory {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  align-items: start;
+  gap: 10px;
+}
+body.public-page .hs-state-directory details {
+  min-width: 0;
+  border: 1px solid var(--tok-border, #d9e1ec);
+  border-radius: 8px;
+  background: #fff;
+}
+body.public-page .hs-state-directory summary {
+  min-height: 44px;
+  padding: 10px 14px;
+  cursor: pointer;
+  font-weight: 650;
+}
+body.public-page .hs-state-directory [data-hs-state-options] {
+  padding: 0 14px 14px;
+  overflow-wrap: anywhere;
+}
+body.public-page .hs-state-option h3 {
+  margin: 0 0 6px;
+  font-size: 1.0625rem;
+}
+body.public-page .hs-state-option p {
+  margin: 0 0 8px;
+  color: var(--public-muted);
+  line-height: 1.55;
+}
+body.public-page .hs-state-option p:last-child {
+  margin-bottom: 0;
+}
+body.public-page .hs-state-option + .hs-state-option {
+  margin-top: 14px;
+}
+body.public-page .hs-state-option-action a {
+  font-weight: 650;
+}
+body.public-page .hs-state-option-sources {
+  font-size: .875rem;
+}
+body.public-page .hs-state-detailed {
+  margin: 12px 0 0;
+}
