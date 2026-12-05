@@ -59,11 +59,12 @@ function programTable(programs, caption, id) {
 function homeschoolProgramsSection(programs, reviewedOn) {
   const homeschoolPrograms = programs.filter(program => program.homeschool);
   const rows = homeschoolPrograms.map(program => {
-    const {approval, scope, applicationUrl, transcriptIssuer, transcriptUrl, cutoffs = {}} = program.homeschool;
-    return `<tr data-hs-program data-min-age="${esc(cutoffs.minAge)}" data-max-age="${esc(cutoffs.maxAge)}" data-min-grade="${esc(cutoffs.minGrade)}">
+    const {approval, scope, applicationUrl, transcriptIssuer, transcriptUrl, nationwideSource, cutoffs = {}} = program.homeschool;
+    const nationwide = nationwideSource ? `<small>Available nationwide. ${ext(nationwideSource.url, nationwideSource.label)}</small>` : '';
+    return `<tr data-hs-program data-min-age="${esc(cutoffs.minAge)}" data-max-age="${esc(cutoffs.maxAge)}" data-min-grade="${esc(cutoffs.minGrade)}" data-nationwide="${Boolean(nationwideSource)}">
       <th scope="row">${ext(program.url, program.name)}</th>
       ${programPrice(program)}
-      <td data-label="Eligibility and limits">${esc(program.eligibility)}<small>${esc(scope)}</small><small>${esc(program.limit)}</small>${programEligibilitySource(program)}</td>
+      <td data-label="Eligibility and limits">${esc(program.eligibility)}<small>${esc(scope)}</small><small>${esc(program.limit)}</small>${nationwide}${programEligibilitySource(program)}</td>
       <td data-label="Approval and application">${esc(approval)}<small>${ext(applicationUrl, 'Application guidance')}</small></td>
       <td data-label="College transcript">${ext(transcriptUrl, transcriptIssuer)}</td>
     </tr>`;
@@ -73,8 +74,8 @@ function homeschoolProgramsSection(programs, reviewedOn) {
     <h2 id="hs-homeschool-programs-title">Online dual enrollment for homeschoolers</h2>
     <p class="hs-section-lede">Compare admission requirements, costs, and transcript issuers. Check your local and state-funded options first in the <a href="/homeschool/">homeschool college credit hub</a>.</p>
     <fieldset class="hs-program-filters" id="hs-program-filters" aria-describedby="hs-program-filter-help" hidden>
-      <legend>Filter by the student’s age and grade</legend>
-      <p id="hs-program-filter-help">Filters use standard age and grade cutoffs. Programs with no published cutoff for your selection stay visible. Review each program’s exceptions, GPA, and other requirements before applying.</p>
+      <legend>Filter online programs</legend>
+      <p id="hs-program-filter-help">Filters use standard age and grade cutoffs. Programs with no published cutoff for your selection stay visible. The nationwide filter uses official program sources that confirm availability across the U.S.</p>
       <div class="hs-program-filter-inputs">
         <label for="hs-program-filter-age">Age for the term
           <select id="hs-program-filter-age" aria-controls="hs-homeschool-program-table">
@@ -87,9 +88,13 @@ function homeschoolProgramsSection(programs, reviewedOn) {
         <label for="hs-program-filter-grade">Grade level or equivalent
           <select id="hs-program-filter-grade" aria-controls="hs-homeschool-program-table">
             <option value="">Any grade</option>
-            <option value="8">8th or earlier</option>
-            ${[9, 10, 11, 12].map(grade => `<option value="${grade}">${grade}th</option>`).join('')}
+            <option value="6">6th or earlier</option>
+            ${[7, 8, 9, 10, 11, 12].map(grade => `<option value="${grade}">${grade}th</option>`).join('')}
           </select>
+        </label>
+        <label class="hs-program-nationwide-option" for="hs-program-filter-nationwide">
+          <input id="hs-program-filter-nationwide" type="checkbox" aria-controls="hs-homeschool-program-table">
+          Nationwide availability
         </label>
         <button class="site-button secondary" type="button" id="hs-program-filter-reset">Clear filters</button>
       </div>

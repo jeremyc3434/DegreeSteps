@@ -27,7 +27,7 @@ function validLink(link) {
 }
 
 function validateOption(option, state) {
-  assert(typeof option.heading === 'string' && option.heading.trim(), 'Missing program name for ' + state);
+  assert(typeof option?.heading === 'string' && option.heading.trim(), 'Missing program name for ' + state);
   assert(typeof option.summary === 'string' && option.summary.trim(), 'Missing program summary for ' + state);
   assert(validLink(option.action) && validLink(option.source), 'Missing official HTTPS program or source link for ' + state);
   if (option.otherSource) assert(validLink(option.otherSource), 'Invalid additional source for ' + state);
@@ -45,13 +45,17 @@ export async function loadHomeschoolStateOptions() {
   for (const option of groups.flat()) {
     const state = option.state;
     assert(stateNames.has(state) && !optionsByState.has(state), 'Unknown or duplicate state: ' + state);
-    validateOption(option, state);
-    if (option.alternative) validateOption(option.alternative, state);
-    optionsByState.set(state, option);
+    const {alternative, additionalOptions = []} = option;
+    assert(Array.isArray(additionalOptions), 'Additional programs must be a list for ' + state);
+    const programs = [option, ...(alternative ? [alternative] : []), ...additionalOptions];
+    for (const program of programs) validateOption(program, state);
+    assert.equal(new Set(programs.map(({heading}) => heading.trim().toLowerCase())).size, programs.length,
+      'Duplicate program name for ' + state);
+    optionsByState.set(state, programs);
   }
   return Array.from(stateNames, ([state, name]) => {
     assert(optionsByState.has(state), 'Missing homeschool options for ' + name);
-    return { ...optionsByState.get(state), name };
+    return {state, name, programs: optionsByState.get(state)};
   });
 }
 
@@ -67,7 +71,24 @@ function renderStateOption({heading, summary, action, source, otherSource}) {
   </div>`;
 }
 
-export function renderHomeschoolStatePicker(options, online, directoryHref = '#hs-state-directory') {
+function renderNationwidePrograms(programs) {
+  if (!programs.length) return '';
+  return `
+    <section class="hs-nationwide" aria-labelledby="hs-nationwide-title">
+      <h3 id="hs-nationwide-title">Online programs available in all 50 states</h3>
+      <p>These programs serve homeschool students nationwide. Check age, grade, fees and other requirements before applying.</p>
+      <ul>${programs.map(({name, url, price, homeschool}) => {
+        assert(validLink({label: name, url}) && validLink(homeschool.nationwideSource),
+          'Missing official program or nationwide eligibility link for ' + name);
+        return `
+        <li>${link({label: name, url})}<span>Per credit · ${escape(price)}</span></li>`;
+      }).join('')}
+      </ul>
+      <a class="text-link" href="/high-school/dual-enrollment/?scope=nationwide#homeschool-online-programs">Compare nationwide programs</a>
+    </section>`;
+}
+
+export function renderHomeschoolStatePicker(options, nationwidePrograms, online, directoryHref = '#hs-state-directory') {
   return `<div class="hs-state-finder">
     <div id="hs-state-control" hidden>
       <label for="hs-student-state">Where is the student homeschooled?</label>
@@ -85,7 +106,7 @@ export function renderHomeschoolStatePicker(options, online, directoryHref = '#h
     <div class="hs-state-finder-links">
       <a href="${directoryHref}">Browse all 50 states</a>
       <a href="${online}">Compare online options</a>
-    </div>
+    </div>${renderNationwidePrograms(nationwidePrograms)}
   </div>`;
 }
 
@@ -97,7 +118,7 @@ const detailedGuides = {
 function renderStateDetails(option, homeschoolPath) {
   const detailed = detailedGuides[option.state];
   return `<div data-hs-state-options>
-        ${renderStateOption(option)}${option.alternative ? '\n        ' + renderStateOption(option.alternative) : ''}${detailed ? `
+        ${option.programs.map(renderStateOption).join('\n        ')}${detailed ? `
         <p class="hs-state-detailed"><a href="${homeschoolPath}${detailed[0]}/">Read our ${detailed[1]} application guide</a></p>` : ''}
         <p class="hs-state-review">Sources checked <time datetime="2026-12-05">December 5, 2026</time>.</p>
       </div>`;
@@ -112,10 +133,10 @@ export function renderHomeschoolStateTemplates(options, homeschoolPath) {
 export function renderHomeschoolStateDirectory(options, homeschoolPath) {
   return `<section class="site-container hs-section" id="hs-state-directory" aria-labelledby="hs-state-directory-title">
   <h2 id="hs-state-directory-title">Homeschool dual enrollment by state</h2>
-  <p class="hs-section-lede">Find a state program or a college that serves homeschool families. Check the program’s current enrollment dates and requirements before applying.</p>
+  <p class="hs-section-lede">Compare state programs and colleges that serve homeschool families. Check each program’s current enrollment dates and requirements before applying.</p>
   <div class="hs-state-directory">
     ${options.map(option => `<details data-hs-state="${option.state}">
-      <summary>${option.name}</summary>
+      <summary>${option.name} <small>${option.programs.length} ${option.programs.length === 1 ? 'option' : 'options'}</small></summary>
       ${renderStateDetails(option, homeschoolPath)}
     </details>`).join('\n    ')}
   </div>

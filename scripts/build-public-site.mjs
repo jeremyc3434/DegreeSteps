@@ -153,11 +153,12 @@ await page({path:'/rankings/methodology/',title:'How DegreeSteps ranks college o
 const gateByUnit=new Map(accreditationGate.schools.map(x=>[x.unitId,x]));
 await page({path:highSchoolGuide.path,title:highSchoolGuide.title,seoTitle:highSchoolGuide.seoTitle,description:highSchoolGuide.description,date:highSchoolGuide.reviewedOn,section:'resources',kind:'article',scripts:'/homeschool-program-filters.js',crumbs:[{name:'Student guides',path:'/guides/'},{name:'Dual enrollment in high school',path:highSchoolGuide.path}],body:renderHighSchoolGuide(highSchoolGuide),schema:highSchoolGuideSchema(highSchoolGuide,origin)});
 const homeschoolStateOptions = await loadHomeschoolStateOptions();
+const nationwideHomeschoolPrograms = highSchoolGuide.collegeTranscriptPrograms.filter(program => program.homeschool?.nationwideSource);
 const homeschoolJourneys = JSON.parse(await readFile(resolve(root,'content/homeschool-journeys.json'),'utf8'));
 await page({...homeschoolHub,date:homeschoolHub.reviewedOn,section:'resources',
-  crumbs:[{name:'Homeschool',path:homeschoolHub.path}],body:renderHomeschoolHub(homeschoolJourneys,homeschoolStateOptions)});
+  crumbs:[{name:'Homeschool',path:homeschoolHub.path}],body:renderHomeschoolHub(homeschoolJourneys,homeschoolStateOptions,nationwideHomeschoolPrograms)});
 const homeschoolPages = [
-  {...homeschoolGuide,body:renderHomeschoolGuide(homeschoolStateOptions)},
+  {...homeschoolGuide,body:renderHomeschoolGuide(homeschoolStateOptions,nationwideHomeschoolPrograms)},
   homeschoolWorksheetPage,
   ...homeschoolStates.map(state => ({...state,body:renderHomeschoolStateGuide(state)}))
 ];

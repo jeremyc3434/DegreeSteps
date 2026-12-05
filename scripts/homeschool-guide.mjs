@@ -15,12 +15,12 @@ export const homeschoolGuide = {
   scripts: '/homeschool-state-picker.js'
 };
 
-export function renderHomeschoolGuide(stateOptions) {
+export function renderHomeschoolGuide(stateOptions, nationwidePrograms) {
   return `
 <section class="site-container page-intro hs-hero">
   <h1>Dual enrollment for homeschoolers</h1>
   <p class="page-lede">Before you enroll in a college course, find out what it can count for on your homeschool transcript and in the degree you want.</p>
-  ${renderHomeschoolStatePicker(stateOptions, online)}
+  ${renderHomeschoolStatePicker(stateOptions, nationwidePrograms, online)}
   <div class="hs-actions">${planner}<a class="text-link" href="${worksheet}">Open the course checklist</a></div>
 </section>
 
