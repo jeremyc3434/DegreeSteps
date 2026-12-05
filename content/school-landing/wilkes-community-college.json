@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "school": "Wilkes Community College",
+  "shortName": "Wilkes",
+  "slug": "wilkes-community-college",
+  "officialUrl": "https://www.wilkescc.edu/",
+  "seoTitle": "Wilkes Community College: tuition and transfer credit",
+  "description": "Wilkes Community College: $76 per credit hour for North Carolina residents, and up to 75% of credit can transfer in from outside sources.",
+  "verdict": "A public community college in Wilkesboro, North Carolina, offering associate degrees, diplomas and certificates. North Carolina residents pay $76 per credit hour in 2026–27, and up to 75% of the credit for a program can come from outside sources.",
+  "primaryAction": {
+    "label": "Build my plan at this school",
+    "href": "/portal.html?school=Wilkes%20Community%20College"
+  },
+  "actionNote": "Free to use. Wilkes decides how your credit applies.",
+  "checkedOn": "2026-12-04",
+  "cityMap": {
+    "src": "/images/schools/wilkes-community-college-map.webp",
+    "srcset": "/images/schools/wilkes-community-college-map-480.webp 480w, /images/schools/wilkes-community-college-map-780.webp 780w, /images/schools/wilkes-community-college-map.webp 960w",
+    "sizes": "(max-width: 680px) calc(100vw - 40px), (max-width: 1280px) 38vw, 480px",
+    "width": 960,
+    "height": 720,
+    "alt": "Map of Wilkesboro, North Carolina, with an orange pin at Wilkes Community College on South Collegiate Drive.",
+    "caption": "Wilkesboro, NC · Main campus",
+    "lat": 36.1355152,
+    "lon": -81.1830366,
+    "zoom": 14,
+    "address": "Wilkes Community College, 1328 South Collegiate Dr., Wilkesboro, NC"
+  },
+  "sources": [
+    {
+      "id": "usdoe-dapip",
+      "title": "U.S. Department of Education DAPIP: institutional accreditation records",
+      "url": "https://ope.ed.gov/dapip/#/download-data-files",
+      "checkedOn": "2026-12-04"
+    },
+    {
+      "id": "wcc-tuition",
+      "title": "Wilkes Community College: tuition and other costs",
+      "url": "https://www.wilkescc.edu/paying-for-college/tuition-and-other-costs/",
+      "checkedOn": "2026-12-04"
+    },
+    {
+      "id": "nccs-2627",
+      "title": "North Carolina Community College System: 2026–27 tuition and registration fee rates (memo CC26-027)",
+      "url": "https://wordpress.nccommunitycolleges.edu/wp-content/uploads/2026/12/CC26-027-Tuition-and-Registration-Fee-Rates-2026-27.pdf",
+      "checkedOn": "2026-12-04"
+    },
+    {
+      "id": "wcc-catalog",
+      "title": "Wilkes Community College 2026–2027 Catalog (transfer credit and academic standing)",
+      "url": "https://www.wilkescc.edu/wp-content/uploads/2026/04/CATALOG_2026_2027_rev.pdf",
+      "checkedOn": "2026-12-04"
+    }
+  ],
+  "facts": [
+    {
+      "label": "Accreditation",
+      "value": "SACSCOC",
+      "note": "Southern Association of Colleges and Schools Commission on Colleges; reported active.",
+      "sourceIds": [
+        "usdoe-dapip"
+      ]
+    },
+    {
+      "label": "Tuition",
+      "value": "$76 per credit hour (North Carolina residents)",
+      "note": "In-state tuition is capped at $1,216 per semester for 16 or more credit hours. Out-of-state: $268 per credit hour, capped at $4,288. Activity and campus access fees are charged per semester. The state kept these rates for 2026–27.",
+      "sourceIds": [
+        "wcc-tuition",
+        "nccs-2627"
+      ]
+    },
+    {
+      "label": "Transfer credit cap",
+      "value": "Up to 75% from all outside sources",
+      "note": "The maximum credit transferable from all outside sources is 75%.",
+      "sourceIds": [
+        "wcc-catalog"
+      ]
+    },
+    {
+      "label": "Residency requirement",
+      "value": "At least 25% through instruction at Wilkes",
+      "note": "At least 25% of the credit hours required for graduation must be earned through instruction by Wilkes; credit by examination taken at Wilkes does not count toward it.",
+      "sourceIds": [
+        "wcc-catalog"
+      ]
+    }
+  ],
+  "pros": [
+    {
+      "text": "$76 per credit hour for North Carolina residents, with a per-semester cap.",
+      "sourceIds": [
+        "wcc-tuition",
+        "nccs-2627"
+      ]
+    },
+    {
+      "text": "Up to 75% of program credit can come from outside sources.",
+      "sourceIds": [
+        "wcc-catalog"
+      ]
+    }
+  ],
+  "cons": [
+    {
+      "text": "Credit by examination does not count toward the 25% earned at Wilkes.",
+      "sourceIds": [
+        "wcc-catalog"
+      ]
+    },
+    {
+      "text": "Out-of-state students pay $268 per credit hour.",
+      "sourceIds": [
+        "wcc-tuition"
+      ]
+    }
+  ],
+  "bestFor": [
+    "North Carolina residents in the northwest of the state who want a low-cost associate degree or a transfer start."
+  ],
+  "notFor": [
+    "Students looking for a bachelor’s degree."
+  ],
+  "faq": [
+    {
+      "question": "How much is Wilkes Community College tuition?",
+      "answer": "Wilkes lists $76 per credit hour for North Carolina residents, capped at $1,216 per semester for 16 or more hours. Out-of-state students pay $268 per credit hour. The North Carolina Community College System kept these rates for 2026–27."
+    },
+    {
+      "question": "How many credits can I transfer to Wilkes Community College?",
+      "answer": "Wilkes accepts up to 75% of a program’s credit from all outside sources. At least 25% of the credit hours required for graduation must be earned through instruction at Wilkes."
+    },
+    {
+      "question": "Is Wilkes Community College accredited?",
+      "answer": "Yes. Wilkes Community College is institutionally accredited by the Southern Association of Colleges and Schools Commission on Colleges (SACSCOC)."
+    }
+  ],
+  "requestPlanHref": "/request-plan.html?school=Wilkes%20Community%20College"
+}

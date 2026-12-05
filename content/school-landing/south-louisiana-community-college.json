@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "school": "South Louisiana Community College",
+  "shortName": "SoLAcc",
+  "slug": "south-louisiana-community-college",
+  "officialUrl": "https://www.solacc.edu/",
+  "seoTitle": "South Louisiana Community College: tuition and transfer",
+  "description": "South Louisiana Community College: $133.93 per credit hour tuition for 2026–27, and 25% of degree credits earned through SoLAcc courses.",
+  "verdict": "A public community college based in Lafayette, Louisiana, with campuses across Acadiana, offering associate degrees, technical diplomas and certificates. Tuition for Fall 2026 and Spring 2027 is $133.93 per credit hour, and at least 25% of a degree’s credit hours must be earned through SoLAcc courses.",
+  "primaryAction": {
+    "label": "Build my plan at this school",
+    "href": "/portal.html?school=South%20Louisiana%20Community%20College"
+  },
+  "actionNote": "Free to use. SoLAcc decides how your credit applies.",
+  "checkedOn": "2026-12-04",
+  "cityMap": {
+    "src": "/images/schools/south-louisiana-community-college-map.webp",
+    "srcset": "/images/schools/south-louisiana-community-college-map-480.webp 480w, /images/schools/south-louisiana-community-college-map-780.webp 780w, /images/schools/south-louisiana-community-college-map.webp 960w",
+    "sizes": "(max-width: 680px) calc(100vw - 40px), (max-width: 1280px) 38vw, 480px",
+    "width": 960,
+    "height": 720,
+    "alt": "Map of Lafayette, Louisiana, with an orange pin at South Louisiana Community College’s Lafayette Campus on Bertrand Drive.",
+    "caption": "Lafayette, LA · Lafayette Campus",
+    "lat": 30.2180404,
+    "lon": -92.0523588,
+    "zoom": 14,
+    "address": "South Louisiana Community College, 1101 Bertrand Dr., Lafayette, LA"
+  },
+  "sources": [
+    {
+      "id": "usdoe-dapip",
+      "title": "U.S. Department of Education DAPIP: institutional accreditation records",
+      "url": "https://ope.ed.gov/dapip/#/download-data-files",
+      "checkedOn": "2026-12-04"
+    },
+    {
+      "id": "solacc-tuition",
+      "title": "South Louisiana Community College: tuition and fees, Fall 2026 and Spring 2027",
+      "url": "https://www.solacc.edu/students/paying-for-college/student-accounts/tuition-fees",
+      "checkedOn": "2026-12-04"
+    },
+    {
+      "id": "solacc-grad",
+      "title": "South Louisiana Community College 2026–2027 College Catalog: program completion and graduation",
+      "url": "https://catalog.solacc.edu/content.php?catoid=23&navoid=11133",
+      "checkedOn": "2026-12-04"
+    }
+  ],
+  "facts": [
+    {
+      "label": "Accreditation",
+      "value": "SACSCOC",
+      "note": "Southern Association of Colleges and Schools Commission on Colleges; reported active.",
+      "sourceIds": [
+        "usdoe-dapip"
+      ]
+    },
+    {
+      "label": "Tuition",
+      "value": "$133.93 per credit hour",
+      "note": "Fall 2026 and Spring 2027. With the per-credit charges and fees, one credit hour totals $249.96 including flat semester fees; 12 credit hours total $2,202.02. Fully online courses add a $40 e-learning fee.",
+      "sourceIds": [
+        "solacc-tuition"
+      ]
+    },
+    {
+      "label": "Transfer credit cap",
+      "value": "Up to 75% of degree credits (derived)",
+      "note": "Derived from the 25% residency rule. No more than 50% of credit hours may come from credit for prior learning.",
+      "sourceIds": [
+        "solacc-grad"
+      ]
+    },
+    {
+      "label": "Residency requirement",
+      "value": "At least 25% of degree credits through SoLAcc",
+      "note": "Students must earn at least 25% of the credit hours required for the degree through SoLAcc courses. CTC credentials are exempt.",
+      "sourceIds": [
+        "solacc-grad"
+      ]
+    }
+  ],
+  "pros": [
+    {
+      "text": "12 credit hours cost $2,202.02 per semester in tuition and fees.",
+      "sourceIds": [
+        "solacc-tuition"
+      ]
+    },
+    {
+      "text": "Only 25% of degree credits must be earned through SoLAcc courses.",
+      "sourceIds": [
+        "solacc-grad"
+      ]
+    }
+  ],
+  "cons": [
+    {
+      "text": "Flat semester fees make a single course relatively expensive.",
+      "sourceIds": [
+        "solacc-tuition"
+      ]
+    },
+    {
+      "text": "Credit for prior learning is capped at 50% of credit hours.",
+      "sourceIds": [
+        "solacc-grad"
+      ]
+    }
+  ],
+  "bestFor": [
+    "Acadiana residents who want a low-cost associate degree or technical diploma."
+  ],
+  "notFor": [
+    "Students looking for a bachelor’s degree."
+  ],
+  "faq": [
+    {
+      "question": "How much is South Louisiana Community College tuition?",
+      "answer": "SoLAcc lists $133.93 per credit hour in tuition for Fall 2026 and Spring 2027. With fees, one credit hour totals $249.96 and 12 credit hours total $2,202.02 per semester."
+    },
+    {
+      "question": "How many credits can I transfer to South Louisiana Community College?",
+      "answer": "SoLAcc requires at least 25% of the credit hours for a degree to be earned through SoLAcc courses, so up to about 75% could come from transfer credit."
+    },
+    {
+      "question": "Is South Louisiana Community College accredited?",
+      "answer": "Yes. South Louisiana Community College is institutionally accredited by the Southern Association of Colleges and Schools Commission on Colleges (SACSCOC)."
+    }
+  ],
+  "requestPlanHref": "/request-plan.html?school=South%20Louisiana%20Community%20College"
+}
