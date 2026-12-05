@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 1,
+  "kind": "research-review",
+  "publicationAllowed": false,
+  "findingId": "finding-fd6b0eab05b852740e41a30578ff6cd5ecc6bbb1127d6ac74c7af4725d5b527b",
+  "revision": 2,
+  "previousReviewHash": "463285172452e94442b4f3eec88e7ae2a286c75b82e1054c127b26ddae7c9b19",
+  "sourceRevisions": [
+    "a62e58e7484fe6ad3c304de5ae3c50e7112853894ad52e0088e06d861075480a"
+  ],
+  "reviewer": "DegreeSteps observed production release reconciliation",
+  "reviewedOn": "2026-12-05",
+  "verifiedOn": "2026-12-05",
+  "announcedOn": null,
+  "effectiveOn": null,
+  "followUpOn": "2026-12-11",
+  "triage": "CONTENT",
+  "status": "implemented",
+  "changeKind": "newly-discovered-existing-policy",
+  "summary": "Wrote a substantive national comparison of available 90-credit programs and conditional 2027 launches. Creighton Leadership, eight initial George Fox majors and Phoenix professional tracks are distinct from UNI BAPS and George Fox BSW pending launches. Eligibility, applicable-credit arithmetic, residency, costs and future-study questions remain scoped. The existing Maine guide retains its URL and links to the national comparison. No new complete mapped plans or automatic publication. The nationwide comparison is now published through the approved interactive production release at commit 2ac2160bef7759d1f0e6d6461349db5ff0bcc32d; its exact URL matched the production HTTP 200 hash. No course-by-course pathway, new transfer equivalency or automatic future production authorization is implied.",
+  "evidence": [
+    {
+      "id": "creighton-leadership",
+      "url": "https://www.creighton.edu/academics/programs/leadership",
+      "title": "Creighton Bachelor of Science in Leadership",
+      "quote": "Through a streamlined 90-credit pathway",
+      "kind": "university",
+      "checkedOn": "2026-12-05",
+      "capturePath": null,
+      "contentHash": null
+    },
+    {
+      "id": "creighton-hlc-scope",
+      "url": "https://www.creighton.edu/about/institutional-accreditation",
+      "title": "Creighton institutional accreditation",
+      "quote": "The Higher Learning Commission (HLC) accredits an institution as a whole, rather than individual programs within an institution.",
+      "kind": "university",
+      "checkedOn": "2026-12-05",
+      "capturePath": null,
+      "contentHash": null
+    },
+    {
+      "id": "creighton-news",
+      "url": "https://www.creighton.edu/news/creighton-introduces-new-degree-pathway-adult-learners",
+      "title": "Creighton introduces new degree pathway for adult learners",
+      "quote": "the new degree-completion pathway features a reduced 90-credit-hour requirement",
+      "kind": "university",
+      "checkedOn": "2026-12-05",
+      "capturePath": null,
+      "contentHash": null
+    },
+    {
+      "id": "gf-90-overview",
+      "url": "https://www.georgefox.edu/adult-degree/90-credit-degree.html",
+      "title": "George Fox 90-credit bachelor's degree overview",
+      "quote": "9 Bachelor's Degrees, All 90 Credits",
+      "kind": "university",
+      "checkedOn": "2026-12-05",
+      "capturePath": null,
+      "contentHash": null
+    },
+    {
+      "id": "gf-initial-approval",
+      "url": "https://www.georgefox.edu/news-releases/2026/90-credit-degrees.html",
+      "title": "George Fox announces 90-credit degrees",
+      "quote": "Approved by the region’s accrediting body, the Northwest Commission on Colleges and Universities (NWCCU)",
+      "kind": "university",
+      "checkedOn": "2026-12-05",
+      "capturePath": null,
+      "contentHash": null
+    },
+    {
+      "id": "gf-admissions",
+      "url": "https://www.georgefox.edu/adult-degree/admissions/index.html",
+      "title": "George Fox Accelerated Online Degrees admissions",
+      "quote": "High school diploma or GED",
+      "kind": "university",
+      "checkedOn": "2026-12-05",
+      "capturePath": null,
+      "contentHash": null
+    },
+    {
+      "id": "gf-bsw-pending",
+      "url": "https://www.georgefox.edu/adult-degree/programs/bachelor-social-work.html",
+      "title": "George Fox online Bachelor of Social Work",
+      "quote": "This program will launch Fall 2027, pending NWCCU approval.",
+      "kind": "university",
+      "checkedOn": "2026-12-05",
+      "capturePath": null,
+      "contentHash": null
+    },
+    {
+      "id": "gf-education",
+      "url": "https://www.georgefox.edu/education/bachelors-degree-completion/index.html",
+      "title": "George Fox accelerated education degree",
+      "quote": "through our 90-credit accelerated program",
+      "kind": "university",
+      "checkedOn": "2026-12-05",
+      "capturePath": null,
+      "contentHash": null
+    },
+    {
+      "id": "phoenix-cja-track",
+      "url": "https://www.phoenix.edu/online-criminal-justice-degrees/accelerated-bachelors-degree-in-criminal-justice-administration.html",
+      "title": "Phoenix 3-Year Professional Track Criminal Justice Administration",
+      "quote": "Total credits: 90 credits",
+      "kind": "university",
+      "checkedOn": "2026-12-05",
+      "capturePath": null,
+      "contentHash": null
+    },
+    {
+      "id": "phoenix-it-track",
+      "url": "https://www.phoenix.edu/online-information-technology-degrees/accelerated-information-technology-bachelors-degree.html",
+      "title": "Phoenix 3-Year Professional Track Information Technology",
+      "quote": "Total credits: 90 credits",
+      "kind": "university",
+      "checkedOn": "2026-12-05",
+      "capturePath": null,
+      "contentHash": null
+    },
+    {
+      "id": "phoenix-hlc-tracks",
+      "url": "https://www.phoenix.edu/blog/how-does-an-accelerated-bachelors-degree-work.html",
+      "title": "Phoenix accelerated bachelor's explainer",
+      "quote": "which has approved the accelerated three-year BSCJA and BSIT degree options",
+      "kind": "university",
+      "checkedOn": "2026-12-05",
+      "capturePath": null,
+      "contentHash": null
+    },
+    {
+      "id": "uni-baps-pending",
+      "url": "https://online.uni.edu/online-programs/undergraduate-programs/bachelor-applied-professional-studies",
+      "title": "UNI Bachelor of Applied Professional Studies program",
+      "quote": "Accelerated 90-credit degree pathway",
+      "kind": "university",
+      "checkedOn": "2026-12-05",
+      "capturePath": null,
+      "contentHash": null
+    },
+    {
+      "id": "uni-regents-announcement",
+      "url": "https://insideuni.uni.edu/campus-community/board-regents-approves-new-3-year-degree-uni",
+      "title": "UNI Board of Regents approves new 3-year degree",
+      "quote": "expected to begin in August 2027, pending approval from the Higher Learning Commission.",
+      "kind": "university",
+      "checkedOn": "2026-12-05",
+      "capturePath": null,
+      "contentHash": null
+    }
+  ],
+  "receiptPaths": [
+    "content/research-intake/evidence/issue171/0a496ff2b3ec674682f9405de4e24bdd2ee340f62b5ba666d6a89d95db066de6.json",
+    "content/research-intake/evidence/issue171/1d9865cd0a4fc458d76c9bda50d74f6ddfb7f1f3dc966809ae38bb8c9b13247f.json",
+    "content/research-intake/evidence/issue171/2a1262118700b302dddc8aca7fd0678780fe14fff8167085ad6f1b4c69b7c8d5.json",
+    "content/research-intake/evidence/issue171/5607a7e0e0f3ab7834c8b6db5188914e62725507b9a8f0fe94b70039dd8cfb6e.json",
+    "content/research-intake/evidence/issue171/57d877482f6d3b55b9e189b7e6c8f4e41c626c3834b73be5bab8346ecc9ba4ef.json",
+    "content/research-intake/evidence/issue171/6c6491319ad0a9d0bda538d56d7457aab8e7b357da46ac00a46d06a34843bfeb.json",
+    "content/research-intake/evidence/issue171/7f6212d02386969546e5124f32c6c4071cb19d256d020e9703ce725158345be6.json",
+    "content/research-intake/evidence/issue171/946e58a725862325396db907b20d912eafeea5878fd85eeea7ee81d844a59fea.json",
+    "content/research-intake/evidence/issue171/d185080b6be4803f6e5e01fdefa7a50ca3b47cd1240a2abc30792304e132ea27.json",
+    "content/research-intake/evidence/issue171/f91cbbebd5994fa4d22ec70cd0f4a9f29b99d2b5c13182fcbe9d6c3381af509e.json",
+    "content/research-intake/evidence/issue171/80d313b277493aaa2b1bf09a85724001d3bb24b48b7cb8b4db662873ccd79b4d.json",
+    "content/research-intake/evidence/issue171/a4b1b4b677bc4c04796acbfedb7ca462c4a5cae05f71475eb9fbde4ae76c459b.json",
+    "content/research-intake/evidence/issue171/3d4cfd0eee4834e0fc1c8f1b0044beafada4e7211980dea8441eeffffc3705ff.json",
+    "content/research-intake/evidence/issue171/bed6c3ce07266b573b29d5ad82ac5cc422514dca6fd3e81eb3ede6b81bcf62de.json",
+    "content/research-intake/evidence/issue171/17d34899e056a7030317ef06ff5e05288077542033b900e223a60fc4b2014dcc.json",
+    "content/research-intake/evidence/issue171/6e1906a5c8a6b57bd6bf3dfad2e585af2ae9b9a8245a54c6320e961cfd379382.json"
+  ],
+  "facts": {
+    "scope": {
+      "institution": null,
+      "program": null,
+      "level": null,
+      "modality": null,
+      "catalog": null
+    },
+    "costs": [],
+    "accreditation": [],
+    "transfer": {
+      "overallCap": null,
+      "aceCap": null,
+      "nccrsCap": null,
+      "combinedCplCap": null,
+      "externallyAssessedCap": null,
+      "residency": null,
+      "majorResidency": null,
+      "totalCredits": null
+    },
+    "aceRecommendations": [],
+    "equivalencies": [],
+    "assessments": []
+  },
+  "product": {
+    "status": "not-needed",
+    "paths": [],
+    "notes": "Editorial comparison does not publish curriculum or equate online/asynchronous with CBE or ACE acceptance."
+  },
+  "release": {
+    "environment": "production",
+    "commitSha": "2ac2160bef7759d1f0e6d6461349db5ff0bcc32d",
+    "pullRequestUrl": "https://github.com/jeremyc3434/DegreeSteps/pull/191",
+    "workflowRunUrl": "https://github.com/jeremyc3434/DegreeSteps/actions/runs/47539789219",
+    "verifiedOn": "2026-12-05",
+    "approval": "Standing owner approval to continue building and deploy necessary changes; current Continue after concrete integration/release proposal for prepared PRs 185, 188 and 191. Interactive release only; no change to scheduled no-automatic-production policy.",
+    "verifiedUrls": [
+      "https://degreesteps.com/blog/90-credit-bachelors-programs-nationwide/",
+      "https://degreesteps.com/guides/ace-nccrs-and-accreditation/",
+      "https://degreesteps.com/credit-sources/google-certificates/",
+      "https://degreesteps.com/data/credit-sources.json",
+      "https://degreesteps.com/data/school-insights.json"
+    ],
+    "receiptPaths": [
+      "content/research-intake/evidence/issue171/80d313b277493aaa2b1bf09a85724001d3bb24b48b7cb8b4db662873ccd79b4d.json",
+      "content/research-intake/evidence/issue171/a4b1b4b677bc4c04796acbfedb7ca462c4a5cae05f71475eb9fbde4ae76c459b.json",
+      "content/research-intake/evidence/issue171/3d4cfd0eee4834e0fc1c8f1b0044beafada4e7211980dea8441eeffffc3705ff.json",
+      "content/research-intake/evidence/issue171/bed6c3ce07266b573b29d5ad82ac5cc422514dca6fd3e81eb3ede6b81bcf62de.json",
+      "content/research-intake/evidence/issue171/17d34899e056a7030317ef06ff5e05288077542033b900e223a60fc4b2014dcc.json",
+      "content/research-intake/evidence/issue171/6e1906a5c8a6b57bd6bf3dfad2e585af2ae9b9a8245a54c6320e961cfd379382.json"
+    ]
+  },
+  "editorial": {
+    "status": "published",
+    "proposedUrls": [
+      "https://degreesteps.com/blog/90-credit-bachelors-programs-nationwide/"
+    ],
+    "publishedUrls": [
+      "https://degreesteps.com/blog/90-credit-bachelors-programs-nationwide/"
+    ],
+    "existingUrls": [
+      "https://degreesteps.com/blog/maine-90-credit-applied-bachelors-degrees/"
+    ],
+    "title": "90-credit bachelor’s degrees: available programs and who qualifies",
+    "metaDescription": "Compare selected 90-credit bachelor’s programs at Creighton, George Fox, Phoenix and UNI, including current offerings, planned launches, eligibility and remaining cost.",
+    "canonicalUrl": "https://degreesteps.com/blog/90-credit-bachelors-programs-nationwide/",
+    "internalLinks": [
+      "https://degreesteps.com/import-courses.html",
+      "https://degreesteps.com/blog/maine-90-credit-applied-bachelors-degrees/"
+    ],
+    "structuredData": true,
+    "sitemap": true,
+    "studentUsefulness": "Choose a usable program and avoid paying for learning without a verified place in the degree.",
+    "novelty": "Distinct nationwide current-versus-planned comparison beyond the existing Maine guide.",
+    "searchIntent": "Which 90-credit bachelor’s programs can I enter, and would one leave less work?",
+    "debtFreeRelevance": "Compare applicable credit and remaining spending; no guaranteed savings or completion date.",
+    "urgency": "Date-sensitive current eligibility; review again December 11.",
+    "overlapNotes": "Existing articles and source profiles were audited. Preserve their URLs; the national article has a distinct availability and eligibility comparison.",
+    "evidenceIds": [
+      "creighton-leadership",
+      "creighton-hlc-scope",
+      "creighton-news",
+      "gf-90-overview",
+      "gf-initial-approval",
+      "gf-admissions",
+      "gf-bsw-pending",
+      "gf-education",
+      "phoenix-cja-track",
+      "phoenix-it-track",
+      "phoenix-hlc-tracks",
+      "uni-baps-pending",
+      "uni-regents-announcement"
+    ],
+    "metrics": null
+  }
+}
