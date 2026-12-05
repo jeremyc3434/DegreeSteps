@@ -351,6 +351,7 @@ if(typeof module==='object'&&module['exports'])module['exports']={reviewedBaseli
     const node=$('sheet-school-check');if(!node)return;
     const html=task||!pathway?'':schoolCheckHTML();if(node.innerHTML!==html)node.innerHTML=html;node.hidden=!html;
     if(planIndex)renderGlance();
+    renderPlanStatus();
     if(focusAction)node.querySelector('[data-action="'+focusAction+'"]')?.focus();
   }
   function renderProgramRequirements() {
@@ -689,11 +690,11 @@ if(typeof module==='object'&&module['exports'])module['exports']={reviewedBaseli
   function summaryHeaderHTML(){
     const format=(pathway.modalities||[]).map(x=>x==='campus'?'On campus':x==='hybrid'?'Hybrid':'Online').join(' / ');
     const number=value=>new Intl.NumberFormat('en-US',{maximumFractionDigits:1}).format(value);
-    let bar='',stats='';
+    let bar='',stats='',head='';
     if(plan){
       const t=bucketTotals(),required=plan.totals.required||1,unit=unitWord(required),pct=value=>Math.max(0,Math.min(100,value/required*100)).toFixed(2)+'%';
       const progress=plan.validation.academicCountsValid?projection().progress:null,valid=Boolean(progress?.valid&&progress.totalCredits);
-      const filter=(value,label,amount,color,attr)=>'<button type="button" class="progress-color-'+color+'" data-progress-filter="'+value+'" aria-pressed="'+(progressFilter===value)+'" aria-label="Show '+label.toLowerCase()+' courses"><i aria-hidden="true"></i><strong'+(attr?' '+attr:'')+'>'+number(amount)+'</strong> '+label+'</button>';
+      const filter=(value,label,amount,color,attr)=>'<button type="button" class="progress-color-'+color+'" data-progress-filter="'+value+'" aria-pressed="'+(progressFilter===value)+'"><i aria-hidden="true"></i><strong'+(attr?' '+attr:'')+'>'+number(amount)+'</strong> '+label+'<span class="screen-reader-only"> courses: show only these</span></button>';
       const composition='<details class="plan-summary-mix"><summary>Planned credit mix</summary><ul class="ds-progress-legend plan-summary-composition"><li><span class="ds-dot ds-dot--done" aria-hidden="true"></span><strong data-summary-bucket="done">'+number(t.done)+'</strong> done</li><li><span class="ds-dot ds-dot--less" aria-hidden="true"></span><strong data-summary-bucket="less">'+number(t.less)+'</strong> for less</li><li><span class="ds-dot ds-dot--pick" aria-hidden="true"></span><strong data-summary-bucket="pick">'+number(t.pick)+'</strong> your pick</li><li><span class="ds-dot ds-dot--school" aria-hidden="true"></span><strong data-summary-bucket="school">'+number(t.school)+'</strong> at school</li><li class="plan-summary-of">of <span data-summary-required>'+number(plan.totals.required)+'</span> '+esc(unit)+'</li></ul></details>';
       if(valid){
         bar='<section class="degree-progress plan-summary-progress" aria-label="Degree progress"><p class="plan-summary-finished"><span><strong data-degree-finished>'+number(progress.completedCredits)+'</strong> of '+number(progress.totalCredits)+' '+esc(unitWord(progress.totalCredits))+' finished</span>'+(progressFilter!=='all'?'<button type="button" class="degree-progress-reset" data-progress-filter="all" aria-label="Show all courses">All courses</button>':'')+'<strong class="degree-progress-percent" data-degree-percent>'+number(progress.completedPercent)+'<span>%</span></strong></p>'
@@ -701,10 +702,32 @@ if(typeof module==='object'&&module['exports'])module['exports']={reviewedBaseli
           +'<div class="degree-progress-legend" role="group" aria-label="Show courses by progress">'+filter('completed','Finished',progress.completedCredits,'completed','data-degree-filter-finished')+filter('in-progress','Taking now',progress.inProgressCredits,'in-progress','data-degree-active')+filter('not-started','Not started',progress.remainingCredits,'not-started','data-degree-remaining')+'</div>'
           +(progress.pendingReviewCredits?'<p class="degree-progress-review">'+esc(number(progress.pendingReviewCredits)+' finished '+unitWord(progress.pendingReviewCredits)+' still need school confirmation.')+'</p>':'')+composition+'</section>';
       }else bar='<div class="plan-summary-progress">'+composition+'</div>';
+      head=headStartHTML(t,required,unit,number);
       stats='<div class="plan-summary-stats"><button type="button" class="plan-summary-stat" data-action="cost-time"><span data-summary-cost-label>'+esc(glanceCost?.label||'Cost & time')+'</span><strong data-summary-cost>'+esc(glanceCost?.amount||'See estimate')+'</strong><small data-summary-cost-basis>'+esc(summaryCostBasis())+'</small></button><button type="button" class="plan-summary-stat" data-action="show-course-choices" data-summary-pick'+(t.toChoose?'':' disabled')+'><span>Still to choose</span><strong>'+t.toChoose+' course'+(t.toChoose===1?'':'s')+'</strong></button></div>';
     }
-    return '<div class="plan-summary"><div class="plan-summary-top"><div class="plan-summary-id"><p class="plan-summary-school">'+esc(pathway.school)+(format?' · '+esc(format):'')+'</p><h1 class="sheet-title">'+esc(pathway.title)+'</h1><div class="plan-summary-id-actions">'+button('target','Change degree','ghost')+jumpLink('sheet-title-jump')+'</div></div><div class="sheet-actions plan-summary-actions">'+'<button type="button" class="button secondary" data-action="ask-school" aria-label="'+esc('Ask '+(program?.school||pathway.school))+'">Ask the school</button>'+button('compare-plans','Compare degrees','secondary')+button('more','More','ghost')+'</div></div>'+nextActionHTML()+'<div class="plan-summary-overview">'+bar+stats+'</div></div>';
+    return '<div class="plan-summary"><div class="plan-summary-top"><div class="plan-summary-id"><p class="plan-summary-school">'+esc(pathway.school)+(format?' · '+esc(format):'')+'</p><h1 class="sheet-title">'+esc(pathway.title)+'</h1>'+planStatusSlotHTML()+'<div class="plan-summary-id-actions">'+button('target','Change degree','ghost')+jumpLink('sheet-title-jump')+'</div></div><div class="sheet-actions plan-summary-actions">'+'<button type="button" class="button secondary" data-action="ask-school" aria-label="'+esc('Ask '+(program?.school||pathway.school))+'">Ask the school</button>'+button('compare-plans','Compare degrees','secondary')+button('more','More','ghost')+'</div></div>'+nextActionHTML()+'<div class="plan-summary-overview'+(head?' has-head-start':'')+'">'+head+bar+stats+'</div></div>';
   }
+  // Rise stage 4: the plan's head start, measured like the result cards (share of the degree this plan proposes through
+  // lower-cost outside courses, before credits already done), drawn as one mark per credit. Real counts only.
+  function headStartHTML(t,required,unit,number){
+    const total=Math.round(required),less=Math.round(t.less||0),done=Math.round(t.done||0),pick=Math.round(t.pick||0);
+    if(!(total>0)||total>400||less<0||less>total)return '';
+    const kinds=[['d',done],['o',less],['p',pick]];let cells='',i=0;
+    for(const [k,n] of kinds)for(let j=0;j<n&&i<total;j++,i++)cells+='<i class="'+k+'"></i>';
+    for(;i<total;i++)cells+='<i></i>';
+    const school=program?.school||pathway?.school||'the school';
+    return '<section class="plan-head-start" aria-labelledby="plan-head-start-label"><div class="plan-head-start-score"><p class="plan-head-start-label" id="plan-head-start-label">Head start</p><p class="plan-head-start-value"><strong>'+Math.round(less/total*100)+'</strong><span>%</span></p></div>'
+      +'<div class="plan-head-start-body"><div class="plan-marks" role="img" style="--n:'+total+';--half:'+Math.ceil(total/2)+'" aria-label="'+esc('Plan: '+number(t.done||0)+' done, '+number(t.less||0)+' for less, '+number(t.pick||0)+' your pick, '+number(t.school||0)+' at '+school+', of '+number(required)+' '+unit)+'">'+cells+'</div>'
+      +'<p class="plan-head-start-text"><strong>'+number(t.less||0)+' of '+number(required)+'</strong> '+esc(unit)+' planned through lower-cost courses</p>'
+      +'<details class="plan-head-start-note"><summary>What head start means</summary><p>A DegreeSteps measure, not a school rating: the share of this degree the plan proposes through lower-cost outside courses, before credits you already have. '+esc(school)+' decides which credits it accepts.</p></details></div></section>';
+  }
+  // School-confirmation status stays next to the title, matching the result card. Filled once the plan index loads.
+  function planStatusHTML(){
+    const entry=planIndex?.plans?.[pathway?.id];if(!entry||entry.tier!=='confirmation')return '';
+    return '<a class="plan-status-chip" href="#sheet-school-check">Needs school confirmation</a>';
+  }
+  function planStatusSlotHTML(){const html=planStatusHTML();return '<p class="plan-summary-status" data-plan-status'+(html?'':' hidden')+'>'+html+'</p>';}
+  function renderPlanStatus(){const node=document.querySelector('[data-plan-status]');if(!node)return;const html=planStatusHTML();if(node.innerHTML!==html)node.innerHTML=html;node.hidden=!html;}
   function nextActionHTML(){
     const next=planNext;if(!next)return '';
     const actions=next.choices?next.choices.map(([value,label],index)=>button('enrollment-'+value,esc(label),index?'ghost':'primary')).join(''):'<a class="button primary" href="'+esc(next.href)+'">'+esc(next.label)+'</a>'+(planNextCourseId?button('show-next-course','Show in my plan','ghost'):button('all-tasks','All tasks','ghost'));
