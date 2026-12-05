@@ -24,6 +24,8 @@ import {homeschoolGuide,homeschoolPath,renderHomeschoolGuide} from './homeschool
 import {loadHomeschoolStateOptions} from './homeschool-state-options.mjs';
 import {renderHomeschoolStateGuide} from './homeschool-state-guides.mjs';
 import {homeschoolWorksheetPage} from './homeschool-worksheet.mjs';
+import {homeschoolCourseExamplesPage,renderHomeschoolCourseExamples} from './homeschool-course-examples.mjs';
+import {homeschoolFirstSemesterPage} from './homeschool-first-semester.mjs';
 import {homeschoolHub,renderHomeschoolHub} from './homeschool-hub.mjs';
 // Partner settings affect only how outbound provider links are rendered, never which plans or courses appear.
 const Outbound=createRequire(import.meta.url)('../dist/outbound.js');
@@ -160,6 +162,8 @@ await page({...homeschoolHub,date:homeschoolHub.reviewedOn,section:'resources',
 const homeschoolPages = [
   {...homeschoolGuide,body:renderHomeschoolGuide(homeschoolStateOptions,nationwideHomeschoolPrograms)},
   homeschoolWorksheetPage,
+  {...homeschoolCourseExamplesPage,body:await renderHomeschoolCourseExamples()},
+  homeschoolFirstSemesterPage,
   ...homeschoolStates.map(state => ({...state,body:renderHomeschoolStateGuide(state)}))
 ];
 for (const guide of homeschoolPages) {

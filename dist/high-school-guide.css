@@ -287,3 +287,57 @@ body.public-page .hs-state-review {
   color: var(--public-muted);
   font-size: .875rem;
 }
+
+body.public-page .hs-course-example-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+body.public-page .hs-course-example-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 23rem), 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+body.public-page .hs-course-example {
+  min-width: 0;
+  padding: clamp(16px, 3vw, 24px);
+  border: 1px solid var(--tok-border, #d9e1ec);
+  border-radius: 12px;
+  background: #fff;
+}
+body.public-page .hs-course-example h3 {
+  margin: 0;
+  font-size: 1.1875rem;
+}
+body.public-page .hs-course-example-college {
+  margin: 4px 0 0;
+  color: var(--public-muted);
+}
+body.public-page .hs-course-example dl {
+  margin: 14px 0;
+}
+body.public-page .hs-course-example dl > div {
+  padding: 12px 0;
+  border-top: 1px solid var(--tok-border, #d9e1ec);
+}
+body.public-page .hs-course-example dt {
+  font-weight: 650;
+}
+body.public-page .hs-course-example dd,
+body.public-page .hs-course-example dd p {
+  margin: 6px 0 0;
+}
+body.public-page .hs-course-example-sources {
+  font-size: .875rem;
+}
+body.public-page .hs-course-example-question {
+  margin: 0;
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--tok-acc-soft, #fff0e3);
+}
+body.public-page .hs-course-example-question strong {
+  display: block;
+  margin-bottom: 4px;
+}
