@@ -14,14 +14,22 @@ function candidate(){
 }
 const withEntry=entry=>({...clone(document),programs:[...clone(document.programs),entry]});
 
-test('TESU pilot preserves eight historical ledgers and independently binds two November27 additions with distinct legacy General Management',async()=>{
+test('TESU pilot preserves eight historical ledgers and separately binds November27 additions and the December5 transfer-required outline',async()=>{
  const loaded=await loadProgramManifests({validateBindings:true});assert.equal(loaded.documents.length,1);
  const historicalIds=new Set(Object.keys(TESU_PLACEMENT_COUNTS)),additionalIds=new Set(Object.keys(TESU_ADDITIONAL_PLACEMENT_COUNTS)),historical=loaded.programs.filter(entry=>historicalIds.has(entry.modelId)),additions=loaded.programs.filter(entry=>additionalIds.has(entry.modelId));
- assert.equal(historical.length,8);assert.equal(additions.length,2);assert.deepEqual(loaded.programs.map(entry=>entry.modelId).sort(),[...historicalIds,...additionalIds].sort());
+ const decemberIds=['curriculum-tesu-bs-international-business'],december=loaded.programs.filter(entry=>decemberIds.includes(entry.modelId));
+ assert.equal(historical.length,8);assert.equal(additions.length,2);assert.equal(december.length,1);assert.deepEqual(loaded.programs.map(entry=>entry.modelId).sort(),[...historicalIds,...additionalIds,...decemberIds].sort());
  for(const entry of historical)assert(entry.authoringReview.reviewedOn<='2026-11-26');for(const entry of additions){assert.equal(entry.authoringReview.reviewedOn,'2026-11-27');assert.equal(entry.sourceRefs.degree.checkedOn,'2026-11-27');}
- const result=await checkProgramManifestBindings(loaded);assert.deepEqual(result,{programs:historical.length+additions.length,academicModelsChanged:0,publicationDecisionsMade:0});
+ const international=december[0];
+ assert.equal(international.authoringReview.reviewedOn,'2026-12-05');assert.equal(international.sourceRefs.degree.checkedOn,'2026-12-05');
+ assert.equal(international.sourceRefs.degree.sourceId,'tesu-bs-international-business-current-2026-12-05');
+ assert.deepEqual(international.context.fitReviewIds,['tesu-business-expansion-standard-online-scheduled-20261205']);
+ assert.deepEqual(international.context.requirementReviewIds,['tesu-bs-international-business-requirements-business-expansion-20261205']);
+ assert.deepEqual(international.pricing.rateIds,['tesu-standard-business-expansion-20261205']);assert.equal(international.pricing.comparison.pricingSourceCheckedOn,'2026-11-25');
+ const unmatched=international.curriculum.majorRequirements.filter(row=>row.transferRequired);assert.equal(unmatched.length,4);assert.equal(unmatched.reduce((sum,row)=>sum+row.credits,0),12);assert(unmatched.every(row=>!row.code&&row.sourceIds.includes(international.sourceRefs.degree.sourceId)));
+ const result=await checkProgramManifestBindings(loaded);assert.deepEqual(result,{programs:historical.length+additions.length+december.length,academicModelsChanged:0,publicationDecisionsMade:0});
  assert.equal(selectProgramManifests(loaded,{schoolId:'wgu'}).length,0,'An absent school manifest is outside this pilot, not a failed degree');
- for(const [stage,oldCount,newCount]of [['business-major',2,2],['business-metadata',3,2],['course-placements',8,2]]){const selected=selectProgramManifests(loaded,{stage});assert.equal(selected.filter(entry=>historicalIds.has(entry.modelId)).length,oldCount);assert.equal(selected.filter(entry=>additionalIds.has(entry.modelId)).length,newCount);}
+ for(const [stage,oldCount,newCount,decemberCount]of [['business-major',2,2,0],['business-metadata',3,2,1],['course-placements',8,2,1]]){const selected=selectProgramManifests(loaded,{stage});assert.equal(selected.filter(entry=>historicalIds.has(entry.modelId)).length,oldCount);assert.equal(selected.filter(entry=>additionalIds.has(entry.modelId)).length,newCount);assert.equal(selected.filter(entry=>decemberIds.includes(entry.modelId)).length,decemberCount);}
  assert.equal(resolveProgramManifest(loaded,'tesu-general-management'),null,'No automatic legacy migration');assert.equal(resolveProgramManifest(loaded,'tesu-bs-general-management').modelId,'curriculum-tesu-bs-general-management');
  assert.equal(loaded.legacyIdentities[0].path,'dist/data/tesu.json');
 });

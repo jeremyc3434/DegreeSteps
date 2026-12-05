@@ -24,6 +24,8 @@ export const STUDENT_RELEASE_ASSETS=Object.freeze([
  '/programs.js',
  '/transfer-capacity.js',
  '/data/plan-starters.json',
+ '/data/curricula/tesu-international-business.json',
+ '/data/curricula/wgu-pathway-kit.json',
  '/public-design.css',
  '/my-courses.js',
  '/my-courses.css',

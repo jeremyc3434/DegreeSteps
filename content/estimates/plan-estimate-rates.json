@@ -1,6 +1,6 @@
 {
   "schemaRevision": "plan-estimate-rates-v1",
-  "checkedOn": "2026-11-27",
+  "checkedOn": "2026-12-05",
   "scope": "Selected-course planning ranges; known instructional charges before aid. No complete cost-of-attendance or guaranteed completion claim.",
   "exclusions": [
     "Applicable sales tax on course subscriptions.",
@@ -1880,6 +1880,17 @@
       "title": "CSU Global tuition and costs ($385 per credit, $0 fees)",
       "url": "https://csuglobal.edu/tuition-aid/tuition-cost",
       "checkedOn": "2026-12-03"
+    },
+    {
+      "id": "wgu-msml-program-20261205",
+      "title": "WGU MSML: tuition, resources, admission and competency-based format",
+      "url": "https://www.wgu.edu/online-business-degrees/management-leadership-masters-program.html",
+      "kind": "university",
+      "checkedOn": "2026-12-05",
+      "capture": "content/source-captures/bd9cec3af2932634.txt",
+      "sha256": "bd9cec3af29326344c0816b90355cf0882bfd9965bec7b57c378ee6c4dcb79be",
+      "sourceContentHash": "sha256:bd9cec3af29326344c0816b90355cf0882bfd9965bec7b57c378ee6c4dcb79be",
+      "originalRetrievedAt": "2026-12-05T18:27:56.427Z"
     }
   ],
   "providers": [
@@ -6663,6 +6674,59 @@
         "The selected academic route retains the standard 15-credit TESU course-residency requirement. Edison Accelerate is a separate paid waiver scenario and is not included.",
         "TESU charges $4,652 for a term of 9–18 eligible credits and $584 per credit below 9. The assumed 9–15 credits per term are a planning scenario; prerequisites, course availability and advisor-approved loads can change the number of billed terms.",
         "Reuses the existing November 25 published price review for these exact current degree identities; no price-source date or amount was refreshed."
+      ]
+    },
+    {
+      "id": "wgu-msml-202007-reviewed-20261205",
+      "modelIds": [
+        "curriculum-wgu-catalog-361f89603efa8208"
+      ],
+      "school": "Western Governors University",
+      "modality": "online",
+      "creditSystem": "competency-unit",
+      "degreeUnits": 31,
+      "catalogs": [
+        "202007"
+      ],
+      "tuition": {
+        "type": "paid-term",
+        "termRate": 4850,
+        "defaultBeforeTerms": 4,
+        "defaultAfterTerms": 4
+      },
+      "feesPerTerm": 200,
+      "oneTimeFees": 65,
+      "feeBreakdown": [
+        {
+          "label": "E-books and resources",
+          "amount": 200,
+          "frequency": "per-term"
+        },
+        {
+          "label": "Application fee before any waiver",
+          "amount": 65,
+          "frequency": "one-time"
+        }
+      ],
+      "pace": {
+        "min": 1,
+        "max": 31,
+        "defaultMin": 8,
+        "defaultMax": 16
+      },
+      "termLabel": "6-month term",
+      "termMonths": 6,
+      "sourceIds": [
+        "wgu-msml-program-20261205",
+        "wgu-november-catalog"
+      ],
+      "missing": [
+        "Application fee waivers, optional supplies and any additional program or testing charges are not assumed."
+      ],
+      "notes": [
+        "Published MSML tuition and mandatory resources are charged per six-month term. The 8–16 CU default range is a planning assumption, not an enrollment limit or completion promise.",
+        "The institutional application fee reuses its November 17 review; no fee-source review date was refreshed.",
+        "This profile prices the full 31-CU WGU baseline. It establishes no outside-credit permission, transfer award or university-published 19.5-CU minimum."
       ]
     }
   ],

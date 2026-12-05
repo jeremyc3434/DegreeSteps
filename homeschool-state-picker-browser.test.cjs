@@ -14,6 +14,7 @@ const nationwideProgramNames = nationwidePrograms.map(program => program.name);
 function programLinks(options) {
   return options.evaluateAll(cards => cards.map(card => ({
     name: card.querySelector('h3').textContent,
+    summary: card.querySelector('p').textContent,
     links: Array.from(card.querySelectorAll('a'), link => link.href)
   })));
 }

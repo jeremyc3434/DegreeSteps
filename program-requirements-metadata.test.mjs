@@ -192,9 +192,9 @@ test('the research loader keeps exact registered metadata separate from public p
   assert(Array.isArray(packets)&&packets.length>0);
   assert(packets.some(packet=>packet.reviews.some(review=>review.id==='umpi-maol-graduate-requirements-2026-11-25')));
   packets.forEach(packet=>assert.doesNotThrow(()=>validateProgramRequirementPacket(packet)));
-  const registry=read('dist/data/curriculum-registry.json'),publication=read('dist/data/publication-index.json'),quality=read('dist/data/pathway-quality-report.json'),researchOnlyId='curriculum-tesu-bsba-marketing',disclosedIds=['curriculum-walden-university-mba-tempo','curriculum-walden-university-ms-human-resource-management-tempo'];
+  const registry=read('dist/data/curriculum-registry.json'),publication=read('dist/data/publication-index.json'),quality=read('dist/data/pathway-quality-report.json'),researchOnlyId='curriculum-tesu-bsba-marketing',transferHeldId='curriculum-tesu-bs-international-business',disclosedIds=['curriculum-walden-university-mba-tempo','curriculum-walden-university-ms-human-resource-management-tempo'];
   const published=new Set(publication.plans.map(plan=>plan.modelId)),files=new Map(),models=new Map();
-  for(const entry of registry.models.filter(entry=>published.has(entry.id)||entry.id===researchOnlyId||disclosedIds.includes(entry.id))){
+  for(const entry of registry.models.filter(entry=>published.has(entry.id)||entry.id===researchOnlyId||entry.id===transferHeldId||disclosedIds.includes(entry.id))){
     if(!files.has(entry.path))files.set(entry.path,readFileSync(new URL('dist/'+entry.path,import.meta.url)));
     const document=JSON.parse(files.get(entry.path)),actual=(Array.isArray(document)?document:document.models||[document]).find(model=>model.id===entry.id);
     assert(actual,entry.id);models.set(entry.id,actual);
@@ -203,10 +203,15 @@ test('the research loader keeps exact registered metadata separate from public p
   const heldReport=quality.programs.find(program=>program.modelId===researchOnlyId);assert.equal(heldReport.research.completeRequirementLedger,true);assert.equal(heldReport.publication.ready,false);assert(heldReport.findings.some(finding=>finding.blocking&&finding.code==='unresolved-research'&&/MAR-3060/.test(finding.message)),'The specific formal prerequisite remains a blocking academic issue');
   const catalog=Catalog.attachPublicationIndex(Catalog.attachRegistry(Catalog.merge(read('dist/data/pathways.json'),read('dist/data/program-catalog.json')),registry),publication,registry);
   assert(!published.has(researchOnlyId));assert(!Catalog.planLibraryRoutes(catalog).some(route=>route.modelId===researchOnlyId),'Valid contextual metadata does not put the held degree in student search');assert(!Object.values(read('dist/data/plan-course-index.json').plans).some(plan=>plan.modelId===researchOnlyId),'A held degree cannot appear in public course-matching recommendations');
+  const transferHeld=models.get(transferHeldId);assert(transferHeld,'International Business remains a registered requirement outline');
+  await validateTESUBusinessMetadataModel(transferHeld);
+  assert.equal(transferHeld.requirements.filter(row=>row.transferRequired).reduce((sum,row)=>sum+row.credits,0),12);
+  assert(!published.has(transferHeldId));assert(!Catalog.planLibraryRoutes(catalog).some(route=>route.modelId===transferHeldId));
+  assert(!Object.values(read('dist/data/plan-course-index.json').plans).some(plan=>plan.modelId===transferHeldId),'Unresolved transfer requirements cannot become public course recommendations');
   const before=JSON.stringify({registry,publication,packets,models:[...models]}),fits={};let factCount=0;
   for(const packet of packets)for(const review of packet.reviews){
     for(const id of review.modelIds){
-      if(!published.has(id))assert(id===researchOnlyId||disclosedIds.includes(id),'Only the held Marketing curriculum and the two buildable Walden Tempo master’s plans may carry metadata without being published');
+      if(!published.has(id))assert(id===researchOnlyId||id===transferHeldId||disclosedIds.includes(id),'Only the exact held TESU editions and the two buildable Walden Tempo master’s plans may carry metadata without being published');
       const model=models.get(id);assert.equal(edition(model.catalogYear||model.catalog),edition(review.catalogIdentity?.label||review.catalogYear));
       assert.equal(/^online$/i.test(model.format)?'online':/^(residential|campus|on campus)$/i.test(model.format)?'campus':null,review.modality);
       const binding=review.programBindings.find(binding=>binding.modelId===id);assert(binding&&model.sources.some(source=>source.url===binding.degreeUrl),id+' has its exact degree source');

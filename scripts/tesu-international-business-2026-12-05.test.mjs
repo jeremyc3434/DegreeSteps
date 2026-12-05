@@ -2,11 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
-import {root,loadKit} from './pathway-factory/lib.mjs';
+import {root,loadKit,universityFallbackAllowed} from './pathway-factory/lib.mjs';
 import {compileProgram} from './pathway-factory/compile.mjs';
 import {verifyKit} from './pathway-factory/verify.mjs';
 import {reviewedTESUBusinessSource} from './tesu-business-blocks.mjs';
-import {buildTESUInternationalBusinessOutline,TESU_IB_MODEL,TESU_IB_UNMATCHED_IDS} from './tesu-international-business-2026-12-05.mjs';
+import {buildTESUInternationalBusinessOutline,authorTESUInternationalBusiness,TESU_IB_MODEL,TESU_IB_UNMATCHED_IDS} from './tesu-international-business-2026-12-05.mjs';
+import {tesuBusinessFitReviewId} from './tesu-business-metadata.mjs';
+import {loadProgramManifests,createProgramManifestRegistry,checkProgramManifestBindings} from './pathway-factory/program-manifest.mjs';
 import {checks} from '../content/pathway-kits/tesu/guards.mjs';
 import Planner from '../dist/planner.js';
 import {assessPathwayQuality} from './pathway-quality.mjs';
@@ -71,4 +73,36 @@ test('unmatched requirements cannot claim complete transfer-plan publication',()
  assert.equal(quality.publication.ready,false);assert.equal(quality.research.completeNamedBaseline,false);
  assert.equal(plan.totals.confirmed,0);assert.equal(plan.totals.reported,0);
  assert(plan.rows.filter(r=>TESU_IB_UNMATCHED_IDS.includes(r.requirementId)).every(r=>r.option===null&&r.status==='unresolved'));
+});
+
+test('authoring replays the actual source-bound metadata cohort without accepting a substituted review',async()=>{
+ const paths=['content/factory-manifests/tesu.json','content/pathway-kits/tesu/school.json','content/pathway-kits/tesu/programs/bs-international-business.json'];
+ const before=await Promise.all(paths.map(path=>readFile(root+'/'+path,'utf8')));
+ const a=await buildTESUInternationalBusinessOutline(),b=await buildTESUInternationalBusinessOutline();
+ assert.deepEqual(a.manifestEntry,b.manifestEntry);
+ assert.deepEqual(a.manifestEntry.context.fitReviewIds,['tesu-business-expansion-standard-online-scheduled-20261205']);
+ assert.equal(tesuBusinessFitReviewId('2026-11-26'),'tesu-business-expansion-standard-online-scheduled-20261126');
+ assert.throws(()=>tesuBusinessFitReviewId('2026-02-30'));
+ const registry=await loadProgramManifests(),document=copy(registry.documents.find(document=>document.school.id==='tesu'));
+ assert.deepEqual(document.programs.find(entry=>entry.modelId===TESU_IB_MODEL),a.manifestEntry);
+ await checkProgramManifestBindings(createProgramManifestRegistry([document]));
+ for(const substitute of [[],['tesu-standard-online-undergraduate-scheduled-reviewed-20261205'],['tesu-business-expansion-standard-online-scheduled-20261126']]){
+  const changed=copy(document);changed.programs.find(entry=>entry.modelId===TESU_IB_MODEL).context.fitReviewIds=substitute;
+  await assert.rejects(checkProgramManifestBindings(createProgramManifestRegistry([changed])),/exact fitReviewIds/);
+ }
+ await authorTESUInternationalBusiness({check:true});
+ assert.deepEqual(await Promise.all(paths.map(path=>readFile(root+'/'+path,'utf8'))),before,'Check/replay cannot rewrite an existing school, programme or manifest');
+});
+
+test('public registry normalization cannot synthesize University options for source-required transfer slots',()=>{
+ for(const requirement of model.requirements.filter(row=>row.transferRequired)){
+  const before=JSON.stringify(requirement);
+  assert.equal(universityFallbackAllowed(requirement),false);
+  assert.equal(JSON.stringify(requirement),before);
+  assert.deepEqual(requirement.options,[]);
+  assert.throws(()=>universityFallbackAllowed({...copy(requirement),options:[{id:'invented',provider:'University'}]}),/receiving-university option/);
+  assert.throws(()=>universityFallbackAllowed({...copy(requirement),institutionalOnly:true}),/both transfer-required and university-only/);
+ }
+ for(const requirement of model.requirements.filter(row=>!row.transferRequired))assert.equal(universityFallbackAllowed(requirement),true,'Ordinary reviewed University choices remain available');
+ assert.throws(()=>universityFallbackAllowed({transferRequired:'true',options:[]}),/must be boolean/);
 });

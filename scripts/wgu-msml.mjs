@@ -4,11 +4,15 @@ import {readFile,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {createHash} from 'node:crypto';
 import {root,isMain,slug,stringifyKit,normalizeText} from './pathway-factory/lib.mjs';
+import Estimate from '../dist/plan-estimate-engine.js';
+import {validateProgramRequirementPacket} from './program-requirements-metadata.mjs';
 
 export const REVIEW_PATH='content/pathway-kits/wgu/reviews/msml-2026-12-05.json';
 export const CATALOG_URL='https://www.wgu.edu/content/dam/wgu-65-assets/western-governors/documents/institutional-catalog/2026/catalog-december-2026.pdf';
 export const PROGRAM_URL='https://www.wgu.edu/online-business-degrees/management-leadership-masters-program.html';
 export const POLICY_URL='https://cm.wgu.edu/t5/WGU-Student-Policy-Handbook/2-1-11-Residency-Requirements-and-Credentialing/ta-p/23797';
+export const MSML_RATE_ID='wgu-msml-202007-reviewed-20261205';
+export const MSML_REQUIREMENT_REVIEW_ID='wgu-msml-requirements-20261205';
 export const MSML_PROGRAM=Object.freeze({
   slug:'management-and-leadership-ms',modelId:'curriculum-wgu-catalog-361f89603efa8208',
   routeIds:['wgu-catalog-361f89603efa8208'],
@@ -127,9 +131,68 @@ export function authorMSMLProgram(evidence){
     modelSourceIds:[ledgerId,capstoneId,policyId,pageId],requirements};
 }
 
+/** Exact price binding; institutional application-fee evidence keeps its original review date. */
+export function authorMSMLRates(evidence,existing,feeReview){
+  Estimate.assertRates(existing);
+  const program=authorMSMLProgram(evidence),pricing=program.modelFields.pricing;
+  assert.equal(pricing.tuitionPerTerm,4850);assert.equal(pricing.resourceFeePerTerm,200);
+  assert.equal(feeReview.checkedOn,'2026-11-17');assert.equal(feeReview.pricing.applicationFeeOneTime,65);
+  const feeSource=existing.sources.find(source=>source.id==='wgu-november-catalog');
+  const reviewedCatalog=feeReview.sources.find(source=>source.id==='wgu-current-catalog');
+  assert(feeSource&&reviewedCatalog);assert.equal(feeSource.url,reviewedCatalog.url);assert.equal(feeSource.checkedOn,feeReview.checkedOn);
+  assert.equal(reviewedCatalog.printedPages.pricing,27,'Reuse the existing institutional application-fee review, not another program price');
+  const page=program.sources.find(source=>source.id===pricing.sourceIds[0]);
+  const source={id:page.id,title:page.title,url:page.url,kind:page.kind,checkedOn:page.checked,capture:page.capture,sha256:page.sha256,sourceContentHash:page.sourceContentHash,originalRetrievedAt:page.originalRetrievedAt};
+  const entry={id:MSML_RATE_ID,modelIds:[program.modelId],school:'Western Governors University',modality:'online',creditSystem:'competency-unit',degreeUnits:31,catalogs:['202007'],
+    tuition:{type:'paid-term',termRate:4850,defaultBeforeTerms:4,defaultAfterTerms:4},feesPerTerm:200,oneTimeFees:65,
+    feeBreakdown:[{label:'E-books and resources',amount:200,frequency:'per-term'},{label:'Application fee before any waiver',amount:65,frequency:'one-time'}],
+    pace:{min:1,max:31,defaultMin:8,defaultMax:16},termLabel:'6-month term',termMonths:6,sourceIds:[source.id,feeSource.id],
+    missing:['Application fee waivers, optional supplies and any additional program or testing charges are not assumed.'],
+    notes:['Published MSML tuition and mandatory resources are charged per six-month term. The 8–16 CU default range is a planning assumption, not an enrollment limit or completion promise.','The institutional application fee reuses its November 17 review; no fee-source review date was refreshed.','This profile prices the full 31-CU WGU baseline. It establishes no outside-credit permission, transfer award or university-published 19.5-CU minimum.']};
+  const result=structuredClone(existing);
+  assert(!result.entries.some(old=>old.id!==entry.id&&old.modelIds.includes(program.modelId)),'Another reviewed estimate already owns this exact MSML program');
+  const oldSource=result.sources.find(old=>old.id===source.id);
+  if(oldSource)assert.deepEqual(oldSource,source,'A prior MSML price source may not silently change');else result.sources.push(source);
+  const index=result.entries.findIndex(old=>old.id===entry.id);
+  if(index<0)result.entries.push(entry);else {assert.deepEqual(result.entries[index],entry,'Previously reviewed MSML prices may not silently change');result.entries[index]=entry;}
+  result.checkedOn=[existing.checkedOn,evidence.review.checkedOn].sort().at(-1);
+  Estimate.assertRates(result);return result;
+}
+
+/** Program-specific admission and capstone context, never borrowed MBA assessment claims. */
+export function authorMSMLRequirements(evidence,existing){
+  validateProgramRequirementPacket(existing);
+  const page=normalizeText(evidence.texts.get('program-page')),capstone=normalizeText(evidence.texts.get('capstone-descriptions'));
+  assert(page.includes("bachelor's degree from a recognized, accredited institution.")&&page.includes('you do not need to take the gre or gmat to be admitted to this program.'));
+  assert(capstone.includes('c210 - management and leadership capstone - this course is the culminating assessment of the msml curriculum'));
+  assert(capstone.includes('students synthesize concepts from previously completed coursework'));
+  const definitions=[
+    {id:'wgu-msml-admissions-20261205',role:'program-page',title:'WGU MSML prior-degree and admission-test requirements',quote:'bachelor’s degree from a recognized, accredited institution.\nNOTE: You do not need to take the GRE or GMAT'},
+    {id:'wgu-msml-capstone-20261205',role:'capstone-descriptions',title:'WGU December 2026 catalog: C210 MSML culminating assessment',quote:'This course is the culminating assessment of the MSML curriculum'}
+  ];
+  const sources=definitions.map(({role,...definition})=>{
+    const proof=evidence.review.captures.find(source=>source.role===role),body=evidence.texts.get(role);
+    assert(proof&&hash(body)===proof.sha256,'Requirement context must retain its exact independently reviewed capture');
+    assert(normalizeText(body).includes(normalizeText(definition.quote)));
+    return {...definition,url:proof.url,kind:'university',checkedOn:evidence.review.checkedOn,capture:proof.capture,sha256:proof.sha256,originalRetrievedAt:proof.fetchedAt,...(proof.documentSha256?{documentSha256:proof.documentSha256,pages:proof.pages}:{})};
+  });
+  const review={id:MSML_REQUIREMENT_REVIEW_ID,modelIds:[MSML_PROGRAM.modelId],catalogYear:MSML_PROGRAM.catalog,modality:'online',programBindings:[{modelId:MSML_PROGRAM.modelId,degreeUrl:PROGRAM_URL}],facts:[
+    {id:'wgu-msml-prior-degree-20261205',kind:'admission',scope:'program',type:'prior-degree',label:'Bachelor’s degree required',detail:'Submit transcripts verifying a bachelor’s degree from a recognized, accredited institution. WGU evaluates individual admission.',sourceIds:[sources[0].id],prominent:true},
+    {id:'wgu-msml-no-gre-gmat-20261205',kind:'admission',scope:'program',type:'no-gre-gmat',label:'GRE/GMAT not required for admission',detail:'This MSML program does not require the GRE or GMAT for admission. This entry-test policy does not describe the assessments in its university courses.',sourceIds:[sources[0].id],prominent:true},
+    {id:'wgu-msml-capstone-synthesis-20261205',kind:'assessment',scope:'course',type:'capstone-synthesis',label:'Management and leadership capstone',detail:'C210 is the MSML program’s culminating assessment. Students synthesize concepts from previously completed coursework and demonstrate management and leadership understanding. The catalog description does not set a separate completed-credit threshold or establish how the assessment is monitored.',courseCodes:['C210'],sourceIds:[sources[1].id],prominent:false}
+  ]};
+  const result=structuredClone(existing);
+  assert(!result.reviews.some(old=>old.id!==review.id&&old.modelIds.includes(MSML_PROGRAM.modelId)),'Another requirement review already owns this exact MSML program');
+  for(const source of sources){const old=result.sources.find(old=>old.id===source.id);if(old)assert.deepEqual(old,source,'Previously reviewed MSML requirement evidence may not silently change');else result.sources.push(source);}
+  const old=result.reviews.find(old=>old.id===review.id);if(old)assert.deepEqual(old,review,'Previously reviewed MSML requirements may not silently change');else result.reviews.push(review);
+  validateProgramRequirementPacket(result);return result;
+}
+
 /** Add the curriculum to existing discovery identities without duplicating public routes. */
 export async function buildMSML({check=false}={}){
   const evidence=await loadMSMLEvidence(),program=authorMSMLProgram(evidence),base='content/pathway-kits/wgu/';
+  const ratesPath='content/estimates/plan-estimate-rates.json',rates=authorMSMLRates(evidence,await read(ratesPath),await read('content/curricula/snapshots/wgu/bsmgt-202611-reviewed-university-policy.json'));
+  const requirementsPath='content/discovery/wgu-program-requirements.json',requirements=authorMSMLRequirements(evidence,await read(requirementsPath));
   const school=await read(base+'school.json'),document=school.publish.documents.find(item=>item.path==='content/curricula/wgu-pathway-kit.json');
   assert(document,'Use the existing WGU kit publication document');
   if(!school.programOrder.includes(program.slug))school.programOrder.push(program.slug);
@@ -140,6 +203,10 @@ export async function buildMSML({check=false}={}){
     const text=stringifyKit(value)+'\n';
     if(check)assert.equal(await readFile(resolve(root,path),'utf8'),text,'Regenerate '+path+' from exact MSML evidence');else await writeFile(resolve(root,path),text);
   }
-  return {modelId:program.modelId,routeIds:program.routeIds,catalog:program.catalog,totalCredits:31,requirements:10,universityCredits:31,outsideAwardsCreated:0,check};
+  const rateBytes=JSON.stringify(rates,null,2)+'\n';
+  if(check)assert((await readFile(resolve(root,ratesPath),'utf8'))===rateBytes,'Install the exact MSML reviewed price binding');else await writeFile(resolve(root,ratesPath),rateBytes);
+  const requirementBytes=JSON.stringify(requirements,null,2)+'\n';
+  if(check)assert((await readFile(resolve(root,requirementsPath),'utf8'))===requirementBytes,'Install the exact MSML requirement context');else await writeFile(resolve(root,requirementsPath),requirementBytes);
+  return {modelId:program.modelId,routeIds:program.routeIds,catalog:program.catalog,totalCredits:31,requirements:10,universityCredits:31,outsideAwardsCreated:0,rateEntryId:MSML_RATE_ID,requirementReviewId:MSML_REQUIREMENT_REVIEW_ID,priceSourcesRefreshed:0,check};
 }
 if(isMain(import.meta))console.log(JSON.stringify(await buildMSML({check:process.argv.includes('--check')})));

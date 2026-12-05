@@ -33,7 +33,9 @@ async function verifyCapture(source){
  assert.equal(createHash('sha256').update(body).digest('hex'),source.sha256,source.id+' body hash');
  const binding=packet.reviews.find(review=>review.catalogIdentity?.sourceId===source.id),newEditionIds=['curriculum-tesu-bs-healthcare-management','curriculum-tesu-bs-computer-information-systems'];
  const newIdentity=binding?.modelIds.length===1&&newEditionIds.includes(binding.modelIds[0]);
- assert.equal(metadata.sha256,source.sha256);assert.equal(metadata.url,source.url);assert.equal(source.checkedOn,newIdentity?'2026-11-27':'2026-11-26','Only the two new exact degree identities have November27 reviews');assert.equal(source.kind,'university');
+ const decemberIdentity=binding?.modelIds.length===1&&binding.modelIds[0]==='curriculum-tesu-bs-international-business';
+ if(decemberIdentity)assert.equal(source.id,'tesu-bs-international-business-current-2026-12-05');
+ assert.equal(metadata.sha256,source.sha256);assert.equal(metadata.url,source.url);assert.equal(source.checkedOn,decemberIdentity?'2026-12-05':newIdentity?'2026-11-27':'2026-11-26','Each exact degree retains its own source review cohort');assert.equal(source.kind,'university');
  if(originalSourceIds.has(source.id)||source.id==='tesu-standard-online-structure-20261126'){assert.equal(metadata.status,200);assert.equal(metadata.fetchedAt.slice(0,10),'2026-11-26','The original source and standard-online policy reviews keep their exact retrieval dates');}
  else{assert(packet.reviews.some(review=>review.modelIds.some(id=>businessIds.includes(id))&&review.catalogIdentity?.sourceId===source.id),'Only an exact new business-degree identity can extend the source scope');assert(metadata.fetchedAt.slice(0,10)<=source.checkedOn,'A new identity review preserves the actual retained retrieval date');
   if(metadata.captureFormat==='connected-web-rendered-extract'){assert(source.toolResponseReceipt);assert.deepEqual(source.toolResponseReceipt,metadata.toolResponseReceipt);await validateConnectedWebCapture({...metadata,text:body});}else assert.equal(metadata.status,200);
@@ -68,6 +70,17 @@ test('every TESU contextual fact is source-backed, compact and scoped to the app
   assert.equal(JSON.stringify(model),before,'Discovery never modifies the academic model or source records');
   assert(facts.every(fact=>!['completed','confirmed','credits','earned','profile','privateNote'].some(key=>Object.hasOwn(fact,key))));
  }
+});
+
+test('December5 International Business context binds its own degree evidence without replacing earlier policy reviews',async()=>{
+ const id='curriculum-tesu-bs-international-business',program=kit.programs.find(program=>program.modelId===id),model=compileProgram(kit,program),review=packet.reviews.find(review=>review.modelIds.includes(id));
+ assert.equal(program.review.reviewedOn,'2026-12-05');assert.equal(model.catalogIdentity.checkedOn,'2026-12-05');assert.equal(model.catalog,label);assert.equal(model.totalCredits,120);
+ assert.deepEqual(review.modelIds,[id]);assert.equal(review.catalogIdentity.sourceId,'tesu-bs-international-business-current-2026-12-05');assert.equal(review.catalogIdentity.checkedOn,'2026-12-05');
+ const source=packet.sources.find(source=>source.id===review.catalogIdentity.sourceId);assert.equal(source.sha256,model.catalogIdentity.sourceSha256);await verifyCapture(source);
+ const facts=assembleProgramRequirements(model,[packet]);assert.equal(facts.length,3);assert(facts.every(fact=>fact.scope==='school-policy'&&!fact.prominent));
+ assert(facts.every(fact=>fact.sources.every(source=>source.checkedOn==='2026-11-26')),'Shared school-policy review dates are not refreshed by a new degree identity');
+ assert.deepEqual(assembleProgramRequirements({...clone(model),catalogIdentity:{...model.catalogIdentity,checkedOn:'2026-11-27'}},[packet]),[]);
+ assert.equal(model.requirements.filter(row=>row.transferRequired).reduce((sum,row)=>sum+row.credits,0),12);
 });
 
 test('current-catalog context fails closed for mismatched edition, delivery, source body identity or exact degree binding',()=>{

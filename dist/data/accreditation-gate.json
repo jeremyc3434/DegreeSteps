@@ -19,8 +19,8 @@
   "sha256": "feaa0181849767c87d6221e3010693c6e93ed916025eb49ec43a3cd35cf63e52"
  },
  "summary": {
-  "shownSchools": 135,
-  "passing": 135,
+  "shownSchools": 138,
+  "passing": 138,
   "failing": 0,
   "rankingsHidden": 12
  },
@@ -822,6 +822,27 @@
    "checkedOn": "2026-11-30"
   },
   {
+   "name": "Eastern Kentucky University",
+   "unitId": 156620,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "homeschool-directory"
+   ],
+   "accreditors": [
+    {
+     "code": "SACSCOC",
+     "name": "Southern Association of Colleges and Schools Commission on Colleges",
+     "status": "reported-active",
+     "since": "1928-01-01",
+     "nextReview": "2027-12-01",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/117520"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/117520",
+   "checkedOn": "2026-11-30"
+  },
+  {
    "name": "Embry-Riddle Aeronautical University-Worldwide",
    "unitId": 426314,
    "identityBasis": "exact-ipeds-name",
@@ -905,6 +926,27 @@
    ],
    "sourceId": "usdoe-dapip-2026-11-30",
    "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/121062",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "name": "Flathead Valley Community College",
+   "unitId": 180197,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "homeschool-directory"
+   ],
+   "accreditors": [
+    {
+     "code": "NWCCU",
+     "name": "Northwest Commission on Colleges and Universities",
+     "status": "reported-active",
+     "since": "1970-06-01",
+     "nextReview": "2027-04-01",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/126553"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/126553",
    "checkedOn": "2026-11-30"
   },
   {
@@ -2777,6 +2819,27 @@
    "checkedOn": "2026-11-30"
   },
   {
+   "name": "Vincennes University",
+   "unitId": 152637,
+   "identityBasis": "exact-ipeds-name",
+   "surfaces": [
+    "homeschool-directory"
+   ],
+   "accreditors": [
+    {
+     "code": "HLC",
+     "name": "Higher Learning Commission",
+     "status": "reported-active",
+     "since": "1958-01-01",
+     "nextReview": "2029-08-31",
+     "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/115667"
+    }
+   ],
+   "sourceId": "usdoe-dapip-2026-11-30",
+   "sourceUrl": "https://ope.ed.gov/dapip/#/institution-profile/115667",
+   "checkedOn": "2026-11-30"
+  },
+  {
    "name": "Walden University",
    "unitId": 125231,
    "identityBasis": "exact-ipeds-name",
@@ -2872,6 +2935,7 @@
    "unitId": 131113,
    "identityBasis": "exact-ipeds-name",
    "surfaces": [
+    "homeschool-directory",
     "rankings"
    ],
    "accreditors": [

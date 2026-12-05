@@ -23,6 +23,12 @@ const idFor=program=>program.modelId||program.id;
 const targetFor=id=>{const target=TESU_BUSINESS_METADATA_TARGETS.find(target=>target.modelId===id);assert(target,'Only manifest-listed separately authored business models are in this metadata scope');return target;};
 const paths={fit:'content/discovery/program-fit-reviews.json',requirements:'content/discovery/tesu-program-requirements.json',rates:'content/estimates/plan-estimate-rates.json'};
 
+/** The authoring manifest and metadata writer must bind the same exact cohort. */
+export function tesuBusinessFitReviewId(reviewedOn){
+ assert(date(reviewedOn),'A fit-review cohort needs its exact valid review date');
+ return 'tesu-business-expansion-standard-online-scheduled-'+reviewedOn.replaceAll('-','');
+}
+
 export async function loadTESUBusinessPriceBasis(rates){
  rates??=await read(paths.rates);
  Estimate.assertRates(rates);const entry=rates.entries.find(entry=>entry.id==='tesu-standard-out-of-state-2026');assert(entry);
@@ -83,7 +89,7 @@ export async function buildTESUBusinessMetadata({models,fitReviews,requirements,
  }
  for(const reviewedOn of [...new Set(TESU_BUSINESS_METADATA_TARGETS.map(target=>target.reviewedOn))]){
   const targets=TESU_BUSINESS_METADATA_TARGETS.filter(target=>target.reviewedOn===reviewedOn),suffix=reviewedOn.replaceAll('-','');
-  const fit={...copy(template),id:'tesu-business-expansion-standard-online-scheduled-'+suffix,modelIds:targets.map(target=>target.modelId),programBindings:targets.map(target=>({modelId:target.modelId,degreeUrl:resolutions.find(resolution=>resolution.target.modelId===target.modelId).source.url})),notes:[...template.notes,'Exact e-Pack or alternative-format selections retain their own course-specific evidence; this school-wide standard-online classification does not replace it.']};
+  const fit={...copy(template),id:tesuBusinessFitReviewId(reviewedOn),modelIds:targets.map(target=>target.modelId),programBindings:targets.map(target=>({modelId:target.modelId,degreeUrl:resolutions.find(resolution=>resolution.target.modelId===target.modelId).source.url})),notes:[...template.notes,'Exact e-Pack or alternative-format selections retain their own course-specific evidence; this school-wide standard-online classification does not replace it.']};
   const priorFit=nextFit.reviews.findIndex(review=>review.id===fit.id);if(priorFit<0)nextFit.reviews.push(fit);else assert.deepEqual(nextFit.reviews[priorFit],fit,'Previously scoped fit facts remain unchanged');
   const rate=buildTESUBusinessRateProfile(basis,{targets,rateId:'tesu-standard-business-expansion-'+suffix});
   assert(nextRates.entries.filter(entry=>entry.id!==rate.id).every(entry=>!entry.modelIds.some(id=>rate.modelIds.includes(id))),'New exact price bindings cannot overlap another estimate profile');

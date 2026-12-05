@@ -1,5 +1,6 @@
 /** Shared helpers for the Pathway Factory kit format. No network, no clock reads except where a caller passes one. */
 import {readFile,writeFile,readdir,mkdir,stat} from 'node:fs/promises';
+import assert from 'node:assert/strict';
 import {resolve,dirname,join} from 'node:path';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
@@ -257,6 +258,15 @@ export function institutionChoicesFor(kit,program,requirement,{credits=requireme
  * factory requirements retain an explicitly resolved named institutional choice
  * from their canonical ledger; the registry passes its original selection flag
  * before resetting bucket allocations. Neither path accepts a placeholder. */
+/** A source-required transfer slot can never acquire a receiving-school fallback. */
+export function universityFallbackAllowed(requirement){
+  assert(requirement.transferRequired===undefined||typeof requirement.transferRequired==='boolean','A transfer-required restriction must be boolean');
+  if(requirement.transferRequired!==true)return true;
+  assert(requirement.institutionalOnly!==true,'A requirement cannot be both transfer-required and university-only');
+  assert(!list(requirement.options).some(option=>option.provider==='University'),'A transfer-required requirement cannot contain a receiving-university option');
+  return false;
+}
+
 export function reviewedInstitutionFallback(requirement,units,{originalSelectionRequired}={}){
   const reviewed=requirement.allocationSlot===true?requirement.namedInstitutionChoicesReviewed===true:originalSelectionRequired===false;
   return reviewed&&!requirement.researchGap&&list(requirement.options).some(option=>option.provider==='University'&&courseCodeKey(option.code)&&String(option.title||'').trim()&&option.creditOrigin==='institutional'&&option.evidence==='published'&&option.selectionRequired!==true&&Number.isFinite(option.credits)&&option.credits===requirement.credits&&option.creditSystem===units&&list(option.sourceIds).length>0&&(!requirement.upper&&!requirement.upperOnly||option.upper===true));

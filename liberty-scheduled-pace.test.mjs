@@ -30,7 +30,8 @@ const libertyReviews=review.reviews.filter(record=>record.id.startsWith('liberty
 const tesuExpected=['curriculum-tesu-ba-english','curriculum-tesu-ba-liberal-studies','curriculum-tesu-ba-psychology','curriculum-tesu-bsba-accounting','curriculum-tesu-bsba-finance'].sort();
 const tesuBusinessExpected=['curriculum-tesu-bsba-human-resources-organizational-management','curriculum-tesu-bsba-marketing','curriculum-tesu-bs-general-management'].sort();
 const tesuAdditionalExpected=['curriculum-tesu-bs-computer-information-systems','curriculum-tesu-bs-healthcare-management'].sort();
-const tesuGroups=new Map([['tesu-standard-online-undergraduate-scheduled-reviewed-20261126',tesuExpected],['tesu-business-expansion-standard-online-scheduled-20261126',tesuBusinessExpected],['tesu-business-expansion-standard-online-scheduled-20261127',tesuAdditionalExpected]]);
+const tesuDecemberExpected=['curriculum-tesu-bs-international-business'];
+const tesuGroups=new Map([['tesu-standard-online-undergraduate-scheduled-reviewed-20261126',tesuExpected],['tesu-business-expansion-standard-online-scheduled-20261126',tesuBusinessExpected],['tesu-business-expansion-standard-online-scheduled-20261127',tesuAdditionalExpected],['tesu-business-expansion-standard-online-scheduled-20261205',tesuDecemberExpected]]);
 
 test('scheduled-course discovery evidence stays bound to the exact reviewed Liberty degree editions',async()=>{
  assert.equal(review.schemaVersion,1);
@@ -76,11 +77,13 @@ test('pace review citations are primary, dated, brief, and do not invent raw cap
 
 test('TESU standard scheduled coursework has its own exact program bindings and retained university evidence',async()=>{
  const records=review.reviews.filter(record=>record.id.startsWith('tesu-'));
- assert.deepEqual(records.map(record=>record.id).sort(),[...tesuGroups.keys()].sort(),'The original five, separately sourced three, and November27 two keep independently scoped reviews');
- const original=records.find(record=>record.id==='tesu-standard-online-undergraduate-scheduled-reviewed-20261126'),business=records.find(record=>record.id==='tesu-business-expansion-standard-online-scheduled-20261126'),additional=records.find(record=>record.id==='tesu-business-expansion-standard-online-scheduled-20261127');
+ assert.deepEqual(records.map(record=>record.id).sort(),[...tesuGroups.keys()].sort(),'The original five, separately sourced three, November 27 two and December 5 single degree keep independently scoped reviews');
+ const original=records.find(record=>record.id==='tesu-standard-online-undergraduate-scheduled-reviewed-20261126'),business=records.find(record=>record.id==='tesu-business-expansion-standard-online-scheduled-20261126'),additional=records.find(record=>record.id==='tesu-business-expansion-standard-online-scheduled-20261127'),december=records.find(record=>record.id==='tesu-business-expansion-standard-online-scheduled-20261205');
  assert.deepEqual(business.source,original.source);assert.deepEqual(business.supportingSources,original.supportingSources);assert(original.notes.every(note=>business.notes.includes(note)),'Reusing school policy keeps every original pacing qualification');
  assert.deepEqual(additional.source,original.source);assert.deepEqual(additional.supportingSources,original.supportingSources);assert(original.notes.every(note=>additional.notes.includes(note)),'New degree bindings retain the exact policy captures and all pacing qualifications without retimestamping them');
+ assert.deepEqual(december.source,original.source);assert.deepEqual(december.supportingSources,original.supportingSources);assert(original.notes.every(note=>december.notes.includes(note)),'The December 5 cohort reuses November 26 pacing evidence without claiming a new policy retrieval');
  const manifest=await read('./content/factory-manifests/tesu.json'),placementReview=await read('./content/pathway-kits/tesu/course-placements-review-2026-11-27.json');assert.deepEqual(placementReview.models.map(model=>model.modelId).sort(),tesuAdditionalExpected);assert.equal(placementReview.checkedOn,'2026-11-27');
+ const decemberPlacementReview=await read('./content/pathway-kits/tesu/course-placements-review-2026-12-05.json');assert.deepEqual(decemberPlacementReview.models.map(model=>model.modelId),tesuDecemberExpected);assert.equal(decemberPlacementReview.checkedOn,'2026-12-05');
  const published=new Set(publication.plans.map(plan=>plan.modelId));
  for(const record of records){
  assert.deepEqual([...record.modelIds].sort(),tesuGroups.get(record.id));
@@ -88,12 +91,22 @@ test('TESU standard scheduled coursework has its own exact program bindings and 
  assert.deepEqual(record.programBindings.map(binding=>binding.modelId),record.modelIds);
  for(const binding of record.programBindings){
   if(binding.modelId==='curriculum-tesu-bsba-marketing')assert(!published.has(binding.modelId),'A genuine scheduled-course classification does not publish the held Marketing plan');
+  else if(binding.modelId==='curriculum-tesu-bs-international-business')assert(!published.has(binding.modelId),'The exact December 5 scheduled-course review does not publish an International Business plan with unresolved transfer-required choices');
   else assert(published.has(binding.modelId),binding.modelId+' remains a published scheduled plan');
   const entry=registry.models.find(entry=>entry.id===binding.modelId);assert(entry);
   const payload=await read('./dist/'+entry.path),model=(payload.models||[payload]).find(model=>model.id===binding.modelId);
   assert.equal(model.school,'Thomas Edison State University');assert.equal(model.level,'bachelor');assert.equal(model.format,'Online');
   assert.equal(model.catalog,record.catalogYear);assert.equal(binding.degreeUrl,model.catalogIdentity.sourceUrl);assert(model.sources.some(source=>source.url===binding.degreeUrl));
   if(record===additional){const entry=manifest.programs.find(entry=>entry.modelId===binding.modelId);assert(entry);assert.equal(entry.authoringReview.reviewedOn,'2026-11-27');assert.equal(model.catalogIdentity.checkedOn,'2026-11-27');assert.deepEqual(model.catalogIdentity,entry.sourceRefs.degree);const body=await readFile(new URL(entry.sourceRefs.degree.capture,import.meta.url),'utf8');assert.equal(createHash('sha256').update(body).digest('hex'),model.catalogIdentity.sourceSha256);}
+  if(record===december){
+   const authored=manifest.programs.find(entry=>entry.modelId===binding.modelId);assert(authored);
+   assert.equal(authored.authoringReview.reviewedOn,'2026-12-05');assert.equal(model.catalogIdentity.checkedOn,'2026-12-05');assert.deepEqual(model.catalogIdentity,authored.sourceRefs.degree);
+   assert.equal(model.catalogIdentity.sourceId,'tesu-bs-international-business-current-2026-12-05');assert.equal(model.catalogIdentity.sourceUrl,binding.degreeUrl);
+   const source=model.sources.find(source=>source.id===model.catalogIdentity.sourceId);assert(source);assert.equal(source.checked,'2026-12-05');assert.equal(source.url,binding.degreeUrl);
+   const body=await readFile(new URL(authored.sourceRefs.degree.capture,import.meta.url),'utf8');assert.equal(createHash('sha256').update(body).digest('hex'),model.catalogIdentity.sourceSha256);
+   const facts=buildProgramFit({model,reviews:{...review,reviews:[record]}});assert.equal(facts.selfPaced,false);assert.equal(facts.sources.learning.checkedOn,'2026-11-26');assert.equal(facts.sources.learning.url,original.source.url);assert.deepEqual(facts.sources.learning.sourceIds,[original.source.id]);
+   assert.equal(model.completeExecutablePathway,false,'Pacing evidence does not resolve unmatched required transfer choices');
+  }
   assert.equal(buildProgramFit({model,reviews:{...review,reviews:[record]}}).learningReviewId,record.id);
   for(const other of records.filter(candidate=>candidate.id!==record.id))assert.equal(buildProgramFit({model,reviews:{...review,reviews:[other]}}).learningReviewId,undefined,'Shared policy reviews never create a degree/model cross-product');
   for(const patch of[{catalog:'Unreviewed future TESU catalog'},{format:'Residential'},{id:'tesu-general-management'}])assert.equal(buildProgramFit({model:{...model,...patch},reviews:{...review,reviews:[record]}}).learningReviewId,undefined,'The exact edition, model and online scope remain mandatory');

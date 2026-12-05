@@ -2,7 +2,8 @@
  * Regional accreditation gate (2026-12-01).
  *
  * Every school DegreeSteps shows (Rankings, plans, the program directory, school
- * pages, cost comparisons, campus facts, plan starters and doctoral programs)
+ * pages, cost comparisons, campus facts, plan starters, doctoral programs and
+ * homeschool options with a declared institutional identity)
  * must resolve to exactly one IPEDS institution whose DAPIP record reports an
  * active institutional accreditation from a regional accreditor: ACCJC, HLC,
  * MSCHE, NECHE, NWCCU, SACSCOC or WSCUC. National-only accreditation (for
@@ -37,6 +38,16 @@ export function shownSchools(){
   for(const p of list(read('dist/data/pathways.json').pathways))if(p.routeType!=='career-guide')add(p.school,'school-pages');
   for(const e of list(read('dist/data/cost-comparisons.json').entries))add(e.school||e.schoolName,'cost-comparisons');
   const doctoral=read('content/doctorates/doctoral-programs.json',true);for(const p of list(doctoral?.programs))add(p.school,'doctoral-programs');
+  // State headings can describe a system or funding program. Use only an
+  // explicitly reviewed college identity, never a guessed heading-to-school join.
+  const homeschoolDirectory=path.join(root,'content/homeschool-states');
+  for(const file of fs.readdirSync(homeschoolDirectory).filter(file=>file.endsWith('.json')).sort()){
+    for(const state of list(read('content/homeschool-states/'+file))){
+      for(const option of [state,...(state.alternative?[state.alternative]:[]),...list(state.additionalOptions)]){
+        if(option.institutionName)add(option.institutionName,'homeschool-directory');
+      }
+    }
+  }
   return [...surfaces].map(([name,set])=>({name,surfaces:[...set].sort()})).sort((a,b)=>a.name.localeCompare(b.name));
 }
 

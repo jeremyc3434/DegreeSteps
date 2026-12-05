@@ -1,21 +1,21 @@
 {
   "schemaRevision": "research-priorities-v1",
-  "revision": "research-priorities-v1:9be0cd6fc9ae035c4cb0d5b3d891bf54c00ffc497b5ce395ab5f7c53d4988fb5",
+  "revision": "research-priorities-v1:aef07428777a029d4d2d8f86850dad748b81ed0ad1b682b26de7e294ffd8d5a4",
   "asOf": "2026-12-05",
   "inputFingerprints": {
     "inventory": "5641a61bc3ad2f827256cb7c64f05d9e91e5d46720938a1033ab2eb1800c60b4",
-    "models": "1fe0813bf1b2348f006febe82776afbc5c52d7c3cf86c63b28ae73dc1a3490ca",
+    "models": "140e6518d176976e481c5c1dacb3457427adc679e965baaccb239dac5ebe50ab",
     "pathways": "35a06b9bdbde8accc95b880bd8a8c0e80e9ff68cbca594cd32265183e4563e19",
     "programCatalog": "85ee4459fcf96c73e6ac8f900e9aa0dba8e80b89150b8d9811fdf12577d38d9a",
-    "providerCoverage": "34b646587a18627935026c360c1ee4ab83418ff9f105535879fdc41bbe990ccc",
+    "providerCoverage": "e5a83e13115b7324bb9c10812ebc1ff27e8ce2e56a9d498a3fb197a316b78f06",
     "providerDiscovery": "3071f4db1055a48686b22f38dc16872f870026bb93941c5f8486214298eda90c",
-    "quality": "ba0d86e51cbfad77eaa3e3c10fd0e2021aba52f0273e1f54f17552f81bc45808",
+    "quality": "16aa87c147d048134022d5da24a4910dc841be388d708e00dc13191a4d389975",
     "registry": "07b23f28a06783df9e4fc52c5a71f8fba304ed03fa38a06edeecec5da0fb0faa",
     "schoolInsights": "1b4e21c44351385bdde9fdc006f6b17124190cf3387370a06a62a49c56f62ae3",
     "tesuExamReview": "5d9b52d81bbe4375dc9d1ad7acd2e8d1c00bf62e59b79bd4a303cbaf2505fb0e",
     "umpiPrimaryReview": "c2345e5b07e6db37f4876b2c17180e9a220aff6676f31b5dbebc99c2baaf184c"
   },
-  "academicRegistryRevision": "academic-v1:429a64ef4546b9a23ec0457f8a8daa3700b09e94623a513faca96f8350e3d508",
+  "academicRegistryRevision": "academic-v1:aac7b5a2129b25e3ff17c17be99f33fb535fdc3310b349551996e59ddc43ebb7",
   "scope": "Cross-school research prioritization from the existing directory, exact model registry, recorded publication checks and sourced policy channels. This static backlog does not publish a degree map, grant student credit, establish popularity or start a research job.",
   "summary": {
     "schools": 31,
@@ -34463,7 +34463,9 @@
         "baseline-course-choices",
         "incomplete-ledger",
         "validation-group_upper",
-        "validation-selection_required"
+        "validation-selection_required",
+        "validation-total_credits",
+        "validation-unfilled_requirement"
       ],
       "programPolicy": {
         "scope": "Exact degree model only; not a school-wide acceptance claim.",
@@ -34583,7 +34585,7 @@
         },
         {
           "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: academic-feasibility, acceleration-not-established, baseline-course-choices, incomplete-ledger, validation-group_upper, validation-selection_required.",
+          "label": "Resolve this model’s recorded publication findings: academic-feasibility, acceleration-not-established, baseline-course-choices, incomplete-ledger, validation-group_upper, validation-selection_required, validation-total_credits, validation-unfilled_requirement.",
           "kind": "resolve-model-findings"
         }
       ],
@@ -120656,8 +120658,8 @@
   },
   "providerCoverage": {
     "schemaRevision": "provider-coverage-v1",
-    "revision": "provider-coverage-v1:de1ca23f553b4e39486b8768c239e54446a7413dc3859ec5b6d5eae688015ec1",
-    "registryRevision": "academic-v1:429a64ef4546b9a23ec0457f8a8daa3700b09e94623a513faca96f8350e3d508",
+    "revision": "provider-coverage-v1:4cbe840bb7bf87a68138dbe55c298ee32ca5c514d517ab91e2dbd2534999cd48",
+    "registryRevision": "academic-v1:aac7b5a2129b25e3ff17c17be99f33fb535fdc3310b349551996e59ddc43ebb7",
     "asOf": "2026-12-05",
     "privateStudentRecordsIncluded": false,
     "runtimeAiCalls": 0,
@@ -122006,10 +122008,10 @@
     "inputFingerprints": {
       "directory": "68161b402b30ad976be3d1b4123e1a892757d9cf8d2b63ca40ac95fae0451f09",
       "courseCatalogs": "94e05b0a681767650efa39fae478eaf825b38e5c4cf360ea2f3a95959ea9fb56",
-      "models": "53271d6a4c2f9b75c630be64348694f6fa499b13e09a962d122979eab33eb701",
-      "publication": "8431bc7b723bcf05a829b4d6647df7042361ea89e07e8b017d2c781f054de1ba",
-      "baselines": "d360632f9aab7837152a741238015d0819546c86a9524b16d338ea9c27074209",
-      "rates": "a2524bb6e599d8f3e625bd545a301cebc2a92763a6de5afeaab8d57ded1f56fe",
+      "models": "a879b54d410bfd8bedeb4e36d15e6a7e7ce355d18a527ebe2a9cfaa91fd2acfb",
+      "publication": "691131e19d7f4f394332e5dbd6f83dbdf7bd83d2e20b2bd7535181d8fd734c44",
+      "baselines": "3d13b64b0dd146529e35c1fbaa00273521d531cc9d731dd3811d33a8f02bdd20",
+      "rates": "3474b5307f52a2ddaade3872f3e4716644c7008f0260b754d3d7872697bfef0d",
       "assessment": "ac14cdc8e258aee79b3a9caca92b79109590e8ac81283dc9cf5646bc4d6995c6"
     }
   }

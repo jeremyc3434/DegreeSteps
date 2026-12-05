@@ -31,6 +31,10 @@ function validateOption(option, state) {
   assert(typeof option.summary === 'string' && option.summary.trim(), 'Missing program summary for ' + state);
   assert(validLink(option.action) && validLink(option.source), 'Missing official HTTPS program or source link for ' + state);
   if (option.otherSource) assert(validLink(option.otherSource), 'Invalid additional source for ' + state);
+  if (option.institutionName !== undefined) {
+    assert(typeof option.institutionName === 'string' && option.institutionName.trim(), 'Missing exact college identity for ' + state);
+    assert(/^\d{4}-\d{2}-\d{2}$/.test(option.reviewedOn), 'Missing college option review date for ' + state);
+  }
 }
 
 export async function loadHomeschoolStateOptions() {

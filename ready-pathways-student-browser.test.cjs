@@ -251,14 +251,24 @@ async function test(name, fn) {
       const state=seed();state.journey.planReviewed=true;state.journey.schoolContacted=true;
       const {page}=await open('plan.html',width,{state});await ready(page);
       const panel=page.getByRole('region',{name:'Your next action'});
-      await panel.waitFor();assert((await panel.locator('h2').innerText()).trim().length>3);
-      const link=panel.locator('a.button.primary');assert(await link.isVisible());
+      await panel.waitFor();assert.equal(await panel.getAttribute('data-next-action'),'enrollment');
+      assert.equal(await panel.locator('h2').innerText(),'Are you currently enrolled at '+initialRoute.school+'?');
+      assert.equal(await panel.getByRole('button',{name:'Yes, I’m enrolled there',exact:true}).isVisible(),true);
+      const notEnrolled=panel.getByRole('button',{name:'No, not yet',exact:true});assert.equal(await notEnrolled.isVisible(),true);
+      assert.equal(await panel.locator('a.button.primary').count(),0,'An unanswered enrollment question offers explicit answers rather than a misleading destination.');
+      const beforeAnswer=await current(page);await fits(page,'Enrollment question');await notEnrolled.click();
+      const link=panel.locator('a.button.primary');await link.waitFor({state:'visible'});
+      assert.notEqual(await panel.getAttribute('data-next-action'),'enrollment');
+      const answered=await current(page);assert.equal(await page.evaluate(({state,school})=>DegreePlanHome.enrollmentAt(state,{program:{school}}),{state:answered,school:initialRoute.school}),false);
+      assert.equal(answered.selectedPathwayId,beforeAnswer.selectedPathwayId);assert.deepEqual(answered.profile,beforeAnswer.profile);assert.deepEqual(answered.learning,beforeAnswer.learning);assert.deepEqual(answered.sheet.notes,beforeAnswer.sheet.notes);
+      assert.equal(await link.evaluate(node=>node===document.activeElement),true,'Answering enrollment moves focus to the actual next action.');
+      assert((await panel.locator('h2').innerText()).trim().length>3);
       const href=await link.getAttribute('href');assert(href&&!/^\s*(?:javascript:|#\s*$)/i.test(href));
+      const target=new URL(href,BASE);assert.equal(target.origin,ORIGIN,'The next course or prerequisite has an in-app destination.');
       const reveal=panel.locator('[data-action="show-next-course"]');
       if(await reveal.count()){
         await reveal.click();const row=page.locator('tr[data-next-course="true"]');await row.waitFor();assert(await row.isVisible());assert(await row.evaluate(n=>n===document.activeElement||n.contains(document.activeElement)),'Revealed course gets focus.');
       }else{
-        const target=new URL(href,BASE);assert.equal(target.origin,ORIGIN,'A prerequisite task has an in-app destination.');
         await link.click();await page.waitForLoadState('domcontentloaded');assert((await page.locator('main').innerText()).trim().length>0);
       }
       await fits(page,'First action');await screenshot(page,'next-action-'+width);

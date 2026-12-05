@@ -1,5 +1,5 @@
 import test from 'node:test';
-import {assertTESUExpandedPlacementInventory} from './test-support/tesu-placement-inventory.mjs';
+import {assertTESUCurrentPlacementInventory} from './test-support/tesu-placement-inventory.mjs';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
@@ -32,9 +32,9 @@ test('receiving awards preserve independent original quantities, including1to3,3
  assert(careerPlacements>10);
 });
 
-test('all1297 historical and202 new placements retain the original996 and pass their own dated source and selected-period predicates',async()=>{
- const kit=await loadKit(root+'/content/pathway-kits/tesu'),doc=compileKit(kit).doc,cohorts=assertTESUExpandedPlacementInventory(doc.models);
- for(const [models,asOf,expected]of [[cohorts.historical,'2026-11-26',1297],[cohorts.additions,'2026-11-27',202]]){let count=0;for(const m of models)for(const r of m.requirements)for(const o of r.options)if(o.courseEligibilityResolution){count++;assert.equal(hasReviewedCourseEligibility(m,r,o,{asOf}),true,m.id+'/'+r.id+'/'+o.code);}assert.equal(count,expected);}
+test('1297 historical, 202 November 27 and 103 December 5 placements retain the original996 and pass separately dated source predicates',async()=>{
+ const kit=await loadKit(root+'/content/pathway-kits/tesu'),doc=compileKit(kit).doc,cohorts=assertTESUCurrentPlacementInventory(doc.models);
+ for(const [models,asOf,expected]of [[cohorts.historical,'2026-11-26',1297],[cohorts.additions,'2026-11-27',202],[cohorts.december,'2026-12-05',103]]){let count=0;for(const m of models)for(const r of m.requirements)for(const o of r.options)if(o.courseEligibilityResolution){count++;assert.equal(hasReviewedCourseEligibility(m,r,o,{asOf}),true,m.id+'/'+r.id+'/'+o.code);}assert.equal(count,expected);}
 });
 
 test('additional receiving-award authoring is idempotent and check mode does not rewrite any source or claim',async()=>{

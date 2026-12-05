@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {createRequire} from 'node:module';
 import {createHash} from 'node:crypto';
-import {MSML_PROGRAM,REVIEW_PATH,PROGRAM_URL,parseMSMLCatalog,loadMSMLEvidence,authorMSMLProgram,buildMSML} from './scripts/wgu-msml.mjs';
+import {MSML_PROGRAM,MSML_RATE_ID,MSML_REQUIREMENT_REVIEW_ID,REVIEW_PATH,PROGRAM_URL,parseMSMLCatalog,loadMSMLEvidence,authorMSMLProgram,buildMSML} from './scripts/wgu-msml.mjs';
 import {loadKit,normalizeText} from './scripts/pathway-factory/lib.mjs';
 import {compileProgram,compileKit,runGuards} from './scripts/pathway-factory/compile.mjs';
 import {verifyKit} from './scripts/pathway-factory/verify.mjs';
@@ -117,7 +117,7 @@ test('MSML academic guards reject transfer leakage, altered ledgers, omitted fee
 test('source authoring is reproducible and preserves the original MBA parser and guards',async()=>{
  const program=authorMSMLProgram(evidence),written=await read('content/pathway-kits/wgu/programs/management-and-leadership-ms.json');
  assert.deepEqual(program,written);
- assert.deepEqual(await buildMSML({check:true}),{modelId:MSML_PROGRAM.modelId,routeIds:MSML_PROGRAM.routeIds,catalog:'202007',totalCredits:31,requirements:10,universityCredits:31,outsideAwardsCreated:0,check:true});
+ assert.deepEqual(await buildMSML({check:true}),{modelId:MSML_PROGRAM.modelId,routeIds:MSML_PROGRAM.routeIds,catalog:'202007',totalCredits:31,requirements:10,universityCredits:31,outsideAwardsCreated:0,rateEntryId:MSML_RATE_ID,requirementReviewId:MSML_REQUIREMENT_REVIEW_ID,priceSourcesRefreshed:0,check:true});
  const mba=await loadMBAFamilyEvidence();
  assert.deepEqual(parseMBACatalog(mba.texts.get('catalog')).map(item=>[item.code,item.catalog,item.rows.length,item.total]),[['MBA','201404',11,34],['MBAITM','201408',11,35],['MBAHA','202507',11,36]]);
  const kit=await loadKit('content/pathway-kits/wgu'),result=await verifyKit(kit,{asOf:'2026-12-05'});assert.deepEqual(result.errors,[]);
