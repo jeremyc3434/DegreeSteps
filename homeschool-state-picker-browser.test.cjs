@@ -1,12 +1,22 @@
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
 const { mountOfflineSite } = require('./test-support/offline-site.cjs');
+const { collegeTranscriptPrograms } = require('./content/high-school-dual-enrollment.json');
 
 const origin = 'http://127.0.0.1:8133';
 const hub = '/homeschool/';
-const onlinePrograms = '/high-school/dual-enrollment/#homeschool-online-programs';
 const guide = '/high-school/homeschool-dual-enrollment/';
 const storageKey = 'degreesteps-homeschool-state';
+const homeschoolPrograms = collegeTranscriptPrograms.filter(program => program.homeschool);
+const nationwidePrograms = homeschoolPrograms.filter(program => program.homeschool.nationwideSource);
+const nationwideProgramNames = nationwidePrograms.map(program => program.name);
+
+function programLinks(options) {
+  return options.evaluateAll(cards => cards.map(card => ({
+    name: card.querySelector('h3').textContent,
+    links: Array.from(card.querySelectorAll('a'), link => link.href)
+  })));
+}
 
 (async () => {
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || '/usr/bin/chromium', args: ['--no-sandbox'] });
@@ -28,14 +38,19 @@ const storageKey = 'degreesteps-homeschool-state';
       options.map(option => ({ code: option.value, name: option.textContent }))
     );
     assert.equal(new Set(stateOptions.map(option => option.code)).size, 50);
+    assert(nationwideProgramNames.length >= 4);
+    const nationwide = page.getByRole('region', { name: 'Online programs available in all 50 states' });
+    assert(await nationwide.isVisible());
+    assert.deepEqual(await nationwide.locator('li a').allTextContents(), nationwideProgramNames);
 
     for (const { code, name } of stateOptions) {
       await statePicker.selectOption(code);
       assert.equal(await page.locator('#hs-state-result-title').textContent(), 'Where to start in ' + name);
-      const selected = page.locator('#hs-state-result-options .hs-state-option').first();
-      const evidence = page.locator(`[data-hs-state="${code}"] .hs-state-option`).first();
-      assert.equal(await selected.textContent(), await evidence.textContent(), code);
-      assert.match(await selected.getByRole('link').first().getAttribute('href'), /^https:\/\//, code);
+      const selected = await programLinks(page.locator('#hs-state-result-options .hs-state-option'));
+      const evidence = await programLinks(page.locator(`[data-hs-state="${code}"] .hs-state-option`));
+      assert.deepEqual(selected, evidence, code);
+      assert(selected.length >= (code === 'MI' ? 3 : 2), code);
+      assert(selected.every(option => option.links[0]?.startsWith('https://')), code);
     }
 
     await statePicker.selectOption('OH');
@@ -63,8 +78,10 @@ const storageKey = 'degreesteps-homeschool-state';
     await statePicker.selectOption('NC');
     const hubState = page.locator('#hs-state-result');
     assert.match(await hubState.innerText(), /Career and College Promise/);
+    assert.match(await hubState.innerText(), /Wake Tech/);
+    assert.deepEqual(await nationwide.locator('li a').allTextContents(), nationwideProgramNames);
     assert.equal(await hubState.getByRole('link', { name: 'Read our North Carolina application guide' }).getAttribute('href'), guide + 'north-carolina/');
-    const findStep = page.getByRole('checkbox', { name: 'Start with your state’s option' });
+    const findStep = page.getByRole('checkbox', { name: 'Compare your state’s options' });
     await findStep.check();
     assert.equal(await page.locator('[data-hs-progress]:visible').textContent(), '1 of 3 steps complete');
 
@@ -79,19 +96,36 @@ const storageKey = 'degreesteps-homeschool-state';
     assert.equal(await statePicker.inputValue(), 'NC');
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
 
-    await page.goto(origin + onlinePrograms);
+    await nationwide.getByRole('link', { name: 'Compare nationwide programs' }).click();
+    assert.equal(new URL(page.url()).searchParams.get('scope'), 'nationwide');
+    assert.equal(new URL(page.url()).hash, '#homeschool-online-programs');
     const programs = page.locator('#hs-homeschool-program-table tbody tr');
-    assert.equal(await programs.count(), 10);
+    const nationwideOnly = page.locator('#hs-program-filter-nationwide');
+    const visiblePrograms = page.locator('#hs-homeschool-program-table tbody tr:visible');
+    assert(await nationwideOnly.isChecked());
+    assert.equal(await programs.count(), homeschoolPrograms.length);
+    assert.deepEqual(await visiblePrograms.locator('th a').allTextContents(), nationwideProgramNames);
+    for (const program of nationwidePrograms) {
+      const source = visiblePrograms.filter({ hasText: program.name }).getByRole('link', { name: program.homeschool.nationwideSource.label });
+      assert.equal(await source.getAttribute('href'), program.homeschool.nationwideSource.url);
+    }
+    await nationwideOnly.uncheck();
     const age = page.getByLabel('Age for the term');
     const grade = page.getByLabel('Grade level or equivalent');
     const filterStatus = page.locator('#hs-program-filter-status');
     await age.selectOption('14');
     await grade.selectOption('10');
-    assert.match(await filterStatus.textContent(), /^Showing [1-9] of 10 programs/);
+    assert.equal(await filterStatus.textContent(), `Showing ${await visiblePrograms.count()} of ${homeschoolPrograms.length} programs.`);
     assert(await programs.filter({ hasText: 'Taylor University' }).isHidden());
+    await nationwideOnly.check();
+    assert.equal(await visiblePrograms.count(), await page.locator('#hs-homeschool-program-table tbody tr[data-nationwide="true"]:visible').count());
+    await grade.selectOption('7');
+    assert(await programs.filter({ hasText: 'Luther Rice College & Seminary' }).isHidden());
+    assert(await programs.filter({ hasText: 'Franklin University' }).isVisible());
     await page.getByRole('button', { name: 'Clear filters' }).click();
-    assert.equal(await filterStatus.textContent(), 'Showing all 10 programs.');
-    assert.equal(await page.locator('#hs-homeschool-program-table tbody tr:visible').count(), 10);
+    assert.equal(await filterStatus.textContent(), `Showing all ${homeschoolPrograms.length} programs.`);
+    assert.equal(await visiblePrograms.count(), homeschoolPrograms.length);
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
     await context.close();
 
     const simpleContext = await browser.newContext({ javaScriptEnabled: false });
@@ -102,14 +136,15 @@ const storageKey = 'degreesteps-homeschool-state';
     await simplePage.getByRole('link', { name: 'Browse all 50 states' }).click();
     assert.equal(new URL(simplePage.url()).hash, '#hs-state-directory');
     await simplePage.locator('[data-hs-state="FL"] summary').press('Enter');
-    assert(await simplePage.locator('[data-hs-state="FL"] a[href^="https://"]').first().isVisible());
+    assert.equal(await simplePage.locator('[data-hs-state="FL"] .hs-state-option-action a[href^="https://"]:visible').count(), 2);
     assert.equal(await simplePage.locator('[data-hs-state]').count(), 50);
     await simplePage.goto(origin + hub);
     assert.equal(await simplePage.locator('section[data-hs-journey]:visible').count(), 4);
     assert.equal(await simplePage.getByRole('navigation', { name: 'Homeschool planning tasks' }).getByRole('link').count(), 4);
-    await simplePage.goto(origin + onlinePrograms);
+    assert.deepEqual(await simplePage.getByRole('region', { name: 'Online programs available in all 50 states' }).locator('li a').allTextContents(), nationwideProgramNames);
+    await simplePage.getByRole('link', { name: 'Compare nationwide programs' }).click();
     assert(await simplePage.locator('#hs-program-filters').isHidden());
-    assert.equal(await simplePage.locator('#hs-homeschool-program-table tbody tr:visible').count(), 10);
+    assert.equal(await simplePage.locator('#hs-homeschool-program-table tbody tr:visible').count(), homeschoolPrograms.length);
     await simpleContext.close();
     console.log('Passed all 50 state recommendations, hub navigation and saved checklists, program filters, and script-free fallbacks.');
   } finally {
