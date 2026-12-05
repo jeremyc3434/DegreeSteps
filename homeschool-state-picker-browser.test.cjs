@@ -102,6 +102,7 @@ function programLinks(options) {
     const programs = page.locator('#hs-homeschool-program-table tbody tr');
     const nationwideOnly = page.locator('#hs-program-filter-nationwide');
     const visiblePrograms = page.locator('#hs-homeschool-program-table tbody tr:visible');
+    await nationwideOnly.waitFor({ state: 'visible' });
     assert(await nationwideOnly.isChecked());
     assert.equal(await programs.count(), homeschoolPrograms.length);
     assert.deepEqual(await visiblePrograms.locator('th a').allTextContents(), nationwideProgramNames);
@@ -126,6 +127,35 @@ function programLinks(options) {
     assert.equal(await filterStatus.textContent(), `Showing all ${homeschoolPrograms.length} programs.`);
     assert.equal(await visiblePrograms.count(), homeschoolPrograms.length);
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+
+    await page.goto(origin + hub);
+    await statePicker.selectOption('FL');
+    await hubState.getByRole('link', { name: 'Read our Florida application guide' }).click();
+    assert.equal(new URL(page.url()).pathname, guide + 'florida/');
+    assert(await page.getByRole('heading', { name: 'Florida homeschool dual enrollment' }).isVisible());
+    assert.match(await page.locator('#main').innerText(), /Personalized Education Program/);
+    await page.getByRole('link', { name: 'See more worked course examples' }).click();
+    assert.equal(new URL(page.url()).pathname, guide + 'course-examples/');
+    assert.equal(await page.locator('.hs-course-example').count(), 6);
+    await page.getByRole('navigation', { name: 'Course examples by state' }).getByRole('link', { name: 'Florida' }).click();
+    assert.equal(new URL(page.url()).hash, '#florida');
+    const florida = page.locator('section#florida');
+    assert.equal(await florida.getByRole('article').count(), 2);
+    assert(await florida.getByRole('heading', { name: 'ENC 1101 Freshman Composition I' }).isVisible());
+    assert.match(await florida.innerText(), /Construction Engineering B\.S\.Con\.E\./);
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    await page.getByRole('link', { name: 'Plan your first semester' }).click();
+    assert.equal(new URL(page.url()).pathname, guide + 'first-semester/');
+    assert(await page.getByRole('heading', { name: 'Discuss at your homeschool co-op' }).isVisible());
+    await page.evaluate(() => { window.print = () => { document.body.dataset.printInvoked = 'true'; }; });
+    await page.getByRole('button', { name: 'Print handout' }).click();
+    assert.equal(await page.locator('body').getAttribute('data-print-invoked'), 'true');
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    await page.getByRole('link', { name: 'Transcript worksheet and college email' }).click();
+    await page.getByLabel('Issuing college').fill('Example College');
+    await page.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
+    assert.equal(await page.locator('#hs-worksheet-issuer + .hs-worksheet-print-value').textContent(), 'Example College');
+    assert.deepEqual(errors, []);
     await context.close();
 
     const simpleContext = await browser.newContext({ javaScriptEnabled: false });
@@ -145,8 +175,12 @@ function programLinks(options) {
     await simplePage.getByRole('link', { name: 'Compare nationwide programs' }).click();
     assert(await simplePage.locator('#hs-program-filters').isHidden());
     assert.equal(await simplePage.locator('#hs-homeschool-program-table tbody tr:visible').count(), homeschoolPrograms.length);
+    await simplePage.goto(origin + guide + 'first-semester/');
+    assert(await simplePage.getByRole('heading', { name: 'Before you register' }).isVisible());
+    await simplePage.getByRole('link', { name: 'Worked course examples' }).click();
+    assert.equal(await simplePage.locator('.hs-course-example:visible').count(), 6);
     await simpleContext.close();
-    console.log('Passed all 50 state recommendations, hub navigation and saved checklists, program filters, and script-free fallbacks.');
+    console.log('Passed all 50 state recommendations, nationwide filters, Florida guide, course examples, handout printing, and script-free fallbacks.');
   } finally {
     await browser.close();
   }

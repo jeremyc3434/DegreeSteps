@@ -1,12 +1,16 @@
 (() => {
+  const print = document.querySelector('[data-hs-print]');
+  if (print) {
+    print.hidden = false;
+    print.addEventListener('click', () => window.print());
+  }
+
   const worksheet = document.getElementById('homeschool-course-worksheet');
-  const print = worksheet.querySelector('[data-hs-print]');
+  if (!worksheet) return;
   const copy = document.querySelector('[data-hs-copy]');
   const email = document.getElementById('hs-worksheet-email-template');
   const status = document.querySelector('[data-hs-copy-status]');
 
-  print.hidden = false;
-  print.addEventListener('click', () => window.print());
   window.addEventListener('beforeprint', () => {
     for (const label of worksheet.querySelectorAll('.hs-worksheet-field')) {
       label.querySelector('.hs-worksheet-print-value').textContent = label.querySelector('input').value;

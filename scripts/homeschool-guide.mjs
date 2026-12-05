@@ -32,6 +32,7 @@ export function renderHomeschoolGuide(stateOptions, nationwidePrograms) {
     <li><h3>Start with local dual enrollment</h3><p>Ask a participating college about homeschool eligibility, who signs the form, deadlines, and what funding covers. Compare tuition, fees, books, and scheduling with <a href="${online}">online options that admit homeschoolers</a>.</p></li>
     <li><h3>Check the exact degree requirement</h3><p>Find the issuing college and course code in your target college’s equivalency guide, then check the catalog for your intended major. Ask whether it fills a named requirement or lands as an elective. If you’re undecided, check two likely colleges.</p></li>
   </ol>
+  <div class="hs-actions"><a class="text-link" href="${homeschoolPath}course-examples/">See worked course examples</a><a href="${homeschoolPath}first-semester/">Plan your first semester</a></div>
   <p class="hs-guide-source">Examples of how these rules work: <a href="https://www.doa.nc.gov/divisions/non-public-education/home-schools/faqs/grade-level-graduation">North Carolina homeschool graduation guidance</a>, <a href="https://www.flsenate.gov/Laws/Statutes/2026/1007.271">Florida dual enrollment statute</a>, and <a href="https://lsa.umich.edu/lsa/academics/lsa-academic-policies-and-procedures/transfer-information---residence-policy.html">Michigan LSA credit policy</a>.</p>
 </section>
 
