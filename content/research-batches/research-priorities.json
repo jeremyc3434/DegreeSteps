@@ -1,30 +1,30 @@
 {
   "schemaRevision": "research-priorities-v1",
-  "revision": "research-priorities-v1:49a35ebd863143e726fbc5a79a10f81ef08a2b611d99c0b0f978896bcce71a59",
-  "asOf": "2026-12-03",
+  "revision": "research-priorities-v1:9be0cd6fc9ae035c4cb0d5b3d891bf54c00ffc497b5ce395ab5f7c53d4988fb5",
+  "asOf": "2026-12-05",
   "inputFingerprints": {
     "inventory": "5641a61bc3ad2f827256cb7c64f05d9e91e5d46720938a1033ab2eb1800c60b4",
-    "models": "f3f59dfbc33808a9aab1ea79fbae2c2fff4b6153b811d500f4a3f396749e991d",
+    "models": "1fe0813bf1b2348f006febe82776afbc5c52d7c3cf86c63b28ae73dc1a3490ca",
     "pathways": "35a06b9bdbde8accc95b880bd8a8c0e80e9ff68cbca594cd32265183e4563e19",
     "programCatalog": "85ee4459fcf96c73e6ac8f900e9aa0dba8e80b89150b8d9811fdf12577d38d9a",
-    "providerCoverage": "556642e8ee256a32d5cbb65e388aac1fb1c6bb1a5be6fd0bc1225b40f1d89449",
+    "providerCoverage": "34b646587a18627935026c360c1ee4ab83418ff9f105535879fdc41bbe990ccc",
     "providerDiscovery": "3071f4db1055a48686b22f38dc16872f870026bb93941c5f8486214298eda90c",
-    "quality": "f54a082ac60bf6eb3b3188f7a2c59aff8df2d45a7454f4fbcf51de94d4a54435",
-    "registry": "45ebc3f816490b658407d3d18f5de1698d4681e6d0972f200bad7ea8ef4859af",
+    "quality": "ba0d86e51cbfad77eaa3e3c10fd0e2021aba52f0273e1f54f17552f81bc45808",
+    "registry": "07b23f28a06783df9e4fc52c5a71f8fba304ed03fa38a06edeecec5da0fb0faa",
     "schoolInsights": "1b4e21c44351385bdde9fdc006f6b17124190cf3387370a06a62a49c56f62ae3",
     "tesuExamReview": "5d9b52d81bbe4375dc9d1ad7acd2e8d1c00bf62e59b79bd4a303cbaf2505fb0e",
     "umpiPrimaryReview": "c2345e5b07e6db37f4876b2c17180e9a220aff6676f31b5dbebc99c2baaf184c"
   },
-  "academicRegistryRevision": "academic-v1:84fc50e579aa01f733ec7b2a37fd26dc52fbaf0e34fdaf33a14e0e86e5f35c3c",
+  "academicRegistryRevision": "academic-v1:429a64ef4546b9a23ec0457f8a8daa3700b09e94623a513faca96f8350e3d508",
   "scope": "Cross-school research prioritization from the existing directory, exact model registry, recorded publication checks and sourced policy channels. This static backlog does not publish a degree map, grant student credit, establish popularity or start a research job.",
   "summary": {
     "schools": 31,
-    "programs": 1814,
+    "programs": 1815,
     "directoryPrograms": 1634,
-    "modelPrograms": 212,
-    "availableTemplates": 206,
-    "publicationReady": 59,
-    "unmappedPrograms": 1589,
+    "modelPrograms": 214,
+    "availableTemplates": 207,
+    "publicationReady": 60,
+    "unmappedPrograms": 1588,
     "inventoryCandidates": 95,
     "priorityInventoryDegreeCandidates": 10,
     "careerStageGuides": 3
@@ -62,7 +62,7 @@
       "reason": "Published self-paced or competency formats have missing degree maps or review findings. Source eligibility and graduate rules remain program-specific.",
       "order": 2,
       "schoolCount": 3,
-      "programCount": 89,
+      "programCount": 88,
       "inventoryCandidateCount": 0
     },
     {
@@ -71,7 +71,7 @@
       "reason": "A degree model exists but has not passed the publication review. Resolve its actual findings rather than start another outline.",
       "order": 3,
       "schoolCount": 13,
-      "programCount": 132,
+      "programCount": 133,
       "inventoryCandidateCount": 0
     },
     {
@@ -107,7 +107,7 @@
       "reason": "The exact model passed the existing publication checks. Continue source monitoring without calling all other programs at its school verified.",
       "order": 7,
       "schoolCount": 1,
-      "programCount": 60,
+      "programCount": 61,
       "inventoryCandidateCount": 0
     },
     {
@@ -1967,17 +1967,17 @@
       "coverage": {
         "directoryPrograms": 66,
         "programCount": 66,
-        "models": 27,
-        "availableTemplates": 27,
-        "publicationReady": 27,
-        "unmappedPrograms": 39,
+        "models": 28,
+        "availableTemplates": 28,
+        "publicationReady": 28,
+        "unmappedPrograms": 38,
         "needsResearchPrograms": 0
       },
       "groupId": "competency-self-paced-map-gap",
       "nextActions": [
         {
           "id": "map-directory-gaps",
-          "label": "Build exact degree maps for 39 directory or curated program entries without models.",
+          "label": "Build exact degree maps for 38 directory or curated program entries without models.",
           "kind": "map-directory-gaps"
         }
       ]
@@ -4044,6 +4044,7 @@
         "tesu-bs-computer-information-systems",
         "tesu-bs-general-management",
         "tesu-bs-healthcare-management",
+        "tesu-bs-international-business",
         "tesu-bsba-accounting",
         "tesu-bsba-finance",
         "tesu-bsba-human-resources-organizational-management",
@@ -4052,12 +4053,12 @@
       ],
       "coverage": {
         "directoryPrograms": 0,
-        "programCount": 11,
-        "models": 11,
+        "programCount": 12,
+        "models": 12,
         "availableTemplates": 11,
         "publicationReady": 9,
         "unmappedPrograms": 0,
-        "needsResearchPrograms": 2
+        "needsResearchPrograms": 3
       },
       "groupId": "existing-model-review",
       "nextActions": [
@@ -4088,7 +4089,7 @@
         },
         {
           "id": "resolve-existing-models",
-          "label": "Resolve remaining evidence and publication findings in 2 modeled program entries.",
+          "label": "Resolve remaining evidence and publication findings in 3 modeled program entries.",
           "kind": "resolve-existing-models"
         }
       ],
@@ -21206,50 +21207,6 @@
       "limitsAreNotCoursePlacements": true
     },
     {
-      "id": "wgu-catalog-361f89603efa8208",
-      "parentId": null,
-      "schoolId": "wgu",
-      "title": "Management and Leadership – M.S.",
-      "level": "master",
-      "catalog": null,
-      "modalities": [
-        "online"
-      ],
-      "sourceStatus": "curated-pathway",
-      "coverageStatus": "directory-only",
-      "groupId": "competency-self-paced-map-gap",
-      "modelId": null,
-      "availableTemplate": false,
-      "publicationReady": false,
-      "publicationReasonCodes": [],
-      "programPolicy": {
-        "scope": "Exact degree model only; not a school-wide acceptance claim.",
-        "degreeQuantity": null,
-        "unit": null,
-        "totalTransferMaximum": null,
-        "alternativeCreditMaximum": null,
-        "totalLimitSourceUrls": [],
-        "alternativeLimitSourceUrls": []
-      },
-      "evidenceUrls": [
-        "https://www.wgu.edu/online-business-degrees/management-leadership-masters-program.html",
-        "https://www.wgu.edu/online-degree-programs.html"
-      ],
-      "nextActions": [
-        {
-          "id": "map-degree-requirements",
-          "label": "Capture the exact degree requirements, catalog and remaining university coursework.",
-          "kind": "map-degree-requirements"
-        },
-        {
-          "id": "map-transfer-options",
-          "label": "Map eligible original courses to named requirements; apply source caps, residency, major and upper-level rules.",
-          "kind": "map-transfer-options"
-        }
-      ],
-      "limitsAreNotCoursePlacements": true
-    },
-    {
       "id": "wgu-catalog-b75833338c865a58",
       "parentId": null,
       "schoolId": "wgu",
@@ -31178,6 +31135,7 @@
         "https://getcollegecredit.com/exam/ethics-in-america/",
         "https://help.christianleaders.org/helpdesk/accreditation-status",
         "https://webapi.liberty.edu/transfer-credits/?institution=M12424&term=NULL&state=FL&subject=",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=1646a087-bf1b-f111-8341-000d3a3063b4&oid=82099b28-9016-e811-810f-5065f38bf0e1&org=Study.com%2C+LLC",
         "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=5bbeeb4c-bd8f-ee11-8179-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
         "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=69b65d60-f98e-ee11-8179-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
         "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=7e05044c-bf8f-ee11-8179-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
@@ -31264,6 +31222,7 @@
         "https://getcollegecredit.com/exam/ethics-in-america/",
         "https://help.christianleaders.org/helpdesk/accreditation-status",
         "https://webapi.liberty.edu/transfer-credits/?institution=M12424&term=NULL&state=FL&subject=",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=1646a087-bf1b-f111-8341-000d3a3063b4&oid=82099b28-9016-e811-810f-5065f38bf0e1&org=Study.com%2C+LLC",
         "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=5bbeeb4c-bd8f-ee11-8179-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
         "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=69b65d60-f98e-ee11-8179-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
         "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=7e05044c-bf8f-ee11-8179-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
@@ -31908,6 +31867,7 @@
         "https://getcollegecredit.com/exam/ethics-in-america/",
         "https://help.christianleaders.org/helpdesk/accreditation-status",
         "https://webapi.liberty.edu/transfer-credits/?institution=M12424&term=NULL&state=FL&subject=",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=1646a087-bf1b-f111-8341-000d3a3063b4&oid=82099b28-9016-e811-810f-5065f38bf0e1&org=Study.com%2C+LLC",
         "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=5bbeeb4c-bd8f-ee11-8179-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
         "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=69b65d60-f98e-ee11-8179-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
         "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=7e05044c-bf8f-ee11-8179-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
@@ -34476,6 +34436,154 @@
         {
           "id": "resolve-model-findings",
           "label": "Resolve this model’s recorded publication findings: catalog-identity, conditional-award, mapping-applicability, provider-eligibility, unresolved-research.",
+          "kind": "resolve-model-findings"
+        }
+      ],
+      "limitsAreNotCoursePlacements": true
+    },
+    {
+      "id": "tesu-bs-international-business",
+      "parentId": null,
+      "schoolId": "tesu",
+      "title": "B.S. in International Business",
+      "level": "bachelor",
+      "catalog": "Current undergraduate catalog · checked November 18, 2026",
+      "modalities": [
+        "online"
+      ],
+      "sourceStatus": "existing-degree-model",
+      "coverageStatus": "model-needs-research",
+      "groupId": "existing-model-review",
+      "modelId": "curriculum-tesu-bs-international-business",
+      "availableTemplate": false,
+      "publicationReady": false,
+      "publicationReasonCodes": [
+        "academic-feasibility",
+        "acceleration-not-established",
+        "baseline-course-choices",
+        "incomplete-ledger",
+        "validation-group_upper",
+        "validation-selection_required"
+      ],
+      "programPolicy": {
+        "scope": "Exact degree model only; not a school-wide acceptance claim.",
+        "degreeQuantity": 120,
+        "unit": "semester",
+        "totalTransferMaximum": 105,
+        "alternativeCreditMaximum": 90,
+        "totalLimitSourceUrls": [
+          "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bs-in-international-business/",
+          "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/university-policies-and-procedures/undergraduate-academic-policies/enrollment/residency-requirements"
+        ],
+        "alternativeLimitSourceUrls": [
+          "https://tesu.smartcatalogiq.com/current/undergraduate-catalog/methods-of-learning-and-earning-credit/transfer-credit/",
+          "https://www.tesu.edu/admissions/faqs/transfer-credits.php"
+        ]
+      },
+      "evidenceUrls": [
+        "https://tesu.smartcatalogiq.com/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bachelor-of-science-in-business-administration/",
+        "https://tesu.smartcatalogiq.com/current/undergraduate-catalog/methods-of-learning-and-earning-credit/transfer-credit/",
+        "https://tesu.smartcatalogiq.com/en",
+        "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/courses/acc-accounting/1000/acc-1020",
+        "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/courses/bus-business/1000/bus-1010",
+        "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/courses/bus-business/2000/bus-2100",
+        "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/courses/bus-business/4000/bus-4210",
+        "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/courses/eco-economics/4000/eco-4900",
+        "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/courses/fin-finance/3000/fin-3010",
+        "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/courses/fin-finance/3000/fin-3340",
+        "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/courses/his-history/1000/his-1210",
+        "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/courses/man-management/3000/man-3720",
+        "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/courses/sta-statistics/2000/sta-2010",
+        "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bs-in-international-business/",
+        "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/methods-of-learning-and-earning-credit/earning-credit-for-professional-training/american-council-on-education-ace-and-national-college-credit-recommendation-service-nccrs",
+        "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/university-policies-and-procedures/undergraduate-academic-policies/enrollment/residency-requirements",
+        "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/university-policies-and-procedures/undergraduate-course-policies/policy-on-grading",
+        "https://tesu.sophia.org/",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA%20Learning,%20LLC&cid=00952ba0-0a23-f111-8341-000d3a3063b4&oid=76099b28-9016-e811-810f-5065f38bf0e1#recommendation-period-selection",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA%20Learning,%20LLC&cid=02fcdb79-bc1d-ef11-840a-00224805f993&oid=76099b28-9016-e811-810f-5065f38bf0e1#recommendation-period-selection",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA%20Learning,%20LLC&cid=08357410-f137-f011-8c4e-6045bd0a9dd8&oid=76099b28-9016-e811-810f-5065f38bf0e1#recommendation-period-selection",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA%20Learning,%20LLC&cid=0d77efdd-a005-f011-bae1-002248094d08&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA%20Learning,%20LLC&cid=0d77efdd-a005-f011-bae1-002248094d08&oid=76099b28-9016-e811-810f-5065f38bf0e1#recommendation-period-selection",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA%20Learning,%20LLC&cid=0e050d86-bc1d-ef11-840a-00224805f993&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA%20Learning,%20LLC&cid=0e050d86-bc1d-ef11-840a-00224805f993&oid=76099b28-9016-e811-810f-5065f38bf0e1#recommendation-period-selection",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA%20Learning,%20LLC&cid=0e952ba0-0a23-f111-8341-000d3a3063b4&oid=76099b28-9016-e811-810f-5065f38bf0e1#recommendation-period-selection",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA%20Learning,%20LLC&cid=28a6a70f-f137-f011-8c4e-6045bd0a807d&oid=76099b28-9016-e811-810f-5065f38bf0e1#recommendation-period-selection",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA%20Learning,%20LLC&cid=39885de4-19f9-ef11-9341-6045bd06f314&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA%20Learning,%20LLC&cid=39885de4-19f9-ef11-9341-6045bd06f314&oid=76099b28-9016-e811-810f-5065f38bf0e1#recommendation-period-selection",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA%20Learning,%20LLC&cid=3c12d02f-fa71-f011-bec3-002248094d08&oid=76099b28-9016-e811-810f-5065f38bf0e1#recommendation-period-selection",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA%20Learning,%20LLC&cid=49885de4-19f9-ef11-9341-6045bd06f314&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA%20Learning,%20LLC&cid=49885de4-19f9-ef11-9341-6045bd06f314&oid=76099b28-9016-e811-810f-5065f38bf0e1#recommendation-period-selection",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA%20Learning,%20LLC&cid=545bf095-6fea-f011-8406-6045bd0a298d&oid=76099b28-9016-e811-810f-5065f38bf0e1#recommendation-period-selection",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA%20Learning,%20LLC&cid=62dbf498-3001-f111-8406-000d3a352c61&oid=76099b28-9016-e811-810f-5065f38bf0e1#recommendation-period-selection",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA%20Learning,%20LLC&cid=76d5e3a5-15a8-ef11-8a69-000d3a59670b&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA%20Learning,%20LLC&cid=76d5e3a5-15a8-ef11-8a69-000d3a59670b&oid=76099b28-9016-e811-810f-5065f38bf0e1#recommendation-period-selection",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA%20Learning,%20LLC&cid=7edfa970-e83f-f111-88b4-000d3a371a7a&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA%20Learning,%20LLC&cid=7edfa970-e83f-f111-88b4-000d3a371a7a&oid=76099b28-9016-e811-810f-5065f38bf0e1#recommendation-period-selection",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA%20Learning,%20LLC&cid=8d77efdd-a005-f011-bae1-002248094d08&oid=76099b28-9016-e811-810f-5065f38bf0e1#recommendation-period-selection",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA%20Learning,%20LLC&cid=90281669-d25b-ee11-be6f-00224805fa3a&oid=76099b28-9016-e811-810f-5065f38bf0e1#recommendation-period-selection",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA%20Learning,%20LLC&cid=93b3b04c-594b-ef11-a317-6045bd04c00b&oid=76099b28-9016-e811-810f-5065f38bf0e1#recommendation-period-selection",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA%20Learning,%20LLC&cid=b32d9a23-fa71-f011-bec3-002248094d08&oid=76099b28-9016-e811-810f-5065f38bf0e1#recommendation-period-selection",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA%20Learning,%20LLC&cid=b8a91ca2-15a8-ef11-8a6a-6045bd043849&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA%20Learning,%20LLC&cid=b8a91ca2-15a8-ef11-8a6a-6045bd043849&oid=76099b28-9016-e811-810f-5065f38bf0e1#recommendation-period-selection",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA%20Learning,%20LLC&cid=bb257d69-f542-ef11-840a-6045bd089f77&oid=76099b28-9016-e811-810f-5065f38bf0e1#recommendation-period-selection",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA%20Learning,%20LLC&cid=c08f0715-f137-f011-8c4e-002248094d08&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA%20Learning,%20LLC&cid=c08f0715-f137-f011-8c4e-002248094d08&oid=76099b28-9016-e811-810f-5065f38bf0e1#recommendation-period-selection",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA%20Learning,%20LLC&cid=c0f0f08f-6fea-f011-8406-6045bd0a298d&oid=76099b28-9016-e811-810f-5065f38bf0e1#recommendation-period-selection",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA%20Learning,%20LLC&cid=c9c0e7e3-a005-f011-bae1-002248094d08&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA%20Learning,%20LLC&cid=c9c0e7e3-a005-f011-bae1-002248094d08&oid=76099b28-9016-e811-810f-5065f38bf0e1#recommendation-period-selection",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA%20Learning,%20LLC&cid=ccd1f3a2-5713-f111-8406-000d3a306e31&oid=76099b28-9016-e811-810f-5065f38bf0e1#recommendation-period-selection",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA%20Learning,%20LLC&cid=d5d7e252-b58b-ee11-8179-00224805f697&oid=76099b28-9016-e811-810f-5065f38bf0e1#recommendation-period-selection",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA%20Learning,%20LLC&cid=d8cb1ea8-15a8-ef11-8a69-000d3a3ad719&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA%20Learning,%20LLC&cid=d8cb1ea8-15a8-ef11-8a69-000d3a3ad719&oid=76099b28-9016-e811-810f-5065f38bf0e1#recommendation-period-selection",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA%20Learning,%20LLC&cid=ded1f3a2-5713-f111-8406-000d3a306e31&oid=76099b28-9016-e811-810f-5065f38bf0e1#recommendation-period-selection",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA%20Learning,%20LLC&cid=e28f0715-f137-f011-8c4e-002248094d08&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA%20Learning,%20LLC&cid=e28f0715-f137-f011-8c4e-002248094d08&oid=76099b28-9016-e811-810f-5065f38bf0e1#recommendation-period-selection",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA%20Learning,%20LLC&cid=e5bde18a-e3df-ef11-8eea-6045bd00cf86&oid=76099b28-9016-e811-810f-5065f38bf0e1#recommendation-period-selection",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA%20Learning,%20LLC&cid=f56ec0dc-e1be-ef11-b8e8-000d3a3ad719&oid=76099b28-9016-e811-810f-5065f38bf0e1#recommendation-period-selection",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA%20Learning,%20LLC&cid=fb3a799a-b00b-ef11-9f89-6045bd089f77&oid=76099b28-9016-e811-810f-5065f38bf0e1#recommendation-period-selection",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA%20Learning,%20LLC&cid=fcba050f-f137-f011-8c4e-002248094d08&oid=76099b28-9016-e811-810f-5065f38bf0e1#recommendation-period-selection",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA%20Learning,%20LLC&cid=fff93e45-594b-ef11-a317-6045bd089f77&oid=76099b28-9016-e811-810f-5065f38bf0e1#recommendation-period-selection",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2C+LLC&cid=00952ba0-0a23-f111-8341-000d3a3063b4&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2C+LLC&cid=02fcdb79-bc1d-ef11-840a-00224805f993&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2C+LLC&cid=08357410-f137-f011-8c4e-6045bd0a9dd8&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2C+LLC&cid=0e952ba0-0a23-f111-8341-000d3a3063b4&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2C+LLC&cid=28a6a70f-f137-f011-8c4e-6045bd0a807d&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2C+LLC&cid=3c12d02f-fa71-f011-bec3-002248094d08&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2C+LLC&cid=545bf095-6fea-f011-8406-6045bd0a298d&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2C+LLC&cid=62dbf498-3001-f111-8406-000d3a352c61&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2C+LLC&cid=8d77efdd-a005-f011-bae1-002248094d08&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2C+LLC&cid=90281669-d25b-ee11-be6f-00224805fa3a&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2C+LLC&cid=93b3b04c-594b-ef11-a317-6045bd04c00b&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2C+LLC&cid=b32d9a23-fa71-f011-bec3-002248094d08&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2C+LLC&cid=bb257d69-f542-ef11-840a-6045bd089f77&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2C+LLC&cid=c0f0f08f-6fea-f011-8406-6045bd0a298d&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2C+LLC&cid=ccd1f3a2-5713-f111-8406-000d3a306e31&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2C+LLC&cid=d5d7e252-b58b-ee11-8179-00224805f697&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2C+LLC&cid=ded1f3a2-5713-f111-8406-000d3a306e31&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2C+LLC&cid=e5bde18a-e3df-ef11-8eea-6045bd00cf86&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2C+LLC&cid=f56ec0dc-e1be-ef11-b8e8-000d3a3ad719&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2C+LLC&cid=fb3a799a-b00b-ef11-9f89-6045bd089f77&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2C+LLC&cid=fcba050f-f137-f011-8c4e-002248094d08&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2C+LLC&cid=fff93e45-594b-ef11-a317-6045bd089f77&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.tesu.edu/admissions/faqs/transfer-credits.php",
+        "https://www.tesu.edu/admissions/methods-of-earning-credit/educational-provider-review.php",
+        "https://www.tesu.edu/admissions/methods-of-earning-credit/provider-directory.php",
+        "https://www.tesu.edu/degrees-programs/courses/general-education/2021-and-after.php",
+        "https://www.tesu.edu/student-resources/transfer-credits/send-transcripts.php",
+        "https://www.tesu.edu/tuition-financial-aid/tuition-fees/undergraduate.php",
+        "https://www2.tesu.edu/ucourse.php?CourseCode=ANT-1010&sem=",
+        "https://www2.tesu.edu/ucourse.php?CourseCode=ART-1000&sem=",
+        "https://www2.tesu.edu/ucourse.php?CourseCode=PSY-1010&sem="
+      ],
+      "nextActions": [
+        {
+          "id": "map-transfer-options",
+          "label": "Map eligible original courses to named requirements; apply source caps, residency, major and upper-level rules.",
+          "kind": "map-transfer-options"
+        },
+        {
+          "id": "resolve-model-findings",
+          "label": "Resolve this model’s recorded publication findings: academic-feasibility, acceleration-not-established, baseline-course-choices, incomplete-ledger, validation-group_upper, validation-selection_required.",
           "kind": "resolve-model-findings"
         }
       ],
@@ -101005,6 +101113,49 @@
       "limitsAreNotCoursePlacements": true
     },
     {
+      "id": "wgu-catalog-361f89603efa8208",
+      "parentId": null,
+      "schoolId": "wgu",
+      "title": "Management and Leadership – M.S.",
+      "level": "master",
+      "catalog": "202007",
+      "modalities": [
+        "online"
+      ],
+      "sourceStatus": "existing-degree-model",
+      "coverageStatus": "publication-ready",
+      "groupId": "maintain-publication-ready",
+      "modelId": "curriculum-wgu-catalog-361f89603efa8208",
+      "availableTemplate": true,
+      "publicationReady": true,
+      "publicationReasonCodes": [],
+      "programPolicy": {
+        "scope": "Exact degree model only; not a school-wide acceptance claim.",
+        "degreeQuantity": 31,
+        "unit": "competency-unit",
+        "totalTransferMaximum": 15.5,
+        "alternativeCreditMaximum": null,
+        "totalLimitSourceUrls": [
+          "https://cm.wgu.edu/t5/WGU-Student-Policy-Handbook/2-1-11-Residency-Requirements-and-Credentialing/ta-p/23797"
+        ],
+        "alternativeLimitSourceUrls": []
+      },
+      "evidenceUrls": [
+        "https://cm.wgu.edu/t5/WGU-Student-Policy-Handbook/2-1-11-Residency-Requirements-and-Credentialing/ta-p/23797",
+        "https://www.wgu.edu/content/dam/wgu-65-assets/western-governors/documents/institutional-catalog/2026/catalog-december-2026.pdf",
+        "https://www.wgu.edu/online-business-degrees/management-leadership-masters-program.html",
+        "https://www.wgu.edu/online-degree-programs.html"
+      ],
+      "nextActions": [
+        {
+          "id": "monitor-sources",
+          "label": "Maintain the reviewed source versions and rerun academic validation after changes.",
+          "kind": "monitor-sources"
+        }
+      ],
+      "limitsAreNotCoursePlacements": true
+    },
+    {
       "id": "wgu-catalog-689e417cff765fc9",
       "parentId": null,
       "schoolId": "wgu",
@@ -120505,9 +120656,9 @@
   },
   "providerCoverage": {
     "schemaRevision": "provider-coverage-v1",
-    "revision": "provider-coverage-v1:e04598d698630b71bdf6ad084b70040c571f8537d50f15ce24ca9e7b5d7ba6fd",
-    "registryRevision": "academic-v1:84fc50e579aa01f733ec7b2a37fd26dc52fbaf0e34fdaf33a14e0e86e5f35c3c",
-    "asOf": "2026-12-03",
+    "revision": "provider-coverage-v1:de1ca23f553b4e39486b8768c239e54446a7413dc3859ec5b6d5eae688015ec1",
+    "registryRevision": "academic-v1:429a64ef4546b9a23ec0457f8a8daa3700b09e94623a513faca96f8350e3d508",
+    "asOf": "2026-12-05",
     "privateStudentRecordsIncluded": false,
     "runtimeAiCalls": 0,
     "publicationAllowed": false,
@@ -120530,7 +120681,7 @@
       "providersWithInstitutionSourceBoundAwards": 6,
       "providersUsedInReadyBaselines": 5,
       "indexedIdentities": 601,
-      "publicationReadyPlans": 59
+      "publicationReadyPlans": 60
     },
     "providers": [
       {
@@ -121417,13 +121568,13 @@
           "total": 1520
         },
         "placements": {
-          "institutionSourceBound": 2190,
+          "institutionSourceBound": 2295,
           "providerPublished": 2981,
-          "unresolved": 4756,
-          "total": 9927
+          "unresolved": 4754,
+          "total": 10030
         },
-        "modelsWithOptions": 190,
-        "modelsEnabledByDefault": 147,
+        "modelsWithOptions": 191,
+        "modelsEnabledByDefault": 148,
         "publicationReadyAlternativeModels": 51,
         "publicationReadyBaselineModels": 49,
         "assessment": {
@@ -121489,15 +121640,15 @@
         "indexedIdentities": 145,
         "sourceReviewedMappedIdentities": 64,
         "receivingClaims": {
-          "institutionSourceBound": 451,
+          "institutionSourceBound": 452,
           "providerPublished": 6,
           "unresolved": 332,
-          "total": 789
+          "total": 790
         },
         "placements": {
-          "institutionSourceBound": 1045,
+          "institutionSourceBound": 1048,
           "providerPublished": 79,
-          "unresolved": 5733,
+          "unresolved": 5730,
           "total": 6857
         },
         "modelsWithOptions": 66,
@@ -121854,11 +122005,11 @@
     ],
     "inputFingerprints": {
       "directory": "68161b402b30ad976be3d1b4123e1a892757d9cf8d2b63ca40ac95fae0451f09",
-      "courseCatalogs": "edd059583b7d73b2cceb75e1ae9c99b2c5ab9dee068c88918b4354b30bf1ec62",
-      "models": "d6d6c79d645ea64e65f47f0baf93f00e8d8c631e1dd33f603cdfe288448989b1",
-      "publication": "d782c4f7012b14b32a9e1f83235ed03c69077427ab869061826fb7543c54f39e",
-      "baselines": "c1d967db23a8938846a8693f4a0588be404c8f108cc3aecccb1980d8fc31fa71",
-      "rates": "eeacb393af02b439b14f06932f8020dc20029b9d0e3b17bea9b80639a3bb8910",
+      "courseCatalogs": "94e05b0a681767650efa39fae478eaf825b38e5c4cf360ea2f3a95959ea9fb56",
+      "models": "53271d6a4c2f9b75c630be64348694f6fa499b13e09a962d122979eab33eb701",
+      "publication": "8431bc7b723bcf05a829b4d6647df7042361ea89e07e8b017d2c781f054de1ba",
+      "baselines": "d360632f9aab7837152a741238015d0819546c86a9524b16d338ea9c27074209",
+      "rates": "a2524bb6e599d8f3e625bd545a301cebc2a92763a6de5afeaab8d57ded1f56fe",
       "assessment": "ac14cdc8e258aee79b3a9caca92b79109590e8ac81283dc9cf5646bc4d6995c6"
     }
   }

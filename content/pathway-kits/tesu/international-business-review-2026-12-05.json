@@ -1,0 +1,119 @@
+{
+  "kind": "tesu-international-business-requirements-review",
+  "version": 1,
+  "checkedOn": "2026-12-05",
+  "publicationPromotionAllowed": false,
+  "scope": "Complete official 120-credit B.S. International Business requirement outline; 12 transfer-required major credits remain unmatched. No receiving equivalency or named university choice is inferred for those requirements.",
+  "sources": [
+    {
+      "id": "tesu-bs-international-business-current-2026-12-05",
+      "title": "B.S. in International Business — exact current curriculum",
+      "kind": "university",
+      "url": "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bs-in-international-business/",
+      "checked": "2026-12-05",
+      "capture": "content/source-captures/b0e2ed118e4d5d58.txt",
+      "sha256": "b0e2ed118e4d5d5804ba9538fca5b7dbf3da63734d85097fdabbaf0bc1be05e9",
+      "sourceContentHash": "b0e2ed118e4d5d5804ba9538fca5b7dbf3da63734d85097fdabbaf0bc1be05e9",
+      "captureFormat": "connected-web-rendered-extract",
+      "citationRef": "turn1572view0",
+      "toolResponseReceipt": {
+        "path": "content/source-captures/retrievals/b9aab08f4b1044305030f721a47f96255f97f274bfc145b46f09ab3f87467e66.json",
+        "sha256": "b9aab08f4b1044305030f721a47f96255f97f274bfc145b46f09ab3f87467e66",
+        "citationRef": "turn1572view0",
+        "sourceUrl": "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bs-in-international-business/"
+      },
+      "roles": [
+        "curriculum",
+        "degree-placement",
+        "program-policy"
+      ]
+    },
+    {
+      "id": "tesu-eco4900-current-2026-12-05",
+      "title": "TESU current ECO-4900 International Economics",
+      "kind": "university",
+      "url": "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/courses/eco-economics/4000/eco-4900",
+      "checked": "2026-12-05",
+      "capture": "content/source-captures/8ffdbd32d6987729.txt",
+      "sha256": "8ffdbd32d6987729ae58d255b93ea75422087958a7f0121c6508c50308d7148a",
+      "sourceContentHash": "8ffdbd32d6987729ae58d255b93ea75422087958a7f0121c6508c50308d7148a",
+      "captureFormat": "connected-web-rendered-extract",
+      "citationRef": "turn1572view1",
+      "toolResponseReceipt": {
+        "path": "content/source-captures/retrievals/b9aab08f4b1044305030f721a47f96255f97f274bfc145b46f09ab3f87467e66.json",
+        "sha256": "b9aab08f4b1044305030f721a47f96255f97f274bfc145b46f09ab3f87467e66",
+        "citationRef": "turn1572view1",
+        "sourceUrl": "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/courses/eco-economics/4000/eco-4900"
+      },
+      "roles": [
+        "university-course",
+        "prerequisites"
+      ]
+    },
+    {
+      "id": "tesu-fin3340-current-2026-12-05",
+      "title": "TESU current FIN-3340 International Finance",
+      "kind": "university",
+      "url": "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/courses/fin-finance/3000/fin-3340",
+      "checked": "2026-12-05",
+      "capture": "content/source-captures/8ce4de578739733b.txt",
+      "sha256": "8ce4de578739733bc1ae960e681d96d63994c1556badef81dcb7061a5c047f11",
+      "sourceContentHash": "8ce4de578739733bc1ae960e681d96d63994c1556badef81dcb7061a5c047f11",
+      "captureFormat": "connected-web-rendered-extract",
+      "citationRef": "turn662view8",
+      "toolResponseReceipt": {
+        "path": "content/source-captures/retrievals/5e04b841abd5a13dd1cfbbb35a1333aeb6253aea9c15a432b977829f6e9912c5.json",
+        "sha256": "5e04b841abd5a13dd1cfbbb35a1333aeb6253aea9c15a432b977829f6e9912c5",
+        "citationRef": "turn662view8",
+        "sourceUrl": "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/courses/fin-finance/3000/fin-3340"
+      },
+      "roles": [
+        "university-course",
+        "prerequisites"
+      ]
+    }
+  ],
+  "degreeSourceId": "tesu-bs-international-business-current-2026-12-05",
+  "courseSourceIds": {
+    "ECO-4900": "tesu-eco4900-current-2026-12-05",
+    "FIN-3340": "tesu-fin3340-current-2026-12-05"
+  },
+  "area": {
+    "totalCredits": 18,
+    "upperMinimumCredits": 12,
+    "knownCourses": [
+      [
+        "ECO-4900",
+        "International Economics",
+        3
+      ],
+      [
+        "FIN-3340",
+        "International Finance",
+        3
+      ]
+    ],
+    "transferRequired": [
+      {
+        "id": "international-business-introduction",
+        "title": "Introduction to International Business",
+        "credits": 3
+      },
+      {
+        "id": "international-business-elective-1",
+        "title": "International Business elective 1",
+        "credits": 3
+      },
+      {
+        "id": "international-business-elective-2",
+        "title": "International Business elective 2",
+        "credits": 3
+      },
+      {
+        "id": "international-business-elective-3",
+        "title": "International Business elective 3",
+        "credits": 3
+      }
+    ]
+  }
+}

@@ -139,6 +139,21 @@ test('a sourced pre-approval rule asks whether the student is enrolled at the pl
  const back=Home.answerEnrollment(no,draft,'yes');assert.equal(back.journey.notEnrolledAt,undefined);assert.equal(Home.nextWin(back,{...draft,state:back}).id,'preapproval');
 });
 
+test('enrollment can be corrected yes to no to yes without changing courses or another school’s enrollment profile',()=>{
+ const original=setup(),draft=Journey.buildDraft(original,catalog,models);
+ draft.plan.rows=[{requirementId:'outside-1',status:'planned',option:{provider:'Sophia',title:'English Composition I',evidence:'published',preapprovalRequired:true,conditions:['Get approval before registering for an outside course while enrolled.']}}];
+ original.learning=[{id:'old-1999',provider:'Former RA College',code:'ENG101',title:'English Composition',credits:4.5,creditSystem:'quarter',status:'earned',completedOn:'1999-05-14',evaluations:[]}];
+ original.sheet.notes={private:'Keep this note'};
+ const untouched=JSON.stringify(original),yes=Home.answerEnrollment(original,draft,'yes'),no=Home.answerEnrollment(yes,draft,'no'),again=Home.answerEnrollment(no,draft,'yes');
+ assert.equal(Home.enrollmentAt(yes,draft),true);assert.equal(Home.enrollmentAt(no,draft),false);assert.equal(Home.enrollmentAt(again,draft),true);
+ assert.equal(Home.nextWin(yes,{...draft,state:yes}).id,'preapproval');assert.equal(Home.nextWin(no,{...draft,state:no}).id,'first-course');assert.equal(Home.nextWin(again,{...draft,state:again}).id,'preapproval');
+ for(const value of[yes,no,again]){assert.deepEqual(value.learning,original.learning);assert.deepEqual(value.sheet.notes,original.sheet.notes);assert.equal(value.selectedPathwayId,original.selectedPathwayId);}
+ assert.equal(JSON.stringify(original),untouched);assert.equal(again.journey.notEnrolledAt,undefined);
+ const other={...original,profile:{...original.profile,learnerStage:'enrolled',currentSchool:'University of Massachusetts Global',currentProgram:'Business MyPath — enrolled 2024',planningIntent:'finish-current'}},profile=structuredClone(other.profile);
+ const notHere=Home.answerEnrollment(other,draft,'no');assert.deepEqual(notHere.profile,profile);assert.equal(Home.enrollmentAt(notHere,draft),false);
+ assert.equal(Home.enrollmentAt(notHere,{program:{school:'University of Massachusetts Global'}}),true);
+});
+
 test('a school-wide pre-approval task from the plan asks the enrollment question too; a known new student is not asked',()=>{
  const s=setup();
  const draft=Journey.buildDraft(s,catalog,models);

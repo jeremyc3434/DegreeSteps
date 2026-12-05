@@ -12,6 +12,7 @@ const {completeProfileSteps} = require('./test-support/profile-steps.cjs');
 const registry = require('./dist/data/curriculum-registry.json');
 const publication = require('./dist/data/publication-index.json');
 const library = require('./dist/data/plan-library-index.json');
+const starterSeeds = require('./dist/data/plan-starters.json').items;
 const catalog = Catalog.attachRegistry(Catalog.merge(require('./dist/data/pathways.json'), require('./dist/data/program-catalog.json')), registry);
 const approved = new Set(publication.plans.filter(p => p.publicationReady === true).flatMap(p => p.routeIds));
 const eligible = catalog.pathways.filter(p => approved.has(p.id));
@@ -112,11 +113,12 @@ async function test(name, fn) {
     await test('find a reviewed degree and build its full worksheet '+width, async()=>{
       const {page} = await open('programs.html',width,{state:null});
       await page.locator('[data-program]').first().waitFor({timeout:60000});
-      const expectedModels=new Set(eligible.map(route=>route.modelId)),expectedSchools=[...new Set(eligible.map(route=>route.school))].sort();
+      await page.locator('[data-plan-starter="'+starterSeeds[0].id+'"]').waitFor({timeout:60000});
+      const expectedModels=new Set(eligible.map(route=>route.modelId)),expectedSchools=[...new Set([...eligible.map(route=>route.school),...starterSeeds.map(item=>item.snapshot.schoolName)])].sort();
       const countText=await page.locator('#program-count').innerText();
       assert.equal(Number(countText.match(/^\d+/)?.[0]),expectedModels.size,'The finder counts distinct, complete degrees.');
       assert(!/need.*confirmation/i.test(countText),'Students are not offered research drafts as starting plans.');
-      assert.deepEqual((await page.locator('#program-school option').evaluateAll(options=>options.map(option=>option.value).filter(Boolean))).sort(),expectedSchools,'School choices contain colleges with complete plans.');
+      assert.deepEqual((await page.locator('#program-school option').evaluateAll(options=>options.map(option=>option.value).filter(Boolean))).sort(),expectedSchools,'School choices contain the reviewed-plan schools and explicitly separate starting-template schools.');
       const shown=await page.locator('[data-program]').evaluateAll(cards=>cards.map(card=>card.dataset.program));
       const shownModels=shown.map(id=>catalog.pathways.find(route=>route.id===id)?.modelId);
       assert(shown.every(id=>approved.has(id)),'The finder offers complete published plans without research drafts.');

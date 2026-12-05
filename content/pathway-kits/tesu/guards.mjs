@@ -19,7 +19,10 @@ const model=(doc,id)=>doc.models.find(m=>m.id===id);
 const courseEligibilityReview=JSON.parse(readFileSync(new URL('./course-specific-eligibility-review-2026-11-26.json',import.meta.url),'utf8'));
 const coursePlacementReview=JSON.parse(readFileSync(new URL('./course-placements-review-2026-11-26.json',import.meta.url),'utf8'));
 const additionalPlacementReview=JSON.parse(readFileSync(new URL('./course-placements-review-2026-11-27.json',import.meta.url),'utf8'));
-const coursePlacementReviews=[coursePlacementReview,additionalPlacementReview];
+const outlinePlacementReview=JSON.parse(readFileSync(new URL('./course-placements-review-2026-12-05.json',import.meta.url),'utf8'));
+const coursePlacementReviews=[coursePlacementReview,additionalPlacementReview,outlinePlacementReview];
+const INTERNATIONAL_BUSINESS='curriculum-tesu-bs-international-business';
+const internationalBusinessTransferIds=['international-business-introduction','international-business-elective-1','international-business-elective-2','international-business-elective-3'];
 const reviewedPlacementFor=(m,id)=>coursePlacementReviews.some(review=>review.id===id&&review.models.some(scope=>scope.modelId===m.id));
 function reviewedCourseEligibility(m,o){
  const resolution=o.courseEligibilityResolution;if(!resolution)return false;
@@ -44,13 +47,14 @@ const ledgers={
   'curriculum-tesu-bsba-marketing':{groups:{'business-core':42,'area-of-study':18,'free-electives':15},areaCodes:['MKT-4110','MKT-4790','MKT-3060','MKT-3350','MKT-4410','MAN-4320']},
   'curriculum-tesu-bs-computer-information-systems':{groups:{'business-core':42,'area-of-study':18,'free-electives':15},areaCodes:['COS-1160','CIS-3200','COS-2410','CIS-3110','CIS-3010','CIS-3510']},
   'curriculum-tesu-bs-healthcare-management':{groups:{'business-core':42,'area-of-study':18,'free-electives':15},areaCodes:['HCM-3070','HCM-3080','HCM-3530','HCM-4040','HCM-4050','HCM-4060']},
+  [INTERNATIONAL_BUSINESS]:{groups:{'business-core':42,'area-of-study':18,'free-electives':15}},
   'curriculum-tesu-bs-general-management':{groups:{'business-core':42,'area-of-study':18,'free-electives':15},areaCodes:['MAN-3110','MAN-3310','FIN-3310','FIN-3340','MKT-4110','MKT-4790']},
   'curriculum-tesu-ba-english':{categories:{major:45},free:30,requiredEnglish:['LIT-2050','LIT-2060','LIT-2910','LIT-4600']},
   'curriculum-tesu-ba-psychology':{categories:{major:45},free:30},
   'curriculum-tesu-ba-liberal-studies':{categories:{major:45},free:30}
 };
 
-/** Every TESU model is a balanced 120-credit semester ledger of 40 requirements, 45 of them general education. */
+/** Every TESU model is a balanced 120-credit semester ledger of 40 planning rows, 45 credits of general education. */
 function semesterLedgers(doc){
   for(const m of doc.models){
     assert.equal(m.school,'Thomas Edison State University');
@@ -73,9 +77,19 @@ function reviewedLedgerShapes(doc){
     if(shape.requiredEnglish)assert.deepEqual(m.requirements.filter(r=>r.curriculumBlock==='required-english').map(r=>r.code),shape.requiredEnglish,`${m.title}: the four required English courses`);
   }
 }
-/** No course is counted twice: every requirement names a distinct receiving course (its code, or its named University choice). */
+/** Named baseline courses count once. International Business alone retains its exact four unmatched transfer-required rows. */
 function distinctNamedCourses(doc){
   for(const m of doc.models){
+    if(m.id===INTERNATIONAL_BUSINESS){
+      const unknown=m.requirements.filter(r=>internationalBusinessTransferIds.includes(r.id));
+      assert.deepEqual(unknown.map(r=>r.id),internationalBusinessTransferIds,m.title+': exact four official transfer-required pieces');
+      for(const r of unknown){assert.equal(r.credits,3);assert.equal(r.transferRequired,true);assert.equal(r.institutionalOnly,false);assert.equal(r.code,undefined);assert.deepEqual(r.options,[],m.title+': no fabricated course recommendation for unmatched transfer requirements');}
+      const named=m.requirements.filter(r=>!internationalBusinessTransferIds.includes(r.id)),codes=named.map(r=>r.code||list(r.options).find(o=>o.provider==='University')?.code);
+      assert.equal(codes.length,36);assert.ok(codes.every(Boolean));assert.equal(new Set(codes.map(plain)).size,36,m.title+': named coursework is counted once');
+      assert.deepEqual(m.requirements.filter(r=>r.group==='area-of-study'&&r.code).map(r=>r.code),['ECO-4900','FIN-3340']);
+      assert.deepEqual(m.upperGroupMinimums,[{group:'area-of-study',credits:12},{group:'business-core',credits:3},{groups:['area-of-study','business-core'],credits:18}]);
+      continue;
+    }
     const codes=m.requirements.map(r=>r.code||list(r.options).find(o=>o.provider==='University')?.code);
     assert.ok(codes.every(Boolean),`${m.title}: every requirement names its course`);
     assert.equal(new Set(codes.map(plain)).size,codes.length,`${m.title}: a course is counted once`);

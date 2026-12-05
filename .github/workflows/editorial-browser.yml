@@ -42,6 +42,7 @@ jobs:
         if: steps.scope.outputs.relevant == 'true'
         env:
           NODE_PATH: ${{ runner.temp }}/degreesteps-browser/node_modules
+          DEGREESTEPS_PRIORITY_STARTER_ARTIFACTS: outputs/priority-starter/browser
         run: |
           export CHROMIUM_PATH="$(command -v google-chrome)"
           test -n "$CHROMIUM_PATH"
@@ -53,6 +54,7 @@ jobs:
           node research-browser.test.cjs
           node community-starter-pilot-browser.test.cjs
           node plan-starter-discovery-browser.test.cjs
+          node priority-starter-student-browser.test.cjs
           node issue56-public-browser.test.cjs
           node homeschool-state-picker-browser.test.cjs
           node shared-transfer-browser.test.cjs
@@ -95,6 +97,7 @@ jobs:
             outputs/student-scenarios/browser
             outputs/campus-strategy/browser
             outputs/community-pilot
+            outputs/priority-starter/browser
             outputs/transfer-guide/browser
           if-no-files-found: ignore
           retention-days: 14

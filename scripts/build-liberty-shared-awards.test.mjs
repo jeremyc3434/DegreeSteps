@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {buildLibertySharedAwards,readLibertySharedAwardInputs,writeLibertySharedAwards} from './build-liberty-shared-awards.mjs';
 const inputs=await readLibertySharedAwardInputs(),bundle=buildLibertySharedAwards(inputs),copy=value=>JSON.parse(JSON.stringify(value));
-test('a single deterministic bundle joins independent provider identity to official receiving awards for eleven explicit program scopes',()=>{
- assert.equal(bundle.reviewStatus,'approved');assert.equal(bundle.providerCourses.length,16);assert.equal(bundle.awards.length,32);assert.equal(bundle.scopeReview.programIds.length,11);assert.equal(bundle.placementRules.length,4);assert.deepEqual(buildLibertySharedAwards(inputs),bundle);
+test('a single deterministic bundle joins independent provider identity to official receiving awards for fourteen explicit program scopes',()=>{
+ assert.equal(bundle.reviewStatus,'approved');assert.equal(bundle.providerCourses.length,17);assert.equal(bundle.awards.length,34);assert.equal(bundle.scopeReview.programIds.length,14);assert.equal(bundle.placementRules.length,4);assert.deepEqual(buildLibertySharedAwards(inputs),bundle);
  const courses=new Map(bundle.providerCourses.map(course=>[course.id,course])),sources=new Map(bundle.sources.map(source=>[source.id,source]));
  for(const award of bundle.awards){const course=courses.get(award.providerCourseId);assert(course);assert(award.sourceIds.every(id=>sources.get(id).kind==='university'&&sources.get(id).roles.includes('receiving-map')));assert(course.identitySourceIds.every(id=>sources.get(id).roles.includes('provider-identity')&&!award.sourceIds.includes(id)));assert.equal(award.scope.school,'Liberty University');assert.equal(award.scope.catalog,'2026-2027');assert.equal(award.scope.modality,'online');assert(award.scope.programIds.every(id=>bundle.scopeReview.programIds.includes(id)));assert.equal(award.creditSystem,'semester');assert.equal(course.sourceCreditSystem,'semester');assert.equal(award.credits,course.sourceCredits);assert.equal(award.scope.allPrograms,undefined);}
  assert.equal(bundle.publicationAllowed,false);assert.equal(bundle.personalAwardsCreated,0);assert.equal(bundle.runtimeAiCalls,0);
@@ -21,7 +21,7 @@ test('unknown versions, missing captured identity hashes and changed receiving q
  for(const mutate of [data=>data.identities.courses[0].aceVersion=null,data=>data.identities.courses[0].activeOffering=false,data=>data.identities.courses[0].recommendationEnd='2020-01-01',data=>delete data.identities.sources.find(source=>source.id===data.identities.courses[0].identitySourceIds[0]).sha256,data=>data.guide.awards.find(award=>award.code==='SOPH-0016').credits=4,data=>data.policy.rawCapture.supportsResidencyFacts=false,data=>data.policy.rawSourceContentHash='sha256:'+'0'.repeat(64)]){const bad=copy(inputs);mutate(bad);assert.throws(()=>buildLibertySharedAwards(bad));}
 });
 test('the committed reusable artifact is reproducible and its source packets remain immutable',async()=>{
- const before=JSON.stringify(inputs);assert.deepEqual(await writeLibertySharedAwards({check:true}),{bundleId:bundle.id,providerCourses:16,awards:32,programs:11,placementRules:4,check:true});assert.equal(JSON.stringify(inputs),before);
+ const before=JSON.stringify(inputs);assert.deepEqual(await writeLibertySharedAwards({check:true}),{bundleId:bundle.id,providerCourses:17,awards:34,programs:14,placementRules:4,check:true});assert.equal(JSON.stringify(inputs),before);
  const saved=JSON.parse(await readFile(new URL('../content/reuse/liberty-undergraduate-awards.json',import.meta.url),'utf8'));assert.deepEqual(saved,bundle);
 });
 

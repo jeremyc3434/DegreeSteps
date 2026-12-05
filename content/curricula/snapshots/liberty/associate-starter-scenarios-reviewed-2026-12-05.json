@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "id": "liberty-aa-starter-scenarios-2026-12-05",
+  "reviewStatus": "approved",
+  "reviewedOn": "2026-12-05",
+  "school": "Liberty University",
+  "catalogYear": "2026-2027",
+  "purpose": "Separate requirements-only student starter scenarios. Existing canonical 60-credit academic models, transfer awards and saved progress are unchanged. Neither scenario is a fully mapped pathway or an individual award.",
+  "defaultScenario": {
+    "id": "univ104-required",
+    "totalCredits": 63,
+    "univ104Credits": 3,
+    "status": "proposed-student-starter"
+  },
+  "alternateScenario": {
+    "id": "univ104-waived",
+    "totalCredits": 60,
+    "univ104Credits": 0,
+    "requires": "Liberty has confirmed the student's UNIV 104 waiver for this degree and catalog; projected transfer credits do not automatically grant the waiver."
+  },
+  "programs": [
+    {
+      "slug": "accounting-aa-online",
+      "baselineLedgerSha256": "39bda6ec9078d28e03542c157ee864f77520b0c469e250c8ba56337972d20d7d",
+      "sourceCapture": "content/source-captures/2af0720cb69bfbe4.txt",
+      "sourceSha256": "2af0720cb69bfbe4f128d57f35300f666269b028ae6dc171db8668c605f56036",
+      "sourceFetchedAt": "2026-11-20T04:23:36.494Z",
+      "quotes": [
+        "UNIV 104 Instructional Technology for Successful Online Learning 0-3",
+        "Total Hours 36-39",
+        "60 Total Hours",
+        "Total Hours 60-63",
+        "BUSI 201 Intermediate Business Computer Applications 1 3",
+        "Choose 0-3 credit hours of Free Electives 0-3"
+      ],
+      "allocation": "39 general-education credits including UNIV 104, plus 27 major/foundational credits, minus BUSI 201's three-credit information-literacy overlap, with zero additional free electives: 63 unique credits. The separate math category is retained. BUSI 230 is counted only once in the major; no unverified BUSI 230 math substitution or additional elective is assumed."
+    },
+    {
+      "slug": "apologetics-aa-online",
+      "baselineLedgerSha256": "ade74f27b4a4af3c1d695ebc5efc86deab97f719d049db25cf979817a7086753",
+      "sourceCapture": "content/source-captures/43f1d44125cac1ac.txt",
+      "sourceSha256": "43f1d44125cac1ac2c43939a8e71496ca12655470b97f84789dea2e1f687d4db",
+      "sourceFetchedAt": "2026-11-20T04:23:33.194Z",
+      "quotes": [
+        "UNIV 104 Instructional Technology for Successful Online Learning 0-3",
+        "UNIV 104 Instructional Technology for Successful Online Learning 3",
+        "Total Hours 36-39",
+        "60 Total hours",
+        "Total Hours 24",
+        "Total Hours 63"
+      ],
+      "allocation": "39 general-education credits including UNIV 104, plus the published 24-credit major: 63 unique credits, matching the printed course sequence. No biblical-worldview, evangelism or theology waiver is assumed."
+    },
+    {
+      "slug": "religion-aa-online",
+      "baselineLedgerSha256": "3d20a6171d4ebf6d06875d142b86465f2a432804f535f70b708c54a3cd0e8a71",
+      "sourceCapture": "content/source-captures/dd895b04dc1640ee.txt",
+      "sourceSha256": "dd895b04dc1640ee4c6512ed4d08da678c3c71860bb4efdc5c045647d169c027",
+      "sourceFetchedAt": "2026-11-20T04:22:19.460Z",
+      "quotes": [
+        "UNIV 104 Instructional Technology for Successful Online Learning 0-3",
+        "Total Hours 36-39",
+        "60 Total hours",
+        "Total Hours 24",
+        "Total Hours 60-63"
+      ],
+      "allocation": "39 general-education credits including UNIV 104, plus the published 24-credit major: 63 unique credits, matching the upper end of the printed sequence. No biblical-worldview, evangelism or theology waiver is assumed."
+    }
+  ],
+  "waiverReview": {
+    "currentAutomaticEligibilityConfirmed": false,
+    "currentDegreePlanFact": "The current official program sources list UNIV 104 as 0–3 credits and place it in the first semester. The three-credit requirement stays in the default starter. A student must have Liberty confirmation before using the separate sixty-credit scenario.",
+    "historicalLead": {
+      "url": "https://www.liberty.edu/online/wp-content/uploads/UNIV104_CourseGuide.pdf#page=2",
+      "status": "historical-only-not-used-for-current-eligibility",
+      "notes": "An older official sample syllabus discusses transfer-quantity, math/English and prior-degree exemptions. Its current cohort applicability was not established, so no automatic waiver rule is implemented."
+    }
+  },
+  "preservation": [
+    "Canonical program/model/option identities and source dates remain unchanged.",
+    "All course choices are empty, including Christian Leaders Institute; conditional eligibility and original-quantity holds remain independent.",
+    "Source elective category labels replace proposed baseline course names; no outside course or chosen university course is implied.",
+    "Accounting BUSI 301 prerequisites and other course prerequisites remain unresolved; no finish date is promised."
+  ],
+  "residencySource": {
+    "url": "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf#pages=29-56&columns=2",
+    "capture": "content/source-captures/bda2fa4ed237b6d8.txt",
+    "sha256": "bda2fa4ed237b6d8052e6e688acdcf4f35d969dc9d63d030673a64227bd3d26d",
+    "documentSha256": "b3859f81ae720d5ceee74e7b9e8b189c814a9de011f08e556ffd3b1e578f4aae",
+    "fetchedAt": "2026-12-01T18:11:36.057Z",
+    "quote": "At least 25% of the credit hours required for the associate’s degree must be completed at Liberty and at least 25% of the credit hours in the major component of the associate's degree must be completed at Liberty.",
+    "arithmetic": "General associate residency rule, not the separately scoped military benefits. No absolute 45-credit cap is asserted by the reviewed online catalog; prior 45 is derived from the 60-credit baseline minus 25%. Each separate scenario derives its own complement, without rounding or guaranteeing course fit."
+  }
+}

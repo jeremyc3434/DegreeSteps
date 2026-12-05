@@ -22,7 +22,7 @@
       "courseCodes": [
         "SDCM-0170"
       ],
-      "reviewedExtract": "ACE ID: SDCM-0170; Version: 4; Organization\u2019s ID: Health 309: Healthcare Informatics; Minimum Passing Score: 70; selected ACE Credit Recommendation Period: 5/1/2024 - 5/31/2027; Upper-Division Baccalaureate; Credits (SH): 3.",
+      "reviewedExtract": "ACE ID: SDCM-0170; Version: 4; Organization’s ID: Health 309: Healthcare Informatics; Minimum Passing Score: 70; selected ACE Credit Recommendation Period: 5/1/2024 - 5/31/2027; Upper-Division Baccalaureate; Credits (SH): 3.",
       "recommendationPeriodSelection": "The selected current exhibit option, not an older period listed in the same page."
     },
     {
@@ -43,8 +43,28 @@
       "courseCodes": [
         "SDCM-0169"
       ],
-      "reviewedExtract": "ACE ID: SDCM-0169; Version: 4; Organization\u2019s ID: Health 310: Human Resource Management in Healthcare; Minimum Passing Score: 70; selected ACE Credit Recommendation Period: 5/1/2024 - 5/31/2027; Upper-Division Baccalaureate; Credits (SH): 3.",
+      "reviewedExtract": "ACE ID: SDCM-0169; Version: 4; Organization’s ID: Health 310: Human Resource Management in Healthcare; Minimum Passing Score: 70; selected ACE Credit Recommendation Period: 5/1/2024 - 5/31/2027; Upper-Division Baccalaureate; Credits (SH): 3.",
       "recommendationPeriodSelection": "The selected current exhibit option, not an older period listed in the same page."
+    },
+    {
+      "id": "ace-study-biology101-v5-2026-11-18",
+      "kind": "ace",
+      "title": "ACE Study.com Biology101 SDCM0001 version5",
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=1646a087-bf1b-f111-8341-000d3a3063b4&oid=82099b28-9016-e811-810f-5065f38bf0e1&org=Study.com%2C+LLC",
+      "roles": [
+        "provider-identity",
+        "recommendation-period"
+      ],
+      "checkedOn": "2026-11-18",
+      "sourceHtmlSha256": "d58d4b507c58da80182624e74f3522d766bc4071761f36f204cc1bf397925a09",
+      "capturedAt": "2026-11-18T23:29:18.262343+00:00",
+      "retrieval": "Actual official ACE exhibit body: exact ACE ID, organization course ID, version, selected recommendation period, semester quantity, level and minimum score reviewed.",
+      "provider": "Study.com",
+      "courseCodes": [
+        "SDCM-0001"
+      ],
+      "sourceContentHash": "sha256:d58d4b507c58da80182624e74f3522d766bc4071761f36f204cc1bf397925a09",
+      "sha256": "d58d4b507c58da80182624e74f3522d766bc4071761f36f204cc1bf397925a09"
     }
   ],
   "courses": [
@@ -127,10 +147,56 @@
         "eligibleToStart": true,
         "recommendationPeriodStatus": "reviewed-current-window"
       }
+    },
+    {
+      "id": "study-sdcm-0001-v5",
+      "provider": "Study.com",
+      "code": "SDCM-0001",
+      "title": "Biology 101: Intro to Biology",
+      "courseVersion": "5",
+      "providerCourseCode": "Biology 101",
+      "codeAliases": [
+        "Biology 101"
+      ],
+      "sourceCredits": 3,
+      "sourceCreditSystem": "semester",
+      "sourceUpper": false,
+      "sourceCreditBasis": "Existing independent Biology 101 ACE version-5 review, original three semester hours and current recommendation window. The receiving award is bound separately to Liberty’s official online guide.",
+      "recommendationStart": "2026-05-01",
+      "recommendationEnd": "2029-04-30",
+      "providerCoursePassingPercent": 70,
+      "identitySourceIds": [
+        "ace-study-biology101-v5-2026-11-18"
+      ],
+      "url": "https://study.com/academy/course/introduction-to-biology.html",
+      "activeOffering": true,
+      "providerOfferingObservation": {
+        "aceId": "SDCM-0001",
+        "offered": true,
+        "sourceCredits": 3,
+        "sourceCreditSystem": "semester",
+        "sourceUpper": false,
+        "url": "https://study.com/academy/course/introduction-to-biology.html",
+        "checkedOn": "2026-11-18",
+        "supportsIdentityHash": false,
+        "method": "Previously reviewed official provider offering; retained observation, not a new December retrieval."
+      },
+      "eligibilityReview": {
+        "status": "current-provider-version-reviewed",
+        "eligibleToStart": true,
+        "recommendationPeriodStatus": "reviewed-current-window"
+      },
+      "scopeAdoptionReview": {
+        "reviewedOn": "2026-12-05",
+        "sourceReviewId": "liberty-cj-study-identities-2026-11-18",
+        "sourceCheckedOn": "2026-11-18",
+        "newReceivingAwardCreated": false
+      }
     }
   ],
   "reviewNotes": [
     "Independent ACE identity and source-credit facts only. Liberty receiving awards, degree placement and residency remain independently bound to reviewed university sources.",
-    "Health 305 / SDCM-0208 remains excluded: the receiving guide title and named course equivalency conflict requires separate resolution."
+    "Health 305 / SDCM-0208 remains excluded: the receiving guide title and named course equivalency conflict requires separate resolution.",
+    "December 5 scope adoption: existing Biology 101 SDCM-0001 ACE version-5 identity is reused without changing its November 18 source date, source quantity, recommendation period or historical course versions. This creates no new receiving award."
   ]
 }

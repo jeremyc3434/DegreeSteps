@@ -11,10 +11,21 @@
   for(const[key,pattern]of [['business',/business|management|administration|marketing|leadership|entrepreneur|supply chain/],['accounting-finance',/accounting|finance|financial/],['technology',/computer|software|technology|cyber|data |network|engineering/],['health',/health|nursing|medical/],['psychology',/psychology|human services|counsel/],['criminal-justice',/criminal|justice|legal|\blaw\b/],['education',/education|teaching/],['humanities',/communication|english|history|liberal|humanities/],['faith',/religion|theolog|ministr|biblical/]])if(pattern.test(value))subjects.push(key);
   return subjects;
  }
+ function variantSummaries(value,base){
+  if(value.variants===undefined)return [];
+  if(!Array.isArray(value.variants)||value.variants.length>4)throw Error('Invalid starting-plan variants.');
+  const seen=new Set(),identity=['schoolId','schoolName','programName','programId','catalogYear','modality','level','creditSystem'];
+  return value.variants.map(variant=>{
+   if(!variant||typeof variant!=='object'||Array.isArray(variant)||Object.keys(variant).some(key=>!['id','label','snapshot'].includes(key))||!id(variant.id)||!id('seed-'+value.id+'--'+variant.id)||seen.has(variant.id)||typeof variant.label!=='string'||!variant.label.trim()||variant.label.length>160||/[\u0000-\u001f]/.test(variant.label))throw Error('Invalid starting-plan variant.');
+   seen.add(variant.id);const snapshot=Starter.normalize(variant.snapshot);
+   if(identity.some(field=>(snapshot[field]??'')!==(base[field]??'')))throw Error('The starting-plan variant belongs to a different degree.');
+   return {id:variant.id,label:variant.label.trim(),totalCredits:snapshot.totalCredits};
+  });
+ }
  function normalizeItem(value,{seed=false}={}){
   if(!value||typeof value!=='object'||Array.isArray(value)||!id(value.id)||!Number.isSafeInteger(value.revision)||value.revision<1)return null;
-  let summary;
-  if(seed){try{summary=Starter.summary(value.snapshot);}catch{return null;}}
+  let summary,variants=[];
+  if(seed){try{const snapshot=Starter.normalize(value.snapshot);summary=Starter.summary(snapshot);variants=variantSummaries(value,snapshot);}catch{return null;}}
   else summary=value;
   const schoolName=text(summary.schoolName,120),schoolId=text(summary.schoolId,100),programName=text(summary.programName,200),total=summary.totalCredits,outlined=summary.outlinedCredits,requirements=summary.requirementCount,choices=summary.choiceCount;
   if(!schoolName||!schoolId||!programName||!levels.includes(summary.level)||!modalities.includes(summary.modality)||!units.includes(summary.creditSystem)||!number(total)||total<=0||total>500||!number(outlined)||outlined<=0||outlined>total+0.001||!whole(requirements)||requirements<1||requirements>(Starter?.limits?.maxRows||180)||!whole(choices)||choices>(Starter?.limits?.maxRows||180)*3)return null;
@@ -23,7 +34,7 @@
   const open=summary.openChoiceCount===undefined&&choices===0?requirements:summary.openChoiceCount;
   if(!whole(open)||open>requirements)return null;
   const item={id:value.id,revision:value.revision,schoolId,schoolName,programName,catalogYear:text(summary.catalogYear,80),modality:summary.modality,level:summary.level,creditSystem:summary.creditSystem,totalCredits:total,outlinedCredits:outlined,unallocatedCredits:unallocated,requirementCount:requirements,choiceCount:choices,openChoiceCount:open,seed,authorAlias:seed?'DegreeSteps':text(value.author?.alias,60)||'Community member'};
-  item.subjects=subjectsFor(item);return item;
+  if(variants.length)item.variants=variants;item.subjects=subjectsFor(item);return item;
  }
  function matches(item,filters={}){
   if(filters.planType==='ready')return false;
@@ -39,8 +50,9 @@
   return true;
  }
  function cardHTML(item){
-  const url='plan.html?'+(item.seed?'starterSeed=':'starter=')+encodeURIComponent(item.id)+'&revision='+item.revision,unit=creditWord(item.creditSystem,item.totalCredits),unallocated=item.unallocatedCredits;
-  return '<article class="psd-card" data-plan-starter="'+esc(item.id)+'" data-starter-origin="'+(item.seed?'degreesteps':'community')+'"><div class="psd-card-main"><div class="psd-card-top"><p class="psd-school">'+esc(item.schoolName)+'</p><span class="psd-badge">'+(item.seed?'DegreeSteps starter':'Community starter')+'</span></div><h3>'+esc(item.programName)+'</h3><p class="psd-meta">'+esc(item.modality==='campus'?'On campus':item.modality==='hybrid'?'Hybrid':'Online')+(item.catalogYear?' · '+esc(item.catalogYear):' · Catalog not set')+'</p><p class="psd-outline"><strong>'+displayNumber(item.outlinedCredits)+'</strong> of '+displayNumber(item.totalCredits)+' '+esc(unit)+' outlined</p><p class="psd-open">'+(unallocated>0?displayNumber(unallocated)+' '+esc(creditWord(item.creditSystem,unallocated))+' of requirements to add':'Full requirements outline')+(item.openChoiceCount?' · '+item.openChoiceCount+' requirement'+(item.openChoiceCount===1?' needs':'s need')+' course choices':'')+'</p><p class="psd-author">'+(item.seed?'From DegreeSteps research':'Shared by '+esc(item.authorAlias))+'</p></div><a class="pf-button pf-button-primary psd-open-plan" href="'+url+'">Customize this plan</a></article>';
+  const url='plan.html?'+(item.seed?'starterSeed=':'starter=')+encodeURIComponent(item.id)+'&revision='+item.revision,unit=creditWord(item.creditSystem,item.totalCredits),unallocated=item.unallocatedCredits,variants=item.seed?list(item.variants):[];
+  const variantLinks=variants.map(variant=>'<p class="psd-outline"><a data-starter-variant="'+esc(variant.id)+'" href="plan.html?starterSeed='+encodeURIComponent(item.id)+'&starterVariant='+encodeURIComponent(variant.id)+'&revision='+item.revision+'">'+esc(variant.label)+': '+displayNumber(variant.totalCredits)+'-'+esc(creditWord(item.creditSystem,1))+' outline</a></p>').join('');
+  return '<article class="psd-card" data-plan-starter="'+esc(item.id)+'" data-starter-origin="'+(item.seed?'degreesteps':'community')+'"><div class="psd-card-main"><div class="psd-card-top"><p class="psd-school">'+esc(item.schoolName)+'</p><span class="psd-badge">'+(item.seed?'DegreeSteps starter':'Community starter')+'</span></div><h3>'+esc(item.programName)+'</h3><p class="psd-meta">'+esc(item.modality==='campus'?'On campus':item.modality==='hybrid'?'Hybrid':'Online')+(item.catalogYear?' · '+esc(item.catalogYear):' · Catalog not set')+'</p><p class="psd-outline"><strong>'+displayNumber(item.outlinedCredits)+'</strong> of '+displayNumber(item.totalCredits)+' '+esc(unit)+' outlined</p><p class="psd-open">'+(unallocated>0?displayNumber(unallocated)+' '+esc(creditWord(item.creditSystem,unallocated))+' of requirements to add':'All degree credits outlined')+(item.openChoiceCount?' · '+item.openChoiceCount+' requirement'+(item.openChoiceCount===1?' needs':'s need')+' course choices':'')+'</p><p class="psd-author">'+(item.seed?'From DegreeSteps research':'Shared by '+esc(item.authorAlias))+'</p>'+variantLinks+'</div><a class="pf-button pf-button-primary psd-open-plan" href="'+url+'">Customize this plan</a></article>';
  }
  function mount({document:doc=globalThis.document,window:win=globalThis.window,fetch:fetcher=globalThis.fetch,onChange=()=>{}}={}){
   const results=doc?.getElementById('program-results'),form=doc?.getElementById('program-filters'),more=doc?.getElementById('program-more');if(!results||!form||!more||typeof fetcher!=='function')return null;

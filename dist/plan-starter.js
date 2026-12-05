@@ -4,13 +4,14 @@
  const KIND='degree-plan-starter',VERSION=1,MAX_ROWS=180,MAX_BYTES=120000,MAX_CREDITS=500;
  const levels=['associate','bachelor','master','doctorate','specialist'],units=['semester','quarter','competency-unit'],modes=['online','campus','hybrid'];
  const fields=['kind','version','schoolId','schoolName','programName','programId','catalogYear','modality','level','creditSystem','totalCredits','sourceUrl','requirements','policies','choices','details'];
- const requirementFields=['id','code','title','credits','section','upperLevel','requiredAtUniversity','sourceUrl','details'];
+ const requirementFields=['id','code','title','credits','section','upperLevel','requiredAtUniversity','transferRequired','sourceUrl','details'];
  const choiceFields=['requirementId','provider','code','catalogId','title','credits','creditSystem','sourceUrl','upperLevel','creditOrigin','status'];
  const policyNames=['externalMaxCredits','alternativeMaxCredits','institutionMinCredits','upperMinCredits','lowerDivisionTransferMaxCredits','upperDivisionTransferMaxCredits','majorMinInstitutionCredits','majorResidencyMinCredits','majorResidencyBasisCredits','majorResidencyFraction','majorInstitutionFraction','fourYearInstitutionMinCredits','fourYearInstitutionMinimumIncludesReceivingInstitution'];
  const booleanPolicies=new Set(['fourYearInstitutionMinimumIncludesReceivingInstitution']),fractionPolicies=new Set(['majorResidencyFraction','majorInstitutionFraction']);
  const copy=v=>JSON.parse(JSON.stringify(v)),list=v=>Array.isArray(v)?v:[],near=(a,b)=>Math.abs(a-b)<0.001;
  const plain=v=>{if(!v||typeof v!=='object'||Array.isArray(v))return false;const p=Object.getPrototypeOf(v);return p===null||Object.getPrototypeOf(p)===null&&Object.prototype.hasOwnProperty.call(p,'constructor')&&p.constructor.name==='Object';};
  const codeKey=v=>String(v||'').normalize('NFKC').toUpperCase().replace(/[^A-Z0-9]/g,'');
+ function isReceivingProvider(provider,snapshot){const value=codeKey(provider);return Boolean(value)&&(value==='UNIVERSITY'||value===codeKey(snapshot?.schoolName)||value===codeKey(snapshot?.schoolId)||value===codeKey(String(snapshot?.schoolId||'').replace(/^school[-_:]/i,'')));}
  function only(v,allowed,label){if(!plain(v)||Object.keys(v).some(k=>!allowed.includes(k)))throw Error(label+' contains unsupported fields. Share the outline, not private records.');}
  function text(v,label,max,optional=false){if(optional&&(v===undefined||v===null||v===''))return'';if(typeof v!=='string'||!v.trim()||v.length>max||/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(v)||/<(?:script|iframe|object|style)\b/i.test(v))throw Error('Check '+label+'.');return v.trim();}
  function identifier(v,label,max=120){const value=text(v,label,max);if(!/^[A-Za-z0-9][A-Za-z0-9._:-]*$/.test(value)||['constructor','prototype','__proto__'].includes(value))throw Error('Check '+label+'.');return value;}
@@ -39,7 +40,9 @@
    const id=identifier(row.id,'the requirement ID'),code=text(row.code,'the requirement course code',100,true),key=codeKey(code);
    if(seenIds.has(id)||key&&seenCodes.has(key))throw Error('Do not count a requirement or named course twice.');seenIds.add(id);if(key)seenCodes.add(key);
    const credits=quantity(row.credits,'the requirement credits',200);outlined+=credits;
-   return{id,...(code?{code}:{}),title:text(row.title,'the requirement title',200),credits,section:text(row.section,'the requirement section',100),upperLevel:flag(row.upperLevel,'upper-level requirement'),requiredAtUniversity:flag(row.requiredAtUniversity,'university-only requirement'),...(row.sourceUrl?{sourceUrl:url(row.sourceUrl,'the requirement source')}: {}),...(row.details?{details:text(row.details,'the requirement details',1500)}:{})};
+   const requiredAtUniversity=flag(row.requiredAtUniversity,'university-only requirement'),transferRequired=flag(row.transferRequired,'transfer-required requirement');
+   if(requiredAtUniversity&&transferRequired)throw Error('A requirement cannot both require transfer credit and require credit at the university.');
+   return{id,...(code?{code}:{}),title:text(row.title,'the requirement title',200),credits,section:text(row.section,'the requirement section',100),upperLevel:flag(row.upperLevel,'upper-level requirement'),requiredAtUniversity,...(transferRequired?{transferRequired:true}:{}),...(row.sourceUrl?{sourceUrl:url(row.sourceUrl,'the requirement source')}: {}),...(row.details?{details:text(row.details,'the requirement details',1500)}:{})};
   });
   if(outlined>normalized.totalCredits+0.001)throw Error('The outlined requirements exceed the degree total. Check overlaps and duplicate credits.');
   if(value.policies!==undefined){only(value.policies,policyNames,'The policy facts');for(const[field,fact]of Object.entries(value.policies)){
@@ -62,6 +65,7 @@
    if(!codeKey(code)&&!catalogId)throw Error('Add the provider course code or choose a course from the catalog.');
    if(usedCourses.has(origin)||catalogId&&usedCatalogIds.has(catalogId))throw Error('Do not count the same source course twice.');usedCourses.add(origin);if(catalogId)usedCatalogIds.add(catalogId);
    if(requirement.requiredAtUniversity&&provider!=='University')throw Error('This requirement must be completed at the university.');
+   if(requirement.transferRequired&&isReceivingProvider(provider,normalized))throw Error('This requirement needs transfer credit from another college or provider.');
    if(choice.status!=='proposed')throw Error('A shared course choice is a proposal, not a school-accepted award.');
    const credits=quantity(choice.credits,'the chosen course credits',200);
    const allocated=(usedRequirements.get(requirementId)||0)+credits;if(allocated>requirement.credits+0.001||choice.creditSystem!==normalized.creditSystem)throw Error('The choices must fit within the requirement credits and use the same units.');usedRequirements.set(requirementId,allocated);
@@ -90,7 +94,7 @@
    if(!sections.has(sectionKey))sections.set(sectionKey,{id:'starter-section-'+(sections.size+1),title:row.section,requirementIds:[],sourceId:sid});sections.get(sectionKey).requirementIds.push(row.id);
    const proposed=[];
    for(const [index,choice]of (choices.get(row.id)||[]).entries()){const choiceSource=choice.sourceUrl?source(choice.sourceUrl,'Proposed course reference'):null;proposed.push({id:'starter-choice-'+row.id+'-'+(index+1),provider:choice.provider,...(choice.code?{code:choice.code}:{}),...(choice.catalogId?{catalogCourseId:choice.catalogId}:{}),title:choice.title,credits:choice.credits,creditSystem:snapshot.creditSystem,creditOrigin:choice.creditOrigin,upper:choice.upperLevel,...(choice.sourceUrl?{url:choice.sourceUrl}:{}),sourceIds:choiceSource?[choiceSource]:[],evidence:'conditional',evidenceType:'community-proposed-choice',conditions:['Proposed course choice. Its application to this degree has not been verified.'],receivingCode:row.code||undefined});}
-   return{id:row.id,...(row.code?{code:row.code}:{}),title:row.title,credits:row.credits,category:category(row.section),upper:row.upperLevel,institutionalOnly:row.requiredAtUniversity,sourceIds:[sid],studentProvided:true,starterRequirement:true,...(row.details?{starterDetails:row.details}:{}),options:[],starterChoices:proposed};
+   return{id:row.id,...(row.code?{code:row.code}:{}),title:row.title,credits:row.credits,category:category(row.section),upper:row.upperLevel,institutionalOnly:row.requiredAtUniversity,...(row.transferRequired?{transferRequired:true}:{}),sourceIds:[sid],studentProvided:true,starterRequirement:true,...(row.details?{starterDetails:row.details}:{}),options:[],starterChoices:proposed};
   });
   const policyReview=[];
   const model={id,school:snapshot.schoolName,title:snapshot.programName,level:snapshot.level,format:snapshot.modality==='campus'?'Residential':snapshot.modality==='online'?'Online':'Hybrid',creditSystem:snapshot.creditSystem,totalCredits:snapshot.totalCredits,catalog:snapshot.catalogYear,catalogYear:snapshot.catalogYear,requirements,sources,curriculumSections:[...sections.values()],starterMode:true,unallocatedRequirementCredits:facts.unallocatedCredits,starterSnapshot:copy(snapshot),coverageLabel:'Community starting plan',completeExecutablePathway:false,policyReview,policyEvidence:{},unresolved:[],auditProvenance:{status:'community-starter',reviewedByStudent:false,independentlyVerified:false,referenceUrl:snapshot.sourceUrl,...(options.templateId?{templateId:identifier(options.templateId,'the public template ID')} :{}),...(options.revision!==undefined?{templateRevision:options.revision}:{})}};
@@ -108,7 +112,7 @@
   const old=normalize(model.starterSnapshot),sourceById=new Map(list(model.sources).map(item=>[item.id,item]));
   const sectionById=new Map();for(const section of list(model.curriculumSections))for(const id of list(section.requirementIds))sectionById.set(id,section.title);
   const reference=ids=>list(ids).map(id=>sourceById.get(id)?.url).find(Boolean);
-  const requirements=list(model.requirements).map(row=>({id:row.id,...(row.code?{code:row.code}:{}),title:row.title,credits:row.credits,section:sectionById.get(row.id)||old.requirements.find(item=>item.id===row.id)?.section||'Requirements',upperLevel:row.upper===true,requiredAtUniversity:row.institutionalOnly===true,sourceUrl:reference(row.sourceIds)||old.sourceUrl,...(row.starterDetails?{details:row.starterDetails}:{})}));
+  const requirements=list(model.requirements).map(row=>({id:row.id,...(row.code?{code:row.code}:{}),title:row.title,credits:row.credits,section:sectionById.get(row.id)||old.requirements.find(item=>item.id===row.id)?.section||'Requirements',upperLevel:row.upper===true,requiredAtUniversity:row.institutionalOnly===true,...(row.transferRequired!==undefined?{transferRequired:row.transferRequired}:{}),sourceUrl:reference(row.sourceIds)||old.sourceUrl,...(row.starterDetails?{details:row.starterDetails}:{})}));
   const choices=[];
   for(const row of list(model.requirements)){
    for(const choice of list(row.starterChoices))choices.push({requirementId:row.id,provider:choice.provider,...(choice.code?{code:choice.code}:{}),...(choice.catalogCourseId?{catalogId:choice.catalogCourseId}:{}),title:choice.title,credits:choice.credits,creditSystem:choice.creditSystem||model.creditSystem,...((choice.url||reference(choice.sourceIds))?{sourceUrl:choice.url||reference(choice.sourceIds)}:{}),upperLevel:choice.upper===true,creditOrigin:choice.creditOrigin,status:'proposed'});
@@ -119,6 +123,7 @@
   if(!plain(model)||model.starterMode!==true||typeof model.id!=='string'||!/^student-audit-[A-Za-z0-9_-]{1,100}$/.test(model.id)||model.completeExecutablePathway!==false||model.auditProvenance?.status!=='community-starter'||model.auditProvenance.independentlyVerified!==false||model.auditProvenance.reviewedByStudent!==false||model.communityTemplate!==undefined||!['Online','Residential','Hybrid'].includes(model.format)||model.catalogYear!==model.catalog)throw Error('This starting plan cannot claim academic verification.');
   const sourceIds=new Set();for(const source of list(model.sources)){if(typeof source.id!=='string'||sourceIds.has(source.id))throw Error('This starting plan has duplicate source references.');url(source.url,'the source reference');sourceIds.add(source.id);}
   for(const row of list(model.requirements)){
+   if(row.transferRequired!==undefined&&typeof row.transferRequired!=='boolean')throw Error('Use true or false for a transfer-required requirement.');
    if(!Array.isArray(row.options)||row.options.length||!Array.isArray(row.starterChoices)||!list(row.sourceIds).length||row.sourceIds.some(id=>!sourceIds.has(id)))throw Error('This requirement needs a valid reference.');
    for(const option of row.starterChoices)if(option.evidence!=='conditional'||option.evidenceType!=='community-proposed-choice'||option.confirmed===true||option.status==='confirmed'||!Array.isArray(option.sourceIds)||option.sourceIds.some(id=>!sourceIds.has(id)))throw Error('A starting-plan course remains a proposal until its school evaluation is recorded separately.');
   }
@@ -147,5 +152,5 @@
   if(size(next.customCurricula)>220000||size(next)>480000)throw Error('This private plan is too large to save. Your previous plan has not been changed.');
   return next;
  }
- return Object.freeze({kind:KIND,version:VERSION,normalize,validate:normalize,summary,createEntry,validateModel,validateEntry,exportSnapshot,updateEntry,limits:Object.freeze({maxRows:MAX_ROWS,maxBytes:MAX_BYTES,maxCredits:MAX_CREDITS})});
+ return Object.freeze({kind:KIND,version:VERSION,normalize,validate:normalize,isReceivingProvider,summary,createEntry,validateModel,validateEntry,exportSnapshot,updateEntry,limits:Object.freeze({maxRows:MAX_ROWS,maxBytes:MAX_BYTES,maxCredits:MAX_CREDITS})});
 }));

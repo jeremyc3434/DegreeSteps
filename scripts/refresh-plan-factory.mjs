@@ -9,6 +9,7 @@ const scripts=[
   ['pathway-factory/compile.mjs',['--publish']],
   ['build-curriculum-registry.mjs',[]],
   ['build-research-references.mjs',[]],
+  ['phoenix-graduate-metadata.mjs',['--apply-rates']],
   ['build-plan-estimate-rates.mjs',[]],
   ['build-academic-registry.mjs',[]],
   ['build-pathway-quality-report.mjs',[]],
@@ -21,7 +22,12 @@ const scripts=[
   ['build-transfer-maximization-report.mjs',['--fail-on-improvement']],
   ['build-research-priorities.mjs',[]],
   ['build-school-research-batch.mjs',[]],
-  ['build-coach-index.mjs',[]]
+  ['build-coach-index.mjs',[]],
+  // Public school counts depend on current publication, starters and research;
+  // the two school-signal exports then consume that refreshed rankings roster.
+  ['build-college-rankings.mjs',[]],
+  ['build-accreditation-gate.mjs',[]],
+  ['build-school-reputation.mjs',[]]
 ];
 
 export function refreshPlan({check=false}={}){

@@ -47,7 +47,7 @@ test('current captures, source quantities and exact receiving scope fail closed 
 });
 
 test('the real kit compiles reviewed choices without dropping original requirements or options',async()=>{
- const applied=apply(kit,result),report=await verifyKit(applied,{asOf:'2026-11-29'});assert.deepEqual(report.errors,[]);
+ const applied=apply(kit,result),report=await verifyKit(applied,{asOf:'2026-12-05'});assert.deepEqual(report.errors,[]);
  const before=compileKit(kit).doc.models,after=compileKit(applied).doc.models;
  for(const context of contexts){
   const old=before.find(model=>model.id===context.modelId),model=after.find(model=>model.id===context.modelId),row=model.requirements.find(row=>row.id===context.requirementId),added=row.options.find(option=>option.code===context.sourceCode&&option.universityMapRecord?.mappingId===context.mappingId);

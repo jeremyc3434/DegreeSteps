@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "id": "liberty-associate-shared-award-scope-2026-12-05",
+  "reviewStatus": "approved",
+  "reviewedOn": "2026-12-05",
+  "school": "Liberty University",
+  "catalogYear": "2026-2027",
+  "format": "Online",
+  "level": "associate",
+  "creditSystem": "semester",
+  "reviewBasis": "Rereview of retained university degree-completion captures and the independently reviewed online receiving guides. Capture and underlying source review dates are preserved; this review adds explicit program scope, not new course awards.",
+  "programs": [
+    {
+      "modelId": "curriculum-liberty-accounting-aa-online",
+      "slug": "accounting-aa-online",
+      "title": "Accounting (A.A.) — Online",
+      "catalogYear": "2026-2027",
+      "format": "Online",
+      "level": "associate",
+      "creditSystem": "semester",
+      "retainedLedgerCredits": 60,
+      "degreeSource": {
+        "id": "liberty-accounting-aa-online-2026-2027-captured",
+        "title": "Accounting (A.A.) — Online official 2026–27 degree completion plan (captured)",
+        "url": "https://catalog.liberty.edu/undergraduate/colleges-schools/business/accounting-major-aa/accounting-aa-online/",
+        "checked": "2026-11-20",
+        "capture": "content/source-captures/2af0720cb69bfbe4.txt",
+        "sha256": "2af0720cb69bfbe4f128d57f35300f666269b028ae6dc171db8668c605f56036",
+        "fetchedAt": "2026-11-20T04:23:36.494Z",
+        "captureStatus": 200,
+        "captureHashMeaning": "Retained extracted degree-completion text, not PDF/HTML origin bytes."
+      },
+      "quotes": [
+        "25% Of major taken through Liberty University",
+        "15 Hours must be completed through Liberty University"
+      ],
+      "scopeNote": "Only exact named receiving-course requirements or separately unrestricted free electives can inherit a reviewed award. The existing 60-credit planning ledger and its unresolved UNIV 104/other program conditions are unchanged."
+    },
+    {
+      "modelId": "curriculum-liberty-apologetics-aa-online",
+      "slug": "apologetics-aa-online",
+      "title": "Apologetics (A.A.) — Online",
+      "catalogYear": "2026-2027",
+      "format": "Online",
+      "level": "associate",
+      "creditSystem": "semester",
+      "retainedLedgerCredits": 60,
+      "degreeSource": {
+        "id": "liberty-apologetics-aa-online-2026-2027-captured",
+        "title": "Apologetics (A.A.) — Online official 2026–27 degree completion plan (captured)",
+        "url": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/apologetics-major-aa/apologetics-aa/",
+        "checked": "2026-11-20",
+        "capture": "content/source-captures/43f1d44125cac1ac.txt",
+        "sha256": "43f1d44125cac1ac2c43939a8e71496ca12655470b97f84789dea2e1f687d4db",
+        "fetchedAt": "2026-11-20T04:23:33.194Z",
+        "captureStatus": 200,
+        "captureHashMeaning": "Retained extracted degree-completion text, not PDF/HTML origin bytes."
+      },
+      "quotes": [
+        "25% Of major taken through Liberty University",
+        "15 Hours must be completed through Liberty University"
+      ],
+      "scopeNote": "Only exact named receiving-course requirements or separately unrestricted free electives can inherit a reviewed award. The existing 60-credit planning ledger and its unresolved UNIV 104/other program conditions are unchanged."
+    },
+    {
+      "modelId": "curriculum-liberty-religion-aa-online",
+      "slug": "religion-aa-online",
+      "title": "Religion (A.A.) — Online",
+      "catalogYear": "2026-2027",
+      "format": "Online",
+      "level": "associate",
+      "creditSystem": "semester",
+      "retainedLedgerCredits": 60,
+      "degreeSource": {
+        "id": "liberty-religion-aa-online-2026-2027-captured",
+        "title": "Religion (A.A.) — Online official 2026–27 degree completion plan (captured)",
+        "url": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/religion-major-aa/religion-online/",
+        "checked": "2026-11-20",
+        "capture": "content/source-captures/dd895b04dc1640ee.txt",
+        "sha256": "dd895b04dc1640ee4c6512ed4d08da678c3c71860bb4efdc5c045647d169c027",
+        "fetchedAt": "2026-11-20T04:22:19.460Z",
+        "captureStatus": 200,
+        "captureHashMeaning": "Retained extracted degree-completion text, not PDF/HTML origin bytes."
+      },
+      "quotes": [
+        "25% Of major taken through Liberty University",
+        "15 Hours must be completed through Liberty University"
+      ],
+      "scopeNote": "Only exact named receiving-course requirements or separately unrestricted free electives can inherit a reviewed award. The existing 60-credit planning ledger and its unresolved UNIV 104/other program conditions are unchanged."
+    }
+  ],
+  "doesNotResolve": [
+    "UNIV 104 zero/three-credit eligibility or additional-credit scenarios",
+    "Christian Leaders academic-transcript admission or geographical eligibility",
+    "BUSI 105 prerequisite/offering conflicts",
+    "Program-specific major residency and course prerequisites",
+    "Individual transcript awards or original course completions"
+  ]
+}

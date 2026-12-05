@@ -15,7 +15,8 @@
     "bsba-marketing",
     "bs-general-management",
     "bs-healthcare-management",
-    "bs-computer-information-systems"
+    "bs-computer-information-systems",
+    "bs-international-business"
   ],
   "programDefaults": {
     "format": "Online",
@@ -384,6 +385,44 @@
             "creditUnit": "semester",
             "status": "listed",
             "checkedOn": "2026-11-27"
+          }
+        ]
+      },
+      {
+        "path": "content/curricula/tesu-international-business.json",
+        "programs": [
+          "bs-international-business"
+        ],
+        "checkedOn": "2026-12-05",
+        "sources": false,
+        "routes": [
+          {
+            "id": "tesu-bs-international-business",
+            "title": "B.S. in International Business",
+            "school": "Thomas Edison State University",
+            "schoolId": "tesu",
+            "level": "bachelor",
+            "modalities": [
+              "online"
+            ],
+            "field": "business",
+            "fields": [
+              "business"
+            ],
+            "goals": [
+              "career-growth",
+              "change-career"
+            ],
+            "paceModel": "course-term",
+            "url": "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bs-in-international-business/",
+            "sourceId": "tesu-bs-international-business-current-2026-12-05",
+            "degreeCredits": 120,
+            "creditUnit": "semester",
+            "status": "listed",
+            "checkedOn": "2026-12-05",
+            "notes": [
+              "Full official requirements; twelve transfer-required major credits await reviewed matches."
+            ]
           }
         ]
       }
@@ -3512,6 +3551,73 @@
         "citationRef": "turn726view0",
         "sourceUrl": "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/courses/cis-computer-information-systems/3000/cis-3510"
       }
+    },
+    {
+      "id": "tesu-bs-international-business-current-2026-12-05",
+      "title": "B.S. in International Business — exact current curriculum",
+      "kind": "university",
+      "url": "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bs-in-international-business/",
+      "checked": "2026-12-05",
+      "capture": "content/source-captures/b0e2ed118e4d5d58.txt",
+      "sha256": "b0e2ed118e4d5d5804ba9538fca5b7dbf3da63734d85097fdabbaf0bc1be05e9",
+      "sourceContentHash": "b0e2ed118e4d5d5804ba9538fca5b7dbf3da63734d85097fdabbaf0bc1be05e9",
+      "captureFormat": "connected-web-rendered-extract",
+      "citationRef": "turn1572view0",
+      "toolResponseReceipt": {
+        "path": "content/source-captures/retrievals/b9aab08f4b1044305030f721a47f96255f97f274bfc145b46f09ab3f87467e66.json",
+        "sha256": "b9aab08f4b1044305030f721a47f96255f97f274bfc145b46f09ab3f87467e66",
+        "citationRef": "turn1572view0",
+        "sourceUrl": "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bs-in-international-business/"
+      },
+      "roles": [
+        "curriculum",
+        "degree-placement",
+        "program-policy"
+      ]
+    },
+    {
+      "id": "tesu-eco4900-current-2026-12-05",
+      "title": "TESU current ECO-4900 International Economics",
+      "kind": "university",
+      "url": "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/courses/eco-economics/4000/eco-4900",
+      "checked": "2026-12-05",
+      "capture": "content/source-captures/8ffdbd32d6987729.txt",
+      "sha256": "8ffdbd32d6987729ae58d255b93ea75422087958a7f0121c6508c50308d7148a",
+      "sourceContentHash": "8ffdbd32d6987729ae58d255b93ea75422087958a7f0121c6508c50308d7148a",
+      "captureFormat": "connected-web-rendered-extract",
+      "citationRef": "turn1572view1",
+      "toolResponseReceipt": {
+        "path": "content/source-captures/retrievals/b9aab08f4b1044305030f721a47f96255f97f274bfc145b46f09ab3f87467e66.json",
+        "sha256": "b9aab08f4b1044305030f721a47f96255f97f274bfc145b46f09ab3f87467e66",
+        "citationRef": "turn1572view1",
+        "sourceUrl": "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/courses/eco-economics/4000/eco-4900"
+      },
+      "roles": [
+        "university-course",
+        "prerequisites"
+      ]
+    },
+    {
+      "id": "tesu-fin3340-current-2026-12-05",
+      "title": "TESU current FIN-3340 International Finance",
+      "kind": "university",
+      "url": "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/courses/fin-finance/3000/fin-3340",
+      "checked": "2026-12-05",
+      "capture": "content/source-captures/8ce4de578739733b.txt",
+      "sha256": "8ce4de578739733bc1ae960e681d96d63994c1556badef81dcb7061a5c047f11",
+      "sourceContentHash": "8ce4de578739733bc1ae960e681d96d63994c1556badef81dcb7061a5c047f11",
+      "captureFormat": "connected-web-rendered-extract",
+      "citationRef": "turn662view8",
+      "toolResponseReceipt": {
+        "path": "content/source-captures/retrievals/5e04b841abd5a13dd1cfbbb35a1333aeb6253aea9c15a432b977829f6e9912c5.json",
+        "sha256": "5e04b841abd5a13dd1cfbbb35a1333aeb6253aea9c15a432b977829f6e9912c5",
+        "citationRef": "turn662view8",
+        "sourceUrl": "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/courses/fin-finance/3000/fin-3340"
+      },
+      "roles": [
+        "university-course",
+        "prerequisites"
+      ]
     }
   ]
 }

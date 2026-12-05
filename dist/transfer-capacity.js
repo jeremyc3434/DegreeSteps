@@ -63,7 +63,12 @@
    else residency=declaredResidency===null?derived:Math.max(declaredResidency,derived);
   }
   if(total!==null&&[declaredLimit,residency].some(value=>value!==null&&value>total)){unknown('policyBounds','A transfer or university-credit policy exceeds the degree total.');residency=null;}
-  const transferLimit=declaredLimit!==null&&residency!==null&&total!==null?Math.min(declaredLimit,total-residency):null;
+  // A residency calculation can bound a solver without establishing that this
+  // program accepts an outside course. Keep that bound out of usable capacity.
+  const residencyCeilingOnly=program.externalCreditPolicyBasis==='residency-ceiling-only';
+  const conservativeResidency=program.residencyMinimumBasis==='conservative-planning-bound';
+  const modeledTransferLimit=declaredLimit!==null&&residency!==null&&total!==null?Math.min(declaredLimit,total-residency):null;
+  const transferLimit=residencyCeilingOnly||conservativeResidency?null:modeledTransferLimit;
   const altLimit=policy('alternativeMaxCredits',{optional:true}),upperMinimum=policy('upperMinCredits',{optional:true});
   let majorMinimum=policy('majorMinInstitutionCredits',{optional:true});
   if(own(program,'majorInstitutionFraction')||own(program,'majorResidencyBasisCredits')){
@@ -166,7 +171,8 @@
   }
   if(remainingCapacity!==null&&remainingCapacity<0)warn('transfer-cap-exceeded','The plan reserves more outside credits than the school’s transfer limit permits.');
   if(altLimit!==null&&used(alt)>altLimit+0.001)warn('alternative-cap-exceeded','The plan exceeds the combined alternative-credit limit.');
-  return {version:1,creditSystem:units,evidence:'planning-capacity-not-an-award',policyBasis:assumptions.length?'student-provided':'program-policy',verifiedPolicy:assumptions.length===0&&transferLimit!==null,assumedPolicyFields:[...new Set(assumptions)],totalCredits:total,completeRequirementLedger:completeLedger,unallocatedRequirementCredits:total===null?null:Math.max(0,total-sum(requirements,row=>finite(row.credits)?row.credits:0)),acceptedCredits:all.accepted,plannedCredits:all.planned,reportedCredits:all.reported,reservedCredits:reserved(all),unclassifiedCredits,transferLimit,remainingCapacity,policyHeadroom,overCapacityCredits:remainingCapacity===null?null:Math.max(0,-remainingCapacity),additionalTransferCurrentlyAllowed:timingAllowed,alternative:{limit:altLimit,...alt,reserved:reserved(alt),remaining:altLimit===null?null:altLimit-used(alt)},providers,university:{minimum:residency,...school,remainingMinimum:residency===null?null:Math.max(0,residency-school.accepted)},constraints:{upper:upperConstraint,major:majorConstraint,fourYear:fourConstraint,timing},fitAssessmentComplete,documentedOptionRequirementIds,eligibleOpenRequirementIds,unknowns,warnings};
+  const modeledOnly=residencyCeilingOnly||conservativeResidency;
+  return {version:1,creditSystem:units,evidence:'planning-capacity-not-an-award',policyBasis:assumptions.length?'student-provided':residencyCeilingOnly?'residency-ceiling-only':conservativeResidency?'conservative-planning-bound':'program-policy',verifiedPolicy:assumptions.length===0&&transferLimit!==null,...(modeledOnly?{...(residencyCeilingOnly?{programTransferPermission:'not-established'}:{}),modeledBounds:{transferLimit:modeledTransferLimit,remainingCapacity:invalidAllocation||modeledTransferLimit===null?null:modeledTransferLimit-used(all),policyHeadroom:modeledTransferLimit===null?null:modeledTransferLimit-used(all),universityMinimum:residency}}:{}),assumedPolicyFields:[...new Set(assumptions)],totalCredits:total,completeRequirementLedger:completeLedger,unallocatedRequirementCredits:total===null?null:Math.max(0,total-sum(requirements,row=>finite(row.credits)?row.credits:0)),acceptedCredits:all.accepted,plannedCredits:all.planned,reportedCredits:all.reported,reservedCredits:reserved(all),unclassifiedCredits,transferLimit,remainingCapacity,policyHeadroom,overCapacityCredits:remainingCapacity===null?null:Math.max(0,-remainingCapacity),additionalTransferCurrentlyAllowed:residencyCeilingOnly&&timingAllowed!==false?null:timingAllowed,alternative:{limit:altLimit,...alt,reserved:reserved(alt),remaining:altLimit===null?null:altLimit-used(alt)},providers,university:{minimum:conservativeResidency?null:residency,...school,remainingMinimum:conservativeResidency||residency===null?null:Math.max(0,residency-school.accepted)},constraints:{upper:upperConstraint,major:majorConstraint,fourYear:fourConstraint,timing},fitAssessmentComplete,documentedOptionRequirementIds,eligibleOpenRequirementIds,unknowns,warnings};
  }
  return Object.freeze({evaluate});
 }));

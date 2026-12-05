@@ -41,6 +41,7 @@ test('all three complete graduate CBE baselines retain their own evidence and pr
     assert.equal(model.level,'master');assert.equal(model.catalog,definition.catalog);assert.equal(model.creditSystem,'competency-unit');assert.equal(model.paceModel,'competency-subscription');assert.equal(model.paceSourceUrl,definition.url);
     assert.equal(model.sources.length,4);assert(model.sources.every(source=>source.kind==='university'&&source.capture&&source.sha256));assert(!model.sources.some(source=>source.roles?.includes('transfer-equivalency')));
     assert.equal(model.institutionMinCredits,definition.total*.5+4);assert.equal(model.externalMaxCredits,definition.total*.5);assert.equal(model.alternativeMaxCredits,undefined);assert.equal(policy.fraction,.5);assert.equal(policy.capstoneCredits,4);
+    assert.equal(model.externalCreditPolicyBasis,'residency-ceiling-only');assert.equal(model.residencyMinimumBasis,'conservative-planning-bound');
     assert.equal(model.policyEvidence.institutionMinCredits.derived,true);assert.equal(model.policyEvidence.institutionMinCredits.calculation,'0.5 * totalCredits + capstoneCredits');
     assert.match(model.policyEvidence.institutionMinCredits.basis,/not a university-printed program minimum/);
     assert(program.quotes.some(quote=>quote.text.includes('in addition to any required capstone course(s) or clinical(s).')));
@@ -62,7 +63,7 @@ test('all three complete graduate CBE baselines retain their own evidence and pr
 test('MBA guards reject undergraduate policy leakage, dropped capstones, invented transfer awards and changed editions',async()=>{
   const kit=await loadKit('content/pathway-kits/wgu'),doc=compileKit(kit).doc;
   assert.equal(await runGuards(kit,doc),7);
-  for(const mutate of [model=>model.residencyPolicy.fraction=.25,model=>model.institutionMinCredits=model.totalCredits*.25+4,model=>model.externalMaxCredits=model.totalCredits*.75,model=>model.requirements.at(-1).institutionalOnly=false,model=>model.requirements[0].options.push({id:'made-up-transfer',provider:'Sophia',code:'SOPH-0015',credits:3,sourceIds:[]}),model=>model.alternativeMaxCredits=0,model=>model.catalog='202611',model=>model.totalCredits++,model=>{const source=model.sources.find(source=>source.url.includes('/23797'));source.kind='provider';}]){
+  for(const mutate of [model=>model.residencyPolicy.fraction=.25,model=>model.institutionMinCredits=model.totalCredits*.25+4,model=>model.externalMaxCredits=model.totalCredits*.75,model=>model.requirements.at(-1).institutionalOnly=false,model=>model.requirements[0].options.push({id:'made-up-transfer',provider:'Sophia',code:'SOPH-0015',credits:3,sourceIds:[]}),model=>model.alternativeMaxCredits=0,model=>model.catalog='202611',model=>model.totalCredits++,model=>delete model.externalCreditPolicyBasis,model=>delete model.residencyMinimumBasis,model=>{const source=model.sources.find(source=>source.url.includes('/23797'));source.kind='provider';}]){
     const broken=clone(doc),model=broken.models.find(model=>model.id===MBA_PROGRAMS[0].modelId);mutate(model);await assert.rejects(()=>runGuards(kit,broken));
   }
 });
@@ -72,7 +73,7 @@ test('family source authoring is reproducible, leaves earlier requirement identi
   assert.deepEqual(legacy.requirements.map(row=>row.id),['mba-managing-organizations-and-leading-people','mba-managing-human-capital','mba-management-communication','mba-marketing','mba-accounting-for-decision-makers','mba-ethical-leadership','mba-financial-management','mba-data-driven-decision-making','mba-operations-management','mba-global-economics-for-managers','mba-mba-capstone']);
   const authored=authorMBAProgram(evidence.programs[0],evidence,{legacy});assert.deepEqual(authored.requirements.map(row=>row.id),legacy.requirements.map(row=>row.id));
   assert.deepEqual(await buildMBAFamily({check:true}),{programs:MBA_PROGRAMS.map(program=>({modelId:program.modelId,catalog:program.catalog,totalCredits:program.total,requirements:11,universityCredits:program.total,institutionMinCredits:program.total*.5+4})),receivingAwardsCreated:0,check:true});
-  const result=await verifyKit(kit,{asOf:'2026-11-26'});assert.deepEqual(result.errors,[]);
+  const result=await verifyKit(kit,{asOf:'2026-12-05'});assert.deepEqual(result.errors,[]);
 });
 
 test('existing discovery routes are referenced by MBA course models without publishing duplicate variants',async()=>{

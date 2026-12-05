@@ -66,6 +66,23 @@ test('Rise styles select browser QA even when a PR changes only CSS',()=>{
  for(const path of ['dist/plan-design.css','dist/plan-redesign.css','dist/programs.css','dist/discovery-design.css','dist/ds-overlays.css','dist/app-shell.css','dist/workspace-design.css'])assert(covered(path),path);
 });
 
+test('priority starter source, next-action and finder changes select the real student journeys and retain their artifacts',()=>{
+ for(const path of [
+  'priority-starter-student-browser.test.cjs',
+  'dist/plan-home.js','dist/plan-home.css','dist/programs.js','dist/programs.css',
+  'dist/plan-starter.js','dist/plan-starter-workspace.js','dist/plan-starter-workspace.css',
+  'dist/plan-starter-discovery.js','dist/plan-starter-discovery.css','dist/data/plan-starters.json',
+  'dist/sheet.js','dist/import-courses.js',
+  'scripts/build-plan-starters.mjs','scripts/liberty-aa-starter-scenarios.mjs',
+ ])assert(covered(path),'Priority journey changes must select browser QA: '+path);
+ const journeys=workflow.match(/      - name: Check desktop and phone journeys\n([\s\S]*?)(?=      - name: Report browser QA execution)/)?.[1];
+ assert(journeys,'The existing browser step remains present.');
+ assert.match(journeys,/^          node priority-starter-student-browser\.test\.cjs$/m,'The selected job must execute actual priority starter journeys.');
+ assert.match(journeys,/^          DEGREESTEPS_PRIORITY_STARTER_ARTIFACTS: outputs\/priority-starter\/browser$/m,'The new suite writes into the retained artifact directory.');
+ const artifacts=workflow.slice(workflow.indexOf('      - name: Save public screenshots'));
+ assert.match(artifacts,/^            outputs\/priority-starter\/browser$/m,'Screenshots and the machine-readable result must be uploaded.');
+});
+
 test('transfer directory matching keeps path boundaries and unrelated changes stay outside the suite',()=>{
  assert.equal(relevant([]),false);
  for(const path of ['dist/transfer.html','dist/transfer-archive/course/index.html','scripts/transfer-pages/other.mjs','docs/support-notes.md','server/email.mjs'])assert.equal(covered(path),false,path);

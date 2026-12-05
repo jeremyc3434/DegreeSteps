@@ -28,6 +28,8 @@ dist/student-checklist.js
 dist/student-checklist-view.js
 dist/student-checklist.css
 dist/plan.html
+dist/plan-home.js
+dist/plan-home.css
 dist/sheet.js
 dist/sheet.css
 dist/import-courses.js
@@ -130,9 +132,12 @@ dist/plan-starter-discovery.css
 dist/transfer-capacity.js
 dist/starter-course-suggestions.js
 dist/data/plan-starters.json
+scripts/build-plan-starters.mjs
+scripts/liberty-aa-starter-scenarios.mjs
 server/plan-starters.mjs
 plan-starter-discovery-browser.test.cjs
 community-starter-pilot-browser.test.cjs
+priority-starter-student-browser.test.cjs
 issue56-public-browser.test.cjs
 research-browser.test.cjs
 content/rankings/**
