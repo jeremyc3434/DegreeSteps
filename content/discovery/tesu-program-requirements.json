@@ -185,6 +185,31 @@
       ],
       "checkedOn": "2026-11-27",
       "quote": "Total Credit Hours: 120"
+    },
+    {
+      "id": "tesu-bs-international-business-current-2026-12-05",
+      "title": "B.S. in International Business — exact current curriculum",
+      "kind": "university",
+      "url": "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bs-in-international-business/",
+      "checked": "2026-12-05",
+      "capture": "content/source-captures/b0e2ed118e4d5d58.txt",
+      "sha256": "b0e2ed118e4d5d5804ba9538fca5b7dbf3da63734d85097fdabbaf0bc1be05e9",
+      "sourceContentHash": "b0e2ed118e4d5d5804ba9538fca5b7dbf3da63734d85097fdabbaf0bc1be05e9",
+      "captureFormat": "connected-web-rendered-extract",
+      "citationRef": "turn1572view0",
+      "toolResponseReceipt": {
+        "path": "content/source-captures/retrievals/b9aab08f4b1044305030f721a47f96255f97f274bfc145b46f09ab3f87467e66.json",
+        "sha256": "b9aab08f4b1044305030f721a47f96255f97f274bfc145b46f09ab3f87467e66",
+        "citationRef": "turn1572view0",
+        "sourceUrl": "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bs-in-international-business/"
+      },
+      "roles": [
+        "curriculum",
+        "degree-placement",
+        "program-policy"
+      ],
+      "checkedOn": "2026-12-05",
+      "quote": "Total Credit Hours: 120"
     }
   ],
   "reviews": [
@@ -766,6 +791,65 @@
         },
         {
           "id": "tesu-bs-computer-information-systems-accelerated-course-options-business-expansion-20261127",
+          "kind": "attendance",
+          "scope": "school-policy",
+          "label": "Four-week course options",
+          "detail": "TESU offers four-week accelerated sections for undergraduate learners as a separate course format. A specific course’s accelerated section and registration dates must be available; this standard online-course baseline does not assume those alternatives or promise a completion date.",
+          "sourceIds": [
+            "tesu-accelerated-course-option-20261126"
+          ],
+          "prominent": false,
+          "type": "accelerated-course-options"
+        }
+      ]
+    },
+    {
+      "id": "tesu-bs-international-business-requirements-business-expansion-20261205",
+      "modelIds": [
+        "curriculum-tesu-bs-international-business"
+      ],
+      "catalogIdentity": {
+        "kind": "reviewed-current-catalog",
+        "label": "Current undergraduate catalog · checked November 18, 2026",
+        "sourceId": "tesu-bs-international-business-current-2026-12-05",
+        "sourceUrl": "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bs-in-international-business/",
+        "checkedOn": "2026-12-05",
+        "sourceSha256": "b0e2ed118e4d5d5804ba9538fca5b7dbf3da63734d85097fdabbaf0bc1be05e9"
+      },
+      "modality": "online",
+      "programBindings": [
+        {
+          "modelId": "curriculum-tesu-bs-international-business",
+          "degreeUrl": "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bs-in-international-business/"
+        }
+      ],
+      "facts": [
+        {
+          "id": "tesu-bs-international-business-online-participation-business-expansion-20261205",
+          "kind": "attendance",
+          "scope": "school-policy",
+          "label": "Online participation expected",
+          "detail": "Standard online university courses follow a course calendar and require academic participation. Access is flexible, but simply viewing a course does not satisfy engagement requirements. This does not establish a live meeting time for a particular course.",
+          "sourceIds": [
+            "tesu-current-course-engagement-20261126"
+          ],
+          "prominent": false,
+          "type": "online-participation"
+        },
+        {
+          "id": "tesu-bs-international-business-assessment-formats-vary-business-expansion-20261205",
+          "kind": "assessment",
+          "scope": "school-policy",
+          "label": "Online assessment formats vary",
+          "detail": "Standard online university courses can use written assignments, discussions, proctored or nonproctored examinations, or other comprehensive assessments. The exact assessments for an individual university course are not classified here; this does not describe outside providers or every TESU credit-earning method.",
+          "sourceIds": [
+            "tesu-standard-online-assessments-20261126"
+          ],
+          "prominent": false,
+          "type": "assessment-formats-vary"
+        },
+        {
+          "id": "tesu-bs-international-business-accelerated-course-options-business-expansion-20261205",
           "kind": "attendance",
           "scope": "school-policy",
           "label": "Four-week course options",

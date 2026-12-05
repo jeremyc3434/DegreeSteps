@@ -7799,6 +7799,521 @@
           "business"
         ]
       }
+    },
+    {
+      "schoolId": "tesu",
+      "family": "business",
+      "slug": "bs-international-business",
+      "modelId": "curriculum-tesu-bs-international-business",
+      "routeIds": [
+        "tesu-bs-international-business"
+      ],
+      "title": "B.S. in International Business",
+      "programPath": "content/pathway-kits/tesu/programs/bs-international-business.json",
+      "outputPath": "content/curricula/tesu-international-business.json",
+      "catalog": "Current undergraduate catalog · checked November 18, 2026",
+      "level": "bachelor",
+      "modalities": [
+        "online"
+      ],
+      "creditSystem": "semester",
+      "totalCredits": 120,
+      "authoringReview": {
+        "status": "reviewed",
+        "reviewer": "DegreeSteps primary-source review",
+        "reviewedOn": "2026-12-05",
+        "method": "Exact current degree and complete individual course bodies; independently re-proven shared blocks. Four transfer-required slots have no invented course code or recommendation."
+      },
+      "publicationAuthority": "existing-academic-gates",
+      "stages": [
+        "course-placements",
+        "business-metadata"
+      ],
+      "sourceRefs": {
+        "degree": {
+          "kind": "reviewed-current-catalog",
+          "label": "Current undergraduate catalog · checked November 18, 2026",
+          "sourceUrl": "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bs-in-international-business/",
+          "checkedOn": "2026-12-05",
+          "sourceId": "tesu-bs-international-business-current-2026-12-05",
+          "sourceSha256": "b0e2ed118e4d5d5804ba9538fca5b7dbf3da63734d85097fdabbaf0bc1be05e9",
+          "capture": "content/source-captures/b0e2ed118e4d5d58.txt"
+        },
+        "modelSourceIds": [
+          "tesu-bs-international-business-current-2026-12-05",
+          "tesu-accounting-transfer-2026-11-18",
+          "tesu-accounting-grades-2026-11-18",
+          "tesu-accounting-business-policy-2026-11-18",
+          "tesu-common-acc1020-prerequisites-2026-11-18",
+          "tesu-common-fin3010-prerequisites-2026-11-18",
+          "tesu-common-bus2100-prerequisites-2026-11-18",
+          "tesu-common-sta2010-prerequisites-2026-11-18",
+          "tesu-common-man3720-prerequisites-2026-11-18",
+          "tesu-bus4210",
+          "tesu-art1000-current-2026-11-17",
+          "tesu-ant1010-current-2026-11-17",
+          "tesu-psy1010-current-2026-11-17",
+          "tesu-his1210-current-2026-11-17",
+          "tesu-accounting-bus1010-2026-11-18",
+          "tesu-accounting-residency-2026-11-18",
+          "tesu-accounting-alternative-cap-2026-11-18",
+          "tesu-provider-directory-2026-11-25",
+          "tesu-provider-review-policy-2026-11-25",
+          "tesu-liberal-taxonomy-placement-2026-11-26",
+          "tesu-eco4900-current-2026-12-05",
+          "tesu-fin3340-current-2026-12-05",
+          "tesu-tuition-2026-11-25",
+          "sophia-soph-0032-ace-tesu-equivalency-2026-11-20",
+          "tesu-current-catalogs-2026-11-20",
+          "tesu-provider-directory-2026-11-20",
+          "sophia-tesu-partner-page-2026-11-20",
+          "tesu-ace-nccrs-policy-2026-11-20",
+          "tesu-transcript-course-eligibility-2026-11-26",
+          "tesu-soph-0032-exact-period-option-2026-11-26",
+          "sophia-soph-0001-ace-tesu-equivalency-2026-11-20",
+          "tesu-soph-0001-exact-period-option-2026-11-26",
+          "sophia-soph-0084-ace-tesu-equivalency-2026-11-20",
+          "tesu-soph-0084-exact-period-option-2026-11-26",
+          "sophia-soph-0065-ace-tesu-equivalency-2026-11-20",
+          "tesu-soph-0065-exact-period-option-2026-11-26",
+          "sophia-soph-0015-ace-tesu-equivalency-2026-11-20",
+          "tesu-soph-0015-exact-period-option-2026-11-26",
+          "sophia-soph-0030-ace-tesu-equivalency-2026-11-20",
+          "tesu-soph-0030-exact-period-option-2026-11-26",
+          "sophia-soph-0010-ace-tesu-equivalency-2026-11-20",
+          "tesu-soph-0010-exact-period-option-2026-11-26",
+          "sophia-soph-0055-ace-tesu-equivalency-2026-11-20",
+          "tesu-soph-0055-exact-period-option-2026-11-26",
+          "sophia-soph-0023-ace-tesu-equivalency-2026-11-20",
+          "tesu-soph-0023-exact-period-option-2026-11-26",
+          "sophia-soph-0005-ace-tesu-equivalency-2026-11-20",
+          "tesu-soph-0005-exact-period-option-2026-11-26",
+          "sophia-soph-0012-ace-tesu-equivalency-2026-11-20",
+          "tesu-soph-0012-exact-period-option-2026-11-26",
+          "sophia-soph-0011-ace-tesu-equivalency-2026-11-20",
+          "tesu-soph-0011-exact-period-option-2026-11-26",
+          "sophia-soph-0069-ace-tesu-equivalency-2026-11-20",
+          "tesu-soph-0069-exact-period-option-2026-11-26",
+          "sophia-soph-0054-ace-tesu-equivalency-2026-11-20",
+          "tesu-soph-0054-exact-period-option-2026-11-26",
+          "sophia-soph-0024-ace-tesu-equivalency-2026-11-20",
+          "tesu-soph-0024-exact-period-option-2026-11-26",
+          "sophia-soph-0071-ace-tesu-equivalency-2026-11-20",
+          "tesu-soph-0071-exact-period-option-2026-11-26",
+          "sophia-soph-0022-ace-tesu-equivalency-2026-11-20",
+          "tesu-soph-0022-exact-period-option-2026-11-26",
+          "sophia-soph-0025-ace-tesu-equivalency-2026-11-20",
+          "tesu-soph-0025-exact-period-option-2026-11-26",
+          "sophia-soph-0049-ace-tesu-equivalency-2026-11-20",
+          "tesu-soph-0049-exact-period-option-2026-11-26",
+          "sophia-soph-0002-ace-tesu-equivalency-2026-11-20",
+          "tesu-soph-0002-exact-period-option-2026-11-26",
+          "sophia-soph-0014-ace-tesu-equivalency-2026-11-20",
+          "tesu-soph-0014-exact-period-option-2026-11-26",
+          "sophia-soph-0083-ace-tesu-equivalency-2026-11-20",
+          "tesu-soph-0083-exact-period-option-2026-11-26",
+          "tesu-soph-0047-ace-receiving-2026-11-26",
+          "tesu-soph-0047-exact-period-option-2026-11-26",
+          "tesu-soph-0057-ace-receiving-2026-11-26",
+          "tesu-soph-0057-exact-period-option-2026-11-26",
+          "tesu-soph-0058-ace-receiving-2026-11-26",
+          "tesu-soph-0058-exact-period-option-2026-11-26",
+          "tesu-soph-0062-ace-receiving-2026-11-26",
+          "tesu-soph-0062-exact-period-option-2026-11-26",
+          "tesu-soph-0064-ace-receiving-2026-11-26",
+          "tesu-soph-0064-exact-period-option-2026-11-26",
+          "tesu-soph-0066-ace-receiving-2026-11-26",
+          "tesu-soph-0066-exact-period-option-2026-11-26",
+          "tesu-soph-0086-ace-receiving-2026-11-26",
+          "tesu-soph-0086-exact-period-option-2026-11-26",
+          "tesu-soph-0090-ace-receiving-2026-11-26",
+          "tesu-soph-0090-exact-period-option-2026-11-26",
+          "tesu-soph-0092-ace-receiving-2026-11-26",
+          "tesu-soph-0092-exact-period-option-2026-11-26",
+          "tesu-soph-0096-ace-receiving-2026-11-26",
+          "tesu-soph-0096-exact-period-option-2026-11-26",
+          "tesu-soph-0061-ace-receiving-2026-11-26",
+          "tesu-soph-0061-exact-period-option-2026-11-26"
+        ]
+      },
+      "pricing": {
+        "comparison": {
+          "entryId": "tesu-standard",
+          "sourceUrl": "https://www.tesu.edu/tuition-financial-aid/tuition-fees/undergraduate.php",
+          "checkedOn": "2026-12-05",
+          "catalogIdentity": {
+            "kind": "reviewed-current-catalog",
+            "label": "Current undergraduate catalog · checked November 18, 2026",
+            "sourceUrl": "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bs-in-international-business/",
+            "checkedOn": "2026-12-05",
+            "sourceId": "tesu-bs-international-business-current-2026-12-05",
+            "sourceSha256": "b0e2ed118e4d5d5804ba9538fca5b7dbf3da63734d85097fdabbaf0bc1be05e9",
+            "capture": "content/source-captures/b0e2ed118e4d5d58.txt"
+          },
+          "modelId": "curriculum-tesu-bs-international-business",
+          "pricingSourceCheckedOn": "2026-11-25",
+          "pricingSourceIds": [
+            "tesu-tuition-2026-11-25"
+          ],
+          "reviewScope": "The exact current degree identity is bound to the retained standard undergraduate tuition comparison. The November 25 price-source review and amounts are unchanged; no new price review is claimed."
+        },
+        "rateIds": [
+          "tesu-standard-business-expansion-20261205"
+        ]
+      },
+      "context": {
+        "fitReviewIds": [
+          "tesu-business-expansion-standard-online-scheduled-20261205"
+        ],
+        "requirementReviewIds": [
+          "tesu-bs-international-business-requirements-business-expansion-20261205"
+        ],
+        "requirementsPath": "content/discovery/tesu-program-requirements.json"
+      },
+      "curriculum": {
+        "majorRequirements": [
+          {
+            "id": "international-business-introduction",
+            "title": "Introduction to International Business",
+            "credits": 3,
+            "category": "major",
+            "group": "area-of-study",
+            "subgroup": "area-of-study",
+            "institutionalOnly": false,
+            "transferRequired": true,
+            "selectionRequired": true,
+            "researchGap": true,
+            "sourceIds": [
+              "tesu-bs-international-business-current-2026-12-05"
+            ],
+            "sourceUrl": "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bs-in-international-business/",
+            "minimumGrade": "C",
+            "minimumGradeSourceIds": [
+              "tesu-accounting-transfer-2026-11-18",
+              "tesu-accounting-grades-2026-11-18",
+              "tesu-accounting-business-policy-2026-11-18"
+            ],
+            "details": "TESU lists this requirement as “-TRSFR REQ.” and supplies no TESU course code. The full requirement is included; no outside course or receiving-university course is recommended until its exact applicability is reviewed.",
+            "quotes": [
+              {
+                "sourceId": "tesu-bs-international-business-current-2026-12-05",
+                "text": "-TRSFR REQ. Introduction to International Business 3"
+              }
+            ]
+          },
+          {
+            "id": "eco4900",
+            "code": "ECO-4900",
+            "title": "International Economics",
+            "credits": 3,
+            "category": "major",
+            "group": "area-of-study",
+            "subgroup": "area-of-study",
+            "upper": true,
+            "institutionalOnly": false,
+            "minimumGrade": "C",
+            "minimumGradeSourceIds": [
+              "tesu-accounting-transfer-2026-11-18",
+              "tesu-accounting-grades-2026-11-18",
+              "tesu-accounting-business-policy-2026-11-18"
+            ],
+            "sourceIds": [
+              "tesu-bs-international-business-current-2026-12-05",
+              "tesu-eco4900-current-2026-12-05"
+            ],
+            "quotes": [
+              {
+                "sourceId": "tesu-bs-international-business-current-2026-12-05",
+                "text": "ECO-4900 International Economics 3"
+              }
+            ],
+            "advisoryNote": "The catalog advises six credits in economics or comparable knowledge and experience. This outline already includes ECO-1110 and ECO-1120 in the business core; the advisory is not recast as a separate formal prerequisite.",
+            "advisorySourceIds": [
+              "tesu-eco4900-current-2026-12-05"
+            ]
+          },
+          {
+            "id": "fin3340",
+            "code": "FIN-3340",
+            "title": "International Finance",
+            "credits": 3,
+            "category": "major",
+            "group": "area-of-study",
+            "subgroup": "area-of-study",
+            "upper": true,
+            "institutionalOnly": false,
+            "minimumGrade": "C",
+            "minimumGradeSourceIds": [
+              "tesu-accounting-transfer-2026-11-18",
+              "tesu-accounting-grades-2026-11-18",
+              "tesu-accounting-business-policy-2026-11-18"
+            ],
+            "sourceIds": [
+              "tesu-bs-international-business-current-2026-12-05",
+              "tesu-fin3340-current-2026-12-05"
+            ],
+            "quotes": [
+              {
+                "sourceId": "tesu-bs-international-business-current-2026-12-05",
+                "text": "FIN-3340 International Finance 3"
+              }
+            ]
+          },
+          {
+            "id": "international-business-elective-1",
+            "title": "International Business elective 1",
+            "credits": 3,
+            "category": "major",
+            "group": "area-of-study",
+            "subgroup": "area-of-study",
+            "institutionalOnly": false,
+            "transferRequired": true,
+            "selectionRequired": true,
+            "researchGap": true,
+            "sourceIds": [
+              "tesu-bs-international-business-current-2026-12-05"
+            ],
+            "sourceUrl": "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bs-in-international-business/",
+            "minimumGrade": "C",
+            "minimumGradeSourceIds": [
+              "tesu-accounting-transfer-2026-11-18",
+              "tesu-accounting-grades-2026-11-18",
+              "tesu-accounting-business-policy-2026-11-18"
+            ],
+            "details": "TESU lists this requirement as “-TRSFR REQ.” and supplies no TESU course code. The full requirement is included; no outside course or receiving-university course is recommended until its exact applicability is reviewed.",
+            "quotes": [
+              {
+                "sourceId": "tesu-bs-international-business-current-2026-12-05",
+                "text": "-TRSFR REQ. International Business Electives 9"
+              }
+            ]
+          },
+          {
+            "id": "international-business-elective-2",
+            "title": "International Business elective 2",
+            "credits": 3,
+            "category": "major",
+            "group": "area-of-study",
+            "subgroup": "area-of-study",
+            "institutionalOnly": false,
+            "transferRequired": true,
+            "selectionRequired": true,
+            "researchGap": true,
+            "sourceIds": [
+              "tesu-bs-international-business-current-2026-12-05"
+            ],
+            "sourceUrl": "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bs-in-international-business/",
+            "minimumGrade": "C",
+            "minimumGradeSourceIds": [
+              "tesu-accounting-transfer-2026-11-18",
+              "tesu-accounting-grades-2026-11-18",
+              "tesu-accounting-business-policy-2026-11-18"
+            ],
+            "details": "TESU lists this requirement as “-TRSFR REQ.” and supplies no TESU course code. The full requirement is included; no outside course or receiving-university course is recommended until its exact applicability is reviewed.",
+            "quotes": [
+              {
+                "sourceId": "tesu-bs-international-business-current-2026-12-05",
+                "text": "-TRSFR REQ. International Business Electives 9"
+              }
+            ]
+          },
+          {
+            "id": "international-business-elective-3",
+            "title": "International Business elective 3",
+            "credits": 3,
+            "category": "major",
+            "group": "area-of-study",
+            "subgroup": "area-of-study",
+            "institutionalOnly": false,
+            "transferRequired": true,
+            "selectionRequired": true,
+            "researchGap": true,
+            "sourceIds": [
+              "tesu-bs-international-business-current-2026-12-05"
+            ],
+            "sourceUrl": "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bs-in-international-business/",
+            "minimumGrade": "C",
+            "minimumGradeSourceIds": [
+              "tesu-accounting-transfer-2026-11-18",
+              "tesu-accounting-grades-2026-11-18",
+              "tesu-accounting-business-policy-2026-11-18"
+            ],
+            "details": "TESU lists this requirement as “-TRSFR REQ.” and supplies no TESU course code. The full requirement is included; no outside course or receiving-university course is recommended until its exact applicability is reviewed.",
+            "quotes": [
+              {
+                "sourceId": "tesu-bs-international-business-current-2026-12-05",
+                "text": "-TRSFR REQ. International Business Electives 9"
+              }
+            ]
+          }
+        ],
+        "constraints": {
+          "policyEvidence": {
+            "institutionMinCredits": {
+              "value": 15,
+              "creditSystem": "semester",
+              "sourceIds": [
+                "tesu-accounting-residency-2026-11-18"
+              ],
+              "scope": "Standard nonmilitary 15-credit AC, OL/NU, GS or e-Pack course-residency route."
+            },
+            "externalMaxCredits": {
+              "value": 105,
+              "creditSystem": "semester",
+              "sourceIds": [
+                "tesu-bs-international-business-current-2026-12-05",
+                "tesu-accounting-residency-2026-11-18"
+              ],
+              "scope": "Derived bound for the selected standard-residency route, not a universal transfer guarantee.",
+              "calculation": "120 degree credits minus 15 TESU course-residency credits."
+            },
+            "alternativeMaxCredits": {
+              "value": 90,
+              "creditSystem": "semester",
+              "sourceIds": [
+                "tesu-accounting-alternative-cap-2026-11-18",
+                "tesu-accounting-transfer-2026-11-18"
+              ],
+              "scope": "Combined ACE/NCCRS, CLEP, DSST, AP, military/corporate training and other approved noncollegiate credit."
+            },
+            "upperMinCredits": {
+              "value": 18,
+              "creditSystem": "semester",
+              "sourceIds": [
+                "tesu-bs-international-business-current-2026-12-05",
+                "tesu-accounting-business-policy-2026-11-18"
+              ],
+              "scope": "At least 12 upper-level area-of-study credits, the three-credit upper-level capstone, and an additional three upper-level business-core or area credits are required. The two named area courses supply six upper credits; at least six additional upper credits must come from the twelve unmatched transfer-required area credits."
+            }
+          },
+          "upperGroupMinimums": [
+            {
+              "group": "area-of-study",
+              "credits": 12
+            },
+            {
+              "group": "business-core",
+              "credits": 3
+            },
+            {
+              "groups": [
+                "area-of-study",
+                "business-core"
+              ],
+              "credits": 18
+            }
+          ],
+          "existingCreditReview": {
+            "kind": "tesu-business-course-currency",
+            "sourceIds": [
+              "tesu-accounting-business-policy-2026-11-18"
+            ],
+            "groups": [
+              {
+                "id": "business-area",
+                "title": "B.S. in International Business area of study",
+                "requirementIds": [
+                  "international-business-introduction",
+                  "eco4900",
+                  "fin3340",
+                  "international-business-elective-1",
+                  "international-business-elective-2",
+                  "international-business-elective-3"
+                ],
+                "maxAgeYears": 10,
+                "maxOlderCredits": 9,
+                "totalCredits": 18
+              },
+              {
+                "id": "business-capstone",
+                "title": "Business capstone",
+                "requirementIds": [
+                  "bus4210"
+                ],
+                "maxAgeYears": 5,
+                "maxOlderCredits": 0,
+                "totalCredits": 3
+              }
+            ]
+          },
+          "transferPolicyReview": {
+            "checked": "2026-11-18",
+            "alternativeMaxCredits": 90,
+            "alternativeMaxScope": "Combined noncollegiate sources; not 90 credits per provider.",
+            "duplicatesCountOnce": true,
+            "requiredInstitutionalCourses": [
+              "SOS-1100",
+              "BUS-4210"
+            ],
+            "sourceIds": [
+              "tesu-accounting-transfer-2026-11-18",
+              "tesu-accounting-alternative-cap-2026-11-18"
+            ],
+            "residencyNote": "Standard nonmilitary 15-credit eligible-course residency; exams alone do not fulfill it. Edison Accelerate and military alternatives are separate scenarios."
+          },
+          "gradePolicy": {
+            "minimumGrade": "C",
+            "scope": "composition-business-core-and-area-of-study",
+            "sourceIds": [
+              "tesu-accounting-transfer-2026-11-18",
+              "tesu-accounting-grades-2026-11-18",
+              "tesu-accounting-business-policy-2026-11-18"
+            ],
+            "checked": "2026-11-18",
+            "detail": "Composition, Professional Business Requirements and this degree’s area of study require C or better. Other general education and electives retain their applicable grade rules."
+          },
+          "unresolved": [
+            {
+              "id": "tesu-bs-international-business-personal-catalog",
+              "status": "personal-task",
+              "owner": "student",
+              "message": "Have TESU apply your enrollment catalog and evaluate any previous coursework.",
+              "sourceIds": [
+                "tesu-bs-international-business-current-2026-12-05",
+                "tesu-accounting-transfer-2026-11-18"
+              ]
+            },
+            {
+              "id": "tesu-bs-international-business-personal-residency",
+              "status": "personal-task",
+              "owner": "student",
+              "message": "If you use military benefits or Edison Accelerate, select the residency route that applies to you.",
+              "sourceIds": [
+                "tesu-accounting-residency-2026-11-18"
+              ]
+            }
+          ]
+        },
+        "policies": {
+          "oneAwardPerSourceCourse": {
+            "value": true,
+            "sourceIds": [
+              "tesu-liberal-taxonomy-placement-2026-11-26"
+            ],
+            "quotes": [
+              {
+                "sourceId": "tesu-liberal-taxonomy-placement-2026-11-26",
+                "text": "Some courses can be used to satisfy requirements in more than one category, but each course may only be used once in a degree."
+              }
+            ]
+          }
+        }
+      },
+      "placementBasis": {
+        "kind": "reviewed-business-primary",
+        "capture": "content/source-captures/b0e2ed118e4d5d58.txt",
+        "degreeSourceId": "tesu-bs-international-business-current-2026-12-05",
+        "freeElectiveCredits": 15
+      },
+      "metadataBasis": {
+        "degreePath": "/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bs-in-international-business"
+      },
+      "discovery": {
+        "field": "business",
+        "fields": [
+          "business"
+        ]
+      }
     }
   ]
 }

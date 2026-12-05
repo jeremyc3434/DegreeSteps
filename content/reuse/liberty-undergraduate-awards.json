@@ -148,6 +148,26 @@
       "originalSourceId": "soph-0021-current-provider-2026-11-18"
     },
     {
+      "id": "liberty-shared-source-4967f15363c2a2238775ff89",
+      "kind": "ace",
+      "title": "ACE Study.com Biology101 SDCM0001 version5",
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=1646a087-bf1b-f111-8341-000d3a3063b4&oid=82099b28-9016-e811-810f-5065f38bf0e1&org=Study.com%2C+LLC",
+      "roles": [
+        "provider-identity"
+      ],
+      "checkedOn": "2026-11-18",
+      "sourceHtmlSha256": "d58d4b507c58da80182624e74f3522d766bc4071761f36f204cc1bf397925a09",
+      "capturedAt": "2026-11-18T23:29:18.262343+00:00",
+      "retrieval": "Actual official ACE exhibit body: exact ACE ID, organization course ID, version, selected recommendation period, semester quantity, level and minimum score reviewed.",
+      "provider": "Study.com",
+      "courseCodes": [
+        "SDCM-0001"
+      ],
+      "sourceContentHash": "sha256:d58d4b507c58da80182624e74f3522d766bc4071761f36f204cc1bf397925a09",
+      "sha256": "d58d4b507c58da80182624e74f3522d766bc4071761f36f204cc1bf397925a09",
+      "originalSourceId": "ace-study-biology101-v5-2026-11-18"
+    },
+    {
       "id": "liberty-shared-source-49dbc1624f2b56c1b553b411",
       "kind": "provider",
       "title": "Sophia current IT Career Exploration offering",
@@ -948,6 +968,50 @@
       }
     },
     {
+      "id": "study-sdcm-0001-v5",
+      "provider": "Study.com",
+      "code": "SDCM-0001",
+      "title": "Biology 101: Intro to Biology",
+      "courseVersion": "5",
+      "providerCourseCode": "Biology 101",
+      "codeAliases": [
+        "Biology 101"
+      ],
+      "sourceCredits": 3,
+      "sourceCreditSystem": "semester",
+      "sourceUpper": false,
+      "sourceCreditBasis": "Existing independent Biology 101 ACE version-5 review, original three semester hours and current recommendation window. The receiving award is bound separately to Liberty’s official online guide.",
+      "recommendationStart": "2026-05-01",
+      "recommendationEnd": "2029-04-30",
+      "providerCoursePassingPercent": 70,
+      "identitySourceIds": [
+        "liberty-shared-source-4967f15363c2a2238775ff89"
+      ],
+      "url": "https://study.com/academy/course/introduction-to-biology.html",
+      "providerOfferingObservation": {
+        "aceId": "SDCM-0001",
+        "offered": true,
+        "sourceCredits": 3,
+        "sourceCreditSystem": "semester",
+        "sourceUpper": false,
+        "url": "https://study.com/academy/course/introduction-to-biology.html",
+        "checkedOn": "2026-11-18",
+        "supportsIdentityHash": false,
+        "method": "Previously reviewed official provider offering; retained observation, not a new December retrieval."
+      },
+      "eligibilityReview": {
+        "status": "current-provider-version-reviewed",
+        "eligibleToStart": true,
+        "recommendationPeriodStatus": "reviewed-current-window"
+      },
+      "scopeAdoptionReview": {
+        "reviewedOn": "2026-12-05",
+        "sourceReviewId": "liberty-cj-study-identities-2026-11-18",
+        "sourceCheckedOn": "2026-11-18",
+        "newReceivingAwardCreated": false
+      }
+    },
+    {
       "id": "study-sdcm-0169-v4",
       "provider": "Study.com",
       "code": "SDCM-0169",
@@ -1132,6 +1196,76 @@
   ],
   "awards": [
     {
+      "id": "liberty-online-sdcm-0001-biol-101-associate",
+      "providerCourseId": "study-sdcm-0001-v5",
+      "receivingCode": "BIOL 101",
+      "receivingTitle": "Principles of Biology",
+      "credits": 3,
+      "creditSystem": "semester",
+      "upper": false,
+      "evidence": "published",
+      "sourceIds": [
+        "liberty-shared-source-5e9f7058990f651dfb537ed5"
+      ],
+      "scopeSourceIds": [
+        "liberty-shared-source-2160c6c9c00b58dfeb1e01f0",
+        "liberty-shared-source-5e9f7058990f651dfb537ed5"
+      ],
+      "scopeQuote": "Liberty University — Transfer Equivalency Guide for Study.com — updated on May 2026",
+      "sourcePage": 1,
+      "reviewedExtract": "SDCM-0001      Biology 101                     Intro to Biology                                   3      BIOL 101          Principles of Biology                                3",
+      "scope": {
+        "school": "Liberty University",
+        "catalog": "2026-2027",
+        "modality": "online",
+        "level": "associate",
+        "programIds": [
+          "curriculum-liberty-accounting-aa-online",
+          "curriculum-liberty-apologetics-aa-online",
+          "curriculum-liberty-business-aa-online",
+          "curriculum-liberty-interdisciplinary-aa-online",
+          "curriculum-liberty-psychology-aa-online",
+          "curriculum-liberty-religion-aa-online"
+        ]
+      }
+    },
+    {
+      "id": "liberty-online-sdcm-0001-biol-101-bachelor",
+      "providerCourseId": "study-sdcm-0001-v5",
+      "receivingCode": "BIOL 101",
+      "receivingTitle": "Principles of Biology",
+      "credits": 3,
+      "creditSystem": "semester",
+      "upper": false,
+      "evidence": "published",
+      "sourceIds": [
+        "liberty-shared-source-5e9f7058990f651dfb537ed5"
+      ],
+      "scopeSourceIds": [
+        "liberty-shared-source-2160c6c9c00b58dfeb1e01f0",
+        "liberty-shared-source-5e9f7058990f651dfb537ed5"
+      ],
+      "scopeQuote": "Liberty University — Transfer Equivalency Guide for Study.com — updated on May 2026",
+      "sourcePage": 1,
+      "reviewedExtract": "SDCM-0001      Biology 101                     Intro to Biology                                   3      BIOL 101          Principles of Biology                                3",
+      "scope": {
+        "school": "Liberty University",
+        "catalog": "2026-2027",
+        "modality": "online",
+        "level": "bachelor",
+        "programIds": [
+          "curriculum-liberty-accounting-bs-online",
+          "curriculum-liberty-business-bs-online",
+          "curriculum-liberty-healthcare-administration-bs-online",
+          "curriculum-liberty-history-bs-online",
+          "curriculum-liberty-human-services-bs-online",
+          "curriculum-liberty-psychology-addictions-online",
+          "curriculum-liberty-psychology-bs-online",
+          "liberty-criminal-justice-online"
+        ]
+      }
+    },
+    {
       "id": "liberty-online-sdcm-0169-busi-344-associate",
       "providerCourseId": "study-sdcm-0169-v4",
       "receivingCode": "BUSI 344",
@@ -1156,9 +1290,12 @@
         "modality": "online",
         "level": "associate",
         "programIds": [
+          "curriculum-liberty-accounting-aa-online",
+          "curriculum-liberty-apologetics-aa-online",
           "curriculum-liberty-business-aa-online",
           "curriculum-liberty-interdisciplinary-aa-online",
-          "curriculum-liberty-psychology-aa-online"
+          "curriculum-liberty-psychology-aa-online",
+          "curriculum-liberty-religion-aa-online"
         ]
       }
     },
@@ -1223,9 +1360,12 @@
         "modality": "online",
         "level": "associate",
         "programIds": [
+          "curriculum-liberty-accounting-aa-online",
+          "curriculum-liberty-apologetics-aa-online",
           "curriculum-liberty-business-aa-online",
           "curriculum-liberty-interdisciplinary-aa-online",
-          "curriculum-liberty-psychology-aa-online"
+          "curriculum-liberty-psychology-aa-online",
+          "curriculum-liberty-religion-aa-online"
         ]
       }
     },
@@ -1290,9 +1430,12 @@
         "modality": "online",
         "level": "associate",
         "programIds": [
+          "curriculum-liberty-accounting-aa-online",
+          "curriculum-liberty-apologetics-aa-online",
           "curriculum-liberty-business-aa-online",
           "curriculum-liberty-interdisciplinary-aa-online",
-          "curriculum-liberty-psychology-aa-online"
+          "curriculum-liberty-psychology-aa-online",
+          "curriculum-liberty-religion-aa-online"
         ]
       }
     },
@@ -1357,9 +1500,12 @@
         "modality": "online",
         "level": "associate",
         "programIds": [
+          "curriculum-liberty-accounting-aa-online",
+          "curriculum-liberty-apologetics-aa-online",
           "curriculum-liberty-business-aa-online",
           "curriculum-liberty-interdisciplinary-aa-online",
-          "curriculum-liberty-psychology-aa-online"
+          "curriculum-liberty-psychology-aa-online",
+          "curriculum-liberty-religion-aa-online"
         ]
       }
     },
@@ -1424,9 +1570,12 @@
         "modality": "online",
         "level": "associate",
         "programIds": [
+          "curriculum-liberty-accounting-aa-online",
+          "curriculum-liberty-apologetics-aa-online",
           "curriculum-liberty-business-aa-online",
           "curriculum-liberty-interdisciplinary-aa-online",
-          "curriculum-liberty-psychology-aa-online"
+          "curriculum-liberty-psychology-aa-online",
+          "curriculum-liberty-religion-aa-online"
         ]
       }
     },
@@ -1491,9 +1640,12 @@
         "modality": "online",
         "level": "associate",
         "programIds": [
+          "curriculum-liberty-accounting-aa-online",
+          "curriculum-liberty-apologetics-aa-online",
           "curriculum-liberty-business-aa-online",
           "curriculum-liberty-interdisciplinary-aa-online",
-          "curriculum-liberty-psychology-aa-online"
+          "curriculum-liberty-psychology-aa-online",
+          "curriculum-liberty-religion-aa-online"
         ]
       }
     },
@@ -1558,9 +1710,12 @@
         "modality": "online",
         "level": "associate",
         "programIds": [
+          "curriculum-liberty-accounting-aa-online",
+          "curriculum-liberty-apologetics-aa-online",
           "curriculum-liberty-business-aa-online",
           "curriculum-liberty-interdisciplinary-aa-online",
-          "curriculum-liberty-psychology-aa-online"
+          "curriculum-liberty-psychology-aa-online",
+          "curriculum-liberty-religion-aa-online"
         ]
       }
     },
@@ -1625,9 +1780,12 @@
         "modality": "online",
         "level": "associate",
         "programIds": [
+          "curriculum-liberty-accounting-aa-online",
+          "curriculum-liberty-apologetics-aa-online",
           "curriculum-liberty-business-aa-online",
           "curriculum-liberty-interdisciplinary-aa-online",
-          "curriculum-liberty-psychology-aa-online"
+          "curriculum-liberty-psychology-aa-online",
+          "curriculum-liberty-religion-aa-online"
         ]
       }
     },
@@ -1692,9 +1850,12 @@
         "modality": "online",
         "level": "associate",
         "programIds": [
+          "curriculum-liberty-accounting-aa-online",
+          "curriculum-liberty-apologetics-aa-online",
           "curriculum-liberty-business-aa-online",
           "curriculum-liberty-interdisciplinary-aa-online",
-          "curriculum-liberty-psychology-aa-online"
+          "curriculum-liberty-psychology-aa-online",
+          "curriculum-liberty-religion-aa-online"
         ]
       }
     },
@@ -1759,9 +1920,12 @@
         "modality": "online",
         "level": "associate",
         "programIds": [
+          "curriculum-liberty-accounting-aa-online",
+          "curriculum-liberty-apologetics-aa-online",
           "curriculum-liberty-business-aa-online",
           "curriculum-liberty-interdisciplinary-aa-online",
-          "curriculum-liberty-psychology-aa-online"
+          "curriculum-liberty-psychology-aa-online",
+          "curriculum-liberty-religion-aa-online"
         ]
       }
     },
@@ -1826,9 +1990,12 @@
         "modality": "online",
         "level": "associate",
         "programIds": [
+          "curriculum-liberty-accounting-aa-online",
+          "curriculum-liberty-apologetics-aa-online",
           "curriculum-liberty-business-aa-online",
           "curriculum-liberty-interdisciplinary-aa-online",
-          "curriculum-liberty-psychology-aa-online"
+          "curriculum-liberty-psychology-aa-online",
+          "curriculum-liberty-religion-aa-online"
         ]
       }
     },
@@ -1893,9 +2060,12 @@
         "modality": "online",
         "level": "associate",
         "programIds": [
+          "curriculum-liberty-accounting-aa-online",
+          "curriculum-liberty-apologetics-aa-online",
           "curriculum-liberty-business-aa-online",
           "curriculum-liberty-interdisciplinary-aa-online",
-          "curriculum-liberty-psychology-aa-online"
+          "curriculum-liberty-psychology-aa-online",
+          "curriculum-liberty-religion-aa-online"
         ]
       }
     },
@@ -1960,9 +2130,12 @@
         "modality": "online",
         "level": "associate",
         "programIds": [
+          "curriculum-liberty-accounting-aa-online",
+          "curriculum-liberty-apologetics-aa-online",
           "curriculum-liberty-business-aa-online",
           "curriculum-liberty-interdisciplinary-aa-online",
-          "curriculum-liberty-psychology-aa-online"
+          "curriculum-liberty-psychology-aa-online",
+          "curriculum-liberty-religion-aa-online"
         ]
       }
     },
@@ -2027,9 +2200,12 @@
         "modality": "online",
         "level": "associate",
         "programIds": [
+          "curriculum-liberty-accounting-aa-online",
+          "curriculum-liberty-apologetics-aa-online",
           "curriculum-liberty-business-aa-online",
           "curriculum-liberty-interdisciplinary-aa-online",
-          "curriculum-liberty-psychology-aa-online"
+          "curriculum-liberty-psychology-aa-online",
+          "curriculum-liberty-religion-aa-online"
         ]
       }
     },
@@ -2094,9 +2270,12 @@
         "modality": "online",
         "level": "associate",
         "programIds": [
+          "curriculum-liberty-accounting-aa-online",
+          "curriculum-liberty-apologetics-aa-online",
           "curriculum-liberty-business-aa-online",
           "curriculum-liberty-interdisciplinary-aa-online",
-          "curriculum-liberty-psychology-aa-online"
+          "curriculum-liberty-psychology-aa-online",
+          "curriculum-liberty-religion-aa-online"
         ]
       }
     },
@@ -2161,9 +2340,12 @@
         "modality": "online",
         "level": "associate",
         "programIds": [
+          "curriculum-liberty-accounting-aa-online",
+          "curriculum-liberty-apologetics-aa-online",
           "curriculum-liberty-business-aa-online",
           "curriculum-liberty-interdisciplinary-aa-online",
-          "curriculum-liberty-psychology-aa-online"
+          "curriculum-liberty-psychology-aa-online",
+          "curriculum-liberty-religion-aa-online"
         ]
       }
     },
@@ -2209,9 +2391,12 @@
       "id": "liberty-online-associate-exact",
       "kind": "exact",
       "modelIds": [
+        "curriculum-liberty-accounting-aa-online",
+        "curriculum-liberty-apologetics-aa-online",
         "curriculum-liberty-business-aa-online",
         "curriculum-liberty-interdisciplinary-aa-online",
-        "curriculum-liberty-psychology-aa-online"
+        "curriculum-liberty-psychology-aa-online",
+        "curriculum-liberty-religion-aa-online"
       ],
       "sourceIds": [
         "liberty-shared-source-2160c6c9c00b58dfeb1e01f0"
@@ -2232,16 +2417,20 @@
         "liberty-online-sdcm-0172-busi-311-associate",
         "liberty-online-sdcm-0209-busi-419-associate",
         "liberty-online-sdcm-0170-info-320-associate",
-        "liberty-online-sdcm-0169-busi-344-associate"
+        "liberty-online-sdcm-0169-busi-344-associate",
+        "liberty-online-sdcm-0001-biol-101-associate"
       ]
     },
     {
       "id": "liberty-online-associate-free-elective",
       "kind": "free-elective",
       "modelIds": [
+        "curriculum-liberty-accounting-aa-online",
+        "curriculum-liberty-apologetics-aa-online",
         "curriculum-liberty-business-aa-online",
         "curriculum-liberty-interdisciplinary-aa-online",
-        "curriculum-liberty-psychology-aa-online"
+        "curriculum-liberty-psychology-aa-online",
+        "curriculum-liberty-religion-aa-online"
       ],
       "sourceIds": [
         "liberty-shared-source-2160c6c9c00b58dfeb1e01f0"
@@ -2262,7 +2451,8 @@
         "liberty-online-sdcm-0172-busi-311-associate",
         "liberty-online-sdcm-0209-busi-419-associate",
         "liberty-online-sdcm-0170-info-320-associate",
-        "liberty-online-sdcm-0169-busi-344-associate"
+        "liberty-online-sdcm-0169-busi-344-associate",
+        "liberty-online-sdcm-0001-biol-101-associate"
       ]
     },
     {
@@ -2297,7 +2487,8 @@
         "liberty-online-sdcm-0172-busi-311-bachelor",
         "liberty-online-sdcm-0209-busi-419-bachelor",
         "liberty-online-sdcm-0170-info-320-bachelor",
-        "liberty-online-sdcm-0169-busi-344-bachelor"
+        "liberty-online-sdcm-0169-busi-344-bachelor",
+        "liberty-online-sdcm-0001-biol-101-bachelor"
       ]
     },
     {
@@ -2332,7 +2523,8 @@
         "liberty-online-sdcm-0172-busi-311-bachelor",
         "liberty-online-sdcm-0209-busi-419-bachelor",
         "liberty-online-sdcm-0170-info-320-bachelor",
-        "liberty-online-sdcm-0169-busi-344-bachelor"
+        "liberty-online-sdcm-0169-busi-344-bachelor",
+        "liberty-online-sdcm-0001-biol-101-bachelor"
       ]
     }
   ],
@@ -2340,13 +2532,16 @@
     "guide": "051909fa2442e846e4bcbdb71e9792ca8b3bc0f9fbfa2e529a08de869f7997a6",
     "identities": "2079abe63ddfe8c282304c52efe4031c5829bce878a47063fff6f37d725aad98",
     "health": "699e7e76b1ed1c43ffa58487c74f8470e4788a2b6ea0a5f07cc07f2a69a790b5",
-    "extraIdentities": "e4f1d3f4a7463156c84a1bf0f5b86344ffb7f839c583db5dbbc40df4bde09829",
-    "policy": "1403e5c663394b7e9604835a4d34cadff0649b56affcccb2881b31a08bbff1d3"
+    "extraIdentities": "fd461ebe9156b864d7ba3056c9854fc72f885e931cdf6d812b7e4a60c00bb80a",
+    "policy": "1403e5c663394b7e9604835a4d34cadff0649b56affcccb2881b31a08bbff1d3",
+    "scopeExtension": "ef53cda31bd345f29e5573db6502bfe15327e3b056797a3e253a86ee762c0c86"
   },
   "scopeReview": {
-    "basis": "The reviewed university-hosted online transfer tables establish named school receiving awards. The current undergraduate catalog supplies online associate/bachelor policy scope and unrestricted elective-credit policy. Explicit model IDs are retained from that separately reviewed policy packet. Exact degree requirements remain independently bound to their own sources; no residential, graduate, unlisted future program, university-only course, restricted major elective or individual student award inherits this bundle.",
+    "basis": "The reviewed university-hosted online transfer tables establish named school receiving awards. The current undergraduate catalog supplies online associate/bachelor policy scope and unrestricted elective-credit policy. Explicit model IDs come from the separately reviewed policy packet and source-bound associate scope extension. Exact degree requirements remain independently bound to their own sources; no residential, graduate, unlisted future program, university-only course, restricted major elective or individual student award inherits this bundle.",
     "programIds": [
+      "curriculum-liberty-accounting-aa-online",
       "curriculum-liberty-accounting-bs-online",
+      "curriculum-liberty-apologetics-aa-online",
       "curriculum-liberty-business-aa-online",
       "curriculum-liberty-business-bs-online",
       "curriculum-liberty-healthcare-administration-bs-online",
@@ -2356,12 +2551,112 @@
       "curriculum-liberty-psychology-aa-online",
       "curriculum-liberty-psychology-addictions-online",
       "curriculum-liberty-psychology-bs-online",
+      "curriculum-liberty-religion-aa-online",
       "liberty-criminal-justice-online"
     ],
     "catalogSourceId": "liberty-shared-source-2160c6c9c00b58dfeb1e01f0",
     "reviewedGuideAwardCount": 299,
-    "independentProviderCourseCount": 16,
-    "compositeAwardsExcluded": 5
+    "independentProviderCourseCount": 17,
+    "compositeAwardsExcluded": 5,
+    "extensionReview": {
+      "version": 1,
+      "id": "liberty-associate-shared-award-scope-2026-12-05",
+      "reviewStatus": "approved",
+      "reviewedOn": "2026-12-05",
+      "school": "Liberty University",
+      "catalogYear": "2026-2027",
+      "format": "Online",
+      "level": "associate",
+      "creditSystem": "semester",
+      "reviewBasis": "Rereview of retained university degree-completion captures and the independently reviewed online receiving guides. Capture and underlying source review dates are preserved; this review adds explicit program scope, not new course awards.",
+      "programs": [
+        {
+          "modelId": "curriculum-liberty-accounting-aa-online",
+          "slug": "accounting-aa-online",
+          "title": "Accounting (A.A.) — Online",
+          "catalogYear": "2026-2027",
+          "format": "Online",
+          "level": "associate",
+          "creditSystem": "semester",
+          "retainedLedgerCredits": 60,
+          "degreeSource": {
+            "id": "liberty-accounting-aa-online-2026-2027-captured",
+            "title": "Accounting (A.A.) — Online official 2026–27 degree completion plan (captured)",
+            "url": "https://catalog.liberty.edu/undergraduate/colleges-schools/business/accounting-major-aa/accounting-aa-online/",
+            "checked": "2026-11-20",
+            "capture": "content/source-captures/2af0720cb69bfbe4.txt",
+            "sha256": "2af0720cb69bfbe4f128d57f35300f666269b028ae6dc171db8668c605f56036",
+            "fetchedAt": "2026-11-20T04:23:36.494Z",
+            "captureStatus": 200,
+            "captureHashMeaning": "Retained extracted degree-completion text, not PDF/HTML origin bytes."
+          },
+          "quotes": [
+            "25% Of major taken through Liberty University",
+            "15 Hours must be completed through Liberty University"
+          ],
+          "scopeNote": "Only exact named receiving-course requirements or separately unrestricted free electives can inherit a reviewed award. The existing 60-credit planning ledger and its unresolved UNIV 104/other program conditions are unchanged."
+        },
+        {
+          "modelId": "curriculum-liberty-apologetics-aa-online",
+          "slug": "apologetics-aa-online",
+          "title": "Apologetics (A.A.) — Online",
+          "catalogYear": "2026-2027",
+          "format": "Online",
+          "level": "associate",
+          "creditSystem": "semester",
+          "retainedLedgerCredits": 60,
+          "degreeSource": {
+            "id": "liberty-apologetics-aa-online-2026-2027-captured",
+            "title": "Apologetics (A.A.) — Online official 2026–27 degree completion plan (captured)",
+            "url": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/apologetics-major-aa/apologetics-aa/",
+            "checked": "2026-11-20",
+            "capture": "content/source-captures/43f1d44125cac1ac.txt",
+            "sha256": "43f1d44125cac1ac2c43939a8e71496ca12655470b97f84789dea2e1f687d4db",
+            "fetchedAt": "2026-11-20T04:23:33.194Z",
+            "captureStatus": 200,
+            "captureHashMeaning": "Retained extracted degree-completion text, not PDF/HTML origin bytes."
+          },
+          "quotes": [
+            "25% Of major taken through Liberty University",
+            "15 Hours must be completed through Liberty University"
+          ],
+          "scopeNote": "Only exact named receiving-course requirements or separately unrestricted free electives can inherit a reviewed award. The existing 60-credit planning ledger and its unresolved UNIV 104/other program conditions are unchanged."
+        },
+        {
+          "modelId": "curriculum-liberty-religion-aa-online",
+          "slug": "religion-aa-online",
+          "title": "Religion (A.A.) — Online",
+          "catalogYear": "2026-2027",
+          "format": "Online",
+          "level": "associate",
+          "creditSystem": "semester",
+          "retainedLedgerCredits": 60,
+          "degreeSource": {
+            "id": "liberty-religion-aa-online-2026-2027-captured",
+            "title": "Religion (A.A.) — Online official 2026–27 degree completion plan (captured)",
+            "url": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/religion-major-aa/religion-online/",
+            "checked": "2026-11-20",
+            "capture": "content/source-captures/dd895b04dc1640ee.txt",
+            "sha256": "dd895b04dc1640ee4c6512ed4d08da678c3c71860bb4efdc5c045647d169c027",
+            "fetchedAt": "2026-11-20T04:22:19.460Z",
+            "captureStatus": 200,
+            "captureHashMeaning": "Retained extracted degree-completion text, not PDF/HTML origin bytes."
+          },
+          "quotes": [
+            "25% Of major taken through Liberty University",
+            "15 Hours must be completed through Liberty University"
+          ],
+          "scopeNote": "Only exact named receiving-course requirements or separately unrestricted free electives can inherit a reviewed award. The existing 60-credit planning ledger and its unresolved UNIV 104/other program conditions are unchanged."
+        }
+      ],
+      "doesNotResolve": [
+        "UNIV 104 zero/three-credit eligibility or additional-credit scenarios",
+        "Christian Leaders academic-transcript admission or geographical eligibility",
+        "BUSI 105 prerequisite/offering conflicts",
+        "Program-specific major residency and course prerequisites",
+        "Individual transcript awards or original course completions"
+      ]
+    }
   },
   "publicationAllowed": false,
   "personalAwardsCreated": 0,

@@ -43,8 +43,8 @@
   function enrollmentAt(state, draft) {
     const p = state.profile || {}, school = planSchool(draft);
     if (!school) return false;
-    if (p.learnerStage === 'enrolled' && p.currentSchool) return sameSchool(p.currentSchool, school);
     if (declinedSchools(state).includes(schoolKey(school))) return false;
+    if (p.learnerStage === 'enrolled' && p.currentSchool) return sameSchool(p.currentSchool, school);
     if (['new', 'returning', 'high-school'].includes(p.learnerStage)) return false;
     if (p.learnerStage === 'enrolled' && p.planningIntent === 'finish-current') return true;
     return null;

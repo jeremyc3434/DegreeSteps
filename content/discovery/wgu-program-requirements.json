@@ -86,6 +86,30 @@
       "quote": "bachelor’s degree from a recognized, accredited institution.\nNOTE: You do not need to take the GRE or GMAT",
       "capture": "content/source-captures/32731087fcd70232.txt",
       "sha256": "32731087fcd70232626feed924b2766bc320a845cf230cd84af0d0aa206587e9"
+    },
+    {
+      "id": "wgu-msml-admissions-20261205",
+      "title": "WGU MSML prior-degree and admission-test requirements",
+      "quote": "bachelor’s degree from a recognized, accredited institution.\nNOTE: You do not need to take the GRE or GMAT",
+      "url": "https://www.wgu.edu/online-business-degrees/management-leadership-masters-program.html",
+      "kind": "university",
+      "checkedOn": "2026-12-05",
+      "capture": "content/source-captures/bd9cec3af2932634.txt",
+      "sha256": "bd9cec3af29326344c0816b90355cf0882bfd9965bec7b57c378ee6c4dcb79be",
+      "originalRetrievedAt": "2026-12-05T18:27:56.427Z"
+    },
+    {
+      "id": "wgu-msml-capstone-20261205",
+      "title": "WGU December 2026 catalog: C210 MSML culminating assessment",
+      "quote": "This course is the culminating assessment of the MSML curriculum",
+      "url": "https://www.wgu.edu/content/dam/wgu-65-assets/western-governors/documents/institutional-catalog/2026/catalog-december-2026.pdf",
+      "kind": "university",
+      "checkedOn": "2026-12-05",
+      "capture": "content/source-captures/bbdbcc574287518f.txt",
+      "sha256": "bbdbcc574287518f3852343b0831e17f818ff5c1af5a1dfb7be239c2c9043384",
+      "originalRetrievedAt": "2026-12-05T18:27:56.249Z",
+      "documentSha256": "c11c97119961c81aa4a29c754c2e9d8686c4836f49d35b558aa357b35dc6912c",
+      "pages": "270-271"
     }
   ],
   "reviews": [
@@ -1119,6 +1143,61 @@
           ],
           "prominent": false,
           "type": "proctored-assessments"
+        }
+      ]
+    },
+    {
+      "id": "wgu-msml-requirements-20261205",
+      "modelIds": [
+        "curriculum-wgu-catalog-361f89603efa8208"
+      ],
+      "catalogYear": "202007",
+      "modality": "online",
+      "programBindings": [
+        {
+          "modelId": "curriculum-wgu-catalog-361f89603efa8208",
+          "degreeUrl": "https://www.wgu.edu/online-business-degrees/management-leadership-masters-program.html"
+        }
+      ],
+      "facts": [
+        {
+          "id": "wgu-msml-prior-degree-20261205",
+          "kind": "admission",
+          "scope": "program",
+          "type": "prior-degree",
+          "label": "Bachelor’s degree required",
+          "detail": "Submit transcripts verifying a bachelor’s degree from a recognized, accredited institution. WGU evaluates individual admission.",
+          "sourceIds": [
+            "wgu-msml-admissions-20261205"
+          ],
+          "prominent": true
+        },
+        {
+          "id": "wgu-msml-no-gre-gmat-20261205",
+          "kind": "admission",
+          "scope": "program",
+          "type": "no-gre-gmat",
+          "label": "GRE/GMAT not required for admission",
+          "detail": "This MSML program does not require the GRE or GMAT for admission. This entry-test policy does not describe the assessments in its university courses.",
+          "sourceIds": [
+            "wgu-msml-admissions-20261205"
+          ],
+          "prominent": true
+        },
+        {
+          "id": "wgu-msml-capstone-synthesis-20261205",
+          "kind": "assessment",
+          "scope": "course",
+          "type": "capstone-synthesis",
+          "label": "Management and leadership capstone",
+          "detail": "C210 is the MSML program’s culminating assessment. Students synthesize concepts from previously completed coursework and demonstrate management and leadership understanding. The catalog description does not set a separate completed-credit threshold or establish how the assessment is monitored.",
+          "courseCodes": [
+            "C210"
+          ],
+          "sourceIds": [
+            "wgu-msml-capstone-20261205"
+          ],
+          "prominent": false
         }
       ]
     }

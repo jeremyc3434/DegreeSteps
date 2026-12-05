@@ -45,6 +45,7 @@ test('all active source and standalone curricula load once per file and preserve
   const {catalog, models} = await ready;
   const researchedReady=new Map([
     ['curriculum-wgu-catalog-ecceaa488637ac83',{external:69,institutional:41}],
+    ['curriculum-wgu-catalog-361f89603efa8208',{external:0,institutional:31}],
     ['liberty-business-residential',{external:83,institutional:37}],
     ['liberty-criminal-justice-online',{external:72,institutional:48}],
     ['liberty-criminal-justice-residential',{external:74,institutional:46}],
@@ -85,6 +86,10 @@ test('all active source and standalone curricula load once per file and preserve
   const wguBounded=require('./content/pathway-kits/wgu/reviews/current-ledger-residency-2026-11-26.json'),wguMBA=require('./content/pathway-kits/wgu/reviews/mba-family-2026-11-26.json');
   const addedWGU=[...wguBounded.programs.map(program=>program.modelId),'curriculum-wgu-catalog-b2a8a37d4fbedabd','curriculum-wgu-catalog-b83ee97289a0732a','curriculum-wgu-catalog-c4a7efe739d67a5c'];
   assert.equal(addedWGU.length,8);assert.equal(wguMBA.programs.length,3);
+  const msml=models.find(model=>model.id==='curriculum-wgu-catalog-361f89603efa8208');
+  assert(msml);assert.equal(msml.catalog,'202007');assert.equal(msml.totalCredits,31);assert.equal(msml.requirements.length,10);
+  assert(msml.requirements.every(row=>row.options.every(option=>option.provider==='University')),'The MSML baseline contains no approved outside graduate coursework');
+  assert.equal(msml.externalCreditPolicyBasis,'residency-ceiling-only','A complete all-WGU baseline does not grant transfer permission');
   for(const modelId of addedWGU){const expected=researchedReady.get(modelId),outcome=quality.programs.find(program=>program.modelId===modelId);assert(expected&&outcome,modelId+' exact reviewed WGU expansion');assert.equal(outcome.publication.ready,true,modelId);assert.equal(outcome.metrics.degreeCredits,expected.external+expected.institutional,modelId);assert.equal(outcome.metrics.publishedOutsideCredits,expected.external,modelId);assert.equal(outcome.metrics.conditionalOutsideCredits,0,modelId);assert.equal(outcome.execution.awardedCreditsInBaseline,0,modelId);}
   for(const modelId of ['curriculum-liberty-interdisciplinary-aa-online','curriculum-liberty-psychology-bs-residential','curriculum-umpi-maol-yourpace','curriculum-wgu-bs-data-analytics-reviewed','curriculum-wgu-bs-cloud-network-engineering-general-reviewed','curriculum-wgu-bs-cloud-network-engineering-aws-reviewed','curriculum-wgu-bs-cloud-network-engineering-cisco-reviewed','curriculum-wgu-bs-cloud-network-engineering-azure-reviewed']){
     const outcome=quality.programs.find(program=>program.modelId===modelId),expected=researchedReady.get(modelId);
@@ -109,8 +114,22 @@ test('all active source and standalone curricula load once per file and preserve
     assert.equal(draft.program.id, entry.id);
     assert.equal(draft.plan.rows.length, draft.program.requirements.length, entry.id);
     assert.equal(new Set(draft.plan.rows.map(row => row.requirementId)).size, draft.plan.rows.length, entry.id);
-    assert.equal(draft.plan.totals.accounted, draft.program.totalCredits, entry.id);
-    assert.equal(draft.plan.validation.academicCountsValid, true, entry.id);
+    if(entry.id==='curriculum-tesu-bs-international-business'){
+      const ids=['international-business-introduction','international-business-elective-1','international-business-elective-2','international-business-elective-3'];
+      const required=draft.program.requirements.filter(row=>row.transferRequired);
+      assert.deepEqual(required.map(row=>row.id),ids);
+      assert.equal(required.reduce((sum,row)=>sum+row.credits,0),12);
+      for(const row of required){assert.deepEqual(row.options,[]);assert.equal(row.code,undefined);assert(row.sourceIds.includes('tesu-bs-international-business-current-2026-12-05'));}
+      const gaps=draft.plan.rows.filter(row=>ids.includes(row.requirementId));
+      assert.equal(gaps.length,4);assert(gaps.every(row=>row.option===null&&row.status==='unresolved'));
+      assert.equal(draft.plan.totals.accounted,108,'The twelve transfer-required credits have no invented receiving-university fallback');
+      assert.equal(draft.plan.validation.academicCountsValid,false);
+      assert.deepEqual(draft.plan.validation.errors.filter(error=>error.code==='unfilled_requirement').map(error=>error.requirementId).sort(),[...ids].sort());
+      assert.equal(researchedReady.has(entry.id),false);assert.equal(quality.programs.find(program=>program.modelId===entry.id).publication.ready,false);
+    }else{
+      assert.equal(draft.plan.totals.accounted, draft.program.totalCredits, entry.id);
+      assert.equal(draft.plan.validation.academicCountsValid, true, entry.id);
+    }
     assert.deepEqual(draft.targetIssues, [], entry.id);
     assert.equal(draft.plan.totals.confirmed, 0, entry.id);
     if(researchedReady.has(entry.id)){

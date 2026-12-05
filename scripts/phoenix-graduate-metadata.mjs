@@ -32,12 +32,15 @@ export async function validatePhoenixGraduateMetadata(){
 export function mergePhoenixRates(existing,packet){
  const result=clone(existing);result.checkedOn=[existing.checkedOn,packet.checkedOn].sort().at(-1);const ids=new Set(packet.entries.flatMap(x=>x.modelIds)),entryIds=new Set(packet.entries.map(x=>x.id));
  assert(!result.entries.some(entry=>entry.modelIds.some(id=>ids.has(id))&&!entryIds.has(entry.id)),'Another reviewed estimate already owns one of these exact Phoenix programs');
- result.entries=result.entries.filter(entry=>!entryIds.has(entry.id));result.entries.push(...clone(packet.entries));
+ // A later school writer may append another reviewed profile. Replaying this
+ // overlay must preserve its position rather than making the check depend on
+ // which school ran last. Replace exact owned IDs in place; append only new IDs.
+ for(const entry of packet.entries){const index=result.entries.findIndex(old=>old.id===entry.id);if(index<0)result.entries.push(clone(entry));else result.entries[index]=clone(entry);}
  for(const source of packet.sources){const old=result.sources.find(x=>x.id===source.id);if(old)assert.deepEqual(old,source,'A prior Phoenix source may not silently change');else result.sources.push(clone(source));}
  Estimate.assertRates(result);return result;
 }
 export async function buildPhoenixGraduateMetadata({applyRates=false,check=false}={}){
- const {rates,models}=await validatePhoenixGraduateMetadata();if(applyRates){const path='content/estimates/plan-estimate-rates.json',existing=await read(path),merged=mergePhoenixRates(existing,rates),bytes=JSON.stringify(merged,null,2)+'\n';if(check)assert.equal(await readFile(resolve(root,path),'utf8'),bytes,'Merge the exact reviewed Phoenix rates after other school metadata writers finish');else await writeFile(resolve(root,path),bytes);}
+ const {rates,models}=await validatePhoenixGraduateMetadata();if(applyRates){const path='content/estimates/plan-estimate-rates.json',existing=await read(path),merged=mergePhoenixRates(existing,rates),bytes=JSON.stringify(merged,null,2)+'\n';if(check)assert((await readFile(resolve(root,path),'utf8'))===bytes,'Apply the exact reviewed Phoenix rate overlay before exporting public rates');else await writeFile(resolve(root,path),bytes);}
  return {models:models.map(x=>x.id),prominentEligibility:true,reviewedRateEntries:rates.entries.length,appliedRates:applyRates,check,personalAdmissionsGranted:0,outsideAwardsCreated:0};
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){assert(process.argv.slice(2).every(x=>['--apply-rates','--check'].includes(x)));console.log(JSON.stringify(await buildPhoenixGraduateMetadata({applyRates:process.argv.includes('--apply-rates'),check:process.argv.includes('--check')})));}

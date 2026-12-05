@@ -31,14 +31,18 @@ test('compile(kit) preserves all five originally migrated TESU registry models w
   assert.equal(result.status,0,result.stderr||result.stdout);
 });
 
-test('the TESU kit preserves five original plus three historical documents and publishes two separately reviewed November27 degrees exactly',async()=>{
-  const result=await verifyKit(kit,{asOf:'2026-11-27'});
+test('the TESU kit preserves its old eight and November27 two documents while compiling the separately reviewed December5 International Business ledger',async()=>{
+  const result=await verifyKit(kit,{asOf:'2026-12-05'});
   assert.deepEqual(result.errors,[]);
   assert.equal(await runGuards(kit,doc),guards.length);assert.ok(guards.length>=9);
   const historicalPaths=[...files.map(name=>'content/curricula/'+name+'.json'),'content/curricula/tesu-human-resources-organizational-management.json','content/curricula/tesu-marketing.json','content/curricula/tesu-bs-general-management.json'],additionalPaths=['content/curricula/tesu-healthcare-management.json','content/curricula/tesu-computer-information-systems.json'];
-  assert.equal(historicalPaths.length,8);assert.deepEqual(documents.filter(document=>historicalPaths.includes(document.path)).map(document=>document.path),historicalPaths);assert.deepEqual(documents.map(d=>d.path),[...historicalPaths,...additionalPaths]);
+  const decemberPath='content/curricula/tesu-international-business.json';
+  assert.equal(historicalPaths.length,8);assert.deepEqual(documents.filter(document=>historicalPaths.includes(document.path)).map(document=>document.path),historicalPaths);assert.deepEqual(documents.map(d=>d.path),[...historicalPaths,...additionalPaths,decemberPath]);
   const placementReview=await readJSON(resolve(dir,'course-placements-review-2026-11-27.json')),additionalIds=['curriculum-tesu-bs-healthcare-management','curriculum-tesu-bs-computer-information-systems'];assert.equal(placementReview.checkedOn,'2026-11-27');assert.deepEqual(placementReview.models.map(model=>model.modelId).sort(),[...additionalIds].sort());
   for(const [index,id]of additionalIds.entries()){const program=kit.programs.find(program=>program.modelId===id),document=documents.find(document=>document.path===additionalPaths[index]);assert(program&&document);assert.equal(program.review.reviewedOn,'2026-11-27');assert.equal(program.modelFields.catalogIdentity.checkedOn,'2026-11-27');assert.equal(document.doc.models.length,1);assert.equal(document.doc.models[0].id,id);}
+  const december=documents.find(document=>document.path===decemberPath),international=kit.programs.find(program=>program.modelId==='curriculum-tesu-bs-international-business');assert(december&&international);assert.equal(international.review.reviewedOn,'2026-12-05');assert.equal(international.modelFields.catalogIdentity.checkedOn,'2026-12-05');assert.equal(december.doc.models.length,1);assert.equal(december.doc.models[0].id,international.modelId);assert.equal(december.doc.models[0].requirements.length,40);
+  const unresolved=december.doc.models[0].requirements.filter(row=>row.transferRequired);assert.equal(unresolved.length,4);assert.equal(unresolved.reduce((sum,row)=>sum+row.credits,0),12);assert(unresolved.every(row=>!row.code&&row.options.length===0));
+  const historicalCheck=await verifyKit(kit,{asOf:'2026-11-27'});assert(historicalCheck.errors.some(error=>error.code==='source-date-future'&&error.message.includes('tesu-bs-international-business-current-2026-12-05')),'December evidence must remain unusable at the old November27 review date');
   for(const {path,doc:published}of documents){
     assert.equal(published.compiledBy,'pathway-factory',path);
     assert.equal(published.routes.length,1,path+' declares its degree route');

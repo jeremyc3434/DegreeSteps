@@ -26,9 +26,16 @@ test('35 exact course eligibility decisions retain original source dates, real h
 test('historical eligibility consumers remain the original eight while new degrees receive separately dated placement reviews',async()=>{
  const kit=await loadKit(root+'/content/pathway-kits/tesu'),historical=historicalTESUCourseEligibilityPrograms(kit.programs),scope=new Set(TESU_COURSE_ELIGIBILITY_MODELS);
  assert.deepEqual(historical.map(program=>({modelId:program.modelId,catalog:program.catalog})),packet.models);
- const additions=kit.programs.filter(program=>!scope.has(program.modelId));assert.deepEqual(additions.map(program=>program.modelId).sort(),['curriculum-tesu-bs-computer-information-systems','curriculum-tesu-bs-healthcare-management']);
- const placements=await read('content/pathway-kits/tesu/course-placements-review-2026-11-27.json');assert.equal(placements.checkedOn,'2026-11-27');assert.deepEqual(placements.models.map(model=>model.modelId).sort(),additions.map(program=>program.modelId).sort());
- for(const program of additions){assert.equal(program.review.reviewedOn,'2026-11-27');assert(!packet.models.some(model=>model.modelId===program.modelId));}
+ const additions=kit.programs.filter(program=>!scope.has(program.modelId)),novemberIds=['curriculum-tesu-bs-computer-information-systems','curriculum-tesu-bs-healthcare-management'],decemberIds=['curriculum-tesu-bs-international-business'];
+ assert.deepEqual(additions.map(program=>program.modelId).sort(),[...novemberIds,...decemberIds].sort());
+ for(const [date,modelIds,count]of [['2026-11-27',novemberIds,202],['2026-12-05',decemberIds,103]]){
+  const placements=await read('content/pathway-kits/tesu/course-placements-review-'+date+'.json');assert.equal(placements.checkedOn,date);assert.equal(placements.courseEligibilityReviewId,packet.id);assert.deepEqual(placements.models.map(model=>model.modelId).sort(),[...modelIds].sort());assert.equal(placements.placements.length,count);
+  for(const modelId of modelIds){
+   const program=additions.find(program=>program.modelId===modelId),binding=placements.models.find(model=>model.modelId===modelId);assert(program&&binding);assert.equal(program.review.reviewedOn,date);assert.equal(program.modelFields.catalogIdentity.checkedOn,date);assert.equal(binding.catalog,program.catalog);assert.equal(binding.degreeSourceId,program.modelFields.catalogIdentity.sourceId);assert(!packet.models.some(model=>model.modelId===modelId));
+   const source=placements.sources.find(source=>source.id===binding.degreeSourceId);assert(source);assert.equal(source.checked,date);assert.equal(source.url,program.modelFields.catalogIdentity.sourceUrl);const body=await readFile(root+'/'+source.capture);assert.equal(createHash('sha256').update(body).digest('hex'),source.sha256);assert.equal(placements.sourceHashes[source.id],source.sha256);
+   const schoolSource=sourceIndex(kit,program).get(source.id)?.source;assert(schoolSource);assert.equal(schoolSource.sha256,source.sha256);assert.equal(schoolSource.url,source.url);
+  }
+ }
  for(const mutate of [program=>{program.review.reviewedOn='2026-11-27';},program=>{program.modelFields.catalogIdentity.checkedOn='2026-11-27';},program=>{delete program.review.reviewedOn;}]){const changed=clone(kit.programs);mutate(changed.find(program=>scope.has(program.modelId)));assert.throws(()=>historicalTESUCourseEligibilityPrograms(changed));}
  assert.throws(()=>historicalTESUCourseEligibilityPrograms(historical.slice(1)));
 });

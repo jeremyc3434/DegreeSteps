@@ -12,6 +12,7 @@ const {completeProfileSteps} = require('./test-support/profile-steps.cjs');
 const registry = require('./dist/data/curriculum-registry.json');
 const publication = require('./dist/data/publication-index.json');
 const library = require('./dist/data/plan-library-index.json');
+const starterSeeds = require('./dist/data/plan-starters.json').items;
 const catalog = Catalog.attachRegistry(Catalog.merge(require('./dist/data/pathways.json'), require('./dist/data/program-catalog.json')), registry);
 const approved = new Set(publication.plans.filter(p => p.publicationReady === true).flatMap(p => p.routeIds));
 const eligible = catalog.pathways.filter(p => approved.has(p.id));
@@ -112,11 +113,12 @@ async function test(name, fn) {
     await test('find a reviewed degree and build its full worksheet '+width, async()=>{
       const {page} = await open('programs.html',width,{state:null});
       await page.locator('[data-program]').first().waitFor({timeout:60000});
-      const expectedModels=new Set(eligible.map(route=>route.modelId)),expectedSchools=[...new Set(eligible.map(route=>route.school))].sort();
+      await page.locator('[data-plan-starter="'+starterSeeds[0].id+'"]').waitFor({timeout:60000});
+      const expectedModels=new Set(eligible.map(route=>route.modelId)),expectedSchools=[...new Set([...eligible.map(route=>route.school),...starterSeeds.map(item=>item.snapshot.schoolName)])].sort();
       const countText=await page.locator('#program-count').innerText();
       assert.equal(Number(countText.match(/^\d+/)?.[0]),expectedModels.size,'The finder counts distinct, complete degrees.');
       assert(!/need.*confirmation/i.test(countText),'Students are not offered research drafts as starting plans.');
-      assert.deepEqual((await page.locator('#program-school option').evaluateAll(options=>options.map(option=>option.value).filter(Boolean))).sort(),expectedSchools,'School choices contain colleges with complete plans.');
+      assert.deepEqual((await page.locator('#program-school option').evaluateAll(options=>options.map(option=>option.value).filter(Boolean))).sort(),expectedSchools,'School choices contain the reviewed-plan schools and explicitly separate starting-template schools.');
       const shown=await page.locator('[data-program]').evaluateAll(cards=>cards.map(card=>card.dataset.program));
       const shownModels=shown.map(id=>catalog.pathways.find(route=>route.id===id)?.modelId);
       assert(shown.every(id=>approved.has(id)),'The finder offers complete published plans without research drafts.');
@@ -249,14 +251,24 @@ async function test(name, fn) {
       const state=seed();state.journey.planReviewed=true;state.journey.schoolContacted=true;
       const {page}=await open('plan.html',width,{state});await ready(page);
       const panel=page.getByRole('region',{name:'Your next action'});
-      await panel.waitFor();assert((await panel.locator('h2').innerText()).trim().length>3);
-      const link=panel.locator('a.button.primary');assert(await link.isVisible());
+      await panel.waitFor();assert.equal(await panel.getAttribute('data-next-action'),'enrollment');
+      assert.equal(await panel.locator('h2').innerText(),'Are you currently enrolled at '+initialRoute.school+'?');
+      assert.equal(await panel.getByRole('button',{name:'Yes, I’m enrolled there',exact:true}).isVisible(),true);
+      const notEnrolled=panel.getByRole('button',{name:'No, not yet',exact:true});assert.equal(await notEnrolled.isVisible(),true);
+      assert.equal(await panel.locator('a.button.primary').count(),0,'An unanswered enrollment question offers explicit answers rather than a misleading destination.');
+      const beforeAnswer=await current(page);await fits(page,'Enrollment question');await notEnrolled.click();
+      const link=panel.locator('a.button.primary');await link.waitFor({state:'visible'});
+      assert.notEqual(await panel.getAttribute('data-next-action'),'enrollment');
+      const answered=await current(page);assert.equal(await page.evaluate(({state,school})=>DegreePlanHome.enrollmentAt(state,{program:{school}}),{state:answered,school:initialRoute.school}),false);
+      assert.equal(answered.selectedPathwayId,beforeAnswer.selectedPathwayId);assert.deepEqual(answered.profile,beforeAnswer.profile);assert.deepEqual(answered.learning,beforeAnswer.learning);assert.deepEqual(answered.sheet.notes,beforeAnswer.sheet.notes);
+      assert.equal(await link.evaluate(node=>node===document.activeElement),true,'Answering enrollment moves focus to the actual next action.');
+      assert((await panel.locator('h2').innerText()).trim().length>3);
       const href=await link.getAttribute('href');assert(href&&!/^\s*(?:javascript:|#\s*$)/i.test(href));
+      const target=new URL(href,BASE);assert.equal(target.origin,ORIGIN,'The next course or prerequisite has an in-app destination.');
       const reveal=panel.locator('[data-action="show-next-course"]');
       if(await reveal.count()){
         await reveal.click();const row=page.locator('tr[data-next-course="true"]');await row.waitFor();assert(await row.isVisible());assert(await row.evaluate(n=>n===document.activeElement||n.contains(document.activeElement)),'Revealed course gets focus.');
       }else{
-        const target=new URL(href,BASE);assert.equal(target.origin,ORIGIN,'A prerequisite task has an in-app destination.');
         await link.click();await page.waitForLoadState('domcontentloaded');assert((await page.locator('main').innerText()).trim().length>0);
       }
       await fits(page,'First action');await screenshot(page,'next-action-'+width);

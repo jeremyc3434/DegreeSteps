@@ -24,6 +24,16 @@ const studentReleaseRoutes=[
  '/transfer/sophia/soph-0015-english-composition-i/',
  '/plan.html',
  '/plan-design.css',
+ '/plan-starter.js',
+ '/plan-starter-workspace.js',
+ '/plan-starter-workspace.css',
+ '/plan-starter-discovery.js',
+ '/plan-home.js',
+ '/programs.js',
+ '/transfer-capacity.js',
+ '/data/plan-starters.json',
+ '/data/curricula/tesu-international-business.json',
+ '/data/curricula/wgu-pathway-kit.json',
  '/public-design.css',
  '/my-courses.js',
  '/my-courses.css',
@@ -119,7 +129,7 @@ test('a staging release that is still propagating settles once the new bytes arr
 
 
 test('every critical student asset is mandatory and has its own exact-byte receipt',async t=>{
- assert.equal(studentReleaseRoutes.length,20);
+ assert.equal(studentReleaseRoutes.length,30);
  assert.deepEqual(STUDENT_RELEASE_ASSETS,studentReleaseRoutes.map(route=>[route,route.slice(1)+(route.endsWith('/')?'index.html':'')]));
  const f=await fixture(t),results=await checkStagingRelease(f.options);
  for(const route of studentReleaseRoutes){

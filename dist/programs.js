@@ -278,7 +278,7 @@ $('program-dialog').addEventListener('close',()=>restoreFocus?.isConnected&&rest
  const subjectIds=[...new Set(rows.flatMap(p=>info(p).subjects))];$('program-subject').innerHTML='<option value="">All subjects</option>'+Object.entries(index.subjects).filter(([id])=>subjectIds.includes(id)).map(([id,label])=>'<option value="'+esc(id)+'">'+esc(label)+'</option>').join('');
  mergeStarterSchools();
  setupPersonal();applyUrl();
- $('program-coverage').querySelector('div').innerHTML='<p>'+rows.length+' complete, reviewed degree plans at '+schools.length+' schools. Each includes the full requirements, documented outside-course matches and required university coursework.</p><p>Your school records the final transfer-credit award.</p><p>Need a different degree? <a href="request-plan.html">Build a plan from its degree link</a>, or <a href="degree-audit.html">build your own plan</a>.</p>';
+ $('program-coverage').querySelector('div').innerHTML='<p>'+rows.length+' complete, reviewed degree plans at '+new Set(rows.map(p=>p.school)).size+' schools. Each shows the degree requirements, required university coursework and any documented outside-course matches.</p><p>Your school records the final transfer-credit award.</p><p>Need a different degree? <a href="request-plan.html">Build a plan from its degree link</a>, or <a href="degree-audit.html">build your own plan</a>.</p>';
  render();
  
 }catch(e){$('program-count').textContent='';$('program-error').hidden=false;$('program-error').textContent=e.message;}})();

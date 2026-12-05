@@ -21,7 +21,7 @@ import {applyLibertySharedPolicyResolutions} from './liberty-shared-policies.mjs
 import {compileScopedResearchNotices} from './pathway-quality.mjs';
 import {addGCUTransferOptions} from './add-gcu-transfer-options.mjs';
 import {addGCUInstitutionalOptions} from './add-gcu-institutional-options.mjs';
-import {reviewedInstitutionFallback} from './pathway-factory/lib.mjs';
+import {reviewedInstitutionFallback,universityFallbackAllowed} from './pathway-factory/lib.mjs';
 const require=createRequire(import.meta.url),root=resolve(import.meta.dirname,'..');
 const Catalog=require('../dist/program-catalog.js');
 const Planner=require('../dist/planner.js');
@@ -99,7 +99,7 @@ function compile(raw,document){
       if(!factory&&!req.institutionalOnly){const receivingCodes=[req.code,...list(req.allowedCourseCodes)].filter(Boolean);for(const receivingCode of receivingCodes)for(const match of shared.get(key(model.school)+'|'+key(receivingCode))||[]){if(!sharedAwardApplies(match,model,records)||match.option.credits!==row.credits||match.creditSystem!==(model.creditSystem||'semester'))continue;if(row.options.some(o=>o.id===match.option.id))continue;row.options.push(sharedOption(match,model,records));sources=sourceMap([...sources.values()],match.sources);}}
       if(!factory&&!req.institutionalOnly&&(req.freeElective===true||list(req.allowedCoursePrefixes).length)){for(const [identity,matches] of shared){if(!identity.startsWith(key(model.school)+'|'))continue;for(const match of matches){const receiving=String(match.option.receivingCode||'').match(/^([A-Za-z]+)[\s-]*(\d+)/),minimum=Number(req.minCourseLevel||req.minimumCourseLevel||0),maximum=Number(req.maxCourseLevel||req.maximumCourseLevel||Infinity);if(!sharedAwardApplies(match,model,records)||match.option.credits!==row.credits||match.creditSystem!==(model.creditSystem||'semester')||fixedCodes.has(key(match.option.receivingCode))||row.options.some(o=>o.id===match.option.id)||row.upperOnly&&!match.option.upper)continue;if((minimum||Number.isFinite(maximum))&&(!receiving||Number(receiving[2])<minimum||Number(receiving[2])>maximum))continue;if(list(req.allowedCoursePrefixes).length&&(!receiving||!req.allowedCoursePrefixes.map(key).includes(key(receiving[1]))))continue;row.options.push({...sharedOption(match,model,records),placementType:'elective',evidence:'conditional',conditions:[...list(match.option.conditions),'Proposed use in this published elective block. The receiving course must meet its department and level restrictions and must not also count elsewhere in this degree; confirm your catalog and allocation.']});sources=sourceMap([...sources.values()],match.sources);}}}
       let generated=null;
-      if(!row.options.some(o=>o.provider==='University')){
+      if(universityFallbackAllowed(row)&&!row.options.some(o=>o.provider==='University')){
         assert(row.sourceIds.length,'Requirement needs a curriculum source: '+model.id+':'+row.id);
         row.options.push(generated={id:'university-'+slug(row.id),provider:'University',title:row.title,...(row.code?{code:row.code}:{}),credits:row.credits,upper:Boolean(row.upper),creditSystem:model.creditSystem||'semester',creditOrigin:'institutional',sourceIds:[...row.sourceIds],evidence:'published',...(row.selectionRequired?{selectionRequired:true,conditions:['Choose a specific course allowed by this published requirement.']}:{})});
       }

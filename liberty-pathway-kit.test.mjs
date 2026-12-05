@@ -263,6 +263,12 @@ const authored=['religion-aa-online','apologetics-aa-online','criminal-justice-a
 test('kit-authored Liberty programs are grounded, balanced, in scope and flow through the publication gates',async()=>{
   const quality=await readJSON(resolve(root,'dist/data/pathway-quality-report.json')),catalog=await readJSON(resolve(root,'dist/data/program-catalog.json'));
   const rows=new Map(kit.equivalencies.equivalencies.map(row=>[row.id,row]));
+  const aaScope=await readJSON(resolve(root,'content/curricula/snapshots/liberty/associate-shared-award-scope-reviewed-2026-12-05.json')),shared=await readJSON(resolve(root,'content/reuse/liberty-undergraduate-awards.json'));
+  const scopedPlacements=new Set();
+  const exactNewPlacements=new Map([
+    ...['accounting-aa-online','apologetics-aa-online','religion-aa-online'].map(slug=>[slug+'|biol-101|liberty-named-study-com-sdcm-0001-biol-101',['Study.com','SDCM-0001','BIOL 101','study-sdcm-0001-v5']]),
+    ...['apologetics-aa-online','religion-aa-online'].map(slug=>[slug+'|hius-221|sophia-soph-0022',['Sophia','SOPH-0022','HIUS 221','sophia-soph-0022-v4']])
+  ]);
   for(const slug of authored){
     const program=kit.programs.find(p=>p.slug===slug);assert.ok(program,slug);
     assert.equal(program.review.status,'reviewed');assert.equal(program.review.reviewer,'Claude (pathway factory)');
@@ -275,11 +281,22 @@ test('kit-authored Liberty programs are grounded, balanced, in scope and flow th
       const keys=r.options.map(o=>o.provider+'|'+o.code);assert.equal(new Set(keys).size,keys.length,slug+'/'+r.id+' carries one record per provider course');
       const ledger=program.requirements.find(x=>x.id===r.id),placed=ledger.optionRows?ledger.optionRows.map(e=>rows.get(parsePlacement(e).row)):rowsFor(kit,program,ledger);
       assert.equal(placed.length,r.options.length);
-      for(const row of placed)assert.ok(row.scope.all&&inScope(row,program,kit)&&row.credits===r.credits,slug+'/'+r.id+': '+row.id+' is an institution-wide row in scope');
+      for(const row of placed){
+        if(row.scope.all){assert.ok(row.scope.all&&inScope(row,program,kit)&&row.credits===r.credits,slug+'/'+r.id+': '+row.id+' is an institution-wide row in scope');continue;}
+        const key=slug+'|'+r.id+'|'+row.optionId,expected=exactNewPlacements.get(key),scope=aaScope.programs.find(item=>item.modelId===program.modelId);
+        assert(expected&&scope,'Only the exact five December5 source-bound AA placements may use a program-specific scope');assert(!scopedPlacements.has(key));scopedPlacements.add(key);
+        assert.equal(aaScope.reviewStatus,'approved');assert.equal(aaScope.reviewedOn,'2026-12-05');assert.equal(scope.retainedLedgerCredits,60);assert.equal(scope.catalogYear,'2026-2027');assert.equal(scope.format,'Online');assert.equal(scope.level,'associate');
+        assert.equal(row.id,'liberty-shared-adoption-dec05-'+createHash('sha256').update(model.id+'|'+r.id+'|'+row.optionId).digest('hex').slice(0,20));assert.equal(row.authored,true);assert.equal(row.status,'published');assert.equal(row.scope.all,undefined);assert.deepEqual(row.scope.programs,[slug]);assert.deepEqual(row.scope.catalogs,['2026–2027']);assert.deepEqual(row.scope.levels,['associate']);assert.deepEqual(row.scope.modalities,['online']);assert(inScope(row,program,kit));
+        assert.equal(row.provider,expected[0]);assert.equal(row.code,expected[1]);assert.equal(row.receivingCode,expected[2]);assert.equal(r.code,expected[2]);assert.equal(row.credits,r.credits);assert.equal(row.credits,3);assert.equal(row.creditSystem,'semester');assert.equal(row.evidence,'published');assert.equal(r.category,'general');assert.equal(r.institutionalOnly,false);
+        const provenance=row.extra.sharedAwardProvenance,course=shared.providerCourses.find(course=>course.id===expected[3]),award=shared.awards.find(award=>award.id===provenance.awardId);assert(course&&award);assert.equal(provenance.bundleId,shared.id);assert.equal(provenance.providerCourseId,course.id);assert.equal(award.providerCourseId,course.id);assert(award.scope.programIds.includes(model.id));assert.equal(award.scope.level,'associate');assert.equal(award.scope.modality,'online');assert.equal(award.scope.catalog,model.catalogYear);
+        assert.equal(row.identity.sourceCredits,course.sourceCredits);assert.equal(row.identity.sourceCreditSystem,course.sourceCreditSystem);assert.equal(row.identity.courseVersion,course.courseVersion);assert.equal(row.identity.recommendationStart,course.recommendationStart);assert.equal(row.identity.recommendationEnd,course.recommendationEnd);assert(award.sourceIds.every(id=>row.sourceIds.includes(id)));assert(course.identitySourceIds.every(id=>row.identity.identitySourceIds.includes(id)&&!award.sourceIds.includes(id)));
+        const degreeSource=program.sources.find(source=>source.id===scope.degreeSource.id),body=await readFile(resolve(root,scope.degreeSource.capture),'utf8');assert(degreeSource&&row.sourceIds.includes(degreeSource.id));assert.equal(degreeSource.url,scope.degreeSource.url);assert.equal(degreeSource.capture,scope.degreeSource.capture);assert.equal(degreeSource.checked,'2026-11-20');assert.equal(createHash('sha256').update(body).digest('hex'),scope.degreeSource.sha256);assert(scope.quotes.every(quote=>body.includes(quote)));assert(ledger.quotes.every(quote=>ledger.sourceIds.includes(quote.sourceId)));
+      }
       for(const o of r.options)assert.ok(!list(o.conditions).some(text=>text===electiveCondition||/^This requirement needs a grade of /.test(text)),slug+': no placement context from another requirement');
     }
     const result=quality.programs.find(item=>item.modelId===program.modelId);assert.ok(result,slug+' reaches the quality report');assert.equal(result.publication.ready,false);
   }
+  assert.equal(scopedPlacements.size,5);assert.deepEqual([...scopedPlacements].sort(),[...exactNewPlacements.keys()].sort());
   const available=authored.filter(slug=>quality.programs.find(item=>item.modelId==='curriculum-liberty-'+slug).readyTemplate);
   assert.deepEqual(available,['religion-aa-online','apologetics-aa-online','criminal-justice-aa-online','accounting-aa-online']);
   // The ACCT Elective is a proposed named course from the captured ACCT course list whose prerequisite is in the degree.

@@ -6,7 +6,11 @@ import Starter from './dist/plan-starter.js';
 
 test('editorial starting outlines preserve published categories without preselecting baseline courses',async()=>{
  const data=await buildPlanStarters();
- assert.equal(data.items.length,2);
+ assert.deepEqual(data.items.map(item=>item.id).sort(),[
+  'seed-uiu-business-campus-120','seed-cumberlands-business-campus',
+  'seed-liberty-accounting-aa-online','seed-liberty-apologetics-aa-online',
+  'seed-liberty-religion-aa-online','seed-tesu-international-business'
+ ].sort());
  const uiu=data.items.find(item=>item.schoolId==='upper-iowa'),uc=data.items.find(item=>item.schoolId==='cumberlands');
  assert.equal(uiu.outlinedCredits,120);assert.equal(uiu.unallocatedCredits,0);
  assert.equal(uc.outlinedCredits,76);assert.equal(uc.unallocatedCredits,44);

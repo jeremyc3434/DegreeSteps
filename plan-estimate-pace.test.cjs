@@ -65,8 +65,17 @@ test('WGU defaults come from WGU’s own published time to degree, with a source
  assert.equal(result.paceChoices.defaultMonths,18,'24 months is nearest the 18-month choice');
  const html=View.render(result);
  assert.match(html,/Western Governors University reports a median of 24 months to finish a bachelor’s degree \(whole degree, all graduates, not only transfer students\)\. <a href="https:\/\/www\.wgu\.edu\/"/);
- // Every WGU estimate entry carries reviewed evidence; MBA entries use the master's statement.
- for(const entry of rates.entries.filter(item=>item.school==='Western Governors University')){
+ // The new MSML profile has reviewed prices, but no reviewed duration statistic.
+ // It must retain an explicit assumption rather than inherit another degree's time.
+ const msmlRateId='wgu-msml-202007-reviewed-20261205',wguEntries=rates.entries.filter(item=>item.school==='Western Governors University');
+ assert.deepEqual(wguEntries.filter(entry=>!entry.publishedTime).map(entry=>entry.id),[msmlRateId]);
+ const msml=Estimate.calculate(fixture('curriculum-wgu-catalog-361f89603efa8208'));
+ assert.equal(msml.available,true);assert.equal(msml.rateEntryId,msmlRateId);
+ assert.equal(msml.paceChoices.defaultBasis,'estimate-middle');assert.equal(msml.paceChoices.publishedTime,undefined);
+ assert.deepEqual(msml.timing.universityTerms,{min:2,max:4});
+ assert.doesNotMatch(View.render(msml),/Western Governors University reports/);
+ // Every earlier WGU entry keeps its reviewed evidence; MBA entries use the master's statement.
+ for(const entry of wguEntries.filter(entry=>entry.id!==msmlRateId)){
   assert(entry.publishedTime,entry.id);assert.equal(entry.publishedTime.level,entry.id.startsWith('wgu-mba')?'master':'bachelor');
   assert(entry.publishedTime.recheckBy>entry.publishedTime.accessedOn);assert.match(entry.publishedTime.sha256,/^[a-f0-9]{64}$/);
  }

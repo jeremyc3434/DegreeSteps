@@ -73,7 +73,7 @@ async function createFixture(){
 }
 
 async function preflight(){
-  assert.equal(SEEDS.length,2,'The pilot has exactly the two explicit editorial starting points.');
+  assert.deepEqual(SEEDS.map(seed=>seed.id).sort(),['seed-uiu-business-campus-120','seed-cumberlands-business-campus','seed-liberty-accounting-aa-online','seed-liberty-apologetics-aa-online','seed-liberty-religion-aa-online','seed-tesu-international-business'].sort(),'The pilot retains both original editorial starters and the four explicit priority outlines.');
   const full=SEEDS.find(seed=>seed.id===FULL),partial=SEEDS.find(seed=>seed.id===PARTIAL);
   assert(full&&partial);assert.equal(Starter.summary(full.snapshot).outlinedCredits,120);assert.equal(Starter.summary(partial.snapshot).outlinedCredits,76);
   assert.equal(Starter.summary(partial.snapshot).unallocatedCredits,44);

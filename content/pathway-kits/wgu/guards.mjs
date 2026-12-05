@@ -74,6 +74,7 @@ function capstoneResidency(doc){
     assert(m.requirements.every(r=>r.code&&list(r.options).length===0),`${m.title}: no outside course award is asserted`);
     assert.equal(m.alternativeMaxCredits,undefined,`${m.title}: do not invent an MBA ACE allowance`);
     assert.equal(m.externalMaxCredits,m.totalCredits*0.5,`${m.title}: a necessary ceiling does not approve any outside course`);
+    assert.equal(m.externalCreditPolicyBasis,'residency-ceiling-only');assert.equal(m.residencyMinimumBasis,'conservative-planning-bound');
     assert(m.residencyPolicy,`${m.title}: graduate residency must remain explicit`);
     assert.equal(m.institutionMinCredits,m.totalCredits*0.5+4,`${m.title}: preserve graduate residency plus the four-CU capstone`);
     const cap=m.requirements.filter(r=>list(m.residencyPolicy.capstoneRequirementIds).includes(r.id));
@@ -101,6 +102,26 @@ function capstoneResidency(doc){
       assert.equal(source.scope?.programCode,p.programCode);assert.equal(source.scope?.catalogYear,p.catalog);
       assert(m.policyEvidence.institutionMinCredits.sourceIds.includes(source.id));
     }
+  }
+  // MSML is independently reviewed against the December catalog. It does not
+  // change the three MBA editions, their eleven-course guards or source dates.
+  const msml=doc.models.find(m=>m.id==='curriculum-wgu-catalog-361f89603efa8208');
+  if(msml?.completeExecutablePathway===true){
+    assert.equal(msml.level,'master');assert.equal(msml.catalog,'202007');assert.equal(msml.totalCredits,31);
+    assert.equal(msml.requirements.length,10);
+    assert.equal(tupleHash(msml.requirements),'b13d5d3ab50dac078c234f9fefd5288eca78b804ac1d265cae86bf99903a6c7c','Preserve every exact MSML code, title and CU quantity');
+    assert(msml.requirements.every(r=>r.code&&list(r.options).length===0),'The MSML baseline creates no outside graduate-course awards');
+    assert.equal(msml.alternativeMaxCredits,undefined);assert.equal(msml.externalMaxCredits,15.5);assert.equal(msml.institutionMinCredits,19.5);
+    assert.equal(msml.externalCreditPolicyBasis,'residency-ceiling-only');assert.equal(msml.residencyMinimumBasis,'conservative-planning-bound');
+    assert.equal(msml.curriculumReview?.programCode,'MSML');assert.equal(msml.curriculumReview?.catalogTerm,'202007');
+    assert.equal(msml.curriculumReview?.outsideAwardsProposed,0);
+    const caps=msml.requirements.filter(r=>list(msml.residencyPolicy?.capstoneRequirementIds).includes(r.id));
+    assert.equal(caps.length,1);assert.equal(caps[0].code,'C210');assert.equal(caps[0].credits,4);assert.equal(caps[0].institutionalOnly,true);
+    const source=(msml.sources||doc.sources).find(s=>list(msml.residencyPolicy.sourceIds).includes(s.id)&&s.url?.includes('/23797'));
+    assert.equal(source?.kind,'university');assert.equal(source?.capture,'content/source-captures/6b16dfcc2ae041d6.txt');
+    assert.equal(source?.originalRetrievedAt,'2026-11-25T23:11:15.097Z');
+    assert.equal(String(source?.sourceContentHash||source?.sha256).replace(/^sha256:/,''),'6b16dfcc2ae041d617820db0691891157060f40fc59d90a2ae13e967979c37e5');
+    assert.equal(msml.pricing?.amount,5050);assert.equal(msml.pricing?.tuitionPerTerm,4850);assert.equal(msml.pricing?.resourceFeePerTerm,200);assert.equal(msml.pricing?.period,'6 months');
   }
 }
 

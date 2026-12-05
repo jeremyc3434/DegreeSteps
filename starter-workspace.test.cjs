@@ -134,6 +134,24 @@ test('the worksheet reports failed saves and shows actual finished progress inst
   }finally{global.document=previous;}
 });
 
+test('starter upload uses the existing return path and blocks failed-save or stale-tab navigation without changing the plan',async()=>{
+ const previousDocument=global.document,previousLocation=global.location,nodes=new Map(),listeners={},destinations=[],notices=[];
+ const element=()=>({hidden:false,innerHTML:'',textContent:'',classList:{add(){},remove(){}},closest(){return null;},querySelector(){return null;}});
+ global.document={body:element(),getElementById(id){if(!nodes.has(id))nodes.set(id,element());return nodes.get(id);},addEventListener(type,handler){listeners[type]=handler;}};
+ global.location={assign(url){destinations.push(url);}};
+ delete require.cache[require.resolve('./dist/plan-starter-workspace.js')];const UI=require('./dist/plan-starter-workspace.js');
+ try{
+  const {state}=fixture(),before=JSON.stringify(state),context={state,entry:entry(state),saved:true,onNotice:message=>notices.push(message)};
+  let checks=0,stale=true;context.beforeNavigate=()=>{checks++;if(stale)throw Error('Your saved plan changed in another window. Refresh the plan.');};
+  UI.render(context);assert.match(nodes.get('sheet-toolbar').innerHTML,/href="import-courses.html\?from=plan"[^>]*>Add my courses/);
+  const click=()=>listeners.click({target:{closest(){return{dataset:{starterAction:'upload-courses'}};}},preventDefault(){},stopImmediatePropagation(){}});
+  await click();assert.deepEqual(destinations,[]);assert.equal(checks,1);assert.equal(nodes.get('starter-upload-error').hidden,false);assert.match(nodes.get('starter-upload-error').textContent,/changed in another window/);
+  UI.render({...context,saved:false});await click();assert.deepEqual(destinations,[]);assert.equal(checks,1);assert.match(nodes.get('starter-upload-error').textContent,/could not be saved/);
+  stale=false;UI.render(context);await click();assert.equal(checks,2);assert.deepEqual(destinations,['import-courses.html?from=plan']);assert.equal(nodes.get('starter-upload-error').hidden,true);assert.equal(JSON.stringify(state),before);
+  assert.equal(notices.length,2);
+ }finally{global.document=previousDocument;if(previousLocation===undefined)delete global.location;else global.location=previousLocation;delete require.cache[require.resolve('./dist/plan-starter-workspace.js')];}
+});
+
 test('community report sends only the bounded reason and cannot target a private copy or seed',()=>{
   const {state}=fixture();state.sheet.notes={private:'Private advisor note'};state.profile.email='private@example.org';
   assert.throws(()=>Workspace.reportRequest(state,'Incorrect requirements'),/public community/);

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checkedOn": "2026-11-29",
+  "checkedOn": "2026-12-05",
   "items": [
     {
       "id": "seed-uiu-business-campus-120",
@@ -528,6 +528,1982 @@
           "majorMinInstitutionCredits": {
             "value": null,
             "status": "unknown"
+          }
+        },
+        "choices": []
+      }
+    },
+    {
+      "id": "seed-liberty-accounting-aa-online",
+      "revision": 1,
+      "origin": "degreesteps-research",
+      "author": {
+        "alias": "DegreeSteps Research",
+        "kind": "degreesteps-research"
+      },
+      "schoolId": "liberty",
+      "schoolName": "Liberty University",
+      "programName": "Accounting (A.A.) — Online",
+      "modality": "online",
+      "catalogYear": "2026–2027",
+      "creditSystem": "semester",
+      "totalCredits": 63,
+      "outlinedCredits": 63,
+      "unallocatedCredits": 0,
+      "requirementCount": 20,
+      "choiceCount": 0,
+      "openChoiceCount": 20,
+      "reviewStatus": "community",
+      "snapshot": {
+        "kind": "degree-plan-starter",
+        "version": 1,
+        "schoolId": "liberty",
+        "schoolName": "Liberty University",
+        "programName": "Accounting (A.A.) — Online",
+        "programId": "curriculum-liberty-accounting-aa-online",
+        "catalogYear": "2026–2027",
+        "modality": "online",
+        "level": "associate",
+        "creditSystem": "semester",
+        "totalCredits": 63,
+        "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/business/accounting-major-aa/accounting-aa-online/",
+        "details": "63-credit scenario includes UNIV 104 at 3 credits. The university publishes a 60-credit graduation minimum and a variable course sequence; this is the no-waiver planning allocation. Requirements-only starting plan for the 2026–2027 online catalog. No course choices or transfer awards have been selected. Major residency, prerequisites, minimum grades and duplicate-credit rules still apply. Religious-course waivers and Christian Leaders Institute eligibility are not assumed. BUSI 201 fills information literacy and is counted once. A separate math slot and zero additional free electives keep this scenario at its stated total. BUSI 301’s online prerequisite question remains open. The 47.25-credit outside ceiling and 15.75-credit institutional floor are derived from the published 25% associate-degree residency rule for this scenario; the degree page also requires at least 15 credits through Liberty. These are not guaranteed transfer awards; actual course sizes and the separate 25% major rule may require more credits at Liberty. No fractional-credit rounding is assumed.",
+        "requirements": [
+          {
+            "id": "engl-101",
+            "code": "ENGL 101",
+            "title": "Composition and Rhetoric",
+            "credits": 3,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/business/accounting-major-aa/accounting-aa-online/"
+          },
+          {
+            "id": "coms-101",
+            "title": "Communications Elective",
+            "credits": 3,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/business/accounting-major-aa/accounting-aa-online/",
+            "details": "Choose an eligible course for this published requirement. No course has been selected."
+          },
+          {
+            "id": "math-121",
+            "title": "Math Elective MATH 114 or higher",
+            "credits": 3,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/business/accounting-major-aa/accounting-aa-online/",
+            "details": "Choose an eligible course for this published requirement. No course has been selected. Use a course from the approved online list at MATH 114 or higher. This scenario counts a separate math course and BUSI 230 in the major once each. Do not use BUSI 230 twice."
+          },
+          {
+            "id": "univ-104",
+            "code": "UNIV 104",
+            "title": "Instructional Technology for Successful Online Learning",
+            "credits": 3,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/business/accounting-major-aa/accounting-aa-online/",
+            "details": "The degree lists UNIV 104 at 0–3 credits and places it in the suggested first semester. Keep all 3 credits unless Liberty confirms your waiver for this degree and catalog. Projected transfer credits do not automatically establish the waiver; no outside-course match has been selected."
+          },
+          {
+            "id": "rlgn-104",
+            "code": "RLGN 104",
+            "title": "Christian Life and Biblical Worldview",
+            "credits": 4,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/business/accounting-major-aa/accounting-aa-online/"
+          },
+          {
+            "id": "ethc-101",
+            "title": "Critical Thinking Elective",
+            "credits": 3,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/business/accounting-major-aa/accounting-aa-online/",
+            "details": "Choose an eligible course for this published requirement. No course has been selected."
+          },
+          {
+            "id": "cstu-101",
+            "title": "Cultural Studies Elective",
+            "credits": 3,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/business/accounting-major-aa/accounting-aa-online/",
+            "details": "Choose an eligible course for this published requirement. No course has been selected."
+          },
+          {
+            "id": "biol-101",
+            "title": "Natural Science Elective",
+            "credits": 3,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/business/accounting-major-aa/accounting-aa-online/",
+            "details": "Choose an eligible course for this published requirement. No course has been selected."
+          },
+          {
+            "id": "soci-200",
+            "title": "Social Science Elective",
+            "credits": 3,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/business/accounting-major-aa/accounting-aa-online/",
+            "details": "Choose an eligible course for this published requirement. No course has been selected."
+          },
+          {
+            "id": "bibl-104",
+            "code": "BIBL 104",
+            "title": "Survey of Old and New Testament",
+            "credits": 4,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/business/accounting-major-aa/accounting-aa-online/"
+          },
+          {
+            "id": "theo-104",
+            "code": "THEO 104",
+            "title": "Introduction to Theology Survey",
+            "credits": 4,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/business/accounting-major-aa/accounting-aa-online/"
+          },
+          {
+            "id": "busi-201",
+            "code": "BUSI 201",
+            "title": "Intermediate Business Computer Applications",
+            "credits": 3,
+            "section": "Major foundations",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/business/accounting-major-aa/accounting-aa-online/",
+            "details": "BUSI 201 also fills the Information Literacy Elective. Its three credits are counted once across both requirements."
+          },
+          {
+            "id": "busi-230",
+            "code": "BUSI 230",
+            "title": "Introduction to Probability and Statistics",
+            "credits": 3,
+            "section": "Major foundations",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/business/accounting-major-aa/accounting-aa-online/"
+          },
+          {
+            "id": "acct-211",
+            "code": "ACCT 211",
+            "title": "Financial Principles",
+            "credits": 3,
+            "section": "Major requirements",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/business/accounting-major-aa/accounting-aa-online/"
+          },
+          {
+            "id": "acct-212",
+            "code": "ACCT 212",
+            "title": "Managerial Principles",
+            "credits": 3,
+            "section": "Major requirements",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/business/accounting-major-aa/accounting-aa-online/"
+          },
+          {
+            "id": "acct-301",
+            "code": "ACCT 301",
+            "title": "Intermediate Financial Accounting I",
+            "credits": 3,
+            "section": "Major requirements",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/business/accounting-major-aa/accounting-aa-online/"
+          },
+          {
+            "id": "acct-302",
+            "code": "ACCT 302",
+            "title": "Intermediate Financial Accounting II",
+            "credits": 3,
+            "section": "Major requirements",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/business/accounting-major-aa/accounting-aa-online/"
+          },
+          {
+            "id": "busi-301",
+            "code": "BUSI 301",
+            "title": "Legal and Ethical Concepts for Decision Makers",
+            "credits": 3,
+            "section": "Major requirements",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/business/accounting-major-aa/accounting-aa-online/",
+            "details": "University prerequisites apply, including the unresolved BUSI 105 online prerequisite/offering question. This outline does not establish an online substitution or course sequence."
+          },
+          {
+            "id": "busi-330",
+            "code": "BUSI 330",
+            "title": "Principles of Marketing",
+            "credits": 3,
+            "section": "Major requirements",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/business/accounting-major-aa/accounting-aa-online/"
+          },
+          {
+            "id": "acct-311",
+            "title": "ACCT Elective",
+            "credits": 3,
+            "section": "Major requirements",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/business/accounting-major-aa/accounting-aa-online/",
+            "details": "Choose an eligible course for this published requirement. No course has been selected. Choose any ACCT course not already required in the major; this slot is not automatically upper-level."
+          }
+        ],
+        "policies": {
+          "externalMaxCredits": {
+            "value": 47.25,
+            "status": "published",
+            "sourceUrl": "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf#pages=29-56&columns=2"
+          },
+          "institutionMinCredits": {
+            "value": 15.75,
+            "status": "published",
+            "sourceUrl": "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf#pages=29-56&columns=2"
+          },
+          "majorResidencyBasisCredits": {
+            "value": 27,
+            "status": "published",
+            "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/business/accounting-major-aa/accounting-aa-online/"
+          },
+          "majorInstitutionFraction": {
+            "value": 0.25,
+            "status": "published",
+            "sourceUrl": "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf#pages=29-56&columns=2"
+          },
+          "alternativeMaxCredits": {
+            "value": null,
+            "status": "unknown"
+          },
+          "upperMinCredits": {
+            "value": null,
+            "status": "unknown"
+          }
+        },
+        "choices": []
+      },
+      "variants": [
+        {
+          "id": "univ104-waived",
+          "label": "Liberty confirmed my UNIV104 waiver",
+          "snapshot": {
+            "kind": "degree-plan-starter",
+            "version": 1,
+            "schoolId": "liberty",
+            "schoolName": "Liberty University",
+            "programName": "Accounting (A.A.) — Online",
+            "programId": "curriculum-liberty-accounting-aa-online",
+            "catalogYear": "2026–2027",
+            "modality": "online",
+            "level": "associate",
+            "creditSystem": "semester",
+            "totalCredits": 60,
+            "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/business/accounting-major-aa/accounting-aa-online/",
+            "details": "60-credit scenario: use only after Liberty has confirmed your UNIV 104 waiver for this degree and catalog. No waiver is inferred from projected transfer credits. Requirements-only starting plan for the 2026–2027 online catalog. No course choices or transfer awards have been selected. Major residency, prerequisites, minimum grades and duplicate-credit rules still apply. Religious-course waivers and Christian Leaders Institute eligibility are not assumed. BUSI 201 fills information literacy and is counted once. A separate math slot and zero additional free electives keep this scenario at its stated total. BUSI 301’s online prerequisite question remains open. The 45-credit outside ceiling and 15-credit institutional floor are derived from the published 25% associate-degree residency rule for this scenario; the degree page also requires at least 15 credits through Liberty. These are not guaranteed transfer awards; actual course sizes and the separate 25% major rule may require more credits at Liberty. No fractional-credit rounding is assumed.",
+            "requirements": [
+              {
+                "id": "engl-101",
+                "code": "ENGL 101",
+                "title": "Composition and Rhetoric",
+                "credits": 3,
+                "section": "General education",
+                "upperLevel": false,
+                "requiredAtUniversity": false,
+                "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/business/accounting-major-aa/accounting-aa-online/"
+              },
+              {
+                "id": "coms-101",
+                "title": "Communications Elective",
+                "credits": 3,
+                "section": "General education",
+                "upperLevel": false,
+                "requiredAtUniversity": false,
+                "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/business/accounting-major-aa/accounting-aa-online/",
+                "details": "Choose an eligible course for this published requirement. No course has been selected."
+              },
+              {
+                "id": "math-121",
+                "title": "Math Elective MATH 114 or higher",
+                "credits": 3,
+                "section": "General education",
+                "upperLevel": false,
+                "requiredAtUniversity": false,
+                "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/business/accounting-major-aa/accounting-aa-online/",
+                "details": "Choose an eligible course for this published requirement. No course has been selected. Use a course from the approved online list at MATH 114 or higher. This scenario counts a separate math course and BUSI 230 in the major once each. Do not use BUSI 230 twice."
+              },
+              {
+                "id": "rlgn-104",
+                "code": "RLGN 104",
+                "title": "Christian Life and Biblical Worldview",
+                "credits": 4,
+                "section": "General education",
+                "upperLevel": false,
+                "requiredAtUniversity": false,
+                "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/business/accounting-major-aa/accounting-aa-online/"
+              },
+              {
+                "id": "ethc-101",
+                "title": "Critical Thinking Elective",
+                "credits": 3,
+                "section": "General education",
+                "upperLevel": false,
+                "requiredAtUniversity": false,
+                "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/business/accounting-major-aa/accounting-aa-online/",
+                "details": "Choose an eligible course for this published requirement. No course has been selected."
+              },
+              {
+                "id": "cstu-101",
+                "title": "Cultural Studies Elective",
+                "credits": 3,
+                "section": "General education",
+                "upperLevel": false,
+                "requiredAtUniversity": false,
+                "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/business/accounting-major-aa/accounting-aa-online/",
+                "details": "Choose an eligible course for this published requirement. No course has been selected."
+              },
+              {
+                "id": "biol-101",
+                "title": "Natural Science Elective",
+                "credits": 3,
+                "section": "General education",
+                "upperLevel": false,
+                "requiredAtUniversity": false,
+                "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/business/accounting-major-aa/accounting-aa-online/",
+                "details": "Choose an eligible course for this published requirement. No course has been selected."
+              },
+              {
+                "id": "soci-200",
+                "title": "Social Science Elective",
+                "credits": 3,
+                "section": "General education",
+                "upperLevel": false,
+                "requiredAtUniversity": false,
+                "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/business/accounting-major-aa/accounting-aa-online/",
+                "details": "Choose an eligible course for this published requirement. No course has been selected."
+              },
+              {
+                "id": "bibl-104",
+                "code": "BIBL 104",
+                "title": "Survey of Old and New Testament",
+                "credits": 4,
+                "section": "General education",
+                "upperLevel": false,
+                "requiredAtUniversity": false,
+                "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/business/accounting-major-aa/accounting-aa-online/"
+              },
+              {
+                "id": "theo-104",
+                "code": "THEO 104",
+                "title": "Introduction to Theology Survey",
+                "credits": 4,
+                "section": "General education",
+                "upperLevel": false,
+                "requiredAtUniversity": false,
+                "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/business/accounting-major-aa/accounting-aa-online/"
+              },
+              {
+                "id": "busi-201",
+                "code": "BUSI 201",
+                "title": "Intermediate Business Computer Applications",
+                "credits": 3,
+                "section": "Major foundations",
+                "upperLevel": false,
+                "requiredAtUniversity": false,
+                "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/business/accounting-major-aa/accounting-aa-online/",
+                "details": "BUSI 201 also fills the Information Literacy Elective. Its three credits are counted once across both requirements."
+              },
+              {
+                "id": "busi-230",
+                "code": "BUSI 230",
+                "title": "Introduction to Probability and Statistics",
+                "credits": 3,
+                "section": "Major foundations",
+                "upperLevel": false,
+                "requiredAtUniversity": false,
+                "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/business/accounting-major-aa/accounting-aa-online/"
+              },
+              {
+                "id": "acct-211",
+                "code": "ACCT 211",
+                "title": "Financial Principles",
+                "credits": 3,
+                "section": "Major requirements",
+                "upperLevel": false,
+                "requiredAtUniversity": false,
+                "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/business/accounting-major-aa/accounting-aa-online/"
+              },
+              {
+                "id": "acct-212",
+                "code": "ACCT 212",
+                "title": "Managerial Principles",
+                "credits": 3,
+                "section": "Major requirements",
+                "upperLevel": false,
+                "requiredAtUniversity": false,
+                "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/business/accounting-major-aa/accounting-aa-online/"
+              },
+              {
+                "id": "acct-301",
+                "code": "ACCT 301",
+                "title": "Intermediate Financial Accounting I",
+                "credits": 3,
+                "section": "Major requirements",
+                "upperLevel": true,
+                "requiredAtUniversity": false,
+                "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/business/accounting-major-aa/accounting-aa-online/"
+              },
+              {
+                "id": "acct-302",
+                "code": "ACCT 302",
+                "title": "Intermediate Financial Accounting II",
+                "credits": 3,
+                "section": "Major requirements",
+                "upperLevel": true,
+                "requiredAtUniversity": false,
+                "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/business/accounting-major-aa/accounting-aa-online/"
+              },
+              {
+                "id": "busi-301",
+                "code": "BUSI 301",
+                "title": "Legal and Ethical Concepts for Decision Makers",
+                "credits": 3,
+                "section": "Major requirements",
+                "upperLevel": true,
+                "requiredAtUniversity": false,
+                "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/business/accounting-major-aa/accounting-aa-online/",
+                "details": "University prerequisites apply, including the unresolved BUSI 105 online prerequisite/offering question. This outline does not establish an online substitution or course sequence."
+              },
+              {
+                "id": "busi-330",
+                "code": "BUSI 330",
+                "title": "Principles of Marketing",
+                "credits": 3,
+                "section": "Major requirements",
+                "upperLevel": true,
+                "requiredAtUniversity": false,
+                "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/business/accounting-major-aa/accounting-aa-online/"
+              },
+              {
+                "id": "acct-311",
+                "title": "ACCT Elective",
+                "credits": 3,
+                "section": "Major requirements",
+                "upperLevel": false,
+                "requiredAtUniversity": false,
+                "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/business/accounting-major-aa/accounting-aa-online/",
+                "details": "Choose an eligible course for this published requirement. No course has been selected. Choose any ACCT course not already required in the major; this slot is not automatically upper-level."
+              }
+            ],
+            "policies": {
+              "externalMaxCredits": {
+                "value": 45,
+                "status": "published",
+                "sourceUrl": "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf#pages=29-56&columns=2"
+              },
+              "institutionMinCredits": {
+                "value": 15,
+                "status": "published",
+                "sourceUrl": "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf#pages=29-56&columns=2"
+              },
+              "majorResidencyBasisCredits": {
+                "value": 27,
+                "status": "published",
+                "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/business/accounting-major-aa/accounting-aa-online/"
+              },
+              "majorInstitutionFraction": {
+                "value": 0.25,
+                "status": "published",
+                "sourceUrl": "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf#pages=29-56&columns=2"
+              },
+              "alternativeMaxCredits": {
+                "value": null,
+                "status": "unknown"
+              },
+              "upperMinCredits": {
+                "value": null,
+                "status": "unknown"
+              }
+            },
+            "choices": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "seed-liberty-apologetics-aa-online",
+      "revision": 1,
+      "origin": "degreesteps-research",
+      "author": {
+        "alias": "DegreeSteps Research",
+        "kind": "degreesteps-research"
+      },
+      "schoolId": "liberty",
+      "schoolName": "Liberty University",
+      "programName": "Apologetics (A.A.) — Online",
+      "modality": "online",
+      "catalogYear": "2026–2027",
+      "creditSystem": "semester",
+      "totalCredits": 63,
+      "outlinedCredits": 63,
+      "unallocatedCredits": 0,
+      "requirementCount": 23,
+      "choiceCount": 0,
+      "openChoiceCount": 23,
+      "reviewStatus": "community",
+      "snapshot": {
+        "kind": "degree-plan-starter",
+        "version": 1,
+        "schoolId": "liberty",
+        "schoolName": "Liberty University",
+        "programName": "Apologetics (A.A.) — Online",
+        "programId": "curriculum-liberty-apologetics-aa-online",
+        "catalogYear": "2026–2027",
+        "modality": "online",
+        "level": "associate",
+        "creditSystem": "semester",
+        "totalCredits": 63,
+        "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/apologetics-major-aa/apologetics-aa/",
+        "details": "63-credit scenario includes UNIV 104 at 3 credits. The university publishes a 60-credit graduation minimum and a variable course sequence; this is the no-waiver planning allocation. Requirements-only starting plan for the 2026–2027 online catalog. No course choices or transfer awards have been selected. Major residency, prerequisites, minimum grades and duplicate-credit rules still apply. Religious-course waivers and Christian Leaders Institute eligibility are not assumed. The 47.25-credit outside ceiling and 15.75-credit institutional floor are derived from the published 25% associate-degree residency rule for this scenario; the degree page also requires at least 15 credits through Liberty. These are not guaranteed transfer awards; actual course sizes and the separate 25% major rule may require more credits at Liberty. No fractional-credit rounding is assumed.",
+        "requirements": [
+          {
+            "id": "engl-101",
+            "code": "ENGL 101",
+            "title": "Composition and Rhetoric",
+            "credits": 3,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/apologetics-major-aa/apologetics-aa/"
+          },
+          {
+            "id": "coms-101",
+            "title": "Communications Elective",
+            "credits": 3,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/apologetics-major-aa/apologetics-aa/",
+            "details": "Choose an eligible course for this published requirement. No course has been selected."
+          },
+          {
+            "id": "hius-221",
+            "title": "Information Literacy Elective",
+            "credits": 3,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/apologetics-major-aa/apologetics-aa/",
+            "details": "Choose an eligible course for this published requirement. No course has been selected."
+          },
+          {
+            "id": "univ-104",
+            "code": "UNIV 104",
+            "title": "Instructional Technology for Successful Online Learning",
+            "credits": 3,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/apologetics-major-aa/apologetics-aa/",
+            "details": "The degree lists UNIV 104 at 0–3 credits and places it in the suggested first semester. Keep all 3 credits unless Liberty confirms your waiver for this degree and catalog. Projected transfer credits do not automatically establish the waiver; no outside-course match has been selected."
+          },
+          {
+            "id": "math-121",
+            "title": "Math Elective MATH 114 or higher",
+            "credits": 3,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/apologetics-major-aa/apologetics-aa/",
+            "details": "Choose an eligible course for this published requirement. No course has been selected. Use a course from the approved online list at MATH 114 or higher."
+          },
+          {
+            "id": "rlgn-105",
+            "code": "RLGN 105",
+            "title": "Introduction to Biblical Worldview",
+            "credits": 2,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/apologetics-major-aa/apologetics-aa/"
+          },
+          {
+            "id": "ethc-101",
+            "title": "Critical Thinking Elective",
+            "credits": 3,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/apologetics-major-aa/apologetics-aa/",
+            "details": "Choose an eligible course for this published requirement. No course has been selected."
+          },
+          {
+            "id": "evan-101",
+            "code": "EVAN 101",
+            "title": "Evangelism and the Christian Life",
+            "credits": 2,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/apologetics-major-aa/apologetics-aa/"
+          },
+          {
+            "id": "cstu-101",
+            "title": "Cultural Studies Elective",
+            "credits": 3,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/apologetics-major-aa/apologetics-aa/",
+            "details": "Choose an eligible course for this published requirement. No course has been selected."
+          },
+          {
+            "id": "biol-101",
+            "title": "Natural Science Elective",
+            "credits": 3,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/apologetics-major-aa/apologetics-aa/",
+            "details": "Choose an eligible course for this published requirement. No course has been selected."
+          },
+          {
+            "id": "soci-200",
+            "title": "Social Science Elective",
+            "credits": 3,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/apologetics-major-aa/apologetics-aa/",
+            "details": "Choose an eligible course for this published requirement. No course has been selected."
+          },
+          {
+            "id": "bibl-105",
+            "code": "BIBL 105",
+            "title": "Old Testament Survey",
+            "credits": 2,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/apologetics-major-aa/apologetics-aa/"
+          },
+          {
+            "id": "bibl-110",
+            "code": "BIBL 110",
+            "title": "New Testament Survey",
+            "credits": 2,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/apologetics-major-aa/apologetics-aa/"
+          },
+          {
+            "id": "theo-201",
+            "code": "THEO 201",
+            "title": "Theology Survey I",
+            "credits": 2,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/apologetics-major-aa/apologetics-aa/"
+          },
+          {
+            "id": "theo-202",
+            "code": "THEO 202",
+            "title": "Theology Survey II",
+            "credits": 2,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/apologetics-major-aa/apologetics-aa/"
+          },
+          {
+            "id": "apol-220",
+            "code": "APOL 220",
+            "title": "Introduction to Apologetics",
+            "credits": 3,
+            "section": "Major requirements",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/apologetics-major-aa/apologetics-aa/"
+          },
+          {
+            "id": "apol-310",
+            "code": "APOL 310",
+            "title": "Apologetics in a Secular Age",
+            "credits": 3,
+            "section": "Major requirements",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/apologetics-major-aa/apologetics-aa/"
+          },
+          {
+            "id": "apol-320",
+            "code": "APOL 320",
+            "title": "Apologetics and the Gospel",
+            "credits": 3,
+            "section": "Major requirements",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/apologetics-major-aa/apologetics-aa/"
+          },
+          {
+            "id": "apol-330",
+            "code": "APOL 330",
+            "title": "C.S. Lewis and the Apologetic Imagination",
+            "credits": 3,
+            "section": "Major requirements",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/apologetics-major-aa/apologetics-aa/"
+          },
+          {
+            "id": "bibl-360",
+            "code": "BIBL 360",
+            "title": "Methodical Study of Scripture",
+            "credits": 3,
+            "section": "Major requirements",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/apologetics-major-aa/apologetics-aa/"
+          },
+          {
+            "id": "rlgn-301",
+            "code": "RLGN 301",
+            "title": "Research and Writing for Religious Disciplines",
+            "credits": 3,
+            "section": "Major requirements",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/apologetics-major-aa/apologetics-aa/"
+          },
+          {
+            "id": "rlgn-340",
+            "code": "RLGN 340",
+            "title": "Global Religious Movements",
+            "credits": 3,
+            "section": "Major requirements",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/apologetics-major-aa/apologetics-aa/"
+          },
+          {
+            "id": "theo-360",
+            "code": "THEO 360",
+            "title": "Biblical Theology",
+            "credits": 3,
+            "section": "Major requirements",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/apologetics-major-aa/apologetics-aa/"
+          }
+        ],
+        "policies": {
+          "externalMaxCredits": {
+            "value": 47.25,
+            "status": "published",
+            "sourceUrl": "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf#pages=29-56&columns=2"
+          },
+          "institutionMinCredits": {
+            "value": 15.75,
+            "status": "published",
+            "sourceUrl": "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf#pages=29-56&columns=2"
+          },
+          "majorResidencyBasisCredits": {
+            "value": 24,
+            "status": "published",
+            "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/apologetics-major-aa/apologetics-aa/"
+          },
+          "majorInstitutionFraction": {
+            "value": 0.25,
+            "status": "published",
+            "sourceUrl": "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf#pages=29-56&columns=2"
+          },
+          "alternativeMaxCredits": {
+            "value": null,
+            "status": "unknown"
+          },
+          "upperMinCredits": {
+            "value": null,
+            "status": "unknown"
+          }
+        },
+        "choices": []
+      },
+      "variants": [
+        {
+          "id": "univ104-waived",
+          "label": "Liberty confirmed my UNIV104 waiver",
+          "snapshot": {
+            "kind": "degree-plan-starter",
+            "version": 1,
+            "schoolId": "liberty",
+            "schoolName": "Liberty University",
+            "programName": "Apologetics (A.A.) — Online",
+            "programId": "curriculum-liberty-apologetics-aa-online",
+            "catalogYear": "2026–2027",
+            "modality": "online",
+            "level": "associate",
+            "creditSystem": "semester",
+            "totalCredits": 60,
+            "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/apologetics-major-aa/apologetics-aa/",
+            "details": "60-credit scenario: use only after Liberty has confirmed your UNIV 104 waiver for this degree and catalog. No waiver is inferred from projected transfer credits. Requirements-only starting plan for the 2026–2027 online catalog. No course choices or transfer awards have been selected. Major residency, prerequisites, minimum grades and duplicate-credit rules still apply. Religious-course waivers and Christian Leaders Institute eligibility are not assumed. The 45-credit outside ceiling and 15-credit institutional floor are derived from the published 25% associate-degree residency rule for this scenario; the degree page also requires at least 15 credits through Liberty. These are not guaranteed transfer awards; actual course sizes and the separate 25% major rule may require more credits at Liberty. No fractional-credit rounding is assumed.",
+            "requirements": [
+              {
+                "id": "engl-101",
+                "code": "ENGL 101",
+                "title": "Composition and Rhetoric",
+                "credits": 3,
+                "section": "General education",
+                "upperLevel": false,
+                "requiredAtUniversity": false,
+                "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/apologetics-major-aa/apologetics-aa/"
+              },
+              {
+                "id": "coms-101",
+                "title": "Communications Elective",
+                "credits": 3,
+                "section": "General education",
+                "upperLevel": false,
+                "requiredAtUniversity": false,
+                "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/apologetics-major-aa/apologetics-aa/",
+                "details": "Choose an eligible course for this published requirement. No course has been selected."
+              },
+              {
+                "id": "hius-221",
+                "title": "Information Literacy Elective",
+                "credits": 3,
+                "section": "General education",
+                "upperLevel": false,
+                "requiredAtUniversity": false,
+                "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/apologetics-major-aa/apologetics-aa/",
+                "details": "Choose an eligible course for this published requirement. No course has been selected."
+              },
+              {
+                "id": "math-121",
+                "title": "Math Elective MATH 114 or higher",
+                "credits": 3,
+                "section": "General education",
+                "upperLevel": false,
+                "requiredAtUniversity": false,
+                "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/apologetics-major-aa/apologetics-aa/",
+                "details": "Choose an eligible course for this published requirement. No course has been selected. Use a course from the approved online list at MATH 114 or higher."
+              },
+              {
+                "id": "rlgn-105",
+                "code": "RLGN 105",
+                "title": "Introduction to Biblical Worldview",
+                "credits": 2,
+                "section": "General education",
+                "upperLevel": false,
+                "requiredAtUniversity": false,
+                "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/apologetics-major-aa/apologetics-aa/"
+              },
+              {
+                "id": "ethc-101",
+                "title": "Critical Thinking Elective",
+                "credits": 3,
+                "section": "General education",
+                "upperLevel": false,
+                "requiredAtUniversity": false,
+                "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/apologetics-major-aa/apologetics-aa/",
+                "details": "Choose an eligible course for this published requirement. No course has been selected."
+              },
+              {
+                "id": "evan-101",
+                "code": "EVAN 101",
+                "title": "Evangelism and the Christian Life",
+                "credits": 2,
+                "section": "General education",
+                "upperLevel": false,
+                "requiredAtUniversity": false,
+                "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/apologetics-major-aa/apologetics-aa/"
+              },
+              {
+                "id": "cstu-101",
+                "title": "Cultural Studies Elective",
+                "credits": 3,
+                "section": "General education",
+                "upperLevel": false,
+                "requiredAtUniversity": false,
+                "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/apologetics-major-aa/apologetics-aa/",
+                "details": "Choose an eligible course for this published requirement. No course has been selected."
+              },
+              {
+                "id": "biol-101",
+                "title": "Natural Science Elective",
+                "credits": 3,
+                "section": "General education",
+                "upperLevel": false,
+                "requiredAtUniversity": false,
+                "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/apologetics-major-aa/apologetics-aa/",
+                "details": "Choose an eligible course for this published requirement. No course has been selected."
+              },
+              {
+                "id": "soci-200",
+                "title": "Social Science Elective",
+                "credits": 3,
+                "section": "General education",
+                "upperLevel": false,
+                "requiredAtUniversity": false,
+                "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/apologetics-major-aa/apologetics-aa/",
+                "details": "Choose an eligible course for this published requirement. No course has been selected."
+              },
+              {
+                "id": "bibl-105",
+                "code": "BIBL 105",
+                "title": "Old Testament Survey",
+                "credits": 2,
+                "section": "General education",
+                "upperLevel": false,
+                "requiredAtUniversity": false,
+                "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/apologetics-major-aa/apologetics-aa/"
+              },
+              {
+                "id": "bibl-110",
+                "code": "BIBL 110",
+                "title": "New Testament Survey",
+                "credits": 2,
+                "section": "General education",
+                "upperLevel": false,
+                "requiredAtUniversity": false,
+                "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/apologetics-major-aa/apologetics-aa/"
+              },
+              {
+                "id": "theo-201",
+                "code": "THEO 201",
+                "title": "Theology Survey I",
+                "credits": 2,
+                "section": "General education",
+                "upperLevel": false,
+                "requiredAtUniversity": false,
+                "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/apologetics-major-aa/apologetics-aa/"
+              },
+              {
+                "id": "theo-202",
+                "code": "THEO 202",
+                "title": "Theology Survey II",
+                "credits": 2,
+                "section": "General education",
+                "upperLevel": false,
+                "requiredAtUniversity": false,
+                "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/apologetics-major-aa/apologetics-aa/"
+              },
+              {
+                "id": "apol-220",
+                "code": "APOL 220",
+                "title": "Introduction to Apologetics",
+                "credits": 3,
+                "section": "Major requirements",
+                "upperLevel": false,
+                "requiredAtUniversity": false,
+                "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/apologetics-major-aa/apologetics-aa/"
+              },
+              {
+                "id": "apol-310",
+                "code": "APOL 310",
+                "title": "Apologetics in a Secular Age",
+                "credits": 3,
+                "section": "Major requirements",
+                "upperLevel": true,
+                "requiredAtUniversity": false,
+                "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/apologetics-major-aa/apologetics-aa/"
+              },
+              {
+                "id": "apol-320",
+                "code": "APOL 320",
+                "title": "Apologetics and the Gospel",
+                "credits": 3,
+                "section": "Major requirements",
+                "upperLevel": true,
+                "requiredAtUniversity": false,
+                "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/apologetics-major-aa/apologetics-aa/"
+              },
+              {
+                "id": "apol-330",
+                "code": "APOL 330",
+                "title": "C.S. Lewis and the Apologetic Imagination",
+                "credits": 3,
+                "section": "Major requirements",
+                "upperLevel": true,
+                "requiredAtUniversity": false,
+                "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/apologetics-major-aa/apologetics-aa/"
+              },
+              {
+                "id": "bibl-360",
+                "code": "BIBL 360",
+                "title": "Methodical Study of Scripture",
+                "credits": 3,
+                "section": "Major requirements",
+                "upperLevel": true,
+                "requiredAtUniversity": false,
+                "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/apologetics-major-aa/apologetics-aa/"
+              },
+              {
+                "id": "rlgn-301",
+                "code": "RLGN 301",
+                "title": "Research and Writing for Religious Disciplines",
+                "credits": 3,
+                "section": "Major requirements",
+                "upperLevel": true,
+                "requiredAtUniversity": false,
+                "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/apologetics-major-aa/apologetics-aa/"
+              },
+              {
+                "id": "rlgn-340",
+                "code": "RLGN 340",
+                "title": "Global Religious Movements",
+                "credits": 3,
+                "section": "Major requirements",
+                "upperLevel": true,
+                "requiredAtUniversity": false,
+                "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/apologetics-major-aa/apologetics-aa/"
+              },
+              {
+                "id": "theo-360",
+                "code": "THEO 360",
+                "title": "Biblical Theology",
+                "credits": 3,
+                "section": "Major requirements",
+                "upperLevel": true,
+                "requiredAtUniversity": false,
+                "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/apologetics-major-aa/apologetics-aa/"
+              }
+            ],
+            "policies": {
+              "externalMaxCredits": {
+                "value": 45,
+                "status": "published",
+                "sourceUrl": "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf#pages=29-56&columns=2"
+              },
+              "institutionMinCredits": {
+                "value": 15,
+                "status": "published",
+                "sourceUrl": "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf#pages=29-56&columns=2"
+              },
+              "majorResidencyBasisCredits": {
+                "value": 24,
+                "status": "published",
+                "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/apologetics-major-aa/apologetics-aa/"
+              },
+              "majorInstitutionFraction": {
+                "value": 0.25,
+                "status": "published",
+                "sourceUrl": "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf#pages=29-56&columns=2"
+              },
+              "alternativeMaxCredits": {
+                "value": null,
+                "status": "unknown"
+              },
+              "upperMinCredits": {
+                "value": null,
+                "status": "unknown"
+              }
+            },
+            "choices": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "seed-liberty-religion-aa-online",
+      "revision": 1,
+      "origin": "degreesteps-research",
+      "author": {
+        "alias": "DegreeSteps Research",
+        "kind": "degreesteps-research"
+      },
+      "schoolId": "liberty",
+      "schoolName": "Liberty University",
+      "programName": "Religion (A.A.) — Online",
+      "modality": "online",
+      "catalogYear": "2026–2027",
+      "creditSystem": "semester",
+      "totalCredits": 63,
+      "outlinedCredits": 63,
+      "unallocatedCredits": 0,
+      "requirementCount": 23,
+      "choiceCount": 0,
+      "openChoiceCount": 23,
+      "reviewStatus": "community",
+      "snapshot": {
+        "kind": "degree-plan-starter",
+        "version": 1,
+        "schoolId": "liberty",
+        "schoolName": "Liberty University",
+        "programName": "Religion (A.A.) — Online",
+        "programId": "curriculum-liberty-religion-aa-online",
+        "catalogYear": "2026–2027",
+        "modality": "online",
+        "level": "associate",
+        "creditSystem": "semester",
+        "totalCredits": 63,
+        "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/religion-major-aa/religion-online/",
+        "details": "63-credit scenario includes UNIV 104 at 3 credits. The university publishes a 60-credit graduation minimum and a variable course sequence; this is the no-waiver planning allocation. Requirements-only starting plan for the 2026–2027 online catalog. No course choices or transfer awards have been selected. Major residency, prerequisites, minimum grades and duplicate-credit rules still apply. Religious-course waivers and Christian Leaders Institute eligibility are not assumed. The 47.25-credit outside ceiling and 15.75-credit institutional floor are derived from the published 25% associate-degree residency rule for this scenario; the degree page also requires at least 15 credits through Liberty. These are not guaranteed transfer awards; actual course sizes and the separate 25% major rule may require more credits at Liberty. No fractional-credit rounding is assumed.",
+        "requirements": [
+          {
+            "id": "engl-101",
+            "code": "ENGL 101",
+            "title": "Composition and Rhetoric",
+            "credits": 3,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/religion-major-aa/religion-online/"
+          },
+          {
+            "id": "coms-101",
+            "title": "Communications Elective",
+            "credits": 3,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/religion-major-aa/religion-online/",
+            "details": "Choose an eligible course for this published requirement. No course has been selected."
+          },
+          {
+            "id": "hius-221",
+            "title": "Information Literacy Elective",
+            "credits": 3,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/religion-major-aa/religion-online/",
+            "details": "Choose an eligible course for this published requirement. No course has been selected."
+          },
+          {
+            "id": "univ-104",
+            "code": "UNIV 104",
+            "title": "Instructional Technology for Successful Online Learning",
+            "credits": 3,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/religion-major-aa/religion-online/",
+            "details": "The degree lists UNIV 104 at 0–3 credits and places it in the suggested first semester. Keep all 3 credits unless Liberty confirms your waiver for this degree and catalog. Projected transfer credits do not automatically establish the waiver; no outside-course match has been selected."
+          },
+          {
+            "id": "math-121",
+            "title": "Math Elective MATH 114 or higher",
+            "credits": 3,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/religion-major-aa/religion-online/",
+            "details": "Choose an eligible course for this published requirement. No course has been selected. Use a course from the approved online list at MATH 114 or higher."
+          },
+          {
+            "id": "rlgn-105",
+            "code": "RLGN 105",
+            "title": "Introduction to Biblical Worldview",
+            "credits": 2,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/religion-major-aa/religion-online/"
+          },
+          {
+            "id": "ethc-101",
+            "title": "Critical Thinking Elective",
+            "credits": 3,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/religion-major-aa/religion-online/",
+            "details": "Choose an eligible course for this published requirement. No course has been selected."
+          },
+          {
+            "id": "evan-101",
+            "code": "EVAN 101",
+            "title": "Evangelism and the Christian Life",
+            "credits": 2,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/religion-major-aa/religion-online/"
+          },
+          {
+            "id": "cstu-101",
+            "title": "Cultural Studies Elective",
+            "credits": 3,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/religion-major-aa/religion-online/",
+            "details": "Choose an eligible course for this published requirement. No course has been selected."
+          },
+          {
+            "id": "biol-101",
+            "title": "Natural Science Elective",
+            "credits": 3,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/religion-major-aa/religion-online/",
+            "details": "Choose an eligible course for this published requirement. No course has been selected."
+          },
+          {
+            "id": "soci-200",
+            "title": "Social Science Elective",
+            "credits": 3,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/religion-major-aa/religion-online/",
+            "details": "Choose an eligible course for this published requirement. No course has been selected."
+          },
+          {
+            "id": "bibl-105",
+            "code": "BIBL 105",
+            "title": "Old Testament Survey",
+            "credits": 2,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/religion-major-aa/religion-online/"
+          },
+          {
+            "id": "bibl-110",
+            "code": "BIBL 110",
+            "title": "New Testament Survey",
+            "credits": 2,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/religion-major-aa/religion-online/"
+          },
+          {
+            "id": "theo-201",
+            "code": "THEO 201",
+            "title": "Theology Survey I",
+            "credits": 2,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/religion-major-aa/religion-online/"
+          },
+          {
+            "id": "theo-202",
+            "code": "THEO 202",
+            "title": "Theology Survey II",
+            "credits": 2,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/religion-major-aa/religion-online/"
+          },
+          {
+            "id": "apol-220",
+            "code": "APOL 220",
+            "title": "Introduction to Apologetics",
+            "credits": 3,
+            "section": "Major requirements",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/religion-major-aa/religion-online/"
+          },
+          {
+            "id": "bibl-360",
+            "code": "BIBL 360",
+            "title": "Methodical Study of Scripture",
+            "credits": 3,
+            "section": "Major requirements",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/religion-major-aa/religion-online/"
+          },
+          {
+            "id": "crst-290",
+            "code": "CRST 290",
+            "title": "History of Life",
+            "credits": 3,
+            "section": "Major requirements",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/religion-major-aa/religion-online/"
+          },
+          {
+            "id": "gice-200",
+            "code": "GICE 200",
+            "title": "Introduction to Global Engagement",
+            "credits": 3,
+            "section": "Major requirements",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/religion-major-aa/religion-online/"
+          },
+          {
+            "id": "gice-220",
+            "code": "GICE 220",
+            "title": "Intercultural Communication and Engagement",
+            "credits": 3,
+            "section": "Major requirements",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/religion-major-aa/religion-online/"
+          },
+          {
+            "id": "rlgn-301",
+            "code": "RLGN 301",
+            "title": "Research and Writing for Religious Disciplines",
+            "credits": 3,
+            "section": "Major requirements",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/religion-major-aa/religion-online/"
+          },
+          {
+            "id": "rlgn-360",
+            "code": "RLGN 360",
+            "title": "Practical Teaching of Scripture",
+            "credits": 3,
+            "section": "Major requirements",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/religion-major-aa/religion-online/"
+          },
+          {
+            "id": "theo-360",
+            "code": "THEO 360",
+            "title": "Biblical Theology",
+            "credits": 3,
+            "section": "Major requirements",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/religion-major-aa/religion-online/"
+          }
+        ],
+        "policies": {
+          "externalMaxCredits": {
+            "value": 47.25,
+            "status": "published",
+            "sourceUrl": "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf#pages=29-56&columns=2"
+          },
+          "institutionMinCredits": {
+            "value": 15.75,
+            "status": "published",
+            "sourceUrl": "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf#pages=29-56&columns=2"
+          },
+          "majorResidencyBasisCredits": {
+            "value": 24,
+            "status": "published",
+            "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/religion-major-aa/religion-online/"
+          },
+          "majorInstitutionFraction": {
+            "value": 0.25,
+            "status": "published",
+            "sourceUrl": "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf#pages=29-56&columns=2"
+          },
+          "alternativeMaxCredits": {
+            "value": null,
+            "status": "unknown"
+          },
+          "upperMinCredits": {
+            "value": null,
+            "status": "unknown"
+          }
+        },
+        "choices": []
+      },
+      "variants": [
+        {
+          "id": "univ104-waived",
+          "label": "Liberty confirmed my UNIV104 waiver",
+          "snapshot": {
+            "kind": "degree-plan-starter",
+            "version": 1,
+            "schoolId": "liberty",
+            "schoolName": "Liberty University",
+            "programName": "Religion (A.A.) — Online",
+            "programId": "curriculum-liberty-religion-aa-online",
+            "catalogYear": "2026–2027",
+            "modality": "online",
+            "level": "associate",
+            "creditSystem": "semester",
+            "totalCredits": 60,
+            "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/religion-major-aa/religion-online/",
+            "details": "60-credit scenario: use only after Liberty has confirmed your UNIV 104 waiver for this degree and catalog. No waiver is inferred from projected transfer credits. Requirements-only starting plan for the 2026–2027 online catalog. No course choices or transfer awards have been selected. Major residency, prerequisites, minimum grades and duplicate-credit rules still apply. Religious-course waivers and Christian Leaders Institute eligibility are not assumed. The 45-credit outside ceiling and 15-credit institutional floor are derived from the published 25% associate-degree residency rule for this scenario; the degree page also requires at least 15 credits through Liberty. These are not guaranteed transfer awards; actual course sizes and the separate 25% major rule may require more credits at Liberty. No fractional-credit rounding is assumed.",
+            "requirements": [
+              {
+                "id": "engl-101",
+                "code": "ENGL 101",
+                "title": "Composition and Rhetoric",
+                "credits": 3,
+                "section": "General education",
+                "upperLevel": false,
+                "requiredAtUniversity": false,
+                "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/religion-major-aa/religion-online/"
+              },
+              {
+                "id": "coms-101",
+                "title": "Communications Elective",
+                "credits": 3,
+                "section": "General education",
+                "upperLevel": false,
+                "requiredAtUniversity": false,
+                "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/religion-major-aa/religion-online/",
+                "details": "Choose an eligible course for this published requirement. No course has been selected."
+              },
+              {
+                "id": "hius-221",
+                "title": "Information Literacy Elective",
+                "credits": 3,
+                "section": "General education",
+                "upperLevel": false,
+                "requiredAtUniversity": false,
+                "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/religion-major-aa/religion-online/",
+                "details": "Choose an eligible course for this published requirement. No course has been selected."
+              },
+              {
+                "id": "math-121",
+                "title": "Math Elective MATH 114 or higher",
+                "credits": 3,
+                "section": "General education",
+                "upperLevel": false,
+                "requiredAtUniversity": false,
+                "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/religion-major-aa/religion-online/",
+                "details": "Choose an eligible course for this published requirement. No course has been selected. Use a course from the approved online list at MATH 114 or higher."
+              },
+              {
+                "id": "rlgn-105",
+                "code": "RLGN 105",
+                "title": "Introduction to Biblical Worldview",
+                "credits": 2,
+                "section": "General education",
+                "upperLevel": false,
+                "requiredAtUniversity": false,
+                "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/religion-major-aa/religion-online/"
+              },
+              {
+                "id": "ethc-101",
+                "title": "Critical Thinking Elective",
+                "credits": 3,
+                "section": "General education",
+                "upperLevel": false,
+                "requiredAtUniversity": false,
+                "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/religion-major-aa/religion-online/",
+                "details": "Choose an eligible course for this published requirement. No course has been selected."
+              },
+              {
+                "id": "evan-101",
+                "code": "EVAN 101",
+                "title": "Evangelism and the Christian Life",
+                "credits": 2,
+                "section": "General education",
+                "upperLevel": false,
+                "requiredAtUniversity": false,
+                "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/religion-major-aa/religion-online/"
+              },
+              {
+                "id": "cstu-101",
+                "title": "Cultural Studies Elective",
+                "credits": 3,
+                "section": "General education",
+                "upperLevel": false,
+                "requiredAtUniversity": false,
+                "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/religion-major-aa/religion-online/",
+                "details": "Choose an eligible course for this published requirement. No course has been selected."
+              },
+              {
+                "id": "biol-101",
+                "title": "Natural Science Elective",
+                "credits": 3,
+                "section": "General education",
+                "upperLevel": false,
+                "requiredAtUniversity": false,
+                "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/religion-major-aa/religion-online/",
+                "details": "Choose an eligible course for this published requirement. No course has been selected."
+              },
+              {
+                "id": "soci-200",
+                "title": "Social Science Elective",
+                "credits": 3,
+                "section": "General education",
+                "upperLevel": false,
+                "requiredAtUniversity": false,
+                "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/religion-major-aa/religion-online/",
+                "details": "Choose an eligible course for this published requirement. No course has been selected."
+              },
+              {
+                "id": "bibl-105",
+                "code": "BIBL 105",
+                "title": "Old Testament Survey",
+                "credits": 2,
+                "section": "General education",
+                "upperLevel": false,
+                "requiredAtUniversity": false,
+                "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/religion-major-aa/religion-online/"
+              },
+              {
+                "id": "bibl-110",
+                "code": "BIBL 110",
+                "title": "New Testament Survey",
+                "credits": 2,
+                "section": "General education",
+                "upperLevel": false,
+                "requiredAtUniversity": false,
+                "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/religion-major-aa/religion-online/"
+              },
+              {
+                "id": "theo-201",
+                "code": "THEO 201",
+                "title": "Theology Survey I",
+                "credits": 2,
+                "section": "General education",
+                "upperLevel": false,
+                "requiredAtUniversity": false,
+                "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/religion-major-aa/religion-online/"
+              },
+              {
+                "id": "theo-202",
+                "code": "THEO 202",
+                "title": "Theology Survey II",
+                "credits": 2,
+                "section": "General education",
+                "upperLevel": false,
+                "requiredAtUniversity": false,
+                "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/religion-major-aa/religion-online/"
+              },
+              {
+                "id": "apol-220",
+                "code": "APOL 220",
+                "title": "Introduction to Apologetics",
+                "credits": 3,
+                "section": "Major requirements",
+                "upperLevel": false,
+                "requiredAtUniversity": false,
+                "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/religion-major-aa/religion-online/"
+              },
+              {
+                "id": "bibl-360",
+                "code": "BIBL 360",
+                "title": "Methodical Study of Scripture",
+                "credits": 3,
+                "section": "Major requirements",
+                "upperLevel": true,
+                "requiredAtUniversity": false,
+                "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/religion-major-aa/religion-online/"
+              },
+              {
+                "id": "crst-290",
+                "code": "CRST 290",
+                "title": "History of Life",
+                "credits": 3,
+                "section": "Major requirements",
+                "upperLevel": false,
+                "requiredAtUniversity": false,
+                "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/religion-major-aa/religion-online/"
+              },
+              {
+                "id": "gice-200",
+                "code": "GICE 200",
+                "title": "Introduction to Global Engagement",
+                "credits": 3,
+                "section": "Major requirements",
+                "upperLevel": false,
+                "requiredAtUniversity": false,
+                "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/religion-major-aa/religion-online/"
+              },
+              {
+                "id": "gice-220",
+                "code": "GICE 220",
+                "title": "Intercultural Communication and Engagement",
+                "credits": 3,
+                "section": "Major requirements",
+                "upperLevel": false,
+                "requiredAtUniversity": false,
+                "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/religion-major-aa/religion-online/"
+              },
+              {
+                "id": "rlgn-301",
+                "code": "RLGN 301",
+                "title": "Research and Writing for Religious Disciplines",
+                "credits": 3,
+                "section": "Major requirements",
+                "upperLevel": true,
+                "requiredAtUniversity": false,
+                "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/religion-major-aa/religion-online/"
+              },
+              {
+                "id": "rlgn-360",
+                "code": "RLGN 360",
+                "title": "Practical Teaching of Scripture",
+                "credits": 3,
+                "section": "Major requirements",
+                "upperLevel": true,
+                "requiredAtUniversity": false,
+                "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/religion-major-aa/religion-online/"
+              },
+              {
+                "id": "theo-360",
+                "code": "THEO 360",
+                "title": "Biblical Theology",
+                "credits": 3,
+                "section": "Major requirements",
+                "upperLevel": true,
+                "requiredAtUniversity": false,
+                "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/religion-major-aa/religion-online/"
+              }
+            ],
+            "policies": {
+              "externalMaxCredits": {
+                "value": 45,
+                "status": "published",
+                "sourceUrl": "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf#pages=29-56&columns=2"
+              },
+              "institutionMinCredits": {
+                "value": 15,
+                "status": "published",
+                "sourceUrl": "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf#pages=29-56&columns=2"
+              },
+              "majorResidencyBasisCredits": {
+                "value": 24,
+                "status": "published",
+                "sourceUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/religion-major-aa/religion-online/"
+              },
+              "majorInstitutionFraction": {
+                "value": 0.25,
+                "status": "published",
+                "sourceUrl": "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf#pages=29-56&columns=2"
+              },
+              "alternativeMaxCredits": {
+                "value": null,
+                "status": "unknown"
+              },
+              "upperMinCredits": {
+                "value": null,
+                "status": "unknown"
+              }
+            },
+            "choices": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "seed-tesu-international-business",
+      "revision": 1,
+      "origin": "degreesteps-research",
+      "author": {
+        "alias": "DegreeSteps Research",
+        "kind": "degreesteps-research"
+      },
+      "schoolId": "tesu",
+      "schoolName": "Thomas Edison State University",
+      "programName": "B.S. in International Business",
+      "modality": "online",
+      "catalogYear": "Current undergraduate catalog · checked November 18, 2026",
+      "creditSystem": "semester",
+      "totalCredits": 120,
+      "outlinedCredits": 120,
+      "unallocatedCredits": 0,
+      "requirementCount": 24,
+      "choiceCount": 0,
+      "openChoiceCount": 24,
+      "reviewStatus": "community",
+      "snapshot": {
+        "kind": "degree-plan-starter",
+        "version": 1,
+        "schoolId": "tesu",
+        "schoolName": "Thomas Edison State University",
+        "programName": "B.S. in International Business",
+        "programId": "curriculum-tesu-bs-international-business",
+        "catalogYear": "Current undergraduate catalog · checked November 18, 2026",
+        "modality": "online",
+        "level": "bachelor",
+        "creditSystem": "semester",
+        "totalCredits": 120,
+        "sourceUrl": "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bs-in-international-business/",
+        "details": "Official 120-credit requirements outline. Twelve area-of-study credits require transfer courses and remain unselected. The area needs 12 upper-level credits, the professional business block at least three, and the combined blocks at least 18. This uses the standard nonmilitary 15-credit TESU residency route: 105 overall outside credits and a separate 90-credit combined noncollegiate ceiling. Edison Accelerate and military alternatives are separate scenarios. Featured general-education courses remain choices; no course selections or student awards are implied.",
+        "requirements": [
+          {
+            "id": "sos1100",
+            "code": "SOS-1100",
+            "title": "Fact, Fiction, or Fake? Information Literacy Today",
+            "credits": 3,
+            "section": "General education: Intellectual and practical skills",
+            "upperLevel": false,
+            "requiredAtUniversity": true,
+            "sourceUrl": "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bs-in-international-business/",
+            "details": "This named TESU requirement remains distinct from the other featured general-education choices."
+          },
+          {
+            "id": "intellectual-practical-choices",
+            "title": "Other intellectual and practical skills",
+            "credits": 12,
+            "section": "General education: Intellectual and practical skills",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bs-in-international-business/",
+            "details": "The published area totals 15 credits, including SOS-1100 above. Its other featured courses are ENC-1010, ENC-1020, COM-2090 and MAT-1210. Other approved courses may satisfy the area; the four featured courses have not been selected. Composition and business prerequisites still apply."
+          },
+          {
+            "id": "civic-global-choices",
+            "title": "Civic and global leadership",
+            "credits": 9,
+            "section": "General education: Civic and global leadership",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bs-in-international-business/",
+            "details": "The catalog features SOC-1010, ETH-2200 and POS-1100 as a guide. Choose courses that meet the published area rules; these are not three mandatory course recommendations."
+          },
+          {
+            "id": "human-cultures-choices",
+            "title": "Knowledge of human cultures",
+            "credits": 15,
+            "section": "General education: Knowledge of human cultures",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bs-in-international-business/",
+            "details": "The catalog features SOC-2100, HIS-1130 and FIL-1100 plus two choices from SOC-2910, HIS-1140, HIS-1210, HUM-1030 and PHI-1300. Other approved humanities and social-science courses may also apply. Do not count a course twice."
+          },
+          {
+            "id": "scientific-knowledge-choices",
+            "title": "Scientific knowledge",
+            "credits": 6,
+            "section": "General education: Scientific knowledge",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bs-in-international-business/",
+            "details": "EAS-1010 and BIO-2080 are featured choices, not required recommendations. Choose courses that satisfy the published Scientific Knowledge area."
+          },
+          {
+            "id": "acc1010",
+            "code": "ACC-1010",
+            "title": "Principles of Financial Accounting",
+            "credits": 3,
+            "section": "Professional business requirements",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bs-in-international-business/"
+          },
+          {
+            "id": "acc1020",
+            "code": "ACC-1020",
+            "title": "Principles of Managerial Accounting",
+            "credits": 3,
+            "section": "Professional business requirements",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bs-in-international-business/"
+          },
+          {
+            "id": "cis1070",
+            "code": "CIS-1070",
+            "title": "Computer Concepts and Applications",
+            "credits": 3,
+            "section": "Professional business requirements",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bs-in-international-business/"
+          },
+          {
+            "id": "law2010",
+            "code": "LAW-2010",
+            "title": "Business Law",
+            "credits": 3,
+            "section": "Professional business requirements",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bs-in-international-business/"
+          },
+          {
+            "id": "man2100",
+            "code": "MAN-2100",
+            "title": "Principles of Management",
+            "credits": 3,
+            "section": "Professional business requirements",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bs-in-international-business/"
+          },
+          {
+            "id": "mkt2010",
+            "code": "MKT-2010",
+            "title": "Introduction to Marketing",
+            "credits": 3,
+            "section": "Professional business requirements",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bs-in-international-business/"
+          },
+          {
+            "id": "fin3010",
+            "code": "FIN-3010",
+            "title": "Principles of Finance",
+            "credits": 3,
+            "section": "Professional business requirements",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bs-in-international-business/"
+          },
+          {
+            "id": "eco1110",
+            "code": "ECO-1110",
+            "title": "Macroeconomics",
+            "credits": 3,
+            "section": "Professional business requirements",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bs-in-international-business/"
+          },
+          {
+            "id": "eco1120",
+            "code": "ECO-1120",
+            "title": "Microeconomics",
+            "credits": 3,
+            "section": "Professional business requirements",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bs-in-international-business/"
+          },
+          {
+            "id": "bus2100",
+            "code": "BUS-2100",
+            "title": "Quantitative Skills for Business",
+            "credits": 3,
+            "section": "Professional business requirements",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bs-in-international-business/"
+          },
+          {
+            "id": "sta2010",
+            "code": "STA-2010",
+            "title": "Principles of Statistics",
+            "credits": 3,
+            "section": "Professional business requirements",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bs-in-international-business/"
+          },
+          {
+            "id": "man3730",
+            "code": "MAN-3730",
+            "title": "Managerial Communications",
+            "credits": 3,
+            "section": "Professional business requirements",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bs-in-international-business/"
+          },
+          {
+            "id": "man3720",
+            "code": "MAN-3720",
+            "title": "International Management",
+            "credits": 3,
+            "section": "Professional business requirements",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bs-in-international-business/"
+          },
+          {
+            "id": "bus4210",
+            "code": "BUS-4210",
+            "title": "Business Administration Capstone",
+            "credits": 3,
+            "section": "Professional business requirements",
+            "upperLevel": true,
+            "requiredAtUniversity": true,
+            "sourceUrl": "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bs-in-international-business/"
+          },
+          {
+            "id": "international-business-introduction",
+            "title": "Introduction to International Business",
+            "credits": 3,
+            "section": "International Business area of study",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "transferRequired": true,
+            "sourceUrl": "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bs-in-international-business/",
+            "details": "The official requirement is marked “-TRSFR REQ.” No TESU course or receiving-course code is invented. A course from another college or provider must satisfy the requirement."
+          },
+          {
+            "id": "eco4900",
+            "code": "ECO-4900",
+            "title": "International Economics",
+            "credits": 3,
+            "section": "International Business area of study",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bs-in-international-business/",
+            "details": "The area requires at least 12 upper-level credits in total. Named courses and transferred electives must satisfy that rule together."
+          },
+          {
+            "id": "fin3340",
+            "code": "FIN-3340",
+            "title": "International Finance",
+            "credits": 3,
+            "section": "International Business area of study",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bs-in-international-business/",
+            "details": "The area requires at least 12 upper-level credits in total. Named courses and transferred electives must satisfy that rule together."
+          },
+          {
+            "id": "international-business-electives",
+            "title": "International Business electives",
+            "credits": 9,
+            "section": "International Business area of study",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "transferRequired": true,
+            "sourceUrl": "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bs-in-international-business/",
+            "details": "These nine credits are marked “-TRSFR REQ.” in the catalog. Choose applicable outside courses; no university course is recommended. At least 12 of the 18 area-of-study credits must be upper level. The two named area courses account for six upper-level credits."
+          },
+          {
+            "id": "free-electives",
+            "title": "Free electives",
+            "credits": 15,
+            "section": "Electives",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bs-in-international-business/",
+            "details": "Use applicable, nonduplicative credit while meeting the degree’s grade, upper-level and residency requirements. No elective course has been selected."
+          }
+        ],
+        "policies": {
+          "externalMaxCredits": {
+            "value": 105,
+            "status": "published",
+            "sourceUrl": "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bs-in-international-business/"
+          },
+          "institutionMinCredits": {
+            "value": 15,
+            "status": "published",
+            "sourceUrl": "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/university-policies-and-procedures/undergraduate-academic-policies/enrollment/residency-requirements"
+          },
+          "alternativeMaxCredits": {
+            "value": 90,
+            "status": "published",
+            "sourceUrl": "https://www.tesu.edu/admissions/faqs/transfer-credits.php"
+          },
+          "upperMinCredits": {
+            "value": 18,
+            "status": "published",
+            "sourceUrl": "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bs-in-international-business/"
           }
         },
         "choices": []

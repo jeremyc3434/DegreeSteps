@@ -50,7 +50,7 @@ async function test(name,fn){await fn();count++;console.log('PASS '+name);}
  });
  await test('a community service outage leaves ready plans and editorial starters usable',async()=>{
   const p=await page({unavailable:true});await p.locator('#program-results [data-program]').first().waitFor();assert.equal(await p.locator('#program-error').isVisible(),false);assert(seeds.length>0);
-  for(const seed of seeds)await p.locator('[data-plan-starter="'+seed.id+'"] a').waitFor();assert.match(await p.locator('#program-starter-status').innerText(),/Community plans could not load/);
+  for(const seed of seeds)await p.locator('[data-plan-starter="'+seed.id+'"] a.psd-open-plan').waitFor();assert.match(await p.locator('#program-starter-status').innerText(),/Community plans could not load/);
  });
  await test('a slow previous search cannot replace the current community results',async()=>{
   const p=await page();let release,seen=false;
