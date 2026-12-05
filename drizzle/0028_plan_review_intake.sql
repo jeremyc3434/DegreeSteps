@@ -1,0 +1,1 @@
+ALTER TABLE `plan_review_bookings` ADD `intake` text;

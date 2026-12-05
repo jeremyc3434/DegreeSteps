@@ -193,7 +193,14 @@
       if(hold?.startsAt!==startsAt)hold={startsAt,reservationId:root.crypto.randomUUID()};
       try{root.sessionStorage.setItem(storageKey,JSON.stringify(hold));}catch{/* Keep the hold for this page. */}
       try{
-        const result=await post('/api/plan-review/checkout',hold);
+        const intake={
+          school:formValue(form,'school').trim(),
+          degree:formValue(form,'degree').trim(),
+          credits:formValue(form,'credits').trim(),
+          question:formValue(form,'question').trim(),
+          planId:params.get('plan')||''
+        };
+        const result=await post('/api/plan-review/checkout',{...hold,intake});
         const url=new URL(result.url);
         if(url.origin!=='https://checkout.stripe.com'||url.username||url.password)throw Error('Checkout is temporarily unavailable.');
         root.location.assign(url.href);

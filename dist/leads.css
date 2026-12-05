@@ -46,3 +46,8 @@
 body.course-plan-page #sheet-lead-actions{padding:0}
 .sheet-school-check .lead-actions{margin:12px 0 0}
 @media (max-width:700px){#sheet-lead-actions{padding:10px 14px 0}body.course-plan-page #sheet-lead-actions{padding:0}}
+
+.lead-intake{border:0;margin:16px 0 0;padding:0;display:grid;gap:6px;min-width:0}
+.lead-intake legend{padding:0}
+.lead-intake p{margin:0 0 6px;color:var(--lead-muted)}
+.lead-intake label{font-weight:600;font-size:15px;margin-top:6px}

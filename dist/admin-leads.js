@@ -28,6 +28,16 @@
       node.innerHTML=html(list,await response.json());node.hidden=false;return true;
     }catch{node.hidden=false;node.innerHTML='<p role="status">'+esc(list.title)+' are temporarily unavailable. Try again later.</p>';return true;}
   }
+  function bookingIntake(intake){
+    if(!intake)return '';
+    const fields=[
+      ['Target school',intake.school],['Target degree',intake.degree],
+      ['Prior college credits',intake.credits],['Main question',intake.question],
+      ['DegreeSteps plan',intake.plan?.title]
+    ];
+    return '<details><summary>View intake</summary><dl>'+fields.filter(([,value])=>value)
+      .map(([label,value])=>'<dt>'+esc(label)+'</dt><dd>'+esc(value)+'</dd>').join('')+'</dl></details>';
+  }
   async function loadBookings(doc){
     const node=doc.getElementById('admin-leads-bookings');
     if(!node)return false;
@@ -37,7 +47,7 @@
       if(!response.ok)throw Error();
       const {slots}=await response.json();
       const date=new Intl.DateTimeFormat(undefined,{dateStyle:'medium',timeStyle:'short'});
-      node.innerHTML='<h3>Plan review bookings</h3><ul>'+slots.map(slot=>'<li>'+esc(date.format(slot.startsAt))+' · '+esc(slot.status)+(slot.status==='booked'?' · '+esc(slot.name)+' · '+esc(slot.email):'')+'</li>').join('')+'</ul>';
+      node.innerHTML='<h3>Plan review bookings</h3><ul>'+slots.map(slot=>'<li>'+esc(date.format(slot.startsAt))+' · '+esc(slot.status)+(slot.status==='booked'?' · '+esc(slot.name)+' · ' +esc(slot.email)+bookingIntake(slot.intake):'')+'</li>').join('')+'</ul>';
     }catch{
       node.innerHTML='<p role="status">Plan review bookings are temporarily unavailable.</p>';
     }

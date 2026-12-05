@@ -58,5 +58,6 @@ export const planReviewBookings=sqliteTable('plan_review_bookings',{
   startsAt:integer('starts_at').primaryKey(),
   reservationId:text('reservation_id').notNull(),
   expiresAt:integer('expires_at').notNull(),
-  sessionId:text('session_id')
+  sessionId:text('session_id'),
+  intake:text('intake',{mode:'json'})
 });

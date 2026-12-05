@@ -215,6 +215,7 @@ test('a pilot slot has one Stripe checkout, retries resume it, and paid slots ca
   const form=options.body;
   assert.equal(form.get('line_items[0][price_data][unit_amount]'),'9900');
   assert.equal(form.get('metadata[starts_at]'),String(startsAt));
+  assert.doesNotMatch(form.toString(),/Sophia|Psychology|transfer/);
   const id='cs_test_synthetic'+creations;
   const session={id,mode:'payment',livemode:false,amount_total:9900,currency:'usd',status:'open',
    client_reference_id:form.get('client_reference_id'),expires_at:Number(form.get('expires_at')),
@@ -223,9 +224,14 @@ test('a pilot slot has one Stripe checkout, retries resume it, and paid slots ca
   return Response.json(session);
  };
  const slots='/api/plan-review/slots',checkout='/api/plan-review/checkout';
- const reserve=reservationId=>post(checkout,{startsAt,reservationId});
+ const intake={school:'  Test university  ',degree:'Psychology',credits:'15 Sophia credits',question:'Which classes might transfer?',planId:libertyPlan};
+ const reserve=(reservationId,answers=intake)=>post(checkout,{startsAt,reservationId,intake:answers});
  const first='11111111-1111-4111-8111-111111111111',other='22222222-2222-4222-8222-222222222222';
  assert.equal((await (await call(f,get(slots))).json()).slots.length,3);
+ assert.equal((await call(f,post(checkout,{startsAt,reservationId:first}))).status,400);
+ assert.equal((await call(f,reserve(first,{...intake,question:'   '}))).status,400);
+ assert.equal(f.count('plan_review_bookings'),0);
+ assert.equal(creations,0);
  const results=await Promise.all([call(f,reserve(first)),call(f,reserve(other))]);
  assert.deepEqual(results.map(result=>result.status).sort(),[201,409]);
  const winner=results[0].status===201?first:other;
@@ -241,6 +247,12 @@ test('a pilot slot has one Stripe checkout, retries resume it, and paid slots ca
  assert.equal((await call(f,reserve(other),later)).status,409);
  const ownerSlots=await (await call(f,get('/api/admin/plan-review-bookings'))).json();
  assert.equal(ownerSlots.slots[0].email,'student@example.invalid');
+ assert.deepEqual(ownerSlots.slots[0].intake,{
+  school:'Test university',degree:intake.degree,credits:intake.credits,question:intake.question,
+  plan:{id:libertyPlan,title:coachPlans[libertyPlan].title,school:coachPlans[libertyPlan].school}
+ });
+ f.env.PORTAL_USER={id:'member-1'};
+ assert.equal((await call(f,get('/api/admin/plan-review-bookings'))).status,403);
 });
 
 test('weekly coaching offers Wednesday and Friday afternoons in Pacific time across daylight saving',async t=>{

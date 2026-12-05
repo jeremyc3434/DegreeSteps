@@ -193,7 +193,10 @@ const leadsApi=(()=>{
     if(!row.session_id)return {status:row.expires_at>now?'held':'available'};
     const session=await stripeSession(env,config,row.session_id,null,row.reservation_id);
     if(session.status==='complete'&&session.payment_status==='paid'){
-      return {status:'booked',...(ownerView?{email:session.customer_details?.email||'',name:session.customer_details?.name||''}:{})};
+      return {status:'booked',...(ownerView?{
+        email:session.customer_details?.email||'',name:session.customer_details?.name||'',
+        ...(row.intake?{intake:JSON.parse(row.intake)}:{})
+      }:{})};
     }
     return {status:session.status==='expired'?'available':'held'};
   }
@@ -206,15 +209,26 @@ const leadsApi=(()=>{
     })));
     return json({slots});
   }
+  async function reviewIntake(value,env){
+    if(!object(value))fail(400,'Fill in the appointment intake form.','intake_required');
+    only(value,['school','degree','credits','question','planId']);
+    const school=field(value.school,'Your target school',1,100,'invalid_school');
+    const degree=field(value.degree,'Your target degree',1,100,'invalid_degree');
+    const credits=field(value.credits,'Your prior credit summary',0,160,'invalid_credits');
+    const question=field(value.question,'Your main question',1,450,'invalid_question');
+    const plan=typeof value.planId==='string'&&PLAN.test(value.planId)?planOf(await data(env),value.planId):null;
+    return {school,degree,credits,question,...(plan?{plan}:{})};
+  }
   async function startBooking(request,env,config,now){
     writeProtection(request);
     const body=await readJson(request);
-    only(body,['startsAt','reservationId']);
+    only(body,['startsAt','reservationId','intake']);
     const {startsAt,reservationId}=body;
     if(!config.times.includes(startsAt)||startsAt<=now+HOLD_MINUTES*60000||typeof reservationId!=='string'||!RESERVATION.test(reservationId))fail(400,'Choose an available appointment.','invalid_slot');
     const origin=new URL(request.url).origin;
     const allowed=env.PLAN_REVIEW_PAYMENT_ORIGIN||'https://degreesteps.com';
     if(origin!==allowed||!origin.startsWith('https://'))fail(503,'Checkout is unavailable on this site.','payment_origin');
+    const intake=await reviewIntake(body.intake,env);
     const previous=(await slotRows(env,config)).get(startsAt);
     const retry=previous?.reservation_id===reservationId&&previous.expires_at>now;
     const expiresAt=retry?previous.expires_at:Math.floor(now/1000)*1000+HOLD_MINUTES*60000;
@@ -222,7 +236,7 @@ const leadsApi=(()=>{
       if((await inspectSlot(env,config,previous,now)).status!=='available')fail(409,'That time is held or booked. Choose another time.','slot_unavailable');
       await reserve(request,env,'plan_review',now,'plan-review-checkout');
       const write=previous
-        ?env.DB.prepare('UPDATE plan_review_bookings SET reservation_id=?,expires_at=?,session_id=NULL WHERE starts_at=? AND reservation_id=? AND expires_at=? AND session_id IS ?').bind(reservationId,expiresAt,startsAt,previous.reservation_id,previous.expires_at,previous.session_id)
+        ?env.DB.prepare('UPDATE plan_review_bookings SET reservation_id=?,expires_at=?,session_id=NULL,intake=NULL WHERE starts_at=? AND reservation_id=? AND expires_at=? AND session_id IS ?').bind(reservationId,expiresAt,startsAt,previous.reservation_id,previous.expires_at,previous.session_id)
         :env.DB.prepare('INSERT INTO plan_review_bookings (reservation_id,expires_at,starts_at) VALUES (?,?,?) ON CONFLICT(starts_at) DO NOTHING').bind(reservationId,expiresAt,startsAt);
       if(!(Number((await write.run()).meta?.changes)>0))fail(409,'That time was just held. Refresh the available times.','slot_unavailable');
     }
@@ -243,8 +257,8 @@ const leadsApi=(()=>{
     if(session.status!=='open'||session.expires_at!==expiresAt/1000||session.metadata?.starts_at!==String(startsAt))fail(409,'This time is no longer available.','slot_unavailable');
     const url=new URL(session.url);
     if(url.origin!=='https://checkout.stripe.com'||url.username||url.password)fail(503,'Checkout could not be verified.','invalid_checkout');
-    const attached=await env.DB.prepare('UPDATE plan_review_bookings SET session_id=? WHERE starts_at=? AND reservation_id=? AND expires_at=? AND (session_id IS NULL OR session_id=?)')
-      .bind(session.id,startsAt,reservationId,expiresAt,session.id).run();
+    const attached=await env.DB.prepare('UPDATE plan_review_bookings SET session_id=?,intake=? WHERE starts_at=? AND reservation_id=? AND expires_at=? AND (session_id IS NULL OR session_id=?)')
+      .bind(session.id,JSON.stringify(intake),startsAt,reservationId,expiresAt,session.id).run();
     if(!(Number(attached.meta?.changes)>0))fail(409,'That hold has ended. Choose another time.','slot_unavailable');
     return json({url:url.href},201);
   }
