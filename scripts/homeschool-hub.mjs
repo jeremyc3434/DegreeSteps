@@ -40,12 +40,12 @@ function renderSteps(journey) {
     </div>`;
 }
 
-export function renderHomeschoolHub(journeys, stateOptions) {
+export function renderHomeschoolHub(journeys, stateOptions, nationwidePrograms) {
   assert.deepEqual(journeys.map(journey => journey.id), ['find-program', 'check-course', 'keep-records', 'plan-degree']);
   return `
 <section class="site-container page-intro hs-hub-intro">
   <h1>Plan college credit for your homeschool</h1>
-  <p class="page-lede">Find a program in your state, check where a course counts, and keep the records you’ll need for college.</p>
+  <p class="page-lede">Find programs in your state and online, check where a course counts, and keep the records you’ll need for college.</p>
   <noscript><nav class="hs-hub-goals" aria-label="Homeschool planning tasks">${journeys.map(journey =>
     `<a href="#${journey.id}">${escape(journey.label)}</a>`).join('')}</nav></noscript>
   <div class="hs-hub-goal-control" id="hs-hub-goals" hidden>
@@ -63,7 +63,7 @@ export function renderHomeschoolHub(journeys, stateOptions) {
     <div class="hs-hub-journey-intro">
       <h2 id="${journey.id}-title">${escape(journey.label)}</h2>
       <p>${escape(journey.description)}</p>${journey.id === 'find-program' ? `
-      ${renderHomeschoolStatePicker(stateOptions, online, homeschoolPath + '#hs-state-directory')}
+      ${renderHomeschoolStatePicker(stateOptions, nationwidePrograms, online, homeschoolPath + '#hs-state-directory')}
       ${renderHomeschoolStateTemplates(stateOptions, homeschoolPath)}` : ''}
     </div>
     ${renderSteps(journey)}
