@@ -377,7 +377,7 @@ body.course-plan-page .course-plan-provider-notice ul { margin:8px 0 0; padding-
   body.course-plan-page .plan-head-start-note > summary { display:inline-flex; align-items:center; min-height:44px; cursor:pointer; font-weight:600; color:#9a4100; text-decoration:underline; text-underline-offset:3px; }
   body.course-plan-page .plan-head-start-note > p { margin:0 0 6px; line-height:1.5; }
   body.course-plan-page .plan-summary-mix > summary { font-weight:600; color:var(--plan-ink); }
-  body.course-plan-page .plan-summary-stat > strong { font-size:1.1875rem; font-family:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace; font-weight:600; letter-spacing:-.01em; }
+  body.course-plan-page .plan-summary-stat > strong { font-size:1.25rem; font-weight:650; font-variant-numeric:tabular-nums; letter-spacing:-.02em; }
   body.course-plan-page .plan-summary-stat { border-left-color:var(--plan-line); }
 
   /* Transfer room: the same white card, three quiet figures, rules folded. */
@@ -409,8 +409,9 @@ body.course-plan-page .course-plan-provider-notice ul { margin:8px 0 0; padding-
   body.course-plan-page .plan-summary-overview.has-head-start > .plan-head-start { grid-row:1/3; }
   body.course-plan-page .plan-summary-overview.has-head-start > .plan-summary-stats { padding:0 22px 20px; }
 }
-/* Phone: head start becomes a short strip at the top of the card, and course rows tighten to about half height. */
+/* Phone: head start becomes a short strip at the top of the card, and course rows tighten. */
 @media screen and (max-width:880px) {
+  body.course-plan-page .plan-summary > .plan-next-action, body.course-plan-page .plan-summary > .plan-summary-overview { margin-top:16px; }
   body.course-plan-page .plan-summary-overview.has-head-start { grid-template-columns:minmax(0,1fr); }
   body.course-plan-page .plan-summary-overview.has-head-start > .plan-head-start { grid-row:auto; }
   body.course-plan-page .plan-head-start { display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; gap:4px 16px; padding:14px 16px; border-right:0; border-bottom:1px solid var(--plan-line); }
