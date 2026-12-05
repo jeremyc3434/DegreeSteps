@@ -15,6 +15,21 @@ function read(file,optional=false){const p=path.join(root,file);if(optional&&!fs
 function source(s,checkedOn=asOf){let url;try{url=new URL(s.url);}catch{return null;}if(!['http:','https:'].includes(url.protocol)||url.username||url.password)return null;return{id:s.id||`source-${hash(url.href).slice(0,16)}`,url:browserSourceUrl(url.href),title:s.title||s.label||'Published source',kind:['provider','community'].includes(s.kind)?s.kind:(!s.kind&&/(^|\.)(sophia\.org|study\.com|straighterline\.com|saylor\.org)$/.test(url.hostname)?'provider':'official'),checkedOn:s.checkedOn||s.checked||checkedOn,...(s.academicYear?{academicYear:s.academicYear}:{}),...(s.sha256?{sha256:s.sha256}:{}),...(s.capturePath?{capturePath:s.capturePath}:{})};}
 const level=v=>['master','doctorate','specialist','graduate'].includes(v)?'graduate':v;
 const modes=v=>uniq(list(v).map(x=>String(x).toLowerCase()).map(x=>x==='residential'?'campus':x).filter(x=>['online','campus','hybrid'].includes(x)));
+// These are admissions states, not academic/publication review states. A held
+// transfer map can still describe an open program; a closed program cannot
+// establish a current format opportunity, scope or derivative flexibility fact.
+const inactiveProgramStatuses=new Set(['upcoming','approval-pending','planned','pending-approval','not-yet-available','inactive','closed','discontinued','archived','historical','suspended','teach-out','teachout','closed-to-new-students','closed-to-new-applicants','not-accepting-applications','stale-not-in-current-catalog']);
+const inactiveProgramStatus=program=>[program.status,program.availability?.status].map(status=>String(status||'').trim().toLowerCase().replace(/[\s_]+/g,'-')).find(status=>inactiveProgramStatuses.has(status));
+export function isCurrentRankingProgram(program){
+ return !inactiveProgramStatus(program);
+}
+export function rankingProgramAvailabilityNotice(program,sources,deliveryModes=[]){
+ const status=inactiveProgramStatus(program),availability=program.availability;
+ if(!status||!availability?.note)return null;
+ const sourceIds=uniq(list(availability.sourceIds)),levels=[program.level==='doctorate'?'doctorate':level(program.level)],modalities=modes(program.modalities||deliveryModes);
+ if(!program.id||!program.title||!['associate','bachelor','graduate','doctorate'].includes(levels[0])||!modalities.length||!sourceIds.length||sourceIds.some(id=>!sources.some(src=>src.id===id&&src.kind==='official'))||!/^\d{4}-\d{2}-\d{2}$/.test(availability.checkedOn||''))throw new Error(`Inactive program ${program.id} needs an official source-bound availability notice.`);
+ return{id:program.id,title:program.title,status,levels,modalities,note:availability.note,checkedOn:availability.checkedOn,sourceIds};
+}
 function addSource(school,s,checkedOn){const row=source(s,checkedOn);if(row&&!school.sources.some(x=>x.id===row.id))school.sources.push(row);return row?.id;}
 function addFact(school,fact){if(fact.sourceIds?.length&&fact.levels?.length&&fact.modalities?.length&&!school.facts.some(x=>x.id===fact.id))school.facts.push(fact);}
 function addScope(school,levels,modalities,sourceIds,detail){levels=uniq(levels.map(level).filter(x=>['bachelor','associate','graduate'].includes(x)));modalities=modes(modalities);if(!levels.length||!modalities.length||!sourceIds.length)return;school.programScopes.push({levels,modalities,sourceIds,...(detail?{detail}:{})});school.levels=uniq([...school.levels,...levels]);school.modalities=uniq([...school.modalities,...modalities]);}
@@ -119,7 +134,14 @@ export function buildCollegeRankings(){
  // Official local evidence enriches national identities. Directory leads never qualify an institution.
  for(const record of known){const s=find(record);if(!s)continue;if(record.id!==s.id)s.aliases=uniq([...s.aliases,record.id]);if(record.name!==s.name)s.aliases=uniq([...s.aliases,record.name]);if(record.url)s.programsUrl=record.url;
   for(const src of list(record.sources))addSource(s,src,record.checkedOn||asOf);
-  const programs=[...list(record.programs),...list(record.routes),...list(record.publish?.routes)];for(const p of programs){if(p.status==='upcoming')continue;const sid=p.sourceId&&s.sources.find(x=>x.id===p.sourceId&&x.kind==='official')?.id||addSource(s,{url:p.url||record.url,title:p.title||'Official degree program'},record.checkedOn);if(sid)addScope(s,[p.level],p.modalities||record.deliveryModes,[sid]);
+  const programs=[...list(record.programs),...list(record.routes),...list(record.publish?.routes)];for(const p of programs){if(!isCurrentRankingProgram(p)){
+   const notice=rankingProgramAvailabilityNotice(p,s.sources,record.deliveryModes);
+   if(notice){
+    s.programAvailabilityNotices??=[];
+    if(!s.programAvailabilityNotices.some(existing=>existing.id===p.id))s.programAvailabilityNotices.push(notice);
+   }
+   continue;
+  }const sid=p.sourceId&&s.sources.find(x=>x.id===p.sourceId&&x.kind==='official')?.id||addSource(s,{url:p.url||record.url,title:p.title||'Official degree program'},record.checkedOn);if(sid)addScope(s,[p.level],p.modalities||record.deliveryModes,[sid]);
    if(['competency-subscription','self-paced'].includes(p.paceModel)&&sid)addFact(s,{id:`format-${p.id}`,dimension:'acceleration',value:100,levels:[level(p.level)],modalities:modes(p.modalities||record.deliveryModes),sourceIds:[sid],label:'A documented self-paced or competency format is available in this cohort',note:'Format opportunity only. This does not predict how fast a student will finish or apply to every program at this institution.',inputFields:['program.paceModel','program.level','program.modalities'],comparisonGroup:'documented-pace-format',scopePriority:0});
   }
  }
@@ -168,7 +190,7 @@ export function buildCollegeRankings(){
   // Collapse equivalent local facts to keep the public national index small.
   s.facts=s.facts.filter((f,i,a)=>a.findIndex(g=>g.dimension===f.dimension&&g.value===f.value&&JSON.stringify(g.levels)===JSON.stringify(f.levels)&&JSON.stringify(g.modalities)===JSON.stringify(f.modalities))===i);
   s.programScopes=s.programScopes.filter((f,i,a)=>a.findIndex(g=>JSON.stringify(g.levels)===JSON.stringify(f.levels)&&JSON.stringify(g.modalities)===JSON.stringify(f.modalities))===i);
-  s.sources=s.sources.filter(src=>s.facts.some(f=>f.sourceIds.includes(src.id))||s.programScopes.some(p=>p.sourceIds.includes(src.id))||s.campus.sourceIds.includes(src.id)||s.athletics.sourceIds.includes(src.id)||list(s.transferPolicy?.sourceIds).includes(src.id)||s.military.badges.some(b=>b.sourceIds?.includes(src.id))||list(s._relevanceReasons).some(r=>r.sourceIds.includes(src.id)));
+  s.sources=s.sources.filter(src=>list(s.programAvailabilityNotices).some(notice=>notice.sourceIds.includes(src.id))||s.facts.some(f=>f.sourceIds.includes(src.id))||s.programScopes.some(p=>p.sourceIds.includes(src.id))||s.campus.sourceIds.includes(src.id)||s.athletics.sourceIds.includes(src.id)||list(s.transferPolicy?.sourceIds).includes(src.id)||s.military.badges.some(b=>b.sourceIds?.includes(src.id))||list(s._relevanceReasons).some(r=>r.sourceIds.includes(src.id)));
  }
  for(const record of research.schools){const s=find(record);if(!s)continue;for(const policy of Object.values(record.transferEvidence||{})){if(!['accepted','case-by-case'].includes(policy.status)||!policy.sourceUrl||rootDomain(policy.sourceUrl)!==rootDomain(s.website))continue;const id=addSource(s,{url:policy.sourceUrl,title:'Reviewed receiving-institution transfer policy'},research.asOf);if(id)relevanceReason(s,{kind:'institutional-policy',label:'Reviewed institutional transfer or prior-learning policy',sourceIds:[id],scope:policy.notes||policy.scope||'Institution-level research evidence; exact degree applicability requires confirmation.'});}}
  // A quoted policy can establish relevance independently of whether its degree model is publishable.
