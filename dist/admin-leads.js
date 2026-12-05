@@ -7,7 +7,8 @@
   const SHOWN=50;
   const LISTS=Object.freeze([
     {key:'inquiries',path:'/api/admin/school-inquiries',title:'School contact requests',empty:'No school contact requests yet.',columns:['created_at','school','plan_title','first_name','email','phone','location','start_timing','prior_credit']},
-    {key:'reviews',path:'/api/admin/plan-review-requests',title:'Plan review requests',empty:'No Plan review requests yet.',columns:['created_at','name','email','plan_title','note','offer_price','offer_status']}
+    {key:'reviews',path:'/api/admin/plan-review-requests',title:'Plan review requests',empty:'No Plan review requests yet.',columns:['created_at','name','email','plan_title','note','offer_price','offer_status']},
+    {key:'feedback',path:'/api/admin/planner-feedback',title:'Planner feedback',empty:'No planner feedback yet.',columns:['created_at','note']}
   ]);
   /** A readable table of the newest rows, with a CSV link for the full list (up to the API's limit). */
   function html(list,data){
@@ -27,9 +28,35 @@
       node.innerHTML=html(list,await response.json());node.hidden=false;return true;
     }catch{node.hidden=false;node.innerHTML='<p role="status">'+esc(list.title)+' are temporarily unavailable. Try again later.</p>';return true;}
   }
+  function bookingIntake(intake){
+    if(!intake)return '';
+    const fields=[
+      ['Target school',intake.school],['Target degree',intake.degree],
+      ['Prior college credits',intake.credits],['Main question',intake.question],
+      ['DegreeSteps plan',intake.plan?.title]
+    ];
+    return '<details><summary>View intake</summary><dl>'+fields.filter(([,value])=>value)
+      .map(([label,value])=>'<dt>'+esc(label)+'</dt><dd>'+esc(value)+'</dd>').join('')+'</dl></details>';
+  }
+  async function loadBookings(doc){
+    const node=doc.getElementById('admin-leads-bookings');
+    if(!node)return false;
+    try{
+      const response=await root.fetch('/api/admin/plan-review-bookings',{credentials:'same-origin',cache:'no-store',redirect:'error'});
+      if(response.status===404)return false;
+      if(!response.ok)throw Error();
+      const {slots}=await response.json();
+      const date=new Intl.DateTimeFormat(undefined,{dateStyle:'medium',timeStyle:'short'});
+      node.innerHTML='<h3>Plan review bookings</h3><ul>'+slots.map(slot=>'<li>'+esc(date.format(slot.startsAt))+' · '+esc(slot.status)+(slot.status==='booked'?' · '+esc(slot.name)+' · ' +esc(slot.email)+bookingIntake(slot.intake):'')+'</li>').join('')+'</ul>';
+    }catch{
+      node.innerHTML='<p role="status">Plan review bookings are temporarily unavailable.</p>';
+    }
+    node.hidden=false;
+    return true;
+  }
   async function load(){
     const doc=root.document,section=doc?.getElementById('admin-leads');if(!section||typeof root.fetch!=='function')return false;
-    const shown=await Promise.all(LISTS.map(list=>loadList(list,doc)));
+    const shown=await Promise.all([...LISTS.map(list=>loadList(list,doc)),loadBookings(doc)]);
     section.hidden=!shown.some(Boolean);return !section.hidden;
   }
   return Object.freeze({html,load,LISTS});

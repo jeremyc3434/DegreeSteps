@@ -1,6 +1,6 @@
 /* Shared native dialog frame, typography and controls: ds-overlays.css. */
 /* School contact requests and the Plan review form. Loaded by leads.js only when a feature is on. Uses the shared DegreeSteps tokens. */
-.lead-actions,.lead-dialog,.lead-review-page{--lead-ink:var(--ds-ink,#182230);--lead-muted:var(--ds-muted,#526174);--lead-accent:var(--ds-cobalt,#EB6600);--lead-border:var(--ds-border,#d9e1ea);--lead-control:var(--ds-control-border,#7b899b);--lead-surface:var(--ds-surface,#fff);--lead-soft:var(--ds-soft-blue,#FFF0E3);--lead-error:var(--ds-error,#b42318);--lead-radius:var(--ds-radius-card,8px);--lead-radius-control:var(--ds-radius-control,6px)}
+.lead-actions,.lead-dialog,.lead-review-page,#planner-feedback{--lead-ink:var(--ds-ink,#182230);--lead-muted:var(--ds-muted,#526174);--lead-accent:var(--ds-cobalt,#EB6600);--lead-border:var(--ds-border,#d9e1ea);--lead-control:var(--ds-control-border,#7b899b);--lead-surface:var(--ds-surface,#fff);--lead-soft:var(--ds-soft-blue,#FFF0E3);--lead-error:var(--ds-error,#b42318);--lead-radius:var(--ds-radius-card,8px);--lead-radius-control:var(--ds-radius-control,6px)}
 .lead-actions{margin:12px 0;display:grid;gap:8px;max-width:100%}
 .lead-actions p{margin:0}
 .lead-inquiry{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
@@ -46,3 +46,8 @@
 body.course-plan-page #sheet-lead-actions{padding:0}
 .sheet-school-check .lead-actions{margin:12px 0 0}
 @media (max-width:700px){#sheet-lead-actions{padding:10px 14px 0}body.course-plan-page #sheet-lead-actions{padding:0}}
+
+.lead-intake{border:0;margin:16px 0 0;padding:0;display:grid;gap:6px;min-width:0}
+.lead-intake legend{padding:0}
+.lead-intake p{margin:0 0 6px;color:var(--lead-muted)}
+.lead-intake label{font-weight:600;font-size:15px;margin-top:6px}

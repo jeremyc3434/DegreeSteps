@@ -84,6 +84,17 @@
             <div id="sheet-summary"></div>
             <details class="plan-detail-section"><summary>Cost estimates &amp; savings</summary><div id="sheet-savings" hidden><div id="sheet-planning-range" hidden></div><div id="sheet-savings-tracker"></div></div></details>
             <div id="sheet-next"></div>
+            <details id="planner-feedback" class="plan-detail-section" hidden>
+              <summary>What’s holding you up?</summary>
+              <form class="lead-form" data-lead-form="planner-feedback">
+                <label for="planner-feedback-note">Where did you get stuck?</label>
+                <p id="planner-feedback-hint">Your feedback helps improve the planner. Leave out contact details and academic records.</p>
+                <textarea id="planner-feedback-note" name="note" aria-describedby="planner-feedback-hint" maxlength="500" rows="3" required></textarea>
+                <div class="lead-hp" aria-hidden="true"><label for="planner-feedback-website">Leave this empty</label><input id="planner-feedback-website" name="website" tabindex="-1" autocomplete="off"></div>
+                <button class="button secondary" type="submit">Send feedback</button>
+              </form>
+              <p id="planner-feedback-status" role="status"></p>
+            </details>
             <details id="sheet-task-panel"><summary>All tasks and checklist</summary><div id="sheet-home"></div></details>
             <div id="sheet-course-assessments" hidden></div>
             <div id="sheet-program-requirements" hidden></div>

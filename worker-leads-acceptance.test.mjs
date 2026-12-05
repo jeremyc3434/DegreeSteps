@@ -34,7 +34,7 @@ for(const {kind,worker}of workers){
  test(kind+': Plan review on: the page is served, requests are stored without identity, and owners export them',async t=>{
   const f=fixture(t,{PLAN_REVIEW_ENABLED:'1'});
   const page=await worker.fetch(new Request(origin+'/plan-review/'),f.env,f.ctx);assert.equal(page.status,200);const html=await page.text();
-  assert.match(html,/Request a review/);assert.match(html,/We’ll email you to confirm before you pay anything\./);assert.match(html,/\$49/);assert.match(html,/within 5 days/);assert.match(html,/<script src="\/leads\.js" defer><\/script>/);
+  assert.match(html,/Join the interest list/);assert.match(html,/\$99/);assert.match(html,/30 minutes/);assert.match(html,/<script src="\/leads\.js" defer><\/script>/);
   const status=await (await worker.fetch(new Request(origin+'/api/leads/status'),f.env,f.ctx)).json();assert.equal(status.planReview.enabled,true);assert.equal(status.schoolInquiries.enabled,false,'The shipped allowlist is empty');
   const stored=await worker.fetch(reviewRequest(reviewBody),f.env,f.ctx);assert.equal(stored.status,201);assert.equal(f.calls.auth,0);
   assert.equal(f.sqlite.prepare('SELECT plan_id FROM plan_review_requests').get().plan_id,plan);
@@ -42,6 +42,20 @@ for(const {kind,worker}of workers){
   const csv=await worker.fetch(new Request(origin+'/api/admin/plan-review-requests?format=csv',{headers:{Cookie:'__Host-degreepath_access=verified-access'}}),f.env,f.ctx);
   assert.equal(csv.status,200);assert.match(await csv.text(),/Synthetic Student,student@example\.invalid/);
   assert.equal((await worker.fetch(new Request(origin+'/api/school-inquiries',{method:'POST'}),f.env,f.ctx)).status,404,'Inquiries stay off');
+ });
+ test(kind+': planner feedback works with coaching and school inquiries off',async t=>{
+  const f=fixture(t,{PLANNER_FEEDBACK_ENABLED:'1'});
+  const status=await (await worker.fetch(new Request(origin+'/api/leads/status'),f.env,f.ctx)).json();
+  assert.equal(status.plannerFeedback.enabled,true);
+  assert.equal(status.planReview.enabled,false);
+  const submission=new Request(origin+'/api/planner-feedback',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json','X-Leads-Request':'1','CF-Connecting-IP':'203.0.113.20'},body:JSON.stringify({note:'Synthetic next-step feedback'})});
+  assert.equal((await worker.fetch(submission,f.env,f.ctx)).status,201);
+  assert.equal(f.calls.auth,0);
+  const route=origin+'/api/admin/planner-feedback';
+  assert.equal((await worker.fetch(new Request(route),f.env,f.ctx)).status,401);
+  const result=await worker.fetch(new Request(route,{headers:{Cookie:'__Host-degreepath_access=verified-access'}}),f.env,f.ctx);
+  assert.equal(result.status,200);
+  assert.equal((await result.json()).items[0].note,'Synthetic next-step feedback');
  });
  test(kind+': school inquiries on with an empty allowlist: no school accepts requests',async t=>{
   const f=fixture(t,{SCHOOL_INQUIRIES_ENABLED:'1'});

@@ -144,6 +144,9 @@ jobs:
         env:
           SCHOOL_INQUIRIES_ENABLED: ${{ vars.SCHOOL_INQUIRIES_ENABLED }}
           PLAN_REVIEW_ENABLED: ${{ vars.PLAN_REVIEW_ENABLED }}
+          PLANNER_FEEDBACK_ENABLED: ${{ vars.PLANNER_FEEDBACK_ENABLED }}
+          PLAN_REVIEW_PILOT_TIMES: ${{ vars.PLAN_REVIEW_PILOT_TIMES }}
+          PLAN_REVIEW_PAYMENT_ORIGIN: ${{ vars.PLAN_REVIEW_PAYMENT_ORIGIN }}
           EMAIL_ALERTS_ENABLED: ${{ vars.EMAIL_ALERTS_ENABLED }}
           EMAIL_POSTAL_ADDRESS: ${{ vars.EMAIL_POSTAL_ADDRESS }}
           COACH_ENABLED: ${{ vars.COACH_ENABLED }}
@@ -181,7 +184,7 @@ jobs:
             *) echo "::error::Unsupported course-help deployment mode."; exit 1 ;;
           esac
           flags=()
-          for name in SCHOOL_INQUIRIES_ENABLED PLAN_REVIEW_ENABLED EMAIL_ALERTS_ENABLED COACH_ENABLED; do
+          for name in SCHOOL_INQUIRIES_ENABLED PLAN_REVIEW_ENABLED PLANNER_FEEDBACK_ENABLED EMAIL_ALERTS_ENABLED COACH_ENABLED; do
             if [ "${!name}" = "1" ]; then flags+=(--var "$name:1"); fi
           done
           # Explicit zero overrides the reviewed learning defaults as well as one.
@@ -198,7 +201,7 @@ jobs:
             disabled) flags+=(--var "LEARNING_HOMEWORK_CACHE_ENABLED:0") ;;
           esac
           # Optional settings: passed only when set as GitHub environment variables.
-          for name in EMAIL_POSTAL_ADDRESS COACH_DAILY_USD_CAP COACH_MODEL EMAIL_FROM EMAIL_DAILY_CAP LEARNING_DAILY_USD_CAP LEARNING_ACCOUNT_DAILY_USD_CAP LEARNING_STRIPE_MODE LEARNING_STRIPE_PRICE_ID; do
+          for name in PLAN_REVIEW_PILOT_TIMES PLAN_REVIEW_PAYMENT_ORIGIN EMAIL_POSTAL_ADDRESS COACH_DAILY_USD_CAP COACH_MODEL EMAIL_FROM EMAIL_DAILY_CAP LEARNING_DAILY_USD_CAP LEARNING_ACCOUNT_DAILY_USD_CAP LEARNING_STRIPE_MODE LEARNING_STRIPE_PRICE_ID; do
             if [ -n "${!name}" ]; then flags+=(--var "$name:${!name}"); fi
           done
           if [ "$EMAIL_ALERTS_ENABLED" = "1" ] && [ -z "$EMAIL_POSTAL_ADDRESS" ]; then
@@ -219,10 +222,11 @@ jobs:
 
       - name: Set optional learning checkout secrets
         env:
+          PLAN_REVIEW_STRIPE_KEY: ${{ secrets.PLAN_REVIEW_STRIPE_KEY }}
           LEARNING_STRIPE_SECRET_KEY: ${{ secrets.LEARNING_STRIPE_SECRET_KEY }}
           LEARNING_STRIPE_WEBHOOK_SECRET: ${{ secrets.LEARNING_STRIPE_WEBHOOK_SECRET }}
         run: |
-          for name in LEARNING_STRIPE_SECRET_KEY LEARNING_STRIPE_WEBHOOK_SECRET; do
+          for name in PLAN_REVIEW_STRIPE_KEY LEARNING_STRIPE_SECRET_KEY LEARNING_STRIPE_WEBHOOK_SECRET; do
             if [ -n "${!name}" ]; then
               printf '%s' "${!name}" | npx --no-install wrangler secret put "$name" --config "$WRANGLER_CONFIG" >/dev/null
               echo "$name updated on $WORKER_NAME."

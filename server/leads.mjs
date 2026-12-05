@@ -30,6 +30,36 @@ const leadsApi=(()=>{
   const object=value=>value!==null&&typeof value==='object'&&!Array.isArray(value);
   const inquiriesOn=env=>env?.SCHOOL_INQUIRIES_ENABLED==='1';
   const reviewOn=env=>env?.PLAN_REVIEW_ENABLED==='1';
+  const feedbackOn=env=>env?.PLANNER_FEEDBACK_ENABLED==='1';
+  const SESSION=/^cs_(?:live|test)_[a-zA-Z0-9]{8,240}$/;
+  const STRIPE_KEY=/^(?:sk|rk)_(?:live|test)_[a-zA-Z0-9]{12,300}$/;
+  const RESERVATION=/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/;
+  const SESSION_MINUTES=30, HOLD_MINUTES=35;
+  const HOUR=3600000;
+  const pacificDate=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit'});
+  const pacificClock=new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',hour:'2-digit',hourCycle:'h23'});
+  function recurringReviewTimes(now){
+    // Calendar days advance in UTC, independent of the daylight-saving transition.
+    // At noon UTC Pacific is on the same calendar day and its daytime offset is settled.
+    const today=Date.parse(pacificDate.format(now)+'T00:00:00Z');
+    const times=[];
+    for(let day=0;day<14;day++){
+      const noonUtc=today+day*DAY+12*HOUR;
+      if(![3,5].includes(new Date(noonUtc).getUTCDay()))continue;
+      const localHour=Number(pacificClock.format(noonUtc));
+      const noonPacific=noonUtc+(12-localHour)*HOUR;
+      times.push(noonPacific,noonPacific+45*60000,noonPacific+90*60000);
+    }
+    return times;
+  }
+  function reviewSchedule(env,now){
+    const key=env.PLAN_REVIEW_STRIPE_KEY;
+    if(!STRIPE_KEY.test(key||''))return null;
+    const explicit=String(env.PLAN_REVIEW_PILOT_TIMES||'').trim();
+    const times=explicit?explicit.split(',').map(value=>Date.parse(value)).sort((a,b)=>a-b):recurringReviewTimes(now);
+    if(explicit&&(times.length!==3||times.some((time,index)=>!Number.isSafeInteger(time)||index>0&&time-times[index-1]<45*60000)||times[2]-times[0]>4*HOUR))return null;
+    return {times,key,live:key.includes('_live_')};
+  }
   const salt=env=>typeof env?.LEADS_HASH_SALT==='string'&&env.LEADS_HASH_SALT.length>=16?env.LEADS_HASH_SALT:null;
   const ready=env=>Boolean(env?.DB&&salt(env)&&typeof env.LEADS_DATA==='function');
   const dayOf=time=>new Date(time).toISOString().slice(0,10);
@@ -87,19 +117,22 @@ const leadsApi=(()=>{
 
   // ---------- Rate limit: per salted hash of (IP + day) and form, never the IP itself ----------
   async function sha256(text){return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text))),byte=>byte.toString(16).padStart(2,'0')).join('');}
-  async function reserve(request,env,kind,now){
-    const day=dayOf(now),ip=request.headers.get('CF-Connecting-IP')||'',hash=await sha256(salt(env)+'|leads|'+ip+'|'+day);
+  async function reserve(request,env,kind,now,scope='leads'){
+    const day=dayOf(now),ip=request.headers.get('CF-Connecting-IP')||'',hash=await sha256(salt(env)+'|'+scope+'|'+ip+'|'+day);
     const result=await env.DB.prepare('INSERT INTO lead_rate_limits (day,visitor_hash,kind,count) VALUES (?,?,?,1) ON CONFLICT(day,visitor_hash,kind) DO UPDATE SET count=count+1 WHERE lead_rate_limits.count<?').bind(day,hash,kind,DAILY_LIMIT).run();
     if(!(Number(result?.meta?.changes)>0))fail(429,'You have sent this form several times today. Please try again tomorrow.','daily_limit');
   }
 
   // ---------- Public routes ----------
-  async function status(env){
+  async function status(env,now){
     if(!ready(env))return json({enabled:false},200);
+    const booking=reviewOn(env)&&reviewSchedule(env,now);
     const store=await data(env),inquiries=inquiriesOn(env)&&store.settings.schools.length>0;
     return json({enabled:true,
       schoolInquiries:inquiries?{enabled:true,schools:store.settings.schools,consentVersion:INQUIRY_CONSENT_VERSION,startTimings:START_TIMINGS}:{enabled:false},
       planReview:reviewOn(env)?{enabled:true,...store.settings.planReview,consentVersion:REVIEW_CONSENT_VERSION,consentText:REVIEW_CONSENT}:{enabled:false},
+      ...(feedbackOn(env)?{plannerFeedback:{enabled:true}}:{}),
+      ...(booking?{planReviewBooking:true}:{}),
       disclosure:'/why-its-free/'});
   }
   async function submitInquiry(request,env,now){
@@ -139,6 +172,120 @@ const leadsApi=(()=>{
     return json({ok:true,status:offer.status,checkoutUrl:null},201);
   }
 
+  async function stripeSession(env,config,sessionId,form,reservationId){
+    const response=await (env.PLAN_REVIEW_STRIPE_FETCH||fetch)('https://api.stripe.com/v1/checkout/sessions'+(sessionId?'/'+sessionId:''),{
+      method:form?'POST':'GET',redirect:'error',signal:AbortSignal.timeout(12000),
+      headers:{Authorization:'Bearer '+config.key,'Stripe-Version':'2026-11-18.endive',...(form?{'Content-Type':'application/x-www-form-urlencoded','Idempotency-Key':'degree-review-'+reservationId+'-'+form.get('metadata[starts_at]')+'-'+form.get('expires_at')}:{})},
+      ...(form?{body:form}:{})
+    });
+    if(!response.ok)fail(503,'Checkout is temporarily unavailable. Try again shortly.','payment_unavailable');
+    const session=await response.json();
+    if(!SESSION.test(session.id||'')||sessionId&&session.id!==sessionId||session.livemode!==config.live||session.mode!=='payment'||session.amount_total!==9900||session.currency!=='usd'||session.metadata?.application!=='degreesteps-plan-review'||session.client_reference_id!==reservationId)fail(503,'Checkout could not be verified.','invalid_checkout');
+    return session;
+  }
+  async function slotRows(env,config){
+    const rows=await env.DB.prepare('SELECT * FROM plan_review_bookings WHERE starts_at IN ('+config.times.map(()=>'?').join(',')+')').bind(...config.times).all();
+    return new Map((rows.results||[]).map(row=>[row.starts_at,row]));
+  }
+  async function inspectSlot(env,config,row,now,{ownerView=false}={}){
+    if(!row)return {status:'available'};
+    if(!ownerView&&row.expires_at>now)return {status:'held'};
+    if(!row.session_id)return {status:row.expires_at>now?'held':'available'};
+    const session=await stripeSession(env,config,row.session_id,null,row.reservation_id);
+    if(session.status==='complete'&&session.payment_status==='paid'){
+      return {status:'booked',...(ownerView?{
+        email:session.customer_details?.email||'',name:session.customer_details?.name||'',
+        ...(row.intake?{intake:JSON.parse(row.intake)}:{})
+      }:{})};
+    }
+    return {status:session.status==='expired'?'available':'held'};
+  }
+  async function bookingSlots(request,env,config,now,ownerView){
+    if(request.method!=='GET')fail(405,'Use GET.','method_not_allowed');
+    if(ownerView)await owner(env);
+    const rows=await slotRows(env,config);
+    const slots=await Promise.all(config.times.filter(time=>ownerView||time>now+HOLD_MINUTES*60000).map(async startsAt=>({
+      startsAt,...await inspectSlot(env,config,rows.get(startsAt),now,{ownerView})
+    })));
+    return json({slots});
+  }
+  async function reviewIntake(value,env){
+    if(!object(value))fail(400,'Fill in the appointment intake form.','intake_required');
+    only(value,['school','degree','credits','question','planId']);
+    const school=field(value.school,'Your target school',1,100,'invalid_school');
+    const degree=field(value.degree,'Your target degree',1,100,'invalid_degree');
+    const credits=field(value.credits,'Your prior credit summary',0,160,'invalid_credits');
+    const question=field(value.question,'Your main question',1,450,'invalid_question');
+    const plan=typeof value.planId==='string'&&PLAN.test(value.planId)?planOf(await data(env),value.planId):null;
+    return {school,degree,credits,question,...(plan?{plan}:{})};
+  }
+  async function startBooking(request,env,config,now){
+    writeProtection(request);
+    const body=await readJson(request);
+    only(body,['startsAt','reservationId','intake']);
+    const {startsAt,reservationId}=body;
+    if(!config.times.includes(startsAt)||startsAt<=now+HOLD_MINUTES*60000||typeof reservationId!=='string'||!RESERVATION.test(reservationId))fail(400,'Choose an available appointment.','invalid_slot');
+    const origin=new URL(request.url).origin;
+    const allowed=env.PLAN_REVIEW_PAYMENT_ORIGIN||'https://degreesteps.com';
+    if(origin!==allowed||!origin.startsWith('https://'))fail(503,'Checkout is unavailable on this site.','payment_origin');
+    const intake=await reviewIntake(body.intake,env);
+    const previous=(await slotRows(env,config)).get(startsAt);
+    const retry=previous?.reservation_id===reservationId&&previous.expires_at>now;
+    const expiresAt=retry?previous.expires_at:Math.floor(now/1000)*1000+HOLD_MINUTES*60000;
+    if(!retry){
+      if((await inspectSlot(env,config,previous,now)).status!=='available')fail(409,'That time is held or booked. Choose another time.','slot_unavailable');
+      await reserve(request,env,'plan_review',now,'plan-review-checkout');
+      const write=previous
+        ?env.DB.prepare('UPDATE plan_review_bookings SET reservation_id=?,expires_at=?,session_id=NULL,intake=NULL WHERE starts_at=? AND reservation_id=? AND expires_at=? AND session_id IS ?').bind(reservationId,expiresAt,startsAt,previous.reservation_id,previous.expires_at,previous.session_id)
+        :env.DB.prepare('INSERT INTO plan_review_bookings (reservation_id,expires_at,starts_at) VALUES (?,?,?) ON CONFLICT(starts_at) DO NOTHING').bind(reservationId,expiresAt,startsAt);
+      if(!(Number((await write.run()).meta?.changes)>0))fail(409,'That time was just held. Refresh the available times.','slot_unavailable');
+    }
+    const knownSession=retry?previous.session_id:null;
+    const form=new URLSearchParams({
+      mode:'payment','payment_method_types[0]':'card',client_reference_id:reservationId,
+      'metadata[application]':'degreesteps-plan-review','metadata[starts_at]':String(startsAt),
+      'line_items[0][price_data][currency]':'usd','line_items[0][price_data][unit_amount]':'9900',
+      'line_items[0][price_data][product_data][name]':'DegreeSteps plan review · '+new Date(startsAt).toUTCString(),
+      'line_items[0][quantity]':'1',expires_at:String(expiresAt/1000),
+      success_url:origin+'/plan-review/?booking=complete&session_id={CHECKOUT_SESSION_ID}',
+      cancel_url:origin+'/plan-review/?booking=cancelled'
+    });
+    // Stripe needs at least 30 minutes when creating a session. A session already
+    // recorded locally can be resumed until it expires.
+    if(!knownSession&&expiresAt-now<=SESSION_MINUTES*60000)fail(409,'This hold is expiring. Try another time or check back shortly.','hold_expiring');
+    const session=await stripeSession(env,config,knownSession,knownSession?null:form,reservationId);
+    if(session.status!=='open'||session.expires_at!==expiresAt/1000||session.metadata?.starts_at!==String(startsAt))fail(409,'This time is no longer available.','slot_unavailable');
+    const url=new URL(session.url);
+    if(url.origin!=='https://checkout.stripe.com'||url.username||url.password)fail(503,'Checkout could not be verified.','invalid_checkout');
+    const attached=await env.DB.prepare('UPDATE plan_review_bookings SET session_id=?,intake=? WHERE starts_at=? AND reservation_id=? AND expires_at=? AND (session_id IS NULL OR session_id=?)')
+      .bind(session.id,JSON.stringify(intake),startsAt,reservationId,expiresAt,session.id).run();
+    if(!(Number(attached.meta?.changes)>0))fail(409,'That hold has ended. Choose another time.','slot_unavailable');
+    return json({url:url.href},201);
+  }
+  async function confirmBooking(request,env,config){
+    writeProtection(request);
+    const body=await readJson(request);
+    only(body,['sessionId']);
+    if(!SESSION.test(body.sessionId||''))fail(400,'The booking receipt is invalid.','invalid_checkout');
+    const row=await env.DB.prepare('SELECT * FROM plan_review_bookings WHERE session_id=?').bind(body.sessionId).first();
+    if(!row)return notFound();
+    const result=await inspectSlot(env,config,row,Date.now(),{ownerView:true});
+    return json({confirmed:result.status==='booked',startsAt:row.starts_at});
+  }
+
+  async function submitFeedback(request,env,now){
+    writeProtection(request);
+    const body=await readJson(request);
+    only(body,['note','website']);
+    if(honeypot(body))return json({ok:true},201);
+    const note=field(body.note,'Your feedback',1,500,'invalid_note');
+    // Use a separate hash namespace so feedback has its own allowance.
+    await reserve(request,env,'plan_review',now,'planner-feedback');
+    await env.DB.prepare('INSERT INTO planner_feedback (id,created_at,note) VALUES (?,?,?)')
+      .bind(crypto.randomUUID(),now,note).run();
+    return json({ok:true},201);
+  }
+
   // ---------- Owner routes ----------
   async function owner(env){
     const user=env.PORTAL_USER;
@@ -154,35 +301,51 @@ const leadsApi=(()=>{
   // Spreadsheet apps run cells that start with = + - @ as formulas, so those are prefixed with an apostrophe.
   const cell=value=>{let text=String(value??'');if(/^[=+\-@\t\r]/.test(text))text="'"+text;return /[",\r\n]/.test(text)?'"'+text.replace(/"/g,'""')+'"':text;};
   function csv(columns,rows){return '﻿'+[columns.map(column=>cell(column[1])).join(','),...rows.map(row=>columns.map(([key,,read])=>cell(read?read(row):row[key])).join(','))].join('\r\n')+'\r\n';}
+  const FEEDBACK_COLUMNS=[['created_at','Submitted (UTC)',row=>iso(row.created_at)],['note','What held the student up']];
   async function ownerList(request,env,kind,now){
     if(request.method!=='GET')fail(405,'Use GET.','method_not_allowed');
     await owner(env);
     const url=new URL(request.url);if([...url.searchParams.keys()].some(key=>key!=='format'))fail(400,'Choose a supported format.','invalid_request');
     const format=url.searchParams.get('format')||'json';if(!['json','csv'].includes(format))fail(400,'Choose a supported format.','invalid_request');
-    const table=kind==='inquiries'?'school_inquiries':'plan_review_requests',columns=kind==='inquiries'?INQUIRY_COLUMNS:REVIEW_COLUMNS;
+    const lists={
+      inquiries:['school_inquiries',INQUIRY_COLUMNS,'school-inquiries'],
+      reviews:['plan_review_requests',REVIEW_COLUMNS,'plan-review-requests'],
+      feedback:['planner_feedback',FEEDBACK_COLUMNS,'planner-feedback']
+    };
+    const [table,columns,filename]=lists[kind];
     // Rows past the retention period are never shown, even before the scheduled cleanup has run.
     const rows=(await env.DB.prepare('SELECT * FROM '+table+' WHERE created_at>=? ORDER BY created_at DESC,id DESC LIMIT ?').bind(now-RETENTION_DAYS*DAY,MAX_LIST).all()).results||[];
     if(format==='csv'){
-      const name=(kind==='inquiries'?'school-inquiries-':'plan-review-requests-')+dayOf(now)+'.csv';
+      const name=filename+'-'+dayOf(now)+'.csv';
       return new Response(csv(columns,rows),{status:200,headers:{'Content-Type':'text/csv; charset=utf-8','Content-Disposition':'attachment; filename="'+name+'"',...baseHeaders,Vary:'Cookie'}});
     }
     const items=rows.map(row=>Object.fromEntries(columns.map(([key,,read])=>[key,read?read(row):row[key]])));
     const result=json({items,limit:MAX_LIST,retentionDays:RETENTION_DAYS,columns:columns.map(([key,label])=>({key,label}))});result.headers.set('Vary','Cookie');return result;
   }
 
-  const ROUTES=Object.freeze({'/api/leads/status':'status','/api/school-inquiries':'inquiry','/api/plan-review/requests':'review','/api/admin/school-inquiries':'inquiries','/api/admin/plan-review-requests':'reviews'});
+  const ROUTES=Object.freeze({'/api/leads/status':'status','/api/planner-feedback':'submitFeedback','/api/plan-review/slots':'slots','/api/plan-review/checkout':'checkout','/api/plan-review/confirm':'confirm','/api/admin/plan-review-bookings':'bookings','/api/admin/planner-feedback':'feedback','/api/school-inquiries':'inquiry','/api/plan-review/requests':'review','/api/admin/school-inquiries':'inquiries','/api/admin/plan-review-requests':'reviews'});
   const owned=path=>Object.hasOwn(ROUTES,path);
   async function handle(request,env,context={}){
     const path=new URL(request.url).pathname;if(!owned(path))return null;
     const route=ROUTES[path],now=Number.isFinite(context?.now)?context.now:Date.now();
     try{
       // Flags off: the feature does not exist. Nothing else is read.
-      if(route==='status'){if(!inquiriesOn(env)&&!reviewOn(env))return json({enabled:false},200);if(request.method!=='GET')fail(405,'Use GET.','method_not_allowed');return await status(env);}
+      if(route==='status'){if(!inquiriesOn(env)&&!reviewOn(env)&&!feedbackOn(env))return json({enabled:false},200);if(request.method!=='GET')fail(405,'Use GET.','method_not_allowed');return await status(env,now);}
       if((route==='inquiry'||route==='inquiries')&&!inquiriesOn(env))return notFound();
       if((route==='review'||route==='reviews')&&!reviewOn(env))return notFound();
+      if((route==='submitFeedback'||route==='feedback')&&!feedbackOn(env))return notFound();
+      if(['slots','checkout','confirm','bookings'].includes(route)){
+        const config=reviewOn(env)&&reviewSchedule(env,now);
+        if(!config)return notFound();
+        if(!ready(env))fail(503,'Booking is temporarily unavailable.','booking_unavailable');
+        if(route==='slots'||route==='bookings')return await bookingSlots(request,env,config,now,route==='bookings');
+        if(request.method!=='POST')fail(405,'Use POST.','method_not_allowed');
+        return route==='checkout'?await startBooking(request,env,config,now):await confirmBooking(request,env,config);
+      }
       if(!ready(env))fail(503,'This form is temporarily unavailable. Your plan has not changed.','leads_unconfigured');
-      if(route==='inquiries'||route==='reviews')return await ownerList(request,env,route==='inquiries'?'inquiries':'reviews',now);
+      if(['inquiries','reviews','feedback'].includes(route))return await ownerList(request,env,route,now);
       if(request.method!=='POST')fail(405,'Use POST.','method_not_allowed');
+      if(route==='submitFeedback')return await submitFeedback(request,env,now);
       return route==='inquiry'?await submitInquiry(request,env,now):await submitReview(request,env,now);
     }catch(error){return error instanceof Problem?json({error:error.message,code:error.code},error.status):json({error:'This form is temporarily unavailable. Your plan has not changed.',code:'leads_unavailable'},503);}
   }
@@ -191,6 +354,8 @@ const leadsApi=(()=>{
     if(!env?.DB)return false;
     await env.DB.prepare('DELETE FROM school_inquiries WHERE created_at<?').bind(now-RETENTION_DAYS*DAY).run();
     await env.DB.prepare('DELETE FROM plan_review_requests WHERE created_at<?').bind(now-RETENTION_DAYS*DAY).run();
+    await env.DB.prepare('DELETE FROM plan_review_bookings WHERE starts_at<?').bind(now-RETENTION_DAYS*DAY).run();
+    await env.DB.prepare('DELETE FROM planner_feedback WHERE created_at<?').bind(now-RETENTION_DAYS*DAY).run();
     await env.DB.prepare('DELETE FROM lead_rate_limits WHERE day<?').bind(dayOf(now-2*DAY)).run();
     return true;
   }

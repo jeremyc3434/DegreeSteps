@@ -16,7 +16,9 @@
     if(!value||typeof value!=='object'||value.enabled!==true)return null;
     const inquiries=value.schoolInquiries&&value.schoolInquiries.enabled===true&&Array.isArray(value.schoolInquiries.schools)?{enabled:true,schools:value.schoolInquiries.schools.filter(name=>typeof name==='string'),consentVersion:String(value.schoolInquiries.consentVersion||'')}:{enabled:false};
     const review=value.planReview&&value.planReview.enabled===true?{enabled:true,consentVersion:String(value.planReview.consentVersion||''),status:value.planReview.status==='checkout'?'checkout':'waitlist'}:{enabled:false};
-    return inquiries.enabled||review.enabled?{schoolInquiries:inquiries,planReview:review}:null;
+    const feedback=value.plannerFeedback?.enabled===true;
+    const booking=review.enabled&&value.planReviewBooking===true;
+    return inquiries.enabled||review.enabled||feedback?{schoolInquiries:inquiries,planReview:review,feedback,booking}:null;
   }
   /** One status request per page. Resolves to the enabled features, or null when both are off. */
   function load(){
@@ -39,7 +41,7 @@
     const id=typeof plan.planId==='string'&&PLAN.test(plan.planId)?plan.planId:'',school=typeof plan.school==='string'?plan.school.trim():'',title=typeof plan.title==='string'?plan.title.trim():'';
     const parts=[];
     if(id&&title&&inquiryAllowed(school))parts.push('<div class="lead-inquiry"><button type="button" class="lead-button" data-lead-action="school-inquiry" data-plan-id="'+esc(id)+'" data-school="'+esc(school)+'" data-title="'+esc(title)+'">Have '+esc(school)+' contact me</button><p class="lead-hint">Optional. Your details go only to '+esc(school)+', and only if you ask.</p></div>');
-    if(config.planReview.enabled)parts.push('<p class="lead-review-link">Want a person to check this plan? <a href="'+REVIEW_PAGE+(id?'?plan='+encodeURIComponent(id):'')+'">Plan review</a></p>');
+    if(config.planReview.enabled)parts.push('<p class="lead-review-link">Want a person to check this plan? <a href="'+REVIEW_PAGE+(id?'?plan='+encodeURIComponent(id):'')+'">Review my degree plan</a></p>');
     return parts.length?'<div class="lead-actions">'+parts.join('')+'</div>':'';
   }
   function growth(event,detail){try{root.dispatchEvent?.(new root.CustomEvent('DegreeSteps:growth',{detail:{event,...detail}}));}catch{/* Measurement never blocks a form. */}}
@@ -122,6 +124,15 @@
     if(form.dataset.leadBound)return;form.dataset.leadBound='1';
     const status=root.document.getElementById('plan-review-closed');
     if(!config?.planReview.enabled){form.hidden=true;if(status)status.hidden=false;return;}
+    const booking=root.document.getElementById('plan-review-booking');
+    if(booking&&config.booking){
+      booking.hidden=false;
+      form.hidden=true;
+      const interest=root.document.getElementById('plan-review-interest');
+      if(interest)interest.hidden=true;
+      void bindBooking(booking);
+      return;
+    }
     const select=form.elements.namedItem('planId'),requested=new URLSearchParams(root.location?.search||'').get('plan');
     if(select&&requested&&PLAN.test(requested)&&[...select.options].some(option=>option.value===requested))select.value=requested;
     form.addEventListener('submit',event=>{event.preventDefault();submitReview(form).catch(()=>{});});
@@ -140,11 +151,91 @@
       // Stripe stub: a future "checkout" status may return result.checkoutUrl. Until then no payment link is shown.
       void result;
       form.hidden=true;if(done){done.hidden=false;const email=done.querySelector('[data-review-email]');if(email)email.textContent=body.email;done.querySelector('h2')?.focus();}
-    }catch(failure){button.disabled=false;button.textContent='Request a review';showError(error,failure.message,button);}
+    }catch(failure){button.disabled=false;button.textContent='Join the interest list';showError(error,failure.message,button);}
+  }
+  async function bindBooking(panel){
+    const status=panel.querySelector('[role="status"]'),form=panel.querySelector('form');
+    const select=form.elements.namedItem('startsAt'),button=form.querySelector('button');
+    const params=new URLSearchParams(root.location.search);
+    const storageKey='degreesteps-review-hold';
+    let hold;
+    try{hold=JSON.parse(root.sessionStorage.getItem(storageKey));}catch{/* Checkout works without storage. */}
+    const date=new Intl.DateTimeFormat(undefined,{dateStyle:'full',timeStyle:'short'});
+    const label=value=>date.format(new Date(value));
+    if(params.get('booking')==='complete'){
+      status.textContent='Checking your payment…';
+      try{
+        const result=await post('/api/plan-review/confirm',{sessionId:params.get('session_id')});
+        status.textContent=result.confirmed?'Your review is booked for '+label(result.startsAt)+'. Jeremy will email you with the meeting details.':'Payment is still being confirmed. Refresh this page to check again.';
+      }catch(error){status.textContent=error.message;}
+      return;
+    }
+    async function refresh(){
+      const response=await root.fetch('/api/plan-review/slots',{cache:'no-store',credentials:'same-origin',redirect:'error'});
+      if(!response.ok)throw Error('We couldn’t load the appointment times. Refresh the page to try again.');
+      const {slots}=await response.json();
+      select.replaceChildren();
+      for(const slot of slots){
+        if(slot.status!=='available'&&!(slot.status==='held'&&hold?.startsAt===slot.startsAt))continue;
+        const option=root.document.createElement('option');
+        option.value=String(slot.startsAt);
+        option.textContent=label(slot.startsAt);
+        select.appendChild(option);
+      }
+      if(hold&&[...select.options].some(option=>option.value===String(hold.startsAt)))select.value=String(hold.startsAt);
+      form.hidden=select.options.length===0;
+      status.textContent=form.hidden?'There are no open times right now. Check back later.':params.get('booking')==='cancelled'?'Checkout was cancelled. You can try again.':'Times are shown in your device’s time zone.';
+    }
+    form.addEventListener('submit',async event=>{
+      event.preventDefault();
+      button.disabled=true;
+      const startsAt=Number(select.value);
+      if(hold?.startsAt!==startsAt)hold={startsAt,reservationId:root.crypto.randomUUID()};
+      try{root.sessionStorage.setItem(storageKey,JSON.stringify(hold));}catch{/* Keep the hold for this page. */}
+      try{
+        const intake={
+          school:formValue(form,'school').trim(),
+          degree:formValue(form,'degree').trim(),
+          credits:formValue(form,'credits').trim(),
+          question:formValue(form,'question').trim(),
+          planId:params.get('plan')||''
+        };
+        const result=await post('/api/plan-review/checkout',{...hold,intake});
+        const url=new URL(result.url);
+        if(url.origin!=='https://checkout.stripe.com'||url.username||url.password)throw Error('Checkout is temporarily unavailable.');
+        root.location.assign(url.href);
+      }catch(error){
+        status.textContent=error.message;
+        button.disabled=false;
+      }
+    });
+    try{await refresh();}catch(error){status.textContent=error.message;}
+  }
+  function bindFeedback(form){
+    if(!config?.feedback)return;
+    const panel=form.closest('details'),status=root.document.getElementById('planner-feedback-status');
+    panel.hidden=false;
+    form.addEventListener('submit',async event=>{
+      event.preventDefault();
+      const note=formValue(form,'note').trim(),button=form.querySelector('button[type="submit"]');
+      if(!note){status.textContent='Enter your feedback.';form.elements.namedItem('note').focus();return;}
+      button.disabled=true;
+      status.textContent='Sending feedback…';
+      try{
+        await post('/api/planner-feedback',{note,website:formValue(form,'website')});
+        form.reset();
+        status.textContent='Thanks. Your feedback was sent.';
+      }catch(error){
+        status.textContent=error.message;
+      }finally{
+        button.disabled=false;
+      }
+    });
   }
   function bindPage(){
     const doc=root.document;if(!doc)return;
     doc.querySelectorAll?.('form[data-lead-form="plan-review"]').forEach(bindReview);
+    doc.querySelectorAll?.('form[data-lead-form="planner-feedback"]').forEach(bindFeedback);
     if(!doc.documentElement?.dataset?.leadsBound&&doc.documentElement?.dataset){
       doc.documentElement.dataset.leadsBound='1';
       doc.addEventListener('click',event=>{

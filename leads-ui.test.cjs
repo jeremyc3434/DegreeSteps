@@ -29,22 +29,24 @@ test('the contact button appears only for an allowlisted school, next to a modes
  const {Leads}=fresh(()=>Response.json(status));await Leads.load();
  const html=Leads.actionsHTML(wgu);
  assert.match(html,/<button type="button" class="lead-button" data-lead-action="school-inquiry" data-plan-id="wgu-business-management" data-school="Western Governors University" data-title="B.S. Business Management">Have Western Governors University contact me<\/button>/);
- assert.match(html,/Want a person to check this plan\? <a href="\/plan-review\/\?plan=wgu-business-management">Plan review<\/a>/);
+ assert.match(html,/Want a person to check this plan\? <a href="\/plan-review\/\?plan=wgu-business-management">Review my degree plan<\/a>/);
  const other=Leads.actionsHTML({planId:'liberty-business-residential',school:'Liberty University',title:'Business'});
- assert.doesNotMatch(other,/data-lead-action/);assert.match(other,/Plan review/);
+ assert.doesNotMatch(other,/data-lead-action/);assert.match(other,/Review my degree plan/);
  assert.doesNotMatch(Leads.actionsHTML({...wgu,planId:'Bad Id'}),/data-lead-action/,'A malformed plan id gets no button');
  assert.match(Leads.actionsHTML({...wgu,title:'<img src=x onerror=alert(1)>'}),/data-title="&lt;img src=x onerror=alert\(1\)&gt;"/,'Titles are escaped');
 });
 
 test('only Plan review on: no contact button for any school',async()=>{
  const {Leads}=fresh(()=>Response.json({...status,schoolInquiries:{enabled:false}}));await Leads.load();
- const html=Leads.actionsHTML(wgu);assert.doesNotMatch(html,/data-lead-action/);assert.match(html,/Plan review/);
+ const html=Leads.actionsHTML(wgu);assert.doesNotMatch(html,/data-lead-action/);assert.match(html,/Review my degree plan/);
 });
 
 test('the consent wording is the approved text and the script never touches saved plans',()=>{
  const Leads=require('./dist/leads.js');
  assert.equal(Leads.inquiryConsent('Western Governors University'),'I agree that DegreeSteps may share these details with Western Governors University so its admissions team can contact me about this program. This is optional, and it doesn’t change your plan.');
- assert.doesNotMatch(source,/localStorage|sessionStorage/);
+ assert.doesNotMatch(source,/localStorage/);
+ assert.match(source,/storageKey='degreesteps-review-hold'/);
+ assert.doesNotMatch(source.replace(/sessionStorage\.(?:getItem|setItem)\(storageKey/g,''),/sessionStorage/);
  assert.match(source,/name="consent" value="yes">/);assert.doesNotMatch(source,/name="consent"[^>]*checked/,'The consent box starts unticked');
  assert.match(source,/name="website" tabindex="-1" autocomplete="off"/,'A honeypot field is present');
 });
