@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "school": "Harris-Stowe State University",
+  "shortName": "HSSU",
+  "slug": "harris-stowe-state-university",
+  "officialUrl": "https://www.hssu.edu/",
+  "seoTitle": "Harris-Stowe State University: tuition and transfer credit",
+  "description": "Harris-Stowe State University: $242 per credit hour for Missouri residents, and transfer students finish their last 30 credit hours at HSSU.",
+  "verdict": "A public, historically Black university in St. Louis, Missouri, offering bachelor’s degrees. Missouri residents pay $242 per credit hour, and transfer students must complete the last 30 credit hours of their degree in residence at Harris-Stowe.",
+  "primaryAction": {
+    "label": "Build my plan at this school",
+    "href": "/portal.html?school=Harris-Stowe%20State%20University"
+  },
+  "actionNote": "Free to use. Harris-Stowe decides how your credit applies.",
+  "checkedOn": "2026-12-04",
+  "campusPhoto": {
+    "src": "/images/schools/hssu-campus.webp",
+    "width": 1200,
+    "height": 900,
+    "campus": "St. Louis campus entrance",
+    "alt": "A brick gate pillar with a Harris-Stowe State University sign in front of a tall brick campus building in St. Louis.",
+    "credit": {
+      "title": "Harris-Stowe State University.jpg",
+      "author": "LittleT889",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harris-Stowe_State_University.jpg",
+      "originalFile": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Harris-Stowe_State_University.jpg",
+      "changes": "Cropped to 4:3 and resized",
+      "checkedOn": "2026-12-04"
+    }
+  },
+  "sources": [
+    {
+      "id": "usdoe-dapip",
+      "title": "U.S. Department of Education DAPIP: institutional accreditation records",
+      "url": "https://ope.ed.gov/dapip/#/download-data-files",
+      "checkedOn": "2026-12-04"
+    },
+    {
+      "id": "hssu-home",
+      "title": "Harris-Stowe State University: home page (cost per credit hour, in state)",
+      "url": "https://www.hssu.edu/",
+      "checkedOn": "2026-12-04"
+    },
+    {
+      "id": "mo-fee-survey",
+      "title": "Missouri Comprehensive Fee Survey for Public Institutions of Higher Education: FY 2026 four-year institutions",
+      "url": "https://www.missouristate.edu/BudgetProcess/_Files/Attachment2-FY26-HigherEd-tuition-summary.pdf",
+      "checkedOn": "2026-12-04"
+    },
+    {
+      "id": "hssu-bulletin",
+      "title": "Harris-Stowe State University 2024–2026 Bulletin (transfer student admission; degree requirements)",
+      "url": "https://www.hssu.edu/ae/aefiles/53/HSSU_2024_2026_Bulletin_FirstEdition_Revised.pdf",
+      "checkedOn": "2026-12-04"
+    }
+  ],
+  "facts": [
+    {
+      "label": "Accreditation",
+      "value": "HLC",
+      "note": "Higher Learning Commission; reported active.",
+      "sourceIds": [
+        "usdoe-dapip"
+      ]
+    },
+    {
+      "label": "Tuition",
+      "value": "$242 per credit hour (Missouri residents)",
+      "note": "In-state rate listed by HSSU. Missouri’s FY 2026 fee survey lists the same $242, plus $600 in required fees per semester ($8,460 for a typical full-time year).",
+      "sourceIds": [
+        "hssu-home",
+        "mo-fee-survey"
+      ]
+    },
+    {
+      "label": "Transfer credit cap",
+      "value": "Up to 90 of 120 credit hours (derived)",
+      "note": "Derived from the last-30-hours residency rule for a 120-credit bachelor’s degree. HSSU evaluates each course.",
+      "sourceIds": [
+        "hssu-bulletin"
+      ]
+    },
+    {
+      "label": "Residency requirement",
+      "value": "Last 30 credit hours at HSSU",
+      "note": "The bulletin requires transfer students to complete their last 30 credit hours toward the degree in residence at Harris-Stowe.",
+      "sourceIds": [
+        "hssu-bulletin"
+      ]
+    }
+  ],
+  "pros": [
+    {
+      "text": "Low in-state tuition of $242 per credit hour.",
+      "sourceIds": [
+        "hssu-home"
+      ]
+    },
+    {
+      "text": "Transfer students can bring in most of a degree before the final 30 hours.",
+      "sourceIds": [
+        "hssu-bulletin"
+      ]
+    }
+  ],
+  "cons": [
+    {
+      "text": "The final 30 credit hours must be taken at HSSU.",
+      "sourceIds": [
+        "hssu-bulletin"
+      ]
+    },
+    {
+      "text": "Required fees of $600 per semester are charged on top of tuition.",
+      "sourceIds": [
+        "mo-fee-survey"
+      ]
+    }
+  ],
+  "bestFor": [
+    "Missouri residents in the St. Louis area who want a low-cost bachelor’s degree."
+  ],
+  "notFor": [
+    "Students who need to finish their final courses somewhere else."
+  ],
+  "faq": [
+    {
+      "question": "How much is Harris-Stowe State University tuition?",
+      "answer": "Harris-Stowe lists $242 per credit hour for Missouri residents. Missouri’s FY 2026 fee survey shows $600 in required fees per semester, or $8,460 in tuition and fees for a typical full-time year."
+    },
+    {
+      "question": "How many credits can I transfer to Harris-Stowe State University?",
+      "answer": "Harris-Stowe’s bulletin requires transfer students to complete their last 30 credit hours in residence, so up to about 90 credits of a 120-credit bachelor’s degree could come from transfer. HSSU evaluates each course."
+    },
+    {
+      "question": "Is Harris-Stowe State University accredited?",
+      "answer": "Yes. Harris-Stowe State University is institutionally accredited by the Higher Learning Commission (HLC)."
+    }
+  ],
+  "requestPlanHref": "/request-plan.html?school=Harris-Stowe%20State%20University"
+}

@@ -128,3 +128,250 @@ Static map images used in the header-photo slot when a school landing has no `ca
 - Sizes: 960×720 (52,290 bytes), 780×585 (30,904 bytes), 480×360 (10,802 bytes), WebP
 - Caption on page: “St. Davids, PA · Main campus; LifeFlex programs are online”
 - Why a map: no photo of the Eastern University (St. Davids, PA) campus was found on Wikimedia Commons; its Commons category holds only logos and a census document.
+
+## dallas-college-richland-garland.webp
+- Subject: The curved glass entrance of the Richland College Garland Campus, Garland, Texas (now part of Dallas College)
+- Source: https://commons.wikimedia.org/wiki/File:Garland_July_2015_25_(Richland_College_Garland_Campus).jpg
+- Original: https://upload.wikimedia.org/wikipedia/commons/9/90/Garland_July_2015_25_%28Richland_College_Garland_Campus%29.jpg
+- Author: Michael Barera, https://commons.wikimedia.org/wiki/User:Michael_Barera
+- License: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+- Changes: Cropped to 4:3 and resized to 1200×900 (original 6000×4000)
+- Checked: 2026-12-04
+
+## indiana-wesleyan-indianapolis.webp
+- Subject: Indiana Wesleyan University regional education center, 3777 Priority Way area, Indianapolis, Indiana
+- Source: https://commons.wikimedia.org/wiki/File:Indy_North.jpg
+- Original: https://upload.wikimedia.org/wikipedia/commons/c/c4/Indy_North.jpg
+- Author: Cameron Davis (Flickr, released to Commons with permission)
+- License: CC BY 2.5, https://creativecommons.org/licenses/by/2.5/
+- Changes: Cropped to 4:3 and resized to 1200×900 (original 6720×4480)
+- Checked: 2026-12-04
+
+## empire-state-saratoga-springs.webp
+- Subject: Empire State College (now Empire State University) building, West Ave., Saratoga Springs, New York, 2014
+- Source: https://commons.wikimedia.org/wiki/File:Empire_State_College,_West_Ave.,_Saratoga_Springs_NY_(15132832702).jpg
+- Original: https://upload.wikimedia.org/wikipedia/commons/2/2c/Empire_State_College%2C_West_Ave.%2C_Saratoga_Springs_NY_%2815132832702%29.jpg
+- Author: Peter from USA, https://www.flickr.com/people/80340800@N05
+- License: CC BY 2.0, https://creativecommons.org/licenses/by/2.0/
+- Changes: Cropped to 4:3 and resized to 1200×900 (original 3600×2400)
+- Note: the building sign shows the former name “Empire State College” (renamed Empire State University in 2023).
+
+## colorado-technical-university-map.webp, colorado-technical-university-map-780.webp, colorado-technical-university-map-480.webp
+- Subject: Colorado Springs, Colorado, zoom 14, pin at Colorado Technical University, 1575 Garden of the Gods Road (38.8953441, -104.8571386; OSM/Photon “Colorado Technicial University - Colorado Springs”, West Garden of the Gods Road)
+- Sizes: 960×720, 780×585, 480×360, WebP
+- Caption on page: “Colorado Springs, CO · Main campus; programs are also online”
+- Why a map: no clearly licensed photo of the Colorado Technical University campus was found on Wikimedia Commons (search results are other institutions’ “CTU” or aircraft registrations).
+
+## byu-idaho-rexburg.webp
+- Subject: Flower gardens and a brick building on the BYU-Idaho campus, Rexburg, Idaho (2007)
+- Source: https://commons.wikimedia.org/wiki/File:BYU-Idaho,_Rexburg,_Idaho_(1132619717).jpg
+- Original: https://upload.wikimedia.org/wikipedia/commons/7/72/BYU-Idaho%2C_Rexburg%2C_Idaho_%281132619717%29.jpg
+- Author: Ken Lund, https://www.flickr.com/people/75683070@N00
+- License: CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/
+- Changes: Resized to 1200×900 (original 1280×960, already 4:3)
+- Checked: 2026-12-04
+
+## chamberlain-university-map.webp, chamberlain-university-map-780.webp, chamberlain-university-map-480.webp
+- Subject: Addison, Illinois, zoom 14, pin at Chamberlain University, 1221 North Swift Road (41.9499378, -88.0386069; OSM/Photon “Chamberlain University College of Nursing”)
+- Sizes: 960×720, 780×585, 480×360, WebP
+- Caption on page: “Addison, IL · Headquarters; RN to BSN coursework is online”
+- Why a map: no photo of Chamberlain University was found on Wikimedia Commons (results are the University of Birmingham’s Chamberlain Tower and people named Chamberlain).
+
+## american-intercontinental-university-map.webp, american-intercontinental-university-map-780.webp, american-intercontinental-university-map-480.webp
+- Subject: Chandler, Arizona, zoom 14, pin at American InterContinental University, 2200 East Germann Road (33.278792, -111.8041408; OSM/Photon)
+- Sizes: 960×720, 780×585, 480×360, WebP
+- Caption on page: “Chandler, AZ · Headquarters; programs are also online”
+- Why a map: the only Commons photos show a 2008 Houston facility that may no longer be in use, so the headquarters map is used instead.
+
+## ivy-tech-valparaiso.webp
+- Subject: Ivy Tech Community College Valparaiso campus building, Indiana (2010)
+- Source: https://commons.wikimedia.org/wiki/File:Northwest_IVY_P7260095.jpg
+- Original: https://upload.wikimedia.org/wikipedia/commons/e/ee/Northwest_IVY_P7260095.jpg
+- Author: Chris Light, https://commons.wikimedia.org/wiki/User:Chris_Light
+- License: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+- Changes: Resized to 1200×900
+- Checked: 2026-12-04
+
+## strayer-washington-dc.webp
+- Subject: Entrance of a Strayer University building, Washington, D.C.
+- Source: https://commons.wikimedia.org/wiki/File:Strayer_University.jpg
+- Original: https://upload.wikimedia.org/wikipedia/commons/5/5d/Strayer_University.jpg
+- Author: Kurt Kaiser
+- License: CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/
+- Changes: Cropped to 4:3 and resized to 1200×900
+- Checked: 2026-12-04
+
+## embry-riddle-daytona-beach.webp
+- Subject: Embry-Riddle Aeronautical University Daytona Beach campus with Wright Flyer sculpture
+- Source: https://commons.wikimedia.org/wiki/File:Embry%E2%80%93Riddle_Daytona_Beach_campus.jpg
+- Original: https://upload.wikimedia.org/wikipedia/commons/7/7e/Embry%E2%80%93Riddle_Daytona_Beach_campus.jpg
+- Author: U.S. Navy photo by Scott A. Thornbloom
+- License: Public domain (work of a U.S. federal employee), https://creativecommons.org/publicdomain/mark/1.0/
+- Changes: Cropped to 4:3 and resized to 1200×900
+- Checked: 2026-12-04
+
+## tstc-waco-connally.webp
+- Subject: John B. Connally Technology Center, Texas State Technical College, Waco, Texas (January 2018)
+- Source: https://commons.wikimedia.org/wiki/File:Connally_Technology_Center_TSTC_Waco.jpg
+- Original: https://upload.wikimedia.org/wikipedia/commons/9/9a/Connally_Technology_Center_TSTC_Waco.jpg
+- Author: Larry D. Moore
+- License: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+- Changes: Cropped from 16:9 to 4:3 and resized to 1200×900
+- Checked: 2026-12-04
+
+## herzing-university-map.webp, herzing-university-map-780.webp, herzing-university-map-480.webp
+- Subject: Downtown Milwaukee, Wisconsin, zoom 14, pin at Herzing University’s administrative offices, 275 W. Wisconsin Ave. (43.0383236, -87.9121189; OSM/Photon)
+- Sizes: 960×720, 780×585, 480×360, WebP
+- Caption on page: “Milwaukee, WI · Administrative offices; programs are also online”
+- Map data © OpenStreetMap contributors (ODbL)
+- Why a map: the only Herzing University file on Wikimedia Commons is a 400×400 logo; no campus photo was found.
+
+## devry-university-map.webp, devry-university-map-780.webp, devry-university-map-480.webp
+- Subject: Lisle, Illinois, zoom 14, pin at DeVry University’s home office, 4225 Naperville Rd. (41.8098545, -88.1166592; OSM/Photon, street-level)
+- Sizes: 960×720, 780×585, 480×360, WebP
+- Caption on page: “Lisle, IL · Home office and online administration”
+- Map data © OpenStreetMap contributors (ODbL)
+- Why a map: Commons photos of DeVry show a 2010 Pittsburgh campus and a Brazil affiliate; neither represents the current U.S. university.
+
+## shsu-austin-hall.webp
+- Subject: Austin Hall, a white-columned Greek Revival brick building with a cupola, on the Sam Houston State University campus in Huntsville, Texas.
+- Source: https://commons.wikimedia.org/wiki/File:Austin_hall_huntsville_tx_2014.jpg
+- Original: https://upload.wikimedia.org/wikipedia/commons/e/e6/Austin_hall_huntsville_tx_2014.jpg
+- Author: Larry D. Moore
+- License: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+- Changes: Cropped to 4:3 and resized to 1200×900
+- Checked: 2026-12-04
+
+## ku-strong-hall.webp
+- Subject: The limestone facade of Strong Hall, framed by trees, on the University of Kansas campus in Lawrence.
+- Source: https://commons.wikimedia.org/wiki/File:Strong_Hall_University_of_Kansas,_Lawrence_Campus.jpg
+- Original: https://upload.wikimedia.org/wikipedia/commons/1/1b/Strong_Hall_University_of_Kansas%2C_Lawrence_Campus.jpg
+- Author: Arnhem
+- License: CC BY-SA 3.0, https://creativecommons.org/licenses/by-sa/3.0/
+- Changes: Cropped to 4:3 and resized to 1200×900
+- Checked: 2026-12-04
+
+## memphis-administration-building.webp
+- Subject: The red brick Administration Building with white columns behind a plaza and autumn trees at the University of Memphis.
+- Source: https://commons.wikimedia.org/wiki/File:Administration_Building_UofM.jpg
+- Original: https://upload.wikimedia.org/wikipedia/commons/b/ba/Administration_Building_UofM.jpg
+- Author: Bubbahotepblues
+- License: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+- Changes: Cropped to 4:3 and resized to 1200×900
+- Checked: 2026-12-04
+
+## broward-college-map.webp, broward-college-map-780.webp, broward-college-map-480.webp
+- Subject: Broward College, 111 East Las Olas Blvd, Fort Lauderdale, FL, zoom 14 (26.1201451, -80.1419355; OSM/Photon)
+- Sizes: 960×720, 780×585, 480×360, WebP
+- Caption on page: “Fort Lauderdale, FL · Main college address; courses are also online”
+- Map data © OpenStreetMap contributors (ODbL)
+- Why a map: the only Broward College photos on Wikimedia Commons are a 1024×768 2007 photo of the South Campus under its former name (BCC) and a 640×360 image; neither is large or current enough.
+
+## mdc-downtown.webp
+- Subject: A tall pale concrete building with palm trees along the street at Miami Dade College’s downtown campus in Miami.
+- Source: https://commons.wikimedia.org/wiki/File:Miami_Dade_College_Downtown_Campus.jpg
+- Original: https://upload.wikimedia.org/wikipedia/commons/f/fa/Miami_Dade_College_Downtown_Campus.jpg
+- Author: Phillip Pessar
+- License: CC BY 2.0, https://creativecommons.org/licenses/by/2.0/
+- Changes: Cropped to 4:3 and resized to 1200×900
+- Checked: 2026-12-04
+
+## sinclair-dayton.webp
+- Subject: A low stone sign reading Sinclair Community College on a lawn with flowering trees on the Dayton, Ohio, campus.
+- Source: https://commons.wikimedia.org/wiki/File:Sign,_Sinclair_Community_College,_3rd_Street_and_Perry_Street,_Dayton,_OH.jpg
+- Original: https://upload.wikimedia.org/wikipedia/commons/8/8b/Sign%2C_Sinclair_Community_College%2C_3rd_Street_and_Perry_Street%2C_Dayton%2C_OH.jpg
+- Author: w_lemay
+- License: CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/
+- Changes: Cropped to 4:3 and resized to 1200×900
+- Checked: 2026-12-04
+
+## stc-student-union.webp
+- Subject: A modern brick and glass Student Union building with a curved roof and landscaped walkway at South Texas College.
+- Source: https://commons.wikimedia.org/wiki/File:STCbuildingU4a.jpg
+- Original: https://upload.wikimedia.org/wikipedia/commons/e/e2/STCbuildingU4a.jpg
+- Author: Talltexan2
+- License: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+- Changes: Cropped to 4:3 and resized to 1200×900
+- Checked: 2026-12-04
+
+## cityu-seattle.webp
+- Subject: A dark modern City University of Seattle building with a rounded corner sign on a sunny downtown street corner.
+- Source: https://commons.wikimedia.org/wiki/File:City_University_of_Seattle.jpg
+- Original: https://upload.wikimedia.org/wikipedia/commons/f/f4/City_University_of_Seattle.jpg
+- Author: LittleT889
+- License: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+- Changes: Cropped to 4:3 and resized to 1200×900
+- Checked: 2026-12-04
+
+## antioch-university-map.webp, antioch-university-map-780.webp, antioch-university-map-480.webp
+- Subject: Antioch University, 900 Dayton St., Yellow Springs, OH, zoom 14 (39.8034658, -83.9085651; OSM/Photon)
+- Sizes: 960×720, 780×585, 480×360, WebP
+- Caption on page: “Yellow Springs, OH · Antioch University address; bachelor’s completion is also online”
+- Map data © OpenStreetMap contributors (ODbL)
+- Why a map: Yellow Springs photos on Wikimedia Commons show Antioch College, a separate institution, so none could be used without misleading readers.
+
+## cmu-park-library.webp
+- Subject: Charles V. Park Library at Central Michigan University, a brick building with a curved glass rotunda behind a lawn and walkway.
+- Source: https://commons.wikimedia.org/wiki/File:CMU_Park_Library.JPG
+- Original: https://upload.wikimedia.org/wikipedia/commons/2/23/CMU_Park_Library.JPG
+- Author: Cjh1452000
+- License: Public domain (released by the author), https://creativecommons.org/publicdomain/mark/1.0/
+- Changes: Cropped to 4:3 and resized to 1200×900
+- Checked: 2026-12-04
+
+## astate-library.webp
+- Subject: Trees and lawn on the Arkansas State University campus in Jonesboro, with the Dean B. Ellis Library tower in the background.
+- Source: https://commons.wikimedia.org/wiki/File:ASUJonesboro_(7).JPG
+- Original: https://upload.wikimedia.org/wikipedia/commons/b/b5/ASUJonesboro_%287%29.JPG
+- Author: Zereshk
+- License: CC BY 3.0, https://creativecommons.org/licenses/by/3.0/
+- Changes: Cropped to 4:3 and resized to 1200×900
+- Checked: 2026-12-04
+
+## hssu-campus.webp
+- Subject: A brick gate pillar with a Harris-Stowe State University sign in front of a tall brick campus building in St. Louis.
+- Source: https://commons.wikimedia.org/wiki/File:Harris-Stowe_State_University.jpg
+- Original: https://upload.wikimedia.org/wikipedia/commons/f/f2/Harris-Stowe_State_University.jpg
+- Author: LittleT889
+- License: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+- Changes: Cropped to 4:3 and resized to 1200×900
+- Checked: 2026-12-04
+
+## laurel-ridge-sign.webp
+- Subject: A dark stone sign reading Laurel Ridge Community College, Middletown Campus, Welcome to Laurel Ridge, with evergreen trees behind it.
+- Source: https://commons.wikimedia.org/wiki/File:Laurel_Ridge_Community_College_sign.jpg
+- Original: https://upload.wikimedia.org/wikipedia/commons/4/4a/Laurel_Ridge_Community_College_sign.jpg
+- Author: APK
+- License: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+- Changes: Cropped to 4:3 and resized to 1200×900
+- Checked: 2026-12-04
+
+## bpcc-admin.webp
+- Subject: A two-story cream-colored administration building with a flagpole and landscaped entrance on the Bossier Parish Community College campus.
+- Source: https://commons.wikimedia.org/wiki/File:Bossier_Parish_Community_College_Administration_Building_IMG_0382.JPG
+- Original: https://upload.wikimedia.org/wikipedia/commons/4/45/Bossier_Parish_Community_College_Administration_Building_IMG_0382.JPG
+- Author: Billy Hathorn
+- License: CC BY-SA 3.0, https://creativecommons.org/licenses/by-sa/3.0/
+- Changes: Cropped to 4:3 and resized to 1200×900
+- Checked: 2026-12-04
+
+## wilkes-community-college-map.webp, wilkes-community-college-map-780.webp, wilkes-community-college-map-480.webp
+- Subject: Wilkes Community College, 1328 South Collegiate Dr., Wilkesboro, NC, zoom 14 (36.1355152, -81.1830366; OSM/Photon)
+- Sizes: 960×720, 780×585, 480×360, WebP
+- Caption on page: “Wilkesboro, NC · Main campus”
+- Map data © OpenStreetMap contributors (ODbL)
+- Why a map: the only Wilkes Community College image on Wikimedia Commons is an 800×600 2005 concert photo from MerleFest, too small and not a campus view.
+
+## south-louisiana-community-college-map.webp, south-louisiana-community-college-map-780.webp, south-louisiana-community-college-map-480.webp
+- Subject: South Louisiana Community College, 1101 Bertrand Dr., Lafayette, LA, zoom 14 (30.2180404, -92.0523588; OSM/Photon)
+- Sizes: 960×720, 780×585, 480×360, WebP
+- Caption on page: “Lafayette, LA · Lafayette Campus”
+- Map data © OpenStreetMap contributors (ODbL)
+- Why a map: Wikimedia Commons has no South Louisiana Community College campus photos.
+
+## central-louisiana-technical-community-college-map.webp, central-louisiana-technical-community-college-map-780.webp, central-louisiana-technical-community-college-map-480.webp
+- Subject: Central Louisiana Technical Community College, 516 Murray St., Alexandria, LA, zoom 14 (31.3103019, -92.4465163; OSM/Photon)
+- Sizes: 960×720, 780×585, 480×360, WebP
+- Caption on page: “Alexandria, LA · Main campus”
+- Map data © OpenStreetMap contributors (ODbL)
+- Why a map: Wikimedia Commons has no Central Louisiana Technical Community College campus photos.

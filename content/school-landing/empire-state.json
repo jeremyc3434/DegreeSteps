@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 1,
+  "school": "Empire State University",
+  "shortName": "SUNY Empire",
+  "slug": "empire-state-university",
+  "officialUrl": "https://sunyempire.edu/admissions-and-aid/tuition-and-fees/undergraduate-tuition-and-fees.html",
+  "seoTitle": "SUNY Empire State University: transfer credit and tuition",
+  "description": "Empire State University (SUNY Empire) online and campus degrees: $295 per credit for NY residents, $353 online out-of-state, up to 94 transfer credits.",
+  "verdict": "A public university in the State University of New York (SUNY) system, based in Saratoga Springs, New York, known for individualized degrees and prior learning assessment. Undergraduate tuition is $295 per credit for New York residents and $353 per credit for online out-of-state students, and the catalog allows up to 94 credits of transfer and prior learning toward a bachelor’s degree.",
+  "primaryAction": {
+    "label": "Build my plan at this school",
+    "href": "/portal.html?school=Empire%20State%20University"
+  },
+  "actionNote": "Free to use. Empire State University decides how your credit applies.",
+  "checkedOn": "2026-12-04",
+  "campusPhoto": {
+    "src": "/images/schools/empire-state-saratoga-springs.webp",
+    "width": 1200,
+    "height": 900,
+    "campus": "Saratoga Springs, New York (SUNY Empire coordinating center area)",
+    "alt": "A low office building with dark glass and an “Empire State College” sign on West Avenue in Saratoga Springs, New York, under a blue sky.",
+    "credit": {
+      "title": "Empire State College, West Ave., Saratoga Springs NY (15132832702).jpg",
+      "author": "Peter from USA",
+      "authorUrl": "https://www.flickr.com/people/80340800@N05",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Empire_State_College,_West_Ave.,_Saratoga_Springs_NY_(15132832702).jpg",
+      "originalFile": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Empire_State_College%2C_West_Ave.%2C_Saratoga_Springs_NY_%2815132832702%29.jpg",
+      "changes": "Cropped to 4:3 and resized",
+      "checkedOn": "2026-12-04"
+    }
+  },
+  "sources": [
+    {
+      "id": "usdoe-dapip",
+      "title": "U.S. Department of Education DAPIP: institutional accreditation records",
+      "url": "https://ope.ed.gov/dapip/#/download-data-files",
+      "checkedOn": "2026-11-30"
+    },
+    {
+      "id": "esu-tuition",
+      "title": "Empire State University undergraduate tuition and fees",
+      "url": "https://sunyempire.edu/admissions-and-aid/tuition-and-fees/undergraduate-tuition-and-fees.html",
+      "checkedOn": "2026-12-04"
+    },
+    {
+      "id": "esu-catalog-earning",
+      "title": "SUNY Empire Undergraduate Catalog 2026–2027: earning an undergraduate degree",
+      "url": "https://catalog.sunyempire.edu/undergraduate/earning-undergraduate-degree/",
+      "checkedOn": "2026-12-01"
+    },
+    {
+      "id": "esu-sophia",
+      "title": "Sophia partner page: Sophia courses that transfer to SUNY Empire State University",
+      "url": "https://sunyempire.sophia.org/",
+      "checkedOn": "2026-11-23"
+    }
+  ],
+  "facts": [
+    {
+      "label": "Accreditation",
+      "value": "MSCHE",
+      "note": "Middle States Commission on Higher Education; reported active.",
+      "sourceIds": [
+        "usdoe-dapip"
+      ]
+    },
+    {
+      "label": "Tuition",
+      "value": "$295 per credit (NY residents)",
+      "note": "Part-time rate (1–11 credits per term); 12+ credits is $3,535 per term. Online out-of-state: $353 per credit, or $4,240 per term for 12+ credits. Military tuition grant brings tuition to $250 per credit for eligible students. Technology fee $194 per term.",
+      "sourceIds": [
+        "esu-tuition"
+      ]
+    },
+    {
+      "label": "Transfer credit cap",
+      "value": "Up to 94 credits",
+      "note": "“Students may include up to 94 credits of transfer and/or other prior learning (advanced standing).”",
+      "sourceIds": [
+        "esu-catalog-earning"
+      ]
+    },
+    {
+      "label": "Residency requirement",
+      "value": "At least 30 credits at Empire",
+      "note": "Bachelor’s degrees require 120–124 credits depending on the program, with at least 30 credits earned at Empire State University.",
+      "sourceIds": [
+        "esu-catalog-earning"
+      ]
+    }
+  ],
+  "paths": {
+    "intro": "SUNY Empire counts transfer credit and prior learning (advanced standing) together, up to 94 credits for a bachelor’s degree. Sophia publishes course matches for SUNY Empire. Empire State University decides each award.",
+    "sources": [
+      {
+        "name": "Sophia Learning",
+        "count": "49 Sophia courses on Sophia’s SUNY Empire partner page",
+        "cost": "$99 per month membership",
+        "condition": "Sophia, not Empire State University, publishes the matches; many are listed as electives. Confirm each course with the university.",
+        "href": "/credit-sources/sophia/",
+        "sourceIds": [
+          "esu-sophia"
+        ]
+      },
+      {
+        "name": "Individualized Credit for Prior Learning (iCPL)",
+        "count": "Prior learning assessed for credit; counts within the 94-credit transfer and advanced standing limit",
+        "condition": "Nonrefundable $700 iCPL fee charged when a request is accepted by the office of academic review.",
+        "sourceIds": [
+          "esu-tuition",
+          "esu-catalog-earning"
+        ]
+      }
+    ],
+    "notListed": ""
+  },
+  "pros": [
+    {
+      "text": "Up to 94 credits of transfer and prior learning toward a bachelor’s degree.",
+      "sourceIds": [
+        "esu-catalog-earning"
+      ]
+    },
+    {
+      "text": "$295 per credit for New York residents; military tuition grant brings eligible students to $250 per credit.",
+      "sourceIds": [
+        "esu-tuition"
+      ]
+    },
+    {
+      "text": "Structured and individualized degrees, so programs can be built around prior learning.",
+      "sourceIds": [
+        "esu-catalog-earning"
+      ]
+    }
+  ],
+  "cons": [
+    {
+      "text": "Online out-of-state tuition is $353 per credit.",
+      "sourceIds": [
+        "esu-tuition"
+      ]
+    },
+    {
+      "text": "Mandatory fees include a $194 technology fee per term and a one-time $315 portfolio fee.",
+      "sourceIds": [
+        "esu-tuition"
+      ]
+    },
+    {
+      "text": "The individualized credit for prior learning fee is $700.",
+      "sourceIds": [
+        "esu-tuition"
+      ]
+    }
+  ],
+  "bestFor": [
+    "New York residents who want a public university with a high transfer and prior learning limit.",
+    "Adults who want an individualized degree built around their experience."
+  ],
+  "notFor": [
+    "Students who want to finish with fewer than 30 credits at the university."
+  ],
+  "faq": [
+    {
+      "question": "How much is SUNY Empire tuition?",
+      "answer": "Empire State University lists undergraduate tuition of $295 per credit for New York State residents taking 1–11 credits ($3,535 per term for 12+ credits) and $353 per credit for online out-of-state residents. Eligible military students receive a $45-per-credit grant, for net tuition of $250 per credit."
+    },
+    {
+      "question": "How many credits can I transfer to Empire State University?",
+      "answer": "The 2026–2027 undergraduate catalog says students may include up to 94 credits of transfer and/or other prior learning (advanced standing). Bachelor’s degrees require 120–124 credits, with at least 30 credits earned at Empire State University."
+    },
+    {
+      "question": "Who accredits Empire State University?",
+      "answer": "The U.S. Department of Education’s DAPIP database reports Empire State University as accredited by the Middle States Commission on Higher Education (MSCHE)."
+    }
+  ],
+  "requestPlanHref": "/request-plan.html?school=Empire%20State%20University"
+}

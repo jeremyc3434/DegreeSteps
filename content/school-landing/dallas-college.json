@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "school": "Dallas College",
+  "shortName": "Dallas College",
+  "slug": "dallas-college",
+  "officialUrl": "https://www.dallascollege.edu/schools/business/management/",
+  "seoTitle": "Dallas College BAS in Management: online cost, transfer",
+  "description": "Dallas College’s online BAS in Management: $11,880 estimated total at Dallas County rates, built on an associate degree, last 30 hours competency-based.",
+  "verdict": "A public community college in Dallas, Texas, that now awards bachelor’s degrees, including a fully online Bachelor of Applied Science in Management built on a completed associate degree. Dallas College estimates the BASM costs $11,880 for 120 credit hours at Dallas County rates, and the last 30 hours are upper-division, competency-based courses in 8-week terms.",
+  "primaryAction": {
+    "label": "Build my plan at this school",
+    "href": "/portal.html?school=Dallas%20College"
+  },
+  "actionNote": "Free to use. Dallas College decides how your credit applies.",
+  "checkedOn": "2026-12-04",
+  "campusPhoto": {
+    "src": "/images/schools/dallas-college-richland-garland.webp",
+    "width": 1200,
+    "height": 900,
+    "campus": "Richland College Garland Campus, Garland, Texas",
+    "alt": "The curved glass entrance of the Richland College Garland Campus, now part of Dallas College, under a blue sky.",
+    "credit": {
+      "title": "Garland July 2015 25 (Richland College Garland Campus).jpg",
+      "author": "Michael Barera",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Michael_Barera",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Garland_July_2015_25_(Richland_College_Garland_Campus).jpg",
+      "originalFile": "https://upload.wikimedia.org/wikipedia/commons/9/90/Garland_July_2015_25_%28Richland_College_Garland_Campus%29.jpg",
+      "changes": "Cropped to 4:3 and resized",
+      "checkedOn": "2026-12-04"
+    }
+  },
+  "sources": [
+    {
+      "id": "usdoe-dapip",
+      "title": "U.S. Department of Education DAPIP: institutional accreditation records",
+      "url": "https://ope.ed.gov/dapip/#/download-data-files",
+      "checkedOn": "2026-11-30"
+    },
+    {
+      "id": "dc-basm",
+      "title": "Dallas College: Bachelor of Applied Science in Management (program structure, cost and competency-based courses)",
+      "url": "https://www.dallascollege.edu/schools/business/management/",
+      "checkedOn": "2026-12-04"
+    },
+    {
+      "id": "dc-bachelors",
+      "title": "Dallas College: bachelor’s degree programs and estimated tuition at Dallas County rates",
+      "url": "https://www.dallascollege.edu/classes-degrees/bachelors/",
+      "checkedOn": "2026-12-04"
+    },
+    {
+      "id": "dc-tuition",
+      "title": "Dallas College cost and tuition: per-credit rates by residency",
+      "url": "https://www.dallascollege.edu/paying-for-college/cost-tuition/",
+      "checkedOn": "2026-12-04"
+    },
+    {
+      "id": "dc-cpl",
+      "title": "Dallas College: Credit for Prior Learning",
+      "url": "https://www.dallascollege.edu/special-programs/prior-learning/",
+      "checkedOn": "2026-12-04"
+    },
+    {
+      "id": "dc-catalog-program",
+      "title": "Dallas College catalog: Bachelor of Applied Science in Management program page (residency requirement)",
+      "url": "https://catalog.dallascollege.edu/preview_program.php?catoid=5&poid=3791",
+      "checkedOn": "2026-12-04"
+    }
+  ],
+  "facts": [
+    {
+      "label": "Accreditation",
+      "value": "SACSCOC",
+      "note": "Southern Association of Colleges and Schools Commission on Colleges; reported active.",
+      "sourceIds": [
+        "usdoe-dapip"
+      ]
+    },
+    {
+      "label": "Study format",
+      "value": "Fully online BAS in Management",
+      "note": "Built on a completed associate degree (AAS, AA or AS). The last 30 hours are upper-division, competency-based courses taken in order. The competency-based portion uses 8-week terms, with a flat rate per term covering two courses.",
+      "sourceIds": [
+        "dc-basm",
+        "dc-bachelors"
+      ]
+    },
+    {
+      "label": "Estimated tuition",
+      "value": "$11,880 for 120 credit hours",
+      "note": "Dallas College’s estimated total for the BASM at Dallas County rates; “or less if you already hold an associate degree.” Per-credit rates: $99 Dallas County, $169 out-of-county, $250 out-of-state.",
+      "sourceIds": [
+        "dc-basm",
+        "dc-tuition"
+      ]
+    },
+    {
+      "label": "Residency requirement",
+      "value": "At least 25% of credits through Dallas College",
+      "note": "The catalog says students must complete at least 25% of the credit hours required for graduation through instruction by Dallas College, not including credit-by-exam courses.",
+      "sourceIds": [
+        "dc-catalog-program"
+      ]
+    },
+    {
+      "label": "Transfer credit (derived)",
+      "value": "Up to 90 of 120 credits",
+      "note": "Derived: 120 credits minus the 25% (30-credit) residency requirement. The BASM counts 60 credit hours from a completed associate degree toward the 120.",
+      "sourceIds": [
+        "dc-catalog-program",
+        "dc-basm"
+      ]
+    }
+  ],
+  "paths": {
+    "intro": "The BASM is designed as a pathway from an associate degree. Dallas College also offers Credit for Prior Learning. Dallas College decides each award.",
+    "sources": [
+      {
+        "name": "Completed associate degree (AAS, AA or AS)",
+        "count": "60 credit hours of the 120-hour BASM",
+        "condition": "Dallas College says it offers pathways from any AAS, AA or AS, and associate degree holders can finish in about two years or less.",
+        "sourceIds": [
+          "dc-basm"
+        ]
+      },
+      {
+        "name": "Credit for Prior Learning (portfolio)",
+        "count": "Credit for knowledge and skills from work experience, training, certifications or military service",
+        "condition": "Assessed through Dallas College’s Credit for Prior Learning process. Credit-by-exam courses don’t count toward the 25% residency requirement.",
+        "sourceIds": [
+          "dc-basm",
+          "dc-cpl"
+        ]
+      }
+    ],
+    "notListed": "Dallas College lists four bachelor’s degrees: BAS in Management, BAS in Early Childhood Education and Teaching, RN-BSN, and BAT in Software Development. This page focuses on the BAS in Management."
+  },
+  "pros": [
+    {
+      "text": "Dallas College estimates the BASM at $11,880 for 120 credit hours at Dallas County rates.",
+      "sourceIds": [
+        "dc-basm"
+      ]
+    },
+    {
+      "text": "Associate degree holders bring in 60 of the 120 credit hours.",
+      "sourceIds": [
+        "dc-basm"
+      ]
+    },
+    {
+      "text": "The last 30 hours are competency-based, so students can move at their own pace; extra courses in a term can be added at no extra cost if requested before week 5.",
+      "sourceIds": [
+        "dc-basm"
+      ]
+    }
+  ],
+  "cons": [
+    {
+      "text": "The $11,880 estimate is at Dallas County rates; out-of-county ($169 per credit) and out-of-state ($250 per credit) rates are higher.",
+      "sourceIds": [
+        "dc-tuition"
+      ]
+    },
+    {
+      "text": "At least 25% of required credits must be completed through Dallas College instruction.",
+      "sourceIds": [
+        "dc-catalog-program"
+      ]
+    },
+    {
+      "text": "The bachelor’s core doesn’t start until the associate degree is complete; students without one take about four years.",
+      "sourceIds": [
+        "dc-basm"
+      ]
+    }
+  ],
+  "bestFor": [
+    "Students who already hold an associate degree and want a low-cost online bachelor’s in management.",
+    "Texas students who qualify for Dallas County tuition rates."
+  ],
+  "notFor": [
+    "Students who want a traditional semester-paced, instructor-led upper-division curriculum.",
+    "Out-of-state students, who pay $250 per credit instead of the $99 Dallas County rate."
+  ],
+  "faq": [
+    {
+      "question": "How much does the Dallas College BAS in Management cost?",
+      "answer": "Dallas College lists an affordable tuition of $11,880 for 120 hours, or less if you already hold an associate degree, at Dallas County rates. Published per-credit rates are $99 for Dallas County residents, $169 for out-of-county residents and $250 for out-of-state residents."
+    },
+    {
+      "question": "Can I transfer an associate degree into the Dallas College BAS in Management?",
+      "answer": "Yes. The BASM is structured as 60 credit hours from a completed associate degree, 30 credit hours of bachelor’s-level core and business preparation, and 30 credit hours of upper-division competency-based management coursework. Dallas College says it offers pathways from any AAS, AA or AS."
+    },
+    {
+      "question": "How many credits must be taken at Dallas College?",
+      "answer": "The Dallas College catalog requires students to complete at least 25% of the credit hours required for graduation through instruction by Dallas College, not including credit-by-exam courses. For a 120-credit degree, that is 30 credits, so up to 90 credits could come from outside (derived)."
+    }
+  ],
+  "requestPlanHref": "/request-plan.html?school=Dallas%20College"
+}

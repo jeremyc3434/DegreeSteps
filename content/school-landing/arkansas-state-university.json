@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "school": "Arkansas State University",
+  "shortName": "A-State",
+  "slug": "arkansas-state-university",
+  "officialUrl": "https://degree.astate.edu/",
+  "seoTitle": "Arkansas State University Online: tuition and transfer",
+  "description": "A-State Online: $302 per credit hour with fees included for U.S. residents, and up to 90 transfer hours toward a 120-hour bachelor’s degree.",
+  "verdict": "A public university in Jonesboro, Arkansas, offering bachelor’s degrees on campus and through A-State Online. Online undergraduate programs charge $302 per credit hour with all fees included, the same for all U.S. residents, and online bachelor’s students can transfer up to 90 eligible credit hours.",
+  "primaryAction": {
+    "label": "Build my plan at this school",
+    "href": "/portal.html?school=Arkansas%20State%20University"
+  },
+  "actionNote": "Free to use. A-State decides how your credit applies.",
+  "checkedOn": "2026-12-04",
+  "campusPhoto": {
+    "src": "/images/schools/astate-library.webp",
+    "width": 1200,
+    "height": 900,
+    "campus": "Dean B. Ellis Library, Jonesboro campus",
+    "alt": "Trees and lawn on the Arkansas State University campus in Jonesboro, with the Dean B. Ellis Library tower in the background.",
+    "credit": {
+      "title": "ASUJonesboro (7).JPG",
+      "author": "Zereshk",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:ASUJonesboro_(7).JPG",
+      "originalFile": "https://upload.wikimedia.org/wikipedia/commons/b/b5/ASUJonesboro_%287%29.JPG",
+      "changes": "Cropped to 4:3 and resized",
+      "checkedOn": "2026-12-04"
+    }
+  },
+  "sources": [
+    {
+      "id": "usdoe-dapip",
+      "title": "U.S. Department of Education DAPIP: institutional accreditation records",
+      "url": "https://ope.ed.gov/dapip/#/download-data-files",
+      "checkedOn": "2026-12-04"
+    },
+    {
+      "id": "astate-online",
+      "title": "A-State Online: Bachelor of General Studies (tuition and transfer credit)",
+      "url": "https://degree.astate.edu/online-programs/undergraduate/general-studies/bachelor/",
+      "checkedOn": "2026-12-04"
+    },
+    {
+      "id": "astate-tuition",
+      "title": "Arkansas State University: undergraduate tuition and fees",
+      "url": "https://www.astate.edu/admissions-and-aid/tuition-and-fees/undergraduate-students.html",
+      "checkedOn": "2026-12-04"
+    },
+    {
+      "id": "astate-regs",
+      "title": "Arkansas State University 2026–2027 Undergraduate Bulletin: academic regulations (residency requirements)",
+      "url": "https://catalog.astate.edu/content.php?catoid=14&navoid=405",
+      "checkedOn": "2026-12-04"
+    }
+  ],
+  "facts": [
+    {
+      "label": "Accreditation",
+      "value": "HLC",
+      "note": "Higher Learning Commission; reported active.",
+      "sourceIds": [
+        "usdoe-dapip"
+      ]
+    },
+    {
+      "label": "Tuition",
+      "value": "$302 per credit hour (A-State Online)",
+      "note": "All fees included; same rate for all U.S. residents ($906 per course). On-campus tuition is $337 per credit hour in state and $626 out of state, plus fees.",
+      "sourceIds": [
+        "astate-online",
+        "astate-tuition"
+      ]
+    },
+    {
+      "label": "Transfer credit cap",
+      "value": "Up to 90 credit hours",
+      "note": "For online bachelor’s programs of 120 credit hours. A-State evaluates transfer credit during admission.",
+      "sourceIds": [
+        "astate-online"
+      ]
+    },
+    {
+      "label": "Residency requirement",
+      "value": "Half of the last 50% of hours through A-State",
+      "note": "Bachelor’s candidates must complete half of the last 50% of semester hours through A-State, which is 30 hours of a 120-hour degree.",
+      "sourceIds": [
+        "astate-regs"
+      ]
+    }
+  ],
+  "pros": [
+    {
+      "text": "One all-inclusive online rate for every U.S. resident.",
+      "sourceIds": [
+        "astate-online"
+      ]
+    },
+    {
+      "text": "Up to 90 transfer hours toward an online bachelor’s degree.",
+      "sourceIds": [
+        "astate-online"
+      ]
+    }
+  ],
+  "cons": [
+    {
+      "text": "Residency hours must come in the second half of the degree.",
+      "sourceIds": [
+        "astate-regs"
+      ]
+    },
+    {
+      "text": "On-campus out-of-state tuition is much higher than the online rate.",
+      "sourceIds": [
+        "astate-tuition"
+      ]
+    }
+  ],
+  "bestFor": [
+    "Adults anywhere in the U.S. who want a low, flat online rate and have a lot of transfer credit."
+  ],
+  "notFor": [
+    "Students who want a program A-State does not offer online."
+  ],
+  "faq": [
+    {
+      "question": "How much is Arkansas State University online tuition?",
+      "answer": "A-State Online lists $302 per credit hour for its online undergraduate programs, with all fees included and the same rate for all U.S. residents. On campus, tuition is $337 per credit hour in state and $626 out of state, plus fees."
+    },
+    {
+      "question": "How many credits can I transfer to Arkansas State University?",
+      "answer": "A-State Online accepts up to 90 eligible credit hours toward its 120-hour online bachelor’s degrees. The bulletin requires half of the last 50% of semester hours to be completed through A-State."
+    },
+    {
+      "question": "Is Arkansas State University accredited?",
+      "answer": "Yes. Arkansas State University is institutionally accredited by the Higher Learning Commission (HLC)."
+    }
+  ],
+  "requestPlanHref": "/request-plan.html?school=Arkansas%20State%20University"
+}
