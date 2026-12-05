@@ -209,3 +209,26 @@ Static map images used in the header-photo slot when a school landing has no `ca
 - License: Public domain (work of a U.S. federal employee), https://creativecommons.org/publicdomain/mark/1.0/
 - Changes: Cropped to 4:3 and resized to 1200×900
 - Checked: 2026-12-04
+
+## tstc-waco-connally.webp
+- Subject: John B. Connally Technology Center, Texas State Technical College, Waco, Texas (January 2018)
+- Source: https://commons.wikimedia.org/wiki/File:Connally_Technology_Center_TSTC_Waco.jpg
+- Original: https://upload.wikimedia.org/wikipedia/commons/9/9a/Connally_Technology_Center_TSTC_Waco.jpg
+- Author: Larry D. Moore
+- License: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+- Changes: Cropped from 16:9 to 4:3 and resized to 1200×900
+- Checked: 2026-12-04
+
+## herzing-university-map.webp, herzing-university-map-780.webp, herzing-university-map-480.webp
+- Subject: Downtown Milwaukee, Wisconsin, zoom 14, pin at Herzing University’s administrative offices, 275 W. Wisconsin Ave. (43.0383236, -87.9121189; OSM/Photon)
+- Sizes: 960×720, 780×585, 480×360, WebP
+- Caption on page: “Milwaukee, WI · Administrative offices; programs are also online”
+- Map data © OpenStreetMap contributors (ODbL)
+- Why a map: the only Herzing University file on Wikimedia Commons is a 400×400 logo; no campus photo was found.
+
+## devry-university-map.webp, devry-university-map-780.webp, devry-university-map-480.webp
+- Subject: Lisle, Illinois, zoom 14, pin at DeVry University’s home office, 4225 Naperville Rd. (41.8098545, -88.1166592; OSM/Photon, street-level)
+- Sizes: 960×720, 780×585, 480×360, WebP
+- Caption on page: “Lisle, IL · Home office and online administration”
+- Map data © OpenStreetMap contributors (ODbL)
+- Why a map: Commons photos of DeVry show a 2010 Pittsburgh campus and a Brazil affiliate; neither represents the current U.S. university.
