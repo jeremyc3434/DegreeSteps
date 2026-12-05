@@ -318,3 +318,30 @@ Static map images used in the header-photo slot when a school landing has no `ca
 - License: Public domain (released by the author), https://creativecommons.org/publicdomain/mark/1.0/
 - Changes: Cropped to 4:3 and resized to 1200×900
 - Checked: 2026-12-04
+
+## astate-library.webp
+- Subject: Trees and lawn on the Arkansas State University campus in Jonesboro, with the Dean B. Ellis Library tower in the background.
+- Source: https://commons.wikimedia.org/wiki/File:ASUJonesboro_(7).JPG
+- Original: https://upload.wikimedia.org/wikipedia/commons/b/b5/ASUJonesboro_%287%29.JPG
+- Author: Zereshk
+- License: CC BY 3.0, https://creativecommons.org/licenses/by/3.0/
+- Changes: Cropped to 4:3 and resized to 1200×900
+- Checked: 2026-12-04
+
+## hssu-campus.webp
+- Subject: A brick gate pillar with a Harris-Stowe State University sign in front of a tall brick campus building in St. Louis.
+- Source: https://commons.wikimedia.org/wiki/File:Harris-Stowe_State_University.jpg
+- Original: https://upload.wikimedia.org/wikipedia/commons/f/f2/Harris-Stowe_State_University.jpg
+- Author: LittleT889
+- License: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+- Changes: Cropped to 4:3 and resized to 1200×900
+- Checked: 2026-12-04
+
+## laurel-ridge-sign.webp
+- Subject: A dark stone sign reading Laurel Ridge Community College, Middletown Campus, Welcome to Laurel Ridge, with evergreen trees behind it.
+- Source: https://commons.wikimedia.org/wiki/File:Laurel_Ridge_Community_College_sign.jpg
+- Original: https://upload.wikimedia.org/wikipedia/commons/4/4a/Laurel_Ridge_Community_College_sign.jpg
+- Author: APK
+- License: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+- Changes: Cropped to 4:3 and resized to 1200×900
+- Checked: 2026-12-04
