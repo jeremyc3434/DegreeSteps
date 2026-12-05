@@ -183,10 +183,13 @@ await cp(resolve(root,'drizzle'),resolve(output,'drizzle'),{recursive:true});
 // embedding the entire public website in every Worker module.
 const cloudflareOutput=resolve(root,'outputs/cloudflare');
 await rm(cloudflareOutput,{recursive:true,force:true});await mkdir(cloudflareOutput,{recursive:true});
-// The route is already the lookup key; duplicating it in every asset grows the
-// native Worker with the public catalog even though delivery only uses the key.
-const nativeAssets=Object.fromEntries(Object.entries(assets).map(([path,asset])=>[path,{type:asset.type,etag:asset.etag,external:true}]));
-const nativeSource=core+nativeOwnerLoader+nativeLearningLoader+nativeStarterLoader+'const assets='+JSON.stringify(nativeAssets)+';\n'+handler;
+// Encode each route as a tuple so the native source does not repeat property
+// names or the external flag for every public asset. Restore the same lookup
+// objects once at module initialization for the shared request handler.
+const nativeAssets=Object.entries(assets).map(([path,{type,etag}])=>[path,type,etag]);
+const nativeManifest='const assets=Object.fromEntries('+JSON.stringify(nativeAssets)+
+  '.map(([path,type,etag])=>[path,{type,etag,external:true}]));\n';
+const nativeSource=core+nativeOwnerLoader+nativeLearningLoader+nativeStarterLoader+nativeManifest+handler;
 await mkdir(resolve(cloudflareOutput,'runtime'),{recursive:true});
 await writeFile(resolve(cloudflareOutput,'runtime/worker.mjs'),nativeSource);
 await writeFile(resolve(cloudflareOutput,'runtime/owner-business.mjs'),businessESM);
