@@ -30,6 +30,15 @@ test('events aggregate by UTC day, action, coarse page category and known public
  assert.deepEqual(Object.keys(rows[0]),['day','event','context','plan_id','detail','count']);assert(f.DB.prepared.every(sql=>!sql.includes('portal_')&&!sql.includes('template_requests')&&!sql.includes('college_interest')));
 });
 
+test('homeschool growth counts are accepted with no cohort-specific plan or event details',async t=>{
+ const f=fixture(t);
+ for(const event of ['landing_view','finder_used','plan_started','plan_built'])assert.equal((await send(f,{event,context:'homeschool'})).status,204);
+ for(const attempt of [{event:'plan_built',planId:plan},{event:'provider_click',provider:'Sophia'},{event:'course_saved'}])assert.equal((await send(f,{...attempt,context:'homeschool'})).status,400);
+ assert.equal(count(f),4);
+ assert(f.sqlite.prepare("SELECT * FROM growth_daily_counts WHERE context='homeschool'").all().every(row=>row.plan_id===''&&row.detail===''));
+ assert.throws(()=>f.sqlite.prepare('INSERT INTO growth_daily_counts(day,event,context,plan_id) VALUES(?,?,?,?)').run('2026-11-20','plan_built','homeschool',plan),/CHECK/);
+});
+
 test('cross-origin requests, unsupported fields and oversized or untyped payloads cannot store visitor data',async t=>{
  const f=fixture(t);
  for(const [body,headers,status]of[
@@ -150,5 +159,26 @@ test('migration 0020 keeps every existing counter and only adds the quiz event t
   assert.deepEqual(db.prepare('SELECT * FROM growth_daily_counts ORDER BY day,event').all(),before,'every existing counter is kept exactly');
   insert.run('2026-11-26','guided_quiz_started','workspace','','',1);
   assert.throws(()=>insert.run('2026-11-26','not_an_event','workspace','','',1),/CHECK/,'the allowed list still rejects anything else');
+ }finally{db.close();}
+});
+
+test('migration 0027 preserves prior context and detail counts',async()=>{
+ const {DatabaseSync}=await import('node:sqlite');
+ const journal=JSON.parse(readFileSync(new URL('../drizzle/meta/_journal.json',import.meta.url),'utf8')).entries;
+ const index=journal.findIndex(entry=>entry.tag==='0027_homeschool_growth_context');assert(index>0);
+ const db=new DatabaseSync(':memory:');
+ const migrate=entry=>db.exec(readFileSync(new URL('../drizzle/'+entry.tag+'.sql',import.meta.url),'utf8'));
+ try{
+  db.exec('PRAGMA foreign_keys=ON');
+  journal.slice(0,index).forEach(migrate);
+  const insert=db.prepare('INSERT INTO growth_daily_counts(day,event,context,plan_id,detail,count) VALUES(?,?,?,?,?,?)');
+  insert.run('2026-12-03','provider_click','degree-plan',plan,'Sophia',3);
+  insert.run('2026-12-04','alert_unsubscribed','email',plan,'one-click',2);
+  assert.throws(()=>insert.run('2026-12-04','finder_used','homeschool','','',1),/CHECK/);
+  const before=db.prepare('SELECT * FROM growth_daily_counts ORDER BY day,event').all();
+  migrate(journal[index]);
+  assert.deepEqual(db.prepare('SELECT * FROM growth_daily_counts ORDER BY day,event').all(),before);
+  insert.run('2026-12-05','finder_used','homeschool','','',1);
+  assert.throws(()=>insert.run('2026-12-05','course_saved','homeschool','','',1),/CHECK/);
  }finally{db.close();}
 });

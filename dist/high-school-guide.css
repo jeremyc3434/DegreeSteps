@@ -1,4 +1,4 @@
-/* /high-school/dual-enrollment/ — Rise: light canvas, one orange accent, navy example card. */
+/* Shared styles for the high school and homeschool guides. */
 body.public-page .hs-hero { padding-top:44px; padding-bottom:12px; }
 body.public-page .hs-actions { display:flex; flex-wrap:wrap; align-items:center; gap:14px 20px; margin-top:26px; }
 body.public-page .hs-actions span { color:var(--public-muted); font-size:.9375rem; }
@@ -57,4 +57,31 @@ body.public-page .hs-links li { line-height:1.6; }
 }
 @media (max-width:640px) {
   body.public-page .hs-table caption { display:block; width:100%; }
+}
+
+body.public-page .hs-guide-source {
+  max-width: 78ch;
+  margin-top: 20px;
+  color: var(--public-muted);
+  line-height: 1.65;
+}
+body.public-page .hs-course-compare dd {
+  font-size: 1.375rem;
+}
+body.public-page .hs-guide-checklist {
+  max-width: 78ch;
+  padding: 18px 24px;
+  border: 1px solid var(--tok-border, #d9e1ec);
+  border-radius: 12px;
+  background: #fff;
+}
+body.public-page .hs-guide-checklist ul {
+  margin: 0;
+  padding-left: 1.2em;
+}
+body.public-page .hs-guide-checklist li + li {
+  margin-top: 12px;
+}
+body.public-page .hs-guide-checklist p {
+  margin: 12px 0 0;
 }

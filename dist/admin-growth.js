@@ -7,6 +7,7 @@
   const format=value=>number(value).toLocaleString('en-US');
   const FUNNEL=[['landing_view','Landing (public page views)'],['plan_previewed','Plan previewed'],['plan_built','Plan built (worksheet opened from a plan)'],['account_plan_saved','Plan saved to account']];
   const TOOLS=[['finder_used','Plan finder used'],['guided_quiz_started','Help me choose quiz opened'],['guided_started','Guided planner started'],['guided_results','Guided planner showed results'],['credits_worth_used','Credits-worth ranking computed'],['transfer_page_view','Transfer course pages viewed']];
+  const HOMESCHOOL=[['landing_view','Homeschool guide page views'],['finder_used','Planner opens from homeschool links'],['plan_built','Plans built from homeschool planner entries']];
   const PROVIDERS=['Sophia','Study.com','StraighterLine','Saylor','CLEP','DSST','Christian Leaders Institute','other'];
   const EMAILS=[['open','Opened in an email app'],['copy','Copied']];
   // Opt-in features (off by default). The table appears only once either has been used in the last 28 days.
@@ -17,13 +18,14 @@
   function summarize(data,windows=[7,28]){
     if(!data||!Array.isArray(data.rows)||!DAY.test(data.period?.end||''))throw Error('The growth report could not be read.');
     return windows.map(days=>{
-      const start=shift(data.period.end,days-1),events=new Map(),details=new Map();
+      const start=shift(data.period.end,days-1),events=new Map(),details=new Map(),homeschool=new Map();
       for(const row of data.rows){
         if(!row||typeof row.event!=='string'||!DAY.test(row.day||'')||row.day<start||row.day>data.period.end)continue;
         const count=number(row.count);events.set(row.event,(events.get(row.event)||0)+count);
         if(row.detail)details.set(row.event+'|'+row.detail,(details.get(row.event+'|'+row.detail)||0)+count);
+        if(row.context==='homeschool')homeschool.set(row.event,(homeschool.get(row.event)||0)+count);
       }
-      return{days,start,end:data.period.end,event:name=>events.get(name)||0,detail:(name,value)=>details.get(name+'|'+value)||0};
+      return{days,start,end:data.period.end,event:name=>events.get(name)||0,detail:(name,value)=>details.get(name+'|'+value)||0,homeschool:name=>homeschool.get(name)||0};
     });
   }
   /** Step-to-step ratio of event counts, as a whole percent. These are counts of actions, not unique people. */
@@ -41,6 +43,7 @@
       '<dl class="admin-growth-visits"><div><dt>Visits, last 7 days</dt><dd>'+format(week.event('landing_view'))+'</dd></div><div><dt>Visits, last 28 days</dt><dd>'+format(month.event('landing_view'))+'</dd></div></dl>'+
       table('Funnel: each step as a share of the step before',['Step','7 days','% of prev.','28 days','% of prev.'],funnel)+
       table('Tool use',head,TOOLS.map(([name,label])=>counts(label,window=>window.event(name))))+
+      table('Homeschool dual enrollment',head,HOMESCHOOL.map(([name,label])=>counts(label,window=>window.homeschool(name))))+
       table('Course provider link clicks',head,[...PROVIDERS.map(provider=>counts(provider==='other'?'Other providers':provider,window=>window.detail('provider_click',provider))),counts('All providers',window=>window.event('provider_click'))])+
       table('Emails to schools',head,EMAILS.map(([action,label])=>counts(label,window=>window.detail('school_email',action))))+
       (REQUESTS.some(([name])=>month.event(name)>0)?table('Requests from students',head,REQUESTS.map(([name,label])=>counts(label,window=>window.event(name)))):'')+

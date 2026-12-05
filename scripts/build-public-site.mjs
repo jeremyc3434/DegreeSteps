@@ -20,11 +20,15 @@ import {renderRankingsPage,renderRankingsMethodology,rankingsPageSchema,rankings
 import {pageOverride,brandTitle,clampDescription,pickTitle,pickDescription} from './seo-copy.mjs';
 import {renderDoctoralProgram,renderDoctoralHub,doctoralPath} from './doctoral-pages.mjs';
 import {renderHighSchoolGuide,highSchoolGuideSchema} from './high-school-guide.mjs';
+import {homeschoolGuide,homeschoolPath} from './homeschool-guide.mjs';
+import {renderHomeschoolStateGuide} from './homeschool-state-guides.mjs';
+import {homeschoolWorksheetPage} from './homeschool-worksheet.mjs';
 // Partner settings affect only how outbound provider links are rendered, never which plans or courses appear.
 const Outbound=createRequire(import.meta.url)('../dist/outbound.js');
 
 const root = resolve(import.meta.dirname, '..'), dist = resolve(root, 'dist');
 const highSchoolGuide=JSON.parse(await readFile(resolve(root,'content/high-school-dual-enrollment.json'),'utf8'));
+const homeschoolStates=JSON.parse(await readFile(resolve(root,'content/homeschool-state-guides.json'),'utf8'));
 const collegeRankings=JSON.parse(await readFile(resolve(root,'dist/data/college-rankings.json'),'utf8'));
 const doctoralPrograms=JSON.parse(await readFile(resolve(root,'dist/data/doctoral-programs.json'),'utf8'));
 const accreditationGate=JSON.parse(await readFile(resolve(root,'dist/data/accreditation-gate.json'),'utf8'));
@@ -104,7 +108,7 @@ function footer() {
 function breadcrumb(items) {
   return '<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li>'+items.map((item,i) => '<li>'+(i === items.length - 1 ? '<span aria-current="page">'+esc(item.name)+'</span>' : '<a href="'+esc(item.path)+'">'+esc(item.name)+'</a>')+'</li>').join('')+'</ol></nav>';
 }
-function layout({path,title,seoTitle,description,body,section='',crumbs=[],schema=[],date,kind='website'}) {
+function layout({path,title,seoTitle,description,body,section='',crumbs=[],schema=[],date,kind='website',styles,scripts}) {
   const seoOverride=pageOverride(path);
   if(seoOverride?.title)seoTitle=brandTitle(seoOverride.title);
   if(seoOverride?.description)description=seoOverride.description;
@@ -123,10 +127,11 @@ function layout({path,title,seoTitle,description,body,section='',crumbs=[],schem
   const courseListAssets=/^\/transfer\/[^/]+\/[^/]+\/$/.test(path)?'<link rel="stylesheet" href="/my-courses.css"><script src="/my-courses.js" defer></script>':'';
   const libraryAssets=path==='/degree-plans/'?'<script src="/plan-library.js" defer></script>':path==='/plan-review/'?'<link rel="stylesheet" href="/leads.css">':'';
   const researchAssets=(path.startsWith('/research/')?'<link rel="stylesheet" href="/research.css">':'')+(path.startsWith('/doctorates/')?'<link rel="stylesheet" href="/doctorates.css">':'');
-  const growthContext=path==='/'?'home':path.startsWith('/transfer/')?'transfer':path.startsWith('/degree-plans/')?'degree-plan':path.startsWith('/credit-sources/')?'provider':path.startsWith('/schools/')?'school':kind==='article'?'article':'home';
+  const pageAssets=(styles?'<link rel="stylesheet" href="'+esc(styles)+'">':'')+(scripts?'<script src="'+esc(scripts)+'" defer></script>':'');
+  const growthContext=path.startsWith(homeschoolPath)?'homeschool':path==='/'?'home':path.startsWith('/transfer/')?'transfer':path.startsWith('/degree-plans/')?'degree-plan':path.startsWith('/credit-sources/')?'provider':path.startsWith('/schools/')?'school':kind==='article'?'article':'home';
   const structured = [...schema];
   if (crumbs.length) structured.push({'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{name:'Home',item:origin+'/'},...crumbs.map(c=>({name:c.name,item:origin+c.path}))].map((c,i)=>({'@type':'ListItem',position:i+1,...c}))});
-  return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff"><title>'+(seoTitle?esc(seoTitle):esc(title)+' | DegreeSteps')+'</title><meta name="description" content="'+esc(description)+'"><link rel="canonical" href="'+esc(canonical)+'"><meta property="og:type" content="'+kind+'"><meta property="og:site_name" content="DegreeSteps"><meta property="og:title" content="'+esc(title)+'"><meta property="og:description" content="'+esc(description)+'"><meta property="og:url" content="'+esc(canonical)+'"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="'+esc(title)+'"><meta name="twitter:description" content="'+esc(description)+'">'+socialImage+'<link rel="stylesheet" href="/site.css">'+(path==='/'?'<link rel="stylesheet" href="/home.css"><script src="/home-steps.js" defer></script>':'')+'<script src="/growth-metrics.js" defer></script>'+costAssets+previewAssets+landingAssets+libraryAssets+courseListAssets+estimateAssets+researchAssets+'<link rel="stylesheet" href="/brand.css"><link rel="stylesheet" href="/experience.css"><link rel="stylesheet" href="/public-design.css"><link rel="stylesheet" href="/student-resources.css">'+(path.startsWith('/high-school/')?'<link rel="stylesheet" href="/high-school-guide.css">':'')+rankingAssets+'<script src="/site.js" defer></script><script src="/step-trail.js" defer></script>'+structured.map(value=>'<script type="application/ld+json">'+json(value)+'</script>').join('')+'</head><body data-growth-context="'+growthContext+'" class="ds-experience ds-public-page public-page'+(path==='/'?' home-public':'')+'"><a class="site-skip" href="#main">Skip to content</a>'+header(section,path)+'<main id="main"'+(path==='/'?' class="home-page"':path==='/compare/'?' class="cost-page"':'')+(path.startsWith('/schools/')?' data-no-step-trail':'')+'>'+(crumbs.length?'<div class="site-container">'+breadcrumb(crumbs)+'</div>':'')+body+'</main>'+footer()+'</body></html>';
+  return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff"><title>'+(seoTitle?esc(seoTitle):esc(title)+' | DegreeSteps')+'</title><meta name="description" content="'+esc(description)+'"><link rel="canonical" href="'+esc(canonical)+'"><meta property="og:type" content="'+kind+'"><meta property="og:site_name" content="DegreeSteps"><meta property="og:title" content="'+esc(title)+'"><meta property="og:description" content="'+esc(description)+'"><meta property="og:url" content="'+esc(canonical)+'"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="'+esc(title)+'"><meta name="twitter:description" content="'+esc(description)+'">'+socialImage+'<link rel="stylesheet" href="/site.css">'+(path==='/'?'<link rel="stylesheet" href="/home.css"><script src="/home-steps.js" defer></script>':'')+'<script src="/growth-metrics.js" defer></script>'+costAssets+previewAssets+landingAssets+libraryAssets+courseListAssets+estimateAssets+researchAssets+'<link rel="stylesheet" href="/brand.css"><link rel="stylesheet" href="/experience.css"><link rel="stylesheet" href="/public-design.css"><link rel="stylesheet" href="/student-resources.css">'+(path.startsWith('/high-school/')?'<link rel="stylesheet" href="/high-school-guide.css">':'')+pageAssets+rankingAssets+'<script src="/site.js" defer></script><script src="/step-trail.js" defer></script>'+structured.map(value=>'<script type="application/ld+json">'+json(value)+'</script>').join('')+'</head><body data-growth-context="'+growthContext+'" class="ds-experience ds-public-page public-page'+(path==='/'?' home-public':'')+'"><a class="site-skip" href="#main">Skip to content</a>'+header(section,path)+'<main id="main"'+(path==='/'?' class="home-page"':path==='/compare/'?' class="cost-page"':'')+(path.startsWith('/schools/')?' data-no-step-trail':'')+'>'+(crumbs.length?'<div class="site-container">'+breadcrumb(crumbs)+'</div>':'')+body+'</main>'+footer()+'</body></html>';
 }
 async function page(options) {
   const file = options.path === '/' ? 'index.html' : options.path.slice(1)+'index.html';
@@ -145,6 +150,16 @@ for(const view of [
 await page({path:'/rankings/methodology/',title:'How DegreeSteps ranks college opportunities',description:'See the sources, scoring weights, unknown-data rules, campus and athletics tie-breakers, and military criteria behind DegreeSteps college rankings.',date:collegeRankings.asOf,section:'rankings',crumbs:[{name:'College rankings',path:'/rankings/'},{name:'How we rank',path:'/rankings/methodology/'}],body:renderRankingsMethodology({data:collegeRankings})});
 const gateByUnit=new Map(accreditationGate.schools.map(x=>[x.unitId,x]));
 await page({path:highSchoolGuide.path,title:highSchoolGuide.title,seoTitle:highSchoolGuide.seoTitle,description:highSchoolGuide.description,date:highSchoolGuide.reviewedOn,section:'resources',kind:'article',crumbs:[{name:'Student guides',path:'/guides/'},{name:'Dual enrollment in high school',path:highSchoolGuide.path}],body:renderHighSchoolGuide(highSchoolGuide),schema:highSchoolGuideSchema(highSchoolGuide,origin)});
+const homeschoolPages = [
+  homeschoolGuide,
+  homeschoolWorksheetPage,
+  ...homeschoolStates.map(state => ({...state,body:renderHomeschoolStateGuide(state)}))
+];
+for (const guide of homeschoolPages) {
+  const crumbs = [{name:'Student guides',path:'/guides/'},{name:homeschoolGuide.title,path:homeschoolPath}];
+  if (guide.path!==homeschoolPath) crumbs.push({name:guide.breadcrumbTitle || guide.title,path:guide.path});
+  await page({...guide,date:guide.reviewedOn,section:'resources',kind:'article',crumbs,schema:highSchoolGuideSchema(guide,origin)});
+}
 await page({path:'/doctorates/',title:'Fast, affordable online doctorates with catalog evidence',description:'Compare regionally accredited doctoral programs by credits, transfer limits, terms, dissertation structure, time limits and estimated total cost.',date:doctoralPrograms.reviewedOn,section:'rankings',crumbs:[{name:'Doctoral programs',path:'/doctorates/'}],body:renderDoctoralHub(doctoralPrograms)});
 // Only a plainly stated credit count goes into the search description; qualified labels stay on the page.
 const doctoralCreditsLine=program=>{const match=String(program.facts?.credits?.label||'').match(/^(\d+) (semester|quarter) credits?(?: \(|\.|$)/);return match?match[1]+' '+match[2]+' credits':'';};
@@ -213,7 +228,8 @@ function guideIndexBody(){
   const feature=featured?.type==='guide'&&!steps.includes(featured)?featured:guides.find(article=>!steps.includes(article));
   const rest=guides.filter(article=>!steps.includes(article)&&article!==feature);
   const highSchoolCard='<article class="resource-card"><span class="resource-card-tile" aria-hidden="true">'+icon(articleIcon('High school head start'))+'</span><div><div class="resource-card-label">High school head start</div><h3><a href="'+esc(highSchoolGuide.path)+'">'+esc(highSchoolGuide.title)+'</a></h3><p>'+esc(highSchoolGuide.description)+'</p><a class="text-link" href="'+esc(highSchoolGuide.path)+'">Read the guide</a></div></article>';
-  return readingPath(steps)+(feature?'<section class="site-container site-section resource-feature-section" aria-label="Featured guide">'+featureCard(feature,'Featured guide')+'</section>':'')+(rest.length?'<section class="site-container site-section" aria-labelledby="more-guides-title"><div class="section-heading"><div><h2 id="more-guides-title">More student guides</h2><p>Go deeper on audits, military learning, cost and timing.</p></div></div><div class="resource-grid article-index">'+highSchoolCard+rest.map(articleCard).join('')+'</div></section>':'');
+  const homeschoolCard='<article class="resource-card"><span class="resource-card-tile" aria-hidden="true">'+icon(articleIcon('High school head start'))+'</span><div><div class="resource-card-label">Homeschool families</div><h3><a href="'+esc(homeschoolPath)+'">'+esc(homeschoolGuide.title)+'</a></h3><p>'+esc(homeschoolGuide.description)+'</p><a class="text-link" href="'+esc(homeschoolPath)+'">Read the homeschool guide</a></div></article>';
+  return readingPath(steps)+(feature?'<section class="site-container site-section resource-feature-section" aria-label="Featured guide">'+featureCard(feature,'Featured guide')+'</section>':'')+(rest.length?'<section class="site-container site-section" aria-labelledby="more-guides-title"><div class="section-heading"><div><h2 id="more-guides-title">More student guides</h2><p>Go deeper on audits, military learning, cost and timing.</p></div></div><div class="resource-grid article-index">'+highSchoolCard+homeschoolCard+rest.map(articleCard).join('')+'</div></section>':'');
 }
 function journalIndexBody(){
   const ordered=[...posts].sort((a,b)=>String(b.reviewedOn||'').localeCompare(String(a.reviewedOn||'')));

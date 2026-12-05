@@ -5,7 +5,8 @@ const DegreeGrowthMetrics=(()=>{
   // Recorded only by the server after a verified account action (email plan alerts); never accepted from browsers.
   const SERVER_EVENTS=['alert_subscribed','alert_unsubscribed'],ALL_EVENTS=[...EVENTS,...SERVER_EVENTS];
   const ALERT_UNSUBSCRIBE_METHODS=['settings','link','one-click'];
-  const CONTEXTS=['home','article','provider','school','degree-plan','workspace','transfer'];
+  const CONTEXTS=['home','article','provider','school','degree-plan','workspace','transfer','homeschool'];
+  const HOMESCHOOL_EVENTS=['landing_view','finder_used','plan_started','plan_built'];
   // Fixed detail values. A provider name is recorded only for provider_click and an action only for school_email and school_inquiry.
   const PROVIDERS=['Sophia','Study.com','StraighterLine','Saylor','CLEP','DSST','Christian Leaders Institute','other'];
   const SCHOOL_EMAIL_ACTIONS=['open','copy'];
@@ -41,6 +42,7 @@ const DegreeGrowthMetrics=(()=>{
     const bytes=new Uint8Array(size);let offset=0;for(const part of parts){bytes.set(part,offset);offset+=part.length;}
     let value;try{value=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));}catch{fail(400,'Send valid JSON.');}
     if(!value||typeof value!=='object'||Array.isArray(value)||Object.keys(value).some(key=>!KEYS.includes(key))||!EVENTS.includes(value.event)||!CONTEXTS.includes(value.context)||value.planId!==undefined&&(typeof value.planId!=='string'||!PLAN_FORMAT.test(value.planId)))fail(400,'Choose a supported public event.');
+    if(value.context==='homeschool'&&(!HOMESCHOOL_EVENTS.includes(value.event)||value.planId!==undefined||value.provider!==undefined||value.action!==undefined))fail(400,'Choose a supported public event.');
     // Each event has exactly one permitted detail: a provider for provider_click, open/copy for school_email, submitted for school_inquiry, otherwise none.
     if(value.event==='provider_click'?!PROVIDERS.includes(value.provider):value.provider!==undefined)fail(400,'Choose a supported public event.');
     if(value.event==='school_email'?!SCHOOL_EMAIL_ACTIONS.includes(value.action):value.event==='school_inquiry'?!SCHOOL_INQUIRY_ACTIONS.includes(value.action):value.action!==undefined)fail(400,'Choose a supported public event.');

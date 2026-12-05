@@ -2,10 +2,10 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const code=fs.readFileSync('dist/growth-metrics.js','utf8'),choice='degreesteps-growth-choice-v1';
 const settle=()=>new Promise(resolve=>setImmediate(resolve));
-function fixture({path='/',dnt='0',gpc=false,storedChoice,blockedStorage=false,visibility='visible',plans=[],failFetch=false,planIndex=['liberty-business-residential','tesu-bsba-accounting']}={}){
+function fixture({path='/',growthContext,dnt='0',gpc=false,storedChoice,blockedStorage=false,visibility='visible',plans=[],failFetch=false,planIndex=['liberty-business-residential','tesu-bsba-accounting']}={}){
  const calls=[],reads=[],writes=[],handlers=new Map(),observers=[],indexReads=[];
  const toggle={checked:false,disabled:false,addEventListener(name,fn){this.handler=fn;}},status={textContent:''};
- const document={readyState:'complete',visibilityState:visibility,body:{dataset:{}},querySelectorAll(selector){return selector==='[data-growth-toggle]'?[toggle]:selector==='[data-growth-status]'?[status]:selector==='[data-growth-plan]'?plans:[];},addEventListener(name,fn){handlers.set('document:'+name,fn);}};
+ const document={readyState:'complete',visibilityState:visibility,body:{dataset:{growthContext}},querySelectorAll(selector){return selector==='[data-growth-toggle]'?[toggle]:selector==='[data-growth-status]'?[status]:selector==='[data-growth-plan]'?plans:[];},addEventListener(name,fn){handlers.set('document:'+name,fn);}};
  Object.defineProperty(document,'referrer',{get(){throw Error('Referrer must never be read');}});Object.defineProperty(document,'cookie',{get(){throw Error('Cookies must never be read');}});
  const location={pathname:path};Object.defineProperty(location,'search',{get(){throw Error('Private query values must never be read');}});
  const context={document,location,navigator:{doNotTrack:dnt,globalPrivacyControl:gpc},localStorage:{getItem(key){reads.push(key);if(blockedStorage)throw Error('Unavailable');return key===choice?storedChoice:JSON.stringify({transcript:'PRIVATE STUDENT TRANSCRIPT'});},setItem(key,value){writes.push([key,value]);}},fetch(url,options){if(failFetch)throw Error('Offline');if(url==='/data/plan-library-index.json'){indexReads.push(options);return planIndex?Promise.resolve({ok:true,json:async()=>({plans:Object.fromEntries(planIndex.map(id=>[id,{}]))})}):Promise.reject(Error('Unavailable'));}calls.push({url,options,payload:JSON.parse(options.body)});return Promise.resolve({status:204});},addEventListener(name,fn){handlers.set(name,fn);},IntersectionObserver:class{constructor(callback){this.callback=callback;observers.push(this);}observe(node){this.node=node;}disconnect(){this.disconnected=true;}}};context.window=context;context.globalThis=context;vm.createContext(context);vm.runInContext(code,context);
@@ -15,6 +15,18 @@ function fixture({path='/',dnt='0',gpc=false,storedChoice,blockedStorage=false,v
 test('public page measurement sends only bounded event facts without identifiers, private storage or query/referrer access',()=>{
  const f=fixture({path:'/blog/old-credits/'});assert.equal(f.calls.length,1);assert.deepEqual(f.calls[0].payload,{event:'landing_view',context:'article'});assert.equal(f.calls[0].url,'/api/growth/events');assert.equal(f.calls[0].options.credentials,'omit');assert.equal(f.calls[0].options.referrerPolicy,'no-referrer');assert.equal(f.calls[0].options.redirect,'error');assert.equal(f.calls[0].options.headers['X-Growth-Request'],'1');assert(f.reads.every(key=>key===choice));assert.deepEqual(f.writes,[]);
  assert.equal(f.api.track('landing_view','article'),false);assert.equal(f.calls.length,1);
+});
+
+test('homeschool guide and planner counters send no plan or other dimensions',()=>{
+ const guide=fixture({path:'/high-school/homeschool-dual-enrollment/',growthContext:'homeschool'});
+ assert.deepEqual(guide.calls.map(c=>c.payload),[{event:'landing_view',context:'homeschool'}]);
+ const planner=fixture({path:'/start.html'});
+ planner.dispatch({event:'finder_used',context:'homeschool'});
+ planner.dispatch({event:'plan_built',context:'homeschool',planId:'liberty-business-residential'});
+ planner.dispatch({event:'course_saved',context:'homeschool'});
+ planner.dispatch({event:'plan_built',context:'homeschool'});
+ assert.deepEqual(planner.calls.map(c=>c.payload),[{event:'finder_used',context:'homeschool'},{event:'plan_built',context:'homeschool'}]);
+ assert.deepEqual(planner.indexReads,[]);
 });
 
 test('DNT, GPC, a saved opt-out and inaccessible storage prevent optional measurement',()=>{

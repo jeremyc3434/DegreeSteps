@@ -1,0 +1,24 @@
+# Homeschool dual enrollment launch
+
+The [homeschool guide](https://degreesteps.com/high-school/homeschool-dual-enrollment/) helps families choose a first college course and verify what it will count toward. The [transcript worksheet](https://degreesteps.com/high-school/homeschool-dual-enrollment/transcript-worksheet/) gives co-ops and newsletters a specific resource to pass along.
+
+## Distribution
+
+- After the release, check the four homeschool pages in Search Console URL Inspection. Confirm each public canonical and the updated sitemap, then request indexing for the guide and worksheet.
+- Share the worksheet with homeschool co-op coordinators and parent newsletter editors before their next course-registration cycle. Start in North Carolina and Ohio, where the state guides give families a specific next step. Adapt the note below to the audience and its deadlines.
+
+### Draft for a co-op coordinator or parent newsletter editor
+
+**Subject**
+
+A free dual-enrollment worksheet for homeschool families
+
+If families in your group are picking college courses for next term, DegreeSteps has a free worksheet they can print or fill out in their browser. It helps them check what a class can cover on their homeschool transcript and where it might fit in a future degree. It includes a sample transcript entry and an email families can adapt to ask a college about a specific course.
+
+You’re welcome to share it with families planning their next term. [Homeschool dual-enrollment worksheet](https://degreesteps.com/high-school/homeschool-dual-enrollment/transcript-worksheet/)
+
+## Measure the first eight weeks
+
+- In Search Console, use the homeschool guide and child URLs as the page group. Review weekly impressions, clicks, and queries such as “dual enrollment for homeschoolers,” “homeschool dual enrollment transcript,” “North Carolina homeschool dual enrollment,” and “Ohio homeschool College Credit Plus.” Use the page group and query breakdown to assess reach without summing overlapping reports.
+- In the owner console, compare aggregate homeschool guide views, finder starts, and builds from the homeschool entry point. These are activity counts collected under the site’s existing measurement preferences. Use them to see where engagement changes over time. Interpret search impressions, guide views, and planner events as separate populations.
+- Review the results at four and eight weeks. If state-specific queries and planner activity concentrate in one market, expand that state’s course examples before adding more states. If families arrive for the worksheet but rarely explore the planner, review the links and reinforce the next step with a worked course example. Recheck the state guides before the next funding cycle and review online program terms alongside the annual price refresh.

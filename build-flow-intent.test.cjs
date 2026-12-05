@@ -6,13 +6,13 @@ const registry=require('./dist/data/curriculum-registry.json');
 const catalog=Catalog.attachRegistry(Catalog.merge(require('./dist/data/pathways.json'),require('./dist/data/program-catalog.json')),registry);
 const plain=value=>JSON.parse(JSON.stringify(value));
 function environment(search=''){
- const elements=new Map(),events={};
+ const elements=new Map(),events={},growthEvents=[];
  const element=id=>{if(!elements.has(id))elements.set(id,{id,innerHTML:'',textContent:'',hidden:false,value:'',checked:false,addEventListener(){},querySelector(){return {outerHTML:'<legend>Filter</legend>'};},focus(){}});return elements.get(id);};
  const location={search,pathname:'/portal.html',assigned:'',assign(value){this.assigned=value;}};
  const document={getElementById:element,addEventListener(name,callback){events[name]=callback;},querySelector(){return null;},body:{},activeElement:null};
- const window={document,location,DegreeJourney:Journey,DegreeSheet:Sheet,DegreeGuide:Guide,DegreeProgramOpportunities:require('./dist/program-opportunities.js'),addEventListener(){},scrollTo(){}};
- const context={window,document,location,URLSearchParams,URL,console,Intl,Map,Set,WeakMap,CSS:{escape:value=>value},history:{replaceState(_a,_b,value){location.assigned=value;}},localStorage:{getItem(){return null;},setItem(){}},DegreeProgramCatalog:Catalog,DegreeGuide:Guide,fetch:async()=>{throw Error('No network in this test');}};
- return {context,elements,events,location};
+ const window={document,location,DegreeJourney:Journey,DegreeSheet:Sheet,DegreeGuide:Guide,DegreeProgramOpportunities:require('./dist/program-opportunities.js'),addEventListener(){},dispatchEvent(event){if(event.type==='DegreeSteps:growth')growthEvents.push(plain(event.detail));},scrollTo(){}};
+ const context={window,document,location,URLSearchParams,URL,CustomEvent,console,Intl,Map,Set,WeakMap,CSS:{escape:value=>value},history:{replaceState(_a,_b,value){location.assigned=value;}},localStorage:{getItem(){return null;},setItem(){}},DegreeProgramCatalog:Catalog,DegreeGuide:Guide,fetch:async()=>{throw Error('No network in this test');}};
+ return {context,elements,events,location,growthEvents};
 }
 function start(search=''){
  const env=environment(search),source=fs.readFileSync('dist/start.js','utf8');
@@ -22,7 +22,7 @@ function start(search=''){
 }
 function portal(search=''){
  const env=environment(search),source=fs.readFileSync('dist/portal.js','utf8');
- vm.runInNewContext(source.replace('  boot();','  globalThis.frontDoor={builderIntent,applyBuilderIntent,setCatalog:value=>catalog=value};'),env.context);
+ vm.runInNewContext(source.replace('  boot();','  globalThis.frontDoor={builderIntent,applyBuilderIntent,trackPlanStarted,setCatalog:value=>catalog=value};'),env.context);
  env.api=env.context.frontDoor;env.api.setCatalog(catalog);return env;
 }
 const route=id=>catalog.pathways.find(item=>item.id===id),seed=id=>Journey.initialize(Sheet.selectPathway(Sheet.initialize(null,null,catalog),route(id)),null,catalog);
@@ -64,4 +64,30 @@ test('with no courses on file the builder sorts by most credits for less, and th
  const env=start();assert.equal(env.api.filters.sort,'outside');
  env.api.syncUrl();assert.doesNotMatch(env.location.assigned||'',/sort=/);
  env.api.filters.sort='cost';env.api.syncUrl();assert.match(env.location.assigned,/sort=cost/);
+});
+
+test('a homeschool planner entry keeps its source through search, the quiz and a first plan build',()=>{
+ const env=start('?from=homeschool');env.api.filters.q='psychology';env.api.syncUrl();
+ assert.match(env.location.assigned,/from=homeschool/);
+ const chosen=route('apus-bachelor-of-arts-in-psychology');
+ const credits=new URL(env.api.creditsUrl(chosen),'https://degreesteps.test/');
+ assert.equal(credits.searchParams.get('from'),'homeschool');
+ const reloaded=start(credits.search),handoff=new URL(reloaded.api.planUrl(chosen,'none'),'https://degreesteps.test/');
+ assert.equal(handoff.searchParams.get('from'),'homeschool');
+ const receiver=portal(handoff.search);
+ assert.equal(receiver.api.builderIntent(),null);
+ receiver.api.trackPlanStarted(chosen.id);
+ assert.deepEqual(receiver.growthEvents,[{event:'plan_started',context:'homeschool'},{event:'plan_built',context:'homeschool'}]);
+ receiver.api.trackPlanStarted(chosen.id);
+ assert.equal(receiver.growthEvents.at(-1).context,'workspace');
+
+ Object.assign(env.api.answers,{purpose:'change',sort:'time'});env.api.finishQuiz();
+ const quizResult=new URL(env.location.assigned,'https://degreesteps.test/');
+ assert.equal(quizResult.searchParams.get('from'),'quiz');
+ assert.equal(quizResult.searchParams.get('audience'),'homeschool');
+ const quizHandoff=new URL(start(quizResult.search).api.planUrl(chosen,'none'),'https://degreesteps.test/');
+ const quizReceiver=portal(quizHandoff.search);
+ assert.equal(quizReceiver.api.builderIntent().purpose,'change-career');
+ quizReceiver.api.trackPlanStarted(chosen.id);
+ assert.equal(quizReceiver.growthEvents.at(-1).context,'homeschool');
 });
