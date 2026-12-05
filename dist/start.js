@@ -246,7 +246,8 @@ function renderDegree(){
   const quizLink=degreeParams();quizLink.set('step','quiz');$('start-quiz-link').href='start.html?'+quizLink;
   // Help me choose, part 2: after the quiz, the deeper portal questions are one optional step away, carrying these answers.
   if(quizIntent){
-    const more=intentParams(new URLSearchParams({view:'preferences',from:'quiz'}));for(const key of ['subject','level','format'])if(filters[key])more.set(key,filters[key]);
+    const more=new URLSearchParams({view:'preferences',from:'quiz'});for(const key of ['subject','level','format'])if(filters[key])more.set(key,filters[key]);if(quizIntent.purpose)more.set('purpose',quizIntent.purpose);if(quizIntent.priority)more.set('priority',quizIntent.priority);if(quizIntent.career)more.set('career',quizIntent.career);
+    if(homeschoolSource)more.set('audience','homeschool');
     if($('start-quiz-more')){$('start-quiz-more-link').href='portal.html?'+more;$('start-quiz-more').hidden=licensedIntent&&!list.length;}
     // The always-visible "Answer more questions" link carries the same answers, so a licensed-career result with no researched plan
     // continues at the student's goal instead of starting over at "Earn a degree".
