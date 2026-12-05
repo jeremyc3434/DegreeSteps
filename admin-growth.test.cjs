@@ -38,10 +38,10 @@ test('the funnel shows plain counts with step-to-step percentages and never divi
 
 test('homeschool reporting uses fixed-context counts without percent or user attribution',()=>{
  const data={...report,rows:[...report.rows,...[
-  row('2026-11-22','landing_view',11),row('2026-11-10','landing_view',8),row('2026-11-22','finder_used',5),row('2026-11-22','plan_built',2)
+  row('2026-11-22','landing_view',11),row('2026-11-10','landing_view',8),row('2026-11-22','finder_used',5),row('2026-11-22','plan_built',2),row('2026-11-22','course_saved',3)
  ].map(item=>({...item,context:'homeschool'}))]};
  const text=Growth.html(data).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
- assert.match(text,/Homeschool guide page views 11 19 Planner opens from homeschool links 5 5 Plans built from homeschool planner entries 2 2/);
+ assert.match(text,/Homeschool guide page views 11 19 Planner opens from homeschool links 5 5 Plans built from homeschool planner entries 2 2 Course finder pages with a candidate save 3 3/);
 });
 
 test('the panel is accessible tables, owner-only, and uses no chart library or third-party request',async()=>{

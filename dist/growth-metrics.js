@@ -4,7 +4,7 @@
   const CHOICE='degreesteps-growth-choice-v1';
   const EVENTS=['landing_view','plan_previewed','course_saved','plan_started','account_plan_saved','first_task_completed','finder_used','guided_started','guided_quiz_started','guided_results','plan_built','credits_worth_used','transfer_page_view','provider_click','school_email','share_link_copied','school_inquiry','plan_review_request'];
   const CONTEXTS=['home','article','provider','school','degree-plan','workspace','transfer','homeschool'];
-  const HOMESCHOOL_EVENTS=['landing_view','finder_used','plan_started','plan_built'];
+  const HOMESCHOOL_EVENTS=['landing_view','finder_used','plan_started','plan_built','course_saved'];
   const PROVIDERS=['Sophia','Study.com','StraighterLine','Saylor','CLEP','DSST','Christian Leaders Institute','other'];
   const ACTIONS=['open','copy'],INQUIRY_ACTIONS=['submitted'];
   // Plan ids must be in the public plan library index. The index is read only when an event names a plan.

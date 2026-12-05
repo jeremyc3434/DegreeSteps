@@ -32,9 +32,9 @@ test('events aggregate by UTC day, action, coarse page category and known public
 
 test('homeschool growth counts are accepted with no cohort-specific plan or event details',async t=>{
  const f=fixture(t);
- for(const event of ['landing_view','finder_used','plan_started','plan_built'])assert.equal((await send(f,{event,context:'homeschool'})).status,204);
- for(const attempt of [{event:'plan_built',planId:plan},{event:'provider_click',provider:'Sophia'},{event:'course_saved'}])assert.equal((await send(f,{...attempt,context:'homeschool'})).status,400);
- assert.equal(count(f),4);
+ for(const event of ['landing_view','finder_used','plan_started','plan_built','course_saved'])assert.equal((await send(f,{event,context:'homeschool'})).status,204);
+ for(const attempt of [{event:'plan_built',planId:plan},{event:'course_saved',planId:plan},{event:'provider_click',provider:'Sophia'},{event:'account_plan_saved'}])assert.equal((await send(f,{...attempt,context:'homeschool'})).status,400);
+ assert.equal(count(f),5);
  assert(f.sqlite.prepare("SELECT * FROM growth_daily_counts WHERE context='homeschool'").all().every(row=>row.plan_id===''&&row.detail===''));
  assert.throws(()=>f.sqlite.prepare('INSERT INTO growth_daily_counts(day,event,context,plan_id) VALUES(?,?,?,?)').run('2026-11-20','plan_built','homeschool',plan),/CHECK/);
 });
@@ -179,6 +179,7 @@ test('migration 0027 preserves prior context and detail counts',async()=>{
   migrate(journal[index]);
   assert.deepEqual(db.prepare('SELECT * FROM growth_daily_counts ORDER BY day,event').all(),before);
   insert.run('2026-12-05','finder_used','homeschool','','',1);
-  assert.throws(()=>insert.run('2026-12-05','course_saved','homeschool','','',1),/CHECK/);
+  insert.run('2026-12-05','course_saved','homeschool','','',1);
+  assert.throws(()=>insert.run('2026-12-05','course_saved','homeschool',plan,'',1),/CHECK/);
  }finally{db.close();}
 });

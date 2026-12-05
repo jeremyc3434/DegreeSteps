@@ -6,7 +6,7 @@ const DegreeGrowthMetrics=(()=>{
   const SERVER_EVENTS=['alert_subscribed','alert_unsubscribed'],ALL_EVENTS=[...EVENTS,...SERVER_EVENTS];
   const ALERT_UNSUBSCRIBE_METHODS=['settings','link','one-click'];
   const CONTEXTS=['home','article','provider','school','degree-plan','workspace','transfer','homeschool'];
-  const HOMESCHOOL_EVENTS=['landing_view','finder_used','plan_started','plan_built'];
+  const HOMESCHOOL_EVENTS=['landing_view','finder_used','plan_started','plan_built','course_saved'];
   // Fixed detail values. A provider name is recorded only for provider_click and an action only for school_email and school_inquiry.
   const PROVIDERS=['Sophia','Study.com','StraighterLine','Saylor','CLEP','DSST','Christian Leaders Institute','other'];
   const SCHOOL_EMAIL_ACTIONS=['open','copy'];

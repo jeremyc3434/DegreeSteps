@@ -4016,7 +4016,7 @@
         },
         "growth_homeschool_scope": {
           "name": "growth_homeschool_scope",
-          "value": "\"growth_daily_counts\".\"context\"<>'homeschool' OR (\"growth_daily_counts\".\"event\" IN ('landing_view','finder_used','plan_started','plan_built') AND \"growth_daily_counts\".\"plan_id\"='' AND \"growth_daily_counts\".\"detail\"='')"
+          "value": "\"growth_daily_counts\".\"context\"<>'homeschool' OR (\"growth_daily_counts\".\"event\" IN ('landing_view','finder_used','plan_started','plan_built','course_saved') AND \"growth_daily_counts\".\"plan_id\"='' AND \"growth_daily_counts\".\"detail\"='')"
         },
         "growth_plan_scope": {
           "name": "growth_plan_scope",

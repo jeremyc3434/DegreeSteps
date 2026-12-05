@@ -23,9 +23,11 @@ test('homeschool guide and planner counters send no plan or other dimensions',()
  const planner=fixture({path:'/start.html'});
  planner.dispatch({event:'finder_used',context:'homeschool'});
  planner.dispatch({event:'plan_built',context:'homeschool',planId:'liberty-business-residential'});
+ planner.dispatch({event:'course_saved',context:'homeschool',planId:'liberty-business-residential'});
+ planner.dispatch({event:'course_saved',context:'homeschool'});
  planner.dispatch({event:'course_saved',context:'homeschool'});
  planner.dispatch({event:'plan_built',context:'homeschool'});
- assert.deepEqual(planner.calls.map(c=>c.payload),[{event:'finder_used',context:'homeschool'},{event:'plan_built',context:'homeschool'}]);
+ assert.deepEqual(planner.calls.map(c=>c.payload),[{event:'finder_used',context:'homeschool'},{event:'course_saved',context:'homeschool'},{event:'plan_built',context:'homeschool'}]);
  assert.deepEqual(planner.indexReads,[]);
 });
 
