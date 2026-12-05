@@ -1,4 +1,4 @@
-/* /high-school/dual-enrollment/ — Rise: light canvas, one orange accent, navy example card. */
+/* Shared styles for the high school and homeschool guides. */
 body.public-page .hs-hero { padding-top:44px; padding-bottom:12px; }
 body.public-page .hs-actions { display:flex; flex-wrap:wrap; align-items:center; gap:14px 20px; margin-top:26px; }
 body.public-page .hs-actions span { color:var(--public-muted); font-size:.9375rem; }
@@ -7,6 +7,7 @@ body.public-page .hs-section h2 { font-size:clamp(1.6rem,3vw,2.25rem); letter-sp
 body.public-page .hs-section-lede { max-width:68ch; color:var(--public-muted); font-size:1.0625rem; line-height:1.65; margin-bottom:22px; }
 body.public-page .hs-steps { list-style:none; counter-reset:hs; padding:0; margin:22px 0 0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
 body.public-page .hs-steps li { counter-increment:hs; min-width:0; padding:24px; border:1px solid var(--tok-border,#d9e1ec); border-radius:12px; background:#fff; }
+body.public-page .hs-steps > li + li { margin-top:0; }
 body.public-page .hs-steps li::before { content:counter(hs); display:inline-grid; place-items:center; width:30px; height:30px; margin-bottom:14px; border-radius:50%; background:var(--tok-acc-soft,#fff0e3); color:var(--tok-acc-text,#B84F00); font-weight:600; }
 body.public-page .hs-steps h3 { font-size:1.1875rem; margin-bottom:8px; }
 body.public-page .hs-steps p { margin:0; color:var(--public-muted); line-height:1.65; }
@@ -57,4 +58,178 @@ body.public-page .hs-links li { line-height:1.6; }
 }
 @media (max-width:640px) {
   body.public-page .hs-table caption { display:block; width:100%; }
+}
+
+body.public-page .hs-guide-source {
+  max-width: 78ch;
+  margin-top: 20px;
+  color: var(--public-muted);
+  line-height: 1.65;
+}
+body.public-page .hs-course-compare dd {
+  font-size: 1.375rem;
+}
+body.public-page .hs-guide-checklist {
+  max-width: 78ch;
+  padding: 18px 24px;
+  border: 1px solid var(--tok-border, #d9e1ec);
+  border-radius: 12px;
+  background: #fff;
+}
+body.public-page .hs-guide-checklist ul {
+  margin: 0;
+  padding-left: 1.2em;
+}
+body.public-page .hs-guide-checklist li + li {
+  margin-top: 12px;
+}
+body.public-page .hs-guide-checklist p {
+  margin: 12px 0 0;
+}
+
+body.public-page .hs-state-finder {
+  max-width: 48rem;
+  margin-top: 24px;
+  padding: clamp(16px, 3vw, 24px);
+  border: 1px solid var(--tok-border, #d9e1ec);
+  border-radius: 12px;
+  background: #fff;
+}
+body.public-page .hs-state-finder label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 1.125rem;
+  font-weight: 650;
+}
+body.public-page .hs-state-finder select {
+  display: block;
+  width: min(100%, 22rem);
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid var(--public-muted);
+  border-radius: 8px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+body.public-page .hs-state-finder #hs-state-storage {
+  margin: 6px 0 0;
+  color: var(--public-muted);
+  font-size: .875rem;
+}
+body.public-page #hs-state-result {
+  margin-top: 16px;
+  padding: 16px 0;
+  border-block: 1px solid var(--tok-border, #d9e1ec);
+}
+body.public-page #hs-state-result-title {
+  margin: 0 0 12px;
+  font-size: 1.25rem;
+}
+body.public-page .hs-state-finder-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: 14px;
+}
+body.public-page .hs-state-finder-links a {
+  padding-block: 4px;
+}
+body.public-page .hs-state-directory {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  align-items: start;
+  gap: 10px;
+}
+body.public-page .hs-state-directory details {
+  min-width: 0;
+  border: 1px solid var(--tok-border, #d9e1ec);
+  border-radius: 8px;
+  background: #fff;
+}
+body.public-page .hs-state-directory summary {
+  min-height: 44px;
+  padding: 10px 14px;
+  cursor: pointer;
+  font-weight: 650;
+}
+body.public-page .hs-state-directory [data-hs-state-options] {
+  padding: 0 14px 14px;
+  overflow-wrap: anywhere;
+}
+body.public-page .hs-state-option h3 {
+  margin: 0 0 6px;
+  font-size: 1.0625rem;
+}
+body.public-page .hs-state-option p {
+  margin: 0 0 8px;
+  color: var(--public-muted);
+  line-height: 1.55;
+}
+body.public-page .hs-state-option p:last-child {
+  margin-bottom: 0;
+}
+body.public-page .hs-state-option + .hs-state-option {
+  margin-top: 14px;
+}
+body.public-page .hs-state-option-action a {
+  font-weight: 650;
+}
+body.public-page .hs-state-option-sources {
+  font-size: .875rem;
+}
+body.public-page .hs-state-detailed {
+  margin: 12px 0 0;
+}
+
+body.public-page .hs-program-filters {
+  min-width: 0;
+  margin: 0 0 18px;
+  padding: 10px clamp(12px, 3vw, 20px) 16px;
+  border: 1px solid var(--tok-border, #d9e1ec);
+  border-radius: 12px;
+}
+body.public-page .hs-program-filters legend {
+  padding: 0 6px;
+  font-weight: 650;
+}
+body.public-page .hs-program-filters p {
+  max-width: 70ch;
+  margin: 0 0 12px;
+  color: var(--public-muted);
+  font-size: .9375rem;
+}
+body.public-page .hs-program-filter-inputs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px;
+}
+body.public-page .hs-program-filter-inputs label {
+  font-weight: 600;
+}
+body.public-page .hs-program-filter-inputs select {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 4px;
+  padding: 8px 12px;
+  border: 1px solid var(--public-muted);
+  border-radius: 8px;
+  background: #fff;
+  color: inherit;
+  font-weight: 400;
+}
+body.public-page .hs-program-filter-inputs button {
+  min-height: 44px;
+  padding: 8px 14px;
+}
+body.public-page .hs-program-filters [role="status"] {
+  margin: 12px 0 0;
+}
+
+body.public-page .hs-state-review {
+  margin: 10px 0 0;
+  color: var(--public-muted);
+  font-size: .875rem;
 }

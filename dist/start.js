@@ -5,6 +5,7 @@
 (function(){'use strict';
 const $=id=>document.getElementById(id),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),norm=v=>String(v||'').toLowerCase();
 const P=window.DegreeProgramOpportunities,params=new URLSearchParams(location.search);
+const homeschoolSource=params.get('from')==='homeschool'||params.get('from')==='quiz'&&params.get('audience')==='homeschool';
 const levels={associate:'Associate',bachelor:'Bachelor’s',master:'Master’s',doctorate:'Doctoral',specialist:'Specialist'};
 const formats={online:'Online',campus:'On campus'};
 // Short names students type for a school ("wgu", "snhu"). A query word matches a short name exactly, or the text as before.
@@ -32,6 +33,7 @@ const licensedIntent=quizIntent?.purpose==='licensed-career';
 const careerPlan=p=>Boolean(quizIntent?.career)&&Array.isArray(p.goals)&&p.goals.includes(quizIntent.career);
 function intentParams(next){
   if(quizIntent&&(quizIntent.purpose||quizIntent.priority)){next.set('from','quiz');if(quizIntent.purpose)next.set('purpose',quizIntent.purpose);if(quizIntent.priority)next.set('priority',quizIntent.priority);if(quizIntent.career)next.set('career',quizIntent.career);}
+  if(homeschoolSource)next.set(next.get('from')==='quiz'?'audience':'from','homeschool');
   return next;
 }
 function degreeParams(){const next=new URLSearchParams();for(const key of ['q','subject','level','format','pace','billing','share','budget'])if(filters[key])next.set(key,filters[key]);if(filters.cbe)next.set('cbe','1');if(personalAvailable)next.set('fit',personalEnabled?'1':'0');if(filters.sort!==filterDefaults.sort)next.set('sort',filters.sort);if(!filters.confirm)next.set('confirm','0');return intentParams(next);}
@@ -245,10 +247,13 @@ function renderDegree(){
   // Help me choose, part 2: after the quiz, the deeper portal questions are one optional step away, carrying these answers.
   if(quizIntent){
     const more=new URLSearchParams({view:'preferences',from:'quiz'});for(const key of ['subject','level','format'])if(filters[key])more.set(key,filters[key]);if(quizIntent.purpose)more.set('purpose',quizIntent.purpose);if(quizIntent.priority)more.set('priority',quizIntent.priority);if(quizIntent.career)more.set('career',quizIntent.career);
+    if(homeschoolSource)more.set('audience','homeschool');
     if($('start-quiz-more')){$('start-quiz-more-link').href='portal.html?'+more;$('start-quiz-more').hidden=licensedIntent&&!list.length;}
     // The always-visible "Answer more questions" link carries the same answers, so a licensed-career result with no researched plan
     // continues at the student's goal instead of starting over at "Earn a degree".
     if($('start-help-more'))$('start-help-more').href='portal.html?'+more;
+  }else if(homeschoolSource&&$('start-help-more')){
+    $('start-help-more').href='portal.html?view=preferences&from=homeschool';
   }
 }
 function syncUrl(){
@@ -302,6 +307,7 @@ function renderQuiz(){
 function finishQuiz(){
   const licensed=answers.purpose==='licensed';
   const next=degreeParams();for(const key of ['level','subject','format'])if(answers[key]&&!(key==='subject'&&licensed))next.set(key,answers[key]);else next.delete(key);next.delete('career');if(licensed&&answers.career)next.set('career',answers.career);if(answers.sort&&answers.sort!==filterDefaults.sort)next.set('sort',answers.sort);else next.delete('sort');next.set('from','quiz');if(purposes[answers.purpose])next.set('purpose',purposes[answers.purpose]);if(priorities[answers.sort])next.set('priority',priorities[answers.sort]);
+  if(homeschoolSource)next.set('audience','homeschool');
   location.assign('start.html?'+next);
 }
 
@@ -379,5 +385,8 @@ window.addEventListener('pageshow',event=>{if(event.persisted)refreshPersonal();
   if(requested)$('start-error').textContent='That plan isn’t ready to build yet: one of the school’s rules for it still has to be confirmed. You can request it below.',$('start-error').hidden=false;
   else if(named&&!chosen)$('start-error').textContent='That degree plan isn’t available right now. Pick another below.',$('start-error').hidden=false;
   renderDegree();show('degree');
+  if(params.get('from')==='homeschool'){
+    try{window.dispatchEvent(new CustomEvent('DegreeSteps:growth',{detail:{event:'finder_used',context:'homeschool'}}));}catch{/* Measurement never blocks planning. */}
+  }
 }catch(error){$('start-loading').hidden=true;$('start-error').hidden=false;$('start-error').textContent=error.message;}})();
 }());

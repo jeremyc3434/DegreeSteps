@@ -5,6 +5,8 @@
   const KEY = 'degreepath-guide-v3';
   const publicPlanIds = new Set(['wgu-catalog-ecceaa488637ac83','liberty-business-residential','liberty-criminal-justice-online','liberty-criminal-justice-residential']);
   const PROFILE_DRAFT_KEY = 'degreesteps-profile-draft-v1';
+  const entryParams = new URLSearchParams(location.search);
+  let homeschoolSource = entryParams.get('from')==='homeschool'||entryParams.get('from')==='quiz'&&entryParams.get('audience')==='homeschool';
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const clone = value => JSON.parse(JSON.stringify(value));
   const key = value => String(value || '').toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -225,7 +227,11 @@
   function trackGrowth(event,extra={}) {try{window.dispatchEvent(new CustomEvent('DegreeSteps:growth',{detail:{event,context:'workspace',...extra}}));}catch{/* Measurement never blocks planning. */}}
   const growthPlan=id=>typeof id==='string'&&(planIndex?.plans&&Object.hasOwn(planIndex.plans,id)||publicPlanIds.has(id))?{planId:id}:{};
   // The worksheet opens from a chosen plan: plan_started (kept for continuity) and plan_built (the funnel step).
-  function trackPlanStarted(id) {trackGrowth('plan_started',growthPlan(id));trackGrowth('plan_built',growthPlan(id));}
+  function trackPlanStarted(id) {
+    const dimensions=homeschoolSource?{context:'homeschool'}:growthPlan(id);
+    homeschoolSource=false;
+    trackGrowth('plan_started',dimensions);trackGrowth('plan_built',dimensions);
+  }
   function button(action, label, secondary = false) {return '<button type="button" class="portal-' + (secondary ? 'secondary' : 'primary') + '" data-action="' + action + '">' + esc(label) + '</button>';}
   function choice(value, title, detail = '') {
     const current = state.journey.answers[state.journey.step];

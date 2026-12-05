@@ -1,17 +1,17 @@
 {
   "path": "/high-school/dual-enrollment/",
-  "reviewedOn": "2026-12-03",
+  "reviewedOn": "2026-12-05",
   "seoTitle": "Dual Enrollment in High School: Programs, Costs and Savings",
   "title": "Dual enrollment in high school: programs, costs and a campus finish",
-  "description": "Compare online dual-enrollment programs open beyond one state, see how college-transcript and ACE credit fit together, and review a worked Liberty example.",
+  "description": "Compare online dual-enrollment programs, including homeschool eligibility, costs, and transcript issuers. See how early college credit can fit a degree plan.",
   "collegeTranscriptPrograms": [
     {
       "name": "Jacksonville State University Dual Enrollment",
       "url": "https://www.jsu.edu/admissions/dualenrollment/",
       "price": "$33 net",
-      "priceNote": "Same rate for in-state and out-of-state online students after a JSU scholarship; sticker $133. Up to two courses at the reduced rate. JaxBooks $25.99 per credit from fall 2026.",
+      "priceNote": "Fall and spring rate for Alabama students and out-of-state online students after a JSU scholarship. JaxBooks is $25.99 per credit with an opt-out. Lab kits are separate.",
       "limit": "Two courses at the reduced rate (up to 7 credits with a lab co-requisite)",
-      "eligibility": "Grades 10–12, 3.0 GPA, high school counselor approval",
+      "eligibility": "Grades 10–12, 3.0 GPA, and a high school authorization form signed by a counselor or administrator.",
       "courses": "Asynchronous online gen eds include English Composition I and II, Speech, American History I and II, Principles of Psychology, Basic Statistics and American Government (online list updated Dec. 2, 2026)."
     },
     {
@@ -20,35 +20,60 @@
       "price": "$33 net",
       "priceNote": "Same rate for in-state and out-of-state students after a UA scholarship. $40 application fee. Required first course, UAEC 200 (2 credits), is free.",
       "limit": "No overall cap on current program pages",
-      "eligibility": "Completed 9th grade, 3.0 GPA. A parent attends one live online session.",
+      "eligibility": "Completed 9th grade, 3.0 GPA, and a high school transcript. A parent joins the first UAEC 200 class meeting online or in person.",
+      "eligibilityUrl": "https://earlycollege.ua.edu/learn-more/",
       "courses": "100+ UA courses, including EN 101/102, PY 101 and history."
     },
     {
       "name": "Grand Canyon University High School Dual Enrollment",
       "url": "https://www.gcu.edu/individual-courses/dual-enrollment",
       "price": "$52.50",
-      "priceNote": "$210 per 4-credit course, plus a $105 digital course materials fee (about $78.75 per credit all-in).",
-      "limit": "Up to 60 credits",
-      "eligibility": "Freshmen and sophomores 3.25 unweighted GPA; juniors and seniors 3.0. Online courses run 7 or 15 weeks.",
-      "courses": ""
+      "priceNote": "GCU lists $210 in tuition and a $105 digital materials fee for a four-credit course ($315 combined).",
+      "limit": "Up to 60 credits and 15 courses",
+      "eligibility": "At least 14 when classes begin. Grades 9–10 need a 3.25 unweighted GPA and grades 11–12 need a 3.0. Online courses run 7 or 15 weeks.",
+      "eligibilityUrl": "https://www.gcu.edu/sites/default/files/media/documents/academics/handbook/2026-27/university-policy-handbook-fall-2026-v6.pdf#page=39",
+      "courses": "",
+      "homeschool": {
+        "cutoffs": {"minAge": 14, "minGrade": 9},
+        "approval": "Contact GCU’s dual-enrollment counselor for the homeschool registration process and any additional consent required for students under 18.",
+        "scope": "Independent homeschool students and co-ops can ask about online enrollment. Placement and course prerequisites may apply.",
+        "applicationUrl": "https://www.gcu.edu/individual-courses/dual-enrollment/homeschool",
+        "transcriptIssuer": "Grand Canyon University",
+        "transcriptUrl": "https://www.gcu.edu/admissions/request-a-transcript"
+      }
     },
     {
       "name": "Pierpont Community & Technical College Dual Enrollment",
       "url": "https://www.pierpont.edu/admissions/dual-enrollment/",
       "price": "$60 out of state",
-      "priceNote": "$25 in state; $48 for three Pennsylvania border counties.",
+      "priceNote": "$25 in state. Pierpont lists a $48 rate for certain border counties. Books are separate. Confirm your rate with the college.",
       "limit": "Not stated",
-      "eligibility": "No GPA, grade-level or residency restriction. The page names “students nationwide.” Online classes are asynchronous.",
-      "courses": "Community college gen eds and career pathways."
+      "eligibility": "Open to high school students nationwide without GPA or grade-level participation restrictions. Course prerequisites apply. Online classes are asynchronous.",
+      "courses": "Community college gen eds and career pathways.",
+      "homeschool": {
+        "approval": "The form has student, parent or guardian, and school official signature lines. Ask Pierpont who signs as the homeschool official. College-credit-only courses waive the school signature.",
+        "scope": "Eligible West Virginia students can get tuition covered for qualifying dual-credit pathway courses with a formal agreement between Pierpont and the homeschool family.",
+        "applicationUrl": "https://www.pierpont.edu/wp-content/uploads/2025/09/Registration-Form.pdf",
+        "transcriptIssuer": "Pierpont Community & Technical College",
+        "transcriptUrl": "https://www.pierpont.edu/resources/transcript-request/"
+      }
     },
     {
       "name": "Houghton University Early College",
       "url": "https://www.houghton.edu/early-college/",
       "price": "$70",
       "priceNote": "2026–27 academic year. No additional fees; textbooks extra. Most courses are asynchronous.",
-      "limit": "Not stated",
+      "limit": "Two courses per semester. Returning homeschool students may request more.",
       "eligibility": "Juniors and seniors, including homeschool students who finished the sophomore year.",
-      "courses": "Spring 2027 list includes WRIT 101 Writing in the Liberal Arts, business, Bible and humanities."
+      "courses": "Spring 2027 list includes WRIT 101 Writing in the Liberal Arts, business, Bible and humanities.",
+      "homeschool": {
+        "cutoffs": {"minGrade": 11},
+        "approval": "The student confirms approval from a parent, guardian, or guidance counselor on the Early College application.",
+        "scope": "After the equivalent of sophomore year. Apply for a specific term and select from available online courses.",
+        "applicationUrl": "https://admission.houghton.edu/register/ec",
+        "transcriptIssuer": "Houghton University",
+        "transcriptUrl": "https://www.houghton.edu/current-students/registrar/transcripts/"
+      }
     },
     {
       "name": "Southern Utah University Early College Online",
@@ -56,43 +81,68 @@
       "price": "$75",
       "priceNote": "100% online. No application fee for high school students.",
       "limit": "Not stated. Optional goals: 30-credit GE certificate, 60-credit AS.",
-      "eligibility": "High-school age, 3.0 GPA, parent permission. SUU says homeschool, private-school, out-of-state and international students may use ECO.",
-      "courses": "General education courses; English and math have placement rules."
+      "eligibility": "High-school age, 3.0 GPA or equivalent, parent or guardian permission, and an academic record. International applicants must demonstrate English proficiency.",
+      "courses": "General education courses; English and math have placement rules.",
+      "homeschool": {
+        "approval": "Parent or guardian permission. Submit the homeschool transcript using SUU’s template if helpful.",
+        "scope": "Early College Online accepts homeschool and out-of-state students. Check English and math prerequisites before registering.",
+        "applicationUrl": "https://www.suu.edu/eco/registration.html",
+        "transcriptIssuer": "Southern Utah University",
+        "transcriptUrl": "https://www.suu.edu/registrar/transcripts.html"
+      }
     },
     {
       "name": "Regent University Early College",
       "url": "https://www.regent.edu/early-college/tuition-costs/",
       "price": "$75",
-      "priceNote": "$225 per 3-credit course.",
+      "priceNote": "$225 tuition per three-credit course. Materials and applicable fees are separate.",
       "limit": "30 credits",
-      "eligibility": "Age 16+, completed sophomore year, 3.0 GPA",
-      "courses": "Wide gen ed list."
+      "eligibility": "Age 16+, completed sophomore year or the homeschool equivalent, and a B average in college-prep coursework.",
+      "eligibilityUrl": "https://www.regent.edu/apply-now/",
+      "courses": "Wide gen ed list.",
+      "homeschool": {
+        "cutoffs": {"minAge": 16, "minGrade": 11},
+        "approval": "Parent or guardian approval and an official homeschool transcript signed and sent by the homeschool administrator.",
+        "scope": "Online and campus classes are available to homeschool students. Confirm availability and fees for your course and location.",
+        "applicationUrl": "https://www.regent.edu/early-college/homeschool-resources/",
+        "transcriptIssuer": "Regent University",
+        "transcriptUrl": "https://www.regent.edu/admissions-aid/transcripts/"
+      }
     },
     {
       "name": "Utah State University Early Aggie",
       "url": "https://www.usu.edu/concurrent/earlyaggie",
       "price": "$75 out of state",
-      "priceNote": "Pricing shown for students outside Utah, plus a $50 one-time application fee (first 3-credit class $275). Utah students are not eligible during the school year.",
+      "priceNote": "A $50 one-time application fee brings the first three-credit class to $275. Some courses require separate materials.",
       "limit": "Not stated",
-      "eligibility": "10th–12th grade, 3.0 GPA. “Not all states and high schools have a partnership with USU.”",
+      "eligibility": "Out-of-state students in grades 10–12 with a 3.0 GPA and current high school transcript. Ask USU whether your state and school qualify. Utah students use the Concurrent Enrollment route during the school year.",
       "courses": "Select online courses, including College Algebra (spring) and U.S. government. No composition listed."
     },
     {
       "name": "Oral Roberts University Advantage",
       "url": "https://oru.edu/admissions/advantage/index.php",
       "price": "$79",
-      "priceNote": "Plus $25 per credit for digital textbooks ($104 all-in).",
+      "priceNote": "$25 per credit for digital textbooks ($104 combined per credit).",
       "limit": "30 credits; 10 per semester",
       "eligibility": "Online grades 9–12, ages 13+, 3.0 GPA",
-      "courses": "Course titles not inventoried."
+      "courses": "Course titles not inventoried.",
+      "homeschool": {
+        "cutoffs": {"minAge": 13, "minGrade": 9},
+        "approval": "A homeschool parent can complete the High School Approval Form. ORU requires a high school transcript for the on-campus option.",
+        "scope": "Online independent study is available to homeschool students in grades 9–12.",
+        "applicationUrl": "https://oru.edu/admissions/complete-enrollment/application-checklist/checklist-dual.php",
+        "transcriptIssuer": "Oral Roberts University",
+        "transcriptUrl": "https://oru.edu/current-students/my-enrollment/registrar/order-transcript.php"
+      }
     },
     {
       "name": "Evangel University Dual Enrollment",
       "url": "https://www.evangel.edu/future-students/admissions/dual-enrollment/",
       "price": "$85",
-      "priceNote": "$255 per 3-credit online course.",
+      "priceNote": "$255 tuition per three-credit online course. Lab and other course fees may apply.",
       "limit": "Up to two courses per term",
-      "eligibility": "Juniors and seniors, 3.0 GPA, counselor certification. Online dual enrollment is not open to new students in Connecticut, Maryland, Michigan, Minnesota, New Hampshire, New Mexico, North Carolina, North Dakota, Oregon, Rhode Island, Virginia, Wisconsin or Washington, D.C.",
+      "eligibility": "Juniors and seniors, 3.0 GPA, counselor certification. Online dual enrollment is closed to new students in Connecticut, Maryland, Michigan, Minnesota, New Hampshire, New Mexico, New York, North Carolina, North Dakota, Oregon, Rhode Island, Virginia, Wisconsin and Washington, D.C.",
+      "eligibilityUrl": "https://www.evangel.edu/state-compliance-disclosure/",
       "courses": "Fall 2026 online list includes ENGL 111 Composition, PSYC 112, HIST 111, GOVT 170, MATH 210 Statistics and critical reasoning."
     },
     {
@@ -117,16 +167,24 @@
       "name": "LeTourneau University Dual Credit",
       "url": "https://www.letu.edu/admissions/dual-credit.html",
       "price": "$99",
-      "priceNote": "Textbooks extra.",
+      "priceNote": "Required textbooks or calculators cost extra.",
       "limit": "9 credits per semester",
       "eligibility": "Grades 9–12, unweighted 3.0 GPA",
-      "courses": "Online list includes ENGL 1013/1023, MATH 1203, PSYC 2013, HIST 2123, COMM 1113."
+      "courses": "Online list includes ENGL 1013/1023, MATH 1203, PSYC 2013, HIST 2123, COMM 1113.",
+      "homeschool": {
+        "cutoffs": {"minGrade": 9},
+        "approval": "Parent or legal guardian consent and a copy of the homeschool transcript.",
+        "scope": "The final term to participate is the spring of the student’s senior year. Check the deadline for the online semester you want.",
+        "applicationUrl": "https://www.letu.edu/admissions/files/Dual_Credit_Enrollment_Procedures.pdf",
+        "transcriptIssuer": "LeTourneau University",
+        "transcriptUrl": "https://www.letu.edu/academics/registrar/transcripts.html"
+      }
     },
     {
       "name": "Columbia International University Dual Enrollment",
       "url": "https://ciu.edu/academics/dualenrollment/",
       "price": "$100",
-      "priceNote": "$300 per 3-credit course. Online classes are asynchronous. ABHE and SACSCOC.",
+      "priceNote": "$300 tuition per three-credit course. Some courses carry separate fees. Online classes are asynchronous.",
       "limit": "12 credits per semester",
       "eligibility": "Sophomores, juniors and seniors, 3.0 unweighted GPA",
       "courses": "Not inventoried."
@@ -138,7 +196,15 @@
       "priceNote": "$330 per course; labs $440.",
       "limit": "Not stated",
       "eligibility": "Age 15+. No GPA minimum stated.",
-      "courses": "ENG 102, ENG 104, MAT 114, PSY 101, U.S. history."
+      "courses": "ENG 102, ENG 104, MAT 114, PSY 101, U.S. history.",
+      "homeschool": {
+        "cutoffs": {"minAge": 15},
+        "approval": "Register directly using the online form and provide proof of age. Check the registration form for any consent needed.",
+        "scope": "Students age 15 and up can enroll independently. A local partner high school is optional.",
+        "applicationUrl": "https://www.ccu.edu/academy/dual-enrollment/students/",
+        "transcriptIssuer": "Colorado Christian University",
+        "transcriptUrl": "https://www.ccu.edu/academy/transcripts/"
+      }
     },
     {
       "name": "Columbia College (Missouri) Dual Enrollment",
@@ -146,7 +212,8 @@
       "price": "$125",
       "priceNote": "2026–27 online and nationwide dual enrollment rate.",
       "limit": "Not stated",
-      "eligibility": "10th grade 3.0 GPA; 11th–12th 2.5 GPA",
+      "eligibility": "Grade 9 requires a 3.0 GPA plus ACT 29 or a top-10% class rank. Grade 10 requires a 3.0 GPA and grades 11–12 need a 2.5. School and parent approval are required.",
+      "eligibilityUrl": "https://www.ccis.edu/policies/high-school-dual-enrollment",
       "courses": "Not inventoried."
     },
     {
@@ -155,17 +222,32 @@
       "price": "About $142 if converted",
       "priceNote": "$25 to enroll plus $400 to add the credit to an ASU transcript, within one year. $425 per course; about $141.67 per credit for a 3-credit course.",
       "limit": "No program cap stated",
-      "eligibility": "No application or GPA minimum. Under-18 learners need parental consent.",
-      "courses": "Gen eds include ENG 101, MAT 117 and PSY 101."
+      "eligibility": "Enroll at any age without an admission application or a minimum GPA. Learners under 18 need parental consent.",
+      "courses": "Gen eds include ENG 101, MAT 117 and PSY 101.",
+      "homeschool": {
+        "approval": "Families register directly. Learners under 18 need parental consent and must verify their identity.",
+        "scope": "Available without a school partnership or admission application. Credit appears after the student passes and pays to add the course within one year.",
+        "applicationUrl": "https://ulc.asu.edu/newsroom/how-homeschool-students-can-do-dual-enrollment-online-with-asu-universal-learner-courses/",
+        "transcriptIssuer": "Arizona State University",
+        "transcriptUrl": "https://ulc.asu.edu/how-it-works/how-to-get-college-credit/"
+      }
     },
     {
       "name": "Taylor University Online Dual Enrollment",
       "url": "https://www.taylor.edu/academics/programs/online/dual-enrollment-online/",
       "price": "$200",
-      "priceNote": "Self-paced, up to four months, start anytime.",
+      "priceNote": "Self-paced, up to four months, start anytime. Order any required textbooks separately.",
       "limit": "24 credits at the discounted rate",
-      "eligibility": "Ages 16–19. No state restriction stated.",
-      "courses": "Not inventoried."
+      "eligibility": "Standard admission ages 16–19. Taylor invites families with younger students to ask for individual consideration.",
+      "courses": "Not inventoried.",
+      "homeschool": {
+        "cutoffs": {"minAge": 16, "maxAge": 19},
+        "approval": "Apply online and confirm any minor consent steps with Taylor before registering.",
+        "scope": "Ages 16–19 for the online discount. Check course prerequisites and the time allowed to complete the class.",
+        "applicationUrl": "https://www.taylor.edu/academics/programs/online/dual-enrollment-online/",
+        "transcriptIssuer": "Taylor University",
+        "transcriptUrl": "https://www.taylor.edu/about/offices/registrar/transcripts"
+      }
     }
   ],
   "aceProviders": [
@@ -190,7 +272,7 @@
     {
       "name": "CLEP exams",
       "href": "/credit-sources/clep/",
-      "price": "$97 exam fee, plus $30 for remote proctoring",
+      "price": "$97 exam fee, plus a test center fee or $30 for remote proctoring",
       "record": "Credit by exam. The receiving school decides the award."
     }
   ],

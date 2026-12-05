@@ -3,7 +3,8 @@
   'use strict';
   const CHOICE='degreesteps-growth-choice-v1';
   const EVENTS=['landing_view','plan_previewed','course_saved','plan_started','account_plan_saved','first_task_completed','finder_used','guided_started','guided_quiz_started','guided_results','plan_built','credits_worth_used','transfer_page_view','provider_click','school_email','share_link_copied','school_inquiry','plan_review_request'];
-  const CONTEXTS=['home','article','provider','school','degree-plan','workspace','transfer'];
+  const CONTEXTS=['home','article','provider','school','degree-plan','workspace','transfer','homeschool'];
+  const HOMESCHOOL_EVENTS=['landing_view','finder_used','plan_started','plan_built','course_saved'];
   const PROVIDERS=['Sophia','Study.com','StraighterLine','Saylor','CLEP','DSST','Christian Leaders Institute','other'];
   const ACTIONS=['open','copy'],INQUIRY_ACTIONS=['submitted'];
   // Plan ids must be in the public plan library index. The index is read only when an event names a plan.
@@ -33,6 +34,7 @@
     const dims=typeof dimensions==='string'?{planId:dimensions}:dimensions&&typeof dimensions==='object'?dimensions:{};
     const {planId,provider,action}=dims;
     if(!enabled()||!EVENTS.includes(event)||!CONTEXTS.includes(source)||planId!==undefined&&!(typeof planId==='string'&&PLAN.test(planId))||!root.fetch)return false;
+    if(source==='homeschool'&&(!HOMESCHOOL_EVENTS.includes(event)||planId!==undefined||provider!==undefined||action!==undefined))return false;
     if(event==='provider_click'?!PROVIDERS.includes(provider):provider!==undefined)return false;
     if(event==='school_email'?!ACTIONS.includes(action):event==='school_inquiry'?!INQUIRY_ACTIONS.includes(action):action!==undefined)return false;
     const key=event+'|'+source+'|'+(planId||'')+'|'+(provider||action||'');if(sent.has(key)||sent.size>=64)return false;sent.add(key);

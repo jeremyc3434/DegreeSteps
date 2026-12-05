@@ -9,6 +9,12 @@ export const PRODUCTION_ORIGIN='https://degreesteps.com';
 const PUBLIC_ORIGIN='https://degreesteps.com',MAX_LOCAL_BYTES=16*1024*1024;
 const required=[['/robots.txt','robots.txt'],['/','index.html'],['/brand.css','brand.css'],['/data/credit-sources.json','data/credit-sources.json'],['/data/program-catalog.json','data/program-catalog.json'],['/courses.html','courses.html'],['/courses.js','courses.js'],['/data/course-catalog.json','data/course-catalog.json'],['/portal.html','portal.html'],['/portal.js','portal.js'],['/guide-engine.js','guide-engine.js'],['/sheet-state.js','sheet-state.js'],['/student-checklist.js','student-checklist.js'],['/journey-engine.js','journey-engine.js'],['/school.js','school.js'],['/degree-audit.html','degree-audit.html'],['/degree-audit.js','degree-audit.js'],['/requirements-baselines.js','requirements-baselines.js'],['/data/requirements-baselines.json','data/requirements-baselines.json'],['/sheet.js','sheet.js'],...STUDENT_RELEASE_ASSETS,['/sitemap.xml','sitemap.xml']];
 const optional=[
+ '/homeschool/',
+ '/high-school/dual-enrollment/',
+ '/high-school/homeschool-dual-enrollment/',
+ '/high-school/homeschool-dual-enrollment/north-carolina/',
+ '/high-school/homeschool-dual-enrollment/ohio/',
+ '/high-school/homeschool-dual-enrollment/transcript-worksheet/',
  '/blog/maine-90-credit-applied-bachelors-degrees/',
  '/blog/wgu-single-courses-prices-transfer-and-assessments/',
  '/blog/purdue-global-exceltrack-and-professional-studies-subscription-costs/',

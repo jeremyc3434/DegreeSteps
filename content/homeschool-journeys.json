@@ -1,0 +1,101 @@
+[
+  {
+    "id": "find-program",
+    "label": "Find a program",
+    "description": "Find a college that works with homeschool students and check what it takes to enroll.",
+    "steps": [
+      {
+        "id": "check-state-option",
+        "label": "Start with your state’s option",
+        "detail": "Find your state’s option. Check eligible grades, who signs, the next deadline, and whether funding requires a separate application."
+      },
+      {
+        "id": "compare-online-options",
+        "label": "Compare costs and delivery",
+        "detail": "Check your total cost after funding, including fees and books. Compare the term dates and format with online programs that accept homeschoolers.",
+        "action": {"label": "Compare online programs", "url": "/high-school/dual-enrollment/#homeschool-online-programs"}
+      },
+      {
+        "id": "choose-first-course",
+        "label": "Pick a first course",
+        "detail": "Confirm prerequisites and withdrawal rules. Write down the issuing college and course number so you can check both credits before enrolling.",
+        "action": {"label": "Open the course worksheet", "url": "/high-school/homeschool-dual-enrollment/transcript-worksheet/#homeschool-course-worksheet"}
+      }
+    ]
+  },
+  {
+    "id": "check-course",
+    "label": "Check a course",
+    "description": "Find out where one course could fit on your high school transcript and in your future degree.",
+    "steps": [
+      {
+        "id": "confirm-high-school-credit",
+        "label": "Confirm the high school credit",
+        "detail": "Ask whoever issues your diploma which subject the course covers and how much high school credit they’ll record.",
+        "action": {"label": "Fill out the course worksheet", "url": "/high-school/homeschool-dual-enrollment/transcript-worksheet/#homeschool-course-worksheet"}
+      },
+      {
+        "id": "check-college-equivalency",
+        "label": "Look up the college equivalent",
+        "detail": "Use the receiving college’s equivalency tool. If you’re undecided, look up the same course at two likely colleges. The DegreeSteps directory covers selected providers.",
+        "action": {"label": "Search the transfer course directory", "url": "/transfer/"}
+      },
+      {
+        "id": "verify-degree-placement",
+        "label": "Get the degree placement in writing",
+        "detail": "Ask which requirement the course fills, what grade you need, and whether using it toward high school graduation affects credit.",
+        "action": {"label": "Use the college email template", "url": "/high-school/homeschool-dual-enrollment/transcript-worksheet/#hs-email-title"}
+      }
+    ]
+  },
+  {
+    "id": "keep-records",
+    "label": "Prepare transcripts",
+    "description": "Document what you earned and know which official records to send when you apply.",
+    "steps": [
+      {
+        "id": "record-homeschool-credit",
+        "label": "Update your homeschool transcript",
+        "detail": "After grades post, record the course code, issuing college, term, grade, and the high school credit your diploma issuer awards. Keep the syllabus and approvals.",
+        "action": {"label": "See a transcript example", "url": "/high-school/homeschool-dual-enrollment/transcript-worksheet/#homeschool-transcript-example"}
+      },
+      {
+        "id": "order-college-transcript",
+        "label": "Order the official college transcript",
+        "detail": "Ask each issuing college’s registrar how to send an official transcript. Follow the destination’s delivery instructions and deadline.",
+        "action": {"label": "Review the transcript checklist", "url": "/high-school/homeschool-dual-enrollment/transcript-worksheet/#hs-records-title"}
+      },
+      {
+        "id": "verify-posted-records",
+        "label": "Check what posted",
+        "detail": "Check that the issuing college shows the right course, grade, and credits. After the receiving college evaluates it, verify where it landed in your degree audit.",
+        "action": {"label": "See how to check a degree audit", "url": "/guides/degree-audit-and-what-if/"}
+      }
+    ]
+  },
+  {
+    "id": "plan-degree",
+    "label": "Plan a degree",
+    "description": "Choose a target degree, confirm your admissions route, and plan courses around requirements.",
+    "steps": [
+      {
+        "id": "compare-target-degrees",
+        "label": "Pick a target college and major",
+        "detail": "Compare the requirements for two likely degrees. Look for a course that fills a named requirement in both if you’re undecided.",
+        "action": {"label": "Explore degree plans", "url": "/degree-plans/"}
+      },
+      {
+        "id": "confirm-admission-status",
+        "label": "Check how you’ll apply",
+        "detail": "Ask admissions whether you’ll apply as a first-year student and whether credits affect scholarship eligibility. Check again before taking college courses after graduation.",
+        "action": {"label": "Read the admissions and credit checks", "url": "/high-school/homeschool-dual-enrollment/#hs-before-pay"}
+      },
+      {
+        "id": "build-high-school-plan",
+        "label": "Build a plan around what counts",
+        "detail": "Start with your target degree. Verify each course with the receiving college and leave room for courses you’ll need to take there.",
+        "action": {"label": "Build my high school plan", "url": "/start.html?from=homeschool"}
+      }
+    ]
+  }
+]

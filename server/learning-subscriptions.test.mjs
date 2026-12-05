@@ -44,7 +44,7 @@ const run=(extra={})=>({userId:USER,projectId:crypto.randomUUID(),requestId:cryp
 const known={input_tokens:1000,output_tokens:100,cache_creation_input_tokens:0,cache_read_input_tokens:0};
 
 test('D1-0026 is additive and stores only Stripe identifiers, status and dates',()=>{
-  const last=journal.entries.at(-1);assert.equal(last.tag,'0026_learning_subscriptions');
+  assert.equal(journal.entries.find(entry=>entry.idx===26)?.tag,'0026_learning_subscriptions');
   const sql=readFileSync(new URL('../drizzle/0026_learning_subscriptions.sql',import.meta.url),'utf8');
   assert.doesNotMatch(sql,/\b(?:ALTER|DROP|UPDATE|DELETE|INSERT)\b/i);
   assert.deepEqual([...sql.matchAll(/CREATE (?:UNIQUE )?(?:TABLE|INDEX) `([a-z_]+)`/g)].map(m=>m[1]),['learning_subscriptions','learning_subscriptions_customer','learning_subscriptions_subscription','learning_subscriptions_access']);
