@@ -1,5 +1,6 @@
 /** State-specific application, transcript, and transfer guidance for homeschool families. */
 import {homeschoolPath} from './homeschool-guide.mjs';
+import {homeschoolChecklistPrograms} from './homeschool-state-options.mjs';
 
 const escape = value => String(value).replace(/[&<>"']/g, character => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -22,6 +23,10 @@ function articleParagraphs(section) {
 export function renderHomeschoolStateGuide(guide) {
   const reviewDate = new Intl.DateTimeFormat('en-US', {dateStyle: 'long', timeZone: 'UTC'}).format(new Date(guide.reviewedOn));
   const worksheetPath = homeschoolPath + 'transcript-worksheet/';
+  const slug = guide.path.slice(homeschoolPath.length, -1);
+  const program = homeschoolChecklistPrograms[slug];
+  const checklist = program
+    ? `<a class="text-link" href="${homeschoolPath}application-checklist/#${slug}">Check ${program} dates and forms</a>` : '';
   const steps = guide.steps.map(step => `
     <li>
       <h3>${escape(step.heading)}</h3>
@@ -41,7 +46,7 @@ export function renderHomeschoolStateGuide(guide) {
 <section class="site-container page-intro hs-hero">
   <h1>${escape(guide.title)}</h1>
   <p class="page-lede">${escape(guide.lede)}</p>
-  <div class="hs-actions"><a class="site-button" href="#state-application">Get application steps</a><a class="text-link" href="${worksheetPath}">Open the course checklist</a></div>
+  <div class="hs-actions"><a class="site-button" href="#state-application">Get application steps</a>${checklist}<a class="text-link" href="${worksheetPath}">Open the course checklist</a></div>
 </section>
 
 <section class="site-container hs-section" aria-labelledby="state-application">

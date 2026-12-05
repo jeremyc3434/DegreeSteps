@@ -6,6 +6,7 @@ const { collegeTranscriptPrograms } = require('./content/high-school-dual-enroll
 const origin = 'http://127.0.0.1:8133';
 const hub = '/homeschool/';
 const guide = '/high-school/homeschool-dual-enrollment/';
+const applicationChecklist = guide + 'application-checklist/';
 const storageKey = 'degreesteps-homeschool-state';
 const homeschoolPrograms = collegeTranscriptPrograms.filter(program => program.homeschool);
 const nationwidePrograms = homeschoolPrograms.filter(program => program.homeschool.nationwideSource);
@@ -156,6 +157,45 @@ function programLinks(options) {
     await page.getByLabel('Issuing college').fill('Example College');
     await page.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
     assert.equal(await page.locator('#hs-worksheet-issuer + .hs-worksheet-print-value').textContent(), 'Example College');
+
+    await page.goto(origin + hub);
+    await statePicker.selectOption('FL');
+    await hubState.getByRole('link', { name: 'View the Valencia College application checklist' }).click();
+    assert.equal(page.url(), origin + applicationChecklist + '#florida');
+    const checklistState = page.getByRole('combobox', { name: 'State', exact: true });
+    const checklistProgram = page.getByRole('combobox', { name: 'Program', exact: true });
+    const checklistTerm = page.getByRole('combobox', { name: 'Term', exact: true });
+    const visibleTerms = page.locator('[data-hs-application-term]:visible');
+    await checklistState.waitFor();
+    assert.equal(await checklistState.inputValue(), 'FL');
+    assert.equal(await checklistProgram.inputValue(), 'valencia');
+    assert.equal(await checklistTerm.inputValue(), 'fall-2027');
+    assert.equal(await visibleTerms.count(), 1);
+    assert(await visibleTerms.getByText('January 2027', { exact: true }).isVisible());
+    assert.equal(await visibleTerms.getByText('Exact date pending', { exact: true }).count(), 2);
+    await checklistTerm.selectOption('spring-2027');
+    assert.match(await visibleTerms.innerText(), /Closed to new applicants/);
+    assert.equal(await visibleTerms.locator('time[datetime="2026-10-01"]').count(), 1);
+
+    await checklistState.selectOption('OH');
+    assert.equal(await checklistProgram.inputValue(), 'columbus-state');
+    assert.equal(await checklistTerm.inputValue(), 'fall-2027');
+    assert.equal(await visibleTerms.locator('time[datetime="2027-04-01"]').count(), 1);
+    assert.match(await page.locator('[data-hs-application-program]:visible .hs-application-steps').innerText(), /OH\|ID/);
+    await checklistState.selectOption('NC');
+    assert.equal(await checklistProgram.inputValue(), 'wake-tech');
+    assert.equal(await checklistTerm.inputValue(), 'summer-2027');
+    assert.match(await visibleTerms.innerText(), /Course schedule opens/);
+    assert.equal(await visibleTerms.locator('time[datetime="2027-04-01"]').count(), 1);
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    assert.equal(await page.evaluate(key => localStorage.getItem(key), storageKey), 'FL');
+    await checklistState.selectOption('');
+    assert(await checklistProgram.isDisabled());
+    assert(await checklistTerm.isDisabled());
+    assert.equal(await visibleTerms.count(), 0);
+    await page.goto(origin + applicationChecklist);
+    await checklistState.waitFor();
+    assert.equal(await checklistState.inputValue(), 'FL');
     assert.deepEqual(errors, []);
     await context.close();
 
@@ -180,8 +220,14 @@ function programLinks(options) {
     assert(await simplePage.getByRole('heading', { name: 'Before you register' }).isVisible());
     await simplePage.getByRole('link', { name: 'Worked course examples' }).click();
     assert.equal(await simplePage.locator('.hs-course-example:visible').count(), 6);
+    await simplePage.goto(origin + applicationChecklist);
+    assert(await simplePage.locator('#hs-application-controls').isHidden());
+    await simplePage.getByRole('navigation', { name: 'Application checklists by state' }).getByRole('link', { name: 'Ohio' }).click();
+    assert.equal(new URL(simplePage.url()).hash, '#ohio');
+    assert.equal(await simplePage.locator('#ohio [data-hs-application-term]:visible').count(), 2);
+    assert.equal(await simplePage.locator('#ohio .hs-application-steps ol > li').count(), 6);
     await simpleContext.close();
-    console.log('Passed all 50 state recommendations, nationwide filters, Florida guide, course examples, handout printing, and script-free fallbacks.');
+    console.log('Passed all 50 state recommendations, nationwide filters, course resources, term-specific application checklists, and script-free fallbacks.');
   } finally {
     await browser.close();
   }

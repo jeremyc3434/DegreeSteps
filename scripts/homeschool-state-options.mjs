@@ -119,12 +119,19 @@ const detailedGuides = {
   NC: ['north-carolina', 'North Carolina'],
   OH: ['ohio', 'Ohio']
 };
+export const homeschoolChecklistPrograms = {
+  florida: 'Valencia College',
+  'north-carolina': 'Wake Tech',
+  ohio: 'Columbus State'
+};
 
 function renderStateDetails(option, homeschoolPath) {
   const detailed = detailedGuides[option.state];
+  const checklist = detailed && homeschoolChecklistPrograms[detailed[0]];
   return `<div data-hs-state-options>
         ${option.programs.map(renderStateOption).join('\n        ')}${detailed ? `
-        <p class="hs-state-detailed"><a href="${homeschoolPath}${detailed[0]}/">Read our ${detailed[1]} application guide</a></p>` : ''}
+        <p class="hs-state-detailed"><a href="${homeschoolPath}${detailed[0]}/">Read our ${detailed[1]} application guide</a></p>` : ''}${checklist ? `
+        <p class="hs-state-detailed"><a href="${homeschoolPath}application-checklist/#${detailed[0]}">View the ${checklist} application checklist</a></p>` : ''}
         <p class="hs-state-review">Sources checked <time datetime="2026-12-05">December 5, 2026</time>.</p>
       </div>`;
 }

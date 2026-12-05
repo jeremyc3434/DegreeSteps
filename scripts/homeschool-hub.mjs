@@ -76,6 +76,7 @@ export function renderHomeschoolHub(journeys, stateOptions, nationwidePrograms) 
   <h2 id="hs-hub-resources">Homeschool college credit resources</h2>
   <ul class="hs-hub-resources">
     <li><a href="${homeschoolPath}#hs-state-directory">Dual enrollment in all 50 states</a></li>
+    <li><a href="${homeschoolPath}application-checklist/">Application dates and forms in three states</a></li>
     <li><a href="${online}">Online programs for homeschoolers</a></li>
     <li><a href="${homeschoolPath}course-examples/">Worked course examples in three states</a></li>
     <li><a href="${homeschoolPath}first-semester/">Printable first-semester handout for families and co-ops</a></li>
