@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "school": "Antioch University",
+  "shortName": "Antioch",
+  "slug": "antioch-university",
+  "officialUrl": "https://www.antioch.edu/",
+  "seoTitle": "Antioch University: online tuition and transfer credit",
+  "description": "Antioch University Online: $520 per semester credit for bachelor’s completion ($580 from Jan 2027) and up to 90 transfer semester units.",
+  "verdict": "A private nonprofit university with campuses in Los Angeles, Santa Barbara, Seattle and Yellow Springs, Ohio, plus Antioch University Online. Online bachelor’s completion costs $520 per semester credit before January 2027 and $580 from January 2027, and online undergraduates can transfer up to 90 semester units.",
+  "primaryAction": {
+    "label": "Build my plan at this school",
+    "href": "/portal.html?school=Antioch%20University"
+  },
+  "actionNote": "Free to use. Antioch decides how your credit applies.",
+  "checkedOn": "2026-12-04",
+  "cityMap": {
+    "src": "/images/schools/antioch-university-map.webp",
+    "srcset": "/images/schools/antioch-university-map-480.webp 480w, /images/schools/antioch-university-map-780.webp 780w, /images/schools/antioch-university-map.webp 960w",
+    "sizes": "(max-width: 680px) calc(100vw - 40px), (max-width: 1280px) 38vw, 480px",
+    "width": 960,
+    "height": 720,
+    "alt": "Map of Yellow Springs, Ohio, with an orange pin at Antioch University’s Dayton Street address west of the village center.",
+    "caption": "Yellow Springs, OH · Antioch University address; bachelor’s completion is also online",
+    "lat": 39.8034658,
+    "lon": -83.9085651,
+    "zoom": 14,
+    "address": "Antioch University, 900 Dayton St., Yellow Springs, OH"
+  },
+  "sources": [
+    {
+      "id": "usdoe-dapip",
+      "title": "U.S. Department of Education DAPIP: institutional accreditation records",
+      "url": "https://ope.ed.gov/dapip/#/download-data-files",
+      "checkedOn": "2026-12-04"
+    },
+    {
+      "id": "antioch-tuition",
+      "title": "Antioch University: online tuition and fees",
+      "url": "https://www.antioch.edu/admission-aid/tuition-fees/tuition-and-fees-online/",
+      "checkedOn": "2026-12-04"
+    },
+    {
+      "id": "antioch-catalog",
+      "title": "Antioch University 2026–27 academic catalog (tuition table; transfer and prior learning policy)",
+      "url": "https://www.antioch.edu/wp-content/uploads/2026/11/2026-27-Academic-Catalog-V3_2026.11.10.pdf",
+      "checkedOn": "2026-12-04"
+    },
+    {
+      "id": "antioch-transfer",
+      "title": "Antioch University Online: unofficial transcript evaluation",
+      "url": "https://www.antioch.edu/admission-aid/admissions/unofficial-transcript-evaluation/auo-unofficial-transcript-evaluation/",
+      "checkedOn": "2026-12-04"
+    }
+  ],
+  "facts": [
+    {
+      "label": "Accreditation",
+      "value": "HLC",
+      "note": "Higher Learning Commission; reported active.",
+      "sourceIds": [
+        "usdoe-dapip"
+      ]
+    },
+    {
+      "label": "Tuition",
+      "value": "$520 per semester credit (online bachelor’s completion)",
+      "note": "All majors, before January 2027. The 2026–27 catalog lists $580 per semester credit as of January 2027.",
+      "sourceIds": [
+        "antioch-tuition",
+        "antioch-catalog"
+      ]
+    },
+    {
+      "label": "Transfer credit cap",
+      "value": "Up to 90 semester units",
+      "note": "For online undergraduate programs. Transfer and prior learning credit combined may not exceed 75% of the program’s required credits; prior learning alone is capped at 25%.",
+      "sourceIds": [
+        "antioch-transfer",
+        "antioch-catalog"
+      ]
+    },
+    {
+      "label": "Residency requirement",
+      "value": "About 30 of 120 credits at Antioch (derived)",
+      "note": "Derived from the 90-unit transfer cap and the 75% limit on transfer plus prior learning credit.",
+      "sourceIds": [
+        "antioch-transfer",
+        "antioch-catalog"
+      ]
+    }
+  ],
+  "pros": [
+    {
+      "text": "Online students can transfer up to 90 semester units.",
+      "sourceIds": [
+        "antioch-transfer"
+      ]
+    },
+    {
+      "text": "One published rate for bachelor’s completion across all majors.",
+      "sourceIds": [
+        "antioch-tuition"
+      ]
+    }
+  ],
+  "cons": [
+    {
+      "text": "The online rate rises to $580 per semester credit in January 2027.",
+      "sourceIds": [
+        "antioch-catalog"
+      ]
+    },
+    {
+      "text": "Prior learning credit is capped at 25% of required credits.",
+      "sourceIds": [
+        "antioch-catalog"
+      ]
+    }
+  ],
+  "bestFor": [
+    "Adults with substantial college credit who want to finish a bachelor’s degree online."
+  ],
+  "notFor": [
+    "Students starting with few or no college credits who want a four-year campus program."
+  ],
+  "faq": [
+    {
+      "question": "How much is Antioch University online tuition?",
+      "answer": "Antioch University lists $520 per semester credit for online bachelor’s completion in all majors before January 2027. Its 2026–27 catalog lists $580 per semester credit as of January 2027."
+    },
+    {
+      "question": "How many credits can I transfer to Antioch University?",
+      "answer": "Antioch University accepts up to 90 semester units of transfer credit for online undergraduate programs. Transfer and prior learning credit together may not exceed 75% of the credits your program requires."
+    },
+    {
+      "question": "Is Antioch University accredited?",
+      "answer": "Yes. Antioch University is institutionally accredited by the Higher Learning Commission (HLC). Antioch University is separate from Antioch College."
+    }
+  ],
+  "requestPlanHref": "/request-plan.html?school=Antioch%20University"
+}

@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "school": "Central Michigan University",
+  "shortName": "CMU",
+  "slug": "central-michigan-university",
+  "officialUrl": "https://online.cmich.edu/",
+  "seoTitle": "Central Michigan University Online: tuition and transfer",
+  "description": "CMU Online: $519 per credit below 56 credits, $575 after, up to 60 transfer credits, and 30 semester hours at Central Michigan University.",
+  "verdict": "A public university in Mount Pleasant, Michigan, offering bachelor’s degrees online through CMU Online. Online undergraduate tuition is $519 per credit hour for students with fewer than 56 credits and $575 after that, CMU accepts up to 60 transfer credit hours toward a degree, and 30 semester hours must be earned at CMU.",
+  "primaryAction": {
+    "label": "Build my plan at this school",
+    "href": "/portal.html?school=Central%20Michigan%20University"
+  },
+  "actionNote": "Free to use. CMU decides how your credit applies.",
+  "checkedOn": "2026-12-04",
+  "campusPhoto": {
+    "src": "/images/schools/cmu-park-library.webp",
+    "width": 1200,
+    "height": 900,
+    "campus": "Park Library, Mount Pleasant campus",
+    "alt": "Charles V. Park Library at Central Michigan University, a brick building with a curved glass rotunda behind a lawn and walkway.",
+    "credit": {
+      "title": "CMU Park Library.JPG",
+      "author": "Cjh1452000",
+      "license": "Public domain (released by the author)",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:CMU_Park_Library.JPG",
+      "originalFile": "https://upload.wikimedia.org/wikipedia/commons/2/23/CMU_Park_Library.JPG",
+      "changes": "Cropped to 4:3 and resized",
+      "checkedOn": "2026-12-04"
+    }
+  },
+  "sources": [
+    {
+      "id": "usdoe-dapip",
+      "title": "U.S. Department of Education DAPIP: institutional accreditation records",
+      "url": "https://ope.ed.gov/dapip/#/download-data-files",
+      "checkedOn": "2026-12-04"
+    },
+    {
+      "id": "cmu-tuition",
+      "title": "CMU Online: online tuition and fees (per credit hour)",
+      "url": "https://online.cmich.edu/tuition/online-tuition-and-fees",
+      "checkedOn": "2026-12-04"
+    },
+    {
+      "id": "cmu-admissions",
+      "title": "CMU Online: admissions (transfer credit)",
+      "url": "https://online.cmich.edu/admissions",
+      "checkedOn": "2026-12-04"
+    },
+    {
+      "id": "cmu-grad",
+      "title": "Central Michigan University 2026–2027 undergraduate bulletin: summary of graduation requirements",
+      "url": "https://cmich.smartcatalogiq.com/en/2026-2027/undergraduate-bulletin/graduation-requirements/summary-of-graduation-requirements",
+      "checkedOn": "2026-12-04"
+    }
+  ],
+  "facts": [
+    {
+      "label": "Accreditation",
+      "value": "HLC",
+      "note": "Higher Learning Commission; reported active.",
+      "sourceIds": [
+        "usdoe-dapip"
+      ]
+    },
+    {
+      "label": "Tuition",
+      "value": "$519–$575 per credit hour (CMU Online)",
+      "note": "$519 for lower-level students (fewer than 56 credit hours) and $575 for upper-level and continuing students. Military rate: $250. Federal and State of Michigan employees: $441 lower level, $489 upper level.",
+      "sourceIds": [
+        "cmu-tuition"
+      ]
+    },
+    {
+      "label": "Transfer credit cap",
+      "value": "Up to 60 credit hours",
+      "note": "CMU Online says it accepts up to 60 credit hours that can be applied to your degree. The bulletin also requires 60 semester hours from an accredited four-year institution, with exceptions for articulation agreements.",
+      "sourceIds": [
+        "cmu-admissions",
+        "cmu-grad"
+      ]
+    },
+    {
+      "label": "Residency requirement",
+      "value": "30 semester hours at CMU",
+      "note": "CMU Online courses count as residence credit. CLEP, prior learning and credit by examination do not count toward residency.",
+      "sourceIds": [
+        "cmu-grad"
+      ]
+    }
+  ],
+  "pros": [
+    {
+      "text": "CMU Online courses count toward the 30-hour residency requirement.",
+      "sourceIds": [
+        "cmu-grad"
+      ]
+    },
+    {
+      "text": "Military rate of $250 per credit hour.",
+      "sourceIds": [
+        "cmu-tuition"
+      ]
+    }
+  ],
+  "cons": [
+    {
+      "text": "Only up to 60 transfer credit hours can be applied to a degree.",
+      "sourceIds": [
+        "cmu-admissions"
+      ]
+    },
+    {
+      "text": "CLEP and prior learning credit do not count toward residency.",
+      "sourceIds": [
+        "cmu-grad"
+      ]
+    }
+  ],
+  "bestFor": [
+    "Michigan residents, military students and adults who want an online degree from a public university."
+  ],
+  "notFor": [
+    "Students with more than 60 transfer credits who want to use all of them."
+  ],
+  "faq": [
+    {
+      "question": "How much is CMU Online tuition?",
+      "answer": "CMU Online lists $519 per credit hour for undergraduates with fewer than 56 credit hours and $575 for upper-level and continuing students. The military rate is $250 per credit hour."
+    },
+    {
+      "question": "How many credits can I transfer to Central Michigan University?",
+      "answer": "CMU Online says it accepts up to 60 credit hours that can be applied to your degree. Bachelor’s students must also earn at least 30 semester hours at CMU, and CMU Online courses count."
+    },
+    {
+      "question": "Is Central Michigan University accredited?",
+      "answer": "Yes. Central Michigan University is institutionally accredited by the Higher Learning Commission (HLC)."
+    }
+  ],
+  "requestPlanHref": "/request-plan.html?school=Central%20Michigan%20University"
+}

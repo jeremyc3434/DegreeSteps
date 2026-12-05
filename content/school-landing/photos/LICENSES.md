@@ -293,3 +293,55 @@ Static map images used in the header-photo slot when a school landing has no `ca
 - License: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
 - Changes: Cropped to 4:3 and resized to 1200×900
 - Checked: 2026-12-04
+
+## cityu-seattle.webp
+- Subject: A dark modern City University of Seattle building with a rounded corner sign on a sunny downtown street corner.
+- Source: https://commons.wikimedia.org/wiki/File:City_University_of_Seattle.jpg
+- Original: https://upload.wikimedia.org/wikipedia/commons/f/f4/City_University_of_Seattle.jpg
+- Author: LittleT889
+- License: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+- Changes: Cropped to 4:3 and resized to 1200×900
+- Checked: 2026-12-04
+
+## antioch-university-map.webp, antioch-university-map-780.webp, antioch-university-map-480.webp
+- Subject: Antioch University, 900 Dayton St., Yellow Springs, OH, zoom 14 (39.8034658, -83.9085651; OSM/Photon)
+- Sizes: 960×720, 780×585, 480×360, WebP
+- Caption on page: “Yellow Springs, OH · Antioch University address; bachelor’s completion is also online”
+- Map data © OpenStreetMap contributors (ODbL)
+- Why a map: Yellow Springs photos on Wikimedia Commons show Antioch College, a separate institution, so none could be used without misleading readers.
+
+## cmu-park-library.webp
+- Subject: Charles V. Park Library at Central Michigan University, a brick building with a curved glass rotunda behind a lawn and walkway.
+- Source: https://commons.wikimedia.org/wiki/File:CMU_Park_Library.JPG
+- Original: https://upload.wikimedia.org/wikipedia/commons/2/23/CMU_Park_Library.JPG
+- Author: Cjh1452000
+- License: Public domain (released by the author), https://creativecommons.org/publicdomain/mark/1.0/
+- Changes: Cropped to 4:3 and resized to 1200×900
+- Checked: 2026-12-04
+
+## astate-library.webp
+- Subject: Trees and lawn on the Arkansas State University campus in Jonesboro, with the Dean B. Ellis Library tower in the background.
+- Source: https://commons.wikimedia.org/wiki/File:ASUJonesboro_(7).JPG
+- Original: https://upload.wikimedia.org/wikipedia/commons/b/b5/ASUJonesboro_%287%29.JPG
+- Author: Zereshk
+- License: CC BY 3.0, https://creativecommons.org/licenses/by/3.0/
+- Changes: Cropped to 4:3 and resized to 1200×900
+- Checked: 2026-12-04
+
+## hssu-campus.webp
+- Subject: A brick gate pillar with a Harris-Stowe State University sign in front of a tall brick campus building in St. Louis.
+- Source: https://commons.wikimedia.org/wiki/File:Harris-Stowe_State_University.jpg
+- Original: https://upload.wikimedia.org/wikipedia/commons/f/f2/Harris-Stowe_State_University.jpg
+- Author: LittleT889
+- License: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+- Changes: Cropped to 4:3 and resized to 1200×900
+- Checked: 2026-12-04
+
+## laurel-ridge-sign.webp
+- Subject: A dark stone sign reading Laurel Ridge Community College, Middletown Campus, Welcome to Laurel Ridge, with evergreen trees behind it.
+- Source: https://commons.wikimedia.org/wiki/File:Laurel_Ridge_Community_College_sign.jpg
+- Original: https://upload.wikimedia.org/wikipedia/commons/4/4a/Laurel_Ridge_Community_College_sign.jpg
+- Author: APK
+- License: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+- Changes: Cropped to 4:3 and resized to 1200×900
+- Checked: 2026-12-04
