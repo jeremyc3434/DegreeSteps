@@ -227,3 +227,9 @@ body.public-page .hs-program-filter-inputs button {
 body.public-page .hs-program-filters [role="status"] {
   margin: 12px 0 0;
 }
+
+body.public-page .hs-state-review {
+  margin: 10px 0 0;
+  color: var(--public-muted);
+  font-size: .875rem;
+}

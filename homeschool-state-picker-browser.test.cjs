@@ -82,7 +82,7 @@ const storageKey = 'degreesteps-homeschool-state';
     await page.goto(origin + onlinePrograms);
     const programs = page.locator('#hs-homeschool-program-table tbody tr');
     assert.equal(await programs.count(), 10);
-    const age = page.getByLabel('Age at enrollment');
+    const age = page.getByLabel('Age for the term');
     const grade = page.getByLabel('Grade level or equivalent');
     const filterStatus = page.locator('#hs-program-filter-status');
     await age.selectOption('14');

@@ -99,6 +99,7 @@ function renderStateDetails(option, homeschoolPath) {
   return `<div data-hs-state-options>
         ${renderStateOption(option)}${option.alternative ? '\n        ' + renderStateOption(option.alternative) : ''}${detailed ? `
         <p class="hs-state-detailed"><a href="${homeschoolPath}${detailed[0]}/">Read our ${detailed[1]} application guide</a></p>` : ''}
+        <p class="hs-state-review">Sources checked <time datetime="2026-12-05">December 5, 2026</time>.</p>
       </div>`;
 }
 
