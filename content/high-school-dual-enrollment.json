@@ -32,6 +32,7 @@
       "eligibility": "Freshmen and sophomores 3.25 unweighted GPA; juniors and seniors 3.0. Online courses run 7 or 15 weeks.",
       "courses": "",
       "homeschool": {
+        "cutoffs": {"minGrade": 9},
         "approval": "Contact GCU’s dual-enrollment counselor for the homeschool registration process and required signatures.",
         "scope": "Independent homeschool students and co-ops can ask about online enrollment. Placement and course prerequisites may apply.",
         "applicationUrl": "https://www.gcu.edu/individual-courses/dual-enrollment/homeschool",
@@ -64,6 +65,7 @@
       "eligibility": "Juniors and seniors, including homeschool students who finished the sophomore year.",
       "courses": "Spring 2027 list includes WRIT 101 Writing in the Liberal Arts, business, Bible and humanities.",
       "homeschool": {
+        "cutoffs": {"minGrade": 11},
         "approval": "The student confirms approval from a parent, guardian, or guidance counselor on the Early College application.",
         "scope": "After the equivalent of sophomore year. Apply for a specific term and select from available online courses.",
         "applicationUrl": "https://admission.houghton.edu/register/ec",
@@ -96,6 +98,7 @@
       "eligibility": "Age 16+, completed sophomore year, 3.0 GPA",
       "courses": "Wide gen ed list.",
       "homeschool": {
+        "cutoffs": {"minAge": 16, "minGrade": 11},
         "approval": "Parent or guardian approval and an official homeschool transcript signed and sent by the homeschool administrator.",
         "scope": "Online and campus classes are available to homeschool students. Confirm availability and fees for your course and location.",
         "applicationUrl": "https://www.regent.edu/early-college/homeschool-resources/",
@@ -121,6 +124,7 @@
       "eligibility": "Online grades 9–12, ages 13+, 3.0 GPA",
       "courses": "Course titles not inventoried.",
       "homeschool": {
+        "cutoffs": {"minAge": 13, "minGrade": 9},
         "approval": "A homeschool parent can complete the High School Approval Form. ORU requires a high school transcript for the on-campus option.",
         "scope": "Online independent study is available to homeschool students in grades 9–12.",
         "applicationUrl": "https://oru.edu/admissions/complete-enrollment/application-checklist/checklist-dual.php",
@@ -164,6 +168,7 @@
       "eligibility": "Grades 9–12, unweighted 3.0 GPA",
       "courses": "Online list includes ENGL 1013/1023, MATH 1203, PSYC 2013, HIST 2123, COMM 1113.",
       "homeschool": {
+        "cutoffs": {"minGrade": 9},
         "approval": "Parent or legal guardian consent and a copy of the homeschool transcript.",
         "scope": "The final term to participate is the spring of the student’s senior year. Check the deadline for the online semester you want.",
         "applicationUrl": "https://www.letu.edu/admissions/files/Dual_Credit_Enrollment_Procedures.pdf",
@@ -189,6 +194,7 @@
       "eligibility": "Age 15+. No GPA minimum stated.",
       "courses": "ENG 102, ENG 104, MAT 114, PSY 101, U.S. history.",
       "homeschool": {
+        "cutoffs": {"minAge": 15},
         "approval": "Register directly using the online form and provide proof of age. Check the registration form for any consent needed.",
         "scope": "Students age 15 and up can enroll independently. A local partner high school is optional.",
         "applicationUrl": "https://www.ccu.edu/academy/dual-enrollment/students/",
@@ -211,7 +217,7 @@
       "price": "About $142 if converted",
       "priceNote": "$25 to enroll plus $400 to add the credit to an ASU transcript, within one year. $425 per course; about $141.67 per credit for a 3-credit course.",
       "limit": "No program cap stated",
-      "eligibility": "No application or GPA minimum. Under-18 learners need parental consent.",
+      "eligibility": "Enroll at any age without an admission application or a minimum GPA. Learners under 18 need parental consent.",
       "courses": "Gen eds include ENG 101, MAT 117 and PSY 101.",
       "homeschool": {
         "approval": "Families register directly. Learners under 18 need parental consent and must verify their identity.",
@@ -230,6 +236,7 @@
       "eligibility": "Ages 16–19. No state restriction stated.",
       "courses": "Not inventoried.",
       "homeschool": {
+        "cutoffs": {"minAge": 16, "maxAge": 19},
         "approval": "Apply online and confirm any minor consent steps with Taylor before registering.",
         "scope": "Ages 16–19 for the online discount. Check course prerequisites and the time allowed to complete the class.",
         "applicationUrl": "https://www.taylor.edu/academics/programs/online/dual-enrollment-online/",

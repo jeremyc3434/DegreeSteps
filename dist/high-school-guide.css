@@ -181,3 +181,49 @@ body.public-page .hs-state-option-sources {
 body.public-page .hs-state-detailed {
   margin: 12px 0 0;
 }
+
+body.public-page .hs-program-filters {
+  min-width: 0;
+  margin: 0 0 18px;
+  padding: 10px clamp(12px, 3vw, 20px) 16px;
+  border: 1px solid var(--tok-border, #d9e1ec);
+  border-radius: 12px;
+}
+body.public-page .hs-program-filters legend {
+  padding: 0 6px;
+  font-weight: 650;
+}
+body.public-page .hs-program-filters p {
+  max-width: 70ch;
+  margin: 0 0 12px;
+  color: var(--public-muted);
+  font-size: .9375rem;
+}
+body.public-page .hs-program-filter-inputs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px;
+}
+body.public-page .hs-program-filter-inputs label {
+  font-weight: 600;
+}
+body.public-page .hs-program-filter-inputs select {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 4px;
+  padding: 8px 12px;
+  border: 1px solid var(--public-muted);
+  border-radius: 8px;
+  background: #fff;
+  color: inherit;
+  font-weight: 400;
+}
+body.public-page .hs-program-filter-inputs button {
+  min-height: 44px;
+  padding: 8px 14px;
+}
+body.public-page .hs-program-filters [role="status"] {
+  margin: 12px 0 0;
+}

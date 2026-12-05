@@ -19,7 +19,7 @@
     if (entry) {
       const stateName = selector.selectedOptions[0].textContent;
       title.textContent = 'Where to start in ' + stateName;
-      const content = entry.querySelector('[data-hs-state-options]').cloneNode(true);
+      const content = (entry.content ?? entry).querySelector('[data-hs-state-options]').cloneNode(true);
       content.removeAttribute('data-hs-state-options');
       options.append(content);
     } else {

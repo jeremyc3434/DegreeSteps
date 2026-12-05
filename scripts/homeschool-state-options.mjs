@@ -67,7 +67,7 @@ function renderStateOption({heading, summary, action, source, otherSource}) {
   </div>`;
 }
 
-export function renderHomeschoolStatePicker(options, online) {
+export function renderHomeschoolStatePicker(options, online, directoryHref = '#hs-state-directory') {
   return `<div class="hs-state-finder">
     <div id="hs-state-control" hidden>
       <label for="hs-student-state">Where is the student homeschooled?</label>
@@ -83,31 +83,40 @@ export function renderHomeschoolStatePicker(options, online) {
       <div id="hs-state-result-options"></div>
     </div>
     <div class="hs-state-finder-links">
-      <a href="#hs-state-directory">Browse all 50 states</a>
+      <a href="${directoryHref}">Browse all 50 states</a>
       <a href="${online}">Compare online options</a>
     </div>
   </div>`;
 }
 
+const detailedGuides = {
+  NC: ['north-carolina', 'North Carolina'],
+  OH: ['ohio', 'Ohio']
+};
+
+function renderStateDetails(option, homeschoolPath) {
+  const detailed = detailedGuides[option.state];
+  return `<div data-hs-state-options>
+        ${renderStateOption(option)}${option.alternative ? '\n        ' + renderStateOption(option.alternative) : ''}${detailed ? `
+        <p class="hs-state-detailed"><a href="${homeschoolPath}${detailed[0]}/">Read our ${detailed[1]} application guide</a></p>` : ''}
+      </div>`;
+}
+
+export function renderHomeschoolStateTemplates(options, homeschoolPath) {
+  return options.map(option => `<template data-hs-state="${option.state}">
+      ${renderStateDetails(option, homeschoolPath)}
+    </template>`).join('\n    ');
+}
+
 export function renderHomeschoolStateDirectory(options, homeschoolPath) {
-  const detailedGuides = {
-    NC: ['north-carolina', 'North Carolina'],
-    OH: ['ohio', 'Ohio']
-  };
   return `<section class="site-container hs-section" id="hs-state-directory" aria-labelledby="hs-state-directory-title">
   <h2 id="hs-state-directory-title">Homeschool dual enrollment by state</h2>
   <p class="hs-section-lede">Find a state program or a college that serves homeschool families. Check the program’s current enrollment dates and requirements before applying.</p>
   <div class="hs-state-directory">
-    ${options.map(option => {
-      const detailed = detailedGuides[option.state];
-      return `<details data-hs-state="${option.state}">
+    ${options.map(option => `<details data-hs-state="${option.state}">
       <summary>${option.name}</summary>
-      <div data-hs-state-options>
-        ${renderStateOption(option)}${option.alternative ? '\n        ' + renderStateOption(option.alternative) : ''}${detailed ? `
-        <p class="hs-state-detailed"><a href="${homeschoolPath}${detailed[0]}/">Read our ${detailed[1]} application guide</a></p>` : ''}
-      </div>
-    </details>`;
-    }).join('\n    ')}
+      ${renderStateDetails(option, homeschoolPath)}
+    </details>`).join('\n    ')}
   </div>
 </section>`;
 }

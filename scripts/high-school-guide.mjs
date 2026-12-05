@@ -52,9 +52,10 @@ function programTable(programs, caption, id) {
 }
 
 function homeschoolProgramsSection(programs, reviewedOn) {
-  const rows = programs.filter(program => program.homeschool).map(program => {
-    const {approval, scope, applicationUrl, transcriptIssuer, transcriptUrl} = program.homeschool;
-    return `<tr>
+  const homeschoolPrograms = programs.filter(program => program.homeschool);
+  const rows = homeschoolPrograms.map(program => {
+    const {approval, scope, applicationUrl, transcriptIssuer, transcriptUrl, cutoffs = {}} = program.homeschool;
+    return `<tr data-hs-program data-min-age="${esc(cutoffs.minAge)}" data-max-age="${esc(cutoffs.maxAge)}" data-min-grade="${esc(cutoffs.minGrade)}">
       <th scope="row">${ext(program.url, program.name)}</th>
       ${programPrice(program)}
       <td data-label="Eligibility and limits">${esc(program.eligibility)}<small>${esc(scope)}</small><small>${esc(program.limit)}</small></td>
@@ -65,15 +66,38 @@ function homeschoolProgramsSection(programs, reviewedOn) {
   const date = new Intl.DateTimeFormat('en-US', {dateStyle:'long', timeZone:'UTC'}).format(new Date(reviewedOn));
   return `<section id="homeschool-online-programs" class="site-container hs-section" aria-labelledby="hs-homeschool-programs-title">
     <h2 id="hs-homeschool-programs-title">Online dual enrollment for homeschoolers</h2>
-    <p class="hs-section-lede">These programs explicitly provide a route for homeschool students. Check local and state-funded options first, then compare the application, total cost, and transcript issuer here. Confirm availability in your state and the receiving college’s degree requirement before you enroll.</p>
+    <p class="hs-section-lede">Compare admission requirements, costs, and transcript issuers. Check your local and state-funded options first in the <a href="/homeschool/">homeschool college credit hub</a>.</p>
+    <fieldset class="hs-program-filters" id="hs-program-filters" aria-describedby="hs-program-filter-help" hidden>
+      <legend>Filter by the student’s age and grade</legend>
+      <p id="hs-program-filter-help">Programs with no published cutoff for your selection stay visible. Check each program’s GPA, course, approval, and state requirements before applying.</p>
+      <div class="hs-program-filter-inputs">
+        <label for="hs-program-filter-age">Age at enrollment
+          <select id="hs-program-filter-age" aria-controls="hs-homeschool-program-table">
+            <option value="">Any age</option>
+            <option value="12">12 or younger</option>
+            ${[13, 14, 15, 16, 17, 18, 19].map(age => `<option value="${age}">${age}</option>`).join('')}
+            <option value="20">20 or older</option>
+          </select>
+        </label>
+        <label for="hs-program-filter-grade">Grade level or equivalent
+          <select id="hs-program-filter-grade" aria-controls="hs-homeschool-program-table">
+            <option value="">Any grade</option>
+            <option value="8">8th or earlier</option>
+            ${[9, 10, 11, 12].map(grade => `<option value="${grade}">${grade}th</option>`).join('')}
+          </select>
+        </label>
+        <button class="site-button secondary" type="button" id="hs-program-filter-reset">Clear filters</button>
+      </div>
+      <p id="hs-program-filter-status" role="status">Showing all ${homeschoolPrograms.length} programs.</p>
+    </fieldset>
     <div class="hs-table" role="region" aria-labelledby="hs-homeschool-programs-caption" tabindex="0">
-      <table role="table">
+      <table id="hs-homeschool-program-table" role="table">
         <caption id="hs-homeschool-programs-caption">Published homeschool eligibility checked <time datetime="${esc(reviewedOn)}">${esc(date)}</time>.</caption>
         <thead><tr><th scope="col">Program</th><th scope="col">Price per credit</th><th scope="col">Eligibility and limits</th><th scope="col">Approval and application</th><th scope="col">College transcript</th></tr></thead>
         <tbody>${rows}</tbody>
       </table>
     </div>
-    <p><a href="/high-school/homeschool-dual-enrollment/">Plan your first homeschool dual-enrollment course</a></p>
+    <p>Before enrolling, ask your target college which degree requirement the exact course would fill. <a href="/high-school/homeschool-dual-enrollment/">Plan your first homeschool dual-enrollment course</a>.</p>
   </section>`;
 }
 
@@ -88,7 +112,7 @@ export function renderHighSchoolGuide(data) {
   const featured = programs.slice(0, data.featuredCount || 8), more = programs.slice(data.featuredCount || 8);
   const cta = '<a class="site-button" href="/start.html">Build my high school plan</a>';
 
-  const hero = '<section class="site-container page-intro hs-hero"><p class="page-context">High school head start</p><h1>Earn college credit in high school. Finish college sooner for less.</h1><p class="page-lede">Dual enrollment puts courses on a college transcript. ACE courses, CLEP and AP can fill more requirements at schools that accept them. Together, they can replace several semesters of full-price campus tuition.</p><div class="hs-actions">'+cta+'<span>Free to explore. No transcript needed.</span></div><p class="hs-guide-source"><a href="/high-school/homeschool-dual-enrollment/">Planning dual enrollment as a homeschool family?</a> <a href="#homeschool-online-programs">Compare online options.</a></p></section>';
+  const hero = '<section class="site-container page-intro hs-hero"><p class="page-context">High school head start</p><h1>Earn college credit in high school. Finish college sooner for less.</h1><p class="page-lede">Dual enrollment puts courses on a college transcript. ACE courses, CLEP and AP can fill more requirements at schools that accept them. Together, they can replace several semesters of full-price campus tuition.</p><div class="hs-actions">'+cta+'<span>Free to explore. No transcript needed.</span></div><p class="hs-guide-source"><a href="/homeschool/">Find a college credit route for your homeschool student.</a> <a href="#homeschool-online-programs">Compare online options.</a></p></section>';
 
   const steps = '<section class="site-container hs-section" aria-labelledby="hs-path-title"><h2 id="hs-path-title">The combined path</h2><ol class="hs-steps"><li><h3>Start with college-transcript credit</h3><p>Check local or state-funded dual enrollment first. It is often free or close to it for eligible residents. If you need an online option, national early-college programs list rates from $33 per credit.</p></li><li><h3>Compare credit recommendations and exams</h3><p>Sophia, Study.com and StraighterLine offer courses with ACE credit recommendations. CLEP and AP exams can lead to credit based on scores. Check which courses and scores your target school applies to your degree.</p></li><li><h3>Transfer into your degree</h3><p>Apply to an on-campus or online program with a generous transfer policy. The school decides admission and which credits apply.</p></li></ol></section>';
 

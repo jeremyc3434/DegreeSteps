@@ -3,6 +3,7 @@
 content/public-content.json
 content/high-school-dual-enrollment.json
 content/homeschool-state-guides.json
+content/homeschool-journeys.json
 content/homeschool-states/**
 content/pathway-kits/**
 content/reuse/**
@@ -71,6 +72,9 @@ scripts/build-public-site.mjs
 scripts/high-school-guide.mjs
 scripts/homeschool-*.mjs
 dist/high-school/**
+dist/homeschool/**
+dist/homeschool-hub.*
+dist/homeschool-program-filters.js
 dist/high-school-guide.css
 dist/homeschool-worksheet.*
 dist/homeschool-state-picker.js
