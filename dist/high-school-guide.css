@@ -7,6 +7,7 @@ body.public-page .hs-section h2 { font-size:clamp(1.6rem,3vw,2.25rem); letter-sp
 body.public-page .hs-section-lede { max-width:68ch; color:var(--public-muted); font-size:1.0625rem; line-height:1.65; margin-bottom:22px; }
 body.public-page .hs-steps { list-style:none; counter-reset:hs; padding:0; margin:22px 0 0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
 body.public-page .hs-steps li { counter-increment:hs; min-width:0; padding:24px; border:1px solid var(--tok-border,#d9e1ec); border-radius:12px; background:#fff; }
+body.public-page .hs-steps > li + li { margin-top:0; }
 body.public-page .hs-steps li::before { content:counter(hs); display:inline-grid; place-items:center; width:30px; height:30px; margin-bottom:14px; border-radius:50%; background:var(--tok-acc-soft,#fff0e3); color:var(--tok-acc-text,#B84F00); font-weight:600; }
 body.public-page .hs-steps h3 { font-size:1.1875rem; margin-bottom:8px; }
 body.public-page .hs-steps p { margin:0; color:var(--public-muted); line-height:1.65; }
