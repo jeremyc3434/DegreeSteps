@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "kind": "research-review",
+  "publicationAllowed": false,
+  "findingId": "finding-23428298a21d83f1ba4eb1fa5a347de2dddf2f2c72ee5b608a70e9ce6a53fe05",
+  "revision": 1,
+  "previousReviewHash": null,
+  "sourceRevisions": [
+    "a62e58e7484fe6ad3c304de5ae3c50e7112853894ad52e0088e06d861075480a"
+  ],
+  "reviewer": "DegreeSteps weekly primary-source and independent product/editorial review",
+  "reviewedOn": "2026-12-05",
+  "verifiedOn": "2026-12-05",
+  "announcedOn": null,
+  "effectiveOn": null,
+  "followUpOn": "2026-12-11",
+  "triage": "PRODUCT",
+  "status": "watch",
+  "changeKind": "confirmation",
+  "summary": "Central tuition still lists $3500 per 24-week billing period under a 2025–2026 heading and points to the catalog for current comprehensive rates. This does not resolve the actual 2026–27/cohort quote or date of a change. Reject the submission’s claim that the conflict is resolved for current pricing. Existing models already retain the $3500 scenario and $3400 marketing conflict separately without a current binding quote. No per-credit conversion or current-year promotion. Existing MyPath student’s 2024 cohort and post-enrollment outside-course permission remain open.",
+  "evidence": [
+    {
+      "id": "mypath-table",
+      "url": "https://www.umassglobal.edu/tuition-and-aid/tuition",
+      "title": "Central tuition table, headed 2025–2026",
+      "quote": "Cost Per Billing Period (24 Weeks)",
+      "kind": "university",
+      "checkedOn": "2026-12-05",
+      "capturePath": null,
+      "contentHash": null
+    }
+  ],
+  "receiptPaths": [
+    "content/research-intake/evidence/issue171/b2b50ea82e68f8b0ad9921a3d22834e2eb9bc5616d809eaf565917b6512efc28.json"
+  ],
+  "facts": {
+    "scope": {
+      "institution": "University of Massachusetts Global",
+      "program": "MyPath BBA",
+      "level": "bachelor",
+      "modality": "self-paced online",
+      "catalog": "Central page headed 2025–2026, not independently verified applicable current catalog"
+    },
+    "costs": [
+      {
+        "amount": 3500,
+        "currency": "USD",
+        "unit": "24-week billing period",
+        "scope": "Published central tuition table headed 2025–2026",
+        "assumptions": "Historical/source-dated scenario; not an independently verified 2026–27 enrollment quote.",
+        "includes": [
+          "published period tuition"
+        ],
+        "excludes": [
+          "unverified fees",
+          "additional periods"
+        ],
+        "evidenceIds": [
+          "mypath-table"
+        ]
+      }
+    ],
+    "accreditation": [],
+    "transfer": {
+      "overallCap": null,
+      "aceCap": null,
+      "nccrsCap": null,
+      "combinedCplCap": null,
+      "externallyAssessedCap": null,
+      "residency": null,
+      "majorResidency": null,
+      "totalCredits": null
+    },
+    "aceRecommendations": [],
+    "equivalencies": [],
+    "assessments": []
+  },
+  "product": {
+    "status": "blocked",
+    "paths": [],
+    "notes": "Current pricing stays unknown; no change warranted without an applicable current catalog/rate."
+  },
+  "release": null,
+  "editorial": {
+    "status": "not-needed",
+    "proposedUrls": [],
+    "publishedUrls": [],
+    "existingUrls": [
+      "https://degreesteps.com/blog/umpi-yourpace-vs-umass-global-mypath-business/"
+    ],
+    "title": null,
+    "metaDescription": null,
+    "canonicalUrl": null,
+    "internalLinks": [],
+    "structuredData": null,
+    "sitemap": null,
+    "studentUsefulness": "Avoid unsupported purchases or enrollment assumptions.",
+    "novelty": "Compared with current main and existing source-bound work.",
+    "searchIntent": "Program availability, applicable credit and remaining cost.",
+    "debtFreeRelevance": "Protect existing credits and compare full remaining costs.",
+    "urgency": "Source-specific follow-up; no unsupported release.",
+    "overlapNotes": "Existing source and article inventory audited; do not duplicate prepared work.",
+    "evidenceIds": [],
+    "metrics": null
+  }
+}

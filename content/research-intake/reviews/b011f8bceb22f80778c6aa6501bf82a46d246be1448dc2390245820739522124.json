@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "kind": "research-review",
+  "publicationAllowed": false,
+  "findingId": "finding-e4d5bd78a7f0a9a24384750394320837b10e2d0e04336d1c1bb1d0d4d63b3cf5",
+  "revision": 1,
+  "previousReviewHash": null,
+  "sourceRevisions": [
+    "a62e58e7484fe6ad3c304de5ae3c50e7112853894ad52e0088e06d861075480a"
+  ],
+  "reviewer": "DegreeSteps weekly primary-source and independent product/editorial review",
+  "reviewedOn": "2026-12-05",
+  "verifiedOn": "2026-12-05",
+  "announcedOn": null,
+  "effectiveOn": null,
+  "followUpOn": "2026-12-18",
+  "triage": "PRODUCT",
+  "status": "watch",
+  "changeKind": "confirmation",
+  "summary": "Rechecked South general transfer, CBU online and Memphis residence rules. Added South’s explicit Sophia/StraighterLine exclusions to the existing school summary without converting its general 75% cap into graduate CBE permission. CBU’s 100-unit headline must remain constrained by 36 residency units (30 upper); Memphis requires 30 of the final60 at Memphis. No new receiving-course maps or inferred graduate/ACE permission. Program-specific gaps remain open.",
+  "evidence": [
+    {
+      "id": "south-exclusion",
+      "url": "https://www.south.edu/academics/transfer-information/",
+      "title": "South College general transfer policy",
+      "quote": "The college does not accept transfer credit for courses completed at Sophia Learning or StraighterLine.",
+      "kind": "university",
+      "checkedOn": "2026-12-05",
+      "capturePath": null,
+      "contentHash": null
+    },
+    {
+      "id": "cbu-residency",
+      "url": "https://calbaptist.edu/admissions-aid/online/transfer",
+      "title": "CBU online undergraduate transfer requirements",
+      "quote": "All bachelor programs at CBU require a minimum of 36 residency units; 30 of which must be upper division.",
+      "kind": "university",
+      "checkedOn": "2026-12-05",
+      "capturePath": null,
+      "contentHash": null
+    },
+    {
+      "id": "memphis-residency",
+      "url": "https://www.memphis.edu/admissions/basics/tcr_instructions.php",
+      "title": "Memphis transfer and residence requirements",
+      "quote": "At least thirty (30) of the final sixty (60) hours required for the degree must be completed at the University of Memphis.",
+      "kind": "university",
+      "checkedOn": "2026-12-05",
+      "capturePath": null,
+      "contentHash": null
+    }
+  ],
+  "receiptPaths": [
+    "content/research-intake/evidence/issue171/5e09a8b9cf64455568f146cd22fb2b4597f553b0fe90e8f089f348c53e6f16f8.json",
+    "content/research-intake/evidence/issue171/78ddc099d5bc00ed4bb1d3764882fd6f4db7f1b7efb9a075f48aa0a2b90b8709.json"
+  ],
+  "facts": {
+    "scope": {
+      "institution": null,
+      "program": null,
+      "level": null,
+      "modality": null,
+      "catalog": null
+    },
+    "costs": [],
+    "accreditation": [],
+    "transfer": {
+      "overallCap": null,
+      "aceCap": null,
+      "nccrsCap": null,
+      "combinedCplCap": null,
+      "externallyAssessedCap": null,
+      "residency": null,
+      "majorResidency": null,
+      "totalCredits": null
+    },
+    "aceRecommendations": [],
+    "equivalencies": [],
+    "assessments": []
+  },
+  "product": {
+    "status": "review-ready",
+    "paths": [
+      "content/school-insights.json",
+      "dist/data/school-insights.json"
+    ],
+    "notes": "Student-facing exclusions only. All graduate CBE quantitative metrics remain unknown and historical awards are untouched."
+  },
+  "release": null,
+  "editorial": {
+    "status": "not-needed",
+    "proposedUrls": [],
+    "publishedUrls": [],
+    "existingUrls": [],
+    "title": null,
+    "metaDescription": null,
+    "canonicalUrl": null,
+    "internalLinks": [],
+    "structuredData": null,
+    "sitemap": null,
+    "studentUsefulness": "Avoid unsupported purchases or enrollment assumptions.",
+    "novelty": "Compared with current main and existing source-bound work.",
+    "searchIntent": "Program availability, applicable credit and remaining cost.",
+    "debtFreeRelevance": "Protect existing credits and compare full remaining costs.",
+    "urgency": "Source-specific follow-up; no unsupported release.",
+    "overlapNotes": "Existing source and article inventory audited; do not duplicate prepared work.",
+    "evidenceIds": [],
+    "metrics": null
+  }
+}

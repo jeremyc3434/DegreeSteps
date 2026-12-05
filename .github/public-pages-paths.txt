@@ -89,6 +89,33 @@ public-site.test.mjs
 scripts/public-research*
 dist/research.css
 scripts/public-editorial.mjs
+# Transfer guides and the shell shared by their directory and course pages.
+scripts/transfer-pages.mjs
+scripts/rise-stage5-transfer.test.mjs
+dist/transfer/**
+dist/my-courses.js
+dist/my-courses.css
+dist/data/plan-library-index.json
+scripts/seo-copy.mjs
+scripts/public-visuals.mjs
+dist/outbound.js
+dist/site.js
+dist/site.css
+dist/public-design.css
+dist/brand.css
+dist/experience.css
+dist/student-resources.css
+dist/step-trail.js
+dist/growth-metrics.js
+# Shared workspace styles also need real journey coverage when changed alone.
+dist/plan-design.css
+dist/plan-redesign.css
+dist/programs.css
+dist/discovery-design.css
+dist/ds-overlays.css
+dist/app-shell.css
+dist/workspace-design.css
+transfer-guide-browser.test.cjs
 scripts/campus-editorial.test.mjs
 scripts/provider-research-facts.mjs
 dist/public-plan-preview.js

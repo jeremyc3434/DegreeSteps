@@ -427,7 +427,7 @@ body.course-plan-page .course-plan-provider-notice ul { margin:8px 0 0; padding-
   body.course-plan-page #sheet-titlebar .plan-summary-overview.has-head-start > .plan-summary-progress { padding:12px 16px 0; }
   body.course-plan-page .plan-summary-overview.has-head-start > .plan-summary-stats { padding:4px 16px 16px; }
   body.course-plan-page .course-plan-table .course-plan-row { grid-template-columns:minmax(0,1fr) auto; gap:4px 12px; padding:12px 14px; }
-  body.course-plan-page .course-plan-table .course-plan-course { grid-column:1/-1; grid-row:1; padding-right:76px; }
+  body.course-plan-page .course-plan-table .course-plan-row > .course-plan-course { grid-column:1/-1; grid-row:1; padding-right:76px; }
   body.course-plan-page .course-plan-table .course-plan-credits { grid-column:2; grid-row:1; justify-self:end; align-self:start; padding-top:2px; white-space:nowrap; }
   body.course-plan-page .course-plan-table .course-plan-provider { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
   body.course-plan-page .course-plan-course > small { display:inline; margin:0 8px 0 0; }

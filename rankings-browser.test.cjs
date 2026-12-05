@@ -306,6 +306,35 @@ async function filters(page, device, data, byId) {
   mark(device, 'optional ready-plan filter does not become the default market');
 }
 
+async function closedPrograms(page, device, data) {
+  await reset(page);
+  await select(page, '#rankings-modality', 'online');
+  await search(page, 'Northern Arizona University');
+  assert(data.schools.some(school => school.id === 'ipeds-105330'), 'NAU remains a relevant institution.');
+  for (const level of ['bachelor', 'graduate']) {
+    await select(page, '#rankings-level', level);
+    const card = page.locator('[data-school-id="ipeds-105330"]');
+    await keyboardDialog(page, card.locator('[data-rating-id]'), page.locator('#rankings-evidence'), async dialog => {
+      const notice = dialog.locator('.rankings-program-availability');
+      assert.equal(await notice.count(), 1);
+      const text = normal(await notice.innerText());
+      assert.match(text, /Excluded from current format ratings/);
+      assert.match(text, /Checked 2026-12-05/);
+      assert.match(text, level === 'bachelor' ? /after summer 2024/i : /May 31, 2027/);
+      const citations = await notice.locator('a').evaluateAll(links => links.map(link => link.href));
+      assert(citations.length > 0, 'The closure notice retains official citations.');
+      for (const href of citations) assert.equal(new URL(href).hostname, 'catalog.nau.edu');
+      assert.doesNotMatch(normal(await dialog.innerText()), /A documented self-paced or competency format is available in this cohort/);
+      if (level === 'bachelor') await page.screenshot({path: path.join(OUTPUT, 'nau-availability-' + device + '.png'), fullPage: false});
+    });
+  }
+  await select(page, '#rankings-modality', 'campus');
+  await keyboardDialog(page, page.locator('[data-rating-id="ipeds-105330"]'), page.locator('#rankings-evidence'), async dialog => {
+    assert.equal(await dialog.locator('.rankings-program-availability').count(), 0, 'Online closures do not imply that NAU campus degrees closed.');
+  });
+  mark(device, 'closed self-paced programs are excluded and explained without hiding NAU or its campus options');
+}
+
 async function pagination(page, device, data) {
   await reset(page);
   const first = await ids(page);
@@ -604,6 +633,7 @@ async function sourceOutage(device, viewport) {
           await page.screenshot({path: path.join(OUTPUT, 'rankings-' + device + '.png'), fullPage: false});
         }
         await filters(page, device, data, byId);
+        await closedPrograms(page, device, data);
         await pagination(page, device, data);
         await orderAndEvidenceFilters(page, device, data, byId);
         await compare(page, device, byId);

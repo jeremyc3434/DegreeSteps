@@ -38,6 +38,7 @@ jobs:
         if: steps.scope.outputs.relevant == 'true'
         run: npm install --prefix "$RUNNER_TEMP/degreesteps-browser" --ignore-scripts --no-audit --no-fund playwright@1.62.1
       - name: Check desktop and phone journeys
+        id: journeys
         if: steps.scope.outputs.relevant == 'true'
         env:
           NODE_PATH: ${{ runner.temp }}/degreesteps-browser/node_modules
@@ -58,6 +59,26 @@ jobs:
           node student-scenarios-browser.test.cjs
           node campus-strategy-browser.test.cjs
           node this-week-browser.test.cjs
+          node transfer-guide-browser.test.cjs
+      - name: Report browser QA execution
+        if: always()
+        env:
+          PUBLIC_PAGES_SELECTED: ${{ steps.scope.outputs.relevant }}
+          BROWSER_JOURNEYS_OUTCOME: ${{ steps.journeys.outcome }}
+        run: |
+          node <<'NODE'
+          const {appendFileSync}=require('node:fs');
+          const selected=process.env.PUBLIC_PAGES_SELECTED;
+          const outcome=process.env.BROWSER_JOURNEYS_OUTCOME||'not started';
+          const message=selected==='false'
+            ? 'Browser journeys were not selected: no matching public-page inputs changed.'
+            : selected!=='true'
+              ? 'The public-page scope decision is unavailable. Browser verification is not established; inspect the earlier workflow steps.'
+              : outcome==='success'
+              ? 'The desktop and phone browser journey command completed successfully.'
+              : 'Browser journeys were selected; command outcome: '+outcome+'. Check setup, build and journey steps before treating this as browser verification.';
+          appendFileSync(process.env.GITHUB_STEP_SUMMARY,'### Browser QA execution\n\n'+message+'\n');
+          NODE
       - name: Save public screenshots
         if: always() && steps.scope.outputs.relevant == 'true'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -74,5 +95,6 @@ jobs:
             outputs/student-scenarios/browser
             outputs/campus-strategy/browser
             outputs/community-pilot
+            outputs/transfer-guide/browser
           if-no-files-found: ignore
           retention-days: 14

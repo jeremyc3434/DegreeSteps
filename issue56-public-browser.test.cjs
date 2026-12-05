@@ -6,7 +6,8 @@ const root=__dirname,origin='http://127.0.0.1:8133';
  const inventory=JSON.parse(await fs.readFile(path.join(root,'content/issue56-editorial-inventory.json'),'utf8'));
  const content=JSON.parse(await fs.readFile(path.join(root,'content/public-content.json'),'utf8'));
  const articles=inventory.changedArticleSlugs.map(slug=>{const a=content.articles.find(a=>a.slug===slug);assert(a);return '/'+(a.type==='guide'?'guides':'blog')+'/'+slug+'/';});
- const urls=[...articles,'/blog/asu-universal-learner-vs-sophia/','/credit-sources/asu-ulc/','/credit-sources/google-certificates/','/credit-sources/wgu-single-courses/','/credit-sources/'];
+ const nationalComparison=content.articles.some(article=>article.slug==='90-credit-bachelors-programs-nationwide')?['/blog/90-credit-bachelors-programs-nationwide/']:[];
+ const urls=[...articles,...nationalComparison,'/blog/asu-universal-learner-vs-sophia/','/credit-sources/asu-ulc/','/credit-sources/google-certificates/','/credit-sources/wgu-single-courses/','/credit-sources/'];
  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',args:['--no-sandbox']});
  const errors=[],privateWrites=[],artifacts=path.join(root,'outputs/issue56/browser');await fs.mkdir(artifacts,{recursive:true});let journeys=0;
  try{
@@ -23,7 +24,15 @@ const root=__dirname,origin='http://127.0.0.1:8133';
     for(const text of await page.locator('script[type="application/ld+json"]').allTextContents())JSON.parse(text);
     if(url==='/credit-sources/google-certificates/'){
      const text=await page.locator('main').innerText();for(const code of ['GOOG-0009','GOOG-0007','GOOG-0008'])assert(text.includes(code));assert(text.includes('remain intact'));
+     assert(text.includes('These reviewed recommendation periods have ended'));
      await page.screenshot({path:path.join(artifacts,'google-windows-'+device+'.png'),fullPage:true});
+    }
+    if(url==='/blog/90-credit-bachelors-programs-nationwide/'){
+     const current=await page.locator('main table').nth(0).innerText(),planned=await page.locator('main table').nth(1).innerText();
+     assert.match(current,/Creighton/);assert.match(current,/Phoenix/);assert.doesNotMatch(current,/Northern Iowa|Social Work|BSW/);
+     assert.match(planned,/2027/);assert.match(planned,/HLC/);assert.match(planned,/NWCCU/);
+     assert(await page.locator('main a[href="/import-courses.html"]').count());
+     await page.screenshot({path:path.join(artifacts,'national-90-credit-'+device+'.png'),fullPage:true});
     }
     if(url==='/credit-sources/wgu-single-courses/'){
      const text=await page.locator('main').innerText();assert(text.includes('$750'));assert(text.includes('$199'));assert(text.includes('C957A'));assert(text.includes('not established'));

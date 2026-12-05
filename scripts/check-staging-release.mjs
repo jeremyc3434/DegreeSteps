@@ -3,11 +3,12 @@ import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
+import {STUDENT_RELEASE_ASSETS} from './student-release-assets.mjs';
 
 export const STAGING_ORIGIN='https://degreesteps-staging.degreesteps-d215df9a.workers.dev';
 const PUBLIC_ORIGIN='https://degreesteps.com',MAX_LOCAL_BYTES=16*1024*1024;
 const ROBOTS=Buffer.from('User-agent: *\nDisallow: /\n');
-const required=[['/','index.html'],['/brand.css','brand.css'],['/data/credit-sources.json','data/credit-sources.json'],['/data/program-catalog.json','data/program-catalog.json'],['/courses.html','courses.html'],['/courses.js','courses.js'],['/data/course-catalog.json','data/course-catalog.json'],['/portal.html','portal.html'],['/portal.js','portal.js'],['/guide-engine.js','guide-engine.js'],['/sheet-state.js','sheet-state.js'],['/student-checklist.js','student-checklist.js'],['/journey-engine.js','journey-engine.js'],['/school.js','school.js'],['/degree-audit.html','degree-audit.html'],['/degree-audit.js','degree-audit.js'],['/requirements-baselines.js','requirements-baselines.js'],['/data/requirements-baselines.json','data/requirements-baselines.json'],['/sheet.js','sheet.js'],['/sitemap.xml','sitemap.xml']];
+const required=[['/','index.html'],['/brand.css','brand.css'],['/data/credit-sources.json','data/credit-sources.json'],['/data/program-catalog.json','data/program-catalog.json'],['/courses.html','courses.html'],['/courses.js','courses.js'],['/data/course-catalog.json','data/course-catalog.json'],['/portal.html','portal.html'],['/portal.js','portal.js'],['/guide-engine.js','guide-engine.js'],['/sheet-state.js','sheet-state.js'],['/student-checklist.js','student-checklist.js'],['/journey-engine.js','journey-engine.js'],['/school.js','school.js'],['/degree-audit.html','degree-audit.html'],['/degree-audit.js','degree-audit.js'],['/requirements-baselines.js','requirements-baselines.js'],['/data/requirements-baselines.json','data/requirements-baselines.json'],['/sheet.js','sheet.js'],...STUDENT_RELEASE_ASSETS,['/sitemap.xml','sitemap.xml']];
 const optional=[
  '/homeschool/',
  '/high-school/dual-enrollment/',

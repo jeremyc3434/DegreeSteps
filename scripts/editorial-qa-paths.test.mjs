@@ -48,3 +48,26 @@ test('existing public browser triggers, manual invocation and read-only permissi
  assert.equal(permissions,'  contents: read\n');
  assert(!/^    if:.*draft/m.test(workflow),'Draft PRs retain browser QA eligibility');
 });
+
+test('transfer-only authoring, generated routes and shared page assets each select browser QA',()=>{
+ for(const path of [
+  'scripts/transfer-pages.mjs',
+  'dist/transfer/index.html',
+  'dist/transfer/sophia/soph-0015-english-composition-i/index.html',
+  'dist/public-design.css','dist/my-courses.js','dist/my-courses.css',
+  'dist/site.js','dist/site.css','dist/brand.css','dist/experience.css',
+  'dist/student-resources.css','dist/step-trail.js','dist/growth-metrics.js',
+  'scripts/seo-copy.mjs','scripts/public-visuals.mjs','dist/outbound.js',
+  'dist/data/plan-library-index.json','transfer-guide-browser.test.cjs',
+ ])assert(covered(path),'Transfer UI change must execute browser QA: '+path);
+});
+
+test('Rise styles select browser QA even when a PR changes only CSS',()=>{
+ for(const path of ['dist/plan-design.css','dist/plan-redesign.css','dist/programs.css','dist/discovery-design.css','dist/ds-overlays.css','dist/app-shell.css','dist/workspace-design.css'])assert(covered(path),path);
+});
+
+test('transfer directory matching keeps path boundaries and unrelated changes stay outside the suite',()=>{
+ assert.equal(relevant([]),false);
+ for(const path of ['dist/transfer.html','dist/transfer-archive/course/index.html','scripts/transfer-pages/other.mjs','docs/support-notes.md','server/email.mjs'])assert.equal(covered(path),false,path);
+ assert.equal(relevant(['docs/support-notes.md','dist/transfer/saylor/example/index.html']),true);
+});

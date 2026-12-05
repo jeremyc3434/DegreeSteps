@@ -18,7 +18,22 @@ test('public provider details preserve exact source versions, dates and receivin
  assert.match(html,/GOOG-0009/);assert.match(html,/GOOG-0007/);assert.match(html,/GOOG-0008/);
  assert.match(html,/2025-12-01 to 2026-11-30/);assert.match(html,/10 semester credits/);assert.match(html,/7 semester credits/);
  assert.match(html,/not the credits a particular college awards/);assert.match(html,/remain intact/);assert.match(html,/renewed/);
+ assert.match(html,/These reviewed recommendation periods have ended/);
+ assert.match(html,/An earlier completion or university award is not revoked/);
  assert.equal(renderProviderResearchFacts({id:'another-provider'}),'');
+});
+test('a later renewal or overlapping version is evaluated separately without rewriting a historical version',()=>{
+ const original=google.recommendationReview.records[0],snapshot=JSON.stringify(original);
+ const renewed={...original,version:3,recommendationStart:'2026-12-01',recommendationEnd:'2027-11-30'};
+ assert.equal(recommendationWindowStatus(original,{asOf:'2026-12-05',completedOn:'2026-11-30'}).status,'completed-in-reviewed-window');
+ assert.equal(recommendationWindowStatus(original,{asOf:'2026-12-05',plannedCompletionOn:'2026-12-01'}).status,'future-window-not-verified');
+ assert.equal(recommendationWindowStatus(renewed,{asOf:'2026-12-05',plannedCompletionOn:'2026-12-01'}).status,'planned-in-reviewed-window');
+ const overlapping={...renewed,recommendationStart:'2026-11-01'};
+ assert.equal(recommendationWindowStatus(overlapping,{asOf:'2026-12-05',completedOn:'2026-11-30'}).status,'completed-in-reviewed-window');
+ assert.equal(JSON.stringify(original),snapshot);
+ const source=structuredClone(google);source.recommendationReview.records.push(renewed);
+ assert.doesNotMatch(renderProviderResearchFacts(source),/These reviewed recommendation periods have ended/);
+ assert.equal(source.mappingStatus,'catalog-only');
 });
 test('malformed periods and executable source URLs cannot enter public research details',()=>{
  const record=google.recommendationReview.records[0];
