@@ -426,12 +426,13 @@ body.course-plan-page .course-plan-provider-notice ul { margin:8px 0 0; padding-
   body.course-plan-page #sheet-titlebar .plan-summary-overview.has-head-start > .plan-summary-progress { padding:12px 16px 0; }
   body.course-plan-page .plan-summary-overview.has-head-start > .plan-summary-stats { padding:4px 16px 16px; }
   body.course-plan-page .course-plan-table .course-plan-row { grid-template-columns:minmax(0,1fr) auto; gap:4px 12px; padding:12px 14px; }
-  body.course-plan-page .course-plan-table .course-plan-course { grid-column:1; }
-  body.course-plan-page .course-plan-table .course-plan-credits { grid-column:2; grid-row:1; align-self:start; padding-top:2px; white-space:nowrap; }
+  body.course-plan-page .course-plan-table .course-plan-course { grid-column:1/-1; grid-row:1; padding-right:76px; }
+  body.course-plan-page .course-plan-table .course-plan-credits { grid-column:2; grid-row:1; justify-self:end; align-self:start; padding-top:2px; white-space:nowrap; }
   body.course-plan-page .course-plan-table .course-plan-provider { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
-  body.course-plan-page .course-plan-course > small { display:inline; margin-right:8px; }
+  body.course-plan-page .course-plan-course > small { display:inline; margin:0 8px 0 0; }
+  body.course-plan-page .course-plan-course > small.course-plan-replaced, body.course-plan-page .course-plan-course > small.course-plan-bundle { display:block; margin-top:2px; }
   body.course-plan-page .course-plan-course .course-plan-name { display:block; margin-bottom:2px; }
-  body.course-plan-page .course-plan-course .course-plan-provider-link { display:inline-flex; align-items:center; min-height:32px; font-size:.875rem; }
+  body.course-plan-page .course-plan-course .course-plan-provider-link { display:inline-flex; align-items:center; min-height:32px; margin-top:0; font-size:.875rem; }
   body.course-plan-page .course-plan-table .course-plan-placement { grid-column:1/-1; font-size:.875rem; line-height:1.45; }
   body.course-plan-page .course-plan-table .course-plan-placement > span { display:inline; margin-right:6px; }
   body.course-plan-page .course-plan-placement .course-plan-evidence { display:inline-flex; align-items:center; min-height:32px; padding:0; }
