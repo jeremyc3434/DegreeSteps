@@ -1,6 +1,9 @@
 # Files whose changes run the public-pages browser suite. Matched like GitHub path filters:
 # * stays within one folder, ** crosses folders. Every other pull request gets a quick passing check.
 content/public-content.json
+content/careers/**
+scripts/career-pages.mjs
+dist/careers/**
 content/high-school-dual-enrollment.json
 content/homeschool-state-guides.json
 content/homeschool-course-examples/**
