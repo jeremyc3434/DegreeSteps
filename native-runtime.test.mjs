@@ -87,6 +87,7 @@ for(const [degreeUrl,modelId,total,outside,university,modality,level='bachelor']
   ['https://catalog.liberty.edu/undergraduate/colleges-schools/business/healthcare-administration-major-bs/healthcare-administration-online/','curriculum-liberty-healthcare-administration-bs-online',120,72,48,'online'],
   ['https://catalog.liberty.edu/undergraduate/colleges-schools/behavioral-sciences/psychology-major-bs/psychology-online/','curriculum-liberty-psychology-bs-online',120,81,39,'online'],
   ['https://catalog.liberty.edu/undergraduate/colleges-schools/arts-sciences/interdisciplinary-studies-major-aa/interdisciplinary-studies-aa-online/','curriculum-liberty-interdisciplinary-aa-online',60,39,21,'online','associate'],
+  ['https://catalog.liberty.edu/undergraduate/colleges-schools/business/accounting-major-aa/accounting-aa-online/','curriculum-liberty-accounting-aa-online-univ104',63,39,24,'online','associate'],
   ['https://catalog.liberty.edu/undergraduate/colleges-schools/business/business-major-aa/business-aa-online/','curriculum-liberty-business-aa-online-univ104',63,39,24,'online','associate'],
   ['https://catalog.liberty.edu/undergraduate/colleges-schools/helms-government/criminal-justice-major-aa/criminal-justice-aa-online/','curriculum-liberty-criminal-justice-aa-online-univ104',63,39,24,'online','associate'],
   ['https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/apologetics-major-aa/apologetics-aa/','curriculum-liberty-apologetics-aa-online-univ104',63,32,31,'online','associate'],

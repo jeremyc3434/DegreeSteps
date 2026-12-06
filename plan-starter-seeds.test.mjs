@@ -41,7 +41,7 @@ test('starter publication leaves original academic draft holds and reviewed libr
 test('reviewed Liberty replacements archive the outlines while preserving their snapshots',async()=>{
  const data=await buildPlanStarters();
  assert.deepEqual([...data.archivedSeedIds].sort(),[
-  'seed-liberty-apologetics-aa-online','seed-liberty-religion-aa-online'
+  'seed-liberty-accounting-aa-online','seed-liberty-apologetics-aa-online','seed-liberty-religion-aa-online'
  ]);
  for(const id of data.archivedSeedIds){
   const item=data.items.find(candidate=>candidate.id===id);

@@ -181,6 +181,7 @@ async function test(name, fn) {
     }
   });
   const associateCases = [
+    {modelId:'curriculum-liberty-accounting-aa-online-univ104', outside:39, requirementId:'busi-201', course:/Wytheville Community College/, title:'Accounting'},
     {modelId:'curriculum-liberty-business-aa-online-univ104', outside:39, requirementId:'busi-310', course:/Brightpoint Community College/, title:'Business'},
     {modelId:'curriculum-liberty-apologetics-aa-online-univ104', outside:32, requirementId:'bibl-360', course:/Community Christian College/, title:'Apologetics'},
     {modelId:'curriculum-liberty-religion-aa-online-univ104', outside:35, requirementId:'gice-220', course:/Community Christian College/, title:'Religion'},

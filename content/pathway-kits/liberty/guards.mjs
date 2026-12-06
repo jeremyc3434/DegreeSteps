@@ -14,6 +14,7 @@ const associateWithUNIV104=new Set([
   'curriculum-liberty-apologetics-aa-online-univ104',
   'curriculum-liberty-religion-aa-online-univ104',
   'curriculum-liberty-criminal-justice-aa-online-univ104',
+  'curriculum-liberty-accounting-aa-online-univ104',
   'curriculum-liberty-psychology-aa-online-univ104'
 ]);
 

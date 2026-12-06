@@ -28,6 +28,7 @@
     "criminal-justice-aa-online",
     "criminal-justice-aa-online-univ104",
     "accounting-aa-online",
+    "accounting-aa-online-univ104",
     "psychology-criminal-psychology-online",
     "psychology-developmental-psychology-online",
     "psychology-christian-counseling-online",
@@ -151,6 +152,28 @@
             ],
             "url": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/religion-major-aa/religion-online/",
             "summary": "Reviewed 63-credit online schedule including UNIV 104 and three documented Community Christian College course matches."
+          }
+        ]
+      },
+      {
+        "path": "content/curricula/liberty-accounting-aa-univ104.json",
+        "programs": [
+          "accounting-aa-online-univ104"
+        ],
+        "checkedOn": "2026-12-06",
+        "sources": false,
+        "routes": [
+          {
+            "id": "liberty-catalog-314d0dd99bb3909d-online-univ104",
+            "parentId": "liberty-catalog-314d0dd99bb3909d",
+            "school": "Liberty University",
+            "title": "Accounting (A.A.) — Online",
+            "level": "associate",
+            "modalities": [
+              "online"
+            ],
+            "url": "https://catalog.liberty.edu/undergraduate/colleges-schools/business/accounting-major-aa/accounting-aa-online/",
+            "summary": "Reviewed 63-credit Accounting A.A. sequence including UNIV 104 and documented Brightpoint accounting and business law matches."
           }
         ]
       },
@@ -1025,6 +1048,10 @@
     {"id":"liberty-ccc-calculator-rel205-2026-12-06","kind":"university","roles":["receiving-map"],"url":"https://webapi.liberty.edu/transfer-credits/?institution=005781&term=NULL&state=CA&subject=REL205","title":"Liberty transfer calculator — Community Christian College REL 205","checkedOn":"2026-12-06","capture":"content/source-captures/8ab7ed13219789a1.txt","sha256":"8ab7ed13219789a1e60c574ea016101803dc274695b54ad083fe35e325d6beea"},
     {"id":"liberty-ccc-calculator-rel217-2026-12-06","kind":"university","roles":["receiving-map"],"url":"https://webapi.liberty.edu/transfer-credits/?institution=005781&term=NULL&state=CA&subject=REL217","title":"Liberty transfer calculator — Community Christian College REL 217","checkedOn":"2026-12-06","capture":"content/source-captures/a15033fd000b1e99.txt","sha256":"a15033fd000b1e996c3c74d533068afae393f0d720a47ce88960efe8d8a46bd2"},
     {"id":"liberty-ccc-online-receiving-guide-2024-09","kind":"university","roles":["receiving-map"],"url":"https://www.liberty.edu/registrar/wp-content/uploads/sites/119/Community-Christian-College-Sept-2024-Update.pdf#pages=1-2","title":"Liberty Community Christian College equivalency guide, September 2024","checkedOn":"2026-12-06","capture":"content/source-captures/5a18d8521d5c2414.txt","sha256":"5a18d8521d5c241469573e78a0dbaf632a0bdc3de9d40b35efad23791583a2d7","documentSha256":"67fcb96b0562d32375efa3394d824c6125991bfe0e690a376cf1c7925b255d02","guideUpdated":"2024-09"},
-    {"id":"liberty-ccc-calculator-com105-2026-12-06","kind":"university","roles":["receiving-map"],"url":"https://webapi.liberty.edu/transfer-credits/?institution=005781&term=NULL&state=CA&subject=COM105","title":"Liberty transfer calculator — Community Christian College COM 105","checkedOn":"2026-12-06","capture":"content/source-captures/b91f623923c4c499.txt","sha256":"b91f623923c4c499ba87f5daee251e942e2da71a2293760964eb4ef83175b6a0"}
+    {"id":"liberty-ccc-calculator-com105-2026-12-06","kind":"university","roles":["receiving-map"],"url":"https://webapi.liberty.edu/transfer-credits/?institution=005781&term=NULL&state=CA&subject=COM105","title":"Liberty transfer calculator — Community Christian College COM 105","checkedOn":"2026-12-06","capture":"content/source-captures/b91f623923c4c499.txt","sha256":"b91f623923c4c499ba87f5daee251e942e2da71a2293760964eb4ef83175b6a0"},
+    {"id":"liberty-accounting-aa-005917-ite-215-spring-award-20261206","title":"Liberty transfer calculator for Wytheville ITE 215 to BUSI 201, Spring 2027","kind":"university","url":"https://webapi.liberty.edu/transfer-credits/?institution=005917&term=202720&state=VA&subject=ITE215","roles":["receiving-school-transfer-map"],"checked":"2026-12-06","retrievedOn":"2026-12-06","capture":"content/source-captures/liberty-accounting-wytheville/f5e2e1a7c3de32aa.txt","captureSha256":"f5e2e1a7c3de32aa343079dee4e98333535429305066a6f1eb59126aad39cad7","sourceContentHash":"sha256:f5e2e1a7c3de32aa343079dee4e98333535429305066a6f1eb59126aad39cad7","sourceHashBasis":"normalized-captured-text"},
+    {"id":"liberty-accounting-aa-005917-ite-215-summer-award-20261206","title":"Liberty transfer calculator for Wytheville ITE 215 to BUSI 201, Summer 2027","kind":"university","url":"https://webapi.liberty.edu/transfer-credits/?institution=005917&term=202730&state=VA&subject=ITE215","roles":["receiving-school-transfer-map"],"checked":"2026-12-06","retrievedOn":"2026-12-06","capture":"content/source-captures/liberty-accounting-wytheville/summer/f5e2e1a7c3de32aa.txt","captureSha256":"f5e2e1a7c3de32aa343079dee4e98333535429305066a6f1eb59126aad39cad7","sourceContentHash":"sha256:f5e2e1a7c3de32aa343079dee4e98333535429305066a6f1eb59126aad39cad7","sourceHashBasis":"normalized-captured-text"},
+    {"id":"liberty-accounting-aa-005917-wytheville-selector-20261206","title":"Liberty transfer calculator Virginia institutions and Wytheville institution code","kind":"university","url":"https://webapi.liberty.edu/colleges/?state=VA","roles":["receiving-school-transfer-map"],"checked":"2026-12-06","retrievedOn":"2026-12-06","capture":"content/source-captures/liberty-accounting-wytheville/65ee73badc4d9aea.txt","captureSha256":"65ee73badc4d9aea3f518898dcc5f0fcfe94cd113ca4f82e6a228de26b82828f","sourceContentHash":"sha256:65ee73badc4d9aea3f518898dcc5f0fcfe94cd113ca4f82e6a228de26b82828f","sourceHashBasis":"normalized-captured-text"},
+    {"id":"liberty-accounting-aa-vccs-ite-215-guide-20261206","title":"Liberty VCCS transfer guide including ITE 215 to BUSI 201","kind":"university","url":"https://www.liberty.edu/registrar/wp-content/uploads/sites/119/VCCS-Guide.pdf#pages=11","roles":["receiving-school-transfer-map"],"checked":"2026-12-06","retrievedOn":"2026-12-06","capture":"content/source-captures/liberty-accounting-wytheville/2a58e7fe9fdee286.txt","captureSha256":"2a58e7fe9fdee286bbf16a6684067e42c18f9d03bff684e8f5ff62c64d039329","sourceContentHash":"sha256:2a58e7fe9fdee286bbf16a6684067e42c18f9d03bff684e8f5ff62c64d039329","sourceHashBasis":"normalized-captured-text"}
   ]
 }

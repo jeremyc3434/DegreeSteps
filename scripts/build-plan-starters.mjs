@@ -12,6 +12,7 @@ const read=async path=>JSON.parse(await readFile(resolve(root,path),'utf8'));
 const list=value=>Array.isArray(value)?value:[];
 const policy=(value,sourceUrl)=>({value,sourceUrl,status:'published'});
 const reviewedReplacements=new Map([
+  ['seed-liberty-accounting-aa-online','curriculum-liberty-accounting-aa-online-univ104'],
   ['seed-liberty-apologetics-aa-online','curriculum-liberty-apologetics-aa-online-univ104'],
   ['seed-liberty-religion-aa-online','curriculum-liberty-religion-aa-online-univ104']
 ]);

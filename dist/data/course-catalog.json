@@ -2742,7 +2742,7 @@
       "url": "https://degreesteps.com/degree-plans/",
       "minimum": 0,
       "checkedAt": null,
-      "count": 181,
+      "count": 183,
       "status": "plan-identities",
       "scope": "Outside courses named in DegreeSteps degree plans, with the provider, course code and source links each plan publishes. Credit recommendations and school acceptance require review."
     }
@@ -17180,6 +17180,72 @@
         "vccs-005868-adj-120-offering-20261206",
         "vwcc-tuition-20261206",
         "vwcc-vccs-nondegree-admission-20261206"
+      ]
+    },
+    {
+      "id": "brightpointcommunitycollege-plan-acc211",
+      "provider": "Brightpoint Community College",
+      "providerId": "brightpointcommunitycollege",
+      "title": "Principles of Accounting I",
+      "url": "https://courses.vccs.edu/colleges/brightpoint/courses/ACC211",
+      "code": "ACC 211",
+      "mappingCode": "ACC 211",
+      "codeAliases": [],
+      "credits": 3,
+      "creditSystem": "semester",
+      "creditBasis": "plan-course-identity",
+      "subject": null,
+      "assessment": null,
+      "price": null,
+      "priceNote": "Membership and/or course fees apply; check the provider’s current terms.",
+      "sourceId": "plan-course-identities",
+      "checkedAt": null,
+      "recommendationStatus": "requires-review",
+      "mappingStatus": "plan-course-identity",
+      "mappedCourseIds": [],
+      "planIdentitySourceIds": [
+        "brightpoint-transient-enrollment-20261206",
+        "brightpoint-tuition-20261206",
+        "liberty-accounting-aa-63-degree-20261206",
+        "liberty-accounting-aa-vccs-005342-acc211-20261206",
+        "vccs-005342-acc-211-offering-20261206"
+      ]
+    },
+    {
+      "id": "wythevillecommunitycollege-plan-ite215",
+      "provider": "Wytheville Community College",
+      "providerId": "wythevillecommunitycollege",
+      "title": "Advanced Computer Applications and Integration",
+      "url": "https://www.wcc.vccs.edu/course/ite-215",
+      "code": "ITE 215",
+      "mappingCode": "ITE 215",
+      "codeAliases": [],
+      "credits": 3,
+      "creditSystem": "semester",
+      "creditBasis": "plan-course-identity",
+      "subject": null,
+      "assessment": null,
+      "price": null,
+      "priceNote": "Membership and/or course fees apply; check the provider’s current terms.",
+      "sourceId": "plan-course-identities",
+      "checkedAt": null,
+      "recommendationStatus": "requires-review",
+      "mappingStatus": "plan-course-identity",
+      "mappedCourseIds": [],
+      "planIdentitySourceIds": [
+        "liberty-accounting-aa-005917-ite-215-spring-award-20261206",
+        "liberty-accounting-aa-005917-ite-215-summer-award-20261206",
+        "liberty-accounting-aa-005917-wytheville-selector-20261206",
+        "liberty-accounting-aa-63-degree-20261206",
+        "liberty-accounting-aa-vccs-ite-215-guide-20261206",
+        "liberty-history-online-academic-policy-2026-2027",
+        "wytheville-course-registration-20261206",
+        "wytheville-grading-20261206",
+        "wytheville-ite-215-assessment-policy-20261206",
+        "wytheville-ite-215-catalog-20261206",
+        "wytheville-ite-215-online-offering-20261206",
+        "wytheville-transient-nondegree-enrollment-20261206",
+        "wytheville-tuition-20261206"
       ]
     }
   ]

@@ -9,18 +9,18 @@
   },
   "modality": "online",
   "inputAsOf": "2026-12-06",
-  "academicRegistryRevision": "academic-v1:6ad34405db31881ef87da61dd429ce97e570d7c32b7b38f1bfb1ef3703d47260",
+  "academicRegistryRevision": "academic-v1:92042cedeac7a21e5fbd7e26097c14e31edd4b3a05035aa11a829ac6a06318e1",
   "scope": "All existing Liberty directory parents are included for delivery discovery. Only variants with explicit online modality and an exact program URL are counted as known online programs. Capturing a source does not verify its claims or publish a template.",
   "summary": {
     "directoryCandidates": 387,
-    "onlineRouteCandidates": 23,
-    "knownOnlinePrograms": 22,
-    "activeCurriculumModels": 25,
+    "onlineRouteCandidates": 24,
+    "knownOnlinePrograms": 23,
+    "activeCurriculumModels": 26,
     "unlinkedModels": 4,
-    "readyTemplates": 21,
-    "uniqueOfficialSources": 473,
-    "sharedExactProgramSources": 48,
-    "queuedJobs": 473
+    "readyTemplates": 22,
+    "uniqueOfficialSources": 478,
+    "sharedExactProgramSources": 49,
+    "queuedJobs": 478
   },
   "programs": [
     {
@@ -456,6 +456,121 @@
               "ccc-divinity-course-calendar-20261206",
               "liberty-undergraduate-catalog-policies-2026-12-01"
             ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "liberty-catalog-314d0dd99bb3909d-online-univ104",
+      "parentId": "liberty-catalog-314d0dd99bb3909d",
+      "title": "Accounting (A.A.) — Online",
+      "url": "https://catalog.liberty.edu/undergraduate/colleges-schools/business/accounting-major-aa/accounting-aa-online/",
+      "discoveryStatus": "exact-program-url-known",
+      "level": "associate",
+      "modality": "online",
+      "catalog": "2026–2027",
+      "catalogYear": "2026-2027",
+      "modelId": "curriculum-liberty-accounting-aa-online-univ104",
+      "readyTemplate": true,
+      "coverage": "complete",
+      "sourceIds": [
+        "source-0595c95ee18bfba3c584a193",
+        "source-072150bfc1691a75dab093d8",
+        "source-08e19757bace01a1e96bebc3",
+        "source-0d1c58b09fdbeb0ea52061bd",
+        "source-14aa1bacde0ab33b8273a30a",
+        "source-15c445571afd6930f69a9cad",
+        "source-1dcedc3c44790adce9351094",
+        "source-2a0e1b71711d0224fa2dc1c1",
+        "source-36b0f85f189fb14782fe6cae",
+        "source-3860e57bf455c35b465ad433",
+        "source-3d24e2bc80d398f916c1af14",
+        "source-46143616cf51f692641e9ccf",
+        "source-483dc4292de098e6539555f6",
+        "source-637eb33b7ce5b513e4e964c1",
+        "source-6b736bd59ad76a41dd739a3b",
+        "source-7557e51f75a6166cd9b9fbb2",
+        "source-7f7b9482dab9229eab4b9cf1",
+        "source-867788b9a7e501a4aa88387c",
+        "source-947049d1354b2a6fc80feda6",
+        "source-a654351a3fc716e769b02d7d",
+        "source-bd7ca66ecaf72b2174ca91cf",
+        "source-bf83ab454f553addedcb042a",
+        "source-c01c1ab8e0b2a78e8ea3de84",
+        "source-ddbe765543824361ca5f4a2c",
+        "source-e8177e93529346ad0f73fcc9"
+      ],
+      "factIds": [],
+      "findingIds": [
+        "curriculum-liberty-accounting-aa-online-univ104:conditional-award:09f531c148e11a69",
+        "curriculum-liberty-accounting-aa-online-univ104:conditional-award:f7f0a6568b81963f",
+        "curriculum-liberty-accounting-aa-online-univ104:personal-condition:00bfe9df101315e0",
+        "curriculum-liberty-accounting-aa-online-univ104:personal-condition:e0c8cc41d205ca0e",
+        "curriculum-liberty-accounting-aa-online-univ104:personal-condition:e708b7b6e78f2836",
+        "curriculum-liberty-accounting-aa-online-univ104:personal-condition:f07f02f4559673f7",
+        "curriculum-liberty-accounting-aa-online-univ104:preapproval-required:232ab57e771416e2",
+        "curriculum-liberty-accounting-aa-online-univ104:preapproval-required:4ad16bc1d62a8ffc",
+        "curriculum-liberty-accounting-aa-online-univ104:preapproval-required:69fdf3caf2c49c85",
+        "curriculum-liberty-accounting-aa-online-univ104:preapproval-required:8b00a501e095ce10",
+        "curriculum-liberty-accounting-aa-online-univ104:preapproval-required:f03128ce4f583001",
+        "curriculum-liberty-accounting-aa-online-univ104:preapproval-required:fa8107fb0cbdcd86"
+      ],
+      "backlog": {
+        "openPolicyFields": [],
+        "unresolvedRequirementIds": [],
+        "unclassifiedNotes": [
+          {
+            "id": "liberty-written-transfer-evaluation",
+            "owner": "student",
+            "status": "personal-task",
+            "sourceIds": [
+              "liberty-undergraduate-catalog-policies-2026-12-01"
+            ],
+            "message": "Send Liberty your official transcripts for its written transfer evaluation. That evaluation confirms your catalog, how outside credit counts toward the rule that 25% of your major must be taken through Liberty, and course prerequisites."
+          },
+          {
+            "id": "liberty-per-course-evidence",
+            "status": "resolved",
+            "resolution": "per-course-evidence",
+            "sourceIds": [
+              "liberty-undergraduate-catalog-policies-2026-12-01"
+            ],
+            "message": "Each outside course in this plan carries its own published or conditional match. A Liberty degree requirement on its own is never treated as proof that a particular outside course transfers."
+          },
+          {
+            "id": "liberty-state-degree-completion-plan",
+            "owner": "student",
+            "status": "personal-task",
+            "sourceIds": [
+              "liberty-undergraduate-catalog-policies-2026-12-01"
+            ],
+            "message": "If your state has its own general-education rules for online students, check Liberty’s degree completion plan for your state, and compare this plan with your Degree Completion Plan (DCP) audit once you enroll."
+          },
+          {
+            "id": "liberty-future-course-request",
+            "kind": "school-preapproval",
+            "message": "Submit a Future Course Request to Liberty before you register for any outside course in this plan. Liberty’s catalog says: “Prior to registering for any course at another institution, students must submit a Future Course Request to guarantee transferability.”",
+            "owner": "student",
+            "status": "personal-task",
+            "sourceIds": [
+              "liberty-undergraduate-catalog-policies-2026-12-01"
+            ],
+            "quotes": [
+              {
+                "sourceId": "liberty-undergraduate-catalog-policies-2026-12-01",
+                "text": "Prior to registering for any course at another institution, students must submit a Future Course Request to guarantee transferability."
+              }
+            ]
+          },
+          {
+            "id": "liberty-accounting-aa-busi201-qualification",
+            "owner": "student",
+            "status": "personal-task",
+            "sourceIds": [
+              "liberty-accounting-aa-busi-catalog-20261206",
+              "liberty-accounting-aa-inft-catalog-20261206"
+            ],
+            "message": "Before scheduling BUSI 201 at Liberty, arrange the three INFT skills tests and earn a score of 5 on each, or confirm eligibility based on earlier INFT 110 or INFT 111 credit. Both prerequisite courses are available online at Liberty and would require separate planning if needed."
           }
         ]
       }
@@ -3361,6 +3476,18 @@
         "curriculum-csu-global-bs-business-management:mapping-evidence:f99ea4c94e132810",
         "curriculum-csu-global-bs-business-management:mapping-evidence:ff7155dbbbd33c9c",
         "curriculum-csu-global-bs-business-management:mapping-evidence:ffdd9a3b5f397de5",
+        "curriculum-liberty-accounting-aa-online-univ104:conditional-award:09f531c148e11a69",
+        "curriculum-liberty-accounting-aa-online-univ104:conditional-award:f7f0a6568b81963f",
+        "curriculum-liberty-accounting-aa-online-univ104:personal-condition:00bfe9df101315e0",
+        "curriculum-liberty-accounting-aa-online-univ104:personal-condition:e0c8cc41d205ca0e",
+        "curriculum-liberty-accounting-aa-online-univ104:personal-condition:e708b7b6e78f2836",
+        "curriculum-liberty-accounting-aa-online-univ104:personal-condition:f07f02f4559673f7",
+        "curriculum-liberty-accounting-aa-online-univ104:preapproval-required:232ab57e771416e2",
+        "curriculum-liberty-accounting-aa-online-univ104:preapproval-required:4ad16bc1d62a8ffc",
+        "curriculum-liberty-accounting-aa-online-univ104:preapproval-required:69fdf3caf2c49c85",
+        "curriculum-liberty-accounting-aa-online-univ104:preapproval-required:8b00a501e095ce10",
+        "curriculum-liberty-accounting-aa-online-univ104:preapproval-required:f03128ce4f583001",
+        "curriculum-liberty-accounting-aa-online-univ104:preapproval-required:fa8107fb0cbdcd86",
         "curriculum-liberty-accounting-aa-online:conditional-award:09f531c148e11a69",
         "curriculum-liberty-accounting-aa-online:conditional-award:f7f0a6568b81963f",
         "curriculum-liberty-accounting-aa-online:personal-condition:00bfe9df101315e0",
@@ -13352,6 +13479,18 @@
         "curriculum-csu-global-bs-business-management:mapping-evidence:f99ea4c94e132810",
         "curriculum-csu-global-bs-business-management:mapping-evidence:ff7155dbbbd33c9c",
         "curriculum-csu-global-bs-business-management:mapping-evidence:ffdd9a3b5f397de5",
+        "curriculum-liberty-accounting-aa-online-univ104:conditional-award:09f531c148e11a69",
+        "curriculum-liberty-accounting-aa-online-univ104:conditional-award:f7f0a6568b81963f",
+        "curriculum-liberty-accounting-aa-online-univ104:personal-condition:00bfe9df101315e0",
+        "curriculum-liberty-accounting-aa-online-univ104:personal-condition:e0c8cc41d205ca0e",
+        "curriculum-liberty-accounting-aa-online-univ104:personal-condition:e708b7b6e78f2836",
+        "curriculum-liberty-accounting-aa-online-univ104:personal-condition:f07f02f4559673f7",
+        "curriculum-liberty-accounting-aa-online-univ104:preapproval-required:232ab57e771416e2",
+        "curriculum-liberty-accounting-aa-online-univ104:preapproval-required:4ad16bc1d62a8ffc",
+        "curriculum-liberty-accounting-aa-online-univ104:preapproval-required:69fdf3caf2c49c85",
+        "curriculum-liberty-accounting-aa-online-univ104:preapproval-required:8b00a501e095ce10",
+        "curriculum-liberty-accounting-aa-online-univ104:preapproval-required:f03128ce4f583001",
+        "curriculum-liberty-accounting-aa-online-univ104:preapproval-required:fa8107fb0cbdcd86",
         "curriculum-liberty-accounting-aa-online:conditional-award:09f531c148e11a69",
         "curriculum-liberty-accounting-aa-online:conditional-award:f7f0a6568b81963f",
         "curriculum-liberty-accounting-aa-online:personal-condition:00bfe9df101315e0",
@@ -19378,7 +19517,9 @@
       "title": "Accounting Major (A.A.)",
       "url": "https://catalog.liberty.edu/undergraduate/colleges-schools/business/accounting-major-aa/",
       "level": "associate",
-      "knownOnlineVariantIds": [],
+      "knownOnlineVariantIds": [
+        "liberty-catalog-314d0dd99bb3909d-online-univ104"
+      ],
       "deliveryStatus": "needs-delivery-discovery",
       "sourceId": "source-314d0dd99bb3909df88ef34e"
     },
@@ -22170,6 +22311,7 @@
       "id": "source-3d24e2bc80d398f916c1af14",
       "url": "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf",
       "titles": [
+        "Liberty 2026–2027 UNIV 104 course offering",
         "Liberty 2026–2027 Undergraduate Catalog (October22,2026): online residency and transfer policy",
         "Liberty 2026–2027 Undergraduate Catalog (current revision): online and resident academic policies",
         "Liberty 2026–2027 full undergraduate catalog: Healthcare B.S. prerequisites and course delivery",
@@ -22189,6 +22331,7 @@
         "liberty-catalog-048aa55ff75b7f01-online-univ104",
         "liberty-catalog-0610d6f6373438cc-online",
         "liberty-catalog-09af568a433b790e-online-univ104",
+        "liberty-catalog-314d0dd99bb3909d-online-univ104",
         "liberty-catalog-5a26b73e7380bcf4-online",
         "liberty-catalog-6652cf88788c7cbb-online",
         "liberty-catalog-6652cf88788c7cbb-online-univ104",
@@ -22210,6 +22353,7 @@
       ],
       "modelIds": [
         "curriculum-liberty-accounting-aa-online",
+        "curriculum-liberty-accounting-aa-online-univ104",
         "curriculum-liberty-accounting-bs-online",
         "curriculum-liberty-apologetics-aa-online",
         "curriculum-liberty-apologetics-aa-online-univ104",
@@ -22236,6 +22380,10 @@
         "liberty-criminal-justice-online"
       ],
       "localSourceIds": [
+        "curriculum-liberty-accounting-aa-online-univ104:liberty-accounting-aa-univ104-offering-20261124",
+        "curriculum-liberty-accounting-aa-online-univ104:liberty-shared-source-2160c6c9c00b58dfeb1e01f0",
+        "curriculum-liberty-accounting-aa-online-univ104:liberty-undergraduate-catalog-online-policy-2026-2027-reviewed-2026-11-18",
+        "curriculum-liberty-accounting-aa-online-univ104:liberty-undergraduate-catalog-policies-2026-12-01",
         "curriculum-liberty-accounting-aa-online:liberty-shared-source-2160c6c9c00b58dfeb1e01f0",
         "curriculum-liberty-accounting-aa-online:liberty-undergraduate-catalog-online-policy-2026-2027-reviewed-2026-11-18",
         "curriculum-liberty-accounting-aa-online:liberty-undergraduate-catalog-policies-2026-12-01",
@@ -22340,7 +22488,7 @@
         "unlinked-model-evidence"
       ],
       "kind": "program-evidence",
-      "affectedExactPrograms": 21,
+      "affectedExactPrograms": 22,
       "sourceContentHash": null,
       "captureStatus": "not-captured"
     },
@@ -22358,6 +22506,7 @@
         "liberty-catalog-048aa55ff75b7f01-online-univ104",
         "liberty-catalog-0610d6f6373438cc-online",
         "liberty-catalog-09af568a433b790e-online-univ104",
+        "liberty-catalog-314d0dd99bb3909d-online-univ104",
         "liberty-catalog-5a26b73e7380bcf4-online",
         "liberty-catalog-6652cf88788c7cbb-online",
         "liberty-catalog-6652cf88788c7cbb-online-univ104",
@@ -22379,6 +22528,7 @@
       ],
       "modelIds": [
         "curriculum-liberty-accounting-aa-online",
+        "curriculum-liberty-accounting-aa-online-univ104",
         "curriculum-liberty-accounting-bs-online",
         "curriculum-liberty-apologetics-aa-online",
         "curriculum-liberty-apologetics-aa-online-univ104",
@@ -22405,6 +22555,7 @@
         "liberty-criminal-justice-online"
       ],
       "localSourceIds": [
+        "curriculum-liberty-accounting-aa-online-univ104:liberty-online-approved-gened-2026-27-captured-2026-11-20",
         "curriculum-liberty-accounting-aa-online:liberty-online-approved-gened-2026-27-captured-2026-11-20",
         "curriculum-liberty-accounting-bs-online:liberty-criminal-justice-online--gened",
         "curriculum-liberty-accounting-bs-online:liberty-online-approved-gened",
@@ -22452,7 +22603,7 @@
         "unlinked-model-evidence"
       ],
       "kind": "general-education",
-      "affectedExactPrograms": 21,
+      "affectedExactPrograms": 22,
       "sourceContentHash": null,
       "captureStatus": "not-captured"
     },
@@ -22464,12 +22615,14 @@
         "Liberty online Sophia equivalency guide, 2026-07",
         "Liberty online Sophia receiving-course equivalency guide · 2026-07",
         "Liberty online Sophia receiving-course guide · 2026-07",
-        "Liberty online Sophia transfer guide · 2026-07"
+        "Liberty online Sophia transfer guide · 2026-07",
+        "Liberty online transfer equivalency guide for Sophia Learning: Principles of Marketing"
       ],
       "programIds": [
         "liberty-catalog-048aa55ff75b7f01-online-univ104",
         "liberty-catalog-0610d6f6373438cc-online",
         "liberty-catalog-09af568a433b790e-online-univ104",
+        "liberty-catalog-314d0dd99bb3909d-online-univ104",
         "liberty-catalog-5a26b73e7380bcf4-online",
         "liberty-catalog-6652cf88788c7cbb-online",
         "liberty-catalog-6652cf88788c7cbb-online-univ104",
@@ -22491,6 +22644,7 @@
       ],
       "modelIds": [
         "curriculum-liberty-accounting-aa-online",
+        "curriculum-liberty-accounting-aa-online-univ104",
         "curriculum-liberty-accounting-bs-online",
         "curriculum-liberty-apologetics-aa-online",
         "curriculum-liberty-apologetics-aa-online-univ104",
@@ -22517,6 +22671,8 @@
         "liberty-criminal-justice-online"
       ],
       "localSourceIds": [
+        "curriculum-liberty-accounting-aa-online-univ104:liberty-accounting-aa-sophia-marketing-award-20261206",
+        "curriculum-liberty-accounting-aa-online-univ104:liberty-official-sophia-online-2026-07",
         "curriculum-liberty-accounting-aa-online:liberty-official-sophia-online-2026-07",
         "curriculum-liberty-accounting-bs-online:liberty-criminal-justice-online--liberty-cj-online-sophia-selected-awards-2026-11-18",
         "curriculum-liberty-accounting-bs-online:liberty-criminal-justice-online--liberty-official-sophia-online-2026-07",
@@ -22638,7 +22794,7 @@
         "unlinked-model-evidence"
       ],
       "kind": "receiving-school-transfer-guide",
-      "affectedExactPrograms": 21,
+      "affectedExactPrograms": 22,
       "sourceContentHash": null,
       "captureStatus": "not-captured"
     },
@@ -22658,6 +22814,7 @@
         "liberty-catalog-048aa55ff75b7f01-online-univ104",
         "liberty-catalog-0610d6f6373438cc-online",
         "liberty-catalog-09af568a433b790e-online-univ104",
+        "liberty-catalog-314d0dd99bb3909d-online-univ104",
         "liberty-catalog-5a26b73e7380bcf4-online",
         "liberty-catalog-6652cf88788c7cbb-online",
         "liberty-catalog-6652cf88788c7cbb-online-univ104",
@@ -22679,6 +22836,7 @@
       ],
       "modelIds": [
         "curriculum-liberty-accounting-aa-online",
+        "curriculum-liberty-accounting-aa-online-univ104",
         "curriculum-liberty-accounting-bs-online",
         "curriculum-liberty-apologetics-aa-online",
         "curriculum-liberty-apologetics-aa-online-univ104",
@@ -22705,6 +22863,9 @@
         "liberty-criminal-justice-online"
       ],
       "localSourceIds": [
+        "curriculum-liberty-accounting-aa-online-univ104:liberty-named-study-com-online-2026-05",
+        "curriculum-liberty-accounting-aa-online-univ104:liberty-official-study-com-online-2026-05",
+        "curriculum-liberty-accounting-aa-online-univ104:liberty-shared-source-5e9f7058990f651dfb537ed5",
         "curriculum-liberty-accounting-aa-online:liberty-named-study-com-online-2026-05",
         "curriculum-liberty-accounting-aa-online:liberty-official-study-com-online-2026-05",
         "curriculum-liberty-accounting-aa-online:liberty-shared-source-5e9f7058990f651dfb537ed5",
@@ -22833,7 +22994,7 @@
         "unlinked-model-evidence"
       ],
       "kind": "receiving-school-transfer-guide",
-      "affectedExactPrograms": 21,
+      "affectedExactPrograms": 22,
       "sourceContentHash": null,
       "captureStatus": "not-captured"
     },
@@ -22849,6 +23010,7 @@
         "liberty-catalog-048aa55ff75b7f01-online-univ104",
         "liberty-catalog-0610d6f6373438cc-online",
         "liberty-catalog-09af568a433b790e-online-univ104",
+        "liberty-catalog-314d0dd99bb3909d-online-univ104",
         "liberty-catalog-5a26b73e7380bcf4-online",
         "liberty-catalog-6652cf88788c7cbb-online",
         "liberty-catalog-6652cf88788c7cbb-online-univ104",
@@ -22869,6 +23031,7 @@
       ],
       "modelIds": [
         "curriculum-liberty-accounting-aa-online",
+        "curriculum-liberty-accounting-aa-online-univ104",
         "curriculum-liberty-accounting-bs-online",
         "curriculum-liberty-apologetics-aa-online",
         "curriculum-liberty-apologetics-aa-online-univ104",
@@ -22894,6 +23057,7 @@
         "curriculum-liberty-religion-aa-online-univ104"
       ],
       "localSourceIds": [
+        "curriculum-liberty-accounting-aa-online-univ104:liberty-online-tuition-2026-2027-reviewed",
         "curriculum-liberty-accounting-aa-online:liberty-online-tuition-2026-2027-reviewed",
         "curriculum-liberty-accounting-bs-online:liberty-online-tuition-2026-2027-reviewed",
         "curriculum-liberty-apologetics-aa-online-univ104:liberty-online-tuition-2026-2027-reviewed",
@@ -22926,7 +23090,7 @@
         "unlinked-model-evidence"
       ],
       "kind": "pricing",
-      "affectedExactPrograms": 20,
+      "affectedExactPrograms": 21,
       "sourceContentHash": null,
       "captureStatus": "not-captured"
     },
@@ -22940,6 +23104,7 @@
         "liberty-catalog-048aa55ff75b7f01-online-univ104",
         "liberty-catalog-0610d6f6373438cc-online",
         "liberty-catalog-09af568a433b790e-online-univ104",
+        "liberty-catalog-314d0dd99bb3909d-online-univ104",
         "liberty-catalog-5a26b73e7380bcf4-online",
         "liberty-catalog-6652cf88788c7cbb-online",
         "liberty-catalog-6652cf88788c7cbb-online-univ104",
@@ -22960,6 +23125,7 @@
       ],
       "modelIds": [
         "curriculum-liberty-accounting-aa-online",
+        "curriculum-liberty-accounting-aa-online-univ104",
         "curriculum-liberty-accounting-bs-online",
         "curriculum-liberty-apologetics-aa-online",
         "curriculum-liberty-apologetics-aa-online-univ104",
@@ -22985,6 +23151,7 @@
         "curriculum-liberty-religion-aa-online-univ104"
       ],
       "localSourceIds": [
+        "curriculum-liberty-accounting-aa-online-univ104:liberty-tuition-fees-2026-2027-reviewed",
         "curriculum-liberty-accounting-aa-online:liberty-tuition-fees-2026-2027-reviewed",
         "curriculum-liberty-accounting-bs-online:liberty-tuition-fees-2026-2027-reviewed",
         "curriculum-liberty-apologetics-aa-online-univ104:liberty-tuition-fees-2026-2027-reviewed",
@@ -23015,7 +23182,7 @@
         "unlinked-model-evidence"
       ],
       "kind": "pricing",
-      "affectedExactPrograms": 20,
+      "affectedExactPrograms": 21,
       "sourceContentHash": null,
       "captureStatus": "not-captured"
     },
@@ -23029,6 +23196,7 @@
       ],
       "programIds": [
         "liberty-catalog-0610d6f6373438cc-online",
+        "liberty-catalog-314d0dd99bb3909d-online-univ104",
         "liberty-catalog-5a26b73e7380bcf4-online",
         "liberty-catalog-6652cf88788c7cbb-online",
         "liberty-catalog-6652cf88788c7cbb-online-univ104",
@@ -23049,6 +23217,7 @@
       ],
       "modelIds": [
         "curriculum-liberty-accounting-aa-online",
+        "curriculum-liberty-accounting-aa-online-univ104",
         "curriculum-liberty-accounting-bs-online",
         "curriculum-liberty-apologetics-aa-online",
         "curriculum-liberty-business-aa-online",
@@ -23072,6 +23241,8 @@
         "liberty-criminal-justice-online"
       ],
       "localSourceIds": [
+        "curriculum-liberty-accounting-aa-online-univ104:liberty-named-straighterline-online-2026-04",
+        "curriculum-liberty-accounting-aa-online-univ104:liberty-official-straighterline-online-2026-04",
         "curriculum-liberty-accounting-aa-online:liberty-named-straighterline-online-2026-04",
         "curriculum-liberty-accounting-aa-online:liberty-official-straighterline-online-2026-04",
         "curriculum-liberty-accounting-bs-online:liberty-criminal-justice-online--liberty-official-straighterline-online-2026-04",
@@ -23148,7 +23319,7 @@
         "unlinked-model-evidence"
       ],
       "kind": "receiving-school-transfer-guide",
-      "affectedExactPrograms": 18,
+      "affectedExactPrograms": 19,
       "sourceContentHash": null,
       "captureStatus": "not-captured"
     },
@@ -23162,6 +23333,7 @@
       ],
       "programIds": [
         "liberty-catalog-0610d6f6373438cc-online",
+        "liberty-catalog-314d0dd99bb3909d-online-univ104",
         "liberty-catalog-5a26b73e7380bcf4-online",
         "liberty-catalog-6652cf88788c7cbb-online",
         "liberty-catalog-6652cf88788c7cbb-online-univ104",
@@ -23182,6 +23354,7 @@
       ],
       "modelIds": [
         "curriculum-liberty-accounting-aa-online",
+        "curriculum-liberty-accounting-aa-online-univ104",
         "curriculum-liberty-accounting-bs-online",
         "curriculum-liberty-apologetics-aa-online",
         "curriculum-liberty-business-aa-online",
@@ -23205,6 +23378,8 @@
         "liberty-criminal-justice-online"
       ],
       "localSourceIds": [
+        "curriculum-liberty-accounting-aa-online-univ104:liberty-clep-named-guide-2025-08-25-reviewed-2026-11-17",
+        "curriculum-liberty-accounting-aa-online-univ104:liberty-official-clep-online-2025-08",
         "curriculum-liberty-accounting-aa-online:liberty-clep-named-guide-2025-08-25-reviewed-2026-11-17",
         "curriculum-liberty-accounting-aa-online:liberty-official-clep-online-2025-08",
         "curriculum-liberty-accounting-bs-online:liberty-clep-named-guide-2025-08-25-reviewed-2026-11-17",
@@ -23295,7 +23470,7 @@
         "unlinked-model-evidence"
       ],
       "kind": "receiving-school-transfer-guide",
-      "affectedExactPrograms": 18,
+      "affectedExactPrograms": 19,
       "sourceContentHash": null,
       "captureStatus": "not-captured"
     },
@@ -23309,6 +23484,7 @@
       ],
       "programIds": [
         "liberty-catalog-0610d6f6373438cc-online",
+        "liberty-catalog-314d0dd99bb3909d-online-univ104",
         "liberty-catalog-5a26b73e7380bcf4-online",
         "liberty-catalog-6652cf88788c7cbb-online",
         "liberty-catalog-6652cf88788c7cbb-online-univ104",
@@ -23328,6 +23504,7 @@
       ],
       "modelIds": [
         "curriculum-liberty-accounting-aa-online",
+        "curriculum-liberty-accounting-aa-online-univ104",
         "curriculum-liberty-accounting-bs-online",
         "curriculum-liberty-apologetics-aa-online",
         "curriculum-liberty-business-aa-online",
@@ -23350,6 +23527,7 @@
         "liberty-criminal-justice-online"
       ],
       "localSourceIds": [
+        "curriculum-liberty-accounting-aa-online-univ104:liberty-cli-religion-calculator-2026-11-24",
         "curriculum-liberty-accounting-aa-online:liberty-cli-religion-calculator-2026-11-24",
         "curriculum-liberty-accounting-bs-online:liberty-cli-calculator-current",
         "curriculum-liberty-accounting-bs-online:liberty-cli-religion-calculator-2026-11-24",
@@ -23398,7 +23576,7 @@
         "unlinked-model-evidence"
       ],
       "kind": "receiving-school-transfer-guide",
-      "affectedExactPrograms": 17,
+      "affectedExactPrograms": 18,
       "sourceContentHash": null,
       "captureStatus": "not-captured"
     },
@@ -23410,6 +23588,7 @@
       ],
       "programIds": [
         "liberty-catalog-0610d6f6373438cc-online",
+        "liberty-catalog-314d0dd99bb3909d-online-univ104",
         "liberty-catalog-5a26b73e7380bcf4-online",
         "liberty-catalog-6652cf88788c7cbb-online",
         "liberty-catalog-6652cf88788c7cbb-online-univ104",
@@ -23429,6 +23608,7 @@
       ],
       "modelIds": [
         "curriculum-liberty-accounting-aa-online",
+        "curriculum-liberty-accounting-aa-online-univ104",
         "curriculum-liberty-accounting-bs-online",
         "curriculum-liberty-apologetics-aa-online",
         "curriculum-liberty-business-aa-online",
@@ -23451,6 +23631,7 @@
         "curriculum-liberty-religion-aa-online"
       ],
       "localSourceIds": [
+        "curriculum-liberty-accounting-aa-online-univ104:liberty-dsst-linked-2023-online",
         "curriculum-liberty-accounting-aa-online:liberty-dsst-linked-2023-online",
         "curriculum-liberty-accounting-bs-online:liberty-dsst-linked-2023-online",
         "curriculum-liberty-apologetics-aa-online:liberty-dsst-linked-2023-online",
@@ -23478,7 +23659,7 @@
         "unlinked-model-evidence"
       ],
       "kind": "receiving-school-transfer-guide",
-      "affectedExactPrograms": 17,
+      "affectedExactPrograms": 18,
       "sourceContentHash": null,
       "captureStatus": "not-captured"
     },
@@ -23490,6 +23671,7 @@
       ],
       "programIds": [
         "liberty-catalog-0610d6f6373438cc-online",
+        "liberty-catalog-314d0dd99bb3909d-online-univ104",
         "liberty-catalog-5a26b73e7380bcf4-online",
         "liberty-catalog-6652cf88788c7cbb-online",
         "liberty-catalog-6652cf88788c7cbb-online-univ104",
@@ -23509,6 +23691,7 @@
       ],
       "modelIds": [
         "curriculum-liberty-accounting-aa-online",
+        "curriculum-liberty-accounting-aa-online-univ104",
         "curriculum-liberty-accounting-bs-online",
         "curriculum-liberty-apologetics-aa-online",
         "curriculum-liberty-business-aa-online",
@@ -23531,6 +23714,7 @@
         "curriculum-liberty-religion-aa-online"
       ],
       "localSourceIds": [
+        "curriculum-liberty-accounting-aa-online-univ104:liberty-dsst-2025-online",
         "curriculum-liberty-accounting-aa-online:liberty-dsst-2025-online",
         "curriculum-liberty-accounting-bs-online:liberty-dsst-2025-online",
         "curriculum-liberty-apologetics-aa-online:liberty-dsst-2025-online",
@@ -23558,7 +23742,7 @@
         "unlinked-model-evidence"
       ],
       "kind": "receiving-school-transfer-guide",
-      "affectedExactPrograms": 17,
+      "affectedExactPrograms": 18,
       "sourceContentHash": null,
       "captureStatus": "not-captured"
     },
@@ -23572,6 +23756,7 @@
         "liberty-catalog-048aa55ff75b7f01-online-univ104",
         "liberty-catalog-0610d6f6373438cc-online",
         "liberty-catalog-09af568a433b790e-online-univ104",
+        "liberty-catalog-314d0dd99bb3909d-online-univ104",
         "liberty-catalog-5a26b73e7380bcf4-online",
         "liberty-catalog-af9ac1098c168c17-online",
         "liberty-catalog-c8df4d8834411386-online",
@@ -23589,6 +23774,7 @@
       ],
       "modelIds": [
         "curriculum-liberty-accounting-aa-online",
+        "curriculum-liberty-accounting-aa-online-univ104",
         "curriculum-liberty-accounting-bs-online",
         "curriculum-liberty-apologetics-aa-online",
         "curriculum-liberty-apologetics-aa-online-univ104",
@@ -23611,6 +23797,7 @@
         "curriculum-liberty-religion-aa-online-univ104"
       ],
       "localSourceIds": [
+        "curriculum-liberty-accounting-aa-online-univ104:liberty-named-study-com-campus-2026-05",
         "curriculum-liberty-accounting-aa-online:liberty-named-study-com-campus-2026-05",
         "curriculum-liberty-accounting-bs-online:liberty-named-study-com-campus-2026-05",
         "curriculum-liberty-apologetics-aa-online-univ104:liberty-named-study-com-campus-2026-05",
@@ -23638,6 +23825,83 @@
         "unlinked-model-evidence"
       ],
       "kind": "receiving-school-transfer-guide",
+      "affectedExactPrograms": 18,
+      "sourceContentHash": null,
+      "captureStatus": "not-captured"
+    },
+    {
+      "id": "source-0595c95ee18bfba3c584a193",
+      "url": "https://catalog.liberty.edu/undergraduate/courses/inft/",
+      "titles": [
+        "INFT course prerequisites and delivery, Liberty2026-2027",
+        "Information Technology (INFT)",
+        "Liberty INFT course descriptions and online delivery, 2026–2027",
+        "Liberty undergraduate Information Technology course descriptions and online availability"
+      ],
+      "programIds": [
+        "liberty-catalog-0610d6f6373438cc-online",
+        "liberty-catalog-314d0dd99bb3909d-online-univ104",
+        "liberty-catalog-5a26b73e7380bcf4-online",
+        "liberty-catalog-af9ac1098c168c17-online",
+        "liberty-catalog-c8df4d8834411386-online",
+        "liberty-catalog-c8df4d8834411386-online-univ104",
+        "liberty-catalog-cf514fa45da62116-online",
+        "liberty-catalog-d9815823d612fac8-online",
+        "liberty-catalog-efa7a238b81a7729-online",
+        "liberty-catalog-fa62c08cdfa0c990-addictions-recovery-online",
+        "liberty-catalog-fa62c08cdfa0c990-christian-counseling-online",
+        "liberty-catalog-fa62c08cdfa0c990-criminal-psychology-online",
+        "liberty-catalog-fa62c08cdfa0c990-crisis-counseling-online",
+        "liberty-catalog-fa62c08cdfa0c990-developmental-psychology-online",
+        "liberty-catalog-fa62c08cdfa0c990-military-resilience-online",
+        "liberty-catalog-fa62c08cdfa0c990-online",
+        "liberty-criminal-justice-online"
+      ],
+      "modelIds": [
+        "curriculum-liberty-accounting-aa-online-univ104",
+        "curriculum-liberty-accounting-bs-online",
+        "curriculum-liberty-business-bs-online",
+        "curriculum-liberty-healthcare-administration-bs-online",
+        "curriculum-liberty-history-bs-online",
+        "curriculum-liberty-human-services-bs-online",
+        "curriculum-liberty-interdisciplinary-aa-online",
+        "curriculum-liberty-psychology-aa-online",
+        "curriculum-liberty-psychology-aa-online-univ104",
+        "curriculum-liberty-psychology-addictions-online",
+        "curriculum-liberty-psychology-bs-online",
+        "curriculum-liberty-psychology-christian-counseling-online",
+        "curriculum-liberty-psychology-criminal-psychology-online",
+        "curriculum-liberty-psychology-crisis-counseling-online",
+        "curriculum-liberty-psychology-developmental-psychology-online",
+        "curriculum-liberty-psychology-military-resilience-online",
+        "liberty-criminal-justice-online"
+      ],
+      "localSourceIds": [
+        "curriculum-liberty-accounting-aa-online-univ104:liberty-accounting-aa-inft-catalog-20261206",
+        "curriculum-liberty-accounting-bs-online:liberty-criminal-justice-online--liberty-cj-inft-catalog-2026-2027-reviewed",
+        "curriculum-liberty-business-bs-online:liberty-criminal-justice-online--liberty-cj-inft-catalog-2026-2027-reviewed",
+        "curriculum-liberty-healthcare-administration-bs-online:liberty-criminal-justice-online--liberty-cj-inft-catalog-2026-2027-reviewed",
+        "curriculum-liberty-history-bs-online:liberty-criminal-justice-online--liberty-cj-inft-catalog-2026-2027-reviewed",
+        "curriculum-liberty-history-bs-online:liberty-inft151-credit-course-20261129",
+        "curriculum-liberty-human-services-bs-online:liberty-criminal-justice-online--liberty-cj-inft-catalog-2026-2027-reviewed",
+        "curriculum-liberty-interdisciplinary-aa-online:liberty-aa-inft-online-course-choices-2026-11-18",
+        "curriculum-liberty-interdisciplinary-aa-online:liberty-criminal-justice-online--liberty-cj-inft-catalog-2026-2027-reviewed",
+        "curriculum-liberty-psychology-aa-online-univ104:liberty-aa-inft-online-course-choices-2026-11-18",
+        "curriculum-liberty-psychology-aa-online:liberty-aa-inft-online-course-choices-2026-11-18",
+        "curriculum-liberty-psychology-addictions-online:liberty-criminal-justice-online--liberty-cj-inft-catalog-2026-2027-reviewed",
+        "curriculum-liberty-psychology-bs-online:liberty-criminal-justice-online--liberty-cj-inft-catalog-2026-2027-reviewed",
+        "curriculum-liberty-psychology-bs-online:liberty-inft151-credit-course-20261129",
+        "curriculum-liberty-psychology-christian-counseling-online:liberty-criminal-justice-online--liberty-cj-inft-catalog-2026-2027-reviewed",
+        "curriculum-liberty-psychology-criminal-psychology-online:liberty-criminal-justice-online--liberty-cj-inft-catalog-2026-2027-reviewed",
+        "curriculum-liberty-psychology-crisis-counseling-online:liberty-criminal-justice-online--liberty-cj-inft-catalog-2026-2027-reviewed",
+        "curriculum-liberty-psychology-developmental-psychology-online:liberty-criminal-justice-online--liberty-cj-inft-catalog-2026-2027-reviewed",
+        "curriculum-liberty-psychology-military-resilience-online:liberty-criminal-justice-online--liberty-cj-inft-catalog-2026-2027-reviewed",
+        "liberty-criminal-justice-online:liberty-cj-inft-catalog-2026-2027-reviewed"
+      ],
+      "roles": [
+        "model-evidence"
+      ],
+      "kind": "course-description",
       "affectedExactPrograms": 17,
       "sourceContentHash": null,
       "captureStatus": "not-captured"
@@ -23717,79 +23981,6 @@
         "curriculum-liberty-religion-aa-online-univ104:liberty-religion-aa-63-bibl-courses-2026-12-06",
         "liberty-criminal-justice-online:bibl-courses",
         "liberty-criminal-justice-online:liberty-cj-bibl-catalog-2026-2027-reviewed"
-      ],
-      "roles": [
-        "model-evidence"
-      ],
-      "kind": "course-description",
-      "affectedExactPrograms": 16,
-      "sourceContentHash": null,
-      "captureStatus": "not-captured"
-    },
-    {
-      "id": "source-0595c95ee18bfba3c584a193",
-      "url": "https://catalog.liberty.edu/undergraduate/courses/inft/",
-      "titles": [
-        "INFT course prerequisites and delivery, Liberty2026-2027",
-        "Information Technology (INFT)",
-        "Liberty INFT course descriptions and online delivery, 2026–2027"
-      ],
-      "programIds": [
-        "liberty-catalog-0610d6f6373438cc-online",
-        "liberty-catalog-5a26b73e7380bcf4-online",
-        "liberty-catalog-af9ac1098c168c17-online",
-        "liberty-catalog-c8df4d8834411386-online",
-        "liberty-catalog-c8df4d8834411386-online-univ104",
-        "liberty-catalog-cf514fa45da62116-online",
-        "liberty-catalog-d9815823d612fac8-online",
-        "liberty-catalog-efa7a238b81a7729-online",
-        "liberty-catalog-fa62c08cdfa0c990-addictions-recovery-online",
-        "liberty-catalog-fa62c08cdfa0c990-christian-counseling-online",
-        "liberty-catalog-fa62c08cdfa0c990-criminal-psychology-online",
-        "liberty-catalog-fa62c08cdfa0c990-crisis-counseling-online",
-        "liberty-catalog-fa62c08cdfa0c990-developmental-psychology-online",
-        "liberty-catalog-fa62c08cdfa0c990-military-resilience-online",
-        "liberty-catalog-fa62c08cdfa0c990-online",
-        "liberty-criminal-justice-online"
-      ],
-      "modelIds": [
-        "curriculum-liberty-accounting-bs-online",
-        "curriculum-liberty-business-bs-online",
-        "curriculum-liberty-healthcare-administration-bs-online",
-        "curriculum-liberty-history-bs-online",
-        "curriculum-liberty-human-services-bs-online",
-        "curriculum-liberty-interdisciplinary-aa-online",
-        "curriculum-liberty-psychology-aa-online",
-        "curriculum-liberty-psychology-aa-online-univ104",
-        "curriculum-liberty-psychology-addictions-online",
-        "curriculum-liberty-psychology-bs-online",
-        "curriculum-liberty-psychology-christian-counseling-online",
-        "curriculum-liberty-psychology-criminal-psychology-online",
-        "curriculum-liberty-psychology-crisis-counseling-online",
-        "curriculum-liberty-psychology-developmental-psychology-online",
-        "curriculum-liberty-psychology-military-resilience-online",
-        "liberty-criminal-justice-online"
-      ],
-      "localSourceIds": [
-        "curriculum-liberty-accounting-bs-online:liberty-criminal-justice-online--liberty-cj-inft-catalog-2026-2027-reviewed",
-        "curriculum-liberty-business-bs-online:liberty-criminal-justice-online--liberty-cj-inft-catalog-2026-2027-reviewed",
-        "curriculum-liberty-healthcare-administration-bs-online:liberty-criminal-justice-online--liberty-cj-inft-catalog-2026-2027-reviewed",
-        "curriculum-liberty-history-bs-online:liberty-criminal-justice-online--liberty-cj-inft-catalog-2026-2027-reviewed",
-        "curriculum-liberty-history-bs-online:liberty-inft151-credit-course-20261129",
-        "curriculum-liberty-human-services-bs-online:liberty-criminal-justice-online--liberty-cj-inft-catalog-2026-2027-reviewed",
-        "curriculum-liberty-interdisciplinary-aa-online:liberty-aa-inft-online-course-choices-2026-11-18",
-        "curriculum-liberty-interdisciplinary-aa-online:liberty-criminal-justice-online--liberty-cj-inft-catalog-2026-2027-reviewed",
-        "curriculum-liberty-psychology-aa-online-univ104:liberty-aa-inft-online-course-choices-2026-11-18",
-        "curriculum-liberty-psychology-aa-online:liberty-aa-inft-online-course-choices-2026-11-18",
-        "curriculum-liberty-psychology-addictions-online:liberty-criminal-justice-online--liberty-cj-inft-catalog-2026-2027-reviewed",
-        "curriculum-liberty-psychology-bs-online:liberty-criminal-justice-online--liberty-cj-inft-catalog-2026-2027-reviewed",
-        "curriculum-liberty-psychology-bs-online:liberty-inft151-credit-course-20261129",
-        "curriculum-liberty-psychology-christian-counseling-online:liberty-criminal-justice-online--liberty-cj-inft-catalog-2026-2027-reviewed",
-        "curriculum-liberty-psychology-criminal-psychology-online:liberty-criminal-justice-online--liberty-cj-inft-catalog-2026-2027-reviewed",
-        "curriculum-liberty-psychology-crisis-counseling-online:liberty-criminal-justice-online--liberty-cj-inft-catalog-2026-2027-reviewed",
-        "curriculum-liberty-psychology-developmental-psychology-online:liberty-criminal-justice-online--liberty-cj-inft-catalog-2026-2027-reviewed",
-        "curriculum-liberty-psychology-military-resilience-online:liberty-criminal-justice-online--liberty-cj-inft-catalog-2026-2027-reviewed",
-        "liberty-criminal-justice-online:liberty-cj-inft-catalog-2026-2027-reviewed"
       ],
       "roles": [
         "model-evidence"
@@ -25199,6 +25390,77 @@
       "captureStatus": "not-captured"
     },
     {
+      "id": "source-c01c1ab8e0b2a78e8ea3de84",
+      "url": "https://www.liberty.edu/residential/wp-content/uploads/Straighterline-Transfer-Equivalency-Guide-Finalized.pdf",
+      "titles": [
+        "Liberty campus StraighterLine receiving-course guide · 2026-04"
+      ],
+      "programIds": [
+        "liberty-catalog-0610d6f6373438cc-online",
+        "liberty-catalog-314d0dd99bb3909d-online-univ104",
+        "liberty-catalog-5a26b73e7380bcf4-online",
+        "liberty-catalog-af9ac1098c168c17-online",
+        "liberty-catalog-cf514fa45da62116-online",
+        "liberty-catalog-d9815823d612fac8-online",
+        "liberty-catalog-efa7a238b81a7729-online",
+        "liberty-catalog-fa62c08cdfa0c990-addictions-recovery-online",
+        "liberty-catalog-fa62c08cdfa0c990-christian-counseling-online",
+        "liberty-catalog-fa62c08cdfa0c990-criminal-psychology-online",
+        "liberty-catalog-fa62c08cdfa0c990-crisis-counseling-online",
+        "liberty-catalog-fa62c08cdfa0c990-developmental-psychology-online",
+        "liberty-catalog-fa62c08cdfa0c990-military-resilience-online",
+        "liberty-catalog-fa62c08cdfa0c990-online"
+      ],
+      "modelIds": [
+        "curriculum-liberty-accounting-aa-online",
+        "curriculum-liberty-accounting-aa-online-univ104",
+        "curriculum-liberty-accounting-bs-online",
+        "curriculum-liberty-apologetics-aa-online",
+        "curriculum-liberty-business-bs-online",
+        "curriculum-liberty-criminal-justice-aa-online",
+        "curriculum-liberty-healthcare-administration-bs-online",
+        "curriculum-liberty-history-bs-online",
+        "curriculum-liberty-human-services-bs-online",
+        "curriculum-liberty-interdisciplinary-aa-online",
+        "curriculum-liberty-psychology-addictions-online",
+        "curriculum-liberty-psychology-bs-online",
+        "curriculum-liberty-psychology-christian-counseling-online",
+        "curriculum-liberty-psychology-criminal-psychology-online",
+        "curriculum-liberty-psychology-crisis-counseling-online",
+        "curriculum-liberty-psychology-developmental-psychology-online",
+        "curriculum-liberty-psychology-military-resilience-online",
+        "curriculum-liberty-religion-aa-online"
+      ],
+      "localSourceIds": [
+        "curriculum-liberty-accounting-aa-online-univ104:liberty-named-straighterline-campus-2026-04",
+        "curriculum-liberty-accounting-aa-online:liberty-named-straighterline-campus-2026-04",
+        "curriculum-liberty-accounting-bs-online:liberty-named-straighterline-campus-2026-04",
+        "curriculum-liberty-apologetics-aa-online:liberty-named-straighterline-campus-2026-04",
+        "curriculum-liberty-business-bs-online:liberty-named-straighterline-campus-2026-04",
+        "curriculum-liberty-criminal-justice-aa-online:liberty-named-straighterline-campus-2026-04",
+        "curriculum-liberty-healthcare-administration-bs-online:liberty-named-straighterline-campus-2026-04",
+        "curriculum-liberty-history-bs-online:liberty-named-straighterline-campus-2026-04",
+        "curriculum-liberty-human-services-bs-online:liberty-named-straighterline-campus-2026-04",
+        "curriculum-liberty-interdisciplinary-aa-online:liberty-named-straighterline-campus-2026-04",
+        "curriculum-liberty-psychology-addictions-online:liberty-named-straighterline-campus-2026-04",
+        "curriculum-liberty-psychology-bs-online:liberty-named-straighterline-campus-2026-04",
+        "curriculum-liberty-psychology-christian-counseling-online:liberty-named-straighterline-campus-2026-04",
+        "curriculum-liberty-psychology-criminal-psychology-online:liberty-named-straighterline-campus-2026-04",
+        "curriculum-liberty-psychology-crisis-counseling-online:liberty-named-straighterline-campus-2026-04",
+        "curriculum-liberty-psychology-developmental-psychology-online:liberty-named-straighterline-campus-2026-04",
+        "curriculum-liberty-psychology-military-resilience-online:liberty-named-straighterline-campus-2026-04",
+        "curriculum-liberty-religion-aa-online:liberty-named-straighterline-campus-2026-04"
+      ],
+      "roles": [
+        "model-evidence",
+        "unlinked-model-evidence"
+      ],
+      "kind": "receiving-school-transfer-guide",
+      "affectedExactPrograms": 14,
+      "sourceContentHash": null,
+      "captureStatus": "not-captured"
+    },
+    {
       "id": "source-e3ac7dd7ab775d68a022959f",
       "url": "https://www.liberty.edu/residential/wp-content/uploads/Sophia-Learning-Transfer-Equivalencies.pdf",
       "titles": [
@@ -25258,74 +25520,6 @@
       "captureStatus": "not-captured"
     },
     {
-      "id": "source-c01c1ab8e0b2a78e8ea3de84",
-      "url": "https://www.liberty.edu/residential/wp-content/uploads/Straighterline-Transfer-Equivalency-Guide-Finalized.pdf",
-      "titles": [
-        "Liberty campus StraighterLine receiving-course guide · 2026-04"
-      ],
-      "programIds": [
-        "liberty-catalog-0610d6f6373438cc-online",
-        "liberty-catalog-5a26b73e7380bcf4-online",
-        "liberty-catalog-af9ac1098c168c17-online",
-        "liberty-catalog-cf514fa45da62116-online",
-        "liberty-catalog-d9815823d612fac8-online",
-        "liberty-catalog-efa7a238b81a7729-online",
-        "liberty-catalog-fa62c08cdfa0c990-addictions-recovery-online",
-        "liberty-catalog-fa62c08cdfa0c990-christian-counseling-online",
-        "liberty-catalog-fa62c08cdfa0c990-criminal-psychology-online",
-        "liberty-catalog-fa62c08cdfa0c990-crisis-counseling-online",
-        "liberty-catalog-fa62c08cdfa0c990-developmental-psychology-online",
-        "liberty-catalog-fa62c08cdfa0c990-military-resilience-online",
-        "liberty-catalog-fa62c08cdfa0c990-online"
-      ],
-      "modelIds": [
-        "curriculum-liberty-accounting-aa-online",
-        "curriculum-liberty-accounting-bs-online",
-        "curriculum-liberty-apologetics-aa-online",
-        "curriculum-liberty-business-bs-online",
-        "curriculum-liberty-criminal-justice-aa-online",
-        "curriculum-liberty-healthcare-administration-bs-online",
-        "curriculum-liberty-history-bs-online",
-        "curriculum-liberty-human-services-bs-online",
-        "curriculum-liberty-interdisciplinary-aa-online",
-        "curriculum-liberty-psychology-addictions-online",
-        "curriculum-liberty-psychology-bs-online",
-        "curriculum-liberty-psychology-christian-counseling-online",
-        "curriculum-liberty-psychology-criminal-psychology-online",
-        "curriculum-liberty-psychology-crisis-counseling-online",
-        "curriculum-liberty-psychology-developmental-psychology-online",
-        "curriculum-liberty-psychology-military-resilience-online",
-        "curriculum-liberty-religion-aa-online"
-      ],
-      "localSourceIds": [
-        "curriculum-liberty-accounting-aa-online:liberty-named-straighterline-campus-2026-04",
-        "curriculum-liberty-accounting-bs-online:liberty-named-straighterline-campus-2026-04",
-        "curriculum-liberty-apologetics-aa-online:liberty-named-straighterline-campus-2026-04",
-        "curriculum-liberty-business-bs-online:liberty-named-straighterline-campus-2026-04",
-        "curriculum-liberty-criminal-justice-aa-online:liberty-named-straighterline-campus-2026-04",
-        "curriculum-liberty-healthcare-administration-bs-online:liberty-named-straighterline-campus-2026-04",
-        "curriculum-liberty-history-bs-online:liberty-named-straighterline-campus-2026-04",
-        "curriculum-liberty-human-services-bs-online:liberty-named-straighterline-campus-2026-04",
-        "curriculum-liberty-interdisciplinary-aa-online:liberty-named-straighterline-campus-2026-04",
-        "curriculum-liberty-psychology-addictions-online:liberty-named-straighterline-campus-2026-04",
-        "curriculum-liberty-psychology-bs-online:liberty-named-straighterline-campus-2026-04",
-        "curriculum-liberty-psychology-christian-counseling-online:liberty-named-straighterline-campus-2026-04",
-        "curriculum-liberty-psychology-criminal-psychology-online:liberty-named-straighterline-campus-2026-04",
-        "curriculum-liberty-psychology-crisis-counseling-online:liberty-named-straighterline-campus-2026-04",
-        "curriculum-liberty-psychology-developmental-psychology-online:liberty-named-straighterline-campus-2026-04",
-        "curriculum-liberty-psychology-military-resilience-online:liberty-named-straighterline-campus-2026-04",
-        "curriculum-liberty-religion-aa-online:liberty-named-straighterline-campus-2026-04"
-      ],
-      "roles": [
-        "model-evidence",
-        "unlinked-model-evidence"
-      ],
-      "kind": "receiving-school-transfer-guide",
-      "affectedExactPrograms": 13,
-      "sourceContentHash": null,
-      "captureStatus": "not-captured"
-    },
-    {
       "id": "source-14aa1bacde0ab33b8273a30a",
       "url": "https://catalog.liberty.edu/undergraduate/academic-support/academic-information-policies-online-program/",
       "titles": [
@@ -25335,6 +25529,7 @@
         "Online undergraduate academic policy: unrestricted electives and earned-credit classification, 2026–2027"
       ],
       "programIds": [
+        "liberty-catalog-314d0dd99bb3909d-online-univ104",
         "liberty-catalog-5a26b73e7380bcf4-online",
         "liberty-catalog-af9ac1098c168c17-online",
         "liberty-catalog-fa62c08cdfa0c990-addictions-recovery-online",
@@ -25346,6 +25541,7 @@
         "liberty-catalog-fa62c08cdfa0c990-online"
       ],
       "modelIds": [
+        "curriculum-liberty-accounting-aa-online-univ104",
         "curriculum-liberty-history-bs-online",
         "curriculum-liberty-human-services-bs-online",
         "curriculum-liberty-psychology-addictions-online",
@@ -25357,6 +25553,7 @@
         "curriculum-liberty-psychology-military-resilience-online"
       ],
       "localSourceIds": [
+        "curriculum-liberty-accounting-aa-online-univ104:liberty-history-online-academic-policy-2026-2027",
         "curriculum-liberty-history-bs-online:liberty-history-online-academic-policy-2026-2027",
         "curriculum-liberty-history-bs-online:liberty-history-policy-review-2026-11-24",
         "curriculum-liberty-history-bs-online:liberty-online-free-elective-policy-2026-11-24",
@@ -25374,7 +25571,69 @@
         "model-evidence"
       ],
       "kind": "academic-policy",
-      "affectedExactPrograms": 9,
+      "affectedExactPrograms": 10,
+      "sourceContentHash": null,
+      "captureStatus": "not-captured"
+    },
+    {
+      "id": "source-867788b9a7e501a4aa88387c",
+      "url": "https://catalog.liberty.edu/undergraduate/courses/busi/",
+      "titles": [
+        "BUSI course descriptions, credit quantities and online offerings",
+        "Liberty undergraduate Business course descriptions and prerequisites",
+        "Liberty undergraduate catalog: BUSI 105 and BUSI 301"
+      ],
+      "programIds": [
+        "liberty-catalog-314d0dd99bb3909d-online-univ104",
+        "liberty-catalog-5a26b73e7380bcf4-online",
+        "liberty-catalog-6652cf88788c7cbb-online-univ104"
+      ],
+      "modelIds": [
+        "curriculum-liberty-accounting-aa-online-univ104",
+        "curriculum-liberty-business-aa-online-univ104",
+        "curriculum-liberty-history-bs-online"
+      ],
+      "localSourceIds": [
+        "curriculum-liberty-accounting-aa-online-univ104:liberty-accounting-aa-busi-catalog-20261206",
+        "curriculum-liberty-business-aa-online-univ104:liberty-busi-catalog-prerequisite-20261206",
+        "curriculum-liberty-history-bs-online:liberty-history-free-busi-courses-2026-2027"
+      ],
+      "roles": [
+        "model-evidence"
+      ],
+      "kind": "course-description",
+      "affectedExactPrograms": 3,
+      "sourceContentHash": null,
+      "captureStatus": "not-captured"
+    },
+    {
+      "id": "source-e8177e93529346ad0f73fcc9",
+      "url": "https://www.liberty.edu/registrar/wp-content/uploads/sites/119/VCCS-Guide.pdf",
+      "titles": [
+        "Liberty VCCS guide page 2: ADJ 140 to CJUS 320",
+        "Liberty VCCS transfer guide including ITE 215 to BUSI 201",
+        "Liberty registrar VCCS guide: BUS 240 to BUSI 301, page 5"
+      ],
+      "programIds": [
+        "liberty-catalog-314d0dd99bb3909d-online-univ104",
+        "liberty-catalog-6652cf88788c7cbb-online-univ104",
+        "liberty-catalog-f6de078c6efda116-online-univ104"
+      ],
+      "modelIds": [
+        "curriculum-liberty-accounting-aa-online-univ104",
+        "curriculum-liberty-business-aa-online-univ104",
+        "curriculum-liberty-criminal-justice-aa-online-univ104"
+      ],
+      "localSourceIds": [
+        "curriculum-liberty-accounting-aa-online-univ104:liberty-accounting-aa-vccs-ite-215-guide-20261206",
+        "curriculum-liberty-business-aa-online-univ104:liberty-vccs-bus240-award-20261206",
+        "curriculum-liberty-criminal-justice-aa-online-univ104:liberty-vccs-adj140-cjus320-2026-12-06"
+      ],
+      "roles": [
+        "model-evidence"
+      ],
+      "kind": "program-evidence",
+      "affectedExactPrograms": 3,
       "sourceContentHash": null,
       "captureStatus": "not-captured"
     },
@@ -25492,28 +25751,27 @@
       "captureStatus": "not-captured"
     },
     {
-      "id": "source-867788b9a7e501a4aa88387c",
-      "url": "https://catalog.liberty.edu/undergraduate/courses/busi/",
+      "id": "source-36b0f85f189fb14782fe6cae",
+      "url": "https://webapi.liberty.edu/transfer-credits/?institution=005342&term=NULL&state=VA&subject=ACC212",
       "titles": [
-        "BUSI course descriptions, credit quantities and online offerings",
-        "Liberty undergraduate catalog: BUSI 105 and BUSI 301"
+        "Liberty transfer calculator: Brightpoint Community College ACC 212 to ACCT 212"
       ],
       "programIds": [
-        "liberty-catalog-5a26b73e7380bcf4-online",
+        "liberty-catalog-314d0dd99bb3909d-online-univ104",
         "liberty-catalog-6652cf88788c7cbb-online-univ104"
       ],
       "modelIds": [
-        "curriculum-liberty-business-aa-online-univ104",
-        "curriculum-liberty-history-bs-online"
+        "curriculum-liberty-accounting-aa-online-univ104",
+        "curriculum-liberty-business-aa-online-univ104"
       ],
       "localSourceIds": [
-        "curriculum-liberty-business-aa-online-univ104:liberty-busi-catalog-prerequisite-20261206",
-        "curriculum-liberty-history-bs-online:liberty-history-free-busi-courses-2026-2027"
+        "curriculum-liberty-accounting-aa-online-univ104:liberty-accounting-aa-vccs-005342-acc212-20261206",
+        "curriculum-liberty-business-aa-online-univ104:liberty-vccs-005342-acc-212-award-20261206"
       ],
       "roles": [
         "model-evidence"
       ],
-      "kind": "course-description",
+      "kind": "receiving-school-transfer-guide",
       "affectedExactPrograms": 2,
       "sourceContentHash": null,
       "captureStatus": "not-captured"
@@ -25639,33 +25897,6 @@
       "localSourceIds": [
         "curriculum-liberty-apologetics-aa-online-univ104:liberty-ccc-online-receiving-guide-2024-09",
         "curriculum-liberty-religion-aa-online-univ104:liberty-ccc-online-receiving-guide-2024-09"
-      ],
-      "roles": [
-        "model-evidence"
-      ],
-      "kind": "program-evidence",
-      "affectedExactPrograms": 2,
-      "sourceContentHash": null,
-      "captureStatus": "not-captured"
-    },
-    {
-      "id": "source-e8177e93529346ad0f73fcc9",
-      "url": "https://www.liberty.edu/registrar/wp-content/uploads/sites/119/VCCS-Guide.pdf",
-      "titles": [
-        "Liberty VCCS guide page 2: ADJ 140 to CJUS 320",
-        "Liberty registrar VCCS guide: BUS 240 to BUSI 301, page 5"
-      ],
-      "programIds": [
-        "liberty-catalog-6652cf88788c7cbb-online-univ104",
-        "liberty-catalog-f6de078c6efda116-online-univ104"
-      ],
-      "modelIds": [
-        "curriculum-liberty-business-aa-online-univ104",
-        "curriculum-liberty-criminal-justice-aa-online-univ104"
-      ],
-      "localSourceIds": [
-        "curriculum-liberty-business-aa-online-univ104:liberty-vccs-bus240-award-20261206",
-        "curriculum-liberty-criminal-justice-aa-online-univ104:liberty-vccs-adj140-cjus320-2026-12-06"
       ],
       "roles": [
         "model-evidence"
@@ -25963,6 +26194,35 @@
       "captureStatus": "not-captured"
     },
     {
+      "id": "source-ddbe765543824361ca5f4a2c",
+      "url": "https://catalog.liberty.edu/undergraduate/colleges-schools/business/accounting-major-aa/accounting-aa-online/",
+      "titles": [
+        "Accounting (A.A.) — Online",
+        "Accounting (A.A.) — Online official 2026–27 degree completion plan (captured)",
+        "Liberty 2026–2027 Accounting A.A. online degree completion plan"
+      ],
+      "programIds": [
+        "liberty-catalog-314d0dd99bb3909d-online-univ104"
+      ],
+      "modelIds": [
+        "curriculum-liberty-accounting-aa-online",
+        "curriculum-liberty-accounting-aa-online-univ104"
+      ],
+      "localSourceIds": [
+        "curriculum-liberty-accounting-aa-online-univ104:liberty-accounting-aa-63-degree-20261206",
+        "curriculum-liberty-accounting-aa-online:liberty-accounting-aa-online-2026-2027-captured"
+      ],
+      "roles": [
+        "exact-program",
+        "model-evidence",
+        "unlinked-model-evidence"
+      ],
+      "kind": "program-evidence",
+      "affectedExactPrograms": 1,
+      "sourceContentHash": null,
+      "captureStatus": "not-captured"
+    },
+    {
       "id": "source-8773b127861f0fad1f96ee54",
       "url": "https://catalog.liberty.edu/undergraduate/colleges-schools/business/business-administration-data-analysis-major-bs/business-administration-bs-online/",
       "titles": [
@@ -26095,6 +26355,33 @@
         "unlinked-model-evidence"
       ],
       "kind": "program-evidence",
+      "affectedExactPrograms": 1,
+      "sourceContentHash": null,
+      "captureStatus": "not-captured"
+    },
+    {
+      "id": "source-a654351a3fc716e769b02d7d",
+      "url": "https://catalog.liberty.edu/undergraduate/courses/acct/",
+      "titles": [
+        "Liberty University 2026–2027 undergraduate course descriptions: Accounting (ACCT) (captured)",
+        "Liberty undergraduate Accounting course descriptions and prerequisites"
+      ],
+      "programIds": [
+        "liberty-catalog-314d0dd99bb3909d-online-univ104"
+      ],
+      "modelIds": [
+        "curriculum-liberty-accounting-aa-online",
+        "curriculum-liberty-accounting-aa-online-univ104"
+      ],
+      "localSourceIds": [
+        "curriculum-liberty-accounting-aa-online-univ104:liberty-accounting-aa-acct-catalog-20261206",
+        "curriculum-liberty-accounting-aa-online:liberty-acct-courses-2026-2027-captured"
+      ],
+      "roles": [
+        "model-evidence",
+        "unlinked-model-evidence"
+      ],
+      "kind": "course-description",
       "affectedExactPrograms": 1,
       "sourceContentHash": null,
       "captureStatus": "not-captured"
@@ -26399,19 +26686,42 @@
       "captureStatus": "not-captured"
     },
     {
-      "id": "source-36b0f85f189fb14782fe6cae",
-      "url": "https://webapi.liberty.edu/transfer-credits/?institution=005342&term=NULL&state=VA&subject=ACC212",
+      "id": "source-7557e51f75a6166cd9b9fbb2",
+      "url": "https://webapi.liberty.edu/colleges/?state=VA",
       "titles": [
-        "Liberty transfer calculator: Brightpoint Community College ACC 212 to ACCT 212"
+        "Liberty transfer calculator Virginia institutions and Wytheville institution code"
       ],
       "programIds": [
-        "liberty-catalog-6652cf88788c7cbb-online-univ104"
+        "liberty-catalog-314d0dd99bb3909d-online-univ104"
       ],
       "modelIds": [
-        "curriculum-liberty-business-aa-online-univ104"
+        "curriculum-liberty-accounting-aa-online-univ104"
       ],
       "localSourceIds": [
-        "curriculum-liberty-business-aa-online-univ104:liberty-vccs-005342-acc-212-award-20261206"
+        "curriculum-liberty-accounting-aa-online-univ104:liberty-accounting-aa-005917-wytheville-selector-20261206"
+      ],
+      "roles": [
+        "model-evidence"
+      ],
+      "kind": "program-evidence",
+      "affectedExactPrograms": 1,
+      "sourceContentHash": null,
+      "captureStatus": "not-captured"
+    },
+    {
+      "id": "source-947049d1354b2a6fc80feda6",
+      "url": "https://webapi.liberty.edu/transfer-credits/?institution=005342&term=NULL&state=VA&subject=ACC211",
+      "titles": [
+        "Liberty transfer calculator: Brightpoint Community College ACC 211 to ACCT 211"
+      ],
+      "programIds": [
+        "liberty-catalog-314d0dd99bb3909d-online-univ104"
+      ],
+      "modelIds": [
+        "curriculum-liberty-accounting-aa-online-univ104"
+      ],
+      "localSourceIds": [
+        "curriculum-liberty-accounting-aa-online-univ104:liberty-accounting-aa-vccs-005342-acc211-20261206"
       ],
       "roles": [
         "model-evidence"
@@ -26458,6 +26768,29 @@
       ],
       "localSourceIds": [
         "curriculum-liberty-business-aa-online-univ104:liberty-vccs-005342-bus-200-award-20261206"
+      ],
+      "roles": [
+        "model-evidence"
+      ],
+      "kind": "receiving-school-transfer-guide",
+      "affectedExactPrograms": 1,
+      "sourceContentHash": null,
+      "captureStatus": "not-captured"
+    },
+    {
+      "id": "source-483dc4292de098e6539555f6",
+      "url": "https://webapi.liberty.edu/transfer-credits/?institution=005342&term=NULL&state=VA&subject=BUS240",
+      "titles": [
+        "Liberty transfer calculator: Brightpoint Community College BUS 240 to BUSI 301"
+      ],
+      "programIds": [
+        "liberty-catalog-314d0dd99bb3909d-online-univ104"
+      ],
+      "modelIds": [
+        "curriculum-liberty-accounting-aa-online-univ104"
+      ],
+      "localSourceIds": [
+        "curriculum-liberty-accounting-aa-online-univ104:liberty-accounting-aa-vccs-005342-bus240-20261206"
       ],
       "roles": [
         "model-evidence"
@@ -26527,6 +26860,52 @@
       ],
       "localSourceIds": [
         "curriculum-liberty-criminal-justice-aa-online-univ104:liberty-vccs-005868-adj-120-award-20261206"
+      ],
+      "roles": [
+        "model-evidence"
+      ],
+      "kind": "receiving-school-transfer-guide",
+      "affectedExactPrograms": 1,
+      "sourceContentHash": null,
+      "captureStatus": "not-captured"
+    },
+    {
+      "id": "source-072150bfc1691a75dab093d8",
+      "url": "https://webapi.liberty.edu/transfer-credits/?institution=005917&term=202720&state=VA&subject=ITE215",
+      "titles": [
+        "Liberty transfer calculator for Wytheville ITE 215 to BUSI 201, Spring 2027"
+      ],
+      "programIds": [
+        "liberty-catalog-314d0dd99bb3909d-online-univ104"
+      ],
+      "modelIds": [
+        "curriculum-liberty-accounting-aa-online-univ104"
+      ],
+      "localSourceIds": [
+        "curriculum-liberty-accounting-aa-online-univ104:liberty-accounting-aa-005917-ite-215-spring-award-20261206"
+      ],
+      "roles": [
+        "model-evidence"
+      ],
+      "kind": "receiving-school-transfer-guide",
+      "affectedExactPrograms": 1,
+      "sourceContentHash": null,
+      "captureStatus": "not-captured"
+    },
+    {
+      "id": "source-7f7b9482dab9229eab4b9cf1",
+      "url": "https://webapi.liberty.edu/transfer-credits/?institution=005917&term=202730&state=VA&subject=ITE215",
+      "titles": [
+        "Liberty transfer calculator for Wytheville ITE 215 to BUSI 201, Summer 2027"
+      ],
+      "programIds": [
+        "liberty-catalog-314d0dd99bb3909d-online-univ104"
+      ],
+      "modelIds": [
+        "curriculum-liberty-accounting-aa-online-univ104"
+      ],
+      "localSourceIds": [
+        "curriculum-liberty-accounting-aa-online-univ104:liberty-accounting-aa-005917-ite-215-summer-award-20261206"
       ],
       "roles": [
         "model-evidence"
@@ -31901,27 +32280,6 @@
       "captureStatus": "not-captured"
     },
     {
-      "id": "source-ddbe765543824361ca5f4a2c",
-      "url": "https://catalog.liberty.edu/undergraduate/colleges-schools/business/accounting-major-aa/accounting-aa-online/",
-      "titles": [
-        "Accounting (A.A.) — Online official 2026–27 degree completion plan (captured)"
-      ],
-      "programIds": [],
-      "modelIds": [
-        "curriculum-liberty-accounting-aa-online"
-      ],
-      "localSourceIds": [
-        "curriculum-liberty-accounting-aa-online:liberty-accounting-aa-online-2026-2027-captured"
-      ],
-      "roles": [
-        "unlinked-model-evidence"
-      ],
-      "kind": "program-evidence",
-      "affectedExactPrograms": 0,
-      "sourceContentHash": null,
-      "captureStatus": "not-captured"
-    },
-    {
       "id": "source-0610d6f6373438cc8e18ad8b",
       "url": "https://catalog.liberty.edu/undergraduate/colleges-schools/business/business-administration-data-analysis-major-bs/",
       "titles": [
@@ -34314,27 +34672,6 @@
       "affectedExactPrograms": 0,
       "sourceContentHash": null,
       "captureStatus": "not-captured"
-    },
-    {
-      "id": "source-a654351a3fc716e769b02d7d",
-      "url": "https://catalog.liberty.edu/undergraduate/courses/acct/",
-      "titles": [
-        "Liberty University 2026–2027 undergraduate course descriptions: Accounting (ACCT) (captured)"
-      ],
-      "programIds": [],
-      "modelIds": [
-        "curriculum-liberty-accounting-aa-online"
-      ],
-      "localSourceIds": [
-        "curriculum-liberty-accounting-aa-online:liberty-acct-courses-2026-2027-captured"
-      ],
-      "roles": [
-        "unlinked-model-evidence"
-      ],
-      "kind": "course-description",
-      "affectedExactPrograms": 0,
-      "sourceContentHash": null,
-      "captureStatus": "not-captured"
     }
   ],
   "jobs": [
@@ -34344,11 +34681,12 @@
       "sourceId": "source-3860e57bf455c35b465ad433",
       "url": "https://www.liberty.edu/online/wp-content/uploads/Study.com-Course-Equivalency-Guide.pdf",
       "kind": "receiving-school-transfer-guide",
-      "priority": 2170,
+      "priority": 2270,
       "affectedProgramIds": [
         "liberty-catalog-048aa55ff75b7f01-online-univ104",
         "liberty-catalog-0610d6f6373438cc-online",
         "liberty-catalog-09af568a433b790e-online-univ104",
+        "liberty-catalog-314d0dd99bb3909d-online-univ104",
         "liberty-catalog-5a26b73e7380bcf4-online",
         "liberty-catalog-6652cf88788c7cbb-online",
         "liberty-catalog-6652cf88788c7cbb-online-univ104",
@@ -34370,6 +34708,7 @@
       ],
       "affectedModelIds": [
         "curriculum-liberty-accounting-aa-online",
+        "curriculum-liberty-accounting-aa-online-univ104",
         "curriculum-liberty-accounting-bs-online",
         "curriculum-liberty-apologetics-aa-online",
         "curriculum-liberty-apologetics-aa-online-univ104",
@@ -34395,7 +34734,7 @@
         "curriculum-liberty-religion-aa-online-univ104",
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:93f2c89befb5a0ba7d688256ee9f8845e144a2579ef4f1f0535fcd6c61b36563",
+      "inputFingerprint": "sha256:8143d15b9fdb2af00cb4bcbad4ca65ad1efdf42b678bbc3dc9411cdba2d72985",
       "status": "queued"
     },
     {
@@ -34404,11 +34743,12 @@
       "sourceId": "source-bd7ca66ecaf72b2174ca91cf",
       "url": "https://www.liberty.edu/online/wp-content/uploads/Sophia-Learning-Transfer-Equivalencies.pdf",
       "kind": "receiving-school-transfer-guide",
-      "priority": 2170,
+      "priority": 2270,
       "affectedProgramIds": [
         "liberty-catalog-048aa55ff75b7f01-online-univ104",
         "liberty-catalog-0610d6f6373438cc-online",
         "liberty-catalog-09af568a433b790e-online-univ104",
+        "liberty-catalog-314d0dd99bb3909d-online-univ104",
         "liberty-catalog-5a26b73e7380bcf4-online",
         "liberty-catalog-6652cf88788c7cbb-online",
         "liberty-catalog-6652cf88788c7cbb-online-univ104",
@@ -34430,6 +34770,7 @@
       ],
       "affectedModelIds": [
         "curriculum-liberty-accounting-aa-online",
+        "curriculum-liberty-accounting-aa-online-univ104",
         "curriculum-liberty-accounting-bs-online",
         "curriculum-liberty-apologetics-aa-online",
         "curriculum-liberty-apologetics-aa-online-univ104",
@@ -34455,7 +34796,7 @@
         "curriculum-liberty-religion-aa-online-univ104",
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:cfd26d96d943820f8cb6e73236ec8fd8850d9df6ebaf2268e39288d0afb0317a",
+      "inputFingerprint": "sha256:b7af969a37fceb1b995961444d407e0c31734cddd0894c505844285c9ea943b7",
       "status": "queued"
     },
     {
@@ -34464,11 +34805,12 @@
       "sourceId": "source-0d1c58b09fdbeb0ea52061bd",
       "url": "https://catalog.liberty.edu/undergraduate/colleges-schools/applied-studies-academic-success/general-education-courses-online-programs/",
       "kind": "general-education",
-      "priority": 2160,
+      "priority": 2260,
       "affectedProgramIds": [
         "liberty-catalog-048aa55ff75b7f01-online-univ104",
         "liberty-catalog-0610d6f6373438cc-online",
         "liberty-catalog-09af568a433b790e-online-univ104",
+        "liberty-catalog-314d0dd99bb3909d-online-univ104",
         "liberty-catalog-5a26b73e7380bcf4-online",
         "liberty-catalog-6652cf88788c7cbb-online",
         "liberty-catalog-6652cf88788c7cbb-online-univ104",
@@ -34490,6 +34832,7 @@
       ],
       "affectedModelIds": [
         "curriculum-liberty-accounting-aa-online",
+        "curriculum-liberty-accounting-aa-online-univ104",
         "curriculum-liberty-accounting-bs-online",
         "curriculum-liberty-apologetics-aa-online",
         "curriculum-liberty-apologetics-aa-online-univ104",
@@ -34515,7 +34858,7 @@
         "curriculum-liberty-religion-aa-online-univ104",
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:53d095707676289a73724276619b535fe47446c8eb2da1ae130dbf27b250e292",
+      "inputFingerprint": "sha256:75b08eb3d16005618591ad053b0713e8914ad2e64c2235987dac7cb64ef5987b",
       "status": "queued"
     },
     {
@@ -34524,11 +34867,12 @@
       "sourceId": "source-3d24e2bc80d398f916c1af14",
       "url": "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf",
       "kind": "program-evidence",
-      "priority": 2100,
+      "priority": 2200,
       "affectedProgramIds": [
         "liberty-catalog-048aa55ff75b7f01-online-univ104",
         "liberty-catalog-0610d6f6373438cc-online",
         "liberty-catalog-09af568a433b790e-online-univ104",
+        "liberty-catalog-314d0dd99bb3909d-online-univ104",
         "liberty-catalog-5a26b73e7380bcf4-online",
         "liberty-catalog-6652cf88788c7cbb-online",
         "liberty-catalog-6652cf88788c7cbb-online-univ104",
@@ -34550,6 +34894,7 @@
       ],
       "affectedModelIds": [
         "curriculum-liberty-accounting-aa-online",
+        "curriculum-liberty-accounting-aa-online-univ104",
         "curriculum-liberty-accounting-bs-online",
         "curriculum-liberty-apologetics-aa-online",
         "curriculum-liberty-apologetics-aa-online-univ104",
@@ -34575,7 +34920,7 @@
         "curriculum-liberty-religion-aa-online-univ104",
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:6a1a4393b038007e21e9c2994fecda6387bf08f2c881f73ffdafad4eb6cae08d",
+      "inputFingerprint": "sha256:73950e89101e0a5cd7ed207cd8288730b401479379816240862ba9265e6d4caf",
       "status": "queued"
     },
     {
@@ -34584,11 +34929,12 @@
       "sourceId": "source-46143616cf51f692641e9ccf",
       "url": "https://www.liberty.edu/student-financial-services/tuition-fees/",
       "kind": "pricing",
-      "priority": 2000,
+      "priority": 2100,
       "affectedProgramIds": [
         "liberty-catalog-048aa55ff75b7f01-online-univ104",
         "liberty-catalog-0610d6f6373438cc-online",
         "liberty-catalog-09af568a433b790e-online-univ104",
+        "liberty-catalog-314d0dd99bb3909d-online-univ104",
         "liberty-catalog-5a26b73e7380bcf4-online",
         "liberty-catalog-6652cf88788c7cbb-online",
         "liberty-catalog-6652cf88788c7cbb-online-univ104",
@@ -34609,6 +34955,7 @@
       ],
       "affectedModelIds": [
         "curriculum-liberty-accounting-aa-online",
+        "curriculum-liberty-accounting-aa-online-univ104",
         "curriculum-liberty-accounting-bs-online",
         "curriculum-liberty-apologetics-aa-online",
         "curriculum-liberty-apologetics-aa-online-univ104",
@@ -34633,7 +34980,7 @@
         "curriculum-liberty-religion-aa-online",
         "curriculum-liberty-religion-aa-online-univ104"
       ],
-      "inputFingerprint": "sha256:b42e526ca07a887698bc6c58b98332f2597d58670a940c64e669be2d6abaeab1",
+      "inputFingerprint": "sha256:330e2029cf204bbcc61cfa172e32e7e0361714063d4d9cf436816f50d4f9fa86",
       "status": "queued"
     },
     {
@@ -34642,11 +34989,12 @@
       "sourceId": "source-bf83ab454f553addedcb042a",
       "url": "https://catalog.liberty.edu/undergraduate/admission/expenses-financial-policy-online-program/",
       "kind": "pricing",
-      "priority": 2000,
+      "priority": 2100,
       "affectedProgramIds": [
         "liberty-catalog-048aa55ff75b7f01-online-univ104",
         "liberty-catalog-0610d6f6373438cc-online",
         "liberty-catalog-09af568a433b790e-online-univ104",
+        "liberty-catalog-314d0dd99bb3909d-online-univ104",
         "liberty-catalog-5a26b73e7380bcf4-online",
         "liberty-catalog-6652cf88788c7cbb-online",
         "liberty-catalog-6652cf88788c7cbb-online-univ104",
@@ -34667,6 +35015,7 @@
       ],
       "affectedModelIds": [
         "curriculum-liberty-accounting-aa-online",
+        "curriculum-liberty-accounting-aa-online-univ104",
         "curriculum-liberty-accounting-bs-online",
         "curriculum-liberty-apologetics-aa-online",
         "curriculum-liberty-apologetics-aa-online-univ104",
@@ -34691,7 +35040,7 @@
         "curriculum-liberty-religion-aa-online",
         "curriculum-liberty-religion-aa-online-univ104"
       ],
-      "inputFingerprint": "sha256:1e0cdd66aac3505b63d85b4e1f00936699310cff09018ca066daa97746b1c256",
+      "inputFingerprint": "sha256:620edfde0259cde794b5feadbb2358003050c0cf39aa9f45e2dc5de7cd7d0e1a",
       "status": "queued"
     },
     {
@@ -34700,9 +35049,10 @@
       "sourceId": "source-08e19757bace01a1e96bebc3",
       "url": "https://www.liberty.edu/online/wp-content/uploads/StraighterLine-Transfer-Equivalencies.pdf",
       "kind": "receiving-school-transfer-guide",
-      "priority": 1870,
+      "priority": 1970,
       "affectedProgramIds": [
         "liberty-catalog-0610d6f6373438cc-online",
+        "liberty-catalog-314d0dd99bb3909d-online-univ104",
         "liberty-catalog-5a26b73e7380bcf4-online",
         "liberty-catalog-6652cf88788c7cbb-online",
         "liberty-catalog-6652cf88788c7cbb-online-univ104",
@@ -34723,6 +35073,7 @@
       ],
       "affectedModelIds": [
         "curriculum-liberty-accounting-aa-online",
+        "curriculum-liberty-accounting-aa-online-univ104",
         "curriculum-liberty-accounting-bs-online",
         "curriculum-liberty-apologetics-aa-online",
         "curriculum-liberty-business-aa-online",
@@ -34745,7 +35096,7 @@
         "curriculum-liberty-religion-aa-online",
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:1acc43ea9d10a13fde34255e69921989ddaffbb3162fa851eb97e8466b1244b5",
+      "inputFingerprint": "sha256:ac6a48786348850c8b0f6fe272c1ef8682827797fa586072e9e921d83f1490fb",
       "status": "queued"
     },
     {
@@ -34754,9 +35105,10 @@
       "sourceId": "source-15c445571afd6930f69a9cad",
       "url": "https://www.liberty.edu/registrar/wp-content/uploads/sites/119/CLEP-Transfer-Equivalency-Guide-Finalized-8.25.25-1.pdf",
       "kind": "receiving-school-transfer-guide",
-      "priority": 1870,
+      "priority": 1970,
       "affectedProgramIds": [
         "liberty-catalog-0610d6f6373438cc-online",
+        "liberty-catalog-314d0dd99bb3909d-online-univ104",
         "liberty-catalog-5a26b73e7380bcf4-online",
         "liberty-catalog-6652cf88788c7cbb-online",
         "liberty-catalog-6652cf88788c7cbb-online-univ104",
@@ -34777,6 +35129,7 @@
       ],
       "affectedModelIds": [
         "curriculum-liberty-accounting-aa-online",
+        "curriculum-liberty-accounting-aa-online-univ104",
         "curriculum-liberty-accounting-bs-online",
         "curriculum-liberty-apologetics-aa-online",
         "curriculum-liberty-business-aa-online",
@@ -34799,7 +35152,7 @@
         "curriculum-liberty-religion-aa-online",
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:0c5262342cfc14b1a45368c81441f87f2a3d85d9d6b3064d9d4a0dfd13cb0f08",
+      "inputFingerprint": "sha256:7f58527ad062ba5a7dfb4f87e879e47e815ca74da12e5bf5ff4a0c4dd8987ca0",
       "status": "queued"
     },
     {
@@ -34808,11 +35161,12 @@
       "sourceId": "source-1dcedc3c44790adce9351094",
       "url": "https://www.liberty.edu/residential/wp-content/uploads/Study.com-Transfer-Equivalency-Guide-Finalized.pdf",
       "kind": "receiving-school-transfer-guide",
-      "priority": 1770,
+      "priority": 1870,
       "affectedProgramIds": [
         "liberty-catalog-048aa55ff75b7f01-online-univ104",
         "liberty-catalog-0610d6f6373438cc-online",
         "liberty-catalog-09af568a433b790e-online-univ104",
+        "liberty-catalog-314d0dd99bb3909d-online-univ104",
         "liberty-catalog-5a26b73e7380bcf4-online",
         "liberty-catalog-af9ac1098c168c17-online",
         "liberty-catalog-c8df4d8834411386-online",
@@ -34830,6 +35184,7 @@
       ],
       "affectedModelIds": [
         "curriculum-liberty-accounting-aa-online",
+        "curriculum-liberty-accounting-aa-online-univ104",
         "curriculum-liberty-accounting-bs-online",
         "curriculum-liberty-apologetics-aa-online",
         "curriculum-liberty-apologetics-aa-online-univ104",
@@ -34851,7 +35206,7 @@
         "curriculum-liberty-religion-aa-online",
         "curriculum-liberty-religion-aa-online-univ104"
       ],
-      "inputFingerprint": "sha256:faea1ae56bd5414d393bda421a5dae61281d7346bfa0247af86093501b8e3ff5",
+      "inputFingerprint": "sha256:12e27ba99083db0d065d1e68681f2e2efad3dbdf0fbb32c60de65d295ccc9382",
       "status": "queued"
     },
     {
@@ -34860,9 +35215,10 @@
       "sourceId": "source-2a0e1b71711d0224fa2dc1c1",
       "url": "https://www.liberty.edu/registrar/wp-content/uploads/sites/119/DSST-Transfer-Equivalency-Guide-1.pdf",
       "kind": "receiving-school-transfer-guide",
-      "priority": 1770,
+      "priority": 1870,
       "affectedProgramIds": [
         "liberty-catalog-0610d6f6373438cc-online",
+        "liberty-catalog-314d0dd99bb3909d-online-univ104",
         "liberty-catalog-5a26b73e7380bcf4-online",
         "liberty-catalog-6652cf88788c7cbb-online",
         "liberty-catalog-6652cf88788c7cbb-online-univ104",
@@ -34882,6 +35238,7 @@
       ],
       "affectedModelIds": [
         "curriculum-liberty-accounting-aa-online",
+        "curriculum-liberty-accounting-aa-online-univ104",
         "curriculum-liberty-accounting-bs-online",
         "curriculum-liberty-apologetics-aa-online",
         "curriculum-liberty-business-aa-online",
@@ -34903,7 +35260,7 @@
         "curriculum-liberty-psychology-military-resilience-online",
         "curriculum-liberty-religion-aa-online"
       ],
-      "inputFingerprint": "sha256:160e728d03f54be013eabbe028a982ae888f4bfef7785ab35ecfe05b67605787",
+      "inputFingerprint": "sha256:6d5cb6ced68ba961879fc71c45220b29d87d91df4461ccbe83c8c828cdcfee5c",
       "status": "queued"
     },
     {
@@ -34912,9 +35269,10 @@
       "sourceId": "source-637eb33b7ce5b513e4e964c1",
       "url": "https://www.liberty.edu/registrar/wp-content/uploads/sites/119/DSST-Transfer-Equivalency-Guide-Finalized-8.25.25-1.pdf",
       "kind": "receiving-school-transfer-guide",
-      "priority": 1770,
+      "priority": 1870,
       "affectedProgramIds": [
         "liberty-catalog-0610d6f6373438cc-online",
+        "liberty-catalog-314d0dd99bb3909d-online-univ104",
         "liberty-catalog-5a26b73e7380bcf4-online",
         "liberty-catalog-6652cf88788c7cbb-online",
         "liberty-catalog-6652cf88788c7cbb-online-univ104",
@@ -34934,6 +35292,7 @@
       ],
       "affectedModelIds": [
         "curriculum-liberty-accounting-aa-online",
+        "curriculum-liberty-accounting-aa-online-univ104",
         "curriculum-liberty-accounting-bs-online",
         "curriculum-liberty-apologetics-aa-online",
         "curriculum-liberty-business-aa-online",
@@ -34955,7 +35314,7 @@
         "curriculum-liberty-psychology-military-resilience-online",
         "curriculum-liberty-religion-aa-online"
       ],
-      "inputFingerprint": "sha256:5136fe0633665c86bc62bfb5ea484cb7ba4d9d11f2e63e29d7c00c25e2f82a1a",
+      "inputFingerprint": "sha256:e5301ac9de627f1ff54229d52afa175efcb6e66cc74b395113fe9796dc418012",
       "status": "queued"
     },
     {
@@ -34964,9 +35323,10 @@
       "sourceId": "source-6b736bd59ad76a41dd739a3b",
       "url": "https://webapi.liberty.edu/transfer-credits/?institution=M12424&term=NULL&state=FL&subject=",
       "kind": "receiving-school-transfer-guide",
-      "priority": 1770,
+      "priority": 1870,
       "affectedProgramIds": [
         "liberty-catalog-0610d6f6373438cc-online",
+        "liberty-catalog-314d0dd99bb3909d-online-univ104",
         "liberty-catalog-5a26b73e7380bcf4-online",
         "liberty-catalog-6652cf88788c7cbb-online",
         "liberty-catalog-6652cf88788c7cbb-online-univ104",
@@ -34986,6 +35346,7 @@
       ],
       "affectedModelIds": [
         "curriculum-liberty-accounting-aa-online",
+        "curriculum-liberty-accounting-aa-online-univ104",
         "curriculum-liberty-accounting-bs-online",
         "curriculum-liberty-apologetics-aa-online",
         "curriculum-liberty-business-aa-online",
@@ -35007,7 +35368,7 @@
         "curriculum-liberty-religion-aa-online",
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:8a1f142a7828627f58f902bd481a006f9bffd6e0204331351b7a331af0c72cd8",
+      "inputFingerprint": "sha256:6ad94cca08177c24c3fdffd170730fe5517a40f83dcf0f9c1421aa9b5e237206",
       "status": "queued"
     },
     {
@@ -35016,9 +35377,10 @@
       "sourceId": "source-0595c95ee18bfba3c584a193",
       "url": "https://catalog.liberty.edu/undergraduate/courses/inft/",
       "kind": "course-description",
-      "priority": 1600,
+      "priority": 1700,
       "affectedProgramIds": [
         "liberty-catalog-0610d6f6373438cc-online",
+        "liberty-catalog-314d0dd99bb3909d-online-univ104",
         "liberty-catalog-5a26b73e7380bcf4-online",
         "liberty-catalog-af9ac1098c168c17-online",
         "liberty-catalog-c8df4d8834411386-online",
@@ -35036,6 +35398,7 @@
         "liberty-criminal-justice-online"
       ],
       "affectedModelIds": [
+        "curriculum-liberty-accounting-aa-online-univ104",
         "curriculum-liberty-accounting-bs-online",
         "curriculum-liberty-business-bs-online",
         "curriculum-liberty-healthcare-administration-bs-online",
@@ -35053,7 +35416,7 @@
         "curriculum-liberty-psychology-military-resilience-online",
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:8d1195a972bed59ef6749693bcd8bb601f8e8b5d9fed3c0c536e745ade158500",
+      "inputFingerprint": "sha256:c87471da0a93473369c1b919773cf54c272d296261e88e7c26e9e8b687e2ae13",
       "status": "queued"
     },
     {
@@ -35370,6 +35733,52 @@
         "liberty-criminal-justice-online"
       ],
       "inputFingerprint": "sha256:35d15f05d514246bafafc47424fbb3f46d1a3a1f47e44c664577486790db57b1",
+      "status": "queued"
+    },
+    {
+      "id": "capture-source-c01c1ab8e0b2a78e8ea3de84",
+      "stage": "capture-evidence",
+      "sourceId": "source-c01c1ab8e0b2a78e8ea3de84",
+      "url": "https://www.liberty.edu/residential/wp-content/uploads/Straighterline-Transfer-Equivalency-Guide-Finalized.pdf",
+      "kind": "receiving-school-transfer-guide",
+      "priority": 1470,
+      "affectedProgramIds": [
+        "liberty-catalog-0610d6f6373438cc-online",
+        "liberty-catalog-314d0dd99bb3909d-online-univ104",
+        "liberty-catalog-5a26b73e7380bcf4-online",
+        "liberty-catalog-af9ac1098c168c17-online",
+        "liberty-catalog-cf514fa45da62116-online",
+        "liberty-catalog-d9815823d612fac8-online",
+        "liberty-catalog-efa7a238b81a7729-online",
+        "liberty-catalog-fa62c08cdfa0c990-addictions-recovery-online",
+        "liberty-catalog-fa62c08cdfa0c990-christian-counseling-online",
+        "liberty-catalog-fa62c08cdfa0c990-criminal-psychology-online",
+        "liberty-catalog-fa62c08cdfa0c990-crisis-counseling-online",
+        "liberty-catalog-fa62c08cdfa0c990-developmental-psychology-online",
+        "liberty-catalog-fa62c08cdfa0c990-military-resilience-online",
+        "liberty-catalog-fa62c08cdfa0c990-online"
+      ],
+      "affectedModelIds": [
+        "curriculum-liberty-accounting-aa-online",
+        "curriculum-liberty-accounting-aa-online-univ104",
+        "curriculum-liberty-accounting-bs-online",
+        "curriculum-liberty-apologetics-aa-online",
+        "curriculum-liberty-business-bs-online",
+        "curriculum-liberty-criminal-justice-aa-online",
+        "curriculum-liberty-healthcare-administration-bs-online",
+        "curriculum-liberty-history-bs-online",
+        "curriculum-liberty-human-services-bs-online",
+        "curriculum-liberty-interdisciplinary-aa-online",
+        "curriculum-liberty-psychology-addictions-online",
+        "curriculum-liberty-psychology-bs-online",
+        "curriculum-liberty-psychology-christian-counseling-online",
+        "curriculum-liberty-psychology-criminal-psychology-online",
+        "curriculum-liberty-psychology-crisis-counseling-online",
+        "curriculum-liberty-psychology-developmental-psychology-online",
+        "curriculum-liberty-psychology-military-resilience-online",
+        "curriculum-liberty-religion-aa-online"
+      ],
+      "inputFingerprint": "sha256:94d4dbaadeaa9a6ff5243013f5f13907ed9d43b3a4debf659447f2512b6ae73d",
       "status": "queued"
     },
     {
@@ -35961,50 +36370,6 @@
       "status": "queued"
     },
     {
-      "id": "capture-source-c01c1ab8e0b2a78e8ea3de84",
-      "stage": "capture-evidence",
-      "sourceId": "source-c01c1ab8e0b2a78e8ea3de84",
-      "url": "https://www.liberty.edu/residential/wp-content/uploads/Straighterline-Transfer-Equivalency-Guide-Finalized.pdf",
-      "kind": "receiving-school-transfer-guide",
-      "priority": 1370,
-      "affectedProgramIds": [
-        "liberty-catalog-0610d6f6373438cc-online",
-        "liberty-catalog-5a26b73e7380bcf4-online",
-        "liberty-catalog-af9ac1098c168c17-online",
-        "liberty-catalog-cf514fa45da62116-online",
-        "liberty-catalog-d9815823d612fac8-online",
-        "liberty-catalog-efa7a238b81a7729-online",
-        "liberty-catalog-fa62c08cdfa0c990-addictions-recovery-online",
-        "liberty-catalog-fa62c08cdfa0c990-christian-counseling-online",
-        "liberty-catalog-fa62c08cdfa0c990-criminal-psychology-online",
-        "liberty-catalog-fa62c08cdfa0c990-crisis-counseling-online",
-        "liberty-catalog-fa62c08cdfa0c990-developmental-psychology-online",
-        "liberty-catalog-fa62c08cdfa0c990-military-resilience-online",
-        "liberty-catalog-fa62c08cdfa0c990-online"
-      ],
-      "affectedModelIds": [
-        "curriculum-liberty-accounting-aa-online",
-        "curriculum-liberty-accounting-bs-online",
-        "curriculum-liberty-apologetics-aa-online",
-        "curriculum-liberty-business-bs-online",
-        "curriculum-liberty-criminal-justice-aa-online",
-        "curriculum-liberty-healthcare-administration-bs-online",
-        "curriculum-liberty-history-bs-online",
-        "curriculum-liberty-human-services-bs-online",
-        "curriculum-liberty-interdisciplinary-aa-online",
-        "curriculum-liberty-psychology-addictions-online",
-        "curriculum-liberty-psychology-bs-online",
-        "curriculum-liberty-psychology-christian-counseling-online",
-        "curriculum-liberty-psychology-criminal-psychology-online",
-        "curriculum-liberty-psychology-crisis-counseling-online",
-        "curriculum-liberty-psychology-developmental-psychology-online",
-        "curriculum-liberty-psychology-military-resilience-online",
-        "curriculum-liberty-religion-aa-online"
-      ],
-      "inputFingerprint": "sha256:1dddda10cbba4791de19ff9083bc45f08c4130a29edc6c226b19c96243da50dc",
-      "status": "queued"
-    },
-    {
       "id": "capture-source-e3ac7dd7ab775d68a022959f",
       "stage": "capture-evidence",
       "sourceId": "source-e3ac7dd7ab775d68a022959f",
@@ -36050,8 +36415,9 @@
       "sourceId": "source-14aa1bacde0ab33b8273a30a",
       "url": "https://catalog.liberty.edu/undergraduate/academic-support/academic-information-policies-online-program/",
       "kind": "academic-policy",
-      "priority": 980,
+      "priority": 1080,
       "affectedProgramIds": [
+        "liberty-catalog-314d0dd99bb3909d-online-univ104",
         "liberty-catalog-5a26b73e7380bcf4-online",
         "liberty-catalog-af9ac1098c168c17-online",
         "liberty-catalog-fa62c08cdfa0c990-addictions-recovery-online",
@@ -36063,6 +36429,7 @@
         "liberty-catalog-fa62c08cdfa0c990-online"
       ],
       "affectedModelIds": [
+        "curriculum-liberty-accounting-aa-online-univ104",
         "curriculum-liberty-history-bs-online",
         "curriculum-liberty-human-services-bs-online",
         "curriculum-liberty-psychology-addictions-online",
@@ -36073,7 +36440,65 @@
         "curriculum-liberty-psychology-developmental-psychology-online",
         "curriculum-liberty-psychology-military-resilience-online"
       ],
-      "inputFingerprint": "sha256:4b5f2487634ae3a07b35305d9024e9131e980b5a9af7cf9d40e1212b15d1275d",
+      "inputFingerprint": "sha256:8185fd975b3b101e4250666db3901cf7a296ba8ef91857fcda3c22f360730159",
+      "status": "queued"
+    },
+    {
+      "id": "capture-source-867788b9a7e501a4aa88387c",
+      "stage": "capture-evidence",
+      "sourceId": "source-867788b9a7e501a4aa88387c",
+      "url": "https://catalog.liberty.edu/undergraduate/courses/busi/",
+      "kind": "course-description",
+      "priority": 300,
+      "affectedProgramIds": [
+        "liberty-catalog-314d0dd99bb3909d-online-univ104",
+        "liberty-catalog-5a26b73e7380bcf4-online",
+        "liberty-catalog-6652cf88788c7cbb-online-univ104"
+      ],
+      "affectedModelIds": [
+        "curriculum-liberty-accounting-aa-online-univ104",
+        "curriculum-liberty-business-aa-online-univ104",
+        "curriculum-liberty-history-bs-online"
+      ],
+      "inputFingerprint": "sha256:156f5a20b67ab48caa9a28d67d1b7bbe10c0a28442d139690c0fa7a419bdfd3b",
+      "status": "queued"
+    },
+    {
+      "id": "capture-source-e8177e93529346ad0f73fcc9",
+      "stage": "capture-evidence",
+      "sourceId": "source-e8177e93529346ad0f73fcc9",
+      "url": "https://www.liberty.edu/registrar/wp-content/uploads/sites/119/VCCS-Guide.pdf",
+      "kind": "program-evidence",
+      "priority": 300,
+      "affectedProgramIds": [
+        "liberty-catalog-314d0dd99bb3909d-online-univ104",
+        "liberty-catalog-6652cf88788c7cbb-online-univ104",
+        "liberty-catalog-f6de078c6efda116-online-univ104"
+      ],
+      "affectedModelIds": [
+        "curriculum-liberty-accounting-aa-online-univ104",
+        "curriculum-liberty-business-aa-online-univ104",
+        "curriculum-liberty-criminal-justice-aa-online-univ104"
+      ],
+      "inputFingerprint": "sha256:1dcd8361bdcdc0aea1fbb555d130bfbf4338bc4988bbc46081d96b7681373af9",
+      "status": "queued"
+    },
+    {
+      "id": "capture-source-36b0f85f189fb14782fe6cae",
+      "stage": "capture-evidence",
+      "sourceId": "source-36b0f85f189fb14782fe6cae",
+      "url": "https://webapi.liberty.edu/transfer-credits/?institution=005342&term=NULL&state=VA&subject=ACC212",
+      "kind": "receiving-school-transfer-guide",
+      "priority": 270,
+      "affectedProgramIds": [
+        "liberty-catalog-314d0dd99bb3909d-online-univ104",
+        "liberty-catalog-6652cf88788c7cbb-online-univ104"
+      ],
+      "affectedModelIds": [
+        "curriculum-liberty-accounting-aa-online-univ104",
+        "curriculum-liberty-business-aa-online-univ104"
+      ],
+      "inputFingerprint": "sha256:61e4f4cf85ce22ad46d02bf107a5ac1a0011368cbd981130d29510651dc328fc",
       "status": "queued"
     },
     {
@@ -36198,25 +36623,7 @@
       "affectedModelIds": [
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:8d4b9204f8063dea1545d7ea0b381ec958ff596fd61136f35082787df4f244a4",
-      "status": "queued"
-    },
-    {
-      "id": "capture-source-867788b9a7e501a4aa88387c",
-      "stage": "capture-evidence",
-      "sourceId": "source-867788b9a7e501a4aa88387c",
-      "url": "https://catalog.liberty.edu/undergraduate/courses/busi/",
-      "kind": "course-description",
-      "priority": 200,
-      "affectedProgramIds": [
-        "liberty-catalog-5a26b73e7380bcf4-online",
-        "liberty-catalog-6652cf88788c7cbb-online-univ104"
-      ],
-      "affectedModelIds": [
-        "curriculum-liberty-business-aa-online-univ104",
-        "curriculum-liberty-history-bs-online"
-      ],
-      "inputFingerprint": "sha256:1887a0640f0ee05ed6db493e5d6594610547754b0ecc1bee770d573d4499e5d2",
+      "inputFingerprint": "sha256:fef3d796cb08e0b03ebe5e7f24968346b4cba64c1ca969e3302bcfda46c54876",
       "status": "queued"
     },
     {
@@ -36238,24 +36645,6 @@
       "status": "queued"
     },
     {
-      "id": "capture-source-e8177e93529346ad0f73fcc9",
-      "stage": "capture-evidence",
-      "sourceId": "source-e8177e93529346ad0f73fcc9",
-      "url": "https://www.liberty.edu/registrar/wp-content/uploads/sites/119/VCCS-Guide.pdf",
-      "kind": "program-evidence",
-      "priority": 200,
-      "affectedProgramIds": [
-        "liberty-catalog-6652cf88788c7cbb-online-univ104",
-        "liberty-catalog-f6de078c6efda116-online-univ104"
-      ],
-      "affectedModelIds": [
-        "curriculum-liberty-business-aa-online-univ104",
-        "curriculum-liberty-criminal-justice-aa-online-univ104"
-      ],
-      "inputFingerprint": "sha256:d0158138769b82772c3c089d41bf82f4b493d285fb6b5eb4b8cc48dcef19cf26",
-      "status": "queued"
-    },
-    {
       "id": "capture-source-ea7ee47b56d9acd02cdeb29b",
       "stage": "capture-evidence",
       "sourceId": "source-ea7ee47b56d9acd02cdeb29b",
@@ -36274,19 +36663,51 @@
       "status": "queued"
     },
     {
-      "id": "capture-source-36b0f85f189fb14782fe6cae",
+      "id": "capture-source-072150bfc1691a75dab093d8",
       "stage": "capture-evidence",
-      "sourceId": "source-36b0f85f189fb14782fe6cae",
-      "url": "https://webapi.liberty.edu/transfer-credits/?institution=005342&term=NULL&state=VA&subject=ACC212",
+      "sourceId": "source-072150bfc1691a75dab093d8",
+      "url": "https://webapi.liberty.edu/transfer-credits/?institution=005917&term=202720&state=VA&subject=ITE215",
       "kind": "receiving-school-transfer-guide",
       "priority": 170,
       "affectedProgramIds": [
-        "liberty-catalog-6652cf88788c7cbb-online-univ104"
+        "liberty-catalog-314d0dd99bb3909d-online-univ104"
       ],
       "affectedModelIds": [
-        "curriculum-liberty-business-aa-online-univ104"
+        "curriculum-liberty-accounting-aa-online-univ104"
       ],
-      "inputFingerprint": "sha256:648ab10c8654b45766998290c86cf21c9b424946b4568bced50b2276507dd4cf",
+      "inputFingerprint": "sha256:2b92fbb7e20e44719e3c107391e645aef8943c6e2d704d3eb096732e167c6ce0",
+      "status": "queued"
+    },
+    {
+      "id": "capture-source-483dc4292de098e6539555f6",
+      "stage": "capture-evidence",
+      "sourceId": "source-483dc4292de098e6539555f6",
+      "url": "https://webapi.liberty.edu/transfer-credits/?institution=005342&term=NULL&state=VA&subject=BUS240",
+      "kind": "receiving-school-transfer-guide",
+      "priority": 170,
+      "affectedProgramIds": [
+        "liberty-catalog-314d0dd99bb3909d-online-univ104"
+      ],
+      "affectedModelIds": [
+        "curriculum-liberty-accounting-aa-online-univ104"
+      ],
+      "inputFingerprint": "sha256:99d3e6a34937713f3e5911328c7de4d8cd50b4906ce8ae4306b0fec55f63e77d",
+      "status": "queued"
+    },
+    {
+      "id": "capture-source-7f7b9482dab9229eab4b9cf1",
+      "stage": "capture-evidence",
+      "sourceId": "source-7f7b9482dab9229eab4b9cf1",
+      "url": "https://webapi.liberty.edu/transfer-credits/?institution=005917&term=202730&state=VA&subject=ITE215",
+      "kind": "receiving-school-transfer-guide",
+      "priority": 170,
+      "affectedProgramIds": [
+        "liberty-catalog-314d0dd99bb3909d-online-univ104"
+      ],
+      "affectedModelIds": [
+        "curriculum-liberty-accounting-aa-online-univ104"
+      ],
+      "inputFingerprint": "sha256:8a8b61214cba87bb7410e826acaa2347b3db03c77a117b4bd91ede633f873cd5",
       "status": "queued"
     },
     {
@@ -36303,6 +36724,22 @@
         "curriculum-liberty-religion-aa-online-univ104"
       ],
       "inputFingerprint": "sha256:2a2ef403f9b4222fe84cc772d90014af50d14a59b352c1fbd0da64b0b21b6257",
+      "status": "queued"
+    },
+    {
+      "id": "capture-source-947049d1354b2a6fc80feda6",
+      "stage": "capture-evidence",
+      "sourceId": "source-947049d1354b2a6fc80feda6",
+      "url": "https://webapi.liberty.edu/transfer-credits/?institution=005342&term=NULL&state=VA&subject=ACC211",
+      "kind": "receiving-school-transfer-guide",
+      "priority": 170,
+      "affectedProgramIds": [
+        "liberty-catalog-314d0dd99bb3909d-online-univ104"
+      ],
+      "affectedModelIds": [
+        "curriculum-liberty-accounting-aa-online-univ104"
+      ],
+      "inputFingerprint": "sha256:c895e540fe061f533f956fc6633a586a85f9388d0134b670e4f040a171396d6f",
       "status": "queued"
     },
     {
@@ -36547,6 +36984,22 @@
       "status": "queued"
     },
     {
+      "id": "capture-source-7557e51f75a6166cd9b9fbb2",
+      "stage": "capture-evidence",
+      "sourceId": "source-7557e51f75a6166cd9b9fbb2",
+      "url": "https://webapi.liberty.edu/colleges/?state=VA",
+      "kind": "program-evidence",
+      "priority": 100,
+      "affectedProgramIds": [
+        "liberty-catalog-314d0dd99bb3909d-online-univ104"
+      ],
+      "affectedModelIds": [
+        "curriculum-liberty-accounting-aa-online-univ104"
+      ],
+      "inputFingerprint": "sha256:72a42a6cc223adb36378078dd8b7a26fd3587b7bad7db441fa65eaef06fd1e0b",
+      "status": "queued"
+    },
+    {
       "id": "capture-source-7876b5dfbb04af0158398ec0",
       "stage": "capture-evidence",
       "sourceId": "source-7876b5dfbb04af0158398ec0",
@@ -36645,6 +37098,23 @@
       "status": "queued"
     },
     {
+      "id": "capture-source-a654351a3fc716e769b02d7d",
+      "stage": "capture-evidence",
+      "sourceId": "source-a654351a3fc716e769b02d7d",
+      "url": "https://catalog.liberty.edu/undergraduate/courses/acct/",
+      "kind": "course-description",
+      "priority": 100,
+      "affectedProgramIds": [
+        "liberty-catalog-314d0dd99bb3909d-online-univ104"
+      ],
+      "affectedModelIds": [
+        "curriculum-liberty-accounting-aa-online",
+        "curriculum-liberty-accounting-aa-online-univ104"
+      ],
+      "inputFingerprint": "sha256:49cfb8e394fffaf1ba6658802ef7880d8e606f97a21205b91dd2bec2422ba895",
+      "status": "queued"
+    },
+    {
       "id": "capture-source-ad0f56c32c9644ac248aa559",
       "stage": "capture-evidence",
       "sourceId": "source-ad0f56c32c9644ac248aa559",
@@ -36738,6 +37208,23 @@
         "curriculum-liberty-psychology-bs-online"
       ],
       "inputFingerprint": "sha256:d627e4bac0b0b3c543a8e605b31caa34181961d0e5ed25004daf8d24e8010e4e",
+      "status": "queued"
+    },
+    {
+      "id": "capture-source-ddbe765543824361ca5f4a2c",
+      "stage": "capture-evidence",
+      "sourceId": "source-ddbe765543824361ca5f4a2c",
+      "url": "https://catalog.liberty.edu/undergraduate/colleges-schools/business/accounting-major-aa/accounting-aa-online/",
+      "kind": "program-evidence",
+      "priority": 100,
+      "affectedProgramIds": [
+        "liberty-catalog-314d0dd99bb3909d-online-univ104"
+      ],
+      "affectedModelIds": [
+        "curriculum-liberty-accounting-aa-online",
+        "curriculum-liberty-accounting-aa-online-univ104"
+      ],
+      "inputFingerprint": "sha256:5bbd95655d2843e8e1bd648edbb8fa669e638c7f11163637f3b77013b91a12fe",
       "status": "queued"
     },
     {
@@ -36847,7 +37334,7 @@
         "liberty-dba"
       ],
       "affectedModelIds": [],
-      "inputFingerprint": "sha256:ccd92df66de6361cb5e7affab8f4f007964a44ccc3daf82f5f48cccd4cbf9968",
+      "inputFingerprint": "sha256:e3ee3b90a2ef41d3811f730dd5f4fe719539ddbe6d4aacc1a36def9dbe0b47fc",
       "status": "queued"
     },
     {
@@ -37247,7 +37734,7 @@
         "liberty-catalog-ffecf16d37b96e1b"
       ],
       "affectedModelIds": [],
-      "inputFingerprint": "sha256:bf1f48e6b6cc16dfd68e9769e716b722f55afc2e3b1414ef4f0a8b782582358f",
+      "inputFingerprint": "sha256:af0bb20e183140edc27fe6db74d163aae9f48798ea65f1bbdb4725c34aa5cf0d",
       "status": "queued"
     },
     {
@@ -40947,20 +41434,6 @@
       "status": "queued"
     },
     {
-      "id": "capture-source-a654351a3fc716e769b02d7d",
-      "stage": "capture-evidence",
-      "sourceId": "source-a654351a3fc716e769b02d7d",
-      "url": "https://catalog.liberty.edu/undergraduate/courses/acct/",
-      "kind": "course-description",
-      "priority": 0,
-      "affectedProgramIds": [],
-      "affectedModelIds": [
-        "curriculum-liberty-accounting-aa-online"
-      ],
-      "inputFingerprint": "sha256:39002c0ed0e5eb5588bd5e899ad311860331abc08f22388a3d4740812671e3b1",
-      "status": "queued"
-    },
-    {
       "id": "capture-source-a68c5894de51a494b32db0d4",
       "stage": "delivery-discovery",
       "sourceId": "source-a68c5894de51a494b32db0d4",
@@ -42081,20 +42554,6 @@
       "status": "queued"
     },
     {
-      "id": "capture-source-ddbe765543824361ca5f4a2c",
-      "stage": "capture-evidence",
-      "sourceId": "source-ddbe765543824361ca5f4a2c",
-      "url": "https://catalog.liberty.edu/undergraduate/colleges-schools/business/accounting-major-aa/accounting-aa-online/",
-      "kind": "program-evidence",
-      "priority": 0,
-      "affectedProgramIds": [],
-      "affectedModelIds": [
-        "curriculum-liberty-accounting-aa-online"
-      ],
-      "inputFingerprint": "sha256:6fc8a609cf8b391a12851a6a867e76da5d40490baaba6888dc6f6cda2cd781fc",
-      "status": "queued"
-    },
-    {
       "id": "capture-source-ddc5c4c1c4742af81a007d55",
       "stage": "delivery-discovery",
       "sourceId": "source-ddc5c4c1c4742af81a007d55",
@@ -42683,5 +43142,5 @@
       "status": "queued"
     }
   ],
-  "revision": "school-batch-v1:69f71bd0ac1c322c88a44f51a85e596d83ea6371f41b1ee9caa59cafe5ec1613"
+  "revision": "school-batch-v1:9dad4d538abe2b044c7de336d59fc8edbca5c0a46670116865ee547dbdf37133"
 }

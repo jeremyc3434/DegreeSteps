@@ -134,6 +134,26 @@
       "courseCodes": [
         "ADJ 201"
       ]
+    },
+    {
+      "id": "vccs-005342-acc-211-offering-20261206",
+      "title": "Brightpoint ACC 211 official online class schedule",
+      "kind": "provider",
+      "url": "https://courses.vccs.edu/colleges/brightpoint/courses/ACC211",
+      "roles": [
+        "provider-identity",
+        "offering"
+      ],
+      "checked": "2026-12-06",
+      "retrievedOn": "2026-12-06",
+      "capture": "content/source-captures/40791d22a9dfd9c0.txt",
+      "captureSha256": "40791d22a9dfd9c037b958bb55abfb766ee09a75de5e8a54cb50dab79a2497dc",
+      "sourceContentHash": "sha256:40791d22a9dfd9c037b958bb55abfb766ee09a75de5e8a54cb50dab79a2497dc",
+      "sourceHashBasis": "normalized-captured-text",
+      "provider": "Brightpoint Community College",
+      "courseCodes": [
+        "ACC 211"
+      ]
     }
   ],
   "courses": [
@@ -256,6 +276,30 @@
         ]
       },
       "sourceCreditBasis": "The Virginia Community College System course listing and exact college section document the original three-credit course."
+    },
+    {
+      "code": "ACC 211",
+      "title": "Principles of Accounting I",
+      "url": "https://courses.vccs.edu/colleges/brightpoint/courses/ACC211",
+      "codeType": "university-course-code",
+      "providerCourseCode": "ACC 211",
+      "sourceCredits": 3,
+      "sourceCreditSystem": "semester",
+      "sourceUpper": false,
+      "sourceCreditStatus": "verified",
+      "identityCheckedOn": "2026-12-06",
+      "identityReviewId": "liberty-accounting-aa-univ104-reviewed-2026-12-06",
+      "identitySourceIds": [
+        "vccs-005342-acc-211-offering-20261206"
+      ],
+      "sourceCreditVerification": {
+        "credits": 3,
+        "creditSystem": "semester",
+        "sourceIds": [
+          "vccs-005342-acc-211-offering-20261206"
+        ]
+      },
+      "sourceCreditBasis": "The Virginia Community College System course listing and Brightpoint section document three credits of original institutional coursework."
     }
   ]
 }

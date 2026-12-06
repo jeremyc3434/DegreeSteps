@@ -57,6 +57,7 @@ test('all active source and standalone curricula load once per file and preserve
     ['curriculum-liberty-human-services-bs-online',{external:63,institutional:57}],
     ['curriculum-liberty-psychology-addictions-online',{external:69,institutional:51}],
     ['curriculum-liberty-interdisciplinary-aa-online',{external:39,institutional:21}],
+    ['curriculum-liberty-accounting-aa-online-univ104',{external:39,institutional:24}],
     ['curriculum-liberty-business-aa-online-univ104',{external:39,institutional:24}],
     ['curriculum-liberty-criminal-justice-aa-online-univ104',{external:39,institutional:24}],
     ['curriculum-liberty-apologetics-aa-online-univ104',{external:32,institutional:31}],
