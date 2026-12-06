@@ -52,6 +52,20 @@ export function compilePathwayArtifacts({models,entries,catalog,registry,referen
     if(alternativeQuality.publication.ready){plan=alternative;quality=alternativeQuality;baselineSelection.selected='published-only-baseline';}
    }
   }
+  const review=model.reviewedBaselineChoices;
+  if(quality.publication.ready&&review?.preferForPublication===true&&review.modelId===model.id&&review.totalCredits===model.totalCredits){
+   const optionSelections=review.optionSelections;
+   const reviewedPlan=generate(model,{...preferences,allowConditional:false,optionSelections});
+   const fullySpecified=reviewedPlan.rows.length===model.requirements.length&&reviewedPlan.rows.every(row=>row.option?.id&&row.option.id===optionSelections?.[row.requirementId]);
+   // Keep an independently reviewed sequence only when it preserves the optimized transfer count.
+   if(fullySpecified&&reviewedPlan.totals.external===plan.totals.external){
+    const reviewedQuality=assessPathwayQuality({model,plan:reviewedPlan,route,asOf});
+    if(reviewedQuality.publication.ready){
+     plan=reviewedPlan;quality=reviewedQuality;
+     baselineSelection={...baselineSelection,publicationPreference:{reviewId:review.reviewId,transferCredits:plan.totals.external}};
+    }
+   }
+  }
   if(planningRates)quality.estimates.planning=summarizePlanningEstimate({model,plan,rates:planningRates,asOf:planningAsOf});
   programs.push({...quality,school:model.school,title:model.title,format:model.format,readyTemplate:entry.readyTemplate===true,...(baselineSelection?{baselineSelection}:{}),...(error?{compileError:error}:{})});
   // Preserve the existing degree-link compatibility contract. The independent

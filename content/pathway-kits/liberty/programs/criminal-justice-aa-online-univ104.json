@@ -111,6 +111,36 @@
       "captureSha256": "6120ea85cb4302ac302736144792f7967d72651f38c3f453ba1e4b4b69d994ab",
       "sourceContentHash": "sha256:6120ea85cb4302ac302736144792f7967d72651f38c3f453ba1e4b4b69d994ab",
       "sourceHashBasis": "normalized-captured-text"
+    },
+    {
+      "id": "liberty-vccs-005342-adj-201-award-20261206",
+      "title": "Liberty transfer calculator: Brightpoint Community College ADJ 201 to CJUS 340",
+      "kind": "university",
+      "url": "https://webapi.liberty.edu/transfer-credits/?institution=005342&term=NULL&state=VA&subject=ADJ201",
+      "roles": [
+        "receiving-school-transfer-map"
+      ],
+      "checked": "2026-12-06",
+      "retrievedOn": "2026-12-06",
+      "capture": "content/source-captures/06a773004f78b524.txt",
+      "captureSha256": "06a773004f78b52451c6f4a7bb47b8eb2718319670e980b1416e932a39dcd6be",
+      "sourceContentHash": "sha256:06a773004f78b52451c6f4a7bb47b8eb2718319670e980b1416e932a39dcd6be",
+      "sourceHashBasis": "normalized-captured-text"
+    },
+    {
+      "id": "liberty-vccs-005868-adj-120-award-20261206",
+      "title": "Liberty transfer calculator: Virginia Western Community College ADJ 120 to CJUS 330",
+      "kind": "university",
+      "url": "https://webapi.liberty.edu/transfer-credits/?institution=005868&term=NULL&state=VA&subject=ADJ120",
+      "roles": [
+        "receiving-school-transfer-map"
+      ],
+      "checked": "2026-12-06",
+      "retrievedOn": "2026-12-06",
+      "capture": "content/source-captures/82c12025673eb75b.txt",
+      "captureSha256": "82c12025673eb75b65f69234db5a435efe2ab6b5117e107c276bfd421f1f0c34",
+      "sourceContentHash": "sha256:82c12025673eb75b65f69234db5a435efe2ab6b5117e107c276bfd421f1f0c34",
+      "sourceHashBasis": "normalized-captured-text"
     }
   ],
   "quotes": [
@@ -415,7 +445,8 @@
     "defaultProviders": [
       "Sophia",
       "Study.com",
-      "Brightpoint Community College"
+      "Brightpoint Community College",
+      "Virginia Western Community College"
     ],
     "curriculumSections": [
       {
@@ -478,7 +509,15 @@
     "liberty-cj-aa-63-govt-prerequisites-2026-12-06",
     "liberty-cj-aa-63-univ104-offering-2026-11-24",
     "liberty-vccs-adj140-cjus320-2026-12-06",
-    "liberty-cj-aa-63-vccs-registrar-2026-12-06"
+    "liberty-cj-aa-63-vccs-registrar-2026-12-06",
+    "liberty-vccs-005342-adj-201-award-20261206",
+    "vccs-005342-adj-201-offering-20261206",
+    "brightpoint-transient-enrollment-20261206",
+    "brightpoint-tuition-20261206",
+    "liberty-vccs-005868-adj-120-award-20261206",
+    "vccs-005868-adj-120-offering-20261206",
+    "vwcc-vccs-nondegree-admission-20261206",
+    "vwcc-tuition-20261206"
   ],
   "requirements": [
     {"id":"engl-101","code":"ENGL 101","title":"Composition and Rhetoric","credits":3,"category":"general","group":"writing","upper":false,"institutionalOnly":false,"sourceIds":["liberty-cj-aa-63-degree-2026-12-06"],"quotes":[{"sourceId":"liberty-cj-aa-63-degree-2026-12-06","text":"ENGL 101 Composition and Rhetoric 3"}],"optionRows":[
@@ -533,10 +572,10 @@
       "brightpoint-community-college-adj-140-to-cjus-320-criminal-justice-aa-online-univ104-2026-12-06"
     ]},
     {"id":"cjus-330","code":"CJUS 330","title":"Judicial Process","credits":3,"category":"major","group":"major-core","upper":true,"institutionalOnly":false,"sourceIds":["liberty-cj-aa-63-degree-2026-12-06","liberty-cj-aa-63-cjus-prerequisites-2026-12-06"],"minimumGrade":"C","minimumGradeSourceIds":["liberty-cj-aa-63-degree-2026-12-06"],"quotes":[{"sourceId":"liberty-cj-aa-63-degree-2026-12-06","text":"CJUS 330 Judicial Process"}],"prerequisites":["cjus-200","cjus-230"],"prerequisiteNotes":"For the Liberty class, this schedule uses CJUS 200 and CJUS 230. Confirm accepted prerequisite credit before registering.","prerequisiteSourceIds":["liberty-cj-aa-63-cjus-prerequisites-2026-12-06"],"prerequisitePolicy":{"status":"verified","catalogYear":"2026-2027","format":"Online","rule":{"allOf":[{"type":"course","code":"CJUS 200"},{"type":"course","code":"CJUS 230"}]},"sourceIds":["liberty-cj-aa-63-cjus-prerequisites-2026-12-06"],"checkedOn":"2026-12-06"},"optionRows":[
-
+      "liberty-aa-005868-adj-120-to-cjus-330-20261206"
     ]},
     {"id":"cjus-340","code":"CJUS 340","title":"Criminology","credits":3,"category":"major","group":"major-core","upper":true,"institutionalOnly":false,"sourceIds":["liberty-cj-aa-63-degree-2026-12-06","liberty-cj-aa-63-cjus-prerequisites-2026-12-06"],"minimumGrade":"C","minimumGradeSourceIds":["liberty-cj-aa-63-degree-2026-12-06"],"quotes":[{"sourceId":"liberty-cj-aa-63-degree-2026-12-06","text":"CJUS 340 Criminology"}],"prerequisites":["cjus-200","cjus-230"],"prerequisiteNotes":"For the Liberty class, this schedule uses CJUS 200 and CJUS 230. Confirm accepted prerequisite credit before registering.","prerequisiteSourceIds":["liberty-cj-aa-63-cjus-prerequisites-2026-12-06"],"prerequisitePolicy":{"status":"verified","catalogYear":"2026-2027","format":"Online","rule":{"allOf":[{"type":"course","code":"CJUS 200"},{"type":"course","code":"CJUS 230"}]},"sourceIds":["liberty-cj-aa-63-cjus-prerequisites-2026-12-06"],"checkedOn":"2026-12-06"},"optionRows":[
-
+      "liberty-aa-005342-adj-201-to-cjus-340-20261206"
     ]},
     {"id":"cjus-400","code":"CJUS 400","title":"Criminal Law","credits":3,"category":"major","group":"major-core","upper":true,"institutionalOnly":false,"sourceIds":["liberty-cj-aa-63-degree-2026-12-06","liberty-cj-aa-63-cjus-prerequisites-2026-12-06"],"minimumGrade":"C","minimumGradeSourceIds":["liberty-cj-aa-63-degree-2026-12-06"],"quotes":[{"sourceId":"liberty-cj-aa-63-degree-2026-12-06","text":"CJUS 400 Criminal Law"}],"prerequisites":["cjus-200","cjus-230"],"prerequisiteNotes":"For the Liberty class, this schedule uses CJUS 200 and CJUS 230. Confirm accepted prerequisite credit before registering.","prerequisiteSourceIds":["liberty-cj-aa-63-cjus-prerequisites-2026-12-06"],"prerequisitePolicy":{"status":"verified","catalogYear":"2026-2027","format":"Online","rule":{"anyOf":[{"allOf":[{"type":"course","code":"CJUS 200"},{"type":"course","code":"CJUS 230"}]},{"allOf":[{"type":"course","code":"GOVT 200"},{"type":"course","code":"GOVT 346"}]}]},"sourceIds":["liberty-cj-aa-63-cjus-prerequisites-2026-12-06"],"checkedOn":"2026-12-06"},"optionRows":[
 

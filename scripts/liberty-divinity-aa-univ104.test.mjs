@@ -9,8 +9,8 @@ import {assessPathwayQuality} from './pathway-quality.mjs';
 
 const kit = await loadKit(resolveKitDir('liberty'));
 const specifications = [
-  {name: 'Apologetics', slug: 'apologetics-aa-online', route: 'liberty-catalog-09af568a433b790e', upper: 21},
-  {name: 'Religion', slug: 'religion-aa-online', route: 'liberty-catalog-048aa55ff75b7f01', upper: 12}
+  {name: 'Apologetics', slug: 'apologetics-aa-online', route: 'liberty-catalog-09af568a433b790e', upper: 21, outside: 32, majorAtLiberty: 18},
+  {name: 'Religion', slug: 'religion-aa-online', route: 'liberty-catalog-048aa55ff75b7f01', upper: 12, outside: 35, majorAtLiberty: 15}
 ];
 const communityCollegeAwards = [
   ['bibl-105', 'REL 101', 'BIBL 105', 2],
@@ -18,7 +18,7 @@ const communityCollegeAwards = [
   ['bibl-360', 'REL 217', 'BIBL 360', 3]
 ];
 
-for (const {name, slug, route, upper} of specifications) {
+for (const {name, slug, route, upper, outside, majorAtLiberty} of specifications) {
   const historical = kit.programs.find(program => program.slug === slug);
   const program = kit.programs.find(program => program.slug === slug + '-univ104');
   const modelId = 'curriculum-liberty-' + slug + '-univ104';
@@ -65,14 +65,14 @@ for (const {name, slug, route, upper} of specifications) {
     }
   });
 
-  test(`${name} compiles a valid published-evidence baseline with 32 outside and 31 Liberty credits`, () => {
+  test(`${name} compiles a valid published-evidence baseline with ${outside} outside credits`, () => {
     const model = compileProgram(kit, program);
     for (const row of model.requirements) {
       row.options.push(compileInstitutionOption(kit, program, row));
     }
     const plan = Planner.generate(model, {providers: model.defaultProviders, allowConditional: false, priority: 'transfer', completed: [], optimizationNodeBudget: 12000});
     const {accounted, external, institutional, alternative, majorInstitutional} = plan.totals;
-    assert.deepEqual([accounted, external, institutional, alternative, majorInstitutional, plan.totals.upper], [63, 32, 31, 24, 18, upper]);
+    assert.deepEqual([accounted, external, institutional, alternative, majorInstitutional, plan.totals.upper], [63, outside, 63 - outside, 24, majorAtLiberty, upper]);
     assert.equal(plan.validation.academicCountsValid, true);
     assert.equal(plan.validation.policyChecksComplete, true);
     assert(plan.rows.every(row => row.status === 'planned' && row.option.evidence === 'published'));
@@ -85,8 +85,11 @@ for (const {name, slug, route, upper} of specifications) {
     const options = new Map(plan.rows.map(row => [row.requirementId, row.option]));
     assert.equal(options.get('univ-104').provider, 'University');
     const collegeRows = plan.rows.filter(row => row.option.provider === 'Community Christian College');
-    assert.equal(collegeRows.length, communityCollegeAwards.length);
-    for (const [requirementId, code, receivingCode, credits] of communityCollegeAwards) {
+    const expectedAwards = name === 'Religion'
+      ? [...communityCollegeAwards, ['gice-220', 'COM 105', 'GICE 220', 3]]
+      : communityCollegeAwards;
+    assert.equal(collegeRows.length, expectedAwards.length);
+    for (const [requirementId, code, receivingCode, credits] of expectedAwards) {
       const award = options.get(requirementId);
       assert.equal(award.provider, 'Community Christian College');
       assert.deepEqual([award.code, award.sourceCredits, award.sourceCreditSystem, award.receivingCode, award.credits, award.creditSystem], [code, 4.5, 'quarter', receivingCode, credits, 'semester']);
@@ -101,3 +104,22 @@ for (const {name, slug, route, upper} of specifications) {
     assert.equal(assessPathwayQuality({model, plan, route: publicRoute, asOf: '2026-12-06'}).publication.ready, true);
   });
 }
+
+test('Religion COM 105 uses the exact current receiving calculator and the observed online section', async () => {
+  const reviewPath = new URL('../content/research-batches/liberty-religion-aa-ccc-intercultural-communication-2026-12-06.json', import.meta.url);
+  const review = JSON.parse(await readFile(reviewPath));
+  const calculatorSource = review.sources.find(source => source.id === 'liberty-ccc-calculator-com105-2026-12-06');
+  const capture = new URL('../' + calculatorSource.path, import.meta.url);
+  const bytes = await readFile(capture);
+  const receipt = JSON.parse(await readFile(new URL(capture.href.replace(/\.txt$/, '.json')), 'utf8'));
+  const [row] = JSON.parse(bytes);
+  assert.equal(createHash('sha256').update(bytes).digest('hex'), calculatorSource.sha256);
+  assert.equal(receipt.status, 200);
+  assert.equal(receipt.url, calculatorSource.url);
+  assert.equal(receipt.sha256, calculatorSource.sha256);
+  assert.deepEqual([row.SHBTATC_SBGI_CODE, row.SHBTATC_GROUP, row.INST_CRSE_EQUIV, row.CREDIT_HRS_LOW, row.CREDIT_HRS_HIGH], ['005781', 'COM105', 'GICE220', '3', '3']);
+  assert.equal(review.originalCourse.credits, 4.5);
+  assert.equal(review.originalCourse.creditSystem, 'quarter');
+  assert.equal(review.olderGuideRecord.receivingCode, 'GLST 220');
+  assert.equal(review.enrollment.currentAddedSeatsVerified, false);
+});

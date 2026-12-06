@@ -63,6 +63,29 @@ test('the real transfer optimizer publishes its feasible sourced route rather th
  assert.equal(program.execution.awardedCreditsInBaseline,0);
 });
 
+test('an opted-in reviewed sequence can win only at the optimized published transfer count',()=>{
+ const input=fixture(),model=input.models[0];
+ const writing=model.requirements[0].options[0];
+ model.requirements[0].options.push({...writing,id:'writing-reviewed',code:'SOPH-4'});
+ model.reviewedBaselineChoices={
+  version:1,modelId:model.id,catalogYear:model.catalog,format:model.format,creditSystem:model.creditSystem,
+  totalCredits:model.totalCredits,checkedOn:'2026-11-18',reviewId:'combined-sequence-review',sourceIds:['degree'],preferForPublication:true,
+  optionSelections:{writing:'writing-reviewed',math:'math-outside',business:'university-BUS-101',capstone:'university-CAP-400'}
+ };
+ const key=baselineKey(model.id,input.entries[0].routeIds[0],'online');
+ const tied=compilePathwayArtifacts(input).baselineIndex.baselines[key];
+ assert.equal(tied.summary.transferCredits,6);
+ assert.equal(tied.rows[0].optionId,'writing-reviewed');
+ assert.deepEqual(tied.baselineSelection.publicationPreference,{reviewId:'combined-sequence-review',transferCredits:6});
+
+ const business=model.requirements[2].options[0];
+ business.evidence='published';
+ const improved=compilePathwayArtifacts(input).baselineIndex.baselines[key];
+ assert.equal(improved.summary.transferCredits,9);
+ assert.equal(improved.rows.find(row=>row.requirementId==='business').optionId,business.id);
+ assert.equal(improved.baselineSelection?.publicationPreference,undefined);
+});
+
 test('unknown academic policy still blocks both candidates and preserves the higher-transfer research scenario',()=>{
  const input=fixture();input.models[0].policyReview=[{field:'institutionMinCredits',status:'unverified',message:'The exact residency policy is not established.',sourceIds:['degree']}];
  const result=compile(input);

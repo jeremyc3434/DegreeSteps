@@ -74,6 +74,66 @@
       "courseCodes": [
         "ADJ 140"
       ]
+    },
+    {
+      "id": "vccs-005342-acc-212-offering-20261206",
+      "title": "Brightpoint Community College ACC 212 online class schedule",
+      "kind": "provider",
+      "url": "https://courses.vccs.edu/colleges/brightpoint/courses/ACC212",
+      "roles": [
+        "provider-identity",
+        "offering"
+      ],
+      "checked": "2026-12-06",
+      "retrievedOn": "2026-12-06",
+      "capture": "content/source-captures/176c67f0ef5d9e91.txt",
+      "captureSha256": "176c67f0ef5d9e91c4197f3e2121fad290ddaa79eaf4dd0b091e389d21458adf",
+      "sourceContentHash": "sha256:176c67f0ef5d9e91c4197f3e2121fad290ddaa79eaf4dd0b091e389d21458adf",
+      "sourceHashBasis": "normalized-captured-text",
+      "provider": "Brightpoint Community College",
+      "courseCodes": [
+        "ACC 212"
+      ]
+    },
+    {
+      "id": "vccs-005342-bus-200-offering-20261206",
+      "title": "Brightpoint Community College BUS 200 online class schedule",
+      "kind": "provider",
+      "url": "https://courses.vccs.edu/colleges/brightpoint/courses/BUS200",
+      "roles": [
+        "provider-identity",
+        "offering"
+      ],
+      "checked": "2026-12-06",
+      "retrievedOn": "2026-12-06",
+      "capture": "content/source-captures/1860aea88adeef09.txt",
+      "captureSha256": "1860aea88adeef09962f2ff8937a525f3cbeb7178c2b24e935ba7fcfcaad7dd1",
+      "sourceContentHash": "sha256:1860aea88adeef09962f2ff8937a525f3cbeb7178c2b24e935ba7fcfcaad7dd1",
+      "sourceHashBasis": "normalized-captured-text",
+      "provider": "Brightpoint Community College",
+      "courseCodes": [
+        "BUS 200"
+      ]
+    },
+    {
+      "id": "vccs-005342-adj-201-offering-20261206",
+      "title": "Brightpoint Community College ADJ 201 online class schedule",
+      "kind": "provider",
+      "url": "https://courses.vccs.edu/colleges/brightpoint/courses/ADJ201",
+      "roles": [
+        "provider-identity",
+        "offering"
+      ],
+      "checked": "2026-12-06",
+      "retrievedOn": "2026-12-06",
+      "capture": "content/source-captures/89ad284a6fc8328d.txt",
+      "captureSha256": "89ad284a6fc8328d9e3b8e4bcb69aba4f3cdce55a89f419536b47dc5dd104d2e",
+      "sourceContentHash": "sha256:89ad284a6fc8328d9e3b8e4bcb69aba4f3cdce55a89f419536b47dc5dd104d2e",
+      "sourceHashBasis": "normalized-captured-text",
+      "provider": "Brightpoint Community College",
+      "courseCodes": [
+        "ADJ 201"
+      ]
     }
   ],
   "courses": [
@@ -124,6 +184,78 @@
         ]
       },
       "sourceCreditBasis": "The Virginia Community College System catalog and Brightpoint class schedule identify the original three-credit college course."
+    },
+    {
+      "code": "ACC 212",
+      "title": "Principles of Accounting II",
+      "url": "https://courses.vccs.edu/colleges/brightpoint/courses/ACC212",
+      "codeType": "university-course-code",
+      "providerCourseCode": "ACC 212",
+      "sourceCredits": 3,
+      "sourceCreditSystem": "semester",
+      "sourceUpper": false,
+      "sourceCreditStatus": "verified",
+      "identityCheckedOn": "2026-12-06",
+      "identityReviewId": "liberty-business-criminal-justice-aa-outside-options-2026-12-06",
+      "identitySourceIds": [
+        "vccs-005342-acc-212-offering-20261206"
+      ],
+      "sourceCreditVerification": {
+        "credits": 3,
+        "creditSystem": "semester",
+        "sourceIds": [
+          "vccs-005342-acc-212-offering-20261206"
+        ]
+      },
+      "sourceCreditBasis": "The Virginia Community College System course listing and exact college section document the original three-credit course."
+    },
+    {
+      "code": "BUS 200",
+      "title": "Principles of Management",
+      "url": "https://courses.vccs.edu/colleges/brightpoint/courses/BUS200",
+      "codeType": "university-course-code",
+      "providerCourseCode": "BUS 200",
+      "sourceCredits": 3,
+      "sourceCreditSystem": "semester",
+      "sourceUpper": false,
+      "sourceCreditStatus": "verified",
+      "identityCheckedOn": "2026-12-06",
+      "identityReviewId": "liberty-business-criminal-justice-aa-outside-options-2026-12-06",
+      "identitySourceIds": [
+        "vccs-005342-bus-200-offering-20261206"
+      ],
+      "sourceCreditVerification": {
+        "credits": 3,
+        "creditSystem": "semester",
+        "sourceIds": [
+          "vccs-005342-bus-200-offering-20261206"
+        ]
+      },
+      "sourceCreditBasis": "The Virginia Community College System course listing and exact college section document the original three-credit course."
+    },
+    {
+      "code": "ADJ 201",
+      "title": "Criminology",
+      "url": "https://courses.vccs.edu/colleges/brightpoint/courses/ADJ201",
+      "codeType": "university-course-code",
+      "providerCourseCode": "ADJ 201",
+      "sourceCredits": 3,
+      "sourceCreditSystem": "semester",
+      "sourceUpper": false,
+      "sourceCreditStatus": "verified",
+      "identityCheckedOn": "2026-12-06",
+      "identityReviewId": "liberty-business-criminal-justice-aa-outside-options-2026-12-06",
+      "identitySourceIds": [
+        "vccs-005342-adj-201-offering-20261206"
+      ],
+      "sourceCreditVerification": {
+        "credits": 3,
+        "creditSystem": "semester",
+        "sourceIds": [
+          "vccs-005342-adj-201-offering-20261206"
+        ]
+      },
+      "sourceCreditBasis": "The Virginia Community College System course listing and exact college section document the original three-credit course."
     }
   ]
 }

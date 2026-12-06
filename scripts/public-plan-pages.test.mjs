@@ -44,6 +44,18 @@ test('source changes cannot silently publish an incomplete or mismatched degree 
  assert.throws(()=>build({entry:{routeIds:['different-route']}}),/exact curriculum/);
 });
 
+test('the sourced overall transfer limit is separate from the scheduled transfer credits',()=>{
+ const plan=plans.find(candidate=>candidate.modelId==='curriculum-liberty-business-aa-online-univ104');
+ const limit=plan.model.externalMaxCredits;
+ const belowLimit=renderPublicPlan({...plan,outside:limit-3});
+ assert.match(belowLimit,/The overall transfer limit is <strong>45 semester credits/);
+ assert.match(belowLimit,/Outside courses have to fit the remaining degree requirements and residency rules/);
+ const atLimit=renderPublicPlan({...plan,outside:limit});
+ assert.match(atLimit,/This schedule reaches the overall transfer limit of <strong>45 semester credits/);
+ const withoutSource=renderPublicPlan({...plan,model:{...plan.model,policyEvidence:{externalMaxCredits:{value:limit,sourceIds:['missing-source']}}}});
+ assert.doesNotMatch(withoutSource,/public-plan-transfer-limit/);
+});
+
 test('hub cards lead to full public routes while only full previews declare a measured plan view',()=>{
  const html=renderPublicPlanHub(plans);assert(!html.includes('data-growth-plan='));
  for(const plan of plans)assert(html.includes(plan.path));

@@ -1,7 +1,7 @@
 {
   "schemaRevision": "provider-coverage-v1",
-  "revision": "provider-coverage-v1:e3681ccac6c0c91328b4bbab3f6f3c464e611fadea59fca964db05683cea9f58",
-  "registryRevision": "academic-v1:7e3db6cbcf1d7592db55da71dbc02a62c92312354be7ec7e70ad6370c761ba79",
+  "revision": "provider-coverage-v1:b499d2ea6a5ddb7522a4c09af7ac4d59aaf318e505edfedc1cd4fc34a4bb3541",
+  "registryRevision": "academic-v1:6ad34405db31881ef87da61dd429ce97e570d7c32b7b38f1bfb1ef3703d47260",
   "asOf": "2026-12-06",
   "privateStudentRecordsIncluded": false,
   "runtimeAiCalls": 0,
@@ -18,13 +18,13 @@
   },
   "summary": {
     "directoryProviders": 32,
-    "observedProviders": 34,
-    "indexedProviders": 11,
+    "observedProviders": 36,
+    "indexedProviders": 13,
     "directoryOnlyProviders": 23,
-    "providersWithReceivingClaims": 11,
+    "providersWithReceivingClaims": 13,
     "providersWithInstitutionSourceBoundAwards": 6,
-    "providersUsedInReadyBaselines": 7,
-    "indexedIdentities": 610,
+    "providersUsedInReadyBaselines": 8,
+    "indexedIdentities": 616,
     "publicationReadyPlans": 65
   },
   "providers": [
@@ -158,19 +158,19 @@
       "directoryStatus": "unlisted",
       "kind": "not-stated",
       "stage": "used-in-ready-baseline",
-      "indexedIdentities": 2,
-      "sourceReviewedMappedIdentities": 2,
+      "indexedIdentities": 5,
+      "sourceReviewedMappedIdentities": 5,
       "receivingClaims": {
         "institutionSourceBound": 0,
         "providerPublished": 0,
-        "unresolved": 2,
-        "total": 2
+        "unresolved": 5,
+        "total": 5
       },
       "placements": {
         "institutionSourceBound": 0,
         "providerPublished": 0,
-        "unresolved": 2,
-        "total": 2
+        "unresolved": 5,
+        "total": 5
       },
       "modelsWithOptions": 2,
       "modelsEnabledByDefault": 2,
@@ -178,7 +178,7 @@
       "publicationReadyBaselineModels": 2,
       "assessment": {
         "knownIndexedIdentities": 0,
-        "unknownIndexedIdentities": 2
+        "unknownIndexedIdentities": 5
       },
       "pricing": {
         "currentSourceBoundProviderRates": 0,
@@ -277,19 +277,19 @@
       "directoryStatus": "unlisted",
       "kind": "not-stated",
       "stage": "used-in-ready-baseline",
-      "indexedIdentities": 3,
-      "sourceReviewedMappedIdentities": 3,
+      "indexedIdentities": 4,
+      "sourceReviewedMappedIdentities": 4,
       "receivingClaims": {
         "institutionSourceBound": 0,
         "providerPublished": 0,
-        "unresolved": 3,
-        "total": 3
+        "unresolved": 4,
+        "total": 4
       },
       "placements": {
         "institutionSourceBound": 0,
         "providerPublished": 0,
-        "unresolved": 6,
-        "total": 6
+        "unresolved": 7,
+        "total": 7
       },
       "modelsWithOptions": 2,
       "modelsEnabledByDefault": 2,
@@ -297,7 +297,7 @@
       "publicationReadyBaselineModels": 2,
       "assessment": {
         "knownIndexedIdentities": 0,
-        "unknownIndexedIdentities": 3
+        "unknownIndexedIdentities": 4
       },
       "pricing": {
         "currentSourceBoundProviderRates": 0,
@@ -1064,16 +1064,16 @@
       "indexedIdentities": 149,
       "sourceReviewedMappedIdentities": 69,
       "receivingClaims": {
-        "institutionSourceBound": 457,
+        "institutionSourceBound": 460,
         "providerPublished": 6,
         "unresolved": 333,
-        "total": 796
+        "total": 799
       },
       "placements": {
-        "institutionSourceBound": 1055,
+        "institutionSourceBound": 1058,
         "providerPublished": 79,
         "unresolved": 5757,
-        "total": 6891
+        "total": 6894
       },
       "modelsWithOptions": 71,
       "modelsEnabledByDefault": 29,
@@ -1343,6 +1343,87 @@
       ]
     },
     {
+      "id": "unlisted-virginiapeninsulacommunitycollege",
+      "name": "Virginia Peninsula Community College",
+      "directoryListed": false,
+      "directoryStatus": "unlisted",
+      "kind": "not-stated",
+      "stage": "receiving-claims-placed",
+      "indexedIdentities": 1,
+      "sourceReviewedMappedIdentities": 1,
+      "receivingClaims": {
+        "institutionSourceBound": 0,
+        "providerPublished": 0,
+        "unresolved": 1,
+        "total": 1
+      },
+      "placements": {
+        "institutionSourceBound": 0,
+        "providerPublished": 0,
+        "unresolved": 1,
+        "total": 1
+      },
+      "modelsWithOptions": 1,
+      "modelsEnabledByDefault": 1,
+      "publicationReadyAlternativeModels": 1,
+      "publicationReadyBaselineModels": 0,
+      "assessment": {
+        "knownIndexedIdentities": 0,
+        "unknownIndexedIdentities": 1
+      },
+      "pricing": {
+        "currentSourceBoundProviderRates": 0,
+        "eligibleRateScopeRequired": true,
+        "completePriceGuaranteed": false
+      },
+      "gaps": [
+        "no-institution-source-bound-awards",
+        "not-used-in-publication-ready-baseline",
+        "no-current-provider-rate",
+        "assessment-details-incomplete"
+      ]
+    },
+    {
+      "id": "unlisted-virginiawesterncommunitycollege",
+      "name": "Virginia Western Community College",
+      "directoryListed": false,
+      "directoryStatus": "unlisted",
+      "kind": "not-stated",
+      "stage": "used-in-ready-baseline",
+      "indexedIdentities": 1,
+      "sourceReviewedMappedIdentities": 1,
+      "receivingClaims": {
+        "institutionSourceBound": 0,
+        "providerPublished": 0,
+        "unresolved": 1,
+        "total": 1
+      },
+      "placements": {
+        "institutionSourceBound": 0,
+        "providerPublished": 0,
+        "unresolved": 1,
+        "total": 1
+      },
+      "modelsWithOptions": 1,
+      "modelsEnabledByDefault": 1,
+      "publicationReadyAlternativeModels": 1,
+      "publicationReadyBaselineModels": 1,
+      "assessment": {
+        "knownIndexedIdentities": 0,
+        "unknownIndexedIdentities": 1
+      },
+      "pricing": {
+        "currentSourceBoundProviderRates": 0,
+        "eligibleRateScopeRequired": true,
+        "completePriceGuaranteed": false
+      },
+      "gaps": [
+        "no-institution-source-bound-awards",
+        "no-current-provider-rate",
+        "assessment-details-incomplete"
+      ]
+    },
+    {
       "id": "westcott",
       "name": "Westcott Courses / UMass Global",
       "directoryListed": true,
@@ -1429,11 +1510,11 @@
   ],
   "inputFingerprints": {
     "directory": "68161b402b30ad976be3d1b4123e1a892757d9cf8d2b63ca40ac95fae0451f09",
-    "courseCatalogs": "0e70977451be228e76bc3e005404e97da8d878955856321f81349122eb417305",
-    "models": "e42353bf4524a242bffa7d9ed0c382aa589023be343c209eb45c47b19c4edbf3",
-    "publication": "c26b04b6f56d480f0a6c5508f1802ca98cbb8c01c479ff1dfe50b4bdb4faa570",
-    "baselines": "64cfc01938dd97fcb46a288089f8a350c6a3d3996d3387933bba954850e04652",
-    "rates": "d590e91adc031744ddd3e04a68bb23125a7eaa9f91ea2347ed5680394171cb90",
-    "assessment": "1a084f6aaf337833cf532b5916acc815ae4f05dd0001dc4bdeb20b9bb059fa55"
+    "courseCatalogs": "d12a13738a98393bdefb134648997d6a95ce7536d7ab70ff942479ccbe89ab27",
+    "models": "9c6f6f095ead13b41c081da3cd57b0faec8627a0f33ea05125da8ade101a56b4",
+    "publication": "de51f7afd6cae1a7857afc012cba7e33ac9ade5a5b679c730f96873eb47d986e",
+    "baselines": "d5fb11c01f9540e8275f736bbc64313dd1c48d4fcdec9ac94ed043d9b8ad2c19",
+    "rates": "dff3b48fe9d8c334da91a8ad0a2613d74394238d781454cb4e4edf7cf7afaed4",
+    "assessment": "cda6289fcc03e82e2753fd28561d032c900f8cb33abfe0233dfe84fb4404f4a5"
   }
 }
