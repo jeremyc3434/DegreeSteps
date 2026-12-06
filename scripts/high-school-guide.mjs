@@ -47,13 +47,35 @@ function programPrice(program) {
   return '<td data-label="Price per credit">'+esc(program.price)+'<small>'+esc(program.priceNote)+'</small></td>';
 }
 
-function programEligibilitySource(program) {
-  return program.eligibilityUrl ? `<small>${ext(program.eligibilityUrl, 'Official eligibility policy')}</small>` : '';
+function programEligibilityLinks(program) {
+  const policy = program.eligibilityUrl ? `<small>${ext(program.eligibilityUrl, 'Official eligibility policy')}</small>` : '';
+  const collegeOnly = program.collegeCreditOnly ? `<small><a href="#${esc(program.collegeCreditOnly.id)}">College-credit-only route</a></small>` : '';
+  return policy + collegeOnly;
 }
 
 function programTable(programs, caption, id) {
-  const rows = programs.map(p => '<tr><th scope="row"><a href="'+esc(p.url)+'" target="_blank" rel="noopener">'+esc(p.name)+'</a></th>'+programPrice(p)+'<td data-label="Limit">'+esc(p.limit)+'</td><td data-label="Who can enroll">'+esc(p.eligibility)+programEligibilitySource(p)+'</td></tr>').join('');
+  const rows = programs.map(p => '<tr><th scope="row"><a href="'+esc(p.url)+'" target="_blank" rel="noopener">'+esc(p.name)+'</a></th>'+programPrice(p)+'<td data-label="Limit">'+esc(p.limit)+'</td><td data-label="Who can enroll">'+esc(p.eligibility)+programEligibilityLinks(p)+'</td></tr>').join('');
   return '<div class="hs-table" role="region" aria-labelledby="'+id+'" tabindex="0"><table><caption id="'+id+'">'+esc(caption)+'</caption><thead><tr><th scope="col">Program</th><th scope="col">Price per credit</th><th scope="col">Limit</th><th scope="col">Who can enroll</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+}
+
+function collegeCreditOnlySection(programs) {
+  const directOptions = programs.filter(program => program.collegeCreditOnly);
+  const options = directOptions.map(({name, collegeCreditOnly: option}) => `
+    <article class="hs-college-only-program" id="${esc(option.id)}">
+      <h3>${esc(name)}</h3>
+      <p>${esc(option.approval)}</p>
+      <p>${esc(option.price)}</p>
+      <p><strong>${ext(option.action.url, option.action.label)}</strong></p>
+      <p class="hs-guide-source">${option.sources.map(({url, label}) => ext(url, label)).join(' · ')}</p>
+    </article>`).join('');
+  return `<section id="college-credit-only" class="site-container hs-section" aria-labelledby="hs-college-only-title">
+    <h2 id="hs-college-only-title">Earn college credit only</h2>
+    <p class="hs-section-lede">If your high school won’t count an outside course toward graduation, you can keep your regular high school classes and earn a separate college transcript. Look for a program that allows college-credit-only enrollment for high school students.</p>
+    <p>Ask whether you need school approval. For example, Northern Virginia Community College requires school approval for its independent college-credit-only route. The following options let eligible students enroll without a school signature. ${ext('https://www.nvcc.edu/admissions/dual-enrollment/independent.html', 'Northern Virginia’s independent enrollment requirements')}</p>
+    <div class="hs-college-only-options">${options}
+    </div>
+    <p>Before you pay, confirm the full cost, including whether a tuition waiver applies. Ask your target college how the exact course would apply to your degree and follow its instructions for sending the official transcript. ${ext('https://admissions.ncsu.edu/apply/credit-opportunities/', 'Example of a college’s transcript and evaluation process')}</p>
+  </section>`;
 }
 
 function homeschoolProgramsSection(programs, reviewedOn) {
@@ -64,7 +86,7 @@ function homeschoolProgramsSection(programs, reviewedOn) {
     return `<tr data-hs-program data-min-age="${esc(cutoffs.minAge)}" data-max-age="${esc(cutoffs.maxAge)}" data-min-grade="${esc(cutoffs.minGrade)}" data-nationwide="${Boolean(nationwideSource)}">
       <th scope="row">${ext(program.url, program.name)}</th>
       ${programPrice(program)}
-      <td data-label="Eligibility and limits">${esc(program.eligibility)}<small>${esc(scope)}</small><small>${esc(program.limit)}</small>${nationwide}${programEligibilitySource(program)}</td>
+      <td data-label="Eligibility and limits">${esc(program.eligibility)}<small>${esc(scope)}</small><small>${esc(program.limit)}</small>${nationwide}${programEligibilityLinks(program)}</td>
       <td data-label="Approval and application">${esc(approval)}<small>${ext(applicationUrl, 'Application guidance')}</small></td>
       <td data-label="College transcript">${ext(transcriptUrl, transcriptIssuer)}</td>
     </tr>`;
@@ -122,7 +144,7 @@ export function renderHighSchoolGuide(data) {
   const featured = programs.slice(0, data.featuredCount || 8), more = programs.slice(data.featuredCount || 8);
   const cta = '<a class="site-button" href="/start.html">Build my high school plan</a>';
 
-  const hero = '<section class="site-container page-intro hs-hero"><p class="page-context">High school head start</p><h1>Earn college credit in high school. Finish college sooner for less.</h1><p class="page-lede">Dual enrollment puts courses on a college transcript. ACE courses, CLEP and AP can fill more requirements at schools that accept them. Together, they can replace several semesters of full-price campus tuition.</p><div class="hs-actions">'+cta+'<span>Free to explore. No transcript needed.</span></div><p class="hs-guide-source"><a href="/homeschool/">Find a college credit route for your homeschool student.</a> <a href="#homeschool-online-programs">Compare online options.</a></p></section>';
+  const hero = `<section class="site-container page-intro hs-hero"><p class="page-context">High school head start</p><h1>Earn college credit in high school. Finish college sooner for less.</h1><p class="page-lede">Take college courses through a school-approved program or enroll separately for college credit only. Choose courses that can fill requirements in the degree you want.</p><div class="hs-actions">${cta}<a class="site-button secondary" href="#college-credit-only">See college-credit-only options</a></div><p class="hs-guide-source"><a href="#hs-programs-title">Compare online programs</a> · <a href="/homeschool/">Homeschool resources</a></p></section>`;
 
   const steps = '<section class="site-container hs-section" aria-labelledby="hs-path-title"><h2 id="hs-path-title">The combined path</h2><ol class="hs-steps"><li><h3>Start with college-transcript credit</h3><p>Check local or state-funded dual enrollment first. It is often free or close to it for eligible residents. If you need an online option, national early-college programs list rates from $33 per credit.</p></li><li><h3>Compare credit recommendations and exams</h3><p>Sophia, Study.com and StraighterLine offer courses with ACE credit recommendations. CLEP and AP exams can lead to credit based on scores. Check which courses and scores your target school applies to your degree.</p></li><li><h3>Transfer into your degree</h3><p>Apply to an on-campus or online program with a generous transfer policy. The school decides admission and which credits apply.</p></li></ol></section>';
 
@@ -136,7 +158,7 @@ export function renderHighSchoolGuide(data) {
 
   const final = '<section class="site-container final-cta"><div><p class="ds-step-kicker">Your next step</p><h2>Build a high school plan around your target school.</h2><p>See which courses could count, what they cost and how many semesters they could replace.</p></div><div>'+cta+'<p>No account needed to explore.</p></div></section>';
 
-  return hero + steps + example + programsSection + homeschoolProgramsSection(programs, data.reviewedOn) + ace + links + final;
+  return hero + collegeCreditOnlySection(programs) + steps + example + programsSection + homeschoolProgramsSection(programs, data.reviewedOn) + ace + links + final;
 }
 
 export function highSchoolGuideSchema(data, origin) {
