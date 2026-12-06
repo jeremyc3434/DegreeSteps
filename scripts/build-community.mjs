@@ -199,7 +199,7 @@ await writeFile(resolve(cloudflareOutput,'runtime/staging.mjs'),(await readFile(
 await cp(resolve(root,'dist'),resolve(cloudflareOutput,'public'),{recursive:true});
 const module=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
 assert.equal(typeof module.default?.fetch,'function');
-for (const path of ['/','/portal.html','/account.html','/degree-audit.html','/template-import.html','/resources/','/blog/','/sitemap.xml','/robots.txt','/community.html','/school.html','/request-plan.html','/admin.html','/coverage.html','/data/school-insights.json','/data/community-templates.json','/data/curriculum-registry.json']) {
+for (const path of ['/','/portal.html','/account.html','/saved.html','/degree-audit.html','/template-import.html','/resources/','/blog/','/sitemap.xml','/robots.txt','/community.html','/school.html','/request-plan.html','/admin.html','/coverage.html','/data/school-insights.json','/data/community-templates.json','/data/curriculum-registry.json']) {
   const response=await module.default.fetch(new Request('https://degreepath.test'+path),{},{});assert.equal(response.status,200,path);
 }
 const authStatus=await module.default.fetch(new Request('https://degreepath.test/api/auth/status'),{},{});assert.equal(authStatus.status,200);assert.equal((await authStatus.json()).configured,false);

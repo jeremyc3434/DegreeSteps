@@ -1,7 +1,8 @@
-import { handlePortalPostgres, planPaceError } from './portal-postgres.mjs';
+import { handlePortalPostgres, planPaceError, protectSavedGuideOwner, savedGuideItemInput, savedGuideItemLimits } from './portal-postgres.mjs';
 /** Private degree-plan API. The Worker supplies verified identity, never a request body. */
 const portalApi = (() => {
   const PREFIX='/api/portal', MAX_PLANS=10, MAX_STATE_BYTES=524288, MAX_REQUEST_BYTES=MAX_STATE_BYTES+4096;
+  const savedLimits=savedGuideItemLimits();
   const LIMITS={save:60,profile:20,delete:40}, WINDOW=60*60*1000;
   const ID=/^[A-Za-z0-9][A-Za-z0-9_-]{7,119}$/;
   class ApiError extends Error {constructor(status,message,code){super(message);this.status=status;this.code=code;}}
@@ -40,13 +41,14 @@ const portalApi = (() => {
     const site=request.headers.get('sec-fetch-site');
     if(site&&!['same-origin','none'].includes(site))fail(403,'Cross-origin writes are not allowed.');
   }
-  async function payload(request) {
+  async function payload(request,limit=MAX_REQUEST_BYTES) {
     if((request.headers.get('content-type')||'').split(';')[0].trim().toLowerCase()!=='application/json')fail(415,'Send application/json.');
+    const sizeMessage=limit===MAX_REQUEST_BYTES?'Request is too large. Keep each saved plan under 512 KB.':'This saved item is too large.';
     const declared=request.headers.get('content-length');
-    if(declared&&Number(declared)>MAX_REQUEST_BYTES)fail(413,'Request is too large. Keep each saved plan under 512 KB.');
+    if(declared&&Number(declared)>limit)fail(413,sizeMessage);
     const reader=request.body?.getReader();if(!reader)fail(400,'Send a JSON request body.');
     const decoder=new TextDecoder();let body='',bytes=0;
-    while(true){const chunk=await reader.read();if(chunk.done)break;bytes+=chunk.value.byteLength;if(bytes>MAX_REQUEST_BYTES){await reader.cancel();fail(413,'Request is too large. Keep each saved plan under 512 KB.');}body+=decoder.decode(chunk.value,{stream:true});}
+    while(true){const chunk=await reader.read();if(chunk.done)break;bytes+=chunk.value.byteLength;if(bytes>limit){await reader.cancel();fail(413,sizeMessage);}body+=decoder.decode(chunk.value,{stream:true});}
     body+=decoder.decode();
     try{return object(JSON.parse(body));}catch(error){if(error instanceof ApiError)throw error;fail(400,'Invalid JSON.');}
   }
@@ -95,17 +97,63 @@ const portalApi = (() => {
     const row=await first(db,'SELECT * FROM portal_plans WHERE id=? AND user_id=?',id,user.id);
     if(!row)fail(404,'Saved plan not found.');return row;
   }
+  const savedFields='href,title,note,revision,created_at AS createdAt,updated_at AS updatedAt';
+  const findSavedItem=(db,user,href)=>first(db,`SELECT ${savedFields} FROM portal_saved_items WHERE user_id=? AND href=?`,user.id,href);
+  const missingSavedItem=()=>fail(404,'Saved item not found.','saved_item_not_found');
+  function changedSavedItem(){fail(409,'This saved item changed. Reload it before trying again.','revision_conflict');}
+  async function savedItems(method,db,user,body){
+    if(method==='GET'){
+      const rows=await all(db,`SELECT ${savedFields} FROM portal_saved_items WHERE user_id=? ORDER BY updated_at DESC,href LIMIT ?`,user.id,savedLimits.count);
+      return json({items:rows});
+    }
+    if(method==='POST'){
+      const {href,title,note,revision}=savedGuideItemInput(body,fail);
+      const existing=await findSavedItem(db,user,href);
+      if(revision===undefined&&existing)return json({item:existing});
+      if(revision!==undefined&&(!existing||existing.revision!==revision)){
+        if(!existing)missingSavedItem();
+        changedSavedItem();
+      }
+      await rate(db,user,'save');
+      const stamp=Date.now();
+      if(revision===undefined){
+        const inserted=await first(db,`INSERT INTO portal_saved_items (user_id,href,title,note,revision,created_at,updated_at)
+          SELECT ?,?,?,?,1,?,? WHERE (SELECT count(*) FROM portal_saved_items WHERE user_id=?)<?
+          ON CONFLICT(user_id,href) DO NOTHING RETURNING ${savedFields}`,user.id,href,title,note??'',stamp,stamp,user.id,savedLimits.count);
+        const item=inserted??await findSavedItem(db,user,href);
+        if(!item)fail(409,'You have 100 saved items. Remove one before saving another.','saved_item_limit');
+        return json({item});
+      }
+      const item=await first(db,`UPDATE portal_saved_items SET title=?,note=COALESCE(?,note),revision=revision+1,updated_at=?
+        WHERE user_id=? AND href=? AND revision=? RETURNING ${savedFields}`,title,note??null,stamp,user.id,href,revision);
+      if(!item)changedSavedItem();
+      return json({item});
+    }
+    if(method==='DELETE'){
+      const {href,revision}=savedGuideItemInput(body,fail,true);
+      const existing=await findSavedItem(db,user,href);
+      if(!existing)missingSavedItem();
+      if(existing.revision!==revision)changedSavedItem();
+      await rate(db,user,'delete');
+      const result=await run(db,'DELETE FROM portal_saved_items WHERE user_id=? AND href=? AND revision=?',user.id,href,revision);
+      if(!changes(result))changedSavedItem();
+      return json({deleted:true});
+    }
+    fail(405,'Method not allowed.');
+  }
   async function handle(request,env) {
     const url=new URL(request.url),path=url.pathname.slice(PREFIX.length),method=request.method;
     const user=identity(request,env);
     if(method==='GET'&&path==='/session'&&!user)return json({user:null,limits:limits(),authConfigured:env.PORTAL_AUTH_CONFIGURED===true,provider:'email-google'});
     if(!user)fail(401,'Sign in to open your private portal.');
+    if(path==='/saved-items')protectSavedGuideOwner(request,user,fail);
     if(!env.DB)fail(503,'Private account storage is not configured.');
     if(!['GET','POST','PATCH','PUT','DELETE'].includes(method))fail(405,'Method not allowed.');
     if(method!=='GET')protectWrite(request);
-    const body=method==='GET'?null:await payload(request);
+    const body=method==='GET'?null:await payload(request,path==='/saved-items'?savedLimits.requestBytes:undefined);
     const account=await profile(env.DB,user);
     if(path==='/session'&&method==='GET')return json({user:account,limits:limits(),authConfigured:env.PORTAL_AUTH_CONFIGURED===true,provider:'email-google'});
+    if(path==='/saved-items')return savedItems(method,env.DB,user,body);
     if(path==='/profile') {
       if(method==='GET')return json({user:account});
       if(method==='PATCH'){

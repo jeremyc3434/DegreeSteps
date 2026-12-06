@@ -17,9 +17,44 @@ export function planPaceError(pace){
   if(updatedAt!==null&&(!Number.isSafeInteger(updatedAt)||updatedAt<0))return 'The pace update time is invalid.';
   return null;
 }
+
+export function savedGuideItemLimits(){return{count:100,requestBytes:32768};}
+const SAVED_GUIDE_HREF=/^\/(?:high-school|homeschool)\/(?:[a-z0-9-]+\/)*(?:\?[A-Za-z0-9_-]+=[A-Za-z0-9_-]+(?:&[A-Za-z0-9_-]+=[A-Za-z0-9_-]+)*)?#[A-Za-z0-9_-]+$/;
+const isSavedGuideHref=href=>typeof href==='string'&&href.length<=500&&!/\s/.test(href)&&SAVED_GUIDE_HREF.test(href);
+const isSavedGuideRevision=revision=>Number.isInteger(revision)&&revision>0&&revision<=2147483647;
+const isSavedGuideTitle=title=>typeof title==='string'&&title.trim().length>0&&Array.from(title).length<=180&&!/[\p{Cc}\p{Cs}]/u.test(title);
+const isSavedGuideNote=note=>typeof note==='string'&&Array.from(note).length<=1500&&!/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f\p{Cs}]/u.test(note);
+
+export function protectSavedGuideOwner(request,user,fail){
+  const expected=request.headers.get('X-Portal-Owner');
+  if(expected!==null&&expected!==user.id)fail(409,'Your portal changed. Reopen Saved and try again.','account_changed');
+}
+
+export function savedGuideItemInput(body, fail, removing=false){
+  const keys=removing?['href','revision']:['href','title','note','revision'];
+  if(Object.keys(body).some(key=>!keys.includes(key)))fail(400,'Payload contains unsupported fields.');
+  if(!isSavedGuideHref(body.href))fail(400,'Choose a valid guide section to save.');
+  const revision=body.revision;
+  if((removing||revision!==undefined)&&!isSavedGuideRevision(revision))fail(400,'Include the current saved-item revision.');
+  if(removing)return{href:body.href,revision};
+  if(!isSavedGuideTitle(body.title))fail(400,'Use a title of 1–180 characters.');
+  if(body.note!==undefined&&!isSavedGuideNote(body.note))fail(400,'Use a note of up to 1,500 characters.');
+  return{href:body.href,title:body.title.trim(),note:body.note?.trim(),revision};
+}
+
+function savedGuideItemFromStorage(item, fail){
+  if(!isSavedGuideHref(item?.href)||!isSavedGuideTitle(item.title)||!isSavedGuideNote(item.note)||!isSavedGuideRevision(item.revision)||
+    !Number.isSafeInteger(item.createdAt)||!Number.isSafeInteger(item.updatedAt)){
+    fail(503,'Private storage returned an invalid saved item.','storage_unavailable');
+  }
+  const {href,title,note,revision,createdAt,updatedAt}=item;
+  return{href,title,note,revision,createdAt,updatedAt};
+}
+
 /** Supabase Postgres private storage. Requests retain the verified user's JWT and RLS. */
 const portalPostgresApi=(()=>{
   const PREFIX='/api/portal',MAX_PLANS=10,MAX_STATE_BYTES=524288,MAX_REQUEST_BYTES=528384,MAX_RESPONSE_BYTES=1048576;
+  const savedLimits=savedGuideItemLimits();
   const UUID=/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i,ID=/^[A-Za-z0-9][A-Za-z0-9_-]{7,119}$/;
   class ApiError extends Error{constructor(status,message,code){super(message);this.status=status;this.code=code;}}
   const fail=(status,message,code)=>{throw new ApiError(status,message,code);};
@@ -36,7 +71,7 @@ const portalPostgresApi=(()=>{
     const decoder=new TextDecoder('utf-8',{fatal:true});let bytes=0,body='';
     try{while(true){const part=await reader.read();if(part.done)break;bytes+=part.value.byteLength;if(bytes>limit){await reader.cancel();fail(requestBody?413:503,requestBody?'Request is too large. Keep each saved plan under 512 KB.':'Private storage returned an oversized response.');}body+=decoder.decode(part.value,{stream:true});}body+=decoder.decode();return JSON.parse(body);}catch(error){if(error instanceof ApiError)throw error;fail(requestBody?400:503,requestBody?'Invalid JSON.':'Private storage returned an invalid response.');}
   }
-  async function payload(request){if((request.headers.get('Content-Type')||'').split(';')[0].trim().toLowerCase()!=='application/json')fail(415,'Send application/json.');return object(await boundedJSON(request,MAX_REQUEST_BYTES,true));}
+  async function payload(request,limit=MAX_REQUEST_BYTES){if((request.headers.get('Content-Type')||'').split(';')[0].trim().toLowerCase()!=='application/json')fail(415,'Send application/json.');return object(await boundedJSON(request,limit,true));}
   function validateState(value){
     object(value,'Plan state');if(value.version!==3||!value.profile||typeof value.profile!=='object'||Array.isArray(value.profile)||!Array.isArray(value.learning))fail(400,'Use a current DegreeSteps draft with a profile and original learning records.');
     if(value.learning.length>2000)fail(400,'A saved plan can include at most 2,000 learning records.');const paceError=planPaceError(value.pace);if(paceError)fail(400,paceError);let nodes=0;
@@ -64,6 +99,9 @@ const portalPostgresApi=(()=>{
   function storageError(status,data){
     const code=typeof data?.message==='string'?data.message:'';
     const messages={revision_conflict:[409,'This account copy changed on another device. Reload it before saving or deleting.'],migration_source_changed:[409,'The older account copy changed. Review the latest migration details before trying again.'],plan_limit:[409,'You have 10 saved plans. Remove a plan before saving another.'],plan_not_found:[404,'Saved plan not found.'],consent_required:[400,'Confirm that you want to save this private draft to your account.'],confirmation_required:[400,'Type DELETE MY PORTAL DATA to delete your private portal records.'],write_limit:[429,'Too many account changes. Try again after the hourly limit resets.'],owner_mismatch:[403,'This sign-in session does not own the requested account.'],sign_in_required:[401,'Sign in to open your private portal.'],invalid_migration:[400,'Review the older account copies before migrating.'],invalid_page:[400,'Choose a valid saved-plan page.']};
+    if(code==='saved_item_limit')fail(409,'You have 100 saved items. Remove one before saving another.',code);
+    if(code==='saved_item_not_found')fail(404,'Saved item not found.',code);
+    if(code==='invalid_saved_item')fail(400,'Choose a valid guide section and note to save.',code);
     if(messages[code])fail(messages[code][0],messages[code][1],code);
     if(status===401)fail(401,'Your sign-in session has expired. Sign in again.','sign_in_required');
     if(status===403)fail(403,'This sign-in session cannot open the requested account.','owner_mismatch');
@@ -127,12 +165,35 @@ const portalPostgresApi=(()=>{
     ]:[];
     try{await env.DB.batch([...cleanup,statement(env.DB,'DELETE FROM portal_plans WHERE user_id=?',user.id),statement(env.DB,'DELETE FROM portal_rate_limits WHERE user_id=?',user.id),statement(env.DB,'DELETE FROM portal_profiles WHERE id=?',user.id)]);}catch{fail(503,'Older copies and college-sharing permissions could not be removed. Try again to finish deleting your portal data.','deletion_incomplete');}
   }
+  async function savedItems(request,env,config,user,body){
+    if(request.method==='GET'){
+      const result=await rpc(env,config,user,'degreesteps_saved_items_list');
+      if(!Array.isArray(result?.items)||result.items.length>savedLimits.count)fail(503,'Private storage returned an invalid saved list.','storage_unavailable');
+      return json({items:result.items.map(item=>savedGuideItemFromStorage(item,fail))});
+    }
+    if(request.method==='POST'){
+      const {href,title,note,revision}=savedGuideItemInput(body,fail);
+      const result=await rpc(env,config,user,'degreesteps_saved_item_save',{p_href:href,p_title:title,p_note:note??null,p_revision:revision??null});
+      if(result?.item?.href!==href)fail(503,'Private storage returned an invalid saved item.','storage_unavailable');
+      return json({item:savedGuideItemFromStorage(result.item,fail)});
+    }
+    if(request.method==='DELETE'){
+      const {href,revision}=savedGuideItemInput(body,fail,true);
+      const result=await rpc(env,config,user,'degreesteps_saved_item_delete',{p_href:href,p_revision:revision});
+      if(result?.deleted!==true)fail(503,'Private storage did not confirm the removal.','storage_unavailable');
+      return json({deleted:true});
+    }
+    fail(405,'Method not allowed.');
+  }
   async function handle(request,env){
     const url=new URL(request.url),path=url.pathname.slice(PREFIX.length),method=request.method,user=actor(env),limits={maxPlans:MAX_PLANS,maxStateBytes:MAX_STATE_BYTES};
     if(method==='GET'&&path==='/session'&&!user)return json({user:null,limits,authConfigured:env.PORTAL_AUTH_CONFIGURED===true,provider:'email-google',storageBackend:'supabase'});
-    if(!user)fail(401,'Sign in to open your private portal.');const config=configuration(env,user);
-    if(!['GET','POST','PATCH','PUT','DELETE'].includes(method))fail(405,'Method not allowed.');let body=null;if(method!=='GET'){protectWrite(request);body=await payload(request);}
+    if(!user)fail(401,'Sign in to open your private portal.');
+    if(path==='/saved-items')protectSavedGuideOwner(request,user,fail);
+    const config=configuration(env,user);
+    if(!['GET','POST','PATCH','PUT','DELETE'].includes(method))fail(405,'Method not allowed.');let body=null;if(method!=='GET'){protectWrite(request);body=await payload(request,path==='/saved-items'?savedLimits.requestBytes:undefined);}
     if(path==='/session'&&method==='GET')return json({user:await account(env,config,user),limits,authConfigured:env.PORTAL_AUTH_CONFIGURED===true,provider:'email-google',storageBackend:'supabase'});
+    if(path==='/saved-items')return savedItems(request,env,config,user,body);
     if(path==='/migration'||path==='/migration/backup')return migration(request,env,config,user,path,body);
     if(path==='/profile'){
       if(method==='GET')return json({user:await account(env,config,user)});

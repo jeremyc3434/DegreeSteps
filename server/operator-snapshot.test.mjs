@@ -29,7 +29,7 @@ function seedTemplate(DB,{id='tpl-'+('1'.repeat(32)),artifact=JSON.stringify({ti
 
 test('fixed registry exactly covers every migration-owned table and column type',t=>{
   const f=fixture(t),expected=Object.values(schema).map(table=>{const value=getTableConfig(table);return{name:value.name,columns:value.columns.map(column=>({name:column.name,type:column.getSQLType()}))};}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0);
-  assert.equal(expected.length,68);assert.deepEqual(D1_SNAPSHOT_TABLES,expected);
+  assert.equal(expected.length,69);assert.deepEqual(D1_SNAPSHOT_TABLES,expected);
   const actual=f.DB.sqlite.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name NOT GLOB 'sqlite_*' ORDER BY name").all().map(row=>row.name);assert.deepEqual(actual,expected.map(table=>table.name));
   for(const table of expected)assert.deepEqual(f.DB.sqlite.prepare('PRAGMA table_info("'+table.name+'")').all().map(column=>({name:column.name,type:column.type.toLowerCase()})),table.columns);
   assert.deepEqual(D1_SNAPSHOT_SCHEMA.map(row=>({...row})),f.DB.sqlite.prepare("SELECT type,name,tbl_name,sql FROM sqlite_master ORDER BY type,name").all().filter(row=>actual.includes(row.tbl_name)&&['table','index','trigger'].includes(row.type)).map(row=>({...row})));
@@ -54,7 +54,7 @@ test('one atomic read batch preserves complete large text, nulls, exact int64 va
   f.DB.sqlite.prepare("INSERT INTO ai_service_connections(id,ciphertext,iv,revision,verified_at,updated_by,created_at,updated_at) VALUES ('anthropic',?, ?,1,1,'synthetic-user',1,2)").run('ciphertext-fixture-'.repeat(4),'a'.repeat(24));
   const before=f.DB.sqlite.prepare('SELECT total_changes() AS n').get().n,result=await call(f.env);assert.equal(result.status,200,JSON.stringify(result.data));
   assert.equal(f.DB.batches,READS);assert.equal(f.DB.prepared.length,PREPARED);assert(f.DB.prepared.every(sql=>sql.length<100000),'D1 statement text remains under its documented bound: '+f.DB.prepared.map(sql=>sql.length).join(','));assert(f.DB.prepared.every(sql=>!(/\bUNION\b/i.test(sql))),'Avoid Cloudflare compound-SELECT limits rather than relying on local SQLite limits');assert.equal(f.DB.sqlite.prepare('SELECT total_changes() AS n').get().n,before);
-  assert.equal(result.data.format,'degreesteps-d1-snapshot');assert.equal(result.data.version,1);assert.equal(result.data.integerEncoding,'decimal-string');assert.equal(result.data.tables.length,68);assert.equal(result.data.sourceOrigin,origin);assert(!Number.isNaN(Date.parse(result.data.createdAt)));
+  assert.equal(result.data.format,'degreesteps-d1-snapshot');assert.equal(result.data.version,1);assert.equal(result.data.integerEncoding,'decimal-string');assert.equal(result.data.tables.length,69);assert.equal(result.data.sourceOrigin,origin);assert(!Number.isNaN(Date.parse(result.data.createdAt)));
   const templates=result.data.tables.find(table=>table.name==='degree_templates');assert.equal(templates.rows[0].artifact_json,large);assert.equal(templates.rows[0].source_url,null);
   assert.equal(result.data.tables.find(table=>table.name==='community_users').rows[0].created_at,'9223372036854775807');assert.equal(result.data.tables.find(table=>table.name==='ai_service_connections').rows[0].ciphertext,'ciphertext-fixture-'.repeat(4));
   assert(result.data.schema.some(row=>row.type==='index'&&row.sql===null));assert(!result.data.schema.some(row=>row.tbl_name==='sqlite_sequence'));
@@ -156,7 +156,7 @@ test('schema mismatch exposes bounded operator-only DDL metadata without any sto
 
 test('the exact managed Sites migration table is internal while other unknown tables still fail closed',async t=>{
   const f=fixture(t);f.DB.sqlite.exec('CREATE TABLE __appgarden_migrations(id text PRIMARY KEY,metadata text)');f.DB.sqlite.prepare('INSERT INTO __appgarden_migrations(id,metadata) VALUES (?,?)').run('synthetic-platform-migration','INTERNAL PLATFORM METADATA');
-  const result=await call(f.env);assert.equal(result.status,200);assert.equal(result.data.tables.length,68);assert.equal(result.data.schema.length,242);assert(!result.data.tables.some(table=>table.name==='__appgarden_migrations'));assert(!result.data.schema.some(row=>row.name==='__appgarden_migrations'));assert(!JSON.stringify(result.data).includes('INTERNAL PLATFORM METADATA'));
+  const result=await call(f.env);assert.equal(result.status,200);assert.equal(result.data.tables.length,69);assert.equal(result.data.schema.length,245);assert(!result.data.tables.some(table=>table.name==='__appgarden_migrations'));assert(!result.data.schema.some(row=>row.name==='__appgarden_migrations'));assert(!JSON.stringify(result.data).includes('INTERNAL PLATFORM METADATA'));
   f.DB.sqlite.exec('CREATE TABLE __appgarden_other_records(id text)');const unknown=await call(f.env);assert.equal(unknown.status,503);assert.equal(unknown.data.code,'snapshot_schema_mismatch');
 });
 
@@ -187,7 +187,7 @@ test('authorized D1 failure diagnostics expose fixed categories without raw SQL,
 });
 
 test('the fixed registry is paged so every statement keeps D1 statement headroom as tables are added',async t=>{
-  assert(OPERATOR_SNAPSHOT_LAYOUT.pages>=2,'68 tables need more than one page');assert.equal(OPERATOR_SNAPSHOT_LAYOUT.statements,2*OPERATOR_SNAPSHOT_LAYOUT.pages+1);assert(OPERATOR_SNAPSHOT_LAYOUT.maxStatementBytes<=80000,'statement bytes '+OPERATOR_SNAPSHOT_LAYOUT.maxStatementBytes);
+  assert(OPERATOR_SNAPSHOT_LAYOUT.pages>=2,'69 tables need more than one page');assert.equal(OPERATOR_SNAPSHOT_LAYOUT.statements,2*OPERATOR_SNAPSHOT_LAYOUT.pages+1);assert(OPERATOR_SNAPSHOT_LAYOUT.maxStatementBytes<=80000,'statement bytes '+OPERATOR_SNAPSHOT_LAYOUT.maxStatementBytes);
   const f=fixture(t);seedUser(f.DB);f.DB.sqlite.prepare("INSERT INTO learning_subscriptions(user_id,customer_id,subscription_id,price_id,status,livemode,current_period_end,access_until,cancel_at_period_end,created_at,updated_at) VALUES ('sb-synthetic','cus_synthetic1','sub_synthetic1','price_synthetic1','active',0,2000,2000,0,1,2)").run();
   const result=await call(f.env);assert.equal(result.status,200,JSON.stringify(result.data));assert.equal(f.DB.batches,2);
   assert(f.DB.prepared.every(sql=>Buffer.byteLength(sql)<=80000));

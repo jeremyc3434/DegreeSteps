@@ -15,6 +15,7 @@
     if (!/^\/api\/(?:portal|auth)\/[A-Za-z0-9_/?=&.-]+$/.test(path)) throw new Error('Choose a valid account action.');
     const method = options.method || 'GET', headers = {'Accept':'application/json'};
     if (method !== 'GET') {headers['Content-Type'] = 'application/json'; headers['X-Portal-Request'] = '1';}
+    if (path === '/api/portal/saved-items' && options.expectedOwnerId) headers['X-Portal-Owner'] = options.expectedOwnerId;
     const response = await root.fetch(path, {method, credentials:'same-origin', cache:'no-store', redirect:'error', headers, ...(method !== 'GET' ? {body:JSON.stringify(options.body || {})} : {})});
     let body; try {body = await response.json();} catch {body = {};}
     if (!response.ok) {

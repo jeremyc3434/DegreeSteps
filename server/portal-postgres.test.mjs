@@ -15,7 +15,7 @@ class LocalD1{
 const clone=value=>JSON.parse(JSON.stringify(value));
 function state(overrides={}){return{version:3,profile:{school:'Example University',degree:'B.S. Business',priority:'speed'},learning:[{id:'original-course',provider:'College',code:'MAT100',credits:3,status:'earned',evaluations:[{programId:'business',requirementId:'math',status:'confirmed'}]}],scenarios:{business:{optionSelections:{math:'outside-math'}}},sheet:{notes:{business:{math:'Private advising note; retain all punctuation.\nSecond line.'}}},journey:{view:'home',planReviewed:false},...overrides};}
 function fixture(t,overrides={}){
-  const DB=new LocalD1();t.after(()=>DB.sqlite.close());const calls=[],profiles=new Map(),plans=new Map(),markers=new Map();let counter=1000,failure=null;
+  const DB=new LocalD1();t.after(()=>DB.sqlite.close());const calls=[],profiles=new Map(),plans=new Map(),markers=new Map(),savedItems=new Map();let counter=1000,failure=null;
   const key=(owner,id)=>owner+':'+id;
   const meta=item=>{const{state,...rest}=item;return clone(rest);};
   const list=(owner,p={})=>[...plans.entries()].filter(([key])=>key.startsWith(owner+':')).map(([,item])=>item).filter(item=>p.p_before_updated_at===null||p.p_before_updated_at===undefined||item.updatedAt<p.p_before_updated_at||item.updatedAt===p.p_before_updated_at&&item.id<p.p_before_id).sort((a,b)=>b.updatedAt-a.updatedAt||b.id.localeCompare(a.id)).slice(0,p.p_limit||10).map(meta);
@@ -30,6 +30,23 @@ function fixture(t,overrides={}){
       const profile=()=>{if(!profiles.has(owner))profiles.set(owner,{id:'sb-'+owner,alias:'Student',createdAt:++counter,updatedAt:counter});return profiles.get(owner);};
       if(name==='degreesteps_profile_get')result=profile();
       else if(name==='degreesteps_profile_update'){result=profile();result.alias=body.p_alias;result.updatedAt=++counter;}
+      else if(name==='degreesteps_saved_items_list')result={items:[...savedItems].filter(([id])=>id.startsWith(owner+':')).map(([,item])=>item)};
+      else if(name==='degreesteps_saved_item_save'){
+        const id=key(owner,body.p_href),prior=savedItems.get(id);
+        if(body.p_revision===null&&prior)result={item:prior};
+        else if(body.p_revision!==null&&!prior)result=fail('saved_item_not_found',404);
+        else if(prior&&body.p_revision!==prior.revision)result=fail('revision_conflict');
+        else{
+          const stamp=++counter;
+          const item={href:body.p_href,title:body.p_title,note:body.p_note??prior?.note??'',revision:(prior?.revision??0)+1,createdAt:prior?.createdAt??stamp,updatedAt:stamp};
+          savedItems.set(id,item);result={item};
+        }
+      }else if(name==='degreesteps_saved_item_delete'){
+        const id=key(owner,body.p_href),prior=savedItems.get(id);
+        if(!prior)result=fail('saved_item_not_found',404);
+        else if(body.p_revision!==prior.revision)result=fail('revision_conflict');
+        else{savedItems.delete(id);result={deleted:true};}
+      }
       else if(name==='degreesteps_plan_list')result=list(owner,body);
       else if(name==='degreesteps_plan_get')result=plans.get(key(owner,body.p_id))||fail('plan_not_found',404);
       else if(name==='degreesteps_plan_save'){
@@ -49,7 +66,7 @@ function fixture(t,overrides={}){
           for(const item of body.p_items){const existing=staged.get(key(owner,item.id));if(existing&&(existing.revision!==item.revision||existing.title!==item.title||JSON.stringify(existing.state)!==JSON.stringify(item.state))){result=fail('revision_conflict');break;}if(!existing){if([...staged.keys()].filter(k=>k.startsWith(owner+':')).length>=10){result=fail('plan_limit');break;}staged.set(key(owner,item.id),clone(item));imported++;}}
           if(!result){plans.clear();for(const[k,v]of staged)plans.set(k,v);const current=profile();if(current.alias==='Student')current.alias=body.p_alias;markers.set(owner,{manifest:body.p_manifest,alias:body.p_alias,revisions:body.p_items.map(({id,revision})=>({id,revision})),migratedAt:++counter});result={alreadyMigrated:false,imported,manifest:body.p_manifest,items:list(owner)};}
         }
-      }else if(name==='degreesteps_portal_delete'){for(const k of [...plans.keys()])if(k.startsWith(owner+':'))plans.delete(k);profiles.delete(owner);markers.delete(owner);result={deleted:true,scope:'portal'};}
+      }else if(name==='degreesteps_portal_delete'){for(const collection of [plans,savedItems])for(const k of [...collection.keys()])if(k.startsWith(owner+':'))collection.delete(k);profiles.delete(owner);markers.delete(owner);result={deleted:true,scope:'portal'};}
       else result=fail('Unexpected RPC',503);
     }
     if(result?.error)return new Response(JSON.stringify({code:'PT'+result.status,message:result.error}),{status:result.status,headers:{'Content-Type':'application/json'}});
@@ -71,6 +88,67 @@ function fixture(t,overrides={}){
 }
 
 test('Postgres selection keeps anonymous sessions read-only and never trusts native headers',async t=>{const f=fixture(t);const result=await f.call('/session',{owner:null,headers:{'oai-authenticated-user-id':'sb-'+alice}});assert.equal(result.body.user,null);assert.equal(result.body.storageBackend,'supabase');assert.equal(f.calls.length,0);assert.equal(f.DB.writes.length,0);assert.equal((await f.call('/plans',{owner:null})).status,401);});
+test('saved guide notes use the verified owner in the Postgres RPC and preserve private notes on retries',async t=>{
+  const f=fixture(t),path='/saved-items';
+  const href='/high-school/homeschool-dual-enrollment/application-checklist/?program=columbus-state&term=fall-2027#ohio';
+  const title='Ohio · Fall 2027',note='Check the transcript instructions.\nThen ask a counselor.';
+  const post=(body,options)=>f.call(path,{method:'POST',body,...options});
+  assert.equal((await f.call(path,{owner:null})).status,401);
+  assert.equal((await post({href,title,note,p_actor_id:bob})).status,400);
+  assert.equal((await post({href,title,note},{headers:{Origin:'https://another.example'}})).status,403);
+  assert.equal(f.calls.length,0);
+  const saved=await post({href,title,note});
+  assert.equal(saved.status,200);
+  assert.equal(saved.headers.get('Cache-Control'),'private, no-store');
+  assert.equal(saved.body.item.note,note);
+  assert.equal(f.calls[0].name,'degreesteps_saved_item_save');
+  assert.deepEqual(f.calls[0].body,{p_actor_id:alice,p_href:href,p_title:title,p_note:note,p_revision:null});
+  assert.equal(f.calls[0].headers.Authorization,'Bearer token-alice');
+  assert.deepEqual((await post({href,title})).body.item,saved.body.item);
+  assert.deepEqual((await f.call(path,{owner:bob})).body.items,[]);
+  assert.equal((await f.call(path,{owner:bob,token:'token-alice'})).status,403);
+  assert.equal((await post({href,title,revision:1},{owner:bob})).status,404);
+  const requestsBeforeMismatch=f.calls.length;
+  for(const method of ['GET','POST','DELETE']){
+    const body=method==='GET'?undefined:method==='POST'?{href,title,note}:{href,revision:1};
+    const mismatch=await f.call(path,{method,owner:bob,body,headers:{'X-Portal-Owner':'sb-'+alice}});
+    assert.equal(mismatch.status,409);
+    assert.equal(mismatch.body.code,'account_changed');
+  }
+  assert.equal(f.calls.length,requestsBeforeMismatch);
+  assert.deepEqual((await f.call(path,{headers:{'X-Portal-Owner':'sb-'+alice}})).body.items,[saved.body.item]);
+  const edited=await post({href,title,revision:1,note:'Updated note'});
+  assert.equal(edited.body.item.revision,2);
+  assert.equal((await f.call(path,{method:'DELETE',body:{href,revision:1}})).body.code,'revision_conflict');
+  assert.deepEqual((await f.call(path)).body.items,[edited.body.item]);
+  assert.deepEqual((await f.call(path,{method:'DELETE',body:{href,revision:2}})).body,{deleted:true});
+  assert.deepEqual((await f.call(path)).body.items,[]);
+  assert.equal(f.DB.writes.length,0);
+});
+test('saved-item responses reject unsafe returned links and mismatched item references',async t=>{
+  const href='/homeschool/#application-checklist',title='Checklist';
+  const item={href:'/homeschool/#different-checklist',title,note:'An unrelated account response',revision:1,createdAt:1,updatedAt:1};
+  const f=fixture(t,{PORTAL_DATA_FETCH:async url=>Response.json(url.endsWith('_list')?{items:[{...item,href:'https://other.example/#lesson'}]}:{item})});
+  for(const result of [await f.call('/saved-items'),await f.call('/saved-items',{method:'POST',body:{href,title}})]){
+    assert.equal(result.status,503);
+    assert.equal(result.body.code,'storage_unavailable');
+    assert(!JSON.stringify(result.body).includes(item.note));
+  }
+});
+test('deleting portal data clears the owner’s saved notes in Postgres and legacy D1',async t=>{
+  const f=fixture(t),href='/homeschool/#application-checklist',title='Checklist';
+  const insert=f.DB.sqlite.prepare('INSERT INTO portal_saved_items (user_id,href,title,note,created_at,updated_at) VALUES (?,?,?,?,1,1)');
+  for(const owner of [alice,bob]){
+    f.legacy(owner,{items:[]});
+    insert.run('sb-'+owner,href,title,'Legacy note');
+    assert.equal((await f.call('/saved-items',{method:'POST',owner,body:{href,title,note:'Portal note'}})).status,200);
+  }
+  const result=await f.call('/profile',{method:'DELETE',body:{confirmation:'DELETE MY PORTAL DATA'}});
+  assert.equal(result.status,200);
+  assert.deepEqual((await f.call('/saved-items')).body.items,[]);
+  assert.equal((await f.call('/saved-items',{owner:bob})).body.items.length,1);
+  assert.deepEqual(f.DB.sqlite.prepare('SELECT user_id FROM portal_saved_items').all().map(row=>row.user_id),['sb-'+bob]);
+});
 test('verified user JWT and publishable key reach owner-binding RPCs without leaking to responses',async t=>{const f=fixture(t);const result=await f.call('/session');assert.equal(result.body.user.id,'sb-'+alice);assert.equal(result.body.user.email,undefined);assert.equal(f.calls[0].url.origin,pgOrigin);assert.equal(f.calls[0].headers.Authorization,'Bearer token-alice');assert.equal(f.calls[0].headers.apikey,'sb_publishable_fixture_only');assert.equal(f.calls[0].body.p_actor_id,alice);assert(!JSON.stringify(result.body).includes('token-alice'));assert.equal(result.headers.get('Cache-Control'),'private, no-store');assert.equal(result.headers.get('Access-Control-Allow-Origin'),null);});
 test('profile reads write one compatibility stub and never expose private Postgres aliases to D1',async t=>{const f=fixture(t);await f.call('/session');await f.call('/session');await f.call('/profile');assert.equal(f.DB.writes.filter(sql=>sql.startsWith('INSERT INTO portal_profiles')).length,1);const result=await f.call('/profile',{method:'PATCH',body:{alias:'Private account nickname'}});assert.equal(result.body.user.alias,'Private account nickname');assert.equal(f.DB.sqlite.prepare('SELECT alias FROM portal_profiles WHERE id=?').get('sb-'+alice).alias,'Student');});
 test('private provider names accompany Postgres profiles without rewriting either storage alias or public identities',async t=>{

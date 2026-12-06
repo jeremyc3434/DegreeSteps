@@ -20,6 +20,21 @@ export const portalPlans = sqliteTable('portal_plans', {
   check('portal_plan_revision_positive',sql`${t.revision} > 0`)
 ]);
 
+export const portalSavedItems = sqliteTable('portal_saved_items', {
+  userId:text('user_id').notNull().references(()=>portalProfiles.id,{onDelete:'cascade'}),
+  href:text('href').notNull(), title:text('title').notNull(), note:text('note').notNull().default(''),
+  revision:integer('revision').notNull().default(1),
+  createdAt:integer('created_at').notNull(), updatedAt:integer('updated_at').notNull()
+}, t => [
+  primaryKey({columns:[t.userId,t.href]}),
+  index('portal_saved_items_owner').on(t.userId,t.updatedAt,t.href),
+  check('portal_saved_item_href',sql`length(${t.href}) BETWEEN 1 AND 500 AND (${t.href} GLOB '/high-school/*#?*' OR ${t.href} GLOB '/homeschool/*#?*') AND ${t.href} NOT GLOB '*[^A-Za-z0-9/?#=&_-]*'`),
+  check('portal_saved_item_title',sql`length(trim(${t.title})) BETWEEN 1 AND 180 AND instr(${t.title},char(0))=0`),
+  check('portal_saved_item_note',sql`length(${t.note}) <= 1500 AND instr(${t.note},char(0))=0`),
+  check('portal_saved_item_revision',sql`${t.revision} BETWEEN 1 AND 2147483647`),
+  check('portal_saved_item_timestamps',sql`${t.createdAt} >= 0 AND ${t.updatedAt} >= 0`)
+]);
+
 export const portalRateLimits = sqliteTable('portal_rate_limits', {
   userId:text('user_id').notNull().references(()=>portalProfiles.id,{onDelete:'cascade'}),
   action:text('action').notNull(), windowStart:integer('window_start').notNull(), count:integer('count').notNull()

@@ -45,9 +45,13 @@ function renderDate({label, when, date, detail, sources}) {
         </div>`;
 }
 
-function renderTerm(term, programId) {
-  return `<section class="hs-application-term" data-hs-application-term="${term.id}" aria-labelledby="${programId}-${term.id}">
-        <h4 id="${programId}-${term.id}">${escape(term.label)}</h4>
+function renderTerm(term, program, state, anchor) {
+  const id = `${anchor}-${term.id}`;
+  const query = new URLSearchParams({state: state.state.toLowerCase(), program: program.id, term: term.id});
+  const href = `${homeschoolApplicationChecklistPage.path}?${query}#${id}`;
+  const title = `${program.name} · ${state.name} · ${term.label}`;
+  return `<section class="hs-application-term" id="${id}" data-hs-application-term="${term.id}" data-guide-save-title="${escape(title)}" data-guide-save-href="${escape(href)}" aria-labelledby="${id}-title">
+        <h4 id="${id}-title">${escape(term.label)}</h4>
         <p>${escape(term.availability)}</p>
         <dl>${term.dates.map(renderDate).join('\n        ')}</dl>
       </section>`;
@@ -55,16 +59,16 @@ function renderTerm(term, programId) {
 
 function renderProgram(program, state) {
   assert(/^[a-z0-9-]+$/.test(program.id) && program.terms.length && program.steps.length,
-    'Missing application steps or terms for ' + state);
+    'Missing application steps or terms for ' + state.state);
   assert(program.terms.every(term => /^[a-z0-9-]+$/.test(term.id) && term.dates.length) &&
     new Set(program.terms.map(term => term.id)).size === program.terms.length &&
     program.terms.some(term => term.id === program.defaultTerm), 'Invalid application checklist terms for ' + program.id);
   verifyDate(program.reviewedOn);
-  const anchor = state.toLowerCase() + '-' + program.id;
+  const anchor = state.state.toLowerCase() + '-' + program.id;
   return `<article class="hs-application-program" data-hs-application-program="${program.id}" data-default-term="${program.defaultTerm}" aria-labelledby="${anchor}">
       <h3 id="${anchor}">${escape(program.name)}</h3>
       <p>${escape(program.details)}</p>
-      ${program.terms.map(term => renderTerm(term, anchor)).join('\n      ')}
+      ${program.terms.map(term => renderTerm(term, program, state, anchor)).join('\n      ')}
       <section class="hs-application-steps" aria-labelledby="${anchor}-steps">
         <h4 id="${anchor}-steps">What to submit first</h4>
         <ol>${program.steps.map(step => `
@@ -117,7 +121,7 @@ ${states.map(({state, name, slug, programs}) => `
   <section class="site-container hs-section" id="${slug}" data-hs-application-state="${state}" aria-labelledby="hs-application-${slug}">
     <h2 id="hs-application-${slug}">${escape(name)} application checklist</h2>
     <p class="hs-application-state-links"><a href="${homeschoolPath}${slug}/">Read the ${escape(name)} homeschool guide</a><a href="#hs-application-state" data-hs-application-change hidden>Change state or term</a></p>
-    ${programs.map(program => renderProgram(program, state)).join('\n    ')}
+    ${programs.map(program => renderProgram(program, {state, name})).join('\n    ')}
   </section>`).join('')}
 </div>
 <section class="site-container hs-section" aria-labelledby="hs-application-next">

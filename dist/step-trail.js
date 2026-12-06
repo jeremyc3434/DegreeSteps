@@ -6,8 +6,11 @@
   // The homepage runs its own step journey; long filterable lists use their own sticky toolbar instead.
   if (!main || document.querySelector('[data-home-steps], [data-no-step-trail]')) return;
 
-  const SKIP = 'nav, aside, footer, dialog, details:not([open]), [hidden], [data-trail-skip]';
-  const headings = [...main.querySelectorAll('h2')].filter(h => !h.closest(SKIP) && h.getClientRects().length);
+  const SKIP = 'nav, aside, footer, dialog, details:not([open]), [data-trail-skip]';
+  const canSave = Boolean(window.DegreeGuideSave && main.querySelector('[data-guide-save-title]'));
+  const isVisible = node => !node.closest('[hidden]') && node.getClientRects().length;
+  const headings = [...main.querySelectorAll('h2')].filter(h => !h.closest(SKIP) &&
+    (isVisible(h) || (canSave && h.closest('[data-hs-application-state]'))));
   if (headings.length < 3) return;
 
   const labelOf = (h, last) => {
@@ -63,48 +66,57 @@
   const header = document.querySelector('body > header');
   if (header) header.after(bar); else document.body.prepend(bar);
   document.body.classList.add('has-step-trail');
+  window.DegreeGuideSave?.attach(bar);
 
   function offset() { return bar.offsetHeight + 24; }
 
-  let current = -1, frame = null;
+  let frame = null, lastVisible = '', lastActive = -2;
   function update() {
     frame = null;
     const line = Math.min(window.innerHeight * 0.35, 320);
-    let active = -1;
-    // Sections hidden by a page filter (e.g. a course search) are skipped.
-    steps.forEach((step, index) => { if (step.heading.getClientRects().length && step.heading.getBoundingClientRect().top <= line) active = index; });
-    // The closing step becomes current once the page bottom is reached, even when it is short.
-    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) active = total - 1;
-    bar.classList.toggle('is-visible', active >= 0 || bar.contains(document.activeElement));
-    if (active < 0) { count.textContent = '1 of ' + total; label.textContent = steps[0].label; }
-
+    const visible = steps.filter(step => isVisible(step.heading));
+    const active = (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4)
+      ? visible.length - 1
+      : visible.findLastIndex(step => step.heading.getBoundingClientRect().top <= line);
+    const pastHeader = header && header.getBoundingClientRect().bottom <= 0;
+    bar.classList.toggle('is-visible', active >= 0 || (canSave && pastHeader) || bar.contains(document.activeElement));
     // Fill: whole steps reached plus the fraction of the way through the current section.
     let progress = 0;
     if (active >= 0) {
-      const start = steps[active].heading.getBoundingClientRect().top;
-      const next = steps[active + 1] ? steps[active + 1].heading.getBoundingClientRect().top : start + 1;
-      const within = active === total - 1 ? 1 : Math.min(1, Math.max(0, (line - start) / Math.max(1, next - start)));
-      progress = (active + within) / total;
+      const start = visible[active].heading.getBoundingClientRect().top;
+      const next = visible[active + 1] ? visible[active + 1].heading.getBoundingClientRect().top : start + 1;
+      const within = active === visible.length - 1 ? 1 : Math.min(1, Math.max(0, (line - start) / Math.max(1, next - start)));
+      progress = (active + within) / visible.length;
     }
     fill.style.transform = 'scaleX(' + progress.toFixed(4) + ')';
 
-    if (active === current) return;
-    current = active;
-    items.forEach((item, index) => {
-      item.classList.toggle('is-done', index < active);
-      item.classList.toggle('is-current', index === active);
-      const link = item.firstChild;
-      if (index === active) link.setAttribute('aria-current', 'step'); else link.removeAttribute('aria-current');
-    });
-    if (active >= 0) {
-      count.textContent = (active + 1) + ' of ' + total;
-      label.textContent = steps[active].label;
+    const visibleKey = visible.map(step => step.heading.id).join(' ');
+    if (visibleKey === lastVisible && active === lastActive) return;
+    lastVisible = visibleKey;
+    lastActive = active;
+    if (visible.length) {
+      count.textContent = (Math.max(active, 0) + 1) + ' of ' + visible.length;
+      label.textContent = visible[Math.max(active, 0)].label;
+      bar.style.setProperty('--steps', String(visible.length));
     }
+    items.forEach((item, index) => {
+      const visibleIndex = visible.indexOf(steps[index]);
+      const isCurrent = visibleIndex >= 0 && visibleIndex === active;
+      item.hidden = visibleIndex < 0;
+      item.classList.toggle('is-done', visibleIndex >= 0 && visibleIndex < active);
+      item.classList.toggle('is-current', isCurrent);
+      const link = item.firstChild;
+      if (isCurrent) link.setAttribute('aria-current', 'step'); else link.removeAttribute('aria-current');
+      if (visibleIndex >= 0) {
+        link.setAttribute('aria-label', 'Section ' + (visibleIndex + 1) + ' of ' + visible.length + ': ' + steps[index].label);
+        link.querySelector('.step-trail-dot').textContent = pad(visibleIndex + 1);
+      }
+    });
   }
   const schedule = () => { if (frame === null) frame = window.requestAnimationFrame(update); };
   // Keyboard: arrow keys, Home and End move between steps (one Tab stop still reaches each).
   list.addEventListener('keydown', event => {
-    const links = items.map(item => item.firstChild), at = links.indexOf(document.activeElement);
+    const links = items.filter(item => !item.hidden).map(item => item.firstChild), at = links.indexOf(document.activeElement);
     if (at < 0) return;
     const next = { ArrowRight: at + 1, ArrowDown: at + 1, ArrowLeft: at - 1, ArrowUp: at - 1, Home: 0, End: links.length - 1 }[event.key];
     if (next === undefined) return;
@@ -118,5 +130,6 @@
   bar.addEventListener('focusout', schedule);
   window.addEventListener('scroll', schedule, { passive: true });
   window.addEventListener('resize', schedule);
+  if (canSave) main.addEventListener('change', schedule);
   update();
 })();
