@@ -199,3 +199,25 @@ test('editorial pages contain substantial readable guidance, sources, related re
     assert(!/application\/ld\+json[^>]*>[\s\S]*?"aggregateRating"/.test(page.html));
   }
 });
+
+test('the career library makes each degree subject and the professional pathways crawlable', async () => {
+  const {subjects} = JSON.parse(await readFile(resolve(dist,'data/plan-library-index.json'),'utf8'));
+  const pageAt = path => pages.find(({url}) => url.pathname === path)?.html;
+  const hub = pageAt('/careers/');
+  assert(hub, 'The career hub belongs in the sitemap');
+  for (const entry of ['/', '/resources/', '/degree-plans/']) {
+    assert(pageAt(entry).includes('href="/careers/"'), entry + ' links to the career hub');
+  }
+  for (const id of [...Object.keys(subjects), 'professional-pathways']) {
+    const path = '/careers/' + id + '/';
+    const html = pageAt(path);
+    assert(html && hub.includes('href="' + path + '"'), path + ' is linked and indexable');
+    assert.match(html, /id="sources"/);
+    assert.match(html, /article-comparison--stacked/);
+    if (id !== 'professional-pathways') {
+      assert.match(html, /May 2025/);
+      assert.match(html, /2025–35/);
+      assert.match(html, /bls\.gov\/emp\/tables\/occupational-projections-and-characteristics\.htm/);
+    }
+  }
+});
