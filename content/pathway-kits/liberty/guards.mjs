@@ -9,6 +9,13 @@ const list=v=>Array.isArray(v)?v:[];
 const sum=rows=>rows.reduce((n,r)=>n+r.credits,0);
 const outside=r=>list(r.options).filter(o=>o.provider!=='University');
 const ELECTIVE_BLOCK='Proposed use in this published elective block. The receiving course must meet its department and level restrictions and must not also count elsewhere in this degree; confirm your catalog and allocation.';
+const associateWithUNIV104=new Set([
+  'curriculum-liberty-business-aa-online-univ104',
+  'curriculum-liberty-apologetics-aa-online-univ104',
+  'curriculum-liberty-religion-aa-online-univ104',
+  'curriculum-liberty-criminal-justice-aa-online-univ104',
+  'curriculum-liberty-psychology-aa-online-univ104'
+]);
 
 /** Every model is a balanced semester ledger for the 2026–27 catalog with unique requirement ids. */
 function semesterLedgers(doc){
@@ -17,14 +24,27 @@ function semesterLedgers(doc){
     assert.equal(m.catalogYear,'2026-2027',`${m.title}: a reviewed 2026–27 catalog is required`);
     assert.equal(sum(m.requirements),m.totalCredits,`${m.title}: requirements total ${sum(m.requirements)}, not the published ${m.totalCredits}`);
     assert.equal(new Set(m.requirements.map(r=>r.id)).size,m.requirements.length,`${m.title}: requirement ids must be unique`);
-    assert.equal(m.totalCredits,m.level==='associate'?60:120,`${m.title}: Liberty ${m.level} degrees publish ${m.level==='associate'?60:120} credits`);
+    const degreeMinimum=m.level==='associate'?60:120;
+    if(associateWithUNIV104.has(m.id)){
+      assert.equal(m.level,'associate');
+      assert.equal(m.format,'Online');
+      assert.equal(m.minimumDegreeCredits,degreeMinimum);
+      assert.deepEqual(m.publishedCreditRange,[60,63]);
+      const univ104=m.requirements.find(row=>row.id==='univ-104');
+      assert.ok(univ104?.code==='UNIV 104'&&univ104.credits===3&&outside(univ104).length===0,
+        `${m.title}: the reviewed 63-credit schedule must include three UNIV 104 credits at Liberty`);
+      assert.equal(m.totalCredits,degreeMinimum+univ104.credits);
+    }else{
+      assert.equal(m.totalCredits,degreeMinimum,`${m.title}: Liberty ${m.level} degrees publish ${degreeMinimum} credits`);
+    }
   }
 }
-/** Residency and transfer ceilings follow the program total: 25% at Liberty, 75% from outside, 25% of the major. */
+/** Residency and transfer ceilings use the published degree minimum for reviewed UNIV 104 schedules. */
 function residencyFromProgramTotal(doc){
   for(const m of doc.models){
-    assert.equal(m.institutionMinCredits,m.totalCredits*0.25,`${m.title}: 25% of the degree must be earned at Liberty`);
-    assert.equal(m.externalMaxCredits,m.totalCredits*0.75,`${m.title}: outside credit is capped at 75% of the degree`);
+    const residencyBasis=associateWithUNIV104.has(m.id)?m.minimumDegreeCredits:m.totalCredits;
+    assert.equal(m.institutionMinCredits,residencyBasis*0.25,`${m.title}: 25% of the degree must be earned at Liberty`);
+    assert.equal(m.externalMaxCredits,residencyBasis*0.75,`${m.title}: outside credit is capped at 75% of the degree`);
     assert.equal(m.majorInstitutionFraction,0.25,`${m.title}: 25% of the major must be earned at Liberty`);
     assert.equal(m.majorResidencyBasisCredits,sum(m.requirements.filter(r=>r.category==='major')),`${m.title}: the major residency basis is the major's own credits`);
     if(m.level==='bachelor')assert.equal(m.upperMinCredits,30,`${m.title}: bachelor degrees need 30 upper-level credits`);

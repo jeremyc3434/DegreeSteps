@@ -1,7 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFile} from 'node:fs/promises';
-import {resolve} from 'node:path';
+import {mkdir,mkdtemp,readFile,rm,writeFile} from 'node:fs/promises';
+import {join,resolve} from 'node:path';
+import {tmpdir} from 'node:os';
+import {runBatch} from './pathway-factory/batch.mjs';
+import {sha256} from './pathway-factory/lib.mjs';
 import {buildExpansionQueue} from './build-plan-expansion-queue.mjs';
 import {buildCohortPlan,cohortScope,formatCohortSummary,readCohortInputs} from './pathway-factory/cohort.mjs';
 
@@ -120,4 +123,50 @@ test('actual snapshot dry run preserves released plans and every selected candid
   }
   assert.match(formatCohortSummary(report),new RegExp(report.summary.currentReady+' current ready plans unchanged.*'+report.summary.plannedCandidates+' planned candidates.*not academically verified.*0 automatic approvals'));
   assert.deepEqual(await Promise.all(paths.map(path=>readFile(path,'utf8'))),before);
+});
+
+test('bounded batch reads prioritize shared dependency evidence and report captures without draft components', async () => {
+  const base = await mkdtemp(join(tmpdir(), 'degreesteps-retained-'));
+  try {
+    await mkdir(join(base, 'content/source-captures'), {recursive: true});
+    async function retain(url, text) {
+      const hash = sha256(text);
+      const capture = 'content/source-captures/' + hash.slice(0, 16) + '.txt';
+      await writeFile(join(base, capture), text);
+      await writeFile(join(base, capture.replace(/\.txt$/, '.json')), JSON.stringify({
+        url, sha256: hash, status: 200, fetchedAt: asOf + 'T00:00:00Z'
+      }));
+      return {url, capture, sha256: hash, kind: 'university'};
+    }
+    const unrelated = await retain('https://synthetic.invalid/a', 'Single-program source.');
+    const shared = await retain('https://synthetic.invalid/z', 'Shared source without extractable claims.');
+    const models = [
+      model('a', ['X'], {sources: [unrelated, shared]}),
+      model('b', ['X'], {sources: [shared]})
+    ];
+    const sourceWorkGroups = [
+      {id: 'shared', url: shared.url, modelIds: ['a', 'b']},
+      {id: 'uncaptured', url: unrelated.url, modelIds: ['a']},
+      {id: 'unlocated', url: null, modelIds: ['b']}
+    ];
+    const plan = {
+      revision: 'test-batch',
+      schoolBatches: [],
+      cohort: {selectedModelIds: ['a', 'b'], dependencies: [], sourceWorkGroups}
+    };
+    const result = await runBatch({
+      base, asOf, retainedLimit: 1,
+      dependencies: {inputs: {models}, buildBatchPlan: async () => plan}
+    });
+    const report = JSON.parse(await readFile(join(base, result.outputDir, 'review-tasks.json'), 'utf8'));
+    assert.deepEqual(report.sourceWorkCoverage.map(group => [group.verifiedCaptureAvailable, group.retainedDraftAvailable]),
+      [[true, false], [false, false], [false, false]]);
+    assert.equal(result.summary.deferredRetainedSources, 1);
+    assert.equal(result.summary.sourceGroupsWithCaptureButNoDraft, 1);
+    assert.equal(result.summary.sourceGroupsWithoutLocatedSource, 1);
+    assert.equal(result.summary.sourceGroupsNeedingCapture, 1);
+    assert.equal(result.summary.automaticApprovals, 0);
+  } finally {
+    await rm(base, {recursive: true, force: true});
+  }
 });

@@ -18,7 +18,9 @@ export const slug=value=>String(value||'').toLowerCase().normalize('NFKD').repla
 // source spells its title differently. Keep exact academic titles outside this map.
 const publishedTransferSlugs=Object.freeze({
  'sophia|soph0022':'soph-0022-u-s-history-i',
- 'sophia|soph0025':'soph-0025-u-s-history-ii'
+ 'sophia|soph0025':'soph-0025-u-s-history-ii',
+ 'study-com|sdcm0067':'sdcm-0067-intro-to-criminal-justice',
+ 'study-com|sdcm0177':'sdcm-0177-research-methods-in-criminal-justice'
 });
 /** The page path for an outside course (shared with plan pages so they can link to it). */
 export const transferPath=(provider,code,title)=>{

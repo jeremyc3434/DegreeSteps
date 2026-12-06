@@ -57,11 +57,20 @@ test('compile(kit) reproduces every Liberty registry model exactly: 13 models, f
   assert.equal(result.status,0,result.stderr||result.stdout);
 });
 
-test('the Liberty kit verifies, passes its guards and publishes its legacy and new cognate documents exactly',async()=>{
+test('the Liberty kit verifies, passes its guards and publishes its reviewed documents exactly',async()=>{
   const result=await verifyKit(kit,{asOf:currentDataAsOf});
   assert.deepEqual(result.errors,[]);
   assert.equal(await runGuards(kit,doc),guards.length);assert.ok(guards.length>=10);
-  assert.deepEqual(documents.map(d=>d.path),[...files.map(name=>'content/curricula/'+name+'.json'),...cognateDocuments,'content/curricula/liberty-pathway-kit.json']);
+  assert.deepEqual(documents.map(d=>d.path),[
+    'content/curricula/liberty-psychology-aa-univ104.json',
+    'content/curricula/liberty-business-aa-univ104.json',
+    'content/curricula/liberty-criminal-justice-aa-univ104.json',
+    'content/curricula/liberty-apologetics-aa-univ104.json',
+    'content/curricula/liberty-religion-aa-univ104.json',
+    ...files.map(name=>'content/curricula/'+name+'.json'),
+    ...cognateDocuments,
+    'content/curricula/liberty-pathway-kit.json'
+  ]);
   for(const {path,doc:published}of documents){
     assert.equal(published.compiledBy,'pathway-factory',path);
     assert.equal(published.sources,undefined,'each model carries exactly its own sources: '+path);

@@ -8,11 +8,13 @@
   "programOrder": [
     "psychology-bs-online",
     "psychology-aa-online",
+    "psychology-aa-online-univ104",
     "accounting-bs-online",
     "accounting-bs-residential",
     "psychology-addictions-online",
     "computer-science-general-residential",
     "business-aa-online",
+    "business-aa-online-univ104",
     "human-services-bs-online",
     "interdisciplinary-aa-online",
     "business-bs-online",
@@ -20,8 +22,11 @@
     "healthcare-administration-bs-online",
     "psychology-bs-residential",
     "religion-aa-online",
+    "religion-aa-online-univ104",
     "apologetics-aa-online",
+    "apologetics-aa-online-univ104",
     "criminal-justice-aa-online",
+    "criminal-justice-aa-online-univ104",
     "accounting-aa-online",
     "psychology-criminal-psychology-online",
     "psychology-developmental-psychology-online",
@@ -39,6 +44,116 @@
     "compiledBy": "pathway-factory",
     "compact": true,
     "documents": [
+      {
+        "path": "content/curricula/liberty-psychology-aa-univ104.json",
+        "programs": [
+          "psychology-aa-online-univ104"
+        ],
+        "checkedOn": "2026-12-06",
+        "sources": false,
+        "routes": [
+          {
+            "id": "liberty-catalog-c8df4d8834411386-online-univ104",
+            "parentId": "liberty-catalog-c8df4d8834411386",
+            "school": "Liberty University",
+            "title": "Psychology (A.A.) — Online",
+            "level": "associate",
+            "modalities": [
+              "online"
+            ],
+            "url": "https://catalog.liberty.edu/undergraduate/colleges-schools/behavioral-sciences/psychology-major-aa/psychology-online/",
+            "summary": "Reviewed 63-credit course sequence including UNIV 104 for Liberty’s published 60-credit Psychology A.A. graduation minimum."
+          }
+        ]
+      },
+      {
+        "path": "content/curricula/liberty-business-aa-univ104.json",
+        "programs": [
+          "business-aa-online-univ104"
+        ],
+        "checkedOn": "2026-12-06",
+        "sources": false,
+        "routes": [
+          {
+            "id": "liberty-catalog-6652cf88788c7cbb-online-univ104",
+            "parentId": "liberty-catalog-6652cf88788c7cbb",
+            "school": "Liberty University",
+            "title": "Business (A.A.) — Online",
+            "level": "associate",
+            "modalities": [
+              "online"
+            ],
+            "url": "https://catalog.liberty.edu/undergraduate/colleges-schools/business/business-major-aa/business-aa-online/",
+            "summary": "Reviewed 63-credit Business A.A. course sequence including UNIV 104 and a documented Brightpoint BUS 240 transfer route for BUSI 301."
+          }
+        ]
+      },
+      {
+        "path": "content/curricula/liberty-criminal-justice-aa-univ104.json",
+        "programs": [
+          "criminal-justice-aa-online-univ104"
+        ],
+        "checkedOn": "2026-12-06",
+        "sources": false,
+        "routes": [
+          {
+            "id": "liberty-catalog-f6de078c6efda116-online-univ104",
+            "parentId": "liberty-catalog-f6de078c6efda116",
+            "school": "Liberty University",
+            "title": "Criminal Justice (A.A.) — Online",
+            "level": "associate",
+            "modalities": [
+              "online"
+            ],
+            "url": "https://catalog.liberty.edu/undergraduate/colleges-schools/helms-government/criminal-justice-major-aa/criminal-justice-aa-online/",
+            "summary": "Reviewed 63-credit Criminal Justice A.A. schedule including UNIV 104 and a documented Brightpoint ADJ 140 transfer route for CJUS 320."
+          }
+        ]
+      },
+      {
+        "path": "content/curricula/liberty-apologetics-aa-univ104.json",
+        "programs": [
+          "apologetics-aa-online-univ104"
+        ],
+        "checkedOn": "2026-12-06",
+        "sources": false,
+        "routes": [
+          {
+            "id": "liberty-catalog-09af568a433b790e-online-univ104",
+            "parentId": "liberty-catalog-09af568a433b790e",
+            "school": "Liberty University",
+            "title": "Apologetics (A.A.) — Online",
+            "level": "associate",
+            "modalities": [
+              "online"
+            ],
+            "url": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/apologetics-major-aa/apologetics-aa/",
+            "summary": "Reviewed 63-credit online schedule including UNIV 104 and three documented Community Christian College course matches."
+          }
+        ]
+      },
+      {
+        "path": "content/curricula/liberty-religion-aa-univ104.json",
+        "programs": [
+          "religion-aa-online-univ104"
+        ],
+        "checkedOn": "2026-12-06",
+        "sources": false,
+        "routes": [
+          {
+            "id": "liberty-catalog-048aa55ff75b7f01-online-univ104",
+            "parentId": "liberty-catalog-048aa55ff75b7f01",
+            "school": "Liberty University",
+            "title": "Religion (A.A.) — Online",
+            "level": "associate",
+            "modalities": [
+              "online"
+            ],
+            "url": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/religion-major-aa/religion-online/",
+            "summary": "Reviewed 63-credit online schedule including UNIV 104 and three documented Community Christian College course matches."
+          }
+        ]
+      },
       {
         "path": "content/curricula/liberty.json",
         "programs": [
@@ -905,6 +1020,10 @@
     {"id":"provider-study-psychology306-current-web-2026-11-24","kind":"provider","title":"Study.com current Psychology 306 offering and course-specific syllabus","url":"https://study.com/academy/course/psychology-306-advanced-abnormal-psychology.html","roles":["provider-identity","current-offering","source-credit-quantity","assessment"],"checkedOn":"2026-11-24","rawBodyCaptured":false,"retrieval":"The active primary course page and course-specific syllabus were opened and read through the public web reader. College Saver Pro enrollment, exact ACE identity, original semester quantity/division and current assessment are explicit. No local origin-HTML capture or hash is claimed.","observed":{"aceId":"SDCM-0178","providerCourseCode":"Psychology 306","title":"Advanced Abnormal Psychology","offered":true,"sourceCredits":3,"sourceCreditSystem":"semester","sourceUpper":true,"minimumPassingScore":70,"requiredAssignments":2,"assignmentPoints":100,"chapterTestPoints":100,"finalExamPoints":100,"finalExamRequired":true,"chapterTestQuestions":15,"chapterTestMaximumAttempts":3,"chapterTestHighestAttemptCounts":true,"finalExamQuestions":50,"finalExamMaximumAttempts":3,"finalExamRetakeWaitDays":3,"chapterTestsOpenBook":true,"chapterTestsProctored":false,"finalExamOpenBook":true,"finalExamProctored":false,"individualComponentPassingFloorRequired":false}},
     {"id":"provider-study-psychology314-current-web-2026-11-24","kind":"provider","title":"Study.com current Psychology 314 offering and course-specific syllabus","url":"https://study.com/academy/course/psychology-314-psychology-of-learning.html","roles":["provider-identity","current-offering","source-credit-quantity","assessment"],"checkedOn":"2026-11-24","rawBodyCaptured":false,"retrieval":"The active primary course page and course-specific syllabus were opened and read through the public web reader. College Saver Pro enrollment, SDCM-0183, three upper-division semester hours and the current course-specific assessment are explicit. Its generic marketing final-exam sentence conflicts with the syllabus; the specific syllabus expressly says there is no final exam. No provider raw capture or hash is claimed.","observed":{"aceId":"SDCM-0183","providerCourseCode":"Psychology 314","title":"Psychology of Learning","offered":true,"sourceCredits":3,"sourceCreditSystem":"semester","sourceUpper":true,"requiredAssignments":3,"assignmentPoints":200,"chapterTestPoints":100,"finalExamRequired":false,"chapterTestMaximumAttempts":3,"chapterTestHighestAttemptCounts":true}},
     {"id":"liberty-undergraduate-catalog-policies-2026-12-01","title":"Liberty 2026–2027 Undergraduate Catalog (current revision): online and resident academic policies","url":"https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf#pages=29-56&columns=2","kind":"university","roles":["policy"],"checked":"2026-12-01","capture":"content/source-captures/bda2fa4ed237b6d8.txt","captureSha256":"bda2fa4ed237b6d8052e6e688acdcf4f35d969dc9d63d030673a64227bd3d26d","documentSha256":"b3859f81ae720d5ceee74e7b9e8b189c814a9de011f08e556ffd3b1e578f4aae","sourcePages":"29-56","scope":"Academic Information and Policies for the online program (pages 29–41) and the resident program (pages 42–56) in the current catalog build, re-checked 2026-12-01."},
-    {"id":"liberty-shared-source-4967f15363c2a2238775ff89","kind":"ace","title":"ACE Study.com Biology101 SDCM0001 version5","url":"https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=1646a087-bf1b-f111-8341-000d3a3063b4&oid=82099b28-9016-e811-810f-5065f38bf0e1&org=Study.com%2C+LLC","roles":["provider-identity"],"checkedOn":"2026-11-18","sourceHtmlSha256":"d58d4b507c58da80182624e74f3522d766bc4071761f36f204cc1bf397925a09","capturedAt":"2026-11-18T23:29:18.262343+00:00","retrieval":"Actual official ACE exhibit body: exact ACE ID, organization course ID, version, selected recommendation period, semester quantity, level and minimum score reviewed.","provider":"Study.com","courseCodes":["SDCM-0001"],"sourceContentHash":"sha256:d58d4b507c58da80182624e74f3522d766bc4071761f36f204cc1bf397925a09","sha256":"d58d4b507c58da80182624e74f3522d766bc4071761f36f204cc1bf397925a09","originalSourceId":"ace-study-biology101-v5-2026-11-18"}
+    {"id":"liberty-shared-source-4967f15363c2a2238775ff89","kind":"ace","title":"ACE Study.com Biology101 SDCM0001 version5","url":"https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=1646a087-bf1b-f111-8341-000d3a3063b4&oid=82099b28-9016-e811-810f-5065f38bf0e1&org=Study.com%2C+LLC","roles":["provider-identity"],"checkedOn":"2026-11-18","sourceHtmlSha256":"d58d4b507c58da80182624e74f3522d766bc4071761f36f204cc1bf397925a09","capturedAt":"2026-11-18T23:29:18.262343+00:00","retrieval":"Actual official ACE exhibit body: exact ACE ID, organization course ID, version, selected recommendation period, semester quantity, level and minimum score reviewed.","provider":"Study.com","courseCodes":["SDCM-0001"],"sourceContentHash":"sha256:d58d4b507c58da80182624e74f3522d766bc4071761f36f204cc1bf397925a09","sha256":"d58d4b507c58da80182624e74f3522d766bc4071761f36f204cc1bf397925a09","originalSourceId":"ace-study-biology101-v5-2026-11-18"},
+    {"id":"liberty-ccc-calculator-rel101-2026-12-06","kind":"university","roles":["receiving-map"],"url":"https://webapi.liberty.edu/transfer-credits/?institution=005781&term=NULL&state=CA&subject=REL101","title":"Liberty transfer calculator — Community Christian College REL 101","checkedOn":"2026-12-06","capture":"content/source-captures/4d641b3fd6a24b5f.txt","sha256":"4d641b3fd6a24b5f9e561ce0c287abbb4cb8fc9c19ea60a997eda808080a5d3d"},
+    {"id":"liberty-ccc-calculator-rel205-2026-12-06","kind":"university","roles":["receiving-map"],"url":"https://webapi.liberty.edu/transfer-credits/?institution=005781&term=NULL&state=CA&subject=REL205","title":"Liberty transfer calculator — Community Christian College REL 205","checkedOn":"2026-12-06","capture":"content/source-captures/8ab7ed13219789a1.txt","sha256":"8ab7ed13219789a1e60c574ea016101803dc274695b54ad083fe35e325d6beea"},
+    {"id":"liberty-ccc-calculator-rel217-2026-12-06","kind":"university","roles":["receiving-map"],"url":"https://webapi.liberty.edu/transfer-credits/?institution=005781&term=NULL&state=CA&subject=REL217","title":"Liberty transfer calculator — Community Christian College REL 217","checkedOn":"2026-12-06","capture":"content/source-captures/a15033fd000b1e99.txt","sha256":"a15033fd000b1e996c3c74d533068afae393f0d720a47ce88960efe8d8a46bd2"},
+    {"id":"liberty-ccc-online-receiving-guide-2024-09","kind":"university","roles":["receiving-map"],"url":"https://www.liberty.edu/registrar/wp-content/uploads/sites/119/Community-Christian-College-Sept-2024-Update.pdf#pages=1-2","title":"Liberty Community Christian College equivalency guide, September 2024","checkedOn":"2026-12-06","capture":"content/source-captures/5a18d8521d5c2414.txt","sha256":"5a18d8521d5c241469573e78a0dbaf632a0bdc3de9d40b35efad23791583a2d7","documentSha256":"67fcb96b0562d32375efa3394d824c6125991bfe0e690a376cf1c7925b255d02","guideUpdated":"2024-09"}
   ]
 }

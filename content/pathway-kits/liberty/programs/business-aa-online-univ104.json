@@ -1,0 +1,845 @@
+{
+  "kind": "pathway-kit-program",
+  "version": 1,
+  "slug": "business-aa-online-univ104",
+  "modelId": "curriculum-liberty-business-aa-online-univ104",
+  "routeIds": [
+    "liberty-catalog-6652cf88788c7cbb-online-univ104"
+  ],
+  "title": "Business (A.A.) — Online",
+  "level": "associate",
+  "catalog": "2026–2027",
+  "totalCredits": 63,
+  "modalities": [
+    "online"
+  ],
+  "review": {
+    "status": "reviewed",
+    "reviewer": "DegreeSteps",
+    "reviewedOn": "2026-12-06",
+    "source": "Exact 2026–2027 Liberty course sequence and VCCS receiving award."
+  },
+  "modelFields": {
+    "officialMappingCheckedOn": "2026-11-10",
+    "verifiedBasicsReview": {
+      "id": "strong-route-known-basics-2026-11-17",
+      "checkedOn": "2026-11-17",
+      "pricingScope": "standard-undergraduate",
+      "personalAwardsCreated": 0
+    },
+    "format": "Online",
+    "institutionMinCredits": 15,
+    "externalMaxCredits": 45,
+    "majorResidencyBasisCredits": 27,
+    "coverageLabel": "Reviewed 63-credit schedule for the published 60-credit degree minimum, including UNIV 104 at three credits.",
+    "rulesNotes": [
+      "This 63-credit schedule includes 36 unique general education credits, 6 major foundations credits, and 21 major course credits. Liberty publishes a 60-credit graduation minimum and a 60–63-credit course sequence.",
+      "BUSI 201 satisfies information literacy and is counted once. The schedule uses zero additional free electives, within the published range.",
+      "Keep UNIV 104 at three credits unless Liberty confirms your individual zero-credit eligibility.",
+      "Do not automatically remove RLGN 104 at 45 transfer credits or THEO 104 at 60 transfer credits. The source permits those waivers, but this ledger retains both courses until individual evaluation."
+    ],
+    "unresolved": [
+      {
+        "id": "liberty-written-transfer-evaluation",
+        "owner": "student",
+        "status": "personal-task",
+        "sourceIds": [
+          "liberty-undergraduate-catalog-policies-2026-12-01"
+        ],
+        "message": "Send Liberty your official transcripts for its written transfer evaluation. That evaluation confirms your catalog, how outside credit counts toward the rule that 25% of your major must be taken through Liberty, and course prerequisites."
+      },
+      {
+        "id": "liberty-per-course-evidence",
+        "status": "resolved",
+        "resolution": "per-course-evidence",
+        "sourceIds": [
+          "liberty-undergraduate-catalog-policies-2026-12-01"
+        ],
+        "message": "Each outside course in this plan carries its own published or conditional match. A Liberty degree requirement on its own is never treated as proof that a particular outside course transfers."
+      },
+      {
+        "id": "liberty-state-degree-completion-plan",
+        "owner": "student",
+        "status": "personal-task",
+        "sourceIds": [
+          "liberty-undergraduate-catalog-policies-2026-12-01"
+        ],
+        "message": "If your state has its own general-education rules for online students, check Liberty’s degree completion plan for your state, and compare this plan with your Degree Completion Plan (DCP) audit once you enroll."
+      },
+      {
+        "id": "liberty-future-course-request",
+        "kind": "school-preapproval",
+        "message": "Submit a Future Course Request to Liberty before you register for any outside course in this plan. Liberty’s catalog says: “Prior to registering for any course at another institution, students must submit a Future Course Request to guarantee transferability.”",
+        "owner": "student",
+        "status": "personal-task",
+        "sourceIds": [
+          "liberty-undergraduate-catalog-policies-2026-12-01"
+        ],
+        "quotes": [
+          {
+            "sourceId": "liberty-undergraduate-catalog-policies-2026-12-01",
+            "text": "Prior to registering for any course at another institution, students must submit a Future Course Request to guarantee transferability."
+          }
+        ]
+      },
+      {
+        "id": "liberty-business-aa-bus240-personal-enrollment",
+        "owner": "student",
+        "status": "personal-task",
+        "sourceIds": [
+          "liberty-vccs-bus240-award-20261206",
+          "liberty-registrar-vccs-20261206",
+          "brightpoint-bus240-online-20261206",
+          "brightpoint-transient-enrollment-20261206",
+          "brightpoint-tuition-20261206",
+          "liberty-business-aa-63-degree-20261206"
+        ],
+        "message": "Before enrolling in Brightpoint BUS 240, confirm online section availability, any local prerequisites, transient admission and your price. Obtain Liberty’s written approval for BUSI 301 in this degree, plan for at least a C and send the official Brightpoint transcript. If taking BUSI 301 at Liberty instead, confirm BUSI 105 and sophomore-standing eligibility first."
+      }
+    ],
+    "graduationRequirements": [
+      {
+        "id": "gpa",
+        "title": "Overall GPA",
+        "detail": "At least 2.0 overall GPA.",
+        "sourceIds": [
+          "liberty-business-aa-online-2026"
+        ]
+      },
+      {
+        "id": "degree-application",
+        "title": "Graduation application",
+        "detail": "Submit the degree completion application within the last semester of the anticipated graduation date.",
+        "sourceIds": [
+          "liberty-business-aa-online-2026"
+        ]
+      },
+      {
+        "id": "major-minimum-grade",
+        "title": "Major course grades",
+        "detail": "At least C in upper-level courses in the major.",
+        "sourceIds": [
+          "liberty-business-aa-online-2026"
+        ]
+      }
+    ],
+    "catalogParentId": "liberty-catalog-6652cf88788c7cbb",
+    "obligations": [
+      {
+        "title": "UNIV 104 coursework",
+        "notes": "Keep the three-credit course unless Liberty confirms a waiver for your catalog and degree.",
+        "sourceIds": [
+          "liberty-business-aa-63-degree-20261206",
+          "liberty-business-aa-63-univ104-offering-20261124"
+        ]
+      }
+    ],
+    "overlaps": [
+      {
+        "requirementId": "busi-201",
+        "alsoSatisfies": "Information Literacy Elective",
+        "creditsCountedOnce": 3
+      }
+    ],
+    "curriculumSections": [
+      {
+        "id": "general-education",
+        "title": "General education and foundational skills",
+        "requirementIds": [
+          "engl-101",
+          "coms-101",
+          "univ-104",
+          "math-121",
+          "rlgn-104",
+          "ethc-101",
+          "cstu-101",
+          "biol-102",
+          "soci-200",
+          "bibl-104",
+          "theo-104"
+        ],
+        "sourceId": "liberty-business-aa-63-degree-20261206",
+        "parentId": "general",
+        "sharedRequirementIds": [
+          "busi-201"
+        ]
+      },
+      {
+        "id": "major-foundations",
+        "parentId": "major",
+        "title": "Major foundational courses",
+        "requirementIds": [
+          "busi-201",
+          "busi-230"
+        ],
+        "sourceId": "liberty-business-aa-63-degree-20261206"
+      },
+      {
+        "id": "major-core",
+        "title": "Major courses",
+        "requirementIds": [
+          "acct-211",
+          "acct-212",
+          "busi-300",
+          "busi-301",
+          "busi-303",
+          "busi-310",
+          "econ-213"
+        ],
+        "sourceId": "liberty-business-aa-63-degree-20261206",
+        "parentId": "major"
+      }
+    ],
+    "gradePolicy": {
+      "minimumGrade": "C",
+      "scope": "upper-level-major",
+      "sourceIds": [
+        "liberty-business-aa-online-2026"
+      ],
+      "checked": "2026-11-10",
+      "detail": "At least C in upper-level courses in the major."
+    },
+    "pricing": {
+      "model": "threshold-credit",
+      "fullTimeRate": 410,
+      "partTimeRate": 475,
+      "fullTimeMin": 12,
+      "period": "semester",
+      "currency": "USD",
+      "catalogYear": "2026-2027",
+      "sourceUrl": "https://catalog.liberty.edu/undergraduate/admission/expenses-financial-policy-online-program/",
+      "sourceIds": [
+        "liberty-online-tuition-2026-2027-reviewed",
+        "liberty-tuition-fees-2026-2027-reviewed"
+      ],
+      "checkedOn": "2026-11-17",
+      "exclusions": [
+        "The full-time rate requires at least 12 semester credits; eight-week subterms are not separate billing semesters.",
+        "Program-specific, military and other eligibility-based rates are outside this standard-rate model.",
+        "Technology, completion and course-specific fees remain separate."
+      ]
+    },
+    "publishedFees": [
+      {
+        "id": "technology",
+        "label": "Online technology fee",
+        "amount": 349,
+        "currency": "USD",
+        "frequency": "semester",
+        "sourceIds": [
+          "liberty-online-tuition-2026-2027-reviewed",
+          "liberty-tuition-fees-2026-2027-reviewed"
+        ],
+        "eligibility": "Standard online fee; waived for actively serving military and their spouses under the published policy."
+      },
+      {
+        "id": "degree-completion",
+        "label": "Degree completion application fee",
+        "amount": 100,
+        "currency": "USD",
+        "frequency": "per-application",
+        "sourceIds": [
+          "liberty-online-tuition-2026-2027-reviewed"
+        ]
+      }
+    ],
+    "policyEvidence": {
+      "institutionMinCredits": {
+        "value": 15,
+        "creditSystem": "semester",
+        "sourceIds": [
+          "liberty-undergraduate-catalog-online-policy-2026-2027-reviewed-2026-11-18"
+        ],
+        "calculation": "25% of this published degree total must be completed at Liberty."
+      },
+      "externalMaxCredits": {
+        "value": 45,
+        "creditSystem": "semester",
+        "sourceIds": [
+          "liberty-undergraduate-catalog-online-policy-2026-2027-reviewed-2026-11-18"
+        ],
+        "calculation": "Published degree total less the 25% institutional minimum.",
+        "scope": "Overall outside-credit ceiling only. This does not establish a separate aggregate alternative-credit ceiling or a particular provider award."
+      },
+      "majorInstitutionFraction": {
+        "value": 0.25,
+        "sourceIds": [
+          "liberty-undergraduate-catalog-online-policy-2026-2027-reviewed-2026-11-18"
+        ],
+        "scope": "25% of the exact major/minor component, unless the degree completion plan specifies otherwise. The denominator remains degree-specific."
+      }
+    },
+    "sharedOnlinePolicyReview": {
+      "id": "liberty-shared-online-undergraduate-policy-2026-2027-reviewed-2026-11-18",
+      "checkedOn": "2026-11-18",
+      "sourceIds": [
+        "liberty-undergraduate-catalog-online-policy-2026-2027-reviewed-2026-11-18"
+      ],
+      "fields": [
+        "institutionMinCredits",
+        "externalMaxCredits",
+        "majorInstitutionFraction"
+      ],
+      "alternativeCreditCeilingEstablished": false,
+      "personalAwardsCreated": 0
+    },
+    "defaultProviders": [
+      "Sophia",
+      "Study.com",
+      "StraighterLine",
+      "CLEP",
+      "DSST",
+      "Brightpoint Community College"
+    ],
+    "cliMappingReview": {
+      "checkedOn": "2026-11-17",
+      "sourceSnapshot": "content/transfer-awards/snapshots/liberty-cli-calculator-2026-11-17.json",
+      "receivingAwardSource": "https://webapi.liberty.edu/transfer-credits/?institution=M12424&term=NULL&state=FL&subject=",
+      "scope": "Exact fixed receiving awards; undergraduate degree/format and eligible transcript-route conditions remain explicit."
+    },
+    "policyReview": [
+      {
+        "field": "alternativeMaxCredits",
+        "status": "not-applicable",
+        "reviewId": "liberty-shared-online-undergraduate-policy-2026-2027-reviewed-2026-11-18",
+        "sourceIds": [
+          "liberty-undergraduate-catalog-online-policy-2026-2027-reviewed-2026-11-18"
+        ],
+        "checkedOn": "2026-11-18",
+        "message": "The reviewed online undergraduate catalog publishes no separate aggregate alternative-credit ceiling. Its documented overall transfer and degree/major residency rules remain enforced. Each outside course still requires its own published receiving award and provider eligibility; no numeric alternative-credit allowance or student award is inferred."
+      }
+    ],
+    "sharedPolicyResolution": {
+      "id": "liberty-shared-online-undergraduate-policy-2026-2027-reviewed-2026-11-18",
+      "sourceContentHash": "sha256:a6a7a1146399add3e20dbf4a13a80d5c17dc409cc06cfc4a510ba0995c8f85de",
+      "catalogYear": "2026-2027",
+      "modality": "online",
+      "level": "associate",
+      "totalCredits": 60,
+      "degreeInstitutionCredits": 15,
+      "overallOutsideCeiling": 45,
+      "majorResidencyBasisCredits": 27,
+      "resolvedFields": [
+        "alternativeMaxCredits"
+      ],
+      "numericAlternativeCapInvented": false,
+      "personalAwardsCreated": 0
+    },
+    "evidenceCheckedOn": "2026-12-06",
+    "minimumDegreeCredits": 60,
+    "publishedCreditRange": [
+      60,
+      63
+    ]
+  },
+  "modelSourceIds": [
+    "liberty-online-approved-gened",
+    "liberty-residential-approved-gened",
+    "liberty-business-aa-online-2026",
+    "liberty-official-sophia-online-2026-07",
+    "liberty-official-study-com-online-2026-05",
+    "liberty-official-straighterline-online-2026-04",
+    "liberty-official-clep-online-2025-08",
+    "liberty-online-tuition-2026-2027-reviewed",
+    "liberty-tuition-fees-2026-2027-reviewed",
+    "liberty-clep-named-guide-2025-08-25-reviewed-2026-11-17",
+    "collegeboard-clep-humanities-identity-2026-11-17",
+    "ace-clep-0003-v5-identity-2026-11-17",
+    "liberty-undergraduate-catalog-online-policy-2026-2027-reviewed-2026-11-18",
+    "liberty-cli-calculator-current",
+    "cli-transcript-issuer-current",
+    "cli-original-bus-310-current",
+    "cli-original-ecn-301-current",
+    "liberty-dsst-linked-2023-online",
+    "liberty-dsst-2025-online",
+    "ace-dsst-dant-0018-v5",
+    "dsst-provider-dant-0018",
+    "liberty-cli-religion-calculator-2026-11-24",
+    "cli-religion-transcript-route-2026-11-24",
+    "cli-religion-admissions-2026-11-24",
+    "cli-religion-accreditation-2026-11-24",
+    "cli-religion-course-catalog-2026-11-24",
+    "cli-religion-the-101-2026-11-24",
+    "liberty-business-aa-63-degree-20261206",
+    "liberty-business-aa-63-univ104-offering-20261124",
+    "liberty-busi-catalog-prerequisite-20261206",
+    "liberty-vccs-bus240-award-20261206",
+    "liberty-registrar-vccs-20261206",
+    "brightpoint-bus240-online-20261206",
+    "brightpoint-transient-enrollment-20261206",
+    "brightpoint-tuition-20261206"
+  ],
+  "sources": [
+    {
+      "id": "liberty-business-aa-63-degree-20261206",
+      "title": "Liberty 2026–2027 online Business A.A. course sequence",
+      "url": "https://catalog.liberty.edu/undergraduate/colleges-schools/business/business-major-aa/business-aa-online/",
+      "kind": "university",
+      "roles": [
+        "curriculum",
+        "degree-placement"
+      ],
+      "checked": "2026-12-06",
+      "retrievedOn": "2026-12-06",
+      "capture": "content/source-captures/b8e0f9424016639a.txt",
+      "captureSha256": "b8e0f9424016639a0db647cbaed7de95ad1ee0450019d64dc2b91e59f1d36bed",
+      "sourceContentHash": "sha256:b8e0f9424016639a0db647cbaed7de95ad1ee0450019d64dc2b91e59f1d36bed",
+      "sourceHashBasis": "normalized-captured-text"
+    },
+    {
+      "id": "liberty-business-aa-63-univ104-offering-20261124",
+      "title": "Liberty undergraduate catalog: UNIV 104 course and delivery",
+      "url": "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf#pages=202,203,1155,1242,1256,1257,1258,1259,1260,1311,1338,1340&columns=2",
+      "kind": "university",
+      "roles": [
+        "course-description",
+        "offering"
+      ],
+      "checked": "2026-11-24",
+      "retrievedOn": "2026-11-24",
+      "capture": "content/source-captures/55c9e594bf42cc33.txt",
+      "captureSha256": "55c9e594bf42cc336b55aa783243639fc48328ae9cd143d281acc003e9406590",
+      "sourceContentHash": "sha256:55c9e594bf42cc336b55aa783243639fc48328ae9cd143d281acc003e9406590",
+      "sourceHashBasis": "normalized-captured-text"
+    },
+    {
+      "id": "liberty-busi-catalog-prerequisite-20261206",
+      "title": "Liberty undergraduate catalog: BUSI 105 and BUSI 301",
+      "url": "https://catalog.liberty.edu/undergraduate/courses/busi/",
+      "kind": "university",
+      "roles": [
+        "course-description",
+        "prerequisites",
+        "offering"
+      ],
+      "checked": "2026-12-06",
+      "retrievedOn": "2026-12-06",
+      "capture": "content/source-captures/24d23943d065c4f5.txt",
+      "captureSha256": "24d23943d065c4f5cd07192aea0d59b724404332ed1432602482cff2a4e90c08",
+      "sourceContentHash": "sha256:24d23943d065c4f5cd07192aea0d59b724404332ed1432602482cff2a4e90c08",
+      "sourceHashBasis": "normalized-captured-text"
+    },
+    {
+      "id": "liberty-vccs-bus240-award-20261206",
+      "title": "Liberty registrar VCCS guide: BUS 240 to BUSI 301, page 5",
+      "url": "https://www.liberty.edu/registrar/wp-content/uploads/sites/119/VCCS-Guide.pdf#pages=5",
+      "kind": "university",
+      "roles": [
+        "receiving-school-transfer-map"
+      ],
+      "checked": "2026-12-06",
+      "retrievedOn": "2026-12-06",
+      "capture": "content/source-captures/ec5bf1f0320d41d7.txt",
+      "captureSha256": "ec5bf1f0320d41d7d3c96aa2af4735c3f18fd807043c6b366ec5e69a37cbb25b",
+      "sourceContentHash": "sha256:ec5bf1f0320d41d7d3c96aa2af4735c3f18fd807043c6b366ec5e69a37cbb25b",
+      "sourceHashBasis": "normalized-captured-text"
+    },
+    {
+      "id": "liberty-registrar-vccs-20261206",
+      "title": "Liberty registrar VCCS direct-equivalency rules",
+      "url": "https://www.liberty.edu/registrar/course-transfer-equivalency/vccs/",
+      "kind": "university",
+      "roles": [
+        "transfer-policy"
+      ],
+      "checked": "2026-12-06",
+      "retrievedOn": "2026-12-06",
+      "capture": "content/source-captures/6120ea85cb4302ac.txt",
+      "captureSha256": "6120ea85cb4302ac302736144792f7967d72651f38c3f453ba1e4b4b69d994ab",
+      "sourceContentHash": "sha256:6120ea85cb4302ac302736144792f7967d72651f38c3f453ba1e4b4b69d994ab",
+      "sourceHashBasis": "normalized-captured-text"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "engl-101",
+      "code": "ENGL 101",
+      "title": "Composition and Rhetoric",
+      "credits": 3,
+      "category": "general",
+      "group": "writing",
+      "upper": false,
+      "sourceIds": [
+        "liberty-business-aa-online-2026",
+        "liberty-online-approved-gened"
+      ],
+      "allocationBasis": "Proposed course choice from the official online approved general-education list; degree-specific restrictions still apply.",
+      "selectionRequired": false,
+      "optionRows": [
+        "sophia-soph-0015-to-engl-101",
+        "study-com-sdcm-0057-to-engl-101",
+        "study-com-sdcm-0244-to-engl-101",
+        "straighterline-oosl-0005-to-engl-101",
+        "clep-clep-0041-to-engl-101"
+      ],
+      "institutionalOnly": false
+    },
+    {
+      "id": "coms-101",
+      "code": "COMS 101",
+      "title": "Speech Communication",
+      "credits": 3,
+      "category": "general",
+      "group": "communication",
+      "upper": false,
+      "sourceIds": [
+        "liberty-business-aa-online-2026",
+        "liberty-online-approved-gened"
+      ],
+      "allocationBasis": "Proposed course choice from the official online approved general-education list; degree-specific restrictions still apply.",
+      "selectionRequired": false,
+      "optionRows": [
+        "sophia-soph-0024-to-coms-101",
+        "study-com-sdcm-0055-to-coms-101",
+        "straighterline-oosl-0052-to-coms-101"
+      ],
+      "institutionalOnly": false
+    },
+    {
+      "id": "univ-104",
+      "code": "UNIV 104",
+      "title": "Instructional Technology for Successful Online Learning",
+      "credits": 3,
+      "category": "general",
+      "group": "communication-information-literacy",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "liberty-business-aa-63-degree-20261206",
+        "liberty-business-aa-63-univ104-offering-20261124"
+      ],
+      "optionRows": []
+    },
+    {
+      "id": "math-121",
+      "code": "MATH 121",
+      "title": "College Algebra",
+      "credits": 3,
+      "category": "general",
+      "group": "quantitative-reasoning",
+      "upper": false,
+      "sourceIds": [
+        "liberty-business-aa-online-2026",
+        "liberty-online-approved-gened"
+      ],
+      "allocationBasis": "Proposed course choice from the official online approved general-education list; degree-specific restrictions still apply.",
+      "selectionRequired": false,
+      "optionRows": [
+        "sophia-soph-0001-to-math-121",
+        "study-com-sdcm-0013-to-math-121",
+        "study-com-sdcm-0033-to-math-121",
+        "straighterline-oosl-0002-to-math-121",
+        "clep-clep-0013-to-math-121"
+      ],
+      "institutionalOnly": false
+    },
+    {
+      "id": "rlgn-104",
+      "code": "RLGN 104",
+      "title": "Christian Life and Biblical Worldview",
+      "credits": 4,
+      "category": "general",
+      "group": "biblical-worldview",
+      "upper": false,
+      "sourceIds": [
+        "liberty-business-aa-online-2026",
+        "liberty-online-approved-gened"
+      ],
+      "allocationBasis": "Proposed course choice from the official online approved general-education list; degree-specific restrictions still apply.",
+      "optionRows": [],
+      "institutionalOnly": false
+    },
+    {
+      "id": "ethc-101",
+      "code": "ETHC 101",
+      "title": "Introduction to Ethics",
+      "credits": 3,
+      "category": "general",
+      "group": "critical-thinking",
+      "upper": false,
+      "sourceIds": [
+        "liberty-business-aa-online-2026",
+        "liberty-online-approved-gened"
+      ],
+      "allocationBasis": "Proposed course choice from the official online approved general-education list; degree-specific restrictions still apply.",
+      "selectionRequired": false,
+      "optionRows": [
+        "sophia-soph-0020-to-ethc-101",
+        "study-com-sdcm-0161-to-ethc-101",
+        "straighterline-oosl-0123-to-ethc-101",
+        "dsst-dant-0018-to-ethc-101@requirement-id"
+      ],
+      "institutionalOnly": false
+    },
+    {
+      "id": "cstu-101",
+      "code": "CSTU 101",
+      "title": "Western Culture",
+      "credits": 3,
+      "category": "general",
+      "group": "cultural-studies",
+      "upper": false,
+      "sourceIds": [
+        "liberty-business-aa-online-2026",
+        "liberty-online-approved-gened"
+      ],
+      "allocationBasis": "Proposed course choice from the official online approved general-education list; degree-specific restrictions still apply.",
+      "selectionRequired": false,
+      "optionRows": [
+        "study-com-sdcm-0047-to-cstu-101",
+        "clep-clep-0003-to-cstu-101"
+      ],
+      "institutionalOnly": false
+    },
+    {
+      "id": "biol-102",
+      "code": "BIOL 102",
+      "title": "Principles of Human Biology",
+      "credits": 3,
+      "category": "general",
+      "group": "natural-science",
+      "upper": false,
+      "sourceIds": [
+        "liberty-business-aa-online-2026",
+        "liberty-online-approved-gened"
+      ],
+      "allocationBasis": "Proposed course choice from the official online approved general-education list; degree-specific restrictions still apply.",
+      "selectionRequired": false,
+      "optionRows": [
+        "sophia-soph-0002-to-biol-102",
+        "sophia-soph-0073-to-biol-102",
+        "study-com-sdcm-0003-to-biol-102",
+        "straighterline-oosl-0028-to-biol-102"
+      ],
+      "institutionalOnly": false
+    },
+    {
+      "id": "soci-200",
+      "code": "SOCI 200",
+      "title": "Introduction to Sociology",
+      "credits": 3,
+      "category": "general",
+      "group": "social-science",
+      "upper": false,
+      "sourceIds": [
+        "liberty-business-aa-online-2026",
+        "liberty-online-approved-gened"
+      ],
+      "allocationBasis": "Proposed course choice from the official online approved general-education list; degree-specific restrictions still apply.",
+      "selectionRequired": false,
+      "optionRows": [
+        "sophia-soph-0051-to-soci-200-2",
+        "study-com-sdcm-0048-to-soci-200-2",
+        "straighterline-oosl-0035-to-soci-200-2",
+        "clep-clep-0026-to-soci-200-2"
+      ],
+      "institutionalOnly": false
+    },
+    {
+      "id": "bibl-104",
+      "code": "BIBL 104",
+      "title": "Survey of Old and New Testament",
+      "credits": 4,
+      "category": "general",
+      "group": "christianity-contexts",
+      "upper": false,
+      "sourceIds": [
+        "liberty-business-aa-online-2026",
+        "liberty-online-approved-gened"
+      ],
+      "allocationBasis": "Proposed course choice from the official online approved general-education list; degree-specific restrictions still apply.",
+      "optionRows": [],
+      "institutionalOnly": false
+    },
+    {
+      "id": "theo-104",
+      "code": "THEO 104",
+      "title": "Introduction to Theology Survey",
+      "credits": 4,
+      "category": "general",
+      "group": "christianity-contexts",
+      "upper": false,
+      "sourceIds": [
+        "liberty-business-aa-online-2026",
+        "liberty-online-approved-gened"
+      ],
+      "allocationBasis": "Proposed course choice from the official online approved general-education list; degree-specific restrictions still apply.",
+      "optionRows": [
+        "christian-leaders-institute-the-101-to-theo-104"
+      ],
+      "institutionalOnly": false
+    },
+    {
+      "id": "busi-201",
+      "code": "BUSI 201",
+      "title": "Intermediate Business Computer Applications",
+      "credits": 3,
+      "category": "major",
+      "group": "major-foundations",
+      "upper": false,
+      "sourceIds": [
+        "liberty-business-aa-online-2026"
+      ],
+      "optionRows": [],
+      "institutionalOnly": false
+    },
+    {
+      "id": "busi-230",
+      "code": "BUSI 230",
+      "title": "Introduction to Probability and Statistics",
+      "credits": 3,
+      "category": "major",
+      "group": "major-foundations",
+      "upper": false,
+      "sourceIds": [
+        "liberty-business-aa-online-2026"
+      ],
+      "selectionRequired": false,
+      "optionRows": [
+        "sophia-soph-0005-to-math-201",
+        "study-com-sdcm-0225-to-busi-230",
+        "study-com-sdcm-0068-to-math-201",
+        "straighterline-oosl-0011-to-busi-230",
+        "straighterline-oosl-0070-to-math-201"
+      ],
+      "institutionalOnly": false
+    },
+    {
+      "id": "acct-211",
+      "code": "ACCT 211",
+      "title": "Financial Principles",
+      "credits": 3,
+      "category": "major",
+      "group": "major-core",
+      "upper": false,
+      "sourceIds": [
+        "liberty-business-aa-online-2026"
+      ],
+      "selectionRequired": false,
+      "optionRows": [
+        "clep-clep-0039-to-acct-211-3"
+      ],
+      "institutionalOnly": false
+    },
+    {
+      "id": "acct-212",
+      "code": "ACCT 212",
+      "title": "Managerial Principles",
+      "credits": 3,
+      "category": "major",
+      "group": "major-core",
+      "upper": false,
+      "sourceIds": [
+        "liberty-business-aa-online-2026"
+      ],
+      "optionRows": [],
+      "institutionalOnly": false
+    },
+    {
+      "id": "busi-300",
+      "code": "BUSI 300",
+      "title": "Business Communications",
+      "credits": 3,
+      "category": "major",
+      "group": "major-core",
+      "upper": true,
+      "sourceIds": [
+        "liberty-business-aa-online-2026"
+      ],
+      "minimumGrade": "C",
+      "minimumGradeSourceIds": [
+        "liberty-business-aa-online-2026"
+      ],
+      "optionRows": [],
+      "institutionalOnly": false
+    },
+    {
+      "id": "busi-301",
+      "code": "BUSI 301",
+      "title": "Legal and Ethical Concepts for Decision Makers",
+      "credits": 3,
+      "category": "major",
+      "group": "major-core",
+      "upper": true,
+      "sourceIds": [
+        "liberty-business-aa-online-2026",
+        "liberty-busi-catalog-prerequisite-20261206"
+      ],
+      "minimumGrade": "C",
+      "minimumGradeSourceIds": [
+        "liberty-business-aa-online-2026"
+      ],
+      "optionRows": [
+        "brightpoint-bus-240-to-busi-301-liberty-business-aa-online"
+      ],
+      "institutionalOnly": false,
+      "prerequisites": [
+        "busi-105"
+      ],
+      "prerequisiteNotes": "For BUSI 301 taken at Liberty, the catalog lists BUSI 105 and sophomore standing. BUSI 105 is listed as residential. The separate Brightpoint transfer course has its own enrollment conditions."
+    },
+    {
+      "id": "busi-303",
+      "code": "BUSI 303",
+      "title": "International Business",
+      "credits": 3,
+      "category": "major",
+      "group": "major-core",
+      "upper": true,
+      "sourceIds": [
+        "liberty-business-aa-online-2026"
+      ],
+      "minimumGrade": "C",
+      "minimumGradeSourceIds": [
+        "liberty-business-aa-online-2026"
+      ],
+      "selectionRequired": false,
+      "optionRows": [
+        "study-com-sdcm-0054-to-busi-303"
+      ],
+      "institutionalOnly": false
+    },
+    {
+      "id": "busi-310",
+      "code": "BUSI 310",
+      "title": "Principles of Management",
+      "credits": 3,
+      "category": "major",
+      "group": "major-core",
+      "upper": true,
+      "sourceIds": [
+        "liberty-business-aa-online-2026"
+      ],
+      "minimumGrade": "C",
+      "minimumGradeSourceIds": [
+        "liberty-business-aa-online-2026"
+      ],
+      "selectionRequired": false,
+      "optionRows": [
+        "christian-leaders-institute-bus-310-to-busi-310@requirement-id"
+      ],
+      "institutionalOnly": false
+    },
+    {
+      "id": "econ-213",
+      "code": "ECON 213",
+      "title": "Principles of Microeconomics",
+      "credits": 3,
+      "category": "major",
+      "group": "major-core",
+      "upper": false,
+      "sourceIds": [
+        "liberty-business-aa-online-2026"
+      ],
+      "selectionRequired": false,
+      "optionRows": [
+        "christian-leaders-institute-ecn-301-to-econ-213-3@requirement-id",
+        "sophia-soph-0011-to-econ-213-4",
+        "study-com-sdcm-0069-to-econ-213-4",
+        "straighterline-oosl-0008-to-econ-213-4",
+        "clep-clep-0030-to-econ-213-4"
+      ],
+      "institutionalOnly": false
+    }
+  ]
+}

@@ -13,6 +13,7 @@ const scripts=[
   ['build-plan-estimate-rates.mjs',[]],
   ['build-academic-registry.mjs',[]],
   ['build-pathway-quality-report.mjs',[]],
+  ['build-plan-starters.mjs',[]],
   ['build-plan-expansion-queue.mjs',[]],
   ['build-plan-library-index.mjs',[]],
   ['build-plan-course-index.mjs',[]],

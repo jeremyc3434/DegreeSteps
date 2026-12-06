@@ -382,10 +382,7 @@ test('structurally complete draft templates cannot open as ready plans or invent
  const cases=[
   // A genuinely held mutable catalog still cannot invent a year-specific target.
   ['https://catalog.apus.edu/apu/academic-programs/bachelors/bachelor-science-accounting/','curriculum-apus-bachelor-of-science-in-accounting'],
-  ['https://catalog.liberty.edu/undergraduate/colleges-schools/business/accounting-data-analysis-major-bs/accounting-data-analysis-bs-online/','curriculum-liberty-accounting-bs-online'],
-  // Interdisciplinary A.A. is now ready; Business A.A. still has a sourced placement hold.
-  ['https://catalog.liberty.edu/undergraduate/colleges-schools/business/business-major-aa/business-aa-online/','curriculum-liberty-business-aa-online'],
-  ['https://catalog.liberty.edu/undergraduate/colleges-schools/behavioral-sciences/psychology-major-aa/psychology-online/','curriculum-liberty-psychology-aa-online']
+  ['https://catalog.liberty.edu/undergraduate/colleges-schools/business/accounting-data-analysis-major-bs/accounting-data-analysis-bs-online/','curriculum-liberty-accounting-bs-online']
  ];
  for(const [url,modelId]of cases){
   const entry=registry.models.find(model=>model.id===modelId),pack=JSON.parse(readFileSync(new URL('./dist/'+entry.path,import.meta.url),'utf8')),model=(pack.models||[pack]).find(model=>model.id===modelId);assert.equal(entry.readyTemplate,true);assert.equal(quality.programs.find(item=>item.modelId===modelId).publication.ready,false);
@@ -397,6 +394,33 @@ test('structurally complete draft templates cannot open as ready plans or invent
   const anotherEdition=await call('/api/catalog/degree-link?'+new URLSearchParams({url:url+'?catalog=2025-2026'}));assert.equal((await anotherEdition.json()).sourcePlan,undefined);
  }
  assert.equal(sqlite.prepare('SELECT COUNT(*) AS n FROM template_requests').get().n,cases.length);assert.equal(sqlite.prepare('SELECT COUNT(*) AS n FROM template_research_runs').get().n,0);done();
+});
+test('Liberty associate degree links prefer the reviewed 63-credit scenarios to historical drafts',async t=>{
+ const done=noNetwork(t),{call,sqlite}=fixture(t);
+ const cases=[
+  ['https://catalog.liberty.edu/undergraduate/colleges-schools/business/business-major-aa/business-aa-online/','curriculum-liberty-business-aa-online-univ104',36],
+  ['https://catalog.liberty.edu/undergraduate/colleges-schools/helms-government/criminal-justice-major-aa/criminal-justice-aa-online/','curriculum-liberty-criminal-justice-aa-online-univ104',33],
+  ['https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/apologetics-major-aa/apologetics-aa/','curriculum-liberty-apologetics-aa-online-univ104',32],
+  ['https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/religion-major-aa/religion-online/','curriculum-liberty-religion-aa-online-univ104',32],
+  ['https://catalog.liberty.edu/undergraduate/colleges-schools/behavioral-sciences/psychology-major-aa/psychology-online/','curriculum-liberty-psychology-aa-online-univ104',33]
+ ];
+ for(const [url,modelId,transferCredits] of cases){
+  const response=await call('/api/catalog/degree-link?'+new URLSearchParams({url}));
+  assert.equal(response.status,200);
+  const result=await response.json();
+  assert.equal(result.sourcePlan?.model.id,modelId);
+  assert.equal(result.sourcePlan.model.totalCredits,63);
+  assert.equal(result.sourcePlan.summary.transferCredits,transferCredits);
+  assert.equal(result.sourcePlan.summary.universityCredits,63-transferCredits);
+  const reuse=await call('/api/templates/requests',{method:'POST',signedIn:true,body:{url,startResearch:true}});
+  assert.equal(reuse.status,200);
+  const existing=await reuse.json();
+  assert.equal(existing.sourcePlan.model.id,modelId);
+  assert.equal(existing.reused,true);
+ }
+ assert.equal(sqlite.prepare('SELECT COUNT(*) AS n FROM template_requests').get().n,0);
+ assert.equal(sqlite.prepare('SELECT COUNT(*) AS n FROM template_research_runs').get().n,0);
+ done();
 });
 test('the newly reviewed TESU current catalog reuses its exact published Accounting plan without inventing a catalog year',async t=>{
  const done=noNetwork(t),{call,sqlite}=fixture(t),url='https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bsba-in-accounting/',response=await call('/api/catalog/degree-link?'+new URLSearchParams({url}));assert.equal(response.status,200);const data=await response.json(),plan=data.sourcePlan;

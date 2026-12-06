@@ -10,11 +10,19 @@ const read=async path=>JSON.parse(await readFile(new URL(path,import.meta.url),'
 const review=await read('./content/discovery/program-fit-reviews.json');
 const registry=await read('./dist/data/curriculum-registry.json');
 const publication=await read('./dist/data/publication-index.json');
+const libertyAssociates=new Set([
+ 'curriculum-liberty-business-aa-online-univ104',
+ 'curriculum-liberty-criminal-justice-aa-online-univ104',
+ 'curriculum-liberty-apologetics-aa-online-univ104',
+ 'curriculum-liberty-religion-aa-online-univ104',
+ 'curriculum-liberty-interdisciplinary-aa-online',
+ 'curriculum-liberty-psychology-aa-online-univ104'
+]);
 const expected=[
+ ...libertyAssociates,
  'curriculum-liberty-healthcare-administration-bs-online',
  'curriculum-liberty-history-bs-online',
  'curriculum-liberty-human-services-bs-online',
- 'curriculum-liberty-interdisciplinary-aa-online',
  'curriculum-liberty-psychology-addictions-online',
  'curriculum-liberty-psychology-bs-online',
  'curriculum-liberty-psychology-bs-residential',
@@ -51,7 +59,7 @@ test('scheduled-course discovery evidence stays bound to the exact reviewed Libe
    const payload=await read('./dist/'+entry.path);
    const model=(payload.models||[payload]).find(model=>model.id===binding.modelId);
    assert.equal(model.school,'Liberty University');
-   assert.equal(Catalog.publicationLevel(model.level||entry.level),binding.modelId==='curriculum-liberty-interdisciplinary-aa-online'?'associate':'bachelor');
+   assert.equal(Catalog.publicationLevel(model.level||entry.level),libertyAssociates.has(binding.modelId)?'associate':'bachelor');
    assert.equal(String(model.catalogYear||model.catalog).replace(/[–—]/g,'-'),record.catalogYear);
    assert.equal(model.format,record.modality==='online'?'Online':'Residential');
    assert(model.sources.some(source=>source.url===binding.degreeUrl),binding.modelId+' has its actual receiving-school degree source');

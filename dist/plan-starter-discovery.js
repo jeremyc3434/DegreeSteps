@@ -84,7 +84,7 @@
    catch{if(disposed||current!==ticket)return;loading=false;failed=true;cursor=null;render();}
   }
   async function loadSeeds(){
-   try{const response=await fetcher('/data/plan-starters.json');if(!response.ok)throw Error('unavailable');const payload=await response.json(),items=list(payload?.starters||payload?.items||payload?.templates);seeds=items.slice(0,100).map(item=>normalizeItem(item,{seed:true})).filter(Boolean);rememberSchools(seeds);}
+   try{const response=await fetcher('/data/plan-starters.json');if(!response.ok)throw Error('unavailable');const payload=await response.json(),items=list(payload?.starters||payload?.items||payload?.templates),archived=new Set(list(payload?.archivedSeedIds));seeds=items.slice(0,100).filter(item=>!archived.has(item?.id)).map(item=>normalizeItem(item,{seed:true})).filter(Boolean);rememberSchools(seeds);}
    catch{seeds=[];}
    finally{seedsLoaded=true;if(!disposed){onChange();render();}}
   }
