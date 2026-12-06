@@ -4,7 +4,9 @@ const DegreePathAuth = (() => {
   const ACCESS = '__Host-degreepath_access', REFRESH = '__Host-degreepath_refresh';
   const FLOW = '__Host-degreepath_flow', RECOVERY = '__Host-degreepath_recovery';
   const PREFIX = '/api/auth/', MAX_BODY = 16384, UUID = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i;
-  const allowedReturn = new Set(['/account.html', '/portal.html', '/plan.html', '/request-plan.html', '/admin.html', '/coverage.html', '/growth.html', '/campuses.html', '/school.html', '/community.html', '/courses.html', '/programs.html', '/compare-plans.html', '/degree-audit.html', '/template-import.html', '/owner.html', '/help.html', '/learn.html', '/week.html', '/assignment.html']);
+  const allowedReturn = new Set(['/account.html', '/portal.html', '/plan.html', '/request-plan.html', '/admin.html', '/coverage.html', '/growth.html', '/campuses.html', '/school.html', '/community.html', '/courses.html', '/programs.html', '/compare-plans.html', '/degree-audit.html', '/template-import.html', '/owner.html', '/help.html', '/learn.html', '/week.html', '/assignment.html', '/saved.html']);
+  const checklistPath='/high-school/homeschool-dual-enrollment/application-checklist/';
+  const savedGuidePaths=new Set(['/high-school/dual-enrollment/',checklistPath,'/high-school/homeschool-dual-enrollment/course-examples/']);
   class AuthError extends Error {constructor(status, message, extra = {}) {super(message); this.status = status; this.extra = extra;}}
   const error = (status, message, extra) => {throw new AuthError(status, message, extra);};
   // Supabase Auth reports its machine-readable reason in `error_code`; `code` is the numeric HTTP status there.
@@ -43,9 +45,32 @@ const DegreePathAuth = (() => {
   }
   function json(value, status = 200, cookies = []) {return new Response(JSON.stringify(value),{status,headers:responseHeaders(cookies)});}
   function redirect(path, cookies = []) {const h = responseHeaders(cookies); h.delete('Content-Type'); h.set('Location',path); return new Response(null,{status:303,headers:h});}
+  // Keep the same guide-return rules in the browser and Worker auth handlers.
+  function savedGuideReturn(url){
+    if(!/^#[a-z0-9][a-z0-9_-]{0,179}$/.test(url.hash))return null;
+    const keys=url.pathname===checklistPath?['state','program','term','save']:['save'];
+    const params=url.searchParams;
+    if(params.size!==keys.length||keys.some(key=>params.getAll(key).length!==1)||params.get('save')!=='1')return null;
+    const query=new URLSearchParams();
+    if(url.pathname===checklistPath){
+      const state=params.get('state').toLowerCase(),program=params.get('program'),term=params.get('term');
+      const slug=/^[a-z0-9][a-z0-9-]{0,79}$/;
+      if(!/^[a-z]{2}$/.test(state)||!slug.test(program)||!slug.test(term)||url.hash!==`#${state}-${program}-${term}`)return null;
+      for(const [key,value] of Object.entries({state,program,term}))query.set(key,value);
+    }
+    query.set('save','1');
+    return url.pathname+'?'+query.toString()+url.hash;
+  }
   function safeReturn(value) {
     if (typeof value !== 'string' || !value.startsWith('/') || value.startsWith('//') || /[\\\r\n]/.test(value)) return '/account.html';
-    try {const url = new URL(value,'https://local.invalid'); if (!allowedReturn.has(url.pathname)) return '/account.html'; if (url.pathname === '/learn.html') {const query=new URLSearchParams();for(const key of ['courseId','projectId','course','project','recordId']){const value=url.searchParams.get(key);if(value&&/^[A-Za-z0-9_-]{1,120}$/.test(value))query.set(key,value);}for(const key of ['title','provider']){const value=url.searchParams.get(key);if(value&&value.length<=200&&!/[\\\u0000-\u001f\u007f]/.test(value))query.set(key,value);}return url.pathname+(query.size?'?'+query.toString():'');} if (url.pathname === '/school.html') {const query = new URLSearchParams(); const school = url.searchParams.get('school'), template = url.searchParams.get('template'); if (school && school.length <= 200) query.set('school',school); if (template && /^[A-Za-z0-9_-]{1,100}$/.test(template)) query.set('template',template); return url.pathname + (query.size ? '?' + query.toString() : '');} if (url.pathname === '/community.html') {const query=new URLSearchParams();for(const name of ['tab','source','post','template','context','school','level','format']){const value=url.searchParams.get(name);if(!value||value.length>200||/[\r\n\u0000]/.test(value))continue;if(name==='tab'&&!['feed','templates'].includes(value))continue;if(name==='source'&&!['all','students','starters'].includes(value))continue;if(['post','template'].includes(name)&&!/^[A-Za-z0-9_-]{1,120}$/.test(value))continue;if(name==='context'&&!/^(school|program|course|template|post):[A-Za-z0-9][A-Za-z0-9._:/-]{0,159}$/.test(value))continue;query.set(name,value);}return url.pathname+(query.size?'?'+query.toString():'');} return url.pathname;} catch {return '/account.html';}
+    try {
+      const url = new URL(value,'https://local.invalid');
+      if(savedGuidePaths.has(url.pathname)){
+        if(value!==value.trim()||value.length>2048||/[\u0000-\u001f\u007f]/.test(value)||value.split(/[?#]/,1)[0]!==url.pathname)return '/account.html';
+        return savedGuideReturn(url) || '/account.html';
+      }
+      if (!allowedReturn.has(url.pathname)) return '/account.html'; if (url.pathname === '/learn.html') {const query=new URLSearchParams();for(const key of ['courseId','projectId','course','project','recordId']){const value=url.searchParams.get(key);if(value&&/^[A-Za-z0-9_-]{1,120}$/.test(value))query.set(key,value);}for(const key of ['title','provider']){const value=url.searchParams.get(key);if(value&&value.length<=200&&!/[\\\u0000-\u001f\u007f]/.test(value))query.set(key,value);}return url.pathname+(query.size?'?'+query.toString():'');} if (url.pathname === '/school.html') {const query = new URLSearchParams(); const school = url.searchParams.get('school'), template = url.searchParams.get('template'); if (school && school.length <= 200) query.set('school',school); if (template && /^[A-Za-z0-9_-]{1,100}$/.test(template)) query.set('template',template); return url.pathname + (query.size ? '?' + query.toString() : '');} if (url.pathname === '/community.html') {const query=new URLSearchParams();for(const name of ['tab','source','post','template','context','school','level','format']){const value=url.searchParams.get(name);if(!value||value.length>200||/[\r\n\u0000]/.test(value))continue;if(name==='tab'&&!['feed','templates'].includes(value))continue;if(name==='source'&&!['all','students','starters'].includes(value))continue;if(['post','template'].includes(name)&&!/^[A-Za-z0-9_-]{1,120}$/.test(value))continue;if(name==='context'&&!/^(school|program|course|template|post):[A-Za-z0-9][A-Za-z0-9._:/-]{0,159}$/.test(value))continue;query.set(name,value);}return url.pathname+(query.size?'?'+query.toString():'');} return url.pathname;
+    } catch {return '/account.html';}
   }
   function cookies(request) {
     const result = {};
@@ -243,8 +268,8 @@ const DegreePathAuth = (() => {
         const session=await establish(env,config,exchanged.data), out=[...session.cookies,cookie(FLOW,'',0)];
         const destination=new URL(flow.returnTo,url.origin);
         if (flow.kind === 'recovery') {destination.pathname='/account.html'; destination.searchParams.set('mode','recovery'); out.push(cookie(RECOVERY,'1',600));}
-        else if (flow.kind === 'signup') destination.searchParams.set('auth','confirmed');
-        return redirect(destination.pathname+destination.search,out);
+        else if (flow.kind === 'signup' && destination.pathname !== '/saved.html' && !savedGuidePaths.has(destination.pathname)) destination.searchParams.set('auth','confirmed');
+        return redirect(destination.pathname+destination.search+destination.hash,out);
       }
       if (!path.startsWith(PREFIX)) return json({error:'This sign-in route does not support that method.'},405);
       if (request.method !== 'POST') return json({error:'This sign-in route requires a POST request.'},405);

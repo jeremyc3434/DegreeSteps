@@ -12,36 +12,68 @@ const alabama = '#program-university-of-alabama-early-college';
 const checklist = homeschool + 'application-checklist/';
 const ohioSpring = '?state=oh&program=columbus-state&term=spring-2027#oh-columbus-state-spring-2027';
 const note = 'Ask which English course transfers to my target college.';
+const updatedNote = 'Ask about the English Composition transfer equivalency.';
+const credentials = {email:'student@example.invalid',password:'synthetic guide login password'};
+const loginDestination = highSchool + '?save=1' + alabama;
 const artifactDir = process.env.DEGREESTEPS_SAVED_SCREENSHOTS;
 
-async function viewer(browser, { viewport, user = null, items = null }) {
+async function viewer(browser, { viewport, session, items, signInUser }) {
   const context = await browser.newContext({ viewport, reducedMotion:'reduce' });
   await mountOfflineSite(context, { origin });
-  await context.route('**/api/portal/session', route => route.fulfill({ json:{ user } }));
-  if (user) {
-    await context.route('**/api/portal/saved-items', async route => {
+  await context.route('**/api/portal/session', route => route.fulfill({ json:{ user:session.user } }));
+  await context.route('**/api/auth/status', route => route.fulfill({ json:{ configured:true, providers:['email'], user:session.user } }));
+  if (signInUser) {
+    await context.route('**/api/auth/login', async route => {
       const request = route.request();
-      assert.equal(request.headers()['x-portal-owner'], user.id);
-      if (request.method() === 'GET') {
-        return route.fulfill({ json:{ items:[...items.values()] } });
-      }
       assert.equal(request.method(), 'POST');
-      const body = request.postDataJSON();
-      const item = { ...body, revision:1, createdAt:Date.now(), updatedAt:Date.now() };
-      items.set(item.href, item);
-      return route.fulfill({ json:{ item } });
+      assert.deepEqual(request.postDataJSON(), {...credentials, returnTo:loginDestination});
+      session.user = signInUser;
+      return route.fulfill({ json:{ ok:true, user:signInUser, returnTo:loginDestination } });
     });
   }
+  await context.route('**/api/portal/saved-items', async route => {
+    const request = route.request();
+    if (!session.user) {
+      return route.fulfill({ status:401, json:{ error:'Sign in to open saved items.', code:'sign_in_required' } });
+    }
+    assert.equal(request.headers()['x-portal-owner'], session.user.id);
+    if (request.method() === 'GET') {
+      return route.fulfill({ json:{ items:[...items.values()] } });
+    }
+    const { href, title, note, revision } = request.postDataJSON();
+    const previous = items.get(href);
+    if (request.method() === 'DELETE') {
+      assert.equal(revision, previous?.revision);
+      assert(items.delete(href));
+      return route.fulfill({ json:{ deleted:true } });
+    }
+    assert.equal(request.method(), 'POST');
+    if (previous && revision === undefined) return route.fulfill({ json:{ item:previous } });
+    assert.equal(revision, previous?.revision);
+    const stamp = Date.now();
+    const item = {
+      href, title, note:note ?? previous?.note ?? '',
+      revision:(previous?.revision ?? 0) + 1,
+      createdAt:previous?.createdAt ?? stamp,
+      updatedAt:stamp
+    };
+    items.set(href, item);
+    return route.fulfill({ json:{ item } });
+  });
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   return { context, page, errors };
 }
 
-async function openSavePanel(page) {
+async function clickBookmark(page) {
   const bookmark = page.getByRole('button', { name:'Save a section', exact:true });
   assert.equal(await bookmark.count(), 1);
   await bookmark.click();
+}
+
+async function openSavePanel(page) {
+  await clickBookmark(page);
   const panel = page.getByRole('dialog', { name:'Save to your portal' });
   await panel.waitFor();
   return panel;
@@ -67,12 +99,41 @@ async function capture(page, filename) {
     args:['--no-sandbox']
   });
   try {
-    const mobile = await viewer(browser, { viewport:{width:390,height:844} });
+    const user = {id:'synthetic-student',alias:'Student'};
+    const session = {user:null};
+    const items = new Map();
+    const mobile = await viewer(browser, { viewport:{width:390,height:844}, session, items, signInUser:user });
     const {page} = mobile;
-    await page.goto(origin + highSchool + '?credit=college-only&signature=not-required' + alabama);
+    await page.goto(origin + '/saved.html');
+    await page.getByRole('heading', {name:'Sign in to open Saved'}).waitFor();
+    assert.equal(await page.locator('#saved-sign-in').getByRole('link', {name:'Sign in',exact:true}).getAttribute('href'), '/account.html?returnTo=%2Fsaved.html');
+
+    await page.goto(origin + highSchool + alabama);
     const alabamaRow = page.locator(alabama);
     await alabamaRow.evaluate(element => element.scrollIntoView({block:'start', behavior:'instant'}));
-    const picker = await openSavePanel(page);
+    await clickBookmark(page);
+    const gate = page.getByRole('dialog', {name:'Sign in to save',exact:true});
+    await gate.waitFor();
+    const login = gate.getByRole('link', {name:'Sign in',exact:true});
+    const loginUrl = new URL(await login.getAttribute('href'), origin);
+    const resume = loginUrl.searchParams.get('returnTo');
+    assert.equal(loginUrl.pathname, '/account.html');
+    assert.equal(resume, loginDestination);
+    assert.equal(await gate.getByRole('textbox', {name:'Note',exact:true}).count(), 0);
+    assert.equal(await gate.getByRole('button', {name:/^Save\b|^Add a note$/}).count(), 0);
+    assert.equal(items.size, 0);
+    await capture(page, 'alabama-sign-in-to-save-mobile.png');
+
+    await login.click();
+    await page.waitForURL(loginUrl.href);
+    await page.getByRole('heading', {name:'Save to your portal',exact:true}).waitFor();
+    const form = page.locator('#account-auth-form');
+    await form.getByLabel('Email address').fill(credentials.email);
+    await form.getByLabel('Password', {exact:true}).fill(credentials.password);
+    await form.getByRole('button', {name:'Sign in',exact:true}).click();
+    const picker = page.getByRole('dialog', {name:'Save to your portal',exact:true});
+    await picker.waitFor();
+    assert.equal(page.url(), origin + highSchool + alabama);
     assert.equal(await picker.getByLabel('Section or program').inputValue(), highSchool + alabama);
     assert.equal(await picker.getByRole('textbox', {name:'Note',exact:true}).count(), 0);
     await picker.getByRole('button', {name:'Add a note'}).click();
@@ -83,11 +144,12 @@ async function capture(page, filename) {
     await goToSaved(page);
     await page.getByRole('link', {name:alabamaName,exact:true}).waitFor();
     assert(await page.getByText(note, {exact:true}).isVisible());
+    assert.equal(items.get(highSchool + alabama).revision, 1);
     await page.getByRole('button', {name:'Edit note',exact:true}).click();
-    const updated = 'Ask about the English Composition transfer equivalency.';
-    await page.getByLabel('Note', {exact:true}).fill(updated);
+    await page.getByLabel('Note', {exact:true}).fill(updatedNote);
     await page.getByRole('button', {name:'Save note'}).click();
-    await page.getByText(updated, {exact:true}).waitFor();
+    await page.getByText(updatedNote, {exact:true}).waitFor();
+    assert.equal(items.get(highSchool + alabama).revision, 2);
     await page.getByRole('link', {name:alabamaName,exact:true}).click();
     await page.waitForURL(origin + highSchool + alabama);
     assert(await alabamaRow.getByRole('link', {name:'Start UA Early College’s application'}).isVisible());
@@ -122,34 +184,50 @@ async function capture(page, filename) {
     await exampleItem.getByRole('button', {name:'Remove',exact:true}).click();
     await exampleItem.getByRole('button', {name:'Remove item',exact:true}).click();
     await exampleItem.waitFor({state:'detached'});
+    assert(!items.has(examples + '#' + exampleId));
+    assert.equal(await page.evaluate(() => localStorage.getItem('degreesteps-guest-saved-items-v1')), null);
     assert.deepEqual(mobile.errors, []);
     await mobile.context.close();
 
-    const user = {id:'synthetic-student',alias:'Student'};
-    const items = new Map();
-    const desktop = { viewport:{width:1440,height:950}, user, items };
-    const first = await viewer(browser, desktop);
-    await first.page.goto(origin + highSchool + alabama);
-    await first.page.locator(alabama).evaluate(element => element.scrollIntoView({block:'start',behavior:'instant'}));
-    const accountPicker = await openSavePanel(first.page);
-    await accountPicker.getByLabel('Section or program').selectOption(highSchool + alabama);
-    await accountPicker.getByRole('button', {name:'Add a note'}).click();
-    await accountPicker.getByLabel('Note', {exact:true}).fill(note);
-    await accountPicker.getByRole('button', {name:'Save ' + alabamaName,exact:true}).click();
-    await goToSaved(first.page);
-    await first.page.getByText(note, {exact:true}).waitFor();
-    assert.equal(await first.page.evaluate(() => localStorage.getItem('degreesteps-guest-saved-items-v1')), null);
-    assert.deepEqual(first.errors, []);
-    await first.context.close();
+    const desktop = await viewer(browser, { viewport:{width:1440,height:950}, session, items });
+    await desktop.page.goto(origin + '/saved.html');
+    await desktop.page.getByText(updatedNote, {exact:true}).waitFor();
+    assert.equal(await desktop.page.getByRole('link', {name:alabamaName,exact:true}).getAttribute('href'), highSchool + alabama);
+    assert.equal(await desktop.page.getByRole('link', {name:ohioName,exact:true}).getAttribute('href'), checklist + ohioSpring);
+    await capture(desktop.page, 'saved-portal-desktop.png');
 
-    const second = await viewer(browser, desktop);
-    await second.page.goto(origin + '/saved.html');
-    await second.page.getByText(note, {exact:true}).waitFor();
-    assert.equal(await second.page.getByRole('link', {name:alabamaName,exact:true}).getAttribute('href'), highSchool + alabama);
-    await capture(second.page, 'saved-portal-desktop.png');
-    assert.deepEqual(second.errors, []);
-    await second.context.close();
-    console.log('Verified one guide bookmark, exact Alabama and Ohio destinations, guest notes and account saves.');
+    await desktop.page.getByRole('link', {name:alabamaName,exact:true}).click();
+    await desktop.page.waitForURL(origin + highSchool + alabama);
+    await desktop.page.locator(alabama).evaluate(element => element.scrollIntoView({block:'start',behavior:'instant'}));
+    const openedNote = await openSavePanel(desktop.page);
+    await openedNote.getByLabel('Section or program').selectOption(highSchool + alabama);
+    await openedNote.getByRole('button', {name:'Edit note',exact:true}).click();
+    assert.equal(await openedNote.getByLabel('Note', {exact:true}).inputValue(), updatedNote);
+    session.user = null;
+    await desktop.page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+    await desktop.page.getByRole('dialog', {name:'Sign in to save'}).waitFor();
+    assert.equal(await desktop.page.locator('#guide-save-note').inputValue(), '');
+    await desktop.page.getByRole('button', {name:'Close save panel'}).click();
+
+    session.user = user;
+    const unsaved = '#program-jacksonville-state-university-dual-enrollment';
+    await desktop.page.goto(origin + highSchool + unsaved);
+    await desktop.page.locator(unsaved).evaluate(element => element.scrollIntoView({block:'start',behavior:'instant'}));
+    const expiredPicker = await openSavePanel(desktop.page);
+    await expiredPicker.getByLabel('Section or program').selectOption(highSchool + unsaved);
+    const expiredSave = expiredPicker.getByRole('button', {name:'Save Jacksonville State University Dual Enrollment',exact:true});
+    await expiredSave.waitFor();
+    session.user = null;
+    await expiredSave.click();
+    const retrySignIn = desktop.page.getByRole('dialog').getByRole('link', {name:'Sign in',exact:true});
+    await retrySignIn.waitFor();
+    const retryUrl = new URL(await retrySignIn.getAttribute('href'), origin);
+    assert.equal(retryUrl.searchParams.get('returnTo'), highSchool + '?save=1' + unsaved);
+    assert(!items.has(highSchool + unsaved));
+    assert.equal(await desktop.page.evaluate(() => localStorage.getItem('degreesteps-guest-saved-items-v1')), null);
+    assert.deepEqual(desktop.errors, []);
+    await desktop.context.close();
+    console.log('Verified signed-out continuation, signed-in save and edit, exact Alabama and Ohio targets, and account-only persistence.');
   } finally {
     await browser.close();
   }

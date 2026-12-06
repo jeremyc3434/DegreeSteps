@@ -29,6 +29,36 @@ test('course workspace sign-in retains bounded navigation context and drops priv
  assert.equal(Return.normalize('/learn.html?projectId=../../other&title='+encodeURIComponent('x'.repeat(201)),origin),'/learn.html');
  assert.equal(Return.resolve('?returnTo='+encodeURIComponent(value),storage(),origin),'/learn.html?courseId=course_123&projectId=project_456&title=Business+101&provider=Sophia');
 });
+test('saved guide sign-in destinations keep the exact section and canonical checklist selection',()=>{
+ const checklist='/high-school/homeschool-dual-enrollment/application-checklist/';
+ const selection=checklist+'?state=oh&program=columbus-state&term=fall-2027&save=1#oh-columbus-state-fall-2027';
+ const routes=[
+  ['/saved.html','/saved.html'],
+  ['/high-school/dual-enrollment/?save=1#program-university-of-alabama-early-college','/high-school/dual-enrollment/?save=1#program-university-of-alabama-early-college'],
+  ['/high-school/homeschool-dual-enrollment/course-examples/?save=1#liberty-engl-101','/high-school/homeschool-dual-enrollment/course-examples/?save=1#liberty-engl-101'],
+  [checklist+'?term=fall-2027&save=1&program=columbus-state&state=OH#oh-columbus-state-fall-2027',selection]
+ ];
+ for(const [href,expected] of routes){
+  assert.equal(Return.normalize(href,origin),expected);
+  assert.equal(Return.normalize(origin+href,origin),expected);
+  assert(Return.isSavedDestination(expected));
+ }
+ const saved=storage();
+ assert.equal(Return.resolve('?returnTo='+encodeURIComponent(selection),saved,origin,1000),selection);
+ assert.equal(Return.read(saved,origin,1001),selection);
+});
+test('saved-guide continuations reject unknown routes, malformed anchors and unexpected query data',()=>{
+ const guide='/high-school/dual-enrollment/', checklist='/high-school/homeschool-dual-enrollment/application-checklist/';
+ for(const invalid of [
+  guide+'#program-alabama',guide+'?save=1',guide+'?save=0#program-alabama',guide+'?save=1&save=1#program-alabama',
+  guide+'?save=1&note=private#program-alabama',guide+'?save=1#program%0Aalabama',
+  '/high-school/dual-enrollment/index.html?save=1#program-alabama','/high-school/other-guide/?save=1#example',
+  '/high-school/helper/../dual-enrollment/?save=1#program-alabama','https://evil.invalid'+guide+'?save=1#program-alabama',
+  checklist+'?program=columbus-state&term=fall-2027&save=1#oh-columbus-state-fall-2027',
+  checklist+'?state=fl&program=columbus-state&term=fall-2027&save=1#oh-columbus-state-fall-2027',
+  checklist+'?state=oh&program=columbus-state&term=https://evil.invalid&save=1#oh-columbus-state-fall-2027'
+ ])assert.equal(Return.normalize(invalid,origin),null,invalid);
+});
 test('recovery resumes its saved safe task but a plain account visit does not revive it',()=>{
  const s=storage({'student-request-draft':'keep this draft'}),now=1000;
  assert.equal(Return.resolve('?returnTo=request-plan.html',s,origin,now),'/request-plan.html');
@@ -43,11 +73,11 @@ test('blocked storage cannot break a safe sign-in destination',()=>{
  assert.equal(Return.resolve('?returnTo=plan.html',blocked,origin),'/plan.html');assert.equal(Return.resolve('?mode=recovery',blocked,origin),'/account.html');
 });
 const accountSource=fs.readFileSync('./dist/account.js','utf8');
-function accountFixture({search='?returnTo=request-plan.html',signedIn=false,needsConfirmation=false,recovery=false,sessionStore=storage({'degreepath-request-draft':'private form draft'})}={}){
+function accountFixture({search='?returnTo=request-plan.html',signedIn=false,needsConfirmation=false,recovery=false,configured=true,sessionStore=storage({'degreepath-request-draft':'private form draft'})}={}){
  const calls=[],redirects=[],listeners={},nodes=new Map(),historyCalls=[];let authenticated=signedIn,resets=0;
  for(const key of ['account-status','account-error','account-content'])nodes.set(key,{textContent:'',innerHTML:'',hidden:false,querySelector(){return null}});
  const Account={
-  async auth(path,options){calls.push({kind:'auth',path,options});if(path==='/status')return{configured:true,providers:['email','google'],recovery};if(path==='/login'||path==='/signup'){authenticated=!needsConfirmation;return{ok:true,needsConfirmation,...(authenticated?{user:{id:'verified-user'}}:{})};}if(path==='/passwordchange'){authenticated=false;return{ok:true,message:'Sign in with your new password.'};}return{ok:true};},
+  async auth(path,options){calls.push({kind:'auth',path,options});if(path==='/status')return{configured,providers:configured?['email','google']:[],recovery};if(path==='/login'||path==='/signup'){authenticated=!needsConfirmation;return{ok:true,needsConfirmation,...(authenticated?{user:{id:'verified-user'}}:{})};}if(path==='/passwordchange'){authenticated=false;return{ok:true,message:'Sign in with your new password.'};}return{ok:true};},
   async session(){calls.push({kind:'session'});return{user:authenticated?{id:'verified-user',alias:'Student'}:null};},
   async api(path){calls.push({kind:'api',path});return{items:[]};},
   deviceDraft(){return null},linkedPlan(){return null},invalidate(){},
@@ -66,6 +96,25 @@ function accountFixture({search='?returnTo=request-plan.html',signedIn=false,nee
 test('Google and email sign-in carry the requested page and verified login resumes it',async()=>{
  const f=accountFixture();await f.flush();assert.match(f.nodes.get('account-content').innerHTML,/\/auth\/google\?returnTo=%2Frequest-plan.html/);
  await f.submit();assert.equal(f.calls.find(call=>call.path==='/login').options.body.returnTo,'/request-plan.html');assert.deepEqual(f.redirects,['/request-plan.html']);assert.equal(f.sessionStore.values.has(Return.KEY),false);assert.equal(f.sessionStore.values.get('degreepath-request-draft'),'private form draft');assert.equal(f.calls.some(call=>call.kind==='api'),false);
+});
+test('the Saved sign-in page resumes the exact section and offers a direct return to the guide',async()=>{
+ const guide='/high-school/dual-enrollment/?save=1#program-university-of-alabama-early-college';
+ const search='?returnTo='+encodeURIComponent(guide);
+ const f=accountFixture({search});await f.flush();
+ const page=f.nodes.get('account-content').innerHTML;
+ assert.match(page,/<h1>Save to your portal<\/h1>/);
+ assert.doesNotMatch(page,/Save your plan|Build my plan|My preferences/);
+ assert(page.includes('/auth/google?returnTo='+encodeURIComponent(guide)));
+ assert(page.includes('href="/high-school/dual-enrollment/#program-university-of-alabama-early-college"'));
+ await f.submit();
+ assert.equal(f.calls.find(call=>call.path==='/login').options.body.returnTo,guide);
+ assert.deepEqual(f.redirects,[guide]);
+ assert.equal(f.calls.some(call=>call.kind==='api'),false);
+ const unavailable=accountFixture({search,configured:false});await unavailable.flush();
+ const offline=unavailable.nodes.get('account-content').innerHTML;
+ assert.match(offline,/<h1>Saved items<\/h1>/);
+ assert.match(offline,/Sign-in is temporarily unavailable/);
+ assert.doesNotMatch(offline,/plan|device/i);
 });
 test('an already verified user continues once before fetching unrelated account plans',async()=>{
  const f=accountFixture({search:'?returnTo=admin.html',signedIn:true});await f.flush();assert.deepEqual(f.redirects,['/admin.html']);assert.equal(f.calls.some(call=>call.kind==='api'),false);

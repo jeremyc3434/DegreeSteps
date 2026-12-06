@@ -22,17 +22,23 @@
           <h2 id="guide-save-title">Save to your portal</h2>
           <button class="guide-save-close" type="button" aria-label="Close save panel">×</button>
         </div>
-        <label for="guide-save-target">Section or program</label>
-        <select id="guide-save-target" autofocus></select>
-        <div class="guide-save-note" hidden>
-          <label for="guide-save-note">Note</label>
-          <textarea id="guide-save-note" rows="3" maxlength="1500"></textarea>
-        </div>
         <p class="guide-save-message" role="status"></p>
-        <div class="guide-save-actions">
-          <button class="site-button" type="submit">Save</button>
-          <button class="site-button secondary" type="button" data-guide-add-note>Add a note</button>
-          <a href="/saved.html">View saved</a>
+        <div data-guide-sign-in hidden>
+          <p data-guide-sign-in-target></p>
+          <a class="site-button">Sign in</a>
+        </div>
+        <div data-guide-controls hidden>
+          <label for="guide-save-target">Section or program</label>
+          <select id="guide-save-target"></select>
+          <div class="guide-save-note" hidden>
+            <label for="guide-save-note">Note</label>
+            <textarea id="guide-save-note" rows="3" maxlength="1500"></textarea>
+          </div>
+          <div class="guide-save-actions">
+            <button class="site-button" type="submit">Save</button>
+            <button class="site-button secondary" type="button" data-guide-add-note>Add a note</button>
+            <a href="/saved.html">View saved</a>
+          </div>
         </div>
       </form>`;
     document.body.append(dialog);
@@ -49,9 +55,12 @@
     const noteButton = dialog.querySelector('[data-guide-add-note]');
     const submit = dialog.querySelector('[type="submit"]');
     const message = dialog.querySelector('.guide-save-message');
+    const controls = dialog.querySelector('[data-guide-controls]');
+    const signIn = dialog.querySelector('[data-guide-sign-in]');
+    const heading = dialog.querySelector('h2');
     let portal, pending = false, openSequence = 0, timer;
 
-    function fillOptions() {
+    function fillOptions(requestedHref) {
       chooser.replaceChildren();
       const candidates = [...document.querySelectorAll('[data-guide-save-title]')].flatMap(element => {
         const href = element.dataset.guideSaveHref || (element.id ? location.pathname + '#' + element.id : '');
@@ -84,7 +93,8 @@
           distance = gap;
         }
       }
-      if (selected) chooser.value = selected.href;
+      if (candidates.some(target => target.href === requestedHref)) chooser.value = requestedHref;
+      else if (selected) chooser.value = selected.href;
     }
 
     function existingItem() {
@@ -94,7 +104,8 @@
     function paint() {
       const previous = existingItem();
       const editing = !notePanel.hidden;
-      const ready = Boolean(portal && chooser.value);
+      const ready = Boolean(portal && chooser.value && !document.hidden);
+      controls.hidden = !ready;
       chooser.disabled = pending || !chooser.options.length;
       noteButton.disabled = pending || !ready;
       submit.disabled = pending || !ready || Boolean(previous && !editing);
@@ -106,12 +117,34 @@
       noteButton.textContent = previous?.note ? 'Edit note' : 'Add a note';
     }
 
-    button.addEventListener('click', async () => {
-      const sequence = ++openSequence;
+    function clearPortal() {
       portal = undefined;
-      pending = false;
       notePanel.hidden = true;
-      fillOptions();
+      noteField.value = '';
+      paint();
+    }
+
+    function showSignIn() {
+      clearPortal();
+      const resume = new URL(chooser.value, location.origin);
+      resume.searchParams.set('save', '1');
+      const link = signIn.querySelector('a');
+      link.href = '/account.html?returnTo=' + encodeURIComponent(resume.pathname + resume.search + resume.hash);
+      signIn.querySelector('p').textContent = chooser.selectedOptions[0].textContent;
+      heading.textContent = 'Sign in to save';
+      message.textContent = '';
+      signIn.hidden = false;
+      link.focus();
+    }
+
+    async function open(requestedHref) {
+      if (dialog.open) return;
+      const sequence = ++openSequence;
+      pending = false;
+      clearPortal();
+      signIn.hidden = true;
+      heading.textContent = 'Save to your portal';
+      fillOptions(requestedHref);
       message.textContent = chooser.options.length ? 'Opening your portal…' : 'Choose a visible section in the guide.';
       dialog.showModal();
       paint();
@@ -121,13 +154,39 @@
         if (sequence !== openSequence || !dialog.open) return;
         portal = current;
         message.textContent = '';
-      } catch {
+        paint();
+        chooser.focus();
+      } catch (error) {
         if (sequence !== openSequence || !dialog.open) return;
-        message.textContent = 'Saved items are temporarily unavailable. Close this panel and try again.';
+        if (error.status === 401) showSignIn();
+        else message.textContent = 'Saved items are temporarily unavailable. Close this panel and try again.';
       }
-      paint();
-    });
+    }
+    button.addEventListener('click', () => open());
     dialog.querySelector('.guide-save-close').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('close', clearPortal);
+    window.addEventListener('pagehide', () => {
+      if (dialog.open) dialog.close();
+      clearPortal();
+      toast.hidden = true;
+    });
+    document.addEventListener('visibilitychange', async () => {
+      if (!dialog.open || !portal) return;
+      controls.hidden = true;
+      if (document.hidden) return;
+      const sequence = openSequence;
+      try {
+        await savedItems.verify(portal.scope);
+        if (sequence === openSequence && dialog.open) paint();
+      } catch (error) {
+        if (sequence !== openSequence || !dialog.open) return;
+        if (error.status === 401) showSignIn();
+        else {
+          clearPortal();
+          message.textContent = 'Reopen this panel to access Saved.';
+        }
+      }
+    });
     chooser.addEventListener('change', () => {
       notePanel.hidden = true;
       message.textContent = '';
@@ -159,7 +218,11 @@
         timer = setTimeout(() => { if (!toast.contains(document.activeElement)) toast.hidden = true; }, 8000);
       } catch (error) {
         if (sequence !== openSequence || !dialog.open) return;
-        message.textContent = error.message || 'This item could not be saved. Please try again.';
+        if (error.status === 401) showSignIn();
+        else {
+          if (error.code === 'account_changed') clearPortal();
+          message.textContent = error.message || 'This item could not be saved. Please try again.';
+        }
       } finally {
         if (sequence === openSequence && dialog.open) {
           pending = false;
@@ -167,6 +230,14 @@
         }
       }
     });
+
+    const resume = new URL(location.href);
+    if (resume.searchParams.get('save') === '1') {
+      resume.searchParams.delete('save');
+      const href = resume.pathname + resume.search + resume.hash;
+      history.replaceState(history.state, '', href);
+      if (savedItems.safeHref(href)) window.requestAnimationFrame(() => open(href));
+    }
   }
 
   window.DegreeGuideSave = {attach};

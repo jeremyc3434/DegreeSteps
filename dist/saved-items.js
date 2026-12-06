@@ -8,9 +8,14 @@
   const list = document.getElementById('saved-items');
   const empty = document.getElementById('saved-empty');
   const status = document.getElementById('saved-status');
+  const signIn = document.getElementById('saved-sign-in');
   const failure = document.getElementById('saved-load-failure');
   const loadError = document.getElementById('saved-error');
-  let loadId = 0;
+  let loadId = 0, displayedScope;
+
+  function signInRequired(error) {
+    return error?.status === 401 || error?.code === 'sign_in_required';
+  }
 
   function showError(node, message) {
     node.textContent = message;
@@ -18,6 +23,7 @@
   }
 
   function showEmptyState() {
+    if (document.hidden) return;
     const hasItems = list.childElementCount > 0;
     list.hidden = !hasItems;
     empty.hidden = hasItems;
@@ -69,7 +75,15 @@
         try {
           await submit();
         } catch (cause) {
-          if (card.isConnected) showError(error, cause.message || 'This change could not be saved. Please try again.');
+          if (!card.isConnected) return;
+          if (signInRequired(cause)) {
+            ++loadId;
+            showSignIn();
+            signIn.querySelector('a').focus();
+          } else if (['account_changed', 'owner_mismatch'].includes(cause?.code)) {
+            heading.focus();
+            load();
+          } else showError(error, cause.message || 'This change could not be saved. Please try again.');
         } finally {
           controls.forEach(control => { control.disabled = false; });
         }
@@ -106,31 +120,55 @@
   }
 
   function clearItems() {
+    displayedScope = undefined;
     list.replaceChildren();
     list.hidden = true;
     empty.hidden = true;
   }
 
-  async function load() {
-    const current = ++loadId;
+  function showSignIn() {
     clearItems();
+    failure.hidden = true;
+    signIn.hidden = false;
+    status.textContent = '';
+  }
+
+  async function load({ retainEditor = false } = {}) {
+    const current = ++loadId;
+    const editor = retainEditor && list.querySelector('form:not([hidden])');
+    if (editor) list.hidden = true;
+    else clearItems();
+    signIn.hidden = true;
     failure.hidden = true;
     status.textContent = 'Opening Saved…';
     try {
       const { items, scope } = await window.DegreeSavedItems.list();
       if (current !== loadId) return;
-      list.replaceChildren(...items.map(item => itemView(item, scope)).filter(Boolean));
+      if (!editor || scope !== displayedScope) {
+        list.replaceChildren(...items.map(item => itemView(item, scope)).filter(Boolean));
+        displayedScope = scope;
+      }
       showEmptyState();
-    } catch {
+    } catch (cause) {
       if (current !== loadId) return;
-      loadError.textContent = 'Saved items could not be opened. Please try again.';
-      failure.hidden = false;
+      if (signInRequired(cause)) showSignIn();
+      else {
+        clearItems();
+        loadError.textContent = 'Saved items could not be opened. Please try again.';
+        failure.hidden = false;
+      }
     }
     if (current === loadId) status.textContent = '';
   }
 
   document.getElementById('saved-retry').addEventListener('click', () => { heading.focus(); load(); });
-  window.addEventListener('degreepath:account', load);
+  window.addEventListener('degreepath:account', () => load());
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      ++loadId;
+      list.hidden = true;
+    } else load({ retainEditor: true });
+  });
   window.addEventListener('pagehide', () => { loadId++; clearItems(); });
   window.addEventListener('pageshow', event => { if (event.persisted) load(); });
   load();

@@ -29,6 +29,24 @@ test('course workspace login returns only safe navigation context, never assignm
  assert.equal(result.data.returnTo,'/learn.html?courseId=course_123&title=Business+101&provider=Sophia');
 });
 
+test('email login returns only the approved Saved pages and exact guide targets',async()=>{
+ const {env}=fixture(c=>c.url.pathname==='/auth/v1/token'?answer(tokens):answer(verified));
+ const guide='/high-school/dual-enrollment/', checklist='/high-school/homeschool-dual-enrollment/application-checklist/';
+ const login=returnTo=>call(env,'/api/auth/login',{method:'POST',body:{email:'student@example.com',password:'long-password',returnTo}});
+ for(const path of ['/saved.html',guide+'?save=1#program-university-of-alabama-early-college','/high-school/homeschool-dual-enrollment/course-examples/?save=1#liberty-engl-101']){
+  const result=await login(path);assert.equal(result.status,200);assert.equal(result.data.returnTo,path);
+ }
+ const selected=await login(checklist+'?term=fall-2027&save=1&program=columbus-state&state=OH#oh-columbus-state-fall-2027');
+ assert.equal(selected.data.returnTo,checklist+'?state=oh&program=columbus-state&term=fall-2027&save=1#oh-columbus-state-fall-2027');
+ for(const unsafe of [guide+'#program-alabama',guide+'?save=1',guide+'?save=1&save=1#program-alabama',guide+'?save=1&note=private#program-alabama',guide+'?save=1#program%0Aalabama',
+  '/high-school/dual-enrollment/index.html?save=1#program-alabama','/high-school/other-guide/?save=1#example','/high-school/helper/../dual-enrollment/?save=1#program-alabama',
+  '/high-school/help/%2e%2e/dual-enrollment/?save=1#program-alabama','https://evil.invalid'+guide+'?save=1#program-alabama',
+  checklist+'?program=columbus-state&term=fall-2027&save=1#oh-columbus-state-fall-2027',
+  checklist+'?state=fl&program=columbus-state&term=fall-2027&save=1#oh-columbus-state-fall-2027']){
+  assert.equal((await login(unsafe)).data.returnTo,'/account.html',unsafe);
+ }
+});
+
 test('sign-in identity is available independently of saved-plan storage and never returns credentials',async()=>{
  const {env,calls}=fixture(c=>{assert.equal(c.url.pathname,'/auth/v1/user');return answer(verified);});
  env.DB={prepare(){throw Error('Identity must not access the plan database');}};
@@ -223,6 +241,25 @@ test('Google OAuth uses PKCE and a same-browser HttpOnly verifier, and safely ex
  const exchange=calls.find(c=>c.url.searchParams.get('grant_type')==='pkce');assert.equal(exchange.body.auth_code,'auth-code');assert.match(exchange.body.code_verifier,/^[A-Za-z0-9_-]{64}$/);
  const expected=Buffer.from(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(exchange.body.code_verifier))).toString('base64url');assert.equal(location.searchParams.get('code_challenge'),expected);
  assert(complete.response.headers.getSetCookie().some(c=>c.startsWith('__Host-degreepath_access=')));
+});
+
+test('Google and confirmed email sign-up retain the approved guide anchor without adding stray query fields',async()=>{
+ const {env}=fixture(c=>{
+  if(c.url.pathname.endsWith('/settings'))return answer({external:{email:true,google:true}});
+  if(c.url.pathname.endsWith('/signup'))return answer({id:uuid,email:verified.email});
+  return c.url.pathname.endsWith('/token')?answer(tokens):answer(verified);
+ });
+ const guide='/high-school/dual-enrollment/?save=1#program-university-of-alabama-early-college';
+ const checklist='/high-school/homeschool-dual-enrollment/application-checklist/?state=oh&program=columbus-state&term=fall-2027&save=1#oh-columbus-state-fall-2027';
+ for(const returnTo of [guide,checklist,'/saved.html']){
+  const begin=await call(env,'/auth/google?returnTo='+encodeURIComponent(returnTo));
+  const callback=await call(env,'/auth/complete?code=auth-code',{cookie:cookieJar(begin.response)});
+  assert.equal(callback.response.headers.get('Location'),returnTo);
+ }
+ const signup=await call(env,'/api/auth/signup',{method:'POST',body:{email:verified.email,password:'secure password',returnTo:guide}});
+ assert.equal(signup.data.needsConfirmation,true);
+ const callback=await call(env,'/auth/complete?code=auth-code',{cookie:cookieJar(signup.response)});
+ assert.equal(callback.response.headers.get('Location'),guide);
 });
 
 test('email signup and recovery use PKCE and do not disclose account existence',async()=>{
