@@ -28,6 +28,8 @@ const priorReady=[
 const paths=['content/catalog/sophia-liberty-baseline-identities-reviewed-2026-11-18.json','content/catalog/liberty-extra-sophia-identities-reviewed-2026-11-24.json','content/curricula/snapshots/liberty/health-upper-provider-identities-2026-11-18-reviewed.json','content/catalog/liberty-psychology-study-identities-reviewed-2026-11-24.json','content/catalog/liberty-core-sophia-identities-reviewed-2026-11-24.json','content/catalog/liberty-core-study-identities-reviewed-2026-11-24.json','content/catalog/liberty-upper-psychology-study-identities-reviewed-2026-11-24.json'];
 const documents=await Promise.all(paths.map(read)),guide=await read('content/transfer-awards/snapshots/liberty-online-guide-awards-reviewed-2026-11-18.json'),kit=await loadKit('content/pathway-kits/liberty');
 const scopedStudy=await read('content/research-batches/liberty-human-services-psyc316-reviewed-2026-11-29.json');
+const originalHistoryReview=await read('content/curricula/snapshots/liberty/history-online-baseline-review-2026-11-24.json');
+const originalHistorySelections=Object.fromEntries(originalHistoryReview.choices.map(choice=>[choice.requirementId,choice.optionId]));
 // Only these exact awards gained the reviewed online associate placement on November 25.
 const interdisciplinaryAAAwards=new Set([
  'liberty-online-baseline-soph-0016-to-envr-215',
@@ -122,14 +124,15 @@ test('reusable awards stay inside their reviewed programs, online format and cat
   for(const patch of [{slug:'unreviewed-program'},{slug:'psychology-bs-online'},{level:'master'},{modalities:['campus']},{catalog:'2027–2028'}])assert.equal(inScope(row,{...p,...patch},kit),false,row.id+' rejects '+JSON.stringify(patch));
  }
 });
-test('every selected outside course in the three baselines retains independent current source facts and a separate exact Liberty award',()=>{
+test('every selected outside course in the retained three receiving-award baselines keeps independent source facts and its separate Liberty award',()=>{
  const compiled=compileKit(kit).doc.models,expectedOutside={'history-bs-online':69,'human-services-bs-online':63,'psychology-addictions-online':69};let scopedChecked=0;
  for(const slug of programs){
   const p=kit.programs.find(p=>p.slug===slug),model=compiled.find(model=>model.id===p.modelId),sources=new Map(model.sources.map(source=>[source.id,source]));
-  assert.equal(Object.keys(model.reviewedBaselineChoices.optionSelections).length,model.requirements.length);
+  const selections=slug==='history-bs-online'?originalHistorySelections:model.reviewedBaselineChoices.optionSelections,nativeRequirements=model.requirements.filter(requirement=>requirement.credits>0);
+  assert.equal(Object.keys(selections).length,nativeRequirements.length);
   let outsideCredits=0;
-  for(const requirement of model.requirements){
-   const selected=model.reviewedBaselineChoices.optionSelections[requirement.id],option=requirement.options.find(option=>option.id===selected);
+  for(const requirement of nativeRequirements){
+   const selected=selections[requirement.id],option=requirement.options.find(option=>option.id===selected);
    if(!option){assert.equal(selected,'university-'+requirement.id);assert(!requirement.options.some(option=>option.provider==='University'));continue;}
    if(option.provider==='University')continue;
    const target=scopedStudy.targets.find(target=>target.newOptionId===option.id);

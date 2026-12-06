@@ -8,9 +8,11 @@ const read=async path=>JSON.parse(await readFile(new URL('../'+path,import.meta.
 const program=await read('content/pathway-kits/liberty/programs/history-bs-online.json');
 const review=await read('content/curricula/snapshots/liberty/history-online-baseline-review-2026-11-24.json');
 const model=(await read('dist/data/curricula/liberty-history-online.json')).models.find(value=>value.id===program.modelId);
-const planFor=(value=model,selections=value.reviewedBaselineChoices.optionSelections)=>Planner.generate(value,{providers:value.defaultProviders,allowConditional:true,priority:'transfer',completed:[],optionSelections:selections,optimizationNodeBudget:12000});
+const originalSelections=Object.fromEntries(review.choices.map(choice=>[choice.requirementId,choice.optionId]));
+const currentShortfallReview=await read('content/research-batches/liberty-cli-history-shortfall-reviewed-2026-12-06.json');
+const planFor=(value=model,selections=originalSelections)=>Planner.generate(value,{providers:value.defaultProviders,allowConditional:true,priority:'transfer',completed:[],optionSelections:selections,optimizationNodeBudget:12000});
 
-test('History publishes a complete distinct 120-credit baseline while preserving residency and original credits',()=>{
+test('the retained November24 History receiving-award baseline still has69 outside credits with its original selections',()=>{
  const plan=planFor(),quality=assessPathwayQuality({model,plan,asOf:review.checkedOn});
  assert.equal(quality.publication.ready,true);
  assert.equal(quality.research.blockingFindings,0);
@@ -19,13 +21,13 @@ test('History publishes a complete distinct 120-credit baseline while preserving
  assert.equal(plan.totals.majorInstitutional,36);
  assert.equal(plan.totals.confirmed,0);
  assert.equal(plan.totals.reported,0);
- assert(plan.rows.every(row=>row.status==='planned'&&row.option.evidence==='published'));
+ assert(plan.rows.filter(row=>row.credits>0).every(row=>row.status==='planned'&&row.option?.evidence==='published'));
  assert.equal(plan.validation.academicCountsValid,true);
  assert.equal(plan.validation.policyChecksComplete,true);
  assert.deepEqual(plan.validation.errors,[]);
- const automatic=Planner.generate(model,{providers:model.defaultProviders,allowConditional:true,priority:'transfer',completed:[],optimizationNodeBudget:12000});
- assert.deepEqual(automatic.rows.map(row=>row.option.id),plan.rows.map(row=>row.option.id));
- const outside=plan.rows.filter(row=>row.option.provider!=='University');
+ const balance=plan.rows.find(row=>row.requirementId===model.degreeCreditBalancePolicy.balanceRequirementIds[0]);
+ assert.equal(balance.credits,0);assert.equal(balance.option,null);
+ const outside=plan.rows.filter(row=>row.credits>0&&row.option?.provider!=='University');
  assert.equal(new Set(outside.map(row=>row.option.provider+'|'+row.option.code)).size,outside.length);
  for(const row of outside){
   assert.equal(row.option.credits,row.credits);
@@ -99,7 +101,7 @@ test('HIST 491 retains the correct course alternatives, senior standing and onli
 test('conditional alternatives and a newly discovered academic question remain blocking when selected',()=>{
  const pending=model.requirements.find(row=>row.id==='hist-300').options.find(option=>option.provider==='Study.com'&&option.eligibilityReview?.eligibleToStart===false);
  assert(pending);
- const plan=planFor(model,{...model.reviewedBaselineChoices.optionSelections,'hist-300':pending.id});
+ const plan=planFor(model,{...originalSelections,'hist-300':pending.id});
  const quality=assessPathwayQuality({model,plan,asOf:review.checkedOn});
  assert.equal(quality.publication.ready,false);
  assert(quality.findings.some(value=>value.code==='provider-eligibility'&&value.blocking));
@@ -110,4 +112,17 @@ test('conditional alternatives and a newly discovered academic question remain b
  const cli=model.requirements.find(row=>row.id==='theo-104').options.find(option=>option.provider==='Christian Leaders Institute');
  assert(cli&&cli.evidence==='conditional');
  assert.equal(planFor().rows.find(row=>row.requirementId==='theo-104').option.provider,'University');
+});
+
+
+test('the separate December6 CLI-enabled History default uses the source-bound three-credit option and one-credit balance',()=>{
+ const target=currentShortfallReview.targets[0],plan=Planner.generate(model,{providers:[...model.defaultProviders,target.provider],allowConditional:false,priority:'transfer',completed:[],optionSelections:model.reviewedBaselineChoices.optionSelections,optimizationNodeBudget:12000}),quality=assessPathwayQuality({model,plan,asOf:currentShortfallReview.checkedOn});
+ assert.equal(review.checkedOn,'2026-11-24');assert.equal(currentShortfallReview.checkedOn,'2026-12-06');
+ assert.equal(quality.publication.ready,true);assert.equal(plan.validation.academicCountsValid,true);assert.equal(plan.validation.policyChecksComplete,true);
+ assert.deepEqual([plan.totals.accounted,plan.totals.external,plan.totals.institutional,plan.totals.upper,plan.totals.majorInstitutional],[120,72,48,42,36]);
+ const source=plan.rows.find(row=>row.requirementId===target.requirementId),balance=plan.rows.find(row=>row.requirementId===target.balance.requirementId);
+ assert.equal(source.option.id,target.newOptionId);assert.equal(source.credits,3);assert.equal(source.option.sourceCredits,3);assert.equal(source.option.sourceCreditSystem,'semester');assert.equal(source.option.universityMapRecord.credits,4);
+ assert.equal(source.option.reviewedProofSha256,currentShortfallReview.proofSha256);assert.equal(source.option.mappingReviewId,currentShortfallReview.id);
+ assert.equal(balance.option.code,'INFT 151');assert.equal(balance.option.provider,'University');assert.equal(balance.credits,1);
+ assert.equal(plan.totals.confirmed,0);assert.equal(plan.totals.reported,0);
 });
