@@ -24,7 +24,7 @@
   // Three destinations only: This week (coursework), My plan (degree, credits, courses) and Explore (degrees, schools,
   // community). Everything else is reached from inside one of them, the More menu or the account avatar.
   // Course help lives in the secondary links (sidebar) and the More menu (phone), so no main tab claims it.
-  const active = page === 'saved.html' ? 'saved' : page === 'learn.html' ? 'learn' : ['week.html','assignment.html'].includes(page) ? 'week' : preferenceView ? 'preferences' : page === 'help.html' ? 'help' : page === 'account.html' ? 'account' : ['admin.html','growth.html','coverage.html'].includes(page) ? 'admin' : ['programs.html','credits-worth.html','school.html','request-plan.html','campuses.html','guided.html','library.html','community.html','template-import.html'].includes(page) ? 'programs' : 'plan';
+  const active = page === 'learn.html' ? 'learn' : ['week.html','assignment.html'].includes(page) ? 'week' : preferenceView ? 'preferences' : page === 'help.html' ? 'help' : page === 'account.html' ? 'account' : ['admin.html','growth.html','coverage.html'].includes(page) ? 'admin' : ['programs.html','credits-worth.html','school.html','request-plan.html','campuses.html','guided.html','library.html','community.html','template-import.html'].includes(page) ? 'programs' : page === 'saved.html' ? 'saved' : 'plan';
   const links = [
     {id:'week',title:'This week',href:'week.html',icon:'week'},
     {id:'plan',title:'My plan',href:'plan.html',icon:'plan'},

@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {createTrustedDatabase} from './scripts/d1-snapshot.mjs';
+import {D1_SNAPSHOT_TABLES} from './db/d1-snapshot-registry.mjs';
 import {OPERATOR_SNAPSHOT_LAYOUT} from './server/operator-snapshot.mjs';
 const SNAPSHOT_QUERIES=OPERATOR_SNAPSHOT_LAYOUT.statements+(OPERATOR_SNAPSHOT_LAYOUT.pages>1?OPERATOR_SNAPSHOT_LAYOUT.pages:0);
 
@@ -28,7 +29,7 @@ function paused(response){assert.equal(response.status,503);assert.equal(respons
 
 for(const {kind,worker}of workers){
   test(kind+': source freeze rejects all application API methods before identity, data, providers or background work',async t=>{
-    const f=fixture(t),paths=['/api','/api/auth','/api/operations','/api/catalog/programs?limit=1','/api/catalog/degree-link?url=https%3A%2F%2Fexample.invalid','/api/curriculum?program=liberty','/api/portal/session','/api/portal/plans','/api/portal/transcript-import','/api/community/session','/api/community/feed','/api/community/evidence','/api/colleges/status','/api/admin/colleges','/api/admin/academic-coverage','/api/growth/events','/api/admin/growth-summary','/api/admin/academic-coverage/facts/synthetic/review','/api/templates','/api/templates/requests','/api/plan-starters','/api/plan-starters/moderation','/api/admin/templates','/api/admin/ai-connection','/api/admin/ai-connection/test','/api/unknown-future-route'];
+    const f=fixture(t),paths=['/api','/api/auth','/api/operations','/api/catalog/programs?limit=1','/api/catalog/degree-link?url=https%3A%2F%2Fexample.invalid','/api/curriculum?program=liberty','/api/portal/session','/api/portal/plans','/api/portal/saved-items','/api/portal/transcript-import','/api/community/session','/api/community/feed','/api/community/evidence','/api/colleges/status','/api/admin/colleges','/api/admin/academic-coverage','/api/growth/events','/api/admin/growth-summary','/api/admin/academic-coverage/facts/synthetic/review','/api/templates','/api/templates/requests','/api/plan-starters','/api/plan-starters/moderation','/api/admin/templates','/api/admin/ai-connection','/api/admin/ai-connection/test','/api/unknown-future-route'];
     for(const path of paths)for(const method of ['GET','HEAD','POST','PUT','PATCH','DELETE','OPTIONS']){
       const response=await worker.fetch(f.request(path,{method}),f.env,f.ctx);paused(response);
       if(method==='HEAD')assert.equal(await response.text(),'');else{const value=await response.json();assert.equal(value.code,'migration_readonly');assert.equal(value.error,'We’re finishing a site update. Your saved work is safe. Please try again shortly.');}
@@ -60,7 +61,7 @@ for(const {kind,worker}of workers){
     f.env.OPERATOR_EXPORT_TOKEN_SHA256=createHash('sha256').update(key).digest('hex');f.env.OPERATOR_EXPORT_EXPIRES_AT=new Date(Date.now()+60000).toISOString();f.env.OPERATOR_EXPORT_ORIGIN=origin;
     f.env.DB={prepare(sql){queries.push(sql);assert.match(sql,/^(?:WITH|SELECT)\b/);return{sql};},async batch(statements){sqlite.exec('BEGIN');try{const result=statements.map(statement=>({success:true,results:sqlite.prepare(statement.sql).all()}));sqlite.exec('COMMIT');return result;}catch(error){sqlite.exec('ROLLBACK');throw error;}}};
     const invalid=await worker.fetch(new Request(origin+'/api/operations/snapshot',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'}),f.env,f.ctx);assert.equal(invalid.status,401);assert.equal(queries.length,0);
-    const response=await worker.fetch(new Request(origin+'/api/operations/snapshot',{method:'POST',headers:{'Content-Type':'application/json','X-DegreeSteps-Export-Key':key},body:'{}'}),f.env,f.ctx);assert.equal(response.status,200);const value=await response.json();assert.equal(value.tables.length,68);assert(value.tables.every(table=>table.count===0));assert.equal(queries.length,SNAPSHOT_QUERIES);assert.equal(sqlite.prepare('SELECT total_changes() AS n').get().n,0);
+    const response=await worker.fetch(new Request(origin+'/api/operations/snapshot',{method:'POST',headers:{'Content-Type':'application/json','X-DegreeSteps-Export-Key':key},body:'{}'}),f.env,f.ctx);assert.equal(response.status,200);const value=await response.json();assert.deepEqual(value.tables.map(table=>table.name).sort(),D1_SNAPSHOT_TABLES.map(table=>table.name).sort());assert(value.tables.every(table=>table.count===0));assert.equal(queries.length,SNAPSHOT_QUERIES);assert.equal(sqlite.prepare('SELECT total_changes() AS n').get().n,0);
     assert.equal(f.calls.provider,0);assert.equal(f.calls.queue,0);assert.equal(f.calls.external,0);
   });
 
