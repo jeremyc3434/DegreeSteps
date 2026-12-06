@@ -4,6 +4,7 @@ import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import Catalog from './dist/program-catalog.js';
 import {buildProgramFit} from './scripts/program-fit-metadata.mjs';
+import {loadProgramManifests,selectProgramManifests,groupProgramManifestBindings} from './scripts/pathway-factory/program-manifest.mjs';
 
 const read=async path=>JSON.parse(await readFile(new URL(path,import.meta.url),'utf8'));
 const review=await read('./content/discovery/program-fit-reviews.json');
@@ -31,7 +32,8 @@ const tesuExpected=['curriculum-tesu-ba-english','curriculum-tesu-ba-liberal-stu
 const tesuBusinessExpected=['curriculum-tesu-bsba-human-resources-organizational-management','curriculum-tesu-bsba-marketing','curriculum-tesu-bs-general-management'].sort();
 const tesuAdditionalExpected=['curriculum-tesu-bs-computer-information-systems','curriculum-tesu-bs-healthcare-management'].sort();
 const tesuDecemberExpected=['curriculum-tesu-bs-international-business'];
-const tesuGroups=new Map([['tesu-standard-online-undergraduate-scheduled-reviewed-20261126',tesuExpected],['tesu-business-expansion-standard-online-scheduled-20261126',tesuBusinessExpected],['tesu-business-expansion-standard-online-scheduled-20261127',tesuAdditionalExpected],['tesu-business-expansion-standard-online-scheduled-20261205',tesuDecemberExpected]]);
+const tesuManifestRoster=selectProgramManifests(await loadProgramManifests(),{schoolId:'tesu'}),tesuGroups=new Map(groupProgramManifestBindings(tesuManifestRoster,{kind:'fit'}).map(group=>[group.id,group.programs.map(entry=>entry.modelId).sort()]));
+const frozenPublishedTESU=new Set([...tesuExpected,...tesuBusinessExpected,...tesuAdditionalExpected].filter(id=>id!=='curriculum-tesu-bsba-marketing'));
 
 test('scheduled-course discovery evidence stays bound to the exact reviewed Liberty degree editions',async()=>{
  assert.equal(review.schemaVersion,1);
@@ -92,7 +94,7 @@ test('TESU standard scheduled coursework has its own exact program bindings and 
  for(const binding of record.programBindings){
   if(binding.modelId==='curriculum-tesu-bsba-marketing')assert(!published.has(binding.modelId),'A genuine scheduled-course classification does not publish the held Marketing plan');
   else if(binding.modelId==='curriculum-tesu-bs-international-business')assert(!published.has(binding.modelId),'The exact December 5 scheduled-course review does not publish an International Business plan with unresolved transfer-required choices');
-  else assert(published.has(binding.modelId),binding.modelId+' remains a published scheduled plan');
+  else if(frozenPublishedTESU.has(binding.modelId))assert(published.has(binding.modelId),binding.modelId+' remains a published scheduled plan');
   const entry=registry.models.find(entry=>entry.id===binding.modelId);assert(entry);
   const payload=await read('./dist/'+entry.path),model=(payload.models||[payload]).find(model=>model.id===binding.modelId);
   assert.equal(model.school,'Thomas Edison State University');assert.equal(model.level,'bachelor');assert.equal(model.format,'Online');

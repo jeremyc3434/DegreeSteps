@@ -1,0 +1,373 @@
+{
+  "kind": "reviewed-plan-starter-projection",
+  "version": 1,
+  "id": "seed-waldorf-business-management-ba-residential",
+  "review": {
+    "status": "reviewed",
+    "checkedOn": "2026-12-06",
+    "by": "DegreeSteps source review"
+  },
+  "program": {
+    "path": "content/pathway-kits/waldorf/programs/business-management-ba-residential-2026.json",
+    "sha256": "dbde1914fe8fdb39013ccdf498fd8c2365567da7267abc672ea48346cc920fa8"
+  },
+  "school": {
+    "path": "content/pathway-kits/waldorf/school.json",
+    "sha256": "9fae706b95adad2d7496684cdb16e554e249355a75e6a4d922e7a983d88a7ab0"
+  },
+  "modality": "campus",
+  "sourceId": "waldorf-campus-catalog-2026-2027",
+  "sources": [
+    {
+      "id": "waldorf-campus-catalog-2026-2027",
+      "url": "https://waldorf.edu/media/1l0p0vfz/waldorf-university-catalog-2026-2027-vol-121.pdf",
+      "capture": "content/source-captures/waldorf-campus-2026-11-29/6aacafdaacc76823.txt",
+      "sha256": "6aacafdaacc76823ffedc495d1abdc5f386c5fc7a02190f1b7fabb87b424b583",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "id": "waldorf-campus-business-page-2026-11-29",
+      "url": "https://waldorf.edu/degree-programs/bachelors/ba-business/",
+      "capture": "content/source-captures/waldorf-campus-2026-11-29/76308e05ad361e8f.txt",
+      "sha256": "76308e05ad361e8fe6b5c78d9c10602f6da56cde7226d872a11d46d2c870fac8",
+      "checkedOn": "2026-11-29"
+    }
+  ],
+  "details": "Full 124-semester-credit residential BA starting outline for the Management track. The itemized Business Core totals 55 credits, despite a 54-credit subtotal printed in the catalog; the current official program page corroborates 55. Add 15 Management credits and 54 unique Core credits to reach 124. MTH 101-or-higher (four credits), BUS 330 Speech (three) and BUS 340 Global (three) satisfy Core categories while counting once in the Business Core. Non-major electives account for 17 of the 54 unique Core credits. The published 75% transfer policy yields a theoretical 93-credit ceiling and 31-credit university minimum; it does not establish 93 applicable course matches, residence eligibility or a one-year completion guarantee. The eight-credit internship remains required at Waldorf. Prior-AA waivers apply only through the official audit. No outside courses are selected or implied. The original academic kit remains a draft.",
+  "requirements": [
+    {
+      "id": "hum-100",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "hum-100"
+      ],
+      "sourceId": "waldorf-campus-catalog-2026-2027",
+      "title": "Warrior Seminar",
+      "section": "Residential Core"
+    },
+    {
+      "id": "eng-120",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "eng-120"
+      ],
+      "sourceId": "waldorf-campus-catalog-2026-2027",
+      "title": "Composition I: Reading and Writing",
+      "section": "Residential Core"
+    },
+    {
+      "id": "eng-121",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "eng-121"
+      ],
+      "sourceId": "waldorf-campus-catalog-2026-2027",
+      "title": "Composition II: Rhetoric and Written Argument",
+      "section": "Residential Core"
+    },
+    {
+      "id": "phl-111",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "phl-111"
+      ],
+      "sourceId": "waldorf-campus-catalog-2026-2027",
+      "title": "Critical Thinking",
+      "section": "Residential Core"
+    },
+    {
+      "id": "rel-435a",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "rel-435a"
+      ],
+      "sourceId": "waldorf-campus-catalog-2026-2027",
+      "title": "Life, Meaning, and Vocation",
+      "section": "Residential Core"
+    },
+    {
+      "id": "eng-212",
+      "kind": "choice-block",
+      "sourceRequirementIds": [
+        "eng-212"
+      ],
+      "sourceId": "waldorf-campus-catalog-2026-2027",
+      "title": "Literature elective — 200 level or above",
+      "section": "Residential Core"
+    },
+    {
+      "id": "rel-103",
+      "kind": "choice-block",
+      "sourceRequirementIds": [
+        "rel-103"
+      ],
+      "sourceId": "waldorf-campus-catalog-2026-2027",
+      "title": "Religion or Philosophy elective",
+      "section": "Residential Core"
+    },
+    {
+      "id": "his-110",
+      "kind": "choice-block",
+      "sourceRequirementIds": [
+        "his-110"
+      ],
+      "sourceId": "waldorf-campus-catalog-2026-2027",
+      "title": "History elective",
+      "section": "Residential Core"
+    },
+    {
+      "id": "hum-120",
+      "kind": "choice-block",
+      "sourceRequirementIds": [
+        "hum-120"
+      ],
+      "sourceId": "waldorf-campus-catalog-2026-2027",
+      "title": "Arts and Humanities elective",
+      "section": "Residential Core"
+    },
+    {
+      "id": "bio-105",
+      "kind": "choice-block",
+      "sourceRequirementIds": [
+        "bio-105"
+      ],
+      "sourceId": "waldorf-campus-catalog-2026-2027",
+      "title": "Science elective with laboratory",
+      "section": "Residential Core"
+    },
+    {
+      "id": "residential-core-11",
+      "kind": "choice-block",
+      "sourceRequirementIds": [
+        "psy-111",
+        "soc-221"
+      ],
+      "sourceId": "waldorf-campus-catalog-2026-2027",
+      "title": "Social and Behavioral Science electives",
+      "section": "Residential Core",
+      "details": "Six credits from approved social/behavioral science choices. The source model’s Psychology and Sociology examples are not mandatory."
+    },
+    {
+      "id": "residential-core-12",
+      "kind": "choice-block",
+      "sourceRequirementIds": [
+        "his-120",
+        "his-161",
+        "art-121",
+        "spe-111",
+        "psy-232",
+        "hpe-212"
+      ],
+      "sourceId": "waldorf-campus-catalog-2026-2027",
+      "title": "Non-major electives",
+      "section": "Residential Core",
+      "details": "Seventeen credits not applied to the primary major field. The source model’s named example courses are not mandatory."
+    },
+    {
+      "id": "bus-155",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "bus-155"
+      ],
+      "sourceId": "waldorf-campus-catalog-2026-2027",
+      "title": "Computer Applications",
+      "section": "Business core"
+    },
+    {
+      "id": "bus-220",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "bus-220"
+      ],
+      "sourceId": "waldorf-campus-catalog-2026-2027",
+      "title": "Principles of Accounting",
+      "section": "Business core"
+    },
+    {
+      "id": "bus-225",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "bus-225"
+      ],
+      "sourceId": "waldorf-campus-catalog-2026-2027",
+      "title": "Managerial Accounting",
+      "section": "Business core"
+    },
+    {
+      "id": "bus-300",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "bus-300"
+      ],
+      "sourceId": "waldorf-campus-catalog-2026-2027",
+      "title": "Principles of Management",
+      "section": "Business core"
+    },
+    {
+      "id": "bus-322",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "bus-322"
+      ],
+      "sourceId": "waldorf-campus-catalog-2026-2027",
+      "title": "Marketing",
+      "section": "Business core"
+    },
+    {
+      "id": "bus-330",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "bus-330"
+      ],
+      "sourceId": "waldorf-campus-catalog-2026-2027",
+      "title": "Business Communications",
+      "section": "Business core"
+    },
+    {
+      "id": "bus-340",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "bus-340"
+      ],
+      "sourceId": "waldorf-campus-catalog-2026-2027",
+      "title": "International Business",
+      "section": "Business core"
+    },
+    {
+      "id": "bus-380",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "bus-380"
+      ],
+      "sourceId": "waldorf-campus-catalog-2026-2027",
+      "title": "Strategic Business Management",
+      "section": "Business core"
+    },
+    {
+      "id": "bus-410",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "bus-410"
+      ],
+      "sourceId": "waldorf-campus-catalog-2026-2027",
+      "title": "Business Law",
+      "section": "Business core"
+    },
+    {
+      "id": "bus-450",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "bus-450"
+      ],
+      "sourceId": "waldorf-campus-catalog-2026-2027",
+      "title": "Senior Seminar",
+      "section": "Business core"
+    },
+    {
+      "id": "bus-495",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "bus-495"
+      ],
+      "sourceId": "waldorf-campus-catalog-2026-2027",
+      "title": "Business Internship",
+      "section": "Business core"
+    },
+    {
+      "id": "eco-251",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "eco-251"
+      ],
+      "sourceId": "waldorf-campus-catalog-2026-2027",
+      "title": "Macroeconomics",
+      "section": "Business core"
+    },
+    {
+      "id": "eco-252",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "eco-252"
+      ],
+      "sourceId": "waldorf-campus-catalog-2026-2027",
+      "title": "Microeconomics",
+      "section": "Business core"
+    },
+    {
+      "id": "mth-201",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "mth-201"
+      ],
+      "sourceId": "waldorf-campus-catalog-2026-2027",
+      "title": "Elementary Statistics",
+      "section": "Business core"
+    },
+    {
+      "id": "bus-320",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "bus-320"
+      ],
+      "sourceId": "waldorf-campus-catalog-2026-2027",
+      "title": "Financial Management",
+      "section": "Management track"
+    },
+    {
+      "id": "bus-324",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "bus-324"
+      ],
+      "sourceId": "waldorf-campus-catalog-2026-2027",
+      "title": "Production and Operations Management",
+      "section": "Management track"
+    },
+    {
+      "id": "bus-326",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "bus-326"
+      ],
+      "sourceId": "waldorf-campus-catalog-2026-2027",
+      "title": "Organizational Theory and Behavior",
+      "section": "Management track"
+    },
+    {
+      "id": "bus-413",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "bus-413"
+      ],
+      "sourceId": "waldorf-campus-catalog-2026-2027",
+      "title": "Entrepreneurship and Small Business Management",
+      "section": "Management track"
+    },
+    {
+      "id": "bus-425",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "bus-425"
+      ],
+      "sourceId": "waldorf-campus-catalog-2026-2027",
+      "title": "Human Resources Management",
+      "section": "Management track"
+    },
+    {
+      "id": "mth-101",
+      "kind": "choice-block",
+      "sourceRequirementIds": [
+        "mth-101"
+      ],
+      "sourceId": "waldorf-campus-catalog-2026-2027",
+      "title": "Mathematics — MTH 101 or higher",
+      "section": "Business core",
+      "details": "Four-credit baseline allocation. Also satisfies the Residential Core mathematics requirement and counts once; the actual approved course quantity remains subject to the university audit."
+    }
+  ],
+  "policyFields": [
+    "institutionMinCredits",
+    "externalMaxCredits",
+    "upperMinCredits"
+  ]
+}

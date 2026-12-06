@@ -1,0 +1,367 @@
+{
+  "kind": "reviewed-plan-starter-projection",
+  "version": 1,
+  "id": "seed-california-baptist-business-administration-management-bs-campus",
+  "review": {
+    "status": "reviewed",
+    "checkedOn": "2026-12-06",
+    "by": "DegreeSteps source review"
+  },
+  "program": {
+    "path": "content/pathway-kits/california-baptist/programs/business-administration-management-bs-campus.json",
+    "sha256": "1598a08b58345c1d754b79960d32c50cec9520d0bd18815e29156cc9595b9108"
+  },
+  "school": {
+    "path": "content/pathway-kits/california-baptist/school.json",
+    "sha256": "b32018dd35f20fbbaaba7366ffbc83e14aef69f8d28eb5d6ad0df9e9a3840751"
+  },
+  "modality": "campus",
+  "sourceId": "cbu-campus-major",
+  "sources": [
+    {
+      "id": "cbu-campus-ge",
+      "url": "https://undergraduate.catalog.calbaptist.edu/academics/genedrequirements/bachelor",
+      "capture": "content/source-captures/california-baptist-campus-2026-11-29/543ea596ed908ad2.txt",
+      "sha256": "543ea596ed908ad2f9567ca62efe76a33062fa1208aaf3ad0b6e6bef1247ec93",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "id": "cbu-campus-graduation",
+      "url": "https://undergraduate.catalog.calbaptist.edu/academics/academicinfo/graduation",
+      "capture": "content/source-captures/california-baptist-campus-2026-11-29/6d53ca47b9ccba14.txt",
+      "sha256": "6d53ca47b9ccba145461b35a155524aba9974cc4ae4d8b885d8fff8c6734c74b",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "id": "cbu-campus-major",
+      "url": "https://calbaptist.edu/academics/programs/bachelor-of-science-business-administration/courses",
+      "capture": "content/source-captures/california-baptist-campus-2026-11-29/0331e883add126c8.txt",
+      "sha256": "0331e883add126c889c15ed2a33abec2979de97b82e220908f25f1c5825f3f30",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "id": "cbu-campus-transfer",
+      "url": "https://undergraduate.catalog.calbaptist.edu/academics/academicinfo/policies-standards",
+      "capture": "content/source-captures/california-baptist-campus-2026-11-29/083e463c30387437.txt",
+      "sha256": "083e463c30387437c477ef46cf4a8d2c961b81191afd515d6b0af80781a866a1",
+      "checkedOn": "2026-11-29"
+    }
+  ],
+  "details": "Full 124-semester-unit Riverside-campus BS starting outline, with a Management concentration. BUSA 2180 also satisfies three Civic World units and CSYS 2700 also satisfies Personal World; both count once. General education uses a 43-unit baseline before those overlaps and any approved transfer certification waiver. The 100-unit institutional acceptance ceiling is separate from the 36-unit CBU minimum, so it does not imply a 24-unit finish. At least 39 upper-division units are required, including 30 at CBU. The published 30-unit exam ceiling concerns AP/CLEP/DANTES/IB and is not a general civilian ACE/Sophia limit; it is deliberately omitted from the broad alternative-credit cap. No outside courses are selected or implied.",
+  "requirements": [
+    {
+      "id": "acct2500",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "acct2500"
+      ],
+      "sourceId": "cbu-campus-major",
+      "title": "Principles of Accounting I",
+      "section": "Business core"
+    },
+    {
+      "id": "acct2510",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "acct2510"
+      ],
+      "sourceId": "cbu-campus-major",
+      "title": "Principles of Accounting II",
+      "section": "Business core"
+    },
+    {
+      "id": "busa1010",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "busa1010"
+      ],
+      "sourceId": "cbu-campus-major",
+      "title": "Introduction to Business",
+      "section": "Business core"
+    },
+    {
+      "id": "busa2170",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "busa2170"
+      ],
+      "sourceId": "cbu-campus-major",
+      "title": "Microeconomics",
+      "section": "Business core"
+    },
+    {
+      "id": "busa2180",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "busa2180"
+      ],
+      "sourceId": "cbu-campus-major",
+      "title": "Macroeconomics",
+      "section": "Business core"
+    },
+    {
+      "id": "busa2370",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "busa2370"
+      ],
+      "sourceId": "cbu-campus-major",
+      "title": "Management Based on Bibl Prin",
+      "section": "Business core"
+    },
+    {
+      "id": "csys2700",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "csys2700"
+      ],
+      "sourceId": "cbu-campus-major",
+      "title": "Business IT Application",
+      "section": "Business core"
+    },
+    {
+      "id": "busa3030",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "busa3030"
+      ],
+      "sourceId": "cbu-campus-major",
+      "title": "Business Finance",
+      "section": "Business core"
+    },
+    {
+      "id": "busa3150",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "busa3150"
+      ],
+      "sourceId": "cbu-campus-major",
+      "title": "Business Statistics",
+      "section": "Business core"
+    },
+    {
+      "id": "busa3340",
+      "kind": "choice-block",
+      "sourceRequirementIds": [
+        "busa3340"
+      ],
+      "sourceId": "cbu-campus-major",
+      "title": "International Business — BUSA 3340 or BUSA 3340G",
+      "section": "Business core",
+      "upperLevel": true,
+      "details": "The official business core permits BUSA 3340 or BUSA 3340G. Choose one three-unit course; no particular delivery or Study Away availability is implied."
+    },
+    {
+      "id": "busa3560",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "busa3560"
+      ],
+      "sourceId": "cbu-campus-major",
+      "title": "Business Communication Strateg",
+      "section": "Business core"
+    },
+    {
+      "id": "busa3580",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "busa3580"
+      ],
+      "sourceId": "cbu-campus-major",
+      "title": "Business Law",
+      "section": "Business core"
+    },
+    {
+      "id": "busa4400",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "busa4400"
+      ],
+      "sourceId": "cbu-campus-major",
+      "title": "Quantitative Business Analysis",
+      "section": "Business core"
+    },
+    {
+      "id": "busa4630",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "busa4630"
+      ],
+      "sourceId": "cbu-campus-major",
+      "title": "Business and Organizational Mg",
+      "section": "Business core"
+    },
+    {
+      "id": "busa4850",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "busa4850"
+      ],
+      "sourceId": "cbu-campus-major",
+      "title": "Business Policy and Strategy",
+      "section": "Business core"
+    },
+    {
+      "id": "mktg3330",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "mktg3330"
+      ],
+      "sourceId": "cbu-campus-major",
+      "title": "Principles of Marketing",
+      "section": "Business core"
+    },
+    {
+      "id": "busa3430",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "busa3430"
+      ],
+      "sourceId": "cbu-campus-major",
+      "title": "Human Resource Management",
+      "section": "Management concentration"
+    },
+    {
+      "id": "entr3570",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "entr3570"
+      ],
+      "sourceId": "cbu-campus-major",
+      "title": "Small Business Management",
+      "section": "Management concentration"
+    },
+    {
+      "id": "management-concentration-19",
+      "kind": "choice-block",
+      "sourceRequirementIds": [
+        "busa4350",
+        "busa4750"
+      ],
+      "sourceId": "cbu-campus-major",
+      "title": "Management concentration electives — two distinct approved courses",
+      "section": "Management concentration",
+      "details": "Complete two separate three-unit choices from the published concentration lists. Example BUSA 4350 and BUSA 4750 are not mandatory selections and no course may fill both choices.",
+      "upperLevel": true
+    },
+    {
+      "id": "engl1130",
+      "kind": "choice-block",
+      "sourceRequirementIds": [
+        "engl1130"
+      ],
+      "sourceId": "cbu-campus-ge",
+      "title": "Composition",
+      "section": "General education"
+    },
+    {
+      "id": "engl1230",
+      "kind": "choice-block",
+      "sourceRequirementIds": [
+        "engl1230"
+      ],
+      "sourceId": "cbu-campus-ge",
+      "title": "Intermediate Composition",
+      "section": "General education"
+    },
+    {
+      "id": "math1150",
+      "kind": "choice-block",
+      "sourceRequirementIds": [
+        "math1150"
+      ],
+      "sourceId": "cbu-campus-ge",
+      "title": "Mathematics",
+      "section": "General education"
+    },
+    {
+      "id": "general-education-23",
+      "kind": "choice-block",
+      "sourceRequirementIds": [
+        "chst1100",
+        "chst1300",
+        "chst3700"
+      ],
+      "sourceId": "cbu-campus-ge",
+      "title": "Biblical and Theological Core",
+      "section": "General education"
+    },
+    {
+      "id": "pols2130",
+      "kind": "choice-block",
+      "sourceRequirementIds": [
+        "pols2130"
+      ],
+      "sourceId": "cbu-campus-ge",
+      "title": "Remaining Civic World",
+      "section": "General education",
+      "details": "This baseline counts BUSA 2180 toward the other three Civic World units and CSYS 2700 toward Personal World; those six credits remain in the business core only."
+    },
+    {
+      "id": "wldv1710",
+      "kind": "choice-block",
+      "sourceRequirementIds": [
+        "wldv1710"
+      ],
+      "sourceId": "cbu-campus-ge",
+      "title": "Creative World",
+      "section": "General education"
+    },
+    {
+      "id": "wldv1810",
+      "kind": "choice-block",
+      "sourceRequirementIds": [
+        "wldv1810"
+      ],
+      "sourceId": "cbu-campus-ge",
+      "title": "Cultural World",
+      "section": "General education"
+    },
+    {
+      "id": "general-education-27",
+      "kind": "choice-block",
+      "sourceRequirementIds": [
+        "biol1430",
+        "biol1430l"
+      ],
+      "sourceId": "cbu-campus-ge",
+      "title": "Natural World, including required laboratory allocation",
+      "section": "General education"
+    },
+    {
+      "id": "general-education-28",
+      "kind": "choice-block",
+      "sourceRequirementIds": [
+        "psyc2130",
+        "comm1130"
+      ],
+      "sourceId": "cbu-campus-ge",
+      "title": "Social World",
+      "section": "General education"
+    },
+    {
+      "id": "electives-29",
+      "kind": "choice-block",
+      "sourceRequirementIds": [
+        "entr4420",
+        "entr4620",
+        "entr3620",
+        "busa4640",
+        "ldst4700",
+        "busa4570",
+        "busa3410",
+        "busa3520",
+        "busa4520"
+      ],
+      "sourceId": "cbu-campus-graduation",
+      "title": "Electives",
+      "section": "Electives",
+      "details": "Twenty-seven-unit allocation to reach 124 earned units. The nine example courses in the source model are not mandatory."
+    }
+  ],
+  "policyFields": [
+    "institutionMinCredits",
+    "externalMaxCredits",
+    "upperMinCredits"
+  ]
+}

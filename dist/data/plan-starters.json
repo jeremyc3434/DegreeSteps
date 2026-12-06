@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checkedOn": "2026-12-05",
+  "checkedOn": "2026-12-06",
   "items": [
     {
       "id": "seed-uiu-business-campus-120",
@@ -2504,6 +2504,1476 @@
             "value": 18,
             "status": "published",
             "sourceUrl": "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bs-in-international-business/"
+          }
+        },
+        "choices": []
+      }
+    },
+    {
+      "id": "seed-azusa-pacific-business-management-bs-campus",
+      "revision": 1,
+      "origin": "degreesteps-research",
+      "author": {
+        "alias": "DegreeSteps Research",
+        "kind": "degreesteps-research"
+      },
+      "schoolId": "azusa-pacific",
+      "schoolName": "Azusa Pacific University",
+      "programName": "Business Management, BS — Azusa Campus",
+      "modality": "campus",
+      "catalogYear": "2026–2027",
+      "creditSystem": "semester",
+      "totalCredits": 120,
+      "outlinedCredits": 120,
+      "unallocatedCredits": 0,
+      "requirementCount": 33,
+      "choiceCount": 0,
+      "openChoiceCount": 33,
+      "reviewStatus": "community",
+      "snapshot": {
+        "kind": "degree-plan-starter",
+        "version": 1,
+        "schoolId": "azusa-pacific",
+        "schoolName": "Azusa Pacific University",
+        "programName": "Business Management, BS — Azusa Campus",
+        "programId": "curriculum-azusa-pacific-business-management-bs-campus",
+        "catalogYear": "2026–2027",
+        "modality": "campus",
+        "level": "bachelor",
+        "creditSystem": "semester",
+        "totalCredits": 120,
+        "sourceUrl": "https://catalog.apu.edu/academics/school-business-management/business-entrepreneurship/business-management-ba/business-management-ba.pdf",
+        "details": "Full 120-unit starting outline for the traditional Azusa-campus BS. Business core courses that also satisfy APU Core categories are counted once: BUSI 111 (quantitative reasoning), ECON 250 (social science) and BUSI 370 (intercultural competence). This is the full-Core baseline before transfer-entry waivers; language proficiency uses a three-unit coursework allocation, with any language prerequisite within the elective allocation. CORE 101 depends on transfer-entry units. APU must apply any waiver, placement and final-24-unit residence rule. No outside courses are selected or implied; a 90-unit institutional transfer ceiling is not a verified 90-unit transfer basket. Keep 15 upper-division major units at APU and 16 of the final 24 degree units at APU. With fewer than 30 entering transfer units, exactly one Humanities choice must be Visions of the Good Life (ART 150, HIST 150, ENGL 150 or PHIL 150). With at least 30, that choice is optional. Never take more than one Visions course.",
+        "requirements": [
+          {
+            "id": "fin-100",
+            "code": "FIN 100",
+            "title": "Personal Finance",
+            "credits": 3,
+            "section": "Business core",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.apu.edu/academics/school-business-management/business-entrepreneurship/business-management-ba/business-management-ba.pdf"
+          },
+          {
+            "id": "busi-110",
+            "code": "BUSI 110",
+            "title": "Business and Entrepreneurship",
+            "credits": 3,
+            "section": "Business core",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.apu.edu/academics/school-business-management/business-entrepreneurship/business-management-ba/business-management-ba.pdf"
+          },
+          {
+            "id": "busi-111",
+            "code": "BUSI 111",
+            "title": "Business Statistics",
+            "credits": 3,
+            "section": "Business core",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.apu.edu/academics/school-business-management/business-entrepreneurship/business-management-ba/business-management-ba.pdf"
+          },
+          {
+            "id": "acct-120",
+            "code": "ACCT 120",
+            "title": "Principles of Accounting I",
+            "credits": 3,
+            "section": "Business core",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.apu.edu/academics/school-business-management/business-entrepreneurship/business-management-ba/business-management-ba.pdf"
+          },
+          {
+            "id": "acct-121",
+            "code": "ACCT 121",
+            "title": "Principles of Accounting II",
+            "credits": 3,
+            "section": "Business core",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.apu.edu/academics/school-business-management/business-entrepreneurship/business-management-ba/business-management-ba.pdf"
+          },
+          {
+            "id": "mgmt-210",
+            "code": "MGMT 210",
+            "title": "Principles of Management",
+            "credits": 3,
+            "section": "Business core",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.apu.edu/academics/school-business-management/business-entrepreneurship/business-management-ba/business-management-ba.pdf"
+          },
+          {
+            "id": "busi-250",
+            "code": "BUSI 250",
+            "title": "Introduction to Business Analytics and Artificial Intelligence (AI)",
+            "credits": 3,
+            "section": "Business core",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.apu.edu/academics/school-business-management/business-entrepreneurship/business-management-ba/business-management-ba.pdf"
+          },
+          {
+            "id": "econ-250",
+            "code": "ECON 250",
+            "title": "Principles of Macroeconomics",
+            "credits": 3,
+            "section": "Business core",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.apu.edu/academics/school-business-management/business-entrepreneurship/business-management-ba/business-management-ba.pdf"
+          },
+          {
+            "id": "econ-251",
+            "code": "ECON 251",
+            "title": "Principles of Microeconomics",
+            "credits": 3,
+            "section": "Business core",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.apu.edu/academics/school-business-management/business-entrepreneurship/business-management-ba/business-management-ba.pdf"
+          },
+          {
+            "id": "mktg-260",
+            "code": "MKTG 260",
+            "title": "Principles of Marketing",
+            "credits": 3,
+            "section": "Business core",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.apu.edu/academics/school-business-management/business-entrepreneurship/business-management-ba/business-management-ba.pdf"
+          },
+          {
+            "id": "busi-296",
+            "code": "BUSI 296",
+            "title": "Business Law and Ethics",
+            "credits": 3,
+            "section": "Business core",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.apu.edu/academics/school-business-management/business-entrepreneurship/business-management-ba/business-management-ba.pdf"
+          },
+          {
+            "id": "fin-300",
+            "code": "FIN 300",
+            "title": "Business Finance for Managers",
+            "credits": 3,
+            "section": "Business core",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.apu.edu/academics/school-business-management/business-entrepreneurship/business-management-ba/business-management-ba.pdf"
+          },
+          {
+            "id": "mgmt-350",
+            "code": "MGMT 350",
+            "title": "Business Management Internship",
+            "credits": 3,
+            "section": "Business core",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.apu.edu/academics/school-business-management/business-entrepreneurship/business-management-ba/business-management-ba.pdf"
+          },
+          {
+            "id": "busi-370",
+            "code": "BUSI 370",
+            "title": "International Business",
+            "credits": 3,
+            "section": "Business core",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.apu.edu/academics/school-business-management/business-entrepreneurship/business-management-ba/business-management-ba.pdf"
+          },
+          {
+            "id": "mgmt-450",
+            "code": "MGMT 450",
+            "title": "Strategic Management",
+            "credits": 3,
+            "section": "Business core",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.apu.edu/academics/school-business-management/business-entrepreneurship/business-management-ba/business-management-ba.pdf"
+          },
+          {
+            "id": "business-major-electives-16",
+            "title": "Business management electives — choose five approved courses",
+            "credits": 15,
+            "section": "Business major electives",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.apu.edu/academics/school-business-management/business-entrepreneurship/business-management-ba/business-management-ba.pdf",
+            "details": "Choose five distinct courses from the official major elective list. The source model’s example selections are not mandatory."
+          },
+          {
+            "id": "core-100",
+            "code": "CORE 100",
+            "title": "Cornerstones",
+            "credits": 3,
+            "section": "APU Core",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.apu.edu/academics/general-education/general-education-requirements/general-education-requirements.pdf"
+          },
+          {
+            "id": "sot-150",
+            "code": "SOT 150",
+            "title": "Understanding the Old Testament: Creation, Covenant, Exile, Restoration",
+            "credits": 3,
+            "section": "APU Core",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.apu.edu/academics/general-education/general-education-requirements/general-education-requirements.pdf"
+          },
+          {
+            "id": "writ-110",
+            "code": "WRIT 110",
+            "title": "The Art and Craft of Writing",
+            "credits": 3,
+            "section": "APU Core",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.apu.edu/academics/general-education/general-education-requirements/general-education-requirements.pdf"
+          },
+          {
+            "id": "core-250",
+            "code": "CORE 250",
+            "title": "Seeking Shalom Seminar",
+            "credits": 3,
+            "section": "APU Core",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.apu.edu/academics/general-education/general-education-requirements/general-education-requirements.pdf"
+          },
+          {
+            "id": "core-450",
+            "code": "CORE 450",
+            "title": "Calling and Character Seminar",
+            "credits": 3,
+            "section": "APU Core",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.apu.edu/academics/general-education/general-education-requirements/general-education-requirements.pdf"
+          },
+          {
+            "id": "core-101",
+            "title": "Cultivating Wellness — required for entry with fewer than 60 transfer units",
+            "credits": 2,
+            "section": "APU Core",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.apu.edu/academics/general-education/general-education-requirements/general-education-requirements.pdf",
+            "details": "This allocation retains the full-Core baseline. Apply only official placement, transfer-entry or proficiency decisions; any waived credits must be reallocated to preserve the 120-unit degree minimum."
+          },
+          {
+            "id": "sot-200",
+            "title": "New Testament — approved course choice",
+            "credits": 3,
+            "section": "APU Core",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.apu.edu/academics/general-education/general-education-requirements/general-education-requirements.pdf"
+          },
+          {
+            "id": "sot-250",
+            "title": "Theology and the Christian Life — approved course choice",
+            "credits": 3,
+            "section": "APU Core",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.apu.edu/academics/general-education/general-education-requirements/general-education-requirements.pdf"
+          },
+          {
+            "id": "sot-344",
+            "title": "Upper-division Bible",
+            "credits": 3,
+            "section": "APU Core",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.apu.edu/academics/general-education/general-education-requirements/general-education-requirements.pdf"
+          },
+          {
+            "id": "art-151",
+            "title": "Fine Arts",
+            "credits": 3,
+            "section": "APU Core",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.apu.edu/academics/general-education/general-education-requirements/general-education-requirements.pdf"
+          },
+          {
+            "id": "hist-151",
+            "title": "History",
+            "credits": 3,
+            "section": "APU Core",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.apu.edu/academics/general-education/general-education-requirements/general-education-requirements.pdf"
+          },
+          {
+            "id": "engl-111",
+            "title": "Literature",
+            "credits": 3,
+            "section": "APU Core",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.apu.edu/academics/general-education/general-education-requirements/general-education-requirements.pdf"
+          },
+          {
+            "id": "phil-150",
+            "title": "Philosophy",
+            "credits": 3,
+            "section": "APU Core",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.apu.edu/academics/general-education/general-education-requirements/general-education-requirements.pdf"
+          },
+          {
+            "id": "comm-111",
+            "title": "Oral Communication",
+            "credits": 3,
+            "section": "APU Core",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.apu.edu/academics/general-education/general-education-requirements/general-education-requirements.pdf"
+          },
+          {
+            "id": "biol-101",
+            "title": "Natural Science",
+            "credits": 4,
+            "section": "APU Core",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.apu.edu/academics/general-education/general-education-requirements/general-education-requirements.pdf"
+          },
+          {
+            "id": "span-102",
+            "title": "Ancient or Modern Language proficiency — coursework allocation",
+            "credits": 3,
+            "section": "APU Core",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.apu.edu/academics/general-education/general-education-requirements/general-education-requirements.pdf",
+            "details": "This allocation retains the full-Core baseline. Apply only official placement, transfer-entry or proficiency decisions; any waived credits must be reallocated to preserve the 120-unit degree minimum."
+          },
+          {
+            "id": "electives-33",
+            "title": "Electives, including any language prerequisite",
+            "credits": 12,
+            "section": "Electives",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.apu.edu/policies-procedures/undergraduate/graduation-requirements-commencement/",
+            "details": "Twelve-unit allocation, including a possible three-unit language prerequisite. The named example electives in the source model are not required courses."
+          }
+        ],
+        "policies": {
+          "institutionMinCredits": {
+            "value": 30,
+            "status": "published",
+            "sourceUrl": "https://catalog.apu.edu/policies-procedures/undergraduate/graduation-requirements-commencement/"
+          },
+          "externalMaxCredits": {
+            "value": 90,
+            "status": "published",
+            "sourceUrl": "https://catalog.apu.edu/policies-procedures/undergraduate/transfer-work/"
+          },
+          "majorMinInstitutionCredits": {
+            "value": 15,
+            "status": "published",
+            "sourceUrl": "https://catalog.apu.edu/policies-procedures/undergraduate/graduation-requirements-commencement/"
+          }
+        },
+        "choices": []
+      }
+    },
+    {
+      "id": "seed-waldorf-business-management-ba-residential",
+      "revision": 1,
+      "origin": "degreesteps-research",
+      "author": {
+        "alias": "DegreeSteps Research",
+        "kind": "degreesteps-research"
+      },
+      "schoolId": "waldorf",
+      "schoolName": "Waldorf University",
+      "programName": "Business (B.A.), Management track — Residential",
+      "modality": "campus",
+      "catalogYear": "2026–2027",
+      "creditSystem": "semester",
+      "totalCredits": 124,
+      "outlinedCredits": 124,
+      "unallocatedCredits": 0,
+      "requirementCount": 32,
+      "choiceCount": 0,
+      "openChoiceCount": 32,
+      "reviewStatus": "community",
+      "snapshot": {
+        "kind": "degree-plan-starter",
+        "version": 1,
+        "schoolId": "waldorf",
+        "schoolName": "Waldorf University",
+        "programName": "Business (B.A.), Management track — Residential",
+        "programId": "curriculum-waldorf-business-management-ba-residential-2026",
+        "catalogYear": "2026–2027",
+        "modality": "campus",
+        "level": "bachelor",
+        "creditSystem": "semester",
+        "totalCredits": 124,
+        "sourceUrl": "https://waldorf.edu/media/1l0p0vfz/waldorf-university-catalog-2026-2027-vol-121.pdf",
+        "details": "Full 124-semester-credit residential BA starting outline for the Management track. The itemized Business Core totals 55 credits, despite a 54-credit subtotal printed in the catalog; the current official program page corroborates 55. Add 15 Management credits and 54 unique Core credits to reach 124. MTH 101-or-higher (four credits), BUS 330 Speech (three) and BUS 340 Global (three) satisfy Core categories while counting once in the Business Core. Non-major electives account for 17 of the 54 unique Core credits. The published 75% transfer policy yields a theoretical 93-credit ceiling and 31-credit university minimum; it does not establish 93 applicable course matches, residence eligibility or a one-year completion guarantee. The eight-credit internship remains required at Waldorf. Prior-AA waivers apply only through the official audit. No outside courses are selected or implied. The original academic kit remains a draft.",
+        "requirements": [
+          {
+            "id": "hum-100",
+            "code": "HUM 100",
+            "title": "Warrior Seminar",
+            "credits": 3,
+            "section": "Residential Core",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://waldorf.edu/media/1l0p0vfz/waldorf-university-catalog-2026-2027-vol-121.pdf"
+          },
+          {
+            "id": "eng-120",
+            "code": "ENG 120",
+            "title": "Composition I: Reading and Writing",
+            "credits": 3,
+            "section": "Residential Core",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://waldorf.edu/media/1l0p0vfz/waldorf-university-catalog-2026-2027-vol-121.pdf"
+          },
+          {
+            "id": "eng-121",
+            "code": "ENG 121",
+            "title": "Composition II: Rhetoric and Written Argument",
+            "credits": 3,
+            "section": "Residential Core",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://waldorf.edu/media/1l0p0vfz/waldorf-university-catalog-2026-2027-vol-121.pdf"
+          },
+          {
+            "id": "phl-111",
+            "code": "PHL 111",
+            "title": "Critical Thinking",
+            "credits": 3,
+            "section": "Residential Core",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://waldorf.edu/media/1l0p0vfz/waldorf-university-catalog-2026-2027-vol-121.pdf"
+          },
+          {
+            "id": "rel-435a",
+            "code": "REL 435A",
+            "title": "Life, Meaning, and Vocation",
+            "credits": 3,
+            "section": "Residential Core",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://waldorf.edu/media/1l0p0vfz/waldorf-university-catalog-2026-2027-vol-121.pdf"
+          },
+          {
+            "id": "eng-212",
+            "title": "Literature elective — 200 level or above",
+            "credits": 3,
+            "section": "Residential Core",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://waldorf.edu/media/1l0p0vfz/waldorf-university-catalog-2026-2027-vol-121.pdf"
+          },
+          {
+            "id": "rel-103",
+            "title": "Religion or Philosophy elective",
+            "credits": 3,
+            "section": "Residential Core",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://waldorf.edu/media/1l0p0vfz/waldorf-university-catalog-2026-2027-vol-121.pdf"
+          },
+          {
+            "id": "his-110",
+            "title": "History elective",
+            "credits": 3,
+            "section": "Residential Core",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://waldorf.edu/media/1l0p0vfz/waldorf-university-catalog-2026-2027-vol-121.pdf"
+          },
+          {
+            "id": "hum-120",
+            "title": "Arts and Humanities elective",
+            "credits": 3,
+            "section": "Residential Core",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://waldorf.edu/media/1l0p0vfz/waldorf-university-catalog-2026-2027-vol-121.pdf"
+          },
+          {
+            "id": "bio-105",
+            "title": "Science elective with laboratory",
+            "credits": 4,
+            "section": "Residential Core",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://waldorf.edu/media/1l0p0vfz/waldorf-university-catalog-2026-2027-vol-121.pdf"
+          },
+          {
+            "id": "residential-core-11",
+            "title": "Social and Behavioral Science electives",
+            "credits": 6,
+            "section": "Residential Core",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://waldorf.edu/media/1l0p0vfz/waldorf-university-catalog-2026-2027-vol-121.pdf",
+            "details": "Six credits from approved social/behavioral science choices. The source model’s Psychology and Sociology examples are not mandatory."
+          },
+          {
+            "id": "residential-core-12",
+            "title": "Non-major electives",
+            "credits": 17,
+            "section": "Residential Core",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://waldorf.edu/media/1l0p0vfz/waldorf-university-catalog-2026-2027-vol-121.pdf",
+            "details": "Seventeen credits not applied to the primary major field. The source model’s named example courses are not mandatory."
+          },
+          {
+            "id": "bus-155",
+            "code": "BUS 155",
+            "title": "Computer Applications",
+            "credits": 3,
+            "section": "Business core",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://waldorf.edu/media/1l0p0vfz/waldorf-university-catalog-2026-2027-vol-121.pdf"
+          },
+          {
+            "id": "bus-220",
+            "code": "BUS 220",
+            "title": "Principles of Accounting",
+            "credits": 4,
+            "section": "Business core",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://waldorf.edu/media/1l0p0vfz/waldorf-university-catalog-2026-2027-vol-121.pdf"
+          },
+          {
+            "id": "bus-225",
+            "code": "BUS 225",
+            "title": "Managerial Accounting",
+            "credits": 4,
+            "section": "Business core",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://waldorf.edu/media/1l0p0vfz/waldorf-university-catalog-2026-2027-vol-121.pdf"
+          },
+          {
+            "id": "bus-300",
+            "code": "BUS 300",
+            "title": "Principles of Management",
+            "credits": 3,
+            "section": "Business core",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://waldorf.edu/media/1l0p0vfz/waldorf-university-catalog-2026-2027-vol-121.pdf"
+          },
+          {
+            "id": "bus-322",
+            "code": "BUS 322",
+            "title": "Marketing",
+            "credits": 3,
+            "section": "Business core",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://waldorf.edu/media/1l0p0vfz/waldorf-university-catalog-2026-2027-vol-121.pdf"
+          },
+          {
+            "id": "bus-330",
+            "code": "BUS 330",
+            "title": "Business Communications",
+            "credits": 3,
+            "section": "Business core",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://waldorf.edu/media/1l0p0vfz/waldorf-university-catalog-2026-2027-vol-121.pdf"
+          },
+          {
+            "id": "bus-340",
+            "code": "BUS 340",
+            "title": "International Business",
+            "credits": 3,
+            "section": "Business core",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://waldorf.edu/media/1l0p0vfz/waldorf-university-catalog-2026-2027-vol-121.pdf"
+          },
+          {
+            "id": "bus-380",
+            "code": "BUS 380",
+            "title": "Strategic Business Management",
+            "credits": 3,
+            "section": "Business core",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://waldorf.edu/media/1l0p0vfz/waldorf-university-catalog-2026-2027-vol-121.pdf"
+          },
+          {
+            "id": "bus-410",
+            "code": "BUS 410",
+            "title": "Business Law",
+            "credits": 3,
+            "section": "Business core",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://waldorf.edu/media/1l0p0vfz/waldorf-university-catalog-2026-2027-vol-121.pdf"
+          },
+          {
+            "id": "bus-450",
+            "code": "BUS 450",
+            "title": "Senior Seminar",
+            "credits": 4,
+            "section": "Business core",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://waldorf.edu/media/1l0p0vfz/waldorf-university-catalog-2026-2027-vol-121.pdf"
+          },
+          {
+            "id": "bus-495",
+            "code": "BUS 495",
+            "title": "Business Internship",
+            "credits": 8,
+            "section": "Business core",
+            "upperLevel": true,
+            "requiredAtUniversity": true,
+            "sourceUrl": "https://waldorf.edu/media/1l0p0vfz/waldorf-university-catalog-2026-2027-vol-121.pdf"
+          },
+          {
+            "id": "eco-251",
+            "code": "ECO 251",
+            "title": "Macroeconomics",
+            "credits": 3,
+            "section": "Business core",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://waldorf.edu/media/1l0p0vfz/waldorf-university-catalog-2026-2027-vol-121.pdf"
+          },
+          {
+            "id": "eco-252",
+            "code": "ECO 252",
+            "title": "Microeconomics",
+            "credits": 3,
+            "section": "Business core",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://waldorf.edu/media/1l0p0vfz/waldorf-university-catalog-2026-2027-vol-121.pdf"
+          },
+          {
+            "id": "mth-201",
+            "code": "MTH 201",
+            "title": "Elementary Statistics",
+            "credits": 4,
+            "section": "Business core",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://waldorf.edu/media/1l0p0vfz/waldorf-university-catalog-2026-2027-vol-121.pdf"
+          },
+          {
+            "id": "bus-320",
+            "code": "BUS 320",
+            "title": "Financial Management",
+            "credits": 3,
+            "section": "Management track",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://waldorf.edu/media/1l0p0vfz/waldorf-university-catalog-2026-2027-vol-121.pdf"
+          },
+          {
+            "id": "bus-324",
+            "code": "BUS 324",
+            "title": "Production and Operations Management",
+            "credits": 3,
+            "section": "Management track",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://waldorf.edu/media/1l0p0vfz/waldorf-university-catalog-2026-2027-vol-121.pdf"
+          },
+          {
+            "id": "bus-326",
+            "code": "BUS 326",
+            "title": "Organizational Theory and Behavior",
+            "credits": 3,
+            "section": "Management track",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://waldorf.edu/media/1l0p0vfz/waldorf-university-catalog-2026-2027-vol-121.pdf"
+          },
+          {
+            "id": "bus-413",
+            "code": "BUS 413",
+            "title": "Entrepreneurship and Small Business Management",
+            "credits": 3,
+            "section": "Management track",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://waldorf.edu/media/1l0p0vfz/waldorf-university-catalog-2026-2027-vol-121.pdf"
+          },
+          {
+            "id": "bus-425",
+            "code": "BUS 425",
+            "title": "Human Resources Management",
+            "credits": 3,
+            "section": "Management track",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://waldorf.edu/media/1l0p0vfz/waldorf-university-catalog-2026-2027-vol-121.pdf"
+          },
+          {
+            "id": "mth-101",
+            "title": "Mathematics — MTH 101 or higher",
+            "credits": 4,
+            "section": "Business core",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://waldorf.edu/media/1l0p0vfz/waldorf-university-catalog-2026-2027-vol-121.pdf",
+            "details": "Four-credit baseline allocation. Also satisfies the Residential Core mathematics requirement and counts once; the actual approved course quantity remains subject to the university audit."
+          }
+        ],
+        "policies": {
+          "institutionMinCredits": {
+            "value": 31,
+            "status": "published",
+            "sourceUrl": "https://waldorf.edu/media/1l0p0vfz/waldorf-university-catalog-2026-2027-vol-121.pdf"
+          },
+          "externalMaxCredits": {
+            "value": 93,
+            "status": "published",
+            "sourceUrl": "https://waldorf.edu/media/1l0p0vfz/waldorf-university-catalog-2026-2027-vol-121.pdf"
+          },
+          "upperMinCredits": {
+            "value": 37,
+            "status": "published",
+            "sourceUrl": "https://waldorf.edu/media/1l0p0vfz/waldorf-university-catalog-2026-2027-vol-121.pdf"
+          }
+        },
+        "choices": []
+      }
+    },
+    {
+      "id": "seed-tiffin-business-management-bba-campus",
+      "revision": 1,
+      "origin": "degreesteps-research",
+      "author": {
+        "alias": "DegreeSteps Research",
+        "kind": "degreesteps-research"
+      },
+      "schoolId": "tiffin",
+      "schoolName": "Tiffin University",
+      "programName": "Business Management (B.B.A.) — Campus",
+      "modality": "campus",
+      "catalogYear": "2026–2027",
+      "creditSystem": "semester",
+      "totalCredits": 120,
+      "outlinedCredits": 120,
+      "unallocatedCredits": 0,
+      "requirementCount": 33,
+      "choiceCount": 0,
+      "openChoiceCount": 33,
+      "reviewStatus": "community",
+      "snapshot": {
+        "kind": "degree-plan-starter",
+        "version": 1,
+        "schoolId": "tiffin",
+        "schoolName": "Tiffin University",
+        "programName": "Business Management (B.B.A.) — Campus",
+        "programId": "curriculum-tiffin-business-management-bba-campus-2026",
+        "catalogYear": "2026–2027",
+        "modality": "campus",
+        "level": "bachelor",
+        "creditSystem": "semester",
+        "totalCredits": 120,
+        "sourceUrl": "https://www.tiffin.edu/wp-content/uploads/2026_27-Academic-Bulletin.pdf",
+        "details": "Full 120-semester-credit campus BBA starting outline: 36 Tiffin Core, 30 Business Core, 30 Business Management major and 24 open electives/minor. Each course counts once. At least 30 credits must be earned at Tiffin and at least 48 at accredited four-year colleges or universities; Tiffin credits count within the latter minimum. The 90-credit outside ceiling is a 120-minus-30 theoretical bound, not a verified transfer basket or a one-year completion guarantee. The catalog separately caps combined CLEP/exams/AP/CPL/IB at 30 credits. No outside course, ASU stacking strategy or provider equivalency is selected or implied. At least 15 elective credits must be at the 200–400 level. This editorial outline review preserves the original academic kit’s draft status.",
+        "requirements": [
+          {
+            "id": "eng141",
+            "code": "ENG141",
+            "title": "Introduction to Rhetoric and Academic Writing",
+            "credits": 3,
+            "section": "Tiffin Core",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://www.tiffin.edu/wp-content/uploads/2026_27-Academic-Bulletin.pdf"
+          },
+          {
+            "id": "eng142",
+            "code": "ENG142",
+            "title": "Rhetoric and Academic Writing",
+            "credits": 3,
+            "section": "Tiffin Core",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://www.tiffin.edu/wp-content/uploads/2026_27-Academic-Bulletin.pdf"
+          },
+          {
+            "id": "com130",
+            "code": "COM130",
+            "title": "Introduction to Speech Communication in the Digital Era",
+            "credits": 3,
+            "section": "Tiffin Core",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://www.tiffin.edu/wp-content/uploads/2026_27-Academic-Bulletin.pdf"
+          },
+          {
+            "id": "mat273",
+            "code": "MAT273",
+            "title": "Applied Statistics I",
+            "credits": 3,
+            "section": "Tiffin Core",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://www.tiffin.edu/wp-content/uploads/2026_27-Academic-Bulletin.pdf"
+          },
+          {
+            "id": "nat130",
+            "code": "NAT130",
+            "title": "Foundations of Healthy Living",
+            "credits": 3,
+            "section": "Tiffin Core",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://www.tiffin.edu/wp-content/uploads/2026_27-Academic-Bulletin.pdf"
+          },
+          {
+            "id": "dla101",
+            "code": "DLA101",
+            "title": "Digital Literacy and AI Fluency",
+            "credits": 3,
+            "section": "Tiffin Core",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://www.tiffin.edu/wp-content/uploads/2026_27-Academic-Bulletin.pdf"
+          },
+          {
+            "id": "dec100",
+            "code": "DEC100",
+            "title": "Engage",
+            "credits": 3,
+            "section": "Tiffin Core",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://www.tiffin.edu/wp-content/uploads/2026_27-Academic-Bulletin.pdf"
+          },
+          {
+            "id": "dec400",
+            "code": "DEC400",
+            "title": "Impact",
+            "credits": 3,
+            "section": "Tiffin Core",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://www.tiffin.edu/wp-content/uploads/2026_27-Academic-Bulletin.pdf"
+          },
+          {
+            "id": "mat181",
+            "title": "Mathematics — College Algebra, Quantitative Reasoning or Pre-Calculus",
+            "credits": 3,
+            "section": "Tiffin Core",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://www.tiffin.edu/wp-content/uploads/2026_27-Academic-Bulletin.pdf",
+            "details": "Choose MAT 181, MAT 185 or MAT 275; MAT 181 is a source-model example."
+          },
+          {
+            "id": "phi215",
+            "title": "Humanities and reasoning — one approved Core choice",
+            "credits": 3,
+            "section": "Tiffin Core",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://www.tiffin.edu/wp-content/uploads/2026_27-Academic-Bulletin.pdf",
+            "details": "Choose one course from the published eight-course list; PHI 215 is a source-model example."
+          },
+          {
+            "id": "dec200",
+            "title": "Explore or approved DEC 250 alternative",
+            "credits": 3,
+            "section": "Tiffin Core",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://www.tiffin.edu/wp-content/uploads/2026_27-Academic-Bulletin.pdf"
+          },
+          {
+            "id": "dec300",
+            "title": "Connections — DEC 300 or transfer-student DEC 320",
+            "credits": 3,
+            "section": "Tiffin Core",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://www.tiffin.edu/wp-content/uploads/2026_27-Academic-Bulletin.pdf",
+            "details": "The DEC 320 alternative is for transfer students with at least 60 credits; the University applies entry eligibility."
+          },
+          {
+            "id": "acc210",
+            "code": "ACC210",
+            "title": "Financial Accounting",
+            "credits": 3,
+            "section": "Business core",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://www.tiffin.edu/wp-content/uploads/2026_27-Academic-Bulletin.pdf"
+          },
+          {
+            "id": "cst285",
+            "code": "CST285",
+            "title": "Spreadsheet Applications & Data Analysis for Decision Making",
+            "credits": 3,
+            "section": "Business core",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://www.tiffin.edu/wp-content/uploads/2026_27-Academic-Bulletin.pdf"
+          },
+          {
+            "id": "eco221",
+            "code": "ECO221",
+            "title": "Principles of Macroeconomics",
+            "credits": 3,
+            "section": "Business core",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://www.tiffin.edu/wp-content/uploads/2026_27-Academic-Bulletin.pdf"
+          },
+          {
+            "id": "eco222",
+            "code": "ECO222",
+            "title": "Principles of Microeconomics",
+            "credits": 3,
+            "section": "Business core",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://www.tiffin.edu/wp-content/uploads/2026_27-Academic-Bulletin.pdf"
+          },
+          {
+            "id": "fin301",
+            "code": "FIN301",
+            "title": "Business Finance",
+            "credits": 3,
+            "section": "Business core",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://www.tiffin.edu/wp-content/uploads/2026_27-Academic-Bulletin.pdf"
+          },
+          {
+            "id": "law211",
+            "code": "LAW211",
+            "title": "Business Law I",
+            "credits": 3,
+            "section": "Business core",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://www.tiffin.edu/wp-content/uploads/2026_27-Academic-Bulletin.pdf"
+          },
+          {
+            "id": "mgt201",
+            "code": "MGT201",
+            "title": "Management of Organizations",
+            "credits": 3,
+            "section": "Business core",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://www.tiffin.edu/wp-content/uploads/2026_27-Academic-Bulletin.pdf"
+          },
+          {
+            "id": "mgt495",
+            "code": "MGT495",
+            "title": "Organizational Strategy",
+            "credits": 3,
+            "section": "Business core",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://www.tiffin.edu/wp-content/uploads/2026_27-Academic-Bulletin.pdf"
+          },
+          {
+            "id": "mkt151",
+            "code": "MKT151",
+            "title": "Introduction to Marketing",
+            "credits": 3,
+            "section": "Business core",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://www.tiffin.edu/wp-content/uploads/2026_27-Academic-Bulletin.pdf"
+          },
+          {
+            "id": "acc228",
+            "code": "ACC228",
+            "title": "Managerial Accounting",
+            "credits": 3,
+            "section": "Business Management major",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://www.tiffin.edu/wp-content/uploads/2026_27-Academic-Bulletin.pdf"
+          },
+          {
+            "id": "law321",
+            "code": "LAW321",
+            "title": "Employment and Labor Law",
+            "credits": 3,
+            "section": "Business Management major",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://www.tiffin.edu/wp-content/uploads/2026_27-Academic-Bulletin.pdf"
+          },
+          {
+            "id": "mgt221",
+            "code": "MGT221",
+            "title": "Supply Chain Management",
+            "credits": 3,
+            "section": "Business Management major",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://www.tiffin.edu/wp-content/uploads/2026_27-Academic-Bulletin.pdf"
+          },
+          {
+            "id": "mgt301",
+            "code": "MGT301",
+            "title": "Organizational Behavior",
+            "credits": 3,
+            "section": "Business Management major",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://www.tiffin.edu/wp-content/uploads/2026_27-Academic-Bulletin.pdf"
+          },
+          {
+            "id": "mgt312",
+            "code": "MGT312",
+            "title": "Data Analytics for Managers",
+            "credits": 3,
+            "section": "Business Management major",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://www.tiffin.edu/wp-content/uploads/2026_27-Academic-Bulletin.pdf"
+          },
+          {
+            "id": "mgt317",
+            "code": "MGT317",
+            "title": "Human Resource Management",
+            "credits": 3,
+            "section": "Business Management major",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://www.tiffin.edu/wp-content/uploads/2026_27-Academic-Bulletin.pdf"
+          },
+          {
+            "id": "mgt351",
+            "code": "MGT351",
+            "title": "Managing Across Cultures",
+            "credits": 3,
+            "section": "Business Management major",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://www.tiffin.edu/wp-content/uploads/2026_27-Academic-Bulletin.pdf"
+          },
+          {
+            "id": "mgt359",
+            "code": "MGT359",
+            "title": "Small Business Management",
+            "credits": 3,
+            "section": "Business Management major",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://www.tiffin.edu/wp-content/uploads/2026_27-Academic-Bulletin.pdf"
+          },
+          {
+            "id": "mgt404",
+            "code": "MGT404",
+            "title": "Organizational Theory",
+            "credits": 3,
+            "section": "Business Management major",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://www.tiffin.edu/wp-content/uploads/2026_27-Academic-Bulletin.pdf"
+          },
+          {
+            "id": "mgt411",
+            "code": "MGT411",
+            "title": "International Management",
+            "credits": 3,
+            "section": "Business Management major",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://www.tiffin.edu/wp-content/uploads/2026_27-Academic-Bulletin.pdf"
+          },
+          {
+            "id": "mgt470",
+            "title": "Business internship — approved discipline option",
+            "credits": 3,
+            "section": "Business core",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://www.tiffin.edu/wp-content/uploads/2026_27-Academic-Bulletin.pdf",
+            "details": "The Business Core allows ACC 470, FIN 470, MGT 470, MKT 470 or SMG 470; MGT 470 is not the only permitted identity."
+          },
+          {
+            "id": "electives-33",
+            "title": "Open electives or minor",
+            "credits": 24,
+            "section": "Electives",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://www.tiffin.edu/wp-content/uploads/2026_27-Academic-Bulletin.pdf",
+            "details": "Twenty-four semester credits. At least 15 elective credits must be at the 200–400 level. The eight source-model example courses are not mandatory."
+          }
+        ],
+        "policies": {
+          "institutionMinCredits": {
+            "value": 30,
+            "status": "published",
+            "sourceUrl": "https://www.tiffin.edu/wp-content/uploads/2026_27-Academic-Bulletin.pdf"
+          },
+          "externalMaxCredits": {
+            "value": 90,
+            "status": "published",
+            "sourceUrl": "https://www.tiffin.edu/wp-content/uploads/2026_27-Academic-Bulletin.pdf"
+          }
+        },
+        "choices": []
+      }
+    },
+    {
+      "id": "seed-california-baptist-business-administration-management-bs-campus",
+      "revision": 1,
+      "origin": "degreesteps-research",
+      "author": {
+        "alias": "DegreeSteps Research",
+        "kind": "degreesteps-research"
+      },
+      "schoolId": "california-baptist",
+      "schoolName": "California Baptist University",
+      "programName": "Business Administration, BS — Management, Riverside Campus",
+      "modality": "campus",
+      "catalogYear": "2026–2027",
+      "creditSystem": "semester",
+      "totalCredits": 124,
+      "outlinedCredits": 124,
+      "unallocatedCredits": 0,
+      "requirementCount": 29,
+      "choiceCount": 0,
+      "openChoiceCount": 29,
+      "reviewStatus": "community",
+      "snapshot": {
+        "kind": "degree-plan-starter",
+        "version": 1,
+        "schoolId": "california-baptist",
+        "schoolName": "California Baptist University",
+        "programName": "Business Administration, BS — Management, Riverside Campus",
+        "programId": "curriculum-california-baptist-business-administration-management-bs-campus",
+        "catalogYear": "2026–2027",
+        "modality": "campus",
+        "level": "bachelor",
+        "creditSystem": "semester",
+        "totalCredits": 124,
+        "sourceUrl": "https://calbaptist.edu/academics/programs/bachelor-of-science-business-administration/courses",
+        "details": "Full 124-semester-unit Riverside-campus BS starting outline, with a Management concentration. BUSA 2180 also satisfies three Civic World units and CSYS 2700 also satisfies Personal World; both count once. General education uses a 43-unit baseline before those overlaps and any approved transfer certification waiver. The 100-unit institutional acceptance ceiling is separate from the 36-unit CBU minimum, so it does not imply a 24-unit finish. At least 39 upper-division units are required, including 30 at CBU. The published 30-unit exam ceiling concerns AP/CLEP/DANTES/IB and is not a general civilian ACE/Sophia limit; it is deliberately omitted from the broad alternative-credit cap. No outside courses are selected or implied.",
+        "requirements": [
+          {
+            "id": "acct2500",
+            "code": "ACCT2500",
+            "title": "Principles of Accounting I",
+            "credits": 3,
+            "section": "Business core",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://calbaptist.edu/academics/programs/bachelor-of-science-business-administration/courses"
+          },
+          {
+            "id": "acct2510",
+            "code": "ACCT2510",
+            "title": "Principles of Accounting II",
+            "credits": 3,
+            "section": "Business core",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://calbaptist.edu/academics/programs/bachelor-of-science-business-administration/courses"
+          },
+          {
+            "id": "busa1010",
+            "code": "BUSA1010",
+            "title": "Introduction to Business",
+            "credits": 3,
+            "section": "Business core",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://calbaptist.edu/academics/programs/bachelor-of-science-business-administration/courses"
+          },
+          {
+            "id": "busa2170",
+            "code": "BUSA2170",
+            "title": "Microeconomics",
+            "credits": 3,
+            "section": "Business core",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://calbaptist.edu/academics/programs/bachelor-of-science-business-administration/courses"
+          },
+          {
+            "id": "busa2180",
+            "code": "BUSA2180",
+            "title": "Macroeconomics",
+            "credits": 3,
+            "section": "Business core",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://calbaptist.edu/academics/programs/bachelor-of-science-business-administration/courses"
+          },
+          {
+            "id": "busa2370",
+            "code": "BUSA2370",
+            "title": "Management Based on Bibl Prin",
+            "credits": 3,
+            "section": "Business core",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://calbaptist.edu/academics/programs/bachelor-of-science-business-administration/courses"
+          },
+          {
+            "id": "csys2700",
+            "code": "CSYS2700",
+            "title": "Business IT Application",
+            "credits": 3,
+            "section": "Business core",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://calbaptist.edu/academics/programs/bachelor-of-science-business-administration/courses"
+          },
+          {
+            "id": "busa3030",
+            "code": "BUSA3030",
+            "title": "Business Finance",
+            "credits": 3,
+            "section": "Business core",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://calbaptist.edu/academics/programs/bachelor-of-science-business-administration/courses"
+          },
+          {
+            "id": "busa3150",
+            "code": "BUSA3150",
+            "title": "Business Statistics",
+            "credits": 3,
+            "section": "Business core",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://calbaptist.edu/academics/programs/bachelor-of-science-business-administration/courses"
+          },
+          {
+            "id": "busa3340",
+            "title": "International Business — BUSA 3340 or BUSA 3340G",
+            "credits": 3,
+            "section": "Business core",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://calbaptist.edu/academics/programs/bachelor-of-science-business-administration/courses",
+            "details": "The official business core permits BUSA 3340 or BUSA 3340G. Choose one three-unit course; no particular delivery or Study Away availability is implied."
+          },
+          {
+            "id": "busa3560",
+            "code": "BUSA3560",
+            "title": "Business Communication Strateg",
+            "credits": 3,
+            "section": "Business core",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://calbaptist.edu/academics/programs/bachelor-of-science-business-administration/courses"
+          },
+          {
+            "id": "busa3580",
+            "code": "BUSA3580",
+            "title": "Business Law",
+            "credits": 3,
+            "section": "Business core",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://calbaptist.edu/academics/programs/bachelor-of-science-business-administration/courses"
+          },
+          {
+            "id": "busa4400",
+            "code": "BUSA4400",
+            "title": "Quantitative Business Analysis",
+            "credits": 3,
+            "section": "Business core",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://calbaptist.edu/academics/programs/bachelor-of-science-business-administration/courses"
+          },
+          {
+            "id": "busa4630",
+            "code": "BUSA4630",
+            "title": "Business and Organizational Mg",
+            "credits": 3,
+            "section": "Business core",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://calbaptist.edu/academics/programs/bachelor-of-science-business-administration/courses"
+          },
+          {
+            "id": "busa4850",
+            "code": "BUSA4850",
+            "title": "Business Policy and Strategy",
+            "credits": 3,
+            "section": "Business core",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://calbaptist.edu/academics/programs/bachelor-of-science-business-administration/courses"
+          },
+          {
+            "id": "mktg3330",
+            "code": "MKTG3330",
+            "title": "Principles of Marketing",
+            "credits": 3,
+            "section": "Business core",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://calbaptist.edu/academics/programs/bachelor-of-science-business-administration/courses"
+          },
+          {
+            "id": "busa3430",
+            "code": "BUSA3430",
+            "title": "Human Resource Management",
+            "credits": 3,
+            "section": "Management concentration",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://calbaptist.edu/academics/programs/bachelor-of-science-business-administration/courses"
+          },
+          {
+            "id": "entr3570",
+            "code": "ENTR3570",
+            "title": "Small Business Management",
+            "credits": 3,
+            "section": "Management concentration",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://calbaptist.edu/academics/programs/bachelor-of-science-business-administration/courses"
+          },
+          {
+            "id": "management-concentration-19",
+            "title": "Management concentration electives — two distinct approved courses",
+            "credits": 6,
+            "section": "Management concentration",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://calbaptist.edu/academics/programs/bachelor-of-science-business-administration/courses",
+            "details": "Complete two separate three-unit choices from the published concentration lists. Example BUSA 4350 and BUSA 4750 are not mandatory selections and no course may fill both choices."
+          },
+          {
+            "id": "engl1130",
+            "title": "Composition",
+            "credits": 3,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://undergraduate.catalog.calbaptist.edu/academics/genedrequirements/bachelor"
+          },
+          {
+            "id": "engl1230",
+            "title": "Intermediate Composition",
+            "credits": 3,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://undergraduate.catalog.calbaptist.edu/academics/genedrequirements/bachelor"
+          },
+          {
+            "id": "math1150",
+            "title": "Mathematics",
+            "credits": 3,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://undergraduate.catalog.calbaptist.edu/academics/genedrequirements/bachelor"
+          },
+          {
+            "id": "general-education-23",
+            "title": "Biblical and Theological Core",
+            "credits": 9,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://undergraduate.catalog.calbaptist.edu/academics/genedrequirements/bachelor"
+          },
+          {
+            "id": "pols2130",
+            "title": "Remaining Civic World",
+            "credits": 3,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://undergraduate.catalog.calbaptist.edu/academics/genedrequirements/bachelor",
+            "details": "This baseline counts BUSA 2180 toward the other three Civic World units and CSYS 2700 toward Personal World; those six credits remain in the business core only."
+          },
+          {
+            "id": "wldv1710",
+            "title": "Creative World",
+            "credits": 3,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://undergraduate.catalog.calbaptist.edu/academics/genedrequirements/bachelor"
+          },
+          {
+            "id": "wldv1810",
+            "title": "Cultural World",
+            "credits": 3,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://undergraduate.catalog.calbaptist.edu/academics/genedrequirements/bachelor"
+          },
+          {
+            "id": "general-education-27",
+            "title": "Natural World, including required laboratory allocation",
+            "credits": 4,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://undergraduate.catalog.calbaptist.edu/academics/genedrequirements/bachelor"
+          },
+          {
+            "id": "general-education-28",
+            "title": "Social World",
+            "credits": 6,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://undergraduate.catalog.calbaptist.edu/academics/genedrequirements/bachelor"
+          },
+          {
+            "id": "electives-29",
+            "title": "Electives",
+            "credits": 27,
+            "section": "Electives",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://undergraduate.catalog.calbaptist.edu/academics/academicinfo/graduation",
+            "details": "Twenty-seven-unit allocation to reach 124 earned units. The nine example courses in the source model are not mandatory."
+          }
+        ],
+        "policies": {
+          "institutionMinCredits": {
+            "value": 36,
+            "status": "published",
+            "sourceUrl": "https://undergraduate.catalog.calbaptist.edu/academics/academicinfo/graduation"
+          },
+          "externalMaxCredits": {
+            "value": 100,
+            "status": "published",
+            "sourceUrl": "https://undergraduate.catalog.calbaptist.edu/academics/academicinfo/policies-standards"
+          },
+          "upperMinCredits": {
+            "value": 39,
+            "status": "published",
+            "sourceUrl": "https://undergraduate.catalog.calbaptist.edu/academics/academicinfo/graduation"
           }
         },
         "choices": []

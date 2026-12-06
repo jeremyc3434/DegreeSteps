@@ -5,6 +5,7 @@ import {pathToFileURL} from 'node:url';
 import assert from 'node:assert/strict';
 import Starter from '../dist/plan-starter.js';
 import {buildLibertyAAStarterScenarios} from './liberty-aa-starter-scenarios.mjs';
+import {loadOutlineStarters} from './pathway-factory/outline-starters.mjs';
 
 const root=resolve(import.meta.dirname,'..');
 const read=async path=>JSON.parse(await readFile(resolve(root,path),'utf8'));
@@ -118,8 +119,11 @@ export async function buildPlanStarters(){
     const outlinedCredits=snapshot.requirements.reduce((sum,row)=>sum+row.credits,0);
     return {id,revision:1,origin:'degreesteps-research',author:{alias:'DegreeSteps Research',kind:'degreesteps-research'},schoolId:snapshot.schoolId,schoolName:snapshot.schoolName,programName:snapshot.programName,modality:snapshot.modality,catalogYear:snapshot.catalogYear,creditSystem:snapshot.creditSystem,totalCredits:snapshot.totalCredits,outlinedCredits,unallocatedCredits:snapshot.totalCredits-outlinedCredits,requirementCount:snapshot.requirements.length,choiceCount:0,openChoiceCount:snapshot.requirements.length,reviewStatus:'community',snapshot};
   };
-  const priority=[...await buildLibertyAAStarterScenarios(),await buildTESUInternationalBusinessStarter()];
-  return {version:1,checkedOn:'2026-12-05',items:[wrap('seed-uiu-business-campus-120',upperIowa),wrap('seed-cumberlands-business-campus',uc),...priority.map(item=>({...wrap(item.id,item.snapshot),...(item.variants?{variants:item.variants}:{})}))]};
+  const additions=await loadOutlineStarters();
+  const priority=[...await buildLibertyAAStarterScenarios(),await buildTESUInternationalBusinessStarter(),...additions];
+  const items=[wrap('seed-uiu-business-campus-120',upperIowa),wrap('seed-cumberlands-business-campus',uc),...priority.map(item=>({...wrap(item.id,item.snapshot),...(item.variants?{variants:item.variants}:{})}))];
+  assert.equal(new Set(items.map(item=>item.id)).size,items.length,'Starting outline identities must remain unique across authoring pipelines.');
+  return {version:1,checkedOn:['2026-12-05',...additions.map(item=>item.reviewedOn)].sort().at(-1),items};
 }
 
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){

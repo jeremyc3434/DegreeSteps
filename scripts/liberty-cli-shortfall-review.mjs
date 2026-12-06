@@ -7,6 +7,7 @@ import {validateCLICaptures,validateCLIRouteAmendmentCaptures} from './cli-cours
 
 const root=resolve(import.meta.dirname,'..');
 const reviewPath='content/research-batches/liberty-cli-shortfall-reviewed-2026-11-29.json';
+const historyReviewPath='content/research-batches/liberty-cli-history-shortfall-reviewed-2026-12-06.json';
 const list=value=>Array.isArray(value)?value:[],unique=values=>[...new Set(values)],clone=structuredClone;
 const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
 const normalized=value=>String(value??'').normalize('NFKC').replace(/\s+/g,' ').trim();
@@ -15,6 +16,11 @@ const catalog=value=>String(value??'').replace(/[–—]/g,'-');
 const hash=value=>typeof value==='string'&&/^[a-f0-9]{64}$/.test(value);
 const day=value=>typeof value==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(value)&&Number.isFinite(Date.parse(value+'T00:00:00Z'))&&new Date(value+'T00:00:00Z').toISOString().slice(0,10)===value;
 const safePath=value=>typeof value==='string'&&/^content\/[A-Za-z0-9_./-]+\.json$/.test(value)&&!value.split('/').some(part=>['.','..',''].includes(part));
+const safeCapturePath=value=>typeof value==='string'&&/^content\/source-captures\/[a-f0-9]{16}\.txt$/.test(value);
+const reviewedScopes=new Map([
+ ['curriculum-liberty-psychology-bs-online',{minimum:27,maximum:36,allocatedBeforeBalance:33,outsideCredits:78,universityCredits:42,freeElectiveSourceId:'liberty-psychology-online-free-electives-20261129'}],
+ ['curriculum-liberty-history-bs-online',{minimum:36,maximum:45,allocatedBeforeBalance:42,outsideCredits:69,universityCredits:51,freeElectiveSourceId:'liberty-history-degree-review-2026-11-24'}]
+]);
 const verified=new Map();
 function fields(value,keys){assert(value&&typeof value==='object'&&!Array.isArray(value)&&Object.keys(value).every(key=>keys.includes(key))&&keys.every(key=>Object.hasOwn(value,key)),'Unknown or missing reviewed evidence fields.');}
 function frozen(value){if(value&&typeof value==='object'){for(const child of Object.values(value))frozen(child);Object.freeze(value);}return value;}
@@ -31,17 +37,20 @@ export function validateLibertyCLIShortfallReview(review){
  assert(new Set(review.references.map(ref=>ref.kind)).size===3,'All independent historical evidence roles are required.');
  uniqueIds(review.sources);
  for(const source of review.sources){
-  const captured=Object.hasOwn(source,'nativeReceiptPath');
-  fields(source,captured?['id','kind','title','url','checkedOn','roles','shortQuote','nativeReceiptPath','nativeReceiptSha256','originHttpCapture','retrievalMethod']:['id','kind','title','url','checkedOn','roles','snapshotPath','snapshotSha256','freshRetrievalClaimed']);
+  const captured=Object.hasOwn(source,'nativeReceiptPath'),retained=Object.hasOwn(source,'reviewSnapshotPath');
+  fields(source,captured?['id','kind','title','url','checkedOn','roles','shortQuote','nativeReceiptPath','nativeReceiptSha256','originHttpCapture','retrievalMethod']:retained?['id','kind','title','url','checkedOn','roles','shortQuote','reviewSnapshotPath','reviewSnapshotSha256','capturePath','captureSha256','freshRetrievalClaimed']:['id','kind','title','url','checkedOn','roles','snapshotPath','snapshotSha256','freshRetrievalClaimed']);
   const url=new URL(source.url);assert(source.kind==='university'&&url.protocol==='https:'&&!url.username&&!url.password&&!url.port&&(url.hostname==='liberty.edu'||url.hostname.endsWith('.liberty.edu'))&&day(source.checkedOn)&&source.checkedOn<=review.checkedOn&&Array.isArray(source.roles)&&source.roles.length,'Reviewed university sources require the correct authority and role.');
   if(captured)assert(safePath(source.nativeReceiptPath)&&source.nativeReceiptPath.startsWith(dirname(review.retention.manifestPath)+'/')&&hash(source.nativeReceiptSha256)&&normalized(source.shortQuote)&&normalized(source.shortQuote).split(' ').length<=25&&source.originHttpCapture===false,'Every current source needs its exact bounded extraction.');
+  else if(retained)assert(safePath(source.reviewSnapshotPath)&&hash(source.reviewSnapshotSha256)&&safeCapturePath(source.capturePath)&&hash(source.captureSha256)&&normalized(source.shortQuote)&&normalized(source.shortQuote).split(' ').length<=25&&source.freshRetrievalClaimed===false&&source.roles.includes('program-free-elective-range'),'Bind retained program evidence without claiming a fresh retrieval.');
   else assert(safePath(source.snapshotPath)&&hash(source.snapshotSha256)&&source.freshRetrievalClaimed===false,'Do not describe the retained calculator as a new live response.');
  }
  uniqueIds(review.targets);
  const placements=new Set();
  for(const target of review.targets){
   fields(target,['id','modelId','school','format','catalogYear','totalCredits','institutionMinCredits','externalMaxCredits','requirementId','receivingCode','nativeCredits','fromOptionId','newOptionId','sourceIdentityId','provider','providerCode','sourceCredits','sourceCreditSystem','sourceUpper','rawReceivingMapCredits','mapInstitutionCode','mapSourceId','academicRoute','gradeCriterion','prerequisite','policySourceIds','balanceCourseSourceIds','freeElectiveSourceIds','balance','historicalOnlyOptionIds','historicalOnlyReason','baseline','conditions']);
+  const scope=reviewedScopes.get(target.modelId);assert(scope,'Only an exact independently reviewed program may opt in.');
   assert(normalized(target.modelId)&&target.school==='Liberty University'&&target.format==='Online'&&target.catalogYear==='2026-2027'&&target.totalCredits===120&&target.institutionMinCredits===30&&target.externalMaxCredits===90,'Only the independently reviewed online degree policy is supported.');
+  assert.deepEqual(target.freeElectiveSourceIds,[scope.freeElectiveSourceId],'An exact program needs its own retained elective-range authority.');
   const placement=target.modelId+':'+target.requirementId;assert(!placements.has(placement),'One reviewed target per requirement.');placements.add(placement);
   assert(target.provider==='Christian Leaders Institute'&&code(target.providerCode)==='THE101'&&code(target.receivingCode)==='THEO104'&&target.nativeCredits===4&&target.rawReceivingMapCredits===4&&target.sourceCredits===3&&target.sourceCreditSystem==='semester'&&target.sourceUpper===null&&target.mapInstitutionCode==='M12424'&&normalized(target.sourceIdentityId)&&normalized(target.newOptionId)&&target.newOptionId!==target.fromOptionId,'Original source credits and the raw university map must remain distinct.');
   fields(target.academicRoute,['kind','academicSchool','sourceCreditSystem','academicTranscriptRequired','freeCdsStudyAwardsAcademicCredit','personalAdmissionGuaranteed','sourceIds']);
@@ -49,8 +58,8 @@ export function validateLibertyCLIShortfallReview(review){
   fields(target.gradeCriterion,['minimumLetterGrade','minimumProviderPercent','providerPassingPercent','sourceIds']);assert(target.gradeCriterion.minimumLetterGrade==='C−'&&target.gradeCriterion.minimumProviderPercent===70&&target.gradeCriterion.providerPassingPercent===60&&list(target.gradeCriterion.sourceIds).length,'Provider completion alone is below the transfer grade minimum.');
   fields(target.prerequisite,['code','title','completionStatus','additionalDegreeCredit','sourceIds']);assert(code(target.prerequisite.code)==='MIN100'&&target.prerequisite.title==='Christian Leaders Connections'&&target.prerequisite.completionStatus==='personal-task-unresolved'&&target.prerequisite.additionalDegreeCredit===0&&list(target.prerequisite.sourceIds).length,'MIN100completion is personal and cannot manufacture extra degree credit.');
   fields(target.balance,['requirementId','optionId','code','title','credits','nativeRequirementCredits','freeElectiveRange']);fields(target.balance.freeElectiveRange,['minimum','maximum','allocatedBeforeBalance']);
-  assert(code(target.balance.code)==='INFT151'&&target.balance.title==='Mobile Media Techniques'&&target.balance.credits===1&&target.balance.nativeRequirementCredits===0&&target.balance.freeElectiveRange.minimum===27&&target.balance.freeElectiveRange.maximum===36&&target.balance.freeElectiveRange.allocatedBeforeBalance===33&&normalized(target.balance.requirementId)&&normalized(target.balance.optionId),'The only balance is the named one-credit course inside the reviewed elective range.');
-  fields(target.baseline,['outsideCredits','universityCredits','totalCredits']);assert(target.baseline.outsideCredits===78&&target.baseline.universityCredits===42&&target.baseline.totalCredits===120,'Retain the actual published baseline for the pilot witness.');
+  assert(code(target.balance.code)==='INFT151'&&target.balance.title==='Mobile Media Techniques'&&target.balance.credits===1&&target.balance.nativeRequirementCredits===0&&target.balance.freeElectiveRange.minimum===scope.minimum&&target.balance.freeElectiveRange.maximum===scope.maximum&&target.balance.freeElectiveRange.allocatedBeforeBalance===scope.allocatedBeforeBalance&&normalized(target.balance.requirementId)&&normalized(target.balance.optionId),'The only balance is the named one-credit course inside the reviewed elective range.');
+  fields(target.baseline,['outsideCredits','universityCredits','totalCredits']);assert(target.baseline.outsideCredits===scope.outsideCredits&&target.baseline.universityCredits===scope.universityCredits&&target.baseline.totalCredits===120,'Retain the actual published baseline for the pilot witness.');
   assert(Array.isArray(target.historicalOnlyOptionIds)&&target.historicalOnlyOptionIds.length===1&&target.historicalOnlyOptionIds[0]===target.fromOptionId&&normalized(target.historicalOnlyReason),'Preserve the historical raw-map choice while excluding it from new credit counting.');
   for(const key of ['policySourceIds','balanceCourseSourceIds','freeElectiveSourceIds'])assert(Array.isArray(target[key])&&target[key].length>0&&new Set(target[key]).size===target[key].length&&target[key].every(id=>review.sources.some(source=>source.id===id)),'University source role references must resolve.');
   assert(review.sources.some(source=>source.id===target.mapSourceId&&source.roles.includes('receiving-school-transfer-map'))&&Array.isArray(target.conditions)&&target.conditions.length>0&&target.conditions.every(value=>typeof value==='string'&&normalized(value)),'A target needs its separately retained map and personal conditions.');
@@ -68,13 +77,22 @@ export async function validateLibertyCLIShortfallCaptures(review,{base=root}={})
  validateLibertyCLIShortfallReview(review);const loaded=new Map();
  for(const ref of review.references)loaded.set(ref.kind,(await retainedJSON(base,ref.path,ref.sha256)).value);
  const amendment=loaded.get('route-amendment'),original=loaded.get('original-provider-review'),map=loaded.get('receiving-map-snapshot');
- assert(amendment.kind==='christian-leaders-route-amendment'&&amendment.version===1&&amendment.provider==='Christian Leaders Institute'&&amendment.checkedOn===review.checkedOn,'Use the new independently reviewed route amendment.');
+ assert(amendment.kind==='christian-leaders-route-amendment'&&amendment.version===1&&amendment.provider==='Christian Leaders Institute'&&day(amendment.checkedOn)&&amendment.checkedOn<=review.checkedOn,'Use the new independently reviewed route amendment.');
  assert.equal(amendment.previousOriginalIdentityReview.sha256,review.references.find(ref=>ref.kind==='original-provider-review').sha256,'Original source review reference changed.');
  await validateCLICaptures(original,{base});
  await validateCLIRouteAmendmentCaptures(amendment,{base});
  await validateObservationManifest(base,review.retention,'liberty-cli-shortfall-native-retention',review.sources);
  const referenceIds=new Map([...amendment.sources,...original.sources,...review.sources].map(source=>[source.id,source]));
  for(const target of review.targets){
+  for(const id of target.freeElectiveSourceIds){
+   const source=review.sources.find(item=>item.id===id);if(!source.reviewSnapshotPath)continue;
+   const snapshot=(await retainedJSON(base,source.reviewSnapshotPath,source.reviewSnapshotSha256)).value;
+   assert(snapshot.id==='liberty-history-online-baseline-2026-11-24'&&snapshot.modelId===target.modelId&&snapshot.catalogYear===target.catalogYear&&snapshot.format===target.format&&snapshot.totalCredits===120&&snapshot.checkedOn===source.checkedOn&&snapshot.allocationReview?.freeElectiveCredits===target.balance.freeElectiveRange.allocatedBeforeBalance,'Retained exact History scope and allocation changed.');
+   const retainedSource=list(snapshot.sources).find(item=>item.id===source.id);
+   assert(retainedSource?.url===source.url&&retainedSource.checkedOn===source.checkedOn&&retainedSource.capture===source.capturePath&&retainedSource.captureContentHash==='sha256:'+source.captureSha256&&list(snapshot.quotes).some(quote=>quote.sourceId===source.id&&normalized(quote.text)===normalized(source.shortQuote)),'Retained program URL, quote and capture binding changed.');
+   const file=resolve(base,source.capturePath),info=await lstat(file);assert(info.isFile()&&!info.isSymbolicLink()&&info.size>0&&info.size<=8*1024*1024,'Retain bounded source text.');const bytes=await readFile(file);assert.equal(digest(bytes),source.captureSha256,'Retained program capture bytes changed.');
+   assert(normalized(bytes.toString('utf8')).includes(normalized(source.shortQuote)),'The exact elective range must appear in retained source text.');
+  }
   const offering=original.courses.find(course=>course.identityId===target.sourceIdentityId);assert(offering&&code(offering.code)===code(target.providerCode)&&offering.sourceCredits===3&&offering.sourceCreditSystem==='semester'&&offering.academicSchool==='Leadership Excellence School'&&offering.sourceUpper===null,'The actual original LES source offering must match.');
   const route=amendment.routes.find(route=>route.id===target.academicRoute.kind);assert(route?.collegeCreditRoute===true&&route.requiresLesAdmission===true&&route.fullDegreeEnrollmentRequired===false&&amendment.resolvedFacts.freeCdsAccountAloneEstablishesAcademicCredit===false,'Do not promote CDS units as LES semester credits.');
   assert(amendment.coursePrerequisite.prerequisiteCode==='MIN100'&&amendment.coursePrerequisite.prerequisiteTitle===target.prerequisite.title&&amendment.gradeCriterion.minimumPercentForThisProviderScale===target.gradeCriterion.minimumProviderPercent,'Prerequisite or transfer grade proof changed.');
@@ -88,8 +106,11 @@ export async function validateLibertyCLIShortfallCaptures(review,{base=root}={})
 
 export const libertyCLIShortfallReview=frozen(JSON.parse(await readFile(resolve(root,reviewPath),'utf8')));
 await validateLibertyCLIShortfallCaptures(libertyCLIShortfallReview);
+export const libertyCLIHistoryShortfallReview=frozen(JSON.parse(await readFile(resolve(root,historyReviewPath),'utf8')));
+await validateLibertyCLIShortfallCaptures(libertyCLIHistoryShortfallReview);
 
-export function applyLibertyCLIShortfallReview(input,review=libertyCLIShortfallReview){
+export function applyLibertyCLIShortfallReview(input,review){
+ if(review===undefined)return applyLibertyCLIShortfallReview(applyLibertyCLIShortfallReview(input,libertyCLIShortfallReview),libertyCLIHistoryShortfallReview);
  validateLibertyCLIShortfallReview(review);const proof=verified.get(review.proofSha256);assert(proof,'Validate retained primary evidence before applying another review.');
  if(input?.school!=='Liberty University'||input?.auditProvenance?.status==='student-provided'||input?.appliedTransferWaiver||input?.derivedVariant||input?.transferWaiverVariant||input?.variantOf||input?.derivedFrom)return input;
  const targets=review.targets.filter(target=>target.modelId===input.id&&target.format===input.format&&target.catalogYear===catalog(input.catalogYear||input.catalog));if(!targets.length)return input;

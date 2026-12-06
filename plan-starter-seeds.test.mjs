@@ -3,14 +3,11 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {buildPlanStarters} from './scripts/build-plan-starters.mjs';
 import Starter from './dist/plan-starter.js';
+import inventory from './test-support/editorial-starter-inventory.cjs';
 
 test('editorial starting outlines preserve published categories without preselecting baseline courses',async()=>{
  const data=await buildPlanStarters();
- assert.deepEqual(data.items.map(item=>item.id).sort(),[
-  'seed-uiu-business-campus-120','seed-cumberlands-business-campus',
-  'seed-liberty-accounting-aa-online','seed-liberty-apologetics-aa-online',
-  'seed-liberty-religion-aa-online','seed-tesu-international-business'
- ].sort());
+ assert.deepEqual(data.items.map(item=>item.id).sort(),inventory.currentStarterIds());
  const uiu=data.items.find(item=>item.schoolId==='upper-iowa'),uc=data.items.find(item=>item.schoolId==='cumberlands');
  assert.equal(uiu.outlinedCredits,120);assert.equal(uiu.unallocatedCredits,0);
  assert.equal(uc.outlinedCredits,76);assert.equal(uc.unallocatedCredits,44);

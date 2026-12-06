@@ -22,6 +22,30 @@ const ownedConstraints=['policyEvidence','upperGroupMinimums','existingCreditRev
 export const manifestMajorRequirements=program=>list(program.requirements).filter(row=>row.category==='major'&&row.group!=='business-core').map(row=>Object.fromEntries(Object.entries(row).filter(([key])=>key!=='optionRows')));
 export const manifestConstraints=program=>Object.fromEntries(ownedConstraints.filter(key=>Object.hasOwn(program.modelFields||{},key)).map(key=>[key,copy(program.modelFields[key])]));
 
+/** Group only explicitly declared review/profile identities. Dates and titles do
+ * not grant membership. Empty bindings are useful for unpriced outlines and do
+ * not become approvals, estimates or course recommendations. */
+export function groupProgramManifestBindings(programs,{kind}={}){
+ const fields={rate:['pricing','rateIds'],fit:['context','fitReviewIds'],requirements:['context','requirementReviewIds']};
+ assert(kind==='placements'||Object.hasOwn(fields,kind),'An explicit manifest binding kind is required');
+ assert(Array.isArray(programs),'An explicit programme roster is required');
+ const groups=new Map();
+ for(const program of programs){
+  const scope={schoolId:program.schoolId,catalog:program.catalog,level:program.level,creditSystem:program.creditSystem,totalCredits:program.totalCredits,modalities:[...program.modalities].sort()};
+  const review=kind==='placements'?program.placementReview:null;
+  const values=review?[review.id]:kind==='placements'?[]:program[fields[kind][0]]?.[fields[kind][1]];
+  assert(Array.isArray(values),'Bindings must be explicit, including an empty unavailable list');unique(values,'Programme binding IDs');
+  for(const bindingId of values){
+   assert(text(bindingId),'A binding needs its exact reviewed identity');
+   let group=groups.get(bindingId);
+   if(group){assert.deepEqual(group.scope,scope,'A shared '+kind+' binding cannot cross school, catalog, level, units, degree size or delivery');if(review)assert.deepEqual(group.review,review,'One placement review identity cannot name different retained packets');}
+   else{group={id:bindingId,kind,scope,programs:[],...(review?{review:copy(review)}:{})};groups.set(bindingId,group);}
+   assert(!group.programs.some(entry=>entry.modelId===program.modelId),'A binding cannot repeat a model');group.programs.push(program);
+  }
+ }
+ return deepFreeze([...groups.values()].map(value=>copy(value)));
+}
+
 /** Validate explicit scope and bindings before any stage receives a roster. */
 export function validateProgramManifest(document){
  assert.equal(document?.kind,'pathway-factory-program-manifest');assert.equal(document.version,1);
@@ -48,15 +72,17 @@ export function validateProgramManifest(document){
   assert(pathSafe(degree.capture,'content/source-captures/')&&degree.capture.endsWith('.txt'),entry.slug+': local degree capture');
   const url=new URL(degree.sourceUrl);assert.equal(url.protocol,'https:');assert(!url.username&&!url.password&&!url.hash,'Plain primary HTTPS degree URL required');
   assert(Array.isArray(entry.sourceRefs.modelSourceIds)&&entry.sourceRefs.modelSourceIds.includes(degree.sourceId),entry.slug+': degree source remains in exact model scope');unique(entry.sourceRefs.modelSourceIds,'Model source IDs');
-  assert(Array.isArray(entry.pricing?.rateIds)&&entry.pricing.rateIds.length,'Exact model price-profile binding required');unique(entry.pricing.rateIds,'Price profile IDs');
-  const comparison=entry.pricing.comparison;assert.equal(comparison?.modelId,entry.modelId);assert.deepEqual(comparison.catalogIdentity,degree,'Price comparison cannot borrow another degree/catalog identity');
-  assert(date(comparison.pricingSourceCheckedOn)&&list(comparison.pricingSourceIds).length,'Preserve independent original pricing review dates');
+  assert(Array.isArray(entry.pricing?.rateIds)&&entry.pricing.rateIds.every(text),'Explicit model price-profile bindings required');unique(entry.pricing.rateIds,'Price profile IDs');
+  const comparison=entry.pricing.comparison;
+  if(entry.pricing.rateIds.length){assert.equal(comparison?.modelId,entry.modelId);assert.deepEqual(comparison.catalogIdentity,degree,'Price comparison cannot borrow another degree/catalog identity');assert(date(comparison.pricingSourceCheckedOn)&&list(comparison.pricingSourceIds).length,'Preserve independent original pricing review dates');}
+  else{assert.equal(comparison,null,'An unpriced outline cannot imply a price comparison');assert(text(entry.pricing.unavailableReason),'An unpriced outline needs an explicit unavailable reason');}
   for(const field of ['fitReviewIds','requirementReviewIds']){assert(Array.isArray(entry.context?.[field])&&entry.context[field].every(text),'Explicit context review references required');unique(entry.context[field],field);}
   if(entry.context.requirementsPath)assert(pathSafe(entry.context.requirementsPath,'content/discovery/')&&entry.context.requirementsPath.endsWith('.json'),'Explicit local contextual requirement packet');
   assert(Array.isArray(entry.curriculum?.majorRequirements)&&entry.curriculum.constraints&&entry.curriculum.policies,'Explicit major requirements and constraints required');
   unique(entry.curriculum.majorRequirements.map(row=>row.id),'Major requirement IDs');
   for(const row of entry.curriculum.majorRequirements)assert(text(row.id)&&text(row.title)&&Number.isFinite(row.credits)&&row.credits>0&&!Object.hasOwn(row,'optionRows'),'Major requirements are academic facts, not inferred outside awards');
   if(entry.placementBasis){assert.equal(entry.placementBasis.capture,degree.capture);assert.equal(entry.placementBasis.degreeSourceId,degree.sourceId);assert(Number.isFinite(entry.placementBasis.freeElectiveCredits)&&entry.placementBasis.freeElectiveCredits>=0);}
+  if(entry.stages.includes('course-placements')||entry.placementReview){const review=entry.placementReview;assert(text(review?.id)&&date(review.checkedOn)&&/^[a-f0-9]{64}$/.test(review.sha256||''),'A placement stage needs an exact dated retained review');assert(pathSafe(review.path,school.kitPath+'/')&&review.path.endsWith('.json'),'Placement review path is school-bound');}
   if(entry.stages.includes('business-major')){
    assert.equal(entry.schoolId,'tesu');assert.equal(degree.kind,'reviewed-current-catalog');assert.equal(entry.authoring?.type,'tesu-business-major-v1');const spec=entry.authoring.spec;
    assert.equal(spec?.slug,entry.slug);assert.equal(spec.title,entry.title);assert.equal(spec.url,degree.sourceUrl);assert.equal(spec.capture,degree.capture);
@@ -66,7 +92,7 @@ export function validateProgramManifest(document){
    assert.deepEqual(bindings.map(binding=>binding.code),spec.areaCourses.map(([code])=>code),'Exact per-course source roster');
    for(const binding of bindings){const source=binding.source;assert.equal(binding.credits,3);assert(text(source?.id)&&source.kind==='university'&&/^[a-f0-9]{64}$/.test(source.sha256||''));assert(pathSafe(source.capture,'content/source-captures/'));assert.equal(new URL(source.url).hostname,'tesu.smartcatalogiq.com');assert(entry.sourceRefs.modelSourceIds.includes(source.id),'Course evidence remains in exact model source scope');}
   }
-  if(entry.stages.includes('business-metadata'))assert.equal(entry.metadataBasis?.degreePath,url.pathname.replace(/^\/en\//,'/').replace(/\/$/,''),'Exact metadata degree path');
+  if(entry.stages.includes('business-metadata')){assert.equal(entry.metadataBasis?.degreePath,url.pathname.replace(/^\/en\//,'/').replace(/\/$/,''),'Exact metadata degree path');for(const values of [entry.pricing.rateIds,entry.context.fitReviewIds,entry.context.requirementReviewIds])assert.equal(values.length,1,'The business metadata adapter needs one exact binding of each kind');}
  }
  for(const legacy of list(document.legacyIdentities)){assert(id(legacy.modelId)&&list(legacy.routeIds).length);assert(pathSafe(legacy.path,'dist/data/'));assert.equal(legacy.migration,'retain-distinct-no-automatic-migration');}
  return document;
@@ -86,6 +112,7 @@ export function createProgramManifestRegistry(documents){
  for(const legacy of legacyIds.keys())assert(!modelIds.has(legacy)&&!routeIds.has(legacy),'Legacy identity must stay distinct: '+legacy);
  // Expose frozen values and plain lookup functions rather than mutable Maps.
  const programs=Object.freeze([...modelIds.values()]);
+ for(const kind of ['rate','fit','requirements','placements'])groupProgramManifestBindings(programs,{kind});
  return Object.freeze({documents:Object.freeze([...schools.values()]),programs,legacyIdentities:Object.freeze([...legacyIds.values()]),get:id=>modelIds.get(id)||routeIds.get(id)||slugs.get(id)||null});
 }
 
@@ -98,6 +125,7 @@ export const resolveProgramManifest=(registry,id)=>registry.get(id);
  * inferred approval. Adding a manifest entry alone cannot satisfy this check. */
 export async function checkProgramManifestBindings(registry,{root=manifestRoot}={}){
  const rates=await read(resolve(root,'content/estimates/plan-estimate-rates.json')),fit=await read(resolve(root,'content/discovery/program-fit-reviews.json'));
+ const placementGroups=new Map(groupProgramManifestBindings(registry.programs,{kind:'placements'}).map(group=>[group.id,group])),placementPackets=new Map();
  let checked=0;
  for(const document of registry.documents){
   const school=await read(resolve(root,document.school.kitPath,'school.json'));assert.equal(school.id,document.school.id);assert.equal(school.name,document.school.name);
@@ -108,7 +136,7 @@ export async function checkProgramManifestBindings(registry,{root=manifestRoot}=
    assert.equal(program.creditSystem||school.creditSystem,entry.creditSystem,entry.slug+': original unit');assert.deepEqual(program.review,entry.authoringReview,entry.slug+': original authoring review');
    assert.deepEqual(program.modelFields.catalogIdentity,entry.sourceRefs.degree,entry.slug+': exact degree source/catalog binding');
    assert.deepEqual(program.modelSourceIds,entry.sourceRefs.modelSourceIds,entry.slug+': exact source closure');
-   assert.deepEqual(program.modelFields.tuitionComparison,entry.pricing.comparison,entry.slug+': independent price identity and review date');
+   assert.deepEqual(program.modelFields.tuitionComparison??null,entry.pricing.comparison,entry.slug+': independent price identity and review date');
    assert.deepEqual(manifestMajorRequirements(program),entry.curriculum.majorRequirements,entry.slug+': source-bound major requirements');
    assert.deepEqual(program.policies||{},entry.curriculum.policies,entry.slug+': program policy overrides');assert.deepEqual(manifestConstraints(program),entry.curriculum.constraints,entry.slug+': academic constraints');
    const publication=list(school.publish?.documents).find(doc=>doc.path===entry.outputPath);assert(publication?.programs?.includes(entry.slug),entry.slug+': canonical output declaration');
@@ -117,6 +145,12 @@ export async function checkProgramManifestBindings(registry,{root=manifestRoot}=
    for(const [target,key]of [['url','sourceUrl'],['capture','capture'],['sha256','sourceSha256']])assert.equal(source[target],degree[key],entry.slug+': primary '+target);
    assert.equal(source.checkedOn||source.checked,degree.checkedOn,entry.slug+': source review date');
    const body=await readFile(resolve(root,degree.capture));assert.equal(hash(body),degree.sourceSha256,entry.slug+': immutable primary body');const sidecar=await read(resolve(root,degree.capture.replace(/\.txt$/,'.json')));assert.equal(sidecar.url,degree.sourceUrl);assert.equal(sidecar.sha256,degree.sourceSha256);
+   if(entry.placementReview){
+    const reference=entry.placementReview;let packet=placementPackets.get(reference.id);if(!packet){const retained=await readFile(resolve(root,reference.path));assert.equal(hash(retained),reference.sha256,entry.slug+': immutable placement review');packet=JSON.parse(retained);placementPackets.set(reference.id,packet);}
+    assert.equal(packet.id,reference.id);assert.equal(packet.checkedOn,reference.checkedOn);assert.equal(packet.schoolName,school.name);const scope=list(packet.models).find(model=>model.modelId===entry.modelId);assert(scope,entry.slug+': exact placement review model');assert.equal(scope.catalog,entry.catalog);
+    const primary=list(packet.sources).find(source=>source.id===scope.degreeSourceId);assert(primary,entry.slug+': exact placement degree evidence');assert.equal(primary.url,degree.sourceUrl);assert.equal(primary.capture,degree.capture);assert.equal(primary.sha256,degree.sourceSha256);assert.equal(packet.sourceHashes[primary.id],degree.sourceSha256);
+    const peers=placementGroups.get(reference.id);assert.deepEqual(packet.models.map(model=>model.modelId).sort(),peers.programs.map(program=>program.modelId).sort(),'Placement packet membership must equal the explicit manifest cohort');
+   }
    for(const binding of list(entry.authoring?.courseBindings)){
     const retained=list(school.sources).find(source=>source.id===binding.source.id);assert(retained,entry.slug+': retained independent course source');
     for(const field of ['id','url','capture','sha256'])assert.equal(binding.source[field],retained[field],binding.code+': exact retained '+field);
