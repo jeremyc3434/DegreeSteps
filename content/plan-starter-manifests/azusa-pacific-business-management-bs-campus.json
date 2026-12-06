@@ -1,0 +1,400 @@
+{
+  "kind": "reviewed-plan-starter-projection",
+  "version": 1,
+  "id": "seed-azusa-pacific-business-management-bs-campus",
+  "review": {
+    "status": "reviewed",
+    "checkedOn": "2026-12-06",
+    "by": "DegreeSteps source review"
+  },
+  "program": {
+    "path": "content/pathway-kits/azusa-pacific/programs/business-management-bs-campus.json",
+    "sha256": "05e0e3768239c3afbda8ab5f5f4ebaad064e15dfd28e49d015aef7dc19a244e0"
+  },
+  "school": {
+    "path": "content/pathway-kits/azusa-pacific/school.json",
+    "sha256": "06f477ad308e30cf85baeb74a20a2e83f70b44616e0095c537304c1e05a9e5d5"
+  },
+  "modality": "campus",
+  "sourceId": "apu-campus-major",
+  "sources": [
+    {
+      "id": "apu-campus-ge",
+      "url": "https://catalog.apu.edu/academics/general-education/general-education-requirements/general-education-requirements.pdf",
+      "capture": "content/source-captures/azusa-pacific-campus-2026-11-29/f1d308113c0766b8.txt",
+      "sha256": "f1d308113c0766b875e73e3b4bd55e9d1387eb2f6204ca2991d645215cadadca",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "id": "apu-campus-graduation",
+      "url": "https://catalog.apu.edu/policies-procedures/undergraduate/graduation-requirements-commencement/",
+      "capture": "content/source-captures/azusa-pacific-campus-2026-11-29/ff3038cb6721bb1a.txt",
+      "sha256": "ff3038cb6721bb1a06284d661e099c5e007e0c43fd8163b1ba7abb435778229b",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "id": "apu-campus-major",
+      "url": "https://catalog.apu.edu/academics/school-business-management/business-entrepreneurship/business-management-ba/business-management-ba.pdf",
+      "capture": "content/source-captures/azusa-pacific-campus-2026-11-29/0de29793fdb1942b.txt",
+      "sha256": "0de29793fdb1942bc7856f110c3fa328e069cbb844144637f11f1768def4ec2a",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "id": "apu-campus-transfer",
+      "url": "https://catalog.apu.edu/policies-procedures/undergraduate/transfer-work/",
+      "capture": "content/source-captures/azusa-pacific-campus-2026-11-29/b21c959bc8bf025c.txt",
+      "sha256": "b21c959bc8bf025cb2e793a07276379201209a989554b4a73399c7517907f635",
+      "checkedOn": "2026-11-29"
+    }
+  ],
+  "details": "Full 120-unit starting outline for the traditional Azusa-campus BS. Business core courses that also satisfy APU Core categories are counted once: BUSI 111 (quantitative reasoning), ECON 250 (social science) and BUSI 370 (intercultural competence). This is the full-Core baseline before transfer-entry waivers; language proficiency uses a three-unit coursework allocation, with any language prerequisite within the elective allocation. CORE 101 depends on transfer-entry units. APU must apply any waiver, placement and final-24-unit residence rule. No outside courses are selected or implied; a 90-unit institutional transfer ceiling is not a verified 90-unit transfer basket. Keep 15 upper-division major units at APU and 16 of the final 24 degree units at APU. With fewer than 30 entering transfer units, exactly one Humanities choice must be Visions of the Good Life (ART 150, HIST 150, ENGL 150 or PHIL 150). With at least 30, that choice is optional. Never take more than one Visions course.",
+  "requirements": [
+    {
+      "id": "fin-100",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "fin-100"
+      ],
+      "sourceId": "apu-campus-major",
+      "title": "Personal Finance",
+      "section": "Business core"
+    },
+    {
+      "id": "busi-110",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "busi-110"
+      ],
+      "sourceId": "apu-campus-major",
+      "title": "Business and Entrepreneurship",
+      "section": "Business core"
+    },
+    {
+      "id": "busi-111",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "busi-111"
+      ],
+      "sourceId": "apu-campus-major",
+      "title": "Business Statistics",
+      "section": "Business core"
+    },
+    {
+      "id": "acct-120",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "acct-120"
+      ],
+      "sourceId": "apu-campus-major",
+      "title": "Principles of Accounting I",
+      "section": "Business core"
+    },
+    {
+      "id": "acct-121",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "acct-121"
+      ],
+      "sourceId": "apu-campus-major",
+      "title": "Principles of Accounting II",
+      "section": "Business core"
+    },
+    {
+      "id": "mgmt-210",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "mgmt-210"
+      ],
+      "sourceId": "apu-campus-major",
+      "title": "Principles of Management",
+      "section": "Business core"
+    },
+    {
+      "id": "busi-250",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "busi-250"
+      ],
+      "sourceId": "apu-campus-major",
+      "title": "Introduction to Business Analytics and Artificial Intelligence (AI)",
+      "section": "Business core"
+    },
+    {
+      "id": "econ-250",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "econ-250"
+      ],
+      "sourceId": "apu-campus-major",
+      "title": "Principles of Macroeconomics",
+      "section": "Business core"
+    },
+    {
+      "id": "econ-251",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "econ-251"
+      ],
+      "sourceId": "apu-campus-major",
+      "title": "Principles of Microeconomics",
+      "section": "Business core"
+    },
+    {
+      "id": "mktg-260",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "mktg-260"
+      ],
+      "sourceId": "apu-campus-major",
+      "title": "Principles of Marketing",
+      "section": "Business core"
+    },
+    {
+      "id": "busi-296",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "busi-296"
+      ],
+      "sourceId": "apu-campus-major",
+      "title": "Business Law and Ethics",
+      "section": "Business core"
+    },
+    {
+      "id": "fin-300",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "fin-300"
+      ],
+      "sourceId": "apu-campus-major",
+      "title": "Business Finance for Managers",
+      "section": "Business core"
+    },
+    {
+      "id": "mgmt-350",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "mgmt-350"
+      ],
+      "sourceId": "apu-campus-major",
+      "title": "Business Management Internship",
+      "section": "Business core"
+    },
+    {
+      "id": "busi-370",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "busi-370"
+      ],
+      "sourceId": "apu-campus-major",
+      "title": "International Business",
+      "section": "Business core"
+    },
+    {
+      "id": "mgmt-450",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "mgmt-450"
+      ],
+      "sourceId": "apu-campus-major",
+      "title": "Strategic Management",
+      "section": "Business core"
+    },
+    {
+      "id": "business-major-electives-16",
+      "kind": "choice-block",
+      "sourceRequirementIds": [
+        "busi-314",
+        "acct-331",
+        "mktg-361",
+        "busi-414",
+        "mktg-373"
+      ],
+      "sourceId": "apu-campus-major",
+      "title": "Business management electives — choose five approved courses",
+      "section": "Business major electives",
+      "details": "Choose five distinct courses from the official major elective list. The source model’s example selections are not mandatory."
+    },
+    {
+      "id": "core-100",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "core-100"
+      ],
+      "sourceId": "apu-campus-ge",
+      "title": "Cornerstones",
+      "section": "APU Core"
+    },
+    {
+      "id": "sot-150",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "sot-150"
+      ],
+      "sourceId": "apu-campus-ge",
+      "title": "Understanding the Old Testament: Creation, Covenant, Exile, Restoration",
+      "section": "APU Core"
+    },
+    {
+      "id": "writ-110",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "writ-110"
+      ],
+      "sourceId": "apu-campus-ge",
+      "title": "The Art and Craft of Writing",
+      "section": "APU Core"
+    },
+    {
+      "id": "core-250",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "core-250"
+      ],
+      "sourceId": "apu-campus-ge",
+      "title": "Seeking Shalom Seminar",
+      "section": "APU Core"
+    },
+    {
+      "id": "core-450",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "core-450"
+      ],
+      "sourceId": "apu-campus-ge",
+      "title": "Calling and Character Seminar",
+      "section": "APU Core"
+    },
+    {
+      "id": "core-101",
+      "kind": "choice-block",
+      "sourceRequirementIds": [
+        "core-101"
+      ],
+      "sourceId": "apu-campus-ge",
+      "title": "Cultivating Wellness — required for entry with fewer than 60 transfer units",
+      "section": "APU Core",
+      "details": "This allocation retains the full-Core baseline. Apply only official placement, transfer-entry or proficiency decisions; any waived credits must be reallocated to preserve the 120-unit degree minimum."
+    },
+    {
+      "id": "sot-200",
+      "kind": "choice-block",
+      "sourceRequirementIds": [
+        "sot-200"
+      ],
+      "sourceId": "apu-campus-ge",
+      "title": "New Testament — approved course choice",
+      "section": "APU Core"
+    },
+    {
+      "id": "sot-250",
+      "kind": "choice-block",
+      "sourceRequirementIds": [
+        "sot-250"
+      ],
+      "sourceId": "apu-campus-ge",
+      "title": "Theology and the Christian Life — approved course choice",
+      "section": "APU Core"
+    },
+    {
+      "id": "sot-344",
+      "kind": "choice-block",
+      "sourceRequirementIds": [
+        "sot-344"
+      ],
+      "sourceId": "apu-campus-ge",
+      "title": "Upper-division Bible",
+      "section": "APU Core",
+      "upperLevel": true
+    },
+    {
+      "id": "art-151",
+      "kind": "choice-block",
+      "sourceRequirementIds": [
+        "art-151"
+      ],
+      "sourceId": "apu-campus-ge",
+      "title": "Fine Arts",
+      "section": "APU Core"
+    },
+    {
+      "id": "hist-151",
+      "kind": "choice-block",
+      "sourceRequirementIds": [
+        "hist-151"
+      ],
+      "sourceId": "apu-campus-ge",
+      "title": "History",
+      "section": "APU Core"
+    },
+    {
+      "id": "engl-111",
+      "kind": "choice-block",
+      "sourceRequirementIds": [
+        "engl-111"
+      ],
+      "sourceId": "apu-campus-ge",
+      "title": "Literature",
+      "section": "APU Core"
+    },
+    {
+      "id": "phil-150",
+      "kind": "choice-block",
+      "sourceRequirementIds": [
+        "phil-150"
+      ],
+      "sourceId": "apu-campus-ge",
+      "title": "Philosophy",
+      "section": "APU Core"
+    },
+    {
+      "id": "comm-111",
+      "kind": "choice-block",
+      "sourceRequirementIds": [
+        "comm-111"
+      ],
+      "sourceId": "apu-campus-ge",
+      "title": "Oral Communication",
+      "section": "APU Core"
+    },
+    {
+      "id": "biol-101",
+      "kind": "choice-block",
+      "sourceRequirementIds": [
+        "biol-101"
+      ],
+      "sourceId": "apu-campus-ge",
+      "title": "Natural Science",
+      "section": "APU Core"
+    },
+    {
+      "id": "span-102",
+      "kind": "choice-block",
+      "sourceRequirementIds": [
+        "span-102"
+      ],
+      "sourceId": "apu-campus-ge",
+      "title": "Ancient or Modern Language proficiency — coursework allocation",
+      "section": "APU Core",
+      "details": "This allocation retains the full-Core baseline. Apply only official placement, transfer-entry or proficiency decisions; any waived credits must be reallocated to preserve the 120-unit degree minimum."
+    },
+    {
+      "id": "electives-33",
+      "kind": "choice-block",
+      "sourceRequirementIds": [
+        "span-101",
+        "psyc-110",
+        "soc-120",
+        "math-110"
+      ],
+      "sourceId": "apu-campus-graduation",
+      "title": "Electives, including any language prerequisite",
+      "section": "Electives",
+      "details": "Twelve-unit allocation, including a possible three-unit language prerequisite. The named example electives in the source model are not required courses."
+    }
+  ],
+  "policyFields": [
+    "institutionMinCredits",
+    "externalMaxCredits",
+    "majorMinInstitutionCredits"
+  ]
+}

@@ -61,9 +61,33 @@ async function report(){await fs.mkdir(OUT,{recursive:true});await fs.writeFile(
 async function test(name,run){const start=Date.now();try{await run();results.push({name,status:'passed',durationMs:Date.now()-start});console.log('PASS '+name);}catch(error){results.push({name,status:'failed',durationMs:Date.now()-start,error:String(error.stack||error)});if(active&&!active.isClosed()){await shot(active,name.replace(/[^a-z0-9]+/gi,'-')+'-failure').catch(()=>{});await fs.writeFile(path.join(OUT,name.replace(/[^a-z0-9]+/gi,'-')+'-failure.txt'),await active.locator('body').innerText().catch(()=>''));}throw error;}finally{await report();}}
 
 (async()=>{try{
- assert.equal(SEEDS.length,6);assert.equal(SEEDS.find(seed=>seed.id===TESU).snapshot.requirements.filter(row=>row.transferRequired).reduce((sum,row)=>sum+row.credits,0),12);
+ assert.deepEqual(SEEDS.map(seed=>seed.id).sort(),require('./test-support/editorial-starter-inventory.cjs').currentStarterIds());assert.equal(SEEDS.find(seed=>seed.id===TESU).snapshot.requirements.filter(row=>row.transferRequired).reduce((sum,row)=>sum+row.credits,0),12);
  browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',args:['--no-sandbox','--disable-dev-shm-usage']});
  for(const width of[390,1440]){
+  const frozen=require('./test-support/editorial-starter-inventory.cjs').releasedStarterHashes;
+  for(const seed of SEEDS.filter(seed=>!Object.hasOwn(frozen,seed.id))){
+   await test('new campus outline opens from finder and remains editable '+seed.schoolId+' '+width,async()=>{
+    const fresh=await makePage(width,fixture()),campusPage=fresh.page;
+    try{
+     await go(campusPage,'programs.html');await campusPage.locator('#program-school').selectOption(seed.schoolName);
+     const card=campusPage.locator('[data-plan-starter="'+seed.id+'"]');await card.waitFor();
+     assert.match(await card.innerText(),/DegreeSteps starter/);assert.match(await card.innerText(),/All degree credits outlined/);
+     await card.getByRole('link',{name:'Customize this plan',exact:true}).click();await campusPage.locator('.starter-plan-title h1').waitFor();await fits(campusPage,'New campus starter');
+     const before=await stored(campusPage),model=entry(before).model,snapshot=Starter.exportSnapshot(entry(before));
+     assert.equal(model.totalCredits,seed.totalCredits);assert.equal(snapshot.requirements.reduce((n,row)=>n+row.credits,0),seed.totalCredits);assert.deepEqual(snapshot.choices,[]);
+     assert.equal(model.auditProvenance.independentlyVerified,false);assert.equal(model.completeExecutablePathway,false);
+     const capacity=await campusPage.evaluate(key=>{const state=JSON.parse(localStorage.getItem(key));return DegreeStarterWorkspace.capacityFor(state,DegreeStarterWorkspace.entryFor(state));},KEY);
+     assert.equal(capacity.acceptedCredits,0);assert.equal(capacity.plannedCredits,0);
+     assert.equal(capacity.remainingCapacity,Math.min(snapshot.policies.externalMaxCredits.value,snapshot.totalCredits-snapshot.policies.institutionMinCredits.value));
+     if(seed.schoolId==='tiffin'){assert.equal(capacity.constraints.fourYear.status,'known');assert.equal(capacity.constraints.fourYear.minimum,48);assert.equal(capacity.constraints.fourYear.includesReceiving,true);}
+     const choice=snapshot.requirements.find(row=>!row.code);assert(choice,'An open published category stays editable');
+     await requirement(campusPage,choice.id).locator('details summary').click();assert.equal(await requirement(campusPage,choice.id).getByRole('link',{name:'Open university requirements'}).getAttribute('href'),choice.sourceUrl);
+     await editRequirement(campusPage,choice.id,'My campus planning note');await go(campusPage,'plan.html',{starter:true});
+     const after=await stored(campusPage);assert.equal(after.selectedPathwayId,before.selectedPathwayId);assert.equal(entry(after).model.requirements.find(row=>row.id===choice.id).title,'My campus planning note');assert.deepEqual(Starter.exportSnapshot(entry(after)).choices,[]);
+     await shot(campusPage,'new-campus-'+seed.schoolId+'-'+width);
+    }finally{await fresh.context.close();contexts.splice(contexts.indexOf(fresh.context),1);active=null;}
+   });
+  }
   const memory=fixture(),{context,page}=await makePage(width,memory);let tesuId,defaultId,waivedId,originalRecords;
   await test('reviewed plans lead while starter-only schools remain filterable '+width,async()=>{
    await go(page,'programs.html');await page.locator('#program-results [data-program]').first().waitFor();await page.locator('[data-plan-starter="'+TESU+'"]').waitFor();

@@ -11,9 +11,9 @@ import {root,isMain} from './pathway-factory/lib.mjs';
 import {validateConnectedWebCapture} from './pathway-factory/connected-web.mjs';
 import {validateProgramRequirementPacket} from './program-requirements-metadata.mjs';
 import Estimate from '../dist/plan-estimate-engine.js';
-import {loadProgramManifests,selectProgramManifests} from './pathway-factory/program-manifest.mjs';
+import {loadProgramManifests,selectProgramManifests,groupProgramManifestBindings} from './pathway-factory/program-manifest.mjs';
 
-export const TESU_BUSINESS_METADATA_TARGETS=Object.freeze(selectProgramManifests(await loadProgramManifests(),{schoolId:'tesu',stage:'business-metadata'}).map(entry=>Object.freeze({slug:entry.slug,modelId:entry.modelId,routeId:entry.routeIds[0],title:entry.title,degreePath:entry.metadataBasis.degreePath,reviewedOn:entry.authoringReview.reviewedOn})));
+export const TESU_BUSINESS_METADATA_TARGETS=Object.freeze(selectProgramManifests(await loadProgramManifests(),{schoolId:'tesu',stage:'business-metadata'}).map(entry=>Object.freeze({...entry,routeId:entry.routeIds[0],degreePath:entry.metadataBasis.degreePath,reviewedOn:entry.authoringReview.reviewedOn})));
 export const TESU_BUSINESS_CATALOG_LABEL='Current undergraduate catalog · checked November 18, 2026';
 export const TESU_BUSINESS_RATE_ID='tesu-standard-business-expansion-20261126';
 export const TESU_BUSINESS_METADATA_AS_OF=TESU_BUSINESS_METADATA_TARGETS.map(target=>target.reviewedOn).sort().at(-1);
@@ -26,7 +26,8 @@ const paths={fit:'content/discovery/program-fit-reviews.json',requirements:'cont
 /** The authoring manifest and metadata writer must bind the same exact cohort. */
 export function tesuBusinessFitReviewId(reviewedOn){
  assert(date(reviewedOn),'A fit-review cohort needs its exact valid review date');
- return 'tesu-business-expansion-standard-online-scheduled-'+reviewedOn.replaceAll('-','');
+ const bindings=groupProgramManifestBindings(TESU_BUSINESS_METADATA_TARGETS.filter(target=>target.reviewedOn===reviewedOn),{kind:'fit'});
+ assert.equal(bindings.length,1,'A date cannot manufacture or disambiguate a fit-review binding');return bindings[0].id;
 }
 
 export async function loadTESUBusinessPriceBasis(rates){
@@ -52,8 +53,8 @@ export function buildTESUBusinessTuitionBinding({modelId,catalogIdentity},basis)
  return{tuitionComparison:{entryId:'tesu-standard',sourceUrl:basis.tuitionSource.url,checkedOn:catalogIdentity.checkedOn,catalogIdentity:copy(catalogIdentity),modelId,pricingSourceCheckedOn:basis.tuitionSource.checkedOn,pricingSourceIds:[basis.tuitionSource.id],reviewScope:'The exact current degree identity is bound to the retained standard undergraduate tuition comparison. The November 25 price-source review and amounts are unchanged; no new price review is claimed.'},sources:[copy(basis.tuitionSource)],modelSourceIds:[basis.tuitionSource.id]};
 }
 
-export function buildTESUBusinessRateProfile(basis,{targets=TESU_BUSINESS_METADATA_TARGETS.filter(target=>target.reviewedOn==='2026-11-26'),rateId=TESU_BUSINESS_RATE_ID}={}){
- assert(targets.length&&targets.every(target=>'tesu-standard-business-expansion-'+target.reviewedOn.replaceAll('-','')===rateId),'A rate profile binds one explicit review cohort');
+export function buildTESUBusinessRateProfile(basis,{targets=TESU_BUSINESS_METADATA_TARGETS.filter(target=>target.pricing.rateIds.includes(TESU_BUSINESS_RATE_ID)),rateId=TESU_BUSINESS_RATE_ID}={}){
+ const groups=groupProgramManifestBindings(targets,{kind:'rate'});assert.equal(groups.length,1,'A rate profile binds one explicit review cohort');assert.equal(groups[0].id,rateId,'Rate membership comes from the manifest, not a date-derived name');
  assert.equal(basis?.entry?.id,'tesu-standard-out-of-state-2026');return{...copy(basis.entry),id:rateId,modelIds:targets.map(target=>target.modelId),catalogs:[TESU_BUSINESS_CATALOG_LABEL],notes:[...basis.entry.notes,'Reuses the existing November 25 published price review for these exact current degree identities; no price-source date or amount was refreshed.']};
 }
 
@@ -84,14 +85,16 @@ export async function buildTESUBusinessMetadata({models,fitReviews,requirements,
   const resolution=await validateTESUBusinessMetadataModel(model,{asOf}),{target,source,identity}=resolution;resolutions.push(resolution);
   const expectedBinding=buildTESUBusinessTuitionBinding({modelId:target.modelId,catalogIdentity:identity},basis);assert.deepEqual(model.tuitionComparison,expectedBinding.tuitionComparison,'Canonical model must retain the exact catalog/price-source binding: '+target.modelId);const priceSource=model.sources.find(source=>source.id===basis.tuitionSource.id);assert(priceSource);for(const field of ['url','capture','sha256'])assert.equal(priceSource[field],basis.tuitionSource[field]);assert.equal(priceSource.checkedOn||priceSource.checked,'2026-11-25');
   const existing=nextRequirements.sources.find(candidate=>candidate.id===source.id);if(existing){for(const field of ['id','url','sha256','capture','checkedOn'])assert.equal(existing[field],source[field]);}else nextRequirements.sources.push(source);
-  const suffix=target.reviewedOn.replaceAll('-',''),reviewId=target.routeId+'-requirements-business-expansion-'+suffix,review={id:reviewId,modelIds:[target.modelId],catalogIdentity:{kind:identity.kind,label:identity.label,sourceId:identity.sourceId,sourceUrl:identity.sourceUrl,checkedOn:identity.checkedOn,sourceSha256:identity.sourceSha256},modality:'online',programBindings:[{modelId:target.modelId,degreeUrl:source.url}],facts:context.facts.map(fact=>({...copy(fact),id:target.routeId+'-'+fact.type+'-business-expansion-'+suffix}))};
+  const reviewId=target.context.requirementReviewIds[0],prefix=target.routeId+'-requirements-',factId=type=>reviewId.startsWith(prefix)?target.routeId+'-'+type+'-'+reviewId.slice(prefix.length):reviewId+'-'+type;
+  const review={id:reviewId,modelIds:[target.modelId],catalogIdentity:{kind:identity.kind,label:identity.label,sourceId:identity.sourceId,sourceUrl:identity.sourceUrl,checkedOn:identity.checkedOn,sourceSha256:identity.sourceSha256},modality:'online',programBindings:[{modelId:target.modelId,degreeUrl:source.url}],facts:context.facts.map(fact=>({...copy(fact),id:factId(fact.type)}))};
   const prior=nextRequirements.reviews.findIndex(candidate=>candidate.id===reviewId);if(prior<0)nextRequirements.reviews.push(review);else assert.deepEqual(nextRequirements.reviews[prior],review,'A previously authored contextual binding cannot silently change');
  }
- for(const reviewedOn of [...new Set(TESU_BUSINESS_METADATA_TARGETS.map(target=>target.reviewedOn))]){
-  const targets=TESU_BUSINESS_METADATA_TARGETS.filter(target=>target.reviewedOn===reviewedOn),suffix=reviewedOn.replaceAll('-','');
-  const fit={...copy(template),id:tesuBusinessFitReviewId(reviewedOn),modelIds:targets.map(target=>target.modelId),programBindings:targets.map(target=>({modelId:target.modelId,degreeUrl:resolutions.find(resolution=>resolution.target.modelId===target.modelId).source.url})),notes:[...template.notes,'Exact e-Pack or alternative-format selections retain their own course-specific evidence; this school-wide standard-online classification does not replace it.']};
+ for(const {id,programs:targets}of groupProgramManifestBindings(TESU_BUSINESS_METADATA_TARGETS,{kind:'fit'})){
+  const fit={...copy(template),id,modelIds:targets.map(target=>target.modelId),programBindings:targets.map(target=>({modelId:target.modelId,degreeUrl:resolutions.find(resolution=>resolution.target.modelId===target.modelId).source.url})),notes:[...template.notes,'Exact e-Pack or alternative-format selections retain their own course-specific evidence; this school-wide standard-online classification does not replace it.']};
   const priorFit=nextFit.reviews.findIndex(review=>review.id===fit.id);if(priorFit<0)nextFit.reviews.push(fit);else assert.deepEqual(nextFit.reviews[priorFit],fit,'Previously scoped fit facts remain unchanged');
-  const rate=buildTESUBusinessRateProfile(basis,{targets,rateId:'tesu-standard-business-expansion-'+suffix});
+ }
+ for(const {id,programs:targets}of groupProgramManifestBindings(TESU_BUSINESS_METADATA_TARGETS,{kind:'rate'})){
+  const rate=buildTESUBusinessRateProfile(basis,{targets,rateId:id});
   assert(nextRates.entries.filter(entry=>entry.id!==rate.id).every(entry=>!entry.modelIds.some(id=>rate.modelIds.includes(id))),'New exact price bindings cannot overlap another estimate profile');
   const priorRate=nextRates.entries.findIndex(entry=>entry.id===rate.id);if(priorRate<0)nextRates.entries.push(rate);else assert.deepEqual(nextRates.entries[priorRate],rate,'Previously scoped price facts remain unchanged');
  }

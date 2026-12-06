@@ -31,11 +31,9 @@ async function verifyCapture(source){
  const body=await readFile(new URL(source.capture,import.meta.url),'utf8');
  const metadata=await read('./'+source.capture.replace(/\.txt$/,'.json'));
  assert.equal(createHash('sha256').update(body).digest('hex'),source.sha256,source.id+' body hash');
- const binding=packet.reviews.find(review=>review.catalogIdentity?.sourceId===source.id),newEditionIds=['curriculum-tesu-bs-healthcare-management','curriculum-tesu-bs-computer-information-systems'];
- const newIdentity=binding?.modelIds.length===1&&newEditionIds.includes(binding.modelIds[0]);
- const decemberIdentity=binding?.modelIds.length===1&&binding.modelIds[0]==='curriculum-tesu-bs-international-business';
- if(decemberIdentity)assert.equal(source.id,'tesu-bs-international-business-current-2026-12-05');
- assert.equal(metadata.sha256,source.sha256);assert.equal(metadata.url,source.url);assert.equal(source.checkedOn,decemberIdentity?'2026-12-05':newIdentity?'2026-11-27':'2026-11-26','Each exact degree retains its own source review cohort');assert.equal(source.kind,'university');
+ const binding=packet.reviews.find(review=>review.catalogIdentity?.sourceId===source.id),target=binding?.modelIds.length===1?TESU_BUSINESS_METADATA_TARGETS.find(target=>target.modelId===binding.modelIds[0]):null;
+ if(target)assert.equal(source.id,target.sourceRefs.degree.sourceId);
+ assert.equal(metadata.sha256,source.sha256);assert.equal(metadata.url,source.url);assert.equal(source.checkedOn,target?target.sourceRefs.degree.checkedOn:'2026-11-26','Each exact degree retains its own source review cohort');assert.equal(source.kind,'university');
  if(originalSourceIds.has(source.id)||source.id==='tesu-standard-online-structure-20261126'){assert.equal(metadata.status,200);assert.equal(metadata.fetchedAt.slice(0,10),'2026-11-26','The original source and standard-online policy reviews keep their exact retrieval dates');}
  else{assert(packet.reviews.some(review=>review.modelIds.some(id=>businessIds.includes(id))&&review.catalogIdentity?.sourceId===source.id),'Only an exact new business-degree identity can extend the source scope');assert(metadata.fetchedAt.slice(0,10)<=source.checkedOn,'A new identity review preserves the actual retained retrieval date');
   if(metadata.captureFormat==='connected-web-rendered-extract'){assert(source.toolResponseReceipt);assert.deepEqual(source.toolResponseReceipt,metadata.toolResponseReceipt);await validateConnectedWebCapture({...metadata,text:body});}else assert.equal(metadata.status,200);

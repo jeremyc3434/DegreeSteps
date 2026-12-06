@@ -1,6 +1,8 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),cp=require('node:child_process');
 const document=require('./content/curricula/liberty-history-online.json');
 const facts=require('./content/curricula/snapshots/liberty/history-online-2026-2027-reviewed.json');
+const originalReview=require('./content/curricula/snapshots/liberty/history-online-baseline-review-2026-11-24.json');
+const originalSelections=Object.fromEntries(originalReview.choices.map(choice=>[choice.requirementId,choice.optionId]));
 const model=document.models[0],row=code=>model.requirements.find(req=>req.code===code);
 
 test('History baseline counts shared information-literacy courses once and keeps all 120 credits',()=>{
@@ -45,9 +47,11 @@ test('History importer is deterministic and checks source-model drift without ne
 });
 
 test('History free electives retain distinct source-reviewed online university choices without becoming required receiving courses',()=>{
- const free=model.requirements.filter(req=>req.freeElective),fixed=new Set(model.requirements.filter(req=>!req.freeElective).map(req=>req.code));
+ const free=model.requirements.filter(req=>req.freeElective&&req.credits>0),fixed=new Set(model.requirements.filter(req=>!req.freeElective).map(req=>req.code));
  assert.equal(free.length,14);assert.equal(free.reduce((sum,req)=>sum+req.credits,0),42);
  assert.deepEqual(free.map(req=>req.id),Array.from({length:14},(_,index)=>'free-electives-'+(index+1)));
+ const balance=model.requirements.find(req=>req.id===model.degreeCreditBalancePolicy.balanceRequirementIds[0]);
+ assert.equal(balance.credits,0);assert.equal(balance.freeElective,true);assert.equal(balance.options[0].credits,1);
  const codes=[];
  for(const req of free){
   assert.equal(req.code,undefined,'An unrestricted elective must not require its baseline university course');
@@ -64,11 +68,11 @@ test('compiled History plan supplies real outside choices, preserves credit rule
  const compiled=pack.models.find(item=>item.id===model.id),registry=require('./dist/data/curriculum-registry.json');
  const entry=registry.models.find(item=>item.id===model.id);assert(entry);assert.equal(entry.readyTemplate,true);Catalog.validateModel(compiled,entry);
  assert.equal(compiled.requirements.reduce((sum,req)=>sum+req.credits,0),120);assert.equal(compiled.requirements.some(req=>req.researchGap),false);
- const plan=Planner.generate(compiled,{providers:['Sophia','Study.com','StraighterLine','CLEP'],allowConditional:true,priority:'transfer'});
+ const plan=Planner.generate(compiled,{providers:['Sophia','Study.com','StraighterLine','CLEP'],allowConditional:true,priority:'transfer',optionSelections:originalSelections});
  assert.equal(plan.validation.academicCountsValid,true);assert.equal(plan.totals.accounted,120);assert(plan.totals.external>=60,'A broad-elective History pathway must have a genuinely useful accelerated allocation');assert(plan.totals.external<=90);assert(plan.totals.institutional>=30);assert(plan.totals.majorInstitutional>=10.5);assert(plan.totals.upper>=30);
  assert.equal(plan.totals.external,69,'The reviewed baseline uses exact published awards and retains research alternatives separately');
  assert.equal(plan.totals.institutional,51);assert.equal(plan.totals.majorInstitutional,36);assert.equal(plan.totals.upper,42);
- assert.equal(plan.coverage.conditionalExternalCredits,0);assert(plan.rows.every(item=>item.option.evidence==='published'));
+ assert.equal(plan.coverage.conditionalExternalCredits,0);assert(plan.rows.filter(item=>item.credits>0).every(item=>item.option?.evidence==='published'));
  assert.equal(plan.totals.confirmed,0,'Proposed choices are not earned or awarded credits');
  const capstone=plan.rows.find(item=>item.requirementId==='hist-491');assert.equal(capstone.option.provider,'University');assert.deepEqual(capstone.prerequisites,['hist-300','hieu-322']);
  const capstoneStep=plan.sequence.find(step=>step.requirementIds.includes('hist-491'));
@@ -81,13 +85,17 @@ test('compiled History plan supplies real outside choices, preserves credit rule
 });
 
 test('deselecting every transfer provider still gives the student a complete named History course plan',()=>{
- const Catalog=require('./dist/program-catalog.js'),Journey=require('./dist/journey-engine.js'),Sheet=require('./dist/sheet-state.js');
+ const Catalog=require('./dist/program-catalog.js'),Journey=require('./dist/journey-engine.js'),Sheet=require('./dist/sheet-state.js'),CoursePlanView=require('./dist/course-plan-view.js');
  const compiled=require('./dist/data/curricula/liberty-history-online.json').models.find(item=>item.id===model.id),catalog=Catalog.attachRegistry(Catalog.merge(require('./dist/data/pathways.json'),require('./dist/data/program-catalog.json')),require('./dist/data/curriculum-registry.json'));
  const route=catalog.pathways.find(route=>route.modelId===model.id);let state=Journey.selectRoute(Journey.initialize(null,null,catalog),route,catalog);state.profile.modality='online';state.scenarios[model.id]={...Sheet.scenario(state,model.id),providers:[]};
  const before=JSON.stringify(state),draft=Journey.buildDraft(state,catalog,[compiled]);
  assert.equal(draft.plan.validation.academicCountsValid,true);assert.equal(draft.plan.totals.accounted,120);assert.equal(draft.plan.totals.institutional,120);assert.equal(draft.plan.totals.external,0);
- assert(draft.plan.rows.every(row=>row.option?.provider==='University'&&row.option.code&&!row.selectionRequired&&!row.option.selectionRequired),'Every row must offer a usable named course instead of sending the student back to research');
- assert.equal(new Set(draft.plan.rows.map(row=>row.option.code)).size,draft.plan.rows.length,'The named baseline must not duplicate a course');
+ const balance=draft.plan.rows.find(row=>row.requirementId===compiled.degreeCreditBalancePolicy.balanceRequirementIds[0]);
+ assert.equal(balance.credits,0);assert.equal(balance.option,null);
+ assert(!CoursePlanView.visibleRows(draft).some(row=>row.requirementId===balance.requirementId),'The inactive conditional balance must not appear as a course for the student');
+ const activeRows=draft.plan.rows.filter(row=>row.credits>0);
+ assert(activeRows.every(row=>row.option?.provider==='University'&&row.option.code&&!row.selectionRequired&&!row.option.selectionRequired),'Every row must offer a usable named course instead of sending the student back to research');
+ assert.equal(new Set(activeRows.map(row=>row.option.code)).size,activeRows.length,'The named baseline must not duplicate a course');
  assert.equal(JSON.stringify(state),before);assert.deepEqual(draft.input.providers,[],'An explicit provider preference must not be replaced by defaults');
  const elective=draft.plan.rows.find(row=>row.requirementId==='free-electives-1'),requirement=compiled.requirements.find(req=>req.id===elective.requirementId);
  const updated=Sheet.recordProgress(state,compiled,requirement,elective.option,'in-progress');

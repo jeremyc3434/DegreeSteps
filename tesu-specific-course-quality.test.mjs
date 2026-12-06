@@ -57,9 +57,9 @@ test('joint declaration changes cannot substitute partial receiving codes or ano
  const changed=clone(option),partial=option.code.slice(0,-1);changed.code=changed.aceId=changed.mappingEvidence.providerCourseCode=changed.courseEligibilityResolution.providerCourseCode=partial;
  assert.equal(hasReviewedCourseEligibility(model,requirement,changed,{asOf}),false,'Exact printed ACE course identity also stays bounded');
 });
-test('historical1297, November27 additions202 and exact December5 International Business103 placements resolve at their own review dates',()=>{
+test('all manifest-bound placements resolve at their independently retained review dates',()=>{
  const cohorts=assertTESUCurrentPlacementInventory(compiledModels);
- for(const [models,checkedOn,expected]of [[cohorts.historical,asOf,1297],[cohorts.additions,'2026-11-27',202],[cohorts.december,'2026-12-05',103]]){let count=0;for(const program of models)for(const row of program.requirements)for(const candidate of row.options)if(candidate.courseEligibilityResolution){count++;assert.equal(hasReviewedCourseEligibility(program,row,candidate,{asOf:checkedOn}),true,program.id+'/'+row.id+'/'+candidate.code);}assert.equal(count,expected);}
+ for(const {models,reference:{checkedOn},packet:{placements}}of cohorts.cohorts){let count=0;for(const program of models)for(const row of program.requirements)for(const candidate of row.options)if(candidate.courseEligibilityResolution){count++;assert.equal(hasReviewedCourseEligibility(program,row,candidate,{asOf:checkedOn}),true,program.id+'/'+row.id+'/'+candidate.code);}assert.equal(count,placements.length);}
 });
 test('a full legitimate source quotation cannot bind an unrelated receiving credit quantity to the course row',()=>{
  const changed=clone(option),resolution=changed.courseEligibilityResolution,sourceId=resolution.receivingSourceIds[0],source=model.sources.find(source=>source.id===sourceId),body=readFileSync(new URL(source.capture,import.meta.url),'utf8');

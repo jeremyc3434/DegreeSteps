@@ -88,7 +88,7 @@ test('authoring replays the actual source-bound metadata cohort without acceptin
  await checkProgramManifestBindings(createProgramManifestRegistry([document]));
  for(const substitute of [[],['tesu-standard-online-undergraduate-scheduled-reviewed-20261205'],['tesu-business-expansion-standard-online-scheduled-20261126']]){
   const changed=copy(document);changed.programs.find(entry=>entry.modelId===TESU_IB_MODEL).context.fitReviewIds=substitute;
-  await assert.rejects(checkProgramManifestBindings(createProgramManifestRegistry([changed])),/exact fitReviewIds/);
+  await assert.rejects(async()=>checkProgramManifestBindings(createProgramManifestRegistry([changed])),/exact fitReviewIds|one exact binding/);
  }
  await authorTESUInternationalBusiness({check:true});
  assert.deepEqual(await Promise.all(paths.map(path=>readFile(root+'/'+path,'utf8'))),before,'Check/replay cannot rewrite an existing school, programme or manifest');
