@@ -7,6 +7,10 @@ const reviewedIdentities=new Map(providerReview.courses.map(course=>[course.aceI
 const baselineReview=require('./content/curricula/snapshots/liberty/expanded-online-baseline-review-2026-11-19.json'),reviewedScopes=new Map(baselineReview.scopes.map(scope=>[scope.modelId,scope]));
 const modelFor=entry=>{if(!packs.has(entry.path))packs.set(entry.path,JSON.parse(fs.readFileSync('./dist/'+entry.path)));const payload=packs.get(entry.path);return(payload.models||[payload]).find(model=>model.id===entry.id);};
 const sharedBundle=require('./content/reuse/liberty-undergraduate-awards.json'),associateReview=require('./content/curricula/snapshots/liberty/associate-shared-award-scope-reviewed-2026-12-05.json'),studyIdentityReview=require('./content/catalog/liberty-cj-study-identities-reviewed-2026-11-18.json');
+const divinityReviewId='liberty-online-divinity-aa-gen-ed-placement-2026-12-06';
+const divinityBiologyModels=new Map(['apologetics','religion'].map(degree=>[
+ 'curriculum-liberty-'+degree+'-aa-online-univ104','curriculum-liberty-'+degree+'-aa-online'
+]));
 const associateIdentityTargets=new Map([
  ...['accounting-aa-online','apologetics-aa-online','religion-aa-online'].map(slug=>['curriculum-liberty-'+slug+'|biol-101|liberty-named-study-com-sdcm-0001-biol-101',['study-sdcm-0001-v5','Study.com','SDCM-0001','BIOL 101']]),
  ...['apologetics-aa-online','religion-aa-online'].map(slug=>['curriculum-liberty-'+slug+'|hius-221|sophia-soph-0022',['sophia-soph-0022-v4','Sophia','SOPH-0022','HIUS 221']])
@@ -29,12 +33,47 @@ function reviewedAssociateIdentity(model,requirement,option){
  const degree=model.sources.find(source=>source.id===scope.degreeSource.id),bytes=fs.readFileSync(scope.degreeSource.capture);assert(degree);assert.equal(degree.url,scope.degreeSource.url);assert.equal(degree.checked,'2026-11-20');assert.equal(require('node:crypto').createHash('sha256').update(bytes).digest('hex'),scope.degreeSource.sha256);assert(scope.quotes.every(quote=>bytes.toString('utf8').includes(quote)));
  return course;
 }
+
+function verifyDivinityBiologyPlacement(model,requirement,option,award){
+ const historicalId=divinityBiologyModels.get(model.id);
+ assert(historicalId,'The placement review applies only to the two exact Divinity schedules');
+ const historical=modelFor(registry.models.find(entry=>entry.id===historicalId));
+ const original=historical.requirements.find(row=>row.id==='biol-101').options.find(item=>item.id===option.id);
+ assert.equal(option.id,'liberty-named-study-com-sdcm-0001-biol-101');
+ assert.equal(requirement.id,'biol-101');
+ assert.equal(requirement.category,'general');
+ assert.equal(model.totalCredits,63);
+ assert(reviewedAssociateIdentity(historical,historical.requirements.find(row=>row.id==='biol-101'),original));
+ assert.deepEqual(option.priorReceivingAwardReview,original.sharedAwardProvenance);
+ const retainedFields=['provider','code','url','courseVersion','sourceCredits','sourceCreditSystem','sourceCreditStatus','sourceCreditEvidence','sourceCreditVerification','recommendationStart','recommendationEnd','recommendationPeriodSourceIds','identitySourceIds','receivingCode','sourcePage'];
+ for(const field of retainedFields)assert.deepEqual(option[field],original[field],field);
+ assert.equal(option.receivingMapStatus,'published-exact-named-requirement');
+ assert.equal(option.evidenceType,'official-receiving-school-equivalency');
+ assert.equal(option.mappingResearchClosed,true);
+ const {modelId,catalogYear,modality,requirementId,receivingCode,credits,creditSystem,placementType,sourceIds}=option.degreePlacementEvidence;
+ assert.deepEqual([modelId,catalogYear,modality,requirementId,receivingCode,credits,creditSystem,placementType],
+  [model.id,'2026-2027','online',requirement.id,award.receivingCode,requirement.credits,'semester','exact-named-requirement']);
+ const sources=new Map(model.sources.map(source=>[source.id,source.url]));
+ assert([...option.sourceIds,...sourceIds,...option.identitySourceIds].every(id=>sources.has(id)));
+ assert(sourceIds.some(id=>requirement.sourceIds.includes(id)&&sources.get(id).startsWith('https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/')));
+ const primary=awards.sources.find(source=>source.provider===option.provider&&source.modality===modality);
+ assert(option.sourceIds.some(id=>sources.get(id)===primary.url));
+ assert.equal(option.credits,requirement.credits);
+ assert.equal(option.creditSystem,model.creditSystem);
+}
 test('compiled named awards keep undergraduate, delivery, quantity and source boundaries',()=>{
  let seen=0,published=0,conditional=0;
+ const divinityPlacements=new Set();
  for(const entry of registry.models){const model=modelFor(entry),mode=model.format==='Online'?'online':model.format==='Residential'?'campus':null;
   for(const req of model.requirements)for(const option of req.options){const award=byId.get(option.id);if(!award)continue;seen++;
    assert.equal(model.school,awards.school);assert(award.degreeLevels.includes(model.level));assert(award.modalities.includes(mode));assert.equal(req.institutionalOnly===true,false);if(option.evidence==='published'){
     published++;const scope=reviewedScopes.get(model.id),placement=option.degreePlacementEvidence,eligibility=option.eligibilityReview;
+    if(option.mappingReviewId===divinityReviewId){
+     verifyDivinityBiologyPlacement(model,req,option,award);
+     assert(!divinityPlacements.has(model.id),'Duplicate Divinity Biology placement');
+     divinityPlacements.add(model.id);
+     continue;
+    }
     if(option.sharedAwardProvenance){
      const bundle=require('./content/reuse/liberty-undergraduate-awards.json'),shared=bundle.awards.find(a=>a.id===option.sharedAwardProvenance.awardId),course=bundle.providerCourses.find(c=>c.id===option.sharedAwardProvenance.providerCourseId),rule=bundle.placementRules.find(r=>r.id===option.sharedAwardProvenance.placementRuleId);
      assert(shared&&course&&rule);assert.equal(option.mappingReviewId,bundle.id);assert.equal(option.receivingMapStatus,'published-shared-reviewed-award');assert.equal(option.mappingResearchClosed,true);assert.equal(option.evidenceType,'official-receiving-school-equivalency');
@@ -62,6 +101,7 @@ test('compiled named awards keep undergraduate, delivery, quantity and source bo
    if(req.upperOnly)assert.equal(option.upper,true);
   }
  }
+ assert.deepEqual(divinityPlacements,new Set(divinityBiologyModels.keys()));
  assert(seen>0,'New researched awards must reach actual degree requirements');assert(published>0,'Exact independently reviewed baseline matches must be usable');assert(conditional>0,'Unreviewed named awards must keep their conditions');
 });
 test('only the exact five associate placements reuse the separately reviewed independent identity lineage',()=>{
