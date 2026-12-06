@@ -43,6 +43,8 @@ jobs:
         env:
           NODE_PATH: ${{ runner.temp }}/degreesteps-browser/node_modules
           DEGREESTEPS_PRIORITY_STARTER_ARTIFACTS: outputs/priority-starter/browser
+          DEGREEPATH_BASELINE_ARTIFACTS: outputs/liberty-online-baselines/browser
+          DEGREESTEPS_PERSONAL_ARTIFACTS: outputs/personal-degree-fit/browser
         run: |
           export CHROMIUM_PATH="$(command -v google-chrome)"
           test -n "$CHROMIUM_PATH"
@@ -60,6 +62,8 @@ jobs:
           node guide-saved-items-browser.test.cjs
           node shared-transfer-browser.test.cjs
           node student-scenarios-browser.test.cjs
+          node liberty-online-baselines-browser.test.cjs
+          node personal-degree-fit-browser.test.cjs
           node campus-strategy-browser.test.cjs
           node this-week-browser.test.cjs
           node transfer-guide-browser.test.cjs
@@ -99,6 +103,8 @@ jobs:
             outputs/campus-strategy/browser
             outputs/community-pilot
             outputs/priority-starter/browser
+            outputs/liberty-online-baselines/browser
+            outputs/personal-degree-fit/browser
             outputs/transfer-guide/browser
           if-no-files-found: ignore
           retention-days: 14

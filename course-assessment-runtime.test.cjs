@@ -77,6 +77,25 @@ test('new BSDA assessment reviews retain captured original-course identities and
  assert.equal(math.reviewedAssessmentFacts.finalExam,true);assert.equal(database.reviewedAssessmentFacts.finalExam,false);assert.equal(database.reviewedAssessmentFacts.sqlAssignments,3);assert.match(database.detail,/no final exam/);
  assert.equal(engine.describe(null,outside('Study.com','unknown-new-course')).status,'unknown');assert.equal(engine.describe(null,outside('University','D427')).status,'unknown');
 });
+test('Geography assessment review binds its exact retained current offering without backdating another course policy',()=>{
+ const id='study-sdcm-0037-assessments-2026-12-06',source=packet.sources.find(item=>item.id===id),review=packet.reviews.find(item=>item.id===id);
+ assert(source&&review);assert.equal(source.checkedOn,'2026-12-06');assert.equal(review.checkedOn,source.checkedOn);
+ assert.equal(review.scope,'course');assert.deepEqual(review.courseCodes,['SDCM-0037']);assert.deepEqual(review.sourceIds,[id]);
+ assert.equal(source.url,'https://study.com/academy/course/human-cultural-geography-course.html');assert.equal(source.rawBodyCaptured,false);
+ const bytes=fs.readFileSync(source.nativeReceiptPath),retained=JSON.parse(bytes),digest=createHash('sha256').update(bytes).digest('hex');
+ assert.equal(digest,source.nativeReceiptSha256);assert.equal(retained.url,source.url);assert.equal(retained.reviewedOn,source.checkedOn);assert.equal(retained.originBytesRetained,false);
+ assert.deepEqual(source.nativeToolResult,retained.nativeToolResult);
+ const nativeBytes=fs.readFileSync(source.nativeToolResult.path),native=JSON.parse(nativeBytes);
+ assert.equal(createHash('sha256').update(nativeBytes).digest('hex'),source.nativeToolResult.sha256);
+ const text=native.result.content.filter(block=>block.type==='text').map(block=>block.text).join('\n'),section=text.split('【'+retained.nativeReference+'】')[1].split(/\n-{30,}\n/)[0];
+ assert(section.includes(source.url));assert(section.includes(source.quote));assert(section.includes('Two assignments are required for this course.'));assert(section.includes('The Geography 101 final exam consists of 50 questions'));
+ assert.deepEqual(review.courseIdentity,{aceId:'SDCM-0037',providerCourseCode:'Geography 101',sourceCredits:3,sourceCreditSystem:'semester',sourceIds:[id]});
+ assert.equal(review.reviewedAssessmentFacts.requiredAssignments,2);assert.equal(review.reviewedAssessmentFacts.finalExam,true);assert.equal(review.reviewedAssessmentFacts.requiredLab,null);
+ const engine=Assessment.create(packet,{asOf:'2026-12-06'}),option=outside('Study.com','SDCM-0037');
+ assert(engine.valid);assert.equal(engine.describe(null,option).reviewId,id);assert.equal(engine.describe(null,option).status,'unmonitored');
+ assert.equal(engine.describe(null,option,'2026-12-05').status,'unknown');assert.equal(engine.describe(null,option,'2027-03-07').status,'unknown');
+ assert.equal(engine.describe(null,outside('Study.com','unknown-geography-course')).status,'unknown');assert.equal(engine.describe(null,outside('Another provider','SDCM-0037')).status,'unknown');
+});
 test('browser and CommonJS use identical reviewed policies',()=>{
  const context={URL,console};vm.runInNewContext(fs.readFileSync('dist/course-assessment.js','utf8'),context);assert(context.DegreeCourseAssessment.valid);
  for(const [provider,code]of[['Sophia','SOPH-0015'],['StraighterLine','OOSL-0002'],['StraighterLine','OOSL-0005'],['Christian Leaders Institute','BIB 111']])assert.deepEqual(clone(context.DegreeCourseAssessment.describe(null,outside(provider,code))),Assessment.describe(null,outside(provider,code)));

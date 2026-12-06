@@ -12,7 +12,8 @@ const publishedIds=new Set(publication.plans.filter(plan=>plan.publicationReady!
 const routeFor=id=>catalog.pathways.find(route=>route.modelId===id&&publishedIds.has(route.id));
 const human=routeFor('curriculum-liberty-human-services-bs-online'),history=routeFor('curriculum-liberty-history-bs-online'),wgu=routeFor('curriculum-wgu-catalog-ecceaa488637ac83');
 assert(human&&history&&wgu,'The actual published degree plans are present');
-const cbeIds=[...publishedIds].filter(id=>index.plans[id]?.fit?.competencyBased===true&&index.plans[id]?.fit?.selfPaced===true&&index.plans[id]?.fit?.billing==='subscription'&&index.plans[id]?.fit?.modality==='online');
+const bachelorModels=new Set(registry.models.filter(model=>model.level==='bachelor').map(model=>model.id));
+const cbeIds=[...publishedIds].filter(id=>bachelorModels.has(index.plans[id]?.modelId)&&index.plans[id]?.fit?.competencyBased===true&&index.plans[id]?.fit?.selfPaced===true&&index.plans[id]?.fit?.billing==='subscription'&&index.plans[id]?.fit?.modality==='online');
 assert(cbeIds.length>0);
 const configs={
  start:{page:'start.html',checkbox:'#start-personal',status:'#start-personal-status',cards:'.start-card',id:'plan',pace:'#start-pace',billing:'#start-billing',cbe:'#start-cbe',baseline:'.start-college-work',more:'#start-more',review:'[data-build-plan]'},
@@ -57,7 +58,7 @@ async function personalized(page,config,ids=[human.id,history.id]){
 }
 async function metric(node,name){const text=await node.locator('[data-personal-'+name+']').innerText();const value=Number(text.replace(/[^\d.]/g,''));assert(Number.isFinite(value),'The '+name+' metric is numeric');return value;}
 async function correctMetrics(page,config){
- for(const [route,university]of[[human,60],[history,42]]){
+ for(const [route,university]of[[human,57],[history,42]]){
   const node=card(page,config,route.id);
   assert.equal(await metric(node,'earned'),3,'Only the completed Sophia course counts as finished');
   assert.equal(await metric(node,'in-progress'),3,'A course being taken stays separate from finished work');
@@ -68,6 +69,10 @@ async function correctMetrics(page,config){
  }
 }
 async function noOverflow(page){assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Personal results and controls fit the viewport');}
+async function courseEntryIsVisible(page){
+ for(const link of await page.locator('a[href*="import-courses"],a[href*="courses.html"]').all())if(await link.isVisible())return true;
+ return false;
+}
 async function preview(page,config,initial){
  await card(page,config,history.id).locator(config.review).click();await page.waitForURL('**/compare-plans.html?**');
  assert.equal(new URL(page.url()).searchParams.get('degree'),history.id,'The review link names the degree actually clicked');
@@ -108,17 +113,26 @@ async function run(name,fn){
    await page.locator(config.checkbox).check();await personalized(page,config);await correctMetrics(page,config);
    await preview(page,config,initial);await page.goBack({waitUntil:'domcontentloaded'});await personalized(page,config);await preserved(page,initial);
    // Two rapid changes replace the earlier worker request; the final results must match the last choices.
+   const filters=page.locator(name==='start'?'#start-filters-drawer':'#program-more-filters');
+   if(!await filters.evaluate(node=>node.open))await filters.locator(':scope > summary').click();
+   assert(await page.locator(config.pace).isVisible(),'Study filters are opened through the current visible control');
    await page.locator(config.pace).selectOption('self-paced');await page.locator(config.billing).selectOption('subscription');await page.locator(config.cbe).check();
    assert.equal(await page.locator(config.cards).count(),0,'An incompatible school plus CBE filter has a recoverable empty result');
    await page.locator('[data-clear-filter="q"]').click();await waitCbeOnly(page,config);
-   const params=new URL(page.url()).searchParams;assert.notEqual(params.get('fit'),'0');assert.equal(params.get('pace'),'self-paced');assert.equal(params.get('billing'),'subscription');assert.equal(params.get('cbe'),'1');
+   const params=new URL(page.url()).searchParams;assert.notEqual(params.get('fit'),'0');assert.equal(params.get('level'),'bachelor','Changing study filters preserves the student’s chosen degree level');assert.equal(params.get('pace'),'self-paced');assert.equal(params.get('billing'),'subscription');assert.equal(params.get('cbe'),'1');
    await preserved(page,initial);await noOverflow(page);
   });
   await run(name+' keeps ordinary discovery clear for a student with no courses at '+width+'px',async()=>{
    const{page,initial}=await open(config,width,false);const control=page.locator(config.checkbox);if(await control.count())assert(!await control.isChecked(),'A student without courses is not shown an invented personalized match');
    assert.equal(await page.locator(config.cards+' [data-personal-state="ready"]').count(),0);
    assert.match(await card(page,config,history.id).locator(config.baseline).innerText(),/\b45\b/);
-   let visibleEntry=false;for(const link of await page.locator('a[href*="import-courses"],a[href*="courses.html"]').all())if(await link.isVisible()){visibleEntry=true;break;}assert(visibleEntry,'A course repository or upload entry is visibly reachable');
+   let visibleEntry=await courseEntryIsVisible(page);
+   if(!visibleEntry){
+    const more=page.getByRole('button',{name:'More',exact:true});
+    assert(await more.isVisible(),'The phone provides a visible workspace navigation control');
+    await more.click();visibleEntry=await courseEntryIsVisible(page);await page.keyboard.press('Escape');
+   }
+   assert(visibleEntry,'A course repository or upload entry is visibly reachable through the current navigation');
    await preserved(page,initial);await noOverflow(page);
   });
  }

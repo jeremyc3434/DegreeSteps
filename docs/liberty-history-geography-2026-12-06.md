@@ -13,3 +13,9 @@ Only this exact program/catalog/modality is in scope. Other Liberty models and t
 Before this batch, PR201 was already live in the owner-initiated production release [47600172648](https://github.com/jeremyc3434/DegreeSteps/actions/runs/47600172648), source `31523d19f22ebaeb3567829367fe77a23fd3cca2`. The December6 audit retained 78 native hosted checks plus five exact pathway-file GETs and confirmed 60 reviewed plans, ten starting outlines and the CLI-only 72/48 History baseline. No duplicate deployment was needed.
 
 This document describes the next change, not proof that its Geography recommendation has been published. Publication requires the approved release workflow and hosted verification of the new source.
+
+The browser gate now also runs the existing Liberty online-baseline and personalized degree-fit suites, retaining their screenshots. These cover mobile and desktop adoption, provider preferences, cost details, personal credits and unchanged saved information. Adding these checks does not change deployment or production authorization.
+
+The shared-provider verifier evaluates future evidence dates against the school's actual dependency closure, including inherited course identities and transitive source references. It still checks every shared entry's structure, URLs, date formats, captures and source quantities. Unreferenced later research no longer invalidates another school's historical kit; used future evidence still fails. The two tests that migrate the current compiled Liberty dataset now evaluate that current dataset on December6 and explicitly reject December1 readiness for its new guide, without changing any historical source dates.
+
+The separate course-assessment registry also contains an exact December6 Geography101 review tied to the retained current provider page. Its unproctored final and two required assignments apply to this course only. All earlier assessment source and review records remain unchanged.
