@@ -15,6 +15,8 @@ test('published course URLs survive exact-title variants without changing academ
    assert.equal(course.title,title,'Stable URL selection never rewrites source titles');
   }
  }
+ assert.equal(transferPath('Study.com','SDCM-0067','Criminal Justice 101: Intro to Criminal Justice'),'/transfer/study-com/sdcm-0067-intro-to-criminal-justice/');
+ assert.equal(transferPath('Study.com','SDCM-0177','Criminal Justice 306: Research Methods in Criminal Justice'),'/transfer/study-com/sdcm-0177-research-methods-in-criminal-justice/');
  assert.equal(transferPath('Study.com','SOPH-0022','US History I'),'/transfer/study-com/soph-0022-us-history-i/','An identical code at a different provider is a different identity');
  assert.equal(transferPath('Sophia','SOPH-0012','Macroeconomics'),'/transfer/sophia/soph-0012-macroeconomics/','Other published paths retain their current rules');
 });

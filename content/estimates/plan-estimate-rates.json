@@ -1,6 +1,6 @@
 {
   "schemaRevision": "plan-estimate-rates-v1",
-  "checkedOn": "2026-12-05",
+  "checkedOn": "2026-12-06",
   "scope": "Selected-course planning ranges; known instructional charges before aid. No complete cost-of-attendance or guaranteed completion claim.",
   "exclusions": [
     "Applicable sales tax on course subscriptions.",
@@ -1891,6 +1891,18 @@
       "sha256": "bd9cec3af29326344c0816b90355cf0882bfd9965bec7b57c378ee6c4dcb79be",
       "sourceContentHash": "sha256:bd9cec3af29326344c0816b90355cf0882bfd9965bec7b57c378ee6c4dcb79be",
       "originalRetrievedAt": "2026-12-05T18:27:56.427Z"
+    },
+    {
+      "id": "brightpoint-tuition-20261206",
+      "title": "Brightpoint tuition and fees effective Fall 2026",
+      "url": "https://www.brightpoint.edu/paying-for-brightpoint/tuition-and-fees",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "id": "ccc-divinity-course-catalog-20261206",
+      "title": "Community Christian College 2025–2027 catalog and part-time admission",
+      "url": "https://www.cccollege.edu/s/catalog-mmxp.pdf#pages=1,10-11,16-17,28-29,73-75",
+      "checkedOn": "2026-12-06"
     }
   ],
   "providers": [
@@ -6728,6 +6740,55 @@
         "The institutional application fee reuses its November 17 review; no fee-source review date was refreshed.",
         "This profile prices the full 31-CU WGU baseline. It establishes no outside-credit permission, transfer award or university-published 19.5-CU minimum."
       ]
+    },
+    {
+      "id": "liberty-online-associate-63-2026-27",
+      "modelIds": [
+        "curriculum-liberty-business-aa-online-univ104",
+        "curriculum-liberty-psychology-aa-online-univ104",
+        "curriculum-liberty-criminal-justice-aa-online-univ104",
+        "curriculum-liberty-apologetics-aa-online-univ104",
+        "curriculum-liberty-religion-aa-online-univ104"
+      ],
+      "school": "Liberty University",
+      "modality": "online",
+      "creditSystem": "semester",
+      "degreeUnits": 63,
+      "catalogs": [
+        "2026-2027"
+      ],
+      "tuition": {
+        "type": "threshold-credit",
+        "fullTimeRate": 410,
+        "partTimeRate": 475,
+        "fullTimeMin": 12
+      },
+      "feesPerTerm": 349,
+      "oneTimeFees": 100,
+      "feeBreakdown": [
+        {
+          "label": "Technology fee",
+          "amount": 349,
+          "frequency": "per-term"
+        },
+        {
+          "label": "Degree completion application",
+          "amount": 100,
+          "frequency": "one-time"
+        }
+      ],
+      "pace": {
+        "min": 1,
+        "max": 18,
+        "defaultMin": 12,
+        "defaultMax": 18
+      },
+      "termLabel": "semester",
+      "termMonths": null,
+      "sourceIds": [
+        "liberty-online-tuition-fees"
+      ],
+      "missing": []
     }
   ],
   "unpricedProviders": [
@@ -6738,6 +6799,24 @@
       ],
       "missing": [
         "StraighterLine membership and individual course charges are not included. Pay-as-you-go uses a monthly membership plus course fees; prepaid plans cover only listed eligible courses, and lab kits may cost extra."
+      ]
+    },
+    {
+      "provider": "Brightpoint Community College",
+      "sourceIds": [
+        "brightpoint-tuition-20261206"
+      ],
+      "missing": [
+        "Brightpoint tuition and fees depend on your residency classification and eligible section. Confirm your rate, fees and materials with Brightpoint."
+      ]
+    },
+    {
+      "provider": "Community Christian College",
+      "sourceIds": [
+        "ccc-divinity-course-catalog-20261206"
+      ],
+      "missing": [
+        "Confirm your credit-bearing enrollment, current tuition, fees and materials with Community Christian College. Those charges are excluded from this estimate."
       ]
     }
   ]

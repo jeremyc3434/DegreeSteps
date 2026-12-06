@@ -1,0 +1,165 @@
+{
+  "version": 1,
+  "id": "liberty-divinity-aa-ccc-receiving-2026-12-06",
+  "reviewedOn": "2026-12-06",
+  "scope": {
+    "receivingSchool": "Liberty University",
+    "sourceSchool": "Community Christian College",
+    "institutionCode": "005781",
+    "catalogYear": "2026-2027",
+    "level": "associate",
+    "modality": "online",
+    "programs": [
+      "apologetics-aa-online-univ104",
+      "religion-aa-online-univ104"
+    ]
+  },
+  "receivingSources": [
+    {
+      "id": "liberty-ccc-calculator-rel101-2026-12-06",
+      "url": "https://webapi.liberty.edu/transfer-credits/?institution=005781&term=NULL&state=CA&subject=REL101",
+      "path": "content/source-captures/4d641b3fd6a24b5f.txt",
+      "sha256": "4d641b3fd6a24b5f9e561ce0c287abbb4cb8fc9c19ea60a997eda808080a5d3d",
+      "capturedAt": "2026-12-06T17:22:02.574Z"
+    },
+    {
+      "id": "liberty-ccc-calculator-rel105-2026-12-06",
+      "url": "https://webapi.liberty.edu/transfer-credits/?institution=005781&term=NULL&state=CA&subject=REL105",
+      "path": "content/source-captures/5ec7453c270a83b8.txt",
+      "sha256": "5ec7453c270a83b871cb642a1cde0ef3ee1d5428d55485205cf0b43da079279e",
+      "capturedAt": "2026-12-06T17:22:02.778Z"
+    },
+    {
+      "id": "liberty-ccc-calculator-rel205-2026-12-06",
+      "url": "https://webapi.liberty.edu/transfer-credits/?institution=005781&term=NULL&state=CA&subject=REL205",
+      "path": "content/source-captures/8ab7ed13219789a1.txt",
+      "sha256": "8ab7ed13219789a1e60c574ea016101803dc274695b54ad083fe35e325d6beea",
+      "capturedAt": "2026-12-06T17:22:03.039Z"
+    },
+    {
+      "id": "liberty-ccc-calculator-rel217-2026-12-06",
+      "url": "https://webapi.liberty.edu/transfer-credits/?institution=005781&term=NULL&state=CA&subject=REL217",
+      "path": "content/source-captures/a15033fd000b1e99.txt",
+      "sha256": "a15033fd000b1e996c3c74d533068afae393f0d720a47ce88960efe8d8a46bd2",
+      "capturedAt": "2026-12-06T17:22:03.244Z"
+    },
+    {
+      "id": "liberty-ccc-online-receiving-guide-2024-09",
+      "url": "https://www.liberty.edu/registrar/wp-content/uploads/sites/119/Community-Christian-College-Sept-2024-Update.pdf#pages=1-2",
+      "path": "content/source-captures/5a18d8521d5c2414.txt",
+      "sha256": "5a18d8521d5c241469573e78a0dbaf632a0bdc3de9d40b35efad23791583a2d7",
+      "documentSha256": "67fcb96b0562d32375efa3394d824c6125991bfe0e690a376cf1c7925b255d02",
+      "capturedAt": "2026-12-06T17:22:04.379Z"
+    }
+  ],
+  "catalogue": {
+    "id": "ccc-divinity-course-catalog-20261206",
+    "path": "content/source-captures/e2cd7b8e5bbbe0be.txt",
+    "url": "https://www.cccollege.edu/s/catalog-mmxp.pdf#pages=1,10-11,16-17,28-29,73-75",
+    "sha256": "e2cd7b8e5bbbe0bea107cde61932e04b3c9c976ce7786b8a537db23c6aafaec7",
+    "retrievedAt": "2026-12-06T17:21:08.975Z",
+    "metadataPath": "content/source-captures/e2cd7b8e5bbbe0be.json"
+  },
+  "winterSchedule": {
+    "id": "ccc-divinity-winter-online-20261206",
+    "path": "content/source-captures/9bf08a915d77f954.txt",
+    "url": "https://communitycc.populiweb.com/router/publicscheduleterms/show_schedule?term_id=287199&from_catalog=1",
+    "sha256": "9bf08a915d77f95457db70325aa2dd043311b49da36dda3cde4f6131d0b5f4f8",
+    "retrievedAt": "2026-12-06T17:21:07.914Z",
+    "metadataPath": "content/source-captures/9bf08a915d77f954.json"
+  },
+  "rows": [
+    {
+      "providerCourse": "REL 101",
+      "originalCredits": 4.5,
+      "originalCreditSystem": "quarter",
+      "receivingCourse": "BIBL 105",
+      "receivingCredits": 2,
+      "receivingCreditSystem": "semester",
+      "calculatorSourceId": "liberty-ccc-calculator-rel101-2026-12-06",
+      "publishedCalculatorReceivingCandidates": "BIBL105",
+      "historicalGuideSourceId": "liberty-ccc-online-receiving-guide-2024-09",
+      "historicalGuideQuote": "REL 101 Intro to History & Literature of the OT 4.5 BIBL 105 Old Testament Survey 3.01",
+      "historicalGuideCreditDisplay": 3.01,
+      "reviewedPlacement": true,
+      "observedOnlineWinterDates": [
+        "2027-02-01",
+        "2027-02-28"
+      ]
+    },
+    {
+      "providerCourse": "REL 205",
+      "originalCredits": 4.5,
+      "originalCreditSystem": "quarter",
+      "receivingCourse": "APOL 220",
+      "receivingCredits": 3,
+      "receivingCreditSystem": "semester",
+      "calculatorSourceId": "liberty-ccc-calculator-rel205-2026-12-06",
+      "publishedCalculatorReceivingCandidates": "APOL201\nOR APOL220\nOR ",
+      "historicalGuideSourceId": "liberty-ccc-online-receiving-guide-2024-09",
+      "historicalGuideQuote": "APOL 220 Introduction to Apologetics (LUO) 3.01",
+      "historicalGuideCreditDisplay": 3.01,
+      "modalityEvidence": "The linked Liberty guide explicitly places this receiving branch online. The other calculator branch is residential.",
+      "reviewedPlacement": true,
+      "observedOnlineWinterDates": [
+        "2026-11-16",
+        "2026-12-20"
+      ]
+    },
+    {
+      "providerCourse": "REL 217",
+      "originalCredits": 4.5,
+      "originalCreditSystem": "quarter",
+      "receivingCourse": "BIBL 360",
+      "receivingCredits": 3,
+      "receivingCreditSystem": "semester",
+      "calculatorSourceId": "liberty-ccc-calculator-rel217-2026-12-06",
+      "publishedCalculatorReceivingCandidates": "BIBL350\nOR BIBL360\nOR ",
+      "historicalGuideSourceId": "liberty-ccc-online-receiving-guide-2024-09",
+      "historicalGuideQuote": "BIBL 360 Methodical Study of Scripture (LUO) 3.01",
+      "historicalGuideCreditDisplay": 3.01,
+      "modalityEvidence": "The linked Liberty guide explicitly places this receiving branch online. The other calculator branch is residential.",
+      "reviewedPlacement": true,
+      "observedOnlineWinterDates": [
+        "2027-01-04",
+        "2027-01-31"
+      ]
+    },
+    {
+      "providerCourse": "REL 105",
+      "originalCredits": 4.5,
+      "originalCreditSystem": "quarter",
+      "receivingCourse": "BIBL 110",
+      "receivingCredits": 2,
+      "receivingCreditSystem": "semester",
+      "calculatorSourceId": "liberty-ccc-calculator-rel105-2026-12-06",
+      "publishedCalculatorReceivingCandidates": "BIBL110",
+      "historicalGuideSourceId": "liberty-ccc-online-receiving-guide-2024-09",
+      "historicalGuideQuote": "REL 105 Intro to History & Literature of the NT 4.5 BIBL 110 New Testament Survey 3.01",
+      "historicalGuideCreditDisplay": 3.01,
+      "reviewedPlacement": false,
+      "availabilityHold": "The current catalog lists the course. A corresponding offered section was not verified."
+    }
+  ],
+  "scheduling": {
+    "winterEnrollmentDeadline": "2026-11-20",
+    "verifiedPublicSections": "The three selected courses have published online Winter 2026–2027 dates. The add deadline elapsed before review. No seats, waitlist access or upcoming enrollment in these sections are claimed.",
+    "continuingTermAvailability": "The current provider catalog supports types of courses online and for-credit part-time admission subject to admission and space. Check the next offered section at the provider before registering."
+  },
+  "credits": {
+    "publishedOutsideBefore": 24,
+    "proposedAdditionalReceivingSemester": 8,
+    "resultingOutside": 32,
+    "degreeTotal": 63,
+    "institutionCredits": 31,
+    "majorLibertyCreditsRemaining": 18
+  },
+  "cost": {
+    "sourceOriginalQuarterUnits": 13.5,
+    "publishedUsdPerQuarterUnit": 215,
+    "tuitionSubtotalUsd": 2902.5,
+    "caveat": "Admission and materials costs may apply. The $100 single-course listing is noncredit and cannot supply these awards."
+  },
+  "automaticApprovals": 0,
+  "studentCreditsAwarded": 0
+}

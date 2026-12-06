@@ -1,0 +1,129 @@
+{
+  "kind": "pathway-kit-provider",
+  "version": 1,
+  "provider": "Brightpoint Community College",
+  "sources": [
+    {
+      "id": "brightpoint-bus240-online-20261206",
+      "title": "Brightpoint BUS 240 online offerings",
+      "url": "https://courses.vccs.edu/colleges/brightpoint/courses/BUS240-IntroductiontoBusinessLaw",
+      "kind": "provider",
+      "roles": [
+        "provider-identity",
+        "offering"
+      ],
+      "checked": "2026-12-06",
+      "retrievedOn": "2026-12-06",
+      "capture": "content/source-captures/a0974105b44a9734.txt",
+      "captureSha256": "a0974105b44a9734d50e9960e69285792ec19ced001256c86eddd77600d5df84",
+      "sourceContentHash": "sha256:a0974105b44a9734d50e9960e69285792ec19ced001256c86eddd77600d5df84",
+      "sourceHashBasis": "normalized-captured-text",
+      "provider": "Brightpoint Community College",
+      "courseCodes": [
+        "BUS 240"
+      ]
+    },
+    {
+      "id": "brightpoint-transient-enrollment-20261206",
+      "title": "Brightpoint course registration and transient student instructions",
+      "url": "https://www.brightpoint.edu/index.php/admissions/get-started/",
+      "kind": "provider",
+      "roles": [
+        "enrollment"
+      ],
+      "checked": "2026-12-06",
+      "retrievedOn": "2026-12-06",
+      "capture": "content/source-captures/d74aa4a0ba30af25.txt",
+      "captureSha256": "d74aa4a0ba30af25991263fc8efc2f27535a83563b0a6b6d46e050cee5fa98b3",
+      "sourceContentHash": "sha256:d74aa4a0ba30af25991263fc8efc2f27535a83563b0a6b6d46e050cee5fa98b3",
+      "sourceHashBasis": "normalized-captured-text",
+      "provider": "Brightpoint Community College"
+    },
+    {
+      "id": "brightpoint-tuition-20261206",
+      "title": "Brightpoint tuition and fees effective Fall 2026",
+      "url": "https://www.brightpoint.edu/paying-for-brightpoint/tuition-and-fees",
+      "kind": "provider",
+      "roles": [
+        "pricing"
+      ],
+      "checked": "2026-12-06",
+      "retrievedOn": "2026-12-06",
+      "capture": "content/source-captures/c1194ddbd716d3bf.txt",
+      "captureSha256": "c1194ddbd716d3bf86256dcbd6168649087248663183675c9e9786ffca1d8514",
+      "sourceContentHash": "sha256:c1194ddbd716d3bf86256dcbd6168649087248663183675c9e9786ffca1d8514",
+      "sourceHashBasis": "normalized-captured-text",
+      "provider": "Brightpoint Community College"
+    },
+    {
+      "id": "brightpoint-adj-140-schedule-2026-12-06",
+      "title": "Brightpoint ADJ 140 online class schedule",
+      "url": "https://courses.vccs.edu/colleges/brightpoint/courses/ADJ140-IntroductiontoCorrections",
+      "kind": "provider",
+      "roles": [
+        "provider-identity",
+        "offering"
+      ],
+      "checked": "2026-12-06",
+      "retrievedOn": "2026-12-06",
+      "capture": "content/source-captures/461ee79cf003f6a1.txt",
+      "captureSha256": "461ee79cf003f6a1c63c854a133318cbf471898b38ebae2bc9fe7d2e4dc2dafe",
+      "sourceContentHash": "sha256:461ee79cf003f6a1c63c854a133318cbf471898b38ebae2bc9fe7d2e4dc2dafe",
+      "sourceHashBasis": "normalized-captured-text",
+      "provider": "Brightpoint Community College",
+      "courseCodes": [
+        "ADJ 140"
+      ]
+    }
+  ],
+  "courses": [
+    {
+      "code": "BUS 240",
+      "title": "Introduction to Business Law",
+      "url": "https://courses.vccs.edu/colleges/brightpoint/courses/BUS240-IntroductiontoBusinessLaw",
+      "codeType": "university-course-code",
+      "providerCourseCode": "BUS 240",
+      "sourceCredits": 3,
+      "sourceCreditSystem": "semester",
+      "sourceUpper": false,
+      "sourceCreditStatus": "verified",
+      "identityCheckedOn": "2026-12-06",
+      "identityReviewId": "liberty-business-aa-univ104-reviewed-2026-12-06",
+      "identitySourceIds": [
+        "brightpoint-bus240-online-20261206"
+      ],
+      "sourceCreditVerification": {
+        "credits": 3,
+        "creditSystem": "semester",
+        "sourceIds": [
+          "brightpoint-bus240-online-20261206"
+        ]
+      },
+      "sourceCreditBasis": "The Virginia Community College System catalog and Brightpoint section list the original college course and three credits. It is institutional coursework."
+    },
+    {
+      "code": "ADJ 140",
+      "title": "Introduction to Corrections",
+      "url": "https://courses.vccs.edu/colleges/brightpoint/courses/ADJ140-IntroductiontoCorrections",
+      "codeType": "university-course-code",
+      "providerCourseCode": "ADJ 140",
+      "sourceCredits": 3,
+      "sourceCreditSystem": "semester",
+      "sourceUpper": false,
+      "sourceCreditStatus": "verified",
+      "identityCheckedOn": "2026-12-06",
+      "identityReviewId": "liberty-criminal-justice-aa-univ104-reviewed-2026-12-06",
+      "identitySourceIds": [
+        "brightpoint-adj-140-schedule-2026-12-06"
+      ],
+      "sourceCreditVerification": {
+        "credits": 3,
+        "creditSystem": "semester",
+        "sourceIds": [
+          "brightpoint-adj-140-schedule-2026-12-06"
+        ]
+      },
+      "sourceCreditBasis": "The Virginia Community College System catalog and Brightpoint class schedule identify the original three-credit college course."
+    }
+  ]
+}

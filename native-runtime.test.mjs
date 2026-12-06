@@ -86,7 +86,12 @@ for(const [degreeUrl,modelId,total,outside,university,modality,level='bachelor']
   ['https://catalog.liberty.edu/undergraduate/colleges-schools/business/business-administration-data-analysis-major-bs/business-administration-bs-interdisciplinary-business-resident/','liberty-business-residential',120,83,37,'campus'],
   ['https://catalog.liberty.edu/undergraduate/colleges-schools/business/healthcare-administration-major-bs/healthcare-administration-online/','curriculum-liberty-healthcare-administration-bs-online',120,72,48,'online'],
   ['https://catalog.liberty.edu/undergraduate/colleges-schools/behavioral-sciences/psychology-major-bs/psychology-online/','curriculum-liberty-psychology-bs-online',120,81,39,'online'],
-  ['https://catalog.liberty.edu/undergraduate/colleges-schools/arts-sciences/interdisciplinary-studies-major-aa/interdisciplinary-studies-aa-online/','curriculum-liberty-interdisciplinary-aa-online',60,39,21,'online','associate']
+  ['https://catalog.liberty.edu/undergraduate/colleges-schools/arts-sciences/interdisciplinary-studies-major-aa/interdisciplinary-studies-aa-online/','curriculum-liberty-interdisciplinary-aa-online',60,39,21,'online','associate'],
+  ['https://catalog.liberty.edu/undergraduate/colleges-schools/business/business-major-aa/business-aa-online/','curriculum-liberty-business-aa-online-univ104',63,36,27,'online','associate'],
+  ['https://catalog.liberty.edu/undergraduate/colleges-schools/helms-government/criminal-justice-major-aa/criminal-justice-aa-online/','curriculum-liberty-criminal-justice-aa-online-univ104',63,33,30,'online','associate'],
+  ['https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/apologetics-major-aa/apologetics-aa/','curriculum-liberty-apologetics-aa-online-univ104',63,32,31,'online','associate'],
+  ['https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/religion-major-aa/religion-online/','curriculum-liberty-religion-aa-online-univ104',63,32,31,'online','associate'],
+  ['https://catalog.liberty.edu/undergraduate/colleges-schools/behavioral-sciences/psychology-major-aa/psychology-online/','curriculum-liberty-psychology-aa-online-univ104',63,33,30,'online','associate']
 ])test('native exact Liberty catalog resolution preserves the saved degree and credit split: '+modelId,async t=>{
   const f=await fixture(t),lookup=url=>f.call('/api/catalog/degree-link?'+new URLSearchParams({url}));
   const response=await lookup(degreeUrl);assert.equal(response.status,200);const result=await response.json();assert.equal(result.matched,true);
@@ -96,12 +101,16 @@ for(const [degreeUrl,modelId,total,outside,university,modality,level='bachelor']
   assert(f.assetCalls.some(call=>call.path==='/data/publication-index.json'),'The native complete-plan shortcut requires the publication review');assert(f.assetCalls.some(call=>call.path==='/data/baseline-index.json'));assert(f.assetCalls.every(call=>call.path.startsWith('/data/')));assert.deepEqual(f.external,[]);
 });
 
-for(const [degreeUrl,title] of [
- ['https://catalog.liberty.edu/undergraduate/colleges-schools/business/business-major-aa/business-aa-online/','Business'],
- ['https://catalog.liberty.edu/undergraduate/colleges-schools/behavioral-sciences/psychology-major-aa/psychology-online/','Psychology']
-])test('native unpublished associate curriculum keeps its degree identity without a ready-plan shortcut: '+title,async t=>{
- const f=await fixture(t),response=await f.call('/api/catalog/degree-link?'+new URLSearchParams({url:degreeUrl}));assert.equal(response.status,200);const result=await response.json();
- assert.equal(result.matched,true);assert.equal(result.target.schoolName,'Liberty University');assert.match(result.target.programName,new RegExp(title,'i'));assert.equal(result.target.level,'associate');assert.equal(result.target.modality,'online');assert.equal(result.target.catalogYear,'2026-2027');assertNoReadyShortcut(result,title+' A.A. retains its publication hold');assert(f.assetCalls.some(call=>call.path==='/data/publication-index.json'));assert.deepEqual(f.external,[]);
+test('native unpublished Accounting A.A. keeps its degree identity without a ready-plan shortcut',async t=>{
+ const f=await fixture(t),url='https://catalog.liberty.edu/undergraduate/colleges-schools/business/accounting-major-aa/';
+ const response=await f.call('/api/catalog/degree-link?'+new URLSearchParams({url}));assert.equal(response.status,200);const result=await response.json();
+ assert.equal(result.matched,true);assert.equal(result.target.schoolName,'Liberty University');assert.match(result.target.programName,/Accounting/i);assert.equal(result.target.level,'associate');assert.equal(result.target.modality,'online');assert.equal(result.target.catalogYear,'2026-2027');assertNoReadyShortcut(result);assert(f.assetCalls.some(call=>call.path==='/data/publication-index.json'));assert.deepEqual(f.external,[]);
+});
+
+test('native held APUS curriculum exposes neither a ready plan nor a guessed catalog edition',async t=>{
+ const f=await fixture(t),url='https://catalog.apus.edu/apu/academic-programs/bachelors/bachelor-science-accounting/';
+ const response=await f.call('/api/catalog/degree-link?'+new URLSearchParams({url}));assert.equal(response.status,200);const result=await response.json();
+ assert.equal(result.matched,false);assert.equal(result.target,undefined);assertNoReadyShortcut(result);assert.deepEqual(f.external,[]);
 });
 
 test('native exact WGU Human Resource Management uses its reviewed CU ledger and publication index',async t=>{

@@ -3,7 +3,8 @@ const fs=require('node:fs'),path=require('node:path');
 const shotDir=path.join(__dirname,'outputs/community-pilot/finder');fs.mkdirSync(shotDir,{recursive:true});
 const assert=require('node:assert/strict'),{chromium}=require('playwright');
 const {mountOfflineSite}=require('./test-support/offline-site.cjs');
-const Starter=require('./dist/plan-starter.js'),seeds=require('./dist/data/plan-starters.json').items;
+const Starter=require('./dist/plan-starter.js'),seedPackage=require('./dist/data/plan-starters.json');
+const seeds=seedPackage.items.filter(seed=>!seedPackage.archivedSeedIds.includes(seed.id));
 const BASE=(process.env.DEGREEPATH_TEST_URL||'http://127.0.0.1:8133/').replace(/\/?$/,'/'),contexts=[],errors=[],writes=[];let browser,count=0;
 const publicSnapshot={kind:'degree-plan-starter',version:1,schoolId:'pilot-community-university',schoolName:'Pilot Community University',programName:'Business Administration',catalogYear:'2026–2027',modality:'online',level:'bachelor',creditSystem:'semester',totalCredits:120,sourceUrl:'https://college.example/business/',requirements:[{id:'writing',title:'Written Communication',credits:3,section:'General education',sourceUrl:'https://college.example/business/'}],policies:{},choices:[]};
 const publicItem={id:'pilot-community-business',revision:3,...Starter.summary(publicSnapshot),author:{alias:'Taylor Learner',isYou:false},community:true,reviewStatus:'community'};
@@ -51,6 +52,17 @@ async function test(name,fn){await fn();count++;console.log('PASS '+name);}
  await test('a community service outage leaves ready plans and editorial starters usable',async()=>{
   const p=await page({unavailable:true});await p.locator('#program-results [data-program]').first().waitFor();assert.equal(await p.locator('#program-error').isVisible(),false);assert(seeds.length>0);
   for(const seed of seeds)await p.locator('[data-plan-starter="'+seed.id+'"] a.psd-open-plan').waitFor();assert.match(await p.locator('#program-starter-status').innerText(),/Community plans could not load/);
+  for(const id of seedPackage.archivedSeedIds)assert.equal(await p.locator('[data-plan-starter="'+id+'"]').count(),0);
+ });
+ await test('old Liberty outline links still open their original templates',async()=>{
+  const p=await page();
+  for(const id of seedPackage.archivedSeedIds){
+   const seed=seedPackage.items.find(item=>item.id===id);
+   await p.goto(BASE+'plan.html?starterSeed='+id+'&revision='+seed.revision,{waitUntil:'networkidle'});
+   const title=p.locator('.starter-plan-title h1');await title.waitFor();
+   assert.equal(await title.innerText(),seed.snapshot.programName);
+   assert.equal(await p.locator('.starter-requirement').count(),seed.snapshot.requirements.length);
+  }
  });
  await test('a slow previous search cannot replace the current community results',async()=>{
   const p=await page();let release,seen=false;

@@ -1,0 +1,464 @@
+{
+  "version": 1,
+  "id": "liberty-online-aa-adjacent-evidence-2026-12-06",
+  "kind": "scoped-research-evidence",
+  "reviewedOn": "2026-12-06",
+  "scope": {
+    "school": "Liberty University",
+    "catalogYear": "2026-2027",
+    "format": "Online",
+    "level": "associate",
+    "creditSystem": "semester",
+    "programs": [
+      "curriculum-liberty-apologetics-aa-online",
+      "curriculum-liberty-criminal-justice-aa-online",
+      "curriculum-liberty-religion-aa-online"
+    ]
+  },
+  "sources": {
+    "calculator": {
+      "url": "https://webapi.liberty.edu/transfer-credits/?institution=M12424&term=NULL&state=FL&subject=",
+      "finalUrl": "https://webapi.liberty.edu/transfer-credits/?institution=M12424&term=NULL&state=FL&subject=",
+      "fetchedAt": "2026-12-06T15:02:34.007Z",
+      "status": 200,
+      "contentType": "application/json",
+      "bytes": 48913,
+      "rawSha256": "4fe1b9dba704f03d80aef7f02bba50d222d2db66223479f0a72c1c67640eec85",
+      "rawBodyPath": "content/transfer-awards/snapshots/liberty-cli-calculator-2026-11-24.json",
+      "priorReviewPath": "content/transfer-awards/liberty-cli-religion-reviewed-2026-11-24.json",
+      "receivingInstitutionQuery": "M12424",
+      "modalityOrProgramInQuery": false
+    },
+    "cliAcademicReview": {
+      "path": "content/research-batches/liberty-religion-maximization-review-2026-11-27.json",
+      "sha256": "d6475f96adf064014e942b59d4262cc7fe3c694314a6003043e750fbdf869575"
+    },
+    "studyGuide": {
+      "url": "https://www.liberty.edu/online/wp-content/uploads/Study.com-Course-Equivalency-Guide.pdf",
+      "finalUrl": "https://www.liberty.edu/online/wp-content/uploads/Study.com-Course-Equivalency-Guide.pdf",
+      "fetchedAt": "2026-12-06T15:02:34.049Z",
+      "status": 200,
+      "contentType": "application/pdf",
+      "bytes": 225754,
+      "rawSha256": "c716db080bfeeaf528599f2c78b5ba913d7841cbe49d4fce886108a21bbedcb3",
+      "updated": "2026-05",
+      "reviewedRowsPath": "content/transfer-awards/snapshots/liberty-online-guide-awards-reviewed-2026-11-18.json",
+      "reviewedRowsSha256": "20ef47611d9b183f271f9486b419c8c34d653c77bec2be1f585b1a53535cb55b",
+      "originalPdfBytesRetainedHere": false
+    },
+    "approvedGeneralEducation": {
+      "url": "https://catalog.liberty.edu/undergraduate/colleges-schools/applied-studies-academic-success/general-education-courses-online-programs/",
+      "capturePath": "content/source-captures/c934c7f174a51a06.txt",
+      "receiptPath": "content/source-captures/c934c7f174a51a06.json",
+      "sha256": "c934c7f174a51a06628bbf38c14d2245398c37c0db136937d3b59ec3617ec940",
+      "placements": {
+        "BIOL 101": "Natural Science",
+        "HIUS 221": "Information Literacy",
+        "GOVT 220": "Cultural Studies"
+      }
+    },
+    "biologyIdentity": {
+      "path": "content/catalog/liberty-cj-study-identities-reviewed-2026-11-18.json",
+      "sha256": "c3ea5849060f6529fdfef2415335fed8b64d6f7876e2656ff163565b3c0face4"
+    },
+    "transcriptGrades": {
+      "path": "content/research-batches/liberty-history-geography-2026-12-06/study-transcript-letter-grade-current-20261129.json",
+      "sha256": "64f6aca3bbe784aa9738d3bc943bb24f7746789a698187962bb6a0022e093e0d"
+    },
+    "priorAssociateScopeReview": {
+      "path": "content/curricula/snapshots/liberty/associate-shared-award-scope-reviewed-2026-12-05.json",
+      "sha256": "2325dab88c9969fb556982a9afce7d1c7aa77099ee5958a2d622a4d8a1a486ee",
+      "appliesTo": [
+        "curriculum-liberty-apologetics-aa-online",
+        "curriculum-liberty-religion-aa-online"
+      ],
+      "note": "Existing BIOL 101 and Sophia HIUS 221 scopes for these two programs remain independently bound."
+    }
+  },
+  "cliAwards": [
+    {
+      "code": "BIB 111",
+      "sourceCredits": 3,
+      "sourceCreditSystem": "semester",
+      "receivingCode": "BIBL 105",
+      "receivingCredits": 2,
+      "receivingCreditSystem": "semester"
+    },
+    {
+      "code": "BIB 112",
+      "sourceCredits": 3,
+      "sourceCreditSystem": "semester",
+      "receivingCode": "BIBL 110",
+      "receivingCredits": 2,
+      "receivingCreditSystem": "semester"
+    },
+    {
+      "code": "MIN 310",
+      "sourceCredits": 3,
+      "sourceCreditSystem": "semester",
+      "receivingCode": "EVAN 101",
+      "receivingCredits": 2,
+      "receivingCreditSystem": "semester"
+    },
+    {
+      "code": "THE 210",
+      "sourceCredits": 4,
+      "sourceCreditSystem": "semester",
+      "receivingCode": "THEO 201",
+      "receivingCredits": 2,
+      "receivingCreditSystem": "semester"
+    },
+    {
+      "code": "THE 310",
+      "sourceCredits": 4,
+      "sourceCreditSystem": "semester",
+      "receivingCode": "THEO 202",
+      "receivingCredits": 2,
+      "receivingCreditSystem": "semester"
+    },
+    {
+      "code": "THE 101",
+      "sourceCredits": 3,
+      "sourceCreditSystem": "semester",
+      "receivingCode": "THEO 104",
+      "receivingCredits": 4,
+      "receivingCreditSystem": "semester"
+    }
+  ],
+  "studyAwards": [
+    {
+      "code": "SDCM-0001",
+      "receivingCode": "BIOL 101",
+      "receivingCredits": 3,
+      "receivingCreditSystem": "semester",
+      "pdfPage": 1,
+      "reviewedRowId": "liberty-online-sdcm-0001-biol-101",
+      "providerCourse": "Biology 101",
+      "courseVersion": 5,
+      "sourceCredits": 3,
+      "sourceCreditSystem": "semester",
+      "sourceLevel": "lower-division",
+      "minimumPassingScore": 70,
+      "recommendationStart": "2026-05-01",
+      "recommendationEnd": "2029-04-30",
+      "independentIdentityReviewPath": "content/catalog/liberty-cj-study-identities-reviewed-2026-11-18.json"
+    },
+    {
+      "code": "SDCM-0012",
+      "receivingCode": "HIUS 221",
+      "receivingCredits": 3,
+      "receivingCreditSystem": "semester",
+      "pdfPage": 2,
+      "reviewedRowId": "liberty-online-sdcm-0012-hius-221",
+      "providerCourse": "History 103",
+      "courseVersion": 5,
+      "sourceCredits": 3,
+      "sourceCreditSystem": "semester",
+      "sourceLevel": "lower-division",
+      "minimumPassingScore": 70,
+      "recommendationStart": "2025-11-01",
+      "recommendationEnd": "2028-10-31",
+      "independentACE": {
+        "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=8db20d53-d197-f011-b4cc-6045bd0a9dd8&oid=82099b28-9016-e811-810f-5065f38bf0e1&org=Study.com%2C+LLC",
+        "finalUrl": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=8db20d53-d197-f011-b4cc-6045bd0a9dd8&oid=82099b28-9016-e811-810f-5065f38bf0e1&org=Study.com%2C+LLC",
+        "fetchedAt": "2026-12-06T15:02:35.251Z",
+        "status": 200,
+        "contentType": "text/html; charset=utf-8",
+        "bytes": 169685,
+        "rawSha256": "6d1443cbd0493841a97ac18b9057e65b7450e7fb3dcc41ab5b84cba9dbe52012",
+        "retainedExcerptKind": "normalized text and exact HTML select",
+        "exhibitText": "ACE ID:\nSDCM-0012\nVersion:\n5\nOrganization's ID:\nHistory 103\nOrganization:\nStudy.com, LLC\nLocation:\nOnline\nLength:\n45 hours for 20 weeks\nMinimum Passing Score:\n70\nACE Credit Recommendation Period:\n11/1/2025 - 10/31/2028\n11/1/2022 - 10/31/2025\n3/1/2019 - 10/31/2022\n4/1/2016 - 2/28/2019\n8/1/2014 - 3/31/2016\nCredit Recommendation & Competencies\nSection 2 Content\nSection 2 Content Left\nSection 2 Content Right\nLevel\nCredits (SH)\nSubject\nLower-Division Baccalaureate\n3\nUS History I",
+        "selectedPeriodHTML": "<select name=\"ctl00$ctl69$g_6d9b7243_96b1_40f2_807e_fab43f5578f5$ctl00$ddlDatesOffered\" id=\"ctl00_ctl69_g_6d9b7243_96b1_40f2_807e_fab43f5578f5_ctl00_ddlDatesOffered\">\r\n\t\t\t\t\t\t<option selected=\"selected\" value=\"/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&amp;cid=8db20d53-d197-f011-b4cc-6045bd0a9dd8&amp;oid=82099b28-9016-e811-810f-5065f38bf0e1\">11/1/2025 - 10/31/2028</option>\r\n\t\t\t\t\t\t<option value=\"/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&amp;cid=3e3159b2-2138-ed11-9db0-002248081c0c&amp;oid=82099b28-9016-e811-810f-5065f38bf0e1\">11/1/2022 - 10/31/2025</option>\r\n\t\t\t\t\t\t<option value=\"/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&amp;cid=420bc413-93c4-ea11-a812-000d3a378a3a&amp;oid=82099b28-9016-e811-810f-5065f38bf0e1\">3/1/2019 - 10/31/2022</option>\r\n\t\t\t\t\t\t<option value=\"/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&amp;cid=340bc413-93c4-ea11-a812-000d3a378a3a&amp;oid=82099b28-9016-e811-810f-5065f38bf0e1\">4/1/2016 - 2/28/2019</option>\r\n\t\t\t\t\t\t<option value=\"/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&amp;cid=3b0bc413-93c4-ea11-a812-000d3a378a3a&amp;oid=82099b28-9016-e811-810f-5065f38bf0e1\">8/1/2014 - 3/31/2016</option>\r\n\r\n\t\t\t\t\t</select>\n",
+        "rawBodyRetained": false,
+        "exhibitTextSha256": "d02d6745e38fc8eabbf8ee806f7468b1f1562c227b64985dfae1cba87c93f576",
+        "selectedPeriodHTMLSha256": "ca4bc837ff9061736d3de7f25b299f4a374eabe569f19f428409972d04bd3885"
+      },
+      "activeOffering": {
+        "code": "SDCM-0012",
+        "url": "https://study.com/academy/course/us-history-i.html",
+        "observedAt": "2026-12-06T15:01:48.440Z",
+        "request": {
+          "find": [
+            {
+              "ref_id": "https://study.com/academy/course/us-history-i.html",
+              "pattern": "3 transferable lower-division semester hours"
+            }
+          ],
+          "response_length": "short"
+        },
+        "connectorSource": "【turn18view0】 [wordlim: 200] Crawled: today; Content type: text/html; Source: find({\"ref_id\":\"https://study.com/academy/course/us-history-i.html\",\"pattern\":\"3 transferable lower-division semester hours\"}); Total lines: 952",
+        "line": "58",
+        "excerpt": "3 transferable lower-division semester hours (ACE Course ID: SDCM-0012)",
+        "originHttpStatus": null,
+        "rawBodyRetained": false,
+        "retainedExcerptKind": "targeted search connector observation"
+      }
+    },
+    {
+      "code": "SDCM-0042",
+      "receivingCode": "GOVT 220",
+      "receivingCredits": 3,
+      "receivingCreditSystem": "semester",
+      "pdfPage": 3,
+      "reviewedRowId": "liberty-online-sdcm-0042-govt-220",
+      "providerCourse": "Political Science 102",
+      "courseVersion": 5,
+      "sourceCredits": 3,
+      "sourceCreditSystem": "semester",
+      "sourceLevel": "lower-division",
+      "minimumPassingScore": 70,
+      "recommendationStart": "2025-11-01",
+      "recommendationEnd": "2028-10-31",
+      "independentACE": {
+        "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=c7e38c89-f097-f011-b4cc-6045bd0a9dd8&oid=82099b28-9016-e811-810f-5065f38bf0e1&org=Study.com%2C+LLC",
+        "finalUrl": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=c7e38c89-f097-f011-b4cc-6045bd0a9dd8&oid=82099b28-9016-e811-810f-5065f38bf0e1&org=Study.com%2C+LLC",
+        "fetchedAt": "2026-12-06T15:02:35.239Z",
+        "status": 200,
+        "contentType": "text/html; charset=utf-8",
+        "bytes": 172841,
+        "rawSha256": "b9b0953045ba26d3901ffc2a6997f2337f29cfbe07144de12ccf62a1654328e4",
+        "retainedExcerptKind": "normalized text and exact HTML select",
+        "exhibitText": "ACE ID:\nSDCM-0042\nVersion:\n5\nOrganization's ID:\nPolitical Science 102\nOrganization:\nStudy.com, LLC\nLocation:\nOnline\nLength:\nSelf-paced. 22 weeks (47 hours)\nMinimum Passing Score:\n70\nACE Credit Recommendation Period:\n11/1/2025 - 10/31/2028\n11/1/2022 - 10/31/2025\n11/1/2019 - 10/31/2022\n4/1/2016 - 10/31/2019\n5/1/2015 - 3/31/2016\nCredit Recommendation & Competencies\nSection 2 Content\nSection 2 Content Left\nSection 2 Content Right\nLevel\nCredits (SH)\nSubject\nLower-Division Baccalaureate\n3\nAmerican Government",
+        "selectedPeriodHTML": "<select name=\"ctl00$ctl69$g_6d9b7243_96b1_40f2_807e_fab43f5578f5$ctl00$ddlDatesOffered\" id=\"ctl00_ctl69_g_6d9b7243_96b1_40f2_807e_fab43f5578f5_ctl00_ddlDatesOffered\">\r\n\t\t\t\t\t\t<option selected=\"selected\" value=\"/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&amp;cid=c7e38c89-f097-f011-b4cc-6045bd0a9dd8&amp;oid=82099b28-9016-e811-810f-5065f38bf0e1\">11/1/2025 - 10/31/2028</option>\r\n\t\t\t\t\t\t<option value=\"/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&amp;cid=8c05a586-27d5-ec11-a7b5-000d3a31dc2c&amp;oid=82099b28-9016-e811-810f-5065f38bf0e1\">11/1/2022 - 10/31/2025</option>\r\n\t\t\t\t\t\t<option value=\"/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&amp;cid=d1526a5d-93c4-ea11-a812-000d3a33232a&amp;oid=82099b28-9016-e811-810f-5065f38bf0e1\">11/1/2019 - 10/31/2022</option>\r\n\t\t\t\t\t\t<option value=\"/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&amp;cid=41f1c957-93c4-ea11-a812-000d3a378a3a&amp;oid=82099b28-9016-e811-810f-5065f38bf0e1\">4/1/2016 - 10/31/2019</option>\r\n\t\t\t\t\t\t<option value=\"/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&amp;cid=3ef1c957-93c4-ea11-a812-000d3a378a3a&amp;oid=82099b28-9016-e811-810f-5065f38bf0e1\">5/1/2015 - 3/31/2016</option>\r\n\r\n\t\t\t\t\t</select>\n",
+        "rawBodyRetained": false,
+        "exhibitTextSha256": "492f906b58d103494292a766958d5505d49da514fcbf7c4ff41970e78de0b720",
+        "selectedPeriodHTMLSha256": "c44f1d50590493733a959f4121e341312263e49a49ba45468c52ba75b8a19e26"
+      },
+      "activeOffering": {
+        "code": "SDCM-0042",
+        "url": "https://study.com/academy/course/american-government-course.html",
+        "observedAt": "2026-12-06T15:01:50.352Z",
+        "request": {
+          "find": [
+            {
+              "ref_id": "https://study.com/academy/course/american-government-course.html",
+              "pattern": "recommended by the American Council on Education"
+            }
+          ],
+          "response_length": "short"
+        },
+        "connectorSource": "【turn19view0】 [wordlim: 200] Crawled: today; Content type: text/html; Source: find({\"ref_id\":\"https://study.com/academy/course/american-government-course.html\",\"pattern\":\"recommended by the American Council on Education\"}); Total lines: 976",
+        "line": "58",
+        "excerpt": "3 lower-division semester hours (ACE Course ID: SDCM-0042)",
+        "originHttpStatus": null,
+        "rawBodyRetained": false,
+        "retainedExcerptKind": "targeted search connector observation"
+      }
+    },
+    {
+      "code": "SDCM-0067",
+      "receivingCode": "CJUS 200",
+      "receivingCredits": 3,
+      "receivingCreditSystem": "semester",
+      "pdfPage": 2,
+      "reviewedRowId": "liberty-online-sdcm-0067-cjus-200",
+      "providerCourse": "Criminal Justice 101",
+      "courseVersion": 4,
+      "sourceCredits": 3,
+      "sourceCreditSystem": "semester",
+      "sourceLevel": "lower-division",
+      "minimumPassingScore": 70,
+      "recommendationStart": "2025-11-01",
+      "recommendationEnd": "2028-10-31",
+      "independentACE": {
+        "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=c5d7e04f-d197-f011-b4cc-002248094d08&oid=82099b28-9016-e811-810f-5065f38bf0e1&org=Study.com%2C+LLC",
+        "finalUrl": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=c5d7e04f-d197-f011-b4cc-002248094d08&oid=82099b28-9016-e811-810f-5065f38bf0e1&org=Study.com%2C+LLC",
+        "fetchedAt": "2026-12-06T15:02:35.251Z",
+        "status": 200,
+        "contentType": "text/html; charset=utf-8",
+        "bytes": 169794,
+        "rawSha256": "82c8b48153987520efcd1e41c697084f8be2a5c957f11942b87c3c2dd47c6707",
+        "retainedExcerptKind": "normalized text and exact HTML select",
+        "exhibitText": "ACE ID:\nSDCM-0067\nVersion:\n4\nOrganization's ID:\nCriminal Justice 101\nOrganization:\nStudy.com, LLC\nLocation:\nOnline\nLength:\n12 weeks (40 hours)\nMinimum Passing Score:\n70\nACE Credit Recommendation Period:\n11/1/2025 - 10/31/2028\n11/1/2022 - 10/31/2025\n11/1/2019 - 10/31/2022\n4/1/2016 - 10/31/2019\nCredit Recommendation & Competencies\nSection 2 Content\nSection 2 Content Left\nSection 2 Content Right\nLevel\nCredits (SH)\nSubject\nLower-Division Baccalaureate\n3\nIntroduction to Criminal Justice",
+        "selectedPeriodHTML": "<select name=\"ctl00$ctl69$g_6d9b7243_96b1_40f2_807e_fab43f5578f5$ctl00$ddlDatesOffered\" id=\"ctl00_ctl69_g_6d9b7243_96b1_40f2_807e_fab43f5578f5_ctl00_ddlDatesOffered\">\r\n\t\t\t\t\t\t<option selected=\"selected\" value=\"/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&amp;cid=c5d7e04f-d197-f011-b4cc-002248094d08&amp;oid=82099b28-9016-e811-810f-5065f38bf0e1\">11/1/2025 - 10/31/2028</option>\r\n\t\t\t\t\t\t<option value=\"/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&amp;cid=f5a28b36-65fc-ec11-82e5-00224809a1d6&amp;oid=82099b28-9016-e811-810f-5065f38bf0e1\">11/1/2022 - 10/31/2025</option>\r\n\t\t\t\t\t\t<option value=\"/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&amp;cid=e4e308ad-93c4-ea11-a812-000d3a33232a&amp;oid=82099b28-9016-e811-810f-5065f38bf0e1\">11/1/2019 - 10/31/2022</option>\r\n\t\t\t\t\t\t<option value=\"/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&amp;cid=02c539ad-93c4-ea11-a812-000d3a378a3a&amp;oid=82099b28-9016-e811-810f-5065f38bf0e1\">4/1/2016 - 10/31/2019</option>\r\n\r\n\t\t\t\t\t</select>\n",
+        "rawBodyRetained": false,
+        "exhibitTextSha256": "ad14e5cad20a73ac5b43bf0bf0ed3e865e3c2b53f89e116156c89c10ae0ff54f",
+        "selectedPeriodHTMLSha256": "915aa23962e0d39ad45d656672452f04531800d936a2565c86232cfa9dd18bd5"
+      },
+      "activeOffering": {
+        "code": "SDCM-0067",
+        "url": "https://study.com/academy/course/intro-to-criminal-justice-course.html",
+        "observedAt": "2026-12-06T15:01:47.576Z",
+        "request": {
+          "find": [
+            {
+              "ref_id": "https://study.com/academy/course/intro-to-criminal-justice-course.html",
+              "pattern": "SDCM-0067"
+            }
+          ],
+          "response_length": "short"
+        },
+        "connectorSource": "【turn17view0】 [wordlim: 200] Crawled: today; Content type: text/html; Source: find({\"ref_id\":\"https://study.com/academy/course/intro-to-criminal-justice-course.html\",\"pattern\":\"SDCM-0067\"}); Total lines: 916",
+        "line": "59",
+        "excerpt": "3 lower-division semester hours (ACE Course ID: SDCM-0067)",
+        "originHttpStatus": null,
+        "rawBodyRetained": false,
+        "retainedExcerptKind": "targeted search connector observation"
+      }
+    },
+    {
+      "code": "SDCM-0177",
+      "receivingCode": "CJUS 230",
+      "receivingCredits": 3,
+      "receivingCreditSystem": "semester",
+      "pdfPage": 2,
+      "reviewedRowId": "liberty-online-sdcm-0177-cjus-230",
+      "providerCourse": "Criminal Justice 306",
+      "courseVersion": 3,
+      "sourceCredits": 3,
+      "sourceCreditSystem": "semester",
+      "sourceLevel": "lower-division",
+      "minimumPassingScore": 70,
+      "recommendationStart": "2024-05-01",
+      "recommendationEnd": "2027-05-31",
+      "independentACE": {
+        "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=35c234f9-3eba-ee11-a569-00224805f697&oid=82099b28-9016-e811-810f-5065f38bf0e1&org=Study.com%2C+LLC",
+        "finalUrl": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=35c234f9-3eba-ee11-a569-00224805f697&oid=82099b28-9016-e811-810f-5065f38bf0e1&org=Study.com%2C+LLC",
+        "fetchedAt": "2026-12-06T15:02:35.030Z",
+        "status": 200,
+        "contentType": "text/html; charset=utf-8",
+        "bytes": 170091,
+        "rawSha256": "641d71fef07fc549ff139f34464512f995923bc422cc720d748931eb125a0bd8",
+        "retainedExcerptKind": "normalized text and exact HTML select",
+        "exhibitText": "ACE ID:\nSDCM-0177\nVersion:\n3\nOrganization's ID:\nCriminal Justice 306: Research Methods in Criminal Justice\nOrganization:\nStudy.com, LLC\nLocation:\nOnline\nLength:\nSelf-Paced. 20 weeks (44 weeks)\nMinimum Passing Score:\n70\nACE Credit Recommendation Period:\n5/1/2024 - 5/31/2027\n5/1/2021 - 4/30/2024\n3/1/2018 - 4/30/2021\nCredit Recommendation & Competencies\nSection 2 Content\nSection 2 Content Left\nSection 2 Content Right\nLevel\nCredits (SH)\nSubject\nLower-Division Baccalaureate\n3\nResearch Methods",
+        "selectedPeriodHTML": "<select name=\"ctl00$ctl69$g_6d9b7243_96b1_40f2_807e_fab43f5578f5$ctl00$ddlDatesOffered\" id=\"ctl00_ctl69_g_6d9b7243_96b1_40f2_807e_fab43f5578f5_ctl00_ddlDatesOffered\">\r\n\t\t\t\t\t\t<option selected=\"selected\" value=\"/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&amp;cid=35c234f9-3eba-ee11-a569-00224805f697&amp;oid=82099b28-9016-e811-810f-5065f38bf0e1\">5/1/2024 - 5/31/2027</option>\r\n\t\t\t\t\t\t<option value=\"/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&amp;cid=b04ccb20-c1d9-eb11-bacb-000d3a361d58&amp;oid=82099b28-9016-e811-810f-5065f38bf0e1\">5/1/2021 - 4/30/2024</option>\r\n\t\t\t\t\t\t<option value=\"/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&amp;cid=0b4e502d-94c4-ea11-a812-000d3a378a3a&amp;oid=82099b28-9016-e811-810f-5065f38bf0e1\">3/1/2018 - 4/30/2021</option>\r\n\r\n\t\t\t\t\t</select>\n",
+        "rawBodyRetained": false,
+        "exhibitTextSha256": "e6a6a29c2edcb0c6809f0c96b907aa7c8e3eae4ba0943c424073f96ae2ea19e4",
+        "selectedPeriodHTMLSha256": "e2d6156a8024c883d7bc7356acaf472179bc40d14462ece8c2e11f22a91b3bb6"
+      },
+      "activeOffering": {
+        "code": "SDCM-0177",
+        "url": "https://study.com/academy/course/criminal-justice-306-research-methods-in-criminal-justice.html",
+        "observedAt": "2026-12-06T15:01:50.943Z",
+        "request": {
+          "find": [
+            {
+              "ref_id": "https://study.com/academy/course/criminal-justice-306-research-methods-in-criminal-justice.html",
+              "pattern": "has been evaluated and recommended by ACE"
+            }
+          ],
+          "response_length": "short"
+        },
+        "connectorSource": "【turn20view0】 [wordlim: 200] Crawled: today; Content type: text/html; Source: find({\"ref_id\":\"https://study.com/academy/course/criminal-justice-306-research-methods-in-criminal-justice.html\",\"pattern\":\"has been evaluated and recommended by ACE\"}); Total lines: 838",
+        "line": "135",
+        "excerpt": "recommended by ACE for 3 semester hours in the lower division baccalaureate degree category",
+        "originHttpStatus": null,
+        "rawBodyRetained": false,
+        "retainedExcerptKind": "targeted search connector observation"
+      }
+    }
+  ],
+  "programRecords": [
+    {
+      "modelId": "curriculum-liberty-apologetics-aa-online",
+      "source": {
+        "url": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/apologetics-major-aa/apologetics-aa/",
+        "capturePath": "content/source-captures/43f1d44125cac1ac.txt",
+        "receiptPath": "content/source-captures/43f1d44125cac1ac.json",
+        "sha256": "43f1d44125cac1ac2c43939a8e71496ca12655470b97f84789dea2e1f687d4db",
+        "retrievedAt": "2026-11-20T04:23:33.194Z"
+      },
+      "univ104": "UNIV 104 Instructional Technology for Successful Online Learning 0-3",
+      "exactRows": [
+        "EVAN 101 Evangelism and the Christian Life 2 2",
+        "BIBL 105 Old Testament Survey 2",
+        "BIBL 110 New Testament Survey 2",
+        "THEO 201 Theology Survey I 2 2",
+        "THEO 202 Theology Survey II 2 2",
+        "THEO 201 Theology Survey I 2",
+        "THEO 202 Theology Survey II 2",
+        "EVAN 101 Evangelism and the Christian Life 2"
+      ],
+      "researchQueueTaskIds": [
+        "expansion-0330b44c90037a0b52818d18",
+        "expansion-29b8734d3a2f32f577b082ef",
+        "expansion-3013125146458ffc5dc71ae3",
+        "expansion-321ceb99b2c9d629ef4daca0",
+        "expansion-7188286b1294d3066a6df97b",
+        "expansion-9bbae5d6f3459d6812ea4093"
+      ]
+    },
+    {
+      "modelId": "curriculum-liberty-criminal-justice-aa-online",
+      "source": {
+        "url": "https://catalog.liberty.edu/undergraduate/colleges-schools/helms-government/criminal-justice-major-aa/criminal-justice-aa-online/",
+        "capturePath": "content/source-captures/1e4e3c05d9bff63e.txt",
+        "receiptPath": "content/source-captures/1e4e3c05d9bff63e.json",
+        "sha256": "1e4e3c05d9bff63ea078b17f0a261702af39fd8c00429d1d70f7d5e3197eb532",
+        "retrievedAt": "2026-11-20T04:22:59.657Z"
+      },
+      "univ104": "UNIV 104 Instructional Technology for Successful Online Learning 0-3",
+      "exactRows": [
+        "THEO 104 Introduction to Theology Survey 2 4",
+        "GOVT 220 American Government 1 3",
+        "CJUS 200 Introduction to Criminal Justice 3",
+        "CJUS 230 Criminal Justice Research and Writing 3",
+        "GOVT 220 American Government 3",
+        "THEO 104 Introduction to Theology Survey 4"
+      ],
+      "researchQueueTaskIds": [
+        "expansion-10e3c952044bf01ba1dd420e",
+        "expansion-1d13f1fdb604ee7552f79c5b",
+        "expansion-29b8734d3a2f32f577b082ef",
+        "expansion-3482fb2229c4ad0805d89ad1",
+        "expansion-53106304642a50f0626db83f",
+        "expansion-e64c62455dcddd057f190871"
+      ]
+    },
+    {
+      "modelId": "curriculum-liberty-religion-aa-online",
+      "source": {
+        "url": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/religion-major-aa/religion-online/",
+        "capturePath": "content/source-captures/dd895b04dc1640ee.txt",
+        "receiptPath": "content/source-captures/dd895b04dc1640ee.json",
+        "sha256": "dd895b04dc1640ee4c6512ed4d08da678c3c71860bb4efdc5c045647d169c027",
+        "retrievedAt": "2026-11-20T04:22:19.460Z"
+      },
+      "univ104": "UNIV 104 Instructional Technology for Successful Online Learning 0-3",
+      "exactRows": [
+        "EVAN 101 Evangelism and the Christian Life 2 2",
+        "BIBL 105 Old Testament Survey 2",
+        "BIBL 110 New Testament Survey 2",
+        "THEO 201 Theology Survey I 2 2",
+        "THEO 202 Theology Survey II 2 2",
+        "EVAN 101 Evangelism and the Christian Life 2",
+        "THEO 201 Theology Survey I 2",
+        "THEO 202 Theology Survey II 2"
+      ],
+      "researchQueueTaskIds": [
+        "expansion-0330b44c90037a0b52818d18",
+        "expansion-29b8734d3a2f32f577b082ef",
+        "expansion-3013125146458ffc5dc71ae3",
+        "expansion-321ceb99b2c9d629ef4daca0",
+        "expansion-7188286b1294d3066a6df97b",
+        "expansion-9bbae5d6f3459d6812ea4093"
+      ]
+    }
+  ],
+  "openDecisions": [
+    {
+      "modelIds": [
+        "curriculum-liberty-apologetics-aa-online",
+        "curriculum-liberty-religion-aa-online"
+      ],
+      "note": "Five exact two-credit receiving rows align with named two-credit program requirements. Keep three- or four-credit original LES study separate from the two credits Liberty lists. Academic transcript eligibility, nonduplication, minimum grades, personal admission, location eligibility and residency still apply. Keep the published Sophia HIUS 221 choice available and treat Study.com History 103 as a reviewed receiving-award candidate for that same slot. These programs have 21 published outside credits in the existing 60-credit scenario. Keep the CLI-dependent 50% pathway and individual UNIV 104 waiver open."
+    },
+    {
+      "modelIds": [
+        "curriculum-liberty-criminal-justice-aa-online"
+      ],
+      "note": "Study.com BIOL 101 and HIUS 221 are candidate choices for the existing named General Education slots. GOVT 220, CJUS 200 and CJUS 230 match named requirements. GOVT 220 also carries the Cultural Studies overlap and must count once. The major requires at least C. The provider grade crosswalk and individual transcript do not replace Liberty evaluation. A 30-outside-credit 60-credit scenario is only a candidate. The printed 60–63-credit range and UNIV 104 decision must be reconciled before accepting a 50% accelerated baseline; 30/63 falls below 50%. Keep the four-credit Liberty THEO 104 university option available."
+    },
+    {
+      "modelIds": [
+        "curriculum-liberty-business-aa-online",
+        "curriculum-liberty-psychology-aa-online",
+        "curriculum-liberty-criminal-justice-aa-online"
+      ],
+      "note": "Shared THE 101 evidence is a three-credit original LES course and a four-credit listed receiving course. Reuse the evidence, but preserve the excess of native requirement over original earned credit in each degree ledger. A bachelor-only INFT 151 replacement decision does not establish associate-degree placement."
+    }
+  ],
+  "automaticApprovals": 0,
+  "studentCreditsAwarded": 0,
+  "publicationDecisionsMade": 0
+}

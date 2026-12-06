@@ -11,6 +11,10 @@ const root=resolve(import.meta.dirname,'..');
 const read=async path=>JSON.parse(await readFile(resolve(root,path),'utf8'));
 const list=value=>Array.isArray(value)?value:[];
 const policy=(value,sourceUrl)=>({value,sourceUrl,status:'published'});
+const reviewedReplacements=new Map([
+  ['seed-liberty-apologetics-aa-online','curriculum-liberty-apologetics-aa-online-univ104'],
+  ['seed-liberty-religion-aa-online','curriculum-liberty-religion-aa-online-univ104']
+]);
 
 /** The catalog calls its GEC courses featured choices. Keep those choices in
  * source notes instead of turning every featured course into a requirement. */
@@ -123,12 +127,16 @@ export async function buildPlanStarters(){
   const priority=[...await buildLibertyAAStarterScenarios(),await buildTESUInternationalBusinessStarter(),...additions];
   const items=[wrap('seed-uiu-business-campus-120',upperIowa),wrap('seed-cumberlands-business-campus',uc),...priority.map(item=>({...wrap(item.id,item.snapshot),...(item.variants?{variants:item.variants}:{})}))];
   assert.equal(new Set(items.map(item=>item.id)).size,items.length,'Starting outline identities must remain unique across authoring pipelines.');
-  return {version:1,checkedOn:['2026-12-05',...additions.map(item=>item.reviewedOn)].sort().at(-1),items};
+  const publication=await read('dist/data/publication-index.json');
+  const ready=new Set(list(publication.plans).filter(plan=>plan.publicationReady===true&&list(plan.routeIds).length).map(plan=>plan.modelId));
+  // Keep historical seeds available by ID for existing drafts and links.
+  const archivedSeedIds=items.filter(item=>ready.has(reviewedReplacements.get(item.id))).map(item=>item.id);
+  return {version:1,checkedOn:['2026-12-05',...additions.map(item=>item.reviewedOn)].sort().at(-1),items,archivedSeedIds};
 }
 
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
   const output=resolve(root,'dist/data/plan-starters.json'),value=await buildPlanStarters(),bytes=JSON.stringify(value,null,2)+'\n';
   if(process.argv.includes('--check'))assert.equal(await readFile(output,'utf8'),bytes,'Starter seed data is stale; run node scripts/build-plan-starters.mjs.');
   else await writeFile(output,bytes);
-  console.log(JSON.stringify({startingTemplates:value.items.length,readyPathwaysPromoted:0,recommendedCourses:0,requirementsOutlined:value.items.map(item=>({id:item.id,credits:item.outlinedCredits,total:item.totalCredits}))}));
+  console.log(JSON.stringify({startingTemplates:value.items.length-value.archivedSeedIds.length,archivedTemplates:value.archivedSeedIds.length,readyPathwaysPromoted:0,recommendedCourses:0,requirementsOutlined:value.items.map(item=>({id:item.id,credits:item.outlinedCredits,total:item.totalCredits}))}));
 }

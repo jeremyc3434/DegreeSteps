@@ -6,13 +6,18 @@
     {
       "id": "liberty-online-undergraduate-scheduled-2026-27-reviewed-2026-11-24",
       "modelIds": [
+        "curriculum-liberty-business-aa-online-univ104",
         "curriculum-liberty-healthcare-administration-bs-online",
         "curriculum-liberty-history-bs-online",
         "curriculum-liberty-human-services-bs-online",
         "curriculum-liberty-interdisciplinary-aa-online",
+        "curriculum-liberty-psychology-aa-online-univ104",
         "curriculum-liberty-psychology-addictions-online",
         "curriculum-liberty-psychology-bs-online",
-        "liberty-criminal-justice-online"
+        "liberty-criminal-justice-online",
+        "curriculum-liberty-criminal-justice-aa-online-univ104",
+        "curriculum-liberty-apologetics-aa-online-univ104",
+        "curriculum-liberty-religion-aa-online-univ104"
       ],
       "catalogYear": "2026-2027",
       "modality": "online",
@@ -45,6 +50,10 @@
       ],
       "programBindings": [
         {
+          "modelId": "curriculum-liberty-business-aa-online-univ104",
+          "degreeUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/business/business-major-aa/business-aa-online/"
+        },
+        {
           "modelId": "curriculum-liberty-healthcare-administration-bs-online",
           "degreeUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/business/healthcare-administration-major-bs/healthcare-administration-online/"
         },
@@ -61,6 +70,10 @@
           "degreeUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/arts-sciences/interdisciplinary-studies-major-aa/interdisciplinary-studies-aa-online/"
         },
         {
+          "modelId": "curriculum-liberty-psychology-aa-online-univ104",
+          "degreeUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/behavioral-sciences/psychology-major-aa/psychology-online/"
+        },
+        {
           "modelId": "curriculum-liberty-psychology-addictions-online",
           "degreeUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/behavioral-sciences/psychology-major-bs/addictions-recovery-online/"
         },
@@ -71,6 +84,18 @@
         {
           "modelId": "liberty-criminal-justice-online",
           "degreeUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/helms-government/criminal-justice-major-bs/criminal-justice-online/"
+        },
+        {
+          "modelId": "curriculum-liberty-criminal-justice-aa-online-univ104",
+          "degreeUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/helms-government/criminal-justice-major-aa/criminal-justice-aa-online/"
+        },
+        {
+          "modelId": "curriculum-liberty-apologetics-aa-online-univ104",
+          "degreeUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/apologetics-major-aa/apologetics-aa/"
+        },
+        {
+          "modelId": "curriculum-liberty-religion-aa-online-univ104",
+          "degreeUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/religion-major-aa/religion-online/"
         }
       ],
       "notes": [

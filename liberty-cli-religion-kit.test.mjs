@@ -28,19 +28,23 @@ const newCognatePrograms=[
   'psychology-military-resilience-online'
 ];
 
-test('six reviewed CLI awards preserve 37 legacy placements and add exactly five cognate theology alternatives',()=>{
+test('six reviewed CLI awards preserve 37 legacy placements and remain exact in the new online plans',()=>{
   assert.equal(rows.length,6);
   let legacyPlacements=0;
   const newPlacements=[];
+  const businessPlacements=[];
   for(const program of kit.programs){
     const model=doc.models.find(model=>model.id===program.modelId);
     assert(!list(model.defaultProviders).includes(review.provider),program.slug+' retains its provider defaults');
     for(const requirement of model.requirements){
       const expected=applicableLibertyCLIReligionAwards(review,{school:model.school,level:model.level,catalogYear:model.catalogYear||model.catalog,format:model.format,modality:list(model.modalities)[0],creditSystem:model.creditSystem,credits:requirement.credits,receivingCode:requirement.code,institutionalOnly:requirement.institutionalOnly,requiredAtUniversity:requirement.requiredAtUniversity});
       const options=requirement.options.filter(isReligionOption);
-      assert.deepEqual(options.map(option=>option.id),expected.map(award=>award.id),program.slug+'/'+requirement.id);
+      const takesTheologyAtLiberty=['apologetics-aa-online-univ104','criminal-justice-aa-online-univ104','psychology-aa-online-univ104','religion-aa-online-univ104'].includes(program.slug);
+      assert.deepEqual(options.map(option=>option.id),takesTheologyAtLiberty?[]:expected.map(award=>award.id),program.slug+'/'+requirement.id);
       if(!options.length)continue;
-      if(newCognatePrograms.includes(program.slug))newPlacements.push(...options.map(option=>({program:program.slug,requirement:requirement.id,receivingCode:requirement.code,option:option.id,credits:option.credits})));
+      const placements=options.map(option=>({program:program.slug,requirement:requirement.id,receivingCode:requirement.code,option:option.id,credits:option.credits}));
+      if(newCognatePrograms.includes(program.slug))newPlacements.push(...placements);
+      else if(program.slug==='business-aa-online-univ104')businessPlacements.push(...placements);
       else legacyPlacements+=options.length;
       const shortfall=shortfalls.get(model.id)?.target,reviewed=shortfall&&requirement.id===shortfall.requirementId;
       assert.deepEqual(requirement.options.slice(-(options.length+(reviewed?1:0))).map(option=>option.id),[...options.map(option=>option.id),...(reviewed?[shortfall.newOptionId]:[])],'historical alternatives retain their order; only the reviewed target appends a separate choice: '+program.slug+'/'+requirement.id);
@@ -55,7 +59,7 @@ test('six reviewed CLI awards preserve 37 legacy placements and add exactly five
   }
   assert.equal(legacyPlacements,37,'The original programs retain all 37 reviewed placements.');
   assert.deepEqual(newPlacements.sort((a,b)=>a.program.localeCompare(b.program)),newCognatePrograms.map(program=>({program,requirement:'theo-104',receivingCode:'THEO 104',option:'liberty-cli-the-101-to-theo-104',credits:4})).sort((a,b)=>a.program.localeCompare(b.program)));
-  assert.equal(legacyPlacements+newPlacements.length,42);
+  assert.deepEqual(businessPlacements,[{program:'business-aa-online-univ104',requirement:'theo-104',receivingCode:'THEO 104',option:'liberty-cli-the-101-to-theo-104',credits:4}]);
   for(const row of rows){
     assert.equal(row.authored,true);
     assert.equal(row.status,'published');

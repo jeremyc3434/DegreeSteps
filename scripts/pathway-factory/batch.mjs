@@ -65,7 +65,7 @@ export async function buildBatchPlan({base=ROOT,target=20,schools,asOf=new Date(
 }
 
 /** Reuse only exact retained source bodies with an intact, matching retrieval receipt. */
-export async function readRetainedBatchCaptures({base=ROOT,models,selectedModelIds,limit=250}={}){
+export async function readRetainedBatchCaptures({base=ROOT,models,selectedModelIds,sourceWorkGroups=[],limit=250}={}){
  if(!Number.isInteger(limit)||limit<1||limit>1000)throw Error('Retained capture limit must be 1–1000.');
  const selected=new Set(selectedModelIds),candidates=new Map(),captures=[],rejected=[];
  for(const model of models.filter(model=>selected.has(model.id)))for(const source of list(model.sources)){
@@ -73,7 +73,13 @@ export async function readRetainedBatchCaptures({base=ROOT,models,selectedModelI
   const key=source.url+'|'+source.capture+'|'+(source.sha256||source.sourceContentHash||'');
   if(!candidates.has(key))candidates.set(key,{source,modelIds:[]});candidates.get(key).modelIds.push(model.id);
  }
- for(const {source,modelIds} of [...candidates.values()].sort((a,b)=>a.source.url.localeCompare(b.source.url)).slice(0,limit)){
+ const dependencyModelsByURL=new Map(sourceWorkGroups.map(group=>[group.url,new Set(group.modelIds)]));
+ const ranked=[...candidates.values()].map(candidate=>{
+  const dependentModels=dependencyModelsByURL.get(candidate.source.url);
+  const consumers=new Set(candidate.modelIds);
+  return {...candidate,dependentPrograms:[...consumers].filter(id=>dependentModels?.has(id)).length,consumerCount:consumers.size};
+ }).sort((a,b)=>b.dependentPrograms-a.dependentPrograms||b.consumerCount-a.consumerCount||a.source.url.localeCompare(b.source.url)||a.source.capture.localeCompare(b.source.capture));
+ for(const {source,modelIds} of ranked.slice(0,limit)){
   try{
    if(!/^content\/source-captures\/[a-f0-9]{16}\.txt$/.test(source.capture))throw Error('Unsupported retained capture path.');
    const [text,metadata]=await Promise.all([readFile(resolve(base,source.capture),'utf8'),read(resolve(base,source.capture.replace(/\.txt$/,'.json')))]);
@@ -155,19 +161,27 @@ export async function runBatch({base=ROOT,outputDir,target=20,schools,asOf=new D
    }catch(error){state.stages.push({stage:'normalize',sourceURL:item.sourceUrl,status:'failed',reason:error.message});}
   }
  }
- const retained=await (dependencies.readRetainedBatchCaptures||readRetainedBatchCaptures)({base,models:inputs.models,selectedModelIds:plan.cohort.selectedModelIds,limit:retainedLimit});
+ const retainedStarted=performance.now();
+ const retained=await (dependencies.readRetainedBatchCaptures||readRetainedBatchCaptures)({base,models:inputs.models,selectedModelIds:plan.cohort.selectedModelIds,sourceWorkGroups:plan.cohort.sourceWorkGroups,limit:retainedLimit});
+ state.stages.push({stage:'retained-evidence',status:'completed',durationMs:Math.round(performance.now()-retainedStarted),verified:retained.captures.length,rejected:retained.rejected.length,deferred:retained.deferredSources});
  const byCapture=new Map();for(const item of [...retained.captures,...captured]){const {modelIds,...value}=item;byCapture.set(digest(value),value);}
  const adapter=allowAI?(complete||createAnthropicComponentAdapter({apiKey:process.env.ANTHROPIC_API_KEY})):null;
  const budgetedComplete=allowAI?async request=>{if(aiCalls>=maxAICalls){budgetStopped=true;throw Error('AI call budget reached.');}if(request.capture.text.length>600000)throw Error('Capture exceeds the bounded AI input size.');aiCalls++;return adapter(request);}:undefined;
+ const draftingStarted=performance.now();
  const drafts=await (dependencies.draftComponents||draftComponents)({captures:[...byCapture.values()],cacheDir:resolve(folder,'components-cache'),allowAI,model,complete:budgetedComplete});
+ const draftingDurationMs=Math.round(performance.now()-draftingStarted);
  const kinds={'school-policy':['school-policy'],'provider-policy':['school-policy'],'provider-identity':['course'],'receiving-award':['receiving-award'],'named-course-pool':['course-pool','course']};
  const components=list(drafts.components),reviewTasks=plan.cohort.dependencies.map(task=>({...task,candidateComponentIds:components.filter(component=>(!kinds[task.kind]||kinds[task.kind].includes(component.kind))&&list(task.sources).some(source=>source.url===component.binding?.sourceURL)).map(component=>component.id),candidateEvidenceOnly:true,reviewStatus:'needs-review',automaticApproval:false}));
  const usedURLs=new Set([...retained.captures,...captured].map(item=>item.sourceURL));
- const sourceWorkCoverage=(plan.cohort.sourceWorkGroups||[]).map(group=>({id:group.id,url:group.url,retainedDraftAvailable:usedURLs.has(group.url),reviewStatus:'needs-review'}));
+ const draftURLs=new Set(components.map(component=>component.binding?.sourceURL));
+ const sourceWorkCoverage=(plan.cohort.sourceWorkGroups||[]).map(group=>({
+  id:group.id,url:group.url,verifiedCaptureAvailable:usedURLs.has(group.url),
+  retainedDraftAvailable:draftURLs.has(group.url),reviewStatus:'needs-review'
+ }));
  await atomicJSON(resolve(folder,'components.json'),drafts);
  await atomicJSON(resolve(folder,'review-tasks.json'),{schemaVersion:1,batchRevision:plan.revision,reviewTasks,sourceWorkCoverage,deferredSourceWorkGroups:plan.sourceWorkCoverage?.deferredSourceWorkGroups||[],unsupportedSchools:plan.unsupportedSchools,unsupportedDeliveries:plan.unsupportedDeliveries||[],retainedSourceFailures:retained.rejected,academicPublicationAllowed:false,automaticApprovals:0});
- const summary={...plan.cohort.summary,newReadyPlans:0,capturedSources:schoolReceipts.reduce((n,r)=>n+r.capturedSources,0),failedCaptures:schoolReceipts.reduce((n,r)=>n+r.failedSources,0),reusedCaptures:schoolReceipts.reduce((n,r)=>n+(r.reusedSources||0),0),retainedCaptures:retained.captures.length,deferredRetainedSources:retained.deferredSources,rejectedRetainedSources:retained.rejected.length,draftComponents:components.length,componentCache:drafts.cache,aiCalls,pendingCaptureJobs:Math.max(0,plan.schoolBatches.reduce((n,m)=>n+m.jobs.length,0)-availableRawCaptures),reviewTasks:reviewTasks.length,sourceGroupsWithDrafts:sourceWorkCoverage.filter(group=>group.retainedDraftAvailable).length,sourceGroupsNeedingCapture:sourceWorkCoverage.filter(group=>!group.retainedDraftAvailable).length,automaticApprovals:0,academicPublicationAllowed:false};
- state.status='run-complete';state.summary=summary;state.stages.push({stage:'components',status:'completed',count:components.length,cache:drafts.cache});await atomicJSON(manifestPath,state);
+ const summary={...plan.cohort.summary,newReadyPlans:0,capturedSources:schoolReceipts.reduce((n,r)=>n+r.capturedSources,0),failedCaptures:schoolReceipts.reduce((n,r)=>n+r.failedSources,0),reusedCaptures:schoolReceipts.reduce((n,r)=>n+(r.reusedSources||0),0),retainedCaptures:retained.captures.length,deferredRetainedSources:retained.deferredSources,rejectedRetainedSources:retained.rejected.length,draftComponents:components.length,componentCache:drafts.cache,aiCalls,pendingCaptureJobs:Math.max(0,plan.schoolBatches.reduce((n,m)=>n+m.jobs.length,0)-availableRawCaptures),reviewTasks:reviewTasks.length,sourceGroupsWithDrafts:sourceWorkCoverage.filter(group=>group.retainedDraftAvailable).length,sourceGroupsNeedingCapture:sourceWorkCoverage.filter(group=>group.url&&!group.verifiedCaptureAvailable).length,sourceGroupsWithoutLocatedSource:sourceWorkCoverage.filter(group=>!group.url).length,sourceGroupsWithCaptureButNoDraft:sourceWorkCoverage.filter(group=>group.verifiedCaptureAvailable&&!group.retainedDraftAvailable).length,automaticApprovals:0,academicPublicationAllowed:false};
+ state.status='run-complete';state.summary=summary;state.stages.push({stage:'components',status:'completed',durationMs:draftingDurationMs,count:components.length,cache:drafts.cache});await atomicJSON(manifestPath,state);
  return {plan,summary,outputDir:relative(base,folder),state};
  }catch(error){if(state){state.status='failed';state.aiCalls=aiCalls;state.message=budgetStopped?'AI call budget reached; resume to process the next uncached captures. Completed caches remain intact.':allowAI?'Batch stopped; inspect capture stages and explicit AI configuration/budgets. Completed source and component caches remain resumable.':error.message;await atomicJSON(manifestPath,state);}if(budgetStopped)throw Error(state.message);throw error;}finally{await release();}
 }

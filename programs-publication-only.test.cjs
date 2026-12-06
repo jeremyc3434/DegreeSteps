@@ -25,16 +25,27 @@ function fixture(search='',options={}){
  return{ready,node,shown,press,change,openPlan,writes,requests,location,pop(search){location.search=search;events.get('popstate')?.();}};
 }
 
+function showAll(finder){
+ let count=finder.shown().length;
+ while(count<expectedModels.length){
+  finder.press('program-more');
+  const next=finder.shown().length;
+  assert(next>count,'Show more must reveal the next page of reviewed plans');
+  count=next;
+ }
+ assert.equal(count,expectedModels.length);
+}
+
 test('the finder selects one exact published model and leaves every incoming route alias intact',()=>{
- const before=catalog.pathways.length,rows=publishedFinderRows(catalog.pathways,catalog);assert.equal(rows.length,expectedModels.length);assert.deepEqual(rows.map(route=>route.modelId).sort(),[...expectedModels].sort());assert.equal(new Set(rows.map(route=>route.modelId)).size,rows.length);assert.deepEqual([...new Set(rows.map(route=>route.school))].sort(),expectedSchools);assert.equal(new Set(retained.map(model=>model.school)).size,4,'The four original schools retain their published plans');assert.equal(expectedSchools.length,6);assert.deepEqual(rows.map(route=>route.modelId).sort(),[...retained.map(model=>model.modelId),...additions.map(model=>model.modelId),'curriculum-wgu-catalog-361f89603efa8208'].sort(),'The finder retains the released59 and adds only the reviewed31-CU MSML baseline');
+ const before=catalog.pathways.length,rows=publishedFinderRows(catalog.pathways,catalog);assert.equal(rows.length,expectedModels.length);assert.deepEqual(rows.map(route=>route.modelId).sort(),[...expectedModels].sort());assert.equal(new Set(rows.map(route=>route.modelId)).size,rows.length);assert.deepEqual([...new Set(rows.map(route=>route.school))].sort(),expectedSchools);assert.equal(new Set(retained.map(model=>model.school)).size,4,'The four original schools retain their published plans');assert.equal(expectedSchools.length,6);assert.deepEqual(rows.map(route=>route.modelId).sort(),[...retained.map(model=>model.modelId),...additions.map(model=>model.modelId),'curriculum-wgu-catalog-361f89603efa8208','curriculum-liberty-business-aa-online-univ104','curriculum-liberty-psychology-aa-online-univ104','curriculum-liberty-criminal-justice-aa-online-univ104','curriculum-liberty-apologetics-aa-online-univ104','curriculum-liberty-religion-aa-online-univ104'].sort(),'The finder retains the previously reviewed paths and adds the five exact Liberty associate scenarios');
  const maol=rows.filter(route=>route.modelId==='curriculum-umpi-maol-yourpace');assert.equal(maol.length,1);assert.equal(maol[0].id,'umpi-maol');assert(catalog.pathways.some(route=>route.id==='umpi-catalog-22746d64f0509cd3'));assert.equal(catalog.pathways.length,before);
- assert(!rows.some(route=>route.modelId==='curriculum-liberty-business-aa-online'));assert.deepEqual(rows.filter(route=>route.school==='University of Phoenix').map(route=>route.modelId).sort(),additions.filter(model=>model.modelId.startsWith('curriculum-phoenix-')).map(model=>model.modelId).sort(),'Only the four reviewed Phoenix graduate editions are public');assert.deepEqual(publishedFinderRows(rows,{publicationIndex:{plans:[]}}),[],'Without publication proof a complete-looking card cannot be offered');
+ assert(!rows.some(route=>['curriculum-liberty-business-aa-online','curriculum-liberty-psychology-aa-online','curriculum-liberty-criminal-justice-aa-online','curriculum-liberty-apologetics-aa-online','curriculum-liberty-religion-aa-online'].includes(route.modelId)));assert.deepEqual(rows.filter(route=>route.school==='University of Phoenix').map(route=>route.modelId).sort(),additions.filter(model=>model.modelId.startsWith('curriculum-phoenix-')).map(model=>model.modelId).sort(),'Only the four reviewed Phoenix graduate editions are public');assert.deepEqual(publishedFinderRows(rows,{publicationIndex:{plans:[]}}),[],'Without publication proof a complete-looking card cannot be offered');
  const marketingId='curriculum-tesu-bsba-marketing',marketing=Object.values(library.plans).find(plan=>plan.modelId===marketingId);assert(registry.models.some(model=>model.id===marketingId),'Marketing remains in the academic research inventory');assert.equal(marketing?.tier,'confirmation');assert.equal(marketing.published,false,'The unresolved formal MAR-3060 requirement keeps Marketing out of public starting plans');assert(!approved.some(plan=>plan.modelId===marketingId));assert(!rows.some(route=>route.modelId===marketingId));
 });
 
 test('the actual finder reports the complete published set and renders no held cards or duplicate models',async()=>{
  const f=fixture();await f.ready();assert.equal(f.node('program-count').textContent,allCount);assert.equal(f.node('program-more-filters').open,false);assert.equal(f.node('program-active-filters').hidden,true);
- const schoolOptions=[...f.node('program-school').innerHTML.matchAll(/<option value="([^"]+)"/g)].map(match=>match[1]);assert.deepEqual(schoolOptions,expectedSchools);f.press('program-more');assert.equal(f.shown().length,expectedModels.length);
+ const schoolOptions=[...f.node('program-school').innerHTML.matchAll(/<option value="([^"]+)"/g)].map(match=>match[1]);assert.deepEqual(schoolOptions,expectedSchools);showAll(f);
  const modelIds=f.shown().map(id=>catalog.pathways.find(route=>route.id===id)?.modelId);assert.equal(new Set(modelIds).size,expectedModels.length);assert.deepEqual(modelIds.sort(),[...expectedModels].sort());assert(!f.node('program-results').innerHTML.includes('Needs school confirmation'));assert.equal(f.node('program-legend').hidden,true);assert.equal(f.writes.length,0);
  assert.match(f.node('program-coverage-child').innerHTML,/request-plan\.html/);assert.match(f.node('program-coverage-child').innerHTML,/degree-audit\.html/,'A different degree remains possible through the scratch builder');
 });
@@ -49,7 +60,7 @@ test('starter-only schools stay filterable without inflating the reviewed-school
 });
 
 test('old confirmation URLs cannot reveal drafts, add a redundant chip or keep More filters open',async()=>{
- for(const confirm of ['0','1']){const f=fixture('?confirm='+confirm);await f.ready();assert.equal(f.node('program-count').textContent,allCount);assert.equal(f.node('program-more-filters').open,false);assert.equal(f.node('program-active-filters').hidden,true);assert.equal(f.node('program-more-summary').textContent,'More filters');f.change('program-school','Liberty University');assert.equal(f.node('program-count').textContent,publishedLibertyCount+' course plans · 1 school');assert.equal(retained.filter(model=>model.school==='Liberty University').length,10);assert.equal(publishedLibertyCount,15);f.press('',{clearAll:''});assert.equal(f.node('program-count').textContent,allCount);assert.equal(f.node('program-more-filters').open,false);assert.equal(f.location.search,'');assert.equal(f.writes.length,0);}
+ for(const confirm of ['0','1']){const f=fixture('?confirm='+confirm);await f.ready();assert.equal(f.node('program-count').textContent,allCount);assert.equal(f.node('program-more-filters').open,false);assert.equal(f.node('program-active-filters').hidden,true);assert.equal(f.node('program-more-summary').textContent,'More filters');f.change('program-school','Liberty University');assert.equal(f.node('program-count').textContent,publishedLibertyCount+' course plans · 1 school');assert.equal(retained.filter(model=>model.school==='Liberty University').length,10);assert.equal(publishedLibertyCount,20);f.press('',{clearAll:''});assert.equal(f.node('program-count').textContent,allCount);assert.equal(f.node('program-more-filters').open,false);assert.equal(f.location.search,'');assert.equal(f.writes.length,0);}
  assert.match(html,/<input[^>]+id="program-confirm"[^>]+hidden[^>]+disabled/);assert(!html.includes('Include plans that need school confirmation'));
 });
 
@@ -79,7 +90,7 @@ function checkSplit(f,route){
 test('the complete finder uses compact splits for every published card without requesting full baselines',async()=>{
  const f=fixture();await f.ready();assert.equal(f.node('program-count').textContent,allCount);
  assert.equal(f.requests.filter(url=>url===baselinePath).length,0);
- f.press('program-more');assert.equal(f.shown().length,expectedModels.length);
+ showAll(f);
  for(const route of finderRoutes)checkSplit(f,route);
  const maol=finderRoutes.find(route=>route.modelId==='curriculum-umpi-maol-yourpace');checkSplit(f,maol);
  assert(f.node('program-results').innerHTML.includes('style="flex-grow:0"'),'Zero outside credit is a known split, not a missing value');
@@ -133,7 +144,7 @@ test('fallback never replaces a valid compact split and retains a missing-total 
 test('a failed fallback keeps every plan usable and unknown shares out of percentage filtering',async()=>{
  const route=finderRoutes.find(route=>library.plans[route.id].start.outside>0),partial=structuredClone(library);delete partial.plans[route.id].start;
  const f=fixture('',{payloads:{[libraryPath]:partial},unavailable:[baselinePath]});await f.ready();assert.equal(f.node('program-count').textContent,allCount);
- f.pop('?sort=outside');f.press('program-more');assert.equal(f.shown().at(-1),route.id,'A missing share sorts behind known values, including known zero outside credit');
+ f.pop('?sort=outside');showAll(f);assert.equal(f.shown().at(-1),route.id,'A missing share sorts behind known values, including known zero outside credit');
  f.pop('?q='+encodeURIComponent(route.id));assert.deepEqual(f.shown(),[route.id]);assert(!f.node('program-results').innerHTML.includes('class="pf-split"'),'Unavailable split is not invented or displayed as zero');
  assert.match(f.node('program-results').innerHTML,/href="portal\.html\?(?:usePlan|school)=/,'The plan remains clickable through its existing portal link');
  f.change('program-share','50');assert.deepEqual(f.shown(),[],'An unknown percentage cannot satisfy a minimum-share filter');

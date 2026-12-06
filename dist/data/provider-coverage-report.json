@@ -1,7 +1,7 @@
 {
   "schemaRevision": "provider-coverage-v1",
-  "revision": "provider-coverage-v1:26bb86a0e0be18131e5995e79651a8a9de2c1b7ee1f09236a39751ceb5f18888",
-  "registryRevision": "academic-v1:0dbebd97a1d9f7a3b233a6abc0ac38b5312d0031160b74c1ed86e580321211c1",
+  "revision": "provider-coverage-v1:e3681ccac6c0c91328b4bbab3f6f3c464e611fadea59fca964db05683cea9f58",
+  "registryRevision": "academic-v1:7e3db6cbcf1d7592db55da71dbc02a62c92312354be7ec7e70ad6370c761ba79",
   "asOf": "2026-12-06",
   "privateStudentRecordsIncluded": false,
   "runtimeAiCalls": 0,
@@ -18,14 +18,14 @@
   },
   "summary": {
     "directoryProviders": 32,
-    "observedProviders": 32,
-    "indexedProviders": 9,
+    "observedProviders": 34,
+    "indexedProviders": 11,
     "directoryOnlyProviders": 23,
-    "providersWithReceivingClaims": 9,
+    "providersWithReceivingClaims": 11,
     "providersWithInstitutionSourceBoundAwards": 6,
-    "providersUsedInReadyBaselines": 5,
-    "indexedIdentities": 603,
-    "publicationReadyPlans": 60
+    "providersUsedInReadyBaselines": 7,
+    "indexedIdentities": 610,
+    "publicationReadyPlans": 65
   },
   "providers": [
     {
@@ -152,6 +152,46 @@
       ]
     },
     {
+      "id": "unlisted-brightpointcommunitycollege",
+      "name": "Brightpoint Community College",
+      "directoryListed": false,
+      "directoryStatus": "unlisted",
+      "kind": "not-stated",
+      "stage": "used-in-ready-baseline",
+      "indexedIdentities": 2,
+      "sourceReviewedMappedIdentities": 2,
+      "receivingClaims": {
+        "institutionSourceBound": 0,
+        "providerPublished": 0,
+        "unresolved": 2,
+        "total": 2
+      },
+      "placements": {
+        "institutionSourceBound": 0,
+        "providerPublished": 0,
+        "unresolved": 2,
+        "total": 2
+      },
+      "modelsWithOptions": 2,
+      "modelsEnabledByDefault": 2,
+      "publicationReadyAlternativeModels": 2,
+      "publicationReadyBaselineModels": 2,
+      "assessment": {
+        "knownIndexedIdentities": 0,
+        "unknownIndexedIdentities": 2
+      },
+      "pricing": {
+        "currentSourceBoundProviderRates": 0,
+        "eligibleRateScopeRequired": true,
+        "completePriceGuaranteed": false
+      },
+      "gaps": [
+        "no-institution-source-bound-awards",
+        "no-current-provider-rate",
+        "assessment-details-incomplete"
+      ]
+    },
+    {
       "id": "christian-leaders",
       "name": "Christian Leaders Institute / College",
       "directoryListed": true,
@@ -167,14 +207,14 @@
         "total": 35
       },
       "placements": {
-        "institutionSourceBound": 42,
+        "institutionSourceBound": 43,
         "providerPublished": 0,
-        "unresolved": 155,
-        "total": 197
+        "unresolved": 157,
+        "total": 200
       },
-      "modelsWithOptions": 25,
+      "modelsWithOptions": 26,
       "modelsEnabledByDefault": 0,
-      "publicationReadyAlternativeModels": 15,
+      "publicationReadyAlternativeModels": 16,
       "publicationReadyBaselineModels": 2,
       "assessment": {
         "knownIndexedIdentities": 0,
@@ -209,13 +249,13 @@
       "placements": {
         "institutionSourceBound": 0,
         "providerPublished": 0,
-        "unresolved": 1207,
-        "total": 1207
+        "unresolved": 1213,
+        "total": 1213
       },
-      "modelsWithOptions": 46,
-      "modelsEnabledByDefault": 31,
-      "publicationReadyAlternativeModels": 20,
-      "publicationReadyBaselineModels": 3,
+      "modelsWithOptions": 47,
+      "modelsEnabledByDefault": 32,
+      "publicationReadyAlternativeModels": 21,
+      "publicationReadyBaselineModels": 4,
       "assessment": {
         "knownIndexedIdentities": 36,
         "unknownIndexedIdentities": 17
@@ -227,6 +267,46 @@
       },
       "gaps": [
         "no-institution-source-bound-awards",
+        "assessment-details-incomplete"
+      ]
+    },
+    {
+      "id": "unlisted-communitychristiancollege",
+      "name": "Community Christian College",
+      "directoryListed": false,
+      "directoryStatus": "unlisted",
+      "kind": "not-stated",
+      "stage": "used-in-ready-baseline",
+      "indexedIdentities": 3,
+      "sourceReviewedMappedIdentities": 3,
+      "receivingClaims": {
+        "institutionSourceBound": 0,
+        "providerPublished": 0,
+        "unresolved": 3,
+        "total": 3
+      },
+      "placements": {
+        "institutionSourceBound": 0,
+        "providerPublished": 0,
+        "unresolved": 6,
+        "total": 6
+      },
+      "modelsWithOptions": 2,
+      "modelsEnabledByDefault": 2,
+      "publicationReadyAlternativeModels": 2,
+      "publicationReadyBaselineModels": 2,
+      "assessment": {
+        "knownIndexedIdentities": 0,
+        "unknownIndexedIdentities": 3
+      },
+      "pricing": {
+        "currentSourceBoundProviderRates": 0,
+        "eligibleRateScopeRequired": true,
+        "completePriceGuaranteed": false
+      },
+      "gaps": [
+        "no-institution-source-bound-awards",
+        "no-current-provider-rate",
         "assessment-details-incomplete"
       ]
     },
@@ -374,12 +454,12 @@
       "placements": {
         "institutionSourceBound": 0,
         "providerPublished": 0,
-        "unresolved": 455,
-        "total": 455
+        "unresolved": 456,
+        "total": 456
       },
-      "modelsWithOptions": 29,
-      "modelsEnabledByDefault": 15,
-      "publicationReadyAlternativeModels": 11,
+      "modelsWithOptions": 30,
+      "modelsEnabledByDefault": 16,
+      "publicationReadyAlternativeModels": 12,
       "publicationReadyBaselineModels": 0,
       "assessment": {
         "knownIndexedIdentities": 5,
@@ -906,21 +986,21 @@
       "indexedIdentities": 164,
       "sourceReviewedMappedIdentities": 77,
       "receivingClaims": {
-        "institutionSourceBound": 522,
+        "institutionSourceBound": 523,
         "providerPublished": 571,
         "unresolved": 427,
-        "total": 1520
+        "total": 1521
       },
       "placements": {
-        "institutionSourceBound": 2295,
+        "institutionSourceBound": 2297,
         "providerPublished": 2981,
-        "unresolved": 4754,
-        "total": 10030
+        "unresolved": 4778,
+        "total": 10056
       },
-      "modelsWithOptions": 191,
-      "modelsEnabledByDefault": 148,
-      "publicationReadyAlternativeModels": 51,
-      "publicationReadyBaselineModels": 49,
+      "modelsWithOptions": 195,
+      "modelsEnabledByDefault": 152,
+      "publicationReadyAlternativeModels": 55,
+      "publicationReadyBaselineModels": 52,
       "assessment": {
         "knownIndexedIdentities": 90,
         "unknownIndexedIdentities": 74
@@ -952,12 +1032,12 @@
       "placements": {
         "institutionSourceBound": 30,
         "providerPublished": 0,
-        "unresolved": 3192,
-        "total": 3222
+        "unresolved": 3201,
+        "total": 3231
       },
-      "modelsWithOptions": 51,
-      "modelsEnabledByDefault": 19,
-      "publicationReadyAlternativeModels": 32,
+      "modelsWithOptions": 52,
+      "modelsEnabledByDefault": 20,
+      "publicationReadyAlternativeModels": 33,
       "publicationReadyBaselineModels": 0,
       "assessment": {
         "knownIndexedIdentities": 19,
@@ -981,26 +1061,26 @@
       "directoryStatus": "not-stated",
       "kind": "alternative-provider",
       "stage": "used-in-ready-baseline",
-      "indexedIdentities": 147,
-      "sourceReviewedMappedIdentities": 65,
+      "indexedIdentities": 149,
+      "sourceReviewedMappedIdentities": 69,
       "receivingClaims": {
-        "institutionSourceBound": 452,
+        "institutionSourceBound": 457,
         "providerPublished": 6,
         "unresolved": 333,
-        "total": 791
+        "total": 796
       },
       "placements": {
-        "institutionSourceBound": 1048,
+        "institutionSourceBound": 1055,
         "providerPublished": 79,
-        "unresolved": 5731,
-        "total": 6858
+        "unresolved": 5757,
+        "total": 6891
       },
-      "modelsWithOptions": 66,
-      "modelsEnabledByDefault": 25,
-      "publicationReadyAlternativeModels": 44,
-      "publicationReadyBaselineModels": 38,
+      "modelsWithOptions": 71,
+      "modelsEnabledByDefault": 29,
+      "publicationReadyAlternativeModels": 49,
+      "publicationReadyBaselineModels": 43,
       "assessment": {
-        "knownIndexedIdentities": 133,
+        "knownIndexedIdentities": 135,
         "unknownIndexedIdentities": 14
       },
       "pricing": {
@@ -1349,11 +1429,11 @@
   ],
   "inputFingerprints": {
     "directory": "68161b402b30ad976be3d1b4123e1a892757d9cf8d2b63ca40ac95fae0451f09",
-    "courseCatalogs": "c4f89d243eb0149f63edd1763ee8b71c16f9aadf736af9f22ead172a2c10f011",
-    "models": "ebfa14514b9702fb0faf7b1fdd2efc306e213dc91b2219ea8e23fd55c4166bf0",
-    "publication": "cb10b2e51aeef448353952ec359796fd7931b7d0e210a501d59a2c5e4c8a54f7",
-    "baselines": "9ca5a957704c55ba4b770bde2f20f8aa0bb265ad06885731a67eefba7152b77d",
-    "rates": "3474b5307f52a2ddaade3872f3e4716644c7008f0260b754d3d7872697bfef0d",
-    "assessment": "c27d5ca05ce68b3988d4ff592b09ecc7dd5168b9ad4eb931dfe24d55ed73fb40"
+    "courseCatalogs": "0e70977451be228e76bc3e005404e97da8d878955856321f81349122eb417305",
+    "models": "e42353bf4524a242bffa7d9ed0c382aa589023be343c209eb45c47b19c4edbf3",
+    "publication": "c26b04b6f56d480f0a6c5508f1802ca98cbb8c01c479ff1dfe50b4bdb4faa570",
+    "baselines": "64cfc01938dd97fcb46a288089f8a350c6a3d3996d3387933bba954850e04652",
+    "rates": "d590e91adc031744ddd3e04a68bb23125a7eaa9f91ea2347ed5680394171cb90",
+    "assessment": "1a084f6aaf337833cf532b5916acc815ae4f05dd0001dc4bdeb20b9bb059fa55"
   }
 }

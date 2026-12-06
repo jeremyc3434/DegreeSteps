@@ -304,7 +304,14 @@ async function resolveKnownDegreeLink(value) {
       choices.push(sourcePlan?{target,existingPlan:{pathwayId,modelId:entry.id,title:entry.title,school:entry.school,level,modality,totalCredits:model.totalCredits,institutionMinCredits:model.institutionMinCredits,externalMaxCredits:model.externalMaxCredits},sourcePlan}:{target});
     }
   }
-  const unique=[...new Map(choices.map(choice=>[[choice.target.schoolName,choice.target.programName,choice.target.level,choice.target.modality,choice.target.catalogYear].join('|'),choice])).values()];
+  const choicesByTarget=new Map();
+  for(const choice of choices){
+    const target=choice.target,key=[target.schoolName,target.programName,target.level,target.modality,target.catalogYear].join('|');
+    const previous=choicesByTarget.get(key);
+    // A retained draft of the same exact degree must not shadow a reviewed plan.
+    if(!previous?.sourcePlan||choice.sourcePlan)choicesByTarget.set(key,choice);
+  }
+  const unique=[...choicesByTarget.values()];
   if(unique.length===1)return unique[0];
   return unique.length?{needsChoice:true,choices:unique.map(choice=>choice.target)}:null;
 }

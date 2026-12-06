@@ -1,0 +1,179 @@
+{
+  "kind": "pathway-kit-provider",
+  "version": 1,
+  "provider": "Community Christian College",
+  "sources": [
+    {
+      "id": "ccc-divinity-course-catalog-20261206",
+      "title": "Community Christian College 2025–2027 catalog and part-time admission",
+      "url": "https://www.cccollege.edu/s/catalog-mmxp.pdf#pages=1,10-11,16-17,28-29,73-75",
+      "kind": "provider",
+      "roles": [
+        "provider-identity",
+        "enrollment",
+        "pricing"
+      ],
+      "checked": "2026-12-06",
+      "retrievedOn": "2026-12-06",
+      "capture": "content/source-captures/e2cd7b8e5bbbe0be.txt",
+      "captureSha256": "e2cd7b8e5bbbe0bea107cde61932e04b3c9c976ce7786b8a537db23c6aafaec7",
+      "sourceContentHash": "sha256:e2cd7b8e5bbbe0bea107cde61932e04b3c9c976ce7786b8a537db23c6aafaec7",
+      "sourceHashBasis": "normalized-captured-text",
+      "provider": "Community Christian College",
+      "courseCodes": [
+        "REL 101",
+        "REL 205",
+        "REL 217"
+      ]
+    },
+    {
+      "id": "ccc-divinity-winter-online-20261206",
+      "title": "Community Christian College Winter 2026–2027 section schedule",
+      "url": "https://communitycc.populiweb.com/router/publicscheduleterms/show_schedule?term_id=287199&from_catalog=1",
+      "kind": "provider",
+      "roles": [
+        "offering"
+      ],
+      "checked": "2026-12-06",
+      "retrievedOn": "2026-12-06",
+      "capture": "content/source-captures/9bf08a915d77f954.txt",
+      "captureSha256": "9bf08a915d77f95457db70325aa2dd043311b49da36dda3cde4f6131d0b5f4f8",
+      "sourceContentHash": "sha256:9bf08a915d77f95457db70325aa2dd043311b49da36dda3cde4f6131d0b5f4f8",
+      "sourceHashBasis": "normalized-captured-text",
+      "provider": "Community Christian College",
+      "courseCodes": [
+        "REL 101",
+        "REL 205",
+        "REL 217"
+      ]
+    },
+    {
+      "id": "ccc-divinity-course-calendar-20261206",
+      "title": "Community Christian College academic calendar and add dates",
+      "url": "https://www.cccollege.edu/course-calendar-and-dates",
+      "kind": "provider",
+      "roles": [
+        "enrollment"
+      ],
+      "checked": "2026-12-06",
+      "retrievedOn": "2026-12-06",
+      "capture": "content/source-captures/a1ba259dc748aea6.txt",
+      "captureSha256": "a1ba259dc748aea64e3623b680d98b1d86c98f1fbeda6d8322349889b85ffec5",
+      "sourceContentHash": "sha256:a1ba259dc748aea64e3623b680d98b1d86c98f1fbeda6d8322349889b85ffec5",
+      "sourceHashBasis": "normalized-captured-text",
+      "provider": "Community Christian College"
+    },
+    {
+      "id": "ccc-divinity-school-accreditation-20261206",
+      "title": "Community Christian College accreditation and licensure",
+      "url": "https://www.cccollege.edu/accreditations",
+      "kind": "provider",
+      "roles": [
+        "accreditation"
+      ],
+      "checked": "2026-12-06",
+      "retrievedOn": "2026-12-06",
+      "capture": "content/source-captures/4f2425fd3ed9d62e.txt",
+      "captureSha256": "4f2425fd3ed9d62eb02f7787fed921f9f7db920d9c8557a18f5076efe8e68308",
+      "sourceContentHash": "sha256:4f2425fd3ed9d62eb02f7787fed921f9f7db920d9c8557a18f5076efe8e68308",
+      "sourceHashBasis": "normalized-captured-text",
+      "provider": "Community Christian College"
+    },
+    {
+      "id": "ccc-divinity-chea-accreditation-20261206",
+      "title": "CHEA accredited TRACS institutions list",
+      "url": "https://www.chea.org/transnational-association-christian-colleges-and-schools-accreditation-commission",
+      "kind": "accreditor",
+      "roles": [
+        "accreditation"
+      ],
+      "checked": "2026-12-06",
+      "retrievedOn": "2026-12-06",
+      "capture": "content/source-captures/f747c0e110d29842.txt",
+      "captureSha256": "f747c0e110d29842f7d632fe6b08aa4786f246b79c71aeabf39d49255debf9b0",
+      "sourceContentHash": "sha256:f747c0e110d29842f7d632fe6b08aa4786f246b79c71aeabf39d49255debf9b0",
+      "sourceHashBasis": "normalized-captured-text",
+      "provider": "Community Christian College"
+    }
+  ],
+  "courses": [
+    {
+      "code": "REL 101",
+      "title": "Introduction to the History and Literature of the Old Testament",
+      "url": "https://communitycc.populiweb.com/router/publicscheduleterms/show_schedule?term_id=287199&from_catalog=1",
+      "codeType": "university-course-code",
+      "providerCourseCode": "REL 101",
+      "sourceCredits": 4.5,
+      "sourceCreditSystem": "quarter",
+      "sourceUpper": false,
+      "sourceCreditStatus": "verified",
+      "identityCheckedOn": "2026-12-06",
+      "identityReviewId": "liberty-divinity-aa-ccc-identity-reviewed-2026-12-06",
+      "identitySourceIds": [
+        "ccc-divinity-course-catalog-20261206",
+        "ccc-divinity-winter-online-20261206"
+      ],
+      "sourceCreditVerification": {
+        "credits": 4.5,
+        "creditSystem": "quarter",
+        "sourceIds": [
+          "ccc-divinity-course-catalog-20261206",
+          "ccc-divinity-winter-online-20261206"
+        ]
+      },
+      "sourceCreditBasis": "Community Christian College lists 4.5 units in its quarter-system catalog and its Winter schedule. Liberty’s semester receiving award is separate."
+    },
+    {
+      "code": "REL 205",
+      "title": "Introduction to Apologetics",
+      "url": "https://communitycc.populiweb.com/router/publicscheduleterms/show_schedule?term_id=287199&from_catalog=1",
+      "codeType": "university-course-code",
+      "providerCourseCode": "REL 205",
+      "sourceCredits": 4.5,
+      "sourceCreditSystem": "quarter",
+      "sourceUpper": false,
+      "sourceCreditStatus": "verified",
+      "identityCheckedOn": "2026-12-06",
+      "identityReviewId": "liberty-divinity-aa-ccc-identity-reviewed-2026-12-06",
+      "identitySourceIds": [
+        "ccc-divinity-course-catalog-20261206",
+        "ccc-divinity-winter-online-20261206"
+      ],
+      "sourceCreditVerification": {
+        "credits": 4.5,
+        "creditSystem": "quarter",
+        "sourceIds": [
+          "ccc-divinity-course-catalog-20261206",
+          "ccc-divinity-winter-online-20261206"
+        ]
+      },
+      "sourceCreditBasis": "Community Christian College lists 4.5 units in its quarter-system catalog and its Winter schedule. Liberty’s semester receiving award is separate."
+    },
+    {
+      "code": "REL 217",
+      "title": "Methods of Biblical Interpretation",
+      "url": "https://communitycc.populiweb.com/router/publicscheduleterms/show_schedule?term_id=287199&from_catalog=1",
+      "codeType": "university-course-code",
+      "providerCourseCode": "REL 217",
+      "sourceCredits": 4.5,
+      "sourceCreditSystem": "quarter",
+      "sourceUpper": false,
+      "sourceCreditStatus": "verified",
+      "identityCheckedOn": "2026-12-06",
+      "identityReviewId": "liberty-divinity-aa-ccc-identity-reviewed-2026-12-06",
+      "identitySourceIds": [
+        "ccc-divinity-course-catalog-20261206",
+        "ccc-divinity-winter-online-20261206"
+      ],
+      "sourceCreditVerification": {
+        "credits": 4.5,
+        "creditSystem": "quarter",
+        "sourceIds": [
+          "ccc-divinity-course-catalog-20261206",
+          "ccc-divinity-winter-online-20261206"
+        ]
+      },
+      "sourceCreditBasis": "Community Christian College lists 4.5 units in its quarter-system catalog and its Winter schedule. Liberty’s semester receiving award is separate."
+    }
+  ]
+}

@@ -51,6 +51,10 @@ The preceding recommendation release passed all 148 core test files and GitHub C
 
 See [README](../README.md#owner-controlled-cloudflare-launch) for runtime, migration and monitoring details. Do not bypass its gate to make an empty environment appear ready.
 
+## Routine releases
+
+After testing and verification pass, merge the reviewed change, verify staging, and deploy the same revision to production through the guarded Deploy workflow. Verify the changed routes on the live site and record the deployed revision and workflow run.
+
 ## Domain and sign-in cutover
 
 Workers Custom Domains require an active Cloudflare zone. Add `degreesteps.com` to the owner's account, inspect imported DNS records and preserve email/verification records. Follow the account's assigned nameservers and onboarding instructions at Namecheap. Do not transfer registration or guess DNS targets. Configure the Worker Custom Domain after the destination is verified, using only records Cloudflare actually returns. See [Custom Domains](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/) and [zone setup](https://developers.cloudflare.com/dns/zone-setups/full-setup/setup/).

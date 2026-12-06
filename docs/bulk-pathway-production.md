@@ -41,7 +41,7 @@ Read the output files:
 | File | Purpose |
 | --- | --- |
 | `plan.json` | Selected additional programs, every represented dependency, unrepresented holds, shared source groups, and input fingerprints. |
-| `run.json` | Run state, counts, cache use, and failures. `run-complete` means this bounded invocation finished; it does not mean research or a plan is complete. |
+| `run.json` | Run state, counts, cache use, retained-evidence and component-drafting durations, and failures. `run-complete` means this bounded invocation finished; it does not mean research or a plan is complete. |
 | `schools/<school>-<delivery>/capture-ledger.json` | Durable source job state, attempts, invalidation history, and immutable receipt/body locations. |
 | `components.json` | Source-bound component drafts, exact quotes, gaps, and rejected claims. |
 | `review-tasks.json` | Scoped review tasks with matching draft component references and explicit source/configuration failures. |
@@ -77,7 +77,11 @@ as potential completions.
 ## Source components and optional Claude extraction
 
 The default run uses deterministic extraction from retained public source
-bodies. It supports policy, course identity, prerequisite, named choice pool,
+bodies. When `--retained-limit` bounds the scan, the reader prioritizes exact
+source URLs attached to cohort dependencies, then the number of selected
+programs sharing each capture. The review report distinguishes a verified
+capture, a matching draft component, and a dependency with no located source.
+A source-level draft still needs review against the exact task and program scope. It supports policy, course identity, prerequisite, named choice pool,
 receiving-award, program-ledger, family-delta, and pricing drafts. Every accepted
 claim needs its own verbatim evidence span and a compatible source role.
 Source quantities and receiving quantities remain separate. Unstated credit
