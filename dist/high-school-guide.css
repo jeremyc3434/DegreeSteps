@@ -270,14 +270,14 @@ body.public-page .hs-program-filter-inputs {
 body.public-page .hs-program-filter-inputs label {
   font-weight: 600;
 }
-body.public-page .hs-program-nationwide-option {
+body.public-page .hs-program-checkbox {
   display: flex;
   align-items: center;
   gap: 8px;
   min-height: 44px;
   cursor: pointer;
 }
-body.public-page .hs-program-nationwide-option input {
+body.public-page .hs-program-checkbox input {
   width: 18px;
   height: 18px;
   margin: 0;
@@ -302,9 +302,17 @@ body.public-page .hs-program-filter-inputs button {
 body.public-page .hs-program-filters [role="status"] {
   margin: 12px 0 0;
 }
+body.public-page .hs-enrollment-route strong {
+  display: block;
+  font-size: .875rem;
+  line-height: 1.5;
+}
 @media (min-width: 641px) {
   body.public-page #hs-homeschool-program-table {
     min-width: 46rem;
+  }
+  body.public-page #hs-enrollment-table {
+    min-width: 43rem;
   }
   body.public-page #hs-homeschool-program-table thead th:last-child {
     min-width: 8.75rem;
