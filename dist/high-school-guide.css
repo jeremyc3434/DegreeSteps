@@ -341,3 +341,103 @@ body.public-page .hs-course-example-question strong {
   display: block;
   margin-bottom: 4px;
 }
+
+body.public-page .hs-application-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 14px;
+  max-width: 60rem;
+  margin-top: 22px;
+  padding: clamp(14px, 3vw, 20px);
+  border: 1px solid var(--tok-border, #d9e1ec);
+  border-radius: 12px;
+  background: #fff;
+}
+body.public-page .hs-application-controls label {
+  min-width: 0;
+  font-weight: 650;
+}
+body.public-page .hs-application-controls select {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 5px;
+  padding: 7px 12px;
+  border: 1px solid var(--public-muted);
+  border-radius: 8px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  font-weight: 400;
+}
+body.public-page .hs-application-controls select:disabled {
+  background: var(--ds-canvas, #f7f6f3);
+}
+body.public-page .hs-application-program {
+  max-width: 60rem;
+  margin-top: 20px;
+  padding: clamp(16px, 3vw, 24px);
+  border: 1px solid var(--tok-border, #d9e1ec);
+  border-radius: 12px;
+  background: #fff;
+}
+body.public-page .hs-application-program h3 {
+  margin: 0 0 6px;
+  font-size: 1.35rem;
+}
+body.public-page .hs-application-program h4 {
+  margin: 0 0 6px;
+  font-size: 1.125rem;
+}
+body.public-page .hs-application-term,
+body.public-page .hs-application-steps {
+  margin-top: 22px;
+}
+body.public-page .hs-application-term dl {
+  margin: 12px 0 0;
+}
+body.public-page .hs-application-date {
+  display: grid;
+  grid-template-columns: minmax(10rem, 1fr) minmax(0, 2fr);
+  gap: 4px 16px;
+  padding: 12px 0;
+  border-top: 1px solid var(--tok-border, #d9e1ec);
+}
+body.public-page .hs-application-date dt,
+body.public-page .hs-application-date dd {
+  margin: 0;
+  font-weight: 650;
+}
+body.public-page .hs-application-date dd p,
+body.public-page .hs-application-steps li p {
+  margin: 4px 0 0;
+  font-weight: 400;
+}
+body.public-page .hs-application-sources {
+  font-size: .875rem;
+  overflow-wrap: anywhere;
+}
+body.public-page .hs-application-steps ol {
+  margin: 0;
+  padding-left: 1.35em;
+}
+body.public-page .hs-application-steps li + li {
+  margin-top: 14px;
+}
+body.public-page .hs-application-results [data-hs-application-state] {
+  scroll-margin-top: 5rem;
+}
+body.public-page .hs-application-state-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+@media (min-width: 900px) {
+  body.public-page .hs-application-controls {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr);
+  }
+}
+@media (max-width: 560px) {
+  body.public-page .hs-application-date {
+    grid-template-columns: 1fr;
+  }
+}

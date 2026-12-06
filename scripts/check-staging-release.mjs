@@ -13,6 +13,7 @@ const optional=[
  '/homeschool/',
  '/high-school/dual-enrollment/',
  '/high-school/homeschool-dual-enrollment/',
+ '/high-school/homeschool-dual-enrollment/application-checklist/',
  '/high-school/homeschool-dual-enrollment/course-examples/',
  '/high-school/homeschool-dual-enrollment/first-semester/',
  '/high-school/homeschool-dual-enrollment/florida/',
