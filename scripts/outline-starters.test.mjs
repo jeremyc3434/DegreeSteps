@@ -117,6 +117,21 @@ test('policies require exact retained evidence, compatible units and existing nu
  ]){const input=fixture();mutate(input);assert.throws(()=>projectOutline(input.document,input));}
 });
 
+test('the four-year institution inclusion policy preserves booleans and rejects coerced values or missing evidence',()=>{
+ const field='fourYearInstitutionMinimumIncludesReceivingInstitution';
+ for(const value of [true,false]){
+  const input=fixture();input.document.policyFields.push(field);input.program.modelFields.policyEvidence[field]={value,sourceIds:['example-policy']};
+  const snapshot=projectOutline(input.document,input).snapshot;assert.equal(snapshot.policies[field].value,value);
+  assert.equal(Starter.createEntry(snapshot,{id:'student-audit-typed-policy'}).model[field],value);
+ }
+ for(const value of [1,0,'true','false',null,undefined]){
+  const input=fixture();input.document.policyFields.push(field);input.program.modelFields.policyEvidence[field]={value,sourceIds:['example-policy']};
+  assert.throws(()=>projectOutline(input.document,input),/source-bound typed policies/);
+ }
+ const missing=fixture();missing.document.policyFields.push(field);missing.program.modelFields.policyEvidence[field]={value:true,sourceIds:[]};assert.throws(()=>projectOutline(missing.document,missing),/requires its reviewed source/);
+ const numeric=fixture();numeric.program.modelFields.policyEvidence.externalMaxCredits.value=true;assert.throws(()=>projectOutline(numeric.document,numeric),/source-bound typed policies/);
+});
+
 test('editorial review, source identity and canonical delivery cannot be fabricated by a projection',()=>{
  for(const mutate of [
   input=>{input.document.review.status='draft';},

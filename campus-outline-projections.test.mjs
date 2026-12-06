@@ -44,6 +44,10 @@ test('CBU keeps course alternatives, mixed elective levels and the independent r
 
 test('Tiffin and Waldorf retain requirements that prevent a blanket one-year or 90-credit promise',()=>{
  const t=bySchool.get('tiffin'),w=bySchool.get('waldorf');assert.match(t.details,/48.*four-year/);assert.match(t.details,/30 credits/);assert.match(t.details,/15 elective credits/);
+ assert.equal(t.policies.fourYearInstitutionMinCredits.value,48);assert.equal(t.policies.fourYearInstitutionMinimumIncludesReceivingInstitution.value,true);
+ const state=Workspace.prepareItem(Sheet.initialize(null,null,{pathways:[]}),{id:'seed-tiffin-rule-test',revision:1,snapshot:t},{seed:true,catalog:{pathways:[]}}).state;
+ const fourYear=Workspace.capacityFor(state,Workspace.entryFor(state)).constraints.fourYear;
+ assert.equal(fourYear.minimum,48);assert.equal(fourYear.includesReceiving,true);assert.equal(fourYear.status,'known');assert.equal(fourYear.remainingMinimum,48);
  assert(!rows(t).find(row=>row.id==='mgt470').code);assert.match(rows(t).find(row=>row.id==='mgt470').details,/ACC 470/);
  assert.match(w.details,/55.*54/);assert.match(w.details,/eight-credit internship/);
  const internship=rows(w).find(row=>/internship/i.test(row.title));assert(internship);assert.equal(internship.credits,8);assert.equal(internship.requiredAtUniversity,true);

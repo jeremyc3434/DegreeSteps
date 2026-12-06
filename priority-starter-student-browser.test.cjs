@@ -79,6 +79,7 @@ async function test(name,run){const start=Date.now();try{await run();results.pus
      const capacity=await campusPage.evaluate(key=>{const state=JSON.parse(localStorage.getItem(key));return DegreeStarterWorkspace.capacityFor(state,DegreeStarterWorkspace.entryFor(state));},KEY);
      assert.equal(capacity.acceptedCredits,0);assert.equal(capacity.plannedCredits,0);
      assert.equal(capacity.remainingCapacity,Math.min(snapshot.policies.externalMaxCredits.value,snapshot.totalCredits-snapshot.policies.institutionMinCredits.value));
+     if(seed.schoolId==='tiffin'){assert.equal(capacity.constraints.fourYear.status,'known');assert.equal(capacity.constraints.fourYear.minimum,48);assert.equal(capacity.constraints.fourYear.includesReceiving,true);}
      const choice=snapshot.requirements.find(row=>!row.code);assert(choice,'An open published category stays editable');
      await requirement(campusPage,choice.id).locator('details summary').click();assert.equal(await requirement(campusPage,choice.id).getByRole('link',{name:'Open university requirements'}).getAttribute('href'),choice.sourceUrl);
      await editRequirement(campusPage,choice.id,'My campus planning note');await go(campusPage,'plan.html',{starter:true});

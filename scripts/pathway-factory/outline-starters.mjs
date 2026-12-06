@@ -56,7 +56,8 @@ export function projectOutline(document,{program,school,sources}){
  const policies={};
  for(const field of document.policyFields){
   const fact=program.modelFields?.policyEvidence?.[field];
-  assert(fact&&Number.isFinite(fact.value),'Only existing source-bound numeric policies may be projected: '+field);
+  const booleanPolicy=field==='fourYearInstitutionMinimumIncludesReceivingInstitution';
+  assert(fact&&(booleanPolicy?typeof fact.value==='boolean':Number.isFinite(fact.value)),'Only existing source-bound typed policies may be projected: '+field);
   if(fact.creditSystem)assert.equal(fact.creditSystem,creditSystem,'Do not convert policy units');
   assert(list(fact.sourceIds).length,'Policy requires its reviewed source');
   // All cited evidence must be retained, even though the public schema has one URL.
