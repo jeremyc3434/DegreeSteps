@@ -200,7 +200,7 @@ async function capture(page, filename) {
     await desktop.page.waitForURL(origin + highSchool + alabama);
     await desktop.page.locator(alabama).evaluate(element => element.scrollIntoView({block:'start',behavior:'instant'}));
     const openedNote = await openSavePanel(desktop.page);
-    await openedNote.getByLabel('Section or program').selectOption(highSchool + alabama);
+    assert.equal(await openedNote.getByLabel('Section or program').inputValue(), highSchool + alabama);
     await openedNote.getByRole('button', {name:'Edit note',exact:true}).click();
     assert.equal(await openedNote.getByLabel('Note', {exact:true}).inputValue(), updatedNote);
     session.user = null;

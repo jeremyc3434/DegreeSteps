@@ -82,8 +82,8 @@
         option.textContent = title;
         groups.get(heading).append(option);
       }
-      const line = Math.min(window.innerHeight * .35, 320);
       const aboveBar = bar.getBoundingClientRect().bottom;
+      const line = Math.max(aboveBar, 0) + 56;
       let selected, distance = Infinity;
       for (const target of candidates) {
         const {top, bottom} = target.element.getBoundingClientRect();
