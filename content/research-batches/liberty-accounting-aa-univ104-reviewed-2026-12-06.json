@@ -1,0 +1,523 @@
+{
+  "kind": "liberty-accounting-aa-exact-transfer-option-evidence",
+  "version": 1,
+  "reviewId": "liberty-accounting-aa-univ104-reviewed-2026-12-06",
+  "checkedOn": "2026-12-06",
+  "modelId": "curriculum-liberty-accounting-aa-online-univ104",
+  "sourceDegree": {
+    "id": "liberty-accounting-aa-63-degree-20261206",
+    "title": "Liberty 2026–2027 Accounting A.A. online degree completion plan",
+    "kind": "university",
+    "url": "https://catalog.liberty.edu/undergraduate/colleges-schools/business/accounting-major-aa/accounting-aa-online/",
+    "roles": [
+      "curriculum",
+      "policy"
+    ],
+    "checked": "2026-12-06",
+    "retrievedOn": "2026-12-06",
+    "capture": "content/source-captures/2af0720cb69bfbe4.txt",
+    "captureSha256": "2af0720cb69bfbe4f128d57f35300f666269b028ae6dc171db8668c605f56036",
+    "sourceContentHash": "sha256:2af0720cb69bfbe4f128d57f35300f666269b028ae6dc171db8668c605f56036",
+    "sourceHashBasis": "normalized-captured-text"
+  },
+  "courseCatalogSources": [
+    {
+      "id": "liberty-accounting-aa-acct-catalog-20261206",
+      "title": "Liberty undergraduate Accounting course descriptions and prerequisites",
+      "kind": "university",
+      "url": "https://catalog.liberty.edu/undergraduate/courses/acct/",
+      "roles": [
+        "course-description",
+        "prerequisites",
+        "offering"
+      ],
+      "checked": "2026-12-06",
+      "retrievedOn": "2026-12-06",
+      "capture": "content/source-captures/a5b2d593dd165c76.txt",
+      "captureSha256": "a5b2d593dd165c76ecae44290cee25fba4669bec2dfec6b16acc3a99a813160c",
+      "sourceContentHash": "sha256:a5b2d593dd165c76ecae44290cee25fba4669bec2dfec6b16acc3a99a813160c",
+      "sourceHashBasis": "normalized-captured-text"
+    },
+    {
+      "id": "liberty-accounting-aa-busi-catalog-20261206",
+      "title": "Liberty undergraduate Business course descriptions and prerequisites",
+      "kind": "university",
+      "url": "https://catalog.liberty.edu/undergraduate/courses/busi/",
+      "roles": [
+        "course-description",
+        "prerequisites",
+        "offering"
+      ],
+      "checked": "2026-12-06",
+      "retrievedOn": "2026-12-06",
+      "capture": "content/source-captures/24d23943d065c4f5.txt",
+      "captureSha256": "24d23943d065c4f5cd07192aea0d59b724404332ed1432602482cff2a4e90c08",
+      "sourceContentHash": "sha256:24d23943d065c4f5cd07192aea0d59b724404332ed1432602482cff2a4e90c08",
+      "sourceHashBasis": "normalized-captured-text"
+    },
+    {
+      "id": "liberty-accounting-aa-inft-catalog-20261206",
+      "title": "Liberty undergraduate Information Technology course descriptions and online availability",
+      "kind": "university",
+      "url": "https://catalog.liberty.edu/undergraduate/courses/inft/",
+      "roles": [
+        "course-description",
+        "offering"
+      ],
+      "checked": "2026-12-06",
+      "retrievedOn": "2026-12-06",
+      "capture": "content/source-captures/7b7fc8860400a644.txt",
+      "captureSha256": "7b7fc8860400a6441d32df281806d2bbddc3f0896cb0f5584e84131a4668bb29",
+      "sourceContentHash": "sha256:7b7fc8860400a6441d32df281806d2bbddc3f0896cb0f5584e84131a4668bb29",
+      "sourceHashBasis": "normalized-captured-text"
+    },
+    {
+      "id": "liberty-accounting-aa-univ104-offering-20261124",
+      "title": "Liberty 2026–2027 UNIV 104 course offering",
+      "kind": "university",
+      "url": "https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf#pages=202,203,1155,1242,1256,1257,1258,1259,1260,1311,1338,1340&columns=2",
+      "roles": [
+        "course-description",
+        "offering"
+      ],
+      "checked": "2026-11-24",
+      "retrievedOn": "2026-11-24",
+      "capture": "content/source-captures/55c9e594bf42cc33.txt",
+      "captureSha256": "55c9e594bf42cc336b55aa783243639fc48328ae9cd143d281acc003e9406590",
+      "sourceContentHash": "sha256:55c9e594bf42cc336b55aa783243639fc48328ae9cd143d281acc003e9406590",
+      "sourceHashBasis": "normalized-captured-text"
+    }
+  ],
+  "scope": "2026–2027 Liberty University online Accounting A.A. Coursework totaling 63 credits includes UNIV 104 at three credits. Liberty publishes a 60-credit degree minimum.",
+  "allocation": {
+    "generalCreditsAfterOverlap": 36,
+    "majorFoundationCredits": 6,
+    "majorCoreCredits": 21,
+    "freeElectiveCredits": 0,
+    "degreeCredits": 63,
+    "majorResidenceBasis": 27,
+    "majorResidenceFraction": 0.25,
+    "institutionMinimum": 15,
+    "outsideCeiling": 45,
+    "preferredOutsideCredits": 39,
+    "preferredLibertyCredits": 24,
+    "preferredLibertyMajorCredits": 9,
+    "partOfGeneralEducationCreditedInMajor": "BUSI 201",
+    "secondSourceMatchRequiresSeparatePlacement": "BUSI 230 counts once toward the major"
+  },
+  "universityPrerequisites": {
+    "busi-201": {
+      "prerequisiteNotes": "For BUSI 201 at Liberty, complete INFT 110 or INFT 111, or score 5 on each of the INFT Excel, PowerPoint, and Word tests. Ask Liberty how to arrange the tests before registering.",
+      "prerequisiteSourceIds": [
+        "liberty-accounting-aa-busi-catalog-20261206",
+        "liberty-accounting-aa-inft-catalog-20261206"
+      ]
+    },
+    "busi-230": {
+      "prerequisiteNotes": "For BUSI 230 at Liberty, the online prerequisite is a math placement score of 75 or MATH 105, 108, 110, 114 or 115. The Study.com course has its own conditions.",
+      "prerequisiteSourceIds": [
+        "liberty-accounting-aa-busi-catalog-20261206"
+      ]
+    },
+    "acct-212": {
+      "prerequisiteNotes": "For ACCT 212 at Liberty, first complete ACCT 211 or obtain posted Liberty equivalents.",
+      "prerequisiteSourceIds": [
+        "liberty-accounting-aa-acct-catalog-20261206"
+      ]
+    },
+    "acct-301": {
+      "prerequisiteNotes": "For ACCT 301 at Liberty, first complete ACCT 211 and ACCT 212 or obtain posted Liberty equivalents.",
+      "prerequisiteSourceIds": [
+        "liberty-accounting-aa-acct-catalog-20261206"
+      ]
+    },
+    "acct-302": {
+      "prerequisiteNotes": "For ACCT 302 at Liberty, first complete ACCT 301 or obtain posted Liberty equivalents.",
+      "prerequisiteSourceIds": [
+        "liberty-accounting-aa-acct-catalog-20261206"
+      ]
+    },
+    "acct-311": {
+      "prerequisiteNotes": "For ACCT 311 at Liberty, first complete ACCT 212 or obtain posted Liberty equivalents.",
+      "prerequisiteSourceIds": [
+        "liberty-accounting-aa-acct-catalog-20261206"
+      ]
+    },
+    "busi-301": {
+      "prerequisiteNotes": "For BUSI 301 at Liberty, the catalog lists BUSI 105 and sophomore standing. BUSI 105 is listed as residential. The separate Brightpoint transfer course has its own enrollment conditions.",
+      "prerequisiteSourceIds": [
+        "liberty-accounting-aa-busi-catalog-20261206"
+      ]
+    },
+    "busi-330": {
+      "prerequisiteNotes": "For BUSI 330 at Liberty, the catalog lists BUSI 105, which is offered residentially. The Sophia transfer course has its own enrollment conditions.",
+      "prerequisiteSourceIds": [
+        "liberty-accounting-aa-busi-catalog-20261206"
+      ]
+    }
+  },
+  "placementEvidence": [
+    {
+      "requirementId": "acct-211",
+      "optionId": "liberty-brightpoint-community-college-acc-211-acct-211",
+      "provider": "Brightpoint Community College",
+      "providerCourseCode": "ACC 211",
+      "sourceCredits": 3,
+      "sourceCreditSystem": "semester",
+      "sourceUpper": false,
+      "collegeInstitutionCode": "005342",
+      "onlineSectionId": "25614",
+      "startsOn": "2027-01-13",
+      "receivingCode": "ACCT 211",
+      "receivingCredits": 3,
+      "receivingCreditSystem": "semester",
+      "receivingUpper": false,
+      "offeringSource": {
+        "id": "vccs-005342-acc-211-offering-20261206",
+        "title": "Brightpoint ACC 211 official online class schedule",
+        "kind": "provider",
+        "url": "https://courses.vccs.edu/colleges/brightpoint/courses/ACC211",
+        "roles": [
+          "provider-identity",
+          "offering"
+        ],
+        "checked": "2026-12-06",
+        "retrievedOn": "2026-12-06",
+        "capture": "content/source-captures/40791d22a9dfd9c0.txt",
+        "captureSha256": "40791d22a9dfd9c037b958bb55abfb766ee09a75de5e8a54cb50dab79a2497dc",
+        "sourceContentHash": "sha256:40791d22a9dfd9c037b958bb55abfb766ee09a75de5e8a54cb50dab79a2497dc",
+        "sourceHashBasis": "normalized-captured-text",
+        "provider": "Brightpoint Community College",
+        "courseCodes": [
+          "ACC 211"
+        ]
+      },
+      "awardSource": {
+        "id": "liberty-accounting-aa-vccs-005342-acc211-20261206",
+        "title": "Liberty transfer calculator: Brightpoint Community College ACC 211 to ACCT 211",
+        "kind": "university",
+        "url": "https://webapi.liberty.edu/transfer-credits/?institution=005342&term=NULL&state=VA&subject=ACC211",
+        "roles": [
+          "receiving-school-transfer-map"
+        ],
+        "checked": "2026-12-06",
+        "retrievedOn": "2026-12-06",
+        "capture": "content/source-captures/0c8e4a203446021d.txt",
+        "captureSha256": "0c8e4a203446021de52e97f44dd29ec120adda4c30203c55ebc738446703bd0f",
+        "sourceContentHash": "sha256:0c8e4a203446021de52e97f44dd29ec120adda4c30203c55ebc738446703bd0f",
+        "sourceHashBasis": "normalized-captured-text"
+      },
+      "conditions": [
+        "Submit Liberty’s Future Course Request and confirm that ACC 211 will satisfy ACCT 211 before registering.",
+        "Brightpoint lists asynchronous spring section 25614 starting January 13, 2027.",
+        "Confirm Brightpoint transient admission, a seat, your tuition and fees, and exam arrangements. Earn at least a C and send Liberty the official Brightpoint transcript."
+      ]
+    },
+    {
+      "requirementId": "acct-212",
+      "optionId": "liberty-brightpoint-community-college-acc-212-acct-212",
+      "provider": "Brightpoint Community College",
+      "providerCourseCode": "ACC 212",
+      "sourceCredits": 3,
+      "sourceCreditSystem": "semester",
+      "sourceUpper": false,
+      "collegeInstitutionCode": "005342",
+      "onlineSectionId": "34272",
+      "startsOn": "2027-06-16",
+      "receivingCode": "ACCT 212",
+      "receivingCredits": 3,
+      "receivingCreditSystem": "semester",
+      "receivingUpper": false,
+      "offeringSource": {
+        "id": "vccs-005342-acc-212-offering-20261206",
+        "title": "Brightpoint Community College ACC 212 online class schedule",
+        "kind": "provider",
+        "url": "https://courses.vccs.edu/colleges/brightpoint/courses/ACC212",
+        "roles": [
+          "provider-identity",
+          "offering"
+        ],
+        "checked": "2026-12-06",
+        "retrievedOn": "2026-12-06",
+        "capture": "content/source-captures/176c67f0ef5d9e91.txt",
+        "captureSha256": "176c67f0ef5d9e91c4197f3e2121fad290ddaa79eaf4dd0b091e389d21458adf",
+        "sourceContentHash": "sha256:176c67f0ef5d9e91c4197f3e2121fad290ddaa79eaf4dd0b091e389d21458adf",
+        "sourceHashBasis": "normalized-captured-text",
+        "provider": "Brightpoint Community College",
+        "courseCodes": [
+          "ACC 212"
+        ]
+      },
+      "awardSource": {
+        "id": "liberty-accounting-aa-vccs-005342-acc212-20261206",
+        "title": "Liberty transfer calculator: Brightpoint Community College ACC 212 to ACCT 212",
+        "kind": "university",
+        "url": "https://webapi.liberty.edu/transfer-credits/?institution=005342&term=NULL&state=VA&subject=ACC212",
+        "roles": [
+          "receiving-school-transfer-map"
+        ],
+        "checked": "2026-12-06",
+        "retrievedOn": "2026-12-06",
+        "capture": "content/source-captures/feb7d42e7fb1ecb4.txt",
+        "captureSha256": "feb7d42e7fb1ecb4e6a3d68f71b9d056ef015b9ab1f21006b0af01c7c1ef08e4",
+        "sourceContentHash": "sha256:feb7d42e7fb1ecb4e6a3d68f71b9d056ef015b9ab1f21006b0af01c7c1ef08e4",
+        "sourceHashBasis": "normalized-captured-text"
+      },
+      "conditions": [
+        "Submit Liberty’s Future Course Request and confirm that ACC 212 will satisfy ACCT 212 before registering.",
+        "Brightpoint requires ACC 211. Complete it before ACC 212 or verify with Brightpoint that earlier coursework meets its prerequisite.",
+        "Brightpoint lists asynchronous summer section 34272 starting June 16, 2027, after the first spring ACC 211 option.",
+        "Confirm Brightpoint transient admission, a seat, your tuition and fees, and exam arrangements. Earn at least a C and send Liberty the official Brightpoint transcript."
+      ]
+    },
+    {
+      "requirementId": "busi-301",
+      "optionId": "liberty-brightpoint-bus-240-busi-301",
+      "provider": "Brightpoint Community College",
+      "providerCourseCode": "BUS 240",
+      "sourceCredits": 3,
+      "sourceCreditSystem": "semester",
+      "sourceUpper": false,
+      "collegeInstitutionCode": "005342",
+      "onlineSectionId": "25886",
+      "startsOn": "2027-01-13",
+      "receivingCode": "BUSI 301",
+      "receivingCredits": 3,
+      "receivingCreditSystem": "semester",
+      "receivingUpper": true,
+      "offeringSource": {
+        "id": "brightpoint-bus240-online-20261206",
+        "title": "Brightpoint BUS 240 online offerings",
+        "url": "https://courses.vccs.edu/colleges/brightpoint/courses/BUS240-IntroductiontoBusinessLaw",
+        "kind": "provider",
+        "roles": [
+          "provider-identity",
+          "offering"
+        ],
+        "checked": "2026-12-06",
+        "retrievedOn": "2026-12-06",
+        "capture": "content/source-captures/a0974105b44a9734.txt",
+        "captureSha256": "a0974105b44a9734d50e9960e69285792ec19ced001256c86eddd77600d5df84",
+        "sourceContentHash": "sha256:a0974105b44a9734d50e9960e69285792ec19ced001256c86eddd77600d5df84",
+        "sourceHashBasis": "normalized-captured-text",
+        "provider": "Brightpoint Community College",
+        "courseCodes": [
+          "BUS 240"
+        ]
+      },
+      "awardSource": {
+        "id": "liberty-accounting-aa-vccs-005342-bus240-20261206",
+        "title": "Liberty transfer calculator: Brightpoint Community College BUS 240 to BUSI 301",
+        "kind": "university",
+        "url": "https://webapi.liberty.edu/transfer-credits/?institution=005342&term=NULL&state=VA&subject=BUS240",
+        "roles": [
+          "receiving-school-transfer-map"
+        ],
+        "checked": "2026-12-06",
+        "retrievedOn": "2026-12-06",
+        "capture": "content/source-captures/b49cd5c45899ea9f.txt",
+        "captureSha256": "b49cd5c45899ea9f5d51fac89c01e68566fcd93d851580cd9b828d639222e248",
+        "sourceContentHash": "sha256:b49cd5c45899ea9f5d51fac89c01e68566fcd93d851580cd9b828d639222e248",
+        "sourceHashBasis": "normalized-captured-text"
+      },
+      "conditions": [
+        "Submit Liberty’s Future Course Request and confirm that BUS 240 will satisfy BUSI 301 before registering.",
+        "Brightpoint lists asynchronous spring section 25886 starting January 13, 2027.",
+        "Confirm Brightpoint transient admission, a seat, your tuition and fees, and exam arrangements. Earn at least a C and send Liberty the official Brightpoint transcript."
+      ]
+    },
+    {
+      "requirementId": "busi-330",
+      "optionId": "sophia-soph-0085",
+      "provider": "Sophia",
+      "providerCourseCode": "SOPH-0085",
+      "providerAlias": "BUSI2020",
+      "sourceCredits": 3,
+      "sourceCreditSystem": "semester",
+      "sourceUpper": true,
+      "receivingCode": "BUSI 330",
+      "receivingCredits": 3,
+      "receivingCreditSystem": "semester",
+      "receivingUpper": true,
+      "offeringSource": {
+        "id": "liberty-accounting-aa-sophia-marketing-current-20261206",
+        "title": "Sophia Principles of Marketing published course page and assessments",
+        "kind": "provider",
+        "url": "https://www.sophia.org/online-courses/business/principles-of-marketing/",
+        "roles": [
+          "provider-identity",
+          "offering",
+          "assessment"
+        ],
+        "checked": "2026-12-06",
+        "retrievedOn": "2026-12-06",
+        "capture": "content/source-captures/d9ace4a5c0b09217.txt",
+        "captureSha256": "d9ace4a5c0b09217fa3c1dc8d72b7399b8415405ebac7cec5162e699e6c538f0",
+        "sourceContentHash": "sha256:d9ace4a5c0b09217fa3c1dc8d72b7399b8415405ebac7cec5162e699e6c538f0",
+        "sourceHashBasis": "normalized-captured-text",
+        "provider": "Sophia",
+        "courseCodes": [
+          "SOPH-0085",
+          "BUSI2020"
+        ]
+      },
+      "awardSource": {
+        "id": "liberty-accounting-aa-sophia-marketing-award-20261206",
+        "title": "Liberty online transfer equivalency guide for Sophia Learning: Principles of Marketing",
+        "kind": "university",
+        "url": "https://www.liberty.edu/online/wp-content/uploads/Sophia-Learning-Transfer-Equivalencies.pdf",
+        "roles": [
+          "receiving-school-transfer-map"
+        ],
+        "checked": "2026-12-06",
+        "retrievedOn": "2026-12-06",
+        "capture": "content/source-captures/liberty-accounting-aa/4b580364a237be19.txt",
+        "captureSha256": "4b580364a237be19b4784e94f5db7d197fac4bddce469aa133e7001dcae50173",
+        "sourceContentHash": "sha256:4b580364a237be19b4784e94f5db7d197fac4bddce469aa133e7001dcae50173",
+        "sourceHashBasis": "normalized-captured-text"
+      },
+      "syllabusSource": {
+        "id": "liberty-accounting-aa-sophia-marketing-syllabus-20261206",
+        "title": "Sophia Principles of Marketing current syllabus and original semester credit",
+        "kind": "provider",
+        "url": "https://cdn2.sophia.org/spcc_courses/273/syllabus_pdf/e47f444981caa9b38d0fa04061ad5ea1.pdf",
+        "roles": [
+          "provider-identity",
+          "assessment"
+        ],
+        "checked": "2026-12-06",
+        "retrievedOn": "2026-12-06",
+        "capture": "content/source-captures/db5bfdcff9eea1bb.txt",
+        "captureSha256": "db5bfdcff9eea1bb104e6955b11f4508236a30a67b191e1c2aa45a7325c99f98",
+        "sourceContentHash": "sha256:db5bfdcff9eea1bb104e6955b11f4508236a30a67b191e1c2aa45a7325c99f98",
+        "sourceHashBasis": "normalized-captured-text",
+        "provider": "Sophia",
+        "courseCodes": [
+          "SOPH-0085",
+          "BUSI2020"
+        ]
+      },
+      "identitySourceIds": [
+        "sophia-soph-0085-current-offer",
+        "sophia-soph-0085-current-offer-syllabus"
+      ]
+    },
+    {
+      "requirementId": "busi-201",
+      "optionId": "liberty-wytheville-ite-215-busi-201",
+      "provider": "Wytheville Community College",
+      "providerCourseCode": "ITE 215",
+      "sourceCredits": 3,
+      "sourceCreditSystem": "semester",
+      "sourceUpper": false,
+      "collegeInstitutionCode": "005917",
+      "onlineSections": [
+        {
+          "id": "48448",
+          "startsOn": "2027-01-11"
+        },
+        {
+          "id": "36891",
+          "startsOn": "2027-05-24"
+        }
+      ],
+      "receivingCode": "BUSI 201",
+      "receivingCredits": 3,
+      "receivingCreditSystem": "semester",
+      "receivingUpper": false,
+      "offeringSource": {
+        "id": "wytheville-ite-215-online-offering-20261206",
+        "title": "Wytheville ITE 215 official virtual sections",
+        "kind": "provider",
+        "url": "https://courses.vccs.edu/colleges/wcc/courses/ITE215",
+        "roles": [
+          "provider-identity",
+          "offering"
+        ],
+        "checked": "2026-12-06",
+        "retrievedOn": "2026-12-06",
+        "capture": "content/source-captures/liberty-accounting-wytheville/b538e9db21cd0574.txt",
+        "captureSha256": "b538e9db21cd05748f762aeeab4255900051ae8f4368d282a99b09e85270d809",
+        "sourceContentHash": "sha256:b538e9db21cd05748f762aeeab4255900051ae8f4368d282a99b09e85270d809",
+        "sourceHashBasis": "normalized-captured-text",
+        "provider": "Wytheville Community College",
+        "courseCodes": [
+          "ITE 215"
+        ]
+      },
+      "awardSource": {
+        "id": "liberty-accounting-aa-005917-ite-215-spring-award-20261206",
+        "title": "Liberty transfer calculator: Wytheville ITE 215 to BUSI 201, spring 2027",
+        "kind": "university",
+        "url": "https://webapi.liberty.edu/transfer-credits/?institution=005917&term=202720&state=VA&subject=ITE215",
+        "roles": [
+          "receiving-school-transfer-map"
+        ],
+        "checked": "2026-12-06",
+        "retrievedOn": "2026-12-06",
+        "capture": "content/source-captures/liberty-accounting-wytheville/f5e2e1a7c3de32aa.txt",
+        "captureSha256": "f5e2e1a7c3de32aa343079dee4e98333535429305066a6f1eb59126aad39cad7",
+        "sourceContentHash": "sha256:f5e2e1a7c3de32aa343079dee4e98333535429305066a6f1eb59126aad39cad7",
+        "sourceHashBasis": "normalized-captured-text"
+      },
+      "alternateTermAwardSource": {
+        "id": "liberty-accounting-aa-005917-ite-215-summer-award-20261206",
+        "title": "Liberty transfer calculator: Wytheville ITE 215 to BUSI 201, summer 2027",
+        "kind": "university",
+        "url": "https://webapi.liberty.edu/transfer-credits/?institution=005917&term=202730&state=VA&subject=ITE215",
+        "roles": [
+          "receiving-school-transfer-map"
+        ],
+        "checked": "2026-12-06",
+        "retrievedOn": "2026-12-06",
+        "capture": "content/source-captures/liberty-accounting-wytheville/summer/f5e2e1a7c3de32aa.txt",
+        "captureSha256": "f5e2e1a7c3de32aa343079dee4e98333535429305066a6f1eb59126aad39cad7",
+        "sourceContentHash": "sha256:f5e2e1a7c3de32aa343079dee4e98333535429305066a6f1eb59126aad39cad7",
+        "sourceHashBasis": "normalized-captured-text"
+      },
+      "enrollmentSource": {
+        "id": "wytheville-transient-nondegree-enrollment-20261206",
+        "title": "Wytheville student classifications and visiting admission",
+        "kind": "provider",
+        "url": "https://www.wcc.vccs.edu/classification-students",
+        "roles": [
+          "enrollment"
+        ],
+        "checked": "2026-12-06",
+        "retrievedOn": "2026-12-06",
+        "capture": "content/source-captures/liberty-accounting-wytheville/1b876f0df60d1b4e.txt",
+        "captureSha256": "1b876f0df60d1b4e0c6b08a66618d868e489f492673873ba3b1286c060ca6a9a",
+        "sourceContentHash": "sha256:1b876f0df60d1b4e0c6b08a66618d868e489f492673873ba3b1286c060ca6a9a",
+        "sourceHashBasis": "normalized-captured-text",
+        "provider": "Wytheville Community College"
+      },
+      "conditions": [
+        "Before registering, submit Liberty’s Future Course Request to apply ITE 215 to this BUSI 201 requirement.",
+        "Ask Wytheville about eligibility to enroll for credit as a visiting or nondegree student, seat availability, registration, tuition, local prerequisites, meeting arrangements and exams.",
+        "Earn at least a C and send the official Wytheville transcript to Liberty. BUSI 201’s INFT course or placement-test requirements apply to the Liberty course option."
+      ]
+    }
+  ],
+  "plannedSelections": {
+    "engl-101": "studycom-sdcm-0057",
+    "coms-101": "studycom-sdcm-0055",
+    "math-121": "studycom-sdcm-0013",
+    "ethc-101": "studycom-sdcm-0161",
+    "cstu-101": "studycom-sdcm-0047",
+    "biol-101": "liberty-accounting-aa-univ104-biol-101",
+    "soci-200": "studycom-sdcm-0048",
+    "busi-230": "studycom-sdcm-0225",
+    "acct-211": "liberty-brightpoint-community-college-acc-211-acct-211",
+    "acct-212": "liberty-brightpoint-community-college-acc-212-acct-212",
+    "busi-301": "liberty-brightpoint-bus-240-busi-301",
+    "busi-330": "sophia-soph-0085",
+    "busi-201": "liberty-wytheville-ite-215-busi-201",
+    "univ-104": "university-univ-104",
+    "rlgn-104": "university-rlgn-104",
+    "bibl-104": "university-bibl-104",
+    "theo-104": "university-theo-104",
+    "acct-301": "university-acct-301",
+    "acct-302": "university-acct-302",
+    "acct-311": "university-acct-311"
+  }
+}

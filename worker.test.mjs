@@ -398,6 +398,7 @@ test('structurally complete draft templates cannot open as ready plans or invent
 test('Liberty associate degree links prefer the reviewed 63-credit scenarios to historical drafts',async t=>{
  const done=noNetwork(t),{call,sqlite}=fixture(t);
  const cases=[
+  ['https://catalog.liberty.edu/undergraduate/colleges-schools/business/accounting-major-aa/accounting-aa-online/','curriculum-liberty-accounting-aa-online-univ104',39],
   ['https://catalog.liberty.edu/undergraduate/colleges-schools/business/business-major-aa/business-aa-online/','curriculum-liberty-business-aa-online-univ104',39],
   ['https://catalog.liberty.edu/undergraduate/colleges-schools/helms-government/criminal-justice-major-aa/criminal-justice-aa-online/','curriculum-liberty-criminal-justice-aa-online-univ104',39],
   ['https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/apologetics-major-aa/apologetics-aa/','curriculum-liberty-apologetics-aa-online-univ104',32],

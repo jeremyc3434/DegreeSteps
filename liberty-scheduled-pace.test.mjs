@@ -11,6 +11,7 @@ const review=await read('./content/discovery/program-fit-reviews.json');
 const registry=await read('./dist/data/curriculum-registry.json');
 const publication=await read('./dist/data/publication-index.json');
 const libertyAssociates=new Set([
+ 'curriculum-liberty-accounting-aa-online-univ104',
  'curriculum-liberty-business-aa-online-univ104',
  'curriculum-liberty-criminal-justice-aa-online-univ104',
  'curriculum-liberty-apologetics-aa-online-univ104',

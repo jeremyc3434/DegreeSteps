@@ -33,6 +33,7 @@ test('six reviewed CLI awards preserve 37 legacy placements and remain exact in 
   let legacyPlacements=0;
   const newPlacements=[];
   const businessPlacements=[];
+  const accountingPlacements=[];
   for(const program of kit.programs){
     const model=doc.models.find(model=>model.id===program.modelId);
     assert(!list(model.defaultProviders).includes(review.provider),program.slug+' retains its provider defaults');
@@ -45,6 +46,7 @@ test('six reviewed CLI awards preserve 37 legacy placements and remain exact in 
       const placements=options.map(option=>({program:program.slug,requirement:requirement.id,receivingCode:requirement.code,option:option.id,credits:option.credits}));
       if(newCognatePrograms.includes(program.slug))newPlacements.push(...placements);
       else if(program.slug==='business-aa-online-univ104')businessPlacements.push(...placements);
+      else if(program.slug==='accounting-aa-online-univ104')accountingPlacements.push(...placements);
       else legacyPlacements+=options.length;
       const shortfall=shortfalls.get(model.id)?.target,reviewed=shortfall&&requirement.id===shortfall.requirementId;
       assert.deepEqual(requirement.options.slice(-(options.length+(reviewed?1:0))).map(option=>option.id),[...options.map(option=>option.id),...(reviewed?[shortfall.newOptionId]:[])],'historical alternatives retain their order; only the reviewed target appends a separate choice: '+program.slug+'/'+requirement.id);
@@ -60,6 +62,7 @@ test('six reviewed CLI awards preserve 37 legacy placements and remain exact in 
   assert.equal(legacyPlacements,37,'The original programs retain all 37 reviewed placements.');
   assert.deepEqual(newPlacements.sort((a,b)=>a.program.localeCompare(b.program)),newCognatePrograms.map(program=>({program,requirement:'theo-104',receivingCode:'THEO 104',option:'liberty-cli-the-101-to-theo-104',credits:4})).sort((a,b)=>a.program.localeCompare(b.program)));
   assert.deepEqual(businessPlacements,[{program:'business-aa-online-univ104',requirement:'theo-104',receivingCode:'THEO 104',option:'liberty-cli-the-101-to-theo-104',credits:4}]);
+  assert.deepEqual(accountingPlacements,[{program:'accounting-aa-online-univ104',requirement:'theo-104',receivingCode:'THEO 104',option:'liberty-cli-the-101-to-theo-104',credits:4}]);
   for(const row of rows){
     assert.equal(row.authored,true);
     assert.equal(row.status,'published');

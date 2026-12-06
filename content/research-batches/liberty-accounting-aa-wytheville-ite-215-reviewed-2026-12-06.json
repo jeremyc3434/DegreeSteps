@@ -1,0 +1,202 @@
+{
+  "version": 1,
+  "id": "liberty-accounting-aa-wytheville-ite-215-reviewed-2026-12-06",
+  "reviewedOn": "2026-12-06",
+  "scope": {
+    "receivingSchool": "Liberty University",
+    "sourceSchool": "Wytheville Community College",
+    "institutionCode": "005917",
+    "catalogYear": "2026-2027",
+    "level": "associate",
+    "modality": "online",
+    "program": "accounting-aa-online-univ104"
+  },
+  "receivingSources": [
+    {
+      "sourceId": "liberty-accounting-aa-005917-ite-215-spring-award-20261206",
+      "url": "https://webapi.liberty.edu/transfer-credits/?institution=005917&term=202720&state=VA&subject=ITE215",
+      "capture": "content/source-captures/liberty-accounting-wytheville/f5e2e1a7c3de32aa.txt",
+      "receipt": "content/source-captures/liberty-accounting-wytheville/f5e2e1a7c3de32aa.json",
+      "sha256": "f5e2e1a7c3de32aa343079dee4e98333535429305066a6f1eb59126aad39cad7",
+      "retrievedAt": "2026-12-06T20:00:28.038Z"
+    },
+    {
+      "sourceId": "liberty-accounting-aa-005917-ite-215-summer-award-20261206",
+      "url": "https://webapi.liberty.edu/transfer-credits/?institution=005917&term=202730&state=VA&subject=ITE215",
+      "capture": "content/source-captures/liberty-accounting-wytheville/summer/f5e2e1a7c3de32aa.txt",
+      "receipt": "content/source-captures/liberty-accounting-wytheville/summer/f5e2e1a7c3de32aa.json",
+      "sha256": "f5e2e1a7c3de32aa343079dee4e98333535429305066a6f1eb59126aad39cad7",
+      "retrievedAt": "2026-12-06T20:00:28.071Z"
+    },
+    {
+      "sourceId": "liberty-accounting-aa-005917-wytheville-selector-20261206",
+      "url": "https://webapi.liberty.edu/colleges/?state=VA",
+      "capture": "content/source-captures/liberty-accounting-wytheville/65ee73badc4d9aea.txt",
+      "receipt": "content/source-captures/liberty-accounting-wytheville/65ee73badc4d9aea.json",
+      "sha256": "65ee73badc4d9aea3f518898dcc5f0fcfe94cd113ca4f82e6a228de26b82828f",
+      "retrievedAt": "2026-12-06T20:00:27.953Z"
+    },
+    {
+      "sourceId": "liberty-accounting-aa-vccs-ite-215-guide-20261206",
+      "url": "https://www.liberty.edu/registrar/wp-content/uploads/sites/119/VCCS-Guide.pdf#pages=11",
+      "capture": "content/source-captures/liberty-accounting-wytheville/2a58e7fe9fdee286.txt",
+      "receipt": "content/source-captures/liberty-accounting-wytheville/2a58e7fe9fdee286.json",
+      "sha256": "2a58e7fe9fdee286bbf16a6684067e42c18f9d03bff684e8f5ff62c64d039329",
+      "retrievedAt": "2026-12-06T20:00:29.602Z",
+      "documentSha256": "6f1af8926b7df6b60e6fe1e6f0e89c9bf1427d37cfb01d07b7cbd414798a9139"
+    }
+  ],
+  "providerSources": [
+    {
+      "sourceId": "wytheville-ite-215-catalog-20261206",
+      "url": "https://www.wcc.vccs.edu/course/ite-215",
+      "capture": "content/source-captures/liberty-accounting-wytheville/13ae0ecd9d1f9993.txt",
+      "receipt": "content/source-captures/liberty-accounting-wytheville/13ae0ecd9d1f9993.json",
+      "sha256": "13ae0ecd9d1f9993c49db7afefd3506bc86b0d1f4e6484f3a1458d3ddc8b483a",
+      "retrievedAt": "2026-12-06T20:00:28.113Z"
+    },
+    {
+      "sourceId": "wytheville-ite-215-online-offering-20261206",
+      "url": "https://courses.vccs.edu/colleges/wcc/courses/ITE215",
+      "capture": "content/source-captures/liberty-accounting-wytheville/b538e9db21cd0574.txt",
+      "receipt": "content/source-captures/liberty-accounting-wytheville/b538e9db21cd0574.json",
+      "sha256": "b538e9db21cd05748f762aeeab4255900051ae8f4368d282a99b09e85270d809",
+      "retrievedAt": "2026-12-06T20:00:28.215Z"
+    },
+    {
+      "sourceId": "wytheville-transient-nondegree-enrollment-20261206",
+      "url": "https://www.wcc.vccs.edu/classification-students",
+      "capture": "content/source-captures/liberty-accounting-wytheville/1b876f0df60d1b4e.txt",
+      "receipt": "content/source-captures/liberty-accounting-wytheville/1b876f0df60d1b4e.json",
+      "sha256": "1b876f0df60d1b4e0c6b08a66618d868e489f492673873ba3b1286c060ca6a9a",
+      "retrievedAt": "2026-12-06T20:00:28.114Z"
+    },
+    {
+      "sourceId": "wytheville-course-registration-20261206",
+      "url": "https://www.wcc.vccs.edu/faqs",
+      "capture": "content/source-captures/liberty-accounting-wytheville/2596ec19c6559fef.txt",
+      "receipt": "content/source-captures/liberty-accounting-wytheville/2596ec19c6559fef.json",
+      "sha256": "2596ec19c6559fef4af5533288b9db37b306c77a7d909bfa76cc98c61dd1c118",
+      "retrievedAt": "2026-12-06T20:00:28.114Z"
+    },
+    {
+      "sourceId": "wytheville-tuition-20261206",
+      "url": "https://www.wcc.vccs.edu/tuition-fees",
+      "capture": "content/source-captures/liberty-accounting-wytheville/821baf92d06397a1.txt",
+      "receipt": "content/source-captures/liberty-accounting-wytheville/821baf92d06397a1.json",
+      "sha256": "821baf92d06397a17cd2e6468a25634b1d8efc27f4397a8c9ced55e53c789a94",
+      "retrievedAt": "2026-12-06T20:00:28.117Z"
+    },
+    {
+      "sourceId": "wytheville-ite-215-assessment-policy-20261206",
+      "url": "https://www.wcc.vccs.edu/online-programs",
+      "capture": "content/source-captures/liberty-accounting-wytheville/8c1c08a73343b0eb.txt",
+      "receipt": "content/source-captures/liberty-accounting-wytheville/8c1c08a73343b0eb.json",
+      "sha256": "8c1c08a73343b0eb509ff414600896015e9faeab2dfc9d2aa70b831badb4ca31",
+      "retrievedAt": "2026-12-06T20:00:28.117Z"
+    },
+    {
+      "sourceId": "wytheville-grading-20261206",
+      "url": "https://www.wcc.vccs.edu/grading-systemgrade-reports",
+      "capture": "content/source-captures/liberty-accounting-wytheville/47a2bf655d2d0da2.txt",
+      "receipt": "content/source-captures/liberty-accounting-wytheville/47a2bf655d2d0da2.json",
+      "sha256": "47a2bf655d2d0da261d4426f59bc36622845c0d0d0434fa32c52dbcb87ea063f",
+      "retrievedAt": "2026-12-06T20:01:24.452Z"
+    }
+  ],
+  "degreePlacement": {
+    "programName": "Accounting (A.A.) — Online",
+    "modelId": "curriculum-liberty-accounting-aa-online-univ104",
+    "requirementId": "busi-201",
+    "sourceId": "liberty-accounting-aa-63-degree-20261206",
+    "receivingCode": "BUSI 201",
+    "receivingTitle": "Intermediate Business Computer Applications",
+    "credits": 3,
+    "creditSystem": "semester",
+    "equivalencyId": "liberty-accounting-aa-005917-ite-215-to-busi-201-20261206",
+    "optionId": "liberty-wytheville-ite-215-busi-201"
+  },
+  "reviewedAward": {
+    "sourceCourse": "ITE 215",
+    "originalCredits": 3,
+    "originalCreditSystem": "semester",
+    "receivingCode": "BUSI 201",
+    "receivingCredits": 3,
+    "receivingCreditSystem": "semester",
+    "calculatorTerms": [
+      "202720",
+      "202730"
+    ],
+    "awardSourceIds": [
+      "liberty-accounting-aa-005917-ite-215-spring-award-20261206",
+      "liberty-accounting-aa-005917-ite-215-summer-award-20261206"
+    ],
+    "scopeNote": "The Virginia college selector identifies Wytheville as 005917. The calculator also returns the separate ITE 215L course row, which has a different Liberty award. The VCCS guide’s broader 3-or-4-credit row corroborates the course match. The exact college calculator rows establish the 3-credit amount."
+  },
+  "upcomingOnlineSections": [
+    {
+      "term": "Spring 2027",
+      "libertyCalculatorTerm": "202720",
+      "classNumber": "48448",
+      "section": "ITE 215-95",
+      "originalCredits": 3,
+      "startOn": "2027-01-11",
+      "mode": "ER",
+      "location": "Virtual Location"
+    },
+    {
+      "term": "Summer 2027",
+      "libertyCalculatorTerm": "202730",
+      "classNumber": "36891",
+      "section": "ITE 215-95",
+      "originalCredits": 3,
+      "startOn": "2027-05-24",
+      "mode": "ER",
+      "location": "Virtual Location"
+    }
+  ],
+  "enrollment": {
+    "sourceIds": [
+      "wytheville-ite-215-online-offering-20261206",
+      "wytheville-transient-nondegree-enrollment-20261206",
+      "wytheville-course-registration-20261206"
+    ],
+    "studentClassifications": [
+      "Transient",
+      "Non-degree transfer"
+    ],
+    "status": "credit-bearing-route-reviewed",
+    "conditions": "Normal admission and section enrollment apply. Verify current seats, registration and any section prerequisites before making a commitment."
+  },
+  "pricing": {
+    "sourceId": "wytheville-tuition-20261206",
+    "currency": "USD",
+    "ratesPerCredit": {
+      "virginiaResident": 179,
+      "outOfStateERate": 301.5,
+      "outOfStateStandard": 396.1
+    },
+    "threeCreditTotals": {
+      "virginiaResident": 537,
+      "outOfStateERate": 904.5,
+      "outOfStateStandard": 1188.3
+    },
+    "conditions": "Displayed tuition and mandatory fees are conditional on residency and e-rate classification. Confirm the current section bill and any course materials or off-campus assessment charges."
+  },
+  "assessment": {
+    "sourceIds": [
+      "wytheville-ite-215-online-offering-20261206",
+      "wytheville-ite-215-assessment-policy-20261206"
+    ],
+    "status": "course-specific-unverified",
+    "notes": "The schedule classifies both sections as WWW Online w/E-Rate at a virtual location and displays one-minute time entries. Wytheville states that mandatory meetings appear in section notes and that many courses require proctoring. Check section notes or ask Wytheville before assuming asynchronous instruction, assessment format, remote proctoring, or no campus attendance."
+  },
+  "transferConditions": {
+    "sourceIds": [
+      "liberty-history-online-academic-policy-2026-2027",
+      "wytheville-grading-20261206"
+    ],
+    "minimumTransferGrade": "C",
+    "notes": "Liberty’s online catalog generally accepts C-minus or higher. Wytheville publishes whole-letter A, B, C and D grades, so C is the applicable letter-grade threshold. Submit Liberty’s Future Course Request before enrolling. Liberty’s institutional BUSI 201 prerequisite is a separate registration rule."
+  }
+}

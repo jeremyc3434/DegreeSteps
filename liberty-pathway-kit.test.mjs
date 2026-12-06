@@ -67,6 +67,7 @@ test('the Liberty kit verifies, passes its guards and publishes its reviewed doc
     'content/curricula/liberty-criminal-justice-aa-univ104.json',
     'content/curricula/liberty-apologetics-aa-univ104.json',
     'content/curricula/liberty-religion-aa-univ104.json',
+    'content/curricula/liberty-accounting-aa-univ104.json',
     ...files.map(name=>'content/curricula/'+name+'.json'),
     ...cognateDocuments,
     'content/curricula/liberty-pathway-kit.json'
