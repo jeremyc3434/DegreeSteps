@@ -43,7 +43,7 @@ function validateExample(example, code) {
 }
 
 function renderExample(example) {
-  return `<article class="hs-course-example" id="${example.id}" aria-labelledby="${example.id}-title">
+  return `<article class="hs-course-example" id="${example.id}" data-guide-save-title="${escape(example.title)} · ${escape(example.college)}" aria-labelledby="${example.id}-title">
       <h3 id="${example.id}-title">${escape(example.title)}</h3>
       <p class="hs-course-example-college">${escape(example.college)}</p>
       <dl>${facts.map(([field, label]) => {

@@ -32,23 +32,29 @@
     }
   }
 
-  function updateTerms() {
+  function updateTerms(preferred) {
     const programs = states.get(stateSelect.value)?.querySelectorAll('[data-hs-application-program]') ?? [];
     const program = Array.from(programs).find(item => item.dataset.hsApplicationProgram === programSelect.value);
     const terms = Array.from(program?.querySelectorAll('[data-hs-application-term]') ?? [],
       item => new Option(item.querySelector('h4').textContent, item.dataset.hsApplicationTerm));
-    updateOptions(termSelect, terms, program?.dataset.defaultTerm);
+    const term = terms.some(option => option.value === preferred) ? preferred : program?.dataset.defaultTerm;
+    updateOptions(termSelect, terms, term);
   }
 
-  function updatePrograms() {
+  function updatePrograms(preferredProgram, preferredTerm) {
     const programs = Array.from(states.get(stateSelect.value)?.querySelectorAll('[data-hs-application-program]') ?? [],
       item => new Option(item.querySelector('h3').textContent, item.dataset.hsApplicationProgram));
-    updateOptions(programSelect, programs);
-    updateTerms();
+    updateOptions(programSelect, programs, preferredProgram);
+    updateTerms(programSelect.value === preferredProgram ? preferredTerm : undefined);
   }
 
+  const query = new URLSearchParams(window.location.search);
+  const queryState = query.get('state')?.toUpperCase();
+  const hasQueryState = states.has(queryState);
   const linkedState = Array.from(states.values()).find(section => '#' + section.id === window.location.hash);
-  if (linkedState) {
+  if (hasQueryState) {
+    stateSelect.value = queryState;
+  } else if (linkedState) {
     stateSelect.value = linkedState.dataset.hsApplicationState;
   } else {
     try {
@@ -68,9 +74,15 @@
     showSelection(true);
   });
   termSelect.addEventListener('change', () => showSelection(true));
-  updatePrograms();
+  if (hasQueryState) updatePrograms(query.get('program'), query.get('term'));
+  else updatePrograms();
   showSelection(false);
   document.getElementById('hs-application-nav').hidden = true;
   controls.hidden = false;
   for (const link of document.querySelectorAll('[data-hs-application-change]')) link.hidden = false;
+
+  const linkedTerm = document.getElementById(window.location.hash.slice(1));
+  if (hasQueryState && linkedTerm?.hasAttribute('data-hs-application-term') && !linkedTerm.closest('[hidden]')) {
+    window.requestAnimationFrame(() => linkedTerm.scrollIntoView({block: 'start'}));
+  }
 })();

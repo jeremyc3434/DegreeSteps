@@ -2617,6 +2617,39 @@ export const D1_SNAPSHOT_TABLES = Object.freeze([
     ]
   },
   {
+    "name": "portal_saved_items",
+    "columns": [
+      {
+        "name": "user_id",
+        "type": "text"
+      },
+      {
+        "name": "href",
+        "type": "text"
+      },
+      {
+        "name": "title",
+        "type": "text"
+      },
+      {
+        "name": "note",
+        "type": "text"
+      },
+      {
+        "name": "revision",
+        "type": "integer"
+      },
+      {
+        "name": "created_at",
+        "type": "integer"
+      },
+      {
+        "name": "updated_at",
+        "type": "integer"
+      }
+    ]
+  },
+  {
     "name": "school_inquiries",
     "columns": [
       {
@@ -3455,6 +3488,12 @@ export const D1_SNAPSHOT_SCHEMA = Object.freeze([
   },
   {
     "type": "index",
+    "name": "portal_saved_items_owner",
+    "tbl_name": "portal_saved_items",
+    "sql": "CREATE INDEX `portal_saved_items_owner` ON `portal_saved_items` (`user_id`,`updated_at`,`href`)"
+  },
+  {
+    "type": "index",
     "name": "school_inquiries_created",
     "tbl_name": "school_inquiries",
     "sql": "CREATE INDEX `school_inquiries_created` ON `school_inquiries` (`created_at`)"
@@ -3823,6 +3862,12 @@ export const D1_SNAPSHOT_SCHEMA = Object.freeze([
     "type": "index",
     "name": "sqlite_autoindex_portal_rate_limits_1",
     "tbl_name": "portal_rate_limits",
+    "sql": null
+  },
+  {
+    "type": "index",
+    "name": "sqlite_autoindex_portal_saved_items_1",
+    "tbl_name": "portal_saved_items",
     "sql": null
   },
   {
@@ -4322,6 +4367,12 @@ export const D1_SNAPSHOT_SCHEMA = Object.freeze([
     "name": "portal_rate_limits",
     "tbl_name": "portal_rate_limits",
     "sql": "CREATE TABLE `portal_rate_limits` (\n\t`user_id` text NOT NULL,\n\t`action` text NOT NULL,\n\t`window_start` integer NOT NULL,\n\t`count` integer NOT NULL,\n\tPRIMARY KEY(`user_id`, `action`),\n\tFOREIGN KEY (`user_id`) REFERENCES `portal_profiles`(`id`) ON UPDATE no action ON DELETE cascade,\n\tCONSTRAINT \"portal_rate_action\" CHECK(\"portal_rate_limits\".\"action\" IN ('save','profile','delete')),\n\tCONSTRAINT \"portal_rate_positive\" CHECK(\"portal_rate_limits\".\"count\" > 0)\n)"
+  },
+  {
+    "type": "table",
+    "name": "portal_saved_items",
+    "tbl_name": "portal_saved_items",
+    "sql": "CREATE TABLE `portal_saved_items` (\n\t`user_id` text NOT NULL,\n\t`href` text NOT NULL,\n\t`title` text NOT NULL,\n\t`note` text DEFAULT '' NOT NULL,\n\t`revision` integer DEFAULT 1 NOT NULL,\n\t`created_at` integer NOT NULL,\n\t`updated_at` integer NOT NULL,\n\tPRIMARY KEY(`user_id`, `href`),\n\tFOREIGN KEY (`user_id`) REFERENCES `portal_profiles`(`id`) ON UPDATE no action ON DELETE cascade,\n\tCONSTRAINT \"portal_saved_item_href\" CHECK(length(\"portal_saved_items\".\"href\") BETWEEN 1 AND 500 AND (\"portal_saved_items\".\"href\" GLOB '/high-school/*#?*' OR \"portal_saved_items\".\"href\" GLOB '/homeschool/*#?*') AND \"portal_saved_items\".\"href\" NOT GLOB '*[^A-Za-z0-9/?#=&_-]*'),\n\tCONSTRAINT \"portal_saved_item_title\" CHECK(length(trim(\"portal_saved_items\".\"title\")) BETWEEN 1 AND 180 AND instr(\"portal_saved_items\".\"title\",char(0))=0),\n\tCONSTRAINT \"portal_saved_item_note\" CHECK(length(\"portal_saved_items\".\"note\") <= 1500 AND instr(\"portal_saved_items\".\"note\",char(0))=0),\n\tCONSTRAINT \"portal_saved_item_revision\" CHECK(\"portal_saved_items\".\"revision\" BETWEEN 1 AND 2147483647),\n\tCONSTRAINT \"portal_saved_item_timestamps\" CHECK(\"portal_saved_items\".\"created_at\" >= 0 AND \"portal_saved_items\".\"updated_at\" >= 0)\n)"
   },
   {
     "type": "table",

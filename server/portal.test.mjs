@@ -59,6 +59,62 @@ test('all private reads and writes require authentication',async t=>{
   const{call}=fixture(t);
   for(const [path,method,body]of [['/profile','GET'],['/profile','PATCH',{alias:'Alex'}],['/plans','GET'],['/plans','POST',{title:'Mine',state:draft(),consent:true}],['/plans/known-id','GET'],['/plans/known-id','DELETE',{revision:1}]])assert.equal((await call(path,{method,body})).status,401);
 });
+test('saved guide notes work independently of plans and support private, revision-checked changes',async t=>{
+  const{call,DB}=fixture(t);
+  const path='/saved-items', href='/high-school/dual-enrollment/?credit=college-only#program-university-of-alabama-early-college';
+  const title='University of Alabama Early College', note='Check the English credit.\nBring the official transcript.';
+  const post=(body,user='alice')=>call(path,{method:'POST',user,body});
+  const remove=(revision,user='alice')=>call(path,{method:'DELETE',user,body:{href,revision}});
+  assert.equal((await call(path)).status,401);
+  assert.equal((await post({href,title,note},null)).status,401);
+  const saved=await post({href,title,note});
+  assert.equal(saved.status,200);
+  assert.equal(saved.headers.get('Cache-Control'),'private, no-store');
+  assert.equal(saved.body.item.note,note);
+  assert.equal(saved.body.item.revision,1);
+  assert.deepEqual((await post({href,title,note:'A stale save'})).body.item,saved.body.item);
+  assert.deepEqual((await call(path,{user:'bob'})).body.items,[]);
+  assert.equal((await post({href,title,revision:1},'bob')).status,404);
+  assert.equal((await remove(1,'bob')).status,404);
+  for(const method of ['GET','POST','DELETE']){
+    const body=method==='GET'?undefined:method==='POST'?{href,title,note}:{href,revision:1};
+    const mismatch=await call(path,{method,user:'bob',body,headers:{'X-Portal-Owner':'alice'}});
+    assert.equal(mismatch.status,409);
+    assert.equal(mismatch.body.code,'account_changed');
+  }
+  assert.deepEqual((await call(path,{user:'alice',headers:{'X-Portal-Owner':'alice'}})).body.items,[saved.body.item]);
+  assert.deepEqual((await call(path,{user:'bob'})).body.items,[]);
+  const edited=await post({href,title,note:'',revision:1});
+  assert.equal(edited.body.item.note,'');
+  assert.equal(edited.body.item.revision,2);
+  assert.equal((await post({href,title,note,revision:1})).body.code,'revision_conflict');
+  assert.equal((await remove(1)).body.code,'revision_conflict');
+  assert.deepEqual((await call(path,{user:'alice'})).body.items,[edited.body.item]);
+  assert.deepEqual((await remove(2)).body,{deleted:true});
+  await post({href,title});
+  assert.equal(DB.sqlite.prepare('SELECT count(*) AS n FROM portal_plans').get().n,0);
+  assert.equal((await call('/profile',{method:'DELETE',user:'alice',body:{confirmation:'DELETE MY PORTAL DATA'}})).status,200);
+  assert.equal(DB.sqlite.prepare('SELECT count(*) AS n FROM portal_saved_items').get().n,0);
+});
+test('saved items validate guide links, cross-origin writes and capacity without overwriting existing notes',async t=>{
+  const{call,DB}=fixture(t);
+  const path='/saved-items', href='/homeschool/#next-steps', title='Next steps';
+  const post=(body,headers)=>call(path,{method:'POST',user:'alice',body,headers});
+  for(const unsafe of ['https://example.invalid/high-school/dual-enrollment/#apply','//example.invalid/#apply','/high-school/../api/portal/#apply','/high-school/dual-enrollment/','/homeschool/#next\n','/high-school/dual-enrollment/?next=https://example.invalid/#apply']){
+    assert.equal((await post({href:unsafe,title})).status,400,unsafe);
+  }
+  assert.equal((await post({href,title:'a'.repeat(181)})).status,400);
+  assert.equal((await post({href,title,note:'a'.repeat(1501)})).status,400);
+  assert.equal((await post({href,title,note:'a'.repeat(35000)})).status,413);
+  assert.equal((await post({href,title,user_id:'bob'})).status,400);
+  assert.equal((await post({href,title},{Origin:'https://another.example'})).status,403);
+  const saved=await post({href,title,note:'Keep this note.'});
+  const insert=DB.sqlite.prepare('INSERT INTO portal_saved_items (user_id,href,title,note,revision,created_at,updated_at) VALUES (?,?,?,?,1,1,1)');
+  for(let index=0;index<99;index++)insert.run('alice',`/homeschool/#guide-${index}`,`Item ${index}`,'');
+  assert.equal((await post({href:'/homeschool/#new',title})).body.code,'saved_item_limit');
+  assert.deepEqual((await post({href,title})).body.item,saved.body.item);
+  assert.equal((await call(path,{user:'alice'})).body.items.length,100);
+});
 test('writes enforce origin, fetch context, custom header and JSON without changing saved plans',async t=>{
   const{call,DB}=fixture(t);await call('/session',{user:'alice'});
   const body={title:'Mine',state:draft(),consent:true};
