@@ -34,6 +34,14 @@ test('every listed match is an official published receiving-school equivalency w
  const macro=courses.find(c=>c.provider==='Sophia'&&c.code==='SOPH-0012');
  const row=macro.matches.find(m=>m.routeId==='wgu-catalog-ecceaa488637ac83'&&m.receivingCode==='D089');
  assert.ok(row);assert.match(row.evidenceUrl,/^https:\/\/marketing-api-gateway\.wgu\.edu\//);
+ // ACE establishes original credits; the separate Liberty guide establishes
+ // the receiving award even when ACE appears first in the option's sources.
+ const geography=courses.find(c=>c.provider==='Study.com'&&c.code==='SDCM-0037');
+ assert(geography);assert.equal(geography.sourceCredits,3);
+ const receiving=geography.matches.find(m=>m.receivingCode==='GEOG 200');
+ assert(receiving);assert.equal(receiving.credits,3);
+ assert.equal(receiving.evidenceUrl,'https://www.liberty.edu/online/wp-content/uploads/Study.com-Course-Equivalency-Guide.pdf');
+ assert.match(renderTransferCourse(geography),/href="https:\/\/www\.liberty\.edu\/online\/wp-content\/uploads\/Study\.com-Course-Equivalency-Guide\.pdf"/);
 });
 
 test('pages, paths and generated files agree, and allocation slots are not repeated',async()=>{

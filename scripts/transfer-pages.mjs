@@ -53,7 +53,11 @@ export async function loadTransferCourses(dist,{publicPlans=[]}={}){
       if(!option.provider||option.provider==='University'||!option.code||!officialEvidence(option,sources))continue;
       const key=option.provider+'|'+option.code;
       if(!courses.has(key))courses.set(key,{provider:option.provider,code:option.code,title:option.title,url:https(option.url),sourceCredits:option.sourceCredits,sourceCreditSystem:option.sourceCreditSystem,matches:[]});
-      const course=courses.get(key),evidence=list(option.sourceIds).map(id=>sources.get(id)).find(source=>https(source?.url));
+      // The table describes a receiving-school award. Prefer its exact mapping
+      // proof over the provider/ACE identity sources that can precede it.
+      const cited=list(option.sourceIds).map(id=>sources.get(id));
+      const evidence=[...list(option.mappingEvidence?.sourceIds).map(id=>sources.get(id)),...cited.filter(source=>source&&schoolGuide(source)),...cited].find(source=>https(source?.url));
+      const course=courses.get(key);
       const match={school:model.school,program:model.title,routeId,planHref,canOpen,tier:info.tier,receivingCode:req.code||option.receivingCode||'',receivingTitle:baseTitle(req.title||option.receivingTitle||''),credits:option.credits,creditSystem:option.creditSystem||model.creditSystem,evidenceUrl:evidence?https(evidence.url):'',evidenceTitle:evidence?.title||'',condition:list(option.conditions)[0]||''};
       // One row per plan and requirement: alternative placements of the same course stay separate requirements.
       if(!course.matches.some(m=>m.routeId===routeId&&m.receivingCode===match.receivingCode&&m.receivingTitle===match.receivingTitle))course.matches.push(match);
