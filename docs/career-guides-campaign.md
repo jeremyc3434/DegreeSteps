@@ -42,9 +42,53 @@ Would you rather write for customers, explain how a product works, or help an or
 
 If you’re considering ministry, start with the role and the organization you want to serve. Ask what coursework, supervised experience, or denomination-specific credentials it expects. For nonprofit work, try building a volunteer project you can describe and measure. [See religion and ministry careers](https://degreesteps.com/careers/faith/)
 
-### Accelerated professional pathways
+### Professional pathways collection
 
-An online bachelor’s can be one step toward becoming a lawyer, nurse, or teacher. Start with the next program and work backward. Check which courses and labs it accepts, what must happen in person, and where you intend to get licensed. [Compare the routes into law, nursing, and teaching](https://degreesteps.com/careers/professional-pathways/)
+Planning for a licensed career? Start with the credential you want and work backward. Compare examples in law, teaching, healthcare, accounting, and architecture. See which questions to ask about online courses, in-person training, and the rules where you plan to work. [Compare professional pathways](https://degreesteps.com/careers/professional-pathways/)
+
+### Law
+
+If you’re planning for law school, put your undergraduate options and target JD on the same calendar. Some schools offer a two-year JD after a bachelor’s. A combined bachelor’s and JD route can have different entry rules. Ask when you need to apply and check the bar admission rules where you intend to practice. [Compare law school routes](https://degreesteps.com/careers/professional-pathways/law/)
+
+### Nursing
+
+Thinking about nursing after a degree in another field? Before enrolling in anatomy or microbiology, send the accelerated BSN program the course and lab details. Ask what it will accept and where you’ll complete clinical training. [Plan a second-degree route into nursing](https://degreesteps.com/careers/professional-pathways/nursing/)
+
+### Teaching
+
+Have a bachelor’s and want to teach? Pick the state, grade, and subject first. Then compare a master’s program that leads to initial licensure with a state-approved alternative route. Ask which path fits your work schedule and where you’ll practice in a classroom. [Compare routes into teaching](https://degreesteps.com/careers/professional-pathways/teaching/)
+
+### Physician assistant
+
+Before you choose a pre-PA major, make a list of the PA programs you’d actually apply to. Ask each which science labs it accepts, how it counts patient-care experience, and where clinical rotations take place. [Build your undergraduate plan for PA school](https://degreesteps.com/careers/professional-pathways/physician-assistant/)
+
+### Physical therapy
+
+If you’re aiming for physical therapy, check the Doctor of Physical Therapy program’s prerequisite list before you register for science courses. Ask how it handles online labs, what observation it expects, and where you’ll complete clinical education. [See the route into physical therapy](https://degreesteps.com/careers/professional-pathways/physical-therapy/)
+
+### Occupational therapy
+
+Compare graduate occupational therapy programs by the kind of work you want to do and the setting you want to learn in. Ask when fieldwork begins, who arranges it, and how far you might need to travel. [Compare occupational therapy routes](https://degreesteps.com/careers/professional-pathways/occupational-therapy/)
+
+### Social work
+
+Thinking about a Master of Social Work? Ask your target school whether your bachelor’s qualifies for advanced standing and where you’ll complete field education. If you want to provide clinical services, check the supervision and licensing steps in your state. [Plan your route into social work](https://degreesteps.com/careers/professional-pathways/social-work/)
+
+### Mental health counseling
+
+If you want to become a licensed mental health counselor, start with your state board’s education rules. Then ask graduate programs which placements they arrange and how they help you prepare for supervised practice after graduation. [See the route into mental health counseling](https://degreesteps.com/careers/professional-pathways/mental-health-counseling/)
+
+### Speech-language pathology
+
+Already have a degree in another subject and want to become a speech-language pathologist? Ask your target master’s program which courses you need before applying and whether it offers a way to complete them. Add clinical placement and state licensure to your timeline. [Plan your route into speech-language pathology](https://degreesteps.com/careers/professional-pathways/speech-language-pathology/)
+
+### CPA
+
+Before paying for extra accounting credits, open the rules for the jurisdiction where you plan to become a CPA. Check which courses count, when you can sit for the exam, and what education and experience you’ll need for the license. [Compare education options for CPA licensure](https://degreesteps.com/careers/professional-pathways/cpa/)
+
+### Architecture
+
+Planning to become an architect? Ask each school whether the degree you’re considering is an accredited professional program and how studio and portfolio work fit into the schedule. Then check how the degree fits the experience and exam requirements in your jurisdiction. [Compare licensure routes into architecture](https://degreesteps.com/careers/professional-pathways/architecture/)
 
 ## Three-email series
 
@@ -96,7 +140,7 @@ Use the online and campus advice in your DegreeSteps career guide to make a shor
 
 **Subject**
 
-Planning to become a lawyer, nurse, or teacher?
+Know the license you want? Plan backward from it
 
 **Preview text**
 
@@ -106,13 +150,105 @@ See where an online bachelor’s can fit and what to check before paying for pre
 
 Pick one professional program you’d consider and check its requirements before choosing your undergraduate courses.
 
-If you want to practice law, compare accelerated JD options and check the bar admission rules where you hope to practice. If you want to switch into nursing, ask an accelerated program which science labs it accepts and where you’ll do clinical training. If you want to teach, check which programs your state approves for the grade and subject you want.
+Put prerequisites, application dates, any required in-person training, and the license application on one calendar. If a school advertises a shorter program, ask which of those steps the advertised timeline includes.
 
-The DegreeSteps guide gives you program examples and questions to ask before committing.
+Open the guide for your profession for school examples and questions to ask before committing.
 
 **Button**
 
 [Compare accelerated professional routes](https://degreesteps.com/careers/professional-pathways/)
+
+## Emails for readers who already know their profession
+
+### Law
+
+**Subject**
+
+Put your bachelor’s and law school on one timeline
+
+**Preview text**
+
+Compare a two-year JD after college with a combined degree route.
+
+**Body**
+
+Pick two law schools you’d consider and write down the earliest term you could enter each one. For a two-year JD, check when your bachelor’s must be complete and how the year is scheduled. If you’re considering a combined program, confirm which undergraduate institutions participate and when their students apply. Ask the bar authority where you plan to practice what it requires from your JD.
+
+**Button**
+
+[Compare law school routes](https://degreesteps.com/careers/professional-pathways/law/)
+
+### Nursing
+
+**Subject**
+
+Check those science labs before you pay for nursing prerequisites
+
+**Preview text**
+
+Build a second-degree timeline that includes prerequisites and clinical training.
+
+**Body**
+
+If you already have a bachelor’s and want to become a registered nurse, start with a second-degree nursing program you could attend. Send its admissions office the science course numbers and lab descriptions you’re considering. Ask what it will accept, when the prerequisites are due, and which locations and shifts you should plan for during clinicals.
+
+**Button**
+
+[Plan a second-degree route into nursing](https://degreesteps.com/careers/professional-pathways/nursing/)
+
+### Teaching
+
+**Subject**
+
+Which route gets you into the classroom?
+
+**Preview text**
+
+Compare initial licensure and alternative certification for your grade and subject.
+
+**Body**
+
+Start with the state, grade, and subject you want to teach. Check its approved programs, then ask each program how you’ll get supervised classroom experience. If you already hold a bachelor’s, look at an initial-licensure master’s and any alternative routes that fit your state and schedule.
+
+**Button**
+
+[Compare routes into teaching](https://degreesteps.com/careers/professional-pathways/teaching/)
+
+### Social work
+
+**Subject**
+
+Could advanced standing shorten your MSW?
+
+**Preview text**
+
+Check your bachelor’s, field education, and plans for clinical licensure.
+
+**Body**
+
+If you’re planning a Master of Social Work, ask schools whether your bachelor’s makes you eligible for advanced standing. Compare when field education starts, who helps you find a placement, and how many hours you can set aside each week. If your goal is clinical practice, add your state’s post-degree steps to the calendar.
+
+**Button**
+
+[Plan your route into social work](https://degreesteps.com/careers/professional-pathways/social-work/)
+
+### CPA
+
+**Subject**
+
+Will your accounting courses count toward CPA licensure?
+
+**Preview text**
+
+Check your jurisdiction’s current education rules before taking extra courses.
+
+**Body**
+
+Pull up your transcript and the requirements for the jurisdiction where you plan to become a CPA. Check which courses it accepts, when you can take the exam, and which education and work experience it requires to issue a license. Bring the list of courses you still need to the school before you enroll.
+
+**Button**
+
+[Compare education options for CPA licensure](https://degreesteps.com/careers/professional-pathways/cpa/)
 
 ## Source for wages and projections
 

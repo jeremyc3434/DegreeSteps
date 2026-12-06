@@ -1,7 +1,7 @@
 /** Static public-site QA. Run the build first; this test never edits generated pages. */
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {readFile, stat} from 'node:fs/promises';
+import {readFile, readdir, stat} from 'node:fs/promises';
 import {resolve, dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import vm from 'node:vm';
@@ -200,24 +200,37 @@ test('editorial pages contain substantial readable guidance, sources, related re
   }
 });
 
-test('the career library makes each degree subject and the professional pathways crawlable', async () => {
+test('the career library links every degree subject and keeps each profession on its own indexable page', async () => {
   const {subjects} = JSON.parse(await readFile(resolve(dist,'data/plan-library-index.json'),'utf8'));
   const pageAt = path => pages.find(({url}) => url.pathname === path)?.html;
   const hub = pageAt('/careers/');
-  assert(hub, 'The career hub belongs in the sitemap');
+  const pathwayIndex = '/careers/professional-pathways/';
+  const professionalHub = pageAt(pathwayIndex);
+  assert(hub && professionalHub && hub.includes('href="' + pathwayIndex + '"'), 'Both hubs are crawlable');
   for (const entry of ['/', '/resources/', '/degree-plans/']) {
     assert(pageAt(entry).includes('href="/careers/"'), entry + ' links to the career hub');
   }
-  for (const id of [...Object.keys(subjects), 'professional-pathways']) {
+  for (const id of Object.keys(subjects)) {
     const path = '/careers/' + id + '/';
     const html = pageAt(path);
     assert(html && hub.includes('href="' + path + '"'), path + ' is linked and indexable');
     assert.match(html, /id="sources"/);
     assert.match(html, /article-comparison--stacked/);
-    if (id !== 'professional-pathways') {
-      assert.match(html, /May 2025/);
-      assert.match(html, /2025–35/);
-      assert.match(html, /bls\.gov\/emp\/tables\/occupational-projections-and-characteristics\.htm/);
-    }
+    assert.match(html, /May 2025/);
+    assert.match(html, /2025–35/);
+    assert(html.includes('bls.gov/emp/tables/occupational-projections-and-characteristics.htm'));
+  }
+  const files = await readdir(resolve(root,'content/careers/pathways'));
+  const professions = files.filter(file => file.endsWith('.json')).map(file => file.slice(0,-5));
+  for (const id of ['law','nursing','teaching','architecture','cpa','social-work','mental-health-counseling',
+    'occupational-therapy','physical-therapy','physician-assistant','speech-language-pathology']) {
+    assert(professions.includes(id), id + ' has a standalone guide');
+  }
+  for (const id of professions) {
+    const path = pathwayIndex + id + '/';
+    const html = pageAt(path);
+    assert(html && professionalHub.includes('href="' + path + '"'), path + ' is linked and indexable');
+    assert.match(html, /id="sources"/);
+    assert(html.includes('href="' + pathwayIndex + '"'), path + ' links back to the pathway index');
   }
 });

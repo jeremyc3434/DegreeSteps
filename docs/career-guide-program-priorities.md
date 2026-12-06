@@ -22,3 +22,21 @@ Plan counts match subject tags in the generated plan library against publication
 - Look at both volume and conversion. Compare click-throughs to a matching plan per guide session, then examine requested degree titles, schools, formats and states. Use the same observation window and allow low-traffic pages to accumulate evidence before interpreting conversion rates.
 - Check completions and online availability by CIP and award level in IPEDS, then compare earnings and debt for the specific school and field using College Scorecard where data is published. IPEDS describes participation and supply. Scorecard outcomes describe covered cohorts and may be suppressed for small groups. [IPEDS Completions data](https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx?gotoReportId=7&surveyNumber=3&year=-1) · [College Scorecard field-of-study methodology](https://collegescorecard.ed.gov/assets/FieldOfStudyDataDocumentation.pdf)
 - For the leading idea, select the exact school, award, catalog year and format. Check requirements, format restrictions, local placements, residency and transfer rules before estimating time or costs. A licensure bridge also needs receiving-program and destination-state confirmation.
+
+## Professional pathway opportunities
+
+| Candidate to test | What a first DegreeSteps plan would cover | What to confirm before building |
+| --- | --- | --- |
+| State-specific CPA preparation | A bachelor’s course map with accounting and business credits shown against one state’s education rules. | Whether each proposed course counts, which education and experience option a student can use, and when that option took effect. |
+| Second-degree nursing | A prerequisite checklist and course plan for applicants who already hold a bachelor’s. | Whether the receiving school accepts each online course and lab, which cohorts require local attendance, and which state permits initial licensure. |
+| Clinical social work | An accredited social work bachelor’s option that can qualify a graduate to apply for an advanced-standing MSW. | The MSW’s BSW accreditation, grades, recency and placement requirements, followed by state-specific clinical supervision rules. |
+| Subject-specific teacher preparation | One route from an existing bachelor’s to an approved teacher preparation program in a chosen state and subject. | The subject competency, placement availability, test requirements and hiring conditions for the intended route. |
+| Physical therapy | A DPT prerequisite and observation planner tied to one receiving program. | Exact science course and lab rules, rolling or annual admissions, and clinical travel. |
+| Occupational therapy | An OT bridge guide that compares an early-entry undergraduate route with a post-bachelor’s option. | Which campus requirements and fieldwork apply to the exact entry-level degree and cohort. |
+| Physician assistant | An undergraduate science and patient-care log for one PA admissions target. | How patient-care hours qualify and what the current program accreditation and admissions terms allow. |
+| Speech-language pathology | A leveling checklist for students switching from another undergraduate subject. | What must be completed before matriculation, local placement access and applicable certification requirements for the graduation date. |
+| Law | An undergraduate comparison built around target JD admissions and one verified agreement if the student wants an early-entry route. | Undergraduate partnership eligibility and how the exact JD meets the destination jurisdiction’s rules. |
+| Mental health counseling | A comparison of initial-licensure counseling programs for a specific state. | The program’s approved coursework, practicum and internship, followed by the state’s postdegree supervision rules. |
+| Architecture | A portfolio and transfer checklist for a preprofessional degree into an accredited professional degree. | Program-level accreditation, advanced standing, studio format and which exam or work milestones can overlap. |
+
+Treat pathway guide visits, clicks through to relevant degree fields and requests for a specific school or state as separate indicators. A person seeking a first undergraduate program has a different planning decision from a person comparing professional schools after graduation.
