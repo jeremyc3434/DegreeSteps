@@ -35,6 +35,7 @@ const sourceModelIds=fs.readdirSync(path.join(__dirname,'content/curricula'),{wi
 }).sort();
 const standaloneModelIds=Catalog.modelFiles.map(file=>JSON.parse(fs.readFileSync(path.join(root,file),'utf8')).id).sort();
 const reviewedNov27Cohort=require('./test-support/fixtures/degree-expansion/nov27-complete-degree-cohort.json');
+const reviewedDec06Cohort=require('./test-support/fixtures/degree-expansion/dec06-reviewed-growth.json');
 const legacyAPUAssociateIds=[
  'curriculum-apus-associate-of-arts-in-business-administration',
  'curriculum-apus-associate-of-arts-in-criminal-justice',
@@ -90,6 +91,12 @@ test('all active source and standalone curricula load once per file and preserve
   assert.equal(reviewedNov27Cohort.cases.length,14);
   assert.equal(new Set(reviewedNov27Cohort.cases.map(item=>item.modelId)).size,14);
   for(const item of reviewedNov27Cohort.cases)researchedReady.set(item.modelId,{external:item.outside,institutional:item.total-item.outside});
+  const reviewedDec06ByModel=new Map(reviewedDec06Cohort.programs.map(item=>[item.modelId,item]));
+  const publishedBaselines=require('./dist/data/baseline-index.json').baselines;
+  for(const item of reviewedDec06Cohort.programs){
+    assert(!researchedReady.has(item.modelId),item.modelId+' has only one reviewed starting baseline');
+    researchedReady.set(item.modelId,{external:item.transferCredits,institutional:item.totalCredits-item.transferCredits});
+  }
   const wguBounded=require('./content/pathway-kits/wgu/reviews/current-ledger-residency-2026-11-26.json'),wguMBA=require('./content/pathway-kits/wgu/reviews/mba-family-2026-11-26.json');
   const addedWGU=[...wguBounded.programs.map(program=>program.modelId),'curriculum-wgu-catalog-b2a8a37d4fbedabd','curriculum-wgu-catalog-b83ee97289a0732a','curriculum-wgu-catalog-c4a7efe739d67a5c'];
   assert.equal(addedWGU.length,8);assert.equal(wguMBA.programs.length,3);
@@ -113,9 +120,19 @@ test('all active source and standalone curricula load once per file and preserve
   assert.equal(catalog.curriculumRegistry.modelCount,sourceModelIds.length+standaloneModelIds.length);
   assert.deepEqual(models.map(model=>model.id).sort(),[...sourceModelIds,...standaloneModelIds].sort());
   for (const entry of index.models) {
-    const route = pick(catalog, entry.id);
+    const reviewed=reviewedDec06ByModel.get(entry.id);
+    const route = reviewed?catalog.pathways.find(item=>item.id===reviewed.pathwayId&&item.modelId===entry.id):pick(catalog, entry.id);
     assert(route, entry.id);
-    const state = seed(catalog, route), before = JSON.stringify(state);
+    const state = seed(catalog, route);
+    let publishedBaseline;
+    if(reviewed){
+      publishedBaseline=publishedBaselines[[entry.id,route.id,'online'].join('|')];
+      assert(publishedBaseline?.qualityReady&&publishedBaseline.researchStatus==='research-ready',entry.id);
+      assert.equal(quality.programs.find(program=>program.modelId===entry.id)?.publication.ready,true,entry.id);
+      state.scenarios[entry.id]={providers:[...new Set(publishedBaseline.rows.map(row=>row.provider).filter(provider=>provider&&provider!=='University'))],
+        allowConditional:false,optionSelections:Object.fromEntries(publishedBaseline.rows.map(row=>[row.requirementId,row.optionId]))};
+    }
+    const before = JSON.stringify(state);
     const draft = Journey.buildDraft(state, catalog, models);
     assert(draft.plan, entry.id);
     assert.equal(draft.program.id, entry.id);
@@ -146,6 +163,8 @@ test('all active source and standalone curricula load once per file and preserve
       assert.equal(draft.plan.coverage.conditionalExternalCredits,0,entry.id);
       assert.equal(draft.plan.totals.external,researchedReady.get(entry.id).external,entry.id);
       assert.equal(draft.plan.totals.institutional,researchedReady.get(entry.id).institutional,entry.id);
+      if(publishedBaseline)assert.deepEqual(draft.plan.rows.map(row=>[row.requirementId,row.option?.id??null,row.credits]),
+        publishedBaseline.rows.map(row=>[row.requirementId,row.optionId,row.credits]),entry.id+' retains the reviewed starting choices');
       const balancePolicy=Planner.creditBalancePolicy(draft.program);
       const inactiveBalance=row=>balancePolicy?.balanceRequirementIds.includes(row.requirementId)&&row.credits===0&&row.option===null;
       assert(draft.plan.rows.every(row=>inactiveBalance(row)||(!row.selectionRequired&&row.option?.evidence==='published')),entry.id);

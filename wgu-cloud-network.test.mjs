@@ -20,7 +20,7 @@ test('each cloud track has independently scoped active metadata, exact maps and 
 });
 
 test('four complete self-paced cloud plans pass publication quality with exact CU caps and one use per original source',async()=>{
-  const kit=await loadKit('content/pathway-kits/wgu'),verified=await verifyKit(kit,{asOf:'2026-12-05'});assert.deepEqual(verified.errors,[]);
+  const kit=await loadKit('content/pathway-kits/wgu'),verified=await verifyKit(kit,{asOf:'2026-12-06'});assert.deepEqual(verified.errors,[]);
   const {doc}=compileKit(kit);await runGuards(kit,doc);
   const qualities=[];
   for(const program of PROGRAMS){

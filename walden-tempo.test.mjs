@@ -37,15 +37,30 @@ for(const p of PLANS)test(`${p.route}: real quarter credits, handbook transfer b
   assert.ok(m.pricing.notes.some(n=>/student’s own scenario/.test(n)),'the number of subscription periods is a scenario, not a predicted pace');
 });
 
-test('every Tempo plan stay at the confirmation tier with an estimate and no accepted course',async()=>{
+test('Tempo accelerated plans publish an all-Walden schedule when their named courses fit once each',async()=>{
   const plans=(await json('dist/data/plan-library-index.json')).plans;
+  const quality=(await json('dist/data/pathway-quality-report.json')).programs;
+  const reviewed=new Set(['bs-criminal-justice-tempo','bs-early-childhood-studies-tempo','bs-public-health-tempo']);
   for(const p of PLANS){
     const plan=plans[p.route];assert.ok(plan,p.route);
-    assert.equal(plan.tier,'confirmation');assert.equal(plan.published,false);assert.equal(plan.buildable,true);
+    const ready=reviewed.has(p.route.replace('walden-university-',''));
+    assert.equal(plan.tier,ready?'reviewed':'confirmation');assert.equal(plan.published,ready);
+    if(!ready)assert.equal(plan.buildable,true);
     assert.equal(plan.start.total,p.credits);assert.ok(plan.start.outside<=135);
     assert.equal(plan.fit.tuitionLabel,`$${p.rate.toLocaleString('en-US')} per 3 months`);
     assert.ok(plan.estimate.min>0&&plan.estimate.max>=plan.estimate.min);
     assert.ok(!/accepted/i.test(JSON.stringify(plan.questions)));
+    if(ready){
+      const report=quality.find(item=>item.modelId===p.id);
+      const {publishedOnlyCandidate,conditionalCandidate}=report.baselineSelection;
+      assert.equal(report.acceleration.mechanism,'self-paced');
+      assert.equal(report.baselineSelection.selected,'published-only-baseline');
+      assert.ok(conditionalCandidate.transferCredits>0);
+      assert.equal(plan.start.outside,0);
+      assert.equal(publishedOnlyCandidate.universityCredits,p.credits);
+      assert.ok(publishedOnlyCandidate.rows.every(row=>row.code&&row.provider==='University'));
+      assert.equal(new Set(publishedOnlyCandidate.rows.map(row=>row.code)).size,publishedOnlyCandidate.rows.length);
+    }
   }
 });
 

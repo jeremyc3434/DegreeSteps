@@ -98,6 +98,30 @@
     }
   ],
   "modelFields": {
+    "paceSourceUrl": "https://uagcmedia.static.arizona.edu/Catalog/2026-2027_UAGC_Academic_Catalog.pdf#pages=52,64,92&columns=2",
+    "paceSourceIds": [
+      "uagc-catalog-2026-27-tuition-fees"
+    ],
+    "paceCheckedOn": "2026-12-01",
+    "pacePolicy": {
+      "status": "reviewed-schedule",
+      "selfPaced": false,
+      "scheduleBasis": "fixed-course-dates",
+      "sourceIds": [
+        "uagc-catalog-2026-27-tuition-fees"
+      ],
+      "quotes": [
+        {
+          "sourceId": "uagc-catalog-2026-27-tuition-fees",
+          "text": "At no time may a student attend more than two University of\nArizona Global Campus courses concurrently in a non-term\nformat, except for Practicum**."
+        },
+        {
+          "sourceId": "uagc-catalog-2026-27-tuition-fees",
+          "text": "Determining Military TA Earned for Undergraduate 5-week\nCourses"
+        }
+      ],
+      "checkedOn": "2026-12-01"
+    },
     "catalogYear": "2026–2027",
     "catalogIdentity": {
       "kind": "reviewed-current-catalog",
@@ -273,7 +297,7 @@
         "sourceId": "uagc-catalog-2026-27"
       },
       {
-        "id": "major",
+        "id": "business-major",
         "title": "Major Course Requirements",
         "parentId": "major",
         "requirementIds": [
@@ -291,8 +315,7 @@
           "mgt-302",
           "bus-357",
           "mgt-435",
-          "bus-401",
-          "bus-402"
+          "bus-401"
         ],
         "sourceId": "uagc-catalog-2026-27"
       },
@@ -304,6 +327,15 @@
           "electives"
         ],
         "sourceId": "uagc-catalog-2026-27"
+      },
+      {
+        "id": "business-capstone",
+        "title": "Business Administration capstone",
+        "parentId": "capstone",
+        "requirementIds": [
+          "bus-402"
+        ],
+        "sourceId": "uagc-catalog-2026-27-courses"
       }
     ],
     "rulesNotes": [
@@ -334,7 +366,64 @@
         "checkedOn": "2026-12-01",
         "message": "UAGC’s catalog sets one combined limit: “A maximum of 90 credits of combined traditional and credit for prior learning credits” toward a bachelor’s degree. No separate limit for ACE-recommended credit is published for this degree, so the plan applies the 90-credit combined limit."
       }
-    ]
+    ],
+    "reviewedBaselineChoices": {
+      "version": 1,
+      "reviewId": "uagc-ba-business-administration-reviewed-baseline-2026-12-06",
+      "preferForPublication": true,
+      "modelId": "curriculum-uagc-ba-business-administration",
+      "format": "Online",
+      "creditSystem": "semester",
+      "totalCredits": 120,
+      "catalogYear": "2026–2027",
+      "checkedOn": "2026-12-06",
+      "sourceIds": [
+        "uagc-catalog-2026-27",
+        "uagc-catalog-2026-27-courses"
+      ],
+      "optionSelections": {
+        "gen-103": "university-gen-103",
+        "eng-121": "sophia-soph-0015-eng-121",
+        "eng-122": "sophia-soph-0030-eng-122",
+        "quantitative-reasoning": "sophia-soph-0001-quantitative-reasoning",
+        "artist-humanist": "sophia-soph-0006-artist-humanist",
+        "natural-scientist": "sophia-soph-0002-natural-scientist",
+        "critical-thinking": "sophia-soph-0048-critical-thinking",
+        "pol-202": "sophia-soph-0071-pol-202",
+        "mgt-330": "sophia-soph-0054-mgt-330",
+        "bus-303": "sophia-soph-0089-bus-303",
+        "eco-203": "sophia-soph-0012-eco-203",
+        "eco-204": "sophia-soph-0011-eco-204",
+        "inf-220": "sophia-soph-0023-inf-220",
+        "acc-201": "sophia-soph-0010-acc-201",
+        "acc-202": "sophia-soph-0079-acc-202",
+        "bus-340": "sophia-soph-0034-bus-340",
+        "bus-330": "sophia-soph-0085-bus-330",
+        "bus-311": "sophia-soph-0032-bus-311",
+        "bus-308": "sophia-soph-0091-bus-308",
+        "mgt-302": "sophia-soph-0086-mgt-302",
+        "bus-357": "university-bus-357",
+        "mgt-435": "university-mgt-435",
+        "bus-401": "university-bus-401",
+        "bus-402": "university-bus-402",
+        "electives-1": "sophia-soph-0083-electives",
+        "electives-2": "sophia-soph-0092-electives",
+        "electives-3": "sophia-soph-0096-electives",
+        "electives-4": "sophia-soph-0013-electives",
+        "electives-5": "sophia-soph-0024-electives",
+        "electives-6": "sophia-soph-0044-electives",
+        "electives-7": "sophia-soph-0047-electives",
+        "electives-8": "sophia-soph-0051-electives",
+        "electives-9": "sophia-soph-0058-electives",
+        "electives-10": "sophia-soph-0063-electives",
+        "electives-11": "sophia-soph-0078-electives",
+        "electives-12": "university-crj-201",
+        "electives-13": "university-him-105",
+        "electives-14": "university-his-205",
+        "electives-15": "university-pol-201",
+        "electives-16": "university-bus-250"
+      }
+    }
   },
   "requirements": [
     {

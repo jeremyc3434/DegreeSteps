@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 1,
+  "sources": [
+    {
+      "id": "umgc-undergraduate-admission-proof-20261206",
+      "title": "UMGC undergraduate regular admission criteria",
+      "url": "https://www.umgc.edu/admission/requirements/undergraduate",
+      "checkedOn": "2026-12-06",
+      "kind": "university",
+      "capture": "content/source-captures/umgc-scheduled-2026-12-06/ef1433b1387809f4.txt",
+      "quote": "Graduation from a state-approved or regionally accredited high school Passing scores on a state high school equivalency exam, such as the GED",
+      "sha256": "ef1433b1387809f4d70715be5335ff40a67407b2f73bc9127d80dd7003ff82ec"
+    },
+    {
+      "id": "umgc-undergraduate-online-deadlines-proof-20261206",
+      "title": "UMGC online course delivery and assignment due dates",
+      "url": "https://www.umgc.edu/experience/learning/online",
+      "checkedOn": "2026-12-06",
+      "kind": "university",
+      "capture": "content/source-captures/umgc-scheduled-2026-12-06/7c9cf9eeaf7641b0.txt",
+      "quote": "Most courses have weekly or biweekly due dates for assignments",
+      "sha256": "7c9cf9eeaf7641b06c2e33321102d55aa2550e95db81840da6d51140b9bdcd59"
+    },
+    {
+      "id": "umgc-wrtg394-assessment-proof-20261206",
+      "title": "UMGC WRTG 394 course description",
+      "url": "https://www.umgc.edu/online-degrees/course-information.wrtg394",
+      "checkedOn": "2026-12-06",
+      "kind": "university",
+      "capture": "content/source-captures/umgc-study-2026-12-06/3b2211ab252f1bed.txt",
+      "quote": "Prerequisite: WRTG 112. A comprehensive, project-based study of applied business writing.",
+      "sha256": "3b2211ab252f1bed40ed2fd6505eee3b5e5003dc147fd3745f8d99c0ad1fbfc8"
+    },
+    {
+      "id": "umgc-finance-pace111b-degree-proof-20261206",
+      "title": "UMGC 2026–2027 Bachelor of Science in Finance catalog and general education requirements",
+      "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=34-36,73-75&columns=2",
+      "capture": "content/source-captures/ff0e23def83fd43a.txt",
+      "checkedOn": "2026-12-06",
+      "kind": "university",
+      "quote": "Must be taken within the first 6 credits.",
+      "sha256": "ff0e23def83fd43ae72557dfb83abff81c59d460d4348a2b84a2ce5646d96e4d"
+    },
+    {
+      "id": "umgc-business-administration-and-management-pace111b-degree-proof-20261206",
+      "title": "UMGC 2026–2027 Bachelor of Science in Business Administration and Management catalog and general education requirements",
+      "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=34-36,46-48&columns=2",
+      "capture": "content/source-captures/a2480744430ce1fb.txt",
+      "checkedOn": "2026-12-06",
+      "kind": "university",
+      "quote": "Must be taken within the first 6 credits.",
+      "sha256": "a2480744430ce1fbb62e8acdee2a5984af87e95af49e8ad6c8623f8e7c165dd2"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "umgc-finance-program-requirements-20261206",
+      "modelIds": [
+        "curriculum-umgc-bachelor-of-science-in-finance"
+      ],
+      "catalogYear": "2026-2027",
+      "modality": "online",
+      "programBindings": [
+        {
+          "modelId": "curriculum-umgc-bachelor-of-science-in-finance",
+          "degreeUrl": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=34-36,73-75&columns=2"
+        }
+      ],
+      "facts": [
+        {
+          "id": "umgc-regular-undergraduate-admission",
+          "kind": "admission",
+          "scope": "school-policy",
+          "label": "Regular undergraduate admission",
+          "detail": "A qualifying high school diploma or a passing state equivalency exam such as the GED can satisfy UMGC’s regular undergraduate admission criteria. UMGC publishes additional routes for other applicants.",
+          "sourceIds": [
+            "umgc-undergraduate-admission-proof-20261206"
+          ]
+        },
+        {
+          "id": "umgc-online-assignment-due-dates",
+          "kind": "attendance",
+          "scope": "school-policy",
+          "label": "Online assignment due dates",
+          "detail": "Most UMGC online courses have weekly or biweekly assignment due dates. The published online format allows students to log in at times that suit them.",
+          "sourceIds": [
+            "umgc-undergraduate-online-deadlines-proof-20261206"
+          ]
+        },
+        {
+          "id": "umgc-wrtg394-applied-writing-projects",
+          "kind": "assessment",
+          "scope": "course",
+          "label": "Applied business writing projects",
+          "detail": "UMGC’s WRTG 394 Advanced Business Writing is project-based and requires WRTG 112 before registration.",
+          "courseCodes": [
+            "WRTG 394"
+          ],
+          "sourceIds": [
+            "umgc-wrtg394-assessment-proof-20261206"
+          ]
+        },
+        {
+          "id": "umgc-pace111b-early-course-sequence",
+          "kind": "attendance",
+          "scope": "course",
+          "label": "Take career exploration early",
+          "detail": "The catalog places the professional exploration course within the first six credits. This plan uses PACE 111B, Program and Career Exploration in Business.",
+          "courseCodes": [
+            "PACE 111B"
+          ],
+          "sourceIds": [
+            "umgc-finance-pace111b-degree-proof-20261206"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "umgc-business-administration-and-management-program-requirements-20261206",
+      "modelIds": [
+        "curriculum-umgc-bachelor-of-science-in-business-administration-and-management"
+      ],
+      "catalogYear": "2026-2027",
+      "modality": "online",
+      "programBindings": [
+        {
+          "modelId": "curriculum-umgc-bachelor-of-science-in-business-administration-and-management",
+          "degreeUrl": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=34-36,46-48&columns=2"
+        }
+      ],
+      "facts": [
+        {
+          "id": "umgc-regular-undergraduate-admission",
+          "kind": "admission",
+          "scope": "school-policy",
+          "label": "Regular undergraduate admission",
+          "detail": "A qualifying high school diploma or a passing state equivalency exam such as the GED can satisfy UMGC’s regular undergraduate admission criteria. UMGC publishes additional routes for other applicants.",
+          "sourceIds": [
+            "umgc-undergraduate-admission-proof-20261206"
+          ]
+        },
+        {
+          "id": "umgc-online-assignment-due-dates",
+          "kind": "attendance",
+          "scope": "school-policy",
+          "label": "Online assignment due dates",
+          "detail": "Most UMGC online courses have weekly or biweekly assignment due dates. The published online format allows students to log in at times that suit them.",
+          "sourceIds": [
+            "umgc-undergraduate-online-deadlines-proof-20261206"
+          ]
+        },
+        {
+          "id": "umgc-wrtg394-applied-writing-projects",
+          "kind": "assessment",
+          "scope": "course",
+          "label": "Applied business writing projects",
+          "detail": "UMGC’s WRTG 394 Advanced Business Writing is project-based and requires WRTG 112 before registration.",
+          "courseCodes": [
+            "WRTG 394"
+          ],
+          "sourceIds": [
+            "umgc-wrtg394-assessment-proof-20261206"
+          ]
+        },
+        {
+          "id": "umgc-pace111b-early-course-sequence",
+          "kind": "attendance",
+          "scope": "course",
+          "label": "Take career exploration early",
+          "detail": "The catalog places the professional exploration course within the first six credits. This plan uses PACE 111B, Program and Career Exploration in Business.",
+          "courseCodes": [
+            "PACE 111B"
+          ],
+          "sourceIds": [
+            "umgc-business-administration-and-management-pace111b-degree-proof-20261206"
+          ]
+        }
+      ]
+    }
+  ]
+}

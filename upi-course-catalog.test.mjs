@@ -6,17 +6,38 @@ import {upiCourseReview,validateUPICourseReview,validateUPICaptures,applyUPICour
 const require=createRequire(import.meta.url),Library=require('./dist/course-library-engine.js');
 const existing=JSON.parse(await readFile(new URL('./dist/data/course-catalog.json',import.meta.url),'utf8'));
 const clone=value=>JSON.parse(JSON.stringify(value));
+const finance204Code='NCC-CS 00396';
 
 test('reviewed UPI catalog has independently captured current source quantities and offerings',async()=>{
   await validateUPICaptures();
-  assert(upiCourseReview.courses.length>=20,'The first useful batch should cover the complete reviewed active ACE catalog rather than a single example.');
+  assert.equal(upiCourseReview.courses.length,22,'Retain the complete reviewed ACE batch.');
   const original=clone(existing),result=applyUPICourseCatalog(original),rows=result.courses.filter(course=>course.provider==='UPI Study');
-  assert.equal(rows.length,upiCourseReview.courses.length);
+  const reviewed=rows.filter(course=>course.identityReviewId===upiCourseReview.id);
+  assert.deepEqual(reviewed.map(course=>course.mappingCode).sort(),upiCourseReview.courses.map(course=>course.aceId).sort());
+  assert.deepEqual(rows.filter(course=>course.identityReviewId!==upiCourseReview.id).map(course=>course.mappingCode),[finance204Code]);
   assert.deepEqual(result.courses.filter(course=>course.provider!=='UPI Study'),existing.courses.filter(course=>course.provider!=='UPI Study'),'Other provider course facts and dates stay untouched.');
   assert.deepEqual(original,existing,'The source catalog is not mutated.');
   assert.equal(result.checkedAt,existing.checkedAt,'A UPI review does not refresh other catalog source dates.');
   assert.deepEqual(applyUPICourseCatalog(result),result,'Repeated builds retain stable source listing IDs and facts.');
-  assert(rows.every(course=>course.mappingStatus==='source-listing'&&course.mappedCourseIds.length===0&&course.schoolAcceptance==='not-established-by-course-listing'));
+  assert(reviewed.every(course=>course.mappingStatus==='source-listing'&&course.mappedCourseIds.length===0&&course.schoolAcceptance==='not-established-by-course-listing'));
+});
+
+test('Finance 204 stays a separate plan-course identity without a standalone price',()=>{
+  const result=applyUPICourseCatalog(existing);
+  const row=result.courses.find(course=>course.provider==='UPI Study'&&course.mappingCode===finance204Code);
+  assert.ok(row);
+  assert.equal(row.title,'Financial Management');
+  assert.equal(row.url,'https://www.upistudy.com/courses/financial-management');
+  assert.deepEqual(row.codeAliases,['FIN 204']);
+  assert.equal(row.credits,3);
+  assert.equal(row.creditSystem,'semester');
+  assert.equal(row.creditBasis,'plan-course-identity');
+  assert.deepEqual(row.mappedCourseIds,[]);
+  assert.ok(row.planIdentitySourceIds.includes('snhu-nccrs-finance-204-recommendation-2026-12-06'));
+  assert.ok(row.planIdentitySourceIds.includes('snhu-upi-finance-204-offering-2026-12-06'));
+  assert.equal(row.price,null);
+  assert.equal(row.priceEvidence??null,null);
+  assert.doesNotMatch(row.priceNote,/\$250/);
 });
 
 test('a one-credit ACE recommendation is not turned into a three-credit course',()=>{
@@ -75,9 +96,10 @@ test('independently established receiving associations survive a source catalog 
 });
 
 test('course details show only an exact reviewed standalone price and distinguish membership and fees',async()=>{
-  const result=applyUPICourseCatalog(existing),rows=result.courses.filter(course=>course.provider==='UPI Study');
-  assert(rows.length>0&&rows.every(course=>course.price===250&&course.priceEvidence.amount===250&&course.priceEvidence.code===course.mappingCode));
+  const result=applyUPICourseCatalog(existing),rows=result.courses.filter(course=>course.provider==='UPI Study'&&course.identityReviewId===upiCourseReview.id);
+  assert.equal(rows.length,22);
   for(const row of rows){
+    assert.equal(row.price,250);assert.equal(row.priceEvidence.amount,250);assert.equal(row.priceEvidence.code,row.mappingCode);
     assert.match(row.priceNote,/\$250 standalone course purchase/);assert.match(row.priceNote,/Eligible memberships may cost less/);assert.match(row.priceNote,/transcript fees and taxes are separate/);
     assert.equal(row.priceEvidence.includesMembership,false);assert.equal(row.priceEvidence.includesTranscript,false);assert.equal(row.priceEvidence.includesTaxes,false);
   }

@@ -140,12 +140,20 @@ const stored=page=>page.evaluate(key=>localStorage.getItem(key),KEY);
     assert.match(await page.locator('#start-quiz-card').innerText(),/confirm licensure with the school/);
   });
 
-  await test('partial course prices remain clearly incomplete on the card, which offers a request until the plan is published',async()=>{
+  await test('reviewed Excelsior cards open the builder and disclose incomplete course prices',async()=>{
     const {page,errors}=await open(390,'start.html?q=Excelsior');
     await page.locator('#start-step-degree:not([hidden])').waitFor({timeout:30000});
-    const cards=page.locator('.start-card');assert.equal(await cards.count(),3);
-    // These Excelsior plans still need school confirmation: they show their known charges and offer a request, not a build.
-    for(const card of await cards.all()){assert.match(await card.innerText(),/Known charges so far/);assert.match(await card.innerText(),/StraighterLine prices not included/);assert.doesNotMatch(await card.innerText(),/Est\. cost/);assert.equal(await card.getByRole('link',{name:'Build this plan'}).count(),0);assert.match(await card.getByRole('link',{name:'Request this plan'}).getAttribute('href'),/^request-plan\.html\?/);}
+    const cards=page.locator('.start-card[data-plan^="excelsior-"]');assert.equal(await cards.count(),4);
+    for(const card of await cards.all()){
+      assert.match(await card.innerText(),/Known charges so far/i);
+      assert.match(await card.innerText(),/StraighterLine prices not included/);
+      assert.doesNotMatch(await card.innerText(),/Est\. cost/i);
+      const route=await card.getAttribute('data-plan');
+      const href=await card.getByRole('link',{name:'Build this plan'}).getAttribute('href');
+      const target=new URL(href,BASE);
+      assert.equal(target.searchParams.get('step'),'credits');
+      assert.equal(target.searchParams.get('plan'),route);
+    }
     assert.equal(await overflow(page),0);assert.deepEqual(errors,[]);
   });
 

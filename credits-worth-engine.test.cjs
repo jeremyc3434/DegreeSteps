@@ -4,12 +4,14 @@ const Worth=require('./dist/credits-worth-engine.js'),Catalog=require('./dist/pr
 const index=require('./dist/data/plan-library-index.json'),baselines=require('./dist/data/baseline-index.json'),rates=require('./dist/data/plan-estimate-rates.json'),registry=require('./dist/data/curriculum-registry.json');
 const fetcher=async file=>{const target=path.join(__dirname,'dist',file);return{ok:fs.existsSync(target),json:async()=>JSON.parse(fs.readFileSync(target,'utf8'))};};
 const PLANS=['liberty-criminal-justice-online','wgu-catalog-689e417cff765fc9','excelsior-bs-psychology'];
+const confirmationPlan='apus-bachelor-of-arts-in-psychology';
 let fixture;
 async function load(){
  if(fixture)return fixture;
  const catalog=await Catalog.load(require('./dist/data/pathways.json'),{fetcher});
- const models=await Catalog.loadModels(PLANS.map(id=>index.plans[id].modelId),{fetcher,includeLegacy:false});
- const plans=Object.fromEntries(PLANS.map(id=>{const entry=index.plans[id];return[id,{route:catalog.pathways.find(route=>route.id===id),model:models.find(model=>model.id===entry.modelId),baseline:Object.values(baselines.baselines).find(item=>item.pathwayId===id&&item.modelId===entry.modelId),indexEntry:entry}];}));
+ const requested=[...PLANS,confirmationPlan];
+ const models=await Catalog.loadModels(requested.map(id=>index.plans[id].modelId),{fetcher,includeLegacy:false});
+ const plans=Object.fromEntries(requested.map(id=>{const entry=index.plans[id];return[id,{route:catalog.pathways.find(route=>route.id===id),model:models.find(model=>model.id===entry.modelId),baseline:Object.values(baselines.baselines).find(item=>item.pathwayId===id&&item.modelId===entry.modelId),indexEntry:entry}];}));
  return fixture={catalog,models,plans};
 }
 const earned=(id,o)=>({id,status:'earned',completedOn:'2025-06-01',creditSystem:'semester',credits:3,evaluations:[],...o});
@@ -115,10 +117,10 @@ test('ranking: most covered by default, fewest left, lowest known estimate with 
 
 test('evaluateAll loads only canonical publication-ready plans and retains direct access to explicit research scenarios',async()=>{
  await load();
- const subset={...index,plans:Object.fromEntries(PLANS.map(id=>[id,index.plans[id]]))},calls=[],progress=[];
+ const subset={...index,plans:Object.fromEntries([...PLANS,confirmationPlan].map(id=>[id,index.plans[id]]))},calls=[],progress=[];
  const results=await Worth.evaluateAll({index:subset,catalog:fixture.catalog,baselines,registry,rates,learning:[english]},{loadModels:async ids=>{calls.push(ids);return fixture.models.filter(model=>ids.includes(model.id));},onResult:(result,done,total)=>progress.push([done,total])});
- assert.equal(results.length,2);assert.deepEqual(results.map(result=>result.routeId).sort(),PLANS.slice(0,2).sort());assert.deepEqual(progress.map(p=>p[1]),[2,2]);assert.deepEqual(progress.map(p=>p[0]).sort(),[1,2]);
- assert.equal(calls.flat().length,2);assert.equal(evaluate('excelsior-bs-psychology',[english]).status,'ok','An explicitly requested existing research scenario remains available without becoming a default public recommendation');
+ assert.equal(results.length,3);assert.deepEqual(results.map(result=>result.routeId).sort(),[...PLANS].sort());assert.deepEqual(progress.map(p=>p[1]),[3,3,3]);assert.deepEqual(progress.map(p=>p[0]).sort(),[1,2,3]);
+ assert.equal(calls.flat().length,3);assert.equal(evaluate(confirmationPlan,[english]).status,'ok','An explicitly requested existing research scenario remains available without becoming a default public recommendation');
  assert(results.every(result=>result.filled===3));
  const failing=await Worth.evaluateAll({index:subset,catalog:fixture.catalog,baselines,registry,rates,learning:[english]},{loadModels:async()=>{throw Error('offline');}});
  assert(failing.every(result=>result.status==='unavailable'),'a file that cannot load marks its plans unavailable rather than zero');

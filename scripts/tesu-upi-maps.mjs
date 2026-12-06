@@ -187,7 +187,13 @@ export async function writeTESUUPIKit({identityReview=upiCourseReview,review=upi
   const kitDir=resolve(base,'content/pathway-kits/tesu'),read=async name=>JSON.parse(await readFile(resolve(kitDir,name),'utf8'));
   const write=async (file,value)=>{const text=JSON.stringify(value,null,2)+'\n';if(check)assert.equal(await readFile(file,'utf8'),text,file+' requires the reviewed UPI supplement.');else await writeFile(file,text);};
   const schoolInput=await read('school.json'),result=materializeTESUUPIKit({school:schoolInput,equivalencies:await read('equivalencies.json'),programs:await Promise.all(schoolInput.programOrder.map(slug=>read('programs/'+slug+'.json'))),identityReview,review}),{provider,school,equivalencies,programs}=result;
-  await write(resolve(base,'content/pathway-kits/providers/upi-study.json'),provider);
+  const providerPath=resolve(base,'content/pathway-kits/providers/upi-study.json');
+  const existingProvider=JSON.parse(await readFile(providerPath,'utf8'));
+  // This review owns only its captured UPI identities. Keep source identities
+  // supplied by other receiving-school reviews in the shared provider kit.
+  provider.sources=replaceOwned(existingProvider.sources,provider.sources,new Set(provider.sources.map(source=>source.id)),source=>source.id);
+  provider.courses=replaceOwned(existingProvider.courses,provider.courses,new Set(provider.courses.map(course=>course.code)),course=>course.code);
+  await write(providerPath,provider);
   for(const {program}of programs)await write(resolve(kitDir,'programs/'+program.slug+'.json'),program);
   await write(resolve(kitDir,'school.json'),school);await write(resolve(kitDir,'equivalencies.json'),equivalencies);
   return {providerCourses:provider.courses.length,supportedReceivingCandidates:result.supportedReceivingCandidates,placements:programs.map(({program,options})=>({modelId:program.modelId,options})),check};

@@ -7,7 +7,7 @@ import {loadKit,kitsRoot,root} from './scripts/pathway-factory/lib.mjs';
 import {compileKit,serializePublished} from './scripts/pathway-factory/compile.mjs';
 import {verifyKit} from './scripts/pathway-factory/verify.mjs';
 
-const asOf='2026-12-03',SLUGS=['bs-business-administration','ba-psychology','bs-information-technologies','bs-healthcare-administration','bs-criminal-justice'];
+const asOf='2026-12-06',SLUGS=['bs-business-administration','ba-psychology','bs-information-technologies','bs-healthcare-administration','bs-criminal-justice'];
 const kit=await loadKit(join(kitsRoot,'snhu'));
 const {doc}=compileKit(kit);
 const models=SLUGS.map(slug=>doc.models.find(m=>m.id===`curriculum-snhu-${slug}`));

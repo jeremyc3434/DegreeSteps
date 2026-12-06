@@ -73,7 +73,7 @@ test('family source authoring is reproducible, leaves earlier requirement identi
   assert.deepEqual(legacy.requirements.map(row=>row.id),['mba-managing-organizations-and-leading-people','mba-managing-human-capital','mba-management-communication','mba-marketing','mba-accounting-for-decision-makers','mba-ethical-leadership','mba-financial-management','mba-data-driven-decision-making','mba-operations-management','mba-global-economics-for-managers','mba-mba-capstone']);
   const authored=authorMBAProgram(evidence.programs[0],evidence,{legacy});assert.deepEqual(authored.requirements.map(row=>row.id),legacy.requirements.map(row=>row.id));
   assert.deepEqual(await buildMBAFamily({check:true}),{programs:MBA_PROGRAMS.map(program=>({modelId:program.modelId,catalog:program.catalog,totalCredits:program.total,requirements:11,universityCredits:program.total,institutionMinCredits:program.total*.5+4})),receivingAwardsCreated:0,check:true});
-  const result=await verifyKit(kit,{asOf:'2026-12-05'});assert.deepEqual(result.errors,[]);
+  const result=await verifyKit(kit,{asOf:'2026-12-06'});assert.deepEqual(result.errors,[]);
 });
 
 test('existing discovery routes are referenced by MBA course models without publishing duplicate variants',async()=>{

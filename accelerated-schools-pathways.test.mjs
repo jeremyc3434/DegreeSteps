@@ -48,7 +48,8 @@ test('school landing pages for the new schools carry sourced facts and plan link
     const ids=new Set(page.sources.map(s=>s.id));
     for(const f of [...page.facts,...page.pros,...page.cons])for(const id of f.sourceIds)assert.ok(ids.has(id),name+' '+id);
     for(const s of page.sources)assert.ok(Date.parse(asOf)-Date.parse(s.checkedOn)<=90*864e5,name+' '+s.id+' is fresh');
-    for(const item of page.programs.items)assert.equal(lib[item.online]?.tier,'confirmation',item.online);
+    const expectedTier=name==='excelsior'?'reviewed':'confirmation';
+    for(const item of page.programs.items)assert.equal(lib[item.online]?.tier,expectedTier,item.online);
     if(page.campusPhoto){
       const p=page.campusPhoto,c=p.credit||{};
       assert.ok(p.src&&p.alt&&p.width&&p.height&&c.author&&c.license&&c.sourceUrl&&c.licenseUrl,name+' photo credit');

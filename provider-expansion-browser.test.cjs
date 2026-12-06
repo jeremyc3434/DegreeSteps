@@ -51,7 +51,8 @@ async function test(name,run){const started=Date.now();try{await run();results.p
 
 (async()=>{try{
  await fs.mkdir(OUT,{recursive:true});browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',args:['--no-sandbox','--disable-dev-shm-usage']});
- const upi=require('./dist/data/course-catalog.json').courses.filter(course=>course.provider==='UPI Study');assert.equal(upi.length,22,'Final build indexes all22 reviewed original courses');
+ const upi=require('./dist/data/course-catalog.json').courses.filter(course=>course.provider==='UPI Study');assert.equal(upi.length,23,'The catalog indexes 22 established UPI identities and Financial Management');
+ assert(upi.some(course=>course.mappingCode==='NCC-CS 00396'&&course.credits===3));
  const env=upi.find(course=>[course.code,course.mappingCode,course.aceId].includes('UPIS-0025'));assert(env);assert.equal(env.credits,1);assert(env.courseVersion!=null);
  const tesu=model('curriculum-tesu-bsba-accounting'),tesuRow=tesu.requirements.find(row=>row.options.some(option=>option.provider==='UPI Study'&&option.evidence==='conditional'&&option.url));assert(tesuRow,'Reviewed TESU model has a real conditional UPI alternative');
  const tesuOption=tesuRow.options.find(option=>option.provider==='UPI Study'&&option.evidence==='conditional'&&option.url);
@@ -59,15 +60,15 @@ async function test(name,run){const started=Date.now();try{await run();results.p
  for(const width of[390,1440]){
   await test('UPI course discovery original quantity and save '+width,async()=>{
    const page=await open('courses.html?provider=upi-study',width);
-   await page.waitForFunction(()=>document.querySelector('#courses-results-count')?.textContent.includes('22'));
+   await page.waitForFunction(()=>document.querySelector('#courses-results-count')?.textContent.includes('23'));
    assert.equal(await page.locator('#course-provider').inputValue(),'UPI Study');await page.selectOption('#course-kind','course');
-   assert.equal(await page.locator('#courses-results article.course-row').count(),22);assert.match(await page.locator('#courses-results-count').innerText(),/22 of 22/);
+   assert.equal(await page.locator('#courses-results article.course-row').count(),23);assert.match(await page.locator('#courses-results-count').innerText(),/23 of 23/);
    const card=page.locator('[data-course-id="'+env.id+'"]');assert.equal(await card.locator('.course-row-kind').innerText(),'Course');
    await card.locator('[data-course-details]').click();const dialog=page.locator('#course-details-dialog');await dialog.waitFor();assert.match(await dialog.innerText(),/1 semester credits/);assert.match(await dialog.innerText(),/\bproctored\b/i);
    const href=await dialog.locator('a').filter({hasText:'Open official course page'}).getAttribute('href');assert.equal(new URL(href).hostname,'www.upistudy.com');assert.match(new URL(href).pathname,/^\/courses\/[^/]+/);
    await fits(page,'UPI library');await dialog.locator('[data-course-save]').click();await page.waitForFunction(key=>JSON.parse(localStorage.getItem(key)||'{}').learning?.length===1,KEY);
    const saved=(await read(page)).learning[0];assert.equal(saved.provider,'UPI Study');assert.equal(saved.code,'UPIS-0025');assert.equal(saved.credits,1);assert.equal(saved.creditSystem,'semester');assert.equal(saved.courseVersion,env.courseVersion);assert.equal(saved.status,'saved');assert(!(saved.evaluations||[]).some(item=>item.status==='confirmed'));
-   await page.keyboard.press('Escape');await page.reload({waitUntil:'domcontentloaded'});await page.waitForFunction(()=>document.querySelector('#courses-results-count')?.textContent.includes('22'));assert.equal(await page.locator('#courses-results article.course-row').count(),22);assert.deepEqual((await read(page)).learning,[saved]);await shot(page,'upi-library-'+width);
+   await page.keyboard.press('Escape');await page.reload({waitUntil:'domcontentloaded'});await page.waitForFunction(()=>document.querySelector('#courses-results-count')?.textContent.includes('23'));assert.equal(await page.locator('#courses-results article.course-row').count(),23);assert.deepEqual((await read(page)).learning,[saved]);await shot(page,'upi-library-'+width);
   });
   await test('private TESU UPI choice stays conditional priced and preference-preserving '+width,async()=>{
    const providers=['UPI Study','Study.com','Sophia'],initial=seed(tesu,{providers,allowConditional:true,selections:{[tesuRow.id]:tesuOption.id}}),page=await open('plan.html',width,initial);await ready(page);

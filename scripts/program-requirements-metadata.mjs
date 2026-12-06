@@ -12,7 +12,12 @@ const https=value=>{try{const url=new URL(value);return url.protocol==='https:'&
 const date=value=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(text(value)))return false;try{return new Date(value+'T00:00:00Z').toISOString().slice(0,10)===value;}catch{return false;}};
 const unique=values=>new Set(values).size===values.length;
 const assert=(condition,message)=>{if(!condition)throw Error(message);};
-const validEdition=value=>{const raw=edition(value),range=/^(20\d{2})(?:-(20\d{2}))?$/.exec(raw);return Boolean(range?(!range[2]||Number(range[2])===Number(range[1])+1):/^20\d{2}(?:0[1-9]|1[0-2])$/.test(raw));};
+const monthEdition=/^(?:January|February|March|April|May|June|July|August|September|October|November|December) 20\d{2}$/;
+const validEdition=value=>{
+  const raw=edition(value),range=/^(20\d{2})(?:-(20\d{2}))?$/.exec(raw);
+  if(range)return !range[2]||Number(range[2])===Number(range[1])+1;
+  return /^20\d{2}(?:0[1-9]|1[0-2])$/.test(raw)||monthEdition.test(raw);
+};
 
 function currentCatalogProof(review,sources){
   const identity=review?.catalogIdentity,source=sources.get(identity?.sourceId);
@@ -79,6 +84,11 @@ export function assembleProgramRequirements(model,packets=[]){
 }
 
 export async function loadProgramRequirementReviews(root=resolve(import.meta.dirname,'..')){
-  const names=['liberty-program-requirements.json','wgu-program-requirements.json','umpi-program-requirements.json','tesu-program-requirements.json','phoenix-program-requirements.json','apu-program-requirements.json','walden-program-requirements.json'];
+  const names=[
+    'liberty-program-requirements.json','wgu-program-requirements.json','umpi-program-requirements.json',
+    'tesu-program-requirements.json','phoenix-program-requirements.json','apu-program-requirements.json','walden-program-requirements.json',
+    'dec06-business-program-requirements.json','dec06-snhu-program-requirements.json',
+    'dec06-umgc-program-requirements.json','dec06-wgu-program-requirements.json'
+  ];
   return Promise.all(names.map(async name=>validateProgramRequirementPacket(JSON.parse(await readFile(resolve(root,'content/discovery',name),'utf8')))));
 }

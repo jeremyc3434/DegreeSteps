@@ -44,12 +44,12 @@ test('take-next order keeps the catalog prerequisites',()=>{
   for(const id of ['mgt-330','bus-340','bus-330','bus-311'])assert.ok(['gen-103','eng-121','eng-122'].every(p=>req(id).prerequisites.includes(p)),id);
 });
 
-test('cost is an estimate from catalog tuition and fees; the plan stays at the confirmation tier',async()=>{
+test('cost is an estimate from catalog tuition and fees for the reviewed plan',async()=>{
   assert.equal(model.pricing.amount,460);assert.equal(model.pricing.period,'credit');
   const rates=await json('dist/data/plan-estimate-rates.json'),entry=rates.entries.find(e=>e.modelIds.includes(ID));
   assert.equal(entry.tuition.rate,460);assert.equal(entry.oneTimeFees,150);assert.equal(entry.feesPerUnit,38.33);assert.deepEqual(entry.catalogs,['2026-2027']);
   const plan=(await json('dist/data/plan-library-index.json')).plans[ROUTE];
-  assert.equal(plan.tier,'confirmation');assert.equal(plan.published,false);
+  assert.equal(plan.tier,'reviewed');assert.equal(plan.published,true);assert.deepEqual(plan.questions,[]);
   assert.deepEqual(plan.start,{outside:90,university:30,total:120});
   assert.equal(plan.fit.tuitionLabel,'$460 per credit');
   assert.ok(plan.estimate.min>0&&plan.estimate.max>=plan.estimate.min);
