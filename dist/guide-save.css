@@ -11,12 +11,24 @@
   color: var(--tok-navy, #13213d);
   cursor: pointer;
 }
+.guide-save-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: auto;
+  padding: 0 10px;
+  border-color: #cad3e0;
+  font: inherit;
+  font-size: .875rem;
+  font-weight: 650;
+}
 .step-trail-inner:has(.guide-save-trigger) { gap: 14px; }
 .step-trail-inner:has(.guide-save-trigger) .step-trail-now { margin-right: auto; }
 .guide-save-trigger:hover, .guide-save-close:hover { background: #f0f3f7; }
-.guide-save-trigger:focus-visible, .guide-save-close:focus-visible {
+.guide-save-trigger:focus-visible, .guide-save-close:focus-visible, .guide-save-change:focus-visible {
   outline: 2px solid var(--tok-acc-text, #b84f00);
-  outline-offset: -2px;
+  outline-offset: 2px;
 }
 .guide-save-dialog {
   box-sizing: border-box;
@@ -32,9 +44,10 @@
 }
 .guide-save-dialog::backdrop { background: #13213d50; }
 .guide-save-form { padding: 20px 24px 24px; }
-.guide-save-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
-.guide-save-heading h2 { margin: 0; font-size: 1.375rem; line-height: 1.2; }
+.guide-save-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+.guide-save-heading h2 { margin: 7px 0 0; font-size: 1.375rem; line-height: 1.2; overflow-wrap: anywhere; }
 .guide-save-close { font: 1.65rem/1 sans-serif; }
+#guide-save-picker { margin-bottom: 16px; }
 .guide-save-form label { display: block; margin-bottom: 6px; font-weight: 600; }
 .guide-save-form :is(select,textarea) {
   display: block;
@@ -53,6 +66,20 @@
 .guide-save-message:empty { display: none; }
 .guide-save-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 18px; }
 .guide-save-actions button:disabled { opacity: .6; cursor: default; }
+.guide-save-change {
+  min-height: 44px;
+  margin-top: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--tok-acc-text, #b84f00);
+  font: inherit;
+  font-size: .9375rem;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+  cursor: pointer;
+}
 .guide-save-toast {
   position: fixed;
   right: 20px;

@@ -9,6 +9,8 @@ const highSchool = '/high-school/dual-enrollment/';
 const homeschool = '/high-school/homeschool-dual-enrollment/';
 const alabamaName = 'University of Alabama Early College';
 const alabama = '#program-university-of-alabama-early-college';
+const jacksonvilleName = 'Jacksonville State University Dual Enrollment';
+const jacksonville = '#program-jacksonville-state-university-dual-enrollment';
 const checklist = homeschool + 'application-checklist/';
 const ohioSpring = '?state=oh&program=columbus-state&term=spring-2027#oh-columbus-state-spring-2027';
 const note = 'Ask which English course transfers to my target college.';
@@ -69,14 +71,31 @@ async function viewer(browser, { viewport, session, items, signInUser }) {
 async function clickBookmark(page) {
   const bookmark = page.getByRole('button', { name:'Save a section', exact:true });
   assert.equal(await bookmark.count(), 1);
+  assert.equal((await bookmark.innerText()).trim(), 'Save');
   await bookmark.click();
 }
 
-async function openSavePanel(page) {
+async function openSavePanel(page, target) {
   await clickBookmark(page);
-  const panel = page.getByRole('dialog', { name:'Save to your portal' });
-  await panel.waitFor();
+  const panel = page.getByRole('dialog');
+  if (target) await page.getByRole('dialog', {name:target,exact:true}).waitFor();
+  else await panel.waitFor();
   return panel;
+}
+
+async function checkChooserClosed(panel) {
+  await panel.getByLabel('Section or program', {exact:true}).waitFor({state:'hidden'});
+  assert.equal(await panel.locator('button[aria-controls="guide-save-picker"]').getAttribute('aria-expanded'), 'false');
+}
+
+async function openChooser(panel) {
+  const disclosure = panel.getByRole('button', {name:'Choose another section',exact:true});
+  await checkChooserClosed(panel);
+  await disclosure.press('Enter');
+  const chooser = panel.getByLabel('Section or program', {exact:true});
+  await chooser.waitFor();
+  assert.equal(await disclosure.getAttribute('aria-expanded'), 'true');
+  return chooser;
 }
 
 async function goToSaved(page) {
@@ -102,19 +121,28 @@ async function capture(page, filename) {
     const user = {id:'synthetic-student',alias:'Student'};
     const session = {user:null};
     const items = new Map();
-    const mobile = await viewer(browser, { viewport:{width:390,height:844}, session, items, signInUser:user });
-    const {page} = mobile;
+    const primary = await viewer(browser, { viewport:{width:1440,height:950}, session, items, signInUser:user });
+    const {page} = primary;
     await page.goto(origin + '/saved.html');
     await page.getByRole('heading', {name:'Sign in to open Saved'}).waitFor();
     assert.equal(await page.locator('#saved-sign-in').getByRole('link', {name:'Sign in',exact:true}).getAttribute('href'), '/account.html?returnTo=%2Fsaved.html');
 
-    await page.goto(origin + highSchool + alabama);
+    await page.goto(origin + highSchool);
     const alabamaRow = page.locator(alabama);
     await alabamaRow.evaluate(element => element.scrollIntoView({block:'start', behavior:'instant'}));
-    await clickBookmark(page);
-    const gate = page.getByRole('dialog', {name:'Sign in to save',exact:true});
-    await gate.waitFor();
-    const login = gate.getByRole('link', {name:'Sign in',exact:true});
+    const gate = await openSavePanel(page, alabamaName);
+    const login = gate.getByRole('link', {name:'Sign in to save',exact:true});
+    await login.waitFor();
+    await checkChooserClosed(gate);
+    assert.equal(new URL(await login.getAttribute('href'), origin).searchParams.get('returnTo'), loginDestination);
+    const alternate = await openChooser(gate);
+    await alternate.press('ArrowUp');
+    await page.getByRole('dialog', {name:jacksonvilleName,exact:true}).waitFor();
+    await checkChooserClosed(gate);
+    assert.equal(new URL(await login.getAttribute('href'), origin).searchParams.get('returnTo'), highSchool + '?save=1' + jacksonville);
+    await (await openChooser(gate)).press('ArrowDown');
+    await page.getByRole('dialog', {name:alabamaName,exact:true}).waitFor();
+    await checkChooserClosed(gate);
     const loginUrl = new URL(await login.getAttribute('href'), origin);
     const resume = loginUrl.searchParams.get('returnTo');
     assert.equal(loginUrl.pathname, '/account.html');
@@ -122,6 +150,7 @@ async function capture(page, filename) {
     assert.equal(await gate.getByRole('textbox', {name:'Note',exact:true}).count(), 0);
     assert.equal(await gate.getByRole('button', {name:/^Save\b|^Add a note$/}).count(), 0);
     assert.equal(items.size, 0);
+    await page.setViewportSize({width:390,height:844});
     await capture(page, 'alabama-sign-in-to-save-mobile.png');
 
     await login.click();
@@ -131,10 +160,10 @@ async function capture(page, filename) {
     await form.getByLabel('Email address').fill(credentials.email);
     await form.getByLabel('Password', {exact:true}).fill(credentials.password);
     await form.getByRole('button', {name:'Sign in',exact:true}).click();
-    const picker = page.getByRole('dialog', {name:'Save to your portal',exact:true});
+    const picker = page.getByRole('dialog', {name:alabamaName,exact:true});
     await picker.waitFor();
     assert.equal(page.url(), origin + highSchool + alabama);
-    assert.equal(await picker.getByLabel('Section or program').inputValue(), highSchool + alabama);
+    await checkChooserClosed(picker);
     assert.equal(await picker.getByRole('textbox', {name:'Note',exact:true}).count(), 0);
     await picker.getByRole('button', {name:'Add a note'}).click();
     await picker.getByLabel('Note', {exact:true}).fill(note);
@@ -158,8 +187,8 @@ async function capture(page, filename) {
     const ohioTerm = page.locator('#oh-columbus-state-spring-2027');
     await ohioTerm.evaluate(element => element.scrollIntoView({block:'start',behavior:'instant'}));
     const ohioName = 'Columbus State Community College · Ohio · Spring 2027';
-    const checklistPicker = await openSavePanel(page);
-    assert.equal(await checklistPicker.getByLabel('Section or program').inputValue(), checklist + ohioSpring);
+    const checklistPicker = await openSavePanel(page, ohioName);
+    await checkChooserClosed(checklistPicker);
     await checklistPicker.getByRole('button', {name:'Save ' + ohioName,exact:true}).click();
     await goToSaved(page);
     await page.getByRole('link', {name:ohioName,exact:true}).click();
@@ -171,12 +200,15 @@ async function capture(page, filename) {
 
     const examples = homeschool + 'course-examples/';
     await page.goto(origin + examples);
-    const example = page.locator('article[data-guide-save-title]').first();
+    const example = page.locator('article[data-guide-save-title]').nth(1);
     const exampleId = await example.getAttribute('id');
     const exampleName = await example.getAttribute('data-guide-save-title');
-    await example.evaluate(element => element.scrollIntoView({block:'start',behavior:'instant'}));
+    await page.locator('article[data-guide-save-title]').first().evaluate(element => element.scrollIntoView({block:'start',behavior:'instant'}));
     const examplesPicker = await openSavePanel(page);
-    await examplesPicker.getByLabel('Section or program').selectOption(examples + '#' + exampleId);
+    const examplesChooser = await openChooser(examplesPicker);
+    await examplesChooser.selectOption(examples + '#' + exampleId);
+    await page.getByRole('dialog', {name:exampleName,exact:true}).waitFor();
+    await checkChooserClosed(examplesPicker);
     await examplesPicker.getByRole('button', {name:'Save ' + exampleName,exact:true}).click();
     await goToSaved(page);
     const exampleItem = page.getByRole('listitem').filter({ has:page.getByRole('link', {name:exampleName,exact:true}) });
@@ -186,8 +218,8 @@ async function capture(page, filename) {
     await exampleItem.waitFor({state:'detached'});
     assert(!items.has(examples + '#' + exampleId));
     assert.equal(await page.evaluate(() => localStorage.getItem('degreesteps-guest-saved-items-v1')), null);
-    assert.deepEqual(mobile.errors, []);
-    await mobile.context.close();
+    assert.deepEqual(primary.errors, []);
+    await primary.context.close();
 
     const desktop = await viewer(browser, { viewport:{width:1440,height:950}, session, items });
     await desktop.page.goto(origin + '/saved.html');
@@ -198,36 +230,38 @@ async function capture(page, filename) {
 
     await desktop.page.getByRole('link', {name:alabamaName,exact:true}).click();
     await desktop.page.waitForURL(origin + highSchool + alabama);
-    await desktop.page.locator(alabama).evaluate(element => element.scrollIntoView({block:'start',behavior:'instant'}));
-    const openedNote = await openSavePanel(desktop.page);
-    assert.equal(await openedNote.getByLabel('Section or program').inputValue(), highSchool + alabama);
+    await desktop.page.getByRole('button', {name:'Save a section',exact:true}).waitFor({state:'attached'});
+    await desktop.page.locator(alabama).evaluate(element => {
+      window.scrollBy({top:element.getBoundingClientRect().top - 250,behavior:'instant'});
+    });
+    const openedNote = await openSavePanel(desktop.page, alabamaName);
+    await checkChooserClosed(openedNote);
     await openedNote.getByRole('button', {name:'Edit note',exact:true}).click();
     assert.equal(await openedNote.getByLabel('Note', {exact:true}).inputValue(), updatedNote);
     session.user = null;
     await desktop.page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
-    await desktop.page.getByRole('dialog', {name:'Sign in to save'}).waitFor();
+    await openedNote.getByRole('link', {name:'Sign in to save',exact:true}).waitFor();
     assert.equal(await desktop.page.locator('#guide-save-note').inputValue(), '');
     await desktop.page.getByRole('button', {name:'Close save panel'}).click();
 
     session.user = user;
-    const unsaved = '#program-jacksonville-state-university-dual-enrollment';
-    await desktop.page.goto(origin + highSchool + unsaved);
-    await desktop.page.locator(unsaved).evaluate(element => element.scrollIntoView({block:'start',behavior:'instant'}));
-    const expiredPicker = await openSavePanel(desktop.page);
-    await expiredPicker.getByLabel('Section or program').selectOption(highSchool + unsaved);
-    const expiredSave = expiredPicker.getByRole('button', {name:'Save Jacksonville State University Dual Enrollment',exact:true});
+    await desktop.page.goto(origin + highSchool + jacksonville);
+    await desktop.page.locator(jacksonville).evaluate(element => element.scrollIntoView({block:'start',behavior:'instant'}));
+    const expiredPicker = await openSavePanel(desktop.page, jacksonvilleName);
+    await checkChooserClosed(expiredPicker);
+    const expiredSave = expiredPicker.getByRole('button', {name:'Save ' + jacksonvilleName,exact:true});
     await expiredSave.waitFor();
     session.user = null;
     await expiredSave.click();
-    const retrySignIn = desktop.page.getByRole('dialog').getByRole('link', {name:'Sign in',exact:true});
+    const retrySignIn = expiredPicker.getByRole('link', {name:'Sign in to save',exact:true});
     await retrySignIn.waitFor();
     const retryUrl = new URL(await retrySignIn.getAttribute('href'), origin);
-    assert.equal(retryUrl.searchParams.get('returnTo'), highSchool + '?save=1' + unsaved);
-    assert(!items.has(highSchool + unsaved));
+    assert.equal(retryUrl.searchParams.get('returnTo'), highSchool + '?save=1' + jacksonville);
+    assert(!items.has(highSchool + jacksonville));
     assert.equal(await desktop.page.evaluate(() => localStorage.getItem('degreesteps-guest-saved-items-v1')), null);
     assert.deepEqual(desktop.errors, []);
     await desktop.context.close();
-    console.log('Verified signed-out continuation, signed-in save and edit, exact Alabama and Ohio targets, and account-only persistence.');
+    console.log('Verified Alabama from a plain guide visit, keyboard target switching, signed-in save and edit, exact Ohio return, and account-only persistence.');
   } finally {
     await browser.close();
   }

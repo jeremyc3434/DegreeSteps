@@ -10,7 +10,7 @@
     button.className = 'guide-save-trigger';
     button.setAttribute('aria-label', 'Save a section');
     button.setAttribute('aria-haspopup', 'dialog');
-    button.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"><path d="M6 4h12v17l-6-4-6 4z"/></svg>';
+    button.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"><path d="M6 4h12v17l-6-4-6 4z"/></svg><span>Save</span>';
     bar.querySelector('.step-trail-inner').append(button);
 
     const dialog = document.createElement('dialog');
@@ -19,17 +19,18 @@
     dialog.innerHTML = `
       <form class="guide-save-form">
         <div class="guide-save-heading">
-          <h2 id="guide-save-title">Save to your portal</h2>
+          <h2 id="guide-save-title">Save a section</h2>
           <button class="guide-save-close" type="button" aria-label="Close save panel">×</button>
         </div>
         <p class="guide-save-message" role="status"></p>
-        <div data-guide-sign-in hidden>
-          <p data-guide-sign-in-target></p>
-          <a class="site-button">Sign in</a>
-        </div>
-        <div data-guide-controls hidden>
+        <div id="guide-save-picker" hidden>
           <label for="guide-save-target">Section or program</label>
           <select id="guide-save-target"></select>
+        </div>
+        <div data-guide-sign-in hidden>
+          <a class="site-button">Sign in to save</a>
+        </div>
+        <div data-guide-controls hidden>
           <div class="guide-save-note" hidden>
             <label for="guide-save-note">Note</label>
             <textarea id="guide-save-note" rows="3" maxlength="1500"></textarea>
@@ -37,9 +38,10 @@
           <div class="guide-save-actions">
             <button class="site-button" type="submit">Save</button>
             <button class="site-button secondary" type="button" data-guide-add-note>Add a note</button>
-            <a href="/saved.html">View saved</a>
+            <a class="site-button" href="/saved.html" data-guide-view-saved hidden>View in Saved</a>
           </div>
         </div>
+        <button class="guide-save-change" type="button" aria-controls="guide-save-picker" aria-expanded="false" hidden>Choose another section</button>
       </form>`;
     document.body.append(dialog);
 
@@ -50,6 +52,8 @@
     document.body.append(toast);
 
     const chooser = dialog.querySelector('select');
+    const picker = chooser.parentElement;
+    const changeButton = dialog.querySelector('.guide-save-change');
     const noteField = dialog.querySelector('textarea');
     const notePanel = noteField.parentElement;
     const noteButton = dialog.querySelector('[data-guide-add-note]');
@@ -57,6 +61,8 @@
     const message = dialog.querySelector('.guide-save-message');
     const controls = dialog.querySelector('[data-guide-controls]');
     const signIn = dialog.querySelector('[data-guide-sign-in]');
+    const signInLink = signIn.querySelector('a');
+    const viewSaved = dialog.querySelector('[data-guide-view-saved]');
     const heading = dialog.querySelector('h2');
     let portal, pending = false, openSequence = 0, timer;
 
@@ -84,21 +90,39 @@
       }
       const aboveBar = bar.getBoundingClientRect().bottom;
       const line = Math.max(aboveBar, 0) + 56;
-      let selected, distance = Infinity;
+      let linked, selected, distance = Infinity;
       for (const target of candidates) {
         const {top, bottom} = target.element.getBoundingClientRect();
+        if (bottom <= aboveBar || top >= window.innerHeight) continue;
+        if (top >= aboveBar && location.hash && target.href.endsWith(location.hash)) linked = target;
         const gap = Math.max(top - line, line - bottom, 0);
-        if (bottom > aboveBar && top < window.innerHeight && gap < distance) {
+        if (gap < distance) {
           selected = target;
           distance = gap;
         }
       }
       if (candidates.some(target => target.href === requestedHref)) chooser.value = requestedHref;
+      else if (linked) chooser.value = linked.href;
       else if (selected) chooser.value = selected.href;
     }
 
     function existingItem() {
       return portal?.items.find(item => item.href === chooser.value);
+    }
+
+    function setPicker(open) {
+      picker.hidden = !open;
+      changeButton.setAttribute('aria-expanded', String(open));
+    }
+
+    function updateTarget() {
+      heading.textContent = chooser.selectedOptions[0]?.textContent || 'Save a section';
+      submit.setAttribute('aria-label', 'Save ' + heading.textContent);
+      if (!signIn.hidden) {
+        const resume = new URL(chooser.value, location.origin);
+        resume.searchParams.set('save', '1');
+        signInLink.href = '/account.html?returnTo=' + encodeURIComponent(resume.pathname + resume.search + resume.hash);
+      }
     }
 
     function paint() {
@@ -108,13 +132,19 @@
       controls.hidden = !ready;
       chooser.disabled = pending || !chooser.options.length;
       noteButton.disabled = pending || !ready;
+      changeButton.disabled = pending;
+      changeButton.hidden = chooser.options.length < 2 || editing || (!ready && signIn.hidden);
+      if (changeButton.hidden) setPicker(false);
       submit.disabled = pending || !ready || Boolean(previous && !editing);
-      submit.textContent = previous && !editing ? 'Saved' : 'Save';
-      if (chooser.selectedOptions.length) {
-        submit.setAttribute('aria-label', submit.textContent + ' ' + chooser.selectedOptions[0].textContent);
-      }
+      submit.hidden = Boolean(previous && !editing);
+      viewSaved.hidden = !previous || editing;
       noteButton.hidden = editing;
       noteButton.textContent = previous?.note ? 'Edit note' : 'Add a note';
+    }
+
+    function focusAction() {
+      const action = !signIn.hidden ? signInLink : submit.hidden ? viewSaved : submit;
+      action.focus();
     }
 
     function clearPortal() {
@@ -126,25 +156,22 @@
 
     function showSignIn() {
       clearPortal();
-      const resume = new URL(chooser.value, location.origin);
-      resume.searchParams.set('save', '1');
-      const link = signIn.querySelector('a');
-      link.href = '/account.html?returnTo=' + encodeURIComponent(resume.pathname + resume.search + resume.hash);
-      signIn.querySelector('p').textContent = chooser.selectedOptions[0].textContent;
-      heading.textContent = 'Sign in to save';
       message.textContent = '';
       signIn.hidden = false;
-      link.focus();
+      updateTarget();
+      paint();
+      signInLink.focus();
     }
 
     async function open(requestedHref) {
       if (dialog.open) return;
       const sequence = ++openSequence;
       pending = false;
-      clearPortal();
       signIn.hidden = true;
-      heading.textContent = 'Save to your portal';
+      setPicker(false);
+      clearPortal();
       fillOptions(requestedHref);
+      updateTarget();
       message.textContent = chooser.options.length ? 'Opening your portal…' : 'Choose a visible section in the guide.';
       dialog.showModal();
       paint();
@@ -155,7 +182,7 @@
         portal = current;
         message.textContent = '';
         paint();
-        chooser.focus();
+        focusAction();
       } catch (error) {
         if (sequence !== openSequence || !dialog.open) return;
         if (error.status === 401) showSignIn();
@@ -187,10 +214,16 @@
         }
       }
     });
+    changeButton.addEventListener('click', () => {
+      const open = picker.hidden;
+      setPicker(open);
+      if (open) chooser.focus();
+    });
     chooser.addEventListener('change', () => {
-      notePanel.hidden = true;
-      message.textContent = '';
+      setPicker(false);
+      updateTarget();
       paint();
+      focusAction();
     });
     noteButton.addEventListener('click', () => {
       noteField.value = existingItem()?.note ?? '';
