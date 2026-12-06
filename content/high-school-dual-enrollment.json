@@ -3,7 +3,7 @@
   "reviewedOn": "2026-12-05",
   "seoTitle": "Dual Enrollment in High School: Programs, Costs and Savings",
   "title": "Dual enrollment in high school: programs, costs and a campus finish",
-  "description": "Compare online dual-enrollment programs, including homeschool eligibility, costs, and transcript issuers. See how early college credit can fit a degree plan.",
+  "description": "Compare school-approved dual enrollment and college-credit-only courses for high school students. Check costs, approvals, and how credit can fit a degree.",
   "collegeTranscriptPrograms": [
     {
       "name": "Jacksonville State University Dual Enrollment",
@@ -50,6 +50,16 @@
       "limit": "Not stated",
       "eligibility": "Open to high school students nationwide without GPA or grade-level participation restrictions. Course prerequisites apply. Online classes are asynchronous.",
       "courses": "Community college gen eds and career pathways.",
+      "collegeCreditOnly": {
+        "id": "pierpont-college-credit-only",
+        "approval": "High school students nationwide can apply. Pierpont waives the school official’s signature for college-credit-only courses. The registration form asks for the student’s and parent or guardian’s signatures.",
+        "price": "Ask Pierpont which sections offer college credit only and what tuition, books, and fees you’ll pay.",
+        "action": {"label": "Apply for college credit at Pierpont", "url": "https://www.pierpont.edu/admissions/high-school-programs/college-credit/"},
+        "sources": [
+          {"label": "School signature waiver", "url": "https://www.pierpont.edu/admissions/dual-enrollment/"},
+          {"label": "Registration form", "url": "https://www.pierpont.edu/wp-content/uploads/2025/09/Registration-Form.pdf"}
+        ]
+      },
       "homeschool": {
         "approval": "The form has student, parent or guardian, and school official signature lines. Ask Pierpont who signs as the homeschool official. College-credit-only courses waive the school signature.",
         "scope": "Eligible West Virginia students can get tuition covered for qualifying dual-credit pathway courses with a formal agreement between Pierpont and the homeschool family.",
@@ -225,6 +235,16 @@
       "limit": "No program cap stated",
       "eligibility": "Enroll at any age without an admission application or a minimum GPA. Learners under 18 need parental consent.",
       "courses": "Gen eds include ENG 101, MAT 117 and PSY 101.",
+      "collegeCreditOnly": {
+        "id": "asu-college-credit-only",
+        "approval": "High school students can enroll online without a school agreement. Verify your identity and have a parent or guardian provide consent if you’re under 18.",
+        "price": "Pay $25 to enroll. With a C or better and any required proctoring complete, you can pay $400 within one year of finishing to add the course to your ASU transcript.",
+        "action": {"label": "Start with ASU’s enrollment steps", "url": "https://ulc.asu.edu/how-it-works/"},
+        "sources": [
+          {"label": "ASU direct enrollment policy", "url": "https://ulc.asu.edu/newsroom/pathways-forward/arizona-high-school-students-can-earn-asu-college-credit-through-the-act-collaboration/"},
+          {"label": "Transcript and grade rules", "url": "https://ulc.asu.edu/how-it-works/how-to-get-college-credit/"}
+        ]
+      },
       "homeschool": {
         "approval": "Families register directly. Learners under 18 need parental consent and must verify their identity.",
         "scope": "Available without a school partnership or admission application. Credit appears after the student passes and pays to add the course within one year.",
