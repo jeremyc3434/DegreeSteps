@@ -8,6 +8,7 @@ const pathwayHubPath = '/careers/professional-pathways/';
 const hubCrumb = {name:'Careers by degree',path:hubPath};
 const pathwayCrumb = {name:'Professional pathways',path:pathwayHubPath};
 const reviewedOn = '2026-12-06';
+const sportManagementId = 'sports-management';
 const projections = {
   title: 'BLS Table 1.2 · Occupational projections and characteristics',
   url: 'https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm'
@@ -54,8 +55,9 @@ async function loadGuide(id, label, {degreeFields} = {}) {
 }
 
 export async function buildCareerPages({origin, subjects, availableSubjects, esc, sourceLinks}) {
+  const degreeTopics = {...subjects, [sportManagementId]:'Sports management'};
   const [degreeGuides, pathwayGuides] = await Promise.all([
-    Promise.all(Object.entries(subjects).map(([id, label]) => loadGuide(id, label))),
+    Promise.all(Object.entries(degreeTopics).map(([id, label]) => loadGuide(id, label))),
     Promise.all(pathways.map(([id, label, degreeFields]) => loadGuide(id, label, {degreeFields})))
   ]);
   const card = guide => '<article class="resource-card"><h3><a href="' + guide.path + '">' +
@@ -75,7 +77,7 @@ export async function buildCareerPages({origin, subjects, availableSubjects, esc
     crumbs:[hubCrumb],
     schema:collectionSchema(hubTitle, hubPath, [...degreeGuides, {title:'Professional pathways',path:pathwayHubPath}]),
     body:'<section class="site-container page-intro"><p class="page-context">Careers by degree</p><h1>' + esc(hubTitle) +
-      '</h1><p class="page-lede">Compare jobs, pay and employment outlook across nine degree fields. See where online study can work and when you’ll need a lab, placement or supervised practice.</p>' +
+      '</h1><p class="page-lede">Compare jobs, pay and employment outlook across degree fields and specializations. See where online study can work and when you’ll need a lab, placement or supervised practice.</p>' +
       '<nav class="resource-subnav" aria-label="Explore careers"><a href="#degree-fields">Browse degree fields</a><a href="' +
       pathwayHubPath + '">Explore professional pathways</a></nav></section>' +
       '<section class="site-container site-section" id="degree-fields"><div class="section-heading"><div><h2>Explore degree fields</h2></div></div>' +
@@ -107,11 +109,14 @@ export async function buildCareerPages({origin, subjects, availableSubjects, esc
     const {professional} = guide;
     const sections = professional ? guide.sections : [careerOutlook(guide), ...guide.sections];
     const action = professional ? null : degreeAction(guide.id, availableSubjects);
+    const relatedTopic = {business:sportManagementId,[sportManagementId]:'business'}[guide.id];
     const related = professional
       ? degreeGuides.filter(item => guide.degreeFields.includes(item.id))
-      : pathwayGuides.filter(item => item.degreeFields.includes(guide.id));
+      : [...degreeGuides.filter(item => item.id === relatedTopic),
+        ...pathwayGuides.filter(item => item.degreeFields.includes(guide.id))];
     const topic = professional ? 'Professional pathways' : 'Careers by degree';
-    const relatedHeading = professional ? 'Explore undergraduate fields' : 'Professional pathways from this field';
+    const relatedHeading = professional ? 'Explore undergraduate fields'
+      : relatedTopic ? 'Related career guides' : 'Professional pathways from this field';
     const indexPath = professional ? pathwayHubPath : hubPath;
     return {
       path:guide.path, title:guide.title, description:guide.description, kind:'article',
@@ -171,6 +176,13 @@ function degreeAction(id, availableSubjects) {
       heading:'Compare degree plans in this field',
       text:'See the published coursework, transfer options and available study formats.',
       href:'/programs.html?subject=' + id, label:'Browse matching degree plans'
+    };
+  }
+  if (id === sportManagementId) {
+    return {
+      heading:'Plan a sports management degree',
+      text:'Use a college’s official program link to start a course plan for the degree you want.',
+      href:'/request-plan.html', label:'Start with a sports management degree link'
     };
   }
   return {
