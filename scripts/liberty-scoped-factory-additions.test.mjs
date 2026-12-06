@@ -9,6 +9,7 @@ import {compileKit,compileProgram,serializePublished} from './pathway-factory/co
 import {assessPathwayQuality} from './pathway-quality.mjs';
 import {libertyHumanServicesStudyReview as studyReview} from './liberty-human-services-study-review.mjs';
 import {libertyCLIShortfallReview as cliReview,libertyCLIHistoryShortfallReview as historyCLIReview} from './liberty-cli-shortfall-review.mjs';
+import {libertyHistoryGeographyReview as geographyReview} from './liberty-history-geography-review.mjs';
 
 const read=async path=>JSON.parse(await readFile(resolve(root,path),'utf8'));
 const kit=await loadKit(resolveKitDir('liberty'));
@@ -17,10 +18,12 @@ const before=snapshot(),compiled=compileKit(kit);
 const studyTarget=studyReview.targets.find(target=>studyReview.placements.find(placement=>placement.id===target.placementId)?.modelId==='curriculum-liberty-human-services-bs-online');
 const cliTarget=cliReview.targets.find(target=>target.modelId==='curriculum-liberty-psychology-bs-online');
 const historyCLITarget=historyCLIReview.targets.find(target=>target.modelId==='curriculum-liberty-history-bs-online');
+const geographyTarget=geographyReview.targets[0];
 const specifications=[
   {modelId:'curriculum-liberty-human-services-bs-online',requirementId:'human-services-psychology-elective',optionId:studyTarget.newOptionId,oldOptionId:studyTarget.fromOptionId,document:'liberty',totals:[63,57,120,54,42]},
   {modelId:'curriculum-liberty-psychology-bs-online',requirementId:cliTarget.requirementId,optionId:cliTarget.newOptionId,oldOptionId:cliTarget.fromOptionId,document:'liberty',review:cliReview,totals:[81,39,120,51,27]},
-  {modelId:historyCLITarget.modelId,requirementId:historyCLITarget.requirementId,optionId:historyCLITarget.newOptionId,oldOptionId:historyCLITarget.fromOptionId,document:'liberty-history-online',review:historyCLIReview,totals:[72,48,120,42,36]}
+  {modelId:historyCLITarget.modelId,requirementId:historyCLITarget.requirementId,optionId:historyCLITarget.newOptionId,oldOptionId:historyCLITarget.fromOptionId,document:'liberty-history-online',review:historyCLIReview,totals:[75,45,120,42,33]},
+  {modelId:geographyTarget.modelId,requirementId:geographyTarget.requirementId,optionId:geographyTarget.newOptionId,oldOptionId:geographyTarget.fromOptionId,document:'liberty-history-online',review:geographyReview,totals:[75,45,120,42,33],materializedUniversity:true}
 ];
 const authored=modelId=>kit.programs.find(program=>(program.modelId||'curriculum-liberty-'+program.slug)===modelId);
 const option=(model,requirementId,optionId)=>model.requirements.find(row=>row.id===requirementId)?.options.find(row=>row.id===optionId);
@@ -34,14 +37,21 @@ test('the actual Liberty factory and its registry-bound documents carry only the
     assert.equal(option(raw,spec.requirementId,spec.optionId),undefined,'The later reviewed option must originate at the factory integration stage.');
     assert.equal(option(model,spec.requirementId,spec.optionId)?.evidence,'published');
     assert.equal(model.reviewedBaselineChoices.optionSelections[spec.requirementId],spec.optionId);
-    assert.deepEqual(option(model,spec.requirementId,spec.oldOptionId),option(raw,spec.requirementId,spec.oldOptionId),'The historical receiving option remains intact.');
+    if(!spec.materializedUniversity)assert.deepEqual(option(model,spec.requirementId,spec.oldOptionId),option(raw,spec.requirementId,spec.oldOptionId),'The historical receiving option remains intact.');
     for(const requirement of raw.requirements){
       for(const old of requirement.options)assert.deepEqual(option(model,requirement.id,old.id),old);
-      assert.deepEqual(model.requirements.find(row=>row.id===requirement.id).options.filter(item=>item.id!==spec.optionId).map(item=>item.id),requirement.options.map(item=>item.id),'Every historical option retains its order.');
+      const additions=specifications.filter(item=>item.modelId===spec.modelId&&item.requirementId===requirement.id);
+      const retained=model.requirements.find(row=>row.id===requirement.id).options.filter(item=>!additions.some(addition=>addition.optionId===item.id));
+      if(additions.some(addition=>addition.materializedUniversity)){
+        assert.deepEqual(requirement.options,[],'Only the exact empty raw Geography row may materialize its existing registry fallback.');
+        assert.deepEqual(retained,[{id:geographyTarget.fromOptionId,provider:'University',title:requirement.title,code:'GEOG 200',credits:3,upper:false,creditSystem:'semester',creditOrigin:'institutional',sourceIds:requirement.sourceIds,evidence:'published'}]);
+      }else assert.deepEqual(retained,requirement.options,'Every historical option retains its exact content and order.');
     }
     if(spec.review){
       const source=option(model,spec.requirementId,spec.optionId),target=spec.review.targets.find(target=>target.modelId===spec.modelId&&target.newOptionId===spec.optionId);
-      assert(target);assert.equal(source.mappingReviewId,spec.review.id);assert.equal(source.reviewedTargetId,target.id);assert.equal(source.reviewedProofSha256,spec.review.proofSha256);
+      assert(target);assert.equal(source.mappingReviewId,spec.review.id);assert.equal(source.reviewedTargetId,target.id);
+      if(spec.materializedUniversity)assert.equal(source.reviewedSharedProofSha256,spec.review.sharedProofSha256);
+      else assert.equal(source.reviewedProofSha256,spec.review.proofSha256);
     }
     const outputs=compiled.documents.filter(output=>output.doc.models.some(row=>row.id===spec.modelId));
     assert.equal(outputs.length,1,'The model must have one real publication destination.');
@@ -62,7 +72,8 @@ test('scoped factory joins do not change unlisted programs or rewrite historical
   const permitted=new Set([
     ...studyReview.targets.map(target=>studyReview.placements.find(placement=>placement.id===target.placementId).modelId),
     ...cliReview.targets.map(target=>target.modelId),
-    ...historyCLIReview.targets.map(target=>target.modelId)
+    ...historyCLIReview.targets.map(target=>target.modelId),
+    ...geographyReview.targets.map(target=>target.modelId)
   ]);
   for(const model of compiled.doc.models){
     if(permitted.has(model.id))continue;
@@ -71,7 +82,7 @@ test('scoped factory joins do not change unlisted programs or rewrite historical
   assert.equal(snapshot(),before);
 });
 
-test('the registered factory outputs expose strict published 63/57,81/39 and72/48 complete plans through their actual public routes',async()=>{
+test('the registered factory outputs expose strict published 63/57,81/39 and75/45 complete plans through their actual public routes',async()=>{
   const [registry,index,base,directory]=await Promise.all(['dist/data/curriculum-registry.json','dist/data/publication-index.json','dist/data/pathways.json','dist/data/program-catalog.json'].map(read));
   const catalog=Catalog.attachPublicationIndex(Catalog.attachRegistry(Catalog.merge(base,directory),registry),index,registry);
   for(const spec of specifications){
@@ -89,7 +100,7 @@ test('the registered factory outputs expose strict published 63/57,81/39 and72/4
     assert(plan.rows.every(row=>row.status==='planned'&&row.option?.evidence==='published'));
     assert.equal(plan.rows.find(row=>row.requirementId===spec.requirementId).option.id,spec.optionId);
     assert.equal(assessPathwayQuality({model,plan,route:routes[0],asOf:spec.review?.checkedOn||'2026-11-29'}).publication.ready,true);
-    if(spec.review){
+    if(spec.review&&!spec.materializedUniversity){
       const target=spec.review.targets.find(target=>target.modelId===spec.modelId&&target.newOptionId===spec.optionId);
       assert(target);assert.equal(Planner.creditBalancePolicy(model)?.reviewId,spec.review.id);
       assert.equal(Planner.creditBalancePolicy(model)?.kind,'liberty-reviewed-credit-shortfall-v1');

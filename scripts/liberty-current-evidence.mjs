@@ -13,6 +13,7 @@ import {applyLibertyCJStudyIdentities} from './liberty-cj-study-identities.mjs';
 import {applyLibertyExpandedBaselineReview} from './liberty-expanded-baseline-review.mjs';
 import {applyLibertyHumanServicesStudyReview} from './liberty-human-services-study-review.mjs';
 import {applyLibertyCLIShortfallReview} from './liberty-cli-shortfall-review.mjs';
+import {applyLibertyHistoryGeographyReview} from './liberty-history-geography-review.mjs';
 const root=resolve(import.meta.dirname,'..'),read=async path=>JSON.parse(await readFile(resolve(root,path),'utf8'));
 const guide=await readReviewedOnlineAwards(),cj=await read('content/curricula/snapshots/liberty/criminal-justice-baselines-2026-2027-reviewed.json'),policy=await read('content/curricula/snapshots/liberty/shared-online-policy-2026-2027-reviewed.json');
 const healthcare=await readLibertyHealthUpperReview();
@@ -25,7 +26,7 @@ export function applyLibertyCurrentEvidence(input,{compiled=false}={}){
  model=applyLibertyBaselineDuplicatePolicy(model);
  model=applyLibertyProviderIdentities(model);
  model=applyLibertyHealthUpperIdentities(applyLibertyCJStudyIdentities(applyLibertyCJReviewedBaseline(model,cj)),healthcare);
- return compiled?applyLibertyCLIShortfallReview(applyLibertyHumanServicesStudyReview(applyLibertyExpandedBaselineReview(model))):model;
+ return compiled?applyLibertyHistoryGeographyReview(applyLibertyCLIShortfallReview(applyLibertyHumanServicesStudyReview(applyLibertyExpandedBaselineReview(model)))):model;
 }
 
 export async function reviewCourseCatalog({check=false}={}){

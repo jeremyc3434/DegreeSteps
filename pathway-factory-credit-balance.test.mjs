@@ -14,7 +14,7 @@ const kit={...committed,school:fresh.school,equivalencies:fresh.equivalencies,
  programs:[...fresh.programs.map(program=>({...program,file:committed.programs.find(original=>original.slug===program.slug).file})),...committed.programs.filter(program=>!migratedSlugs.has(program.slug))]};
 const target=value=>value.programs.find(program=>program.slug==='psychology-bs-online');
 const balance=program=>program.requirements.find(row=>row.id===program.modelFields.degreeCreditBalancePolicy.balanceRequirementIds[0]);
-const verify=value=>verifyKit(value,{asOf:'2026-12-01'}); // kits now carry 2026-12-01 policy re-checks
+const verify=value=>verifyKit(value,{asOf:'2026-12-06'}); // This roundtrip is built from current outputs, including the December6 Geography review.
 const creditErrors=result=>result.errors.filter(error=>error.code==='requirement-credits');
 
 test('the real migrated Liberty balance verifies only after production compilation validates its exact policy',async()=>{
@@ -23,6 +23,9 @@ test('the real migrated Liberty balance verifies only after production compilati
  assert.deepEqual(policy.balanceRequirementIds,['liberty-reviewed-the101-credit-balance']);
  assert.equal(model.requirements.find(row=>row.id===policy.balanceRequirementIds[0]).options[0].credits,1);
  assert.deepEqual((await verify(kit)).errors,[]);
+ const historical=await verifyKit(kit,{asOf:'2026-12-01'});
+ assert(historical.errors.some(error=>error.code==='school-date'),'The current migrated school revision cannot appear ready before its actual December6 review.');
+ assert(historical.errors.some(error=>error.file==='school.json'&&error.code==='source-date-future'&&error.message.includes('liberty-study-geog200-current-guide-20261206')),'Referenced December6 receiving-guide evidence must remain future evidence on December1.');
  assert.equal(JSON.stringify([...kit.providers])+JSON.stringify(kit.programs),before,'Verification does not repair or mutate the migrated kit');
 });
 

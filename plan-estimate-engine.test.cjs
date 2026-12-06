@@ -199,26 +199,32 @@ for(const [id,outside,university,terms,tuition,fees,tuitionAt12] of [
  assert.equal(JSON.stringify(f),before,'Pricing leaves the academic model, selected courses and original facts unchanged');
 });
 
-test('the current History CLI pathway prices48 university credits and keeps unknown academic-route fees out of the known subtotal',()=>{
+test('the current History CLI and Geography pathway prices45 university credits and keeps unknown academic-route fees out of the known subtotal',()=>{
  const target=historyShortfallReview.targets[0],f=fixture(target.modelId),before=JSON.stringify(f),result=Estimate.calculate(f);
  assert.equal(result.available,true,result.reason);assert.equal(result.status,'partial-range');assert.equal(result.rateEntryId,'liberty-online-2026-27');
- assert.deepEqual([result.counts.totalUnits,result.counts.outsideUnits,result.counts.remainingUniversityUnits],[120,72,48]);
+ assert.deepEqual([result.counts.totalUnits,result.counts.outsideUnits,result.counts.remainingUniversityUnits],[120,75,45]);
  const source=f.plan.rows.find(row=>row.requirementId===target.requirementId),balance=f.plan.rows.find(row=>row.requirementId===target.balance.requirementId);
  assert.equal(source.option.id,target.newOptionId);assert.equal(source.credits,3);assert.equal(source.option.sourceCredits,3);assert.equal(source.option.sourceCreditSystem,'semester');assert.equal(source.option.universityMapRecord.credits,4);
  assert.equal(source.option.mappingReviewId,historyShortfallReview.id);assert.equal(source.option.reviewedProofSha256,historyShortfallReview.proofSha256);
  assert.equal(balance.option.provider,'University');assert.equal(balance.option.code,'INFT 151');assert.equal(balance.credits,1);
  assert(source.option.conditions.some(note=>/CLI admission and transcript fees require confirmation/.test(note)),'Unknown academic admission and transcript fees remain explicit in the selected route');
+ const geography=f.plan.rows.find(row=>row.requirementId==='geog-200');assert.equal(geography.option.code,'SDCM-0037');assert.equal(geography.option.sourceCredits,3);assert.equal(geography.credits,3);assert.equal(geography.option.mappingReviewId,'liberty-history-geography-reviewed-2026-12-06');
  const cli=result.costs.providerBreakdown.find(item=>item.provider===target.provider);
  assert(cli);assert.equal(cli.courses,1);assert.equal(cli.cost,null,'Unverified provider fees cannot become a zero-dollar route');
  assert.equal(result.costs.outsideCourses,null,'The full outside-course basket stays unknown when one provider is unpriced');
  assert(result.costs.missing.includes('Christian Leaders Institute course prices are not included.'));assert.equal(result.costs.complete,false);
- assert.deepEqual(result.costs.universityTuition,{min:19680,max:20265});assert.deepEqual(result.costs.universityFees,{min:1147,max:1496});
+ assert.deepEqual(result.costs.universityTuition,{min:18450,max:19165});assert.deepEqual(result.costs.universityFees,{min:1147,max:1496});
  const priced=result.costs.providerBreakdown.filter(item=>item.cost!==null);
  assert.deepEqual(priced.map(item=>item.provider),['Sophia','Study.com']);
- const known={min:result.costs.universityTuition.min+result.costs.universityFees.min+priced.reduce((sum,item)=>sum+item.cost.min,0),max:result.costs.universityTuition.max+result.costs.universityFees.max+priced.reduce((sum,item)=>sum+item.cost.max,0)};
- assert.deepEqual(result.costs.knownRange,known);assert.deepEqual(result.costs.knownRange,{min:21695,max:23163},'The subtotal includes only verified known charges, with no invented CLI price');
+ // Pair each tuition scenario with its own semester fees. The maximum tuition
+ // occurs at a different load from the maximum fees; their independent maxima
+ // cannot be added as if they were one possible bill. At45 credits the lowest
+ // combined bill uses three full-time terms; the highest uses four terms with
+ // nine final credits billed at the published part-time rate.
+ const known={min:45*410+3*349+100+priced.reduce((sum,item)=>sum+item.cost.min,0),max:36*410+9*475+4*349+100+priced.reduce((sum,item)=>sum+item.cost.max,0)};
+ assert.deepEqual(result.costs.knownRange,known);assert.deepEqual(result.costs.knownRange,{min:20465,max:21933},'The subtotal includes only verified known charges, with no invented CLI price');
  const fixed=Estimate.calculate({...f,assumptions:{universityUnitsPerTermMin:18,universityUnitsPerTermMax:18}});
- assert.equal(fixed.status,'partial-range');assert.deepEqual(fixed.timing.universityTerms,{min:3,max:3});assert.deepEqual(fixed.costs.universityTuition,{min:48*410,max:48*410});assert.deepEqual(fixed.costs.universityFees,{min:3*349+100,max:3*349+100});
+ assert.equal(fixed.status,'partial-range');assert.deepEqual(fixed.timing.universityTerms,{min:3,max:3});assert.deepEqual(fixed.costs.universityTuition,{min:36*410+9*475,max:36*410+9*475},'The final nine-credit semester uses the published part-time rate');assert.deepEqual(fixed.costs.universityFees,{min:3*349+100,max:3*349+100});
  assert.equal(fixed.costs.outsideCourses,null);assert.equal(fixed.costs.providerBreakdown.find(item=>item.provider===target.provider).cost,null);
  assert(result.sources.some(source=>source.id==='liberty-online-tuition-fees'&&source.url===f.program.pricing.sourceUrl));assert(!result.sources.some(source=>source.id==='liberty-campus-fees'));
  assert.equal(result.timing.totalMonths,null);assert.equal(JSON.stringify(f),before,'Estimating the new route cannot alter source quantities, personal credits or saved selections');

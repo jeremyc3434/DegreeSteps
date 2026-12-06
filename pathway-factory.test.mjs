@@ -129,6 +129,28 @@ async function fixture(){
 async function verifyMutation(f,mutate){const data=clone(f.data);mutate(data);await f.write(data);const result=await verifyKit(await loadKit(f.dir),{asOf:'2026-11-20',routeIds:f.routeIds()});await f.write(f.data);return result;}
 const codes=result=>result.errors.map(e=>e.code);
 
+test('historical kit dates follow the referenced provider evidence closure while every shared entry remains structurally checked',async()=>{
+  const f=await fixture();
+  const addLaterResearch=data=>{
+    data.provider.sources.push(
+      {id:'later-original-source',url:'https://sophia.example/later-course',checkedOn:'2026-12-06'},
+      {id:'later-dependent-source',url:'https://sophia.example/later-review',checkedOn:'2026-12-06',sourceIds:['later-original-source']}
+    );
+    data.provider.courses.push({code:'SOPH-LATER',title:'Unrelated later research',sourceCredits:3,sourceCreditSystem:'semester',identitySourceIds:['later-dependent-source']});
+  };
+  try{
+    assert.deepEqual((await verifyMutation(f,addLaterResearch)).errors,[],'Unreferenced later course research cannot invalidate an earlier school kit.');
+    const used=await verifyMutation(f,data=>{addLaterResearch(data);data.provider.courses[0].identitySourceIds=['later-dependent-source'];});
+    assert.deepEqual(used.errors.filter(error=>error.code==='source-date-future').map(error=>error.message.match(/Source ([^ ]+)/)[1]).sort(),['later-dependent-source','later-original-source'],'Inherited provider identity evidence includes its transitive source dependencies.');
+    const direct=await verifyMutation(f,data=>{addLaterResearch(data);data.equivalencies.equivalencies[0].conditionSourceIds=['later-dependent-source'];});
+    assert.equal(direct.errors.filter(error=>error.code==='source-date-future').length,2,'Direct school-award references also require the full non-future source closure.');
+    assert(codes(await verifyMutation(f,data=>{addLaterResearch(data);delete data.provider.sources[1].url;})).includes('source-url'),'An unused shared source still needs a URL.');
+    assert(codes(await verifyMutation(f,data=>{addLaterResearch(data);data.provider.sources[1].checkedOn='2026-02-30';})).includes('source-date-invalid'),'Unused shared evidence cannot carry an invalid date.');
+    assert(codes(await verifyMutation(f,data=>{addLaterResearch(data);data.provider.sources[1].capture=join(f.base,'missing-provider-capture.txt');})).includes('capture-missing'),'Unused shared evidence still needs its declared capture.');
+    assert(codes(await verifyMutation(f,data=>{addLaterResearch(data);data.provider.courses.at(-1).sourceCredits=0;})).includes('source-credits'),'Every shared provider identity retains quantity validation.');
+  }finally{await f.cleanup();}
+});
+
 test('a grounded synthetic kit verifies, compiles in scope only and reports out-of-scope candidates',async()=>{
   const f=await fixture();
   try{

@@ -11,6 +11,7 @@ import {assessPathwayQuality} from './pathway-quality.mjs';
 import {loadKit,resolveKitDir} from './pathway-factory/lib.mjs';
 import {compileProgram,compileKit} from './pathway-factory/compile.mjs';
 import {migrate} from './pathway-factory/migrate-liberty.mjs';
+import {applyLibertyHistoryGeographyReview} from './liberty-history-geography-review.mjs';
 import {
   applyLibertyCLIShortfallReview as apply,
   validateLibertyCLIShortfallReview as validate,
@@ -241,7 +242,9 @@ async function originalHistoryModel(){
   for(const row of model.requirements)row.options=row.options.filter(option=>option.id!==target.newOptionId);
   model.unresolved=(model.unresolved||[]).filter(note=>note.id!==historyReview.id+':personal-academic-route');
   const native=model.requirements.find(row=>row.id===target.requirementId).options.find(option=>option.provider==='University');
-  model.reviewedBaselineChoices={...model.reviewedBaselineChoices,optionSelections:{...model.reviewedBaselineChoices.optionSelections,[target.requirementId]:native.id}};
+  const geography=model.requirements.find(row=>row.id==='geog-200').options.find(option=>option.provider==='University');
+  // Isolate the CLI review's original69→72 witness from the later Geography stage.
+  model.reviewedBaselineChoices={...model.reviewedBaselineChoices,optionSelections:{...model.reviewedBaselineChoices.optionSelections,[target.requirementId]:native.id,'geog-200':geography.id}};
   return model;
 }
 
@@ -274,7 +277,11 @@ test('the actual History factory compilation preserves its separate proof, raw r
   const source=model.requirements.find(row=>row.id===target.requirementId).options.find(option=>option.id===target.newOptionId);
   assert(source?.mappingEvidence);assert.equal(source.mappingEvidence.modelId,target.modelId);
   assert.equal(source.mappingEvidence.credits,3);assert.equal(source.sourceCredits,3);assert.equal(source.universityMapRecord.credits,4);
-  const reapplied=apply(model);assert.deepEqual(reapplied,model);
+  // The factory composes CLI before Geography; replay that same ordered chain
+  // so its final provenance remains at the newer independently reviewed stage.
+  const cliReapplied=apply(model);
+  assert.deepEqual(cliReapplied.requirements,model.requirements);
+  const reapplied=applyLibertyHistoryGeographyReview(cliReapplied);assert.deepEqual(reapplied,model);
   // Raw factory output precedes generic registry compilation, which adds
   // institutional options. The registry-based witness above verifies the plan.
   assert.equal(model.requirements.reduce((total,row)=>total+row.credits,0),120);

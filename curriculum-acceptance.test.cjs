@@ -52,7 +52,8 @@ test('all active source and standalone curricula load once per file and preserve
     ['curriculum-gcu-bsba-campus',{external:26,institutional:94}],
     ['curriculum-liberty-healthcare-administration-bs-online',{external:72,institutional:48}],
     ['curriculum-liberty-psychology-bs-online',{external:81,institutional:39}],
-    ['curriculum-liberty-history-bs-online',{external:69,institutional:51}],
+    // The ordinary journey keeps its existing non-CLI provider defaults.
+    ['curriculum-liberty-history-bs-online',{external:72,institutional:48}],
     ['curriculum-liberty-human-services-bs-online',{external:63,institutional:57}],
     ['curriculum-liberty-psychology-addictions-online',{external:69,institutional:51}],
     ['curriculum-liberty-interdisciplinary-aa-online',{external:39,institutional:21}],

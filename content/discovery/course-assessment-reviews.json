@@ -505,6 +505,26 @@
       "sha256": "05ee6505a7b29c3f93ec41c1ad46a8a80ec9fb22257a63afdc9f8d084217f77c",
       "captureMethod": "native-public-web-rendered-extract",
       "rawBodyCaptured": false
+    },
+    {
+      "id": "study-sdcm-0037-assessments-2026-12-06",
+      "provider": "Study.com",
+      "courseCodes": [
+        "SDCM-0037",
+        "Geography 101"
+      ],
+      "url": "https://study.com/academy/course/human-cultural-geography-course.html",
+      "title": "Study.com Geography 101 / SDCM-0037 course-specific assessment requirements",
+      "checkedOn": "2026-12-06",
+      "quote": "All Geography 101 exams are open-book and unproctored.",
+      "captureMethod": "native-public-web-rendered-extract",
+      "rawBodyCaptured": false,
+      "nativeReceiptPath": "content/research-batches/liberty-history-geography-2026-12-06/study-geography101-offering-20261206.json",
+      "nativeReceiptSha256": "922785dc5f4c428a5aed4c6cd3bd0a10bb83c962aea1b48167e87ca7405fba4c",
+      "nativeToolResult": {
+        "path": "content/research-batches/liberty-history-geography-2026-12-06/native-tool-result-02.json",
+        "sha256": "cdd2f6d08b2f00e9973399c4eb8282846295678a218a5fd9756be1e5e6be92dc"
+      }
     }
   ],
   "reviews": [
@@ -2377,6 +2397,39 @@
       "identityStatus": "unresolved-legacy-label",
       "excludedFromReviewedStartingPlans": true,
       "transferAcceptanceClaim": false
+    },
+    {
+      "id": "study-sdcm-0037-assessments-2026-12-06",
+      "provider": "Study.com",
+      "scope": "course",
+      "courseCodes": [
+        "SDCM-0037"
+      ],
+      "status": "unmonitored",
+      "label": "Open-book exams and two assignments",
+      "detail": "Geography 101 / SDCM-0037 lists two required assignments, chapter tests and a final exam. Its current course page explicitly describes Geography 101 exams as open-book and unproctored. This course-specific assessment review does not verify transfer acceptance or an individual award.",
+      "sourceIds": [
+        "study-sdcm-0037-assessments-2026-12-06"
+      ],
+      "checkedOn": "2026-12-06",
+      "courseIdentity": {
+        "aceId": "SDCM-0037",
+        "providerCourseCode": "Geography 101",
+        "sourceCredits": 3,
+        "sourceCreditSystem": "semester",
+        "sourceIds": [
+          "study-sdcm-0037-assessments-2026-12-06"
+        ]
+      },
+      "reviewedAssessmentFacts": {
+        "finalExam": true,
+        "requiredAssignments": 2,
+        "chapterTests": true,
+        "openBook": true,
+        "proctored": false,
+        "requiredLab": null
+      },
+      "reviewMethod": "Bind the exact current Geography 101 provider offering to its independently retained native extraction. The review date records observation, not an inferred assessment-policy effective date. Other Study.com courses and earlier completions do not inherit this review."
     }
   ]
 }

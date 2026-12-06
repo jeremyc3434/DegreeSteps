@@ -1,0 +1,34 @@
+{
+  "kind": "native-connector-extraction-observation",
+  "reviewedOn": "2026-12-06",
+  "captureScope": "Curated short excerpt and factual observations from retained native tool results or original dated program evidence. Not an origin HTTP response, HTTP200 receipt or original HTML/PDF bytes.",
+  "originHttpStatus": null,
+  "originBytesRetained": false,
+  "id": "ace-study-sdcm0037-current-period-20261206",
+  "url": "https://www.acenet.edu/National-Guide/Pages/Organization.aspx?oid=82099b28-9016-e811-810f-5065f38bf0e1",
+  "title": "ACE Study.com exact recommendation card and course link",
+  "publisher": "American Council on Education",
+  "nativeReference": "turn1655view2",
+  "retrieval": "Native research tool extraction; original tool payload retained separately.",
+  "excerpt": "SDCM-0037 06/01/2026 to 05/31/2029 Recommended credits: 3",
+  "findings": [
+    "Exact card shows the current June1,2026–May31,2029 recommendation.",
+    "Organization card link53 was clicked in retained native-tool-result03 and resolves to the same exact version5 course exhibit cid. No dates are invented from a blank selector."
+  ],
+  "reviewedFacts": {
+    "aceId": "SDCM-0037",
+    "recommendationStart": "2026-06-01",
+    "recommendationEnd": "2029-05-31",
+    "sourceCredits": 3,
+    "sourceCreditSystem": "semester",
+    "linkedCourseId": "700004d6-7b42-f111-88b5-000d3a3063b4"
+  },
+  "nativeToolResult": {
+    "path": "content/research-batches/liberty-history-geography-2026-12-06/native-tool-result-02.json",
+    "sha256": "cdd2f6d08b2f00e9973399c4eb8282846295678a218a5fd9756be1e5e6be92dc"
+  },
+  "linkedExhibitNativeToolResult": {
+    "path": "content/research-batches/liberty-history-geography-2026-12-06/native-tool-result-03.json",
+    "sha256": "a97fea459929368ea5cc67a1ecf9a7a657d323b548aaa5f61794841fe53b4a6a"
+  }
+}

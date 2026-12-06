@@ -1,0 +1,354 @@
+{
+  "kind": "liberty-history-geography-reviewed-evidence",
+  "version": 1,
+  "id": "liberty-history-geography-reviewed-2026-12-06",
+  "checkedOn": "2026-12-06",
+  "automaticApprovals": 0,
+  "studentCreditsAwarded": 0,
+  "retention": {
+    "manifestPath": "content/research-batches/liberty-history-geography-2026-12-06/manifest.json",
+    "manifestSha256": "ccbd452738bffd8fbd515b227d74a0c0ba69d85a2aa82e07777887b2ec660c8f",
+    "originHttpCaptureClaimed": false
+  },
+  "references": [
+    {
+      "id": "history-program-review",
+      "kind": "retained-program-review",
+      "originalPath": "content/curricula/snapshots/liberty/history-online-baseline-review-2026-11-24.json",
+      "path": "content/research-batches/liberty-history-geography-2026-12-06/history-program-review-retained-20261124.json",
+      "sha256": "6b402268417f7e96c1498b0f37d57da4a871a93db3420dfba119da1db91bc373",
+      "originalCheckedOn": "2026-11-24"
+    },
+    {
+      "id": "history-program-text",
+      "kind": "retained-program-text",
+      "originalPath": "content/source-captures/88dcc4ac8b0536dc.txt",
+      "path": "content/research-batches/liberty-history-geography-2026-12-06/history-program-text-retained-20261124.txt",
+      "sha256": "88dcc4ac8b0536dc707a2a4d0e261129337a204d2c30081956385d04dec152d4",
+      "originalCheckedOn": "2026-11-24"
+    }
+  ],
+  "sources": [
+    {
+      "id": "ace-study-sdcm0037-v5-20261206",
+      "kind": "ace",
+      "title": "ACE SDCM0037 Geography101 version5",
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=700004d6-7b42-f111-88b5-000d3a3063b4&oid=82099b28-9016-e811-810f-5065f38bf0e1&org=Study.com,+LLC",
+      "checkedOn": "2026-12-06",
+      "roles": [
+        "provider-identity",
+        "source-credit-recommendation"
+      ],
+      "provider": "Study.com",
+      "courseCodes": [
+        "SDCM-0037",
+        "Geography 101"
+      ],
+      "shortQuote": "Lower-Division Baccalaureate",
+      "nativeReceiptPath": "content/research-batches/liberty-history-geography-2026-12-06/ace-study-sdcm0037-v5-20261206.json",
+      "nativeReceiptSha256": "f413322341f9167f62c458c88586b410b59b40417c597f49c5f2c98ec1e83547",
+      "retrievalMethod": "Native research tool extraction; original tool payload retained separately.",
+      "originHttpCapture": false,
+      "reviewedFacts": {
+        "aceId": "SDCM-0037",
+        "aceVersion": 5,
+        "providerCourseCode": "Geography 101",
+        "sourceCredits": 3,
+        "sourceCreditSystem": "semester",
+        "sourceUpper": false,
+        "minimumPassingScore": 70
+      }
+    },
+    {
+      "id": "ace-study-sdcm0037-current-period-20261206",
+      "kind": "ace",
+      "title": "ACE Study.com exact recommendation card and course link",
+      "url": "https://www.acenet.edu/National-Guide/Pages/Organization.aspx?oid=82099b28-9016-e811-810f-5065f38bf0e1",
+      "checkedOn": "2026-12-06",
+      "roles": [
+        "recommendation-period"
+      ],
+      "provider": "Study.com",
+      "courseCodes": [
+        "SDCM-0037",
+        "Geography 101"
+      ],
+      "shortQuote": "SDCM-0037 06/01/2026 to 05/31/2029 Recommended credits: 3",
+      "nativeReceiptPath": "content/research-batches/liberty-history-geography-2026-12-06/ace-study-sdcm0037-current-period-20261206.json",
+      "nativeReceiptSha256": "74a3810f667beb537e407aef76798c77cfc8b0cc9c97a6ff47ad905eeae13e07",
+      "retrievalMethod": "Native research tool extraction; original tool payload retained separately.",
+      "originHttpCapture": false,
+      "reviewedFacts": {
+        "aceId": "SDCM-0037",
+        "recommendationStart": "2026-06-01",
+        "recommendationEnd": "2029-05-31",
+        "sourceCredits": 3,
+        "sourceCreditSystem": "semester",
+        "linkedCourseId": "700004d6-7b42-f111-88b5-000d3a3063b4"
+      }
+    },
+    {
+      "id": "study-geography101-offering-20261206",
+      "kind": "provider",
+      "title": "Geography101 Human & Cultural Geography current offering",
+      "url": "https://study.com/academy/course/human-cultural-geography-course.html",
+      "checkedOn": "2026-12-06",
+      "roles": [
+        "provider-identity",
+        "active-provider-offering"
+      ],
+      "provider": "Study.com",
+      "courseCodes": [
+        "SDCM-0037",
+        "Geography 101"
+      ],
+      "shortQuote": "The course transfers in for 3 semester hours as a lower-division course",
+      "nativeReceiptPath": "content/research-batches/liberty-history-geography-2026-12-06/study-geography101-offering-20261206.json",
+      "nativeReceiptSha256": "922785dc5f4c428a5aed4c6cd3bd0a10bb83c962aea1b48167e87ca7405fba4c",
+      "retrievalMethod": "Native research tool extraction; original tool payload retained separately.",
+      "originHttpCapture": false,
+      "reviewedFacts": {
+        "aceId": "SDCM-0037",
+        "providerCourseCode": "Geography 101",
+        "sourceCredits": 3,
+        "sourceCreditSystem": "semester",
+        "sourceUpper": false,
+        "offered": true
+      }
+    },
+    {
+      "id": "liberty-study-geog200-current-guide-20261206",
+      "kind": "university",
+      "title": "Liberty online Study.com guide: exact Geography101 award",
+      "url": "https://www.liberty.edu/online/wp-content/uploads/Study.com-Course-Equivalency-Guide.pdf",
+      "checkedOn": "2026-12-06",
+      "roles": [
+        "receiving-school-transfer-map"
+      ],
+      "provider": null,
+      "courseCodes": [],
+      "shortQuote": "SDCM-0037 Geography 101 Human & Cultural Geography 3 GEOG 200 Introduction to Geography 3",
+      "nativeReceiptPath": "content/research-batches/liberty-history-geography-2026-12-06/liberty-study-geog200-current-guide-20261206.json",
+      "nativeReceiptSha256": "190a0424caae746d9d48d44b4e7c2944e9f52df4a3204d7cac70264f1b811a73",
+      "retrievalMethod": "Native research tool extraction; original tool payload retained separately.",
+      "originHttpCapture": false,
+      "reviewedFacts": {
+        "aceId": "SDCM-0037",
+        "receivingCode": "GEOG 200",
+        "receivingCredits": 3,
+        "receivingCreditSystem": "semester",
+        "modality": "online",
+        "guideUpdated": "2026-05",
+        "sourcePage": 2
+      }
+    },
+    {
+      "id": "liberty-history-geog200-program-retained-20261124",
+      "kind": "university",
+      "title": "Retained exact HistoryBSOnline requirement and counted-once overlap",
+      "url": "https://catalog.liberty.edu/undergraduate/colleges-schools/arts-sciences/history-ba-bs/history-bs-online/",
+      "checkedOn": "2026-11-24",
+      "roles": [
+        "degree-placement",
+        "program-requirements"
+      ],
+      "provider": null,
+      "courseCodes": [],
+      "shortQuote": "Information Literacy Elective",
+      "nativeReceiptPath": "content/research-batches/liberty-history-geography-2026-12-06/liberty-history-geog200-program-retained-20261124.json",
+      "nativeReceiptSha256": "f0c092c4fb60570d500fa3cd9ac5cdf88843575159e7f34822bbbeef24e566f4",
+      "retrievalMethod": "Retained original program review/text; no fresh retrieval.",
+      "originHttpCapture": false,
+      "reviewedFacts": {
+        "modelId": "curriculum-liberty-history-bs-online",
+        "catalogYear": "2026-2027",
+        "modality": "online",
+        "receivingCode": "GEOG 200",
+        "receivingCredits": 3,
+        "creditsCountedOnce": 3
+      }
+    },
+    {
+      "id": "study-geography-generic-table-historical-20261206",
+      "kind": "provider",
+      "title": "Study.com generic credit table: retained older one-credit discrepancy",
+      "url": "https://study.com/support/solutions/articles/11000108349-upper-division-credit-or-lower-division-credit-at-study-com-",
+      "checkedOn": "2026-12-06",
+      "roles": [
+        "historical-context"
+      ],
+      "provider": "Study.com",
+      "courseCodes": [
+        "SDCM-0037",
+        "Geography 101"
+      ],
+      "shortQuote": "Geography 101: Human & Cultural Geography | 1 | lower",
+      "nativeReceiptPath": "content/research-batches/liberty-history-geography-2026-12-06/study-geography-generic-table-historical-20261206.json",
+      "nativeReceiptSha256": "a3c592b82f52fa22d582efd6537a3c9c94efce231987b042bb65014d796e102f",
+      "retrievalMethod": "Native research tool extraction; original tool payload retained separately.",
+      "originHttpCapture": false,
+      "reviewedFacts": {
+        "providerCourseCode": "Geography 101",
+        "observedGenericTableCredits": 1,
+        "tableHeaderModifiedOn": "2026-02-25",
+        "tableBodySaysUpdatedOn": "2024-04-25"
+      }
+    },
+    {
+      "id": "study-transcript-letter-grade-current-20261129",
+      "kind": "provider",
+      "title": "Online College Credit FAQs",
+      "url": "https://study.com/college/faq.html",
+      "checkedOn": "2026-11-29",
+      "shortQuote": "70-79% = C",
+      "nativeReceiptPath": "content/research-batches/liberty-history-geography-2026-12-06/study-transcript-letter-grade-current-20261129.json",
+      "nativeReceiptSha256": "64f6aca3bbe784aa9738d3bc943bb24f7746789a698187962bb6a0022e093e0d",
+      "retrievalMethod": "Native indexedcurrentofficialFAQ.",
+      "originHttpCapture": false,
+      "roles": [
+        "provider-grade-conversion"
+      ],
+      "provider": "Study.com",
+      "courseCodes": [],
+      "reviewedFacts": {
+        "transcriptPercentRange": [
+          70,
+          79
+        ],
+        "transcriptLetterGrade": "C"
+      }
+    }
+  ],
+  "identities": [
+    {
+      "id": "study-sdcm0037-v5-reviewed-20261206",
+      "provider": "Study.com",
+      "aceId": "SDCM-0037",
+      "aceVersion": 5,
+      "providerCourseCode": "Geography 101",
+      "title": "Human & Cultural Geography",
+      "sourceCredits": 3,
+      "sourceCreditSystem": "semester",
+      "sourceUpper": false,
+      "recommendationStart": "2026-06-01",
+      "recommendationEnd": "2029-05-31",
+      "minimumPassingScore": 70,
+      "sourceIds": [
+        "ace-study-sdcm0037-v5-20261206"
+      ],
+      "periodSourceIds": [
+        "ace-study-sdcm0037-current-period-20261206"
+      ],
+      "providerSourceIds": [
+        "study-geography101-offering-20261206"
+      ],
+      "gradeSourceIds": [
+        "study-transcript-letter-grade-current-20261129"
+      ],
+      "historicalContextSourceIds": [
+        "study-geography-generic-table-historical-20261206"
+      ],
+      "prerequisites": [],
+      "assessment": {
+        "kind": "course-specific-provider-review",
+        "requiredAssignments": 2,
+        "finalExamRequired": true,
+        "checkedOn": "2026-12-06",
+        "effectiveOn": null,
+        "sourceIds": [
+          "study-geography101-offering-20261206"
+        ]
+      }
+    }
+  ],
+  "awards": [
+    {
+      "id": "liberty-study-sdcm0037-geog200-online-reviewed-20261206",
+      "providerCode": "SDCM-0037",
+      "receivingCode": "GEOG 200",
+      "receivingTitle": "Introduction to Geography",
+      "credits": 3,
+      "creditSystem": "semester",
+      "format": "Online",
+      "catalogYear": "2026-2027",
+      "degreeLevel": "bachelor",
+      "sourcePage": 2,
+      "guideUpdated": "2026-05",
+      "sourceIds": [
+        "liberty-study-geog200-current-guide-20261206"
+      ],
+      "historicalAwardId": "liberty-online-sdcm-0037-geog-200",
+      "guideSpecifiesACEVersion": false
+    }
+  ],
+  "placements": [
+    {
+      "id": "liberty-history-geog200-online-placement-20261206",
+      "modelId": "curriculum-liberty-history-bs-online",
+      "school": "Liberty University",
+      "format": "Online",
+      "catalogYear": "2026-2027",
+      "requirementId": "geog-200",
+      "receivingCode": "GEOG 200",
+      "credits": 3,
+      "category": "major",
+      "group": "major-foundations",
+      "upper": false,
+      "totalCredits": 120,
+      "institutionMinCredits": 30,
+      "externalMaxCredits": 90,
+      "majorResidencyBasisCredits": 42,
+      "majorInstitutionFraction": 0.25,
+      "upperMinCredits": 30,
+      "sourceIds": [
+        "liberty-history-geog200-program-retained-20261124"
+      ],
+      "overlap": {
+        "requirementId": "geog-200",
+        "alsoSatisfies": "Information Literacy Elective",
+        "creditsCountedOnce": 3
+      },
+      "before": {
+        "outsideCredits": 72,
+        "universityCredits": 48,
+        "totalCredits": 120,
+        "upperCredits": 42,
+        "majorInstitutionalCredits": 36
+      },
+      "after": {
+        "outsideCredits": 75,
+        "universityCredits": 45,
+        "totalCredits": 120,
+        "upperCredits": 42,
+        "majorInstitutionalCredits": 33
+      }
+    }
+  ],
+  "targets": [
+    {
+      "id": "history-geog200-sdcm0037-v5-20261206",
+      "modelId": "curriculum-liberty-history-bs-online",
+      "requirementId": "geog-200",
+      "identityId": "study-sdcm0037-v5-reviewed-20261206",
+      "awardId": "liberty-study-sdcm0037-geog200-online-reviewed-20261206",
+      "placementId": "liberty-history-geog200-online-placement-20261206",
+      "fromOptionId": "university-geog-200",
+      "newOptionId": "liberty-reviewed-study-sdcm-0037-history-geog-200-20261206",
+      "mappingReviewId": "liberty-history-geography-reviewed-2026-12-06",
+      "setReviewedBaselineChoice": true,
+      "conditions": [
+        "Complete the reviewed version5 course within its June1,2026–May31,2029 recommendation period; individual completion is not assumed.",
+        "Earn the minimum70% passing score and the official provider transcript grade; Study.com documents70–79% asC. Submit the official transcript for individual evaluation.",
+        "Complete the required two written assignments, chapter tests and final exam before claiming course completion.",
+        "Submit Liberty’s Future Course Request before enrolling and retain individual catalog, nonduplication and applicable residency checks.",
+        "GEOG200 supplies one3-credit major-foundation allocation and its published information-literacy overlap; it does not create three additional general-education credits."
+      ]
+    }
+  ],
+  "independentFactReview": {
+    "reviewedOn": "2026-12-06",
+    "status": "verified-primary-chain",
+    "note": "Current native ACE exhibit and exact linked period, active provider offering and online receiving guide were independently rechecked. Local independent placement probe preserved the counted-once overlap and academic limits. Exact current program opens fail; original November24 program text/review are retained without refreshed dates. This draft packet is not publication or personal approval."
+  },
+  "sharedProofSha256": "a8c3be6c1e41bde829dd0e26116e36fdf190ca531aba0ec7c05e5b1cd4e353d1"
+}

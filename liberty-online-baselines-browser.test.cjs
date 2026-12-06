@@ -15,8 +15,9 @@ const BASE = (process.env.DEGREEPATH_TEST_URL || 'http://127.0.0.1:8133/').repla
 const KEY = 'degreepath-guide-v3';
 const ARTIFACTS = process.env.DEGREEPATH_BASELINE_ARTIFACTS || '/tmp/degreesteps-liberty-online-baselines-browser';
 const cases = [
-  {modelId:'curriculum-liberty-history-bs-online', outside:69, estimate:'$22,925–$24,393'},
-  {modelId:'curriculum-liberty-human-services-bs-online', outside:60, estimate:'$27,098–$28,637'},
+  // This journey keeps the existing default providers; CLI is not auto-enabled.
+  {modelId:'curriculum-liberty-history-bs-online', outside:72, estimate:'$21,695–$23,163'},
+  {modelId:'curriculum-liberty-human-services-bs-online', outside:63, estimate:'$25,868–$27,472'},
   {modelId:'curriculum-liberty-psychology-addictions-online', outside:69, estimate:'$23,061–$24,762'}
 ].map(item => {
   const route = catalog.pathways.find(route => route.modelId === item.modelId);
@@ -84,10 +85,10 @@ async function test(name, fn) {
     assert.match(await page.locator('#sheet-footer').innerText(), /Degree total: 120 credits/);
     assert.equal(await page.locator('.course-plan-unavailable,.course-plan-pending').count(), 0, 'The ready route cannot end at a research or requirements dead end');
     await page.waitForFunction(expected => document.querySelector('[data-summary-cost]')?.textContent === expected, config.estimate);
-    if (width <= 700) {
-      assert.equal(await page.locator('[data-glance-cost]').innerText(), config.estimate, 'The phone repeats the same published-price range');
-      await page.locator('[data-phone-fold="cost"]').click();
-    }
+    assert(await page.locator('[data-summary-cost]').isVisible(), 'The published-price range is visible in the current plan header');
+    const costDetails = page.locator('.plan-detail-section').filter({has:page.getByText('Cost estimates & savings', {exact:true})});
+    assert(await costDetails.locator(':scope > summary').isVisible(), 'A visible cost disclosure opens the current plan design on phone and desktop');
+    await costDetails.locator(':scope > summary').click();
     const estimate = page.locator('#sheet-savings .plan-estimate');
     assert(await estimate.isVisible(), 'The student can open a sourced cost range rather than an unpriced-plan warning');
     assert.equal(await estimate.locator('.plan-estimate-heading strong').innerText(), config.estimate);
@@ -101,24 +102,23 @@ async function test(name, fn) {
     assert.match(await costDialog.innerText(), /living costs|Housing/);
     await page.locator('#close-sheet-dialog').click();
     await costDialog.waitFor({state:'hidden'});
-    if (width <= 700) await page.locator('[data-phone-fold="cost"]').click();
-    // The phone glance deliberately replaces the wider-screen next-action card.
-    const next = width <= 700 ? page.locator('.sheet-glance-next') : page.locator('[aria-label="Your next action"]');
+    await costDetails.locator(':scope > summary').click();
+    const next = page.locator('[aria-label="Your next action"]');
     await next.waitFor();
-    const nextTitle = width <= 700 ? next.locator('strong') : next.locator('h2');
+    assert(await next.isVisible(), 'The current design presents its next action on phone and desktop');
+    const nextTitle = next.locator('h2');
     assert((await nextTitle.innerText()).trim(), 'The plan gives a concrete next action');
-    const nextLink = width <= 700 ? next : next.locator('a.button.primary');
+    const notEnrolled = next.getByRole('button', {name:'No, not yet', exact:true});
+    assert(await notEnrolled.isVisible(), 'A fresh student receives the school enrollment question before course recommendations');
+    await notEnrolled.click();
+    const nextLink = next.locator('a.button.primary');
+    assert(await nextLink.isVisible(), 'Answering the enrollment question reveals an actionable next-step link');
     const nextURL = new URL(await nextLink.getAttribute('href'), BASE);
     assert.equal(nextURL.origin, new URL(BASE).origin);
     const tasks = page.locator('#sheet-task-panel');
-    if (width <= 700) {
-      const openTasks = tasks.locator(':scope > summary');
-      assert(await openTasks.isVisible(), 'The phone provides a visible checklist control beside its next-step link');
-      await openTasks.click();
-    } else {
-      assert(await next.getByRole('button', {name:'All tasks', exact:true}).isVisible());
-      await next.getByRole('button', {name:'All tasks', exact:true}).click();
-    }
+    const openTasks = tasks.locator(':scope > summary');
+    assert(await openTasks.isVisible(), 'The current design provides a visible full-checklist control');
+    await openTasks.click();
     assert.equal(await tasks.evaluate(node => node.open), true, 'The next-action control opens the full checklist');
     await tasks.locator('.dc-checklist > summary').click();
     const planningTasks = tasks.locator('.dc-group[data-dc-open="group:planning"]');

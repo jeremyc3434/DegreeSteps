@@ -44,6 +44,25 @@ export function quotedClaims(kit){
   return claims;
 }
 
+/** Shared provider files contain research for other schools and later dates.
+ * A historical school check must date-check only its own provider dependency
+ * closure. Structural, unit, URL and capture checks still inspect every shared
+ * entry below; no referenced future evidence can become usable by being shared.
+ */
+function providerSourceDependencyIds(kit,allSources){
+  const ids=new Set(sourceRefs({school:kit.school,programs:kit.programs,equivalencies:kit.equivalencies}).map(ref=>ref.id));
+  for(const row of list(kit.equivalencies.equivalencies)){
+    const course=list(kit.providers.get(row.provider)?.courses).find(course=>course.code===row.code);
+    if(course)for(const ref of sourceRefs(mergeProviderIdentity(course,row)))ids.add(ref.id);
+  }
+  // A source may depend on another source. Keep every revision in the graph,
+  // including explicit school/program overrides, rather than dropping an edge.
+  const sources=new Map();
+  for(const[,source]of allSources){if(!sources.has(source.id))sources.set(source.id,[]);sources.get(source.id).push(source);}
+  for(const id of ids)for(const source of sources.get(id)||[])for(const ref of sourceRefs(source))ids.add(ref.id);
+  return ids;
+}
+
 export async function verifyKit(kit,{asOf=today(),routeIds,base=root}={}){
   const errors=[],warnings=[],candidates=[],captures=new Map();
   const error=(file,code,message)=>errors.push({file,code,message}),warn=(file,code,message)=>warnings.push({file,code,message});
@@ -54,8 +73,10 @@ export async function verifyKit(kit,{asOf=today(),routeIds,base=root}={}){
   if(!dateOnly(school.checkedOn)||school.checkedOn>asOf)error('school.json','school-date','school.json checkedOn must be a real date that is not in the future.');
   const routes=routeIds||await knownRouteIds(base);for(const r of [...list(school.routes),...list(school.publish?.documents).flatMap(d=>list(d.routes))])routes.add(r.id);
 
-  // Sources: every source needs a real, non-future checked date and a URL.
+  // Every source needs a real checked date and URL. Non-future evidence is a
+  // school/program invariant and applies to its referenced provider closure.
   const allSources=[...list(school.sources).map(s=>['school.json',s]),...kit.programs.flatMap(p=>list(p.sources).map(s=>[p.file,s])),...[...kit.providers.values()].flatMap(p=>list(p.sources).map(s=>[p.file,s]))];
+  const sharedProviderSources=new Set([...kit.providers.values()].flatMap(provider=>list(provider.sources))),providerDependencies=providerSourceDependencyIds(kit,allSources);
   // A school or program that knowingly carries another revision of a shared source id lists it in sourceOverrides.
   const seen=new Map(),overrides=new Map([['school.json',new Set(list(school.sourceOverrides))],...kit.programs.map(p=>[p.file,new Set(list(p.sourceOverrides))])]);
   for(const[file,s]of allSources){
@@ -65,7 +86,7 @@ export async function verifyKit(kit,{asOf=today(),routeIds,base=root}={}){
     const date=sourceDate(s);
     if(!date)error(file,'source-date-missing',`Source ${s.id} has no checked date.`);
     else if(!dateOnly(date))error(file,'source-date-invalid',`Source ${s.id} has an invalid checked date ${date}.`);
-    else if(date>asOf)error(file,'source-date-future',`Source ${s.id} is checked in the future (${date} > ${asOf}).`);
+    else if(date>asOf&&(!sharedProviderSources.has(s)||providerDependencies.has(s.id)))error(file,'source-date-future',`Source ${s.id} is checked in the future (${date} > ${asOf}).`);
     if(!s.url)error(file,'source-url',`Source ${s.id} has no url.`);
     if(s.capture&&!(await captureText(captures,s.capture,base)).text)error(file,'capture-missing',`Source ${s.id} capture ${s.capture} is ${(await captureText(captures,s.capture,base)).error}.`);
   }

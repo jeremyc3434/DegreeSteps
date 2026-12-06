@@ -115,8 +115,8 @@ test('conditional alternatives and a newly discovered academic question remain b
 });
 
 
-test('the separate December6 CLI-enabled History default uses the source-bound three-credit option and one-credit balance',()=>{
- const target=currentShortfallReview.targets[0],plan=Planner.generate(model,{providers:[...model.defaultProviders,target.provider],allowConditional:false,priority:'transfer',completed:[],optionSelections:model.reviewedBaselineChoices.optionSelections,optimizationNodeBudget:12000}),quality=assessPathwayQuality({model,plan,asOf:currentShortfallReview.checkedOn});
+test('the separate December6 CLI-only History witness uses the source-bound three-credit option and one-credit balance',()=>{
+ const target=currentShortfallReview.targets[0],plan=Planner.generate(model,{providers:[...model.defaultProviders,target.provider],allowConditional:false,priority:'transfer',completed:[],optionSelections:{...model.reviewedBaselineChoices.optionSelections,'geog-200':originalSelections['geog-200']},optimizationNodeBudget:12000}),quality=assessPathwayQuality({model,plan,asOf:currentShortfallReview.checkedOn});
  assert.equal(review.checkedOn,'2026-11-24');assert.equal(currentShortfallReview.checkedOn,'2026-12-06');
  assert.equal(quality.publication.ready,true);assert.equal(plan.validation.academicCountsValid,true);assert.equal(plan.validation.policyChecksComplete,true);
  assert.deepEqual([plan.totals.accounted,plan.totals.external,plan.totals.institutional,plan.totals.upper,plan.totals.majorInstitutional],[120,72,48,42,36]);

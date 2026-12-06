@@ -13,7 +13,7 @@ const review=await readLibertyCLIReligionReview(),kit=await loadKit(join(kitsRoo
 const currentDataAsOf='2026-12-06'; // Includes the separate December6 History placement review; the older CLI source and receiving packets retain their original dates.
 const shortfallCases=[
  {review:shortfallReview,target:shortfallReview.targets.find(target=>target.modelId==='curriculum-liberty-psychology-bs-online'),totals:[81,39,120],previousAsOf:'2026-11-28'},
- {review:historyShortfallReview,target:historyShortfallReview.targets.find(target=>target.modelId==='curriculum-liberty-history-bs-online'),totals:[72,48,120],previousAsOf:'2026-11-28'}
+ {review:historyShortfallReview,target:historyShortfallReview.targets.find(target=>target.modelId==='curriculum-liberty-history-bs-online'),totals:[72,48,120],optionSelections:{'geog-200':'university-geog-200'},previousAsOf:'2026-11-28'}
 ];
 const shortfalls=new Map(shortfallCases.map(item=>[item.target.modelId,item]));
 const {doc}=compileKit(kit),awardIds=new Set(review.awards.map(award=>award.id));
@@ -125,7 +125,7 @@ test('the existing canonical Liberty baselines and exact reviewed History additi
     assert(!plan.rows.some(row=>isReligionOption(row.option||{})),id+' retains its reviewed baseline choices');
     const requirement=model.requirements.find(requirement=>requirement.code==='THEO 104');
     const reviewed=shortfalls.get(id),shortfall=reviewed?.target,optionId=reviewed?shortfall.newOptionId:'liberty-cli-the-101-to-theo-104';
-    const selected=Planner.generate(model,{providers,allowConditional:true,priority:'transfer',completed:[],optimizationNodeBudget:12000,optionSelections:{[requirement.id]:optionId}});
+    const selected=Planner.generate(model,{providers,allowConditional:true,priority:'transfer',completed:[],optimizationNodeBudget:12000,optionSelections:{...reviewed?.optionSelections,[requirement.id]:optionId}});
     assert.equal(selected.rows.find(row=>row.requirementId===requirement.id).option.id,optionId,'an eligible explicit student choice overrides the retained baseline');
     const selectedQuality=assessPathwayQuality({model,plan:selected,asOf:currentDataAsOf});
     if(reviewed){

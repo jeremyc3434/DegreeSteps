@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile,mkdtemp,mkdir,writeFile,access,rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {loadPublicPlans,buildPublicPlan,publicPlanDefinitions,renderPublicPlan,renderPublicPlanHub,removeObsoletePreviews} from './public-plan-pages.mjs';
+import {loadPublicPlans,buildPublicPlan,publicPlanDefinitions,renderPublicPlan,renderPublicPlanHub,renderPlanCard,removeObsoletePreviews} from './public-plan-pages.mjs';
 const plans=await loadPublicPlans();
 
 test('public degree previews reproduce all fully reviewed zero-record baselines in their actual receiving units',async()=>{
@@ -58,6 +58,12 @@ test('public plan prices use their actual selected courses with visible assumpti
   assert.equal(plan.estimate.available,true,plan.id);assert.equal(plan.estimate.costs.complete,false);
   assert.equal(plan.estimate.counts.totalUnits,plan.total);
   const html=renderPublicPlan(plan,plans);
+  const card=renderPlanCard(plan);
+  if(plan.estimate.status==='partial-range'){
+   assert.match(card,/Known charges so far/);
+   assert.match(card,/Some course prices not included/,'Missing provider charges must be visible before opening the plan');
+   assert.doesNotMatch(card,/Planning estimate/);
+  }else assert.match(card,/Planning estimate/);
   assert.match(html,/Estimated cost and time/);assert.match(html,/Before aid/);assert.match(html,/Rates, pace assumptions &amp; exclusions|Rates, pace assumptions & exclusions/);
   assert.match(html,/not a complete cost of attendance/);assert.match(html,/Free, no account needed/);
  }

@@ -27,7 +27,7 @@ const interdisciplinaryAAAwards=new Set([
  'liberty-online-baseline-soph-0001-to-math-121',
  'liberty-online-baseline-sdcm-0047-to-cstu-101'
 ]);
-const currentDataAsOf='2026-12-01'; // Includes the scoped additions and the 2026-12-01 Liberty catalog and Sophia guide re-checks; original source dates remain unchanged.
+const currentDataAsOf='2026-12-06'; // Current compiled/migrated output includes the December6 Geography review; original school, catalog and award source dates remain unchanged.
 const cognateDocuments=[
   'content/curricula/liberty-psychology-criminal-psychology-online.json',
   'content/curricula/liberty-psychology-developmental-psychology-online.json',
@@ -84,6 +84,8 @@ test('a registry migration preserves all compiled models and canonical authored 
   assert.deepEqual(parity(doc.models,compiled.models),[],'every model, requirement, option id and evidence field survives migration');
   assert.deepEqual(parity(fresh.documents.flatMap(document=>document.models),compiled.models),[]);
   assert.deepEqual((await verifyKit(roundtrip,{asOf:currentDataAsOf})).errors,[]);
+  const earlier=await verifyKit(roundtrip,{asOf:'2026-12-01'});
+  assert(earlier.errors.some(error=>error.file==='school.json'&&error.code==='source-date-future'&&error.message.includes('liberty-study-geog200-current-guide-20261206')),'The current migrated receiving-guide dependency cannot become ready before its December6 review.');
   assert.equal(await runGuards(roundtrip,compiled),guards.length);
   const authored=kit.equivalencies.equivalencies.filter(row=>row.authored),rows=new Map(fresh.equivalencies.equivalencies.map(row=>[row.id,row]));
   for(const row of authored){
