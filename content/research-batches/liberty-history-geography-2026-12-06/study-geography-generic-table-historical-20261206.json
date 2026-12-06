@@ -1,0 +1,29 @@
+{
+  "kind": "native-connector-extraction-observation",
+  "reviewedOn": "2026-12-06",
+  "captureScope": "Curated short excerpt and factual observations from retained native tool results or original dated program evidence. Not an origin HTTP response, HTTP200 receipt or original HTML/PDF bytes.",
+  "originHttpStatus": null,
+  "originBytesRetained": false,
+  "id": "study-geography-generic-table-historical-20261206",
+  "url": "https://study.com/support/solutions/articles/11000108349-upper-division-credit-or-lower-division-credit-at-study-com-",
+  "title": "Study.com generic credit table: retained older one-credit discrepancy",
+  "publisher": "Study.com",
+  "nativeReference": "turn1656view3",
+  "retrieval": "Native research tool extraction; original tool payload retained separately.",
+  "excerpt": "Geography 101: Human & Cultural Geography | 1 | lower",
+  "findings": [
+    "Generic table still prints one lower-division credit. Its displayed modification date predates the current ACE version5 recommendation start.",
+    "The exact current course offering and ACE exhibit agree on three original semester credits. This generic table is not a current identity source.",
+    "Do not recast historical learner records or infer a specific one-credit ACE version/window from this table."
+  ],
+  "reviewedFacts": {
+    "providerCourseCode": "Geography 101",
+    "observedGenericTableCredits": 1,
+    "tableHeaderModifiedOn": "2026-02-25",
+    "tableBodySaysUpdatedOn": "2024-04-25"
+  },
+  "nativeToolResult": {
+    "path": "content/research-batches/liberty-history-geography-2026-12-06/native-tool-result-03.json",
+    "sha256": "a97fea459929368ea5cc67a1ecf9a7a657d323b548aaa5f61794841fe53b4a6a"
+  }
+}

@@ -57,7 +57,7 @@ async function personalized(page,config,ids=[human.id,history.id]){
 }
 async function metric(node,name){const text=await node.locator('[data-personal-'+name+']').innerText();const value=Number(text.replace(/[^\d.]/g,''));assert(Number.isFinite(value),'The '+name+' metric is numeric');return value;}
 async function correctMetrics(page,config){
- for(const [route,university]of[[human,60],[history,45]]){
+ for(const [route,university]of[[human,60],[history,42]]){
   const node=card(page,config,route.id);
   assert.equal(await metric(node,'earned'),3,'Only the completed Sophia course counts as finished');
   assert.equal(await metric(node,'in-progress'),3,'A course being taken stays separate from finished work');
@@ -98,7 +98,7 @@ async function run(name,fn){
    const{page,initial}=await open(config,width,true,'q=Liberty&level=bachelor&format=online&confirm=0'+(width===1440?'&fit=1':''));await personalized(page,config);await correctMetrics(page,config);await preserved(page,initial);
    await page.locator(config.checkbox).uncheck();assert.equal(new URL(page.url()).searchParams.get('fit'),'0');
    assert.equal(await page.locator(config.cards+' [data-personal-state="ready"]').count(),0,'Turning personalization off restores template facts');
-   assert.match(await card(page,config,history.id).locator(config.baseline).innerText(),/\b51\b/,'The ordinary History template has 51 university credits, distinct from this learner’s 45');
+   assert.match(await card(page,config,history.id).locator(config.baseline).innerText(),/\b45\b/,'The ordinary History template has 45 university credits, distinct from this learner’s 42');
    await page.reload({waitUntil:'domcontentloaded'});await page.locator(config.cards).first().waitFor();assert(!await page.locator(config.checkbox).isChecked());
    assert.equal(new URL(page.url()).searchParams.get('fit'),'0');await preserved(page,initial);
    if(name==='start'){
@@ -117,7 +117,7 @@ async function run(name,fn){
   await run(name+' keeps ordinary discovery clear for a student with no courses at '+width+'px',async()=>{
    const{page,initial}=await open(config,width,false);const control=page.locator(config.checkbox);if(await control.count())assert(!await control.isChecked(),'A student without courses is not shown an invented personalized match');
    assert.equal(await page.locator(config.cards+' [data-personal-state="ready"]').count(),0);
-   assert.match(await card(page,config,history.id).locator(config.baseline).innerText(),/\b51\b/);
+   assert.match(await card(page,config,history.id).locator(config.baseline).innerText(),/\b45\b/);
    let visibleEntry=false;for(const link of await page.locator('a[href*="import-courses"],a[href*="courses.html"]').all())if(await link.isVisible()){visibleEntry=true;break;}assert(visibleEntry,'A course repository or upload entry is visibly reachable');
    await preserved(page,initial);await noOverflow(page);
   });
@@ -130,7 +130,7 @@ async function run(name,fn){
   assert.deepEqual(next.learning,initial.learning,'Choosing a degree keeps original credits, units, statuses and notes');assert.deepEqual(next.sheet.notes,initial.sheet.notes);
   assert.deepEqual(next.scenarios[human.id],initial.scenarios[human.id],'The prior degree settings remain recoverable');assert.deepEqual(next.savings[human.modelId],initial.savings[human.modelId]);
   const entry=registry.models.find(model=>model.id===history.modelId),payload=JSON.parse(await fs.readFile(path.join(__dirname,'dist',entry.path),'utf8')),model=(Array.isArray(payload)?payload:payload.models||[payload]).find(model=>model.id===history.modelId);
-  const actual=Journey.buildDraft(next,catalog,[model]);assert.equal(actual.program.id,history.modelId);assert.equal(actual.plan.rows.filter(row=>row.status==='planned'&&row.institutional).reduce((sum,row)=>sum+row.credits,0),45,'The adopted plan retains the 45 university credits shown in its personalized preview');
+  const actual=Journey.buildDraft(next,catalog,[model]);assert.equal(actual.program.id,history.modelId);assert.equal(actual.plan.rows.filter(row=>row.status==='planned'&&row.institutional).reduce((sum,row)=>sum+row.credits,0),42,'The adopted plan retains the 42 university credits shown in its personalized preview');
   await noOverflow(page);
  });
  assert(count>0,'At least one real personal discovery journey ran');assert.deepEqual(errors,[]);assert.deepEqual(privateNetwork,[],'Private course records and notes stay in the browser worker, outside network requests');console.log(count+' personal degree-fit browser journeys passed.');

@@ -1,0 +1,31 @@
+{
+  "kind": "native-connector-extraction-observation",
+  "reviewedOn": "2026-12-06",
+  "captureScope": "Curated short excerpt and factual observations from retained native tool results or original dated program evidence. Not an origin HTTP response, HTTP200 receipt or original HTML/PDF bytes.",
+  "originHttpStatus": null,
+  "originBytesRetained": false,
+  "id": "ace-study-sdcm0037-v5-20261206",
+  "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=700004d6-7b42-f111-88b5-000d3a3063b4&oid=82099b28-9016-e811-810f-5065f38bf0e1&org=Study.com,+LLC",
+  "title": "ACE SDCM0037 Geography101 version5",
+  "publisher": "American Council on Education",
+  "nativeReference": "turn1657view0",
+  "retrieval": "Native research tool extraction; original tool payload retained separately.",
+  "excerpt": "Lower-Division Baccalaureate",
+  "findings": [
+    "Exact current exhibit identifies SDCM0037,version5,Geography101,three lower-division semester hours and minimum passing score70.",
+    "The recommendation-period selector is not rendered in this extraction. The current organization card and its exact click-through are retained separately."
+  ],
+  "reviewedFacts": {
+    "aceId": "SDCM-0037",
+    "aceVersion": 5,
+    "providerCourseCode": "Geography 101",
+    "sourceCredits": 3,
+    "sourceCreditSystem": "semester",
+    "sourceUpper": false,
+    "minimumPassingScore": 70
+  },
+  "nativeToolResult": {
+    "path": "content/research-batches/liberty-history-geography-2026-12-06/native-tool-result-04.json",
+    "sha256": "0fd5ccf1b878f5b58ff87ccdc0bf2b17dbdf0af41ff7e1e78f47bd7e65a07cfa"
+  }
+}

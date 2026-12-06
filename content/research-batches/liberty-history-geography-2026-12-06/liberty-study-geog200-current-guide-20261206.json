@@ -1,0 +1,32 @@
+{
+  "kind": "native-connector-extraction-observation",
+  "reviewedOn": "2026-12-06",
+  "captureScope": "Curated short excerpt and factual observations from retained native tool results or original dated program evidence. Not an origin HTTP response, HTTP200 receipt or original HTML/PDF bytes.",
+  "originHttpStatus": null,
+  "originBytesRetained": false,
+  "id": "liberty-study-geog200-current-guide-20261206",
+  "url": "https://www.liberty.edu/online/wp-content/uploads/Study.com-Course-Equivalency-Guide.pdf",
+  "title": "Liberty online Study.com guide: exact Geography101 award",
+  "publisher": "Liberty University",
+  "nativeReference": "turn1657view1",
+  "retrieval": "Native research tool extraction; original tool payload retained separately.",
+  "excerpt": "SDCM-0037 Geography 101 Human & Cultural Geography 3 GEOG 200 Introduction to Geography 3",
+  "findings": [
+    "Current native PDF extraction contains the exact Geography row on physical page2.",
+    "The PDF says updatedMay2026. ObservationDecember6 does not change that document date.",
+    "The guide maps ACE ID and named course; it does not print a separate ACE version restriction or award an individual student credit."
+  ],
+  "reviewedFacts": {
+    "aceId": "SDCM-0037",
+    "receivingCode": "GEOG 200",
+    "receivingCredits": 3,
+    "receivingCreditSystem": "semester",
+    "modality": "online",
+    "guideUpdated": "2026-05",
+    "sourcePage": 2
+  },
+  "nativeToolResult": {
+    "path": "content/research-batches/liberty-history-geography-2026-12-06/native-tool-result-04.json",
+    "sha256": "0fd5ccf1b878f5b58ff87ccdc0bf2b17dbdf0af41ff7e1e78f47bd7e65a07cfa"
+  }
+}

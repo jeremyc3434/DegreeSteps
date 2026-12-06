@@ -1,0 +1,32 @@
+{
+  "kind": "native-connector-extraction-observation",
+  "reviewedOn": "2026-12-06",
+  "captureScope": "Curated short excerpt and factual observations from retained native tool results or original dated program evidence. Not an origin HTTP response, HTTP200 receipt or original HTML/PDF bytes.",
+  "originHttpStatus": null,
+  "originBytesRetained": false,
+  "id": "study-geography101-offering-20261206",
+  "url": "https://study.com/academy/course/human-cultural-geography-course.html",
+  "title": "Geography101 Human & Cultural Geography current offering",
+  "publisher": "Study.com",
+  "nativeReference": "turn1655view0",
+  "retrieval": "Native research tool extraction; original tool payload retained separately.",
+  "excerpt": "The course transfers in for 3 semester hours as a lower-division course",
+  "findings": [
+    "Exact active course page lists three lower-division semester hours and SDCM0037.",
+    "Course page states no prerequisites, two required assignments and a final exam.",
+    "Course-specific exams are described as open-book and unproctored. This is not a provider-wide promise.",
+    "No dated assessment-change notice was reviewed; observation date is not an effective date."
+  ],
+  "reviewedFacts": {
+    "aceId": "SDCM-0037",
+    "providerCourseCode": "Geography 101",
+    "sourceCredits": 3,
+    "sourceCreditSystem": "semester",
+    "sourceUpper": false,
+    "offered": true
+  },
+  "nativeToolResult": {
+    "path": "content/research-batches/liberty-history-geography-2026-12-06/native-tool-result-02.json",
+    "sha256": "cdd2f6d08b2f00e9973399c4eb8282846295678a218a5fd9756be1e5e6be92dc"
+  }
+}

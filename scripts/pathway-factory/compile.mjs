@@ -5,6 +5,7 @@ import {pathToFileURL} from 'node:url';
 import {clone,list,slug,sourceRefs,awardFields,inScope,requirementMatcher,rowStatus,programUnits,publishableReview,parsePlacement,sourceIndex,loadKit,kitDirs,exists,resolveKitDir,writeJSON,parseArgs,isMain,root,slotPieces,slotUpperOnly,slotRowsFor,institutionChoicesFor,courseCodeKey,mergeProviderIdentity} from './lib.mjs';
 import {applyLibertyHumanServicesStudyReview} from '../liberty-human-services-study-review.mjs';
 import {applyLibertyCLIShortfallReview} from '../liberty-cli-shortfall-review.mjs';
+import {applyLibertyHistoryGeographyReview} from '../liberty-history-geography-review.mjs';
 
 /** Fields that exist only in the kit (grounding/review metadata) and never enter a compiled model. */
 const kitOnlyRequirementFields=['quotes','institutionOptions','optionRows','namedInstitutionChoicesReviewed'];
@@ -194,7 +195,7 @@ export function compileKit(kit){
   // registry deliberately does not re-enrich an already compiled school kit.
   const models=programs.map(p=>{
     const model=compileProgram(kit,p);
-    return kit.school.id==='liberty'?applyLibertyCLIShortfallReview(applyLibertyHumanServicesStudyReview(model)):model;
+    return kit.school.id==='liberty'?applyLibertyHistoryGeographyReview(applyLibertyCLIShortfallReview(applyLibertyHumanServicesStudyReview(model))):model;
   });
   const used=new Set(sourceRefs(models).map(r=>r.id)),sources=[],seen=new Set();
   const add=s=>{if(!seen.has(s.id)){seen.add(s.id);sources.push(clone(s));}};

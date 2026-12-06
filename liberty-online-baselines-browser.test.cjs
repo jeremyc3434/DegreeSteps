@@ -15,7 +15,8 @@ const BASE = (process.env.DEGREEPATH_TEST_URL || 'http://127.0.0.1:8133/').repla
 const KEY = 'degreepath-guide-v3';
 const ARTIFACTS = process.env.DEGREEPATH_BASELINE_ARTIFACTS || '/tmp/degreesteps-liberty-online-baselines-browser';
 const cases = [
-  {modelId:'curriculum-liberty-history-bs-online', outside:69, estimate:'$22,925–$24,393'},
+  // This journey keeps the existing default providers; CLI is not auto-enabled.
+  {modelId:'curriculum-liberty-history-bs-online', outside:72, estimate:'$21,695–$23,163'},
   {modelId:'curriculum-liberty-human-services-bs-online', outside:60, estimate:'$27,098–$28,637'},
   {modelId:'curriculum-liberty-psychology-addictions-online', outside:69, estimate:'$23,061–$24,762'}
 ].map(item => {
