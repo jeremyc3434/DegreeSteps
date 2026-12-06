@@ -1,6 +1,7 @@
 {
   "path": "/high-school/dual-enrollment/",
   "reviewedOn": "2026-12-05",
+  "enrollmentRoutesReviewedOn": "2026-12-06",
   "seoTitle": "Dual Enrollment in High School: Programs, Costs and Savings",
   "title": "Dual enrollment in high school: programs, costs and a campus finish",
   "description": "Compare school-approved dual enrollment and college-credit-only courses for high school students. Check costs, approvals, and how credit can fit a degree.",
@@ -12,7 +13,14 @@
       "priceNote": "Fall and spring rate for Alabama students and out-of-state online students after a JSU scholarship. JaxBooks is $25.99 per credit with an opt-out. Lab kits are separate.",
       "limit": "Two courses at the reduced rate (up to 7 credits with a lab co-requisite)",
       "eligibility": "Grades 10–12, 3.0 GPA, and a high school authorization form signed by a counselor or administrator.",
-      "courses": "Asynchronous online gen eds include English Composition I and II, Speech, American History I and II, Principles of Psychology, Basic Statistics and American Government (online list updated Dec. 2, 2026)."
+      "courses": "Asynchronous online gen eds include English Composition I and II, Speech, American History I and II, Principles of Psychology, Basic Statistics and American Government (online list updated Dec. 2, 2026).",
+      "enrollmentRoute": {
+        "collegeOnly": "offered",
+        "schoolSignature": "required",
+        "note": "Your high school decides whether to award graduation credit. A counselor or administrator must sign the authorization form either way.",
+        "action": {"label": "Start Jacksonville State’s application", "url": "https://www.jsu.edu/admissions/dualenrollment/"},
+        "sources": [{"label": "JSU admission catalog", "url": "https://catalog.jsu.edu/undergraduate/admission/"}]
+      }
     },
     {
       "name": "University of Alabama Early College",
@@ -22,7 +30,17 @@
       "limit": "No overall cap on current program pages",
       "eligibility": "Completed 9th grade, 3.0 GPA, and a high school transcript. A parent joins the first UAEC 200 class meeting online or in person.",
       "eligibilityUrl": "https://earlycollege.ua.edu/learn-more/",
-      "courses": "100+ UA courses, including EN 101/102, PY 101 and history."
+      "courses": "100+ UA courses, including EN 101/102, PY 101 and history.",
+      "enrollmentRoute": {
+        "collegeOnly": "offered",
+        "schoolSignature": "not-required",
+        "note": "Tell your UA advisor you’re seeking college credit only. Your school still needs to send your official high school transcript.",
+        "action": {"label": "Start UA Early College’s application", "url": "https://earlycollege.ua.edu/apply/"},
+        "sources": [
+          {"label": "UA course approval policy", "url": "https://earlycollege.ua.edu/learn-more/dual-enrollment-approval/"},
+          {"label": "UA transcript instructions", "url": "https://earlycollege.ua.edu/learn-more/submit-transcripts/"}
+        ]
+      }
     },
     {
       "name": "Grand Canyon University High School Dual Enrollment",
@@ -50,6 +68,11 @@
       "limit": "Not stated",
       "eligibility": "Open to high school students nationwide without GPA or grade-level participation restrictions. Course prerequisites apply. Online classes are asynchronous.",
       "courses": "Community college gen eds and career pathways.",
+      "enrollmentRoute": {
+        "collegeOnly": "offered",
+        "schoolSignature": "not-required",
+        "note": "Ask for a college-credit-only section. The student and parent or guardian sign the registration form."
+      },
       "collegeCreditOnly": {
         "id": "pierpont-college-credit-only",
         "approval": "High school students nationwide can apply. Pierpont waives the school official’s signature for college-credit-only courses. The registration form asks for the student’s and parent or guardian’s signatures.",
@@ -77,6 +100,11 @@
       "limit": "Two courses per semester. Returning homeschool students may request more.",
       "eligibility": "Juniors and seniors, including homeschool students who finished the sophomore year.",
       "courses": "Spring 2027 list includes WRIT 101 Writing in the Liberal Arts, business, Bible and humanities.",
+      "enrollmentRoute": {
+        "schoolSignature": "not-required",
+        "note": "The application accepts approval from a parent, guardian, or counselor. The counselor’s email is optional.",
+        "action": {"label": "Choose a term on Houghton’s application", "url": "https://admission.houghton.edu/register/ec"}
+      },
       "homeschool": {
         "cutoffs": {"minGrade": 11},
         "approval": "The student confirms approval from a parent, guardian, or guidance counselor on the Early College application.",
@@ -94,6 +122,11 @@
       "limit": "Not stated. Optional goals: 30-credit GE certificate, 60-credit AS.",
       "eligibility": "High-school age, 3.0 GPA or equivalent, parent or guardian permission, and an academic record. International applicants must demonstrate English proficiency.",
       "courses": "General education courses; English and math have placement rules.",
+      "enrollmentRoute": {
+        "note": "Prepare a transcript to upload and ask a parent or guardian to sign the application.",
+        "action": {"label": "Start Southern Utah’s free online application", "url": "https://apply.suu.edu/register/eco"},
+        "sources": [{"label": "Southern Utah registration steps", "url": "https://www.suu.edu/eco/registration.html"}]
+      },
       "homeschool": {
         "approval": "Parent or guardian permission. Submit the homeschool transcript using SUU’s template if helpful.",
         "scope": "Early College Online accepts homeschool and out-of-state students. Check English and math prerequisites before registering.",
@@ -137,6 +170,12 @@
       "limit": "30 credits; 10 per semester",
       "eligibility": "Online grades 9–12, ages 13+, 3.0 GPA",
       "courses": "Course titles not inventoried.",
+      "enrollmentRoute": {
+        "schoolSignature": "required",
+        "note": "The high school approval form asks a counselor or administrator to confirm the course will count toward graduation.",
+        "action": {"label": "Read ORU’s application checklist", "url": "https://oru.edu/admissions/complete-enrollment/application-checklist/checklist-dual.php"},
+        "sources": [{"label": "ORU High School Approval Form", "url": "https://forms.oru.edu/view.php?id=511685"}]
+      },
       "homeschool": {
         "cutoffs": {"minAge": 13, "minGrade": 9},
         "approval": "A homeschool parent can complete the High School Approval Form. ORU requires a high school transcript for the on-campus option.",
@@ -218,6 +257,20 @@
       }
     },
     {
+      "name": "John Brown University Dual Enrollment",
+      "url": "https://www.jbu.edu/high-school-college-credit/",
+      "price": "$110 out of state",
+      "priceNote": "Arkansas tuition is $65 per credit. The Arkansas Access to Acceleration award can cover eligible students’ tuition. Materials and course fees are extra.",
+      "limit": "Arkansas funding has a separate award cap. Ask JBU about course limits.",
+      "eligibility": "Grades 9–12 with a 3.0 high school GPA. Online students can apply whether or not their school partners with JBU. Some courses have additional prerequisites.",
+      "enrollmentRoute": {
+        "collegeOnly": "offered",
+        "note": "Choose online dual enrollment. The application asks for a parent or guardian contact and an official high school transcript.",
+        "action": {"label": "Start JBU’s free application", "url": "https://admissions.jbu.edu/portal/concurrent_enrollment"},
+        "sources": [{"label": "JBU credit, courses and tuition", "url": "https://www.jbu.edu/high-school-college-credit/"}]
+      }
+    },
+    {
       "name": "Columbia College (Missouri) Dual Enrollment",
       "url": "https://www.ccis.edu/tuition-financial-aid/college-cost/undergraduate-tuition/",
       "price": "$125",
@@ -225,7 +278,11 @@
       "limit": "Not stated",
       "eligibility": "Grade 9 requires a 3.0 GPA plus ACT 29 or a top-10% class rank. Grade 10 requires a 3.0 GPA and grades 11–12 need a 2.5. School and parent approval are required.",
       "eligibilityUrl": "https://www.ccis.edu/policies/high-school-dual-enrollment",
-      "courses": "Not inventoried."
+      "courses": "Not inventoried.",
+      "enrollmentRoute": {
+        "note": "The policy requires written school support. Ask Admissions how to submit that support for the online option.",
+        "action": {"label": "Review Columbia College’s authorization form", "url": "https://www.ccis.edu/_files/admissions/apply-for-college/undergraduate-admission/hs-dual-enrollment-authorization-form-pdf.pdf"}
+      }
     },
     {
       "name": "Arizona State University Universal Learner Courses",
@@ -235,6 +292,11 @@
       "limit": "No program cap stated",
       "eligibility": "Enroll at any age without an admission application or a minimum GPA. Learners under 18 need parental consent.",
       "courses": "Gen eds include ENG 101, MAT 117 and PSY 101.",
+      "enrollmentRoute": {
+        "collegeOnly": "offered",
+        "schoolSignature": "not-required",
+        "note": "Register with ASU. Students under 18 need parent or guardian consent."
+      },
       "collegeCreditOnly": {
         "id": "asu-college-credit-only",
         "approval": "High school students can enroll online without a school agreement. Verify your identity and have a parent or guardian provide consent if you’re under 18.",
@@ -261,6 +323,12 @@
       "priceNote": "Online tuition per credit. Families pay for books. Ohio families can apply for funding through College Credit Plus.",
       "limit": "Check course and credit limits with Franklin.",
       "eligibility": "Grades 7–12 with college readiness demonstrated through Accuplacer, ACT, SAT, or a cumulative GPA of 3.0 or higher.",
+      "enrollmentRoute": {
+        "schoolSignature": "required",
+        "note": "Students at a high school, their parent or guardian, and their counselor sign the supplemental form. Ohio funding has its own steps.",
+        "action": {"label": "Start Franklin’s application", "url": "https://apply.franklin.edu/"},
+        "sources": [{"label": "Franklin Pre-College and Ohio CCP requirements", "url": "https://www.franklin.edu/admissions/college-credit-plus"}]
+      },
       "homeschool": {
         "cutoffs": {"minGrade": 7},
         "approval": "Use Franklin’s standard application. A homeschool parent or guardian can submit the student’s transcript.",
@@ -286,6 +354,25 @@
         "applicationUrl": "https://www.taylor.edu/academics/programs/online/dual-enrollment-online/",
         "transcriptIssuer": "Taylor University",
         "transcriptUrl": "https://www.taylor.edu/about/offices/registrar/transcripts"
+      }
+    },
+    {
+      "name": "Northern Virginia Community College Independent Dual Enrollment",
+      "url": "https://www.nvcc.edu/admissions/dual-enrollment/independent.html",
+      "price": "$202.05 Virginia tuition",
+      "priceNote": "2026–27 base tuition. Nonresident base tuition is $421.90 per credit. Fees are separate. Confirm residency and online eligibility with NOVA.",
+      "limit": "Ask NOVA about course limits and availability for your term.",
+      "eligibility": "Typically rising juniors and seniors. NOVA considers younger students individually. College readiness and course prerequisites apply. Online and campus options depend on the course.",
+      "eligibilityUrl": "https://www.nvcc.edu/admissions/dual-enrollment/admission-placement.html",
+      "enrollmentRoute": {
+        "collegeOnly": "offered",
+        "schoolSignature": "required",
+        "note": "Public and private high school students need signatures from the student, parent or guardian, counselor, and principal or designee. Homeschool students use a separate form.",
+        "action": {"label": "Follow NOVA’s independent enrollment steps", "url": "https://www.nvcc.edu/admissions/dual-enrollment/independent.html"},
+        "sources": [
+          {"label": "NOVA public or private school form", "url": "https://www.nvcc.edu/forms/pdf/125-207.pdf"},
+          {"label": "NOVA tuition and fees", "url": "https://www.nvcc.edu/tuition/index.html"}
+        ]
       }
     },
     {
@@ -331,6 +418,5 @@
       "price": "$97 exam fee, plus a test center fee or $30 for remote proctoring",
       "record": "Credit by exam. The receiving school decides the award."
     }
-  ],
-  "featuredCount": 10
+  ]
 }

@@ -89,9 +89,39 @@ function programLinks(options) {
     assert.match(await asu.innerText(), /\$400 within one year/);
     await highSchoolHero.getByRole('link', { name: 'Compare online programs' }).click();
     assert.equal(new URL(page.url()).hash, '#hs-programs-title');
-    const onlineTable = page.getByRole('region', { name: 'College-transcript dual enrollment, lowest listed net price first' });
+    const onlineTable = page.getByRole('region', { name: 'Online high school programs with college transcripts' });
     await onlineTable.getByRole('row', { name: /Pierpont/ }).getByRole('link', { name: 'College-credit-only route' }).click();
     assert.equal(new URL(page.url()).hash, '#pierpont-college-credit-only');
+    const enrollmentFilters = page.getByRole('group', { name: 'Filter by enrollment requirements' });
+    const collegeOnlyFilter = enrollmentFilters.getByRole('checkbox', { name: 'College-credit-only option' });
+    const signatureFilter = enrollmentFilters.getByRole('combobox', { name: 'School signature' });
+    const enrollmentRows = onlineTable.locator('tbody tr:visible');
+    const enrollmentStatus = enrollmentFilters.getByRole('status');
+    const enrollmentNames = () => enrollmentRows.locator('th a').allTextContents();
+    assert.equal(await enrollmentRows.count(), collegeTranscriptPrograms.length);
+    await signatureFilter.selectOption('not-required');
+    assert(await enrollmentRows.getByRole('link', { name: 'Houghton University Early College', exact: true }).isVisible());
+    await collegeOnlyFilter.check();
+    assert.deepEqual(await enrollmentNames(), [
+      'University of Alabama Early College',
+      'Pierpont Community & Technical College Dual Enrollment',
+      'Arizona State University Universal Learner Courses'
+    ]);
+    await signatureFilter.selectOption('required');
+    assert.deepEqual(await enrollmentNames(), [
+      'Jacksonville State University Dual Enrollment',
+      'Northern Virginia Community College Independent Dual Enrollment'
+    ]);
+    assert.equal(await enrollmentStatus.textContent(), `Showing 2 of ${collegeTranscriptPrograms.length} programs.`);
+    await enrollmentFilters.getByRole('button', { name: 'Clear filters' }).click();
+    assert.equal(await enrollmentStatus.textContent(), `Showing all ${collegeTranscriptPrograms.length} programs.`);
+    await collegeOnlySection.getByRole('link', { name: 'Compare programs offering college credit only' }).click();
+    await page.waitForURL(origin + highSchoolGuide + '?credit=college-only#hs-programs-title');
+    assert(await collegeOnlyFilter.isChecked());
+    assert.equal(await signatureFilter.inputValue(), '');
+    const jbu = enrollmentRows.filter({ hasText: 'John Brown University' });
+    assert(await jbu.getByText('Confirm school signature with college').isVisible());
+    assert.equal(await jbu.getByRole('link', { name: 'Start JBU’s free application' }).getAttribute('href'), 'https://admissions.jbu.edu/portal/concurrent_enrollment');
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
     await highSchoolHero.getByRole('link', { name: 'Homeschool resources', exact: true }).click();
     await page.waitForURL(origin + hub);
@@ -148,7 +178,7 @@ function programLinks(options) {
     await grade.selectOption('7');
     assert(await programs.filter({ hasText: 'Luther Rice College & Seminary' }).isHidden());
     assert(await programs.filter({ hasText: 'Franklin University' }).isVisible());
-    await page.getByRole('button', { name: 'Clear filters' }).click();
+    await page.locator('#hs-program-filters').getByRole('button', { name: 'Clear filters' }).click();
     assert.equal(await filterStatus.textContent(), `Showing all ${homeschoolPrograms.length} programs.`);
     assert.equal(await visiblePrograms.count(), homeschoolPrograms.length);
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
@@ -229,6 +259,10 @@ function programLinks(options) {
     await simplePage.getByRole('link', { name: 'See college-credit-only options' }).click();
     assert.equal(new URL(simplePage.url()).hash, '#college-credit-only');
     assert.equal(await simplePage.locator('#college-credit-only article:visible').count(), 2);
+    await simplePage.getByRole('link', { name: 'Compare programs offering college credit only' }).press('Enter');
+    assert.equal(new URL(simplePage.url()).hash, '#hs-programs-title');
+    assert(await simplePage.locator('#hs-enrollment-filters').isHidden());
+    assert.equal(await simplePage.locator('#hs-enrollment-table tbody tr:visible').count(), collegeTranscriptPrograms.length);
     assert.equal((await simplePage.goto(origin + guide)).status(), 200);
     assert(await simplePage.locator('#hs-state-control').isHidden());
     await simplePage.getByRole('link', { name: 'Browse all 50 states' }).click();
@@ -254,7 +288,7 @@ function programLinks(options) {
     assert.equal(await simplePage.locator('#ohio [data-hs-application-term]:visible').count(), 2);
     assert.equal(await simplePage.locator('#ohio .hs-application-steps ol > li').count(), 6);
     await simpleContext.close();
-    console.log('Passed all 50 state recommendations, nationwide filters, course resources, term-specific application checklists, and script-free fallbacks.');
+    console.log('Passed all 50 state recommendations, enrollment and nationwide filters, course resources, term-specific application checklists, and script-free fallbacks.');
   } finally {
     await browser.close();
   }
