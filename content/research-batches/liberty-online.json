@@ -9,7 +9,7 @@
   },
   "modality": "online",
   "inputAsOf": "2026-12-06",
-  "academicRegistryRevision": "academic-v1:7e3db6cbcf1d7592db55da71dbc02a62c92312354be7ec7e70ad6370c761ba79",
+  "academicRegistryRevision": "academic-v1:6ad34405db31881ef87da61dd429ce97e570d7c32b7b38f1bfb1ef3703d47260",
   "scope": "All existing Liberty directory parents are included for delivery discovery. Only variants with explicit online modality and an exact program URL are counted as known online programs. Capturing a source does not verify its claims or publish a template.",
   "summary": {
     "directoryCandidates": 387,
@@ -18,9 +18,9 @@
     "activeCurriculumModels": 25,
     "unlinkedModels": 4,
     "readyTemplates": 21,
-    "uniqueOfficialSources": 467,
+    "uniqueOfficialSources": 473,
     "sharedExactProgramSources": 48,
-    "queuedJobs": 467
+    "queuedJobs": 473
   },
   "programs": [
     {
@@ -49,6 +49,7 @@
         "source-7ce1090ba3efc69f057f63ad",
         "source-867780b1a8fcd81c5124b3cc",
         "source-880cbbc6e17fe2a12f741930",
+        "source-88ec69f15acd53cfb88c3625",
         "source-bd7ca66ecaf72b2174ca91cf",
         "source-bf83ab454f553addedcb042a",
         "source-c105f63c0be8477fbd1aa72d",
@@ -63,6 +64,7 @@
         "curriculum-liberty-religion-aa-online-univ104:personal-condition:e0c8cc41d205ca0e",
         "curriculum-liberty-religion-aa-online-univ104:personal-condition:f07f02f4559673f7",
         "curriculum-liberty-religion-aa-online-univ104:preapproval-required:5c8e3813f80ad8f2",
+        "curriculum-liberty-religion-aa-online-univ104:preapproval-required:6399ce058b989dbc",
         "curriculum-liberty-religion-aa-online-univ104:preapproval-required:d52060c5782a711a",
         "curriculum-liberty-religion-aa-online-univ104:preapproval-required:e091611c99a8a583"
       ],
@@ -1212,6 +1214,7 @@
         "source-0d1c58b09fdbeb0ea52061bd",
         "source-15c445571afd6930f69a9cad",
         "source-2a0e1b71711d0224fa2dc1c1",
+        "source-36b0f85f189fb14782fe6cae",
         "source-3860e57bf455c35b465ad433",
         "source-3d24e2bc80d398f916c1af14",
         "source-46143616cf51f692641e9ccf",
@@ -1220,8 +1223,10 @@
         "source-6b736bd59ad76a41dd739a3b",
         "source-867788b9a7e501a4aa88387c",
         "source-98d0df177768bcf94d3b87d0",
+        "source-b4653bf320c081f89f5245c3",
         "source-bd7ca66ecaf72b2174ca91cf",
         "source-bf83ab454f553addedcb042a",
+        "source-c3dca251a7ebb7054168de93",
         "source-e8177e93529346ad0f73fcc9",
         "source-ea7ee47b56d9acd02cdeb29b"
       ],
@@ -1234,10 +1239,13 @@
         "curriculum-liberty-business-aa-online-univ104:personal-condition:e0c8cc41d205ca0e",
         "curriculum-liberty-business-aa-online-univ104:personal-condition:eeb8d7b389b65b81",
         "curriculum-liberty-business-aa-online-univ104:personal-condition:f07f02f4559673f7",
+        "curriculum-liberty-business-aa-online-univ104:preapproval-required:094e35fdbf4bd35c",
         "curriculum-liberty-business-aa-online-univ104:preapproval-required:207512db1268f798",
         "curriculum-liberty-business-aa-online-univ104:preapproval-required:4ad16bc1d62a8ffc",
+        "curriculum-liberty-business-aa-online-univ104:preapproval-required:68f91814914d290b",
         "curriculum-liberty-business-aa-online-univ104:preapproval-required:7c1222fb44f12a46",
-        "curriculum-liberty-business-aa-online-univ104:preapproval-required:a8fbc4cb138fa3c9"
+        "curriculum-liberty-business-aa-online-univ104:preapproval-required:a8fbc4cb138fa3c9",
+        "curriculum-liberty-business-aa-online-univ104:preapproval-required:cd0c33eb94c9e0cb"
       ],
       "backlog": {
         "openPolicyFields": [],
@@ -3641,10 +3649,13 @@
         "curriculum-liberty-business-aa-online-univ104:personal-condition:e0c8cc41d205ca0e",
         "curriculum-liberty-business-aa-online-univ104:personal-condition:eeb8d7b389b65b81",
         "curriculum-liberty-business-aa-online-univ104:personal-condition:f07f02f4559673f7",
+        "curriculum-liberty-business-aa-online-univ104:preapproval-required:094e35fdbf4bd35c",
         "curriculum-liberty-business-aa-online-univ104:preapproval-required:207512db1268f798",
         "curriculum-liberty-business-aa-online-univ104:preapproval-required:4ad16bc1d62a8ffc",
+        "curriculum-liberty-business-aa-online-univ104:preapproval-required:68f91814914d290b",
         "curriculum-liberty-business-aa-online-univ104:preapproval-required:7c1222fb44f12a46",
         "curriculum-liberty-business-aa-online-univ104:preapproval-required:a8fbc4cb138fa3c9",
+        "curriculum-liberty-business-aa-online-univ104:preapproval-required:cd0c33eb94c9e0cb",
         "curriculum-liberty-business-aa-online:conditional-award:30283b59e8593156",
         "curriculum-liberty-business-aa-online:conditional-award:c53b99cc4320110b",
         "curriculum-liberty-business-aa-online:conditional-award:f7f0a6568b81963f",
@@ -3787,6 +3798,8 @@
         "curriculum-liberty-criminal-justice-aa-online-univ104:personal-condition:e0c8cc41d205ca0e",
         "curriculum-liberty-criminal-justice-aa-online-univ104:personal-condition:f07f02f4559673f7",
         "curriculum-liberty-criminal-justice-aa-online-univ104:preapproval-required:9fdd9fa79bc66027",
+        "curriculum-liberty-criminal-justice-aa-online-univ104:preapproval-required:b301ecfae147a15c",
+        "curriculum-liberty-criminal-justice-aa-online-univ104:preapproval-required:d64a29784dc2bb15",
         "curriculum-liberty-criminal-justice-aa-online:conditional-award:09f531c148e11a69",
         "curriculum-liberty-criminal-justice-aa-online:conditional-award:1ab54923f4f09ebc",
         "curriculum-liberty-criminal-justice-aa-online:conditional-award:888345c44dfd1d5e",
@@ -5410,6 +5423,7 @@
         "curriculum-liberty-religion-aa-online-univ104:personal-condition:e0c8cc41d205ca0e",
         "curriculum-liberty-religion-aa-online-univ104:personal-condition:f07f02f4559673f7",
         "curriculum-liberty-religion-aa-online-univ104:preapproval-required:5c8e3813f80ad8f2",
+        "curriculum-liberty-religion-aa-online-univ104:preapproval-required:6399ce058b989dbc",
         "curriculum-liberty-religion-aa-online-univ104:preapproval-required:d52060c5782a711a",
         "curriculum-liberty-religion-aa-online-univ104:preapproval-required:e091611c99a8a583",
         "curriculum-liberty-religion-aa-online:conditional-award:09f531c148e11a69",
@@ -9600,17 +9614,21 @@
         "source-46143616cf51f692641e9ccf",
         "source-6198741762eb8652dfb93820",
         "source-8d73546bb2e854bae3ee7135",
+        "source-b29295b88a299933af6753ba",
         "source-bd7ca66ecaf72b2174ca91cf",
         "source-bf83ab454f553addedcb042a",
         "source-c4c0f97ac7235012cd275006",
-        "source-e8177e93529346ad0f73fcc9"
+        "source-e8177e93529346ad0f73fcc9",
+        "source-fb425e11e3b17e0cd1443720"
       ],
       "factIds": [],
       "findingIds": [
         "curriculum-liberty-criminal-justice-aa-online-univ104:personal-condition:00bfe9df101315e0",
         "curriculum-liberty-criminal-justice-aa-online-univ104:personal-condition:e0c8cc41d205ca0e",
         "curriculum-liberty-criminal-justice-aa-online-univ104:personal-condition:f07f02f4559673f7",
-        "curriculum-liberty-criminal-justice-aa-online-univ104:preapproval-required:9fdd9fa79bc66027"
+        "curriculum-liberty-criminal-justice-aa-online-univ104:preapproval-required:9fdd9fa79bc66027",
+        "curriculum-liberty-criminal-justice-aa-online-univ104:preapproval-required:b301ecfae147a15c",
+        "curriculum-liberty-criminal-justice-aa-online-univ104:preapproval-required:d64a29784dc2bb15"
       ],
       "backlog": {
         "openPolicyFields": [],
@@ -13622,10 +13640,13 @@
         "curriculum-liberty-business-aa-online-univ104:personal-condition:e0c8cc41d205ca0e",
         "curriculum-liberty-business-aa-online-univ104:personal-condition:eeb8d7b389b65b81",
         "curriculum-liberty-business-aa-online-univ104:personal-condition:f07f02f4559673f7",
+        "curriculum-liberty-business-aa-online-univ104:preapproval-required:094e35fdbf4bd35c",
         "curriculum-liberty-business-aa-online-univ104:preapproval-required:207512db1268f798",
         "curriculum-liberty-business-aa-online-univ104:preapproval-required:4ad16bc1d62a8ffc",
+        "curriculum-liberty-business-aa-online-univ104:preapproval-required:68f91814914d290b",
         "curriculum-liberty-business-aa-online-univ104:preapproval-required:7c1222fb44f12a46",
         "curriculum-liberty-business-aa-online-univ104:preapproval-required:a8fbc4cb138fa3c9",
+        "curriculum-liberty-business-aa-online-univ104:preapproval-required:cd0c33eb94c9e0cb",
         "curriculum-liberty-business-aa-online:conditional-award:30283b59e8593156",
         "curriculum-liberty-business-aa-online:conditional-award:c53b99cc4320110b",
         "curriculum-liberty-business-aa-online:conditional-award:f7f0a6568b81963f",
@@ -13768,6 +13789,8 @@
         "curriculum-liberty-criminal-justice-aa-online-univ104:personal-condition:e0c8cc41d205ca0e",
         "curriculum-liberty-criminal-justice-aa-online-univ104:personal-condition:f07f02f4559673f7",
         "curriculum-liberty-criminal-justice-aa-online-univ104:preapproval-required:9fdd9fa79bc66027",
+        "curriculum-liberty-criminal-justice-aa-online-univ104:preapproval-required:b301ecfae147a15c",
+        "curriculum-liberty-criminal-justice-aa-online-univ104:preapproval-required:d64a29784dc2bb15",
         "curriculum-liberty-criminal-justice-aa-online:conditional-award:09f531c148e11a69",
         "curriculum-liberty-criminal-justice-aa-online:conditional-award:1ab54923f4f09ebc",
         "curriculum-liberty-criminal-justice-aa-online:conditional-award:888345c44dfd1d5e",
@@ -15391,6 +15414,7 @@
         "curriculum-liberty-religion-aa-online-univ104:personal-condition:e0c8cc41d205ca0e",
         "curriculum-liberty-religion-aa-online-univ104:personal-condition:f07f02f4559673f7",
         "curriculum-liberty-religion-aa-online-univ104:preapproval-required:5c8e3813f80ad8f2",
+        "curriculum-liberty-religion-aa-online-univ104:preapproval-required:6399ce058b989dbc",
         "curriculum-liberty-religion-aa-online-univ104:preapproval-required:d52060c5782a711a",
         "curriculum-liberty-religion-aa-online-univ104:preapproval-required:e091611c99a8a583",
         "curriculum-liberty-religion-aa-online:conditional-award:09f531c148e11a69",
@@ -26375,6 +26399,144 @@
       "captureStatus": "not-captured"
     },
     {
+      "id": "source-36b0f85f189fb14782fe6cae",
+      "url": "https://webapi.liberty.edu/transfer-credits/?institution=005342&term=NULL&state=VA&subject=ACC212",
+      "titles": [
+        "Liberty transfer calculator: Brightpoint Community College ACC 212 to ACCT 212"
+      ],
+      "programIds": [
+        "liberty-catalog-6652cf88788c7cbb-online-univ104"
+      ],
+      "modelIds": [
+        "curriculum-liberty-business-aa-online-univ104"
+      ],
+      "localSourceIds": [
+        "curriculum-liberty-business-aa-online-univ104:liberty-vccs-005342-acc-212-award-20261206"
+      ],
+      "roles": [
+        "model-evidence"
+      ],
+      "kind": "receiving-school-transfer-guide",
+      "affectedExactPrograms": 1,
+      "sourceContentHash": null,
+      "captureStatus": "not-captured"
+    },
+    {
+      "id": "source-b29295b88a299933af6753ba",
+      "url": "https://webapi.liberty.edu/transfer-credits/?institution=005342&term=NULL&state=VA&subject=ADJ201",
+      "titles": [
+        "Liberty transfer calculator: Brightpoint Community College ADJ 201 to CJUS 340"
+      ],
+      "programIds": [
+        "liberty-catalog-f6de078c6efda116-online-univ104"
+      ],
+      "modelIds": [
+        "curriculum-liberty-criminal-justice-aa-online-univ104"
+      ],
+      "localSourceIds": [
+        "curriculum-liberty-criminal-justice-aa-online-univ104:liberty-vccs-005342-adj-201-award-20261206"
+      ],
+      "roles": [
+        "model-evidence"
+      ],
+      "kind": "receiving-school-transfer-guide",
+      "affectedExactPrograms": 1,
+      "sourceContentHash": null,
+      "captureStatus": "not-captured"
+    },
+    {
+      "id": "source-b4653bf320c081f89f5245c3",
+      "url": "https://webapi.liberty.edu/transfer-credits/?institution=005342&term=NULL&state=VA&subject=BUS200",
+      "titles": [
+        "Liberty transfer calculator: Brightpoint Community College BUS 200 to BUSI 310"
+      ],
+      "programIds": [
+        "liberty-catalog-6652cf88788c7cbb-online-univ104"
+      ],
+      "modelIds": [
+        "curriculum-liberty-business-aa-online-univ104"
+      ],
+      "localSourceIds": [
+        "curriculum-liberty-business-aa-online-univ104:liberty-vccs-005342-bus-200-award-20261206"
+      ],
+      "roles": [
+        "model-evidence"
+      ],
+      "kind": "receiving-school-transfer-guide",
+      "affectedExactPrograms": 1,
+      "sourceContentHash": null,
+      "captureStatus": "not-captured"
+    },
+    {
+      "id": "source-88ec69f15acd53cfb88c3625",
+      "url": "https://webapi.liberty.edu/transfer-credits/?institution=005781&term=NULL&state=CA&subject=COM105",
+      "titles": [
+        "Liberty transfer calculator — Community Christian College COM 105"
+      ],
+      "programIds": [
+        "liberty-catalog-048aa55ff75b7f01-online-univ104"
+      ],
+      "modelIds": [
+        "curriculum-liberty-religion-aa-online-univ104"
+      ],
+      "localSourceIds": [
+        "curriculum-liberty-religion-aa-online-univ104:liberty-ccc-calculator-com105-2026-12-06"
+      ],
+      "roles": [
+        "model-evidence"
+      ],
+      "kind": "receiving-school-transfer-guide",
+      "affectedExactPrograms": 1,
+      "sourceContentHash": null,
+      "captureStatus": "not-captured"
+    },
+    {
+      "id": "source-c3dca251a7ebb7054168de93",
+      "url": "https://webapi.liberty.edu/transfer-credits/?institution=005793&term=NULL&state=VA&subject=CST227",
+      "titles": [
+        "Liberty transfer calculator: Virginia Peninsula Community College CST 227 to BUSI 300"
+      ],
+      "programIds": [
+        "liberty-catalog-6652cf88788c7cbb-online-univ104"
+      ],
+      "modelIds": [
+        "curriculum-liberty-business-aa-online-univ104"
+      ],
+      "localSourceIds": [
+        "curriculum-liberty-business-aa-online-univ104:liberty-vccs-005793-cst-227-award-20261206"
+      ],
+      "roles": [
+        "model-evidence"
+      ],
+      "kind": "receiving-school-transfer-guide",
+      "affectedExactPrograms": 1,
+      "sourceContentHash": null,
+      "captureStatus": "not-captured"
+    },
+    {
+      "id": "source-fb425e11e3b17e0cd1443720",
+      "url": "https://webapi.liberty.edu/transfer-credits/?institution=005868&term=NULL&state=VA&subject=ADJ120",
+      "titles": [
+        "Liberty transfer calculator: Virginia Western Community College ADJ 120 to CJUS 330"
+      ],
+      "programIds": [
+        "liberty-catalog-f6de078c6efda116-online-univ104"
+      ],
+      "modelIds": [
+        "curriculum-liberty-criminal-justice-aa-online-univ104"
+      ],
+      "localSourceIds": [
+        "curriculum-liberty-criminal-justice-aa-online-univ104:liberty-vccs-005868-adj-120-award-20261206"
+      ],
+      "roles": [
+        "model-evidence"
+      ],
+      "kind": "receiving-school-transfer-guide",
+      "affectedExactPrograms": 1,
+      "sourceContentHash": null,
+      "captureStatus": "not-captured"
+    },
+    {
       "id": "source-696396f8b8e74c4eb9a80005",
       "url": "https://catalog.liberty.edu/graduate/admission/graduate-admissions/transfer-credit-matrix/",
       "titles": [
@@ -34233,7 +34395,7 @@
         "curriculum-liberty-religion-aa-online-univ104",
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:6e6a5b609acf2afc01973afea9a0c4f592d571a36df9f91138e6a6ed0384cd21",
+      "inputFingerprint": "sha256:93f2c89befb5a0ba7d688256ee9f8845e144a2579ef4f1f0535fcd6c61b36563",
       "status": "queued"
     },
     {
@@ -34293,7 +34455,7 @@
         "curriculum-liberty-religion-aa-online-univ104",
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:6734b5fd0f1ef477070cdde29814ccdc15009996f4e0dd151f10b523fe5696e4",
+      "inputFingerprint": "sha256:cfd26d96d943820f8cb6e73236ec8fd8850d9df6ebaf2268e39288d0afb0317a",
       "status": "queued"
     },
     {
@@ -34353,7 +34515,7 @@
         "curriculum-liberty-religion-aa-online-univ104",
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:2c436b72f028465a111c6100e7dce504175ccf1068569c744adf3edf5dbba427",
+      "inputFingerprint": "sha256:53d095707676289a73724276619b535fe47446c8eb2da1ae130dbf27b250e292",
       "status": "queued"
     },
     {
@@ -34413,7 +34575,7 @@
         "curriculum-liberty-religion-aa-online-univ104",
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:b21270dca9c3bc21a1aa18929e4e83aec2bf712ffed844fb455252b088074d07",
+      "inputFingerprint": "sha256:6a1a4393b038007e21e9c2994fecda6387bf08f2c881f73ffdafad4eb6cae08d",
       "status": "queued"
     },
     {
@@ -34471,7 +34633,7 @@
         "curriculum-liberty-religion-aa-online",
         "curriculum-liberty-religion-aa-online-univ104"
       ],
-      "inputFingerprint": "sha256:1b8c07e1269a730e7dbf5cfa55464957a250abce3d194f5982a8deceec6eb9e9",
+      "inputFingerprint": "sha256:b42e526ca07a887698bc6c58b98332f2597d58670a940c64e669be2d6abaeab1",
       "status": "queued"
     },
     {
@@ -34529,7 +34691,7 @@
         "curriculum-liberty-religion-aa-online",
         "curriculum-liberty-religion-aa-online-univ104"
       ],
-      "inputFingerprint": "sha256:50e235a0d0e3463ad9d2b207e855659ccc8ced0ef629f90ebb768e3e809ac2a5",
+      "inputFingerprint": "sha256:1e0cdd66aac3505b63d85b4e1f00936699310cff09018ca066daa97746b1c256",
       "status": "queued"
     },
     {
@@ -34583,7 +34745,7 @@
         "curriculum-liberty-religion-aa-online",
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:d69ee813a73b78f8af23d8fa1060e7cd636e57bf73de50f29b04738da3c01668",
+      "inputFingerprint": "sha256:1acc43ea9d10a13fde34255e69921989ddaffbb3162fa851eb97e8466b1244b5",
       "status": "queued"
     },
     {
@@ -34637,7 +34799,7 @@
         "curriculum-liberty-religion-aa-online",
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:fd9c6350e780d1c3677ae774835019716f50a09ff4068a2bbbe0dc48e3f9bdd9",
+      "inputFingerprint": "sha256:0c5262342cfc14b1a45368c81441f87f2a3d85d9d6b3064d9d4a0dfd13cb0f08",
       "status": "queued"
     },
     {
@@ -34689,7 +34851,7 @@
         "curriculum-liberty-religion-aa-online",
         "curriculum-liberty-religion-aa-online-univ104"
       ],
-      "inputFingerprint": "sha256:8e7f3e79938ff8a6cff1d03f060be835968e1bb94a41c4f8597079b0a8cdcc09",
+      "inputFingerprint": "sha256:faea1ae56bd5414d393bda421a5dae61281d7346bfa0247af86093501b8e3ff5",
       "status": "queued"
     },
     {
@@ -34741,7 +34903,7 @@
         "curriculum-liberty-psychology-military-resilience-online",
         "curriculum-liberty-religion-aa-online"
       ],
-      "inputFingerprint": "sha256:bfe6ff5a5ac518c269e35d7a955b11ccbc7aa780e73d82ae796bd36847ae6e16",
+      "inputFingerprint": "sha256:160e728d03f54be013eabbe028a982ae888f4bfef7785ab35ecfe05b67605787",
       "status": "queued"
     },
     {
@@ -34793,7 +34955,7 @@
         "curriculum-liberty-psychology-military-resilience-online",
         "curriculum-liberty-religion-aa-online"
       ],
-      "inputFingerprint": "sha256:18642da817c4c1069ef55f5e0a6583f5a41bb17841ea10b1377149064320200e",
+      "inputFingerprint": "sha256:5136fe0633665c86bc62bfb5ea484cb7ba4d9d11f2e63e29d7c00c25e2f82a1a",
       "status": "queued"
     },
     {
@@ -34845,7 +35007,7 @@
         "curriculum-liberty-religion-aa-online",
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:322f2fea027f3da7a929379eff29f18eedd5f19762dad6e1ec22f2b1c27b1562",
+      "inputFingerprint": "sha256:8a1f142a7828627f58f902bd481a006f9bffd6e0204331351b7a331af0c72cd8",
       "status": "queued"
     },
     {
@@ -34891,7 +35053,7 @@
         "curriculum-liberty-psychology-military-resilience-online",
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:1dc1455a950a6e83e4c7138783fe55aa39903830a768b2a0b16842200273b02b",
+      "inputFingerprint": "sha256:8d1195a972bed59ef6749693bcd8bb601f8e8b5d9fed3c0c536e745ade158500",
       "status": "queued"
     },
     {
@@ -34937,7 +35099,7 @@
         "curriculum-liberty-religion-aa-online-univ104",
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:c449ad762e0a2b5e0679c7cdce5334137f51aba08d99299d8c2a0acd4c005ce2",
+      "inputFingerprint": "sha256:14c652822231e9782e5e6a3177752b9a9f50cecc807a9521bfe5186bc4e55a6c",
       "status": "queued"
     },
     {
@@ -34983,7 +35145,7 @@
         "curriculum-liberty-psychology-military-resilience-online",
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:a197e445c4f7d24145ed48f25e70e302864ad55a8eea4d4a285ae01e5c31ab0e",
+      "inputFingerprint": "sha256:50a6bfe9013b18b1ccfcf80474b5020965074efbd648feaf87480bf677907ade",
       "status": "queued"
     },
     {
@@ -35029,7 +35191,7 @@
         "curriculum-liberty-religion-aa-online-univ104",
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:28ec511054ee9e9bdfa141df47ce91c6c18590fdcef49d80dd7fdf0c66c919c6",
+      "inputFingerprint": "sha256:b058a3bc99f22cad2b9ca4b130d7f158cf3c7aefb594fdd99908569fbf9cbf28",
       "status": "queued"
     },
     {
@@ -35075,7 +35237,7 @@
         "curriculum-liberty-religion-aa-online-univ104",
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:e1e01171b5e5693d73f602516590a3b30d5e20ecb6ab8ddd65d15b56472fb6e3",
+      "inputFingerprint": "sha256:08d2b44cafc8b66cc704972a3c8ed6782221287b66584837774d7411e4aaea90",
       "status": "queued"
     },
     {
@@ -35119,7 +35281,7 @@
         "curriculum-liberty-psychology-developmental-psychology-online",
         "curriculum-liberty-psychology-military-resilience-online"
       ],
-      "inputFingerprint": "sha256:6e40d101ddbeed697fcd9eb4711d0f2582c24bceea348b7315b69b6b3632d9f3",
+      "inputFingerprint": "sha256:539b34f37675756be927f9866484733b2d941df9cf9d4a1ff15e91ef15455857",
       "status": "queued"
     },
     {
@@ -35163,7 +35325,7 @@
         "curriculum-liberty-psychology-military-resilience-online",
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:761a122d0d37de553b2b8bcbe0ff703242d5fe7a0106490198a25b3f1eddd692",
+      "inputFingerprint": "sha256:f94e9b7a2631ed28be3194ceff22e76e89dee0dd2ec632325a43d396adc4875a",
       "status": "queued"
     },
     {
@@ -35207,7 +35369,7 @@
         "curriculum-liberty-psychology-military-resilience-online",
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:ebf73a480b2938f37b19668b6d32ae79885179325aba27838558ffc7f9e37268",
+      "inputFingerprint": "sha256:35d15f05d514246bafafc47424fbb3f46d1a3a1f47e44c664577486790db57b1",
       "status": "queued"
     },
     {
@@ -35929,7 +36091,7 @@
         "curriculum-liberty-business-aa-online-univ104",
         "curriculum-liberty-criminal-justice-aa-online-univ104"
       ],
-      "inputFingerprint": "sha256:7b2d07682c294b1814c70c625b230f1f12277dee674c3407cb50ce741f4c7c35",
+      "inputFingerprint": "sha256:3bd9dd2870062f2b49caefdde2f499e0a5cbe935ed694d09cd5c873a06a509d5",
       "status": "queued"
     },
     {
@@ -35947,7 +36109,7 @@
         "curriculum-liberty-apologetics-aa-online-univ104",
         "curriculum-liberty-religion-aa-online-univ104"
       ],
-      "inputFingerprint": "sha256:e2f2079ade8c405a9a6a1cfac5bbb71082331e9b6b73a92e3fdee5d7c1d214c6",
+      "inputFingerprint": "sha256:a2b7fed7d2b4b7996c2a7cdf510ee9f6f3ac1d7e87bed2ed93a5a4a92808213c",
       "status": "queued"
     },
     {
@@ -35965,7 +36127,7 @@
         "curriculum-liberty-apologetics-aa-online-univ104",
         "curriculum-liberty-religion-aa-online-univ104"
       ],
-      "inputFingerprint": "sha256:715c4ab1c8ff3a529b33090f5624d1330d46c725d1d92a3e21be4c93b97c1d0c",
+      "inputFingerprint": "sha256:e39a21cfb4d9c0f50c215dc641ee55bec4f1dd6e55f59ed6edb2020e076d376f",
       "status": "queued"
     },
     {
@@ -35983,7 +36145,7 @@
         "curriculum-liberty-apologetics-aa-online-univ104",
         "curriculum-liberty-religion-aa-online-univ104"
       ],
-      "inputFingerprint": "sha256:a9326c69962d1a841861f2ef57328991e15ee3281c45f7a5c30b414b7d910086",
+      "inputFingerprint": "sha256:87504c56fb72150db9cc7d05603e7c5787f69d9cd5ca3056d9b383d593b55693",
       "status": "queued"
     },
     {
@@ -36001,7 +36163,7 @@
         "curriculum-liberty-psychology-aa-online",
         "curriculum-liberty-psychology-aa-online-univ104"
       ],
-      "inputFingerprint": "sha256:3b997193ce1288ae1f23c2d48a035c70838dead7592bf8c6f1e91ef973fd81ff",
+      "inputFingerprint": "sha256:3746c4c65442f6b0f07832f11c0d57554c164bcf116a316054de7badb1e551e5",
       "status": "queued"
     },
     {
@@ -36019,7 +36181,7 @@
         "curriculum-liberty-apologetics-aa-online-univ104",
         "curriculum-liberty-religion-aa-online-univ104"
       ],
-      "inputFingerprint": "sha256:65e4271e10555a615903546ad0bf03b17cc26035c129801d0adfb1c5126a00ca",
+      "inputFingerprint": "sha256:5b6c11fadc53fe0b625f3a2406700f68e67ffa3d9c23dddc96b811713415bc3e",
       "status": "queued"
     },
     {
@@ -36036,7 +36198,7 @@
       "affectedModelIds": [
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:2dbd79ef8a535fb86fdf48811f7894fc2e312adb341b6940f5840b85fbb5bc25",
+      "inputFingerprint": "sha256:8d4b9204f8063dea1545d7ea0b381ec958ff596fd61136f35082787df4f244a4",
       "status": "queued"
     },
     {
@@ -36054,7 +36216,7 @@
         "curriculum-liberty-business-aa-online-univ104",
         "curriculum-liberty-history-bs-online"
       ],
-      "inputFingerprint": "sha256:ac4264679776e5f8cd8a047fd7df0a7c0081c665d79b56f9158cef737161a6bb",
+      "inputFingerprint": "sha256:1887a0640f0ee05ed6db493e5d6594610547754b0ecc1bee770d573d4499e5d2",
       "status": "queued"
     },
     {
@@ -36072,7 +36234,7 @@
         "curriculum-liberty-apologetics-aa-online-univ104",
         "curriculum-liberty-religion-aa-online-univ104"
       ],
-      "inputFingerprint": "sha256:79f5e2ced32be1aaf97f8b989f41ee2dc8fea5ded85e3c852d31950b1c008c74",
+      "inputFingerprint": "sha256:e42c1dc64e4ec37000d45e06a9b07a76906331d08487014362e646efaeaec15c",
       "status": "queued"
     },
     {
@@ -36090,7 +36252,7 @@
         "curriculum-liberty-business-aa-online-univ104",
         "curriculum-liberty-criminal-justice-aa-online-univ104"
       ],
-      "inputFingerprint": "sha256:253931748f9027db8549d51075430efbfaceba430d347567366a95bc634ee2d1",
+      "inputFingerprint": "sha256:d0158138769b82772c3c089d41bf82f4b493d285fb6b5eb4b8cc48dcef19cf26",
       "status": "queued"
     },
     {
@@ -36108,7 +36270,103 @@
         "curriculum-liberty-business-aa-online",
         "curriculum-liberty-business-aa-online-univ104"
       ],
-      "inputFingerprint": "sha256:32a53aa4c0d73a9279217b0a2f14336cb21a05c7a8222a5c1c5921491cbc1592",
+      "inputFingerprint": "sha256:925ceb90743f302c21ad831581688a3481bff731a7f5292ed0bfaa1f156e9ed0",
+      "status": "queued"
+    },
+    {
+      "id": "capture-source-36b0f85f189fb14782fe6cae",
+      "stage": "capture-evidence",
+      "sourceId": "source-36b0f85f189fb14782fe6cae",
+      "url": "https://webapi.liberty.edu/transfer-credits/?institution=005342&term=NULL&state=VA&subject=ACC212",
+      "kind": "receiving-school-transfer-guide",
+      "priority": 170,
+      "affectedProgramIds": [
+        "liberty-catalog-6652cf88788c7cbb-online-univ104"
+      ],
+      "affectedModelIds": [
+        "curriculum-liberty-business-aa-online-univ104"
+      ],
+      "inputFingerprint": "sha256:648ab10c8654b45766998290c86cf21c9b424946b4568bced50b2276507dd4cf",
+      "status": "queued"
+    },
+    {
+      "id": "capture-source-88ec69f15acd53cfb88c3625",
+      "stage": "capture-evidence",
+      "sourceId": "source-88ec69f15acd53cfb88c3625",
+      "url": "https://webapi.liberty.edu/transfer-credits/?institution=005781&term=NULL&state=CA&subject=COM105",
+      "kind": "receiving-school-transfer-guide",
+      "priority": 170,
+      "affectedProgramIds": [
+        "liberty-catalog-048aa55ff75b7f01-online-univ104"
+      ],
+      "affectedModelIds": [
+        "curriculum-liberty-religion-aa-online-univ104"
+      ],
+      "inputFingerprint": "sha256:2a2ef403f9b4222fe84cc772d90014af50d14a59b352c1fbd0da64b0b21b6257",
+      "status": "queued"
+    },
+    {
+      "id": "capture-source-b29295b88a299933af6753ba",
+      "stage": "capture-evidence",
+      "sourceId": "source-b29295b88a299933af6753ba",
+      "url": "https://webapi.liberty.edu/transfer-credits/?institution=005342&term=NULL&state=VA&subject=ADJ201",
+      "kind": "receiving-school-transfer-guide",
+      "priority": 170,
+      "affectedProgramIds": [
+        "liberty-catalog-f6de078c6efda116-online-univ104"
+      ],
+      "affectedModelIds": [
+        "curriculum-liberty-criminal-justice-aa-online-univ104"
+      ],
+      "inputFingerprint": "sha256:671728e594c77ae2bd4109f490de62f9bca8355bc4632bd4258c8635041a1bb7",
+      "status": "queued"
+    },
+    {
+      "id": "capture-source-b4653bf320c081f89f5245c3",
+      "stage": "capture-evidence",
+      "sourceId": "source-b4653bf320c081f89f5245c3",
+      "url": "https://webapi.liberty.edu/transfer-credits/?institution=005342&term=NULL&state=VA&subject=BUS200",
+      "kind": "receiving-school-transfer-guide",
+      "priority": 170,
+      "affectedProgramIds": [
+        "liberty-catalog-6652cf88788c7cbb-online-univ104"
+      ],
+      "affectedModelIds": [
+        "curriculum-liberty-business-aa-online-univ104"
+      ],
+      "inputFingerprint": "sha256:9a39c58be8ae407a3f575a117499c2b63b85755fc9bcffffed167d203227ad51",
+      "status": "queued"
+    },
+    {
+      "id": "capture-source-c3dca251a7ebb7054168de93",
+      "stage": "capture-evidence",
+      "sourceId": "source-c3dca251a7ebb7054168de93",
+      "url": "https://webapi.liberty.edu/transfer-credits/?institution=005793&term=NULL&state=VA&subject=CST227",
+      "kind": "receiving-school-transfer-guide",
+      "priority": 170,
+      "affectedProgramIds": [
+        "liberty-catalog-6652cf88788c7cbb-online-univ104"
+      ],
+      "affectedModelIds": [
+        "curriculum-liberty-business-aa-online-univ104"
+      ],
+      "inputFingerprint": "sha256:4b42291151d5ae60ce4f39755632eb47e9950f61d9a2959f3cd0adaef59b515b",
+      "status": "queued"
+    },
+    {
+      "id": "capture-source-fb425e11e3b17e0cd1443720",
+      "stage": "capture-evidence",
+      "sourceId": "source-fb425e11e3b17e0cd1443720",
+      "url": "https://webapi.liberty.edu/transfer-credits/?institution=005868&term=NULL&state=VA&subject=ADJ120",
+      "kind": "receiving-school-transfer-guide",
+      "priority": 170,
+      "affectedProgramIds": [
+        "liberty-catalog-f6de078c6efda116-online-univ104"
+      ],
+      "affectedModelIds": [
+        "curriculum-liberty-criminal-justice-aa-online-univ104"
+      ],
+      "inputFingerprint": "sha256:edc161bebb4df27815331ebb8abe7208348ba4a7c6f950800777eca205e034a5",
       "status": "queued"
     },
     {
@@ -36172,7 +36430,7 @@
       "affectedModelIds": [
         "curriculum-liberty-religion-aa-online-univ104"
       ],
-      "inputFingerprint": "sha256:bf4e0ab7ed653c75f48f7b3d4552b79c832682561141dd0e571c47f272ce3ff4",
+      "inputFingerprint": "sha256:155823dcd34796e4e0cd92ef82be3a64bd907d0943f76487cb9616cc1a916bad",
       "status": "queued"
     },
     {
@@ -36269,7 +36527,7 @@
         "curriculum-liberty-religion-aa-online",
         "curriculum-liberty-religion-aa-online-univ104"
       ],
-      "inputFingerprint": "sha256:c79ba6f444f516fdb53805983abfa8b3a5935b91615a991079a99f015acef850",
+      "inputFingerprint": "sha256:e4b00dc4ac3241b073bd6051358556591dea013a955a467751c9325600d5c49f",
       "status": "queued"
     },
     {
@@ -36334,7 +36592,7 @@
         "curriculum-liberty-criminal-justice-aa-online",
         "curriculum-liberty-criminal-justice-aa-online-univ104"
       ],
-      "inputFingerprint": "sha256:a50c82b329429a5cc0cf5be29ddcd4bfc10ad80ade6cde5c892b2b9b082cf947",
+      "inputFingerprint": "sha256:3dde79ef57f3858a608bba37cd571d5904c944c19e0371d122774035a367d564",
       "status": "queued"
     },
     {
@@ -36351,7 +36609,7 @@
         "curriculum-liberty-apologetics-aa-online",
         "curriculum-liberty-apologetics-aa-online-univ104"
       ],
-      "inputFingerprint": "sha256:79d5b1c56d87444b3cf24a72c5a6aea761948a18f82e46ad9f04bc8c462c2aa7",
+      "inputFingerprint": "sha256:42b7641358aa57070dad9672ae624ea478145e3fd2fd4b927a45d3b59198bb0f",
       "status": "queued"
     },
     {
@@ -36559,7 +36817,7 @@
       "affectedModelIds": [
         "curriculum-liberty-religion-aa-online-univ104"
       ],
-      "inputFingerprint": "sha256:94b39bb6a91cf912afda79c279a89bc4a4f795fd61c61859c3d17a98a0231cac",
+      "inputFingerprint": "sha256:d52497c6c7b6bb725fcf3efde82797ea0ad44b89c23f3455bf3e6ba298d5f967",
       "status": "queued"
     },
     {
@@ -36589,7 +36847,7 @@
         "liberty-dba"
       ],
       "affectedModelIds": [],
-      "inputFingerprint": "sha256:388c56dffc4a6c34a423606e11977b787326e24e4f22b1c618768e36edca4a79",
+      "inputFingerprint": "sha256:ccd92df66de6361cb5e7affab8f4f007964a44ccc3daf82f5f48cccd4cbf9968",
       "status": "queued"
     },
     {
@@ -36989,7 +37247,7 @@
         "liberty-catalog-ffecf16d37b96e1b"
       ],
       "affectedModelIds": [],
-      "inputFingerprint": "sha256:aacb16b6ff594056c0dbce31045d3a2b69fbe536d46401c51671ea4778b87235",
+      "inputFingerprint": "sha256:bf1f48e6b6cc16dfd68e9769e716b722f55afc2e3b1414ef4f0a8b782582358f",
       "status": "queued"
     },
     {
@@ -42425,5 +42683,5 @@
       "status": "queued"
     }
   ],
-  "revision": "school-batch-v1:9efdde59913081eda5aaf300e3e2caa1cbc3c55a28c72234e3c010f1038d4571"
+  "revision": "school-batch-v1:69f71bd0ac1c322c88a44f51a85e596d83ea6371f41b1ee9caa59cafe5ec1613"
 }

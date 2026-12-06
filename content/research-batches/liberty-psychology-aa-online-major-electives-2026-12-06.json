@@ -1,0 +1,89 @@
+{
+  "kind": "scoped-receiving-award-review",
+  "version": 1,
+  "id": "liberty-psychology-aa-online-major-electives-2026-12-06",
+  "checkedOn": "2026-12-06",
+  "scope": {
+    "modelId": "curriculum-liberty-psychology-aa-online-univ104",
+    "routeId": "liberty-catalog-c8df4d8834411386-online-univ104",
+    "catalogYear": "2026-2027",
+    "level": "associate",
+    "modality": "online",
+    "creditSystem": "semester"
+  },
+  "degreePlacement": {
+    "degreeSourceId": "liberty-psychology-aa-63-degree-2026-12-06",
+    "degreeQuote": "Choose any PSYC course not already required in the major",
+    "courseCatalogSourceId": "liberty-psychology-aa-63-online-course-prerequisites-2026-12-06",
+    "reason": "The three proposed electives are distinct online psychology courses outside the required major list. Their university alternatives retain the earlier option IDs and the published prerequisite paths.",
+    "majorResidencyQuote": "25% Of major taken through Liberty University",
+    "majorResidencyBasisCredits": 27,
+    "minimumNativeMajorCreditsInThreeCreditRows": 9,
+    "majorGradeQuote": "Grade of ‘C’ Minimum required for all upper-level courses in the major"
+  },
+  "receivingGuide": {
+    "sourceId": "liberty-online-study-guide-full-2026-11-18",
+    "url": "https://www.liberty.edu/online/wp-content/uploads/Study.com-Course-Equivalency-Guide.pdf",
+    "page": 3,
+    "liveHttpStatus": 200,
+    "livePdfSha256": "c716db080bfeeaf528599f2c78b5ba913d7841cbe49d4fce886108a21bbedcb3"
+  },
+  "awards": [
+    {
+      "requirementId": "psychology-elective-1",
+      "rowId": "liberty-psychology-aa-univ104-study-psyc-312",
+      "providerCourse": "Study.com Psychology 316 Advanced Social Psychology",
+      "aceId": "SDCM-0182",
+      "aceVersion": 4,
+      "aceRecommendationStart": "2025-11-01",
+      "aceRecommendationEnd": "2028-10-31",
+      "sourceCredits": 3,
+      "receivingCode": "PSYC 312",
+      "receivingCredits": 3,
+      "verifiedIdentitySourceIds": ["ace-study-psychology316-v4-2026-11-24", "provider-study-psychology316-current-web-2026-11-24"],
+      "selectedInBaseline": true
+    },
+    {
+      "requirementId": "psychology-elective-2",
+      "rowId": "liberty-psychology-aa-univ104-study-psyc-365",
+      "providerCourse": "Study.com Psychology 314 Psychology of Learning",
+      "aceId": "SDCM-0183",
+      "aceVersion": 2,
+      "aceRecommendationStart": "2026-01-01",
+      "aceRecommendationEnd": "2028-12-31",
+      "sourceCredits": 3,
+      "receivingCode": "PSYC 365",
+      "receivingCredits": 3,
+      "verifiedIdentitySourceIds": ["ace-study-psychology314-v2-2026-11-24", "provider-study-psychology314-current-web-2026-11-24"],
+      "selectedInBaseline": true
+    },
+    {
+      "requirementId": "psychology-elective-3",
+      "rowId": "liberty-psychology-aa-univ104-study-psyc-380",
+      "providerCourse": "Study.com Psychology 311 Physiological Psychology",
+      "aceId": "SDCM-0181",
+      "aceVersion": 4,
+      "aceRecommendationStart": "2026-05-01",
+      "aceRecommendationEnd": "2029-04-30",
+      "sourceCredits": 3,
+      "receivingCode": "PSYC 380",
+      "receivingCredits": 3,
+      "verifiedIdentitySourceIds": ["ace-study-psychology311-v4-2026-11-24", "provider-study-psychology311-current-web-2026-11-24"],
+      "selectedInBaseline": false
+    }
+  ],
+  "currentOfferingReview": {
+    "method": "The official Study.com listings were read through the public web index. Direct requests returned HTTP 403. The prior independent ACE captures remain the retained identity evidence and live official ACE exhibits were rechecked successfully.",
+    "access": "Self-paced online through College Saver Pro. Complete the applicable ACE recommendation period and confirm current enrollment and transfer prerequisites before taking a course."
+  },
+  "reviewedBaseline": {
+    "previousOutsideCredits": 33,
+    "outsideCredits": 39,
+    "libertyCredits": 24,
+    "libertyMajorCredits": 9,
+    "scheduledCredits": 63,
+    "priorOutsidePrerequisiteRetained": "Study.com SDCM-0043 to PSYC 255",
+    "nativePsychologyElectiveRetained": "PSYC 380",
+    "studentAction": "Submit a Liberty Future Course Request and confirm the upper-level major grade treatment before registering. Liberty makes the individual transfer and prerequisite determination on receipt of official records."
+  }
+}

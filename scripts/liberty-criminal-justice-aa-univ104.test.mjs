@@ -48,7 +48,7 @@ test('the new Criminal Justice schedule keeps the old ledger separate and retain
   }
 });
 
-test('the reviewed Criminal Justice baseline uses 33 published outside credits and preserves native course sequencing', async () => {
+test('the reviewed Criminal Justice baseline uses 39 published outside credits and preserves native course sequencing', async () => {
   const publication = await read('dist/data/publication-index.json');
   assert(!publication.plans.some(plan => plan.modelId === oldId));
   assert.deepEqual(publication.plans.find(plan => plan.modelId === id).routeIds, [routeId]);
@@ -57,8 +57,8 @@ test('the reviewed Criminal Justice baseline uses 33 published outside credits a
   assert.equal(baseline.researchStatus, 'research-ready');
   assert.equal(baseline.rows.length, 20);
   assert.equal(baseline.summary.totalCredits, 63);
-  assert.equal(baseline.summary.transferCredits, 33);
-  assert.equal(baseline.summary.universityCredits, 30);
+  assert.equal(baseline.summary.transferCredits, 39);
+  assert.equal(baseline.summary.universityCredits, 24);
   assert(baseline.rows.every(row => row.status === 'planned'));
   const {models:[program]} = await read('dist/data/curricula/liberty-criminal-justice-aa-univ104.json');
   const plan = Planner.generate(program, {
@@ -69,6 +69,7 @@ test('the reviewed Criminal Justice baseline uses 33 published outside credits a
   });
   assert.equal(plan.validation.academicCountsValid, true);
   assert(!plan.sequence.some(step => step.executionBlocked));
+  assert.equal(plan.totals.majorInstitutional, 9);
   assert.equal(plan.rows.find(row => row.requirementId === 'univ-104').option.provider, 'University');
   assert.equal(plan.rows.find(row => row.requirementId === 'theo-104').option.provider, 'University');
   const corrections = plan.rows.find(row => row.requirementId === 'cjus-320').option;
@@ -78,4 +79,19 @@ test('the reviewed Criminal Justice baseline uses 33 published outside credits a
   assert.equal(corrections.sourceCredits, 3);
   assert.equal(corrections.minimumTransferGrade, 'C');
   assert.equal(corrections.preapprovalRequired, true);
+  for (const [requirementId, provider, code, receivingCode] of [
+    ['cjus-330', 'Virginia Western Community College', 'ADJ 120', 'CJUS 330'],
+    ['cjus-340', 'Brightpoint Community College', 'ADJ 201', 'CJUS 340']
+  ]) {
+    const option = plan.rows.find(row => row.requirementId === requirementId).option;
+    assert.equal(option.provider, provider);
+    assert.equal(option.code, code);
+    assert.equal(option.receivingCode, receivingCode);
+    assert.equal(option.sourceCredits, 3);
+    assert.equal(option.credits, 3);
+    assert.equal(option.sourceUpper, false);
+    assert.equal(option.upper, true);
+    assert.equal(option.minimumTransferGrade, 'C');
+    assert.equal(option.preapprovalRequired, true);
+  }
 });

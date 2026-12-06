@@ -398,11 +398,11 @@ test('structurally complete draft templates cannot open as ready plans or invent
 test('Liberty associate degree links prefer the reviewed 63-credit scenarios to historical drafts',async t=>{
  const done=noNetwork(t),{call,sqlite}=fixture(t);
  const cases=[
-  ['https://catalog.liberty.edu/undergraduate/colleges-schools/business/business-major-aa/business-aa-online/','curriculum-liberty-business-aa-online-univ104',36],
-  ['https://catalog.liberty.edu/undergraduate/colleges-schools/helms-government/criminal-justice-major-aa/criminal-justice-aa-online/','curriculum-liberty-criminal-justice-aa-online-univ104',33],
+  ['https://catalog.liberty.edu/undergraduate/colleges-schools/business/business-major-aa/business-aa-online/','curriculum-liberty-business-aa-online-univ104',39],
+  ['https://catalog.liberty.edu/undergraduate/colleges-schools/helms-government/criminal-justice-major-aa/criminal-justice-aa-online/','curriculum-liberty-criminal-justice-aa-online-univ104',39],
   ['https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/apologetics-major-aa/apologetics-aa/','curriculum-liberty-apologetics-aa-online-univ104',32],
-  ['https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/religion-major-aa/religion-online/','curriculum-liberty-religion-aa-online-univ104',32],
-  ['https://catalog.liberty.edu/undergraduate/colleges-schools/behavioral-sciences/psychology-major-aa/psychology-online/','curriculum-liberty-psychology-aa-online-univ104',33]
+  ['https://catalog.liberty.edu/undergraduate/colleges-schools/rawlings-divinity/religion-major-aa/religion-online/','curriculum-liberty-religion-aa-online-univ104',35],
+  ['https://catalog.liberty.edu/undergraduate/colleges-schools/behavioral-sciences/psychology-major-aa/psychology-online/','curriculum-liberty-psychology-aa-online-univ104',39]
  ];
  for(const [url,modelId,transferCredits] of cases){
   const response=await call('/api/catalog/degree-link?'+new URLSearchParams({url}));

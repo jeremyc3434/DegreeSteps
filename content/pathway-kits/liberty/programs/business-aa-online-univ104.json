@@ -289,8 +289,47 @@
       "StraighterLine",
       "CLEP",
       "DSST",
-      "Brightpoint Community College"
+      "Brightpoint Community College",
+      "Virginia Peninsula Community College"
     ],
+    "reviewedBaselineChoices": {
+      "version": 1,
+      "reviewId": "liberty-business-aa-uplift-baseline-2026-12-06",
+      "preferForPublication": true,
+      "modelId": "curriculum-liberty-business-aa-online-univ104",
+      "format": "Online",
+      "creditSystem": "semester",
+      "totalCredits": 63,
+      "catalogYear": "2026-2027",
+      "checkedOn": "2026-12-06",
+      "sourceIds": [
+        "liberty-business-aa-63-degree-20261206",
+        "liberty-vccs-005342-bus-200-award-20261206",
+        "vccs-005342-bus-200-offering-20261206"
+      ],
+      "optionSelections": {
+        "engl-101": "studycom-sdcm-0057",
+        "coms-101": "studycom-sdcm-0055",
+        "univ-104": "university-univ-104",
+        "math-121": "studycom-sdcm-0013",
+        "rlgn-104": "university-rlgn-104",
+        "ethc-101": "studycom-sdcm-0161",
+        "cstu-101": "studycom-sdcm-0047",
+        "biol-102": "studycom-sdcm-0003",
+        "soci-200": "studycom-sdcm-0048",
+        "bibl-104": "university-bibl-104",
+        "theo-104": "university-theo-104",
+        "busi-201": "university-busi-201",
+        "busi-230": "studycom-sdcm-0225",
+        "acct-211": "clep-clep-0039",
+        "acct-212": "university-acct-212",
+        "busi-300": "university-busi-300",
+        "busi-301": "liberty-brightpoint-bus-240-busi-301",
+        "busi-303": "studycom-sdcm-0054",
+        "busi-310": "liberty-brightpoint-community-college-bus-200-busi-310",
+        "econ-213": "studycom-sdcm-0069"
+      }
+    },
     "cliMappingReview": {
       "checkedOn": "2026-11-17",
       "sourceSnapshot": "content/transfer-awards/snapshots/liberty-cli-calculator-2026-11-17.json",
@@ -367,7 +406,15 @@
     "liberty-registrar-vccs-20261206",
     "brightpoint-bus240-online-20261206",
     "brightpoint-transient-enrollment-20261206",
-    "brightpoint-tuition-20261206"
+    "brightpoint-tuition-20261206",
+    "liberty-vccs-005342-acc-212-award-20261206",
+    "vccs-005342-acc-212-offering-20261206",
+    "liberty-vccs-005342-bus-200-award-20261206",
+    "vccs-005342-bus-200-offering-20261206",
+    "liberty-vccs-005793-cst-227-award-20261206",
+    "vccs-005793-cst-227-offering-20261206",
+    "vpcc-visiting-admission-20261206",
+    "vpcc-tuition-20261206"
   ],
   "sources": [
     {
@@ -447,6 +494,51 @@
       "capture": "content/source-captures/6120ea85cb4302ac.txt",
       "captureSha256": "6120ea85cb4302ac302736144792f7967d72651f38c3f453ba1e4b4b69d994ab",
       "sourceContentHash": "sha256:6120ea85cb4302ac302736144792f7967d72651f38c3f453ba1e4b4b69d994ab",
+      "sourceHashBasis": "normalized-captured-text"
+    },
+    {
+      "id": "liberty-vccs-005342-acc-212-award-20261206",
+      "title": "Liberty transfer calculator: Brightpoint Community College ACC 212 to ACCT 212",
+      "kind": "university",
+      "url": "https://webapi.liberty.edu/transfer-credits/?institution=005342&term=NULL&state=VA&subject=ACC212",
+      "roles": [
+        "receiving-school-transfer-map"
+      ],
+      "checked": "2026-12-06",
+      "retrievedOn": "2026-12-06",
+      "capture": "content/source-captures/feb7d42e7fb1ecb4.txt",
+      "captureSha256": "feb7d42e7fb1ecb4e6a3d68f71b9d056ef015b9ab1f21006b0af01c7c1ef08e4",
+      "sourceContentHash": "sha256:feb7d42e7fb1ecb4e6a3d68f71b9d056ef015b9ab1f21006b0af01c7c1ef08e4",
+      "sourceHashBasis": "normalized-captured-text"
+    },
+    {
+      "id": "liberty-vccs-005342-bus-200-award-20261206",
+      "title": "Liberty transfer calculator: Brightpoint Community College BUS 200 to BUSI 310",
+      "kind": "university",
+      "url": "https://webapi.liberty.edu/transfer-credits/?institution=005342&term=NULL&state=VA&subject=BUS200",
+      "roles": [
+        "receiving-school-transfer-map"
+      ],
+      "checked": "2026-12-06",
+      "retrievedOn": "2026-12-06",
+      "capture": "content/source-captures/dfabea1dd8ef16ff.txt",
+      "captureSha256": "dfabea1dd8ef16ff038aa8236c2a7acd01a4450def71f26934dec2f59f93ad5c",
+      "sourceContentHash": "sha256:dfabea1dd8ef16ff038aa8236c2a7acd01a4450def71f26934dec2f59f93ad5c",
+      "sourceHashBasis": "normalized-captured-text"
+    },
+    {
+      "id": "liberty-vccs-005793-cst-227-award-20261206",
+      "title": "Liberty transfer calculator: Virginia Peninsula Community College CST 227 to BUSI 300",
+      "kind": "university",
+      "url": "https://webapi.liberty.edu/transfer-credits/?institution=005793&term=NULL&state=VA&subject=CST227",
+      "roles": [
+        "receiving-school-transfer-map"
+      ],
+      "checked": "2026-12-06",
+      "retrievedOn": "2026-12-06",
+      "capture": "content/source-captures/23b9e929a3ada65f.txt",
+      "captureSha256": "23b9e929a3ada65fade1efec9b769f0aab4933c03bfae85d476b3695dc79a9e4",
+      "sourceContentHash": "sha256:23b9e929a3ada65fade1efec9b769f0aab4933c03bfae85d476b3695dc79a9e4",
       "sourceHashBasis": "normalized-captured-text"
     }
   ],
@@ -732,7 +824,9 @@
       "sourceIds": [
         "liberty-business-aa-online-2026"
       ],
-      "optionRows": [],
+      "optionRows": [
+        "liberty-aa-005342-acc-212-to-acct-212-20261206"
+      ],
       "institutionalOnly": false
     },
     {
@@ -750,7 +844,9 @@
       "minimumGradeSourceIds": [
         "liberty-business-aa-online-2026"
       ],
-      "optionRows": [],
+      "optionRows": [
+        "liberty-aa-005793-cst-227-to-busi-300-20261206"
+      ],
       "institutionalOnly": false
     },
     {
@@ -816,7 +912,8 @@
       ],
       "selectionRequired": false,
       "optionRows": [
-        "christian-leaders-institute-bus-310-to-busi-310@requirement-id"
+        "christian-leaders-institute-bus-310-to-busi-310@requirement-id",
+        "liberty-aa-005342-bus-200-to-busi-310-20261206"
       ],
       "institutionalOnly": false
     },

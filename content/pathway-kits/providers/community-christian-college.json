@@ -44,7 +44,8 @@
       "courseCodes": [
         "REL 101",
         "REL 205",
-        "REL 217"
+        "REL 217",
+        "COM 105"
       ]
     },
     {
@@ -94,6 +95,26 @@
       "sourceContentHash": "sha256:f747c0e110d29842f7d632fe6b08aa4786f246b79c71aeabf39d49255debf9b0",
       "sourceHashBasis": "normalized-captured-text",
       "provider": "Community Christian College"
+    },
+    {
+      "id": "ccc-religion-com105-catalog-20261206",
+      "title": "Community Christian College COM 105 current catalog listing",
+      "kind": "provider",
+      "roles": [
+        "provider-identity"
+      ],
+      "url": "https://www.cccollege.edu/s/catalog-mmxp.pdf#pages=64",
+      "checked": "2026-12-06",
+      "retrievedOn": "2026-12-06",
+      "capture": "content/source-captures/897b37b9d170fbe3.txt",
+      "captureSha256": "897b37b9d170fbe393e9a732bfbc4e3011751047479d8f649eb48c52b8886824",
+      "sourceContentHash": "sha256:897b37b9d170fbe393e9a732bfbc4e3011751047479d8f649eb48c52b8886824",
+      "sourceHashBasis": "normalized-captured-text",
+      "documentSha256": "d281a4bb14f7f200f836a017ac5a66ca9fb448690e2666656303ad28ba2bd2d1",
+      "provider": "Community Christian College",
+      "courseCodes": [
+        "COM 105"
+      ]
     }
   ],
   "courses": [
@@ -174,6 +195,32 @@
         ]
       },
       "sourceCreditBasis": "Community Christian College lists 4.5 units in its quarter-system catalog and its Winter schedule. Liberty’s semester receiving award is separate."
+    },
+    {
+      "code": "COM 105",
+      "title": "Intercultural Communication",
+      "url": "https://communitycc.populiweb.com/router/publicscheduleterms/show_schedule?term_id=287199&from_catalog=1",
+      "codeType": "university-course-code",
+      "providerCourseCode": "COM 105",
+      "sourceCredits": 4.5,
+      "sourceCreditSystem": "quarter",
+      "sourceUpper": false,
+      "sourceCreditStatus": "verified",
+      "identityCheckedOn": "2026-12-06",
+      "identityReviewId": "liberty-religion-aa-ccc-intercultural-communication-2026-12-06",
+      "identitySourceIds": [
+        "ccc-religion-com105-catalog-20261206",
+        "ccc-divinity-winter-online-20261206"
+      ],
+      "sourceCreditVerification": {
+        "credits": 4.5,
+        "creditSystem": "quarter",
+        "sourceIds": [
+          "ccc-religion-com105-catalog-20261206",
+          "ccc-divinity-winter-online-20261206"
+        ]
+      },
+      "sourceCreditBasis": "The 2025–2027 catalog and the Winter online schedule both list 4.5 original quarter credits. Liberty’s three-semester-credit receiving award is reviewed separately."
     }
   ]
 }

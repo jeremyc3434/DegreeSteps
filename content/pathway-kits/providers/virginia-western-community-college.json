@@ -1,0 +1,85 @@
+{
+  "kind": "pathway-kit-provider",
+  "version": 1,
+  "provider": "Virginia Western Community College",
+  "sources": [
+    {
+      "id": "vwcc-vccs-nondegree-admission-20261206",
+      "title": "Virginia Community Colleges non-degree enrollment",
+      "kind": "provider",
+      "url": "https://www.vccs.edu/application-information/",
+      "roles": [
+        "enrollment"
+      ],
+      "checked": "2026-12-06",
+      "retrievedOn": "2026-12-06",
+      "capture": "content/source-captures/970027492b141e2d.txt",
+      "captureSha256": "970027492b141e2dddcb0f579f2e51617dcd5b5ed5feb14057f3c6249209930e",
+      "sourceContentHash": "sha256:970027492b141e2dddcb0f579f2e51617dcd5b5ed5feb14057f3c6249209930e",
+      "sourceHashBasis": "normalized-captured-text",
+      "provider": "Virginia Western Community College"
+    },
+    {
+      "id": "vwcc-tuition-20261206",
+      "title": "Virginia Western tuition and fees from Fall 2026",
+      "kind": "provider",
+      "url": "https://www.virginiawestern.edu/pay/tuition/",
+      "roles": [
+        "pricing"
+      ],
+      "checked": "2026-12-06",
+      "retrievedOn": "2026-12-06",
+      "capture": "content/source-captures/aa282b7349cf4b36.txt",
+      "captureSha256": "aa282b7349cf4b36bca372624fc8683a57a04a1ee94bef6d45cab540cdcc9aaa",
+      "sourceContentHash": "sha256:aa282b7349cf4b36bca372624fc8683a57a04a1ee94bef6d45cab540cdcc9aaa",
+      "sourceHashBasis": "normalized-captured-text",
+      "provider": "Virginia Western Community College"
+    },
+    {
+      "id": "vccs-005868-adj-120-offering-20261206",
+      "title": "Virginia Western Community College ADJ 120 online class schedule",
+      "kind": "provider",
+      "url": "https://courses.vccs.edu/colleges/vwcc/courses/ADJ120",
+      "roles": [
+        "provider-identity",
+        "offering"
+      ],
+      "checked": "2026-12-06",
+      "retrievedOn": "2026-12-06",
+      "capture": "content/source-captures/8acbc445a6322732.txt",
+      "captureSha256": "8acbc445a6322732eb7edd93ec4d2aaec7cb925daf3822b834201aa5e238d719",
+      "sourceContentHash": "sha256:8acbc445a6322732eb7edd93ec4d2aaec7cb925daf3822b834201aa5e238d719",
+      "sourceHashBasis": "normalized-captured-text",
+      "provider": "Virginia Western Community College",
+      "courseCodes": [
+        "ADJ 120"
+      ]
+    }
+  ],
+  "courses": [
+    {
+      "code": "ADJ 120",
+      "title": "Introduction to Courts",
+      "url": "https://courses.vccs.edu/colleges/vwcc/courses/ADJ120",
+      "codeType": "university-course-code",
+      "providerCourseCode": "ADJ 120",
+      "sourceCredits": 3,
+      "sourceCreditSystem": "semester",
+      "sourceUpper": false,
+      "sourceCreditStatus": "verified",
+      "identityCheckedOn": "2026-12-06",
+      "identityReviewId": "liberty-business-criminal-justice-aa-outside-options-2026-12-06",
+      "identitySourceIds": [
+        "vccs-005868-adj-120-offering-20261206"
+      ],
+      "sourceCreditVerification": {
+        "credits": 3,
+        "creditSystem": "semester",
+        "sourceIds": [
+          "vccs-005868-adj-120-offering-20261206"
+        ]
+      },
+      "sourceCreditBasis": "The Virginia Community College System course listing and exact college section document the original three-credit course."
+    }
+  ]
+}

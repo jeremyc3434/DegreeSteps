@@ -12,6 +12,11 @@ const historicalId = 'curriculum-liberty-psychology-aa-online';
 const reviewedId = historicalId + '-univ104';
 const historicalRoute = 'liberty-catalog-c8df4d8834411386-online';
 const reviewedRoute = historicalRoute + '-univ104';
+const electiveAwards = [
+  ['psychology-elective-1', 'SDCM-0182', 'PSYC 312'],
+  ['psychology-elective-2', 'SDCM-0183', 'PSYC 365'],
+  ['psychology-elective-3', 'SDCM-0181', 'PSYC 380']
+];
 
 test('the 63-credit Psychology scenario has its own route, ledger and retained source evidence', async () => {
   const historical = await read('content/pathway-kits/liberty/programs/psychology-aa-online.json');
@@ -93,8 +98,8 @@ test('the publication gate exposes one reviewed Psychology AA and preserves the 
   const baseline = Object.values(baselineIndex.baselines).find(item => item.modelId === reviewedId);
   assert.equal(baseline.researchStatus, 'research-ready');
   assert.equal(baseline.summary.totalCredits, 63);
-  assert.equal(baseline.summary.transferCredits, 33);
-  assert.equal(baseline.summary.universityCredits, 30);
+  assert.equal(baseline.summary.transferCredits, 39);
+  assert.equal(baseline.summary.universityCredits, 24);
   assert.equal(baseline.rows.length, 20);
   assert(baseline.rows.every(row => row.status === 'planned'));
   const entry = registry.models.find(item => item.id === reviewedId);
@@ -108,11 +113,25 @@ test('the publication gate exposes one reviewed Psychology AA and preserves the 
   assert.deepEqual(view.curriculumIssues, []);
   assert.equal(view.totals.accounted, 63);
   assert.equal(view.progress.completedCredits, 0);
+  assert.equal(plan.totals.majorInstitutional, 9);
+  assert(!plan.sequence.some(step => step.executionBlocked));
+  assert.equal(plan.rows.find(row => row.requirementId === 'psyc-255').option.id, 'studycom-sdcm-0043');
   const codes = Object.fromEntries(baseline.rows.filter(row => row.provider === 'University').map(row => [row.requirementId, row.code]));
   assert.equal(codes['univ-104'], 'UNIV 104');
   assert.equal(codes['theo-104'], 'THEO 104');
   assert.equal(codes['psyc-221'], 'PSYC 221');
-  assert.equal(codes['psychology-elective-1'], 'PSYC 312');
-  assert.equal(codes['psychology-elective-2'], 'PSYC 365');
   assert.equal(codes['psychology-elective-3'], 'PSYC 380');
+  for (const [id, sourceCode, receivingCode] of electiveAwards) {
+    const requirement = program.requirements.find(row => row.id === id);
+    const native = requirement.options.find(option => option.provider === 'University');
+    const award = requirement.options.find(option => option.provider === 'Study.com');
+    assert.equal(native.code, receivingCode);
+    assert.equal(native.id, 'university-aa-choice-' + receivingCode.toLowerCase().replace(' ', '-'));
+    assert.deepEqual([award.code, award.receivingCode, award.credits, award.sourceCredits, award.evidence], [sourceCode, receivingCode, 3, 3, 'published']);
+    assert.equal(award.eligibilityReview.eligibleToStart, true);
+    assert.equal(award.degreePlacementEvidence.modelId, reviewedId);
+    assert.equal(award.degreePlacementEvidence.requirementId, id);
+    const selected = plan.rows.find(row => row.requirementId === id);
+    assert.equal(selected.option.id, id === 'psychology-elective-3' ? native.id : award.id);
+  }
 });

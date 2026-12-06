@@ -1,0 +1,85 @@
+{
+  "kind": "pathway-kit-provider",
+  "version": 1,
+  "provider": "Virginia Peninsula Community College",
+  "sources": [
+    {
+      "id": "vpcc-visiting-admission-20261206",
+      "title": "Virginia Peninsula visiting student admissions",
+      "kind": "provider",
+      "url": "https://www.vpcc.edu/admissions/apply/visiting-students/",
+      "roles": [
+        "enrollment"
+      ],
+      "checked": "2026-12-06",
+      "retrievedOn": "2026-12-06",
+      "capture": "content/source-captures/2c20cecb540bb2ff.txt",
+      "captureSha256": "2c20cecb540bb2ffa4d0f0c18a9a2493a93f8cc6c61a2b3f045afa7af7304a87",
+      "sourceContentHash": "sha256:2c20cecb540bb2ffa4d0f0c18a9a2493a93f8cc6c61a2b3f045afa7af7304a87",
+      "sourceHashBasis": "normalized-captured-text",
+      "provider": "Virginia Peninsula Community College"
+    },
+    {
+      "id": "vpcc-tuition-20261206",
+      "title": "Virginia Peninsula 2026–2027 tuition and fees",
+      "kind": "provider",
+      "url": "https://www.vpcc.edu/admissions/pay/tution-fees/",
+      "roles": [
+        "pricing"
+      ],
+      "checked": "2026-12-06",
+      "retrievedOn": "2026-12-06",
+      "capture": "content/source-captures/0e6d2c26ee95a2f6.txt",
+      "captureSha256": "0e6d2c26ee95a2f6845fc033aa7f74d776d23377525d3f53ef44313cd1402bef",
+      "sourceContentHash": "sha256:0e6d2c26ee95a2f6845fc033aa7f74d776d23377525d3f53ef44313cd1402bef",
+      "sourceHashBasis": "normalized-captured-text",
+      "provider": "Virginia Peninsula Community College"
+    },
+    {
+      "id": "vccs-005793-cst-227-offering-20261206",
+      "title": "Virginia Peninsula Community College CST 227 online class schedule",
+      "kind": "provider",
+      "url": "https://courses.vccs.edu/colleges/vpcc/courses/CST227",
+      "roles": [
+        "provider-identity",
+        "offering"
+      ],
+      "checked": "2026-12-06",
+      "retrievedOn": "2026-12-06",
+      "capture": "content/source-captures/0bdec51416e440de.txt",
+      "captureSha256": "0bdec51416e440de4267bbe11d0cda4c910cad7a65f7bd106e206e9d03fc39cf",
+      "sourceContentHash": "sha256:0bdec51416e440de4267bbe11d0cda4c910cad7a65f7bd106e206e9d03fc39cf",
+      "sourceHashBasis": "normalized-captured-text",
+      "provider": "Virginia Peninsula Community College",
+      "courseCodes": [
+        "CST 227"
+      ]
+    }
+  ],
+  "courses": [
+    {
+      "code": "CST 227",
+      "title": "Business and Professional Communication",
+      "url": "https://courses.vccs.edu/colleges/vpcc/courses/CST227",
+      "codeType": "university-course-code",
+      "providerCourseCode": "CST 227",
+      "sourceCredits": 3,
+      "sourceCreditSystem": "semester",
+      "sourceUpper": false,
+      "sourceCreditStatus": "verified",
+      "identityCheckedOn": "2026-12-06",
+      "identityReviewId": "liberty-business-criminal-justice-aa-outside-options-2026-12-06",
+      "identitySourceIds": [
+        "vccs-005793-cst-227-offering-20261206"
+      ],
+      "sourceCreditVerification": {
+        "credits": 3,
+        "creditSystem": "semester",
+        "sourceIds": [
+          "vccs-005793-cst-227-offering-20261206"
+        ]
+      },
+      "sourceCreditBasis": "The Virginia Community College System course listing and exact college section document the original three-credit course."
+    }
+  ]
+}

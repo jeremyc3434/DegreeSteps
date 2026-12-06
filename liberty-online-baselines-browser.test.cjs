@@ -181,11 +181,11 @@ async function test(name, fn) {
     }
   });
   const associateCases = [
-    {modelId:'curriculum-liberty-business-aa-online-univ104', outside:36, requirementId:'busi-301', course:/Brightpoint Community College/, title:'Business'},
+    {modelId:'curriculum-liberty-business-aa-online-univ104', outside:39, requirementId:'busi-310', course:/Brightpoint Community College/, title:'Business'},
     {modelId:'curriculum-liberty-apologetics-aa-online-univ104', outside:32, requirementId:'bibl-360', course:/Community Christian College/, title:'Apologetics'},
-    {modelId:'curriculum-liberty-religion-aa-online-univ104', outside:32, requirementId:'bibl-360', course:/Community Christian College/, title:'Religion'},
-    {modelId:'curriculum-liberty-criminal-justice-aa-online-univ104', outside:33, requirementId:'cjus-320', course:/Brightpoint Community College/, title:'Criminal Justice'},
-    {modelId:'curriculum-liberty-psychology-aa-online-univ104', outside:33, requirementId:'psyc-221', course:/Liberty|University/, title:'Psychology'}
+    {modelId:'curriculum-liberty-religion-aa-online-univ104', outside:35, requirementId:'gice-220', course:/Community Christian College/, title:'Religion'},
+    {modelId:'curriculum-liberty-criminal-justice-aa-online-univ104', outside:39, requirementId:'cjus-330', course:/Virginia Western Community College/, title:'Criminal Justice'},
+    {modelId:'curriculum-liberty-psychology-aa-online-univ104', outside:39, requirementId:'psychology-elective-1', course:/Study\.com/, title:'Psychology'}
   ];
   for (const config of associateCases) for (const width of [390,1440]) await test(config.title + ' AA opens its reviewed schedule at ' + width + 'px', async () => {
     const {page, initial} = await open(width);
