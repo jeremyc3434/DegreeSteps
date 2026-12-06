@@ -9,6 +9,7 @@ import {compileKit,runGuards,serializePublished} from './scripts/pathway-factory
 import {verifyKit} from './scripts/pathway-factory/verify.mjs';
 import {factoryInput} from './scripts/pathway-factory/migrate-liberty.mjs';
 import {migrate,parity,files} from './scripts/pathway-factory/migrate-tesu.mjs';
+import {TESU_CURRENT_PLACEMENT_ROSTER as manifestRoster} from './test-support/tesu-placement-inventory.mjs';
 
 const dir=join(kitsRoot,'tesu'),kit=await loadKit(dir),{doc,documents}=compileKit(kit);
 const registry=await readJSON(resolve(root,'dist/data/curriculum-registry.json'));
@@ -32,12 +33,12 @@ test('compile(kit) preserves all five originally migrated TESU registry models w
 });
 
 test('the TESU kit preserves its old eight and November27 two documents while compiling the separately reviewed December5 International Business ledger',async()=>{
-  const result=await verifyKit(kit,{asOf:'2026-12-05'});
+  const asOf=manifestRoster.flatMap(entry=>[entry.authoringReview.reviewedOn,entry.sourceRefs.degree.checkedOn,entry.placementReview.checkedOn]).sort().at(-1),result=await verifyKit(kit,{asOf});
   assert.deepEqual(result.errors,[]);
   assert.equal(await runGuards(kit,doc),guards.length);assert.ok(guards.length>=9);
   const historicalPaths=[...files.map(name=>'content/curricula/'+name+'.json'),'content/curricula/tesu-human-resources-organizational-management.json','content/curricula/tesu-marketing.json','content/curricula/tesu-bs-general-management.json'],additionalPaths=['content/curricula/tesu-healthcare-management.json','content/curricula/tesu-computer-information-systems.json'];
   const decemberPath='content/curricula/tesu-international-business.json';
-  assert.equal(historicalPaths.length,8);assert.deepEqual(documents.filter(document=>historicalPaths.includes(document.path)).map(document=>document.path),historicalPaths);assert.deepEqual(documents.map(d=>d.path),[...historicalPaths,...additionalPaths,decemberPath]);
+  assert.equal(historicalPaths.length,8);assert.deepEqual(documents.filter(document=>historicalPaths.includes(document.path)).map(document=>document.path),historicalPaths);assert.deepEqual(documents.map(d=>d.path),manifestRoster.map(entry=>entry.outputPath));
   const placementReview=await readJSON(resolve(dir,'course-placements-review-2026-11-27.json')),additionalIds=['curriculum-tesu-bs-healthcare-management','curriculum-tesu-bs-computer-information-systems'];assert.equal(placementReview.checkedOn,'2026-11-27');assert.deepEqual(placementReview.models.map(model=>model.modelId).sort(),[...additionalIds].sort());
   for(const [index,id]of additionalIds.entries()){const program=kit.programs.find(program=>program.modelId===id),document=documents.find(document=>document.path===additionalPaths[index]);assert(program&&document);assert.equal(program.review.reviewedOn,'2026-11-27');assert.equal(program.modelFields.catalogIdentity.checkedOn,'2026-11-27');assert.equal(document.doc.models.length,1);assert.equal(document.doc.models[0].id,id);}
   const december=documents.find(document=>document.path===decemberPath),international=kit.programs.find(program=>program.modelId==='curriculum-tesu-bs-international-business');assert(december&&international);assert.equal(international.review.reviewedOn,'2026-12-05');assert.equal(international.modelFields.catalogIdentity.checkedOn,'2026-12-05');assert.equal(december.doc.models.length,1);assert.equal(december.doc.models[0].id,international.modelId);assert.equal(december.doc.models[0].requirements.length,40);

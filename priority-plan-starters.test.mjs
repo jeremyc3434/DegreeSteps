@@ -6,6 +6,7 @@ import {buildPlanStarters} from './scripts/build-plan-starters.mjs';
 import Starter from './dist/plan-starter.js';
 import Workspace from './dist/plan-starter-workspace.js';
 import Sheet from './dist/sheet-state.js';
+import inventory from './test-support/editorial-starter-inventory.cjs';
 
 const canonical=v=>Array.isArray(v)?v.map(canonical):v&&typeof v==='object'?Object.fromEntries(Object.keys(v).sort().map(k=>[k,canonical(v[k])])):v;
 const hash=v=>createHash('sha256').update(JSON.stringify(canonical(v))).digest('hex');
@@ -13,7 +14,9 @@ const sum=rows=>rows.reduce((n,row)=>n+row.credits,0);
 const pack=await buildPlanStarters();
 
 test('four source-bound starting outlines are additive and both original campus starters remain identical',()=>{
- assert.equal(pack.items.length,6);assert.equal(new Set(pack.items.map(row=>row.id)).size,6);
+ assert.deepEqual(pack.items.map(row=>row.id).sort(),inventory.currentStarterIds());
+ assert.equal(new Set(pack.items.map(row=>row.id)).size,pack.items.length);
+ for(const[id,expected]of Object.entries(inventory.releasedStarterHashes))assert.equal(createHash('sha256').update(JSON.stringify(pack.items.find(row=>row.id===id))).digest('hex'),expected,'Released starter stays unchanged: '+id);
  const previous={'seed-uiu-business-campus-120':'418158d1612649bdfd880c6b273e92bea78bf165672decc7b9cc746c48383acd','seed-cumberlands-business-campus':'14fec08473ba0687bc3ea09acc9078e9f9e73795c6b43d391d3b9cb7f9e382cf'};
  for(const [id,expected]of Object.entries(previous))assert.equal(hash(pack.items.find(row=>row.id===id)),expected);
  for(const item of pack.items){assert.deepEqual(Starter.normalize(item.snapshot),item.snapshot);assert.deepEqual(item.snapshot.choices,[]);assert.equal(item.reviewStatus,'community');}

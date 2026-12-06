@@ -1,25 +1,22 @@
 /** Reviewed degree allocation of exact TESU course awards; provider status and residency stay separate. */
 import assert from 'node:assert/strict';
 import {readFile,writeFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {loadKit,root,parsePlacement} from './pathway-factory/lib.mjs';
 import {groundedSource,reviewedRows} from './tesu-course-eligibility.mjs';
 import {upiLiberalArtsPlacement} from './tesu-upi-maps.mjs';
 import {assertTESUBusinessBlockEvidence,reviewedTESUBusinessSource} from './tesu-business-blocks.mjs';
-import {loadProgramManifests,selectProgramManifests} from './pathway-factory/program-manifest.mjs';
+import {loadProgramManifests,selectProgramManifests,groupProgramManifestBindings} from './pathway-factory/program-manifest.mjs';
 
 export const TESU_PLACEMENT_REVIEW='tesu-exact-course-placements-2026-11-26';
 export const TESU_PLACEMENT_ADDITIONS_REVIEW='tesu-exact-course-placements-2026-11-27';
 export const TESU_PLACEMENT_OUTLINE_REVIEW='tesu-exact-course-placements-2026-12-05';
-const placementCohorts=Object.freeze([
- {id:TESU_PLACEMENT_REVIEW,checkedOn:'2026-11-26'},
- {id:TESU_PLACEMENT_ADDITIONS_REVIEW,checkedOn:'2026-11-27'},
- {id:TESU_PLACEMENT_OUTLINE_REVIEW,checkedOn:'2026-12-05'}
-]);
 const CHECKED='2026-11-26',list=v=>Array.isArray(v)?v:[],unique=v=>[...new Set(v)],copy=structuredClone;
 const normalize=v=>String(v||'').replace(/[\u2018\u2019]/g,"'").replace(/\s+/g,' ').trim();
 const placementRoster=selectProgramManifests(await loadProgramManifests(),{schoolId:'tesu',stage:'course-placements'});
+const placementCohorts=groupProgramManifestBindings(placementRoster,{kind:'placements'});
 const SOURCES=Object.fromEntries(placementRoster.filter(entry=>entry.placementBasis.kind==='reviewed-receiving-catalog').sort((a,b)=>a.slug.localeCompare(b.slug)).map(entry=>[entry.slug,[entry.placementBasis.capture.split('/').at(-1).replace(/\.txt$/,''),entry.placementBasis.freeElectiveCredits]]));
 export const TESU_ADDITIONAL_BUSINESS_PROGRAMS=Object.freeze(placementRoster.filter(entry=>entry.placementBasis.kind==='reviewed-business-primary').map(entry=>entry.slug));
 const taxonomy={id:'tesu-liberal-taxonomy-placement-2026-11-26',title:'TESU current published discipline course lists and single-use allocation rule',url:'https://www.tesu.edu/degrees-programs/courses/general-education/2021-and-after.php',checked:CHECKED,capture:'content/source-captures/0e6020afa78fc30f.txt',kind:'university',roles:['program-policy','degree-placement']};
@@ -80,7 +77,7 @@ export async function applyTESUCoursePlacements({check=false}={}){
  const {compileProgram}=await import('./pathway-factory/compile.mjs');
  const kit=await loadKit(resolve(root,'content/pathway-kits/tesu')),rows=kit.equivalencies.equivalencies.filter(reviewedRows);assert.equal(rows.length,35);
  const sources=new Map(),taxonomyEntry=await groundedSource(taxonomy);sources.set(taxonomyEntry.source.id,taxonomyEntry);
- const models=[],placements=[],supersededLegacyPlacements=[],modelReviewDates=new Map();
+ const models=[],placements=[],supersededLegacyPlacements=[],modelReviewIds=new Map();
  for(const program of kit.programs){
   const spec=SOURCES[program.slug],businessAddition=TESU_ADDITIONAL_BUSINESS_PROGRAMS.includes(program.slug);assert(spec||businessAddition,'Only independently reviewed current program ledgers are in scope');
   let degree;
@@ -95,9 +92,9 @@ export async function applyTESUCoursePlacements({check=false}={}){
   }
   sources.set(degree.source.id,degree);
   const model=compileProgram(kit,program),scope=modelScope(program,model,degree,taxonomyEntry);models.push(scope);
-  const reviewedOn=businessAddition?program.modelFields.catalogIdentity.checkedOn:CHECKED;
-  const cohort=placementCohorts.find(cohort=>cohort.checkedOn===reviewedOn);assert(cohort,'A new placement cohort needs its own explicit review packet');
-  modelReviewDates.set(program.modelId,reviewedOn);
+  const manifest=placementRoster.find(entry=>entry.modelId===program.modelId),cohort=placementCohorts.find(cohort=>cohort.id===manifest.placementReview.id);
+  assert(cohort&&cohort.programs.some(entry=>entry.modelId===program.modelId),'A new placement cohort needs its own explicit review packet');
+  modelReviewIds.set(program.modelId,cohort.id);
   const placementReviewId=cohort.id;
   for(const kind of ['exact-course','elective','general-category',...(program.slug==='ba-liberal-studies'?['liberal-arts-area']:[])]){
    const typed=kind==='liberal-arts-area'||kind==='general-category';
@@ -140,8 +137,9 @@ export async function applyTESUCoursePlacements({check=false}={}){
   const scopedSources=[...sources.values()].filter(entry=>entry.source.id===taxonomyEntry.source.id||degreeIds.has(entry.source.id)).map(entry=>entry.source);
   return{...packet,id,checkedOn,sources:scopedSources,sourceHashes:Object.fromEntries(scopedSources.map(source=>[source.id,source.sha256])),models:scopedModels,placements:placements.filter(entry=>ids.has(entry.modelId)),supersededLegacyPlacements:supersededLegacyPlacements.filter(entry=>ids.has(entry.modelId))};
  };
- const packets=placementCohorts.map(cohort=>packetFor(cohort.id,cohort.checkedOn,id=>modelReviewDates.get(id)===cohort.checkedOn)).filter(packet=>packet.models.length);
- const serialize=v=>JSON.stringify(v,null,2)+'\n',writes=[['content/pathway-kits/tesu/equivalencies.json',kit.equivalencies],['content/pathway-kits/tesu/school.json',kit.school],...packets.map(packet=>['content/pathway-kits/tesu/course-placements-review-'+packet.checkedOn+'.json',packet]),...kit.programs.map(p=>{const{file,...value}=p;return['content/pathway-kits/tesu/programs/'+p.slug+'.json',value];})];
+ const packets=placementCohorts.map(cohort=>({reference:cohort.review,packet:packetFor(cohort.id,cohort.review.checkedOn,id=>modelReviewIds.get(id)===cohort.id)})).filter(({packet})=>packet.models.length);
+ const serialize=v=>JSON.stringify(v,null,2)+'\n',writes=[['content/pathway-kits/tesu/equivalencies.json',kit.equivalencies],['content/pathway-kits/tesu/school.json',kit.school],...packets.map(({reference,packet})=>[reference.path,packet]),...kit.programs.map(p=>{const{file,...value}=p;return['content/pathway-kits/tesu/programs/'+p.slug+'.json',value];})];
+ for(const {reference,packet}of packets)assert.equal(createHash('sha256').update(serialize(packet)).digest('hex'),reference.sha256,'A generated placement packet cannot replace its reviewed manifest binding');
  for(const[path,value]of writes){const text=serialize(value);if(check)assert.equal(await readFile(resolve(root,path),'utf8'),text,path+' has stale reviewed degree placements');else await writeFile(resolve(root,path),text);}
  return {reviewId:TESU_PLACEMENT_REVIEW,models:models.length,claims:rows.length,placements:placements.length,byModel:models.map(m=>({modelId:m.modelId,placements:placements.filter(p=>p.modelId===m.modelId).length})),providerApprovalStatusChanged:false,residencyCreditAwarded:0,check};
 }

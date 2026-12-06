@@ -7,11 +7,15 @@ import {verifyKit} from './scripts/pathway-factory/verify.mjs';
 import {applicableLibertyCLIReligionAwards,readLibertyCLIReligionReview} from './scripts/liberty-cli-religion-awards.mjs';
 import Planner from './dist/planner.js';
 import {assessPathwayQuality} from './scripts/pathway-quality.mjs';
-import {libertyCLIShortfallReview as shortfallReview} from './scripts/liberty-cli-shortfall-review.mjs';
+import {libertyCLIShortfallReview as shortfallReview,libertyCLIHistoryShortfallReview as historyShortfallReview} from './scripts/liberty-cli-shortfall-review.mjs';
 
 const review=await readLibertyCLIReligionReview(),kit=await loadKit(join(kitsRoot,'liberty'));
-const currentDataAsOf='2026-12-01'; // Current factory output includes the 2026-12-01 Liberty catalog and Sophia guide re-checks; the older CLI award packet is unchanged.
-const shortfall=shortfallReview.targets.find(target=>target.modelId==='curriculum-liberty-psychology-bs-online');
+const currentDataAsOf='2026-12-06'; // Includes the separate December6 History placement review; the older CLI source and receiving packets retain their original dates.
+const shortfallCases=[
+ {review:shortfallReview,target:shortfallReview.targets.find(target=>target.modelId==='curriculum-liberty-psychology-bs-online'),totals:[81,39,120],previousAsOf:'2026-11-28'},
+ {review:historyShortfallReview,target:historyShortfallReview.targets.find(target=>target.modelId==='curriculum-liberty-history-bs-online'),totals:[72,48,120],previousAsOf:'2026-11-28'}
+];
+const shortfalls=new Map(shortfallCases.map(item=>[item.target.modelId,item]));
 const {doc}=compileKit(kit),awardIds=new Set(review.awards.map(award=>award.id));
 const rows=kit.equivalencies.equivalencies.filter(row=>awardIds.has(row.optionId));
 const rowIds=new Set(rows.map(row=>row.id));
@@ -38,7 +42,7 @@ test('six reviewed CLI awards preserve 37 legacy placements and add exactly five
       if(!options.length)continue;
       if(newCognatePrograms.includes(program.slug))newPlacements.push(...options.map(option=>({program:program.slug,requirement:requirement.id,receivingCode:requirement.code,option:option.id,credits:option.credits})));
       else legacyPlacements+=options.length;
-      const reviewed=model.id===shortfall.modelId&&requirement.id===shortfall.requirementId;
+      const shortfall=shortfalls.get(model.id)?.target,reviewed=shortfall&&requirement.id===shortfall.requirementId;
       assert.deepEqual(requirement.options.slice(-(options.length+(reviewed?1:0))).map(option=>option.id),[...options.map(option=>option.id),...(reviewed?[shortfall.newOptionId]:[])],'historical alternatives retain their order; only the reviewed target appends a separate choice: '+program.slug+'/'+requirement.id);
       for(const option of options){
         assert.equal(option.receivingCode,requirement.code);
@@ -107,9 +111,9 @@ test('Factory gates still reject excess awards, institution-only placements and 
   for(const program of kit.programs)for(const requirement of program.requirements)for(const placement of list(requirement.optionRows).map(parsePlacement))if(rowIds.has(placement.row))assert.equal(rows.find(row=>row.id===placement.row).receivingCode,requirement.code);
 });
 
-test('the two existing publication-ready canonical Liberty baselines remain ready with optional CLI religion awards',async()=>{
+test('the existing canonical Liberty baselines and exact reviewed History addition remain ready with optional CLI religion awards',async()=>{
   const registry=await readJSON(resolve(kitsRoot,'../../dist/data/curriculum-registry.json'));
-  for(const id of ['curriculum-liberty-psychology-bs-online','curriculum-liberty-healthcare-administration-bs-online']){
+  for(const id of ['curriculum-liberty-psychology-bs-online','curriculum-liberty-healthcare-administration-bs-online','curriculum-liberty-history-bs-online']){
     const entry=registry.models.find(entry=>entry.id===id),compiled=await readJSON(resolve(kitsRoot,'../../dist',entry.path));
     const model=compiled.models.find(model=>model.id===id);
     assert(model.requirements.some(requirement=>requirement.options.some(isReligionOption)),id+' includes the generated alternative');
@@ -120,16 +124,16 @@ test('the two existing publication-ready canonical Liberty baselines remain read
     assert.equal(quality.publication.ready,true,id+': '+JSON.stringify(quality.findings.filter(finding=>finding.blocking)));
     assert(!plan.rows.some(row=>isReligionOption(row.option||{})),id+' retains its reviewed baseline choices');
     const requirement=model.requirements.find(requirement=>requirement.code==='THEO 104');
-    const reviewed=id===shortfall.modelId,optionId=reviewed?shortfall.newOptionId:'liberty-cli-the-101-to-theo-104';
+    const reviewed=shortfalls.get(id),shortfall=reviewed?.target,optionId=reviewed?shortfall.newOptionId:'liberty-cli-the-101-to-theo-104';
     const selected=Planner.generate(model,{providers,allowConditional:true,priority:'transfer',completed:[],optimizationNodeBudget:12000,optionSelections:{[requirement.id]:optionId}});
     assert.equal(selected.rows.find(row=>row.requirementId===requirement.id).option.id,optionId,'an eligible explicit student choice overrides the retained baseline');
     const selectedQuality=assessPathwayQuality({model,plan:selected,asOf:currentDataAsOf});
     if(reviewed){
-      assert.deepEqual([selected.totals.external,selected.totals.institutional,selected.totals.accounted],[81,39,120]);
+      assert.deepEqual([selected.totals.external,selected.totals.institutional,selected.totals.accounted],reviewed.totals);
       const source=selected.rows.find(row=>row.requirementId===requirement.id),balance=selected.rows.find(row=>row.requirementId===shortfall.balance.requirementId);
       assert.equal(source.credits,3);assert.equal(source.option.universityMapRecord.credits,4);assert.equal(balance.credits,1);assert.equal(balance.option.code,'INFT 151');
-      assert.equal(source.option.reviewedTargetId,shortfall.id);assert.equal(source.option.reviewedProofSha256,shortfallReview.proofSha256);assert.equal(selectedQuality.publication.ready,true);
-      assert.equal(assessPathwayQuality({model,plan:selected,asOf:'2026-11-28'}).publication.ready,false,'November29 evidence cannot make an earlier research snapshot publication-ready.');
+      assert.equal(source.option.reviewedTargetId,shortfall.id);assert.equal(source.option.reviewedProofSha256,reviewed.review.proofSha256);assert.equal(selectedQuality.publication.ready,true);
+      assert.equal(assessPathwayQuality({model,plan:selected,asOf:reviewed.previousAsOf}).publication.ready,false,'The retained November29 provider route evidence cannot make a November28 research snapshot publication-ready.');
       const historical=requirement.options.find(option=>option.id===shortfall.fromOptionId);assert.equal(historical.credits,4);assert.equal(historical.evidence,'conditional');
       const invalid=Planner.generate(model,{providers,allowConditional:true,priority:'transfer',completed:[],optimizationNodeBudget:0,optionSelections:{[requirement.id]:historical.id}});
       assert(invalid.setupIssues.some(issue=>issue.code==='invalid_selection'&&issue.requirementId===requirement.id),'The raw four-credit option remains unavailable for new planning.');

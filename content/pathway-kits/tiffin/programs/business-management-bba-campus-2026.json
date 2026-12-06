@@ -1394,6 +1394,20 @@
           }
         ],
         "scope": "Credits at Tiffin count within the forty-eight-credit accredited four-year-institution minimum. Outside institutional credit requires independently documented original institution status and actual Tiffin receiving awards."
+      },
+      "fourYearInstitutionMinimumIncludesReceivingInstitution": {
+        "value": true,
+        "sourceIds": [
+          "tiffin-campus-bulletin-2026-2027"
+        ],
+        "quotes": [
+          {
+            "sourceId": "tiffin-campus-bulletin-2026-2027",
+            "text": "A student must complete a minimum of 48 semester hours of course work at an accredited, 4-year college or university. In addition, a student must complete a minimum of 30 semester hours at Tiffin University in order to receive a Bachelor degree."
+          }
+        ],
+        "scope": "Tiffin coursework counts within the separate 48-semester-hour accredited four-year-institution minimum. This typed alias preserves the existing fourYearInstitutionMinimumIncludesTiffin fact.",
+        "reviewedOn": "2026-12-06"
       }
     },
     "fourYearInstitutionMinCredits": 48,

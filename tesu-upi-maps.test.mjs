@@ -40,7 +40,7 @@ test('UPI TESU table is hash-bound provider evidence, distinct from exact curren
 test('the original six plus three TESU ledgers retain conditional UPI choices while exact November27 and December5 degrees stay outside the historical candidate scope',async()=>{
  const current=assertTESUCurrentPlacementInventory(doc.models),december=current.december[0];
  const historicalIds=new Set([...originalModelIds,...newModelIds]),historical=models.filter(model=>historicalIds.has(model.id)),additions=models.filter(model=>additionalModelIds.includes(model.id));
- assert.equal(historical.length,9);assert.deepEqual(historical.map(model=>model.id).sort(),[...originalModelIds,...newModelIds].sort());assert.equal(additions.length,2);assert.deepEqual(models.map(model=>model.id).sort(),[...historicalIds,...additionalModelIds,'curriculum-tesu-bs-international-business'].sort());await runGuards(kit,doc);
+ assert.equal(historical.length,9);assert.deepEqual(historical.map(model=>model.id).sort(),[...originalModelIds,...newModelIds].sort());assert.equal(additions.length,2);assert.deepEqual(models.map(model=>model.id).sort(),[...new Set([...historicalIds,...Object.keys(current.byModel)])].sort());await runGuards(kit,doc);
  const placementReview=JSON.parse(await readFile(kitsRoot+'/tesu/course-placements-review-2026-11-27.json','utf8'));assert.equal(placementReview.checkedOn,'2026-11-27');assert.deepEqual(placementReview.models.map(model=>model.modelId).sort(),[...additionalModelIds].sort());
  for(const model of additions){assert.equal(model.catalogIdentity.checkedOn,'2026-11-27');assert.equal(model.requirements.flatMap(row=>row.options).filter(option=>option.provider==='UPI Study').length,0,'A new degree does not inherit the older provider-only placement review');assert.deepEqual(applyTESUUPIReviewedMaps(model),model,'The historical candidate helper does not silently expand its degree scope');const pair=pairs.find(pair=>model.requirements.some(row=>row.code===pair.mapping.receivingCode));assert(pair);const row=model.requirements.find(row=>row.code===pair.mapping.receivingCode);assert.equal(upiTESUOption(model,row,pair.mapping,pair.course),null,'A named receiving requirement alone does not add an unreviewed program to the candidate cohort');}
  assert.equal(december.catalogIdentity.checkedOn,'2026-12-05');assert.equal(december.requirements.flatMap(row=>row.options).filter(option=>option.provider==='UPI Study').length,0);assert.deepEqual(applyTESUUPIReviewedMaps(december),december,'The December5 degree cannot inherit an older UPI candidate scope');
@@ -61,7 +61,7 @@ test('the original six plus three TESU ledgers retain conditional UPI choices wh
   const exactReceiving=new Set(model.requirements.filter(row=>!row.freeElective).map(row=>row.code));
   assert(options.filter(({row})=>row.freeElective).every(({option})=>!exactReceiving.has(option.receivingCode)),'Elective suggestions do not duplicate a course already named by this degree.');
  }
- assert.deepEqual((await verifyKit(kit,{asOf:'2026-12-05'})).errors,[]);
+ assert.deepEqual((await verifyKit(kit,{asOf:current.cohorts.map(cohort=>cohort.reference.checkedOn).sort().at(-1)})).errors,[]);
  await writeTESUUPIKit({check:true});
 });
 

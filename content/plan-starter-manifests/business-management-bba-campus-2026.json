@@ -1,0 +1,382 @@
+{
+  "kind": "reviewed-plan-starter-projection",
+  "version": 1,
+  "id": "seed-tiffin-business-management-bba-campus",
+  "review": {
+    "status": "reviewed",
+    "checkedOn": "2026-12-06",
+    "by": "DegreeSteps source review"
+  },
+  "program": {
+    "path": "content/pathway-kits/tiffin/programs/business-management-bba-campus-2026.json",
+    "sha256": "95e89a01be2f1c92d173d15331e6b2ba26212ff20cf77f8174f30804de30b4dd"
+  },
+  "school": {
+    "path": "content/pathway-kits/tiffin/school.json",
+    "sha256": "b194e0a857fae618a848b1034dba3b726ba5748e178f33ae206de5b0e5565c35"
+  },
+  "modality": "campus",
+  "sourceId": "tiffin-campus-bulletin-2026-2027",
+  "sources": [
+    {
+      "id": "tiffin-campus-bulletin-2026-2027",
+      "url": "https://www.tiffin.edu/wp-content/uploads/2026_27-Academic-Bulletin.pdf",
+      "capture": "content/source-captures/tiffin-campus-2026-11-29/b9b90ceab175638f.txt",
+      "sha256": "b9b90ceab175638f2cf5e1a0547d2aa18cf558d5edde680432c95094bf4ab0f8",
+      "checkedOn": "2026-11-29"
+    }
+  ],
+  "details": "Full 120-semester-credit campus BBA starting outline: 36 Tiffin Core, 30 Business Core, 30 Business Management major and 24 open electives/minor. Each course counts once. At least 30 credits must be earned at Tiffin and at least 48 at accredited four-year colleges or universities; Tiffin credits count within the latter minimum. The 90-credit outside ceiling is a 120-minus-30 theoretical bound, not a verified transfer basket or a one-year completion guarantee. The catalog separately caps combined CLEP/exams/AP/CPL/IB at 30 credits. No outside course, ASU stacking strategy or provider equivalency is selected or implied. At least 15 elective credits must be at the 200–400 level. This editorial outline review preserves the original academic kit’s draft status.",
+  "requirements": [
+    {
+      "id": "eng141",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "eng141"
+      ],
+      "sourceId": "tiffin-campus-bulletin-2026-2027",
+      "title": "Introduction to Rhetoric and Academic Writing",
+      "section": "Tiffin Core"
+    },
+    {
+      "id": "eng142",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "eng142"
+      ],
+      "sourceId": "tiffin-campus-bulletin-2026-2027",
+      "title": "Rhetoric and Academic Writing",
+      "section": "Tiffin Core"
+    },
+    {
+      "id": "com130",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "com130"
+      ],
+      "sourceId": "tiffin-campus-bulletin-2026-2027",
+      "title": "Introduction to Speech Communication in the Digital Era",
+      "section": "Tiffin Core"
+    },
+    {
+      "id": "mat273",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "mat273"
+      ],
+      "sourceId": "tiffin-campus-bulletin-2026-2027",
+      "title": "Applied Statistics I",
+      "section": "Tiffin Core"
+    },
+    {
+      "id": "nat130",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "nat130"
+      ],
+      "sourceId": "tiffin-campus-bulletin-2026-2027",
+      "title": "Foundations of Healthy Living",
+      "section": "Tiffin Core"
+    },
+    {
+      "id": "dla101",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "dla101"
+      ],
+      "sourceId": "tiffin-campus-bulletin-2026-2027",
+      "title": "Digital Literacy and AI Fluency",
+      "section": "Tiffin Core"
+    },
+    {
+      "id": "dec100",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "dec100"
+      ],
+      "sourceId": "tiffin-campus-bulletin-2026-2027",
+      "title": "Engage",
+      "section": "Tiffin Core"
+    },
+    {
+      "id": "dec400",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "dec400"
+      ],
+      "sourceId": "tiffin-campus-bulletin-2026-2027",
+      "title": "Impact",
+      "section": "Tiffin Core"
+    },
+    {
+      "id": "mat181",
+      "kind": "choice-block",
+      "sourceRequirementIds": [
+        "mat181"
+      ],
+      "sourceId": "tiffin-campus-bulletin-2026-2027",
+      "title": "Mathematics — College Algebra, Quantitative Reasoning or Pre-Calculus",
+      "section": "Tiffin Core",
+      "details": "Choose MAT 181, MAT 185 or MAT 275; MAT 181 is a source-model example."
+    },
+    {
+      "id": "phi215",
+      "kind": "choice-block",
+      "sourceRequirementIds": [
+        "phi215"
+      ],
+      "sourceId": "tiffin-campus-bulletin-2026-2027",
+      "title": "Humanities and reasoning — one approved Core choice",
+      "section": "Tiffin Core",
+      "details": "Choose one course from the published eight-course list; PHI 215 is a source-model example."
+    },
+    {
+      "id": "dec200",
+      "kind": "choice-block",
+      "sourceRequirementIds": [
+        "dec200"
+      ],
+      "sourceId": "tiffin-campus-bulletin-2026-2027",
+      "title": "Explore or approved DEC 250 alternative",
+      "section": "Tiffin Core"
+    },
+    {
+      "id": "dec300",
+      "kind": "choice-block",
+      "sourceRequirementIds": [
+        "dec300"
+      ],
+      "sourceId": "tiffin-campus-bulletin-2026-2027",
+      "title": "Connections — DEC 300 or transfer-student DEC 320",
+      "section": "Tiffin Core",
+      "details": "The DEC 320 alternative is for transfer students with at least 60 credits; the University applies entry eligibility.",
+      "upperLevel": true
+    },
+    {
+      "id": "acc210",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "acc210"
+      ],
+      "sourceId": "tiffin-campus-bulletin-2026-2027",
+      "title": "Financial Accounting",
+      "section": "Business core"
+    },
+    {
+      "id": "cst285",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "cst285"
+      ],
+      "sourceId": "tiffin-campus-bulletin-2026-2027",
+      "title": "Spreadsheet Applications & Data Analysis for Decision Making",
+      "section": "Business core"
+    },
+    {
+      "id": "eco221",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "eco221"
+      ],
+      "sourceId": "tiffin-campus-bulletin-2026-2027",
+      "title": "Principles of Macroeconomics",
+      "section": "Business core"
+    },
+    {
+      "id": "eco222",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "eco222"
+      ],
+      "sourceId": "tiffin-campus-bulletin-2026-2027",
+      "title": "Principles of Microeconomics",
+      "section": "Business core"
+    },
+    {
+      "id": "fin301",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "fin301"
+      ],
+      "sourceId": "tiffin-campus-bulletin-2026-2027",
+      "title": "Business Finance",
+      "section": "Business core"
+    },
+    {
+      "id": "law211",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "law211"
+      ],
+      "sourceId": "tiffin-campus-bulletin-2026-2027",
+      "title": "Business Law I",
+      "section": "Business core"
+    },
+    {
+      "id": "mgt201",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "mgt201"
+      ],
+      "sourceId": "tiffin-campus-bulletin-2026-2027",
+      "title": "Management of Organizations",
+      "section": "Business core"
+    },
+    {
+      "id": "mgt495",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "mgt495"
+      ],
+      "sourceId": "tiffin-campus-bulletin-2026-2027",
+      "title": "Organizational Strategy",
+      "section": "Business core"
+    },
+    {
+      "id": "mkt151",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "mkt151"
+      ],
+      "sourceId": "tiffin-campus-bulletin-2026-2027",
+      "title": "Introduction to Marketing",
+      "section": "Business core"
+    },
+    {
+      "id": "acc228",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "acc228"
+      ],
+      "sourceId": "tiffin-campus-bulletin-2026-2027",
+      "title": "Managerial Accounting",
+      "section": "Business Management major"
+    },
+    {
+      "id": "law321",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "law321"
+      ],
+      "sourceId": "tiffin-campus-bulletin-2026-2027",
+      "title": "Employment and Labor Law",
+      "section": "Business Management major"
+    },
+    {
+      "id": "mgt221",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "mgt221"
+      ],
+      "sourceId": "tiffin-campus-bulletin-2026-2027",
+      "title": "Supply Chain Management",
+      "section": "Business Management major"
+    },
+    {
+      "id": "mgt301",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "mgt301"
+      ],
+      "sourceId": "tiffin-campus-bulletin-2026-2027",
+      "title": "Organizational Behavior",
+      "section": "Business Management major"
+    },
+    {
+      "id": "mgt312",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "mgt312"
+      ],
+      "sourceId": "tiffin-campus-bulletin-2026-2027",
+      "title": "Data Analytics for Managers",
+      "section": "Business Management major"
+    },
+    {
+      "id": "mgt317",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "mgt317"
+      ],
+      "sourceId": "tiffin-campus-bulletin-2026-2027",
+      "title": "Human Resource Management",
+      "section": "Business Management major"
+    },
+    {
+      "id": "mgt351",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "mgt351"
+      ],
+      "sourceId": "tiffin-campus-bulletin-2026-2027",
+      "title": "Managing Across Cultures",
+      "section": "Business Management major"
+    },
+    {
+      "id": "mgt359",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "mgt359"
+      ],
+      "sourceId": "tiffin-campus-bulletin-2026-2027",
+      "title": "Small Business Management",
+      "section": "Business Management major"
+    },
+    {
+      "id": "mgt404",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "mgt404"
+      ],
+      "sourceId": "tiffin-campus-bulletin-2026-2027",
+      "title": "Organizational Theory",
+      "section": "Business Management major"
+    },
+    {
+      "id": "mgt411",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "mgt411"
+      ],
+      "sourceId": "tiffin-campus-bulletin-2026-2027",
+      "title": "International Management",
+      "section": "Business Management major"
+    },
+    {
+      "id": "mgt470",
+      "kind": "choice-block",
+      "sourceRequirementIds": [
+        "mgt470"
+      ],
+      "sourceId": "tiffin-campus-bulletin-2026-2027",
+      "title": "Business internship — approved discipline option",
+      "section": "Business core",
+      "details": "The Business Core allows ACC 470, FIN 470, MGT 470, MKT 470 or SMG 470; MGT 470 is not the only permitted identity.",
+      "upperLevel": true
+    },
+    {
+      "id": "electives-33",
+      "kind": "choice-block",
+      "sourceRequirementIds": [
+        "art210",
+        "cul210",
+        "eng201",
+        "his201",
+        "mus255",
+        "psy101",
+        "soc101",
+        "ldr210"
+      ],
+      "sourceId": "tiffin-campus-bulletin-2026-2027",
+      "title": "Open electives or minor",
+      "section": "Electives",
+      "details": "Twenty-four semester credits. At least 15 elective credits must be at the 200–400 level. The eight source-model example courses are not mandatory."
+    }
+  ],
+  "policyFields": [
+    "institutionMinCredits",
+    "externalMaxCredits",
+    "fourYearInstitutionMinCredits",
+    "fourYearInstitutionMinimumIncludesReceivingInstitution"
+  ]
+}

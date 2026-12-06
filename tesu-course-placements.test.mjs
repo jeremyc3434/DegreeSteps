@@ -39,7 +39,7 @@ test('December5 International Business independently binds103 reused awards with
 test('reviewed course awards populate exact, free-elective and constrained Liberal Studies slots without promoting UPI or copied candidates',async()=>{
  assert.equal(await runGuards(kit,original),15);const kinds=new Set();let held=0;
  for(const m of original.models)for(const r of m.requirements)for(const o of r.options){
-  if(o.coursePlacementReviewId){assert.equal(o.coursePlacementReviewId,cohorts.december.some(model=>model.id===m.id)?decemberPacket.id:cohorts.additions.some(model=>model.id===m.id)?TESU_PLACEMENT_ADDITIONS_REVIEW:TESU_PLACEMENT_REVIEW);assert.equal(o.evidence,'published');assert.equal(o.courseEligibilityResolution.kind,'institution-submitted-course-award');assert.equal(o.eligibilityReview.providerReviewPending,true);assert.equal(o.eligibilityReview.fullyApproved,false);kinds.add(o.degreePlacementEvidence.placementType);if(r.freeElective)assert.equal(o.receivingCode,o.mappingEvidence.receivingCode);}
+  if(o.coursePlacementReviewId){assert.equal(o.coursePlacementReviewId,cohorts.byModel[m.id].reference.id);assert.equal(o.evidence,'published');assert.equal(o.courseEligibilityResolution.kind,'institution-submitted-course-award');assert.equal(o.eligibilityReview.providerReviewPending,true);assert.equal(o.eligibilityReview.fullyApproved,false);kinds.add(o.degreePlacementEvidence.placementType);if(r.freeElective)assert.equal(o.receivingCode,o.mappingEvidence.receivingCode);}
   if(o.provider==='UPI Study'||o.provider==='Sophia'&&!o.courseEligibilityResolution){held++;assert.equal(o.evidence,'conditional');assert.equal(o.coursePlacementReviewId,undefined);}
  }
  assert.deepEqual([...kinds].sort(),['elective','exact-course','general-category','liberal-arts-area']);assert(held>100);
@@ -62,8 +62,19 @@ test('allocator only offers a separately resolved current university award to el
  const protectedRequirement=model.requirements.find(r=>r.institutionalOnly);assert.equal(placementKind(model,protectedRequirement,row),null);
 });
 
+test('the current manifest inventory rejects changed award quantities, swapped cohorts and invented transfer fallbacks',()=>{
+ const modelId=decemberPacket.models[0].modelId;
+ for(const mutate of [
+  model=>{model.requirements.flatMap(row=>row.options).find(option=>option.courseEligibilityResolution).sourceCredits=99;},
+  model=>{model.requirements.flatMap(row=>row.options).find(option=>option.courseEligibilityResolution).credits=6;},
+  model=>{model.requirements.flatMap(row=>row.options).find(option=>option.courseEligibilityResolution).coursePlacementReviewId=TESU_PLACEMENT_REVIEW;},
+  model=>{model.requirements.find(row=>row.transferRequired).options.push({id:'invented-university-choice',provider:'University',creditOrigin:'institutional',credits:3});},
+ ]){const changed=copy(original.models);mutate(changed.find(model=>model.id===modelId));assert.throws(()=>assertTESUCurrentPlacementInventory(changed));}
+ assert.throws(()=>assertTESUCurrentPlacementInventory(original.models.slice(1)),/current inventory/);
+});
+
 test('degree-placement authoring is deterministic and check mode makes no changes',async()=>{
- const paths=['content/pathway-kits/tesu/course-placements-review-2026-11-26.json','content/pathway-kits/tesu/course-placements-review-2026-11-27.json','content/pathway-kits/tesu/course-placements-review-2026-12-05.json','content/pathway-kits/tesu/equivalencies.json','content/pathway-kits/tesu/school.json',...kit.programs.map(p=>'content/pathway-kits/tesu/programs/'+p.slug+'.json')];const before=await Promise.all(paths.map(p=>readFile(root+'/'+p,'utf8')));const result=await applyTESUCoursePlacements({check:true});assert.equal(result.placements,packet.placements.length+additionalPacket.placements.length+decemberPacket.placements.length);assert.equal(result.models,packet.models.length+additionalPacket.models.length+decemberPacket.models.length);assert.deepEqual(Object.fromEntries(result.byModel.map(model=>[model.modelId,model.placements])),{...cohorts.historicalCounts,...cohorts.additionalCounts,...cohorts.decemberCounts});assert.deepEqual(await Promise.all(paths.map(p=>readFile(root+'/'+p,'utf8'))),before);
+ const paths=[...cohorts.cohorts.map(cohort=>cohort.reference.path),'content/pathway-kits/tesu/equivalencies.json','content/pathway-kits/tesu/school.json',...kit.programs.map(p=>'content/pathway-kits/tesu/programs/'+p.slug+'.json')];const before=await Promise.all(paths.map(p=>readFile(root+'/'+p,'utf8')));const result=await applyTESUCoursePlacements({check:true});assert.equal(result.placements,cohorts.cohorts.reduce((sum,cohort)=>sum+cohort.packet.placements.length,0));assert.equal(result.models,cohorts.cohorts.reduce((sum,cohort)=>sum+cohort.models.length,0));assert.deepEqual(Object.fromEntries(result.byModel.map(model=>[model.modelId,model.placements])),cohorts.counts);assert.deepEqual(await Promise.all(paths.map(p=>readFile(root+'/'+p,'utf8'))),before);
 });
 
 test('only20 exact duplicate copied placements are superseded while distinct versions, grades and ineligible scopes stay separate',()=>{

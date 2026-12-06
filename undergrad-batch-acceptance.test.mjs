@@ -11,6 +11,11 @@ import Planner from './dist/planner.js';
 import {loadKit,kitsRoot,root,clone,list,courseCodeKey,institutionChoicesFor,programUnits,today} from './scripts/pathway-factory/lib.mjs';
 import {compileProgram} from './scripts/pathway-factory/compile.mjs';
 import {verifyKit} from './scripts/pathway-factory/verify.mjs';
+import {libertyCLIShortfallReview,libertyCLIHistoryShortfallReview} from './scripts/liberty-cli-shortfall-review.mjs';
+const reviewedShortfalls=new Map([
+ ['curriculum-liberty-psychology-bs-online',libertyCLIShortfallReview],
+ ['curriculum-liberty-history-bs-online',libertyCLIHistoryShortfallReview]
+]);
 
 const read=async path=>JSON.parse(await readFile(new URL(path,import.meta.url),'utf8'));
 const [quality,registry,publication,baselineIndex,library,pathways,directory]=await Promise.all([
@@ -136,7 +141,13 @@ test('existing selected outside awards retain receiving evidence and original qu
       if(option.credits!==requirement.credits){
         const policy=Planner.creditBalancePolicy(model),binding=policy?.equivalencies.find(item=>item.requirementId===requirement.id&&item.options.some(identity=>identity.optionId===option.id&&identity.provider===option.provider&&identity.code===option.code));
         assert(policy&&binding,'Only the independently validated exact content/earned-credit policy can differ from native hours.');
-        assert.equal(id,'curriculum-liberty-psychology-bs-online');assert.equal(binding.nativeCredits,4);assert.equal(binding.awardedCredits,3);assert.equal(requirement.credits,4);assert.equal(option.credits,3);assert.equal(option.sourceCredits,3);assert.equal(option.universityMapRecord.credits,4);
+        const review=reviewedShortfalls.get(id),target=review?.targets.find(target=>target.modelId===id&&target.requirementId===requirement.id&&target.newOptionId===option.id);
+        assert(review&&target,id+' has its own exact retained shortfall review');
+        assert.equal(policy.reviewId,review.id);assert.equal(option.mappingReviewId,review.id);assert.equal(option.reviewedProofSha256,review.proofSha256);assert.equal(option.reviewedTargetId,target.id);
+        assert.equal(option.provider,target.provider);assert.equal(option.code,target.providerCode);assert.equal(option.receivingCode,target.receivingCode);assert.equal(option.sourceCreditSystem,'semester');
+        const rawMap=review.references.find(reference=>reference.kind==='receiving-map-snapshot');assert(rawMap);
+        assert.equal(createHash('sha256').update(await readFile(join(root,rawMap.path))).digest('hex'),rawMap.sha256);
+        assert.equal(binding.nativeCredits,4);assert.equal(binding.awardedCredits,3);assert.equal(requirement.credits,4);assert.equal(option.credits,3);assert.equal(option.sourceCredits,3);assert.equal(option.universityMapRecord.credits,4);
         const filler=plan.rows.find(row=>policy.balanceRequirementIds.includes(row.requirementId));assert.equal(filler.provider,'University');assert.equal(filler.code,'INFT 151');assert.equal(filler.credits,1);
       }else assert.equal(option.credits,requirement.credits,id);
       assert.equal(option.creditSystem??(legacyReceivingUnits.has(id)?model.creditSystem:undefined),model.creditSystem,id+' receiving units');

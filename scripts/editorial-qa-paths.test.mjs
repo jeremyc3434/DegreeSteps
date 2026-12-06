@@ -74,6 +74,7 @@ test('priority starter source, next-action and finder changes select the real st
   'dist/plan-starter-discovery.js','dist/plan-starter-discovery.css','dist/data/plan-starters.json',
   'dist/sheet.js','dist/import-courses.js',
   'scripts/build-plan-starters.mjs','scripts/liberty-aa-starter-scenarios.mjs',
+  'scripts/pathway-factory/outline-starters.mjs','content/plan-starter-manifests/example.json',
  ])assert(covered(path),'Priority journey changes must select browser QA: '+path);
  const journeys=workflow.match(/      - name: Check desktop and phone journeys\n([\s\S]*?)(?=      - name: Report browser QA execution)/)?.[1];
  assert(journeys,'The existing browser step remains present.');

@@ -116,17 +116,62 @@ delivery without its own reviewed evidence.
 
 ## Data-driven onboarding pilot
 
-`content/factory-manifests/tesu.json` is the reviewed eight-program TESU family
-pilot. One explicit roster now feeds the existing authoring, metadata, and
+`content/factory-manifests/tesu.json` is the reviewed TESU family pilot.
+One explicit roster feeds the existing authoring, metadata, and
 placement stages, replacing repeated program/path lists. It binds source hashes,
 catalog/units, major requirements, exceptions, rates, and context records.
 Manifest registration never changes academic readiness. The other schools are
 still supported by their current canonical kits; absence from this pilot is not
 a publication hold. New catalogs and families require their own reviewed basis.
 
+The metadata stages group programs by their explicit rate, fit-review and
+requirement-review IDs. A review date is retained evidence, not a naming rule
+or permission to join another cohort. Placement stages additionally bind
+`placementReview: {id, path, checkedOn, sha256}` to the exact retained review
+packet. Its declared model membership, primary source URL and body hash must
+match the manifest. Reusing an old receiving award keeps its original credit
+quantity, units, version, dates and individual-approval status unchanged.
+The current test roster uses those same references; the historical eight- and
+ten-program inventories remain separate frozen regression checks.
+
+An outline with the required reviewed academic identity but no exact price
+profile may declare `pricing.rateIds: []`, `pricing.comparison: null` and a
+nonempty `pricing.unavailableReason`. This creates no estimate or approval.
+The priced business-metadata adapter still requires one exact rate, fit and
+requirement binding. Existing canonical programs without this manifest's full
+academic identity contract remain supported through their own kits and starter
+projections; do not invent catalog identities or prices to register them here.
+
 Check the pilot with `npm run factory:manifests`. Run the relevant existing
 writer checks after an entry changes. Never infer missing catalog, price,
 provider, prerequisite or course-award facts from a title.
+
+## Reviewed starting outlines
+
+`content/plan-starter-manifests/` holds explicit display projections for complete
+requirement ledgers that do not yet have a reviewed outside-course pathway.
+`scripts/pathway-factory/outline-starters.mjs` loads these through the existing
+starting-plan builder. The six previously released starter records stay intact.
+
+Each definition pins its canonical school/program bytes, original official
+source bodies and successful capture receipts. A reviewer classifies every
+ledger row as a mandatory named course or an open choice block. Every original
+row must count exactly once, and the allocation must equal the published degree
+total. A selected example elective must not become a mandatory course. Combined
+blocks retain university-only, transfer-required and upper-level restrictions;
+mixed restrictions must remain separate. Source review dates are preserved.
+
+Only existing source-bound policy facts are projected. For example, a limit on
+AP/CLEP/DSST/IB exams does not establish a general Sophia or ACE credit limit.
+No provider course, price, completion timeline or academic approval is inferred.
+These outlines appear in the existing labeled starting-plan section, after the
+reviewed plans, and use the same private editing, upload and account-save flow.
+Do not add an outline that duplicates an already usable degree/catalog/delivery.
+
+After a projection review, run `node scripts/build-plan-starters.mjs`, then check
+with `node scripts/build-plan-starters.mjs --check`. Refresh dependent rankings
+and school signals before the normal build and student-journey tests. New
+definition and adapter changes select the existing editorial browser QA job.
 
 ## Review and release once per finished cohort
 
