@@ -44,6 +44,9 @@ test('exact program reviews become compact sourced facts without changing their 
 
 test('catalog punctuation normalizes while model, edition, modality and degree identity remain exact',()=>{
   assert.equal(assembleProgramRequirements({...clone(model),catalogYear:'2026–2027'},[packet]).length,2);
+  const monthly=clone(packet);monthly.reviews[0].catalogYear='November 2026';
+  assert.equal(assembleProgramRequirements({...clone(model),catalogYear:'November 2026'},[monthly]).length,2);
+  assert.deepEqual(assembleProgramRequirements({...clone(model),catalogYear:'December 2026'},[monthly]),[]);
   for(const patch of [{id:'another-program'},{catalogYear:'2027-2028'},{format:'Residential'},{sources:[{id:'different-degree',url:'https://college.example.edu/degrees/another/'}]}]){
     assert.deepEqual(assembleProgramRequirements({...clone(model),...patch},[packet]),[],JSON.stringify(patch));
   }

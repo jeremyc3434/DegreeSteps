@@ -49,6 +49,30 @@
     }
   ],
   "modelFields": {
+    "paceSourceUrl": "https://www.excelsior.edu/wp-content/uploads/2026/11/Excelsior_University_Academic_Catalog_November_2026.pdf",
+    "paceSourceIds": [
+      "excelsior-catalog-2026-11"
+    ],
+    "paceCheckedOn": "2026-11-20",
+    "pacePolicy": {
+      "status": "reviewed-schedule",
+      "selfPaced": false,
+      "scheduleBasis": "academic-terms",
+      "sourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "quotes": [
+        {
+          "sourceId": "excelsior-catalog-2026-11",
+          "text": "Spring 2026 Trimester\nSPRING 15-WEEK TERM"
+        },
+        {
+          "sourceId": "excelsior-catalog-2026-11",
+          "text": "SPRING I 8-WEEK TERM"
+        }
+      ],
+      "checkedOn": "2026-11-20"
+    },
     "catalogYear": "November 2026",
     "catalogIdentity": {
       "kind": "reviewed-current-catalog",
@@ -351,7 +375,70 @@
         "checkedOn": "2026-12-01",
         "message": "Excelsior’s transfer-credit sources policy accepts ACE- and NCCRS-recommended credit and lists limits on it only for nursing and technology programs. No separate limit is published for this degree, so the plan applies the program’s overall limit of 113 transfer credits."
       }
-    ]
+    ],
+    "reviewedBaselineChoices": {
+      "version": 1,
+      "reviewId": "excelsior-bs-criminal-justice-no-concentration-reviewed-baseline-2026-12-06",
+      "preferForPublication": true,
+      "modelId": "curriculum-excelsior-bs-criminal-justice-no-concentration",
+      "format": "Online",
+      "creditSystem": "semester",
+      "totalCredits": 120,
+      "catalogYear": "November 2026",
+      "checkedOn": "2026-12-06",
+      "sourceIds": [
+        "excelsior-catalog-2026-11",
+        "excelsior-transfer-guide-bs-criminal-justice",
+        "excelsior-course-his335",
+        "excelsior-course-his350",
+        "excelsior-course-bio111",
+        "excelsior-course-bio115l"
+      ],
+      "optionSelections": {
+        "inl-102": "university-inl-102",
+        "ind-101": "university-ind-101",
+        "eng-101a": "sophia-soph-0015-eng-101a",
+        "eng-102a": "sophia-soph-0030-eng-102a",
+        "ind-203": "straighterline-oosl-0041-ind-203",
+        "comm-125": "sophia-soph-0024-comm-125",
+        "soc-101": "sophia-soph-0051-soc-101",
+        "psy-101": "sophia-soph-0048-psy-101",
+        "ns-110": "straighterline-oosl-0015-ns-110",
+        "mat-101": "sophia-soph-0069-mat-101",
+        "mat-201": "sophia-soph-0005-mat-201",
+        "cj-101": "university-cj-101",
+        "cj-110": "university-cj-110",
+        "cj-120": "university-cj-120",
+        "cj-228": "university-cj-228",
+        "cj-265": "university-cj-265",
+        "cj-301": "university-cj-301",
+        "cj-324": "university-cj-324",
+        "cj-330": "university-cj-330",
+        "cj-338": "university-cj-338",
+        "cj-365": "university-cj-365",
+        "cj-380": "university-cj-380",
+        "cj-432": "university-cj-432",
+        "psy-305": "university-psy-305",
+        "cj-498": "university-cj-498",
+        "no-concentration-1": "sophia-soph-0006-no-concentration",
+        "no-concentration-2": "study-com-sdcm-0086-no-concentration",
+        "no-concentration-3": "sophia-soph-0056-no-concentration",
+        "no-concentration-4": "sophia-soph-0022-no-concentration",
+        "no-concentration-5": "sophia-soph-0025-no-concentration",
+        "arts-sciences-electives": "sophia-soph-0078-arts-sciences-electives",
+        "arts-sciences-electives-no-concentration-1": "university-his-335",
+        "arts-sciences-electives-no-concentration-2": "university-his-350",
+        "upper-level-electives": "study-com-sdcm-0050-upper-level-electives",
+        "electives-1": "study-com-sdcm-0151-electives",
+        "electives-2": "sophia-soph-0010-electives",
+        "electives-3": "sophia-soph-0011-electives",
+        "electives-4": "sophia-soph-0012-electives",
+        "electives-5": "sophia-soph-0023-electives",
+        "electives-6": "sophia-soph-0054-electives",
+        "electives-remainder-1": "university-bio-111",
+        "electives-remainder-2": "university-bio-115l"
+      }
+    }
   },
   "requirements": [
     {

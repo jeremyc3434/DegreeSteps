@@ -62,7 +62,10 @@ test('all four source roles retain actual captures, same-document sections and t
 });
 
 test('the December review cannot become November evidence while the earlier 27 programs remain historically valid',async()=>{
- const kit=await loadKit('content/pathway-kits/wgu'),historical=await verifyKit(kit,{asOf:'2026-11-26'});
+ const kit=await loadKit('content/pathway-kits/wgu');
+ const msmlEdition={...kit,programs:kit.programs.filter(program=>program.review?.reviewedOn<='2026-12-05')};
+ assert.equal(msmlEdition.programs.length,28);
+ const historical=await verifyKit(msmlEdition,{asOf:'2026-11-26'});
  assert.equal(historical.errors.length,5,'Four December source reviews and the December program review are future evidence on November 26');
  assert(historical.errors.every(error=>error.file==='programs/management-and-leadership-ms.json'&&['source-date-future','review-incomplete'].includes(error.code)));
  assert.equal(historical.errors.filter(error=>error.code==='source-date-future').length,4);
@@ -120,7 +123,7 @@ test('source authoring is reproducible and preserves the original MBA parser and
  assert.deepEqual(await buildMSML({check:true}),{modelId:MSML_PROGRAM.modelId,routeIds:MSML_PROGRAM.routeIds,catalog:'202007',totalCredits:31,requirements:10,universityCredits:31,outsideAwardsCreated:0,rateEntryId:MSML_RATE_ID,requirementReviewId:MSML_REQUIREMENT_REVIEW_ID,priceSourcesRefreshed:0,check:true});
  const mba=await loadMBAFamilyEvidence();
  assert.deepEqual(parseMBACatalog(mba.texts.get('catalog')).map(item=>[item.code,item.catalog,item.rows.length,item.total]),[['MBA','201404',11,34],['MBAITM','201408',11,35],['MBAHA','202507',11,36]]);
- const kit=await loadKit('content/pathway-kits/wgu'),result=await verifyKit(kit,{asOf:'2026-12-05'});assert.deepEqual(result.errors,[]);
+ const kit=await loadKit('content/pathway-kits/wgu'),result=await verifyKit(kit,{asOf:'2026-12-06'});assert.deepEqual(result.errors,[]);
 });
 
 test('the existing discovery route opens one complete curriculum without duplicate routes or invented student awards',async()=>{

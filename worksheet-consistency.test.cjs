@@ -132,10 +132,10 @@ test('under a planning range an unavailable savings comparison stays quiet inste
 
 test('school confirmation questions come only from confirmation plans in the plan index',()=>{
  const index=require('./dist/data/plan-library-index.json'),frozen=JSON.stringify(index);
- const questions=Sheet.schoolQuestions(index,'excelsior-bs-psychology');
- assert.equal(index.plans['excelsior-bs-psychology'].tier,'confirmation');assert.equal(questions.length,index.plans['excelsior-bs-psychology'].questions.length);
- // Excelsior’s ACE/NCCRS limit and transfer time limit have quoted answers since 2026-12-01; what is left is choosing distinct courses.
- assert.deepEqual(questions,['Pick a course for 2 open course choices in this plan, then ask the school to confirm they count.']);
+ const confirmationPlan='apus-bachelor-of-arts-in-psychology',questions=Sheet.schoolQuestions(index,confirmationPlan);
+ assert.equal(index.plans[confirmationPlan].tier,'confirmation');assert.equal(questions.length,index.plans[confirmationPlan].questions.length);
+ assert(questions.some(question=>/open course choices in this plan/.test(question)));
+ assert.equal(index.plans['excelsior-bs-psychology'].tier,'reviewed');assert.deepEqual(Sheet.schoolQuestions(index,'excelsior-bs-psychology'),[]);
  for(const [id,entry] of Object.entries(index.plans))if(entry.tier==='confirmation')assert(Sheet.schoolQuestions(index,id).length>0,id+' carries its questions');else assert.deepEqual(Sheet.schoolQuestions(index,id),[],id+' is reviewed and shows nothing');
  assert.equal(index.plans['wgu-catalog-689e417cff765fc9'].tier,'reviewed');assert.deepEqual(Sheet.schoolQuestions(index,'wgu-catalog-689e417cff765fc9'),[]);
  for(const bad of [null,undefined,[],'index',{plans:null},{plans:[]},{plans:{x:{tier:'confirmation',questions:'Ask'}}}])assert.deepEqual(Sheet.schoolQuestions(bad,'x'),[]);

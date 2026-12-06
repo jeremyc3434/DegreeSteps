@@ -17,17 +17,14 @@
  "plans": {
   "excelsior-bs-psychology": {
    "modelId": "curriculum-excelsior-bs-psychology",
-   "tier": "confirmation",
-   "published": false,
-   "level": "",
+   "tier": "reviewed",
+   "published": true,
+   "level": "bachelor",
    "subjects": [
     "psychology"
    ],
-   "questions": [
-    "Ask the school: what is the most ACE- or NCCRS-recommended credit you accept toward this degree?",
-    "Ask the school: is there a time limit on how old transfer credit can be? Its published sources disagree."
-   ],
-   "openItems": 2,
+   "questions": [],
+   "openItems": 0,
    "start": {
     "outside": 78,
     "university": 42,
@@ -167,17 +164,14 @@
   },
   "excelsior-bs-business-no-concentration": {
    "modelId": "curriculum-excelsior-bs-business-no-concentration",
-   "tier": "confirmation",
-   "published": false,
-   "level": "",
+   "tier": "reviewed",
+   "published": true,
+   "level": "bachelor",
    "subjects": [
     "business"
    ],
-   "questions": [
-    "Ask the school: what is the most ACE- or NCCRS-recommended credit you accept toward this degree?",
-    "Ask the school: is there a time limit on how old transfer credit can be? Its published sources disagree."
-   ],
-   "openItems": 2,
+   "questions": [],
+   "openItems": 0,
    "start": {
     "outside": 87,
     "university": 33,
@@ -229,6 +223,30 @@
     "university": 94,
     "total": 120
    }
+  },
+  "apus-bachelor-of-arts-in-psychology": {
+   "modelId": "curriculum-apus-bachelor-of-arts-in-psychology",
+   "tier": "confirmation",
+   "published": false,
+   "level": "bachelor",
+   "subjects": [
+    "psychology"
+   ],
+   "questions": [
+    "Ask the school to confirm 6 proposed course matches for this exact program before paying for them.",
+    "Pick a course for 21 open course choices in this plan, then ask the school to confirm they count."
+   ],
+   "openItems": 27,
+   "start": {
+    "outside": 18,
+    "university": 102,
+    "total": 120
+   },
+   "estimate": {
+    "min": 37268,
+    "max": 37367
+   },
+   "buildable": true
   }
  }
 }

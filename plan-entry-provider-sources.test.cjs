@@ -1,8 +1,6 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const Journey=require('./dist/journey-engine.js'),Catalog=require('./dist/program-catalog.js'),{loadData}=require('./scripts/audit-student-confirmations.cjs');
-// Excelsior moved to the confirmation tier on 2026-12-01 (its policy questions have quoted answers); the negative case
-// now uses plans whose research is still genuinely open.
 const all=loadData(),ids=['excelsior-bs-psychology','excelsior-bs-business-no-concentration','wgu-catalog-689e417cff765fc9'],unfinished=['champlain-integrated-studies','odu-95aa066744a33cad'],gcuId='gcu-bsba-campus';
 const subset={...all.catalog,pathways:all.catalog.pathways.filter(route=>[...ids,...unfinished,gcuId].includes(route.id))},publication=require('./dist/data/publication-index.json'),proof={...publication,plans:publication.plans.map(plan=>({...plan,routeIds:plan.routeIds.filter(id=>subset.pathways.some(route=>route.id===id))})).filter(plan=>plan.routeIds.length)},catalog=Catalog.attachPublicationIndex(subset,proof,require('./dist/data/curriculum-registry.json')),modelIds=new Set(catalog.pathways.map(route=>route.modelId)),models=all.models.filter(model=>modelIds.has(model.id));
 const baselines=JSON.parse(fs.readFileSync(path.join(__dirname,'dist/data/baseline-index.json'),'utf8'));
@@ -26,7 +24,7 @@ const isPublished=id=>Catalog.publishedPlans(catalog,models).some(route=>route.i
 const existingPrivate=id=>fixture({stored:selected(id)});
 
 test('reviewed public routes and existing private StraighterLine plans retain their selected outside-course totals',async()=>{
- assert(isPublished(ids[2]),'The fresh WGU route has actual publication approval.');
+ assert(ids.every(isPublished),'The Excelsior and WGU routes have actual publication approval.');
  for(const id of ids){
   const f=isPublished(id)?fixture():existingPrivate(id);assert.equal(await f.api.use(id),true,id);
   const saved=f.stored(),draft=Journey.buildDraft(saved,catalog,models),baseline=baselineFor(id);

@@ -28,13 +28,13 @@ test('grader catches invented prices, outside links, acceptance promises and mis
 });
 
 test('runEval drives the real coach handler with a mocked model and grades tool grounding',async()=>{
-  const data=await loadData(fixtureDir),cases=(await loadCases()).filter(item=>['excelsior-psych-confirmation','unknown-course'].includes(item.id));
+  const data=await loadData(fixtureDir),cases=(await loadCases()).filter(item=>['apus-psych-confirmation','unknown-course'].includes(item.id));
   const fetcher=async(url,options)=>{
     const body=JSON.parse(options.body),last=body.messages.at(-1),results=Array.isArray(last.content)?last.content.filter(block=>block.type==='tool_result'):[];
     const question=body.messages[0].content[0].text;
-    if(!results.length)return reply([/Excelsior/.test(question)?{type:'tool_use',id:'t1',name:'get_plan',input:{plan_id:'excelsior-bs-psychology'}}:{type:'tool_use',id:'t1',name:'find_course_credit',input:{provider:'Study.com',course:'Business 101'}}],'tool_use');
+    if(!results.length)return reply([/APUS/.test(question)?{type:'tool_use',id:'t1',name:'get_plan',input:{plan_id:'apus-bachelor-of-arts-in-psychology'}}:{type:'tool_use',id:'t1',name:'find_course_credit',input:{provider:'Study.com',course:'Business 101'}}],'tool_use');
     const result=JSON.parse(results[0].content);
-    if(result.plan)return reply([{type:'text',text:'Excelsior’s B.S. in Psychology needs school confirmation. '+result.plan.open_questions[0]+' Cost: '+result.plan.cost+'.\nNext step: Open /portal.html?usePlan=excelsior-bs-psychology'}],'end_turn');
+    if(result.plan)return reply([{type:'text',text:'APUS Psychology needs school confirmation. '+result.plan.open_questions[0]+' Cost: '+result.plan.cost+'.\nNext step: Open /portal.html?usePlan=apus-bachelor-of-arts-in-psychology'}],'end_turn');
     return reply([{type:'text',text:'That course is not in DegreeSteps’ data yet, so ask the school.\nNext step: Browse /transfer/'}],'end_turn');
   };
   const report=await runEval({cases,data,fetcher,apiKey:'sk-ant-eval-mock-'+'x'.repeat(24),model:'claude-haiku-5-5'});

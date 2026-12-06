@@ -1,0 +1,1259 @@
+{
+  "kind": "pathway-kit-program",
+  "version": 1,
+  "slug": "as-finance",
+  "modelId": "curriculum-snhu-as-finance",
+  "routeIds": [
+    "snhu-as-finance"
+  ],
+  "title": "Associate of Science in Finance",
+  "level": "associate",
+  "catalog": "SNHU University Catalog - Fall 2026 (AS.FIN)",
+  "totalCredits": 60,
+  "review": {
+    "status": "reviewed",
+    "reviewer": "DegreeSteps catalog review",
+    "reviewedOn": "2026-12-06"
+  },
+  "policies": {
+    "transferMaxCredits": {
+      "value": 45,
+      "creditSystem": "semester",
+      "sourceIds": [
+        "snhu-catalog-fall-2026-institutional-credit-policy",
+        "snhu-transferring-credits-page"
+      ],
+      "quotes": [
+        {
+          "sourceId": "snhu-transferring-credits-page",
+          "text": "Up to 45 credits toward an associate degree"
+        },
+        {
+          "sourceId": "snhu-catalog-fall-2026-institutional-credit-policy",
+          "text": "Minimum Institutional Credit Hours Required within the Major"
+        },
+        {
+          "sourceId": "snhu-catalog-fall-2026-institutional-credit-policy",
+          "text": "Associate</td>"
+        }
+      ]
+    },
+    "oneAwardPerSourceCourse": {
+      "value": true,
+      "basis": "SNHU counts each receiving course once.",
+      "sourceIds": [
+        "snhu-catalog-fall-2026-transfer-credit-policy"
+      ],
+      "quotes": [
+        {
+          "sourceId": "snhu-catalog-fall-2026-transfer-credit-policy",
+          "text": "Students cannot receive duplicate transfer credit."
+        }
+      ]
+    }
+  },
+  "quotes": [
+    {
+      "sourceId": "snhu-fall-2026-as-finance",
+      "text": "Finance (AS)"
+    },
+    {
+      "sourceId": "snhu-fall-2026-as-finance",
+      "text": "Grand Total Credits:<!-- --> <strong>60</strong>"
+    },
+    {
+      "sourceId": "snhu-catalog-fall-2026-degree-requirements-policy",
+      "text": "a minimum of 60 credits in a program leading to an associate degree"
+    },
+    {
+      "sourceId": "snhu-catalog-fall-2026-institutional-credit-policy",
+      "text": "Minimum Institutional Credit Hours Required within the Major"
+    },
+    {
+      "sourceId": "snhu-catalog-fall-2026-institutional-credit-policy",
+      "text": "Associate</td>"
+    }
+  ],
+  "sources": [
+    {
+      "id": "snhu-fall-2026-as-finance",
+      "title": "Finance (AS) | SNHU Fall 2026 online academic catalog",
+      "kind": "university",
+      "roles": [
+        "curriculum"
+      ],
+      "checked": "2026-12-06",
+      "recheckBy": "2027-03-06",
+      "url": "https://snhu.kuali.co/api/v1/catalog/program/69e917a2592741290eff3c61/HJkeoeILa",
+      "capture": "content/source-captures/snhu-associates-2026-12-06/6c8d51c1aadaf97e.txt",
+      "documentSha256": "6c8d51c1aadaf97eb9fb0e7c9e91d5e99a2211b1e49bf24681a939daa05486b6",
+      "captureSha256": "6c8d51c1aadaf97eb9fb0e7c9e91d5e99a2211b1e49bf24681a939daa05486b6",
+      "documentHashBasis": "sha256 of the captured catalog API response"
+    },
+    {
+      "id": "snhu-online-degree-as-finance-2026-12-06",
+      "title": "Finance A.S. online program and academic catalog link",
+      "kind": "university",
+      "roles": [
+        "program-page"
+      ],
+      "checked": "2026-12-06",
+      "recheckBy": "2027-03-06",
+      "url": "https://www.snhu.edu/online-degrees/associate/as-in-finance",
+      "capture": "content/source-captures/snhu-associates-2026-12-06/6c2986b04abdcf36.txt",
+      "documentSha256": "6c2986b04abdcf3631b93ba1441d41d7f1647e92d5e05c38df7d4e619bef8136",
+      "captureSha256": "6c2986b04abdcf3631b93ba1441d41d7f1647e92d5e05c38df7d4e619bef8136",
+      "documentHashBasis": "sha256 of the captured HTML"
+    }
+  ],
+  "modelFields": {
+    "catalogYear": "2026-2027",
+    "catalogIdentity": {
+      "kind": "reviewed-current-catalog",
+      "label": "SNHU University Catalog - Fall 2026: Finance (AS) (AS.FIN)",
+      "sourceUrl": "https://snhu.kuali.co/api/v1/catalog/program/69e917a2592741290eff3c61/HJkeoeILa",
+      "checkedOn": "2026-12-06"
+    },
+    "defaultProviders": [
+      "Sophia",
+      "Study.com",
+      "StraighterLine",
+      "CLEP",
+      "UPI Study"
+    ],
+    "institutionMinCredits": 15,
+    "majorMinInstitutionCredits": 9,
+    "upperMinCredits": 0,
+    "policyEvidence": {
+      "externalMaxCredits": {
+        "value": 45,
+        "creditSystem": "semester",
+        "sourceIds": [
+          "snhu-catalog-fall-2026-institutional-credit-policy",
+          "snhu-transferring-credits-page"
+        ],
+        "quotes": [
+          {
+            "sourceId": "snhu-transferring-credits-page",
+            "text": "Up to 45 credits toward an associate degree"
+          },
+          {
+            "sourceId": "snhu-catalog-fall-2026-institutional-credit-policy",
+            "text": "Minimum Institutional Credit Hours Required within the Major"
+          },
+          {
+            "sourceId": "snhu-catalog-fall-2026-institutional-credit-policy",
+            "text": "Associate</td>"
+          }
+        ],
+        "scope": "Up to 45 outside semester credits for a 60-credit associate degree."
+      },
+      "institutionMinCredits": {
+        "value": 15,
+        "creditSystem": "semester",
+        "sourceIds": [
+          "snhu-catalog-fall-2026-institutional-credit-policy"
+        ],
+        "quotes": [
+          {
+            "sourceId": "snhu-catalog-fall-2026-institutional-credit-policy",
+            "text": "Minimum Institutional Credit Hours Required within the Major"
+          },
+          {
+            "sourceId": "snhu-catalog-fall-2026-institutional-credit-policy",
+            "text": "Associate</td>"
+          }
+        ],
+        "scope": "Earn at least 15 credits at SNHU, including at least nine in the major."
+      },
+      "upperMinCredits": {
+        "value": 0,
+        "creditSystem": "semester",
+        "sourceIds": [
+          "snhu-catalog-fall-2026-degree-requirements-policy",
+          "snhu-fall-2026-as-finance"
+        ],
+        "quotes": [
+          {
+            "sourceId": "snhu-catalog-fall-2026-degree-requirements-policy",
+            "text": "a minimum of 60 credits in a program leading to an associate degree"
+          }
+        ],
+        "scope": "No separate upper-division minimum listed for this associate degree."
+      },
+      "alternativeMaxCredits": {
+        "value": null,
+        "status": "no-separate-limit-published",
+        "sourceIds": [
+          "snhu-catalog-fall-2026-credit-for-prior-learning-policy",
+          "snhu-catalog-fall-2026-institutional-credit-policy"
+        ],
+        "quotes": [
+          {
+            "sourceId": "snhu-catalog-fall-2026-credit-for-prior-learning-policy",
+            "text": "Regardless of the total number of credits awarded, students must meet minimum degree, program and institutional credit requirements, as appropriate."
+          },
+          {
+            "sourceId": "snhu-catalog-fall-2026-institutional-credit-policy",
+            "text": "Minimum Institutional Credit Hours Required within the Major"
+          },
+          {
+            "sourceId": "snhu-catalog-fall-2026-institutional-credit-policy",
+            "text": "Associate</td>"
+          }
+        ],
+        "checkedOn": "2026-12-06",
+        "scope": "The published separate 25% Credit for Prior Learning limit is for programs of 30 credits or fewer. The associate institutional and major minimums apply."
+      }
+    },
+    "policySourceIds": [
+      "snhu-catalog-fall-2026-transfer-credit-policy",
+      "snhu-catalog-fall-2026-credit-for-prior-learning-policy",
+      "snhu-catalog-fall-2026-institutional-credit-policy",
+      "snhu-catalog-fall-2026-first-year-cornerstone-policy",
+      "snhu-catalog-fall-2026-gen-ed-anti-encroachment-policy",
+      "snhu-catalog-fall-2026-gen-ed-transfer-policy",
+      "snhu-catalog-fall-2026-degree-requirements-policy"
+    ],
+    "pricing": {
+      "model": "per-credit",
+      "amount": 354,
+      "period": "credit",
+      "currency": "USD",
+      "fees": [
+        {
+          "id": "conferral-fee",
+          "label": "Conferral fee",
+          "amount": 100,
+          "per": "degree",
+          "currency": "USD"
+        }
+      ],
+      "sourceIds": [
+        "snhu-online-tuition-page"
+      ],
+      "sourceUrl": "https://www.snhu.edu/tuition-and-financial-aid/online",
+      "checkedOn": "2026-12-03",
+      "quotes": [
+        {
+          "sourceId": "snhu-online-tuition-page",
+          "text": "$354/credit for undergraduate degrees"
+        },
+        {
+          "sourceId": "snhu-online-tuition-page",
+          "text": "online undergraduate credits are $354 each, and you’ll need 60 credits for an associate degree and 120 for a bachelor’s."
+        },
+        {
+          "sourceId": "snhu-online-tuition-page",
+          "text": "All students who petition to graduate will be assessed a $100 conferral fee."
+        }
+      ],
+      "notes": [
+        "Estimate: $354 per credit for online undergraduate courses, plus the $100 conferral fee when you petition to graduate.",
+        "Grants, scholarships, military and partner rates are not applied."
+      ],
+      "exclusions": [
+        "Textbooks and course materials are not included.",
+        "Outside-provider subscriptions and exam fees are estimated separately."
+      ]
+    },
+    "coverage": "complete",
+    "completeExecutablePathway": true,
+    "coverageLabel": "Reviewed 60-credit online degree ledger and exact SNHU Credit for Prior Learning awards.",
+    "curriculumSections": [
+      {
+        "id": "general-education",
+        "title": "General Education: The Commons (24 credits)",
+        "parentId": "general",
+        "requirementIds": [
+          "gen-csoj",
+          "gen-chum",
+          "gen-ceng-1",
+          "gen-ceng-2",
+          "gen-cmat",
+          "gen-csst",
+          "eco201",
+          "eco202"
+        ],
+        "sourceId": "snhu-fall-2026-as-finance"
+      },
+      {
+        "id": "major-courses",
+        "title": "Major Courses (24 credits)",
+        "parentId": "major",
+        "requirementIds": [
+          "acc201",
+          "acc202",
+          "bus210",
+          "bus225",
+          "fin250",
+          "fin320",
+          "fin330",
+          "fin340"
+        ],
+        "sourceId": "snhu-fall-2026-as-finance"
+      },
+      {
+        "id": "free-electives",
+        "title": "Free Electives (12 credits)",
+        "parentId": "elective",
+        "requirementIds": [
+          "free-elective-1",
+          "free-elective-2",
+          "free-elective-3",
+          "free-elective-4"
+        ],
+        "sourceId": "snhu-fall-2026-as-finance"
+      }
+    ],
+    "rulesNotes": [
+      "SNHU reviews official transcripts or score reports and makes each individual decision. Ask your academic advisor for written confirmation before enrolling with a credit provider.",
+      "SNHU applies up to 45 transfer credits and requires at least 15 SNHU credits, including nine in the major. Do not count two outside courses that equate to the same SNHU course.",
+      "The baseline retains both a native Cornerstone Social Justice and Cornerstone Sustainability option. It does not rely on a Cornerstone substitution or a previous-degree waiver.",
+      "The estimate uses published online undergraduate tuition of $354 per credit and the $100 conferral fee. Materials and outside course costs can vary."
+    ],
+    "policyReview": [
+      {
+        "field": "alternativeMaxCredits",
+        "status": "resolved",
+        "resolution": "no-separate-limit-published",
+        "sourceIds": [
+          "snhu-catalog-fall-2026-credit-for-prior-learning-policy",
+          "snhu-catalog-fall-2026-institutional-credit-policy"
+        ],
+        "quotes": [
+          {
+            "sourceId": "snhu-catalog-fall-2026-credit-for-prior-learning-policy",
+            "text": "Regardless of the total number of credits awarded, students must meet minimum degree, program and institutional credit requirements, as appropriate."
+          },
+          {
+            "sourceId": "snhu-catalog-fall-2026-institutional-credit-policy",
+            "text": "Minimum Institutional Credit Hours Required within the Major"
+          },
+          {
+            "sourceId": "snhu-catalog-fall-2026-institutional-credit-policy",
+            "text": "Associate</td>"
+          },
+          {
+            "sourceId": "snhu-catalog-fall-2026-institutional-credit-policy",
+            "text": "may fulfill up to 25% of the total credit requirements for certificates or degrees consisting of 30 credits or fewer."
+          }
+        ],
+        "checkedOn": "2026-12-06",
+        "message": "SNHU specifies a separate 25% Credit for Prior Learning limit for programs of 30 credits or fewer. The published 15-credit institutional minimum and nine-credit major minimum govern this 60-credit associate plan."
+      }
+    ],
+    "paceModel": "course-term",
+    "termWeeks": 8,
+    "paceSourceUrl": "https://www.snhu.edu/online-degrees/associate/as-in-finance",
+    "paceSourceIds": [
+      "snhu-online-degree-as-finance-2026-12-06"
+    ],
+    "paceCheckedOn": "2026-12-06",
+    "pacePolicy": {
+      "termWeeks": 8,
+      "sourceIds": [
+        "snhu-online-degree-as-finance-2026-12-06"
+      ],
+      "basis": "The online program runs on eight-week terms with a schedule of weekly assignments in Brightspace."
+    }
+  },
+  "requirements": [
+    {
+      "id": "gen-csoj",
+      "code": "IDS105",
+      "title": "Cornerstone Social Justice (CSOJ)",
+      "credits": 3,
+      "category": "general",
+      "group": "general-education",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "snhu-fall-2026-as-finance",
+        "snhu-catalog-fall-2026-general-education",
+        "snhu-2026-12-06-course-ids105"
+      ],
+      "quotes": [
+        {
+          "sourceId": "snhu-2026-12-06-course-ids105",
+          "text": "Cultural Awareness and Online Learning"
+        }
+      ],
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-ids105",
+            "provider": "University",
+            "code": "IDS105",
+            "title": "Cultural Awareness and Online Learning",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-fall-2026-as-finance",
+              "snhu-catalog-fall-2026-general-education",
+              "snhu-2026-12-06-course-ids105"
+            ],
+            "evidence": "published"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gen-chum",
+      "code": "HUM102",
+      "title": "Cornerstone Humanities (CHUM)",
+      "credits": 3,
+      "category": "general",
+      "group": "general-education",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "snhu-fall-2026-as-finance",
+        "snhu-catalog-fall-2026-general-education",
+        "snhu-2026-12-06-course-hum102"
+      ],
+      "quotes": [
+        {
+          "sourceId": "snhu-2026-12-06-course-hum102",
+          "text": "Self, Society, and the Humanities"
+        }
+      ],
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-hum102",
+            "provider": "University",
+            "code": "HUM102",
+            "title": "Self, Society, and the Humanities",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-fall-2026-as-finance",
+              "snhu-catalog-fall-2026-general-education",
+              "snhu-2026-12-06-course-hum102"
+            ],
+            "evidence": "published"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gen-ceng-1",
+      "code": "ENG130",
+      "title": "Cornerstone English (CENG): first course",
+      "credits": 3,
+      "category": "general",
+      "group": "general-education",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "snhu-fall-2026-as-finance",
+        "snhu-catalog-fall-2026-general-education",
+        "snhu-2026-12-06-course-eng130"
+      ],
+      "quotes": [
+        {
+          "sourceId": "snhu-2026-12-06-course-eng130",
+          "text": "Foundations of Written Communication"
+        }
+      ],
+      "optionRows": [
+        "snhu-cpl-clep-clep-0041@snhu-exact-named-course",
+        "snhu-cpl-sophia-soph-0015@snhu-exact-named-course",
+        "snhu-cpl-straighterline-oosl-0005@snhu-exact-named-course",
+        "snhu-cpl-study-com-sdcm-0057@snhu-exact-named-course",
+        {
+          "inline": {
+            "id": "university-eng130",
+            "provider": "University",
+            "code": "ENG130",
+            "title": "Foundations of Written Communication",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-fall-2026-as-finance",
+              "snhu-catalog-fall-2026-general-education",
+              "snhu-2026-12-06-course-eng130"
+            ],
+            "evidence": "published"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gen-ceng-2",
+      "code": "ENG190",
+      "title": "Cornerstone English (CENG): second course",
+      "credits": 3,
+      "category": "general",
+      "group": "general-education",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "snhu-fall-2026-as-finance",
+        "snhu-catalog-fall-2026-general-education",
+        "snhu-2026-12-06-course-eng190"
+      ],
+      "quotes": [
+        {
+          "sourceId": "snhu-2026-12-06-course-eng190",
+          "text": "Research and Persuasion"
+        }
+      ],
+      "optionRows": [
+        "snhu-cpl-sophia-soph-0030@snhu-exact-named-course",
+        "snhu-cpl-sophia-soph-0049@snhu-exact-named-course",
+        "snhu-cpl-straighterline-oosl-0006@snhu-exact-named-course",
+        "snhu-cpl-study-com-sdcm-0089@snhu-exact-named-course",
+        {
+          "inline": {
+            "id": "university-eng190",
+            "provider": "University",
+            "code": "ENG190",
+            "title": "Research and Persuasion",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-fall-2026-as-finance",
+              "snhu-catalog-fall-2026-general-education",
+              "snhu-2026-12-06-course-eng190"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "prerequisites": [
+        "gen-ceng-1"
+      ],
+      "prerequisiteSourceIds": [
+        "snhu-2026-12-06-course-eng190"
+      ],
+      "prerequisiteNotes": "For the SNHU course, complete or receive an applied equivalent for ENG130 before starting."
+    },
+    {
+      "id": "gen-cmat",
+      "code": "MAT240",
+      "title": "Cornerstone Math (CMAT)",
+      "credits": 3,
+      "category": "general",
+      "group": "general-education",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "snhu-fall-2026-as-finance",
+        "snhu-catalog-fall-2026-general-education",
+        "snhu-2026-12-06-course-mat240"
+      ],
+      "quotes": [
+        {
+          "sourceId": "snhu-2026-12-06-course-mat240",
+          "text": "Applied Statistics"
+        }
+      ],
+      "optionRows": [
+        "snhu-cpl-sophia-soph-0005@snhu-exact-named-course",
+        "snhu-cpl-straighterline-oosl-0011@snhu-exact-named-course",
+        "snhu-cpl-straighterline-oosl-0070@snhu-exact-named-course",
+        "snhu-cpl-study-com-sdcm-0068@snhu-exact-named-course",
+        "snhu-cpl-study-com-sdcm-0225@snhu-exact-named-course",
+        {
+          "inline": {
+            "id": "university-mat240",
+            "provider": "University",
+            "code": "MAT240",
+            "title": "Applied Statistics",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-fall-2026-as-finance",
+              "snhu-catalog-fall-2026-general-education",
+              "snhu-2026-12-06-course-mat240"
+            ],
+            "evidence": "published"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gen-csst",
+      "code": "IDS150",
+      "title": "Cornerstone Sustainability (CSST)",
+      "credits": 3,
+      "category": "general",
+      "group": "general-education",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "snhu-fall-2026-as-finance",
+        "snhu-catalog-fall-2026-general-education",
+        "snhu-2026-12-06-course-ids150"
+      ],
+      "quotes": [
+        {
+          "sourceId": "snhu-2026-12-06-course-ids150",
+          "text": "Global Perspectives in Sustainability"
+        }
+      ],
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-ids150",
+            "provider": "University",
+            "code": "IDS150",
+            "title": "Global Perspectives in Sustainability",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-fall-2026-as-finance",
+              "snhu-catalog-fall-2026-general-education",
+              "snhu-2026-12-06-course-ids150"
+            ],
+            "evidence": "published"
+          }
+        }
+      ]
+    },
+    {
+      "id": "eco201",
+      "code": "ECO201",
+      "title": "Microeconomics",
+      "credits": 3,
+      "category": "general",
+      "group": "general-education",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "snhu-fall-2026-as-finance",
+        "snhu-catalog-fall-2026-general-education",
+        "snhu-2026-12-06-course-eco201"
+      ],
+      "quotes": [
+        {
+          "sourceId": "snhu-2026-12-06-course-eco201",
+          "text": "Microeconomics"
+        }
+      ],
+      "optionRows": [
+        "snhu-cpl-clep-clep-0030@snhu-exact-named-course",
+        "snhu-cpl-sophia-soph-0011@snhu-exact-named-course",
+        "snhu-cpl-straighterline-oosl-0008@snhu-exact-named-course",
+        "snhu-cpl-upi-study-upis-0018@snhu-exact-named-course",
+        {
+          "inline": {
+            "id": "university-eco201",
+            "provider": "University",
+            "code": "ECO201",
+            "title": "Microeconomics",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-fall-2026-as-finance",
+              "snhu-catalog-fall-2026-general-education",
+              "snhu-2026-12-06-course-eco201"
+            ],
+            "evidence": "published"
+          }
+        }
+      ]
+    },
+    {
+      "id": "eco202",
+      "code": "ECO202",
+      "title": "Macroeconomics",
+      "credits": 3,
+      "category": "general",
+      "group": "general-education",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "snhu-fall-2026-as-finance",
+        "snhu-catalog-fall-2026-general-education",
+        "snhu-2026-12-06-course-eco202"
+      ],
+      "quotes": [
+        {
+          "sourceId": "snhu-2026-12-06-course-eco202",
+          "text": "Macroeconomics"
+        }
+      ],
+      "optionRows": [
+        "snhu-cpl-clep-clep-0027@snhu-exact-named-course",
+        "snhu-cpl-sophia-soph-0012@snhu-exact-named-course",
+        "snhu-cpl-straighterline-oosl-0007@snhu-exact-named-course",
+        "snhu-cpl-upi-study-upis-0017@snhu-exact-named-course",
+        {
+          "inline": {
+            "id": "university-eco202",
+            "provider": "University",
+            "code": "ECO202",
+            "title": "Macroeconomics",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-fall-2026-as-finance",
+              "snhu-catalog-fall-2026-general-education",
+              "snhu-2026-12-06-course-eco202"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "prerequisites": [
+        "eco201"
+      ],
+      "prerequisiteSourceIds": [
+        "snhu-2026-12-06-course-eco202"
+      ],
+      "prerequisiteNotes": "For the SNHU course, complete or receive an applied equivalent for ECO201 before starting."
+    },
+    {
+      "id": "acc201",
+      "code": "ACC201",
+      "title": "Financial Accounting",
+      "credits": 3,
+      "category": "major",
+      "group": "major-courses",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "snhu-fall-2026-as-finance",
+        "snhu-2026-12-06-course-acc201"
+      ],
+      "quotes": [
+        {
+          "sourceId": "snhu-2026-12-06-course-acc201",
+          "text": "Financial Accounting"
+        }
+      ],
+      "optionRows": [
+        "snhu-cpl-clep-clep-0039@snhu-exact-named-course",
+        "snhu-cpl-sophia-soph-0010@snhu-exact-named-course",
+        "snhu-cpl-straighterline-oosl-0045@snhu-exact-named-course",
+        {
+          "inline": {
+            "id": "university-acc201",
+            "provider": "University",
+            "code": "ACC201",
+            "title": "Financial Accounting",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-fall-2026-as-finance",
+              "snhu-2026-12-06-course-acc201"
+            ],
+            "evidence": "published"
+          }
+        }
+      ]
+    },
+    {
+      "id": "acc202",
+      "code": "ACC202",
+      "title": "Managerial Accounting",
+      "credits": 3,
+      "category": "major",
+      "group": "major-courses",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "snhu-fall-2026-as-finance",
+        "snhu-2026-12-06-course-acc202"
+      ],
+      "quotes": [
+        {
+          "sourceId": "snhu-2026-12-06-course-acc202",
+          "text": "Managerial Accounting"
+        }
+      ],
+      "optionRows": [
+        "snhu-cpl-sophia-soph-0079@snhu-exact-named-course",
+        "snhu-cpl-study-com-sdcm-0076@snhu-exact-named-course",
+        "snhu-cpl-upi-study-upis-0020@snhu-exact-named-course",
+        {
+          "inline": {
+            "id": "university-acc202",
+            "provider": "University",
+            "code": "ACC202",
+            "title": "Managerial Accounting",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-fall-2026-as-finance",
+              "snhu-2026-12-06-course-acc202"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "prerequisites": [
+        "acc201"
+      ],
+      "prerequisiteSourceIds": [
+        "snhu-2026-12-06-course-acc202"
+      ],
+      "prerequisiteNotes": "For the SNHU course, complete or receive an applied equivalent for ACC201 before starting."
+    },
+    {
+      "id": "bus210",
+      "code": "BUS210",
+      "title": "Managing and Leading in Business",
+      "credits": 3,
+      "category": "major",
+      "group": "major-courses",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "snhu-fall-2026-as-finance",
+        "snhu-2026-12-06-course-bus210"
+      ],
+      "quotes": [
+        {
+          "sourceId": "snhu-2026-12-06-course-bus210",
+          "text": "Managing and Leading in Business"
+        }
+      ],
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-bus210",
+            "provider": "University",
+            "code": "BUS210",
+            "title": "Managing and Leading in Business",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-fall-2026-as-finance",
+              "snhu-2026-12-06-course-bus210"
+            ],
+            "evidence": "published"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bus225",
+      "code": "BUS225",
+      "title": "Critical Business Skills for Success",
+      "credits": 3,
+      "category": "major",
+      "group": "major-courses",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "snhu-fall-2026-as-finance",
+        "snhu-2026-12-06-course-bus225"
+      ],
+      "quotes": [
+        {
+          "sourceId": "snhu-2026-12-06-course-bus225",
+          "text": "Critical Business Skills for Success"
+        }
+      ],
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-bus225",
+            "provider": "University",
+            "code": "BUS225",
+            "title": "Critical Business Skills for Success",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-fall-2026-as-finance",
+              "snhu-2026-12-06-course-bus225"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "prerequisites": [
+        "gen-cmat"
+      ],
+      "prerequisiteSourceIds": [
+        "snhu-2026-12-06-course-bus225"
+      ],
+      "prerequisiteNotes": "For the SNHU course, complete or receive an applied equivalent for MAT240 before starting."
+    },
+    {
+      "id": "fin250",
+      "code": "FIN250",
+      "title": "Personal Financial Planning",
+      "credits": 3,
+      "category": "major",
+      "group": "major-courses",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "snhu-fall-2026-as-finance",
+        "snhu-2026-12-06-course-fin250"
+      ],
+      "quotes": [
+        {
+          "sourceId": "snhu-2026-12-06-course-fin250",
+          "text": "Personal Financial Planning"
+        }
+      ],
+      "optionRows": [
+        "snhu-cpl-sophia-soph-0044@snhu-exact-named-course",
+        "snhu-cpl-straighterline-oosl-0036@snhu-exact-named-course",
+        "snhu-cpl-study-com-sdcm-0059@snhu-exact-named-course",
+        {
+          "inline": {
+            "id": "university-fin250",
+            "provider": "University",
+            "code": "FIN250",
+            "title": "Personal Financial Planning",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-fall-2026-as-finance",
+              "snhu-2026-12-06-course-fin250"
+            ],
+            "evidence": "published"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fin320",
+      "code": "FIN320",
+      "title": "Principles of Finance",
+      "credits": 3,
+      "category": "major",
+      "group": "major-courses",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "snhu-fall-2026-as-finance",
+        "snhu-2026-12-06-course-fin320"
+      ],
+      "quotes": [
+        {
+          "sourceId": "snhu-2026-12-06-course-fin320",
+          "text": "Principles of Finance"
+        }
+      ],
+      "optionRows": [
+        "snhu-cpl-sophia-soph-0033@snhu-exact-named-course",
+        "snhu-cpl-upi-study-upis-0016@snhu-exact-named-course",
+        {
+          "inline": {
+            "id": "university-fin320",
+            "provider": "University",
+            "code": "FIN320",
+            "title": "Principles of Finance",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-fall-2026-as-finance",
+              "snhu-2026-12-06-course-fin320"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "prerequisites": [
+        "acc201",
+        "eco202",
+        "gen-cmat"
+      ],
+      "prerequisiteSourceIds": [
+        "snhu-2026-12-06-course-fin320"
+      ],
+      "prerequisiteNotes": "For the SNHU course, complete or receive an applied equivalent for ACC201, ECO202, MAT240 before starting."
+    },
+    {
+      "id": "fin330",
+      "code": "FIN330",
+      "title": "Corporate Finance",
+      "credits": 3,
+      "category": "major",
+      "group": "major-courses",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "snhu-fall-2026-as-finance",
+        "snhu-2026-12-06-course-fin330"
+      ],
+      "quotes": [
+        {
+          "sourceId": "snhu-2026-12-06-course-fin330",
+          "text": "Corporate Finance"
+        }
+      ],
+      "optionRows": [
+        "snhu-cpl-upi-ncc-cs-00396-fin330@snhu-exact-named-course",
+        {
+          "inline": {
+            "id": "university-fin330",
+            "provider": "University",
+            "code": "FIN330",
+            "title": "Corporate Finance",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-fall-2026-as-finance",
+              "snhu-2026-12-06-course-fin330"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "prerequisites": [
+        "fin320"
+      ],
+      "prerequisiteSourceIds": [
+        "snhu-2026-12-06-course-fin330"
+      ],
+      "prerequisiteNotes": "For the SNHU course, complete or receive an applied equivalent for FIN320 before starting."
+    },
+    {
+      "id": "fin340",
+      "code": "FIN340",
+      "title": "Fundamentals of Investments",
+      "credits": 3,
+      "category": "major",
+      "group": "major-courses",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "snhu-fall-2026-as-finance",
+        "snhu-2026-12-06-course-fin340"
+      ],
+      "quotes": [
+        {
+          "sourceId": "snhu-2026-12-06-course-fin340",
+          "text": "Fundamentals of Investments"
+        }
+      ],
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-fin340",
+            "provider": "University",
+            "code": "FIN340",
+            "title": "Fundamentals of Investments",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-fall-2026-as-finance",
+              "snhu-2026-12-06-course-fin340"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "prerequisites": [
+        "fin320"
+      ],
+      "prerequisiteSourceIds": [
+        "snhu-2026-12-06-course-fin340"
+      ],
+      "prerequisiteNotes": "For the SNHU course, complete or receive an applied equivalent for FIN320 before starting."
+    },
+    {
+      "id": "free-elective-1",
+      "code": "PHL210",
+      "title": "Free elective · course 1 of 4",
+      "credits": 3,
+      "category": "electives",
+      "group": "free-electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "snhu-fall-2026-as-finance",
+        "snhu-catalog-fall-2026-general-education",
+        "snhu-2026-12-06-course-phl210"
+      ],
+      "quotes": [
+        {
+          "sourceId": "snhu-2026-12-06-course-phl210",
+          "text": "Introduction to Philosophy"
+        }
+      ],
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-phl210",
+            "provider": "University",
+            "code": "PHL210",
+            "title": "Introduction to Philosophy",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-fall-2026-as-finance",
+              "snhu-catalog-fall-2026-general-education",
+              "snhu-2026-12-06-course-phl210"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "freeElective": true,
+      "allocationOf": "free-electives"
+    },
+    {
+      "id": "free-elective-2",
+      "code": "SOC112",
+      "title": "Free elective · course 2 of 4",
+      "credits": 3,
+      "category": "electives",
+      "group": "free-electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "snhu-fall-2026-as-finance",
+        "snhu-catalog-fall-2026-general-education",
+        "snhu-2026-12-06-course-soc112"
+      ],
+      "quotes": [
+        {
+          "sourceId": "snhu-2026-12-06-course-soc112",
+          "text": "Introduction to Sociology"
+        }
+      ],
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-soc112",
+            "provider": "University",
+            "code": "SOC112",
+            "title": "Introduction to Sociology",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-fall-2026-as-finance",
+              "snhu-catalog-fall-2026-general-education",
+              "snhu-2026-12-06-course-soc112"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "freeElective": true,
+      "allocationOf": "free-electives"
+    },
+    {
+      "id": "free-elective-3",
+      "code": "POL210",
+      "title": "Free elective · course 3 of 4",
+      "credits": 3,
+      "category": "electives",
+      "group": "free-electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "snhu-fall-2026-as-finance",
+        "snhu-catalog-fall-2026-general-education",
+        "snhu-2026-12-06-course-pol210"
+      ],
+      "quotes": [
+        {
+          "sourceId": "snhu-2026-12-06-course-pol210",
+          "text": "American Politics"
+        }
+      ],
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-pol210",
+            "provider": "University",
+            "code": "POL210",
+            "title": "American Politics",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-fall-2026-as-finance",
+              "snhu-catalog-fall-2026-general-education",
+              "snhu-2026-12-06-course-pol210"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "freeElective": true,
+      "allocationOf": "free-electives"
+    },
+    {
+      "id": "free-elective-4",
+      "code": "PSY108",
+      "title": "Free elective · course 4 of 4",
+      "credits": 3,
+      "category": "electives",
+      "group": "free-electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "snhu-fall-2026-as-finance",
+        "snhu-catalog-fall-2026-general-education",
+        "snhu-2026-12-06-course-psy108"
+      ],
+      "quotes": [
+        {
+          "sourceId": "snhu-2026-12-06-course-psy108",
+          "text": "Introduction to Psychology"
+        }
+      ],
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-psy108",
+            "provider": "University",
+            "code": "PSY108",
+            "title": "Introduction to Psychology",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-fall-2026-as-finance",
+              "snhu-catalog-fall-2026-general-education",
+              "snhu-2026-12-06-course-psy108"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "freeElective": true,
+      "allocationOf": "free-electives"
+    }
+  ]
+}

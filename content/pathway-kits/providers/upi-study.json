@@ -1002,6 +1002,36 @@
       "bytes": 511100,
       "captureFormat": "raw-html",
       "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "id": "snhu-upi-finance-204-offering-2026-12-06",
+      "title": "UPI Study Finance 204 Financial Management course",
+      "kind": "provider",
+      "roles": [
+        "provider-identity"
+      ],
+      "checked": "2026-12-06",
+      "recheckBy": "2027-03-06",
+      "url": "https://www.upistudy.com/courses/financial-management",
+      "capture": "content/source-captures/snhu-associates-2026-12-06/36f6459d02e87920.txt",
+      "documentSha256": "36f6459d02e8792004641f67bff21ed0f6f5356b2a4bc0dff549772301e2ae2d",
+      "captureSha256": "36f6459d02e8792004641f67bff21ed0f6f5356b2a4bc0dff549772301e2ae2d",
+      "documentHashBasis": "sha256 of the captured HTML"
+    },
+    {
+      "id": "snhu-nccrs-finance-204-recommendation-2026-12-06",
+      "title": "NCCRS Finance 204 Financial Management recommendation",
+      "kind": "provider",
+      "roles": [
+        "provider-identity"
+      ],
+      "checked": "2026-12-06",
+      "recheckBy": "2027-03-06",
+      "url": "https://www.nationalccrs.org/organizations/upi-study-inc",
+      "capture": "content/source-captures/snhu-associates-2026-12-06/5fc1e2b91f63e126.txt",
+      "documentSha256": "5fc1e2b91f63e12630000f030be05a33d43ae102da4c9919d01bf17db95170a9",
+      "captureSha256": "5fc1e2b91f63e12630000f030be05a33d43ae102da4c9919d01bf17db95170a9",
+      "documentHashBasis": "sha256 of the retained indexed primary source excerpt"
     }
   ],
   "courses": [
@@ -2543,6 +2573,44 @@
         "includesTranscript": false,
         "includesTaxes": false
       }
+    },
+    {
+      "code": "NCC-CS 00396",
+      "providerCourseCode": "Finance 204",
+      "codeAliases": [
+        "FIN 204",
+        "NCC-CS 00396"
+      ],
+      "title": "Financial Management",
+      "url": "https://www.upistudy.com/courses/financial-management",
+      "sourceCredits": 3,
+      "sourceCreditSystem": "semester",
+      "sourceCreditStatus": "verified",
+      "sourceUpper": null,
+      "sourceCreditEvidence": {
+        "credits": 3,
+        "creditSystem": "semester",
+        "sourceIds": [
+          "snhu-nccrs-finance-204-recommendation-2026-12-06",
+          "snhu-upi-finance-204-offering-2026-12-06"
+        ]
+      },
+      "identitySourceIds": [
+        "snhu-nccrs-finance-204-recommendation-2026-12-06",
+        "snhu-upi-finance-204-offering-2026-12-06"
+      ],
+      "identityReviewId": "snhu-upi-finance-204-identity-2026-12-06",
+      "identityCheckedOn": "2026-12-06",
+      "recommendationLabel": "NCCRS lists the course as March 2021 to present and recommends three semester hours.",
+      "recommendationPeriodSourceIds": [
+        "snhu-nccrs-finance-204-recommendation-2026-12-06"
+      ],
+      "providerCoursePassingPercent": 70,
+      "providerCoursePassingSourceIds": [
+        "snhu-upi-finance-204-offering-2026-12-06"
+      ],
+      "passingScoreScope": "overall-course-completion",
+      "costStatus": "provider-price-review-needed"
     }
   ]
 }

@@ -1,0 +1,253 @@
+{
+  "schemaVersion": 1,
+  "sources": [
+    {
+      "id": "dec06-excelsior-cornerstone-first-term",
+      "kind": "university",
+      "url": "https://www.excelsior.edu/wp-content/uploads/2026/11/Excelsior_University_Academic_Catalog_November_2026.pdf",
+      "title": "Excelsior November 2026 Academic Catalog: Cornerstone course",
+      "checkedOn": "2026-11-20",
+      "quote": "Undergraduate students must complete the Cornerstone course in their first term",
+      "capture": "content/source-captures/8511f551861c60f8.txt",
+      "sha256": "8511f551861c60f82270ac2b5f7cbde43c4cf6de248ee5ef3bedecd932ce71ce"
+    },
+    {
+      "id": "dec06-uagc-bus402-course-order",
+      "kind": "university",
+      "url": "https://uagcmedia.static.arizona.edu/Catalog/2026-2027_UAGC_Academic_Catalog.pdf#pages=83-85,107-108,132-133,141-142,215&columns=2",
+      "title": "UAGC 2026–2027 Academic Catalog: BA Business Administration required course order",
+      "checkedOn": "2026-12-01",
+      "quote": "This course must be taken last in the program.",
+      "capture": "content/source-captures/95bd9f0f1e5aeb96.txt",
+      "sha256": "95bd9f0f1e5aeb961e7ffd3703eac25c85a3f1a5ed1cbcf26670aaf56d42ed9f"
+    },
+    {
+      "id": "dec06-walden-course-business-capstone",
+      "kind": "university",
+      "url": "https://academics.waldenu.edu/catalog/interdisciplinary-undergraduate-studies/business-administration",
+      "title": "Walden University Catalog: course-based Business Administration capstone",
+      "checkedOn": "2026-12-06",
+      "quote": "BUSI 4925 - Seminar in Reflective and Applied Learning (5 credits)",
+      "capture": "content/source-captures/walden-course-bsba/49437ff44fbae841.txt",
+      "sha256": "49437ff44fbae8414a494f303555feeced406e6d1fefb8433b380b394b4b4bc6"
+    },
+    {
+      "id": "dec06-walden-bscj-tempo-assessment",
+      "kind": "university",
+      "url": "https://academics.waldenu.edu/ld.php?content_id=84025776#pages=1256-1263",
+      "title": "Walden 2025–2026 Academic Catalog: Tempo Learning Criminal Justice",
+      "checkedOn": "2026-12-01",
+      "quote": "A student must successfully achieve or master all competency assessments to graduate from the program.",
+      "capture": "content/source-captures/54d571878757106b.txt",
+      "sha256": "54d571878757106ba47077878cdf449456dcf00c6114b37607bab748aa14d387"
+    },
+    {
+      "id": "dec06-walden-bsecs-tempo-assessment",
+      "kind": "university",
+      "url": "https://academics.waldenu.edu/ld.php?content_id=84025776#pages=175-183",
+      "title": "Walden 2025–2026 Academic Catalog: Tempo Learning Early Childhood Studies",
+      "checkedOn": "2026-12-01",
+      "quote": "A student must successfully achieve or master all competency assessments to graduate from the program.",
+      "capture": "content/source-captures/9bacba4bfa22f815.txt",
+      "sha256": "9bacba4bfa22f815e5d793698b1184c9b8812ff2d8cfdef6aae17990c8b6f074"
+    },
+    {
+      "id": "dec06-walden-bsph-tempo-assessment",
+      "kind": "university",
+      "url": "https://academics.waldenu.edu/ld.php?content_id=84025776#pages=1323-1338",
+      "title": "Walden 2025–2026 Academic Catalog: Tempo Learning Public Health",
+      "checkedOn": "2026-12-02",
+      "quote": "A student must successfully achieve or master all competency assessments to graduate from the program.",
+      "capture": "content/source-captures/95b0b70899a5593e.txt",
+      "sha256": "95b0b70899a5593e841fb47a8a2218f96d54a2055876ccc41d36fbc141ccb5e4"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "dec06-excelsior-undergraduate-requirements",
+      "catalogYear": "November 2026",
+      "modality": "online",
+      "modelIds": [
+        "curriculum-excelsior-bs-business-no-concentration",
+        "curriculum-excelsior-bs-psychology",
+        "curriculum-excelsior-bs-liberal-arts-no-concentration",
+        "curriculum-excelsior-bs-criminal-justice-no-concentration"
+      ],
+      "programBindings": [
+        {
+          "modelId": "curriculum-excelsior-bs-business-no-concentration",
+          "degreeUrl": "https://www.excelsior.edu/program/bachelor-of-science-in-business/"
+        },
+        {
+          "modelId": "curriculum-excelsior-bs-psychology",
+          "degreeUrl": "https://www.excelsior.edu/program/online-bs-in-psychology-degree/"
+        },
+        {
+          "modelId": "curriculum-excelsior-bs-liberal-arts-no-concentration",
+          "degreeUrl": "https://www.excelsior.edu/program/bachelor-of-science-online-liberal-arts-degree/"
+        },
+        {
+          "modelId": "curriculum-excelsior-bs-criminal-justice-no-concentration",
+          "degreeUrl": "https://www.excelsior.edu/program/bachelor-of-science-in-criminal-justice/"
+        }
+      ],
+      "facts": [
+        {
+          "id": "excelsior-cornerstone-enrollment",
+          "kind": "attendance",
+          "scope": "course",
+          "label": "Take Cornerstone in your first term",
+          "detail": "Take IND 101 Cornerstone A: Foundations in your first term of credit-bearing study at Excelsior.",
+          "courseCodes": [
+            "IND 101"
+          ],
+          "sourceIds": [
+            "dec06-excelsior-cornerstone-first-term"
+          ],
+          "prominent": false
+        }
+      ]
+    },
+    {
+      "id": "dec06-uagc-business-requirements",
+      "catalogYear": "2026-2027",
+      "modality": "online",
+      "modelIds": [
+        "curriculum-uagc-ba-business-administration"
+      ],
+      "programBindings": [
+        {
+          "modelId": "curriculum-uagc-ba-business-administration",
+          "degreeUrl": "https://uagcmedia.static.arizona.edu/Catalog/2026-2027_UAGC_Academic_Catalog.pdf#pages=83-85,107-108,132-133,141-142,215&columns=2"
+        }
+      ],
+      "facts": [
+        {
+          "id": "uagc-business-capstone-course-order",
+          "kind": "assessment",
+          "scope": "course",
+          "label": "Take BUS 402 as your final course",
+          "detail": "Complete BUS 402 Strategic Management and Business Policy last. UAGC requires the capstone to be taken at the university.",
+          "courseCodes": [
+            "BUS 402"
+          ],
+          "sourceIds": [
+            "dec06-uagc-bus402-course-order"
+          ],
+          "prominent": false
+        }
+      ]
+    },
+    {
+      "id": "dec06-walden-course-business-requirements",
+      "catalogYear": "2025-2026",
+      "modality": "online",
+      "modelIds": [
+        "curriculum-walden-university-bs-business-administration"
+      ],
+      "programBindings": [
+        {
+          "modelId": "curriculum-walden-university-bs-business-administration",
+          "degreeUrl": "https://academics.waldenu.edu/catalog/interdisciplinary-undergraduate-studies/business-administration"
+        }
+      ],
+      "facts": [
+        {
+          "id": "walden-course-business-capstone",
+          "kind": "assessment",
+          "scope": "course",
+          "label": "Complete the five-credit business capstone",
+          "detail": "The course-based degree requires BUSI 4925, Seminar in Reflective and Applied Learning, for five Walden quarter credits.",
+          "courseCodes": [
+            "BUSI 4925"
+          ],
+          "sourceIds": [
+            "dec06-walden-course-business-capstone"
+          ],
+          "prominent": false
+        }
+      ]
+    },
+    {
+      "id": "dec06-walden-bscj-tempo-requirements",
+      "catalogYear": "2025-2026",
+      "modality": "online",
+      "modelIds": [
+        "curriculum-walden-university-bs-criminal-justice-tempo"
+      ],
+      "programBindings": [
+        {
+          "modelId": "curriculum-walden-university-bs-criminal-justice-tempo",
+          "degreeUrl": "https://academics.waldenu.edu/ld.php?content_id=84025776#pages=1256-1263"
+        }
+      ],
+      "facts": [
+        {
+          "id": "walden-bscj-tempo-assessments",
+          "kind": "assessment",
+          "scope": "program",
+          "label": "Pass every competency assessment",
+          "detail": "Walden requires you to achieve or master all competency assessments to graduate from this Tempo Learning program.",
+          "sourceIds": [
+            "dec06-walden-bscj-tempo-assessment"
+          ],
+          "prominent": false
+        }
+      ]
+    },
+    {
+      "id": "dec06-walden-bsecs-tempo-requirements",
+      "catalogYear": "2025-2026",
+      "modality": "online",
+      "modelIds": [
+        "curriculum-walden-university-bs-early-childhood-studies-tempo"
+      ],
+      "programBindings": [
+        {
+          "modelId": "curriculum-walden-university-bs-early-childhood-studies-tempo",
+          "degreeUrl": "https://academics.waldenu.edu/ld.php?content_id=84025776#pages=175-183"
+        }
+      ],
+      "facts": [
+        {
+          "id": "walden-bsecs-tempo-assessments",
+          "kind": "assessment",
+          "scope": "program",
+          "label": "Pass every competency assessment",
+          "detail": "Walden requires you to achieve or master all competency assessments to graduate from this Tempo Learning program.",
+          "sourceIds": [
+            "dec06-walden-bsecs-tempo-assessment"
+          ],
+          "prominent": false
+        }
+      ]
+    },
+    {
+      "id": "dec06-walden-bsph-tempo-requirements",
+      "catalogYear": "2025-2026",
+      "modality": "online",
+      "modelIds": [
+        "curriculum-walden-university-bs-public-health-tempo"
+      ],
+      "programBindings": [
+        {
+          "modelId": "curriculum-walden-university-bs-public-health-tempo",
+          "degreeUrl": "https://academics.waldenu.edu/ld.php?content_id=84025776#pages=1323-1338"
+        }
+      ],
+      "facts": [
+        {
+          "id": "walden-bsph-tempo-assessments",
+          "kind": "assessment",
+          "scope": "program",
+          "label": "Pass every competency assessment",
+          "detail": "Walden requires you to achieve or master all competency assessments to graduate from this Tempo Learning program.",
+          "sourceIds": [
+            "dec06-walden-bsph-tempo-assessment"
+          ],
+          "prominent": false
+        }
+      ]
+    }
+  ]
+}

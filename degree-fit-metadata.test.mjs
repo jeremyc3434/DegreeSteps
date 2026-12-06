@@ -11,6 +11,7 @@ const Catalog=require('./dist/program-catalog.js'),Planner=require('./dist/plann
 const read=path=>JSON.parse(readFileSync(new URL(path,import.meta.url),'utf8'));
 const registry=read('dist/data/curriculum-registry.json'),publication=read('dist/data/publication-index.json'),quality=read('dist/data/pathway-quality-report.json');
 const rates=read('dist/data/plan-estimate-rates.json'),reviews=read('content/discovery/program-fit-reviews.json'),baselines=read('dist/data/baseline-index.json');
+const growth=new Set(read('test-support/fixtures/degree-expansion/dec06-reviewed-growth.json').programs.map(program=>program.modelId));
 const catalog=Catalog.attachRegistry(Catalog.merge(read('dist/data/pathways.json'),read('dist/data/program-catalog.json')),registry);
 const edition=value=>String(value||'').replace(/[–—]/g,'-').trim();
 const packs=new Map(),fixtures=new Map();
@@ -73,6 +74,17 @@ test('all currently published degree editions receive independent, source-bound 
       assert.equal(fit.learningReviewId,undefined);assert.equal(fit.sources.learning.url,model.paceSourceUrl);assert.deepEqual(fit.sources.learning.sourceIds,model.pacePolicy.sourceIds);
       assert.equal(fit.sources.learning.checkedOn,model.graduateCBEReview.checkedOn);
       for(const id of fit.sources.learning.sourceIds){const source=model.sources.find(source=>source.id===id);assert(source&&source.capture&&source.sha256);const body=readFileSync(new URL(source.capture,import.meta.url));assert.equal(createHash('sha256').update(body).digest('hex'),source.sha256);}
+    }else if(growth.has(model.id)){
+      assert.equal(model.paceModel,'course-term',model.id);
+      assert.equal(fit.selfPaced,false,model.id);
+      assert.equal(fit.competencyBased,null,model.id);
+      const label=model.pacePolicy?.scheduleBasis==='fixed-course-dates'?'Courses follow a fixed schedule':'Courses follow a term schedule';
+      assert.equal(fit.paceLabel,label,model.id);
+      assert.equal(fit.sources.learning.url,new URL(model.paceSourceUrl).href,model.id);
+      assert.match(fit.sources.learning.checkedOn,/^20\d\d-\d\d-\d\d$/,model.id);
+      const evidence=fit.sources.learning.sourceIds.map(id=>model.sources.find(source=>source.id===id));
+      assert(evidence.length&&evidence.every(source=>source?.kind==='university'&&source.capture),model.id);
+      assert(evidence.some(source=>new URL(source.url).href===fit.sources.learning.url),model.id);
     }else{
       assert(['Liberty University','Thomas Edison State University','American Public University'].includes(model.school),model.id+' has an independently reviewed course schedule');assert.equal(fit.selfPaced,model.school==='American Public University'?null:false);
       assert.equal(fit.competencyBased,null,'A professor deadline is not evidence for or against CBE assessment');

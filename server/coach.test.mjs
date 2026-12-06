@@ -11,6 +11,7 @@ const fixture=name=>JSON.parse(readFileSync(new URL('../test-support/fixtures/co
 const data={library:fixture('plan-library-index'),index:fixture('coach-index'),knowledge:fixture('coach-knowledge')};
 const KEY='test-coach-credential-not-real-0001';
 const C=coachInternals();
+const confirmationPlan='apus-bachelor-of-arts-in-psychology';
 
 class LocalD1{
   constructor(){this.sqlite=new DatabaseSync(':memory:');for(const entry of journal.entries)this.sqlite.exec(readFileSync(new URL('../drizzle/'+entry.tag+'.sql',import.meta.url),'utf8'));}
@@ -75,18 +76,18 @@ test('request shape: stable tools and system first with one cache breakpoint, ad
 
 test('tool loop runs real tools on researched data and passes every block back unchanged',async t=>{
   const env=environment(t,{COACH_FETCH:scripted(
-    message([{type:'thinking',thinking:'',signature:'sig-a'},toolUse('get_plan',{plan_id:'excelsior-bs-psychology'})],'tool_use'),
-    message([text('Excelsior’s B.S. in Psychology needs school confirmation. Ask the school: what is the most ACE- or NCCRS-recommended credit you accept toward this degree?\nNext step: Open /portal.html?usePlan=excelsior-bs-psychology')]))});
-  const response=await ask(env,{question:'Tell me about Excelsior psychology'});assert.equal(response.status,200);
+    message([{type:'thinking',thinking:'',signature:'sig-a'},toolUse('get_plan',{plan_id:confirmationPlan})],'tool_use'),
+    message([text('APUS Psychology needs school confirmation. Ask the school to confirm the proposed course matches.\nNext step: Open /portal.html?usePlan='+confirmationPlan)]))});
+  const response=await ask(env,{question:'Tell me about APUS psychology'});assert.equal(response.status,200);
   const body=await response.json();assert.match(body.answer,/needs school confirmation/);assert.equal(body.status,'answered');assert.match(body.sig,/^[a-f0-9]{64}$/);
   const second=env.COACH_FETCH.calls[1].body;
   assert.deepEqual(second.messages[1].content[0],{type:'thinking',thinking:'',signature:'sig-a'});
   const result=JSON.parse(second.messages[2].content[0].content);
   assert.equal(second.messages[2].content[0].tool_use_id,'toolu_1');
   assert.equal(result.plan.status,'Needs school confirmation');
-  assert.deepEqual(result.plan.open_questions,data.library.plans['excelsior-bs-psychology'].questions);
+  assert.deepEqual(result.plan.open_questions,data.library.plans[confirmationPlan].questions);
   const [row]=env.DB.rows('coach_questions');
-  assert.deepEqual(JSON.parse(row.plan_ids_json),['excelsior-bs-psychology']);assert.equal(row.ask_school,1);assert.equal(row.status,'answered');
+  assert.deepEqual(JSON.parse(row.plan_ids_json),[confirmationPlan]);assert.equal(row.ask_school,1);assert.equal(row.status,'answered');
   assert.equal(JSON.parse(row.tools_json)[0].name,'get_plan');assert(JSON.parse(row.topics_json).includes('psychology'));
   assert.equal(row.input_tokens,2000);assert.equal(row.cache_read_tokens,4000);assert.equal(row.model,'claude-haiku-5-5');
   assert.equal(row.cost_micro_usd,C.costMicros('claude-haiku-5-5',{input_tokens:2000,output_tokens:200,cache_read_input_tokens:4000}));
@@ -94,11 +95,13 @@ test('tool loop runs real tools on researched data and passes every block back u
 
 test('tools: built from the plan library, with tiers, verbatim questions, cost labels and links',()=>{
   const excelsior=C.runTool('get_plan',{plan_id:'excelsior-bs-psychology'},data).plan;
-  assert.equal(excelsior.status,'Needs school confirmation');assert.equal(excelsior.open_questions.length,2);
-  assert.equal(excelsior.open_questions[0],'Ask the school: what is the most ACE- or NCCRS-recommended credit you accept toward this degree?');
+  assert.equal(excelsior.status,'Reviewed plan');assert.deepEqual(excelsior.open_questions,[]);
   assert.equal(excelsior.cost,'Known charges so far $25,133–$25,670 (not a total; StraighterLine prices are not included yet)');
   assert.deepEqual(excelsior.starting_route,{outside_credits:78,university_credits:42,total:120,unit:'semester credits'});
-  assert.deepEqual(excelsior.links,{open_in_planner:'/portal.html?usePlan=excelsior-bs-psychology'});
+  assert.deepEqual(excelsior.links,{plan_page:'/degree-plans/excelsior-bs-psychology/',open_in_planner:'/portal.html?usePlan=excelsior-bs-psychology'});
+  const confirmation=C.runTool('get_plan',{plan_id:confirmationPlan},data).plan;
+  assert.equal(confirmation.status,'Needs school confirmation');
+  assert.deepEqual(confirmation.open_questions,data.library.plans[confirmationPlan].questions);
   const wgu=C.runTool('get_plan',{plan_id:'wgu-catalog-ecceaa488637ac83'},data).plan;
   assert.equal(wgu.status,'Reviewed plan');assert.equal(wgu.cost,'Planning estimate $9,169–$18,036 (tuition, listed fees and outside courses, before financial aid)');
   assert.equal(wgu.links.plan_page,'/degree-plans/wgu-business-management/');assert.equal(wgu.starting_route.unit,'competency units');assert.deepEqual(wgu.open_questions,[]);
@@ -106,14 +109,14 @@ test('tools: built from the plan library, with tiers, verbatim questions, cost l
   assert.match(C.runTool('get_plan',{plan_id:'gcu-bsba-campus'},data).error,/No researched DegreeSteps plan/);
   assert.equal(C.runTool('search_plans',{school:'GCU'},data).matching_plans,0);
   const cheapest=C.runTool('search_plans',{subject:'psychology',level:'bachelor',format:'online',sort:'estimate'},data);
-  assert.deepEqual(cheapest.plans.map(plan=>plan.plan_id),['liberty-catalog-fa62c08cdfa0c990-online','excelsior-bs-psychology','tesu-ba-psychology']);
-  assert.equal(cheapest.plans[2].cost,'Cost needs confirmation');
+  assert.deepEqual(cheapest.plans.map(plan=>plan.plan_id),['liberty-catalog-fa62c08cdfa0c990-online',confirmationPlan,'excelsior-bs-psychology','tesu-ba-psychology']);
+  assert.equal(cheapest.plans[3].cost,'Cost needs confirmation');
   const reviewed=C.runTool('search_plans',{subject:'psych',reviewed_only:true},data);assert(reviewed.plans.every(plan=>plan.status==='Reviewed plan'));
   assert.deepEqual(C.runTool('search_plans',{school:'wgu'},data).plans.map(plan=>plan.school),['Western Governors University','Western Governors University']);
   const none=C.runTool('search_plans',{subject:'nursing'},data);assert.equal(none.matching_plans,0);assert.match(none.note,/not in DegreeSteps' data/);
   const credit=C.runTool('find_course_credit',{provider:'sophia',course:'Intro to Psychology'},data);
   assert.equal(credit.found,true);assert.equal(credit.courses[0].code,'SOPH-0048');assert.equal(credit.courses[0].transfer_page,'/transfer/sophia/soph-0048-introduction-to-psychology/');
-  assert(credit.courses[0].listed_in.some(item=>item.plan_id==='excelsior-bs-psychology'&&item.status==='Needs school confirmation'));
+  assert(credit.courses[0].listed_in.some(item=>item.plan_id==='excelsior-bs-psychology'&&item.status==='Reviewed plan'));
   assert(credit.courses[0].listed_in.every(item=>item.plan_link.startsWith('/')));
   assert.equal(C.runTool('find_course_credit',{course:'SOPH-0005'},data).courses[0].title,'Introduction to Statistics');
   const missing=C.runTool('find_course_credit',{provider:'Sophia',course:'Underwater basket weaving'},data);assert.equal(missing.found,false);assert.match(missing.note,/ask the school/);
@@ -123,7 +126,7 @@ test('tools: built from the plan library, with tiers, verbatim questions, cost l
 });
 
 test('a held (not buildable) confirmation plan is never listed, summarized or offered, and a buildable one still is',()=>{
-  const id='excelsior-bs-psychology',held='held-confirmation-plan';
+  const id=confirmationPlan,held='held-confirmation-plan';
   const withHeld={...data,library:{...data.library,plans:{...data.library.plans,[held]:{...data.library.plans[id],buildable:false,blockers:['unresolved-research']}}},index:{...data.index,plans:{...data.index.plans,[held]:data.index.plans[id]}}};
   assert.equal(C.runTool('get_plan',{plan_id:id},withHeld).plan.status,'Needs school confirmation');
   assert.match(C.runTool('get_plan',{plan_id:held},withHeld).error,/No researched DegreeSteps plan/);

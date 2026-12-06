@@ -31,7 +31,7 @@ test('BSDA curriculum and every receiving agreement belong to exact active progr
 });
 
 test('new Data Analytics plan is complete, deduplicated, within program-specific CU rules and publication-ready',async()=>{
-  const kit=await loadKit('content/pathway-kits/wgu'),verified=await verifyKit(kit,{asOf:'2026-12-05'});assert.deepEqual(verified.errors,[]);
+  const kit=await loadKit('content/pathway-kits/wgu'),verified=await verifyKit(kit,{asOf:'2026-12-06'});assert.deepEqual(verified.errors,[]);
   const {doc,documents}=compileKit(kit);await runGuards(kit,doc);
   const source=doc.models.find(model=>model.id==='curriculum-wgu-bs-data-analytics-reviewed');assert(source);
   const review=await read(REVIEW_PATH);assert.equal(source.catalog,'202309');assert.equal(source.totalCredits,review.totalCredits);assert.equal(source.requirements.length,review.requirements);

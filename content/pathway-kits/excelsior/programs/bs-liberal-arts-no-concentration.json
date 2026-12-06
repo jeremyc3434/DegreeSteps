@@ -49,6 +49,30 @@
     }
   ],
   "modelFields": {
+    "paceSourceUrl": "https://www.excelsior.edu/wp-content/uploads/2026/11/Excelsior_University_Academic_Catalog_November_2026.pdf",
+    "paceSourceIds": [
+      "excelsior-catalog-2026-11"
+    ],
+    "paceCheckedOn": "2026-11-20",
+    "pacePolicy": {
+      "status": "reviewed-schedule",
+      "selfPaced": false,
+      "scheduleBasis": "academic-terms",
+      "sourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "quotes": [
+        {
+          "sourceId": "excelsior-catalog-2026-11",
+          "text": "Spring 2026 Trimester\nSPRING 15-WEEK TERM"
+        },
+        {
+          "sourceId": "excelsior-catalog-2026-11",
+          "text": "SPRING I 8-WEEK TERM"
+        }
+      ],
+      "checkedOn": "2026-11-20"
+    },
     "catalogYear": "November 2026",
     "catalogIdentity": {
       "kind": "reviewed-current-catalog",
@@ -335,7 +359,72 @@
         "checkedOn": "2026-12-01",
         "message": "Excelsior’s transfer-credit sources policy accepts ACE- and NCCRS-recommended credit and lists limits on it only for nursing and technology programs. No separate limit is published for this degree, so the plan applies the program’s overall limit of 113 transfer credits."
       }
-    ]
+    ],
+    "reviewedBaselineChoices": {
+      "version": 1,
+      "reviewId": "excelsior-bs-liberal-arts-no-concentration-reviewed-baseline-2026-12-06",
+      "preferForPublication": true,
+      "modelId": "curriculum-excelsior-bs-liberal-arts-no-concentration",
+      "format": "Online",
+      "creditSystem": "semester",
+      "totalCredits": 120,
+      "catalogYear": "November 2026",
+      "checkedOn": "2026-12-06",
+      "sourceIds": [
+        "excelsior-catalog-2026-11",
+        "excelsior-transfer-guide-bs-liberal-arts",
+        "excelsior-course-bio111",
+        "excelsior-course-bio115l",
+        "excelsior-course-his335",
+        "excelsior-course-his350",
+        "excelsior-course-pol351",
+        "excelsior-course-bus300"
+      ],
+      "optionSelections": {
+        "inl-102": "university-inl-102",
+        "ind-101": "university-ind-101",
+        "eng-101a": "sophia-soph-0015-eng-101a",
+        "eng-102a": "sophia-soph-0030-eng-102a",
+        "ind-203": "straighterline-oosl-0041-ind-203",
+        "comm-125": "sophia-soph-0024-comm-125",
+        "psy-101": "sophia-soph-0048-psy-101",
+        "his-102": "sophia-soph-0025-his-102",
+        "ns-110": "sophia-soph-0056-ns-110",
+        "bio-110": "sophia-soph-0063-bio-110",
+        "mat-101": "sophia-soph-0069-mat-101",
+        "hum-306": "university-hum-306",
+        "hum-307": "university-hum-307",
+        "comm-423": "university-comm-423",
+        "la-498": "university-la-498",
+        "arts-sciences-electives-1": "sophia-soph-0006-arts-sciences-electives",
+        "arts-sciences-electives-2": "sophia-soph-0011-arts-sciences-electives",
+        "arts-sciences-electives-3": "sophia-soph-0012-arts-sciences-electives",
+        "arts-sciences-electives-4": "sophia-soph-0022-arts-sciences-electives",
+        "arts-sciences-electives-5": "sophia-soph-0051-arts-sciences-electives",
+        "arts-sciences-electives-6": "sophia-soph-0076-arts-sciences-electives",
+        "electives-1": "sophia-soph-0005-electives",
+        "electives-2": "sophia-soph-0010-electives",
+        "electives-3": "study-com-sdcm-0151-electives",
+        "electives-4": "sophia-soph-0023-electives",
+        "electives-5": "sophia-soph-0054-electives",
+        "electives-6": "sophia-soph-0078-electives",
+        "electives-7": "sophia-soph-0079-electives",
+        "electives-8": "sophia-soph-0083-electives",
+        "electives-9": "study-com-sdcm-0025-electives",
+        "electives-10": "study-com-sdcm-0026-electives",
+        "electives-11": "study-com-sdcm-0115-electives",
+        "electives-12": "study-com-sdcm-0168-electives",
+        "electives-13": "study-com-sdcm-0187-electives",
+        "electives-remainder-1": "university-bio-111",
+        "electives-remainder-2": "university-bio-115l",
+        "upper-level-electives-1": "study-com-sdcm-0050-upper-level-electives",
+        "upper-level-electives-2": "university-his-335",
+        "upper-level-electives-3": "university-his-350",
+        "upper-level-electives-4": "university-pol-351",
+        "upper-level-electives-5": "university-bus-300",
+        "upper-level-electives-6": "study-com-sdcm-0086-upper-level-electives"
+      }
+    }
   },
   "requirements": [
     {

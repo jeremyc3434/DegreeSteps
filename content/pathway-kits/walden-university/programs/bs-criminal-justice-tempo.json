@@ -347,7 +347,8 @@
       "Walden’s handbook lists HMNT 1001, HMNT 1002, CRJS 4150 and CRJS 4925 as courses with no transfer credit. None of them is in this Tempo ledger; the Tempo capstone CRJS 4160 has no outside option in this plan.",
       "General-education category credit from Sophia is applied only to general-education requirements here, not reused as elective credit.",
       "Virginia residents must complete at least 55 credits through Walden (not modeled).",
-      "Cost is an estimate: $2,900 per 3-month subscription period plus the $185 program fee each period, times the number of periods you enter. Rates rise to $3,000 and $190 on or after March 1, 2027. Books and aid are not included."
+      "Cost is an estimate: $2,900 per 3-month subscription period plus the $185 program fee each period, times the number of periods you enter. Rates rise to $3,000 and $190 on or after March 1, 2027. Books and aid are not included.",
+      "The reviewed Tempo schedule uses distinct Walden courses and assumes zero incoming credit. Sophia options remain available for an individual review with your Tempo academic coach."
     ],
     "unresolved": [],
     "policyReview": [
@@ -1234,7 +1235,8 @@
       "allocationOf": "electives-upper",
       "sourceIds": [
         "walden-catalog-2025-26-feb-2026-tempo-bscj",
-        "walden-catalog-web-tempo-general-education"
+        "walden-catalog-web-tempo-general-education",
+        "walden-tempo-native-stat-3001-2026-12-06"
       ],
       "quotes": [
         {
@@ -1260,9 +1262,23 @@
         {
           "sourceId": "walden-catalog-web-tempo-general-education",
           "text": "BUSI 3005 - Critical Thinking (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "STAT 3001 - Statistical Methods and Applications (5 credits)"
         }
       ],
       "institutionOptions": [
+        {
+          "code": "STAT 3001",
+          "title": "Statistical Methods and Applications",
+          "credits": 5,
+          "upper": true,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education",
+            "walden-tempo-native-stat-3001-2026-12-06"
+          ]
+        },
         {
           "code": "COMM 3002",
           "title": "Persuasion and Negotiation",
@@ -1378,7 +1394,8 @@
       "allocationOf": "electives",
       "sourceIds": [
         "walden-catalog-2025-26-feb-2026-tempo-bscj",
-        "walden-catalog-web-tempo-general-education"
+        "walden-catalog-web-tempo-general-education",
+        "walden-tempo-native-soci-4080c-2026-12-06"
       ],
       "quotes": [
         {
@@ -1396,9 +1413,23 @@
         {
           "sourceId": "walden-catalog-web-tempo-general-education",
           "text": "PHIL 1001S - Introduction to Philosophy (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "SOCI 4080C - Social Movements: Opportunities to Create Positive Social Change (5 credits)"
         }
       ],
       "institutionOptions": [
+        {
+          "code": "SOCI 4080C",
+          "title": "Social Movements: Opportunities to Create Positive Social Change",
+          "credits": 5,
+          "upper": true,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education",
+            "walden-tempo-native-soci-4080c-2026-12-06"
+          ]
+        },
         {
           "code": "PHIL 1001S",
           "title": "Introduction to Philosophy",
@@ -1516,7 +1547,8 @@
       "allocationOf": "electives",
       "sourceIds": [
         "walden-catalog-2025-26-feb-2026-tempo-bscj",
-        "walden-catalog-web-tempo-general-education"
+        "walden-catalog-web-tempo-general-education",
+        "walden-tempo-native-biol-3020-2026-12-06"
       ],
       "quotes": [
         {
@@ -1534,9 +1566,23 @@
         {
           "sourceId": "walden-catalog-web-tempo-general-education",
           "text": "BIOL 1001 - Introduction to Biology (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "BIOL 3020 - Essentials of Human Anatomy and Physiology (5 credits)"
         }
       ],
       "institutionOptions": [
+        {
+          "code": "BIOL 3020",
+          "title": "Essentials of Human Anatomy and Physiology",
+          "credits": 5,
+          "upper": true,
+          "sourceIds": [
+            "walden-catalog-web-tempo-general-education",
+            "walden-tempo-native-biol-3020-2026-12-06"
+          ]
+        },
         {
           "code": "BIOL 1001",
           "title": "Introduction to Biology",
@@ -1562,7 +1608,8 @@
       "allocationOf": "electives",
       "sourceIds": [
         "walden-catalog-2025-26-feb-2026-tempo-bscj",
-        "walden-catalog-web-tempo-general-education"
+        "walden-catalog-web-tempo-general-education",
+        "walden-tempo-native-busi-3002-2026-12-06"
       ],
       "quotes": [
         {
@@ -1580,20 +1627,33 @@
         {
           "sourceId": "walden-catalog-web-tempo-general-education",
           "text": "POLI 1001 - American Government (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "BUSI 3002 - Ethical Leadership (5 credits)"
+        },
+        {
+          "sourceId": "walden-tempo-native-busi-3002-2026-12-06",
+          "text": "BUSI 1001 or BUSI 1002"
         }
       ],
       "institutionOptions": [
         {
-          "code": "POLI 1001",
-          "title": "American Government",
+          "code": "BUSI 3002",
+          "title": "Ethical Leadership",
           "credits": 5,
-          "upper": false,
+          "upper": true,
           "sourceIds": [
-            "walden-catalog-web-tempo-general-education"
+            "walden-catalog-web-tempo-general-education",
+            "walden-tempo-native-busi-3002-2026-12-06"
           ]
         }
       ],
-      "notes": "The remaining 55 elective credits may be at any level. Outside options here are only Sophia courses Walden’s list equates to a named Walden course; general-education category credit is not reused as elective credit in this plan."
+      "notes": "The remaining 55 elective credits may be at any level. Outside options here are only Sophia courses Walden’s list equates to a named Walden course; general-education category credit is not reused as elective credit in this plan.",
+      "prerequisites": [
+        "electives-9"
+      ],
+      "prerequisiteNotes": "Complete BUSI 1002 before BUSI 3002."
     },
     {
       "id": "electives-6",
@@ -1654,7 +1714,8 @@
       "allocationOf": "electives",
       "sourceIds": [
         "walden-catalog-2025-26-feb-2026-tempo-bscj",
-        "walden-catalog-web-tempo-general-education"
+        "walden-catalog-web-tempo-general-education",
+        "walden-tempo-native-busi-3003-2026-12-06"
       ],
       "quotes": [
         {
@@ -1672,20 +1733,33 @@
         {
           "sourceId": "walden-catalog-web-tempo-general-education",
           "text": "COMM 1008 - Communicating Within and Across Cultures (5 credits)"
+        },
+        {
+          "sourceId": "walden-catalog-web-tempo-general-education",
+          "text": "BUSI 3003 - Dynamics of Change (5 credits)"
+        },
+        {
+          "sourceId": "walden-tempo-native-busi-3003-2026-12-06",
+          "text": "BUSI 1002"
         }
       ],
       "institutionOptions": [
         {
-          "code": "COMM 1008",
-          "title": "Communicating Within and Across Cultures",
+          "code": "BUSI 3003",
+          "title": "Dynamics of Change",
           "credits": 5,
-          "upper": false,
+          "upper": true,
           "sourceIds": [
-            "walden-catalog-web-tempo-general-education"
+            "walden-catalog-web-tempo-general-education",
+            "walden-tempo-native-busi-3003-2026-12-06"
           ]
         }
       ],
-      "notes": "The remaining 55 elective credits may be at any level. Outside options here are only Sophia courses Walden’s list equates to a named Walden course; general-education category credit is not reused as elective credit in this plan."
+      "notes": "The remaining 55 elective credits may be at any level. Outside options here are only Sophia courses Walden’s list equates to a named Walden course; general-education category credit is not reused as elective credit in this plan.",
+      "prerequisites": [
+        "electives-9"
+      ],
+      "prerequisiteNotes": "Complete BUSI 1002 before BUSI 3003."
     },
     {
       "id": "electives-8",

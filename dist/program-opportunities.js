@@ -75,7 +75,8 @@
   function paceText(program) {
     if (!program) return 'Pace needs confirmation';
     const pace = learningFacts(program);
-    if (pace.selfPaced === false) return 'Courses follow a term schedule';
+    if (pace.selfPaced === false) return program.pacePolicy?.scheduleBasis === 'fixed-course-dates'
+      ? 'Courses follow a fixed schedule' : 'Courses follow a term schedule';
     const p = program.pricing || program.effectivePricing;
     if (pace.selfPaced === true && program.paceModel === 'competency-subscription') {const period=p&&['subscription','per-term','per-semester','banded-term'].includes(p.model)&&p.period?String(p.period).replace(/^per\s+/i,'').replace(/^(\d+)\s+(weeks?|months?)$/,(_,n,unit)=>n+'-'+unit.replace(/s$/,'')):'';return period?'Self-paced · '+period+' terms':'Self-paced';}
     if (pace.selfPaced === true) {

@@ -183,12 +183,15 @@ await cp(resolve(root,'drizzle'),resolve(output,'drizzle'),{recursive:true});
 // embedding the entire public website in every Worker module.
 const cloudflareOutput=resolve(root,'outputs/cloudflare');
 await rm(cloudflareOutput,{recursive:true,force:true});await mkdir(cloudflareOutput,{recursive:true});
-// Encode each route as a tuple so the native source does not repeat property
-// names or the external flag for every public asset. Restore the same lookup
-// objects once at module initialization for the shared request handler.
-const nativeAssets=Object.entries(assets).map(([path,{type,etag}])=>[path,type,etag]);
-const nativeManifest='const assets=Object.fromEntries('+JSON.stringify(nativeAssets)+
-  '.map(([path,type,etag])=>[path,{type,etag,external:true}]));\n';
+// Store each public asset's MIME type as an index into a shared table. This
+// keeps additional plan pages from repeating the same MIME strings in the
+// Worker bundle. The shared request handler receives the same lookup objects.
+const assetTypes=[...new Set(Object.values(assets).map(asset=>asset.type))];
+const assetTypeIds=new Map(assetTypes.map((type,id)=>[type,id]));
+const nativeAssets=Object.entries(assets).map(([path,{type,etag}])=>[path,assetTypeIds.get(type),etag]);
+const nativeManifest='const assetTypes='+JSON.stringify(assetTypes)+';\n'+
+  'const assets=Object.fromEntries('+JSON.stringify(nativeAssets)+
+  '.map(([path,typeId,etag])=>[path,{type:assetTypes[typeId],etag,external:true}]));\n';
 const nativeSource=core+nativeOwnerLoader+nativeLearningLoader+nativeStarterLoader+nativeManifest+handler;
 await mkdir(resolve(cloudflareOutput,'runtime'),{recursive:true});
 await writeFile(resolve(cloudflareOutput,'runtime/worker.mjs'),nativeSource);

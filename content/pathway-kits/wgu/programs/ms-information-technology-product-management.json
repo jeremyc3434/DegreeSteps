@@ -1,0 +1,595 @@
+{
+  "kind": "pathway-kit-program",
+  "version": 1,
+  "slug": "ms-information-technology-product-management",
+  "modelId": "curriculum-wgu-ms-information-technology-product-management-reviewed",
+  "routeIds": [
+    "wgu-ms-information-technology-product-management-reviewed"
+  ],
+  "title": "Master of Science, Information Technology Product Management",
+  "level": "master",
+  "catalog": "202604",
+  "totalCredits": 30,
+  "review": {
+    "status": "reviewed",
+    "reviewer": "DegreeSteps exact WGU institutional-catalog and online graduate program review",
+    "reviewedOn": "2026-12-06"
+  },
+  "sources": [
+    {
+      "id": "wgu-msitpm-catalog-20261206",
+      "title": "WGU December 2026 exact MSITPM course ledger",
+      "url": "https://www.wgu.edu/content/dam/wgu-65-assets/western-governors/documents/institutional-catalog/2026/catalog-december-2026.pdf#pages=171",
+      "kind": "university",
+      "roles": [
+        "curriculum"
+      ],
+      "checked": "2026-12-06",
+      "capture": "content/source-captures/7b142658ea9a6649.txt",
+      "sha256": "7b142658ea9a664930b6b3c89c07b4097841bfdff97a670a77ad7bfa27771d72",
+      "sourceContentHash": "sha256:7b142658ea9a664930b6b3c89c07b4097841bfdff97a670a77ad7bfa27771d72",
+      "originalRetrievedAt": "2026-12-06T21:08:43.859Z",
+      "documentSha256": "c11c97119961c81aa4a29c754c2e9d8686c4836f49d35b558aa357b35dc6912c",
+      "pages": "171",
+      "scope": {
+        "schoolName": "Western Governors University",
+        "level": "master",
+        "modality": "online",
+        "programs": [
+          {
+            "programCode": "MSITPM",
+            "catalog": "202604"
+          }
+        ]
+      }
+    },
+    {
+      "id": "wgu-msitpm-program-20261206",
+      "title": "WGU official online Master of Science, Information Technology Product Management",
+      "url": "https://www.wgu.edu/online-it-degrees/information-technology-masters-program/product-management.html",
+      "kind": "university",
+      "roles": [
+        "curriculum",
+        "admissions",
+        "pace"
+      ],
+      "checked": "2026-12-06",
+      "capture": "content/source-captures/76676f9f2ceb5018.txt",
+      "sha256": "76676f9f2ceb5018e81a285b1c7501c3a05b5000731935ea663ebf1510efc998",
+      "sourceContentHash": "sha256:76676f9f2ceb5018e81a285b1c7501c3a05b5000731935ea663ebf1510efc998",
+      "originalRetrievedAt": "2026-12-06T21:08:42.595Z",
+      "scope": {
+        "schoolName": "Western Governors University",
+        "level": "master",
+        "modality": "online",
+        "programs": [
+          {
+            "programCode": "MSITPM",
+            "catalog": "202604"
+          }
+        ]
+      }
+    },
+    {
+      "id": "wgu-msitpm-residency-20261206",
+      "title": "WGU graduate active-program residency policy",
+      "url": "https://cm.wgu.edu/t5/WGU-Student-Policy-Handbook/2-1-11-Residency-Requirements-and-Credentialing/ta-p/23797",
+      "kind": "university",
+      "roles": [
+        "policy"
+      ],
+      "checked": "2026-12-06",
+      "capture": "content/source-captures/6b16dfcc2ae041d6.txt",
+      "sha256": "6b16dfcc2ae041d617820db0691891157060f40fc59d90a2ae13e967979c37e5",
+      "sourceContentHash": "sha256:6b16dfcc2ae041d617820db0691891157060f40fc59d90a2ae13e967979c37e5",
+      "originalRetrievedAt": "2026-11-25T23:11:15.097Z",
+      "scope": {
+        "schoolName": "Western Governors University",
+        "level": "master",
+        "modality": "online",
+        "programs": [
+          {
+            "programCode": "MSITPM",
+            "catalog": "202604"
+          }
+        ]
+      },
+      "reviewMethod": "Retained primary graduate policy reread. The original November retrieval time is preserved."
+    },
+    {
+      "id": "wgu-msitpm-course-descriptions-20261206",
+      "title": "WGU December 2026 graduate course descriptions",
+      "url": "https://www.wgu.edu/content/dam/wgu-65-assets/western-governors/documents/institutional-catalog/2026/catalog-december-2026.pdf#pages=274,298-299,303-304,317-319,331-332,336-337",
+      "kind": "university",
+      "roles": [
+        "curriculum",
+        "residency"
+      ],
+      "checked": "2026-12-06",
+      "capture": "content/source-captures/c136120611c1109d.txt",
+      "sha256": "c136120611c1109d1b3e5ad880f3efc641f2f0030c1c52397ac2da45b5137f68",
+      "sourceContentHash": "sha256:c136120611c1109d1b3e5ad880f3efc641f2f0030c1c52397ac2da45b5137f68",
+      "originalRetrievedAt": "2026-12-06T21:08:44.802Z",
+      "documentSha256": "c11c97119961c81aa4a29c754c2e9d8686c4836f49d35b558aa357b35dc6912c",
+      "pages": "274,298-299,303-304,317-319,331-332,336-337",
+      "scope": {
+        "schoolName": "Western Governors University",
+        "level": "master",
+        "modality": "online",
+        "programs": [
+          {
+            "programCode": "MSITPM",
+            "catalog": "202604"
+          }
+        ]
+      }
+    },
+    {
+      "id": "wgu-msitpm-pricing-20261206",
+      "title": "WGU December 2026 published tuition and mandatory resource fee",
+      "url": "https://www.wgu.edu/content/dam/wgu-65-assets/western-governors/documents/institutional-catalog/2026/catalog-december-2026.pdf#pages=27-28",
+      "kind": "university",
+      "roles": [
+        "pricing"
+      ],
+      "checked": "2026-12-06",
+      "capture": "content/source-captures/886f6d3f6475f1a8.txt",
+      "sha256": "886f6d3f6475f1a866960860af2428ed8c1b754e902cd6f4ee60214575272ffb",
+      "sourceContentHash": "sha256:886f6d3f6475f1a866960860af2428ed8c1b754e902cd6f4ee60214575272ffb",
+      "originalRetrievedAt": "2026-12-06T21:08:44.405Z",
+      "documentSha256": "c11c97119961c81aa4a29c754c2e9d8686c4836f49d35b558aa357b35dc6912c",
+      "pages": "27-28",
+      "scope": {
+        "schoolName": "Western Governors University",
+        "level": "master",
+        "modality": "online",
+        "programs": [
+          {
+            "programCode": "MSITPM",
+            "catalog": "202604"
+          }
+        ]
+      }
+    },
+    {
+      "id": "wgu-msitpm-pace-20261206",
+      "title": "WGU December 2026 competency delivery and six-month enrollment terms",
+      "url": "https://www.wgu.edu/content/dam/wgu-65-assets/western-governors/documents/institutional-catalog/2026/catalog-december-2026.pdf#pages=7,40",
+      "kind": "university",
+      "roles": [
+        "pace"
+      ],
+      "checked": "2026-12-06",
+      "capture": "content/source-captures/685b1293c67866f3.txt",
+      "sha256": "685b1293c67866f3f66a26fdab0cbaabc64b814e671d359175f7769d3cc866f7",
+      "sourceContentHash": "sha256:685b1293c67866f3f66a26fdab0cbaabc64b814e671d359175f7769d3cc866f7",
+      "originalRetrievedAt": "2026-12-06T21:09:56.819Z",
+      "documentSha256": "c11c97119961c81aa4a29c754c2e9d8686c4836f49d35b558aa357b35dc6912c",
+      "pages": "7,40",
+      "scope": {
+        "schoolName": "Western Governors University",
+        "level": "master",
+        "modality": "online",
+        "programs": [
+          {
+            "programCode": "MSITPM",
+            "catalog": "202604"
+          }
+        ]
+      }
+    },
+    {
+      "id": "wgu-msitpm-general-admissions-20261206",
+      "title": "WGU December 2026 general applicant evaluation policy",
+      "url": "https://www.wgu.edu/content/dam/wgu-65-assets/western-governors/documents/institutional-catalog/2026/catalog-december-2026.pdf#pages=11-18",
+      "kind": "university",
+      "roles": [
+        "admissions"
+      ],
+      "checked": "2026-12-06",
+      "capture": "content/source-captures/8d49af82ce6ad38f.txt",
+      "sha256": "8d49af82ce6ad38f745057fc2b6c7d74b99f740a0681a2629b100db0ee99f7fa",
+      "sourceContentHash": "sha256:8d49af82ce6ad38f745057fc2b6c7d74b99f740a0681a2629b100db0ee99f7fa",
+      "originalRetrievedAt": "2026-12-06T21:08:44.571Z",
+      "documentSha256": "c11c97119961c81aa4a29c754c2e9d8686c4836f49d35b558aa357b35dc6912c",
+      "pages": "11-18",
+      "scope": {
+        "schoolName": "Western Governors University",
+        "level": "master",
+        "modality": "online",
+        "programs": [
+          {
+            "programCode": "MSITPM",
+            "catalog": "202604"
+          }
+        ]
+      }
+    }
+  ],
+  "quotes": [
+    {
+      "sourceId": "wgu-msitpm-catalog-20261206",
+      "text": "MSITPM 202604 Total CUs: 30"
+    },
+    {
+      "sourceId": "wgu-msitpm-program-20261206",
+      "text": "The M.S. Information Technology Product Management degree program is an all-online program"
+    },
+    {
+      "sourceId": "wgu-msitpm-residency-20261206",
+      "text": "For graduate degree programs, students must earn at least 50% of the required Degree Competency Units directly from the program the student is actively pursuing at WGU."
+    },
+    {
+      "sourceId": "wgu-msitpm-residency-20261206",
+      "text": "Residency requires students to complete some portion of the Degree Competency Units (CUs) earned directly within the WGU program the student is actively pursuing, in addition to any required capstone course(s) or clinical(s)."
+    },
+    {
+      "sourceId": "wgu-msitpm-pricing-20261206",
+      "text": "Master of Science, Information Technology Product Management Tuition: $4,425 Per Term"
+    },
+    {
+      "sourceId": "wgu-msitpm-pricing-20261206",
+      "text": "Resource Fee: $200 Per Term"
+    },
+    {
+      "sourceId": "wgu-msitpm-pace-20261206",
+      "text": "WGU provides competency-based courses to complete its degree and non-degree requirements."
+    },
+    {
+      "sourceId": "wgu-msitpm-pace-20261206",
+      "text": "Each term is six calendar months in duration."
+    },
+    {
+      "sourceId": "wgu-msitpm-general-admissions-20261206",
+      "text": "For each student who applies, WGU will evaluate previous academic history"
+    },
+    {
+      "sourceId": "wgu-msitpm-program-20261206",
+      "text": "Submit all transcripts verifying receipt of your bachelor’s degree from a recognized, accredited institution."
+    }
+  ],
+  "modelFields": {
+    "coverage": "complete",
+    "completeExecutablePathway": true,
+    "paceSourceUrl": "https://www.wgu.edu/content/dam/wgu-65-assets/western-governors/documents/institutional-catalog/2026/catalog-december-2026.pdf#pages=7,40",
+    "paceCheckedOn": "2026-12-06",
+    "institutionMinCredits": 15,
+    "externalMaxCredits": 15,
+    "externalCreditPolicyBasis": "residency-ceiling-only",
+    "residencyMinimumBasis": "conservative-planning-bound",
+    "policySourceIds": [
+      "wgu-msitpm-catalog-20261206",
+      "wgu-msitpm-residency-20261206"
+    ],
+    "policyEvidence": {
+      "institutionMinCredits": {
+        "value": 15,
+        "creditSystem": "competency-unit",
+        "sourceIds": [
+          "wgu-msitpm-catalog-20261206",
+          "wgu-msitpm-residency-20261206"
+        ],
+        "derived": true,
+        "calculation": "0.5 * totalCredits",
+        "basis": "Apply the published graduate residency fraction to the active-program CU total. All planned CUs are completed at WGU."
+      },
+      "externalMaxCredits": {
+        "value": 15,
+        "creditSystem": "competency-unit",
+        "sourceIds": [
+          "wgu-msitpm-residency-20261206"
+        ],
+        "note": "A ceiling derived from the general residency fraction. Graduate transfer eligibility and individual awards require separate program-specific approval."
+      }
+    },
+    "curriculumReview": {
+      "id": "wgu-msitpm-review-2026-12-06",
+      "checkedOn": "2026-12-06",
+      "programCode": "MSITPM",
+      "catalogTerm": "202604",
+      "sourceIds": [
+        "wgu-msitpm-catalog-20261206",
+        "wgu-msitpm-course-descriptions-20261206"
+      ],
+      "requirementsComplete": true,
+      "outsideAwardsProposed": 0
+    },
+    "policyReview": [
+      {
+        "field": "upperMinCredits",
+        "status": "resolved",
+        "resolution": "covered-by-complete-named-curriculum",
+        "sourceIds": [
+          "wgu-msitpm-catalog-20261206"
+        ],
+        "message": "The model enforces the complete named graduate CU ledger."
+      }
+    ],
+    "pricing": {
+      "model": "subscription",
+      "amount": 4625,
+      "tuitionPerTerm": 4425,
+      "resourceFeePerTerm": 200,
+      "includesResourceFee": true,
+      "period": "6 months",
+      "currency": "USD",
+      "sourceUrl": "https://www.wgu.edu/content/dam/wgu-65-assets/western-governors/documents/institutional-catalog/2026/catalog-december-2026.pdf#pages=27-28",
+      "sourceIds": [
+        "wgu-msitpm-pricing-20261206",
+        "wgu-msitpm-pace-20261206"
+      ],
+      "checkedOn": "2026-12-06",
+      "notes": [
+        "The published tuition and resource fee recur every six-month term. The application fee, individual term count, other charges and aid are separate."
+      ]
+    },
+    "admissionRequirements": [
+      {
+        "message": "Submit official transcripts establishing a bachelor’s degree from a recognized, accredited institution.",
+        "sourceIds": [
+          "wgu-msitpm-program-20261206",
+          "wgu-msitpm-general-admissions-20261206"
+        ]
+      }
+    ],
+    "pacePolicy": {
+      "sourceIds": [
+        "wgu-msitpm-pace-20261206",
+        "wgu-msitpm-program-20261206"
+      ],
+      "basis": "Online competency-based progress with assessments demonstrating mastery. The published standard path shows course order. Work with your mentor to plan specific enrollment terms."
+    },
+    "rulesNotes": [
+      "The reviewed plan completes all 30 CUs in the active WGU program. Graduate transfer varies by program and requires individual review.",
+      "The December 2026 catalog prints the curriculum term 202604 for MSITPM."
+    ],
+    "unresolved": [
+      {
+        "owner": "student",
+        "status": "personal-task",
+        "message": "Submit official undergraduate transcripts and ask WGU to confirm the admission requirements that apply to your background.",
+        "sourceIds": [
+          "wgu-msitpm-program-20261206",
+          "wgu-msitpm-general-admissions-20261206"
+        ]
+      }
+    ],
+    "mappingCheckedOn": "2026-12-06"
+  },
+  "modelSourceIds": [
+    "wgu-msitpm-catalog-20261206",
+    "wgu-msitpm-program-20261206",
+    "wgu-msitpm-residency-20261206",
+    "wgu-msitpm-course-descriptions-20261206",
+    "wgu-msitpm-pricing-20261206",
+    "wgu-msitpm-pace-20261206",
+    "wgu-msitpm-general-admissions-20261206"
+  ],
+  "requirements": [
+    {
+      "id": "msitpm-e011",
+      "code": "E011",
+      "title": "Technical Communication",
+      "credits": 3,
+      "category": "core",
+      "sourceIds": [
+        "wgu-msitpm-catalog-20261206"
+      ],
+      "institutionalOnly": false,
+      "standardPathTerm": 1,
+      "publishedCommonCourseNumber": "ITEC 5321",
+      "optionRows": [],
+      "quotes": [
+        {
+          "sourceId": "wgu-msitpm-catalog-20261206",
+          "text": "ITEC 5321 E011 Technical Communication 3 1"
+        }
+      ]
+    },
+    {
+      "id": "msitpm-e012",
+      "code": "E012",
+      "title": "Information Technology Management and Leadership",
+      "credits": 3,
+      "category": "core",
+      "sourceIds": [
+        "wgu-msitpm-catalog-20261206"
+      ],
+      "institutionalOnly": false,
+      "standardPathTerm": 1,
+      "publishedCommonCourseNumber": "ITIM 5531",
+      "optionRows": [],
+      "quotes": [
+        {
+          "sourceId": "wgu-msitpm-catalog-20261206",
+          "text": "ITIM 5531 E012 Information Technology Management and 3 1"
+        },
+        {
+          "sourceId": "wgu-msitpm-catalog-20261206",
+          "text": "Leadership"
+        }
+      ]
+    },
+    {
+      "id": "msitpm-e013",
+      "code": "E013",
+      "title": "Financial Planning for IT Professionals",
+      "credits": 3,
+      "category": "core",
+      "sourceIds": [
+        "wgu-msitpm-catalog-20261206"
+      ],
+      "institutionalOnly": false,
+      "standardPathTerm": 1,
+      "publishedCommonCourseNumber": "ITIM 5511",
+      "optionRows": [],
+      "quotes": [
+        {
+          "sourceId": "wgu-msitpm-catalog-20261206",
+          "text": "ITIM 5511 E013 Financial Planning for IT Professionals 3 1"
+        }
+      ]
+    },
+    {
+      "id": "msitpm-e014",
+      "code": "E014",
+      "title": "Problem Solving for Technology Business Problems",
+      "credits": 2,
+      "category": "core",
+      "sourceIds": [
+        "wgu-msitpm-catalog-20261206"
+      ],
+      "institutionalOnly": false,
+      "standardPathTerm": 2,
+      "publishedCommonCourseNumber": "ITEC 5301",
+      "optionRows": [],
+      "quotes": [
+        {
+          "sourceId": "wgu-msitpm-catalog-20261206",
+          "text": "ITEC 5301 E014 Problem Solving for Technology Business 2 2"
+        },
+        {
+          "sourceId": "wgu-msitpm-catalog-20261206",
+          "text": "Problems"
+        }
+      ]
+    },
+    {
+      "id": "msitpm-e015",
+      "code": "E015",
+      "title": "Project Management",
+      "credits": 4,
+      "category": "core",
+      "sourceIds": [
+        "wgu-msitpm-catalog-20261206"
+      ],
+      "institutionalOnly": false,
+      "standardPathTerm": 2,
+      "publishedCommonCourseNumber": "ITEC 5322",
+      "optionRows": [],
+      "quotes": [
+        {
+          "sourceId": "wgu-msitpm-catalog-20261206",
+          "text": "ITEC 5322 E015 Project Management 4 2"
+        }
+      ]
+    },
+    {
+      "id": "msitpm-e016",
+      "code": "E016",
+      "title": "Risk Management and Information Technology",
+      "credits": 3,
+      "category": "core",
+      "sourceIds": [
+        "wgu-msitpm-catalog-20261206"
+      ],
+      "institutionalOnly": false,
+      "standardPathTerm": 2,
+      "publishedCommonCourseNumber": "ITEC 5500",
+      "optionRows": [],
+      "quotes": [
+        {
+          "sourceId": "wgu-msitpm-catalog-20261206",
+          "text": "ITEC 5500 E016 Risk Management and Information Technology 3 2"
+        }
+      ]
+    },
+    {
+      "id": "msitpm-e017",
+      "code": "E017",
+      "title": "Agile Processes and Culture in Technology",
+      "credits": 3,
+      "category": "core",
+      "sourceIds": [
+        "wgu-msitpm-catalog-20261206"
+      ],
+      "institutionalOnly": false,
+      "standardPathTerm": 3,
+      "publishedCommonCourseNumber": "ITEC 6200",
+      "optionRows": [],
+      "quotes": [
+        {
+          "sourceId": "wgu-msitpm-catalog-20261206",
+          "text": "ITEC 6200 E017 Agile Processes and Culture in Technology 3 3"
+        }
+      ]
+    },
+    {
+      "id": "msitpm-e022",
+      "code": "E022",
+      "title": "Product Strategy",
+      "credits": 3,
+      "category": "core",
+      "sourceIds": [
+        "wgu-msitpm-catalog-20261206"
+      ],
+      "institutionalOnly": false,
+      "standardPathTerm": 3,
+      "publishedCommonCourseNumber": "ITIM 6600",
+      "optionRows": [],
+      "quotes": [
+        {
+          "sourceId": "wgu-msitpm-catalog-20261206",
+          "text": "ITIM 6600 E022 Product Strategy 3 3"
+        }
+      ]
+    },
+    {
+      "id": "msitpm-e023",
+      "code": "E023",
+      "title": "Product Design",
+      "credits": 3,
+      "category": "core",
+      "sourceIds": [
+        "wgu-msitpm-catalog-20261206",
+        "wgu-msitpm-course-descriptions-20261206"
+      ],
+      "institutionalOnly": false,
+      "standardPathTerm": 3,
+      "publishedCommonCourseNumber": "ITIM 6610",
+      "optionRows": [],
+      "quotes": [
+        {
+          "sourceId": "wgu-msitpm-catalog-20261206",
+          "text": "ITIM 6610 E023 Product Design 3 3"
+        },
+        {
+          "sourceId": "wgu-msitpm-course-descriptions-20261206",
+          "text": "The following course is a prerequisite and should be completed prior to beginning Product Design: Product Strategy."
+        }
+      ],
+      "prerequisites": [
+        "msitpm-e022"
+      ],
+      "prerequisiteSourceIds": [
+        "wgu-msitpm-course-descriptions-20261206"
+      ]
+    },
+    {
+      "id": "msitpm-e024",
+      "code": "E024",
+      "title": "Product Launch",
+      "credits": 3,
+      "category": "core",
+      "sourceIds": [
+        "wgu-msitpm-catalog-20261206",
+        "wgu-msitpm-course-descriptions-20261206"
+      ],
+      "institutionalOnly": false,
+      "standardPathTerm": 4,
+      "publishedCommonCourseNumber": "ITIM 6620",
+      "optionRows": [],
+      "quotes": [
+        {
+          "sourceId": "wgu-msitpm-catalog-20261206",
+          "text": "ITIM 6620 E024 Product Launch 3 4"
+        },
+        {
+          "sourceId": "wgu-msitpm-course-descriptions-20261206",
+          "text": "There are no prerequisites, but the following courses are recommended to be completed prior to beginning Product Launch: Product Strategy and Product Design."
+        }
+      ],
+      "prerequisiteNotes": "WGU recommends completing E022 Product Strategy and E023 Product Design first."
+    }
+  ]
+}

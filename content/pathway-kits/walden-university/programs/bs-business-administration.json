@@ -15,6 +15,21 @@
     "reviewer": "Grok Bot (research round 2)",
     "reviewedOn": "2026-12-01"
   },
+  "sources": [
+    {
+      "id": "walden-course-bsba-academic-calendar-20261206",
+      "title": "Walden University Student Handbook academic calendar: 2026–2027 quarter dates",
+      "kind": "university",
+      "roles": [
+        "policy"
+      ],
+      "checked": "2026-12-06",
+      "recheckBy": "2027-03-06",
+      "url": "https://academics.waldenu.edu/handbook/academic-calendar",
+      "capture": "content/source-captures/walden-course-bsba/e1fcab69b9d0a2c4.txt",
+      "sha256": "e1fcab69b9d0a2c40c56724c5e79c996c6b7c650c5b9812ab22c07ae8398e8bd"
+    }
+  ],
   "policies": {
     "transferMaxCredits": {
       "value": 135,
@@ -73,6 +88,32 @@
     }
   ],
   "modelFields": {
+    "paceSourceUrl": "https://academics.waldenu.edu/handbook/academic-calendar",
+    "paceSourceIds": [
+      "walden-course-bsba-academic-calendar-20261206",
+      "walden-course-bsba-degree-20261206"
+    ],
+    "paceCheckedOn": "2026-12-06",
+    "pacePolicy": {
+      "status": "reviewed-schedule",
+      "selfPaced": false,
+      "scheduleBasis": "academic-terms",
+      "sourceIds": [
+        "walden-course-bsba-academic-calendar-20261206",
+        "walden-course-bsba-degree-20261206"
+      ],
+      "quotes": [
+        {
+          "sourceId": "walden-course-bsba-academic-calendar-20261206",
+          "text": "Spring Quarter 2027 : March 1, 2027 - May 16, 2027"
+        },
+        {
+          "sourceId": "walden-course-bsba-degree-20261206",
+          "text": "181 total quarter credit hours"
+        }
+      ],
+      "checkedOn": "2026-12-06"
+    },
     "catalogYear": "2025-2026",
     "catalogIdentity": {
       "kind": "reviewed-current-catalog",
@@ -296,7 +337,8 @@
       "Sophia credit is not counted toward Walden’s 60 upper-level (3000/4000) credits in this plan, even where Walden’s list names a 3000-level course; ask Walden’s Office of Degree Acceleration whether it counts.",
       "General-education category credit from Sophia is applied only to general-education requirements here, not reused as elective credit; ask Walden whether extra general-education credit can count as electives.",
       "Virginia residents must complete at least 55 credits through Walden (not modeled).",
-      "Cost is an estimate: $360 per quarter credit plus the $185 quarterly program fee (rates on the program page; $370 and $190 from 3/1/2027), before scholarships. Books are not included."
+      "Cost is an estimate: $360 per quarter credit plus the $185 quarterly program fee (rates on the program page; $370 and $190 from 3/1/2027), before scholarships. Books are not included.",
+      "Walden lists five quarter credits for FNCE 3001 from Sophia Principles of Finance. The planned outside award contributes zero toward the 60 upper-level quarter credits; the selected Walden courses satisfy that minimum."
     ],
     "unresolved": [],
     "policyReview": [
@@ -976,7 +1018,8 @@
       "institutionalOnly": false,
       "sourceIds": [
         "walden-catalog-2025-26-feb-2026",
-        "walden-catalog-web-bsba"
+        "walden-catalog-web-bsba",
+        "walden-course-bsba-degree-20261206"
       ],
       "quotes": [
         {
@@ -1016,7 +1059,7 @@
           ]
         }
       ],
-      "notes": "Either FNCE 3001 or BUSI 3016 meets this core requirement. Sophia credit is not counted toward Walden’s 60 upper-level (3000/4000) credits in this plan, even where Walden’s list names a 3000-level course; ask Walden’s Office of Degree Acceleration whether it counts."
+      "notes": "Either FNCE 3001 or BUSI 3016 meets the core requirement. Walden lists Sophia Principles of Finance as five quarter credits for FNCE 3001. This schedule meets the 60-credit upper-level rule independently of the Sophia award. Ask your Walden student success advisor to confirm the course before enrolling."
     },
     {
       "id": "hrmg-3001",
