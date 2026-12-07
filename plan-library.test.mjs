@@ -39,6 +39,13 @@ test('filters combine: OR within a facet, AND across facets, with a minimum outs
   assert.deepEqual(titles({subject:'business',format:'campus',share:70}),[]);
 });
 
+test('sport and sports management searches find either official degree spelling',()=>{
+  const degrees=[item('Sport Management (B.S.)','Example University'),item('Sports Management (B.S.)','Other University'),...items];
+  for(const q of ['sport management','Sports Management']){
+    assert.deepEqual(Library.query(degrees,{q}).results.map(plan=>plan.title),['Sport Management (B.S.)','Sports Management (B.S.)']);
+  }
+});
+
 test('sorting: most outside credit by default, unknown costs last, stable A–Z ties',()=>{
   assert.deepEqual(Library.query(items,{}).results.map(i=>i.share),[69,65,63,62,50]);
   assert.deepEqual(Library.query(items,{sort:'cost'}).results.map(i=>i.cost),[8897,9169,21000,29314,null]);

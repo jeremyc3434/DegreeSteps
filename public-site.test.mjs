@@ -222,6 +222,7 @@ test('the career library links every degree subject and keeps each profession on
   }
   assert(pageAt('/careers/business/').includes('href="/careers/sports-management/"'), 'Business links to the sports management guide');
   assert(pageAt('/careers/sports-management/').includes('href="/careers/business/"'), 'Sports management links to the business guide');
+  assert(pageAt('/careers/sports-management/').includes('href="/programs.html?q=Sports+Management"'), 'Sports management links to its reviewed plans');
   const files = await readdir(resolve(root,'content/careers/pathways'));
   const professions = files.filter(file => file.endsWith('.json')).map(file => file.slice(0,-5));
   for (const id of ['law','nursing','teaching','architecture','cpa','social-work','mental-health-counseling',

@@ -7,16 +7,17 @@ import {loadKit,kitsRoot,root} from './scripts/pathway-factory/lib.mjs';
 import {compileKit,serializePublished} from './scripts/pathway-factory/compile.mjs';
 import {verifyKit} from './scripts/pathway-factory/verify.mjs';
 
-const asOf='2026-12-06',SLUGS=['bs-business-administration','ba-psychology','bs-information-technologies','bs-healthcare-administration','bs-criminal-justice'];
+const asOf='2026-12-07',SLUGS=['bs-business-administration','ba-psychology','bs-information-technologies','bs-healthcare-administration','bs-criminal-justice'];
 const kit=await loadKit(join(kitsRoot,'snhu'));
-const {doc}=compileKit(kit);
+const {doc,documents}=compileKit(kit);
 const models=SLUGS.map(slug=>doc.models.find(m=>m.id===`curriculum-snhu-${slug}`));
 const json=async path=>JSON.parse(await readFile(resolve(root,path),'utf8'));
 const norm=t=>String(t||'').normalize('NFKC').replace(/&amp;/g,'&').replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/[\u2013\u2014]/g,'-').replace(/\s+/g,' ').trim().toLowerCase();
 
-test('the SNHU kit verifies and publishes exactly content/curricula/snhu-pathway-kit.json',async()=>{
+test('the SNHU kit verifies and publishes both exact curriculum documents',async()=>{
   assert.deepEqual((await verifyKit(kit,{asOf})).errors,[]);
-  assert.equal(serializePublished(doc),await readFile(resolve(root,'content/curricula/snhu-pathway-kit.json'),'utf8'),'stale; run scripts/pathway-factory/add-snhu-bachelors-2026-12-03.mjs and compile');
+  assert.deepEqual(documents.map(document=>document.path),['content/curricula/snhu-pathway-kit.json','content/curricula/snhu-sport-management.json']);
+  for(const document of documents)assert.equal(serializePublished(document.doc),await readFile(resolve(root,document.path),'utf8'),document.path+' is stale; publish the SNHU kit');
   assert.ok(models.every(Boolean),'all five bachelor plans compile');
   for(const program of kit.programs)assert.ok(program.requirements.every(r=>r.quotes?.length&&r.sourceIds.length),`${program.slug}: every requirement cites a quoted source`);
 });

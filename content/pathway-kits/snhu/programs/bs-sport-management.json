@@ -1,0 +1,3370 @@
+{
+  "kind": "pathway-kit-program",
+  "version": 1,
+  "slug": "bs-sport-management",
+  "modelId": "curriculum-snhu-bs-sport-management",
+  "routeIds": [
+    "snhu-bs-sport-management"
+  ],
+  "title": "Bachelor of Science in Sport Management",
+  "level": "bachelor",
+  "catalog": "SNHU University Catalog - Fall 2026 (BS.SPT)",
+  "totalCredits": 120,
+  "review": {
+    "status": "reviewed",
+    "reviewer": "DegreeSteps catalog review",
+    "reviewedOn": "2026-12-07"
+  },
+  "policies": {
+    "transferMaxCredits": {
+      "value": 90,
+      "creditSystem": "semester",
+      "sourceIds": [
+        "snhu-catalog-fall-2026-institutional-credit-policy",
+        "snhu-transferring-credits-page",
+        "snhu-online-bs-sport-management-2026-12-07"
+      ],
+      "quotes": [
+        {
+          "sourceId": "snhu-catalog-fall-2026-institutional-credit-policy",
+          "text": "Bachelor's</td>"
+        },
+        {
+          "sourceId": "snhu-transferring-credits-page",
+          "text": "you can transfer in up to 90 credits"
+        },
+        {
+          "sourceId": "snhu-online-bs-sport-management-2026-12-07",
+          "text": "We also accept up to 90 transfer credits"
+        }
+      ],
+      "scope": "Up to 90 transfer credits for the 120-credit BS in Sport Management. Complete 30 credits at SNHU, including at least 12 in the major."
+    },
+    "oneAwardPerSourceCourse": {
+      "value": true,
+      "basis": "SNHU counts each receiving course once.",
+      "sourceIds": [
+        "snhu-catalog-fall-2026-transfer-credit-policy"
+      ],
+      "quotes": [
+        {
+          "sourceId": "snhu-catalog-fall-2026-transfer-credit-policy",
+          "text": "Students cannot receive duplicate transfer credit."
+        }
+      ]
+    }
+  },
+  "quotes": [
+    {
+      "sourceId": "snhu-fall-2026-bs-sport-management",
+      "text": "Sport Management (BS)"
+    },
+    {
+      "sourceId": "snhu-fall-2026-bs-sport-management",
+      "text": "Grand Total Credits:<!-- --> <strong>120</strong>"
+    }
+  ],
+  "sources": [
+    {
+      "id": "snhu-fall-2026-bs-sport-management",
+      "title": "SNHU Fall 2026 online Sport Management BS curriculum",
+      "kind": "university",
+      "roles": [
+        "curriculum"
+      ],
+      "checked": "2026-12-07",
+      "recheckBy": "2027-03-07",
+      "url": "https://snhu.kuali.co/api/v1/catalog/program/69e917a2592741290eff3c61/4JobENUKe",
+      "capture": "content/source-captures/snhu-sport-management-2026-12-07/fed7b8f9965df6fe.txt",
+      "documentSha256": "fed7b8f9965df6fe70b582006b97cbbe156af3345c58f1d27d1e4e5ff18f465f",
+      "captureSha256": "fed7b8f9965df6fe70b582006b97cbbe156af3345c58f1d27d1e4e5ff18f465f",
+      "documentHashBasis": "sha256 of the captured catalog API response"
+    },
+    {
+      "id": "snhu-online-bs-sport-management-2026-12-07",
+      "title": "SNHU online BS in Sport Management program and admissions page",
+      "kind": "university",
+      "roles": [
+        "program-page"
+      ],
+      "checked": "2026-12-07",
+      "recheckBy": "2027-03-07",
+      "url": "https://www.snhu.edu/online-degrees/bachelors/bs-in-sport-management",
+      "capture": "content/source-captures/snhu-sport-management-2026-12-07/51f09bc14874f5de.txt",
+      "documentSha256": "51f09bc14874f5dea0d1c348ef8460a9de76b778fed293c910a93af4f1ddbed7",
+      "captureSha256": "51f09bc14874f5dea0d1c348ef8460a9de76b778fed293c910a93af4f1ddbed7",
+      "documentHashBasis": "sha256 of the captured HTML"
+    },
+    {
+      "id": "snhu-fall-2026-sport-course-ids105",
+      "title": "SNHU Fall 2026 online IDS105 Cultural Awareness and Online Learning",
+      "kind": "university",
+      "roles": [
+        "curriculum"
+      ],
+      "checked": "2026-12-07",
+      "recheckBy": "2027-03-07",
+      "url": "https://snhu.kuali.co/api/v1/catalog/course/byId/69e917a2592741290eff3c61/652ff71cd35682af14a018a8",
+      "capture": "content/source-captures/snhu-sport-management-2026-12-07/c51b3ed7579be0d8.txt",
+      "documentSha256": "c51b3ed7579be0d88d2a1e9d32bb11234148dd76283f897d3ba2dca8f582b173",
+      "captureSha256": "c51b3ed7579be0d88d2a1e9d32bb11234148dd76283f897d3ba2dca8f582b173",
+      "documentHashBasis": "sha256 of the captured catalog API response"
+    },
+    {
+      "id": "snhu-fall-2026-sport-course-hum102",
+      "title": "SNHU Fall 2026 online HUM102 Self, Society, and the Humanities",
+      "kind": "university",
+      "roles": [
+        "curriculum"
+      ],
+      "checked": "2026-12-07",
+      "recheckBy": "2027-03-07",
+      "url": "https://snhu.kuali.co/api/v1/catalog/course/byId/69e917a2592741290eff3c61/652fdb2246734b1f3f909c60",
+      "capture": "content/source-captures/snhu-sport-management-2026-12-07/10144920473c50e8.txt",
+      "documentSha256": "10144920473c50e86e6a9648f14adae7f686e056dda482f50093bb706fcf11fb",
+      "captureSha256": "10144920473c50e86e6a9648f14adae7f686e056dda482f50093bb706fcf11fb",
+      "documentHashBasis": "sha256 of the captured catalog API response"
+    },
+    {
+      "id": "snhu-fall-2026-sport-course-eng130",
+      "title": "SNHU Fall 2026 online ENG130 Foundations of Written Communication",
+      "kind": "university",
+      "roles": [
+        "curriculum"
+      ],
+      "checked": "2026-12-07",
+      "recheckBy": "2027-03-07",
+      "url": "https://snhu.kuali.co/api/v1/catalog/course/byId/69e917a2592741290eff3c61/652e976bde8b115b9943b554",
+      "capture": "content/source-captures/snhu-sport-management-2026-12-07/55f4e75ce5fed21f.txt",
+      "documentSha256": "55f4e75ce5fed21fe579bbf43174a183f9e7e54677ed83fa0653e2caad99bd17",
+      "captureSha256": "55f4e75ce5fed21fe579bbf43174a183f9e7e54677ed83fa0653e2caad99bd17",
+      "documentHashBasis": "sha256 of the captured catalog API response"
+    },
+    {
+      "id": "snhu-fall-2026-sport-course-eng190",
+      "title": "SNHU Fall 2026 online ENG190 Research and Persuasion",
+      "kind": "university",
+      "roles": [
+        "curriculum"
+      ],
+      "checked": "2026-12-07",
+      "recheckBy": "2027-03-07",
+      "url": "https://snhu.kuali.co/api/v1/catalog/course/byId/69e917a2592741290eff3c61/652ed193ab67471a74520063",
+      "capture": "content/source-captures/snhu-sport-management-2026-12-07/0d751eb22adfcaa8.txt",
+      "documentSha256": "0d751eb22adfcaa81d8a9db26b03f425e359e26fff7c1e1710d72a3780b1bda9",
+      "captureSha256": "0d751eb22adfcaa81d8a9db26b03f425e359e26fff7c1e1710d72a3780b1bda9",
+      "documentHashBasis": "sha256 of the captured catalog API response"
+    },
+    {
+      "id": "snhu-fall-2026-sport-course-mat240",
+      "title": "SNHU Fall 2026 online MAT240 Applied Statistics",
+      "kind": "university",
+      "roles": [
+        "curriculum"
+      ],
+      "checked": "2026-12-07",
+      "recheckBy": "2027-03-07",
+      "url": "https://snhu.kuali.co/api/v1/catalog/course/byId/69e917a2592741290eff3c61/6757a13cf125a1804ee39ccd",
+      "capture": "content/source-captures/snhu-sport-management-2026-12-07/3099c3c26d92907e.txt",
+      "documentSha256": "3099c3c26d92907ee552d71adef985387a21ca174efebf62538942158aa2a463",
+      "captureSha256": "3099c3c26d92907ee552d71adef985387a21ca174efebf62538942158aa2a463",
+      "documentHashBasis": "sha256 of the captured catalog API response"
+    },
+    {
+      "id": "snhu-fall-2026-sport-course-ids150",
+      "title": "SNHU Fall 2026 online IDS150 Global Perspectives in Sustainability",
+      "kind": "university",
+      "roles": [
+        "curriculum"
+      ],
+      "checked": "2026-12-07",
+      "recheckBy": "2027-03-07",
+      "url": "https://snhu.kuali.co/api/v1/catalog/course/byId/69e917a2592741290eff3c61/652ffbe94de74e698a3b3cdd",
+      "capture": "content/source-captures/snhu-sport-management-2026-12-07/fb1169e4a2d0a536.txt",
+      "documentSha256": "fb1169e4a2d0a5368f86f6b4a447dfc806a94d0064db6e4a0d212752c24df94e",
+      "captureSha256": "fb1169e4a2d0a5368f86f6b4a447dfc806a94d0064db6e4a0d212752c24df94e",
+      "documentHashBasis": "sha256 of the captured catalog API response"
+    },
+    {
+      "id": "snhu-fall-2026-sport-course-phl212",
+      "title": "SNHU Fall 2026 online PHL212 Introduction to Ethics",
+      "kind": "university",
+      "roles": [
+        "curriculum"
+      ],
+      "checked": "2026-12-07",
+      "recheckBy": "2027-03-07",
+      "url": "https://snhu.kuali.co/api/v1/catalog/course/byId/69e917a2592741290eff3c61/64526b0cdcca84b02e8e5502",
+      "capture": "content/source-captures/snhu-sport-management-2026-12-07/47cce4c1f82543d4.txt",
+      "documentSha256": "47cce4c1f82543d4bbfacab3babef494a8ea7acc7e2e421cdf04a1902bec7571",
+      "captureSha256": "47cce4c1f82543d4bbfacab3babef494a8ea7acc7e2e421cdf04a1902bec7571",
+      "documentHashBasis": "sha256 of the captured catalog API response"
+    },
+    {
+      "id": "snhu-fall-2026-sport-course-hum215",
+      "title": "SNHU Fall 2026 online HUM215 Culture and Creativity",
+      "kind": "university",
+      "roles": [
+        "curriculum"
+      ],
+      "checked": "2026-12-07",
+      "recheckBy": "2027-03-07",
+      "url": "https://snhu.kuali.co/api/v1/catalog/course/byId/69e917a2592741290eff3c61/652fe00a5987ab14cae906c9",
+      "capture": "content/source-captures/snhu-sport-management-2026-12-07/b5f74e1eeac167ff.txt",
+      "documentSha256": "b5f74e1eeac167ff23a6a8e6548e633fd7bf5d54450a20f4c067e4914a940478",
+      "captureSha256": "b5f74e1eeac167ff23a6a8e6548e633fd7bf5d54450a20f4c067e4914a940478",
+      "documentHashBasis": "sha256 of the captured catalog API response"
+    },
+    {
+      "id": "snhu-fall-2026-sport-course-his217",
+      "title": "SNHU Fall 2026 online HIS217 Diverse Historical Narratives",
+      "kind": "university",
+      "roles": [
+        "curriculum"
+      ],
+      "checked": "2026-12-07",
+      "recheckBy": "2027-03-07",
+      "url": "https://snhu.kuali.co/api/v1/catalog/course/byId/69e917a2592741290eff3c61/652ee70cde8b1162fc43b9fc",
+      "capture": "content/source-captures/snhu-sport-management-2026-12-07/3386897f7c17955a.txt",
+      "documentSha256": "3386897f7c17955af8fc6dd35cf58b954a5e978ea3cd4d883281dfe001ca3372",
+      "captureSha256": "3386897f7c17955af8fc6dd35cf58b954a5e978ea3cd4d883281dfe001ca3372",
+      "documentHashBasis": "sha256 of the captured catalog API response"
+    },
+    {
+      "id": "snhu-fall-2026-sport-course-mat142",
+      "title": "SNHU Fall 2026 online MAT142 Precalculus with Limits",
+      "kind": "university",
+      "roles": [
+        "curriculum"
+      ],
+      "checked": "2026-12-07",
+      "recheckBy": "2027-03-07",
+      "url": "https://snhu.kuali.co/api/v1/catalog/course/byId/69e917a2592741290eff3c61/653bb05802bb85cd8131ac72",
+      "capture": "content/source-captures/snhu-sport-management-2026-12-07/da5144c3ddd1dec5.txt",
+      "documentSha256": "da5144c3ddd1dec5f46259338f9dfc2a2f3fdf81a010c6c60a91feccdaeee9b9",
+      "captureSha256": "da5144c3ddd1dec5f46259338f9dfc2a2f3fdf81a010c6c60a91feccdaeee9b9",
+      "documentHashBasis": "sha256 of the captured catalog API response"
+    },
+    {
+      "id": "snhu-fall-2026-sport-course-eco201",
+      "title": "SNHU Fall 2026 online ECO201 Microeconomics",
+      "kind": "university",
+      "roles": [
+        "curriculum"
+      ],
+      "checked": "2026-12-07",
+      "recheckBy": "2027-03-07",
+      "url": "https://snhu.kuali.co/api/v1/catalog/course/byId/69e917a2592741290eff3c61/6761ed68fa733400e7ca5ae0",
+      "capture": "content/source-captures/snhu-sport-management-2026-12-07/473979477ea5d086.txt",
+      "documentSha256": "473979477ea5d086762dea139d7c556a2d4dc7e52737b0dedaefe25af7ce66c6",
+      "captureSha256": "473979477ea5d086762dea139d7c556a2d4dc7e52737b0dedaefe25af7ce66c6",
+      "documentHashBasis": "sha256 of the captured catalog API response"
+    },
+    {
+      "id": "snhu-fall-2026-sport-course-eco202",
+      "title": "SNHU Fall 2026 online ECO202 Macroeconomics",
+      "kind": "university",
+      "roles": [
+        "curriculum"
+      ],
+      "checked": "2026-12-07",
+      "recheckBy": "2027-03-07",
+      "url": "https://snhu.kuali.co/api/v1/catalog/course/byId/69e917a2592741290eff3c61/6761ef0e7b0674df14353411",
+      "capture": "content/source-captures/snhu-sport-management-2026-12-07/064b514451c5fb9f.txt",
+      "documentSha256": "064b514451c5fb9f9b2f77defd7489f73172ddd86ebd20f821b524fbdf462ab3",
+      "captureSha256": "064b514451c5fb9f9b2f77defd7489f73172ddd86ebd20f821b524fbdf462ab3",
+      "documentHashBasis": "sha256 of the captured catalog API response"
+    },
+    {
+      "id": "snhu-fall-2026-sport-course-psy108",
+      "title": "SNHU Fall 2026 online PSY108 Introduction to Psychology",
+      "kind": "university",
+      "roles": [
+        "curriculum"
+      ],
+      "checked": "2026-12-07",
+      "recheckBy": "2027-03-07",
+      "url": "https://snhu.kuali.co/api/v1/catalog/course/byId/69e917a2592741290eff3c61/6986170ca965636d2e772dba",
+      "capture": "content/source-captures/snhu-sport-management-2026-12-07/09706aa65add3070.txt",
+      "documentSha256": "09706aa65add3070037bf85a24e3b56e57b8cafcdb45017b67058ef6984cc7c5",
+      "captureSha256": "09706aa65add3070037bf85a24e3b56e57b8cafcdb45017b67058ef6984cc7c5",
+      "documentHashBasis": "sha256 of the captured catalog API response"
+    },
+    {
+      "id": "snhu-fall-2026-sport-course-ids405",
+      "title": "SNHU Fall 2026 online IDS405 Civic Responsibility for Social Change",
+      "kind": "university",
+      "roles": [
+        "curriculum"
+      ],
+      "checked": "2026-12-07",
+      "recheckBy": "2027-03-07",
+      "url": "https://snhu.kuali.co/api/v1/catalog/course/byId/69e917a2592741290eff3c61/653014191a27988b90a3c319",
+      "capture": "content/source-captures/snhu-sport-management-2026-12-07/791bb52fe0f1870e.txt",
+      "documentSha256": "791bb52fe0f1870e5ac38740682d68907e44e5e3bee5243182f65a1e4f78a0cc",
+      "captureSha256": "791bb52fe0f1870e5ac38740682d68907e44e5e3bee5243182f65a1e4f78a0cc",
+      "documentHashBasis": "sha256 of the captured catalog API response"
+    },
+    {
+      "id": "snhu-fall-2026-sport-course-acc201",
+      "title": "SNHU Fall 2026 online ACC201 Financial Accounting",
+      "kind": "university",
+      "roles": [
+        "curriculum"
+      ],
+      "checked": "2026-12-07",
+      "recheckBy": "2027-03-07",
+      "url": "https://snhu.kuali.co/api/v1/catalog/course/byId/69e917a2592741290eff3c61/60cb3b8c9d75358d3a8784a7",
+      "capture": "content/source-captures/snhu-sport-management-2026-12-07/1ac916399e0b0a26.txt",
+      "documentSha256": "1ac916399e0b0a26631774bdabdfc8066b1c0de34838e5eae7f0a632cff83114",
+      "captureSha256": "1ac916399e0b0a26631774bdabdfc8066b1c0de34838e5eae7f0a632cff83114",
+      "documentHashBasis": "sha256 of the captured catalog API response"
+    },
+    {
+      "id": "snhu-fall-2026-sport-course-acc202",
+      "title": "SNHU Fall 2026 online ACC202 Managerial Accounting",
+      "kind": "university",
+      "roles": [
+        "curriculum"
+      ],
+      "checked": "2026-12-07",
+      "recheckBy": "2027-03-07",
+      "url": "https://snhu.kuali.co/api/v1/catalog/course/byId/69e917a2592741290eff3c61/60cb3bb65ada37340bee08af",
+      "capture": "content/source-captures/snhu-sport-management-2026-12-07/07edcb690299f535.txt",
+      "documentSha256": "07edcb690299f535de87f1c26f2ca570d92faa3f616a97c2ea3a31e813c1d16f",
+      "captureSha256": "07edcb690299f535de87f1c26f2ca570d92faa3f616a97c2ea3a31e813c1d16f",
+      "documentHashBasis": "sha256 of the captured catalog API response"
+    },
+    {
+      "id": "snhu-fall-2026-sport-course-bus206",
+      "title": "SNHU Fall 2026 online BUS206 Business Law I",
+      "kind": "university",
+      "roles": [
+        "curriculum"
+      ],
+      "checked": "2026-12-07",
+      "recheckBy": "2027-03-07",
+      "url": "https://snhu.kuali.co/api/v1/catalog/course/byId/69e917a2592741290eff3c61/680113e484f6076d637ae8b6",
+      "capture": "content/source-captures/snhu-sport-management-2026-12-07/25565249c17f1a37.txt",
+      "documentSha256": "25565249c17f1a3743c9aef527bc78eb98b2524aec5aef30d9b5d8b77e3c20f7",
+      "captureSha256": "25565249c17f1a3743c9aef527bc78eb98b2524aec5aef30d9b5d8b77e3c20f7",
+      "documentHashBasis": "sha256 of the captured catalog API response"
+    },
+    {
+      "id": "snhu-fall-2026-sport-course-bus210",
+      "title": "SNHU Fall 2026 online BUS210 Managing and Leading in Business",
+      "kind": "university",
+      "roles": [
+        "curriculum"
+      ],
+      "checked": "2026-12-07",
+      "recheckBy": "2027-03-07",
+      "url": "https://snhu.kuali.co/api/v1/catalog/course/byId/69e917a2592741290eff3c61/63921228c61cfe8794e41f0d",
+      "capture": "content/source-captures/snhu-sport-management-2026-12-07/be6e887629609d8d.txt",
+      "documentSha256": "be6e887629609d8d2d0221fa188ccc639d0c4f9137bb691ce53909a336a58e68",
+      "captureSha256": "be6e887629609d8d2d0221fa188ccc639d0c4f9137bb691ce53909a336a58e68",
+      "documentHashBasis": "sha256 of the captured catalog API response"
+    },
+    {
+      "id": "snhu-fall-2026-sport-course-bus225",
+      "title": "SNHU Fall 2026 online BUS225 Critical Business Skills for Success",
+      "kind": "university",
+      "roles": [
+        "curriculum"
+      ],
+      "checked": "2026-12-07",
+      "recheckBy": "2027-03-07",
+      "url": "https://snhu.kuali.co/api/v1/catalog/course/byId/69e917a2592741290eff3c61/698c8f97caf3ddc3689a822c",
+      "capture": "content/source-captures/snhu-sport-management-2026-12-07/dab00c342bf50aad.txt",
+      "documentSha256": "dab00c342bf50aad41cb402fe2ed66c8a993a349aa245dc54374fba704b3f397",
+      "captureSha256": "dab00c342bf50aad41cb402fe2ed66c8a993a349aa245dc54374fba704b3f397",
+      "documentHashBasis": "sha256 of the captured catalog API response"
+    },
+    {
+      "id": "snhu-fall-2026-sport-course-bus400",
+      "title": "SNHU Fall 2026 online BUS400 Driving Business Opportunities",
+      "kind": "university",
+      "roles": [
+        "curriculum"
+      ],
+      "checked": "2026-12-07",
+      "recheckBy": "2027-03-07",
+      "url": "https://snhu.kuali.co/api/v1/catalog/course/byId/69e917a2592741290eff3c61/680114a384f6076d637af9ee",
+      "capture": "content/source-captures/snhu-sport-management-2026-12-07/ad2aae2f14a51589.txt",
+      "documentSha256": "ad2aae2f14a51589d615f04052d7db43efb2e596c9bb3695742c567a7a470fa7",
+      "captureSha256": "ad2aae2f14a51589d615f04052d7db43efb2e596c9bb3695742c567a7a470fa7",
+      "documentHashBasis": "sha256 of the captured catalog API response"
+    },
+    {
+      "id": "snhu-fall-2026-sport-course-fin320",
+      "title": "SNHU Fall 2026 online FIN320 Principles of Finance",
+      "kind": "university",
+      "roles": [
+        "curriculum"
+      ],
+      "checked": "2026-12-07",
+      "recheckBy": "2027-03-07",
+      "url": "https://snhu.kuali.co/api/v1/catalog/course/byId/69e917a2592741290eff3c61/61c101ff803278b67003996c",
+      "capture": "content/source-captures/snhu-sport-management-2026-12-07/33809a993327a0c3.txt",
+      "documentSha256": "33809a993327a0c3eff2c85d2acaea34bf9327fdbe8e959c88babc99dfd7cc63",
+      "captureSha256": "33809a993327a0c3eff2c85d2acaea34bf9327fdbe8e959c88babc99dfd7cc63",
+      "documentHashBasis": "sha256 of the captured catalog API response"
+    },
+    {
+      "id": "snhu-fall-2026-sport-course-int220",
+      "title": "SNHU Fall 2026 online INT220 Global Dimensions in Business",
+      "kind": "university",
+      "roles": [
+        "curriculum"
+      ],
+      "checked": "2026-12-07",
+      "recheckBy": "2027-03-07",
+      "url": "https://snhu.kuali.co/api/v1/catalog/course/byId/69e917a2592741290eff3c61/63f39580143bc856cd27e2fa",
+      "capture": "content/source-captures/snhu-sport-management-2026-12-07/2d0d678baa438162.txt",
+      "documentSha256": "2d0d678baa43816220392f038988fc087017756e3e3827b3459ec940ee235e9d",
+      "captureSha256": "2d0d678baa43816220392f038988fc087017756e3e3827b3459ec940ee235e9d",
+      "documentHashBasis": "sha256 of the captured catalog API response"
+    },
+    {
+      "id": "snhu-fall-2026-sport-course-mkt205",
+      "title": "SNHU Fall 2026 online MKT205 Applied Marketing Strategies",
+      "kind": "university",
+      "roles": [
+        "curriculum"
+      ],
+      "checked": "2026-12-07",
+      "recheckBy": "2027-03-07",
+      "url": "https://snhu.kuali.co/api/v1/catalog/course/byId/69e917a2592741290eff3c61/680117317d61ddae67483632",
+      "capture": "content/source-captures/snhu-sport-management-2026-12-07/8b4a36b4bb0a5773.txt",
+      "documentSha256": "8b4a36b4bb0a5773f06aff81990538a87c3fe89d6d5e8a6b474c777167f8b9e1",
+      "captureSha256": "8b4a36b4bb0a5773f06aff81990538a87c3fe89d6d5e8a6b474c777167f8b9e1",
+      "documentHashBasis": "sha256 of the captured catalog API response"
+    },
+    {
+      "id": "snhu-fall-2026-sport-course-qso321",
+      "title": "SNHU Fall 2026 online QSO321 People, Planet, and Profit",
+      "kind": "university",
+      "roles": [
+        "curriculum"
+      ],
+      "checked": "2026-12-07",
+      "recheckBy": "2027-03-07",
+      "url": "https://snhu.kuali.co/api/v1/catalog/course/byId/69e917a2592741290eff3c61/680117f4c948c896245a5adf",
+      "capture": "content/source-captures/snhu-sport-management-2026-12-07/a662bcd74c0571aa.txt",
+      "documentSha256": "a662bcd74c0571aaa6e42edd8714e03ed793b45fa9036f700afc8b8f3f94a010",
+      "captureSha256": "a662bcd74c0571aaa6e42edd8714e03ed793b45fa9036f700afc8b8f3f94a010",
+      "documentHashBasis": "sha256 of the captured catalog API response"
+    },
+    {
+      "id": "snhu-fall-2026-sport-course-spt111",
+      "title": "SNHU Fall 2026 online SPT111 Introduction to Sport Management",
+      "kind": "university",
+      "roles": [
+        "curriculum"
+      ],
+      "checked": "2026-12-07",
+      "recheckBy": "2027-03-07",
+      "url": "https://snhu.kuali.co/api/v1/catalog/course/byId/69e917a2592741290eff3c61/6801b2f1ce61371814bb2284",
+      "capture": "content/source-captures/snhu-sport-management-2026-12-07/037930d27cf323ee.txt",
+      "documentSha256": "037930d27cf323ee81a24048463f83b7cbd183156cd1b1fa1630689aa1385cf4",
+      "captureSha256": "037930d27cf323ee81a24048463f83b7cbd183156cd1b1fa1630689aa1385cf4",
+      "documentHashBasis": "sha256 of the captured catalog API response"
+    },
+    {
+      "id": "snhu-fall-2026-sport-course-spt208",
+      "title": "SNHU Fall 2026 online SPT208 Sport Marketing",
+      "kind": "university",
+      "roles": [
+        "curriculum"
+      ],
+      "checked": "2026-12-07",
+      "recheckBy": "2027-03-07",
+      "url": "https://snhu.kuali.co/api/v1/catalog/course/byId/69e917a2592741290eff3c61/6801b43d87cd9d76aa27c449",
+      "capture": "content/source-captures/snhu-sport-management-2026-12-07/96e78105c497ae7d.txt",
+      "documentSha256": "96e78105c497ae7df3ec1af2e426a26c1710a0d236ad54f6a33d0b6f2064732d",
+      "captureSha256": "96e78105c497ae7df3ec1af2e426a26c1710a0d236ad54f6a33d0b6f2064732d",
+      "documentHashBasis": "sha256 of the captured catalog API response"
+    },
+    {
+      "id": "snhu-fall-2026-sport-course-spt333",
+      "title": "SNHU Fall 2026 online SPT333 Sport, Society, and Ethics",
+      "kind": "university",
+      "roles": [
+        "curriculum"
+      ],
+      "checked": "2026-12-07",
+      "recheckBy": "2027-03-07",
+      "url": "https://snhu.kuali.co/api/v1/catalog/course/byId/69e917a2592741290eff3c61/6801b536c948c89624630534",
+      "capture": "content/source-captures/snhu-sport-management-2026-12-07/b36e18bdd76f5452.txt",
+      "documentSha256": "b36e18bdd76f5452e17c08589365b8ca6f427744cb08e67dcc392215edfd70eb",
+      "captureSha256": "b36e18bdd76f5452e17c08589365b8ca6f427744cb08e67dcc392215edfd70eb",
+      "documentHashBasis": "sha256 of the captured catalog API response"
+    },
+    {
+      "id": "snhu-fall-2026-sport-course-spt340",
+      "title": "SNHU Fall 2026 online SPT340 Practicum in Sport Management",
+      "kind": "university",
+      "roles": [
+        "curriculum"
+      ],
+      "checked": "2026-12-07",
+      "recheckBy": "2027-03-07",
+      "url": "https://snhu.kuali.co/api/v1/catalog/course/byId/69e917a2592741290eff3c61/68014406e1da30a540ab296b",
+      "capture": "content/source-captures/snhu-sport-management-2026-12-07/1699fc13521f3ea8.txt",
+      "documentSha256": "1699fc13521f3ea8d484653bcc6c15d70a60ceff2def93595b5afe5a1fb5ac7d",
+      "captureSha256": "1699fc13521f3ea8d484653bcc6c15d70a60ceff2def93595b5afe5a1fb5ac7d",
+      "documentHashBasis": "sha256 of the captured catalog API response"
+    },
+    {
+      "id": "snhu-fall-2026-sport-course-spt465",
+      "title": "SNHU Fall 2026 online SPT465 Global Sport Business",
+      "kind": "university",
+      "roles": [
+        "curriculum"
+      ],
+      "checked": "2026-12-07",
+      "recheckBy": "2027-03-07",
+      "url": "https://snhu.kuali.co/api/v1/catalog/course/byId/69e917a2592741290eff3c61/680136db51f88b7d73e6328e",
+      "capture": "content/source-captures/snhu-sport-management-2026-12-07/94272ff13e102bc4.txt",
+      "documentSha256": "94272ff13e102bc40887ba74c3c91b5b8b78272bc6163fc242af0ce04505612a",
+      "captureSha256": "94272ff13e102bc40887ba74c3c91b5b8b78272bc6163fc242af0ce04505612a",
+      "documentHashBasis": "sha256 of the captured catalog API response"
+    },
+    {
+      "id": "snhu-fall-2026-sport-course-bus496",
+      "title": "SNHU Fall 2026 online BUS496 Advanced Experiential Learning for Business",
+      "kind": "university",
+      "roles": [
+        "curriculum"
+      ],
+      "checked": "2026-12-07",
+      "recheckBy": "2027-03-07",
+      "url": "https://snhu.kuali.co/api/v1/catalog/course/byId/69e917a2592741290eff3c61/6801154b95e6c3016c2fda46",
+      "capture": "content/source-captures/snhu-sport-management-2026-12-07/37b23eb1d850ce65.txt",
+      "documentSha256": "37b23eb1d850ce6533676e043b8979249a3039656b4f96960ed5773aac06a3cd",
+      "captureSha256": "37b23eb1d850ce6533676e043b8979249a3039656b4f96960ed5773aac06a3cd",
+      "documentHashBasis": "sha256 of the captured catalog API response"
+    },
+    {
+      "id": "snhu-fall-2026-sport-course-spt491",
+      "title": "SNHU Fall 2026 online SPT491 Sport Management Internship",
+      "kind": "university",
+      "roles": [
+        "curriculum"
+      ],
+      "checked": "2026-12-07",
+      "recheckBy": "2027-03-07",
+      "url": "https://snhu.kuali.co/api/v1/catalog/course/byId/69e917a2592741290eff3c61/680142d1ce61371814b6866d",
+      "capture": "content/source-captures/snhu-sport-management-2026-12-07/f9b2a51b315f40cf.txt",
+      "documentSha256": "f9b2a51b315f40cfe8af0b780c5ce0e922ee1201f666ace64ff2d67a843980a3",
+      "captureSha256": "f9b2a51b315f40cfe8af0b780c5ce0e922ee1201f666ace64ff2d67a843980a3",
+      "documentHashBasis": "sha256 of the captured catalog API response"
+    },
+    {
+      "id": "snhu-fall-2026-sport-course-spt461",
+      "title": "SNHU Fall 2026 online SPT461 Seminar in Sport Management (Capstone)",
+      "kind": "university",
+      "roles": [
+        "curriculum"
+      ],
+      "checked": "2026-12-07",
+      "recheckBy": "2027-03-07",
+      "url": "https://snhu.kuali.co/api/v1/catalog/course/byId/69e917a2592741290eff3c61/6801392984f6076d637da40d",
+      "capture": "content/source-captures/snhu-sport-management-2026-12-07/f36c3765d5787163.txt",
+      "documentSha256": "f36c3765d5787163f1cd655a0ccf0026aee5caebc02504f420e0e1263a707d80",
+      "captureSha256": "f36c3765d5787163f1cd655a0ccf0026aee5caebc02504f420e0e1263a707d80",
+      "documentHashBasis": "sha256 of the captured catalog API response"
+    },
+    {
+      "id": "snhu-fall-2026-sport-course-spt200",
+      "title": "SNHU Fall 2026 online SPT200 Sport Business",
+      "kind": "university",
+      "roles": [
+        "curriculum"
+      ],
+      "checked": "2026-12-07",
+      "recheckBy": "2027-03-07",
+      "url": "https://snhu.kuali.co/api/v1/catalog/course/byId/69e917a2592741290eff3c61/60f1bc1e5abc29c3d154c695",
+      "capture": "content/source-captures/snhu-sport-management-2026-12-07/7cb2a6105ea4b2d6.txt",
+      "documentSha256": "7cb2a6105ea4b2d676511e4636db03a681202a56566dbb27f7f2145b7612504a",
+      "captureSha256": "7cb2a6105ea4b2d676511e4636db03a681202a56566dbb27f7f2145b7612504a",
+      "documentHashBasis": "sha256 of the captured catalog API response"
+    },
+    {
+      "id": "snhu-fall-2026-sport-course-spt307",
+      "title": "SNHU Fall 2026 online SPT307 Sport Law",
+      "kind": "university",
+      "roles": [
+        "curriculum"
+      ],
+      "checked": "2026-12-07",
+      "recheckBy": "2027-03-07",
+      "url": "https://snhu.kuali.co/api/v1/catalog/course/byId/69e917a2592741290eff3c61/687ebad5b140909af7c483a1",
+      "capture": "content/source-captures/snhu-sport-management-2026-12-07/f6c09bbcc446528f.txt",
+      "documentSha256": "f6c09bbcc446528fd739270bff6069869f2fa0dfdb97d2fde1c4b32a536cb121",
+      "captureSha256": "f6c09bbcc446528fd739270bff6069869f2fa0dfdb97d2fde1c4b32a536cb121",
+      "documentHashBasis": "sha256 of the captured catalog API response"
+    },
+    {
+      "id": "snhu-fall-2026-sport-course-eng220",
+      "title": "SNHU Fall 2026 online ENG220 Business Communication",
+      "kind": "university",
+      "roles": [
+        "curriculum"
+      ],
+      "checked": "2026-12-07",
+      "recheckBy": "2027-03-07",
+      "url": "https://snhu.kuali.co/api/v1/catalog/course/byId/69e917a2592741290eff3c61/63e0f8ebdedecd767c99320f",
+      "capture": "content/source-captures/snhu-sport-management-2026-12-07/b8237d82632afd14.txt",
+      "documentSha256": "b8237d82632afd14e3d9ed2aceae084dbda21698466417e46fde23db79f85818",
+      "captureSha256": "b8237d82632afd14e3d9ed2aceae084dbda21698466417e46fde23db79f85818",
+      "documentHashBasis": "sha256 of the captured catalog API response"
+    },
+    {
+      "id": "snhu-fall-2026-sport-course-ol215",
+      "title": "SNHU Fall 2026 online OL215 Principles of Management",
+      "kind": "university",
+      "roles": [
+        "curriculum"
+      ],
+      "checked": "2026-12-07",
+      "recheckBy": "2027-03-07",
+      "url": "https://snhu.kuali.co/api/v1/catalog/course/byId/69e917a2592741290eff3c61/6745d0bdf59120202e03ce04",
+      "capture": "content/source-captures/snhu-sport-management-2026-12-07/4842e5534033025e.txt",
+      "documentSha256": "4842e5534033025e4b6702db7ee13cb5cfa05d411e2a84276ae906d512425d12",
+      "captureSha256": "4842e5534033025e4b6702db7ee13cb5cfa05d411e2a84276ae906d512425d12",
+      "documentHashBasis": "sha256 of the captured catalog API response"
+    },
+    {
+      "id": "snhu-fall-2026-sport-course-ol342",
+      "title": "SNHU Fall 2026 online OL342 Organizational Behavior",
+      "kind": "university",
+      "roles": [
+        "curriculum"
+      ],
+      "checked": "2026-12-07",
+      "recheckBy": "2027-03-07",
+      "url": "https://snhu.kuali.co/api/v1/catalog/course/byId/69e917a2592741290eff3c61/69de384ae92a11c4d2507c61",
+      "capture": "content/source-captures/snhu-sport-management-2026-12-07/f4760e65c9417678.txt",
+      "documentSha256": "f4760e65c9417678c5859bfb8d3530383d6349e32ed2f4d4c9f1c1f6be50dbc3",
+      "captureSha256": "f4760e65c9417678c5859bfb8d3530383d6349e32ed2f4d4c9f1c1f6be50dbc3",
+      "documentHashBasis": "sha256 of the captured catalog API response"
+    },
+    {
+      "id": "snhu-fall-2026-sport-course-qso340",
+      "title": "SNHU Fall 2026 online QSO340 Project Management",
+      "kind": "university",
+      "roles": [
+        "curriculum"
+      ],
+      "checked": "2026-12-07",
+      "recheckBy": "2027-03-07",
+      "url": "https://snhu.kuali.co/api/v1/catalog/course/byId/69e917a2592741290eff3c61/683603dd47556783ff33e37d",
+      "capture": "content/source-captures/snhu-sport-management-2026-12-07/8bf0d596aa76865e.txt",
+      "documentSha256": "8bf0d596aa76865e3b7be4c1cba21410f7fe362cacd93add09a261c9adc94f60",
+      "captureSha256": "8bf0d596aa76865e3b7be4c1cba21410f7fe362cacd93add09a261c9adc94f60",
+      "documentHashBasis": "sha256 of the captured catalog API response"
+    },
+    {
+      "id": "snhu-fall-2026-sport-course-qso330",
+      "title": "SNHU Fall 2026 online QSO330 Supply Chain Management",
+      "kind": "university",
+      "roles": [
+        "curriculum"
+      ],
+      "checked": "2026-12-07",
+      "recheckBy": "2027-03-07",
+      "url": "https://snhu.kuali.co/api/v1/catalog/course/byId/69e917a2592741290eff3c61/68a36a1737a99158f3121d70",
+      "capture": "content/source-captures/snhu-sport-management-2026-12-07/ed2ffe468080442b.txt",
+      "documentSha256": "ed2ffe468080442b269feb4367794073c44ba09f2af6868476b8f682126eaee6",
+      "captureSha256": "ed2ffe468080442b269feb4367794073c44ba09f2af6868476b8f682126eaee6",
+      "documentHashBasis": "sha256 of the captured catalog API response"
+    },
+    {
+      "id": "snhu-sport-management-award-sdcm-0027-2026-12-07",
+      "title": "SNHU Credit for Prior Learning award for Business 111: Principles of Supervision",
+      "kind": "university",
+      "roles": [
+        "transfer-equivalency"
+      ],
+      "checked": "2026-12-07",
+      "recheckBy": "2027-03-07",
+      "url": "https://snhu.kuali.co/api/v1/catalog/experience/62d0386e064ce7001cec61d1/SyZI9--0I",
+      "capture": "content/source-captures/snhu-sport-management-2026-12-07/778cfc80860bf2cc.txt",
+      "documentSha256": "778cfc80860bf2cc0a1e21ec17933bae5e16cee1af8716c509edfb7dc4148519",
+      "captureSha256": "778cfc80860bf2cc0a1e21ec17933bae5e16cee1af8716c509edfb7dc4148519",
+      "documentHashBasis": "sha256 of the captured catalog API response"
+    },
+    {
+      "id": "snhu-sport-management-award-sdcm-0055-2026-12-07",
+      "title": "SNHU Credit for Prior Learning award for Communications 101: Public Speaking",
+      "kind": "university",
+      "roles": [
+        "transfer-equivalency"
+      ],
+      "checked": "2026-12-07",
+      "recheckBy": "2027-03-07",
+      "url": "https://snhu.kuali.co/api/v1/catalog/experience/62d0386e064ce7001cec61d1/rJ0qouxP_",
+      "capture": "content/source-captures/snhu-sport-management-2026-12-07/14c8da367972f3eb.txt",
+      "documentSha256": "14c8da367972f3eb532432bb6bf2bac778d653528fead25c538e8329fb29ebcb",
+      "captureSha256": "14c8da367972f3eb532432bb6bf2bac778d653528fead25c538e8329fb29ebcb",
+      "documentHashBasis": "sha256 of the captured catalog API response"
+    },
+    {
+      "id": "snhu-sport-management-award-sdcm-0237-2026-12-07",
+      "title": "SNHU Credit for Prior Learning award for English 301: World Literature",
+      "kind": "university",
+      "roles": [
+        "transfer-equivalency"
+      ],
+      "checked": "2026-12-07",
+      "recheckBy": "2027-03-07",
+      "url": "https://snhu.kuali.co/api/v1/catalog/experience/62d0386e064ce7001cec61d1/S1XnDAVRD",
+      "capture": "content/source-captures/snhu-sport-management-2026-12-07/43ba8a606d855366.txt",
+      "documentSha256": "43ba8a606d855366f93a8be65222c7a154c36035c2a5ea13244c17f0169a3f55",
+      "captureSha256": "43ba8a606d855366f93a8be65222c7a154c36035c2a5ea13244c17f0169a3f55",
+      "documentHashBasis": "sha256 of the captured catalog API response"
+    },
+    {
+      "id": "snhu-fall-2026-sport-course-psy211",
+      "title": "SNHU Fall 2026 online PSY211 Lifespan Development",
+      "kind": "university",
+      "roles": [
+        "curriculum"
+      ],
+      "checked": "2026-12-07",
+      "recheckBy": "2027-03-07",
+      "url": "https://snhu.kuali.co/api/v1/catalog/course/byId/69e917a2592741290eff3c61/632dcf65ac81d0ff9d2c1f9e",
+      "capture": "content/source-captures/snhu-sport-management-2026-12-07/0f9684c77cd1ca49.txt",
+      "documentSha256": "0f9684c77cd1ca494b83743422e92b168996f1f9cfae78c376ce74480a470d6a",
+      "captureSha256": "0f9684c77cd1ca494b83743422e92b168996f1f9cfae78c376ce74480a470d6a",
+      "documentHashBasis": "sha256 of the captured catalog API response"
+    },
+    {
+      "id": "snhu-online-sport-internship-handbook",
+      "title": "SNHU online internship handbook and eligibility rules",
+      "url": "https://pages.snhu.edu/students/handbooks/Internship_Handbook.pdf",
+      "kind": "university",
+      "roles": [
+        "policy"
+      ],
+      "checked": "2026-12-07",
+      "capture": "content/source-captures/e1dfe17751bfad53.txt",
+      "captureSha256": "e1dfe17751bfad539af3723ef97e13fbeabf88fcf52b1d2de969c29cb8e2d4b7"
+    }
+  ],
+  "modelSourceIds": [
+    "snhu-fall-2026-bs-sport-management",
+    "snhu-online-bs-sport-management-2026-12-07",
+    "snhu-catalog-fall-2026-transfer-credit-policy",
+    "snhu-catalog-fall-2026-credit-for-prior-learning-policy",
+    "snhu-catalog-fall-2026-institutional-credit-policy",
+    "snhu-catalog-fall-2026-first-year-cornerstone-policy",
+    "snhu-catalog-fall-2026-gen-ed-anti-encroachment-policy",
+    "snhu-catalog-fall-2026-gen-ed-transfer-policy",
+    "snhu-catalog-fall-2026-degree-requirements-policy",
+    "snhu-catalog-fall-2026-general-education",
+    "snhu-catalog-fall-2026-business-core",
+    "snhu-transferring-credits-page",
+    "snhu-online-tuition-page",
+    "snhu-online-sport-internship-handbook"
+  ],
+  "modelFields": {
+    "catalogYear": "2026-2027",
+    "catalogIdentity": {
+      "kind": "reviewed-current-catalog",
+      "label": "SNHU University Catalog - Fall 2026: Sport Management (BS) (BS.SPT)",
+      "sourceUrl": "https://snhu.kuali.co/api/v1/catalog/program/69e917a2592741290eff3c61/4JobENUKe",
+      "checkedOn": "2026-12-07"
+    },
+    "defaultProviders": [
+      "Sophia",
+      "Study.com",
+      "StraighterLine",
+      "CLEP",
+      "UPI Study"
+    ],
+    "institutionMinCredits": 30,
+    "majorMinInstitutionCredits": 12,
+    "upperMinCredits": 0,
+    "policyEvidence": {
+      "externalMaxCredits": {
+        "value": 90,
+        "creditSystem": "semester",
+        "sourceIds": [
+          "snhu-catalog-fall-2026-institutional-credit-policy",
+          "snhu-transferring-credits-page",
+          "snhu-online-bs-sport-management-2026-12-07"
+        ],
+        "quotes": [
+          {
+            "sourceId": "snhu-catalog-fall-2026-institutional-credit-policy",
+            "text": "Bachelor's</td>"
+          },
+          {
+            "sourceId": "snhu-transferring-credits-page",
+            "text": "you can transfer in up to 90 credits"
+          },
+          {
+            "sourceId": "snhu-online-bs-sport-management-2026-12-07",
+            "text": "We also accept up to 90 transfer credits"
+          }
+        ],
+        "scope": "Up to 90 transfer credits for the 120-credit BS in Sport Management. Complete 30 credits at SNHU, including at least 12 in the major."
+      },
+      "institutionMinCredits": {
+        "value": 30,
+        "creditSystem": "semester",
+        "sourceIds": [
+          "snhu-catalog-fall-2026-institutional-credit-policy"
+        ],
+        "quotes": [
+          {
+            "sourceId": "snhu-catalog-fall-2026-institutional-credit-policy",
+            "text": "Minimum Institutional Credit Hours Required within the Major"
+          },
+          {
+            "sourceId": "snhu-catalog-fall-2026-institutional-credit-policy",
+            "text": "Bachelor's</td>"
+          }
+        ],
+        "scope": "Complete at least 30 institutional credits, including 12 within the major."
+      },
+      "upperMinCredits": {
+        "value": 0,
+        "creditSystem": "semester",
+        "sourceIds": [
+          "snhu-catalog-fall-2026-degree-requirements-policy",
+          "snhu-fall-2026-bs-sport-management"
+        ],
+        "quotes": [
+          {
+            "sourceId": "snhu-catalog-fall-2026-degree-requirements-policy",
+            "text": "A minimum of 120 credits of work in a bachelor’s degree program"
+          },
+          {
+            "sourceId": "snhu-fall-2026-bs-sport-management",
+            "text": "Grand Total Credits:<!-- --> <strong>120</strong>"
+          }
+        ],
+        "scope": "SNHU does not publish a separate upper-division credit minimum for this program. The required courses, capstone, electives and any graduate-course conditions continue to apply."
+      },
+      "alternativeMaxCredits": {
+        "value": null,
+        "status": "no-separate-limit-published",
+        "sourceIds": [
+          "snhu-catalog-fall-2026-credit-for-prior-learning-policy",
+          "snhu-catalog-fall-2026-institutional-credit-policy"
+        ],
+        "quotes": [
+          {
+            "sourceId": "snhu-catalog-fall-2026-credit-for-prior-learning-policy",
+            "text": "Regardless of the total number of credits awarded, students must meet minimum degree, program and institutional credit requirements, as appropriate."
+          },
+          {
+            "sourceId": "snhu-catalog-fall-2026-credit-for-prior-learning-policy",
+            "text": "Credit for Prior Learning may fulfill up to 25% of the total credit requirements for certificates or degrees of 30 credits or fewer."
+          },
+          {
+            "sourceId": "snhu-catalog-fall-2026-institutional-credit-policy",
+            "text": "Minimum Institutional Credit Hours Required within the Major"
+          },
+          {
+            "sourceId": "snhu-catalog-fall-2026-institutional-credit-policy",
+            "text": "Bachelor's</td>"
+          }
+        ],
+        "checkedOn": "2026-12-07",
+        "scope": "The separate 25% Prior Learning limit applies to certificates or degrees of 30 credits or fewer. The 120-credit bachelor’s has 30 institutional and 12 major institutional credits required."
+      }
+    },
+    "policyReview": [
+      {
+        "field": "alternativeMaxCredits",
+        "status": "resolved",
+        "resolution": "no-separate-limit-published",
+        "sourceIds": [
+          "snhu-catalog-fall-2026-credit-for-prior-learning-policy",
+          "snhu-catalog-fall-2026-institutional-credit-policy"
+        ],
+        "quotes": [
+          {
+            "sourceId": "snhu-catalog-fall-2026-credit-for-prior-learning-policy",
+            "text": "Regardless of the total number of credits awarded, students must meet minimum degree, program and institutional credit requirements, as appropriate."
+          },
+          {
+            "sourceId": "snhu-catalog-fall-2026-credit-for-prior-learning-policy",
+            "text": "Credit for Prior Learning may fulfill up to 25% of the total credit requirements for certificates or degrees of 30 credits or fewer."
+          },
+          {
+            "sourceId": "snhu-catalog-fall-2026-institutional-credit-policy",
+            "text": "Minimum Institutional Credit Hours Required within the Major"
+          },
+          {
+            "sourceId": "snhu-catalog-fall-2026-institutional-credit-policy",
+            "text": "Bachelor's</td>"
+          }
+        ],
+        "checkedOn": "2026-12-07",
+        "message": "The separate 25% Credit for Prior Learning limit applies to programs of 30 credits or less. SNHU requires 30 institutional credits, including 12 in the major, for this bachelor’s degree."
+      }
+    ],
+    "policySourceIds": [
+      "snhu-catalog-fall-2026-transfer-credit-policy",
+      "snhu-catalog-fall-2026-credit-for-prior-learning-policy",
+      "snhu-catalog-fall-2026-institutional-credit-policy",
+      "snhu-catalog-fall-2026-first-year-cornerstone-policy",
+      "snhu-catalog-fall-2026-gen-ed-anti-encroachment-policy",
+      "snhu-catalog-fall-2026-gen-ed-transfer-policy",
+      "snhu-catalog-fall-2026-degree-requirements-policy"
+    ],
+    "pricing": {
+      "model": "per-credit",
+      "amount": 354,
+      "period": "credit",
+      "currency": "USD",
+      "fees": [
+        {
+          "id": "conferral-fee",
+          "label": "Conferral fee",
+          "amount": 100,
+          "per": "degree",
+          "currency": "USD"
+        }
+      ],
+      "sourceIds": [
+        "snhu-online-tuition-page"
+      ],
+      "sourceUrl": "https://www.snhu.edu/tuition-and-financial-aid/online",
+      "checkedOn": "2026-12-03",
+      "quotes": [
+        {
+          "sourceId": "snhu-online-tuition-page",
+          "text": "$354/credit for undergraduate degrees"
+        },
+        {
+          "sourceId": "snhu-online-tuition-page",
+          "text": "online undergraduate credits are $354 each, and you’ll need 60 credits for an associate degree and 120 for a bachelor’s."
+        },
+        {
+          "sourceId": "snhu-online-tuition-page",
+          "text": "All students who petition to graduate will be assessed a $100 conferral fee."
+        }
+      ],
+      "notes": [
+        "Estimate: $354 per credit for online undergraduate courses, plus the $100 conferral fee when you petition to graduate.",
+        "Grants, scholarships, military and partner rates are not applied."
+      ],
+      "exclusions": [
+        "Textbooks and course materials are not included.",
+        "Outside-provider subscriptions and exam fees are estimated separately."
+      ]
+    },
+    "paceModel": "course-term",
+    "termWeeks": 8,
+    "paceSourceUrl": "https://www.snhu.edu/online-degrees/bachelors/bs-in-sport-management",
+    "paceSourceIds": [
+      "snhu-online-bs-sport-management-2026-12-07"
+    ],
+    "paceCheckedOn": "2026-12-07",
+    "pacePolicy": {
+      "termWeeks": 8,
+      "sourceIds": [
+        "snhu-online-bs-sport-management-2026-12-07"
+      ],
+      "basis": "SNHU lists eight-week terms and a weekly assignment schedule in Brightspace."
+    },
+    "coverage": "complete",
+    "completeExecutablePathway": true,
+    "coverageLabel": "Reviewed 120-credit online degree ledger, named SNHU courses and published receiving awards.",
+    "curriculumSections": [
+      {
+        "id": "general-education",
+        "title": "General Education: The Commons (42 credits)",
+        "parentId": "general",
+        "requirementIds": [
+          "gen-csoj",
+          "gen-chum",
+          "gen-ceng-1",
+          "gen-ceng-2",
+          "gen-cmat",
+          "gen-csst",
+          "gen-eeth",
+          "gen-ecce",
+          "gen-ehps",
+          "gen-esmf",
+          "gen-espe",
+          "gen-exploration-1",
+          "gen-exploration-2",
+          "gen-clme"
+        ],
+        "sourceId": "snhu-fall-2026-bs-sport-management"
+      },
+      {
+        "id": "business-core",
+        "title": "Business Core (30 credits)",
+        "parentId": "major",
+        "requirementIds": [
+          "acc201",
+          "acc202",
+          "bus206",
+          "bus210",
+          "bus225",
+          "bus400",
+          "fin320",
+          "int220",
+          "mkt205",
+          "qso321"
+        ],
+        "sourceId": "snhu-fall-2026-bs-sport-management"
+      },
+      {
+        "id": "major-courses",
+        "title": "Sport Management major (24 credits)",
+        "parentId": "major",
+        "requirementIds": [
+          "spt111",
+          "spt208",
+          "spt333",
+          "spt340",
+          "spt465",
+          "bus496",
+          "spt491",
+          "spt461"
+        ],
+        "sourceId": "snhu-fall-2026-bs-sport-management"
+      },
+      {
+        "id": "major-electives",
+        "title": "Sport Management electives (6 credits)",
+        "parentId": "major",
+        "requirementIds": [
+          "spt200",
+          "spt307"
+        ],
+        "sourceId": "snhu-fall-2026-bs-sport-management"
+      },
+      {
+        "id": "free-electives",
+        "title": "Free electives (18 credits)",
+        "parentId": "elective",
+        "requirementIds": [
+          "eng220",
+          "psy211",
+          "ol215",
+          "ol342",
+          "qso340",
+          "qso330"
+        ],
+        "sourceId": "snhu-fall-2026-bs-sport-management"
+      }
+    ],
+    "rulesNotes": [
+      "SNHU evaluates the original, official transcript or score report and counts each receiving course once. The university makes the transfer decision.",
+      "After SNHU evaluates 12 or more transferable credits, the First Year Cornerstone policy allows General Education elective credits to satisfy six credits across Cornerstone Humanities, Social Justice and Sustainability. SNHU still requires a direct equivalent or SNHU course for either Cornerstone Social Justice or Sustainability. Ask your advisor which courses fill those slots.",
+      "The selected three-credit BUS496 and three-credit SPT491 combination fills six experiential credits. The separate three-credit SPT340 practicum includes supervised fieldwork and scheduled seminars.",
+      "The plan uses undergraduate SPT465 for the global-sports choice and named undergraduate free electives. The catalog lists additional graduate choices under SNHU’s graduate-course eligibility policy.",
+      "SNHU’s catalog requires a minimum 2.5 cumulative GPA for the Sport Management BS."
+    ],
+    "unresolved": [
+      {
+        "id": "snhu-sport-management-transfer-request",
+        "owner": "student",
+        "status": "personal-task",
+        "kind": "school-preapproval",
+        "sourceIds": [
+          "snhu-catalog-fall-2026-transfer-credit-policy"
+        ],
+        "message": "If you are already enrolled at SNHU, submit the Request to Take Courses at Another Institution before taking a course elsewhere and send the official transcript after completing it."
+      },
+      {
+        "id": "snhu-sport-management-practicum",
+        "owner": "student",
+        "status": "personal-task",
+        "sourceIds": [
+          "snhu-fall-2026-sport-course-spt340"
+        ],
+        "message": "Arrange supervised field experience and attend scheduled practicum seminars for SPT340 after completing 30 credits."
+      },
+      {
+        "id": "snhu-sport-management-internship",
+        "owner": "student",
+        "status": "personal-task",
+        "sourceIds": [
+          "snhu-fall-2026-sport-course-spt491",
+          "snhu-online-sport-internship-handbook"
+        ],
+        "message": "Complete the pre-internship survey. Contact SNHU to approve your site, supervisor, hours and three-credit SPT491 registration before beginning the internship."
+      },
+      {
+        "id": "snhu-sport-management-capstone-permission",
+        "owner": "student",
+        "status": "personal-task",
+        "sourceIds": [
+          "snhu-fall-2026-sport-course-spt461"
+        ],
+        "message": "Obtain instructor permission for SPT461 after completing 90 credits."
+      },
+      {
+        "id": "snhu-sport-management-cumulative-gpa",
+        "owner": "student",
+        "status": "personal-task",
+        "sourceIds": [
+          "snhu-catalog-fall-2026-degree-requirements-policy"
+        ],
+        "message": "Maintain a cumulative GPA of at least 2.5 for the Sport Management BS."
+      }
+    ]
+  },
+  "requirements": [
+    {
+      "id": "gen-csoj",
+      "code": "IDS105",
+      "title": "Cornerstone Social Justice (CSOJ) · Cultural Awareness and Online Learning",
+      "credits": 3,
+      "category": "general",
+      "group": "general-education",
+      "subgroup": "foundation",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "snhu-fall-2026-bs-sport-management",
+        "snhu-fall-2026-sport-course-ids105",
+        "snhu-catalog-fall-2026-general-education",
+        "snhu-catalog-fall-2026-first-year-cornerstone-policy"
+      ],
+      "quotes": [
+        {
+          "sourceId": "snhu-fall-2026-sport-course-ids105",
+          "text": "\"__catalogCourseId\":\"IDS105\""
+        },
+        {
+          "sourceId": "snhu-fall-2026-sport-course-ids105",
+          "text": "Cultural Awareness and Online Learning"
+        },
+        {
+          "sourceId": "snhu-catalog-fall-2026-general-education",
+          "text": "IDS105</a>"
+        },
+        {
+          "sourceId": "snhu-catalog-fall-2026-first-year-cornerstone-policy",
+          "text": "The remaining 6 credits of Cornerstone Humanities, Social Justice, and Sustainability coursework may be fulfilled with General Education elective credits."
+        }
+      ],
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-ids105",
+            "provider": "University",
+            "code": "IDS105",
+            "title": "Cultural Awareness and Online Learning",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-fall-2026-bs-sport-management",
+              "snhu-fall-2026-sport-course-ids105",
+              "snhu-catalog-fall-2026-general-education",
+              "snhu-catalog-fall-2026-first-year-cornerstone-policy"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "notes": "The named SNHU course is the default. Ask SNHU to evaluate any General Education elective substitution under its First Year Cornerstone policy."
+    },
+    {
+      "id": "gen-chum",
+      "code": "HUM102",
+      "title": "Cornerstone Humanities (CHUM) · Self, Society, and the Humanities",
+      "credits": 3,
+      "category": "general",
+      "group": "general-education",
+      "subgroup": "foundation",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "snhu-fall-2026-bs-sport-management",
+        "snhu-fall-2026-sport-course-hum102",
+        "snhu-catalog-fall-2026-general-education",
+        "snhu-catalog-fall-2026-first-year-cornerstone-policy"
+      ],
+      "quotes": [
+        {
+          "sourceId": "snhu-fall-2026-sport-course-hum102",
+          "text": "\"__catalogCourseId\":\"HUM102\""
+        },
+        {
+          "sourceId": "snhu-fall-2026-sport-course-hum102",
+          "text": "Self, Society, and the Humanities"
+        },
+        {
+          "sourceId": "snhu-catalog-fall-2026-general-education",
+          "text": "HUM102</a>"
+        },
+        {
+          "sourceId": "snhu-catalog-fall-2026-first-year-cornerstone-policy",
+          "text": "The remaining 6 credits of Cornerstone Humanities, Social Justice, and Sustainability coursework may be fulfilled with General Education elective credits."
+        }
+      ],
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-hum102",
+            "provider": "University",
+            "code": "HUM102",
+            "title": "Self, Society, and the Humanities",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-fall-2026-bs-sport-management",
+              "snhu-fall-2026-sport-course-hum102",
+              "snhu-catalog-fall-2026-general-education"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "notes": "The named SNHU course is the default. Ask SNHU to evaluate any General Education elective substitution under its First Year Cornerstone policy."
+    },
+    {
+      "id": "gen-ceng-1",
+      "code": "ENG130",
+      "title": "Cornerstone English, first course (CENG) · Foundations of Written Communication",
+      "credits": 3,
+      "category": "general",
+      "group": "general-education",
+      "subgroup": "foundation",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "snhu-fall-2026-bs-sport-management",
+        "snhu-fall-2026-sport-course-eng130",
+        "snhu-catalog-fall-2026-general-education"
+      ],
+      "quotes": [
+        {
+          "sourceId": "snhu-fall-2026-sport-course-eng130",
+          "text": "\"__catalogCourseId\":\"ENG130\""
+        },
+        {
+          "sourceId": "snhu-fall-2026-sport-course-eng130",
+          "text": "Foundations of Written Communication"
+        },
+        {
+          "sourceId": "snhu-catalog-fall-2026-general-education",
+          "text": "ENG130</a>"
+        }
+      ],
+      "optionRows": [
+        "snhu-cpl-clep-clep-0041@snhu-exact-named-course",
+        "snhu-cpl-sophia-soph-0015@snhu-exact-named-course",
+        "snhu-cpl-straighterline-oosl-0005@snhu-exact-named-course",
+        "snhu-cpl-study-com-sdcm-0057@snhu-exact-named-course",
+        {
+          "inline": {
+            "id": "university-eng130",
+            "provider": "University",
+            "code": "ENG130",
+            "title": "Foundations of Written Communication",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-fall-2026-bs-sport-management",
+              "snhu-fall-2026-sport-course-eng130",
+              "snhu-catalog-fall-2026-general-education"
+            ],
+            "evidence": "published"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gen-ceng-2",
+      "code": "ENG190",
+      "title": "Cornerstone English, second course (CENG) · Research and Persuasion",
+      "credits": 3,
+      "category": "general",
+      "group": "general-education",
+      "subgroup": "foundation",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "snhu-fall-2026-bs-sport-management",
+        "snhu-fall-2026-sport-course-eng190",
+        "snhu-catalog-fall-2026-general-education"
+      ],
+      "quotes": [
+        {
+          "sourceId": "snhu-fall-2026-sport-course-eng190",
+          "text": "\"__catalogCourseId\":\"ENG190\""
+        },
+        {
+          "sourceId": "snhu-fall-2026-sport-course-eng190",
+          "text": "Research and Persuasion"
+        },
+        {
+          "sourceId": "snhu-catalog-fall-2026-general-education",
+          "text": "ENG190</a>"
+        }
+      ],
+      "optionRows": [
+        "snhu-cpl-sophia-soph-0030@snhu-exact-named-course",
+        "snhu-cpl-sophia-soph-0049@snhu-exact-named-course",
+        "snhu-cpl-straighterline-oosl-0006@snhu-exact-named-course",
+        "snhu-cpl-study-com-sdcm-0089@snhu-exact-named-course",
+        {
+          "inline": {
+            "id": "university-eng190",
+            "provider": "University",
+            "code": "ENG190",
+            "title": "Research and Persuasion",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-fall-2026-bs-sport-management",
+              "snhu-fall-2026-sport-course-eng190",
+              "snhu-catalog-fall-2026-general-education"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "prerequisites": [
+        "gen-ceng-1"
+      ],
+      "prerequisiteSourceIds": [
+        "snhu-fall-2026-sport-course-eng190"
+      ],
+      "prerequisiteNotes": "Complete ENG130 before taking the SNHU course."
+    },
+    {
+      "id": "gen-cmat",
+      "code": "MAT240",
+      "title": "Cornerstone Mathematics (CMAT) · Applied Statistics",
+      "credits": 3,
+      "category": "general",
+      "group": "general-education",
+      "subgroup": "foundation",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "snhu-fall-2026-bs-sport-management",
+        "snhu-fall-2026-sport-course-mat240",
+        "snhu-catalog-fall-2026-general-education",
+        "snhu-catalog-fall-2026-gen-ed-anti-encroachment-policy"
+      ],
+      "quotes": [
+        {
+          "sourceId": "snhu-fall-2026-sport-course-mat240",
+          "text": "\"__catalogCourseId\":\"MAT240\""
+        },
+        {
+          "sourceId": "snhu-fall-2026-sport-course-mat240",
+          "text": "Applied Statistics"
+        },
+        {
+          "sourceId": "snhu-catalog-fall-2026-general-education",
+          "text": "MAT240</a>"
+        }
+      ],
+      "optionRows": [
+        "snhu-cpl-sophia-soph-0005@snhu-exact-named-course",
+        "snhu-cpl-straighterline-oosl-0011@snhu-exact-named-course",
+        "snhu-cpl-straighterline-oosl-0070@snhu-exact-named-course",
+        "snhu-cpl-study-com-sdcm-0068@snhu-exact-named-course",
+        "snhu-cpl-study-com-sdcm-0225@snhu-exact-named-course",
+        {
+          "inline": {
+            "id": "university-mat240",
+            "provider": "University",
+            "code": "MAT240",
+            "title": "Applied Statistics",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-fall-2026-bs-sport-management",
+              "snhu-fall-2026-sport-course-mat240",
+              "snhu-catalog-fall-2026-general-education",
+              "snhu-catalog-fall-2026-gen-ed-anti-encroachment-policy"
+            ],
+            "evidence": "published"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gen-csst",
+      "code": "IDS150",
+      "title": "Cornerstone Sustainability (CSST) · Global Perspectives in Sustainability",
+      "credits": 3,
+      "category": "general",
+      "group": "general-education",
+      "subgroup": "foundation",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "snhu-fall-2026-bs-sport-management",
+        "snhu-fall-2026-sport-course-ids150",
+        "snhu-catalog-fall-2026-general-education",
+        "snhu-catalog-fall-2026-first-year-cornerstone-policy"
+      ],
+      "quotes": [
+        {
+          "sourceId": "snhu-fall-2026-sport-course-ids150",
+          "text": "\"__catalogCourseId\":\"IDS150\""
+        },
+        {
+          "sourceId": "snhu-fall-2026-sport-course-ids150",
+          "text": "Global Perspectives in Sustainability"
+        },
+        {
+          "sourceId": "snhu-catalog-fall-2026-general-education",
+          "text": "IDS150</a>"
+        },
+        {
+          "sourceId": "snhu-catalog-fall-2026-first-year-cornerstone-policy",
+          "text": "The remaining 6 credits of Cornerstone Humanities, Social Justice, and Sustainability coursework may be fulfilled with General Education elective credits."
+        }
+      ],
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-ids150",
+            "provider": "University",
+            "code": "IDS150",
+            "title": "Global Perspectives in Sustainability",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-fall-2026-bs-sport-management",
+              "snhu-fall-2026-sport-course-ids150",
+              "snhu-catalog-fall-2026-general-education",
+              "snhu-catalog-fall-2026-first-year-cornerstone-policy"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "notes": "The named SNHU course is the default. Ask SNHU to evaluate any General Education elective substitution under its First Year Cornerstone policy."
+    },
+    {
+      "id": "gen-eeth",
+      "code": "PHL212",
+      "title": "Exploration in Ethical Thought and Equity (EETH) · Introduction to Ethics",
+      "credits": 3,
+      "category": "general",
+      "group": "general-education",
+      "subgroup": "exploration",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "snhu-fall-2026-bs-sport-management",
+        "snhu-fall-2026-sport-course-phl212",
+        "snhu-catalog-fall-2026-general-education"
+      ],
+      "quotes": [
+        {
+          "sourceId": "snhu-fall-2026-sport-course-phl212",
+          "text": "\"__catalogCourseId\":\"PHL212\""
+        },
+        {
+          "sourceId": "snhu-fall-2026-sport-course-phl212",
+          "text": "Introduction to Ethics"
+        },
+        {
+          "sourceId": "snhu-catalog-fall-2026-general-education",
+          "text": "PHL212</a>"
+        }
+      ],
+      "optionRows": [
+        "snhu-cpl-sophia-soph-0020@snhu-exact-named-course",
+        "snhu-cpl-straighterline-oosl-0123@snhu-exact-named-course",
+        "snhu-cpl-study-com-sdcm-0161@snhu-exact-named-course",
+        {
+          "inline": {
+            "id": "university-phl212",
+            "provider": "University",
+            "code": "PHL212",
+            "title": "Introduction to Ethics",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-fall-2026-bs-sport-management",
+              "snhu-fall-2026-sport-course-phl212",
+              "snhu-catalog-fall-2026-general-education"
+            ],
+            "evidence": "published"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gen-ecce",
+      "title": "Exploration in Creative and Critical Expression (ECCE)",
+      "credits": 3,
+      "category": "general",
+      "group": "general-education",
+      "subgroup": "exploration",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "snhu-fall-2026-bs-sport-management",
+        "snhu-fall-2026-sport-course-hum215",
+        "snhu-catalog-fall-2026-general-education",
+        "snhu-sport-management-award-sdcm-0055-2026-12-07",
+        "snhu-catalog-fall-2026-gen-ed-anti-encroachment-policy"
+      ],
+      "quotes": [
+        {
+          "sourceId": "snhu-fall-2026-sport-course-hum215",
+          "text": "\"__catalogCourseId\":\"HUM215\""
+        },
+        {
+          "sourceId": "snhu-fall-2026-sport-course-hum215",
+          "text": "Culture and Creativity"
+        },
+        {
+          "sourceId": "snhu-catalog-fall-2026-general-education",
+          "text": "HUM215</a>"
+        },
+        {
+          "sourceId": "snhu-catalog-fall-2026-general-education",
+          "text": "COM212</a>"
+        }
+      ],
+      "optionRows": [
+        "snhu-sport-management-study-com-sdcm-0055-com212@snhu-exact-named-course",
+        {
+          "inline": {
+            "id": "university-hum215",
+            "provider": "University",
+            "code": "HUM215",
+            "title": "Culture and Creativity",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-fall-2026-bs-sport-management",
+              "snhu-fall-2026-sport-course-hum215",
+              "snhu-catalog-fall-2026-general-education"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "notes": "The Commons lists both the named online SNHU fallback and the exact receiving course for the outside award. SNHU lists the receiving course’s own sections as campus only."
+    },
+    {
+      "id": "gen-ehps",
+      "title": "Exploration in Historical Perspectives (EHPS)",
+      "credits": 3,
+      "category": "general",
+      "group": "general-education",
+      "subgroup": "exploration",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "snhu-fall-2026-bs-sport-management",
+        "snhu-fall-2026-sport-course-his217",
+        "snhu-catalog-fall-2026-general-education",
+        "snhu-sport-management-award-sdcm-0237-2026-12-07",
+        "snhu-catalog-fall-2026-gen-ed-anti-encroachment-policy"
+      ],
+      "quotes": [
+        {
+          "sourceId": "snhu-fall-2026-sport-course-his217",
+          "text": "\"__catalogCourseId\":\"HIS217\""
+        },
+        {
+          "sourceId": "snhu-fall-2026-sport-course-his217",
+          "text": "Diverse Historical Narratives"
+        },
+        {
+          "sourceId": "snhu-catalog-fall-2026-general-education",
+          "text": "HIS217</a>"
+        },
+        {
+          "sourceId": "snhu-catalog-fall-2026-general-education",
+          "text": "LIT318</a>"
+        }
+      ],
+      "optionRows": [
+        "snhu-sport-management-study-com-sdcm-0237-lit318@snhu-exact-named-course",
+        {
+          "inline": {
+            "id": "university-his217",
+            "provider": "University",
+            "code": "HIS217",
+            "title": "Diverse Historical Narratives",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-fall-2026-bs-sport-management",
+              "snhu-fall-2026-sport-course-his217",
+              "snhu-catalog-fall-2026-general-education"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "notes": "The Commons lists both the named online SNHU fallback and the exact receiving course for the outside award. SNHU lists the receiving course’s own sections as campus only."
+    },
+    {
+      "id": "gen-esmf",
+      "code": "MAT142",
+      "title": "Exploration in Scientific and Mathematical Fluencies (ESMF) · Precalculus with Limits",
+      "credits": 3,
+      "category": "general",
+      "group": "general-education",
+      "subgroup": "exploration",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "snhu-fall-2026-bs-sport-management",
+        "snhu-fall-2026-sport-course-mat142",
+        "snhu-catalog-fall-2026-general-education"
+      ],
+      "quotes": [
+        {
+          "sourceId": "snhu-fall-2026-sport-course-mat142",
+          "text": "\"__catalogCourseId\":\"MAT142\""
+        },
+        {
+          "sourceId": "snhu-fall-2026-sport-course-mat142",
+          "text": "Precalculus with Limits"
+        },
+        {
+          "sourceId": "snhu-catalog-fall-2026-general-education",
+          "text": "MAT142</a>"
+        }
+      ],
+      "optionRows": [
+        "snhu-cpl-sophia-soph-0069@snhu-exact-named-course",
+        "snhu-cpl-study-com-sdcm-0015@snhu-exact-named-course",
+        {
+          "inline": {
+            "id": "university-mat142",
+            "provider": "University",
+            "code": "MAT142",
+            "title": "Precalculus with Limits",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-fall-2026-bs-sport-management",
+              "snhu-fall-2026-sport-course-mat142",
+              "snhu-catalog-fall-2026-general-education"
+            ],
+            "evidence": "published"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gen-espe",
+      "code": "ECO201",
+      "title": "Exploration in Social and Economic Contexts (ESPE) · Microeconomics",
+      "credits": 3,
+      "category": "general",
+      "group": "general-education",
+      "subgroup": "exploration",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "snhu-fall-2026-bs-sport-management",
+        "snhu-fall-2026-sport-course-eco201",
+        "snhu-catalog-fall-2026-general-education",
+        "snhu-catalog-fall-2026-gen-ed-anti-encroachment-policy"
+      ],
+      "quotes": [
+        {
+          "sourceId": "snhu-fall-2026-sport-course-eco201",
+          "text": "\"__catalogCourseId\":\"ECO201\""
+        },
+        {
+          "sourceId": "snhu-fall-2026-sport-course-eco201",
+          "text": "Microeconomics"
+        },
+        {
+          "sourceId": "snhu-catalog-fall-2026-general-education",
+          "text": "ECO201</a>"
+        }
+      ],
+      "optionRows": [
+        "snhu-cpl-clep-clep-0030@snhu-exact-named-course",
+        "snhu-cpl-sophia-soph-0011@snhu-exact-named-course",
+        "snhu-cpl-straighterline-oosl-0008@snhu-exact-named-course",
+        "snhu-cpl-upi-study-upis-0018@snhu-exact-named-course",
+        {
+          "inline": {
+            "id": "university-eco201",
+            "provider": "University",
+            "code": "ECO201",
+            "title": "Microeconomics",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-fall-2026-bs-sport-management",
+              "snhu-fall-2026-sport-course-eco201",
+              "snhu-catalog-fall-2026-general-education",
+              "snhu-catalog-fall-2026-gen-ed-anti-encroachment-policy"
+            ],
+            "evidence": "published"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gen-exploration-1",
+      "code": "ECO202",
+      "title": "Exploration elective, first course · Macroeconomics",
+      "credits": 3,
+      "category": "general",
+      "group": "general-education",
+      "subgroup": "exploration",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "snhu-fall-2026-bs-sport-management",
+        "snhu-fall-2026-sport-course-eco202",
+        "snhu-catalog-fall-2026-general-education",
+        "snhu-catalog-fall-2026-gen-ed-anti-encroachment-policy"
+      ],
+      "quotes": [
+        {
+          "sourceId": "snhu-fall-2026-sport-course-eco202",
+          "text": "\"__catalogCourseId\":\"ECO202\""
+        },
+        {
+          "sourceId": "snhu-fall-2026-sport-course-eco202",
+          "text": "Macroeconomics"
+        },
+        {
+          "sourceId": "snhu-catalog-fall-2026-general-education",
+          "text": "ECO202</a>"
+        }
+      ],
+      "optionRows": [
+        "snhu-cpl-clep-clep-0027@snhu-exact-named-course",
+        "snhu-cpl-sophia-soph-0012@snhu-exact-named-course",
+        "snhu-cpl-straighterline-oosl-0007@snhu-exact-named-course",
+        "snhu-cpl-upi-study-upis-0017@snhu-exact-named-course",
+        {
+          "inline": {
+            "id": "university-eco202",
+            "provider": "University",
+            "code": "ECO202",
+            "title": "Macroeconomics",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-fall-2026-bs-sport-management",
+              "snhu-fall-2026-sport-course-eco202",
+              "snhu-catalog-fall-2026-general-education",
+              "snhu-catalog-fall-2026-gen-ed-anti-encroachment-policy"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "prerequisites": [
+        "gen-espe"
+      ],
+      "prerequisiteSourceIds": [
+        "snhu-fall-2026-sport-course-eco202"
+      ],
+      "prerequisiteNotes": "Complete ECO201 before taking the SNHU course."
+    },
+    {
+      "id": "gen-exploration-2",
+      "code": "PSY108",
+      "title": "Exploration elective, second course · Introduction to Psychology",
+      "credits": 3,
+      "category": "general",
+      "group": "general-education",
+      "subgroup": "exploration",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "snhu-fall-2026-bs-sport-management",
+        "snhu-fall-2026-sport-course-psy108",
+        "snhu-catalog-fall-2026-general-education"
+      ],
+      "quotes": [
+        {
+          "sourceId": "snhu-fall-2026-sport-course-psy108",
+          "text": "\"__catalogCourseId\":\"PSY108\""
+        },
+        {
+          "sourceId": "snhu-fall-2026-sport-course-psy108",
+          "text": "Introduction to Psychology"
+        },
+        {
+          "sourceId": "snhu-catalog-fall-2026-general-education",
+          "text": "PSY108</a>"
+        },
+        {
+          "sourceId": "snhu-catalog-fall-2026-general-education",
+          "text": "credit(s) from the following type of course(s): <div>EETH, ECCE, EHPS, ESMF, ESPE</div>"
+        }
+      ],
+      "optionRows": [
+        "snhu-cpl-clep-clep-0020@snhu-sport-management-reviewed-exploration",
+        "snhu-cpl-sophia-soph-0048@snhu-sport-management-reviewed-exploration",
+        "snhu-cpl-straighterline-oosl-0027@snhu-sport-management-reviewed-exploration",
+        "snhu-cpl-study-com-sdcm-0017@snhu-sport-management-reviewed-exploration",
+        "snhu-cpl-upi-study-upis-0006@snhu-sport-management-reviewed-exploration",
+        {
+          "inline": {
+            "id": "university-psy108",
+            "provider": "University",
+            "code": "PSY108",
+            "title": "Introduction to Psychology",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-fall-2026-bs-sport-management",
+              "snhu-fall-2026-sport-course-psy108",
+              "snhu-catalog-fall-2026-general-education"
+            ],
+            "evidence": "published"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gen-clme",
+      "code": "IDS405",
+      "title": "Culmination Experience (CLME) · Civic Responsibility for Social Change",
+      "credits": 3,
+      "category": "general",
+      "group": "general-education",
+      "subgroup": "culmination",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "snhu-fall-2026-bs-sport-management",
+        "snhu-fall-2026-sport-course-ids405",
+        "snhu-catalog-fall-2026-general-education"
+      ],
+      "quotes": [
+        {
+          "sourceId": "snhu-fall-2026-sport-course-ids405",
+          "text": "\"__catalogCourseId\":\"IDS405\""
+        },
+        {
+          "sourceId": "snhu-fall-2026-sport-course-ids405",
+          "text": "Civic Responsibility for Social Change"
+        },
+        {
+          "sourceId": "snhu-catalog-fall-2026-general-education",
+          "text": "IDS405</a>"
+        }
+      ],
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-ids405",
+            "provider": "University",
+            "code": "IDS405",
+            "title": "Civic Responsibility for Social Change",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-fall-2026-bs-sport-management",
+              "snhu-fall-2026-sport-course-ids405",
+              "snhu-catalog-fall-2026-general-education"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "prerequisites": [
+        "gen-ceng-2"
+      ],
+      "minimumCompletedCredits": 60,
+      "prerequisiteSourceIds": [
+        "snhu-fall-2026-sport-course-ids405"
+      ],
+      "prerequisiteNotes": "Complete ENG190 before taking the SNHU course. Complete at least 60 credits before taking the SNHU course."
+    },
+    {
+      "id": "acc201",
+      "code": "ACC201",
+      "title": "Financial Accounting",
+      "credits": 3,
+      "category": "major",
+      "group": "business-core",
+      "subgroup": "business-core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "snhu-fall-2026-bs-sport-management",
+        "snhu-fall-2026-sport-course-acc201",
+        "snhu-catalog-fall-2026-business-core"
+      ],
+      "quotes": [
+        {
+          "sourceId": "snhu-fall-2026-sport-course-acc201",
+          "text": "\"__catalogCourseId\":\"ACC201\""
+        },
+        {
+          "sourceId": "snhu-fall-2026-sport-course-acc201",
+          "text": "Financial Accounting"
+        },
+        {
+          "sourceId": "snhu-catalog-fall-2026-business-core",
+          "text": "ACC201</a>"
+        }
+      ],
+      "optionRows": [
+        "snhu-cpl-clep-clep-0039@snhu-exact-named-course",
+        "snhu-cpl-sophia-soph-0010@snhu-exact-named-course",
+        "snhu-cpl-straighterline-oosl-0045@snhu-exact-named-course",
+        {
+          "inline": {
+            "id": "university-acc201",
+            "provider": "University",
+            "code": "ACC201",
+            "title": "Financial Accounting",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-fall-2026-bs-sport-management",
+              "snhu-fall-2026-sport-course-acc201",
+              "snhu-catalog-fall-2026-business-core"
+            ],
+            "evidence": "published"
+          }
+        }
+      ]
+    },
+    {
+      "id": "acc202",
+      "code": "ACC202",
+      "title": "Managerial Accounting",
+      "credits": 3,
+      "category": "major",
+      "group": "business-core",
+      "subgroup": "business-core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "snhu-fall-2026-bs-sport-management",
+        "snhu-fall-2026-sport-course-acc202",
+        "snhu-catalog-fall-2026-business-core"
+      ],
+      "quotes": [
+        {
+          "sourceId": "snhu-fall-2026-sport-course-acc202",
+          "text": "\"__catalogCourseId\":\"ACC202\""
+        },
+        {
+          "sourceId": "snhu-fall-2026-sport-course-acc202",
+          "text": "Managerial Accounting"
+        },
+        {
+          "sourceId": "snhu-catalog-fall-2026-business-core",
+          "text": "ACC202</a>"
+        }
+      ],
+      "optionRows": [
+        "snhu-cpl-sophia-soph-0079@snhu-exact-named-course",
+        "snhu-cpl-study-com-sdcm-0076@snhu-exact-named-course",
+        "snhu-cpl-upi-study-upis-0020@snhu-exact-named-course",
+        {
+          "inline": {
+            "id": "university-acc202",
+            "provider": "University",
+            "code": "ACC202",
+            "title": "Managerial Accounting",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-fall-2026-bs-sport-management",
+              "snhu-fall-2026-sport-course-acc202",
+              "snhu-catalog-fall-2026-business-core"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "prerequisites": [
+        "acc201"
+      ],
+      "prerequisiteSourceIds": [
+        "snhu-fall-2026-sport-course-acc202"
+      ],
+      "prerequisiteNotes": "Complete ACC201 before taking the SNHU course."
+    },
+    {
+      "id": "bus206",
+      "code": "BUS206",
+      "title": "Business Law I",
+      "credits": 3,
+      "category": "major",
+      "group": "business-core",
+      "subgroup": "business-core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "snhu-fall-2026-bs-sport-management",
+        "snhu-fall-2026-sport-course-bus206",
+        "snhu-catalog-fall-2026-business-core"
+      ],
+      "quotes": [
+        {
+          "sourceId": "snhu-fall-2026-sport-course-bus206",
+          "text": "\"__catalogCourseId\":\"BUS206\""
+        },
+        {
+          "sourceId": "snhu-fall-2026-sport-course-bus206",
+          "text": "Business Law I"
+        },
+        {
+          "sourceId": "snhu-catalog-fall-2026-business-core",
+          "text": "BUS206</a>"
+        }
+      ],
+      "optionRows": [
+        "snhu-cpl-clep-clep-0025@snhu-exact-named-course",
+        "snhu-cpl-sophia-soph-0032@snhu-exact-named-course",
+        "snhu-cpl-straighterline-oosl-0048@snhu-exact-named-course",
+        "snhu-cpl-study-com-sdcm-0025@snhu-exact-named-course",
+        "snhu-cpl-upi-study-upis-0026@snhu-exact-named-course",
+        {
+          "inline": {
+            "id": "university-bus206",
+            "provider": "University",
+            "code": "BUS206",
+            "title": "Business Law I",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-fall-2026-bs-sport-management",
+              "snhu-fall-2026-sport-course-bus206",
+              "snhu-catalog-fall-2026-business-core"
+            ],
+            "evidence": "published"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bus210",
+      "code": "BUS210",
+      "title": "Managing and Leading in Business",
+      "credits": 3,
+      "category": "major",
+      "group": "business-core",
+      "subgroup": "business-core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "snhu-fall-2026-bs-sport-management",
+        "snhu-fall-2026-sport-course-bus210",
+        "snhu-catalog-fall-2026-business-core",
+        "snhu-sport-management-award-sdcm-0027-2026-12-07"
+      ],
+      "quotes": [
+        {
+          "sourceId": "snhu-fall-2026-sport-course-bus210",
+          "text": "\"__catalogCourseId\":\"BUS210\""
+        },
+        {
+          "sourceId": "snhu-fall-2026-sport-course-bus210",
+          "text": "Managing and Leading in Business"
+        },
+        {
+          "sourceId": "snhu-catalog-fall-2026-business-core",
+          "text": "BUS210</a>"
+        }
+      ],
+      "optionRows": [
+        "snhu-sport-management-study-com-sdcm-0027-bus210@snhu-exact-named-course",
+        {
+          "inline": {
+            "id": "university-bus210",
+            "provider": "University",
+            "code": "BUS210",
+            "title": "Managing and Leading in Business",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-fall-2026-bs-sport-management",
+              "snhu-fall-2026-sport-course-bus210",
+              "snhu-catalog-fall-2026-business-core"
+            ],
+            "evidence": "published"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bus225",
+      "code": "BUS225",
+      "title": "Critical Business Skills for Success",
+      "credits": 3,
+      "category": "major",
+      "group": "business-core",
+      "subgroup": "business-core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "snhu-fall-2026-bs-sport-management",
+        "snhu-fall-2026-sport-course-bus225",
+        "snhu-catalog-fall-2026-business-core"
+      ],
+      "quotes": [
+        {
+          "sourceId": "snhu-fall-2026-sport-course-bus225",
+          "text": "\"__catalogCourseId\":\"BUS225\""
+        },
+        {
+          "sourceId": "snhu-fall-2026-sport-course-bus225",
+          "text": "Critical Business Skills for Success"
+        },
+        {
+          "sourceId": "snhu-catalog-fall-2026-business-core",
+          "text": "BUS225</a>"
+        }
+      ],
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-bus225",
+            "provider": "University",
+            "code": "BUS225",
+            "title": "Critical Business Skills for Success",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-fall-2026-bs-sport-management",
+              "snhu-fall-2026-sport-course-bus225",
+              "snhu-catalog-fall-2026-business-core"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "prerequisites": [
+        "gen-cmat"
+      ],
+      "prerequisiteSourceIds": [
+        "snhu-fall-2026-sport-course-bus225"
+      ],
+      "prerequisiteNotes": "The catalog allows MAT240 concurrently. This plan sequences MAT240 before BUS225."
+    },
+    {
+      "id": "bus400",
+      "code": "BUS400",
+      "title": "Driving Business Opportunities",
+      "credits": 3,
+      "category": "major",
+      "group": "business-core",
+      "subgroup": "business-core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "snhu-fall-2026-bs-sport-management",
+        "snhu-fall-2026-sport-course-bus400",
+        "snhu-catalog-fall-2026-business-core"
+      ],
+      "quotes": [
+        {
+          "sourceId": "snhu-fall-2026-sport-course-bus400",
+          "text": "\"__catalogCourseId\":\"BUS400\""
+        },
+        {
+          "sourceId": "snhu-fall-2026-sport-course-bus400",
+          "text": "Driving Business Opportunities"
+        },
+        {
+          "sourceId": "snhu-catalog-fall-2026-business-core",
+          "text": "BUS400</a>"
+        }
+      ],
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-bus400",
+            "provider": "University",
+            "code": "BUS400",
+            "title": "Driving Business Opportunities",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-fall-2026-bs-sport-management",
+              "snhu-fall-2026-sport-course-bus400",
+              "snhu-catalog-fall-2026-business-core"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "prerequisites": [
+        "acc201",
+        "acc202",
+        "bus206",
+        "bus210",
+        "bus225",
+        "fin320",
+        "int220",
+        "mkt205",
+        "qso321"
+      ],
+      "prerequisiteSourceIds": [
+        "snhu-fall-2026-sport-course-bus400"
+      ],
+      "prerequisiteNotes": "Complete ACC201, ACC202, BUS206, BUS210, BUS225, FIN320, INT220, MKT205, QSO321 before taking the SNHU course."
+    },
+    {
+      "id": "fin320",
+      "code": "FIN320",
+      "title": "Principles of Finance",
+      "credits": 3,
+      "category": "major",
+      "group": "business-core",
+      "subgroup": "business-core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "snhu-fall-2026-bs-sport-management",
+        "snhu-fall-2026-sport-course-fin320",
+        "snhu-catalog-fall-2026-business-core"
+      ],
+      "quotes": [
+        {
+          "sourceId": "snhu-fall-2026-sport-course-fin320",
+          "text": "\"__catalogCourseId\":\"FIN320\""
+        },
+        {
+          "sourceId": "snhu-fall-2026-sport-course-fin320",
+          "text": "Principles of Finance"
+        },
+        {
+          "sourceId": "snhu-catalog-fall-2026-business-core",
+          "text": "FIN320</a>"
+        }
+      ],
+      "optionRows": [
+        "snhu-cpl-sophia-soph-0033@snhu-exact-named-course",
+        "snhu-cpl-upi-study-upis-0016@snhu-exact-named-course",
+        {
+          "inline": {
+            "id": "university-fin320",
+            "provider": "University",
+            "code": "FIN320",
+            "title": "Principles of Finance",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-fall-2026-bs-sport-management",
+              "snhu-fall-2026-sport-course-fin320",
+              "snhu-catalog-fall-2026-business-core"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "prerequisites": [
+        "acc201",
+        "gen-exploration-1",
+        "gen-cmat"
+      ],
+      "prerequisiteSourceIds": [
+        "snhu-fall-2026-sport-course-fin320"
+      ],
+      "prerequisiteNotes": "Complete ACC201, ECO202, MAT240 before taking the SNHU course."
+    },
+    {
+      "id": "int220",
+      "code": "INT220",
+      "title": "Global Dimensions in Business",
+      "credits": 3,
+      "category": "major",
+      "group": "business-core",
+      "subgroup": "business-core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "snhu-fall-2026-bs-sport-management",
+        "snhu-fall-2026-sport-course-int220",
+        "snhu-catalog-fall-2026-business-core"
+      ],
+      "quotes": [
+        {
+          "sourceId": "snhu-fall-2026-sport-course-int220",
+          "text": "\"__catalogCourseId\":\"INT220\""
+        },
+        {
+          "sourceId": "snhu-fall-2026-sport-course-int220",
+          "text": "Global Dimensions in Business"
+        },
+        {
+          "sourceId": "snhu-catalog-fall-2026-business-core",
+          "text": "INT220</a>"
+        }
+      ],
+      "optionRows": [
+        "snhu-cpl-study-com-sdcm-0115@snhu-exact-named-course",
+        {
+          "inline": {
+            "id": "university-int220",
+            "provider": "University",
+            "code": "INT220",
+            "title": "Global Dimensions in Business",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-fall-2026-bs-sport-management",
+              "snhu-fall-2026-sport-course-int220",
+              "snhu-catalog-fall-2026-business-core"
+            ],
+            "evidence": "published"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mkt205",
+      "code": "MKT205",
+      "title": "Applied Marketing Strategies",
+      "credits": 3,
+      "category": "major",
+      "group": "business-core",
+      "subgroup": "business-core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "snhu-fall-2026-bs-sport-management",
+        "snhu-fall-2026-sport-course-mkt205",
+        "snhu-catalog-fall-2026-business-core"
+      ],
+      "quotes": [
+        {
+          "sourceId": "snhu-fall-2026-sport-course-mkt205",
+          "text": "\"__catalogCourseId\":\"MKT205\""
+        },
+        {
+          "sourceId": "snhu-fall-2026-sport-course-mkt205",
+          "text": "Applied Marketing Strategies"
+        },
+        {
+          "sourceId": "snhu-catalog-fall-2026-business-core",
+          "text": "MKT205</a>"
+        }
+      ],
+      "optionRows": [
+        "snhu-cpl-clep-clep-0029@snhu-exact-named-course",
+        "snhu-cpl-study-com-sdcm-0007@snhu-exact-named-course",
+        "snhu-cpl-study-com-sdcm-0151@snhu-exact-named-course",
+        {
+          "inline": {
+            "id": "university-mkt205",
+            "provider": "University",
+            "code": "MKT205",
+            "title": "Applied Marketing Strategies",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-fall-2026-bs-sport-management",
+              "snhu-fall-2026-sport-course-mkt205",
+              "snhu-catalog-fall-2026-business-core"
+            ],
+            "evidence": "published"
+          }
+        }
+      ]
+    },
+    {
+      "id": "qso321",
+      "code": "QSO321",
+      "title": "People, Planet, and Profit",
+      "credits": 3,
+      "category": "major",
+      "group": "business-core",
+      "subgroup": "business-core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "snhu-fall-2026-bs-sport-management",
+        "snhu-fall-2026-sport-course-qso321",
+        "snhu-catalog-fall-2026-business-core"
+      ],
+      "quotes": [
+        {
+          "sourceId": "snhu-fall-2026-sport-course-qso321",
+          "text": "\"__catalogCourseId\":\"QSO321\""
+        },
+        {
+          "sourceId": "snhu-fall-2026-sport-course-qso321",
+          "text": "People, Planet, and Profit"
+        },
+        {
+          "sourceId": "snhu-catalog-fall-2026-business-core",
+          "text": "QSO321</a>"
+        }
+      ],
+      "optionRows": [
+        "snhu-cpl-study-com-sdcm-0050@snhu-exact-named-course",
+        {
+          "inline": {
+            "id": "university-qso321",
+            "provider": "University",
+            "code": "QSO321",
+            "title": "People, Planet, and Profit",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-fall-2026-bs-sport-management",
+              "snhu-fall-2026-sport-course-qso321",
+              "snhu-catalog-fall-2026-business-core"
+            ],
+            "evidence": "published"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spt111",
+      "code": "SPT111",
+      "title": "Introduction to Sport Management",
+      "credits": 3,
+      "category": "major",
+      "group": "major-courses",
+      "subgroup": "major-courses",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "snhu-fall-2026-bs-sport-management",
+        "snhu-fall-2026-sport-course-spt111"
+      ],
+      "quotes": [
+        {
+          "sourceId": "snhu-fall-2026-sport-course-spt111",
+          "text": "\"__catalogCourseId\":\"SPT111\""
+        },
+        {
+          "sourceId": "snhu-fall-2026-sport-course-spt111",
+          "text": "Introduction to Sport Management"
+        },
+        {
+          "sourceId": "snhu-fall-2026-bs-sport-management",
+          "text": "SPT111</a>"
+        }
+      ],
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-spt111",
+            "provider": "University",
+            "code": "SPT111",
+            "title": "Introduction to Sport Management",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-fall-2026-bs-sport-management",
+              "snhu-fall-2026-sport-course-spt111"
+            ],
+            "evidence": "published"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spt208",
+      "code": "SPT208",
+      "title": "Sport Marketing",
+      "credits": 3,
+      "category": "major",
+      "group": "major-courses",
+      "subgroup": "major-courses",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "snhu-fall-2026-bs-sport-management",
+        "snhu-fall-2026-sport-course-spt208"
+      ],
+      "quotes": [
+        {
+          "sourceId": "snhu-fall-2026-sport-course-spt208",
+          "text": "\"__catalogCourseId\":\"SPT208\""
+        },
+        {
+          "sourceId": "snhu-fall-2026-sport-course-spt208",
+          "text": "Sport Marketing"
+        },
+        {
+          "sourceId": "snhu-fall-2026-bs-sport-management",
+          "text": "SPT208</a>"
+        }
+      ],
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-spt208",
+            "provider": "University",
+            "code": "SPT208",
+            "title": "Sport Marketing",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-fall-2026-bs-sport-management",
+              "snhu-fall-2026-sport-course-spt208"
+            ],
+            "evidence": "published"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spt333",
+      "code": "SPT333",
+      "title": "Sport, Society, and Ethics",
+      "credits": 3,
+      "category": "major",
+      "group": "major-courses",
+      "subgroup": "major-courses",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "snhu-fall-2026-bs-sport-management",
+        "snhu-fall-2026-sport-course-spt333"
+      ],
+      "quotes": [
+        {
+          "sourceId": "snhu-fall-2026-sport-course-spt333",
+          "text": "\"__catalogCourseId\":\"SPT333\""
+        },
+        {
+          "sourceId": "snhu-fall-2026-sport-course-spt333",
+          "text": "Sport, Society, and Ethics"
+        },
+        {
+          "sourceId": "snhu-fall-2026-bs-sport-management",
+          "text": "SPT333</a>"
+        }
+      ],
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-spt333",
+            "provider": "University",
+            "code": "SPT333",
+            "title": "Sport, Society, and Ethics",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-fall-2026-bs-sport-management",
+              "snhu-fall-2026-sport-course-spt333"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "prerequisites": [
+        "gen-ceng-2"
+      ],
+      "prerequisiteSourceIds": [
+        "snhu-fall-2026-sport-course-spt333"
+      ],
+      "prerequisiteNotes": "Complete ENG190 before taking the SNHU course."
+    },
+    {
+      "id": "spt340",
+      "code": "SPT340",
+      "title": "Practicum in Sport Management",
+      "credits": 3,
+      "category": "major",
+      "group": "major-courses",
+      "subgroup": "major-courses",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "snhu-fall-2026-bs-sport-management",
+        "snhu-fall-2026-sport-course-spt340"
+      ],
+      "quotes": [
+        {
+          "sourceId": "snhu-fall-2026-sport-course-spt340",
+          "text": "\"__catalogCourseId\":\"SPT340\""
+        },
+        {
+          "sourceId": "snhu-fall-2026-sport-course-spt340",
+          "text": "Practicum in Sport Management"
+        },
+        {
+          "sourceId": "snhu-fall-2026-bs-sport-management",
+          "text": "SPT340</a>"
+        }
+      ],
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-spt340",
+            "provider": "University",
+            "code": "SPT340",
+            "title": "Practicum in Sport Management",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-fall-2026-bs-sport-management",
+              "snhu-fall-2026-sport-course-spt340"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "minimumCompletedCredits": 30,
+      "prerequisiteSourceIds": [
+        "snhu-fall-2026-sport-course-spt340"
+      ],
+      "prerequisiteNotes": "Complete at least 30 credits before the three-credit practicum. It includes supervised field experience and scheduled practicum seminars."
+    },
+    {
+      "id": "spt465",
+      "code": "SPT465",
+      "title": "Global Sport Business",
+      "credits": 3,
+      "category": "major",
+      "group": "major-courses",
+      "subgroup": "major-courses",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "snhu-fall-2026-bs-sport-management",
+        "snhu-fall-2026-sport-course-spt465"
+      ],
+      "quotes": [
+        {
+          "sourceId": "snhu-fall-2026-sport-course-spt465",
+          "text": "\"__catalogCourseId\":\"SPT465\""
+        },
+        {
+          "sourceId": "snhu-fall-2026-sport-course-spt465",
+          "text": "Global Sport Business"
+        },
+        {
+          "sourceId": "snhu-fall-2026-bs-sport-management",
+          "text": "SPT465</a>"
+        }
+      ],
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-spt465",
+            "provider": "University",
+            "code": "SPT465",
+            "title": "Global Sport Business",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-fall-2026-bs-sport-management",
+              "snhu-fall-2026-sport-course-spt465"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "prerequisites": [
+        "mkt205"
+      ],
+      "prerequisiteSourceIds": [
+        "snhu-fall-2026-sport-course-spt465"
+      ],
+      "prerequisiteNotes": "Complete MKT205 before taking the SNHU course."
+    },
+    {
+      "id": "bus496",
+      "code": "BUS496",
+      "title": "Advanced Experiential Learning for Business",
+      "credits": 3,
+      "category": "major",
+      "group": "major-courses",
+      "subgroup": "major-courses",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "snhu-fall-2026-bs-sport-management",
+        "snhu-fall-2026-sport-course-bus496"
+      ],
+      "quotes": [
+        {
+          "sourceId": "snhu-fall-2026-sport-course-bus496",
+          "text": "\"__catalogCourseId\":\"BUS496\""
+        },
+        {
+          "sourceId": "snhu-fall-2026-sport-course-bus496",
+          "text": "Advanced Experiential Learning for Business"
+        },
+        {
+          "sourceId": "snhu-fall-2026-bs-sport-management",
+          "text": "BUS496</a>"
+        }
+      ],
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-bus496",
+            "provider": "University",
+            "code": "BUS496",
+            "title": "Advanced Experiential Learning for Business",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-fall-2026-bs-sport-management",
+              "snhu-fall-2026-sport-course-bus496"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "minimumCompletedCredits": 60,
+      "prerequisiteSourceIds": [
+        "snhu-fall-2026-sport-course-bus496"
+      ],
+      "prerequisiteNotes": "Complete at least 60 credits before Advanced Experiential Learning for Business."
+    },
+    {
+      "id": "spt491",
+      "code": "SPT491",
+      "title": "Sport Management Internship",
+      "credits": 3,
+      "category": "major",
+      "group": "major-courses",
+      "subgroup": "major-courses",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "snhu-fall-2026-bs-sport-management",
+        "snhu-fall-2026-sport-course-spt491",
+        "snhu-online-sport-internship-handbook"
+      ],
+      "quotes": [
+        {
+          "sourceId": "snhu-fall-2026-sport-course-spt491",
+          "text": "\"__catalogCourseId\":\"SPT491\""
+        },
+        {
+          "sourceId": "snhu-fall-2026-sport-course-spt491",
+          "text": "Sport Management Internship"
+        },
+        {
+          "sourceId": "snhu-fall-2026-bs-sport-management",
+          "text": "SPT491</a>"
+        },
+        {
+          "sourceId": "snhu-online-sport-internship-handbook",
+          "text": "Minimum 60 credits earned in bachelor program including three core major course"
+        },
+        {
+          "sourceId": "snhu-online-sport-internship-handbook",
+          "text": "Minimum 2.5 GPA"
+        },
+        {
+          "sourceId": "snhu-online-sport-internship-handbook",
+          "text": "Successful completion of Pre-Internship Survey"
+        }
+      ],
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-spt491",
+            "provider": "University",
+            "code": "SPT491",
+            "title": "Sport Management Internship",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-fall-2026-bs-sport-management",
+              "snhu-fall-2026-sport-course-spt491"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "prerequisiteSourceIds": [
+        "snhu-fall-2026-sport-course-spt491",
+        "snhu-online-sport-internship-handbook"
+      ],
+      "prerequisiteNotes": "Before starting SPT491, earn at least 60 bachelor’s degree credits including three core major courses, have a 2.5 GPA or higher, and complete the pre-internship survey. Obtain site and registration approval for the proposed three-credit internship through SNHU. The online handbook lists 150 hours for SPT491.",
+      "minimumCompletedCredits": 60
+    },
+    {
+      "id": "spt461",
+      "code": "SPT461",
+      "title": "Seminar in Sport Management (Capstone)",
+      "credits": 3,
+      "category": "major",
+      "group": "major-courses",
+      "subgroup": "major-courses",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "snhu-fall-2026-bs-sport-management",
+        "snhu-fall-2026-sport-course-spt461"
+      ],
+      "quotes": [
+        {
+          "sourceId": "snhu-fall-2026-sport-course-spt461",
+          "text": "\"__catalogCourseId\":\"SPT461\""
+        },
+        {
+          "sourceId": "snhu-fall-2026-sport-course-spt461",
+          "text": "Seminar in Sport Management (Capstone)"
+        },
+        {
+          "sourceId": "snhu-fall-2026-bs-sport-management",
+          "text": "SPT461</a>"
+        }
+      ],
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-spt461",
+            "provider": "University",
+            "code": "SPT461",
+            "title": "Seminar in Sport Management (Capstone)",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-fall-2026-bs-sport-management",
+              "snhu-fall-2026-sport-course-spt461"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "minimumCompletedCredits": 90,
+      "prerequisiteSourceIds": [
+        "snhu-fall-2026-sport-course-spt461"
+      ],
+      "prerequisiteNotes": "Complete at least 90 credits and obtain instructor permission before registering."
+    },
+    {
+      "id": "spt200",
+      "code": "SPT200",
+      "title": "Sport Management elective · Sport Business",
+      "credits": 3,
+      "category": "major",
+      "group": "major-electives",
+      "subgroup": "major-electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "snhu-fall-2026-bs-sport-management",
+        "snhu-fall-2026-sport-course-spt200"
+      ],
+      "quotes": [
+        {
+          "sourceId": "snhu-fall-2026-sport-course-spt200",
+          "text": "\"__catalogCourseId\":\"SPT200\""
+        },
+        {
+          "sourceId": "snhu-fall-2026-sport-course-spt200",
+          "text": "Sport Business"
+        },
+        {
+          "sourceId": "snhu-fall-2026-bs-sport-management",
+          "text": "credit(s) from subject(s): <span>ESPT</span> <span>or SPT</span>"
+        }
+      ],
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-spt200",
+            "provider": "University",
+            "code": "SPT200",
+            "title": "Sport Business",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-fall-2026-bs-sport-management",
+              "snhu-fall-2026-sport-course-spt200"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "allocationOf": "major-electives",
+      "notes": "Named online SPT choice in the six-credit ESPT/SPT major elective block."
+    },
+    {
+      "id": "spt307",
+      "code": "SPT307",
+      "title": "Sport Management elective · Sport Law",
+      "credits": 3,
+      "category": "major",
+      "group": "major-electives",
+      "subgroup": "major-electives",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "snhu-fall-2026-bs-sport-management",
+        "snhu-fall-2026-sport-course-spt307"
+      ],
+      "quotes": [
+        {
+          "sourceId": "snhu-fall-2026-sport-course-spt307",
+          "text": "\"__catalogCourseId\":\"SPT307\""
+        },
+        {
+          "sourceId": "snhu-fall-2026-sport-course-spt307",
+          "text": "Sport Law"
+        },
+        {
+          "sourceId": "snhu-fall-2026-bs-sport-management",
+          "text": "credit(s) from subject(s): <span>ESPT</span> <span>or SPT</span>"
+        }
+      ],
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-spt307",
+            "provider": "University",
+            "code": "SPT307",
+            "title": "Sport Law",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-fall-2026-bs-sport-management",
+              "snhu-fall-2026-sport-course-spt307"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "allocationOf": "major-electives",
+      "notes": "Named online SPT choice in the six-credit ESPT/SPT major elective block."
+    },
+    {
+      "id": "eng220",
+      "code": "ENG220",
+      "title": "Free elective · Business Communication",
+      "credits": 3,
+      "category": "electives",
+      "group": "free-electives",
+      "subgroup": "free-electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "snhu-fall-2026-bs-sport-management",
+        "snhu-fall-2026-sport-course-eng220"
+      ],
+      "quotes": [
+        {
+          "sourceId": "snhu-fall-2026-sport-course-eng220",
+          "text": "\"__catalogCourseId\":\"ENG220\""
+        },
+        {
+          "sourceId": "snhu-fall-2026-sport-course-eng220",
+          "text": "Business Communication"
+        },
+        {
+          "sourceId": "snhu-fall-2026-bs-sport-management",
+          "text": "within the <span>100</span> - <span>499</span> range"
+        }
+      ],
+      "optionRows": [
+        "snhu-cpl-sophia-soph-0034@snhu-sport-management-reviewed-free-elective",
+        "snhu-cpl-sophia-soph-0059@snhu-sport-management-reviewed-free-elective",
+        "snhu-cpl-study-com-sdcm-0052@snhu-sport-management-reviewed-free-elective",
+        {
+          "inline": {
+            "id": "university-eng220",
+            "provider": "University",
+            "code": "ENG220",
+            "title": "Business Communication",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-fall-2026-bs-sport-management",
+              "snhu-fall-2026-sport-course-eng220"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "freeElective": true,
+      "excludeAlreadyUsed": true,
+      "allocationOf": "free-electives",
+      "notes": "Named nonduplicating choice in the 100–499 free-elective block. Another eligible course may fill this slot.",
+      "prerequisites": [
+        "gen-ceng-2"
+      ],
+      "prerequisiteSourceIds": [
+        "snhu-fall-2026-sport-course-eng220"
+      ],
+      "prerequisiteNotes": "Complete ENG190 before taking the SNHU course."
+    },
+    {
+      "id": "psy211",
+      "code": "PSY211",
+      "title": "Free elective · Lifespan Development",
+      "credits": 3,
+      "category": "electives",
+      "group": "free-electives",
+      "subgroup": "free-electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "snhu-fall-2026-bs-sport-management",
+        "snhu-fall-2026-sport-course-psy211"
+      ],
+      "quotes": [
+        {
+          "sourceId": "snhu-fall-2026-sport-course-psy211",
+          "text": "\"__catalogCourseId\":\"PSY211\""
+        },
+        {
+          "sourceId": "snhu-fall-2026-sport-course-psy211",
+          "text": "Lifespan Development"
+        },
+        {
+          "sourceId": "snhu-fall-2026-bs-sport-management",
+          "text": "within the <span>100</span> - <span>499</span> range"
+        }
+      ],
+      "optionRows": [
+        "snhu-cpl-clep-clep-0021@snhu-sport-management-reviewed-free-elective",
+        "snhu-cpl-sophia-soph-0078@snhu-sport-management-reviewed-free-elective",
+        {
+          "inline": {
+            "id": "university-psy211",
+            "provider": "University",
+            "code": "PSY211",
+            "title": "Lifespan Development",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-fall-2026-bs-sport-management",
+              "snhu-fall-2026-sport-course-psy211"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "freeElective": true,
+      "excludeAlreadyUsed": true,
+      "allocationOf": "free-electives",
+      "notes": "Named nonduplicating choice in the 100–499 free-elective block. Another eligible course may fill this slot.",
+      "prerequisites": [
+        "gen-exploration-2"
+      ],
+      "prerequisiteSourceIds": [
+        "snhu-fall-2026-sport-course-psy211"
+      ],
+      "prerequisiteNotes": "Complete PSY108 before taking Lifespan Development at SNHU."
+    },
+    {
+      "id": "ol215",
+      "code": "OL215",
+      "title": "Free elective · Principles of Management",
+      "credits": 3,
+      "category": "electives",
+      "group": "free-electives",
+      "subgroup": "free-electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "snhu-fall-2026-bs-sport-management",
+        "snhu-fall-2026-sport-course-ol215"
+      ],
+      "quotes": [
+        {
+          "sourceId": "snhu-fall-2026-sport-course-ol215",
+          "text": "\"__catalogCourseId\":\"OL215\""
+        },
+        {
+          "sourceId": "snhu-fall-2026-sport-course-ol215",
+          "text": "Principles of Management"
+        },
+        {
+          "sourceId": "snhu-fall-2026-bs-sport-management",
+          "text": "within the <span>100</span> - <span>499</span> range"
+        }
+      ],
+      "optionRows": [
+        "snhu-cpl-clep-clep-0028@snhu-sport-management-reviewed-free-elective",
+        "snhu-cpl-sophia-soph-0054@snhu-sport-management-reviewed-free-elective",
+        "snhu-cpl-study-com-sdcm-0006@snhu-sport-management-reviewed-free-elective",
+        {
+          "inline": {
+            "id": "university-ol215",
+            "provider": "University",
+            "code": "OL215",
+            "title": "Principles of Management",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-fall-2026-bs-sport-management",
+              "snhu-fall-2026-sport-course-ol215"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "freeElective": true,
+      "excludeAlreadyUsed": true,
+      "allocationOf": "free-electives",
+      "notes": "Named nonduplicating choice in the 100–499 free-elective block. Another eligible course may fill this slot.",
+      "prerequisites": [
+        "gen-ceng-1",
+        "bus210"
+      ],
+      "prerequisiteSourceIds": [
+        "snhu-fall-2026-sport-course-ol215"
+      ],
+      "prerequisiteNotes": "Complete ENG130, BUS210 before taking the SNHU course."
+    },
+    {
+      "id": "ol342",
+      "code": "OL342",
+      "title": "Free elective · Organizational Behavior",
+      "credits": 3,
+      "category": "electives",
+      "group": "free-electives",
+      "subgroup": "free-electives",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "snhu-fall-2026-bs-sport-management",
+        "snhu-fall-2026-sport-course-ol342"
+      ],
+      "quotes": [
+        {
+          "sourceId": "snhu-fall-2026-sport-course-ol342",
+          "text": "\"__catalogCourseId\":\"OL342\""
+        },
+        {
+          "sourceId": "snhu-fall-2026-sport-course-ol342",
+          "text": "Organizational Behavior"
+        },
+        {
+          "sourceId": "snhu-fall-2026-bs-sport-management",
+          "text": "within the <span>100</span> - <span>499</span> range"
+        }
+      ],
+      "optionRows": [
+        "snhu-cpl-straighterline-oosl-0042@snhu-sport-management-reviewed-free-elective",
+        "snhu-cpl-study-com-sdcm-0009@snhu-sport-management-reviewed-free-elective",
+        "snhu-cpl-study-com-sdcm-0053@snhu-sport-management-reviewed-free-elective",
+        {
+          "inline": {
+            "id": "university-ol342",
+            "provider": "University",
+            "code": "OL342",
+            "title": "Organizational Behavior",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-fall-2026-bs-sport-management",
+              "snhu-fall-2026-sport-course-ol342"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "freeElective": true,
+      "excludeAlreadyUsed": true,
+      "allocationOf": "free-electives",
+      "notes": "Named nonduplicating choice in the 100–499 free-elective block. Another eligible course may fill this slot.",
+      "prerequisites": [
+        "bus210"
+      ],
+      "minimumCompletedCredits": 45,
+      "prerequisiteSourceIds": [
+        "snhu-fall-2026-sport-course-ol342"
+      ],
+      "prerequisiteNotes": "Complete BUS210 before taking the SNHU course. Complete at least 45 credits before taking the SNHU course."
+    },
+    {
+      "id": "qso340",
+      "code": "QSO340",
+      "title": "Free elective · Project Management",
+      "credits": 3,
+      "category": "electives",
+      "group": "free-electives",
+      "subgroup": "free-electives",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "snhu-fall-2026-bs-sport-management",
+        "snhu-fall-2026-sport-course-qso340"
+      ],
+      "quotes": [
+        {
+          "sourceId": "snhu-fall-2026-sport-course-qso340",
+          "text": "\"__catalogCourseId\":\"QSO340\""
+        },
+        {
+          "sourceId": "snhu-fall-2026-sport-course-qso340",
+          "text": "Project Management"
+        },
+        {
+          "sourceId": "snhu-fall-2026-bs-sport-management",
+          "text": "within the <span>100</span> - <span>499</span> range"
+        }
+      ],
+      "optionRows": [
+        "snhu-cpl-sophia-soph-0013@snhu-sport-management-reviewed-free-elective",
+        {
+          "inline": {
+            "id": "university-qso340",
+            "provider": "University",
+            "code": "QSO340",
+            "title": "Project Management",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-fall-2026-bs-sport-management",
+              "snhu-fall-2026-sport-course-qso340"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "freeElective": true,
+      "excludeAlreadyUsed": true,
+      "allocationOf": "free-electives",
+      "notes": "Named nonduplicating choice in the 100–499 free-elective block. Another eligible course may fill this slot."
+    },
+    {
+      "id": "qso330",
+      "code": "QSO330",
+      "title": "Free elective · Supply Chain Management",
+      "credits": 3,
+      "category": "electives",
+      "group": "free-electives",
+      "subgroup": "free-electives",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "snhu-fall-2026-bs-sport-management",
+        "snhu-fall-2026-sport-course-qso330"
+      ],
+      "quotes": [
+        {
+          "sourceId": "snhu-fall-2026-sport-course-qso330",
+          "text": "\"__catalogCourseId\":\"QSO330\""
+        },
+        {
+          "sourceId": "snhu-fall-2026-sport-course-qso330",
+          "text": "Supply Chain Management"
+        },
+        {
+          "sourceId": "snhu-fall-2026-bs-sport-management",
+          "text": "within the <span>100</span> - <span>499</span> range"
+        }
+      ],
+      "optionRows": [
+        "snhu-cpl-study-com-sdcm-0086@snhu-sport-management-reviewed-free-elective",
+        {
+          "inline": {
+            "id": "university-qso330",
+            "provider": "University",
+            "code": "QSO330",
+            "title": "Supply Chain Management",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-fall-2026-bs-sport-management",
+              "snhu-fall-2026-sport-course-qso330"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "freeElective": true,
+      "excludeAlreadyUsed": true,
+      "allocationOf": "free-electives",
+      "notes": "Named nonduplicating choice in the 100–499 free-elective block. Another eligible course may fill this slot.",
+      "prerequisites": [
+        "gen-cmat"
+      ],
+      "prerequisiteSourceIds": [
+        "snhu-fall-2026-sport-course-qso330"
+      ],
+      "prerequisiteNotes": "Complete MAT240 before taking the SNHU course."
+    }
+  ]
+}

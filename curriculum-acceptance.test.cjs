@@ -36,6 +36,7 @@ const sourceModelIds=fs.readdirSync(path.join(__dirname,'content/curricula'),{wi
 const standaloneModelIds=Catalog.modelFiles.map(file=>JSON.parse(fs.readFileSync(path.join(root,file),'utf8')).id).sort();
 const reviewedNov27Cohort=require('./test-support/fixtures/degree-expansion/nov27-complete-degree-cohort.json');
 const reviewedDec06Cohort=require('./test-support/fixtures/degree-expansion/dec06-reviewed-growth.json');
+const reviewedSportCohort=require('./test-support/fixtures/degree-expansion/dec07-sport-management.json');
 const legacyAPUAssociateIds=[
  'curriculum-apus-associate-of-arts-in-business-administration',
  'curriculum-apus-associate-of-arts-in-criminal-justice',
@@ -91,9 +92,10 @@ test('all active source and standalone curricula load once per file and preserve
   assert.equal(reviewedNov27Cohort.cases.length,14);
   assert.equal(new Set(reviewedNov27Cohort.cases.map(item=>item.modelId)).size,14);
   for(const item of reviewedNov27Cohort.cases)researchedReady.set(item.modelId,{external:item.outside,institutional:item.total-item.outside});
-  const reviewedDec06ByModel=new Map(reviewedDec06Cohort.programs.map(item=>[item.modelId,item]));
+  const reviewedCohorts=[...reviewedDec06Cohort.programs,...reviewedSportCohort.programs];
+  const reviewedCohortsByModel=new Map(reviewedCohorts.map(item=>[item.modelId,item]));
   const publishedBaselines=require('./dist/data/baseline-index.json').baselines;
-  for(const item of reviewedDec06Cohort.programs){
+  for(const item of reviewedCohorts){
     assert(!researchedReady.has(item.modelId),item.modelId+' has only one reviewed starting baseline');
     researchedReady.set(item.modelId,{external:item.transferCredits,institutional:item.totalCredits-item.transferCredits});
   }
@@ -120,7 +122,7 @@ test('all active source and standalone curricula load once per file and preserve
   assert.equal(catalog.curriculumRegistry.modelCount,sourceModelIds.length+standaloneModelIds.length);
   assert.deepEqual(models.map(model=>model.id).sort(),[...sourceModelIds,...standaloneModelIds].sort());
   for (const entry of index.models) {
-    const reviewed=reviewedDec06ByModel.get(entry.id);
+    const reviewed=reviewedCohortsByModel.get(entry.id);
     const route = reviewed?catalog.pathways.find(item=>item.id===reviewed.pathwayId&&item.modelId===entry.id):pick(catalog, entry.id);
     assert(route, entry.id);
     const state = seed(catalog, route);

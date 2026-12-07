@@ -12,7 +12,7 @@
     for (const key of MULTI) out[key] = [...new Set((Array.isArray(state[key]) ? state[key] : String(state[key] || '').split(',')).map(v => String(v).trim()).filter(value=>value&&(!ENUMS[key]||ENUMS[key].includes(value))))];
     return out;
   }
-  const words = text => String(text || '').toLowerCase().replace(/[^a-z0-9%+]+/g, ' ').split(' ').filter(Boolean);
+  const words = text => String(text || '').toLowerCase().replace(/\bsports\b/g, 'sport').replace(/[^a-z0-9%+]+/g, ' ').split(' ').filter(Boolean);
   /** True when an item passes every active filter. `skip` ignores one facet (used for facet counts). */
   function matches(item, state, skip) {
     if (state.q) {

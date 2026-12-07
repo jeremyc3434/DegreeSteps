@@ -12,7 +12,7 @@ const Planner=require('./dist/planner.js'),Catalog=require('./dist/program-catal
 const providers=await loadProviders(join(kitsRoot,'providers'));
 const apus=await loadKit(join(kitsRoot,'apus'),{providers}),strayer=await loadKit(join(kitsRoot,'strayer'),{providers});
 const program=(kit,slug)=>kit.programs.find(p=>p.slug===slug);
-const currentDataAsOf='2026-11-27'; // Includes the new reviewed APU editions; retained sources keep their own dates.
+const currentDataAsOf='2026-12-07'; // Includes the current reviewed editions of the whole kits.
 const errorsOf=async kit=>(await verifyKit(kit,{asOf:currentDataAsOf})).errors;
 
 test('slots split into course-sized choices in the school\'s own units; a remainder is the last choice',()=>{

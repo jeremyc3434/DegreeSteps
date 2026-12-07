@@ -54,7 +54,7 @@ async function loadGuide(id, label, {degreeFields} = {}) {
   return {...guide, id, label, professional, degreeFields, path:(professional ? pathwayHubPath : hubPath) + id + '/'};
 }
 
-export async function buildCareerPages({origin, subjects, availableSubjects, esc, sourceLinks}) {
+export async function buildCareerPages({origin, subjects, availableSubjects, hasSportManagementPlans, esc, sourceLinks}) {
   const degreeTopics = {...subjects, [sportManagementId]:'Sports management'};
   const [degreeGuides, pathwayGuides] = await Promise.all([
     Promise.all(Object.entries(degreeTopics).map(([id, label]) => loadGuide(id, label))),
@@ -108,7 +108,7 @@ export async function buildCareerPages({origin, subjects, availableSubjects, esc
   const articles = [...degreeGuides, ...pathwayGuides].map(guide => {
     const {professional} = guide;
     const sections = professional ? guide.sections : [careerOutlook(guide), ...guide.sections];
-    const action = professional ? null : degreeAction(guide.id, availableSubjects);
+    const action = professional ? null : degreeAction(guide.id, availableSubjects, hasSportManagementPlans);
     const relatedTopic = {business:sportManagementId,[sportManagementId]:'business'}[guide.id];
     const related = professional
       ? degreeGuides.filter(item => guide.degreeFields.includes(item.id))
@@ -170,15 +170,16 @@ function careerOutlook(guide) {
   };
 }
 
-function degreeAction(id, availableSubjects) {
-  if (availableSubjects.has(id)) {
+function degreeAction(id, availableSubjects, hasSportManagementPlans) {
+  const sportManagement = id === sportManagementId;
+  if (sportManagement ? hasSportManagementPlans : availableSubjects.has(id)) {
     return {
       heading:'Compare degree plans in this field',
       text:'See the published coursework, transfer options and available study formats.',
-      href:'/programs.html?subject=' + id, label:'Browse matching degree plans'
+      href:sportManagement ? '/programs.html?q=Sports+Management' : '/programs.html?subject=' + id, label:'Browse matching degree plans'
     };
   }
-  if (id === sportManagementId) {
+  if (sportManagement) {
     return {
       heading:'Plan a sports management degree',
       text:'Use a college’s official program link to start a course plan for the degree you want.',

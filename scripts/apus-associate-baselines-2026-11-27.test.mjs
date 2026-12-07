@@ -23,7 +23,7 @@ const quality=(model,plan)=>assessPathwayQuality({model,plan,asOf:'2026-11-27'})
 
 test('APU cohort is reproducible, grounded in full primary bodies, and factory-verifiable',async()=>{
  await validateAPUSReview(review);assert.equal((await run({check:true})).changed,0);
- const checked=await verifyKit(kit,{asOf:'2026-11-27'});assert.deepEqual(checked.errors,[]);
+ const checked=await verifyKit(kit,{asOf:'2026-12-07'});assert.deepEqual(checked.errors,[]);
  assert.equal(review.providerIdentities.length,14);assert.equal(review.courses.length,47);
  for(const course of review.courses){assert.equal(course.credits,3);assert.equal(course.creditSystem,'semester');assert(course.detailsQuote.includes('Course Code: '+course.code));}
 });

@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "sources": [
+    {
+      "id": "csu-sport-admissions-20261207",
+      "title": "Columbia Southern University admission documentation guidelines",
+      "url": "https://www.columbiasouthern.edu/admissions/requirements/admission-documentation-guidelines",
+      "kind": "university",
+      "roles": [
+        "admissions"
+      ],
+      "checked": "2026-12-07",
+      "capture": "content/source-captures/csu-sport-management-2026-12-07/34c6a76ba4a46501.txt",
+      "sha256": "34c6a76ba4a4650170f415ec13d170097e18e344c961c766a89b3c343c73c5df",
+      "originalRetrievedAt": "2026-12-07T00:38:36.442Z",
+      "checkedOn": "2026-12-07",
+      "quote": "Applicants must self-certify successful high school completion (or equivalent)"
+    },
+    {
+      "id": "csu-sport-ledger-20261207",
+      "title": "Columbia Southern University 2026–2028 catalog general education, business major and Sport Management concentration",
+      "url": "https://www.columbiasouthern.edu/hubfs/Downloads/PDF/University%20Catalog/university_catalog.pdf#pages=37-38,50-53&columns=2",
+      "kind": "university",
+      "roles": [
+        "curriculum",
+        "degree-placement"
+      ],
+      "checked": "2026-12-07",
+      "capture": "content/source-captures/csu-sport-management-2026-12-07/e413db629a24edc4.txt",
+      "sha256": "e413db629a24edc48a66a4697ee28c51aef13bfadd2c06777039bbaecef65b38",
+      "originalRetrievedAt": "2026-12-07T00:38:36.710Z",
+      "documentSha256": "2ba13e1e5ebe46514bc711c3e8860113f71894ce23312d5632715964a888a5e6",
+      "pages": "37-38,50-53",
+      "checkedOn": "2026-12-07",
+      "quote": "Sport Management Concentration ......................12"
+    },
+    {
+      "id": "csu-sport-calendar-20261207",
+      "title": "Columbia Southern University academic calendar and published term schedules",
+      "url": "https://www.columbiasouthern.edu/online-degree/academic-calendar/",
+      "checked": "2026-12-07",
+      "capture": "content/source-captures/csu-sport-management-study-electives-2026-12-07/e1abef69c21c022e.txt",
+      "sha256": "e1abef69c21c022e488dee54f5ea6151841e3ecf9f7b26a684cd03bbd32a8a50",
+      "kind": "university",
+      "roles": [
+        "term-schedules"
+      ],
+      "checkedOn": "2026-12-07",
+      "quote": "Winter 4A27 10/21/2026 to 01/18/2027 01/20/2027"
+    },
+    {
+      "id": "csu-sport-spm3301-prerequisites-20261207",
+      "title": "Columbia Southern University SPM 3301 Sport Marketing course detail",
+      "url": "https://www.columbiasouthern.edu/hs/serverless/csu/course-detail-v2?courseNumber=SPM%203301",
+      "checked": "2026-12-07",
+      "capture": "content/source-captures/csu-sport-management-study-electives-2026-12-07/a5be81a0bc42e083.txt",
+      "sha256": "a5be81a0bc42e083622ec41d57976e6550b387ed0d951d181e1004fbba4184ec",
+      "kind": "university",
+      "roles": [
+        "course-descriptions",
+        "prerequisites"
+      ],
+      "checkedOn": "2026-12-07",
+      "quote": "\"course_number\":\"SPM 3301\""
+    },
+    {
+      "id": "csu-sport-ethics-ace-window",
+      "kind": "ace",
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=aac28e0f-c087-ee11-8179-00224805fa3a&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+      "title": "ACE National Guide for Study.com Ethics — Theory & Practice",
+      "checkedOn": "2026-12-06",
+      "quote": "4/1/2024 - 3/31/2027",
+      "capture": "content/source-captures/1e8e22aca3fdbf6e.txt",
+      "sha256": "1e8e22aca3fdbf6e5a52be40eccf1dd5038f80705be020b2a7999485dd240487"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "dec07-csu-sport-management-entry",
+      "modelIds": [
+        "curriculum-columbia-southern-b-s-business-administration-sport-management"
+      ],
+      "catalogIdentity": {
+        "kind": "reviewed-current-catalog",
+        "label": "2026-2028 University Catalog",
+        "sourceId": "csu-sport-ledger-20261207",
+        "sourceUrl": "https://www.columbiasouthern.edu/hubfs/Downloads/PDF/University%20Catalog/university_catalog.pdf#pages=37-38,50-53&columns=2",
+        "checkedOn": "2026-12-07",
+        "sourceSha256": "e413db629a24edc48a66a4697ee28c51aef13bfadd2c06777039bbaecef65b38"
+      },
+      "modality": "online",
+      "programBindings": [
+        {
+          "modelId": "curriculum-columbia-southern-b-s-business-administration-sport-management",
+          "degreeUrl": "https://www.columbiasouthern.edu/online-degree/view-all-programs/bachelors/bs-business-administration-sport-management"
+        }
+      ],
+      "facts": [
+        {
+          "id": "dec07-csu-sport-management-high-school",
+          "kind": "admission",
+          "scope": "school-policy",
+          "type": "prior-degree",
+          "label": "High school completion or equivalent",
+          "detail": "On the CSU application, certify your high school completion or equivalent and provide the school name, city, state and graduation year.",
+          "sourceIds": [
+            "csu-sport-admissions-20261207"
+          ]
+        },
+        {
+          "id": "dec07-csu-sport-management-sport-marketing-section",
+          "kind": "attendance",
+          "scope": "course",
+          "type": "registration-confirmation",
+          "label": "Confirm the Sport Marketing section",
+          "detail": "The current degree requires SPM 3301 Sport Marketing. The posted 2026–2027 schedules reviewed December 7 do not show that exact course. Ask CSU when you can register for SPM 3301 or whether it will approve a named substitute before committing to your schedule.",
+          "sourceIds": [
+            "csu-sport-ledger-20261207",
+            "csu-sport-spm3301-prerequisites-20261207",
+            "csu-sport-calendar-20261207"
+          ],
+          "courseCodes": [
+            "SPM 3301"
+          ],
+          "prominent": true
+        },
+        {
+          "id": "csu-sport-transfer-recommendation-windows",
+          "kind": "assessment",
+          "scope": "program",
+          "type": "transfer-recommendation-window",
+          "label": "Check upcoming transfer credit dates",
+          "detail": "The ACE recommendation reviewed for Study.com Ethics — Theory & Practice ends March 31, 2027. If you expect to complete it later, verify the applicable recommendation and ask CSU whether the course still fills PHI 2302.",
+          "prominent": true,
+          "sourceIds": [
+            "csu-sport-ethics-ace-window"
+          ]
+        }
+      ]
+    }
+  ]
+}

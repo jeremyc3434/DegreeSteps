@@ -9,6 +9,13 @@ test('the catalog preserves distinct degree levels when the university uses the 
   assert.deepEqual(merged.pathways.map(({id,level})=>[id,level]),[['it-bs','bachelor'],['it-ms','master']]);
 });
 test('program search filters and paginates independently of the student credit library',()=>{const a=Catalog.search(data,{school:'liberty',q:'psychology',level:'bachelor',limit:2}),b=Catalog.search(data,{school:'liberty',q:'psychology',level:'bachelor',limit:2,offset:2});assert(a.total>0);assert(a.programs.every(p=>p.level==='bachelor'));assert(!a.programs.some(x=>b.programs.some(y=>y.id===x.id)));assert(Catalog.search(data,{school:'snhu',modality:'online'}).total>=30);});
+test('catalog search accepts the singular and plural spellings of sport management',()=>{
+  const sport=Catalog.search(data,{q:'sport management',level:'bachelor'}).programs;
+  const sports=Catalog.search(data,{q:'Sports Management',level:'bachelor'}).programs;
+  assert.deepEqual(sports,sport);
+  assert(sport.some(program=>program.schoolId==='snhu'));
+  assert(sport.some(program=>program.schoolId==='liberty'));
+});
 test('an exact catalog choice can be kept while its delivery needs confirmation',()=>{const J=require('./dist/journey-engine.js'),S=require('./dist/sheet-state.js'),c=Catalog.merge(base,data),r=c.pathways.find(p=>p.title==='Psychology Major (B.S.)'&&p.school==='Liberty University');let s=J.initialize(S.selectPathway(S.initialize(null,null,c),c.pathways.find(p=>p.modelId==='liberty-business-residential')),null,c);s.profile.modality='campus';s.profile.classroomImportance='essential';const next=J.applyAnswer(s,'degree',r.id,c);assert.equal(next.selectedPathwayId,r.id);assert.equal(next.profile.modality,'campus');assert.equal(J.buildDraft(next,c,[require('./dist/data/liberty.json'),require('./dist/data/tesu.json')]).plan,null);});
 test('category directory pages cannot masquerade as degree programs',()=>{assert(!data.programs.some(p=>/^(?:Bachelor|Master)['’]s Degrees$/.test(p.title)));});
 

@@ -8,8 +8,8 @@
     ]
   },
   "modality": "online",
-  "inputAsOf": "2026-12-06",
-  "academicRegistryRevision": "academic-v1:9c386b18510029c2d6925cf842986d9c166e97939101df20b41c4727bc2daced",
+  "inputAsOf": "2026-12-07",
+  "academicRegistryRevision": "academic-v1:bbbef3d5f2cd6f84f6296015e513950786f5fa3228f2210ade988be3451e1aa3",
   "scope": "All existing Liberty directory parents are included for delivery discovery. Only variants with explicit online modality and an exact program URL are counted as known online programs. Capturing a source does not verify its claims or publish a template.",
   "summary": {
     "directoryCandidates": 387,
@@ -1663,6 +1663,7 @@
         "curriculum-apus-bachelor-of-science-in-public-health:mapping-evidence:e85486fa01ca9f9e",
         "curriculum-apus-bachelor-of-science-in-public-health:mapping-evidence:e9d7fab241cc0714",
         "curriculum-apus-bachelor-of-science-in-public-health:mapping-evidence:f5cf0c1324e4b551",
+        "curriculum-apus-bachelor-of-science-in-sports-management:personal-condition:cb361bac55172163",
         "curriculum-asu-ba-business-administration-campus:conditional-award:07d5d264e253e8e0",
         "curriculum-asu-ba-business-administration-campus:conditional-award:2682c2b3dc65a088",
         "curriculum-asu-ba-business-administration-campus:conditional-award:54b06771eb9385f3",
@@ -3053,6 +3054,8 @@
         "curriculum-columbia-southern-b-s-accounting:mapping-evidence:ec35739d0fc5c3e7",
         "curriculum-columbia-southern-b-s-accounting:mapping-evidence:fafbb3a46c5df178",
         "curriculum-columbia-southern-b-s-accounting:personal-condition:2915438379e56c4c",
+        "curriculum-columbia-southern-b-s-business-administration-sport-management:personal-condition:317fc4d4111be8b5",
+        "curriculum-columbia-southern-b-s-business-administration-sport-management:personal-condition:aed787f4aeb050f3",
         "curriculum-columbia-southern-b-s-business-administration:conditional-award:2d872942b7577494",
         "curriculum-columbia-southern-b-s-business-administration:conditional-award:4fed9635a4f88d66",
         "curriculum-columbia-southern-b-s-business-administration:conditional-award:7ce657e3421f7de0",
@@ -6106,6 +6109,11 @@
         "curriculum-snhu-bs-information-technologies:conditional-award:fafaff0bb2d09851",
         "curriculum-snhu-bs-information-technologies:conditional-award:fc12fdf5d798f4c9",
         "curriculum-snhu-bs-information-technologies:conditional-award:fe03f455a7ed6492",
+        "curriculum-snhu-bs-sport-management:personal-condition:14427cc01ebca3a4",
+        "curriculum-snhu-bs-sport-management:personal-condition:6d83a41b1e29e5a2",
+        "curriculum-snhu-bs-sport-management:personal-condition:854954460dd8452f",
+        "curriculum-snhu-bs-sport-management:personal-condition:d783381c518fefd8",
+        "curriculum-snhu-bs-sport-management:personal-condition:dd7d523782d567c5",
         "curriculum-snhu-catalog-41b14c88648c21f7:conditional-award:035a466c50db3e7e",
         "curriculum-snhu-catalog-41b14c88648c21f7:conditional-award:0bb4aef2e2c0e59e",
         "curriculum-snhu-catalog-41b14c88648c21f7:conditional-award:0d84189e38ba62d5",
@@ -11648,6 +11656,7 @@
         "curriculum-apus-bachelor-of-science-in-public-health:mapping-evidence:e85486fa01ca9f9e",
         "curriculum-apus-bachelor-of-science-in-public-health:mapping-evidence:e9d7fab241cc0714",
         "curriculum-apus-bachelor-of-science-in-public-health:mapping-evidence:f5cf0c1324e4b551",
+        "curriculum-apus-bachelor-of-science-in-sports-management:personal-condition:cb361bac55172163",
         "curriculum-asu-ba-business-administration-campus:conditional-award:07d5d264e253e8e0",
         "curriculum-asu-ba-business-administration-campus:conditional-award:2682c2b3dc65a088",
         "curriculum-asu-ba-business-administration-campus:conditional-award:54b06771eb9385f3",
@@ -13038,6 +13047,8 @@
         "curriculum-columbia-southern-b-s-accounting:mapping-evidence:ec35739d0fc5c3e7",
         "curriculum-columbia-southern-b-s-accounting:mapping-evidence:fafbb3a46c5df178",
         "curriculum-columbia-southern-b-s-accounting:personal-condition:2915438379e56c4c",
+        "curriculum-columbia-southern-b-s-business-administration-sport-management:personal-condition:317fc4d4111be8b5",
+        "curriculum-columbia-southern-b-s-business-administration-sport-management:personal-condition:aed787f4aeb050f3",
         "curriculum-columbia-southern-b-s-business-administration:conditional-award:2d872942b7577494",
         "curriculum-columbia-southern-b-s-business-administration:conditional-award:4fed9635a4f88d66",
         "curriculum-columbia-southern-b-s-business-administration:conditional-award:7ce657e3421f7de0",
@@ -16091,6 +16102,11 @@
         "curriculum-snhu-bs-information-technologies:conditional-award:fafaff0bb2d09851",
         "curriculum-snhu-bs-information-technologies:conditional-award:fc12fdf5d798f4c9",
         "curriculum-snhu-bs-information-technologies:conditional-award:fe03f455a7ed6492",
+        "curriculum-snhu-bs-sport-management:personal-condition:14427cc01ebca3a4",
+        "curriculum-snhu-bs-sport-management:personal-condition:6d83a41b1e29e5a2",
+        "curriculum-snhu-bs-sport-management:personal-condition:854954460dd8452f",
+        "curriculum-snhu-bs-sport-management:personal-condition:d783381c518fefd8",
+        "curriculum-snhu-bs-sport-management:personal-condition:dd7d523782d567c5",
         "curriculum-snhu-catalog-41b14c88648c21f7:conditional-award:035a466c50db3e7e",
         "curriculum-snhu-catalog-41b14c88648c21f7:conditional-award:0bb4aef2e2c0e59e",
         "curriculum-snhu-catalog-41b14c88648c21f7:conditional-award:0d84189e38ba62d5",
@@ -36587,7 +36603,7 @@
       "affectedModelIds": [
         "liberty-criminal-justice-online"
       ],
-      "inputFingerprint": "sha256:0abb3891591bdc834618c3680ed4c42a444803d84e97269dd775db595c5370d4",
+      "inputFingerprint": "sha256:28c6e78051b58758b2f21f5f873ceb933b6ab46c52621457adeb4ecdcc6710a8",
       "status": "queued"
     },
     {
@@ -37298,7 +37314,7 @@
         "liberty-dba"
       ],
       "affectedModelIds": [],
-      "inputFingerprint": "sha256:760c378b0df5311eab7afe55ad2482a23ffdba8fecdf1dc1376a9877f576059e",
+      "inputFingerprint": "sha256:b1563d2bc99b74600f4f874577e3e69fa894a141d57e87d468628782480be7da",
       "status": "queued"
     },
     {
@@ -37698,7 +37714,7 @@
         "liberty-catalog-ffecf16d37b96e1b"
       ],
       "affectedModelIds": [],
-      "inputFingerprint": "sha256:c801b317888c02cae87de7a898d68a40f61363768bdbc0af8546875e2bc8530c",
+      "inputFingerprint": "sha256:bef89f8e1409ca1cb7e4dba2dd4e0cc7fb99df6d72ca622056afcae7e565377c",
       "status": "queued"
     },
     {
@@ -43106,5 +43122,5 @@
       "status": "queued"
     }
   ],
-  "revision": "school-batch-v1:3726ca7afa895736ff441657c4f52ceb7d499c38e6b9869a499250db3da15b43"
+  "revision": "school-batch-v1:8b76598d5e07a6905efc4554d5c8fde54ebb4f9273cbd2c070e6df0b9685c36b"
 }
