@@ -5,6 +5,7 @@ import {createRequire} from 'node:module';
 import {loadKit} from './scripts/pathway-factory/lib.mjs';
 import {compileKit,runGuards} from './scripts/pathway-factory/compile.mjs';
 import {verifyKit} from './scripts/pathway-factory/verify.mjs';
+import publicationIndex from './dist/data/publication-index.json' with {type:'json'};
 import {assessPathwayQuality} from './scripts/pathway-quality.mjs';
 import {REVIEW_PATH,validateResidencyReview,applyReviewedResidency,writeReviewedResidency,parseCatalogCourseTable,parseGuideCourseTable,courseTupleSha256} from './scripts/wgu-current-ledger-residency.mjs';
 
@@ -27,7 +28,7 @@ test('five bounded current reviews compare every required course, descriptions, 
     assert.equal(program.modelFields.institutionMinCredits,expected.get(program.slug)[2]);assert.equal(program.modelFields.residencyPolicy,undefined);
     for(const evidence of ['ledger','catalogue','guidelines','policy','descriptions'])assert(program.sources.some(source=>source.id===proof[evidence].sourceId&&source.sha256===proof[evidence].sha256));
   }
-  assert.deepEqual((await verifyKit(kit,{asOf:'2026-12-06'})).errors,[]);assert.equal(await runGuards(kit,compiled),7);
+  assert.deepEqual((await verifyKit(kit,{asOf:publicationIndex.asOf})).errors,[]);assert.equal(await runGuards(kit,compiled),7);
 });
 
 test('the newer BSIT guide is bound to 202608 rather than silently inheriting the older 202604 catalog table',async()=>{
