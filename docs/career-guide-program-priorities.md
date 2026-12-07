@@ -1,9 +1,10 @@
 # DegreeSteps program research priorities
 
-**December 6, 2026.** Start with accounting and finance, then research employer-facing healthcare routes. Use the new career guides to test whether readers want those plans before investing in another broad catalog expansion.
+**December 6, 2026.** Start with sports management, accounting and finance, and employer-facing healthcare routes. Use the new career guides to test whether readers want those plans before investing in another broad catalog expansion.
 
 | When | Degree field | Published bachelor’s plans | What to research |
 | --- | --- | ---: | --- |
+| First | Sports management | 0 | Students have already requested plans in this field. Choose one program based on those requests and map its internship, major residency and transfer rules. Compare an online route with a campus option where practical experience is easy to access. |
 | First | Accounting & finance | 4 | Add a transfer-friendly accounting option from another school with a clear plan for the student's state CPA education rules. Accountants and auditors had a $83,680 national median and 115,300 projected annual openings. Compare the credit map and cost with existing TESU and WGU options. |
 | First | Health & healthcare | 6 | Research health information and public health at another school. Health education specialists provide a bachelor’s-level comparison. Medical and health services managers had 62,300 projected annual openings and typically need related experience. For a separate nursing bridge, map prerequisites to one receiving school and state before publishing. |
 | Next | Technology & data | 14 | Test demand for one additional online data analytics option with a strong portfolio component. Data scientists had 34.6% projected growth and 24,800 annual openings. Review how much this option adds beyond current analytics, software and cloud plans. |
@@ -15,6 +16,10 @@
 | Validate first | Religion & ministry | 1 | Validate demand directly with ministry learners and employers. The currently tagged bachelor’s plan is a psychology concentration. Research a dedicated religion or ministry route if readers seek one and denominational or endorsement requirements can be explained. |
 
 Plan counts match subject tags in the generated plan library against publication-ready bachelor’s routes in the plan-course index on the review date. A route can count in several subjects, and some titles are concentrations or tracks within one degree. Counts describe DegreeSteps coverage. Employment figures are BLS national occupational projections for 2025–35 and May 2025 medians, spanning workers with different degrees and experience levels. [BLS Table 1.2](https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm)
+
+## First sports management plan
+
+Start with the exact degree and format named in a student request. If the request is open-ended, compare SNHU’s online sport management BS with Bellevue’s online and campus BS options. ASU Online’s sports business BA is a useful comparison for students more interested in the business side of sport. These are degree listings. A published DegreeSteps plan needs a course-by-course map and verified treatment of internship, upper-level and residency requirements. [SNHU Sport Management](https://www.snhu.edu/online-degrees/bachelors/bs-in-sport-management) · [Bellevue Sport Management](https://www.bellevue.edu/programs/bachelors-degrees/sport-management-bs/online/) · [ASU Online Sports Business](https://asuonline.asu.edu/online-degree-programs/undergraduate/sports-business-degree/)
 
 ## How to test interest
 
