@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "sources": [
+    {
+      "id": "straighterline-oosl-0038-syllabus-2026-12-07",
+      "url": "https://straighterline-web.s3.amazonaws.com/docs/course-syllabus/SUCCESS101%20Student%20Success%20V4.pdf",
+      "title": "StraighterLine linked SUCCESS101 Student Success V4 course evaluation criteria",
+      "checkedOn": "2026-12-07",
+      "quote": "Course Evaluation Criteria",
+      "capture": "captures/12ee27eb53b1bcfb.txt",
+      "captureSha256": "12ee27eb53b1bcfbe10be026b6ce9a7ca179d8772ebcd536079044ff56d291be",
+      "rawSha256": "2aeafbb112d5d5d595c25929c65d28e4db7a6c16a4fffb3bdb0a4ec80f74509f"
+    },
+    {
+      "id": "straighterline-oosl-0038-ace-2026-12-07",
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=StraighterLine&cid=8e6b1483-b996-ef11-8a6a-6045bd043849&oid=80099b28-9016-e811-810f-5065f38bf0e1",
+      "title": "ACE StraighterLine Student Success OOSL-0038 version 5",
+      "checkedOn": "2026-12-07",
+      "quote": "OOSL-0038",
+      "capture": "captures/d9ffd536dc2bc005.txt",
+      "captureSha256": "d9ffd536dc2bc005c302182b2e9590f0b8c0391133d76453b07f1f2c0e8422c0",
+      "rawSha256": "356b5c6f0a99ee16da22428916b6286b9ee557de86455fc08b0b451b5602217f"
+    },
+    {
+      "id": "sophia-soph-0017-syllabus-2026-12-07",
+      "url": "https://apus.sophia.org/online-courses/foundations-of-statistics-21/download_syllabus",
+      "title": "Sophia linked STAT0050 Foundations of Statistics grading and assessments",
+      "checkedOn": "2026-12-07",
+      "quote": "5 Challenges (formative assessments) and 3",
+      "capture": "captures/cf0491995dc25156.txt",
+      "captureSha256": "cf0491995dc25156117ead48cbc552e87cba7b2b3fa95ac0bf8f3fe6d0fc8936",
+      "rawSha256": "d32c291399e0a9e189f6015c6bfd9886f2b58395586900697d8d64e80a7614ba"
+    },
+    {
+      "id": "sophia-soph-0017-ace-2026-12-07",
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2c+LLC&cid=4843a09f-b00b-ef11-9f89-000d3a5a9c09&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+      "title": "ACE Sophia Foundations of Statistics SOPH-0017 version 4",
+      "checkedOn": "2026-12-07",
+      "quote": "SOPH-0017",
+      "capture": "captures/5c4e77f81d0b03f4.txt",
+      "captureSha256": "5c4e77f81d0b03f4383b0961f1d11fb438c52d5f7c4869923bc41e1c2e0a98f2",
+      "rawSha256": "e5f085322d7cddd7e98e187ef16de0955dc91a34cbb8ea1865a3e8aa30aae052"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "straighterline-oosl-0038-assessments-2026-12-07",
+      "provider": "StraighterLine",
+      "scope": "course",
+      "courseCodes": [
+        "OOSL-0038"
+      ],
+      "status": "unknown",
+      "label": "No cumulative final listed",
+      "detail": "The published grading table lists 9 Checkpoints, 8 topic Benchmarks and 4 project Capstones. The passing score is 70% overall. Monitoring of other activities is not established by this grading list.",
+      "sourceIds": [
+        "straighterline-oosl-0038-syllabus-2026-12-07",
+        "straighterline-oosl-0038-ace-2026-12-07",
+        "straighterline-assessment-types-2026"
+      ],
+      "checkedOn": "2026-12-07",
+      "courseIdentity": {
+        "aceId": "OOSL-0038",
+        "providerCourseCode": "SUCCESS101",
+        "version": 5,
+        "sourceCredits": 3,
+        "sourceCreditSystem": "semester",
+        "sourceIds": [
+          "straighterline-oosl-0038-ace-2026-12-07"
+        ]
+      },
+      "reviewedAssessmentFacts": {
+        "checkpoints": 9,
+        "benchmarks": 8,
+        "projectCapstones": 4,
+        "cumulativeBenchmarkListed": false,
+        "passingPercent": 70
+      },
+      "reviewMethod": "Verified the current StraighterLine provider course and linked V4 syllabus against the exact ACE exhibit. Reviewed the complete 1,000-point evaluation table without assuming monitoring for unlisted activities."
+    },
+    {
+      "id": "sophia-soph-0017-assessments-2026-12-07",
+      "provider": "Sophia",
+      "scope": "course",
+      "courseCodes": [
+        "SOPH-0017"
+      ],
+      "status": "unmonitored",
+      "label": "5 Challenges and 3 Milestones",
+      "detail": "Foundations of Statistics requires 5 Challenges and 3 Milestones, including a Final Milestone, with at least a 70% overall score. Sophia assessments are open-book and unproctored, and identity verification may apply.",
+      "sourceIds": [
+        "sophia-soph-0017-syllabus-2026-12-07",
+        "sophia-soph-0017-ace-2026-12-07",
+        "sophia-assessments-2026",
+        "sophia-identity-verification"
+      ],
+      "checkedOn": "2026-12-07",
+      "courseIdentity": {
+        "aceId": "SOPH-0017",
+        "providerCourseCode": "STAT0050",
+        "version": 4,
+        "sourceCredits": 2,
+        "sourceCreditSystem": "semester",
+        "sourceIds": [
+          "sophia-soph-0017-ace-2026-12-07"
+        ]
+      },
+      "reviewedAssessmentFacts": {
+        "challenges": 5,
+        "milestones": 3,
+        "finalMilestone": true,
+        "passingPercent": 70,
+        "separateFinalExam": null
+      },
+      "reviewMethod": "Verified the current linked Sophia syllabus and exact ACE exhibit and applied the published provider-level assessment and identity policies."
+    }
+  ],
+  "priceCaptures": [
+    {
+      "id": "straighterline-student-success-course-price-2026-12-07",
+      "price": 79,
+      "currency": "USD",
+      "type": "course",
+      "requiresMembership": true,
+      "checkedOn": "2026-12-07",
+      "sourceUrl": "https://www.straighterline.com/online-college-courses/student-success/",
+      "capture": "captures/da48b70eb774aa25.txt",
+      "captureSha256": "da48b70eb774aa25612cfefce24fc15bb5df4401e0215a8f9d523ddde800da44",
+      "rawSha256": "c6cef9549e37372d5e79606f20d91f73592f4f20e0521f17ef83fb3f02c419b8"
+    },
+    {
+      "id": "straighterline-current-monthly-2026-12-07",
+      "price": 99,
+      "currency": "USD",
+      "type": "monthly-membership",
+      "checkedOn": "2026-12-07",
+      "sourceUrl": "https://www.straighterline.com/how-it-works/how-much-does-it-cost/",
+      "capture": "captures/2f822edebb4f9c12.txt",
+      "captureSha256": "2f822edebb4f9c1207fccc52b2d2e8f77a7f28cd136b03a0ce7ffe78019193f0",
+      "rawSha256": "1f819baa84156133f5e1830a41475bd79146ff208420c8794132a067c8205e08"
+    },
+    {
+      "id": "sophia-apus-partner-pricing-2026-12-07",
+      "options": [
+        {
+          "months": 1,
+          "price": 99
+        },
+        {
+          "months": 4,
+          "price": 299
+        },
+        {
+          "months": 12,
+          "price": 799
+        }
+      ],
+      "currency": "USD",
+      "type": "membership",
+      "checkedOn": "2026-12-07",
+      "sourceUrl": "https://apus.sophia.org/",
+      "capture": "captures/3136082a47a80b02.txt",
+      "captureSha256": "3136082a47a80b02915437eedb22e29f6cd0a098783fa4a03568ee2c737e41c4",
+      "rawSha256": "07f1cadf6c0252c50f43ccd8b1822fff7ee3696ba2b8989837e4c6b5944bc01e"
+    }
+  ]
+}

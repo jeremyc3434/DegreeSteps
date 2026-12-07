@@ -33,6 +33,14 @@ test('shared finder identity filters match starters without inferring academic t
  for(const filters of[{q:'nursing'},{school:'Other University'},{format:'online'},{level:'master'},{subject:'technology'},{planType:'ready'}])assert.equal(Discovery.matches(item,filters),false,JSON.stringify(filters));
 });
 
+test('artificial intelligence starters match the technology subject without becoming ready plans',()=>{
+ const source=snapshot({programName:'Bachelor of Science in Artificial Intelligence',modality:'online'});
+ const item=Discovery.normalizeItem({id:'ai-starter',revision:1,snapshot:source},{seed:true});
+ const filters={q:'artificial intelligence',subject:'technology',format:'online',level:'bachelor'};
+ assert.equal(Discovery.matches(item,{...filters,planType:'starters'}),true);
+ assert.equal(Discovery.matches(item,{...filters,planType:'ready'}),false);
+});
+
 test('unknown price, transfer and pace facts do not satisfy positive filters or cheapest-plan comparisons',()=>{
  const item=Discovery.normalizeItem(metadata());
  for(const filters of[{cbe:true},{pace:'self-paced'},{pace:'scheduled'},{billing:'subscription'},{share:'50'},{credit:'ace'},{credit:'institutional'},{budget:'40000'}])assert.equal(Discovery.matches(item,filters),false,JSON.stringify(filters));

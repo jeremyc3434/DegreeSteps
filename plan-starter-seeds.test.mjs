@@ -38,6 +38,29 @@ test('starter publication leaves original academic draft holds and reviewed libr
  const data=await buildPlanStarters();assert.deepEqual(data,await buildPlanStarters());
 });
 
+test('APU AI starter keeps its named degree requirements and transfer limits without preselected credit',async()=>{
+ const data=await buildPlanStarters();
+ const item=data.items.find(candidate=>candidate.id==='seed-apus-artificial-intelligence-bs-online');
+ assert.ok(item);
+ const {snapshot}=item;
+ assert.equal(snapshot.schoolName,'American Public University');
+ assert.equal(snapshot.modality,'online');
+ assert.equal(item.outlinedCredits,120);
+ assert.equal(item.unallocatedCredits,0);
+ assert.deepEqual(snapshot.choices,[]);
+ const sectionCredits={};
+ for(const row of snapshot.requirements)sectionCredits[row.section]=(sectionCredits[row.section]||0)+row.credits;
+ assert.deepEqual(sectionCredits,{'General education':30,'AI major':57,'Open electives':30,'Final requirement':3});
+ assert.deepEqual(snapshot.requirements.filter(row=>row.section==='General education'&&row.code).map(row=>row.code),['COMM120','ENGL110']);
+ const electives=snapshot.requirements.find(row=>row.section==='Open electives');
+ assert.equal(electives.code,undefined);
+ assert.match(electives.details,/CSCI 240.*DATS 201/);
+ assert.equal(snapshot.requirements.at(-1).code,'ARIN499');
+ assert.deepEqual(Object.fromEntries(Object.entries(snapshot.policies).map(([key,policy])=>[key,policy.value])),{externalMaxCredits:90,alternativeMaxCredits:60,institutionMinCredits:30});
+ const index=JSON.parse(await readFile('dist/data/publication-index.json','utf8'));
+ assert.ok(!index.plans.some(plan=>plan.modelId===snapshot.programId));
+});
+
 test('reviewed Liberty replacements archive the outlines while preserving their snapshots',async()=>{
  const data=await buildPlanStarters();
  assert.deepEqual([...data.archivedSeedIds].sort(),[
