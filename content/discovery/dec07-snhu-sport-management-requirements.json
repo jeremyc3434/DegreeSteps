@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "sources": [
+    {
+      "id": "snhu-online-bs-sport-management-2026-12-07-education-verification",
+      "kind": "university",
+      "url": "https://www.snhu.edu/online-degrees/bachelors/bs-in-sport-management",
+      "title": "SNHU online BS in Sport Management program and admissions page",
+      "checkedOn": "2026-12-07",
+      "quote": "form to verify your previous education experience",
+      "capture": "content/source-captures/snhu-sport-management-2026-12-07/51f09bc14874f5de.txt",
+      "sha256": "51f09bc14874f5dea0d1c348ef8460a9de76b778fed293c910a93af4f1ddbed7"
+    },
+    {
+      "id": "snhu-fall-2026-sport-course-spt340-practicum",
+      "kind": "university",
+      "url": "https://snhu.kuali.co/api/v1/catalog/course/byId/69e917a2592741290eff3c61/68014406e1da30a540ab296b",
+      "title": "SNHU Fall 2026 online SPT340 Practicum in Sport Management",
+      "checkedOn": "2026-12-07",
+      "quote": "under the direct supervision of a qualified professional and attend scheduled practicum seminars",
+      "capture": "content/source-captures/snhu-sport-management-2026-12-07/1699fc13521f3ea8.txt",
+      "sha256": "1699fc13521f3ea8d484653bcc6c15d70a60ceff2def93595b5afe5a1fb5ac7d"
+    },
+    {
+      "id": "snhu-fall-2026-sport-course-spt491-internship",
+      "kind": "university",
+      "url": "https://snhu.kuali.co/api/v1/catalog/course/byId/69e917a2592741290eff3c61/680142d1ce61371814b6866d",
+      "title": "SNHU Fall 2026 online SPT491 Sport Management Internship",
+      "checkedOn": "2026-12-07",
+      "quote": "Please contact the Career and Professional Development Center to register.",
+      "capture": "content/source-captures/snhu-sport-management-2026-12-07/f9b2a51b315f40cf.txt",
+      "sha256": "f9b2a51b315f40cfe8af0b780c5ce0e922ee1201f666ace64ff2d67a843980a3"
+    },
+    {
+      "id": "snhu-fall-2026-sport-course-spt461-capstone",
+      "kind": "university",
+      "url": "https://snhu.kuali.co/api/v1/catalog/course/byId/69e917a2592741290eff3c61/6801392984f6076d637da40d",
+      "title": "SNHU Fall 2026 online SPT461 Seminar in Sport Management (Capstone)",
+      "checkedOn": "2026-12-07",
+      "quote": "Instructor permission required.",
+      "capture": "content/source-captures/snhu-sport-management-2026-12-07/f36c3765d5787163.txt",
+      "sha256": "f36c3765d5787163f1cd655a0ccf0026aee5caebc02504f420e0e1263a707d80"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "snhu-sport-management-requirements-2026-12-07",
+      "modelIds": [
+        "curriculum-snhu-bs-sport-management"
+      ],
+      "catalogYear": "2026-2027",
+      "modality": "online",
+      "programBindings": [
+        {
+          "modelId": "curriculum-snhu-bs-sport-management",
+          "degreeUrl": "https://www.snhu.edu/online-degrees/bachelors/bs-in-sport-management"
+        }
+      ],
+      "facts": [
+        {
+          "id": "snhu-sport-education-verification",
+          "kind": "admission",
+          "scope": "program",
+          "label": "Verify your prior education",
+          "detail": "Complete SNHU’s prior-education verification form after applying online. The university can help request earlier transcripts for a transfer credit evaluation.",
+          "sourceIds": [
+            "snhu-online-bs-sport-management-2026-12-07-education-verification"
+          ]
+        },
+        {
+          "id": "snhu-sport-practicum",
+          "kind": "attendance",
+          "scope": "course",
+          "label": "Supervised practicum and scheduled seminars",
+          "detail": "Complete at least 30 credits before taking the SPT340 practicum. The course combines supervised field experience with scheduled seminars.",
+          "sourceIds": [
+            "snhu-fall-2026-sport-course-spt340-practicum"
+          ],
+          "courseCodes": [
+            "SPT340"
+          ],
+          "prominent": true
+        },
+        {
+          "id": "snhu-sport-internship",
+          "kind": "attendance",
+          "scope": "course",
+          "label": "Register for the Sport Management Internship",
+          "detail": "Contact SNHU’s Career and Professional Development Center to register. The credit plan pairs a three-credit internship with BUS496 to complete the six-credit experiential requirement.",
+          "sourceIds": [
+            "snhu-fall-2026-sport-course-spt491-internship"
+          ],
+          "courseCodes": [
+            "SPT491"
+          ],
+          "prominent": true
+        },
+        {
+          "id": "snhu-sport-capstone",
+          "kind": "attendance",
+          "scope": "course",
+          "label": "Instructor permission for the capstone",
+          "detail": "Complete at least 90 credits and obtain instructor permission for the Sport Management capstone.",
+          "sourceIds": [
+            "snhu-fall-2026-sport-course-spt461-capstone"
+          ],
+          "courseCodes": [
+            "SPT461"
+          ],
+          "prominent": true
+        }
+      ]
+    }
+  ]
+}

@@ -780,6 +780,24 @@
         "SDCM-0205",
         "Finance 304"
       ]
+    },
+    {
+      "id": "study-sdcm-0027-assessments-2026-12-07",
+      "url": "https://study.com/academy/course/principles-of-supervision.html",
+      "title": "Business 111: Principles of Supervision assessment syllabus",
+      "checkedOn": "2026-12-07",
+      "quote": "Final exams are open book and unproctored.",
+      "capture": "content/source-captures/snhu-sport-management-2026-12-07/4bde3b1e8e62218b.txt",
+      "sha256": "4bde3b1e8e62218bc1ed6665df2973ba2a0d0abae95154b52d7cfe63340cd1a1"
+    },
+    {
+      "id": "study-sdcm-0237-assessments-2026-12-07",
+      "url": "https://study.com/academy/course/english-301-non-western-literature.html",
+      "title": "English 301: World Literature assessment syllabus",
+      "checkedOn": "2026-12-07",
+      "quote": "Three written assignments and open-book chapter tests, with no final exam",
+      "capture": "content/source-captures/snhu-sport-management-2026-12-07/0a8b541d53d87a38.txt",
+      "sha256": "0a8b541d53d87a38bbe14b39cb6e372b741fba5e07558350d034285f3029dd14"
     }
   ],
   "reviews": [
@@ -3224,6 +3242,89 @@
         "sourceIds": [
           "study-sdcm-0205-assessments-2026-12-06"
         ]
+      }
+    },
+    {
+      "id": "study-sdcm-0027-assessments-2026-12-07",
+      "provider": "Study.com",
+      "scope": "course",
+      "courseCodes": [
+        "SDCM-0027"
+      ],
+      "status": "unmonitored",
+      "label": "Open-book final exam and assignments",
+      "detail": "Study.com lists two assignments and chapter tests. Its syllabus says the final exam is open book and unproctored. Identity verification may still apply.",
+      "sourceIds": [
+        "study-sdcm-0027-assessments-2026-12-07",
+        "study-no-proctor-2026",
+        "study-identity-verification-2026"
+      ],
+      "checkedOn": "2026-12-07",
+      "courseIdentity": {
+        "aceId": "SDCM-0027",
+        "providerCourseCode": "Business 111",
+        "version": 4,
+        "sourceCredits": 3,
+        "sourceCreditSystem": "semester",
+        "sourceIds": [
+          "snhu-sport-management-ace-sdcm-0027-2026-12-07"
+        ],
+        "primarySources": [
+          {
+            "id": "snhu-sport-management-ace-sdcm-0027-2026-12-07",
+            "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=33d1ac74-fc38-ed11-9db0-002248081c0c&oid=82099b28-9016-e811-810f-5065f38bf0e1&org=Study.com%2C+LLC",
+            "checkedOn": "2026-12-07",
+            "capture": "content/source-captures/snhu-sport-management-2026-12-07/856890e975c13f61.txt",
+            "sha256": "856890e975c13f61841e7d0308abd91bf07c236def2f9d58ec28d63053519915"
+          }
+        ]
+      },
+      "reviewedAssessmentFacts": {
+        "requiredAssignments": 2,
+        "finalExam": true,
+        "finalExamOpenBook": true,
+        "finalExamUnproctored": true
+      }
+    },
+    {
+      "id": "study-sdcm-0237-assessments-2026-12-07",
+      "provider": "Study.com",
+      "scope": "course",
+      "courseCodes": [
+        "SDCM-0237"
+      ],
+      "status": "unmonitored",
+      "label": "Written assignments and chapter tests",
+      "detail": "Study.com lists three written assignments and open-book chapter tests. Its course-specific grading rules do not require a final exam. Identity verification may still apply.",
+      "sourceIds": [
+        "study-sdcm-0237-assessments-2026-12-07",
+        "study-no-proctor-2026",
+        "study-identity-verification-2026"
+      ],
+      "checkedOn": "2026-12-07",
+      "courseIdentity": {
+        "aceId": "SDCM-0237",
+        "providerCourseCode": "English 301",
+        "version": 3,
+        "sourceCredits": 3,
+        "sourceCreditSystem": "semester",
+        "sourceIds": [
+          "snhu-sport-management-ace-sdcm-0237-2026-12-07"
+        ],
+        "primarySources": [
+          {
+            "id": "snhu-sport-management-ace-sdcm-0237-2026-12-07",
+            "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=a19c9d8d-bf1b-f111-8341-000d3a3063b4&oid=82099b28-9016-e811-810f-5065f38bf0e1&org=Study.com%2C+LLC",
+            "checkedOn": "2026-12-07",
+            "capture": "content/source-captures/snhu-sport-management-2026-12-07/4cb28d8ead8f6b13.txt",
+            "sha256": "4cb28d8ead8f6b13e4fa6475fdefeccf357477dfc29039e701e0c5acdb44ebf5"
+          }
+        ]
+      },
+      "reviewedAssessmentFacts": {
+        "requiredAssignments": 3,
+        "chapterTestsOpenBook": true,
+        "finalExam": false
       }
     }
   ]

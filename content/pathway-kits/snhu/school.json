@@ -3259,7 +3259,332 @@
     }
   ],
   "publish": {
-    "path": "content/curricula/snhu-pathway-kit.json"
+    "documents": [
+      {
+        "path": "content/curricula/snhu-pathway-kit.json",
+        "programs": [
+          "bs-business-administration",
+          "ba-psychology",
+          "bs-information-technologies",
+          "bs-healthcare-administration",
+          "bs-criminal-justice",
+          "as-business-administration",
+          "as-accounting",
+          "as-marketing",
+          "as-finance",
+          "as-cybersecurity"
+        ],
+        "sources": "own",
+        "routes": [
+          {
+            "id": "snhu-bs-business-administration",
+            "title": "Bachelor of Science in Business Administration",
+            "school": "Southern New Hampshire University",
+            "schoolId": "snhu",
+            "level": "bachelor",
+            "modalities": [
+              "online"
+            ],
+            "field": "business",
+            "fields": [
+              "business"
+            ],
+            "goals": [
+              "any-degree",
+              "career-growth",
+              "change-career"
+            ],
+            "paceModel": "course-term",
+            "url": "https://www.snhu.edu/online-degrees/bachelors/bs-in-business-administration",
+            "sourceId": "snhu-catalog-fall-2026-bs-business-administration",
+            "degreeCredits": 120,
+            "creditUnit": "semester",
+            "status": "listed",
+            "checkedOn": "2026-12-03"
+          },
+          {
+            "id": "snhu-ba-psychology",
+            "title": "Bachelor of Arts in Psychology",
+            "school": "Southern New Hampshire University",
+            "schoolId": "snhu",
+            "level": "bachelor",
+            "modalities": [
+              "online"
+            ],
+            "field": "psychology",
+            "fields": [
+              "psychology",
+              "social-sciences"
+            ],
+            "goals": [
+              "any-degree",
+              "career-growth",
+              "change-career"
+            ],
+            "paceModel": "course-term",
+            "url": "https://www.snhu.edu/online-degrees/bachelors/ba-in-psychology",
+            "sourceId": "snhu-catalog-fall-2026-ba-psychology",
+            "degreeCredits": 120,
+            "creditUnit": "semester",
+            "status": "listed",
+            "checkedOn": "2026-12-03"
+          },
+          {
+            "id": "snhu-bs-information-technologies",
+            "title": "Bachelor of Science in Information Technologies",
+            "school": "Southern New Hampshire University",
+            "schoolId": "snhu",
+            "level": "bachelor",
+            "modalities": [
+              "online"
+            ],
+            "field": "information-technology",
+            "fields": [
+              "information-technology",
+              "computer-science"
+            ],
+            "goals": [
+              "any-degree",
+              "career-growth",
+              "change-career"
+            ],
+            "paceModel": "course-term",
+            "url": "https://www.snhu.edu/online-degrees/bachelors/bs-in-information-technologies",
+            "sourceId": "snhu-catalog-fall-2026-bs-information-technologies",
+            "degreeCredits": 120,
+            "creditUnit": "semester",
+            "status": "listed",
+            "checkedOn": "2026-12-03"
+          },
+          {
+            "id": "snhu-bs-healthcare-administration",
+            "title": "Bachelor of Science in Healthcare Administration",
+            "school": "Southern New Hampshire University",
+            "schoolId": "snhu",
+            "level": "bachelor",
+            "modalities": [
+              "online"
+            ],
+            "field": "healthcare",
+            "fields": [
+              "healthcare",
+              "business"
+            ],
+            "goals": [
+              "any-degree",
+              "career-growth",
+              "change-career"
+            ],
+            "paceModel": "course-term",
+            "url": "https://www.snhu.edu/online-degrees/bachelors/bs-in-healthcare-administration",
+            "sourceId": "snhu-catalog-fall-2026-bs-healthcare-administration",
+            "degreeCredits": 120,
+            "creditUnit": "semester",
+            "status": "listed",
+            "checkedOn": "2026-12-03"
+          },
+          {
+            "id": "snhu-bs-criminal-justice",
+            "title": "Bachelor of Science in Criminal Justice",
+            "school": "Southern New Hampshire University",
+            "schoolId": "snhu",
+            "level": "bachelor",
+            "modalities": [
+              "online"
+            ],
+            "field": "criminal-justice",
+            "fields": [
+              "criminal-justice",
+              "social-sciences"
+            ],
+            "goals": [
+              "any-degree",
+              "career-growth",
+              "change-career"
+            ],
+            "paceModel": "course-term",
+            "url": "https://www.snhu.edu/online-degrees/bachelors/bs-in-criminal-justice",
+            "sourceId": "snhu-catalog-fall-2026-bs-criminal-justice",
+            "degreeCredits": 120,
+            "creditUnit": "semester",
+            "status": "listed",
+            "checkedOn": "2026-12-03"
+          },
+          {
+            "id": "snhu-as-business-administration",
+            "title": "Associate of Science in Business Administration",
+            "school": "Southern New Hampshire University",
+            "schoolId": "snhu",
+            "level": "associate",
+            "modalities": [
+              "online"
+            ],
+            "field": "business",
+            "fields": [
+              "business"
+            ],
+            "goals": [
+              "any-degree",
+              "career-growth",
+              "change-career"
+            ],
+            "paceModel": "course-term",
+            "url": "https://www.snhu.edu/online-degrees/associate/as-in-business-administration",
+            "sourceId": "snhu-fall-2026-as-business-administration",
+            "degreeCredits": 60,
+            "creditUnit": "semester",
+            "status": "listed",
+            "checkedOn": "2026-12-06"
+          },
+          {
+            "id": "snhu-as-accounting",
+            "title": "Associate of Science in Accounting",
+            "school": "Southern New Hampshire University",
+            "schoolId": "snhu",
+            "level": "associate",
+            "modalities": [
+              "online"
+            ],
+            "field": "accounting",
+            "fields": [
+              "accounting",
+              "business"
+            ],
+            "goals": [
+              "any-degree",
+              "career-growth",
+              "change-career"
+            ],
+            "paceModel": "course-term",
+            "url": "https://www.snhu.edu/online-degrees/associate/as-in-accounting",
+            "sourceId": "snhu-fall-2026-as-accounting",
+            "degreeCredits": 60,
+            "creditUnit": "semester",
+            "status": "listed",
+            "checkedOn": "2026-12-06"
+          },
+          {
+            "id": "snhu-as-marketing",
+            "title": "Associate of Science in Marketing",
+            "school": "Southern New Hampshire University",
+            "schoolId": "snhu",
+            "level": "associate",
+            "modalities": [
+              "online"
+            ],
+            "field": "marketing",
+            "fields": [
+              "marketing",
+              "business"
+            ],
+            "goals": [
+              "any-degree",
+              "career-growth",
+              "change-career"
+            ],
+            "paceModel": "course-term",
+            "url": "https://www.snhu.edu/online-degrees/associate/as-in-marketing",
+            "sourceId": "snhu-fall-2026-as-marketing",
+            "degreeCredits": 60,
+            "creditUnit": "semester",
+            "status": "listed",
+            "checkedOn": "2026-12-06"
+          },
+          {
+            "id": "snhu-as-finance",
+            "title": "Associate of Science in Finance",
+            "school": "Southern New Hampshire University",
+            "schoolId": "snhu",
+            "level": "associate",
+            "modalities": [
+              "online"
+            ],
+            "field": "finance",
+            "fields": [
+              "finance",
+              "business"
+            ],
+            "goals": [
+              "any-degree",
+              "career-growth",
+              "change-career"
+            ],
+            "paceModel": "course-term",
+            "url": "https://www.snhu.edu/online-degrees/associate/as-in-finance",
+            "sourceId": "snhu-fall-2026-as-finance",
+            "degreeCredits": 60,
+            "creditUnit": "semester",
+            "status": "listed",
+            "checkedOn": "2026-12-06"
+          },
+          {
+            "id": "snhu-as-cybersecurity",
+            "title": "Associate of Science in Cybersecurity",
+            "school": "Southern New Hampshire University",
+            "schoolId": "snhu",
+            "level": "associate",
+            "modalities": [
+              "online"
+            ],
+            "field": "cybersecurity",
+            "fields": [
+              "cybersecurity",
+              "information-technology"
+            ],
+            "goals": [
+              "any-degree",
+              "career-growth",
+              "change-career"
+            ],
+            "paceModel": "course-term",
+            "url": "https://www.snhu.edu/online-degrees/associate/as-in-cyber-security",
+            "sourceId": "snhu-fall-2026-as-cybersecurity",
+            "degreeCredits": 60,
+            "creditUnit": "semester",
+            "status": "listed",
+            "checkedOn": "2026-12-06"
+          }
+        ]
+      },
+      {
+        "path": "content/curricula/snhu-sport-management.json",
+        "programs": [
+          "bs-sport-management"
+        ],
+        "checkedOn": "2026-12-07",
+        "sources": "own",
+        "routes": [
+          {
+            "id": "snhu-bs-sport-management",
+            "parentId": "snhu-catalog-ca980f493545b74a",
+            "title": "Bachelor of Science in Sport Management",
+            "school": "Southern New Hampshire University",
+            "schoolId": "snhu",
+            "level": "bachelor",
+            "modalities": [
+              "online"
+            ],
+            "field": "business",
+            "fields": [
+              "business",
+              "sports-management"
+            ],
+            "goals": [
+              "any-degree",
+              "career-growth",
+              "change-career"
+            ],
+            "paceModel": "course-term",
+            "url": "https://www.snhu.edu/online-degrees/bachelors/bs-in-sport-management",
+            "sourceId": "snhu-fall-2026-bs-sport-management",
+            "degreeCredits": 120,
+            "creditUnit": "semester",
+            "status": "listed",
+            "checkedOn": "2026-12-07"
+          }
+        ]
+      }
+    ]
   },
   "programOrder": [
     "bs-business-administration",
@@ -3271,7 +3596,8 @@
     "as-accounting",
     "as-marketing",
     "as-finance",
-    "as-cybersecurity"
+    "as-cybersecurity",
+    "bs-sport-management"
   ],
   "programDefaults": {
     "format": "Online",
@@ -3548,6 +3874,34 @@
       "creditUnit": "semester",
       "status": "listed",
       "checkedOn": "2026-12-06"
+    },
+    {
+      "id": "snhu-bs-sport-management",
+      "parentId": "snhu-catalog-ca980f493545b74a",
+      "title": "Bachelor of Science in Sport Management",
+      "school": "Southern New Hampshire University",
+      "schoolId": "snhu",
+      "level": "bachelor",
+      "modalities": [
+        "online"
+      ],
+      "field": "business",
+      "fields": [
+        "business",
+        "sports-management"
+      ],
+      "goals": [
+        "any-degree",
+        "career-growth",
+        "change-career"
+      ],
+      "paceModel": "course-term",
+      "url": "https://www.snhu.edu/online-degrees/bachelors/bs-in-sport-management",
+      "sourceId": "snhu-fall-2026-bs-sport-management",
+      "degreeCredits": 120,
+      "creditUnit": "semester",
+      "status": "listed",
+      "checkedOn": "2026-12-07"
     }
   ]
 }

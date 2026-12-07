@@ -7,6 +7,12 @@ const catalog=C.attachPublicationIndex(C.attachRegistry(C.merge(require('./dist/
 const expectedModels=[...new Set(approved.map(plan=>plan.modelId))],allCount=expectedModels.length+' course plans · '+expectedSchools.length+' schools';
 const retained=require('./test-support/fixtures/bulk-factory/released-45-83eb4ad.json').models,additions=require('./test-support/fixtures/degree-expansion/nov27-complete-degree-cohort.json').cases;
 const growth=require('./test-support/fixtures/degree-expansion/dec06-reviewed-growth.json').programs;
+const sports=require('./test-support/fixtures/degree-expansion/dec07-sport-management.json').programs;
+const expectedReviewedIds=[...retained.map(model=>model.modelId),...additions.map(model=>model.modelId),
+ 'curriculum-wgu-catalog-361f89603efa8208','curriculum-liberty-business-aa-online-univ104','curriculum-liberty-psychology-aa-online-univ104',
+ 'curriculum-liberty-criminal-justice-aa-online-univ104','curriculum-liberty-apologetics-aa-online-univ104',
+ 'curriculum-liberty-religion-aa-online-univ104','curriculum-liberty-accounting-aa-online-univ104',
+ ...growth.map(model=>model.modelId),...sports.map(model=>model.modelId)].sort();
 const publishedLibertyCount=expectedModels.filter(id=>registry.models.find(model=>model.id===id).school==='Liberty University').length;
 const source=fs.readFileSync('dist/programs.js','utf8'),html=fs.readFileSync('dist/programs.html','utf8'),original=JSON.stringify({version:3,selectedPathwayId:'umpi-catalog-22746d64f0509cd3',profile:{goal:'teacher',degreeLevel:'master',modality:'online'},learning:[{id:'private-quarter-course',credits:4,creditSystem:'quarter',status:'saved'}],sheet:{notes:{private:'Keep my note'}}});
 function fixture(search='',options={}){
@@ -38,10 +44,23 @@ function showAll(finder){
 }
 
 test('the finder selects one exact published model and leaves every incoming route alias intact',()=>{
- const before=catalog.pathways.length,rows=publishedFinderRows(catalog.pathways,catalog);assert.equal(rows.length,expectedModels.length);assert.deepEqual(rows.map(route=>route.modelId).sort(),[...expectedModels].sort());assert.equal(new Set(rows.map(route=>route.modelId)).size,rows.length);assert.deepEqual([...new Set(rows.map(route=>route.school))].sort(),expectedSchools);assert.equal(new Set(retained.map(model=>model.school)).size,4,'The four original schools retain their published plans');assert.equal(expectedSchools.length,6+new Set(growth.filter(item=>item.school!=='Western Governors University').map(item=>item.school)).size);assert.deepEqual(rows.map(route=>route.modelId).sort(),[...retained.map(model=>model.modelId),...additions.map(model=>model.modelId),'curriculum-wgu-catalog-361f89603efa8208','curriculum-liberty-business-aa-online-univ104','curriculum-liberty-psychology-aa-online-univ104','curriculum-liberty-criminal-justice-aa-online-univ104','curriculum-liberty-apologetics-aa-online-univ104','curriculum-liberty-religion-aa-online-univ104','curriculum-liberty-accounting-aa-online-univ104',...growth.map(model=>model.modelId)].sort(),'The finder retains every prior reviewed degree and includes the exact new cohort');
+ const before=catalog.pathways.length,rows=publishedFinderRows(catalog.pathways,catalog);
+ assert.deepEqual(rows.map(route=>route.modelId).sort(),expectedReviewedIds,'The finder retains every prior reviewed degree and includes the exact new cohorts');
+ assert.deepEqual(rows.map(route=>route.modelId).sort(),[...expectedModels].sort());
+ assert.equal(new Set(rows.map(route=>route.modelId)).size,rows.length);
+ assert.deepEqual([...new Set(rows.map(route=>route.school))].sort(),expectedSchools);
+ assert.equal(new Set(retained.map(model=>model.school)).size,4,'The four original schools retain their published plans');
  const maol=rows.filter(route=>route.modelId==='curriculum-umpi-maol-yourpace');assert.equal(maol.length,1);assert.equal(maol[0].id,'umpi-maol');assert(catalog.pathways.some(route=>route.id==='umpi-catalog-22746d64f0509cd3'));assert.equal(catalog.pathways.length,before);
  assert(!rows.some(route=>['curriculum-liberty-business-aa-online','curriculum-liberty-psychology-aa-online','curriculum-liberty-criminal-justice-aa-online','curriculum-liberty-apologetics-aa-online','curriculum-liberty-religion-aa-online','curriculum-liberty-accounting-aa-online'].includes(route.modelId)));assert.deepEqual(rows.filter(route=>route.school==='University of Phoenix').map(route=>route.modelId).sort(),additions.filter(model=>model.modelId.startsWith('curriculum-phoenix-')).map(model=>model.modelId).sort(),'Only the four reviewed Phoenix graduate editions are public');assert.deepEqual(publishedFinderRows(rows,{publicationIndex:{plans:[]}}),[],'Without publication proof a complete-looking card cannot be offered');
  const marketingId='curriculum-tesu-bsba-marketing',marketing=Object.values(library.plans).find(plan=>plan.modelId===marketingId);assert(registry.models.some(model=>model.id===marketingId),'Marketing remains in the academic research inventory');assert.equal(marketing?.tier,'confirmation');assert.equal(marketing.published,false,'The unresolved formal MAR-3060 requirement keeps Marketing out of public starting plans');assert(!approved.some(plan=>plan.modelId===marketingId));assert(!rows.some(route=>route.modelId===marketingId));
+});
+
+test('the finder returns the reviewed sport management degrees for either spelling',async()=>{
+ for(const query of ['sport management','Sports Management']){
+  const finder=fixture('?q='+encodeURIComponent(query));await finder.ready();
+  assert.deepEqual(finder.shown().sort(),sports.map(program=>program.pathwayId).sort());
+  assert.equal(finder.writes.length,0);
+ }
 });
 
 test('the actual finder reports the complete published set and renders no held cards or duplicate models',async()=>{

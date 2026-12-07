@@ -11,7 +11,8 @@ const Catalog=require('./dist/program-catalog.js'),Planner=require('./dist/plann
 const read=path=>JSON.parse(readFileSync(new URL(path,import.meta.url),'utf8'));
 const registry=read('dist/data/curriculum-registry.json'),publication=read('dist/data/publication-index.json'),quality=read('dist/data/pathway-quality-report.json');
 const rates=read('dist/data/plan-estimate-rates.json'),reviews=read('content/discovery/program-fit-reviews.json'),baselines=read('dist/data/baseline-index.json');
-const growth=new Set(read('test-support/fixtures/degree-expansion/dec06-reviewed-growth.json').programs.map(program=>program.modelId));
+const scheduledCohorts=['dec06-reviewed-growth','dec07-sport-management'];
+const growth=new Set(scheduledCohorts.flatMap(name=>read('test-support/fixtures/degree-expansion/'+name+'.json').programs.map(program=>program.modelId)));
 const catalog=Catalog.attachRegistry(Catalog.merge(read('dist/data/pathways.json'),read('dist/data/program-catalog.json')),registry);
 const edition=value=>String(value||'').replace(/[–—]/g,'-').trim();
 const packs=new Map(),fixtures=new Map();
@@ -74,6 +75,18 @@ test('all currently published degree editions receive independent, source-bound 
       assert.equal(fit.learningReviewId,undefined);assert.equal(fit.sources.learning.url,model.paceSourceUrl);assert.deepEqual(fit.sources.learning.sourceIds,model.pacePolicy.sourceIds);
       assert.equal(fit.sources.learning.checkedOn,model.graduateCBEReview.checkedOn);
       for(const id of fit.sources.learning.sourceIds){const source=model.sources.find(source=>source.id===id);assert(source&&source.capture&&source.sha256);const body=readFileSync(new URL(source.capture,import.meta.url));assert.equal(createHash('sha256').update(body).digest('hex'),source.sha256);}
+    }else if(model.id==='curriculum-apus-bachelor-of-science-in-sports-management'){
+      const policy=model.pacePolicy;
+      assert.equal(policy.status,'reviewed-program-schedule');
+      assert.equal(fit.selfPaced,null);
+      assert.equal(fit.competencyBased,null);
+      assert.equal(fit.paceLabel,'Pace needs confirmation');
+      assert.equal(fit.sources.learning.url,model.paceSourceUrl);
+      assert.equal(fit.sources.learning.checkedOn,policy.checkedOn);
+      assert.deepEqual(fit.sources.learning.sourceIds,policy.sourceIds);
+      const source=model.sources.find(item=>item.url===model.paceSourceUrl&&policy.sourceIds.includes(item.id));
+      assert(source?.capture&&source.kind==='university');
+      assert.match(readFileSync(new URL(source.capture,import.meta.url),'utf8'),/Courses Start Monthly[\s\S]+8 to 16 weeks/);
     }else if(growth.has(model.id)){
       assert.equal(model.paceModel,'course-term',model.id);
       assert.equal(fit.selfPaced,false,model.id);
@@ -123,7 +136,7 @@ test('all currently published degree editions receive independent, source-bound 
   assert.equal(fits.filter(fit=>fit.competencyBased===true&&fit.selfPaced===true&&fit.billing==='subscription').length,competencyPrograms);
   const selfPacedPerCredit=[...fixtures.values()].filter(({model})=>model.paceModel==='self-paced').length;
   assert.equal(fits.filter(fit=>fit.selfPaced===true&&fit.competencyBased===true&&fit.billing==='per-credit').length,selfPacedPerCredit);
-  const unknownWithinTerm=[...fixtures.values()].filter(({model})=>model.pacePolicy?.status==='reviewed-section-dates-only').length;
+  const unknownWithinTerm=[...fixtures.values()].filter(({model})=>['reviewed-section-dates-only','reviewed-program-schedule'].includes(model.pacePolicy?.status)).length;
   assert.equal(fits.filter(fit=>fit.selfPaced===null&&fit.competencyBased===null).length,unknownWithinTerm);
   assert.equal(fits.filter(fit=>fit.selfPaced===false&&fit.competencyBased===null).length,fixtures.size-competencyPrograms-selfPacedPerCredit-unknownWithinTerm);
   for(const [billing,count] of expectedBillingCounts)assert.equal(fits.filter(fit=>fit.billing===billing).length,count,billing+' coverage matches the reviewed rate entries');

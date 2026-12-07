@@ -72,8 +72,8 @@ function matchesBasic(p){
   if(!P.fitsFilters(fit(p),{...(filters.cbe?{competencyBased:true}:{}),...(filters.pace?{selfPaced:filters.pace==='self-paced'}:{}),...(filters.billing?{billing:filters.billing}:{})}))return false;
   if(filters.share&&(share(p)===null||share(p)*100<Number(filters.share)))return false;
   if(filters.budget&&!personalEnabled){const e=info(p).estimate;if(!e||e.partial===true||!Number.isFinite(e.max)||e.max>Number(filters.budget))return false;}
-  const q=norm(filters.q).trim();
-  if(q){const hay=norm([p.school,p.title,levels[p.level],...(info(p).subjects||[]).map(id=>index.subjects[id]||id)].join(' ')),short=aliasesFor(p.school).split(' ').filter(Boolean);if(!q.split(/\s+/).every(word=>hay.includes(word)||short.includes(word)))return false;}
+  const q=norm(filters.q).replace(/\bsports\b/g,'sport').trim();
+  if(q){const hay=norm([p.school,p.title,levels[p.level],...(info(p).subjects||[]).map(id=>index.subjects[id]||id)].join(' ')).replace(/\bsports\b/g,'sport'),short=aliasesFor(p.school).split(' ').filter(Boolean);if(!q.split(/\s+/).every(word=>hay.includes(word)||short.includes(word)))return false;}
   return true;
 }
 const personalFor=p=>personalEnabled&&!personalPending?personalResults.get(p.id):null;

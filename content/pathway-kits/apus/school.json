@@ -2168,6 +2168,43 @@
             "supersedesRouteId": "apus-associate-of-science-in-cybersecurity"
           }
         ]
+      },
+      {
+        "path": "content/curricula/apus-bachelor-of-science-in-sports-management.json",
+        "programs": [
+          "bachelor-of-science-in-sports-management"
+        ],
+        "sources": "own",
+        "checkedOn": "2026-12-07",
+        "routes": [
+          {
+            "id": "apus-bachelor-of-science-in-sports-management",
+            "title": "Bachelor of Science in Sports Management",
+            "school": "American Public University",
+            "schoolId": "apus",
+            "modelId": "curriculum-apus-bachelor-of-science-in-sports-management",
+            "level": "bachelor",
+            "modalities": [
+              "online"
+            ],
+            "field": "business",
+            "fields": [
+              "business"
+            ],
+            "goals": [
+              "any-degree",
+              "career-growth",
+              "change-career"
+            ],
+            "paceModel": "unknown",
+            "url": "https://catalog.apus.edu/apu/academic-programs/bachelors/bachelor-science-sports-management/",
+            "sourceId": "apu-sports-2026-27-degree",
+            "degreeCredits": 120,
+            "creditUnit": "semester",
+            "status": "listed",
+            "checkedOn": "2026-12-07"
+          }
+        ]
       }
     ]
   },
@@ -2850,6 +2887,33 @@
       "status": "listed",
       "checkedOn": "2026-11-27",
       "supersedesRouteId": "apus-associate-of-science-in-cybersecurity"
+    },
+    {
+      "id": "apus-bachelor-of-science-in-sports-management",
+      "title": "Bachelor of Science in Sports Management",
+      "school": "American Public University",
+      "schoolId": "apus",
+      "modelId": "curriculum-apus-bachelor-of-science-in-sports-management",
+      "level": "bachelor",
+      "modalities": [
+        "online"
+      ],
+      "field": "business",
+      "fields": [
+        "business"
+      ],
+      "goals": [
+        "any-degree",
+        "career-growth",
+        "change-career"
+      ],
+      "paceModel": "unknown",
+      "url": "https://catalog.apus.edu/apu/academic-programs/bachelors/bachelor-science-sports-management/",
+      "sourceId": "apu-sports-2026-27-degree",
+      "degreeCredits": 120,
+      "creditUnit": "semester",
+      "status": "listed",
+      "checkedOn": "2026-12-07"
     }
   ],
   "programOrder": [
@@ -2878,6 +2942,7 @@
     "bachelor-of-science-in-public-health",
     "associate-of-arts-in-business-administration-reviewed-2026",
     "associate-of-arts-in-criminal-justice-reviewed-2026",
-    "associate-of-science-in-cybersecurity-reviewed-2026"
+    "associate-of-science-in-cybersecurity-reviewed-2026",
+    "bachelor-of-science-in-sports-management"
   ]
 }

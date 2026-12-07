@@ -5,8 +5,9 @@ import Catalog from '../dist/program-catalog.js';
 import {loadPublicPlans,renderPublicPlan} from './public-plan-pages.mjs';
 
 const json=path=>readFile(new URL('../'+path,import.meta.url),'utf8').then(JSON.parse);
-const [{programs},registry,publication,index,quality,aliases,base,directory]=await Promise.all([
+const [growth,sports,registry,publication,index,quality,aliases,base,directory]=await Promise.all([
   json('test-support/fixtures/degree-expansion/dec06-reviewed-growth.json'),
+  json('test-support/fixtures/degree-expansion/dec07-sport-management.json'),
   json('dist/data/curriculum-registry.json'),
   json('dist/data/publication-index.json'),
   json('dist/data/baseline-index.json'),
@@ -15,12 +16,13 @@ const [{programs},registry,publication,index,quality,aliases,base,directory]=awa
   json('dist/data/pathways.json'),
   json('dist/data/program-catalog.json')
 ]);
+const programs=[...growth.programs,...sports.programs];
 
 test('the reviewed cohort retains each exact route, credit allocation and academic unit',async()=>{
   const catalog=Catalog.attachRegistry(Catalog.merge(base,directory),registry);
   const files=new Map();
   for(const program of programs){
-    const {modelId,pathwayId,school,level,totalCredits,transferCredits,officialUrl}=program;
+    const {modelId,pathwayId,school,level,totalCredits,transferCredits,officialUrl,nativeCourseCodes=[]}=program;
     const receipt=publication.plans.find(item=>item.modelId===modelId);
     assert(receipt?.publicationReady&&receipt.routeIds.includes(pathwayId),modelId);
     const entry=registry.models.find(item=>item.id===modelId);
@@ -33,8 +35,9 @@ test('the reviewed cohort retains each exact route, credit allocation and academ
       [totalCredits,transferCredits,totalCredits-transferCredits],modelId);
     assert.equal(baseline.rows.reduce((sum,row)=>sum+row.credits,0),totalCredits,modelId);
     assert(baseline.rows.every(row=>row.code&&row.optionId&&row.status==='planned'),modelId);
-    const nativeCodes=baseline.rows.filter(row=>row.provider==='University').map(row=>row.code);
+    const nativeCodes=baseline.rows.filter(row=>row.provider==='University').map(row=>row.code.replace(/\W/g,'').toUpperCase());
     assert.equal(new Set(nativeCodes).size,nativeCodes.length,modelId);
+    for(const code of nativeCourseCodes)assert(nativeCodes.includes(code),modelId+' retains '+code+' at the university');
     if(!files.has(entry.path))files.set(entry.path,await json('dist/'+entry.path));
     const model=files.get(entry.path).models.find(item=>item.id===modelId);
     assert.equal(model.creditSystem,school==='Western Governors University'?'competency-unit':school==='Walden University'?'quarter':'semester',modelId);
