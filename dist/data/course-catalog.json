@@ -2742,7 +2742,7 @@
       "url": "https://degreesteps.com/degree-plans/",
       "minimum": 0,
       "checkedAt": null,
-      "count": 192,
+      "count": 194,
       "status": "plan-identities",
       "scope": "Outside courses named in DegreeSteps degree plans, with the provider, course code and source links each plan publishes. Credit recommendations and school acceptance require review."
     }
@@ -3946,7 +3946,9 @@
       "url": "https://www.sophia.org/online-courses/math/calculus-i/",
       "code": null,
       "mappingCode": null,
-      "codeAliases": [],
+      "codeAliases": [
+        "SOPH-0060"
+      ],
       "credits": null,
       "creditSystem": null,
       "creditBasis": "not-listed",
@@ -3958,7 +3960,13 @@
       "checkedAt": "2026-11-02T20:58:22+00:00",
       "recommendationStatus": "requires-review",
       "mappingStatus": "source-listing",
-      "mappedCourseIds": []
+      "mappedCourseIds": [],
+      "planIdentitySourceIds": [
+        "umgc-ai-applications-alternative-credit-20261207",
+        "umgc-ai-applications-catalog-20261207",
+        "umgc-ai-soph-0060-ace-v2",
+        "umgc-ai-sophia-partner-equivalencies-20261207"
+      ]
     },
     {
       "id": "sophia-a6a53e5c6cad01a869",
@@ -17532,6 +17540,64 @@
         "snhu-fall-2026-sport-course-his217",
         "snhu-sport-management-ace-sdcm-0237-2026-12-07",
         "snhu-sport-management-award-sdcm-0237-2026-12-07"
+      ]
+    },
+    {
+      "id": "studycom-plan-sdcm0077",
+      "provider": "Study.com",
+      "providerId": "studycom",
+      "title": "Accounting 301: Applied Managerial Accounting",
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=a3ff03d6-7b42-f111-88b5-000d3a3063b4&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+      "code": "SDCM-0077",
+      "mappingCode": "SDCM-0077",
+      "codeAliases": [
+        "Accounting 301"
+      ],
+      "credits": 3,
+      "creditSystem": "semester",
+      "creditBasis": "plan-course-identity",
+      "subject": null,
+      "assessment": null,
+      "price": null,
+      "priceNote": "Membership and/or course fees apply; check the provider’s current terms.",
+      "sourceId": "plan-course-identities",
+      "checkedAt": null,
+      "recommendationStatus": "requires-review",
+      "mappingStatus": "plan-course-identity",
+      "mappedCourseIds": [],
+      "planIdentitySourceIds": [
+        "umgc-ai-applications-catalog-20261207",
+        "umgc-ai-sdcm-0077-ace-v5",
+        "umgc-ai-study-equivalencies-20261207"
+      ]
+    },
+    {
+      "id": "studycom-plan-sdcm0214",
+      "provider": "Study.com",
+      "providerId": "studycom",
+      "title": "Computer Science 109: Introduction to Programming",
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=870d5cb1-eb66-ef11-bfe3-6045bd0685c2&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+      "code": "SDCM-0214",
+      "mappingCode": "SDCM-0214",
+      "codeAliases": [
+        "Computer Science 109"
+      ],
+      "credits": 3,
+      "creditSystem": "semester",
+      "creditBasis": "plan-course-identity",
+      "subject": null,
+      "assessment": null,
+      "price": null,
+      "priceNote": "Membership and/or course fees apply; check the provider’s current terms.",
+      "sourceId": "plan-course-identities",
+      "checkedAt": null,
+      "recommendationStatus": "requires-review",
+      "mappingStatus": "plan-course-identity",
+      "mappedCourseIds": [],
+      "planIdentitySourceIds": [
+        "umgc-ai-applications-catalog-20261207",
+        "umgc-ai-sdcm-0214-ace-v3",
+        "umgc-ai-study-equivalencies-20261207"
       ]
     }
   ]

@@ -1,0 +1,2321 @@
+{
+  "kind": "pathway-kit-program",
+  "version": 1,
+  "slug": "bachelor-of-science-in-artificial-intelligence-ai-applications",
+  "routeIds": [
+    "umgc-bachelor-of-science-in-artificial-intelligence-ai-applications"
+  ],
+  "title": "Bachelor of Science in Artificial Intelligence — AI Applications",
+  "level": "bachelor",
+  "catalog": "2026-2027",
+  "totalCredits": 120,
+  "catalogUrl": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=34-36,42-44,198-199&columns=2",
+  "review": {
+    "status": "reviewed",
+    "reviewer": "DegreeSteps source review (AI-assisted, user-directed)",
+    "reviewedOn": "2026-12-07",
+    "reviewId": "umgc-ai-applications-2026-12-07"
+  },
+  "sources": [
+    {
+      "id": "umgc-ai-applications-program-20261207",
+      "title": "UMGC online B.S. in Artificial Intelligence and AI Applications track",
+      "url": "https://www.umgc.edu/online-degrees/bachelors/artificial-intelligence-ai",
+      "kind": "university",
+      "checked": "2026-12-07",
+      "capture": "content/source-captures/umgc-ai-applications-2026-12-07/cda5fe30ad3b61aa.txt",
+      "sha256": "cda5fe30ad3b61aa5742df9066c222bbc96affbf2bfac88b40e9ac3d2151b62a",
+      "roles": [
+        "program-catalog",
+        "program-delivery"
+      ]
+    },
+    {
+      "id": "umgc-ai-applications-sequence-20261207",
+      "title": "UMGC Artificial Intelligence recommended course sequences",
+      "url": "https://www.umgc.edu/online-degrees/bachelors/artificial-intelligence-ai/sequence",
+      "kind": "university",
+      "checked": "2026-12-07",
+      "capture": "content/source-captures/umgc-ai-applications-2026-12-07/72bbfc2b30482b2d.txt",
+      "sha256": "72bbfc2b30482b2d7713581306351ae5437f6280294f025c80227b6326481754",
+      "roles": [
+        "degree-sequence"
+      ]
+    },
+    {
+      "id": "umgc-ai-applications-catalog-20261207",
+      "title": "UMGC 2026–2027 catalog degree structure, AI Applications curriculum and capstone",
+      "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=34-36,42-44,198-199&columns=2",
+      "kind": "university",
+      "checked": "2026-12-07",
+      "capture": "content/source-captures/umgc-ai-applications-2026-12-07/5b922617498adda8.txt",
+      "sha256": "5b922617498adda80b19a3518fcc95eb83af7a3b5fb885226993d88a2d9c8e74",
+      "roles": [
+        "program-catalog",
+        "degree-policy"
+      ]
+    },
+    {
+      "id": "umgc-ai-applications-alternative-credit-20261207",
+      "title": "UMGC acceptance of noncollegiate providers",
+      "url": "https://www.umgc.edu/transfers-and-credits/fast-paths-to-credit",
+      "kind": "university",
+      "checked": "2026-12-07",
+      "capture": "content/source-captures/umgc-ai-applications-2026-12-07/4d8ab40d0a713d53.txt",
+      "sha256": "4d8ab40d0a713d538985d8b62a4cad3dcdf4535d70c20e302fe5a0e12a050213",
+      "roles": [
+        "transfer-policy"
+      ]
+    },
+    {
+      "id": "umgc-ai-applications-bachelors-policy-20261207",
+      "title": "UMGC 2026–2027 bachelor’s residency and graded coursework requirements",
+      "url": "https://www.umgc.edu/online-degrees/bachelors/requirements",
+      "kind": "university",
+      "checked": "2026-12-07",
+      "capture": "content/source-captures/umgc-ai-applications-2026-12-07/91f22220628bfb47.txt",
+      "sha256": "91f22220628bfb47f4b93420a6123e1b82573ef0a17d27e03a05df9dc87aa3d3",
+      "roles": [
+        "degree-policy"
+      ]
+    },
+    {
+      "id": "umgc-ai-applications-courses-20261207",
+      "title": "UMGC 2026–2027 catalog named courses and prerequisites",
+      "kind": "university",
+      "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192,197-199,202,205-206,208,211,213,216-218,222,224-226,232,243,252,255-256,258,261-262,267-268,272&columns=2",
+      "checked": "2026-12-07",
+      "capture": "content/source-captures/umgc-ai-applications-2026-12-07/ae9d6ec3ade8804d.txt",
+      "sha256": "ae9d6ec3ade8804d551790da5366271b58296deb12f698e130210336ecb202db",
+      "roles": [
+        "course-description",
+        "prerequisites"
+      ]
+    },
+    {
+      "id": "umgc-ai-applications-transfer-evaluation-20261207",
+      "title": "UMGC 210.18 transfer credit evaluation and appeal process",
+      "kind": "university",
+      "url": "https://www.umgc.edu/administration/policies-and-reporting/policies/academic-affairs/undergraduate-transfer-credit-evaluation-and-appeal-process",
+      "checked": "2026-12-07",
+      "capture": "content/source-captures/umgc-ai-applications-2026-12-07/6c718ea1d58d769b.txt",
+      "sha256": "6c718ea1d58d769bd6777a697b69ff07c8fced616b2c01dc501e397034ac4200",
+      "roles": [
+        "transfer-policy"
+      ]
+    },
+    {
+      "id": "umgc-ai-applications-capstone-spring-20261207",
+      "kind": "university",
+      "title": "UMGC published Spring 2027 online ARIN 495 section",
+      "url": "https://www.umgc.edu/bin/umgc/scheduleClasses?filter=%28%28semesterName+eq+%272027+Spring%27%29+and+%28course+eq+%27ARIN495%27%29+and+%28classFormatName+eq+%27Online+via+the+Web%27%29+and+%28campusName+eq+%27UMGC+Adelphi%27%29+and+%28statusName+ne+%27Cancelled+Section%27%29%29",
+      "checkedOn": "2026-12-07",
+      "quote": "Prerequisites: 36 credits of major coursework.",
+      "capture": "content/source-captures/umgc-ai-discovery-2026-12-07/62da66b3bb9fcf64.txt",
+      "sha256": "62da66b3bb9fcf64732d1a8f9ac2c91e9a92f18969ea169523a0c63535cc467a"
+    },
+    {
+      "id": "umgc-ai-study-equivalencies-20261207",
+      "title": "UMGC Study.com degree course equivalencies",
+      "kind": "university",
+      "url": "https://www.umgc.edu/business-partners/global-workforce-solutions/study",
+      "checked": "2026-12-07",
+      "capture": "content/source-captures/umgc-ai-transfers-2026-12-07/19b8dca0ffa6b0f7.txt",
+      "sha256": "19b8dca0ffa6b0f7dd818ffce845d48ba378a2749f4cd76d260f9010c48a3d33",
+      "roles": [
+        "receiving-map",
+        "transfer-equivalency"
+      ]
+    },
+    {
+      "id": "umgc-ai-sophia-partner-equivalencies-20261207",
+      "title": "Sophia partner course-to-course table for UMGC",
+      "kind": "provider",
+      "url": "https://umgc.sophia.org/",
+      "checked": "2026-12-07",
+      "capture": "content/source-captures/umgc-ai-transfers-2026-12-07/9199e00e724de83e.txt",
+      "sha256": "9199e00e724de83e2cdb83193445ab1a11f543775dee6b30e39de10c040d5140",
+      "roles": [
+        "receiving-map",
+        "transfer-equivalency"
+      ]
+    },
+    {
+      "id": "umgc-ai-standard-online-tuition-20261207",
+      "kind": "university",
+      "title": "UMGC 2026–2027 standard undergraduate out-of-state tuition",
+      "url": "https://www.umgc.edu/tuition-financial-assistance/tuition",
+      "checked": "2026-12-06",
+      "checkedOn": "2026-12-06",
+      "retrievedOn": "2026-11-23",
+      "roles": [
+        "pricing"
+      ],
+      "capture": "content/source-captures/d99c671e6d71d759.txt",
+      "sha256": "d99c671e6d71d759f620e0dabb1009893baae6f6dcf140ab10ce2839d4b7c208",
+      "sourceContentHash": "sha256:d99c671e6d71d759f620e0dabb1009893baae6f6dcf140ab10ce2839d4b7c208"
+    },
+    {
+      "url": "https://www.umgc.edu/experience/learning/online",
+      "title": "UMGC standard online undergraduate delivery and course deadlines",
+      "id": "umgc-ai-standard-online-delivery-20261207",
+      "kind": "university",
+      "checkedOn": "2026-12-06",
+      "capture": "content/source-captures/umgc-scheduled-2026-12-06/7c9cf9eeaf7641b0.txt",
+      "sha256": "7c9cf9eeaf7641b06c2e33321102d55aa2550e95db81840da6d51140b9bdcd59",
+      "sourceContentHash": "sha256:7c9cf9eeaf7641b06c2e33321102d55aa2550e95db81840da6d51140b9bdcd59",
+      "quote": "Most courses have weekly or biweekly due dates for assignments",
+      "reviewMethod": "Read the institution’s current online course delivery page, verified the retained HTTP 200 response and content hash, and corroborated the scheduled undergraduate sessions with the official academic calendar.",
+      "checked": "2026-12-06",
+      "roles": [
+        "course-format",
+        "schedule"
+      ],
+      "retrievedOn": "2026-12-06"
+    },
+    {
+      "url": "https://www.umgc.edu/current-students/course-registration/academic-calendar/undergraduate",
+      "title": "UMGC undergraduate academic calendar and dated online sessions",
+      "id": "umgc-ai-undergraduate-calendar-20261207",
+      "kind": "university",
+      "checkedOn": "2026-12-06",
+      "capture": "content/source-captures/umgc-scheduled-2026-12-06/ce0ff9f0dd28ccf9.txt",
+      "sha256": "ce0ff9f0dd28ccf95b271c76535605cf3fc0d5da3c435d3b7cb46a6b0096fbe3",
+      "sourceContentHash": "sha256:ce0ff9f0dd28ccf95b271c76535605cf3fc0d5da3c435d3b7cb46a6b0096fbe3",
+      "checked": "2026-12-06",
+      "roles": [
+        "schedule"
+      ],
+      "retrievedOn": "2026-12-06"
+    }
+  ],
+  "modelSourceIds": [
+    "umgc-ai-applications-program-20261207",
+    "umgc-ai-applications-catalog-20261207",
+    "umgc-ai-applications-sequence-20261207",
+    "umgc-ai-applications-bachelors-policy-20261207",
+    "umgc-ai-applications-alternative-credit-20261207"
+  ],
+  "quotes": [
+    {
+      "sourceId": "umgc-ai-applications-catalog-20261207",
+      "text": "BS IN ARTIFICIAL INTELLIGENCE"
+    }
+  ],
+  "gaps": [],
+  "requirements": [
+    {
+      "id": "bachelor-of-science-in-artificial-intelligence-ai-applications-pace-111t",
+      "code": "PACE 111T",
+      "title": "Program and Career Exploration in Technology",
+      "credits": 3,
+      "category": "general-education",
+      "group": "Research and computing literacy",
+      "institutionalOnly": true,
+      "upper": false,
+      "sourceIds": [
+        "umgc-ai-applications-catalog-20261207",
+        "umgc-ai-applications-courses-20261207"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-ai-applications-catalog-20261207",
+          "text": "Research and Computing Literacy 7"
+        }
+      ],
+      "prerequisites": [],
+      "prerequisiteSourceIds": [
+        "umgc-ai-applications-courses-20261207"
+      ],
+      "prerequisiteNotes": "Start at UMGC with PACE 111T and DATA 200. Ask whether you qualify to take PACE 100 in place of PACE 111T.",
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-pace-111t",
+            "provider": "University",
+            "code": "PACE 111T",
+            "title": "Program and Career Exploration in Technology",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-ai-applications-catalog-20261207",
+              "umgc-ai-applications-courses-20261207"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192,197-199,202,205-206,208,211,213,216-218,222,224-226,232,243,252,255-256,258,261-262,267-268,272&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-artificial-intelligence-ai-applications-libs-150",
+      "code": "LIBS 150",
+      "title": "Introduction to Research",
+      "credits": 1,
+      "category": "general-education",
+      "group": "Research and computing literacy",
+      "institutionalOnly": false,
+      "upper": false,
+      "sourceIds": [
+        "umgc-ai-applications-catalog-20261207",
+        "umgc-ai-applications-courses-20261207"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-ai-applications-catalog-20261207",
+          "text": "Research and Computing Literacy 7"
+        }
+      ],
+      "prerequisites": [],
+      "prerequisiteSourceIds": [
+        "umgc-ai-applications-courses-20261207"
+      ],
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-libs-150",
+            "provider": "University",
+            "code": "LIBS 150",
+            "title": "Introduction to Research",
+            "credits": 1,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-ai-applications-catalog-20261207",
+              "umgc-ai-applications-courses-20261207"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192,197-199,202,205-206,208,211,213,216-218,222,224-226,232,243,252,255-256,258,261-262,267-268,272&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-artificial-intelligence-ai-applications-data-200",
+      "code": "DATA 200",
+      "title": "Data Literacy Foundations",
+      "credits": 3,
+      "category": "general-education",
+      "group": "Research and computing literacy",
+      "institutionalOnly": false,
+      "upper": false,
+      "sourceIds": [
+        "umgc-ai-applications-catalog-20261207",
+        "umgc-ai-applications-courses-20261207"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-ai-applications-catalog-20261207",
+          "text": "Research and Computing Literacy 7"
+        }
+      ],
+      "prerequisites": [],
+      "prerequisiteSourceIds": [
+        "umgc-ai-applications-courses-20261207"
+      ],
+      "prerequisiteNotes": "Complete DATA 200 in the first UMGC block. It fulfills both the AI related-course requirement and computing literacy once.",
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-data-200",
+            "provider": "University",
+            "code": "DATA 200",
+            "title": "Data Literacy Foundations",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-ai-applications-catalog-20261207",
+              "umgc-ai-applications-courses-20261207"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192,197-199,202,205-206,208,211,213,216-218,222,224-226,232,243,252,255-256,258,261-262,267-268,272&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-artificial-intelligence-ai-applications-arin-310",
+      "code": "ARIN 310",
+      "title": "Introduction to Artificial Intelligence",
+      "credits": 3,
+      "category": "major",
+      "group": "Major core",
+      "institutionalOnly": false,
+      "upper": true,
+      "sourceIds": [
+        "umgc-ai-applications-catalog-20261207",
+        "umgc-ai-applications-courses-20261207"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-ai-applications-catalog-20261207",
+          "text": "ARIN 310 Introduction to Artificial Intelligence"
+        }
+      ],
+      "prerequisites": [],
+      "prerequisiteSourceIds": [
+        "umgc-ai-applications-courses-20261207"
+      ],
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-arin-310",
+            "provider": "University",
+            "code": "ARIN 310",
+            "title": "Introduction to Artificial Intelligence",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-ai-applications-catalog-20261207",
+              "umgc-ai-applications-courses-20261207"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192,197-199,202,205-206,208,211,213,216-218,222,224-226,232,243,252,255-256,258,261-262,267-268,272&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-artificial-intelligence-ai-applications-arin-320",
+      "code": "ARIN 320",
+      "title": "Artificial Intelligence Applications",
+      "credits": 3,
+      "category": "major",
+      "group": "Major core",
+      "institutionalOnly": false,
+      "upper": true,
+      "sourceIds": [
+        "umgc-ai-applications-catalog-20261207",
+        "umgc-ai-applications-courses-20261207"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-ai-applications-catalog-20261207",
+          "text": "ARIN 320 Artificial Intelligence Applications"
+        }
+      ],
+      "prerequisites": [],
+      "prerequisiteSourceIds": [
+        "umgc-ai-applications-courses-20261207"
+      ],
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-arin-320",
+            "provider": "University",
+            "code": "ARIN 320",
+            "title": "Artificial Intelligence Applications",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-ai-applications-catalog-20261207",
+              "umgc-ai-applications-courses-20261207"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192,197-199,202,205-206,208,211,213,216-218,222,224-226,232,243,252,255-256,258,261-262,267-268,272&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-artificial-intelligence-ai-applications-arin-340",
+      "code": "ARIN 340",
+      "title": "Generative AI",
+      "credits": 3,
+      "category": "major",
+      "group": "Major core",
+      "institutionalOnly": false,
+      "upper": true,
+      "sourceIds": [
+        "umgc-ai-applications-catalog-20261207",
+        "umgc-ai-applications-courses-20261207"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-ai-applications-catalog-20261207",
+          "text": "ARIN 340 Generative AI"
+        }
+      ],
+      "prerequisites": [],
+      "prerequisiteSourceIds": [
+        "umgc-ai-applications-courses-20261207"
+      ],
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-arin-340",
+            "provider": "University",
+            "code": "ARIN 340",
+            "title": "Generative AI",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-ai-applications-catalog-20261207",
+              "umgc-ai-applications-courses-20261207"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192,197-199,202,205-206,208,211,213,216-218,222,224-226,232,243,252,255-256,258,261-262,267-268,272&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-artificial-intelligence-ai-applications-arin-410",
+      "code": "ARIN 410",
+      "title": "Artificial Intelligence in the Enterprise",
+      "credits": 3,
+      "category": "major",
+      "group": "Major core",
+      "institutionalOnly": false,
+      "upper": true,
+      "sourceIds": [
+        "umgc-ai-applications-catalog-20261207",
+        "umgc-ai-applications-courses-20261207"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-ai-applications-catalog-20261207",
+          "text": "ARIN 410 Artificial Intelligence in the Enterprise"
+        }
+      ],
+      "prerequisites": [],
+      "prerequisiteSourceIds": [
+        "umgc-ai-applications-courses-20261207"
+      ],
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-arin-410",
+            "provider": "University",
+            "code": "ARIN 410",
+            "title": "Artificial Intelligence in the Enterprise",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-ai-applications-catalog-20261207",
+              "umgc-ai-applications-courses-20261207"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192,197-199,202,205-206,208,211,213,216-218,222,224-226,232,243,252,255-256,258,261-262,267-268,272&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-artificial-intelligence-ai-applications-data-300",
+      "code": "DATA 300",
+      "title": "Foundations of Data Science",
+      "credits": 3,
+      "category": "major",
+      "group": "Major core",
+      "institutionalOnly": false,
+      "upper": true,
+      "sourceIds": [
+        "umgc-ai-applications-catalog-20261207",
+        "umgc-ai-applications-courses-20261207"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-ai-applications-catalog-20261207",
+          "text": "DATA 300 Foundations of Data Science"
+        }
+      ],
+      "prerequisites": [
+        "bachelor-of-science-in-artificial-intelligence-ai-applications-stat-200"
+      ],
+      "prerequisiteSourceIds": [
+        "umgc-ai-applications-courses-20261207"
+      ],
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-data-300",
+            "provider": "University",
+            "code": "DATA 300",
+            "title": "Foundations of Data Science",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-ai-applications-catalog-20261207",
+              "umgc-ai-applications-courses-20261207"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192,197-199,202,205-206,208,211,213,216-218,222,224-226,232,243,252,255-256,258,261-262,267-268,272&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-artificial-intelligence-ai-applications-data-320",
+      "code": "DATA 320",
+      "title": "Introduction to Data Analytics",
+      "credits": 3,
+      "category": "major",
+      "group": "AI Applications track",
+      "institutionalOnly": false,
+      "upper": false,
+      "sourceIds": [
+        "umgc-ai-applications-catalog-20261207",
+        "umgc-ai-applications-courses-20261207"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-ai-applications-catalog-20261207",
+          "text": "DATA 320 Introduction to Data Analytics"
+        }
+      ],
+      "prerequisites": [
+        "bachelor-of-science-in-artificial-intelligence-ai-applications-stat-200"
+      ],
+      "prerequisiteSourceIds": [
+        "umgc-ai-applications-courses-20261207"
+      ],
+      "optionRows": [
+        "umgc-ai-applications-soph-0091-to-data-320",
+        {
+          "inline": {
+            "id": "university-data-320",
+            "provider": "University",
+            "code": "DATA 320",
+            "title": "Introduction to Data Analytics",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-ai-applications-catalog-20261207",
+              "umgc-ai-applications-courses-20261207"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192,197-199,202,205-206,208,211,213,216-218,222,224-226,232,243,252,255-256,258,261-262,267-268,272&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-artificial-intelligence-ai-applications-data-335",
+      "code": "DATA 335",
+      "title": "Data Visualization",
+      "credits": 3,
+      "category": "major",
+      "group": "AI Applications track",
+      "institutionalOnly": false,
+      "upper": true,
+      "sourceIds": [
+        "umgc-ai-applications-catalog-20261207",
+        "umgc-ai-applications-courses-20261207"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-ai-applications-catalog-20261207",
+          "text": "DATA 335 Data Visualization"
+        }
+      ],
+      "prerequisites": [
+        "bachelor-of-science-in-artificial-intelligence-ai-applications-data-320"
+      ],
+      "prerequisiteSourceIds": [
+        "umgc-ai-applications-courses-20261207"
+      ],
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-data-335",
+            "provider": "University",
+            "code": "DATA 335",
+            "title": "Data Visualization",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-ai-applications-catalog-20261207",
+              "umgc-ai-applications-courses-20261207"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192,197-199,202,205-206,208,211,213,216-218,222,224-226,232,243,252,255-256,258,261-262,267-268,272&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-artificial-intelligence-ai-applications-cmsc-345",
+      "code": "CMSC 345",
+      "title": "Software Engineering Principles and Techniques",
+      "credits": 3,
+      "category": "major",
+      "group": "AI Applications track",
+      "institutionalOnly": false,
+      "upper": true,
+      "upperOnly": true,
+      "sourceIds": [
+        "umgc-ai-applications-catalog-20261207",
+        "umgc-ai-applications-courses-20261207"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-ai-applications-catalog-20261207",
+          "text": "DATA 330 Business Intelligence and Data Management or any upper-level ACCT, ARIN, BMGT, CCJS, CIFS, CMIT, CMSC, CSIA, CYOP, DATA, HMLS, LGST, PSAD, PSYC, or WDDE course"
+        }
+      ],
+      "choiceFor": "DATA 330 or an eligible upper-level course",
+      "choiceSelection": true,
+      "proposedSelection": true,
+      "excludeAlreadyUsed": true,
+      "prerequisites": [],
+      "prerequisiteSourceIds": [
+        "umgc-ai-applications-courses-20261207"
+      ],
+      "prerequisiteNotes": "The AI Applications track allows DATA 330 or an eligible upper-level course. This transfer choice uses upper-level CMSC 345. Its UMGC fallback is DATA 330.",
+      "optionRows": [
+        "umgc-ai-applications-sdcm-0220-to-cmsc-345",
+        {
+          "inline": {
+            "id": "university-data-330",
+            "provider": "University",
+            "code": "DATA 330",
+            "title": "Business Intelligence and Data Management",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-ai-applications-catalog-20261207",
+              "umgc-ai-applications-courses-20261207"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192,197-199,202,205-206,208,211,213,216-218,222,224-226,232,243,252,255-256,258,261-262,267-268,272&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-artificial-intelligence-ai-applications-arin-350",
+      "code": "ARIN 350",
+      "title": "Responsible AI",
+      "credits": 3,
+      "category": "major",
+      "group": "AI Applications track",
+      "institutionalOnly": false,
+      "upper": true,
+      "sourceIds": [
+        "umgc-ai-applications-catalog-20261207",
+        "umgc-ai-applications-courses-20261207"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-ai-applications-catalog-20261207",
+          "text": "ARIN 350 Responsible AI"
+        }
+      ],
+      "prerequisites": [],
+      "prerequisiteSourceIds": [
+        "umgc-ai-applications-courses-20261207"
+      ],
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-arin-350",
+            "provider": "University",
+            "code": "ARIN 350",
+            "title": "Responsible AI",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-ai-applications-catalog-20261207",
+              "umgc-ai-applications-courses-20261207"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192,197-199,202,205-206,208,211,213,216-218,222,224-226,232,243,252,255-256,258,261-262,267-268,272&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-artificial-intelligence-ai-applications-arin-475",
+      "code": "ARIN 475",
+      "title": "Advanced AI Applications Topics",
+      "credits": 3,
+      "category": "major",
+      "group": "AI Applications track",
+      "institutionalOnly": false,
+      "upper": true,
+      "sourceIds": [
+        "umgc-ai-applications-catalog-20261207",
+        "umgc-ai-applications-courses-20261207"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-ai-applications-catalog-20261207",
+          "text": "ARIN 475 Advanced AI Applications Topics"
+        }
+      ],
+      "prerequisites": [
+        "bachelor-of-science-in-artificial-intelligence-ai-applications-arin-310",
+        "bachelor-of-science-in-artificial-intelligence-ai-applications-arin-320",
+        "bachelor-of-science-in-artificial-intelligence-ai-applications-arin-340",
+        "bachelor-of-science-in-artificial-intelligence-ai-applications-arin-410",
+        "bachelor-of-science-in-artificial-intelligence-ai-applications-data-300",
+        "bachelor-of-science-in-artificial-intelligence-ai-applications-data-320",
+        "bachelor-of-science-in-artificial-intelligence-ai-applications-data-335",
+        "bachelor-of-science-in-artificial-intelligence-ai-applications-cmsc-345",
+        "bachelor-of-science-in-artificial-intelligence-ai-applications-arin-350",
+        "bachelor-of-science-in-artificial-intelligence-ai-applications-cmsc-105",
+        "bachelor-of-science-in-artificial-intelligence-ai-applications-cmit-265"
+      ],
+      "prerequisiteSourceIds": [
+        "umgc-ai-applications-courses-20261207"
+      ],
+      "prerequisiteNotes": "Complete 33 major credits before starting Advanced AI Applications Topics.",
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-arin-475",
+            "provider": "University",
+            "code": "ARIN 475",
+            "title": "Advanced AI Applications Topics",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-ai-applications-catalog-20261207",
+              "umgc-ai-applications-courses-20261207"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192,197-199,202,205-206,208,211,213,216-218,222,224-226,232,243,252,255-256,258,261-262,267-268,272&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-artificial-intelligence-ai-applications-cmsc-105",
+      "code": "CMSC 105",
+      "title": "Introduction to Programming in Python",
+      "credits": 3,
+      "category": "major",
+      "group": "AI Applications track",
+      "institutionalOnly": false,
+      "upper": false,
+      "sourceIds": [
+        "umgc-ai-applications-catalog-20261207",
+        "umgc-ai-applications-courses-20261207"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-ai-applications-catalog-20261207",
+          "text": "Any DATA or ARIN course or any ACCT, BMGT, CCJS, CIFS, CMIT, CMSC, CSIA, CYOP, HMLS, LGST, PSAD, PSYC, or WDDE course"
+        }
+      ],
+      "choiceFor": "Eligible subject choice",
+      "choiceSelection": true,
+      "proposedSelection": true,
+      "excludeAlreadyUsed": true,
+      "prerequisites": [],
+      "prerequisiteSourceIds": [
+        "umgc-ai-applications-courses-20261207"
+      ],
+      "prerequisiteNotes": "UMGC maps Study.com Computer Science 109 to CMSC 105. The Study.com course covers Java. Select native CMSC 105 for Python instruction.",
+      "optionRows": [
+        "umgc-ai-applications-sdcm-0214-to-cmsc-105",
+        {
+          "inline": {
+            "id": "university-cmsc-105",
+            "provider": "University",
+            "code": "CMSC 105",
+            "title": "Introduction to Programming in Python",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-ai-applications-catalog-20261207",
+              "umgc-ai-applications-courses-20261207"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192,197-199,202,205-206,208,211,213,216-218,222,224-226,232,243,252,255-256,258,261-262,267-268,272&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-artificial-intelligence-ai-applications-cmit-265",
+      "code": "CMIT 265",
+      "title": "Fundamentals of Networking",
+      "credits": 3,
+      "category": "major",
+      "group": "AI Applications track",
+      "institutionalOnly": false,
+      "upper": false,
+      "sourceIds": [
+        "umgc-ai-applications-catalog-20261207",
+        "umgc-ai-applications-courses-20261207"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-ai-applications-catalog-20261207",
+          "text": "Any DATA or ARIN course or any ACCT, BMGT, CCJS, CIFS, CMIT, CMSC, CSIA, CYOP, HMLS, LGST, PSAD, PSYC, or WDDE course"
+        }
+      ],
+      "choiceFor": "Eligible subject choice",
+      "choiceSelection": true,
+      "proposedSelection": true,
+      "excludeAlreadyUsed": true,
+      "prerequisites": [],
+      "prerequisiteSourceIds": [
+        "umgc-ai-applications-courses-20261207"
+      ],
+      "optionRows": [
+        "umgc-ai-applications-sdcm-0213-to-cmit-265",
+        {
+          "inline": {
+            "id": "university-cmit-265",
+            "provider": "University",
+            "code": "CMIT 265",
+            "title": "Fundamentals of Networking",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-ai-applications-catalog-20261207",
+              "umgc-ai-applications-courses-20261207"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192,197-199,202,205-206,208,211,213,216-218,222,224-226,232,243,252,255-256,258,261-262,267-268,272&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-artificial-intelligence-ai-applications-arin-495",
+      "code": "ARIN 495",
+      "title": "Artificial Intelligence Capstone",
+      "credits": 3,
+      "category": "major",
+      "group": "Capstone",
+      "institutionalOnly": false,
+      "upper": true,
+      "sourceIds": [
+        "umgc-ai-applications-catalog-20261207",
+        "umgc-ai-applications-courses-20261207"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-ai-applications-catalog-20261207",
+          "text": "ARIN 495 Artificial Intelligence Capstone"
+        }
+      ],
+      "prerequisites": [
+        "bachelor-of-science-in-artificial-intelligence-ai-applications-arin-310",
+        "bachelor-of-science-in-artificial-intelligence-ai-applications-arin-320",
+        "bachelor-of-science-in-artificial-intelligence-ai-applications-arin-340",
+        "bachelor-of-science-in-artificial-intelligence-ai-applications-arin-410",
+        "bachelor-of-science-in-artificial-intelligence-ai-applications-data-300",
+        "bachelor-of-science-in-artificial-intelligence-ai-applications-data-320",
+        "bachelor-of-science-in-artificial-intelligence-ai-applications-data-335",
+        "bachelor-of-science-in-artificial-intelligence-ai-applications-cmsc-345",
+        "bachelor-of-science-in-artificial-intelligence-ai-applications-arin-350",
+        "bachelor-of-science-in-artificial-intelligence-ai-applications-arin-475",
+        "bachelor-of-science-in-artificial-intelligence-ai-applications-cmsc-105",
+        "bachelor-of-science-in-artificial-intelligence-ai-applications-cmit-265"
+      ],
+      "prerequisiteSourceIds": [
+        "umgc-ai-applications-courses-20261207",
+        "umgc-ai-applications-capstone-spring-20261207"
+      ],
+      "prerequisiteNotes": "Complete ARIN 475 and have 36 major credits posted before registering for this plan’s capstone. Check the prerequisite for the section you select.",
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-arin-495",
+            "provider": "University",
+            "code": "ARIN 495",
+            "title": "Artificial Intelligence Capstone",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-ai-applications-catalog-20261207",
+              "umgc-ai-applications-courses-20261207"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192,197-199,202,205-206,208,211,213,216-218,222,224-226,232,243,252,255-256,258,261-262,267-268,272&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-artificial-intelligence-ai-applications-stat-200",
+      "code": "STAT 200",
+      "title": "Introduction to Statistics",
+      "credits": 3,
+      "category": "general-education",
+      "group": "Mathematics",
+      "institutionalOnly": false,
+      "upper": false,
+      "sourceIds": [
+        "umgc-ai-applications-catalog-20261207",
+        "umgc-ai-applications-courses-20261207"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-ai-applications-catalog-20261207",
+          "text": "Mathematics 3"
+        }
+      ],
+      "prerequisites": [],
+      "prerequisiteSourceIds": [
+        "umgc-ai-applications-courses-20261207"
+      ],
+      "prerequisiteNotes": "Counts once for mathematics and the AI related-course requirement. Complete mathematics within the first 24 credits.",
+      "optionRows": [
+        "umgc-ai-applications-soph-0005-to-stat-200",
+        {
+          "inline": {
+            "id": "university-stat-200",
+            "provider": "University",
+            "code": "STAT 200",
+            "title": "Introduction to Statistics",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-ai-applications-catalog-20261207",
+              "umgc-ai-applications-courses-20261207"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192,197-199,202,205-206,208,211,213,216-218,222,224-226,232,243,252,255-256,258,261-262,267-268,272&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-artificial-intelligence-ai-applications-wrtg-111",
+      "code": "WRTG 111",
+      "title": "Foundations of Writing and Communication",
+      "credits": 3,
+      "category": "general-education",
+      "group": "Communications",
+      "institutionalOnly": false,
+      "upper": false,
+      "sourceIds": [
+        "umgc-ai-applications-catalog-20261207",
+        "umgc-ai-applications-courses-20261207"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-ai-applications-catalog-20261207",
+          "text": "Communications 12"
+        }
+      ],
+      "prerequisites": [],
+      "prerequisiteSourceIds": [
+        "umgc-ai-applications-courses-20261207"
+      ],
+      "optionRows": [
+        "umgc-ai-applications-soph-0015-to-wrtg-111",
+        {
+          "inline": {
+            "id": "university-wrtg-111",
+            "provider": "University",
+            "code": "WRTG 111",
+            "title": "Foundations of Writing and Communication",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-ai-applications-catalog-20261207",
+              "umgc-ai-applications-courses-20261207"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192,197-199,202,205-206,208,211,213,216-218,222,224-226,232,243,252,255-256,258,261-262,267-268,272&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-artificial-intelligence-ai-applications-wrtg-112",
+      "code": "WRTG 112",
+      "title": "Applied Writing and Communication",
+      "credits": 3,
+      "category": "general-education",
+      "group": "Communications",
+      "institutionalOnly": false,
+      "upper": false,
+      "sourceIds": [
+        "umgc-ai-applications-catalog-20261207",
+        "umgc-ai-applications-courses-20261207"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-ai-applications-catalog-20261207",
+          "text": "Communications 12"
+        }
+      ],
+      "prerequisites": [],
+      "prerequisiteSourceIds": [
+        "umgc-ai-applications-courses-20261207"
+      ],
+      "prerequisiteNotes": "Complete WRTG 112 with C− or higher within the first 24 credits. UMGC excludes portfolio or course-challenge credit for this course.",
+      "optionRows": [
+        "umgc-ai-applications-sdcm-0089-to-wrtg-112",
+        {
+          "inline": {
+            "id": "university-wrtg-112",
+            "provider": "University",
+            "code": "WRTG 112",
+            "title": "Applied Writing and Communication",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-ai-applications-catalog-20261207",
+              "umgc-ai-applications-courses-20261207"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192,197-199,202,205-206,208,211,213,216-218,222,224-226,232,243,252,255-256,258,261-262,267-268,272&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-artificial-intelligence-ai-applications-spch-100",
+      "code": "SPCH 100",
+      "title": "Foundations of Oral Communication",
+      "credits": 3,
+      "category": "general-education",
+      "group": "Communications",
+      "institutionalOnly": false,
+      "upper": false,
+      "sourceIds": [
+        "umgc-ai-applications-catalog-20261207",
+        "umgc-ai-applications-courses-20261207"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-ai-applications-catalog-20261207",
+          "text": "Communications 12"
+        }
+      ],
+      "prerequisites": [],
+      "prerequisiteSourceIds": [
+        "umgc-ai-applications-courses-20261207"
+      ],
+      "optionRows": [
+        "umgc-ai-applications-soph-0024-to-spch-100",
+        {
+          "inline": {
+            "id": "university-spch-100",
+            "provider": "University",
+            "code": "SPCH 100",
+            "title": "Foundations of Oral Communication",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-ai-applications-catalog-20261207",
+              "umgc-ai-applications-courses-20261207"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192,197-199,202,205-206,208,211,213,216-218,222,224-226,232,243,252,255-256,258,261-262,267-268,272&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-artificial-intelligence-ai-applications-wrtg-393",
+      "code": "WRTG 393",
+      "title": "Advanced Technical Writing",
+      "credits": 3,
+      "category": "general-education",
+      "group": "Communications",
+      "institutionalOnly": false,
+      "upper": true,
+      "upperOnly": true,
+      "sourceIds": [
+        "umgc-ai-applications-catalog-20261207",
+        "umgc-ai-applications-courses-20261207"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-ai-applications-catalog-20261207",
+          "text": "Communications 12"
+        }
+      ],
+      "prerequisites": [
+        "bachelor-of-science-in-artificial-intelligence-ai-applications-wrtg-112"
+      ],
+      "prerequisiteSourceIds": [
+        "umgc-ai-applications-courses-20261207"
+      ],
+      "optionRows": [
+        "umgc-ai-applications-sdcm-0058-to-wrtg-393",
+        {
+          "inline": {
+            "id": "university-wrtg-393",
+            "provider": "University",
+            "code": "WRTG 393",
+            "title": "Advanced Technical Writing",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-ai-applications-catalog-20261207",
+              "umgc-ai-applications-courses-20261207"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192,197-199,202,205-206,208,211,213,216-218,222,224-226,232,243,252,255-256,258,261-262,267-268,272&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-artificial-intelligence-ai-applications-hist-156",
+      "code": "HIST 156",
+      "title": "History of the United States to 1865",
+      "credits": 3,
+      "category": "general-education",
+      "group": "Arts and Humanities",
+      "institutionalOnly": false,
+      "upper": false,
+      "sourceIds": [
+        "umgc-ai-applications-catalog-20261207",
+        "umgc-ai-applications-courses-20261207"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-ai-applications-catalog-20261207",
+          "text": "Arts and Humanities 6"
+        }
+      ],
+      "prerequisites": [],
+      "prerequisiteSourceIds": [
+        "umgc-ai-applications-courses-20261207"
+      ],
+      "optionRows": [
+        "umgc-ai-applications-sdcm-0012-to-hist-156",
+        {
+          "inline": {
+            "id": "university-hist-156",
+            "provider": "University",
+            "code": "HIST 156",
+            "title": "History of the United States to 1865",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-ai-applications-catalog-20261207",
+              "umgc-ai-applications-courses-20261207"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192,197-199,202,205-206,208,211,213,216-218,222,224-226,232,243,252,255-256,258,261-262,267-268,272&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-artificial-intelligence-ai-applications-hist-157",
+      "code": "HIST 157",
+      "title": "History of the United States Since 1865",
+      "credits": 3,
+      "category": "general-education",
+      "group": "Arts and Humanities",
+      "institutionalOnly": false,
+      "upper": false,
+      "sourceIds": [
+        "umgc-ai-applications-catalog-20261207",
+        "umgc-ai-applications-courses-20261207"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-ai-applications-catalog-20261207",
+          "text": "Arts and Humanities 6"
+        }
+      ],
+      "prerequisites": [],
+      "prerequisiteSourceIds": [
+        "umgc-ai-applications-courses-20261207"
+      ],
+      "optionRows": [
+        "umgc-ai-applications-sdcm-0039-to-hist-157",
+        {
+          "inline": {
+            "id": "university-hist-157",
+            "provider": "University",
+            "code": "HIST 157",
+            "title": "History of the United States Since 1865",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-ai-applications-catalog-20261207",
+              "umgc-ai-applications-courses-20261207"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192,197-199,202,205-206,208,211,213,216-218,222,224-226,232,243,252,255-256,258,261-262,267-268,272&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-artificial-intelligence-ai-applications-econ-201",
+      "code": "ECON 201",
+      "title": "Principles of Macroeconomics",
+      "credits": 3,
+      "category": "general-education",
+      "group": "Behavioral and Social Sciences",
+      "institutionalOnly": false,
+      "upper": false,
+      "sourceIds": [
+        "umgc-ai-applications-catalog-20261207",
+        "umgc-ai-applications-courses-20261207"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-ai-applications-catalog-20261207",
+          "text": "Behavioral and Social Sciences 6"
+        }
+      ],
+      "prerequisites": [],
+      "prerequisiteSourceIds": [
+        "umgc-ai-applications-courses-20261207"
+      ],
+      "optionRows": [
+        "umgc-ai-applications-sdcm-0060-to-econ-201",
+        {
+          "inline": {
+            "id": "university-econ-201",
+            "provider": "University",
+            "code": "ECON 201",
+            "title": "Principles of Macroeconomics",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-ai-applications-catalog-20261207",
+              "umgc-ai-applications-courses-20261207"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192,197-199,202,205-206,208,211,213,216-218,222,224-226,232,243,252,255-256,258,261-262,267-268,272&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-artificial-intelligence-ai-applications-psyc-100",
+      "code": "PSYC 100",
+      "title": "Introduction to Psychology",
+      "credits": 3,
+      "category": "general-education",
+      "group": "Behavioral and Social Sciences",
+      "institutionalOnly": false,
+      "upper": false,
+      "sourceIds": [
+        "umgc-ai-applications-catalog-20261207",
+        "umgc-ai-applications-courses-20261207"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-ai-applications-catalog-20261207",
+          "text": "Behavioral and Social Sciences 6"
+        }
+      ],
+      "prerequisites": [],
+      "prerequisiteSourceIds": [
+        "umgc-ai-applications-courses-20261207"
+      ],
+      "optionRows": [
+        "umgc-ai-applications-sdcm-0017-to-psyc-100",
+        {
+          "inline": {
+            "id": "university-psyc-100",
+            "provider": "University",
+            "code": "PSYC 100",
+            "title": "Introduction to Psychology",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-ai-applications-catalog-20261207",
+              "umgc-ai-applications-courses-20261207"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192,197-199,202,205-206,208,211,213,216-218,222,224-226,232,243,252,255-256,258,261-262,267-268,272&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-artificial-intelligence-ai-applications-biol-103",
+      "code": "BIOL 103",
+      "title": "Introduction to Biology with Lab",
+      "credits": 4,
+      "category": "general-education",
+      "group": "Biological and Physical Sciences",
+      "institutionalOnly": false,
+      "upper": false,
+      "sourceIds": [
+        "umgc-ai-applications-catalog-20261207",
+        "umgc-ai-applications-courses-20261207"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-ai-applications-catalog-20261207",
+          "text": "Biological and Physical Sciences 7"
+        }
+      ],
+      "prerequisites": [],
+      "prerequisiteSourceIds": [
+        "umgc-ai-applications-courses-20261207"
+      ],
+      "optionRows": [
+        "umgc-ai-applications-sdcm-0188-to-biol-103",
+        {
+          "inline": {
+            "id": "university-biol-103",
+            "provider": "University",
+            "code": "BIOL 103",
+            "title": "Introduction to Biology with Lab",
+            "credits": 4,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-ai-applications-catalog-20261207",
+              "umgc-ai-applications-courses-20261207"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192,197-199,202,205-206,208,211,213,216-218,222,224-226,232,243,252,255-256,258,261-262,267-268,272&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-artificial-intelligence-ai-applications-nutr-100",
+      "code": "NUTR 100",
+      "title": "Elements of Nutrition",
+      "credits": 3,
+      "category": "general-education",
+      "group": "Biological and Physical Sciences",
+      "institutionalOnly": false,
+      "upper": false,
+      "sourceIds": [
+        "umgc-ai-applications-catalog-20261207",
+        "umgc-ai-applications-courses-20261207"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-ai-applications-catalog-20261207",
+          "text": "Biological and Physical Sciences 7"
+        }
+      ],
+      "prerequisites": [],
+      "prerequisiteSourceIds": [
+        "umgc-ai-applications-courses-20261207"
+      ],
+      "optionRows": [
+        "umgc-ai-applications-soph-0063-to-nutr-100",
+        {
+          "inline": {
+            "id": "university-nutr-100",
+            "provider": "University",
+            "code": "NUTR 100",
+            "title": "Elements of Nutrition",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-ai-applications-catalog-20261207",
+              "umgc-ai-applications-courses-20261207"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192,197-199,202,205-206,208,211,213,216-218,222,224-226,232,243,252,255-256,258,261-262,267-268,272&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-artificial-intelligence-ai-applications-math-140",
+      "code": "MATH 140",
+      "title": "Calculus I",
+      "credits": 4,
+      "category": "elective",
+      "group": "Open electives",
+      "institutionalOnly": false,
+      "upper": false,
+      "sourceIds": [
+        "umgc-ai-applications-catalog-20261207",
+        "umgc-ai-applications-courses-20261207"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-ai-applications-catalog-20261207",
+          "text": "Electives may be taken in any academic discipline."
+        }
+      ],
+      "choiceFor": "Open elective",
+      "choiceSelection": true,
+      "proposedSelection": true,
+      "excludeAlreadyUsed": true,
+      "prerequisites": [
+        "bachelor-of-science-in-artificial-intelligence-ai-applications-stat-200"
+      ],
+      "prerequisiteSourceIds": [
+        "umgc-ai-applications-courses-20261207"
+      ],
+      "optionRows": [
+        "umgc-ai-applications-soph-0060-to-math-140",
+        {
+          "inline": {
+            "id": "university-nsci-103",
+            "provider": "University",
+            "code": "NSCI 103",
+            "title": "Fundamentals of Physical Science",
+            "credits": 4,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-ai-applications-catalog-20261207",
+              "umgc-ai-applications-courses-20261207"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192,197-199,202,205-206,208,211,213,216-218,222,224-226,232,243,252,255-256,258,261-262,267-268,272&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-artificial-intelligence-ai-applications-acct-220",
+      "code": "ACCT 220",
+      "title": "Principles of Accounting I",
+      "credits": 3,
+      "category": "elective",
+      "group": "Open electives",
+      "institutionalOnly": false,
+      "upper": false,
+      "sourceIds": [
+        "umgc-ai-applications-catalog-20261207",
+        "umgc-ai-applications-courses-20261207"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-ai-applications-catalog-20261207",
+          "text": "Electives may be taken in any academic discipline."
+        }
+      ],
+      "choiceFor": "Open elective",
+      "choiceSelection": true,
+      "proposedSelection": true,
+      "excludeAlreadyUsed": true,
+      "prerequisites": [],
+      "prerequisiteSourceIds": [
+        "umgc-ai-applications-courses-20261207"
+      ],
+      "optionRows": [
+        "umgc-ai-applications-sdcm-0075-to-acct-220",
+        {
+          "inline": {
+            "id": "university-acct-220",
+            "provider": "University",
+            "code": "ACCT 220",
+            "title": "Principles of Accounting I",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-ai-applications-catalog-20261207",
+              "umgc-ai-applications-courses-20261207"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192,197-199,202,205-206,208,211,213,216-218,222,224-226,232,243,252,255-256,258,261-262,267-268,272&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-artificial-intelligence-ai-applications-acct-221",
+      "code": "ACCT 221",
+      "title": "Principles of Accounting II",
+      "credits": 3,
+      "category": "elective",
+      "group": "Open electives",
+      "institutionalOnly": false,
+      "upper": false,
+      "sourceIds": [
+        "umgc-ai-applications-catalog-20261207",
+        "umgc-ai-applications-courses-20261207"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-ai-applications-catalog-20261207",
+          "text": "Electives may be taken in any academic discipline."
+        }
+      ],
+      "choiceFor": "Open elective",
+      "choiceSelection": true,
+      "proposedSelection": true,
+      "excludeAlreadyUsed": true,
+      "prerequisites": [
+        "bachelor-of-science-in-artificial-intelligence-ai-applications-acct-220"
+      ],
+      "prerequisiteSourceIds": [
+        "umgc-ai-applications-courses-20261207"
+      ],
+      "optionRows": [
+        "umgc-ai-applications-sdcm-0076-to-acct-221",
+        {
+          "inline": {
+            "id": "university-acct-221",
+            "provider": "University",
+            "code": "ACCT 221",
+            "title": "Principles of Accounting II",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-ai-applications-catalog-20261207",
+              "umgc-ai-applications-courses-20261207"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192,197-199,202,205-206,208,211,213,216-218,222,224-226,232,243,252,255-256,258,261-262,267-268,272&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-artificial-intelligence-ai-applications-bmgt-110",
+      "code": "BMGT 110",
+      "title": "Introduction to Business and Management",
+      "credits": 3,
+      "category": "elective",
+      "group": "Open electives",
+      "institutionalOnly": false,
+      "upper": false,
+      "sourceIds": [
+        "umgc-ai-applications-catalog-20261207",
+        "umgc-ai-applications-courses-20261207"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-ai-applications-catalog-20261207",
+          "text": "Electives may be taken in any academic discipline."
+        }
+      ],
+      "choiceFor": "Open elective",
+      "choiceSelection": true,
+      "proposedSelection": true,
+      "excludeAlreadyUsed": true,
+      "prerequisites": [],
+      "prerequisiteSourceIds": [
+        "umgc-ai-applications-courses-20261207"
+      ],
+      "optionRows": [
+        "umgc-ai-applications-sdcm-0024-to-bmgt-110",
+        {
+          "inline": {
+            "id": "university-bmgt-110",
+            "provider": "University",
+            "code": "BMGT 110",
+            "title": "Introduction to Business and Management",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-ai-applications-catalog-20261207",
+              "umgc-ai-applications-courses-20261207"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192,197-199,202,205-206,208,211,213,216-218,222,224-226,232,243,252,255-256,258,261-262,267-268,272&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-artificial-intelligence-ai-applications-bmgt-364",
+      "code": "BMGT 364",
+      "title": "Management and Organization Theory",
+      "credits": 3,
+      "category": "elective",
+      "group": "Open electives",
+      "institutionalOnly": false,
+      "upper": false,
+      "sourceIds": [
+        "umgc-ai-applications-catalog-20261207",
+        "umgc-ai-applications-courses-20261207"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-ai-applications-catalog-20261207",
+          "text": "Electives may be taken in any academic discipline."
+        }
+      ],
+      "choiceFor": "Open elective",
+      "choiceSelection": true,
+      "proposedSelection": true,
+      "excludeAlreadyUsed": true,
+      "prerequisites": [],
+      "prerequisiteSourceIds": [
+        "umgc-ai-applications-courses-20261207"
+      ],
+      "optionRows": [
+        "umgc-ai-applications-sdcm-0006-to-bmgt-364",
+        {
+          "inline": {
+            "id": "university-bmgt-364",
+            "provider": "University",
+            "code": "BMGT 364",
+            "title": "Management and Organization Theory",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-ai-applications-catalog-20261207",
+              "umgc-ai-applications-courses-20261207"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192,197-199,202,205-206,208,211,213,216-218,222,224-226,232,243,252,255-256,258,261-262,267-268,272&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-artificial-intelligence-ai-applications-bmgt-465",
+      "code": "BMGT 465",
+      "title": "Leading Organizational Change",
+      "credits": 3,
+      "category": "elective",
+      "group": "Open electives",
+      "institutionalOnly": false,
+      "upper": false,
+      "sourceIds": [
+        "umgc-ai-applications-catalog-20261207",
+        "umgc-ai-applications-courses-20261207"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-ai-applications-catalog-20261207",
+          "text": "Electives may be taken in any academic discipline."
+        }
+      ],
+      "choiceFor": "Open elective",
+      "choiceSelection": true,
+      "proposedSelection": true,
+      "excludeAlreadyUsed": true,
+      "prerequisites": [],
+      "prerequisiteSourceIds": [
+        "umgc-ai-applications-courses-20261207"
+      ],
+      "optionRows": [
+        "umgc-ai-applications-sdcm-0144-to-bmgt-465",
+        {
+          "inline": {
+            "id": "university-cyop-200",
+            "provider": "University",
+            "code": "CYOP 200",
+            "title": "Foundations of Cyberspace Operations",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-ai-applications-catalog-20261207",
+              "umgc-ai-applications-courses-20261207"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192,197-199,202,205-206,208,211,213,216-218,222,224-226,232,243,252,255-256,258,261-262,267-268,272&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-artificial-intelligence-ai-applications-bmgt-487",
+      "code": "BMGT 487",
+      "title": "Project Management I",
+      "credits": 3,
+      "category": "elective",
+      "group": "Open electives",
+      "institutionalOnly": false,
+      "upper": false,
+      "sourceIds": [
+        "umgc-ai-applications-catalog-20261207",
+        "umgc-ai-applications-courses-20261207"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-ai-applications-catalog-20261207",
+          "text": "Electives may be taken in any academic discipline."
+        }
+      ],
+      "choiceFor": "Open elective",
+      "choiceSelection": true,
+      "proposedSelection": true,
+      "excludeAlreadyUsed": true,
+      "prerequisites": [],
+      "prerequisiteSourceIds": [
+        "umgc-ai-applications-courses-20261207"
+      ],
+      "optionRows": [
+        "umgc-ai-applications-sdcm-0073-to-bmgt-487",
+        {
+          "inline": {
+            "id": "university-bmgt-487",
+            "provider": "University",
+            "code": "BMGT 487",
+            "title": "Project Management I",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-ai-applications-catalog-20261207",
+              "umgc-ai-applications-courses-20261207"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192,197-199,202,205-206,208,211,213,216-218,222,224-226,232,243,252,255-256,258,261-262,267-268,272&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-artificial-intelligence-ai-applications-ifsm-300",
+      "code": "IFSM 300",
+      "title": "Management Information Systems",
+      "credits": 3,
+      "category": "elective",
+      "group": "Open electives",
+      "institutionalOnly": false,
+      "upper": false,
+      "sourceIds": [
+        "umgc-ai-applications-catalog-20261207",
+        "umgc-ai-applications-courses-20261207"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-ai-applications-catalog-20261207",
+          "text": "Electives may be taken in any academic discipline."
+        }
+      ],
+      "choiceFor": "Open elective",
+      "choiceSelection": true,
+      "proposedSelection": true,
+      "excludeAlreadyUsed": true,
+      "prerequisites": [],
+      "prerequisiteSourceIds": [
+        "umgc-ai-applications-courses-20261207"
+      ],
+      "prerequisiteNotes": "UMGC’s Study.com guide uses IFSM 300. UMGC now offers the same course as CIFS 300. Count only one.",
+      "optionRows": [
+        "umgc-ai-applications-sdcm-0123-to-ifsm-300",
+        {
+          "inline": {
+            "id": "university-cifs-300",
+            "provider": "University",
+            "code": "CIFS 300",
+            "title": "Information Systems in Organizations",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-ai-applications-catalog-20261207",
+              "umgc-ai-applications-courses-20261207"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192,197-199,202,205-206,208,211,213,216-218,222,224-226,232,243,252,255-256,258,261-262,267-268,272&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-artificial-intelligence-ai-applications-acct-321",
+      "code": "ACCT 321",
+      "title": "Cost Accounting Data Analytics",
+      "credits": 3,
+      "category": "elective",
+      "group": "Open electives",
+      "institutionalOnly": false,
+      "upper": false,
+      "sourceIds": [
+        "umgc-ai-applications-catalog-20261207",
+        "umgc-ai-applications-courses-20261207"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-ai-applications-catalog-20261207",
+          "text": "Electives may be taken in any academic discipline."
+        }
+      ],
+      "choiceFor": "Open elective",
+      "choiceSelection": true,
+      "proposedSelection": true,
+      "excludeAlreadyUsed": true,
+      "prerequisites": [
+        "bachelor-of-science-in-artificial-intelligence-ai-applications-acct-221"
+      ],
+      "prerequisiteSourceIds": [
+        "umgc-ai-applications-courses-20261207"
+      ],
+      "optionRows": [
+        "umgc-ai-applications-sdcm-0077-to-acct-321",
+        {
+          "inline": {
+            "id": "university-acct-321",
+            "provider": "University",
+            "code": "ACCT 321",
+            "title": "Cost Accounting Data Analytics",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-ai-applications-catalog-20261207",
+              "umgc-ai-applications-courses-20261207"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192,197-199,202,205-206,208,211,213,216-218,222,224-226,232,243,252,255-256,258,261-262,267-268,272&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-artificial-intelligence-ai-applications-cmsc-150",
+      "code": "CMSC 150",
+      "title": "Introduction to Discrete Structures",
+      "credits": 3,
+      "category": "elective",
+      "group": "Open electives",
+      "institutionalOnly": false,
+      "upper": false,
+      "sourceIds": [
+        "umgc-ai-applications-catalog-20261207",
+        "umgc-ai-applications-courses-20261207"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-ai-applications-catalog-20261207",
+          "text": "Electives may be taken in any academic discipline."
+        }
+      ],
+      "choiceFor": "Open elective",
+      "choiceSelection": true,
+      "proposedSelection": true,
+      "excludeAlreadyUsed": true,
+      "prerequisites": [],
+      "prerequisiteSourceIds": [
+        "umgc-ai-applications-courses-20261207"
+      ],
+      "optionRows": [
+        "umgc-ai-applications-sdcm-0210-to-cmsc-150",
+        {
+          "inline": {
+            "id": "university-cmsc-150",
+            "provider": "University",
+            "code": "CMSC 150",
+            "title": "Introduction to Discrete Structures",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-ai-applications-catalog-20261207",
+              "umgc-ai-applications-courses-20261207"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192,197-199,202,205-206,208,211,213,216-218,222,224-226,232,243,252,255-256,258,261-262,267-268,272&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-artificial-intelligence-ai-applications-cmsc-320",
+      "code": "CMSC 320",
+      "title": "Relational Database Concepts and Applications",
+      "credits": 3,
+      "category": "elective",
+      "group": "Open electives",
+      "institutionalOnly": false,
+      "upper": false,
+      "sourceIds": [
+        "umgc-ai-applications-catalog-20261207",
+        "umgc-ai-applications-courses-20261207"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-ai-applications-catalog-20261207",
+          "text": "Electives may be taken in any academic discipline."
+        }
+      ],
+      "choiceFor": "Open elective",
+      "choiceSelection": true,
+      "proposedSelection": true,
+      "excludeAlreadyUsed": true,
+      "prerequisites": [],
+      "prerequisiteSourceIds": [
+        "umgc-ai-applications-courses-20261207"
+      ],
+      "optionRows": [
+        "umgc-ai-applications-sdcm-0240-to-cmsc-320",
+        {
+          "inline": {
+            "id": "university-cmsc-220",
+            "provider": "University",
+            "code": "CMSC 220",
+            "title": "Introduction to Database Systems",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-ai-applications-catalog-20261207",
+              "umgc-ai-applications-courses-20261207"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192,197-199,202,205-206,208,211,213,216-218,222,224-226,232,243,252,255-256,258,261-262,267-268,272&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-artificial-intelligence-ai-applications-finc-330",
+      "code": "FINC 330",
+      "title": "Business Finance",
+      "credits": 3,
+      "category": "elective",
+      "group": "Open electives",
+      "institutionalOnly": false,
+      "upper": false,
+      "sourceIds": [
+        "umgc-ai-applications-catalog-20261207",
+        "umgc-ai-applications-courses-20261207"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-ai-applications-catalog-20261207",
+          "text": "Electives may be taken in any academic discipline."
+        }
+      ],
+      "choiceFor": "Open elective",
+      "choiceSelection": true,
+      "proposedSelection": true,
+      "excludeAlreadyUsed": true,
+      "prerequisites": [
+        "bachelor-of-science-in-artificial-intelligence-ai-applications-acct-221",
+        "bachelor-of-science-in-artificial-intelligence-ai-applications-stat-200"
+      ],
+      "prerequisiteSourceIds": [
+        "umgc-ai-applications-courses-20261207"
+      ],
+      "optionRows": [
+        "umgc-ai-applications-sdcm-0153-to-finc-330",
+        {
+          "inline": {
+            "id": "university-finc-330",
+            "provider": "University",
+            "code": "FINC 330",
+            "title": "Business Finance",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-ai-applications-catalog-20261207",
+              "umgc-ai-applications-courses-20261207"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192,197-199,202,205-206,208,211,213,216-218,222,224-226,232,243,252,255-256,258,261-262,267-268,272&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-artificial-intelligence-ai-applications-psyc-251",
+      "code": "PSYC 251",
+      "title": "Lifespan Development",
+      "credits": 3,
+      "category": "elective",
+      "group": "Open electives",
+      "institutionalOnly": false,
+      "upper": false,
+      "sourceIds": [
+        "umgc-ai-applications-catalog-20261207",
+        "umgc-ai-applications-courses-20261207"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-ai-applications-catalog-20261207",
+          "text": "Electives may be taken in any academic discipline."
+        }
+      ],
+      "choiceFor": "Open elective",
+      "choiceSelection": true,
+      "proposedSelection": true,
+      "excludeAlreadyUsed": true,
+      "prerequisites": [
+        "bachelor-of-science-in-artificial-intelligence-ai-applications-psyc-100"
+      ],
+      "prerequisiteSourceIds": [
+        "umgc-ai-applications-courses-20261207"
+      ],
+      "optionRows": [
+        "umgc-ai-applications-soph-0078-to-psyc-251",
+        {
+          "inline": {
+            "id": "university-psyc-251",
+            "provider": "University",
+            "code": "PSYC 251",
+            "title": "Lifespan Development",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-ai-applications-catalog-20261207",
+              "umgc-ai-applications-courses-20261207"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192,197-199,202,205-206,208,211,213,216-218,222,224-226,232,243,252,255-256,258,261-262,267-268,272&columns=2"
+          }
+        }
+      ]
+    }
+  ],
+  "policies": {
+    "transferMaxCredits": {
+      "value": 90,
+      "creditSystem": "semester",
+      "sourceIds": [
+        "umgc-catalog-2026-2027-degree-policies-2026-11-23"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-catalog-2026-2027-degree-policies-2026-11-23",
+          "text": "90 credits from all sources combined toward the bachelor’s degree"
+        },
+        {
+          "sourceId": "umgc-catalog-2026-2027-degree-policies-2026-11-23",
+          "text": "At least 30 credits (normally the final 30) must be completed at UMGC."
+        },
+        {
+          "sourceId": "umgc-catalog-2026-2027-degree-policies-2026-11-23",
+          "text": "Half the required number of credits within the major (if you are not majoring in applied technology, described on p. 38, or general studies, described on p. 73) must be completed at UMGC."
+        },
+        {
+          "sourceId": "umgc-catalog-2026-2027-degree-policies-2026-11-23",
+          "text": "At least 15 credits of upper-level coursework (i.e., earned in courses numbered 300 to 499) must be completed at UMGC."
+        }
+      ],
+      "basis": "The catalog permits up to 90 outside credits and requires at least 30 at UMGC. At least half the Artificial Intelligence major and 15 upper-level credits must be completed at UMGC."
+    },
+    "alternativeMaxCredits": {
+      "value": 90,
+      "creditSystem": "semester",
+      "sourceIds": [
+        "umgc-catalog-2026-2027-degree-policies-2026-11-23",
+        "umgc-catalog-2026-2027-noncollegiate-credit-2026-11-26"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-catalog-2026-2027-degree-policies-2026-11-23",
+          "text": "45 credits from all sources combined toward the associate degree"
+        },
+        {
+          "sourceId": "umgc-catalog-2026-2027-degree-policies-2026-11-23",
+          "text": "90 credits from all sources combined toward the bachelor’s degree"
+        },
+        {
+          "sourceId": "umgc-catalog-2026-2027-noncollegiate-credit-2026-11-26",
+          "text": "UMGC may accept for credit noncollegiate courses and training"
+        },
+        {
+          "sourceId": "umgc-catalog-2026-2027-noncollegiate-credit-2026-11-26",
+          "text": "or the National College Credit Recommendation Service (NCCRS, formerly PONSI)."
+        }
+      ],
+      "basis": "UMGC counts ACE- and NCCRS-evaluated noncollegiate courses as an external source of credit, limited by the combined maximum from all external sources (45 associate, 90 bachelor’s). No separate ceiling for ACE/NCCRS credit is published.",
+      "reviewed": "2026-11-26"
+    },
+    "upperLevelMinimum": {
+      "value": null,
+      "status": "none-published",
+      "sourceIds": [
+        "umgc-catalog-2026-2027-bachelor-requirements-2026-11-26"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-catalog-2026-2027-bachelor-requirements-2026-11-26",
+          "text": "You must complete a minimum of 120 credits."
+        },
+        {
+          "sourceId": "umgc-catalog-2026-2027-bachelor-requirements-2026-11-26",
+          "text": "At least 15 credits of upper-level coursework (i.e., earned in courses numbered 300 to 499) must be completed at UMGC."
+        }
+      ],
+      "basis": "UMGC requires 15 upper-level credits at the university. This reviewed plan retains 27 upper-level major credits at UMGC.",
+      "reviewed": "2026-11-26"
+    }
+  },
+  "modelFields": {
+    "catalogYear": "2026-2027",
+    "defaultProviders": [
+      "Sophia",
+      "Study.com"
+    ],
+    "institutionMinCredits": 30,
+    "policyEvidence": {
+      "externalMaxCredits": {
+        "value": 90,
+        "creditSystem": "semester",
+        "sourceIds": [
+          "umgc-catalog-2026-2027-degree-policies-2026-11-23"
+        ],
+        "scope": "Combined external credits across approved sources."
+      },
+      "institutionMinCredits": {
+        "value": 30,
+        "creditSystem": "semester",
+        "sourceIds": [
+          "umgc-ai-applications-bachelors-policy-20261207"
+        ],
+        "scope": "At least 30 credits through UMGC, normally the final 30."
+      },
+      "majorInstitutionFraction": {
+        "value": 0.5,
+        "creditSystem": "semester",
+        "sourceIds": [
+          "umgc-ai-applications-bachelors-policy-20261207"
+        ],
+        "scope": "At least half of the 39-credit major must be completed through UMGC. At least half must be graded."
+      }
+    },
+    "majorInstitutionFraction": 0.5,
+    "majorResidencyBasisCredits": 39,
+    "coverage": "complete",
+    "completeExecutablePathway": false,
+    "coverageLabel": "Complete 120-credit online AI Applications pathway with 39 major credits, 41 general education credits and 40 open electives.",
+    "policyReview": [
+      {
+        "field": "upperMinCredits",
+        "status": "resolved",
+        "resolution": "no-degree-wide-upper-level-minimum",
+        "sourceIds": [
+          "umgc-ai-applications-bachelors-policy-20261207"
+        ],
+        "quotes": [
+          {
+            "sourceId": "umgc-ai-applications-bachelors-policy-20261207",
+            "text": "15 credits at the upper-level (i.e. earned in courses numbered 300 to 499)"
+          }
+        ],
+        "checkedOn": "2026-12-07",
+        "message": "UMGC requires 15 upper-level credits at the university. This starting plan retains 27 upper-level major credits at UMGC."
+      }
+    ],
+    "rulesNotes": [
+      "The AI Applications track requires one 21-credit track. The 6 related credits for DATA 200 and STAT 200 are counted once in general education.",
+      "At least 30 total credits, at least half of the 39-credit major, and at least 15 upper-level credits must be completed at UMGC. At least half of the major must be earned as graded coursework.",
+      "Use the live section prerequisites and finish ARIN 475 before ARIN 495. Published section dates can change."
+    ],
+    "unresolved": [
+      {
+        "id": "umgc-ai-individual-transfer-audit",
+        "owner": "student",
+        "status": "personal-task",
+        "message": "Ask UMGC advising about applicability before paying for outside courses. UMGC generally completes its official evaluation after six completed UMGC credits with at least a 2.00 UMGC GPA. Submit the official provider transcripts and review the degree audit.",
+        "sourceIds": [
+          "umgc-ai-applications-alternative-credit-20261207",
+          "umgc-ai-applications-bachelors-policy-20261207",
+          "umgc-ai-applications-transfer-evaluation-20261207"
+        ]
+      }
+    ],
+    "sourceIds": [
+      "umgc-ai-applications-program-20261207",
+      "umgc-ai-applications-catalog-20261207",
+      "umgc-ai-applications-sequence-20261207",
+      "umgc-ai-applications-bachelors-policy-20261207"
+    ],
+    "pricing": {
+      "model": "per-credit",
+      "amount": 499,
+      "period": "semester credit",
+      "currency": "USD",
+      "sourceUrl": "https://www.umgc.edu/tuition-financial-assistance/tuition",
+      "sourceIds": [
+        "umgc-ai-standard-online-tuition-20261207"
+      ],
+      "checkedOn": "2026-12-06",
+      "regionalRate": "out-of-state",
+      "assumptions": "Standard out-of-state undergraduate tuition for Summer 2026–Spring 2027. Maryland resident and military rates differ. Fees and course materials are separate.",
+      "quotes": [
+        {
+          "sourceId": "umgc-ai-standard-online-tuition-20261207",
+          "text": "Standard Undergraduate Programs $499 per credit $499 per credit $499 per credit $499 per credit"
+        }
+      ]
+    },
+    "paceModel": "course-term",
+    "paceSourceUrl": "https://www.umgc.edu/experience/learning/online",
+    "paceSourceIds": [
+      "umgc-ai-standard-online-delivery-20261207",
+      "umgc-ai-undergraduate-calendar-20261207"
+    ],
+    "paceCheckedOn": "2026-12-06",
+    "pacePolicy": {
+      "status": "reviewed-standard-online-coursework",
+      "sourceIds": [
+        "umgc-ai-standard-online-delivery-20261207",
+        "umgc-ai-undergraduate-calendar-20261207"
+      ],
+      "checkedOn": "2026-12-06",
+      "selfPaced": false,
+      "quotes": [
+        {
+          "sourceId": "umgc-ai-standard-online-delivery-20261207",
+          "text": "Most courses have weekly or biweekly due dates for assignments"
+        },
+        {
+          "sourceId": "umgc-ai-undergraduate-calendar-20261207",
+          "text": "Undergraduate 8-Wk Session 1 5/4/2026 01/06/2027 03/02/2027"
+        }
+      ],
+      "notes": [
+        "Standard undergraduate online courses are offered in dated eight-week sessions. Some courses have other session lengths.",
+        "This classification describes university coursework. Outside provider course pacing is separate."
+      ]
+    }
+  }
+}
