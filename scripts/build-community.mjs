@@ -3,7 +3,7 @@ import { resolve, relative } from 'node:path';
 import { createHash } from 'node:crypto';
 import { gzipSync } from 'node:zlib';
 import assert from 'node:assert/strict';
-import {build as bundleModules} from 'esbuild';
+import {build as bundleModules,transform as transformModule} from 'esbuild';
 import ProviderOffers from '../dist/provider-offers.js';
 import { execFileSync } from 'node:child_process';
 import { buildCreditSourceDiscovery } from '../server/credit-source-discovery.mjs';
@@ -192,7 +192,10 @@ const nativeAssets=Object.entries(assets).map(([path,{type,etag}])=>[path,assetT
 const nativeManifest='const assetTypes='+JSON.stringify(assetTypes)+';\n'+
   'const assets=Object.fromEntries('+JSON.stringify(nativeAssets)+
   '.map(([path,typeId,etag])=>[path,{type:assetTypes[typeId],etag,external:true}]));\n';
-const nativeSource=core+nativeOwnerLoader+nativeLearningLoader+nativeStarterLoader+nativeManifest+handler;
+// Compact the shared code in the generated native module while preserving the
+// named runtime boundaries used by the asset manifest and lazy services.
+const nativeCore=(await transformModule(core,{target:'es2022',minifyWhitespace:true,legalComments:'inline'})).code;
+const nativeSource=nativeCore+nativeOwnerLoader+nativeLearningLoader+nativeStarterLoader+nativeManifest+handler;
 await mkdir(resolve(cloudflareOutput,'runtime'),{recursive:true});
 await writeFile(resolve(cloudflareOutput,'runtime/worker.mjs'),nativeSource);
 await writeFile(resolve(cloudflareOutput,'runtime/owner-business.mjs'),businessESM);
