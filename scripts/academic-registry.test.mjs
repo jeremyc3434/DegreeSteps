@@ -83,6 +83,24 @@ test('runtime artifacts retain exact evidence in bounded content-addressed shard
  const summary=fact(compact,'equivalence'),shard=artifacts.shards.get('dist'+summary.detailPath);assert.deepEqual(shard.facts.find(fact=>fact.id===summary.id),fact(full,'equivalence'));
 });
 
+test('program details load school-local sources together and keep cross-school sources shared',()=>{
+ const local=model('local'),otherProgram=model('other-program'),otherSchool=model('other-school',{school:'Other University'});
+ otherProgram.sources[0].url='https://example.edu/second-catalog';
+ otherSchool.sources[0].url='https://other.example.edu/catalog';
+ const full=build([local,otherProgram,otherSchool]),before=canonicalJSON(full),artifacts=buildAcademicRegistryArtifacts(full);
+ const sourceAt=url=>artifacts.index.sources.find(source=>source.url===url);
+ const catalog=sourceAt('https://example.edu/catalog'),second=sourceAt('https://example.edu/second-catalog');
+ const unrelated=sourceAt('https://other.example.edu/catalog'),shared=sourceAt('https://example.org/course');
+ assert.equal(catalog.detailPath,second.detailPath);
+ assert.equal(new Set([catalog.detailPath,unrelated.detailPath,shared.detailPath]).size,3);
+ for(const source of [catalog,second,unrelated,shared]){
+  const stored=artifacts.shards.get('dist'+source.detailPath).sources.find(item=>item.id===source.id);
+  assert.deepEqual(stored,full.sources.find(item=>item.id===source.id));
+ }
+ assert.equal(artifacts.index.revision,full.revision);
+ assert.equal(canonicalJSON(full),before);
+});
+
 test('lean runtime indexes restore exact placement and model-local provenance on fact details',async()=>{
  const full=build([model()]),before=canonicalJSON(full),artifacts=buildAcademicRegistryArtifacts(full),original=fact(full,'equivalence'),summary=fact(mergeAcademicRegistryShards(artifacts.index,artifacts.registryShards),'equivalence');
  assert.deepEqual(artifacts.index.requirements,[]);

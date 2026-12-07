@@ -22,6 +22,7 @@ test('subject taxonomy classifies by whole words and allows several subjects',()
   assert.deepEqual(subjectsFor('Healthcare Administration (B.S.) — Online'),['business','health']);
   assert.deepEqual(subjectsFor('Interdisciplinary Studies (A.A.)'),['humanities']);
   assert.deepEqual(subjectsFor('Master of Science, Curriculum and Instruction'),['education']);
+  assert.deepEqual(subjectsFor('Bachelor of Science in Artificial Intelligence — AI Applications'),['technology']);
   assert.deepEqual(subjectsFor('Lawn Care'),[],'"law" must not match inside another word');
   assert.equal(new Set(subjectAreas.map(s=>s.id)).size,subjectAreas.length,'subject ids are unique');
 });

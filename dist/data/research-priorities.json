@@ -1,29 +1,29 @@
 {
   "schemaRevision": "research-priorities-v1",
-  "revision": "research-priorities-v1:e77a4a9cba47198e42aad24737b68228b73421cc0436b1a86687955334c9cd56",
+  "revision": "research-priorities-v1:2771e8c6267cb62afe149878fa5557131cc7526709baea22f2689124c1e8320a",
   "asOf": "2026-12-07",
   "inputFingerprints": {
     "inventory": "5641a61bc3ad2f827256cb7c64f05d9e91e5d46720938a1033ab2eb1800c60b4",
-    "models": "db046371ad6f2ac1464a36bf208189fd2b6dcfbe93b48b9b994db931f66411fa",
+    "models": "9858c9108915f3e69a98ea82a0a67679fa1cdfc9412007bf5caec10ecc0946e7",
     "pathways": "35a06b9bdbde8accc95b880bd8a8c0e80e9ff68cbca594cd32265183e4563e19",
     "programCatalog": "85ee4459fcf96c73e6ac8f900e9aa0dba8e80b89150b8d9811fdf12577d38d9a",
-    "providerCoverage": "547e16ae01c26091ada6f819dd36744bc665d70d375eff178352fab9e9b60cc7",
+    "providerCoverage": "8bf49f25a0a37d501713b8bbd603d447074e7f6f34a699e088286174a70696c5",
     "providerDiscovery": "3071f4db1055a48686b22f38dc16872f870026bb93941c5f8486214298eda90c",
-    "quality": "28ec7e746ca4fb618752a4180d322b1962d99373ee5c677f4ae7b7c90ee10a10",
-    "registry": "63a27fca1d9c4e7ce6aaadee1efd0497bce5f8be9c15fb96a7f787ba04861094",
+    "quality": "ce0feb36a6e45039a7a057506c75880205ae46a467572a1e0cde999c5a8b4108",
+    "registry": "80d05b7b44724e9c52242d8577db219b2893a92b7742e35d5615cdf69a5f4df3",
     "schoolInsights": "1b4e21c44351385bdde9fdc006f6b17124190cf3387370a06a62a49c56f62ae3",
     "tesuExamReview": "5d9b52d81bbe4375dc9d1ad7acd2e8d1c00bf62e59b79bd4a303cbaf2505fb0e",
     "umpiPrimaryReview": "c2345e5b07e6db37f4876b2c17180e9a220aff6676f31b5dbebc99c2baaf184c"
   },
-  "academicRegistryRevision": "academic-v1:bf915c5da9f80003c959ba9c317f4504ade74bbf27eba2b1bdf2257e278966ce",
+  "academicRegistryRevision": "academic-v1:19aa26f9cda1ce5572b198928aeab099bab6da32004d987abeabcc4df68aa259",
   "scope": "Cross-school research prioritization from the existing directory, exact model registry, recorded publication checks and sourced policy channels. This static backlog does not publish a degree map, grant student credit, establish popularity or start a research job.",
   "summary": {
     "schools": 31,
-    "programs": 1857,
+    "programs": 1858,
     "directoryPrograms": 1634,
-    "modelPrograms": 251,
-    "availableTemplates": 244,
-    "publicationReady": 108,
+    "modelPrograms": 252,
+    "availableTemplates": 245,
+    "publicationReady": 109,
     "unmappedPrograms": 1592,
     "inventoryCandidates": 95,
     "priorityInventoryDegreeCandidates": 10,
@@ -107,7 +107,7 @@
       "reason": "The exact model passed the existing publication checks. Continue source monitoring without calling all other programs at its school verified.",
       "order": 7,
       "schoolCount": 2,
-      "programCount": 109,
+      "programCount": 110,
       "inventoryCandidateCount": 0
     },
     {
@@ -4649,6 +4649,7 @@
         "umgc-bachelor-of-arts-in-communication-studies",
         "umgc-bachelor-of-arts-in-history",
         "umgc-bachelor-of-science-in-accounting",
+        "umgc-bachelor-of-science-in-artificial-intelligence-ai-applications",
         "umgc-bachelor-of-science-in-business-administration-and-management",
         "umgc-bachelor-of-science-in-computer-information-systems",
         "umgc-bachelor-of-science-in-computer-science",
@@ -4667,10 +4668,10 @@
       ],
       "coverage": {
         "directoryPrograms": 0,
-        "programCount": 19,
-        "models": 19,
-        "availableTemplates": 19,
-        "publicationReady": 2,
+        "programCount": 20,
+        "models": 20,
+        "availableTemplates": 20,
+        "publicationReady": 3,
         "unmappedPrograms": 0,
         "needsResearchPrograms": 17
       },
@@ -101666,6 +101667,98 @@
       "limitsAreNotCoursePlacements": true
     },
     {
+      "id": "umgc-bachelor-of-science-in-artificial-intelligence-ai-applications",
+      "parentId": null,
+      "schoolId": "university-of-maryland-global-campus",
+      "title": "Bachelor of Science in Artificial Intelligence — AI Applications",
+      "level": "bachelor",
+      "catalog": "2026-2027",
+      "modalities": [
+        "online"
+      ],
+      "sourceStatus": "existing-degree-model",
+      "coverageStatus": "publication-ready",
+      "groupId": "maintain-publication-ready",
+      "modelId": "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications",
+      "availableTemplate": true,
+      "publicationReady": true,
+      "publicationReasonCodes": [],
+      "programPolicy": {
+        "scope": "Exact degree model only; not a school-wide acceptance claim.",
+        "degreeQuantity": 120,
+        "unit": "semester",
+        "totalTransferMaximum": 90,
+        "alternativeCreditMaximum": 90,
+        "totalLimitSourceUrls": [
+          "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=26,30,35&columns=2"
+        ],
+        "alternativeLimitSourceUrls": [
+          "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=20&columns=2",
+          "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=26,30,35&columns=2"
+        ]
+      },
+      "evidenceUrls": [
+        "https://cdn2.sophia.org/spcc_courses/283/syllabus_pdf/5845534b35f4ff8e1b521c0dbee6143d.pdf",
+        "https://cdn2.sophia.org/spcc_courses/347/syllabus_pdf/4d60798f81f5bbbfd5d9f3eea0205ac9.pdf",
+        "https://umgc.sophia.org/",
+        "https://wgucollegeofbusiness.sophia.org/",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2C+LLC&cid=00952ba0-0a23-f111-8341-000d3a3063b4&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2c+LLC&cid=00952ba0-0a23-f111-8341-000d3a3063b4&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2c+LLC&cid=3119d6f6-ae5a-f111-bec7-000d3a306e31&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2c+LLC&cid=536e3c95-e3df-ef11-8ee9-6045bd06f314&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2c+LLC&cid=800a3e02-6d24-f011-8c4d-6045bd0a807d&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2c+LLC&cid=90281669-d25b-ee11-be6f-00224805fa3a&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2c+LLC&cid=fb3a799a-b00b-ef11-9f89-6045bd089f77&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2c+LLC&cid=fe0a3e02-6d24-f011-8c4d-6045bd0a807d&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=056c284e-d197-f011-b4cb-00224809e1ff&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=2641285d-8c27-f011-8c4e-002248094d08&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=2746a087-bf1b-f111-8341-000d3a3063b4&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=297de31f-8f27-f011-8c4e-002248094d08&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=6a86be4a-e9c6-f011-bbd3-000d3a5c3877&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=6f34174a-096f-f111-ab0d-000d3a306e31&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=71420f94-36ba-ee11-a569-00224805f697&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=7a5c9483-f097-f011-b4cc-6045bd0a807d&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=870d5cb1-eb66-ef11-bfe3-6045bd0685c2&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=8db20d53-d197-f011-b4cc-6045bd0a9dd8&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=8eb803bf-5cfe-ee11-a1fe-0022480b35fb&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=a3d8dc50-e9c6-f011-bbd3-000d3a5c3877&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=a3ff03d6-7b42-f111-88b5-000d3a3063b4&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=ac22ed65-12f3-f011-8406-6045bd02b4cc&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=ac35f3dd-14f3-f011-8406-6045bd02b4cc&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=b5331fb0-f4a6-f111-b8de-002248082a42&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=c0fe64b4-15f3-f011-8406-6045bd02b4cc&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=d4c18e0f-c087-ee11-8179-00224805fa3a&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=deff03d6-7b42-f111-88b5-000d3a3063b4&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=ee45a087-bf1b-f111-8341-000d3a3063b4&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=f0ed51e9-8e27-f011-8c4e-002248094d08&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.sophia.org/online-courses/business/operations-management/",
+        "https://www.sophia.org/online-courses/business/principles-of-finance/",
+        "https://www.umgc.edu/administration/policies-and-reporting/policies/academic-affairs/undergraduate-transfer-credit-evaluation-and-appeal-process",
+        "https://www.umgc.edu/bin/umgc/scheduleClasses?filter=%28%28semesterName+eq+%272027+Spring%27%29+and+%28course+eq+%27ARIN495%27%29+and+%28classFormatName+eq+%27Online+via+the+Web%27%29+and+%28campusName+eq+%27UMGC+Adelphi%27%29+and+%28statusName+ne+%27Cancelled+Section%27%29%29",
+        "https://www.umgc.edu/business-partners/global-workforce-solutions/study",
+        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192,197-199,202,205-206,208,211,213,216-218,222,224-226,232,243,252,255-256,258,261-262,267-268,272&columns=2",
+        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=20&columns=2",
+        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=26,30,35&columns=2",
+        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=34,35&columns=2",
+        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=34-36,42-44,198-199&columns=2",
+        "https://www.umgc.edu/current-students/course-registration/academic-calendar/undergraduate",
+        "https://www.umgc.edu/experience/learning/online",
+        "https://www.umgc.edu/online-degrees/bachelors/artificial-intelligence-ai",
+        "https://www.umgc.edu/online-degrees/bachelors/artificial-intelligence-ai/sequence",
+        "https://www.umgc.edu/online-degrees/bachelors/requirements",
+        "https://www.umgc.edu/transfers-and-credits/fast-paths-to-credit",
+        "https://www.umgc.edu/tuition-financial-assistance/tuition"
+      ],
+      "nextActions": [
+        {
+          "id": "monitor-sources",
+          "label": "Maintain the reviewed source versions and rerun academic validation after changes.",
+          "kind": "monitor-sources"
+        }
+      ],
+      "limitsAreNotCoursePlacements": true
+    },
+    {
       "id": "umgc-bachelor-of-science-in-business-administration-and-management",
       "parentId": null,
       "schoolId": "university-of-maryland-global-campus",
@@ -125305,8 +125398,8 @@
   },
   "providerCoverage": {
     "schemaRevision": "provider-coverage-v1",
-    "revision": "provider-coverage-v1:e948fe03f43146bcd931e2e5343779c1219db98e982a8a81a74ad67af4df7c53",
-    "registryRevision": "academic-v1:bf915c5da9f80003c959ba9c317f4504ade74bbf27eba2b1bdf2257e278966ce",
+    "revision": "provider-coverage-v1:cd16529fc69708ca5c4af4a9b434251d223efdbb98a92196c54cc6f9d159eb08",
+    "registryRevision": "academic-v1:19aa26f9cda1ce5572b198928aeab099bab6da32004d987abeabcc4df68aa259",
     "asOf": "2026-12-07",
     "privateStudentRecordsIncluded": false,
     "runtimeAiCalls": 0,
@@ -125329,8 +125422,8 @@
       "providersWithReceivingClaims": 14,
       "providersWithInstitutionSourceBoundAwards": 6,
       "providersUsedInReadyBaselines": 11,
-      "indexedIdentities": 650,
-      "publicationReadyPlans": 108
+      "indexedIdentities": 655,
+      "publicationReadyPlans": 109
     },
     "providers": [
       {
@@ -126289,26 +126382,26 @@
         "kind": "alternative-provider",
         "stage": "used-in-ready-baseline",
         "indexedIdentities": 165,
-        "sourceReviewedMappedIdentities": 78,
+        "sourceReviewedMappedIdentities": 81,
         "receivingClaims": {
           "institutionSourceBound": 523,
-          "providerPublished": 581,
+          "providerPublished": 588,
           "unresolved": 464,
-          "total": 1568
+          "total": 1575
         },
         "placements": {
           "institutionSourceBound": 2297,
-          "providerPublished": 2954,
+          "providerPublished": 2961,
           "unresolved": 4869,
-          "total": 10120
+          "total": 10127
         },
-        "modelsWithOptions": 203,
-        "modelsEnabledByDefault": 158,
-        "publicationReadyAlternativeModels": 74,
-        "publicationReadyBaselineModels": 66,
+        "modelsWithOptions": 204,
+        "modelsEnabledByDefault": 159,
+        "publicationReadyAlternativeModels": 75,
+        "publicationReadyBaselineModels": 67,
         "assessment": {
-          "knownIndexedIdentities": 93,
-          "unknownIndexedIdentities": 72
+          "knownIndexedIdentities": 94,
+          "unknownIndexedIdentities": 71
         },
         "pricing": {
           "currentSourceBoundProviderRates": 1,
@@ -126365,26 +126458,26 @@
         "directoryStatus": "not-stated",
         "kind": "alternative-provider",
         "stage": "used-in-ready-baseline",
-        "indexedIdentities": 177,
-        "sourceReviewedMappedIdentities": 101,
+        "indexedIdentities": 182,
+        "sourceReviewedMappedIdentities": 110,
         "receivingClaims": {
           "institutionSourceBound": 461,
           "providerPublished": 6,
-          "unresolved": 427,
-          "total": 894
+          "unresolved": 448,
+          "total": 915
         },
         "placements": {
           "institutionSourceBound": 1059,
           "providerPublished": 79,
-          "unresolved": 5911,
-          "total": 7049
+          "unresolved": 5932,
+          "total": 7070
         },
-        "modelsWithOptions": 83,
-        "modelsEnabledByDefault": 41,
-        "publicationReadyAlternativeModels": 65,
-        "publicationReadyBaselineModels": 58,
+        "modelsWithOptions": 84,
+        "modelsEnabledByDefault": 42,
+        "publicationReadyAlternativeModels": 66,
+        "publicationReadyBaselineModels": 59,
         "assessment": {
-          "knownIndexedIdentities": 163,
+          "knownIndexedIdentities": 168,
           "unknownIndexedIdentities": 14
         },
         "pricing": {
@@ -126853,12 +126946,12 @@
     ],
     "inputFingerprints": {
       "directory": "68161b402b30ad976be3d1b4123e1a892757d9cf8d2b63ca40ac95fae0451f09",
-      "courseCatalogs": "5f3b31630b6ad86fb448376e356f16fa31bea9477965a1746786e2549bdf6cd7",
-      "models": "917436edff8ecc8d3dca174c0e72fb1bc61f5e0016246677d94c2c8fe7aa0cd0",
-      "publication": "dfd603c4b212e5833f29e6324bfd0eac570468b21cf5483d636574015b293ff8",
-      "baselines": "537a537cedefedfc8ce5668678cbd91cd31e7ba546e045d5671cefc8769c288c",
-      "rates": "285a4ca9ed0901761f17f112c813e8cc027a621c28889342af9a8106ce6c103e",
-      "assessment": "e373f1599b71c7af7f397308ca7657192c8df7f4275b1dbf9e036209ceb9095b"
+      "courseCatalogs": "f1a6fa7c45fb5dae88158e52a3d61c88f34b9fcdbafbd92f57b9cc0687b3ae29",
+      "models": "c56e5092fc85763d250a350428474b3b6b3ebd709c0c1576972efd271ff401e9",
+      "publication": "b68905a4654680f43d5065e57ab0f831127f8bc11e0a31b6a1e622ec76c227db",
+      "baselines": "5fbb00914501f41503b48939ef2bd1785d195c20a8897b0496f2fa9916548cb8",
+      "rates": "69182c72f3e2204905f2e15af4e642ab22958f75ec3760d1994b49d90253223f",
+      "assessment": "eab90df6cef7ac065c42c2032d207fc208d18683c08e00f422a79a5b48992303"
     }
   }
 }

@@ -7,11 +7,13 @@ test('expanded current Study identities retain the documented College Saver and 
  for(const id of unchangedPolicyIds){const source=packet.sources.find(source=>source.id===id);assert(source,id);assert.equal(source.checkedOn,'2026-11-24','Adding current course bindings does not refresh unchanged policy evidence.');}
  const dec6StudyCodes=['SDCM-0037','SDCM-0075','SDCM-0188','SDCM-0203','SDCM-0204','SDCM-0205'];
  const dec6SophiaCodes=['SOPH-0008','SOPH-0094'];
- const dec7StudyCodes=['SDCM-0010','SDCM-0020','SDCM-0021','SDCM-0027','SDCM-0237'];
+ const dec7StudyCodes=['SDCM-0010','SDCM-0020','SDCM-0021','SDCM-0027','SDCM-0077','SDCM-0214','SDCM-0237'];
+ const dec7SophiaCodes=['SOPH-0060'];
  const newCourseSources=[['sophia-soph-0062-assessments-2026-11-25','Sophia','SOPH-0062','2026-11-25'],['study-sdcm-0210-assessments-2026-11-25','Study.com','SDCM-0210','2026-11-25'],['study-sdcm-0218-assessments-2026-11-25','Study.com','SDCM-0218','2026-11-25'],
   ...dec6StudyCodes.map(code=>['study-'+code.toLowerCase()+'-assessments-2026-12-06','Study.com',code,'2026-12-06']),
   ...dec6SophiaCodes.map(code=>['sophia-'+code.toLowerCase()+'-assessments-2026-12-06','Sophia',code,'2026-12-06']),
-  ...dec7StudyCodes.map(code=>['study-'+code.toLowerCase()+'-assessments-2026-12-07','Study.com',code,'2026-12-07'])];
+  ...dec7StudyCodes.map(code=>['study-'+code.toLowerCase()+'-assessments-2026-12-07','Study.com',code,'2026-12-07']),
+  ...dec7SophiaCodes.map(code=>['sophia-'+code.toLowerCase()+'-assessments-2026-12-07','Sophia',code,'2026-12-07'])];
  for(const [id,provider,code,checkedOn] of newCourseSources){const source=packet.sources.find(source=>source.id===id);assert(source,id);assert.equal(source.checkedOn,checkedOn,id+' retains its independently reviewed course-evidence date');assert.equal(source.provider,provider);assert(source.courseCodes.includes(code));}
  assert.equal(Assessment.describe(null,{provider:'Study.com',code:'SDCM-0037'}).status,'unknown','December6 Geography evidence cannot become a November25 assessment claim');
  assert.deepEqual(packet.sources.filter(source=>source.id.startsWith('study-')).map(source=>source.id).sort(),[...unchangedPolicyIds,...newCourseSources.filter(([id])=>id.startsWith('study-')).map(([id])=>id)].sort(),'Every Study source has an explicit reviewed date expectation.');

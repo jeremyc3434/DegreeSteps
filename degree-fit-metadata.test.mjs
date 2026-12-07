@@ -13,6 +13,7 @@ const registry=read('dist/data/curriculum-registry.json'),publication=read('dist
 const rates=read('dist/data/plan-estimate-rates.json'),reviews=read('content/discovery/program-fit-reviews.json'),baselines=read('dist/data/baseline-index.json');
 const scheduledCohorts=['dec06-reviewed-growth','dec07-sport-management','dec07-csu-associates'];
 const growth=new Set(scheduledCohorts.flatMap(name=>read('test-support/fixtures/degree-expansion/'+name+'.json').programs.map(program=>program.modelId)));
+growth.add('curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications');
 const catalog=Catalog.attachRegistry(Catalog.merge(read('dist/data/pathways.json'),read('dist/data/program-catalog.json')),registry);
 const edition=value=>String(value||'').replace(/[–—]/g,'-').trim();
 const packs=new Map(),fixtures=new Map();
