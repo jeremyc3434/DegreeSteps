@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checkedOn": "2026-12-06",
+  "checkedOn": "2026-12-07",
   "items": [
     {
       "id": "seed-uiu-business-campus-120",
@@ -2882,6 +2882,359 @@
             "value": 15,
             "status": "published",
             "sourceUrl": "https://catalog.apu.edu/policies-procedures/undergraduate/graduation-requirements-commencement/"
+          }
+        },
+        "choices": []
+      }
+    },
+    {
+      "id": "seed-apus-artificial-intelligence-bs-online",
+      "revision": 1,
+      "origin": "degreesteps-research",
+      "author": {
+        "alias": "DegreeSteps Research",
+        "kind": "degreesteps-research"
+      },
+      "schoolId": "apus",
+      "schoolName": "American Public University",
+      "programName": "Bachelor of Science in Artificial Intelligence",
+      "modality": "online",
+      "catalogYear": "2026–2027",
+      "creditSystem": "semester",
+      "totalCredits": 120,
+      "outlinedCredits": 120,
+      "unallocatedCredits": 0,
+      "requirementCount": 29,
+      "choiceCount": 0,
+      "openChoiceCount": 29,
+      "reviewStatus": "community",
+      "snapshot": {
+        "kind": "degree-plan-starter",
+        "version": 1,
+        "schoolId": "apus",
+        "schoolName": "American Public University",
+        "programName": "Bachelor of Science in Artificial Intelligence",
+        "programId": "curriculum-apus-bachelor-of-science-in-artificial-intelligence",
+        "catalogYear": "2026–2027",
+        "modality": "online",
+        "level": "bachelor",
+        "creditSystem": "semester",
+        "totalCredits": 120,
+        "sourceUrl": "https://catalog.apus.edu/apu/academic-programs/bachelors/bachelor-of-science-in-artificial-intelligence/",
+        "details": "Use this 120-credit outline to plan APU’s online AI bachelor’s. It covers 30 credits of general education, 57 in the AI major, 30 open electives, and the 3-credit capstone. Leave room in your electives for prerequisites and ask APU to confirm how any transfer credit applies before registering. Check course dates in sequence as later sections are posted.",
+        "requirements": [
+          {
+            "id": "arts-humanities",
+            "title": "Arts and humanities",
+            "credits": 6,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.apus.edu/apu/academic-programs/bachelors/bachelor-of-science-in-artificial-intelligence/",
+            "details": "Select two courses from APU’s catalog list. Literature courses require ENGL 101 or ENGL 110 first."
+          },
+          {
+            "id": "civics-social-sciences",
+            "title": "Civics, political and social sciences",
+            "credits": 6,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.apus.edu/apu/academic-programs/bachelors/bachelor-of-science-in-artificial-intelligence/",
+            "details": "Select two courses from APU’s catalog list."
+          },
+          {
+            "id": "comm120",
+            "code": "COMM120",
+            "title": "Information and Digital Literacy",
+            "credits": 3,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.apus.edu/apu/academic-programs/bachelors/bachelor-of-science-in-artificial-intelligence/"
+          },
+          {
+            "id": "engl110",
+            "code": "ENGL110",
+            "title": "Making Writing Relevant",
+            "credits": 3,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.apus.edu/apu/academic-programs/bachelors/bachelor-of-science-in-artificial-intelligence/"
+          },
+          {
+            "id": "communication-choice",
+            "title": "Communication course choice",
+            "credits": 3,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.apus.edu/apu/academic-programs/bachelors/bachelor-of-science-in-artificial-intelligence/",
+            "details": "Select one approved communication course in addition to COMM 120 and ENGL 110."
+          },
+          {
+            "id": "history",
+            "title": "History",
+            "credits": 3,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.apus.edu/apu/academic-programs/bachelors/bachelor-of-science-in-artificial-intelligence/",
+            "details": "Select one history course from APU’s catalog list."
+          },
+          {
+            "id": "math-applied-reasoning",
+            "title": "Mathematics and applied reasoning",
+            "credits": 3,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.apus.edu/apu/academic-programs/bachelors/bachelor-of-science-in-artificial-intelligence/",
+            "details": "Select one listed course. Check the math prerequisites for CSCI 140 and MATH 302 before choosing."
+          },
+          {
+            "id": "natural-sciences",
+            "title": "Natural sciences",
+            "credits": 3,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.apus.edu/apu/academic-programs/bachelors/bachelor-of-science-in-artificial-intelligence/",
+            "details": "Select one natural science course from APU’s catalog list."
+          },
+          {
+            "id": "arin100",
+            "code": "ARIN100",
+            "title": "Fundamentals of Artificial Intelligence",
+            "credits": 3,
+            "section": "AI major",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.apus.edu/apu/academic-programs/bachelors/bachelor-of-science-in-artificial-intelligence/"
+          },
+          {
+            "id": "arin102",
+            "code": "ARIN102",
+            "title": "Prompt Engineering",
+            "credits": 3,
+            "section": "AI major",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.apus.edu/apu/academic-programs/bachelors/bachelor-of-science-in-artificial-intelligence/"
+          },
+          {
+            "id": "arin210",
+            "code": "ARIN210",
+            "title": "Machine Learning in Business",
+            "credits": 3,
+            "section": "AI major",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.apus.edu/apu/academic-programs/bachelors/bachelor-of-science-in-artificial-intelligence/"
+          },
+          {
+            "id": "arin211",
+            "code": "ARIN211",
+            "title": "User Experience Design",
+            "credits": 3,
+            "section": "AI major",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.apus.edu/apu/academic-programs/bachelors/bachelor-of-science-in-artificial-intelligence/"
+          },
+          {
+            "id": "dats200",
+            "code": "DATS200",
+            "title": "Functional Methods and Coding",
+            "credits": 3,
+            "section": "AI major",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://www.apu.apus.edu/course-schedule/details/?c=DATS200",
+            "details": "Complete MATH 302 and MATH 220 before this course. MATH 220 can come from the open elective block."
+          },
+          {
+            "id": "dats281",
+            "code": "DATS281",
+            "title": "Introduction to Python I",
+            "credits": 3,
+            "section": "AI major",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.apus.edu/apu/academic-programs/bachelors/bachelor-of-science-in-artificial-intelligence/"
+          },
+          {
+            "id": "arin202",
+            "code": "ARIN202",
+            "title": "AI Software Foundations",
+            "credits": 3,
+            "section": "AI major",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.apus.edu/apu/academic-programs/bachelors/bachelor-of-science-in-artificial-intelligence/"
+          },
+          {
+            "id": "arin220",
+            "code": "ARIN220",
+            "title": "Artificial Intelligence and Software Development",
+            "credits": 3,
+            "section": "AI major",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.apus.edu/apu/academic-programs/bachelors/bachelor-of-science-in-artificial-intelligence/"
+          },
+          {
+            "id": "math302",
+            "code": "MATH302",
+            "title": "Statistics",
+            "credits": 3,
+            "section": "AI major",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://www.apu.apus.edu/course-schedule/details/?c=MATH302",
+            "details": "APU lists MATH 110, MATH 111, MATH 120 or MATH 225 as a prerequisite. Plan the math sequence before DATS 200."
+          },
+          {
+            "id": "csci345",
+            "code": "CSCI345",
+            "title": "Algorithms and Data Structures II",
+            "credits": 3,
+            "section": "AI major",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://www.apu.apus.edu/course-schedule/details/?c=CSCI345",
+            "details": "Complete CSCI 240 first. Plan introductory programming early and confirm when each section is offered."
+          },
+          {
+            "id": "csci360",
+            "code": "CSCI360",
+            "title": "Introduction to Database Systems",
+            "credits": 3,
+            "section": "AI major",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.apus.edu/apu/academic-programs/bachelors/bachelor-of-science-in-artificial-intelligence/"
+          },
+          {
+            "id": "dats211",
+            "code": "DATS211",
+            "title": "Introduction to Data Science",
+            "credits": 3,
+            "section": "AI major",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://www.apu.apus.edu/course-schedule/details/?c=DATS211",
+            "details": "Complete DATS 201 first. DATS 201 itself follows DATS 200, MATH 302 and MATH 220."
+          },
+          {
+            "id": "dats381",
+            "code": "DATS381",
+            "title": "Behind the Data, Our values and beliefs",
+            "credits": 3,
+            "section": "AI major",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.apus.edu/apu/academic-programs/bachelors/bachelor-of-science-in-artificial-intelligence/"
+          },
+          {
+            "id": "arin305",
+            "code": "ARIN305",
+            "title": "Artificial Intelligence Models & Data Resources",
+            "credits": 3,
+            "section": "AI major",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://www.apu.apus.edu/course-schedule/details/?c=ARIN305",
+            "details": "Complete ARIN 102 and CSCI 360 first."
+          },
+          {
+            "id": "arin350",
+            "code": "ARIN350",
+            "title": "Artificial Intelligence Applications",
+            "credits": 3,
+            "section": "AI major",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.apus.edu/apu/academic-programs/bachelors/bachelor-of-science-in-artificial-intelligence/"
+          },
+          {
+            "id": "csci381",
+            "code": "CSCI381",
+            "title": "Machine Learning",
+            "credits": 3,
+            "section": "AI major",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.apus.edu/apu/academic-programs/bachelors/bachelor-of-science-in-artificial-intelligence/"
+          },
+          {
+            "id": "arin360",
+            "code": "ARIN360",
+            "title": "Collaborative Tools",
+            "credits": 3,
+            "section": "AI major",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.apus.edu/apu/academic-programs/bachelors/bachelor-of-science-in-artificial-intelligence/"
+          },
+          {
+            "id": "arin450",
+            "code": "ARIN450",
+            "title": "Artificial Intelligence Advance Topics",
+            "credits": 3,
+            "section": "AI major",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.apus.edu/apu/academic-programs/bachelors/bachelor-of-science-in-artificial-intelligence/"
+          },
+          {
+            "id": "arin410",
+            "code": "ARIN410",
+            "title": "Artificial Intelligence Impacts, Risks & Ethics",
+            "credits": 3,
+            "section": "AI major",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.apus.edu/apu/academic-programs/bachelors/bachelor-of-science-in-artificial-intelligence/"
+          },
+          {
+            "id": "open-electives",
+            "title": "Open electives",
+            "credits": 30,
+            "section": "Open electives",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://catalog.apus.edu/apu/academic-programs/bachelors/bachelor-of-science-in-artificial-intelligence/",
+            "details": "Use courses that have not counted elsewhere. Reserve room for prerequisites your APU evaluation still requires, such as CSCI 140 or CSCI 150, then CSCI 240, and MATH 220 and DATS 201. Ask APU to confirm prerequisite clearance before filling the block with other courses."
+          },
+          {
+            "id": "arin499",
+            "code": "ARIN499",
+            "title": "Artificial Intelligence Capstone",
+            "credits": 3,
+            "section": "Final requirement",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://www.apu.apus.edu/course-schedule/details/?c=ARIN499",
+            "details": "Schedule the capstone as the final course at APU."
+          }
+        ],
+        "policies": {
+          "externalMaxCredits": {
+            "value": 90,
+            "status": "published",
+            "sourceUrl": "https://www.apu.apus.edu/transfer-credit/undergraduate/transfer-credit-guidelines/"
+          },
+          "alternativeMaxCredits": {
+            "value": 60,
+            "status": "published",
+            "sourceUrl": "https://www.apu.apus.edu/transfer-credit/undergraduate/transfer-credit-guidelines/"
+          },
+          "institutionMinCredits": {
+            "value": 30,
+            "status": "published",
+            "sourceUrl": "https://www.apu.apus.edu/transfer-credit/undergraduate/transfer-credit-guidelines/"
           }
         },
         "choices": []

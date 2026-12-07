@@ -64,7 +64,7 @@ export function projectOutline(document,{program,school,sources}){
   const urls=fact.sourceIds.map(reference);
   policies[field]={value:fact.value,status:'published',sourceUrl:urls[0]};
  }
- const snapshot=Starter.normalize({kind:Starter.kind,version:Starter.version,schoolId:school.id,schoolName:school.name,programId:program.modelId,programName:program.title,catalogYear:program.catalog,modality:document.modality,level:program.level,creditSystem,totalCredits:program.totalCredits,sourceUrl:reference(document.sourceId),details:document.details,requirements,policies,choices:[]});
+ const snapshot=Starter.normalize({kind:Starter.kind,version:Starter.version,schoolId:school.id,schoolName:program.modelFields?.school||school.name,programId:program.modelId,programName:program.title,catalogYear:program.catalog,modality:document.modality,level:program.level,creditSystem,totalCredits:program.totalCredits,sourceUrl:reference(document.sourceId),details:document.details,requirements,policies,choices:[]});
  assert(same(sum(snapshot.requirements),snapshot.totalCredits));
  return{id:document.id,snapshot,reviewedOn:document.review.checkedOn};
 }

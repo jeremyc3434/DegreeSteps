@@ -8,7 +8,7 @@
  const displayNumber=value=>new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(value);
  function subjectsFor(item){
   const value=norm(item.programName),subjects=[];
-  for(const[key,pattern]of [['business',/business|management|administration|marketing|leadership|entrepreneur|supply chain/],['accounting-finance',/accounting|finance|financial/],['technology',/computer|software|technology|cyber|data |network|engineering/],['health',/health|nursing|medical/],['psychology',/psychology|human services|counsel/],['criminal-justice',/criminal|justice|legal|\blaw\b/],['education',/education|teaching/],['humanities',/communication|english|history|liberal|humanities/],['faith',/religion|theolog|ministr|biblical/]])if(pattern.test(value))subjects.push(key);
+  for(const[key,pattern]of [['business',/business|management|administration|marketing|leadership|entrepreneur|supply chain/],['accounting-finance',/accounting|finance|financial/],['technology',/artificial intelligence|computer|software|technology|cyber|data |network|engineering/],['health',/health|nursing|medical/],['psychology',/psychology|human services|counsel/],['criminal-justice',/criminal|justice|legal|\blaw\b/],['education',/education|teaching/],['humanities',/communication|english|history|liberal|humanities/],['faith',/religion|theolog|ministr|biblical/]])if(pattern.test(value))subjects.push(key);
   return subjects;
  }
  function variantSummaries(value,base){
