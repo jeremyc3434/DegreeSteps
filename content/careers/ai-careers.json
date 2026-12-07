@@ -1,0 +1,227 @@
+{
+  "title": "What can you do with an artificial intelligence degree?",
+  "seoTitle": "AI Degree Jobs, Salaries and Career Paths",
+  "description": "Compare AI career paths, U.S. pay and job outlook, degree options, and ways to enter machine learning, AI operations, evaluation, and applied AI.",
+  "lede": "AI work includes building models, integrating them into software, testing results, and keeping systems reliable after launch. Choose the part of that work you want to do. It will help you decide whether to study AI, computer science, data science, or a subject where you want to apply these tools.",
+  "outlookIntro": "The figures below are May 2025 U.S. median wages and 2025–35 projections for broader BLS occupations. Employer titles such as AI engineer, machine learning engineer, and AI evaluator can span several occupations. The table gives context for related work across industries and experience levels. Compare local job postings for pay in a specific AI role.",
+  "jobs": [
+    {
+      "title": "Software developers",
+      "pay": 135980,
+      "growth": 10.2,
+      "openings": 95300,
+      "entry": "Bachelor’s degree is typical. Backend development, testing, and deployment are useful foundations for applied AI engineering.",
+      "soc": "15-1252"
+    },
+    {
+      "title": "Data scientists",
+      "pay": 120230,
+      "growth": 34.6,
+      "openings": 24800,
+      "entry": "Bachelor’s degree is typical. Some employers prefer graduate education. Look for statistics, programming, and model evaluation.",
+      "soc": "15-2051"
+    },
+    {
+      "title": "Software quality assurance analysts and testers",
+      "pay": 104300,
+      "growth": 5.7,
+      "openings": 10700,
+      "entry": "Bachelor’s degree is typical. Practice reproducing failures, writing test cases, and explaining when human review is needed.",
+      "soc": "15-1253"
+    },
+    {
+      "title": "Computer systems analysts",
+      "pay": 105850,
+      "growth": 7.9,
+      "openings": 32900,
+      "entry": "Bachelor’s degree is typical. Study how to document workflows and translate business needs into system requirements.",
+      "soc": "15-1211"
+    },
+    {
+      "title": "Operations research analysts",
+      "pay": 88940,
+      "growth": 11.9,
+      "openings": 7500,
+      "entry": "Bachelor’s degree is typical. Applied statistics and optimization support work on scheduling, inventory, and resource allocation.",
+      "soc": "15-2031"
+    },
+    {
+      "title": "Database architects",
+      "pay": 139500,
+      "growth": 9.4,
+      "openings": 3900,
+      "entry": "Bachelor’s degree and related experience are typical. Build experience with reliable data pipelines and database design.",
+      "soc": "15-1243"
+    },
+    {
+      "title": "Computer and information research scientists",
+      "pay": 140300,
+      "growth": 21.8,
+      "openings": 2900,
+      "entry": "Master’s degree is typical. Research-intensive work can require a doctorate. Build a foundation in algorithms, math, and experimental design.",
+      "soc": "15-1221"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Find the part of AI you want to work on",
+      "paragraphs": [
+        "Read the responsibilities before choosing a job title to pursue. The same AI engineer title can describe someone training models at one employer and someone building features around existing models at another.",
+        "The BLS AI exposure categories describe where AI may assist with job tasks. The employment projections are a separate measure. Data science has a higher projected growth rate in the table above. Software development has more projected annual openings."
+      ],
+      "table": {
+        "caption": "Ways to work with AI and what the job can involve",
+        "headers": [
+          "Work you want to do",
+          "Titles to look up",
+          "Skills to look for in a degree"
+        ],
+        "rows": [
+          [
+            "Build an AI feature",
+            "Applied AI engineer, software developer",
+            "APIs, software testing, deployment and how to measure whether a feature helps its users."
+          ],
+          [
+            "Train or improve a model",
+            "Machine learning engineer, data scientist",
+            "Statistics, algorithms, clean data, training and testing on separate datasets."
+          ],
+          [
+            "Run a model in production",
+            "MLOps engineer, data engineer",
+            "Data pipelines, versioning, monitoring and how to roll back a release."
+          ],
+          [
+            "Test whether an AI system is reliable",
+            "AI evaluation specialist, QA analyst",
+            "Representative test cases, error analysis, measurement and when to escalate an answer to a person."
+          ],
+          [
+            "Help an organization adopt AI responsibly",
+            "Systems analyst, AI implementation specialist",
+            "Workflow design, requirements, privacy and documenting who approves use."
+          ]
+        ],
+        "responsive": "stacked"
+      }
+    },
+    {
+      "heading": "Compare AI, computer science, and data science degrees",
+      "paragraphs": [
+        "An AI engineering or AI degree is a practical choice if its curriculum includes programming, algorithms, linear algebra, probability, statistics, and substantial projects. Computer science gives you a broad base for software and systems work and lets you add AI electives. Data science or statistics gives you more depth in experiment design, inference, and communicating uncertainty. For systems or operations work, check for databases, version control, and deployment as well.",
+        "Open a program’s course list and trace a project you would want to build back to the skills and prerequisite courses it requires. Ask how much independent project work students complete and whether instructors review their code and evaluation methods. If you are transferring credits, ask which classes satisfy specific prerequisites and which are recorded as electives."
+      ]
+    },
+    {
+      "heading": "Decide whether online or campus study fits your goals",
+      "paragraphs": [
+        "Online study can work for programming, statistics, and software-focused AI if you can access the tools, get timely feedback, and reserve time for substantial projects. Western Governors University, for example, lists an online BS in AI Engineering with courses in object-oriented Python, applied probability and statistics, and engineering linear algebra. Ask about team projects, available computing resources, and career support if you expect to study while working.",
+        "Carnegie Mellon University’s BS in Artificial Intelligence is a campus example of an interdisciplinary undergraduate program. Campus study is worth comparing if regular research meetings, work with physical equipment, or nearby employers matter to you. Northeastern’s Boston computer science BS shows how an AI concentration can fit alongside co-op experience. Ask what undergraduates actually get to use and which placements they can apply for. Online students can compare remote research or mentorship and local internship options."
+      ]
+    },
+    {
+      "heading": "Build one project you can explain end to end",
+      "paragraphs": [
+        "Use a public dataset or data you create. Pick a specific task, such as sorting sample service requests, predicting demand for an event, or helping people find answers in public library policies. Produce a simple baseline before trying a more complex model so you can measure what the model changes."
+      ],
+      "bullets": [
+        "For software engineering, package the model as a small service with clear input and output, automated tests, and a reproducible setup guide.",
+        "For evaluation, write a test set before tuning the model. Report a useful metric, show a few failure cases, and explain how you would route uncertain outputs to a person.",
+        "For MLOps, record the model and data versions, track latency and cost in a small local or cloud deployment, and demonstrate how to restore a previous version.",
+        "For an analyst role, write a one-page decision memo with your baseline, results, limits, and proposed next step. Include how you would measure whether the change helped users."
+      ]
+    },
+    {
+      "heading": "Search for first jobs by the work you can already demonstrate",
+      "paragraphs": [
+        "Look at junior software developer, QA analyst, systems analyst, and data analyst postings alongside titles that mention AI. Save a sample of postings in your location and work format, then list the responsibilities and skills they repeat. Separate roles that train models from roles that integrate tools, design evaluations, or support operations.",
+        "Tailor your résumé to two or three recurring responsibilities. Show what you built, how you measured it, and what you changed after feedback. Ask employers what the team expects a new hire to own in the first few months. Some evaluation work is project-based, so compare the hours, pay arrangement, supervision, and opportunities to develop transferable skills."
+      ]
+    },
+    {
+      "heading": "Plan graduate study around prerequisites and the job you want",
+      "paragraphs": [
+        "A master’s can add depth when your target role calls for advanced machine learning, mathematical modeling, or research methods. Before finishing a bachelor’s, compare the intended graduate program’s prerequisites with your transcript. Programming, data structures and algorithms, discrete math, linear algebra, calculus, and probability are useful subjects to check. Ask whether any missing course must be completed before admission and how the program evaluates transferred credit.",
+        "Southern New Hampshire University’s accelerated online BS-to-MS in computer science lets eligible students take up to 12 graduate credits during their bachelor’s at the undergraduate tuition rate and apply those credits toward its MS. AI Principles and Applications is one of the listed courses. The University of Texas at Austin offers a separate 30-credit online MS in Artificial Intelligence for students applying after undergraduate study. Its classes are asynchronous, with deadlines during the term. Compare each timeline from your current credits, including prerequisites and any overlap permitted by the program. For research roles, also compare thesis or lab opportunities and the type of graduate work your target employers request.",
+        "Northeastern’s Boston PlusOne route to its MS in Artificial Intelligence lets eligible Khoury undergraduates count up to four graduate courses toward both degrees. Ask when you can apply, when shared courses are offered, and how a graduate co-op would affect your schedule."
+      ]
+    },
+    {
+      "heading": "Enter applied AI from a field you already know",
+      "paragraphs": [
+        "A communications, business, education, or other domain degree can support work on AI adoption and evaluation. An operations analyst can compare a tool with the current workflow. A product or implementation specialist can define requirements, document how users are trained, and track recurring problems. A subject-matter reviewer can write an evaluation rubric and judge whether answers are accurate and useful in the field.",
+        "Build evidence in your domain by documenting a small pilot with public or simulated data. Define quality and privacy requirements, track where a person needs to make the decision, and keep a record of observed failures. NIST’s AI Risk Management Framework offers a vocabulary for identifying, measuring, and managing these risks. If you later want to build or maintain production models, add programming, statistics, and systems coursework."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Bureau of Labor Statistics — Occupational projections and worker characteristics",
+      "url": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm"
+    },
+    {
+      "title": "Bureau of Labor Statistics — AI exposure categories",
+      "url": "https://www.bls.gov/emp/publications/ai-exposure-categories.htm"
+    },
+    {
+      "title": "Bureau of Labor Statistics — Computer and information research scientists",
+      "url": "https://www.bls.gov/ooh/computer-and-information-technology/computer-and-information-research-scientists.htm"
+    },
+    {
+      "title": "Bureau of Labor Statistics — Data scientists",
+      "url": "https://www.bls.gov/ooh/math/data-scientists.htm"
+    },
+    {
+      "title": "Western Governors University — Online BS in AI Engineering",
+      "url": "https://www.wgu.edu/online-it-degrees/ai-engineering.html"
+    },
+    {
+      "title": "Carnegie Mellon University — BS in Artificial Intelligence",
+      "url": "https://www.cs.cmu.edu/bs-in-artificial-intelligence/"
+    },
+    {
+      "title": "Northeastern University · Boston Computer Science BS, concentrations and co-op",
+      "url": "https://catalog.northeastern.edu/undergraduate/computer-information-science/computer-science/bscs/"
+    },
+    {
+      "title": "Northeastern University · PlusOne MS in Artificial Intelligence",
+      "url": "https://www.khoury.northeastern.edu/programs/plusone-program-with-ms-in-artificial-intelligence/"
+    },
+    {
+      "title": "UT Austin — Online MS in Artificial Intelligence",
+      "url": "https://cdso.utexas.edu/msai"
+    },
+    {
+      "title": "Southern New Hampshire University — Accelerated online degree programs",
+      "url": "https://www.snhu.edu/online-degrees/accelerated-degree-programs"
+    },
+    {
+      "title": "National Institute of Standards and Technology — AI Risk Management Framework",
+      "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+    }
+  ],
+  "reviewedOn": "2026-12-07",
+  "planLinks": [
+    {
+      "label": "WGU Computer Science B.S.",
+      "href": "/degree-plans/wgu-computer-science/"
+    },
+    {
+      "label": "WGU Software Engineering bachelor’s",
+      "href": "/degree-plans/wgu-software-engineering/"
+    },
+    {
+      "label": "WGU Data Analytics B.S.",
+      "href": "/degree-plans/wgu-data-analytics/"
+    },
+    {
+      "label": "WGU Software Engineering M.S. · AI Engineering",
+      "href": "/degree-plans/wgu-master-of-science-software-engineering-ai-engineering/"
+    },
+    {
+      "label": "WGU Computer Science M.S. · AI and Machine Learning",
+      "href": "/degree-plans/wgu-master-of-science-computer-science-artificial-intelligence-and-machine-learning/"
+    }
+  ]
+}

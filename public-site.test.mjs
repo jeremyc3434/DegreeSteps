@@ -210,7 +210,7 @@ test('the career library links every degree subject and keeps each profession on
   for (const entry of ['/', '/resources/', '/degree-plans/']) {
     assert(pageAt(entry).includes('href="/careers/"'), entry + ' links to the career hub');
   }
-  for (const id of [...new Set([...Object.keys(subjects), 'sports-management'])]) {
+  for (const id of [...new Set([...Object.keys(subjects), 'ai-careers', 'sports-management'])]) {
     const path = '/careers/' + id + '/';
     const html = pageAt(path);
     assert(html && hub.includes('href="' + path + '"'), path + ' is linked and indexable');
@@ -223,6 +223,15 @@ test('the career library links every degree subject and keeps each profession on
   assert(pageAt('/careers/business/').includes('href="/careers/sports-management/"'), 'Business links to the sports management guide');
   assert(pageAt('/careers/sports-management/').includes('href="/careers/business/"'), 'Sports management links to the business guide');
   assert(pageAt('/careers/sports-management/').includes('href="/programs.html?q=Sports+Management"'), 'Sports management links to its reviewed plans');
+  const aiGuide = pageAt('/careers/ai-careers/');
+  assert(pageAt('/careers/technology/').includes('href="/careers/ai-careers/"'), 'Technology links to the AI careers guide');
+  assert(aiGuide.includes('href="/careers/technology/"'), 'AI careers links to the technology guide');
+  assert(aiGuide.includes('href="/programs.html?subject=technology"'), 'AI careers opens the technology plan finder');
+  const {planLinks} = JSON.parse(await readFile(resolve(root,'content/careers/ai-careers.json'),'utf8'));
+  assert(planLinks.length >= 3, 'AI careers provides degree examples');
+  for (const {href} of planLinks) {
+    assert(pageAt(href) && aiGuide.includes('href="' + href + '"'), href + ' is a published plan linked from the AI guide');
+  }
   const files = await readdir(resolve(root,'content/careers/pathways'));
   const professions = files.filter(file => file.endsWith('.json')).map(file => file.slice(0,-5));
   for (const id of ['law','nursing','teaching','architecture','cpa','social-work','mental-health-counseling',
