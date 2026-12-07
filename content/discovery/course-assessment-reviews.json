@@ -930,6 +930,38 @@
       "sha256": "b1afee9733098eca34192526de1b5b75a3aad2fdbb68cf702118b25aa9c131c7",
       "quote": "SOPH-0060",
       "rawBodyCaptured": false
+    },
+    {
+      "id": "sophia-soph-0070-assessments-2026-12-07",
+      "provider": "Sophia",
+      "courseCodes": [
+        "SOPH-0070",
+        "SCIE1031"
+      ],
+      "url": "https://cdn2.sophia.org/spcc_courses/317/syllabus_pdf/f5d434c9da3c6e6c1d5de145a752d720.pdf",
+      "title": "Sophia SCIE1031 / SOPH-0070 Introduction to Chemistry Lab syllabus and assessments",
+      "checkedOn": "2026-12-07",
+      "quote": "15 Activities (formative assessments), and 2 Touchstones (written assignments)",
+      "capture": "content/source-captures/wgu-ai-sophia-2026-12-07/e5e5716b69e5b078.txt",
+      "sha256": "e5e5716b69e5b07832584ec539ac34580f372dd368977e55e259bbc9c5772318",
+      "captureMethod": "origin-pdf-text-extraction",
+      "rawBodyCaptured": false
+    },
+    {
+      "id": "sophia-soph-0104-assessments-2026-12-07",
+      "provider": "Sophia",
+      "courseCodes": [
+        "SOPH-0104",
+        "CS1020"
+      ],
+      "url": "https://cdn2.sophia.org/spcc_courses/394/syllabus_pdf/2f66b462f21599136ea6719fdf26d035.pdf",
+      "title": "Sophia CS1020 / SOPH-0104 Introduction to Cybersecurity syllabus and assessments",
+      "checkedOn": "2026-12-07",
+      "quote": "6 Milestones (summative assessments), and 3 Touchstones (project-based or written assessments)",
+      "capture": "content/source-captures/wgu-ai-sophia-2026-12-07/3b5197a8d8e6f487.txt",
+      "sha256": "3b5197a8d8e6f487eaf477b46cf2a729b2e731c5370e0466db0ae56eacb7883e",
+      "captureMethod": "origin-pdf-text-extraction",
+      "rawBodyCaptured": false
     }
   ],
   "reviews": [
@@ -3691,6 +3723,76 @@
         "separateFinalExam": null
       },
       "reviewMethod": "Read the current Sophia Calculus I assessment requirements, the matching ACE course exhibit, and Sophia’s published assessment and identity policies."
+    },
+    {
+      "id": "sophia-soph-0070-assessments-2026-12-07",
+      "provider": "Sophia",
+      "scope": "course",
+      "courseCodes": [
+        "SOPH-0070"
+      ],
+      "status": "unmonitored",
+      "label": "Virtual lab activities and written reports",
+      "detail": "Introduction to Chemistry Lab uses 15 virtual lab Activities and two written Touchstones, with a 70% overall minimum. The syllabus lists no separate final exam. Sophia assessments are open-book and unproctored. Identity verification may apply.",
+      "sourceIds": [
+        "sophia-soph-0070-assessments-2026-12-07",
+        "sophia-assessments-2026",
+        "sophia-identity-verification"
+      ],
+      "checkedOn": "2026-12-07",
+      "courseIdentity": {
+        "aceId": "SOPH-0070",
+        "providerCourseCode": "SCIE1031",
+        "sourceCredits": 1,
+        "sourceCreditSystem": "semester",
+        "sourceIds": [
+          "sophia-soph-0070-assessments-2026-12-07"
+        ]
+      },
+      "reviewedAssessmentFacts": {
+        "activities": 15,
+        "touchstones": 2,
+        "minimumOverallPercent": 70,
+        "separateFinalExam": false,
+        "requiredLab": true,
+        "labDelivery": "virtual"
+      },
+      "reviewMethod": "Confirm the exact linked chemistry lab syllabus and apply Sophia’s separate provider-wide assessment and identity policies. The stated grading schedule lists activities and written assignments only."
+    },
+    {
+      "id": "sophia-soph-0104-assessments-2026-12-07",
+      "provider": "Sophia",
+      "scope": "course",
+      "courseCodes": [
+        "SOPH-0104"
+      ],
+      "status": "unmonitored",
+      "label": "Milestones and project-based or written work",
+      "detail": "Introduction to Cybersecurity uses Challenges, six Milestones including a Final Milestone, and three Touchstones, with a 70% overall minimum. Sophia assessments are open-book and unproctored. Identity verification may apply.",
+      "sourceIds": [
+        "sophia-soph-0104-assessments-2026-12-07",
+        "sophia-assessments-2026",
+        "sophia-identity-verification"
+      ],
+      "checkedOn": "2026-12-07",
+      "courseIdentity": {
+        "aceId": "SOPH-0104",
+        "providerCourseCode": "CS1020",
+        "sourceCredits": 3,
+        "sourceCreditSystem": "semester",
+        "sourceIds": [
+          "sophia-soph-0104-assessments-2026-12-07"
+        ]
+      },
+      "reviewedAssessmentFacts": {
+        "milestones": 6,
+        "finalMilestone": true,
+        "touchstones": 3,
+        "minimumOverallPercent": 70,
+        "separateFinalExam": null,
+        "requiredLab": null
+      },
+      "reviewMethod": "Confirm the exact linked cybersecurity syllabus and apply Sophia’s separate provider-wide assessment and identity policies. The syllabus summary and current course page disagree on the Challenge count, so no exact Challenge count is recorded."
     }
   ]
 }

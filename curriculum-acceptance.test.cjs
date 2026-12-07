@@ -39,6 +39,7 @@ const reviewedDec06Cohort=require('./test-support/fixtures/degree-expansion/dec0
 const reviewedSportCohort=require('./test-support/fixtures/degree-expansion/dec07-sport-management.json');
 const reviewedCSUAssociates=require('./test-support/fixtures/degree-expansion/dec07-csu-associates.json');
 const reviewedUMGCAI=require('./test-support/fixtures/degree-expansion/dec07-umgc-ai-applications.json');
+const reviewedWGUAI=require('./test-support/fixtures/degree-expansion/dec07-wgu-ai-engineering.json');
 const legacyAPUAssociateIds=[
  'curriculum-apus-associate-of-arts-in-business-administration',
  'curriculum-apus-associate-of-arts-in-criminal-justice',
@@ -94,7 +95,7 @@ test('all active source and standalone curricula load once per file and preserve
   assert.equal(reviewedNov27Cohort.cases.length,14);
   assert.equal(new Set(reviewedNov27Cohort.cases.map(item=>item.modelId)).size,14);
   for(const item of reviewedNov27Cohort.cases)researchedReady.set(item.modelId,{external:item.outside,institutional:item.total-item.outside});
-  const reviewedCohorts=[...reviewedDec06Cohort.programs,...reviewedSportCohort.programs,...reviewedCSUAssociates.programs,...reviewedUMGCAI.programs];
+  const reviewedCohorts=[...reviewedDec06Cohort.programs,...reviewedSportCohort.programs,...reviewedCSUAssociates.programs,...reviewedUMGCAI.programs,...reviewedWGUAI.programs];
   const reviewedCohortsByModel=new Map(reviewedCohorts.map(item=>[item.modelId,item]));
   const publishedBaselines=require('./dist/data/baseline-index.json').baselines;
   for(const item of reviewedCohorts){

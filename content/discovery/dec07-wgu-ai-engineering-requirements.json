@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "sources": [
+    {
+      "id": "wgu-bsaie-current-program-20261207",
+      "kind": "university",
+      "title": "WGU AI Engineering admissions and program information",
+      "url": "https://www.wgu.edu/online-it-degrees/ai-engineering.html",
+      "checkedOn": "2026-12-07",
+      "quote": "Completed college-level coursework in precalculus and computer programming with a grade of B- or better.",
+      "capture": "content/source-captures/wgu-ai-engineering-2026-12-07/a6049ba0f47a77b1.txt",
+      "sha256": "a6049ba0f47a77b12651a37cc7484abb53870f34a9f9dea5bd4115cf6a559486"
+    },
+    {
+      "id": "wgu-bsaie-transfer-guidelines-20261207",
+      "kind": "university",
+      "title": "WGU AI Engineering receiving guide",
+      "url": "https://marketing-api-gateway.wgu.edu/partner/v1/public/transfer-guidelines/programs?programsCode=244",
+      "checkedOn": "2026-12-07",
+      "quote": "One course, equivalent to 3 units, in applied AI engineering.",
+      "capture": "content/source-captures/wgu-ai-engineering-2026-12-07/8e546ed90bb52352.txt",
+      "sha256": "8e546ed90bb52352121addaa8f441352cbddecc9754350ca7a4fc54d0d1e514d"
+    },
+    {
+      "id": "wgu-bsaie-e090-capstone-20261126",
+      "kind": "university",
+      "title": "WGU institutional catalog, E090 capstone",
+      "url": "https://www.wgu.edu/content/dam/wgu-65-assets/western-governors/documents/institutional-catalog/2026/WGU%20Institutional%20Catalog%20-%20November%202026.pdf#pages=333-333&columns=2",
+      "checkedOn": "2026-11-26",
+      "quote": "E090 - Applied AI Engineering - This capstone course",
+      "capture": "content/source-captures/4240274fb5f3cf35.txt",
+      "sha256": "4240274fb5f3cf355614c74add5f63cd4b6ce2b3e283ce63eb8634bccbe523a5"
+    },
+    {
+      "id": "wgu-bsaie-undergraduate-transfer-policy-20261207",
+      "kind": "university",
+      "title": "WGU undergraduate transfer credit policy",
+      "url": "https://cm.wgu.edu/t5/WGU-Student-Policy-Handbook/1-3-2-Undergraduate-Transfer-Credit/ta-p/49140",
+      "checkedOn": "2026-12-07",
+      "quote": "Undergraduate Transfer Credit",
+      "capture": "content/source-captures/wgu-ai-engineering-2026-12-07/6adc23249da7ea26.txt",
+      "sha256": "6adc23249da7ea26c75ab7ccb7036ec1cab9a267eb006c5e6a377bc29de90e68"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "wgu-bsaie-program-requirements-20261207",
+      "modelIds": [
+        "curriculum-wgu-bs-ai-engineering-reviewed"
+      ],
+      "catalogYear": "202607",
+      "modality": "online",
+      "programBindings": [
+        {
+          "modelId": "curriculum-wgu-bs-ai-engineering-reviewed",
+          "degreeUrl": "https://www.wgu.edu/online-it-degrees/ai-engineering.html"
+        }
+      ],
+      "facts": [
+        {
+          "id": "wgu-bsaie-admission-readiness",
+          "kind": "admission",
+          "scope": "program",
+          "type": "readiness",
+          "label": "Prepare for math and programming admission requirements",
+          "detail": "WGU requires a high school diploma or equivalent and qualifying precalculus and programming preparation. Check which published admission route applies before signing up for prerequisite courses.",
+          "prominent": true,
+          "sourceIds": [
+            "wgu-bsaie-current-program-20261207"
+          ]
+        },
+        {
+          "id": "wgu-bsaie-e090-capstone",
+          "kind": "attendance",
+          "scope": "course",
+          "type": "capstone-course-sequence",
+          "label": "Plan to take the capstone at WGU",
+          "detail": "This plan schedules Applied AI Engineering (E090) at WGU. WGU’s receiving guide describes a possible equivalent course. If you already completed one, ask WGU to evaluate your course and confirm how it affects residency.",
+          "courseCodes": [
+            "E090"
+          ],
+          "prominent": true,
+          "sourceIds": [
+            "wgu-bsaie-e090-capstone-20261126",
+            "wgu-bsaie-transfer-guidelines-20261207"
+          ]
+        },
+        {
+          "id": "wgu-bsaie-existing-certifications",
+          "kind": "attendance",
+          "scope": "course",
+          "type": "transfer-credit-evaluation",
+          "label": "Check whether existing certifications add transfer credit",
+          "detail": "WGU lists Azure AI Fundamentals for E081 and Fabric Analytics Engineer Associate or specified big-data certifications for D495. If WGU awards both eligible credentials, they could add seven competency units beyond the coursework plan, for 56 outside units and 65 at WGU.",
+          "courseCodes": [
+            "E081",
+            "D495"
+          ],
+          "sourceIds": [
+            "wgu-bsaie-transfer-guidelines-20261207",
+            "wgu-bsaie-undergraduate-transfer-policy-20261207"
+          ]
+        }
+      ]
+    }
+  ]
+}

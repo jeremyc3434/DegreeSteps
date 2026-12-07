@@ -113,6 +113,33 @@
   }
 
   const positive = value => Number.isFinite(Number(value)) && Number(value) > 0;
+  // The exact BSAIE plan keeps E090 at WGU. The receiving guide's general
+  // transfer category does not establish a named outside award for this row.
+  function plannedWguAiCapstone(program) {
+    const rule = program.residencyPolicy, review = program.curriculumReview;
+    if (rule?.capstoneTreatment !== 'complete-at-wgu-in-this-plan' || program.id !== 'curriculum-wgu-bs-ai-engineering-reviewed' ||
+        program.school !== 'Western Governors University' || program.level !== 'bachelor' || program.catalog !== '202607' || program.totalCredits !== 121 ||
+        review?.programId !== 244 || review.programCode !== 'BSAIE' || review.catalog !== program.catalog ||
+        rule.type !== 'institution-fraction-with-capstone-exclusion' || rule.creditScope !== 'active-program' || rule.creditSystem !== 'competency-unit' ||
+        rule.fraction !== 0.25 || rule.interpretationStatus !== 'verified-additional-capstone' || rule.capstoneCredits !== 3 ||
+        !Array.isArray(rule.capstoneRequirementIds) || rule.capstoneRequirementIds.length !== 1 || !universityEvidence(program, rule.sourceIds)) return null;
+    const matches = (program.requirements || []).filter(row => row.id === rule.capstoneRequirementIds[0] || row.code === 'E090');
+    const capstone = matches[0];
+    if (matches.length !== 1 || capstone.id !== rule.capstoneRequirementIds[0] || capstone.id !== 'bsaie-applied-ai-engineering' ||
+        capstone.code !== 'E090' || capstone.title !== 'Applied AI Engineering' || capstone.category !== 'capstone' || capstone.credits !== 3 ||
+        capstone.institutionalOnly !== false || !Array.isArray(capstone.options) || capstone.options.some(option =>
+          option?.provider !== 'University' || option.code !== 'E090' || option.credits !== 3 || option.creditSystem !== 'competency-unit' || option.evidence !== 'published')) return null;
+    const sources = program.sources.filter(source => rule.sourceIds.includes(source.id));
+    const exactCourseSources = sources.filter(source => capstone.sourceIds?.includes(source.id) &&
+      source.scope?.programId === 244 && source.scope?.programCode === 'BSAIE' && source.scope?.catalogYear === program.catalog && source.capture);
+    const handbook = sources.some(source => source.id === 'wgu-undergraduate-residency-policy-23797-20260918' &&
+      source.url === 'https://cm.wgu.edu/t5/WGU-Student-Policy-Handbook/2-1-11-Residency-Requirements-and-Credentialing/ta-p/23797');
+    const receivingGuide = exactCourseSources.some(source => source.url === 'https://marketing-api-gateway.wgu.edu/partner/v1/public/transfer-guidelines/programs?programsCode=244');
+    const catalog = exactCourseSources.some(source => typeof source.url === 'string' && source.url.startsWith('https://www.wgu.edu/content/dam/wgu-65-assets/western-governors/documents/institutional-catalog/') &&
+      /^[a-f0-9]{64}$/.test(String(source.sourceContentHash || source.sha256).replace(/^sha256:/, '')));
+    return handbook && receivingGuide && catalog ? capstone : null;
+  }
+
   // A competency program can exclude its capstone from institutional residency.
   // Keep an unresolved exact floor separate from a documented sufficient bound.
   // This bound uses the whole degree as its denominator and keeps the excluded
@@ -124,7 +151,9 @@
     if (rule === undefined) return explicit == null ? 0 : explicit;
     const bound = rule?.conservativeSufficientCondition, ids = rule?.capstoneRequirementIds;
     const sources = new Set((program.sources || []).map(source => source.id));
+    const plannedCapstone = plannedWguAiCapstone(program);
     if (creditSystem(program) !== 'competency-unit' || rule?.type !== 'institution-fraction-with-capstone-exclusion' || rule.creditSystem !== undefined && rule.creditSystem !== creditSystem(program) ||
+        rule.capstoneTreatment !== undefined && !plannedCapstone ||
         !finite(rule.fraction) || rule.fraction <= 0 || rule.fraction > 1 ||
         !Array.isArray(ids) || !ids.length || new Set(ids).size !== ids.length ||
         !Array.isArray(rule.sourceIds) || !rule.sourceIds.length || rule.sourceIds.some(id => !sources.has(id)) ||
@@ -132,7 +161,7 @@
         !finite(bound.minimumNonCapstoneInstitutionCUs) ||
         !near(bound.minimumNonCapstoneInstitutionCUs, rule.fraction * bound.basisCredits)) return null;
     const capstones = ids.map(id => (program.requirements || []).find(row => row.id === id));
-    if (capstones.some(row => !row || row.institutionalOnly !== true || !finite(row.credits) || row.credits <= 0)) return null;
+    if (capstones.some(row => !row || row !== plannedCapstone && row.institutionalOnly !== true || !finite(row.credits) || row.credits <= 0)) return null;
     const capstoneCredits = sum(capstones, row => row.credits);
     if (!finite(rule.capstoneCredits) || !near(rule.capstoneCredits, capstoneCredits)) return null;
     const minimum = bound.minimumNonCapstoneInstitutionCUs + capstoneCredits;
@@ -571,6 +600,7 @@
 
   function coverageModel(program, rows, input) {
     const requirements = new Map((program.requirements || []).map(req => [req.id, req]));
+    const plannedCapstone = plannedWguAiCapstone(program);
     const notes = [
       'Published source ceilings are limits, not a promise that every degree requirement has an outside option.',
       'University fallback rows without a verified outside mapping are research gaps, not established university-only requirements.',
@@ -582,6 +612,7 @@
       else if (!row.option) row.placementReason = 'research-gap';
       else if (row.option.provider !== 'University') row.placementReason = row.option.evidence === 'conditional' ? 'conditional-external' : 'mapped-external';
       else if (req && req.institutionalOnly) row.placementReason = 'required-university';
+      else if (row.requirementId === plannedCapstone?.id) row.placementReason = 'reserved-university';
       else {
         const usable = req ? optionsFor(program, req, input).filter(option => option.provider !== 'University') : [];
         const conditional = req ? optionsFor(program, req, Object.assign({}, input, { allowConditional: true })).filter(option => option.provider !== 'University' && option.evidence === 'conditional') : [];
@@ -1625,7 +1656,12 @@
     for (const [provider,count] of conditionalProviders) warnings.push('DegreeSteps is reviewing documented conditions for ' + count + ' selected ' + provider + ' course' + (count === 1 ? '' : 's') + '. The specific open items are attached to each course.');
     if (program.appliedTransferWaiver) errors.push({ code: 'waiver_confirmation', message: 'The university must confirm the transfer-triggered waiver, the qualifying approved transfer total, and degree applicability of its replacement elective credits before this waiver scenario is actionable.' });
     const unresolved = unresolvedItems(program,plan.rows); errors.push(...unresolved.errors);
-    const policies = policyIssues(program); errors.push(...policies);
+    const policies = policyIssues(program);
+    const plannedCapstone = plannedWguAiCapstone(program);
+    if (plannedCapstone && (plan.rows || []).some(row => row.requirementId === plannedCapstone.id && row.option && !hasInstitutionalCredit(row))) {
+      policies.push({code:'institution_residency_policy',owner:'student',requirementId:plannedCapstone.id,message:'Ask WGU to confirm how your applied AI engineering capstone award satisfies graduation and residency. This plan calculates residency with E090 taken at WGU.'});
+    }
+    errors.push(...policies);
     return { valid: !errors.length, academicCountsValid: !academic.length, policyChecksComplete:!policies.length && !academic.some(error => ['major_residency_policy','institution_residency_policy','four_year_institution_policy'].includes(error.code)), errors, warnings, researchNotes:unresolved.researchNotes, personalTasks:unresolved.personalTasks, resolvedNotes:unresolved.resolvedNotes };
   }
 

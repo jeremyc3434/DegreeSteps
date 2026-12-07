@@ -1,0 +1,912 @@
+{
+  "kind": "pathway-kit-program",
+  "version": 1,
+  "slug": "ai-engineering-bs",
+  "modelId": "curriculum-wgu-bs-ai-engineering-reviewed",
+  "routeIds": [
+    "wgu-bs-ai-engineering-reviewed"
+  ],
+  "title": "AI Engineering – B.S.",
+  "level": "bachelor",
+  "catalog": "202607",
+  "totalCredits": 121,
+  "review": {
+    "status": "reviewed",
+    "reviewer": "DegreeSteps exact program and partner agreement review",
+    "reviewedOn": "2026-12-07"
+  },
+  "sources": [
+    {
+      "id": "wgu-bsaie-202607-curriculum-20261207",
+      "url": "https://marketing-api-gateway.wgu.edu/partner/v1/public/program-data?pamsCodes=BSAIE%3B202607",
+      "title": "Bachelor of Science, AI Engineering 202607 complete named CU ledger",
+      "kind": "university",
+      "checked": "2026-12-07",
+      "scope": {
+        "schoolName": "Western Governors University",
+        "programId": 244,
+        "programCode": "BSAIE",
+        "catalogYear": "202607",
+        "level": "bachelor",
+        "modality": "online",
+        "creditSystem": "competency-unit"
+      },
+      "retrieval": "Unauthenticated public program-data API GET, captured; every receiving requirement reviewed.",
+      "capture": "content/source-captures/wgu-ai-engineering-2026-12-07/fc24b19fc69e3d20.txt"
+    },
+    {
+      "id": "wgu-bsaie-202607-metadata-20261207",
+      "url": "https://marketing-api-gateway.wgu.edu/partner/v1/public/program/college/IT",
+      "title": "BS AI Engineering (Catalog 07-2026) current public academic record and transfer notes",
+      "kind": "university",
+      "roles": [
+        "policy"
+      ],
+      "checked": "2026-12-07",
+      "scope": {
+        "schoolName": "Western Governors University",
+        "programId": 244,
+        "programCode": "BSAIE",
+        "catalogYear": "202607",
+        "level": "bachelor",
+        "modality": "online",
+        "creditSystem": "competency-unit"
+      },
+      "publicRecordId": 244,
+      "publicRecordVersion": 17,
+      "inactiveProgram": 0,
+      "approvalStatus": "Approved",
+      "retrieval": "Unauthenticated public academic API GET, captured.",
+      "capture": "content/source-captures/wgu-ai-engineering-2026-12-07/c0f1e682efb3df5c.txt",
+      "notes": {
+        "notesFinal": "Certifications were not factored in for transfer but can be transferred if applicable, passed, and documented. All certifications and IT-specific courses must have been completed within the past five years to be considered for transfer. Verify each program's prerequisites and transferable IT Certifications by going to the General Transfer Guidelines . This evaluation is based upon current transfer policies and is not guaranteed in perpetuity. Please contact your Enrollment Counselor if your start date is more than 30 days from the date of this evaluation to determine if any updates to transfer policies have occurred that will change the results of your evaluation. Competency units are based on semester units for transfer. Transfer courses may not be used to fulfill more than one course of study. Students must complete at least 25% of the required undergraduate degree competency units through residency requirements."
+      }
+    },
+    {
+      "id": "wgu-bsaie-transfer-guidelines-20261207",
+      "url": "https://marketing-api-gateway.wgu.edu/partner/v1/public/transfer-guidelines/programs?programsCode=244",
+      "title": "BSAIE 202607 transfer guidelines: transfer areas and nontransferable courses",
+      "kind": "university",
+      "roles": [
+        "policy"
+      ],
+      "checked": "2026-12-07",
+      "scope": {
+        "schoolName": "Western Governors University",
+        "programId": 244,
+        "programCode": "BSAIE",
+        "catalogYear": "202607",
+        "level": "bachelor",
+        "modality": "online",
+        "creditSystem": "competency-unit"
+      },
+      "capture": "content/source-captures/wgu-ai-engineering-2026-12-07/8e546ed90bb52352.txt",
+      "sha256": "8e546ed90bb52352121addaa8f441352cbddecc9754350ca7a4fc54d0d1e514d"
+    },
+    {
+      "id": "wgu-bsaie-sophia-7110-v242",
+      "url": "https://marketing-api-gateway.wgu.edu/partner/v1/public/partner-agreement/7110",
+      "title": "WGU approved Sophia receiving map for BSAIE 202607",
+      "kind": "university",
+      "roles": [
+        "receiving-map"
+      ],
+      "scope": {
+        "schoolName": "Western Governors University",
+        "programName": "AI Engineering – B.S.",
+        "level": "bachelor",
+        "modality": "online",
+        "catalogYear": "202607"
+      },
+      "provider": "Sophia",
+      "checked": "2026-12-07",
+      "evidenceType": "official-receiving-school-equivalency",
+      "programId": 244,
+      "catalogTerm": "202607",
+      "agreementId": 7110,
+      "agreementRecordVersion": 242,
+      "published": true,
+      "approvalStatus": "APPROVED",
+      "capture": "content/source-captures/wgu-ai-engineering-2026-12-07/ba3a48e6e1f2cdb7.txt"
+    },
+    {
+      "id": "wgu-bsaie-study-4424-v248",
+      "url": "https://marketing-api-gateway.wgu.edu/partner/v1/public/partner-agreement/4424",
+      "title": "WGU approved Study.com receiving map for BSAIE 202607",
+      "kind": "university",
+      "roles": [
+        "receiving-map"
+      ],
+      "scope": {
+        "schoolName": "Western Governors University",
+        "programName": "AI Engineering – B.S.",
+        "level": "bachelor",
+        "modality": "online",
+        "catalogYear": "202607"
+      },
+      "provider": "Study.com",
+      "checked": "2026-12-07",
+      "evidenceType": "official-receiving-school-equivalency",
+      "programId": 244,
+      "catalogTerm": "202607",
+      "agreementId": 4424,
+      "agreementRecordVersion": 248,
+      "published": true,
+      "approvalStatus": "APPROVED",
+      "capture": "content/source-captures/wgu-ai-engineering-2026-12-07/0f300d2990c7fc7b.txt"
+    },
+    {
+      "id": "wgu-bsaie-straighterline-547-v121",
+      "url": "https://marketing-api-gateway.wgu.edu/partner/v1/public/partner-agreement/547",
+      "title": "WGU approved StraighterLine receiving map for BSAIE 202607",
+      "kind": "university",
+      "roles": [
+        "receiving-map"
+      ],
+      "scope": {
+        "schoolName": "Western Governors University",
+        "programName": "AI Engineering – B.S.",
+        "level": "bachelor",
+        "modality": "online",
+        "catalogYear": "202607"
+      },
+      "provider": "StraighterLine",
+      "checked": "2026-12-07",
+      "evidenceType": "official-receiving-school-equivalency",
+      "programId": 244,
+      "catalogTerm": "202607",
+      "agreementId": 547,
+      "agreementRecordVersion": 121,
+      "published": true,
+      "approvalStatus": "APPROVED",
+      "capture": "content/source-captures/wgu-ai-engineering-2026-12-07/6abe5f3197b69344.txt"
+    },
+    {
+      "id": "wgu-bsaie-saylor-671-v108",
+      "url": "https://marketing-api-gateway.wgu.edu/partner/v1/public/partner-agreement/671",
+      "title": "WGU approved Saylor receiving map for BSAIE 202607",
+      "kind": "university",
+      "roles": [
+        "receiving-map"
+      ],
+      "scope": {
+        "schoolName": "Western Governors University",
+        "programName": "AI Engineering – B.S.",
+        "level": "bachelor",
+        "modality": "online",
+        "catalogYear": "202607"
+      },
+      "provider": "Saylor",
+      "checked": "2026-12-07",
+      "evidenceType": "official-receiving-school-equivalency",
+      "programId": 244,
+      "catalogTerm": "202607",
+      "agreementId": 671,
+      "agreementRecordVersion": 108,
+      "published": true,
+      "approvalStatus": "APPROVED",
+      "capture": "content/source-captures/wgu-ai-engineering-2026-12-07/4a1ca634549e22a4.txt"
+    },
+    {
+      "id": "wgu-bsaie-current-program-20261207",
+      "title": "WGU AI Engineering program, six-month tuition, resource fee and admission requirements",
+      "url": "https://www.wgu.edu/online-it-degrees/ai-engineering.html",
+      "kind": "university",
+      "roles": [
+        "pricing",
+        "admissions",
+        "learning-format"
+      ],
+      "checked": "2026-12-07",
+      "capture": "content/source-captures/wgu-ai-engineering-2026-12-07/a6049ba0f47a77b1.txt",
+      "sha256": "a6049ba0f47a77b12651a37cc7484abb53870f34a9f9dea5bd4115cf6a559486",
+      "scope": {
+        "schoolName": "Western Governors University",
+        "programName": "AI Engineering – B.S.",
+        "programId": 244,
+        "programCode": "BSAIE",
+        "level": "bachelor",
+        "modality": "online",
+        "catalogYear": "202607",
+        "creditSystem": "competency-unit"
+      }
+    },
+    {
+      "id": "wgu-bsaie-printed-catalog-20261126",
+      "title": "WGU November 2026 institutional catalog, AI Engineering standard path",
+      "url": "https://www.wgu.edu/content/dam/wgu-65-assets/western-governors/documents/institutional-catalog/2026/WGU%20Institutional%20Catalog%20-%20November%202026.pdf#pages=132-133&columns=1",
+      "kind": "university",
+      "roles": [
+        "degree-catalog",
+        "course-sequence"
+      ],
+      "checked": "2026-11-26",
+      "capture": "content/source-captures/43428c7e4c483293.txt",
+      "sha256": "43428c7e4c483293573da8b5c2a4664ea5ebb3da0d7ab912d19f4d985293627f",
+      "scope": {
+        "schoolName": "Western Governors University",
+        "programName": "AI Engineering – B.S.",
+        "programId": 244,
+        "programCode": "BSAIE",
+        "level": "bachelor",
+        "modality": "online",
+        "catalogYear": "202607",
+        "creditSystem": "competency-unit"
+      }
+    },
+    {
+      "id": "wgu-bsaie-e090-capstone-20261126",
+      "title": "WGU November 2026 institutional catalog, E090 Applied AI Engineering capstone",
+      "url": "https://www.wgu.edu/content/dam/wgu-65-assets/western-governors/documents/institutional-catalog/2026/WGU%20Institutional%20Catalog%20-%20November%202026.pdf#pages=333-333&columns=2",
+      "kind": "university",
+      "roles": [
+        "capstone-description"
+      ],
+      "checked": "2026-11-26",
+      "capture": "content/source-captures/4240274fb5f3cf35.txt",
+      "sha256": "4240274fb5f3cf355614c74add5f63cd4b6ce2b3e283ce63eb8634bccbe523a5",
+      "scope": {
+        "schoolName": "Western Governors University",
+        "programName": "AI Engineering – B.S.",
+        "programId": 244,
+        "programCode": "BSAIE",
+        "level": "bachelor",
+        "modality": "online",
+        "catalogYear": "202607",
+        "creditSystem": "competency-unit"
+      }
+    },
+    {
+      "id": "wgu-bsaie-undergraduate-transfer-policy-20261207",
+      "title": "WGU Undergraduate Transfer Credit policy",
+      "url": "https://cm.wgu.edu/t5/WGU-Student-Policy-Handbook/1-3-2-Undergraduate-Transfer-Credit/ta-p/49140",
+      "kind": "university",
+      "roles": [
+        "transfer-policy"
+      ],
+      "checked": "2026-12-07",
+      "capture": "content/source-captures/wgu-ai-engineering-2026-12-07/6adc23249da7ea26.txt",
+      "sha256": "6adc23249da7ea26c75ab7ccb7036ec1cab9a267eb006c5e6a377bc29de90e68",
+      "scope": {
+        "schoolName": "Western Governors University",
+        "programName": "AI Engineering – B.S.",
+        "programId": 244,
+        "programCode": "BSAIE",
+        "level": "bachelor",
+        "modality": "online",
+        "catalogYear": "202607",
+        "creditSystem": "competency-unit"
+      }
+    }
+  ],
+  "quotes": [
+    {
+      "sourceId": "wgu-bsaie-202607-metadata-20261207",
+      "text": "\"id\":244,\"pamsProgramCode\":\"BSAIE\",\"programName\":\"BS AI Engineering (Catalog 07-2026)\""
+    }
+  ],
+  "policies": {
+    "alternativeMaxCredits": {
+      "value": 90.75,
+      "creditSystem": "competency-unit",
+      "sourceIds": [
+        "wgu-undergraduate-institutional-catalog-202611"
+      ]
+    },
+    "oneAwardPerSourceCourse": {
+      "value": true,
+      "basis": "WGU publishes that transfer courses may not be used to fulfill more than one course of study; every option placed in more than one requirement carries the single-award condition.",
+      "sourceIds": [
+        "wgu-bsaie-202607-metadata-20261207",
+        "wgu-bsaie-sophia-7110-v242",
+        "wgu-bsaie-study-4424-v248",
+        "wgu-bsaie-saylor-671-v108",
+        "wgu-bsaie-straighterline-547-v121"
+      ]
+    }
+  },
+  "modelFields": {
+    "unresolved": [
+      {
+        "owner": "student",
+        "status": "personal-task",
+        "message": "Confirm which WGU admission route applies. WGU requires a high school diploma or equivalent and qualifying precalculus and programming preparation.",
+        "sourceIds": [
+          "wgu-bsaie-current-program-20261207"
+        ]
+      },
+      {
+        "owner": "student",
+        "status": "personal-task",
+        "message": "This plan schedules Applied AI Engineering (E090) at WGU. If you already completed an equivalent course, ask WGU to confirm its use for E090 and its effect on residency before changing this course.",
+        "sourceIds": [
+          "wgu-bsaie-e090-capstone-20261126",
+          "wgu-bsaie-transfer-guidelines-20261207",
+          "wgu-bsaie-undergraduate-transfer-policy-20261207"
+        ]
+      },
+      {
+        "owner": "student",
+        "status": "personal-task",
+        "message": "Confirm the catalog for your enrollment date and submit outside coursework for evaluation before starting at WGU.",
+        "sourceIds": [
+          "wgu-bsaie-printed-catalog-20261126",
+          "wgu-bsaie-undergraduate-transfer-policy-20261207"
+        ]
+      }
+    ],
+    "rulesNotes": [
+      "The standard-path course values are WGU competency units. Source semester credits, where published, remain separately attached to outside-course options.",
+      "Outside options come only from WGU's published partner agreements for BSAIE catalog 202607 (program 244). Each cited agreement retains its own capture and review date. Approved courses without an independent provider identity, contradictory course labels, and awards needing several source courses together are held out of the plan.",
+      "General education is labeled only where WGU’s current program record names the area of study General Education. Remaining named courses stay in core requirements.",
+      "The plan includes only reviewed exact-program receiving matches. University courses without an outside option are not proof that no transfer exists; additional approved provider matches may exist.",
+      "Certifications were not factored in for transfer but can be transferred if applicable, passed, and documented. All certifications and IT-specific courses must have been completed within the past five years to be considered for transfer. Verify each program's prerequisites and transferable IT Certifications by going to the General Transfer Guidelines . This evaluation is based upon current transfer policies and is not guaranteed in perpetuity. Please contact your Enrollment Counselor if your start date is more than 30 days from the date of this evaluation to determine if any updates to transfer policies have occurred that will change the results of your evaluation. Competency units are based on semester units for transfer. Transfer courses may not be used to fulfill more than one course of study. Students must complete at least 25% of the required undergraduate degree competency units through residency requirements.",
+      "E090 Applied AI Engineering is designated as a capstone in the current WGU catalog. This plan schedules it at WGU. The receiving guide lists a possible equivalent for individual review, and the four reviewed partner agreements do not name a matching course."
+    ],
+    "mappingCheckedOn": "2026-12-07",
+    "pricing": {
+      "model": "subscription",
+      "amount": 4400,
+      "tuitionPerTerm": 4200,
+      "resourceFeePerTerm": 200,
+      "includesResourceFee": true,
+      "period": "6 months",
+      "currency": "USD",
+      "sourceUrl": "https://www.wgu.edu/online-it-degrees/ai-engineering.html",
+      "sourceIds": [
+        "wgu-bsaie-current-program-20261207"
+      ],
+      "checkedOn": "2026-12-07",
+      "notes": [
+        "WGU bills tuition and the resource fee every six months. Total cost depends on the number of terms you need and any separate provider charges."
+      ]
+    },
+    "externalMaxCredits": 90.75,
+    "policySourceIds": [
+      "wgu-undergraduate-institutional-catalog-202611",
+      "wgu-undergraduate-residency-policy-23797-20260918",
+      "wgu-bsaie-202607-metadata-20261207",
+      "wgu-bsaie-202607-curriculum-20261207"
+    ],
+    "policyEvidence": {
+      "externalMaxCredits": {
+        "value": 90.75,
+        "fraction": 0.75,
+        "basisCredits": 121,
+        "creditSystem": "competency-unit",
+        "sourceIds": [
+          "wgu-undergraduate-institutional-catalog-202611"
+        ],
+        "note": "Overall university ceiling. Exact receiving-course approval and required WGU coursework may allow fewer outside CUs."
+      },
+      "alternativeMaxCredits": {
+        "value": 90.75,
+        "creditSystem": "competency-unit",
+        "sourceIds": [
+          "wgu-undergraduate-institutional-catalog-202611"
+        ],
+        "note": "Alternative credit shares the overall ceiling; this is not approval of any provider or outside course."
+      }
+    },
+    "policyReview": [
+      {
+        "field": "upperMinCredits",
+        "status": "resolved",
+        "resolution": "covered-by-complete-named-curriculum",
+        "sourceIds": [
+          "wgu-undergraduate-institutional-catalog-202611",
+          "wgu-bsaie-202607-curriculum-20261207"
+        ],
+        "sourcePages": {
+          "wgu-undergraduate-institutional-catalog-202611": [
+            65
+          ]
+        },
+        "message": "The complete 40-course, 121-CU BSAIE 202607 curriculum is enforced through its current named receiving requirements. A separate semester upper-level aggregate is not assumed; outside-course approvals and required institutional work remain separate checks."
+      }
+    ],
+    "residencyPolicy": {
+      "type": "institution-fraction-with-capstone-exclusion",
+      "creditScope": "active-program",
+      "creditSystem": "competency-unit",
+      "fraction": 0.25,
+      "capstoneRequirementIds": [
+        "bsaie-applied-ai-engineering"
+      ],
+      "capstoneCredits": 3,
+      "sourceIds": [
+        "wgu-undergraduate-residency-policy-23797-20260918",
+        "wgu-bsaie-202607-curriculum-20261207",
+        "wgu-bsaie-transfer-guidelines-20261207",
+        "wgu-bsaie-e090-capstone-20261126"
+      ],
+      "interpretationStatus": "verified-additional-capstone",
+      "calculatedMinimumInstitutionCUs": 33.25,
+      "primaryPolicySections": [
+        "IV.2",
+        "IV.3.a",
+        "IV.3.b.i"
+      ],
+      "conservativeSufficientCondition": {
+        "minimumNonCapstoneInstitutionCUs": 30.25,
+        "basisCredits": 121,
+        "derivation": "25% of active undergraduate degree CUs earned directly in that WGU program, in addition to required capstone CUs."
+      },
+      "capstoneEvidence": "E090 Applied AI Engineering is designated as a capstone in the current WGU catalog. This plan schedules it at WGU. The receiving guide lists a possible equivalent for individual review, and the four reviewed partner agreements do not name a matching course.",
+      "notes": [
+        "Only passed CUs earned within the active WGU program count toward this rule. Prior WGU or other outside credit is not automatically counted as active-program residency."
+      ],
+      "capstoneTreatment": "complete-at-wgu-in-this-plan"
+    },
+    "policyCheckedOn": "2026-12-07",
+    "curriculumReview": {
+      "status": "current-complete-named-ledger",
+      "programId": 244,
+      "programCode": "BSAIE",
+      "catalog": "202607",
+      "recordVersion": 17,
+      "ledgerSha256": "29788e43298f8a077421fb09f3f95d160f1cde981cdcd2035bff6452376fc13b",
+      "sourceIds": [
+        "wgu-bsaie-202607-metadata-20261207",
+        "wgu-bsaie-202607-curriculum-20261207"
+      ],
+      "checkedOn": "2026-12-07",
+      "outsideEquivalenciesReviewed": true
+    },
+    "curriculumSections": [
+      {
+        "id": "wgu-bsaie-core-artificial-intelligence",
+        "parentId": "core",
+        "title": "Artificial Intelligence",
+        "credits": 21,
+        "requirementIds": [
+          "bsaie-introduction-to-ai-engineering",
+          "bsaie-azure-ai-fundamentals",
+          "bsaie-advanced-c",
+          "bsaie-computer-systems-for-ai",
+          "bsaie-deep-learning-for-ai-engineers",
+          "bsaie-natural-language-processing-for-ai-engineers",
+          "bsaie-computer-vision-for-ai-engineers"
+        ],
+        "sourceId": "wgu-bsaie-202607-curriculum-20261207"
+      },
+      {
+        "id": "wgu-bsaie-core-programming",
+        "parentId": "core",
+        "title": "Programming",
+        "credits": 3,
+        "requirementIds": [
+          "bsaie-object-oriented-programming-in-python"
+        ],
+        "sourceId": "wgu-bsaie-202607-curriculum-20261207"
+      },
+      {
+        "id": "wgu-bsaie-core-mathematics-content",
+        "parentId": "core",
+        "title": "Mathematics Content",
+        "credits": 7,
+        "requirementIds": [
+          "bsaie-calculus-i",
+          "bsaie-applied-discrete-mathematics"
+        ],
+        "sourceId": "wgu-bsaie-202607-curriculum-20261207"
+      },
+      {
+        "id": "wgu-bsaie-general-general-education",
+        "parentId": "general",
+        "title": "General Education",
+        "credits": 26,
+        "requirementIds": [
+          "bsaie-health-fitness-and-wellness",
+          "bsaie-applied-probability-and-statistics",
+          "bsaie-composition-successful-self-expression",
+          "bsaie-discrete-mathematics-ii",
+          "bsaie-introduction-to-systems-thinking-and-applications",
+          "bsaie-introduction-to-communication-connecting-with-others",
+          "bsaie-ethical-engineering",
+          "bsaie-american-politics-and-the-us-constitution"
+        ],
+        "sourceId": "wgu-bsaie-202607-curriculum-20261207"
+      },
+      {
+        "id": "wgu-bsaie-core-web-development",
+        "parentId": "core",
+        "title": "Web Development",
+        "credits": 3,
+        "requirementIds": [
+          "bsaie-web-development-foundations"
+        ],
+        "sourceId": "wgu-bsaie-202607-curriculum-20261207"
+      },
+      {
+        "id": "wgu-bsaie-core-mathematics",
+        "parentId": "core",
+        "title": "Mathematics",
+        "credits": 9,
+        "requirementIds": [
+          "bsaie-calculus-ii-for-engineers",
+          "bsaie-linear-algebra-for-engineers",
+          "bsaie-mathematics-of-ai"
+        ],
+        "sourceId": "wgu-bsaie-202607-curriculum-20261207"
+      },
+      {
+        "id": "wgu-bsaie-core-data-management",
+        "parentId": "core",
+        "title": "Data Management",
+        "credits": 3,
+        "requirementIds": [
+          "bsaie-data-management-foundations"
+        ],
+        "sourceId": "wgu-bsaie-202607-curriculum-20261207"
+      },
+      {
+        "id": "wgu-bsaie-core-network-and-security",
+        "parentId": "core",
+        "title": "Network and Security",
+        "credits": 3,
+        "requirementIds": [
+          "bsaie-network-and-security-foundations"
+        ],
+        "sourceId": "wgu-bsaie-202607-curriculum-20261207"
+      },
+      {
+        "id": "wgu-bsaie-core-full-stack-engineering",
+        "parentId": "core",
+        "title": "Full Stack Engineering",
+        "credits": 1,
+        "requirementIds": [
+          "bsaie-version-control"
+        ],
+        "sourceId": "wgu-bsaie-202607-curriculum-20261207"
+      },
+      {
+        "id": "wgu-bsaie-core-mathematics-education",
+        "parentId": "core",
+        "title": "Mathematics Education",
+        "credits": 3,
+        "requirementIds": [
+          "bsaie-calculus-iii-for-engineers"
+        ],
+        "sourceId": "wgu-bsaie-202607-curriculum-20261207"
+      },
+      {
+        "id": "wgu-bsaie-core-software-development",
+        "parentId": "core",
+        "title": "Software Development",
+        "credits": 6,
+        "requirementIds": [
+          "bsaie-ai-engineering-with-c",
+          "bsaie-c-net-back-end-development"
+        ],
+        "sourceId": "wgu-bsaie-202607-curriculum-20261207"
+      },
+      {
+        "id": "wgu-bsaie-core-computer-science",
+        "parentId": "core",
+        "title": "Computer Science",
+        "credits": 11,
+        "requirementIds": [
+          "bsaie-data-structures-and-algorithms-i",
+          "bsaie-data-structures-and-algorithms-ii",
+          "bsaie-computer-architecture"
+        ],
+        "sourceId": "wgu-bsaie-202607-curriculum-20261207"
+      },
+      {
+        "id": "wgu-bsaie-core-data-science",
+        "parentId": "core",
+        "title": "Data Science",
+        "credits": 9,
+        "requirementIds": [
+          "bsaie-big-data-foundations",
+          "bsaie-machine-learning",
+          "bsaie-machine-learning-devops"
+        ],
+        "sourceId": "wgu-bsaie-202607-curriculum-20261207"
+      },
+      {
+        "id": "wgu-bsaie-core-secure-systems-analysis-design",
+        "parentId": "core",
+        "title": "Secure Systems Analysis & Design",
+        "credits": 3,
+        "requirementIds": [
+          "bsaie-fundamentals-of-information-security"
+        ],
+        "sourceId": "wgu-bsaie-202607-curriculum-20261207"
+      },
+      {
+        "id": "wgu-bsaie-core-data-analytics",
+        "parentId": "core",
+        "title": "Data Analytics",
+        "credits": 2,
+        "requirementIds": [
+          "bsaie-data-and-information-governance"
+        ],
+        "sourceId": "wgu-bsaie-202607-curriculum-20261207"
+      },
+      {
+        "id": "wgu-bsaie-core-general-science-content",
+        "parentId": "core",
+        "title": "General Science Content",
+        "credits": 4,
+        "requirementIds": [
+          "bsaie-general-chemistry-i",
+          "bsaie-general-chemistry-i-lab"
+        ],
+        "sourceId": "wgu-bsaie-202607-curriculum-20261207"
+      },
+      {
+        "id": "wgu-bsaie-core-information-technology-management",
+        "parentId": "core",
+        "title": "Information Technology Management",
+        "credits": 4,
+        "requirementIds": [
+          "bsaie-software-engineering"
+        ],
+        "sourceId": "wgu-bsaie-202607-curriculum-20261207"
+      },
+      {
+        "id": "wgu-bsaie-capstone-artificial-intelligence",
+        "parentId": "capstone",
+        "title": "Artificial Intelligence",
+        "credits": 3,
+        "requirementIds": [
+          "bsaie-applied-ai-engineering"
+        ],
+        "sourceId": "wgu-bsaie-202607-curriculum-20261207"
+      }
+    ],
+    "transferRules": {
+      "courseSpecificRecencyYears": {},
+      "recencySourceIds": [
+        "wgu-bsaie-202607-metadata-20261207"
+      ],
+      "publishedNotes": {
+        "notesFinal": "Certifications were not factored in for transfer but can be transferred if applicable, passed, and documented. All certifications and IT-specific courses must have been completed within the past five years to be considered for transfer. Verify each program's prerequisites and transferable IT Certifications by going to the General Transfer Guidelines . This evaluation is based upon current transfer policies and is not guaranteed in perpetuity. Please contact your Enrollment Counselor if your start date is more than 30 days from the date of this evaluation to determine if any updates to transfer policies have occurred that will change the results of your evaluation. Competency units are based on semester units for transfer. Transfer courses may not be used to fulfill more than one course of study. Students must complete at least 25% of the required undergraduate degree competency units through residency requirements."
+      }
+    },
+    "transferEvidenceReview": {
+      "id": "wgu-bsaie-baseline-review-2026-12-07",
+      "checkedOn": "2026-12-07",
+      "programId": 244,
+      "catalog": "202607",
+      "receivingClaimsReviewed": 43,
+      "sourceIdentitiesReusedByExactProviderCode": 28,
+      "sourceIds": [
+        "wgu-bsaie-sophia-7110-v242",
+        "wgu-bsaie-study-4424-v248",
+        "wgu-bsaie-straighterline-547-v121",
+        "wgu-bsaie-saylor-671-v108"
+      ],
+      "studentCreditsAwarded": 0,
+      "scope": "exact-program-receiving-awards-with-independent-shared-provider-identities",
+      "providerCoverage": {
+        "Sophia": {
+          "officialReceivingClaimsReviewed": 13,
+          "approvedSourceCodeCount": 19,
+          "independentlyVerifiedSelectableSourceCodes": [
+            "SOPH-0005",
+            "SOPH-0015",
+            "SOPH-0024",
+            "SOPH-0030",
+            "SOPH-0056",
+            "SOPH-0070",
+            "SOPH-0080",
+            "SOPH-0104"
+          ],
+          "selectableReceivingPlacements": 8,
+          "unknownSourceIdentityCodesHeld": [
+            "SOPH-0034",
+            "SOPH-0043",
+            "SOPH-0047",
+            "SOPH-0049",
+            "SOPH-0050",
+            "SOPH-0058",
+            "SOPH-0059",
+            "SOPH-0060",
+            "SOPH-0063",
+            "SOPH-0068",
+            "SOPH-0071"
+          ],
+          "sourceIdentityConflictsHeld": [],
+          "multiSourceRequirementsHeld": [],
+          "agreementId": 7110,
+          "agreementRecordVersion": 242,
+          "sourceUrl": "https://marketing-api-gateway.wgu.edu/partner/v1/public/partner-agreement/7110"
+        },
+        "Study.com": {
+          "officialReceivingClaimsReviewed": 16,
+          "approvedSourceCodeCount": 27,
+          "independentlyVerifiedSelectableSourceCodes": [
+            "SDCM-0016",
+            "SDCM-0028",
+            "SDCM-0034",
+            "SDCM-0042",
+            "SDCM-0052",
+            "SDCM-0057",
+            "SDCM-0068",
+            "SDCM-0089",
+            "SDCM-0212",
+            "SDCM-0213",
+            "SDCM-0216",
+            "SDCM-0219",
+            "SDCM-0220",
+            "SDCM-0240",
+            "SDCM-0249",
+            "SDCM-0253",
+            "SDCM-0265"
+          ],
+          "selectableReceivingPlacements": 17,
+          "unknownSourceIdentityCodesHeld": [
+            "SDCM-0025",
+            "SDCM-0032",
+            "SDCM-0055",
+            "SDCM-0122",
+            "SDCM-0140",
+            "SDCM-0194",
+            "SDCM-0195",
+            "SDCM-0200",
+            "SDCM-0215",
+            "SDCM-0267"
+          ],
+          "sourceIdentityConflictsHeld": [
+            {
+              "receivingCode": "C955",
+              "sourceCode": "SDCM-0025",
+              "partnerCourse": "*Statistics 101 (SDCM-0068) or Business 212 (SDCM-0025)",
+              "independentProviderCourse": "Business 103: Introductory Business Law",
+              "reason": "The university row names a different provider course than the independently verified identifier. No correction or equivalency is inferred."
+            }
+          ],
+          "multiSourceRequirementsHeld": [],
+          "agreementId": 4424,
+          "agreementRecordVersion": 248,
+          "sourceUrl": "https://marketing-api-gateway.wgu.edu/partner/v1/public/partner-agreement/4424"
+        },
+        "StraighterLine": {
+          "officialReceivingClaimsReviewed": 9,
+          "approvedSourceCodeCount": 14,
+          "independentlyVerifiedSelectableSourceCodes": [
+            "OOSL-0015"
+          ],
+          "selectableReceivingPlacements": 1,
+          "unknownSourceIdentityCodesHeld": [
+            "OOSL-0005",
+            "OOSL-0006",
+            "OOSL-0011",
+            "OOSL-0012",
+            "OOSL-0014",
+            "OOSL-0016",
+            "OOSL-0019",
+            "OOSL-0034",
+            "OOSL-0052",
+            "OOSL-0059",
+            "OOSL-0063",
+            "OOSL-0070",
+            "OOSL-0129"
+          ],
+          "sourceIdentityConflictsHeld": [],
+          "multiSourceRequirementsHeld": [],
+          "agreementId": 547,
+          "agreementRecordVersion": 121,
+          "sourceUrl": "https://marketing-api-gateway.wgu.edu/partner/v1/public/partner-agreement/547"
+        },
+        "Saylor": {
+          "officialReceivingClaimsReviewed": 5,
+          "approvedSourceCodeCount": 5,
+          "independentlyVerifiedSelectableSourceCodes": [
+            "SAYA-0028",
+            "SAYA-0037"
+          ],
+          "selectableReceivingPlacements": 2,
+          "unknownSourceIdentityCodesHeld": [
+            "SAYA-0010",
+            "SAYA-0016",
+            "SAYA-0018"
+          ],
+          "sourceIdentityConflictsHeld": [],
+          "multiSourceRequirementsHeld": [],
+          "agreementId": 671,
+          "agreementRecordVersion": 108,
+          "sourceUrl": "https://marketing-api-gateway.wgu.edu/partner/v1/public/partner-agreement/671"
+        }
+      },
+      "allPossibleSourcesGloballyReviewed": false
+    }
+  },
+  "modelSourceIds": [
+    "wgu-bsaie-202607-curriculum-20261207",
+    "wgu-bsaie-202607-metadata-20261207",
+    "wgu-bsaie-transfer-guidelines-20261207",
+    "wgu-bsaie-sophia-7110-v242",
+    "wgu-bsaie-study-4424-v248",
+    "wgu-bsaie-straighterline-547-v121",
+    "wgu-bsaie-saylor-671-v108",
+    "wgu-bsaie-current-program-20261207",
+    "wgu-bsaie-printed-catalog-20261126",
+    "wgu-bsaie-e090-capstone-20261126",
+    "wgu-bsaie-undergraduate-transfer-policy-20261207",
+    "wgu-undergraduate-institutional-catalog-202611",
+    "wgu-undergraduate-residency-policy-23797-20260918",
+    "wgu-global-sophia--soph-0080-current-provider-2026-11-18",
+    "wgu-global-sophia--soph-0080-current-ace-2026-11-18",
+    "wgu-global-sophia--soph-0080-current-syllabus-2026-11-18",
+    "study-software-identity-sdcm-0034-2026-11-25",
+    "saylor-current-provider-credit-list-20261120",
+    "wgu-sophia-business-current",
+    "study-software-identity-sdcm-0068-2026-11-25",
+    "study-software-identity-sdcm-0042-2026-11-25",
+    "shared-sophia--liberty-core-soph-0024-current-ace-2026-11-24",
+    "shared-sophia--liberty-core-soph-0024-current-syllabus-2026-11-24",
+    "study-current-sdcm-0052-2026-11-20",
+    "shared-sophia--gcu-soph-0015-ace-2026-11-19",
+    "shared-sophia--gcu-soph-0015-provider-syllabus-2026-11-19",
+    "shared-sophia--sophia-ace-composition-i-period-2026-11-19",
+    "shared-sophia--gcu-soph-0030-ace-2026-11-19",
+    "shared-sophia--sophia-ace-current-organization-2026-11-19",
+    "study-current-sdcm-0057-2026-11-20",
+    "study-current-sdcm-0089-2026-11-20",
+    "study-software-identity-sdcm-0249-2026-11-25",
+    "study-software-identity-sdcm-0220-2026-11-25",
+    "study-software-identity-sdcm-0213-2026-11-25",
+    "study-software-identity-sdcm-0219-2026-11-25",
+    "study-software-identity-sdcm-0212-2026-11-25",
+    "study-software-identity-sdcm-0240-2026-11-25",
+    "study-software-ace-sdcm-0240-v3-2026-11-25",
+    "wgu-bsaie-sophia-0104-ace-2026-12-07",
+    "wgu-bsaie-sophia-0104-provider-2026-12-07",
+    "wgu-bsaie-sophia-0104-syllabus-2026-12-07",
+    "straighterline-oosl-0015-course-page-2026-11-20",
+    "study-software-identity-sdcm-0028-2026-11-25",
+    "wgu-bsaie-sophia-0070-ace-2026-12-07",
+    "wgu-bsaie-sophia-0070-provider-2026-12-07",
+    "wgu-bsaie-sophia-0070-syllabus-2026-12-07",
+    "study-software-identity-sdcm-0216-2026-11-25",
+    "study-current-sdcm-0016-2026-11-20",
+    "study-course-sdcm-0265-2026-11",
+    "study-software-identity-sdcm-0253-2026-11-25"
+  ],
+  "requirements": [
+    {"id":"bsaie-introduction-to-ai-engineering","code":"E077","title":"Introduction to AI Engineering","credits":3,"category":"core","sourceIds":["wgu-bsaie-202607-curriculum-20261207"],"institutionalOnly":false,"group":"artificial-intelligence","curriculumAreaEvidence":{"areaOfStudy":"Artificial Intelligence","sourceIds":["wgu-bsaie-202607-curriculum-20261207"],"programId":244,"catalogTerm":"202607","ledgerSha256":"29788e43298f8a077421fb09f3f95d160f1cde981cdcd2035bff6452376fc13b"},"quotes":[{"sourceId":"wgu-bsaie-202607-curriculum-20261207","text":"\"courseCode\":\"E077\",\"courseName\":\"Introduction to AI Engineering\",\"courseDescription\":\"This course provides a foundational introduction to AI engineering while developing the programming and mathematical readiness needed for success in the AI Engineering program. Learners build introductory Python skills through variables, data types, operators, basic data structures, conditional logic, loops, and simple functions, while strengthening foundational mathematics through numeric reasoning, algebraic expressions, variables, and basic equations. Students examine how programming, mathematics, and engineering principles support the design and development of real-world AI systems and explore how AI engineering differs from related fields such as data science and academic research. The course also introduces key considerations in applied AI engineering, including scalability, reliability, human oversight, and responsible use of AI technologies.\",\"competencyUnits\":\"3\",\"areaOfStudy\":\"Artificial Intelligence\""}]},
+    {"id":"bsaie-object-oriented-programming-in-python","code":"E066","title":"Object Oriented Programming in Python","credits":3,"category":"core","sourceIds":["wgu-bsaie-202607-curriculum-20261207"],"institutionalOnly":false,"group":"programming","curriculumAreaEvidence":{"areaOfStudy":"Programming","sourceIds":["wgu-bsaie-202607-curriculum-20261207"],"programId":244,"catalogTerm":"202607","ledgerSha256":"29788e43298f8a077421fb09f3f95d160f1cde981cdcd2035bff6452376fc13b"},"quotes":[{"sourceId":"wgu-bsaie-202607-curriculum-20261207","text":"\"courseCode\":\"E066\",\"courseName\":\"Object Oriented Programming in Python\",\"courseDescription\":\"This course bridges foundational programming skills to advanced object-oriented concepts, empowering learners to design and implement robust, scalable applications. It emphasizes the core pillars of object-oriented programming such as inheritance, composition, encapsulation, abstraction, and polymorphism while introducing data structure fundamentals. Learners will define and extend class hierarchies, apply method overriding, work with polymorphic collections, and traverse data structures using iterative and recursive techniques. Through practical problem-solving, the course reinforces code reusability and equips learners to apply object-oriented principles for efficient, maintainable solutions.\",\"competencyUnits\":\"3\",\"areaOfStudy\":\"Programming\""}]},
+    {"id":"bsaie-calculus-i","code":"E067","title":"Calculus I","credits":4,"category":"core","sourceIds":["wgu-bsaie-202607-curriculum-20261207"],"institutionalOnly":false,"group":"mathematics-content","curriculumAreaEvidence":{"areaOfStudy":"Mathematics Content","sourceIds":["wgu-bsaie-202607-curriculum-20261207"],"programId":244,"catalogTerm":"202607","ledgerSha256":"29788e43298f8a077421fb09f3f95d160f1cde981cdcd2035bff6452376fc13b"},"quotes":[{"sourceId":"wgu-bsaie-202607-curriculum-20261207","text":"\"courseCode\":\"E067\",\"courseName\":\"Calculus I\",\"courseDescription\":\"Calculus I introduces the fundamental ideas of limits, derivatives, anti-derivatives, and basic differential equations as tools for modeling and solving real-world problems. Students explore how functions behave, how rates of change are measured and optimized, and how derivatives lead to applications in linear approximations and optimization. The basics of how accumulated quantities (antiderivatives) are computed using the Fundamental Theorem of Calculus are also introduced. Emphasis is placed on polynomial, exponential, logarithmic, and trigonometric functions, with applications drawn from science, engineering, economics, and technology. Students will focus on conceptual understanding, graphical interpretation, and applied problem-solving rather than formal proofs. By the end of the course, students will be able to analyze change, model systems, and apply calculus techniques to practical scenarios. \",\"competencyUnits\":\"4\",\"areaOfStudy\":\"Mathematics Content\""}]},
+    {"id":"bsaie-health-fitness-and-wellness","code":"C458","title":"Health, Fitness, and Wellness","credits":4,"category":"general","sourceIds":["wgu-bsaie-202607-curriculum-20261207"],"institutionalOnly":false,"group":"general-education","curriculumAreaEvidence":{"areaOfStudy":"General Education","sourceIds":["wgu-bsaie-202607-curriculum-20261207"],"programId":244,"catalogTerm":"202607","ledgerSha256":"29788e43298f8a077421fb09f3f95d160f1cde981cdcd2035bff6452376fc13b"},"quotes":[{"sourceId":"wgu-bsaie-202607-curriculum-20261207","text":"\"courseCode\":\"C458\",\"courseName\":\"Health, Fitness, and Wellness\",\"courseDescription\":\"Health, Fitness, and Wellness focuses on the importance and foundations of good health and physical fitness, particularly for children and adolescents. This course addresses health, nutrition, and fitness, and substance use and abuse.\",\"competencyUnits\":\"4\",\"areaOfStudy\":\"General Education\""}]},
+    {"id":"bsaie-web-development-foundations","code":"D276","title":"Web Development Foundations","credits":3,"category":"core","sourceIds":["wgu-bsaie-202607-curriculum-20261207"],"institutionalOnly":false,"group":"web-development","curriculumAreaEvidence":{"areaOfStudy":"Web Development","sourceIds":["wgu-bsaie-202607-curriculum-20261207"],"programId":244,"catalogTerm":"202607","ledgerSha256":"29788e43298f8a077421fb09f3f95d160f1cde981cdcd2035bff6452376fc13b"},"quotes":[{"sourceId":"wgu-bsaie-202607-curriculum-20261207","text":"\"courseCode\":\"D276\",\"courseName\":\"Web Development Foundations\",\"courseDescription\":\"Welcome to Web Development Foundations! In this course you will learn about web design and development using HTML and CSS. This course employs the zyBooks learning platform which contains all the necessary reading materials, knowledge checks, and hands-on activities to prepare you for the course assessment. For the best understanding of the course content, complete each chapter. There are no prerequisites. Competency will be demonstrated with a performance assessment. \\n\",\"competencyUnits\":\"3\",\"areaOfStudy\":\"Web Development\""}]},
+    {"id":"bsaie-applied-probability-and-statistics","code":"C955","title":"Applied Probability and Statistics","credits":3,"category":"general","sourceIds":["wgu-bsaie-202607-curriculum-20261207"],"institutionalOnly":false,"group":"general-education","curriculumAreaEvidence":{"areaOfStudy":"General Education","sourceIds":["wgu-bsaie-202607-curriculum-20261207"],"programId":244,"catalogTerm":"202607","ledgerSha256":"29788e43298f8a077421fb09f3f95d160f1cde981cdcd2035bff6452376fc13b"},"quotes":[{"sourceId":"wgu-bsaie-202607-curriculum-20261207","text":"\"courseCode\":\"C955\",\"courseName\":\"Applied Probability and Statistics\",\"courseDescription\":\"Applied Probability and Statistics is designed to help students develop competence in the fundamental concepts of basic statistics including: introductory algebra and graphing; descriptive statistics; regression and correlation; and probability. Statistical data and probability are often used in everyday life, science, business, information technology, and educational settings to make informed decisions about the validity of studies and the effect of data on decisions. This course discusses what constitutes sound research design and how to appropriately model phenomena using statistical data. Additionally, the content covers simple probability calculations, based on events that occur in the business and IT industries. No prerequisites are required for this course.\",\"competencyUnits\":\"3\",\"areaOfStudy\":\"General Education\""}]},
+    {"id":"bsaie-calculus-ii-for-engineers","code":"E078","title":"Calculus II for Engineers","credits":3,"category":"core","sourceIds":["wgu-bsaie-202607-curriculum-20261207"],"institutionalOnly":false,"group":"mathematics","curriculumAreaEvidence":{"areaOfStudy":"Mathematics","sourceIds":["wgu-bsaie-202607-curriculum-20261207"],"programId":244,"catalogTerm":"202607","ledgerSha256":"29788e43298f8a077421fb09f3f95d160f1cde981cdcd2035bff6452376fc13b"},"quotes":[{"sourceId":"wgu-bsaie-202607-curriculum-20261207","text":"\"courseCode\":\"E078\",\"courseName\":\"Calculus II for Engineers\",\"courseDescription\":\"This course advances learners’ understanding of calculus with a focus on integration techniques, sequences and series, differential equations, and alternative coordinate systems. Learners apply advanced integration and numerical approximation methods to model and solve engineering and computational problems, analyze infinite processes using sequences, series, and convergence tests, and represent dynamic systems through separable differential equations, parametric equations, and polar coordinates. Emphasizing real-world applications, the course highlights the role of calculus in optimization, numerical methods, and systematic problem-solving across engineering disciplines.\",\"competencyUnits\":\"3\",\"areaOfStudy\":\"Mathematics\""}]},
+    {"id":"bsaie-data-management-foundations","code":"D426","title":"Data Management - Foundations","credits":3,"category":"core","sourceIds":["wgu-bsaie-202607-curriculum-20261207"],"institutionalOnly":false,"group":"data-management","curriculumAreaEvidence":{"areaOfStudy":"Data Management","sourceIds":["wgu-bsaie-202607-curriculum-20261207"],"programId":244,"catalogTerm":"202607","ledgerSha256":"29788e43298f8a077421fb09f3f95d160f1cde981cdcd2035bff6452376fc13b"},"quotes":[{"sourceId":"wgu-bsaie-202607-curriculum-20261207","text":"\"courseCode\":\"D426\",\"courseName\":\"Data Management - Foundations\",\"courseDescription\":\"Data Management Foundations offers an introduction in creating conceptual, logical and physical data models.  Students gain skills in creating databases and tables in SQL-enabled database management systems, as well as skills in normalizing databases. No prerequisites are required for this course.\",\"competencyUnits\":\"3\",\"areaOfStudy\":\"Data Management\""}]},
+    {"id":"bsaie-network-and-security-foundations","code":"D315","title":"Network and Security - Foundations","credits":3,"category":"core","sourceIds":["wgu-bsaie-202607-curriculum-20261207"],"institutionalOnly":false,"group":"network-and-security","curriculumAreaEvidence":{"areaOfStudy":"Network and Security","sourceIds":["wgu-bsaie-202607-curriculum-20261207"],"programId":244,"catalogTerm":"202607","ledgerSha256":"29788e43298f8a077421fb09f3f95d160f1cde981cdcd2035bff6452376fc13b"},"quotes":[{"sourceId":"wgu-bsaie-202607-curriculum-20261207","text":"\"courseCode\":\"D315\",\"courseName\":\"Network and Security - Foundations\",\"courseDescription\":\"Network and Security - Foundations introduces learners to the basic network systems and concepts related to networking technologies. Learners will gain skills in applying network security concepts for business continuity, data access, and confidentiality, and in identifying solutions for compliance with security guidance.\",\"competencyUnits\":\"3\",\"areaOfStudy\":\"Network and Security\""}]},
+    {"id":"bsaie-version-control","code":"D197","title":"Version Control","credits":1,"category":"core","sourceIds":["wgu-bsaie-202607-curriculum-20261207"],"institutionalOnly":false,"group":"full-stack-engineering","curriculumAreaEvidence":{"areaOfStudy":"Full Stack Engineering","sourceIds":["wgu-bsaie-202607-curriculum-20261207"],"programId":244,"catalogTerm":"202607","ledgerSha256":"29788e43298f8a077421fb09f3f95d160f1cde981cdcd2035bff6452376fc13b"},"quotes":[{"sourceId":"wgu-bsaie-202607-curriculum-20261207","text":"\"courseCode\":\"D197\",\"courseName\":\"Version Control\",\"courseDescription\":\"Version control is critical to maintaining software and enabling scalability solutions. A best practice for any programming project that requires multiple files uses version control. Version control enables teams to have collaborative workflows and enhances the software development lifecycle.  This course introduces students to the basics of publishing, retrieving, branching, and cloning.  There are no prerequisites for this course.\",\"competencyUnits\":\"1\",\"areaOfStudy\":\"Full Stack Engineering\""}]},
+    {"id":"bsaie-calculus-iii-for-engineers","code":"E079","title":"Calculus III for Engineers","credits":3,"category":"core","sourceIds":["wgu-bsaie-202607-curriculum-20261207"],"institutionalOnly":false,"group":"mathematics-education","curriculumAreaEvidence":{"areaOfStudy":"Mathematics Education","sourceIds":["wgu-bsaie-202607-curriculum-20261207"],"programId":244,"catalogTerm":"202607","ledgerSha256":"29788e43298f8a077421fb09f3f95d160f1cde981cdcd2035bff6452376fc13b"},"quotes":[{"sourceId":"wgu-bsaie-202607-curriculum-20261207","text":"\"courseCode\":\"E079\",\"courseName\":\"Calculus III for Engineers\",\"courseDescription\":\"This course extends calculus into multiple dimensions and vector analysis, emphasizing mathematical tools essential for engineering applications. Learners apply vector operations in two and three dimensions and use multivariable differentiation techniques to model and solve optimization and engineering problems. The course also focuses on analyzing vector fields through line, surface, and volume integrals to model physical and computational systems. Applications include engineering systems, physics‑based modeling, and optimization problems relevant to artificial intelligence and related engineering fields.\",\"competencyUnits\":\"3\",\"areaOfStudy\":\"Mathematics Education\""}]},
+    {"id":"bsaie-ai-engineering-with-c","code":"E080","title":"AI Engineering with C#","credits":3,"category":"core","sourceIds":["wgu-bsaie-202607-curriculum-20261207"],"institutionalOnly":false,"group":"software-development","curriculumAreaEvidence":{"areaOfStudy":"Software Development","sourceIds":["wgu-bsaie-202607-curriculum-20261207"],"programId":244,"catalogTerm":"202607","ledgerSha256":"29788e43298f8a077421fb09f3f95d160f1cde981cdcd2035bff6452376fc13b"},"quotes":[{"sourceId":"wgu-bsaie-202607-curriculum-20261207","text":"\"courseCode\":\"E080\",\"courseName\":\"AI Engineering with C#\",\"courseDescription\":\"This course is the first in a three-course C# sequence within the BSAIE program (AI Engineering with C#, Advanced C#, and C# .NET Backend Development). Building on students’ prior experience with Python and object-oriented programming, the course transitions learners to C# as a second programming language. Students design and develop functional C# applications that apply programming logic, incorporate user interface elements, manage basic data input and output, and integrate external libraries and services, including AI-enabled components. The course emphasizes applied software engineering practices, including code modularity, control flow, and the translation of object-oriented concepts from Python to C#. AI integration is introduced at a foundational, application level, focusing on incorporating existing AI services or libraries rather than developing or training AI models. This course is not beginner-focused and assumes prior coding experience. It prepares students for continued work in backend engineering with C# while also establishing foundational AI integration skills relevant to both the BSAIE and BSSWE programs.\",\"competencyUnits\":\"3\",\"areaOfStudy\":\"Software Development\""}]},
+    {"id":"bsaie-composition-successful-self-expression","code":"D270","title":"Composition: Successful Self-Expression","credits":3,"category":"general","sourceIds":["wgu-bsaie-202607-curriculum-20261207"],"institutionalOnly":false,"group":"general-education","curriculumAreaEvidence":{"areaOfStudy":"General Education","sourceIds":["wgu-bsaie-202607-curriculum-20261207"],"programId":244,"catalogTerm":"202607","ledgerSha256":"29788e43298f8a077421fb09f3f95d160f1cde981cdcd2035bff6452376fc13b"},"quotes":[{"sourceId":"wgu-bsaie-202607-curriculum-20261207","text":"\"courseCode\":\"D270\",\"courseName\":\"Composition: Successful Self-Expression\",\"courseDescription\":\"Welcome to Composition: Successful Self-Expression! In this course, you will focus on four main topics: professional writing for a cross-cultural audience, narrowing research topics and questions, researching for content to support a topic, and referencing research sources. Each section includes learning opportunities through readings, videos, audio, and other relevant resources. Assessment activities with feedback also provide opportunities to check your learning, practice, and show how well you understand course content. Because the course is self-paced, you may move through the material as quickly or as slowly as you need to gain proficiency in the seven competencies that will be covered in the final assessment. If you have no prior knowledge or experience, you can expect to spend 30-40 hours on the course content. You will demonstrate competency through a performance assessment. There is no prerequisite for this course and there is no specific technical knowledge needed.\",\"competencyUnits\":\"3\",\"areaOfStudy\":\"General Education\""}]},
+    {"id":"bsaie-applied-discrete-mathematics","code":"E071","title":"Applied Discrete Mathematics","credits":3,"category":"core","sourceIds":["wgu-bsaie-202607-curriculum-20261207"],"institutionalOnly":false,"group":"mathematics-content","curriculumAreaEvidence":{"areaOfStudy":"Mathematics Content","sourceIds":["wgu-bsaie-202607-curriculum-20261207"],"programId":244,"catalogTerm":"202607","ledgerSha256":"29788e43298f8a077421fb09f3f95d160f1cde981cdcd2035bff6452376fc13b"},"quotes":[{"sourceId":"wgu-bsaie-202607-curriculum-20261207","text":"\"courseCode\":\"E071\",\"courseName\":\"Applied Discrete Mathematics\",\"courseDescription\":\"Applied Discrete Mathematics introduces the foundational mathematical structures that underpin modern technology. Topics include logic, Boolean algebra, sets, functions, relations, graphs, combinatorics, and modular arithmetic, with emphasis on their applications to technology concepts such as Boolean algebra and structures, password complexity, access control models, network topologies, and cryptography. Students will not focus on abstract proofs but will instead learn how discrete mathematics informs real-world technology structures and practices. By the end of the course, students will be able to apply mathematical reasoning to technology scenarios, analyze system vulnerabilities through discrete models, and explain the mathematical principles behind technological architectures and protocols.\",\"competencyUnits\":\"3\",\"areaOfStudy\":\"Mathematics Content\""}]},
+    {"id":"bsaie-azure-ai-fundamentals","code":"E081","title":"Azure AI Fundamentals","credits":3,"category":"core","sourceIds":["wgu-bsaie-202607-curriculum-20261207"],"institutionalOnly":false,"group":"artificial-intelligence","curriculumAreaEvidence":{"areaOfStudy":"Artificial Intelligence","sourceIds":["wgu-bsaie-202607-curriculum-20261207"],"programId":244,"catalogTerm":"202607","ledgerSha256":"29788e43298f8a077421fb09f3f95d160f1cde981cdcd2035bff6452376fc13b"},"quotes":[{"sourceId":"wgu-bsaie-202607-curriculum-20261207","text":"\"courseCode\":\"E081\",\"courseName\":\"Azure AI Fundamentals\",\"courseDescription\":\"This course provides learners with a foundational understanding of artificial intelligence concepts and how they are applied through Microsoft Azure services. The course emphasizes AI workloads and responsible AI, machine learning, computer vision, natural language processing, and generative AI, providing a very fundamental introduction to the foundations of each and how to implement them through Azure services. This course is designed to prepare learners for Exam AI900 Azure AI Fundamentals Microsoft Certification.\",\"competencyUnits\":\"3\",\"areaOfStudy\":\"Artificial Intelligence\""}]},
+    {"id":"bsaie-linear-algebra-for-engineers","code":"E082","title":"Linear Algebra for Engineers","credits":3,"category":"core","sourceIds":["wgu-bsaie-202607-curriculum-20261207"],"institutionalOnly":false,"group":"mathematics","curriculumAreaEvidence":{"areaOfStudy":"Mathematics","sourceIds":["wgu-bsaie-202607-curriculum-20261207"],"programId":244,"catalogTerm":"202607","ledgerSha256":"29788e43298f8a077421fb09f3f95d160f1cde981cdcd2035bff6452376fc13b"},"quotes":[{"sourceId":"wgu-bsaie-202607-curriculum-20261207","text":"\"courseCode\":\"E082\",\"courseName\":\"Linear Algebra for Engineers\",\"courseDescription\":\"This course develops foundational linear algebra knowledge and applies it to engineering and computing problems. Learners use matrix methods to formulate and solve systems of linear equations, analyze vector spaces and linear transformations to represent and manipulate multidimensional data, and determine eigenvalues, eigenvectors, and matrix factorizations to evaluate system behavior and optimize solutions. Emphasis is placed on applying mathematical principles to model, analyze, and solve real world problems, including applications in data representation, optimization, and the mathematical foundations of machine learning. The course builds on prior coursework in calculus for engineering and programming.\",\"competencyUnits\":\"3\",\"areaOfStudy\":\"Mathematics\""}]},
+    {"id":"bsaie-data-structures-and-algorithms-i","code":"C949","title":"Data Structures and Algorithms I","credits":4,"category":"core","sourceIds":["wgu-bsaie-202607-curriculum-20261207"],"institutionalOnly":false,"group":"computer-science","curriculumAreaEvidence":{"areaOfStudy":"Computer Science","sourceIds":["wgu-bsaie-202607-curriculum-20261207"],"programId":244,"catalogTerm":"202607","ledgerSha256":"29788e43298f8a077421fb09f3f95d160f1cde981cdcd2035bff6452376fc13b"},"quotes":[{"sourceId":"wgu-bsaie-202607-curriculum-20261207","text":"\"courseCode\":\"C949\",\"courseName\":\"Data Structures and Algorithms I\",\"courseDescription\":\"Data Structures and Algorithms I covers the fundamentals of dynamic data structures, such as bags, lists, stacks, queues, trees, and hash tables with their associated algorithms. This course discusses object-oriented design and abstract data types as design paradigms. The course emphasizes problem-solving and techniques for designing efficient, maintainable software applications. Students will implement simple applications using the techniques learned.\",\"competencyUnits\":\"4\",\"areaOfStudy\":\"Computer Science\""}]},
+    {"id":"bsaie-discrete-mathematics-ii","code":"C960","title":"Discrete Mathematics II","credits":4,"category":"general","sourceIds":["wgu-bsaie-202607-curriculum-20261207"],"institutionalOnly":false,"group":"general-education","curriculumAreaEvidence":{"areaOfStudy":"General Education","sourceIds":["wgu-bsaie-202607-curriculum-20261207"],"programId":244,"catalogTerm":"202607","ledgerSha256":"29788e43298f8a077421fb09f3f95d160f1cde981cdcd2035bff6452376fc13b"},"quotes":[{"sourceId":"wgu-bsaie-202607-curriculum-20261207","text":"\"courseCode\":\"C960\",\"courseName\":\"Discrete Mathematics II\",\"courseDescription\":\"Discrete Mathematics II addresses abstract, discrete, computational methods used in computer science. In particular, this class introduces searching and sorting algorithms; big-O estimates; number theory and cryptography; recursion and induction; counting and advanced counting techniques; discrete probability; and modeling computation. This course emphasizes applications in computer science. Discrete Mathematics I is a prerequisite for this course.\",\"competencyUnits\":\"4\",\"areaOfStudy\":\"General Education\""}]},
+    {"id":"bsaie-data-structures-and-algorithms-ii","code":"C950","title":"Data Structures and Algorithms II","credits":4,"category":"core","sourceIds":["wgu-bsaie-202607-curriculum-20261207"],"institutionalOnly":false,"group":"computer-science","curriculumAreaEvidence":{"areaOfStudy":"Computer Science","sourceIds":["wgu-bsaie-202607-curriculum-20261207"],"programId":244,"catalogTerm":"202607","ledgerSha256":"29788e43298f8a077421fb09f3f95d160f1cde981cdcd2035bff6452376fc13b"},"quotes":[{"sourceId":"wgu-bsaie-202607-curriculum-20261207","text":"\"courseCode\":\"C950\",\"courseName\":\"Data Structures and Algorithms II\",\"courseDescription\":\"Data Structures and Algorithms II explores the analysis and implementation of high-performance data structures and supporting algorithms, including graphs, hashing, self-adjusting data structures, set representations, and dynamic programming. The course also introduces students to NP-complete problems. The course discusses how to use Python techniques to implement software solutions for problems of memory management and data compression. This course has two prerequisites: Data Structures and Algorithms I and Discrete Math II. \",\"competencyUnits\":\"4\",\"areaOfStudy\":\"Computer Science\""}]},
+    {"id":"bsaie-big-data-foundations","code":"D495","title":"Big Data Foundations","credits":4,"category":"core","sourceIds":["wgu-bsaie-202607-curriculum-20261207"],"institutionalOnly":false,"group":"data-science","curriculumAreaEvidence":{"areaOfStudy":"Data Science","sourceIds":["wgu-bsaie-202607-curriculum-20261207"],"programId":244,"catalogTerm":"202607","ledgerSha256":"29788e43298f8a077421fb09f3f95d160f1cde981cdcd2035bff6452376fc13b"},"quotes":[{"sourceId":"wgu-bsaie-202607-curriculum-20261207","text":"\"courseCode\":\"D495\",\"courseName\":\"Big Data Foundations\",\"courseDescription\":\"Big Data Foundations provides an in-depth introduction to big data concepts, terminology, and applications. You will learn the risks and challenges of working with extremely large data sets. The course introduces tools and techniques for working with big data. The course covers selection criteria for relational and non-relational data architectures and cloud-native data storage concepts. It also provides a historical perspective on the evolution of big data storage approaches. Data warehousing, data lakes, and data lakehouses are introduced, and design principles for each are explained. Learners design aspects of big data architecture and big data processing to address given business requirements.\",\"competencyUnits\":\"4\",\"areaOfStudy\":\"Data Science\""}]},
+    {"id":"bsaie-introduction-to-systems-thinking-and-applications","code":"D459","title":"Introduction to Systems Thinking and Applications","credits":3,"category":"general","sourceIds":["wgu-bsaie-202607-curriculum-20261207"],"institutionalOnly":false,"group":"general-education","curriculumAreaEvidence":{"areaOfStudy":"General Education","sourceIds":["wgu-bsaie-202607-curriculum-20261207"],"programId":244,"catalogTerm":"202607","ledgerSha256":"29788e43298f8a077421fb09f3f95d160f1cde981cdcd2035bff6452376fc13b"},"quotes":[{"sourceId":"wgu-bsaie-202607-curriculum-20261207","text":"\"courseCode\":\"D459\",\"courseName\":\"Introduction to Systems Thinking and Applications\",\"courseDescription\":\"Introduction to Systems Thinking and Applications provides learners with the skills required to engage in a holistic systems-based approach to analyzing complex problems and solutions. This course introduces the foundational concepts and principles of systems thinking and provides opportunities to use a systems thinking approach to analyze and evaluate real-world case studies. The course will culminate with using systems thinking to develop a solution to an authentic complex problem. This course has no prerequisites, but general education math (C955 or C957) is preferred. Because the course is self-paced, learners may move through the material as quickly or as slowly as needed, with the goal of demonstrating proficiency in the five competencies covered in the final assessment. If learners have no prior knowledge of this material, they can expect to spend 30 to 40 hours on the course content.\",\"competencyUnits\":\"3\",\"areaOfStudy\":\"General Education\""}]},
+    {"id":"bsaie-mathematics-of-ai","code":"E083","title":"Mathematics of AI","credits":3,"category":"core","sourceIds":["wgu-bsaie-202607-curriculum-20261207","wgu-bsaie-transfer-guidelines-20261207"],"institutionalOnly":true,"group":"mathematics","curriculumAreaEvidence":{"areaOfStudy":"Mathematics","sourceIds":["wgu-bsaie-202607-curriculum-20261207"],"programId":244,"catalogTerm":"202607","ledgerSha256":"29788e43298f8a077421fb09f3f95d160f1cde981cdcd2035bff6452376fc13b"},"quotes":[{"sourceId":"wgu-bsaie-202607-curriculum-20261207","text":"\"courseCode\":\"E083\",\"courseName\":\"Mathematics of AI\",\"courseDescription\":\"This course enables learners to apply advanced mathematics, including calculus, linear algebra, probability, statistics, and optimization, to analyze and solve problems in artificial intelligence engineering. Learners use mathematical reasoning to model, analyze, and evaluate machine learning and deep learning systems, with emphasis on model training dynamics, generalization, stability, and performance. The course develops learners’ ability to analyze complex AI engineering problems by applying linear algebra techniques such as vector spaces and matrix factorizations, evaluate gradients, loss surfaces, and convergence behavior using multivariable calculus and optimization, and assess uncertainty and performance through probability, statistics, and information theory. Learners conduct computational experiments and data-driven analysis using Python, NumPy, and appropriate machine learning libraries to validate mathematical models and support engineering decisions. Throughout the course, learners demonstrate the ability to interpret results, draw justified conclusions, and communicate mathematical reasoning in the context of AI system design and evaluation.\",\"competencyUnits\":\"3\",\"areaOfStudy\":\"Mathematics\""},{"sourceId":"wgu-bsaie-transfer-guidelines-20261207","text":"\"PAMS_bannerCode\":\"E083\",\"transferArea\":\"Non-Transferable\""}]},
+    {"id":"bsaie-advanced-c","code":"E084","title":"Advanced C#","credits":3,"category":"core","sourceIds":["wgu-bsaie-202607-curriculum-20261207"],"institutionalOnly":false,"group":"artificial-intelligence","curriculumAreaEvidence":{"areaOfStudy":"Artificial Intelligence","sourceIds":["wgu-bsaie-202607-curriculum-20261207"],"programId":244,"catalogTerm":"202607","ledgerSha256":"29788e43298f8a077421fb09f3f95d160f1cde981cdcd2035bff6452376fc13b"},"quotes":[{"sourceId":"wgu-bsaie-202607-curriculum-20261207","text":"\"courseCode\":\"E084\",\"courseName\":\"Advanced C#\",\"courseDescription\":\"This course is the second in a series of three C# courses in BSAIE (AI Engineering with C#\\u003eAdvanced C#\\u003eC# .NET Backend Development). This course builds on prior exposure to programming logic and introductory C# applications, learners develop proficiency with advanced C# language features and core .NET libraries to build reliable, scalable, and maintainable software components. Learners apply asynchronous programming patterns, modern C# constructs, and standard libraries to design production ready components with clear boundaries and contracts that support integration scenarios such as packaging, serving, and consuming external services. The course emphasizes professional software engineering practices, including secure input handling, abuse resistant design, safe failure behaviors, and the implementation of a structured testing strategy with automated validation and regression considerations to support production readiness. These practices prepare learners for backend service design and deployment in the subsequent course. \",\"competencyUnits\":\"3\",\"areaOfStudy\":\"Artificial Intelligence\""}]},
+    {"id":"bsaie-introduction-to-communication-connecting-with-others","code":"D268","title":"Introduction to Communication: Connecting with Others","credits":3,"category":"general","sourceIds":["wgu-bsaie-202607-curriculum-20261207"],"institutionalOnly":false,"group":"general-education","curriculumAreaEvidence":{"areaOfStudy":"General Education","sourceIds":["wgu-bsaie-202607-curriculum-20261207"],"programId":244,"catalogTerm":"202607","ledgerSha256":"29788e43298f8a077421fb09f3f95d160f1cde981cdcd2035bff6452376fc13b"},"quotes":[{"sourceId":"wgu-bsaie-202607-curriculum-20261207","text":"\"courseCode\":\"D268\",\"courseName\":\"Introduction to Communication: Connecting with Others\",\"courseDescription\":\"Welcome to Introduction to Communication: Connecting with Others! It may seem like common knowledge that communication skills are important, and that communicating with others is inescapable in our everyday lives. While this may appear simplistic, the study of communication is actually complex, dynamic, and multifaceted. Strong communication skills are invaluable to strengthening a multitude of aspects of life. Specifically, this course will focus on communication in the professional setting, and present material from multiple vantage points, including communicating with others in a variety of contexts, across situations, and with diverse populations. Upon completion, you will have a deeper understanding of both your own and others’ communication behaviors, and a toolbox of effective behaviors to enhance your experience in the workplace.\",\"competencyUnits\":\"3\",\"areaOfStudy\":\"General Education\""}]},
+    {"id":"bsaie-ethical-engineering","code":"E068","title":"Ethical Engineering","credits":3,"category":"general","sourceIds":["wgu-bsaie-202607-curriculum-20261207"],"institutionalOnly":false,"group":"general-education","curriculumAreaEvidence":{"areaOfStudy":"General Education","sourceIds":["wgu-bsaie-202607-curriculum-20261207"],"programId":244,"catalogTerm":"202607","ledgerSha256":"29788e43298f8a077421fb09f3f95d160f1cde981cdcd2035bff6452376fc13b"},"quotes":[{"sourceId":"wgu-bsaie-202607-curriculum-20261207","text":"\"courseCode\":\"E068\",\"courseName\":\"Ethical Engineering\",\"courseDescription\":\"Ethical Engineering introduces learners to the ethical, professional, and societal responsibilities inherent in engineering practice. Learners examine the societal, economic, environmental, and global impacts of engineering decisions; interpret professional engineering codes of ethics; and apply ethical decision-making frameworks to real-world and historical engineering cases. Through case analysis and performance-based assessment, learners develop the judgment required to navigate ethical dilemmas in traditional and emerging engineering fields responsibly.\",\"competencyUnits\":\"3\",\"areaOfStudy\":\"General Education\""}]},
+    {"id":"bsaie-computer-architecture","code":"C952","title":"Computer Architecture","credits":3,"category":"core","sourceIds":["wgu-bsaie-202607-curriculum-20261207"],"institutionalOnly":false,"group":"computer-science","curriculumAreaEvidence":{"areaOfStudy":"Computer Science","sourceIds":["wgu-bsaie-202607-curriculum-20261207"],"programId":244,"catalogTerm":"202607","ledgerSha256":"29788e43298f8a077421fb09f3f95d160f1cde981cdcd2035bff6452376fc13b"},"quotes":[{"sourceId":"wgu-bsaie-202607-curriculum-20261207","text":"\"courseCode\":\"C952\",\"courseName\":\"Computer Architecture\",\"courseDescription\":\"Computer Architecture introduces students to concepts and characteristics of organization and architecture applied to modern computer systems, including performance, processor, memory, I/O, and multiprocessors to optimize system design, performance, and efficiency.\",\"competencyUnits\":\"3\",\"areaOfStudy\":\"Computer Science\""}]},
+    {"id":"bsaie-fundamentals-of-information-security","code":"D430","title":"Fundamentals of Information Security","credits":3,"category":"core","sourceIds":["wgu-bsaie-202607-curriculum-20261207"],"institutionalOnly":false,"group":"secure-systems-analysis-design","curriculumAreaEvidence":{"areaOfStudy":"Secure Systems Analysis & Design","sourceIds":["wgu-bsaie-202607-curriculum-20261207"],"programId":244,"catalogTerm":"202607","ledgerSha256":"29788e43298f8a077421fb09f3f95d160f1cde981cdcd2035bff6452376fc13b"},"quotes":[{"sourceId":"wgu-bsaie-202607-curriculum-20261207","text":"\"courseCode\":\"D430\",\"courseName\":\"Fundamentals of Information Security\",\"courseDescription\":\"This course lays the foundation for understanding terminology, principles, processes, and best practices of information security at local and global levels. It further provides an overview of basic security vulnerabilities and countermeasures for protecting information assets through planning and administrative controls within an organization. This course has no prerequisites.\",\"competencyUnits\":\"3\",\"areaOfStudy\":\"Secure Systems Analysis \\u0026 Design\""}]},
+    {"id":"bsaie-c-net-back-end-development","code":"E085","title":"C# .NET Back End Development","credits":3,"category":"core","sourceIds":["wgu-bsaie-202607-curriculum-20261207"],"institutionalOnly":false,"group":"software-development","curriculumAreaEvidence":{"areaOfStudy":"Software Development","sourceIds":["wgu-bsaie-202607-curriculum-20261207"],"programId":244,"catalogTerm":"202607","ledgerSha256":"29788e43298f8a077421fb09f3f95d160f1cde981cdcd2035bff6452376fc13b"},"quotes":[{"sourceId":"wgu-bsaie-202607-curriculum-20261207","text":"\"courseCode\":\"E085\",\"courseName\":\"C# .NET Back End Development\",\"courseDescription\":\"This course is the third in a three-course C# sequence in the BSAIE program (AI Engineering with C#, Advanced C#, and C# .NET Backend Development) and focuses on the development of enterprise-ready backend services using ASP.NET. Learners extend their C# proficiency into professional software engineering by designing and implementing RESTful APIs that meet both functional and non-functional requirements, including scalability, security, and maintainability. The course emphasizes validation of service behavior through comprehensive automated unit testing that addresses typical usage scenarios and edge cases. Learners also configure .NET applications for deployment, incorporating logging, monitoring, and metrics to support operational observability and ongoing service reliability. Through applied backend engineering practices, learners build the skills necessary to deploy and operate production-grade services and prepare for integrating AI models into real-world systems that require scalable, secure, and observable backend infrastructure.\",\"competencyUnits\":\"3\",\"areaOfStudy\":\"Software Development\""}]},
+    {"id":"bsaie-machine-learning","code":"D499","title":"Machine Learning","credits":3,"category":"core","sourceIds":["wgu-bsaie-202607-curriculum-20261207"],"institutionalOnly":false,"group":"data-science","curriculumAreaEvidence":{"areaOfStudy":"Data Science","sourceIds":["wgu-bsaie-202607-curriculum-20261207"],"programId":244,"catalogTerm":"202607","ledgerSha256":"29788e43298f8a077421fb09f3f95d160f1cde981cdcd2035bff6452376fc13b"},"quotes":[{"sourceId":"wgu-bsaie-202607-curriculum-20261207","text":"\"courseCode\":\"D499\",\"courseName\":\"Machine Learning\",\"courseDescription\":\"Machine Learning presents the end-to-end process of investigating data through a machine learning lens. Topics covered include: supervised and unsupervised learning algorithms, features that best represent data, commonly-used machine learning algorithms, and methods for evaluating the performance of machine learning algorithms.  \",\"competencyUnits\":\"3\",\"areaOfStudy\":\"Data Science\""}]},
+    {"id":"bsaie-computer-systems-for-ai","code":"E086","title":"Computer Systems for AI","credits":3,"category":"core","sourceIds":["wgu-bsaie-202607-curriculum-20261207"],"institutionalOnly":false,"group":"artificial-intelligence","curriculumAreaEvidence":{"areaOfStudy":"Artificial Intelligence","sourceIds":["wgu-bsaie-202607-curriculum-20261207"],"programId":244,"catalogTerm":"202607","ledgerSha256":"29788e43298f8a077421fb09f3f95d160f1cde981cdcd2035bff6452376fc13b"},"quotes":[{"sourceId":"wgu-bsaie-202607-curriculum-20261207","text":"\"courseCode\":\"E086\",\"courseName\":\"Computer Systems for AI\",\"courseDescription\":\"This course examines computer systems and architectures through the lens of AI engineering, emphasizing how hardware and software decisions shape the feasibility, performance, cost, and reliability of modern AI workloads. Learners analyze the roles of CPUs, GPUs, TPUs, memory hierarchies, storage, interconnects, and distributed systems in enabling efficient training and inference. The course emphasizes architectural tradeoffs, profiling and bottleneck diagnosis, and resource management strategies that influence latency, throughput, scalability, and operational constraints. Through applied analysis and system design activities, learners translate functional and non-functional requirements into concrete compute, memory, bandwidth, and power constraints across cloud, embedded, and edge environments. Learners evaluate failure modes and safe degradation behaviors and apply infrastructure foundations, including standardized runtime environments and repeatable configuration concepts, to support defensible deployment decisions. By the end of the course, learners can design and justify system architectures aligned to real-world AI production constraints and organizational objectives. pipelines, apply word embeddings, and use sequence-based and transformer-based models to complete tasks such as classification, sentiment analysis, and question answering. The course emphasizes rigorous evaluation beyond accuracy, using task-appropriate metrics, structured error analysis, and stress testing under realistic input variation, to identify failure modes and reliability risks. Learners also assess bias, safety, and responsible-use concerns (including generative AI risks when applicable) and produce governance artifacts that document intended use, limitations, evaluation results, and monitoring expectations. Through applied engineering work, learners demonstrate judgment in selecting methods and designing solutions that meet technical, ethical, and operational constraints.\",\"competencyUnits\":\"3\",\"areaOfStudy\":\"Artificial Intelligence\""}]},
+    {"id":"bsaie-deep-learning-for-ai-engineers","code":"E087","title":"Deep Learning for AI Engineers","credits":3,"category":"core","sourceIds":["wgu-bsaie-202607-curriculum-20261207"],"institutionalOnly":false,"group":"artificial-intelligence","curriculumAreaEvidence":{"areaOfStudy":"Artificial Intelligence","sourceIds":["wgu-bsaie-202607-curriculum-20261207"],"programId":244,"catalogTerm":"202607","ledgerSha256":"29788e43298f8a077421fb09f3f95d160f1cde981cdcd2035bff6452376fc13b"},"quotes":[{"sourceId":"wgu-bsaie-202607-curriculum-20261207","text":"\"courseCode\":\"E087\",\"courseName\":\"Deep Learning for AI Engineers\",\"courseDescription\":\"This course provides a foundational orientation to the field of AI engineering, focusing on the essential interplay between programming, mathematics, and real-world applications. Learners apply core programming principles and foundational mathematical ideas that support algorithmic thinking and analyze how these foundations enable the design and development of AI systems. Students also describe how AI engineering differs from related domains, such as data science and academic research, with an emphasis on applied engineering practice. Through conceptual frameworks, applied examples, and introductory analysis, students begin to understand the skills, mindset, and responsibilities of AI engineers, including considerations related to scalability, reliability, and responsible use of AI technologies. The course establishes a strong foundation for success in the AI Engineering program by clarifying expectations for rigor and by highlighting the relevance of foundational competencies for building trustworthy, impactful, and real-world AI solutions.\",\"competencyUnits\":\"3\",\"areaOfStudy\":\"Artificial Intelligence\""}]},
+    {"id":"bsaie-data-and-information-governance","code":"D494","title":"Data and Information Governance","credits":2,"category":"core","sourceIds":["wgu-bsaie-202607-curriculum-20261207"],"institutionalOnly":false,"group":"data-analytics","curriculumAreaEvidence":{"areaOfStudy":"Data Analytics","sourceIds":["wgu-bsaie-202607-curriculum-20261207"],"programId":244,"catalogTerm":"202607","ledgerSha256":"29788e43298f8a077421fb09f3f95d160f1cde981cdcd2035bff6452376fc13b"},"quotes":[{"sourceId":"wgu-bsaie-202607-curriculum-20261207","text":"\"courseCode\":\"D494\",\"courseName\":\"Data and Information Governance\",\"courseDescription\":\"Data and Information Governance provides learners with the knowledge that establishing rules of engagement, policies, procedures, and data stewardship is essential to exercising organizational control over—and extracting maximum value from—its data assets. Good data governance helps an organization lower costs, create efficiencies, and achieve its strategic goals and objectives. Data governance provides a framework for properly managing information across the entire data lifecycle and establishes strategies in support of disaster recovery and continuity of operations. This course will prepare IT professionals to assist their organization in the definition and implementation of best practices related to the planning and implementation of managed systems that meet business, technical, security, auditing, disaster recovery, and business continuity requirements.\",\"competencyUnits\":\"2\",\"areaOfStudy\":\"Data Analytics\""}]},
+    {"id":"bsaie-american-politics-and-the-us-constitution","code":"C963","title":"American Politics and the US Constitution","credits":3,"category":"general","sourceIds":["wgu-bsaie-202607-curriculum-20261207"],"institutionalOnly":false,"group":"general-education","curriculumAreaEvidence":{"areaOfStudy":"General Education","sourceIds":["wgu-bsaie-202607-curriculum-20261207"],"programId":244,"catalogTerm":"202607","ledgerSha256":"29788e43298f8a077421fb09f3f95d160f1cde981cdcd2035bff6452376fc13b"},"quotes":[{"sourceId":"wgu-bsaie-202607-curriculum-20261207","text":"\"courseCode\":\"C963\",\"courseName\":\"American Politics and the US Constitution\",\"courseDescription\":\"American Politics and the U.S. Constitution examines the evolution of representative government in the United States and the changing interpretations of the civil rights and civil liberties protected by the Constitution. This course will give candidates an understanding of the powers of the branches of the federal government, the continual tensions inherent in a federal system, the shifting relationship between state and federal governments, and the interactions between elected officials and the ever-changing electorate. This course will focus on such topics as the role of a free press in a democracy, the impact of changing demographics on American politics, and the debates over and expansion of civil rights. Upon completion of the course, candidates should be able to explain the basic functions of the federal government, describe the forces that shape American policy and politics, and be better prepared to participate in America’s civic institutions. This course has no prerequisite. \",\"competencyUnits\":\"3\",\"areaOfStudy\":\"General Education\""}]},
+    {"id":"bsaie-machine-learning-devops","code":"D501","title":"Machine Learning DevOps","credits":2,"category":"core","sourceIds":["wgu-bsaie-202607-curriculum-20261207"],"institutionalOnly":false,"group":"data-science","curriculumAreaEvidence":{"areaOfStudy":"Data Science","sourceIds":["wgu-bsaie-202607-curriculum-20261207"],"programId":244,"catalogTerm":"202607","ledgerSha256":"29788e43298f8a077421fb09f3f95d160f1cde981cdcd2035bff6452376fc13b"},"quotes":[{"sourceId":"wgu-bsaie-202607-curriculum-20261207","text":"\"courseCode\":\"D501\",\"courseName\":\"Machine Learning DevOps\",\"courseDescription\":\"Machine Learning DevOps focuses on the software engineering fundamentals needed to successfully streamline the deployment of data and machine learning models in a production-level environment. Students will build the DevOps skills required to automate the various aspects and stages of machine learning model building and monitoring over time.\",\"competencyUnits\":\"2\",\"areaOfStudy\":\"Data Science\""}]},
+    {"id":"bsaie-natural-language-processing-for-ai-engineers","code":"E088","title":"Natural Language Processing for AI Engineers","credits":3,"category":"core","sourceIds":["wgu-bsaie-202607-curriculum-20261207"],"institutionalOnly":false,"group":"artificial-intelligence","curriculumAreaEvidence":{"areaOfStudy":"Artificial Intelligence","sourceIds":["wgu-bsaie-202607-curriculum-20261207"],"programId":244,"catalogTerm":"202607","ledgerSha256":"29788e43298f8a077421fb09f3f95d160f1cde981cdcd2035bff6452376fc13b"},"quotes":[{"sourceId":"wgu-bsaie-202607-curriculum-20261207","text":"\"courseCode\":\"E088\",\"courseName\":\"Natural Language Processing for AI Engineers\",\"courseDescription\":\"This course develops students’ ability to apply natural language processing (NLP) techniques to solve engineering problems involving human language data. Learners implement reproducible text preprocessing and tokenization pipelines, apply word embeddings, and use sequence-based and transformer-based models to complete tasks such as classification, sentiment analysis, and question answering. The course emphasizes rigorous evaluation beyond accuracy, using task-appropriate metrics, structured error analysis, and stress testing under realistic input variation, to identify failure modes and reliability risks. Learners also assess bias, safety, and responsible-use concerns (including generative AI risks when applicable) and produce governance artifacts that document intended use, limitations, evaluation results, and monitoring expectations. Through applied engineering work, learners demonstrate judgment in selecting methods and designing solutions that meet technical, ethical, and operational constraints.\",\"competencyUnits\":\"3\",\"areaOfStudy\":\"Artificial Intelligence\""}]},
+    {"id":"bsaie-general-chemistry-i","code":"D843","title":"General Chemistry I","credits":3,"category":"core","sourceIds":["wgu-bsaie-202607-curriculum-20261207"],"institutionalOnly":false,"group":"general-science-content","curriculumAreaEvidence":{"areaOfStudy":"General Science Content","sourceIds":["wgu-bsaie-202607-curriculum-20261207"],"programId":244,"catalogTerm":"202607","ledgerSha256":"29788e43298f8a077421fb09f3f95d160f1cde981cdcd2035bff6452376fc13b"},"quotes":[{"sourceId":"wgu-bsaie-202607-curriculum-20261207","text":"\"courseCode\":\"D843\",\"courseName\":\"General Chemistry I\",\"courseDescription\":\"General Chemistry I introduces foundational principles of chemistry, starting at the atomic level and expanding to the behavior of elements within the periodic table. This course explores how atoms bond to form molecules and proceeds into chemical reactions, acids and bases, solutions, and nuclear reactions. Students will gain a comprehensive understanding of stability and change in chemical processes. This course highlights the practical aspects of chemistry, providing insights into how chemical principles underpin everyday phenomena and contribute to our understanding of environmental processes. \",\"competencyUnits\":\"3\",\"areaOfStudy\":\"General Science Content\""}]},
+    {"id":"bsaie-general-chemistry-i-lab","code":"D844","title":"General Chemistry I Lab","credits":1,"category":"core","sourceIds":["wgu-bsaie-202607-curriculum-20261207"],"institutionalOnly":false,"group":"general-science-content","curriculumAreaEvidence":{"areaOfStudy":"General Science Content","sourceIds":["wgu-bsaie-202607-curriculum-20261207"],"programId":244,"catalogTerm":"202607","ledgerSha256":"29788e43298f8a077421fb09f3f95d160f1cde981cdcd2035bff6452376fc13b"},"quotes":[{"sourceId":"wgu-bsaie-202607-curriculum-20261207","text":"\"courseCode\":\"D844\",\"courseName\":\"General Chemistry I Lab\",\"courseDescription\":\"General Chemistry I Lab focuses on developing foundational skills in scientific investigation in chemistry. It emphasizes the application of the scientific method to answer chemistry questions through hypothesis-driven experimentation. Students will learn to design, execute, and analyze chemistry experiments, ensuring adherence to rigorous scientific protocols and ethical standards. The course also covers essential aspects of scientific communication, including writing clear and structured scientific reports and effectively presenting experimental findings. Throughout the course, students will cultivate critical thinking skills necessary for interpreting data and drawing conclusions.\",\"competencyUnits\":\"1\",\"areaOfStudy\":\"General Science Content\""}]},
+    {"id":"bsaie-software-engineering","code":"D284","title":"Software Engineering","credits":4,"category":"core","sourceIds":["wgu-bsaie-202607-curriculum-20261207"],"institutionalOnly":false,"group":"information-technology-management","curriculumAreaEvidence":{"areaOfStudy":"Information Technology Management","sourceIds":["wgu-bsaie-202607-curriculum-20261207"],"programId":244,"catalogTerm":"202607","ledgerSha256":"29788e43298f8a077421fb09f3f95d160f1cde981cdcd2035bff6452376fc13b"},"quotes":[{"sourceId":"wgu-bsaie-202607-curriculum-20261207","text":"\"courseCode\":\"D284\",\"courseName\":\"Software Engineering\",\"courseDescription\":\"Software Engineering introduces the concepts of software engineering to students who have completed the core courses in programming and project management. The principles build on previously acquired concepts, switching the emphasis from programming simple routines to engineering robust and scalable software solutions. This course does not cover programming, but it provides an overview of software engineering processes and their challenging nature, focusing on the need for a disciplined approach to software engineering. A generic process framework provides the groundwork for formal process models. Prescriptive process models such as the Waterfall Model and Agile Development are included. This course also introduces the elements and phases of software engineering, including requirements engineering, design concepts, and software quality. There are no prerequisites for this course. \",\"competencyUnits\":\"4\",\"areaOfStudy\":\"Information Technology Management\""}]},
+    {"id":"bsaie-computer-vision-for-ai-engineers","code":"E089","title":"Computer Vision for AI Engineers","credits":3,"category":"core","sourceIds":["wgu-bsaie-202607-curriculum-20261207"],"institutionalOnly":false,"group":"artificial-intelligence","curriculumAreaEvidence":{"areaOfStudy":"Artificial Intelligence","sourceIds":["wgu-bsaie-202607-curriculum-20261207"],"programId":244,"catalogTerm":"202607","ledgerSha256":"29788e43298f8a077421fb09f3f95d160f1cde981cdcd2035bff6452376fc13b"},"quotes":[{"sourceId":"wgu-bsaie-202607-curriculum-20261207","text":"\"courseCode\":\"E089\",\"courseName\":\"Computer Vision for AI Engineers\",\"courseDescription\":\"This course prepares learners to design, implement, and deploy computer vision solutions in engineering contexts. Learners identify techniques for data selection, processing, structure, and generation for training computer vision models; apply CNN-based models for detection, classification, and segmentation; and recommend appropriate tools and deployment strategies for vision models given a business problem. The course builds on machine learning and deep learning foundations, narrowing the focus to vision-specific tasks with hands-on model development, optimization, and deployment.\",\"competencyUnits\":\"3\",\"areaOfStudy\":\"Artificial Intelligence\""}]},
+    {"id":"bsaie-applied-ai-engineering","code":"E090","title":"Applied AI Engineering","credits":3,"category":"capstone","sourceIds":["wgu-bsaie-202607-curriculum-20261207","wgu-bsaie-e090-capstone-20261126","wgu-bsaie-transfer-guidelines-20261207"],"institutionalOnly":false,"group":"artificial-intelligence","curriculumAreaEvidence":{"areaOfStudy":"Artificial Intelligence","sourceIds":["wgu-bsaie-202607-curriculum-20261207"],"programId":244,"catalogTerm":"202607","ledgerSha256":"29788e43298f8a077421fb09f3f95d160f1cde981cdcd2035bff6452376fc13b"},"quotes":[{"sourceId":"wgu-bsaie-202607-curriculum-20261207","text":"\"courseCode\":\"E090\",\"courseName\":\"Applied AI Engineering\",\"courseDescription\":\"This capstone course requires students to integrate and apply engineering knowledge from mathematics, programming, data engineering, machine learning, deep learning, and software engineering to design, validate, and deploy an AI‑enabled system that addresses a real‑world problem. Learners work through the full AI system lifecycle, including problem formulation, model development, testing, deployment, and monitoring. The course emphasizes ethical and responsible AI practices, systematic evaluation using appropriate metrics, and production deployment using industry‑standard MLOps tools such as cloud infrastructure, containerization, CI/CD pipelines, and monitoring frameworks. Through this culminating experience, learners demonstrate the ability to design and deploy AI solutions that meet technical, ethical, and operational constraints expected of entry‑level AI engineers. \",\"competencyUnits\":\"3\",\"areaOfStudy\":\"Artificial Intelligence\""},{"sourceId":"wgu-bsaie-e090-capstone-20261126","text":"E090 - Applied AI Engineering - This capstone course requires students to integrate and apply engineering knowledge from mathematics,\nprogramming, data engineering, machine learning, deep learning, and software engineering to design, validate, and deploy an AI‑enabled system that\naddresses a real‑world problem."},{"sourceId":"wgu-bsaie-transfer-guidelines-20261207","text":"\"PAMS_bannerCode\":\"E090\",\"transferArea\":\"Additional Transfer\""}],"notes":"Take this capstone at WGU in this plan. Ask WGU to evaluate any prior equivalent course and confirm how it affects your residency requirement."}
+  ]
+}
