@@ -5,10 +5,11 @@ import Catalog from '../dist/program-catalog.js';
 import {loadPublicPlans,renderPublicPlan} from './public-plan-pages.mjs';
 
 const json=path=>readFile(new URL('../'+path,import.meta.url),'utf8').then(JSON.parse);
-const [growth,sports,csuAssociates,registry,publication,index,quality,aliases,base,directory]=await Promise.all([
+const [growth,sports,csuAssociates,umgcAI,registry,publication,index,quality,aliases,base,directory]=await Promise.all([
   json('test-support/fixtures/degree-expansion/dec06-reviewed-growth.json'),
   json('test-support/fixtures/degree-expansion/dec07-sport-management.json'),
   json('test-support/fixtures/degree-expansion/dec07-csu-associates.json'),
+  json('test-support/fixtures/degree-expansion/dec07-umgc-ai-applications.json'),
   json('dist/data/curriculum-registry.json'),
   json('dist/data/publication-index.json'),
   json('dist/data/baseline-index.json'),
@@ -17,7 +18,7 @@ const [growth,sports,csuAssociates,registry,publication,index,quality,aliases,ba
   json('dist/data/pathways.json'),
   json('dist/data/program-catalog.json')
 ]);
-const programs=[...growth.programs,...sports.programs,...csuAssociates.programs];
+const programs=[...growth.programs,...sports.programs,...csuAssociates.programs,...umgcAI.programs];
 
 test('the reviewed cohort retains each exact route, credit allocation and academic unit',async()=>{
   const catalog=Catalog.attachRegistry(Catalog.merge(base,directory),registry);
