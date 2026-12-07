@@ -40,6 +40,36 @@
       "quote": "Students are required to complete a minimum of 150 hours of work, including a comprehensive project.",
       "capture": "content/source-captures/apu-sports-management-2026-12-07/courses/d317300031909bfa.txt",
       "sha256": "d317300031909bfa45757e613455419ed9e4221abfb7605de096c81461ba8ed8"
+    },
+    {
+      "id": "apu-sport-health-fitness-wellness-ace-window",
+      "kind": "ace",
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=7fae248f-7dd5-ee11-9079-000d3a5cb302&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+      "title": "ACE National Guide for Sophia Health, Fitness, and Wellness version 2",
+      "checkedOn": "2026-12-07",
+      "quote": "2/1/2024 - 1/31/2027",
+      "capture": "content/source-captures/apu-sports-management-2026-12-07/0de04daa7ee9c38f.txt",
+      "sha256": "0de04daa7ee9c38f9af3fd1cdc53d9e622ffc8e6b81db5927f0e4bba3ad19482"
+    },
+    {
+      "id": "apu-sport-health-fitness-wellness-next-ace-window",
+      "kind": "ace",
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=250b1554-7ab7-f111-aaac-000d3a361c1f&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+      "title": "ACE National Guide for Sophia Health, Fitness, and Wellness version 3",
+      "checkedOn": "2026-12-07",
+      "quote": "2/1/2027 - 1/31/2030",
+      "capture": "content/source-captures/apu-sports-management-2026-12-07/577a4a26df69d184.txt",
+      "sha256": "577a4a26df69d184dd258d0f82ce968b03b4700c848863c167b27e68fdf2c820"
+    },
+    {
+      "id": "sport-english-composition-i-ace-window",
+      "kind": "ace",
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=90281669-d25b-ee11-be6f-00224805fa3a&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+      "title": "ACE National Guide for Sophia English Composition I",
+      "checkedOn": "2026-11-20",
+      "quote": "4/1/2024 - 3/31/2027",
+      "capture": "content/source-captures/11632c8a48430bbe.txt",
+      "sha256": "11632c8a48430bbe235d6a452836a01f28aacdc3d6f80aa55298c3e7c674242f"
     }
   ],
   "reviews": [
@@ -98,6 +128,20 @@
           "sourceIds": [
             "apu-sports-course-spmt499-20261207",
             "apu-sports-2026-27-degree"
+          ]
+        },
+        {
+          "id": "apu-sport-transfer-recommendation-windows",
+          "kind": "assessment",
+          "scope": "program",
+          "type": "transfer-recommendation-window",
+          "label": "Check upcoming transfer credit dates",
+          "detail": "The ACE recommendation reviewed for Sophia Health, Fitness, and Wellness ends January 31, 2027. ACE lists a new version starting February 1, 2027. Ask APU whether it will apply the new version to PBHE209. The reviewed window for Sophia English Composition I ends March 31, 2027. Confirm the applicable recommendation and APU credit if completing it later.",
+          "prominent": true,
+          "sourceIds": [
+            "apu-sport-health-fitness-wellness-ace-window",
+            "apu-sport-health-fitness-wellness-next-ace-window",
+            "sport-english-composition-i-ace-window"
           ]
         }
       ]

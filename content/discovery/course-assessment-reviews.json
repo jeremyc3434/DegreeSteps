@@ -788,7 +788,13 @@
       "checkedOn": "2026-12-07",
       "quote": "Final exams are open book and unproctored.",
       "capture": "content/source-captures/snhu-sport-management-2026-12-07/4bde3b1e8e62218b.txt",
-      "sha256": "4bde3b1e8e62218bc1ed6665df2973ba2a0d0abae95154b52d7cfe63340cd1a1"
+      "sha256": "4bde3b1e8e62218bc1ed6665df2973ba2a0d0abae95154b52d7cfe63340cd1a1",
+      "rawBodyCaptured": false,
+      "provider": "Study.com",
+      "courseCodes": [
+        "SDCM-0027",
+        "Business 111"
+      ]
     },
     {
       "id": "study-sdcm-0237-assessments-2026-12-07",
@@ -797,7 +803,73 @@
       "checkedOn": "2026-12-07",
       "quote": "Three written assignments and open-book chapter tests, with no final exam",
       "capture": "content/source-captures/snhu-sport-management-2026-12-07/0a8b541d53d87a38.txt",
-      "sha256": "0a8b541d53d87a38bbe14b39cb6e372b741fba5e07558350d034285f3029dd14"
+      "sha256": "0a8b541d53d87a38bbe14b39cb6e372b741fba5e07558350d034285f3029dd14",
+      "rawBodyCaptured": false,
+      "provider": "Study.com",
+      "courseCodes": [
+        "SDCM-0237",
+        "English 301"
+      ]
+    },
+    {
+      "id": "study-sdcm-0010-assessments-2026-12-07",
+      "url": "https://study.com/academy/course/intro-to-computing-course.html",
+      "title": "Online Intro to Computers Course for College Credit: Business 109 | Study.com",
+      "checkedOn": "2026-12-07",
+      "quote": "Chapter tests and the final are open-book and unproctored.",
+      "provider": "Study.com",
+      "courseCodes": [
+        "SDCM-0010",
+        "Business 109"
+      ],
+      "kind": "provider",
+      "rawBodyCaptured": false,
+      "nativeReference": "turn278view0",
+      "nativeToolResult": {
+        "path": "content/source-captures/csu-sport-management-assessments-2026-12-07/study-course-native-tool-result.json",
+        "sha256": "f9238738c7dab2ed8a4cb43a1217891247e35106cd622119ed7059beffac64be"
+      },
+      "retrieval": "Current Study.com course requirements read through the connected web source. The retained response contains its own provenance and the original course page excerpt."
+    },
+    {
+      "id": "study-sdcm-0020-assessments-2026-12-07",
+      "url": "https://study.com/academy/course/social-psychology.html",
+      "title": "Psychology 104: Social Psychology Course - Online Video Lessons | Study.com",
+      "checkedOn": "2026-12-07",
+      "quote": "Chapter tests and the final exam are open-book and unproctored.",
+      "provider": "Study.com",
+      "courseCodes": [
+        "SDCM-0020",
+        "Psychology 104"
+      ],
+      "kind": "provider",
+      "rawBodyCaptured": false,
+      "nativeReference": "turn278view1",
+      "nativeToolResult": {
+        "path": "content/source-captures/csu-sport-management-assessments-2026-12-07/study-course-native-tool-result.json",
+        "sha256": "f9238738c7dab2ed8a4cb43a1217891247e35106cd622119ed7059beffac64be"
+      },
+      "retrieval": "Current Study.com course requirements read through the connected web source. The retained response contains its own provenance and the original course page excerpt."
+    },
+    {
+      "id": "study-sdcm-0021-assessments-2026-12-07",
+      "url": "https://study.com/academy/course/abnormal-psych.html",
+      "title": "Psychology 106: Abnormal Psychology Course - Online Video Lessons | Study.com",
+      "checkedOn": "2026-12-07",
+      "quote": "Chapter tests and the final are open-book and unproctored,",
+      "provider": "Study.com",
+      "courseCodes": [
+        "SDCM-0021",
+        "Psychology 106"
+      ],
+      "kind": "provider",
+      "rawBodyCaptured": false,
+      "nativeReference": "turn278view2",
+      "nativeToolResult": {
+        "path": "content/source-captures/csu-sport-management-assessments-2026-12-07/study-course-native-tool-result.json",
+        "sha256": "f9238738c7dab2ed8a4cb43a1217891247e35106cd622119ed7059beffac64be"
+      },
+      "retrieval": "Current Study.com course requirements read through the connected web source. The retained response contains its own provenance and the original course page excerpt."
     }
   ],
   "reviews": [
@@ -3326,6 +3398,138 @@
         "chapterTestsOpenBook": true,
         "finalExam": false
       }
+    },
+    {
+      "id": "study-sdcm-0010-assessments-2026-12-07",
+      "provider": "Study.com",
+      "scope": "course",
+      "courseCodes": [
+        "SDCM-0010"
+      ],
+      "status": "unmonitored",
+      "label": "Chapter tests and final exam",
+      "detail": "Study.com uses chapter tests and a cumulative final. Both are open-book and unproctored. Study.com verifies identity before the final.",
+      "sourceIds": [
+        "study-sdcm-0010-assessments-2026-12-07",
+        "study-no-proctor-2026",
+        "study-identity-verification-2026"
+      ],
+      "checkedOn": "2026-12-07",
+      "courseIdentity": {
+        "aceId": "SDCM-0010",
+        "providerCourseCode": "Business 109",
+        "version": 6,
+        "sourceCredits": 3,
+        "sourceCreditSystem": "semester",
+        "sourceIds": [
+          "study-sdcm-0010-assessments-2026-12-07"
+        ],
+        "primarySources": [
+          {
+            "id": "csu-ace-sdcm-0010-20261206",
+            "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=c43c4aad-8c27-f011-8c4e-002248094d08&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+            "checkedOn": "2026-12-06",
+            "capture": "content/source-captures/c4d676f44490cdf0.txt",
+            "sha256": "c4d676f44490cdf099b81311abdc5e05e846479ed3799e82fd078b5fad4de73d",
+            "originalRetrievedAt": "2026-12-06T21:13:14.157Z"
+          }
+        ]
+      },
+      "reviewedAssessmentFacts": {
+        "requiredAssignments": 0,
+        "finalExam": true,
+        "finalExamOpenBook": true,
+        "finalExamUnproctored": true
+      },
+      "reviewMethod": "Read the exact Study.com course requirements and matched the provider course to its independently captured ACE identity, version and original semester-credit recommendation."
+    },
+    {
+      "id": "study-sdcm-0020-assessments-2026-12-07",
+      "provider": "Study.com",
+      "scope": "course",
+      "courseCodes": [
+        "SDCM-0020"
+      ],
+      "status": "unmonitored",
+      "label": "Chapter tests and final exam",
+      "detail": "Study.com uses chapter tests and a cumulative final. Both are open-book and unproctored. Study.com verifies identity before the final.",
+      "sourceIds": [
+        "study-sdcm-0020-assessments-2026-12-07",
+        "study-no-proctor-2026",
+        "study-identity-verification-2026"
+      ],
+      "checkedOn": "2026-12-07",
+      "courseIdentity": {
+        "aceId": "SDCM-0020",
+        "providerCourseCode": "Psychology 104",
+        "version": 5,
+        "sourceCredits": 3,
+        "sourceCreditSystem": "semester",
+        "sourceIds": [
+          "study-sdcm-0020-assessments-2026-12-07"
+        ],
+        "primarySources": [
+          {
+            "id": "csu-sport-ace-sdcm-0020-20261207",
+            "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=fa447d23-8d27-f011-8c4e-002248094d08&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+            "checkedOn": "2026-12-07",
+            "capture": "content/source-captures/csu-sport-management-study-electives-2026-12-07/74989aa292594959.txt",
+            "sha256": "74989aa292594959dbcc1b1277d47831efdeaaacc168b857902df06ffd169e3b",
+            "originalRetrievedAt": "2026-12-07T00:38:35.934Z"
+          }
+        ]
+      },
+      "reviewedAssessmentFacts": {
+        "requiredAssignments": 0,
+        "finalExam": true,
+        "finalExamOpenBook": true,
+        "finalExamUnproctored": true
+      },
+      "reviewMethod": "Read the exact Study.com course requirements and matched the provider course to its independently captured ACE identity, version and original semester-credit recommendation."
+    },
+    {
+      "id": "study-sdcm-0021-assessments-2026-12-07",
+      "provider": "Study.com",
+      "scope": "course",
+      "courseCodes": [
+        "SDCM-0021"
+      ],
+      "status": "unmonitored",
+      "label": "Chapter tests, final exam and written assignment",
+      "detail": "Study.com lists one written assignment, chapter tests, and a cumulative final. The chapter tests and final are open-book and unproctored. Study.com verifies identity before the final.",
+      "sourceIds": [
+        "study-sdcm-0021-assessments-2026-12-07",
+        "study-no-proctor-2026",
+        "study-identity-verification-2026"
+      ],
+      "checkedOn": "2026-12-07",
+      "courseIdentity": {
+        "aceId": "SDCM-0021",
+        "providerCourseCode": "Psychology 106",
+        "version": 5,
+        "sourceCredits": 3,
+        "sourceCreditSystem": "semester",
+        "sourceIds": [
+          "study-sdcm-0021-assessments-2026-12-07"
+        ],
+        "primarySources": [
+          {
+            "id": "csu-sport-ace-sdcm-0021-20261207",
+            "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=9fbb4f56-d197-f011-b4cc-6045bd0a807d&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+            "checkedOn": "2026-12-07",
+            "capture": "content/source-captures/csu-sport-management-study-electives-2026-12-07/ac1b69c2297945c5.txt",
+            "sha256": "ac1b69c2297945c59ef866334c9c9b7b4f79a21ec8939ffba0f08aa0699e3630",
+            "originalRetrievedAt": "2026-12-07T00:38:35.915Z"
+          }
+        ]
+      },
+      "reviewedAssessmentFacts": {
+        "requiredAssignments": 1,
+        "finalExam": true,
+        "finalExamOpenBook": true,
+        "finalExamUnproctored": true
+      },
+      "reviewMethod": "Read the exact Study.com course requirements and matched the provider course to its independently captured ACE identity, version and original semester-credit recommendation."
     }
   ]
 }

@@ -41,6 +41,12 @@ test('the reviewed cohort retains each exact route, credit allocation and academ
     if(!files.has(entry.path))files.set(entry.path,await json('dist/'+entry.path));
     const model=files.get(entry.path).models.find(item=>item.id===modelId);
     assert.equal(model.creditSystem,school==='Western Governors University'?'competency-unit':school==='Walden University'?'quarter':'semester',modelId);
+    if(pathwayId==='snhu-bs-sport-management'){
+      const internship=model.requirements.find(row=>row.code==='SPT491');
+      assert.equal(internship?.minimumCompletedCredits,60);
+      assert(internship.prerequisiteSourceIds.includes('snhu-online-sport-internship-handbook'));
+      assert(model.unresolved.some(task=>task.id==='snhu-sport-management-cumulative-gpa'));
+    }
     if(officialUrl){
       assert.equal(route.url,officialUrl,modelId);
       assert(aliases.aliases.some(item=>item.url===officialUrl&&item.modelId===modelId&&item.pathwayId===pathwayId),modelId);

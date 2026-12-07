@@ -1,21 +1,21 @@
 {
   "schemaRevision": "research-priorities-v1",
-  "revision": "research-priorities-v1:6f8361c3405cefb687f4a2641175a7f09d2ee01354f1e5eda76492ec6ad1853e",
+  "revision": "research-priorities-v1:e4313cf93e77657ffc37b5ad9afd7cefea91ca3807ced6642bbbe0c54d13e764",
   "asOf": "2026-12-07",
   "inputFingerprints": {
     "inventory": "5641a61bc3ad2f827256cb7c64f05d9e91e5d46720938a1033ab2eb1800c60b4",
-    "models": "ece1adf9fd687f4d45d53f7bdd5e7b78fc935b7d7b11b6a3f0ac7de77f603a55",
+    "models": "80df128947811bf1c69562108c95f39eceb1ab36a4004b777a953bbba8e600bf",
     "pathways": "35a06b9bdbde8accc95b880bd8a8c0e80e9ff68cbca594cd32265183e4563e19",
     "programCatalog": "85ee4459fcf96c73e6ac8f900e9aa0dba8e80b89150b8d9811fdf12577d38d9a",
-    "providerCoverage": "b619df476bbc55712baa992f1d1222108c83b790408b72d9faabb2d4f3483de8",
+    "providerCoverage": "cac60c2e9ba5363db4377246cbd92943c77b28d1dda2ff9e82b020145c19060a",
     "providerDiscovery": "3071f4db1055a48686b22f38dc16872f870026bb93941c5f8486214298eda90c",
-    "quality": "b9945e8d35747573da4029c245293a1d1985d34db1db694c70439d242ceb06bf",
+    "quality": "80170161a8b663f86068d73a0709aa19d26423f954e55a5dfd75cd687b957806",
     "registry": "fd45eaf254fa85f9437e5d278a3b0337e8d730d71a455c7050a5216f4d74974f",
     "schoolInsights": "1b4e21c44351385bdde9fdc006f6b17124190cf3387370a06a62a49c56f62ae3",
     "tesuExamReview": "5d9b52d81bbe4375dc9d1ad7acd2e8d1c00bf62e59b79bd4a303cbaf2505fb0e",
     "umpiPrimaryReview": "c2345e5b07e6db37f4876b2c17180e9a220aff6676f31b5dbebc99c2baaf184c"
   },
-  "academicRegistryRevision": "academic-v1:3ee88e69e887cdcdbbe684b1665eff5fe75ff0a8b9c57cae2ad36986387ba3eb",
+  "academicRegistryRevision": "academic-v1:bbbef3d5f2cd6f84f6296015e513950786f5fa3228f2210ade988be3451e1aa3",
   "scope": "Cross-school research prioritization from the existing directory, exact model registry, recorded publication checks and sourced policy channels. This static backlog does not publish a degree map, grant student credit, establish popularity or start a research job.",
   "summary": {
     "schools": 31,
@@ -99065,6 +99065,7 @@
         "https://cdn2.sophia.org/spcc_courses/371/syllabus_pdf/b3c167afe478bfd26406918cf802904a.pdf",
         "https://clep.collegeboard.org/clep-exams/human-growth-development",
         "https://clep.collegeboard.org/clep-exams/introductory-psychology",
+        "https://pages.snhu.edu/students/handbooks/Internship_Handbook.pdf",
         "https://snhu.kuali.co/api/v1/catalog/course/byId/69e917a2592741290eff3c61/60cb3b8c9d75358d3a8784a7",
         "https://snhu.kuali.co/api/v1/catalog/course/byId/69e917a2592741290eff3c61/60cb3bb65ada37340bee08af",
         "https://snhu.kuali.co/api/v1/catalog/course/byId/69e917a2592741290eff3c61/60f1bc1e5abc29c3d154c695",
@@ -125096,8 +125097,8 @@
   },
   "providerCoverage": {
     "schemaRevision": "provider-coverage-v1",
-    "revision": "provider-coverage-v1:a46d25bbe8bb5d62becfb42c28ea6a392817fcbec5f72e0cc34eb580bc9c0266",
-    "registryRevision": "academic-v1:3ee88e69e887cdcdbbe684b1665eff5fe75ff0a8b9c57cae2ad36986387ba3eb",
+    "revision": "provider-coverage-v1:7aed1f1b216b6ec439e9484f2d8bd7fbe7424bfb9cdc1055174d3c04b87a33ad",
+    "registryRevision": "academic-v1:bbbef3d5f2cd6f84f6296015e513950786f5fa3228f2210ade988be3451e1aa3",
     "asOf": "2026-12-07",
     "privateStudentRecordsIncluded": false,
     "runtimeAiCalls": 0,
@@ -126175,8 +126176,8 @@
         "publicationReadyAlternativeModels": 63,
         "publicationReadyBaselineModels": 56,
         "assessment": {
-          "knownIndexedIdentities": 156,
-          "unknownIndexedIdentities": 20
+          "knownIndexedIdentities": 162,
+          "unknownIndexedIdentities": 14
         },
         "pricing": {
           "currentSourceBoundProviderRates": 1,
@@ -126645,11 +126646,11 @@
     "inputFingerprints": {
       "directory": "68161b402b30ad976be3d1b4123e1a892757d9cf8d2b63ca40ac95fae0451f09",
       "courseCatalogs": "8f3f6e13313dcf60231bd077f2c990aff53221cb34729690c1d8f15cd691d8df",
-      "models": "643f49096a76b2a2cdfac787c4bdf79485307248df714c26734784b062539ce9",
-      "publication": "3a80ca8e906bb210b5bfe9e7201017456eeab10ae2e23e2ed152b8fab3a04c73",
-      "baselines": "54031b2b8e652b013d3bd4b2aa873c5da8b6b81c4e03574aca7b9a7a1b726ed0",
+      "models": "2630014381de068b659f3bbe228f5285756f378d49b4ffcdb283a1e85dc025ca",
+      "publication": "54a1d492b7edda39f39590511fcdbe2dfd2be6f6b24d281d24bfe13b817c930f",
+      "baselines": "863a23ca37a3e246f667a515719f225ac4a5826a7a6ff60e8a777fdf7fcaa15c",
       "rates": "cb7e5ee49c25b46af36ca57d60f9a215e0f063533c6204692a9cbe684cc899b2",
-      "assessment": "622d3fbdfd8a2ae0feb6dc1d247a4445ab087738766c01a4c6cdc16f7915e059"
+      "assessment": "e373f1599b71c7af7f397308ca7657192c8df7f4275b1dbf9e036209ceb9095b"
     }
   }
 }

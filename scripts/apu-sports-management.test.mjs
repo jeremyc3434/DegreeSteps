@@ -53,7 +53,11 @@ test('APU retains a named native fallback, exact senior prerequisites and the se
   assert(native.validation.personalTasks.some(task=>task.id==='apu-sports-sphe470-scheduling'));
   const evidence=validateProgramRequirementPacket(JSON.parse(await read('content/discovery/dec07-apu-sport-management-requirements.json')));
   const metadata=assembleProgramRequirements(model,[evidence]);
-  assert.equal(metadata.length,3);
-  assert(metadata.some(fact=>fact.prominent&&fact.courseCodes.includes('SPHE470')));
+  assert.equal(metadata.length,4);
+  assert(metadata.some(fact=>fact.prominent&&fact.courseCodes?.includes('SPHE470')));
+  const window=metadata.find(fact=>fact.type==='transfer-recommendation-window');
+  assert(window.prominent);
+  assert.match(window.detail,/January 31, 2027.*February 1, 2027.*PBHE209/);
+  assert(window.sourceIds.includes('apu-sport-health-fitness-wellness-next-ace-window'));
   assert.deepEqual(assembleProgramRequirements({...model,catalogYear:'2027-2028'},[evidence]),[]);
 });

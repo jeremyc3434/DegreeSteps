@@ -42,6 +42,10 @@ Would you rather write for customers, explain how a product works, or help an or
 
 If you’re considering ministry, start with the role and the organization you want to serve. Ask what coursework, supervised experience, or denomination-specific credentials it expects. For nonprofit work, try building a volunteer project you can describe and measure. [See religion and ministry careers](https://degreesteps.com/careers/faith/)
 
+### Sports management
+
+What kind of work would you want to do on game day? Compare event operations, sponsorship sales, and athletics administration before choosing a sports management degree. Ask each school which local teams, venues, or athletics departments students can work with while earning the degree. [Compare sports management careers](https://degreesteps.com/careers/sports-management/)
+
 ### Professional pathways collection
 
 Planning for a licensed career? Start with the credential you want and work backward. Compare examples in law, teaching, healthcare, accounting, and architecture. See which questions to ask about online courses, in-person training, and the rules where you plan to work. [Compare professional pathways](https://degreesteps.com/careers/professional-pathways/)
@@ -158,7 +162,7 @@ Open the guide for your profession for school examples and questions to ask befo
 
 [Compare accelerated professional routes](https://degreesteps.com/careers/professional-pathways/)
 
-## Emails for readers who already know their profession
+## Emails for readers with a specific career goal
 
 ### Law
 
@@ -249,6 +253,28 @@ Pull up your transcript and the requirements for the jurisdiction where you plan
 **Button**
 
 [Compare education options for CPA licensure](https://degreesteps.com/careers/professional-pathways/cpa/)
+
+### Sports management
+
+**Subject**
+
+What can you do with a sports management degree?
+
+**Preview text**
+
+Compare jobs in sports and decide where to build experience while you study.
+
+**Body**
+
+Pick one job you’d want to try in sports. You could help run an event, work with sponsors, or coordinate operations for a team or athletics department.
+
+Read a few job postings where you want to work. Make a short list of the skills they ask for, then use it to compare programs. Ask an online program how it helps you get experience locally. Ask a campus program which internships and event roles students can apply for and when.
+
+The DegreeSteps guide brings job examples, national pay data, and questions for schools together so you can compare your options.
+
+**Button**
+
+[Compare sports management careers](https://degreesteps.com/careers/sports-management/)
 
 ## Source for wages and projections
 

@@ -3929,6 +3929,18 @@
       "documentHashBasis": "sha256 of the captured catalog API response"
     },
     {
+      "id": "snhu-online-sport-internship-handbook",
+      "title": "SNHU online internship handbook and eligibility rules",
+      "url": "https://pages.snhu.edu/students/handbooks/Internship_Handbook.pdf",
+      "kind": "university",
+      "roles": [
+        "policy"
+      ],
+      "checked": "2026-12-07",
+      "capture": "content/source-captures/e1dfe17751bfad53.txt",
+      "captureSha256": "e1dfe17751bfad539af3723ef97e13fbeabf88fcf52b1d2de969c29cb8e2d4b7"
+    },
+    {
       "id": "shared-clep-active-organization-20261126",
       "url": "https://www.acenet.edu/National-Guide/Pages/Organization.aspx?k=%28NGStatusCodeOWSTEXT%3D%22Active%22%29&oid=e9089b28-9016-e811-810f-5065f38bf0e1",
       "title": "ACE current active College Board CLEP exam recommendations",
@@ -5339,7 +5351,8 @@
         "SNHU evaluates the original, official transcript or score report and counts each receiving course once. The university makes the transfer decision.",
         "After SNHU evaluates 12 or more transferable credits, the First Year Cornerstone policy allows General Education elective credits to satisfy six credits across Cornerstone Humanities, Social Justice and Sustainability. SNHU still requires a direct equivalent or SNHU course for either Cornerstone Social Justice or Sustainability. Ask your advisor which courses fill those slots.",
         "The selected three-credit BUS496 and three-credit SPT491 combination fills six experiential credits. The separate three-credit SPT340 practicum includes supervised fieldwork and scheduled seminars.",
-        "The plan uses undergraduate SPT465 for the global-sports choice and named undergraduate free electives. The catalog lists additional graduate choices under SNHU’s graduate-course eligibility policy."
+        "The plan uses undergraduate SPT465 for the global-sports choice and named undergraduate free electives. The catalog lists additional graduate choices under SNHU’s graduate-course eligibility policy.",
+        "SNHU’s catalog requires a minimum 2.5 cumulative GPA for the Sport Management BS."
       ],
       "unresolved": [
         {
@@ -5366,9 +5379,10 @@
           "owner": "student",
           "status": "personal-task",
           "sourceIds": [
-            "snhu-fall-2026-sport-course-spt491"
+            "snhu-fall-2026-sport-course-spt491",
+            "snhu-online-sport-internship-handbook"
           ],
-          "message": "Contact SNHU’s Career and Professional Development Center to register for the internship."
+          "message": "Complete the pre-internship survey. Contact SNHU to approve your site, supervisor, hours and three-credit SPT491 registration before beginning the internship."
         },
         {
           "id": "snhu-sport-management-capstone-permission",
@@ -5378,6 +5392,15 @@
             "snhu-fall-2026-sport-course-spt461"
           ],
           "message": "Obtain instructor permission for SPT461 after completing 90 credits."
+        },
+        {
+          "id": "snhu-sport-management-cumulative-gpa",
+          "owner": "student",
+          "status": "personal-task",
+          "sourceIds": [
+            "snhu-catalog-fall-2026-degree-requirements-policy"
+          ],
+          "message": "Maintain a cumulative GPA of at least 2.5 for the Sport Management BS."
         }
       ],
       "sources": [
@@ -5588,6 +5611,18 @@
           "documentSha256": "69542403f414284a620cc7dbafeebfd60a0bf2d181b39260b5321e049c40e56a",
           "captureSha256": "69542403f414284a620cc7dbafeebfd60a0bf2d181b39260b5321e049c40e56a",
           "documentHashBasis": "sha256 of the captured page text"
+        },
+        {
+          "id": "snhu-online-sport-internship-handbook",
+          "title": "SNHU online internship handbook and eligibility rules",
+          "url": "https://pages.snhu.edu/students/handbooks/Internship_Handbook.pdf",
+          "kind": "university",
+          "roles": [
+            "policy"
+          ],
+          "checked": "2026-12-07",
+          "capture": "content/source-captures/e1dfe17751bfad53.txt",
+          "captureSha256": "e1dfe17751bfad539af3723ef97e13fbeabf88fcf52b1d2de969c29cb8e2d4b7"
         },
         {
           "id": "snhu-fall-2026-sport-course-spt340",
@@ -13306,12 +13341,15 @@
           "institutionalOnly": false,
           "sourceIds": [
             "snhu-fall-2026-bs-sport-management",
-            "snhu-fall-2026-sport-course-spt491"
+            "snhu-fall-2026-sport-course-spt491",
+            "snhu-online-sport-internship-handbook"
           ],
           "prerequisiteSourceIds": [
-            "snhu-fall-2026-sport-course-spt491"
+            "snhu-fall-2026-sport-course-spt491",
+            "snhu-online-sport-internship-handbook"
           ],
-          "prerequisiteNotes": "Contact the Career and Professional Development Center to register for the three-credit Sport Management Internship in this plan.",
+          "prerequisiteNotes": "Before starting SPT491, earn at least 60 bachelor’s degree credits including three core major courses, have a 2.5 GPA or higher, and complete the pre-internship survey. Obtain site and registration approval for the proposed three-credit internship through SNHU. The online handbook lists 150 hours for SPT491.",
+          "minimumCompletedCredits": 60,
           "options": [
             {
               "id": "university-spt491",

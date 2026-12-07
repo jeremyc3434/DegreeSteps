@@ -40,6 +40,46 @@
       "quote": "Instructor permission required.",
       "capture": "content/source-captures/snhu-sport-management-2026-12-07/f36c3765d5787163.txt",
       "sha256": "f36c3765d5787163f1cd655a0ccf0026aee5caebc02504f420e0e1263a707d80"
+    },
+    {
+      "id": "snhu-sport-business111-ace-window",
+      "kind": "ace",
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=33d1ac74-fc38-ed11-9db0-002248081c0c&oid=82099b28-9016-e811-810f-5065f38bf0e1&org=Study.com%2C+LLC",
+      "title": "ACE National Guide for Study.com Principles of Supervision",
+      "checkedOn": "2026-12-07",
+      "quote": "11/1/2022 - 1/31/2027",
+      "capture": "content/source-captures/snhu-sport-management-2026-12-07/856890e975c13f61.txt",
+      "sha256": "856890e975c13f61841e7d0308abd91bf07c236def2f9d58ec28d63053519915"
+    },
+    {
+      "id": "sport-english-composition-i-ace-window",
+      "kind": "ace",
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=90281669-d25b-ee11-be6f-00224805fa3a&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+      "title": "ACE National Guide for Sophia English Composition I",
+      "checkedOn": "2026-11-20",
+      "quote": "4/1/2024 - 3/31/2027",
+      "capture": "content/source-captures/11632c8a48430bbe.txt",
+      "sha256": "11632c8a48430bbe235d6a452836a01f28aacdc3d6f80aa55298c3e7c674242f"
+    },
+    {
+      "id": "snhu-online-sport-internship-handbook",
+      "kind": "university",
+      "url": "https://pages.snhu.edu/students/handbooks/Internship_Handbook.pdf",
+      "title": "SNHU online internship handbook and eligibility rules",
+      "checkedOn": "2026-12-07",
+      "quote": "Minimum 60 credits earned in bachelor program including three core major course",
+      "capture": "content/source-captures/e1dfe17751bfad53.txt",
+      "sha256": "e1dfe17751bfad539af3723ef97e13fbeabf88fcf52b1d2de969c29cb8e2d4b7"
+    },
+    {
+      "id": "snhu-catalog-fall-2026-degree-requirements-policy",
+      "kind": "university",
+      "url": "https://snhu.kuali.co/api/v1/catalog/policy/69e917a2592741290eff3c61/BkAlRBE5-",
+      "title": "SNHU Fall 2026 degree and certificate requirements",
+      "checkedOn": "2026-12-03",
+      "quote": "Students must maintain a minimum cumulative GPA of 2.5.",
+      "capture": "content/source-captures/b27a047866de2298.txt",
+      "sha256": "b27a047866de22986e34ffb2a79ba36f252b8c988119cac516c9285e74e5cb9e"
     }
   ],
   "reviews": [
@@ -86,9 +126,10 @@
           "kind": "attendance",
           "scope": "course",
           "label": "Register for the Sport Management Internship",
-          "detail": "Contact SNHU’s Career and Professional Development Center to register. The credit plan pairs a three-credit internship with BUS496 to complete the six-credit experiential requirement.",
+          "detail": "Before starting SPT491, earn at least 60 bachelor’s degree credits including three core major courses, have at least a 2.5 GPA and complete the pre-internship survey. Contact SNHU to approve your placement and three-credit registration. The online handbook lists 150 internship hours and requires a favorable employer evaluation. This plan pairs SPT491 with BUS496 for six experiential credits.",
           "sourceIds": [
-            "snhu-fall-2026-sport-course-spt491-internship"
+            "snhu-fall-2026-sport-course-spt491-internship",
+            "snhu-online-sport-internship-handbook"
           ],
           "courseCodes": [
             "SPT491"
@@ -106,6 +147,31 @@
           ],
           "courseCodes": [
             "SPT461"
+          ],
+          "prominent": true
+        },
+        {
+          "id": "snhu-sport-transfer-recommendation-windows",
+          "kind": "assessment",
+          "scope": "program",
+          "type": "transfer-recommendation-window",
+          "label": "Check upcoming transfer credit dates",
+          "detail": "The ACE recommendation reviewed for Study.com Principles of Supervision ends January 31, 2027. The reviewed window for Sophia English Composition I ends March 31, 2027. If you expect to finish either course later, confirm the applicable recommendation and SNHU credit before enrolling. You can also take BUS210 at SNHU.",
+          "prominent": true,
+          "sourceIds": [
+            "snhu-sport-business111-ace-window",
+            "sport-english-composition-i-ace-window"
+          ]
+        },
+        {
+          "id": "snhu-sport-management-cumulative-gpa",
+          "kind": "assessment",
+          "scope": "program",
+          "type": "graduation-gpa",
+          "label": "2.5 cumulative GPA",
+          "detail": "SNHU’s degree requirements policy requires a minimum 2.5 cumulative GPA for the Sport Management BS.",
+          "sourceIds": [
+            "snhu-catalog-fall-2026-degree-requirements-policy"
           ],
           "prominent": true
         }
