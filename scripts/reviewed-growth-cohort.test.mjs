@@ -5,9 +5,10 @@ import Catalog from '../dist/program-catalog.js';
 import {loadPublicPlans,renderPublicPlan} from './public-plan-pages.mjs';
 
 const json=path=>readFile(new URL('../'+path,import.meta.url),'utf8').then(JSON.parse);
-const [growth,sports,registry,publication,index,quality,aliases,base,directory]=await Promise.all([
+const [growth,sports,csuAssociates,registry,publication,index,quality,aliases,base,directory]=await Promise.all([
   json('test-support/fixtures/degree-expansion/dec06-reviewed-growth.json'),
   json('test-support/fixtures/degree-expansion/dec07-sport-management.json'),
+  json('test-support/fixtures/degree-expansion/dec07-csu-associates.json'),
   json('dist/data/curriculum-registry.json'),
   json('dist/data/publication-index.json'),
   json('dist/data/baseline-index.json'),
@@ -16,7 +17,7 @@ const [growth,sports,registry,publication,index,quality,aliases,base,directory]=
   json('dist/data/pathways.json'),
   json('dist/data/program-catalog.json')
 ]);
-const programs=[...growth.programs,...sports.programs];
+const programs=[...growth.programs,...sports.programs,...csuAssociates.programs];
 
 test('the reviewed cohort retains each exact route, credit allocation and academic unit',async()=>{
   const catalog=Catalog.attachRegistry(Catalog.merge(base,directory),registry);
@@ -35,6 +36,11 @@ test('the reviewed cohort retains each exact route, credit allocation and academ
       [totalCredits,transferCredits,totalCredits-transferCredits],modelId);
     assert.equal(baseline.rows.reduce((sum,row)=>sum+row.credits,0),totalCredits,modelId);
     assert(baseline.rows.every(row=>row.code&&row.optionId&&row.status==='planned'),modelId);
+    if(program.transferByProvider){
+      for(const [provider,credits] of Object.entries(program.transferByProvider)){
+        assert.equal(baseline.rows.filter(row=>row.provider===provider).reduce((total,row)=>total+row.credits,0),credits,modelId+' '+provider);
+      }
+    }
     const nativeCodes=baseline.rows.filter(row=>row.provider==='University').map(row=>row.code.replace(/\W/g,'').toUpperCase());
     assert.equal(new Set(nativeCodes).size,nativeCodes.length,modelId);
     for(const code of nativeCourseCodes)assert(nativeCodes.includes(code),modelId+' retains '+code+' at the university');

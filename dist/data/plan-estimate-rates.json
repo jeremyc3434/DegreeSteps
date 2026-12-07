@@ -8714,6 +8714,58 @@
         "Books, the 2.75% card payment fee and the drop registration fee are not included.",
         "A term is 9 weeks (4 terms and 36 weeks of instruction a year), modeled as 2 months; 3–6 credits per term is a planning assumption (6 is a full-time load, 9 the maximum)."
       ]
+    },
+    {
+      "id": "columbia-southern-reviewed-associates-2026-28",
+      "modelIds": [
+        "curriculum-columbia-southern-a-s-business-reviewed-2026",
+        "curriculum-columbia-southern-a-s-information-technology-reviewed-2026"
+      ],
+      "school": "Columbia Southern University",
+      "modality": "online",
+      "creditSystem": "semester",
+      "degreeUnits": 60,
+      "catalogs": [
+        "2026-2028 University Catalog"
+      ],
+      "tuition": {
+        "type": "per-credit",
+        "rate": 278
+      },
+      "feesPerUnit": 11.67,
+      "feesPerTerm": 0,
+      "oneTimeFees": 100,
+      "feeBreakdown": [
+        {
+          "label": "Technology fee ($35 per 3-credit course)",
+          "amount": 11.67,
+          "frequency": "per-unit"
+        },
+        {
+          "label": "Petition to graduate",
+          "amount": 100,
+          "frequency": "one-time"
+        }
+      ],
+      "pace": {
+        "min": 3,
+        "max": 9,
+        "defaultMin": 3,
+        "defaultMax": 6
+      },
+      "termLabel": "9-week term",
+      "termMonths": 2,
+      "sourceIds": [
+        "columbia-southern-catalog-tuition-fees-2026-2028",
+        "columbia-southern-tuition-overview-2026",
+        "columbia-southern-catalog-terms-course-load-2026-2028"
+      ],
+      "missing": [
+        "Uses the $278 standard undergraduate rate. CSU Learning Partner rates ($250.20) and the $250 active-duty Tuition Assistance rate, which also waives the technology fee, are not applied.",
+        "The $35 per-course technology fee is spread as $11.67 per credit (most courses are 3 credits), about 1 cent over per course.",
+        "Books, the 2.75% card payment fee and the drop registration fee are not included.",
+        "A term is 9 weeks (4 terms and 36 weeks of instruction a year), modeled as 2 months; 3–6 credits per term is a planning assumption (6 is a full-time load, 9 the maximum)."
+      ]
     }
   ],
   "unpricedProviders": [

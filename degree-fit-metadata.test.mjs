@@ -11,7 +11,7 @@ const Catalog=require('./dist/program-catalog.js'),Planner=require('./dist/plann
 const read=path=>JSON.parse(readFileSync(new URL(path,import.meta.url),'utf8'));
 const registry=read('dist/data/curriculum-registry.json'),publication=read('dist/data/publication-index.json'),quality=read('dist/data/pathway-quality-report.json');
 const rates=read('dist/data/plan-estimate-rates.json'),reviews=read('content/discovery/program-fit-reviews.json'),baselines=read('dist/data/baseline-index.json');
-const scheduledCohorts=['dec06-reviewed-growth','dec07-sport-management'];
+const scheduledCohorts=['dec06-reviewed-growth','dec07-sport-management','dec07-csu-associates'];
 const growth=new Set(scheduledCohorts.flatMap(name=>read('test-support/fixtures/degree-expansion/'+name+'.json').programs.map(program=>program.modelId)));
 const catalog=Catalog.attachRegistry(Catalog.merge(read('dist/data/pathways.json'),read('dist/data/program-catalog.json')),registry);
 const edition=value=>String(value||'').replace(/[–—]/g,'-').trim();

@@ -37,6 +37,7 @@ const standaloneModelIds=Catalog.modelFiles.map(file=>JSON.parse(fs.readFileSync
 const reviewedNov27Cohort=require('./test-support/fixtures/degree-expansion/nov27-complete-degree-cohort.json');
 const reviewedDec06Cohort=require('./test-support/fixtures/degree-expansion/dec06-reviewed-growth.json');
 const reviewedSportCohort=require('./test-support/fixtures/degree-expansion/dec07-sport-management.json');
+const reviewedCSUAssociates=require('./test-support/fixtures/degree-expansion/dec07-csu-associates.json');
 const legacyAPUAssociateIds=[
  'curriculum-apus-associate-of-arts-in-business-administration',
  'curriculum-apus-associate-of-arts-in-criminal-justice',
@@ -92,7 +93,7 @@ test('all active source and standalone curricula load once per file and preserve
   assert.equal(reviewedNov27Cohort.cases.length,14);
   assert.equal(new Set(reviewedNov27Cohort.cases.map(item=>item.modelId)).size,14);
   for(const item of reviewedNov27Cohort.cases)researchedReady.set(item.modelId,{external:item.outside,institutional:item.total-item.outside});
-  const reviewedCohorts=[...reviewedDec06Cohort.programs,...reviewedSportCohort.programs];
+  const reviewedCohorts=[...reviewedDec06Cohort.programs,...reviewedSportCohort.programs,...reviewedCSUAssociates.programs];
   const reviewedCohortsByModel=new Map(reviewedCohorts.map(item=>[item.modelId,item]));
   const publishedBaselines=require('./dist/data/baseline-index.json').baselines;
   for(const item of reviewedCohorts){

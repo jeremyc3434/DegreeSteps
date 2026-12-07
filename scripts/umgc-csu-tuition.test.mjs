@@ -17,7 +17,10 @@ test('every published UMGC and Columbia Southern plan has exactly one reviewed e
     const entries=rates.entries.filter(entry=>entry.modelIds.includes(plan.modelId));
     assert.equal(entries.length,1,plan.modelId);
     assert.ok(Object.hasOwn(schools,entries[0].school));
-    assert.ok(plan.estimate&&plan.estimate.min>0&&plan.estimate.max>=plan.estimate.min&&!plan.estimate.partial,plan.modelId);
+    assert.ok(plan.estimate&&plan.estimate.min>0&&plan.estimate.max>=plan.estimate.min,plan.modelId);
+    const hasUnpricedCourses=entries[0].id==='columbia-southern-reviewed-associates-2026-28';
+    assert.equal(Boolean(plan.estimate.partial),hasUnpricedCourses,plan.modelId);
+    if(hasUnpricedCourses)assert.deepEqual(plan.estimate.unpriced,['StraighterLine'],plan.modelId);
   }
 });
 
