@@ -2742,7 +2742,7 @@
       "url": "https://degreesteps.com/degree-plans/",
       "minimum": 0,
       "checkedAt": null,
-      "count": 194,
+      "count": 195,
       "status": "plan-identities",
       "scope": "Outside courses named in DegreeSteps degree plans, with the provider, course code and source links each plan publishes. Credit recommendations and school acceptance require review."
     }
@@ -17598,6 +17598,36 @@
         "umgc-ai-applications-catalog-20261207",
         "umgc-ai-sdcm-0214-ace-v3",
         "umgc-ai-study-equivalencies-20261207"
+      ]
+    },
+    {
+      "id": "sophia-plan-soph0104",
+      "provider": "Sophia",
+      "providerId": "sophia",
+      "title": "Introduction to Cybersecurity",
+      "url": "https://www.sophia.org/online-courses/computer-science-and-it/introduction-to-cybersecurity/",
+      "code": "SOPH-0104",
+      "mappingCode": "SOPH-0104",
+      "codeAliases": [
+        "CS1020"
+      ],
+      "credits": 3,
+      "creditSystem": "semester",
+      "creditBasis": "plan-course-identity",
+      "subject": null,
+      "assessment": null,
+      "price": null,
+      "priceNote": "Membership and/or course fees apply; check the provider’s current terms.",
+      "sourceId": "plan-course-identities",
+      "checkedAt": null,
+      "recommendationStatus": "requires-review",
+      "mappingStatus": "plan-course-identity",
+      "mappedCourseIds": [],
+      "planIdentitySourceIds": [
+        "wgu-bsaie-sophia-0104-ace-2026-12-07",
+        "wgu-bsaie-sophia-0104-provider-2026-12-07",
+        "wgu-bsaie-sophia-0104-syllabus-2026-12-07",
+        "wgu-bsaie-sophia-7110-v242"
       ]
     }
   ]

@@ -89,7 +89,7 @@ test('public discovery and course matching expose exactly the measured ready mod
  for(const route of offered){const item=library.plans[route.id];assert.equal(item?.published,true);assert.equal(item?.tier,'reviewed');assert.equal(item?.modelId,route.modelId);assert.equal(item?.level,level(route.level));}
  for(const candidate of candidates){const shown=offered.filter(route=>route.modelId===candidate.id);assert.equal(shown.length,readyById.has(candidate.id)?1:0);}
  assert(!offered.some(route=>route.modelId==='tesu-general-management'),'The separately retained legacy General Management draft is not automatically promoted by a similar name');
- assert(!offered.some(route=>route.modelId==='curriculum-wgu-bs-ai-engineering-reviewed'));assert(!offered.some(route=>route.modelId.includes('umpi')&&route.level==='bachelor'));
+ assert(!offered.some(route=>route.modelId.includes('umpi')&&route.level==='bachelor'));
 });
 
 for(const candidate of candidates){

@@ -1,29 +1,29 @@
 {
   "schemaRevision": "research-priorities-v1",
-  "revision": "research-priorities-v1:2771e8c6267cb62afe149878fa5557131cc7526709baea22f2689124c1e8320a",
+  "revision": "research-priorities-v1:5f1dfc1a35a607d5e5955d0c246c517bc79eeb0a2a0939fd2d18d26b3a76baf1",
   "asOf": "2026-12-07",
   "inputFingerprints": {
     "inventory": "5641a61bc3ad2f827256cb7c64f05d9e91e5d46720938a1033ab2eb1800c60b4",
-    "models": "9858c9108915f3e69a98ea82a0a67679fa1cdfc9412007bf5caec10ecc0946e7",
+    "models": "183a74bde3186a9d339f7d29c0f8ac6681c04c8e61175d3c6fe2802daac1b440",
     "pathways": "35a06b9bdbde8accc95b880bd8a8c0e80e9ff68cbca594cd32265183e4563e19",
     "programCatalog": "85ee4459fcf96c73e6ac8f900e9aa0dba8e80b89150b8d9811fdf12577d38d9a",
-    "providerCoverage": "8bf49f25a0a37d501713b8bbd603d447074e7f6f34a699e088286174a70696c5",
+    "providerCoverage": "2e40420807ae8a271cc0f5aa8539d7a9c05f4d85ea853028ebb2940d6f940fbd",
     "providerDiscovery": "3071f4db1055a48686b22f38dc16872f870026bb93941c5f8486214298eda90c",
-    "quality": "ce0feb36a6e45039a7a057506c75880205ae46a467572a1e0cde999c5a8b4108",
-    "registry": "80d05b7b44724e9c52242d8577db219b2893a92b7742e35d5615cdf69a5f4df3",
+    "quality": "23d86a68872146b07d989d1a09e78d37829f1014f5bdececb221bf5d6e5b6053",
+    "registry": "552fe5d3e1a44ec8de0e1c904b9e597262dd927cd43bb6984775e8b5836905f2",
     "schoolInsights": "1b4e21c44351385bdde9fdc006f6b17124190cf3387370a06a62a49c56f62ae3",
     "tesuExamReview": "5d9b52d81bbe4375dc9d1ad7acd2e8d1c00bf62e59b79bd4a303cbaf2505fb0e",
     "umpiPrimaryReview": "c2345e5b07e6db37f4876b2c17180e9a220aff6676f31b5dbebc99c2baaf184c"
   },
-  "academicRegistryRevision": "academic-v1:19aa26f9cda1ce5572b198928aeab099bab6da32004d987abeabcc4df68aa259",
+  "academicRegistryRevision": "academic-v1:8ec4417a66f79254619168f27fca440292bfee6f07e3386a03a3ade62b781cda",
   "scope": "Cross-school research prioritization from the existing directory, exact model registry, recorded publication checks and sourced policy channels. This static backlog does not publish a degree map, grant student credit, establish popularity or start a research job.",
   "summary": {
     "schools": 31,
-    "programs": 1858,
+    "programs": 1859,
     "directoryPrograms": 1634,
-    "modelPrograms": 252,
-    "availableTemplates": 245,
-    "publicationReady": 109,
+    "modelPrograms": 253,
+    "availableTemplates": 246,
+    "publicationReady": 110,
     "unmappedPrograms": 1592,
     "inventoryCandidates": 95,
     "priorityInventoryDegreeCandidates": 10,
@@ -107,7 +107,7 @@
       "reason": "The exact model passed the existing publication checks. Continue source monitoring without calling all other programs at its school verified.",
       "order": 7,
       "schoolCount": 2,
-      "programCount": 110,
+      "programCount": 111,
       "inventoryCandidateCount": 0
     },
     {
@@ -1805,6 +1805,7 @@
         "wgu-accounting-ms-financial-reporting-reviewed",
         "wgu-accounting-ms-management-accounting-reviewed",
         "wgu-accounting-ms-taxation-reviewed",
+        "wgu-bs-ai-engineering-reviewed",
         "wgu-bs-cloud-network-engineering-aws-reviewed",
         "wgu-bs-cloud-network-engineering-azure-reviewed",
         "wgu-bs-cloud-network-engineering-cisco-reviewed",
@@ -1896,10 +1897,10 @@
       ],
       "coverage": {
         "directoryPrograms": 66,
-        "programCount": 92,
-        "models": 49,
-        "availableTemplates": 49,
-        "publicationReady": 49,
+        "programCount": 93,
+        "models": 50,
+        "availableTemplates": 50,
+        "publicationReady": 50,
         "unmappedPrograms": 43,
         "needsResearchPrograms": 0
       },
@@ -102821,6 +102822,96 @@
       "limitsAreNotCoursePlacements": true
     },
     {
+      "id": "wgu-bs-ai-engineering-reviewed",
+      "parentId": null,
+      "schoolId": "wgu",
+      "title": "AI Engineering – B.S.",
+      "level": "bachelor",
+      "catalog": "202607",
+      "modalities": [
+        "online"
+      ],
+      "sourceStatus": "existing-degree-model",
+      "coverageStatus": "publication-ready",
+      "groupId": "maintain-publication-ready",
+      "modelId": "curriculum-wgu-bs-ai-engineering-reviewed",
+      "availableTemplate": true,
+      "publicationReady": true,
+      "publicationReasonCodes": [],
+      "programPolicy": {
+        "scope": "Exact degree model only; not a school-wide acceptance claim.",
+        "degreeQuantity": 121,
+        "unit": "competency-unit",
+        "totalTransferMaximum": 90.75,
+        "alternativeCreditMaximum": 90.75,
+        "totalLimitSourceUrls": [
+          "https://www.wgu.edu/content/dam/wgu-65-assets/western-governors/documents/institutional-catalog/2026/WGU%20Institutional%20Catalog%20-%20November%202026.pdf"
+        ],
+        "alternativeLimitSourceUrls": [
+          "https://www.wgu.edu/content/dam/wgu-65-assets/western-governors/documents/institutional-catalog/2026/WGU%20Institutional%20Catalog%20-%20November%202026.pdf"
+        ]
+      },
+      "evidenceUrls": [
+        "https://cdn2.sophia.org/spcc_courses/256/syllabus_pdf/6773a1d89b78c003184c7a1d6da17705.pdf",
+        "https://cdn2.sophia.org/spcc_courses/266/syllabus_pdf/1024f60d257da0d5a876eec56516600b.pdf",
+        "https://cdn2.sophia.org/spcc_courses/317/syllabus_pdf/f5d434c9da3c6e6c1d5de145a752d720.pdf",
+        "https://cdn2.sophia.org/spcc_courses/362/syllabus_pdf/2b6d8d5b16810ac0394e4e3882ae9ec0.pdf",
+        "https://cdn2.sophia.org/spcc_courses/394/syllabus_pdf/2f66b462f21599136ea6719fdf26d035.pdf",
+        "https://cm.wgu.edu/t5/WGU-Student-Policy-Handbook/1-3-2-Undergraduate-Transfer-Credit/ta-p/49140",
+        "https://cm.wgu.edu/t5/WGU-Student-Policy-Handbook/2-1-11-Residency-Requirements-and-Credentialing/ta-p/23797",
+        "https://marketing-api-gateway.wgu.edu/partner/v1/public/partner-agreement/4424",
+        "https://marketing-api-gateway.wgu.edu/partner/v1/public/partner-agreement/547",
+        "https://marketing-api-gateway.wgu.edu/partner/v1/public/partner-agreement/671",
+        "https://marketing-api-gateway.wgu.edu/partner/v1/public/partner-agreement/7110",
+        "https://marketing-api-gateway.wgu.edu/partner/v1/public/program-data?pamsCodes=BSAIE%3B202607",
+        "https://marketing-api-gateway.wgu.edu/partner/v1/public/program/college/IT",
+        "https://marketing-api-gateway.wgu.edu/partner/v1/public/transfer-guidelines/programs?programsCode=244",
+        "https://study.com/academy/course/american-government-course.html",
+        "https://study.com/academy/course/business-113-business-communication.html",
+        "https://study.com/academy/course/calculus.html",
+        "https://study.com/academy/course/college-composition-writing-course.html",
+        "https://study.com/academy/course/computer-science-104-intro-to-web-development.html",
+        "https://study.com/academy/course/computer-science-107-database-fundamentals.html",
+        "https://study.com/academy/course/computer-science-108-introduction-to-networking.html",
+        "https://study.com/academy/course/computer-science-113-programming-in-python.html",
+        "https://study.com/academy/course/computer-science-304-network-system-design.html",
+        "https://study.com/academy/course/computer-science-307-software-engineering.html",
+        "https://study.com/academy/course/english-105-college-composition-ii.html",
+        "https://study.com/academy/course/general-chemistry-course.html",
+        "https://study.com/academy/course/math-201-linear-algebra.html",
+        "https://study.com/academy/course/philosophy-104-contemporary-trends-in-technology-and-ethics.html",
+        "https://study.com/academy/course/science-of-nutrition-course.html",
+        "https://study.com/academy/course/statistics-course.html",
+        "https://support.saylor.org/hc/en-us/articles/24821523422484-Available-credit-courses",
+        "https://wgucollegeofbusiness.sophia.org/",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=3c12d02f-fa71-f011-bec3-002248094d08&oid=76099b28-9016-e811-810f-5065f38bf0e1&org=SOPHIA+Learning%2C+LLC",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=7fae248f-7dd5-ee11-9079-000d3a5cb302&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=90281669-d25b-ee11-be6f-00224805fa3a&oid=76099b28-9016-e811-810f-5065f38bf0e1&org=SOPHIA+Learning%2C+LLC",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=ee45a087-bf1b-f111-8341-000d3a3063b4&oid=82099b28-9016-e811-810f-5065f38bf0e1&org=Study.com%2C+LLC",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2C+LLC&cid=00952ba0-0a23-f111-8341-000d3a3063b4&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2c+LLC&cid=b96b4e35-5d53-f011-877a-002248094d08&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2c+LLC&cid=ee1e771d-23d2-f111-a05b-000d3a361c1f&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Organization.aspx?k=SOPH-0015",
+        "https://www.acenet.edu/National-Guide/Pages/Organization.aspx?oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.sophia.org/online-courses/computer-science-and-it/introduction-to-cybersecurity/",
+        "https://www.sophia.org/online-courses/science/health-fitness-and-wellness/",
+        "https://www.sophia.org/online-courses/science/introduction-to-chemistry-lab/",
+        "https://www.straighterline.com/online-college-courses/general-chemistry-i/",
+        "https://www.wgu.edu/content/dam/wgu-65-assets/western-governors/documents/institutional-catalog/2026/WGU%20Institutional%20Catalog%20-%20November%202026.pdf",
+        "https://www.wgu.edu/content/dam/wgu-65-assets/western-governors/documents/institutional-catalog/2026/WGU%20Institutional%20Catalog%20-%20November%202026.pdf#pages=132-133&columns=1",
+        "https://www.wgu.edu/content/dam/wgu-65-assets/western-governors/documents/institutional-catalog/2026/WGU%20Institutional%20Catalog%20-%20November%202026.pdf#pages=333-333&columns=2",
+        "https://www.wgu.edu/online-it-degrees/ai-engineering.html"
+      ],
+      "nextActions": [
+        {
+          "id": "monitor-sources",
+          "label": "Maintain the reviewed source versions and rerun academic validation after changes.",
+          "kind": "monitor-sources"
+        }
+      ],
+      "limitsAreNotCoursePlacements": true
+    },
+    {
       "id": "wgu-catalog-ecceaa488637ac83",
       "parentId": null,
       "schoolId": "wgu",
@@ -125398,8 +125489,8 @@
   },
   "providerCoverage": {
     "schemaRevision": "provider-coverage-v1",
-    "revision": "provider-coverage-v1:cd16529fc69708ca5c4af4a9b434251d223efdbb98a92196c54cc6f9d159eb08",
-    "registryRevision": "academic-v1:19aa26f9cda1ce5572b198928aeab099bab6da32004d987abeabcc4df68aa259",
+    "revision": "provider-coverage-v1:42e55b5b9ce029eadd79dd2436d3f22bcab5b3a24b24fcda94941ca374784f7f",
+    "registryRevision": "academic-v1:8ec4417a66f79254619168f27fca440292bfee6f07e3386a03a3ade62b781cda",
     "asOf": "2026-12-07",
     "privateStudentRecordsIncluded": false,
     "runtimeAiCalls": 0,
@@ -125422,8 +125513,8 @@
       "providersWithReceivingClaims": 14,
       "providersWithInstitutionSourceBoundAwards": 6,
       "providersUsedInReadyBaselines": 11,
-      "indexedIdentities": 655,
-      "publicationReadyPlans": 109
+      "indexedIdentities": 657,
+      "publicationReadyPlans": 110
     },
     "providers": [
       {
@@ -126262,20 +126353,20 @@
         "indexedIdentities": 42,
         "sourceReviewedMappedIdentities": 21,
         "receivingClaims": {
-          "institutionSourceBound": 260,
+          "institutionSourceBound": 262,
           "providerPublished": 0,
           "unresolved": 0,
-          "total": 260
+          "total": 262
         },
         "placements": {
-          "institutionSourceBound": 260,
+          "institutionSourceBound": 262,
           "providerPublished": 0,
           "unresolved": 0,
-          "total": 260
+          "total": 262
         },
-        "modelsWithOptions": 23,
+        "modelsWithOptions": 24,
         "modelsEnabledByDefault": 0,
-        "publicationReadyAlternativeModels": 23,
+        "publicationReadyAlternativeModels": 24,
         "publicationReadyBaselineModels": 1,
         "assessment": {
           "knownIndexedIdentities": 42,
@@ -126381,27 +126472,27 @@
         "directoryStatus": "not-stated",
         "kind": "alternative-provider",
         "stage": "used-in-ready-baseline",
-        "indexedIdentities": 165,
-        "sourceReviewedMappedIdentities": 81,
+        "indexedIdentities": 167,
+        "sourceReviewedMappedIdentities": 83,
         "receivingClaims": {
-          "institutionSourceBound": 523,
+          "institutionSourceBound": 531,
           "providerPublished": 588,
           "unresolved": 464,
-          "total": 1575
+          "total": 1583
         },
         "placements": {
-          "institutionSourceBound": 2297,
+          "institutionSourceBound": 2305,
           "providerPublished": 2961,
           "unresolved": 4869,
-          "total": 10127
+          "total": 10135
         },
-        "modelsWithOptions": 204,
+        "modelsWithOptions": 205,
         "modelsEnabledByDefault": 159,
-        "publicationReadyAlternativeModels": 75,
-        "publicationReadyBaselineModels": 67,
+        "publicationReadyAlternativeModels": 76,
+        "publicationReadyBaselineModels": 68,
         "assessment": {
-          "knownIndexedIdentities": 94,
-          "unknownIndexedIdentities": 71
+          "knownIndexedIdentities": 97,
+          "unknownIndexedIdentities": 70
         },
         "pricing": {
           "currentSourceBoundProviderRates": 1,
@@ -126422,20 +126513,20 @@
         "indexedIdentities": 107,
         "sourceReviewedMappedIdentities": 24,
         "receivingClaims": {
-          "institutionSourceBound": 30,
+          "institutionSourceBound": 31,
           "providerPublished": 0,
           "unresolved": 208,
-          "total": 238
+          "total": 239
         },
         "placements": {
-          "institutionSourceBound": 30,
+          "institutionSourceBound": 31,
           "providerPublished": 0,
           "unresolved": 3265,
-          "total": 3295
+          "total": 3296
         },
-        "modelsWithOptions": 61,
+        "modelsWithOptions": 62,
         "modelsEnabledByDefault": 29,
-        "publicationReadyAlternativeModels": 46,
+        "publicationReadyAlternativeModels": 47,
         "publicationReadyBaselineModels": 6,
         "assessment": {
           "knownIndexedIdentities": 20,
@@ -126461,21 +126552,21 @@
         "indexedIdentities": 182,
         "sourceReviewedMappedIdentities": 110,
         "receivingClaims": {
-          "institutionSourceBound": 461,
+          "institutionSourceBound": 478,
           "providerPublished": 6,
           "unresolved": 448,
-          "total": 915
+          "total": 932
         },
         "placements": {
-          "institutionSourceBound": 1059,
+          "institutionSourceBound": 1076,
           "providerPublished": 79,
           "unresolved": 5932,
-          "total": 7070
+          "total": 7087
         },
-        "modelsWithOptions": 84,
+        "modelsWithOptions": 85,
         "modelsEnabledByDefault": 42,
-        "publicationReadyAlternativeModels": 66,
-        "publicationReadyBaselineModels": 59,
+        "publicationReadyAlternativeModels": 67,
+        "publicationReadyBaselineModels": 60,
         "assessment": {
           "knownIndexedIdentities": 168,
           "unknownIndexedIdentities": 14
@@ -126946,12 +127037,12 @@
     ],
     "inputFingerprints": {
       "directory": "68161b402b30ad976be3d1b4123e1a892757d9cf8d2b63ca40ac95fae0451f09",
-      "courseCatalogs": "f1a6fa7c45fb5dae88158e52a3d61c88f34b9fcdbafbd92f57b9cc0687b3ae29",
-      "models": "c56e5092fc85763d250a350428474b3b6b3ebd709c0c1576972efd271ff401e9",
-      "publication": "b68905a4654680f43d5065e57ab0f831127f8bc11e0a31b6a1e622ec76c227db",
-      "baselines": "5fbb00914501f41503b48939ef2bd1785d195c20a8897b0496f2fa9916548cb8",
-      "rates": "69182c72f3e2204905f2e15af4e642ab22958f75ec3760d1994b49d90253223f",
-      "assessment": "eab90df6cef7ac065c42c2032d207fc208d18683c08e00f422a79a5b48992303"
+      "courseCatalogs": "98c410a18ef020038b538ddef775a6faa6368c9ee9daffa0bc8a6956ae3e35b9",
+      "models": "ca180597351729c5df15acb90a08e89cdca34f997efff3f2338fd93f6af8e0a8",
+      "publication": "4262538dc5edce7d4e9dc6858963ad945aa3e718d28f61515de106aace91eac7",
+      "baselines": "19bf0f72d1668f880aececd2b1be8e75b7ab92ce0412b332f09b72ebb1e86358",
+      "rates": "13736aaa0b3c65fd91181b14d6474a9dba5fd24a555d65a2c16df79c2bbc674a",
+      "assessment": "93d43383910773324b29899d84f29da399546b8737847804385e0dd7ed3e0865"
     }
   }
 }

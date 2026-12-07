@@ -73,7 +73,8 @@ test('WGU defaults come from WGU’s own published time to degree, with a source
   assert.equal(entries.length,1,id);
   return entries[0].id;
  });
- const expectedWithoutDuration=new Set([msmlRateId,...currentGraduateRates]);
+ const aiEngineeringRateId='wgu-ai-engineering-bs-current-2026-12-07';
+ const expectedWithoutDuration=new Set([msmlRateId,aiEngineeringRateId,...currentGraduateRates]);
  assert.deepEqual(new Set(wguEntries.filter(entry=>!entry.publishedTime).map(entry=>entry.id)),expectedWithoutDuration);
  for(const id of currentGraduateModels){
   const graduate=Estimate.calculate(fixture(id));
@@ -86,6 +87,10 @@ test('WGU defaults come from WGU’s own published time to degree, with a source
  assert.equal(msml.paceChoices.defaultBasis,'estimate-middle');assert.equal(msml.paceChoices.publishedTime,undefined);
  assert.deepEqual(msml.timing.universityTerms,{min:2,max:4});
  assert.doesNotMatch(View.render(msml),/Western Governors University reports/);
+ const aiEngineering=Estimate.calculate(fixture('curriculum-wgu-bs-ai-engineering-reviewed'));
+ assert.equal(aiEngineering.available,true);assert.equal(aiEngineering.rateEntryId,aiEngineeringRateId);
+ assert.equal(aiEngineering.paceChoices.defaultBasis,'estimate-middle');
+ assert.equal(aiEngineering.paceChoices.publishedTime,undefined);
  // Every earlier WGU entry keeps its reviewed evidence; MBA entries use the master's statement.
  for(const entry of wguEntries.filter(entry=>!expectedWithoutDuration.has(entry.id))){
   assert(entry.publishedTime,entry.id);assert.equal(entry.publishedTime.level,entry.id.startsWith('wgu-mba')?'master':'bachelor');

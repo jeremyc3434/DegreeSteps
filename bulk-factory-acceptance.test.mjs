@@ -104,7 +104,12 @@ test('discovery, matching and counts follow only actual publication receipts, ne
   for(const route of offered){assert.equal(library.plans[route.id]?.published,true);assert.equal(library.plans[route.id]?.tier,'reviewed');}
   // Source capture, numerical feasibility and reviewed metadata cannot clear
   // these independent unresolved institutional prerequisites or policy scopes.
-  for(const modelId of ['curriculum-tesu-bsba-marketing','curriculum-wgu-bs-ai-engineering-reviewed','tesu-general-management'])assert(!readyById.has(modelId),modelId+' is still held until its own evidence clears');
+  for(const modelId of ['curriculum-tesu-bsba-marketing','tesu-general-management'])assert(!readyById.has(modelId),modelId+' is still held until its own evidence clears');
+  const ai=readyById.get('curriculum-wgu-bs-ai-engineering-reviewed');
+  assert(ai?.routeIds.includes('wgu-bs-ai-engineering-reviewed'));
+  const aiBaseline=baselines.find(plan=>plan.modelId===ai.modelId&&ai.routeIds.includes(plan.pathwayId));
+  assert.equal(aiBaseline.summary.transferCredits,49);
+  assert.equal(aiBaseline.rows.find(row=>row.code==='E090').provider,'University');
 });
 
 test('every current published baseline is named, totals correctly, and awards a receiving course only once',async()=>{

@@ -4,6 +4,7 @@ import {readFile} from 'node:fs/promises';
 import {loadKit} from './scripts/pathway-factory/lib.mjs';
 import {compileKit,runGuards} from './scripts/pathway-factory/compile.mjs';
 import {verifyKit} from './scripts/pathway-factory/verify.mjs';
+import publicationIndex from './dist/data/publication-index.json' with {type:'json'};
 import {assessPathwayQuality,compileScopedResearchNotices} from './scripts/pathway-quality.mjs';
 import {PROGRAMS,routes,REVIEW_PATH,validateCloudNetworkReview} from './scripts/wgu-cloud-network.mjs';
 import {promotedCodes,renamedSophiaSource,promoteSophiaIdentities,applySophiaPromotions,verifySophiaPromotions} from './scripts/wgu-promote-sophia-identities.mjs';
@@ -20,7 +21,7 @@ test('each cloud track has independently scoped active metadata, exact maps and 
 });
 
 test('four complete self-paced cloud plans pass publication quality with exact CU caps and one use per original source',async()=>{
-  const kit=await loadKit('content/pathway-kits/wgu'),verified=await verifyKit(kit,{asOf:'2026-12-06'});assert.deepEqual(verified.errors,[]);
+  const kit=await loadKit('content/pathway-kits/wgu'),verified=await verifyKit(kit,{asOf:publicationIndex.asOf});assert.deepEqual(verified.errors,[]);
   const {doc}=compileKit(kit);await runGuards(kit,doc);
   const qualities=[];
   for(const program of PROGRAMS){
