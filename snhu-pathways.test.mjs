@@ -1,4 +1,4 @@
-/** SNHU kit: five online bachelor's plans from SNHU's 2026-2027 Kuali catalog, its transfer and credit-for-prior-learning policies, and the catalog's own credit-for-prior-learning awards. No network. */
+/** SNHU kit: six online bachelor's plans from SNHU's 2026-2027 Kuali catalog, its transfer and credit-for-prior-learning policies, and the catalog's own credit-for-prior-learning awards. No network. */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
@@ -7,7 +7,7 @@ import {loadKit,kitsRoot,root} from './scripts/pathway-factory/lib.mjs';
 import {compileKit,serializePublished} from './scripts/pathway-factory/compile.mjs';
 import {verifyKit} from './scripts/pathway-factory/verify.mjs';
 
-const asOf='2026-12-06',SLUGS=['bs-business-administration','ba-psychology','bs-information-technologies','bs-healthcare-administration','bs-criminal-justice'];
+const asOf='2026-12-07',SLUGS=['bs-business-administration','ba-psychology','bs-information-technologies','bs-healthcare-administration','bs-criminal-justice','bs-sport-management'];
 const kit=await loadKit(join(kitsRoot,'snhu'));
 const {doc}=compileKit(kit);
 const models=SLUGS.map(slug=>doc.models.find(m=>m.id===`curriculum-snhu-${slug}`));
@@ -16,8 +16,8 @@ const norm=t=>String(t||'').normalize('NFKC').replace(/&amp;/g,'&').replace(/[\u
 
 test('the SNHU kit verifies and publishes exactly content/curricula/snhu-pathway-kit.json',async()=>{
   assert.deepEqual((await verifyKit(kit,{asOf})).errors,[]);
-  assert.equal(serializePublished(doc),await readFile(resolve(root,'content/curricula/snhu-pathway-kit.json'),'utf8'),'stale; run scripts/pathway-factory/add-snhu-bachelors-2026-12-03.mjs and compile');
-  assert.ok(models.every(Boolean),'all five bachelor plans compile');
+  assert.equal(serializePublished(doc),await readFile(resolve(root,'content/curricula/snhu-pathway-kit.json'),'utf8'),'stale; run npm run factory:refresh');
+  assert.ok(models.every(Boolean),'all six bachelor plans compile');
   for(const program of kit.programs)assert.ok(program.requirements.every(r=>r.quotes?.length&&r.sourceIds.length),`${program.slug}: every requirement cites a quoted source`);
 });
 
@@ -53,4 +53,29 @@ test('cost and pace are estimates from SNHU’s published online tuition; every 
     assert.equal(plan.start.total,120);assert.ok(plan.start.university>=30);
     assert.equal(plan.fit.tuitionLabel,'$354 per credit');
   }
+});
+
+test('Sport Management keeps the practicum separate from the six-credit experiential block', () => {
+  const model=doc.models.find(entry=>entry.id==='curriculum-snhu-bs-sport-management');
+  assert.equal(model.majorMinInstitutionCredits,12);
+  const byId=new Map(model.requirements.map(row=>[row.id,row]));
+  const sections=Object.fromEntries(model.curriculumSections.map(section=>[section.id,
+    section.requirementIds.reduce((sum,id)=>sum+byId.get(id).credits,0)]));
+  assert.deepEqual(sections,{'general-education':42,'business-core':30,'sport-management-major':18,
+    'experiential-learning':6,'sport-major-electives':6,'free-electives':18});
+  assert.equal(byId.get('spt340').credits,3);
+  assert.equal(byId.get('spt340').minimumCompletedCredits,30);
+  for(const id of ['bus496','spt491']) {
+    const row=byId.get(id);
+    assert.equal(row.credits,3);
+    assert.equal(row.minimumCompletedCredits,60);
+    assert.equal(row.institutionalOnly,true);
+    assert.deepEqual(row.options.map(option=>[option.provider,option.code]),[['University',id.toUpperCase()]]);
+  }
+  assert.deepEqual(byId.get('spt333').prerequisites,['gen-ceng-2']);
+  assert.deepEqual(byId.get('spt465').prerequisites,['mkt205']);
+  assert.equal(byId.get('spt461').minimumCompletedCredits,90);
+  assert.deepEqual(byId.get('gen-exploration-elective-1').prerequisites,['gen-espe']);
+  assert(model.unresolved.some(task=>task.status==='personal-task'&&task.requirementIds?.includes('spt491')));
+  assert(model.unresolved.some(task=>task.status==='personal-task'&&task.message.includes('2.5')));
 });

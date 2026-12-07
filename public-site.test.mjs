@@ -201,7 +201,7 @@ test('editorial pages contain substantial readable guidance, sources, related re
 });
 
 test('the career library links every degree subject and keeps each profession on its own indexable page', async () => {
-  const {subjects} = JSON.parse(await readFile(resolve(dist,'data/plan-library-index.json'),'utf8'));
+  const {subjects,plans} = JSON.parse(await readFile(resolve(dist,'data/plan-library-index.json'),'utf8'));
   const pageAt = path => pages.find(({url}) => url.pathname === path)?.html;
   const hub = pageAt('/careers/');
   const pathwayIndex = '/careers/professional-pathways/';
@@ -221,7 +221,11 @@ test('the career library links every degree subject and keeps each profession on
     assert(html.includes('bls.gov/emp/tables/occupational-projections-and-characteristics.htm'));
   }
   assert(pageAt('/careers/business/').includes('href="/careers/sports-management/"'), 'Business links to the sports management guide');
-  assert(pageAt('/careers/sports-management/').includes('href="/careers/business/"'), 'Sports management links to the business guide');
+  const sportsGuide = pageAt('/careers/sports-management/');
+  assert(sportsGuide.includes('href="/careers/business/"'), 'Sports management links to the business guide');
+  const sportPlan = plans['snhu-bs-sport-management'];
+  assert(sportPlan?.start?.total === 120 && (sportPlan.published || sportPlan.buildable), 'The degree plan can open from the guide');
+  assert(sportsGuide.includes('href="/start.html?plan=snhu-bs-sport-management"'), 'Sports management links to the openable SNHU plan');
   const files = await readdir(resolve(root,'content/careers/pathways'));
   const professions = files.filter(file => file.endsWith('.json')).map(file => file.slice(0,-5));
   for (const id of ['law','nursing','teaching','architecture','cpa','social-work','mental-health-counseling',

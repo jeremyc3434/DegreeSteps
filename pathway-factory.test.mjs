@@ -13,7 +13,7 @@ import {draftProgram,API_URL,MODEL} from './scripts/pathway-factory/draft.mjs';
 import {schoolReport} from './scripts/pathway-factory/report.mjs';
 
 const wgu=await readJSON(resolve(root,'content/curricula/wgu.json'));
-const asOf='2026-12-06'; // Current whole-kit verification includes the December graduate cohort.
+const asOf='2026-12-07'; // Current whole-kit verification includes the December graduate and Sport Management reviews.
 const optionKey=o=>[o.provider,o.code,o.receivingCode||o.receivingTitle].join('|');
 const optionFacts=o=>canonical({provider:o.provider,code:o.code,receivingCode:o.receivingCode,receivingTitle:o.receivingTitle,credits:o.credits,creditSystem:o.creditSystem,sourceCredits:o.sourceCredits,sourceCreditSystem:o.sourceCreditSystem,evidence:o.evidence,evidenceType:o.evidenceType,sourceIds:o.sourceIds,identitySourceIds:o.identitySourceIds,conditions:o.conditions});
 function assertModelParity(original,compiled){

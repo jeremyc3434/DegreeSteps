@@ -238,7 +238,9 @@ const careersPlanLibrary = JSON.parse(await readFile(resolve(dist,'data/plan-lib
 const careersPlanIndex = JSON.parse(await readFile(resolve(dist,'data/plan-course-index.json'),'utf8'));
 const availableCareerSubjects = new Set(Object.values(careersPlanIndex.plans)
   .flatMap(plan => careersPlanLibrary.plans[plan.route.id]?.subjects || []));
-for (const careerPage of await buildCareerPages({origin,subjects:careersPlanLibrary.subjects,availableSubjects:availableCareerSubjects,esc,sourceLinks})) {
+const sportPlan = careersPlanLibrary.plans['snhu-bs-sport-management'];
+const sportPlanOpen = Boolean(sportPlan?.start && (sportPlan.published || sportPlan.buildable));
+for (const careerPage of await buildCareerPages({origin,subjects:careersPlanLibrary.subjects,availableSubjects:availableCareerSubjects,sportPlanOpen,esc,sourceLinks})) {
   await page(careerPage);
 }
 

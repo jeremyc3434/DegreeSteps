@@ -54,7 +54,7 @@ async function loadGuide(id, label, {degreeFields} = {}) {
   return {...guide, id, label, professional, degreeFields, path:(professional ? pathwayHubPath : hubPath) + id + '/'};
 }
 
-export async function buildCareerPages({origin, subjects, availableSubjects, esc, sourceLinks}) {
+export async function buildCareerPages({origin, subjects, availableSubjects, sportPlanOpen, esc, sourceLinks}) {
   const degreeTopics = {...subjects, [sportManagementId]:'Sports management'};
   const [degreeGuides, pathwayGuides] = await Promise.all([
     Promise.all(Object.entries(degreeTopics).map(([id, label]) => loadGuide(id, label))),
@@ -108,7 +108,7 @@ export async function buildCareerPages({origin, subjects, availableSubjects, esc
   const articles = [...degreeGuides, ...pathwayGuides].map(guide => {
     const {professional} = guide;
     const sections = professional ? guide.sections : [careerOutlook(guide), ...guide.sections];
-    const action = professional ? null : degreeAction(guide.id, availableSubjects);
+    const action = professional ? null : degreeAction(guide.id, availableSubjects, sportPlanOpen);
     const relatedTopic = {business:sportManagementId,[sportManagementId]:'business'}[guide.id];
     const related = professional
       ? degreeGuides.filter(item => guide.degreeFields.includes(item.id))
@@ -170,7 +170,14 @@ function careerOutlook(guide) {
   };
 }
 
-function degreeAction(id, availableSubjects) {
+function degreeAction(id, availableSubjects, sportPlanOpen) {
+  if (id === sportManagementId && sportPlanOpen) {
+    return {
+      heading:'Explore SNHU’s online Sport Management plan',
+      text:'See the 120-credit starting plan, including the practicum and experiential block. Ask SNHU to confirm the internship placement and proposed elective transfers.',
+      href:'/start.html?plan=snhu-bs-sport-management', label:'Open the SNHU Sport Management plan'
+    };
+  }
   if (availableSubjects.has(id)) {
     return {
       heading:'Compare degree plans in this field',

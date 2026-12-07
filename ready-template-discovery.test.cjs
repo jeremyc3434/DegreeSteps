@@ -9,7 +9,14 @@ test('default discovery offers only complete reviewed requirement plans from the
  for(const route of ready){assert(route.modelId);assert.equal(Catalog.modelReadiness(models.find(model=>model.id===route.modelId)).available,true);assert.equal(route.curriculumCoverage,'complete');}
  assert(ready.some(route=>route.modelId==='curriculum-liberty-healthcare-administration-bs-online'));
  assert(ready.some(route=>route.modelId==='curriculum-liberty-psychology-bs-residential'));
- assert(ready.some(route=>route.id==='liberty-business-residential'));assert(!ready.some(route=>route.school==='Old Dominion University'));assert(ready.filter(route=>route.school==='Southern New Hampshire University').every(route=>/^curriculum-snhu-/.test(route.modelId)));assert.equal(ready.filter(route=>route.school==='Southern New Hampshire University'&&route.level==='bachelor').length,5);assert.equal(ready.filter(route=>route.school==='Southern New Hampshire University'&&route.level==='associate').length,5);
+ assert(ready.some(route=>route.id==='liberty-business-residential'));assert(!ready.some(route=>route.school==='Old Dominion University'));
+ const snhu=ready.filter(route=>route.school==='Southern New Hampshire University');
+ assert(snhu.every(route=>/^curriculum-snhu-/.test(route.modelId)));
+ assert.deepEqual(snhu.filter(route=>route.level==='bachelor').map(route=>route.id).sort(),[
+  'snhu-ba-psychology','snhu-bs-business-administration','snhu-bs-criminal-justice',
+  'snhu-bs-healthcare-administration','snhu-bs-information-technologies','snhu-bs-sport-management'
+ ]);
+ assert.equal(snhu.filter(route=>route.level==='associate').length,5);
  assert(!ready.some(route=>route.modelId==='curriculum-phoenix-da-bs-information-technology'));
  assert.equal(JSON.stringify(catalog),before,'Filtering must not remove saved targets or official source records from the underlying catalog');
 });
