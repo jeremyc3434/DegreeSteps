@@ -640,6 +640,30 @@
       "documentSha256": "4cb28d8ead8f6b13e4fa6475fdefeccf357477dfc29039e701e0c5acdb44ebf5",
       "captureSha256": "4cb28d8ead8f6b13e4fa6475fdefeccf357477dfc29039e701e0c5acdb44ebf5",
       "documentHashBasis": "sha256 of the captured ACE HTML"
+    },
+    {
+      "id": "csu-ace-sdcm-0201-20261206",
+      "title": "ACE National Guide exact Study.com exhibit SDCM-0201",
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=4ea1402e-50fe-ee11-a1fe-0022480b35fb&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+      "checked": "2026-12-06",
+      "capture": "content/source-captures/957ac4920dd38012.txt",
+      "sha256": "957ac4920dd38012bb89a008b9ac7c50184a58595b0c5fa1b0f013a222369620",
+      "kind": "ace",
+      "roles": [
+        "provider-identity",
+        "recommendation-period"
+      ]
+    },
+    {
+      "id": "csu-study-sdcm-0201-20261206",
+      "title": "Study.com active college-credit offering: Computer Science 305: Operating Systems",
+      "url": "https://study.com/academy/course/computer-science-305-operating-systems.html",
+      "checked": "2026-12-06",
+      "kind": "provider",
+      "roles": [
+        "provider-identity",
+        "offering-availability"
+      ]
     }
   ],
   "courses": [

@@ -355,7 +355,17 @@ window.addEventListener('pageshow',event=>{if(event.persisted)refreshPersonal();
   const published=DegreeProgramCatalog.publishedPlans(catalog).filter(p=>P.availability(p).canChoose&&openIds.has(p.id)),ids=new Set(published.map(p=>p.id));
   const representative=new Map(DegreeProgramCatalog.planLibraryRoutes(catalog).map(p=>[p.modelId,p.id])),perModel=new Map();
   for(const p of published){const previous=perModel.get(p.modelId);if(!previous||p.id===representative.get(p.modelId)&&previous.id!==p.id)perModel.set(p.modelId,p);}
-  rows=[...perModel.values(),...(typeof DegreeProgramCatalog.isPlanAvailable==='function'?(catalog.pathways||[]).filter(p=>!ids.has(p.id)&&p.modelId&&index.plans[p.id]?.tier==='confirmation'&&DegreeProgramCatalog.isPlanAvailable(p,catalog)&&P.availability(p).canChoose):[])];
+  const superseded=new Set();
+  for(const current of perModel.values()){
+    if(!current.supersedesRouteId)continue;
+    const earlier=catalog.pathways.find(p=>p.id===current.supersedesRouteId);
+    if(earlier?.school===current.school&&earlier.title===current.title&&earlier.level===current.level
+        &&Array.isArray(earlier.modalities)&&Array.isArray(current.modalities)
+        &&earlier.modalities.length===current.modalities.length&&earlier.modalities.every(mode=>current.modalities.includes(mode))){
+      superseded.add(earlier.id);
+    }
+  }
+  rows=[...perModel.values(),...(typeof DegreeProgramCatalog.isPlanAvailable==='function'?(catalog.pathways||[]).filter(p=>!ids.has(p.id)&&!superseded.has(p.id)&&p.modelId&&index.plans[p.id]?.tier==='confirmation'&&DegreeProgramCatalog.isPlanAvailable(p,catalog)&&P.availability(p).canChoose):[])];
   const step=params.get('step');
   // Deep links that name a plan skip straight to step 2.
   const named=idOK(params.get('plan'))?params.get('plan'):idOK(params.get('usePlan'))?params.get('usePlan'):idOK(params.get('program'))?params.get('program'):'';

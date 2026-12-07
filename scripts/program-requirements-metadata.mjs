@@ -90,7 +90,7 @@ export async function loadProgramRequirementReviews(root=resolve(import.meta.dir
     'dec06-business-program-requirements.json','dec06-snhu-program-requirements.json',
     'dec06-umgc-program-requirements.json','dec06-wgu-program-requirements.json',
     'dec07-snhu-sport-management-requirements.json','dec07-apu-sport-management-requirements.json',
-    'dec07-csu-sport-management-requirements.json'
+    'dec07-csu-sport-management-requirements.json','dec07-csu-associate-requirements.json'
   ];
   return Promise.all(names.map(async name=>validateProgramRequirementPacket(JSON.parse(await readFile(resolve(root,'content/discovery',name),'utf8')))));
 }

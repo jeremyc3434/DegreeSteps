@@ -1,0 +1,1857 @@
+{
+  "kind": "pathway-kit-program",
+  "version": 1,
+  "slug": "a-s-information-technology-reviewed-2026",
+  "routeIds": [
+    "columbia-southern-a-s-information-technology-reviewed-2026"
+  ],
+  "title": "A.S. Information Technology",
+  "level": "associate",
+  "catalog": "2026-2028 University Catalog",
+  "totalCredits": 60,
+  "catalogUrl": "https://www.columbiasouthern.edu/hubfs/Downloads/PDF/University%20Catalog/university_catalog.pdf#pages=37-38,48-50,127,129-130,132,134,138,145,154,161-162,166,168,178-179,187&columns=2",
+  "review": {
+    "status": "reviewed",
+    "reviewer": "DegreeSteps primary-source curriculum and transfer review",
+    "reviewedOn": "2026-12-06",
+    "reviewId": "columbia-southern-associate-baselines-2026-12-06"
+  },
+  "sources": [
+    {
+      "id": "csu-associate-catalog-20261206-a-s-information-technology",
+      "title": "Columbia Southern University 2026–2028 catalog, degree requirements, General Education Curriculum and course descriptions",
+      "url": "https://www.columbiasouthern.edu/hubfs/Downloads/PDF/University%20Catalog/university_catalog.pdf#pages=37-38,48-50,127,129-130,132,134,138,145,154,161-162,166,168,178-179,187&columns=2",
+      "checked": "2026-12-06",
+      "capture": "content/source-captures/8a4a230244db9964.txt",
+      "sha256": "8a4a230244db9964e9aa6a81ade204b4411df5e3b852ad7507eb32d12ce4bf9b",
+      "kind": "university",
+      "roles": [
+        "program-catalog",
+        "degree-placement",
+        "course-descriptions"
+      ]
+    },
+    {
+      "id": "csu-study-transfer-grid-20261206-a-s-information-technology",
+      "title": "Columbia Southern University published Study.com credit transfer and course equivalency table",
+      "url": "https://www.columbiasouthern.edu/hubfs/Downloads/PDF/Articulation%20Agreements/studycom_transfer_grid_11325.pdf#pages=1-15",
+      "checked": "2026-12-06",
+      "capture": "content/source-captures/3ade79d2dd30e84d.txt",
+      "sha256": "3ade79d2dd30e84d3b0915fe844776a5971e433345bb62b88d519354ee9cc5d9",
+      "kind": "university",
+      "roles": [
+        "receiving-map"
+      ]
+    },
+    {
+      "id": "csu-study-transfer-landing-20261206-a-s-information-technology",
+      "title": "Columbia Southern University Study.com transfer partner page",
+      "url": "https://www.columbiasouthern.edu/admissions/transfer-credit/transfer-credit-to-csu/studycom",
+      "checked": "2026-12-06",
+      "capture": "content/source-captures/13fa40ffda8f20e2.txt",
+      "sha256": "13fa40ffda8f20e27c180657cbebad59ef9a047eb59274b77152d225ffb9707d",
+      "kind": "university",
+      "roles": [
+        "receiving-map"
+      ]
+    },
+    {
+      "id": "csu-associate-degree-20261207-a-s-information-technology",
+      "title": "Columbia Southern University online A.S. Information Technology",
+      "url": "https://www.columbiasouthern.edu/online-degree/view-all-programs/associate/as-information-technology",
+      "kind": "university",
+      "roles": [
+        "modality",
+        "transfer-policy",
+        "program-catalog"
+      ],
+      "checked": "2026-12-07",
+      "capture": "content/source-captures/csu-associates-reviewed-2026-12-07/e9c5b8069890cb99.txt",
+      "sha256": "e9c5b8069890cb99d314e2580e59d57e595c07dc315f0eb49b77e26a77258f8c"
+    },
+    {
+      "url": "https://www.columbiasouthern.edu/hubfs/Downloads/PDF/Articulation%20Agreements/straighterline-transfer-grid_8-7-25.pdf",
+      "checkedOn": "2026-12-07",
+      "originalRetrievedAt": "2026-12-07T04:08:51.424901+00:00",
+      "capture": "content/source-captures/csu-associates-straighterline-2026-12-07/91befb9ba3761820.txt",
+      "sha256": "91befb9ba376182001c7da7d25330e087716133dd46de9dab11a84bcc686765b",
+      "documentSha256": "ea523e5b6e9864187bb28371bfa18d58a81b4c1a50e40c438cd8a7673d11f755",
+      "rawBodyCaptured": false,
+      "captureMethod": "pdftotext -layout full document",
+      "id": "csu-associates-straighterline-2026-12-07-crosswalk-information-technology",
+      "title": "CSU official StraighterLine course equivalency appendix",
+      "kind": "university",
+      "roles": [
+        "receiving-award",
+        "transfer-equivalency"
+      ]
+    },
+    {
+      "url": "https://www.columbiasouthern.edu/admissions/transfer-credit/transfer-credit-to-csu/straighterline-inc",
+      "checkedOn": "2026-12-07",
+      "originalRetrievedAt": "2026-12-07T04:08:51.993974+00:00",
+      "capture": "content/source-captures/csu-associates-straighterline-2026-12-07/4e132b7b4a3775b9.txt",
+      "sha256": "4e132b7b4a3775b9949407715c24ac5dd79f09b9cbbd0c8ba228b82077aa20da",
+      "documentSha256": "4e132b7b4a3775b9949407715c24ac5dd79f09b9cbbd0c8ba228b82077aa20da",
+      "rawBodyCaptured": true,
+      "captureMethod": "original body",
+      "id": "csu-associates-straighterline-2026-12-07-csu-partner-information-technology",
+      "title": "CSU current StraighterLine partnership and published appendix",
+      "kind": "university",
+      "roles": [
+        "provider-eligibility"
+      ]
+    },
+    {
+      "id": "csu-associate-pace-20261207-a-s-information-technology",
+      "title": "Columbia Southern University catalog term format and undergraduate course load",
+      "url": "https://www.columbiasouthern.edu/hubfs/Downloads/PDF/University%20Catalog/university_catalog.pdf#pages=23-24,190&columns=2",
+      "kind": "university",
+      "roles": [
+        "pace"
+      ],
+      "checked": "2026-12-07",
+      "capture": "content/source-captures/csu-sport-management-2026-12-07/5fdde70d2a46cdbd.txt",
+      "sha256": "5fdde70d2a46cdbd50fa531d3e4dabbb49263d595d849580a0183c51ae3a0722",
+      "originalRetrievedAt": "2026-12-07T00:40:06.464Z",
+      "documentSha256": "2ba13e1e5ebe46514bc711c3e8860113f71894ce23312d5632715964a888a5e6",
+      "pages": "23-24,190"
+    }
+  ],
+  "quotes": [
+    {
+      "sourceId": "csu-associate-catalog-20261206-a-s-information-technology",
+      "text": "Total Program Requirements 60"
+    }
+  ],
+  "gaps": [],
+  "requirements": [
+    {
+      "id": "a-s-information-technology-humanities-and-fine-arts-group-a",
+      "code": "PHI 2302",
+      "title": "Contemporary Ethics",
+      "credits": 3,
+      "category": "general",
+      "institutionalOnly": false,
+      "sourceIds": [
+        "csu-associate-catalog-20261206-a-s-information-technology"
+      ],
+      "quotes": [
+        {
+          "sourceId": "csu-associate-catalog-20261206-a-s-information-technology",
+          "text": "Humanities and Fine Arts Group A 3"
+        },
+        {
+          "sourceId": "csu-associate-catalog-20261206-a-s-information-technology",
+          "text": "PHI 2302 Contemporary Ethics 3"
+        },
+        {
+          "sourceId": "csu-associate-catalog-20261206-a-s-information-technology",
+          "text": "PHI 2302 Contemporary Ethics"
+        }
+      ],
+      "group": "Humanities and Fine Arts Group A",
+      "publishedRequirementTitle": "Humanities and Fine Arts Group A",
+      "choiceFor": "Humanities and Fine Arts Group A",
+      "choiceSelection": true,
+      "proposedSelection": true,
+      "excludeAlreadyUsed": true,
+      "upper": false,
+      "prerequisites": [],
+      "prerequisiteSourceIds": [
+        "csu-associate-catalog-20261206-a-s-information-technology"
+      ],
+      "prerequisitePolicy": {
+        "status": "verified",
+        "catalogYear": "2026-2028 University Catalog",
+        "format": "Online",
+        "rule": {
+          "allOf": []
+        },
+        "noCoursePrerequisitesListed": true,
+        "sourceIds": [
+          "csu-associate-catalog-20261206-a-s-information-technology"
+        ],
+        "checkedOn": "2026-12-06",
+        "reviewId": "columbia-southern-associate-baselines-2026-12-06",
+        "scope": "Published CSU catalog course description. Individual transfer and registration eligibility remain subject to CSU review."
+      },
+      "optionRows": [
+        "csu-information-technology-study-phi-2302",
+        "sophia-soph-0020-to-phi-2302",
+        {
+          "inline": {
+            "id": "university-phi-2302",
+            "provider": "University",
+            "code": "PHI 2302",
+            "title": "Contemporary Ethics",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "csu-associate-catalog-20261206-a-s-information-technology"
+            ],
+            "evidence": "published",
+            "url": "https://www.columbiasouthern.edu/hubfs/Downloads/PDF/University%20Catalog/university_catalog.pdf#pages=37-38,48-50,127,129-130,132,134,138,145,154,161-162,166,168,178-179,187&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "a-s-information-technology-humanities-and-fine-arts-group-a-or-b",
+      "code": "ART 1301",
+      "title": "Art Appreciation I",
+      "credits": 3,
+      "category": "general",
+      "institutionalOnly": false,
+      "sourceIds": [
+        "csu-associate-catalog-20261206-a-s-information-technology"
+      ],
+      "quotes": [
+        {
+          "sourceId": "csu-associate-catalog-20261206-a-s-information-technology",
+          "text": "Humanities and Fine Arts Group A or B 3"
+        },
+        {
+          "sourceId": "csu-associate-catalog-20261206-a-s-information-technology",
+          "text": "ART 1301 Art Appreciation I 3"
+        }
+      ],
+      "group": "Humanities and Fine Arts Group A or B",
+      "publishedRequirementTitle": "Humanities and Fine Arts Group A or B",
+      "choiceFor": "Humanities and Fine Arts Group A or B",
+      "choiceSelection": true,
+      "proposedSelection": true,
+      "excludeAlreadyUsed": true,
+      "upper": false,
+      "prerequisites": [],
+      "prerequisiteSourceIds": [
+        "csu-associate-catalog-20261206-a-s-information-technology"
+      ],
+      "prerequisitePolicy": {
+        "status": "verified",
+        "catalogYear": "2026-2028 University Catalog",
+        "format": "Online",
+        "rule": {
+          "allOf": []
+        },
+        "noCoursePrerequisitesListed": true,
+        "sourceIds": [
+          "csu-associate-catalog-20261206-a-s-information-technology"
+        ],
+        "checkedOn": "2026-12-06",
+        "reviewId": "columbia-southern-associate-baselines-2026-12-06",
+        "scope": "Published CSU catalog course description. Individual transfer and registration eligibility remain subject to CSU review."
+      },
+      "optionRows": [
+        "csu-information-technology-straighterline-art-1301",
+        {
+          "inline": {
+            "id": "university-art-1301",
+            "provider": "University",
+            "code": "ART 1301",
+            "title": "Art Appreciation I",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "csu-associate-catalog-20261206-a-s-information-technology"
+            ],
+            "evidence": "published",
+            "url": "https://www.columbiasouthern.edu/hubfs/Downloads/PDF/University%20Catalog/university_catalog.pdf#pages=37-38,48-50,127,129-130,132,134,138,145,154,161-162,166,168,178-179,187&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "a-s-information-technology-social-and-behavioral-sciences-history",
+      "code": "HIS 1301",
+      "title": "American History I",
+      "credits": 3,
+      "category": "general",
+      "institutionalOnly": false,
+      "sourceIds": [
+        "csu-associate-catalog-20261206-a-s-information-technology"
+      ],
+      "quotes": [
+        {
+          "sourceId": "csu-associate-catalog-20261206-a-s-information-technology",
+          "text": "Social and Behavioral Sciences / History 3"
+        },
+        {
+          "sourceId": "csu-associate-catalog-20261206-a-s-information-technology",
+          "text": "HIS 1301 American History I"
+        },
+        {
+          "sourceId": "csu-associate-catalog-20261206-a-s-information-technology",
+          "text": "HIS 1301 American History to Reconstruction"
+        }
+      ],
+      "group": "Social and Behavioral Sciences / History",
+      "publishedRequirementTitle": "Social and Behavioral Sciences / History",
+      "choiceFor": "Social and Behavioral Sciences / History",
+      "choiceSelection": true,
+      "proposedSelection": true,
+      "excludeAlreadyUsed": true,
+      "upper": false,
+      "prerequisites": [],
+      "prerequisiteSourceIds": [
+        "csu-associate-catalog-20261206-a-s-information-technology"
+      ],
+      "prerequisitePolicy": {
+        "status": "verified",
+        "catalogYear": "2026-2028 University Catalog",
+        "format": "Online",
+        "rule": {
+          "allOf": []
+        },
+        "noCoursePrerequisitesListed": true,
+        "sourceIds": [
+          "csu-associate-catalog-20261206-a-s-information-technology"
+        ],
+        "checkedOn": "2026-12-06",
+        "reviewId": "columbia-southern-associate-baselines-2026-12-06",
+        "scope": "Published CSU catalog course description. Individual transfer and registration eligibility remain subject to CSU review."
+      },
+      "optionRows": [
+        "csu-information-technology-study-his-1301",
+        "sophia-soph-0022-to-his-1301",
+        {
+          "inline": {
+            "id": "university-his-1301",
+            "provider": "University",
+            "code": "HIS 1301",
+            "title": "American History I",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "csu-associate-catalog-20261206-a-s-information-technology"
+            ],
+            "evidence": "published",
+            "url": "https://www.columbiasouthern.edu/hubfs/Downloads/PDF/University%20Catalog/university_catalog.pdf#pages=37-38,48-50,127,129-130,132,134,138,145,154,161-162,166,168,178-179,187&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "a-s-information-technology-natural-sciences-1",
+      "code": "BIO 1301",
+      "title": "Non-Majors Biology",
+      "credits": 3,
+      "category": "general",
+      "institutionalOnly": false,
+      "sourceIds": [
+        "csu-associate-catalog-20261206-a-s-information-technology"
+      ],
+      "quotes": [
+        {
+          "sourceId": "csu-associate-catalog-20261206-a-s-information-technology",
+          "text": "Natural Sciences 6"
+        },
+        {
+          "sourceId": "csu-associate-catalog-20261206-a-s-information-technology",
+          "text": "BIO 1301 Non-Majors Biology"
+        },
+        {
+          "sourceId": "csu-associate-catalog-20261206-a-s-information-technology",
+          "text": "BIO 1301 Non-Majors Biology"
+        }
+      ],
+      "group": "Natural Sciences",
+      "publishedRequirementTitle": "Natural Sciences",
+      "choiceFor": "Natural Sciences",
+      "choiceSelection": true,
+      "proposedSelection": true,
+      "excludeAlreadyUsed": true,
+      "upper": false,
+      "prerequisites": [],
+      "prerequisiteSourceIds": [
+        "csu-associate-catalog-20261206-a-s-information-technology"
+      ],
+      "prerequisitePolicy": {
+        "status": "verified",
+        "catalogYear": "2026-2028 University Catalog",
+        "format": "Online",
+        "rule": {
+          "allOf": []
+        },
+        "noCoursePrerequisitesListed": true,
+        "sourceIds": [
+          "csu-associate-catalog-20261206-a-s-information-technology"
+        ],
+        "checkedOn": "2026-12-06",
+        "reviewId": "columbia-southern-associate-baselines-2026-12-06",
+        "scope": "Published CSU catalog course description. Individual transfer and registration eligibility remain subject to CSU review."
+      },
+      "optionRows": [
+        "csu-information-technology-straighterline-bio-1301",
+        {
+          "inline": {
+            "id": "university-bio-1301",
+            "provider": "University",
+            "code": "BIO 1301",
+            "title": "Non-Majors Biology",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "csu-associate-catalog-20261206-a-s-information-technology"
+            ],
+            "evidence": "published",
+            "url": "https://www.columbiasouthern.edu/hubfs/Downloads/PDF/University%20Catalog/university_catalog.pdf#pages=37-38,48-50,127,129-130,132,134,138,145,154,161-162,166,168,178-179,187&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "a-s-information-technology-natural-sciences-2",
+      "code": "BIO 1302",
+      "title": "Ecology and the Environment",
+      "credits": 3,
+      "category": "general",
+      "institutionalOnly": false,
+      "sourceIds": [
+        "csu-associate-catalog-20261206-a-s-information-technology"
+      ],
+      "quotes": [
+        {
+          "sourceId": "csu-associate-catalog-20261206-a-s-information-technology",
+          "text": "Natural Sciences 6"
+        },
+        {
+          "sourceId": "csu-associate-catalog-20261206-a-s-information-technology",
+          "text": "BIO 1302 Ecology and the Environment"
+        }
+      ],
+      "group": "Natural Sciences",
+      "publishedRequirementTitle": "Natural Sciences",
+      "choiceFor": "Natural Sciences",
+      "choiceSelection": true,
+      "proposedSelection": true,
+      "excludeAlreadyUsed": true,
+      "upper": false,
+      "prerequisites": [],
+      "prerequisiteSourceIds": [
+        "csu-associate-catalog-20261206-a-s-information-technology"
+      ],
+      "prerequisitePolicy": {
+        "status": "verified",
+        "catalogYear": "2026-2028 University Catalog",
+        "format": "Online",
+        "rule": {
+          "allOf": []
+        },
+        "noCoursePrerequisitesListed": true,
+        "sourceIds": [
+          "csu-associate-catalog-20261206-a-s-information-technology"
+        ],
+        "checkedOn": "2026-12-06",
+        "reviewId": "columbia-southern-associate-baselines-2026-12-06",
+        "scope": "Published CSU catalog course description. Individual transfer and registration eligibility remain subject to CSU review."
+      },
+      "optionRows": [
+        "csu-information-technology-straighterline-bio-1302",
+        {
+          "inline": {
+            "id": "university-bio-1302",
+            "provider": "University",
+            "code": "BIO 1302",
+            "title": "Ecology and the Environment",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "csu-associate-catalog-20261206-a-s-information-technology"
+            ],
+            "evidence": "published",
+            "url": "https://www.columbiasouthern.edu/hubfs/Downloads/PDF/University%20Catalog/university_catalog.pdf#pages=37-38,48-50,127,129-130,132,134,138,145,154,161-162,166,168,178-179,187&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "a-s-information-technology-mathematics",
+      "code": "MAT 1302",
+      "title": "College Algebra",
+      "credits": 3,
+      "category": "general",
+      "institutionalOnly": false,
+      "sourceIds": [
+        "csu-associate-catalog-20261206-a-s-information-technology"
+      ],
+      "quotes": [
+        {
+          "sourceId": "csu-associate-catalog-20261206-a-s-information-technology",
+          "text": "Mathematics 3"
+        },
+        {
+          "sourceId": "csu-associate-catalog-20261206-a-s-information-technology",
+          "text": "MAT 1302 College Algebra"
+        },
+        {
+          "sourceId": "csu-associate-catalog-20261206-a-s-information-technology",
+          "text": "MAT 1302 College Algebra"
+        }
+      ],
+      "group": "Mathematics",
+      "publishedRequirementTitle": "Mathematics",
+      "choiceFor": "Mathematics",
+      "choiceSelection": true,
+      "proposedSelection": true,
+      "excludeAlreadyUsed": true,
+      "upper": false,
+      "prerequisites": [],
+      "prerequisiteSourceIds": [
+        "csu-associate-catalog-20261206-a-s-information-technology"
+      ],
+      "prerequisitePolicy": {
+        "status": "verified",
+        "catalogYear": "2026-2028 University Catalog",
+        "format": "Online",
+        "rule": {
+          "allOf": []
+        },
+        "noCoursePrerequisitesListed": true,
+        "sourceIds": [
+          "csu-associate-catalog-20261206-a-s-information-technology"
+        ],
+        "checkedOn": "2026-12-06",
+        "reviewId": "columbia-southern-associate-baselines-2026-12-06",
+        "scope": "Published CSU catalog course description. Individual transfer and registration eligibility remain subject to CSU review."
+      },
+      "optionRows": [
+        "csu-information-technology-study-mat-1302",
+        "sophia-soph-0001-to-mat-1302",
+        {
+          "inline": {
+            "id": "university-mat-1302",
+            "provider": "University",
+            "code": "MAT 1302",
+            "title": "College Algebra",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "csu-associate-catalog-20261206-a-s-information-technology"
+            ],
+            "evidence": "published",
+            "url": "https://www.columbiasouthern.edu/hubfs/Downloads/PDF/University%20Catalog/university_catalog.pdf#pages=37-38,48-50,127,129-130,132,134,138,145,154,161-162,166,168,178-179,187&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "a-s-information-technology-english-composition",
+      "code": "ENG 1301",
+      "title": "English Composition I",
+      "credits": 3,
+      "category": "general",
+      "institutionalOnly": false,
+      "sourceIds": [
+        "csu-associate-catalog-20261206-a-s-information-technology"
+      ],
+      "quotes": [
+        {
+          "sourceId": "csu-associate-catalog-20261206-a-s-information-technology",
+          "text": "English Composition 3"
+        },
+        {
+          "sourceId": "csu-associate-catalog-20261206-a-s-information-technology",
+          "text": "ENG 1301 English Composition I"
+        },
+        {
+          "sourceId": "csu-associate-catalog-20261206-a-s-information-technology",
+          "text": "ENG 1301 English Composition I"
+        }
+      ],
+      "group": "English Composition",
+      "publishedRequirementTitle": "English Composition",
+      "choiceFor": "English Composition",
+      "choiceSelection": true,
+      "proposedSelection": true,
+      "excludeAlreadyUsed": true,
+      "upper": false,
+      "prerequisites": [],
+      "prerequisiteSourceIds": [
+        "csu-associate-catalog-20261206-a-s-information-technology"
+      ],
+      "prerequisitePolicy": {
+        "status": "verified",
+        "catalogYear": "2026-2028 University Catalog",
+        "format": "Online",
+        "rule": {
+          "allOf": []
+        },
+        "noCoursePrerequisitesListed": true,
+        "sourceIds": [
+          "csu-associate-catalog-20261206-a-s-information-technology"
+        ],
+        "checkedOn": "2026-12-06",
+        "reviewId": "columbia-southern-associate-baselines-2026-12-06",
+        "scope": "Published CSU catalog course description. Individual transfer and registration eligibility remain subject to CSU review."
+      },
+      "optionRows": [
+        "csu-information-technology-straighterline-eng-1301",
+        "sophia-soph-0015-to-eng-1301",
+        {
+          "inline": {
+            "id": "university-eng-1301",
+            "provider": "University",
+            "code": "ENG 1301",
+            "title": "English Composition I",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "csu-associate-catalog-20261206-a-s-information-technology"
+            ],
+            "evidence": "published",
+            "url": "https://www.columbiasouthern.edu/hubfs/Downloads/PDF/University%20Catalog/university_catalog.pdf#pages=37-38,48-50,127,129-130,132,134,138,145,154,161-162,166,168,178-179,187&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "a-s-information-technology-itc-1301",
+      "code": "ITC 1301",
+      "title": "Computer Essentials",
+      "credits": 3,
+      "category": "major",
+      "institutionalOnly": false,
+      "sourceIds": [
+        "csu-associate-catalog-20261206-a-s-information-technology"
+      ],
+      "quotes": [
+        {
+          "sourceId": "csu-associate-catalog-20261206-a-s-information-technology",
+          "text": "ITC 1301 Computer Essentials 3"
+        },
+        {
+          "sourceId": "csu-associate-catalog-20261206-a-s-information-technology",
+          "text": "ITC 1301 Computer Essentials"
+        }
+      ],
+      "upper": false,
+      "prerequisites": [],
+      "prerequisiteSourceIds": [
+        "csu-associate-catalog-20261206-a-s-information-technology"
+      ],
+      "prerequisitePolicy": {
+        "status": "verified",
+        "catalogYear": "2026-2028 University Catalog",
+        "format": "Online",
+        "rule": {
+          "allOf": []
+        },
+        "noCoursePrerequisitesListed": true,
+        "sourceIds": [
+          "csu-associate-catalog-20261206-a-s-information-technology"
+        ],
+        "checkedOn": "2026-12-06",
+        "reviewId": "columbia-southern-associate-baselines-2026-12-06",
+        "scope": "Published CSU catalog course description. Individual transfer and registration eligibility remain subject to CSU review."
+      },
+      "optionRows": [
+        "csu-information-technology-study-itc-1301",
+        "sophia-soph-0023-to-itc-1301",
+        {
+          "inline": {
+            "id": "university-itc-1301",
+            "provider": "University",
+            "code": "ITC 1301",
+            "title": "Computer Essentials",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "csu-associate-catalog-20261206-a-s-information-technology"
+            ],
+            "evidence": "published",
+            "url": "https://www.columbiasouthern.edu/hubfs/Downloads/PDF/University%20Catalog/university_catalog.pdf#pages=37-38,48-50,127,129-130,132,134,138,145,154,161-162,166,168,178-179,187&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "a-s-information-technology-itc-2301",
+      "code": "ITC 2301",
+      "title": "Personal Computer Fundamentals",
+      "credits": 3,
+      "category": "major",
+      "institutionalOnly": false,
+      "sourceIds": [
+        "csu-associate-catalog-20261206-a-s-information-technology"
+      ],
+      "quotes": [
+        {
+          "sourceId": "csu-associate-catalog-20261206-a-s-information-technology",
+          "text": "ITC 2301 Personal Computer Fundamentals 3"
+        },
+        {
+          "sourceId": "csu-associate-catalog-20261206-a-s-information-technology",
+          "text": "ITC 2301 Personal Computer Fundamentals"
+        }
+      ],
+      "upper": false,
+      "prerequisites": [],
+      "prerequisiteSourceIds": [
+        "csu-associate-catalog-20261206-a-s-information-technology"
+      ],
+      "prerequisitePolicy": {
+        "status": "verified",
+        "catalogYear": "2026-2028 University Catalog",
+        "format": "Online",
+        "rule": {
+          "allOf": []
+        },
+        "noCoursePrerequisitesListed": true,
+        "sourceIds": [
+          "csu-associate-catalog-20261206-a-s-information-technology"
+        ],
+        "checkedOn": "2026-12-06",
+        "reviewId": "columbia-southern-associate-baselines-2026-12-06",
+        "scope": "Published CSU catalog course description. Individual transfer and registration eligibility remain subject to CSU review."
+      },
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-itc-2301",
+            "provider": "University",
+            "code": "ITC 2301",
+            "title": "Personal Computer Fundamentals",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "csu-associate-catalog-20261206-a-s-information-technology"
+            ],
+            "evidence": "published",
+            "url": "https://www.columbiasouthern.edu/hubfs/Downloads/PDF/University%20Catalog/university_catalog.pdf#pages=37-38,48-50,127,129-130,132,134,138,145,154,161-162,166,168,178-179,187&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "a-s-information-technology-itc-2302",
+      "code": "ITC 2302",
+      "title": "Introduction to Data Communication",
+      "credits": 3,
+      "category": "major",
+      "institutionalOnly": false,
+      "sourceIds": [
+        "csu-associate-catalog-20261206-a-s-information-technology"
+      ],
+      "quotes": [
+        {
+          "sourceId": "csu-associate-catalog-20261206-a-s-information-technology",
+          "text": "ITC 2302 Introduction to Data Communication 3"
+        },
+        {
+          "sourceId": "csu-associate-catalog-20261206-a-s-information-technology",
+          "text": "ITC 2302 Introduction to Data Communications"
+        },
+        {
+          "sourceId": "csu-associate-catalog-20261206-a-s-information-technology",
+          "text": "Prerequisite — ITC 2301 or equivalent"
+        }
+      ],
+      "upper": false,
+      "prerequisites": [
+        "a-s-information-technology-itc-2301"
+      ],
+      "prerequisiteSourceIds": [
+        "csu-associate-catalog-20261206-a-s-information-technology"
+      ],
+      "prerequisitePolicy": {
+        "status": "verified",
+        "catalogYear": "2026-2028 University Catalog",
+        "format": "Online",
+        "rule": {
+          "allOf": [
+            {
+              "type": "course",
+              "code": "ITC 2301"
+            }
+          ]
+        },
+        "noCoursePrerequisitesListed": false,
+        "sourceIds": [
+          "csu-associate-catalog-20261206-a-s-information-technology"
+        ],
+        "checkedOn": "2026-12-06",
+        "reviewId": "columbia-southern-associate-baselines-2026-12-06",
+        "scope": "Published CSU catalog course description. Individual transfer and registration eligibility remain subject to CSU review."
+      },
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-itc-2302",
+            "provider": "University",
+            "code": "ITC 2302",
+            "title": "Introduction to Data Communication",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "csu-associate-catalog-20261206-a-s-information-technology"
+            ],
+            "evidence": "published",
+            "url": "https://www.columbiasouthern.edu/hubfs/Downloads/PDF/University%20Catalog/university_catalog.pdf#pages=37-38,48-50,127,129-130,132,134,138,145,154,161-162,166,168,178-179,187&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "a-s-information-technology-itc-3301",
+      "code": "ITC 3301",
+      "title": "Maintaining Microcomputer Systems I",
+      "credits": 3,
+      "category": "major",
+      "institutionalOnly": false,
+      "sourceIds": [
+        "csu-associate-catalog-20261206-a-s-information-technology"
+      ],
+      "quotes": [
+        {
+          "sourceId": "csu-associate-catalog-20261206-a-s-information-technology",
+          "text": "ITC 3301 Maintaining Microcomputer Systems I 3"
+        },
+        {
+          "sourceId": "csu-associate-catalog-20261206-a-s-information-technology",
+          "text": "ITC 3301 Maintaining Microcomputer Systems I"
+        }
+      ],
+      "upper": true,
+      "prerequisites": [],
+      "prerequisiteSourceIds": [
+        "csu-associate-catalog-20261206-a-s-information-technology"
+      ],
+      "prerequisitePolicy": {
+        "status": "verified",
+        "catalogYear": "2026-2028 University Catalog",
+        "format": "Online",
+        "rule": {
+          "allOf": []
+        },
+        "noCoursePrerequisitesListed": true,
+        "sourceIds": [
+          "csu-associate-catalog-20261206-a-s-information-technology"
+        ],
+        "checkedOn": "2026-12-06",
+        "reviewId": "columbia-southern-associate-baselines-2026-12-06",
+        "scope": "Published CSU catalog course description. Individual transfer and registration eligibility remain subject to CSU review."
+      },
+      "optionRows": [
+        "csu-information-technology-study-itc-3301",
+        {
+          "inline": {
+            "id": "university-itc-3301",
+            "provider": "University",
+            "code": "ITC 3301",
+            "title": "Maintaining Microcomputer Systems I",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "csu-associate-catalog-20261206-a-s-information-technology"
+            ],
+            "evidence": "published",
+            "url": "https://www.columbiasouthern.edu/hubfs/Downloads/PDF/University%20Catalog/university_catalog.pdf#pages=37-38,48-50,127,129-130,132,134,138,145,154,161-162,166,168,178-179,187&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "a-s-information-technology-itc-3304",
+      "code": "ITC 3304",
+      "title": "Introduction to E-Commerce",
+      "credits": 3,
+      "category": "major",
+      "institutionalOnly": false,
+      "sourceIds": [
+        "csu-associate-catalog-20261206-a-s-information-technology"
+      ],
+      "quotes": [
+        {
+          "sourceId": "csu-associate-catalog-20261206-a-s-information-technology",
+          "text": "ITC 3304 Introduction to E-Commerce 3"
+        },
+        {
+          "sourceId": "csu-associate-catalog-20261206-a-s-information-technology",
+          "text": "ITC 3304 Introduction to E-Commerce"
+        }
+      ],
+      "upper": true,
+      "prerequisites": [],
+      "prerequisiteSourceIds": [
+        "csu-associate-catalog-20261206-a-s-information-technology"
+      ],
+      "prerequisitePolicy": {
+        "status": "verified",
+        "catalogYear": "2026-2028 University Catalog",
+        "format": "Online",
+        "rule": {
+          "allOf": []
+        },
+        "noCoursePrerequisitesListed": true,
+        "sourceIds": [
+          "csu-associate-catalog-20261206-a-s-information-technology"
+        ],
+        "checkedOn": "2026-12-06",
+        "reviewId": "columbia-southern-associate-baselines-2026-12-06",
+        "scope": "Published CSU catalog course description. Individual transfer and registration eligibility remain subject to CSU review."
+      },
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-itc-3304",
+            "provider": "University",
+            "code": "ITC 3304",
+            "title": "Introduction to E-Commerce",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "csu-associate-catalog-20261206-a-s-information-technology"
+            ],
+            "evidence": "published",
+            "url": "https://www.columbiasouthern.edu/hubfs/Downloads/PDF/University%20Catalog/university_catalog.pdf#pages=37-38,48-50,127,129-130,132,134,138,145,154,161-162,166,168,178-179,187&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "a-s-information-technology-itc-3303",
+      "code": "ITC 3303",
+      "title": "Information Systems Management",
+      "credits": 3,
+      "category": "major",
+      "institutionalOnly": false,
+      "sourceIds": [
+        "csu-associate-catalog-20261206-a-s-information-technology"
+      ],
+      "quotes": [
+        {
+          "sourceId": "csu-associate-catalog-20261206-a-s-information-technology",
+          "text": "ITC 3303 Information Systems Management 3"
+        },
+        {
+          "sourceId": "csu-associate-catalog-20261206-a-s-information-technology",
+          "text": "ITC 3303 Information Systems Management"
+        }
+      ],
+      "upper": true,
+      "prerequisites": [],
+      "prerequisiteSourceIds": [
+        "csu-associate-catalog-20261206-a-s-information-technology"
+      ],
+      "prerequisitePolicy": {
+        "status": "verified",
+        "catalogYear": "2026-2028 University Catalog",
+        "format": "Online",
+        "rule": {
+          "allOf": []
+        },
+        "noCoursePrerequisitesListed": true,
+        "sourceIds": [
+          "csu-associate-catalog-20261206-a-s-information-technology"
+        ],
+        "checkedOn": "2026-12-06",
+        "reviewId": "columbia-southern-associate-baselines-2026-12-06",
+        "scope": "Published CSU catalog course description. Individual transfer and registration eligibility remain subject to CSU review."
+      },
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-itc-3303",
+            "provider": "University",
+            "code": "ITC 3303",
+            "title": "Information Systems Management",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "csu-associate-catalog-20261206-a-s-information-technology"
+            ],
+            "evidence": "published",
+            "url": "https://www.columbiasouthern.edu/hubfs/Downloads/PDF/University%20Catalog/university_catalog.pdf#pages=37-38,48-50,127,129-130,132,134,138,145,154,161-162,166,168,178-179,187&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "a-s-information-technology-program-electives-select-3-courses-from-the-listed-options-1",
+      "code": "ITC 3306",
+      "title": "Operating Systems",
+      "credits": 3,
+      "category": "elective",
+      "institutionalOnly": false,
+      "sourceIds": [
+        "csu-associate-catalog-20261206-a-s-information-technology"
+      ],
+      "quotes": [
+        {
+          "sourceId": "csu-associate-catalog-20261206-a-s-information-technology",
+          "text": "Program Electives 9"
+        },
+        {
+          "sourceId": "csu-associate-catalog-20261206-a-s-information-technology",
+          "text": "ITC 3306 Operating Systems 3"
+        },
+        {
+          "sourceId": "csu-associate-catalog-20261206-a-s-information-technology",
+          "text": "Select 3 courses from the following."
+        },
+        {
+          "sourceId": "csu-associate-catalog-20261206-a-s-information-technology",
+          "text": "ITC 3306 Operating Systems"
+        },
+        {
+          "sourceId": "csu-associate-catalog-20261206-a-s-information-technology",
+          "text": "Prerequisite — ITC 2301 or equivalent"
+        }
+      ],
+      "group": "Program Electives (select 3 courses from the listed options)",
+      "publishedRequirementTitle": "Program Electives (select 3 courses from the listed options)",
+      "choiceFor": "Program Electives (select 3 courses from the listed options)",
+      "choiceSelection": true,
+      "proposedSelection": true,
+      "excludeAlreadyUsed": true,
+      "upper": true,
+      "prerequisites": [
+        "a-s-information-technology-itc-2301"
+      ],
+      "prerequisiteSourceIds": [
+        "csu-associate-catalog-20261206-a-s-information-technology"
+      ],
+      "prerequisitePolicy": {
+        "status": "verified",
+        "catalogYear": "2026-2028 University Catalog",
+        "format": "Online",
+        "rule": {
+          "allOf": [
+            {
+              "type": "course",
+              "code": "ITC 2301"
+            }
+          ]
+        },
+        "noCoursePrerequisitesListed": false,
+        "sourceIds": [
+          "csu-associate-catalog-20261206-a-s-information-technology"
+        ],
+        "checkedOn": "2026-12-06",
+        "reviewId": "columbia-southern-associate-baselines-2026-12-06",
+        "scope": "Published CSU catalog course description. Individual transfer and registration eligibility remain subject to CSU review."
+      },
+      "optionRows": [
+        "csu-information-technology-study-itc-3306",
+        {
+          "inline": {
+            "id": "university-itc-3306",
+            "provider": "University",
+            "code": "ITC 3306",
+            "title": "Operating Systems",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "csu-associate-catalog-20261206-a-s-information-technology"
+            ],
+            "evidence": "published",
+            "url": "https://www.columbiasouthern.edu/hubfs/Downloads/PDF/University%20Catalog/university_catalog.pdf#pages=37-38,48-50,127,129-130,132,134,138,145,154,161-162,166,168,178-179,187&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "a-s-information-technology-program-electives-select-3-courses-from-the-listed-options-2",
+      "code": "ITC 3308",
+      "title": "Cloud Computing",
+      "credits": 3,
+      "category": "elective",
+      "institutionalOnly": false,
+      "sourceIds": [
+        "csu-associate-catalog-20261206-a-s-information-technology"
+      ],
+      "quotes": [
+        {
+          "sourceId": "csu-associate-catalog-20261206-a-s-information-technology",
+          "text": "Program Electives 9"
+        },
+        {
+          "sourceId": "csu-associate-catalog-20261206-a-s-information-technology",
+          "text": "ITC 3308 Cloud Computing 3"
+        },
+        {
+          "sourceId": "csu-associate-catalog-20261206-a-s-information-technology",
+          "text": "Select 3 courses from the following."
+        },
+        {
+          "sourceId": "csu-associate-catalog-20261206-a-s-information-technology",
+          "text": "ITC 3308 Cloud Computing"
+        },
+        {
+          "sourceId": "csu-associate-catalog-20261206-a-s-information-technology",
+          "text": "Prerequisite — ITC 2301 or equivalent"
+        }
+      ],
+      "group": "Program Electives (select 3 courses from the listed options)",
+      "publishedRequirementTitle": "Program Electives (select 3 courses from the listed options)",
+      "choiceFor": "Program Electives (select 3 courses from the listed options)",
+      "choiceSelection": true,
+      "proposedSelection": true,
+      "excludeAlreadyUsed": true,
+      "upper": true,
+      "prerequisites": [
+        "a-s-information-technology-itc-2301"
+      ],
+      "prerequisiteSourceIds": [
+        "csu-associate-catalog-20261206-a-s-information-technology"
+      ],
+      "prerequisitePolicy": {
+        "status": "verified",
+        "catalogYear": "2026-2028 University Catalog",
+        "format": "Online",
+        "rule": {
+          "allOf": [
+            {
+              "type": "course",
+              "code": "ITC 2301"
+            }
+          ]
+        },
+        "noCoursePrerequisitesListed": false,
+        "sourceIds": [
+          "csu-associate-catalog-20261206-a-s-information-technology"
+        ],
+        "checkedOn": "2026-12-06",
+        "reviewId": "columbia-southern-associate-baselines-2026-12-06",
+        "scope": "Published CSU catalog course description. Individual transfer and registration eligibility remain subject to CSU review."
+      },
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-itc-3308",
+            "provider": "University",
+            "code": "ITC 3308",
+            "title": "Cloud Computing",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "csu-associate-catalog-20261206-a-s-information-technology"
+            ],
+            "evidence": "published",
+            "url": "https://www.columbiasouthern.edu/hubfs/Downloads/PDF/University%20Catalog/university_catalog.pdf#pages=37-38,48-50,127,129-130,132,134,138,145,154,161-162,166,168,178-179,187&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "a-s-information-technology-program-electives-select-3-courses-from-the-listed-options-3",
+      "code": "MGT 3301",
+      "title": "Principles of Management",
+      "credits": 3,
+      "category": "elective",
+      "institutionalOnly": false,
+      "sourceIds": [
+        "csu-associate-catalog-20261206-a-s-information-technology"
+      ],
+      "quotes": [
+        {
+          "sourceId": "csu-associate-catalog-20261206-a-s-information-technology",
+          "text": "Program Electives 9"
+        },
+        {
+          "sourceId": "csu-associate-catalog-20261206-a-s-information-technology",
+          "text": "MGT 3301 Principles of Management 3"
+        },
+        {
+          "sourceId": "csu-associate-catalog-20261206-a-s-information-technology",
+          "text": "Select 3 courses from the following."
+        },
+        {
+          "sourceId": "csu-associate-catalog-20261206-a-s-information-technology",
+          "text": "MGT 3301 Principles of Management"
+        }
+      ],
+      "group": "Program Electives (select 3 courses from the listed options)",
+      "publishedRequirementTitle": "Program Electives (select 3 courses from the listed options)",
+      "choiceFor": "Program Electives (select 3 courses from the listed options)",
+      "choiceSelection": true,
+      "proposedSelection": true,
+      "excludeAlreadyUsed": true,
+      "upper": true,
+      "prerequisites": [],
+      "prerequisiteSourceIds": [
+        "csu-associate-catalog-20261206-a-s-information-technology"
+      ],
+      "prerequisitePolicy": {
+        "status": "verified",
+        "catalogYear": "2026-2028 University Catalog",
+        "format": "Online",
+        "rule": {
+          "allOf": []
+        },
+        "noCoursePrerequisitesListed": true,
+        "sourceIds": [
+          "csu-associate-catalog-20261206-a-s-information-technology"
+        ],
+        "checkedOn": "2026-12-06",
+        "reviewId": "columbia-southern-associate-baselines-2026-12-06",
+        "scope": "Published CSU catalog course description. Individual transfer and registration eligibility remain subject to CSU review."
+      },
+      "optionRows": [
+        "csu-information-technology-study-mgt-3301",
+        "sophia-soph-0054-to-mgt-3301",
+        {
+          "inline": {
+            "id": "university-mgt-3301",
+            "provider": "University",
+            "code": "MGT 3301",
+            "title": "Principles of Management",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "csu-associate-catalog-20261206-a-s-information-technology"
+            ],
+            "evidence": "published",
+            "url": "https://www.columbiasouthern.edu/hubfs/Downloads/PDF/University%20Catalog/university_catalog.pdf#pages=37-38,48-50,127,129-130,132,134,138,145,154,161-162,166,168,178-179,187&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "a-s-information-technology-open-electives-1",
+      "code": "MKT 3301",
+      "title": "Principles of Marketing",
+      "credits": 3,
+      "category": "elective",
+      "institutionalOnly": false,
+      "sourceIds": [
+        "csu-associate-catalog-20261206-a-s-information-technology"
+      ],
+      "quotes": [
+        {
+          "sourceId": "csu-associate-catalog-20261206-a-s-information-technology",
+          "text": "Open Electives 12"
+        },
+        {
+          "sourceId": "csu-associate-catalog-20261206-a-s-information-technology",
+          "text": "MKT 3301 Principles of Marketing"
+        },
+        {
+          "sourceId": "csu-associate-catalog-20261206-a-s-information-technology",
+          "text": "To fulfill open electives, students may choose any course not used to satisfy program requirements"
+        },
+        {
+          "sourceId": "csu-associate-catalog-20261206-a-s-information-technology",
+          "text": "MKT 3301 Principles of Marketing"
+        }
+      ],
+      "group": "Open Electives",
+      "publishedRequirementTitle": "Open Electives",
+      "choiceFor": "Open Electives",
+      "choiceSelection": true,
+      "proposedSelection": true,
+      "excludeAlreadyUsed": true,
+      "freeElective": true,
+      "upper": false,
+      "prerequisites": [],
+      "prerequisiteSourceIds": [
+        "csu-associate-catalog-20261206-a-s-information-technology"
+      ],
+      "prerequisitePolicy": {
+        "status": "verified",
+        "catalogYear": "2026-2028 University Catalog",
+        "format": "Online",
+        "rule": {
+          "allOf": []
+        },
+        "noCoursePrerequisitesListed": true,
+        "sourceIds": [
+          "csu-associate-catalog-20261206-a-s-information-technology"
+        ],
+        "checkedOn": "2026-12-06",
+        "reviewId": "columbia-southern-associate-baselines-2026-12-06",
+        "scope": "Published CSU catalog course description. Individual transfer and registration eligibility remain subject to CSU review."
+      },
+      "optionRows": [
+        "csu-information-technology-study-mkt-3301",
+        {
+          "inline": {
+            "id": "university-mkt-3301",
+            "provider": "University",
+            "code": "MKT 3301",
+            "title": "Principles of Marketing",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "csu-associate-catalog-20261206-a-s-information-technology"
+            ],
+            "evidence": "published",
+            "url": "https://www.columbiasouthern.edu/hubfs/Downloads/PDF/University%20Catalog/university_catalog.pdf#pages=37-38,48-50,127,129-130,132,134,138,145,154,161-162,166,168,178-179,187&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "a-s-information-technology-open-electives-2",
+      "code": "ACC 2301",
+      "title": "Principles of Accounting I",
+      "credits": 3,
+      "category": "elective",
+      "institutionalOnly": false,
+      "sourceIds": [
+        "csu-associate-catalog-20261206-a-s-information-technology"
+      ],
+      "quotes": [
+        {
+          "sourceId": "csu-associate-catalog-20261206-a-s-information-technology",
+          "text": "Open Electives 12"
+        },
+        {
+          "sourceId": "csu-associate-catalog-20261206-a-s-information-technology",
+          "text": "ACC 2301 Principles of Accounting I 3"
+        },
+        {
+          "sourceId": "csu-associate-catalog-20261206-a-s-information-technology",
+          "text": "To fulfill open electives, students may choose any course not used to satisfy program requirements"
+        },
+        {
+          "sourceId": "csu-associate-catalog-20261206-a-s-information-technology",
+          "text": "ACC 2301 Principles of Accounting I"
+        }
+      ],
+      "group": "Open Electives",
+      "publishedRequirementTitle": "Open Electives",
+      "choiceFor": "Open Electives",
+      "choiceSelection": true,
+      "proposedSelection": true,
+      "excludeAlreadyUsed": true,
+      "freeElective": true,
+      "upper": false,
+      "prerequisites": [],
+      "prerequisiteSourceIds": [
+        "csu-associate-catalog-20261206-a-s-information-technology"
+      ],
+      "prerequisitePolicy": {
+        "status": "verified",
+        "catalogYear": "2026-2028 University Catalog",
+        "format": "Online",
+        "rule": {
+          "allOf": []
+        },
+        "noCoursePrerequisitesListed": true,
+        "sourceIds": [
+          "csu-associate-catalog-20261206-a-s-information-technology"
+        ],
+        "checkedOn": "2026-12-06",
+        "reviewId": "columbia-southern-associate-baselines-2026-12-06",
+        "scope": "Published CSU catalog course description. Individual transfer and registration eligibility remain subject to CSU review."
+      },
+      "optionRows": [
+        "csu-information-technology-study-acc-2301",
+        "sophia-soph-0010-to-acc-2301",
+        {
+          "inline": {
+            "id": "university-acc-2301",
+            "provider": "University",
+            "code": "ACC 2301",
+            "title": "Principles of Accounting I",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "csu-associate-catalog-20261206-a-s-information-technology"
+            ],
+            "evidence": "published",
+            "url": "https://www.columbiasouthern.edu/hubfs/Downloads/PDF/University%20Catalog/university_catalog.pdf#pages=37-38,48-50,127,129-130,132,134,138,145,154,161-162,166,168,178-179,187&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "a-s-information-technology-open-electives-3",
+      "code": "ACC 2302",
+      "title": "Principles of Accounting II",
+      "credits": 3,
+      "category": "elective",
+      "institutionalOnly": false,
+      "sourceIds": [
+        "csu-associate-catalog-20261206-a-s-information-technology"
+      ],
+      "quotes": [
+        {
+          "sourceId": "csu-associate-catalog-20261206-a-s-information-technology",
+          "text": "Open Electives 12"
+        },
+        {
+          "sourceId": "csu-associate-catalog-20261206-a-s-information-technology",
+          "text": "ACC 2302 Principles of Accounting II 3"
+        },
+        {
+          "sourceId": "csu-associate-catalog-20261206-a-s-information-technology",
+          "text": "To fulfill open electives, students may choose any course not used to satisfy program requirements"
+        },
+        {
+          "sourceId": "csu-associate-catalog-20261206-a-s-information-technology",
+          "text": "ACC 2302 Principles of Accounting II"
+        },
+        {
+          "sourceId": "csu-associate-catalog-20261206-a-s-information-technology",
+          "text": "Prerequisite — ACC 2301 or equivalent"
+        }
+      ],
+      "group": "Open Electives",
+      "publishedRequirementTitle": "Open Electives",
+      "choiceFor": "Open Electives",
+      "choiceSelection": true,
+      "proposedSelection": true,
+      "excludeAlreadyUsed": true,
+      "freeElective": true,
+      "upper": false,
+      "prerequisites": [
+        "a-s-information-technology-open-electives-2"
+      ],
+      "prerequisiteSourceIds": [
+        "csu-associate-catalog-20261206-a-s-information-technology"
+      ],
+      "prerequisitePolicy": {
+        "status": "verified",
+        "catalogYear": "2026-2028 University Catalog",
+        "format": "Online",
+        "rule": {
+          "allOf": [
+            {
+              "type": "course",
+              "code": "ACC 2301"
+            }
+          ]
+        },
+        "noCoursePrerequisitesListed": false,
+        "sourceIds": [
+          "csu-associate-catalog-20261206-a-s-information-technology"
+        ],
+        "checkedOn": "2026-12-06",
+        "reviewId": "columbia-southern-associate-baselines-2026-12-06",
+        "scope": "Published CSU catalog course description. Individual transfer and registration eligibility remain subject to CSU review."
+      },
+      "optionRows": [
+        "csu-information-technology-study-acc-2302",
+        {
+          "inline": {
+            "id": "university-acc-2302",
+            "provider": "University",
+            "code": "ACC 2302",
+            "title": "Principles of Accounting II",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "csu-associate-catalog-20261206-a-s-information-technology"
+            ],
+            "evidence": "published",
+            "url": "https://www.columbiasouthern.edu/hubfs/Downloads/PDF/University%20Catalog/university_catalog.pdf#pages=37-38,48-50,127,129-130,132,134,138,145,154,161-162,166,168,178-179,187&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "a-s-information-technology-open-electives-4",
+      "code": "PSY 1301",
+      "title": "General Psychology",
+      "credits": 3,
+      "category": "elective",
+      "institutionalOnly": false,
+      "sourceIds": [
+        "csu-associate-catalog-20261206-a-s-information-technology"
+      ],
+      "quotes": [
+        {
+          "sourceId": "csu-associate-catalog-20261206-a-s-information-technology",
+          "text": "Open Electives 12"
+        },
+        {
+          "sourceId": "csu-associate-catalog-20261206-a-s-information-technology",
+          "text": "PSY 1301 General Psychology"
+        },
+        {
+          "sourceId": "csu-associate-catalog-20261206-a-s-information-technology",
+          "text": "To fulfill open electives, students may choose any course not used to satisfy program requirements"
+        },
+        {
+          "sourceId": "csu-associate-catalog-20261206-a-s-information-technology",
+          "text": "PSY 1301 General Psychology"
+        }
+      ],
+      "group": "Open Electives",
+      "publishedRequirementTitle": "Open Electives",
+      "choiceFor": "Open Electives",
+      "choiceSelection": true,
+      "proposedSelection": true,
+      "excludeAlreadyUsed": true,
+      "freeElective": true,
+      "upper": false,
+      "prerequisites": [],
+      "prerequisiteSourceIds": [
+        "csu-associate-catalog-20261206-a-s-information-technology"
+      ],
+      "prerequisitePolicy": {
+        "status": "verified",
+        "catalogYear": "2026-2028 University Catalog",
+        "format": "Online",
+        "rule": {
+          "allOf": []
+        },
+        "noCoursePrerequisitesListed": true,
+        "sourceIds": [
+          "csu-associate-catalog-20261206-a-s-information-technology"
+        ],
+        "checkedOn": "2026-12-06",
+        "reviewId": "columbia-southern-associate-baselines-2026-12-06",
+        "scope": "Published CSU catalog course description. Individual transfer and registration eligibility remain subject to CSU review."
+      },
+      "optionRows": [
+        "csu-information-technology-straighterline-psy-1301",
+        {
+          "inline": {
+            "id": "university-psy-1301",
+            "provider": "University",
+            "code": "PSY 1301",
+            "title": "General Psychology",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "csu-associate-catalog-20261206-a-s-information-technology"
+            ],
+            "evidence": "published",
+            "url": "https://www.columbiasouthern.edu/hubfs/Downloads/PDF/University%20Catalog/university_catalog.pdf#pages=37-38,48-50,127,129-130,132,134,138,145,154,161-162,166,168,178-179,187&columns=2"
+          }
+        }
+      ]
+    }
+  ],
+  "policies": {
+    "transferMaxCredits": {
+      "value": 45,
+      "creditSystem": "semester",
+      "sourceIds": [
+        "columbia-southern-catalog-2026-2028-policies-2026-11-23",
+        "csu-associate-degree-20261207-a-s-information-technology"
+      ],
+      "quotes": [
+        {
+          "sourceId": "columbia-southern-catalog-2026-2028-policies-2026-11-23",
+          "text": "A minimum of 25% of an associate or bachelor’s degree must be completed at CSU."
+        },
+        {
+          "sourceId": "columbia-southern-catalog-2026-2028-policies-2026-11-23",
+          "text": "complete at least 25 percent of the courses within an undergraduate program at CSU."
+        },
+        {
+          "sourceId": "csu-associate-degree-20261207-a-s-information-technology",
+          "text": "45 Maximum Transfer Credits"
+        }
+      ],
+      "basis": "CSU publishes a 45-credit transfer limit for this 60-credit degree, consistent with its 15-credit residency minimum."
+    },
+    "alternativeMaxCredits": {
+      "value": 45,
+      "creditSystem": "semester",
+      "sourceIds": [
+        "columbia-southern-catalog-2026-2028-transfer-sources-2026-11-26",
+        "columbia-southern-transfer-credit-policy-page-2026-11-26",
+        "columbia-southern-sophia-agreement-2026-11-26",
+        "csu-study-transfer-grid-20261206-a-s-information-technology",
+        "csu-associates-straighterline-2026-12-07-crosswalk-information-technology"
+      ],
+      "quotes": [
+        {
+          "sourceId": "columbia-southern-catalog-2026-2028-transfer-sources-2026-11-26",
+          "text": "military and employer courses reviewed by the American Council on Education (ACE)"
+        },
+        {
+          "sourceId": "columbia-southern-catalog-2026-2028-transfer-sources-2026-11-26",
+          "text": "CSU uses ACE guidelines to determine if training programs, certificates, professional licenses, and/or military training warrant awarding academic credit."
+        },
+        {
+          "sourceId": "columbia-southern-catalog-2026-2028-transfer-sources-2026-11-26",
+          "text": "will consider experiential learning credit through a Prior Learning Assessment (PLA) review."
+        },
+        {
+          "sourceId": "columbia-southern-catalog-2026-2028-transfer-sources-2026-11-26",
+          "text": "A minimum of 25% of an associate or bachelor’s degree must be completed at CSU. Transfer credit for experiential learning may not exceed 25% of the degree program."
+        },
+        {
+          "sourceId": "columbia-southern-transfer-credit-policy-page-2026-11-26",
+          "text": "Transfer credit for experiential learning may not exceed 25% of the degree program."
+        },
+        {
+          "sourceId": "columbia-southern-sophia-agreement-2026-11-26",
+          "text": "Credit will be awarded based on current transfer credit policy and the ACE recommendation at the time of completion, which is subject to change."
+        },
+        {
+          "sourceId": "csu-study-transfer-grid-20261206-a-s-information-technology",
+          "text": "CSU considers courses recommended by ACE or NCCRS for potential transfer"
+        }
+      ],
+      "basis": "CSU lists ACE-reviewed courses, credit by examination and ACE-evaluated training as sources of transfer credit separate from “Experiential or Equivalent Learning”, which its catalog defines as a Prior Learning Assessment (PLA) review. The 25% experiential-learning cap therefore limits PLA credit, not ACE-recommended courses; CSU’s published Sophia agreement awards Sophia credit under the current transfer credit policy. So ACE/NCCRS-recommended credit is limited only by the overall transfer maximum (75% of the degree).",
+      "reviewed": "2026-11-26"
+    },
+    "oneAwardPerSourceCourse": {
+      "value": true,
+      "sourceIds": [
+        "csu-study-transfer-grid-20261206-a-s-information-technology"
+      ],
+      "quotes": [
+        {
+          "sourceId": "csu-study-transfer-grid-20261206-a-s-information-technology",
+          "text": "Duplicate transfer credit cannot be awarded."
+        }
+      ]
+    }
+  },
+  "modelFields": {
+    "catalogYear": "2026-2028 University Catalog",
+    "catalogIdentity": {
+      "kind": "reviewed-current-catalog",
+      "label": "2026-2028 University Catalog",
+      "sourceId": "csu-associate-catalog-20261206-a-s-information-technology",
+      "sourceUrl": "https://www.columbiasouthern.edu/hubfs/Downloads/PDF/University%20Catalog/university_catalog.pdf#pages=37-38,48-50,127,129-130,132,134,138,145,154,161-162,166,168,178-179,187&columns=2",
+      "checkedOn": "2026-12-06",
+      "sourceSha256": "8a4a230244db9964e9aa6a81ade204b4411df5e3b852ad7507eb32d12ce4bf9b"
+    },
+    "defaultProviders": [
+      "Study.com",
+      "StraighterLine"
+    ],
+    "institutionMinCredits": 15,
+    "policyEvidence": {
+      "externalMaxCredits": {
+        "value": 45,
+        "creditSystem": "semester",
+        "sourceIds": [
+          "columbia-southern-catalog-2026-2028-policies-2026-11-23",
+          "csu-associate-degree-20261207-a-s-information-technology"
+        ],
+        "scope": "CSU publishes a 45-credit transfer limit for this 60-credit degree, consistent with its 15-credit residency minimum."
+      },
+      "institutionMinCredits": {
+        "value": 15,
+        "creditSystem": "semester",
+        "sourceIds": [
+          "columbia-southern-catalog-2026-2028-policies-2026-11-23"
+        ],
+        "scope": "Minimum credits completed at the school.",
+        "calculation": "60 degree credits less the maximum 45 transfer credits leaves 15 credits at CSU."
+      },
+      "alternativeMaxCredits": {
+        "value": 45,
+        "creditSystem": "semester",
+        "sourceIds": [
+          "csu-study-transfer-grid-20261206-a-s-information-technology",
+          "columbia-southern-catalog-2026-2028-transfer-sources-2026-11-26",
+          "csu-associates-straighterline-2026-12-07-crosswalk-information-technology"
+        ],
+        "scope": "ACE/NCCRS reviewed coursework is subject to the overall 45-credit transfer ceiling. The 25% experiential learning cap applies to portfolio-based PLA."
+      }
+    },
+    "coverage": "complete",
+    "completeExecutablePathway": true,
+    "coverageLabel": "Complete 60-credit named A.S. Information Technology starting plan, with 45 planned transfer credits and 15 credits at CSU.",
+    "upperMinCredits": 0,
+    "policyReview": [
+      {
+        "field": "upperMinCredits",
+        "status": "not-applicable",
+        "sourceIds": [
+          "csu-associate-catalog-20261206-a-s-information-technology"
+        ],
+        "checkedOn": "2026-12-06",
+        "message": "The complete 60-credit associate degree has no separate numerical upper-division requirement. The course level of each choice is retained."
+      }
+    ],
+    "reviewedBaselineChoices": {
+      "preferForPublication": true,
+      "modelId": "curriculum-columbia-southern-a-s-information-technology-reviewed-2026",
+      "totalCredits": 60,
+      "reviewId": "csu-associates-straighterline-2026-12-07",
+      "optionSelections": {
+        "a-s-information-technology-humanities-and-fine-arts-group-a": "csu-information-technology-study-phi-2302",
+        "a-s-information-technology-humanities-and-fine-arts-group-a-or-b": "csu-information-technology-straighterline-art-1301",
+        "a-s-information-technology-social-and-behavioral-sciences-history": "csu-information-technology-study-his-1301",
+        "a-s-information-technology-natural-sciences-1": "csu-information-technology-straighterline-bio-1301",
+        "a-s-information-technology-natural-sciences-2": "csu-information-technology-straighterline-bio-1302",
+        "a-s-information-technology-mathematics": "csu-information-technology-study-mat-1302",
+        "a-s-information-technology-english-composition": "csu-information-technology-straighterline-eng-1301",
+        "a-s-information-technology-itc-1301": "csu-information-technology-study-itc-1301",
+        "a-s-information-technology-itc-2301": "university-itc-2301",
+        "a-s-information-technology-itc-2302": "university-itc-2302",
+        "a-s-information-technology-itc-3301": "csu-information-technology-study-itc-3301",
+        "a-s-information-technology-itc-3304": "university-itc-3304",
+        "a-s-information-technology-itc-3303": "university-itc-3303",
+        "a-s-information-technology-program-electives-select-3-courses-from-the-listed-options-1": "csu-information-technology-study-itc-3306",
+        "a-s-information-technology-program-electives-select-3-courses-from-the-listed-options-2": "university-itc-3308",
+        "a-s-information-technology-program-electives-select-3-courses-from-the-listed-options-3": "csu-information-technology-study-mgt-3301",
+        "a-s-information-technology-open-electives-1": "csu-information-technology-study-mkt-3301",
+        "a-s-information-technology-open-electives-2": "csu-information-technology-study-acc-2301",
+        "a-s-information-technology-open-electives-3": "csu-information-technology-study-acc-2302",
+        "a-s-information-technology-open-electives-4": "csu-information-technology-straighterline-psy-1301"
+      }
+    },
+    "rulesNotes": [
+      "The starting plan uses ten Study.com courses and five StraighterLine courses with exact receiving-course awards listed by CSU. CSU determines individual transfer eligibility and degree credit after reviewing official transcripts.",
+      "The 45-credit transfer schedule reaches the limit CSU publishes for this 60-credit degree and leaves 15 credits planned at CSU.",
+      "Complete each course within its reviewed recommendation and receiving-guide window. Both university guides require a minimum score of 70% and the corresponding provider transcript.",
+      "The listed general-education and elective courses are starting choices from CSU’s catalog. Discuss elective alternatives with your advisor before registering."
+    ],
+    "unresolved": [
+      {
+        "status": "personal-task",
+        "owner": "student",
+        "blocking": false,
+        "sourceIds": [
+          "csu-study-transfer-grid-20261206-a-s-information-technology",
+          "csu-study-transfer-landing-20261206-a-s-information-technology",
+          "csu-associates-straighterline-2026-12-07-crosswalk-information-technology",
+          "csu-associates-straighterline-2026-12-07-csu-partner-information-technology"
+        ],
+        "message": "Check your CSU transfer evaluation and send official Study.com and StraighterLine transcripts before relying on transfer and prerequisite credit."
+      },
+      {
+        "status": "personal-task",
+        "owner": "student",
+        "blocking": false,
+        "sourceIds": [
+          "csu-associate-catalog-20261206-a-s-information-technology"
+        ],
+        "message": "Plan university enrollment and course availability with your CSU advisor."
+      }
+    ],
+    "curriculumSections": [
+      {
+        "id": "csu-general",
+        "parentId": "general",
+        "title": "General education",
+        "sourceId": "csu-associate-catalog-20261206-a-s-information-technology",
+        "requirementIds": [
+          "a-s-information-technology-humanities-and-fine-arts-group-a",
+          "a-s-information-technology-humanities-and-fine-arts-group-a-or-b",
+          "a-s-information-technology-social-and-behavioral-sciences-history",
+          "a-s-information-technology-natural-sciences-1",
+          "a-s-information-technology-natural-sciences-2",
+          "a-s-information-technology-mathematics",
+          "a-s-information-technology-english-composition"
+        ]
+      },
+      {
+        "id": "csu-major",
+        "parentId": "major",
+        "title": "Major requirements",
+        "sourceId": "csu-associate-catalog-20261206-a-s-information-technology",
+        "requirementIds": [
+          "a-s-information-technology-itc-1301",
+          "a-s-information-technology-itc-2301",
+          "a-s-information-technology-itc-2302",
+          "a-s-information-technology-itc-3301",
+          "a-s-information-technology-itc-3304",
+          "a-s-information-technology-itc-3303"
+        ]
+      },
+      {
+        "id": "csu-program-electives",
+        "parentId": "elective",
+        "title": "Program electives",
+        "sourceId": "csu-associate-catalog-20261206-a-s-information-technology",
+        "requirementIds": [
+          "a-s-information-technology-program-electives-select-3-courses-from-the-listed-options-1",
+          "a-s-information-technology-program-electives-select-3-courses-from-the-listed-options-2",
+          "a-s-information-technology-program-electives-select-3-courses-from-the-listed-options-3"
+        ]
+      },
+      {
+        "id": "csu-open-electives",
+        "parentId": "elective",
+        "title": "Open electives",
+        "sourceId": "csu-associate-catalog-20261206-a-s-information-technology",
+        "requirementIds": [
+          "a-s-information-technology-open-electives-1",
+          "a-s-information-technology-open-electives-2",
+          "a-s-information-technology-open-electives-3",
+          "a-s-information-technology-open-electives-4"
+        ]
+      }
+    ],
+    "prerequisiteReview": {
+      "id": "columbia-southern-associate-baselines-2026-12-06",
+      "checkedOn": "2026-12-06",
+      "sourceIds": [
+        "csu-associate-catalog-20261206-a-s-information-technology"
+      ],
+      "noAdditionalUnaccountedCoursePrerequisitesFound": true,
+      "personalRegistrationEligibilityConfirmed": false
+    },
+    "sourceIds": [
+      "csu-associate-catalog-20261206-a-s-information-technology"
+    ],
+    "supersedesModelId": "curriculum-columbia-southern-a-s-information-technology",
+    "paceModel": "course-term",
+    "paceSourceUrl": "https://www.columbiasouthern.edu/hubfs/Downloads/PDF/University%20Catalog/university_catalog.pdf#pages=23-24,190&columns=2",
+    "paceCheckedOn": "2026-12-07",
+    "paceSourceIds": [
+      "csu-associate-pace-20261207-a-s-information-technology"
+    ],
+    "pacePolicy": {
+      "basis": "Online courses have scheduled start and end dates and assignment due dates. The full-time undergraduate reference is six credits in nine weeks. An enrollment above nine undergraduate credits requires adviser approval.",
+      "sourceIds": [
+        "csu-associate-pace-20261207-a-s-information-technology"
+      ]
+    },
+    "pricing": {
+      "model": "per-credit",
+      "amount": 278,
+      "perCredit": 278,
+      "currency": "USD",
+      "period": "semester credit",
+      "sourceUrl": "https://www.columbiasouthern.edu/online-degree/view-all-programs/associate/as-information-technology",
+      "sourceIds": [
+        "csu-associate-degree-20261207-a-s-information-technology"
+      ],
+      "checkedOn": "2026-12-07",
+      "notes": [
+        "Published standard undergraduate tuition per credit. Fees, provider charges and aid affect the total."
+      ]
+    }
+  },
+  "modalities": [
+    "online"
+  ],
+  "format": "Online",
+  "modelId": "curriculum-columbia-southern-a-s-information-technology-reviewed-2026"
+}

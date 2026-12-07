@@ -8,6 +8,8 @@ const data=name=>require('./dist/data/'+name);
 const registry=data('curriculum-registry.json'),publication=data('publication-index.json'),library=data('plan-library-index.json');
 const catalog=Catalog.attachPublicationIndex(Catalog.attachRegistry(Catalog.merge(data('pathways.json'),data('program-catalog.json')),registry),publication,registry);
 const openable=Catalog.openablePlanIds(catalog);
+const reviewedCSU=require('./test-support/fixtures/degree-expansion/dec07-csu-associates.json').programs;
+const replacedCSU=reviewedCSU.map(plan=>plan.pathwayId.replace(/-reviewed-2026$/,''));
 const files={'data/pathways.json':data('pathways.json'),'data/program-catalog.json':data('program-catalog.json'),'data/plan-library-index.json':library};
 
 function environment(search=''){
@@ -51,7 +53,13 @@ test('the shared rule is the publication list: reviewed plans plus plans that on
 
 test('every builder card that offers "Build this plan" opens in the portal; every other card offers "Request this plan"',async()=>{
  const env=await builder(),rows=env.api.rows(),portal=portalRules();
- const confirmationIds=Object.keys(library.plans).filter(id=>library.plans[id].tier==='confirmation'),confirmation=confirmationIds.length,blocked=confirmationIds.filter(id=>!openable.has(id)).length;
+ const confirmationIds=Object.keys(library.plans).filter(id=>library.plans[id].tier==='confirmation'&&!replacedCSU.includes(id));
+ const confirmation=confirmationIds.length,blocked=confirmationIds.filter(id=>!openable.has(id)).length;
+ for(const {pathwayId} of reviewedCSU)assert(rows.some(row=>row.id===pathwayId),pathwayId);
+ for(const id of replacedCSU){
+  assert(!rows.some(row=>row.id===id),id+' is kept out of new discovery');
+  assert(portal.accepts(id),id+' opens saved worksheets');
+ }
  assert.equal(rows.length,Catalog.planLibraryRoutes(catalog).length+confirmation,'one card per reviewed curriculum plus each plan that needs school confirmation');
  assert.equal(new Set(rows.map(p=>p.id)).size,rows.length);
  let built=0,requested=0;
@@ -87,6 +95,9 @@ test('deep links: an alias or a buildable confirmation plan opens step 2; a plan
  for(const id of aliases){const env=await builder('?plan='+id);assert.equal(env.elements.get('start-step-credits').hidden,false,id+' opens step 2');}
  const buildable=Object.keys(library.plans).find(key=>library.plans[key].tier==='confirmation'&&openable.has(key));
  assert.equal((await builder('?plan='+buildable)).elements.get('start-step-credits').hidden,false,buildable+' needs confirmation but opens step 2');
+ for(const id of replacedCSU){
+  assert.equal((await builder('?plan='+id)).elements.get('start-step-credits').hidden,false,id+' retains its explicit builder link');
+ }
  const pending=Object.keys(library.plans).find(key=>library.plans[key].tier==='confirmation'&&!openable.has(key)),env=await builder('?plan='+pending,{notice:/isn’t ready to build yet/});
  assert.notEqual(env.elements.get('start-step-credits').hidden,false);assert.match(env.elements.get('start-error').textContent,/school’s rules for it still has to be confirmed/);
  assert.match(env.elements.get('start-results').innerHTML,new RegExp('data-request-plan="'+pending+'"'));

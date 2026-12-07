@@ -1,0 +1,793 @@
+<!doctype html><html lang="en"><head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>StraighterLine, Inc.</title>
+     
+    <link rel="shortcut icon" href="https://www.columbiasouthern.edu/hubfs/CSU-favicon.png">
+    
+    <meta name="description" content="CSU | Transfer Credit to CSU">
+    <style>
+      :root {
+        --background: 0 0% 100%;
+        --foreground: 222.2 84% 4.9%;
+        --primary: 222.2 47.4% 11.2%;
+        --primary-foreground: 210 40% 98%;
+        --secondary: 210 40% 96.1%;
+        --secondary-foreground: 222.2 47.4% 11.2%;
+        --muted: 210 40% 96.1%;
+        --muted-foreground: 215.4 16.3% 46.9%;
+        --accent: 210 40% 96.1%;
+        --accent-foreground: 222.2 47.4% 11.2%;
+        --destructive: 0 84.2% 60.2%;
+        --destructive-foreground: 210 40% 98%;
+        --border: 214.3 31.8% 91.4%;
+        --input: 214.3 31.8% 91.4%;
+        --ring: 222.2 84% 4.9%;
+        --radius: 0.5rem;
+      }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://use.typekit.net/yxt5svl.css">
+    <link rel="stylesheet" href="https://www.columbiasouthern.edu/hubfs/raw_assets/120/public/@projects/HoneycombReact/Honeycomb-React/styles/main.css">
+    <link rel="stylesheet" href="https://www.columbiasouthern.edu/hubfs/raw_assets/1376/public/@projects/HoneycombReact/Honeycomb-React/styles/globals.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    
+    <meta property="og:description" content="CSU | Transfer Credit to CSU">
+    <meta property="og:title" content="StraighterLine, Inc.">
+    <meta name="twitter:description" content="CSU | Transfer Credit to CSU">
+    <meta name="twitter:title" content="StraighterLine, Inc.">
+
+    
+
+    
+    <style>
+a.cta_button{-moz-box-sizing:content-box !important;-webkit-box-sizing:content-box !important;box-sizing:content-box !important;vertical-align:middle}.hs-breadcrumb-menu{list-style-type:none;margin:0px 0px 0px 0px;padding:0px 0px 0px 0px}.hs-breadcrumb-menu-item{float:left;padding:10px 0px 10px 10px}.hs-breadcrumb-menu-divider:before{content:'›';padding-left:10px}.hs-featured-image-link{border:0}.hs-featured-image{float:right;margin:0 0 20px 20px;max-width:50%}@media (max-width: 568px){.hs-featured-image{float:none;margin:0;width:100%;max-width:100%}}.hs-screen-reader-text{clip:rect(1px, 1px, 1px, 1px);height:1px;overflow:hidden;position:absolute !important;width:1px}
+</style>
+
+
+<style>
+
+#react-base article.content h1 {
+  font-size: 32px;
+}
+
+#react-base .title-small {
+    display: block;
+    letter-spacing: 0.025em;
+    text-transform: uppercase;
+    font-weight: 400;
+    font-size: 0.75em;
+    margin: 0;
+    font-family: "cronos-pro", sans-serif;
+    color: #5B6770;
+}
+
+#react-base h2.h3 {
+  font-size: 26px;
+      color: #5B6770;
+      font-style: italic;
+      margin-top: 32px;    
+      font-family: 'cronos-pro';
+}
+
+#react-base .csu-list, #react-base .link-list  {
+      margin: 10px 0 1em;
+    text-align: left;
+}
+
+#react-base .content p {
+    max-width: 100ch;
+    margin-bottom: 0.75em;
+    line-height: 1.5;
+}
+
+#react-base .csu-list li, #react-base .link-list li {
+  position: relative;
+    padding: 0.25em 0 0.25em 10px;
+    font-weight: 600;
+    color: #1D252D;
+}
+
+#react-base .csu-list li a, #react-base .link-list li a {
+color:#207788;
+}
+  .inner-hero {
+    padding-top: 180px;
+    text-align: center;
+    color: white;
+  }
+
+  .two-column-dynamic {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 60px;
+    max-width: 1100px;
+    margin: 0px auto 80px;
+  }
+
+  .online-degrees-hero {
+    min-height:420px;
+  }
+
+  .left-dynamic {
+    font-size: 18px;
+    line-height: 1.6;
+  }
+
+ .left-dynamic li {
+  position: relative;
+  color: #1d252d;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.left-dynamic p a,
+.left-dynamic table a {
+  color: #207788;
+  text-decoration: underline;
+  font-weight: 700;
+}
+
+.left-dynamic p,
+.left-dynamic ul {
+  margin-bottom: 20px;
+}
+
+article.main-content.content h2 {
+  font-size: 28px;
+  margin: 20px 0;
+}
+
+.left-dynamic hr {
+  margin: 1.5em 0 !important;
+  border-top: none;
+  border-color: #7b5919;
+  border-style: inset;
+  border-width: 1px;
+}
+
+.left-dynamic h3 {
+  font-size: 1.65rem;
+  font-style: italic;
+  font-weight: 700;
+  font-family: "cronos-pro", sans-serif;
+  margin: 0 0 0.15rem;
+  line-height: 1.25;
+  color: #5b6770;
+}
+
+
+
+  .left-dynamic .card {
+    border: 2px solid #dfd1a7;
+    border-radius: 10px;
+    padding: 10px;
+  }
+
+  .left-dynamic li::before {
+    left: -3px !important;
+  }
+
+  .right-dynamic-content {
+    text-align: center;
+  }
+
+  .right-dynamic-content h2 {
+    color: #002855;
+    font-size: 28px;
+  }
+
+  .right-dynamic-content .button {
+    display: inline-block;
+    margin: 0.5em 0;
+    padding: 1em 1.25em;
+    border: transparent 2px solid;
+    -webkit-transition: all 0.15s ease-in-out;
+    transition: all 0.15s ease-in-out;
+    font-family: "Nunito Sans", sans-serif;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    text-align: center;
+    line-height: 1.15;
+    flex: 1;
+  }
+
+  .right-dynamic-content .button.solid {
+    background-color: #dfd1a7;
+    color: #1d252d;
+  }
+
+  .right-dynamic-content .button.ghost {
+    border-color: #dfd1a7;
+    color: #1d252d;
+    background: none;
+  }
+
+  .right-dynamic-content .grid {
+    display: flex !important;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+
+
+  .breadcrumbs {
+    margin: 80px auto 20px;
+    max-width: 1100px;
+  }
+
+  .breadcrumbs a {
+    color: #207788;
+    text-decoration: underline;
+    cursor: pointer;
+    font-weight: 700;
+  }
+
+  .footnotes {
+    background: rgb(253 251 246);
+    border: 1px solid rgb(198 170 118 / 0.6);
+    border-radius: 10px;
+    padding: 10px;
+    margin: 20px 0;
+  }
+
+  .footnotes .footnotes-list li {
+    margin:0;
+  }
+
+  .footnotes .footnotes-list li a {
+    text-decoration:underline;
+  }
+
+  .video-embed .hs-responsive-embed-wrapper {
+    margin: 0 !important;
+    box-shadow: 0 0 12px rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+  }
+
+   .offscreen {
+    display:none;
+  }
+
+  .right-dynamic-content a {
+    color: #207788;
+    text-decoration: underline;
+  }
+
+  #programInterestForm { 
+    padding-top:0;
+  }
+
+  #programInterestForm button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem; /* gap-2 */
+
+  white-space: nowrap;
+  border-radius: 0.375rem; /* rounded-md */
+
+  transition: all 0.2s ease;
+
+  background-color: #002855;
+  color: #ffffff;
+
+  padding: 0.5rem 2rem; /* py-2 px-8 */
+  font-size: 1rem; /* text-base */
+  font-weight: 600;
+
+  height: auto;
+  flex-shrink: 0;
+
+  outline: none;
+}
+
+/* hover:bg-[#001a3d] */
+#programInterestForm button:hover {
+  background-color: #001a3d;
+}
+
+/* disabled:pointer-events-none disabled:opacity-50 */
+#programInterestForm button:disabled {
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+/* focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] */
+#programInterestForm button:focus-visible {
+  border: 1px solid var(--ring);
+  box-shadow: 0 0 0 3px rgba(var(--ring-rgb), 0.5);
+}
+
+/* aria-invalid:border-destructive */
+#programInterestForm button[aria-invalid="true"] {
+  border: 1px solid var(--destructive);
+}
+
+/* aria-invalid:ring-destructive/20 */
+#programInterestForm button[aria-invalid="true"]:focus-visible {
+  box-shadow: 0 0 0 3px rgba(var(--destructive-rgb), 0.2);
+}
+
+/* dark:aria-invalid:ring-destructive/40 */
+.dark #programInterestForm button[aria-invalid="true"]:focus-visible {
+  box-shadow: 0 0 0 3px rgba(var(--destructive-rgb), 0.4);
+}
+
+/* [&_svg]:pointer-events-none */
+#programInterestForm button svg {
+  pointer-events: none;
+}
+
+/* [&_svg:not([class*='size-'])]:size-4 */
+#programInterestForm button svg:not([class*="size-"]) {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* [&_svg]:shrink-0 */
+#programInterestForm button svg {
+  flex-shrink: 0;
+}
+
+/* has-[>svg]:px-3 */
+#programInterestForm button:has(> svg) {
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+}
+
+#programInterestForm select, #programInterestForm input {
+  border:#7b5919 1px solid;
+  border-radius:4px;
+}
+
+
+#programInterestForm label {
+  color:#002855;
+  font-weight:700;
+}
+
+.form-container {
+  max-width:500px;
+}
+
+.form-intro ul {
+  padding-left:20px;
+}
+
+@media(max-width:1000px) {
+  .form-container {
+    max-width:100%;
+  }
+}
+
+</style>
+
+<link rel="preload" as="style" href="https://www.columbiasouthern.edu/hubfs/raw_assets/HoneycombReact/1644/js_client_assets/assets/BannerBlocksIsland-Cjx3XXDS.css">
+
+<link rel="preload" as="style" href="https://www.columbiasouthern.edu/hubfs/raw_assets/HoneycombReact/1644/js_client_assets/assets/index-cB9mXZLs.css">
+
+    
+
+    
+    <link rel="canonical" href="https://www.columbiasouthern.edu/admissions/transfer-credit/transfer-credit-to-csu/straighterline-inc">
+
+<meta name="google-site-verification" content="IwVm0MlfToDvKw456DfGUHKEqT6xVmgAPYfBbF7YSEs">
+<script>console.log("cache bust 12-4-2026 -- 1");</script>    
+
+
+
+<script src="https://cdn.cookielaw.org/scripttemplates/otSDKStub.js" charset="UTF-8" data-domain-script="57866254-7ecf-4814-8d39-6e4c9f8280a8"></script>
+<script>
+function OptanonWrapper() {}
+</script>
+
+
+
+
+<script>
+
+dataLayer = window.dataLayer || [{
+  content: {
+    id: "209199114657",
+    name: "StraighterLine, Inc.",
+  },
+  
+  
+}];   
+  
+// sGTM Loader
+(function(w,d,s,l){w[l]=w[l]||[];w[l].push({'gtm.start':   
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'?l='+l:'';j.async=true;j.src=
+'https://data.columbiasouthern.edu/WaeseleWGDjgd3Q/'+dl;f.parentNode.insertBefore(j,f);})
+(window,document,'script','dataLayer');
+</script>
+
+
+<script type="module" src="https://us01ccistatic.zoom.us/us01cci/web-sdk/zcc-sdk.js" data-apikey="AsTB-O4FRoGf84zvlo-Ogg" data-env="us01"></script>
+
+<script>
+document.addEventListener('click', function (e) {
+  const trigger = e.target.closest('a[href*="#open-chat"]');
+  if (!trigger || trigger.hash !== '#open-chat') return;
+  e.preventDefault();
+  if (window.zoomCampaignSdk) {
+    window.zoomCampaignSdk.show();
+    window.zoomCampaignSdk.open();
+  } else {
+    window.addEventListener(
+      'zoomCampaignSdk:ready',
+      function () {
+        window.zoomCampaignSdk.show();
+        window.zoomCampaignSdk.open();
+      },
+      { once: true }
+    );
+  }
+});
+</script>
+<script async defer src="https://tools.luckyorange.com/core/lo.js?site-id=5c4e1ac1"></script>
+<script type="text/javascript">
+  window._mfq = window._mfq || [];
+  (function() {
+    var mf = document.createElement("script");
+    mf.type = "text/javascript"; mf.defer = true;
+    mf.src = "//cdn.mouseflow.com/projects/8ef022ac-8ed4-465c-bd7a-b197b0769efd.js";
+    document.getElementsByTagName("head")[0].appendChild(mf);
+  })();
+</script>
+<style>
+.hs-inline-edit div#onetrust-consent-sdk {
+  display: none !important;
+}
+</style>
+<meta property="og:url" content="https://www.columbiasouthern.edu/admissions/transfer-credit/transfer-credit-to-csu/straighterline-inc">
+<meta name="twitter:card" content="summary">
+<meta http-equiv="content-language" content="en">
+
+
+
+
+
+
+  <meta name="generator" content="HubSpot"></head>
+
+  <body id="react-base">
+    <div class="body-wrapper   hs-content-id-209199114657 hs-site-page page ">
+       <div id="hs_cos_wrapper_site_header" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module" style="" data-hs-cos-general-type="widget" data-hs-cos-type="module"><div class="flex items-center justify-between z-50 w-full absolute top-0 left-[50%] max-w-[1440px] " style="transform:translate(-50%, 50%);max-width:1440px"><img src="https://www.columbiasouthern.edu/hubfs/csu-white-2.png" alt="Columbia Southern University" class="h-16"><a href="/info-form" data-slot="button" class="inline-flex items-center justify-center whitespace-nowrap transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([class*='size-'])]:size-4 shrink-0 [&amp;_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive h-8 rounded-md gap-1.5 px-3 has-[>svg]:px-2.5 bg-[#C6AA76] text-[#002855] font-extrabold text-[18px] hover:bg-white">Request Info</a></div>
+    <script type="text/javascript">
+      window.__hsEnvConfig = {"hsDeployed":true,"hsEnv":"prod","hsJSRGates":["CMS:JSRenderer:GetServerSideProps","CMS:JSRenderer:EnvAllowlistRenderTime","CMS:JSRenderer:EnvAllowlist","CMS:JSRenderer:RemoveMockClientEntryPlugin","CMS:JSRenderer:StripNullBytes"],"hublet":"na1","portalID":23702077};
+      window.__hsServerPageUrl = "https:\u002F\u002Fwww.columbiasouthern.edu\u002Fadmissions\u002Ftransfer-credit\u002Ftransfer-credit-to-csu\u002Fstraighterline-inc";
+      window.__hsBasePath = "\u002Fadmissions\u002Ftransfer-credit\u002Ftransfer-credit-to-csu\u002Fstraighterline-inc";
+    </script>
+      </div>   
+
+   
+
+
+
+ 
+<section class="online-degrees-hero relative overflow-hidden min-h-[420px] flex items-end">
+  <div class="absolute inset-0">
+  <div class="absolute inset-0 bg-cover bg-top" style="background-image:url(https://www.columbiasouthern.edu/hubfs/hero-articulations-1.jpg)"></div>
+  <div class="absolute inset-0 "></div></div>
+  <div class="relative mx-auto max-w-7xl px-4 py-12 pt-4">
+    <div class="text-center text-white">
+      <p class="text-xs tracking-[0.25em] font-semibold text-white/80 uppercase">CSU Welcomes</p>
+      <h1 class="mt-3 text-3xl md:text-4xl lg:text-5xl text-white font-bold">StraighterLine, Inc.</h1>
+    </div>
+  </div>
+</section>
+
+
+<!-- <nav class="breadcrumbs">
+  <a href="/">CSU</a>
+
+    
+  <span class="sep">/</span>
+  <a href="/admissions/"> Admissions </a>
+   
+  <span class="sep">/</span>
+  <a href="/admissions/transfer-credit/"> Transfer Credit </a>
+   
+  <span class="sep">/</span>
+  <a href="/admissions/transfer-credit/transfer-credit-to-csu/"> Transfer Credit To Csu </a>
+   
+  <span class="sep">/</span>
+  <a href="/admissions/transfer-credit/transfer-credit-to-csu/straighterline-inc/"> Straighterline Inc </a>
+  
+</nav> -->
+
+
+
+
+
+<div id="hs_cos_wrapper_form" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module" style="" data-hs-cos-general-type="widget" data-hs-cos-type="module"><section class="py-14 bg-white" id="request-info"><div class="mx-auto max-w-6xl px-4"><div class="flex gap-10 flex-wrap items-start"><div class="space-y-6 text-[#002855] flex-1 min-w-[300px]"><div class="rounded-xl overflow-hidden shadow-md border border-slate-200 aspect-video w-full"><iframe class="w-full h-full" src="https://www.youtube.com/embed/Zh7UFLrF02g" title="YouTube video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div><div class="form-intro prose prose-slate text-sm"><article class="content"><h1><span class="title-small">Complete Your Degree With</span>Columbia Southern University</h1><p style="color:#5b6770">Columbia Southern University is proud to serve <!-- -->StraighterLine, Inc.<!-- --> students in their academic endeavors. We are committed to making your transition to CSU as smooth as possible.</p><h2 class="h3">We want to make your transfer as easy as possible. That's why we are offering the following benefits.</h2><ul class="csu-list"><li><a href="https://www.columbiasouthern.edu/hubfs/Downloads/PDF/Articulation%20Agreements/straighterline-transfer-grid_8-7-25.pdf" target="_blank" title="View Articulation Agreement" rel="noopener">Transfer Previously Earned <!-- -->StraighterLine, Inc.<!-- --> Credits</a></li><li>Assistance with TA and VA Benefits</li><li>Math and Writing Assistance Available</li><li>No ACT, SAT, GRE or GMAT Required</li></ul><h2 class="h3">Ready to Get Started? Contact our admissions team today.</h2><ul class="link-list"><li><a href="mailto:getstarted@columbiasouthern.edu">Email: GetStarted@ColumbiaSouthern.edu</a></li><li><a href="tel:+18773476050">877-347-6050</a></li><li><a class="open-chat" href="#">Live Chat</a></li></ul></article></div><div class="flex items-center gap-[12px] mt-8 rounded-xl border border-[#C6AA76]/30 bg-[#FDFBF6] p-6" style="gap:12px"><img src="https://www.columbiasouthern.edu/hubfs/csu-emblem-1.png" class="h-10 w-10"><div class="why-inner"><h3 class="text-sm font-bold text-[#002855] mb-3">Why CSU?</h3><div class="text-sm text-slate-600"><p>At Columbia Southern University, we truly believe in offering students flexible, affordable online degree programs with exceptional service.</p></div></div></div></div><div class="w-full bg-white rounded-2xl shadow-lg border border-slate-200 form-container "><!--$--><div data-hs-island="true" id="island-f00287n3fcdb7R2"><!--$--><section id="programInterestForm" class="relative py-12"><div class="mx-auto max-w-[640px]"><div class="rounded-[8px] bg-[#f7f7f5] shadow-sm p-8"><div class="mb-7"><h2 class="text-4xl font-bold leading-tight text-[#002855]"></h2></div><form class="space-y-6"><div class="space-y-5"><div class="py-3"><label for="program-interest-degree" class="mb-2 block text-[#42526b]">Degree Level *</label><div class="relative"><select id="program-interest-degree" required class="w-full appearance-none rounded-[8px] border border-[#111111] bg-white px-4 py-3 pr-12 font-semibold text-[#111111] shadow-none outline-none transition focus:border-[#002855] focus:ring-0 disabled:border-slate-300 disabled:text-slate-400"><option value="" selected>Select your degree level</option></select><span class="pointer-events-none absolute inset-y-0 right-4 flex items-center text-slate-500"><svg width="16" height="16" viewbox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></div></div><div class="py-3"><label for="program-interest-aoi" class="mb-2 block text-[#42526b]">Area of Interest *</label><div class="relative"><select id="program-interest-aoi" required disabled class="w-full appearance-none rounded-[8px] border border-[#111111] bg-white px-4 py-3 pr-12 font-semibold text-[#111111] shadow-none outline-none transition focus:border-[#002855] focus:ring-0 disabled:border-slate-300 disabled:text-slate-400"><option value="" selected>Select an area</option></select><span class="pointer-events-none absolute inset-y-0 right-4 flex items-center text-slate-500"><svg width="16" height="16" viewbox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></div></div><div class="py-3"><label for="program-interest-program" class="mb-2 block text-[#42526b]">Program *</label><div class="relative"><select id="program-interest-program" required disabled class="w-full appearance-none rounded-[8px] border border-[#111111] bg-white px-4 py-3 pr-12 font-semibold text-[#111111] shadow-none outline-none transition focus:border-[#002855] focus:ring-0 disabled:border-slate-300 disabled:text-slate-400"><option value="" selected>Select a program</option></select><span class="pointer-events-none absolute inset-y-0 right-4 flex items-center text-slate-500"><svg width="16" height="16" viewbox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></div></div></div><div class="grid grid-cols-1 gap-5 md:grid-cols-2"><div><label for="program-interest-firstname" class="mb-2 block text-[#42526b]">First Name *</label><input id="program-interest-firstname" type="text" class="w-full rounded-[8px] border border-[#111111] bg-white px-4 py-3 text-[#002855] shadow-none outline-none transition focus:border-[#002855] focus:ring-0" value=""></div><div><label for="program-interest-lastname" class="mb-2 block text-[#42526b]">Last Name *</label><input id="program-interest-lastname" type="text" class="w-full rounded-[8px] border border-[#111111] bg-white px-4 py-3 text-[#002855] shadow-none outline-none transition focus:border-[#002855] focus:ring-0" value=""></div></div><div><label for="program-interest-email" class="mb-2 block text-[#42526b]">Email *</label><input id="program-interest-email" type="email" required placeholder="your@email.com" class="w-full rounded-[8px] border border-[#111111] bg-white px-4 py-3 text-[#002855] shadow-none outline-none transition focus:border-[#002855] focus:ring-0" value=""></div><div class="grid grid-cols-1 gap-5 md:grid-cols-2"><div><label for="program-interest-phone" class="mb-2 block text-[#42526b]">Phone *</label><input id="program-interest-phone" type="tel" inputMode="numeric" autoComplete="tel" maxLength="10" required placeholder="3019639449" class="w-full rounded-[8px] border border-[#111111] bg-white px-4 py-3 text-[#002855] shadow-none outline-none transition focus:border-[#002855] focus:ring-0" value=""></div><div><label for="program-interest-zipcode" class="mb-2 block text-[#42526b]">Zip Code *</label><input id="program-interest-zipcode" type="text" inputMode="numeric" autoComplete="postal-code" maxLength="5" required placeholder="36561" class="w-full rounded-[8px] border border-[#111111] bg-white px-4 py-3 text-[#002855] shadow-none outline-none transition focus:border-[#002855] focus:ring-0" value=""></div></div><div><label for="program-interest-priority" class="mb-2 block text-[#42526b]">Which of these best describes your No. 1 priority?</label><div class="relative"><select id="program-interest-priority" class="w-full appearance-none rounded-[8px] border border-[#111111] bg-white px-4 py-3 pr-12 font-semibold text-[#111111] shadow-none outline-none transition focus:border-[#002855] focus:ring-0 disabled:border-slate-300 disabled:text-slate-400"><option value="" selected>Select one...</option><option value="transfer" data-persona="persona_5">I want to make the most of my transfer credits and professional training.</option><option value="support" data-persona="persona_6">I need a strong support system to help me make it to graduation.</option><option value="budget" data-persona="persona_3">I need an affordable degree that I can fit into my budget.</option><option value="flexibility" data-persona="persona_4">I need flexibility in order to balance education with family, work, etc.</option><option value="professional" data-persona="persona_7">I want a challenging curriculum that will help me grow in my career or begin a new one.</option><option value="military" data-persona="persona_8">I need the best choice for an active military member or veteran.</option><option value="other" data-persona="persona_9">Other</option></select><span class="pointer-events-none absolute inset-y-0 right-4 flex items-center text-slate-500"><svg width="16" height="16" viewbox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></div></div><div class="pt-1"><button type="submit" class="inline-flex w-full items-center justify-center gap-3 rounded-[8px] bg-[#c6aa76] px-6 py-4 font-semibold text-[#002855] transition hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-60"><span>Get Started Now</span><span aria-hidden="true">→</span></button></div><p class="text-xs leading-6 text-[#5c6b82]">By submitting this request, you consent to Columbia Southern University contacting you via phone, email, and SMS for marketing purposes. Consent is not required to enroll.</p></form></div></div></section><!--/$--></div><!--/$--></div></div></div></section>
+    <script type="text/javascript">
+      window.__hsEnvConfig = {"hsDeployed":true,"hsEnv":"prod","hsJSRGates":["CMS:JSRenderer:GetServerSideProps","CMS:JSRenderer:EnvAllowlistRenderTime","CMS:JSRenderer:EnvAllowlist","CMS:JSRenderer:RemoveMockClientEntryPlugin","CMS:JSRenderer:StripNullBytes"],"hublet":"na1","portalID":23702077};
+      window.__hsServerPageUrl = "https:\u002F\u002Fwww.columbiasouthern.edu\u002Fadmissions\u002Ftransfer-credit\u002Ftransfer-credit-to-csu\u002Fstraighterline-inc";
+      window.__hsBasePath = "\u002Fadmissions\u002Ftransfer-credit\u002Ftransfer-credit-to-csu\u002Fstraighterline-inc";
+    </script>
+      
+  <script type="text/javascript">
+    var newIslands = [{"clientOnly":false,"hydrateOn":"visible","id":"island-f00287n3fcdb7R2","moduleId":"components\u002Fislands\u002FProgramInterestFormIsland.tsx?client-entry","moduleName":"ProgramInterestFormIsland","priority":0,"props":{"data_source":"legacy","formIntro":"","formTitle":"","selectorEndpointPath":"\u002Fhs\u002Fserverless\u002Fcsu\u002Fprogram-selector","submitEndpointPath":"\u002Fhs\u002Fserverless\u002Fcsu\u002Fprogram-interest-submit"},"supplementalFieldValues":{"data_source":{},"heading":{},"hs_form":{"type":"form","value":{"content":"\u003Cspan id=\"hs_cos_wrapper_form_\" class=\"hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_form\" style=\"\" data-hs-cos-general-type=\"widget\" data-hs-cos-type=\"form\" \u003E\u003Ch3 id=\"hs_cos_wrapper_form__title\" class=\"hs_cos_wrapper form-title\" data-hs-cos-general-type=\"widget_field\" data-hs-cos-type=\"text\"\u003E\u003C\u002Fh3\u003E\n\n\u003Cdiv id='hs_form_target_form_'\u003E\u003C\u002Fdiv\u003E\n\n\n\n\n\n\n\n\n\n\u003C\u002Fspan\u003E"}},"intro":{"type":"richtext","value":{"content":"\u003Cp\u003EExplore affordable online programs...\u003C\u002Fp\u003E"}},"whyBody":{"type":"richtext","value":{"content":"\u003Cp\u003EAt Columbia Southern University, we truly believe in offering students flexible, affordable online degree programs with exceptional service.\u003C\u002Fp\u003E"}},"whyLogo":{},"whyTitle":{},"youtube_vid":{}},"url":"https:\u002F\u002F23702077.fs1.hubspotusercontent-na1.net\u002Fhubfs\u002F23702077\u002Fraw_assets\u002FHoneycombReact\u002F1644\u002Fjs_client_assets\u002Fassets\u002FProgramInterestFormIsland-V7GHftjK.js"}];
+    if (Array.isArray(window.__islands)) {
+      window.__islands.push(...newIslands);
+    } else {
+      window.__islands = newIslands;
+    }
+  </script>
+  <link rel="modulepreload" crossorigin href="https://static.hsappstatic.net/cms-js-static/ex/js/react/v18/react-combined.mjs">
+  <script type="module" crossorigin>
+    import { initConfigSingletonFromJSON, setupIslandHydration, unmountIslandsForModule } from "https://static.hsappstatic.net/cms-js-static/ex/js/island-runtime/v1/island-runtime.mjs"
+    initConfigSingletonFromJSON(window.__hsEnvConfig)
+    setupIslandHydration();
+    window.__islandRuntime = { ...window.__islandRuntime, unmountIslandsForModule };
+  </script>
+      </div>
+<div id="hs_cos_wrapper_banner_blocks" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module" style="" data-hs-cos-general-type="widget" data-hs-cos-type="module"><link rel="stylesheet" href="https://www.columbiasouthern.edu/hubfs/raw_assets/HoneycombReact/1644/js_client_assets/assets/BannerBlocksIsland-Cjx3XXDS.css">
+<!--$--><div data-hs-island="true" id="island-3b1065n4e7f07R0"><!--$--><section class="py-16 banner-blocks rich-text-container" style="background:#f8fafc"><div class="mx-auto max-w-7xl px-10"><div class="text-center mb-12"><h2 class="text-3xl md:text-4xl font-bold text-[#002855] mb-4">Payment Options for Everyone</h2><div class="text-slate-600 max-w-3xl mx-auto leading-[1.3]">With benefits such as textbooks included, scholarships, and other financing options, CSU helps you save on your investment in education. Use our <a href="https://columbiasouthern.clearcostcalculator.com/student/default/netpricecalculator/survey" class="text-[#002855] underline font-semibold hover:text-[#C6AA76] transition-colors">net price calculator</a> as a guide to assist in early financial planning for college.</div></div><div class="grid grid-cols-1 md:grid-cols-3 gap-[5rem] mb-10"><div class="text-center "><a class="inline-block cursor-default "><div class="relative mx-auto  w-[220px] mb-6 h-[280px]  overflow-hidden"><div class="absolute inset-0 overflow-hidden" style="clip-path:polygon(0% 0%, 100% 0%, 100% 75%, 50% 100%, 0% 75%)"><img src="https://www.columbiasouthern.edu/hubfs/affordable-tuition-cost-calculator.jpg" class="w-full h-full rounded-[10px_10px_0_0] object-cover"></div><svg class="block absolute inset-0 w-[102%] h-full ml-[-1%] pointer-events-none" viewbox="0 0 176 208" fill="none" preserveaspectratio="none"><path d="M2 158 L88 206 L174 158" stroke="url(#goldGradient-0)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"></path><defs><lineargradient id="goldGradient-0" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#C6AA76"></stop><stop offset="50%" stop-color="#D4BC8E"></stop><stop offset="100%" stop-color="#C6AA76"></stop></lineargradient></defs></svg></div><div><h3 class="text-xl font-extrabold text-[#002855] mb-3" style="text-align:center">Affordable</h3><p class=" text-sm text-slate-600 leading-[1.3] px-2">Our tuition rate is less than half the cost of our competitors. Plus, textbooks are always included.</p></div></a></div><div class="text-center "><a class="inline-block cursor-default "><div class="relative mx-auto  w-[220px] mb-6 h-[280px]  overflow-hidden"><div class="absolute inset-0 overflow-hidden" style="clip-path:polygon(0% 0%, 100% 0%, 100% 75%, 50% 100%, 0% 75%)"><img src="https://www.columbiasouthern.edu/hubfs/exapnaded-access-c.jpg" class="w-full h-full rounded-[10px_10px_0_0] object-cover"></div><svg class="block absolute inset-0 w-[102%] h-full ml-[-1%] pointer-events-none" viewbox="0 0 176 208" fill="none" preserveaspectratio="none"><path d="M2 158 L88 206 L174 158" stroke="url(#goldGradient-1)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"></path><defs><lineargradient id="goldGradient-1" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#C6AA76"></stop><stop offset="50%" stop-color="#D4BC8E"></stop><stop offset="100%" stop-color="#C6AA76"></stop></lineargradient></defs></svg></div><div><h3 class="text-xl font-extrabold text-[#002855] mb-3" style="text-align:center">Quality and Flexibility</h3><p class=" text-sm text-slate-600 leading-[1.3] px-2">Recognized by Quality Matters for their dedication to excellence in online learning, our courses are designed to accommodate anyone who is balancing school with other life commitments.</p></div></a></div><div class="text-center "><a class="inline-block cursor-default "><div class="relative mx-auto  w-[220px] mb-6 h-[280px]  overflow-hidden"><div class="absolute inset-0 overflow-hidden" style="clip-path:polygon(0% 0%, 100% 0%, 100% 75%, 50% 100%, 0% 75%)"><img src="https://www.columbiasouthern.edu/hubfs/view-all-programs.jpg" class="w-full h-full rounded-[10px_10px_0_0] object-cover"></div><svg class="block absolute inset-0 w-[102%] h-full ml-[-1%] pointer-events-none" viewbox="0 0 176 208" fill="none" preserveaspectratio="none"><path d="M2 158 L88 206 L174 158" stroke="url(#goldGradient-2)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"></path><defs><lineargradient id="goldGradient-2" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#C6AA76"></stop><stop offset="50%" stop-color="#D4BC8E"></stop><stop offset="100%" stop-color="#C6AA76"></stop></lineargradient></defs></svg></div><div><h3 class="text-xl font-extrabold text-[#002855] mb-3" style="text-align:center">Supportive Culture</h3><p class=" text-sm text-slate-600 leading-[1.3] px-2">As a family-owned university, we are committed to a supportive culture. Our dedicated support staff has helped adult learners achieve their educational goals for more than 25 years.</p></div></a></div></div><div class="text-center"><a href="/tuition-financing/payment-options" data-slot="button" class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([class*='size-'])]:size-4 shrink-0 [&amp;_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive has-[>svg]:px-3 bg-[#002855] hover:bg-[#001a3d] text-white px-8 py-2 text-base font-semibold h-auto">View Payment Options</a></div></div></section><!--/$--></div><!--/$-->
+    <script type="text/javascript">
+      window.__hsEnvConfig = {"hsDeployed":true,"hsEnv":"prod","hsJSRGates":["CMS:JSRenderer:GetServerSideProps","CMS:JSRenderer:EnvAllowlistRenderTime","CMS:JSRenderer:EnvAllowlist","CMS:JSRenderer:RemoveMockClientEntryPlugin","CMS:JSRenderer:StripNullBytes"],"hublet":"na1","portalID":23702077};
+      window.__hsServerPageUrl = "https:\u002F\u002Fwww.columbiasouthern.edu\u002Fadmissions\u002Ftransfer-credit\u002Ftransfer-credit-to-csu\u002Fstraighterline-inc";
+      window.__hsBasePath = "\u002Fadmissions\u002Ftransfer-credit\u002Ftransfer-credit-to-csu\u002Fstraighterline-inc";
+    </script>
+      
+  <script type="text/javascript">
+    var newIslands = [{"clientOnly":false,"hydrateOn":"visible","id":"island-3b1065n4e7f07R0","moduleId":"components\u002Fislands\u002FBannerBlocksIsland.tsx?client-entry","moduleName":"BannerBlocksIsland","priority":0,"props":{"background_color":{"color":null,"css":"","hex":null,"opacity":null,"rgb":null,"rgba":null},"blocks":[{"content":"Our tuition rate is less than half the cost of our competitors. Plus, textbooks are always included.","heading":"Affordable","image":{"src":"https:\u002F\u002F23702077.fs1.hubspotusercontent-na1.net\u002Fhubfs\u002F23702077\u002Faffordable-tuition-cost-calculator.jpg"}},{"content":"Recognized by Quality Matters for their dedication to excellence in online learning, our courses are designed to accommodate anyone who is balancing school with other life commitments.","heading":"Quality and Flexibility","image":{"src":"https:\u002F\u002F23702077.fs1.hubspotusercontent-na1.net\u002Fhubfs\u002F23702077\u002Fexapnaded-access-c.jpg"}},{"content":"As a family-owned university, we are committed to a supportive culture. Our dedicated support staff has helped adult learners achieve their educational goals for more than 25 years.","heading":"Supportive Culture","image":{"src":"https:\u002F\u002F23702077.fs1.hubspotusercontent-na1.net\u002Fhubfs\u002F23702077\u002Fview-all-programs.jpg"}}],"button_link":"\u002Ftuition-financing\u002Fpayment-options","button_text":"View Payment Options","columns":null,"content":"With benefits such as textbooks included, scholarships, and other financing options, CSU helps you save on your investment in education. Use our \u003Ca href=\"https:\u002F\u002Fcolumbiasouthern.clearcostcalculator.com\u002Fstudent\u002Fdefault\u002Fnetpricecalculator\u002Fsurvey\" class=\"text-[#002855] underline font-semibold hover:text-[#C6AA76] transition-colors\"\u003Enet price calculator\u003C\u002Fa\u003E as a guide to assist in early financial planning for college.","footer_text":null,"heading":"Payment Options for Everyone","styling":"banner"},"supplementalFieldValues":{"background_color":{},"blocks":[{"content":{},"heading":{},"image":{}},{"content":{},"heading":{},"image":{}},{"content":{},"heading":{},"image":{}}],"button_link":{},"button_text":{},"content":{"type":"richtext","value":{"content":"With benefits such as textbooks included, scholarships, and other financing options, CSU helps you save on your investment in education. Use our \u003Ca href=\"https:\u002F\u002Fcolumbiasouthern.clearcostcalculator.com\u002Fstudent\u002Fdefault\u002Fnetpricecalculator\u002Fsurvey\" class=\"text-[#002855] underline font-semibold hover:text-[#C6AA76] transition-colors\"\u003Enet price calculator\u003C\u002Fa\u003E as a guide to assist in early financial planning for college."}},"heading":{},"styling":{}},"url":"https:\u002F\u002F23702077.fs1.hubspotusercontent-na1.net\u002Fhubfs\u002F23702077\u002Fraw_assets\u002FHoneycombReact\u002F1644\u002Fjs_client_assets\u002Fassets\u002FBannerBlocksIsland-u2F-aV0D.js"}];
+    if (Array.isArray(window.__islands)) {
+      window.__islands.push(...newIslands);
+    } else {
+      window.__islands = newIslands;
+    }
+  </script>
+  <link rel="modulepreload" crossorigin href="https://static.hsappstatic.net/cms-js-static/ex/js/react/v18/react-combined.mjs">
+  <script type="module" crossorigin>
+    import { initConfigSingletonFromJSON, setupIslandHydration, unmountIslandsForModule } from "https://static.hsappstatic.net/cms-js-static/ex/js/island-runtime/v1/island-runtime.mjs"
+    initConfigSingletonFromJSON(window.__hsEnvConfig)
+    setupIslandHydration();
+    window.__islandRuntime = { ...window.__islandRuntime, unmountIslandsForModule };
+  </script>
+      </div>
+
+
+
+
+  
+
+<div id="hs_cos_wrapper_stats" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module" style="" data-hs-cos-general-type="widget" data-hs-cos-type="module"><link rel="stylesheet" href="https://www.columbiasouthern.edu/hubfs/raw_assets/HoneycombReact/1644/js_client_assets/assets/index-cB9mXZLs.css">
+<!--$--><div data-hs-island="true" id="island-4da25cn446501R0"><!--$--><section class="primary py-12 md:py-16 text-white relative overflow-hidden " style="background-color:#002855"><div class="flex mx-auto max-w-7xl px-6 md:px-8 lg:px-10 flex-col gap-10  transition-all duration-1000 ease-out transform opacity-0 translate-y-12"><div class="grid gap-8 md:gap-12 text-center grid-cols-1 md:grid-cols-3"><div class="stat group relative overflow-hidden rounded-xl border border-white/10 bg-white/5 px-5 py-6 shadow-lg backdrop-blur-sm transition-all duration-700 hover:-translate-y-1 opacity-0 translate-y-8" style="transition-delay:0ms"><div class="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[#003E6D] via-[#207788] to-[#003E6D] opacity-0 transition-opacity duration-300"></div><div class="flex items-center justify-center w-full gap-0.5 mb-2"><span class="sr-only">450+</span><span aria-hidden="true" class="text-5xl lg:text-7xl font-semibold tracking-tight tabular-nums" style="color:#ffffff">450</span><span aria-hidden="true" class="text-3xl lg:text-5xl font-bold" style="color:#ffffff">+</span></div><p class="mt-2 text-sm leading-snug md:text-base" style="font-size:24px;color:#ffffff">Courses Offered</p><div class="pointer-events-none absolute -inset-8 opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-40"><div class="h-full w-full" style="background:radial-gradient(circle at top, rgba(32,119,136,0.2), transparent 60%)"></div></div></div><div class="stat group relative overflow-hidden rounded-xl border border-white/10 bg-white/5 px-5 py-6 shadow-lg backdrop-blur-sm transition-all duration-700 hover:-translate-y-1 opacity-0 translate-y-8" style="transition-delay:150ms"><div class="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[#003E6D] via-[#207788] to-[#003E6D] opacity-0 transition-opacity duration-300"></div><div class="flex items-center justify-center w-full gap-0.5 mb-2"><span class="sr-only">150#</span><span aria-hidden="true" class="text-5xl lg:text-7xl font-semibold tracking-tight tabular-nums" style="color:#ffffff">150</span><span aria-hidden="true" class="text-3xl lg:text-5xl font-bold" style="color:#ffffff">#</span></div><p class="mt-2 text-sm leading-snug md:text-base" style="font-size:24px;color:#ffffff">Active Degree Programs</p><div class="pointer-events-none absolute -inset-8 opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-40"><div class="h-full w-full" style="background:radial-gradient(circle at top, rgba(32,119,136,0.2), transparent 60%)"></div></div></div><div class="stat group relative overflow-hidden rounded-xl border border-white/10 bg-white/5 px-5 py-6 shadow-lg backdrop-blur-sm transition-all duration-700 hover:-translate-y-1 opacity-0 translate-y-8" style="transition-delay:300ms"><div class="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[#003E6D] via-[#207788] to-[#003E6D] opacity-0 transition-opacity duration-300"></div><div class="flex items-center justify-center w-full gap-0.5 mb-2"><span class="sr-only">$0</span><span aria-hidden="true" class="text-5xl lg:text-7xl font-semibold tracking-tight tabular-nums" style="color:#ffffff">$0</span></div><p class="mt-2 text-sm leading-snug md:text-base" style="font-size:24px;color:#ffffff">Cost of Textbooks</p><div class="pointer-events-none absolute -inset-8 opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-40"><div class="h-full w-full" style="background:radial-gradient(circle at top, rgba(32,119,136,0.2), transparent 60%)"></div></div></div></div></div></section><!--/$--></div><!--/$-->
+    <script type="text/javascript">
+      window.__hsEnvConfig = {"hsDeployed":true,"hsEnv":"prod","hsJSRGates":["CMS:JSRenderer:GetServerSideProps","CMS:JSRenderer:EnvAllowlistRenderTime","CMS:JSRenderer:EnvAllowlist","CMS:JSRenderer:RemoveMockClientEntryPlugin","CMS:JSRenderer:StripNullBytes"],"hublet":"na1","portalID":23702077};
+      window.__hsServerPageUrl = "https:\u002F\u002Fwww.columbiasouthern.edu\u002Fadmissions\u002Ftransfer-credit\u002Ftransfer-credit-to-csu\u002Fstraighterline-inc";
+      window.__hsBasePath = "\u002Fadmissions\u002Ftransfer-credit\u002Ftransfer-credit-to-csu\u002Fstraighterline-inc";
+    </script>
+      
+  <script type="text/javascript">
+    var newIslands = [{"clientOnly":false,"hydrateOn":"visible","id":"island-4da25cn446501R0","moduleId":"components\u002Fislands\u002FKeyStatsIsland.tsx?client-entry","moduleName":"KeyStatsIsland","priority":0,"props":{"backgroundColor":"#002855","className":"","eyebrow":"By the numbers","eyebrowColor":"#C6AA76","heading":"Impact you can measure","headingColor":"#ffffff","section_footer":"","showHeading":false,"statLabelColor":"#ffffff","statSuffixColor":"#ffffff","statValueColor":"#ffffff","stats":[{"stat_title":"Courses Offered","suffix":"+","value":"450"},{"stat_title":"Active Degree Programs","suffix":"#","value":"150"},{"stat_title":"Cost of Textbooks","suffix":"","value":"$0"}],"stats_style":"primary","subheading":"","subheadingColor":"#ffffff"},"supplementalFieldValues":{"backgroundColor":{},"className":{},"eyebrow":{},"eyebrowColor":{},"heading":{},"headingColor":{},"section_footer":{"type":"richtext","value":{"content":""}},"showHeading":{},"statLabelColor":{},"statSuffixColor":{},"statValueColor":{},"stats":[{"stat_title":{},"suffix":{},"value":{}},{"stat_title":{},"suffix":{},"value":{}},{"stat_title":{},"suffix":{},"value":{}}],"stats_style":{},"subheading":{"type":"richtext","value":{"content":""}},"subheadingColor":{}},"url":"https:\u002F\u002F23702077.fs1.hubspotusercontent-na1.net\u002Fhubfs\u002F23702077\u002Fraw_assets\u002FHoneycombReact\u002F1644\u002Fjs_client_assets\u002Fassets\u002FKeyStatsIsland-QTBxqaC1.js"}];
+    if (Array.isArray(window.__islands)) {
+      window.__islands.push(...newIslands);
+    } else {
+      window.__islands = newIslands;
+    }
+  </script>
+  <link rel="modulepreload" crossorigin href="https://static.hsappstatic.net/cms-js-static/ex/js/react/v18/react-combined.mjs">
+  <script type="module" crossorigin>
+    import { initConfigSingletonFromJSON, setupIslandHydration, unmountIslandsForModule } from "https://static.hsappstatic.net/cms-js-static/ex/js/island-runtime/v1/island-runtime.mjs"
+    initConfigSingletonFromJSON(window.__hsEnvConfig)
+    setupIslandHydration();
+    window.__islandRuntime = { ...window.__islandRuntime, unmountIslandsForModule };
+  </script>
+      </div>
+
+ 
+
+
+
+
+
+<div class="container-fluid">
+<div class="row-fluid-wrapper">
+<div class="row-fluid">
+<div class="span12 widget-span widget-type-cell " style="" data-widget-type="cell" data-x="0" data-w="12">
+
+<div class="row-fluid-wrapper row-depth-1 row-number-1 dnd-section">
+<div class="row-fluid ">
+<div class="span12 widget-span widget-type-custom_widget dnd-module" style="" data-widget-type="custom_widget" data-x="0" data-w="12">
+<div id="hs_cos_wrapper_main_content_dynamic-module-1" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module" style="" data-hs-cos-general-type="widget" data-hs-cos-type="module"><section class="ac-c06aa5n55c4f3R0 pt-12 pb-16 bg-gradient-to-b from-white via-slate-50 to-white relative overflow-hidden"><div class="mx-auto max-w-7xl px-6 md:px-8 lg:px-10 relative z-10"><div class="text-center mb-16"><div class="ac-anim inline-flex items-center justify-center gap-2 mb-4"><div class="h-px w-12 bg-gradient-to-r from-transparent to-[#002855]"></div><svg width="24" height="24" viewbox="0 0 24 24" fill="none" stroke="#002855" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg><div class="h-px w-12 bg-gradient-to-l from-transparent to-[#002855]"></div></div><h2 class="ac-anim text-3xl lg:text-5xl text-slate-900 mb-4 font-bold">Accredited. Recognized. Trusted.</h2><p class="ac-anim text-xl text-slate-600 max-w-4xl mx-auto">Columbia Southern University is recognized for its integrity, rigorous academic material, transparency and high-caliber instruction.</p></div><div class="ac-grid"><div class="ac-anim relative"><a href="https://www.sacscoc.org/" target="_blank" rel="noopener noreferrer" class="block h-full"><div class="bg-white rounded-2xl h-full shadow-md transition-all duration-300 overflow-hidden"><div class="w-full h-40 flex items-center justify-center bg-white p-6 rounded-t-2xl"><img src="https://www.columbiasouthern.edu/hubfs/logo-sacscoc.png" alt="SACSCOC" class="max-h-full max-w-full object-contain"></div><div class="h-1" style="background-color:#002855"></div><div class="p-4 text-center"><h3 class="text-lg text-slate-900 mb-1 font-semibold">SACSCOC</h3><p class="text-sm text-[#207788] mb-2">Institutional Accreditor</p><p class="text-xs text-slate-600">Accredited by the Southern Association of Colleges and Schools Commission on Colleges</p></div></div></a></div><div class="ac-anim relative"><a href="https://www.columbiasouthern.edu/about-csu/media/press-releases/20210908-columbia-southern-university-receives-award-for-innovative-course-design/" target="_blank" rel="noopener noreferrer" class="block h-full"><div class="bg-white rounded-2xl h-full shadow-md transition-all duration-300 overflow-hidden"><div class="w-full h-40 flex items-center justify-center bg-white p-6 rounded-t-2xl"><img src="https://www.columbiasouthern.edu/hubfs/logo-bb.png" alt="Blackboard" class="max-h-full max-w-full object-contain"></div><div class="h-1" style="background-color:#002855"></div><div class="p-4 text-center"><h3 class="text-lg text-slate-900 mb-1 font-semibold">Blackboard</h3><p class="text-sm text-[#207788] mb-2">Exemplary Course</p><p class="text-xs text-slate-600">Recognized for excellence in course design</p></div></div></a></div><div class="ac-anim relative"><a href="https://acbsp.org/" target="_blank" rel="noopener noreferrer" class="block h-full"><div class="bg-white rounded-2xl h-full shadow-md transition-all duration-300 overflow-hidden"><div class="w-full h-40 flex items-center justify-center bg-white p-6 rounded-t-2xl"><img src="https://www.columbiasouthern.edu/hubfs/acbsp-accredited-badge-vertical.png" alt="ACBSP" class="max-h-full max-w-full object-contain"></div><div class="h-1" style="background-color:#002855"></div><div class="p-4 text-center"><h3 class="text-lg text-slate-900 mb-1 font-semibold">ACBSP</h3><p class="text-sm text-[#207788] mb-2">Programmatic Accreditor</p><p class="text-xs text-slate-600">Business programs accredited by the Accreditation Council for Business Schools and Programs</p></div></div></a></div><div class="ac-anim relative"><a href="https://www.onlineu.com/most-affordable-colleges/military-friendly" target="_blank" rel="noopener noreferrer" class="block h-full"><div class="bg-white rounded-2xl h-full shadow-md transition-all duration-300 overflow-hidden"><div class="w-full h-40 flex items-center justify-center bg-white p-6 rounded-t-2xl"><img src="https://www.columbiasouthern.edu/hubfs/Logos/2026-Most-Affordable-Online-Colleges-OnlineU.png" alt="OnlineU" class="max-h-full max-w-full object-contain"></div><div class="h-1" style="background-color:#002855"></div><div class="p-4 text-center"><h3 class="text-lg text-slate-900 mb-1 font-semibold">OnlineU</h3><p class="text-sm text-[#207788] mb-2">Most Affordable College</p><p class="text-xs text-slate-600">Recognized for affordable tuition</p></div></div></a></div><div class="ac-anim relative"><a href="https://www.qualitymatters.org/" target="_blank" rel="noopener noreferrer" class="block h-full"><div class="bg-white rounded-2xl h-full shadow-md transition-all duration-300 overflow-hidden"><div class="w-full h-40 flex items-center justify-center bg-white p-6 rounded-t-2xl"><img src="https://www.columbiasouthern.edu/hubfs/logo-qm.png" alt="Quality Matters" class="max-h-full max-w-full object-contain"></div><div class="h-1" style="background-color:#002855"></div><div class="p-4 text-center"><h3 class="text-lg text-slate-900 mb-1 font-semibold">Quality Matters</h3><p class="text-sm text-[#207788] mb-2">Course Standards</p><p class="text-xs text-slate-600">Quality Matters ensures high standards in online course design</p></div></div></a></div><div class="ac-anim relative"><a href="https://cnea.nln.org/" target="_blank" rel="noopener noreferrer" class="block h-full"><div class="bg-white rounded-2xl h-full shadow-md transition-all duration-300 overflow-hidden"><div class="w-full h-40 flex items-center justify-center bg-white p-6 rounded-t-2xl"><img src="https://www.columbiasouthern.edu/hubfs/Logos/logo-nln-cnea.png" alt="NLN CNEA" class="max-h-full max-w-full object-contain"></div><div class="h-1" style="background-color:#002855"></div><div class="p-4 text-center"><h3 class="text-lg text-slate-900 mb-1 font-semibold">NLN CNEA</h3><p class="text-sm text-[#207788] mb-2">Nursing Programs</p><p class="text-xs text-slate-600">Accredited by the National League for Nursing Commission for Nursing Education Accreditation</p></div></div></a></div></div><div class="ac-anim mt-16 text-center"><div class="inline-flex items-center gap-3 py-2 px-8"><svg width="24" height="24" viewbox="0 0 24 24" fill="none" stroke="#207788" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg><p class="text-slate-700 m-0">Trusted by 100,000+ graduates across all 50 states</p></div></div></div><style>
+        .ac-c06aa5n55c4f3R0 .ac-grid { display: grid; gap: 1.5rem; grid-template-columns: repeat(2, 1fr); }
+        @media (min-width: 768px) { .ac-c06aa5n55c4f3R0 .ac-grid { grid-template-columns: repeat(3, 1fr); } }
+        @media (min-width: 1024px) { .ac-c06aa5n55c4f3R0 .ac-grid { grid-template-columns: repeat(6, 1fr); gap: 1rem; } }
+        .ac-c06aa5n55c4f3R0 .ac-anim { opacity: 0; transform: translateY(20px); animation: acFade 0.6s ease-out forwards; }
+        .ac-c06aa5n55c4f3R0 .ac-anim:nth-child(2) { animation-delay: 0.1s; }
+        .ac-c06aa5n55c4f3R0 .ac-anim:nth-child(3) { animation-delay: 0.15s; }
+        .ac-c06aa5n55c4f3R0 .ac-anim:nth-child(4) { animation-delay: 0.2s; }
+        .ac-c06aa5n55c4f3R0 .ac-anim:nth-child(5) { animation-delay: 0.25s; }
+        .ac-c06aa5n55c4f3R0 .ac-anim:nth-child(6) { animation-delay: 0.3s; }
+        @keyframes acFade { to { opacity: 1; transform: translateY(0); } }
+      </style></section>
+    <script type="text/javascript">
+      window.__hsEnvConfig = {"hsDeployed":true,"hsEnv":"prod","hsJSRGates":["CMS:JSRenderer:GetServerSideProps","CMS:JSRenderer:EnvAllowlistRenderTime","CMS:JSRenderer:EnvAllowlist","CMS:JSRenderer:RemoveMockClientEntryPlugin","CMS:JSRenderer:StripNullBytes"],"hublet":"na1","portalID":23702077};
+      window.__hsServerPageUrl = "https:\u002F\u002Fwww.columbiasouthern.edu\u002Fadmissions\u002Ftransfer-credit\u002Ftransfer-credit-to-csu\u002Fstraighterline-inc";
+      window.__hsBasePath = "\u002Fadmissions\u002Ftransfer-credit\u002Ftransfer-credit-to-csu\u002Fstraighterline-inc";
+    </script>
+      </div>
+
+</div><!--end widget-span -->
+</div><!--end row-->
+</div><!--end row-wrapper -->
+
+</div><!--end widget-span -->
+</div>
+</div>
+</div>
+
+
+
+  <div id="hs_cos_wrapper_site_footer" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module" style="" data-hs-cos-general-type="widget" data-hs-cos-type="module"><section class="relative bg-[#002855] py-16 pb-[180px] overflow-hidden"><div class="absolute inset-x-0 top-0 h-[200px] bg-white" style="clip-path:polygon(0px 0px, 100% 0px, 50% 100%)"></div><div class="relative z-10 mx-auto max-w-5xl px-4 flex items-center justify-center"><img src="https://www.columbiasouthern.edu/hubfs/csu-emblem-1.png" alt="Columbia Southern University" class="h-16 w-16 mt-4"></div><div class="absolute bottom-[25px] left-[50%] translate-y-[-50%] text-white text-[17px] flex items-center gap-4" style="transform:translateX(-50%)"><span>© 2026 Columbia Southern University</span><span>|</span><span>21982 University Lane<!-- --> </span><span>|</span><span>Orange Beach, Alabama 36561<!-- --> </span><span>|</span><span><a href="/privacy">Privacy Policy</a></span></div></section>
+    <script type="text/javascript">
+      window.__hsEnvConfig = {"hsDeployed":true,"hsEnv":"prod","hsJSRGates":["CMS:JSRenderer:GetServerSideProps","CMS:JSRenderer:EnvAllowlistRenderTime","CMS:JSRenderer:EnvAllowlist","CMS:JSRenderer:RemoveMockClientEntryPlugin","CMS:JSRenderer:StripNullBytes"],"hublet":"na1","portalID":23702077};
+      window.__hsServerPageUrl = "https:\u002F\u002Fwww.columbiasouthern.edu\u002Fadmissions\u002Ftransfer-credit\u002Ftransfer-credit-to-csu\u002Fstraighterline-inc";
+      window.__hsBasePath = "\u002Fadmissions\u002Ftransfer-credit\u002Ftransfer-credit-to-csu\u002Fstraighterline-inc";
+    </script>
+      </div> 
+    </div>
+
+    
+<!-- HubSpot performance collection script -->
+<script defer src="/hs/hsstatic/content-cwv-embed/static-1.1293/embed.js"></script>
+
+<script>
+  document.addEventListener("click", function (e) {
+    const trigger = e.target.closest(".launch-chat");
+    if (!trigger) return;
+
+    e.preventDefault();
+
+    window.open(
+      "https://chat.columbiasouthern.edu/chatbeacon/CSU/4/?accountId=3&siteId=4&queueId=8&theme=blue&popout=true&multiq=41",
+      "chatWindow",
+      "width=435,height=655,resizable=0,scrollbars=no,menubar=no,status=no",
+    );
+  });
+</script>
+
+<script>
+var hsVars = hsVars || {}; hsVars['language'] = 'en';
+</script>
+
+<script src="/hs/hsstatic/cos-i18n/static-1.53/bundles/project.js"></script>
+
+    <!--[if lte IE 8]>
+    <script charset="utf-8" src="https://js.hsforms.net/forms/v2-legacy.js"></script>
+    <![endif]-->
+
+<script data-hs-allowed="true" src="/_hcms/forms/v2.js"></script>
+
+    <script data-hs-allowed="true">
+        var options = {
+            portalId: '23702077',
+            formId: 'dbdfa80d-4386-4a0c-8fd0-0bfebf91f7b7',
+            formInstanceId: '4205',
+            
+            pageId: 'hubdb-209199114657-207221136-209248716842',
+            
+            region: 'na1',
+            
+            
+            
+            
+            pageName: "StraighterLine, Inc.",
+            
+            
+            
+            
+            
+            
+            css: '',
+            target: '#hs_form_target_form_',
+            
+            
+            
+            
+            
+            
+            
+            contentType: "standard-page",
+            
+            
+            
+            formsBaseUrl: '/_hcms/forms/',
+            
+            
+            
+            formData: {
+                cssClass: 'hs-form stacked hs-custom-form'
+            }
+        };
+
+        options.getExtraMetaDataBeforeSubmit = function() {
+            var metadata = {};
+            
+
+            if (hbspt.targetedContentMetadata) {
+                var count = hbspt.targetedContentMetadata.length;
+                var targetedContentData = [];
+                for (var i = 0; i < count; i++) {
+                    var tc = hbspt.targetedContentMetadata[i];
+                     if ( tc.length !== 3) {
+                        continue;
+                     }
+                     targetedContentData.push({
+                        definitionId: tc[0],
+                        criterionId: tc[1],
+                        smartTypeId: tc[2]
+                     });
+                }
+                metadata["targetedContentMetadata"] = JSON.stringify(targetedContentData);
+            }
+
+            return metadata;
+        };
+
+        hbspt.forms.create(options);
+    </script>
+
+
+<!-- Start of HubSpot Analytics Code -->
+<script type="text/javascript">
+var _hsq = _hsq || [];
+_hsq.push(["setContentType", "standard-page"]);
+_hsq.push(["setCanonicalUrl", "https:\/\/www.columbiasouthern.edu\/admissions\/transfer-credit\/transfer-credit-to-csu\/straighterline-inc"]);
+_hsq.push(["setPageId", "hubdb-209199114657-207221136-209248716842"]);
+_hsq.push(["setContentMetadata", {
+    "contentPageId": "hubdb-209199114657-207221136-209248716842",
+    "legacyPageId": "hubdb-209199114657-207221136-209248716842",
+    "contentFolderId": null,
+    "contentGroupId": null,
+    "abTestId": null,
+    "languageVariantId": 209199114657,
+    "languageCode": "en",
+    
+    
+}]);
+</script>
+
+<script type="text/javascript" id="hs-script-loader" async defer src="/hs/scriptloader/23702077.js"></script>
+<!-- End of HubSpot Analytics Code -->
+
+
+<script type="text/javascript">
+var hsVars = {
+    render_id: "d5b7c02f-6bd6-43de-88c9-81ed3a144a04",
+    ticks: 1796616531745,
+    page_id: 209199114657,
+    dynamic_page_id: "hubdb-209199114657-207221136-209248716842",
+    content_group_id: 0,
+    portal_id: 23702077,
+    app_hs_base_url: "https://app.hubspot.com",
+    cp_hs_base_url: "https://cp.hubspot.com",
+    language: "en",
+    analytics_page_type: "standard-page",
+    scp_content_type: "",
+    
+    analytics_page_id: "hubdb-209199114657-207221136-209248716842",
+    category_id: 1,
+    folder_id: 0,
+    is_hubspot_user: false
+}
+</script>
+
+
+<script defer src="/hs/hsstatic/HubspotToolsMenu/static-1.640/js/index.js"></script>
+
+
+
+
+  
+</body></html>
