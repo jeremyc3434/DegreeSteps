@@ -333,6 +333,43 @@ test('the public degree-link lookup verifies only preloaded source plans and nev
  const unknown=await worker.fetch(new Request(origin+'/api/catalog/degree-link?'+new URLSearchParams({url:'https://unlisted.example.edu/degree/'})),{},{});assert.deepEqual(await unknown.json(),{matched:false});done();
 });
 
+test('the UMGC AI Applications preview and official degree link open the same reviewed track',async t=>{
+ const done=noNetwork(t);
+ const degreeUrl='https://www.umgc.edu/online-degrees/bachelors/artificial-intelligence-ai';
+ const pathwayId='umgc-bachelor-of-science-in-artificial-intelligence-ai-applications';
+ const previewPath='/degree-plans/'+pathwayId+'/';
+ const get=path=>worker.fetch(new Request(origin+path),{},{});
+ const lookup=url=>get('/api/catalog/degree-link?'+new URLSearchParams({url}));
+ const result=await lookup(degreeUrl+'?utm_source=test');
+ assert.equal(result.status,200);
+ const {matched,target,sourcePlan}=await result.json();
+ assert.equal(matched,true);
+ assert.equal(target.programName,'Bachelor of Science in Artificial Intelligence — AI Applications');
+ assert.equal(target.catalogYear,'2026-2027');
+ assert.equal(target.level,'bachelor');
+ assert.equal(target.modality,'online');
+ assert.equal(sourcePlan?.qualityReady,true);
+ assert.equal(sourcePlan.route.id,pathwayId);
+ assert.equal(sourcePlan.model.id,'curriculum-'+pathwayId);
+ assert.equal(sourcePlan.summary.totalCredits,120);
+ assert.equal(sourcePlan.summary.transferCredits+sourcePlan.summary.universityCredits,120);
+
+ const preview=await get(previewPath);
+ assert.equal(preview.status,200);
+ const html=await preview.text();
+ assert(html.includes('data-public-plan-id="'+pathwayId+'"'));
+ assert(html.includes('/portal.html?usePlan='+pathwayId));
+ assert.match(html,/Bachelor of Science in Artificial Intelligence — AI Applications/);
+ const library=await get('/degree-plans/');
+ assert((await library.text()).includes('href="'+previewPath+'"'));
+
+ for(const query of ['?catalog=2025-2026','?track=ai-developer']){
+  const other=await lookup(degreeUrl+query);
+  assert.equal((await other.json()).sourcePlan,undefined);
+ }
+ done();
+});
+
 test('the GCU directory parent keeps its campus identity and earned-credit draft outside ready publication',async t=>{
  const done=noNetwork(t),{call,sqlite}=fixture(t),url='https://www.gcu.edu/degree-programs/bachelor-science-business-administration';
  const response=await worker.fetch(new Request(origin+'/api/catalog/degree-link?'+new URLSearchParams({url:url+'?utm_source=test'})),{},{});assert.equal(response.status,200);const data=await response.json();

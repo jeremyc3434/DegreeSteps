@@ -56,8 +56,17 @@ const clean=value=>String(value).replace(/[\u00a0\u200b]/g,' ').replace(/\s+/g,'
 const credits=value=>{const n=Number(value);assert(Number.isFinite(n)&&n>0,'A WGU course needs positive competency units');return n;};
 
 /** The newest capture of each URL (by sidecar fetch time). */
-async function captureIndex(){
+async function captureIndex(captureFiles){
   const index=new Map();
+  if(captureFiles){
+    for(const capture of captureFiles){
+      assert(/^content\/source-captures\/(?:[a-z0-9-]+\/)*[a-f0-9]{16}\.txt$/.test(capture),'A scoped agreement build requires retained source captures');
+      const sidecar=JSON.parse(await readFile(resolve(root,capture.replace(/\.txt$/,'.json')),'utf8'));
+      assert(sidecar.url?.startsWith(API)&&sidecar.status===200&&!index.has(sidecar.url),'Scoped captures must be successful distinct official WGU API responses');
+      index.set(sidecar.url,{...sidecar,capture});
+    }
+    return index;
+  }
   for(const name of (await readdir(capturesDir)).filter(n=>n.endsWith('.json'))){
     const sidecar=JSON.parse(await readFile(join(capturesDir,name),'utf8'));
     if(!sidecar.url?.startsWith(API))continue;
@@ -107,11 +116,14 @@ export function recencyRules(notes,rows){
   return rules;
 }
 
-export async function buildPrograms({check=false,configs=PROGRAMS,review=REVIEW,seeds={},studyReview,captureReviews,identityOverrides={}}={}){
-  const index=await captureIndex();
+export async function buildPrograms({check=false,configs=PROGRAMS,review=REVIEW,seeds={},studyReview,captureReviews,captureFiles,identityOverrides={}}={}){
+  assert(!captureFiles||captureReviews,'Explicit captures must carry their reviewed content hashes');
+  const index=await captureIndex(captureFiles);
   const studyIdentityReview=await loadStudyExpansion();
   const studyAgreementReview=studyReview||JSON.parse(await readFile(resolve(root,'content/reuse/wgu-study-agreement-review-2026-11-25.json'),'utf8'));
-  assert.equal(studyAgreementReview.agreementId,4424);assert.equal(studyAgreementReview.provider,'Study.com');assert.equal(studyAgreementReview.checkedOn,'2026-11-25');
+  assert.equal(studyAgreementReview.agreementId,4424);assert.equal(studyAgreementReview.provider,'Study.com');
+  if(captureFiles&&studyReview)assert(/^\d{4}-\d{2}-\d{2}$/.test(studyReview.checkedOn)&&studyReview.checkedOn<=review.checkedOn,'A scoped Study.com review must be dated within the program review');
+  else assert.equal(studyAgreementReview.checkedOn,'2026-11-25');
   const providerDocs=new Map();
   for(const name of await readdir(resolve(root,'content/pathway-kits/providers'))){let doc=JSON.parse(await readFile(resolve(root,'content/pathway-kits/providers',name),'utf8'));if(doc.provider==='Study.com')doc=applyStudyExpansion(doc,studyIdentityReview);providerDocs.set(doc.provider,doc);}
   const identity=(provider,code)=>identityOverrides[provider]?.[code]||providerDocs.get(provider)?.courses.find(c=>c.code===code);
@@ -125,8 +137,13 @@ export async function buildPrograms({check=false,configs=PROGRAMS,review=REVIEW,
     const lower=config.code.toLowerCase(),prefix='wgu-'+lower,at=review.checkedOn.replace(/-/g,'');
     const ledgerCap=await captured(index,urls.ledger(config)),guideCap=await captured(index,urls.guidelines(config)),collegeCap=await captured(index,urls.college(config.college));
     if(captureReviews)for(const capture of [ledgerCap,guideCap,collegeCap])assert.equal(capture.sha256,captureReviews[capture.url],'New receiving evidence needs an explicit scoped review: '+capture.url);
-    const courses=ledgerCap.json[0].courses;
+    let courses=ledgerCap.json[0].courses;
     assert(courses.length&&courses.every(c=>c.programCode===config.code&&c.catalogTerm===config.catalog),config.code+': the ledger must be this exact program and catalog');
+    if(existing.reviewedCourseOrder){
+      const order=existing.reviewedCourseOrder,byCode=new Map(courses.map(course=>[course.courseCode,course]));
+      assert(Array.isArray(order)&&new Set(order).size===courses.length&&order.length===courses.length&&order.every(code=>byCode.has(code)),'The reviewed standard path must contain every exact current course once');
+      courses=order.map(code=>byCode.get(code));
+    }
     const record=collegeCap.json.find(p=>p.id===config.programId);
     assert(record&&record.pamsProgramCode===config.code&&record.inactiveProgram===0&&record.approvalStatus==='Approved'&&record.programName.includes(config.catalog.slice(4)+'-'+config.catalog.slice(0,4)),config.code+': the program record must be the active, approved catalog');
     const nontransferable=new Set(guideCap.json.filter(g=>JSON.parse(g.programs).includes(config.programId)&&g.transferArea==='Non-Transferable').map(g=>g.PAMS_bannerCode));
@@ -148,7 +165,14 @@ export async function buildPrograms({check=false,configs=PROGRAMS,review=REVIEW,
       assert.equal(proof.programId,config.programId);assert.equal(proof.programCode,config.code);assert.equal(proof.catalogTerm,config.catalog);
       const course=courses.find(row=>row.courseCode===proof.code);
       assert(course&&clean(course.courseName)===clean(proof.title),'A role review must name the exact current course');
-      assert(nontransferable.has(proof.code),'A required capstone must remain a university-only course');
+      if(proof.treatment==='complete-at-wgu-in-this-plan'){
+        assert(config.code==='BSAIE'&&config.programId===244&&config.catalog==='202607'&&proof.code==='E090','The university baseline exception is specific to the reviewed AI Engineering catalog');
+        const guide=guideCap.json.find(row=>row.PAMS_bannerCode===proof.code&&JSON.parse(row.programs).includes(config.programId));
+        assert(!nontransferable.has(proof.code)&&guide?.transferArea==='Additional Transfer'&&guide.id===proof.receivingRecordId&&guide.recordVersion===proof.receivingRecordVersion,'The current receiving guide must retain the reviewed equivalent-course listing');
+        src.guidelines.sha256=guideCap.sha256;
+      }else{
+        assert(proof.treatment===undefined&&nontransferable.has(proof.code),'A required capstone must remain a university-only course');
+      }
       assert(!reviewedCapstones.has(proof.code),'A declared capstone is counted once');
       const source=list(existing.supplementalSources).find(source=>source.id===proof.sourceId);
       assert(source?.kind==='university'&&new URL(source.url).hostname==='www.wgu.edu'&&source.capture,'A capstone role requires captured primary university evidence');
@@ -158,12 +182,19 @@ export async function buildPrograms({check=false,configs=PROGRAMS,review=REVIEW,
       assert(typeof proof.quote==='string'&&text.includes(proof.quote)&&proof.quote.includes(proof.code)&&plain(proof.quote).includes(clean(course.courseName))&&/\bcapstone course\b/i.test(proof.quote),'The university must explicitly designate the named course as a capstone');
       reviewedCapstones.set(proof.code,proof);
     }
-    const capstones=courses.filter(c=>(/capstone/i.test(c.courseName)||reviewedCapstones.has(c.courseCode))&&nontransferable.has(c.courseCode));
+    const capstones=courses.filter(c=>reviewedCapstones.has(c.courseCode)||(/capstone/i.test(c.courseName)&&nontransferable.has(c.courseCode)));
     for(const c of courses){
       const code=c.courseCode,title=clean(c.courseName),area=clean(c.areaOfStudy),cu=credits(c.competencyUnits),fixed=nontransferable.has(code),capstone=capstones.length===1&&capstones[0].courseCode===code;
       const req={id:`${lower}-${slug(title)}`,code,title,credits:cu,category:capstone?'capstone':area==='General Education'?'general':'core',sourceIds:[src.ledger.id,...(fixed?[src.guidelines.id]:[])],institutionalOnly:fixed,group:slug(area),curriculumAreaEvidence:{areaOfStudy:area,sourceIds:[src.ledger.id],programId:config.programId,catalogTerm:config.catalog,ledgerSha256:hash},quotes:[{sourceId:src.ledger.id,text:rawRecord(ledgerCap.text,`"courseCode":"${code}","courseName":`,'"areaOfStudy":')}]};
       if(fixed)req.quotes.push({sourceId:src.guidelines.id,text:rawRecord(guideCap.text,`"PAMS_bannerCode":"${code}","transferArea":"Non-Transferable"`)});
-      const designation=reviewedCapstones.get(code);if(designation){req.sourceIds.push(designation.sourceId);req.quotes.push({sourceId:designation.sourceId,text:designation.quote});}
+      const designation=reviewedCapstones.get(code);if(designation){
+        req.sourceIds.push(designation.sourceId);req.quotes.push({sourceId:designation.sourceId,text:designation.quote});
+        if(designation.treatment==='complete-at-wgu-in-this-plan'){
+          req.sourceIds.push(src.guidelines.id);
+          req.quotes.push({sourceId:src.guidelines.id,text:rawRecord(guideCap.text,`"PAMS_bannerCode":"${code}","transferArea":"Additional Transfer"`)});
+          req.notes='Take this capstone at WGU in this plan. Ask WGU to evaluate any prior equivalent course and confirm how it affects your residency requirement.';
+        }
+      }
       requirements.push(req);
     }
     assert.equal(new Set(requirements.map(r=>r.id)).size,requirements.length,config.code+': requirement ids must be unique');
@@ -188,11 +219,12 @@ export async function buildPrograms({check=false,configs=PROGRAMS,review=REVIEW,
       }
       const sid=`${prefix}-${info.slug}-${agreementId}-v${ag.recordVersion}`;
       agreementSources[provider]={id:sid,url:cap.url,title:`WGU approved ${provider} receiving map for ${config.code} ${config.catalog}`,kind:'university',roles:['receiving-map'],scope:{schoolName:SCHOOL,programName:existing.title,level:'bachelor',modality:'online',catalogYear:config.catalog},provider,checked:agreementChecked,evidenceType:'official-receiving-school-equivalency',programId:config.programId,catalogTerm:config.catalog,agreementId,agreementRecordVersion:ag.recordVersion,published:true,approvalStatus:'APPROVED',capture:cap.capture};
-      const cov={officialReceivingClaimsReviewed:0,approvedSourceCodes:new Set(),selectable:new Set(),selectableReceivingPlacements:0,held:new Set(),sourceIdentityConflictsHeld:[],multiSourceRequirementsHeld:[],agreementId,agreementRecordVersion:ag.recordVersion,sourceUrl:cap.url};
+      const cov={officialReceivingClaimsReviewed:0,approvedSourceCodes:new Set(),selectable:new Set(),selectableReceivingPlacements:0,held:new Set(),assessmentHeld:new Set(),sourceIdentityConflictsHeld:[],multiSourceRequirementsHeld:[],agreementId,agreementRecordVersion:ag.recordVersion,sourceUrl:cap.url};
       for(const pathway of ag.agreementPathways)for(const mapping of pathway.pathwayMappings){
         if(mapping.program.id!==config.programId)continue;
         const receiving=requirements.find(r=>r.code===pathway.pamsBannerCode);
         assert(receiving,`${config.code}: ${provider} maps ${pathway.pamsBannerCode}, which is not in the current ledger`);
+        assert(reviewedCapstones.get(receiving.code)?.treatment!=='complete-at-wgu-in-this-plan',`${config.code}: ${provider} now lists a capstone match; review its applicability before refreshing this route`);
         assert(!receiving.institutionalOnly,`${config.code}: ${pathway.pamsBannerCode} is nontransferable but has a partner map`);
         const expression=partnerExpression(info.prefix,mapping.partnerCourse);
         if(!expression.codes.length)continue;
@@ -203,6 +235,7 @@ export async function buildPrograms({check=false,configs=PROGRAMS,review=REVIEW,
           if(provider==='Study.com'&&!studyIdentityMatchesReceivingLabel(identity(provider,code),mapping.partnerCourse,code)||provider==='Sophia'&&!retainedSophiaMatchesReceivingLabel(identity(provider,code),mapping.partnerCourse,code)){
             cov.held.add(code);cov.sourceIdentityConflictsHeld.push({receivingCode:receiving.code,sourceCode:code,partnerCourse:clean(mapping.partnerCourse),independentProviderCourse:identity(provider,code).providerCourseCode||identity(provider,code).title,reason:'The university row names a different provider course than the independently verified identifier. No correction or equivalency is inferred.'});continue;
           }
+          if(existing.reviewedAssessmentCourses&&!list(existing.reviewedAssessmentCourses[provider]).includes(code)){cov.assessmentHeld.add(code);continue;}
           cov.selectable.add(code);cov.selectableReceivingPlacements++;
           const conditionIds=[exact,oneCourse,...recencyIds.filter(({rule})=>rule.appliesTo==='all-outside-courses'||rule.codes.includes(receiving.code)).map(({id})=>id)];
           const identityReview=identityOverrides[provider]?.[code];
@@ -210,12 +243,19 @@ export async function buildPrograms({check=false,configs=PROGRAMS,review=REVIEW,
           placed.push({id:`${info.slug}-${code.toLowerCase()}-to-${receiving.code.toLowerCase()}-${config.slug}`,provider,code,...(identityFields?{identity:identityFields}:{}),status:'published',credits:receiving.credits,creditSystem:'competency-unit',receivingCode:receiving.code,receivingTitle:receiving.title,sourceIds:[sid],evidence:'published',evidenceType:'official-receiving-school-equivalency',creditOrigin:'alternative',sourceType:'alternative',conditionSourceIds:[src.metadata.id],mappingChecked:agreementChecked,mappingReviewId:agreementReviewId,universityMapRecord:{programId:config.programId,catalogTerm:config.catalog,agreementId,agreementRecordVersion:ag.recordVersion,pathwayId:pathway.id,pathwayRecordVersion:pathway.recordVersion,mappingId:mapping.id,mappingRecordVersion:mapping.recordVersion},conditionIds,quotes:[{sourceId:sid,text:rawRecord(cap.text,`{"id":${mapping.id},"program":{"id":${config.programId},"pamsProgramCode":"${config.code}"},"partnerCourse":`,'"partnerCourse":')}],scope:{programs:[config.slug]},placements:{[config.slug]:{optionId:`${prefix}-${code.toLowerCase()}-${receiving.code.toLowerCase()}`}}});
         }
       }
-      coverage[provider]={officialReceivingClaimsReviewed:cov.officialReceivingClaimsReviewed,approvedSourceCodeCount:cov.approvedSourceCodes.size,independentlyVerifiedSelectableSourceCodes:[...cov.selectable].sort(),selectableReceivingPlacements:cov.selectableReceivingPlacements,unknownSourceIdentityCodesHeld:[...cov.held].filter(c=>!cov.selectable.has(c)).sort(),sourceIdentityConflictsHeld:cov.sourceIdentityConflictsHeld,multiSourceRequirementsHeld:cov.multiSourceRequirementsHeld,agreementId,agreementRecordVersion:ag.recordVersion,sourceUrl:cap.url};
+      coverage[provider]={officialReceivingClaimsReviewed:cov.officialReceivingClaimsReviewed,approvedSourceCodeCount:cov.approvedSourceCodes.size,independentlyVerifiedSelectableSourceCodes:[...cov.selectable].sort(),selectableReceivingPlacements:cov.selectableReceivingPlacements,unknownSourceIdentityCodesHeld:[...cov.held].filter(c=>!cov.selectable.has(c)).sort(),sourceIdentityConflictsHeld:cov.sourceIdentityConflictsHeld,multiSourceRequirementsHeld:cov.multiSourceRequirementsHeld,agreementId,agreementRecordVersion:ag.recordVersion,sourceUrl:cap.url,...(cov.assessmentHeld.size?{assessmentIdentityCodesHeld:[...cov.assessmentHeld].sort()}:{})};
     }
     // A provider course may be approved for several WGU courses; the program's single-award rule keeps one use.
     placed.sort((a,b)=>a.receivingCode.localeCompare(b.receivingCode)||a.provider.localeCompare(b.provider)||a.code.localeCompare(b.code));
     rows.push(...placed);
     const ceiling=total*0.75,capstone=capstones.length===1?requirements.find(r=>r.code===capstones[0].courseCode):null;
+    const capstoneReview=reviewedCapstones.get(capstone?.code);
+    const capstoneTreatment=capstoneReview?.treatment;
+    const capstoneEvidence=capstoneTreatment
+      ? `${capstone.code} ${capstone.title} is designated as a capstone in the current WGU catalog. This plan schedules it at WGU. The receiving guide lists a possible equivalent for individual review, and the four reviewed partner agreements do not name a matching course.`
+      : capstoneReview
+        ? `${capstone.code} ${capstone.title} is explicitly designated a capstone by its captured current university course description and is Non-Transferable in the exact program guidelines.`
+        : capstone && `${capstone.code} ${capstone.title} is the program's only course named as a capstone in the current ledger and is listed as Non-Transferable in the program's transfer guidelines.`;
     const sections=[];for(const r of requirements){const parent=r.category,area=r.curriculumAreaEvidence.areaOfStudy,id=`${prefix}-${parent}-${slug(area)}`;let s=sections.find(x=>x.id===id);if(!s)sections.push(s={id,parentId:parent,title:area,credits:0,requirementIds:[],sourceId:src.ledger.id});s.credits+=r.credits;s.requirementIds.push(r.id);}
     const usedAgreementIds=[...new Set(placed.map(r=>r.sourceIds[0]))];
     const mappingDate=Object.values(agreementSources).map(source=>source.checked).sort().at(-1)||review.checkedOn;
@@ -234,13 +274,14 @@ export async function buildPrograms({check=false,configs=PROGRAMS,review=REVIEW,
       policySourceIds:['wgu-undergraduate-institutional-catalog-202611',...(capstone?['wgu-undergraduate-residency-policy-23797-20260918']:[]),src.metadata.id,src.ledger.id],
       policyEvidence:{externalMaxCredits:{value:ceiling,fraction:0.75,basisCredits:total,creditSystem:'competency-unit',sourceIds:['wgu-undergraduate-institutional-catalog-202611'],note:'Overall university ceiling. Exact receiving-course approval and required WGU coursework may allow fewer outside CUs.'},alternativeMaxCredits:{value:ceiling,creditSystem:'competency-unit',sourceIds:['wgu-undergraduate-institutional-catalog-202611'],note:'Alternative credit shares the overall ceiling; this is not approval of any provider or outside course.'}},
       policyReview:[{field:'upperMinCredits',status:'resolved',resolution:'covered-by-complete-named-curriculum',sourceIds:['wgu-undergraduate-institutional-catalog-202611',src.ledger.id],sourcePages:{'wgu-undergraduate-institutional-catalog-202611':[65]},message:`The complete ${requirements.length}-course, ${total}-CU ${config.code} ${config.catalog} curriculum is enforced through its current named receiving requirements. A separate semester upper-level aggregate is not assumed; outside-course approvals and required institutional work remain separate checks.`}],
-      ...(capstone?{residencyPolicy:{type:'institution-fraction-with-capstone-exclusion',creditScope:'active-program',creditSystem:'competency-unit',fraction:0.25,capstoneRequirementIds:[capstone.id],capstoneCredits:capstone.credits,sourceIds:['wgu-undergraduate-residency-policy-23797-20260918',src.ledger.id,src.guidelines.id,...(reviewedCapstones.has(capstone.code)?[reviewedCapstones.get(capstone.code).sourceId]:[])],interpretationStatus:'verified-additional-capstone',calculatedMinimumInstitutionCUs:total*0.25+capstone.credits,primaryPolicySections:['IV.2','IV.3.a','IV.3.b.i'],conservativeSufficientCondition:{minimumNonCapstoneInstitutionCUs:total*0.25,basisCredits:total,derivation:'25% of active undergraduate degree CUs earned directly in that WGU program, in addition to required capstone CUs.'},capstoneEvidence:reviewedCapstones.has(capstone.code)?`${capstone.code} ${capstone.title} is explicitly designated a capstone by its captured current university course description and is Non-Transferable in the exact program guidelines.`:`${capstone.code} ${capstone.title} is the program's only course named as a capstone in the current ledger and is listed as Non-Transferable in the program's transfer guidelines.`,notes:['Only passed CUs earned within the active WGU program count toward this rule. Prior WGU or other outside credit is not automatically counted as active-program residency.']}}:{}),
+      ...(capstone?{residencyPolicy:{type:'institution-fraction-with-capstone-exclusion',creditScope:'active-program',creditSystem:'competency-unit',fraction:0.25,capstoneRequirementIds:[capstone.id],capstoneCredits:capstone.credits,sourceIds:['wgu-undergraduate-residency-policy-23797-20260918',src.ledger.id,src.guidelines.id,...(capstoneReview?[capstoneReview.sourceId]:[])],interpretationStatus:'verified-additional-capstone',calculatedMinimumInstitutionCUs:total*0.25+capstone.credits,primaryPolicySections:['IV.2','IV.3.a','IV.3.b.i'],conservativeSufficientCondition:{minimumNonCapstoneInstitutionCUs:total*0.25,basisCredits:total,derivation:'25% of active undergraduate degree CUs earned directly in that WGU program, in addition to required capstone CUs.'},capstoneEvidence,notes:['Only passed CUs earned within the active WGU program count toward this rule. Prior WGU or other outside credit is not automatically counted as active-program residency.'],...(capstoneTreatment?{capstoneTreatment}:{})}}:{}),
       policyCheckedOn:review.checkedOn,
       curriculumReview:{status:'current-complete-named-ledger',programId:config.programId,programCode:config.code,catalog:config.catalog,recordVersion:record.recordVersion,ledgerSha256:hash,sourceIds:[src.metadata.id,src.ledger.id],checkedOn:review.checkedOn,outsideEquivalenciesReviewed:true},
       curriculumSections:sections,
       transferRules:{courseSpecificRecencyYears:Object.fromEntries(requirements.filter(r=>r.transferRecencyYears).map(r=>[r.code,r.transferRecencyYears])),recencySourceIds:[src.metadata.id],publishedNotes:notes,...(recency.some(r=>r.appliesTo==='all-outside-courses')?{allOutsideCoursesRecencyYears:5}:{})},
       transferEvidenceReview:{id:summaryReviewId,checkedOn:programReviewDate,programId:config.programId,catalog:config.catalog,receivingClaimsReviewed:Object.values(coverage).reduce((n,c)=>n+c.officialReceivingClaimsReviewed,0),sourceIdentitiesReusedByExactProviderCode:placed.length,sourceIds:Object.values(agreementSources).map(s=>s.id),studentCreditsAwarded:0,scope:'exact-program-receiving-awards-with-independent-shared-provider-identities',providerCoverage:coverage,allPossibleSourcesGloballyReviewed:false}
     };
+    if(capstoneTreatment)modelFields.rulesNotes.push(capstoneEvidence);
     if(!capstone)modelFields.unresolved.push(`WGU's current ${config.code} ledger names no capstone course, so the institutional residency floor (25% of active-program CUs plus any required capstone) cannot be computed from published sources. Confirm the minimum WGU coursework for this program with WGU.`);
     const program={kind:'pathway-kit-program',version:1,slug:config.slug,modelId:existing.modelId,routeIds:existing.routeIds,title:existing.title,level:'bachelor',catalog:config.catalog,totalCredits:total,
       review:{status:'reviewed',reviewer:programReviewDate>review.checkedOn?'Codex (independent Study.com identity and receiving-map review)':review.reviewer,reviewedOn:programReviewDate},

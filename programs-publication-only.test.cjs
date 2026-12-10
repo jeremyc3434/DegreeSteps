@@ -9,11 +9,13 @@ const retained=require('./test-support/fixtures/bulk-factory/released-45-83eb4ad
 const growth=require('./test-support/fixtures/degree-expansion/dec06-reviewed-growth.json').programs;
 const sports=require('./test-support/fixtures/degree-expansion/dec07-sport-management.json').programs;
 const csuAssociates=require('./test-support/fixtures/degree-expansion/dec07-csu-associates.json').programs;
+const umgcAIApplications='umgc-bachelor-of-science-in-artificial-intelligence-ai-applications';
+const wguAIEngineering='wgu-bs-ai-engineering-reviewed';
 const expectedReviewedIds=[...retained.map(model=>model.modelId),...additions.map(model=>model.modelId),
  'curriculum-wgu-catalog-361f89603efa8208','curriculum-liberty-business-aa-online-univ104','curriculum-liberty-psychology-aa-online-univ104',
  'curriculum-liberty-criminal-justice-aa-online-univ104','curriculum-liberty-apologetics-aa-online-univ104',
  'curriculum-liberty-religion-aa-online-univ104','curriculum-liberty-accounting-aa-online-univ104',
- ...growth.map(model=>model.modelId),...sports.map(model=>model.modelId),...csuAssociates.map(model=>model.modelId)].sort();
+ ...growth.map(model=>model.modelId),...sports.map(model=>model.modelId),...csuAssociates.map(model=>model.modelId),'curriculum-'+umgcAIApplications,'curriculum-'+wguAIEngineering].sort();
 const publishedLibertyCount=expectedModels.filter(id=>registry.models.find(model=>model.id===id).school==='Liberty University').length;
 const source=fs.readFileSync('dist/programs.js','utf8'),html=fs.readFileSync('dist/programs.html','utf8'),original=JSON.stringify({version:3,selectedPathwayId:'umpi-catalog-22746d64f0509cd3',profile:{goal:'teacher',degreeLevel:'master',modality:'online'},learning:[{id:'private-quarter-course',credits:4,creditSystem:'quarter',status:'saved'}],sheet:{notes:{private:'Keep my note'}}});
 function fixture(search='',options={}){
@@ -62,6 +64,24 @@ test('the finder returns the reviewed sport management degrees for either spelli
   assert.deepEqual(finder.shown().sort(),sports.map(program=>program.pathwayId).sort());
   assert.equal(finder.writes.length,0);
  }
+});
+
+test('online AI bachelor searches find the reviewed UMGC AI Applications track under technology',async()=>{
+ for(const q of ['artificial intelligence','AI Applications']){
+  const filters=new URLSearchParams({q,school:'University of Maryland Global Campus',level:'bachelor',format:'online',subject:'technology'});
+  const finder=fixture('?'+filters);await finder.ready();
+  assert.deepEqual(finder.shown(),[umgcAIApplications]);
+  assert.match(finder.node('program-results').innerHTML,/Bachelor of Science in Artificial Intelligence — AI Applications/);
+  assert.equal(finder.writes.length,0);
+ }
+});
+
+test('the online technology finder exposes the reviewed WGU AI Engineering bachelor',async()=>{
+ const filters=new URLSearchParams({q:'AI Engineering',school:'Western Governors University',level:'bachelor',format:'online',subject:'technology'});
+ const finder=fixture('?'+filters);await finder.ready();
+ assert.deepEqual(finder.shown(),[wguAIEngineering]);
+ assert.match(finder.node('program-results').innerHTML,/AI Engineering/);
+ assert.equal(finder.writes.length,0);
 });
 
 test('the actual finder reports the complete published set and renders no held cards or duplicate models',async()=>{

@@ -1,0 +1,797 @@
+{
+  "kind": "pathway-kit-program",
+  "version": 1,
+  "slug": "bachelor-of-science-in-artificial-intelligence",
+  "modelId": "curriculum-apus-bachelor-of-science-in-artificial-intelligence",
+  "routeIds": [],
+  "title": "Bachelor of Science in Artificial Intelligence",
+  "level": "bachelor",
+  "catalog": "2026–2027",
+  "totalCredits": 120,
+  "creditSystem": "semester",
+  "format": "Online",
+  "modalities": [
+    "online"
+  ],
+  "review": {
+    "status": "draft",
+    "draftedOn": "2026-12-07"
+  },
+  "sources": [
+    {
+      "id": "apus-ai-degree-catalog-2026-27",
+      "title": "APU catalog · Bachelor of Science in Artificial Intelligence",
+      "url": "https://catalog.apus.edu/apu/academic-programs/bachelors/bachelor-of-science-in-artificial-intelligence/",
+      "checked": "2026-12-07",
+      "kind": "university",
+      "roles": [
+        "degree-catalog"
+      ],
+      "capture": "content/source-captures/apus-ai-2026-12-07/80306269ab7edc88.txt",
+      "sha256": "80306269ab7edc88c70baa7b86994cf6e5671ff2d8482ebacff0b9069c774c4b"
+    },
+    {
+      "id": "apus-ai-undergraduate-transfer-2026-12-07",
+      "title": "APU undergraduate transfer credit guidelines",
+      "url": "https://www.apu.apus.edu/transfer-credit/undergraduate/transfer-credit-guidelines/",
+      "checked": "2026-12-07",
+      "kind": "university",
+      "roles": [
+        "transfer-policy",
+        "residency"
+      ],
+      "capture": "content/source-captures/apus-ai-2026-12-07/28ec0126e87968e7.txt",
+      "sha256": "28ec0126e87968e7c099a1846a0eb58520845b48af2b82166ae0bbbd1b9d6065"
+    },
+    {
+      "id": "apus-ai-registration-prerequisites-2026-12-07",
+      "title": "APU student handbook · Prerequisite courses",
+      "url": "https://www.apu.apus.edu/student-handbook/financing-education/how-to-register-for-courses/prerequisite-courses/",
+      "checked": "2026-12-07",
+      "kind": "university",
+      "roles": [
+        "prerequisite"
+      ],
+      "capture": "content/source-captures/apus-ai-2026-12-07/dd0f939d39792f00.txt",
+      "sha256": "dd0f939d39792f00386d58424b224ba5e5d77331a9cca60bb08ad259b9e06d68"
+    },
+    {
+      "id": "apus-ai-course-dats200-2026-12-07",
+      "title": "APU DATS200 course and registration details",
+      "url": "https://www.apu.apus.edu/course-schedule/details/?c=DATS200",
+      "checked": "2026-12-07",
+      "kind": "university",
+      "roles": [
+        "university-course",
+        "prerequisite"
+      ],
+      "capture": "content/source-captures/apus-ai-2026-12-07/422c793d824ecd5a.txt",
+      "sha256": "422c793d824ecd5a84a93ddf03d423e198abc2c23be60c9112dee9ff77f95f54"
+    },
+    {
+      "id": "apus-ai-course-math302-2026-12-07",
+      "title": "APU MATH302 course and registration details",
+      "url": "https://www.apu.apus.edu/course-schedule/details/?c=MATH302",
+      "checked": "2026-12-07",
+      "kind": "university",
+      "roles": [
+        "university-course",
+        "prerequisite"
+      ],
+      "capture": "content/source-captures/apus-ai-2026-12-07/6ad8dee3e678cc08.txt",
+      "sha256": "6ad8dee3e678cc084b3168a5a8c07e20cd5c3b408a3322e626d1e739b1807463"
+    },
+    {
+      "id": "apus-ai-course-csci345-2026-12-07",
+      "title": "APU CSCI345 course and registration details",
+      "url": "https://www.apu.apus.edu/course-schedule/details/?c=CSCI345",
+      "checked": "2026-12-07",
+      "kind": "university",
+      "roles": [
+        "university-course",
+        "prerequisite"
+      ],
+      "capture": "content/source-captures/apus-ai-2026-12-07/fc4b60fd01914f2e.txt",
+      "sha256": "fc4b60fd01914f2e8dc5553df280219eb25ad4960c03106ca1438caa3186341f"
+    },
+    {
+      "id": "apus-ai-course-dats211-2026-12-07",
+      "title": "APU DATS211 course and registration details",
+      "url": "https://www.apu.apus.edu/course-schedule/details/?c=DATS211",
+      "checked": "2026-12-07",
+      "kind": "university",
+      "roles": [
+        "university-course",
+        "prerequisite"
+      ],
+      "capture": "content/source-captures/apus-ai-2026-12-07/829b3fa907d487c3.txt",
+      "sha256": "829b3fa907d487c3e9b0a6e7b8a03c27735a9b5bd1abebb069b4d1ff135c5c6b"
+    },
+    {
+      "id": "apus-ai-course-arin305-2026-12-07",
+      "title": "APU ARIN305 course and registration details",
+      "url": "https://www.apu.apus.edu/course-schedule/details/?c=ARIN305",
+      "checked": "2026-12-07",
+      "kind": "university",
+      "roles": [
+        "university-course",
+        "prerequisite"
+      ],
+      "capture": "content/source-captures/apus-ai-2026-12-07/c072bb63faa97048.txt",
+      "sha256": "c072bb63faa97048403a1ac94221461973838579fc8ab6ebe2c84ad3ce61f459"
+    },
+    {
+      "id": "apus-ai-course-arin499-2026-12-07",
+      "title": "APU ARIN499 course and registration details",
+      "url": "https://www.apu.apus.edu/course-schedule/details/?c=ARIN499",
+      "checked": "2026-12-07",
+      "kind": "university",
+      "roles": [
+        "university-course",
+        "prerequisite"
+      ],
+      "capture": "content/source-captures/apus-ai-2026-12-07/66d4405ccca4ddc4.txt",
+      "sha256": "66d4405ccca4ddc4564a058d313327b3b05b384cf4c608412e5e6ada6854af89"
+    },
+    {
+      "id": "apus-ai-course-csci140-2026-12-07",
+      "title": "APU CSCI140 course and registration details",
+      "url": "https://www.apu.apus.edu/course-schedule/details/?c=CSCI140",
+      "checked": "2026-12-07",
+      "kind": "university",
+      "roles": [
+        "university-course",
+        "prerequisite"
+      ],
+      "capture": "content/source-captures/apus-ai-2026-12-07/413be1b92b2fc2b2.txt",
+      "sha256": "413be1b92b2fc2b20b322163c23950ee76c985e9f64d7aceff41381803310edd"
+    },
+    {
+      "id": "apus-ai-course-csci240-2026-12-07",
+      "title": "APU CSCI240 course and registration details",
+      "url": "https://www.apu.apus.edu/course-schedule/details/?c=CSCI240",
+      "checked": "2026-12-07",
+      "kind": "university",
+      "roles": [
+        "university-course",
+        "prerequisite"
+      ],
+      "capture": "content/source-captures/apus-ai-2026-12-07/800abb99ce525419.txt",
+      "sha256": "800abb99ce52541959e21b0d0169db722def36486ff734eb31ebd0e0db117032"
+    },
+    {
+      "id": "apus-ai-course-dats201-2026-12-07",
+      "title": "APU DATS201 course and registration details",
+      "url": "https://www.apu.apus.edu/course-schedule/details/?c=DATS201",
+      "checked": "2026-12-07",
+      "kind": "university",
+      "roles": [
+        "university-course",
+        "prerequisite"
+      ],
+      "capture": "content/source-captures/apus-ai-2026-12-07/3dd318691b2f3044.txt",
+      "sha256": "3dd318691b2f3044b74321abb8b3958e63346d9ecf751e29442516559547f1a6"
+    }
+  ],
+  "quotes": [
+    {
+      "sourceId": "apus-ai-degree-catalog-2026-27",
+      "text": "General Education Requirements\n30\nMajor Required\n57\nFinal Program Requirement\n3\nElective Requirements\n30\nTotal Semester Hours\n120"
+    }
+  ],
+  "modelFields": {
+    "school": "American Public University",
+    "catalogYear": "2026-2027",
+    "catalogIdentity": {
+      "sourceId": "apus-ai-degree-catalog-2026-27"
+    },
+    "policyEvidence": {
+      "externalMaxCredits": {
+        "value": 90,
+        "creditSystem": "semester",
+        "sourceIds": [
+          "apus-ai-undergraduate-transfer-2026-12-07"
+        ],
+        "quotes": [
+          {
+            "sourceId": "apus-ai-undergraduate-transfer-2026-12-07",
+            "text": "Bachelor’s Degree\nUp to 90 transfer credits accepted."
+          }
+        ],
+        "basis": "Published total transfer ceiling for a 120-semester-credit bachelor’s."
+      },
+      "alternativeMaxCredits": {
+        "value": 60,
+        "creditSystem": "semester",
+        "sourceIds": [
+          "apus-ai-undergraduate-transfer-2026-12-07"
+        ],
+        "quotes": [
+          {
+            "sourceId": "apus-ai-undergraduate-transfer-2026-12-07",
+            "text": "Only 60 total transfer credits can be classified as non-traditional."
+          }
+        ],
+        "basis": "Published nontraditional credit ceiling within the overall transfer maximum."
+      },
+      "institutionMinCredits": {
+        "value": 30,
+        "creditSystem": "semester",
+        "sourceIds": [
+          "apus-ai-undergraduate-transfer-2026-12-07"
+        ],
+        "quotes": [
+          {
+            "sourceId": "apus-ai-undergraduate-transfer-2026-12-07",
+            "text": "Transfer limits are based on a 120-semester hour bachelor degree program.\nAt least 25% of the degree program must be completed as residential credit."
+          }
+        ],
+        "basis": "Twenty-five percent of 120 semester credits must be earned at APU."
+      }
+    }
+  },
+  "gaps": [
+    "A 51-semester-credit research basket leaves the three programming and data prerequisites that occupy nine open elective credits at APU. Additional exact receiving placements or prerequisite clearances need confirmation for this degree.",
+    "The available section schedule does not establish a complete enrollment sequence."
+  ],
+  "requirements": [
+    {
+      "id": "arts-humanities",
+      "code": "",
+      "title": "Arts and humanities",
+      "credits": 6,
+      "category": "general-education",
+      "institutionalOnly": false,
+      "sourceIds": [
+        "apus-ai-degree-catalog-2026-27"
+      ],
+      "quotes": [
+        {
+          "sourceId": "apus-ai-degree-catalog-2026-27",
+          "text": "Arts & Humanities (6 semester hours)"
+        }
+      ],
+      "slot": {
+        "kind": "gen-ed",
+        "label": "Arts and humanities"
+      }
+    },
+    {
+      "id": "civics-social-sciences",
+      "code": "",
+      "title": "Civics, political and social sciences",
+      "credits": 6,
+      "category": "general-education",
+      "institutionalOnly": false,
+      "sourceIds": [
+        "apus-ai-degree-catalog-2026-27"
+      ],
+      "quotes": [
+        {
+          "sourceId": "apus-ai-degree-catalog-2026-27",
+          "text": "Civics, Political & Social Sciences (6 semester hours)"
+        }
+      ],
+      "slot": {
+        "kind": "gen-ed",
+        "label": "Civics, political and social sciences"
+      }
+    },
+    {
+      "id": "comm120",
+      "code": "COMM120",
+      "title": "Information and Digital Literacy",
+      "credits": 3,
+      "category": "general-education",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "apus-ai-degree-catalog-2026-27"
+      ],
+      "quotes": [
+        {
+          "sourceId": "apus-ai-degree-catalog-2026-27",
+          "text": "COMM120\nInformation and Digital Literacy\n3"
+        }
+      ]
+    },
+    {
+      "id": "engl110",
+      "code": "ENGL110",
+      "title": "Making Writing Relevant",
+      "credits": 3,
+      "category": "general-education",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "apus-ai-degree-catalog-2026-27"
+      ],
+      "quotes": [
+        {
+          "sourceId": "apus-ai-degree-catalog-2026-27",
+          "text": "ENGL110\nMaking Writing Relevant\n3"
+        }
+      ]
+    },
+    {
+      "id": "communication-choice",
+      "code": "",
+      "title": "Communication course choice",
+      "credits": 3,
+      "category": "general-education",
+      "institutionalOnly": false,
+      "sourceIds": [
+        "apus-ai-degree-catalog-2026-27"
+      ],
+      "quotes": [
+        {
+          "sourceId": "apus-ai-degree-catalog-2026-27",
+          "text": "Communication: Writing, Oral, and Multimedia (9 semester hours)"
+        }
+      ],
+      "slot": {
+        "kind": "gen-ed",
+        "label": "Communication course choice"
+      }
+    },
+    {
+      "id": "history",
+      "code": "",
+      "title": "History",
+      "credits": 3,
+      "category": "general-education",
+      "institutionalOnly": false,
+      "sourceIds": [
+        "apus-ai-degree-catalog-2026-27"
+      ],
+      "quotes": [
+        {
+          "sourceId": "apus-ai-degree-catalog-2026-27",
+          "text": "History (3 semester hours)"
+        }
+      ],
+      "slot": {
+        "kind": "gen-ed",
+        "label": "History"
+      }
+    },
+    {
+      "id": "math-applied-reasoning",
+      "code": "",
+      "title": "Mathematics and applied reasoning",
+      "credits": 3,
+      "category": "general-education",
+      "institutionalOnly": false,
+      "sourceIds": [
+        "apus-ai-degree-catalog-2026-27",
+        "apus-ai-course-csci140-2026-12-07",
+        "apus-ai-course-math302-2026-12-07"
+      ],
+      "quotes": [
+        {
+          "sourceId": "apus-ai-degree-catalog-2026-27",
+          "text": "Mathematics and Applied Reasoning (3 semester hours)"
+        }
+      ],
+      "slot": {
+        "kind": "gen-ed",
+        "label": "Mathematics and applied reasoning"
+      }
+    },
+    {
+      "id": "natural-sciences",
+      "code": "",
+      "title": "Natural sciences",
+      "credits": 3,
+      "category": "general-education",
+      "institutionalOnly": false,
+      "sourceIds": [
+        "apus-ai-degree-catalog-2026-27"
+      ],
+      "quotes": [
+        {
+          "sourceId": "apus-ai-degree-catalog-2026-27",
+          "text": "Natural Sciences (3 semester hours)"
+        }
+      ],
+      "slot": {
+        "kind": "gen-ed",
+        "label": "Natural sciences"
+      }
+    },
+    {
+      "id": "arin100",
+      "code": "ARIN100",
+      "title": "Fundamentals of Artificial Intelligence",
+      "credits": 3,
+      "category": "major",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "apus-ai-degree-catalog-2026-27"
+      ],
+      "quotes": [
+        {
+          "sourceId": "apus-ai-degree-catalog-2026-27",
+          "text": "ARIN100\nFundamentals of Artificial Intelligence\n3"
+        }
+      ]
+    },
+    {
+      "id": "arin102",
+      "code": "ARIN102",
+      "title": "Prompt Engineering",
+      "credits": 3,
+      "category": "major",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "apus-ai-degree-catalog-2026-27"
+      ],
+      "quotes": [
+        {
+          "sourceId": "apus-ai-degree-catalog-2026-27",
+          "text": "ARIN102\nPrompt Engineering\n3"
+        }
+      ]
+    },
+    {
+      "id": "arin210",
+      "code": "ARIN210",
+      "title": "Machine Learning in Business",
+      "credits": 3,
+      "category": "major",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "apus-ai-degree-catalog-2026-27"
+      ],
+      "quotes": [
+        {
+          "sourceId": "apus-ai-degree-catalog-2026-27",
+          "text": "ARIN210\nMachine Learning in Business\n3"
+        }
+      ]
+    },
+    {
+      "id": "arin211",
+      "code": "ARIN211",
+      "title": "User Experience Design",
+      "credits": 3,
+      "category": "major",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "apus-ai-degree-catalog-2026-27"
+      ],
+      "quotes": [
+        {
+          "sourceId": "apus-ai-degree-catalog-2026-27",
+          "text": "ARIN211\nUser Experience Design\n3"
+        }
+      ]
+    },
+    {
+      "id": "dats200",
+      "code": "DATS200",
+      "title": "Functional Methods and Coding",
+      "credits": 3,
+      "category": "major",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "apus-ai-degree-catalog-2026-27",
+        "apus-ai-course-dats200-2026-12-07"
+      ],
+      "quotes": [
+        {
+          "sourceId": "apus-ai-degree-catalog-2026-27",
+          "text": "DATS200\nFunctional Methods and Coding\n3"
+        }
+      ]
+    },
+    {
+      "id": "dats281",
+      "code": "DATS281",
+      "title": "Introduction to Python I",
+      "credits": 3,
+      "category": "major",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "apus-ai-degree-catalog-2026-27"
+      ],
+      "quotes": [
+        {
+          "sourceId": "apus-ai-degree-catalog-2026-27",
+          "text": "DATS281\nIntroduction to Python I\n3"
+        }
+      ]
+    },
+    {
+      "id": "arin202",
+      "code": "ARIN202",
+      "title": "AI Software Foundations",
+      "credits": 3,
+      "category": "major",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "apus-ai-degree-catalog-2026-27"
+      ],
+      "quotes": [
+        {
+          "sourceId": "apus-ai-degree-catalog-2026-27",
+          "text": "ARIN202\nAI Software Foundations\n3"
+        }
+      ]
+    },
+    {
+      "id": "arin220",
+      "code": "ARIN220",
+      "title": "Artificial Intelligence and Software Development",
+      "credits": 3,
+      "category": "major",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "apus-ai-degree-catalog-2026-27"
+      ],
+      "quotes": [
+        {
+          "sourceId": "apus-ai-degree-catalog-2026-27",
+          "text": "ARIN220\nArtificial Intelligence and Software Development\n3"
+        }
+      ]
+    },
+    {
+      "id": "math302",
+      "code": "MATH302",
+      "title": "Statistics",
+      "credits": 3,
+      "category": "major",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "apus-ai-degree-catalog-2026-27",
+        "apus-ai-course-math302-2026-12-07"
+      ],
+      "quotes": [
+        {
+          "sourceId": "apus-ai-degree-catalog-2026-27",
+          "text": "MATH302\nStatistics\n3"
+        }
+      ]
+    },
+    {
+      "id": "csci345",
+      "code": "CSCI345",
+      "title": "Algorithms and Data Structures II",
+      "credits": 3,
+      "category": "major",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "apus-ai-degree-catalog-2026-27",
+        "apus-ai-course-csci345-2026-12-07"
+      ],
+      "quotes": [
+        {
+          "sourceId": "apus-ai-degree-catalog-2026-27",
+          "text": "CSCI345\nAlgorithms and Data Structures II\n3"
+        }
+      ]
+    },
+    {
+      "id": "csci360",
+      "code": "CSCI360",
+      "title": "Introduction to Database Systems",
+      "credits": 3,
+      "category": "major",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "apus-ai-degree-catalog-2026-27"
+      ],
+      "quotes": [
+        {
+          "sourceId": "apus-ai-degree-catalog-2026-27",
+          "text": "CSCI360\nIntroduction to Database Systems\n3"
+        }
+      ]
+    },
+    {
+      "id": "dats211",
+      "code": "DATS211",
+      "title": "Introduction to Data Science",
+      "credits": 3,
+      "category": "major",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "apus-ai-degree-catalog-2026-27",
+        "apus-ai-course-dats211-2026-12-07"
+      ],
+      "quotes": [
+        {
+          "sourceId": "apus-ai-degree-catalog-2026-27",
+          "text": "DATS211\nIntroduction to Data Science\n3"
+        }
+      ]
+    },
+    {
+      "id": "dats381",
+      "code": "DATS381",
+      "title": "Behind the Data, Our values and beliefs",
+      "credits": 3,
+      "category": "major",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "apus-ai-degree-catalog-2026-27"
+      ],
+      "quotes": [
+        {
+          "sourceId": "apus-ai-degree-catalog-2026-27",
+          "text": "DATS381\nBehind the Data, Our values and beliefs\n3"
+        }
+      ]
+    },
+    {
+      "id": "arin305",
+      "code": "ARIN305",
+      "title": "Artificial Intelligence Models & Data Resources",
+      "credits": 3,
+      "category": "major",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "apus-ai-degree-catalog-2026-27",
+        "apus-ai-course-arin305-2026-12-07"
+      ],
+      "quotes": [
+        {
+          "sourceId": "apus-ai-degree-catalog-2026-27",
+          "text": "ARIN305\nArtificial Intelligence Models & Data Resources\n3"
+        }
+      ]
+    },
+    {
+      "id": "arin350",
+      "code": "ARIN350",
+      "title": "Artificial Intelligence Applications",
+      "credits": 3,
+      "category": "major",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "apus-ai-degree-catalog-2026-27"
+      ],
+      "quotes": [
+        {
+          "sourceId": "apus-ai-degree-catalog-2026-27",
+          "text": "ARIN350\nArtificial Intelligence Applications\n3"
+        }
+      ]
+    },
+    {
+      "id": "csci381",
+      "code": "CSCI381",
+      "title": "Machine Learning",
+      "credits": 3,
+      "category": "major",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "apus-ai-degree-catalog-2026-27"
+      ],
+      "quotes": [
+        {
+          "sourceId": "apus-ai-degree-catalog-2026-27",
+          "text": "CSCI381\nMachine Learning\n3"
+        }
+      ]
+    },
+    {
+      "id": "arin360",
+      "code": "ARIN360",
+      "title": "Collaborative Tools",
+      "credits": 3,
+      "category": "major",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "apus-ai-degree-catalog-2026-27"
+      ],
+      "quotes": [
+        {
+          "sourceId": "apus-ai-degree-catalog-2026-27",
+          "text": "ARIN360\nCollaborative Tools\n3"
+        }
+      ]
+    },
+    {
+      "id": "arin450",
+      "code": "ARIN450",
+      "title": "Artificial Intelligence Advance Topics",
+      "credits": 3,
+      "category": "major",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "apus-ai-degree-catalog-2026-27"
+      ],
+      "quotes": [
+        {
+          "sourceId": "apus-ai-degree-catalog-2026-27",
+          "text": "ARIN450\nArtificial Intelligence Advance Topics\n3"
+        }
+      ]
+    },
+    {
+      "id": "arin410",
+      "code": "ARIN410",
+      "title": "Artificial Intelligence Impacts, Risks & Ethics",
+      "credits": 3,
+      "category": "major",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "apus-ai-degree-catalog-2026-27"
+      ],
+      "quotes": [
+        {
+          "sourceId": "apus-ai-degree-catalog-2026-27",
+          "text": "ARIN410\nArtificial Intelligence Impacts, Risks & Ethics\n3"
+        }
+      ]
+    },
+    {
+      "id": "open-electives",
+      "code": "",
+      "title": "Open electives",
+      "credits": 30,
+      "category": "electives",
+      "institutionalOnly": false,
+      "sourceIds": [
+        "apus-ai-degree-catalog-2026-27",
+        "apus-ai-registration-prerequisites-2026-12-07",
+        "apus-ai-course-csci140-2026-12-07",
+        "apus-ai-course-csci240-2026-12-07",
+        "apus-ai-course-csci345-2026-12-07",
+        "apus-ai-course-dats200-2026-12-07",
+        "apus-ai-course-dats201-2026-12-07",
+        "apus-ai-course-dats211-2026-12-07"
+      ],
+      "quotes": [
+        {
+          "sourceId": "apus-ai-degree-catalog-2026-27",
+          "text": "Elective Requirements (30 semester hours)"
+        }
+      ],
+      "slot": {
+        "kind": "free-elective",
+        "label": "Open electives"
+      }
+    },
+    {
+      "id": "arin499",
+      "code": "ARIN499",
+      "title": "Artificial Intelligence Capstone",
+      "credits": 3,
+      "category": "capstone",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "apus-ai-degree-catalog-2026-27",
+        "apus-ai-course-arin499-2026-12-07"
+      ],
+      "quotes": [
+        {
+          "sourceId": "apus-ai-degree-catalog-2026-27",
+          "text": "ARIN499\nArtificial Intelligence Capstone\n3"
+        }
+      ]
+    }
+  ]
+}

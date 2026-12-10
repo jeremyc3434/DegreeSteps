@@ -5,6 +5,7 @@ import {resolve} from 'node:path';
 import {loadKit,root} from './pathway-factory/lib.mjs';
 import {compileKit} from './pathway-factory/compile.mjs';
 import {verifyKit} from './pathway-factory/verify.mjs';
+import publicationIndex from '../dist/data/publication-index.json' with {type:'json'};
 import Planner from '../dist/planner.js';
 import Guide from '../dist/guide-engine.js';
 import {assessPathwayQuality} from './pathway-quality.mjs';
@@ -47,7 +48,7 @@ test('current captures, source quantities and exact receiving scope fail closed 
 });
 
 test('the real kit compiles reviewed choices without dropping original requirements or options',async()=>{
- const applied=apply(kit,result),report=await verifyKit(applied,{asOf:'2026-12-06'});assert.deepEqual(report.errors,[]);
+ const applied=apply(kit,result),report=await verifyKit(applied,{asOf:publicationIndex.asOf});assert.deepEqual(report.errors,[]);
  const before=compileKit(kit).doc.models,after=compileKit(applied).doc.models;
  for(const context of contexts){
   const old=before.find(model=>model.id===context.modelId),model=after.find(model=>model.id===context.modelId),row=model.requirements.find(row=>row.id===context.requirementId),added=row.options.find(option=>option.code===context.sourceCode&&option.universityMapRecord?.mappingId===context.mappingId);

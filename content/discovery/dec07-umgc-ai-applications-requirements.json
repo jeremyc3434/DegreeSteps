@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "sources": [
+    {
+      "id": "umgc-ai-applications-program-20261207",
+      "kind": "university",
+      "title": "UMGC Artificial Intelligence B.S. program and tracks",
+      "url": "https://www.umgc.edu/online-degrees/bachelors/artificial-intelligence-ai",
+      "checkedOn": "2026-12-07",
+      "quote": "You must complete an entire seven-course (21-credit) track in either AI Applications or AI Developer.",
+      "capture": "content/source-captures/umgc-ai-applications-2026-12-07/cda5fe30ad3b61aa.txt",
+      "sha256": "cda5fe30ad3b61aa5742df9066c222bbc96affbf2bfac88b40e9ac3d2151b62a"
+    },
+    {
+      "id": "umgc-ai-applications-sequence-20261207",
+      "kind": "university",
+      "title": "UMGC Artificial Intelligence B.S. recommended course sequence",
+      "url": "https://www.umgc.edu/online-degrees/bachelors/artificial-intelligence-ai/sequence",
+      "checkedOn": "2026-12-07",
+      "quote": "1 Program and Career Exploration in Technology (3 Credits, PACE 111T) General education/research and computing literacy",
+      "capture": "content/source-captures/umgc-ai-applications-2026-12-07/72bbfc2b30482b2d.txt",
+      "sha256": "72bbfc2b30482b2d7713581306351ae5437f6280294f025c80227b6326481754"
+    },
+    {
+      "id": "umgc-ai-applications-bachelors-requirements-20261207",
+      "kind": "university",
+      "title": "UMGC undergraduate degree requirements",
+      "url": "https://www.umgc.edu/online-degrees/bachelors/requirements",
+      "checkedOn": "2026-12-07",
+      "quote": "including PACE 111 as your first course at UMGC. If you have 60 or more credits, you may be eligible",
+      "capture": "content/source-captures/umgc-ai-applications-2026-12-07/91f22220628bfb47.txt",
+      "sha256": "91f22220628bfb47f4b93420a6123e1b82573ef0a17d27e03a05df9dc87aa3d3"
+    },
+    {
+      "id": "umgc-ai-applications-capstone-catalog-20261207",
+      "kind": "university",
+      "title": "UMGC 2026–2027 catalog, ARIN 495 capstone course description",
+      "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=34-36,42-44,198-199&columns=2",
+      "checkedOn": "2026-12-07",
+      "quote": "ARIN 495 Artificial Intelligence Capstone (3)\nPrerequisites: 33 credits of major coursework.",
+      "capture": "content/source-captures/umgc-ai-applications-2026-12-07/5b922617498adda8.txt",
+      "sha256": "5b922617498adda80b19a3518fcc95eb83af7a3b5fb885226993d88a2d9c8e74"
+    },
+    {
+      "id": "umgc-ai-applications-capstone-spring-20261207",
+      "kind": "university",
+      "title": "UMGC published Spring 2027 online ARIN 495 section",
+      "url": "https://www.umgc.edu/bin/umgc/scheduleClasses?filter=%28%28semesterName+eq+%272027+Spring%27%29+and+%28course+eq+%27ARIN495%27%29+and+%28classFormatName+eq+%27Online+via+the+Web%27%29+and+%28campusName+eq+%27UMGC+Adelphi%27%29+and+%28statusName+ne+%27Cancelled+Section%27%29%29",
+      "checkedOn": "2026-12-07",
+      "quote": "Prerequisites: 36 credits of major coursework.",
+      "capture": "content/source-captures/umgc-ai-discovery-2026-12-07/62da66b3bb9fcf64.txt",
+      "sha256": "62da66b3bb9fcf64732d1a8f9ac2c91e9a92f18969ea169523a0c63535cc467a"
+    },
+    {
+      "id": "umgc-ai-applications-transfer-evaluation-20261207",
+      "kind": "university",
+      "title": "UMGC undergraduate transfer credit evaluation policy 210.18",
+      "url": "https://www.umgc.edu/administration/policies-and-reporting/policies/academic-affairs/undergraduate-transfer-credit-evaluation-and-appeal-process",
+      "checkedOn": "2026-12-07",
+      "quote": "have successfully completed at least 6 semester hours of credit with UMGC, and have earned a minimum 2.00 GPA",
+      "capture": "content/source-captures/umgc-ai-applications-2026-12-07/6c718ea1d58d769b.txt",
+      "sha256": "6c718ea1d58d769bd6777a697b69ff07c8fced616b2c01dc501e397034ac4200"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "umgc-ai-applications-program-requirements-20261207",
+      "modelIds": [
+        "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications"
+      ],
+      "catalogYear": "2026-2027",
+      "modality": "online",
+      "programBindings": [
+        {
+          "modelId": "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications",
+          "degreeUrl": "https://www.umgc.edu/online-degrees/bachelors/artificial-intelligence-ai"
+        }
+      ],
+      "facts": [
+        {
+          "id": "umgc-ai-applications-track",
+          "kind": "attendance",
+          "scope": "program",
+          "type": "track-selection",
+          "label": "AI Applications track",
+          "detail": "This plan follows the full seven-course, 21-credit AI Applications track. UMGC offers AI Developer as a separate track and requires students to complete a single track in full.",
+          "sourceIds": [
+            "umgc-ai-applications-program-20261207"
+          ]
+        },
+        {
+          "id": "umgc-ai-applications-pace-first",
+          "kind": "attendance",
+          "scope": "course",
+          "type": "early-course-sequence",
+          "label": "Take career exploration first",
+          "detail": "Start at UMGC with PACE 111T. If you enter with at least 60 credits, ask UMGC whether you qualify to take the three-credit PACE 100 transfer orientation in its place.",
+          "courseCodes": [
+            "PACE 111T"
+          ],
+          "sourceIds": [
+            "umgc-ai-applications-bachelors-requirements-20261207",
+            "umgc-ai-applications-sequence-20261207"
+          ]
+        },
+        {
+          "id": "umgc-ai-applications-capstone-order",
+          "kind": "attendance",
+          "scope": "course",
+          "type": "capstone-course-sequence",
+          "label": "Schedule the capstone after Advanced Topics",
+          "detail": "Plan to finish ARIN 475 before ARIN 495 and allow time for your 36th major credit to post. The Spring 2027 section lists 36 major credits, while the 2026–27 catalog course description lists 33. Check the prerequisite on your section before registering.",
+          "courseCodes": [
+            "ARIN 475",
+            "ARIN 495"
+          ],
+          "prominent": true,
+          "sourceIds": [
+            "umgc-ai-applications-capstone-spring-20261207",
+            "umgc-ai-applications-capstone-catalog-20261207",
+            "umgc-ai-applications-sequence-20261207"
+          ]
+        },
+        {
+          "id": "umgc-ai-applications-transfer-evaluation",
+          "kind": "attendance",
+          "scope": "program",
+          "type": "transfer-credit-evaluation",
+          "label": "Check transfer credit before choosing courses",
+          "detail": "Ask UMGC advising which outside courses apply before you pay for them. UMGC generally requires six completed UMGC credits and a 2.00 UMGC GPA for the official evaluation. Some Maryland public community college students qualify for an exception. PACE 111T and DATA 200 are two three-credit UMGC courses in this plan that can meet the six-credit requirement.",
+          "prominent": true,
+          "sourceIds": [
+            "umgc-ai-applications-transfer-evaluation-20261207"
+          ]
+        }
+      ]
+    }
+  ]
+}

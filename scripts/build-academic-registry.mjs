@@ -222,6 +222,8 @@ const bytes=value=>Buffer.byteLength(value,'utf8');
  * bibliographic metadata live in content-addressed, bounded evidence shards. */
 export function buildAcademicRegistryArtifacts(registry){
  validateAcademicRegistry(registry);
+ const institutionOf=new Map(registry.programs.map(program=>[program.id,program.institutionId]));
+ const groupOf=item=>{const owners=unique(list(item.programIds).map(id=>institutionOf.get(id)).filter(Boolean));return owners.length===1?owners[0]:'shared';};
  const shards=new Map(),paths=new Map();
  let chunk={schemaVersion:1,facts:[],sources:[],requirements:[],sourceReferences:[],findings:[]};
  let size=bytes(canonicalJSON(chunk)+'\n');
@@ -234,9 +236,9 @@ export function buildAcademicRegistryArtifacts(registry){
  };
  for(const name of ['facts','sources','requirements','sourceReferences','findings']){
   flush();
-  // Keep a program's evidence together. Sorting only by hashed fact ID scatters
-  // one degree across the whole library and defeats lazy bounded loading.
-  const group=value=>name==='facts'?(value.programIds.length===1?value.programIds[0]:'shared'):'all';
+  // Keep a degree's facts and a school's sources together. Sorting sources by
+  // hash alone scatters a program detail request across unrelated evidence.
+  const group=name==='facts'?value=>value.programIds.length===1?value.programIds[0]:'shared':name==='sources'?groupOf:()=>'all';
   const values=[...registry[name]].sort((a,b)=>group(a).localeCompare(group(b),'en')||a.id.localeCompare(b.id,'en'));let previous=null;
   for(const value of values){
    const current=group(value);if(previous!==null&&current!==previous)flush();previous=current;
@@ -270,7 +272,6 @@ export function buildAcademicRegistryArtifacts(registry){
  index.dependencies=[];
  // Fact and finding summaries are the bulk of the index and grow with every degree. They live in per-school
  // registry shards (a fact or finding whose programs span schools goes to the shared shard), loaded on demand.
- const institutionOf=new Map(registry.programs.map(program=>[program.id,program.institutionId])),groupOf=item=>{const owners=unique(list(item.programIds).map(id=>institutionOf.get(id)).filter(Boolean));return owners.length===1?owners[0]:'shared';};
  const grouped=new Map();
  for(const name of ['facts','findings'])for(const item of index[name]){const group=groupOf(item);if(!grouped.has(group))grouped.set(group,{facts:[],findings:[]});grouped.get(group)[name].push(item);}
  const registryShards=new Map();index.registryShards=[];index.factShards={};index.findingShards={};

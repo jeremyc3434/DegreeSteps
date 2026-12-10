@@ -1,0 +1,417 @@
+{
+  "kind": "reviewed-plan-starter-projection",
+  "version": 1,
+  "id": "seed-apus-artificial-intelligence-bs-online",
+  "review": {
+    "status": "reviewed",
+    "checkedOn": "2026-12-07",
+    "by": "DegreeSteps source review"
+  },
+  "program": {
+    "path": "content/pathway-kits/apus/programs/bachelor-of-science-in-artificial-intelligence.json",
+    "sha256": "0e4817689d0e0c302b8fda647cb6c537bbe7b671fe1a465eb039ef25018e9f71"
+  },
+  "school": {
+    "path": "content/pathway-kits/apus/school.json",
+    "sha256": "5a952bee9b1613e481480aa47abc535e85e1aa6a6160313775a40e2237ac3892"
+  },
+  "modality": "online",
+  "sourceId": "apus-ai-degree-catalog-2026-27",
+  "sources": [
+    {
+      "id": "apus-ai-degree-catalog-2026-27",
+      "url": "https://catalog.apus.edu/apu/academic-programs/bachelors/bachelor-of-science-in-artificial-intelligence/",
+      "capture": "content/source-captures/apus-ai-2026-12-07/80306269ab7edc88.txt",
+      "sha256": "80306269ab7edc88c70baa7b86994cf6e5671ff2d8482ebacff0b9069c774c4b",
+      "checkedOn": "2026-12-07"
+    },
+    {
+      "id": "apus-ai-undergraduate-transfer-2026-12-07",
+      "url": "https://www.apu.apus.edu/transfer-credit/undergraduate/transfer-credit-guidelines/",
+      "capture": "content/source-captures/apus-ai-2026-12-07/28ec0126e87968e7.txt",
+      "sha256": "28ec0126e87968e7c099a1846a0eb58520845b48af2b82166ae0bbbd1b9d6065",
+      "checkedOn": "2026-12-07"
+    },
+    {
+      "id": "apus-ai-registration-prerequisites-2026-12-07",
+      "url": "https://www.apu.apus.edu/student-handbook/financing-education/how-to-register-for-courses/prerequisite-courses/",
+      "capture": "content/source-captures/apus-ai-2026-12-07/dd0f939d39792f00.txt",
+      "sha256": "dd0f939d39792f00386d58424b224ba5e5d77331a9cca60bb08ad259b9e06d68",
+      "checkedOn": "2026-12-07"
+    },
+    {
+      "id": "apus-ai-course-dats200-2026-12-07",
+      "url": "https://www.apu.apus.edu/course-schedule/details/?c=DATS200",
+      "capture": "content/source-captures/apus-ai-2026-12-07/422c793d824ecd5a.txt",
+      "sha256": "422c793d824ecd5a84a93ddf03d423e198abc2c23be60c9112dee9ff77f95f54",
+      "checkedOn": "2026-12-07"
+    },
+    {
+      "id": "apus-ai-course-math302-2026-12-07",
+      "url": "https://www.apu.apus.edu/course-schedule/details/?c=MATH302",
+      "capture": "content/source-captures/apus-ai-2026-12-07/6ad8dee3e678cc08.txt",
+      "sha256": "6ad8dee3e678cc084b3168a5a8c07e20cd5c3b408a3322e626d1e739b1807463",
+      "checkedOn": "2026-12-07"
+    },
+    {
+      "id": "apus-ai-course-csci345-2026-12-07",
+      "url": "https://www.apu.apus.edu/course-schedule/details/?c=CSCI345",
+      "capture": "content/source-captures/apus-ai-2026-12-07/fc4b60fd01914f2e.txt",
+      "sha256": "fc4b60fd01914f2e8dc5553df280219eb25ad4960c03106ca1438caa3186341f",
+      "checkedOn": "2026-12-07"
+    },
+    {
+      "id": "apus-ai-course-dats211-2026-12-07",
+      "url": "https://www.apu.apus.edu/course-schedule/details/?c=DATS211",
+      "capture": "content/source-captures/apus-ai-2026-12-07/829b3fa907d487c3.txt",
+      "sha256": "829b3fa907d487c3e9b0a6e7b8a03c27735a9b5bd1abebb069b4d1ff135c5c6b",
+      "checkedOn": "2026-12-07"
+    },
+    {
+      "id": "apus-ai-course-arin305-2026-12-07",
+      "url": "https://www.apu.apus.edu/course-schedule/details/?c=ARIN305",
+      "capture": "content/source-captures/apus-ai-2026-12-07/c072bb63faa97048.txt",
+      "sha256": "c072bb63faa97048403a1ac94221461973838579fc8ab6ebe2c84ad3ce61f459",
+      "checkedOn": "2026-12-07"
+    },
+    {
+      "id": "apus-ai-course-arin499-2026-12-07",
+      "url": "https://www.apu.apus.edu/course-schedule/details/?c=ARIN499",
+      "capture": "content/source-captures/apus-ai-2026-12-07/66d4405ccca4ddc4.txt",
+      "sha256": "66d4405ccca4ddc4564a058d313327b3b05b384cf4c608412e5e6ada6854af89",
+      "checkedOn": "2026-12-07"
+    },
+    {
+      "id": "apus-ai-course-csci140-2026-12-07",
+      "url": "https://www.apu.apus.edu/course-schedule/details/?c=CSCI140",
+      "capture": "content/source-captures/apus-ai-2026-12-07/413be1b92b2fc2b2.txt",
+      "sha256": "413be1b92b2fc2b20b322163c23950ee76c985e9f64d7aceff41381803310edd",
+      "checkedOn": "2026-12-07"
+    },
+    {
+      "id": "apus-ai-course-csci240-2026-12-07",
+      "url": "https://www.apu.apus.edu/course-schedule/details/?c=CSCI240",
+      "capture": "content/source-captures/apus-ai-2026-12-07/800abb99ce525419.txt",
+      "sha256": "800abb99ce52541959e21b0d0169db722def36486ff734eb31ebd0e0db117032",
+      "checkedOn": "2026-12-07"
+    },
+    {
+      "id": "apus-ai-course-dats201-2026-12-07",
+      "url": "https://www.apu.apus.edu/course-schedule/details/?c=DATS201",
+      "capture": "content/source-captures/apus-ai-2026-12-07/3dd318691b2f3044.txt",
+      "sha256": "3dd318691b2f3044b74321abb8b3958e63346d9ecf751e29442516559547f1a6",
+      "checkedOn": "2026-12-07"
+    }
+  ],
+  "details": "Use this 120-credit outline to plan APU’s online AI bachelor’s. It covers 30 credits of general education, 57 in the AI major, 30 open electives, and the 3-credit capstone. Leave room in your electives for prerequisites and ask APU to confirm how any transfer credit applies before registering. Check course dates in sequence as later sections are posted.",
+  "requirements": [
+    {
+      "id": "arts-humanities",
+      "kind": "choice-block",
+      "sourceRequirementIds": [
+        "arts-humanities"
+      ],
+      "sourceId": "apus-ai-degree-catalog-2026-27",
+      "title": "Arts and humanities",
+      "section": "General education",
+      "details": "Select two courses from APU’s catalog list. Literature courses require ENGL 101 or ENGL 110 first."
+    },
+    {
+      "id": "civics-social-sciences",
+      "kind": "choice-block",
+      "sourceRequirementIds": [
+        "civics-social-sciences"
+      ],
+      "sourceId": "apus-ai-degree-catalog-2026-27",
+      "title": "Civics, political and social sciences",
+      "section": "General education",
+      "details": "Select two courses from APU’s catalog list."
+    },
+    {
+      "id": "comm120",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "comm120"
+      ],
+      "sourceId": "apus-ai-degree-catalog-2026-27",
+      "title": "Information and Digital Literacy",
+      "section": "General education"
+    },
+    {
+      "id": "engl110",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "engl110"
+      ],
+      "sourceId": "apus-ai-degree-catalog-2026-27",
+      "title": "Making Writing Relevant",
+      "section": "General education"
+    },
+    {
+      "id": "communication-choice",
+      "kind": "choice-block",
+      "sourceRequirementIds": [
+        "communication-choice"
+      ],
+      "sourceId": "apus-ai-degree-catalog-2026-27",
+      "title": "Communication course choice",
+      "section": "General education",
+      "details": "Select one approved communication course in addition to COMM 120 and ENGL 110."
+    },
+    {
+      "id": "history",
+      "kind": "choice-block",
+      "sourceRequirementIds": [
+        "history"
+      ],
+      "sourceId": "apus-ai-degree-catalog-2026-27",
+      "title": "History",
+      "section": "General education",
+      "details": "Select one history course from APU’s catalog list."
+    },
+    {
+      "id": "math-applied-reasoning",
+      "kind": "choice-block",
+      "sourceRequirementIds": [
+        "math-applied-reasoning"
+      ],
+      "sourceId": "apus-ai-degree-catalog-2026-27",
+      "title": "Mathematics and applied reasoning",
+      "section": "General education",
+      "details": "Select one listed course. Check the math prerequisites for CSCI 140 and MATH 302 before choosing."
+    },
+    {
+      "id": "natural-sciences",
+      "kind": "choice-block",
+      "sourceRequirementIds": [
+        "natural-sciences"
+      ],
+      "sourceId": "apus-ai-degree-catalog-2026-27",
+      "title": "Natural sciences",
+      "section": "General education",
+      "details": "Select one natural science course from APU’s catalog list."
+    },
+    {
+      "id": "arin100",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "arin100"
+      ],
+      "sourceId": "apus-ai-degree-catalog-2026-27",
+      "title": "Fundamentals of Artificial Intelligence",
+      "section": "AI major"
+    },
+    {
+      "id": "arin102",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "arin102"
+      ],
+      "sourceId": "apus-ai-degree-catalog-2026-27",
+      "title": "Prompt Engineering",
+      "section": "AI major"
+    },
+    {
+      "id": "arin210",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "arin210"
+      ],
+      "sourceId": "apus-ai-degree-catalog-2026-27",
+      "title": "Machine Learning in Business",
+      "section": "AI major"
+    },
+    {
+      "id": "arin211",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "arin211"
+      ],
+      "sourceId": "apus-ai-degree-catalog-2026-27",
+      "title": "User Experience Design",
+      "section": "AI major"
+    },
+    {
+      "id": "dats200",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "dats200"
+      ],
+      "sourceId": "apus-ai-course-dats200-2026-12-07",
+      "title": "Functional Methods and Coding",
+      "section": "AI major",
+      "details": "Complete MATH 302 and MATH 220 before this course. MATH 220 can come from the open elective block."
+    },
+    {
+      "id": "dats281",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "dats281"
+      ],
+      "sourceId": "apus-ai-degree-catalog-2026-27",
+      "title": "Introduction to Python I",
+      "section": "AI major"
+    },
+    {
+      "id": "arin202",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "arin202"
+      ],
+      "sourceId": "apus-ai-degree-catalog-2026-27",
+      "title": "AI Software Foundations",
+      "section": "AI major"
+    },
+    {
+      "id": "arin220",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "arin220"
+      ],
+      "sourceId": "apus-ai-degree-catalog-2026-27",
+      "title": "Artificial Intelligence and Software Development",
+      "section": "AI major"
+    },
+    {
+      "id": "math302",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "math302"
+      ],
+      "sourceId": "apus-ai-course-math302-2026-12-07",
+      "title": "Statistics",
+      "section": "AI major",
+      "details": "APU lists MATH 110, MATH 111, MATH 120 or MATH 225 as a prerequisite. Plan the math sequence before DATS 200."
+    },
+    {
+      "id": "csci345",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "csci345"
+      ],
+      "sourceId": "apus-ai-course-csci345-2026-12-07",
+      "title": "Algorithms and Data Structures II",
+      "section": "AI major",
+      "details": "Complete CSCI 240 first. Plan introductory programming early and confirm when each section is offered."
+    },
+    {
+      "id": "csci360",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "csci360"
+      ],
+      "sourceId": "apus-ai-degree-catalog-2026-27",
+      "title": "Introduction to Database Systems",
+      "section": "AI major"
+    },
+    {
+      "id": "dats211",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "dats211"
+      ],
+      "sourceId": "apus-ai-course-dats211-2026-12-07",
+      "title": "Introduction to Data Science",
+      "section": "AI major",
+      "details": "Complete DATS 201 first. DATS 201 itself follows DATS 200, MATH 302 and MATH 220."
+    },
+    {
+      "id": "dats381",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "dats381"
+      ],
+      "sourceId": "apus-ai-degree-catalog-2026-27",
+      "title": "Behind the Data, Our values and beliefs",
+      "section": "AI major"
+    },
+    {
+      "id": "arin305",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "arin305"
+      ],
+      "sourceId": "apus-ai-course-arin305-2026-12-07",
+      "title": "Artificial Intelligence Models & Data Resources",
+      "section": "AI major",
+      "details": "Complete ARIN 102 and CSCI 360 first."
+    },
+    {
+      "id": "arin350",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "arin350"
+      ],
+      "sourceId": "apus-ai-degree-catalog-2026-27",
+      "title": "Artificial Intelligence Applications",
+      "section": "AI major"
+    },
+    {
+      "id": "csci381",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "csci381"
+      ],
+      "sourceId": "apus-ai-degree-catalog-2026-27",
+      "title": "Machine Learning",
+      "section": "AI major"
+    },
+    {
+      "id": "arin360",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "arin360"
+      ],
+      "sourceId": "apus-ai-degree-catalog-2026-27",
+      "title": "Collaborative Tools",
+      "section": "AI major"
+    },
+    {
+      "id": "arin450",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "arin450"
+      ],
+      "sourceId": "apus-ai-degree-catalog-2026-27",
+      "title": "Artificial Intelligence Advance Topics",
+      "section": "AI major"
+    },
+    {
+      "id": "arin410",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "arin410"
+      ],
+      "sourceId": "apus-ai-degree-catalog-2026-27",
+      "title": "Artificial Intelligence Impacts, Risks & Ethics",
+      "section": "AI major"
+    },
+    {
+      "id": "open-electives",
+      "kind": "choice-block",
+      "sourceRequirementIds": [
+        "open-electives"
+      ],
+      "sourceId": "apus-ai-degree-catalog-2026-27",
+      "title": "Open electives",
+      "section": "Open electives",
+      "details": "Use courses that have not counted elsewhere. Reserve room for prerequisites your APU evaluation still requires, such as CSCI 140 or CSCI 150, then CSCI 240, and MATH 220 and DATS 201. Ask APU to confirm prerequisite clearance before filling the block with other courses."
+    },
+    {
+      "id": "arin499",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "arin499"
+      ],
+      "sourceId": "apus-ai-course-arin499-2026-12-07",
+      "title": "Artificial Intelligence Capstone",
+      "section": "Final requirement",
+      "details": "Schedule the capstone as the final course at APU."
+    }
+  ],
+  "policyFields": [
+    "externalMaxCredits",
+    "alternativeMaxCredits",
+    "institutionMinCredits"
+  ]
+}

@@ -2,9 +2,11 @@
  * Each check receives the compiled curriculum document and throws on a violation. */
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
+import Planner from '../../../dist/planner.js';
 
 const list=v=>Array.isArray(v)?v:[];
 const BSMGT='curriculum-wgu-catalog-ecceaa488637ac83';
+const BSAIE='curriculum-wgu-bs-ai-engineering-reviewed';
 const MBA_FAMILY=new Map([
   ['curriculum-wgu-catalog-b2a8a37d4fbedabd',{catalog:'201404',credits:34,capstone:'C216'}],
   ['curriculum-wgu-catalog-b83ee97289a0732a',{catalog:'201408',credits:35,capstone:'C218'}],
@@ -45,17 +47,23 @@ function ceilingsFromProgramTotal(doc){
     }
 }
 
-/** Capstone-exclusion residency: one named, institution-only capstone whose CUs match the policy. */
+/** Preserve the published capstone exclusion and the exact baseline treatment. */
 function capstoneResidency(doc){
   const sources=new Set(doc.sources.map(s=>s.id));
   for(const m of doc.models){
-    const p=m.residencyPolicy;if(!p)continue;
+    const p=m.residencyPolicy;
+    if(m.id===BSAIE||p?.capstoneTreatment!==undefined){
+      assert.equal(p?.capstoneTreatment,'complete-at-wgu-in-this-plan',`${m.title}: preserve the scoped AI Engineering capstone plan`);
+      assert.equal(m.requirements.length,40,`${m.title}: retain all forty current curriculum courses`);
+      assert.equal(Planner.institutionResidencyMinimum({...m,sources:m.sources||doc.sources}),33.25,`${m.title}: the AI Engineering capstone plan requires exact course and residency evidence`);
+    }
+    if(!p)continue;
     assert.equal(p.type,'institution-fraction-with-capstone-exclusion',`${m.title}: unexpected residency rule type`);
     assert.equal(p.fraction,m.level==='master'?0.5:0.25,`${m.title}: preserve the source-bound degree-level residency rule`);
     assert.equal(p.creditSystem,m.creditSystem,`${m.title}: residency must use the program's credit units`);
     const caps=m.requirements.filter(r=>list(p.capstoneRequirementIds).includes(r.id));
     assert.equal(caps.length,1,`${m.title}: exactly one named capstone`);
-    assert.equal(caps[0].institutionalOnly,true,`${m.title}: the capstone must remain institution-only`);
+    if(p.capstoneTreatment===undefined)assert.equal(caps[0].institutionalOnly,true,`${m.title}: the capstone must remain institution-only`);
     assert.equal(caps[0].credits,p.capstoneCredits,`${m.title}: capstone CUs must match the policy`);
     const check=p.conservativeSufficientCondition;
     if(check){

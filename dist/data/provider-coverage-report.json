@@ -1,7 +1,7 @@
 {
   "schemaRevision": "provider-coverage-v1",
-  "revision": "provider-coverage-v1:e948fe03f43146bcd931e2e5343779c1219db98e982a8a81a74ad67af4df7c53",
-  "registryRevision": "academic-v1:bf915c5da9f80003c959ba9c317f4504ade74bbf27eba2b1bdf2257e278966ce",
+  "revision": "provider-coverage-v1:42e55b5b9ce029eadd79dd2436d3f22bcab5b3a24b24fcda94941ca374784f7f",
+  "registryRevision": "academic-v1:8ec4417a66f79254619168f27fca440292bfee6f07e3386a03a3ade62b781cda",
   "asOf": "2026-12-07",
   "privateStudentRecordsIncluded": false,
   "runtimeAiCalls": 0,
@@ -24,8 +24,8 @@
     "providersWithReceivingClaims": 14,
     "providersWithInstitutionSourceBoundAwards": 6,
     "providersUsedInReadyBaselines": 11,
-    "indexedIdentities": 650,
-    "publicationReadyPlans": 108
+    "indexedIdentities": 657,
+    "publicationReadyPlans": 110
   },
   "providers": [
     {
@@ -864,20 +864,20 @@
       "indexedIdentities": 42,
       "sourceReviewedMappedIdentities": 21,
       "receivingClaims": {
-        "institutionSourceBound": 260,
+        "institutionSourceBound": 262,
         "providerPublished": 0,
         "unresolved": 0,
-        "total": 260
+        "total": 262
       },
       "placements": {
-        "institutionSourceBound": 260,
+        "institutionSourceBound": 262,
         "providerPublished": 0,
         "unresolved": 0,
-        "total": 260
+        "total": 262
       },
-      "modelsWithOptions": 23,
+      "modelsWithOptions": 24,
       "modelsEnabledByDefault": 0,
-      "publicationReadyAlternativeModels": 23,
+      "publicationReadyAlternativeModels": 24,
       "publicationReadyBaselineModels": 1,
       "assessment": {
         "knownIndexedIdentities": 42,
@@ -983,27 +983,27 @@
       "directoryStatus": "not-stated",
       "kind": "alternative-provider",
       "stage": "used-in-ready-baseline",
-      "indexedIdentities": 165,
-      "sourceReviewedMappedIdentities": 78,
+      "indexedIdentities": 167,
+      "sourceReviewedMappedIdentities": 83,
       "receivingClaims": {
-        "institutionSourceBound": 523,
-        "providerPublished": 581,
+        "institutionSourceBound": 531,
+        "providerPublished": 588,
         "unresolved": 464,
-        "total": 1568
+        "total": 1583
       },
       "placements": {
-        "institutionSourceBound": 2297,
-        "providerPublished": 2954,
+        "institutionSourceBound": 2305,
+        "providerPublished": 2961,
         "unresolved": 4869,
-        "total": 10120
+        "total": 10135
       },
-      "modelsWithOptions": 203,
-      "modelsEnabledByDefault": 158,
-      "publicationReadyAlternativeModels": 74,
-      "publicationReadyBaselineModels": 66,
+      "modelsWithOptions": 205,
+      "modelsEnabledByDefault": 159,
+      "publicationReadyAlternativeModels": 76,
+      "publicationReadyBaselineModels": 68,
       "assessment": {
-        "knownIndexedIdentities": 93,
-        "unknownIndexedIdentities": 72
+        "knownIndexedIdentities": 97,
+        "unknownIndexedIdentities": 70
       },
       "pricing": {
         "currentSourceBoundProviderRates": 1,
@@ -1024,20 +1024,20 @@
       "indexedIdentities": 107,
       "sourceReviewedMappedIdentities": 24,
       "receivingClaims": {
-        "institutionSourceBound": 30,
+        "institutionSourceBound": 31,
         "providerPublished": 0,
         "unresolved": 208,
-        "total": 238
+        "total": 239
       },
       "placements": {
-        "institutionSourceBound": 30,
+        "institutionSourceBound": 31,
         "providerPublished": 0,
         "unresolved": 3265,
-        "total": 3295
+        "total": 3296
       },
-      "modelsWithOptions": 61,
+      "modelsWithOptions": 62,
       "modelsEnabledByDefault": 29,
-      "publicationReadyAlternativeModels": 46,
+      "publicationReadyAlternativeModels": 47,
       "publicationReadyBaselineModels": 6,
       "assessment": {
         "knownIndexedIdentities": 20,
@@ -1060,26 +1060,26 @@
       "directoryStatus": "not-stated",
       "kind": "alternative-provider",
       "stage": "used-in-ready-baseline",
-      "indexedIdentities": 177,
-      "sourceReviewedMappedIdentities": 101,
+      "indexedIdentities": 182,
+      "sourceReviewedMappedIdentities": 110,
       "receivingClaims": {
-        "institutionSourceBound": 461,
+        "institutionSourceBound": 478,
         "providerPublished": 6,
-        "unresolved": 427,
-        "total": 894
+        "unresolved": 448,
+        "total": 932
       },
       "placements": {
-        "institutionSourceBound": 1059,
+        "institutionSourceBound": 1076,
         "providerPublished": 79,
-        "unresolved": 5911,
-        "total": 7049
+        "unresolved": 5932,
+        "total": 7087
       },
-      "modelsWithOptions": 83,
-      "modelsEnabledByDefault": 41,
-      "publicationReadyAlternativeModels": 65,
-      "publicationReadyBaselineModels": 58,
+      "modelsWithOptions": 85,
+      "modelsEnabledByDefault": 42,
+      "publicationReadyAlternativeModels": 67,
+      "publicationReadyBaselineModels": 60,
       "assessment": {
-        "knownIndexedIdentities": 163,
+        "knownIndexedIdentities": 168,
         "unknownIndexedIdentities": 14
       },
       "pricing": {
@@ -1548,11 +1548,11 @@
   ],
   "inputFingerprints": {
     "directory": "68161b402b30ad976be3d1b4123e1a892757d9cf8d2b63ca40ac95fae0451f09",
-    "courseCatalogs": "5f3b31630b6ad86fb448376e356f16fa31bea9477965a1746786e2549bdf6cd7",
-    "models": "917436edff8ecc8d3dca174c0e72fb1bc61f5e0016246677d94c2c8fe7aa0cd0",
-    "publication": "dfd603c4b212e5833f29e6324bfd0eac570468b21cf5483d636574015b293ff8",
-    "baselines": "537a537cedefedfc8ce5668678cbd91cd31e7ba546e045d5671cefc8769c288c",
-    "rates": "285a4ca9ed0901761f17f112c813e8cc027a621c28889342af9a8106ce6c103e",
-    "assessment": "e373f1599b71c7af7f397308ca7657192c8df7f4275b1dbf9e036209ceb9095b"
+    "courseCatalogs": "98c410a18ef020038b538ddef775a6faa6368c9ee9daffa0bc8a6956ae3e35b9",
+    "models": "ca180597351729c5df15acb90a08e89cdca34f997efff3f2338fd93f6af8e0a8",
+    "publication": "4262538dc5edce7d4e9dc6858963ad945aa3e718d28f61515de106aace91eac7",
+    "baselines": "19bf0f72d1668f880aececd2b1be8e75b7ab92ce0412b332f09b72ebb1e86358",
+    "rates": "13736aaa0b3c65fd91181b14d6474a9dba5fd24a555d65a2c16df79c2bbc674a",
+    "assessment": "93d43383910773324b29899d84f29da399546b8737847804385e0dd7ed3e0865"
   }
 }

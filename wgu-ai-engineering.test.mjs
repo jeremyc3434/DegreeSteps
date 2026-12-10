@@ -1,12 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFile,access} from 'node:fs/promises';
+import {readFile} from 'node:fs/promises';
 import {loadAIEngineeringEvidence,validateAICatalog,PROGRAM,REVIEW_PATH,PAGE} from './scripts/wgu-ai-engineering.mjs';
 import {buildPrograms} from './scripts/wgu-agreement-ledgers.mjs';
 import {validateDataAnalyticsReview,REVIEW_PATH as BSDA_REVIEW} from './scripts/wgu-data-analytics.mjs';
+import {buildAIEngineering,ROUTE} from './scripts/build-wgu-ai-engineering.mjs';
+import Planner from './dist/planner.js';
 const read=async path=>JSON.parse(await readFile(path,'utf8'));
 
-test('AI Engineering has an independently cross-checked current 40-course ledger while its unresolved source conflict stays unpublished',async()=>{
+test('the earlier AI Engineering evidence preserves the 40-course ledger and original capstone conflict',async()=>{
   const {review,rows,courses,capstone,guideline,pricing}=await loadAIEngineeringEvidence();
   assert.equal(review.program.programId,244);assert.equal(review.program.catalog,'202607');
   assert.equal(rows.length,40);assert.equal(rows.reduce((sum,row)=>sum+row.credits,0),121);
@@ -14,10 +16,35 @@ test('AI Engineering has an independently cross-checked current 40-course ledger
   assert(!courses.some(course=>/capstone/i.test(course.courseName)),'A title keyword search alone misses the explicit required capstone role');
   assert.equal(guideline.transferArea,'Additional Transfer');assert.equal(review.publicationAllowed,false);
   assert.deepEqual(pricing,{tuitionPerTerm:4200,resourceFeePerTerm:200,amount:4400,period:'6 months'});
-  const school=await read('content/pathway-kits/wgu/school.json');
-  assert(!school.programOrder.includes(PROGRAM.slug));assert(!school.routes.some(route=>route.id==='wgu-bs-ai-engineering-reviewed'));
-  assert(!school.publish.documents.some(document=>document.programs?.includes(PROGRAM.slug)));
-  await assert.rejects(()=>access('content/pathway-kits/wgu/programs/'+PROGRAM.slug+'.json'));
+});
+
+test('the exact reviewed AI Engineering plan maps 49 coursework CUs and schedules E090 at WGU',async()=>{
+  const result=await buildAIEngineering({check:true});
+  assert.equal(result.rows,28);
+  const modelId='curriculum-'+ROUTE.id;
+  const [registry,publication,baselines,quality,library]=await Promise.all(['curriculum-registry','publication-index','baseline-index','pathway-quality-report','plan-library-index'].map(name=>read('dist/data/'+name+'.json')));
+  const entry=registry.models.find(item=>item.id===modelId);
+  const model=(await read('dist/'+entry.path)).models.find(item=>item.id===modelId);
+  assert.deepEqual([model.catalog,model.creditSystem,model.requirements.length,model.totalCredits],['202607','competency-unit',40,121]);
+  assert.equal(model.requirements[0].code,'E077');
+  assert.equal(Planner.institutionResidencyMinimum(model),33.25);
+  assert.deepEqual([model.pricing.amount,model.pricing.period],[4400,'6 months']);
+  const capstone=model.requirements.find(row=>row.code==='E090');
+  assert.equal(capstone.category,'capstone');assert.equal(capstone.institutionalOnly,false);
+  assert(capstone.options.every(option=>option.provider==='University'));
+  assert(model.requirements.find(row=>row.code==='E083').institutionalOnly);
+  assert(publication.plans.some(item=>item.modelId===modelId&&item.publicationReady&&item.routeIds.includes(ROUTE.id)));
+  const baseline=baselines.baselines[[modelId,ROUTE.id,'online'].join('|')];
+  assert.deepEqual(baseline.validation,{academicCountsValid:true,policyChecksComplete:true});
+  assert.deepEqual([baseline.summary.totalCredits,baseline.summary.transferCredits,baseline.summary.universityCredits],[121,49,72]);
+  assert.equal(baseline.rows.find(row=>row.code==='E090').provider,'University');
+  assert(baseline.rows.every(row=>row.status==='planned'));
+  assert.equal(baseline.rows.filter(row=>row.provider!=='University').length,16);
+  for(const code of ['E081','D495'])assert.equal(baseline.rows.find(row=>row.code===code).provider,'University');
+  const outcome=quality.programs.find(item=>item.modelId===modelId);
+  assert.equal(outcome.acceleration.mechanism,'self-paced');
+  assert.deepEqual(outcome.publication.reasonCodes,[]);
+  assert.deepEqual(library.plans[ROUTE.id].start,{outside:49,university:72,total:121});
 });
 
 test('review rejects pending catalog substitution, fabricated nontransferability, missing role proof, and altered source identity',async()=>{
