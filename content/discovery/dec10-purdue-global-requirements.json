@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 1,
+  "sources": [
+    {
+      "id": "pg-prior-learning-capstone-20261210",
+      "kind": "university",
+      "title": "Purdue Global 2026–2027 Catalog: prior learning policy",
+      "url": "https://catalog.purdueglobal.edu/policy-information/prior-learning/",
+      "checkedOn": "2026-12-10",
+      "quote": "Program capstone courses are ineligible to be fulfilled by credit for prior learning",
+      "capture": "content/source-captures/2f8a330bae28b5b4.txt",
+      "sha256": "2f8a330bae28b5b460d2a37d304eaf4df5a3da7f6e6de07267d234d01ae3a89f"
+    },
+    {
+      "id": "pg-graduation-gpa-20261210",
+      "kind": "university",
+      "title": "Purdue Global 2026–2027 Catalog: graduation requirements",
+      "url": "https://catalog.purdueglobal.edu/policy-information/academic-standards/graduation-requirements/",
+      "checkedOn": "2026-12-10",
+      "quote": "Earn the following minimum cumulative GPA: Undergraduate non-nursing programs: 2.0",
+      "capture": "content/source-captures/4dd894f1f75aaa61.txt",
+      "sha256": "4dd894f1f75aaa618b36f8bfdf7ccba36677ab64cd305624844d96bea9474a3c"
+    },
+    {
+      "id": "pg-bs-business-administration-catalog-20261210",
+      "kind": "university",
+      "title": "Purdue Global 2026–2027 Catalog: Bachelor of Science in Business Administration",
+      "url": "https://catalog.purdueglobal.edu/undergraduate/business-information-technology/business-administration-bs/",
+      "checkedOn": "2026-12-10",
+      "quote": "MT499 Bachelor's Capstone in Management 6",
+      "capture": "content/source-captures/120e016ecf979748.txt",
+      "sha256": "120e016ecf9797481618ec72bb9ba9682882a971d9297d20b84cf9444ae1f24f"
+    },
+    {
+      "id": "pg-bs-human-resource-management-catalog-20261210",
+      "kind": "university",
+      "title": "Purdue Global 2026–2027 Catalog: Bachelor of Science in Human Resource Management",
+      "url": "https://catalog.purdueglobal.edu/undergraduate/business-information-technology/human-resource-management-bs/",
+      "checkedOn": "2026-12-10",
+      "quote": "HR499 Bachelor's Capstone in Human Resource Management 6",
+      "capture": "content/source-captures/2adfcbb75bfaf12b.txt",
+      "sha256": "2adfcbb75bfaf12b73796fb932e1262eac9fbc5c7da296b8b1bf651ed15c6c2d"
+    },
+    {
+      "id": "pg-bs-organizational-management-catalog-20261210",
+      "kind": "university",
+      "title": "Purdue Global 2026–2027 Catalog: Bachelor of Science in Organizational Management",
+      "url": "https://catalog.purdueglobal.edu/undergraduate/business-information-technology/organizational-management-bs/",
+      "checkedOn": "2026-12-10",
+      "quote": "MT497 Bachelor's Capstone in Organizational Management 6",
+      "capture": "content/source-captures/d6ebe8762cd7e8e5.txt",
+      "sha256": "d6ebe8762cd7e8e583da3b28529f1bd1d77c3fc2f564b5cf9acde15e7ace9454"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "purdue-global-bs-business-administration-requirements-20261210",
+      "modelIds": [
+        "curriculum-purdue-global-bs-business-administration"
+      ],
+      "catalogYear": "2026-2027",
+      "modality": "online",
+      "programBindings": [
+        {
+          "modelId": "curriculum-purdue-global-bs-business-administration",
+          "degreeUrl": "https://catalog.purdueglobal.edu/undergraduate/business-information-technology/business-administration-bs/"
+        }
+      ],
+      "facts": [
+        {
+          "id": "pg-business-administration-capstone",
+          "kind": "attendance",
+          "scope": "course",
+          "type": "capstone-course-sequence",
+          "label": "Take the capstone at Purdue Global",
+          "detail": "MT499 Bachelor's Capstone in Management (6 quarter credits) cannot be met with exam or other prior-learning credit. Plan it as a Purdue Global course in your last term.",
+          "courseCodes": [
+            "MT499"
+          ],
+          "prominent": true,
+          "sourceIds": [
+            "pg-bs-business-administration-catalog-20261210",
+            "pg-prior-learning-capstone-20261210"
+          ]
+        },
+        {
+          "id": "pg-business-administration-gpa",
+          "kind": "assessment",
+          "scope": "school-policy",
+          "type": "minimum-gpa",
+          "label": "Keep a 2.0 GPA to graduate",
+          "detail": "Purdue Global requires a minimum cumulative GPA of 2.0 for undergraduate non-nursing programs.",
+          "sourceIds": [
+            "pg-graduation-gpa-20261210"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "purdue-global-bs-human-resource-management-requirements-20261210",
+      "modelIds": [
+        "curriculum-purdue-global-bs-human-resource-management"
+      ],
+      "catalogYear": "2026-2027",
+      "modality": "online",
+      "programBindings": [
+        {
+          "modelId": "curriculum-purdue-global-bs-human-resource-management",
+          "degreeUrl": "https://catalog.purdueglobal.edu/undergraduate/business-information-technology/human-resource-management-bs/"
+        }
+      ],
+      "facts": [
+        {
+          "id": "pg-human-resource-management-capstone",
+          "kind": "attendance",
+          "scope": "course",
+          "type": "capstone-course-sequence",
+          "label": "Take the capstone at Purdue Global",
+          "detail": "HR499 Bachelor's Capstone in Human Resource Management (6 quarter credits) cannot be met with exam or other prior-learning credit. Plan it as a Purdue Global course in your last term.",
+          "courseCodes": [
+            "HR499"
+          ],
+          "prominent": true,
+          "sourceIds": [
+            "pg-bs-human-resource-management-catalog-20261210",
+            "pg-prior-learning-capstone-20261210"
+          ]
+        },
+        {
+          "id": "pg-human-resource-management-gpa",
+          "kind": "assessment",
+          "scope": "school-policy",
+          "type": "minimum-gpa",
+          "label": "Keep a 2.0 GPA to graduate",
+          "detail": "Purdue Global requires a minimum cumulative GPA of 2.0 for undergraduate non-nursing programs.",
+          "sourceIds": [
+            "pg-graduation-gpa-20261210"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "purdue-global-bs-organizational-management-requirements-20261210",
+      "modelIds": [
+        "curriculum-purdue-global-bs-organizational-management"
+      ],
+      "catalogYear": "2026-2027",
+      "modality": "online",
+      "programBindings": [
+        {
+          "modelId": "curriculum-purdue-global-bs-organizational-management",
+          "degreeUrl": "https://catalog.purdueglobal.edu/undergraduate/business-information-technology/organizational-management-bs/"
+        }
+      ],
+      "facts": [
+        {
+          "id": "pg-organizational-management-capstone",
+          "kind": "attendance",
+          "scope": "course",
+          "type": "capstone-course-sequence",
+          "label": "Take the capstone at Purdue Global",
+          "detail": "MT497 Bachelor's Capstone in Organizational Management (6 quarter credits) cannot be met with exam or other prior-learning credit. Plan it as a Purdue Global course in your last term.",
+          "courseCodes": [
+            "MT497"
+          ],
+          "prominent": true,
+          "sourceIds": [
+            "pg-bs-organizational-management-catalog-20261210",
+            "pg-prior-learning-capstone-20261210"
+          ]
+        },
+        {
+          "id": "pg-organizational-management-gpa",
+          "kind": "assessment",
+          "scope": "school-policy",
+          "type": "minimum-gpa",
+          "label": "Keep a 2.0 GPA to graduate",
+          "detail": "Purdue Global requires a minimum cumulative GPA of 2.0 for undergraduate non-nursing programs.",
+          "sourceIds": [
+            "pg-graduation-gpa-20261210"
+          ]
+        }
+      ]
+    }
+  ]
+}

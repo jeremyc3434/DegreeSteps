@@ -1,13 +1,13 @@
 {
   "schemaRevision": "research-priorities-v1",
-  "revision": "research-priorities-v1:881a7f43c539240eaab385aa009d2086e4562e7d1d4d7052f76b2b51913587b6",
+  "revision": "research-priorities-v1:bf688b17f27e54e8487dcc2b49cc18d82becc4c74716d78803301b3d2945aed6",
   "asOf": "2026-12-10",
   "inputFingerprints": {
     "inventory": "5641a61bc3ad2f827256cb7c64f05d9e91e5d46720938a1033ab2eb1800c60b4",
     "models": "ce82c8d8a58dd5df4e001385d87c7f1b3a450f82ba93531cce255d33305f4320",
     "pathways": "35a06b9bdbde8accc95b880bd8a8c0e80e9ff68cbca594cd32265183e4563e19",
     "programCatalog": "85ee4459fcf96c73e6ac8f900e9aa0dba8e80b89150b8d9811fdf12577d38d9a",
-    "providerCoverage": "044f02de03e626da83b70fc919ed39be7d3aec61ac77ec122ed0709473706a49",
+    "providerCoverage": "154934e5cdb9252e26a62920ef19fabd0f38213df233ce1e202e304c831c657e",
     "providerDiscovery": "3071f4db1055a48686b22f38dc16872f870026bb93941c5f8486214298eda90c",
     "quality": "fbd06795a5601df46c6fbf4194263c8cf9aa4e196bc3e7ba613d9e253672a9a6",
     "registry": "f93d4d5f5c23f910126aae706e8f1ea7cd014e7c2911181808ee78db70d4540c",
@@ -125751,7 +125751,7 @@
   },
   "providerCoverage": {
     "schemaRevision": "provider-coverage-v1",
-    "revision": "provider-coverage-v1:7faa64e56ab369b7a196437d5c8179a5590471712bfd1f41db0d4d0fd6c43eb6",
+    "revision": "provider-coverage-v1:b2ad575ecc5b3052d257179950f10ad4b59c6d282129121a452ec4a0c0c57105",
     "registryRevision": "academic-v1:7bff0a26af8eda5ed271cb60929e47bc1757b22eda4c9dd0a0a1575635cd93fe",
     "asOf": "2026-12-10",
     "privateStudentRecordsIncluded": false,
@@ -126213,8 +126213,8 @@
         "publicationReadyAlternativeModels": 16,
         "publicationReadyBaselineModels": 3,
         "assessment": {
-          "knownIndexedIdentities": 5,
-          "unknownIndexedIdentities": 20
+          "knownIndexedIdentities": 25,
+          "unknownIndexedIdentities": 0
         },
         "pricing": {
           "currentSourceBoundProviderRates": 1,
@@ -126222,8 +126222,7 @@
           "completePriceGuaranteed": false
         },
         "gaps": [
-          "no-institution-source-bound-awards",
-          "assessment-details-incomplete"
+          "no-institution-source-bound-awards"
         ]
       },
       {
@@ -127301,9 +127300,9 @@
       "courseCatalogs": "effac9c5b286c7b909ecfd3f9e177f8c4cd70b8615f298eeed3d2612a035dcd4",
       "models": "95cfb8545d7c462eec7e4d5f75d59bdefb40662d87a796ed8019f7214ed8a689",
       "publication": "76cffaa5d5c2fa2e5a3b5743a74be8ccb7f1011a17d46ef1f40a61f4741a2b81",
-      "baselines": "db85521500dc2487c02f36ff0e6aa7607860a866ee0724247f4dab8566db90eb",
+      "baselines": "c57aa0acd409e0da71e8366eca5bcc09e3c011ae89811001ad02061a1ae4ca75",
       "rates": "3c81df8c7b9f3940134ca32568f739c7450a486edff459f09aa6b0fd3cc88a9c",
-      "assessment": "93d43383910773324b29899d84f29da399546b8737847804385e0dd7ed3e0865"
+      "assessment": "c06b5a4d614410ce509d5cd91d6fb1b4f4d6acd9d6fedfb4f0d88546a9540ccf"
     }
   }
 }

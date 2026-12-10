@@ -11,11 +11,12 @@ const sports=require('./test-support/fixtures/degree-expansion/dec07-sport-manag
 const csuAssociates=require('./test-support/fixtures/degree-expansion/dec07-csu-associates.json').programs;
 const umgcAIApplications='umgc-bachelor-of-science-in-artificial-intelligence-ai-applications';
 const wguAIEngineering='wgu-bs-ai-engineering-reviewed';
+const purdueGlobal=require('./test-support/fixtures/degree-expansion/dec10-purdue-global.json').programs;
 const expectedReviewedIds=[...retained.map(model=>model.modelId),...additions.map(model=>model.modelId),
  'curriculum-wgu-catalog-361f89603efa8208','curriculum-liberty-business-aa-online-univ104','curriculum-liberty-psychology-aa-online-univ104',
  'curriculum-liberty-criminal-justice-aa-online-univ104','curriculum-liberty-apologetics-aa-online-univ104',
  'curriculum-liberty-religion-aa-online-univ104','curriculum-liberty-accounting-aa-online-univ104',
- ...growth.map(model=>model.modelId),...sports.map(model=>model.modelId),...csuAssociates.map(model=>model.modelId),'curriculum-'+umgcAIApplications,'curriculum-'+wguAIEngineering].sort();
+ ...growth.map(model=>model.modelId),...sports.map(model=>model.modelId),...csuAssociates.map(model=>model.modelId),'curriculum-'+umgcAIApplications,'curriculum-'+wguAIEngineering,...purdueGlobal.map(model=>model.modelId)].sort();
 const publishedLibertyCount=expectedModels.filter(id=>registry.models.find(model=>model.id===id).school==='Liberty University').length;
 const source=fs.readFileSync('dist/programs.js','utf8'),html=fs.readFileSync('dist/programs.html','utf8'),original=JSON.stringify({version:3,selectedPathwayId:'umpi-catalog-22746d64f0509cd3',profile:{goal:'teacher',degreeLevel:'master',modality:'online'},learning:[{id:'private-quarter-course',credits:4,creditSystem:'quarter',status:'saved'}],sheet:{notes:{private:'Keep my note'}}});
 function fixture(search='',options={}){

@@ -87,7 +87,10 @@ test('all active source and standalone curricula load once per file and preserve
     ['curriculum-wgu-catalog-d734fb4b04eded7c',{external:50,institutional:60}],
     ['curriculum-wgu-catalog-b2a8a37d4fbedabd',{external:0,institutional:34}],
     ['curriculum-wgu-catalog-b83ee97289a0732a',{external:0,institutional:35}],
-    ['curriculum-wgu-catalog-c4a7efe739d67a5c',{external:0,institutional:36}]
+    ['curriculum-wgu-catalog-c4a7efe739d67a5c',{external:0,institutional:36}],
+    ['curriculum-purdue-global-bs-business-administration',{external:95,institutional:85}],
+    ['curriculum-purdue-global-bs-human-resource-management',{external:95,institutional:85}],
+    ['curriculum-purdue-global-bs-organizational-management',{external:130,institutional:50}]
   ]);
   // These exact new baselines have separately published research outcomes;
   // their readiness does not grant another model or an unfinished course an award.

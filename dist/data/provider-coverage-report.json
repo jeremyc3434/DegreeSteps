@@ -1,6 +1,6 @@
 {
   "schemaRevision": "provider-coverage-v1",
-  "revision": "provider-coverage-v1:7faa64e56ab369b7a196437d5c8179a5590471712bfd1f41db0d4d0fd6c43eb6",
+  "revision": "provider-coverage-v1:b2ad575ecc5b3052d257179950f10ad4b59c6d282129121a452ec4a0c0c57105",
   "registryRevision": "academic-v1:7bff0a26af8eda5ed271cb60929e47bc1757b22eda4c9dd0a0a1575635cd93fe",
   "asOf": "2026-12-10",
   "privateStudentRecordsIncluded": false,
@@ -462,8 +462,8 @@
       "publicationReadyAlternativeModels": 16,
       "publicationReadyBaselineModels": 3,
       "assessment": {
-        "knownIndexedIdentities": 5,
-        "unknownIndexedIdentities": 20
+        "knownIndexedIdentities": 25,
+        "unknownIndexedIdentities": 0
       },
       "pricing": {
         "currentSourceBoundProviderRates": 1,
@@ -471,8 +471,7 @@
         "completePriceGuaranteed": false
       },
       "gaps": [
-        "no-institution-source-bound-awards",
-        "assessment-details-incomplete"
+        "no-institution-source-bound-awards"
       ]
     },
     {
@@ -1550,8 +1549,8 @@
     "courseCatalogs": "effac9c5b286c7b909ecfd3f9e177f8c4cd70b8615f298eeed3d2612a035dcd4",
     "models": "95cfb8545d7c462eec7e4d5f75d59bdefb40662d87a796ed8019f7214ed8a689",
     "publication": "76cffaa5d5c2fa2e5a3b5743a74be8ccb7f1011a17d46ef1f40a61f4741a2b81",
-    "baselines": "db85521500dc2487c02f36ff0e6aa7607860a866ee0724247f4dab8566db90eb",
+    "baselines": "c57aa0acd409e0da71e8366eca5bcc09e3c011ae89811001ad02061a1ae4ca75",
     "rates": "3c81df8c7b9f3940134ca32568f739c7450a486edff459f09aa6b0fd3cc88a9c",
-    "assessment": "93d43383910773324b29899d84f29da399546b8737847804385e0dd7ed3e0865"
+    "assessment": "c06b5a4d614410ce509d5cd91d6fb1b4f4d6acd9d6fedfb4f0d88546a9540ccf"
   }
 }
