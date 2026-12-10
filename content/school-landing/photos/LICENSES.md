@@ -571,3 +571,28 @@ Static map images used in the header-photo slot when a school landing has no `ca
 - License: CC BY-SA 3.0, https://creativecommons.org/licenses/by-sa/3.0/
 - Changes: Cropped to 4:3 and resized to 1200×900
 - Checked: 2026-12-10
+
+## philander-smith-university.webp
+- Subject: The Cox Administration Building at Philander Smith University, a long two-story brick building with a central entrance and trees in front.
+- Source: https://commons.wikimedia.org/wiki/File:Philander_Smith_College_Cox_Administration_Building.jpg
+- Original: https://upload.wikimedia.org/wikipedia/commons/5/5f/Philander_Smith_College_Cox_Administration_Building.jpg
+- Author: Kenneth C. Zirkel
+- License: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+- Changes: Cropped to 4:3 and resized to 1200×900
+- Checked: 2026-12-10
+
+## rowan-university.webp
+- Subject: The brick facade of Bunce Hall at Rowan University with its white cupola against a blue sky.
+- Source: https://commons.wikimedia.org/wiki/File:Bunce_Hall_Rowan_University_sky.jpg
+- Original: https://upload.wikimedia.org/wikipedia/commons/a/a8/Bunce_Hall_Rowan_University_sky.jpg
+- Author: Purplybunny
+- License: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+- Changes: Cropped to 4:3 and resized to 1200×900
+- Checked: 2026-12-10
+
+## valencia-college-map.webp, valencia-college-map-780.webp, valencia-college-map-480.webp
+- Subject: Valencia College West Campus, 1800 S Kirkman Rd., Orlando, FL, zoom 14 (28.5216, -81.4636; OSM/Photon)
+- Sizes: 960×720, 780×585, 480×360, WebP
+- Caption on page: “Orlando, FL · Valencia College West Campus; Valencia has several campuses in Orange and Osceola counties”
+- Map data © OpenStreetMap contributors (ODbL)
+- Why a map: Wikimedia Commons has no Valencia College campus photos.
