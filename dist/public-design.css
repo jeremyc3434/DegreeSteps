@@ -263,7 +263,7 @@ body.public-page .public-plan-card-link:hover .ds-link-arrow { transform:transla
 body.public-page .article-plan-preview .public-plan-card { max-width:520px; }
 
 /* Single degree-plan hero */
-body.public-page .public-plan-hero>p:first-child { position:relative; padding-left:0; color:var(--public-muted); font-size:.875rem; font-weight:500; }
+body.public-page .public-plan-hero>p:first-child { position:relative; padding-left:22px; color:var(--public-muted); font-size:.875rem; font-weight:500; }
 body.public-page .public-plan-hero>p:first-child::before { content:""; position:absolute; left:0; top:3px; width:13px; height:11px; border-left:2px solid currentColor; border-bottom:2px solid currentColor; opacity:.7; }
 body.public-page .public-plan-mix-card { position:relative; margin:30px 0 20px; padding:26px 26px 22px; border-radius:10px; background:var(--public-route); color:var(--public-ink); overflow:hidden; --ds-split-outside:var(--public-cobalt); --ds-split-school:#8194b8; }
 body.public-page .public-plan-mix-bar { position:relative; z-index:1; height:14px; background:#dbe3f1; }
