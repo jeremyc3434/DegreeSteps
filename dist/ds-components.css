@@ -14,9 +14,21 @@
 .ds-header-toggle { display:inline-flex; align-items:center; gap:var(--tok-space-2); min-height:var(--tok-target); padding:0 var(--tok-space-3); border:1px solid var(--tok-control-border); border-radius:var(--tok-radius-sm); background:var(--tok-surface); color:var(--tok-ink); font:inherit; font-size:15px; font-weight:var(--tok-weight-semibold); cursor:pointer; }
 .ds-header-toggle[hidden] { display:none; }
 .ds-header :is(a,button):focus-visible { outline:none; box-shadow:var(--tok-focus-ring); }
+/* "More" group: inline links until enhanced; on wide screens a small white menu under the button. */
+.ds-header-more, .ds-header-more-menu { display:contents; }
+.ds-header .ds-header-more-toggle { gap:var(--tok-space-1); border:0; background:none; font:inherit; font-size:15px; font-weight:var(--tok-weight-semibold); cursor:pointer; }
+.ds-header-more-toggle[hidden] { display:none; }
+.ds-header-more-icon { transition:transform .15s ease; }
+.ds-header-more--open .ds-header-more-icon { transform:rotate(180deg); }
+.ds-header-more--current .ds-header-more-toggle { color:var(--tok-ink); box-shadow:inset 0 -2px 0 var(--tok-cobalt); border-radius:0; }
 /* Wide screens: one row, no menu button. */
 @media (min-width:1101px) {
   .ds-header--enhanced .ds-header-toggle { display:none; }
+  .ds-header--enhanced .ds-header-more { display:block; position:relative; }
+  .ds-header--enhanced .ds-header-more-menu { display:none; position:absolute; top:calc(100% + 6px); left:0; z-index:50; min-width:200px; flex-direction:column; padding:var(--tok-space-2); background:var(--tok-surface); border:1px solid var(--tok-border-soft); border-radius:var(--tok-radius-lg); box-shadow:var(--tok-shadow-panel); }
+  .ds-header--enhanced .ds-header-more--open .ds-header-more-menu { display:flex; }
+  .ds-header--enhanced .ds-header-more-menu .ds-header-link { justify-content:flex-start; }
+  .ds-header--enhanced .ds-header-more-menu .ds-header-link[aria-current="page"] { box-shadow:inset 3px 0 0 var(--tok-cobalt); border-radius:0; }
 }
 /* Narrow screens after enhancement: the menu button opens the links as a panel below the bar. */
 @media (max-width:1100px) {
@@ -26,6 +38,7 @@
   .ds-header--enhanced .ds-header-link { justify-content:flex-start; min-height:48px; padding:0 var(--tok-space-2); font-size:16px; }
   .ds-header--enhanced .ds-header-link[aria-current="page"] { box-shadow:inset 3px 0 0 var(--tok-cobalt); padding-left:var(--tok-space-3); }
   .ds-header--enhanced .ds-header-actions { order:5; }
+  .ds-header--enhanced .ds-header-more-toggle { display:none; }
 }
 @media (max-width:420px) {
   .ds-header-inner { padding-inline:var(--tok-space-4); gap:var(--tok-space-2) var(--tok-space-3); }
