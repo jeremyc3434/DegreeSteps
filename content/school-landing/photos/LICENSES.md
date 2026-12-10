@@ -463,3 +463,30 @@ Static map images used in the header-photo slot when a school landing has no `ca
 - License: CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/
 - Changes: Cropped to 4:3 and resized to 1200×900
 - Checked: 2026-12-09
+
+## depaul-university.webp
+- Subject: A tree-lined pedestrian walkway on DePaul University’s campus in Chicago, with brick buildings and students walking.
+- Source: https://commons.wikimedia.org/wiki/File:Chicago_20151110_55_DePaul_University_(33196071680).jpg
+- Original: https://upload.wikimedia.org/wikipedia/commons/6/6a/Chicago_20151110_55_DePaul_University_%2833196071680%29.jpg
+- Author: David Wilson
+- License: CC BY 2.0, https://creativecommons.org/licenses/by/2.0/
+- Changes: Cropped to 4:3 and resized to 1200×900
+- Checked: 2026-12-09
+
+## university-of-louisville.webp
+- Subject: The Abell Administration Center at the University of Louisville, a tall classical stone building with a grand front staircase under a blue sky.
+- Source: https://commons.wikimedia.org/wiki/File:Abell_Administration_Center.jpg
+- Original: https://upload.wikimedia.org/wikipedia/commons/d/da/Abell_Administration_Center.jpg
+- Author: S. Harrison, University of Louisville
+- License: Public domain (Public Domain Mark), https://creativecommons.org/publicdomain/mark/1.0/
+- Changes: Cropped to 4:3 and resized to 1200×900
+- Checked: 2026-12-09
+
+## western-kentucky-university.webp
+- Subject: A landscaped plaza with a red sculpture and green lawns at Western Kentucky University, with Guthrie Tower in the distance.
+- Source: https://commons.wikimedia.org/wiki/File:WKU_Center_Campas.jpg
+- Original: https://upload.wikimedia.org/wikipedia/commons/4/4d/WKU_Center_Campas.jpg
+- Author: Bbadgett
+- License: CC BY-SA 3.0, https://creativecommons.org/licenses/by-sa/3.0/
+- Changes: Cropped to 4:3 and resized to 1200×900
+- Checked: 2026-12-09
