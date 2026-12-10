@@ -464,7 +464,6 @@ Static map images used in the header-photo slot when a school landing has no `ca
 - Changes: Cropped to 4:3 and resized to 1200×900
 - Checked: 2026-12-09
 
-<<<<<<< HEAD
 ## depaul-university.webp
 - Subject: A tree-lined pedestrian walkway on DePaul University’s campus in Chicago, with brick buildings and students walking.
 - Source: https://commons.wikimedia.org/wiki/File:Chicago_20151110_55_DePaul_University_(33196071680).jpg
@@ -489,7 +488,6 @@ Static map images used in the header-photo slot when a school landing has no `ca
 - Original: https://upload.wikimedia.org/wikipedia/commons/4/4d/WKU_Center_Campas.jpg
 - Author: Bbadgett
 - License: CC BY-SA 3.0, https://creativecommons.org/licenses/by-sa/3.0/
-=======
 ## jacksonville-college-map.webp, jacksonville-college-map-780.webp, jacksonville-college-map-480.webp
 - Subject: Jacksonville College, 105 B J Albritton Dr., Jacksonville, TX, zoom 14 (31.965895, -95.2809282; OSM/Photon)
 - Sizes: 960×720, 780×585, 480×360, WebP
@@ -510,6 +508,5 @@ Static map images used in the header-photo slot when a school landing has no `ca
 - Original: https://upload.wikimedia.org/wikipedia/commons/6/61/UNCP_Lowry_Bell_Tower_from_the_Water_Feature.jpg
 - Author: Christopher Ziemnowicz (CZmarlin)
 - License: CC BY 3.0, https://creativecommons.org/licenses/by/3.0/
->>>>>>> origin/main
 - Changes: Cropped to 4:3 and resized to 1200×900
 - Checked: 2026-12-09
