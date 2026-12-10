@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "school": "Florida State College at Jacksonville",
+  "shortName": "FSCJ",
+  "slug": "florida-state-college-at-jacksonville",
+  "officialUrl": "https://www.fscj.edu/",
+  "seoTitle": "FSCJ: tuition per credit and transfer credit",
+  "description": "Florida State College at Jacksonville: $104.88 per credit for Florida residents, and 25% of credits earned at FSCJ.",
+  "verdict": "A public Florida College System institution in Jacksonville offering associate and bachelor’s degrees on campus and online. Florida residents pay $104.88 per lower-division credit and $116.52 per upper-division credit, unchanged since 2018–19, and at least 25% of a degree’s credits must be earned at FSCJ.",
+  "primaryAction": {
+    "label": "Build my plan at this school",
+    "href": "/portal.html?school=Florida%20State%20College%20at%20Jacksonville"
+  },
+  "actionNote": "Free to use. FSCJ decides how your credit applies.",
+  "checkedOn": "2026-12-09",
+  "campusPhoto": {
+    "src": "/images/schools/florida-state-college-at-jacksonville.webp",
+    "width": 1200,
+    "height": 900,
+    "campus": "Administration building, Downtown Campus",
+    "alt": "FSCJ’s brown brick administration building on the Downtown Campus in Jacksonville, behind trimmed shrubs and a palm tree.",
+    "credit": {
+      "title": "FSCJ Administration building.JPG",
+      "author": "Mathew105601",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:FSCJ_Administration_building.JPG",
+      "originalFile": "https://upload.wikimedia.org/wikipedia/commons/1/19/FSCJ_Administration_building.JPG",
+      "changes": "Cropped to 4:3 and resized",
+      "checkedOn": "2026-12-09"
+    }
+  },
+  "sources": [
+    {
+      "id": "usdoe-dapip",
+      "title": "U.S. Department of Education DAPIP: institutional accreditation records",
+      "url": "https://ope.ed.gov/dapip/#/download-data-files",
+      "checkedOn": "2026-12-09"
+    },
+    {
+      "id": "fscj-tuition",
+      "title": "Florida State College at Jacksonville: tuition and fees",
+      "url": "https://www.fscj.edu/student-financial-services/tuition-and-fees",
+      "checkedOn": "2026-12-09"
+    },
+    {
+      "id": "fscj-bach",
+      "title": "FSCJ College Catalog: bachelor’s degrees, admission and graduation requirements",
+      "url": "https://catalog.fscj.edu/academics/degree-certificate-programs/bachelors-degrees",
+      "checkedOn": "2026-12-09"
+    },
+    {
+      "id": "fscj-aa",
+      "title": "FSCJ College Catalog: Associate in Arts degree requirements",
+      "url": "https://catalog.fscj.edu/academics/degree-certificate-programs/associate-in-arts-degree",
+      "checkedOn": "2026-12-09"
+    }
+  ],
+  "facts": [
+    {
+      "label": "Accreditation",
+      "value": "SACSCOC",
+      "note": "Southern Association of Colleges and Schools Commission on Colleges; reported active.",
+      "sourceIds": [
+        "usdoe-dapip"
+      ]
+    },
+    {
+      "label": "Tuition",
+      "value": "$104.88 per credit (Florida residents, lower division)",
+      "note": "Upper-division courses are $116.52 per credit for residents. Non-residents pay $401.27, or $218.55 lower division and $227.09 upper division for online courses; eligible Georgia residents pay the same reduced rates. Lab and other fees can apply.",
+      "sourceIds": [
+        "fscj-tuition"
+      ]
+    },
+    {
+      "label": "Transfer credit cap",
+      "value": "Up to 75% of a degree (derived)",
+      "note": "Derived from the 25% residency rule: about 90 of 120 credits for a bachelor’s or 45 of 60 for an associate degree. Bachelor’s admission requires an associate degree or at least 60 transferable credits.",
+      "sourceIds": [
+        "fscj-bach",
+        "fscj-aa"
+      ]
+    },
+    {
+      "label": "Residency requirement",
+      "value": "25% of credits at FSCJ",
+      "note": "For example, 30 credits of a 120-credit bachelor’s degree. Credit by examination and credit for prior learning do not count toward residency.",
+      "sourceIds": [
+        "fscj-bach",
+        "fscj-aa"
+      ]
+    }
+  ],
+  "pros": [
+    {
+      "text": "Non-residents taking online courses pay $218.55 to $227.09 per credit.",
+      "sourceIds": [
+        "fscj-tuition"
+      ]
+    },
+    {
+      "text": "Tuition has not increased since 2018–19.",
+      "sourceIds": [
+        "fscj-tuition"
+      ]
+    }
+  ],
+  "cons": [
+    {
+      "text": "Exam and prior learning credit do not count toward the 25% residency.",
+      "sourceIds": [
+        "fscj-bach"
+      ]
+    },
+    {
+      "text": "Bachelor’s admission requires an associate degree or 60 transferable credits.",
+      "sourceIds": [
+        "fscj-bach"
+      ]
+    }
+  ],
+  "bestFor": [
+    "Florida and Georgia residents who want an affordable associate or bachelor’s degree, including online."
+  ],
+  "notFor": [
+    "Students without 60 credits who want to enter a bachelor’s program directly."
+  ],
+  "faq": [
+    {
+      "question": "How much is FSCJ tuition?",
+      "answer": "FSCJ lists $104.88 per lower-division credit and $116.52 per upper-division credit for Florida residents. Non-residents pay $401.27, or $218.55 to $227.09 for online courses."
+    },
+    {
+      "question": "How many credits can I transfer to FSCJ?",
+      "answer": "At least 25% of a degree’s credits must be earned at FSCJ, and exam or prior learning credit does not count toward that. For a 120-credit bachelor’s, up to about 90 credits could come from elsewhere."
+    },
+    {
+      "question": "Is FSCJ accredited?",
+      "answer": "Yes. Florida State College at Jacksonville is institutionally accredited by the Southern Association of Colleges and Schools Commission on Colleges (SACSCOC)."
+    }
+  ],
+  "requestPlanHref": "/request-plan.html?school=Florida%20State%20College%20at%20Jacksonville"
+}
