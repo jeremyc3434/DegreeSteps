@@ -41,7 +41,7 @@ async function noOverflow(page){const sizes=await page.evaluate(()=>({screen:inn
       if(await nativeMenu.count()&&!await nativeMenu.evaluate(node=>node.open)){
         await nativeMenu.locator('summary').click();assert(await nativeMenu.evaluate(node=>node.open));
       }else{
-        const menu=page.locator('header button[aria-expanded]').first();
+        const menu=page.locator('header button.ds-header-toggle').first();
         if(await menu.count()&&await menu.isVisible()){await menu.click();assert.equal(await menu.getAttribute('aria-expanded'),'true');}
       }
       for(const name of ['Degrees','Transfer courses','Community','My plan','Sign in'])assert(await page.locator('header').getByRole('link',{name,exact:true}).first().isVisible(),name+' is reachable from the phone menu');
