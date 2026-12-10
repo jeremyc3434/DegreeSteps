@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "school": "University of Nebraska at Omaha",
+  "shortName": "UNO",
+  "slug": "university-of-nebraska-at-omaha",
+  "officialUrl": "https://www.unomaha.edu/",
+  "seoTitle": "University of Nebraska Omaha: tuition and transfer credit",
+  "description": "University of Nebraska Omaha: $303 per credit online for Nebraska residents, $704 non-resident, and up to 64 transfer hours from two-year colleges.",
+  "verdict": "A public university in Omaha, Nebraska. Its Division of Continuing Studies offers adult bachelor’s degrees online and on campus. In 2026–27, most online undergraduate courses cost $303 per credit for Nebraska residents and $704 for non-residents, and adult-degree students complete at least 30 hours at UNO.",
+  "primaryAction": {
+    "label": "Build my plan at this school",
+    "href": "/portal.html?school=University%20of%20Nebraska%20at%20Omaha"
+  },
+  "actionNote": "Free to use. UNO decides how your credit applies.",
+  "checkedOn": "2026-12-10",
+  "campusPhoto": {
+    "src": "/images/schools/university-of-nebraska-at-omaha.webp",
+    "width": 1200,
+    "height": 900,
+    "campus": "Henningson Memorial Campanile, main campus",
+    "alt": "The lit Henningson Memorial Campanile at the University of Nebraska Omaha at night, seen down a campus walkway lined with plantings.",
+    "credit": {
+      "title": "Henningson Memorial Campanile 2023.jpg",
+      "author": "Declan M. Martin",
+      "license": "Public domain (released by the author)",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/File:Henningson_Memorial_Campanile_2023.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Henningson_Memorial_Campanile_2023.jpg",
+      "originalFile": "https://upload.wikimedia.org/wikipedia/commons/6/61/Henningson_Memorial_Campanile_2023.jpg",
+      "changes": "Cropped to 4:3 and resized",
+      "checkedOn": "2026-12-10"
+    }
+  },
+  "sources": [
+    {
+      "id": "usdoe-dapip",
+      "title": "U.S. Department of Education DAPIP: institutional accreditation records",
+      "url": "https://ope.ed.gov/dapip/#/download-data-files",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "uno-tuition",
+      "title": "University of Nebraska at Omaha: tuition rates, 2026–2027",
+      "url": "https://www.unomaha.edu/accounting-services/cashiering-and-student-accounts/tuition-fees-and-refunds/tuition-rates.php",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "uno-transfer",
+      "title": "University of Nebraska Omaha Catalog: undergraduate transfer credit",
+      "url": "https://catalog.unomaha.edu/aboutuno/registration-to-graduation/undergraduate-transfer-credit/",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "uno-dcs",
+      "title": "University of Nebraska Omaha Catalog: Division of Continuing Studies",
+      "url": "https://catalog.unomaha.edu/undergraduate/college-public-affairs-community-service/division-continuing-studies/",
+      "checkedOn": "2026-12-10"
+    }
+  ],
+  "facts": [
+    {
+      "label": "Accreditation",
+      "value": "HLC",
+      "note": "Higher Learning Commission; reported active.",
+      "sourceIds": [
+        "usdoe-dapip"
+      ]
+    },
+    {
+      "label": "Tuition",
+      "value": "$303 per credit online (Nebraska residents)",
+      "note": "2026–27 online rate for Arts & Sciences, education, CPACS and most other colleges; non-residents pay $704 and Omaha Urban Rate students $485. Business, aviation, criminal justice and IS&T courses cost more. On campus, residents pay $275 per credit and non-residents $865. Tuition only; fees are extra.",
+      "sourceIds": [
+        "uno-tuition"
+      ]
+    },
+    {
+      "label": "Transfer credit cap",
+      "value": "Up to 90 of 120 credits (derived)",
+      "note": "Derived from the 30-hour residency rule. No more than 64 semester hours can come from two-year colleges, and no more than 30 hours from exams and credit by department.",
+      "sourceIds": [
+        "uno-transfer",
+        "uno-dcs"
+      ]
+    },
+    {
+      "label": "Residency requirement",
+      "value": "30 credit hours at UNO",
+      "note": "The Division of Continuing Studies residency requirement for its adult bachelor’s degrees. Exam credit and credit for prior learning cannot count toward terminal residency requirements.",
+      "sourceIds": [
+        "uno-dcs",
+        "uno-transfer"
+      ]
+    }
+  ],
+  "pros": [
+    {
+      "text": "Online courses in most colleges cost the same $303 per credit for residents.",
+      "sourceIds": [
+        "uno-tuition"
+      ]
+    },
+    {
+      "text": "The adult-degree division accepts credit from many accredited institutions.",
+      "sourceIds": [
+        "uno-dcs"
+      ]
+    }
+  ],
+  "cons": [
+    {
+      "text": "Only 64 hours can come from two-year colleges.",
+      "sourceIds": [
+        "uno-transfer"
+      ]
+    },
+    {
+      "text": "Online non-resident tuition is more than twice the resident rate.",
+      "sourceIds": [
+        "uno-tuition"
+      ]
+    }
+  ],
+  "bestFor": [
+    "Nebraska and nearby-state adults who want a public university bachelor’s with a generous transfer policy."
+  ],
+  "notFor": [
+    "Students bringing more than 64 hours of community college credit."
+  ],
+  "faq": [
+    {
+      "question": "How much is University of Nebraska Omaha tuition?",
+      "answer": "For 2026–27, most online undergraduate courses cost $303 per credit for Nebraska residents and $704 for non-residents. On campus, residents pay $275 per credit and non-residents $865, before fees."
+    },
+    {
+      "question": "How many credits can I transfer to UNO?",
+      "answer": "Up to 64 semester hours can come from two-year colleges. Adult-degree students in the Division of Continuing Studies must complete at least 30 hours at UNO, so up to about 90 of 120 credits can come from elsewhere."
+    },
+    {
+      "question": "Is the University of Nebraska at Omaha accredited?",
+      "answer": "Yes. The University of Nebraska at Omaha is institutionally accredited by the Higher Learning Commission (HLC)."
+    }
+  ],
+  "requestPlanHref": "/request-plan.html?school=University%20of%20Nebraska%20at%20Omaha"
+}
