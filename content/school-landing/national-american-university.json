@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "school": "National American University",
+  "shortName": "NAU",
+  "slug": "national-american-university",
+  "officialUrl": "https://www.national.edu/",
+  "seoTitle": "National American University: tuition and transfer",
+  "description": "National American University: $380 per quarter credit, falling as you earn credits, and 25% of program credits at NAU.",
+  "verdict": "A private for-profit university based in Rapid City, South Dakota, offering online associate, bachelor’s and graduate programs. Undergraduate tuition starts at $380 per quarter credit and drops to as low as $304 as credits are earned, and at least 25% of program credits must be taken at NAU.",
+  "primaryAction": {
+    "label": "Build my plan at this school",
+    "href": "/portal.html?school=National%20American%20University"
+  },
+  "actionNote": "Free to use. NAU decides how your credit applies.",
+  "checkedOn": "2026-12-09",
+  "cityMap": {
+    "src": "/images/schools/national-american-university-map.webp",
+    "srcset": "/images/schools/national-american-university-map-480.webp 480w, /images/schools/national-american-university-map-780.webp 780w, /images/schools/national-american-university-map.webp 960w",
+    "sizes": "(max-width: 680px) calc(100vw - 40px), (max-width: 1280px) 38vw, 480px",
+    "width": 960,
+    "height": 720,
+    "alt": "Map of west Rapid City, South Dakota, with an orange pin labeled NAU at Jackson Boulevard near Canyon Lake.",
+    "caption": "Rapid City, SD · National American University headquarters; programs are offered online",
+    "lat": 44.0609068,
+    "lon": -103.2869654,
+    "zoom": 14,
+    "address": "National American University, 4020 Jackson Blvd., Rapid City, SD"
+  },
+  "sources": [
+    {
+      "id": "usdoe-dapip",
+      "title": "U.S. Department of Education DAPIP: institutional accreditation records",
+      "url": "https://ope.ed.gov/dapip/#/download-data-files",
+      "checkedOn": "2026-12-09"
+    },
+    {
+      "id": "natam-tuition",
+      "title": "National American University: 2026–27 award year tuition and fees",
+      "url": "https://www.national.edu/tuition-and-fees/",
+      "checkedOn": "2026-12-09"
+    },
+    {
+      "id": "natam-catalog",
+      "title": "National American University 2026–2027 Catalog (September 2026): graduation requirements and transfer of credit",
+      "url": "https://www.national.edu/wp-content/uploads/2026/09/2026-2027-NAU-Catalog-September-2026.pdf",
+      "checkedOn": "2026-12-09"
+    },
+    {
+      "id": "natam-hlc",
+      "title": "Higher Learning Commission: National American University statement of accreditation status",
+      "url": "https://www.hlcommission.org/institution/1967/?Action=ShowBasic&instid=1967",
+      "checkedOn": "2026-12-09"
+    }
+  ],
+  "facts": [
+    {
+      "label": "Accreditation",
+      "value": "HLC",
+      "note": "Higher Learning Commission; accredited. HLC reaffirmed accreditation in August 2025 with monitoring, and listed a focused visit on budget and finances for October 12, 2026.",
+      "sourceIds": [
+        "usdoe-dapip",
+        "natam-hlc"
+      ]
+    },
+    {
+      "label": "Tuition",
+      "value": "$380 per quarter credit (first 45 credits earned)",
+      "note": "2026–27 general rate: $342 per quarter credit after 45 credits, $323 after 90 and $304 after 135. Alumni, active-duty military ($166.66) and veteran ($200) rates are lower. Fees include $100 technology fee per course and a $75 one-time matriculation fee.",
+      "sourceIds": [
+        "natam-tuition"
+      ]
+    },
+    {
+      "label": "Transfer credit cap",
+      "value": "Up to 75% of program credits (derived)",
+      "note": "Derived from the 25% residency rule; for a 180-quarter-credit bachelor’s degree that is up to 135 quarter credits. Transfer credit is not granted for capstone courses.",
+      "sourceIds": [
+        "natam-catalog"
+      ]
+    },
+    {
+      "label": "Residency requirement",
+      "value": "25% of program credits at NAU",
+      "note": "Unless a degree or articulation agreement says otherwise. Prior learning credit does not count toward the 25%. Bachelor’s degrees require at least 180 quarter credits.",
+      "sourceIds": [
+        "natam-catalog"
+      ]
+    }
+  ],
+  "pros": [
+    {
+      "text": "Tuition per credit falls as students earn more credits.",
+      "sourceIds": [
+        "natam-tuition"
+      ]
+    },
+    {
+      "text": "Up to 75% of a program can come from transfer or prior learning.",
+      "sourceIds": [
+        "natam-catalog"
+      ]
+    }
+  ],
+  "cons": [
+    {
+      "text": "Credits are quarter credits, so a bachelor’s needs 180.",
+      "sourceIds": [
+        "natam-catalog"
+      ]
+    },
+    {
+      "text": "HLC is monitoring the university’s finances.",
+      "sourceIds": [
+        "natam-hlc"
+      ]
+    }
+  ],
+  "bestFor": [
+    "Adults with prior credit or military training who want an online degree with falling per-credit tuition."
+  ],
+  "notFor": [
+    "Students who want a large campus or a lower-risk institutional finance profile."
+  ],
+  "faq": [
+    {
+      "question": "How much is National American University tuition?",
+      "answer": "NAU lists $380 per quarter credit for undergraduates with up to 45 credits earned, falling to $342, $323 and $304 as more credits are earned. Veterans pay $200 and active-duty military $166.66 per credit. A $100 technology fee applies per course."
+    },
+    {
+      "question": "How many credits can I transfer to National American University?",
+      "answer": "At least 25% of program credits must be taken at NAU, and prior learning credit does not count toward that share. For a 180-quarter-credit bachelor’s degree, up to about 135 quarter credits could come from transfer or prior learning."
+    },
+    {
+      "question": "Is National American University accredited?",
+      "answer": "Yes. National American University is accredited by the Higher Learning Commission (HLC). HLC reaffirmed accreditation in 2025 with monitoring and scheduled a focused visit on budget and finances for October 2026."
+    }
+  ],
+  "requestPlanHref": "/request-plan.html?school=National%20American%20University"
+}

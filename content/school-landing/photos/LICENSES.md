@@ -429,3 +429,37 @@ Static map images used in the header-photo slot when a school landing has no `ca
 - License: CC BY-SA 3.0, https://creativecommons.org/licenses/by-sa/3.0/
 - Changes: Cropped to 4:3 and resized to 1200×900
 - Checked: 2026-12-09
+
+## lsu-shreveport.webp
+- Subject: Benches on a brick plaza facing a wide lawn and the arched University Center building at LSU Shreveport.
+- Source: https://commons.wikimedia.org/wiki/File:University_Center_plaza_(Louisiana_State_University_Shreveport).jpg
+- Original: https://upload.wikimedia.org/wikipedia/commons/0/07/University_Center_plaza_%28Louisiana_State_University_Shreveport%29.jpg
+- Author: Denniswhenderson
+- License: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+- Changes: Cropped to 4:3 and resized to 1200×900
+- Checked: 2026-12-09
+
+## national-american-university-map.webp, national-american-university-map-780.webp, national-american-university-map-480.webp
+- Subject: National American University, 4020 Jackson Blvd., Rapid City, SD, zoom 14 (44.0609068, -103.2869654; OSM/Photon)
+- Sizes: 960×720, 780×585, 480×360, WebP
+- Caption on page: “Rapid City, SD · National American University headquarters; programs are offered online”
+- Map data © OpenStreetMap contributors (ODbL)
+- Why a map: Wikimedia Commons has no National American University campus photos.
+
+## purdue-university.webp
+- Subject: The Engineering Fountain and Purdue Bell Tower on a sunny day, with a lawn, young trees and a columned hall in the background.
+- Source: https://commons.wikimedia.org/wiki/File:Engineering_Fountain_Purdue_University_2016_03.jpg
+- Original: https://upload.wikimedia.org/wikipedia/commons/5/53/Engineering_Fountain_Purdue_University_2016_03.jpg
+- Author: Julian Herzog
+- License: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+- Changes: Cropped to 4:3 and resized to 1200×900
+- Checked: 2026-12-09
+
+## university-of-oklahoma.webp
+- Subject: David L. Boren Hall, a red-brick building with a clock tower and an Honors College sign, beside an OU banner on the Norman campus.
+- Source: https://commons.wikimedia.org/wiki/File:David_L._Boren_Hall.jpg
+- Original: https://upload.wikimedia.org/wikipedia/commons/3/3c/David_L._Boren_Hall.jpg
+- Author: Vacatio
+- License: CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/
+- Changes: Cropped to 4:3 and resized to 1200×900
+- Checked: 2026-12-09
