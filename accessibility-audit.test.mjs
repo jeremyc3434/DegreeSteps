@@ -1,0 +1,54 @@
+/** Accessibility and consistency audit fixes (2026-12-10). Reads the built site; no network or browser. */
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync,readdirSync,existsSync} from 'node:fs';
+import {resolve} from 'node:path';
+const root=import.meta.dirname,read=path=>readFileSync(resolve(root,path),'utf8');
+
+test('rankings fact lists hold only dt and dd groups (axe definition-list)',()=>{
+ for(const view of ['rankings/index.html','rankings/campus/index.html','rankings/military/index.html']){
+  const html=read('dist/'+view),lists=[...html.matchAll(/<dl class="rankings-facts">(.*?)<\/dl>/gs)].map(m=>m[1]);
+  assert(lists.length>=12,view);
+  for(const list of lists)for(const [,group] of list.matchAll(/<div[^>]*>(.*?)<\/div>/gs)){
+   const children=[...group.matchAll(/<(\/?)([a-z]+)\b[^>]*>/g)];let depth=0;
+   for(const [,close,tag] of children){if(!close&&depth===0)assert(['dt','dd'].includes(tag),view+': '+tag+' directly inside a fact group');if(close)depth--;else if(!['br','img','input'].includes(tag))depth++;}
+  }
+ }
+ assert.doesNotMatch(read('dist/rankings.js'),/<\/dd><small>/);
+});
+
+test('plan "where else" links name the course after their visible text (axe label-content-name-mismatch)',()=>{
+ const html=read('dist/degree-plans/wgu-business-management/index.html'),links=[...html.matchAll(/<a class="public-plan-elsewhere"([^>]*)>(.*?)<\/a>/gs)];
+ assert(links.length>0);
+ for(const [,attributes,body] of links){assert.doesNotMatch(attributes,/aria-label/);assert.match(body,/^Where else this course counts<span class="ds-visually-hidden">: .+<\/span>$/);}
+});
+
+test('career guides fold their complete source lists',()=>{
+ const guides=[];const walk=dir=>{for(const entry of readdirSync(dir,{withFileTypes:true}))if(entry.isDirectory())walk(resolve(dir,entry.name));else if(entry.name==='index.html')guides.push(resolve(dir,entry.name));};
+ walk(resolve(root,'dist/careers'));
+ let folded=0;
+ for(const file of guides){
+  const html=readFileSync(file,'utf8'),section=html.match(/<section id="sources" class="article-sources">(.*?)<\/section>/s);
+  if(!section)continue;
+  const fold=section[1].match(/^<h2>Sources<\/h2><details class="article-sources-fold"><summary>Show all (\d+) sources<\/summary><ul class="source-list">(.*)<\/ul><\/details>$/s);
+  assert(fold,file+' folds its sources');
+  assert.equal((fold[2].match(/<li>/g)||[]).length,Number(fold[1]),file+' count matches');
+  folded++;
+ }
+ assert(folded>=22,'career guides with folded sources: '+folded);
+ for(const id of ['business','technology','ai-careers'])for(const source of JSON.parse(read('content/careers/'+id+'.json')).sources)assert(read('dist/careers/'+id+'/index.html').includes('href="'+source.url.replace(/&/g,'&amp;')+'"'),id+' keeps '+source.url);
+});
+
+test('the school directory has a section heading and workspace skip links stay first',()=>{
+ assert.match(read('dist/schools/index.html'),/<h1>[^<]*<\/h1>.*?<h2 id="school-grid-title" class="ds-visually-hidden">All schools<\/h2><article class="school-card">/s);
+ const shell=read('dist/app-shell.js');
+ for(const skip of ['start-skip','pf-skip','starter-review-skip'])assert(new RegExp('\\.'+skip+'[,)]').test(shell),skip);
+ assert.match(read('dist/start.html'),/<body[^>]*>\s*<a class="start-skip" href="#start-app">/);
+});
+
+test('course-category pills meet text contrast on their tint',()=>{
+ const css=read('dist/public-design.css');
+ assert.match(css,/--cat-courses-ink:#B84F00;/);
+ assert.match(css,/\.source-group-count \{[^}]*color:var\(--cat-ink,var\(--cat\)\)/);
+ assert.match(css,/\.source-card > \.source-kind \{[^}]*color:var\(--cat-ink,var\(--cat\)\)/);
+});
