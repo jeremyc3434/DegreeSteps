@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "school": "University of Louisville",
+  "shortName": "UofL",
+  "slug": "university-of-louisville",
+  "officialUrl": "https://louisville.edu/",
+  "seoTitle": "University of Louisville: tuition and transfer credit",
+  "description": "University of Louisville: $568 per credit for 100% online programs, and 30 of your last 36 hours earned at UofL.",
+  "verdict": "A public research university in Louisville, Kentucky, offering bachelor’s degrees on campus and in 100% online programs. Online program tuition is $568 per credit for residents and non-residents alike in 2026–27, and students must complete 30 of their last 36 hours and at least 25% of the degree at UofL.",
+  "primaryAction": {
+    "label": "Build my plan at this school",
+    "href": "/portal.html?school=University%20of%20Louisville"
+  },
+  "actionNote": "Free to use. UofL decides how your credit applies.",
+  "checkedOn": "2026-12-10",
+  "campusPhoto": {
+    "src": "/images/schools/university-of-louisville.webp",
+    "width": 1200,
+    "height": 900,
+    "campus": "Abell Administration Center, Health Sciences Campus",
+    "alt": "The Abell Administration Center at the University of Louisville, a tall classical stone building with a grand front staircase under a blue sky.",
+    "credit": {
+      "title": "Abell Administration Center.jpg",
+      "author": "S. Harrison, University of Louisville",
+      "license": "Public domain (Public Domain Mark)",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Abell_Administration_Center.jpg",
+      "originalFile": "https://upload.wikimedia.org/wikipedia/commons/d/da/Abell_Administration_Center.jpg",
+      "changes": "Cropped to 4:3 and resized",
+      "checkedOn": "2026-12-10"
+    }
+  },
+  "sources": [
+    {
+      "id": "usdoe-dapip",
+      "title": "U.S. Department of Education DAPIP: institutional accreditation records",
+      "url": "https://ope.ed.gov/dapip/#/download-data-files",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "uofl-tuition",
+      "title": "University of Louisville Bursar: Fall 2026, Spring 2027 and Summer 2027 tuition",
+      "url": "https://student.louisville.edu/office-bursar/bursar-fall-2026-spring-2027-summer-2027-tuition",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "uofl-grad",
+      "title": "University of Louisville Undergraduate Catalog: graduation requirements",
+      "url": "https://catalog.louisville.edu/undergraduate/university-academic-policies/graduation/",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "uofl-credits",
+      "title": "University of Louisville Admissions: bringing credits into UofL",
+      "url": "https://louisville.edu/admissions/apply/bringing-credits-uofl",
+      "checkedOn": "2026-12-10"
+    }
+  ],
+  "facts": [
+    {
+      "label": "Accreditation",
+      "value": "SACSCOC",
+      "note": "Southern Association of Colleges and Schools Commission on Colleges; reported active.",
+      "sourceIds": [
+        "usdoe-dapip"
+      ]
+    },
+    {
+      "label": "Tuition",
+      "value": "$568 per credit (100% online programs)",
+      "note": "Same rate for residents and non-residents in online programs, plus a $10 per credit online course fee. On campus, Kentucky residents pay $6,807 per full-time semester or $568 per credit part time; non-residents pay $14,980 or $1,249.",
+      "sourceIds": [
+        "uofl-tuition"
+      ]
+    },
+    {
+      "label": "Transfer credit cap",
+      "value": "Up to 90 of 120 credits (derived)",
+      "note": "Derived from the 25% residency rule. At least 60 hours must come from an accredited four-year institution, so community college credit counts for no more than about 60 hours.",
+      "sourceIds": [
+        "uofl-grad"
+      ]
+    },
+    {
+      "label": "Residency requirement",
+      "value": "30 of the last 36 hours at UofL",
+      "note": "Plus at least 25% of the degree’s credit hours, and transfer students must take at least 12 hours in their major at UofL.",
+      "sourceIds": [
+        "uofl-grad",
+        "uofl-credits"
+      ]
+    }
+  ],
+  "pros": [
+    {
+      "text": "Online program students pay the same rate regardless of state.",
+      "sourceIds": [
+        "uofl-tuition"
+      ]
+    },
+    {
+      "text": "Up to 90 credits can come from elsewhere toward a 120-hour degree.",
+      "sourceIds": [
+        "uofl-grad"
+      ]
+    }
+  ],
+  "cons": [
+    {
+      "text": "30 of the last 36 hours must be taken at UofL.",
+      "sourceIds": [
+        "uofl-grad",
+        "uofl-credits"
+      ]
+    },
+    {
+      "text": "At least 60 hours must come from four-year institutions.",
+      "sourceIds": [
+        "uofl-grad"
+      ]
+    }
+  ],
+  "bestFor": [
+    "Adults with prior credit who want a public research university degree, including fully online programs."
+  ],
+  "notFor": [
+    "Students with mostly community college credit beyond 60 hours."
+  ],
+  "faq": [
+    {
+      "question": "How much is University of Louisville tuition?",
+      "answer": "UofL lists $568 per credit for students in 100% online programs, the same for residents and non-residents, plus a $10 per credit online fee. On campus, Kentucky residents pay $6,807 per full-time semester in 2026–27."
+    },
+    {
+      "question": "How many credits can I transfer to the University of Louisville?",
+      "answer": "At least 25% of the degree and 30 of the last 36 hours must be completed at UofL, so up to about 90 of 120 credits can come from elsewhere. At least 60 hours must come from four-year institutions."
+    },
+    {
+      "question": "Is the University of Louisville accredited?",
+      "answer": "Yes. The University of Louisville is institutionally accredited by the Southern Association of Colleges and Schools Commission on Colleges (SACSCOC)."
+    }
+  ],
+  "requestPlanHref": "/request-plan.html?school=University%20of%20Louisville"
+}

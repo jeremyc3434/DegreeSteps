@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "school": "Western Kentucky University",
+  "shortName": "WKU",
+  "slug": "western-kentucky-university",
+  "officialUrl": "https://www.wku.edu/",
+  "seoTitle": "Western Kentucky University: tuition and transfer",
+  "description": "Western Kentucky University: $551 per credit for distance learning regardless of residency, and 25% of credits earned at WKU.",
+  "verdict": "A public university in Bowling Green, Kentucky, offering bachelor’s degrees on campus and online. Distance learning courses cost $551 per credit for 2026–27 regardless of residency, Kentucky residents pay $6,138 per full-time semester on campus, and at least 25% of a degree must be earned at WKU.",
+  "primaryAction": {
+    "label": "Build my plan at this school",
+    "href": "/portal.html?school=Western%20Kentucky%20University"
+  },
+  "actionNote": "Free to use. WKU decides how your credit applies.",
+  "checkedOn": "2026-12-10",
+  "campusPhoto": {
+    "src": "/images/schools/western-kentucky-university.webp",
+    "width": 1200,
+    "height": 900,
+    "campus": "Main campus, Bowling Green",
+    "alt": "A landscaped plaza with a red sculpture and green lawns at Western Kentucky University, with Guthrie Tower in the distance.",
+    "credit": {
+      "title": "WKU Center Campas.jpg",
+      "author": "Bbadgett",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:WKU_Center_Campas.jpg",
+      "originalFile": "https://upload.wikimedia.org/wikipedia/commons/4/4d/WKU_Center_Campas.jpg",
+      "changes": "Cropped to 4:3 and resized",
+      "checkedOn": "2026-12-10"
+    }
+  },
+  "sources": [
+    {
+      "id": "usdoe-dapip",
+      "title": "U.S. Department of Education DAPIP: institutional accreditation records",
+      "url": "https://ope.ed.gov/dapip/#/download-data-files",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "wku-tuition",
+      "title": "Western Kentucky University: tuition and fees schedule, Fall 2026/Spring 2027",
+      "url": "https://www.wku.edu/billing/tuition_fees_2627.php",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "wku-degreq",
+      "title": "WKU Undergraduate Catalog: degree requirements and residence requirements",
+      "url": "https://catalog.wku.edu/undergraduate/academic-information/degree-requirements/",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "wku-transfer",
+      "title": "WKU Undergraduate Catalog: transfer of credits",
+      "url": "https://catalog.wku.edu/undergraduate/academic-information/transfer-credits/",
+      "checkedOn": "2026-12-10"
+    }
+  ],
+  "facts": [
+    {
+      "label": "Accreditation",
+      "value": "SACSCOC",
+      "note": "Southern Association of Colleges and Schools Commission on Colleges; reported active.",
+      "sourceIds": [
+        "usdoe-dapip"
+      ]
+    },
+    {
+      "label": "Tuition",
+      "value": "$551 per credit (distance learning)",
+      "note": "2026–27 rate for online courses, regardless of residency or hours; there is no full-time distance rate. On campus, Kentucky residents pay $6,138 per full-time semester or $511.50 per credit part time; non-residents pay $13,500 or $1,125.",
+      "sourceIds": [
+        "wku-tuition"
+      ]
+    },
+    {
+      "label": "Transfer credit cap",
+      "value": "Up to 90 of 120 credits (derived)",
+      "note": "Derived from the 25% residency rule. Community college work transfers as lower-division credit.",
+      "sourceIds": [
+        "wku-degreq",
+        "wku-transfer"
+      ]
+    },
+    {
+      "label": "Residency requirement",
+      "value": "25% of the degree at WKU",
+      "note": "For example, 30 hours of a 120-hour bachelor’s. At least one-third of the hours in the major and minor must also be earned at WKU.",
+      "sourceIds": [
+        "wku-degreq",
+        "wku-transfer"
+      ]
+    }
+  ],
+  "pros": [
+    {
+      "text": "Online students pay the same rate regardless of state.",
+      "sourceIds": [
+        "wku-tuition"
+      ]
+    },
+    {
+      "text": "Only 25% of the degree must be taken at WKU.",
+      "sourceIds": [
+        "wku-degreq"
+      ]
+    }
+  ],
+  "cons": [
+    {
+      "text": "There is no full-time discount for distance learning.",
+      "sourceIds": [
+        "wku-tuition"
+      ]
+    },
+    {
+      "text": "One-third of major and minor hours must be taken at WKU.",
+      "sourceIds": [
+        "wku-transfer"
+      ]
+    }
+  ],
+  "bestFor": [
+    "Adults with prior credit who want an affordable online bachelor’s from a public university."
+  ],
+  "notFor": [
+    "Students wanting a flat full-time rate for online study."
+  ],
+  "faq": [
+    {
+      "question": "How much is WKU tuition?",
+      "answer": "WKU lists $551 per credit for distance learning courses in 2026–27, regardless of residency. On campus, Kentucky residents pay $6,138 per full-time semester or $511.50 per credit part time."
+    },
+    {
+      "question": "How many credits can I transfer to WKU?",
+      "answer": "At least 25% of a degree must be earned through instruction at WKU, so up to about 90 of 120 credits can come from transfer or exam credit. One-third of major and minor hours must be taken at WKU."
+    },
+    {
+      "question": "Is Western Kentucky University accredited?",
+      "answer": "Yes. Western Kentucky University is institutionally accredited by the Southern Association of Colleges and Schools Commission on Colleges (SACSCOC)."
+    }
+  ],
+  "requestPlanHref": "/request-plan.html?school=Western%20Kentucky%20University"
+}
