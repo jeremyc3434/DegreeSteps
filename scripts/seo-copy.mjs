@@ -17,7 +17,10 @@ export function clampDescription(text,max=MAX_DESCRIPTION){
   const cut=clean.slice(0,max-1);
   const stop=Math.max(cut.lastIndexOf('. '),cut.lastIndexOf('; '));
   if(stop>60)return cut.slice(0,stop+1).replace(/;$/,'.');
-  return cut.slice(0,cut.lastIndexOf(' ')).replace(/[,:;\u2013-]+$/,'')+'.';
+  // Prefer the end of a list item over a bare word, so a list never ends on "…Sophia and." or "…pros."
+  const clause=cut.lastIndexOf(', ');
+  if(clause>90)return cut.slice(0,clause)+'.';
+  return cut.slice(0,cut.lastIndexOf(' ')).replace(/(?:\s+(?:and|or|the|a|an|of|to|with|for|plus))+$/i,'').replace(/[,:;\u2013-]+$/,'')+'.';
 }
 /** First title candidate that fits (brand added when it still fits) and has not been used by another page. */
 export function pickTitle(candidates,taken=new Set()){
