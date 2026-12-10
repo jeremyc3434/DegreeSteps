@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {brandTitle} from './seo-copy.mjs';
-import {renderEditorialSection} from './public-editorial.mjs';
+import {renderEditorialSection, renderPlanLinks} from './public-editorial.mjs';
 
 const hubPath = '/careers/';
 const pathwayHubPath = '/careers/professional-pathways/';
@@ -9,6 +9,8 @@ const hubCrumb = {name:'Careers by degree',path:hubPath};
 const pathwayCrumb = {name:'Professional pathways',path:pathwayHubPath};
 const reviewedOn = '2026-12-06';
 const sportManagementId = 'sports-management';
+const aiCareersId = 'ai-careers';
+const reviewLabel = new Intl.DateTimeFormat('en-US', {dateStyle:'long',timeZone:'UTC'});
 const projections = {
   title: 'BLS Table 1.2 · Occupational projections and characteristics',
   url: 'https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm'
@@ -54,8 +56,8 @@ async function loadGuide(id, label, {degreeFields} = {}) {
   return {...guide, id, label, professional, degreeFields, path:(professional ? pathwayHubPath : hubPath) + id + '/'};
 }
 
-export async function buildCareerPages({origin, subjects, availableSubjects, hasSportManagementPlans, esc, sourceLinks}) {
-  const degreeTopics = {...subjects, [sportManagementId]:'Sports management'};
+export async function buildCareerPages({origin, subjects, availableSubjects, hasSportManagementPlans, availablePlanPaths, esc, sourceLinks}) {
+  const degreeTopics = {...subjects, [aiCareersId]:'AI careers', [sportManagementId]:'Sports management'};
   const [degreeGuides, pathwayGuides] = await Promise.all([
     Promise.all(Object.entries(degreeTopics).map(([id, label]) => loadGuide(id, label))),
     Promise.all(pathways.map(([id, label, degreeFields]) => loadGuide(id, label, {degreeFields})))
@@ -70,16 +72,17 @@ export async function buildCareerPages({origin, subjects, availableSubjects, has
       }))
     }
   }];
+  const aiGuide = degreeGuides.find(guide => guide.id === aiCareersId);
   const hubTitle = 'What can you do with your degree?';
   const hub = {
     path:hubPath, title:hubTitle, seoTitle:'Careers by Degree: Jobs and Salaries | DegreeSteps',
     description:'Explore jobs, U.S. median pay, job growth and study formats by degree field. Find education and licensing routes for individual professions.',
-    crumbs:[hubCrumb],
+    date:aiGuide.reviewedOn || reviewedOn, crumbs:[hubCrumb],
     schema:collectionSchema(hubTitle, hubPath, [...degreeGuides, {title:'Professional pathways',path:pathwayHubPath}]),
     body:'<section class="site-container page-intro"><p class="page-context">Careers by degree</p><h1>' + esc(hubTitle) +
       '</h1><p class="page-lede">Compare jobs, pay and employment outlook across degree fields and specializations. See where online study can work and when you’ll need a lab, placement or supervised practice.</p>' +
       '<nav class="resource-subnav" aria-label="Explore careers"><a href="#degree-fields">Browse degree fields</a><a href="' +
-      pathwayHubPath + '">Explore professional pathways</a></nav></section>' +
+      aiGuide.path + '">Explore AI careers</a><a href="' + pathwayHubPath + '">Explore professional pathways</a></nav></section>' +
       '<section class="site-container site-section" id="degree-fields"><div class="section-heading"><div><h2>Explore degree fields</h2></div></div>' +
       '<div class="resource-grid article-index">' + degreeGuides.map(card).join('') + '</div></section>' +
       '<div class="site-container narrow-content article-body"><section><h2>Planning for a specific profession?</h2>' +
@@ -109,7 +112,9 @@ export async function buildCareerPages({origin, subjects, availableSubjects, has
     const {professional} = guide;
     const sections = professional ? guide.sections : [careerOutlook(guide), ...guide.sections];
     const action = professional ? null : degreeAction(guide.id, availableSubjects, hasSportManagementPlans);
-    const relatedTopic = {business:sportManagementId,[sportManagementId]:'business'}[guide.id];
+    const relatedTopic = {business:sportManagementId,[sportManagementId]:'business',[aiCareersId]:'technology'}[guide.id];
+    const planLinks = renderPlanLinks((guide.planLinks || []).filter(link => availablePlanPaths.has(link.href)));
+    const date = guide.reviewedOn || reviewedOn;
     const related = professional
       ? degreeGuides.filter(item => guide.degreeFields.includes(item.id))
       : [...degreeGuides.filter(item => item.id === relatedTopic),
@@ -119,20 +124,25 @@ export async function buildCareerPages({origin, subjects, availableSubjects, has
       : relatedTopic ? 'Related career guides' : 'Professional pathways from this field';
     const indexPath = professional ? pathwayHubPath : hubPath;
     return {
-      path:guide.path, title:guide.title, description:guide.description, kind:'article',
+      path:guide.path, date, title:guide.title, description:guide.description, kind:'article',
       seoTitle:brandTitle(guide.seoTitle),
       crumbs:[hubCrumb, ...(professional ? [pathwayCrumb] : []), {name:guide.label,path:guide.path}],
       schema:[{
         '@context':'https://schema.org', '@type':'Article', headline:guide.title, description:guide.description,
         mainEntityOfPage:origin + guide.path, image:origin + '/images/degreesteps-social.png',
-        dateModified:reviewedOn, author:{'@type':'Organization',name:'DegreeSteps',url:origin + '/about/'},
+        dateModified:date, author:{'@type':'Organization',name:'DegreeSteps',url:origin + '/about/'},
         publisher:{'@type':'Organization',name:'DegreeSteps',url:origin + '/'}, inLanguage:'en-US'
       }],
       body:'<article><header class="site-container article-header"><p class="page-context">' + topic + '</p><h1>' +
         esc(guide.title) + '</h1><p class="page-lede">' + esc(guide.lede) + '</p><div class="article-meta">' +
-        '<span>DegreeSteps</span><span>Reviewed <time datetime="' + reviewedOn + '">December 6, 2026</time></span></div></header>' +
-        '<div class="site-container article-layout">' + renderContents(sections, esc) + '<div class="article-body">' +
+        '<span>DegreeSteps</span><span>Reviewed <time datetime="' + esc(date) + '">' +
+        esc(reviewLabel.format(new Date(date + 'T00:00:00Z'))) + '</time></span></div>' +
+        (guide.id === 'technology' ? '<p class="intro-note">Interested in working with AI? <a href="' +
+          aiGuide.path + '">Explore AI careers</a> to compare roles and degree paths.</p>' : '') + '</header>' +
+        '<div class="site-container article-layout">' + renderContents(sections, esc, Boolean(planLinks)) + '<div class="article-body">' +
         sections.map((section, index) => renderEditorialSection(section, index)).join('') +
+        (planLinks ? '<section id="degree-plans"><h2>Compare reviewed degree plans</h2>' +
+          '<p>Open a plan to see its courses, transfer options and study format.</p>' + planLinks + '</section>' : '') +
         '<section id="sources" class="article-sources"><h2>Sources</h2>' +
         sourceLinks(professional ? guide.sources : [projections, ...guide.sources]) + '</section>' +
         (action ? '<section><h2>' + esc(action.heading) + '</h2><p>' + esc(action.text) +
@@ -145,19 +155,20 @@ export async function buildCareerPages({origin, subjects, availableSubjects, has
         (professional ? 'Browse all professional pathways' : 'Browse all degree career guides') + '</a></p></section>'
     };
   });
-  return [hub, pathwayHub, ...articles].map(page => ({...page, date:reviewedOn, section:'resources'}));
+  return [hub, pathwayHub, ...articles].map(page => ({date:reviewedOn, ...page, section:'resources'}));
 }
 
-function renderContents(sections, esc) {
+function renderContents(sections, esc, hasPlanLinks) {
   return '<nav class="article-toc" aria-label="On this page"><h2>On this page</h2><ol>' +
     sections.map(({heading}, index) => '<li><a href="#section-' + (index + 1) + '">' + esc(heading) + '</a></li>').join('') +
+    (hasPlanLinks ? '<li><a href="#degree-plans">Reviewed degree plans</a></li>' : '') +
     '<li><a href="#sources">Sources</a></li></ol></nav>';
 }
 
 function careerOutlook(guide) {
   return {
     heading:'Jobs, median pay and employment outlook',
-    paragraphs:['These occupations show different ways to use this field of study, including roles that take further training. For context, the U.S. median across all occupations was $50,980 in May 2025 and BLS projects 3.5% employment growth across all occupations from 2025 to 2035.'],
+    paragraphs:[guide.outlookIntro || 'These occupations show different ways to use this field of study, including roles that take further training. For context, the U.S. median across all occupations was $50,980 in May 2025 and BLS projects 3.5% employment growth across all occupations from 2025 to 2035.'],
     table:{
       caption:'U.S. occupation data from the Bureau of Labor Statistics',
       headers:['Occupation','Median annual pay','Projected growth','Annual openings','Typical way in'],
@@ -172,11 +183,12 @@ function careerOutlook(guide) {
 
 function degreeAction(id, availableSubjects, hasSportManagementPlans) {
   const sportManagement = id === sportManagementId;
-  if (sportManagement ? hasSportManagementPlans : availableSubjects.has(id)) {
+  const subject = id === aiCareersId ? 'technology' : id;
+  if (sportManagement ? hasSportManagementPlans : availableSubjects.has(subject)) {
     return {
       heading:'Compare degree plans in this field',
       text:'See the published coursework, transfer options and available study formats.',
-      href:sportManagement ? '/programs.html?q=Sports+Management' : '/programs.html?subject=' + id, label:'Browse matching degree plans'
+      href:sportManagement ? '/programs.html?q=Sports+Management' : '/programs.html?subject=' + subject, label:'Browse matching degree plans'
     };
   }
   if (sportManagement) {

@@ -42,6 +42,10 @@ Would you rather write for customers, explain how a product works, or help an or
 
 If you’re considering ministry, start with the role and the organization you want to serve. Ask what coursework, supervised experience, or denomination-specific credentials it expects. For nonprofit work, try building a volunteer project you can describe and measure. [See religion and ministry careers](https://degreesteps.com/careers/faith/)
 
+### AI careers
+
+What part of working with AI would you want to do? Build a feature, prepare the data it uses, or test where its answers go wrong. Pick one and try a small project before choosing a degree. [Compare careers in AI](https://degreesteps.com/careers/ai-careers/)
+
 ### Sports management
 
 What kind of work would you want to do on game day? Compare event operations, sponsorship sales, and athletics administration before choosing a sports management degree. Ask each school which local teams, venues, or athletics departments students can work with while earning the degree. [Compare sports management careers](https://degreesteps.com/careers/sports-management/)
@@ -275,6 +279,26 @@ The DegreeSteps guide brings job examples, national pay data, and questions for 
 **Button**
 
 [Compare sports management careers](https://degreesteps.com/careers/sports-management/)
+
+### AI careers
+
+**Subject**
+
+What kind of work would you like to do in AI?
+
+**Preview text**
+
+Try a small project to help you choose between software, data, and evaluation.
+
+**Body**
+
+Pick one task you’d like to spend an afternoon on. Build a small app that uses a model, clean and summarize a public dataset, or test a chatbot’s answers against a short set of examples you can check yourself.
+
+Save your work and write down one thing you’d improve. Then read a few job postings for roles that involve the work you enjoyed. Use the skills they ask for to compare the courses and projects offered in the degrees you’re considering.
+
+**Button**
+
+[Compare careers in AI](https://degreesteps.com/careers/ai-careers/)
 
 ## Source for wages and projections
 
