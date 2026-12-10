@@ -50,6 +50,16 @@
       "quote": "MT497 Bachelor's Capstone in Organizational Management 6",
       "capture": "content/source-captures/d6ebe8762cd7e8e5.txt",
       "sha256": "d6ebe8762cd7e8e583da3b28529f1bd1d77c3fc2f564b5cf9acde15e7ace9454"
+    },
+    {
+      "id": "pg-bs-communication-catalog-20261210",
+      "kind": "university",
+      "title": "Purdue Global 2026–2027 Catalog: Bachelor of Science in Communication",
+      "url": "https://catalog.purdueglobal.edu/undergraduate/social-behavioral-sciences/communication-bs/",
+      "checkedOn": "2026-12-10",
+      "quote": "CM499 Bachelor's Capstone in Communication 6",
+      "capture": "content/source-captures/e5d5230167038dd2.txt",
+      "sha256": "e5d5230167038dd2d0d98ec7698655b280f07e30fe8501615126c88cb6a16081"
     }
   ],
   "reviews": [
@@ -171,6 +181,49 @@
         },
         {
           "id": "pg-organizational-management-gpa",
+          "kind": "assessment",
+          "scope": "school-policy",
+          "type": "minimum-gpa",
+          "label": "Keep a 2.0 GPA to graduate",
+          "detail": "Purdue Global requires a minimum cumulative GPA of 2.0 for undergraduate non-nursing programs.",
+          "sourceIds": [
+            "pg-graduation-gpa-20261210"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "purdue-global-bs-communication-requirements-20261210",
+      "modelIds": [
+        "curriculum-purdue-global-bs-communication"
+      ],
+      "catalogYear": "2026-2027",
+      "modality": "online",
+      "programBindings": [
+        {
+          "modelId": "curriculum-purdue-global-bs-communication",
+          "degreeUrl": "https://catalog.purdueglobal.edu/undergraduate/social-behavioral-sciences/communication-bs/"
+        }
+      ],
+      "facts": [
+        {
+          "id": "pg-communication-capstone",
+          "kind": "attendance",
+          "scope": "course",
+          "type": "capstone-course-sequence",
+          "label": "Take the capstone at Purdue Global",
+          "detail": "CM499 Bachelor's Capstone in Communication (6 quarter credits) cannot be met with exam or other prior-learning credit. Plan it as a Purdue Global course in your last term.",
+          "courseCodes": [
+            "CM499"
+          ],
+          "prominent": true,
+          "sourceIds": [
+            "pg-bs-communication-catalog-20261210",
+            "pg-prior-learning-capstone-20261210"
+          ]
+        },
+        {
+          "id": "pg-communication-gpa",
           "kind": "assessment",
           "scope": "school-policy",
           "type": "minimum-gpa",

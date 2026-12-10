@@ -10,7 +10,7 @@ const [curriculum,baselines,quality,publication]=await Promise.all([
   read('dist/data/curricula/purdue-global.json'),read('dist/data/baseline-index.json'),
   read('dist/data/pathway-quality-report.json'),read('dist/data/publication-index.json')
 ]);
-const capstones={'curriculum-purdue-global-bs-business-administration':'MT499','curriculum-purdue-global-bs-human-resource-management':'HR499','curriculum-purdue-global-bs-organizational-management':'MT497'};
+const capstones={'curriculum-purdue-global-bs-business-administration':'MT499','curriculum-purdue-global-bs-human-resource-management':'HR499','curriculum-purdue-global-bs-organizational-management':'MT497','curriculum-purdue-global-bs-communication':'CM499'};
 
 for(const expected of fixture.programs){
   test(expected.modelId+' is a complete quarter-credit plan built only from Purdue Global’s published exam charts',async()=>{

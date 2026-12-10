@@ -1,29 +1,29 @@
 {
   "schemaRevision": "research-priorities-v1",
-  "revision": "research-priorities-v1:956e1c294cdae6cc9232218988dd81634603b5d4ea7d6e72a923b85c4484187e",
+  "revision": "research-priorities-v1:81a5154ac890e91d6204398264eef39b97c0fb4490e9f57a94905cb4e66e24ba",
   "asOf": "2026-12-10",
   "inputFingerprints": {
     "inventory": "5641a61bc3ad2f827256cb7c64f05d9e91e5d46720938a1033ab2eb1800c60b4",
-    "models": "015e4dbbc46c0bd8db23fa8017607a5bf1342dff3d06108ff94cf0b21442c572",
+    "models": "61b9369fb2a297593baa55921431763b690c564ad15e70b75c1e95cd66fec96e",
     "pathways": "35a06b9bdbde8accc95b880bd8a8c0e80e9ff68cbca594cd32265183e4563e19",
     "programCatalog": "85ee4459fcf96c73e6ac8f900e9aa0dba8e80b89150b8d9811fdf12577d38d9a",
-    "providerCoverage": "dd546fc542df70eb851ee59418a8504c551bf67fac94b8cea3bdd1e5d2366590",
+    "providerCoverage": "8ed63e044c4b2bc77fc4b943cac828faa74b9b0ecfc97acc68aaffa2a6bcd5af",
     "providerDiscovery": "3071f4db1055a48686b22f38dc16872f870026bb93941c5f8486214298eda90c",
-    "quality": "fbd06795a5601df46c6fbf4194263c8cf9aa4e196bc3e7ba613d9e253672a9a6",
-    "registry": "f93d4d5f5c23f910126aae706e8f1ea7cd014e7c2911181808ee78db70d4540c",
+    "quality": "a6f3ba07d63f2a796f73cc0bcac66f666529fb9540b49ea1941f0f3e0d824e1d",
+    "registry": "1ed906b5720da61924abc3de183581b90c2a35d677a94c680f610aea9d9b31b7",
     "schoolInsights": "1b4e21c44351385bdde9fdc006f6b17124190cf3387370a06a62a49c56f62ae3",
     "tesuExamReview": "5d9b52d81bbe4375dc9d1ad7acd2e8d1c00bf62e59b79bd4a303cbaf2505fb0e",
     "umpiPrimaryReview": "c2345e5b07e6db37f4876b2c17180e9a220aff6676f31b5dbebc99c2baaf184c"
   },
-  "academicRegistryRevision": "academic-v1:7bff0a26af8eda5ed271cb60929e47bc1757b22eda4c9dd0a0a1575635cd93fe",
+  "academicRegistryRevision": "academic-v1:6ff02153b711e7b8a445af8288cff50e8d77bb72c4ddf96279097a3805bf8514",
   "scope": "Cross-school research prioritization from the existing directory, exact model registry, recorded publication checks and sourced policy channels. This static backlog does not publish a degree map, grant student credit, establish popularity or start a research job.",
   "summary": {
     "schools": 31,
-    "programs": 1862,
+    "programs": 1863,
     "directoryPrograms": 1634,
-    "modelPrograms": 256,
-    "availableTemplates": 249,
-    "publicationReady": 113,
+    "modelPrograms": 257,
+    "availableTemplates": 250,
+    "publicationReady": 114,
     "unmappedPrograms": 1592,
     "inventoryCandidates": 95,
     "priorityInventoryDegreeCandidates": 10,
@@ -107,7 +107,7 @@
       "reason": "The exact model passed the existing publication checks. Continue source monitoring without calling all other programs at its school verified.",
       "order": 7,
       "schoolCount": 2,
-      "programCount": 114,
+      "programCount": 115,
       "inventoryCandidateCount": 0
     },
     {
@@ -5150,16 +5150,17 @@
       "evidenceUrls": [],
       "programIds": [
         "purdue-global-bs-business-administration",
+        "purdue-global-bs-communication",
         "purdue-global-bs-human-resource-management",
         "purdue-global-bs-organizational-management",
         "purdue-global-business-exceltrack"
       ],
       "coverage": {
         "directoryPrograms": 0,
-        "programCount": 4,
-        "models": 3,
-        "availableTemplates": 3,
-        "publicationReady": 3,
+        "programCount": 5,
+        "models": 4,
+        "availableTemplates": 4,
+        "publicationReady": 4,
         "unmappedPrograms": 1,
         "needsResearchPrograms": 0
       },
@@ -97452,6 +97453,95 @@
         "https://catalog.purdueglobal.edu/undergraduate/course-descriptions/sc/",
         "https://catalog.purdueglobal.edu/undergraduate/course-descriptions/ss/",
         "https://catalog.purdueglobal.edu/undergraduate/general-education-professional-competency-requirements/",
+        "https://catalog.purdueglobal.edu/undergraduate/social-behavioral-sciences/",
+        "https://catalog.purdueglobal.edu/undergraduate/social-behavioral-sciences/communication-bs/",
+        "https://cdn2.sophia.org/spcc_courses/347/syllabus_pdf/4d60798f81f5bbbfd5d9f3eea0205ac9.pdf",
+        "https://clep.collegeboard.org/clep-exams/introductory-psychology",
+        "https://purdueglobal.sophia.org/",
+        "https://wgucollegeofbusiness.sophia.org/",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=1d00c5b7-2a6f-ed11-9562-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=217562ba-ba8f-ee11-8179-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=2f374655-2e6f-ed11-9562-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=5bbeeb4c-bd8f-ee11-8179-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=5f4a3709-bb8f-ee11-8179-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=69b65d60-f98e-ee11-8179-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=7e05044c-bf8f-ee11-8179-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=9eaf95a3-fc8e-ee11-8179-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=af5ab92d-326f-ed11-9562-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=c8d517e5-556b-ed11-9562-00224805fa3a&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=ce844a19-346f-ed11-9562-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=cf707f82-fb8e-ee11-8179-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=fc6c7a29-fc8e-ee11-8179-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
+        "https://www.acenet.edu/National-Guide/Pages/Organization.aspx?k=%28NGStatusCodeOWSTEXT%3D%22Active%22%29&oid=09099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Organization.aspx?k=%28NGStatusCodeOWSTEXT%3D%22Active%22%29&oid=e9089b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.liberty.edu/registrar/wp-content/uploads/sites/119/CLEP-Transfer-Equivalency-Guide-Finalized-8.25.25-1.pdf",
+        "https://www.purdueglobal.edu/transfer-students/credit-by-exam-course/",
+        "https://www.purdueglobal.edu/tuition-financial-aid/undergraduate-graduate-tuition-and-fees/",
+        "https://www.sophia.org/online-courses/business/principles-of-finance/"
+      ],
+      "nextActions": [
+        {
+          "id": "monitor-sources",
+          "label": "Maintain the reviewed source versions and rerun academic validation after changes.",
+          "kind": "monitor-sources"
+        }
+      ],
+      "limitsAreNotCoursePlacements": true
+    },
+    {
+      "id": "purdue-global-bs-communication",
+      "parentId": null,
+      "schoolId": "purdue-global",
+      "title": "Bachelor of Science in Communication",
+      "level": "bachelor",
+      "catalog": "2026-2027",
+      "modalities": [
+        "online"
+      ],
+      "sourceStatus": "existing-degree-model",
+      "coverageStatus": "publication-ready",
+      "groupId": "maintain-publication-ready",
+      "modelId": "curriculum-purdue-global-bs-communication",
+      "availableTemplate": true,
+      "publicationReady": true,
+      "publicationReasonCodes": [],
+      "programPolicy": {
+        "scope": "Exact degree model only; not a school-wide acceptance claim.",
+        "degreeQuantity": 180,
+        "unit": "quarter",
+        "totalTransferMaximum": 135,
+        "alternativeCreditMaximum": null,
+        "totalLimitSourceUrls": [
+          "https://catalog.purdueglobal.edu/policy-information/prior-learning/"
+        ],
+        "alternativeLimitSourceUrls": []
+      },
+      "evidenceUrls": [
+        "https://catalog.purdueglobal.edu/policy-information/academic-information/calendar/",
+        "https://catalog.purdueglobal.edu/policy-information/academic-standards/graduation-requirements/",
+        "https://catalog.purdueglobal.edu/policy-information/prior-learning/",
+        "https://catalog.purdueglobal.edu/policy-information/prior-learning/types-credit/",
+        "https://catalog.purdueglobal.edu/policy-information/registration/",
+        "https://catalog.purdueglobal.edu/undergraduate/business-information-technology/",
+        "https://catalog.purdueglobal.edu/undergraduate/business-information-technology/business-administration-bs/",
+        "https://catalog.purdueglobal.edu/undergraduate/business-information-technology/human-resource-management-bs/",
+        "https://catalog.purdueglobal.edu/undergraduate/business-information-technology/organizational-management-bs/",
+        "https://catalog.purdueglobal.edu/undergraduate/course-descriptions/ac/",
+        "https://catalog.purdueglobal.edu/undergraduate/course-descriptions/bu/",
+        "https://catalog.purdueglobal.edu/undergraduate/course-descriptions/cm/",
+        "https://catalog.purdueglobal.edu/undergraduate/course-descriptions/cs/",
+        "https://catalog.purdueglobal.edu/undergraduate/course-descriptions/hr/",
+        "https://catalog.purdueglobal.edu/undergraduate/course-descriptions/hu/",
+        "https://catalog.purdueglobal.edu/undergraduate/course-descriptions/it/",
+        "https://catalog.purdueglobal.edu/undergraduate/course-descriptions/ls/",
+        "https://catalog.purdueglobal.edu/undergraduate/course-descriptions/mm/",
+        "https://catalog.purdueglobal.edu/undergraduate/course-descriptions/mt/",
+        "https://catalog.purdueglobal.edu/undergraduate/course-descriptions/ps/",
+        "https://catalog.purdueglobal.edu/undergraduate/course-descriptions/sc/",
+        "https://catalog.purdueglobal.edu/undergraduate/course-descriptions/ss/",
+        "https://catalog.purdueglobal.edu/undergraduate/general-education-professional-competency-requirements/",
+        "https://catalog.purdueglobal.edu/undergraduate/social-behavioral-sciences/",
+        "https://catalog.purdueglobal.edu/undergraduate/social-behavioral-sciences/communication-bs/",
         "https://cdn2.sophia.org/spcc_courses/347/syllabus_pdf/4d60798f81f5bbbfd5d9f3eea0205ac9.pdf",
         "https://clep.collegeboard.org/clep-exams/introductory-psychology",
         "https://purdueglobal.sophia.org/",
@@ -97537,6 +97627,8 @@
         "https://catalog.purdueglobal.edu/undergraduate/course-descriptions/sc/",
         "https://catalog.purdueglobal.edu/undergraduate/course-descriptions/ss/",
         "https://catalog.purdueglobal.edu/undergraduate/general-education-professional-competency-requirements/",
+        "https://catalog.purdueglobal.edu/undergraduate/social-behavioral-sciences/",
+        "https://catalog.purdueglobal.edu/undergraduate/social-behavioral-sciences/communication-bs/",
         "https://cdn2.sophia.org/spcc_courses/347/syllabus_pdf/4d60798f81f5bbbfd5d9f3eea0205ac9.pdf",
         "https://clep.collegeboard.org/clep-exams/introductory-psychology",
         "https://purdueglobal.sophia.org/",
@@ -97622,6 +97714,8 @@
         "https://catalog.purdueglobal.edu/undergraduate/course-descriptions/sc/",
         "https://catalog.purdueglobal.edu/undergraduate/course-descriptions/ss/",
         "https://catalog.purdueglobal.edu/undergraduate/general-education-professional-competency-requirements/",
+        "https://catalog.purdueglobal.edu/undergraduate/social-behavioral-sciences/",
+        "https://catalog.purdueglobal.edu/undergraduate/social-behavioral-sciences/communication-bs/",
         "https://cdn2.sophia.org/spcc_courses/347/syllabus_pdf/4d60798f81f5bbbfd5d9f3eea0205ac9.pdf",
         "https://clep.collegeboard.org/clep-exams/human-growth-development",
         "https://clep.collegeboard.org/clep-exams/humanities",
@@ -125751,8 +125845,8 @@
   },
   "providerCoverage": {
     "schemaRevision": "provider-coverage-v1",
-    "revision": "provider-coverage-v1:28ded9e894f14dd87cbe90a288aa169a59567ebb4ad9a95d41d9842e4305fe49",
-    "registryRevision": "academic-v1:7bff0a26af8eda5ed271cb60929e47bc1757b22eda4c9dd0a0a1575635cd93fe",
+    "revision": "provider-coverage-v1:734a19bff3dd060e3ff3e8556eba9010fea37cfb29b76cd694edaa7b97906caf",
+    "registryRevision": "academic-v1:6ff02153b711e7b8a445af8288cff50e8d77bb72c4ddf96279097a3805bf8514",
     "asOf": "2026-12-10",
     "privateStudentRecordsIncluded": false,
     "runtimeAiCalls": 0,
@@ -125776,7 +125870,7 @@
       "providersWithInstitutionSourceBoundAwards": 6,
       "providersUsedInReadyBaselines": 12,
       "indexedIdentities": 677,
-      "publicationReadyPlans": 113
+      "publicationReadyPlans": 114
     },
     "providers": [
       {
@@ -126000,13 +126094,13 @@
         "placements": {
           "institutionSourceBound": 0,
           "providerPublished": 0,
-          "unresolved": 1283,
-          "total": 1283
+          "unresolved": 1292,
+          "total": 1292
         },
-        "modelsWithOptions": 57,
-        "modelsEnabledByDefault": 42,
-        "publicationReadyAlternativeModels": 31,
-        "publicationReadyBaselineModels": 7,
+        "modelsWithOptions": 58,
+        "modelsEnabledByDefault": 43,
+        "publicationReadyAlternativeModels": 32,
+        "publicationReadyBaselineModels": 8,
         "assessment": {
           "knownIndexedIdentities": 36,
           "unknownIndexedIdentities": 17
@@ -126205,13 +126299,13 @@
         "placements": {
           "institutionSourceBound": 0,
           "providerPublished": 0,
-          "unresolved": 488,
-          "total": 488
+          "unresolved": 497,
+          "total": 497
         },
-        "modelsWithOptions": 34,
-        "modelsEnabledByDefault": 20,
-        "publicationReadyAlternativeModels": 16,
-        "publicationReadyBaselineModels": 3,
+        "modelsWithOptions": 35,
+        "modelsEnabledByDefault": 21,
+        "publicationReadyAlternativeModels": 17,
+        "publicationReadyBaselineModels": 4,
         "assessment": {
           "knownIndexedIdentities": 25,
           "unknownIndexedIdentities": 0
@@ -127297,11 +127391,11 @@
     ],
     "inputFingerprints": {
       "directory": "68161b402b30ad976be3d1b4123e1a892757d9cf8d2b63ca40ac95fae0451f09",
-      "courseCatalogs": "effac9c5b286c7b909ecfd3f9e177f8c4cd70b8615f298eeed3d2612a035dcd4",
-      "models": "19b362a15e55d43d53bcccb712ae5a72475bd7f542c48208247a6c2526643a2e",
-      "publication": "79365ffdc4ad3f9ad50cf4027b9a88cd3c19faca31cc84bb04a1cb61dddfb0d5",
-      "baselines": "45b2e1719a963443f30a3f38e8d3ca6aab1d33dee997f70950ef2b5cdd3cbd2c",
-      "rates": "3c81df8c7b9f3940134ca32568f739c7450a486edff459f09aa6b0fd3cc88a9c",
+      "courseCatalogs": "db7d09263fb89e7a521a577bbdc5f5edaa90f817954d9fcb67e3babc3c54f9cc",
+      "models": "02111828fa3005c4a8666afb7082a9ddd68159cd153817672097a4974dfb8246",
+      "publication": "a172871f831e70bb679cd72cfe8d9119af4afee3e97cde40c29b8142295ac965",
+      "baselines": "3a65c80fceea534ea56ba0bf9e04a1409d6fabd30057cf0b9ee137d939f5f1ba",
+      "rates": "2ce4a70588e338ae804ffa84dde8f5c3a4b1555e85a24c81e672fccaebac4d14",
       "assessment": "c06b5a4d614410ce509d5cd91d6fb1b4f4d6acd9d6fedfb4f0d88546a9540ccf"
     }
   }

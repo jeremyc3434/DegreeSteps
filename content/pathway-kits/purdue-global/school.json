@@ -445,6 +445,36 @@
       "recheckBy": "2027-03-10",
       "documentSha256": "7b43ade44224608a8805565a1ff3e244d18ccdb34d47c8207dab857e57c7370d",
       "documentHashBasis": "sha256 of the captured page text"
+    },
+    {
+      "id": "pg-catalog-2026-27-bs-communication",
+      "title": "Purdue University Global 2026-2027 Academic Catalog: Bachelor of Science in Communication",
+      "url": "https://catalog.purdueglobal.edu/undergraduate/social-behavioral-sciences/communication-bs/",
+      "capture": "content/source-captures/e5d5230167038dd2.txt",
+      "kind": "university",
+      "roles": [
+        "curriculum"
+      ],
+      "checked": "2026-12-10",
+      "edition": "Purdue University Global 2026-2027 Academic Catalog (web), accessed 2026-12-10",
+      "recheckBy": "2027-03-10",
+      "documentSha256": "e5d5230167038dd2d0d98ec7698655b280f07e30fe8501615126c88cb6a16081",
+      "documentHashBasis": "sha256 of the captured page text"
+    },
+    {
+      "id": "pg-catalog-2026-27-social-behavioral-sciences",
+      "title": "Purdue University Global 2026-2027 Academic Catalog: School of Social and Behavioral Sciences",
+      "url": "https://catalog.purdueglobal.edu/undergraduate/social-behavioral-sciences/",
+      "capture": "content/source-captures/fe71a9f5883a8c4a.txt",
+      "kind": "university",
+      "roles": [
+        "policy"
+      ],
+      "checked": "2026-12-10",
+      "edition": "Purdue University Global 2026-2027 Academic Catalog (web), accessed 2026-12-10",
+      "recheckBy": "2027-03-10",
+      "documentSha256": "fe71a9f5883a8c4a70a6c8d3d6af185aed3826d10686d2f35c7fde115953f297",
+      "documentHashBasis": "sha256 of the captured page text"
     }
   ],
   "publish": {
@@ -460,7 +490,8 @@
   "programOrder": [
     "bs-business-administration",
     "bs-human-resource-management",
-    "bs-organizational-management"
+    "bs-organizational-management",
+    "bs-communication"
   ],
   "routes": [
     {
@@ -536,6 +567,32 @@
       "paceModel": "course-term",
       "url": "https://catalog.purdueglobal.edu/undergraduate/business-information-technology/organizational-management-bs/",
       "sourceId": "pg-catalog-2026-27-bs-organizational-management",
+      "degreeCredits": 180,
+      "creditUnit": "quarter",
+      "status": "listed",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "purdue-global-bs-communication",
+      "title": "Bachelor of Science in Communication",
+      "school": "Purdue University Global",
+      "schoolId": "purdue-global",
+      "level": "bachelor",
+      "modalities": [
+        "online"
+      ],
+      "field": "business",
+      "fields": [
+        "business"
+      ],
+      "goals": [
+        "any-degree",
+        "career-growth",
+        "change-career"
+      ],
+      "paceModel": "course-term",
+      "url": "https://catalog.purdueglobal.edu/undergraduate/social-behavioral-sciences/communication-bs/",
+      "sourceId": "pg-catalog-2026-27-bs-communication",
       "degreeCredits": 180,
       "creditUnit": "quarter",
       "status": "listed",

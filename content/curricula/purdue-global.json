@@ -443,6 +443,36 @@
       "documentHashBasis": "sha256 of the captured page text"
     },
     {
+      "id": "pg-catalog-2026-27-bs-communication",
+      "title": "Purdue University Global 2026-2027 Academic Catalog: Bachelor of Science in Communication",
+      "url": "https://catalog.purdueglobal.edu/undergraduate/social-behavioral-sciences/communication-bs/",
+      "capture": "content/source-captures/e5d5230167038dd2.txt",
+      "kind": "university",
+      "roles": [
+        "curriculum"
+      ],
+      "checked": "2026-12-10",
+      "edition": "Purdue University Global 2026-2027 Academic Catalog (web), accessed 2026-12-10",
+      "recheckBy": "2027-03-10",
+      "documentSha256": "e5d5230167038dd2d0d98ec7698655b280f07e30fe8501615126c88cb6a16081",
+      "documentHashBasis": "sha256 of the captured page text"
+    },
+    {
+      "id": "pg-catalog-2026-27-social-behavioral-sciences",
+      "title": "Purdue University Global 2026-2027 Academic Catalog: School of Social and Behavioral Sciences",
+      "url": "https://catalog.purdueglobal.edu/undergraduate/social-behavioral-sciences/",
+      "capture": "content/source-captures/fe71a9f5883a8c4a.txt",
+      "kind": "university",
+      "roles": [
+        "policy"
+      ],
+      "checked": "2026-12-10",
+      "edition": "Purdue University Global 2026-2027 Academic Catalog (web), accessed 2026-12-10",
+      "recheckBy": "2027-03-10",
+      "documentSha256": "fe71a9f5883a8c4a70a6c8d3d6af185aed3826d10686d2f35c7fde115953f297",
+      "documentHashBasis": "sha256 of the captured page text"
+    },
+    {
       "id": "shared-clep-active-organization-20261126",
       "url": "https://www.acenet.edu/National-Guide/Pages/Organization.aspx?k=%28NGStatusCodeOWSTEXT%3D%22Active%22%29&oid=e9089b28-9016-e811-810f-5065f38bf0e1",
       "title": "ACE current active College Board CLEP exam recommendations",
@@ -10798,6 +10828,2938 @@
           ]
         }
       ]
+    },
+    {
+      "format": "Online",
+      "modalities": [
+        "online"
+      ],
+      "paceModel": "course-term",
+      "id": "curriculum-purdue-global-bs-communication",
+      "routeIds": [
+        "purdue-global-bs-communication"
+      ],
+      "school": "Purdue University Global",
+      "title": "Bachelor of Science in Communication",
+      "level": "bachelor",
+      "catalog": "2026-2027",
+      "totalCredits": 180,
+      "creditSystem": "quarter",
+      "externalMaxCredits": 135,
+      "catalogYear": "2026-2027",
+      "catalogIdentity": {
+        "kind": "reviewed-current-catalog",
+        "label": "Purdue University Global 2026-2027 Academic Catalog",
+        "sourceUrl": "https://catalog.purdueglobal.edu/undergraduate/social-behavioral-sciences/communication-bs/",
+        "checkedOn": "2026-12-10"
+      },
+      "defaultProviders": [
+        "CLEP",
+        "DSST"
+      ],
+      "institutionMinCredits": 45,
+      "upperMinCredits": 0,
+      "majorMinInstitutionCredits": 0,
+      "termWeeks": 10,
+      "paceSourceUrl": "https://catalog.purdueglobal.edu/policy-information/academic-information/calendar/",
+      "paceSourceIds": [
+        "pg-catalog-2026-27-academic-calendar",
+        "pg-catalog-2026-27-registration"
+      ],
+      "paceCheckedOn": "2026-12-10",
+      "pacePolicy": {
+        "status": "reviewed-schedule",
+        "selfPaced": false,
+        "scheduleBasis": "academic-terms",
+        "sourceIds": [
+          "pg-catalog-2026-27-academic-calendar",
+          "pg-catalog-2026-27-registration"
+        ],
+        "quotes": [
+          {
+            "sourceId": "pg-catalog-2026-27-academic-calendar",
+            "text": "Calendars A, B, and C are based on a 10-week term and a 30-week academic year."
+          },
+          {
+            "sourceId": "pg-catalog-2026-27-registration",
+            "text": "Undergraduate: Minimum 6 credits, maximum 18 credits per term"
+          }
+        ],
+        "checkedOn": "2026-12-10"
+      },
+      "policyEvidence": {
+        "externalMaxCredits": {
+          "value": 135,
+          "creditSystem": "quarter",
+          "derived": true,
+          "sourceIds": [
+            "pg-catalog-2026-27-prior-learning"
+          ],
+          "quotes": [
+            {
+              "sourceId": "pg-catalog-2026-27-prior-learning",
+              "text": "Credits awarded in any combination of externally assessed prior learning may not exceed 75 percent of the credits required in an undergraduate credential"
+            }
+          ],
+          "scope": "Externally assessed prior learning (transfer, exam and other outside credit) is limited to 75 percent of the credits required: 135 of 180 quarter credits."
+        },
+        "institutionMinCredits": {
+          "value": 45,
+          "creditSystem": "quarter",
+          "derived": true,
+          "sourceIds": [
+            "pg-catalog-2026-27-prior-learning"
+          ],
+          "quotes": [
+            {
+              "sourceId": "pg-catalog-2026-27-prior-learning",
+              "text": "Credits awarded in any combination of externally assessed prior learning may not exceed 75 percent of the credits required in an undergraduate credential"
+            }
+          ],
+          "scope": "Derived from the 75 percent limit: at least 45 of 180 quarter credits are Purdue Global courses."
+        },
+        "alternativeMaxCredits": {
+          "value": 135,
+          "creditSystem": "quarter",
+          "derived": true,
+          "sourceIds": [
+            "pg-catalog-2026-27-prior-learning"
+          ],
+          "quotes": [
+            {
+              "sourceId": "pg-catalog-2026-27-prior-learning",
+              "text": "Credits awarded in any combination of externally assessed prior learning may not exceed 75 percent of the credits required in an undergraduate credential"
+            }
+          ],
+          "checkedOn": "2026-12-10",
+          "scope": "The same 75 percent limit applies to any combination of externally assessed prior learning, including exam credit."
+        }
+      },
+      "pricing": {
+        "model": "per-credit",
+        "amount": 371,
+        "period": "quarter credit",
+        "currency": "USD",
+        "fees": [
+          {
+            "id": "resource-fee",
+            "label": "Resource fee",
+            "amount": 345,
+            "per": "term",
+            "currency": "USD"
+          }
+        ],
+        "sourceIds": [
+          "pg-tuition-and-fees-2026-27"
+        ],
+        "sourceUrl": "https://www.purdueglobal.edu/tuition-financial-aid/undergraduate-graduate-tuition-and-fees/",
+        "checkedOn": "2026-12-10",
+        "quotes": [
+          {
+            "sourceId": "pg-tuition-and-fees-2026-27",
+            "text": "$371.00 per quarter credit hour for undergraduate online programs"
+          },
+          {
+            "sourceId": "pg-tuition-and-fees-2026-27",
+            "text": "All students enrolled in a standard undergraduate program are required to pay a $345.00 resource fee per term"
+          },
+          {
+            "sourceId": "pg-tuition-and-fees-2026-27",
+            "text": "Undergraduate programs: Books and instructional materials are estimated at $50.00 to $250.00 per course."
+          },
+          {
+            "sourceId": "pg-tuition-and-fees-2026-27",
+            "text": "Tuition and fee information published on December 2, 2026."
+          }
+        ],
+        "notes": [
+          "$371 per quarter credit hour for undergraduate online programs, plus a $345 resource fee each 10-week term (standard undergraduate program).",
+          "Military, Indiana-resident and other reduced rates are not applied."
+        ],
+        "exclusions": [
+          "Undergraduate books and instructional materials are waived by Purdue Global (estimated at $50 to $250 per course).",
+          "CLEP and DSST exam and test-center fees are estimated separately."
+        ]
+      },
+      "policySourceIds": [
+        "pg-catalog-2026-27-prior-learning",
+        "pg-catalog-2026-27-types-of-credit",
+        "pg-credit-by-exam-crosswalk",
+        "pg-catalog-2026-27-general-education",
+        "pg-catalog-2026-27-graduation-requirements",
+        "pg-catalog-2026-27-social-behavioral-sciences"
+      ],
+      "coverage": "complete",
+      "completeExecutablePathway": false,
+      "coverageLabel": "Complete 180-quarter-credit Bachelor of Science in Communication ledger from the Purdue University Global 2026-2027 Academic Catalog, with outside options only from Purdue Global’s own CLEP and DSST credit-by-exam charts.",
+      "curriculumSections": [
+        {
+          "id": "core",
+          "title": "Core Requirements (45 credits)",
+          "parentId": "general",
+          "requirementIds": [
+            "cm107",
+            "cm220",
+            "cm240",
+            "cs212",
+            "ps124",
+            "gen-mathematics",
+            "gen-arts-humanities",
+            "gen-science",
+            "gen-social-science"
+          ],
+          "sourceId": "pg-catalog-2026-27-bs-communication"
+        },
+        {
+          "id": "major-requirements",
+          "title": "Major Requirements (78 credits)",
+          "parentId": "major",
+          "requirementIds": [
+            "cm111",
+            "cm115",
+            "cm202",
+            "cm206",
+            "cm208",
+            "cm214",
+            "cm305",
+            "cm310",
+            "cm313",
+            "cm315",
+            "cm405",
+            "cm410",
+            "cm460",
+            "cm499"
+          ],
+          "sourceId": "pg-catalog-2026-27-bs-communication"
+        },
+        {
+          "id": "open-electives",
+          "title": "Open Electives (57 credits)",
+          "parentId": "elective",
+          "requirementIds": [
+            "open-elective-1",
+            "open-elective-2",
+            "open-elective-3",
+            "open-elective-4",
+            "open-elective-5",
+            "open-elective-6",
+            "open-elective-7",
+            "open-elective-8",
+            "open-elective-9",
+            "open-elective-10",
+            "open-elective-11"
+          ],
+          "sourceId": "pg-catalog-2026-27-bs-communication"
+        }
+      ],
+      "rulesNotes": [
+        "Credit units are Purdue Global quarter credits throughout. Purdue Global counts 1 semester credit as 1.5 quarter credits; its exam charts list the quarter credits it awards for each exam.",
+        "Outside options come only from Purdue Global’s CLEP and DSST charts, which list exams “generally accepted for credit” with a sufficient score (typically 50 or higher for CLEP and 400 or higher for DSST). Credit may vary by exam version and score.",
+        "Purdue Global requires an ACE credit recommendation for exam credit; every DSST exam in this plan is on ACE’s current active DSST list.",
+        "Outside credit in this plan: 90 of 180 quarter credits, within Purdue Global’s 75 percent (135-credit) limit for externally assessed prior learning.",
+        "Send official exam results before your final term; Purdue Global awards credit only from official documentation and not for a course you are taking.",
+        "Program capstones cannot be satisfied by prior learning, so the capstone is a Purdue Global course in the last term.",
+        "Cost is an estimate: $371 per quarter credit plus the $345 resource fee per 10-week term, before grants, military or Indiana rates. Exam fees are estimated separately."
+      ],
+      "unresolved": [],
+      "policyReview": [
+        {
+          "field": "alternativeMaxCredits",
+          "status": "resolved",
+          "resolution": "published-current-catalog",
+          "sourceIds": [
+            "pg-catalog-2026-27-prior-learning"
+          ],
+          "quotes": [
+            {
+              "sourceId": "pg-catalog-2026-27-prior-learning",
+              "text": "Credits awarded in any combination of externally assessed prior learning may not exceed 75 percent of the credits required in an undergraduate credential"
+            }
+          ],
+          "checkedOn": "2026-12-10",
+          "message": "Purdue Global’s catalog limits any combination of externally assessed prior learning to 75 percent of an undergraduate credential (135 of 180 quarter credits)."
+        }
+      ],
+      "requirements": [
+        {
+          "id": "cm107",
+          "code": "CM107",
+          "title": "College Composition I",
+          "credits": 5,
+          "category": "general",
+          "group": "core",
+          "subgroup": "core",
+          "upper": false,
+          "institutionalOnly": false,
+          "sourceIds": [
+            "pg-catalog-2026-27-bs-communication",
+            "pg-catalog-2026-27-courses-cm"
+          ],
+          "notes": "Purdue Global’s credit-by-exam chart matches CLEP College Composition Modular to CM107.",
+          "options": [
+            {
+              "id": "clep-clep-0041-cm107",
+              "provider": "CLEP",
+              "code": "CLEP-0041",
+              "title": "College Composition Modular",
+              "sourceCredits": 3,
+              "aceId": "CLEP-0041",
+              "providerCourseCode": "College Composition Modular",
+              "codeAliases": [
+                "College Composition Modular"
+              ],
+              "sourceCreditStatus": "verified",
+              "sourceCreditSystem": "semester",
+              "sourceUpper": false,
+              "courseVersion": 4,
+              "recommendationStart": "2024-01-01",
+              "recommendationEnd": "2029-12-31",
+              "identityCheckedOn": "2026-11-26",
+              "identityReviewId": "clep-current-independent-identities-2026-11-26",
+              "identitySourceIds": [
+                "shared-clep-clep-0041-current-exhibit-20261126"
+              ],
+              "recommendationPeriodSourceIds": [
+                "shared-clep-active-organization-20261126",
+                "shared-clep-clep-0041-current-exhibit-20261126"
+              ],
+              "sourceCreditVerification": {
+                "credits": 3,
+                "creditSystem": "semester",
+                "sourceIds": [
+                  "shared-clep-clep-0041-current-exhibit-20261126"
+                ]
+              },
+              "sourceCreditBasis": "The exact current ACE exam exhibit establishes original recommended semester hours and lower-division level. Its active period is separately crosschecked against the current ACE organization index. Receiving-school awards and student credit are separate.",
+              "credits": 5,
+              "creditSystem": "quarter",
+              "receivingCode": "CM107",
+              "receivingTitle": "College Composition I",
+              "sourceIds": [
+                "pg-credit-by-exam-crosswalk",
+                "pg-catalog-2026-27-types-of-credit",
+                "pg-catalog-2026-27-prior-learning",
+                "pg-catalog-2026-27-bs-communication",
+                "pg-catalog-2026-27-courses-cm"
+              ],
+              "evidence": "published",
+              "evidenceType": "official-receiving-school-equivalency",
+              "creditOrigin": "alternative",
+              "sourceType": "alternative",
+              "mappingChecked": "2026-12-10",
+              "mappingReviewId": "purdue-global-credit-by-exam-review-2026-12-10",
+              "conditions": [
+                "Purdue Global’s chart lists this exam as “generally accepted for credit” with a sufficient score (typically 50 or higher for CLEP, 400 or higher for DSST); credit may vary by exam version and score. Check the score with your Purdue Global advisor before you test.",
+                "Send official exam results to Purdue Global’s Office of the Registrar before your final term; credit is not awarded for a course you are taking.",
+                "Purdue Global awards exam credit “as long as it meets your program’s guidelines and course outcomes”; credit is awarded at the University’s discretion."
+              ],
+              "upper": false,
+              "receivingClassification": "Lower level (100/200)",
+              "examTitle": "College Composition Modular",
+              "typicalMinScore": 50,
+              "placementBasis": "Purdue Global’s CLEP chart matches “College Composition Modular” to CM107 College Composition I (5 quarter credits).",
+              "degreePlacementEvidence": {
+                "modelId": "curriculum-purdue-global-bs-communication",
+                "catalogYear": "2026-2027",
+                "modality": "online",
+                "requirementId": "cm107",
+                "receivingCode": "CM107",
+                "credits": 5,
+                "creditSystem": "quarter",
+                "placementType": "exact-named-requirement",
+                "sourceIds": [
+                  "pg-catalog-2026-27-bs-communication",
+                  "pg-catalog-2026-27-courses-cm"
+                ]
+              }
+            },
+            {
+              "id": "university-cm107",
+              "provider": "University",
+              "code": "CM107",
+              "title": "College Composition I",
+              "credits": 5,
+              "upper": false,
+              "creditSystem": "quarter",
+              "creditOrigin": "institutional",
+              "sourceIds": [
+                "pg-catalog-2026-27-bs-communication",
+                "pg-catalog-2026-27-courses-cm"
+              ],
+              "evidence": "published"
+            }
+          ]
+        },
+        {
+          "id": "cm220",
+          "code": "CM220",
+          "title": "College Composition II",
+          "credits": 5,
+          "category": "general",
+          "group": "core",
+          "subgroup": "core",
+          "upper": false,
+          "institutionalOnly": false,
+          "sourceIds": [
+            "pg-catalog-2026-27-bs-communication",
+            "pg-catalog-2026-27-courses-cm"
+          ],
+          "notes": "Purdue Global’s credit-by-exam chart matches DSST Principles of Advanced English Composition to CM220.",
+          "options": [
+            {
+              "id": "dsst-dant-0075-cm220",
+              "provider": "DSST",
+              "code": "DANT-0075",
+              "title": "Principles of Advanced English Composition",
+              "sourceCredits": 3,
+              "sourceCreditSystem": "semester",
+              "aceId": "DANT-0075",
+              "providerCourseCode": "Principles of Advanced English Composition",
+              "codeAliases": [
+                "Principles of Advanced English Composition"
+              ],
+              "sourceCreditStatus": "verified",
+              "sourceUpper": false,
+              "recommendationStart": "2026-01-01",
+              "recommendationEnd": "2031-12-31",
+              "identityCheckedOn": "2026-12-10",
+              "identityReviewId": "dsst-active-organization-identities-2026-12-10",
+              "identitySourceIds": [
+                "shared-dsst-active-organization-20261210"
+              ],
+              "recommendationPeriodSourceIds": [
+                "shared-dsst-active-organization-20261210"
+              ],
+              "sourceCreditVerification": {
+                "credits": 3,
+                "creditSystem": "semester",
+                "sourceIds": [
+                  "shared-dsst-active-organization-20261210"
+                ]
+              },
+              "sourceCreditBasis": "ACE’s current active DSST list gives this exam’s ACE ID, active recommendation period and recommended semester hours. Receiving-school awards and student credit are separate.",
+              "credits": 5,
+              "creditSystem": "quarter",
+              "receivingCode": "CM220",
+              "receivingTitle": "College Composition II",
+              "sourceIds": [
+                "pg-credit-by-exam-crosswalk",
+                "pg-catalog-2026-27-types-of-credit",
+                "pg-catalog-2026-27-prior-learning",
+                "pg-catalog-2026-27-bs-communication",
+                "pg-catalog-2026-27-courses-cm"
+              ],
+              "evidence": "published",
+              "evidenceType": "official-receiving-school-equivalency",
+              "creditOrigin": "alternative",
+              "sourceType": "alternative",
+              "mappingChecked": "2026-12-10",
+              "mappingReviewId": "purdue-global-credit-by-exam-review-2026-12-10",
+              "conditions": [
+                "Purdue Global’s chart lists this exam as “generally accepted for credit” with a sufficient score (typically 50 or higher for CLEP, 400 or higher for DSST); credit may vary by exam version and score. Check the score with your Purdue Global advisor before you test.",
+                "Send official exam results to Purdue Global’s Office of the Registrar before your final term; credit is not awarded for a course you are taking.",
+                "Purdue Global awards exam credit “as long as it meets your program’s guidelines and course outcomes”; credit is awarded at the University’s discretion."
+              ],
+              "upper": false,
+              "receivingClassification": "Lower level (100/200)",
+              "examTitle": "Principles of Advanced English Composition",
+              "typicalMinScore": 400,
+              "placementBasis": "Purdue Global’s DSST chart matches “Principles of Advanced English Composition” to CM220 College Composition II (5 quarter credits).",
+              "degreePlacementEvidence": {
+                "modelId": "curriculum-purdue-global-bs-communication",
+                "catalogYear": "2026-2027",
+                "modality": "online",
+                "requirementId": "cm220",
+                "receivingCode": "CM220",
+                "credits": 5,
+                "creditSystem": "quarter",
+                "placementType": "exact-named-requirement",
+                "sourceIds": [
+                  "pg-catalog-2026-27-bs-communication",
+                  "pg-catalog-2026-27-courses-cm"
+                ]
+              }
+            },
+            {
+              "id": "university-cm220",
+              "provider": "University",
+              "code": "CM220",
+              "title": "College Composition II",
+              "credits": 5,
+              "upper": false,
+              "creditSystem": "quarter",
+              "creditOrigin": "institutional",
+              "sourceIds": [
+                "pg-catalog-2026-27-bs-communication",
+                "pg-catalog-2026-27-courses-cm"
+              ],
+              "evidence": "published"
+            }
+          ]
+        },
+        {
+          "id": "cm240",
+          "code": "CM240",
+          "title": "Technical Communication",
+          "credits": 5,
+          "category": "general",
+          "group": "core",
+          "subgroup": "core",
+          "upper": false,
+          "institutionalOnly": false,
+          "sourceIds": [
+            "pg-catalog-2026-27-bs-communication",
+            "pg-catalog-2026-27-courses-cm"
+          ],
+          "notes": "Purdue Global’s credit-by-exam chart matches DSST Technical Writing to CM240.",
+          "options": [
+            {
+              "id": "dsst-dant-0072-cm240",
+              "provider": "DSST",
+              "code": "DANT-0072",
+              "title": "Technical Writing",
+              "sourceCredits": 3,
+              "sourceCreditSystem": "semester",
+              "aceId": "DANT-0072",
+              "providerCourseCode": "Technical Writing",
+              "codeAliases": [
+                "Technical Writing"
+              ],
+              "sourceCreditStatus": "verified",
+              "sourceUpper": false,
+              "recommendationStart": "2026-08-01",
+              "recommendationEnd": "2031-07-31",
+              "identityCheckedOn": "2026-12-10",
+              "identityReviewId": "dsst-active-organization-identities-2026-12-10",
+              "identitySourceIds": [
+                "shared-dsst-active-organization-20261210"
+              ],
+              "recommendationPeriodSourceIds": [
+                "shared-dsst-active-organization-20261210"
+              ],
+              "sourceCreditVerification": {
+                "credits": 3,
+                "creditSystem": "semester",
+                "sourceIds": [
+                  "shared-dsst-active-organization-20261210"
+                ]
+              },
+              "sourceCreditBasis": "ACE’s current active DSST list gives this exam’s ACE ID, active recommendation period and recommended semester hours. Receiving-school awards and student credit are separate.",
+              "credits": 5,
+              "creditSystem": "quarter",
+              "receivingCode": "CM240",
+              "receivingTitle": "Technical Communication",
+              "sourceIds": [
+                "pg-credit-by-exam-crosswalk",
+                "pg-catalog-2026-27-types-of-credit",
+                "pg-catalog-2026-27-prior-learning",
+                "pg-catalog-2026-27-bs-communication",
+                "pg-catalog-2026-27-courses-cm"
+              ],
+              "evidence": "published",
+              "evidenceType": "official-receiving-school-equivalency",
+              "creditOrigin": "alternative",
+              "sourceType": "alternative",
+              "mappingChecked": "2026-12-10",
+              "mappingReviewId": "purdue-global-credit-by-exam-review-2026-12-10",
+              "conditions": [
+                "Purdue Global’s chart lists this exam as “generally accepted for credit” with a sufficient score (typically 50 or higher for CLEP, 400 or higher for DSST); credit may vary by exam version and score. Check the score with your Purdue Global advisor before you test.",
+                "Send official exam results to Purdue Global’s Office of the Registrar before your final term; credit is not awarded for a course you are taking.",
+                "Purdue Global awards exam credit “as long as it meets your program’s guidelines and course outcomes”; credit is awarded at the University’s discretion."
+              ],
+              "upper": false,
+              "receivingClassification": "Lower level (100/200)",
+              "examTitle": "Technical Writing",
+              "typicalMinScore": 400,
+              "placementBasis": "Purdue Global’s DSST chart matches “Technical Writing” to CM240 Technical Communication (5 quarter credits).",
+              "degreePlacementEvidence": {
+                "modelId": "curriculum-purdue-global-bs-communication",
+                "catalogYear": "2026-2027",
+                "modality": "online",
+                "requirementId": "cm240",
+                "receivingCode": "CM240",
+                "credits": 5,
+                "creditSystem": "quarter",
+                "placementType": "exact-named-requirement",
+                "sourceIds": [
+                  "pg-catalog-2026-27-bs-communication",
+                  "pg-catalog-2026-27-courses-cm"
+                ]
+              }
+            },
+            {
+              "id": "university-cm240",
+              "provider": "University",
+              "code": "CM240",
+              "title": "Technical Communication",
+              "credits": 5,
+              "upper": false,
+              "creditSystem": "quarter",
+              "creditOrigin": "institutional",
+              "sourceIds": [
+                "pg-catalog-2026-27-bs-communication",
+                "pg-catalog-2026-27-courses-cm"
+              ],
+              "evidence": "published"
+            }
+          ]
+        },
+        {
+          "id": "cs212",
+          "code": "CS212",
+          "title": "Communicating Professionalism",
+          "credits": 5,
+          "category": "general",
+          "group": "core",
+          "subgroup": "core",
+          "upper": false,
+          "institutionalOnly": false,
+          "sourceIds": [
+            "pg-catalog-2026-27-bs-communication",
+            "pg-catalog-2026-27-courses-cs"
+          ],
+          "notes": "Required course, planned at Purdue Global.",
+          "options": [
+            {
+              "id": "university-cs212",
+              "provider": "University",
+              "code": "CS212",
+              "title": "Communicating Professionalism",
+              "credits": 5,
+              "upper": false,
+              "creditSystem": "quarter",
+              "creditOrigin": "institutional",
+              "sourceIds": [
+                "pg-catalog-2026-27-bs-communication",
+                "pg-catalog-2026-27-courses-cs"
+              ],
+              "evidence": "published"
+            }
+          ]
+        },
+        {
+          "id": "ps124",
+          "code": "PS124",
+          "title": "Introduction to Psychology",
+          "credits": 5,
+          "category": "general",
+          "group": "core",
+          "subgroup": "core",
+          "upper": false,
+          "institutionalOnly": false,
+          "sourceIds": [
+            "pg-catalog-2026-27-bs-communication",
+            "pg-catalog-2026-27-courses-ps"
+          ],
+          "notes": "Purdue Global’s credit-by-exam chart matches CLEP Introductory Psychology to PS124.",
+          "options": [
+            {
+              "id": "clep-clep-0020-ps124",
+              "provider": "CLEP",
+              "code": "CLEP-0020",
+              "title": "Introductory Psychology",
+              "sourceCredits": 3,
+              "aceId": "CLEP-0020",
+              "providerCourseCode": "Introductory Psychology",
+              "codeAliases": [
+                "Introductory Psychology"
+              ],
+              "sourceCreditStatus": "verified",
+              "sourceCreditSystem": "semester",
+              "sourceUpper": false,
+              "courseVersion": 5,
+              "recommendationStart": "2024-01-01",
+              "recommendationEnd": "2029-12-31",
+              "identityCheckedOn": "2026-11-26",
+              "identityReviewId": "clep-current-independent-identities-2026-11-26",
+              "identitySourceIds": [
+                "shared-clep-clep-0020-current-exhibit-20261126"
+              ],
+              "recommendationPeriodSourceIds": [
+                "shared-clep-active-organization-20261126",
+                "shared-clep-clep-0020-current-exhibit-20261126"
+              ],
+              "sourceCreditVerification": {
+                "credits": 3,
+                "creditSystem": "semester",
+                "sourceIds": [
+                  "shared-clep-clep-0020-current-exhibit-20261126"
+                ]
+              },
+              "sourceCreditBasis": "The exact current ACE exam exhibit establishes original recommended semester hours and lower-division level. Its active period is separately crosschecked against the current ACE organization index. Receiving-school awards and student credit are separate.",
+              "credits": 5,
+              "creditSystem": "quarter",
+              "receivingCode": "PS124",
+              "receivingTitle": "Introduction to Psychology",
+              "sourceIds": [
+                "pg-credit-by-exam-crosswalk",
+                "pg-catalog-2026-27-types-of-credit",
+                "pg-catalog-2026-27-prior-learning",
+                "pg-catalog-2026-27-bs-communication",
+                "pg-catalog-2026-27-courses-ps"
+              ],
+              "evidence": "published",
+              "evidenceType": "official-receiving-school-equivalency",
+              "creditOrigin": "alternative",
+              "sourceType": "alternative",
+              "mappingChecked": "2026-12-10",
+              "mappingReviewId": "purdue-global-credit-by-exam-review-2026-12-10",
+              "conditions": [
+                "Purdue Global’s chart lists this exam as “generally accepted for credit” with a sufficient score (typically 50 or higher for CLEP, 400 or higher for DSST); credit may vary by exam version and score. Check the score with your Purdue Global advisor before you test.",
+                "Send official exam results to Purdue Global’s Office of the Registrar before your final term; credit is not awarded for a course you are taking.",
+                "Purdue Global awards exam credit “as long as it meets your program’s guidelines and course outcomes”; credit is awarded at the University’s discretion."
+              ],
+              "upper": false,
+              "receivingClassification": "Lower level (100/200)",
+              "examTitle": "Introductory Psychology",
+              "typicalMinScore": 50,
+              "placementBasis": "Purdue Global’s CLEP chart matches “Introductory Psychology” to PS124 Introduction to Psychology (5 quarter credits).",
+              "degreePlacementEvidence": {
+                "modelId": "curriculum-purdue-global-bs-communication",
+                "catalogYear": "2026-2027",
+                "modality": "online",
+                "requirementId": "ps124",
+                "receivingCode": "PS124",
+                "credits": 5,
+                "creditSystem": "quarter",
+                "placementType": "exact-named-requirement",
+                "sourceIds": [
+                  "pg-catalog-2026-27-bs-communication",
+                  "pg-catalog-2026-27-courses-ps"
+                ]
+              }
+            },
+            {
+              "id": "university-ps124",
+              "provider": "University",
+              "code": "PS124",
+              "title": "Introduction to Psychology",
+              "credits": 5,
+              "upper": false,
+              "creditSystem": "quarter",
+              "creditOrigin": "institutional",
+              "sourceIds": [
+                "pg-catalog-2026-27-bs-communication",
+                "pg-catalog-2026-27-courses-ps"
+              ],
+              "evidence": "published"
+            }
+          ]
+        },
+        {
+          "id": "gen-mathematics",
+          "title": "Mathematics requirement (MM150, MM207, MM212 or equivalent)",
+          "credits": 5,
+          "category": "general",
+          "group": "core",
+          "subgroup": "mathematics",
+          "upper": false,
+          "institutionalOnly": false,
+          "areaRequirement": true,
+          "sourceIds": [
+            "pg-catalog-2026-27-bs-communication",
+            "pg-catalog-2026-27-general-education"
+          ],
+          "notes": "Fulfilled by MM150, MM207, MM212 “or their equivalent (via credit for prior learning)”. Purdue Global’s chart matches CLEP College Algebra to MM212.",
+          "options": [
+            {
+              "id": "clep-clep-0013-gen-mathematics",
+              "provider": "CLEP",
+              "code": "CLEP-0013",
+              "title": "College Algebra",
+              "sourceCredits": 3,
+              "aceId": "CLEP-0013",
+              "providerCourseCode": "College Algebra",
+              "codeAliases": [
+                "College Algebra"
+              ],
+              "sourceCreditStatus": "verified",
+              "sourceCreditSystem": "semester",
+              "sourceUpper": false,
+              "courseVersion": 4,
+              "recommendationStart": "2023-04-01",
+              "recommendationEnd": "2029-03-31",
+              "identityCheckedOn": "2026-11-26",
+              "identityReviewId": "clep-current-independent-identities-2026-11-26",
+              "identitySourceIds": [
+                "shared-clep-clep-0013-current-exhibit-20261126"
+              ],
+              "recommendationPeriodSourceIds": [
+                "shared-clep-active-organization-20261126",
+                "shared-clep-clep-0013-current-exhibit-20261126"
+              ],
+              "sourceCreditVerification": {
+                "credits": 3,
+                "creditSystem": "semester",
+                "sourceIds": [
+                  "shared-clep-clep-0013-current-exhibit-20261126"
+                ]
+              },
+              "sourceCreditBasis": "The exact current ACE exam exhibit establishes original recommended semester hours and lower-division level. Its active period is separately crosschecked against the current ACE organization index. Receiving-school awards and student credit are separate.",
+              "credits": 5,
+              "creditSystem": "quarter",
+              "receivingCode": "MM212",
+              "receivingTitle": "College Algebra",
+              "sourceIds": [
+                "pg-credit-by-exam-crosswalk",
+                "pg-catalog-2026-27-types-of-credit",
+                "pg-catalog-2026-27-prior-learning",
+                "pg-catalog-2026-27-bs-communication",
+                "pg-catalog-2026-27-general-education"
+              ],
+              "evidence": "published",
+              "evidenceType": "official-receiving-school-equivalency",
+              "creditOrigin": "alternative",
+              "sourceType": "alternative",
+              "mappingChecked": "2026-12-10",
+              "mappingReviewId": "purdue-global-credit-by-exam-review-2026-12-10",
+              "conditions": [
+                "Purdue Global’s chart lists this exam as “generally accepted for credit” with a sufficient score (typically 50 or higher for CLEP, 400 or higher for DSST); credit may vary by exam version and score. Check the score with your Purdue Global advisor before you test.",
+                "Send official exam results to Purdue Global’s Office of the Registrar before your final term; credit is not awarded for a course you are taking.",
+                "Purdue Global awards exam credit “as long as it meets your program’s guidelines and course outcomes”; credit is awarded at the University’s discretion."
+              ],
+              "upper": false,
+              "receivingClassification": "Lower level (100/200)",
+              "examTitle": "College Algebra",
+              "typicalMinScore": 50,
+              "placementBasis": "Purdue Global’s CLEP chart matches “College Algebra” to MM212 College Algebra (5 quarter credits).",
+              "degreePlacementEvidence": {
+                "modelId": "curriculum-purdue-global-bs-communication",
+                "catalogYear": "2026-2027",
+                "modality": "online",
+                "requirementId": "gen-mathematics",
+                "receivingCode": "MM212",
+                "credits": 5,
+                "creditSystem": "quarter",
+                "placementType": "exact-named-requirement",
+                "sourceIds": [
+                  "pg-catalog-2026-27-bs-communication",
+                  "pg-catalog-2026-27-general-education"
+                ]
+              }
+            },
+            {
+              "id": "university-mm150",
+              "provider": "University",
+              "code": "MM150",
+              "title": "Survey of Mathematics",
+              "credits": 5,
+              "upper": false,
+              "creditSystem": "quarter",
+              "creditOrigin": "institutional",
+              "sourceIds": [
+                "pg-catalog-2026-27-general-education",
+                "pg-catalog-2026-27-courses-mm"
+              ],
+              "evidence": "published"
+            },
+            {
+              "id": "university-mm207",
+              "provider": "University",
+              "code": "MM207",
+              "title": "Statistics",
+              "credits": 5,
+              "upper": false,
+              "creditSystem": "quarter",
+              "creditOrigin": "institutional",
+              "sourceIds": [
+                "pg-catalog-2026-27-general-education",
+                "pg-catalog-2026-27-courses-mm"
+              ],
+              "evidence": "published"
+            },
+            {
+              "id": "university-mm212",
+              "provider": "University",
+              "code": "MM212",
+              "title": "College Algebra",
+              "credits": 5,
+              "upper": false,
+              "creditSystem": "quarter",
+              "creditOrigin": "institutional",
+              "sourceIds": [
+                "pg-catalog-2026-27-general-education",
+                "pg-catalog-2026-27-courses-mm"
+              ],
+              "evidence": "published"
+            }
+          ]
+        },
+        {
+          "id": "gen-arts-humanities",
+          "title": "Arts and Humanities requirement (HU200, HU245, HU250 or equivalent)",
+          "credits": 5,
+          "category": "general",
+          "group": "core",
+          "subgroup": "arts-humanities",
+          "upper": false,
+          "institutionalOnly": false,
+          "areaRequirement": true,
+          "sourceIds": [
+            "pg-catalog-2026-27-bs-communication",
+            "pg-catalog-2026-27-general-education"
+          ],
+          "notes": "Fulfilled by HU200, HU245, HU250 “or their equivalent (via credit for prior learning)”. Purdue Global’s chart matches DSST Ethics in America to HU245.",
+          "options": [
+            {
+              "id": "dsst-dant-0018-gen-arts-humanities",
+              "provider": "DSST",
+              "code": "DANT-0018",
+              "title": "Ethics in America",
+              "sourceCredits": 3,
+              "sourceCreditSystem": "semester",
+              "credits": 5,
+              "creditSystem": "quarter",
+              "receivingCode": "HU245",
+              "receivingTitle": "Ethics",
+              "sourceIds": [
+                "pg-credit-by-exam-crosswalk",
+                "pg-catalog-2026-27-types-of-credit",
+                "pg-catalog-2026-27-prior-learning",
+                "pg-catalog-2026-27-bs-communication",
+                "pg-catalog-2026-27-general-education"
+              ],
+              "evidence": "published",
+              "evidenceType": "official-receiving-school-equivalency",
+              "creditOrigin": "alternative",
+              "sourceType": "alternative",
+              "mappingChecked": "2026-12-10",
+              "mappingReviewId": "purdue-global-credit-by-exam-review-2026-12-10",
+              "conditions": [
+                "Purdue Global’s chart lists this exam as “generally accepted for credit” with a sufficient score (typically 50 or higher for CLEP, 400 or higher for DSST); credit may vary by exam version and score. Check the score with your Purdue Global advisor before you test.",
+                "Send official exam results to Purdue Global’s Office of the Registrar before your final term; credit is not awarded for a course you are taking.",
+                "Purdue Global awards exam credit “as long as it meets your program’s guidelines and course outcomes”; credit is awarded at the University’s discretion."
+              ],
+              "upper": false,
+              "receivingClassification": "Lower level (100/200)",
+              "examTitle": "Ethics in America",
+              "typicalMinScore": 400,
+              "placementBasis": "Purdue Global’s DSST chart matches “Ethics in America” to HU245 Ethics (5 quarter credits).",
+              "degreePlacementEvidence": {
+                "modelId": "curriculum-purdue-global-bs-communication",
+                "catalogYear": "2026-2027",
+                "modality": "online",
+                "requirementId": "gen-arts-humanities",
+                "receivingCode": "HU245",
+                "credits": 5,
+                "creditSystem": "quarter",
+                "placementType": "exact-named-requirement",
+                "sourceIds": [
+                  "pg-catalog-2026-27-bs-communication",
+                  "pg-catalog-2026-27-general-education"
+                ]
+              }
+            },
+            {
+              "id": "university-hu200",
+              "provider": "University",
+              "code": "HU200",
+              "title": "Arts and Humanities - Modern Creative Expressions",
+              "credits": 5,
+              "upper": false,
+              "creditSystem": "quarter",
+              "creditOrigin": "institutional",
+              "sourceIds": [
+                "pg-catalog-2026-27-general-education",
+                "pg-catalog-2026-27-courses-hu"
+              ],
+              "evidence": "published"
+            },
+            {
+              "id": "university-hu245",
+              "provider": "University",
+              "code": "HU245",
+              "title": "Ethics",
+              "credits": 5,
+              "upper": false,
+              "creditSystem": "quarter",
+              "creditOrigin": "institutional",
+              "sourceIds": [
+                "pg-catalog-2026-27-general-education",
+                "pg-catalog-2026-27-courses-hu"
+              ],
+              "evidence": "published"
+            },
+            {
+              "id": "university-hu250",
+              "provider": "University",
+              "code": "HU250",
+              "title": "Humanities and Culture",
+              "credits": 5,
+              "upper": false,
+              "creditSystem": "quarter",
+              "creditOrigin": "institutional",
+              "sourceIds": [
+                "pg-catalog-2026-27-general-education",
+                "pg-catalog-2026-27-courses-hu"
+              ],
+              "evidence": "published"
+            }
+          ]
+        },
+        {
+          "id": "gen-science",
+          "title": "Science requirement (SC200, SC225, SC235, SC246 or equivalent)",
+          "credits": 5,
+          "category": "general",
+          "group": "core",
+          "subgroup": "science",
+          "upper": false,
+          "institutionalOnly": false,
+          "areaRequirement": true,
+          "sourceIds": [
+            "pg-catalog-2026-27-bs-communication",
+            "pg-catalog-2026-27-general-education"
+          ],
+          "notes": "Fulfilled by SC200, SC225, SC235, SC246 “or their equivalent (via credit for prior learning)”. Purdue Global’s chart matches DSST Environmental Science to SC225.",
+          "options": [
+            {
+              "id": "dsst-dant-0058-gen-science",
+              "provider": "DSST",
+              "code": "DANT-0058",
+              "title": "Environmental Science",
+              "sourceCredits": 3,
+              "sourceCreditSystem": "semester",
+              "aceId": "DANT-0058",
+              "providerCourseCode": "Environmental Science",
+              "codeAliases": [
+                "Environmental Science"
+              ],
+              "sourceCreditStatus": "verified",
+              "sourceUpper": false,
+              "recommendationStart": "2026-08-01",
+              "recommendationEnd": "2031-07-31",
+              "identityCheckedOn": "2026-12-10",
+              "identityReviewId": "dsst-active-organization-identities-2026-12-10",
+              "identitySourceIds": [
+                "shared-dsst-active-organization-20261210"
+              ],
+              "recommendationPeriodSourceIds": [
+                "shared-dsst-active-organization-20261210"
+              ],
+              "sourceCreditVerification": {
+                "credits": 3,
+                "creditSystem": "semester",
+                "sourceIds": [
+                  "shared-dsst-active-organization-20261210"
+                ]
+              },
+              "sourceCreditBasis": "ACE’s current active DSST list gives this exam’s ACE ID, active recommendation period and recommended semester hours. Receiving-school awards and student credit are separate.",
+              "credits": 5,
+              "creditSystem": "quarter",
+              "receivingCode": "SC225",
+              "receivingTitle": "Environmental Science - Ecosystems, Resources, and Carbon Footprints",
+              "sourceIds": [
+                "pg-credit-by-exam-crosswalk",
+                "pg-catalog-2026-27-types-of-credit",
+                "pg-catalog-2026-27-prior-learning",
+                "pg-catalog-2026-27-bs-communication",
+                "pg-catalog-2026-27-general-education"
+              ],
+              "evidence": "published",
+              "evidenceType": "official-receiving-school-equivalency",
+              "creditOrigin": "alternative",
+              "sourceType": "alternative",
+              "mappingChecked": "2026-12-10",
+              "mappingReviewId": "purdue-global-credit-by-exam-review-2026-12-10",
+              "conditions": [
+                "Purdue Global’s chart lists this exam as “generally accepted for credit” with a sufficient score (typically 50 or higher for CLEP, 400 or higher for DSST); credit may vary by exam version and score. Check the score with your Purdue Global advisor before you test.",
+                "Send official exam results to Purdue Global’s Office of the Registrar before your final term; credit is not awarded for a course you are taking.",
+                "Purdue Global awards exam credit “as long as it meets your program’s guidelines and course outcomes”; credit is awarded at the University’s discretion."
+              ],
+              "upper": false,
+              "receivingClassification": "Lower level (100/200)",
+              "examTitle": "Environmental Science",
+              "typicalMinScore": 400,
+              "placementBasis": "Purdue Global’s DSST chart matches “Environmental Science” to SC225 Environmental Science - Ecosystems, Resources, and Carbon Footprints (5 quarter credits).",
+              "degreePlacementEvidence": {
+                "modelId": "curriculum-purdue-global-bs-communication",
+                "catalogYear": "2026-2027",
+                "modality": "online",
+                "requirementId": "gen-science",
+                "receivingCode": "SC225",
+                "credits": 5,
+                "creditSystem": "quarter",
+                "placementType": "exact-named-requirement",
+                "sourceIds": [
+                  "pg-catalog-2026-27-bs-communication",
+                  "pg-catalog-2026-27-general-education"
+                ]
+              }
+            },
+            {
+              "id": "university-sc200",
+              "provider": "University",
+              "code": "SC200",
+              "title": "Discovering Science - Current Issues in a Changing World",
+              "credits": 5,
+              "upper": false,
+              "creditSystem": "quarter",
+              "creditOrigin": "institutional",
+              "sourceIds": [
+                "pg-catalog-2026-27-general-education",
+                "pg-catalog-2026-27-courses-sc"
+              ],
+              "evidence": "published"
+            },
+            {
+              "id": "university-sc225",
+              "provider": "University",
+              "code": "SC225",
+              "title": "Environmental Science",
+              "credits": 5,
+              "upper": false,
+              "creditSystem": "quarter",
+              "creditOrigin": "institutional",
+              "sourceIds": [
+                "pg-catalog-2026-27-general-education",
+                "pg-catalog-2026-27-courses-sc"
+              ],
+              "evidence": "published"
+            },
+            {
+              "id": "university-sc235",
+              "provider": "University",
+              "code": "SC235",
+              "title": "Human Biology",
+              "credits": 5,
+              "upper": false,
+              "creditSystem": "quarter",
+              "creditOrigin": "institutional",
+              "sourceIds": [
+                "pg-catalog-2026-27-general-education",
+                "pg-catalog-2026-27-courses-sc"
+              ],
+              "evidence": "published"
+            },
+            {
+              "id": "university-sc246",
+              "provider": "University",
+              "code": "SC246",
+              "title": "Fundamentals of Microbiology",
+              "credits": 5,
+              "upper": false,
+              "creditSystem": "quarter",
+              "creditOrigin": "institutional",
+              "sourceIds": [
+                "pg-catalog-2026-27-general-education",
+                "pg-catalog-2026-27-courses-sc"
+              ],
+              "evidence": "published"
+            }
+          ]
+        },
+        {
+          "id": "gen-social-science",
+          "title": "Social Science requirement (SS236, SS238, SS255 or equivalent)",
+          "credits": 5,
+          "category": "general",
+          "group": "core",
+          "subgroup": "social-science",
+          "upper": false,
+          "institutionalOnly": false,
+          "areaRequirement": true,
+          "sourceIds": [
+            "pg-catalog-2026-27-bs-communication",
+            "pg-catalog-2026-27-general-education"
+          ],
+          "notes": "Fulfilled by SS236, SS238, SS255 “or their equivalent (via credit for prior learning)”. Purdue Global’s chart matches CLEP American Government to SS236.",
+          "options": [
+            {
+              "id": "clep-clep-0007-gen-social-science",
+              "provider": "CLEP",
+              "code": "CLEP-0007",
+              "title": "American Government",
+              "sourceCredits": 3,
+              "aceId": "CLEP-0007",
+              "providerCourseCode": "American Government",
+              "codeAliases": [
+                "American Government"
+              ],
+              "sourceCreditStatus": "verified",
+              "sourceCreditSystem": "semester",
+              "sourceUpper": false,
+              "courseVersion": 4,
+              "recommendationStart": "2024-01-01",
+              "recommendationEnd": "2029-12-31",
+              "identityCheckedOn": "2026-11-26",
+              "identityReviewId": "clep-current-independent-identities-2026-11-26",
+              "identitySourceIds": [
+                "shared-clep-clep-0007-current-exhibit-20261126"
+              ],
+              "recommendationPeriodSourceIds": [
+                "shared-clep-active-organization-20261126",
+                "shared-clep-clep-0007-current-exhibit-20261126"
+              ],
+              "sourceCreditVerification": {
+                "credits": 3,
+                "creditSystem": "semester",
+                "sourceIds": [
+                  "shared-clep-clep-0007-current-exhibit-20261126"
+                ]
+              },
+              "sourceCreditBasis": "The exact current ACE exam exhibit establishes original recommended semester hours and lower-division level. Its active period is separately crosschecked against the current ACE organization index. Receiving-school awards and student credit are separate.",
+              "credits": 5,
+              "creditSystem": "quarter",
+              "receivingCode": "SS236",
+              "receivingTitle": "American Government",
+              "sourceIds": [
+                "pg-credit-by-exam-crosswalk",
+                "pg-catalog-2026-27-types-of-credit",
+                "pg-catalog-2026-27-prior-learning",
+                "pg-catalog-2026-27-bs-communication",
+                "pg-catalog-2026-27-general-education"
+              ],
+              "evidence": "published",
+              "evidenceType": "official-receiving-school-equivalency",
+              "creditOrigin": "alternative",
+              "sourceType": "alternative",
+              "mappingChecked": "2026-12-10",
+              "mappingReviewId": "purdue-global-credit-by-exam-review-2026-12-10",
+              "conditions": [
+                "Purdue Global’s chart lists this exam as “generally accepted for credit” with a sufficient score (typically 50 or higher for CLEP, 400 or higher for DSST); credit may vary by exam version and score. Check the score with your Purdue Global advisor before you test.",
+                "Send official exam results to Purdue Global’s Office of the Registrar before your final term; credit is not awarded for a course you are taking.",
+                "Purdue Global awards exam credit “as long as it meets your program’s guidelines and course outcomes”; credit is awarded at the University’s discretion."
+              ],
+              "upper": false,
+              "receivingClassification": "Lower level (100/200)",
+              "examTitle": "American Government",
+              "typicalMinScore": 50,
+              "placementBasis": "Purdue Global’s CLEP chart matches “American Government” to SS236 American Government (5 quarter credits).",
+              "degreePlacementEvidence": {
+                "modelId": "curriculum-purdue-global-bs-communication",
+                "catalogYear": "2026-2027",
+                "modality": "online",
+                "requirementId": "gen-social-science",
+                "receivingCode": "SS236",
+                "credits": 5,
+                "creditSystem": "quarter",
+                "placementType": "exact-named-requirement",
+                "sourceIds": [
+                  "pg-catalog-2026-27-bs-communication",
+                  "pg-catalog-2026-27-general-education"
+                ]
+              }
+            },
+            {
+              "id": "university-ss236",
+              "provider": "University",
+              "code": "SS236",
+              "title": "American Government",
+              "credits": 5,
+              "upper": false,
+              "creditSystem": "quarter",
+              "creditOrigin": "institutional",
+              "sourceIds": [
+                "pg-catalog-2026-27-general-education",
+                "pg-catalog-2026-27-courses-ss"
+              ],
+              "evidence": "published"
+            },
+            {
+              "id": "university-ss238",
+              "provider": "University",
+              "code": "SS238",
+              "title": "Engagement - Civic- and Citizen-Driven Public Policy",
+              "credits": 5,
+              "upper": false,
+              "creditSystem": "quarter",
+              "creditOrigin": "institutional",
+              "sourceIds": [
+                "pg-catalog-2026-27-general-education",
+                "pg-catalog-2026-27-courses-ss"
+              ],
+              "evidence": "published"
+            },
+            {
+              "id": "university-ss255",
+              "provider": "University",
+              "code": "SS255",
+              "title": "Digital Citizenship",
+              "credits": 5,
+              "upper": false,
+              "creditSystem": "quarter",
+              "creditOrigin": "institutional",
+              "sourceIds": [
+                "pg-catalog-2026-27-general-education",
+                "pg-catalog-2026-27-courses-ss"
+              ],
+              "evidence": "published"
+            }
+          ]
+        },
+        {
+          "id": "cm111",
+          "code": "CM111",
+          "title": "Communication Program and Profession",
+          "credits": 5,
+          "category": "major",
+          "group": "major",
+          "subgroup": "major",
+          "upper": false,
+          "institutionalOnly": false,
+          "sourceIds": [
+            "pg-catalog-2026-27-bs-communication",
+            "pg-catalog-2026-27-courses-cm"
+          ],
+          "notes": "Required course, planned at Purdue Global.",
+          "options": [
+            {
+              "id": "university-cm111",
+              "provider": "University",
+              "code": "CM111",
+              "title": "Communication Program and Profession",
+              "credits": 5,
+              "upper": false,
+              "creditSystem": "quarter",
+              "creditOrigin": "institutional",
+              "sourceIds": [
+                "pg-catalog-2026-27-bs-communication",
+                "pg-catalog-2026-27-courses-cm"
+              ],
+              "evidence": "published"
+            }
+          ]
+        },
+        {
+          "id": "cm115",
+          "code": "CM115",
+          "title": "Communication - Concepts and Skills",
+          "credits": 5,
+          "category": "major",
+          "group": "major",
+          "subgroup": "major",
+          "upper": false,
+          "institutionalOnly": false,
+          "sourceIds": [
+            "pg-catalog-2026-27-bs-communication",
+            "pg-catalog-2026-27-courses-cm"
+          ],
+          "notes": "Required course, planned at Purdue Global.",
+          "options": [
+            {
+              "id": "university-cm115",
+              "provider": "University",
+              "code": "CM115",
+              "title": "Communication - Concepts and Skills",
+              "credits": 5,
+              "upper": false,
+              "creditSystem": "quarter",
+              "creditOrigin": "institutional",
+              "sourceIds": [
+                "pg-catalog-2026-27-bs-communication",
+                "pg-catalog-2026-27-courses-cm"
+              ],
+              "evidence": "published"
+            }
+          ]
+        },
+        {
+          "id": "cm202",
+          "code": "CM202",
+          "title": "Mass Media and Society",
+          "credits": 5,
+          "category": "major",
+          "group": "major",
+          "subgroup": "major",
+          "upper": false,
+          "institutionalOnly": false,
+          "sourceIds": [
+            "pg-catalog-2026-27-bs-communication",
+            "pg-catalog-2026-27-courses-cm"
+          ],
+          "notes": "Required course, planned at Purdue Global.",
+          "options": [
+            {
+              "id": "university-cm202",
+              "provider": "University",
+              "code": "CM202",
+              "title": "Mass Media and Society",
+              "credits": 5,
+              "upper": false,
+              "creditSystem": "quarter",
+              "creditOrigin": "institutional",
+              "sourceIds": [
+                "pg-catalog-2026-27-bs-communication",
+                "pg-catalog-2026-27-courses-cm"
+              ],
+              "evidence": "published"
+            }
+          ]
+        },
+        {
+          "id": "cm206",
+          "code": "CM206",
+          "title": "Interpersonal Communication",
+          "credits": 5,
+          "category": "major",
+          "group": "major",
+          "subgroup": "major",
+          "upper": false,
+          "institutionalOnly": false,
+          "sourceIds": [
+            "pg-catalog-2026-27-bs-communication",
+            "pg-catalog-2026-27-courses-cm"
+          ],
+          "notes": "Required course, planned at Purdue Global.",
+          "options": [
+            {
+              "id": "university-cm206",
+              "provider": "University",
+              "code": "CM206",
+              "title": "Interpersonal Communication",
+              "credits": 5,
+              "upper": false,
+              "creditSystem": "quarter",
+              "creditOrigin": "institutional",
+              "sourceIds": [
+                "pg-catalog-2026-27-bs-communication",
+                "pg-catalog-2026-27-courses-cm"
+              ],
+              "evidence": "published"
+            }
+          ]
+        },
+        {
+          "id": "cm208",
+          "code": "CM208",
+          "title": "Communication Research Skills",
+          "credits": 5,
+          "category": "major",
+          "group": "major",
+          "subgroup": "major",
+          "upper": false,
+          "institutionalOnly": false,
+          "sourceIds": [
+            "pg-catalog-2026-27-bs-communication",
+            "pg-catalog-2026-27-courses-cm"
+          ],
+          "notes": "Required course, planned at Purdue Global.",
+          "options": [
+            {
+              "id": "university-cm208",
+              "provider": "University",
+              "code": "CM208",
+              "title": "Communication Research Skills",
+              "credits": 5,
+              "upper": false,
+              "creditSystem": "quarter",
+              "creditOrigin": "institutional",
+              "sourceIds": [
+                "pg-catalog-2026-27-bs-communication",
+                "pg-catalog-2026-27-courses-cm"
+              ],
+              "evidence": "published"
+            }
+          ]
+        },
+        {
+          "id": "cm214",
+          "code": "CM214",
+          "title": "Public Speaking for the Professional",
+          "credits": 5,
+          "category": "major",
+          "group": "major",
+          "subgroup": "major",
+          "upper": false,
+          "institutionalOnly": false,
+          "sourceIds": [
+            "pg-catalog-2026-27-bs-communication",
+            "pg-catalog-2026-27-courses-cm"
+          ],
+          "notes": "Purdue Global’s credit-by-exam chart matches DSST Principles of Public Speaking to CM214.",
+          "options": [
+            {
+              "id": "dsst-dant-0069-cm214",
+              "provider": "DSST",
+              "code": "DANT-0069",
+              "title": "Principles of Public Speaking",
+              "sourceCredits": 3,
+              "sourceCreditSystem": "semester",
+              "aceId": "DANT-0069",
+              "providerCourseCode": "Principles of Public Speaking",
+              "codeAliases": [
+                "Principles of Public Speaking"
+              ],
+              "sourceCreditStatus": "verified",
+              "sourceUpper": false,
+              "recommendationStart": "2024-04-01",
+              "recommendationEnd": "2029-03-31",
+              "identityCheckedOn": "2026-12-10",
+              "identityReviewId": "dsst-active-organization-identities-2026-12-10",
+              "identitySourceIds": [
+                "shared-dsst-active-organization-20261210"
+              ],
+              "recommendationPeriodSourceIds": [
+                "shared-dsst-active-organization-20261210"
+              ],
+              "sourceCreditVerification": {
+                "credits": 3,
+                "creditSystem": "semester",
+                "sourceIds": [
+                  "shared-dsst-active-organization-20261210"
+                ]
+              },
+              "sourceCreditBasis": "ACE’s current active DSST list gives this exam’s ACE ID, active recommendation period and recommended semester hours. Receiving-school awards and student credit are separate.",
+              "credits": 5,
+              "creditSystem": "quarter",
+              "receivingCode": "CM214",
+              "receivingTitle": "Public Speaking for the Professional",
+              "sourceIds": [
+                "pg-credit-by-exam-crosswalk",
+                "pg-catalog-2026-27-types-of-credit",
+                "pg-catalog-2026-27-prior-learning",
+                "pg-catalog-2026-27-bs-communication",
+                "pg-catalog-2026-27-courses-cm"
+              ],
+              "evidence": "published",
+              "evidenceType": "official-receiving-school-equivalency",
+              "creditOrigin": "alternative",
+              "sourceType": "alternative",
+              "mappingChecked": "2026-12-10",
+              "mappingReviewId": "purdue-global-credit-by-exam-review-2026-12-10",
+              "conditions": [
+                "Purdue Global’s chart lists this exam as “generally accepted for credit” with a sufficient score (typically 50 or higher for CLEP, 400 or higher for DSST); credit may vary by exam version and score. Check the score with your Purdue Global advisor before you test.",
+                "Send official exam results to Purdue Global’s Office of the Registrar before your final term; credit is not awarded for a course you are taking.",
+                "Purdue Global awards exam credit “as long as it meets your program’s guidelines and course outcomes”; credit is awarded at the University’s discretion."
+              ],
+              "upper": false,
+              "receivingClassification": "Lower level (100/200)",
+              "examTitle": "Principles of Public Speaking",
+              "typicalMinScore": 400,
+              "placementBasis": "Purdue Global’s DSST chart matches “Principles of Public Speaking” to CM214 Public Speaking for the Professional (5 quarter credits).",
+              "degreePlacementEvidence": {
+                "modelId": "curriculum-purdue-global-bs-communication",
+                "catalogYear": "2026-2027",
+                "modality": "online",
+                "requirementId": "cm214",
+                "receivingCode": "CM214",
+                "credits": 5,
+                "creditSystem": "quarter",
+                "placementType": "exact-named-requirement",
+                "sourceIds": [
+                  "pg-catalog-2026-27-bs-communication",
+                  "pg-catalog-2026-27-courses-cm"
+                ]
+              }
+            },
+            {
+              "id": "university-cm214",
+              "provider": "University",
+              "code": "CM214",
+              "title": "Public Speaking for the Professional",
+              "credits": 5,
+              "upper": false,
+              "creditSystem": "quarter",
+              "creditOrigin": "institutional",
+              "sourceIds": [
+                "pg-catalog-2026-27-bs-communication",
+                "pg-catalog-2026-27-courses-cm"
+              ],
+              "evidence": "published"
+            }
+          ]
+        },
+        {
+          "id": "cm305",
+          "code": "CM305",
+          "title": "Communicating in a Diverse Society",
+          "credits": 6,
+          "category": "major",
+          "group": "major",
+          "subgroup": "major",
+          "upper": true,
+          "institutionalOnly": false,
+          "sourceIds": [
+            "pg-catalog-2026-27-bs-communication",
+            "pg-catalog-2026-27-courses-cm"
+          ],
+          "notes": "Required course, planned at Purdue Global.",
+          "options": [
+            {
+              "id": "university-cm305",
+              "provider": "University",
+              "code": "CM305",
+              "title": "Communicating in a Diverse Society",
+              "credits": 6,
+              "upper": true,
+              "creditSystem": "quarter",
+              "creditOrigin": "institutional",
+              "sourceIds": [
+                "pg-catalog-2026-27-bs-communication",
+                "pg-catalog-2026-27-courses-cm"
+              ],
+              "evidence": "published"
+            }
+          ]
+        },
+        {
+          "id": "cm310",
+          "code": "CM310",
+          "title": "Communication and Conflict",
+          "credits": 6,
+          "category": "major",
+          "group": "major",
+          "subgroup": "major",
+          "upper": true,
+          "institutionalOnly": false,
+          "sourceIds": [
+            "pg-catalog-2026-27-bs-communication",
+            "pg-catalog-2026-27-courses-cm"
+          ],
+          "notes": "Required course, planned at Purdue Global.",
+          "options": [
+            {
+              "id": "university-cm310",
+              "provider": "University",
+              "code": "CM310",
+              "title": "Communication and Conflict",
+              "credits": 6,
+              "upper": true,
+              "creditSystem": "quarter",
+              "creditOrigin": "institutional",
+              "sourceIds": [
+                "pg-catalog-2026-27-bs-communication",
+                "pg-catalog-2026-27-courses-cm"
+              ],
+              "evidence": "published"
+            }
+          ]
+        },
+        {
+          "id": "cm313",
+          "code": "CM313",
+          "title": "Digital Tools and Society",
+          "credits": 6,
+          "category": "major",
+          "group": "major",
+          "subgroup": "major",
+          "upper": true,
+          "institutionalOnly": false,
+          "sourceIds": [
+            "pg-catalog-2026-27-bs-communication",
+            "pg-catalog-2026-27-courses-cm"
+          ],
+          "notes": "Required course, planned at Purdue Global.",
+          "options": [
+            {
+              "id": "university-cm313",
+              "provider": "University",
+              "code": "CM313",
+              "title": "Digital Tools and Society",
+              "credits": 6,
+              "upper": true,
+              "creditSystem": "quarter",
+              "creditOrigin": "institutional",
+              "sourceIds": [
+                "pg-catalog-2026-27-bs-communication",
+                "pg-catalog-2026-27-courses-cm"
+              ],
+              "evidence": "published"
+            }
+          ]
+        },
+        {
+          "id": "cm315",
+          "code": "CM315",
+          "title": "Group Dynamics and Team Building",
+          "credits": 6,
+          "category": "major",
+          "group": "major",
+          "subgroup": "major",
+          "upper": true,
+          "institutionalOnly": false,
+          "sourceIds": [
+            "pg-catalog-2026-27-bs-communication",
+            "pg-catalog-2026-27-courses-cm"
+          ],
+          "notes": "Required course, planned at Purdue Global.",
+          "options": [
+            {
+              "id": "university-cm315",
+              "provider": "University",
+              "code": "CM315",
+              "title": "Group Dynamics and Team Building",
+              "credits": 6,
+              "upper": true,
+              "creditSystem": "quarter",
+              "creditOrigin": "institutional",
+              "sourceIds": [
+                "pg-catalog-2026-27-bs-communication",
+                "pg-catalog-2026-27-courses-cm"
+              ],
+              "evidence": "published"
+            }
+          ]
+        },
+        {
+          "id": "cm405",
+          "code": "CM405",
+          "title": "Communicating Persuasively",
+          "credits": 6,
+          "category": "major",
+          "group": "major",
+          "subgroup": "major",
+          "upper": true,
+          "institutionalOnly": false,
+          "sourceIds": [
+            "pg-catalog-2026-27-bs-communication",
+            "pg-catalog-2026-27-courses-cm"
+          ],
+          "notes": "Required course, planned at Purdue Global.",
+          "options": [
+            {
+              "id": "university-cm405",
+              "provider": "University",
+              "code": "CM405",
+              "title": "Communicating Persuasively",
+              "credits": 6,
+              "upper": true,
+              "creditSystem": "quarter",
+              "creditOrigin": "institutional",
+              "sourceIds": [
+                "pg-catalog-2026-27-bs-communication",
+                "pg-catalog-2026-27-courses-cm"
+              ],
+              "evidence": "published"
+            }
+          ]
+        },
+        {
+          "id": "cm410",
+          "code": "CM410",
+          "title": "Organizational Communication",
+          "credits": 6,
+          "category": "major",
+          "group": "major",
+          "subgroup": "major",
+          "upper": true,
+          "institutionalOnly": false,
+          "sourceIds": [
+            "pg-catalog-2026-27-bs-communication",
+            "pg-catalog-2026-27-courses-cm"
+          ],
+          "notes": "Required course, planned at Purdue Global.",
+          "options": [
+            {
+              "id": "university-cm410",
+              "provider": "University",
+              "code": "CM410",
+              "title": "Organizational Communication",
+              "credits": 6,
+              "upper": true,
+              "creditSystem": "quarter",
+              "creditOrigin": "institutional",
+              "sourceIds": [
+                "pg-catalog-2026-27-bs-communication",
+                "pg-catalog-2026-27-courses-cm"
+              ],
+              "evidence": "published"
+            }
+          ]
+        },
+        {
+          "id": "cm460",
+          "code": "CM460",
+          "title": "Strategic Communication",
+          "credits": 6,
+          "category": "major",
+          "group": "major",
+          "subgroup": "major",
+          "upper": true,
+          "institutionalOnly": false,
+          "sourceIds": [
+            "pg-catalog-2026-27-bs-communication",
+            "pg-catalog-2026-27-courses-cm"
+          ],
+          "notes": "Required course, planned at Purdue Global.",
+          "options": [
+            {
+              "id": "university-cm460",
+              "provider": "University",
+              "code": "CM460",
+              "title": "Strategic Communication",
+              "credits": 6,
+              "upper": true,
+              "creditSystem": "quarter",
+              "creditOrigin": "institutional",
+              "sourceIds": [
+                "pg-catalog-2026-27-bs-communication",
+                "pg-catalog-2026-27-courses-cm"
+              ],
+              "evidence": "published"
+            }
+          ]
+        },
+        {
+          "id": "cm499",
+          "code": "CM499",
+          "title": "Bachelor's Capstone in Communication",
+          "credits": 6,
+          "category": "major",
+          "group": "major",
+          "subgroup": "major",
+          "upper": true,
+          "institutionalOnly": true,
+          "sourceIds": [
+            "pg-catalog-2026-27-bs-communication",
+            "pg-catalog-2026-27-courses-cm",
+            "pg-catalog-2026-27-prior-learning"
+          ],
+          "notes": "Capstone: taken at Purdue Global in the last term (prior learning cannot satisfy a program capstone).",
+          "prerequisites": [
+            "cm107",
+            "cm220",
+            "cm240",
+            "cs212",
+            "ps124",
+            "gen-mathematics",
+            "gen-arts-humanities",
+            "gen-science",
+            "gen-social-science",
+            "cm111",
+            "cm115",
+            "cm202",
+            "cm206",
+            "cm208",
+            "cm214",
+            "cm305",
+            "cm310",
+            "cm313",
+            "cm315",
+            "cm405",
+            "cm410",
+            "cm460",
+            "open-elective-1",
+            "open-elective-2",
+            "open-elective-3",
+            "open-elective-4",
+            "open-elective-5",
+            "open-elective-6",
+            "open-elective-7",
+            "open-elective-8",
+            "open-elective-9",
+            "open-elective-10",
+            "open-elective-11"
+          ],
+          "prerequisiteNotes": "Taken in the final term (course description: “Last term” or “Final term” or Dean approval).",
+          "prerequisiteSourceIds": [
+            "pg-catalog-2026-27-courses-cm"
+          ],
+          "options": [
+            {
+              "id": "university-cm499",
+              "provider": "University",
+              "code": "CM499",
+              "title": "Bachelor's Capstone in Communication",
+              "credits": 6,
+              "upper": true,
+              "creditSystem": "quarter",
+              "creditOrigin": "institutional",
+              "sourceIds": [
+                "pg-catalog-2026-27-bs-communication",
+                "pg-catalog-2026-27-courses-cm"
+              ],
+              "evidence": "published"
+            }
+          ]
+        },
+        {
+          "id": "open-elective-1",
+          "title": "Open elective · course 1 of 11",
+          "credits": 5,
+          "category": "electives",
+          "group": "open-electives",
+          "subgroup": "open-electives",
+          "upper": false,
+          "institutionalOnly": false,
+          "selectionRequired": true,
+          "allocationOf": "open-electives",
+          "sourceIds": [
+            "pg-catalog-2026-27-bs-communication",
+            "pg-credit-by-exam-crosswalk",
+            "pg-catalog-2026-27-courses-bu"
+          ],
+          "freeElective": true,
+          "excludeAlreadyUsed": true,
+          "notes": "Open electives take any college-level credit. Purdue Global’s chart awards BU204 Macroeconomics for CLEP Principles of Macroeconomics; BU204 Macroeconomics is a Purdue Global alternative.",
+          "options": [
+            {
+              "id": "clep-clep-0027-open-elective-1",
+              "provider": "CLEP",
+              "code": "CLEP-0027",
+              "title": "Principles of Macroeconomics",
+              "sourceCredits": 3,
+              "aceId": "CLEP-0027",
+              "providerCourseCode": "Principles of Macroeconomics",
+              "codeAliases": [
+                "Principles of Macroeconomics"
+              ],
+              "sourceCreditStatus": "verified",
+              "sourceCreditSystem": "semester",
+              "sourceUpper": false,
+              "courseVersion": 4,
+              "recommendationStart": "2023-01-01",
+              "recommendationEnd": "2028-12-31",
+              "identityCheckedOn": "2026-11-26",
+              "identityReviewId": "clep-current-independent-identities-2026-11-26",
+              "identitySourceIds": [
+                "shared-clep-clep-0027-current-exhibit-20261126"
+              ],
+              "recommendationPeriodSourceIds": [
+                "shared-clep-active-organization-20261126",
+                "shared-clep-clep-0027-current-exhibit-20261126"
+              ],
+              "sourceCreditVerification": {
+                "credits": 3,
+                "creditSystem": "semester",
+                "sourceIds": [
+                  "shared-clep-clep-0027-current-exhibit-20261126"
+                ]
+              },
+              "sourceCreditBasis": "The exact current ACE exam exhibit establishes original recommended semester hours and lower-division level. Its active period is separately crosschecked against the current ACE organization index. Receiving-school awards and student credit are separate.",
+              "credits": 5,
+              "creditSystem": "quarter",
+              "receivingCode": "BU204",
+              "receivingTitle": "Macroeconomics",
+              "sourceIds": [
+                "pg-credit-by-exam-crosswalk",
+                "pg-catalog-2026-27-types-of-credit",
+                "pg-catalog-2026-27-prior-learning",
+                "pg-catalog-2026-27-bs-communication",
+                "pg-catalog-2026-27-courses-bu"
+              ],
+              "evidence": "published",
+              "evidenceType": "official-receiving-school-equivalency",
+              "creditOrigin": "alternative",
+              "sourceType": "alternative",
+              "mappingChecked": "2026-12-10",
+              "mappingReviewId": "purdue-global-credit-by-exam-review-2026-12-10",
+              "conditions": [
+                "Purdue Global’s chart lists this exam as “generally accepted for credit” with a sufficient score (typically 50 or higher for CLEP, 400 or higher for DSST); credit may vary by exam version and score. Check the score with your Purdue Global advisor before you test.",
+                "Send official exam results to Purdue Global’s Office of the Registrar before your final term; credit is not awarded for a course you are taking.",
+                "Purdue Global awards exam credit “as long as it meets your program’s guidelines and course outcomes”; credit is awarded at the University’s discretion."
+              ],
+              "upper": false,
+              "receivingClassification": "Lower level (100/200)",
+              "examTitle": "Principles of Macroeconomics",
+              "typicalMinScore": 50,
+              "placementBasis": "Purdue Global’s CLEP chart matches “Principles of Macroeconomics” to BU204 Macroeconomics (5 quarter credits).",
+              "placementType": "elective",
+              "degreePlacementEvidence": {
+                "modelId": "curriculum-purdue-global-bs-communication",
+                "catalogYear": "2026-2027",
+                "modality": "online",
+                "requirementId": "open-elective-1",
+                "receivingCode": "BU204",
+                "credits": 5,
+                "creditSystem": "quarter",
+                "placementType": "free-elective",
+                "sourceIds": [
+                  "pg-catalog-2026-27-bs-communication",
+                  "pg-credit-by-exam-crosswalk",
+                  "pg-catalog-2026-27-courses-bu"
+                ]
+              }
+            },
+            {
+              "id": "university-bu204",
+              "provider": "University",
+              "code": "BU204",
+              "title": "Macroeconomics",
+              "credits": 5,
+              "upper": false,
+              "creditSystem": "quarter",
+              "creditOrigin": "institutional",
+              "sourceIds": [
+                "pg-catalog-2026-27-bs-communication",
+                "pg-catalog-2026-27-courses-bu"
+              ],
+              "evidence": "published"
+            }
+          ]
+        },
+        {
+          "id": "open-elective-2",
+          "title": "Open elective · course 2 of 11",
+          "credits": 5,
+          "category": "electives",
+          "group": "open-electives",
+          "subgroup": "open-electives",
+          "upper": false,
+          "institutionalOnly": false,
+          "selectionRequired": true,
+          "allocationOf": "open-electives",
+          "sourceIds": [
+            "pg-catalog-2026-27-bs-communication",
+            "pg-credit-by-exam-crosswalk",
+            "pg-catalog-2026-27-courses-bu"
+          ],
+          "freeElective": true,
+          "excludeAlreadyUsed": true,
+          "notes": "Open electives take any college-level credit. Purdue Global’s chart awards BU224 Microeconomics for CLEP Principles of Microeconomics; BU224 Microeconomics is a Purdue Global alternative.",
+          "options": [
+            {
+              "id": "clep-clep-0030-open-elective-2",
+              "provider": "CLEP",
+              "code": "CLEP-0030",
+              "title": "Principles of Microeconomics",
+              "sourceCredits": 3,
+              "aceId": "CLEP-0030",
+              "providerCourseCode": "Principles of Microeconomics",
+              "codeAliases": [
+                "Principles of Microeconomics"
+              ],
+              "sourceCreditStatus": "verified",
+              "sourceCreditSystem": "semester",
+              "sourceUpper": false,
+              "courseVersion": 4,
+              "recommendationStart": "2023-01-01",
+              "recommendationEnd": "2028-12-31",
+              "identityCheckedOn": "2026-11-26",
+              "identityReviewId": "clep-current-independent-identities-2026-11-26",
+              "identitySourceIds": [
+                "shared-clep-clep-0030-current-exhibit-20261126"
+              ],
+              "recommendationPeriodSourceIds": [
+                "shared-clep-active-organization-20261126",
+                "shared-clep-clep-0030-current-exhibit-20261126"
+              ],
+              "sourceCreditVerification": {
+                "credits": 3,
+                "creditSystem": "semester",
+                "sourceIds": [
+                  "shared-clep-clep-0030-current-exhibit-20261126"
+                ]
+              },
+              "sourceCreditBasis": "The exact current ACE exam exhibit establishes original recommended semester hours and lower-division level. Its active period is separately crosschecked against the current ACE organization index. Receiving-school awards and student credit are separate.",
+              "credits": 5,
+              "creditSystem": "quarter",
+              "receivingCode": "BU224",
+              "receivingTitle": "Microeconomics",
+              "sourceIds": [
+                "pg-credit-by-exam-crosswalk",
+                "pg-catalog-2026-27-types-of-credit",
+                "pg-catalog-2026-27-prior-learning",
+                "pg-catalog-2026-27-bs-communication",
+                "pg-catalog-2026-27-courses-bu"
+              ],
+              "evidence": "published",
+              "evidenceType": "official-receiving-school-equivalency",
+              "creditOrigin": "alternative",
+              "sourceType": "alternative",
+              "mappingChecked": "2026-12-10",
+              "mappingReviewId": "purdue-global-credit-by-exam-review-2026-12-10",
+              "conditions": [
+                "Purdue Global’s chart lists this exam as “generally accepted for credit” with a sufficient score (typically 50 or higher for CLEP, 400 or higher for DSST); credit may vary by exam version and score. Check the score with your Purdue Global advisor before you test.",
+                "Send official exam results to Purdue Global’s Office of the Registrar before your final term; credit is not awarded for a course you are taking.",
+                "Purdue Global awards exam credit “as long as it meets your program’s guidelines and course outcomes”; credit is awarded at the University’s discretion."
+              ],
+              "upper": false,
+              "receivingClassification": "Lower level (100/200)",
+              "examTitle": "Principles of Microeconomics",
+              "typicalMinScore": 50,
+              "placementBasis": "Purdue Global’s CLEP chart matches “Principles of Microeconomics” to BU224 Microeconomics (5 quarter credits).",
+              "placementType": "elective",
+              "degreePlacementEvidence": {
+                "modelId": "curriculum-purdue-global-bs-communication",
+                "catalogYear": "2026-2027",
+                "modality": "online",
+                "requirementId": "open-elective-2",
+                "receivingCode": "BU224",
+                "credits": 5,
+                "creditSystem": "quarter",
+                "placementType": "free-elective",
+                "sourceIds": [
+                  "pg-catalog-2026-27-bs-communication",
+                  "pg-credit-by-exam-crosswalk",
+                  "pg-catalog-2026-27-courses-bu"
+                ]
+              }
+            },
+            {
+              "id": "university-bu224",
+              "provider": "University",
+              "code": "BU224",
+              "title": "Microeconomics",
+              "credits": 5,
+              "upper": false,
+              "creditSystem": "quarter",
+              "creditOrigin": "institutional",
+              "sourceIds": [
+                "pg-catalog-2026-27-bs-communication",
+                "pg-catalog-2026-27-courses-bu"
+              ],
+              "evidence": "published"
+            }
+          ]
+        },
+        {
+          "id": "open-elective-3",
+          "title": "Open elective · course 3 of 11",
+          "credits": 5,
+          "category": "electives",
+          "group": "open-electives",
+          "subgroup": "open-electives",
+          "upper": false,
+          "institutionalOnly": false,
+          "selectionRequired": true,
+          "allocationOf": "open-electives",
+          "sourceIds": [
+            "pg-catalog-2026-27-bs-communication",
+            "pg-credit-by-exam-crosswalk",
+            "pg-catalog-2026-27-courses-mt"
+          ],
+          "freeElective": true,
+          "excludeAlreadyUsed": true,
+          "notes": "Open electives take any college-level credit. Purdue Global’s chart awards MT140 Introduction to Management for CLEP Principles of Management; MT140 Introduction to Management is a Purdue Global alternative.",
+          "options": [
+            {
+              "id": "clep-clep-0028-open-elective-3",
+              "provider": "CLEP",
+              "code": "CLEP-0028",
+              "title": "Principles of Management",
+              "sourceCredits": 3,
+              "aceId": "CLEP-0028",
+              "providerCourseCode": "Principles of Management",
+              "codeAliases": [
+                "Principles of Management"
+              ],
+              "sourceCreditStatus": "verified",
+              "sourceCreditSystem": "semester",
+              "sourceUpper": false,
+              "courseVersion": 5,
+              "recommendationStart": "2023-01-01",
+              "recommendationEnd": "2028-12-31",
+              "identityCheckedOn": "2026-11-26",
+              "identityReviewId": "clep-current-independent-identities-2026-11-26",
+              "identitySourceIds": [
+                "shared-clep-clep-0028-current-exhibit-20261126"
+              ],
+              "recommendationPeriodSourceIds": [
+                "shared-clep-active-organization-20261126",
+                "shared-clep-clep-0028-current-exhibit-20261126"
+              ],
+              "sourceCreditVerification": {
+                "credits": 3,
+                "creditSystem": "semester",
+                "sourceIds": [
+                  "shared-clep-clep-0028-current-exhibit-20261126"
+                ]
+              },
+              "sourceCreditBasis": "The exact current ACE exam exhibit establishes original recommended semester hours and lower-division level. Its active period is separately crosschecked against the current ACE organization index. Receiving-school awards and student credit are separate.",
+              "credits": 5,
+              "creditSystem": "quarter",
+              "receivingCode": "MT140",
+              "receivingTitle": "Introduction to Management",
+              "sourceIds": [
+                "pg-credit-by-exam-crosswalk",
+                "pg-catalog-2026-27-types-of-credit",
+                "pg-catalog-2026-27-prior-learning",
+                "pg-catalog-2026-27-bs-communication",
+                "pg-catalog-2026-27-courses-mt"
+              ],
+              "evidence": "published",
+              "evidenceType": "official-receiving-school-equivalency",
+              "creditOrigin": "alternative",
+              "sourceType": "alternative",
+              "mappingChecked": "2026-12-10",
+              "mappingReviewId": "purdue-global-credit-by-exam-review-2026-12-10",
+              "conditions": [
+                "Purdue Global’s chart lists this exam as “generally accepted for credit” with a sufficient score (typically 50 or higher for CLEP, 400 or higher for DSST); credit may vary by exam version and score. Check the score with your Purdue Global advisor before you test.",
+                "Send official exam results to Purdue Global’s Office of the Registrar before your final term; credit is not awarded for a course you are taking.",
+                "Purdue Global awards exam credit “as long as it meets your program’s guidelines and course outcomes”; credit is awarded at the University’s discretion."
+              ],
+              "upper": false,
+              "receivingClassification": "Lower level (100/200)",
+              "examTitle": "Principles of Management",
+              "typicalMinScore": 50,
+              "placementBasis": "Purdue Global’s CLEP chart matches “Principles of Management” to MT140 Introduction to Management (5 quarter credits).",
+              "placementType": "elective",
+              "degreePlacementEvidence": {
+                "modelId": "curriculum-purdue-global-bs-communication",
+                "catalogYear": "2026-2027",
+                "modality": "online",
+                "requirementId": "open-elective-3",
+                "receivingCode": "MT140",
+                "credits": 5,
+                "creditSystem": "quarter",
+                "placementType": "free-elective",
+                "sourceIds": [
+                  "pg-catalog-2026-27-bs-communication",
+                  "pg-credit-by-exam-crosswalk",
+                  "pg-catalog-2026-27-courses-mt"
+                ]
+              }
+            },
+            {
+              "id": "university-mt140",
+              "provider": "University",
+              "code": "MT140",
+              "title": "Introduction to Management",
+              "credits": 5,
+              "upper": false,
+              "creditSystem": "quarter",
+              "creditOrigin": "institutional",
+              "sourceIds": [
+                "pg-catalog-2026-27-bs-communication",
+                "pg-catalog-2026-27-courses-mt"
+              ],
+              "evidence": "published"
+            }
+          ]
+        },
+        {
+          "id": "open-elective-4",
+          "title": "Open elective · course 4 of 11",
+          "credits": 5,
+          "category": "electives",
+          "group": "open-electives",
+          "subgroup": "open-electives",
+          "upper": false,
+          "institutionalOnly": false,
+          "selectionRequired": true,
+          "allocationOf": "open-electives",
+          "sourceIds": [
+            "pg-catalog-2026-27-bs-communication",
+            "pg-credit-by-exam-crosswalk",
+            "pg-catalog-2026-27-courses-mt"
+          ],
+          "freeElective": true,
+          "excludeAlreadyUsed": true,
+          "notes": "Open electives take any college-level credit. Purdue Global’s chart awards MT219 Marketing for CLEP Principles of Marketing; MT219 Marketing is a Purdue Global alternative.",
+          "options": [
+            {
+              "id": "clep-clep-0029-open-elective-4",
+              "provider": "CLEP",
+              "code": "CLEP-0029",
+              "title": "Principles of Marketing",
+              "sourceCredits": 3,
+              "aceId": "CLEP-0029",
+              "providerCourseCode": "Principles of Marketing",
+              "codeAliases": [
+                "Principles of Marketing"
+              ],
+              "sourceCreditStatus": "verified",
+              "sourceCreditSystem": "semester",
+              "sourceUpper": false,
+              "courseVersion": 4,
+              "recommendationStart": "2023-01-01",
+              "recommendationEnd": "2028-12-31",
+              "identityCheckedOn": "2026-11-26",
+              "identityReviewId": "clep-current-independent-identities-2026-11-26",
+              "identitySourceIds": [
+                "shared-clep-clep-0029-current-exhibit-20261126"
+              ],
+              "recommendationPeriodSourceIds": [
+                "shared-clep-active-organization-20261126",
+                "shared-clep-clep-0029-current-exhibit-20261126"
+              ],
+              "sourceCreditVerification": {
+                "credits": 3,
+                "creditSystem": "semester",
+                "sourceIds": [
+                  "shared-clep-clep-0029-current-exhibit-20261126"
+                ]
+              },
+              "sourceCreditBasis": "The exact current ACE exam exhibit establishes original recommended semester hours and lower-division level. Its active period is separately crosschecked against the current ACE organization index. Receiving-school awards and student credit are separate.",
+              "credits": 5,
+              "creditSystem": "quarter",
+              "receivingCode": "MT219",
+              "receivingTitle": "Marketing",
+              "sourceIds": [
+                "pg-credit-by-exam-crosswalk",
+                "pg-catalog-2026-27-types-of-credit",
+                "pg-catalog-2026-27-prior-learning",
+                "pg-catalog-2026-27-bs-communication",
+                "pg-catalog-2026-27-courses-mt"
+              ],
+              "evidence": "published",
+              "evidenceType": "official-receiving-school-equivalency",
+              "creditOrigin": "alternative",
+              "sourceType": "alternative",
+              "mappingChecked": "2026-12-10",
+              "mappingReviewId": "purdue-global-credit-by-exam-review-2026-12-10",
+              "conditions": [
+                "Purdue Global’s chart lists this exam as “generally accepted for credit” with a sufficient score (typically 50 or higher for CLEP, 400 or higher for DSST); credit may vary by exam version and score. Check the score with your Purdue Global advisor before you test.",
+                "Send official exam results to Purdue Global’s Office of the Registrar before your final term; credit is not awarded for a course you are taking.",
+                "Purdue Global awards exam credit “as long as it meets your program’s guidelines and course outcomes”; credit is awarded at the University’s discretion."
+              ],
+              "upper": false,
+              "receivingClassification": "Lower level (100/200)",
+              "examTitle": "Principles of Marketing",
+              "typicalMinScore": 50,
+              "placementBasis": "Purdue Global’s CLEP chart matches “Principles of Marketing” to MT219 Marketing (5 quarter credits).",
+              "placementType": "elective",
+              "degreePlacementEvidence": {
+                "modelId": "curriculum-purdue-global-bs-communication",
+                "catalogYear": "2026-2027",
+                "modality": "online",
+                "requirementId": "open-elective-4",
+                "receivingCode": "MT219",
+                "credits": 5,
+                "creditSystem": "quarter",
+                "placementType": "free-elective",
+                "sourceIds": [
+                  "pg-catalog-2026-27-bs-communication",
+                  "pg-credit-by-exam-crosswalk",
+                  "pg-catalog-2026-27-courses-mt"
+                ]
+              }
+            },
+            {
+              "id": "university-mt219",
+              "provider": "University",
+              "code": "MT219",
+              "title": "Marketing",
+              "credits": 5,
+              "upper": false,
+              "creditSystem": "quarter",
+              "creditOrigin": "institutional",
+              "sourceIds": [
+                "pg-catalog-2026-27-bs-communication",
+                "pg-catalog-2026-27-courses-mt"
+              ],
+              "evidence": "published"
+            }
+          ]
+        },
+        {
+          "id": "open-elective-5",
+          "title": "Open elective · course 5 of 11",
+          "credits": 5,
+          "category": "electives",
+          "group": "open-electives",
+          "subgroup": "open-electives",
+          "upper": false,
+          "institutionalOnly": false,
+          "selectionRequired": true,
+          "allocationOf": "open-electives",
+          "sourceIds": [
+            "pg-catalog-2026-27-bs-communication",
+            "pg-credit-by-exam-crosswalk",
+            "pg-catalog-2026-27-courses-mt"
+          ],
+          "freeElective": true,
+          "excludeAlreadyUsed": true,
+          "notes": "Open electives take any college-level credit. Purdue Global’s chart awards MT203 Human Resource Management for DSST Human Resource Management; MT203 Human Resource Management is a Purdue Global alternative.",
+          "options": [
+            {
+              "id": "dsst-dant-0067-open-elective-5",
+              "provider": "DSST",
+              "code": "DANT-0067",
+              "title": "Human Resource Management",
+              "sourceCredits": 3,
+              "sourceCreditSystem": "semester",
+              "aceId": "DANT-0067",
+              "providerCourseCode": "Human Resource Management",
+              "codeAliases": [
+                "Human Resource Management"
+              ],
+              "sourceCreditStatus": "verified",
+              "sourceUpper": false,
+              "recommendationStart": "2026-01-01",
+              "recommendationEnd": "2031-12-31",
+              "identityCheckedOn": "2026-12-10",
+              "identityReviewId": "dsst-active-organization-identities-2026-12-10",
+              "identitySourceIds": [
+                "shared-dsst-active-organization-20261210"
+              ],
+              "recommendationPeriodSourceIds": [
+                "shared-dsst-active-organization-20261210"
+              ],
+              "sourceCreditVerification": {
+                "credits": 3,
+                "creditSystem": "semester",
+                "sourceIds": [
+                  "shared-dsst-active-organization-20261210"
+                ]
+              },
+              "sourceCreditBasis": "ACE’s current active DSST list gives this exam’s ACE ID, active recommendation period and recommended semester hours. Receiving-school awards and student credit are separate.",
+              "credits": 5,
+              "creditSystem": "quarter",
+              "receivingCode": "MT203",
+              "receivingTitle": "Human Resource Management",
+              "sourceIds": [
+                "pg-credit-by-exam-crosswalk",
+                "pg-catalog-2026-27-types-of-credit",
+                "pg-catalog-2026-27-prior-learning",
+                "pg-catalog-2026-27-bs-communication",
+                "pg-catalog-2026-27-courses-mt"
+              ],
+              "evidence": "published",
+              "evidenceType": "official-receiving-school-equivalency",
+              "creditOrigin": "alternative",
+              "sourceType": "alternative",
+              "mappingChecked": "2026-12-10",
+              "mappingReviewId": "purdue-global-credit-by-exam-review-2026-12-10",
+              "conditions": [
+                "Purdue Global’s chart lists this exam as “generally accepted for credit” with a sufficient score (typically 50 or higher for CLEP, 400 or higher for DSST); credit may vary by exam version and score. Check the score with your Purdue Global advisor before you test.",
+                "Send official exam results to Purdue Global’s Office of the Registrar before your final term; credit is not awarded for a course you are taking.",
+                "Purdue Global awards exam credit “as long as it meets your program’s guidelines and course outcomes”; credit is awarded at the University’s discretion."
+              ],
+              "upper": false,
+              "receivingClassification": "Lower level (100/200)",
+              "examTitle": "Human Resource Management",
+              "typicalMinScore": 400,
+              "placementBasis": "Purdue Global’s DSST chart matches “Human Resource Management” to MT203 Human Resource Management (5 quarter credits).",
+              "placementType": "elective",
+              "degreePlacementEvidence": {
+                "modelId": "curriculum-purdue-global-bs-communication",
+                "catalogYear": "2026-2027",
+                "modality": "online",
+                "requirementId": "open-elective-5",
+                "receivingCode": "MT203",
+                "credits": 5,
+                "creditSystem": "quarter",
+                "placementType": "free-elective",
+                "sourceIds": [
+                  "pg-catalog-2026-27-bs-communication",
+                  "pg-credit-by-exam-crosswalk",
+                  "pg-catalog-2026-27-courses-mt"
+                ]
+              }
+            },
+            {
+              "id": "university-mt203",
+              "provider": "University",
+              "code": "MT203",
+              "title": "Human Resource Management",
+              "credits": 5,
+              "upper": false,
+              "creditSystem": "quarter",
+              "creditOrigin": "institutional",
+              "sourceIds": [
+                "pg-catalog-2026-27-bs-communication",
+                "pg-catalog-2026-27-courses-mt"
+              ],
+              "evidence": "published"
+            }
+          ]
+        },
+        {
+          "id": "open-elective-6",
+          "title": "Open elective · course 6 of 11",
+          "credits": 5,
+          "category": "electives",
+          "group": "open-electives",
+          "subgroup": "open-electives",
+          "upper": false,
+          "institutionalOnly": false,
+          "selectionRequired": true,
+          "allocationOf": "open-electives",
+          "sourceIds": [
+            "pg-catalog-2026-27-bs-communication",
+            "pg-credit-by-exam-crosswalk",
+            "pg-catalog-2026-27-courses-ss"
+          ],
+          "freeElective": true,
+          "excludeAlreadyUsed": true,
+          "notes": "Open electives take any college-level credit. Purdue Global’s chart awards SS144 Sociology for CLEP Introductory Sociology; SS144 Sociology is a Purdue Global alternative.",
+          "options": [
+            {
+              "id": "clep-clep-0026-open-elective-6",
+              "provider": "CLEP",
+              "code": "CLEP-0026",
+              "title": "Introductory Sociology",
+              "sourceCredits": 3,
+              "aceId": "CLEP-0026",
+              "providerCourseCode": "Introductory Sociology",
+              "codeAliases": [
+                "Introductory Sociology"
+              ],
+              "sourceCreditStatus": "verified",
+              "sourceCreditSystem": "semester",
+              "sourceUpper": false,
+              "courseVersion": 5,
+              "recommendationStart": "2024-01-01",
+              "recommendationEnd": "2029-12-31",
+              "identityCheckedOn": "2026-11-26",
+              "identityReviewId": "clep-current-independent-identities-2026-11-26",
+              "identitySourceIds": [
+                "shared-clep-clep-0026-current-exhibit-20261126"
+              ],
+              "recommendationPeriodSourceIds": [
+                "shared-clep-active-organization-20261126",
+                "shared-clep-clep-0026-current-exhibit-20261126"
+              ],
+              "sourceCreditVerification": {
+                "credits": 3,
+                "creditSystem": "semester",
+                "sourceIds": [
+                  "shared-clep-clep-0026-current-exhibit-20261126"
+                ]
+              },
+              "sourceCreditBasis": "The exact current ACE exam exhibit establishes original recommended semester hours and lower-division level. Its active period is separately crosschecked against the current ACE organization index. Receiving-school awards and student credit are separate.",
+              "credits": 5,
+              "creditSystem": "quarter",
+              "receivingCode": "SS144",
+              "receivingTitle": "Sociology",
+              "sourceIds": [
+                "pg-credit-by-exam-crosswalk",
+                "pg-catalog-2026-27-types-of-credit",
+                "pg-catalog-2026-27-prior-learning",
+                "pg-catalog-2026-27-bs-communication",
+                "pg-catalog-2026-27-courses-ss"
+              ],
+              "evidence": "published",
+              "evidenceType": "official-receiving-school-equivalency",
+              "creditOrigin": "alternative",
+              "sourceType": "alternative",
+              "mappingChecked": "2026-12-10",
+              "mappingReviewId": "purdue-global-credit-by-exam-review-2026-12-10",
+              "conditions": [
+                "Purdue Global’s chart lists this exam as “generally accepted for credit” with a sufficient score (typically 50 or higher for CLEP, 400 or higher for DSST); credit may vary by exam version and score. Check the score with your Purdue Global advisor before you test.",
+                "Send official exam results to Purdue Global’s Office of the Registrar before your final term; credit is not awarded for a course you are taking.",
+                "Purdue Global awards exam credit “as long as it meets your program’s guidelines and course outcomes”; credit is awarded at the University’s discretion."
+              ],
+              "upper": false,
+              "receivingClassification": "Lower level (100/200)",
+              "examTitle": "Introductory Sociology",
+              "typicalMinScore": 50,
+              "placementBasis": "Purdue Global’s CLEP chart matches “Introductory Sociology” to SS144 Sociology (5 quarter credits).",
+              "placementType": "elective",
+              "degreePlacementEvidence": {
+                "modelId": "curriculum-purdue-global-bs-communication",
+                "catalogYear": "2026-2027",
+                "modality": "online",
+                "requirementId": "open-elective-6",
+                "receivingCode": "SS144",
+                "credits": 5,
+                "creditSystem": "quarter",
+                "placementType": "free-elective",
+                "sourceIds": [
+                  "pg-catalog-2026-27-bs-communication",
+                  "pg-credit-by-exam-crosswalk",
+                  "pg-catalog-2026-27-courses-ss"
+                ]
+              }
+            },
+            {
+              "id": "university-ss144",
+              "provider": "University",
+              "code": "SS144",
+              "title": "Sociology",
+              "credits": 5,
+              "upper": false,
+              "creditSystem": "quarter",
+              "creditOrigin": "institutional",
+              "sourceIds": [
+                "pg-catalog-2026-27-bs-communication",
+                "pg-catalog-2026-27-courses-ss"
+              ],
+              "evidence": "published"
+            }
+          ]
+        },
+        {
+          "id": "open-elective-7",
+          "title": "Open elective · course 7 of 11",
+          "credits": 5,
+          "category": "electives",
+          "group": "open-electives",
+          "subgroup": "open-electives",
+          "upper": false,
+          "institutionalOnly": false,
+          "selectionRequired": true,
+          "allocationOf": "open-electives",
+          "sourceIds": [
+            "pg-catalog-2026-27-bs-communication",
+            "pg-credit-by-exam-crosswalk",
+            "pg-catalog-2026-27-courses-it"
+          ],
+          "freeElective": true,
+          "excludeAlreadyUsed": true,
+          "notes": "Open electives take any college-level credit. Purdue Global’s chart awards IT190 Information Technology Concepts for DSST Computing and Information Technology; IT190 Information Technology Concepts is a Purdue Global alternative.",
+          "options": [
+            {
+              "id": "dsst-dant-0028-open-elective-7",
+              "provider": "DSST",
+              "code": "DANT-0028",
+              "title": "Computing and Information Technology",
+              "sourceCredits": 3,
+              "sourceCreditSystem": "semester",
+              "aceId": "DANT-0028",
+              "providerCourseCode": "Computing and Information Technology",
+              "codeAliases": [
+                "Computing and Information Technology"
+              ],
+              "sourceCreditStatus": "verified",
+              "sourceUpper": false,
+              "recommendationStart": "2024-08-01",
+              "recommendationEnd": "2029-07-31",
+              "identityCheckedOn": "2026-12-10",
+              "identityReviewId": "dsst-active-organization-identities-2026-12-10",
+              "identitySourceIds": [
+                "shared-dsst-active-organization-20261210"
+              ],
+              "recommendationPeriodSourceIds": [
+                "shared-dsst-active-organization-20261210"
+              ],
+              "sourceCreditVerification": {
+                "credits": 3,
+                "creditSystem": "semester",
+                "sourceIds": [
+                  "shared-dsst-active-organization-20261210"
+                ]
+              },
+              "sourceCreditBasis": "ACE’s current active DSST list gives this exam’s ACE ID, active recommendation period and recommended semester hours. Receiving-school awards and student credit are separate.",
+              "credits": 5,
+              "creditSystem": "quarter",
+              "receivingCode": "IT190",
+              "receivingTitle": "Information Technology Concepts",
+              "sourceIds": [
+                "pg-credit-by-exam-crosswalk",
+                "pg-catalog-2026-27-types-of-credit",
+                "pg-catalog-2026-27-prior-learning",
+                "pg-catalog-2026-27-bs-communication",
+                "pg-catalog-2026-27-courses-it"
+              ],
+              "evidence": "published",
+              "evidenceType": "official-receiving-school-equivalency",
+              "creditOrigin": "alternative",
+              "sourceType": "alternative",
+              "mappingChecked": "2026-12-10",
+              "mappingReviewId": "purdue-global-credit-by-exam-review-2026-12-10",
+              "conditions": [
+                "Purdue Global’s chart lists this exam as “generally accepted for credit” with a sufficient score (typically 50 or higher for CLEP, 400 or higher for DSST); credit may vary by exam version and score. Check the score with your Purdue Global advisor before you test.",
+                "Send official exam results to Purdue Global’s Office of the Registrar before your final term; credit is not awarded for a course you are taking.",
+                "Purdue Global awards exam credit “as long as it meets your program’s guidelines and course outcomes”; credit is awarded at the University’s discretion."
+              ],
+              "upper": false,
+              "receivingClassification": "Lower level (100/200)",
+              "examTitle": "Computing and Information Technology",
+              "typicalMinScore": 400,
+              "placementBasis": "Purdue Global’s DSST chart matches “Computing and Information Technology” to IT190 Information Technology Concepts (5 quarter credits).",
+              "placementType": "elective",
+              "degreePlacementEvidence": {
+                "modelId": "curriculum-purdue-global-bs-communication",
+                "catalogYear": "2026-2027",
+                "modality": "online",
+                "requirementId": "open-elective-7",
+                "receivingCode": "IT190",
+                "credits": 5,
+                "creditSystem": "quarter",
+                "placementType": "free-elective",
+                "sourceIds": [
+                  "pg-catalog-2026-27-bs-communication",
+                  "pg-credit-by-exam-crosswalk",
+                  "pg-catalog-2026-27-courses-it"
+                ]
+              }
+            },
+            {
+              "id": "university-it190",
+              "provider": "University",
+              "code": "IT190",
+              "title": "Information Technology Concepts",
+              "credits": 5,
+              "upper": false,
+              "creditSystem": "quarter",
+              "creditOrigin": "institutional",
+              "sourceIds": [
+                "pg-catalog-2026-27-bs-communication",
+                "pg-catalog-2026-27-courses-it"
+              ],
+              "evidence": "published"
+            }
+          ]
+        },
+        {
+          "id": "open-elective-8",
+          "title": "Open elective · course 8 of 11",
+          "credits": 5,
+          "category": "electives",
+          "group": "open-electives",
+          "subgroup": "open-electives",
+          "upper": false,
+          "institutionalOnly": false,
+          "selectionRequired": true,
+          "allocationOf": "open-electives",
+          "sourceIds": [
+            "pg-catalog-2026-27-bs-communication",
+            "pg-credit-by-exam-crosswalk",
+            "pg-catalog-2026-27-courses-mm"
+          ],
+          "freeElective": true,
+          "excludeAlreadyUsed": true,
+          "notes": "Open electives take any college-level credit. Purdue Global’s chart awards MM207 Statistics for DSST Principles of Statistics; MM207 Statistics is a Purdue Global alternative.",
+          "options": [
+            {
+              "id": "dsst-dant-0046-open-elective-8",
+              "provider": "DSST",
+              "code": "DANT-0046",
+              "title": "Principles of Statistics",
+              "sourceCredits": 3,
+              "sourceCreditSystem": "semester",
+              "aceId": "DANT-0046",
+              "providerCourseCode": "Principles of Statistics",
+              "codeAliases": [
+                "Principles of Statistics"
+              ],
+              "sourceCreditStatus": "verified",
+              "sourceUpper": false,
+              "recommendationStart": "2026-08-01",
+              "recommendationEnd": "2031-07-31",
+              "identityCheckedOn": "2026-12-10",
+              "identityReviewId": "dsst-active-organization-identities-2026-12-10",
+              "identitySourceIds": [
+                "shared-dsst-active-organization-20261210"
+              ],
+              "recommendationPeriodSourceIds": [
+                "shared-dsst-active-organization-20261210"
+              ],
+              "sourceCreditVerification": {
+                "credits": 3,
+                "creditSystem": "semester",
+                "sourceIds": [
+                  "shared-dsst-active-organization-20261210"
+                ]
+              },
+              "sourceCreditBasis": "ACE’s current active DSST list gives this exam’s ACE ID, active recommendation period and recommended semester hours. Receiving-school awards and student credit are separate.",
+              "credits": 5,
+              "creditSystem": "quarter",
+              "receivingCode": "MM207",
+              "receivingTitle": "Statistics",
+              "sourceIds": [
+                "pg-credit-by-exam-crosswalk",
+                "pg-catalog-2026-27-types-of-credit",
+                "pg-catalog-2026-27-prior-learning",
+                "pg-catalog-2026-27-bs-communication",
+                "pg-catalog-2026-27-courses-mm"
+              ],
+              "evidence": "published",
+              "evidenceType": "official-receiving-school-equivalency",
+              "creditOrigin": "alternative",
+              "sourceType": "alternative",
+              "mappingChecked": "2026-12-10",
+              "mappingReviewId": "purdue-global-credit-by-exam-review-2026-12-10",
+              "conditions": [
+                "Purdue Global’s chart lists this exam as “generally accepted for credit” with a sufficient score (typically 50 or higher for CLEP, 400 or higher for DSST); credit may vary by exam version and score. Check the score with your Purdue Global advisor before you test.",
+                "Send official exam results to Purdue Global’s Office of the Registrar before your final term; credit is not awarded for a course you are taking.",
+                "Purdue Global awards exam credit “as long as it meets your program’s guidelines and course outcomes”; credit is awarded at the University’s discretion."
+              ],
+              "upper": false,
+              "receivingClassification": "Lower level (100/200)",
+              "examTitle": "Principles of Statistics",
+              "typicalMinScore": 400,
+              "placementBasis": "Purdue Global’s DSST chart matches “Principles of Statistics” to MM207 Statistics (5 quarter credits).",
+              "placementType": "elective",
+              "degreePlacementEvidence": {
+                "modelId": "curriculum-purdue-global-bs-communication",
+                "catalogYear": "2026-2027",
+                "modality": "online",
+                "requirementId": "open-elective-8",
+                "receivingCode": "MM207",
+                "credits": 5,
+                "creditSystem": "quarter",
+                "placementType": "free-elective",
+                "sourceIds": [
+                  "pg-catalog-2026-27-bs-communication",
+                  "pg-credit-by-exam-crosswalk",
+                  "pg-catalog-2026-27-courses-mm"
+                ]
+              }
+            },
+            {
+              "id": "university-mm207",
+              "provider": "University",
+              "code": "MM207",
+              "title": "Statistics",
+              "credits": 5,
+              "upper": false,
+              "creditSystem": "quarter",
+              "creditOrigin": "institutional",
+              "sourceIds": [
+                "pg-catalog-2026-27-bs-communication",
+                "pg-catalog-2026-27-courses-mm"
+              ],
+              "evidence": "published"
+            }
+          ]
+        },
+        {
+          "id": "open-elective-9",
+          "title": "Open elective · course 9 of 11",
+          "credits": 5,
+          "category": "electives",
+          "group": "open-electives",
+          "subgroup": "open-electives",
+          "upper": false,
+          "institutionalOnly": false,
+          "selectionRequired": true,
+          "allocationOf": "open-electives",
+          "sourceIds": [
+            "pg-catalog-2026-27-bs-communication",
+            "pg-credit-by-exam-crosswalk",
+            "pg-catalog-2026-27-courses-it"
+          ],
+          "freeElective": true,
+          "excludeAlreadyUsed": true,
+          "notes": "Open electives take any college-level credit. Purdue Global’s chart awards IT104 Introduction to Cybersecurity for DSST Fundamentals of Cybersecurity; IT104 Introduction to Cybersecurity is a Purdue Global alternative.",
+          "options": [
+            {
+              "id": "dsst-dant-0053-open-elective-9",
+              "provider": "DSST",
+              "code": "DANT-0053",
+              "title": "Fundamentals of Cybersecurity",
+              "sourceCredits": 3,
+              "sourceCreditSystem": "semester",
+              "aceId": "DANT-0053",
+              "providerCourseCode": "Fundamentals of Cybersecurity",
+              "codeAliases": [
+                "Fundamentals of Cybersecurity"
+              ],
+              "sourceCreditStatus": "verified",
+              "sourceUpper": false,
+              "recommendationStart": "2026-08-01",
+              "recommendationEnd": "2031-07-31",
+              "identityCheckedOn": "2026-12-10",
+              "identityReviewId": "dsst-active-organization-identities-2026-12-10",
+              "identitySourceIds": [
+                "shared-dsst-active-organization-20261210"
+              ],
+              "recommendationPeriodSourceIds": [
+                "shared-dsst-active-organization-20261210"
+              ],
+              "sourceCreditVerification": {
+                "credits": 3,
+                "creditSystem": "semester",
+                "sourceIds": [
+                  "shared-dsst-active-organization-20261210"
+                ]
+              },
+              "sourceCreditBasis": "ACE’s current active DSST list gives this exam’s ACE ID, active recommendation period and recommended semester hours. Receiving-school awards and student credit are separate.",
+              "credits": 5,
+              "creditSystem": "quarter",
+              "receivingCode": "IT104",
+              "receivingTitle": "Introduction to Cybersecurity",
+              "sourceIds": [
+                "pg-credit-by-exam-crosswalk",
+                "pg-catalog-2026-27-types-of-credit",
+                "pg-catalog-2026-27-prior-learning",
+                "pg-catalog-2026-27-bs-communication",
+                "pg-catalog-2026-27-courses-it"
+              ],
+              "evidence": "published",
+              "evidenceType": "official-receiving-school-equivalency",
+              "creditOrigin": "alternative",
+              "sourceType": "alternative",
+              "mappingChecked": "2026-12-10",
+              "mappingReviewId": "purdue-global-credit-by-exam-review-2026-12-10",
+              "conditions": [
+                "Purdue Global’s chart lists this exam as “generally accepted for credit” with a sufficient score (typically 50 or higher for CLEP, 400 or higher for DSST); credit may vary by exam version and score. Check the score with your Purdue Global advisor before you test.",
+                "Send official exam results to Purdue Global’s Office of the Registrar before your final term; credit is not awarded for a course you are taking.",
+                "Purdue Global awards exam credit “as long as it meets your program’s guidelines and course outcomes”; credit is awarded at the University’s discretion."
+              ],
+              "upper": false,
+              "receivingClassification": "Lower level (100/200)",
+              "examTitle": "Fundamentals of Cybersecurity",
+              "typicalMinScore": 400,
+              "placementBasis": "Purdue Global’s DSST chart matches “Fundamentals of Cybersecurity” to IT104 Introduction to Cybersecurity (5 quarter credits).",
+              "placementType": "elective",
+              "degreePlacementEvidence": {
+                "modelId": "curriculum-purdue-global-bs-communication",
+                "catalogYear": "2026-2027",
+                "modality": "online",
+                "requirementId": "open-elective-9",
+                "receivingCode": "IT104",
+                "credits": 5,
+                "creditSystem": "quarter",
+                "placementType": "free-elective",
+                "sourceIds": [
+                  "pg-catalog-2026-27-bs-communication",
+                  "pg-credit-by-exam-crosswalk",
+                  "pg-catalog-2026-27-courses-it"
+                ]
+              }
+            },
+            {
+              "id": "university-it104",
+              "provider": "University",
+              "code": "IT104",
+              "title": "Introduction to Cybersecurity",
+              "credits": 5,
+              "upper": false,
+              "creditSystem": "quarter",
+              "creditOrigin": "institutional",
+              "sourceIds": [
+                "pg-catalog-2026-27-bs-communication",
+                "pg-catalog-2026-27-courses-it"
+              ],
+              "evidence": "published"
+            }
+          ]
+        },
+        {
+          "id": "open-elective-10",
+          "code": "CM350",
+          "title": "Open elective · Public Relations Strategies",
+          "credits": 6,
+          "category": "electives",
+          "group": "open-electives",
+          "subgroup": "open-electives",
+          "upper": true,
+          "institutionalOnly": false,
+          "allocationOf": "open-electives",
+          "sourceIds": [
+            "pg-catalog-2026-27-bs-communication",
+            "pg-catalog-2026-27-courses-cm"
+          ],
+          "notes": "Public Relations concentration course (6 credits), taken at Purdue Global inside the open electives. Any eligible course can replace it.",
+          "options": [
+            {
+              "id": "university-cm350",
+              "provider": "University",
+              "code": "CM350",
+              "title": "Public Relations Strategies",
+              "credits": 6,
+              "upper": true,
+              "creditSystem": "quarter",
+              "creditOrigin": "institutional",
+              "sourceIds": [
+                "pg-catalog-2026-27-bs-communication",
+                "pg-catalog-2026-27-courses-cm"
+              ],
+              "evidence": "published"
+            }
+          ]
+        },
+        {
+          "id": "open-elective-11",
+          "code": "CM465",
+          "title": "Open elective · Communication Law and Ethics",
+          "credits": 6,
+          "category": "electives",
+          "group": "open-electives",
+          "subgroup": "open-electives",
+          "upper": true,
+          "institutionalOnly": false,
+          "allocationOf": "open-electives",
+          "sourceIds": [
+            "pg-catalog-2026-27-bs-communication",
+            "pg-catalog-2026-27-courses-cm"
+          ],
+          "notes": "Public Relations concentration course (6 credits), taken at Purdue Global inside the open electives. Any eligible course can replace it.",
+          "options": [
+            {
+              "id": "university-cm465",
+              "provider": "University",
+              "code": "CM465",
+              "title": "Communication Law and Ethics",
+              "credits": 6,
+              "upper": true,
+              "creditSystem": "quarter",
+              "creditOrigin": "institutional",
+              "sourceIds": [
+                "pg-catalog-2026-27-bs-communication",
+                "pg-catalog-2026-27-courses-cm"
+              ],
+              "evidence": "published"
+            }
+          ]
+        }
+      ]
     }
   ],
   "routes": [
@@ -10874,6 +13836,32 @@
       "paceModel": "course-term",
       "url": "https://catalog.purdueglobal.edu/undergraduate/business-information-technology/organizational-management-bs/",
       "sourceId": "pg-catalog-2026-27-bs-organizational-management",
+      "degreeCredits": 180,
+      "creditUnit": "quarter",
+      "status": "listed",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "purdue-global-bs-communication",
+      "title": "Bachelor of Science in Communication",
+      "school": "Purdue University Global",
+      "schoolId": "purdue-global",
+      "level": "bachelor",
+      "modalities": [
+        "online"
+      ],
+      "field": "business",
+      "fields": [
+        "business"
+      ],
+      "goals": [
+        "any-degree",
+        "career-growth",
+        "change-career"
+      ],
+      "paceModel": "course-term",
+      "url": "https://catalog.purdueglobal.edu/undergraduate/social-behavioral-sciences/communication-bs/",
+      "sourceId": "pg-catalog-2026-27-bs-communication",
       "degreeCredits": 180,
       "creditUnit": "quarter",
       "status": "listed",
