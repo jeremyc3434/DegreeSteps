@@ -23,7 +23,6 @@ export const homeschoolWorksheetPage = {
   seoTitle: 'Homeschool Dual Enrollment Worksheet | DegreeSteps',
   description: 'See a sample homeschool transcript entry and use a printable worksheet to check where a dual-enrollment course counts in high school and college.',
   reviewedOn: '2026-12-05',
-  styles: '/homeschool-worksheet.css',
   scripts: '/homeschool-worksheet.js',
   body: `<section class="site-container page-intro hs-hero">
   <h1>Homeschool dual enrollment transcript worksheet</h1>

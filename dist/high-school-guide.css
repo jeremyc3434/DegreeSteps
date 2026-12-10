@@ -478,3 +478,419 @@ body.public-page .hs-application-state-links {
     grid-template-columns: 1fr;
   }
 }
+
+/* ===== Homeschool hub (/homeschool/) (was homeschool-hub.css; merged in Rise stage 6 so these pages load one guide stylesheet) ===== */
+body.public-page .hs-hub-intro {
+  padding-bottom: 20px;
+}
+body.public-page .hs-hub-goal-control {
+  margin-top: 24px;
+}
+body.public-page .hs-hub-goal-control h2 {
+  margin-bottom: 10px;
+  font-size: 1.125rem;
+}
+body.public-page .hs-hub-goal-control p {
+  margin: 10px 0 0;
+  color: var(--public-muted);
+  font-size: .875rem;
+}
+body.public-page .hs-hub-goals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+body.public-page .hs-hub-goals button,
+body.public-page .hs-hub-goals a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--tok-border, #d9e1ec);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--tok-navy, #13213d);
+  font: inherit;
+  font-weight: 650;
+  text-align: left;
+}
+body.public-page .hs-hub-goals button {
+  cursor: pointer;
+}
+body.public-page .hs-hub-goals button[aria-pressed="true"] {
+  border-color: var(--tok-navy, #13213d);
+  background: var(--tok-navy, #13213d);
+  color: #fff;
+}
+body.public-page .hs-hub-journey {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  align-items: start;
+  gap: clamp(20px, 4vw, 48px);
+  padding: 24px 0;
+}
+body.public-page .hs-hub-journey[hidden] {
+  display: none;
+}
+body.public-page .hs-hub-journey-intro > h2 {
+  margin: 0 0 8px;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+body.public-page .hs-hub-journey-intro > p {
+  max-width: 52ch;
+  margin: 0;
+  color: var(--public-muted);
+}
+body.public-page .hs-hub-journey .hs-state-finder {
+  margin-top: 18px;
+}
+body.public-page .hs-hub-checklist {
+  padding: clamp(16px, 3vw, 24px);
+  border: 1px solid var(--tok-border, #d9e1ec);
+  border-radius: 12px;
+  background: #fff;
+}
+body.public-page .hs-hub-checklist-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 16px;
+}
+body.public-page .hs-hub-checklist-header h3 {
+  margin: 0;
+  font-size: 1.125rem;
+}
+body.public-page .hs-hub-progress {
+  margin: 0;
+  color: var(--public-muted);
+  font-size: .875rem;
+}
+body.public-page .hs-hub-progress:empty {
+  display: none;
+}
+body.public-page .hs-hub-checklist ol {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+}
+body.public-page .hs-hub-checklist li {
+  margin: 0;
+  padding: 12px 0;
+  border-top: 1px solid var(--tok-border-soft, #e3e9f1);
+}
+body.public-page .hs-hub-checklist li:last-child {
+  padding-bottom: 0;
+}
+body.public-page .hs-hub-checklist label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding-top: 3px;
+  font-weight: 650;
+}
+body.public-page .hs-hub-checklist label:has(input:enabled) {
+  cursor: pointer;
+}
+body.public-page .hs-hub-checklist input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 4px 0 0;
+  accent-color: var(--tok-navy, #13213d);
+}
+body.public-page .hs-hub-checklist input:disabled {
+  visibility: hidden;
+}
+body.public-page .hs-hub-step-detail {
+  padding-left: 28px;
+}
+body.public-page .hs-hub-step-detail p {
+  margin: 4px 0;
+  color: var(--public-muted);
+  line-height: 1.55;
+}
+body.public-page .hs-hub-step-detail a {
+  display: inline-block;
+  margin-top: 4px;
+}
+body.public-page .hs-hub-resources {
+  max-width: 56rem;
+  columns: 2;
+  margin: 16px 0 0;
+  padding-left: 20px;
+}
+body.public-page .hs-hub-resources li {
+  break-inside: avoid;
+  margin: 0 0 8px;
+}
+@media (max-width: 760px) {
+  body.public-page .hs-hub-intro h1 {
+    font-size: clamp(1.9rem, 7.1vw, 2.5rem);
+  }
+  body.public-page .hs-hub-goals {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  body.public-page .hs-hub-goals button,
+  body.public-page .hs-hub-goals a {
+    width: 100%;
+    padding-inline: 9px;
+    font-size: .9375rem;
+  }
+  body.public-page .hs-hub-journey {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  body.public-page .hs-hub-resources {
+    columns: 1;
+  }
+}
+
+/* ===== Homeschool first-semester plan (was homeschool-first-semester.css; merged in Rise stage 6 so these pages load one guide stylesheet) ===== */
+body.public-page .hs-first-semester {
+  max-width: 62rem;
+  padding-block: 26px 64px;
+}
+
+.hs-first-semester-intro {
+  padding: clamp(20px, 4vw, 40px);
+  border-radius: 12px;
+  background: var(--ds-canvas, #f7f6f3);
+}
+
+.hs-first-semester-intro h1 {
+  max-width: 23ch;
+  margin: 0 0 16px;
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
+  font-weight: 650;
+  line-height: 1.1;
+}
+
+.hs-first-semester-controls { margin-top: 18px; }
+.hs-first-semester-controls p { margin: 0; color: var(--public-muted); font-size: .9375rem; }
+.hs-first-semester-panel { margin-top: 18px; padding: clamp(16px, 3vw, 25px); border: 1px solid var(--public-line, #d9e1ec); border-radius: 10px; }
+.hs-first-semester :is(.hs-first-semester-panel, .hs-first-semester-resources) h2 { margin: 0 0 8px; font-size: clamp(1.25rem, 2.6vw, 1.7rem); line-height: 1.25; }
+.hs-first-semester-panel p { margin: 0; }
+.hs-first-semester-steps { margin: 0; padding-left: 1.4em; }
+.hs-first-semester-steps li + li { margin-top: 8px; }
+.hs-first-semester-followup { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.hs-first-semester-coop { background: var(--ds-canvas, #f7f6f3); }
+.hs-first-semester-resources { margin-top: 24px; }
+.hs-first-semester-resources ul { margin: 0; padding-left: 1.25em; }
+.hs-first-semester-resources li + li { margin-top: 4px; }
+.hs-first-semester :is(.hs-first-semester-print-brand, .hs-first-semester-notes, .hs-first-semester-print-url) { display: none; }
+
+@media screen and (max-width: 640px) {
+  .hs-first-semester-followup { display: block; }
+}
+
+@media print {
+  body.public-page:has(#homeschool-first-semester) { page: hs-first-semester; }
+  @page hs-first-semester { size: Letter; margin: 13mm; }
+
+  body.public-page:has(#homeschool-first-semester) #main > :not(#homeschool-first-semester),
+  #homeschool-first-semester .hs-first-semester-controls { display: none !important; }
+
+  body.public-page .hs-first-semester {
+    width: 100%;
+    max-width: none;
+    padding: 0;
+    color: #111;
+    font-size: 10pt;
+    line-height: 1.4;
+  }
+
+  .hs-first-semester :is(.hs-first-semester-intro, .hs-first-semester-panel) { padding: 0; border: 0; border-radius: 0; background: transparent; }
+  .hs-first-semester .hs-first-semester-print-brand { display: block; margin: 0 0 3mm; font-size: 10pt; font-weight: 650; }
+  .hs-first-semester-intro h1 { max-width: none; margin: 0 0 2mm; font-size: 20pt; }
+  body.public-page .hs-first-semester .page-lede { max-width: none; margin: 0; color: inherit; font-size: 11pt; line-height: 1.4; }
+  .hs-first-semester :is(.hs-first-semester-panel, .hs-first-semester-resources) { margin-top: 5mm; break-inside: avoid; }
+  .hs-first-semester :is(.hs-first-semester-panel, .hs-first-semester-resources) h2 { margin: 0 0 2mm; font-size: 13pt; }
+  .hs-first-semester-steps li + li { margin-top: 2mm; }
+  .hs-first-semester-followup { gap: 7mm; }
+  .hs-first-semester .hs-first-semester-notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3mm 7mm; margin: 4mm 0 0; }
+  .hs-first-semester-notes dt { font-weight: 550; }
+  .hs-first-semester-notes dd { min-height: 7mm; margin: 0; border-bottom: 1px solid #777; }
+  .hs-first-semester-resources ul { padding: 0; list-style: none; }
+  .hs-first-semester-resources a { font-weight: 550; }
+  .hs-first-semester .hs-first-semester-print-url { display: block; font-size: 9pt; overflow-wrap: anywhere; }
+}
+
+/* ===== Homeschool course worksheet (was homeschool-worksheet.css; merged in Rise stage 6 so these pages load one guide stylesheet) ===== */
+body.public-page #homeschool-course-worksheet,
+body.public-page #homeschool-transcript-example {
+  scroll-margin-top: 96px;
+}
+
+.hs-worksheet-sheet, .hs-worksheet-email {
+  max-width: 56rem;
+  padding: clamp(16px, 3vw, 28px);
+  border: 1px solid var(--public-line, #d9e1ec);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.hs-worksheet-sheet fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.hs-worksheet-sheet fieldset + fieldset { margin-top: 24px; }
+.hs-worksheet-sheet legend { padding: 0; margin-bottom: 12px; font-size: 1.125rem; font-weight: 650; }
+.hs-worksheet-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 22px; }
+.hs-worksheet-field { display: flex; flex-direction: column; font-weight: 550; }
+.hs-worksheet-field small { color: var(--public-muted); font-weight: 400; }
+.hs-worksheet-field input, .hs-worksheet-email textarea {
+  width: 100%;
+  margin-top: 6px;
+  padding: 9px 10px;
+  color: inherit;
+  background: var(--ds-canvas, #faf9f6);
+  border: 1px solid var(--ds-muted, #4e5e74);
+  border-radius: 6px;
+}
+.hs-worksheet-field input { min-height: 44px; }
+.hs-worksheet-email { max-width: 47rem; }
+.hs-worksheet-email label { display: block; font-weight: 600; }
+.hs-worksheet-email textarea { display: block; line-height: 1.6; resize: vertical; }
+.hs-worksheet-email .hs-actions { margin-top: 16px; }
+.hs-worksheet-copy { max-width: 72ch; }
+.hs-worksheet-copy li + li { margin-top: 8px; }
+.hs-worksheet-print-value { display: none; }
+
+@media (max-width: 640px) {
+  .hs-worksheet-fields { grid-template-columns: 1fr; }
+}
+
+@media print {
+  body.public-page:has(#homeschool-course-worksheet) { page: hs-worksheet; }
+  @page hs-worksheet { margin: 14mm; }
+
+  body.public-page:has(#homeschool-course-worksheet) #main > :not(#homeschool-course-worksheet),
+  #homeschool-course-worksheet .hs-worksheet-controls { display: none !important; }
+  body.public-page #homeschool-course-worksheet { padding: 0; color: #111; font-size: 10pt; }
+  body.public-page #homeschool-course-worksheet h2 { font-size: 20pt; }
+  body.public-page #homeschool-course-worksheet h2::before { content: 'DegreeSteps · Homeschool dual enrollment'; display: block; margin-bottom: 4mm; font-size: 10pt; }
+  body.public-page #homeschool-course-worksheet .hs-section-lede { margin-bottom: 4mm; font-size: 10pt; color: #111; }
+  .hs-worksheet-sheet { max-width: none; padding: 0; border: 0; }
+  .hs-worksheet-sheet fieldset { break-inside: avoid; }
+  .hs-worksheet-sheet fieldset + fieldset { margin-top: 5mm; }
+  .hs-worksheet-sheet legend { margin-bottom: 3mm; font-size: 12pt; }
+  .hs-worksheet-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3mm 6mm; }
+  .hs-worksheet-field small { color: #111; }
+  .hs-worksheet-field input, .hs-worksheet-print-value { min-height: 8mm; padding: 2mm 0 0; border: 0; border-bottom: 1px solid #777; border-radius: 0; background: #fff; font-weight: 400; }
+  .hs-worksheet-field input { height: 8mm; margin: 0; }
+  .hs-worksheet-print-value { overflow-wrap: anywhere; }
+  #homeschool-course-worksheet[data-hs-print-values] input { display: none; }
+  #homeschool-course-worksheet[data-hs-print-values] .hs-worksheet-print-value { display: block; }
+}
+
+/* ===== Save-this-guide control (bookmarkable high school guides) (was guide-save.css; merged in Rise stage 6 so these pages load one guide stylesheet) ===== */
+.guide-save-trigger,
+.guide-save-close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--tok-navy, #13213d);
+  cursor: pointer;
+}
+.guide-save-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: auto;
+  padding: 0 10px;
+  border-color: #cad3e0;
+  font: inherit;
+  font-size: .875rem;
+  font-weight: 650;
+}
+.step-trail-inner:has(.guide-save-trigger) { gap: 14px; }
+.step-trail-inner:has(.guide-save-trigger) .step-trail-now { margin-right: auto; }
+.guide-save-trigger:hover, .guide-save-close:hover { background: #f0f3f7; }
+.guide-save-trigger:focus-visible, .guide-save-close:focus-visible, .guide-save-change:focus-visible {
+  outline: 2px solid var(--tok-acc-text, #b84f00);
+  outline-offset: 2px;
+}
+.guide-save-dialog {
+  box-sizing: border-box;
+  width: min(calc(100% - 32px), 460px);
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  border: 1px solid #dae2ed;
+  border-radius: 16px;
+  background: #fff;
+  color: var(--tok-navy, #13213d);
+  box-shadow: 0 18px 64px #13213d29;
+}
+.guide-save-dialog::backdrop { background: #13213d50; }
+.guide-save-form { padding: 20px 24px 24px; }
+.guide-save-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+.guide-save-heading h2 { margin: 7px 0 0; font-size: 1.375rem; line-height: 1.2; overflow-wrap: anywhere; }
+.guide-save-close { font: 1.65rem/1 sans-serif; }
+#guide-save-picker { margin-bottom: 16px; }
+.guide-save-form label { display: block; margin-bottom: 6px; font-weight: 600; }
+.guide-save-form :is(select,textarea) {
+  display: block;
+  box-sizing: border-box;
+  min-height: 44px;
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid #8c9ab1;
+  border-radius: 8px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+.guide-save-note { margin-top: 16px; }
+.guide-save-message { margin: 8px 0; font-size: .9375rem; }
+.guide-save-message:empty { display: none; }
+.guide-save-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 18px; }
+.guide-save-actions button:disabled { opacity: .6; cursor: default; }
+.guide-save-change {
+  min-height: 44px;
+  margin-top: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--tok-acc-text, #b84f00);
+  font: inherit;
+  font-size: .9375rem;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+  cursor: pointer;
+}
+.guide-save-toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 65;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  max-width: calc(100% - 32px);
+  padding: 12px 16px;
+  border: 1px solid #dae2ed;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--tok-navy, #13213d);
+  box-shadow: 0 8px 28px #13213d26;
+}
+@media (max-width: 600px) {
+  .guide-save-dialog { inset: auto 0 0; width: 100%; margin: 0; border-radius: 16px 16px 0 0; }
+  .guide-save-form { padding: 14px 20px max(20px, env(safe-area-inset-bottom)); }
+  .guide-save-toast { bottom: max(16px, env(safe-area-inset-bottom)); right: 16px; }
+}
+@media print {
+  .guide-save-dialog, .guide-save-toast { display: none !important; }
+}

@@ -8,7 +8,6 @@ export const homeschoolHub = {
   seoTitle: 'College Credit for Homeschool Students | DegreeSteps',
   description: 'Find homeschool college-credit programs in all 50 states, check a course against your degree, and follow practical steps for transcripts and applications.',
   reviewedOn: '2026-12-05',
-  styles: '/homeschool-hub.css',
   scripts: ['/homeschool-state-picker.js', '/homeschool-hub.js']
 };
 

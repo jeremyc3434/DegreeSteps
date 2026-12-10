@@ -17,7 +17,7 @@ function textOnly(html){return decode(html.replace(/<script\b[^>]*>[\s\S]*?<\/sc
 
 test('all published HTML uses DegreeSteps display branding and shared brand styling',()=>{
  const files=walk(dist).filter(path=>path.endsWith('.html'));assert(files.length>=70);
- for(const file of files){const html=readFileSync(file,'utf8'),path=file.slice(dist.length);notMatches(textOnly(html),/\b(?:DegreePath|Degree Path|DEGREEPATH)\b/,path+' still displays the old name');matches(html,/<link\b[^>]*href=["'][^"']*brand\.css["'][^>]*>/i,path+' needs the shared brand stylesheet');}
+ for(const file of files){const html=readFileSync(file,'utf8'),path=file.slice(dist.length);notMatches(textOnly(html),/\b(?:DegreePath|Degree Path|DEGREEPATH)\b/,path+' still displays the old name');matches(html,/<link\b[^>]*href=["'][^"']*(?:ds-core|brand)\.css["'][^>]*>/i,path+' needs the shared brand stylesheet (brand.css, served inside the ds-core.css bundle)');}
  for(const file of ['index.html','portal.html','plan.html','courses.html','import-courses.html','account.html','community.html','compare-plans.html','degree-audit.html','request-plan.html','school.html','admin.html']){const html=read('dist/'+file);matches(html,/<title>[^<]*DegreeSteps[^<]*<\/title>/,file+' needs its branded title');notMatches(html,/aria-label=["'][^"']*(?:DegreePath|Degree Path)[^"']*["']/i,file+' has an obsolete accessible label');}
 });
 
