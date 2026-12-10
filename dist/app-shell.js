@@ -41,7 +41,7 @@
   const headerHTML = '<header class="dp-shell-header"><div class="dp-shell-location"><a class="dp-shell-mobile-brand" href="/" aria-label="DegreeSteps home">'+wordmark+'</a><div class="dp-shell-page-title" id="dp-shell-page-title">'+labels[page]+'</div></div><span class="dp-shell-save" role="status" aria-live="polite" hidden>'+icon('check')+'<span></span></span><div class="dp-shell-header-actions"><a class="dp-shell-save-account" href="account.html#account-save-form" title="Save this plan to your account" hidden>Save plan</a><a class="dp-shell-account-button" href="account.html" aria-label="My account">'+icon('person')+'</a><button class="dp-shell-more-toggle" type="button" aria-expanded="false" aria-controls="dp-shell-more-menu">'+icon('more')+'<span>More</span></button></div></header>';
   const phoneMenu = '<nav class="dp-shell-more-menu" id="dp-shell-more-menu" aria-label="More workspace options" hidden><a class="dp-shell-website" href="account.html">My account</a>'+savedLink+extraLinks+'</nav>';
   shell.innerHTML = sidebar + headerHTML + phoneMenu + '<nav class="dp-shell-bottom" aria-label="Your workspace">'+nav()+'</nav>';
-  const skipLink=document.body.querySelector?.(':scope > a:is(.skip-link,.site-skip,.sheet-skip,.growth-skip,.tw-skip,.cv-skip,.campus-skip,.help-skip)');
+  const skipLink=document.body.querySelector?.(':scope > a:is(.skip-link,.site-skip,.sheet-skip,.growth-skip,.tw-skip,.cv-skip,.campus-skip,.help-skip,.start-skip,.pf-skip,.starter-review-skip)');
   if(skipLink&&typeof skipLink.after==='function')skipLink.after(shell);else document.body.prepend(shell);
   document.body.classList.add('dp-app-shell');
   // Status text can wrap at larger text sizes. Content always starts below the measured header.

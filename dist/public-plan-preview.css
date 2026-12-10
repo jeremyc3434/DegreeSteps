@@ -78,3 +78,5 @@
  .public-page .article-comparison--stacked td::before { content:attr(data-column-label); display:block; margin-bottom:6px; color:#52647c; font-size:.875rem; font-weight:600; }
 }
 .public-page .article-author details > summary { min-height:44px; display:flex; align-items:center; color:#B84F00; font-weight:600; cursor:pointer; }
+.public-page .article-sources-fold > summary { min-height:44px; display:flex; align-items:center; color:#B84F00; font-weight:600; cursor:pointer; }
+.public-page .article-sources-fold[open] > summary { margin-bottom:8px; }

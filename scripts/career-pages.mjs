@@ -153,8 +153,9 @@ export async function buildCareerPages({origin, subjects, availableSubjects, has
         sections.map((section, index) => renderEditorialSection(section, index)).join('') +
         (planLinks ? '<section id="degree-plans"><h2>Compare reviewed degree plans</h2>' +
           '<p>Open a plan to see its courses, transfer options and study format.</p>' + planLinks + '</section>' : '') +
-        '<section id="sources" class="article-sources"><h2>Sources</h2>' +
-        sourceLinks(professional ? guide.sources : [projections, ...guide.sources]) + '</section>' +
+        // Sources stay complete but folded, like plan and school pages.
+        (list => '<section id="sources" class="article-sources"><h2>Sources</h2><details class="article-sources-fold"><summary>Show all ' +
+          (list.match(/<li>/g) || []).length + ' sources</summary>' + list + '</details></section>')(sourceLinks(professional ? guide.sources : [projections, ...guide.sources])) +
         (action ? '<section><h2>' + esc(action.heading) + '</h2><p>' + esc(action.text) +
           '</p><p><a class="site-button" href="' + esc(action.href) + '">' + esc(action.label) + '</a></p></section>' : '') +
         '</div></div></article>' +
