@@ -260,7 +260,7 @@ for(const {p,req,coreSum,majorSum,openSum,outside} of built){
   coverageLabel:`Complete 180-quarter-credit ${title} ledger from the ${CATALOG_LABEL}, with outside options only from Purdue Global’s own CLEP and DSST credit-by-exam charts.`,
   curriculumSections:[
    {id:'core',title:`Core Requirements (${coreSum} credits)`,parentId:'general',requirementIds:req.filter(r=>r.group==='core').map(r=>r.id),sourceId:p.source},
-   {id:'major',title:`Major Requirements (${majorSum} credits)`,parentId:'major',requirementIds:req.filter(r=>r.group==='major').map(r=>r.id),sourceId:p.source},
+   {id:'major-requirements',title:`Major Requirements (${majorSum} credits)`,parentId:'major',requirementIds:req.filter(r=>r.group==='major').map(r=>r.id),sourceId:p.source},
    {id:'open-electives',title:`Open Electives (${openSum} credits)`,parentId:'elective',requirementIds:req.filter(r=>r.group==='open-electives').map(r=>r.id),sourceId:p.source}],
   rulesNotes:[
    'Credit units are Purdue Global quarter credits throughout. Purdue Global counts 1 semester credit as 1.5 quarter credits; its exam charts list the quarter credits it awards for each exam.',
