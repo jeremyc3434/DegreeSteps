@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "school": "Houston Community College",
+  "shortName": "HCC",
+  "slug": "houston-community-college",
+  "officialUrl": "https://www.hccs.edu/",
+  "seoTitle": "Houston Community College: $84.50 per credit, 25% residency",
+  "description": "Houston Community College: $84.50 per credit in-district in 2026–27, fees included, with at least 25% of program hours earned at HCC.",
+  "verdict": "A public community college system in Houston, now operating as Houston City College. In-district students pay $84.50 per credit hour in 2026–27 with fees included, and at least 25% of a program’s hours must be completed at HCC. SACSCOC monitoring was recorded in June 2024 with a compliance finding.",
+  "primaryAction": {
+    "label": "Build my plan at this school",
+    "href": "/portal.html?school=Houston%20Community%20College"
+  },
+  "actionNote": "Free to use. HCC decides how your credit applies.",
+  "checkedOn": "2026-12-10",
+  "campusPhoto": {
+    "src": "/images/schools/houston-community-college.webp",
+    "width": 1200,
+    "height": 900,
+    "campus": "HCC South Campus, Houston",
+    "alt": "A low building with a green roof at HCC’s South Campus in Houston, seen across a wide lawn and driveway.",
+    "credit": {
+      "title": "HCCSSouthCampus.JPG",
+      "author": "WhisperToMe",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/File:HCCSSouthCampus.JPG",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:HCCSSouthCampus.JPG",
+      "originalFile": "https://upload.wikimedia.org/wikipedia/commons/5/53/HCCSSouthCampus.JPG",
+      "changes": "Cropped to 4:3 and resized",
+      "checkedOn": "2026-12-10"
+    }
+  },
+  "sources": [
+    {
+      "id": "usdoe-dapip",
+      "title": "U.S. Department of Education DAPIP: institutional accreditation records",
+      "url": "https://ope.ed.gov/dapip/#/download-data-files",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "hcc-tuition",
+      "title": "Houston City College: tuition and cost, 2026–2027",
+      "url": "https://www.hccs.edu/paying-for-college/tuition--cost/",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "hcc-acad",
+      "title": "HCC Catalog and Student Handbook: academic information and graduation",
+      "url": "https://catalog.hccs.edu/content.php?catoid=26&navoid=1790",
+      "checkedOn": "2026-12-10"
+    }
+  ],
+  "facts": [
+    {
+      "label": "Accreditation",
+      "value": "SACSCOC",
+      "note": "Southern Association of Colleges and Schools Commission on Colleges; reported active. DAPIP records a SACSCOC heightened-monitoring or focused-review action dated June 13, 2024, with the finding that the college is in compliance with all accreditation standards.",
+      "sourceIds": [
+        "usdoe-dapip"
+      ]
+    },
+    {
+      "label": "Tuition",
+      "value": "$84.50 per credit (in-district, fees included)",
+      "note": "2026–27 rate; out-of-district Texas residents pay $180.50 and out-of-state students $227 per credit. Online courses add a $42 distance education fee per course, plus a $6 recreation fee each semester.",
+      "sourceIds": [
+        "hcc-tuition"
+      ]
+    },
+    {
+      "label": "Transfer credit cap",
+      "value": "Up to 75% of program hours (derived)",
+      "note": "Derived from the requirement to complete at least 25% of program hours at HCC; credit by exam does not count toward that 25%.",
+      "sourceIds": [
+        "hcc-acad"
+      ]
+    },
+    {
+      "label": "Residency requirement",
+      "value": "25% of program hours at HCC",
+      "note": "Bachelor’s students must complete at least 30 upper-level semester credit hours in residence at HCC.",
+      "sourceIds": [
+        "hcc-acad"
+      ]
+    }
+  ],
+  "pros": [
+    {
+      "text": "In-district tuition is $84.50 per credit with fees included.",
+      "sourceIds": [
+        "hcc-tuition"
+      ]
+    },
+    {
+      "text": "Only 25% of program hours must be earned at HCC.",
+      "sourceIds": [
+        "hcc-acad"
+      ]
+    }
+  ],
+  "cons": [
+    {
+      "text": "Online courses add a $42 fee per course.",
+      "sourceIds": [
+        "hcc-tuition"
+      ]
+    },
+    {
+      "text": "SACSCOC monitoring was recorded in June 2024 before a compliance finding.",
+      "sourceIds": [
+        "usdoe-dapip"
+      ]
+    }
+  ],
+  "bestFor": [
+    "Houston-area students seeking a low-cost associate degree or a path to a Texas university."
+  ],
+  "notFor": [
+    "Students outside Texas comparing online per-credit prices."
+  ],
+  "faq": [
+    {
+      "question": "How much is Houston Community College tuition?",
+      "answer": "For 2026–27, HCC charges $84.50 per credit hour in-district, $180.50 out-of-district and $227 out-of-state, with fees included. Online courses add $42 per course."
+    },
+    {
+      "question": "How many credits must I take at Houston Community College?",
+      "answer": "Students must complete at least 25% of a program’s hours at HCC, which implies up to 75% could come from other credit, subject to review. Bachelor’s students need 30 upper-level hours in residence."
+    },
+    {
+      "question": "Is Houston Community College accredited?",
+      "answer": "Yes. HCC is accredited by SACSCOC. DAPIP records a SACSCOC heightened-monitoring or focused-review action dated June 13, 2024, with the finding that the college is in compliance with all accreditation standards."
+    }
+  ],
+  "requestPlanHref": "/request-plan.html?school=Houston%20Community%20College"
+}

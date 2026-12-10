@@ -596,3 +596,37 @@ Static map images used in the header-photo slot when a school landing has no `ca
 - Caption on page: “Orlando, FL · Valencia College West Campus; Valencia has several campuses in Orange and Osceola counties”
 - Map data © OpenStreetMap contributors (ODbL)
 - Why a map: Wikimedia Commons has no Valencia College campus photos.
+
+## concordia-university-saint-paul.webp
+- Subject: Concordia University, St. Paul campus in autumn, with red-leafed trees, a statue and a brick building behind the university sign.
+- Source: https://commons.wikimedia.org/wiki/File:Concordia_University_Saint_Paul.jpg
+- Original: https://upload.wikimedia.org/wikipedia/commons/5/57/Concordia_University_Saint_Paul.jpg
+- Author: McGhiever
+- License: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+- Changes: Cropped to 4:3 and resized to 1200×900
+- Checked: 2026-12-10
+
+## houston-community-college.webp
+- Subject: A low building with a green roof at HCC’s South Campus in Houston, seen across a wide lawn and driveway.
+- Source: https://commons.wikimedia.org/wiki/File:HCCSSouthCampus.JPG
+- Original: https://upload.wikimedia.org/wikipedia/commons/5/53/HCCSSouthCampus.JPG
+- Author: WhisperToMe
+- License: Public domain, https://commons.wikimedia.org/wiki/File:HCCSSouthCampus.JPG
+- Changes: Cropped to 4:3 and resized to 1200×900
+- Checked: 2026-12-10
+
+## san-jacinto-college-map.webp, san-jacinto-college-map-780.webp, san-jacinto-college-map-480.webp
+- Subject: San Jacinto College Central Campus, 8060 Spencer Hwy., Pasadena, TX, zoom 14 (29.6570824, -95.1132236; OSM/Photon)
+- Sizes: 960×720, 780×585, 480×360, WebP
+- Caption on page: “Pasadena, TX · San Jacinto College Central Campus; the college also has North and South campuses”
+- Map data © OpenStreetMap contributors (ODbL)
+- Why a map: Wikimedia Commons has no San Jacinto College campus photos.
+
+## university-of-michigan-ann-arbor.webp
+- Subject: The ivy-covered Michigan Union building in Ann Arbor with flowers in front of its carved name sign.
+- Source: https://commons.wikimedia.org/wiki/File:MichiganUnion.jpg
+- Original: https://upload.wikimedia.org/wikipedia/commons/4/44/MichiganUnion.jpg
+- Author: Vincent Arel
+- License: CC BY 3.0, https://creativecommons.org/licenses/by/3.0/
+- Changes: Cropped to 4:3 and resized to 1200×900
+- Checked: 2026-12-10
