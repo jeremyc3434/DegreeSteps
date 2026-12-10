@@ -324,7 +324,7 @@ function readySchoolPlans(name){
 }
 function buildSchoolLanding(landing,{name,routes=[],sources=[]}){
   const path='/schools/'+landing.slug+'/';
-  const readyPlans=readySchoolPlans(name);
+  const readyPlans=readySchoolPlans(landing.planSchool||name);
   let programList=[],pathPlans=[];
   if(landing.programs?.fromSchoolCards){
     programList=readyPlans.map(p=>({title:p.title+(/online|residential|campus/i.test(p.title)?'':' · '+p.mode),links:[{label:'See the plan',href:p.path},...(p.builder!==p.path?[{label:'Build it',href:p.builder}]:[])]}));

@@ -90,6 +90,19 @@ test('compiled ledgers retain conditional borrowed awards and admit only exact s
   snhuElectiveCodes.add(requirement.code);
   return true;
  }
+ function reviewedPurdueGlobalElective(model,requirement,option){
+  if(!model.id.startsWith('curriculum-purdue-global-bs-')||option.mappingReviewId!=='purdue-global-credit-by-exam-review-2026-12-10')return false;
+  const placement=option.degreePlacementEvidence;
+  assert.equal(option.evidence,'published');assert.equal(option.evidenceType,'official-receiving-school-equivalency');
+  assert(['CLEP','DSST'].includes(option.provider));
+  assert.equal(requirement.freeElective,true);assert.equal(option.credits,requirement.credits);
+  assert.deepEqual([placement?.modelId,placement?.requirementId,placement?.catalogYear,placement?.modality,placement?.placementType,placement?.creditSystem],
+    [model.id,requirement.id,'2026-2027','online','free-elective','quarter']);
+  assert.equal(placement.receivingCode,option.receivingCode);
+  assert(option.sourceIds.includes('pg-credit-by-exam-crosswalk'),'The exact exam is listed on Purdue Global’s own credit-by-exam chart');
+  assert(placement.sourceIds.every(id=>option.sourceIds.includes(id)&&model.sources.some(source=>source.id===id)));
+  return true;
+ }
  function reviewedScopedStudy(m,req,option){
   const target=scopedStudy.targets.find(target=>target.mappingReviewId===option.mappingReviewId);if(!target)return false;
   const identity=scopedStudy.identities.find(row=>row.id===target.identityId),award=scopedStudy.awards.find(row=>row.id===target.awardId),placement=scopedStudy.placements.find(row=>row.id===target.placementId);
@@ -243,7 +256,7 @@ test('compiled ledgers retain conditional borrowed awards and admit only exact s
        assert(option.sourceIds.includes(guide.id));assert.equal(guide.evidenceType,'official-receiving-school-equivalency');assert.equal(guide.modality,'online');
        assert.equal(guide.url,'https://www.liberty.edu/online/wp-content/uploads/Sophia-Learning-Transfer-Equivalencies.pdf');
        assert.equal(guide.sha256,'c4eaeb58cc874354573a0c7fe5047c4138216e197fec270218a84326c36d3031');
-      }else if(reviewedScopedStudy(m,req,option)||reviewedSNHUSportElective(m,req,option)){}else assert.equal(option.evidence,'conditional');}}}
+      }else if(reviewedScopedStudy(m,req,option)||reviewedSNHUSportElective(m,req,option)||reviewedPurdueGlobalElective(m,req,option)){}else assert.equal(option.evidence,'conditional');}}}
  assert.deepEqual([...snhuElectiveCodes].sort(),['ENG220','OL215','OL342','PSY211','QSO330','QSO340']);
  assert.equal(scopedStudyPlacements,1,'The exact new published PSYC elective cannot expand into another model or requirement.');
  assert(borrowed>0);assert.equal(tesuReviewedPlacements,1297);assert.equal(tesuAdditionalPlacements,202);assert.equal(tesuDecemberPlacements,103);assert.equal(aaSeen.size,5);assert.deepEqual([...aaSeen].sort(),[...aaExpected.keys()].sort());assertTESUCurrentPlacementInventory(tesuRuntimeModels);const international=tesuRuntimeModels.filter(model=>model.id==='curriculum-tesu-bs-international-business');assert.equal(international.length,1);assert.equal(international[0].requirements.flatMap(row=>row.options).filter(option=>option.coursePlacementReviewId===tesuDecemberReview.id).length,103);const missing=international[0].requirements.filter(row=>row.transferRequired);assert.equal(missing.reduce((sum,row)=>sum+row.credits,0),12);assert(missing.every(row=>row.researchGap===true&&row.options.length===0),'Transfer-required gaps must remain empty; a synthetic University fallback would violate the published requirement');assert.deepEqual(cognateElectiveCounts,{'curriculum-liberty-psychology-christian-counseling-online':52,'curriculum-liberty-psychology-criminal-psychology-online':31,'curriculum-liberty-psychology-crisis-counseling-online':52,'curriculum-liberty-psychology-developmental-psychology-online':38,'curriculum-liberty-psychology-military-resilience-online':52});assert.equal(residentialReviewedElectives,5);assert.equal(interdisciplinaryReviewedElectives,5);const library=require('./dist/data/curriculum-course-index.json');for(const row of library.courses){assert(!row.credits||['semester','quarter','competency-unit'].includes(row.creditSystem));assert.notEqual(row.recommendationStatus,'approved');}

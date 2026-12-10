@@ -1,29 +1,29 @@
 {
   "schemaRevision": "research-priorities-v1",
-  "revision": "research-priorities-v1:5f1dfc1a35a607d5e5955d0c246c517bc79eeb0a2a0939fd2d18d26b3a76baf1",
-  "asOf": "2026-12-07",
+  "revision": "research-priorities-v1:956e1c294cdae6cc9232218988dd81634603b5d4ea7d6e72a923b85c4484187e",
+  "asOf": "2026-12-10",
   "inputFingerprints": {
     "inventory": "5641a61bc3ad2f827256cb7c64f05d9e91e5d46720938a1033ab2eb1800c60b4",
-    "models": "183a74bde3186a9d339f7d29c0f8ac6681c04c8e61175d3c6fe2802daac1b440",
+    "models": "015e4dbbc46c0bd8db23fa8017607a5bf1342dff3d06108ff94cf0b21442c572",
     "pathways": "35a06b9bdbde8accc95b880bd8a8c0e80e9ff68cbca594cd32265183e4563e19",
     "programCatalog": "85ee4459fcf96c73e6ac8f900e9aa0dba8e80b89150b8d9811fdf12577d38d9a",
-    "providerCoverage": "2e40420807ae8a271cc0f5aa8539d7a9c05f4d85ea853028ebb2940d6f940fbd",
+    "providerCoverage": "dd546fc542df70eb851ee59418a8504c551bf67fac94b8cea3bdd1e5d2366590",
     "providerDiscovery": "3071f4db1055a48686b22f38dc16872f870026bb93941c5f8486214298eda90c",
-    "quality": "23d86a68872146b07d989d1a09e78d37829f1014f5bdececb221bf5d6e5b6053",
-    "registry": "552fe5d3e1a44ec8de0e1c904b9e597262dd927cd43bb6984775e8b5836905f2",
+    "quality": "fbd06795a5601df46c6fbf4194263c8cf9aa4e196bc3e7ba613d9e253672a9a6",
+    "registry": "f93d4d5f5c23f910126aae706e8f1ea7cd014e7c2911181808ee78db70d4540c",
     "schoolInsights": "1b4e21c44351385bdde9fdc006f6b17124190cf3387370a06a62a49c56f62ae3",
     "tesuExamReview": "5d9b52d81bbe4375dc9d1ad7acd2e8d1c00bf62e59b79bd4a303cbaf2505fb0e",
     "umpiPrimaryReview": "c2345e5b07e6db37f4876b2c17180e9a220aff6676f31b5dbebc99c2baaf184c"
   },
-  "academicRegistryRevision": "academic-v1:8ec4417a66f79254619168f27fca440292bfee6f07e3386a03a3ade62b781cda",
+  "academicRegistryRevision": "academic-v1:7bff0a26af8eda5ed271cb60929e47bc1757b22eda4c9dd0a0a1575635cd93fe",
   "scope": "Cross-school research prioritization from the existing directory, exact model registry, recorded publication checks and sourced policy channels. This static backlog does not publish a degree map, grant student credit, establish popularity or start a research job.",
   "summary": {
     "schools": 31,
-    "programs": 1859,
+    "programs": 1862,
     "directoryPrograms": 1634,
-    "modelPrograms": 253,
-    "availableTemplates": 246,
-    "publicationReady": 110,
+    "modelPrograms": 256,
+    "availableTemplates": 249,
+    "publicationReady": 113,
     "unmappedPrograms": 1592,
     "inventoryCandidates": 95,
     "priorityInventoryDegreeCandidates": 10,
@@ -107,7 +107,7 @@
       "reason": "The exact model passed the existing publication checks. Continue source monitoring without calling all other programs at its school verified.",
       "order": 7,
       "schoolCount": 2,
-      "programCount": 111,
+      "programCount": 114,
       "inventoryCandidateCount": 0
     },
     {
@@ -5101,7 +5101,9 @@
       "deliveryModes": [
         "online"
       ],
-      "paceModels": [],
+      "paceModels": [
+        "course-term"
+      ],
       "transferEvidence": {
         "institutional": {
           "status": "not-verified",
@@ -5147,14 +5149,17 @@
       "profileTransferSummary": null,
       "evidenceUrls": [],
       "programIds": [
+        "purdue-global-bs-business-administration",
+        "purdue-global-bs-human-resource-management",
+        "purdue-global-bs-organizational-management",
         "purdue-global-business-exceltrack"
       ],
       "coverage": {
         "directoryPrograms": 0,
-        "programCount": 1,
-        "models": 0,
-        "availableTemplates": 0,
-        "publicationReady": 0,
+        "programCount": 4,
+        "models": 3,
+        "availableTemplates": 3,
+        "publicationReady": 3,
         "unmappedPrograms": 1,
         "needsResearchPrograms": 0
       },
@@ -97396,6 +97401,263 @@
       "limitsAreNotCoursePlacements": true
     },
     {
+      "id": "purdue-global-bs-business-administration",
+      "parentId": null,
+      "schoolId": "purdue-global",
+      "title": "Bachelor of Science in Business Administration",
+      "level": "bachelor",
+      "catalog": "2026-2027",
+      "modalities": [
+        "online"
+      ],
+      "sourceStatus": "existing-degree-model",
+      "coverageStatus": "publication-ready",
+      "groupId": "maintain-publication-ready",
+      "modelId": "curriculum-purdue-global-bs-business-administration",
+      "availableTemplate": true,
+      "publicationReady": true,
+      "publicationReasonCodes": [],
+      "programPolicy": {
+        "scope": "Exact degree model only; not a school-wide acceptance claim.",
+        "degreeQuantity": 180,
+        "unit": "quarter",
+        "totalTransferMaximum": 135,
+        "alternativeCreditMaximum": null,
+        "totalLimitSourceUrls": [
+          "https://catalog.purdueglobal.edu/policy-information/prior-learning/"
+        ],
+        "alternativeLimitSourceUrls": []
+      },
+      "evidenceUrls": [
+        "https://catalog.purdueglobal.edu/policy-information/academic-information/calendar/",
+        "https://catalog.purdueglobal.edu/policy-information/academic-standards/graduation-requirements/",
+        "https://catalog.purdueglobal.edu/policy-information/prior-learning/",
+        "https://catalog.purdueglobal.edu/policy-information/prior-learning/types-credit/",
+        "https://catalog.purdueglobal.edu/policy-information/registration/",
+        "https://catalog.purdueglobal.edu/undergraduate/business-information-technology/",
+        "https://catalog.purdueglobal.edu/undergraduate/business-information-technology/business-administration-bs/",
+        "https://catalog.purdueglobal.edu/undergraduate/business-information-technology/human-resource-management-bs/",
+        "https://catalog.purdueglobal.edu/undergraduate/business-information-technology/organizational-management-bs/",
+        "https://catalog.purdueglobal.edu/undergraduate/course-descriptions/ac/",
+        "https://catalog.purdueglobal.edu/undergraduate/course-descriptions/bu/",
+        "https://catalog.purdueglobal.edu/undergraduate/course-descriptions/cm/",
+        "https://catalog.purdueglobal.edu/undergraduate/course-descriptions/cs/",
+        "https://catalog.purdueglobal.edu/undergraduate/course-descriptions/hr/",
+        "https://catalog.purdueglobal.edu/undergraduate/course-descriptions/hu/",
+        "https://catalog.purdueglobal.edu/undergraduate/course-descriptions/it/",
+        "https://catalog.purdueglobal.edu/undergraduate/course-descriptions/ls/",
+        "https://catalog.purdueglobal.edu/undergraduate/course-descriptions/mm/",
+        "https://catalog.purdueglobal.edu/undergraduate/course-descriptions/mt/",
+        "https://catalog.purdueglobal.edu/undergraduate/course-descriptions/ps/",
+        "https://catalog.purdueglobal.edu/undergraduate/course-descriptions/sc/",
+        "https://catalog.purdueglobal.edu/undergraduate/course-descriptions/ss/",
+        "https://catalog.purdueglobal.edu/undergraduate/general-education-professional-competency-requirements/",
+        "https://cdn2.sophia.org/spcc_courses/347/syllabus_pdf/4d60798f81f5bbbfd5d9f3eea0205ac9.pdf",
+        "https://clep.collegeboard.org/clep-exams/introductory-psychology",
+        "https://purdueglobal.sophia.org/",
+        "https://wgucollegeofbusiness.sophia.org/",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=1d00c5b7-2a6f-ed11-9562-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=217562ba-ba8f-ee11-8179-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=2f374655-2e6f-ed11-9562-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=5bbeeb4c-bd8f-ee11-8179-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=5f4a3709-bb8f-ee11-8179-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=69b65d60-f98e-ee11-8179-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=7e05044c-bf8f-ee11-8179-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=9eaf95a3-fc8e-ee11-8179-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=af5ab92d-326f-ed11-9562-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=c8d517e5-556b-ed11-9562-00224805fa3a&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=ce844a19-346f-ed11-9562-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=cf707f82-fb8e-ee11-8179-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=fc6c7a29-fc8e-ee11-8179-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
+        "https://www.acenet.edu/National-Guide/Pages/Organization.aspx?k=%28NGStatusCodeOWSTEXT%3D%22Active%22%29&oid=09099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Organization.aspx?k=%28NGStatusCodeOWSTEXT%3D%22Active%22%29&oid=e9089b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.liberty.edu/registrar/wp-content/uploads/sites/119/CLEP-Transfer-Equivalency-Guide-Finalized-8.25.25-1.pdf",
+        "https://www.purdueglobal.edu/transfer-students/credit-by-exam-course/",
+        "https://www.purdueglobal.edu/tuition-financial-aid/undergraduate-graduate-tuition-and-fees/",
+        "https://www.sophia.org/online-courses/business/principles-of-finance/"
+      ],
+      "nextActions": [
+        {
+          "id": "monitor-sources",
+          "label": "Maintain the reviewed source versions and rerun academic validation after changes.",
+          "kind": "monitor-sources"
+        }
+      ],
+      "limitsAreNotCoursePlacements": true
+    },
+    {
+      "id": "purdue-global-bs-human-resource-management",
+      "parentId": null,
+      "schoolId": "purdue-global",
+      "title": "Bachelor of Science in Human Resource Management",
+      "level": "bachelor",
+      "catalog": "2026-2027",
+      "modalities": [
+        "online"
+      ],
+      "sourceStatus": "existing-degree-model",
+      "coverageStatus": "publication-ready",
+      "groupId": "maintain-publication-ready",
+      "modelId": "curriculum-purdue-global-bs-human-resource-management",
+      "availableTemplate": true,
+      "publicationReady": true,
+      "publicationReasonCodes": [],
+      "programPolicy": {
+        "scope": "Exact degree model only; not a school-wide acceptance claim.",
+        "degreeQuantity": 180,
+        "unit": "quarter",
+        "totalTransferMaximum": 135,
+        "alternativeCreditMaximum": null,
+        "totalLimitSourceUrls": [
+          "https://catalog.purdueglobal.edu/policy-information/prior-learning/"
+        ],
+        "alternativeLimitSourceUrls": []
+      },
+      "evidenceUrls": [
+        "https://catalog.purdueglobal.edu/policy-information/academic-information/calendar/",
+        "https://catalog.purdueglobal.edu/policy-information/academic-standards/graduation-requirements/",
+        "https://catalog.purdueglobal.edu/policy-information/prior-learning/",
+        "https://catalog.purdueglobal.edu/policy-information/prior-learning/types-credit/",
+        "https://catalog.purdueglobal.edu/policy-information/registration/",
+        "https://catalog.purdueglobal.edu/undergraduate/business-information-technology/",
+        "https://catalog.purdueglobal.edu/undergraduate/business-information-technology/business-administration-bs/",
+        "https://catalog.purdueglobal.edu/undergraduate/business-information-technology/human-resource-management-bs/",
+        "https://catalog.purdueglobal.edu/undergraduate/business-information-technology/organizational-management-bs/",
+        "https://catalog.purdueglobal.edu/undergraduate/course-descriptions/ac/",
+        "https://catalog.purdueglobal.edu/undergraduate/course-descriptions/bu/",
+        "https://catalog.purdueglobal.edu/undergraduate/course-descriptions/cm/",
+        "https://catalog.purdueglobal.edu/undergraduate/course-descriptions/cs/",
+        "https://catalog.purdueglobal.edu/undergraduate/course-descriptions/hr/",
+        "https://catalog.purdueglobal.edu/undergraduate/course-descriptions/hu/",
+        "https://catalog.purdueglobal.edu/undergraduate/course-descriptions/it/",
+        "https://catalog.purdueglobal.edu/undergraduate/course-descriptions/ls/",
+        "https://catalog.purdueglobal.edu/undergraduate/course-descriptions/mm/",
+        "https://catalog.purdueglobal.edu/undergraduate/course-descriptions/mt/",
+        "https://catalog.purdueglobal.edu/undergraduate/course-descriptions/ps/",
+        "https://catalog.purdueglobal.edu/undergraduate/course-descriptions/sc/",
+        "https://catalog.purdueglobal.edu/undergraduate/course-descriptions/ss/",
+        "https://catalog.purdueglobal.edu/undergraduate/general-education-professional-competency-requirements/",
+        "https://cdn2.sophia.org/spcc_courses/347/syllabus_pdf/4d60798f81f5bbbfd5d9f3eea0205ac9.pdf",
+        "https://clep.collegeboard.org/clep-exams/introductory-psychology",
+        "https://purdueglobal.sophia.org/",
+        "https://wgucollegeofbusiness.sophia.org/",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=1d00c5b7-2a6f-ed11-9562-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=217562ba-ba8f-ee11-8179-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=2f374655-2e6f-ed11-9562-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=5bbeeb4c-bd8f-ee11-8179-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=5f4a3709-bb8f-ee11-8179-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=69b65d60-f98e-ee11-8179-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=7e05044c-bf8f-ee11-8179-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=9eaf95a3-fc8e-ee11-8179-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=af5ab92d-326f-ed11-9562-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=c8d517e5-556b-ed11-9562-00224805fa3a&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=ce844a19-346f-ed11-9562-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=cf707f82-fb8e-ee11-8179-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=fc6c7a29-fc8e-ee11-8179-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
+        "https://www.acenet.edu/National-Guide/Pages/Organization.aspx?k=%28NGStatusCodeOWSTEXT%3D%22Active%22%29&oid=09099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Organization.aspx?k=%28NGStatusCodeOWSTEXT%3D%22Active%22%29&oid=e9089b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.liberty.edu/registrar/wp-content/uploads/sites/119/CLEP-Transfer-Equivalency-Guide-Finalized-8.25.25-1.pdf",
+        "https://www.purdueglobal.edu/transfer-students/credit-by-exam-course/",
+        "https://www.purdueglobal.edu/tuition-financial-aid/undergraduate-graduate-tuition-and-fees/",
+        "https://www.sophia.org/online-courses/business/principles-of-finance/"
+      ],
+      "nextActions": [
+        {
+          "id": "monitor-sources",
+          "label": "Maintain the reviewed source versions and rerun academic validation after changes.",
+          "kind": "monitor-sources"
+        }
+      ],
+      "limitsAreNotCoursePlacements": true
+    },
+    {
+      "id": "purdue-global-bs-organizational-management",
+      "parentId": null,
+      "schoolId": "purdue-global",
+      "title": "Bachelor of Science in Organizational Management",
+      "level": "bachelor",
+      "catalog": "2026-2027",
+      "modalities": [
+        "online"
+      ],
+      "sourceStatus": "existing-degree-model",
+      "coverageStatus": "publication-ready",
+      "groupId": "maintain-publication-ready",
+      "modelId": "curriculum-purdue-global-bs-organizational-management",
+      "availableTemplate": true,
+      "publicationReady": true,
+      "publicationReasonCodes": [],
+      "programPolicy": {
+        "scope": "Exact degree model only; not a school-wide acceptance claim.",
+        "degreeQuantity": 180,
+        "unit": "quarter",
+        "totalTransferMaximum": 135,
+        "alternativeCreditMaximum": null,
+        "totalLimitSourceUrls": [
+          "https://catalog.purdueglobal.edu/policy-information/prior-learning/"
+        ],
+        "alternativeLimitSourceUrls": []
+      },
+      "evidenceUrls": [
+        "https://catalog.purdueglobal.edu/policy-information/academic-information/calendar/",
+        "https://catalog.purdueglobal.edu/policy-information/academic-standards/graduation-requirements/",
+        "https://catalog.purdueglobal.edu/policy-information/prior-learning/",
+        "https://catalog.purdueglobal.edu/policy-information/prior-learning/types-credit/",
+        "https://catalog.purdueglobal.edu/policy-information/registration/",
+        "https://catalog.purdueglobal.edu/undergraduate/business-information-technology/",
+        "https://catalog.purdueglobal.edu/undergraduate/business-information-technology/business-administration-bs/",
+        "https://catalog.purdueglobal.edu/undergraduate/business-information-technology/human-resource-management-bs/",
+        "https://catalog.purdueglobal.edu/undergraduate/business-information-technology/organizational-management-bs/",
+        "https://catalog.purdueglobal.edu/undergraduate/course-descriptions/ac/",
+        "https://catalog.purdueglobal.edu/undergraduate/course-descriptions/bu/",
+        "https://catalog.purdueglobal.edu/undergraduate/course-descriptions/cm/",
+        "https://catalog.purdueglobal.edu/undergraduate/course-descriptions/cs/",
+        "https://catalog.purdueglobal.edu/undergraduate/course-descriptions/hr/",
+        "https://catalog.purdueglobal.edu/undergraduate/course-descriptions/hu/",
+        "https://catalog.purdueglobal.edu/undergraduate/course-descriptions/it/",
+        "https://catalog.purdueglobal.edu/undergraduate/course-descriptions/ls/",
+        "https://catalog.purdueglobal.edu/undergraduate/course-descriptions/mm/",
+        "https://catalog.purdueglobal.edu/undergraduate/course-descriptions/mt/",
+        "https://catalog.purdueglobal.edu/undergraduate/course-descriptions/ps/",
+        "https://catalog.purdueglobal.edu/undergraduate/course-descriptions/sc/",
+        "https://catalog.purdueglobal.edu/undergraduate/course-descriptions/ss/",
+        "https://catalog.purdueglobal.edu/undergraduate/general-education-professional-competency-requirements/",
+        "https://cdn2.sophia.org/spcc_courses/347/syllabus_pdf/4d60798f81f5bbbfd5d9f3eea0205ac9.pdf",
+        "https://clep.collegeboard.org/clep-exams/human-growth-development",
+        "https://clep.collegeboard.org/clep-exams/humanities",
+        "https://clep.collegeboard.org/clep-exams/introductory-psychology",
+        "https://purdueglobal.sophia.org/",
+        "https://wgucollegeofbusiness.sophia.org/",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=1d00c5b7-2a6f-ed11-9562-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=217562ba-ba8f-ee11-8179-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=2f374655-2e6f-ed11-9562-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=5bbeeb4c-bd8f-ee11-8179-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=5f4a3709-bb8f-ee11-8179-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=69b65d60-f98e-ee11-8179-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=7e05044c-bf8f-ee11-8179-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=9eaf95a3-fc8e-ee11-8179-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=af5ab92d-326f-ed11-9562-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=c8d517e5-556b-ed11-9562-00224805fa3a&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=ce844a19-346f-ed11-9562-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=cf707f82-fb8e-ee11-8179-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=fc6c7a29-fc8e-ee11-8179-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
+        "https://www.acenet.edu/National-Guide/Pages/Organization.aspx?k=%28NGStatusCodeOWSTEXT%3D%22Active%22%29&oid=09099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Organization.aspx?k=%28NGStatusCodeOWSTEXT%3D%22Active%22%29&oid=e9089b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.liberty.edu/registrar/wp-content/uploads/sites/119/CLEP-Transfer-Equivalency-Guide-Finalized-8.25.25-1.pdf",
+        "https://www.purdueglobal.edu/transfer-students/credit-by-exam-course/",
+        "https://www.purdueglobal.edu/tuition-financial-aid/undergraduate-graduate-tuition-and-fees/",
+        "https://www.sophia.org/online-courses/business/principles-of-finance/"
+      ],
+      "nextActions": [
+        {
+          "id": "monitor-sources",
+          "label": "Maintain the reviewed source versions and rerun academic validation after changes.",
+          "kind": "monitor-sources"
+        }
+      ],
+      "limitsAreNotCoursePlacements": true
+    },
+    {
       "id": "snhu-as-accounting",
       "parentId": null,
       "schoolId": "snhu",
@@ -125489,9 +125751,9 @@
   },
   "providerCoverage": {
     "schemaRevision": "provider-coverage-v1",
-    "revision": "provider-coverage-v1:42e55b5b9ce029eadd79dd2436d3f22bcab5b3a24b24fcda94941ca374784f7f",
-    "registryRevision": "academic-v1:8ec4417a66f79254619168f27fca440292bfee6f07e3386a03a3ade62b781cda",
-    "asOf": "2026-12-07",
+    "revision": "provider-coverage-v1:28ded9e894f14dd87cbe90a288aa169a59567ebb4ad9a95d41d9842e4305fe49",
+    "registryRevision": "academic-v1:7bff0a26af8eda5ed271cb60929e47bc1757b22eda4c9dd0a0a1575635cd93fe",
+    "asOf": "2026-12-10",
     "privateStudentRecordsIncluded": false,
     "runtimeAiCalls": 0,
     "publicationAllowed": false,
@@ -125512,9 +125774,9 @@
       "directoryOnlyProviders": 23,
       "providersWithReceivingClaims": 14,
       "providersWithInstitutionSourceBoundAwards": 6,
-      "providersUsedInReadyBaselines": 11,
-      "indexedIdentities": 657,
-      "publicationReadyPlans": 110
+      "providersUsedInReadyBaselines": 12,
+      "indexedIdentities": 677,
+      "publicationReadyPlans": 113
     },
     "providers": [
       {
@@ -125732,19 +125994,19 @@
         "receivingClaims": {
           "institutionSourceBound": 0,
           "providerPublished": 0,
-          "unresolved": 127,
-          "total": 127
+          "unresolved": 140,
+          "total": 140
         },
         "placements": {
           "institutionSourceBound": 0,
           "providerPublished": 0,
-          "unresolved": 1250,
-          "total": 1250
+          "unresolved": 1283,
+          "total": 1283
         },
-        "modelsWithOptions": 54,
-        "modelsEnabledByDefault": 39,
-        "publicationReadyAlternativeModels": 28,
-        "publicationReadyBaselineModels": 4,
+        "modelsWithOptions": 57,
+        "modelsEnabledByDefault": 42,
+        "publicationReadyAlternativeModels": 31,
+        "publicationReadyBaselineModels": 7,
         "assessment": {
           "knownIndexedIdentities": 36,
           "unknownIndexedIdentities": 17
@@ -125931,38 +126193,36 @@
         "directoryListed": true,
         "directoryStatus": "not-stated",
         "kind": "credit-examination",
-        "stage": "receiving-claims-placed",
-        "indexedIdentities": 5,
-        "sourceReviewedMappedIdentities": 5,
+        "stage": "used-in-ready-baseline",
+        "indexedIdentities": 25,
+        "sourceReviewedMappedIdentities": 15,
         "receivingClaims": {
           "institutionSourceBound": 0,
           "providerPublished": 0,
-          "unresolved": 16,
-          "total": 16
+          "unresolved": 29,
+          "total": 29
         },
         "placements": {
           "institutionSourceBound": 0,
           "providerPublished": 0,
-          "unresolved": 457,
-          "total": 457
+          "unresolved": 488,
+          "total": 488
         },
-        "modelsWithOptions": 31,
-        "modelsEnabledByDefault": 17,
-        "publicationReadyAlternativeModels": 13,
-        "publicationReadyBaselineModels": 0,
+        "modelsWithOptions": 34,
+        "modelsEnabledByDefault": 20,
+        "publicationReadyAlternativeModels": 16,
+        "publicationReadyBaselineModels": 3,
         "assessment": {
-          "knownIndexedIdentities": 5,
+          "knownIndexedIdentities": 25,
           "unknownIndexedIdentities": 0
         },
         "pricing": {
-          "currentSourceBoundProviderRates": 0,
+          "currentSourceBoundProviderRates": 1,
           "eligibleRateScopeRequired": true,
           "completePriceGuaranteed": false
         },
         "gaps": [
-          "no-institution-source-bound-awards",
-          "not-used-in-publication-ready-baseline",
-          "no-current-provider-rate"
+          "no-institution-source-bound-awards"
         ]
       },
       {
@@ -127037,12 +127297,12 @@
     ],
     "inputFingerprints": {
       "directory": "68161b402b30ad976be3d1b4123e1a892757d9cf8d2b63ca40ac95fae0451f09",
-      "courseCatalogs": "98c410a18ef020038b538ddef775a6faa6368c9ee9daffa0bc8a6956ae3e35b9",
-      "models": "ca180597351729c5df15acb90a08e89cdca34f997efff3f2338fd93f6af8e0a8",
-      "publication": "4262538dc5edce7d4e9dc6858963ad945aa3e718d28f61515de106aace91eac7",
-      "baselines": "19bf0f72d1668f880aececd2b1be8e75b7ab92ce0412b332f09b72ebb1e86358",
-      "rates": "13736aaa0b3c65fd91181b14d6474a9dba5fd24a555d65a2c16df79c2bbc674a",
-      "assessment": "93d43383910773324b29899d84f29da399546b8737847804385e0dd7ed3e0865"
+      "courseCatalogs": "effac9c5b286c7b909ecfd3f9e177f8c4cd70b8615f298eeed3d2612a035dcd4",
+      "models": "19b362a15e55d43d53bcccb712ae5a72475bd7f542c48208247a6c2526643a2e",
+      "publication": "79365ffdc4ad3f9ad50cf4027b9a88cd3c19faca31cc84bb04a1cb61dddfb0d5",
+      "baselines": "45b2e1719a963443f30a3f38e8d3ca6aab1d33dee997f70950ef2b5cdd3cbd2c",
+      "rates": "3c81df8c7b9f3940134ca32568f739c7450a486edff459f09aa6b0fd3cc88a9c",
+      "assessment": "c06b5a4d614410ce509d5cd91d6fb1b4f4d6acd9d6fedfb4f0d88546a9540ccf"
     }
   }
 }

@@ -5,12 +5,13 @@ import Catalog from '../dist/program-catalog.js';
 import {loadPublicPlans,renderPublicPlan} from './public-plan-pages.mjs';
 
 const json=path=>readFile(new URL('../'+path,import.meta.url),'utf8').then(JSON.parse);
-const [growth,sports,csuAssociates,umgcAI,wguAI,registry,publication,index,quality,aliases,base,directory]=await Promise.all([
+const [growth,sports,csuAssociates,umgcAI,wguAI,purdueGlobal,registry,publication,index,quality,aliases,base,directory]=await Promise.all([
   json('test-support/fixtures/degree-expansion/dec06-reviewed-growth.json'),
   json('test-support/fixtures/degree-expansion/dec07-sport-management.json'),
   json('test-support/fixtures/degree-expansion/dec07-csu-associates.json'),
   json('test-support/fixtures/degree-expansion/dec07-umgc-ai-applications.json'),
   json('test-support/fixtures/degree-expansion/dec07-wgu-ai-engineering.json'),
+  json('test-support/fixtures/degree-expansion/dec10-purdue-global.json'),
   json('dist/data/curriculum-registry.json'),
   json('dist/data/publication-index.json'),
   json('dist/data/baseline-index.json'),
@@ -19,7 +20,7 @@ const [growth,sports,csuAssociates,umgcAI,wguAI,registry,publication,index,quali
   json('dist/data/pathways.json'),
   json('dist/data/program-catalog.json')
 ]);
-const programs=[...growth.programs,...sports.programs,...csuAssociates.programs,...umgcAI.programs,...wguAI.programs];
+const programs=[...growth.programs,...sports.programs,...csuAssociates.programs,...umgcAI.programs,...wguAI.programs,...purdueGlobal.programs];
 
 test('the reviewed cohort retains each exact route, credit allocation and academic unit',async()=>{
   const catalog=Catalog.attachRegistry(Catalog.merge(base,directory),registry);
@@ -48,7 +49,7 @@ test('the reviewed cohort retains each exact route, credit allocation and academ
     for(const code of nativeCourseCodes)assert(nativeCodes.includes(code),modelId+' retains '+code+' at the university');
     if(!files.has(entry.path))files.set(entry.path,await json('dist/'+entry.path));
     const model=files.get(entry.path).models.find(item=>item.id===modelId);
-    assert.equal(model.creditSystem,school==='Western Governors University'?'competency-unit':school==='Walden University'?'quarter':'semester',modelId);
+    assert.equal(model.creditSystem,school==='Western Governors University'?'competency-unit':['Walden University','Purdue University Global'].includes(school)?'quarter':'semester',modelId);
     if(pathwayId==='snhu-bs-sport-management'){
       const internship=model.requirements.find(row=>row.code==='SPT491');
       assert.equal(internship?.minimumCompletedCredits,60);

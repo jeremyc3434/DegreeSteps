@@ -962,6 +962,13 @@
       "sha256": "3b5197a8d8e6f487eaf477b46cf2a729b2e731c5370e0466db0ae56eacb7883e",
       "captureMethod": "origin-pdf-text-extraction",
       "rawBodyCaptured": false
+    },
+    {
+      "id": "dsst-public-speaking-test-center-2026",
+      "url": "https://www.prometric.com/exams/college-student/",
+      "title": "Prometric DSST civilian and self-funded testing: Principles of Public Speaking",
+      "checkedOn": "2026-12-10",
+      "quote": "Principles of Public Speaking is not available to be taken remotely via ProProctor"
     }
   ],
   "reviews": [
@@ -1212,9 +1219,18 @@
       "scope": "provider-policy",
       "courseCodes": [
         "DANT-0018",
+        "DANT-0026",
+        "DANT-0028",
+        "DANT-0031",
         "DANT-0035",
         "DANT-0037",
+        "DANT-0046",
+        "DANT-0053",
+        "DANT-0058",
         "DANT-0066",
+        "DANT-0067",
+        "DANT-0072",
+        "DANT-0075",
         "DANT-0076"
       ],
       "status": "monitored",
@@ -1222,6 +1238,21 @@
       "detail": "A supervised DSST exam is required; the requested titles support test-center and remotely proctored registration.",
       "sourceIds": [
         "dsst-remote-human-proctor-2026",
+        "dsst-center-continuous-monitor-2026"
+      ]
+    },
+    {
+      "id": "dsst-public-speaking-test-center-2026",
+      "provider": "DSST",
+      "scope": "provider-policy",
+      "courseCodes": [
+        "DANT-0069"
+      ],
+      "status": "monitored",
+      "label": "Monitored credit exam, test center only",
+      "detail": "A supervised DSST exam is required. Principles of Public Speaking cannot be taken with remote proctoring; schedule it at a National Test Center.",
+      "sourceIds": [
+        "dsst-public-speaking-test-center-2026",
         "dsst-center-continuous-monitor-2026"
       ]
     },
