@@ -510,3 +510,37 @@ Static map images used in the header-photo slot when a school landing has no `ca
 - License: CC BY 3.0, https://creativecommons.org/licenses/by/3.0/
 - Changes: Cropped to 4:3 and resized to 1200×900
 - Checked: 2026-12-09
+
+## colorado-christian-university.webp
+- Subject: The Allison Building at Colorado Christian University, a brick office building with blue windows and a CCU sign, under a clear sky.
+- Source: https://commons.wikimedia.org/wiki/File:Allison_Building,_CCU,_Lakewood,_Colorado_2026-01-17.jpg
+- Original: https://upload.wikimedia.org/wikipedia/commons/4/42/Allison_Building%2C_CCU%2C_Lakewood%2C_Colorado_2026-01-17.jpg
+- Author: Xnatedawgx
+- License: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+- Changes: Cropped to 4:3 and resized to 1200×900
+- Checked: 2026-12-09
+
+## danville-community-college-map.webp, danville-community-college-map-780.webp, danville-community-college-map-480.webp
+- Subject: Danville Community College, 1008 S. Main St., Danville, VA, zoom 14 (36.5630509, -79.4093587; OSM/Photon)
+- Sizes: 960×720, 780×585, 480×360, WebP
+- Caption on page: “Danville, VA · Danville Community College campus; some courses are offered online”
+- Map data © OpenStreetMap contributors (ODbL)
+- Why a map: Wikimedia Commons has no usable Danville Community College campus photo (only a logo and a roadside view).
+
+## university-of-nebraska-at-omaha.webp
+- Subject: The lit Henningson Memorial Campanile at the University of Nebraska Omaha at night, seen down a campus walkway lined with plantings.
+- Source: https://commons.wikimedia.org/wiki/File:Henningson_Memorial_Campanile_2023.jpg
+- Original: https://upload.wikimedia.org/wikipedia/commons/6/61/Henningson_Memorial_Campanile_2023.jpg
+- Author: Declan M. Martin
+- License: Public domain (released by the author), https://commons.wikimedia.org/wiki/File:Henningson_Memorial_Campanile_2023.jpg
+- Changes: Cropped to 4:3 and resized to 1200×900
+- Checked: 2026-12-09
+
+## university-of-wisconsin-milwaukee.webp
+- Subject: Chapman Hall at the University of Wisconsin-Milwaukee, a red brick building with an arched entrance behind trees and a lawn.
+- Source: https://commons.wikimedia.org/wiki/File:UWM_Chapman_Hall.jpg
+- Original: https://upload.wikimedia.org/wikipedia/commons/1/12/UWM_Chapman_Hall.jpg
+- Author: Caelb375
+- License: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+- Changes: Cropped to 4:3 and resized to 1200×900
+- Checked: 2026-12-09

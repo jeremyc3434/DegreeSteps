@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "school": "University of Wisconsin-Milwaukee",
+  "shortName": "UWM",
+  "slug": "university-of-wisconsin-milwaukee",
+  "officialUrl": "https://uwm.edu/",
+  "seoTitle": "UW-Milwaukee: tuition and transfer credit",
+  "description": "UW-Milwaukee: $5,576.59 per full-time semester for Wisconsin residents, 30 credits in residence, and up to 72 credits from two-year colleges.",
+  "verdict": "A public research university in Milwaukee, Wisconsin, offering bachelor’s degrees on campus and online. Wisconsin residents pay $5,576.59 per semester for 12 to 18 credits in Spring 2027, at least 30 credits must be earned at UWM, and up to 72 credits can come from two-year colleges.",
+  "primaryAction": {
+    "label": "Build my plan at this school",
+    "href": "/portal.html?school=University%20of%20Wisconsin-Milwaukee"
+  },
+  "actionNote": "Free to use. UWM decides how your credit applies.",
+  "checkedOn": "2026-12-10",
+  "campusPhoto": {
+    "src": "/images/schools/university-of-wisconsin-milwaukee.webp",
+    "width": 1200,
+    "height": 900,
+    "campus": "Chapman Hall, Kenwood campus",
+    "alt": "Chapman Hall at the University of Wisconsin-Milwaukee, a red brick building with an arched entrance behind trees and a lawn.",
+    "credit": {
+      "title": "UWM Chapman Hall.jpg",
+      "author": "Caelb375",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:UWM_Chapman_Hall.jpg",
+      "originalFile": "https://upload.wikimedia.org/wikipedia/commons/1/12/UWM_Chapman_Hall.jpg",
+      "changes": "Cropped to 4:3 and resized",
+      "checkedOn": "2026-12-10"
+    }
+  },
+  "sources": [
+    {
+      "id": "usdoe-dapip",
+      "title": "U.S. Department of Education DAPIP: institutional accreditation records",
+      "url": "https://ope.ed.gov/dapip/#/download-data-files",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "uwm-tuition",
+      "title": "UW-Milwaukee Student Financial Services: tuition and fees, Spring 2027",
+      "url": "https://uwm.edu/finances/finances/estimating-your-costs/tuition/tuition-fees-spring-2027/",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "uwm-online",
+      "title": "UWM Online: online cost",
+      "url": "https://uwm.edu/online/cost/",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "uwm-transfer",
+      "title": "UW-Milwaukee Registrar: transfer credits",
+      "url": "https://uwm.edu/registrar/transfer-credits/",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "uwm-policies",
+      "title": "UW-Milwaukee Academic Catalog: undergraduate policies",
+      "url": "https://catalog.uwm.edu/policies/undergraduate-policies/",
+      "checkedOn": "2026-12-10"
+    }
+  ],
+  "facts": [
+    {
+      "label": "Accreditation",
+      "value": "HLC",
+      "note": "Higher Learning Commission; reported active.",
+      "sourceIds": [
+        "usdoe-dapip"
+      ]
+    },
+    {
+      "label": "Tuition",
+      "value": "$5,576.59 per semester (12–18 credits, Wisconsin residents)",
+      "note": "Spring 2027 rate including segregated fees; non-residents pay $12,002.35, with Minnesota reciprocity and Midwest rates in between. Online and hybrid classes add $20 per credit, and many online programs charge one rate regardless of state.",
+      "sourceIds": [
+        "uwm-tuition",
+        "uwm-online"
+      ]
+    },
+    {
+      "label": "Transfer credit cap",
+      "value": "Up to 90 of 120 credits (derived)",
+      "note": "Derived from the 30-credit residence rule. No more than 72 credits can come from two-year colleges; there is no limit on credit from four-year universities.",
+      "sourceIds": [
+        "uwm-transfer",
+        "uwm-policies"
+      ]
+    },
+    {
+      "label": "Residency requirement",
+      "value": "30 credits at UWM",
+      "note": "Individual programs may require more, such as the last 30 credits in residence.",
+      "sourceIds": [
+        "uwm-policies"
+      ]
+    }
+  ],
+  "pros": [
+    {
+      "text": "Up to 72 credits can come from two-year colleges.",
+      "sourceIds": [
+        "uwm-transfer"
+      ]
+    },
+    {
+      "text": "Many online programs charge the same rate regardless of state.",
+      "sourceIds": [
+        "uwm-online"
+      ]
+    }
+  ],
+  "cons": [
+    {
+      "text": "Online and hybrid classes carry a $20 per credit fee.",
+      "sourceIds": [
+        "uwm-tuition"
+      ]
+    },
+    {
+      "text": "Some programs require the last 30 credits at UWM.",
+      "sourceIds": [
+        "uwm-policies"
+      ]
+    }
+  ],
+  "bestFor": [
+    "Wisconsin and Midwest adults with transfer credit who want a public research university bachelor’s."
+  ],
+  "notFor": [
+    "Non-residents in programs that charge out-of-state tuition."
+  ],
+  "faq": [
+    {
+      "question": "How much is UW-Milwaukee tuition?",
+      "answer": "For Spring 2027, Wisconsin residents pay $5,576.59 per semester for 12 to 18 credits, including segregated fees; non-residents pay $12,002.35. Online and hybrid classes add $20 per credit."
+    },
+    {
+      "question": "How many credits can I transfer to UW-Milwaukee?",
+      "answer": "Up to 72 credits can come from two-year colleges, with no limit from four-year universities. At least 30 credits must be earned at UWM, so up to about 90 of 120 can come from elsewhere."
+    },
+    {
+      "question": "Is UW-Milwaukee accredited?",
+      "answer": "Yes. The University of Wisconsin-Milwaukee is institutionally accredited by the Higher Learning Commission (HLC)."
+    }
+  ],
+  "requestPlanHref": "/request-plan.html?school=University%20of%20Wisconsin-Milwaukee"
+}
