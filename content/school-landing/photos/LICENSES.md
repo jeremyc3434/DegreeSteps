@@ -402,3 +402,30 @@ Static map images used in the header-photo slot when a school landing has no `ca
 - License: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
 - Changes: Cropped to 4:3 and resized to 1200×900
 - Checked: 2026-12-09
+
+## florida-international-university.webp
+- Subject: The arched stone entrance gate of Florida International University framed by palm trees, with cars passing beneath.
+- Source: https://commons.wikimedia.org/wiki/File:Entry_gate,_Florida_International_University.JPG
+- Original: https://upload.wikimedia.org/wikipedia/commons/c/c2/Entry_gate%2C_Florida_International_University.JPG
+- Author: Comayagua99
+- License: CC BY 3.0, https://creativecommons.org/licenses/by/3.0/
+- Changes: Cropped to 4:3 and resized to 1200×900
+- Checked: 2026-12-09
+
+## florida-state-college-at-jacksonville.webp
+- Subject: FSCJ’s brown brick administration building on the Downtown Campus in Jacksonville, behind trimmed shrubs and a palm tree.
+- Source: https://commons.wikimedia.org/wiki/File:FSCJ_Administration_building.JPG
+- Original: https://upload.wikimedia.org/wikipedia/commons/1/19/FSCJ_Administration_building.JPG
+- Author: Mathew105601
+- License: CC BY-SA 3.0, https://creativecommons.org/licenses/by-sa/3.0/
+- Changes: Cropped to 4:3 and resized to 1200×900
+- Checked: 2026-12-09
+
+## st-petersburg-college.webp
+- Subject: St. Petersburg College’s Downtown Center, a multi-story gray and glass building with palm trees, on a street corner in downtown St. Petersburg.
+- Source: https://commons.wikimedia.org/wiki/File:Saint_Petersburg_College_Downtown_Center_-_Northwest_Corner.JPG
+- Original: https://upload.wikimedia.org/wikipedia/commons/1/1f/Saint_Petersburg_College_Downtown_Center_-_Northwest_Corner.JPG
+- Author: John O'Neill
+- License: CC BY-SA 3.0, https://creativecommons.org/licenses/by-sa/3.0/
+- Changes: Cropped to 4:3 and resized to 1200×900
+- Checked: 2026-12-09
