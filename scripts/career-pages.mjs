@@ -32,6 +32,16 @@ const pathways = [
   ['speech-language-pathology','Speech-language pathologist',['health','education']],
   ['teaching','Teacher',['education']]
 ];
+// "Jobs for this degree" links on degree plan pages: the plan's field guides, AI or sports management guides when the
+// plan title names them, then professional pathways that start from those fields. Every target is built below.
+export function planCareerLinks({subjects = [], labels = {}, title = ''}) {
+  const links = [];
+  if (/\bAI\b|artificial intelligence/i.test(title)) links.push({href:hubPath + aiCareersId + '/', label:'AI careers'});
+  if (/\bsports? management\b/i.test(title)) links.push({href:hubPath + sportManagementId + '/', label:'Sports management careers'});
+  for (const id of subjects) if (labels[id]) links.push({href:hubPath + id + '/', label:labels[id] + ' careers'});
+  for (const [id, label, fields] of pathways) if (fields.some(field => subjects.includes(field))) links.push({href:pathwayHubPath + id + '/', label:label + ' pathway'});
+  return [...new Map(links.map(link => [link.href, link])).values()].slice(0, 6);
+}
 const dollars = new Intl.NumberFormat('en-US', {style:'currency',currency:'USD',maximumFractionDigits:0});
 const count = new Intl.NumberFormat('en-US');
 const signedPercent = new Intl.NumberFormat('en-US', {maximumFractionDigits:1,signDisplay:'exceptZero'});

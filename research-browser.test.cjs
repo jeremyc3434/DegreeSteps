@@ -541,12 +541,15 @@ async function reportContent(page, report, {downloads = false, device = 'no-js'}
           ]) {
             await navigate(page, pathname);
             if (location === 'the public header') {
-              const menu = page.locator('header[data-ds-header] button[aria-expanded]');
+              const menu = page.locator('header[data-ds-header] button.ds-header-toggle');
               if (await menu.isVisible()) {
                 await activate(page, menu);
                 assert.equal(await menu.getAttribute('aria-expanded'), 'true', 'The phone menu opens before choosing Research.');
                 await responsive(page, pathname + ' with the navigation open');
               }
+              // On wide screens Research sits under the header's More menu.
+              const more = page.locator('header[data-ds-header] .ds-header-more-toggle');
+              if (await more.isVisible()) await activate(page, more);
             }
             const discovery = page.locator(selector).first();
             assert(await discovery.isVisible(), 'Research is discoverable from ' + location);

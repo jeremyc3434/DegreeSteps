@@ -14,6 +14,7 @@ const hrefs=html=>new Set([...html.matchAll(/href="([^"]+)"/g)].map(m=>m[1].repl
 const FIVE=['degrees','transfer','community','plan','account'];
 const PUBLIC_WITH_RESEARCH=['degrees','transfer','research','community','plan','account'];
 const PUBLIC_WITH_RANKINGS=['degrees','rankings','transfer','research','community','plan','account'];
+const PUBLIC_EXPLORE=['degrees','schools','careers','rankings','transfer','highschool','homeschool','research','community','plan','account'];
 
 test('the shared header names the five destinations on both surfaces',()=>{
  const pub=Header.html({surface:'public',current:'degrees'}),app=Header.html({surface:'app',current:'plan'});
@@ -45,13 +46,27 @@ test('public college rankings navigation is explicit, current and keeps workspac
 test('every public page renders the shared header, and every earlier header or footer destination is still linked',()=>{
  const pages=walk(dist).filter(p=>p.endsWith('.html')).map(p=>({path:p.slice(dist.length),html:readFileSync(p,'utf8')})).filter(p=>/<body\b[^>]*class="[^"]*\bpublic-page\b/.test(p.html));
  assert(pages.length>=250,'all generated public pages are checked');
- const earlier=['/how-it-works/','/degree-plans/','/resources/','/account.html','/portal.html','/campuses.html','/compare/','/about/','/courses.html','/guides/','/schools/','/credit-sources/','/transfer/','/research/','/blog/','/faq/','/community.html','/privacy/','/terms/','/why-its-free/'];
+ const earlier=['/careers/','/high-school/dual-enrollment/','/homeschool/','/how-it-works/','/degree-plans/','/resources/','/account.html','/portal.html','/campuses.html','/compare/','/about/','/courses.html','/guides/','/schools/','/credit-sources/','/transfer/','/research/','/blog/','/faq/','/community.html','/privacy/','/terms/','/why-its-free/'];
  for(const page of pages){
   assert.equal((page.html.match(/data-ds-header/g)||[]).length,1,page.path+' has one shared header');
-  assert.deepEqual(destinations(page.html),PUBLIC_WITH_RANKINGS,page.path);
+  assert.deepEqual(destinations(page.html),PUBLIC_EXPLORE,page.path);
   const links=hrefs(page.html);for(const target of earlier)assert(links.has(target),page.path+' still links '+target);
   assert(page.html.includes('<script src="/site-header.js" defer></script>'),page.path+' loads the header script');
  }
+});
+
+test('public explore navigation adds Schools and Careers and groups secondary guides under More',()=>{
+ const pub=Header.html({surface:'public',publicResearch:true,publicRankings:true,publicExplore:true,current:'homeschool'});
+ assert.deepEqual(destinations(pub),PUBLIC_EXPLORE);
+ for(const [label,href] of [['Schools','/schools/'],['Careers','/careers/'],['High school','/high-school/dual-enrollment/'],['Homeschool','/homeschool/'],['Research','/research/'],['Community','/community.html?tab=feed']])assert(pub.includes('href="'+href.replace('&','&amp;')+'"')&&pub.includes('>'+label+'<'),label);
+ assert.match(pub,/<button type="button" class="ds-header-link ds-header-more-toggle" aria-expanded="false" aria-controls="ds-header-more-public" hidden>More/,'More stays hidden until the script can run it; the links show inline without it');
+ assert.match(pub,/<div class="ds-header-more-menu" id="ds-header-more-public">[^]*data-header-destination="homeschool"[^>]*aria-current="page"[^]*<\/div><\/div>/);
+ assert.match(pub,/class="ds-header-more ds-header-more--current"/,'More shows the current marker when a grouped page is open');
+ assert.doesNotMatch(pub,/href="\/high-school\/"/,'the bare /high-school/ path has no page');
+ assert.deepEqual(destinations(Header.html({surface:'app',publicResearch:true,publicRankings:true,publicExplore:true})),FIVE,'the workspace keeps its five destinations');
+ const css=read('dist/ds-components.css');
+ assert.match(css,/\.ds-header-more, \.ds-header-more-menu \{ display:contents; \}/);
+ assert.match(css,/@media \(max-width:1100px\) \{[^}]*\}[^@]*\.ds-header--enhanced \.ds-header-more-toggle \{ display:none; \}/);
 });
 
 function shellMarkup({withHeader,search='',page='/plan.html'}){

@@ -22,7 +22,17 @@
     var known = /^(reported-active|source-reviewed-institutional)$/.test(record.status || '') && agencies.length > 0 && (record.sourceIds || []).length > 0;
     return {known:known,agencies:agencies,status:record.status,checkedOn:record.checkedOn,scope:record.scope,reviewBasis:record.reviewBasis,sourceIds:record.sourceIds || []};
   }
-  function schoolURL(item) { return '/school.html?school=' + encodeURIComponent(item.id); }
+  // College id -> /schools/<slug>/ (from the site build). Colleges without a school page keep the /school.html view.
+  var schoolPagePaths = null, SCHOOL_PAGE = /^\/schools\/[a-z0-9]+(?:-[a-z0-9]+)*\/$/;
+  function setSchoolPages(map) { schoolPagePaths = {}; Object.keys(map || {}).forEach(function (id) { if (SCHOOL_PAGE.test(map[id])) schoolPagePaths[id] = map[id]; }); }
+  function schoolPages() { var copy = {}; Object.keys(schoolPagePaths || {}).forEach(function (id) { copy[id] = schoolPagePaths[id]; }); return copy; }
+  function embeddedSchoolPages() {
+    if (schoolPagePaths) return schoolPagePaths;
+    var node = typeof document !== 'undefined' && document.getElementById ? document.getElementById('ds-school-pages') : null;
+    try { setSchoolPages(node ? JSON.parse(node.textContent) : {}); } catch (_) { setSchoolPages({}); }
+    return schoolPagePaths;
+  }
+  function schoolURL(item) { var pages = embeddedSchoolPages(); return Object.prototype.hasOwnProperty.call(pages, item.id) ? pages[item.id] : '/school.html?school=' + encodeURIComponent(item.id); }
   function availability(item) {
     var actions = item.actions || {}, ready = Number(actions.readyTemplates || 0), starting = Number(actions.startingPlans || 0);
     var brand = actions.programBrand === 'American Public University' ? 'APU ' : actions.programBrand ? actions.programBrand + ' ' : '';
@@ -269,5 +279,5 @@
     host.querySelector('[data-rankings-retry]').addEventListener('click',load);
     readURL(); load();
   }
-  return {countText:countText,tierRankNote:TIER_RANK_NOTE,transferUnknownLabel:transferUnknownLabel,start:start,esc:esc,safeURL:safeURL,yes:yes,schoolURL:schoolURL,states:STATES,renderCard:renderCard,renderCards:renderCards,renderEvidence:renderEvidence,renderProgramAvailability:renderProgramAvailability,renderTransferPolicy:renderTransferPolicy,reviewedTransferPolicy:reviewedTransferPolicy,renderRelevance:renderRelevance,renderAccreditation:renderAccreditation,accreditationInfo:accreditationInfo,comparisonTable:comparisonTable,availability:availability,tuition:tuition,sourcesHTML:sourcesHTML,ratingLabel:ratingLabel};
+  return {countText:countText,tierRankNote:TIER_RANK_NOTE,transferUnknownLabel:transferUnknownLabel,start:start,esc:esc,safeURL:safeURL,yes:yes,schoolURL:schoolURL,setSchoolPages:setSchoolPages,schoolPages:schoolPages,states:STATES,renderCard:renderCard,renderCards:renderCards,renderEvidence:renderEvidence,renderProgramAvailability:renderProgramAvailability,renderTransferPolicy:renderTransferPolicy,reviewedTransferPolicy:reviewedTransferPolicy,renderRelevance:renderRelevance,renderAccreditation:renderAccreditation,accreditationInfo:accreditationInfo,comparisonTable:comparisonTable,availability:availability,tuition:tuition,sourcesHTML:sourcesHTML,ratingLabel:ratingLabel};
 });

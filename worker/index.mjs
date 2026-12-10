@@ -24,6 +24,8 @@ import { assets } from './assets.generated.mjs';
 import { loadOwnerModule } from './owner.generated.mjs';
 import { loadLearningModule } from './learning.generated.mjs';
 import {faviconLinks} from '../server/site-icons.mjs';
+import { schoolPageIndex } from './school-pages.generated.mjs';
+import { schoolPageFor } from '../scripts/school-page-links.mjs';
 
 let programCatalogSnapshot, curriculumRegistrySnapshot, degreeAliasSnapshot, basePathwaysSnapshot, resolvedPlanCatalogSnapshot, researchReferencesSnapshot, creditSourceDiscoverySnapshot;
 let academicCoverageSnapshot, baselineSnapshot;
@@ -577,6 +579,8 @@ export default {
     if(target.pathname==='/index.html')return Response.redirect(target.origin+'/'+target.search,301);
     if(['/app','/portal'].includes(target.pathname))return Response.redirect(target.origin+'/portal.html'+target.search,302);
     if(['/login','/signup'].includes(target.pathname))return Response.redirect(target.origin+'/account.html'+target.search,302);
+    // There is no /high-school/ page; the high school guide lives at /high-school/dual-enrollment/.
+    if(['/high-school','/high-school/'].includes(target.pathname))return Response.redirect(target.origin+'/high-school/dual-enrollment/',301);
     let path=target.pathname==='/'?'/index.html':target.pathname;
     if(path.endsWith('/'))path+='index.html';
     if(!assets[path] && assets[path+'/index.html'] && !(path==='/plan-review'&&env?.PLAN_REVIEW_ENABLED!=='1'))return Response.redirect(target.origin+target.pathname+'/'+target.search,308);
@@ -584,10 +588,14 @@ export default {
     const asset=path.startsWith('/plan-review/')&&env?.PLAN_REVIEW_ENABLED!=='1'?null:assets[path];
     if(!asset)return new Response('<!doctype html><html lang="en"><head>'+faviconLinks+'<meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found — DegreeSteps</title><link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/brand.css"></head><body><main class="site-container" style="padding:80px 24px"><h1>Let’s find your next step.</h1><p>This page could not be found.</p><p><a href="/">DegreeSteps home</a> · <a href="/resources/">Student resources</a> · <a href="/portal.html">Build my plan</a></p></main></body></html>',{status:404,headers:{'Content-Type':'text/html; charset=utf-8','X-Robots-Tag':'noindex','Cache-Control':'no-store'}});
     const privatePage=['/learn.html','/week.html','/assignment.html','/owner.html','/help.html','/portal.html','/plan.html','/account.html','/saved.html','/guided.html','/audit.html','/degree-audit.html','/compare-plans.html','/courses.html','/import-courses.html','/template-import.html','/request-plan.html','/admin.html','/coverage.html','/growth.html','/campuses.html','/ui-demo.html','/start.html'].includes(path);
+    // Legacy school views stay available, but point search engines at the college's school page when it has one.
+    const schoolPage=path==='/school.html'?schoolPageFor(schoolPageIndex,target.searchParams.get('school')):null;
+    const schoolCanonical=schoolPage?'<https://degreesteps.com'+schoolPage+'>; rel="canonical"':'';
     if(asset.external){
       if(!env.ASSETS?.fetch)return new Response('Public assets are temporarily unavailable',{status:503,headers:{'Cache-Control':'no-store'}});
       const assetURL=new URL(request.url);assetURL.pathname=path;const delivered=await env.ASSETS.fetch(new Request(assetURL,{method:request.method,headers:request.headers}));
       const headers=new Headers(delivered.headers);headers.set('Content-Type',asset.type);headers.set('X-Content-Type-Options','nosniff');headers.set('Referrer-Policy','strict-origin-when-cross-origin');headers.set('Cache-Control',privatePage?'no-store':path.endsWith('.html')?'public, max-age=60, must-revalidate':'public, max-age=300, must-revalidate');if(privatePage||previewHost)headers.set('X-Robots-Tag','noindex, nofollow');
+      if(schoolCanonical)headers.set('Link',schoolCanonical);
       return new Response(delivered.body,{status:delivered.status,headers});
     }
     const compressed=asset.encoding==='gzip-base64',acceptGzip=compressed&&/\bgzip\b/i.test(request.headers.get('Accept-Encoding')||'');
@@ -595,6 +603,7 @@ export default {
     const etag=compressed?asset.etag.replace(/"$/,'-encoding-v2"'):asset.etag;
     const headers={'Content-Type':asset.type,'Cache-Control':privatePage?'no-store':path.endsWith('.html')?'public, max-age=60, must-revalidate':'public, max-age=300, must-revalidate','ETag':etag,'X-Content-Type-Options':'nosniff','Referrer-Policy':'strict-origin-when-cross-origin'};
     if(compressed)headers.Vary='Accept-Encoding';
+    if(schoolCanonical)headers.Link=schoolCanonical;
     if(acceptGzip)headers['Content-Encoding']='gzip';
     if(privatePage||previewHost)headers['X-Robots-Tag']='noindex, nofollow';
     if(request.headers.get('If-None-Match')===etag)return new Response(null,{status:304,headers,encodeBody:'manual'});

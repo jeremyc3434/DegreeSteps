@@ -187,7 +187,10 @@ async function fixtures(data) {
   assert(html.includes('rel="canonical" href="https://degreesteps.com' + RANKINGS_PATH + '"'), 'Rankings has its own public canonical URL.');
   assert((html.match(/data-school-id=/g) || []).length >= 12, 'The initial actual school results are indexable without a JavaScript fetch.');
   const publicIds = new Set(data.schools.map(school => school.id));
+  // Colleges with a school page link to /schools/<slug>/ (ids in the embedded map); the rest keep the school view.
+  const schoolPages = JSON.parse(await fs.readFile(path.join(ROOT, 'dist/data/school-pages.json'), 'utf8')).ids;
   const staticIds = new Set([...html.matchAll(/href="\/school\.html\?school=([^"]+)"/g)].map(match => decodeURIComponent(match[1])));
+  for (const [id, page] of Object.entries(schoolPages)) assert(html.includes('href="' + page + '"'), id + ' links to its school page.'), staticIds.add(id);
   const unexpectedIds = [...staticIds].filter(id => !publicIds.has(id)), missingIds = [...publicIds].filter(id => !staticIds.has(id));
   assert.equal(unexpectedIds.length, 0, `Static school links contain only the curated set; unexpected examples: ${unexpectedIds.slice(0, 5).join(', ')}`);
   assert.equal(missingIds.length, 0, `The no-script directory includes every curated school; missing examples: ${missingIds.slice(0, 5).join(', ')}`);
@@ -204,7 +207,8 @@ async function national(page, device, data, byId) {
   assert.match(main, /coverage|confidence/i, 'Readers can see evidence limits beside ratings.');
   assert.doesNotMatch(main, /\b[1-5](?:\.\d)?\s*(?:stars|out of 5)\b/i, 'Planning assessments do not impersonate student star reviews.');
   for (const id of await ids(page)) assert(byId.has(id), 'Every visible result is an actual national school.');
-  const noTemplate = data.schools.find(school => hasLevel(school.levels, 'bachelor') && school.actions.readyTemplates === 0 && data.schools.filter(other => other.name === school.name).length === 1);
+  const schoolPagesById = JSON.parse(await fs.readFile(path.join(ROOT, 'dist/data/school-pages.json'), 'utf8')).ids;
+  const noTemplate = data.schools.find(school => hasLevel(school.levels, 'bachelor') && school.actions.readyTemplates === 0 && data.schools.filter(other => other.name === school.name).length === 1 && !schoolPagesById[school.id]);
   assert(noTemplate);
   await search(page, noTemplate.name);
   assert((await ids(page)).includes(noTemplate.id), 'A school without a ready DegreeSteps plan remains findable.');
