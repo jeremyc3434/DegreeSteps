@@ -27,7 +27,10 @@
   .ds-header--enhanced .ds-header-more { display:block; position:relative; }
   .ds-header--enhanced .ds-header-more-menu { display:none; position:absolute; top:calc(100% + 6px); left:0; z-index:50; min-width:200px; flex-direction:column; padding:var(--tok-space-2); background:var(--tok-surface); border:1px solid var(--tok-border-soft); border-radius:var(--tok-radius-lg); box-shadow:var(--tok-shadow-panel); }
   .ds-header--enhanced .ds-header-more--open .ds-header-more-menu { display:flex; }
-  .ds-header--enhanced .ds-header-more-menu .ds-header-link { justify-content:flex-start; }
+  /* The public bar carries eight links and a call to action; tighter link padding keeps it on one row at 1280px. */
+  .ds-header--public .ds-header-nav { gap:2px; }
+  .ds-header--public .ds-header-link { padding:0 9px; }
+  .ds-header--enhanced .ds-header-more-menu .ds-header-link { justify-content:flex-start; padding:0 var(--tok-space-3); }
   .ds-header--enhanced .ds-header-more-menu .ds-header-link[aria-current="page"] { box-shadow:inset 3px 0 0 var(--tok-cobalt); border-radius:0; }
 }
 /* Narrow screens after enhancement: the menu button opens the links as a panel below the bar. */
