@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "school": "University of North Carolina at Pembroke",
+  "shortName": "UNCP",
+  "slug": "university-of-north-carolina-at-pembroke",
+  "officialUrl": "https://www.uncp.edu/",
+  "seoTitle": "UNC Pembroke: NC Promise tuition and transfer credit",
+  "description": "UNC Pembroke: NC Promise tuition of $500 per semester in-state, and up to 90 transfer credits toward a bachelor’s degree.",
+  "verdict": "A public university in Pembroke, North Carolina, and an NC Promise school. In 2026–27, North Carolina residents pay $500 per semester in tuition; fully online students pay $858 per semester with fees. Up to 90 transfer credits can apply to a bachelor’s.",
+  "primaryAction": {
+    "label": "Build my plan at this school",
+    "href": "/portal.html?school=University%20of%20North%20Carolina%20at%20Pembroke"
+  },
+  "actionNote": "Free to use. UNCP decides how your credit applies.",
+  "checkedOn": "2026-12-10",
+  "campusPhoto": {
+    "src": "/images/schools/university-of-north-carolina-at-pembroke.webp",
+    "width": 1200,
+    "height": 900,
+    "campus": "Main campus, Pembroke",
+    "alt": "A pond on the UNC Pembroke campus reflecting the Lowry Bell Tower and surrounding trees under a blue sky.",
+    "credit": {
+      "title": "UNCP Lowry Bell Tower from the Water Feature.jpg",
+      "author": "Christopher Ziemnowicz (CZmarlin)",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:UNCP_Lowry_Bell_Tower_from_the_Water_Feature.jpg",
+      "originalFile": "https://upload.wikimedia.org/wikipedia/commons/6/61/UNCP_Lowry_Bell_Tower_from_the_Water_Feature.jpg",
+      "changes": "Cropped to 4:3 and resized",
+      "checkedOn": "2026-12-10"
+    }
+  },
+  "sources": [
+    {
+      "id": "usdoe-dapip",
+      "title": "U.S. Department of Education DAPIP: institutional accreditation records",
+      "url": "https://ope.ed.gov/dapip/#/download-data-files",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "uncp-tuition",
+      "title": "UNC Pembroke: undergraduate tuition and fees, 2026–2027",
+      "url": "https://www.uncp.edu/admissions/tuition-and-fees/undergraduate-tuition-and-fees.html",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "uncp-online",
+      "title": "UNC Pembroke: distance education and online costs, 2026–2027",
+      "url": "https://www.uncp.edu/admissions/tuition-and-fees/distance-ed-online-costs.html",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "uncp-transfer",
+      "title": "UNC Pembroke Admissions: transfer credit and exams for credit",
+      "url": "https://www.uncp.edu/admissions/how-to-apply/exams-for-credit.html",
+      "checkedOn": "2026-12-10"
+    }
+  ],
+  "facts": [
+    {
+      "label": "Accreditation",
+      "value": "SACSCOC",
+      "note": "Southern Association of Colleges and Schools Commission on Colleges; reported active.",
+      "sourceIds": [
+        "usdoe-dapip"
+      ]
+    },
+    {
+      "label": "Tuition",
+      "value": "$500 per semester in-state (NC Promise)",
+      "note": "2026–27 tuition for 12 or more credits. Online-program students in state pay $858 per semester including fees; new out-of-state students pay $3,500 in tuition ($3,858 online with fees). On campus, in-state tuition and fees total $1,842.50 per semester.",
+      "sourceIds": [
+        "uncp-tuition",
+        "uncp-online"
+      ]
+    },
+    {
+      "label": "Transfer credit cap",
+      "value": "Up to 90 credits toward a bachelor’s",
+      "note": "A combined maximum of 90 credit hours from transfer and exam credit can apply.",
+      "sourceIds": [
+        "uncp-transfer"
+      ]
+    },
+    {
+      "label": "Residency requirement",
+      "value": "About 30 of 120 credits at UNCP (derived)",
+      "note": "Derived from the 90-credit transfer cap.",
+      "sourceIds": [
+        "uncp-transfer"
+      ]
+    }
+  ],
+  "pros": [
+    {
+      "text": "In-state tuition is $500 per semester under NC Promise.",
+      "sourceIds": [
+        "uncp-tuition"
+      ]
+    },
+    {
+      "text": "Up to 90 transfer and exam credits can apply.",
+      "sourceIds": [
+        "uncp-transfer"
+      ]
+    }
+  ],
+  "cons": [
+    {
+      "text": "The NC Promise rate applies to North Carolina residents; new out-of-state students pay $3,500 per semester.",
+      "sourceIds": [
+        "uncp-tuition"
+      ]
+    },
+    {
+      "text": "At least 30 credits must still be earned at UNCP (derived).",
+      "sourceIds": [
+        "uncp-transfer"
+      ]
+    }
+  ],
+  "bestFor": [
+    "North Carolina residents with prior credit who want one of the lowest public university prices in the country."
+  ],
+  "notFor": [
+    "Out-of-state students expecting the NC Promise rate."
+  ],
+  "faq": [
+    {
+      "question": "How much is UNC Pembroke tuition?",
+      "answer": "Under NC Promise, North Carolina residents pay $500 per semester in tuition in 2026–27. Fully online students in state pay $858 per semester including fees, and new out-of-state students pay $3,500 per semester in tuition."
+    },
+    {
+      "question": "How many credits can I transfer to UNC Pembroke?",
+      "answer": "UNCP applies a combined maximum of 90 transfer and exam credit hours to a bachelor’s degree, so about 30 credits must be earned at UNCP."
+    },
+    {
+      "question": "Is UNC Pembroke accredited?",
+      "answer": "Yes. The University of North Carolina at Pembroke is institutionally accredited by the Southern Association of Colleges and Schools Commission on Colleges (SACSCOC)."
+    }
+  ],
+  "requestPlanHref": "/request-plan.html?school=University%20of%20North%20Carolina%20at%20Pembroke"
+}
