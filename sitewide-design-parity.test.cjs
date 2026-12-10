@@ -738,7 +738,8 @@ const searchContracts={
   "credit-sources/straighterline/index.html": "e947f4983131ff672f65e48fb7a937fe3aa7d5e86e691b7d76d7b09fa75c074c",
   "credit-sources/study-com/index.html": "ed48d7ef37ea4c8a6fdb82a282d154271dbdb940a07332f27f3325020b8ec8b5",
   "credit-sources/tecep/index.html": "54a2e276ce0f665bfaa92a8eea060121fcce956bc310744d020e1ccfaa15c8a0",
-  "credit-sources/teex/index.html": "50d46378151e1ef92d02f5a23b926d6b76d3adc27e70ffa77399cf25964f96de",
+  // The description trim now ends on a full clause ("...remain earnable." instead of "...remain earnable for.").
+  "credit-sources/teex/index.html": "c217f4ff0c3f23c0404ede11bcdde75011287ba3999afcb2b4b88c80e68426dc",
   "credit-sources/tel/index.html": "2aa37f9bb9641a141cf6b5798f3e261ea47800b3d08483146b6b673d3dd57d6f",
   "credit-sources/total-testing/index.html": "8b145ae05973d570dfaa2a43d0360a36f6d755ae242b6db396bb48f0c80af65e",
   "credit-sources/uexcel/index.html": "d3a179a20394b4822488b6f9b5efd32cf41ace5f4267063e227b4513cb6ceb36",
@@ -760,12 +761,15 @@ const searchContracts={
   "programs.html": "6fba890a79854643b49e71b6c97c930a0602a9f8d7de5979342e3b54212328fc",
   "resources/index.html": "c95e1249b012561d5f5d3d29b088482ff635057576023e775ff65408553446ba",
   "schools/charter-oak-state-college/index.html": "1674e7936ea80405bd5d46b1570bc991e35f8f6bb0cdbb2cfe65d201ed24a6b5",
-  "schools/east-texas-aandm-university/index.html": "f3064f15b0017835af8df1f2ed6e07b5378d611cade32e10d700a912ee1c3804",
+  // Search copy refresh (GRO-38): title/description now lead with the page's own cost and transfer facts; canonical unchanged.
+  "schools/east-texas-aandm-university/index.html": "e20041a6c1b8112f1e0bd5fe27f839180e91b0be9decee0969aff4a4b272a968",
   "schools/index.html": "5f12c6f6f35160f602482287f0a6053abfe4b369895a0625f8cb255212f4a797",
   "schools/liberty-university/index.html": "12f10e01f6c955339d7619b90d92369d2f85df6037f513472f9cdce860d0dfa6",
   "schools/pierpont-community-and-technical-college/index.html": "48bbbdb0e1f955570bc46297ee056e507e97832f1f7c7af25a41afa54f1505ce",
-  "schools/purdue-global/index.html": "2af1ec14d7b4c58d7810d2457edc3e84f33e93ba3862bc2e9b145f384c9ae6b7",
-  "schools/south-college/index.html": "d3e932f408dd85ed23ef01506c9f72da5f8be71ccd2211d4a203b5ae82fc84d2",
+  // Search copy refresh (GRO-38): title/description now lead with the page's own cost and transfer facts; canonical unchanged.
+  "schools/purdue-global/index.html": "b2abc141e5a75c015be80edfd2ca0434f9e2ea0dc9206876be3675ede65cb52c",
+  // Search copy refresh (GRO-38): title/description now lead with the page's own cost and transfer facts; canonical unchanged.
+  "schools/south-college/index.html": "872fc8f5a6dbaa868d1eb1ad9fe03e9236b19cdacb56e8ae29d0333938ec1e94",
   "schools/southern-new-hampshire-university/index.html": "238bc53dcff7fcc77ada9fbf66178dea731f85948aa79374b24d3b3aa935fcdd",
   "schools/thomas-edison-state-university/index.html": "aa649d6bcbf499454e89d9e37aefc774f053ade338de1f1c8e3e659ddcf75f8c",
   "schools/university-of-maine-at-presque-isle/index.html": "ecc8d6c57cdfd3ffe8f02ceb0e590941fdd7aaca585956d58d232608f999cbe0",

@@ -52,3 +52,11 @@ test('search copy helpers: brand is added only when it fits and descriptions end
   assert.ok(/\.$/.test(clamped));
   assert.throws(()=>pickTitle(['y'.repeat(70)]),/No search title fits/);
 });
+
+test('search copy: a shortened description never ends on a dangling word or a half list item',()=>{
+  const clamped=clampDescription('Example University online degree completion: $270 per course, 60 credits required to start, a 90-credit transfer cap, Sophia and StraighterLine credit, pros and cons.');
+  assert.ok(clamped.length<=MAX_DESCRIPTION);
+  assert.doesNotMatch(clamped,/\b(and|or|the|a|of|to|with|for)\.$/);
+  assert.equal(clamped,'Example University online degree completion: $270 per course, 60 credits required to start, a 90-credit transfer cap, Sophia and StraighterLine credit.');
+  for(const page of pages)if(/^schools\//.test(page.file))assert.doesNotMatch(page.description,/\b(and|or|the|a|of|to|with|for)\.$/,page.file);
+});
