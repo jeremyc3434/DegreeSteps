@@ -27,6 +27,7 @@
   });
   const total = steps.length;
   const pad = n => String(n).padStart(2, '0');
+  const HIDDEN = 'position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0';
 
   const bar = document.createElement('nav');
   bar.className = 'step-trail';
@@ -46,8 +47,8 @@
     const link = document.createElement('a');
     link.href = '#' + step.heading.id;
     link.className = 'step-trail-node';
-    link.innerHTML = '<span class="step-trail-dot" aria-hidden="true">' + pad(index + 1) + '</span><span class="step-trail-tip">' + step.label.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]) + '</span>';
-    link.setAttribute('aria-label', 'Section ' + (index + 1) + ' of ' + total + ': ' + step.label);
+    // The link is named by its own text (hidden position + visible label), so the name always contains what sighted users see.
+    link.innerHTML = '<span class="step-trail-dot" aria-hidden="true">' + pad(index + 1) + '</span><span class="step-trail-pos" style="' + HIDDEN + '">Section ' + (index + 1) + ' of ' + total + ': </span><span class="step-trail-tip">' + step.label.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]) + '</span>';
     link.addEventListener('click', event => {
       event.preventDefault();
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -108,7 +109,7 @@
       const link = item.firstChild;
       if (isCurrent) link.setAttribute('aria-current', 'step'); else link.removeAttribute('aria-current');
       if (visibleIndex >= 0) {
-        link.setAttribute('aria-label', 'Section ' + (visibleIndex + 1) + ' of ' + visible.length + ': ' + steps[index].label);
+        link.querySelector('.step-trail-pos').textContent = 'Section ' + (visibleIndex + 1) + ' of ' + visible.length + ': ';
         link.querySelector('.step-trail-dot').textContent = pad(visibleIndex + 1);
       }
     });

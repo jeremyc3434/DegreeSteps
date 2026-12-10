@@ -52,3 +52,27 @@ test('course-category pills meet text contrast on their tint',()=>{
  assert.match(css,/\.source-group-count \{[^}]*color:var\(--cat-ink,var\(--cat\)\)/);
  assert.match(css,/\.source-card > \.source-kind \{[^}]*color:var\(--cat-ink,var\(--cat\)\)/);
 });
+
+test('step trail links are named by their own text, not an aria-label (axe label-content-name-mismatch)',()=>{
+ const js=read('dist/step-trail.js');
+ assert.doesNotMatch(js,/link\.setAttribute\('aria-label'/);
+ assert.match(js,/class="step-trail-pos" style="' \+ HIDDEN \+ '">Section /);
+ assert.match(js,/querySelector\('\.step-trail-pos'\)\.textContent = 'Section '/);
+});
+
+test('muted text in expanded sections meets 4.5:1 (home route example, plan assessments, cost list, program coverage)',()=>{
+ assert.match(read('dist/home-steps.css'),/body\.home-public \.home-route-example \{ --journey-muted:var\(--tok-slate,#c9d3e6\);/);
+ assert.match(read('dist/program-requirements.css'),/\.program-requirement-scope\{[^}]*color:#4e5e74\}/);
+ assert.match(read('dist/course-assessment.css'),/\.course-assessment-reviewed\{[^}]*color:#4e5e74\}/);
+ assert.match(read('dist/cost-comparison.css'),/\.cost-school-price del \{ color: #5f6b7a;/);
+ assert.match(read('dist/programs.css'),/\.pf-coverage a\{color:#3d5f94\}/);
+});
+
+test('public plan pages keep the heading outline and unique table regions',()=>{
+ const html=read('dist/degree-plans/wgu-business-management/index.html');
+ assert.match(html,/<h2>Outside courses<\/h2>/);assert.doesNotMatch(html,/<h3>Outside courses<\/h3>/);
+ const psych=read('dist/degree-plans/wgu-psychology/index.html'),labels=[...psych.matchAll(/role="region" aria-label="([^"]+)"/g)].map(m=>m[1]);
+ assert(labels.length>1);assert.equal(new Set(labels).size,labels.length,'every course-choice table region has its own name');
+ assert.match(read('dist/degree-plans/index.html'),/<select data-plan-sort aria-label="Sort plans">/);
+ assert.match(read('dist/course-assessment-view.js'),/options\.headingLevel===2\?2:3/);
+});
