@@ -35,7 +35,7 @@ const writeJ=(f,v)=>{fs.mkdirSync(path.dirname(path.join(root,f)),{recursive:tru
 const unique=a=>[...new Set(a)];
 
 // 1. Sources.
-const S={bsba:'pg-catalog-2026-27-bs-business-administration',hrm:'pg-catalog-2026-27-bs-human-resource-management',om:'pg-catalog-2026-27-bs-organizational-management',
+const S={bsba:'pg-catalog-2026-27-bs-business-administration',hrm:'pg-catalog-2026-27-bs-human-resource-management',om:'pg-catalog-2026-27-bs-organizational-management',comm:'pg-catalog-2026-27-bs-communication',sbs:'pg-catalog-2026-27-social-behavioral-sciences',
  gened:'pg-catalog-2026-27-general-education',pl:'pg-catalog-2026-27-prior-learning',types:'pg-catalog-2026-27-types-of-credit',sbit:'pg-catalog-2026-27-business-it-policies',
  grad:'pg-catalog-2026-27-graduation-requirements',cal:'pg-catalog-2026-27-academic-calendar',reg:'pg-catalog-2026-27-registration',cbe:'pg-credit-by-exam-crosswalk',tuition:'pg-tuition-and-fees-2026-27'};
 const C={ac:'9bb90096938f36dc',bu:'05616abfe0703144',cm:'ba8e4706f2b15267',cs:'5a37da9f7a014288',hr:'d032631bb7d95caf',it:'92ecb83e43d568d2',ls:'dbb1065ac7359b2d',mm:'0fa43574f6c5d7bb',mt:'2a242b37c5a50cd0',ps:'91e19c0e11658560',ss:'0a6fc7e8a3a689a7',sc:'eac6f75a5e26d5bf',hu:'7b43ade44224608a'};
@@ -48,6 +48,8 @@ const newSources=[
  cat(S.bsba,'Bachelor of Science in Business Administration','120e016ecf979748',['curriculum']),
  cat(S.hrm,'Bachelor of Science in Human Resource Management','2adfcbb75bfaf12b',['curriculum']),
  cat(S.om,'Bachelor of Science in Organizational Management','d6ebe8762cd7e8e5',['curriculum']),
+ cat(S.comm,'Bachelor of Science in Communication','e5d5230167038dd2',['curriculum']),
+ cat(S.sbs,'School of Social and Behavioral Sciences','fe71a9f5883a8c4a',['policy']),
  cat(S.gened,'General Education and Professional Competency Requirements','74d6538d4e519a45',['curriculum']),
  cat(S.pl,'Prior Learning (general guidelines, 75 percent limit)','2f8a330bae28b5b4',['policy']),
  cat(S.types,'Prior Learning: Types of Credit (credit by examination)','7d1cb68a3d64ca29',['policy']),
@@ -165,7 +167,7 @@ const place=(key,slug,reqId)=>{if(!EX[key])throw Error('Unknown exam '+key);cons
 
 function buildProgram(p){
  const catId=p.source,L=linesOf(catId),req=[];
- const progLine=(code,{or=false}={})=>{const re=new RegExp('^'+(or?'or ':'')+code+' (?:🌐 )?(.+?)'+(or?'$':' (\\d+)$'));const l=L.find(x=>re.test(x));if(!l)throw Error(`${p.slug}: no line for ${code}`);const m=l.match(re);return {quote:must(catId,l),title:m[1].trim(),credits:or?null:Number(m[2])};};
+ const progLine=(code,{or=false}={})=>{const re=new RegExp('^'+(or?'or ':'')+code+' (?:🌐 )?(.+?)'+(or?'$':' (\\d+)$'));const l=L.find(x=>re.test(x));if(!l)throw Error(`${p.slug}: no line for ${code}`);const m=l.match(re);return {quote:must(catId,l),title:m[1].trim().replace(/ [12]$/,''),credits:or?null:Number(m[2])};};
  const course=(spec,ctx)=>{const [code,...alts]=spec.codes;const line=progLine(code),altLines=alts.map(a=>progLine(a,{or:true}));
   const facts=courseFacts(code);if(norm(facts.title)!==norm(line.title)||facts.credits!==line.credits)throw Error(`${code}: catalog line and course description disagree`);
   for(const [i,a] of alts.entries()){const f=courseFacts(a);if(norm(f.title)!==norm(altLines[i].title)||f.credits!==line.credits)throw Error(`${a}: alternative disagrees`);}
@@ -228,7 +230,16 @@ const PROGRAMS=[
  {slug:'bs-organizational-management',title:'Bachelor of Science in Organizational Management',source:S.om,concentrationNote:true,core:coreSpec,
   major:[{codes:['AC112','AC114']},{codes:['MT140'],exam:'clep-0028'},{codes:['MT217']},{codes:['MT219'],exam:'clep-0029'},{codes:['LS311']},{codes:['MT300']},{codes:['CM410']},{codes:['MT304']},{codes:['MT497'],capstone:true}],
   open:[{exam:'clep-0027',alt:'BU204'},{exam:'dsst-0067',alt:'MT203'},{exam:'clep-0026',alt:'SS144'},{exam:'clep-0020',alt:'PS124'},{exam:'dsst-0028',alt:'IT190'},{exam:'dsst-0046',alt:'MM207'},{exam:'dsst-0069',alt:'CM214'},{exam:'dsst-0072',alt:'CM240'},{exam:'dsst-0053',alt:'IT104'},
-   {exam:'clep-0008',alt:'SS230'},{exam:'clep-0009',alt:'SS260'},{exam:'clep-0021',alt:'PS200'},{exam:'clep-0003',alt:'CM202'},{exam:'dsst-0026',alt:'MT106'},{exam:'dsst-0066',alt:'SS270'},{exam:'dsst-0031',alt:'CM115'},{exam:'dsst-0035',alt:'SS290'}]}];
+   {exam:'clep-0008',alt:'SS230'},{exam:'clep-0009',alt:'SS260'},{exam:'clep-0021',alt:'PS200'},{exam:'clep-0003',alt:'CM202'},{exam:'dsst-0026',alt:'MT106'},{exam:'dsst-0066',alt:'SS270'},{exam:'dsst-0031',alt:'CM115'},{exam:'dsst-0035',alt:'SS290'}]},
+ {slug:'bs-communication',title:'Bachelor of Science in Communication',source:S.comm,school:S.sbs,concentrationNote:true,
+  core:[{codes:['CM107'],exam:'clep-0041'},{codes:['CM220'],exam:'dsst-0075'},{codes:['CM240'],exam:'dsst-0072'},{codes:['CS212']},{codes:['PS124'],exam:'clep-0020'},
+   {lit:'math',exam:'clep-0013'},{lit:'ah',exam:'dsst-0018'},{lit:'sci',exam:'dsst-0058'},{lit:'soc',exam:'clep-0007'}],
+  major:[{codes:['CM111']},{codes:['CM115']},{codes:['CM202']},{codes:['CM206']},{codes:['CM208']},{codes:['CM214'],exam:'dsst-0069'},{codes:['CM305']},{codes:['CM310']},{codes:['CM313']},
+   {codes:['CM315']},{codes:['CM405']},{codes:['CM410']},{codes:['CM460']},{codes:['CM499'],capstone:true}],
+  open:[{exam:'clep-0027',alt:'BU204'},{exam:'clep-0030',alt:'BU224'},{exam:'clep-0028',alt:'MT140'},{exam:'clep-0029',alt:'MT219'},{exam:'dsst-0067',alt:'MT203'},{exam:'clep-0026',alt:'SS144'},
+   {exam:'dsst-0028',alt:'IT190'},{exam:'dsst-0046',alt:'MM207'},{exam:'dsst-0053',alt:'IT104'},
+   {course:'CM350',note:'Public Relations concentration course (6 credits), taken at Purdue Global inside the open electives. Any eligible course can replace it.'},
+   {course:'CM465',note:'Public Relations concentration course (6 credits), taken at Purdue Global inside the open electives. Any eligible course can replace it.'}]}];
 
 // 5. Programs, routes and model fields.
 const built=PROGRAMS.map(p=>({p,...buildProgram(p)}));
@@ -255,7 +266,7 @@ for(const {p,req,coreSum,majorSum,openSum,outside} of built){
    sourceIds:[S.tuition],sourceUrl:school.sources.find(s=>s.id===S.tuition).url,checkedOn:CHECKED,quotes:[q.tuition,q.fee,q.books,q.published],
    notes:['$371 per quarter credit hour for undergraduate online programs, plus a $345 resource fee each 10-week term (standard undergraduate program).','Military, Indiana-resident and other reduced rates are not applied.'],
    exclusions:['Undergraduate books and instructional materials are waived by Purdue Global (estimated at $50 to $250 per course).','CLEP and DSST exam and test-center fees are estimated separately.']},
-  policySourceIds:[S.pl,S.types,S.cbe,S.gened,S.grad,S.sbit],
+  policySourceIds:[S.pl,S.types,S.cbe,S.gened,S.grad,p.school||S.sbit],
   coverage:'complete',completeExecutablePathway:false,
   coverageLabel:`Complete 180-quarter-credit ${title} ledger from the ${CATALOG_LABEL}, with outside options only from Purdue Global’s own CLEP and DSST credit-by-exam charts.`,
   curriculumSections:[

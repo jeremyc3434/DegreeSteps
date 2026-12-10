@@ -1,7 +1,7 @@
 {
   "schemaRevision": "provider-coverage-v1",
-  "revision": "provider-coverage-v1:28ded9e894f14dd87cbe90a288aa169a59567ebb4ad9a95d41d9842e4305fe49",
-  "registryRevision": "academic-v1:7bff0a26af8eda5ed271cb60929e47bc1757b22eda4c9dd0a0a1575635cd93fe",
+  "revision": "provider-coverage-v1:734a19bff3dd060e3ff3e8556eba9010fea37cfb29b76cd694edaa7b97906caf",
+  "registryRevision": "academic-v1:6ff02153b711e7b8a445af8288cff50e8d77bb72c4ddf96279097a3805bf8514",
   "asOf": "2026-12-10",
   "privateStudentRecordsIncluded": false,
   "runtimeAiCalls": 0,
@@ -25,7 +25,7 @@
     "providersWithInstitutionSourceBoundAwards": 6,
     "providersUsedInReadyBaselines": 12,
     "indexedIdentities": 677,
-    "publicationReadyPlans": 113
+    "publicationReadyPlans": 114
   },
   "providers": [
     {
@@ -249,13 +249,13 @@
       "placements": {
         "institutionSourceBound": 0,
         "providerPublished": 0,
-        "unresolved": 1283,
-        "total": 1283
+        "unresolved": 1292,
+        "total": 1292
       },
-      "modelsWithOptions": 57,
-      "modelsEnabledByDefault": 42,
-      "publicationReadyAlternativeModels": 31,
-      "publicationReadyBaselineModels": 7,
+      "modelsWithOptions": 58,
+      "modelsEnabledByDefault": 43,
+      "publicationReadyAlternativeModels": 32,
+      "publicationReadyBaselineModels": 8,
       "assessment": {
         "knownIndexedIdentities": 36,
         "unknownIndexedIdentities": 17
@@ -454,13 +454,13 @@
       "placements": {
         "institutionSourceBound": 0,
         "providerPublished": 0,
-        "unresolved": 488,
-        "total": 488
+        "unresolved": 497,
+        "total": 497
       },
-      "modelsWithOptions": 34,
-      "modelsEnabledByDefault": 20,
-      "publicationReadyAlternativeModels": 16,
-      "publicationReadyBaselineModels": 3,
+      "modelsWithOptions": 35,
+      "modelsEnabledByDefault": 21,
+      "publicationReadyAlternativeModels": 17,
+      "publicationReadyBaselineModels": 4,
       "assessment": {
         "knownIndexedIdentities": 25,
         "unknownIndexedIdentities": 0
@@ -1546,11 +1546,11 @@
   ],
   "inputFingerprints": {
     "directory": "68161b402b30ad976be3d1b4123e1a892757d9cf8d2b63ca40ac95fae0451f09",
-    "courseCatalogs": "effac9c5b286c7b909ecfd3f9e177f8c4cd70b8615f298eeed3d2612a035dcd4",
-    "models": "19b362a15e55d43d53bcccb712ae5a72475bd7f542c48208247a6c2526643a2e",
-    "publication": "79365ffdc4ad3f9ad50cf4027b9a88cd3c19faca31cc84bb04a1cb61dddfb0d5",
-    "baselines": "45b2e1719a963443f30a3f38e8d3ca6aab1d33dee997f70950ef2b5cdd3cbd2c",
-    "rates": "3c81df8c7b9f3940134ca32568f739c7450a486edff459f09aa6b0fd3cc88a9c",
+    "courseCatalogs": "db7d09263fb89e7a521a577bbdc5f5edaa90f817954d9fcb67e3babc3c54f9cc",
+    "models": "02111828fa3005c4a8666afb7082a9ddd68159cd153817672097a4974dfb8246",
+    "publication": "a172871f831e70bb679cd72cfe8d9119af4afee3e97cde40c29b8142295ac965",
+    "baselines": "3a65c80fceea534ea56ba0bf9e04a1409d6fabd30057cf0b9ee137d939f5f1ba",
+    "rates": "2ce4a70588e338ae804ffa84dde8f5c3a4b1555e85a24c81e672fccaebac4d14",
     "assessment": "c06b5a4d614410ce509d5cd91d6fb1b4f4d6acd9d6fedfb4f0d88546a9540ccf"
   }
 }
