@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "school": "Danville Community College",
+  "shortName": "DCC",
+  "slug": "danville-community-college",
+  "officialUrl": "https://danville.edu/",
+  "seoTitle": "Danville Community College: tuition and transfer credit",
+  "description": "Danville Community College in Virginia: $178 per credit for residents with fees, and 25% of an associate degree earned at DCC.",
+  "verdict": "A public community college in Danville, Virginia, offering associate degrees, diplomas and certificates on campus and online. Virginia residents pay $178 per credit including fees in Spring 2027, and at least 25% of a degree’s credits must be earned at DCC.",
+  "primaryAction": {
+    "label": "Build my plan at this school",
+    "href": "/portal.html?school=Danville%20Community%20College"
+  },
+  "actionNote": "Free to use. DCC decides how your credit applies.",
+  "checkedOn": "2026-12-10",
+  "cityMap": {
+    "src": "/images/schools/danville-community-college-map.webp",
+    "srcset": "/images/schools/danville-community-college-map-480.webp 480w, /images/schools/danville-community-college-map-780.webp 780w, /images/schools/danville-community-college-map.webp 960w",
+    "sizes": "(max-width: 680px) calc(100vw - 40px), (max-width: 1280px) 38vw, 480px",
+    "width": 960,
+    "height": 720,
+    "alt": "Map of southern Danville, Virginia, with an orange pin labeled Danville CC off South Main Street.",
+    "caption": "Danville, VA · Danville Community College campus; some courses are offered online",
+    "lat": 36.5630509,
+    "lon": -79.4093587,
+    "zoom": 14,
+    "address": "Danville Community College, 1008 S. Main St., Danville, VA"
+  },
+  "sources": [
+    {
+      "id": "usdoe-dapip",
+      "title": "U.S. Department of Education DAPIP: institutional accreditation records",
+      "url": "https://ope.ed.gov/dapip/#/download-data-files",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "dcc-tuition",
+      "title": "Danville Community College: tuition, fees and expenses",
+      "url": "https://danville.edu/tuition-fees-and-expenses",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "dcc-rates",
+      "title": "Danville Community College: Spring 2027 credit tuition rates",
+      "url": "https://danville.edu/sites/default/files/assets/images/Spring%202027%20Tuition%20Rates.pdf",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "dcc-grad",
+      "title": "Danville Community College Catalog 2026–2027: graduation requirements",
+      "url": "https://catalog.danville.edu/content.php?catoid=7&navoid=239",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "sacs-jun26",
+      "title": "SACSCOC (Commission on Colleges and Universities): June 2026 accreditation actions",
+      "url": "https://commissioncu.org/document/june-2026-accreditation-actions/",
+      "checkedOn": "2026-12-10"
+    }
+  ],
+  "facts": [
+    {
+      "label": "Accreditation",
+      "value": "SACSCOC",
+      "note": "Southern Association of Colleges and Schools Commission on Colleges; accredited. SACSCOC reaffirmed accreditation on June 11, 2026 and requested a Monitoring Report due in twelve months.",
+      "sourceIds": [
+        "usdoe-dapip",
+        "sacs-jun26"
+      ]
+    },
+    {
+      "label": "Tuition",
+      "value": "$178 per credit (Virginia residents)",
+      "note": "Spring 2027: $175 tuition plus $3 in activity and maintenance fees. Out-of-state students pay $395.10 per credit, or $300.50 for designated fully online (e-rate) courses.",
+      "sourceIds": [
+        "dcc-tuition",
+        "dcc-rates"
+      ]
+    },
+    {
+      "label": "Transfer credit cap",
+      "value": "Up to 75% of a degree (derived)",
+      "note": "Derived from the 25% residency rule; for example, up to about 45 of 60 credits.",
+      "sourceIds": [
+        "dcc-grad"
+      ]
+    },
+    {
+      "label": "Residency requirement",
+      "value": "25% of credits at DCC",
+      "note": "At least 25% of the credit hours for any associate degree, diploma or certificate must be earned at DCC.",
+      "sourceIds": [
+        "dcc-grad"
+      ]
+    }
+  ],
+  "pros": [
+    {
+      "text": "Virginia residents pay $178 per credit including fees.",
+      "sourceIds": [
+        "dcc-rates"
+      ]
+    },
+    {
+      "text": "Out-of-state students get a lower e-rate for fully online courses.",
+      "sourceIds": [
+        "dcc-rates"
+      ]
+    }
+  ],
+  "cons": [
+    {
+      "text": "SACSCOC requested a Monitoring Report due in twelve months after the June 2026 reaffirmation.",
+      "sourceIds": [
+        "sacs-jun26"
+      ]
+    },
+    {
+      "text": "DCC awards associate degrees, not bachelor’s degrees.",
+      "sourceIds": [
+        "dcc-grad"
+      ]
+    }
+  ],
+  "bestFor": [
+    "Southside Virginia students who want a low-cost associate degree before transferring to a four-year school."
+  ],
+  "notFor": [
+    "Students looking to finish a bachelor’s degree."
+  ],
+  "faq": [
+    {
+      "question": "How much is Danville Community College tuition?",
+      "answer": "For Spring 2027, Virginia residents pay $178 per credit including fees. Out-of-state students pay $395.10 per credit, or $300.50 for designated fully online courses."
+    },
+    {
+      "question": "How many credits can I transfer to Danville Community College?",
+      "answer": "At least 25% of a degree’s credits must be earned at DCC, so up to about 75% can come from transfer or other credit."
+    },
+    {
+      "question": "Is Danville Community College accredited?",
+      "answer": "Yes. Danville Community College is accredited by SACSCOC, which reaffirmed its accreditation in June 2026 and requested a Monitoring Report due in twelve months."
+    }
+  ],
+  "requestPlanHref": "/request-plan.html?school=Danville%20Community%20College"
+}
