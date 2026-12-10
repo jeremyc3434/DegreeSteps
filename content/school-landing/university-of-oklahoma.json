@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "school": "University of Oklahoma",
+  "shortName": "OU",
+  "slug": "university-of-oklahoma",
+  "officialUrl": "https://www.ou.edu/",
+  "seoTitle": "University of Oklahoma: tuition and transfer credit",
+  "description": "University of Oklahoma: $5,242.50 per full-time semester for Oklahoma residents, and 30 credit hours earned in residence at OU.",
+  "verdict": "A public research university in Norman, Oklahoma. Full-time Oklahoma residents pay a flat $5,242.50 per semester in tuition and mandatory fees for 2026–27, before college fees. At least 30 credit hours must be earned at OU, and at least 60 hours must come from four-year institutions.",
+  "primaryAction": {
+    "label": "Build my plan at this school",
+    "href": "/portal.html?school=University%20of%20Oklahoma"
+  },
+  "actionNote": "Free to use. OU decides how your credit applies.",
+  "checkedOn": "2026-12-09",
+  "campusPhoto": {
+    "src": "/images/schools/university-of-oklahoma.webp",
+    "width": 1200,
+    "height": 900,
+    "campus": "David L. Boren Hall, Norman campus",
+    "alt": "David L. Boren Hall, a red-brick building with a clock tower and an Honors College sign, beside an OU banner on the Norman campus.",
+    "credit": {
+      "title": "David L. Boren Hall.jpg",
+      "author": "Vacatio",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:David_L._Boren_Hall.jpg",
+      "originalFile": "https://upload.wikimedia.org/wikipedia/commons/3/3c/David_L._Boren_Hall.jpg",
+      "changes": "Cropped to 4:3 and resized",
+      "checkedOn": "2026-12-09"
+    }
+  },
+  "sources": [
+    {
+      "id": "usdoe-dapip",
+      "title": "U.S. Department of Education DAPIP: institutional accreditation records",
+      "url": "https://ope.ed.gov/dapip/#/download-data-files",
+      "checkedOn": "2026-12-09"
+    },
+    {
+      "id": "ou-tuition",
+      "title": "University of Oklahoma Bursar: tuition and fees, academic year 2026–2027",
+      "url": "https://www.ou.edu/bursar/tuition_fees",
+      "checkedOn": "2026-12-09"
+    },
+    {
+      "id": "ou-catalog",
+      "title": "University of Oklahoma General Catalog 2026–2027: transfer credit regulation and degree requirements",
+      "url": "https://ou-public.courseleaf.com/pdf/2026-2027.pdf",
+      "checkedOn": "2026-12-09"
+    }
+  ],
+  "facts": [
+    {
+      "label": "Accreditation",
+      "value": "HLC",
+      "note": "Higher Learning Commission; reported active.",
+      "sourceIds": [
+        "usdoe-dapip"
+      ]
+    },
+    {
+      "label": "Tuition",
+      "value": "$5,242.50 per semester (Oklahoma residents, full time)",
+      "note": "2026–27 flat rate for 12 or more hours, covering tuition and mandatory fees. Non-residents pay $14,581.50. College program and technology fees of about $117 to $266 per credit hour are extra.",
+      "sourceIds": [
+        "ou-tuition"
+      ]
+    },
+    {
+      "label": "Transfer credit cap",
+      "value": "Up to 90 credits (derived)",
+      "note": "Derived from the 30-hour residency rule. At least 60 hours must be earned at a four-year (senior) college, so two-year college credit effectively counts for no more than 60 hours toward a 120-hour degree.",
+      "sourceIds": [
+        "ou-catalog"
+      ]
+    },
+    {
+      "label": "Residency requirement",
+      "value": "30 credit hours at OU",
+      "note": "At least 15 of the final 30 hours, or half the hours required in the major, must be completed at OU. Colleges may set higher requirements.",
+      "sourceIds": [
+        "ou-catalog"
+      ]
+    }
+  ],
+  "pros": [
+    {
+      "text": "Credit from HLC-accredited and Oklahoma system schools transfers at face value.",
+      "sourceIds": [
+        "ou-catalog"
+      ]
+    },
+    {
+      "text": "Full-time students pay one flat rate for 12 or more hours.",
+      "sourceIds": [
+        "ou-tuition"
+      ]
+    }
+  ],
+  "cons": [
+    {
+      "text": "College program and technology fees are charged per credit on top of the flat rate.",
+      "sourceIds": [
+        "ou-tuition"
+      ]
+    },
+    {
+      "text": "At least 60 hours must come from four-year institutions.",
+      "sourceIds": [
+        "ou-catalog"
+      ]
+    }
+  ],
+  "bestFor": [
+    "Oklahoma residents who want a major research university degree and can study full time."
+  ],
+  "notFor": [
+    "Students who need a fully online, part-time pathway at the lowest cost."
+  ],
+  "faq": [
+    {
+      "question": "How much is University of Oklahoma tuition?",
+      "answer": "OU lists a flat $5,242.50 per semester for full-time Oklahoma residents in 2026–27, covering tuition and mandatory fees. Non-residents pay $14,581.50. College program and technology fees are charged per credit hour on top."
+    },
+    {
+      "question": "How many credits can I transfer to the University of Oklahoma?",
+      "answer": "At least 30 credit hours must be earned at OU, including 15 of the final 30 or half the major. At least 60 hours must come from four-year institutions, so two-year college credit counts for up to about 60 hours."
+    },
+    {
+      "question": "Is the University of Oklahoma accredited?",
+      "answer": "Yes. The University of Oklahoma is institutionally accredited by the Higher Learning Commission (HLC)."
+    }
+  ],
+  "requestPlanHref": "/request-plan.html?school=University%20of%20Oklahoma"
+}
