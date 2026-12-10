@@ -544,3 +544,30 @@ Static map images used in the header-photo slot when a school landing has no `ca
 - License: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
 - Changes: Cropped to 4:3 and resized to 1200×900
 - Checked: 2026-12-09
+
+## concordia-university-wisconsin.webp
+- Subject: A modern building entrance with large windows at Concordia University Wisconsin, with lamp posts and a paved plaza under a partly cloudy sky.
+- Source: https://commons.wikimedia.org/wiki/File:CUW_20170720_123947.jpg
+- Original: https://upload.wikimedia.org/wikipedia/commons/4/40/CUW_20170720_123947.jpg
+- Author: Clarinetguy097
+- License: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+- Changes: Cropped to 4:3 and resized to 1200×900
+- Checked: 2026-12-10
+
+## indiana-tech-college-of-professional-studies.webp
+- Subject: The Abbot Center at Indiana Tech, a brick and glass building with a clock tower, beside a parking lot under a blue sky with clouds.
+- Source: https://commons.wikimedia.org/wiki/File:Abbot_Center_at_Indiana_Tech.jpg
+- Original: https://upload.wikimedia.org/wikipedia/commons/4/4e/Abbot_Center_at_Indiana_Tech.jpg
+- Author: Jpbrenna
+- License: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+- Changes: Cropped to 4:3 and resized to 1200×900
+- Checked: 2026-12-10
+
+## salt-lake-community-college.webp
+- Subject: The long brick front of SLCC’s South City Campus, the former South High School, with snow on the lawn.
+- Source: https://commons.wikimedia.org/wiki/File:Front_of_South_High_School_(Salt_Lake_City).JPG
+- Original: https://upload.wikimedia.org/wikipedia/commons/2/2e/Front_of_South_High_School_%28Salt_Lake_City%29.JPG
+- Author: Rockford1963
+- License: CC BY-SA 3.0, https://creativecommons.org/licenses/by-sa/3.0/
+- Changes: Cropped to 4:3 and resized to 1200×900
+- Checked: 2026-12-10

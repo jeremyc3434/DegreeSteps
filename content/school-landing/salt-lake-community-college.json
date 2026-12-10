@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "school": "Salt Lake Community College",
+  "shortName": "SLCC",
+  "slug": "salt-lake-community-college",
+  "officialUrl": "https://www.slcc.edu/",
+  "seoTitle": "Salt Lake CC: $2,323.75 per semester, 25% residency",
+  "description": "Salt Lake Community College: $2,323.75 per semester for 12–18 credits for Utah residents, and 25% of a degree earned at SLCC.",
+  "verdict": "A public community college in the Salt Lake Valley, Utah, offering associate degrees and certificates on campus and online. Utah residents pay $2,323.75 per semester for 12 to 18 credits in 2026–27, and at least 25% of a program’s credits must be earned at SLCC.",
+  "primaryAction": {
+    "label": "Build my plan at this school",
+    "href": "/portal.html?school=Salt%20Lake%20Community%20College"
+  },
+  "actionNote": "Free to use. SLCC decides how your credit applies.",
+  "checkedOn": "2026-12-10",
+  "campusPhoto": {
+    "src": "/images/schools/salt-lake-community-college.webp",
+    "width": 1200,
+    "height": 900,
+    "campus": "South City Campus, Salt Lake City",
+    "alt": "The long brick front of SLCC’s South City Campus, the former South High School, with snow on the lawn.",
+    "credit": {
+      "title": "Front of South High School (Salt Lake City).JPG",
+      "author": "Rockford1963",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Front_of_South_High_School_(Salt_Lake_City).JPG",
+      "originalFile": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Front_of_South_High_School_%28Salt_Lake_City%29.JPG",
+      "changes": "Cropped to 4:3 and resized",
+      "checkedOn": "2026-12-10"
+    }
+  },
+  "sources": [
+    {
+      "id": "usdoe-dapip",
+      "title": "U.S. Department of Education DAPIP: institutional accreditation records",
+      "url": "https://ope.ed.gov/dapip/#/download-data-files",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "slcc-tuition",
+      "title": "Salt Lake Community College: tuition and fees, Summer 2026–Spring 2027",
+      "url": "https://www.slcc.edu/student/financial/tuition-fees.aspx",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "slcc-policy",
+      "title": "SLCC Policy 1.1.050: curriculum and graduation standards",
+      "url": "https://www.slcc.edu/policies/policies/academic_affairs/1.1.050.aspx",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "slcc-transfer",
+      "title": "SLCC Transfer Evaluation: frequently asked questions",
+      "url": "https://www.slcc.edu/transcriptevaluation/faq.aspx",
+      "checkedOn": "2026-12-10"
+    }
+  ],
+  "facts": [
+    {
+      "label": "Accreditation",
+      "value": "NWCCU",
+      "note": "Northwest Commission on Colleges and Universities; reported active.",
+      "sourceIds": [
+        "usdoe-dapip"
+      ]
+    },
+    {
+      "label": "Tuition",
+      "value": "$2,323.75 per semester (12–18 credits, Utah residents)",
+      "note": "Summer 2026–Spring 2027 tuition and fees. Non-residents pay $7,614.50 per semester; part-time residents pay $391.50 for 1 credit and $778 for 3. Course fees are extra.",
+      "sourceIds": [
+        "slcc-tuition"
+      ]
+    },
+    {
+      "label": "Transfer credit cap",
+      "value": "Up to 75% of a program (derived)",
+      "note": "Derived from the 25% residency rule; for example, about 45 of a 60-credit associate degree.",
+      "sourceIds": [
+        "slcc-policy",
+        "slcc-transfer"
+      ]
+    },
+    {
+      "label": "Residency requirement",
+      "value": "25% of the program at SLCC",
+      "note": "Credit for prior learning does not count as in-residence credit; SLCC concurrent enrollment does.",
+      "sourceIds": [
+        "slcc-policy"
+      ]
+    }
+  ],
+  "pros": [
+    {
+      "text": "A flat rate covers 12 to 18 credits per semester.",
+      "sourceIds": [
+        "slcc-tuition"
+      ]
+    },
+    {
+      "text": "Up to 75% of a program can come from transfer (derived).",
+      "sourceIds": [
+        "slcc-policy"
+      ]
+    }
+  ],
+  "cons": [
+    {
+      "text": "Credit for prior learning does not count toward residency.",
+      "sourceIds": [
+        "slcc-policy"
+      ]
+    },
+    {
+      "text": "Non-resident tuition is more than three times the resident rate.",
+      "sourceIds": [
+        "slcc-tuition"
+      ]
+    }
+  ],
+  "bestFor": [
+    "Utah residents wanting a low-cost associate degree before transferring to a Utah university."
+  ],
+  "notFor": [
+    "Students looking to finish a bachelor’s degree."
+  ],
+  "faq": [
+    {
+      "question": "How much is Salt Lake Community College tuition?",
+      "answer": "For Summer 2026 through Spring 2027, Utah residents pay $2,323.75 per semester in tuition and fees for 12 to 18 credits; non-residents pay $7,614.50. Course fees are extra."
+    },
+    {
+      "question": "How many credits can I transfer to SLCC?",
+      "answer": "At least 25% of the credits in a program must be earned at SLCC, so up to about 75% can come from transfer credit."
+    },
+    {
+      "question": "Is Salt Lake Community College accredited?",
+      "answer": "Yes. Salt Lake Community College is institutionally accredited by the Northwest Commission on Colleges and Universities (NWCCU)."
+    }
+  ],
+  "requestPlanHref": "/request-plan.html?school=Salt%20Lake%20Community%20College"
+}
