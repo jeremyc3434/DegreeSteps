@@ -272,7 +272,7 @@ for(const {p,req,coreSum,majorSum,openSum,outside} of built){
    'Cost is an estimate: $371 per quarter credit plus the $345 resource fee per 10-week term, before grants, military or Indiana rates. Exam fees are estimated separately.'],
   unresolved:[],
   policyReview:[{field:'alternativeMaxCredits',status:'resolved',resolution:'published-current-catalog',sourceIds:[S.pl],quotes:[q.pl75],checkedOn:CHECKED,message:'Purdue Global’s catalog limits any combination of externally assessed prior learning to 75 percent of an undergraduate credential (135 of 180 quarter credits).'}]};
- const program={kind:'pathway-kit-program',version:1,slug:p.slug,modelId:`curriculum-${ID}-${p.slug}`,routeIds:[`${ID}-${p.slug}`],title,level:'bachelor',catalog:`${CATALOG_LABEL} (${title})`,totalCredits:180,
+ const program={kind:'pathway-kit-program',version:1,slug:p.slug,modelId:`curriculum-${ID}-${p.slug}`,routeIds:[`${ID}-${p.slug}`],title,level:'bachelor',catalog:`2026-2027`,totalCredits:180,
   review:{status:'reviewed',reviewer:'Grok Bot (GRO-39 plan build)',reviewedOn:CHECKED},
   policies:{
    transferMaxCredits:{value:135,creditSystem:'quarter',derived:true,sourceIds:[S.pl],quotes:[q.pl75]},
