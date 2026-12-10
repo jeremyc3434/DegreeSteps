@@ -48,15 +48,36 @@
       "title": "St. Petersburg College Board of Trustees procedure P6Hx23-4.24: graduation requirements for all degrees",
       "url": "https://web.spcollege.edu/botrules/P4/P4_24.doc",
       "checkedOn": "2026-12-09"
+    },
+    {
+      "id": "spc-hlc",
+      "title": "Higher Learning Commission: St. Petersburg College statement of accreditation status (initial accreditation June 25, 2026)",
+      "url": "https://www.hlcommission.org/institution/2981/",
+      "checkedOn": "2026-12-09"
+    },
+    {
+      "id": "spc-sacs-withdrawal",
+      "title": "Commission on Colleges and Universities (SACSCOC): disclosure statement on St. Petersburg College’s voluntary withdrawal, issued October 29, 2026",
+      "url": "https://commissioncu.org/wp-content/uploads/2026/11/St-Petersburg-Disclosure-Statement.pdf",
+      "checkedOn": "2026-12-09"
+    },
+    {
+      "id": "spc-accred",
+      "title": "St. Petersburg College: accreditation",
+      "url": "https://www.spcollege.edu/friends-partners/about/accreditation",
+      "checkedOn": "2026-12-09"
     }
   ],
   "facts": [
     {
       "label": "Accreditation",
-      "value": "SACSCOC",
-      "note": "Southern Association of Colleges and Schools Commission on Colleges; reported active.",
+      "value": "HLC",
+      "note": "Higher Learning Commission; initial accreditation granted June 25, 2026, next reaffirmation 2029–30. SPC voluntarily withdrew from SACSCOC effective October 28, 2026, in good standing.",
       "sourceIds": [
-        "usdoe-dapip"
+        "usdoe-dapip",
+        "spc-hlc",
+        "spc-sacs-withdrawal",
+        "spc-accred"
       ]
     },
     {
@@ -129,7 +150,7 @@
     },
     {
       "question": "Is St. Petersburg College accredited?",
-      "answer": "Yes. St. Petersburg College is institutionally accredited by the Southern Association of Colleges and Schools Commission on Colleges (SACSCOC)."
+      "answer": "Yes. St. Petersburg College is institutionally accredited by the Higher Learning Commission (HLC), which granted initial accreditation on June 25, 2026. SPC was previously accredited by SACSCOC and withdrew in good standing effective October 28, 2026."
     }
   ],
   "requestPlanHref": "/request-plan.html?school=St.%20Petersburg%20College"
