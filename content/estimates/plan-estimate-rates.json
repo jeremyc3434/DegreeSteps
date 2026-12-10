@@ -2589,6 +2589,33 @@
       "checkedOn": "2026-12-07",
       "capture": "content/source-captures/wgu-ai-engineering-2026-12-07/a6049ba0f47a77b1.txt",
       "sha256": "a6049ba0f47a77b12651a37cc7484abb53870f34a9f9dea5bd4115cf6a559486"
+    },
+    {
+      "id": "purdue-global-tuition-2026-27",
+      "title": "Purdue Global: Undergraduate and Graduate Tuition and Fees ($371 per quarter credit; $345 resource fee per term)",
+      "url": "https://www.purdueglobal.edu/tuition-financial-aid/undergraduate-graduate-tuition-and-fees/",
+      "checkedOn": "2026-12-10",
+      "capture": "content/source-captures/e65dc8abcd3cc923.txt",
+      "sha256": "e65dc8abcd3cc923d25cb5171b8ef4121b937a2096062489422c37fd249d9d72",
+      "edition": "purdueglobal.edu page (web), accessed 2026-12-10",
+      "recheckBy": "2027-03-10",
+      "quotes": [
+        "$371.00 per quarter credit hour for undergraduate online programs",
+        "All students enrolled in a standard undergraduate program are required to pay a $345.00 resource fee per term",
+        "Tuition and fee information published on December 2, 2026."
+      ]
+    },
+    {
+      "id": "dsst-exam-pricing",
+      "title": "DSST (Prometric): exam fee $100 per exam; test-site administration fees are separate",
+      "url": "https://getcollegecredit.com/dsst-exams/",
+      "checkedOn": "2026-12-10",
+      "capture": "content/source-captures/a3d71ef578cf06ae.txt",
+      "sha256": "a3d71ef578cf06ae6379f25d395c3a0dc51e07361461690e4f41ab89bcf48709",
+      "recheckBy": "2027-03-10",
+      "quotes": [
+        "The test fee is $100 per exam. This fee does not include any administrative costs the testing site may require."
+      ]
     }
   ],
   "providers": [
@@ -2639,6 +2666,19 @@
       ],
       "missing": [
         "CLEP test-center or remote-proctor administration fees vary and are not included."
+      ]
+    },
+    {
+      "provider": "DSST",
+      "type": "exam",
+      "amount": 100,
+      "currency": "USD",
+      "label": "$100 exam fee; testing-site administration is separate",
+      "sourceIds": [
+        "dsst-exam-pricing"
+      ],
+      "missing": [
+        "DSST test-site or remote-proctor administration fees vary and are not included."
       ]
     },
     {
@@ -7095,6 +7135,51 @@
         "Uses the $385 undergraduate rate; military and partner discounts are not applied.",
         "Textbooks and course materials are not included.",
         "Courses are 8 weeks with monthly starts; the default pace assumes two 3-credit courses per 8-week session."
+      ]
+    },
+    {
+      "id": "purdue-global-online-2026-27-bachelors",
+      "modelIds": [
+        "curriculum-purdue-global-bs-business-administration",
+        "curriculum-purdue-global-bs-human-resource-management",
+        "curriculum-purdue-global-bs-organizational-management"
+      ],
+      "school": "Purdue University Global",
+      "modality": "online",
+      "creditSystem": "quarter",
+      "degreeUnits": 180,
+      "catalogs": [
+        "2026-2027"
+      ],
+      "tuition": {
+        "type": "per-credit",
+        "rate": 371
+      },
+      "feesPerUnit": 0,
+      "feesPerTerm": 345,
+      "oneTimeFees": 0,
+      "feeBreakdown": [
+        {
+          "label": "Resource fee",
+          "amount": 345,
+          "frequency": "per-term"
+        }
+      ],
+      "pace": {
+        "min": 6,
+        "max": 18,
+        "defaultMin": 10,
+        "defaultMax": 12
+      },
+      "termLabel": "10-week term",
+      "termMonths": 2.3,
+      "sourceIds": [
+        "purdue-global-tuition-2026-27"
+      ],
+      "missing": [
+        "Uses Purdue Global’s standard $371 per quarter credit undergraduate online rate and the $345 resource fee per term. Military, veteran and Indiana-resident rates and grants are not applied.",
+        "Undergraduate books and instructional materials are waived by Purdue Global; some courses may need materials from another source.",
+        "Purdue Global’s credit load is 6 to 18 quarter credits per 10-week term; the default pace of two courses (10–12 credits) per term is a planning assumption."
       ]
     },
     {

@@ -2,12 +2,376 @@
   "kind": "pathway-kit-provider",
   "version": 1,
   "provider": "DSST",
-  "sources": [],
+  "sources": [
+    {
+      "id": "shared-dsst-active-organization-20261210",
+      "url": "https://www.acenet.edu/National-Guide/Pages/Organization.aspx?k=%28NGStatusCodeOWSTEXT%3D%22Active%22%29&oid=09099b28-9016-e811-810f-5065f38bf0e1",
+      "title": "ACE current active Prometric DSST Credit-by-Exam recommendations",
+      "kind": "ace",
+      "provider": "DSST",
+      "roles": [
+        "provider-identity",
+        "recommendation-period",
+        "source-credit-recommendation"
+      ],
+      "courseCodes": [
+        "DANT-0026",
+        "DANT-0028",
+        "DANT-0031",
+        "DANT-0046",
+        "DANT-0053",
+        "DANT-0058",
+        "DANT-0067",
+        "DANT-0069",
+        "DANT-0072",
+        "DANT-0075"
+      ],
+      "checkedOn": "2026-12-10",
+      "capture": "content/source-captures/d17b1092cdaff17a.txt",
+      "sha256": "d17b1092cdaff17a0bb8c98d1fed1becde663e76d0f6e1f5c2c59bbd35068fb5",
+      "scope": "ACE’s active list for Prometric DSST: exact ACE ID, title, active recommendation period and recommended semester credits for each exam. It is not a receiving-school award."
+    }
+  ],
   "courses": [
-    {"code":"DANT-0018","title":"Ethics in America","sourceCredits":3,"sourceCreditSystem":"semester"},
-    {"code":"DANT-0035","title":"Money and Banking","sourceCredits":3,"sourceCreditSystem":"semester"},
-    {"code":"DANT-0037","title":"Personal Finance","sourceCredits":3,"sourceCreditSystem":"semester"},
-    {"code":"DANT-0066","title":"Organizational Behavior","sourceCredits":3,"sourceCreditSystem":"semester"},
-    {"code":"DANT-0076","title":"Math for Liberal Arts","sourceCredits":3,"sourceCreditSystem":"semester"}
+    {
+      "code": "DANT-0018",
+      "title": "Ethics in America",
+      "sourceCredits": 3,
+      "sourceCreditSystem": "semester"
+    },
+    {
+      "code": "DANT-0026",
+      "title": "Introduction to Business",
+      "sourceCredits": 3,
+      "sourceCreditSystem": "semester",
+      "aceId": "DANT-0026",
+      "providerCourseCode": "Introduction to Business",
+      "codeAliases": [
+        "Introduction to Business"
+      ],
+      "sourceCreditStatus": "verified",
+      "sourceUpper": false,
+      "recommendationStart": "2024-08-01",
+      "recommendationEnd": "2029-07-31",
+      "identityCheckedOn": "2026-12-10",
+      "identityReviewId": "dsst-active-organization-identities-2026-12-10",
+      "identitySourceIds": [
+        "shared-dsst-active-organization-20261210"
+      ],
+      "recommendationPeriodSourceIds": [
+        "shared-dsst-active-organization-20261210"
+      ],
+      "sourceCreditVerification": {
+        "credits": 3,
+        "creditSystem": "semester",
+        "sourceIds": [
+          "shared-dsst-active-organization-20261210"
+        ]
+      },
+      "sourceCreditBasis": "ACE’s current active DSST list gives this exam’s ACE ID, active recommendation period and recommended semester hours. Receiving-school awards and student credit are separate."
+    },
+    {
+      "code": "DANT-0028",
+      "title": "Computing and Information Technology",
+      "sourceCredits": 3,
+      "sourceCreditSystem": "semester",
+      "aceId": "DANT-0028",
+      "providerCourseCode": "Computing and Information Technology",
+      "codeAliases": [
+        "Computing and Information Technology"
+      ],
+      "sourceCreditStatus": "verified",
+      "sourceUpper": false,
+      "recommendationStart": "2024-08-01",
+      "recommendationEnd": "2029-07-31",
+      "identityCheckedOn": "2026-12-10",
+      "identityReviewId": "dsst-active-organization-identities-2026-12-10",
+      "identitySourceIds": [
+        "shared-dsst-active-organization-20261210"
+      ],
+      "recommendationPeriodSourceIds": [
+        "shared-dsst-active-organization-20261210"
+      ],
+      "sourceCreditVerification": {
+        "credits": 3,
+        "creditSystem": "semester",
+        "sourceIds": [
+          "shared-dsst-active-organization-20261210"
+        ]
+      },
+      "sourceCreditBasis": "ACE’s current active DSST list gives this exam’s ACE ID, active recommendation period and recommended semester hours. Receiving-school awards and student credit are separate."
+    },
+    {
+      "code": "DANT-0031",
+      "title": "Introduction to World Religions",
+      "sourceCredits": 3,
+      "sourceCreditSystem": "semester",
+      "aceId": "DANT-0031",
+      "providerCourseCode": "Introduction to World Religions",
+      "codeAliases": [
+        "Introduction to World Religions"
+      ],
+      "sourceCreditStatus": "verified",
+      "sourceUpper": false,
+      "recommendationStart": "2026-01-01",
+      "recommendationEnd": "2031-12-31",
+      "identityCheckedOn": "2026-12-10",
+      "identityReviewId": "dsst-active-organization-identities-2026-12-10",
+      "identitySourceIds": [
+        "shared-dsst-active-organization-20261210"
+      ],
+      "recommendationPeriodSourceIds": [
+        "shared-dsst-active-organization-20261210"
+      ],
+      "sourceCreditVerification": {
+        "credits": 3,
+        "creditSystem": "semester",
+        "sourceIds": [
+          "shared-dsst-active-organization-20261210"
+        ]
+      },
+      "sourceCreditBasis": "ACE’s current active DSST list gives this exam’s ACE ID, active recommendation period and recommended semester hours. Receiving-school awards and student credit are separate."
+    },
+    {
+      "code": "DANT-0035",
+      "title": "Money and Banking",
+      "sourceCredits": 3,
+      "sourceCreditSystem": "semester"
+    },
+    {
+      "code": "DANT-0037",
+      "title": "Personal Finance",
+      "sourceCredits": 3,
+      "sourceCreditSystem": "semester"
+    },
+    {
+      "code": "DANT-0046",
+      "title": "Principles of Statistics",
+      "sourceCredits": 3,
+      "sourceCreditSystem": "semester",
+      "aceId": "DANT-0046",
+      "providerCourseCode": "Principles of Statistics",
+      "codeAliases": [
+        "Principles of Statistics"
+      ],
+      "sourceCreditStatus": "verified",
+      "sourceUpper": false,
+      "recommendationStart": "2026-08-01",
+      "recommendationEnd": "2031-07-31",
+      "identityCheckedOn": "2026-12-10",
+      "identityReviewId": "dsst-active-organization-identities-2026-12-10",
+      "identitySourceIds": [
+        "shared-dsst-active-organization-20261210"
+      ],
+      "recommendationPeriodSourceIds": [
+        "shared-dsst-active-organization-20261210"
+      ],
+      "sourceCreditVerification": {
+        "credits": 3,
+        "creditSystem": "semester",
+        "sourceIds": [
+          "shared-dsst-active-organization-20261210"
+        ]
+      },
+      "sourceCreditBasis": "ACE’s current active DSST list gives this exam’s ACE ID, active recommendation period and recommended semester hours. Receiving-school awards and student credit are separate."
+    },
+    {
+      "code": "DANT-0053",
+      "title": "Fundamentals of Cybersecurity",
+      "sourceCredits": 3,
+      "sourceCreditSystem": "semester",
+      "aceId": "DANT-0053",
+      "providerCourseCode": "Fundamentals of Cybersecurity",
+      "codeAliases": [
+        "Fundamentals of Cybersecurity"
+      ],
+      "sourceCreditStatus": "verified",
+      "sourceUpper": false,
+      "recommendationStart": "2026-08-01",
+      "recommendationEnd": "2031-07-31",
+      "identityCheckedOn": "2026-12-10",
+      "identityReviewId": "dsst-active-organization-identities-2026-12-10",
+      "identitySourceIds": [
+        "shared-dsst-active-organization-20261210"
+      ],
+      "recommendationPeriodSourceIds": [
+        "shared-dsst-active-organization-20261210"
+      ],
+      "sourceCreditVerification": {
+        "credits": 3,
+        "creditSystem": "semester",
+        "sourceIds": [
+          "shared-dsst-active-organization-20261210"
+        ]
+      },
+      "sourceCreditBasis": "ACE’s current active DSST list gives this exam’s ACE ID, active recommendation period and recommended semester hours. Receiving-school awards and student credit are separate."
+    },
+    {
+      "code": "DANT-0058",
+      "title": "Environmental Science",
+      "sourceCredits": 3,
+      "sourceCreditSystem": "semester",
+      "aceId": "DANT-0058",
+      "providerCourseCode": "Environmental Science",
+      "codeAliases": [
+        "Environmental Science"
+      ],
+      "sourceCreditStatus": "verified",
+      "sourceUpper": false,
+      "recommendationStart": "2026-08-01",
+      "recommendationEnd": "2031-07-31",
+      "identityCheckedOn": "2026-12-10",
+      "identityReviewId": "dsst-active-organization-identities-2026-12-10",
+      "identitySourceIds": [
+        "shared-dsst-active-organization-20261210"
+      ],
+      "recommendationPeriodSourceIds": [
+        "shared-dsst-active-organization-20261210"
+      ],
+      "sourceCreditVerification": {
+        "credits": 3,
+        "creditSystem": "semester",
+        "sourceIds": [
+          "shared-dsst-active-organization-20261210"
+        ]
+      },
+      "sourceCreditBasis": "ACE’s current active DSST list gives this exam’s ACE ID, active recommendation period and recommended semester hours. Receiving-school awards and student credit are separate."
+    },
+    {
+      "code": "DANT-0066",
+      "title": "Organizational Behavior",
+      "sourceCredits": 3,
+      "sourceCreditSystem": "semester"
+    },
+    {
+      "code": "DANT-0067",
+      "title": "Human Resource Management",
+      "sourceCredits": 3,
+      "sourceCreditSystem": "semester",
+      "aceId": "DANT-0067",
+      "providerCourseCode": "Human Resource Management",
+      "codeAliases": [
+        "Human Resource Management"
+      ],
+      "sourceCreditStatus": "verified",
+      "sourceUpper": false,
+      "recommendationStart": "2026-01-01",
+      "recommendationEnd": "2031-12-31",
+      "identityCheckedOn": "2026-12-10",
+      "identityReviewId": "dsst-active-organization-identities-2026-12-10",
+      "identitySourceIds": [
+        "shared-dsst-active-organization-20261210"
+      ],
+      "recommendationPeriodSourceIds": [
+        "shared-dsst-active-organization-20261210"
+      ],
+      "sourceCreditVerification": {
+        "credits": 3,
+        "creditSystem": "semester",
+        "sourceIds": [
+          "shared-dsst-active-organization-20261210"
+        ]
+      },
+      "sourceCreditBasis": "ACE’s current active DSST list gives this exam’s ACE ID, active recommendation period and recommended semester hours. Receiving-school awards and student credit are separate."
+    },
+    {
+      "code": "DANT-0069",
+      "title": "Principles of Public Speaking",
+      "sourceCredits": 3,
+      "sourceCreditSystem": "semester",
+      "aceId": "DANT-0069",
+      "providerCourseCode": "Principles of Public Speaking",
+      "codeAliases": [
+        "Principles of Public Speaking"
+      ],
+      "sourceCreditStatus": "verified",
+      "sourceUpper": false,
+      "recommendationStart": "2024-04-01",
+      "recommendationEnd": "2029-03-31",
+      "identityCheckedOn": "2026-12-10",
+      "identityReviewId": "dsst-active-organization-identities-2026-12-10",
+      "identitySourceIds": [
+        "shared-dsst-active-organization-20261210"
+      ],
+      "recommendationPeriodSourceIds": [
+        "shared-dsst-active-organization-20261210"
+      ],
+      "sourceCreditVerification": {
+        "credits": 3,
+        "creditSystem": "semester",
+        "sourceIds": [
+          "shared-dsst-active-organization-20261210"
+        ]
+      },
+      "sourceCreditBasis": "ACE’s current active DSST list gives this exam’s ACE ID, active recommendation period and recommended semester hours. Receiving-school awards and student credit are separate."
+    },
+    {
+      "code": "DANT-0072",
+      "title": "Technical Writing",
+      "sourceCredits": 3,
+      "sourceCreditSystem": "semester",
+      "aceId": "DANT-0072",
+      "providerCourseCode": "Technical Writing",
+      "codeAliases": [
+        "Technical Writing"
+      ],
+      "sourceCreditStatus": "verified",
+      "sourceUpper": false,
+      "recommendationStart": "2026-08-01",
+      "recommendationEnd": "2031-07-31",
+      "identityCheckedOn": "2026-12-10",
+      "identityReviewId": "dsst-active-organization-identities-2026-12-10",
+      "identitySourceIds": [
+        "shared-dsst-active-organization-20261210"
+      ],
+      "recommendationPeriodSourceIds": [
+        "shared-dsst-active-organization-20261210"
+      ],
+      "sourceCreditVerification": {
+        "credits": 3,
+        "creditSystem": "semester",
+        "sourceIds": [
+          "shared-dsst-active-organization-20261210"
+        ]
+      },
+      "sourceCreditBasis": "ACE’s current active DSST list gives this exam’s ACE ID, active recommendation period and recommended semester hours. Receiving-school awards and student credit are separate."
+    },
+    {
+      "code": "DANT-0075",
+      "title": "Principles of Advanced English Composition",
+      "sourceCredits": 3,
+      "sourceCreditSystem": "semester",
+      "aceId": "DANT-0075",
+      "providerCourseCode": "Principles of Advanced English Composition",
+      "codeAliases": [
+        "Principles of Advanced English Composition"
+      ],
+      "sourceCreditStatus": "verified",
+      "sourceUpper": false,
+      "recommendationStart": "2026-01-01",
+      "recommendationEnd": "2031-12-31",
+      "identityCheckedOn": "2026-12-10",
+      "identityReviewId": "dsst-active-organization-identities-2026-12-10",
+      "identitySourceIds": [
+        "shared-dsst-active-organization-20261210"
+      ],
+      "recommendationPeriodSourceIds": [
+        "shared-dsst-active-organization-20261210"
+      ],
+      "sourceCreditVerification": {
+        "credits": 3,
+        "creditSystem": "semester",
+        "sourceIds": [
+          "shared-dsst-active-organization-20261210"
+        ]
+      },
+      "sourceCreditBasis": "ACE’s current active DSST list gives this exam’s ACE ID, active recommendation period and recommended semester hours. Receiving-school awards and student credit are separate."
+    },
+    {
+      "code": "DANT-0076",
+      "title": "Math for Liberal Arts",
+      "sourceCredits": 3,
+      "sourceCreditSystem": "semester"
+    }
   ]
 }
