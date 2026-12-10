@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "school": "Polk State College",
+  "shortName": "Polk State",
+  "slug": "polk-state-college",
+  "officialUrl": "https://www.polk.edu/",
+  "seoTitle": "Polk State College: tuition and transfer credit",
+  "description": "Polk State College: $123.89 per credit in-state for bachelor’s courses, $112.22 for associate courses, and 30 credits earned at Polk.",
+  "verdict": "A public state college in Winter Haven and Lakeland, Florida, offering associate degrees and bachelor’s completion programs. In 2026–27, Florida residents pay $112.22 per credit for lower-division courses and $123.89 for upper-division courses, and bachelor’s students must complete 30 credits at Polk State.",
+  "primaryAction": {
+    "label": "Build my plan at this school",
+    "href": "/portal.html?school=Polk%20State%20College"
+  },
+  "actionNote": "Free to use. Polk State decides how your credit applies.",
+  "checkedOn": "2026-12-10",
+  "cityMap": {
+    "src": "/images/schools/polk-state-college-map.webp",
+    "srcset": "/images/schools/polk-state-college-map-480.webp 480w, /images/schools/polk-state-college-map-780.webp 780w, /images/schools/polk-state-college-map.webp 960w",
+    "sizes": "(max-width: 680px) calc(100vw - 40px), (max-width: 1280px) 38vw, 480px",
+    "width": 960,
+    "height": 720,
+    "alt": "Map of Winter Haven, Florida, surrounded by lakes, with an orange pin labeled Polk State College.",
+    "caption": "Winter Haven, FL · Polk State College main campus; a second campus is in Lakeland",
+    "lat": 28.0331349,
+    "lon": -81.715241,
+    "zoom": 14,
+    "address": "Polk State College, 999 Avenue H NE, Winter Haven, FL"
+  },
+  "sources": [
+    {
+      "id": "usdoe-dapip",
+      "title": "U.S. Department of Education DAPIP: institutional accreditation records",
+      "url": "https://ope.ed.gov/dapip/#/download-data-files",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "polk-tuition",
+      "title": "Polk State College: fees and tuition, 2026–2027",
+      "url": "https://www.polk.edu/admission-aid/fees-tuition/",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "polk-bach",
+      "title": "Polk State College: bachelor’s degree admission and graduation requirements",
+      "url": "https://www.polk.edu/academics/degrees-and-certificates/bachelor-degree-programs/admissiongraduation-requirements/",
+      "checkedOn": "2026-12-10"
+    }
+  ],
+  "facts": [
+    {
+      "label": "Accreditation",
+      "value": "SACSCOC",
+      "note": "Southern Association of Colleges and Schools Commission on Colleges; reported active.",
+      "sourceIds": [
+        "usdoe-dapip"
+      ]
+    },
+    {
+      "label": "Tuition",
+      "value": "$123.89 per credit in-state (bachelor’s courses)",
+      "note": "2026–27 tuition and fees. Lower-division (associate) courses are $112.22 per credit in-state. Out-of-state students pay $409.06 lower division and $469.70 upper division.",
+      "sourceIds": [
+        "polk-tuition"
+      ]
+    },
+    {
+      "label": "Transfer credit cap",
+      "value": "Up to 90 of 120 credits (derived)",
+      "note": "Derived from the 30-credit residency rule. Bachelor’s admission requires a completed associate degree.",
+      "sourceIds": [
+        "polk-bach"
+      ]
+    },
+    {
+      "label": "Residency requirement",
+      "value": "30 credits (25%) at Polk State",
+      "note": "Bachelor’s students must also complete at least 25% of required upper-division courses at Polk State, including the capstone.",
+      "sourceIds": [
+        "polk-bach"
+      ]
+    }
+  ],
+  "pros": [
+    {
+      "text": "Florida residents pay about $124 per credit for bachelor’s courses.",
+      "sourceIds": [
+        "polk-tuition"
+      ]
+    },
+    {
+      "text": "An associate degree brings you in at the junior level.",
+      "sourceIds": [
+        "polk-bach"
+      ]
+    }
+  ],
+  "cons": [
+    {
+      "text": "Bachelor’s programs require a completed associate degree for admission.",
+      "sourceIds": [
+        "polk-bach"
+      ]
+    },
+    {
+      "text": "Out-of-state tuition is nearly four times the in-state rate.",
+      "sourceIds": [
+        "polk-tuition"
+      ]
+    }
+  ],
+  "bestFor": [
+    "Florida residents with an associate degree who want a low-cost bachelor’s completion program."
+  ],
+  "notFor": [
+    "Out-of-state students looking for low online tuition."
+  ],
+  "faq": [
+    {
+      "question": "How much is Polk State College tuition?",
+      "answer": "For 2026–27, Florida residents pay $112.22 per credit for lower-division courses and $123.89 per credit for upper-division (bachelor’s) courses. Out-of-state students pay $409.06 and $469.70."
+    },
+    {
+      "question": "How many credits can I transfer to Polk State College?",
+      "answer": "Bachelor’s students must complete 30 credits (25%) at Polk State, so up to about 90 of 120 credits can come from elsewhere. Admission to a bachelor’s program requires an associate degree."
+    },
+    {
+      "question": "Is Polk State College accredited?",
+      "answer": "Yes. Polk State College is institutionally accredited by the Southern Association of Colleges and Schools Commission on Colleges (SACSCOC)."
+    }
+  ],
+  "requestPlanHref": "/request-plan.html?school=Polk%20State%20College"
+}

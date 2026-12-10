@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "school": "Jacksonville College",
+  "shortName": "JC",
+  "slug": "jacksonville-college",
+  "officialUrl": "https://www.jacksonvillecollege.edu/",
+  "seoTitle": "Jacksonville College (TX): tuition and transfer credit",
+  "description": "Jacksonville College in Texas: $5,000 per term for 12–17 hours, $417 per hour part time, and up to 60 transfer hours toward a bachelor’s.",
+  "verdict": "A private Baptist college in Jacksonville, Texas, offering associate degrees and bachelor’s degrees in Christian Ministry and Business Administration, on campus and online. Full-time tuition is a flat $5,000 per term for 12 to 17 hours, and up to 60 transfer hours can apply to a bachelor’s.",
+  "primaryAction": {
+    "label": "Build my plan at this school",
+    "href": "/portal.html?school=Jacksonville%20College"
+  },
+  "actionNote": "Free to use. Jacksonville College decides how your credit applies.",
+  "checkedOn": "2026-12-10",
+  "cityMap": {
+    "src": "/images/schools/jacksonville-college-map.webp",
+    "srcset": "/images/schools/jacksonville-college-map-480.webp 480w, /images/schools/jacksonville-college-map-780.webp 780w, /images/schools/jacksonville-college-map.webp 960w",
+    "sizes": "(max-width: 680px) calc(100vw - 40px), (max-width: 1280px) 38vw, 480px",
+    "width": 960,
+    "height": 720,
+    "alt": "Map of Jacksonville, Texas, with an orange pin labeled Jacksonville College on B J Albritton Drive.",
+    "caption": "Jacksonville, TX · Jacksonville College campus; courses are also offered online",
+    "lat": 31.965895,
+    "lon": -95.2809282,
+    "zoom": 14,
+    "address": "Jacksonville College, 105 B J Albritton Dr., Jacksonville, TX"
+  },
+  "sources": [
+    {
+      "id": "usdoe-dapip",
+      "title": "U.S. Department of Education DAPIP: institutional accreditation records",
+      "url": "https://ope.ed.gov/dapip/#/download-data-files",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "jc-tuition",
+      "title": "Jacksonville College: tuition and fees",
+      "url": "https://www.jacksonvillecollege.edu/cost-aid/tuition-fees/",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "jc-catalog",
+      "title": "Jacksonville College Course Catalog 2026–2027",
+      "url": "https://docs.google.com/document/d/e/2PACX-1vTR4afMbpg_e1Zr04SYYjSleBp3PswiF2pC_KNPz4X8xyyaAC-Hs9Ofl_yptRP4ZCJBV98_RwqCexJR/pub",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "sacs-jun26",
+      "title": "SACSCOC (Commission on Colleges and Universities): June 2026 accreditation actions",
+      "url": "https://commissioncu.org/document/june-2026-accreditation-actions/",
+      "checkedOn": "2026-12-10"
+    }
+  ],
+  "facts": [
+    {
+      "label": "Accreditation",
+      "value": "SACSCOC",
+      "note": "Southern Association of Colleges and Schools Commission on Colleges; reported active. DAPIP records a heightened-monitoring action in November 2025 requiring additional oversight, then a June 11, 2026 action finding the college in compliance. SACSCOC reviewed its Level II membership to offer the BS in Christian Ministry in June 2026.",
+      "sourceIds": [
+        "usdoe-dapip",
+        "sacs-jun26"
+      ]
+    },
+    {
+      "label": "Tuition",
+      "value": "$5,000 per term (12–17 hours)",
+      "note": "Flat full-time rate for fall and spring. Part-time (1–11 hours) and 18+ hours cost $417 per hour; eight-week sessions are $210 per hour.",
+      "sourceIds": [
+        "jc-tuition",
+        "jc-catalog"
+      ]
+    },
+    {
+      "label": "Transfer credit cap",
+      "value": "Up to 60 hours toward a bachelor’s",
+      "note": "Up to 45 hours toward an associate degree. Bachelor’s transfer work is evaluated case by case.",
+      "sourceIds": [
+        "jc-catalog"
+      ]
+    },
+    {
+      "label": "Residency requirement",
+      "value": "About 62 or more hours at JC (derived)",
+      "note": "Derived from the 60-hour transfer cap and the 122–127 hours a bachelor’s requires. A second associate degree needs 15 additional hours at JC.",
+      "sourceIds": [
+        "jc-catalog"
+      ]
+    }
+  ],
+  "pros": [
+    {
+      "text": "A flat full-time rate covers 12 to 17 hours per term.",
+      "sourceIds": [
+        "jc-tuition"
+      ]
+    },
+    {
+      "text": "The college is approved to offer complete degrees online.",
+      "sourceIds": [
+        "jc-catalog"
+      ]
+    }
+  ],
+  "cons": [
+    {
+      "text": "Only 60 transfer hours count toward a bachelor’s.",
+      "sourceIds": [
+        "jc-catalog"
+      ]
+    },
+    {
+      "text": "SACSCOC monitoring was recorded in late 2025 before a June 2026 compliance finding.",
+      "sourceIds": [
+        "usdoe-dapip"
+      ]
+    }
+  ],
+  "bestFor": [
+    "Students wanting a small Christian college with a flat full-time rate and bachelor’s options in ministry or business."
+  ],
+  "notFor": [
+    "Transfer students with more than 60 hours who want most of their credit applied."
+  ],
+  "faq": [
+    {
+      "question": "How much is Jacksonville College tuition?",
+      "answer": "Jacksonville College charges a flat $5,000 per term for 12 to 17 hours in fall and spring. Part-time students pay $417 per hour, and eight-week sessions are $210 per hour."
+    },
+    {
+      "question": "How many credits can I transfer to Jacksonville College?",
+      "answer": "The catalog accepts up to 60 transfer hours toward a bachelor’s degree and up to 45 toward an associate degree. Bachelor’s transfer work is evaluated case by case."
+    },
+    {
+      "question": "Is Jacksonville College accredited?",
+      "answer": "Yes. Jacksonville College is accredited by SACSCOC. DAPIP records a heightened-monitoring action in November 2025 and a June 2026 action finding the college in compliance."
+    }
+  ],
+  "requestPlanHref": "/request-plan.html?school=Jacksonville%20College"
+}
