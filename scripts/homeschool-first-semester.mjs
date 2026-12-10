@@ -8,7 +8,6 @@ export const homeschoolFirstSemesterPage = {
   description: 'Use this printable handout to choose one college course, check workload and costs, confirm both credits, and discuss next steps with your homeschool co-op.',
   reviewedOn: '2026-12-05',
   breadcrumbTitle: 'First-semester handout',
-  styles: '/homeschool-first-semester.css',
   scripts: '/homeschool-worksheet.js',
   body: `<article class="site-container hs-first-semester" id="homeschool-first-semester" aria-labelledby="hs-first-semester-title">
   <header class="hs-first-semester-intro">

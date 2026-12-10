@@ -927,14 +927,19 @@ test('the redesign covers every retained page and assigns its shared and task-sp
  for(const file of retainedPages)assert(documents.has(file),file+' must not disappear during a redesign');
  assert(htmlFiles.length>=83,'The complete public and workspace website remains published');
  for(const [file,doc]of documents){
-  const css=styles(file,doc);assert.equal(css.filter(href=>href==='/brand.css').length,1,file+' has one brand foundation');
-  assert.equal(css.filter(href=>href==='/experience.css').length,1,file+' has one shared experience foundation');
-  assert(css.indexOf('/experience.css')>css.indexOf('/brand.css'),file+' loads shared experience after brand tokens');
+  // ds-core.css bundles ds-tokens, brand, experience and ds-components in that order (see the bundle test below).
+  const css=styles(file,doc);assert.equal(css.filter(href=>href==='/ds-core.css').length,1,file+' has one brand and experience foundation');
+  for(const retired of ['/ds-tokens.css','/brand.css','/experience.css','/ds-components.css'])assert(!css.includes(retired),file+' loads '+retired+' only through the ds-core.css bundle');
   if(bodyClasses(doc).has('public-page'))assert.equal(css.filter(href=>href==='/public-design.css').length,1,file+' uses the public reading and discovery design');
  }
  for(const [family,files]of Object.entries(familyPages))for(const file of files){const css=styles(file,documents.get(file));assert(css.includes('/workspace-design.css'),file+' retains shared workspace navigation styling');assert.equal(css.filter(href=>href==='/'+family).length,1,file+' gets the appropriate task layout');assert(css.indexOf('/'+family)>css.indexOf('/workspace-design.css'),file+' can adapt shared workspace styling to its task');}
  const planCSS=styles('plan.html',documents.get('plan.html'));assert.equal(planCSS.at(-1),'/ds-overlays.css','Shared overlays retain one final design owner');assert.equal(planCSS.filter(path=>path==='/plan-design.css').length,1,'The complete worksheet uses one canonical design');assert(!planCSS.includes('/plan-redesign.css'),'Retired worksheet refinements do not compete with the approved design');
  for(const [file,doc]of documents){const css=styles(file,doc);assert.equal(css.filter(path=>path==='/ds-overlays.css').length,1,file+' shares the same popup and drawer components');}
+});
+
+test('the shared foundation bundle is current and keeps brand tokens before the shared experience',()=>{
+ const sources=['ds-tokens.css','brand.css','experience.css','ds-components.css'],bundle=read('ds-core.css');
+ let previous=-1;for(const name of sources){const body=read(name).replace(/\s+$/,'');const index=bundle.indexOf(body);assert(index>previous,'ds-core.css contains the current '+name+' after the files before it');previous=index;}
 });
 
 test('every static stylesheet, script, image and downloadable template resolves locally',()=>{

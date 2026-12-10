@@ -37,7 +37,7 @@
   const managementLinks = active === 'admin' ? '<a class="dp-shell-website" href="admin.html">Manage DegreeSteps</a><a class="dp-shell-website" href="coverage.html">Academic coverage</a><a class="dp-shell-website" href="growth.html">Activity overview</a>' : '';
   const savedLink = '<a class="dp-shell-website" href="saved.html"'+(active === 'saved' ? ' aria-current="page"' : '')+'>Saved</a>';
   const extraLinks = '<a class="dp-shell-website" href="courses.html?tab=mine"'+(['courses.html','import-courses.html'].includes(page) || task === 'credits' ? ' aria-current="page"' : '')+'>My courses</a><a class="dp-shell-website" href="learn.html"'+(page === 'learn.html' ? ' aria-current="page"' : '')+'>Course help</a><a class="dp-shell-website" href="community.html?tab=feed"'+(page === 'community.html' ? ' aria-current="page"' : '')+'>Community</a><a class="dp-shell-website" href="compare-plans.html"'+(page === 'compare-plans.html' ? ' aria-current="page"' : '')+'>Compare degrees</a><a class="dp-shell-website dp-shell-preferences" href="portal.html?view=preferences"'+(preferenceView ? ' aria-current="page"' : '')+'>My preferences</a><a class="dp-shell-website" href="library.html"'+(page === 'library.html' ? ' aria-current="page"' : '')+'>Schools & resources</a><a class="dp-shell-website" href="/transfer/">Transfer guides</a><a class="dp-shell-website" href="help.html"'+(page === 'help.html' ? ' aria-current="page"' : '')+'>Help & support</a>'+managementLinks+'<a class="dp-shell-website" href="/">Visit website'+icon('arrow')+'</a>';
-  const sidebar = '<aside class="dp-shell-sidebar" aria-label="Student workspace"><a class="dp-shell-brand" href="/" aria-label="DegreeSteps home">'+wordmark+'</a><nav class="dp-shell-nav" aria-label="Your workspace">'+nav()+'</nav><nav class="dp-shell-secondary" aria-label="Plan tools and resources">'+savedLink+extraLinks+'</nav><div class="dp-shell-sidebar-bottom"><a class="dp-shell-account" href="account.html"'+(active === 'account' ? ' aria-current="page"' : '')+'><span class="dp-shell-avatar">'+icon('person')+'</span><span><strong data-shell-account-label>My account</strong><small data-shell-account-detail>Open account settings</small></span></a></div></aside>';
+  const sidebar = '<aside class="dp-shell-sidebar" aria-label="Student workspace"><a class="dp-shell-brand" href="/" aria-label="DegreeSteps home">'+wordmark+'</a><nav class="dp-shell-nav" aria-label="Your workspace">'+nav()+'</nav><nav class="dp-shell-secondary" aria-label="Plan tools and resources"><p class="dp-shell-label" aria-hidden="true">Tools &amp; resources</p>'+savedLink+extraLinks+'</nav><div class="dp-shell-sidebar-bottom"><a class="dp-shell-account" href="account.html"'+(active === 'account' ? ' aria-current="page"' : '')+'><span class="dp-shell-avatar">'+icon('person')+'</span><span><strong data-shell-account-label>My account</strong><small data-shell-account-detail>Open account settings</small></span></a></div></aside>';
   const headerHTML = '<header class="dp-shell-header"><div class="dp-shell-location"><a class="dp-shell-mobile-brand" href="/" aria-label="DegreeSteps home">'+wordmark+'</a><div class="dp-shell-page-title" id="dp-shell-page-title">'+labels[page]+'</div></div><span class="dp-shell-save" role="status" aria-live="polite" hidden>'+icon('check')+'<span></span></span><div class="dp-shell-header-actions"><a class="dp-shell-save-account" href="account.html#account-save-form" title="Save this plan to your account" hidden>Save plan</a><a class="dp-shell-account-button" href="account.html" aria-label="My account">'+icon('person')+'</a><button class="dp-shell-more-toggle" type="button" aria-expanded="false" aria-controls="dp-shell-more-menu">'+icon('more')+'<span>More</span></button></div></header>';
   const phoneMenu = '<nav class="dp-shell-more-menu" id="dp-shell-more-menu" aria-label="More workspace options" hidden><a class="dp-shell-website" href="account.html">My account</a>'+savedLink+extraLinks+'</nav>';
   shell.innerHTML = sidebar + headerHTML + phoneMenu + '<nav class="dp-shell-bottom" aria-label="Your workspace">'+nav()+'</nav>';
@@ -49,7 +49,7 @@
   const syncHeaderHeight = () => {
     if (!headerNode?.getBoundingClientRect) return;
     const height = Math.ceil(headerNode.getBoundingClientRect().height);
-    if (height > 0) document.body.style?.setProperty?.('--dp-header-height', height+'px');
+    if (height > 0) { document.body.style?.setProperty?.('--dp-header-height', height+'px'); document.documentElement?.style?.setProperty?.('--dp-header-height', height+'px'); }
   };
   syncHeaderHeight();
   if (typeof ResizeObserver === 'function' && headerNode) new ResizeObserver(syncHeaderHeight).observe(headerNode);
@@ -67,6 +67,20 @@
     if (moreToggle?.getAttribute('aria-expanded') === 'true' && !moreToggle.contains(event.target) && !moreMenu.contains(event.target)) setMoreOpen(false);
   });
   moreMenu?.addEventListener?.('click',event => {if(event.target.closest?.('a'))setMoreOpen(false);});
+  // Keyboard focus never hides behind the fixed header or the phone tab bar. The browser only scrolls a focused control
+  // that is off screen, so a control already in the strip under the tab bar is nudged into view here.
+  const bottomNav = shell.querySelector('.dp-shell-bottom');
+  document.addEventListener('focusin',event => {
+    const target = event.target;
+    if (!target?.getBoundingClientRect || shell.contains(target) || target.closest?.('dialog[open]') || typeof getComputedStyle !== 'function') return;
+    try { if (!target.matches(':focus-visible')) return; } catch { return; }
+    const box = target.getBoundingClientRect(), gap = 12;
+    const navTop = bottomNav && getComputedStyle(bottomNav).display !== 'none' ? bottomNav.getBoundingClientRect().top : innerHeight;
+    const headerBottom = headerNode && getComputedStyle(headerNode).position === 'fixed' ? headerNode.getBoundingClientRect().bottom : 0;
+    if (box.height > navTop - headerBottom - gap * 2) return;
+    if (box.bottom > navTop - gap && box.top < innerHeight) window.scrollBy({top:box.bottom - navTop + gap, behavior:'instant'});
+    else if (box.top < headerBottom + gap && box.bottom > 0) window.scrollBy({top:box.top - headerBottom - gap, behavior:'instant'});
+  });
   if (typeof matchMedia === 'function') matchMedia('(min-width:901px)').addEventListener?.('change',event => {if(event.matches)setMoreOpen(false);});
   if (page === 'library.html') {
     document.body.classList.add('dp-explore-page');

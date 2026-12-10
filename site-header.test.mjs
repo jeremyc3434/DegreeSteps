@@ -79,7 +79,9 @@ test('the workspace has three persistent destinations (This week, My plan, Explo
  assert.equal((markup.match(/data-shell-account-label/g)||[]).length,1,'account identity has one source of presentation');
  assert.equal(shellMarkup({withHeader:false}),markup,'the app navigation works without a public header dependency');
  const css=read('dist/app-shell.css');assert.match(css,/--dp-bottom-nav-height:calc\(72px \+ env\(safe-area-inset-bottom/);
- assert.match(css,/\.dp-shell-bottom \{[^}]*grid-template-columns:repeat\(5,minmax\(0,1fr\)\)/);
+ // One tab column per destination, so the three tabs share the phone width instead of crowding the left.
+ assert.match(css,/\.dp-shell-bottom \{[^}]*grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
+ assert.match(css,/html:has\(> body\.dp-app-shell\) \{ scroll-padding-bottom:calc\(72px/,'focused controls scroll clear of the phone tab bar');
  assert.doesNotMatch(css,/is-onboarding[^}]*display:none/,'onboarding keeps a way back to the student workspace');
 });
 

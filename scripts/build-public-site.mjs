@@ -115,6 +115,8 @@ function breadcrumb(items) {
   return '<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li>'+items.map((item,i) => '<li>'+(i === items.length - 1 ? '<span aria-current="page">'+esc(item.name)+'</span>' : '<a href="'+esc(item.path)+'">'+esc(item.name)+'</a>')+'</li>').join('')+'</ol></nav>';
 }
 const bookmarkGuides = new Set([highSchoolGuide.path, homeschoolCourseExamplesPage.path, homeschoolApplicationChecklistPage.path]);
+// The save control's styles live in high-school-guide.css, which only /high-school/ pages and the homeschool hub load.
+for (const guidePath of bookmarkGuides) if (!guidePath.startsWith('/high-school/')) throw Error('Bookmarkable guide outside /high-school/ needs the save-control styles: ' + guidePath);
 function layout({path,title,seoTitle,description,body,section='',crumbs=[],schema=[],date,kind='website',styles,scripts}) {
   const seoOverride=pageOverride(path);
   if(seoOverride?.title)seoTitle=brandTitle(seoOverride.title);
@@ -134,7 +136,7 @@ function layout({path,title,seoTitle,description,body,section='',crumbs=[],schem
   const courseListAssets=/^\/transfer\/[^/]+\/[^/]+\/$/.test(path)?'<link rel="stylesheet" href="/my-courses.css"><script src="/my-courses.js" defer></script>':'';
   const libraryAssets=path==='/degree-plans/'?'<script src="/plan-library.js" defer></script>':path==='/plan-review/'?'<link rel="stylesheet" href="/leads.css">':'';
   const researchAssets=(path.startsWith('/research/')?'<link rel="stylesheet" href="/research.css">':'')+(path.startsWith('/doctorates/')?'<link rel="stylesheet" href="/doctorates.css">':'');
-  const guideSaveAssets=bookmarkGuides.has(path)?'<link rel="stylesheet" href="/guide-save.css"><script src="/account-client.js" defer></script><script src="/saved-items-client.js" defer></script><script src="/guide-save.js" defer></script>':'';
+  const guideSaveAssets=bookmarkGuides.has(path)?'<script src="/account-client.js" defer></script><script src="/saved-items-client.js" defer></script><script src="/guide-save.js" defer></script>':'';
   const pageAssets=(styles?'<link rel="stylesheet" href="'+esc(styles)+'">':'')+[scripts].flat().filter(Boolean).map(src=>'<script src="'+esc(src)+'" defer></script>').join('');
   const growthContext=path===homeschoolHub.path||path.startsWith(homeschoolPath)?'homeschool':path==='/'?'home':path.startsWith('/transfer/')?'transfer':path.startsWith('/degree-plans/')?'degree-plan':path.startsWith('/credit-sources/')?'provider':path.startsWith('/schools/')?'school':kind==='article'||path.startsWith('/careers/')?'article':'home';
   const structured = [...schema];
