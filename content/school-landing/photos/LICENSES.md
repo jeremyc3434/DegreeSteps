@@ -375,3 +375,30 @@ Static map images used in the header-photo slot when a school landing has no `ca
 - Caption on page: “Alexandria, LA · Main campus”
 - Map data © OpenStreetMap contributors (ODbL)
 - Why a map: Wikimedia Commons has no Central Louisiana Technical Community College campus photos.
+
+## brockport-hartwell.webp
+- Subject: Hartwell Hall at SUNY Brockport, a long red-brick building with a white cupola under a clear blue sky.
+- Source: https://commons.wikimedia.org/wiki/File:SUNY_Brockport_Hartwell_Hall.JPG
+- Original: https://upload.wikimedia.org/wikipedia/commons/7/7e/SUNY_Brockport_Hartwell_Hall.JPG
+- Author: DanielPenfield
+- License: CC BY-SA 3.0, https://creativecommons.org/licenses/by-sa/3.0/
+- Changes: Cropped to 4:3 and resized to 1200×900
+- Checked: 2026-12-09
+
+## middlesex-bedford.webp
+- Subject: A snowy walkway lined with bare trees leading to brick buildings on Middlesex Community College’s Bedford campus in winter.
+- Source: https://commons.wikimedia.org/wiki/File:Campus_view,_Middlesex_Community_College_-_IMG_3472.JPG
+- Original: https://upload.wikimedia.org/wikipedia/commons/c/c6/Campus_view%2C_Middlesex_Community_College_-_IMG_3472.JPG
+- Author: Daderot
+- License: Public domain (released by the author), https://creativecommons.org/publicdomain/mark/1.0/
+- Changes: Cropped to 4:3 and resized to 1200×900
+- Checked: 2026-12-09
+
+## wjc-newton.webp
+- Subject: A stone sign reading William James College in front of a glass office building and a flagpole in Newton, Massachusetts.
+- Source: https://commons.wikimedia.org/wiki/File:William-james-college-front.jpg
+- Original: https://upload.wikimedia.org/wikipedia/commons/1/18/William-james-college-front.jpg
+- Author: Jarednova
+- License: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+- Changes: Cropped to 4:3 and resized to 1200×900
+- Checked: 2026-12-09
