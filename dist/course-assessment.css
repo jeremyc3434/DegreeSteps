@@ -6,7 +6,7 @@
 .course-assessment-title{color:#B84F00;font-size:16px}
 .course-assessment-headline{font-size:14px;font-weight:400;color:#536c8b;overflow-wrap:anywhere}
 .course-assessment-content section+section{border-top:1px solid #dce4ef;margin-top:18px;padding-top:16px}
-.course-assessment-content h3{font-size:16px;margin:4px 0 8px}
+.course-assessment-content h3,.course-assessment-content h2,.public-page .course-assessment-content h2{font-size:16px;line-height:1.4;letter-spacing:normal;margin:4px 0 8px}
 .course-assessment-content p{margin:6px 0 12px}
 .course-assessment-groups,.course-assessment-sources{list-style:none;padding:0;margin:0}
 .course-assessment-groups>li{padding:12px 0;border-top:1px solid #e4eaf3}
@@ -17,7 +17,7 @@
 .course-assessment-course-list li{padding:4px 0;overflow-wrap:anywhere}
 .course-assessment-sources li{margin:4px 0 8px}
 .course-assessment-sources a{display:inline-flex;align-items:center;min-height:44px;max-width:100%;overflow-wrap:anywhere;color:#B84F00;text-decoration:underline;text-underline-offset:3px}
-.course-assessment-reviewed{display:block;font-size:14px;color:#627995}
+.course-assessment-reviewed{display:block;font-size:14px;color:#4e5e74}
 .course-assessment-fact{font-size:16px;margin:12px 0;padding:12px 0;border-top:1px solid #e4eaf3}
 .course-assessment-fact>strong,.course-assessment-fact>.course-assessment-status{display:block}
 .course-assessment-fact p{margin:6px 0 10px}

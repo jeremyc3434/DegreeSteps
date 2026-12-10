@@ -134,7 +134,7 @@ body.home-public .home-goal-chapter { padding-block:56px 64px; }
 .rise-trust svg { flex:none; color:var(--tok-acc-text,#B84F00); }
 
 /* Hero example: navy pass card */
-body.home-public .home-route-example { background:var(--tok-navy,#13213d); color:#fff; border-radius:16px; padding:26px; box-shadow:0 24px 56px rgb(19 33 61 / 18%); }
+body.home-public .home-route-example { --journey-muted:var(--tok-slate,#c9d3e6); background:var(--tok-navy,#13213d); color:#fff; border-radius:16px; padding:26px; box-shadow:0 24px 56px rgb(19 33 61 / 18%); }
 body.home-public .home-route-example-heading h2 { color:#fff; }
 body.home-public .home-route-example-heading p { color:#e6ebf5; }
 body.home-public .home-route-example-heading>div>span { color:var(--tok-slate,#c9d3e6); }
