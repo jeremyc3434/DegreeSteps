@@ -463,3 +463,26 @@ Static map images used in the header-photo slot when a school landing has no `ca
 - License: CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/
 - Changes: Cropped to 4:3 and resized to 1200×900
 - Checked: 2026-12-09
+
+## jacksonville-college-map.webp, jacksonville-college-map-780.webp, jacksonville-college-map-480.webp
+- Subject: Jacksonville College, 105 B J Albritton Dr., Jacksonville, TX, zoom 14 (31.965895, -95.2809282; OSM/Photon)
+- Sizes: 960×720, 780×585, 480×360, WebP
+- Caption on page: “Jacksonville, TX · Jacksonville College campus; courses are also offered online”
+- Map data © OpenStreetMap contributors (ODbL)
+- Why a map: Wikimedia Commons has no current, usable Jacksonville College campus photo (only a logo and a 300px c. 1900 image).
+
+## polk-state-college-map.webp, polk-state-college-map-780.webp, polk-state-college-map-480.webp
+- Subject: Polk State College, 999 Avenue H NE, Winter Haven, FL, zoom 14 (28.0331349, -81.715241; OSM/Photon)
+- Sizes: 960×720, 780×585, 480×360, WebP
+- Caption on page: “Winter Haven, FL · Polk State College main campus; a second campus is in Lakeland”
+- Map data © OpenStreetMap contributors (ODbL)
+- Why a map: Wikimedia Commons has no usable Polk State College campus photo (only a roadside sign).
+
+## university-of-north-carolina-at-pembroke.webp
+- Subject: A pond on the UNC Pembroke campus reflecting the Lowry Bell Tower and surrounding trees under a blue sky.
+- Source: https://commons.wikimedia.org/wiki/File:UNCP_Lowry_Bell_Tower_from_the_Water_Feature.jpg
+- Original: https://upload.wikimedia.org/wikipedia/commons/6/61/UNCP_Lowry_Bell_Tower_from_the_Water_Feature.jpg
+- Author: Christopher Ziemnowicz (CZmarlin)
+- License: CC BY 3.0, https://creativecommons.org/licenses/by/3.0/
+- Changes: Cropped to 4:3 and resized to 1200×900
+- Checked: 2026-12-09
