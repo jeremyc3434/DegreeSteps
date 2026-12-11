@@ -2,11 +2,20 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
-import { readFileSync } from 'node:fs';
+import {mkdtempSync,readFileSync,rmSync,writeFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {pathToFileURL} from 'node:url';
 import { createHash } from 'node:crypto';
 import { gunzipSync } from 'node:zlib';
 const source=readFileSync(new URL('./outputs/site/dist/server/index.js',import.meta.url),'utf8');
-const worker=(await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'))).default;
+// Load the built Worker from a temporary .mjs file, not a base64 data: URL: every stack frame repeats the module URL,
+// so an ~80 MB data: URL pushes error stacks past V8's maximum string length.
+const workerDir=mkdtempSync(join(tmpdir(),'worker-sites-'));
+const workerModule=join(workerDir,'index.mjs');
+writeFileSync(workerModule,source);
+process.on('exit',()=>rmSync(workerDir,{recursive:true,force:true}));
+const worker=(await import(pathToFileURL(workerModule).href)).default;
 const origin='https://degreepath.example', id='11111111-1111-4111-8111-111111111111';
 const journal=JSON.parse(readFileSync(new URL('./drizzle/meta/_journal.json',import.meta.url),'utf8'));
 const publicProgram=JSON.parse(readFileSync(new URL('./dist/data/program-catalog.json',import.meta.url),'utf8')).programs.find(program=>program.school==='Liberty University'&&program.title==='Master of Arts in History (M.A.)');

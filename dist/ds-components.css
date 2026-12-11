@@ -127,3 +127,35 @@ button.ds-chip:focus-visible, a.ds-chip:focus-visible { outline:none; box-shadow
   .ds-header--public.ds-header--enhanced.ds-header--open .ds-header-actions { display:flex; }
   .ds-header--public.ds-header--enhanced.ds-header--open .ds-header-actions .ds-btn { flex:1; }
 }
+
+/* First-paint header. The scripted layout (one row on wide screens, a Menu button on narrow ones) is applied from CSS, so the
+   header is already its final height before site-header.js runs and nothing shifts when it does. Where scripting is off the
+   media query does not match and the links stay inline, which is the no-JavaScript fallback. Before the script runs the More
+   menu opens on hover or focus; once it runs, the script owns the state (click, Escape, outside click). */
+@media (scripting:enabled) {
+  @media (min-width:1101px) {
+    .ds-header .ds-header-toggle { display:none; }
+    .ds-header .ds-header-more-toggle[hidden] { display:inline-flex; }
+    .ds-header:not(.ds-header--enhanced) .ds-header-more:is(:hover,:focus-within) .ds-header-more-menu { display:flex; }
+    .ds-header .ds-header-more { display:block; position:relative; }
+    .ds-header .ds-header-more-menu { display:none; position:absolute; top:calc(100% + 6px); left:0; z-index:50; min-width:200px; flex-direction:column; padding:var(--tok-space-2); background:var(--tok-surface); border:1px solid var(--tok-border-soft); border-radius:var(--tok-radius-lg); box-shadow:var(--tok-shadow-panel); }
+    .ds-header .ds-header-more--open .ds-header-more-menu { display:flex; }
+    .ds-header .ds-header-more-menu .ds-header-link { justify-content:flex-start; padding:0 var(--tok-space-3); }
+    .ds-header .ds-header-more-menu .ds-header-link[aria-current="page"] { box-shadow:inset 3px 0 0 var(--tok-cobalt); border-radius:0; }
+  }
+  @media (max-width:1100px) {
+    .ds-header .ds-header-toggle[hidden] { display:inline-flex; }
+    .ds-header .ds-header-brand { margin-right:auto; }
+    .ds-header .ds-header-nav { display:none; order:10; flex-basis:100%; flex-direction:column; align-items:stretch; gap:0; padding:var(--tok-space-2) 0 var(--tok-space-3); border-top:1px solid var(--tok-border-soft); }
+    .ds-header.ds-header--open .ds-header-nav { display:flex; }
+    .ds-header .ds-header-link { justify-content:flex-start; min-height:48px; padding:0 var(--tok-space-2); font-size:16px; }
+    .ds-header .ds-header-link[aria-current="page"] { box-shadow:inset 3px 0 0 var(--tok-cobalt); padding-left:var(--tok-space-3); }
+    .ds-header .ds-header-actions { order:5; }
+    .ds-header .ds-header-more-toggle { display:none; }
+  }
+  @media (max-width:600px) {
+    .ds-header--public .ds-header-actions { display:none; order:11; flex-basis:100%; padding-bottom:var(--tok-space-3); }
+    .ds-header--public.ds-header--open .ds-header-actions { display:flex; }
+    .ds-header--public.ds-header--open .ds-header-actions .ds-btn { flex:1; }
+  }
+}

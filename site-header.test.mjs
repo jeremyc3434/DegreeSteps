@@ -176,3 +176,17 @@ test('public research navigation is explicit while workspace and default navigat
  assert.deepEqual(destinations(Header.html({surface:'app',publicResearch:true})),FIVE);
  assert.deepEqual(destinations(Header.html({surface:'public'})),FIVE);
 });
+
+test('the header is in its final layout before site-header.js runs (no desktop layout shift)',()=>{
+ const css=read('dist/ds-components.css'), core=read('dist/ds-core.css');
+ for(const text of [css,core]){
+  const block=text.slice(text.indexOf('@media (scripting:enabled)'));
+  assert(block.length>200,'a scripting:enabled block exists');
+  assert.match(block,/@media \(min-width:1101px\)\s*\{[^]*\.ds-header \.ds-header-toggle\s*\{\s*display:none/);
+  assert.match(block,/\.ds-header \.ds-header-more-toggle\[hidden\]\s*\{\s*display:inline-flex/);
+  assert.match(block,/\.ds-header \.ds-header-more-menu\s*\{\s*display:none;\s*position:absolute/);
+  assert.match(block,/@media \(max-width:1100px\)\s*\{[^]*\.ds-header \.ds-header-toggle\[hidden\]\s*\{\s*display:inline-flex/);
+  assert.match(block,/\.ds-header\.ds-header--open \.ds-header-nav\s*\{\s*display:flex/);
+ }
+ assert.doesNotMatch(read('dist/index.html'),/<script>[^<]*ds-header--enhanced/,'no inline script is needed');
+});
