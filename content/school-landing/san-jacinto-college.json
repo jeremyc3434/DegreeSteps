@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "school": "San Jacinto College",
+  "shortName": "San Jac",
+  "slug": "san-jacinto-college",
+  "officialUrl": "https://www.sanjac.edu/",
+  "seoTitle": "San Jacinto College: $83 per credit, 25% residency",
+  "description": "San Jacinto College: $83 per credit for in-district Texas residents in 2026–27 with no added fees, and 25% of award requirements earned in residence.",
+  "verdict": "A public community college in the Houston area with campuses in Pasadena, Houston and nearby cities. In-district Texas residents pay $83 per credit hour with no separate student fees, and 25% of an award’s requirements must be completed at San Jacinto. SACSCOC monitoring was recorded in December 2025 with a compliance finding.",
+  "primaryAction": {
+    "label": "Build my plan at this school",
+    "href": "/portal.html?school=San%20Jacinto%20College"
+  },
+  "actionNote": "Free to use. San Jacinto decides how your credit applies.",
+  "checkedOn": "2026-12-10",
+  "cityMap": {
+    "src": "/images/schools/san-jacinto-college-map.webp",
+    "srcset": "/images/schools/san-jacinto-college-map-480.webp 480w, /images/schools/san-jacinto-college-map-780.webp 780w, /images/schools/san-jacinto-college-map.webp 960w",
+    "sizes": "(max-width: 680px) calc(100vw - 40px), (max-width: 1280px) 38vw, 480px",
+    "width": 960,
+    "height": 720,
+    "alt": "Map of Pasadena, Texas, with an orange pin labeled San Jacinto College Central Campus on Spencer Highway.",
+    "caption": "Pasadena, TX · San Jacinto College Central Campus; the college also has North and South campuses",
+    "lat": 29.6570824,
+    "lon": -95.1132236,
+    "zoom": 14,
+    "address": "San Jacinto College Central Campus, 8060 Spencer Hwy., Pasadena, TX"
+  },
+  "sources": [
+    {
+      "id": "usdoe-dapip",
+      "title": "U.S. Department of Education DAPIP: institutional accreditation records",
+      "url": "https://ope.ed.gov/dapip/#/download-data-files",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "sj-tuition",
+      "title": "San Jacinto College Catalog 2026–2027: tuition and charges",
+      "url": "https://publications.sanjac.edu/general-information/paying-college/tuition-fees/",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "sj-cost",
+      "title": "San Jacinto College: tuition and costs",
+      "url": "https://sanjac.edu/admissions/paying-for-college/tuition-costs/",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "sj-grad",
+      "title": "San Jacinto College Catalog 2026–2027: graduation requirements",
+      "url": "https://publications.sanjac.edu/general-information/graduation-requirements/",
+      "checkedOn": "2026-12-10"
+    }
+  ],
+  "facts": [
+    {
+      "label": "Accreditation",
+      "value": "SACSCOC",
+      "note": "Southern Association of Colleges and Schools Commission on Colleges; reported active. DAPIP records a SACSCOC heightened-monitoring or focused-review action dated December 7, 2025, with the finding that the college is in compliance with all accreditation standards.",
+      "sourceIds": [
+        "usdoe-dapip"
+      ]
+    },
+    {
+      "label": "Tuition",
+      "value": "$83 per credit (in-district Texas resident)",
+      "note": "2026–27 catalog rate; out-of-district Texas residents pay $144 and non-Texas or international students $223 per credit. Student fees are included in the rate.",
+      "sourceIds": [
+        "sj-tuition",
+        "sj-cost"
+      ]
+    },
+    {
+      "label": "Transfer credit cap",
+      "value": "Up to 75% of award requirements (derived)",
+      "note": "Derived from the 25% residence requirement; transfer credit does not count as residence hours.",
+      "sourceIds": [
+        "sj-grad"
+      ]
+    },
+    {
+      "label": "Residency requirement",
+      "value": "25% of award requirements",
+      "note": "Residence hours are college-level courses taken at San Jacinto that apply to the award.",
+      "sourceIds": [
+        "sj-grad"
+      ]
+    }
+  ],
+  "pros": [
+    {
+      "text": "$83 per credit in-district with fees included.",
+      "sourceIds": [
+        "sj-cost"
+      ]
+    },
+    {
+      "text": "Only 25% of an award must be completed at San Jacinto.",
+      "sourceIds": [
+        "sj-grad"
+      ]
+    }
+  ],
+  "cons": [
+    {
+      "text": "Out-of-state students pay $223 per credit.",
+      "sourceIds": [
+        "sj-tuition"
+      ]
+    },
+    {
+      "text": "SACSCOC monitoring was recorded in December 2025 before a compliance finding.",
+      "sourceIds": [
+        "usdoe-dapip"
+      ]
+    }
+  ],
+  "bestFor": [
+    "Houston-area students seeking a low-cost associate degree with simple pricing."
+  ],
+  "notFor": [
+    "Students outside Texas comparing online per-credit prices."
+  ],
+  "faq": [
+    {
+      "question": "How much is San Jacinto College tuition?",
+      "answer": "San Jacinto’s 2026–27 catalog lists $83 per credit hour for in-district Texas residents, $144 out-of-district and $223 for non-Texas or international students, with student fees included."
+    },
+    {
+      "question": "How many credits must I take at San Jacinto College?",
+      "answer": "Students must complete 25% of an award’s requirements in residence at San Jacinto. That implies up to 75% could come from transfer or other credit, subject to review."
+    },
+    {
+      "question": "Is San Jacinto College accredited?",
+      "answer": "Yes. San Jacinto College is accredited by SACSCOC. DAPIP records a SACSCOC heightened-monitoring or focused-review action dated December 7, 2025, with the finding that the college is in compliance with all accreditation standards."
+    }
+  ],
+  "requestPlanHref": "/request-plan.html?school=San%20Jacinto%20College"
+}
