@@ -1,7 +1,10 @@
 /** Actual built Worker boundaries. Provider identities/storage are synthetic; no external requests or paid calls. */
 import nodeTest from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { createTrustedDatabase } from './scripts/d1-snapshot.mjs';
 
 const origin = 'https://learning.synthetic.invalid';
@@ -10,8 +13,14 @@ const testToken=seconds=>'eyJhbGciOiJzeW50aGV0aWMifQ.'+Buffer.from(JSON.stringif
 const access = testToken(3600);
 const cookie = '__Host-degreepath_access=' + access;
 const compiled = readFileSync(new URL('./outputs/site/dist/server/index.js', import.meta.url), 'utf8');
+// Load the built Sites Worker from a temporary .mjs file rather than a base64 data: URL. Each stack frame repeats the
+// module URL, so once the bundle passed ~80 MB a data: URL made error stacks exceed V8's maximum string length.
+const sitesDir = mkdtempSync(join(tmpdir(), 'learning-worker-sites-'));
+const sitesModule = join(sitesDir, 'index.mjs');
+writeFileSync(sitesModule, compiled);
+process.on('exit', () => rmSync(sitesDir, { recursive: true, force: true }));
 const workers = [
-  { kind: 'Sites', worker: (await import('data:text/javascript;base64,' + Buffer.from(compiled).toString('base64'))).default },
+  { kind: 'Sites', worker: (await import(pathToFileURL(sitesModule).href)).default },
   { kind: 'native Cloudflare', worker: (await import(new URL('./outputs/cloudflare/runtime/worker.mjs', import.meta.url))).default }
 ];
 

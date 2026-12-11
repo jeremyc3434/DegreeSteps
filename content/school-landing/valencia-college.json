@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "school": "Valencia College",
+  "shortName": "Valencia",
+  "slug": "valencia-college",
+  "officialUrl": "https://valenciacollege.edu/",
+  "seoTitle": "Valencia College: $103.06 per credit, 25% residency",
+  "description": "Valencia College: $103.06 per credit for Florida residents in associate courses and $112.19 in bachelor’s courses (2026–27), with 25% earned at Valencia.",
+  "verdict": "A public state college in Orlando, Florida, offering associate and bachelor’s degrees. The 2026–27 catalog lists $103.06 per credit for Florida residents in associate-level courses and $112.19 in bachelor-level courses, including fees. Students must complete at least 25% of required credits at Valencia.",
+  "primaryAction": {
+    "label": "Build my plan at this school",
+    "href": "/portal.html?school=Valencia%20College"
+  },
+  "actionNote": "Free to use. Valencia decides how your credit applies.",
+  "checkedOn": "2026-12-10",
+  "cityMap": {
+    "src": "/images/schools/valencia-college-map.webp",
+    "srcset": "/images/schools/valencia-college-map-480.webp 480w, /images/schools/valencia-college-map-780.webp 780w, /images/schools/valencia-college-map.webp 960w",
+    "sizes": "(max-width: 680px) calc(100vw - 40px), (max-width: 1280px) 38vw, 480px",
+    "width": 960,
+    "height": 720,
+    "alt": "Map of west Orlando, Florida, with an orange pin labeled Valencia College West Campus.",
+    "caption": "Orlando, FL · Valencia College West Campus; Valencia has several campuses in Orange and Osceola counties",
+    "lat": 28.5216,
+    "lon": -81.4636,
+    "zoom": 14,
+    "address": "Valencia College West Campus, 1800 S Kirkman Rd., Orlando, FL"
+  },
+  "sources": [
+    {
+      "id": "usdoe-dapip",
+      "title": "U.S. Department of Education DAPIP: institutional accreditation records",
+      "url": "https://ope.ed.gov/dapip/#/download-data-files",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "val-fees",
+      "title": "Valencia College Catalog 2026–27: financial information and fees",
+      "url": "https://catalog.valenciacollege.edu/financialinformationfees/",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "val-grad",
+      "title": "Valencia College Catalog: graduation requirements",
+      "url": "https://catalog.valenciacollege.edu/graduationrequirements/",
+      "checkedOn": "2026-12-10"
+    }
+  ],
+  "facts": [
+    {
+      "label": "Accreditation",
+      "value": "SACSCOC",
+      "note": "Southern Association of Colleges and Schools Commission on Colleges; reported active.",
+      "sourceIds": [
+        "usdoe-dapip"
+      ]
+    },
+    {
+      "label": "Tuition",
+      "value": "$103.06 per credit (Florida resident, associate level)",
+      "note": "Catalog 2026–27 total of tuition and required fees. Bachelor-level courses are $112.19 per credit for Florida residents; non-residents pay $390.96 (associate) or $427.59 (bachelor’s). The catalog notes fees are anticipated until approved by the Board of Trustees.",
+      "sourceIds": [
+        "val-fees"
+      ]
+    },
+    {
+      "label": "Transfer credit cap",
+      "value": "Up to 75% of required credits (derived)",
+      "note": "Derived from the requirement to complete at least 25% of required college-level credits at Valencia; how transfer credit applies depends on the program.",
+      "sourceIds": [
+        "val-grad"
+      ]
+    },
+    {
+      "label": "Residency requirement",
+      "value": "25% of required credits at Valencia",
+      "note": "Applies to the Associate in Arts, Specialized Associate in Arts Transfer, and bachelor’s degrees; it does not apply to Associate in Science degrees.",
+      "sourceIds": [
+        "val-grad"
+      ]
+    }
+  ],
+  "pros": [
+    {
+      "text": "Florida residents pay about $103 per credit at the associate level.",
+      "sourceIds": [
+        "val-fees"
+      ]
+    },
+    {
+      "text": "Only 25% of required credits must be earned at Valencia.",
+      "sourceIds": [
+        "val-grad"
+      ]
+    }
+  ],
+  "cons": [
+    {
+      "text": "Non-residents pay $390.96 or more per credit.",
+      "sourceIds": [
+        "val-fees"
+      ]
+    },
+    {
+      "text": "Fees are listed as anticipated until board approval.",
+      "sourceIds": [
+        "val-fees"
+      ]
+    }
+  ],
+  "bestFor": [
+    "Central Florida residents seeking a low-cost associate degree or a bachelor’s with prior credit."
+  ],
+  "notFor": [
+    "Out-of-state students comparing per-credit online prices."
+  ],
+  "faq": [
+    {
+      "question": "How much is Valencia College tuition?",
+      "answer": "Valencia’s 2026–27 catalog lists $103.06 per credit for Florida residents in associate-level courses and $112.19 in bachelor-level courses, including required fees. Non-residents pay $390.96 and $427.59."
+    },
+    {
+      "question": "How many credits must I take at Valencia College?",
+      "answer": "Students must complete at least 25% of required college-level credits at Valencia for the Associate in Arts and bachelor’s degrees. That implies up to 75% could come from other credit, subject to program review."
+    },
+    {
+      "question": "Is Valencia College accredited?",
+      "answer": "Yes. Valencia College is institutionally accredited by the Southern Association of Colleges and Schools Commission on Colleges (SACSCOC)."
+    }
+  ],
+  "requestPlanHref": "/request-plan.html?school=Valencia%20College"
+}
