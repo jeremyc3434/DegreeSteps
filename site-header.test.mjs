@@ -187,6 +187,9 @@ test('the header is in its final layout before site-header.js runs (no desktop l
   assert.match(block,/\.ds-header \.ds-header-more-menu\s*\{\s*display:none;\s*position:absolute/);
   assert.match(block,/@media \(max-width:1100px\)\s*\{[^]*\.ds-header \.ds-header-toggle\[hidden\]\s*\{\s*display:inline-flex/);
   assert.match(block,/\.ds-header\.ds-header--open \.ds-header-nav\s*\{\s*display:flex/);
+  // [hidden] is display:none!important in site.css and public-design.css, so the pre-script toggle rules must win over it.
+  assert.match(block,/\.ds-header \.ds-header-more-toggle\[hidden\]\s*\{\s*display:inline-flex!important/);
+  assert.match(block,/\.ds-header \.ds-header-toggle\[hidden\]\s*\{\s*display:inline-flex!important/);
  }
  assert.doesNotMatch(read('dist/index.html'),/<script>[^<]*ds-header--enhanced/,'no inline script is needed');
 });
