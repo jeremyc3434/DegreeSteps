@@ -1,12 +1,21 @@
 /** Model the edge's automatic encoding, which Node's Response does not perform. */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {mkdtempSync,readFileSync,rmSync,writeFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {pathToFileURL} from 'node:url';
 import {createHash} from 'node:crypto';
 import {gzipSync,gunzipSync} from 'node:zlib';
 
 const source=readFileSync(new URL('./outputs/site/dist/server/index.js',import.meta.url),'utf8');
-const worker=(await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'))).default;
+// Load the built Worker from a temporary .mjs file, not a base64 data: URL: every stack frame repeats the module URL,
+// so an ~80 MB data: URL pushes error stacks past V8's maximum string length.
+const workerDir=mkdtempSync(join(tmpdir(),'asset-encoding-sites-'));
+const workerModule=join(workerDir,'index.mjs');
+writeFileSync(workerModule,source);
+process.on('exit',()=>rmSync(workerDir,{recursive:true,force:true}));
+const worker=(await import(pathToFileURL(workerModule).href)).default;
 const NativeResponse=globalThis.Response,origin='https://degreepath.test';
 const paths=['/data/pathways.json','/data/cost-comparisons.json','/data/school-insights.json','/data/curriculum-registry.json','/data/liberty.json','/data/tesu.json','/data/curricula/wgu.json','/data/curricula/liberty-online-expansion.json','/data/curricula/liberty-residential-expansion.json'];
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
