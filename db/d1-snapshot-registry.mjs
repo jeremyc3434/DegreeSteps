@@ -2481,6 +2481,96 @@ export const D1_SNAPSHOT_TABLES = Object.freeze([
     ]
   },
   {
+    "name": "plan_email_rate_limits",
+    "columns": [
+      {
+        "name": "day",
+        "type": "text"
+      },
+      {
+        "name": "key_hash",
+        "type": "text"
+      },
+      {
+        "name": "kind",
+        "type": "text"
+      },
+      {
+        "name": "count",
+        "type": "integer"
+      }
+    ]
+  },
+  {
+    "name": "plan_email_requests",
+    "columns": [
+      {
+        "name": "id",
+        "type": "text"
+      },
+      {
+        "name": "email",
+        "type": "text"
+      },
+      {
+        "name": "source_path",
+        "type": "text"
+      },
+      {
+        "name": "plan_id",
+        "type": "text"
+      },
+      {
+        "name": "plan_title",
+        "type": "text"
+      },
+      {
+        "name": "plan_snapshot_json",
+        "type": "text"
+      },
+      {
+        "name": "reopen_token_hash",
+        "type": "text"
+      },
+      {
+        "name": "unsubscribe_token_hash",
+        "type": "text"
+      },
+      {
+        "name": "consent_version",
+        "type": "text"
+      },
+      {
+        "name": "consent_text",
+        "type": "text"
+      },
+      {
+        "name": "updates_opt_in",
+        "type": "integer"
+      },
+      {
+        "name": "send_status",
+        "type": "text"
+      },
+      {
+        "name": "send_error",
+        "type": "text"
+      },
+      {
+        "name": "created_at",
+        "type": "integer"
+      },
+      {
+        "name": "unsubscribed_at",
+        "type": "integer"
+      },
+      {
+        "name": "expires_at",
+        "type": "integer"
+      }
+    ]
+  },
+  {
     "name": "plan_review_requests",
     "columns": [
       {
@@ -3476,6 +3566,36 @@ export const D1_SNAPSHOT_SCHEMA = Object.freeze([
   },
   {
     "type": "index",
+    "name": "plan_email_requests_created",
+    "tbl_name": "plan_email_requests",
+    "sql": "CREATE INDEX `plan_email_requests_created` ON `plan_email_requests` (`created_at`)"
+  },
+  {
+    "type": "index",
+    "name": "plan_email_requests_email",
+    "tbl_name": "plan_email_requests",
+    "sql": "CREATE INDEX `plan_email_requests_email` ON `plan_email_requests` (`email`)"
+  },
+  {
+    "type": "index",
+    "name": "plan_email_requests_expires",
+    "tbl_name": "plan_email_requests",
+    "sql": "CREATE INDEX `plan_email_requests_expires` ON `plan_email_requests` (`expires_at`)"
+  },
+  {
+    "type": "index",
+    "name": "plan_email_requests_reopen",
+    "tbl_name": "plan_email_requests",
+    "sql": "CREATE INDEX `plan_email_requests_reopen` ON `plan_email_requests` (`reopen_token_hash`)"
+  },
+  {
+    "type": "index",
+    "name": "plan_email_requests_unsubscribe",
+    "tbl_name": "plan_email_requests",
+    "sql": "CREATE INDEX `plan_email_requests_unsubscribe` ON `plan_email_requests` (`unsubscribe_token_hash`)"
+  },
+  {
+    "type": "index",
     "name": "plan_review_requests_created",
     "tbl_name": "plan_review_requests",
     "sql": "CREATE INDEX `plan_review_requests_created` ON `plan_review_requests` (`created_at`)"
@@ -3838,6 +3958,18 @@ export const D1_SNAPSHOT_SCHEMA = Object.freeze([
     "type": "index",
     "name": "sqlite_autoindex_plan_alert_tokens_1",
     "tbl_name": "plan_alert_tokens",
+    "sql": null
+  },
+  {
+    "type": "index",
+    "name": "sqlite_autoindex_plan_email_rate_limits_1",
+    "tbl_name": "plan_email_rate_limits",
+    "sql": null
+  },
+  {
+    "type": "index",
+    "name": "sqlite_autoindex_plan_email_requests_1",
+    "tbl_name": "plan_email_requests",
     "sql": null
   },
   {
@@ -4222,7 +4354,7 @@ export const D1_SNAPSHOT_SCHEMA = Object.freeze([
     "type": "table",
     "name": "growth_daily_counts",
     "tbl_name": "growth_daily_counts",
-    "sql": "CREATE TABLE \"growth_daily_counts\" (\n\t`day` text NOT NULL,\n\t`event` text NOT NULL,\n\t`context` text NOT NULL,\n\t`plan_id` text DEFAULT '' NOT NULL,\n\t`detail` text DEFAULT '' NOT NULL,\n\t`count` integer DEFAULT 1 NOT NULL,\n\tPRIMARY KEY(`day`, `event`, `context`, `plan_id`, `detail`),\n\tCONSTRAINT \"growth_day_format\" CHECK(length(\"growth_daily_counts\".\"day\")=10 AND \"growth_daily_counts\".\"day\" GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'),\n\tCONSTRAINT \"growth_event_enum\" CHECK(\"growth_daily_counts\".\"event\" IN ('landing_view','plan_previewed','course_saved','plan_started','account_plan_saved','first_task_completed','finder_used','guided_started','guided_quiz_started','guided_results','plan_built','credits_worth_used','transfer_page_view','provider_click','school_email','share_link_copied','school_inquiry','plan_review_request','alert_subscribed','alert_unsubscribed')),\n\tCONSTRAINT \"growth_context_enum\" CHECK(\"growth_daily_counts\".\"context\" IN ('home','article','provider','school','degree-plan','workspace','transfer','email','homeschool')),\n\tCONSTRAINT \"growth_homeschool_scope\" CHECK(\"growth_daily_counts\".\"context\"<>'homeschool' OR (\"growth_daily_counts\".\"event\" IN ('landing_view','finder_used','plan_started','plan_built','course_saved') AND \"growth_daily_counts\".\"plan_id\"='' AND \"growth_daily_counts\".\"detail\"='')),\n\tCONSTRAINT \"growth_plan_scope\" CHECK(\"growth_daily_counts\".\"plan_id\"='' OR (length(\"growth_daily_counts\".\"plan_id\") BETWEEN 1 AND 128 AND \"growth_daily_counts\".\"plan_id\" NOT GLOB '*[^a-z0-9-]*')),\n\tCONSTRAINT \"growth_detail_enum\" CHECK(\"growth_daily_counts\".\"detail\" IN ('','Sophia','Study.com','StraighterLine','Saylor','CLEP','DSST','Christian Leaders Institute','other','open','copy','submitted','settings','link','one-click')),\n\tCONSTRAINT \"growth_count_bounds\" CHECK(\"growth_daily_counts\".\"count\" BETWEEN 1 AND 1000000)\n)"
+    "sql": "CREATE TABLE \"growth_daily_counts\" (\n\t`day` text NOT NULL,\n\t`event` text NOT NULL,\n\t`context` text NOT NULL,\n\t`plan_id` text DEFAULT '' NOT NULL,\n\t`detail` text DEFAULT '' NOT NULL,\n\t`count` integer DEFAULT 1 NOT NULL,\n\tPRIMARY KEY(`day`, `event`, `context`, `plan_id`, `detail`),\n\tCONSTRAINT \"growth_day_format\" CHECK(length(\"growth_daily_counts\".\"day\")=10 AND \"growth_daily_counts\".\"day\" GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'),\n\tCONSTRAINT \"growth_event_enum\" CHECK(\"growth_daily_counts\".\"event\" IN ('landing_view','plan_previewed','course_saved','plan_started','account_plan_saved','first_task_completed','finder_used','guided_started','guided_quiz_started','guided_results','plan_built','credits_worth_used','transfer_page_view','provider_click','school_email','share_link_copied','school_inquiry','plan_review_request','alert_subscribed','alert_unsubscribed','plan_email_requested','plan_email_unsubscribed')),\n\tCONSTRAINT \"growth_context_enum\" CHECK(\"growth_daily_counts\".\"context\" IN ('home','article','provider','school','degree-plan','workspace','transfer','email','homeschool')),\n\tCONSTRAINT \"growth_homeschool_scope\" CHECK(\"growth_daily_counts\".\"context\"<>'homeschool' OR (\"growth_daily_counts\".\"event\" IN ('landing_view','finder_used','plan_started','plan_built','course_saved') AND \"growth_daily_counts\".\"plan_id\"='' AND \"growth_daily_counts\".\"detail\"='')),\n\tCONSTRAINT \"growth_plan_scope\" CHECK(\"growth_daily_counts\".\"plan_id\"='' OR (length(\"growth_daily_counts\".\"plan_id\") BETWEEN 1 AND 128 AND \"growth_daily_counts\".\"plan_id\" NOT GLOB '*[^a-z0-9-]*')),\n\tCONSTRAINT \"growth_detail_enum\" CHECK(\"growth_daily_counts\".\"detail\" IN ('','Sophia','Study.com','StraighterLine','Saylor','CLEP','DSST','Christian Leaders Institute','other','open','copy','submitted','settings','link','one-click','sent','saved')),\n\tCONSTRAINT \"growth_count_bounds\" CHECK(\"growth_daily_counts\".\"count\" BETWEEN 1 AND 1000000)\n)"
   },
   {
     "type": "table",
@@ -4343,6 +4475,18 @@ export const D1_SNAPSHOT_SCHEMA = Object.freeze([
     "name": "plan_alert_tokens",
     "tbl_name": "plan_alert_tokens",
     "sql": "CREATE TABLE `plan_alert_tokens` (\n\t`token_hash` text PRIMARY KEY NOT NULL,\n\t`subscription_id` text NOT NULL,\n\t`created_at` integer NOT NULL,\n\tFOREIGN KEY (`subscription_id`) REFERENCES `plan_alert_subscriptions`(`id`) ON UPDATE no action ON DELETE cascade,\n\tCONSTRAINT \"plan_alert_token_hash_format\" CHECK(length(\"plan_alert_tokens\".\"token_hash\")=64 AND \"plan_alert_tokens\".\"token_hash\" NOT GLOB '*[^0-9a-f]*')\n)"
+  },
+  {
+    "type": "table",
+    "name": "plan_email_rate_limits",
+    "tbl_name": "plan_email_rate_limits",
+    "sql": "CREATE TABLE `plan_email_rate_limits` (\n\t`day` text NOT NULL,\n\t`key_hash` text NOT NULL,\n\t`kind` text NOT NULL,\n\t`count` integer DEFAULT 1 NOT NULL,\n\tPRIMARY KEY(`day`, `key_hash`, `kind`),\n\tCONSTRAINT \"plan_email_rate_day_format\" CHECK(length(\"plan_email_rate_limits\".\"day\")=10 AND \"plan_email_rate_limits\".\"day\" GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'),\n\tCONSTRAINT \"plan_email_rate_hash_format\" CHECK(length(\"plan_email_rate_limits\".\"key_hash\")=64 AND \"plan_email_rate_limits\".\"key_hash\" NOT GLOB '*[^0-9a-f]*'),\n\tCONSTRAINT \"plan_email_rate_kind\" CHECK(\"plan_email_rate_limits\".\"kind\" IN ('ip','email')),\n\tCONSTRAINT \"plan_email_rate_count_bounds\" CHECK(\"plan_email_rate_limits\".\"count\" BETWEEN 0 AND 1000)\n)"
+  },
+  {
+    "type": "table",
+    "name": "plan_email_requests",
+    "tbl_name": "plan_email_requests",
+    "sql": "CREATE TABLE `plan_email_requests` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`email` text NOT NULL,\n\t`source_path` text NOT NULL,\n\t`plan_id` text DEFAULT '' NOT NULL,\n\t`plan_title` text DEFAULT '' NOT NULL,\n\t`plan_snapshot_json` text,\n\t`reopen_token_hash` text NOT NULL,\n\t`unsubscribe_token_hash` text NOT NULL,\n\t`consent_version` text NOT NULL,\n\t`consent_text` text NOT NULL,\n\t`updates_opt_in` integer DEFAULT 0 NOT NULL,\n\t`send_status` text NOT NULL,\n\t`send_error` text DEFAULT '' NOT NULL,\n\t`created_at` integer NOT NULL,\n\t`unsubscribed_at` integer,\n\t`expires_at` integer NOT NULL,\n\tCONSTRAINT \"plan_email_text_lengths\" CHECK(length(\"plan_email_requests\".\"email\") BETWEEN 3 AND 254 AND length(\"plan_email_requests\".\"source_path\") BETWEEN 1 AND 200 AND length(\"plan_email_requests\".\"plan_title\")<=200 AND length(\"plan_email_requests\".\"send_error\")<=60),\n\tCONSTRAINT \"plan_email_plan_format\" CHECK(\"plan_email_requests\".\"plan_id\"='' OR (length(\"plan_email_requests\".\"plan_id\") BETWEEN 1 AND 128 AND \"plan_email_requests\".\"plan_id\" NOT GLOB '*[^a-z0-9-]*')),\n\tCONSTRAINT \"plan_email_snapshot_size\" CHECK(\"plan_email_requests\".\"plan_snapshot_json\" IS NULL OR length(CAST(\"plan_email_requests\".\"plan_snapshot_json\" AS BLOB)) BETWEEN 2 AND 200000),\n\tCONSTRAINT \"plan_email_token_hashes\" CHECK(length(\"plan_email_requests\".\"reopen_token_hash\")=64 AND \"plan_email_requests\".\"reopen_token_hash\" NOT GLOB '*[^0-9a-f]*' AND length(\"plan_email_requests\".\"unsubscribe_token_hash\")=64 AND \"plan_email_requests\".\"unsubscribe_token_hash\" NOT GLOB '*[^0-9a-f]*'),\n\tCONSTRAINT \"plan_email_consent\" CHECK(length(\"plan_email_requests\".\"consent_version\") BETWEEN 1 AND 40 AND length(\"plan_email_requests\".\"consent_text\") BETWEEN 20 AND 600),\n\tCONSTRAINT \"plan_email_opt_in\" CHECK(\"plan_email_requests\".\"updates_opt_in\" IN (0,1)),\n\tCONSTRAINT \"plan_email_send_status\" CHECK(\"plan_email_requests\".\"send_status\" IN ('sent','not_configured','failed')),\n\tCONSTRAINT \"plan_email_times\" CHECK(\"plan_email_requests\".\"expires_at\">\"plan_email_requests\".\"created_at\" AND (\"plan_email_requests\".\"unsubscribed_at\" IS NULL OR \"plan_email_requests\".\"unsubscribed_at\">=\"plan_email_requests\".\"created_at\"))\n)"
   },
   {
     "type": "table",

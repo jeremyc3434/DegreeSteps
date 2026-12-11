@@ -1,0 +1,143 @@
+/** "Email me this plan": validation, honeypot, both daily limits, sent vs not configured, reopen, unsubscribe,
+ *  owner export and retention. Synthetic data only; the email provider is a local stub. */
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createTrustedDatabase} from '../scripts/d1-snapshot.mjs';
+import {handlePlanEmail,prunePlanEmail,isPlanEmailPath,planEmailInternals} from './plan-email.mjs';
+
+const origin='https://plans.synthetic.invalid',DAY=86400000,now=Date.UTC(2026,11,10,12);
+const migration=readFileSync(new URL('../drizzle/0029_plan_email_requests.sql',import.meta.url),'utf8');
+function fixture(t,{resend=true,user={id:'owner-1'},providerStatus=200}={}){
+ const sqlite=createTrustedDatabase();t.after(()=>sqlite.close());
+ for(const [id,role]of[['owner-1','owner'],['member-1','member']])sqlite.prepare('INSERT INTO community_users(id,alias,role,created_at,updated_at) VALUES(?,?,?,?,?)').run(id,'Synthetic '+role,role,1,1);
+ const DB={prepare(sql){const statement=sqlite.prepare(sql);return{bind(...values){return{first:async()=>statement.get(...values)||null,all:async()=>({results:statement.all(...values)}),run:async()=>({meta:{changes:Number(statement.run(...values).changes)}})};}};}};
+ const sent=[],growth=[];
+ const env={DB,LEADS_HASH_SALT:'synthetic-plan-email-salt-01',PORTAL_USER:user,
+  PLAN_EMAIL_DATA:async()=>({planTitle:id=>id==='synthetic-bs-business'?'Synthetic BS Business — Synthetic University':'',pageTitle:async path=>path==='/blog/synthetic-guide/'?'Synthetic guide title':''}),
+  PLAN_EMAIL_GROWTH:value=>{growth.push(value);},
+  ...(resend?{RESEND_API_KEY:'re_synthetic_not_a_key',EMAIL_POSTAL_ADDRESS:'1 Synthetic Way, Testville',EMAIL_FETCH:async(url,init)=>{sent.push({url,init,body:JSON.parse(init.body)});return new Response(JSON.stringify(providerStatus===200?{id:'email-'+sent.length}:{}),{status:providerStatus,headers:{'Content-Type':'application/json'}});}}:{})};
+ return{sqlite,env,sent,growth,rows:()=>sqlite.prepare('SELECT * FROM plan_email_requests ORDER BY created_at').all()};
+}
+const post=(body,{headers={},ip='203.0.113.7'}={})=>new Request(origin+'/api/plan-email',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json','X-Plan-Email-Request':'1','Sec-Fetch-Site':'same-origin','CF-Connecting-IP':ip,...headers},body:typeof body==='string'?body:JSON.stringify(body)});
+const call=(f,request,at=now)=>handlePlanEmail(request,f.env,{now:at});
+const base=(extra={})=>({email:'student@example.com',sourcePath:'/degree-plans/synthetic-bs-business/',planId:'synthetic-bs-business',consentVersion:planEmailInternals.CONSENT_VERSION,...extra});
+const draft={version:3,profile:{name:''},selectedPathwayId:'synthetic-bs-business',learning:[{id:'c1',title:'Synthetic course'},{id:'c2',title:'Second course'}]};
+
+test('migration 0029 creates the request and rate-limit tables and allows the new growth events',t=>{
+ assert.match(migration,/CREATE TABLE `plan_email_requests`/);assert.match(migration,/CREATE TABLE `plan_email_rate_limits`/);
+ assert.match(migration,/'plan_email_requested','plan_email_unsubscribed'/);assert.match(migration,/'one-click','sent','saved'/);
+ assert.match(migration,/INSERT INTO `__new_growth_daily_counts`.*SELECT/);assert.doesNotMatch(migration,/DROP TABLE `(?!growth_daily_counts)/);
+ const f=fixture(t),columns=f.sqlite.prepare("PRAGMA table_info('plan_email_requests')").all().map(c=>c.name);
+ assert.deepEqual(columns,['id','email','source_path','plan_id','plan_title','plan_snapshot_json','reopen_token_hash','unsubscribe_token_hash','consent_version','consent_text','updates_opt_in','send_status','send_error','created_at','unsubscribed_at','expires_at']);
+ assert.throws(()=>f.sqlite.prepare("INSERT INTO plan_email_requests(id,email,source_path,reopen_token_hash,unsubscribe_token_hash,consent_version,consent_text,send_status,created_at,expires_at) VALUES('x','a@b.co','/plan.html',?,?,'v','consent text long enough here','bogus',1,2)").run('a'.repeat(64),'b'.repeat(64)));
+ f.sqlite.prepare("INSERT INTO growth_daily_counts(day,event,context,plan_id,detail,count) VALUES('2026-12-10','plan_email_requested','degree-plan','','sent',1)").run();
+ assert(['/api/plan-email','/api/plan-email/reopen','/api/plan-email/unsubscribe','/api/admin/plan-email-requests'].every(isPlanEmailPath));assert(!isPlanEmailPath('/api/plan-emails'));
+});
+
+test('validation: same-origin header, JSON, email, source, consent version, plan and unexpected fields',async t=>{
+ const f=fixture(t);
+ assert.equal((await call(f,post(base(),{headers:{'X-Plan-Email-Request':''}}))).status,403);
+ assert.equal((await call(f,post(base(),{headers:{Origin:'https://evil.invalid'}}))).status,403);
+ assert.equal((await call(f,post(base(),{headers:{'Sec-Fetch-Site':'cross-site'}}))).status,403);
+ assert.equal((await call(f,post(base(),{headers:{'Content-Type':'text/plain'}}))).status,415);
+ assert.equal((await call(f,post('{bad'))).status,400);
+ for(const value of ['','nope','a@b',' ','x'.repeat(250)+'@example.com',42]){const r=await call(f,post(base({email:value})));assert.equal(r.status,400,String(value));assert.equal((await r.json()).code,'invalid_email');}
+ assert.equal((await (await call(f,post(base({sourcePath:'https://evil.invalid/'})))).json()).code,'invalid_source');
+ assert.equal((await (await call(f,post(base({sourcePath:'/blog/not-a-page/'})))).json()).code,'invalid_source');
+ assert.equal((await (await call(f,post(base({consentVersion:'old'})))).json()).code,'consent_outdated');
+ assert.equal((await (await call(f,post(base({planId:'unknown-plan'})))).json()).code,'invalid_plan');
+ assert.equal((await (await call(f,post(base({planId:undefined})))).json()).code,'invalid_plan');
+ assert.equal((await (await call(f,post(base({planId:'Bad Id'})))).json()).code,'invalid_plan');
+ assert.equal((await (await call(f,post(base({extra:1})))).json()).code,'invalid_request');
+ assert.equal((await (await call(f,post(base({updates:'yes'})))).json()).code,'invalid_request');
+ assert.equal((await call(f,new Request(origin+'/api/plan-email',{method:'GET'}))).status,405);
+ assert.equal(f.rows().length,0);assert.equal(f.sent.length,0);
+});
+
+test('honeypot answers like a success and stores and sends nothing',async t=>{
+ const f=fixture(t),r=await call(f,post(base({website:'http://spam.invalid'})));
+ assert.equal(r.status,200);assert.deepEqual(await r.json(),{ok:true,sent:true,reopenUrl:null,fallback:false});
+ assert.equal(f.rows().length,0);assert.equal(f.sent.length,0);assert.equal(f.sqlite.prepare('SELECT count(*) n FROM plan_email_rate_limits').get().n,0);
+});
+
+test('sends one email with the reopen link, one-click unsubscribe headers and the postal address, and stores only token hashes',async t=>{
+ const f=fixture(t),r=await call(f,post(base({updates:true})));
+ assert.equal(r.status,200);const data=await r.json();assert.equal(data.ok,true);assert.equal(data.sent,true);assert.equal(data.fallback,false);
+ assert.match(data.reopenUrl,/^https:\/\/plans\.synthetic\.invalid\/plan\.html\?reopen=[A-Za-z0-9_-]{43}$/);
+ assert.equal(f.sent.length,1);const mail=f.sent[0].body;
+ assert.deepEqual(mail.to,['student@example.com']);assert.match(mail.subject,/Synthetic BS Business/);
+ assert(mail.text.includes(data.reopenUrl));assert(mail.html.includes(data.reopenUrl));assert.match(mail.text,/1 Synthetic Way/);assert.match(mail.text,/account\.html\?mode=signup/);
+ assert.match(mail.headers['List-Unsubscribe'],/^<https:\/\/plans\.synthetic\.invalid\/api\/plan-email\/unsubscribe\?token=[A-Za-z0-9_-]{43}>$/);assert.equal(mail.headers['List-Unsubscribe-Post'],'List-Unsubscribe=One-Click');
+ assert.equal(f.sent[0].init.headers['Idempotency-Key'].startsWith('plan-email/'),true);
+ const [row]=f.rows();assert.equal(row.send_status,'sent');assert.equal(row.updates_opt_in,1);assert.equal(row.plan_id,'synthetic-bs-business');assert.equal(row.expires_at-row.created_at,365*DAY);
+ assert.match(row.consent_text,/occasional updates/);const token=data.reopenUrl.split('reopen=')[1];
+ assert(!JSON.stringify(row).includes(token));assert.match(row.reopen_token_hash,/^[0-9a-f]{64}$/);
+ assert.deepEqual(f.growth,[{event:'plan_email_requested',context:'degree-plan',planId:'synthetic-bs-business',detail:'sent'}]);
+});
+
+test('without an email provider the plan is still saved and a copyable link is returned',async t=>{
+ const f=fixture(t,{resend:false}),r=await call(f,post(base()));
+ assert.equal(r.status,200);const data=await r.json();assert.equal(data.sent,false);assert.equal(data.fallback,true);assert.match(data.reopenUrl,/reopen=/);
+ const [row]=f.rows();assert.equal(row.send_status,'not_configured');assert.equal(row.updates_opt_in,0);assert.equal(f.growth[0].detail,'saved');
+ const failing=fixture(t,{providerStatus:500}),failed=await (await call(failing,post(base()))).json();assert.equal(failed.sent,false);assert.equal(failing.rows()[0].send_status,'failed');assert.equal(failing.rows()[0].send_error,'provider_unavailable');
+ assert.equal(failing.sqlite.prepare('SELECT count FROM email_send_days').get().count,0,'a failed send gives back its daily slot');
+});
+
+test('daily limits: five per IP hash and three per normalized email hash; no raw IP or address in the limit table',async t=>{
+ const f=fixture(t,{resend:false});
+ for(let i=0;i<3;i++)assert.equal((await call(f,post(base({email:i%2?'Student@Example.com':'student@example.com'})))).status,200);
+ const limited=await call(f,post(base({email:'STUDENT@example.com'})));assert.equal(limited.status,429);assert.equal((await limited.json()).code,'daily_limit');
+ assert.equal((await call(f,post(base({email:'other@example.com'})))).status,200);
+ const g=fixture(t,{resend:false});
+ for(let i=0;i<5;i++)assert.equal((await call(g,post(base({email:'s'+i+'@example.com'})))).status,200);
+ assert.equal((await call(g,post(base({email:'s9@example.com'})))).status,429);
+ assert.equal((await call(g,post(base({email:'s9@example.com'}),{ip:'198.51.100.2'}))).status,200);
+ assert.equal((await call(g,post(base({email:'s8@example.com'})),now+DAY)).status,200,'limits reset the next day');
+ const dump=JSON.stringify(g.sqlite.prepare('SELECT * FROM plan_email_rate_limits').all());assert(!dump.includes('203.0.113.7'));assert(!dump.includes('example.com'));
+});
+
+test('workspace requests keep the exact draft, reject oversized drafts cleanly, and reopen restores it',async t=>{
+ const f=fixture(t,{resend:false});
+ const r=await (await call(f,post(base({sourcePath:'/plan.html',planId:'synthetic-bs-business',snapshot:draft})))).json();
+ assert.equal(r.sent,false);const token=r.reopenUrl.split('reopen=')[1];
+ const reopened=await call(f,new Request(origin+'/api/plan-email/reopen?token='+token));assert.equal(reopened.status,200);
+ assert.deepEqual(await reopened.json(),{planId:'synthetic-bs-business',title:'Synthetic BS Business — Synthetic University',sourcePath:'/plan.html',snapshot:draft});
+ const big=await call(f,post(base({sourcePath:'/plan.html',planId:undefined,snapshot:{...draft,profile:{note:'x'.repeat(planEmailInternals.MAX_SNAPSHOT)}}})));assert.equal(big.status,413);assert.equal((await big.json()).code,'too_large');
+ assert.equal((await call(f,post(base({sourcePath:'/plan.html',planId:undefined,snapshot:{version:2}})))).status,400);
+ assert.equal((await call(f,post(base({snapshot:draft})))).status,400,'public pages never send a draft');
+ for(const bad of ['short','a'.repeat(43).replace(/a$/,'!'),'b'.repeat(43)])assert.equal((await call(f,new Request(origin+'/api/plan-email/reopen?token='+encodeURIComponent(bad)))).status,bad.length===43&&/^[A-Za-z0-9_-]+$/.test(bad)?404:404);
+ assert.equal((await call(f,new Request(origin+'/api/plan-email/reopen?token='+token),now+366*DAY)).status,404,'expired links do not reopen');
+ const guide=await (await call(f,post(base({sourcePath:'/blog/synthetic-guide/',planId:undefined})))).json();const row=f.rows().at(-1);assert.equal(row.plan_title,'Synthetic guide title');assert.equal(row.plan_snapshot_json,null);assert(guide.reopenUrl);
+});
+
+test('unsubscribe: GET only confirms, POST and RFC 8058 one-click turn updates off for that address',async t=>{
+ const f=fixture(t);await call(f,post(base({updates:true})));await call(f,post(base({updates:true,email:'STUDENT@example.com'}),{ip:'198.51.100.9'}));
+ const link=f.sent[0].body.headers['List-Unsubscribe'].slice(1,-1),path=new URL(link).pathname+new URL(link).search;
+ const confirm=await call(f,new Request(origin+path));assert.equal(confirm.status,200);assert.match(await confirm.text(),/<form method="post"/);assert.equal(f.rows()[0].unsubscribed_at,null,'GET changes nothing');
+ const one=await call(f,new Request(origin+path,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'List-Unsubscribe=One-Click'}));assert.equal(one.status,200);assert.equal(await one.text(),'Unsubscribed');
+ for(const row of f.rows()){assert.equal(row.updates_opt_in,0);assert.equal(row.unsubscribed_at,now);}
+ assert.deepEqual(f.growth.at(-1),{event:'plan_email_unsubscribed',context:'email',planId:'',detail:'one-click'});
+ const again=await call(f,new Request(origin+path,{method:'POST'}));assert.equal(again.status,200);assert.match(await again.text(),/unsubscribed/);
+ assert.equal((await call(f,new Request(origin+'/api/plan-email/unsubscribe?token=nope'))).status,404);
+ assert.equal((await call(f,new Request(origin+'/api/plan-email/unsubscribe?token=x&y=1'))).status,400);
+});
+
+test('owner export: sign-in and owner role required; JSON and spreadsheet-safe CSV without tokens',async t=>{
+ const f=fixture(t,{resend:false});await call(f,post(base({email:'=cmd@example.com'})));
+ const list=(env)=>handlePlanEmail(new Request(origin+'/api/admin/plan-email-requests'+(env.csv?'?format=csv':'')),env.e,{now});
+ assert.equal((await list({e:{...f.env,PORTAL_USER:null}})).status,401);
+ assert.equal((await list({e:{...f.env,PORTAL_USER:{id:'member-1'}}})).status,403);
+ const ok=await list({e:f.env});assert.equal(ok.status,200);const data=await ok.json();assert.equal(data.items.length,1);assert.equal(data.items[0].email,'=cmd@example.com');assert.equal(data.items[0].send_status,'not_configured');
+ assert(!JSON.stringify(data).includes('token'));
+ const raw=new Uint8Array(await (await list({e:f.env,csv:true})).arrayBuffer());assert.deepEqual([...raw.slice(0,3)],[0xef,0xbb,0xbf]);const csv=new TextDecoder().decode(raw);assert.match(csv,/^Requested \(UTC\),Email/);assert.match(csv,/'=cmd@example.com/);assert(!/[0-9a-f]{64}/.test(csv));
+ assert.equal((await handlePlanEmail(new Request(origin+'/api/admin/plan-email-requests?format=xml'),f.env,{now})).status,400);
+});
+
+test('retention deletes expired requests and old rate-limit rows',async t=>{
+ const f=fixture(t,{resend:false});await call(f,post(base()));
+ await prunePlanEmail(f.env,now+364*DAY);assert.equal(f.rows().length,1);assert.equal(f.sqlite.prepare('SELECT count(*) n FROM plan_email_rate_limits').get().n,0);
+ await prunePlanEmail(f.env,now+365*DAY);assert.equal(f.rows().length,0);
+ assert.equal(await prunePlanEmail({}),false);
+ assert.equal((await handlePlanEmail(post(base()),{})).status,503);
+});

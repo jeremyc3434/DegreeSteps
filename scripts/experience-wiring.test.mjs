@@ -28,7 +28,8 @@ test('the complete working plan retains every source control while shared styles
  const before=await readFile(new URL('../dist/plan.html',import.meta.url),'utf8'),result=applyExperience(before,'plan.html');
  const required=['sheet-grid','sheet-task-panel','sheet-home','sheet-dialog','sheet-search'];
  for(const id of required.filter(id=>before.includes('id="'+id+'"')))assert(result.html.includes('id="'+id+'"'));
- assert.deepEqual(result.styles,['ds-core.css','workspace-design.css','plan-alerts.css','plan-save.css','provider-offers.css','plan-design.css','plan-starter-workspace.css','ds-overlays.css']);
+ assert.deepEqual(result.styles,['ds-core.css','workspace-design.css','plan-alerts.css','plan-save.css','plan-email.css','provider-offers.css','plan-design.css','plan-starter-workspace.css','ds-overlays.css']);
+ assert.equal((result.html.match(/<script src="\/plan-email\.js"><\/script>/g)||[]).length,1,'The plan email script runs once, before the planner, so reopen links leave before the draft is read');
  assert.equal(css(result.html).at(-1),'/ds-overlays.css');
  assert.equal(css(result.html).filter(path=>path==='/plan-design.css').length,1,'The canonical worksheet design loads once');
  assert.equal(css(result.html).filter(path=>path==='/provider-offers.css').length,1,'Optional offers load once before the canonical worksheet style.');

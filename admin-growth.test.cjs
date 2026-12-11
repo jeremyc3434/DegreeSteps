@@ -46,7 +46,7 @@ test('homeschool reporting uses fixed-context counts without percent or user att
 
 test('the panel is accessible tables, owner-only, and uses no chart library or third-party request',async()=>{
  const out=Growth.html(report);
- assert.equal((out.match(/<caption>/g)||[]).length,6);assert(out.includes('<th scope="col"'));assert(out.includes('<th scope="row">'));assert(!/<canvas|<svg|chart\.js|d3/i.test(out));
+ assert.equal((out.match(/<caption>/g)||[]).length,7);assert(out.includes('<th scope="col"'));assert(out.includes('<th scope="row">'));assert(!/<canvas|<svg|chart\.js|d3/i.test(out));
  assert.match(html,/<section id="admin-growth"[^>]*\bhidden\b/);assert.match(html,/<script src="admin-growth\.js" defer><\/script>/);
  assert(!/https?:\/\//.test(source.replace(/^\/\*[\s\S]*?\*\//,'')),'No external requests');
  // Owner access is decided by the server: 401/403 keeps the panel hidden, other failures explain themselves.

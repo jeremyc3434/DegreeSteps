@@ -148,6 +148,9 @@ const emailBundle='const {sendEmail,emailSettings,validEmailAddress}=(()=>{\n'+e
 const alertsApi=(await readFile(resolve(root,'server/plan-alerts.mjs'),'utf8')).replace(/^import \{ sendEmail, emailSettings, validEmailAddress \} from '\.\/email\.mjs';\n/m,'').replace(/^import \{faviconLinks\} from '\.\/site-icons\.mjs';\n/m,'').replace(/^export\s+(?=(?:async\s+)?function)/gm,'');
 assert(!/^import\s/m.test(alertsApi),'Bundle plan alert imports explicitly before building');
 const alertsBundle='const {handlePlanAlerts,runPlanAlerts,removePlanAlerts}=(()=>{\n'+alertsApi+'\nreturn {handlePlanAlerts,runPlanAlerts,removePlanAlerts};\n})();\n';
+const planEmailApi=(await readFile(resolve(root,'server/plan-email.mjs'),'utf8')).replace(/^import \{sendEmail,emailSettings,validEmailAddress\} from '\.\/email\.mjs';\n/m,'').replace(/^import \{faviconLinks\} from '\.\/site-icons\.mjs';\n/m,'').replace(/^export const planEmailInternals=.*\n/m,'').replace(/^export\s+(?=(?:async\s+)?function)/gm,'');
+assert(!/^import\s/m.test(planEmailApi)&&!/^export\s/m.test(planEmailApi),'Bundle plan email imports explicitly before building');
+const planEmailBundle='const {handlePlanEmail,prunePlanEmail,isPlanEmailPath}=(()=>{\n'+planEmailApi+'\nreturn {handlePlanEmail,prunePlanEmail,isPlanEmailPath};\n})();\n';
 const researchJobs=(await readFile(resolve(root,'server/research-jobs.mjs'),'utf8')).replace(/^export\s+(?=(?:async\s+)?function)/gm,'');
 const templateApi=(await readFile(resolve(root,'server/template-research.mjs'),'utf8')).replace(/^import .*;\n/gm,'').replace(/^export\s+(?=(?:async\s+)?function)/gm,'');
 assert(!/^import\s/m.test(collegeApi+templateApi),'Bundle college and template imports explicitly before building');
@@ -165,7 +168,7 @@ const schoolPageLinksApi=(await readFile(resolve(root,'scripts/school-page-links
 assert(!/^(?:import|export)\s/m.test(schoolPageLinksApi),'Bundle school page link imports explicitly before building');
 const schoolPageData=JSON.parse(await readFile(resolve(root,'dist/data/school-pages.json'),'utf8'));
 const schoolPagesBundle='const {schoolPageFor}=(()=>{'+schoolPageLinksApi+'\nreturn {schoolPageFor};})();\nconst schoolPageIndex='+JSON.stringify({keys:schoolPageData.keys})+';\n';
-const core=iconMetadata+'\n'+schoolPagesBundle+api+'\n'+postgresPortal+'\n'+portal+'\n'+transcriptImport+'\n'+auth+'\n'+catalogApi+'\n'+curriculumBundle+'\n'+collegeApi+'\n'+degreeIdentityApi+'\n'+researchReferencesApi+'\n'+creditSourceDiscoveryApi+'\n'+academicPlannerBundle+programCatalogBundle+academicApi+'\n'+aiConnectionsApiSource+'\n'+researchJobs+'\n'+templateApi+'\n'+publicCacheBundle+'\n'+coverageApi+'\n'+growthBundle+'\n'+coachBundle+'\n'+emailBundle+'\n'+alertsBundle+'\n'+leadsBundle;
+const core=iconMetadata+'\n'+schoolPagesBundle+api+'\n'+postgresPortal+'\n'+portal+'\n'+transcriptImport+'\n'+auth+'\n'+catalogApi+'\n'+curriculumBundle+'\n'+collegeApi+'\n'+degreeIdentityApi+'\n'+researchReferencesApi+'\n'+creditSourceDiscoveryApi+'\n'+academicPlannerBundle+programCatalogBundle+academicApi+'\n'+aiConnectionsApiSource+'\n'+researchJobs+'\n'+templateApi+'\n'+publicCacheBundle+'\n'+coverageApi+'\n'+growthBundle+'\n'+coachBundle+'\n'+emailBundle+'\n'+alertsBundle+planEmailBundle+'\n'+leadsBundle;
 // Keep business tooling out of the student entry module. The managed archive
 // remains self-contained; Cloudflare receives an actual lazy ES module.
 const businessBuild={entryPoints:[resolve(root,'server/owner-business.mjs')],bundle:true,platform:'browser',target:'es2022',write:false,legalComments:'none'};
