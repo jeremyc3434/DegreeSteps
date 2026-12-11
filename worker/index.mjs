@@ -20,6 +20,7 @@ import { handleGrowthMetrics, pruneGrowthMetrics, recordGrowthEvent } from '../s
 import { handlePlanAlerts, runPlanAlerts, removePlanAlerts } from '../server/plan-alerts.mjs';
 import { handleCoach, pruneCoach } from '../server/coach.mjs';
 import { handleLeads, pruneLeads, isLeadsPath } from '../server/leads.mjs';
+import { handlePlanEmail, prunePlanEmail, isPlanEmailPath } from '../server/plan-email.mjs';
 import { assets } from './assets.generated.mjs';
 import { loadOwnerModule } from './owner.generated.mjs';
 import { loadLearningModule } from './learning.generated.mjs';
@@ -385,6 +386,23 @@ async function leadsResponse(request,env,path){
   const headers=new Headers(response.headers);for(const cookie of identity.setCookies)headers.append('Set-Cookie',cookie);
   return new Response(response.body,{status:response.status,headers});
 }
+// "Email me this plan": titles come from public build data (plan index and page <h1>), never from the browser.
+async function planEmailData(){
+  const plans=await alertPlanData();
+  return{planTitle:id=>plans.titleFor(id),pageTitle:async path=>{const asset=assets[path+'index.html'];if(!asset)return '';const html=await decodeStaticAsset(asset),match=html.match(/<h1[^>]*>([^<]{1,200})<\/h1>/);return match?match[1].replace(/&amp;/g,'&').replace(/&#39;/g,"'").replace(/&quot;/g,'"').replace(/&lt;/g,'<').replace(/&gt;/g,'>'):'';}};
+}
+async function planEmailResponse(request,env,path){
+  const emailEnv={...env,PLAN_EMAIL_DATA:planEmailData,PLAN_EMAIL_GROWTH:value=>recordGrowthEvent(env,value)};
+  if(!path.startsWith('/api/admin/'))return handlePlanEmail(request,emailEnv);
+  const identity=await resolvePortalIdentity(request,env);
+  if(identity.unavailable)return Response.json({error:'Sign-in is temporarily unavailable. Please try again.',code:'auth_unavailable'},{status:503,headers:{'Cache-Control':'private, no-store','Vary':'Cookie','X-Content-Type-Options':'nosniff','Retry-After':'15'}});
+  const privateEnv={...emailEnv,PORTAL_USER:identity.user};
+  const business=await loadOwnerModule(),denied=await business.authorizeConsoleOwner(request,privateEnv);
+  const response=denied||await handlePlanEmail(request,privateEnv);
+  if(!identity.setCookies?.length)return response;
+  const headers=new Headers(response.headers);for(const cookie of identity.setCookies)headers.append('Set-Cookie',cookie);
+  return new Response(response.body,{status:response.status,headers});
+}
 // These callbacks read immutable public reports or configuration state. No
 // account records, credentials or private student plans enter the asset cache.
 async function ownerPublicReport(kind,env){
@@ -465,7 +483,7 @@ export default {
     }
     return processResearchJobs(batch,await researchEnvironment(env),ctx);
   },
-  async scheduled(controller,env,ctx){if(migrationReadOnly(env))return;ctx?.waitUntil?.(pruneGrowthMetrics(env).catch(()=>{}));const minute=new Date(controller?.scheduledTime||Date.now()).getUTCMinutes();if(minute<2){ctx?.waitUntil?.(pruneCoach(env).catch(()=>{}));ctx?.waitUntil?.(pruneLeads(env).catch(()=>{}));}if(env?.EMAIL_ALERTS_ENABLED==='1'&&minute>=30&&minute<32){initializePublicAssets(env);ctx?.waitUntil?.(runPlanAlerts(alertEnvironment(env)).catch(()=>{}));}return dispatchResearchOutbox(await researchEnvironment(env),{limit:10});},
+  async scheduled(controller,env,ctx){if(migrationReadOnly(env))return;ctx?.waitUntil?.(pruneGrowthMetrics(env).catch(()=>{}));const minute=new Date(controller?.scheduledTime||Date.now()).getUTCMinutes();if(minute<2){ctx?.waitUntil?.(pruneCoach(env).catch(()=>{}));ctx?.waitUntil?.(pruneLeads(env).catch(()=>{}));ctx?.waitUntil?.(prunePlanEmail(env).catch(()=>{}));}if(env?.EMAIL_ALERTS_ENABLED==='1'&&minute>=30&&minute<32){initializePublicAssets(env);ctx?.waitUntil?.(runPlanAlerts(alertEnvironment(env)).catch(()=>{}));}return dispatchResearchOutbox(await researchEnvironment(env),{limit:10});},
   async fetch(request, env, ctx) {
     const target = new URL(request.url);
     if(target.hostname==='www.degreesteps.com'||target.hostname==='degreesteps.com'&&target.protocol!=='https:'){
@@ -488,6 +506,11 @@ export default {
       if(migrationReadOnly(env))return migrationReadOnlyResponse(request);
       initializePublicAssets(env);
       return leadsResponse(request,env,target.pathname);
+    }
+    if(isPlanEmailPath(target.pathname)){
+      if(migrationReadOnly(env))return migrationReadOnlyResponse(request);
+      initializePublicAssets(env);
+      return planEmailResponse(request,env,target.pathname);
     }
     if(target.pathname==='/api/alerts'||target.pathname.startsWith('/api/alerts/')){
       if(env?.EMAIL_ALERTS_ENABLED!=='1')return handlePlanAlerts(request,{});
@@ -587,7 +610,7 @@ export default {
     // The Plan review offer page exists only while PLAN_REVIEW_ENABLED is 1.
     const asset=path.startsWith('/plan-review/')&&env?.PLAN_REVIEW_ENABLED!=='1'?null:assets[path];
     if(!asset)return new Response('<!doctype html><html lang="en"><head>'+faviconLinks+'<meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found — DegreeSteps</title><link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/brand.css"></head><body><main class="site-container" style="padding:80px 24px"><h1>Let’s find your next step.</h1><p>This page could not be found.</p><p><a href="/">DegreeSteps home</a> · <a href="/resources/">Student resources</a> · <a href="/portal.html">Build my plan</a></p></main></body></html>',{status:404,headers:{'Content-Type':'text/html; charset=utf-8','X-Robots-Tag':'noindex','Cache-Control':'no-store'}});
-    const privatePage=['/learn.html','/week.html','/assignment.html','/owner.html','/help.html','/portal.html','/plan.html','/account.html','/saved.html','/guided.html','/audit.html','/degree-audit.html','/compare-plans.html','/courses.html','/import-courses.html','/template-import.html','/request-plan.html','/admin.html','/coverage.html','/growth.html','/campuses.html','/ui-demo.html','/start.html'].includes(path);
+    const privatePage=['/reopen-plan.html','/learn.html','/week.html','/assignment.html','/owner.html','/help.html','/portal.html','/plan.html','/account.html','/saved.html','/guided.html','/audit.html','/degree-audit.html','/compare-plans.html','/courses.html','/import-courses.html','/template-import.html','/request-plan.html','/admin.html','/coverage.html','/growth.html','/campuses.html','/ui-demo.html','/start.html'].includes(path);
     // Legacy school views stay available, but point search engines at the college's school page when it has one.
     const schoolPage=path==='/school.html'?schoolPageFor(schoolPageIndex,target.searchParams.get('school')):null;
     const schoolCanonical=schoolPage?'<https://degreesteps.com'+schoolPage+'>; rel="canonical"':'';

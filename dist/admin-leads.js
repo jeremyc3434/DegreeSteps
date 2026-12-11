@@ -7,7 +7,8 @@
   const SHOWN=50;
   const LISTS=Object.freeze([
     {key:'inquiries',path:'/api/admin/school-inquiries',title:'School contact requests',empty:'No school contact requests yet.',columns:['created_at','school','plan_title','first_name','email','phone','location','start_timing','prior_credit']},
-    {key:'reviews',path:'/api/admin/plan-review-requests',title:'Plan review requests',empty:'No Plan review requests yet.',columns:['created_at','name','email','plan_title','note','offer_price','offer_status']}
+    {key:'reviews',path:'/api/admin/plan-review-requests',title:'Plan review requests',empty:'No Plan review requests yet.',columns:['created_at','name','email','plan_title','note','offer_price','offer_status']},
+    {key:'plan-emails',path:'/api/admin/plan-email-requests',title:'Email me this plan',empty:'No plan email requests yet.',columns:['created_at','email','plan_title','source_path','updates_opt_in','unsubscribed_at','send_status']}
   ]);
   /** A readable table of the newest rows, with a CSV link for the full list (up to the API's limit). */
   function html(list,data){

@@ -6,6 +6,8 @@
   else {root.DegreePlanSave = Object.freeze({open:api.open,init:api.init,clearPending:api.clearPending}); api.init();}
 }(typeof globalThis !== 'undefined' ? globalThis : this, function (root) {
   'use strict';
+  // "Email me this plan" (workspace only): sends this device's exact draft; see /plan-email.js.
+  const emailOption=()=>root.DegreePlanEmail&&root.location?.pathname==='/plan.html'?'<div class="plan-save-or"><span>or email this plan to me</span></div><div class="plan-save-email">'+root.DegreePlanEmail.markup({source:'/plan.html',open:true})+'</div>':'';
   const KEY = 'degreesteps-plan-save-intent-v1', TTL = 60 * 60 * 1000;
   // Every page that changes the one device draft (plan + My courses) offers the same account save.
   const pages = new Set(['/plan.html','/portal.html','/courses.html','/compare-plans.html','/credits-worth.html','/degree-audit.html']);
@@ -96,7 +98,7 @@
     if (model.loading) body = '<p role="status">Opening your plan…</p>' + cancel;
     else if (model.success) body = '<p class="plan-save-success" role="status">Saved to your account.</p><p>'+esc(model.review.title)+'</p>'+(model.linkWarning?'<p>This browser could not link this saved plan. You can open it from My account.</p>':'')+'<div class="plan-save-actions"><button type="button" class="plan-save-primary" data-plan-save-cancel>Continue with my plan</button><a href="account.html">My saved plans</a></div>';
     else if (!model.review || model.uncertain) body = '<p class="plan-save-error" role="alert">'+esc(model.error || 'Your private save options could not load.')+'</p><div class="plan-save-actions">'+(model.uncertain?'<a href="account.html">Check my saved plans</a>':'')+'<button type="button" class="plan-save-primary" data-plan-save-retry>'+(model.uncertain?'Reload save options':'Try again')+'</button>'+cancel+'</div>';
-    else if (!model.review.user) body = '<p>Free. Pick up on any device.</p><div class="plan-save-target"><strong>'+esc(model.review.title)+'</strong>'+(model.review.draft.profile.school?'<span>'+esc(model.review.draft.profile.school)+'</span>':'')+'</div><p class="plan-save-note">Your plan, courses and notes save privately to your account.</p><div class="plan-save-actions"><button type="button" class="plan-save-primary" data-plan-save-signup>Create free account</button><button type="button" class="plan-save-secondary" data-plan-save-signin>I have an account: sign in</button></div>';
+    else if (!model.review.user) body = '<p>Free. Pick up on any device.</p><div class="plan-save-target"><strong>'+esc(model.review.title)+'</strong>'+(model.review.draft.profile.school?'<span>'+esc(model.review.draft.profile.school)+'</span>':'')+'</div><p class="plan-save-note">Your plan, courses and notes save privately to your account.</p><div class="plan-save-actions"><button type="button" class="plan-save-primary" data-plan-save-signup>Create free account</button><button type="button" class="plan-save-secondary" data-plan-save-signin>I have an account: sign in</button></div>'+emailOption();
     else {
       const review = model.review, name = review.user.displayName || review.user.alias || 'your signed-in account';
       body = '<p>Private to '+esc(name)+'.</p><div class="plan-save-target"><strong>'+esc(review.title)+'</strong>'+(review.draft.profile.school?'<span>'+esc(review.draft.profile.school)+'</span>':'')+'<span>'+review.draft.learning.length+' saved course'+(review.draft.learning.length===1?'':'s')+'</span></div>'+
