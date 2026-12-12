@@ -79,22 +79,35 @@ async function run(browser, width) {
 
     const snapshot = {version:3,selectedPathwayId:planId,profile:{pathwayId:planId},
       learning:[{...course,status:'earned',evaluations:[{programId:'older',status:'confirmed'}]}]};
-    const ok = {json:{snapshot,planId,sourcePath:'/plan.html',title:'History'}};
+    const ok = {json:{snapshot,planId,sourcePath:'/plan.html',title:'Liberty University · History, B.S. (Online)'}};
     const confirm = page.locator('[data-reopen-replace]');
     const consent = page.locator('[data-reopen-consent]');
     const retry = page.locator('[data-reopen-retry]');
     responses.push({status:503,json:{code:'plan_email_unavailable'}}, ok);
+    if (width === 390) await page.setViewportSize({width:320,height:568});
     await page.goto(link);
     await retry.waitFor();
     assert.equal(page.url(), origin + '/reopen-plan.html');
     assert.doesNotMatch(await page.locator('h1').innerText(), /expired/i);
     assert.deepEqual(await read(page), local);
-    await retry.click();
+    await page.keyboard.press('Tab');
+    assert(await retry.evaluate(el => el === document.activeElement), 'Retry is the first action after the error heading');
+    await page.keyboard.press('Enter');
     await confirm.waitFor();
     assert.equal(await confirm.isDisabled(), true, 'Opening a different draft requires explicit consent');
     assert.equal(exchanges.length, 2, 'Only a deliberate retry repeats the request');
     assert.deepEqual(await read(page), local, 'A profile and notes without courses still require confirmation');
+    await page.evaluate(() => document.fonts.ready);
+    assert(await consent.evaluate(el => el === document.activeElement));
+    assert(await page.evaluate(() => {
+      const actions = document.querySelector('.ds-reopen-actions').getBoundingClientRect();
+      return scrollY === 0 && actions.top >= 0 && actions.bottom <= innerHeight;
+    }), 'Both recovery choices fit on the initial screen, even at 320 × 568');
     await fits(page);
+    await page.keyboard.press('Space');
+    await page.keyboard.press('Tab');
+    assert(await confirm.evaluate(el => el === document.activeElement && !el.disabled));
+    if (width === 390) await page.setViewportSize({width,height:900});
     await page.getByRole('link',{name:/keep my current plan/i}).click();
     await page.waitForURL('**/plan.html');
     assert.deepEqual(await page.evaluate(() => window.atEntry.plan), local);

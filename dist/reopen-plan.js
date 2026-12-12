@@ -28,9 +28,9 @@
     let review;
     try{review=Account.prepareExternalDraftRestore(received.snapshot);}catch(error){recover(error);return;}
     if(!review.needsConfirmation){commit(review);return;}
-    show('Open the plan from your email?',
-      '<p><strong>'+esc(received.title||'Your DegreeSteps plan')+'</strong></p><p>Open this degree with your current courses, notes, checklist and saved versions kept. Older course details that differ stay separate for review.</p>'+
-      '<label class="ds-plan-email-check"><input type="checkbox" data-reopen-consent><span>These are both my plans. Keep my current courses and notes.</span></label>'+
+    show('Open your emailed plan?',
+      '<p><strong>'+esc(received.title||'Your DegreeSteps plan')+'</strong></p><p>You’ll keep your courses, notes, checklist and saved versions. If course details differ, your current version takes priority.</p>'+
+      '<label class="ds-plan-email-check"><input type="checkbox" data-reopen-consent><span>Both plans are mine. Combine them.</span></label>'+
       '<div class="ds-reopen-actions"><button type="button" class="ds-reopen-primary" data-reopen-replace disabled>Open emailed plan</button>'+keep+'</div>');
     const consent=body.querySelector('[data-reopen-consent]'),button=body.querySelector('[data-reopen-replace]');
     consent.addEventListener('change',()=>{button.disabled=!consent.checked;});
