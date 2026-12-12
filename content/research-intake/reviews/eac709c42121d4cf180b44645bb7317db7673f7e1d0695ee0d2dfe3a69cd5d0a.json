@@ -1,0 +1,230 @@
+{
+  "schemaVersion": 1,
+  "kind": "research-review",
+  "publicationAllowed": false,
+  "findingId": "finding-d1049739135f026e6e649c0cf01acab0d58cb56159d292a046ff0eb7cb22d668",
+  "revision": 4,
+  "previousReviewHash": "4015f8a72431f37ca384c4447e943feb98dc9522cdd46b3d0a54254e9a105e76",
+  "sourceRevisions": [
+    "314bb232155416de001d88b756241f6fcab463f04ff7e338f9e964a085afbaf1",
+    "725f74f03cbe01aa3c94f8d46969d0e069f6e54fa3cf1df39a1b8ab4ea08603b",
+    "7d4dacd1df1f822e9aa6c6d7d28bbdb1b053f4fb148691438b6a61d0222c832f"
+  ],
+  "reviewer": "DegreeSteps scoped due-follow-up and source-bound primary-evidence reconciliation",
+  "reviewedOn": "2026-12-12",
+  "verifiedOn": null,
+  "announcedOn": null,
+  "effectiveOn": null,
+  "followUpOn": "2026-12-18",
+  "triage": "WATCH",
+  "status": "watch",
+  "changeKind": "unknown",
+  "summary": "December12 scoped follow-up: The reported December28 date is verified only as a specific2027 YourPace Spring1 alternative-credit deadline. The source also lists independent application/documents/registration/tuition dates and other term deadlines. Neither calendar nor ACE evaluation page establishes the claimed blanket ACE-major ban or automatic grandfathering. Existing combined CPL rules and valid historical awards remain untouched. Earlier verification dates outside this named subset are preserved. Existing released product/editorial work retains its historical approval receipt; this follow-up does not claim another production release.",
+  "evidence": [
+    {
+      "checkedOn": "2026-11-27",
+      "capturePath": null,
+      "contentHash": null,
+      "id": "enriched-umpi-faq",
+      "url": "https://www.umpi.edu/yourpace/faqs/",
+      "title": "YourPace FAQs",
+      "kind": "university",
+      "quote": "There is no set limit to the number of credits you can transfer into UMPI.",
+      "excerptKind": "retained-native-extract",
+      "receiptNote": "Native connector extraction retained; no origin HTTP body hash claimed."
+    },
+    {
+      "checkedOn": "2026-11-27",
+      "capturePath": null,
+      "contentHash": null,
+      "id": "enriched-umpi-cpl",
+      "url": "https://www.umpi.edu/academics/credit-for-prior-learning/",
+      "title": "Credit for Prior Learning (CPL) Options",
+      "kind": "university",
+      "quote": "Students in Bachelor’s degree programs may earn a maximum of 30 credits.",
+      "excerptKind": "observed-extract-not-retained",
+      "receiptNote": "Observed extract was transcribed in the retained curated packet; no full native source response or origin bytes claimed."
+    },
+    {
+      "checkedOn": "2026-11-27",
+      "capturePath": null,
+      "contentHash": null,
+      "id": "enriched-umpi-ace",
+      "url": "https://www.umpi.edu/academics/credit-for-prior-learning/ace/",
+      "title": "Earn College Credit with UMPI’s ACE Program",
+      "kind": "university",
+      "quote": "An official ACE transcript must be submitted to the Office of Student Records for PLA consideration.",
+      "excerptKind": "retained-native-extract",
+      "receiptNote": "Native connector extraction retained; no origin HTTP body hash claimed."
+    },
+    {
+      "checkedOn": "2026-11-27",
+      "capturePath": null,
+      "contentHash": null,
+      "id": "umpi-faq-residency-exact",
+      "url": "https://www.umpi.edu/yourpace/faqs/",
+      "title": "YourPace FAQ baccalaureate residency",
+      "kind": "university",
+      "quote": "Four-year degree programs (baccalaureate): Students must complete at least 30 credit hours through UMPI. At least 12 of these credits must be in the major, and at least 9 of those 12 credits must be at the upper level (300-level or above).",
+      "excerptKind": "retained-native-connector-extract"
+    },
+    {
+      "id": "umpi-evaluation",
+      "url": "https://www.umpi.edu/academics/credit-for-prior-learning/ace/",
+      "title": "UMPI official ACE evaluation process",
+      "quote": "UMPI will review your submissions and apply credits where applicable.",
+      "kind": "university",
+      "checkedOn": "2026-12-05",
+      "capturePath": null,
+      "contentHash": null
+    },
+    {
+      "id": "umpi-residency",
+      "url": "https://www.umpi.edu/yourpace/faqs/",
+      "title": "UMPI YourPace residency FAQ",
+      "quote": "Students must complete at least 30 credit hours through UMPI.",
+      "kind": "university",
+      "checkedOn": "2026-12-05",
+      "capturePath": null,
+      "contentHash": null
+    },
+    {
+      "id": "dec12-umpi-0",
+      "url": "https://www.umpi.edu/yourpace/",
+      "title": "YourPace at UMPI – Affordable Online Degrees",
+      "kind": "university",
+      "checkedOn": "2026-12-12",
+      "quote": "There are six opportunities throughout the year to begin our YourPace online program. Find the start date below that works best for you and apply before the application deadline. Please note, application and document deadlines are the same. UMPI must receive all documents including official transcripts by the document deadline to be considered. Transcripts can often take 10 or more business days from the request date to be received by UMPI, please plan accordingly. TERM APP DEADLINE (4:00 PM ET) ADMISSION DOCUMENT DEADLINE ALTERNATIVE CREDIT DEADLINE REGISTRATION DEADLINE TUITION DEADLINE CLASS START DATE CLASS END DATE TERM LENGTH Spring 1 12/07/26 12/15/26 12/28/26 01/05/27 01/07/27 01/11/27 03/05/27 8 weeks Spring 2 02/01/27 02/09/27 02/22/27 03/02/27 03/04/27 03/08/27 04/30/27 8 weeks Summer 1 04/05/27 04/13/27 04/26/27 05/04/27 05/06/27 05/10/27 07/02/27 8 weeks Summer 2 06/01/27 06/08/27 06/22/27 06/30/27 07/01/27 07/06/27 08/27/27 8 weeks Fall 1 07/26/27 08/04/27 08/16/27 08/24/27 08/26/27 08/30/27 10/22/27 8 weeks Fall 2 09/20/27 09/29/27 10/11/27 10/19/27 10/21/27 10/25/27 12/17/27 8 weeks",
+      "capturePath": null,
+      "contentHash": null
+    },
+    {
+      "id": "dec12-umpi-1",
+      "url": "https://www.umpi.edu/yourpace/academic_programs/business-administration/",
+      "title": "UMPI YourPace Business Administration Program",
+      "kind": "university",
+      "checkedOn": "2026-12-12",
+      "quote": "TERM APP DEADLINE (4:00 PM ET) ADMISSION DOCUMENT DEADLINE ALTERNATIVE CREDIT DEADLINE REGISTRATION DEADLINE TUITION DEADLINE CLASS START DATE CLASS END DATE TERM LENGTH Spring 1 12/07/26 12/15/26 12/28/26 01/05/27 01/07/27 01/11/27 03/05/27 8 weeks Spring 2 02/01/27 02/09/27 02/22/27 03/02/27 03/04/27 03/08/27 04/30/27 8 weeks Summer 1 04/05/27 04/13/27 04/26/27 05/04/27 05/06/27 05/10/27 07/02/27 8 weeks Summer 2 06/01/27 06/08/27 06/22/27 06/30/27 07/01/27 07/06/27 08/27/27 8 weeks Fall 1 07/26/27 08/04/27 08/16/27 08/24/27 08/26/27 08/30/27 10/22/27 8 weeks Fall 2 09/20/27 09/29/27 10/11/27 10/19/27 10/21/27 10/25/27 12/17/27 8 weeks",
+      "capturePath": null,
+      "contentHash": null
+    },
+    {
+      "id": "dec12-umpi-2",
+      "url": "https://www.umpi.edu/academics/credit-for-prior-learning/ace/",
+      "title": "Earn College Credit at UMPI Through ACE | UMPI",
+      "kind": "university",
+      "checkedOn": "2026-12-12",
+      "quote": "UMPI honors the American Council on Education’s recommendations for college credit, meaning you could transfer credits for various training programs, certifications, and military experiences . To begin, submit an official ACE transcript to the UMPI Registrar’s Office for Credit for Prior Learning Assessment (CPL) consideration. : UMPI will review your submissions and apply credits where applicable. An official ACE transcript must be submitted to the Office of Student Records for PLA consideration. For more information, contact Registrar Lisa Smith at (207) 768-9581 or email",
+      "capturePath": null,
+      "contentHash": null
+    },
+    {
+      "id": "dec12-umpi-3",
+      "url": "https://www.umpi.edu/yourpace/faqs/",
+      "title": "YourPace FAQs | Flexible Online Degrees at UMPI",
+      "kind": "university",
+      "checkedOn": "2026-12-12",
+      "quote": "How many credit hours can I transfer? There is no set limit to the number of credits you can transfer into UMPI. Transfer credits are evaluated to determine how they apply toward your chosen program and degree requirements. However, students must still meet UMPI residency requirements in order to earn a degree: Four-year degree programs (baccalaureate): Students must complete at least 30 credit hours through UMPI. At least 12 of these credits must be in the major, and at least 9 of those 12 credits must be at the upper level (300-level or above). Two-year degree programs: Students must complete at least 15 credit hours through UMPI. Transfer credit evaluations are generally applied to your academic record regardless of major; however, how those credits apply toward degree requirements may change if you change your major.",
+      "capturePath": null,
+      "contentHash": null
+    },
+    {
+      "id": "dec12-umpi-4",
+      "url": "https://www.umpi.edu/yourpace/tuition/",
+      "title": "YourPace Tuition & Fees Information",
+      "kind": "university",
+      "checkedOn": "2026-12-12",
+      "quote": "Academic Year 2026 – 2027 YourPace Undergraduate $1800 Per 8 week session YourPace Graduate $2450 Per 8 week session",
+      "capturePath": null,
+      "contentHash": null
+    }
+  ],
+  "receiptPaths": [
+    "content/research-intake/evidence/issue56/248d40121413b9c015772d7cf633ef212a483b328daeb854fff5531d165e91bd.json",
+    "content/research-intake/evidence/issue56/65db57766c83e5e2d9e8a262516ed7daa71c6db11a4b58ccdfe0a79ef552a442.json",
+    "content/research-intake/evidence/issue56/7abab939dea429504ad5e5498b8434682c416e6917f43014cb56fc6287195791.json",
+    "content/research-intake/evidence/issue56/86ce03fcfebe30d26a1fbca58bba15e117b3ef8916205d2902c52801df8e0244.json",
+    "content/research-intake/evidence/issue56/8f40fa063bc127c9300b40fa593a1a2473941a1e2710175c4c6be150253b178f.json",
+    "content/research-intake/evidence/issue56/c6ab38efc17c88c9cbe6b6753d905b7f6251bbf693c6be547667bc5db3ca67f9.json",
+    "content/research-intake/evidence/issue171/03430cf0747cef3caaed8f95f2698e2a6df97314864be3a81af47e1663d89999.json",
+    "content/research-intake/evidence/issue239/a96fb040657181943751b062bf8fcac253d950d3a10f388f6c323de9a2d6ce58.json"
+  ],
+  "facts": {
+    "scope": {
+      "institution": null,
+      "program": null,
+      "level": null,
+      "modality": null,
+      "catalog": null
+    },
+    "costs": [],
+    "accreditation": [],
+    "transfer": {
+      "overallCap": {
+        "credits": 90,
+        "creditSystem": "semester",
+        "scope": "Conditional arithmetic for a 120-credit degree with at least 30 UMPI credits: at most 90 outside applicable credits. FAQ sets no fixed limit on incoming transfer records; this does not establish 90 ACE credits or an exact degree allocation.",
+        "evidenceIds": [
+          "enriched-umpi-faq",
+          "umpi-faq-residency-exact"
+        ]
+      },
+      "aceCap": null,
+      "nccrsCap": null,
+      "residency": {
+        "credits": 30,
+        "creditSystem": "semester",
+        "scope": "Published UMPI baccalaureate minimum; not a maximum on university coursework.",
+        "evidenceIds": [
+          "umpi-faq-residency-exact"
+        ]
+      },
+      "majorResidency": {
+        "credits": 12,
+        "creditSystem": "semester",
+        "scope": "At least 12 major credits through UMPI, including at least 9 of those 12 at 300-level or above. Exact business-program placement remains unverified.",
+        "evidenceIds": [
+          "umpi-faq-residency-exact"
+        ]
+      },
+      "totalCredits": null,
+      "combinedCplCap": {
+        "credits": 30,
+        "creditSystem": "semester",
+        "scope": "Published general bachelor combined CPL category, including ACE-recommended training; already documented November 17. Adoption date and any approved cohort-specific exceptions remain unknown. This is not a separately established ACE-only cap.",
+        "evidenceIds": [
+          "enriched-umpi-cpl",
+          "enriched-umpi-ace"
+        ]
+      }
+    },
+    "aceRecommendations": [],
+    "equivalencies": [],
+    "assessments": []
+  },
+  "product": {
+    "status": "not-needed",
+    "paths": [],
+    "notes": "No unsupported academic policy, receiving equivalency or historical student-record change is authorized by this finding."
+  },
+  "editorial": {
+    "status": "blocked",
+    "proposedUrls": [],
+    "publishedUrls": [],
+    "existingUrls": [],
+    "title": null,
+    "metaDescription": null,
+    "canonicalUrl": null,
+    "internalLinks": [],
+    "structuredData": null,
+    "sitemap": null,
+    "studentUsefulness": "Protect existing students from retroactive changes inferred from rumors.",
+    "novelty": "No independently verified effective-date or grandfathering announcement.",
+    "searchIntent": "Does a new UMPI ACE restriction apply to my degree or catalog?",
+    "debtFreeRelevance": "Compare applicable existing credit and full remaining costs before paying for new learning. No debt-free outcome is promised.",
+    "urgency": "Obtain cohort-specific official confirmation before any policy change.",
+    "overlapNotes": "Use a future dated update in the existing comparison or ACE guide only after official evidence; no rumor article.",
+    "evidenceIds": [],
+    "metrics": null
+  }
+}

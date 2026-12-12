@@ -158,7 +158,9 @@ export function renderSchoolLanding(data,{origin,asOf,programs:programList=[],pa
   data={...data,sources:(data.sources||[]).map((s,i)=>({...s,n:i+1}))};
   const refs=sourceIndex(data);
   const f=faq(data);
-  const body='<div class="school-landing">'+hero(data,refs)+facts(data,refs)+paths(data,refs,pathPlans)+scholarships(data,refs)+prosCons(data,refs)+fit(data)+programs(data,programList)+f.html+sources(data,asOf,researchNotes)+'</div>';
+  const dates=data.deadlines;
+  const deadlines=dates?.rows?.length?section('sl-deadlines',dates.title,table(dates,refs),dates.intro):'';
+  const body='<div class="school-landing">'+hero(data,refs)+facts(data,refs)+deadlines+paths(data,refs,pathPlans)+scholarships(data,refs)+prosCons(data,refs)+fit(data)+programs(data,programList)+f.html+sources(data,asOf,researchNotes)+'</div>';
   const college={'@context':'https://schema.org','@type':'CollegeOrUniversity',name:data.school,url:data.officialUrl,description:data.verdict};
   return {body,schema:[college,...(f.schema?[f.schema]:[])]};
 }

@@ -1,0 +1,26 @@
+{
+  "kind": "curated-research-packet",
+  "issueNumber": 239,
+  "checkedOn": "2026-12-12",
+  "topic": "short-degrees",
+  "summary": "NEA published November 12 and updated December 10. The report raises possible graduate-admission and licensing concerns.",
+  "limits": "This is reporting on views and concerns only. The linked article is not an admissions authority or licensure regulator. No universal exclusion or newly eligible program is established. Keep existing school-specific caveats and require destination rules for further changes.",
+  "extraction": "Exact visible text with whitespace normalized and inline nodes separated by spaces. Each observed status, byte length and SHA-256 refers to the full HTTP response body fetched through managed egress. This curated packet contains selected excerpts, not full HTTP bytes.",
+  "sources": [
+    {
+      "requestedUrl": "https://www.nea.org/nea-today/all-news-articles/union-members-sound-alarm-three-year-college-degrees",
+      "observedStatus": 200,
+      "effectiveUrl": "https://www.nea.org/nea-today/all-news-articles/union-members-sound-alarm-three-year-college-degrees",
+      "exit": 0,
+      "observedAt": "2026-12-12T15:49:18.011581+00:00",
+      "bytes": 97603,
+      "sha256": "dd4e6cfb041efac93e744b7fe1457444bfec01a0d469e8df4bbbf32bc20edf13",
+      "title": "Union Members Sound Alarm on Three-Year College Degrees | NEA",
+      "excerpts": [
+        "Union Members Sound Alarm on Three-Year College Degrees New 90-credit degrees are popping up across the country, but they shortchange students, say faculty and staff. By: Mary Ellen Flannery Published: November 12, 2026 Last Updated: December 10, 2026",
+        "Given a choice, employers will surely prefer graduates with broader education, say academic advisors—and these new 3-year degrees will likely prohibit graduate school and professional licenses.",
+        "Puts graduate school off the table. Many graduate programs will not accept students who lack the standard 120 credits. Puts professional licensing at risk. Many professions have minimum credit requirements for licensure."
+      ]
+    }
+  ]
+}

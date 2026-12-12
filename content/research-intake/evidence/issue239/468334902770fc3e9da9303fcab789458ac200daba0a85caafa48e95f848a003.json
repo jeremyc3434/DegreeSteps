@@ -1,0 +1,50 @@
+{
+  "kind": "curated-research-packet",
+  "issueNumber": 239,
+  "checkedOn": "2026-12-12",
+  "topic": "texas-cbe",
+  "summary": "The state tracker describes tuition-calculation amendments for a planned January 2027 meeting, with no comment start date. The FAQ limits its cap explanation to programs designed for compliance with TEC 51.3535.",
+  "limits": "Planning does not establish adoption, implementation date or a universal tuition reduction. The separate board CBE overview still discusses an earlier proposal and cannot establish the amendment status. No school-specific price update.",
+  "extraction": "Exact visible text with whitespace normalized and inline nodes separated by spaces. Each observed status, byte length and SHA-256 refers to the full HTTP response body fetched through managed egress. This curated packet contains selected excerpts, not full HTTP bytes.",
+  "sources": [
+    {
+      "requestedUrl": "https://www.highered.texas.gov/new-program-development/rule-changes-implementation/",
+      "observedStatus": 200,
+      "effectiveUrl": "https://www.highered.texas.gov/new-program-development/rule-changes-implementation/",
+      "exit": 0,
+      "observedAt": "2026-12-12T15:49:17.547703+00:00",
+      "bytes": 499709,
+      "sha256": "219efc9c100828b2e5a0a7c4c4a3037819f162b829b530de00d6ca1a59163244",
+      "title": "Rule Changes & Implementation - Texas Higher Education Coordinating Board",
+      "excerpts": [
+        "Competency-Based Education Tuition Calculation Rule Location: Chapter 2, Subchapter F, Section Comment Period Start Date: TBD Texas Register Link: Available when posted Rule Action: Amend Planned Board Meeting: January 2027 Summary of Proposed Changes: The proposed rule amendments in chapters 2F and 13G will be designed to improve clarity and feasibility for implementation of the tuition caps on CBE programs developed under Section 51.3535 of the Texas Education Code. The agency recognizes the challenges associated with the current rules and is seeking to address those challenges as much as possible within the existing statutory constraints. For more information on program development under §51.3535, please visit the"
+      ]
+    },
+    {
+      "requestedUrl": "https://www.highered.texas.gov/new-program-development/new-program-requests/new-degree-program-faq/",
+      "observedStatus": 200,
+      "effectiveUrl": "https://www.highered.texas.gov/new-program-development/new-program-requests/new-degree-program-faq/",
+      "exit": 0,
+      "observedAt": "2026-12-12T15:49:17.593155+00:00",
+      "bytes": 695472,
+      "sha256": "9be5b15baabc8c75e35ff92c506241bcbbc6ffaaf7761dd36988929d6ff8d92f",
+      "title": "New Degree Program & Certificate Requests FAQ - Texas Higher Education Coordinating Board",
+      "excerpts": [
+        "Does the allowable cost of attendance apply to the entire 120 SCH bachelor’s degree program or only the courses delivered in a competency-based assessment model? Bachelor’s programs designed for compliance with TEC 51.3535 must cap student costs for the entire 120 SCH degree program based on one-half the cost of attendance in a traditional bachelor’s program, see Texas Administrative Code 13.130 for details."
+      ]
+    },
+    {
+      "requestedUrl": "https://www.highered.texas.gov/competency-based-education-programs/",
+      "observedStatus": 200,
+      "effectiveUrl": "https://www.highered.texas.gov/competency-based-education-programs/",
+      "exit": 0,
+      "observedAt": "2026-12-12T15:49:17.599168+00:00",
+      "bytes": 455267,
+      "sha256": "372a05d59c40f91a7996d7f5e4f94b7b2dcf5b5cb972530712562f10e9c24b9c",
+      "title": "Competency-Based Education Programs - Texas Higher Education Coordinating Board",
+      "excerpts": [
+        "Tuition Limits Texas Education Code 51.3535 does not allow institutions to charge more than one-half the average cost of attendance at an institution of higher education. The Coordinating Board is proposing new rules related to this requirement that are scheduled for adoption at the April 2026 quarterly Board meeting. This section will be updated with final guidance upon adoption. Other Competency-Based Education Programs Contact"
+      ]
+    }
+  ]
+}

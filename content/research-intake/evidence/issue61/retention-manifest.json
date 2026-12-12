@@ -6,6 +6,16 @@
   "receiptPolicy": "Native connector extraction receipts are preserved intact. Hashes identify retained JSON bytes, not origin HTML. A connector extraction is not an origin HTTP response.",
   "files": [
     {
+      "originalPath": "issue-61-native.json",
+      "retainedPath": "content/research-intake/evidence/issue61/07e3a9f9b5b108d3f2be7ae40ab593b95547259e8dd7ef7f63b233d12a8d71b6.json",
+      "sha256": "07e3a9f9b5b108d3f2be7ae40ab593b95547259e8dd7ef7f63b233d12a8d71b6",
+      "bytes": 25479,
+      "retainedOn": "2026-12-12",
+      "receiptKind": "connector-rendered-extraction",
+      "originHttpStatus": null,
+      "hashMeaning": "Retained JSON file bytes; not origin HTML."
+    },
+    {
       "originalPath": "outputs/weekly-e2e/asu/asu-03-native-web.json",
       "retainedPath": "content/research-intake/evidence/issue61/257a30e316e33e9082bc39536709127b0782087615d72f102e3351c57dc33921.json",
       "sha256": "257a30e316e33e9082bc39536709127b0782087615d72f102e3351c57dc33921",

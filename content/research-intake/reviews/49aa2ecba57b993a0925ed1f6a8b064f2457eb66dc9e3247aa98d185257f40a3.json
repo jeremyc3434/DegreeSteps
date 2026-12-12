@@ -1,0 +1,363 @@
+{
+  "schemaVersion": 1,
+  "kind": "research-review",
+  "publicationAllowed": false,
+  "findingId": "finding-d4c2dc7ebbff1b325455f37f569f8d320fffacf008dac36fcf7e4d5aeb39dc42",
+  "revision": 6,
+  "previousReviewHash": "11dcc472db63d7186b6416d91073f1bba9be026b00ba9b1d04c34577cdc2c0d7",
+  "sourceRevisions": [
+    "a62e58e7484fe6ad3c304de5ae3c50e7112853894ad52e0088e06d861075480a"
+  ],
+  "reviewer": "DegreeSteps scoped due-follow-up and source-bound primary-evidence reconciliation",
+  "reviewedOn": "2026-12-12",
+  "verifiedOn": "2026-12-12",
+  "announcedOn": null,
+  "effectiveOn": "2026-12-01",
+  "followUpOn": "2026-12-18",
+  "triage": "BOTH",
+  "status": "ready-for-review",
+  "changeKind": "correction",
+  "summary": "Independently checked both official ACE registries and all three exact version-3 records. GOOG-0009 and GOOG-0007 recommend 10 lower-division semester hours each, GOOG-0008 seven; all require minimum score 80 and cover December 1, 2026 through November 30, 2029. This corrects the December 5 no-successor observation without rewriting its history or valid version-2 completions. Registries repeat the same awards, and shared Career Development or other overlapping subjects must not be counted twice. Provider pricing, universal proctoring and receiving-school equivalencies were not newly verified. Existing public source/profile/guide copy is being refreshed; no new receiving credit or student award is established. Changes are prepared, not published, and build/complete regression acceptance remains with the parent release. The prior no-successor observation and version2 records remain immutable history; this current revision records the correction and points to finding-febd6d202ed5d27d2f1b852b0451a870cf952ce04bf0a797713efda13a19b0e0. Google separately advertises49USD/month after a seven-day trial in the US and Canada; other locales and individual checkout totals may differ. No guaranteed completion duration, net degree cost or universal proctoring claim.",
+  "evidence": [
+    {
+      "id": "goog-0009",
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=3a353ed3-14d2-f011-bbd3-000d3a329ecb&oid=3fdb1492-e04f-e911-a97b-000d3a363c81&org=Google",
+      "title": "GOOG-0009 version 2",
+      "quote": "Version 2; Credits (SH)",
+      "kind": "provider",
+      "checkedOn": "2026-12-05",
+      "capturePath": null,
+      "contentHash": null
+    },
+    {
+      "id": "goog-0007",
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=10353ed3-14d2-f011-bbd3-000d3a329ecb&oid=3fdb1492-e04f-e911-a97b-000d3a363c81&org=Google",
+      "title": "GOOG-0007 version 2",
+      "quote": "Version 2; Credits (SH)",
+      "kind": "provider",
+      "checkedOn": "2026-12-05",
+      "capturePath": null,
+      "contentHash": null
+    },
+    {
+      "id": "goog-0008",
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=1f353ed3-14d2-f011-bbd3-000d3a329ecb&oid=3fdb1492-e04f-e911-a97b-000d3a363c81&org=Google",
+      "title": "GOOG-0008 version 2",
+      "quote": "Version 2; Credits (SH)",
+      "kind": "provider",
+      "checkedOn": "2026-12-05",
+      "capturePath": null,
+      "contentHash": null
+    },
+    {
+      "id": "ace-google-registry",
+      "url": "https://www.acenet.edu/National-Guide/Pages/Organization.aspx?oid=3fdb1492-e04f-e911-a97b-000d3a363c81",
+      "title": "ACE Google organization registry",
+      "quote": "Course ACE ID: GOOG-0009 12/01/2025 to 11/30/2026 Recommended credits: 10",
+      "kind": "provider",
+      "checkedOn": "2026-12-05",
+      "capturePath": null,
+      "contentHash": null
+    },
+    {
+      "id": "ace-coursera-registry",
+      "url": "https://www.acenet.edu/National-Guide/Pages/Organization.aspx?oid=49ddc095-0bdc-ea11-a813-000d3a33232a",
+      "title": "ACE Coursera organization registry",
+      "quote": "Course ACE ID: GOOG-0008 12/01/2025 to 11/30/2026 Recommended credits: 7",
+      "kind": "provider",
+      "checkedOn": "2026-12-05",
+      "capturePath": null,
+      "contentHash": null
+    },
+    {
+      "id": "ace-completion",
+      "url": "https://acenationalguide.zendesk.com/hc/en-us/articles/21153004361371-What-if-I-completed-a-learning-experience-outside-of-the-start-and-end-dates-listed",
+      "title": "ACE completion outside the recommendation dates",
+      "quote": "you are not eligible to receive a badge or ACE Transcript.",
+      "kind": "provider",
+      "checkedOn": "2026-12-05",
+      "capturePath": null,
+      "contentHash": null
+    },
+    {
+      "id": "dec12-google-0",
+      "url": "https://www.acenet.edu/National-Guide/Pages/Organization.aspx?oid=3fdb1492-e04f-e911-a97b-000d3a363c81",
+      "title": "ACE National Guide: Google organization",
+      "kind": "provider",
+      "checkedOn": "2026-12-12",
+      "quote": "Course ACE ID: GOOG-0009 12/01/2026 to 11/30/2029 Recommended credits: 10 Read More Course Google Advanced Data Analytics Professional Certificate Course ACE ID: GOOG-0008 12/01/2026 to 11/30/2029 Recommended credits: 7 Read More Course Google Business Intelligence Professional Certificate Course ACE ID: GOOG-0007 12/01/2026 to 11/30/2029 Recommended credits: 10 Read More Course Google Cybersecurity Professional Certificate",
+      "capturePath": null,
+      "contentHash": null
+    },
+    {
+      "id": "dec12-google-1",
+      "url": "https://www.acenet.edu/National-Guide/Pages/Organization.aspx?oid=49ddc095-0bdc-ea11-a813-000d3a33232a",
+      "title": "ACE National Guide: Coursera Inc. organization",
+      "kind": "provider",
+      "checkedOn": "2026-12-12",
+      "quote": "Course ACE ID: GOOG-0009 12/01/2026 to 11/30/2029 Recommended credits: 10 Read More Course Google Advanced Data Analytics Professional Certificate Course ACE ID: GOOG-0008 12/01/2026 to 11/30/2029 Recommended credits: 7 Read More Course Google Business Intelligence Professional Certificate Course ACE ID: GOOG-0007 12/01/2026 to 11/30/2029 Recommended credits: 10 Read More Course Google Cybersecurity Professional Certificate",
+      "capturePath": null,
+      "contentHash": null
+    },
+    {
+      "id": "dec12-google-2",
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=53b420cd-74f2-f111-84e9-6045bd05ae93&oid=3fdb1492-e04f-e911-a97b-000d3a363c81&org=Google",
+      "title": "Google Advanced Data Analytics Professional Certificate",
+      "kind": "provider",
+      "checkedOn": "2026-12-12",
+      "quote": "ACE ID: GOOG-0009 Version: 3 Organization: Google Location: Online Length: 20 weeks (205 hours) Minimum Passing Score: 80 ACE Credit Recommendation Period: 12/1/2026 - 11/30/2029 Lower-Division Baccalaureate 3 Introduction to Python Lower-Division Baccalaureate 6 Introduction to Data Science Lower-Division Baccalaureate 1 Career Development",
+      "capturePath": null,
+      "contentHash": null
+    },
+    {
+      "id": "dec12-google-3",
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=2cb420cd-74f2-f111-84e9-6045bd05ae93&oid=3fdb1492-e04f-e911-a97b-000d3a363c81&org=Google",
+      "title": "Google Cybersecurity Professional Certificate",
+      "kind": "provider",
+      "checkedOn": "2026-12-12",
+      "quote": "ACE ID: GOOG-0007 Version: 3 Organization: Google Location: Online Length: 24 weeks (168 hours) Minimum Passing Score: 80 ACE Credit Recommendation Period: 12/1/2026 - 11/30/2029 Lower-Division Baccalaureate 3 Security Fundamentals Lower-Division Baccalaureate 3 Introduction to Command Line Lower-Division Baccalaureate 3 Incident Response Lower-Division Baccalaureate 1 Career Development",
+      "capturePath": null,
+      "contentHash": null
+    },
+    {
+      "id": "dec12-google-4",
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=44b420cd-74f2-f111-84e9-6045bd05ae93&oid=3fdb1492-e04f-e911-a97b-000d3a363c81&org=Google",
+      "title": "Google Business Intelligence Professional Certificate",
+      "kind": "provider",
+      "checkedOn": "2026-12-12",
+      "quote": "ACE ID: GOOG-0008 Version: 3 Organization: Google Location: Online Length: 8 weeks (80 hours) Minimum Passing Score: 80 ACE Credit Recommendation Period: 12/1/2026 - 11/30/2029 Lower-Division Baccalaureate 3 Foundations of Business Intelligence Lower-Division Baccalaureate 3 Data Modeling and Decision Making Lower-Division Baccalaureate 1 Career Development",
+      "capturePath": null,
+      "contentHash": null
+    },
+    {
+      "id": "dec12-google-5",
+      "url": "https://degreesteps.com/credit-sources/google-certificates/",
+      "title": "DegreeSteps Google Career Certificates before correction",
+      "kind": "provider",
+      "checkedOn": "2026-12-12",
+      "quote": "no later recommendation was found in the Google or Coursera registries on December 5, 2026. No later recommendation was found in the Google or Coursera ACE registries on December 5, 2026.",
+      "capturePath": null,
+      "contentHash": null
+    },
+    {
+      "id": "dec12-google-6",
+      "url": "https://degreesteps.com/credit-sources/",
+      "title": "DegreeSteps credit sources directory before correction",
+      "kind": "provider",
+      "checkedOn": "2026-12-12",
+      "quote": "no later recommendation was found in the Google or Coursera registries on December 5, 2026.",
+      "capturePath": null,
+      "contentHash": null
+    },
+    {
+      "id": "dec12-google-price-us-ca",
+      "url": "https://grow.google/certificates/",
+      "title": "Online Certificates for Job-Ready Skills | Grow with Google",
+      "kind": "provider",
+      "checkedOn": "2026-12-12",
+      "quote": "In the U.S. and Canada, the subscription cost is $49 USD per month after an initial 7-day free trial period. Both Google Career Certificates and Google Career Essentials are completely self-paced. Many learners complete their Certificate in three to six months and their Essentials course within one month. In other countries where Google Career Certificates or Google Career Essentials are available, your cost may be lower. To see the exact cost in your local currency, please visit the Coursera page and view the enrollment options.",
+      "capturePath": null,
+      "contentHash": null
+    }
+  ],
+  "receiptPaths": [
+    "content/research-intake/evidence/issue171/18808c1965c3e7f0d136c6ff9b00bf314bfb0ad4ca90a4c245575e26668e25ff.json",
+    "content/research-intake/evidence/issue171/1ed1e0f510085a1bbadfa8e32d1db3e7e60436164558c1fa63d29632e2c1f3c1.json",
+    "content/research-intake/evidence/issue171/329b69f0573718c886bfd54cd09e77146c069cf773db0abfa3e1ab8c79274af4.json",
+    "content/research-intake/evidence/issue171/39b3869ccf709ab48f22b61e95e75451b904f86b75923d79ceef0605fa858b34.json",
+    "content/research-intake/evidence/issue171/736af93dcca6e18945d63819407ab76884e0eec9535b82fe5d2a0dc30695cb71.json",
+    "content/research-intake/evidence/issue171/a27251dd017f73a329ae11b3e975112d46fe7a5bafc5a721dbd6fd06361be06e.json",
+    "content/research-intake/evidence/issue171/b7102e8eafbd773dffea737234b128a9bf000ce58bc0959ffc2152fcdf1bb2a4.json",
+    "content/research-intake/evidence/issue171/b9bf42b990446c68708e97320b520bae44661bf49b6d8f6413ed2bcf6807998d.json",
+    "content/research-intake/evidence/issue171/c0cf5ddbccb34dabb6650eefd13c1b96f9867dbe40175e2d292168cf3a07f4cc.json",
+    "content/research-intake/evidence/issue171/ec1f823af955766e53846b04e49bd6c63f56487a6a1ce4ad5d3d54337884066a.json",
+    "content/research-intake/evidence/issue171/f3180f8cfde53e1b5bb8b05dc662af50d15468014e70821f1d90ff7a7179d653.json",
+    "content/research-intake/evidence/issue171/80d313b277493aaa2b1bf09a85724001d3bb24b48b7cb8b4db662873ccd79b4d.json",
+    "content/research-intake/evidence/issue171/a4b1b4b677bc4c04796acbfedb7ca462c4a5cae05f71475eb9fbde4ae76c459b.json",
+    "content/research-intake/evidence/issue171/3d4cfd0eee4834e0fc1c8f1b0044beafada4e7211980dea8441eeffffc3705ff.json",
+    "content/research-intake/evidence/issue171/bed6c3ce07266b573b29d5ad82ac5cc422514dca6fd3e81eb3ede6b81bcf62de.json",
+    "content/research-intake/evidence/issue171/17d34899e056a7030317ef06ff5e05288077542033b900e223a60fc4b2014dcc.json",
+    "content/research-intake/evidence/issue171/6e1906a5c8a6b57bd6bf3dfad2e585af2ae9b9a8245a54c6320e961cfd379382.json",
+    "content/research-intake/evidence/issue239/bd48e59ab7e6bcfd76c60ed12833c602083227001d5688ccaaa9f56271caa7b4.json",
+    "content/research-intake/evidence/issue239/695fc5630ab1b8a2b0e91d0361ec2b37419159a7ea796063c0f49212560ea8bf.json"
+  ],
+  "facts": {
+    "scope": {
+      "institution": null,
+      "program": "Three exact Google certificates, ACE version 2",
+      "level": "undergraduate recommendation",
+      "modality": "online",
+      "catalog": "Exact ACE version2 historical records retained with independently confirmed version3 recommendation window"
+    },
+    "costs": [
+      {
+        "amount": 49,
+        "currency": "USD",
+        "unit": "monthly subscription after initial seven-day free trial",
+        "scope": "Google Career Certificates/Essentials advertised in the United States and Canada",
+        "assumptions": "Provider-advertised region-specific base subscription; paid months vary; not a guaranteed total or college award.",
+        "includes": [
+          "Advertised monthly program subscription"
+        ],
+        "excludes": [
+          "Additional paid months",
+          "Applicable taxes/locale charges not independently established",
+          "Receiving-school and transcript charges not modeled"
+        ],
+        "evidenceIds": [
+          "dec12-google-price-us-ca"
+        ]
+      }
+    ],
+    "accreditation": [],
+    "transfer": {
+      "overallCap": null,
+      "aceCap": null,
+      "nccrsCap": null,
+      "combinedCplCap": null,
+      "externallyAssessedCap": null,
+      "residency": null,
+      "majorResidency": null,
+      "totalCredits": null
+    },
+    "aceRecommendations": [
+      {
+        "provider": "Google",
+        "aceId": "GOOG-0009",
+        "version": "2",
+        "startsOn": "2025-12-01",
+        "endsOn": "2026-11-30",
+        "sourceCredits": 10,
+        "sourceCreditSystem": "semester",
+        "evidenceIds": [
+          "goog-0009",
+          "ace-google-registry",
+          "ace-coursera-registry"
+        ]
+      },
+      {
+        "provider": "Google",
+        "aceId": "GOOG-0007",
+        "version": "2",
+        "startsOn": "2025-12-01",
+        "endsOn": "2026-11-30",
+        "sourceCredits": 10,
+        "sourceCreditSystem": "semester",
+        "evidenceIds": [
+          "goog-0007",
+          "ace-google-registry",
+          "ace-coursera-registry"
+        ]
+      },
+      {
+        "provider": "Google",
+        "aceId": "GOOG-0008",
+        "version": "2",
+        "startsOn": "2025-12-01",
+        "endsOn": "2026-11-30",
+        "sourceCredits": 7,
+        "sourceCreditSystem": "semester",
+        "evidenceIds": [
+          "goog-0008",
+          "ace-google-registry",
+          "ace-coursera-registry"
+        ]
+      },
+      {
+        "provider": "Google",
+        "aceId": "GOOG-0009",
+        "version": "3",
+        "startsOn": "2026-12-01",
+        "endsOn": "2029-11-30",
+        "sourceCredits": 10,
+        "sourceCreditSystem": "semester",
+        "evidenceIds": [
+          "dec12-google-2"
+        ]
+      },
+      {
+        "provider": "Google",
+        "aceId": "GOOG-0007",
+        "version": "3",
+        "startsOn": "2026-12-01",
+        "endsOn": "2029-11-30",
+        "sourceCredits": 10,
+        "sourceCreditSystem": "semester",
+        "evidenceIds": [
+          "dec12-google-3"
+        ]
+      },
+      {
+        "provider": "Google",
+        "aceId": "GOOG-0008",
+        "version": "3",
+        "startsOn": "2026-12-01",
+        "endsOn": "2029-11-30",
+        "sourceCredits": 7,
+        "sourceCreditSystem": "semester",
+        "evidenceIds": [
+          "dec12-google-4"
+        ]
+      }
+    ],
+    "equivalencies": [],
+    "assessments": []
+  },
+  "product": {
+    "status": "review-ready",
+    "paths": [
+      "dist/data/credit-sources.json",
+      "scripts/provider-research-facts.mjs",
+      "content/public-content.json"
+    ],
+    "notes": "Preserve original source/receiving units, historical awards, student records and prior release receipts. No publication or full-suite pass is claimed by this review. Sourceverified correction passed local targeted/buildreview; no production publication is claimed."
+  },
+  "release": null,
+  "editorial": {
+    "status": "review-ready",
+    "proposedUrls": [
+      "https://degreesteps.com/credit-sources/google-certificates/",
+      "https://degreesteps.com/credit-sources/",
+      "https://degreesteps.com/guides/ace-nccrs-and-accreditation/"
+    ],
+    "publishedUrls": [],
+    "existingUrls": [
+      "https://degreesteps.com/credit-sources/google-certificates/",
+      "https://degreesteps.com/credit-sources/",
+      "https://degreesteps.com/guides/ace-nccrs-and-accreditation/"
+    ],
+    "title": "Google Career Certificates credit and transfer checklist",
+    "metaDescription": "Check ACE credit recommendations through November 2029 for Google Cybersecurity, Advanced Data Analytics and Business Intelligence certificates.",
+    "canonicalUrl": "https://degreesteps.com/credit-sources/google-certificates/",
+    "internalLinks": [
+      "https://degreesteps.com/credit-sources/",
+      "https://degreesteps.com/guides/ace-nccrs-and-accreditation/",
+      "https://degreesteps.com/portal.html"
+    ],
+    "structuredData": true,
+    "sitemap": true,
+    "studentUsefulness": "Avoid incorrectly discarding post-December1 completions or assuming ACE recommends an automatic university award.",
+    "novelty": "The three exact version3 renewals were not observed in the December5 review; preserve that old observation and correct current guidance.",
+    "searchIntent": "Do Google Cybersecurity, Data Analytics and Business Intelligence certificates count for college credit in2027?",
+    "debtFreeRelevance": "Compare applicable credit and scoped costs before spending; keep already earned records and academic units intact.",
+    "urgency": "Students completing a certificate now need correct date windows before paying or submitting records.",
+    "overlapNotes": "Refresh the existing Google profile, credit-source directory and ACE guide; no new duplicate certificate article.",
+    "evidenceIds": [
+      "goog-0009",
+      "goog-0007",
+      "goog-0008",
+      "ace-google-registry",
+      "ace-coursera-registry",
+      "ace-completion",
+      "dec12-google-0",
+      "dec12-google-1",
+      "dec12-google-2",
+      "dec12-google-3",
+      "dec12-google-4",
+      "dec12-google-5",
+      "dec12-google-6",
+      "dec12-google-price-us-ca"
+    ],
+    "metrics": null
+  }
+}

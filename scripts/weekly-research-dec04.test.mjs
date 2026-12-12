@@ -35,16 +35,31 @@ test('the actual generated comparison has current canonical metadata, citations 
  for(const source of article.sources)assert(html.includes(source.url.replaceAll('&','&amp;')),source.url);
 });
 
-test('the student-facing Google page warns about ended windows without changing source or receiving credit quantities',async()=>{
+test('Google source guidance covers both ACE periods and keeps the older awards intact',async()=>{
  const catalog=JSON.parse(await read('dist/data/credit-sources.json'));
  const google=catalog.sources.find(source=>source.id==='google-certificates');
  assert.equal(google.mappingStatus,'catalog-only');
- assert.equal(google.checkedOn,'2026-11-27','Only the ACE review was refreshed, not price or every provider fact.');
- assert.equal(google.recommendationReview.checkedOn,'2026-12-05');
- assert.equal(google.recommendationReview.followUpOn,'2026-12-11');
+ assert.equal(google.checkedOn,'2026-11-27','The scoped ACE review leaves the whole-provider date unchanged.');
+ const sitemap=await read('dist/sitemap.xml');
+ for(const path of ['/credit-sources/','/credit-sources/google-certificates/']){
+  assert(sitemap.includes('<loc>https://degreesteps.com'+path+'</loc><lastmod>2026-12-12</lastmod>'));
+ }
+ assert.equal(google.recommendationReview.checkedOn,'2026-12-12');
+ assert.equal(google.recommendationReview.followUpOn,'2026-12-18');
  const html=await read('dist/credit-sources/google-certificates/index.html');
- assert.match(html,/These reviewed recommendation periods have ended/);
- assert.match(html,/An earlier completion or university award is not revoked/);
+ assert.match(html,/2026-12-01 to 2029-11-30/);
+ assert.match(html,/2025-12-01 to 2026-11-30/);
+ assert.match(html,/Earlier completions and college awards remain intact/);
+ const directory=await read('dist/credit-sources/index.html');
+ const guide=await read('dist/guides/ace-nccrs-and-accreditation/index.html');
+ for(const page of [html,directory,guide]){
+  assert.doesNotMatch(page,/These reviewed recommendation periods have ended|no later recommendation was found|showed a later successor/i);
+  assert.match(page,/November 30, 2029/);
+ }
+ for(const record of google.recommendationReview.records){
+  const href=record.url.replaceAll('&','&amp;');
+  assert(html.includes(href));assert(guide.includes(href));
+ }
 });
 
 test('South general exclusions do not become a graduate CBE transfer allowance',async()=>{

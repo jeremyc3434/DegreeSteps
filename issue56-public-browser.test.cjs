@@ -8,6 +8,7 @@ const root=__dirname,origin='http://127.0.0.1:8133';
  const articles=inventory.changedArticleSlugs.map(slug=>{const a=content.articles.find(a=>a.slug===slug);assert(a);return '/'+(a.type==='guide'?'guides':'blog')+'/'+slug+'/';});
  const nationalComparison=content.articles.some(article=>article.slug==='90-credit-bachelors-programs-nationwide')?['/blog/90-credit-bachelors-programs-nationwide/']:[];
  const urls=[...articles,...nationalComparison,'/blog/asu-universal-learner-vs-sophia/','/credit-sources/asu-ulc/','/credit-sources/google-certificates/','/credit-sources/wgu-single-courses/','/credit-sources/'];
+ urls.push('/schools/east-texas-aandm-university/','/schools/university-of-maine-at-presque-isle/','/schools/south-college/');
  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',args:['--no-sandbox']});
  const errors=[],privateWrites=[],artifacts=path.join(root,'outputs/issue56/browser');await fs.mkdir(artifacts,{recursive:true});let journeys=0;
  try{
@@ -22,9 +23,20 @@ const root=__dirname,origin='http://127.0.0.1:8133';
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,url+' fits the viewport');
     assert((await page.locator('main').innerText()).trim().length>100,url+' has visible useful content');
     for(const text of await page.locator('script[type="application/ld+json"]').allTextContents())JSON.parse(text);
+    if(url==='/schools/university-of-maine-at-presque-isle/'){
+     const table=page.locator('main table').filter({hasText:'Alternative credit due'});
+     assert.equal(await table.locator('tbody tr').count(),6);
+     assert.match(await table.locator('tbody tr').first().innerText(),/Dec\w* 28, 2026/);
+     assert.match(await page.locator('main').innerText(),/10 business days/);
+    }
+    if(url==='/schools/south-college/')assert.match(await page.locator('main').innerText(),/excludes Sophia Learning and StraighterLine/);
+    if(url==='/schools/east-texas-aandm-university/')assert.match(await page.locator('main').innerText(),/Interior counties pay \$1,000 plus \$30 per credit hour/);
     if(url==='/credit-sources/google-certificates/'){
      const text=await page.locator('main').innerText();for(const code of ['GOOG-0009','GOOG-0007','GOOG-0008'])assert(text.includes(code));assert(text.includes('remain intact'));
-     assert(text.includes('These reviewed recommendation periods have ended'));
+     assert(!text.includes('These reviewed recommendation periods have ended'));
+     assert(text.includes('2026-12-01 to 2029-11-30'));assert(text.includes('minimum score of 80'));
+     await page.getByText('See earlier certificate versions',{exact:true}).click();
+     assert((await page.locator('main').innerText()).includes('2025-12-01 to 2026-11-30'));
      await page.screenshot({path:path.join(artifacts,'google-windows-'+device+'.png'),fullPage:true});
     }
     if(url==='/blog/90-credit-bachelors-programs-nationwide/'){

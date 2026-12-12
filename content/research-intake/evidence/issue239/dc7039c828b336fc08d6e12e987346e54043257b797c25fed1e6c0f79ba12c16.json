@@ -1,0 +1,38 @@
+{
+  "kind": "curated-research-packet",
+  "checkedOn": "2026-12-12",
+  "topic": "legacy-asu",
+  "summary": "ASU Universal Learner Courses for homeschoolers cost $25 to enroll and an optional $400 after grading to add academic credit, a total of $425 per course if purchased. ASU describes no minimum age and both session-based and on-demand asynchronous options. ASU transfer admission describes 12 or more transferable credits earned after high school at application after attending another college or university. College courses while in high school alone leave applicants in ASU’s first-year category.",
+  "limits": "Separate the enrollment fee from the optional transcripted credit. Direct enrollment is not university admission. High school applicability depends on state guidelines and receiving colleges decide degree applicability. ASU’s applicant classification does not establish another school’s policy or guarantee first-year scholarship eligibility.",
+  "extraction": "Exact visible text with whitespace normalized and inline nodes separated by spaces. Each observed status, byte length and SHA-256 refers to the full HTTP response body fetched through managed egress. This curated packet contains selected excerpts, not full HTTP bytes.",
+  "sources": [
+    {
+      "requestedUrl": "https://ulc.asu.edu/newsroom/how-homeschool-students-can-do-dual-enrollment-online-with-asu-universal-learner-courses/",
+      "observedStatus": 200,
+      "effectiveUrl": "https://ulc.asu.edu/newsroom/how-homeschool-students-can-do-dual-enrollment-online-with-asu-universal-learner-courses/",
+      "exit": 0,
+      "observedAt": "2026-12-12T15:58:26.107674+00:00",
+      "bytes": 111777,
+      "sha256": "756dadc40e07793c4c1e1a20ee84c50f06f90c54063dce5af0d4e2fb74f9fa6f",
+      "title": "How homeschool students can do dual enrollment online with ASU Universal Learner Courses - ASU Universal Learner Courses",
+      "excerpts": [
+        "How do ASU Universal Learner Courses work as a homeschool dual enrollment program? Universal Learner Courses are online, first and second year college courses designed and taught by ASU faculty. Students pay $25 to enroll and complete the coursework before deciding whether to add the grade to an official ASU transcript. After receiving their final grade, learners can choose to pay an additional $400 to earn academic credit. If they are not satisfied with their grade, they do not have to add the course to their ASU transcript. Families can choose between session-based courses, which follow established schedules and weekly deadlines, and on-demand courses, which allow students to progress at their own pace. Both formats are asynchronous, making it possible to fit coursework around existing homeschool schedules. For homeschool families, Universal Learner Courses provide a way to incorporate college level coursework into their high school curriculum without an agreement between a school or district and ASU. Families can determine how completed courses count toward their student’s high school requirements, following applicable state guidelines. Students can enroll directly in individual courses without applying for admission to ASU, and taking a course does not automatically make them an admitted university student.",
+        "Can middle schoolers take college classes? Yes. With no minimum age requirement, Universal Learner Courses give academically prepared middle school students access to college level coursework. For families exploring college courses for middle school students, this can be particularly valuable when a student has advanced beyond their current curriculum or developed a strong interest in a particular subject. Families should consider whether their student is prepared for independent learning, college-level assignments and managing coursework deadlines. Starting with one course can be a useful way to assess that readiness.",
+        "Families can document completed Universal Learner Courses on their homeschool transcript, identifying the coursework as college level study through Arizona State University. If a student chooses to purchase academic credit, the course also appears on an official ASU transcript. Families determine how coursework counts toward high school requirements according to applicable state guidelines, while ASU awards the university credit. Will ASU Universal Learner Courses transfer to other universities? College credit earned through Universal Learner Courses is recorded on an official ASU transcript and may be transferable to other institutions. Each college or university determines how transferred coursework applies to its degree requirements. Families should check with prospective institutions to understand whether a course will satisfy a general education requirement, count as an elective or apply toward a particular degree program."
+      ]
+    },
+    {
+      "requestedUrl": "https://admission.asu.edu/apply/transfer",
+      "observedStatus": 200,
+      "effectiveUrl": "https://admission.asu.edu/apply/transfer",
+      "exit": 0,
+      "observedAt": "2026-12-12T15:58:26.706001+00:00",
+      "bytes": 94481,
+      "sha256": "67df6334d98d5408af43491eafcbcd0440a776ef510583d6771cfed6188ad9e6",
+      "title": "Transfer to ASU | Admission | ASU",
+      "excerpts": [
+        "What does it mean to be a transfer student? A transfer student is anyone who has attended another college or university and has completed 12 or more transferable credits post-high school at the time of applying to Arizona State University. If you are completing college courses while in high school, you are considered a first-year student and not a transfer student."
+      ]
+    }
+  ]
+}

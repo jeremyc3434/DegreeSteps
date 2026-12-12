@@ -388,19 +388,35 @@
       "name": "Google Career Certificates through Coursera",
       "kind": "credential-bundle",
       "creditBasis": "ACE recommendations for designated completed certificates and versions, not every Google course or Coursera subscription.",
-      "summary": "Self-paced certificate bundles may support transfer when a college accepts the exact learning. Three reviewed ACE version-2 recommendation periods ended November 30, 2026; no later recommendation was found in the Google or Coursera registries on December 5, 2026.",
+      "summary": "ACE renewed credit recommendations for Google Cybersecurity, Advanced Data Analytics and Business Intelligence through November 30, 2029. Your college decides which credits count toward your degree.",
       "pace": "Self-paced. Google estimates several months of part-time work; labs, projects and prior knowledge affect effort.",
       "priceNote": "Google advertises $49/month in the US/Canada; region, subscription choice and program inclusion can change the amount. Verify checkout.",
       "assessmentNote": "Credential-specific quizzes, labs and projects. Complete the required full credential and obtain the appropriate official record; no universal proctoring claim is made.",
       "url": "https://grow.google/certificates/",
       "evidence": [
         {
+          "title": "GOOG-0009 official ACE version 3",
+          "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=53b420cd-74f2-f111-84e9-6045bd05ae93&oid=3fdb1492-e04f-e911-a97b-000d3a363c81&org=Google",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "title": "GOOG-0007 official ACE version 3",
+          "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=2cb420cd-74f2-f111-84e9-6045bd05ae93&oid=3fdb1492-e04f-e911-a97b-000d3a363c81&org=Google",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "title": "GOOG-0008 official ACE version 3",
+          "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=44b420cd-74f2-f111-84e9-6045bd05ae93&oid=3fdb1492-e04f-e911-a97b-000d3a363c81&org=Google",
+          "checkedOn": "2026-12-12"
+        },
+        {
           "title": "Programs, pace and pricing FAQ",
           "url": "https://grow.google/certificates/"
         },
         {
           "title": "Current Google ACE recommendation catalog",
-          "url": "https://www.acenet.edu/National-Guide/Pages/Organization.aspx?oid=3fdb1492-e04f-e911-a97b-000d3a363c81"
+          "url": "https://www.acenet.edu/National-Guide/Pages/Organization.aspx?oid=3fdb1492-e04f-e911-a97b-000d3a363c81",
+          "checkedOn": "2026-12-12"
         },
         {
           "title": "GOOG-0009 official ACE version 2",
@@ -420,22 +436,26 @@
         {
           "title": "Coursera ACE registry: successor recommendation check",
           "url": "https://www.acenet.edu/National-Guide/Pages/Organization.aspx?oid=49ddc095-0bdc-ea11-a813-000d3a33232a",
-          "checkedOn": "2026-12-05"
+          "checkedOn": "2026-12-12"
         },
         {
           "title": "ACE: completing learning outside the recommendation dates",
           "url": "https://acenationalguide.zendesk.com/hc/en-us/articles/21153004361371-What-if-I-completed-a-learning-experience-outside-of-the-start-and-end-dates-listed",
           "checkedOn": "2026-12-05"
+        },
+        {
+          "title": "ACE transcript requests",
+          "url": "https://www.acenet.edu/Programs-Services/pages/credit-transcripts/request-transcripts.aspx"
         }
       ],
       "mappingStatus": "catalog-only",
       "checkedOn": "2026-11-27",
       "recommendationReview": {
-        "checkedOn": "2026-12-05",
-        "followUpOn": "2026-12-11",
-        "renewalStatus": "not-verified",
-        "renewalNote": "The listed recommendation periods ended November 30, 2026. No later recommendation was found in the Google or Coursera ACE registries on December 5, 2026. A renewed recommendation for a later completion must be verified; these dates are not extended by assumption.",
-        "historicalNote": "Previously completed learning and university-awarded credits remain intact. Match older learning to its actual version; do not replace an older award with the latest recommendation total.",
+        "checkedOn": "2026-12-12",
+        "followUpOn": "2026-12-18",
+        "renewalStatus": "verified",
+        "renewalNote": "ACE renewed all three recommendations for December 1, 2026 through November 30, 2029. Version 3 requires a minimum score of 80 for each certificate. If you started in November 2026 and finished in December, match your record to version 3 using your completion date.",
+        "historicalNote": "Earlier completions and college awards remain intact. A November 30, 2026 completion falls under version 2. Keep the original record and use the ACE entry that covers the day you finished.",
         "records": [
           {
             "aceId": "GOOG-0009",
@@ -466,8 +486,91 @@
             "recommendationStart": "2025-12-01",
             "recommendationEnd": "2026-11-30",
             "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=1f353ed3-14d2-f011-bbd3-000d3a329ecb&oid=3fdb1492-e04f-e911-a97b-000d3a363c81&org=Google"
+          },
+          {
+            "aceId": "GOOG-0009",
+            "title": "Google Advanced Data Analytics Professional Certificate",
+            "version": 3,
+            "sourceCredits": 10,
+            "sourceCreditSystem": "semester",
+            "level": "lower-division",
+            "subjects": [
+              {
+                "subject": "Introduction to Python",
+                "sourceCredits": 3
+              },
+              {
+                "subject": "Introduction to Data Science",
+                "sourceCredits": 6
+              },
+              {
+                "subject": "Career Development",
+                "sourceCredits": 1
+              }
+            ],
+            "minimumPassingScore": 80,
+            "recommendationStart": "2026-12-01",
+            "recommendationEnd": "2029-11-30",
+            "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=53b420cd-74f2-f111-84e9-6045bd05ae93&oid=3fdb1492-e04f-e911-a97b-000d3a363c81&org=Google"
+          },
+          {
+            "aceId": "GOOG-0007",
+            "title": "Google Cybersecurity Professional Certificate",
+            "version": 3,
+            "sourceCredits": 10,
+            "sourceCreditSystem": "semester",
+            "level": "lower-division",
+            "subjects": [
+              {
+                "subject": "Security Fundamentals",
+                "sourceCredits": 3
+              },
+              {
+                "subject": "Introduction to Command Line",
+                "sourceCredits": 3
+              },
+              {
+                "subject": "Incident Response",
+                "sourceCredits": 3
+              },
+              {
+                "subject": "Career Development",
+                "sourceCredits": 1
+              }
+            ],
+            "minimumPassingScore": 80,
+            "recommendationStart": "2026-12-01",
+            "recommendationEnd": "2029-11-30",
+            "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=2cb420cd-74f2-f111-84e9-6045bd05ae93&oid=3fdb1492-e04f-e911-a97b-000d3a363c81&org=Google"
+          },
+          {
+            "aceId": "GOOG-0008",
+            "title": "Google Business Intelligence Professional Certificate",
+            "version": 3,
+            "sourceCredits": 7,
+            "sourceCreditSystem": "semester",
+            "level": "lower-division",
+            "subjects": [
+              {
+                "subject": "Foundations of Business Intelligence",
+                "sourceCredits": 3
+              },
+              {
+                "subject": "Data Modeling and Decision Making",
+                "sourceCredits": 3
+              },
+              {
+                "subject": "Career Development",
+                "sourceCredits": 1
+              }
+            ],
+            "minimumPassingScore": 80,
+            "recommendationStart": "2026-12-01",
+            "recommendationEnd": "2029-11-30",
+            "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=44b420cd-74f2-f111-84e9-6045bd05ae93&oid=3fdb1492-e04f-e911-a97b-000d3a363c81&org=Google"
           }
-        ]
+        ],
+        "overlapNote": "Each version 3 certificate includes one credit in Career Development. If you complete Cybersecurity and Business Intelligence, ask whether that subject counts twice before budgeting for 17 credits. A listing under both Google and Coursera describes the same certificate."
       }
     },
     {

@@ -1,0 +1,50 @@
+{
+  "kind": "curated-research-packet",
+  "checkedOn": "2026-12-12",
+  "topic": "legacy-older",
+  "summary": "TESU allows up to half of the courses in specified business areas of study and undergraduate business certificates to be over ten years old at the most recent application, with remaining area credits current. Its BSBA professional Business Administration Capstone has a separate five-year limit. Science and Technology BS and AS professional credits over ten years need a Demonstration of Currency. Liberty’s 2026–27 online undergraduate catalog offers lifetime acceptance except for courses faculty determine change significantly.",
+  "limits": "These rules do not predict the course match or credits an individual will receive. The TESU business rule is about courses in the area of study, not half the entire degree. Liberty requires semester conversion, assesses content and hours separately, and may require additional hours. TESU assigns approved institutional credit by level and applies duplicates only once.",
+  "extraction": "Exact visible text with whitespace normalized and inline nodes separated by spaces. Each observed status, byte length and SHA-256 refers to the full HTTP response body fetched through managed egress. This curated packet contains selected excerpts, not full HTTP bytes.",
+  "sources": [
+    {
+      "requestedUrl": "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/university-policies-and-procedures/undergraduate-academic-policies/degree-policies/degree-requirements/",
+      "observedStatus": 200,
+      "effectiveUrl": "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/university-policies-and-procedures/undergraduate-academic-policies/degree-policies/degree-requirements/",
+      "exit": 0,
+      "observedAt": "2026-12-12T15:58:25.535932+00:00",
+      "bytes": 52880,
+      "sha256": "7f2ab306e48a945fff2e1ceff65f972a342534ba603fb6733aa046bc035e829a",
+      "title": "Thomas Edison State University - Degree Requirements",
+      "excerpts": [
+        "Degree Requirements In the degree programs listed below, if professional credits are more than 10 years old, a Demonstration of Currency (DOC) is required: Bachelor of Science (Science and Technology) Associate in Science (Science and Technology) For Bachelor of Science in Business Administration (BS/BSBA) degree areas of study and undergraduate business certificates, 50 percent of the courses may be older than 10 years from the most current date of application to the University and still apply toward the area of study. The remaining area of study credits must be current, completed within 10 years of the most current date of application to the University. Within the BSBA Professional Business Requirements, the Business Administration Capstone course has a currency limitation of no more than five years old in order to apply toward the Professional Business Requirements requirement. If the course is older than five years, students are required to retake the current version of the course."
+      ]
+    },
+    {
+      "requestedUrl": "https://tesu.smartcatalogiq.com/current/undergraduate-catalog/methods-of-learning-and-earning-credit/transfer-credit/",
+      "observedStatus": 200,
+      "effectiveUrl": "https://tesu.smartcatalogiq.com/current/undergraduate-catalog/methods-of-learning-and-earning-credit/transfer-credit/",
+      "exit": 0,
+      "observedAt": "2026-12-12T15:58:25.588561+00:00",
+      "bytes": 57891,
+      "sha256": "a6b3df07f675efbccf821dd8fb4351807ef252566147229a0dbb5921defdeba4",
+      "title": "Thomas Edison State University - Transfer Credit",
+      "excerpts": [
+        "minimum grade of C for English composition courses and the area of study for all degrees; some degree programs have requirements around the age of courses used in the area of study; institutionally accredited course work, approved under the TESU Transfer Credit Policy and Guidelines, is assigned a course equivalency at the same level (1000/2000 or 3000/4000); duplicate transfer and institutional credits will only be applied to degree requirements once. If your credits were earned on a quarter system, the following conversion applies: 2 quarter hours = 1.33 semester hours"
+      ]
+    },
+    {
+      "requestedUrl": "https://catalog.liberty.edu/undergraduate/academic-support/academic-information-policies-online-program/",
+      "observedStatus": 200,
+      "effectiveUrl": "https://catalog.liberty.edu/undergraduate/academic-support/academic-information-policies-online-program/",
+      "exit": 0,
+      "observedAt": "2026-12-12T15:58:25.704659+00:00",
+      "bytes": 189982,
+      "sha256": "1a4735ad5d0b9b4e442bdd8babfe3af397ff641b8f932781ac5c8a8d597311ad",
+      "title": "Academic Information and Policies - Online Program | Liberty University Course Catalog",
+      "excerpts": [
+        "Catalog 2026-2027",
+        "Coursework must be similar in content and scope of courses offered at Liberty University by at least 60%. Courses that are not significantly similar to a Liberty University course may transfer as elective credit. Elective credit is coded as 1XX, 2XX, 3XX or 4XX, depending on the level of the course. Credit Hours: Coursework must be at least 2/3rds the number of hours required by Liberty. The 2/3 rule may create a shortage of credit hours (all coursework is met, but a total of 60 or 120 hours is not). Additional credit must be taken to meet the credit hour requirement. Conversion: Liberty University operates on the semester system. Courses completed under a different credit hour system must be converted to the semester system. Age of credit: Liberty offers a lifetime acceptance of credit, with the exception of those courses wherein the University faculty has determined the course content changes significantly over time."
+      ]
+    }
+  ]
+}

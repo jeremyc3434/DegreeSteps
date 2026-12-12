@@ -1,0 +1,67 @@
+{
+  "kind": "curated-research-packet",
+  "checkedOn": "2026-12-12",
+  "topic": "legacy-military",
+  "summary": "VA directs Army, Navy, Marines and Coast Guard to JST and Air Force and Space Force to Parchment. Receiving schools decide credit. College Board lists DANTES first-attempt funding for eligible candidates, administrative fee waivers at qualifying centers, and self-funded retakes after a three-month wait. Liberty online 2026–27 lists $250 per undergraduate credit for qualifying verified military students and spouses. TESU lists $250 per credit for eligible non-nursing undergraduates from the August 2026 term, approved June 12, 2026.",
+  "limits": "Service transcripts and ACE recommendations do not guarantee credit. DANTES funds once per CLEP subject and veteran benefits follow separate rules. Tuition rates are not total costs or guaranteed coverage. Liberty specifies program exclusions, separate military-child terms and nonretroactive verification. TESU lists distinct eligibility categories, does not include veterans as a standalone rate category, and lists fees and extra text/material costs. Its application fee waiver is separate from rate eligibility.",
+  "extraction": "Exact visible text with whitespace normalized and inline nodes separated by spaces. Each observed status, byte length and SHA-256 refers to the full HTTP response body fetched through managed egress. This curated packet contains selected excerpts, not full HTTP bytes.",
+  "sources": [
+    {
+      "requestedUrl": "https://www.va.gov/resources/how-do-i-get-college-credits-for-my-military-service/",
+      "observedStatus": 200,
+      "effectiveUrl": "https://www.va.gov/resources/how-do-i-get-college-credits-for-my-military-service/",
+      "exit": 0,
+      "observedAt": "2026-12-12T15:58:25.395309+00:00",
+      "bytes": 47453,
+      "sha256": "648959d277f06774d3bffce559893e77842de6e393df801c7fb987a8e0a3591a",
+      "title": "How Do I Get College Credits For My Military Service? | Veterans Affairs",
+      "excerpts": [
+        "How do I get college credits for my military service? As an active-duty service member, Veteran, or member of the National Guard or Reserve, you’ll need to request your transcript from your branch of service and share it with schools. Each school then decides how many credits they’ll accept. Follow these instructions to request your transcript: For the Army, Navy, Marines, or Coast Guard, submit a request on the Joint Services Transcript (JST) website. Submit an official transcript request on the JST website For the Air Force or Space Force, submit a request on the Parchment website. Request a transcript on the Parchment website Your transcript shows how many credits the American Council on Education (ACE) recommends for experiences like these: Military Occupational Specialty (MOS) training Army Advanced Individual Training (AIT) Military jobs Completed courses Your transcript may also list courses or jobs not evaluated by ACE."
+      ]
+    },
+    {
+      "requestedUrl": "https://clep.collegeboard.org/clep-military-benefits",
+      "observedStatus": 200,
+      "effectiveUrl": "https://clep.collegeboard.org/clep-military-benefits",
+      "exit": 0,
+      "observedAt": "2026-12-12T15:58:25.911301+00:00",
+      "bytes": 33813,
+      "sha256": "d3c97a676b3c716cbc80851583b2c2c811b30e3022432d6b239dc53750f7bb54",
+      "title": "CLEP Military Benefits – CLEP | College Board",
+      "excerpts": [
+        "To help military service members as well as eligible spouses and civil service employees reach their education goals, the U.S. government fully funds CLEP exams and administration fees so you can save money toward your degree. These benefits are available to: Military personnel (active duty, reserve, National Guard): Army, Navy, Marine Corps, U.S. Coast Guard, Army Reserve, Air Force Reserve, Marine Corps Reserve, Navy Reserve, Coast Guard Reserve, Army, and Air National Guard. Spouses of: Coast Guard (active and reserve) and SpouseWorks eligible m ilitary spouses (formerly MyCAA). Civilian employees of: Air Force (must test at on-base or U.S. fully funded test centers). Veterans: If you're a veteran, you may be eligible to receive education benefits under the Forever G.I. Bill. Save Money Toward Your Education CLEP exams are funded through the Defense Activity for Non-Traditional Education Support (DANTES) so you can focus on maximizing education benefits or making education benefits go further. Savings include:",
+        "Funded exam fees: Eligible first-time test takers will have their exam fee funded by DANTES. Administration fees waived: DANTES-funded test centers and all on-base military test centers will also waive the administration fee for DANTES-funded test takers.",
+        "What is the military retest policy? If you want to retake an exam previously funded by DANTES, you must wait three months and self-pay the exam fee and any administrative fees required by the test center. DANTES will only provide funding once for each CLEP exam subject."
+      ]
+    },
+    {
+      "requestedUrl": "https://www.liberty.edu/military/benefits/online-students/tuition-discount/",
+      "observedStatus": 200,
+      "effectiveUrl": "https://www.liberty.edu/military/benefits/online-students/tuition-discount/",
+      "exit": 0,
+      "observedAt": "2026-12-12T15:58:26.575003+00:00",
+      "bytes": 117775,
+      "sha256": "d2ee343835fd943a2d0eb190a63f01f239d50634235171fa0a9aa66a97fcd58c",
+      "title": "LUO Military Tuition Discount | Military Affairs | Liberty University",
+      "excerpts": [
+        "Qualified online military students and military spouses ( as defined by Liberty University ) are eligible to receive a discount on the cost of tuition upon successfully verifying their military status. 2026-2027 Academic Year Undergraduate For undergraduate programs (Certificate, Associates, and Bachelors), the tuition rate is $250 per credit hour, which is the Tuition Assistance cap for Army, Air Force and Space Force, Navy, Marines, and Coast Guard.",
+        "Note that there are some program exclusions. For questions about your specific program of study, see Student Financial Services . Criteria Students who meet any of the below criteria may qualify for the discounted online military tuition rate: Active Duty Reserve/National Guard Veterans/Retirees Spouses of Service Members and Veterans/Retirees Current Department of War Employees Military Children We recognize the sacrifice military members and their families make. As a thank-you, we now offer a 15% discount off our regular full- or part-time tuition rates for new online students, regardless of age, whose parent(s) served honorably in the military.* Eligibility and Important Policies Service members/veterans of the U.S. Armed Forces qualify after basic training has been completed (as defined in 10 U.S.C. § 101(a)(4)). State Guard does not qualify. Veterans must have a Character of Service that is: Honorable, Under Honorable Conditions or General.",
+        "If you apply to a new program, change degree levels, or break enrollment, you will be required to resubmit documentation that meet the current eligibility requirements. The discount is only awarded once acceptable ID.me verification and/or supplemental documentation is received and reviewed by the Office of Military Affairs. Benefits are not awarded retroactively. ID.me verification must be received for military children during the first semester of their current program. Students must be pursuing an online degree program at the Certificate, Associate’s, Bachelor’s, Master’s, or Doctoral level. Students enrolled in a Residential program or the Willmington School of the Bible do not qualify."
+      ]
+    },
+    {
+      "requestedUrl": "https://www.tesu.edu/tuition-financial-aid/tuition-fees/military-veteran/index.php",
+      "observedStatus": 200,
+      "effectiveUrl": "https://www.tesu.edu/tuition-financial-aid/tuition-fees/military-veteran/index.php",
+      "exit": 0,
+      "observedAt": "2026-12-12T15:58:26.187988+00:00",
+      "bytes": 133349,
+      "sha256": "4950a1e0bc4a10840412d08bf9801bdda9ff634dda8b63b8518be10fcc7035db",
+      "title": "Military Undergraduate Tuition | Thomas Edison State University",
+      "excerpts": [
+        "For non-nursing undergraduate degree programs only. Military Tuition: $250 per credit TECEP Exams Lower Level TECEP Exams (100-200): $54 per credit Upper Level TECEP Exams (300-400): $81 per credit Application fee*: $50 Graduation Audit Fee: $98 * (currently waived for military and veteran students) The Military Tuition rate is offered to Active Duty, Air/Army National Guard, and Reserve Servicemembers, their spouses and dependents, and Department of Defense Civil Service employees. Tuition is paid at the time of course registration. Text and materials are extra and cost varies per course. Students can order textbooks and course materials directly from:",
+        "All tuition and fees listed here were approved on June 12, 2026, by the Board of Trustees of TESU and are effective August 2026 term. Tuition and fees are subject to change."
+      ]
+    }
+  ]
+}

@@ -724,7 +724,7 @@ const searchContracts={
   "credit-sources/fema/index.html": "3aba0410c902f53bbc6a82f7f71d1677f435daead3f53fcd1ccc0566eca57b29",
   // Issue #56 deliberately corrects the ACE-window description. The canonical
   // and title remain unchanged; every other retained search hash is preserved.
-  "credit-sources/google-certificates/index.html": "468336935f93913c3d064556650518de4e4ddd268573bb8982bff60b27ab1426",
+  "credit-sources/google-certificates/index.html": "a3ebd7294e24ae10ae231a33a3477b6961720187ae93601d83e3130e16f6dcce",
   "credit-sources/index.html": "c8633d10ae2a0b1c8c2390be58945349f11e443d7d98406840d41b700ceb7cb2",
   "credit-sources/lawshelf/index.html": "40571b394672c0745f3eec5ce0d45c9ba23596c793632294eee4540a57d1a2be",
   "credit-sources/microsoft-exams/index.html": "785ec933925df288ff2805510acadd76d7f22fbb3bf984708fc14dc1ef13d4bb",
@@ -762,17 +762,17 @@ const searchContracts={
   "resources/index.html": "c95e1249b012561d5f5d3d29b088482ff635057576023e775ff65408553446ba",
   "schools/charter-oak-state-college/index.html": "1674e7936ea80405bd5d46b1570bc991e35f8f6bb0cdbb2cfe65d201ed24a6b5",
   // Search copy refresh (GRO-38): title/description now lead with the page's own cost and transfer facts; canonical unchanged.
-  "schools/east-texas-aandm-university/index.html": "e20041a6c1b8112f1e0bd5fe27f839180e91b0be9decee0969aff4a4b272a968",
+  "schools/east-texas-aandm-university/index.html": "675e3c46fab83885f055be3f514851c814ed13ba3d7fd276b0cc222175453335",
   "schools/index.html": "5f12c6f6f35160f602482287f0a6053abfe4b369895a0625f8cb255212f4a797",
   "schools/liberty-university/index.html": "12f10e01f6c955339d7619b90d92369d2f85df6037f513472f9cdce860d0dfa6",
   "schools/pierpont-community-and-technical-college/index.html": "48bbbdb0e1f955570bc46297ee056e507e97832f1f7c7af25a41afa54f1505ce",
   // Search copy refresh (GRO-38): title/description now lead with the page's own cost and transfer facts; canonical unchanged.
   "schools/purdue-global/index.html": "b2abc141e5a75c015be80edfd2ca0434f9e2ea0dc9206876be3675ede65cb52c",
   // Search copy refresh (GRO-38): title/description now lead with the page's own cost and transfer facts; canonical unchanged.
-  "schools/south-college/index.html": "872fc8f5a6dbaa868d1eb1ad9fe03e9236b19cdacb56e8ae29d0333938ec1e94",
+  "schools/south-college/index.html": "1d27835bf0bb44ce263537617c8b010944148365d719b44a6a7595d70c42f796",
   "schools/southern-new-hampshire-university/index.html": "238bc53dcff7fcc77ada9fbf66178dea731f85948aa79374b24d3b3aa935fcdd",
   "schools/thomas-edison-state-university/index.html": "aa649d6bcbf499454e89d9e37aefc774f053ade338de1f1c8e3e659ddcf75f8c",
-  "schools/university-of-maine-at-presque-isle/index.html": "ecc8d6c57cdfd3ffe8f02ceb0e590941fdd7aaca585956d58d232608f999cbe0",
+  "schools/university-of-maine-at-presque-isle/index.html": "c7b9aec8eff12c17dcea8fb894e2720f842ec620ec8b64a7300d04f9af0045ee",
   "schools/western-governors-university/index.html": "b031d27d5b071ab3f725865c41afffe4b0cabdbc02dae897c065b5aee9968ca6",
   "terms/index.html": "9cf7f6a3f2ba721abe02b0953d990a84893b1b6aa95a680d85ac80bed311f20d"
 };
