@@ -44,6 +44,46 @@ test('public routes serve real HTML while app/account routes stay outside search
  const homepage=await(await worker.fetch(new Request(origin+'/'),{},{})).text();assert(!homepage.includes('id="portal-question-title"'));assert(homepage.includes('Find my fastest path'));
  const sitemap=await worker.fetch(new Request(origin+'/sitemap.xml'),{},{});assert.match(sitemap.headers.get('Content-Type'),/xml/);
 });
+test('legacy email links remove the query before any workspace or asset request',async()=>{
+ const token='X'.repeat(43);
+ for(const method of ['GET','HEAD']){
+  for(const [base,destination] of [[origin,origin],['https://www.degreesteps.com','https://degreesteps.com']]){
+   for(const [query,fragment] of [[token+'&other=discard',token],[token+'&reopen=again',''],['bad%2Ftoken','']]){
+    const r=await worker.fetch(new Request(base+'/plan.html?reopen='+query,{method}),{},{});
+    assert.equal(r.status,302);
+    assert.equal(r.headers.get('Location'),destination+'/reopen-plan.html#'+fragment);
+    assert.equal(r.headers.get('Cache-Control'),'private, no-store');
+    assert.equal(r.headers.get('Referrer-Policy'),'no-referrer');
+    assert.match(r.headers.get('X-Robots-Tag'),/noindex/);
+    assert.equal(r.body,null);
+   }
+  }
+ }
+});
+test('built Worker stores and recovers a private copy even when email delivery is unavailable',async t=>{
+ const done=noNetwork(t),f=fixture(t,false);
+ const headers={'X-Plan-Email-Request':'1'};
+ const snapshot={version:3,profile:{degree:'Business'},learning:[{id:'history',credits:4,creditSystem:'quarter',status:'completed'}],sheet:{notes:{history:'Private note'}}};
+ const response=await f.call('/api/plan-email',{method:'POST',headers,body:{
+  sourcePath:'/plan.html',email:'student@example.com',snapshot,updates:false,consentVersion:'plan-email-workspace-v2'
+ }});
+ assert.equal(response.status,200);
+ const receipt=await response.json();
+ assert.equal(receipt.sent,false);assert.equal(receipt.fallback,true);
+ const {origin:host,pathname,search,hash}=new URL(receipt.reopenUrl);
+ assert.equal(host,origin);assert.equal(pathname,'/reopen-plan.html');assert.equal(search,'');
+ const token=hash.slice(1);assert.match(token,/^[A-Za-z0-9_-]{43}$/);
+ const row=f.sqlite.prepare('SELECT reopen_token_hash,send_status FROM plan_email_requests').get();
+ assert.equal(row.reopen_token_hash,createHash('sha256').update(token).digest('hex'));
+ assert.equal(row.send_status,'not_configured');
+ const page=await f.call(pathname);assert.equal(page.headers.get('Cache-Control'),'no-store');
+ assert.match(await page.text(),/program-catalog\.js[^]*?account-client\.js[^]*?reopen-plan\.js/);
+ const reopened=await f.call('/api/plan-email/reopen',{method:'POST',headers,body:{token}});
+ assert.equal(reopened.status,200);assert.equal(reopened.headers.get('Cache-Control'),'private, no-store');
+ const data=await reopened.json();assert.deepEqual(data.snapshot,snapshot);assert(!Object.hasOwn(data,'email'));
+ assert.equal(f.sqlite.prepare('SELECT COUNT(*) AS n FROM portal_profiles').get().n,0);
+ done();
+});
 test('bulk course upload serves private workspace HTML and exact same-origin binary/module assets',async()=>{
  const page=await worker.fetch(new Request(origin+'/import-courses.html'),{},{});assert.equal(page.status,200);assert.equal(page.headers.get('Cache-Control'),'no-store');assert.match(page.headers.get('X-Robots-Tag'),/noindex/);assert.match(await page.text(),/Add your courses in one upload/);
  for(const [path,type]of[['/data/credit-import-template.xlsx','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'],['/vendor/pdfjs/pdf.worker.mjs','application/javascript; charset=utf-8'],['/vendor/pdfjs/pdf.mjs','application/javascript; charset=utf-8']]){const expected=readFileSync(new URL('./dist'+path,import.meta.url)),response=await worker.fetch(new Request(origin+path),{},{});assert.equal(response.status,200);assert.equal(response.headers.get('Content-Type'),type);assert.equal(response.headers.get('X-Content-Type-Options'),'nosniff');assert.deepEqual(Buffer.from(await response.arrayBuffer()),expected);}

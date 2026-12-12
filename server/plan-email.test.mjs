@@ -20,8 +20,11 @@ function fixture(t,{resend=true,user={id:'owner-1'},providerStatus=200}={}){
  return{sqlite,env,sent,growth,rows:()=>sqlite.prepare('SELECT * FROM plan_email_requests ORDER BY created_at').all()};
 }
 const post=(body,{headers={},ip='203.0.113.7'}={})=>new Request(origin+'/api/plan-email',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json','X-Plan-Email-Request':'1','Sec-Fetch-Site':'same-origin','CF-Connecting-IP':ip,...headers},body:typeof body==='string'?body:JSON.stringify(body)});
+const exchange=(token,headers={})=>new Request(origin+'/api/plan-email/reopen',{method:'POST',
+ headers:{Origin:origin,'Content-Type':'application/json','X-Plan-Email-Request':'1',...headers},
+ body:JSON.stringify({token})});
 const call=(f,request,at=now)=>handlePlanEmail(request,f.env,{now:at});
-const base=(extra={})=>({email:'student@example.com',sourcePath:'/degree-plans/synthetic-bs-business/',planId:'synthetic-bs-business',consentVersion:planEmailInternals.CONSENT_VERSION,...extra});
+const base=(extra={})=>({email:'student@example.com',sourcePath:'/degree-plans/synthetic-bs-business/',planId:'synthetic-bs-business',consentVersion:extra.sourcePath==='/plan.html'?'plan-email-workspace-v2':'plan-email-v1',...extra});
 const draft={version:3,profile:{name:''},selectedPathwayId:'synthetic-bs-business',learning:[{id:'c1',title:'Synthetic course'},{id:'c2',title:'Second course'}]};
 
 test('migration 0029 creates the request and rate-limit tables and allows the new growth events',t=>{
@@ -64,21 +67,21 @@ test('honeypot answers like a success and stores and sends nothing',async t=>{
 test('sends one email with the reopen link, one-click unsubscribe headers and the postal address, and stores only token hashes',async t=>{
  const f=fixture(t),r=await call(f,post(base({updates:true})));
  assert.equal(r.status,200);const data=await r.json();assert.equal(data.ok,true);assert.equal(data.sent,true);assert.equal(data.fallback,false);
- assert.match(data.reopenUrl,/^https:\/\/plans\.synthetic\.invalid\/plan\.html\?reopen=[A-Za-z0-9_-]{43}$/);
+ assert.match(data.reopenUrl,/^https:\/\/plans\.synthetic\.invalid\/reopen-plan\.html#[A-Za-z0-9_-]{43}$/);
  assert.equal(f.sent.length,1);const mail=f.sent[0].body;
  assert.deepEqual(mail.to,['student@example.com']);assert.match(mail.subject,/Synthetic BS Business/);
  assert(mail.text.includes(data.reopenUrl));assert(mail.html.includes(data.reopenUrl));assert.match(mail.text,/1 Synthetic Way/);assert.match(mail.text,/account\.html\?mode=signup/);
  assert.match(mail.headers['List-Unsubscribe'],/^<https:\/\/plans\.synthetic\.invalid\/api\/plan-email\/unsubscribe\?token=[A-Za-z0-9_-]{43}>$/);assert.equal(mail.headers['List-Unsubscribe-Post'],'List-Unsubscribe=One-Click');
  assert.equal(f.sent[0].init.headers['Idempotency-Key'].startsWith('plan-email/'),true);
  const [row]=f.rows();assert.equal(row.send_status,'sent');assert.equal(row.updates_opt_in,1);assert.equal(row.plan_id,'synthetic-bs-business');assert.equal(row.expires_at-row.created_at,365*DAY);
- assert.match(row.consent_text,/occasional updates/);const token=data.reopenUrl.split('reopen=')[1];
+ assert.match(row.consent_text,/occasional updates/);const token=data.reopenUrl.split('#')[1];
  assert(!JSON.stringify(row).includes(token));assert.match(row.reopen_token_hash,/^[0-9a-f]{64}$/);
  assert.deepEqual(f.growth,[{event:'plan_email_requested',context:'degree-plan',planId:'synthetic-bs-business',detail:'sent'}]);
 });
 
 test('without an email provider the plan is still saved and a copyable link is returned',async t=>{
  const f=fixture(t,{resend:false}),r=await call(f,post(base()));
- assert.equal(r.status,200);const data=await r.json();assert.equal(data.sent,false);assert.equal(data.fallback,true);assert.match(data.reopenUrl,/reopen=/);
+ assert.equal(r.status,200);const data=await r.json();assert.equal(data.sent,false);assert.equal(data.fallback,true);assert.match(data.reopenUrl,/reopen-plan\.html#/);
  const [row]=f.rows();assert.equal(row.send_status,'not_configured');assert.equal(row.updates_opt_in,0);assert.equal(f.growth[0].detail,'saved');
  const failing=fixture(t,{providerStatus:500}),failed=await (await call(failing,post(base()))).json();assert.equal(failed.sent,false);assert.equal(failing.rows()[0].send_status,'failed');assert.equal(failing.rows()[0].send_error,'provider_unavailable');
  assert.equal(failing.sqlite.prepare('SELECT count FROM email_send_days').get().count,0,'a failed send gives back its daily slot');
@@ -97,24 +100,71 @@ test('daily limits: five per IP hash and three per normalized email hash; no raw
  const dump=JSON.stringify(g.sqlite.prepare('SELECT * FROM plan_email_rate_limits').all());assert(!dump.includes('203.0.113.7'));assert(!dump.includes('example.com'));
 });
 
+test('workspace consent is versioned separately from public pages and old valid links still open',async t=>{
+ const f=fixture(t),workspace=base({sourcePath:'/plan.html',snapshot:draft});
+ for(const body of [{...workspace,consentVersion:'plan-email-v1'},base({consentVersion:'plan-email-workspace-v2'})]){
+   const response=await call(f,post(body));
+   assert.equal(response.status,400);assert.equal((await response.json()).code,'consent_outdated');
+ }
+ assert.equal(f.rows().length,0);assert.equal(f.sent.length,0);
+ const result=await (await call(f,post(workspace))).json();
+ const row=f.rows()[0];
+ assert.equal(row.consent_version,'plan-email-workspace-v2');
+ assert.equal(row.consent_text,'Anyone with the link can open this copy, including your courses and private notes. Check your email address before sending. Privacy Policy: https://degreesteps.com/privacy/#plan-email');
+ assert.equal(row.updates_opt_in,0);
+ await call(f,post({...workspace,updates:true}),now+1);
+ assert.equal(f.rows()[1].consent_text,row.consent_text+' '+planEmailInternals.UPDATES_TEXT);
+ await call(f,post(base()),now+2);
+ assert.equal(f.rows()[2].consent_version,'plan-email-v1');
+ assert.equal(f.rows()[2].consent_text,planEmailInternals.CONSENT_TEXT);
+ f.sqlite.prepare('UPDATE plan_email_requests SET consent_version=?,consent_text=? WHERE id=?').run('plan-email-v1',planEmailInternals.CONSENT_TEXT,row.id);
+ const old=await call(f,exchange(new URL(result.reopenUrl).hash.slice(1)));
+ assert.equal(old.status,200);assert.deepEqual((await old.json()).snapshot,draft);
+});
+
+test('workspace structure limits apply before delivery and on retrieval of previously stored snapshots',async t=>{
+ const f=fixture(t),workspace=base({sourcePath:'/plan.html',snapshot:draft});
+ const invalid=[
+   ...['__proto__','prototype','constructor','x'.repeat(257)].map(key=>JSON.stringify({...draft,sheet:{notes:[{[key]:'private'}]}})),
+   JSON.stringify({...draft,deep:Array.from({length:30}).reduce(value=>[value],0)}),
+   JSON.stringify({...draft,wide:Array(50000).fill(0)}),
+   JSON.stringify({...draft,credits:'overflow'}).replace('"overflow"','1e400')
+ ];
+ for(const raw of invalid){
+   const payload=JSON.stringify(workspace).replace(JSON.stringify(draft),()=>raw);
+   const response=await call(f,post(payload));
+   assert.equal(response.status,400);assert.equal((await response.json()).code,'invalid_plan');
+ }
+ assert.equal(f.rows().length,0);assert.equal(f.sent.length,0);
+ assert.equal(f.sqlite.prepare('SELECT count(*) n FROM plan_email_rate_limits').get().n,0);
+ const result=await (await call(f,post(workspace))).json();
+ const token=new URL(result.reopenUrl).hash.slice(1);
+ for(const raw of [...invalid,'{broken','{}',null]){
+   f.sqlite.prepare('UPDATE plan_email_requests SET plan_snapshot_json=?').run(raw);
+   const response=await call(f,exchange(token)),body=await response.json();
+   assert.equal(response.status,503);assert.equal(body.code,'snapshot_unavailable');
+   assert.equal(Object.hasOwn(body,'snapshot'),false);assert.equal(Object.hasOwn(body,'planId'),false);
+ }
+});
+
 test('workspace requests keep the exact draft, reject oversized drafts cleanly, and reopen restores it',async t=>{
  const f=fixture(t,{resend:false});
  const r=await (await call(f,post(base({sourcePath:'/plan.html',planId:'synthetic-bs-business',snapshot:draft})))).json();
- assert.equal(r.sent,false);const token=r.reopenUrl.split('reopen=')[1];
- const reopened=await call(f,new Request(origin+'/api/plan-email/reopen?token='+token));assert.equal(reopened.status,200);
+ assert.equal(r.sent,false);const token=r.reopenUrl.split('#')[1];
+ const reopened=await call(f,exchange(token));assert.equal(reopened.status,200);
  assert.deepEqual(await reopened.json(),{planId:'synthetic-bs-business',title:'Synthetic BS Business — Synthetic University',sourcePath:'/plan.html',snapshot:draft});
  const big=await call(f,post(base({sourcePath:'/plan.html',planId:undefined,snapshot:{...draft,profile:{note:'x'.repeat(planEmailInternals.MAX_SNAPSHOT)}}})));assert.equal(big.status,413);assert.equal((await big.json()).code,'too_large');
  assert.equal((await call(f,post(base({sourcePath:'/plan.html',planId:undefined,snapshot:{version:2}})))).status,400);
  assert.equal((await call(f,post(base({snapshot:draft})))).status,400,'public pages never send a draft');
- for(const bad of ['short','a'.repeat(43).replace(/a$/,'!'),'b'.repeat(43)])assert.equal((await call(f,new Request(origin+'/api/plan-email/reopen?token='+encodeURIComponent(bad)))).status,bad.length===43&&/^[A-Za-z0-9_-]+$/.test(bad)?404:404);
- assert.equal((await call(f,new Request(origin+'/api/plan-email/reopen?token='+token),now+366*DAY)).status,404,'expired links do not reopen');
+ for(const bad of ['short','a'.repeat(43).replace(/a$/,'!'),'b'.repeat(43)])assert.equal((await call(f,exchange(bad))).status,404);
+ assert.equal((await call(f,exchange(token),now+366*DAY)).status,404,'expired links do not reopen');
  const guide=await (await call(f,post(base({sourcePath:'/blog/synthetic-guide/',planId:undefined})))).json();const row=f.rows().at(-1);assert.equal(row.plan_title,'Synthetic guide title');assert.equal(row.plan_snapshot_json,null);assert(guide.reopenUrl);
 });
 
 test('unsubscribe: GET only confirms, POST and RFC 8058 one-click turn updates off for that address',async t=>{
  const f=fixture(t);await call(f,post(base({updates:true})));await call(f,post(base({updates:true,email:'STUDENT@example.com'}),{ip:'198.51.100.9'}));
  const link=f.sent[0].body.headers['List-Unsubscribe'].slice(1,-1),path=new URL(link).pathname+new URL(link).search;
- const confirm=await call(f,new Request(origin+path));assert.equal(confirm.status,200);assert.match(await confirm.text(),/<form method="post"/);assert.equal(f.rows()[0].unsubscribed_at,null,'GET changes nothing');
+ const confirm=await call(f,new Request(origin+path));assert.equal(confirm.status,200);const copy=await confirm.text();assert.match(copy,/<form method="post"/);assert.match(copy,/won’t change saved-plan alerts/);assert.doesNotMatch(copy,/Stop all DegreeSteps/);assert.equal(f.rows()[0].unsubscribed_at,null,'GET changes nothing');
  const one=await call(f,new Request(origin+path,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'List-Unsubscribe=One-Click'}));assert.equal(one.status,200);assert.equal(await one.text(),'Unsubscribed');
  for(const row of f.rows()){assert.equal(row.updates_opt_in,0);assert.equal(row.unsubscribed_at,now);}
  assert.deepEqual(f.growth.at(-1),{event:'plan_email_unsubscribed',context:'email',planId:'',detail:'one-click'});
@@ -132,6 +182,60 @@ test('owner export: sign-in and owner role required; JSON and spreadsheet-safe C
  assert(!JSON.stringify(data).includes('token'));
  const raw=new Uint8Array(await (await list({e:f.env,csv:true})).arrayBuffer());assert.deepEqual([...raw.slice(0,3)],[0xef,0xbb,0xbf]);const csv=new TextDecoder().decode(raw);assert.match(csv,/^Requested \(UTC\),Email/);assert.match(csv,/'=cmd@example.com/);assert(!/[0-9a-f]{64}/.test(csv));
  assert.equal((await handlePlanEmail(new Request(origin+'/api/admin/plan-email-requests?format=xml'),f.env,{now})).status,400);
+});
+
+test('an unstored plan never generates a dead email, even with an available provider',async t=>{
+ const f=fixture(t);
+ f.sqlite.exec("CREATE TRIGGER unavailable BEFORE INSERT ON plan_email_requests BEGIN SELECT RAISE(ABORT,'storage offline'); END");
+ assert.equal((await call(f,post(base()))).status,503);
+ assert.equal(f.sent.length,0);assert.equal(f.rows().length,0);assert.equal(f.growth.length,0);
+ assert.equal(f.sqlite.prepare('SELECT count(*) n FROM email_send_days').get().n,0);
+});
+
+test('a delivered link works before acknowledgement, even when recording delivery fails',async t=>{
+ const f=fixture(t);
+ f.sqlite.exec("CREATE TRIGGER unavailable BEFORE UPDATE OF send_status ON plan_email_requests BEGIN SELECT RAISE(ABORT,'status offline'); END");
+ let atDelivery;
+ const provider=f.env.EMAIL_FETCH;
+ f.env.EMAIL_FETCH=async(url,init)=>{
+   const token=JSON.parse(init.body).text.match(/reopen-plan\.html#([\w-]{43})/)[1];
+   atDelivery=await call(f,exchange(token));
+   return provider(url,init);
+ };
+ const response=await call(f,post(base({sourcePath:'/plan.html',snapshot:draft})));
+ assert.equal(response.status,200);assert.equal((await response.json()).sent,true);
+ assert.equal(atDelivery.status,200);assert.deepEqual((await atDelivery.json()).snapshot,draft);
+ assert.equal(f.sent.length,1);assert.equal(f.rows()[0].send_error,'delivery_unconfirmed');
+ const list=await call(f,new Request(origin+'/api/admin/plan-email-requests'));
+ assert.equal((await list.json()).items[0].send_status,'unconfirmed');
+});
+
+test('unknown delivery preserves a working fallback and the daily reservation without resending',async t=>{
+ const f=fixture(t);let attempts=0;
+ f.env.EMAIL_FETCH=async()=>{attempts++;throw Error('No response');};
+ const data=await (await call(f,post(base()))).json();
+ assert.equal(attempts,1);assert.equal(data.sent,false);assert.equal(data.fallback,true);
+ assert.equal(f.sqlite.prepare('SELECT count FROM email_send_days').get().count,1);
+ assert.equal((await call(f,exchange(new URL(data.reopenUrl).hash.slice(1)))).status,200);
+});
+
+test('private exchange requires a bounded same-origin body and never substitutes a public plan for a broken draft',async t=>{
+ const f=fixture(t,{resend:false});
+ for(const snapshot of [null,{...draft,learning:undefined},{...draft,learning:[null]}])
+   assert.equal((await call(f,post(base({sourcePath:'/plan.html',snapshot})))).status,400);
+ const data=await (await call(f,post(base({sourcePath:'/plan.html',snapshot:draft})))).json();
+ const url=new URL(data.reopenUrl),token=url.hash.slice(1);
+ assert.equal(url.search,'');
+ assert.equal((await call(f,new Request(origin+'/api/plan-email/reopen?token='+token))).status,405);
+ assert.equal((await call(f,exchange(token,{Origin:'https://elsewhere.invalid'}))).status,403);
+ assert.equal((await call(f,exchange(token,{'X-Plan-Email-Request':''}))).status,403);
+ assert.equal((await call(f,exchange('x'.repeat(300)))).status,413);
+ const response=await call(f,exchange(token));
+ assert.match(response.headers.get('cache-control'),/private, no-store/);
+ assert.equal(response.headers.get('referrer-policy'),'no-referrer');
+ assert.equal((await call(f,exchange(token),now+365*DAY)).status,404);
+ f.sqlite.exec("UPDATE plan_email_requests SET plan_snapshot_json='null'");
+ assert.equal((await call(f,exchange(token))).status,503);
 });
 
 test('retention deletes expired requests and old rate-limit rows',async t=>{
