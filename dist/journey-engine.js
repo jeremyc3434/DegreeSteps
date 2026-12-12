@@ -369,7 +369,17 @@
     return Boolean(probe.optimization?.budgetExhausted&&Planner.generate(program,input).validation.academicCountsValid);
   }
   function applyExistingCreditCurrencyReview(program, learning, match) {
-    const scope=({'curriculum-tesu-bsba-accounting':{area:'Accounting',group:'accounting-area',kind:'tesu-accounting-course-currency',prefix:'tesu-accounting-currency-'},'curriculum-tesu-bsba-finance':{area:'Finance',group:'finance-area',kind:'tesu-finance-course-currency',prefix:'tesu-finance-currency-'},'curriculum-tesu-bs-general-management':{area:'General Management',group:'business-area',kind:'tesu-business-course-currency',prefix:'tesu-general-management-currency-'},'curriculum-tesu-bsba-human-resources-organizational-management':{area:'Human Resources/Organizational Management',group:'business-area',kind:'tesu-business-course-currency',prefix:'tesu-human-resources-currency-'},'curriculum-tesu-bsba-marketing':{area:'Marketing',group:'business-area',kind:'tesu-business-course-currency',prefix:'tesu-marketing-currency-'}})[program?.id];
+    const business=(area,slug)=>({area,group:'business-area',kind:'tesu-business-course-currency',prefix:'tesu-'+slug+'-currency-'});
+    const scope=({
+      'curriculum-tesu-bsba-accounting':{area:'Accounting',group:'accounting-area',kind:'tesu-accounting-course-currency',prefix:'tesu-accounting-currency-'},
+      'curriculum-tesu-bsba-finance':{area:'Finance',group:'finance-area',kind:'tesu-finance-course-currency',prefix:'tesu-finance-currency-'},
+      'curriculum-tesu-bs-general-management':business('General Management','general-management'),
+      'curriculum-tesu-bsba-human-resources-organizational-management':business('Human Resources/Organizational Management','human-resources'),
+      'curriculum-tesu-bsba-marketing':business('Marketing','marketing'),
+      'curriculum-tesu-bs-computer-information-systems':business('Computer Information Systems','computer-information-systems'),
+      'curriculum-tesu-bs-healthcare-management':business('Healthcare Management','healthcare-management'),
+      'curriculum-tesu-bs-international-business':business('International Business','international-business')
+    })[program?.id];
     if (!scope || program.school !== 'Thomas Edison State University') return false;
     const requirements = new Map(list(program.requirements).map(row=>[row.id,row])), originals = new Map(list(learning).map(item=>[item.id,item]));
     const pending = list(match.completed).filter(placement=>{
@@ -384,7 +394,10 @@
     const aos=groups.find(group=>group.id===scope.group), capstone=groups.find(group=>group.id==='business-capstone');
     const validGroup=(group,ids,years,total,older)=>group&&group.maxAgeYears===years&&group.totalCredits===total&&group.maxOlderCredits===older&&Array.isArray(group.requirementIds)&&group.requirementIds.length===ids.length&&new Set(group.requirementIds).size===ids.length&&ids.every(id=>group.requirementIds.includes(id));
     const aosIds=list(program.requirements).filter(row=>row.subgroup==='area-of-study').map(row=>row.id), capstoneIds=list(program.requirements).filter(row=>row.code==='BUS-4210').map(row=>row.id);
-    const valid=review?.kind===scope.kind&&bound&&groups.length===2&&validGroup(aos,aosIds,10,18,9)&&validGroup(capstone,capstoneIds,5,3,0)&&aosIds.reduce((sum,id)=>sum+number(requirements.get(id).credits),0)===18&&capstoneIds.reduce((sum,id)=>sum+number(requirements.get(id).credits),0)===3;
+    // TESU counts courses. Nine credits is the equivalent only in these six equal, three-credit slots.
+    const equalSlots=program.creditSystem==='semester' && aosIds.length===6 && capstoneIds.length===1 &&
+      [...aosIds,...capstoneIds].every(id=>number(requirements.get(id).credits)===3);
+    const valid=review?.kind===scope.kind&&bound&&groups.length===2&&equalSlots&&validGroup(aos,aosIds,10,18,9)&&validGroup(capstone,capstoneIds,5,3,0);
     program.unresolved=[...list(program.unresolved)];
     if (!valid) {
       program.unresolved.push({field:'existing-credit-currency',message:'DegreeSteps needs to restore the source-bound TESU '+scope.area+' course-age rule before relying on these existing course placements.'});
@@ -394,8 +407,8 @@
       const placements=pending.filter(placement=>group.requirementIds.includes(placement.requirementId));
       if (!placements.length) continue;
       const message=group.id===scope.group
-        ? 'Use your original completion dates and most recent TESU application date for the '+scope.area+' course-age review. At least 9 of the 18 '+scope.area+' area-of-study credits must be within ten years of that application date; up to 9 older credits may still apply. These existing placements remain proposed until that individual review is recorded.'
-        : 'Use your original BUS-4210 completion date and most recent TESU application date for the capstone course-age review. The business capstone must be within five years of that application date. Its existing placement remains proposed until that individual review is recorded.';
+        ? 'Compare your completion dates with your most recent TESU application date. Up to half of your '+scope.area+' area-of-study courses may be more than ten years old. In this plan, that means 3 of 6 courses (9 of 18 semester credits). The remaining credits must be within ten years. These placements stay proposed until reviewed.'
+        : 'Compare your BUS-4210 completion date with your most recent TESU application date. If the business capstone was more than five years old then, TESU requires you to retake the current version. This placement stays proposed until reviewed.';
       program.unresolved.push({id:scope.prefix+group.id,field:'existing-credit-currency',owner:'student',status:'personal-task',sourceIds:[...review.sourceIds],requirementIds:placements.map(placement=>placement.requirementId),learningIds:[...new Set(placements.map(placement=>placement.learningId))],message});
     }
     return true;

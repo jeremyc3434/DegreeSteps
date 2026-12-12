@@ -10,6 +10,8 @@ const PlanEmail=(()=>{
   const DAY=86400000,RETENTION_DAYS=365,IP_DAILY_LIMIT=5,EMAIL_DAILY_LIMIT=3,MAX_BODY=220000,MAX_SNAPSHOT=200000,MAX_LIST=5000,MAX_COURSES=2000;
   const CONSENT_VERSION='plan-email-v1';
   const CONSENT_TEXT='DegreeSteps will email this plan and a private link to reopen it. Privacy Policy: https://degreesteps.com/privacy/';
+  const WORKSPACE_CONSENT_VERSION='plan-email-workspace-v2';
+  const WORKSPACE_CONSENT_TEXT='Anyone with the link can open this copy, including your courses and private notes. Check your email address before sending. Privacy Policy: https://degreesteps.com/privacy/#plan-email';
   const UPDATES_TEXT='Send me occasional updates when transfer rules or prices change.';
   const TOKEN=/^[A-Za-z0-9_-]{43}$/,PLAN=/^[a-z0-9][a-z0-9-]{0,127}$/;
   const SOURCE=/^\/(?:plan\.html|degree-plans\/[a-z0-9-]{1,128}\/|(?:blog|guides)\/[a-z0-9-]{1,128}\/)$/;
@@ -43,11 +45,12 @@ const PlanEmail=(()=>{
     if(!/^application\/json(?:;|$)/i.test(request.headers.get('Content-Type')||''))fail(415,'Send the form as JSON.','json_required');
   }
   const TOO_LARGE='This plan is too large to email. Create a free account to save it instead.';
-  async function readJson(request){
-    const length=Number(request.headers.get('Content-Length'));if(Number.isFinite(length)&&length>MAX_BODY)fail(413,TOO_LARGE,'too_large');
+  async function readJson(request,limit=MAX_BODY){
+    const limitError=limit===MAX_BODY?TOO_LARGE:'This link is not complete.';
+    const length=Number(request.headers.get('Content-Length'));if(Number.isFinite(length)&&length>limit)fail(413,limitError,'too_large');
     const reader=request.body?.getReader();if(!reader)fail(400,'Enter your email.','invalid_request');
     const chunks=[];let size=0;
-    for(;;){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>MAX_BODY){await reader.cancel().catch(()=>{});fail(413,TOO_LARGE,'too_large');}chunks.push(value);}
+    for(;;){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>limit){await reader.cancel().catch(()=>{});fail(413,limitError,'too_large');}chunks.push(value);}
     let body;try{const merged=new Uint8Array(size);let offset=0;for(const chunk of chunks){merged.set(chunk,offset);offset+=chunk.byteLength;}body=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(merged));}catch{fail(400,'Send the form as JSON.','invalid_request');}
     if(!object(body))fail(400,'Enter your email.','invalid_request');
     return body;
@@ -60,8 +63,21 @@ const PlanEmail=(()=>{
   }
   // The exact local draft from the plan workspace (degreepath-guide-v3). Shape-checked and size-capped; never interpreted as HTML.
   function snapshot(value){
-    if(value===undefined||value===null)return null;
-    if(!object(value)||value.version!==3||!object(value.profile)||value.learning!==undefined&&(!Array.isArray(value.learning)||value.learning.length>MAX_COURSES))fail(400,'This plan could not be read. Reload the page and try again.','invalid_plan');
+    if(!object(value)||value.version!==3||!object(value.profile)||!Array.isArray(value.learning)||value.learning.length>MAX_COURSES||!value.learning.every(object))fail(400,'This plan could not be read. Reload the page and try again.','invalid_plan');
+    // Keep the JSON shape limits in sync with both portal backends. Check
+    // before serializing so deeply nested input never reaches JSON.stringify.
+    let nodes=0;
+    function inspect(item,depth=0){
+      if(depth>30||++nodes>50000)fail(400,'The plan structure is too complex.','invalid_plan');
+      if(item===null||typeof item==='boolean'||typeof item==='string'||Number.isFinite(item))return;
+      if(typeof item!=='object')fail(400,'The plan must contain valid JSON values.','invalid_plan');
+      if(Array.isArray(item)){for(const child of item)inspect(child,depth+1);return;}
+      for(const [key,child] of Object.entries(item)){
+        if(key.length>256||['__proto__','prototype','constructor'].includes(key))fail(400,'The plan contains an unsupported field.','invalid_plan');
+        inspect(child,depth+1);
+      }
+    }
+    inspect(value);
     const text=JSON.stringify(value);if(bytes(text)>MAX_SNAPSHOT)fail(413,TOO_LARGE,'too_large');
     return text;
   }
@@ -83,7 +99,7 @@ const PlanEmail=(()=>{
     const signup=origin+'/account.html?mode=signup&returnTo=%2Fplan.html',subject='Your DegreeSteps plan: '+title.slice(0,150);
     const summary=courses?courses+' course'+(courses===1?'':'s')+' in your plan.':'';
     const why='You asked DegreeSteps to email you this plan.'+(updates?' You also asked for occasional updates when transfer rules or prices change.':'');
-    const text=['Your plan: '+title,summary,'','Reopen your plan: '+reopenUrl,'','Save it to a free account to keep it on every device: '+signup,'','—',why,'Unsubscribe from DegreeSteps email: '+unsubscribeUrl,postal?'DegreeSteps · '+postal:'DegreeSteps'].filter((line,i)=>line!==''||i>0).join('\n');
+    const text=['Your plan: '+title,summary,'','Reopen your plan: '+reopenUrl,'','Save it to a free account to keep it on every device: '+signup,'','—',why,'Unsubscribe from plan updates: '+unsubscribeUrl,postal?'DegreeSteps · '+postal:'DegreeSteps'].filter((line,i)=>line!==''||i>0).join('\n');
     const html=wrapHTML(subject,'<p style="margin:0 0 4px;font-size:14px;color:#5a6275">DegreeSteps</p><h1 style="margin:0 0 12px;font-size:22px;line-height:1.3">'+esc(title)+'</h1>'+(summary?'<p style="margin:0 0 20px">'+esc(summary)+'</p>':'')+
       '<p style="margin:0 0 20px"><a href="'+esc(reopenUrl)+'" style="display:inline-block;background:#C84A00;color:#ffffff;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:10px">Open my plan</a></p>'+
       '<p style="margin:0 0 24px"><a href="'+esc(signup)+'" style="color:#1d4ed8">Save it to a free account</a> to keep it on every device.</p>'+
@@ -99,10 +115,11 @@ const PlanEmail=(()=>{
     if(honeypot(body))return json({ok:true,sent:true,reopenUrl:null,fallback:false});
     const address=email(body.email);
     if(body.updates!==undefined&&typeof body.updates!=='boolean')fail(400,'Choose whether you want updates.','invalid_request');
-    if(body.consentVersion!==CONSENT_VERSION)fail(400,'Reload the page and try again.','consent_outdated');
+    const workspace=sourcePath==='/plan.html',consentVersion=workspace?WORKSPACE_CONSENT_VERSION:CONSENT_VERSION;
+    if(body.consentVersion!==consentVersion)fail(400,'Reload the page and try again.','consent_outdated');
     const store=await data(env);
     let planId='';if(body.planId!==undefined&&body.planId!==null&&body.planId!==''){if(typeof body.planId!=='string'||!PLAN.test(body.planId))fail(400,'Choose a DegreeSteps plan.','invalid_plan');planId=body.planId;}
-    const snap=sourcePath==='/plan.html'?snapshot(body.snapshot):body.snapshot===undefined||body.snapshot===null?null:fail(400,'The form has an unexpected field.','invalid_request');
+    const snap=workspace?snapshot(body.snapshot):body.snapshot===undefined||body.snapshot===null?null:fail(400,'The form has an unexpected field.','invalid_request');
     // Public plan page paths use a readable slug; the plan itself is named by its plan library id.
     const pagePlan=sourcePath.startsWith('/degree-plans/');
     if(pagePlan&&!planId)fail(400,'Choose a DegreeSteps plan.','invalid_plan');
@@ -116,19 +133,38 @@ const PlanEmail=(()=>{
     await reserve(env,'ip',await keyedHash(env,['plan-email','ip',ip,dayOf(now)]),IP_DAILY_LIMIT,now);
     await reserve(env,'email',await keyedHash(env,['plan-email','email',normalizeEmail(address),dayOf(now)]),EMAIL_DAILY_LIMIT,now);
     const id=crypto.randomUUID(),reopen=randomToken(),unsubscribe=randomToken(),updates=body.updates===true;
-    const origin=new URL(request.url).origin,reopenUrl=origin+'/plan.html?reopen='+reopen,unsubscribeUrl=origin+'/api/plan-email/unsubscribe?token='+unsubscribe;
-    const consentText=CONSENT_TEXT+(updates?' '+UPDATES_TEXT:'');
-    const courses=snap?(JSON.parse(snap).learning||[]).length:0;
-    const settings=emailSettings(env);let status='not_configured',error='';
-    if(settings.keyConfigured&&settings.from){
-      if(await reserveSend(env,now,settings.dailyCap)){
-        const mail=message({origin,title,courses,reopenUrl,unsubscribeUrl,updates,postal:settings.postalAddress});
-        const result=await sendEmail(env,{to:address,...mail,headers:{'List-Unsubscribe':'<'+unsubscribeUrl+'>','List-Unsubscribe-Post':'List-Unsubscribe=One-Click'},idempotencyKey:'plan-email/'+id,tags:[{name:'kind',value:'plan_email'}]});
-        if(result.ok)status='sent';else{status=result.code==='not_configured'?'not_configured':'failed';error=String(result.code||'failed').slice(0,60);await releaseSend(env,now);}
-      }else{status='failed';error='daily_cap';}
+    const origin=new URL(request.url).origin,reopenUrl=origin+'/reopen-plan.html#'+reopen,unsubscribeUrl=origin+'/api/plan-email/unsubscribe?token='+unsubscribe;
+    const consentText=(workspace?WORKSPACE_CONSENT_TEXT:CONSENT_TEXT)+(updates?' '+UPDATES_TEXT:'');
+    const courses=workspace?body.snapshot.learning.length:0;
+    // Store a usable link before contacting Resend. The existing schema has no
+    // pending state, so an interrupted attempt is conservatively unconfirmed.
+    const settings=emailSettings(env),configured=Boolean(settings.keyConfigured&&settings.from);
+    let status=configured?'failed':'not_configured',error=configured?'delivery_unconfirmed':'';
+    const stored=await env.DB.prepare('INSERT INTO plan_email_requests(id,email,source_path,plan_id,plan_title,plan_snapshot_json,reopen_token_hash,unsubscribe_token_hash,consent_version,consent_text,updates_opt_in,send_status,send_error,created_at,unsubscribed_at,expires_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,NULL,?)')
+      .bind(id,address,sourcePath,planId,title,snap,await sha256(reopen),await sha256(unsubscribe),consentVersion,consentText,updates?1:0,status,error,now,now+RETENTION_DAYS*DAY).run();
+    if(changes(stored)!==1)fail(503,'We couldn’t save a private link. Your plan has not changed.','plan_email_unavailable');
+    if(configured){
+      try{
+        if(await reserveSend(env,now,settings.dailyCap)){
+          const mail=message({origin,title,courses,reopenUrl,unsubscribeUrl,updates,postal:settings.postalAddress});
+          const result=await sendEmail(env,{to:address,...mail,headers:{'List-Unsubscribe':'<'+unsubscribeUrl+'>','List-Unsubscribe-Post':'List-Unsubscribe=One-Click'},idempotencyKey:'plan-email/'+id,tags:[{name:'kind',value:'plan_email'}]});
+          if(result.ok){status='sent';error='';}
+          else{
+            // Timeouts and unreadable acknowledgments may follow acceptance.
+            // Keep the send reservation in those cases and never resend here.
+            if(!['network','timeout','invalid_response'].includes(result.code)){
+              error=result.code;
+              await releaseSend(env,now);
+            }
+          }
+        }else error='daily_cap';
+        await stmt(env.DB,'UPDATE plan_email_requests SET send_status=?,send_error=? WHERE id=?',status,error,id).run();
+      }catch{
+        // The private link is durable even if accounting fails. Never ask
+        // students to resubmit a message the provider may already have sent.
+        console.warn('Plan email delivery accounting could not be completed.');
+      }
     }
-    await env.DB.prepare('INSERT INTO plan_email_requests(id,email,source_path,plan_id,plan_title,plan_snapshot_json,reopen_token_hash,unsubscribe_token_hash,consent_version,consent_text,updates_opt_in,send_status,send_error,created_at,unsubscribed_at,expires_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,NULL,?)')
-      .bind(id,address,sourcePath,planId,title,snap,await sha256(reopen),await sha256(unsubscribe),CONSENT_VERSION,consentText,updates?1:0,status,error,now,now+RETENTION_DAYS*DAY).run();
     await growth(env,{event:'plan_email_requested',context:contextFor(sourcePath),planId,detail:status==='sent'?'sent':'saved'});
     return json({ok:true,sent:status==='sent',reopenUrl,fallback:status!=='sent'});
   }
@@ -137,11 +173,22 @@ const PlanEmail=(()=>{
     return stmt(env.DB,'SELECT id,email,source_path,plan_id,plan_title,plan_snapshot_json,updates_opt_in,unsubscribed_at FROM plan_email_requests WHERE '+column+'=? AND expires_at>?',await sha256(token),now).first();
   }
   async function reopen(request,env,now){
-    if(request.method!=='GET')fail(405,'Use GET.','method_not_allowed');
-    const url=new URL(request.url);if([...url.searchParams.keys()].some(key=>key!=='token'))fail(400,'This link is not complete.','invalid_token');
-    const row=await byToken(env,'reopen_token_hash',url.searchParams.get('token'),now);
+    // Legacy emails still forward to the same fragment page. Its exchange
+    // always sends the bearer token in a same-origin body, never a query.
+    if(request.method!=='POST')fail(405,'Open the link from your email.','method_not_allowed');
+    protectWrite(request);
+    const body=await readJson(request,256);
+    if(new URL(request.url).search||Object.keys(body).some(key=>key!=='token'))fail(400,'This link is not complete.','invalid_token');
+    const row=await byToken(env,'reopen_token_hash',body.token,now);
     if(!row)fail(404,'This plan link has expired or is not complete. Start a new plan, or sign in to open a saved one.','not_found');
-    let snap=null;if(row.plan_snapshot_json){try{snap=JSON.parse(row.plan_snapshot_json);}catch{snap=null;}}
+    // Never downgrade a damaged private copy to a public template.
+    let snap=null;
+    try{
+      if(row.source_path==='/plan.html'){
+        snap=JSON.parse(row.plan_snapshot_json);
+        snapshot(snap);
+      }else if(row.plan_snapshot_json!==null)throw new Error('Unexpected private copy.');
+    }catch{fail(503,'We couldn’t read this copy of your plan.','snapshot_unavailable');}
     return json({planId:row.plan_id||'',title:row.plan_title||'',sourcePath:row.source_path,snapshot:snap});
   }
   function page(title,body,status=200){
@@ -155,8 +202,8 @@ const PlanEmail=(()=>{
     if(request.method==='GET'||request.method==='HEAD'){
       // GET never changes anything, so link scanners in mail systems cannot unsubscribe a student by accident.
       if(!row)return page('Check this unsubscribe link',INCOMPLETE,404);
-      if(row.unsubscribed_at!==null&&row.unsubscribed_at!==undefined)return page('You’re unsubscribed','<p>DegreeSteps won’t send updates to this address. Your plan link still works.</p>');
-      return page('Unsubscribe from DegreeSteps email','<p>Stop all DegreeSteps updates to this address. Your plan link keeps working.</p><form method="post" action="/api/plan-email/unsubscribe?token='+esc(token)+'"><button type="submit">Unsubscribe</button></form>');
+      if(row.unsubscribed_at!==null&&row.unsubscribed_at!==undefined)return page('You’re unsubscribed','<p>You’ve turned off optional updates from emailed plans. Your links still work. Manage saved-plan alerts separately in your account.</p>');
+      return page('Unsubscribe from plan updates','<p>Stop optional updates from emailed plans for this address. Your links will still work. This won’t change saved-plan alerts in your account.</p><form method="post" action="/api/plan-email/unsubscribe?token='+esc(token)+'"><button type="submit">Unsubscribe</button></form>');
     }
     if(request.method!=='POST')return page('Check this unsubscribe link',INCOMPLETE,405);
     // RFC 8058 one-click: mail providers POST "List-Unsubscribe=One-Click" without cookies or an Origin header.
@@ -166,7 +213,7 @@ const PlanEmail=(()=>{
       await stmt(env.DB,'UPDATE plan_email_requests SET updates_opt_in=0,unsubscribed_at=? WHERE email=? COLLATE NOCASE AND unsubscribed_at IS NULL',now,row.email).run();
       await growth(env,{event:'plan_email_unsubscribed',context:'email',planId:'',detail:oneClick?'one-click':'link'});
     }
-    return oneClick?new Response('Unsubscribed',{status:200,headers:{...baseHeaders,'Content-Type':'text/plain; charset=utf-8'}}):page('You’re unsubscribed','<p>DegreeSteps won’t send updates to this address. Your plan link still works.</p>');
+    return oneClick?new Response('Unsubscribed',{status:200,headers:{...baseHeaders,'Content-Type':'text/plain; charset=utf-8'}}):page('You’re unsubscribed','<p>You’ve turned off optional updates from emailed plans. Your links still work. Manage saved-plan alerts separately in your account.</p>');
   }
 
   // ---------- Owner export ----------
@@ -187,7 +234,7 @@ const PlanEmail=(()=>{
     await owner(env);
     const url=new URL(request.url);if([...url.searchParams.keys()].some(key=>key!=='format'))fail(400,'Choose a supported format.','invalid_request');
     const format=url.searchParams.get('format')||'json';if(!['json','csv'].includes(format))fail(400,'Choose a supported format.','invalid_request');
-    const rows=(await stmt(env.DB,'SELECT created_at,email,source_path,plan_id,plan_title,plan_snapshot_json IS NOT NULL AS has_snapshot,updates_opt_in,unsubscribed_at,send_status,consent_text,id FROM plan_email_requests WHERE expires_at>? ORDER BY created_at DESC,id DESC LIMIT ?',now,MAX_LIST).all()).results||[];
+    const rows=(await stmt(env.DB,'SELECT created_at,email,source_path,plan_id,plan_title,plan_snapshot_json IS NOT NULL AS has_snapshot,updates_opt_in,unsubscribed_at,CASE WHEN send_error=\'delivery_unconfirmed\' THEN \'unconfirmed\' ELSE send_status END AS send_status,consent_text,id FROM plan_email_requests WHERE expires_at>? ORDER BY created_at DESC,id DESC LIMIT ?',now,MAX_LIST).all()).results||[];
     if(format==='csv')return new Response(csv(rows),{status:200,headers:{...baseHeaders,'Content-Type':'text/csv; charset=utf-8','Content-Disposition':'attachment; filename="plan-email-requests-'+dayOf(now)+'.csv"',Vary:'Cookie'}});
     const items=rows.map(row=>Object.fromEntries(COLUMNS.map(([key,,read])=>[key,read?read(row):row[key]])));
     const result=json({items,limit:MAX_LIST,retentionDays:RETENTION_DAYS,columns:COLUMNS.map(([key,label])=>({key,label}))});result.headers.set('Vary','Cookie');return result;
@@ -217,7 +264,7 @@ const PlanEmail=(()=>{
     await stmt(env.DB,'DELETE FROM plan_email_rate_limits WHERE day<?',dayOf(now-2*DAY)).run();
     return true;
   }
-  return{handle,prune,owned,internals:Object.freeze({CONSENT_VERSION,CONSENT_TEXT,UPDATES_TEXT,RETENTION_DAYS,IP_DAILY_LIMIT,EMAIL_DAILY_LIMIT,MAX_SNAPSHOT,csv,message})};
+  return{handle,prune,owned,internals:Object.freeze({CONSENT_VERSION,CONSENT_TEXT,WORKSPACE_CONSENT_VERSION,WORKSPACE_CONSENT_TEXT,UPDATES_TEXT,RETENTION_DAYS,IP_DAILY_LIMIT,EMAIL_DAILY_LIMIT,MAX_SNAPSHOT,csv,message})};
 })();
 export async function handlePlanEmail(request,env={},context={}){return PlanEmail.handle(request,env,context);}
 export async function prunePlanEmail(env,now){return PlanEmail.prune(env,now);}

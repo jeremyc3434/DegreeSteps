@@ -1,0 +1,193 @@
+{
+  "kind": "curated-research-packet",
+  "issueNumber": 239,
+  "checkedOn": "2026-12-12",
+  "topic": "baseline-rechecks",
+  "summary": "UMPI lists $1,800 per undergraduate eight-week session in 2026–27. UMass Global $3,500 MyPath pricing and residency pages reviewed here are 2025–26 only. Purdue Global ExcelTrack BSBA tuition is $2,500 plus $345 undergraduate resource fee per term, or $5,690 for two terms before other charges. CBU general online undergraduate rate $541 per unit plus applicable costs. Memphis excludes Saylor from residency. Saylor distinguishes the proctored ACE exam and limits attempts. Sophia lists $99 monthly, $299 per four months and $799 annually before tax. ASU lists $25 plus $400 to record credit. WGU identifies $25 for most singles and $99 monthly for extra time.",
+  "limits": "Billing periods differ. No guarantee of two-term completion or prices for a different catalog year. No individual transfer or award determination, blanket residency exception or generic military reduction for ExcelTrack. No $199 WGU bundle extension established from the reviewed FAQ. Provider pricing does not establish an exact transfer map. Historical observations are retained.",
+  "extraction": "Exact visible text with whitespace normalized and inline nodes separated by spaces. Each observed status, byte length and SHA-256 refers to the full HTTP response body fetched through managed egress. This curated packet contains selected excerpts, not full HTTP bytes.",
+  "sources": [
+    {
+      "requestedUrl": "https://www.umpi.edu/yourpace/faqs/",
+      "observedStatus": 200,
+      "effectiveUrl": "https://www.umpi.edu/yourpace/faqs/",
+      "exit": 0,
+      "observedAt": "2026-12-12T15:49:15.745224+00:00",
+      "bytes": 223587,
+      "sha256": "a92ec13684d61c99ca963ab1ada00b8b4e4abb5d2407100ac31ff7f622896957",
+      "title": "YourPace FAQs | Flexible Online Degrees at UMPI",
+      "excerpts": [
+        "YourPace is a flat rate tuition program ($1,800 for undergraduate, $2,450 for graduate per eight-week session) and you can take as many courses as you like, as you progress at your own pace, during each session."
+      ]
+    },
+    {
+      "requestedUrl": "https://www.umpi.edu/yourpace/tuition/",
+      "observedStatus": 200,
+      "effectiveUrl": "https://www.umpi.edu/yourpace/tuition/",
+      "exit": 0,
+      "observedAt": "2026-12-12T15:49:18.511427+00:00",
+      "bytes": 261756,
+      "sha256": "c7c30bdd40d9e0f4c504b1493302a45093e7b6bc4ebe6d3d30ca6a108a1104e1",
+      "title": "YourPace Tuition & Fees Information",
+      "excerpts": [
+        "*Time to completion varies by student and is based on several factors including prior college coursework, relevant work experience, amount of time dedicated to studying, and the number of courses completed each session. Academic Year 2026 – 2027 YourPace Undergraduate $1800 Per 8 week session YourPace Graduate $2450 Per 8 week session"
+      ]
+    },
+    {
+      "requestedUrl": "https://www.umassglobal.edu/tuition-and-aid/tuition",
+      "observedStatus": 200,
+      "effectiveUrl": "https://www.umassglobal.edu/tuition-and-aid/tuition",
+      "exit": 0,
+      "observedAt": "2026-12-12T15:49:17.939881+00:00",
+      "bytes": 113686,
+      "sha256": "cb3d130b828170532605add0ac1ea4912f3353e1470a5578fc11102cfd72ef7d",
+      "title": "UMass Global Tuition Costs & Payment Options | UMass Global",
+      "excerpts": [
+        "2025 - 2026 Tuition",
+        "UMass Global MyPath Programs Degree Cost Per Billing Period (24 Weeks) Two Billing Periods Per CBE Academic Year Minimum # of Units Per Billing Period (24 Weeks) Two Billing Periods Per CBE Academic Year Total Cost Per CBE Academic Year (48 Weeks)* Associate Degree $3,500 12 $7,000 Bachelor's Degree $3,500 12 $7,000"
+      ]
+    },
+    {
+      "requestedUrl": "https://catalog.umassglobal.edu/academic-policies-procedures/undergraduate-competency-based-degree-requirement/",
+      "observedStatus": 200,
+      "effectiveUrl": "https://catalog.umassglobal.edu/academic-policies-procedures/undergraduate-competency-based-degree-requirement/",
+      "exit": 0,
+      "observedAt": "2026-12-12T15:49:18.281974+00:00",
+      "bytes": 9573,
+      "sha256": "8789e6a1ac37aaa11a37414ebfdb511ffe0296da7df93ec7fae42519a97d3965",
+      "title": "Undergraduate Competency-Based Degree Requirements < UMass Global",
+      "excerpts": [
+        "2025-2026 Academic Catalog 2025-2026 Catalog Navigation",
+        "Graduation Requirements–Bachelor Degrees Completion of LBSC 100 Mastery of all competencies required for the degree program(s) Minimum of 30 equivalent credits completed in residency at University of Massachusetts Global, including LBSC 320 and LBSC 321",
+        "Second or Additional Bachelor’s Degree at University of Massachusetts Global (After initial Bachelors degree has been conferred) A student must apply and be admitted to seek a second bachelor degree or major. All major requirements must be met. A minimum of 30 equivalent credits in residence beyond the minimum requirements for the first bachelor’s degree. LBSC 100 Student Success Strategies, LBSC 320 Information Literacy Level A, and LBSC 321 Information Literacy Level B are waived for all bachelor degree holders from another institutionally accredited institution."
+      ]
+    },
+    {
+      "requestedUrl": "https://www.purdueglobal.edu/degree-programs/business/exceltrack-bachelor-business-administration/",
+      "observedStatus": 200,
+      "effectiveUrl": "https://www.purdueglobal.edu/degree-programs/business/exceltrack-bachelor-business-administration/",
+      "exit": 0,
+      "observedAt": "2026-12-12T15:49:18.521709+00:00",
+      "bytes": 645497,
+      "sha256": "d08727acfb9a17e3a446c66293f57912c57aaf6bc8be50237a7830b3d2c620a9",
+      "title": "ExcelTrack Online Bachelor's Degree in Business Administration | Purdue Global",
+      "excerpts": [
+        "$2,500 Tuition Rate per Term You Control Your Pace Weekly Course Effort ExcelTrack® Online Bachelor’s in Business Administration Overview",
+        "Bachelor of Science in Business Administration (BSBA) consists of 174 single-credit courses as well as a 6-credit capstone course.",
+        "for additional information. Enrollees will pay a per-term resource fee and associated program fees. Program includes a traditional 6-credit capstone course; however, tuition is charged at the ExcelTrack® rate."
+      ]
+    },
+    {
+      "requestedUrl": "https://www.purdueglobal.edu/tuition-financial-aid/undergraduate-graduate-tuition-and-fees/",
+      "observedStatus": 200,
+      "effectiveUrl": "https://www.purdueglobal.edu/tuition-financial-aid/undergraduate-graduate-tuition-and-fees/",
+      "exit": 0,
+      "observedAt": "2026-12-12T15:49:18.662471+00:00",
+      "bytes": 629491,
+      "sha256": "1262cc468a7e60fb7a7ad3ffa96250a62b68a9c7bf4bbb1266ea7b5890824b37",
+      "title": "Purdue Global Tuition and Fees",
+      "excerpts": [
+        "programs are not eligible for tuition reductions. Scholarships can be applied to ExcelTrack ® program tuition. Military servicemembers, veterans, and spouses are not eligible for military tuition reductions on ExcelTrack ® programs. In addition, due to the non-traditional and self-paced structure, ExcelTrack® programs are not eligible for Veterans Affairs (VA) educational benefits or Federal Tuition Assistance (TA). $2,500.00 per term for bachelor’s degree programs in analytics, business administration, cloud computing and solutions, cybersecurity, health care administration, and information technology.",
+        "All students enrolled in an undergraduate ExcelTrack ® program are required to pay a $345.00 resource fee per term. There are no reductions applied to the resource fee for ExcelTrack ® programs."
+      ]
+    },
+    {
+      "requestedUrl": "https://catalog.purdueglobal.edu/policy-information/prior-learning/",
+      "observedStatus": 200,
+      "effectiveUrl": "https://catalog.purdueglobal.edu/policy-information/prior-learning/",
+      "exit": 0,
+      "observedAt": "2026-12-12T15:49:18.903112+00:00",
+      "bytes": 16949,
+      "sha256": "c367509b5aea2b91fe472586bb9f9adafc7958cd00080c9b76aacc750ef83e51",
+      "title": "Prior Learning | Purdue University Global Academic Catalog",
+      "excerpts": [
+        "All prior learning is reviewed on a case-by-case basis, and credit is awarded ultimately at the discretion of the University. Purdue Global does not guarantee the transferability of credits from other educational institutions or other sources of prior learning.",
+        "Prior learning must be consistent with the current knowledge and skills taught in Purdue Global courses. Some Purdue Global schools require prior learning to be completed within a designated time frame to be eligible for transfer. Refer to your school’s and program’s policies for more details. Program capstone courses are ineligible to be fulfilled by credit for prior learning. Additional restrictions may apply to select courses. Refer to your school’s and program’s policies for more details. Credits awarded in any combination of externally assessed prior learning may not exceed 75 percent of the credits required in an undergraduate credential or 50 percent of a graduate credential. Refer to the policies of individual doctoral programs for more information about prior learning restrictions at the doctoral level. Purdue Global considers a semester credit hour to be equal to 1.5 quarter credit hours. All official prior learning documentation provided will be evaluated for credit, and all eligible prior learning that can satisfy a requirement within your program will be awarded. Previously awarded prior learning credit cannot be removed upon request."
+      ]
+    },
+    {
+      "requestedUrl": "https://calbaptist.edu/admissions-aid/tuition-aid/online/",
+      "observedStatus": 200,
+      "effectiveUrl": "https://calbaptist.edu/admissions-aid/tuition-aid/online/",
+      "exit": 0,
+      "observedAt": "2026-12-12T15:49:18.763471+00:00",
+      "bytes": 32829,
+      "sha256": "8e288354f3a94085ae471d0530f8986aa0e1e1e69c5c4a6984230d43d4f29d89",
+      "title": "Cost of Attendance (Online Students)",
+      "excerpts": [
+        "Online students do not pay the same price as traditional on-campus undergraduate students. See the chart below for unit and semester costs. Undergraduate Online Tuition Program Per Unit Per 3-Unit Course Per Semester (Full Time) General $541 $1,623 $6,492 Preferred Partnership $433 $1,299 $5,194 Military Tuition Assistance $250 $750 $3,000 + Additional costs (general semester fee, books, graduation fees, etc.)"
+      ]
+    },
+    {
+      "requestedUrl": "https://www.memphis.edu/cas/advising/advising-faqs-1.php",
+      "observedStatus": 200,
+      "effectiveUrl": "https://www.memphis.edu/cas/advising/advising-faqs-1.php",
+      "exit": 0,
+      "observedAt": "2026-12-12T15:49:19.334701+00:00",
+      "bytes": 77590,
+      "sha256": "f875a4752747234da43aa3f912ff25944497afc67b48c3a5c3ac53f84188d494",
+      "title": "Advising FAQs - CAS",
+      "excerpts": [
+        "What does not count for residency? In accordance with accreditation requirements through SACSCOC, any experiential learning credit or alternative credit earned by a student from the following sources will not count towards the University of Memphis residency requirements:",
+        "Saylor courses and other credit-generating online sources that are awarded as transfer credit"
+      ]
+    },
+    {
+      "requestedUrl": "https://support.saylor.org/hc/en-us/articles/23597374410900-FAQ-Saylor-Direct-Credit",
+      "observedStatus": 200,
+      "effectiveUrl": "https://support.saylor.org/hc/en-us/articles/23597374410900-FAQ-Saylor-Direct-Credit",
+      "exit": 0,
+      "observedAt": "2026-12-12T15:49:19.222830+00:00",
+      "bytes": 30803,
+      "sha256": "3b864451b973beff5ddb5796b7ecc58a8faf7ba8900795ad6bec473a8554e1bf",
+      "title": "FAQ – Saylor Direct Credit – Saylor University Help Center",
+      "excerpts": [
+        "Passing the proctored ACE Recommended Credit Final Exam is the ONLY way to earn the ACE recommendation for credit for your course. The Certificate Final Exam does not offer any recommendation of credit.",
+        "We do not charge tuition or transcript fees and using our courses is free. The only financial cost is for using the required SmarterProctoring service in the Degree Program courses and most ACE Recommended Credit courses. SmarterProctoring charges $5 USD for each exam proctoring session.",
+        "All exams are self-scheduled. You can take them anytime, but there is a required 14-day wait period between attempts and you have a maxmimum of three attempts."
+      ]
+    },
+    {
+      "requestedUrl": "https://www.sophia.org/plans-and-pricing/",
+      "observedStatus": 200,
+      "effectiveUrl": "https://www.sophia.org/plans-and-pricing/",
+      "exit": 0,
+      "observedAt": "2026-12-12T15:49:18.977133+00:00",
+      "bytes": 199525,
+      "sha256": "c6644fbd0cba5eabc2781f18e41a3474e496f401ccf1d306d979efc7d691ae97",
+      "title": "Online Transferable College Courses | Sophia",
+      "excerpts": [
+        "Prices shown exclude applicable tax. Tax is calculated at checkout. 1 month You want to work quickly through one or two courses. Per month. Automatically renews monthly. $99 4 months You want to knock out several gen eds over a few months. 25% Savings From 1 month plan For four months. Automatically renews every four months. $299 Best Deal 12 months You prefer to work through courses at a slower pace. 33% Savings From 1 month plan Per year. Automatically renews annually. $799"
+      ]
+    },
+    {
+      "requestedUrl": "https://ea.asu.edu/how-it-works/pricing/",
+      "observedStatus": 200,
+      "effectiveUrl": "https://ea.asu.edu/how-it-works/pricing/",
+      "exit": 0,
+      "observedAt": "2026-12-12T15:49:19.293670+00:00",
+      "bytes": 104129,
+      "sha256": "b7d19ff0a05e34a01c13a2cd3064cb8775a7678ca9277365d441d56bb7390117",
+      "title": "Pricing | Earned Admission",
+      "excerpts": [
+        "$25 enrollment fee: Reserve your spot in the course and begin coursework. $400 credit conversion fee: Pay only if you’re satisfied with your grade and want to add it to your transcript. Retake your course or choose another if you wish. Total per course: $425",
+        "• $25 course enrollment fee • $400 to add it to your ASU transcript for college credit (This fee is paid at the end of the course if you are satisfied with your grade.)"
+      ]
+    },
+    {
+      "requestedUrl": "https://www.wgu.edu/single-courses.html",
+      "observedStatus": 200,
+      "effectiveUrl": "https://www.wgu.edu/single-courses.html",
+      "exit": 0,
+      "observedAt": "2026-12-12T15:49:19.233058+00:00",
+      "bytes": 369016,
+      "sha256": "931ba8f0c6062620b065daaca7dc393f5cd6e642e6641f5a22a5bad4e20fc9eb",
+      "title": "Single Courses",
+      "excerpts": [
+        "How much does a single course cost? Most WGU courses cost $25 each while course bundles (consisting of two courses) cost $49 each. That includes course access and e-textbooks—no hidden fees.",
+        "What if I need more time to finish? Your single course includes access for an initial term (term length varies by course). If you need more time after the initial term, your enrollment transitions to a $99 monthly subscription that you can cancel anytime.",
+        "How long does it take to finish a course? It depends. The courses are self-paced and competency-based, meaning you can move as quickly as you master the material. Each course has an initial term length (ranging from two to three months), and most students complete their course within that term with regular studying."
+      ]
+    }
+  ]
+}

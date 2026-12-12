@@ -16,10 +16,10 @@ function fixture({user={id:'account-a',displayName:'Alex Student'},draft=origina
   else if(options.method==='PUT'&&failConflict){failConflict=false;status=409;body={error:'A newer account copy exists.',code:'revision_conflict'};}
   else {if(networkFailure)throw Error('Network interrupted');body={item:{id:'saved-plan',revision:options.method==='PUT'?(link?.revision||0)+1:1}};}
   return{ok:status<400,status,json:async()=>body};
- }};context.window=context;vm.createContext(context);vm.runInContext(accountSource,context);vm.runInContext(saveSource,context);
+ }};context.crypto=crypto;context.TextEncoder=TextEncoder;context.window=context;vm.createContext(context);vm.runInContext(accountSource,context);vm.runInContext(saveSource,context);
  const flush=async()=>{for(let i=0;i<5;i++)await new Promise(resolve=>setImmediate(resolve));};
  return{api:context.DegreePlanSave,account:context.DegreeAccount,context,local,sessionStore,calls,events,redirects,dialog,consent,flush,setUser:value=>currentUser=value,stored:()=>JSON.parse(local.getItem(DRAFT)),setDraft:value=>local.setItem(DRAFT,JSON.stringify(value)),
-  async click(name){const button={dataset:{[name]:''}};for(const fn of handlers.get('click')||[])fn({target:{closest:()=>button},preventDefault(){}});await flush();},
+  async click(name){const button={dataset:{[name]:''}};for(const fn of handlers.get('click')||[])await fn({target:{closest:()=>button},preventDefault(){}});await flush();},
   async submit(){for(const fn of handlers.get('submit')||[])fn({target:form,preventDefault(){}});await flush();},
   async storageEvent(key){for(const fn of handlers.get('window:storage')||[])fn({key});await flush();}};
 }
@@ -38,19 +38,42 @@ test('blank examples cannot be saved as a personal plan, while course-first coll
  assert.equal(Save.meaningfulDraft({version:3,profile:'invalid',learning:[{}]}),false);
  assert.equal(Save.meaningfulDraft(original),true);
 });
-test('a guest chooses to save in the dialog, nothing uploads during sign-in, and the plan saves on return',async()=>{
+test('a guest chooses to save in the dialog, nothing uploads during sign-in, and the plan saves on return',async t=>{
  const s=store(),guest=fixture({user:null,sessionStore:s});await guest.api.open();
  assert.match(guest.dialog.innerHTML,/Free\. Pick up on any device\./);assert.match(guest.dialog.innerHTML,/data-plan-save-signup>Create free account</);assert.match(guest.dialog.innerHTML,/data-plan-save-signin>I have an account: sign in</);
  assert.doesNotMatch(guest.dialog.innerHTML,/Sign in to save/);assert(!guest.calls.some(c=>c.options.method==='POST'));
  await guest.click('planSaveSignup');assert.deepEqual(guest.redirects,['/account.html?mode=signup&returnTo=%2Fplan.html']);
- assert.deepEqual(Object.keys(JSON.parse(s.getItem(Save.KEY))).sort(),['consent','expiresAt','path','version']);assert(!guest.calls.some(c=>c.options.method==='POST'));
- const signed=fixture({sessionStore:s});await signed.flush();await signed.flush();
+ const intent=JSON.parse(s.getItem(Save.KEY));
+ assert.deepEqual(Object.keys(intent).sort(),['consent','expiresAt','fingerprint','path','version']);
+ assert.equal(intent.fingerprint,require('node:crypto').createHash('sha256').update(JSON.stringify(original)).digest('hex'));
+ assert(!guest.calls.some(c=>c.options.method==='POST'));
+ const signed=fixture({sessionStore:s});await t.waitFor(()=>assert.match(signed.dialog.innerHTML,/Saved to your account/));
  const post=signed.calls.find(c=>c.options.method==='POST');assert(post,'saved after sign-in');assert.equal(post.path,'/api/portal/plans');assert.deepEqual(JSON.parse(post.options.body),{title:'Business BS',state:original,consent:true});
  assert.deepEqual(signed.stored(),original);assert.equal(s.getItem(Save.KEY),null);assert.match(signed.dialog.innerHTML,/Saved to your account/);
 });
 test('"I have an account: sign in" returns to the same saved choice',async()=>{
  const s=store(),guest=fixture({user:null,sessionStore:s});await guest.api.open();await guest.click('planSaveSignin');
  assert.deepEqual(guest.redirects,['/account.html?returnTo=%2Fplan.html']);assert.equal(JSON.parse(s.getItem(Save.KEY)).consent,true);
+});
+test('another tab restoring private notes during sign-in cannot transfer consent to the new version',async t=>{
+ const s=store(),guest=fixture({user:null,sessionStore:s});await guest.api.open();await guest.click('planSaveSignin');
+ const changed=copy(original);changed.sheet.notes.private='Different notes from an email';
+ const signed=fixture({sessionStore:s,draft:changed});await t.waitFor(()=>assert.match(signed.dialog.innerHTML,/Review this version/));
+ assert.equal(s.getItem(Save.KEY),null);
+ assert.equal(signed.consent.checked,false);
+ assert.equal(signed.calls.some(c=>c.options.method!=='GET'),false);
+ assert.ok(signed.dialog.open);assert.match(signed.dialog.innerHTML,/Review this version/);
+ assert.deepEqual(signed.stored(),changed);
+});
+test('old unbound consent or missing Web Crypto requires a fresh review',async()=>{
+ for(const legacy of [false,true]){
+  const s=store(),guest=fixture({user:null,sessionStore:s});
+  guest.context.crypto=undefined;await guest.api.open();await guest.click('planSaveSignin');
+  if(legacy)s.setItem(Save.KEY,JSON.stringify({version:1,path:'/plan.html',consent:true,expiresAt:Date.now()+1000}));
+  const signed=fixture({sessionStore:s});await signed.flush();await signed.flush();
+  assert.equal(signed.calls.some(c=>c.options.method!=='GET'),false);
+  assert.ok(signed.dialog.open);assert.equal(signed.consent.checked,false);
+ }
 });
 test('a save intent without the guest\'s choice still asks for explicit consent after sign-in',async()=>{
  const s=store();Save.rememberIntent('/plan.html',s);assert.deepEqual(Object.keys(JSON.parse(s.getItem(Save.KEY))).sort(),['expiresAt','path','version']);

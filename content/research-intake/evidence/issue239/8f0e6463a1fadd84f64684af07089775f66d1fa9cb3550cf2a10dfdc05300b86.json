@@ -1,0 +1,24 @@
+{
+  "kind": "curated-research-packet",
+  "issueNumber": 239,
+  "checkedOn": "2026-12-12",
+  "topic": "etamu",
+  "summary": "East Texas A&M CBE FAQ provides the specific acceleration deadline, Friday of week five by 5 p.m. Two initial courses must be finished first. Additional courses are added one at a time.",
+  "limits": "Use the specific CBE advising deadline. The program page also disallows additions during the final week and does not promise that the sixth week remains open.",
+  "extraction": "Exact visible text with whitespace normalized and inline nodes separated by spaces. Each observed status, byte length and SHA-256 refers to the full HTTP response body fetched through managed egress. This curated packet contains selected excerpts, not full HTTP bytes.",
+  "sources": [
+    {
+      "requestedUrl": "https://www.etamu.edu/cbe-faq/",
+      "observedStatus": 200,
+      "effectiveUrl": "https://www.etamu.edu/cbe-faq/",
+      "exit": 0,
+      "observedAt": "2026-12-12T15:49:17.071689+00:00",
+      "bytes": 103481,
+      "sha256": "ab006df66b61d9bffd753571806bb319fd3a2fd73f34842195318a3a5087820f",
+      "title": "CBE: Frequently Asked Questions | East Texas A&M University, ETAMU",
+      "excerpts": [
+        "Term Structure and Timelines How many terms are there per year? We use six short, 7-week terms per year rather than traditional 16-week semesters: Fall 1 Fall 2 Spring 1 Spring 2 May Mini Summer How do Accelerations work? Each term, you're enrolled in two courses, which you must complete within the 7 weeks. If you finish both courses before the end of Week 5, you're eligible to accelerate — meaning you can add an additional course at no extra tuition cost. You may add as many courses as you like within a single term, one at a time. Each additional course must be added by 5 p.m. on the Friday of Week 5 to ensure you have two full weeks remaining to complete it. To accelerate, simply email your advisor before that deadline."
+      ]
+    }
+  ]
+}

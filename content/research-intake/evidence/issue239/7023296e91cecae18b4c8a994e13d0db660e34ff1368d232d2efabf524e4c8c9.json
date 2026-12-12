@@ -1,0 +1,47 @@
+{
+  "name": "south",
+  "kind": "curated-research-packet",
+  "checkedOn": "2026-12-12",
+  "announcementDate": null,
+  "policyEffectiveDate": null,
+  "method": "HTTPS GET with curl. Hash and size refer to collected HTML body. Excerpts are HTML text with whitespace normalized and script/style removed. Raw bodies remain outside ledger.",
+  "sources": [
+    {
+      "requestedUrl": "https://www.south.edu/academics/transfer-information/",
+      "observedStatus": 200,
+      "effectiveUrl": "https://www.south.edu/academics/transfer-information/",
+      "exit": 0,
+      "observedAt": "2026-12-12T15:49:16.699028+00:00",
+      "bytes": 330914,
+      "sha256": "344fac217e9b301d3f8fc4887c46972b352befc48e0189d634edc2de4258e25b",
+      "title": "Transfer Information - South College",
+      "excerpts": [
+        "Transfer Credit Undergraduate – Credit for transfer work may be given if it was taken at an accredited collegiate institution, if it is equivalent to courses offered at South College, and if it carries a grade of C or better. Any coursework older than seven years, regardless of the institution at which it was taken, may be denied transfer credit due to the material being determined outdated. This also applies to courses taken at South College/Knoxville Business College/South College-Asheville. Accepted time limits for all courses/programs are available via the South College website under the Admissions tab . Transfer credit will not be given for developmental courses such as basic mathematics or English. Other skill courses completed, such as computer courses and medical lab courses, will be reviewed on an individual basis. Students should consult with the registrar staff about questions related to acceptance of transfer credits. The institution reserves the right to request additional information (e.g. course syllabus, faculty credentials) about any courses requested for transfer evaluation. Credits earned at non-accredited or vocational institutions will not be accepted. Students transferring from such institutions may attempt to earn credit through the credit by examination process for those courses in which these examinations are available. South College does not award credit for experiential learning or for professional certification. Acceptance of credits earned at other institutions is limited to 75% of the total hours required for the particular degree or certificate program. Credit for transfer work may not be awarded until the applicable official transcripts are received by South College. The final term of coursework must be completed at South College unless approved by the Chief Academic Officer. The college reserves the right to reject any or all credits from other institutions regardless of their accreditation status. The college reserves the right to refuse transfer credit for courses if the student’s subsequent grades in required courses in the same subject fall below a 2.0 average. The college does not accept transfer credit for courses completed at Sophia Learning or StraighterLine. Graduate – Policies for the acceptance of any graduate level transfer credit are determined by the associated program faculty within guidelines determined by the institution. Please review information in the section of the catalog dedicated to the program. Only those programs allowing transfer credit include the topic in the catalog information."
+      ]
+    },
+    {
+      "requestedUrl": "https://www.south.edu/location/cbe-competency-based-education/",
+      "observedStatus": 200,
+      "effectiveUrl": "https://www.south.edu/location/cbe-competency-based-education/",
+      "exit": 0,
+      "observedAt": "2026-12-12T15:49:16.478057+00:00",
+      "bytes": 397395,
+      "sha256": "a1874c56de82efc49bcc4a3c2b76ae9b0df244ea3966571e572d73b22b12eeba",
+      "title": "CBE – Competency-Based Education - South College",
+      "excerpts": [
+        "Through our CBE program offerings, you can pursue varying levels of Master’s, Doctoral, and Post-Doctoral Certificates at a path that suits your lifestyle. No matter your schedule or even where you are located, our subscription-based CBE approach enables you to pursue the path towards your dreams while experiencing the high quality, high-impact education that South College has provided for over 143 years. Learn more about CBE on Episode 1 of the",
+        "CBE programs are administered via a distance learning format using a faculty model designed for 1:1 faculty/student contact that promotes and involves substantive faculty and student interaction. The faculty engage students through a variety of multimedia resources, discussions, and qualitative and quantitative feedback. Each course requires successful completion of specific formative/summative tasks per competency that must meet or exceed Mastery level in order to progress to the next course. Students accelerate at the pace they choose to work learning through their demonstration of current knowledge and skills already gained from previous education or experience. *(Doctoral degree programs require a dissertation and successful defense of the dissertation.) A Unique Subscription Approach to Higher Education One of the most popular features of our CBE programs is the subscription-based tuition structure which allows for a 6 month “All You Can Master”. This flexible tuition allows for students to go as fast or as slow as lifestyle dictates with a flat subscription fee. The subscription-based structure puts tuition decisions in your hands at your speed."
+      ]
+    }
+  ],
+  "limitations": [
+    "Undergraduate transfer cap limited to approved credit. No blanket ACE cap or Study.com approval inferred. Graduate CBE listings establish no self-paced bachelor availability. Graduate transfer rules are program-specific."
+  ],
+  "productPaths": [
+    "content/school-landing/south-college.json",
+    "content/seo/page-copy.json"
+  ],
+  "proposedUrls": [
+    "https://degreesteps.com/schools/south-college/"
+  ]
+}

@@ -98,21 +98,59 @@
     if (provider(a.provider) === 'university' && (!normalized(a.institution) || normalized(a.institution) !== normalized(b.institution) || a.sourceProgramId !== b.sourceProgramId)) return false;
     return Boolean(a.code && b.code && normalized(a.code) === normalized(b.code));
   }
-  function storedDraftForRestore() {
+  function draftStorageForRestore() {
     let raw; try {raw = root.localStorage.getItem(DRAFT_KEY);} catch {throw new Error('Device storage is unavailable. Your current courses have not been replaced.');}
-    if (raw === null) return null;
+    if (raw === null) return {raw,state:null};
     let state; try {state = JSON.parse(raw);} catch {throw new Error('Your device draft could not be read. It has not been replaced. Download or recover a backup before opening another plan.');}
     if (!validDraft(state)) throw new Error('Your device draft needs recovery before opening another plan. It has not been replaced.');
+    return {raw,state};
+  }
+  function storedDraftForRestore() {return draftStorageForRestore().state;}
+  function restoreVersions(state) {
+    const values=state?.whatIf?.snapshots;
+    if(values===undefined)return [];
+    if(!Array.isArray(values)||values.length>20)throw new Error('Saved plan versions need recovery. Your device plan has not been replaced.');
+    for(const value of values)if(!value||typeof value!=='object'||Array.isArray(value)||typeof value.id!=='string'||!value.id)throw new Error('A saved plan version could not be read. Your device plan has not been replaced.');
+    return values;
+  }
+  function curriculumTools() {return root.DegreeProgramCatalog||(typeof require==='function'?require('./program-catalog.js'):null);}
+  function sourceCurriculaForRestore(saved,local) {
+    if(![saved,local].some(value=>value&&Object.prototype.hasOwnProperty.call(value,'sourceCurricula')))return null;
+    const catalog=curriculumTools();
+    if(!catalog?.validateDiscovery||!catalog?.rememberDiscovery)throw new Error('Refresh this page before opening a plan with catalog imports. Your device plan has not been replaced.');
+    const byModel=new Map(),byRoute=new Map(),entries=[];
+    // Local-first ordering preserves the existing immutable observation. Never
+    // silently substitute another route/model that happens to share its ID.
+    for(const state of [local,saved]){
+      if(!state||state.sourceCurricula===undefined)continue;
+      if(!Array.isArray(state.sourceCurricula))throw new Error('Catalog imports need recovery. Your device plan has not been replaced.');
+      for(const raw of state.sourceCurricula){
+        const entry=catalog.validateDiscovery(raw),model=byModel.get(entry.model.id),route=byRoute.get(entry.route.id);
+        if(model&&stateText(model)!==stateText(entry)||route&&stateText(route)!==stateText(entry))throw new Error('Two catalog imports share a model or route ID with different requirements or sources. Your device plan has not been replaced.');
+        if(model||route)continue;
+        byModel.set(entry.model.id,entry);byRoute.set(entry.route.id,entry);entries.push(entry);
+      }
+    }
+    return{catalog,entries};
+  }
+  function keepSourceCurricula(state,imports) {
+    if(!imports)return state;
+    // The existing writer enforces five imports, 300 KB of import material and
+    // the 480 KB whole-workspace limit without dropping an existing import.
+    let checked={...state,sourceCurricula:[]};
+    for(const entry of imports.entries)checked=imports.catalog.rememberDiscovery(checked,entry);
+    state.sourceCurricula=checked.sourceCurricula;
     return state;
   }
   function mergePlan(saved,local,planId) {
-    const next = clone(saved);
+    const next = clone(saved),sourceImports=sourceCurriculaForRestore(saved,local);
     const hasPrivate=value=>value&&(Object.prototype.hasOwnProperty.call(value,'auditDrafts')||Object.prototype.hasOwnProperty.call(value,'customCurricula'));
     const audit=hasPrivate(saved)||hasPrivate(local)?root.AuditCurriculum||(typeof require==='function'?require('./audit-curriculum.js'):null):null;
     if((hasPrivate(saved)||hasPrivate(local))&&!audit?.validatePrivateWork)throw new Error('Refresh your account page before opening a plan with private requirements. Your device plan has not been replaced.');
     if(audit){audit.validatePrivateWork(saved);if(local)audit.validatePrivateWork(local);}
-    if (!local) return {state:next,conflicts:0};
-    if(stateText(saved)===stateText(local))return {state:next,conflicts:0};
+    restoreVersions(saved);restoreVersions(local);
+    if (!local) return {state:keepSourceCurricula(next,sourceImports),conflicts:0};
+    if(stateText(saved)===stateText(local))return {state:keepSourceCurricula(next,sourceImports),conflicts:0};
     // A degree target is a view over the student's shared source records. A
     // historical snapshot never changes newer source facts or revives an old
     // school approval on a record that is already present on this device.
@@ -184,14 +222,12 @@
         imports.set(entry.route.id,clone(entry));
       }
       if(saved.customCurricula||local.customCurricula)next.customCurricula=[...imports.values()];
-      const snapshots=new Map();
-      for(const value of [saved,local]){
-        if(value.whatIf?.snapshots!==undefined&&!Array.isArray(value.whatIf.snapshots))throw new Error('Saved plan versions need recovery. Your device plan has not been replaced.');
-        for(const snapshot of list(value.whatIf?.snapshots)){if(!snapshot||typeof snapshot.id!=='string')throw new Error('A saved plan version could not be read. Your device plan has not been replaced.');snapshots.set(snapshot.id,clone(snapshot));}
-      }
-      if(snapshots.size>20)throw new Error('These plans have too many saved versions to combine. Your device plan has not been replaced.');
-      if(snapshots.size)next.whatIf={...object(next.whatIf),snapshots:[...snapshots.values()]};
     }
+    // Saved comparisons are private work even when neither plan has an imported audit.
+    const snapshots=new Map();
+    for(const value of [saved,local])for(const snapshot of restoreVersions(value))snapshots.set(snapshot.id,clone(snapshot));
+    if(snapshots.size>20)throw new Error('These plans have too many saved versions to combine. Your device plan has not been replaced.');
+    if(snapshots.size)next.whatIf={...object(next.whatIf),snapshots:[...snapshots.values()]};
     // Checklists are current student work, shared across degree views. Keep
     // every local collection when opening an older account snapshot; the
     // local copy of a collection also preserves intentional task deletions.
@@ -209,7 +245,81 @@
       next.journey = {...object(next.journey),planReviewed:false,schoolContacted:false};
     }
     if(audit)audit.validatePrivateWork(next);
-    return {state:next,conflicts};
+    return {state:keepSourceCurricula(next,sourceImports),conflicts};
+  }
+  // Emailed work has no authenticated owner. Prepare a local-only review, then
+  // require deliberate consent before importing it. Never create a cloud link
+  // or reuse an earlier sign-in/save intention for the received private state.
+  const externalRestores=new WeakMap(),SAVE_INTENT_KEY='degreesteps-plan-save-intent-v1';
+  function restoreProblem(message,code) {const error=new Error(message);error.code=code;return error;}
+  function validateExternalDraft(state) {
+    if(!validDraft(state)||state.learning.length>2000||state.learning.some(value=>!value||typeof value!=='object'||Array.isArray(value)))throw restoreProblem('This emailed plan could not be read. Your current plan has not changed.','invalid_restore');
+    if(Object.prototype.hasOwnProperty.call(state,'checklist')){
+      const value=state.checklist;
+      if(!value||value.version!==1||!value.plans||typeof value.plans!=='object'||Array.isArray(value.plans)||Object.keys(value.plans).length>100)throw restoreProblem('This plan has a checklist that needs recovery. Your current plan has not changed.','invalid_restore');
+    }
+    restoreVersions(state);
+    const text=JSON.stringify(state),size=root.TextEncoder?new root.TextEncoder().encode(text).byteLength:encodeURIComponent(text).replace(/%[0-9A-F]{2}/g,'x').length;
+    if(size>480000)throw restoreProblem('These plans are too large to combine safely. Keep a backup before opening another plan. Your current plan has not changed.','restore_too_large');
+  }
+  function rememberOutgoingDegree(local,saved) {
+    if(!local||local.sheet?.isExample)return local;
+    const id=local.selectedPathwayId||local.profile.pathwayId||(local.profile.school&&local.profile.degree?'custom-target':null);
+    if(!id)return local;
+    const catalog=curriculumTools();
+    if(!catalog?.targetIdentity||!catalog?.planHistoryId||!catalog?.rememberPlan)throw restoreProblem('Refresh this page before opening another degree. Your current plan has not changed.','restore_tools_unavailable');
+    const routeFor=state=>{
+      const selected=state.selectedPathwayId||state.profile.pathwayId||(state.profile.school&&state.profile.degree?'custom-target':undefined);
+      return list(state.sourceCurricula).find(value=>value?.route?.id===selected)?.route||list(state.customCurricula).find(value=>value?.route?.id===selected)?.route||{id:selected};
+    };
+    const previous={pathway:routeFor(local)},identity=catalog.targetIdentity(local,previous),nextIdentity=catalog.targetIdentity(saved,{pathway:routeFor(saved)});
+    if(!identity||nextIdentity&&stateText(identity.route)===stateText(nextIdentity.route))return local;
+    const historyId=catalog.planHistoryId(local,previous),versions=restoreVersions(local);
+    if(versions.length>=20&&!versions.some(value=>value.id===historyId))throw restoreProblem('Your saved versions are full. Keep a private backup or remove an old version in Compare plans before opening another degree. Your current plan has not changed.','restore_history_full');
+    return catalog.rememberPlan(local,previous);
+  }
+  function prepareExternalDraftRestore(snapshot) {
+    validateExternalDraft(snapshot);
+    const saved=clone(snapshot),stored=draftStorageForRestore();
+    if(stored.state)validateExternalDraft(stored.state);
+    let link;try {link=root.localStorage.getItem(LINK_KEY);} catch {throw restoreProblem('Device storage is unavailable. Your current plan has not changed.','storage_unavailable');}
+    const merged=mergePlan(saved,rememberOutgoingDegree(stored.state,saved),'emailed-plan');
+    validateExternalDraft(merged.state);
+    const review=Object.freeze({needsConfirmation:stored.state!==null&&stateText(saved)!==stateText(stored.state),coursesPreserved:stored.state?.learning.length||0,conflicts:merged.conflicts});
+    externalRestores.set(review,{raw:stored.raw,link,sequence:receiptSequence,state:merged.state});
+    return review;
+  }
+  function commitExternalDraftRestore(review,{consent=false}={}) {
+    const prepared=externalRestores.get(review);
+    if(!prepared)throw restoreProblem('Review the emailed plan again before opening it. Your current plan has not changed.','invalid_restore');
+    if(consent!==true)throw restoreProblem('Confirm that these plans are yours before combining private courses and notes.','restore_consent_required');
+    let current,link;
+    try {current=root.localStorage.getItem(DRAFT_KEY);link=root.localStorage.getItem(LINK_KEY);} catch {throw restoreProblem('Device storage is unavailable. Your current plan has not changed.','storage_unavailable');}
+    if(current!==prepared.raw)throw restoreProblem('Your plan changed in another tab. Review the latest version before opening this email. Your current plan has not changed.','draft_changed');
+    if(link!==prepared.link||receiptSequence!==prepared.sequence)throw restoreProblem('Your account changed. Review the plans again before opening this email. Your current plan has not changed.','account_changed');
+    let previousIntent;
+    try {
+      previousIntent=root.sessionStorage?.getItem?.(SAVE_INTENT_KEY);
+      // Removing receipt/intent metadata first cannot discard student work. If
+      // storage later refuses the atomic draft write, the original draft stays.
+      root.sessionStorage?.removeItem(SAVE_INTENT_KEY);
+      root.localStorage.removeItem(LINK_KEY);
+      root.localStorage.setItem(DRAFT_KEY,JSON.stringify(prepared.state));
+    } catch {
+      // A failed atomic draft write may have removed UI metadata first. Restore
+      // only our own removals while the original draft/account context remains
+      // unchanged; never resurrect a receipt after another tab changed work.
+      try{
+        const currentLink=root.localStorage.getItem(LINK_KEY);
+        if(root.localStorage.getItem(DRAFT_KEY)===prepared.raw&&receiptSequence===prepared.sequence&&(currentLink===null||currentLink===prepared.link)){
+          if(currentLink===null&&prepared.link!==null)root.localStorage.setItem(LINK_KEY,prepared.link);
+          if(previousIntent!==undefined&&previousIntent!==null&&root.sessionStorage?.getItem?.(SAVE_INTENT_KEY)===null)root.sessionStorage.setItem?.(SAVE_INTENT_KEY,previousIntent);
+        }
+      }catch{}
+      throw restoreProblem('Your browser could not save the emailed plan. Your current plan has not changed. Check site storage and try again.','storage_unavailable');
+    }
+    receiptSequence++;invalidate();externalRestores.delete(review);
+    return {conflicts:review.conflicts,coursesPreserved:review.coursesPreserved};
   }
   async function openPlan(id) {
     const current = await session(true); if (!current.user) throw new Error('Sign in to open your saved plan.');
@@ -225,5 +335,5 @@
     return {...result,restore:{conflicts:merged.conflicts,coursesPreserved:local?.learning.length || 0}};
   }
   async function signOut() {const result = await auth('/logout',{method:'POST'}); clearLink(); try {root.sessionStorage?.removeItem('degreesteps-plan-save-intent-v1');} catch {} invalidate(); return result;}
-  return Object.freeze({DRAFT_KEY,LINK_KEY,api,auth,session,invalidate,deviceDraft,linkedPlan,clearLink,uploadDraft,openPlan,signOut,saveState});
+  return Object.freeze({DRAFT_KEY,LINK_KEY,api,auth,session,invalidate,deviceDraft,linkedPlan,clearLink,uploadDraft,openPlan,signOut,saveState,prepareExternalDraftRestore,commitExternalDraftRestore});
 }));

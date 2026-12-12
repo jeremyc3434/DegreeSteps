@@ -1,0 +1,179 @@
+{
+  "verifiedOn": "2026-12-12",
+  "scope": "Official ACE National Guide source recommendations. The two registries repeat the same awards. Do not combine common Career Development credit automatically or extend university acceptance. The provider pricing and college-specific awards were not reverified in this check.",
+  "method": "Curated exact excerpts from curl HTTPS response bodies with tags removed, entities decoded and whitespace collapsed. Status, byte length and SHA-256 refer to the fetched HTML, not the excerpts.",
+  "sources": [
+    {
+      "requestedUrl": "https://www.acenet.edu/National-Guide/Pages/Organization.aspx?oid=3fdb1492-e04f-e911-a97b-000d3a363c81",
+      "observedStatus": 200,
+      "effectiveUrl": "https://www.acenet.edu/National-Guide/Pages/Organization.aspx?oid=3fdb1492-e04f-e911-a97b-000d3a363c81",
+      "exit": 0,
+      "observedAt": "2026-12-12T15:49:14.426870+00:00",
+      "bytes": 343946,
+      "sha256": "2db11a90d812d3dfc8006b2e2a7aaffcd13a4d6dce66a6dcd0d6fa936aa93110",
+      "title": "ACE National Guide: Google organization",
+      "excerpts": [
+        "Course ACE ID: GOOG-0009 12/01/2026 to 11/30/2029 Recommended credits: 10 Read More Course Google Advanced Data Analytics Professional Certificate",
+        "Course ACE ID: GOOG-0008 12/01/2026 to 11/30/2029 Recommended credits: 7 Read More Course Google Business Intelligence Professional Certificate",
+        "Course ACE ID: GOOG-0007 12/01/2026 to 11/30/2029 Recommended credits: 10 Read More Course Google Cybersecurity Professional Certificate"
+      ]
+    },
+    {
+      "requestedUrl": "https://www.acenet.edu/National-Guide/Pages/Organization.aspx?oid=49ddc095-0bdc-ea11-a813-000d3a33232a",
+      "observedStatus": 200,
+      "effectiveUrl": "https://www.acenet.edu/National-Guide/Pages/Organization.aspx?oid=49ddc095-0bdc-ea11-a813-000d3a33232a",
+      "exit": 0,
+      "observedAt": "2026-12-12T15:49:14.714713+00:00",
+      "bytes": 794557,
+      "sha256": "2ace85e6fac44f7633a00839a1a5c27b392345dc8ce194427bb19b08df2b3c2a",
+      "title": "ACE National Guide: Coursera Inc. organization",
+      "excerpts": [
+        "Course ACE ID: GOOG-0009 12/01/2026 to 11/30/2029 Recommended credits: 10 Read More Course Google Advanced Data Analytics Professional Certificate",
+        "Course ACE ID: GOOG-0008 12/01/2026 to 11/30/2029 Recommended credits: 7 Read More Course Google Business Intelligence Professional Certificate",
+        "Course ACE ID: GOOG-0007 12/01/2026 to 11/30/2029 Recommended credits: 10 Read More Course Google Cybersecurity Professional Certificate"
+      ]
+    },
+    {
+      "requestedUrl": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=53b420cd-74f2-f111-84e9-6045bd05ae93&oid=3fdb1492-e04f-e911-a97b-000d3a363c81&org=Google",
+      "observedStatus": 200,
+      "effectiveUrl": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=53b420cd-74f2-f111-84e9-6045bd05ae93&oid=3fdb1492-e04f-e911-a97b-000d3a363c81&org=Google",
+      "exit": 0,
+      "observedAt": "2026-12-12T15:49:14.481365+00:00",
+      "bytes": 175183,
+      "sha256": "e3c9ca71730ddcfecbd557f67d55644aa659ea3e69e72639e5f550c17573ea5c",
+      "aceId": "GOOG-0009",
+      "title": "Google Advanced Data Analytics Professional Certificate",
+      "version": 3,
+      "sourceCredits": 10,
+      "subjects": [
+        {
+          "subject": "Introduction to Python",
+          "sourceCredits": 3
+        },
+        {
+          "subject": "Introduction to Data Science",
+          "sourceCredits": 6
+        },
+        {
+          "subject": "Career Development",
+          "sourceCredits": 1
+        }
+      ],
+      "sourceCreditSystem": "semester",
+      "level": "lower-division",
+      "minimumPassingScore": 80,
+      "recommendationStart": "2026-12-01",
+      "recommendationEnd": "2029-11-30",
+      "announcementDate": null,
+      "excerpts": [
+        "ACE ID: GOOG-0009 Version: 3 Organization: Google Location: Online Length: 20 weeks (205 hours) Minimum Passing Score: 80 ACE Credit Recommendation Period: 12/1/2026 - 11/30/2029",
+        "Lower-Division Baccalaureate 3 Introduction to Python Lower-Division Baccalaureate 6 Introduction to Data Science Lower-Division Baccalaureate 1 Career Development"
+      ]
+    },
+    {
+      "requestedUrl": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=2cb420cd-74f2-f111-84e9-6045bd05ae93&oid=3fdb1492-e04f-e911-a97b-000d3a363c81&org=Google",
+      "observedStatus": 200,
+      "effectiveUrl": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=2cb420cd-74f2-f111-84e9-6045bd05ae93&oid=3fdb1492-e04f-e911-a97b-000d3a363c81&org=Google",
+      "exit": 0,
+      "observedAt": "2026-12-12T15:49:14.598602+00:00",
+      "bytes": 174637,
+      "sha256": "91de809398551632e203d94b14ff4594d76e2a790d6b3b0f5730a4facfe259d9",
+      "aceId": "GOOG-0007",
+      "title": "Google Cybersecurity Professional Certificate",
+      "version": 3,
+      "sourceCredits": 10,
+      "subjects": [
+        {
+          "subject": "Security Fundamentals",
+          "sourceCredits": 3
+        },
+        {
+          "subject": "Introduction to Command Line",
+          "sourceCredits": 3
+        },
+        {
+          "subject": "Incident Response",
+          "sourceCredits": 3
+        },
+        {
+          "subject": "Career Development",
+          "sourceCredits": 1
+        }
+      ],
+      "sourceCreditSystem": "semester",
+      "level": "lower-division",
+      "minimumPassingScore": 80,
+      "recommendationStart": "2026-12-01",
+      "recommendationEnd": "2029-11-30",
+      "announcementDate": null,
+      "excerpts": [
+        "ACE ID: GOOG-0007 Version: 3 Organization: Google Location: Online Length: 24 weeks (168 hours) Minimum Passing Score: 80 ACE Credit Recommendation Period: 12/1/2026 - 11/30/2029",
+        "Lower-Division Baccalaureate 3 Security Fundamentals Lower-Division Baccalaureate 3 Introduction to Command Line Lower-Division Baccalaureate 3 Incident Response Lower-Division Baccalaureate 1 Career Development"
+      ]
+    },
+    {
+      "requestedUrl": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=44b420cd-74f2-f111-84e9-6045bd05ae93&oid=3fdb1492-e04f-e911-a97b-000d3a363c81&org=Google",
+      "observedStatus": 200,
+      "effectiveUrl": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=44b420cd-74f2-f111-84e9-6045bd05ae93&oid=3fdb1492-e04f-e911-a97b-000d3a363c81&org=Google",
+      "exit": 0,
+      "observedAt": "2026-12-12T15:49:14.602101+00:00",
+      "bytes": 173450,
+      "sha256": "714a52cf0540b3d9af55956c2f5bd10ae96d9c617e8bf1a843d6858249b46ac1",
+      "aceId": "GOOG-0008",
+      "title": "Google Business Intelligence Professional Certificate",
+      "version": 3,
+      "sourceCredits": 7,
+      "subjects": [
+        {
+          "subject": "Foundations of Business Intelligence",
+          "sourceCredits": 3
+        },
+        {
+          "subject": "Data Modeling and Decision Making",
+          "sourceCredits": 3
+        },
+        {
+          "subject": "Career Development",
+          "sourceCredits": 1
+        }
+      ],
+      "sourceCreditSystem": "semester",
+      "level": "lower-division",
+      "minimumPassingScore": 80,
+      "recommendationStart": "2026-12-01",
+      "recommendationEnd": "2029-11-30",
+      "announcementDate": null,
+      "excerpts": [
+        "ACE ID: GOOG-0008 Version: 3 Organization: Google Location: Online Length: 8 weeks (80 hours) Minimum Passing Score: 80 ACE Credit Recommendation Period: 12/1/2026 - 11/30/2029",
+        "Lower-Division Baccalaureate 3 Foundations of Business Intelligence Lower-Division Baccalaureate 3 Data Modeling and Decision Making Lower-Division Baccalaureate 1 Career Development"
+      ]
+    },
+    {
+      "requestedUrl": "https://degreesteps.com/credit-sources/google-certificates/",
+      "observedStatus": 200,
+      "effectiveUrl": "https://degreesteps.com/credit-sources/google-certificates/",
+      "exit": 0,
+      "observedAt": "2026-12-12T15:49:14.830185+00:00",
+      "bytes": 15091,
+      "sha256": "dab6625e19867fe512dc03c906630a382c33aebc954c97c0a5722483439a5892",
+      "title": "DegreeSteps Google Career Certificates before correction",
+      "excerpts": [
+        "no later recommendation was found in the Google or Coursera registries on December 5, 2026.",
+        "No later recommendation was found in the Google or Coursera ACE registries on December 5, 2026."
+      ]
+    },
+    {
+      "requestedUrl": "https://degreesteps.com/credit-sources/",
+      "observedStatus": 200,
+      "effectiveUrl": "https://degreesteps.com/credit-sources/",
+      "exit": 0,
+      "observedAt": "2026-12-12T15:49:14.861556+00:00",
+      "bytes": 48923,
+      "sha256": "6f8374b80112e871f614cdd80682f40fde7091becd9862b8bacae2c797e3164d",
+      "title": "DegreeSteps credit sources directory before correction",
+      "excerpts": [
+        "no later recommendation was found in the Google or Coursera registries on December 5, 2026."
+      ]
+    }
+  ]
+}

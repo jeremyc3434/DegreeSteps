@@ -1,0 +1,78 @@
+{
+  "kind": "curated-research-packet",
+  "issueNumber": 239,
+  "checkedOn": "2026-12-12",
+  "topic": "study-ai",
+  "summary": "The ACE registry and three individual awards show SDCM-0267, SDCM-0268 and SDCM-0269 v1 each with 3 lower-division semester hours and a minimum score of 70. The recommendation period is 2026-12-01 through 2029-11-30. Listed lengths are 30, 38 and 30 hours respectively. Publication date unknown.",
+  "limits": "Study.com FAQ returned HTTP 403. No course availability, subscription, assessment detail, price or receiving-school equivalency established by this review. Hold as source-only research candidates. No student credit awarded.",
+  "extraction": "Exact visible text with whitespace normalized and inline nodes separated by spaces. Each observed status, byte length and SHA-256 refers to the full HTTP response body fetched through managed egress. This curated packet contains selected excerpts, not full HTTP bytes.",
+  "sources": [
+    {
+      "requestedUrl": "https://www.acenet.edu/National-Guide/Pages/default.aspx",
+      "observedStatus": 200,
+      "effectiveUrl": "https://www.acenet.edu/National-Guide/Pages/default.aspx",
+      "exit": 0,
+      "observedAt": "2026-12-12T15:49:16.779842+00:00",
+      "bytes": 328641,
+      "sha256": "98a5941a05a2093e78ca4c597c6fd597fc19247843fe0f6290e46c8ce5fe1850",
+      "title": "The ACE National Guide",
+      "excerpts": [
+        "ACE ID: SDCM-0267 12/01/2026 to 11/30/2029 Recommended credits: 3 Read More Course Generative AI 102: Responsible & Ethical AI Use Study.com, LLC",
+        "ACE ID: SDCM-0269 12/01/2026 to 11/30/2029 Recommended credits: 3 Read More Course Business 115: Introduction to Business Analytics with AI Study.com, LLC Course ACE ID: SDCM-0268 12/01/2026 to 11/30/2029 Recommended credits: 3 Read More Course Business 114: Business Communication with AI Study.com, LLC"
+      ]
+    },
+    {
+      "requestedUrl": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=f52bbe15-9fd7-f111-a05d-000d3a361c1f&oid=82099b28-9016-e811-810f-5065f38bf0e1&org=Study.com%2C+LLC",
+      "observedStatus": 200,
+      "effectiveUrl": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=f52bbe15-9fd7-f111-a05d-000d3a361c1f&oid=82099b28-9016-e811-810f-5065f38bf0e1&org=Study.com%2C+LLC",
+      "exit": 0,
+      "observedAt": "2026-12-12T15:49:16.650367+00:00",
+      "bytes": 166067,
+      "sha256": "a14cf573d9951421c256ed037a350c5b1b1a8ee401f00684a5ee142ec313ac6d",
+      "title": "Course",
+      "excerpts": [
+        "ACE ID: SDCM-0269 Version: 1 Organization's ID: Business 115 Organization: Study.com, LLC Location: Online Length: 30 hours Minimum Passing Score: 70 ACE Credit Recommendation Period: 12/1/2026 - 11/30/2029",
+        "Level Credits (SH) Subject Lower-Division Baccalaureate 3 Introduction to Business Analytics with Generative AI"
+      ]
+    },
+    {
+      "requestedUrl": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=44b6c50f-9fd7-f111-a05d-000d3a361c1f&oid=82099b28-9016-e811-810f-5065f38bf0e1&org=Study.com%2C+LLC",
+      "observedStatus": 200,
+      "effectiveUrl": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=44b6c50f-9fd7-f111-a05d-000d3a361c1f&oid=82099b28-9016-e811-810f-5065f38bf0e1&org=Study.com%2C+LLC",
+      "exit": 0,
+      "observedAt": "2026-12-12T15:49:16.783817+00:00",
+      "bytes": 167508,
+      "sha256": "236e07f175d8c9366062e24711963c358c85518e5158e096678091e46966343c",
+      "title": "Course",
+      "excerpts": [
+        "ACE ID: SDCM-0268 Version: 1 Organization's ID: Business 114 Organization: Study.com, LLC Location: Online Length: 38 hours Minimum Passing Score: 70 ACE Credit Recommendation Period: 12/1/2026 - 11/30/2029",
+        "Level Credits (SH) Subject Lower-Division Baccalaureate 3 Business Communication with Generative AI"
+      ]
+    },
+    {
+      "requestedUrl": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=1ab6c50f-9fd7-f111-a05d-000d3a361c1f&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+      "observedStatus": 200,
+      "effectiveUrl": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=1ab6c50f-9fd7-f111-a05d-000d3a361c1f&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+      "exit": 0,
+      "observedAt": "2026-12-12T15:54:48.467206+00:00",
+      "bytes": 166314,
+      "sha256": "e30cb487cc573e95235ed4a0f1dc3d5d86ecfd35d2a5f6882bfa226e46ee8a02",
+      "title": "Course",
+      "excerpts": [
+        "ACE ID: SDCM-0267 Version: 1 Organization's ID: Gen AI 102 Organization: Study.com, LLC Location: Online Length: 30 hours Minimum Passing Score: 70 ACE Credit Recommendation Period: 12/1/2026 - 11/30/2029",
+        "Level Credits (SH) Subject Lower-Division Baccalaureate 3 Responsible and Ethical Use of Generative AI"
+      ]
+    },
+    {
+      "requestedUrl": "https://study.com/college/faq.html",
+      "observedStatus": 403,
+      "effectiveUrl": "https://study.com/college/faq.html",
+      "exit": 0,
+      "observedAt": "2026-12-12T15:49:16.711541+00:00",
+      "bytes": 769,
+      "sha256": "4d77170b607ca9894551c03a359365e471a310b4d8145fd15df3d8666c668c01",
+      "title": null,
+      "excerpts": []
+    }
+  ]
+}

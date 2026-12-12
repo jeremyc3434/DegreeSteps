@@ -18,8 +18,9 @@ test('new Google ACE source totals never overwrite the retained receiving-school
  const [source,receiving]=await Promise.all([read('dist/data/credit-sources.json'),read('content/pathway-kits/umpi/undergraduate-public-receiving-review-2026-11-26.json')]);
  const versions=source.sources.find(s=>s.id==='google-certificates').recommendationReview.records;
  for(const [aceId,original,awarded]of [['GOOG-0007',10,9],['GOOG-0008',7,6],['GOOG-0009',10,9]]){
-  const current=versions.find(r=>r.aceId===aceId),row=receiving.rows.find(r=>r.normalizedAceCode===aceId);
-  assert.equal(current.sourceCredits,original);assert.equal(current.version,2);assert.equal(current.recommendationEnd,'2026-11-30');
+  const previous=versions.find(r=>r.aceId===aceId&&r.version===2),current=versions.find(r=>r.aceId===aceId&&r.version===3),row=receiving.rows.find(r=>r.normalizedAceCode===aceId);
+  assert.equal(previous.sourceCredits,original);assert.equal(previous.recommendationEnd,'2026-11-30');
+  assert.equal(current.sourceCredits,original);assert.equal(current.recommendationEnd,'2029-11-30');
   assert.equal(row.targetUnits,awarded);assert.equal(row.originalCreditQuantity,null);assert.equal(row.originalIdentityIndependentlyReviewed,false);
  }
  assert.equal(receiving.publicationAllowed,false);assert.equal(receiving.studentRecordsIncluded,false);

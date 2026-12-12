@@ -29,6 +29,7 @@ const optional=[
  '/credit-sources/wgu-single-courses/',
  '/credit-sources/christian-leaders/',
  '/credit-sources/asu-ulc/',
+ '/guides/ace-nccrs-and-accreditation/',
  '/guides/transfer-credit-after-enrolling/',
  '/guides/earn-college-credit-in-high-school/',
  '/guides/military-credit-jst-ccaf/',

@@ -27,18 +27,27 @@
   function clearPending() {try {storage()?.removeItem(KEY);} catch {}}
   // consent: the student chose "Create free account" or "sign in" in the save dialog, which names what is saved, so the
   // plan saves right after sign-in without asking twice. Without it the dialog reopens and asks, as before.
-  function rememberIntent(path, store = storage(), now = Date.now(), consent = false) {
+  async function draftHash(snapshot) {
+    // Only the fingerprint survives navigation. Without Web Crypto the student
+    // can still sign in and explicitly review the plan on return.
+    try {
+      const digest=await root.crypto.subtle.digest('SHA-256',new root.TextEncoder().encode(snapshot));
+      return Array.from(new Uint8Array(digest),byte=>byte.toString(16).padStart(2,'0')).join('');
+    } catch {return null;}
+  }
+  function rememberIntent(path, store = storage(), now = Date.now(), fingerprint = null) {
     const safe = safePage(path);
     if (!safe || !store) return false;
-    try {store.setItem(KEY,JSON.stringify({version:1,path:safe,expiresAt:now+TTL,...(consent===true?{consent:true}:{})})); return true;} catch {return false;}
+    try {store.setItem(KEY,JSON.stringify({version:1,path:safe,expiresAt:now+TTL,...(fingerprint?{consent:true,fingerprint}:{})})); return true;} catch {return false;}
   }
   function readIntent(store = storage(), now = Date.now()) {
     try {
       const raw = store?.getItem(KEY); if (!raw) return null;
       if (raw.length > 500) throw Error('Invalid save intent.');
       const value = JSON.parse(raw), path = safePage(value?.path);
-      if (!value || Object.keys(value).some(key=>!['version','path','expiresAt','consent'].includes(key)) || value.version !== 1 || !path || path !== value.path || !Number.isFinite(value.expiresAt) || value.expiresAt <= now || value.expiresAt > now+TTL || ('consent' in value && value.consent !== true)) throw Error('Expired save intent.');
-      return {version:1,path,expiresAt:value.expiresAt,consent:value.consent===true};
+      if (!value || Object.keys(value).some(key=>!['version','path','expiresAt','consent','fingerprint'].includes(key)) || value.version !== 1 || !path || path !== value.path || !Number.isFinite(value.expiresAt) || value.expiresAt <= now || value.expiresAt > now+TTL || ('consent' in value && value.consent !== true)) throw Error('Expired save intent.');
+      const fingerprint=value.consent===true&&typeof value.fingerprint==='string'&&/^[a-f0-9]{64}$/.test(value.fingerprint)?value.fingerprint:null;
+      return {version:1,path,expiresAt:value.expiresAt,fingerprint};
     } catch {try {store?.removeItem(KEY);} catch {} return null;}
   }
   function meaningfulDraft(value) {
@@ -109,6 +118,7 @@
     }
     dialog.innerHTML = '<h2 id="plan-save-title" tabindex="-1">'+(model.success?'Plan saved.':'Save your plan')+'</h2>'+body;
     dialog.setAttribute('aria-busy',model.saving?'true':'false');
+    if(model.review)root.DegreePlanEmail?.bindReview?.(dialog.querySelector('[data-plan-email-form]'),model.review.snapshot);
   }
   async function open(options = {}) {
     if (!root.document || !root.DegreeAccount) return false;
@@ -121,8 +131,12 @@
       const review = await prepareReview(root.DegreeAccount);
       if (request !== revision || !model) return false;
       model = {loading:false,saving:false,review,error:'',notice:options.notice || ''};render();dialog.querySelector('h2')?.focus();
-      // Back from sign-in after choosing to save: save now, unless there is a newer account copy to review first.
-      if (options.consent === true && review.user && !review.conflict && !review.metadataUnavailable) await save(null,false,true);
+      if (options.fingerprint && review.user && !review.conflict && !review.metadataUnavailable) {
+        const fingerprint=await draftHash(review.snapshot);
+        if(request!==revision||model?.review!==review||model.saving||model.success)return false;
+        if(fingerprint===options.fingerprint)await save(null,false,true);
+        else {model.notice='Your plan changed during sign-in. Review this version before saving.';render();}
+      }
       return true;
     } catch (error) {if(request===revision&&model){model.loading=false;model.error=error.message;render();}return false;}
   }
@@ -149,7 +163,7 @@
   function init() {
     if (initialized || !root.document || !safePage(root.location?.pathname,root.location?.origin)) return;
     initialized=true;
-    root.document.addEventListener('click',event=>{
+    root.document.addEventListener('click',async event=>{
       const button=event.target?.closest?.('[data-open-plan-save],[data-plan-save-cancel],[data-plan-save-retry],[data-plan-save-signin],[data-plan-save-signup],[data-plan-save-copy]');if(!button)return;
       const has=name=>Object.prototype.hasOwnProperty.call(button.dataset || {},name);
       if(has('openPlanSave')){event.preventDefault();open();}
@@ -157,7 +171,13 @@
       else if(has('planSaveRetry'))open();
       else if(has('planSaveSignin')||has('planSaveSignup')){
         const path=safePage(root.location.pathname,root.location.origin);if(!path)return;
-        rememberIntent(path,storage(),Date.now(),true);root.location.assign('/account.html?'+(has('planSaveSignup')?'mode=signup&':'')+'returnTo='+encodeURIComponent(path));
+        const review=model?.review;
+        if(!review||review.user)return;
+        const fingerprint=await draftHash(review.snapshot);
+        if(model?.review!==review)return;
+        clearPending();
+        rememberIntent(path,storage(),Date.now(),fingerprint);
+        root.location.assign('/account.html?'+(has('planSaveSignup')?'mode=signup&':'')+'returnTo='+encodeURIComponent(path));
       }else if(has('planSaveCopy'))save(dialog.querySelector('form'),true);
     });
     root.document.addEventListener('submit',event=>{if(event.target?.id!=='plan-save-form')return;event.preventDefault();save(event.target);});
@@ -165,7 +185,11 @@
       if(!dialog?.open||!model?.review||model.saving||model.success||![root.DegreeAccount?.DRAFT_KEY,null].includes(event.key))return;
       if(JSON.stringify(root.DegreeAccount.deviceDraft())!==model.review.snapshot){model.review=null;model.error='Your plan changed in another tab. Reload the save options to review the current version.';render();}
     });
-    const pending=readIntent();if(pending&&pending.path===safePage(root.location.pathname,root.location.origin))open({consent:pending.consent});
+    const pending=readIntent();
+    if(pending&&pending.path===safePage(root.location.pathname,root.location.origin)){
+      clearPending();
+      open({fingerprint:pending.fingerprint});
+    }
   }
   return Object.freeze({KEY,TTL,safePage,rememberIntent,readIntent,meaningfulDraft,prepareReview,guardedUpload,open,init,clearPending});
 }));

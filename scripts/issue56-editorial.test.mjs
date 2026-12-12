@@ -64,7 +64,8 @@ test('editorial capture references exist, match retained byte hashes and include
 
 test('time-sensitive guidance distinguishes historical awards, closed enrollment and conflicting official prices', () => {
   assert.match(body('ace-nccrs-and-accreditation'), /December 1, 2025 through November 30, 2026/);
-  assert.match(body('ace-nccrs-and-accreditation'), /does not make a valid earlier completion or an already awarded institutional credit disappear/);
+  assert.match(body('ace-nccrs-and-accreditation'), /December 1, 2026 through November 30, 2029/);
+  assert.match(body('ace-nccrs-and-accreditation'), /preserves earlier awards/);
   assert.match(bySlug.get('purdue-global-exceltrack-and-professional-studies-subscription-costs').lede, /closed to new enrollments and reentries on July 1, 2026/);
   assert.match(body('purdue-global-exceltrack-and-professional-studies-subscription-costs'), /135 quarter credits/);
   assert.match(body('wgu-single-courses-prices-transfer-and-assessments'), /\$750–\$1,000/);

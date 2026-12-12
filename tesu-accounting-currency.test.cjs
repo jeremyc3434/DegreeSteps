@@ -23,7 +23,7 @@ test('allocated old or undated Accounting records receive a precise personal rev
   const f=fixture();f.state.learning=[record(f,'ACC-2010',{date}),record(f,'ACC-2020',{date}),record(f,'ACC-3030',{date})];
   const before=JSON.stringify([f.state,f.model]),draft=f.build(),tasks=currencyTasks(draft);
   assert.equal(tasks.length,1);assert.equal(tasks[0].owner,'student');assert.equal(tasks[0].status,'personal-task');assert.equal(tasks[0].learningIds.length,3);
-  assert.match(tasks[0].message,/9.*18/);assert.match(tasks[0].message,/application date/);assert.match(tasks[0].message,/up to 9 older credits may still apply/);
+  assert.match(tasks[0].message,/3 of 6 courses \(9 of 18 semester credits\)/);assert.match(tasks[0].message,/application date/);assert.match(tasks[0].message,/half of your Accounting area-of-study courses may be more than ten years old/);
   assert.equal(draft.plan.existingCreditReviewPending,true);assert.equal(draft.plan.provisional,true);assert.equal(draft.plan.validation.academicCountsValid,true);
   assert.equal(draft.match.completed.length,3);assert.equal(JSON.stringify([f.state,f.model]),before);
   assert.deepEqual(Planner.validate(draft.program,draft.plan).personalTasks,draft.plan.personalTasks,'revalidation keeps the source-bound individual task');
@@ -32,7 +32,7 @@ test('allocated old or undated Accounting records receive a precise personal rev
 });
 test('same-school capstone work still needs its five-year application-date review',()=>{
  const f=fixture();f.state.learning=[record(f,'BUS-4210',{evaluation:null})];const draft=f.build(),tasks=currencyTasks(draft);
- assert.equal(tasks.length,1);assert.match(tasks[0].message,/BUS-4210/);assert.match(tasks[0].message,/five years/);assert.match(tasks[0].message,/application date/);
+ assert.equal(tasks.length,1);assert.match(tasks[0].message,/BUS-4210/);assert.match(tasks[0].message,/five years.*retake the current version/);assert.match(tasks[0].message,/application date/);
  assert.deepEqual(tasks[0].requirementIds,['bus4210']);assert.equal(draft.plan.existingCreditReviewPending,true);
 });
 test('only confirmed evaluations for this exact destination requirement resolve the individual review',()=>{

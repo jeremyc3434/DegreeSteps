@@ -5,14 +5,14 @@
   "slug": "east-texas-aandm-university",
   "officialUrl": "https://www.etamu.edu/",
   "seoTitle": "East Texas A&M transfer credit and degree planning",
-  "description": "East Texas A&M University: the competency-based BAAS, fixed tuition per term by residency, pros and cons, and what to confirm before you transfer credit.",
-  "verdict": "A public university in Commerce, Texas, with competency-based online programs such as the Organizational Leadership BAAS. Its competency-based programs charge fixed tuition per seven-week term.",
+  "description": "Compare tuition by county for East Texas A&M’s online Organizational Leadership BAAS and see how the school evaluates transfer credits.",
+  "verdict": "If you live in Oklahoma, Arkansas or Louisiana, your county can change what you pay for East Texas A&M’s online Organizational Leadership BAAS. Check your rate and how your previous courses fit before you budget for the degree.",
   "primaryAction": {
     "label": "Build my plan at this school",
     "href": "/portal.html?school=East%20Texas%20A%26M%20University"
   },
   "actionNote": "Free to use. East Texas A&M decides how your credit applies.",
-  "checkedOn": "2026-12-03",
+  "checkedOn": "2026-12-12",
   "campusPhoto": {
     "src": "/images/schools/etamu-commerce.webp",
     "width": 1200,
@@ -42,13 +42,25 @@
       "id": "etamu-cbe",
       "title": "East Texas A&M Organizational Leadership (BAAS), competency-based",
       "url": "https://www.etamu.edu/programs/organizational-leadership-baas-orgl/",
-      "checkedOn": "2026-12-01"
+      "checkedOn": "2026-12-12"
     },
     {
       "id": "etamu-cost",
       "title": "East Texas A&M cost and aid for competency-based students",
       "url": "https://www.etamu.edu/cbe/cost-and-aid/",
-      "checkedOn": "2026-12-01"
+      "checkedOn": "2026-12-12"
+    },
+    {
+      "id": "etamu-catalog",
+      "title": "East Texas A&M undergraduate catalog, BAAS in Organizational Leadership",
+      "url": "https://coursecatalog.tamuc.edu/undergrad/colleges-and-departments/education-human-services/higher-ed-learn-tech/baas-in-organizational-leadership/",
+      "checkedOn": "2026-12-12"
+    },
+    {
+      "id": "etamu-faq",
+      "title": "East Texas A&M competency-based education FAQ, course timing and transfer credit",
+      "url": "https://www.etamu.edu/cbe-faq/",
+      "checkedOn": "2026-12-12"
     }
   ],
   "facts": [
@@ -63,15 +75,16 @@
     {
       "label": "Study format",
       "value": "Online and campus",
-      "note": "Competency-based programs run in two seven-week terms per semester.",
+      "note": "The competency-based Organizational Leadership BAAS is fully online, with seven-week terms.",
       "sourceIds": [
-        "etamu-cbe"
+        "etamu-catalog",
+        "etamu-faq"
       ]
     },
     {
       "label": "Tuition",
-      "value": "$1,000 per term, Texas residents",
-      "note": "Competency-based undergraduate programs, fixed tuition including digital textbooks. Out-of-state: $2,000 per term.",
+      "value": "$1,000 per term in Texas and eligible border counties",
+      "note": "In Oklahoma, Arkansas and Louisiana, counties bordering Texas qualify for the Texas rate. Interior counties pay $1,000 plus $30 per credit hour. Other nonresidents pay $2,000 per term. Required course materials are included.",
       "sourceIds": [
         "etamu-cost"
       ]
@@ -79,15 +92,15 @@
   ],
   "pros": [
     {
-      "text": "Competency-based programs have fixed tuition per seven-week term, including digital textbooks.",
+      "text": "The school reviews military training on a Joint Services Transcript for possible professional development elective credit.",
       "sourceIds": [
-        "etamu-cost"
+        "etamu-faq"
       ]
     },
     {
-      "text": "You can accelerate an unlimited number of times in a given term.",
+      "text": "Finish both initial courses early and you can add courses one at a time. The school’s FAQ sets a deadline of 5 p.m. on Friday of week five for each addition.",
       "sourceIds": [
-        "etamu-cbe"
+        "etamu-faq"
       ]
     }
   ],
@@ -99,19 +112,35 @@
       ]
     },
     {
-      "text": "Out-of-state competency-based tuition is $2,000 per term, double the Texas resident rate.",
+      "text": "The catalog lists 30 credits in the major, while the program overview lists just 12 credits of upper-division applied coursework. Ask for a degree evaluation before buying outside courses.",
       "sourceIds": [
-        "etamu-cost"
+        "etamu-catalog",
+        "etamu-cbe",
+        "etamu-faq"
       ]
     }
   ],
   "bestFor": [
-    "Texas residents who want a low fixed price per competency-based term.",
+    "Texas and eligible border-county residents who want predictable tuition.",
     "Students with professional or occupational learning that fits an applied BAAS."
   ],
   "notFor": [
     "Competency-based students looking for an institutional scholarship.",
-    "Out-of-state students, who pay double the Texas resident rate for competency-based terms."
+    "Students who need to add courses late in the term to make their schedule work."
+  ],
+  "faq": [
+    {
+      "question": "How much would two seven-week terms cost?",
+      "answer": "Two terms of undergraduate tuition come to $2,000 at the Texas or eligible border-county rate, or $4,000 at the standard out-of-state rate. In an interior county of Oklahoma, Arkansas or Louisiana, budget $2,000 plus $30 for each credit hour across both terms. The school includes its one-time $60 enrollment fee in the first tuition payment. These examples exclude separate fees and assume no aid. Finishing in two terms depends on your transfer evaluation and pace."
+    },
+    {
+      "question": "How many credits can I bring into Organizational Leadership?",
+      "answer": "The university’s general competency-based FAQ allows up to 42 core credits, 42 general elective credits and 6 upper-level elective credits to transfer. All 30 applied major credits must be taken at East Texas A&M under that model. The Organizational Leadership catalog lists 42 core credits, 48 professional development electives and 30 major credits. The program overview divides the same 120 credits differently, with 42 core, 66 elective and 12 applied credits. Before you pay for a course, send transcripts from every college you attended and request a breakdown for your catalog year."
+    },
+    {
+      "question": "Will my job training or a course recommended by ACE count?",
+      "answer": "East Texas A&M considers some workplace training recommended for credit by the American Council on Education. The school evaluates individual records. Before paying for an online course, ask which requirement it would fill and how many credits the school would award."
+    }
   ],
   "requestPlanHref": "/request-plan.html?school=East%20Texas%20A%26M%20University"
 }

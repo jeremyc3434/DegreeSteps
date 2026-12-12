@@ -486,6 +486,17 @@ export default {
   async scheduled(controller,env,ctx){if(migrationReadOnly(env))return;ctx?.waitUntil?.(pruneGrowthMetrics(env).catch(()=>{}));const minute=new Date(controller?.scheduledTime||Date.now()).getUTCMinutes();if(minute<2){ctx?.waitUntil?.(pruneCoach(env).catch(()=>{}));ctx?.waitUntil?.(pruneLeads(env).catch(()=>{}));ctx?.waitUntil?.(prunePlanEmail(env).catch(()=>{}));}if(env?.EMAIL_ALERTS_ENABLED==='1'&&minute>=30&&minute<32){initializePublicAssets(env);ctx?.waitUntil?.(runPlanAlerts(alertEnvironment(env)).catch(()=>{}));}return dispatchResearchOutbox(await researchEnvironment(env),{limit:10});},
   async fetch(request, env, ctx) {
     const target = new URL(request.url);
+    // Previously sent links carried a bearer token in the query. Move it to a
+    // fragment before serving HTML or loading any same-origin subresources.
+    if(target.pathname==='/plan.html'&&target.searchParams.has('reopen')&&['GET','HEAD'].includes(request.method)){
+      const values=target.searchParams.getAll('reopen');
+      const token=values.length===1&&/^[A-Za-z0-9_-]{43}$/.test(values[0])?values[0]:'';
+      const origin=['www.degreesteps.com','degreesteps.com'].includes(target.hostname)?'https://degreesteps.com':target.origin;
+      return new Response(null,{status:302,headers:{
+        Location:origin+'/reopen-plan.html#'+token,
+        'Cache-Control':'private, no-store','Referrer-Policy':'no-referrer','X-Robots-Tag':'noindex, nofollow'
+      }});
+    }
     if(target.hostname==='www.degreesteps.com'||target.hostname==='degreesteps.com'&&target.protocol!=='https:'){
       target.protocol='https:';target.hostname='degreesteps.com';return Response.redirect(target.href,308);
     }

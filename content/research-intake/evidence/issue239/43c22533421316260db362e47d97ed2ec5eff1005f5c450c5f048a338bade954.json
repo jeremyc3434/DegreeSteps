@@ -1,0 +1,41 @@
+{
+  "kind": "curated-research-packet",
+  "checkedOn": "2026-12-12",
+  "topic": "legacy-florida",
+  "summary": "Florida lists public and nonpublic secondary students in grades 6–12 and home education. Standard initial thresholds are an unweighted 3.0 plus readiness for college credit and 2.0 for career certificate courses. Florida Statutes 2026 §1007.271 exempts participating dual enrollment students from registration, tuition and lab fees. Home education requires enrollment proof and a signed articulation agreement.",
+  "limits": "The 2026 statute qualifies the general agency summary. A high school GPA may not be required for home education students demonstrating the specified college-level skills. Continued enrollment still requires the institution’s minimum postsecondary GPA. Individual GPA exceptions may be available under the agreement. Transportation can remain a family cost. Do not extend Florida’s fee exemption to unrelated out-of-state or direct-purchase programs.",
+  "extraction": "Exact visible text with whitespace normalized and inline nodes separated by spaces. Each observed status, byte length and SHA-256 refers to the full HTTP response body fetched through managed egress. This curated packet contains selected excerpts, not full HTTP bytes.",
+  "sources": [
+    {
+      "requestedUrl": "https://www.fldoe.org/schools/higher-ed/fl-college-system/dual-enroll-transfer/",
+      "observedStatus": 200,
+      "effectiveUrl": "https://www.fldoe.org/schools/higher-ed/fl-college-system/dual-enroll-transfer/",
+      "exit": 0,
+      "observedAt": "2026-12-12T15:58:28.371980+00:00",
+      "bytes": 49265,
+      "sha256": "6151f7e5b194f3d2e990c958cfe8b94682e1a67bd2d7228469e9ca0de8aa7069",
+      "title": "Dual Enrollment",
+      "excerpts": [
+        "Florida Welcomes Dual Enrollment Students! Dual enrollment is a program that allows secondary students, including home education and private school students to take postsecondary coursework and simultaneously earn credit toward a high school diploma, a career certificate, an associate or baccalaureate degree at a Florida public or eligible private institution. Dual Enrollment Eligibility Students must meet the following eligibility criteria per s. 1007.271(3), Florida Statutes (F.S.): Be enrolled as a student in a Florida public or nonpublic secondary school (grades 6-12), or in a home education program; Have a 3.0 unweighted high school grade point average (GPA) to enroll in college credits, or a 2.0 unweighted high school GPA to enroll in career dual enrollment courses; For college credits, demonstrate college readiness outlined in Rule 6A-10.0315, Florida Administrative Code (F.A.C.) pursuant to Rule 6A-14.064, F.A.C.; Meet any additional eligibility criteria specified by the postsecondary institution in the Dual Enrollment Articulation Agreement; and",
+        "A parent or guardian confirms the private school has entered into a private school articulation agreement with an eligible postsecondary institution A parent or guardian contacts the Dual Enrollment Coordinator at the desired FCS institution to ensure successful enrollment Home Education Students Pursuant to s. 1007.271(13), F.S., each postsecondary institution eligible to participate in the dual enrollment program pursuant to s. 1011.62(1)(i) must enter into a home education articulation agreement with each home education student seeking enrollment in a dual enrollment course and the student’s parent."
+      ]
+    },
+    {
+      "requestedUrl": "https://www.flsenate.gov/Laws/Statutes/2026/1007.271",
+      "observedStatus": 200,
+      "effectiveUrl": "https://www.flsenate.gov/Laws/Statutes/2026/1007.271",
+      "exit": 0,
+      "observedAt": "2026-12-12T15:58:26.578737+00:00",
+      "bytes": 82289,
+      "sha256": "8a570ab54b818c8b23f322f404e4465332c80c7cf64b935735752b6eeeb77c6d",
+      "title": "Chapter 1007 Section 271 - 2026 Florida Statutes - The Florida Senate",
+      "excerpts": [
+        "Chapter 1007 Section 271 - 2026 Florida Statutes - The Florida Senate",
+        "Student eligibility requirements for initial enrollment in college credit dual enrollment courses must include a 3.0 unweighted high school grade point average and a demonstrated level of achievement of college-level communication and computation skills as provided under s. 1008.30 (1) or (2). Student eligibility requirements for continued enrollment in college credit dual enrollment courses must include the maintenance of a 3.0 unweighted high school grade point average and the minimum postsecondary grade point average established by the postsecondary institution. Regardless of meeting student eligibility requirements for continued enrollment, a student may lose the opportunity to participate in a dual enrollment course if the student is disruptive to the learning process such that the progress of other students or the efficient administration of the course is hindered. Student eligibility requirements for initial and continued enrollment in career certificate dual enrollment courses must include a 2.0 unweighted high school grade point average. Exceptions to the required grade point averages may be granted on an individual student basis if the educational entities agree and the terms of the agreement are contained within the dual enrollment articulation agreement established under subsection (21). Florida College System institution boards of trustees may establish additional initial student eligibility requirements, which shall be included in the dual enrollment articulation agreement, to ensure student readiness for postsecondary instruction. Additional requirements included in the agreement may not arbitrarily prohibit students who have demonstrated the ability to master advanced courses from participating in dual enrollment courses or limit the number of dual enrollment courses in which a student may enroll based solely upon enrollment by the student at an independent postsecondary institution.",
+        "The dual enrollment program for a home education student, including, but not limited to, students with disabilities, consists of the enrollment of an eligible home education secondary student in a postsecondary course creditable toward an associate degree, a career certificate, or a baccalaureate degree. To participate in the dual enrollment program, an eligible home education secondary student must: 1. Provide proof of enrollment in a home education program pursuant to s. 1002.41 . 2. Be responsible for his or her own transportation unless provided for in the articulation agreement. 3. Sign a home education articulation agreement pursuant to paragraph (b).",
+        "The initial and continued eligibility requirements for home education student participation, not to exceed those required of other dually enrolled students. A high school grade point average may not be required for home education students who demonstrate achievement of college-level communication and computation skills as provided under s. 1008.30 (1) or (2); however, home education student eligibility requirements for continued enrollment in dual enrollment courses must include the maintenance of the minimum postsecondary grade point average established by the postsecondary institution.",
+        "Students who participate in dual enrollment programs are exempt from the payment of registration, tuition, and laboratory fees."
+      ]
+    }
+  ]
+}
