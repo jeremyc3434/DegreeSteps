@@ -1,6 +1,10 @@
 /** Critical student-facing assets: both hosted checks require exact release bytes, never optional discovery. */
 export const STUDENT_RELEASE_ASSETS=Object.freeze([
  '/blog/90-credit-bachelors-programs-nationwide/',
+ '/credit-sources/',
+ '/schools/south-college/',
+ '/schools/university-of-maine-at-presque-isle/',
+ '/schools/east-texas-aandm-university/',
  '/rankings/',
  '/rankings/campus/',
  '/rankings/military/',
@@ -16,6 +20,12 @@ export const STUDENT_RELEASE_ASSETS=Object.freeze([
  '/transfer/sophia/soph-0015-english-composition-i/',
  '/plan.html',
  '/plan-design.css',
+ '/account-client.js',
+ '/program-catalog.js',
+ '/plan-save.js',
+ '/plan-email.js',
+ '/reopen-plan.html',
+ '/reopen-plan.js',
  '/plan-starter.js',
  '/plan-starter-workspace.js',
  '/plan-starter-workspace.css',
