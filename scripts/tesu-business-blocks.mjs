@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {resolve} from 'node:path';
+import {cultures,humanCulturesFields} from './tesu-human-cultures.mjs';
 import {root,sourceRefs} from './pathway-factory/lib.mjs';
 import {validateConnectedWebCapture} from './pathway-factory/connected-web.mjs';
 
@@ -57,8 +58,22 @@ export function namedTESUUniversityOption(requirement,sourceIds=requirement.sour
 export async function createTESUBusinessBlocks({slug,title,degreeSource,degreeBody,reviewedOn=TESU_BUSINESS_REVIEW_DATE,areaUpperCredits=18}){
  assert(slug&&title&&degreeSource?.id&&degreeSource.kind==='university');
  const base=await read('content/pathway-kits/tesu/programs/bsba-accounting.json'),oldDegree='tesu-accounting-current-2026-11-18';
+ const modelId='curriculum-tesu-'+slug,scope=cultures.models.find(m=>m.modelId===modelId);
+ if(scope){
+  const source=cultures.sources.find(s=>s.id===scope.degreeSourceId);
+  for(const key of ['id','url','capture','sha256'])assert.equal(degreeSource[key],source[key],slug+': exact Human Cultures degree source');
+  assert.equal(hash(degreeBody),source.sha256,slug+': retained Human Cultures degree body');
+ }
  const requirements=base.requirements.filter(r=>r.category==='general'||r.group==='business-core'||r.freeElective).map(row=>{
   const r=replaceSource(copy(row),oldDegree,degreeSource.id);
+  // Validate the Accounting annotation before removing it. Only a separate
+  // placement review for this degree can restore a category choice.
+  const donor=humanCulturesFields(base.modelId,row);
+  for(const [key,value] of Object.entries(donor||{})){
+   assert.deepEqual(r[key],value,'Accounting '+row.id+': reviewed Human Cultures '+key);
+   delete r[key];
+  }
+  Object.assign(r,humanCulturesFields(modelId,r));
   r.institutionalOnly=r.institutionalOnly===true;
   if(r.gradePolicyNote)r.gradePolicyNote='C or better in composition, Professional Business Requirements and the area of study; other general education and electives retain their applicable grade rules.';
   // A previous degree's option placement is never proof for this new degree.

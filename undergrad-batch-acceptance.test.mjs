@@ -11,10 +11,11 @@ import Planner from './dist/planner.js';
 import {loadKit,kitsRoot,root,clone,list,courseCodeKey,institutionChoicesFor,programUnits,today} from './scripts/pathway-factory/lib.mjs';
 import {compileProgram} from './scripts/pathway-factory/compile.mjs';
 import {verifyKit} from './scripts/pathway-factory/verify.mjs';
-import {libertyCLIShortfallReview,libertyCLIHistoryShortfallReview} from './scripts/liberty-cli-shortfall-review.mjs';
+import {libertyCLIShortfallReview,libertyCLIHistoryShortfallReview,libertyCLIPlacementReviews} from './scripts/liberty-cli-shortfall-review.mjs';
 const reviewedShortfalls=new Map([
  ['curriculum-liberty-psychology-bs-online',libertyCLIShortfallReview],
- ['curriculum-liberty-history-bs-online',libertyCLIHistoryShortfallReview]
+ ['curriculum-liberty-history-bs-online',libertyCLIHistoryShortfallReview],
+ ...libertyCLIPlacementReviews.map(review=>[review.targets[0].modelId,review])
 ]);
 
 const read=async path=>JSON.parse(await readFile(new URL(path,import.meta.url),'utf8'));
@@ -50,7 +51,7 @@ const preserved=[
  ['curriculum-liberty-interdisciplinary-aa-online',60,39,'semester','2026-2027'],
  ['curriculum-liberty-psychology-addictions-online',120,69,'semester','2026-2027'],
  ['curriculum-liberty-psychology-bs-online',120,78,'semester','2026-2027'],
- ['curriculum-liberty-psychology-bs-residential',120,60,'semester','2026-2027'],
+ ['curriculum-liberty-psychology-bs-residential',120,75,'semester','2026-2027'],
  ['curriculum-umpi-maol-yourpace',36,0,'semester','Current official MAOL academic map (reviewed 2026-11-25)'],
  ['curriculum-wgu-bs-cloud-network-engineering-aws-reviewed',112,34,'competency-unit','202608'],
  ['curriculum-wgu-bs-cloud-network-engineering-azure-reviewed',112,34,'competency-unit','202608'],

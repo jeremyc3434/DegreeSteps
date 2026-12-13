@@ -692,6 +692,54 @@
       "sha256": "e1fcab69b9d0a2c40c56724c5e79c996c6b7c650c5b9812ab22c07ae8398e8bd"
     },
     {
+      "id": "umgc-ai-soph-0015-ace-v4",
+      "title": "ACE Sophia SOPH-0015 version 4",
+      "kind": "ace",
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2c+LLC&cid=90281669-d25b-ee11-be6f-00224805fa3a&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+      "checked": "2026-12-07",
+      "capture": "content/source-captures/umgc-ai-transfers-2026-12-07/11632c8a48430bbe.txt",
+      "sha256": "11632c8a48430bbe235d6a452836a01f28aacdc3d6f80aa55298c3e7c674242f",
+      "roles": [
+        "provider-identity",
+        "recommendation-period",
+        "source-credit-recommendation"
+      ],
+      "provider": "Sophia",
+      "courseCodes": [
+        "SOPH-0015"
+      ],
+      "aceId": "SOPH-0015",
+      "courseVersion": 4,
+      "recommendationStart": "2024-04-01",
+      "recommendationEnd": "2027-03-31",
+      "sourceCredits": 3,
+      "sourceCreditSystem": "semester"
+    },
+    {
+      "id": "umgc-ai-soph-0078-ace-v2",
+      "title": "ACE Sophia SOPH-0078 version 2",
+      "kind": "ace",
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2c+LLC&cid=3119d6f6-ae5a-f111-bec7-000d3a306e31&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+      "checked": "2026-12-07",
+      "capture": "content/source-captures/umgc-ai-transfers-2026-12-07/e495656cb03acb13.txt",
+      "sha256": "e495656cb03acb1333a3ae96aa2dff6a3b4e10fb5f83c3a1c9430f5df5704120",
+      "roles": [
+        "provider-identity",
+        "recommendation-period",
+        "source-credit-recommendation"
+      ],
+      "provider": "Sophia",
+      "courseCodes": [
+        "SOPH-0078"
+      ],
+      "aceId": "SOPH-0078",
+      "courseVersion": 2,
+      "recommendationStart": "2026-10-01",
+      "recommendationEnd": "2029-09-30",
+      "sourceCredits": 3,
+      "sourceCreditSystem": "semester"
+    },
+    {
       "id": "sophia-soph-0079-current-offer",
       "kind": "provider",
       "title": "Sophia current Managerial Accounting offering and source semester credits",
@@ -947,6 +995,40 @@
         "BUSI1010"
       ],
       "coursePage": "https://www.sophia.org/online-courses/business/financial-accounting/"
+    },
+    {
+      "id": "sophia-soph-0015-syllabus-2026-11-20",
+      "kind": "provider",
+      "title": "Sophia ENG1001 current syllabus (course code, ACE ID and semester-hour recommendation)",
+      "url": "https://cdn2.sophia.org/spcc_courses/266/syllabus_pdf/1024f60d257da0d5a876eec56516600b.pdf",
+      "checked": "2026-11-20",
+      "capture": "content/source-captures/681f71ecbb86d69d.txt",
+      "roles": [
+        "provider-identity"
+      ],
+      "provider": "Sophia",
+      "courseCodes": [
+        "SOPH-0015",
+        "ENG1001"
+      ],
+      "coursePage": "https://www.sophia.org/online-courses/english-and-communication/english-composition-i/"
+    },
+    {
+      "id": "sophia-soph-0078-syllabus-2026-11-20",
+      "kind": "provider",
+      "title": "Sophia HLTH1020 current syllabus (course code, ACE ID and semester-hour recommendation)",
+      "url": "https://cdn2.sophia.org/spcc_courses/361/syllabus_pdf/a101cc63be34ba1b055aa459c8687715.pdf",
+      "checked": "2026-11-20",
+      "capture": "content/source-captures/0c5c0395c2561f22.txt",
+      "roles": [
+        "provider-identity"
+      ],
+      "provider": "Sophia",
+      "courseCodes": [
+        "SOPH-0078",
+        "HLTH1020"
+      ],
+      "coursePage": "https://www.sophia.org/online-courses/social-science/lifespan-development/"
     },
     {
       "id": "wgu-bsda-independent-soph-0062-20261125",
@@ -7854,7 +7936,7 @@
             }
           ],
           "checkedOn": "2026-12-01",
-          "scope": "Walden’s alternative-credit sign-up page applies the same 135-quarter-credit undergraduate maximum; no separate limit for Sophia or other alternative credit is published."
+          "scope": "The sign-up page gives an overall undergraduate transfer ceiling of 135 quarter credits. It does not specify how many can come from Sophia."
         }
       },
       "pricing": {
@@ -8019,7 +8101,7 @@
         "General-education category credit from Sophia is applied only to general-education requirements here, not reused as elective credit.",
         "Virginia residents must complete at least 55 credits through Walden (not modeled).",
         "Cost is an estimate: $2,900 per 3-month subscription period plus the $185 program fee each period, times the number of periods you enter. Rates rise to $3,000 and $190 on or after March 1, 2027. Books and aid are not included.",
-        "The reviewed Tempo schedule uses distinct Walden courses and assumes zero incoming credit. Sophia options remain available for an individual review with your Tempo academic coach."
+        "Walden lists Sophia English Composition I for ENGL 1015S in Tempo programs. Check with your academic coach before signing up. Skip this option if you took Discover the Writer in You. Moving five quarter credits to Sophia only cuts tuition if you can finish in fewer subscription periods."
       ],
       "unresolved": [],
       "policyReview": [
@@ -8042,7 +8124,7 @@
             }
           ],
           "checkedOn": "2026-12-01",
-          "message": "Walden publishes one undergraduate transfer maximum, “135 quarter credits”, which its alternative-credit page applies to Sophia and other providers. No separate alternative-credit limit is published."
+          "message": "Walden lists 135 quarter credits as an overall undergraduate transfer ceiling. Check with your academic coach about limits for your program, state and sources of credit before enrolling."
         }
       ],
       "requirements": [
@@ -8060,7 +8142,7 @@
           "sourceIds": [
             "walden-catalog-web-tempo-general-education"
           ],
-          "notes": "Required Communication course for Tempo Learning® programs (the general-education page says ENGL 1015S is required).",
+          "notes": "Ask your Tempo academic coach to confirm ENG1001 for ENGL 1015S before you pay. If you already took Discover the Writer in You, do not enroll in English Composition I. Walden awards five quarter credits for this course after transcript review.",
           "options": [
             {
               "id": "sophia-soph-0015-engl-1015s",
@@ -8077,52 +8159,121 @@
               ],
               "sourceUpper": false,
               "identitySourceIds": [
-                "shared-sophia--gcu-soph-0015-ace-2026-11-19",
-                "shared-sophia--gcu-soph-0015-provider-syllabus-2026-11-19"
+                "umgc-ai-soph-0015-ace-v4",
+                "sophia-soph-0015-syllabus-2026-11-20"
               ],
-              "sourceCreditStatus": "verified",
+              "sourceCreditStatus": "verified-current-provider-and-ace",
               "sourceCreditVerification": {
                 "credits": 3,
                 "creditSystem": "semester",
                 "sourceIds": [
-                  "shared-sophia--gcu-soph-0015-ace-2026-11-19",
-                  "shared-sophia--gcu-soph-0015-provider-syllabus-2026-11-19"
+                  "umgc-ai-soph-0015-ace-v4",
+                  "sophia-soph-0015-syllabus-2026-11-20"
                 ]
               },
-              "sourceCreditBasis": "Exact original Sophia/ACE identity and semester quantity from independently reviewed provider or accreditor records; receiving-school mappings are excluded.",
+              "sourceCreditBasis": "The ACE recommendation for ENG1001 version 4 and Sophia’s syllabus both specify three lower-division semester hours.",
               "courseVersion": 4,
               "recommendationStart": "2024-04-01",
               "recommendationEnd": "2027-03-31",
               "recommendationPeriodSourceIds": [
-                "shared-sophia--sophia-ace-composition-i-period-2026-11-19"
+                "umgc-ai-soph-0015-ace-v4"
               ],
-              "identityCheckedOn": "2026-11-19",
-              "identityReviewId": "gcu-sophia-review-2026-11-19",
+              "identityCheckedOn": "2026-12-13",
+              "identityReviewId": "walden-tempo-english-composition-2026-12-13",
               "providerCoursePassingPercent": 70,
               "credits": 5,
               "creditSystem": "quarter",
               "receivingCode": "ENGL 1015S",
               "receivingTitle": "Composition for College: Principles of Reading and Writing",
               "sourceIds": [
-                "walden-oda-sophia-list"
+                "walden-oda-sophia-list",
+                "walden-catalog-web-tempo-general-education",
+                "walden-oda-alternative-credit-sign-up",
+                "umgc-ai-soph-0015-ace-v4",
+                "sophia-soph-0015-syllabus-2026-11-20"
               ],
-              "evidence": "conditional",
+              "evidence": "published",
               "evidenceType": "official-receiving-school-equivalency",
               "creditOrigin": "alternative",
               "sourceType": "alternative",
-              "mappingChecked": "2026-12-01",
-              "mappingReviewId": "walden-oda-sophia-list-tempo-bscj-review-2026-12-01",
+              "mappingChecked": "2026-12-13",
+              "mappingReviewId": "walden-tempo-english-composition-2026-12-13",
               "conditions": [
-                "Walden applies alternative credit after it receives the official Sophia transcript and the Student Success Advisor processes it.",
-                "Walden asks students to confirm the exact Sophia course and the equivalent Walden course with their Student Success Advisor before signing up.",
-                "Walden’s Sophia list is shared by course-based and Tempo Learning® programs; confirm with your Tempo academic coach that the Sophia course applies to this Tempo competency course.",
-                "Walden’s list: students who have taken Discover the Writer in You should not enroll in English Composition I."
+                "Ask your Tempo academic coach to confirm ENG1001 for ENGL 1015S before enrolling. Compare the cost of Sophia with using your current Walden subscription.",
+                "Walden’s list: students who have taken Discover the Writer in You should not enroll in English Composition I.",
+                "Send the official Sophia transcript to Walden and notify your academic coach so the credit can be processed."
               ],
               "upper": false,
               "receivingClassification": "Lower level (as counted in this plan)",
               "sophiaListCode": "ENG1001",
               "modality": "Tempo Learning®",
-              "placementBasis": "Walden’s Sophia list names ENGL 1015S for this Sophia course."
+              "placementBasis": "Walden’s Sophia list names ENGL 1015S for this Sophia course.",
+              "degreeLevels": [
+                "bachelor"
+              ],
+              "modalities": [
+                "online"
+              ],
+              "catalogs": [
+                "2025-2026"
+              ],
+              "mappingResearchClosed": true,
+              "preapprovalRequired": true,
+              "receivingMapStatus": "published-exact-named-requirement",
+              "codeAliasEvidence": [
+                {
+                  "alias": "ENG1001",
+                  "sourceIds": [
+                    "umgc-ai-soph-0015-ace-v4",
+                    "sophia-soph-0015-syllabus-2026-11-20",
+                    "walden-oda-sophia-list"
+                  ]
+                }
+              ],
+              "degreePlacementEvidence": {
+                "modelId": "curriculum-walden-university-bs-criminal-justice-tempo",
+                "catalogYear": "2025-2026",
+                "modality": "online",
+                "requirementId": "engl-1015s",
+                "receivingCode": "ENGL 1015S",
+                "credits": 5,
+                "creditSystem": "quarter",
+                "placementType": "exact-named-requirement",
+                "sourceIds": [
+                  "walden-catalog-web-tempo-general-education",
+                  "walden-oda-sophia-list"
+                ]
+              },
+              "eligibilityReview": {
+                "status": "current-provider-version-reviewed",
+                "eligibleToStart": true,
+                "recommendationPeriodStatus": "reviewed-current-window",
+                "reviewId": "walden-tempo-english-composition-2026-12-13",
+                "reviewedOn": "2026-12-13",
+                "sourceIds": [
+                  "umgc-ai-soph-0015-ace-v4",
+                  "sophia-soph-0015-syllabus-2026-11-20"
+                ],
+                "individualApproval": false
+              },
+              "mappingEvidence": {
+                "schoolName": "Walden University",
+                "publisher": "Walden University",
+                "programName": "BS in Criminal Justice (Tempo Learning®)",
+                "modelId": "curriculum-walden-university-bs-criminal-justice-tempo",
+                "level": "bachelor",
+                "modality": "online",
+                "catalogYear": "2025-2026",
+                "provider": "Sophia",
+                "providerCourseCode": "SOPH-0015",
+                "receivingCode": "ENGL 1015S",
+                "credits": 5,
+                "creditSystem": "quarter",
+                "creditOrigin": "alternative",
+                "sourceIds": [
+                  "walden-oda-sophia-list"
+                ]
+              }
             }
           ]
         },
@@ -10283,7 +10434,7 @@
             }
           ],
           "checkedOn": "2026-12-01",
-          "scope": "Walden’s alternative-credit sign-up page applies the same 135-quarter-credit undergraduate maximum; no separate limit for Sophia or other alternative credit is published."
+          "scope": "The sign-up page gives an overall undergraduate transfer ceiling of 135 quarter credits. It does not specify how many can come from Sophia."
         }
       },
       "pricing": {
@@ -10436,11 +10587,10 @@
         "Sophia credit is not counted toward Walden’s 60 upper-level (3000/4000) credits in this plan, even where Walden’s list names a 3000-level course; ask Walden whether it counts.",
         "The BS in Early Childhood Studies is offered only in Tempo Learning®. It does not lead to teacher licensure or certification (catalog note).",
         "Walden’s handbook accepts no transfer credit for EDUC 1101, EDUC 3404, EDUC 4120, EDUC 4121 or EDUC 4220; their Tempo competency versions and the capstone are completed at Walden in this plan.",
-        "Walden’s Sophia list names EDUC 1102TL Early Childhood Development for Sophia’s Lifespan Development; that row stays conditional like every other.",
         "General-education category credit from Sophia is applied only to general-education requirements here, not reused as elective credit.",
         "Virginia residents must complete at least 55 credits through Walden (not modeled).",
         "Cost is an estimate: $1,650 per 3-month subscription period plus the $185 program fee each period, times the number of periods you enter. Rates rise to $1,700 and $190 on or after March 1, 2027. Books and aid are not included.",
-        "The reviewed Tempo schedule uses distinct Walden courses and assumes zero incoming credit. Sophia options remain available for an individual review with your Tempo academic coach."
+        "Walden lists Sophia English Composition I for ENGL 1015S and Lifespan Development for EDUC 1102TL. Check both choices with your academic coach before you sign up. Skip English Composition I if you took Discover the Writer in You. The ten quarter credits save tuition only if they reduce your paid subscription periods."
       ],
       "unresolved": [],
       "policyReview": [
@@ -10463,7 +10613,7 @@
             }
           ],
           "checkedOn": "2026-12-01",
-          "message": "Walden publishes one undergraduate transfer maximum, “135 quarter credits”, which its alternative-credit page applies to Sophia and other providers. No separate alternative-credit limit is published."
+          "message": "Walden lists 135 quarter credits as an overall undergraduate transfer ceiling. Check with your academic coach about limits for your program, state and sources of credit before enrolling."
         }
       ],
       "requirements": [
@@ -10482,7 +10632,7 @@
             "walden-catalog-web-tempo-general-education",
             "walden-catalog-web-tempo-bsecs-general-education"
           ],
-          "notes": "Required Communication course for Tempo Learning® programs (the general-education page says ENGL 1015S is required).",
+          "notes": "Ask your Tempo academic coach to confirm ENG1001 for ENGL 1015S before you pay. If you already took Discover the Writer in You, do not enroll in English Composition I. Walden awards five quarter credits for this course after transcript review.",
           "options": [
             {
               "id": "sophia-soph-0015-engl-1015s",
@@ -10499,52 +10649,121 @@
               ],
               "sourceUpper": false,
               "identitySourceIds": [
-                "shared-sophia--gcu-soph-0015-ace-2026-11-19",
-                "shared-sophia--gcu-soph-0015-provider-syllabus-2026-11-19"
+                "umgc-ai-soph-0015-ace-v4",
+                "sophia-soph-0015-syllabus-2026-11-20"
               ],
-              "sourceCreditStatus": "verified",
+              "sourceCreditStatus": "verified-current-provider-and-ace",
               "sourceCreditVerification": {
                 "credits": 3,
                 "creditSystem": "semester",
                 "sourceIds": [
-                  "shared-sophia--gcu-soph-0015-ace-2026-11-19",
-                  "shared-sophia--gcu-soph-0015-provider-syllabus-2026-11-19"
+                  "umgc-ai-soph-0015-ace-v4",
+                  "sophia-soph-0015-syllabus-2026-11-20"
                 ]
               },
-              "sourceCreditBasis": "Exact original Sophia/ACE identity and semester quantity from independently reviewed provider or accreditor records; receiving-school mappings are excluded.",
+              "sourceCreditBasis": "The ACE recommendation for ENG1001 version 4 and Sophia’s syllabus both specify three lower-division semester hours.",
               "courseVersion": 4,
               "recommendationStart": "2024-04-01",
               "recommendationEnd": "2027-03-31",
               "recommendationPeriodSourceIds": [
-                "shared-sophia--sophia-ace-composition-i-period-2026-11-19"
+                "umgc-ai-soph-0015-ace-v4"
               ],
-              "identityCheckedOn": "2026-11-19",
-              "identityReviewId": "gcu-sophia-review-2026-11-19",
+              "identityCheckedOn": "2026-12-13",
+              "identityReviewId": "walden-tempo-english-composition-2026-12-13",
               "providerCoursePassingPercent": 70,
               "credits": 5,
               "creditSystem": "quarter",
               "receivingCode": "ENGL 1015S",
               "receivingTitle": "Composition for College: Principles of Reading and Writing",
               "sourceIds": [
-                "walden-oda-sophia-list"
+                "walden-oda-sophia-list",
+                "walden-catalog-web-tempo-general-education",
+                "walden-oda-alternative-credit-sign-up",
+                "umgc-ai-soph-0015-ace-v4",
+                "sophia-soph-0015-syllabus-2026-11-20"
               ],
-              "evidence": "conditional",
+              "evidence": "published",
               "evidenceType": "official-receiving-school-equivalency",
               "creditOrigin": "alternative",
               "sourceType": "alternative",
-              "mappingChecked": "2026-12-01",
-              "mappingReviewId": "walden-oda-sophia-list-tempo-bsecs-review-2026-12-01",
+              "mappingChecked": "2026-12-13",
+              "mappingReviewId": "walden-tempo-english-composition-2026-12-13",
               "conditions": [
-                "Walden applies alternative credit after it receives the official Sophia transcript and the Student Success Advisor processes it.",
-                "Walden asks students to confirm the exact Sophia course and the equivalent Walden course with their Student Success Advisor before signing up.",
-                "Walden’s Sophia list is shared by course-based and Tempo Learning® programs; confirm with your Tempo academic coach that the Sophia course applies to this Tempo competency course.",
-                "Walden’s list: students who have taken Discover the Writer in You should not enroll in English Composition I."
+                "Ask your Tempo academic coach to confirm ENG1001 for ENGL 1015S before enrolling. Compare the cost of Sophia with using your current Walden subscription.",
+                "Walden’s list: students who have taken Discover the Writer in You should not enroll in English Composition I.",
+                "Send the official Sophia transcript to Walden and notify your academic coach so the credit can be processed."
               ],
               "upper": false,
               "receivingClassification": "Lower level (as counted in this plan)",
               "sophiaListCode": "ENG1001",
               "modality": "Tempo Learning®",
-              "placementBasis": "Walden’s Sophia list names ENGL 1015S for this Sophia course."
+              "placementBasis": "Walden’s Sophia list names ENGL 1015S for this Sophia course.",
+              "degreeLevels": [
+                "bachelor"
+              ],
+              "modalities": [
+                "online"
+              ],
+              "catalogs": [
+                "2025-2026"
+              ],
+              "mappingResearchClosed": true,
+              "preapprovalRequired": true,
+              "receivingMapStatus": "published-exact-named-requirement",
+              "codeAliasEvidence": [
+                {
+                  "alias": "ENG1001",
+                  "sourceIds": [
+                    "umgc-ai-soph-0015-ace-v4",
+                    "sophia-soph-0015-syllabus-2026-11-20",
+                    "walden-oda-sophia-list"
+                  ]
+                }
+              ],
+              "degreePlacementEvidence": {
+                "modelId": "curriculum-walden-university-bs-early-childhood-studies-tempo",
+                "catalogYear": "2025-2026",
+                "modality": "online",
+                "requirementId": "engl-1015s",
+                "receivingCode": "ENGL 1015S",
+                "credits": 5,
+                "creditSystem": "quarter",
+                "placementType": "exact-named-requirement",
+                "sourceIds": [
+                  "walden-catalog-web-tempo-general-education",
+                  "walden-oda-sophia-list"
+                ]
+              },
+              "eligibilityReview": {
+                "status": "current-provider-version-reviewed",
+                "eligibleToStart": true,
+                "recommendationPeriodStatus": "reviewed-current-window",
+                "reviewId": "walden-tempo-english-composition-2026-12-13",
+                "reviewedOn": "2026-12-13",
+                "sourceIds": [
+                  "umgc-ai-soph-0015-ace-v4",
+                  "sophia-soph-0015-syllabus-2026-11-20"
+                ],
+                "individualApproval": false
+              },
+              "mappingEvidence": {
+                "schoolName": "Walden University",
+                "publisher": "Walden University",
+                "programName": "BS in Early Childhood Studies (Tempo Learning®)",
+                "modelId": "curriculum-walden-university-bs-early-childhood-studies-tempo",
+                "level": "bachelor",
+                "modality": "online",
+                "catalogYear": "2025-2026",
+                "provider": "Sophia",
+                "providerCourseCode": "SOPH-0015",
+                "receivingCode": "ENGL 1015S",
+                "credits": 5,
+                "creditSystem": "quarter",
+                "creditOrigin": "alternative",
+                "sourceIds": [
+                  "walden-oda-sophia-list"
+                ]
+              }
             }
           ]
         },
@@ -11390,6 +11609,7 @@
           "sourceIds": [
             "walden-catalog-2025-26-feb-2026-tempo-bsecs"
           ],
+          "notes": "Walden lists Sophia Lifespan Development as one way to earn five quarter credits for EDUC 1102TL. Ask your Tempo academic coach to confirm this use before enrolling. The same course cannot also fill another requirement.",
           "options": [
             {
               "id": "sophia-soph-0078-educ-1102tl",
@@ -11398,29 +11618,125 @@
               "title": "Lifespan Development",
               "sourceCredits": 3,
               "sourceCreditSystem": "semester",
+              "providerCourseCode": "HLTH1020",
+              "sourceUpper": false,
+              "aceId": "SOPH-0078",
+              "identitySourceIds": [
+                "umgc-ai-soph-0078-ace-v2",
+                "sophia-soph-0078-syllabus-2026-11-20"
+              ],
+              "identityCheckedOn": "2026-12-13",
+              "identityReviewId": "walden-tempo-lifespan-development-2026-12-13",
+              "courseVersion": 2,
+              "sourceCreditStatus": "verified-current-provider-and-ace",
+              "sourceCreditVerification": {
+                "credits": 3,
+                "creditSystem": "semester",
+                "sourceIds": [
+                  "umgc-ai-soph-0078-ace-v2",
+                  "sophia-soph-0078-syllabus-2026-11-20"
+                ]
+              },
+              "sourceCreditBasis": "The ACE recommendation for HLTH1020 version 2 and Sophia’s syllabus both specify three lower-division semester hours.",
+              "recommendationStart": "2026-10-01",
+              "recommendationEnd": "2029-09-30",
+              "recommendationPeriodSourceIds": [
+                "umgc-ai-soph-0078-ace-v2"
+              ],
+              "providerCoursePassingPercent": 70,
+              "url": "https://www.sophia.org/online-courses/social-science/lifespan-development/",
               "credits": 5,
               "creditSystem": "quarter",
               "receivingCode": "EDUC 1102TL",
               "receivingTitle": "Early Childhood Development",
               "sourceIds": [
-                "walden-oda-sophia-list"
+                "walden-oda-sophia-list",
+                "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+                "walden-oda-alternative-credit-sign-up",
+                "umgc-ai-soph-0078-ace-v2",
+                "sophia-soph-0078-syllabus-2026-11-20"
               ],
-              "evidence": "conditional",
+              "evidence": "published",
               "evidenceType": "official-receiving-school-equivalency",
               "creditOrigin": "alternative",
               "sourceType": "alternative",
-              "mappingChecked": "2026-12-01",
-              "mappingReviewId": "walden-oda-sophia-list-tempo-bsecs-review-2026-12-01",
+              "mappingChecked": "2026-12-13",
+              "mappingReviewId": "walden-tempo-lifespan-development-2026-12-13",
               "conditions": [
-                "Walden applies alternative credit after it receives the official Sophia transcript and the Student Success Advisor processes it.",
-                "Walden asks students to confirm the exact Sophia course and the equivalent Walden course with their Student Success Advisor before signing up.",
-                "Walden’s Sophia list is shared by course-based and Tempo Learning® programs; confirm with your Tempo academic coach that the Sophia course applies to this Tempo competency course."
+                "Ask your Tempo academic coach to confirm HLTH1020 for EDUC 1102TL before you pay. Count the course once, even though the list has multiple possible equivalents.",
+                "Send the official Sophia transcript to Walden and notify your academic coach so the credit can be processed."
               ],
               "upper": false,
               "receivingClassification": "Lower level (as counted in this plan)",
               "sophiaListCode": "HLTH1020",
               "modality": "Tempo Learning®",
-              "placementBasis": "Walden’s Sophia list names EDUC 1102TL for this Sophia course."
+              "placementBasis": "Walden’s Sophia list names EDUC 1102TL for this Sophia course.",
+              "degreeLevels": [
+                "bachelor"
+              ],
+              "modalities": [
+                "online"
+              ],
+              "catalogs": [
+                "2025-2026"
+              ],
+              "mappingResearchClosed": true,
+              "preapprovalRequired": true,
+              "receivingMapStatus": "published-exact-named-requirement",
+              "codeAliasEvidence": [
+                {
+                  "alias": "HLTH1020",
+                  "sourceIds": [
+                    "umgc-ai-soph-0078-ace-v2",
+                    "sophia-soph-0078-syllabus-2026-11-20",
+                    "walden-oda-sophia-list"
+                  ]
+                }
+              ],
+              "degreePlacementEvidence": {
+                "modelId": "curriculum-walden-university-bs-early-childhood-studies-tempo",
+                "catalogYear": "2025-2026",
+                "modality": "online",
+                "requirementId": "educ-1102tl",
+                "receivingCode": "EDUC 1102TL",
+                "credits": 5,
+                "creditSystem": "quarter",
+                "placementType": "exact-named-requirement",
+                "sourceIds": [
+                  "walden-catalog-2025-26-feb-2026-tempo-bsecs",
+                  "walden-oda-sophia-list"
+                ]
+              },
+              "eligibilityReview": {
+                "status": "current-provider-version-reviewed",
+                "eligibleToStart": true,
+                "recommendationPeriodStatus": "reviewed-current-window",
+                "reviewId": "walden-tempo-lifespan-development-2026-12-13",
+                "reviewedOn": "2026-12-13",
+                "sourceIds": [
+                  "umgc-ai-soph-0078-ace-v2",
+                  "sophia-soph-0078-syllabus-2026-11-20"
+                ],
+                "individualApproval": false
+              },
+              "mappingEvidence": {
+                "schoolName": "Walden University",
+                "publisher": "Walden University",
+                "programName": "BS in Early Childhood Studies (Tempo Learning®)",
+                "modelId": "curriculum-walden-university-bs-early-childhood-studies-tempo",
+                "level": "bachelor",
+                "modality": "online",
+                "catalogYear": "2025-2026",
+                "provider": "Sophia",
+                "providerCourseCode": "SOPH-0078",
+                "receivingCode": "EDUC 1102TL",
+                "credits": 5,
+                "creditSystem": "quarter",
+                "creditOrigin": "alternative",
+                "sourceIds": [
+                  "walden-oda-sophia-list"
+                ]
+              }
             }
           ]
         },
@@ -12622,7 +12938,7 @@
             }
           ],
           "checkedOn": "2026-12-02",
-          "scope": "Walden’s alternative-credit sign-up page applies the same 135-quarter-credit undergraduate maximum; no separate limit for Sophia or other alternative credit is published."
+          "scope": "The sign-up page gives an overall undergraduate transfer ceiling of 135 quarter credits. It does not specify how many can come from Sophia."
         }
       },
       "pricing": {
@@ -12778,11 +13094,11 @@
         "Walden’s handbook accepts no transfer credit for HMNT 1001, HMNT 1002, PUBH 4900 or PUBH 4925; the capstone (PUBH 4900) is completed at Walden in this plan. HMNT 1001, HMNT 1002 and PUBH 4925 are not part of the Tempo program ledger.",
         "The 80 core competency credits (sixteen HLTH and PUBH courses) are completed at Walden in this plan: Walden’s Sophia list names no Sophia course for any of them.",
         "The catalog’s program note requires 55 quarter credits at the 3000/4000 level; the general Tempo page says 60. The core and capstone carry 65 upper-level credits, so both are met.",
-        "Walden’s Sophia list names PSYC 2003 Human Development: Adulthood among the options for Sophia’s Lifespan Development, and BIOL 2320C Nutritional Science for Introduction to Nutrition; those rows stay conditional like every other.",
+        "Walden’s Sophia list names PSYC 2003 Human Development: Adulthood among the options for Sophia’s Lifespan Development, and BIOL 2320C Nutritional Science for Introduction to Nutrition. Ask your coach about those two matches before adding them.",
         "General-education category credit from Sophia is applied only to general-education requirements here, not reused as elective credit.",
         "Virginia residents must complete at least 55 credits through Walden (not modeled).",
         "Cost is an estimate: $2,900 per 3-month subscription period plus the $185 program fee each period, times the number of periods you enter. Rates rise to $3,000 and $190 on or after March 1, 2027. Books and aid are not included.",
-        "The reviewed Tempo schedule uses distinct Walden courses and assumes zero incoming credit. Sophia options remain available for an individual review with your Tempo academic coach."
+        "Walden lists Sophia English Composition I for ENGL 1015S in Tempo programs. Check with your academic coach before signing up. Skip this option if you took Discover the Writer in You. Moving five quarter credits to Sophia only cuts tuition if you can finish in fewer subscription periods."
       ],
       "unresolved": [],
       "policyReview": [
@@ -12805,7 +13121,7 @@
             }
           ],
           "checkedOn": "2026-12-02",
-          "message": "Walden publishes one undergraduate transfer maximum, “135 quarter credits”, which its alternative-credit page applies to Sophia and other providers. No separate alternative-credit limit is published."
+          "message": "Walden lists 135 quarter credits as an overall undergraduate transfer ceiling. Check with your academic coach about limits for your program, state and sources of credit before enrolling."
         }
       ],
       "requirements": [
@@ -12823,7 +13139,7 @@
           "sourceIds": [
             "walden-catalog-web-tempo-general-education"
           ],
-          "notes": "Required Communication course for Tempo Learning® programs (the general-education page says ENGL 1015S is required).",
+          "notes": "Ask your Tempo academic coach to confirm ENG1001 for ENGL 1015S before you pay. If you already took Discover the Writer in You, do not enroll in English Composition I. Walden awards five quarter credits for this course after transcript review.",
           "options": [
             {
               "id": "sophia-soph-0015-engl-1015s",
@@ -12840,52 +13156,121 @@
               ],
               "sourceUpper": false,
               "identitySourceIds": [
-                "shared-sophia--gcu-soph-0015-ace-2026-11-19",
-                "shared-sophia--gcu-soph-0015-provider-syllabus-2026-11-19"
+                "umgc-ai-soph-0015-ace-v4",
+                "sophia-soph-0015-syllabus-2026-11-20"
               ],
-              "sourceCreditStatus": "verified",
+              "sourceCreditStatus": "verified-current-provider-and-ace",
               "sourceCreditVerification": {
                 "credits": 3,
                 "creditSystem": "semester",
                 "sourceIds": [
-                  "shared-sophia--gcu-soph-0015-ace-2026-11-19",
-                  "shared-sophia--gcu-soph-0015-provider-syllabus-2026-11-19"
+                  "umgc-ai-soph-0015-ace-v4",
+                  "sophia-soph-0015-syllabus-2026-11-20"
                 ]
               },
-              "sourceCreditBasis": "Exact original Sophia/ACE identity and semester quantity from independently reviewed provider or accreditor records; receiving-school mappings are excluded.",
+              "sourceCreditBasis": "The ACE recommendation for ENG1001 version 4 and Sophia’s syllabus both specify three lower-division semester hours.",
               "courseVersion": 4,
               "recommendationStart": "2024-04-01",
               "recommendationEnd": "2027-03-31",
               "recommendationPeriodSourceIds": [
-                "shared-sophia--sophia-ace-composition-i-period-2026-11-19"
+                "umgc-ai-soph-0015-ace-v4"
               ],
-              "identityCheckedOn": "2026-11-19",
-              "identityReviewId": "gcu-sophia-review-2026-11-19",
+              "identityCheckedOn": "2026-12-13",
+              "identityReviewId": "walden-tempo-english-composition-2026-12-13",
               "providerCoursePassingPercent": 70,
               "credits": 5,
               "creditSystem": "quarter",
               "receivingCode": "ENGL 1015S",
               "receivingTitle": "Composition for College: Principles of Reading and Writing",
               "sourceIds": [
-                "walden-oda-sophia-list"
+                "walden-oda-sophia-list",
+                "walden-catalog-web-tempo-general-education",
+                "walden-oda-alternative-credit-sign-up",
+                "umgc-ai-soph-0015-ace-v4",
+                "sophia-soph-0015-syllabus-2026-11-20"
               ],
-              "evidence": "conditional",
+              "evidence": "published",
               "evidenceType": "official-receiving-school-equivalency",
               "creditOrigin": "alternative",
               "sourceType": "alternative",
-              "mappingChecked": "2026-12-02",
-              "mappingReviewId": "walden-oda-sophia-list-tempo-bsph-review-2026-12-01",
+              "mappingChecked": "2026-12-13",
+              "mappingReviewId": "walden-tempo-english-composition-2026-12-13",
               "conditions": [
-                "Walden applies alternative credit after it receives the official Sophia transcript and the Student Success Advisor processes it.",
-                "Walden asks students to confirm the exact Sophia course and the equivalent Walden course with their Student Success Advisor before signing up.",
-                "Walden’s Sophia list is shared by course-based and Tempo Learning® programs; confirm with your Tempo academic coach that the Sophia course applies to this Tempo competency course.",
-                "Walden’s list: students who have taken Discover the Writer in You should not enroll in English Composition I."
+                "Ask your Tempo academic coach to confirm ENG1001 for ENGL 1015S before enrolling. Compare the cost of Sophia with using your current Walden subscription.",
+                "Walden’s list: students who have taken Discover the Writer in You should not enroll in English Composition I.",
+                "Send the official Sophia transcript to Walden and notify your academic coach so the credit can be processed."
               ],
               "upper": false,
               "receivingClassification": "Lower level (as counted in this plan)",
               "sophiaListCode": "ENG1001",
               "modality": "Tempo Learning®",
-              "placementBasis": "Walden’s Sophia list names ENGL 1015S for this Sophia course."
+              "placementBasis": "Walden’s Sophia list names ENGL 1015S for this Sophia course.",
+              "degreeLevels": [
+                "bachelor"
+              ],
+              "modalities": [
+                "online"
+              ],
+              "catalogs": [
+                "2025-2026"
+              ],
+              "mappingResearchClosed": true,
+              "preapprovalRequired": true,
+              "receivingMapStatus": "published-exact-named-requirement",
+              "codeAliasEvidence": [
+                {
+                  "alias": "ENG1001",
+                  "sourceIds": [
+                    "umgc-ai-soph-0015-ace-v4",
+                    "sophia-soph-0015-syllabus-2026-11-20",
+                    "walden-oda-sophia-list"
+                  ]
+                }
+              ],
+              "degreePlacementEvidence": {
+                "modelId": "curriculum-walden-university-bs-public-health-tempo",
+                "catalogYear": "2025-2026",
+                "modality": "online",
+                "requirementId": "engl-1015s",
+                "receivingCode": "ENGL 1015S",
+                "credits": 5,
+                "creditSystem": "quarter",
+                "placementType": "exact-named-requirement",
+                "sourceIds": [
+                  "walden-catalog-web-tempo-general-education",
+                  "walden-oda-sophia-list"
+                ]
+              },
+              "eligibilityReview": {
+                "status": "current-provider-version-reviewed",
+                "eligibleToStart": true,
+                "recommendationPeriodStatus": "reviewed-current-window",
+                "reviewId": "walden-tempo-english-composition-2026-12-13",
+                "reviewedOn": "2026-12-13",
+                "sourceIds": [
+                  "umgc-ai-soph-0015-ace-v4",
+                  "sophia-soph-0015-syllabus-2026-11-20"
+                ],
+                "individualApproval": false
+              },
+              "mappingEvidence": {
+                "schoolName": "Walden University",
+                "publisher": "Walden University",
+                "programName": "BS in Public Health (Tempo Learning®)",
+                "modelId": "curriculum-walden-university-bs-public-health-tempo",
+                "level": "bachelor",
+                "modality": "online",
+                "catalogYear": "2025-2026",
+                "provider": "Sophia",
+                "providerCourseCode": "SOPH-0015",
+                "receivingCode": "ENGL 1015S",
+                "credits": 5,
+                "creditSystem": "quarter",
+                "creditOrigin": "alternative",
+                "sourceIds": [
+                  "walden-oda-sophia-list"
+                ]
+              }
             }
           ]
         },

@@ -5,7 +5,7 @@ import {applyLibertyVerifiedBasics} from './scripts/liberty-verified-basics.mjs'
 
 const read=path=>JSON.parse(fs.readFileSync(new URL(path,import.meta.url),'utf8'));
 const review=read('content/reviews/strong-route-known-basics-2026-11-17.json');
-const sourceModels=()=>read('content/curricula/liberty.json').models;
+const sourceModels=()=>['liberty','liberty-business-bs-online'].flatMap(name=>read('content/curricula/'+name+'.json').models);
 const baseline=()=>read('dist/data/liberty.json');
 
 test('published Liberty prices preserve the residential band and online semester-load threshold',()=>{

@@ -17,6 +17,12 @@ const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
 const ID='walden-university',kitDir=path.join(root,'content/pathway-kits',ID);
 const readOr=(f,d)=>fs.existsSync(path.join(kitDir,f))?JSON.parse(fs.readFileSync(path.join(kitDir,f),'utf8')):d;
 const write=(f,v)=>fs.writeFileSync(path.join(kitDir,f),JSON.stringify(v,null,2)+'\n');
+const REVIEW='walden-oda-sophia-list-tempo-bscj-review-2026-12-01';
+const eq=readOr('equivalencies.json',null);
+// A later placement review can reuse a row ID. Stop before writing any legacy program data.
+if(eq.equivalencies.some(row=>row.id.startsWith('walden-tempo-bscj-oda-')&&row.mappingReviewId!==REVIEW)){
+ throw Error('This archived import has been superseded. Use the reviewed Walden kit with factory:refresh.');
+}
 const SLUG='bs-criminal-justice-tempo',CHECKED='2026-12-01',RECHECK='2027-03-01';
 const TCAT='walden-catalog-2025-26-feb-2026-tempo-bscj',TGE='walden-catalog-web-tempo-general-education',TGEB='walden-catalog-web-tempo-bscj-general-education',
  TUIT='walden-handbook-tempo-tuition',FEES='walden-handbook-program-fees',HB='walden-handbook-bscj-transfer',HBALL='walden-handbook-transfer-maximum',ODA='walden-oda-sophia-list',SIGNUP='walden-oda-alternative-credit-sign-up';
@@ -202,12 +208,11 @@ const G=[
  ['HLTH1020','SOPH-0078','electives-8','PSYC 2002','Human Development: Childhood and Adolescence','PSYC 2002 - Human Development: Childhood and Adolescence'],
  ['HIST1001','SOPH-0022','electives-9','HIST 2050C','US History Through the Lens of Social Change','HIST 2050C: US History Through the Lens of Social Change'],
  ['STAT1001','SOPH-0005','electives-10','STAT 2002','Business Statistics','STAT 2002: Business Statistics (TEMPO only)',['walden-stat-duplicate']]];
-const eq=readOr('equivalencies.json',null);const lib=eq.conditionLibrary??={};
+const lib=eq.conditionLibrary??={};
 if(!lib['walden-tempo-confirm'])Object.assign(lib,{
  'walden-tempo-confirm':'Walden’s Sophia list is shared by course-based and Tempo Learning® programs; confirm with your Tempo academic coach that the Sophia course applies to this Tempo competency course.',
  'walden-tempo-acct-variant':'Walden’s list names ACCT 1004S Fundamentals of Accounting; confirm that it satisfies the Tempo core competency course ACCT 1004.'});
 for(const k of ['walden-official-evaluation','walden-advisor-confirm','walden-comp-exclusive','walden-stat-duplicate','walden-lower-level'])if(!lib[k])throw Error('missing condition '+k);
-const REVIEW='walden-oda-sophia-list-tempo-bscj-review-2026-12-01';
 eq.equivalencies=eq.equivalencies.filter(r=>r.mappingReviewId!==REVIEW);
 const rows=[],skipped=[],used=new Set();
 for(const [listCode,ace,target,code,title,token,extra=[]] of G){

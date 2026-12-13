@@ -18,10 +18,11 @@ const model=compileProgram(kit,canonical);
 for(const row of model.requirements)if(!row.options.some(option=>option.provider==='University'))row.options.push({id:'university-'+row.id,provider:'University',title:row.title,...(row.code?{code:row.code}:{}),credits:row.credits,upper:Boolean(row.upper),creditSystem:'semester',creditOrigin:'institutional',sourceIds:[...row.sourceIds],evidence:'published'});
 const clone=value=>JSON.parse(JSON.stringify(value));
 const planFor=(input,selections=input.reviewedBaselineChoices.optionSelections,providers=['Sophia','Study.com'],allowConditional=false)=>Planner.generate(input,{providers,allowConditional,priority:'transfer',completed:[],optionSelections:selections,optimizationNodeBudget:12000});
-const plan=planFor(model);
-const quality=(input,planned=planFor(input))=>assessPathwayQuality({model:input,plan:planned,asOf:'2026-11-25'});
+const previous=JSON.parse(await readFile(new URL('../content/curricula/snapshots/liberty/liberty-residential-psychology-baseline-2026-11-25.json',import.meta.url),'utf8'));
+const plan=planFor(model,previous.baselineOptionSelections);
+const quality=(input,planned=planFor(input))=>assessPathwayQuality({model:input,plan:planned,asOf:'2026-12-13'});
 
-test('residential Psychology has a complete feasible 60-outside and 60-Liberty baseline',()=>{
+test('the saved November residential Psychology choices still reproduce the 60-outside and 60-Liberty baseline',()=>{
  const report=quality(model,plan);
  assert.equal(report.publication.ready,true);
  assert.equal(report.research.blockingFindings,0);

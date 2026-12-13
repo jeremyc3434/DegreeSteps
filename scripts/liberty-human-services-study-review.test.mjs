@@ -8,17 +8,24 @@ import {applyLibertyExpandedBaselineReview} from './liberty-expanded-baseline-re
 import {applyLibertyHumanServicesStudyReview,libertyHumanServicesStudyReview as review} from './liberty-human-services-study-review.mjs';
 
 const document=JSON.parse(await readFile(new URL('../dist/data/curricula/liberty.json',import.meta.url),'utf8'));
+const authored=JSON.parse(await readFile(new URL('../content/pathway-kits/liberty/programs/human-services-bs-online.json',import.meta.url),'utf8'));
 const model=()=>{
   const value=structuredClone(document.models.find(model=>model.id==='curriculum-liberty-human-services-bs-online'));
-  // The registry includes the new factory join. Remove only that addition to
-  // reconstruct the earlier executable ledger; raw factory rows intentionally
-  // omit university fallbacks and cannot establish the old complete plan.
+  // Restore the authored choices on the executable ledger. Keep university
+  // fallbacks and the legacy CLI option but undo the later LES and Study joins.
+  const policy=value.degreeCreditBalancePolicy;
+  assert.equal(policy.reviewId,'liberty-cli-placements-2026-12-13-human-services-bs-online');
+  const [equivalence]=policy.equivalencies;
+  const theology=value.requirements.find(row=>row.id===equivalence.requirementId);
+  theology.options=theology.options.filter(option=>option.id!==equivalence.options[0].optionId);
+  value.requirements=value.requirements.filter(row=>!policy.balanceRequirementIds.includes(row.id));
+  value.unresolved=value.unresolved.filter(note=>note.id!==policy.reviewId+':personal-academic-route');
+  delete value.degreeCreditBalancePolicy;
+  value.reviewedBaselineChoices=structuredClone(authored.modelFields.reviewedBaselineChoices);
   for(const target of review.targets){
     const placement=review.placements.find(row=>row.id===target.placementId),row=value.requirements.find(row=>row.id===placement.requirementId);
     row.options=row.options.filter(option=>option.id!==target.newOptionId);
-    if(value.reviewedBaselineChoices?.optionSelections[placement.requirementId]===target.newOptionId)delete value.reviewedBaselineChoices.optionSelections[placement.requirementId];
   }
-  if(value.reviewedBaselineChoices?.reviewId===review.id)value.reviewedBaselineChoices.reviewId=value.reviewedBaselineChoices.previousReviewId;
   value.reviewedSourceProjectionIds=(value.reviewedSourceProjectionIds||[]).filter(id=>id!==review.id);
   return value;
 };

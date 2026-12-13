@@ -58,7 +58,7 @@ async function personalized(page,config,ids=[human.id,history.id]){
 }
 async function metric(node,name){const text=await node.locator('[data-personal-'+name+']').innerText();const value=Number(text.replace(/[^\d.]/g,''));assert(Number.isFinite(value),'The '+name+' metric is numeric');return value;}
 async function correctMetrics(page,config){
- for(const [route,university]of[[human,57],[history,42]]){
+ for(const [route,university]of[[human,54],[history,42]]){
   const node=card(page,config,route.id);
   assert.equal(await metric(node,'earned'),3,'Only the completed Sophia course counts as finished');
   assert.equal(await metric(node,'in-progress'),3,'A course being taken stays separate from finished work');

@@ -18,7 +18,7 @@ const KEY='degreepath-guide-v3';
 const OUT=process.env.DEGREESTEPS_EXPANSION_ARTIFACTS||'/tmp/degreesteps-scalable-expansion-browser';
 const cases=[
  ['curriculum-liberty-interdisciplinary-aa-online',60,39,true],
- ['curriculum-liberty-psychology-bs-residential',120,60,false],
+ ['curriculum-liberty-psychology-bs-residential',120,75,false],
  ['curriculum-umpi-maol-yourpace',36,0,true],
  ['curriculum-wgu-bs-data-analytics-reviewed',122,62,false],
  ['curriculum-wgu-bs-cloud-network-engineering-general-reviewed',109,34,true],

@@ -4,6 +4,7 @@ import {readFile} from 'node:fs/promises';
 import {loadKit,root} from './scripts/pathway-factory/lib.mjs';
 import {compileKit,runGuards} from './scripts/pathway-factory/compile.mjs';
 import {applyTESUCoursePlacements,placementKind,TESU_PLACEMENT_REVIEW,TESU_PLACEMENT_ADDITIONS_REVIEW,copiedTESUPlacementSuperseded} from './scripts/tesu-course-placements.mjs';
+import {cultures} from './scripts/tesu-human-cultures.mjs';
 import {groundedSource} from './scripts/tesu-course-eligibility.mjs';
 import {reviewedTESUBusinessSource} from './scripts/tesu-business-blocks.mjs';
 import {assertTESUCurrentPlacementInventory} from './test-support/tesu-placement-inventory.mjs';
@@ -39,7 +40,7 @@ test('December5 International Business independently binds103 reused awards with
 test('reviewed course awards populate exact, free-elective and constrained Liberal Studies slots without promoting UPI or copied candidates',async()=>{
  assert.equal(await runGuards(kit,original),15);const kinds=new Set();let held=0;
  for(const m of original.models)for(const r of m.requirements)for(const o of r.options){
-  if(o.coursePlacementReviewId){assert.equal(o.coursePlacementReviewId,cohorts.byModel[m.id].reference.id);assert.equal(o.evidence,'published');assert.equal(o.courseEligibilityResolution.kind,'institution-submitted-course-award');assert.equal(o.eligibilityReview.providerReviewPending,true);assert.equal(o.eligibilityReview.fullyApproved,false);kinds.add(o.degreePlacementEvidence.placementType);if(r.freeElective)assert.equal(o.receivingCode,o.mappingEvidence.receivingCode);}
+  if(o.coursePlacementReviewId){assert.equal(o.coursePlacementReviewId,cultures.placements.some(p=>p.modelId===m.id&&p.requirementId===r.id&&p.optionId===o.id)?cultures.id:cohorts.byModel[m.id].reference.id);assert.equal(o.evidence,'published');assert.equal(o.courseEligibilityResolution.kind,'institution-submitted-course-award');assert.equal(o.eligibilityReview.providerReviewPending,true);assert.equal(o.eligibilityReview.fullyApproved,false);kinds.add(o.degreePlacementEvidence.placementType);if(r.freeElective)assert.equal(o.receivingCode,o.mappingEvidence.receivingCode);}
   if(o.provider==='UPI Study'||o.provider==='Sophia'&&!o.courseEligibilityResolution){held++;assert.equal(o.evidence,'conditional');assert.equal(o.coursePlacementReviewId,undefined);}
  }
  assert.deepEqual([...kinds].sort(),['elective','exact-course','general-category','liberal-arts-area']);assert(held>100);

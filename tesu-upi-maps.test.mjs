@@ -99,7 +99,7 @@ test('the sourced Liberal Studies allocation still expands a nonduplicating bask
  // New institution-submitted Sophia choices increase the pre-UPI basket. The
  // provider-only choices still add six feasible credits without replacing a
  // published receiving award or inflating the 90-credit alternative ceiling.
- assert.equal(oldPlan.totals.external,81);assert.equal(newPlan.totals.external,87);assert.equal(newPlan.totals.alternative,87);assert.equal(newPlan.totals.institutional,33);
+ assert.equal(oldPlan.totals.external,84);assert.equal(newPlan.totals.external,90);assert.equal(newPlan.totals.alternative,90);assert.equal(newPlan.totals.institutional,30);
  assert.equal(newPlan.validation.academicCountsValid,true);assert.equal(newPlan.validation.policyChecksComplete,true);
  const additions=newPlan.rows.filter(row=>row.option?.provider==='UPI Study'&&row.option?.allocationType==='liberal-arts-area');
  // The generator now skips UPI Principles of Statistics (ECO-2700) because Sophia Introduction to Statistics is already in

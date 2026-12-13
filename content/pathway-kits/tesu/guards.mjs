@@ -4,6 +4,7 @@
  * complete-tesu-named-choices.mjs). Each check receives the compiled curriculum document and throws on a violation. */
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {cultures,assertHumanCultures} from '../../../scripts/tesu-human-cultures.mjs';
 import {providerReview} from '../../../scripts/tesu-provider-review.mjs';
 import {upiLiberalArtsPlacement} from '../../../scripts/tesu-upi-maps.mjs';
 import {placementKind,reviewedRequirementScope} from '../../../scripts/tesu-course-placements.mjs';
@@ -23,7 +24,7 @@ const outlinePlacementReview=JSON.parse(readFileSync(new URL('./course-placement
 const coursePlacementReviews=[coursePlacementReview,additionalPlacementReview,outlinePlacementReview];
 const INTERNATIONAL_BUSINESS='curriculum-tesu-bs-international-business';
 const internationalBusinessTransferIds=['international-business-introduction','international-business-elective-1','international-business-elective-2','international-business-elective-3'];
-const reviewedPlacementFor=(m,id)=>coursePlacementReviews.some(review=>review.id===id&&review.models.some(scope=>scope.modelId===m.id));
+const reviewedPlacementFor=(m,id)=>[...coursePlacementReviews,cultures].some(review=>review.id===id&&review.models.some(scope=>scope.modelId===m.id));
 function reviewedCourseEligibility(m,o){
  const resolution=o.courseEligibilityResolution;if(!resolution)return false;
  const approved=courseEligibilityReview.claims.find(claim=>claim.provider===o.provider&&claim.providerCourseCode===o.code&&claim.receivingCode===o.receivingCode&&claim.courseVersion===o.courseVersion);
@@ -220,6 +221,7 @@ function schoolSubmittedMatchesAreExact(doc){
 function reviewedCurrentCoursePlacements(doc,kit){
  const rows=new Map(list(kit?.equivalencies?.equivalencies).map(row=>[row.id,row]));
  for(const m of doc.models){
+  assertHumanCultures(m);
   const reviews=coursePlacementReviews.filter(review=>review.models.some(scope=>scope.modelId===m.id));assert.equal(reviews.length,1,m.title+': exactly one date-scoped placement review');
   const coursePlacementReview=reviews[0],scope=coursePlacementReview.models.find(review=>review.modelId===m.id);assert.ok(scope,m.title+': this exact current degree is in the placement review');
   assert.equal(m.catalog,scope.catalog);assert.equal(m.institutionMinCredits,scope.institutionMinCredits);assert.equal(m.upperMinCredits,scope.upperMinCredits);assert.equal(m.alternativeMaxCredits,scope.alternativeMaxCredits);
@@ -227,6 +229,7 @@ function reviewedCurrentCoursePlacements(doc,kit){
   assert.deepEqual(m.requirements.map(reviewedRequirementScope),scope.requirements,m.title+': reviewed degree capacity, disciplines, levels, quantities and source identities');
   for(const r of m.requirements)for(const o of outside(r)){
    if(!o.coursePlacementReviewId){if(o.courseEligibilityResolution&&o.evidence==='published'&&(r.freeElective||r.liberalArtsAllocation))assert.fail(m.title+' '+o.id+': published flexible placement needs its independent review');continue;}
+   if(o.coursePlacementReviewId===cultures.id){assert.ok(reviewedCourseEligibility(m,o));continue;}
    assert.equal(o.coursePlacementReviewId,coursePlacementReview.id);assert.ok(reviewedCourseEligibility(m,o));
    const approved=coursePlacementReview.placements.find(p=>p.modelId===m.id&&p.requirementId===r.id&&p.optionId===o.id&&p.providerCourseCode===o.code&&p.receivingCode===o.receivingCode);
    assert.ok(approved,m.title+' '+r.id+'/'+o.id+': exact reviewed course placement');

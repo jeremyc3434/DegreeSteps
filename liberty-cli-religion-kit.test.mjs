@@ -7,13 +7,17 @@ import {verifyKit} from './scripts/pathway-factory/verify.mjs';
 import {applicableLibertyCLIReligionAwards,readLibertyCLIReligionReview} from './scripts/liberty-cli-religion-awards.mjs';
 import Planner from './dist/planner.js';
 import {assessPathwayQuality} from './scripts/pathway-quality.mjs';
-import {libertyCLIShortfallReview as shortfallReview,libertyCLIHistoryShortfallReview as historyShortfallReview} from './scripts/liberty-cli-shortfall-review.mjs';
+import {libertyCLIShortfallReview as shortfallReview,libertyCLIHistoryShortfallReview as historyShortfallReview,libertyCLIPlacementReviews} from './scripts/liberty-cli-shortfall-review.mjs';
 
 const review=await readLibertyCLIReligionReview(),kit=await loadKit(join(kitsRoot,'liberty'));
-const currentDataAsOf='2026-12-06'; // Includes the separate December6 History placement review; the older CLI source and receiving packets retain their original dates.
+const currentDataAsOf='2026-12-13';
 const shortfallCases=[
  {review:shortfallReview,target:shortfallReview.targets.find(target=>target.modelId==='curriculum-liberty-psychology-bs-online'),totals:[81,39,120],previousAsOf:'2026-11-28'},
- {review:historyShortfallReview,target:historyShortfallReview.targets.find(target=>target.modelId==='curriculum-liberty-history-bs-online'),totals:[72,48,120],optionSelections:{'geog-200':'university-geog-200'},previousAsOf:'2026-11-28'}
+ {review:historyShortfallReview,target:historyShortfallReview.targets.find(target=>target.modelId==='curriculum-liberty-history-bs-online'),totals:[72,48,120],optionSelections:{'geog-200':'university-geog-200'},previousAsOf:'2026-11-28'},
+ ...libertyCLIPlacementReviews.map(review=>{
+   const target=review.targets[0],outside=target.baseline.outsideCredits+3;
+   return {review,target,totals:[outside,120-outside,120],previousAsOf:'2026-11-28'};
+ })
 ];
 const shortfalls=new Map(shortfallCases.map(item=>[item.target.modelId,item]));
 const {doc}=compileKit(kit),awardIds=new Set(review.awards.map(award=>award.id));
@@ -36,7 +40,9 @@ test('six reviewed CLI awards preserve 37 legacy placements and remain exact in 
   const accountingPlacements=[];
   for(const program of kit.programs){
     const model=doc.models.find(model=>model.id===program.modelId);
-    assert(!list(model.defaultProviders).includes(review.provider),program.slug+' retains its provider defaults');
+    const defaults=list(program.modelFields.defaultProviders);
+    const addsCLI=Array.isArray(program.modelFields.defaultProviders)&&libertyCLIPlacementReviews.some(item=>item.targets[0].modelId===model.id);
+    assert.deepEqual(list(model.defaultProviders),addsCLI?[...defaults,review.provider]:defaults,program.slug+' only adds CLI to an existing provider list for reviewed placements');
     for(const requirement of model.requirements){
       const expected=applicableLibertyCLIReligionAwards(review,{school:model.school,level:model.level,catalogYear:model.catalogYear||model.catalog,format:model.format,modality:list(model.modalities)[0],creditSystem:model.creditSystem,credits:requirement.credits,receivingCode:requirement.code,institutionalOnly:requirement.institutionalOnly,requiredAtUniversity:requirement.requiredAtUniversity});
       const options=requirement.options.filter(isReligionOption);
@@ -118,9 +124,9 @@ test('Factory gates still reject excess awards, institution-only placements and 
   for(const program of kit.programs)for(const requirement of program.requirements)for(const placement of list(requirement.optionRows).map(parsePlacement))if(rowIds.has(placement.row))assert.equal(rows.find(row=>row.id===placement.row).receivingCode,requirement.code);
 });
 
-test('the existing canonical Liberty baselines and exact reviewed History addition remain ready with optional CLI religion awards',async()=>{
+test('reviewed online LES options remain ready and preserve historical four-credit records',async()=>{
   const registry=await readJSON(resolve(kitsRoot,'../../dist/data/curriculum-registry.json'));
-  for(const id of ['curriculum-liberty-psychology-bs-online','curriculum-liberty-healthcare-administration-bs-online','curriculum-liberty-history-bs-online']){
+  for(const id of ['curriculum-liberty-psychology-bs-online','curriculum-liberty-healthcare-administration-bs-online','curriculum-liberty-history-bs-online','curriculum-liberty-interdisciplinary-aa-online']){
     const entry=registry.models.find(entry=>entry.id===id),compiled=await readJSON(resolve(kitsRoot,'../../dist',entry.path));
     const model=compiled.models.find(model=>model.id===id);
     assert(model.requirements.some(requirement=>requirement.options.some(isReligionOption)),id+' includes the generated alternative');
@@ -132,6 +138,7 @@ test('the existing canonical Liberty baselines and exact reviewed History additi
     assert(!plan.rows.some(row=>isReligionOption(row.option||{})),id+' retains its reviewed baseline choices');
     const requirement=model.requirements.find(requirement=>requirement.code==='THEO 104');
     const reviewed=shortfalls.get(id),shortfall=reviewed?.target,optionId=reviewed?shortfall.newOptionId:'liberty-cli-the-101-to-theo-104';
+    assert.equal(Boolean(reviewed),id!=='curriculum-liberty-interdisciplinary-aa-online','The associate route retains a conditional choice.');
     const selected=Planner.generate(model,{providers,allowConditional:true,priority:'transfer',completed:[],optimizationNodeBudget:12000,optionSelections:{...reviewed?.optionSelections,[requirement.id]:optionId}});
     assert.equal(selected.rows.find(row=>row.requirementId===requirement.id).option.id,optionId,'an eligible explicit student choice overrides the retained baseline');
     const selectedQuality=assessPathwayQuality({model,plan:selected,asOf:currentDataAsOf});

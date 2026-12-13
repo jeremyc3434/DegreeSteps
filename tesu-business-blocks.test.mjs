@@ -4,6 +4,7 @@ import {readFile,mkdtemp,writeFile,rm} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
+import {cultures} from './scripts/tesu-human-cultures.mjs';
 import {createTESUBusinessBlocks,assertTESUBusinessBlockEvidence,reviewedTESUBusinessSource} from './scripts/tesu-business-blocks.mjs';
 
 const source={id:'tesu-bsba-marketing-current-2026-11-26',kind:'university',title:'Current TESU Marketing curriculum',url:'https://tesu.smartcatalogiq.com/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bsba-in-marketing/',checked:'2026-11-26',capture:'content/source-captures/60df9ea927fc193a.txt'};
@@ -21,6 +22,25 @@ test('shared business blocks independently ground the exact new degree instead o
  assert.deepEqual(modelFields.upperGroupMinimums,[{group:'area-of-study',credits:12},{group:'business-core',credits:3},{groups:['area-of-study','business-core'],credits:18}],'Free upper credits cannot replace the additional business/area upper course');
  assert.equal(modelFields.existingCreditReview.groups[0].requirementIds.length,0,'A new area must be explicitly authored');
  assert.ok(!JSON.stringify(modelFields).includes('CPA'));
+});
+
+test('Accounting category permissions stay out of Marketing and require independent HR source evidence',async()=>{
+ const marketing=await createTESUBusinessBlocks({slug:'bsba-marketing',title:'B.S.B.A. in Marketing',degreeSource:degree.source,degreeBody:degree.body});
+ for(const id of ['soc2100','fil1100']){
+  const row=marketing.requirements.find(r=>r.id===id);
+  for(const key of ['allocationType','categoryLabel','categoryAllowed','featuredCourseCode'])assert(!Object.hasOwn(row,key),'Marketing cannot inherit '+key);
+ }
+ const slug='bsba-human-resources-organizational-management',scope=cultures.models.find(m=>m.modelId==='curriculum-tesu-'+slug);
+ const source=cultures.sources.find(s=>s.id===scope.degreeSourceId);
+ const hr={slug,title:'B.S.B.A. in Human Resources/Organizational Management',degreeSource:source,degreeBody:await readFile(source.capture,'utf8')};
+ const {requirements}=await createTESUBusinessBlocks(hr);
+ for(const [id,code] of [['soc2100','SOC-2100'],['fil1100','FIL-1100']]){
+  const row=requirements.find(r=>r.id===id);
+  assert.equal(row.featuredCourseCode,code);assert.deepEqual(row.categoryAllowed,['human-cultures']);
+  assert.equal(row.optionRows.length,1);assert.equal(row.optionRows[0].inline.provider,'University');
+ }
+ await assert.rejects(createTESUBusinessBlocks({...hr,degreeSource:degree.source}),/exact Human Cultures degree source/);
+ await assert.rejects(createTESUBusinessBlocks({...hr,degreeBody:hr.degreeBody+' '}),/retained Human Cultures degree body/);
 });
 
 test('changed degree quantities, course identities and upper-area rules cannot reuse a business block',async()=>{

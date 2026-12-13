@@ -6,6 +6,7 @@ import {loadKit,kitsRoot} from './scripts/pathway-factory/lib.mjs';
 import {compileKit,runGuards} from './scripts/pathway-factory/compile.mjs';
 import {providerReview,tesuProviderEligibility,applyTESUProviderReview} from './scripts/tesu-provider-review.mjs';
 import {hasReviewedCourseEligibility} from './scripts/pathway-quality.mjs';
+import {cultures} from './scripts/tesu-human-cultures.mjs';
 import {assertTESUCurrentPlacementInventory} from './test-support/tesu-placement-inventory.mjs';
 const kit=await loadKit(kitsRoot+'/tesu'),{doc}=compileKit(kit);
 const clone=x=>JSON.parse(JSON.stringify(x));
@@ -29,14 +30,14 @@ test('TESU current provider review binds an intact live capture and keeps Study.
 
 test('all manifest-bound placement cohorts preserve their dated evidence and separate provider governance from exact receiving awards',async()=>{
  const cohorts=assertTESUCurrentPlacementInventory(doc.models);await runGuards(kit,doc);
- const resolved=Object.fromEntries(cohorts.cohorts.map(cohort=>[cohort.id,0]));let conditional=0;
+ const resolved=Object.fromEntries(cohorts.cohorts.map(cohort=>[cohort.id,0]));resolved[cultures.id]=0;let conditional=0;
  for(const model of doc.models){
   const reference=cohorts.byModel[model.id].reference,asOf=reference.checkedOn;
   assert.ok(model.sources.some(s=>s.id===providerReview.source.id));
   assert.equal(model.providerEligibilityReview.checkedOn,'2026-11-25');
   for(const row of model.requirements)for(const option of row.options){
    if(option.provider==='University')continue;
-   if(option.courseEligibilityResolution){resolved[reference.id]++;assert.equal(option.evidence,'published');assert.equal(hasReviewedCourseEligibility(model,row,option,{asOf}),true,'Independent exact course evidence resolves '+option.id);assert.equal(option.eligibilityReview.providerReviewPending,true);assert.equal(option.eligibilityReview.fullyApproved,false);}
+   if(option.courseEligibilityResolution){const supplement=option.coursePlacementReviewId===cultures.id;resolved[supplement?cultures.id:reference.id]++;assert.equal(option.evidence,'published');assert.equal(hasReviewedCourseEligibility(model,row,option,{asOf:supplement?cultures.checkedOn:asOf}),true,'Independent exact course evidence resolves '+option.id);assert.equal(option.eligibilityReview.providerReviewPending,true);assert.equal(option.eligibilityReview.fullyApproved,false);}
    else{conditional++;assert.equal(option.evidence,'conditional','Provider approval alone never promotes '+option.id);}
    assert.equal(option.eligibilityReview.individualApproval,false);
    assert.equal(option.eligibilityReview.fullyApproved,providerReview.approved.includes(option.provider));
@@ -44,6 +45,7 @@ test('all manifest-bound placement cohorts preserve their dated evidence and sep
    assert.equal(Object.hasOwn(option.eligibilityReview,'eligibleToStart'),false);
   }
  }
+ assert.equal(resolved[cultures.id],cultures.placements.length);delete resolved[cultures.id];
  assert.deepEqual(resolved,Object.fromEntries(cohorts.cohorts.map(cohort=>[cohort.id,cohort.packet.placements.length])));assert(conditional>0);assert.equal(kit.equivalencies.equivalencies.filter(row=>row.authored&&row.extra?.courseEligibilityResolution).length,35);
 });
 

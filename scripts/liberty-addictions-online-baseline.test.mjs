@@ -50,16 +50,19 @@ test('eight independent current provider identities fill only distinct three-cre
  assert(!Object.values(program.modelFields.reviewedBaselineChoices.optionSelections).some(id=>/christian-leaders/.test(id)));
 });
 
-test('the generated Addictions baseline is fully named and published with 69 outside and 51 Liberty credits',async()=>{
+test('the original non-LES Addictions baseline is fully named and published with 69 outside and 51 Liberty credits',async()=>{
  const doc=await read('dist/data/curricula/liberty.json'),model=doc.models.find(model=>model.id===program.modelId);
- const plan=Planner.generate(model,{providers,allowConditional:true,priority:'transfer',completed:[],optionSelections:model.reviewedBaselineChoices?.optionSelections,optimizationNodeBudget:12000}),report=assessPathwayQuality({model,plan,asOf:'2026-11-24'});
+ const plan=Planner.generate(model,{providers,allowConditional:true,priority:'transfer',completed:[],optionSelections:program.modelFields.reviewedBaselineChoices.optionSelections,optimizationNodeBudget:12000}),report=assessPathwayQuality({model,plan,asOf:'2026-11-24'});
  assert.equal(report.publication.ready,true);assert.equal(report.research.blockingFindings,0);assert.equal(report.research.conditionalFindings,0);
  assert.deepEqual([report.metrics.degreeCredits,report.metrics.feasibleOutsideCredits,report.metrics.conditionalOutsideCredits],[120,69,0]);assert.equal(plan.totals.institutional,51);assert.equal(plan.totals.upper,60);assert.equal(plan.totals.accounted,120);assert.equal(plan.totals.confirmed,0);assert.equal(plan.totals.reported,0);
- assert.equal(plan.validation.academicCountsValid,true);assert.equal(plan.validation.policyChecksComplete,true);assert.deepEqual(plan.validation.errors,[]);assert(plan.rows.every(row=>row.status==='planned'&&!row.selectionRequired&&row.option.code&&row.option.title));
- const unique=plan.rows.filter(row=>row.option.provider!=='University').map(row=>row.option.provider+'|'+row.option.code);assert.equal(new Set(unique).size,unique.length);
+ assert.equal(plan.validation.academicCountsValid,true);assert.equal(plan.validation.policyChecksComplete,true);assert.deepEqual(plan.validation.errors,[]);
+ const active=plan.rows.filter(row=>!model.degreeCreditBalancePolicy.balanceRequirementIds.includes(row.requirementId));
+ assert.deepEqual(plan.rows.filter(row=>!row.option).map(row=>[row.requirementId,row.credits]),model.degreeCreditBalancePolicy.balanceRequirementIds.map(id=>[id,0]));
+ assert(active.every(row=>row.status==='planned'&&!row.selectionRequired&&row.option.code&&row.option.title));
+ const unique=active.filter(row=>row.option.provider!=='University').map(row=>row.option.provider+'|'+row.option.code);assert.equal(new Set(unique).size,unique.length);
  for(const choice of review.choices){const picked=plan.rows.find(row=>row.requirementId===choice.requirementId).option;assert.equal(picked.code,choice.providerCode);assert.equal(picked.receivingCode,choice.receivingCode);assert.equal(picked.evidence,'published');assert.equal(picked.eligibilityReview.eligibleToStart,true);assert.equal(picked.degreePlacementEvidence.modelId,model.id);assert.equal(picked.degreePlacementEvidence.requirementId,choice.requirementId);assert.equal(picked.degreePlacementEvidence.catalogYear,'2026-2027');assert.equal(picked.degreePlacementEvidence.modality,'online');assert.equal(picked.degreePlacementEvidence.placementType,'free-elective');}
  const view=CoursePlanView.build({program:model,plan,state:{learning:[]},match:{completed:[]}},{});assert.deepEqual(view.curriculumIssues,[]);assert.equal(view.sections.reduce((sum,section)=>sum+section.credits,0),120);
  const children=view.sections.flatMap(section=>section.children);assert.deepEqual(children.map(section=>[section.id,section.credits]),[['general-education',36],['major-foundations',12],['major-core',39],['addictions-recovery-cognate',9],['free-electives',24]]);
  const automatic=Planner.generate(model,{providers,allowConditional:true,priority:'transfer',completed:[],optimizationNodeBudget:12000});assert.equal(assessPathwayQuality({model,plan:automatic,asOf:'2026-11-24'}).publication.ready,true);
- const cli=model.requirements.find(row=>row.id==='theo-104').options.find(option=>option.provider==='Christian Leaders Institute');assert(cli);assert.equal(cli.evidence,'conditional');assert(!plan.rows.some(row=>row.option.provider==='Christian Leaders Institute'));
+ const cli=model.requirements.find(row=>row.id==='theo-104').options.find(option=>option.id==='liberty-cli-the-101-to-theo-104');assert(cli);assert.equal(cli.evidence,'conditional');assert(!active.some(row=>row.option.provider==='Christian Leaders Institute'));
 });

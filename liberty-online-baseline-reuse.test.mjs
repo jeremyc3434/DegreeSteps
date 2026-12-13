@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {loadKit,inScope} from './scripts/pathway-factory/lib.mjs';
 import {compileKit} from './scripts/pathway-factory/compile.mjs';
+import {libertyCLIPlacementReviews} from './scripts/liberty-cli-shortfall-review.mjs';
 const read=async path=>JSON.parse(await readFile(new URL(path,import.meta.url),'utf8'));
 const priorReady=[
   "curriculum-liberty-healthcare-administration-bs-online",
@@ -128,7 +129,22 @@ test('every selected outside course in the retained three receiving-award baseli
  const compiled=compileKit(kit).doc.models,expectedOutside={'history-bs-online':69,'human-services-bs-online':63,'psychology-addictions-online':69};let scopedChecked=0;
  for(const slug of programs){
   const p=kit.programs.find(p=>p.slug===slug),model=compiled.find(model=>model.id===p.modelId),sources=new Map(model.sources.map(source=>[source.id,source]));
-  const selections=slug==='history-bs-online'?originalHistorySelections:model.reviewedBaselineChoices.optionSelections,nativeRequirements=model.requirements.filter(requirement=>requirement.credits>0);
+  const selections=slug==='history-bs-online'?originalHistorySelections:{...model.reviewedBaselineChoices.optionSelections},nativeRequirements=model.requirements.filter(requirement=>requirement.credits>0);
+  if(slug!=='history-bs-online'){
+   // Check the new LES placement separately, then replay the original award set below.
+   const review=libertyCLIPlacementReviews.find(item=>item.targets[0].modelId===model.id),target=review.targets[0];
+   assert.equal(target.baseline.outsideCredits,expectedOutside[slug]);
+   assert.equal(selections['theo-104'],target.newOptionId);
+   const theology=model.requirements.find(row=>row.id==='theo-104');
+   const option=theology.options.find(row=>row.id===target.newOptionId);
+   assert.deepEqual([option.code,option.sourceCredits,option.sourceCreditSystem,option.credits,option.receivingCode,option.universityMapRecord.credits],['THE 101',3,'semester',3,'THEO 104',4]);
+   assert.equal(option.reviewedProofSha256,review.proofSha256);
+   assert.equal(option.evidence,'published');
+   assert(option.sourceCreditVerification.sourceIds.every(id=>sources.get(id)?.kind==='provider'));
+   assert(option.universityMapRecord.sourceIds.every(id=>sources.get(id)?.kind==='university'));
+   selections['theo-104']=p.modelFields.reviewedBaselineChoices.optionSelections['theo-104'];
+   assert.equal(selections['theo-104'],'university-theo-104');
+  }
   assert.equal(Object.keys(selections).length,nativeRequirements.length);
   let outsideCredits=0;
   for(const requirement of nativeRequirements){
