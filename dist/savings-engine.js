@@ -46,11 +46,20 @@
       requirements.set(req.id, req);
     }
     if (plan.rows.length !== requirements.size) throw new Error('Your course list needs every degree requirement exactly once.');
+    // A reviewed content match can award fewer hours than the catalog course.
+    // Planner.validate independently checks the selected option, source evidence
+    // and exact balancing hours before any amount can be returned.
+    const balance = Planner?.creditBalancePolicy?.(program);
     const seen = new Set();
     let total = 0, projected = 0, reported = 0, confirmed = 0, unknown = 0;
     for (const row of plan.rows) {
       const req = row && requirements.get(row.requirementId);
-      if (!req || seen.has(row.requirementId) || !finite(row.credits) || row.credits < 0 || !near(row.credits, req.credits) || !STATUSES.has(row.status)) throw new Error('Your course list has duplicate or inconsistent credit placements. Review it before relying on a savings estimate.');
+      const adjusted = balance && req && row.nativeRequirementCredits === req.credits && (
+        row.creditBalanceDerived === true
+          ? balance.balanceRequirementIds.includes(req.id) && row.institutional === true && row.option?.provider === 'University'
+          : balance.equivalencies.some(binding => binding.requirementId === req.id && binding.awardedCredits === row.credits) && row.institutional === false
+      );
+      if (!req || seen.has(row.requirementId) || !finite(row.credits) || row.credits < 0 || (!near(row.credits, req.credits) && !adjusted) || !STATUSES.has(row.status)) throw new Error('Your course list has duplicate or inconsistent credit placements. Review it before relying on a savings estimate.');
       seen.add(row.requirementId); total += row.credits;
       if (row.unknownProvenance) {unknown += row.credits; continue;}
       const provider = typeof row.option?.provider === 'string' ? row.option.provider.trim().toLowerCase() : '';

@@ -4,7 +4,7 @@ const test=require('node:test'),assert=require('node:assert/strict'),fs=require(
 const {loadData}=require('./scripts/audit-student-confirmations.cjs');
 const Journey=require('./dist/journey-engine.js'),Sheet=require('./dist/sheet-state.js'),Catalog=require('./dist/program-catalog.js');
 const KEY='degreepath-guide-v3',copy=value=>JSON.parse(JSON.stringify(value));
-const ids=new Set(['liberty-business-residential','tesu-general-management']);
+const ids=new Set(['liberty-business-residential','tesu-general-management','curriculum-tesu-ba-english']);
 const data=(()=>{const full=loadData();return{catalog:{...full.catalog,pathways:full.catalog.pathways.filter(route=>ids.has(route.modelId))},models:full.models.filter(model=>ids.has(model.id)),courseCatalog:require('./dist/data/course-catalog.json')};})();
 const text=html=>String(html).replace(/<[^>]*>/g,' ').replaceAll('&amp;','&').replaceAll('&#39;',"'").replaceAll('&quot;','"').replace(/\s+/g,' ').trim();
 
@@ -536,4 +536,21 @@ test('the worksheet degree finder filters strictly by subject and an older saved
   const offline=url=>url==='data/plan-library-index.json'?Promise.resolve({ok:false,status:503}):null;
   assert.deepEqual((await recommended('business',offline)).ids,['liberty-business-residential'],'without the index the finder still works from catalog fields');
   assert.deepEqual((await recommended('technology',offline)).ids,[],'without the index a subject only matches its own or nearest older field');
+});
+
+test('TESU category search, row and dialog follow the selected award in both plan views',()=>{
+  for(const editor of [false,true]){
+    const ui=mount({modelId:'curriculum-tesu-ba-english',editor});
+    const grid=ui.node('sheet-grid'),before=copy(ui.draft().plan);
+    assert.equal(before.rows.find(row=>row.requirementId==='soc2100').option.receivingCode,'CRJ-1020');
+    ui.api.search('crj-1020');
+    assert.match(grid.innerHTML,/data-requirement="soc2100"/);
+    assert.match(text(grid.innerHTML),/CRJ-1020/);
+    assert.doesNotMatch(text(grid.innerHTML),/SOC-2100/);
+    ui.api.rowDialog('soc2100');
+    assert.match(text(ui.node('sheet-dialog-content').innerHTML),/CRJ-1020/);
+    ui.api.search('SOC-2100');
+    assert.doesNotMatch(grid.innerHTML,/data-requirement="soc2100"/);
+    assert.deepEqual(copy(ui.draft().plan),before);
+  }
 });

@@ -31,3 +31,45 @@ test('provisional policy questions never bypass numerical residency or conflicti
  const f=fixture(...cases[0]),d=f.draft(),impossible=copy(d);impossible.program.institutionMinCredits=121;let estimate=Savings.calculate(f.state,impossible,costs);assert.equal(estimate.available,false);assert.equal(estimate.reasonCode,'plan-needs-review');assert.equal(estimate.projected.afterTuition,null);
  const conflict=copy(d);conflict.plan.setupIssues=[...(conflict.plan.setupIssues||[]),{code:'invalid_selection',message:'Selected course is unavailable.'}];estimate=Savings.calculate(f.state,conflict,costs);assert.equal(estimate.available,false);assert.equal(estimate.reasonCode,'plan-needs-review');
 });
+
+test('tuition counts only the reviewed CLI award and charges the separate Liberty balance course',()=>{
+ const f=fixture(...cases[0]),draft=f.draft();
+ const balanceId=f.program.degreeCreditBalancePolicy.balanceRequirementIds[0];
+ const row=(d,id)=>d.plan.rows.find(r=>r.requirementId===id);
+ const theology=d=>row(d,'theo-104'),balance=d=>row(d,balanceId);
+ assert.equal(theology(draft).option.provider,'Christian Leaders Institute');
+ assert.equal(theology(draft).credits,3);
+ assert.equal(balance(draft).credits,1);
+ const tuition=Comparison.remainingCosts(draft,f.state,costs);
+ assert.equal(tuition.universityTuition,16575);
+ assert(tuition.missing.includes('Christian Leaders Institute pricing'));
+ assert.equal(tuition.total,null);
+ assert.equal(Savings.calculate(f.state,draft,costs).projected.transferCredits,81);
+
+ // Preserve the 120-hour total and cached validation while corrupting one piece of proof.
+ for(const mutate of [
+  d=>delete d.program.degreeCreditBalancePolicy,
+  d=>d.program.degreeCreditBalancePolicy.sourceIds=[],
+  d=>theology(d).nativeRequirementCredits=3,
+  d=>theology(d).option.sourceIds=[],
+  d=>balance(d).creditBalanceDerived=false,
+  d=>balance(d).institutional=false,
+  d=>{theology(d).credits=4;balance(d).credits=0;},
+  d=>{theology(d).credits=2;balance(d).credits=2;}
+ ]){
+  const altered=copy(draft);
+  mutate(altered);
+  assert.equal(altered.plan.validation.academicCountsValid,true);
+  const estimate=Savings.calculate(f.state,altered,costs);
+  assert.equal(estimate.reasonCode,'plan-needs-review',String(mutate));
+  assert.equal(estimate.projected.afterTuition,null);
+ }
+
+ const university=f.program.requirements.find(req=>req.id==='theo-104').options.find(o=>o.provider==='University');
+ f.state=Sheet.setCourse(f.state,f.program.id,'theo-104',university.id);
+ const restored=f.draft();
+ assert.equal(theology(restored).credits,4);
+ assert.equal(balance(restored).credits,0);
+ assert.equal(Savings.calculate(f.state,restored,costs).projected.transferCredits,78);
+ assert.equal(Comparison.remainingCosts(restored,f.state,costs).universityTuition,17220);
+});

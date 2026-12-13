@@ -11,6 +11,14 @@ This review compared the proposed starting schedules with the degree coverage br
 
 The optimization audit counts candidate placements on rows that still use university courses. Moving one row to an outside course can remove many competing candidates from that count. The change in the queue is not a count of verified equivalencies.
 
+## What students see in the planner
+
+The table uses published matches with conditional choices off. Opening a plan with conditional choices on can show a higher proposed transfer total. Neither view changes the student's accepted credits. Across the 21 plans, the published-only planner totals agree with the degree previews. On the three affected Walden plans, allowing conditional matches still proposes the same 95, 100 and 95 quarter credits respectively for Criminal Justice, Early Childhood Studies and Public Health. Of those, 90 credits in each plan remain conditional. Review those combinations alongside both Business plans before promoting a maximum.
+
+## What changes in the tuition calculation
+
+For Liberty online Healthcare Administration, the reviewed Christian Leaders placement counts three credits and adds the one-hour Liberty balance course. This leaves 39 hours of university tuition, compared with 42 when the student chooses Liberty for THEO 104. Using [Liberty’s 2026–27 online rates](https://catalog.liberty.edu/undergraduate/admission/expenses-financial-policy-online-program/) and a 15-credit pace, the first schedule costs 30 × $410 plus 9 × $475, or $16,575. The second costs 42 × $410, or $17,220. The $645 difference covers tuition only. It excludes outside course fees and depends on how the student schedules the final term. The comparison cannot name a cheapest plan when provider fees are missing.
+
 ## Follow-up before expanding Walden Business
 
 **Watch, 2026-12-13.** Hold the proposed five-quarter-credit placement for Principles of Marketing (Sophia BUSI2020, SOPH-0085, 3 source semester credits → Walden MRKT 3001, 5 receiving quarter credits). The [Walden Sophia list](https://academicguides.waldenu.edu/degreeacceleration/alternatecredit/sophia-learning) identifies the receiving course. That alone cannot establish the student's remaining transfer capacity. Do not count provider upper-level credit toward Walden's upper-level minimum.

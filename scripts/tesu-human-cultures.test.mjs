@@ -3,6 +3,7 @@ import test from 'node:test';
 import {readFileSync} from 'node:fs';
 import {assertHumanCultures,cultures} from './tesu-human-cultures.mjs';
 import {hasReviewedCourseEligibility} from './pathway-quality.mjs';
+import View from '../dist/course-plan-view.js';
 import Planner from '../dist/planner.js';
 
 const read=path=>JSON.parse(readFileSync(new URL('../dist/'+path,import.meta.url)));
@@ -80,5 +81,25 @@ test('TESU discipline evidence must retain its university identity and captured 
   const id=cultures.placements.find(p=>p.modelId===changed.id).primarySourceIds[0];
   changed.sources.find(s=>s.id===id)[key]=value;
   assert.throws(()=>assertHumanCultures(changed));
+ }
+});
+
+test('the public plan and worksheet show the actual receiving course for each reviewed category choice',()=>{
+ for(const program of reviewed){
+  const plan=Planner.generate(program,options);
+  const snapshot=JSON.stringify(plan);
+  const view=View.build({program,plan,state:{learning:[]},match:{completed:[]}});
+  for(const row of plan.rows.filter(r=>r.option?.coursePlacementReviewId===cultures.id)){
+   const requirement=program.requirements.find(q=>q.id===row.requirementId);
+   const entry=view.groups.transfer.find(e=>e.requirementId===row.requirementId);
+   assert.equal(entry.requirements[0].code,row.option.receivingCode);
+   assert.equal(entry.requirements[0].title,requirement.categoryLabel);
+   assert.notEqual(entry.requirements[0].code,requirement.featuredCourseCode);
+   assert(entry.sourceIds.includes(row.option.mappingEvidence.sourceIds[0]));
+   const invalid=structuredClone(row);
+   invalid.option.degreePlacementEvidence.requirementId='unrelated';
+   assert.equal(View.displayRequirementCode(program,requirement,invalid),'');
+  }
+  assert.equal(JSON.stringify(plan),snapshot);
  }
 });
