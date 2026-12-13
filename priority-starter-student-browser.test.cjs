@@ -66,24 +66,36 @@ async function test(name,run){const start=Date.now();try{await run();results.pus
  for(const width of[390,1440]){
   const frozen=require('./test-support/editorial-starter-inventory.cjs').releasedStarterHashes;
   for(const seed of SEEDS.filter(seed=>!Object.hasOwn(frozen,seed.id))){
-   await test('new campus outline opens from finder and remains editable '+seed.schoolId+' '+width,async()=>{
+   await test('new outline opens from finder and remains editable '+seed.id+' '+width,async()=>{
     const fresh=await makePage(width,fixture()),campusPage=fresh.page;
     try{
      await go(campusPage,'programs.html');await campusPage.locator('#program-school').selectOption(seed.schoolName);
      const card=campusPage.locator('[data-plan-starter="'+seed.id+'"]');await card.waitFor();
      assert.match(await card.innerText(),/DegreeSteps starter/);assert.match(await card.innerText(),/All degree credits outlined/);
-     await card.getByRole('link',{name:'Customize this plan',exact:true}).click();await campusPage.locator('.starter-plan-title h1').waitFor();await fits(campusPage,'New campus starter');
+     await card.getByRole('link',{name:'Customize this plan',exact:true}).click();await campusPage.locator('.starter-plan-title h1').waitFor();await fits(campusPage,'New degree starter');
      const before=await stored(campusPage),model=entry(before).model,snapshot=Starter.exportSnapshot(entry(before));
      assert.equal(model.totalCredits,seed.totalCredits);assert.equal(snapshot.requirements.reduce((n,row)=>n+row.credits,0),seed.totalCredits);assert.deepEqual(snapshot.choices,[]);
      assert.equal(model.auditProvenance.independentlyVerified,false);assert.equal(model.completeExecutablePathway,false);
      const capacity=await campusPage.evaluate(key=>{const state=JSON.parse(localStorage.getItem(key));return DegreeStarterWorkspace.capacityFor(state,DegreeStarterWorkspace.entryFor(state));},KEY);
      assert.equal(capacity.acceptedCredits,0);assert.equal(capacity.plannedCredits,0);
-     assert.equal(capacity.remainingCapacity,Math.min(snapshot.policies.externalMaxCredits.value,snapshot.totalCredits-snapshot.policies.institutionMinCredits.value));
+     // A reviewed requirements outline can exist before numeric policy evidence.
+     // Compare against the source seed so dropping a known limit still fails.
+     const {externalMaxCredits,institutionMinCredits}=seed.snapshot.policies;
+     assert.equal(snapshot.policies.externalMaxCredits?.value,externalMaxCredits?.value);
+     assert.equal(snapshot.policies.institutionMinCredits?.value,institutionMinCredits?.value);
+     if(!externalMaxCredits||!institutionMinCredits){
+      assert.equal(capacity.transferLimit,null);
+      assert.equal(capacity.remainingCapacity,null);
+      assert.equal(capacity.verifiedPolicy,false);
+      assert.equal(await campusPage.locator('#sheet-summary .starter-capacity-room dd').innerText(),'Not set');
+     }else{
+      assert.equal(capacity.remainingCapacity,Math.min(externalMaxCredits.value,snapshot.totalCredits-institutionMinCredits.value));
+     }
      if(seed.schoolId==='tiffin'){assert.equal(capacity.constraints.fourYear.status,'known');assert.equal(capacity.constraints.fourYear.minimum,48);assert.equal(capacity.constraints.fourYear.includesReceiving,true);}
      const choice=snapshot.requirements.find(row=>!row.code);assert(choice,'An open published category stays editable');
      await requirement(campusPage,choice.id).locator('details summary').click();assert.equal(await requirement(campusPage,choice.id).getByRole('link',{name:'Open university requirements'}).getAttribute('href'),choice.sourceUrl);
-     await editRequirement(campusPage,choice.id,'My campus planning note');await go(campusPage,'plan.html',{starter:true});
-     const after=await stored(campusPage);assert.equal(after.selectedPathwayId,before.selectedPathwayId);assert.equal(entry(after).model.requirements.find(row=>row.id===choice.id).title,'My campus planning note');assert.deepEqual(Starter.exportSnapshot(entry(after)).choices,[]);
+     await editRequirement(campusPage,choice.id,'My planning note');await go(campusPage,'plan.html',{starter:true});
+     const after=await stored(campusPage);assert.equal(after.selectedPathwayId,before.selectedPathwayId);assert.equal(entry(after).model.requirements.find(row=>row.id===choice.id).title,'My planning note');assert.deepEqual(Starter.exportSnapshot(entry(after)).choices,[]);
      await shot(campusPage,'new-campus-'+seed.schoolId+'-'+width);
     }finally{await fresh.context.close();contexts.splice(contexts.indexOf(fresh.context),1);active=null;}
    });

@@ -67,6 +67,15 @@ test('the standard route assumptions stay scoped and legacy review notes cannot 
  const rows=Workspace.rowsFor(state,entry);
  assert.equal(sum(rows),120);
  assert(rows.every(row=>row.option===null));
+ const capacity=Workspace.capacityFor(state,entry);
+ assert.equal(capacity.transferLimit,null);
+ assert.equal(capacity.remainingCapacity,null);
+ assert.equal(capacity.verifiedPolicy,false);
+ assert.equal(capacity.acceptedCredits,0);
+ assert.equal(capacity.plannedCredits,0);
+ const display=Workspace.capacityHTML({program:entry.model,plan:{rows},state});
+ assert.match(display,/<dt>Room under limit<\/dt><dd>Not set<\/dd>/);
+ assert.match(display,/Check credit limits/);
 });
 
 test('Marketing retains the formal MAR-3060 conflict and stays outside the approved plan index',async()=>{
