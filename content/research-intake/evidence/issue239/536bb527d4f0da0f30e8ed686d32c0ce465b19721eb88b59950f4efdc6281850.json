@@ -1,0 +1,1282 @@
+{
+  "kind": "curated-release-verification",
+  "schemaVersion": 1,
+  "publicationAllowed": false,
+  "scope": "Deployment record compiled from GitHub job metadata and exact URL, status and SHA-256 receipts in the hosted verification logs. Excludes private data, source bodies and credentials. No live email was sent as part of verification.",
+  "pullRequestUrl": "https://github.com/jeremyc3434/DegreeSteps/pull/240",
+  "approvedHeadSha": "b26cb105bc5eee83a0383c354245b8c5f4735192",
+  "mergedAt": "2026-12-12T18:08:22Z",
+  "approval": "The repository owner explicitly authorized this release of PR #240 in the DegreeSteps conversation. Codex manually dispatched the production workflow for the tested commit after staging succeeded and the documented data migration was checked. All course-help settings stayed on their configured values. This approval is specific to this release.",
+  "core": {
+    "commitSha": "3628356062531c1544243097749417525ca6afc2",
+    "workflowRunUrl": "https://github.com/jeremyc3434/DegreeSteps/actions/runs/49008063266",
+    "conclusion": "success",
+    "tests": 4956,
+    "pass": 4955,
+    "fail": 0,
+    "skipped": 1
+  },
+  "staging": {
+    "environment": "staging",
+    "origin": "https://degreesteps-staging.degreesteps-d215df9a.workers.dev",
+    "commitSha": "3628356062531c1544243097749417525ca6afc2",
+    "event": "push",
+    "workflowRunUrl": "https://github.com/jeremyc3434/DegreeSteps/actions/runs/49008063299",
+    "runAttempt": 1,
+    "jobUrl": "https://github.com/jeremyc3434/DegreeSteps/actions/runs/49008063299/job/150740269633",
+    "conclusion": "success",
+    "hostedVerification": {
+      "step": "Verify the deployed staging release",
+      "conclusion": "success",
+      "startedAt": "2026-12-12T18:25:24Z",
+      "completedAt": "2026-12-12T18:25:36Z",
+      "method": "GET",
+      "routes": [
+        {
+          "route": "/robots.txt",
+          "status": 200,
+          "result": "verified",
+          "sha256": "331ea9090db0c9f6f597bd9840fd5b171830f6e0b3ba1cb24dfa91f0c95aedc1",
+          "expectedSha256": "331ea9090db0c9f6f597bd9840fd5b171830f6e0b3ba1cb24dfa91f0c95aedc1"
+        },
+        {
+          "route": "/",
+          "status": 200,
+          "result": "verified",
+          "sha256": "97d91abc78cda2cc26cd68ebf8cb4726f38b928127629cfa28a2ee8c668cd392",
+          "expectedSha256": "97d91abc78cda2cc26cd68ebf8cb4726f38b928127629cfa28a2ee8c668cd392"
+        },
+        {
+          "route": "/brand.css",
+          "status": 200,
+          "result": "verified",
+          "sha256": "53ac360dbcecfe42469c1787a58bfc1aea8fb367274f38a6b56830e20c44f226",
+          "expectedSha256": "53ac360dbcecfe42469c1787a58bfc1aea8fb367274f38a6b56830e20c44f226"
+        },
+        {
+          "route": "/data/credit-sources.json",
+          "status": 200,
+          "result": "verified",
+          "sha256": "d11abf8cdb3638f9023948e8a351bd30f36c82c721838e6114a8d2c6b7474455",
+          "expectedSha256": "d11abf8cdb3638f9023948e8a351bd30f36c82c721838e6114a8d2c6b7474455"
+        },
+        {
+          "route": "/data/program-catalog.json",
+          "status": 200,
+          "result": "verified",
+          "sha256": "ef7dc60e10b96bd4d9f680d5337e8e3ea34d343ed240cc5d44c6151ad72212a3",
+          "expectedSha256": "ef7dc60e10b96bd4d9f680d5337e8e3ea34d343ed240cc5d44c6151ad72212a3"
+        },
+        {
+          "route": "/courses.html",
+          "status": 200,
+          "result": "verified",
+          "sha256": "d4cd759ca6250bcfc6b1e59aa1caf9bd7f4f74c0042cd2d3a3284b91a2bd92ac",
+          "expectedSha256": "d4cd759ca6250bcfc6b1e59aa1caf9bd7f4f74c0042cd2d3a3284b91a2bd92ac"
+        },
+        {
+          "route": "/courses.js",
+          "status": 200,
+          "result": "verified",
+          "sha256": "34ad389f2aa53aa1705039007acbd6212859f293d63747e6ae865a71a4c480ca",
+          "expectedSha256": "34ad389f2aa53aa1705039007acbd6212859f293d63747e6ae865a71a4c480ca"
+        },
+        {
+          "route": "/data/course-catalog.json",
+          "status": 200,
+          "result": "verified",
+          "sha256": "e91cf878f6182f8f2cde96fafd2e8d0b96717b957b82d5139529a16815283e23",
+          "expectedSha256": "e91cf878f6182f8f2cde96fafd2e8d0b96717b957b82d5139529a16815283e23"
+        },
+        {
+          "route": "/portal.html",
+          "status": 200,
+          "result": "verified",
+          "sha256": "5078d634095885ba7d72095aa3d55c3022c483d99a929becbadc2b0273238c8f",
+          "expectedSha256": "5078d634095885ba7d72095aa3d55c3022c483d99a929becbadc2b0273238c8f"
+        },
+        {
+          "route": "/portal.js",
+          "status": 200,
+          "result": "verified",
+          "sha256": "8b375766fda394696b180abaa039d7913e9ca319cc5e5cc6bce9ceb4cc940ee1",
+          "expectedSha256": "8b375766fda394696b180abaa039d7913e9ca319cc5e5cc6bce9ceb4cc940ee1"
+        },
+        {
+          "route": "/guide-engine.js",
+          "status": 200,
+          "result": "verified",
+          "sha256": "c827b6c02cbc20e8936b3eaac5a5e48c96f79905d93c7e7b24250915da0fdda8",
+          "expectedSha256": "c827b6c02cbc20e8936b3eaac5a5e48c96f79905d93c7e7b24250915da0fdda8"
+        },
+        {
+          "route": "/sheet-state.js",
+          "status": 200,
+          "result": "verified",
+          "sha256": "c2d81fce402f8b2da552cf5a26c3fc38835f866d37629efa4ec877d5416a722b",
+          "expectedSha256": "c2d81fce402f8b2da552cf5a26c3fc38835f866d37629efa4ec877d5416a722b"
+        },
+        {
+          "route": "/student-checklist.js",
+          "status": 200,
+          "result": "verified",
+          "sha256": "6cd6191323406fd27bca390cd16717612619371bfcc757984335def586da033c",
+          "expectedSha256": "6cd6191323406fd27bca390cd16717612619371bfcc757984335def586da033c"
+        },
+        {
+          "route": "/journey-engine.js",
+          "status": 200,
+          "result": "verified",
+          "sha256": "e9b6faa746ac3afb6e5bd6bdfe677a7cf6eba6d3b5a997e576d7f6eaf09048fa",
+          "expectedSha256": "e9b6faa746ac3afb6e5bd6bdfe677a7cf6eba6d3b5a997e576d7f6eaf09048fa"
+        },
+        {
+          "route": "/school.js",
+          "status": 200,
+          "result": "verified",
+          "sha256": "66178e269793e1a8eecccf96c8232dff4d0e2d35be9d2b96f5ea8e26bb8c119a",
+          "expectedSha256": "66178e269793e1a8eecccf96c8232dff4d0e2d35be9d2b96f5ea8e26bb8c119a"
+        },
+        {
+          "route": "/degree-audit.html",
+          "status": 200,
+          "result": "verified",
+          "sha256": "d5520b08e2f548d44b2360a6cad5c6fc7a6370c6251f70f8fe887911f0272806",
+          "expectedSha256": "d5520b08e2f548d44b2360a6cad5c6fc7a6370c6251f70f8fe887911f0272806"
+        },
+        {
+          "route": "/degree-audit.js",
+          "status": 200,
+          "result": "verified",
+          "sha256": "089569a6e98d0c980b244e72416ba4d2277ab354d6509a69a24b5ff7d37e7a24",
+          "expectedSha256": "089569a6e98d0c980b244e72416ba4d2277ab354d6509a69a24b5ff7d37e7a24"
+        },
+        {
+          "route": "/requirements-baselines.js",
+          "status": 200,
+          "result": "verified",
+          "sha256": "18c4a4b4e619e63d35c1e31933d56cddf32c039ccea2fd42042a9da95e21a1bd",
+          "expectedSha256": "18c4a4b4e619e63d35c1e31933d56cddf32c039ccea2fd42042a9da95e21a1bd"
+        },
+        {
+          "route": "/data/requirements-baselines.json",
+          "status": 200,
+          "result": "verified",
+          "sha256": "941b4d9767080f44b5e497da1316f87b177b50937e0b56f0628e300e506c3834",
+          "expectedSha256": "941b4d9767080f44b5e497da1316f87b177b50937e0b56f0628e300e506c3834"
+        },
+        {
+          "route": "/sheet.js",
+          "status": 200,
+          "result": "verified",
+          "sha256": "c3d484fcbbdc58856dee4481a34f66dd565da0dab85660279437eb6ea1852899",
+          "expectedSha256": "c3d484fcbbdc58856dee4481a34f66dd565da0dab85660279437eb6ea1852899"
+        },
+        {
+          "route": "/blog/90-credit-bachelors-programs-nationwide/",
+          "status": 200,
+          "result": "verified",
+          "sha256": "6d5ac9b7a1e0c4f82dabbae53a67147c668c66c4c48a09dbe7adf96cf1a30363",
+          "expectedSha256": "6d5ac9b7a1e0c4f82dabbae53a67147c668c66c4c48a09dbe7adf96cf1a30363"
+        },
+        {
+          "route": "/credit-sources/",
+          "status": 200,
+          "result": "verified",
+          "sha256": "2afd6414ad4374e1bfc9f7fcd888ce6e876baabee7ad0a852ebafbbc22783b9c",
+          "expectedSha256": "2afd6414ad4374e1bfc9f7fcd888ce6e876baabee7ad0a852ebafbbc22783b9c"
+        },
+        {
+          "route": "/schools/south-college/",
+          "status": 200,
+          "result": "verified",
+          "sha256": "12b4ec8af32e0da77b4ec0a45b87b20832706f13086e85d1922b333f039465a5",
+          "expectedSha256": "12b4ec8af32e0da77b4ec0a45b87b20832706f13086e85d1922b333f039465a5"
+        },
+        {
+          "route": "/schools/university-of-maine-at-presque-isle/",
+          "status": 200,
+          "result": "verified",
+          "sha256": "fdd70cd80193792a8d1a25afb8f7353585150839e65f7a247561f7c99a387c72",
+          "expectedSha256": "fdd70cd80193792a8d1a25afb8f7353585150839e65f7a247561f7c99a387c72"
+        },
+        {
+          "route": "/schools/east-texas-aandm-university/",
+          "status": 200,
+          "result": "verified",
+          "sha256": "d10d7eca58d2b051d44ea2d2972ae3811c931d2b230bb15259c7f4f0b53644a3",
+          "expectedSha256": "d10d7eca58d2b051d44ea2d2972ae3811c931d2b230bb15259c7f4f0b53644a3"
+        },
+        {
+          "route": "/rankings/",
+          "status": 200,
+          "result": "verified",
+          "sha256": "7e504fd1f16b44fd882dad0db403f378d0f767330d5d62f17744eafd826b2880",
+          "expectedSha256": "7e504fd1f16b44fd882dad0db403f378d0f767330d5d62f17744eafd826b2880"
+        },
+        {
+          "route": "/rankings/campus/",
+          "status": 200,
+          "result": "verified",
+          "sha256": "06d8da0c2f3bf391f7fcb11fa9916c8013bf15296e675571e7cf40a29ad66daf",
+          "expectedSha256": "06d8da0c2f3bf391f7fcb11fa9916c8013bf15296e675571e7cf40a29ad66daf"
+        },
+        {
+          "route": "/rankings/military/",
+          "status": 200,
+          "result": "verified",
+          "sha256": "7fc996148bbd6023e1aed49507e79bcf6c85be61235db025cabd7b61c956170c",
+          "expectedSha256": "7fc996148bbd6023e1aed49507e79bcf6c85be61235db025cabd7b61c956170c"
+        },
+        {
+          "route": "/rankings/methodology/",
+          "status": 200,
+          "result": "verified",
+          "sha256": "4865cd2ae7696a18fd4024d4f20d3d5fba4997e553344c79ed4c1e3447aa79bf",
+          "expectedSha256": "4865cd2ae7696a18fd4024d4f20d3d5fba4997e553344c79ed4c1e3447aa79bf"
+        },
+        {
+          "route": "/data/college-rankings.json",
+          "status": 200,
+          "result": "verified",
+          "sha256": "3fc7b9e72cd71f6b6be154b0303a4c45150ecdeeb6e2faf5a77d219e1e36ad1a",
+          "expectedSha256": "3fc7b9e72cd71f6b6be154b0303a4c45150ecdeeb6e2faf5a77d219e1e36ad1a"
+        },
+        {
+          "route": "/data/school-insights.json",
+          "status": 200,
+          "result": "verified",
+          "sha256": "826d31c135c24e9eda888c3b8c428e0716a260506e3d2e44f45a34477b654576",
+          "expectedSha256": "826d31c135c24e9eda888c3b8c428e0716a260506e3d2e44f45a34477b654576"
+        },
+        {
+          "route": "/rankings.js",
+          "status": 200,
+          "result": "verified",
+          "sha256": "ee39bcf77afdcf216a361b8c3af3aab97ceec1c3cf00160e6e4512e9d1980be2",
+          "expectedSha256": "ee39bcf77afdcf216a361b8c3af3aab97ceec1c3cf00160e6e4512e9d1980be2"
+        },
+        {
+          "route": "/rankings-engine.js",
+          "status": 200,
+          "result": "verified",
+          "sha256": "061a2a28598211892195c26fa3bf7f57d92ba64b33ecde44c22bd251dd9947de",
+          "expectedSha256": "061a2a28598211892195c26fa3bf7f57d92ba64b33ecde44c22bd251dd9947de"
+        },
+        {
+          "route": "/rankings.css",
+          "status": 200,
+          "result": "verified",
+          "sha256": "f94772e199f06a0a80bde9d7687467be88d6e9635b7c63d72e675f980c6bd201",
+          "expectedSha256": "f94772e199f06a0a80bde9d7687467be88d6e9635b7c63d72e675f980c6bd201"
+        },
+        {
+          "route": "/reputation.js",
+          "status": 200,
+          "result": "verified",
+          "sha256": "30b374ea8a4678d46099f16d7a65c05ae66a58aa7e827a23d69315ee3ec96055",
+          "expectedSha256": "30b374ea8a4678d46099f16d7a65c05ae66a58aa7e827a23d69315ee3ec96055"
+        },
+        {
+          "route": "/data/school-reputation.json",
+          "status": 200,
+          "result": "verified",
+          "sha256": "2953f415eb7d90b61082e2eb803503e7f48a8c6705bb0e4c658dd240e0846afd",
+          "expectedSha256": "2953f415eb7d90b61082e2eb803503e7f48a8c6705bb0e4c658dd240e0846afd"
+        },
+        {
+          "route": "/transfer/",
+          "status": 200,
+          "result": "verified",
+          "sha256": "a41458a79161d8ee0e53fc506e809c0f3aa5370668e90fe73f76a6a4484f0725",
+          "expectedSha256": "a41458a79161d8ee0e53fc506e809c0f3aa5370668e90fe73f76a6a4484f0725"
+        },
+        {
+          "route": "/transfer/sophia/soph-0015-english-composition-i/",
+          "status": 200,
+          "result": "verified",
+          "sha256": "a7385812334387708a96d38d0f8fd32ed030824ae3814002269307bbbc2b309e",
+          "expectedSha256": "a7385812334387708a96d38d0f8fd32ed030824ae3814002269307bbbc2b309e"
+        },
+        {
+          "route": "/plan.html",
+          "status": 200,
+          "result": "verified",
+          "sha256": "3d9768ea7b099ce35175bba6f554fb61c4fb1a1ed201d0d9e415656cbea997c1",
+          "expectedSha256": "3d9768ea7b099ce35175bba6f554fb61c4fb1a1ed201d0d9e415656cbea997c1"
+        },
+        {
+          "route": "/plan-design.css",
+          "status": 200,
+          "result": "verified",
+          "sha256": "1c83451c44c6103a846460c313eadd337752daa944d86163aa7e4d10f3148a91",
+          "expectedSha256": "1c83451c44c6103a846460c313eadd337752daa944d86163aa7e4d10f3148a91"
+        },
+        {
+          "route": "/account-client.js",
+          "status": 200,
+          "result": "verified",
+          "sha256": "654f0777f02d9b91d11353209115e547574ba9c51f85b38961c2ffd825b82895",
+          "expectedSha256": "654f0777f02d9b91d11353209115e547574ba9c51f85b38961c2ffd825b82895"
+        },
+        {
+          "route": "/program-catalog.js",
+          "status": 200,
+          "result": "verified",
+          "sha256": "efc0efd63c2d1112f1dc4d6dcb290143dc9bdec053a4b8fc2201c246251c6cfd",
+          "expectedSha256": "efc0efd63c2d1112f1dc4d6dcb290143dc9bdec053a4b8fc2201c246251c6cfd"
+        },
+        {
+          "route": "/plan-save.js",
+          "status": 200,
+          "result": "verified",
+          "sha256": "3ec01ff075aff3f32d43eb6a29a775565eafb66931e47282255496b0aa371c44",
+          "expectedSha256": "3ec01ff075aff3f32d43eb6a29a775565eafb66931e47282255496b0aa371c44"
+        },
+        {
+          "route": "/plan-email.js",
+          "status": 200,
+          "result": "verified",
+          "sha256": "4162fd9f02c947b6cf497475bc6d380bc624417ae24a73dab791ff25e1b8432a",
+          "expectedSha256": "4162fd9f02c947b6cf497475bc6d380bc624417ae24a73dab791ff25e1b8432a"
+        },
+        {
+          "route": "/plan-email.css",
+          "status": 200,
+          "result": "verified",
+          "sha256": "262b969113513d17609965453ea0b50b1f170f3111786c626146303f95d20b2d",
+          "expectedSha256": "262b969113513d17609965453ea0b50b1f170f3111786c626146303f95d20b2d"
+        },
+        {
+          "route": "/reopen-plan.html",
+          "status": 200,
+          "result": "verified",
+          "sha256": "4cdf993991ef3c11a35d24bbaa08e6d25458f20fcd38d28b212593c71a51fa06",
+          "expectedSha256": "4cdf993991ef3c11a35d24bbaa08e6d25458f20fcd38d28b212593c71a51fa06"
+        },
+        {
+          "route": "/reopen-plan.js",
+          "status": 200,
+          "result": "verified",
+          "sha256": "119ead9c6142e30645ec9cf8c9b62f8a3d0c4d425cead7dfbf74705c5fcdb246",
+          "expectedSha256": "119ead9c6142e30645ec9cf8c9b62f8a3d0c4d425cead7dfbf74705c5fcdb246"
+        },
+        {
+          "route": "/plan-starter.js",
+          "status": 200,
+          "result": "verified",
+          "sha256": "8ade1f198ff1d70d14bc39a754fe16942f80322ff73dd58af47145b5d50dd444",
+          "expectedSha256": "8ade1f198ff1d70d14bc39a754fe16942f80322ff73dd58af47145b5d50dd444"
+        },
+        {
+          "route": "/plan-starter-workspace.js",
+          "status": 200,
+          "result": "verified",
+          "sha256": "41bc3722f03c38ef1bd3dbc8f82565b37a090669992c0094cefaa2390d32631c",
+          "expectedSha256": "41bc3722f03c38ef1bd3dbc8f82565b37a090669992c0094cefaa2390d32631c"
+        },
+        {
+          "route": "/plan-starter-workspace.css",
+          "status": 200,
+          "result": "verified",
+          "sha256": "7711207132705eb2098af3348aea677cbae92be28be560f443631a08373c5b67",
+          "expectedSha256": "7711207132705eb2098af3348aea677cbae92be28be560f443631a08373c5b67"
+        },
+        {
+          "route": "/plan-starter-discovery.js",
+          "status": 200,
+          "result": "verified",
+          "sha256": "e38062c3538fb505de2b018b292b3b011e87f93212e1af1195707dd319879218",
+          "expectedSha256": "e38062c3538fb505de2b018b292b3b011e87f93212e1af1195707dd319879218"
+        },
+        {
+          "route": "/plan-home.js",
+          "status": 200,
+          "result": "verified",
+          "sha256": "9825c9e925ace268dda8fde2243ae6d0488aaccfb5034cc679b9988404b80fa8",
+          "expectedSha256": "9825c9e925ace268dda8fde2243ae6d0488aaccfb5034cc679b9988404b80fa8"
+        },
+        {
+          "route": "/programs.js",
+          "status": 200,
+          "result": "verified",
+          "sha256": "9a3d963fe6c5864c63690191f8daf1bb9c6d99ea4ceecf4ce5fd7611ee6eaf26",
+          "expectedSha256": "9a3d963fe6c5864c63690191f8daf1bb9c6d99ea4ceecf4ce5fd7611ee6eaf26"
+        },
+        {
+          "route": "/transfer-capacity.js",
+          "status": 200,
+          "result": "verified",
+          "sha256": "6ca3658974f362365fd4e40aad3053106cf66d4c3c7fbb24d6a1ebba35579f4d",
+          "expectedSha256": "6ca3658974f362365fd4e40aad3053106cf66d4c3c7fbb24d6a1ebba35579f4d"
+        },
+        {
+          "route": "/data/plan-starters.json",
+          "status": 200,
+          "result": "verified",
+          "sha256": "a431f1b980be28a03b9f2a5796dd8b0c71f32ed552f1d7be878d98560bd10384",
+          "expectedSha256": "a431f1b980be28a03b9f2a5796dd8b0c71f32ed552f1d7be878d98560bd10384"
+        },
+        {
+          "route": "/data/curricula/tesu-international-business.json",
+          "status": 200,
+          "result": "verified",
+          "sha256": "1d98aa3a784116668b59e6fd61c2e376f436e492a2d732a1ac995ecf22ab68cf",
+          "expectedSha256": "1d98aa3a784116668b59e6fd61c2e376f436e492a2d732a1ac995ecf22ab68cf"
+        },
+        {
+          "route": "/data/curricula/wgu-pathway-kit.json",
+          "status": 200,
+          "result": "verified",
+          "sha256": "b8f424b9feb7a2765d0a8f0dd8027a16c49db4bcf6c952c0736eb77465164130",
+          "expectedSha256": "b8f424b9feb7a2765d0a8f0dd8027a16c49db4bcf6c952c0736eb77465164130"
+        },
+        {
+          "route": "/public-design.css",
+          "status": 200,
+          "result": "verified",
+          "sha256": "f2ad966623dcc9183f377e86bf16afcac80abdea4de32a7f154290bd22ee6eab",
+          "expectedSha256": "f2ad966623dcc9183f377e86bf16afcac80abdea4de32a7f154290bd22ee6eab"
+        },
+        {
+          "route": "/my-courses.js",
+          "status": 200,
+          "result": "verified",
+          "sha256": "dfb1a1f5ca4b572d14ca8a0f5a0f9b14093c2e169d9d444b77d7a1c6a2854c32",
+          "expectedSha256": "dfb1a1f5ca4b572d14ca8a0f5a0f9b14093c2e169d9d444b77d7a1c6a2854c32"
+        },
+        {
+          "route": "/my-courses.css",
+          "status": 200,
+          "result": "verified",
+          "sha256": "d18ea1cc41dc65b12f0de792e89eefaa3ae2b5efb86a6690e6008a39bae3a44c",
+          "expectedSha256": "d18ea1cc41dc65b12f0de792e89eefaa3ae2b5efb86a6690e6008a39bae3a44c"
+        },
+        {
+          "route": "/course-library-engine.js",
+          "status": 200,
+          "result": "verified",
+          "sha256": "9d5b1604b53ee0fdd74ffa443b8f5ab02a7c3e85079b6869ddade16ef705d8d0",
+          "expectedSha256": "9d5b1604b53ee0fdd74ffa443b8f5ab02a7c3e85079b6869ddade16ef705d8d0"
+        },
+        {
+          "route": "/sitemap.xml",
+          "status": 200,
+          "result": "verified",
+          "sha256": "62a5fc566dfed0b6dce08b0d87eda14f2edeffdbb3814e39fba271518a6147a1",
+          "expectedSha256": "62a5fc566dfed0b6dce08b0d87eda14f2edeffdbb3814e39fba271518a6147a1"
+        },
+        {
+          "route": "/homeschool/",
+          "status": 200,
+          "result": "verified",
+          "sha256": "ca9d0737cbc8754c17e48f344beb932e0d0a9d7edfb83ef3a91376a54971e2fa",
+          "expectedSha256": "ca9d0737cbc8754c17e48f344beb932e0d0a9d7edfb83ef3a91376a54971e2fa"
+        },
+        {
+          "route": "/high-school/dual-enrollment/",
+          "status": 200,
+          "result": "verified",
+          "sha256": "85c17bc79a5d4618ce23f45f04949d92fc793c815848a4895df1496cf7195e19",
+          "expectedSha256": "85c17bc79a5d4618ce23f45f04949d92fc793c815848a4895df1496cf7195e19"
+        },
+        {
+          "route": "/high-school/homeschool-dual-enrollment/",
+          "status": 200,
+          "result": "verified",
+          "sha256": "167654a81a79fb734d34be6de48ff4080cd4d2be9e864bb33162d170eadf5e07",
+          "expectedSha256": "167654a81a79fb734d34be6de48ff4080cd4d2be9e864bb33162d170eadf5e07"
+        },
+        {
+          "route": "/high-school/homeschool-dual-enrollment/application-checklist/",
+          "status": 200,
+          "result": "verified",
+          "sha256": "955eafd695c8c9960d09e314b1a7e039de8b2a42539fe91da5c69c73468a8bce",
+          "expectedSha256": "955eafd695c8c9960d09e314b1a7e039de8b2a42539fe91da5c69c73468a8bce"
+        },
+        {
+          "route": "/high-school/homeschool-dual-enrollment/course-examples/",
+          "status": 200,
+          "result": "verified",
+          "sha256": "56889fbeea63d62ecfb96efbef4dacdfa35c81909394b9ed4565329780793657",
+          "expectedSha256": "56889fbeea63d62ecfb96efbef4dacdfa35c81909394b9ed4565329780793657"
+        },
+        {
+          "route": "/high-school/homeschool-dual-enrollment/first-semester/",
+          "status": 200,
+          "result": "verified",
+          "sha256": "f9c4c6aea7e13e864a4dbe20a6d4c84f527ddc36828378dd15e9ad30e00154e6",
+          "expectedSha256": "f9c4c6aea7e13e864a4dbe20a6d4c84f527ddc36828378dd15e9ad30e00154e6"
+        },
+        {
+          "route": "/high-school/homeschool-dual-enrollment/florida/",
+          "status": 200,
+          "result": "verified",
+          "sha256": "ce4e05c370d73142bc63fcbbd77ffefcf7376f5758efacf4d1355a0087c927e4",
+          "expectedSha256": "ce4e05c370d73142bc63fcbbd77ffefcf7376f5758efacf4d1355a0087c927e4"
+        },
+        {
+          "route": "/high-school/homeschool-dual-enrollment/north-carolina/",
+          "status": 200,
+          "result": "verified",
+          "sha256": "0117fda7ba6623404f0d0d48d8e97f24f8f8fc72d0bfeb8dcdaf5ca75b6148a0",
+          "expectedSha256": "0117fda7ba6623404f0d0d48d8e97f24f8f8fc72d0bfeb8dcdaf5ca75b6148a0"
+        },
+        {
+          "route": "/high-school/homeschool-dual-enrollment/ohio/",
+          "status": 200,
+          "result": "verified",
+          "sha256": "7a4682e84fe8c9ce957e979086b89e3e0eebefc41486a78ae90307c83d7f4dd3",
+          "expectedSha256": "7a4682e84fe8c9ce957e979086b89e3e0eebefc41486a78ae90307c83d7f4dd3"
+        },
+        {
+          "route": "/high-school/homeschool-dual-enrollment/transcript-worksheet/",
+          "status": 200,
+          "result": "verified",
+          "sha256": "633b46a7fbc1adf2c6eca00d7e8ce7a5c4a44258218035c446ed9d5728f09f6c",
+          "expectedSha256": "633b46a7fbc1adf2c6eca00d7e8ce7a5c4a44258218035c446ed9d5728f09f6c"
+        },
+        {
+          "route": "/blog/maine-90-credit-applied-bachelors-degrees/",
+          "status": 200,
+          "result": "verified",
+          "sha256": "bb426d25002e5847c2860182ce9061e116237e1d79da73af3514cbc1161b18d1",
+          "expectedSha256": "bb426d25002e5847c2860182ce9061e116237e1d79da73af3514cbc1161b18d1"
+        },
+        {
+          "route": "/blog/wgu-single-courses-prices-transfer-and-assessments/",
+          "status": 200,
+          "result": "verified",
+          "sha256": "d670aab6b948ac756c1396d11042cc8e25c31ed331e278011dc7970f5503749c",
+          "expectedSha256": "d670aab6b948ac756c1396d11042cc8e25c31ed331e278011dc7970f5503749c"
+        },
+        {
+          "route": "/blog/purdue-global-exceltrack-and-professional-studies-subscription-costs/",
+          "status": 200,
+          "result": "verified",
+          "sha256": "e0bd4ca1d2f1d710f9081e01f99a8a739937397fba68f63f6c685ec03dcf15a4",
+          "expectedSha256": "e0bd4ca1d2f1d710f9081e01f99a8a739937397fba68f63f6c685ec03dcf15a4"
+        },
+        {
+          "route": "/blog/umpi-yourpace-vs-umass-global-mypath-business/",
+          "status": 200,
+          "result": "verified",
+          "sha256": "0b543aa83577f259f1c1153332ce590b7f6b8b5c7bf6a1497455b4ac3b704eb4",
+          "expectedSha256": "0b543aa83577f259f1c1153332ce590b7f6b8b5c7bf6a1497455b4ac3b704eb4"
+        },
+        {
+          "route": "/blog/asu-universal-learner-vs-sophia/",
+          "status": 200,
+          "result": "verified",
+          "sha256": "36b752ccde38268d95a71f6739bdb7a98fa4a5594adb5bde50f42d0204c8f1a7",
+          "expectedSha256": "36b752ccde38268d95a71f6739bdb7a98fa4a5594adb5bde50f42d0204c8f1a7"
+        },
+        {
+          "route": "/credit-sources/google-certificates/",
+          "status": 200,
+          "result": "verified",
+          "sha256": "5c5abd15246a4bb9bc59cc2cf54e62c4526e521033fb5a75c82da3893efa73fb",
+          "expectedSha256": "5c5abd15246a4bb9bc59cc2cf54e62c4526e521033fb5a75c82da3893efa73fb"
+        },
+        {
+          "route": "/credit-sources/wgu-single-courses/",
+          "status": 200,
+          "result": "verified",
+          "sha256": "74eb8d412851d49a11451dbe5061ebf0afd1f06ff6fe6b7cf593eaa2f6698f78",
+          "expectedSha256": "74eb8d412851d49a11451dbe5061ebf0afd1f06ff6fe6b7cf593eaa2f6698f78"
+        },
+        {
+          "route": "/credit-sources/christian-leaders/",
+          "status": 200,
+          "result": "verified",
+          "sha256": "6b7878ff3681104a69e720eedbe862d8360e5f7fd4d6c8b3c905401b427a6212",
+          "expectedSha256": "6b7878ff3681104a69e720eedbe862d8360e5f7fd4d6c8b3c905401b427a6212"
+        },
+        {
+          "route": "/credit-sources/asu-ulc/",
+          "status": 200,
+          "result": "verified",
+          "sha256": "f754a0e6d1716969bd9f69b5ad75f11e468863d0755f5885b22b9a1b41a0e7f4",
+          "expectedSha256": "f754a0e6d1716969bd9f69b5ad75f11e468863d0755f5885b22b9a1b41a0e7f4"
+        },
+        {
+          "route": "/guides/ace-nccrs-and-accreditation/",
+          "status": 200,
+          "result": "verified",
+          "sha256": "93b75f21f9be5014aaeb58eafd0f81efd3f457833856de50494be376777b807e",
+          "expectedSha256": "93b75f21f9be5014aaeb58eafd0f81efd3f457833856de50494be376777b807e"
+        },
+        {
+          "route": "/guides/transfer-credit-after-enrolling/",
+          "status": 200,
+          "result": "verified",
+          "sha256": "e5cea12e0c76add8a5f13b9d9317be6f06a1b0a402ded024c48b09ff83790ecf",
+          "expectedSha256": "e5cea12e0c76add8a5f13b9d9317be6f06a1b0a402ded024c48b09ff83790ecf"
+        },
+        {
+          "route": "/guides/earn-college-credit-in-high-school/",
+          "status": 200,
+          "result": "verified",
+          "sha256": "17cdf37bbd826e907626d9a93929bcd0d337d7b51f398698cb4209ea24dbe87c",
+          "expectedSha256": "17cdf37bbd826e907626d9a93929bcd0d337d7b51f398698cb4209ea24dbe87c"
+        },
+        {
+          "route": "/guides/military-credit-jst-ccaf/",
+          "status": 200,
+          "result": "verified",
+          "sha256": "948e38904f35bb4bc5ea5f8c4aa1e8254fc238f812806d5e42628f3dd69a00c0",
+          "expectedSha256": "948e38904f35bb4bc5ea5f8c4aa1e8254fc238f812806d5e42628f3dd69a00c0"
+        },
+        {
+          "route": "/blog/do-old-college-credits-still-count/",
+          "status": 200,
+          "result": "verified",
+          "sha256": "cb741529fef9e245c0f3dfbdfb0d3e1a973c154dbce8cd9c55238b6dbc301eb7",
+          "expectedSha256": "cb741529fef9e245c0f3dfbdfb0d3e1a973c154dbce8cd9c55238b6dbc301eb7"
+        }
+      ]
+    }
+  },
+  "production": {
+    "environment": "production",
+    "origin": "https://degreesteps.com",
+    "commitSha": "3628356062531c1544243097749417525ca6afc2",
+    "event": "workflow_dispatch",
+    "workflowRunUrl": "https://github.com/jeremyc3434/DegreeSteps/actions/runs/49061228015",
+    "runAttempt": 1,
+    "jobUrl": "https://github.com/jeremyc3434/DegreeSteps/actions/runs/49061228015/job/150913053663",
+    "conclusion": "success",
+    "hostedVerification": {
+      "step": "Verify the deployed production release",
+      "conclusion": "success",
+      "startedAt": "2026-12-13T03:27:50Z",
+      "completedAt": "2026-12-13T03:28:01Z",
+      "method": "GET",
+      "routes": [
+        {
+          "route": "/robots.txt",
+          "status": 200,
+          "result": "verified",
+          "sha256": "93a5dbf8afc4210edaaba699b47b86bbc52d6eef9a033c0f85de7c343b95daa7",
+          "expectedSha256": "93a5dbf8afc4210edaaba699b47b86bbc52d6eef9a033c0f85de7c343b95daa7"
+        },
+        {
+          "route": "/",
+          "status": 200,
+          "result": "verified",
+          "sha256": "97d91abc78cda2cc26cd68ebf8cb4726f38b928127629cfa28a2ee8c668cd392",
+          "expectedSha256": "97d91abc78cda2cc26cd68ebf8cb4726f38b928127629cfa28a2ee8c668cd392"
+        },
+        {
+          "route": "/brand.css",
+          "status": 200,
+          "result": "verified",
+          "sha256": "53ac360dbcecfe42469c1787a58bfc1aea8fb367274f38a6b56830e20c44f226",
+          "expectedSha256": "53ac360dbcecfe42469c1787a58bfc1aea8fb367274f38a6b56830e20c44f226"
+        },
+        {
+          "route": "/data/credit-sources.json",
+          "status": 200,
+          "result": "verified",
+          "sha256": "d11abf8cdb3638f9023948e8a351bd30f36c82c721838e6114a8d2c6b7474455",
+          "expectedSha256": "d11abf8cdb3638f9023948e8a351bd30f36c82c721838e6114a8d2c6b7474455"
+        },
+        {
+          "route": "/data/program-catalog.json",
+          "status": 200,
+          "result": "verified",
+          "sha256": "ef7dc60e10b96bd4d9f680d5337e8e3ea34d343ed240cc5d44c6151ad72212a3",
+          "expectedSha256": "ef7dc60e10b96bd4d9f680d5337e8e3ea34d343ed240cc5d44c6151ad72212a3"
+        },
+        {
+          "route": "/courses.html",
+          "status": 200,
+          "result": "verified",
+          "sha256": "d4cd759ca6250bcfc6b1e59aa1caf9bd7f4f74c0042cd2d3a3284b91a2bd92ac",
+          "expectedSha256": "d4cd759ca6250bcfc6b1e59aa1caf9bd7f4f74c0042cd2d3a3284b91a2bd92ac"
+        },
+        {
+          "route": "/courses.js",
+          "status": 200,
+          "result": "verified",
+          "sha256": "34ad389f2aa53aa1705039007acbd6212859f293d63747e6ae865a71a4c480ca",
+          "expectedSha256": "34ad389f2aa53aa1705039007acbd6212859f293d63747e6ae865a71a4c480ca"
+        },
+        {
+          "route": "/data/course-catalog.json",
+          "status": 200,
+          "result": "verified",
+          "sha256": "e91cf878f6182f8f2cde96fafd2e8d0b96717b957b82d5139529a16815283e23",
+          "expectedSha256": "e91cf878f6182f8f2cde96fafd2e8d0b96717b957b82d5139529a16815283e23"
+        },
+        {
+          "route": "/portal.html",
+          "status": 200,
+          "result": "verified",
+          "sha256": "5078d634095885ba7d72095aa3d55c3022c483d99a929becbadc2b0273238c8f",
+          "expectedSha256": "5078d634095885ba7d72095aa3d55c3022c483d99a929becbadc2b0273238c8f"
+        },
+        {
+          "route": "/portal.js",
+          "status": 200,
+          "result": "verified",
+          "sha256": "8b375766fda394696b180abaa039d7913e9ca319cc5e5cc6bce9ceb4cc940ee1",
+          "expectedSha256": "8b375766fda394696b180abaa039d7913e9ca319cc5e5cc6bce9ceb4cc940ee1"
+        },
+        {
+          "route": "/guide-engine.js",
+          "status": 200,
+          "result": "verified",
+          "sha256": "c827b6c02cbc20e8936b3eaac5a5e48c96f79905d93c7e7b24250915da0fdda8",
+          "expectedSha256": "c827b6c02cbc20e8936b3eaac5a5e48c96f79905d93c7e7b24250915da0fdda8"
+        },
+        {
+          "route": "/sheet-state.js",
+          "status": 200,
+          "result": "verified",
+          "sha256": "c2d81fce402f8b2da552cf5a26c3fc38835f866d37629efa4ec877d5416a722b",
+          "expectedSha256": "c2d81fce402f8b2da552cf5a26c3fc38835f866d37629efa4ec877d5416a722b"
+        },
+        {
+          "route": "/student-checklist.js",
+          "status": 200,
+          "result": "verified",
+          "sha256": "6cd6191323406fd27bca390cd16717612619371bfcc757984335def586da033c",
+          "expectedSha256": "6cd6191323406fd27bca390cd16717612619371bfcc757984335def586da033c"
+        },
+        {
+          "route": "/journey-engine.js",
+          "status": 200,
+          "result": "verified",
+          "sha256": "e9b6faa746ac3afb6e5bd6bdfe677a7cf6eba6d3b5a997e576d7f6eaf09048fa",
+          "expectedSha256": "e9b6faa746ac3afb6e5bd6bdfe677a7cf6eba6d3b5a997e576d7f6eaf09048fa"
+        },
+        {
+          "route": "/school.js",
+          "status": 200,
+          "result": "verified",
+          "sha256": "66178e269793e1a8eecccf96c8232dff4d0e2d35be9d2b96f5ea8e26bb8c119a",
+          "expectedSha256": "66178e269793e1a8eecccf96c8232dff4d0e2d35be9d2b96f5ea8e26bb8c119a"
+        },
+        {
+          "route": "/degree-audit.html",
+          "status": 200,
+          "result": "verified",
+          "sha256": "d5520b08e2f548d44b2360a6cad5c6fc7a6370c6251f70f8fe887911f0272806",
+          "expectedSha256": "d5520b08e2f548d44b2360a6cad5c6fc7a6370c6251f70f8fe887911f0272806"
+        },
+        {
+          "route": "/degree-audit.js",
+          "status": 200,
+          "result": "verified",
+          "sha256": "089569a6e98d0c980b244e72416ba4d2277ab354d6509a69a24b5ff7d37e7a24",
+          "expectedSha256": "089569a6e98d0c980b244e72416ba4d2277ab354d6509a69a24b5ff7d37e7a24"
+        },
+        {
+          "route": "/requirements-baselines.js",
+          "status": 200,
+          "result": "verified",
+          "sha256": "18c4a4b4e619e63d35c1e31933d56cddf32c039ccea2fd42042a9da95e21a1bd",
+          "expectedSha256": "18c4a4b4e619e63d35c1e31933d56cddf32c039ccea2fd42042a9da95e21a1bd"
+        },
+        {
+          "route": "/data/requirements-baselines.json",
+          "status": 200,
+          "result": "verified",
+          "sha256": "941b4d9767080f44b5e497da1316f87b177b50937e0b56f0628e300e506c3834",
+          "expectedSha256": "941b4d9767080f44b5e497da1316f87b177b50937e0b56f0628e300e506c3834"
+        },
+        {
+          "route": "/sheet.js",
+          "status": 200,
+          "result": "verified",
+          "sha256": "c3d484fcbbdc58856dee4481a34f66dd565da0dab85660279437eb6ea1852899",
+          "expectedSha256": "c3d484fcbbdc58856dee4481a34f66dd565da0dab85660279437eb6ea1852899"
+        },
+        {
+          "route": "/blog/90-credit-bachelors-programs-nationwide/",
+          "status": 200,
+          "result": "verified",
+          "sha256": "6d5ac9b7a1e0c4f82dabbae53a67147c668c66c4c48a09dbe7adf96cf1a30363",
+          "expectedSha256": "6d5ac9b7a1e0c4f82dabbae53a67147c668c66c4c48a09dbe7adf96cf1a30363"
+        },
+        {
+          "route": "/credit-sources/",
+          "status": 200,
+          "result": "verified",
+          "sha256": "2afd6414ad4374e1bfc9f7fcd888ce6e876baabee7ad0a852ebafbbc22783b9c",
+          "expectedSha256": "2afd6414ad4374e1bfc9f7fcd888ce6e876baabee7ad0a852ebafbbc22783b9c"
+        },
+        {
+          "route": "/schools/south-college/",
+          "status": 200,
+          "result": "verified",
+          "sha256": "12b4ec8af32e0da77b4ec0a45b87b20832706f13086e85d1922b333f039465a5",
+          "expectedSha256": "12b4ec8af32e0da77b4ec0a45b87b20832706f13086e85d1922b333f039465a5"
+        },
+        {
+          "route": "/schools/university-of-maine-at-presque-isle/",
+          "status": 200,
+          "result": "verified",
+          "sha256": "fdd70cd80193792a8d1a25afb8f7353585150839e65f7a247561f7c99a387c72",
+          "expectedSha256": "fdd70cd80193792a8d1a25afb8f7353585150839e65f7a247561f7c99a387c72"
+        },
+        {
+          "route": "/schools/east-texas-aandm-university/",
+          "status": 200,
+          "result": "verified",
+          "sha256": "d10d7eca58d2b051d44ea2d2972ae3811c931d2b230bb15259c7f4f0b53644a3",
+          "expectedSha256": "d10d7eca58d2b051d44ea2d2972ae3811c931d2b230bb15259c7f4f0b53644a3"
+        },
+        {
+          "route": "/rankings/",
+          "status": 200,
+          "result": "verified",
+          "sha256": "7e504fd1f16b44fd882dad0db403f378d0f767330d5d62f17744eafd826b2880",
+          "expectedSha256": "7e504fd1f16b44fd882dad0db403f378d0f767330d5d62f17744eafd826b2880"
+        },
+        {
+          "route": "/rankings/campus/",
+          "status": 200,
+          "result": "verified",
+          "sha256": "06d8da0c2f3bf391f7fcb11fa9916c8013bf15296e675571e7cf40a29ad66daf",
+          "expectedSha256": "06d8da0c2f3bf391f7fcb11fa9916c8013bf15296e675571e7cf40a29ad66daf"
+        },
+        {
+          "route": "/rankings/military/",
+          "status": 200,
+          "result": "verified",
+          "sha256": "7fc996148bbd6023e1aed49507e79bcf6c85be61235db025cabd7b61c956170c",
+          "expectedSha256": "7fc996148bbd6023e1aed49507e79bcf6c85be61235db025cabd7b61c956170c"
+        },
+        {
+          "route": "/rankings/methodology/",
+          "status": 200,
+          "result": "verified",
+          "sha256": "4865cd2ae7696a18fd4024d4f20d3d5fba4997e553344c79ed4c1e3447aa79bf",
+          "expectedSha256": "4865cd2ae7696a18fd4024d4f20d3d5fba4997e553344c79ed4c1e3447aa79bf"
+        },
+        {
+          "route": "/data/college-rankings.json",
+          "status": 200,
+          "result": "verified",
+          "sha256": "3fc7b9e72cd71f6b6be154b0303a4c45150ecdeeb6e2faf5a77d219e1e36ad1a",
+          "expectedSha256": "3fc7b9e72cd71f6b6be154b0303a4c45150ecdeeb6e2faf5a77d219e1e36ad1a"
+        },
+        {
+          "route": "/data/school-insights.json",
+          "status": 200,
+          "result": "verified",
+          "sha256": "826d31c135c24e9eda888c3b8c428e0716a260506e3d2e44f45a34477b654576",
+          "expectedSha256": "826d31c135c24e9eda888c3b8c428e0716a260506e3d2e44f45a34477b654576"
+        },
+        {
+          "route": "/rankings.js",
+          "status": 200,
+          "result": "verified",
+          "sha256": "ee39bcf77afdcf216a361b8c3af3aab97ceec1c3cf00160e6e4512e9d1980be2",
+          "expectedSha256": "ee39bcf77afdcf216a361b8c3af3aab97ceec1c3cf00160e6e4512e9d1980be2"
+        },
+        {
+          "route": "/rankings-engine.js",
+          "status": 200,
+          "result": "verified",
+          "sha256": "061a2a28598211892195c26fa3bf7f57d92ba64b33ecde44c22bd251dd9947de",
+          "expectedSha256": "061a2a28598211892195c26fa3bf7f57d92ba64b33ecde44c22bd251dd9947de"
+        },
+        {
+          "route": "/rankings.css",
+          "status": 200,
+          "result": "verified",
+          "sha256": "f94772e199f06a0a80bde9d7687467be88d6e9635b7c63d72e675f980c6bd201",
+          "expectedSha256": "f94772e199f06a0a80bde9d7687467be88d6e9635b7c63d72e675f980c6bd201"
+        },
+        {
+          "route": "/reputation.js",
+          "status": 200,
+          "result": "verified",
+          "sha256": "30b374ea8a4678d46099f16d7a65c05ae66a58aa7e827a23d69315ee3ec96055",
+          "expectedSha256": "30b374ea8a4678d46099f16d7a65c05ae66a58aa7e827a23d69315ee3ec96055"
+        },
+        {
+          "route": "/data/school-reputation.json",
+          "status": 200,
+          "result": "verified",
+          "sha256": "2953f415eb7d90b61082e2eb803503e7f48a8c6705bb0e4c658dd240e0846afd",
+          "expectedSha256": "2953f415eb7d90b61082e2eb803503e7f48a8c6705bb0e4c658dd240e0846afd"
+        },
+        {
+          "route": "/transfer/",
+          "status": 200,
+          "result": "verified",
+          "sha256": "a41458a79161d8ee0e53fc506e809c0f3aa5370668e90fe73f76a6a4484f0725",
+          "expectedSha256": "a41458a79161d8ee0e53fc506e809c0f3aa5370668e90fe73f76a6a4484f0725"
+        },
+        {
+          "route": "/transfer/sophia/soph-0015-english-composition-i/",
+          "status": 200,
+          "result": "verified",
+          "sha256": "a7385812334387708a96d38d0f8fd32ed030824ae3814002269307bbbc2b309e",
+          "expectedSha256": "a7385812334387708a96d38d0f8fd32ed030824ae3814002269307bbbc2b309e"
+        },
+        {
+          "route": "/plan.html",
+          "status": 200,
+          "result": "verified",
+          "sha256": "3d9768ea7b099ce35175bba6f554fb61c4fb1a1ed201d0d9e415656cbea997c1",
+          "expectedSha256": "3d9768ea7b099ce35175bba6f554fb61c4fb1a1ed201d0d9e415656cbea997c1"
+        },
+        {
+          "route": "/plan-design.css",
+          "status": 200,
+          "result": "verified",
+          "sha256": "1c83451c44c6103a846460c313eadd337752daa944d86163aa7e4d10f3148a91",
+          "expectedSha256": "1c83451c44c6103a846460c313eadd337752daa944d86163aa7e4d10f3148a91"
+        },
+        {
+          "route": "/account-client.js",
+          "status": 200,
+          "result": "verified",
+          "sha256": "654f0777f02d9b91d11353209115e547574ba9c51f85b38961c2ffd825b82895",
+          "expectedSha256": "654f0777f02d9b91d11353209115e547574ba9c51f85b38961c2ffd825b82895"
+        },
+        {
+          "route": "/program-catalog.js",
+          "status": 200,
+          "result": "verified",
+          "sha256": "efc0efd63c2d1112f1dc4d6dcb290143dc9bdec053a4b8fc2201c246251c6cfd",
+          "expectedSha256": "efc0efd63c2d1112f1dc4d6dcb290143dc9bdec053a4b8fc2201c246251c6cfd"
+        },
+        {
+          "route": "/plan-save.js",
+          "status": 200,
+          "result": "verified",
+          "sha256": "3ec01ff075aff3f32d43eb6a29a775565eafb66931e47282255496b0aa371c44",
+          "expectedSha256": "3ec01ff075aff3f32d43eb6a29a775565eafb66931e47282255496b0aa371c44"
+        },
+        {
+          "route": "/plan-email.js",
+          "status": 200,
+          "result": "verified",
+          "sha256": "4162fd9f02c947b6cf497475bc6d380bc624417ae24a73dab791ff25e1b8432a",
+          "expectedSha256": "4162fd9f02c947b6cf497475bc6d380bc624417ae24a73dab791ff25e1b8432a"
+        },
+        {
+          "route": "/plan-email.css",
+          "status": 200,
+          "result": "verified",
+          "sha256": "262b969113513d17609965453ea0b50b1f170f3111786c626146303f95d20b2d",
+          "expectedSha256": "262b969113513d17609965453ea0b50b1f170f3111786c626146303f95d20b2d"
+        },
+        {
+          "route": "/reopen-plan.html",
+          "status": 200,
+          "result": "verified",
+          "sha256": "4cdf993991ef3c11a35d24bbaa08e6d25458f20fcd38d28b212593c71a51fa06",
+          "expectedSha256": "4cdf993991ef3c11a35d24bbaa08e6d25458f20fcd38d28b212593c71a51fa06"
+        },
+        {
+          "route": "/reopen-plan.js",
+          "status": 200,
+          "result": "verified",
+          "sha256": "119ead9c6142e30645ec9cf8c9b62f8a3d0c4d425cead7dfbf74705c5fcdb246",
+          "expectedSha256": "119ead9c6142e30645ec9cf8c9b62f8a3d0c4d425cead7dfbf74705c5fcdb246"
+        },
+        {
+          "route": "/plan-starter.js",
+          "status": 200,
+          "result": "verified",
+          "sha256": "8ade1f198ff1d70d14bc39a754fe16942f80322ff73dd58af47145b5d50dd444",
+          "expectedSha256": "8ade1f198ff1d70d14bc39a754fe16942f80322ff73dd58af47145b5d50dd444"
+        },
+        {
+          "route": "/plan-starter-workspace.js",
+          "status": 200,
+          "result": "verified",
+          "sha256": "41bc3722f03c38ef1bd3dbc8f82565b37a090669992c0094cefaa2390d32631c",
+          "expectedSha256": "41bc3722f03c38ef1bd3dbc8f82565b37a090669992c0094cefaa2390d32631c"
+        },
+        {
+          "route": "/plan-starter-workspace.css",
+          "status": 200,
+          "result": "verified",
+          "sha256": "7711207132705eb2098af3348aea677cbae92be28be560f443631a08373c5b67",
+          "expectedSha256": "7711207132705eb2098af3348aea677cbae92be28be560f443631a08373c5b67"
+        },
+        {
+          "route": "/plan-starter-discovery.js",
+          "status": 200,
+          "result": "verified",
+          "sha256": "e38062c3538fb505de2b018b292b3b011e87f93212e1af1195707dd319879218",
+          "expectedSha256": "e38062c3538fb505de2b018b292b3b011e87f93212e1af1195707dd319879218"
+        },
+        {
+          "route": "/plan-home.js",
+          "status": 200,
+          "result": "verified",
+          "sha256": "9825c9e925ace268dda8fde2243ae6d0488aaccfb5034cc679b9988404b80fa8",
+          "expectedSha256": "9825c9e925ace268dda8fde2243ae6d0488aaccfb5034cc679b9988404b80fa8"
+        },
+        {
+          "route": "/programs.js",
+          "status": 200,
+          "result": "verified",
+          "sha256": "9a3d963fe6c5864c63690191f8daf1bb9c6d99ea4ceecf4ce5fd7611ee6eaf26",
+          "expectedSha256": "9a3d963fe6c5864c63690191f8daf1bb9c6d99ea4ceecf4ce5fd7611ee6eaf26"
+        },
+        {
+          "route": "/transfer-capacity.js",
+          "status": 200,
+          "result": "verified",
+          "sha256": "6ca3658974f362365fd4e40aad3053106cf66d4c3c7fbb24d6a1ebba35579f4d",
+          "expectedSha256": "6ca3658974f362365fd4e40aad3053106cf66d4c3c7fbb24d6a1ebba35579f4d"
+        },
+        {
+          "route": "/data/plan-starters.json",
+          "status": 200,
+          "result": "verified",
+          "sha256": "a431f1b980be28a03b9f2a5796dd8b0c71f32ed552f1d7be878d98560bd10384",
+          "expectedSha256": "a431f1b980be28a03b9f2a5796dd8b0c71f32ed552f1d7be878d98560bd10384"
+        },
+        {
+          "route": "/data/curricula/tesu-international-business.json",
+          "status": 200,
+          "result": "verified",
+          "sha256": "1d98aa3a784116668b59e6fd61c2e376f436e492a2d732a1ac995ecf22ab68cf",
+          "expectedSha256": "1d98aa3a784116668b59e6fd61c2e376f436e492a2d732a1ac995ecf22ab68cf"
+        },
+        {
+          "route": "/data/curricula/wgu-pathway-kit.json",
+          "status": 200,
+          "result": "verified",
+          "sha256": "b8f424b9feb7a2765d0a8f0dd8027a16c49db4bcf6c952c0736eb77465164130",
+          "expectedSha256": "b8f424b9feb7a2765d0a8f0dd8027a16c49db4bcf6c952c0736eb77465164130"
+        },
+        {
+          "route": "/public-design.css",
+          "status": 200,
+          "result": "verified",
+          "sha256": "f2ad966623dcc9183f377e86bf16afcac80abdea4de32a7f154290bd22ee6eab",
+          "expectedSha256": "f2ad966623dcc9183f377e86bf16afcac80abdea4de32a7f154290bd22ee6eab"
+        },
+        {
+          "route": "/my-courses.js",
+          "status": 200,
+          "result": "verified",
+          "sha256": "dfb1a1f5ca4b572d14ca8a0f5a0f9b14093c2e169d9d444b77d7a1c6a2854c32",
+          "expectedSha256": "dfb1a1f5ca4b572d14ca8a0f5a0f9b14093c2e169d9d444b77d7a1c6a2854c32"
+        },
+        {
+          "route": "/my-courses.css",
+          "status": 200,
+          "result": "verified",
+          "sha256": "d18ea1cc41dc65b12f0de792e89eefaa3ae2b5efb86a6690e6008a39bae3a44c",
+          "expectedSha256": "d18ea1cc41dc65b12f0de792e89eefaa3ae2b5efb86a6690e6008a39bae3a44c"
+        },
+        {
+          "route": "/course-library-engine.js",
+          "status": 200,
+          "result": "verified",
+          "sha256": "9d5b1604b53ee0fdd74ffa443b8f5ab02a7c3e85079b6869ddade16ef705d8d0",
+          "expectedSha256": "9d5b1604b53ee0fdd74ffa443b8f5ab02a7c3e85079b6869ddade16ef705d8d0"
+        },
+        {
+          "route": "/sitemap.xml",
+          "status": 200,
+          "result": "verified",
+          "sha256": "62a5fc566dfed0b6dce08b0d87eda14f2edeffdbb3814e39fba271518a6147a1",
+          "expectedSha256": "62a5fc566dfed0b6dce08b0d87eda14f2edeffdbb3814e39fba271518a6147a1"
+        },
+        {
+          "route": "/homeschool/",
+          "status": 200,
+          "result": "verified",
+          "sha256": "ca9d0737cbc8754c17e48f344beb932e0d0a9d7edfb83ef3a91376a54971e2fa",
+          "expectedSha256": "ca9d0737cbc8754c17e48f344beb932e0d0a9d7edfb83ef3a91376a54971e2fa"
+        },
+        {
+          "route": "/high-school/dual-enrollment/",
+          "status": 200,
+          "result": "verified",
+          "sha256": "85c17bc79a5d4618ce23f45f04949d92fc793c815848a4895df1496cf7195e19",
+          "expectedSha256": "85c17bc79a5d4618ce23f45f04949d92fc793c815848a4895df1496cf7195e19"
+        },
+        {
+          "route": "/high-school/homeschool-dual-enrollment/",
+          "status": 200,
+          "result": "verified",
+          "sha256": "167654a81a79fb734d34be6de48ff4080cd4d2be9e864bb33162d170eadf5e07",
+          "expectedSha256": "167654a81a79fb734d34be6de48ff4080cd4d2be9e864bb33162d170eadf5e07"
+        },
+        {
+          "route": "/high-school/homeschool-dual-enrollment/application-checklist/",
+          "status": 200,
+          "result": "verified",
+          "sha256": "955eafd695c8c9960d09e314b1a7e039de8b2a42539fe91da5c69c73468a8bce",
+          "expectedSha256": "955eafd695c8c9960d09e314b1a7e039de8b2a42539fe91da5c69c73468a8bce"
+        },
+        {
+          "route": "/high-school/homeschool-dual-enrollment/course-examples/",
+          "status": 200,
+          "result": "verified",
+          "sha256": "56889fbeea63d62ecfb96efbef4dacdfa35c81909394b9ed4565329780793657",
+          "expectedSha256": "56889fbeea63d62ecfb96efbef4dacdfa35c81909394b9ed4565329780793657"
+        },
+        {
+          "route": "/high-school/homeschool-dual-enrollment/first-semester/",
+          "status": 200,
+          "result": "verified",
+          "sha256": "f9c4c6aea7e13e864a4dbe20a6d4c84f527ddc36828378dd15e9ad30e00154e6",
+          "expectedSha256": "f9c4c6aea7e13e864a4dbe20a6d4c84f527ddc36828378dd15e9ad30e00154e6"
+        },
+        {
+          "route": "/high-school/homeschool-dual-enrollment/florida/",
+          "status": 200,
+          "result": "verified",
+          "sha256": "ce4e05c370d73142bc63fcbbd77ffefcf7376f5758efacf4d1355a0087c927e4",
+          "expectedSha256": "ce4e05c370d73142bc63fcbbd77ffefcf7376f5758efacf4d1355a0087c927e4"
+        },
+        {
+          "route": "/high-school/homeschool-dual-enrollment/north-carolina/",
+          "status": 200,
+          "result": "verified",
+          "sha256": "0117fda7ba6623404f0d0d48d8e97f24f8f8fc72d0bfeb8dcdaf5ca75b6148a0",
+          "expectedSha256": "0117fda7ba6623404f0d0d48d8e97f24f8f8fc72d0bfeb8dcdaf5ca75b6148a0"
+        },
+        {
+          "route": "/high-school/homeschool-dual-enrollment/ohio/",
+          "status": 200,
+          "result": "verified",
+          "sha256": "7a4682e84fe8c9ce957e979086b89e3e0eebefc41486a78ae90307c83d7f4dd3",
+          "expectedSha256": "7a4682e84fe8c9ce957e979086b89e3e0eebefc41486a78ae90307c83d7f4dd3"
+        },
+        {
+          "route": "/high-school/homeschool-dual-enrollment/transcript-worksheet/",
+          "status": 200,
+          "result": "verified",
+          "sha256": "633b46a7fbc1adf2c6eca00d7e8ce7a5c4a44258218035c446ed9d5728f09f6c",
+          "expectedSha256": "633b46a7fbc1adf2c6eca00d7e8ce7a5c4a44258218035c446ed9d5728f09f6c"
+        },
+        {
+          "route": "/blog/maine-90-credit-applied-bachelors-degrees/",
+          "status": 200,
+          "result": "verified",
+          "sha256": "bb426d25002e5847c2860182ce9061e116237e1d79da73af3514cbc1161b18d1",
+          "expectedSha256": "bb426d25002e5847c2860182ce9061e116237e1d79da73af3514cbc1161b18d1"
+        },
+        {
+          "route": "/blog/wgu-single-courses-prices-transfer-and-assessments/",
+          "status": 200,
+          "result": "verified",
+          "sha256": "d670aab6b948ac756c1396d11042cc8e25c31ed331e278011dc7970f5503749c",
+          "expectedSha256": "d670aab6b948ac756c1396d11042cc8e25c31ed331e278011dc7970f5503749c"
+        },
+        {
+          "route": "/blog/purdue-global-exceltrack-and-professional-studies-subscription-costs/",
+          "status": 200,
+          "result": "verified",
+          "sha256": "e0bd4ca1d2f1d710f9081e01f99a8a739937397fba68f63f6c685ec03dcf15a4",
+          "expectedSha256": "e0bd4ca1d2f1d710f9081e01f99a8a739937397fba68f63f6c685ec03dcf15a4"
+        },
+        {
+          "route": "/blog/umpi-yourpace-vs-umass-global-mypath-business/",
+          "status": 200,
+          "result": "verified",
+          "sha256": "0b543aa83577f259f1c1153332ce590b7f6b8b5c7bf6a1497455b4ac3b704eb4",
+          "expectedSha256": "0b543aa83577f259f1c1153332ce590b7f6b8b5c7bf6a1497455b4ac3b704eb4"
+        },
+        {
+          "route": "/blog/asu-universal-learner-vs-sophia/",
+          "status": 200,
+          "result": "verified",
+          "sha256": "36b752ccde38268d95a71f6739bdb7a98fa4a5594adb5bde50f42d0204c8f1a7",
+          "expectedSha256": "36b752ccde38268d95a71f6739bdb7a98fa4a5594adb5bde50f42d0204c8f1a7"
+        },
+        {
+          "route": "/credit-sources/google-certificates/",
+          "status": 200,
+          "result": "verified",
+          "sha256": "5c5abd15246a4bb9bc59cc2cf54e62c4526e521033fb5a75c82da3893efa73fb",
+          "expectedSha256": "5c5abd15246a4bb9bc59cc2cf54e62c4526e521033fb5a75c82da3893efa73fb"
+        },
+        {
+          "route": "/credit-sources/wgu-single-courses/",
+          "status": 200,
+          "result": "verified",
+          "sha256": "74eb8d412851d49a11451dbe5061ebf0afd1f06ff6fe6b7cf593eaa2f6698f78",
+          "expectedSha256": "74eb8d412851d49a11451dbe5061ebf0afd1f06ff6fe6b7cf593eaa2f6698f78"
+        },
+        {
+          "route": "/credit-sources/christian-leaders/",
+          "status": 200,
+          "result": "verified",
+          "sha256": "6b7878ff3681104a69e720eedbe862d8360e5f7fd4d6c8b3c905401b427a6212",
+          "expectedSha256": "6b7878ff3681104a69e720eedbe862d8360e5f7fd4d6c8b3c905401b427a6212"
+        },
+        {
+          "route": "/credit-sources/asu-ulc/",
+          "status": 200,
+          "result": "verified",
+          "sha256": "f754a0e6d1716969bd9f69b5ad75f11e468863d0755f5885b22b9a1b41a0e7f4",
+          "expectedSha256": "f754a0e6d1716969bd9f69b5ad75f11e468863d0755f5885b22b9a1b41a0e7f4"
+        },
+        {
+          "route": "/guides/ace-nccrs-and-accreditation/",
+          "status": 200,
+          "result": "verified",
+          "sha256": "93b75f21f9be5014aaeb58eafd0f81efd3f457833856de50494be376777b807e",
+          "expectedSha256": "93b75f21f9be5014aaeb58eafd0f81efd3f457833856de50494be376777b807e"
+        },
+        {
+          "route": "/guides/compare-transfer-credit-sources/",
+          "status": 200,
+          "result": "verified",
+          "sha256": "1da1222df88f2b3238b3ba7680895870514e5fe2719e284a6cb77c0f991a14ac",
+          "expectedSha256": "1da1222df88f2b3238b3ba7680895870514e5fe2719e284a6cb77c0f991a14ac"
+        },
+        {
+          "route": "/blog/plan-subscriptions-before-paying/",
+          "status": 200,
+          "result": "verified",
+          "sha256": "a12d3121aea978bf90eb15d03040306d87cf28a939c19db47df3b733261e60b5",
+          "expectedSha256": "a12d3121aea978bf90eb15d03040306d87cf28a939c19db47df3b733261e60b5"
+        },
+        {
+          "route": "/blog/sophia-study-com-straighterline-which-first/",
+          "status": 200,
+          "result": "verified",
+          "sha256": "72821682e40a6e1bc0d8ec0bb2fb07219fd2d951b2bb1d1b95e7f7789762da1e",
+          "expectedSha256": "72821682e40a6e1bc0d8ec0bb2fb07219fd2d951b2bb1d1b95e7f7789762da1e"
+        },
+        {
+          "route": "/guides/transfer-credit-after-enrolling/",
+          "status": 200,
+          "result": "verified",
+          "sha256": "e5cea12e0c76add8a5f13b9d9317be6f06a1b0a402ded024c48b09ff83790ecf",
+          "expectedSha256": "e5cea12e0c76add8a5f13b9d9317be6f06a1b0a402ded024c48b09ff83790ecf"
+        },
+        {
+          "route": "/guides/earn-college-credit-in-high-school/",
+          "status": 200,
+          "result": "verified",
+          "sha256": "17cdf37bbd826e907626d9a93929bcd0d337d7b51f398698cb4209ea24dbe87c",
+          "expectedSha256": "17cdf37bbd826e907626d9a93929bcd0d337d7b51f398698cb4209ea24dbe87c"
+        },
+        {
+          "route": "/guides/military-credit-jst-ccaf/",
+          "status": 200,
+          "result": "verified",
+          "sha256": "948e38904f35bb4bc5ea5f8c4aa1e8254fc238f812806d5e42628f3dd69a00c0",
+          "expectedSha256": "948e38904f35bb4bc5ea5f8c4aa1e8254fc238f812806d5e42628f3dd69a00c0"
+        },
+        {
+          "route": "/blog/do-old-college-credits-still-count/",
+          "status": 200,
+          "result": "verified",
+          "sha256": "cb741529fef9e245c0f3dfbdfb0d3e1a973c154dbce8cd9c55238b6dbc301eb7",
+          "expectedSha256": "cb741529fef9e245c0f3dfbdfb0d3e1a973c154dbce8cd9c55238b6dbc301eb7"
+        }
+      ]
+    }
+  }
+}
