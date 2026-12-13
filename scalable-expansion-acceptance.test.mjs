@@ -18,7 +18,7 @@ const codeKey=value=>String(value||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
 // Captured before the expansion from audits/.../baseline-quality.json (base 80e1e47).
 // Keep this snapshot self-contained: a later report cannot silently redefine the baseline.
 const preserved=[
- ['curriculum-liberty-healthcare-administration-bs-online',120,72],
+ ['curriculum-liberty-healthcare-administration-bs-online',120,78],
  ['curriculum-liberty-history-bs-online',120,69],
  ['curriculum-liberty-human-services-bs-online',120,60],
  ['curriculum-liberty-psychology-addictions-online',120,69],
@@ -27,16 +27,16 @@ const preserved=[
  ['curriculum-wgu-catalog-1d1cb06c2d479685',104,26],
  ['curriculum-wgu-catalog-2e49db64c32dfc79',117,78],
  ['curriculum-wgu-catalog-4431e5205a7d441a',110,58],
- ['curriculum-wgu-catalog-689e417cff765fc9',112,69],
+ ['curriculum-wgu-catalog-689e417cff765fc9',112,72],
  ['curriculum-wgu-catalog-93e0bd6d0c7171ac',120,60],
  ['curriculum-wgu-catalog-94e68cf7b91dec17',110,60],
  ['curriculum-wgu-catalog-995901539a30b649',91,38],
  ['curriculum-wgu-catalog-a4bbd78b1b3233b7',122,37],
  ['curriculum-wgu-catalog-bc26f6f5019c6ee3',122,28],
- ['curriculum-wgu-catalog-c023977432f945c3',115,60],
+ ['curriculum-wgu-catalog-c023977432f945c3',115,63],
  ['curriculum-wgu-catalog-d6925a8fbb6e8d9a',121,78],
  ['curriculum-wgu-catalog-ecceaa488637ac83',110,69],
- ['curriculum-wgu-catalog-f5987d0b65c06f56',115,60],
+ ['curriculum-wgu-catalog-f5987d0b65c06f56',115,63],
  ['liberty-business-residential',120,83],
  ['liberty-criminal-justice-online',120,72],
  ['liberty-criminal-justice-residential',120,74]

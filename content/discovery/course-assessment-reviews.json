@@ -3824,6 +3824,45 @@
         "requiredLab": null
       },
       "reviewMethod": "Confirm the exact linked cybersecurity syllabus and apply Sophia’s separate provider-wide assessment and identity policies. The syllabus summary and current course page disagree on the Challenge count, so no exact Challenge count is recorded."
+    },
+    {
+      "id": "sophia-web-development-assessments-20261213",
+      "provider": "Sophia",
+      "scope": "provider-policy",
+      "courseCodes": [
+        "SOPH-0043"
+      ],
+      "status": "unmonitored",
+      "label": "No monitored exams",
+      "detail": "Sophia uses open-book assessments without proctored exams. You may still need to verify your identity.",
+      "sourceIds": [
+        "sophia-assessments-2026",
+        "sophia-identity-verification",
+        "sophia-assessment-types"
+      ],
+      "checkedOn": "2026-12-13",
+      "reviewMethod": "The retained Sophia partner chart identifies Introduction to Web Development as SOPH-0043. Apply only the provider assessment policy. Elective applicability still requires individual review.",
+      "courseIdentityBindings": [
+        {
+          "courseCode": "SOPH-0043",
+          "canonicalCode": "SOPH-0043",
+          "provider": "Sophia",
+          "identityOnly": true,
+          "sourceCredits": null,
+          "sourceIds": [
+            "snhu-sophia-partner-page"
+          ],
+          "primarySources": [
+            {
+              "id": "snhu-sophia-partner-page",
+              "url": "https://snhu.sophia.org/",
+              "capture": "content/source-captures/6d0f2461be66f3f9.txt",
+              "checkedOn": "2026-11-23",
+              "sha256": "6d0f2461be66f3f9ceced5c9386150dcf4bda38c5031c540a34c0a00b626609f"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

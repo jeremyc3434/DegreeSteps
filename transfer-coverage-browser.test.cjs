@@ -130,6 +130,11 @@ async function journey(name, fn) {
   const psychology = fixture(cliTarget.modelId, cliTarget.requirementId, cliTarget.newOptionId);
   const humanServices = fixture(studyPlacement.modelId, studyPlacement.requirementId, studyTarget.newOptionId);
   const wgu = fixture('curriculum-wgu-catalog-689e417cff765fc9', 'bsmkt-organizational-behavior', 'wgu-business-bsmkt-soph-0083-c715');
+  const business = [
+    [fixture('curriculum-snhu-bs-business-administration', 'gen-ecce', 'study-com-sdcm-0055-gen-ecce'), 90],
+    [fixture('curriculum-umgc-bachelor-of-science-in-human-resource-management', 'bachelor-of-science-in-human-resource-management-wrtg-112', 'umgc-hrm-sdcm-0089-wrtg-112'), 79],
+    [fixture('curriculum-umgc-bachelor-of-science-in-marketing', 'bachelor-of-science-in-marketing-wrtg-112', 'umgc-marketing-sdcm-0089-wrtg-112'), 79]
+  ];
   assert.equal(psychology.option.sourceCredits, 3);
   assert.equal(psychology.option.sourceCreditSystem, 'semester');
   assert.equal(psychology.option.universityMapRecord.credits, 4, 'The raw receiving map stays separate from earned source credit.');
@@ -140,6 +145,16 @@ async function journey(name, fn) {
     for (const [device, viewport] of [['desktop', {width: 1440, height: 1000}], ['phone', {width: 390, height: 844}]]) {
       let currentPage;
       try {
+        for (const [config, outside] of business) {
+          await journey(device + ' ' + config.model.title + ' shows its complete proposed allocation', async () => {
+            const page = currentPage = await open(config, freshState(config), device, viewport);
+            const {state} = await ledger(page, {outside, university:120-outside, total:120});
+            assert.deepEqual(state.learning, []);
+            assert.match(await row(page, config.requirement.id).innerText(), /Study\.com/);
+            assert.equal(await page.locator('tr.course-plan-row[data-kind=unmapped]').count(), 0);
+            assert.equal(await page.locator('tr.course-plan-row').count(), config.model.requirements.length);
+          });
+        }
         await journey(device + ': new Psychology plan uses the reviewed CLI choice and named one-credit balance', async () => {
           const page = currentPage = await open(psychology, freshState(psychology), device, viewport);
           const initial = await ledger(page, {outside: 81, university: 39, total: 120});
@@ -222,7 +237,7 @@ async function journey(name, fn) {
           await compare(page, wgu, wgu.option);
           const dialog = page.locator('#sheet-dialog-content');
           assert.match(text(await dialog.locator('.sheet-comparison-heading').innerText()), /3 degree competency units/);
-          assert.match(text(await dialog.locator('[data-comparison-mix]').innerText()), /69 outside competency units planned.*43 university competency units planned/);
+          assert.match(text(await dialog.locator('[data-comparison-mix]').innerText()), /72 outside competency units planned.*40 university competency units planned/);
           const facts = await dialog.locator('.sheet-course-pick-facts').allTextContents();
           assert(facts.length > 1, 'The comparison renders actual university and outside alternatives.');
           for (const fact of facts) assert.match(text(fact), /^3 competency units · /);

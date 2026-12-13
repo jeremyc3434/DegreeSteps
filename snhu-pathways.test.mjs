@@ -7,7 +7,7 @@ import {loadKit,kitsRoot,root} from './scripts/pathway-factory/lib.mjs';
 import {compileKit,serializePublished} from './scripts/pathway-factory/compile.mjs';
 import {verifyKit} from './scripts/pathway-factory/verify.mjs';
 
-const asOf='2026-12-07',SLUGS=['bs-business-administration','ba-psychology','bs-information-technologies','bs-healthcare-administration','bs-criminal-justice'];
+const asOf='2026-12-13',SLUGS=['bs-business-administration','ba-psychology','bs-information-technologies','bs-healthcare-administration','bs-criminal-justice'];
 const kit=await loadKit(join(kitsRoot,'snhu'));
 const {doc,documents}=compileKit(kit);
 const models=SLUGS.map(slug=>doc.models.find(m=>m.id===`curriculum-snhu-${slug}`));
@@ -44,13 +44,18 @@ test('semester credits, 30 SNHU credits, NECHE accreditation cited, and no futur
   assert.ok(kit.school.sources.some(s=>/accreditation/i.test(s.url)),'SNHU accreditation page is a source');
 });
 
-test('cost and pace are estimates from SNHU’s published online tuition; every plan is in the finder at the confirmation tier',async()=>{
+test('SNHU online tuition estimates cover reviewed business and the four remaining confirmation plans',async()=>{
   const rates=await json('dist/data/plan-estimate-rates.json'),index=(await json('dist/data/plan-library-index.json')).plans;
   for(const slug of SLUGS){
     const id=`curriculum-snhu-${slug}`,entry=rates.entries.find(e=>e.modelIds.includes(id));
     assert.equal(entry.tuition.rate,354);assert.equal(entry.creditSystem,'semester');
     const plan=index[`snhu-${slug}`];assert.ok(plan,slug);
-    assert.equal(plan.tier,'confirmation');assert.equal(plan.published,false);assert.equal(plan.buildable,true);
+    if(slug==='bs-business-administration'){
+      assert.equal(plan.tier,'reviewed');assert.equal(plan.published,true);assert.equal(plan.openItems,0);
+      assert.deepEqual(plan.start,{outside:90,university:30,total:120});
+    }else{
+      assert.equal(plan.tier,'confirmation');assert.equal(plan.published,false);assert.equal(plan.buildable,true);
+    }
     assert.equal(plan.start.total,120);assert.ok(plan.start.university>=30);
     assert.equal(plan.fit.tuitionLabel,'$354 per credit');
   }

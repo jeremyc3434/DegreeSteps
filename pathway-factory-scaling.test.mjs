@@ -11,6 +11,7 @@ import {clone,list,loadKit,kitsRoot,root,inScope,rowStatus,matchRequirement,requ
 import {compileProgram,compileSlot,rowsFor} from './scripts/pathway-factory/compile.mjs';
 import {verifyKit} from './scripts/pathway-factory/verify.mjs';
 import {compileScopedResearchNotices} from './scripts/pathway-quality.mjs';
+import {reviewedSourceDate} from './scripts/reviewed-source-date.mjs';
 const require=createRequire(import.meta.url),Planner=require('./dist/planner.js'),Catalog=require('./dist/program-catalog.js');
 const asOf='2026-11-25';
 const codeOf=option=>courseCodeKey(option.code);
@@ -134,7 +135,7 @@ test('maximum matching preserves a distinct named fallback across overlapping br
 const registrySource=await readFile(join(root,'scripts/build-curriculum-registry.mjs'),'utf8');
 const registryCompileSource=registrySource.slice(registrySource.indexOf('function sourceMap('),registrySource.indexOf('async function output('));
 function registryCompile(raw,school){
-  const dependencies={assert,clone,list,key:value=>String(value||'').toLowerCase().replace(/[^a-z0-9]/g,''),slug:value=>String(value||'').toLowerCase().replace(/[^a-z0-9_-]+/g,'-').replace(/^-|-$/g,''),positive:value=>Number.isFinite(value)&&value>0,Planner,Catalog,reviewedInstitutionFallback,universityFallbackAllowed,compileScopedResearchNotices,routes:new Map(list(raw.routeIds).map(id=>[id,{id,school:school.name,level:raw.level,modalities:list(raw.modalities).length?raw.modalities:['online']}])),sharedAwardBundle:{checkedOn:asOf},sharedAwardReports:[],composeSharedAwards:models=>({models,report:{addedOptions:0,updatedOptions:0}})};
+  const dependencies={assert,clone,list,reviewedSourceDate,reviewCutoff:new Date().toISOString().slice(0,10),key:value=>String(value||'').toLowerCase().replace(/[^a-z0-9]/g,''),slug:value=>String(value||'').toLowerCase().replace(/[^a-z0-9_-]+/g,'-').replace(/^-|-$/g,''),positive:value=>Number.isFinite(value)&&value>0,Planner,Catalog,reviewedInstitutionFallback,universityFallbackAllowed,compileScopedResearchNotices,routes:new Map(list(raw.routeIds).map(id=>[id,{id,school:school.name,level:raw.level,modalities:list(raw.modalities).length?raw.modalities:['online']}])),sharedAwardBundle:{checkedOn:asOf},sharedAwardReports:[],composeSharedAwards:models=>({models,report:{addedOptions:0,updatedOptions:0}})};
   return new Function(...Object.keys(dependencies),registryCompileSource+'\nreturn compile;')(...Object.values(dependencies))(raw,{compiledBy:'pathway-factory',checkedOn:asOf,sources:school.sources});
 }
 
