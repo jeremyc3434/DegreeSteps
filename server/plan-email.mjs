@@ -10,6 +10,8 @@ const PlanEmail=(()=>{
   const DAY=86400000,RETENTION_DAYS=365,IP_DAILY_LIMIT=5,EMAIL_DAILY_LIMIT=3,MAX_BODY=220000,MAX_SNAPSHOT=200000,MAX_LIST=5000,MAX_COURSES=2000;
   const CONSENT_VERSION='plan-email-v1';
   const CONSENT_TEXT='DegreeSteps will email this plan and a private link to reopen it. Privacy Policy: https://degreesteps.com/privacy/';
+  const GUIDE_CONSENT_VERSION='plan-email-guide-v1';
+  const GUIDE_CONSENT_TEXT='We’ll email a private link to reopen this guide. Privacy Policy: https://degreesteps.com/privacy/#plan-email';
   const WORKSPACE_CONSENT_VERSION='plan-email-workspace-v2';
   const WORKSPACE_CONSENT_TEXT='Anyone with the link can open this copy, including your courses and private notes. Check your email address before sending. Privacy Policy: https://degreesteps.com/privacy/#plan-email';
   const UPDATES_TEXT='Send me occasional updates when transfer rules or prices change.';
@@ -95,14 +97,15 @@ const PlanEmail=(()=>{
 
   // ---------- Email ----------
   function wrapHTML(title,inner){return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title></head><body style="margin:0;background:#f6f7fb"><div style="max-width:560px;margin:0 auto;padding:24px 16px;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.5;color:#1d2433;background:#ffffff">'+inner+'</div></body></html>';}
-  function message({origin,title,courses,reopenUrl,unsubscribeUrl,updates,postal}){
-    const signup=origin+'/account.html?mode=signup&returnTo=%2Fplan.html',subject='Your DegreeSteps plan: '+title.slice(0,150);
+  function message({origin,title,courses,reopenUrl,unsubscribeUrl,updates,postal,guide=false}){
+    const item=guide?'guide':'plan';
+    const signup=origin+'/account.html?mode=signup&returnTo=%2Fplan.html',subject='Your DegreeSteps '+item+': '+title.slice(0,150);
     const summary=courses?courses+' course'+(courses===1?'':'s')+' in your plan.':'';
-    const why='You asked DegreeSteps to email you this plan.'+(updates?' You also asked for occasional updates when transfer rules or prices change.':'');
-    const text=['Your plan: '+title,summary,'','Reopen your plan: '+reopenUrl,'','Save it to a free account to keep it on every device: '+signup,'','—',why,'Unsubscribe from plan updates: '+unsubscribeUrl,postal?'DegreeSteps · '+postal:'DegreeSteps'].filter((line,i)=>line!==''||i>0).join('\n');
+    const why='You asked DegreeSteps to email you this '+item+'.'+(updates?' You also asked for occasional updates when transfer rules or prices change.':'');
+    const text=['Your '+item+': '+title,summary,'','Reopen your '+item+': '+reopenUrl,'',guide?'':'Save it to a free account to keep it on every device: '+signup,'','—',why,'Unsubscribe from plan updates: '+unsubscribeUrl,postal?'DegreeSteps · '+postal:'DegreeSteps'].filter((line,i)=>line!==''||i>0).join('\n');
     const html=wrapHTML(subject,'<p style="margin:0 0 4px;font-size:14px;color:#5a6275">DegreeSteps</p><h1 style="margin:0 0 12px;font-size:22px;line-height:1.3">'+esc(title)+'</h1>'+(summary?'<p style="margin:0 0 20px">'+esc(summary)+'</p>':'')+
-      '<p style="margin:0 0 20px"><a href="'+esc(reopenUrl)+'" style="display:inline-block;background:#C84A00;color:#ffffff;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:10px">Open my plan</a></p>'+
-      '<p style="margin:0 0 24px"><a href="'+esc(signup)+'" style="color:#1d4ed8">Save it to a free account</a> to keep it on every device.</p>'+
+      '<p style="margin:0 0 20px"><a href="'+esc(reopenUrl)+'" style="display:inline-block;background:#C84A00;color:#ffffff;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:10px">Open my '+item+'</a></p>'+
+      (guide?'':'<p style="margin:0 0 24px"><a href="'+esc(signup)+'" style="color:#1d4ed8">Save it to a free account</a> to keep it on every device.</p>')+
       '<p style="margin:0;font-size:13px;color:#5a6275">'+esc(why)+' <a href="'+esc(unsubscribeUrl)+'" style="color:#5a6275">Unsubscribe</a>.<br>'+esc(postal?'DegreeSteps · '+postal:'DegreeSteps')+'</p>');
     return{subject,text,html};
   }
@@ -115,7 +118,10 @@ const PlanEmail=(()=>{
     if(honeypot(body))return json({ok:true,sent:true,reopenUrl:null,fallback:false});
     const address=email(body.email);
     if(body.updates!==undefined&&typeof body.updates!=='boolean')fail(400,'Choose whether you want updates.','invalid_request');
-    const workspace=sourcePath==='/plan.html',consentVersion=workspace?WORKSPACE_CONSENT_VERSION:CONSENT_VERSION;
+    const workspace=sourcePath==='/plan.html',guide=contextFor(sourcePath)==='article';
+    // Preserve the original consent receipt for guides submitted by older clients.
+    const guideConsent=guide&&body.consentVersion===GUIDE_CONSENT_VERSION;
+    const consentVersion=workspace?WORKSPACE_CONSENT_VERSION:guideConsent?GUIDE_CONSENT_VERSION:CONSENT_VERSION;
     if(body.consentVersion!==consentVersion)fail(400,'Reload the page and try again.','consent_outdated');
     const store=await data(env);
     let planId='';if(body.planId!==undefined&&body.planId!==null&&body.planId!==''){if(typeof body.planId!=='string'||!PLAN.test(body.planId))fail(400,'Choose a DegreeSteps plan.','invalid_plan');planId=body.planId;}
@@ -123,7 +129,7 @@ const PlanEmail=(()=>{
     // Public plan page paths use a readable slug; the plan itself is named by its plan library id.
     const pagePlan=sourcePath.startsWith('/degree-plans/');
     if(pagePlan&&!planId)fail(400,'Choose a DegreeSteps plan.','invalid_plan');
-    if(/^\/(?:blog|guides)\//.test(sourcePath))planId='';
+    if(guide)planId='';
     // Titles come from DegreeSteps' own build data, never from the browser.
     let title=clean(planId?await store.planTitle(planId):'');
     if(planId&&!title){if(pagePlan)fail(400,'Choose a DegreeSteps plan.','invalid_plan');planId='';}
@@ -134,7 +140,7 @@ const PlanEmail=(()=>{
     await reserve(env,'email',await keyedHash(env,['plan-email','email',normalizeEmail(address),dayOf(now)]),EMAIL_DAILY_LIMIT,now);
     const id=crypto.randomUUID(),reopen=randomToken(),unsubscribe=randomToken(),updates=body.updates===true;
     const origin=new URL(request.url).origin,reopenUrl=origin+'/reopen-plan.html#'+reopen,unsubscribeUrl=origin+'/api/plan-email/unsubscribe?token='+unsubscribe;
-    const consentText=(workspace?WORKSPACE_CONSENT_TEXT:CONSENT_TEXT)+(updates?' '+UPDATES_TEXT:'');
+    const consentText=(workspace?WORKSPACE_CONSENT_TEXT:guideConsent?GUIDE_CONSENT_TEXT:CONSENT_TEXT)+(updates?' '+UPDATES_TEXT:'');
     const courses=workspace?body.snapshot.learning.length:0;
     // Store a usable link before contacting Resend. The existing schema has no
     // pending state, so an interrupted attempt is conservatively unconfirmed.
@@ -146,7 +152,7 @@ const PlanEmail=(()=>{
     if(configured){
       try{
         if(await reserveSend(env,now,settings.dailyCap)){
-          const mail=message({origin,title,courses,reopenUrl,unsubscribeUrl,updates,postal:settings.postalAddress});
+          const mail=message({origin,title,courses,reopenUrl,unsubscribeUrl,updates,guide,postal:settings.postalAddress});
           const result=await sendEmail(env,{to:address,...mail,headers:{'List-Unsubscribe':'<'+unsubscribeUrl+'>','List-Unsubscribe-Post':'List-Unsubscribe=One-Click'},idempotencyKey:'plan-email/'+id,tags:[{name:'kind',value:'plan_email'}]});
           if(result.ok){status='sent';error='';}
           else{
@@ -264,7 +270,7 @@ const PlanEmail=(()=>{
     await stmt(env.DB,'DELETE FROM plan_email_rate_limits WHERE day<?',dayOf(now-2*DAY)).run();
     return true;
   }
-  return{handle,prune,owned,internals:Object.freeze({CONSENT_VERSION,CONSENT_TEXT,WORKSPACE_CONSENT_VERSION,WORKSPACE_CONSENT_TEXT,UPDATES_TEXT,RETENTION_DAYS,IP_DAILY_LIMIT,EMAIL_DAILY_LIMIT,MAX_SNAPSHOT,csv,message})};
+  return{handle,prune,owned,internals:Object.freeze({CONSENT_VERSION,CONSENT_TEXT,WORKSPACE_CONSENT_VERSION,WORKSPACE_CONSENT_TEXT,GUIDE_CONSENT_VERSION,GUIDE_CONSENT_TEXT,UPDATES_TEXT,RETENTION_DAYS,IP_DAILY_LIMIT,EMAIL_DAILY_LIMIT,MAX_SNAPSHOT,csv,message})};
 })();
 export async function handlePlanEmail(request,env={},context={}){return PlanEmail.handle(request,env,context);}
 export async function prunePlanEmail(env,now){return PlanEmail.prune(env,now);}

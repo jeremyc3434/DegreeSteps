@@ -245,3 +245,18 @@ test('retention deletes expired requests and old rate-limit rows',async t=>{
  assert.equal(await prunePlanEmail({}),false);
  assert.equal((await handlePlanEmail(post(base()),{})).status,503);
 });
+
+test('the guide email and receipt describe a guide without implying an account saves it',async t=>{
+ const f=fixture(t),consentVersion=planEmailInternals.GUIDE_CONSENT_VERSION;
+ const result=await call(f,post(base({sourcePath:'/blog/synthetic-guide/',planId:undefined,consentVersion})));
+ assert.equal(result.status,200);
+ const data=await result.json(),mail=f.sent[0].body;
+ assert.match(mail.subject,/DegreeSteps guide: Synthetic guide title/);
+ assert.match(mail.html,/Open my guide/);
+ assert.match(mail.text,/Reopen your guide/);
+ assert(mail.text.includes(data.reopenUrl));
+ assert.doesNotMatch(mail.html+mail.text,/Save it to a free account|account\.html|this plan/);
+ assert.equal(f.rows()[0].consent_text,planEmailInternals.GUIDE_CONSENT_TEXT);
+ assert.equal(f.rows()[0].updates_opt_in,0);
+ assert.equal((await call(f,post(base({consentVersion})))).status,400);
+});

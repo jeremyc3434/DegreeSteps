@@ -3,7 +3,7 @@
 .ds-plan-email-toggle{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border:1px solid var(--tok-control-border,#8a93a6);border-radius:8px;background:transparent;color:inherit;font:inherit;font-size:14px;font-weight:600;line-height:1.4;cursor:pointer}
 .ds-plan-email-toggle:hover{border-color:currentColor}
 .ds-plan-email-toggle:focus-visible,.ds-plan-email input:focus-visible,.ds-plan-email-send:focus-visible,.ds-plan-email-copy:focus-visible,.ds-plan-email-banner :focus-visible{outline:3px solid var(--tok-focus-ring,#2563eb);outline-offset:2px}
-.ds-plan-email-form{margin-top:12px;display:grid;gap:10px;text-align:left}
+.ds-plan-email-form{margin-top:12px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;text-align:left}
 .ds-plan-email-form[hidden],.ds-plan-email [hidden]{display:none}
 .ds-plan-email-label,.ds-plan-email-link label{font-size:14px;font-weight:600}
 .ds-plan-email-row{display:flex;gap:8px;flex-wrap:wrap}
@@ -13,9 +13,14 @@
 .ds-plan-email-send:disabled{opacity:.7;cursor:progress}
 .ds-plan-email-check{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45;cursor:pointer}
 .ds-plan-email-check input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--tok-navy,#1d2433)}
-.ds-plan-email-note{margin:0;font-size:13px;line-height:1.5}
+.ds-plan-email-form .ds-plan-email-check{box-sizing:border-box;padding:12px;border:1px solid #d9e1ec;border-radius:8px;background:#f4f7fb;color:#192840;font-size:15px;font-weight:600;overflow-wrap:anywhere}
+.ds-plan-email-form .ds-plan-email-check:has(input:checked){border-color:#5875a1;background:#edf4ff}
+.ds-plan-email-optional,.ds-plan-email-example{color:#45546a;font-size:14px;font-weight:400}
+.ds-plan-email-example{display:block;margin-top:4px}
+.ds-plan-email-note{margin:0;font-size:14px;line-height:1.5}
 .plan-save-email .ds-plan-email-note,.plan-save-email .ds-plan-email-note a{color:var(--tok-ink,#1d2433)}
 .ds-plan-email-note a{color:inherit;text-decoration:underline}
+.plan-save-dialog .ds-plan-email-note a{display:inline;padding:0}
 .ds-plan-email-hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
 .ds-plan-email-status:empty{display:none}
 .ds-plan-email-status{font-size:14px;line-height:1.5;display:grid;gap:10px}

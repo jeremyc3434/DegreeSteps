@@ -10,7 +10,7 @@
     students:{label:'Students & support',title:'Help students keep moving.',description:'Find accounts, respond to support requests, and follow up on consented enquiries.',tabs:[['directory','Students'],['support','Support'],['leads','Follow-up']]},
     degrees:{label:'Degrees & courses',title:'Make more degree paths dependable.',description:'Review academic coverage, course evidence, new research, and verified college access.',tabs:[['coverage','Academic coverage'],['research','Degree research'],['starting-plans','Starting plans'],['colleges','College access']]},
     community:{label:'Community',title:'Build a community students can trust.',description:'Review reported content and transfer outcomes, and maintain useful starter guides.',tabs:[['moderation','Moderation'],['starters','Starter guides']]},
-    marketing:{label:'Marketing & content',title:'Help the right students find DegreeSteps.',description:'Publish useful resources, prepare campaign drafts, and track real search and site activity.',tabs:[['articles','Articles'],['faqs','FAQs'],['campaigns','Campaign drafts'],['seo','Search Console'],['activity','Site activity']]},
+    marketing:{label:'Marketing & content',title:'Help the right students find DegreeSteps.',description:'Publish useful resources, prepare campaign drafts, and track real search and site activity.',tabs:[['articles','Articles'],['email','Email signups'],['faqs','FAQs'],['campaigns','Campaign drafts'],['seo','Search Console'],['activity','Site activity']]},
     partners:{label:'Partners & revenue',title:'Keep relationships and revenue clear.',description:'Manage partner conversations, reviewed student offers, and a manual financial ledger.',tabs:[['partners','Partners'],['offers','Student offers'],['finance','Finance']]},
     operations:{label:'AI & operations',title:'Know what is connected and running.',description:'Manage research connections and inspect operational checks without guessing at activity.',tabs:[['status','System status'],['learning','Course help'],['ai','AI connection'],['audit','Activity log']]},
     settings:{label:'Settings & security',title:'One owner. Clear access.',description:'Manage secure connections and review the owner boundary and account protections.',tabs:[['connections','Connections'],['security','Security']]}
@@ -56,6 +56,8 @@
     section=sections[nextSection]?nextSection:'home';const s=sections[section];tab=s.tabs.some(t=>t[0]===nextTab)?nextTab:s.tabs[0][0];
     const fromMobileMenu=document.body.classList.contains('owner-menu-open');if(write)history.replaceState(null,'','#'+section+'/'+tab);navigation();menu(false);clearNotices();
     $('owner-breadcrumb').textContent=s.label;$('owner-heading').innerHTML='<header class="owner-section-heading"><div><h1>'+esc(s.title)+'</h1><p>'+esc(s.description)+'</p></div></header>';
+    if(section==='home'&&tab==='today')$('owner-heading').firstElementChild.insertAdjacentHTML('beforeend','<button type="button" class="owner-button owner-secondary" data-go="marketing/email">View email signups</button>');
+    if(section==='marketing'&&tab==='email')$('owner-heading').innerHTML='<header class="owner-section-heading"><div><h1>Email signups</h1><p>Track plan and guide requests, optional updates and new accounts.</p></div></header>';
     $('owner-tabs').hidden=s.tabs.length<2;$('owner-tabs').innerHTML=s.tabs.map(([id,label])=>'<button type="button" data-tab="'+id+'"'+(tab===id?' aria-current="page"':'')+'>'+label+'</button>').join('');loadView();if(fromMobileMenu)$('owner-main').focus({preventScroll:true});
   }
   function routeFromHash() {const [s,t]=location.hash.replace(/^#/,'').split('/');selectRoute(s||'home',t,false);}
@@ -76,6 +78,7 @@
       if(section==='community'&&tab==='moderation')return await moderation(stamp);
       if(section==='community'&&tab==='starters')return await content('starters',stamp);
       if(section==='marketing'&&['articles','faqs','campaigns'].includes(tab))return await content(tab,stamp);
+      if(section==='marketing'&&tab==='email')return await emailSignups(stamp);
       if(section==='marketing'&&tab==='seo')return await searchConsole(stamp);
       if(section==='marketing'&&tab==='activity')return frame('activity');
       if(section==='partners'&&['partners','finance'].includes(tab))return await resource(tab,stamp);
@@ -92,6 +95,79 @@
     const data=await api('/api/owner/overview');if(stamp!==generation)return;
     const metrics=list(data.metrics),attention=list(data.attention),sources=list(data.sources);
     $('owner-view').innerHTML='<div class="owner-cards">'+metrics.map(m=>'<article class="owner-metric"><span class="owner-metric-label">'+esc(m.label)+'</span><strong>'+esc(m.availability==='available'&&typeof m.value==='number'&&Number.isFinite(m.value)?m.value.toLocaleString():'Not available')+'</strong><small>'+esc(m.source||'Source not connected')+'</small><small>'+esc(m.description||'')+'</small></article>').join('')+'</div><div class="owner-split"><section class="owner-panel"><div class="owner-panel-head"><div><h2>Today’s queue</h2><p>The next decisions from your connected operating data.</p></div>'+button('new-task','Add task',true)+'</div><div class="owner-queue">'+(attention.length?attention.map(item=>{const [s,t]=attentionTarget(item.id||'');return'<article class="owner-queue-item"><div><h3>'+esc(item.title)+'</h3><p>'+esc(typeof item.count==='number'?item.count+' waiting':'Needs a review')+'</p></div><button type="button" class="owner-button owner-secondary" data-go="'+s+'/'+t+'">Review</button></article>';}).join(''):'<div class="owner-empty"><h3>No attention items were returned.</h3><p>Open Tasks to plan your next work, or refresh your connected data.</p></div>')+'</div></section><aside class="owner-panel"><h2>Connected sources</h2><p class="owner-subtle">Counts identify their source. Missing services stay unknown.</p>'+sources.map(s=>'<div class="owner-activity"><p><strong>'+esc(s.label)+'</strong> '+tag(s.status)+'</p><small>'+esc(s.description||'')+'</small></div>').join('')+'<div class="owner-actions"><button type="button" class="owner-button owner-secondary" data-go="settings/connections">Manage connections</button></div><p class="owner-subtle">Updated '+esc(date(data.generatedAt))+'</p></aside></div>';
+  }
+  const emailWindows=[7,30,90,365];
+  let emailDays=30;
+  async function emailSignups(stamp) {
+    const data=await api('/api/owner/email?days='+emailDays);
+    if(stamp!==generation)return;
+    const {audience,directory,period,accounts,days}=data;
+    if(days!==emailDays||!audience||!directory||!period)throw Error('Email totals are unavailable. Refresh to try again.');
+    const linked=directory.status==='available';
+    const num=value=>Number.isSafeInteger(value)&&value>=0?value.toLocaleString():'Unavailable';
+    const utc=value=>new Date(value).toLocaleDateString(undefined,{timeZone:'UTC',month:'short',day:'numeric',year:'numeric'});
+    const metric=(title,value,note)=>`<article class="owner-metric"><span class="owner-metric-label">${title}</span><strong>${num(value)}</strong><small>${note}</small></article>`;
+    const row=(title,value)=>`<div><dt>${title}</dt><dd>${num(value)}</dd></div>`;
+    const status={
+      'not-connected':'Connect the account directory to count registered addresses and measure later signups.',
+      'needs-sync':'Sync the directory to compare email requests with account signups.',
+      'unavailable':'The account directory is unavailable. Check the connection and refresh.'
+    };
+    const showAccounts=linked&&accounts;
+    const eligible=showAccounts&&!directory.newerRequests?accounts.joinedAfter+accounts.unmatched:0;
+    const advice=!period.requests
+      ? (days<365?'No requests in this period. Try a longer date range or check the request form on a degree page.':'No requests in this period. Check the request form on a degree page.')
+      : period.saved
+        ? 'Check the email setup. Some requests only produced a link or have no confirmed send.'
+        : period.unique<10?'A few requests can shift the results. Give this group time to grow before comparing sources.'
+        : 'Review the plan request on each page. Explain what updates include and keep the choice optional.';
+    $('owner-view').innerHTML=`<div class="owner-email">
+      <h2>Audience on file</h2>
+      ${data.ownerExcluded?'<p class="owner-subtle">Excludes your signed-in address. Only students who chose updates can receive them.</p>':'<p class="owner-notice owner-warning">Your own address may be included in these counts.</p>'}
+      <div class="owner-cards">
+        ${metric('Unique across forms and accounts',linked?audience.unique:null,linked?num(audience.overlap)+' shared by forms and accounts, counted once.':'Requires a complete account sync.')}
+        ${metric('Unique form addresses',audience.formAddresses,'Plan and guide links, alerts, reviews and school inquiries.')}
+        ${metric('Active update subscribers',audience.subscribers,num(audience.planAddresses)+' distinct addresses requested a plan or guide.')}
+        ${metric('Registered addresses',linked?audience.registered:null,linked?'Directory synced '+esc(date(directory.syncedAt))+'.':'Account totals unavailable.')}
+      </div>
+      <section class="owner-panel">
+        <div class="owner-panel-head">
+          <div><h2>Plan and guide requests</h2><p>${utc(data.startAt)} – ${utc(data.generatedAt)} UTC</p></div>
+          <label class="owner-field"><select id="owner-email-days" aria-label="Request period">
+            ${emailWindows.map(n=>`<option value="${n}"${days===n?' selected':''}>Last ${n} days</option>`).join('')}
+          </select></label>
+        </div>
+        <div class="owner-email-columns">
+          <div><h3>People and permissions</h3>
+            <dl>${row('Distinct addresses',period.unique)}${row('Chose updates on these requests',period.activeFromRequests)}${row('Currently opted in',period.subscribers)}${row('Addresses requesting unsubscribe',period.unsubscribed)}</dl>
+            <p class="owner-subtle">Opt-ins count active choices only. Current subscribers may have signed up earlier. Unsubscribe requests can come from older links or people who never subscribed.</p>
+          </div>
+          <div><h3>Requests including repeats</h3>
+            <dl>${row('Total requests',period.requests)}${row('Accepted by email provider',period.sent)}${row('Link only or send unconfirmed',period.saved)}</dl>
+            <p class="owner-subtle">Provider acceptance does not confirm inbox delivery.</p>
+          </div>
+        </div>
+        <p class="owner-email-tip"><strong>Next step</strong> ${advice}</p>
+        ${period.requests?`<h3>Where requests started</h3>
+          <div class="owner-email-sources">${list(data.sources).map(source=>`
+            <section><h4>${esc(source.label)}</h4><dl>
+              ${row('Addresses',source.unique)}${row('Chose updates here',source.activeFromRequests)}${row('Requests',source.requests)}${row('Accepted',source.sent)}${row('Link only or unconfirmed',source.saved)}
+            </dl></section>`).join('')}</div>
+          <p class="owner-subtle">An address can appear under more than one source. Each source counts active opt-ins from its own forms in this period.</p>`:''}
+      </section>
+      <section class="owner-panel">
+        <h2>Accounts after a request</h2>
+        ${showAccounts?`
+          ${directory.newerRequests?'<p class="owner-email-tip">Some requests are newer than the directory. Sync it again before comparing signups.</p>':''}
+          ${eligible?`<p><strong>${num(accounts.joinedAfter)} of ${num(eligible)}</strong> addresses without a prior account registered later.</p>`:''}
+          <dl class="owner-email-accounts">${row('Already had an account',accounts.existing)}${row('Registered later',accounts.joinedAfter)}${row('No match at last sync',accounts.unmatched)}${accounts.unknownDate?row('Unknown signup date',accounts.unknownDate):''}</dl>
+          <p class="owner-subtle">Compared the first request per address in these ${days} days with the directory synced ${esc(date(directory.syncedAt))}. Later signups can have other causes.</p>
+        `:`<p class="owner-subtle">${esc(status[directory.status]||'Account matching is unavailable.')}</p>`}
+        ${directory.status==='not-connected'||directory.status==='unavailable'
+          ?'<button type="button" class="owner-button owner-secondary" data-go="settings/connections">Check connections</button>'
+          :'<button type="button" class="owner-button owner-secondary" data-go="students/directory">Open account directory</button>'}
+      </section>
+    </div>`;
   }
   async function learningUsageView(stamp) {
     const data=await api('/api/learning/billing/owner-summary');if(stamp!==generation)return;
@@ -191,6 +267,15 @@
   function formMessage(form,message) {let node=form?.querySelector('.owner-form-error');if(node)node.textContent=message;else notice(message,true);}
   async function perform(action) {if(busy)return;busy=true;try{await action();}catch(error){if($('owner-dialog').open)formMessage($('owner-dialog-body'),error.message);else notice(error.message,true);}finally{busy=false;}}
   document.addEventListener('input',event=>{if(event.target.closest('#owner-dialog form')||event.target.closest('#owner-seo-settings-form'))dirty=true;});
+  document.addEventListener('change',async event=>{
+    if(event.target.id!=='owner-email-days'||section!=='marketing'||tab!=='email')return;
+    const days=Number(event.target.value);
+    if(!emailWindows.includes(days))return;
+    emailDays=days;
+    const stamp=generation+1;
+    await loadView();
+    if(stamp===generation)$('owner-email-days')?.focus({preventScroll:true});
+  });
   document.addEventListener('change',event=>{if(event.target.id==='owner-lead-source'){const source=resourceOptions.sources?.[Number(event.target.value)],form=$('owner-record-form');if(source&&form){form.elements.sourceKind.value=source.sourceKind;form.elements.sourceId.value=source.sourceId;dirty=true;}}});
   document.addEventListener('click',event=>{
     const b=event.target.closest('button');if(!b)return;

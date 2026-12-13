@@ -65,15 +65,23 @@ async function run(browser, width) {
     const planId = await form.getAttribute('data-plan-id');
     assert(planId);
     await form.getByRole('button',{name:'Email me this plan'}).click();
-    assert.equal(await form.getByRole('checkbox').isChecked(), false);
+    const updates = form.getByRole('checkbox',{name:/Send me occasional updates.*optional/});
+    assert.equal(await updates.isChecked(), false);
+    const hint = form.locator('.ds-plan-email-example');
+    assert.equal(await updates.getAttribute('aria-describedby'), await hint.getAttribute('id'));
+    assert.match(await hint.innerText(), /transfer option.*Unsubscribe anytime/);
+    await fits(page);
     await form.getByLabel('Your email').fill('student@example.invalid');
-    await form.getByRole('button',{name:'Send',exact:true}).click();
+    await form.getByRole('button',{name:'Send plan link',exact:true}).click();
     await form.locator('[data-plan-email-copy]').click();
     assert.equal(await page.evaluate(() => window.copiedLink), publicLink);
     assert.equal(submissions.length, 1);
     assert.equal(submissions[0].sourcePath, degree);
     assert.equal(submissions[0].planId, planId);
     assert.equal(submissions[0].updates, false);
+    assert.equal(submissions[0].consentVersion,'plan-email-v1');
+    assert.doesNotMatch(await form.locator('.ds-plan-email-status').innerText(), /requested occasional updates/);
+    assert(await form.locator('.ds-plan-email-send').isHidden());
     assert(!Object.hasOwn(submissions[0], 'snapshot'), 'Public pages never attach a local draft');
     await fits(page);
 
@@ -149,6 +157,8 @@ async function run(browser, width) {
     await page.evaluate(() => window.DegreePlanSave.open());
     const workspace=page.locator('#degree-plan-save-dialog [data-plan-email-form]');
     await workspace.locator('input[type=email]').fill('student@example.invalid');
+    assert.equal(await workspace.getByRole('checkbox').isChecked(),false);
+    await fits(page);
     const reviewed=await read(page);
     await page.evaluate(key => {
       const changed=JSON.parse(localStorage.getItem(key));
@@ -159,8 +169,13 @@ async function run(browser, width) {
     await workspace.getByText(/Your plan changed/).waitFor();
     assert.equal(submissions.length,1,'A different draft cannot be emailed with stale consent');
     await page.evaluate(({key,reviewed})=>localStorage.setItem(key,JSON.stringify(reviewed)),{key,reviewed});
+    await workspace.locator('.ds-plan-email-example').click();
+    assert.equal(await workspace.getByRole('checkbox').isChecked(),true);
     await workspace.locator('button[type=submit]').click();
     await workspace.locator('[data-plan-email-copy]').waitFor();
+    assert.equal(submissions[1].updates,true);
+    assert.match(await workspace.locator('.ds-plan-email-status').innerText(),/requested occasional updates/);
+    await fits(page);
     assert.equal(submissions.length,2);
     assert.deepEqual(submissions[1].snapshot,reviewed);
     assert.equal(submissions[1].consentVersion,'plan-email-workspace-v2');

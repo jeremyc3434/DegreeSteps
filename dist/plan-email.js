@@ -16,21 +16,25 @@
     const url=new URL(root.location.href),token=url.searchParams.get('reopen');
     if(url.pathname==='/plan.html'&&token){root.location.replace('/reopen-plan.html#'+encodeURIComponent(token));return;}
   }catch{}
+  const isGuide=source=>/^\/(?:blog|guides)\//.test(source);
   let count=0;
   /** The form markup. Server-rendered pages use the same structure from scripts/plan-email-markup.mjs. */
   function markup({source,planId='',label='Email me this plan',open=false}){
     const id='plan-email-'+(++count)+'-'+Math.random().toString(36).slice(2,7);
     return '<div class="ds-plan-email" data-plan-email data-source="'+esc(source)+'" data-plan-id="'+esc(planId)+'">'+
       (open?'':'<button type="button" class="ds-plan-email-toggle" data-plan-email-toggle aria-expanded="false" aria-controls="'+id+'">'+esc(label)+'</button>')+
-      form(id,open,source==='/plan.html')+'</div>';
+      form(id,open,source==='/plan.html',isGuide(source))+'</div>';
   }
-  function form(id,open,workspace){
+  function form(id,open,workspace,guide){
     return '<form class="ds-plan-email-form" id="'+id+'" data-plan-email-form novalidate'+(open?'':' hidden')+'><label class="ds-plan-email-label" for="'+id+'-email">Your email</label>'+
-      '<div class="ds-plan-email-row"><input id="'+id+'-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254" aria-describedby="'+id+'-note"><button type="submit" class="ds-plan-email-send">Send</button></div>'+
-      '<label class="ds-plan-email-check"><input type="checkbox" name="updates"><span>Send me occasional updates when transfer rules or prices change</span></label>'+
+      '<div class="ds-plan-email-row"><input id="'+id+'-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254" aria-describedby="'+id+'-note"></div>'+
+      '<p class="ds-plan-email-note" id="'+id+'-note">'+(workspace?'Anyone with the link can open this copy, including your courses and private notes. Check your email address before sending.':guide?'We’ll email a private link to reopen this guide.':'We’ll email this plan and a private link to reopen it.')+' <a href="/privacy/#plan-email">Privacy Policy</a></p>'+
+      '<label class="ds-plan-email-check"><input type="checkbox" name="updates" autocomplete="off" aria-labelledby="'+id+'-updates" aria-describedby="'+id+'-example">'+
+      '<span><span id="'+id+'-updates">Send me occasional updates when transfer rules or prices change. <span class="ds-plan-email-optional">(optional)</span></span>'+
+      '<span class="ds-plan-email-example" id="'+id+'-example">A new transfer option could let you take a class for less. Unsubscribe anytime.</span></span></label>'+
       '<div class="ds-plan-email-hp"><label for="'+id+'-website">Leave this field empty</label><input id="'+id+'-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>'+
-      '<p class="ds-plan-email-note" id="'+id+'-note">'+(workspace?'Anyone with the link can open this copy, including your courses and private notes. Check your email address before sending.':'We’ll email a private link to reopen this page.')+' <a href="/privacy/#plan-email">Privacy Policy</a></p>'+
-      '<div class="ds-plan-email-status" role="status" aria-live="polite"></div></form>';
+      '<button type="submit" class="ds-plan-email-send">Send '+(guide?'guide':'plan')+' link</button>'+
+      '<div class="ds-plan-email-status" role="status" tabindex="-1" aria-live="polite"></div></form>';
   }
   function readDraft(){try{const value=JSON.parse(root.localStorage.getItem(root.DegreeAccount?.DRAFT_KEY||DRAFT_KEY)||'null');return value&&typeof value==='object'?value:null;}catch{return null;}}
   function show(status,html,kind){status.className='ds-plan-email-status'+(kind?' is-'+kind:'');status.innerHTML=html;}
@@ -40,7 +44,7 @@
     const address=String(input.value||'').trim();
     if(!address||!input.checkValidity()){input.setAttribute('aria-invalid','true');show(status,'Enter an email address like name@example.com.','error');input.focus();return;}
     input.removeAttribute('aria-invalid');
-    const source=box?.dataset.source||'',payload={email:address,sourcePath:source,updates:formNode.elements.updates.checked,consentVersion:CONSENT_VERSION,website:formNode.elements.website.value};
+    const source=box?.dataset.source||'',payload={email:address,sourcePath:source,updates:formNode.elements.updates.checked,consentVersion:isGuide(source)?'plan-email-guide-v1':CONSENT_VERSION,website:formNode.elements.website.value};
     if(box?.dataset.planId)payload.planId=box.dataset.planId;
     if(source==='/plan.html'){
       const draft=readDraft();
@@ -51,17 +55,19 @@
       payload.snapshot=draft;
       if(typeof draft.selectedPathwayId==='string'&&/^[a-z0-9][a-z0-9-]{0,127}$/.test(draft.selectedPathwayId))payload.planId=draft.selectedPathwayId;
     }
-    button.disabled=true;button.textContent='Sending…';show(status,'','');
+    const sendLabel=button.textContent;
+    input.disabled=formNode.elements.updates.disabled=button.disabled=true;button.textContent='Sending…';show(status,'','');
     try{
       const response=await root.fetch('/api/plan-email',{method:'POST',credentials:'same-origin',redirect:'error',cache:'no-store',headers:{'Content-Type':'application/json','X-Plan-Email-Request':'1'},body:JSON.stringify(payload)});
       const data=await response.json().catch(()=>({}));
-      if(!response.ok||!data.ok){show(status,esc(data.error||'Email is temporarily unavailable. Your plan has not changed.'),'error');return;}
-      const link=data.reopenUrl?'<div class="ds-plan-email-link"><label for="'+formNode.id+'-link">Your plan link</label><div class="ds-plan-email-row"><input id="'+formNode.id+'-link" type="text" readonly value="'+esc(data.reopenUrl)+'"><button type="button" class="ds-plan-email-copy" data-plan-email-copy>Copy link</button></div></div>':'';
-      formNode.querySelectorAll('.ds-plan-email-label,.ds-plan-email-row,.ds-plan-email-check,.ds-plan-email-note').forEach(node=>{node.hidden=true;});
-      show(status,(data.sent?'<strong>Sent.</strong> Check your inbox for the link.':'<strong>Copy your private link.</strong> We couldn’t confirm email delivery. Keep this link to reopen your copy for 365 days.')+link,'success');
+      if(!response.ok||!data.ok){show(status,esc(data.error||'Email is temporarily unavailable. Please try again.'),'error');return;}
+      const link=data.reopenUrl?'<div class="ds-plan-email-link"><label for="'+formNode.id+'-link">Your '+(isGuide(source)?'guide':'plan')+' link</label><div class="ds-plan-email-row"><input id="'+formNode.id+'-link" type="text" readonly value="'+esc(data.reopenUrl)+'"><button type="button" class="ds-plan-email-copy" data-plan-email-copy>Copy link</button></div></div>':'';
+      const updates=payload.updates&&data.reopenUrl?'<span>You also requested occasional updates.</span>':'';
+      formNode.querySelectorAll('.ds-plan-email-label,.ds-plan-email-row,.ds-plan-email-check,.ds-plan-email-note,.ds-plan-email-send').forEach(node=>{node.hidden=true;});
+      show(status,(data.sent?'<strong>Sent.</strong> Check your inbox for the link.':'<strong>Copy your private link.</strong> We couldn’t confirm email delivery. Keep this link to reopen your copy for 365 days.')+updates+link,'success');
       (status.querySelector('input')||status).focus?.();
-    }catch{show(status,'Email is temporarily unavailable. Your plan has not changed.','error');}
-    finally{button.disabled=false;button.textContent='Send';}
+    }catch{show(status,'Email is temporarily unavailable. Please try again.','error');}
+    finally{input.disabled=formNode.elements.updates.disabled=button.disabled=false;button.textContent=sendLabel;}
   }
   doc.addEventListener('click',event=>{
     const toggle=event.target?.closest?.('[data-plan-email-toggle]');
