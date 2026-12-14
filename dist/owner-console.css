@@ -21,3 +21,20 @@
 @media(max-width:480px){.owner-page .owner-cards{grid-template-columns:minmax(0,1fr)}.owner-page .owner-metric{width:100%}}
 
 .owner-definition-list{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 18px;margin:18px 0;font-size:16px;line-height:1.5}.owner-definition-list dt{color:var(--oc-muted,#506078)}.owner-definition-list dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;color:var(--oc-ink,#192840);overflow-wrap:anywhere}@media(max-width:480px){.owner-definition-list{grid-template-columns:1fr;gap:5px}.owner-definition-list dd{text-align:left;margin-bottom:12px}}
+
+/* Owner-only signup report */
+.owner-email .owner-panel-head{flex-wrap:wrap;align-items:center}
+.owner-email .owner-field{margin:0;max-width:100%}
+.owner-email .owner-field select{min-width:140px;max-width:100%}
+.owner-email-columns,.owner-email-sources{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:18px}
+.owner-email-sources{grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));margin:0 0 14px}
+.owner-email-sources section{background:var(--oc-canvas);border-radius:10px;padding:16px}
+.owner-email h4{font-size:17px;margin:0}
+.owner-email dl{margin:10px 0 14px}
+.owner-email dl div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0;border-bottom:1px solid var(--oc-border);font-size:15px}
+.owner-email dt{color:var(--oc-muted)}
+.owner-email dd{margin:0;font-weight:650;font-variant-numeric:tabular-nums}
+.owner-email .owner-metric strong{font-variant-numeric:tabular-nums;font-size:clamp(20px,2vw,28px)}
+.owner-email .owner-email-tip{background:var(--oc-soft);border-radius:8px;padding:14px 16px;margin:10px 0 20px;line-height:1.5}
+.owner-email-tip strong{margin-right:6px}
+.owner-email .owner-subtle{font-size:15px;line-height:1.5;color:var(--oc-muted)}

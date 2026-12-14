@@ -1,6 +1,7 @@
 /** Private business console. One pinned verified account; no community-role inheritance. */
 import {handleOwnerWork,handleStudentSupport} from './owner-work.mjs';
 import {handleOwnerContent} from './owner-content.mjs';
+import {readOwnerEmail} from './owner-email.mjs';
 import {handleOwnerSearch} from './owner-search.mjs';
 
 const PREFIX='/api/owner',SERVICE='supabase-admin',DIRECTORY='supabase-auth',UUID=/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i;
@@ -152,6 +153,10 @@ export async function handleOwnerConsole(request,env={}){
  try{const ctx=await ownerContext(request,env),path=url.pathname.slice(PREFIX.length);if(!['GET','POST','PUT','PATCH','DELETE'].includes(request.method))fail(405,'Method not allowed.');if(request.method!=='GET')protectWrite(request);
   if(path==='/session'&&request.method==='GET')return json({authorized:true,owner:{id:ctx.user.id,email:ctx.user.email},version:1});
   if(path==='/overview'&&request.method==='GET')return await overview(ctx);
+  if(path==='/email'){
+   if(request.method!=='GET')fail(405,'Method not allowed.');
+   return await readOwnerEmail(ctx,(await connection(ctx)).configured);
+  }
   if(path==='/students'||path.startsWith('/students/'))return await students(request,ctx,path);
   if(path==='/connections'||path.startsWith('/connections/'))return await connectionRoutes(request,ctx,path);
   if(path==='/activity'&&request.method==='GET')return await activity(ctx);

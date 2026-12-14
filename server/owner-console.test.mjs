@@ -19,7 +19,7 @@ function fixture(t,overrides={}){
 const account=(n,extra={})=>({id:'00000000-0000-4000-8000-'+String(n).padStart(12,'0'),email:'student'+n+'@example.edu',email_confirmed_at:'2026-11-20T12:00:00Z',created_at:'2026-11-20T12:00:00Z',last_sign_in_at:'2026-11-24T12:00:00Z',...extra});
 
 test('subject-hash authorization is required before any business query, including unknown and bare owner routes',async t=>{
- const f=fixture(t);for(const path of ['', '/session','/overview','/students','/connections','/operations','/settings','/activity','/tasks','/content/articles','/search-console','/unknown']){
+ const f=fixture(t);for(const path of ['', '/session','/overview','/email','/students','/connections','/operations','/settings','/activity','/tasks','/content/articles','/search-console','/unknown']){
   assert.equal((await f.call(path,{user:null})).status,401,path);
   assert.equal((await f.call(path,{user:{id:other,email:'owner@example.edu',role:'owner',user_metadata:{role:'owner'}}})).status,403,path);
  }
@@ -76,4 +76,110 @@ test('runtime connection checks include existing encrypted Claude and leave bala
 });
 test('student support is separate from owner access and requires its own same-origin request header',async t=>{
  const f=fixture(t);const request=(headers)=>new Request(origin+'/api/support/tickets',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json',...headers},body:JSON.stringify({subject:'Import help',category:'course',body:'A synthetic support question.'})});const denied=await handleSupport(request({'X-Portal-Request':'1'}),{...f.env,PORTAL_USER:{id:other,email:'student@example.edu'}});assert.equal(denied.status,403);const response=await handleSupport(request({'X-Support-Request':'1'}),{...f.env,PORTAL_USER:{id:other,email:'student@example.edu'}});assert.equal(response.status,201,await response.clone().text());const data=await response.json();assert.equal(f.sqlite.prepare('SELECT user_id FROM support_tickets WHERE id=?').get(data.item.id).user_id,other);assert.equal(data.item.userId,undefined);assert.equal(f.sqlite.prepare('SELECT COUNT(*) AS n FROM business_owner').get().n,0);assert.equal((await f.call('/session',{user:{id:other}})).status,403);
+});
+
+const emailDay=86400000;
+function planRequest(f,email,{at=now-100,source='/plan.html',updates=0,withdrawn=null,expires=now+emailDay,status='sent',error=''}={}){
+ const id=crypto.randomUUID();
+ f.sqlite.prepare(`INSERT INTO plan_email_requests
+ (id,email,source_path,reopen_token_hash,unsubscribe_token_hash,consent_version,consent_text,
+  updates_opt_in,send_status,send_error,created_at,unsubscribed_at,expires_at)
+ VALUES(?,?,?,?,?,'v1','Private synthetic consent text',?,?,?,?,?,?)`)
+ .run(id,email,source,hash(id),hash('unsubscribe'+id),updates,status,error,at,withdrawn,expires);
+}
+
+test('email metrics are owner-only, read-only, bounded to UTC days and distinguish a disconnected directory from zero accounts',async t=>{
+ const f=fixture(t);
+ for(const query of ['?days=0','?days=1','?filter=email','?days=30&days=30','?days=','?days=7.0']){
+  assert.equal((await f.call('/email'+query)).status,400);
+ }
+ assert.equal((await f.call('/email',{method:'POST',body:{}})).status,405);
+ const response=await f.call('/email');
+ assert.equal(response.status,200,JSON.stringify(response.body));
+ assert.match(response.headers.get('Cache-Control'),/no-store/);
+ assert.equal(response.body.startAt,Date.parse('2026-10-27T00:00:00Z'));
+ assert.equal(response.body.days,30);
+ assert.equal(response.body.ownerExcluded,true);
+ assert.deepEqual(response.body.period,{requests:0,unique:0,subscribers:0,activeFromRequests:0,sent:0,saved:0,unsubscribed:0});
+ assert.deepEqual(response.body.audience,{formAddresses:0,planAddresses:0,subscribers:0,registered:null,overlap:null,unique:null});
+ assert.equal(response.body.directory.status,'not-connected');
+ assert.equal(response.body.accounts,null);
+ assert.equal((await f.call('/email',{user:{id:owner}})).body.ownerExcluded,false);
+ assert.equal(f.providerCalls.length,0);
+});
+
+test('email totals deduplicate across forms, preserve distinct source counts and honor expiry, consent and later withdrawals',async t=>{
+ const f=fixture(t),boundary=Date.parse('2026-11-19T00:00:00Z');
+ planRequest(f,'  OWNER@example.edu ',{updates:1});
+ planRequest(f,'expired@example.edu',{at:now-1000,updates:1,expires:now});
+ planRequest(f,'future@example.edu',{at:now+1,updates:1});
+ planRequest(f,'s1@example.edu',{at:boundary-1,updates:1});
+ planRequest(f,' S1@EXAMPLE.EDU ',{at:boundary,source:'/degree-plans/history/'});
+ planRequest(f,'s1@example.edu',{source:'/degree-plans/business/',status:'failed',error:'delivery_unconfirmed'});
+ planRequest(f,'s1@example.edu',{source:'/guides/credits/'});
+ planRequest(f,'s2@example.edu',{status:'not_configured',withdrawn:now});
+ planRequest(f,'s3@example.edu',{at:boundary-100,withdrawn:now-10});
+ for(const [i,email] of ['S2@example.edu','fourth@example.edu','OWNER@example.edu','old@example.edu'].entries()){
+  f.sqlite.prepare("INSERT INTO plan_review_requests(id,created_at,name,email,offer_price,offer_currency,offer_status,consent_version,consent_text) VALUES(?,?,'Name',?,20,'USD','waitlist','v1','Private synthetic consent text')").run(String(i),i===3?now-366*emailDay:now,email);
+ }
+ const r=await f.call('/email?days=7');
+ assert.equal(r.status,200);
+ assert.equal(r.body.startAt,boundary);
+ assert.deepEqual(r.body.period,{requests:4,unique:2,subscribers:1,activeFromRequests:0,sent:2,saved:2,unsubscribed:2});
+ assert.deepEqual(r.body.sources.map(({label,...s})=>s),[
+  {id:'degree-plan',requests:2,unique:1,subscribers:1,activeFromRequests:0,sent:1,saved:1},
+  {id:'workspace',requests:1,unique:1,subscribers:0,activeFromRequests:0,sent:0,saved:1},
+  {id:'article',requests:1,unique:1,subscribers:1,activeFromRequests:0,sent:1,saved:0}
+ ]);
+ assert.deepEqual(r.body.audience,{formAddresses:4,planAddresses:3,subscribers:1,registered:null,overlap:null,unique:null});
+ assert.doesNotMatch(JSON.stringify(r.body),/@|synthetic|business\/|history\/|token|consent_text/i);
+ planRequest(f,'S3@example.edu',{at:now-1,updates:1});
+ const again=(await f.call('/email?days=365')).body;
+ assert.equal(again.period.requests,7);
+ assert.equal(again.audience.subscribers,2);
+ assert.equal(again.period.activeFromRequests,2);
+ assert.equal(again.sources.find(source=>source.id==='workspace').activeFromRequests,2);
+ assert.equal(again.period.unsubscribed,2);
+});
+
+test('email audience waits for a complete sync, excludes test identities and compares account creation with first request',async t=>{
+ const f=fixture(t,{OWNER_SUPABASE_ADMIN_KEY:key});
+ for(const n of [1,2,3,4])planRequest(f,'STUDENT'+n+'@example.edu',{at:now-2*emailDay});
+ planRequest(f,'student2@example.edu',{at:now-1});
+ assert.equal((await f.call('/email')).body.directory.status,'needs-sync');
+ const users=[account(1),account(2,{created_at:'2026-11-24T10:00:00Z'}),account(3,{created_at:null}),account(5),
+  account(6,{app_metadata:{degreesteps_test_account:true}}),account(7,{email:'owner@example.edu'}),account(8,{email:'student1@example.edu'})];
+ f.setProvider(()=>Response.json({users,total:users.length}));
+ assert.equal((await f.call('/students/sync',{method:'POST',body:{}})).body.complete,true);
+ const calls=f.providerCalls.length;
+ const r=await f.call('/email?days=90');
+ assert.equal(r.status,200);
+ assert.deepEqual(r.body.directory,{status:'available',syncedAt:now,newerRequests:false});
+ assert.deepEqual(r.body.audience,{formAddresses:4,planAddresses:4,subscribers:0,registered:4,overlap:3,unique:5});
+ assert.deepEqual(r.body.accounts,{existing:1,joinedAfter:1,unmatched:1,unknownDate:1});
+ assert.doesNotMatch(JSON.stringify(r.body),/@|student\d|token|auth_id/i);
+ f.sqlite.exec('UPDATE business_student_sync SET updated_at=updated_at-1000');
+ assert.equal((await f.call('/email')).body.directory.newerRequests,true);
+ f.sqlite.exec('UPDATE business_student_sync SET complete=0');
+ const partial=(await f.call('/email')).body;
+ assert.equal(partial.accounts,null);
+ assert.equal(partial.audience.unique,null);
+ assert.equal(partial.audience.formAddresses,4);
+ assert.equal(partial.directory.status,'needs-sync');
+ assert.equal(f.providerCalls.length,calls);
+});
+
+test('email counts include only consented, active inquiries to verified colleges and never treat them as subscribers',async t=>{
+ const f=fixture(t);
+ for(const status of ['pending','verified','revoked']){
+  f.sqlite.prepare("INSERT INTO college_organizations(id,name,website,status,created_by,created_at,updated_at) VALUES(?,'Test College','https://example.edu',?,?,?,?)").run(status,status,owner,now,now);
+ }
+ for(const [org,id,withdrawn,consent] of [['pending','p',null,'yes'],['verified','a',null,'yes'],['revoked','r',null,'yes'],['verified','w',now,'yes'],['verified','x',null,' ']]){
+  f.sqlite.prepare(`INSERT INTO college_interest_requests(id,user_id,organization_id,contact_name,contact_email,consent_version,consent_text,consented_at,withdrawn_at,created_at,updated_at)
+    VALUES(?,?,?,'Contact',?,'v1',?,?,?,?,?)`).run(id,id,org,id+'@example.edu',consent,now,withdrawn,now,now);
+ }
+ const {body}=await f.call('/email');
+ assert.equal(body.audience.formAddresses,1);
+ assert.equal(body.audience.subscribers,0);
+ assert.equal(body.period.requests,0);
 });
