@@ -39,6 +39,28 @@ for(const {kind,worker}of workers){
  test(kind+': public aggregate events never resolve an identity or read private records',async t=>{
   const f=fixture(t);const response=await worker.fetch(eventRequest(),f.env,f.ctx);assert.equal(response.status,204);assert.equal(f.calls.auth,0);assert.equal(f.sqlite.prepare('SELECT sum(count) AS n FROM growth_daily_counts').get().n,1);assert(f.calls.queries.every(sql=>sql.includes('growth_daily_counts')));
  });
+ test(kind+': conversion events have fixed, dimension-free payloads and never touch private data',async t=>{
+  const f=fixture(t);
+  const post=payload=>worker.fetch(new Request(origin+'/api/growth/events',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json','X-Growth-Request':'1'},body:JSON.stringify(payload)}),f.env,f.ctx);
+  assert.equal((await post({event:'assessment_started',context:'home'})).status,204);
+  assert.equal((await post({event:'save_requested',context:'workspace'})).status,204);
+  assert.equal((await post({event:'email_link_opened',context:'workspace',token:'secret'})).status,400);
+  assert.equal((await post({event:'assessment_results',context:'article',planId:indexPlans[0]})).status,400);
+  assert.equal(f.sqlite.prepare("SELECT sum(count) AS n FROM growth_daily_counts WHERE detail='' AND plan_id=''").get().n,2);
+  assert.equal(f.calls.auth,0);
+  assert(f.calls.queries.every(sql=>sql.includes('growth_daily_counts')));
+ });
+ test(kind+': a pinned owner with no community role can read the activity report',async t=>{
+  const f=fixture(t,{role:'member'}),url=origin+'/api/admin/growth-summary?days=7';
+  f.sqlite.exec('DELETE FROM community_users');
+  const req=()=>new Request(url,{headers:{Cookie:'__Host-degreepath_access=verified-access','X-Owner-Authorized':'true','X-User-Role':'owner'}});
+  assert.equal((await worker.fetch(req(),f.env,f.ctx)).status,403);
+  f.verifyConfiguredOwner();
+  const response=await worker.fetch(req(),f.env,f.ctx);
+  assert.equal(response.status,200);
+  assert.equal((await response.json()).methodology.conversionRateMeasured,false);
+  assert(f.calls.queries.every(sql=>!sql.includes('community_users')));
+ });
  test(kind+': the source freeze stops measurement before all identity and database work',async t=>{
   const f=fixture(t,{frozen:true});const response=await worker.fetch(eventRequest(),f.env,f.ctx);assert.equal(response.status,503);assert.equal((await response.json()).code,'migration_readonly');assert.equal(f.calls.auth,0);assert.equal(f.calls.queries.length,0);
  });

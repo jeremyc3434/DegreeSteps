@@ -89,8 +89,14 @@
   function reopenedBanner(){
     try{const url=new URL(root.location.href);if(url.pathname!=='/plan.html'||url.searchParams.get('reopened')!=='1')return;url.searchParams.delete('reopened');root.history.replaceState(root.history.state,'',url.pathname+url.search+url.hash);}catch{return;}
     const bar=doc.createElement('aside');bar.className='ds-plan-email-banner';bar.setAttribute('aria-label','Plan reopened');
-    bar.innerHTML='<p>Plan reopened from your email. Save it to keep it on every device.</p><a class="ds-plan-email-banner-cta" href="/account.html?mode=signup&amp;returnTo=%2Fplan.html">Create free account</a><button type="button" class="ds-plan-email-banner-close" aria-label="Dismiss">×</button>';
-    bar.querySelector('button').addEventListener('click',()=>bar.remove());doc.body.appendChild(bar);
+    bar.innerHTML='<p>Plan reopened. Keep it on every device for free.</p><button type="button" class="ds-plan-email-banner-cta">Save to my account</button><button type="button" class="ds-plan-email-banner-close" aria-label="Dismiss">×</button>';
+    bar.querySelector('.ds-plan-email-banner-cta').addEventListener('click',async()=>{
+      // Review the exact reopened draft first, including any merged notes.
+      // The save dialog binds the next sign-in to that reviewed version.
+      if(await root.DegreePlanSave?.open?.({fromEmail:true}))bar.remove();
+      else if(!root.DegreePlanSave)bar.querySelector('p').textContent='Reload the page and choose Save plan to try again.';
+    });
+    bar.querySelector('.ds-plan-email-banner-close').addEventListener('click',()=>bar.remove());doc.body.appendChild(bar);
   }
   if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',reopenedBanner,{once:true});else reopenedBanner();
   root.DegreePlanEmail=Object.freeze({markup,bindReview,CONSENT_VERSION});

@@ -69,3 +69,61 @@
     }catch{/* The sourced static route remains readable without enhancement. */}
   }
 }());
+
+/* Lightweight links first. Load the calculator and its reviewed data only on request. */
+(function(){
+  'use strict';
+  if(typeof location==='undefined'||typeof HTMLDialogElement==='undefined')return;
+  const path=location.pathname;
+  const entry=[
+    [/^\/degree-plans\/.+\/$/,'.public-plan-actions','Check undergraduate savings'],
+    [/^\/degree-plans\/$/,'.plan-hub-intro .page-lede','Estimate my savings'],
+    [/^\/schools\/.+\/$/,'.sl-hero-actions, .page-intro .page-lede','Compare degree costs'],
+    [/^\/rankings\/$/,'.rankings-lede','Compare my estimated costs'],
+    [/^\/transfer\//,'.transfer-intro .page-lede, .page-intro .page-lede','Estimate my degree cost'],
+    [/^\/credit-sources\/.+\/$/,'.page-intro .page-lede','Compare transfer savings'],
+    [/^\/(?:guides|blog)\/(?!.*(?:graduate-|homeschool|high-school|dual-enrollment))/ ,'.article-header .page-lede','Estimate my transfer savings']
+  ].find(([pattern])=>pattern.test(path));
+  if(entry){
+    const node=document.querySelector(entry[1]);
+    if(node && !document.querySelector('[data-savings-open]')){
+      const a=document.createElement('a');
+      a.href='/compare/#estimate-savings';
+      a.className='ds-savings-link';
+      a.dataset.savingsOpen='';
+      a.textContent=entry[2];
+      node.insertAdjacentElement('afterend',a);
+    }
+  }
+  const action=document.querySelector('[data-savings-open]');
+  if(!action)return;
+  action.setAttribute('aria-haspopup','dialog');
+  let opening=false;
+  async function open(){
+    if(opening)return;
+    opening=true;
+    action.setAttribute('aria-busy','true');
+    const label=action.textContent;
+    action.textContent='Opening estimates…';
+    try{
+      const module=await import('/savings-assessment.js');
+      module.openAssessment(action);
+    }catch{
+      action.removeAttribute('aria-haspopup');
+      action.removeEventListener('click',activate);
+      action.textContent='Estimates unavailable. Compare college costs';
+      action.href='/compare/';
+    }finally{
+      opening=false;
+      action.removeAttribute('aria-busy');
+      if(action.hasAttribute('aria-haspopup'))action.textContent=label;
+    }
+  }
+  function activate(event){
+    if(event.defaultPrevented||event.ctrlKey||event.shiftKey||event.altKey||event.metaKey||event.button!==0)return;
+    event.preventDefault();
+    open();
+  }
+  action.addEventListener('click',activate);
+  if(path==='/compare/'&&location.hash==='#estimate-savings')open();
+}());

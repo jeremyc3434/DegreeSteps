@@ -94,3 +94,46 @@ test('revenue-feature events: school_inquiry sends only action submitted, plan_r
  assert.equal(f.api.track('school_inquiry','workspace',{action:'submitted'}),true);assert.equal(f.api.track('plan_review_request','article'),true);
  assert.deepEqual(f.calls.map(call=>call.payload),[{event:'school_inquiry',context:'workspace',action:'submitted'},{event:'plan_review_request',context:'article'}]);
 });
+
+test('estimate, save and email actions record a single coarse event without transmitted identifiers or answers',async()=>{
+ const f=fixture({path:'/plan.html'});
+ for(const event of ['assessment_started','assessment_results','assessment_plan_selected','email_link_opened','save_requested','save_signin_returned']){
+  f.dispatch({event,context:'workspace',planId:'liberty-business-residential'});
+  f.dispatch({event,context:'workspace',action:'open'});
+  f.dispatch({event,context:'workspace',token:'synthetic-secret'});
+  f.dispatch({event,context:'workspace',credits:45});
+  f.dispatch({event,context:'homeschool'});
+  f.dispatch({event,context:'workspace'});
+  f.dispatch({event,context:'workspace'});
+ }
+ await settle();
+ assert.deepEqual(f.calls.map(call=>call.payload),['assessment_started','assessment_results','assessment_plan_selected','email_link_opened','save_requested','save_signin_returned'].map(event=>({event,context:'workspace'})));
+ assert.equal(f.indexReads.length,0);
+ assert.deepEqual(f.writes,[]);
+ for(const call of f.calls){
+  assert.equal(call.options.credentials,'omit');
+  assert.equal(call.options.referrerPolicy,'no-referrer');
+  assert.equal(call.options.keepalive,true);
+ }
+ const publicPage=fixture({path:'/schools/example/'});
+ publicPage.dispatch({event:'assessment_started'});
+ publicPage.dispatch({event:'save_requested'});
+ assert.deepEqual(publicPage.calls.map(call=>call.payload),[{event:'landing_view',context:'school'},{event:'assessment_started',context:'school'}]);
+});
+
+test('privacy controls, internal tools and owner pages suppress all conversion counters',()=>{
+ for(const options of [
+  {dnt:'1'},{gpc:true},{storedChoice:'off'},{blockedStorage:true},
+  ...['owner','admin','growth','coverage','plan-starter-review','ui-demo','student-test'].map(page=>({path:'/'+page+'.html'}))
+ ]){
+  const f=fixture({path:'/plan.html',...options});
+  f.dispatch({event:'assessment_results',context:'article'});
+  f.dispatch({event:'email_link_opened',context:'workspace'});
+  assert.equal(f.api.track('save_requested','workspace'),false);
+  assert.equal(f.calls.length,0);
+ }
+ const f=fixture({path:'/plan.html'});
+ f.dispatch({event:'plan_built',context:'workspace',planId:'liberty-business-residential'});
+ f.api.setEnabled(false);
+ return settle().then(()=>assert.equal(f.calls.length,0,'Opting out cancels a pending plan-index lookup before reporting'));
+});

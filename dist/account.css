@@ -63,3 +63,10 @@
 .account-page .portal-primary, .account-page .portal-secondary { min-height:48px; font-size:16px; }
 .account-page :is(input:not([type="checkbox"]):not([type="radio"]),select,textarea) { font-size:16px; }
 .account-page .account-text-button, .account-page .account-settings > summary { min-height:44px; }
+#planning-tips[hidden] { display: none; }
+#planning-tips .tips-consent { display: flex; align-items: flex-start; gap: 12px; padding-block: 12px; cursor: pointer; font-size: 16px; line-height: 1.55; }
+#planning-tips .tips-consent input { flex: 0 0 20px; width: 20px; height: 20px; margin-top: 3px; }
+#planning-tips select { width: 100%; max-width: 100%; min-height: 46px; padding: 6px; font: inherit; border: 1px solid var(--portal-line,#ced4df); border-radius: 8px; }
+#planning-tips p { overflow-wrap: anywhere; }
+#planning-tips [role="status"]:empty { display: none; }
+#planning-tips [role="status"] { margin: 12px 0 0; }

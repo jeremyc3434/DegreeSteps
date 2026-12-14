@@ -3038,6 +3038,80 @@ export const D1_SNAPSHOT_TABLES = Object.freeze([
         "type": "integer"
       }
     ]
+  },
+  {
+    "name": "welcome_series",
+    "columns": [
+      {
+        "name": "id",
+        "type": "text"
+      },
+      {
+        "name": "user_id",
+        "type": "text"
+      },
+      {
+        "name": "portal_plan_id",
+        "type": "text"
+      },
+      {
+        "name": "email",
+        "type": "text"
+      },
+      {
+        "name": "plan_hash",
+        "type": "text"
+      },
+      {
+        "name": "consent_version",
+        "type": "text"
+      },
+      {
+        "name": "consent_text",
+        "type": "text"
+      },
+      {
+        "name": "started_at",
+        "type": "integer"
+      },
+      {
+        "name": "next_at",
+        "type": "integer"
+      },
+      {
+        "name": "ended_at",
+        "type": "integer"
+      },
+      {
+        "name": "stage",
+        "type": "integer"
+      },
+      {
+        "name": "has_courses",
+        "type": "integer"
+      },
+      {
+        "name": "reason",
+        "type": "text"
+      }
+    ]
+  },
+  {
+    "name": "welcome_tokens",
+    "columns": [
+      {
+        "name": "token_hash",
+        "type": "text"
+      },
+      {
+        "name": "series_id",
+        "type": "text"
+      },
+      {
+        "name": "stage",
+        "type": "integer"
+      }
+    ]
   }
 ].map(table=>Object.freeze({...table,columns:Object.freeze(table.columns.map(column=>Object.freeze(column)))})));
 
@@ -4052,6 +4126,18 @@ export const D1_SNAPSHOT_SCHEMA = Object.freeze([
   },
   {
     "type": "index",
+    "name": "sqlite_autoindex_welcome_series_1",
+    "tbl_name": "welcome_series",
+    "sql": null
+  },
+  {
+    "type": "index",
+    "name": "sqlite_autoindex_welcome_tokens_1",
+    "tbl_name": "welcome_tokens",
+    "sql": null
+  },
+  {
+    "type": "index",
     "name": "support_messages_ticket",
     "tbl_name": "support_messages",
     "sql": "CREATE INDEX `support_messages_ticket` ON `support_messages` (`ticket_id`,`ticket_revision`,`id`)"
@@ -4139,6 +4225,36 @@ export const D1_SNAPSHOT_SCHEMA = Object.freeze([
     "name": "transcript_import_owner_window",
     "tbl_name": "transcript_import_runs",
     "sql": "CREATE INDEX `transcript_import_owner_window` ON `transcript_import_runs` (`user_id`,`started_at`)"
+  },
+  {
+    "type": "index",
+    "name": "welcome_due",
+    "tbl_name": "welcome_series",
+    "sql": "CREATE INDEX `welcome_due` ON `welcome_series` (`next_at`)"
+  },
+  {
+    "type": "index",
+    "name": "welcome_expiry",
+    "tbl_name": "welcome_series",
+    "sql": "CREATE INDEX `welcome_expiry` ON `welcome_series` (`ended_at`)"
+  },
+  {
+    "type": "index",
+    "name": "welcome_once",
+    "tbl_name": "welcome_tokens",
+    "sql": "CREATE UNIQUE INDEX `welcome_once` ON `welcome_tokens` (`series_id`,`stage`)"
+  },
+  {
+    "type": "index",
+    "name": "welcome_one_active",
+    "tbl_name": "welcome_series",
+    "sql": "CREATE UNIQUE INDEX `welcome_one_active` ON `welcome_series` (`user_id`) WHERE \"welcome_series\".\"ended_at\" IS NULL"
+  },
+  {
+    "type": "index",
+    "name": "welcome_owner_time",
+    "tbl_name": "welcome_series",
+    "sql": "CREATE INDEX `welcome_owner_time` ON `welcome_series` (`user_id`,`started_at`)"
   },
   {
     "type": "table",
@@ -4354,7 +4470,7 @@ export const D1_SNAPSHOT_SCHEMA = Object.freeze([
     "type": "table",
     "name": "growth_daily_counts",
     "tbl_name": "growth_daily_counts",
-    "sql": "CREATE TABLE \"growth_daily_counts\" (\n\t`day` text NOT NULL,\n\t`event` text NOT NULL,\n\t`context` text NOT NULL,\n\t`plan_id` text DEFAULT '' NOT NULL,\n\t`detail` text DEFAULT '' NOT NULL,\n\t`count` integer DEFAULT 1 NOT NULL,\n\tPRIMARY KEY(`day`, `event`, `context`, `plan_id`, `detail`),\n\tCONSTRAINT \"growth_day_format\" CHECK(length(\"growth_daily_counts\".\"day\")=10 AND \"growth_daily_counts\".\"day\" GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'),\n\tCONSTRAINT \"growth_event_enum\" CHECK(\"growth_daily_counts\".\"event\" IN ('landing_view','plan_previewed','course_saved','plan_started','account_plan_saved','first_task_completed','finder_used','guided_started','guided_quiz_started','guided_results','plan_built','credits_worth_used','transfer_page_view','provider_click','school_email','share_link_copied','school_inquiry','plan_review_request','alert_subscribed','alert_unsubscribed','plan_email_requested','plan_email_unsubscribed')),\n\tCONSTRAINT \"growth_context_enum\" CHECK(\"growth_daily_counts\".\"context\" IN ('home','article','provider','school','degree-plan','workspace','transfer','email','homeschool')),\n\tCONSTRAINT \"growth_homeschool_scope\" CHECK(\"growth_daily_counts\".\"context\"<>'homeschool' OR (\"growth_daily_counts\".\"event\" IN ('landing_view','finder_used','plan_started','plan_built','course_saved') AND \"growth_daily_counts\".\"plan_id\"='' AND \"growth_daily_counts\".\"detail\"='')),\n\tCONSTRAINT \"growth_plan_scope\" CHECK(\"growth_daily_counts\".\"plan_id\"='' OR (length(\"growth_daily_counts\".\"plan_id\") BETWEEN 1 AND 128 AND \"growth_daily_counts\".\"plan_id\" NOT GLOB '*[^a-z0-9-]*')),\n\tCONSTRAINT \"growth_detail_enum\" CHECK(\"growth_daily_counts\".\"detail\" IN ('','Sophia','Study.com','StraighterLine','Saylor','CLEP','DSST','Christian Leaders Institute','other','open','copy','submitted','settings','link','one-click','sent','saved')),\n\tCONSTRAINT \"growth_count_bounds\" CHECK(\"growth_daily_counts\".\"count\" BETWEEN 1 AND 1000000)\n)"
+    "sql": "CREATE TABLE \"growth_daily_counts\" (\n\t`day` text NOT NULL,\n\t`event` text NOT NULL,\n\t`context` text NOT NULL,\n\t`plan_id` text DEFAULT '' NOT NULL,\n\t`detail` text DEFAULT '' NOT NULL,\n\t`count` integer DEFAULT 1 NOT NULL,\n\tPRIMARY KEY(`day`, `event`, `context`, `plan_id`, `detail`),\n\tCONSTRAINT \"growth_day_format\" CHECK(length(\"growth_daily_counts\".\"day\")=10 AND \"growth_daily_counts\".\"day\" GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'),\n\tCONSTRAINT \"growth_event_enum\" CHECK(\"growth_daily_counts\".\"event\" IN ('landing_view','plan_previewed','course_saved','plan_started','account_plan_saved','first_task_completed','finder_used','guided_started','guided_quiz_started','guided_results','plan_built','credits_worth_used','transfer_page_view','provider_click','school_email','share_link_copied','school_inquiry','plan_review_request','alert_subscribed','alert_unsubscribed','plan_email_requested','plan_email_unsubscribed','assessment_started','assessment_results','assessment_plan_selected','email_link_opened','save_requested','save_signin_returned')),\n\tCONSTRAINT \"growth_context_enum\" CHECK(\"growth_daily_counts\".\"context\" IN ('home','article','provider','school','degree-plan','workspace','transfer','email','homeschool')),\n\tCONSTRAINT \"growth_homeschool_scope\" CHECK(\"growth_daily_counts\".\"context\"<>'homeschool' OR (\"growth_daily_counts\".\"event\" IN ('landing_view','finder_used','plan_started','plan_built','course_saved') AND \"growth_daily_counts\".\"plan_id\"='' AND \"growth_daily_counts\".\"detail\"='')),\n\tCONSTRAINT \"growth_assessment_scope\" CHECK(\"growth_daily_counts\".\"event\" NOT IN ('assessment_started','assessment_results','assessment_plan_selected') OR (\"growth_daily_counts\".\"context\" NOT IN ('email','homeschool') AND \"growth_daily_counts\".\"plan_id\"='' AND \"growth_daily_counts\".\"detail\"='')),\n\tCONSTRAINT \"growth_save_scope\" CHECK(\"growth_daily_counts\".\"event\" NOT IN ('email_link_opened','save_requested','save_signin_returned') OR (\"growth_daily_counts\".\"context\"='workspace' AND \"growth_daily_counts\".\"plan_id\"='' AND \"growth_daily_counts\".\"detail\"='')),\n\tCONSTRAINT \"growth_plan_scope\" CHECK(\"growth_daily_counts\".\"plan_id\"='' OR (length(\"growth_daily_counts\".\"plan_id\") BETWEEN 1 AND 128 AND \"growth_daily_counts\".\"plan_id\" NOT GLOB '*[^a-z0-9-]*')),\n\tCONSTRAINT \"growth_detail_enum\" CHECK(\"growth_daily_counts\".\"detail\" IN ('','Sophia','Study.com','StraighterLine','Saylor','CLEP','DSST','Christian Leaders Institute','other','open','copy','submitted','settings','link','one-click','sent','saved')),\n\tCONSTRAINT \"growth_count_bounds\" CHECK(\"growth_daily_counts\".\"count\" BETWEEN 1 AND 1000000)\n)"
   },
   {
     "type": "table",
@@ -4565,5 +4681,17 @@ export const D1_SNAPSHOT_SCHEMA = Object.freeze([
     "name": "transcript_import_runs",
     "tbl_name": "transcript_import_runs",
     "sql": "CREATE TABLE `transcript_import_runs` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`user_id` text NOT NULL,\n\t`started_at` integer NOT NULL,\n\tCONSTRAINT \"transcript_import_started\" CHECK(\"transcript_import_runs\".\"started_at\" >= 0)\n)"
+  },
+  {
+    "type": "table",
+    "name": "welcome_series",
+    "tbl_name": "welcome_series",
+    "sql": "CREATE TABLE `welcome_series` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`user_id` text NOT NULL,\n\t`portal_plan_id` text,\n\t`email` text,\n\t`plan_hash` text,\n\t`consent_version` text NOT NULL,\n\t`consent_text` text NOT NULL,\n\t`started_at` integer NOT NULL,\n\t`next_at` integer,\n\t`ended_at` integer,\n\t`stage` integer DEFAULT 0 NOT NULL,\n\t`has_courses` integer DEFAULT 0 NOT NULL,\n\t`reason` text DEFAULT '' NOT NULL,\n\tCONSTRAINT \"welcome_receipt\" CHECK(length(\"welcome_series\".\"consent_version\") BETWEEN 1 AND 40 AND length(\"welcome_series\".\"consent_text\") BETWEEN 20 AND 600),\n\tCONSTRAINT \"welcome_status\" CHECK(\"welcome_series\".\"has_courses\" IN (0,1) AND \"welcome_series\".\"stage\" BETWEEN 0 AND 4 AND \"welcome_series\".\"reason\" IN ('','unsubscribe','account','plan','completed','expired','delivery')),\n\tCONSTRAINT \"welcome_lifecycle\" CHECK((\"welcome_series\".\"ended_at\" IS NULL AND \"welcome_series\".\"reason\"='' AND \"welcome_series\".\"email\" IS NOT NULL AND length(\"welcome_series\".\"email\") BETWEEN 3 AND 254 AND \"welcome_series\".\"portal_plan_id\" IS NOT NULL AND length(\"welcome_series\".\"portal_plan_id\") BETWEEN 8 AND 120 AND \"welcome_series\".\"plan_hash\" IS NOT NULL AND length(\"welcome_series\".\"plan_hash\")=64 AND \"welcome_series\".\"next_at\" IS NOT NULL AND \"welcome_series\".\"next_at\">=\"welcome_series\".\"started_at\") OR (\"welcome_series\".\"ended_at\" IS NOT NULL AND \"welcome_series\".\"reason\"<>'' AND \"welcome_series\".\"email\" IS NULL AND \"welcome_series\".\"portal_plan_id\" IS NULL AND \"welcome_series\".\"plan_hash\" IS NULL AND \"welcome_series\".\"has_courses\"=0 AND \"welcome_series\".\"next_at\" IS NULL))\n)"
+  },
+  {
+    "type": "table",
+    "name": "welcome_tokens",
+    "tbl_name": "welcome_tokens",
+    "sql": "CREATE TABLE `welcome_tokens` (\n\t`token_hash` text PRIMARY KEY NOT NULL,\n\t`series_id` text NOT NULL,\n\t`stage` integer NOT NULL,\n\tFOREIGN KEY (`series_id`) REFERENCES `welcome_series`(`id`) ON UPDATE no action ON DELETE cascade,\n\tCONSTRAINT \"welcome_token\" CHECK(length(\"welcome_tokens\".\"token_hash\")=64 AND \"welcome_tokens\".\"token_hash\" NOT GLOB '*[^0-9a-f]*' AND \"welcome_tokens\".\"stage\" BETWEEN 0 AND 3)\n)"
   }
 ].map(row=>Object.freeze(row)));

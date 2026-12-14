@@ -126,7 +126,7 @@ test('funnel v2 events accept only their fixed detail: a provider allowlist for 
  ])assert.equal((await send(f,body)).status,400,JSON.stringify(body));
  const providers=f.sqlite.prepare("SELECT detail FROM growth_daily_counts WHERE event='provider_click' ORDER BY detail").all().map(row=>row.detail);assert.equal(providers.length,8);
  const summary=await (await handleGrowthMetrics(request('/api/admin/growth-summary?days=28',{method:'GET'}),f.env,{now:f.now})).json();
- assert.equal(summary.events.length,22);assert.equal(summary.events.find(row=>row.event==='guided_quiz_started')?.count,0,'the dashboard summary lists the quiz counter');assert.deepEqual(summary.events.slice(-4).map(row=>row.event),['alert_subscribed','alert_unsubscribed','plan_email_requested','plan_email_unsubscribed']);assert.equal(summary.events.find(row=>row.event==='provider_click').count,8);assert.equal(summary.events.find(row=>row.event==='school_email').count,2);
+ assert.equal(summary.events.length,28);assert.equal(summary.events.find(row=>row.event==='guided_quiz_started')?.count,0,'the dashboard summary lists the quiz counter');assert.deepEqual(summary.events.slice(-4).map(row=>row.event),['alert_subscribed','alert_unsubscribed','plan_email_requested','plan_email_unsubscribed']);assert.equal(summary.events.find(row=>row.event==='provider_click').count,8);assert.equal(summary.events.find(row=>row.event==='school_email').count,2);
  assert(summary.rows.some(row=>row.event==='school_email'&&row.detail==='copy'));assert.deepEqual(summary.dimensions.schoolEmailActions,['open','copy']);assert.equal(summary.dimensions.providers.length,8);
  // The database itself refuses details outside the fixed lists, even if a caller bypasses validation.
  assert.throws(()=>f.sqlite.prepare("INSERT INTO growth_daily_counts(day,event,context,plan_id,detail,count) VALUES('2026-11-19','school_inquiry','workspace','','jane@example.com',1)").run(),/CHECK/);
@@ -181,5 +181,56 @@ test('migration 0027 preserves prior context and detail counts',async()=>{
   insert.run('2026-12-05','finder_used','homeschool','','',1);
   insert.run('2026-12-05','course_saved','homeschool','','',1);
   assert.throws(()=>insert.run('2026-12-05','course_saved','homeschool',plan,'',1),/CHECK/);
+ }finally{db.close();}
+});
+
+test('only coarse conversion counters are accepted and included in owner activity',async t=>{
+ const f=fixture(t);
+ const estimate=['assessment_started','assessment_results','assessment_plan_selected'];
+ const save=['save_requested','email_link_opened','save_signin_returned'];
+ for(const event of [...estimate,...save]){
+  for(const extra of [{planId:plan},{email:'secret@example.invalid'},{action:'copy'},{token:'secret'},{credits:30},{mode:'online'},{context:'homeschool'},{context:'email'}]){
+   assert.equal((await send(f,{event,context:'workspace',...extra})).status,400);
+  }
+  if(save.includes(event))assert.equal((await send(f,{event,context:'article'})).status,400);
+  for(const headers of [{DNT:'1'},{'Sec-GPC':'1'}])assert.equal((await send(f,{event,context:'workspace'},{headers})).status,204);
+ }
+ assert.equal(count(f),0);
+ const sources=['home','degree-plan','article','provider','school','workspace','transfer'];
+ for(const event of estimate)for(const context of sources)assert.equal((await send(f,{event,context})).status,204);
+ for(const event of save)assert.equal((await send(f,{event,context:'workspace'})).status,204);
+ const report=await handleGrowthMetrics(request('/api/admin/growth-summary?days=7',{method:'GET'}),f.env,{now:f.now});
+ assert.equal(report.status,200);
+ const data=await report.json();
+ assert.equal(data.methodology.conversionRateMeasured,false);
+ assert.equal(data.methodology.uniquePeopleMeasured,false);
+ assert(data.rows.every(row=>row.planId===''&&row.detail===''));
+ for(const event of [...estimate,...save])assert.equal(data.events.find(item=>item.event===event).count,estimate.includes(event)?sources.length:1);
+ assert(!f.DB.prepared.some(sql=>/portal_plans|plan_email_requests|business_student_directory/.test(sql)));
+});
+
+test('migration 0030 preserves historical growth and constrains anonymous conversion dimensions',async()=>{
+ const {DatabaseSync}=await import('node:sqlite');
+ const journal=JSON.parse(readFileSync(new URL('../drizzle/meta/_journal.json',import.meta.url),'utf8')).entries;
+ const index=journal.findIndex(entry=>entry.tag==='0030_growth_conversion_events');assert(index>0);
+ const db=new DatabaseSync(':memory:');
+ const migrate=entry=>db.exec(readFileSync(new URL('../drizzle/'+entry.tag+'.sql',import.meta.url),'utf8'));
+ try{
+  db.exec('PRAGMA foreign_keys=ON');
+  journal.slice(0,index).forEach(migrate);
+  const insert=db.prepare("INSERT INTO growth_daily_counts(day,event,context,plan_id,detail,count) VALUES('2026-12-12',?,?,?,?,?)");
+  insert.run('plan_email_requested','degree-plan',plan,'sent',9);
+  insert.run('plan_built','homeschool','','',2);
+  insert.run('alert_unsubscribed','email',plan,'one-click',4);
+  assert.throws(()=>insert.run('assessment_started','article','','',1),/CHECK/);
+  const before=db.prepare('SELECT * FROM growth_daily_counts ORDER BY day,event').all();
+  migrate(journal[index]);
+  assert.deepEqual(db.prepare('SELECT * FROM growth_daily_counts ORDER BY day,event').all(),before);
+  insert.run('assessment_started','article','','',1);
+  insert.run('save_requested','workspace','','',1);
+  for(const invalid of [['assessment_started','article',plan,''],['assessment_results','article','','saved'],['assessment_results','homeschool','',''],['assessment_plan_selected','email','',''],['save_requested','workspace',plan,''],['save_signin_returned','home','',''],['email_link_opened','workspace','','open']]){
+   assert.throws(()=>insert.run(...invalid,1),/CHECK/);
+  }
+  assert.deepEqual(db.prepare('PRAGMA foreign_key_check').all(),[]);
  }finally{db.close();}
 });

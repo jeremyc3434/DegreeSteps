@@ -33,7 +33,7 @@ test('the funnel shows plain counts with step-to-step percentages and never divi
  assert.match(text,/Plan finder used 7 7/);assert.match(text,/Transfer course pages viewed 9 9/);
  assert.match(text,/Sophia 3 5/);assert.match(text,/Other providers 1 1/);assert.match(text,/All providers 4 6/);assert.match(text,/Christian Leaders Institute 0 0/);
  assert.match(text,/Opened in an email app 2 2/);assert.match(text,/Copied 0 1/);
- assert.match(text,/not unique people/);
+ assert.match(text,/cannot measure conversion rates/);
 });
 
 test('homeschool reporting uses fixed-context counts without percent or user attribution',()=>{
@@ -65,4 +65,12 @@ test('opt-in request counts appear only once school contact requests or Plan rev
  const used={...report,rows:[...report.rows,row('2026-11-22','school_inquiry',2,'submitted'),row('2026-11-01','plan_review_request',3)]};
  const text=Growth.html(used).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
  assert.match(text,/School contact requests sent 2 2/);assert.match(text,/Plan review requests 0 3/);
+});
+
+test('estimate and save counters are actions rather than individual conversion rates',()=>{
+ const data={...report,rows:[...report.rows,row('2026-11-20','assessment_started',3),row('2026-11-08','assessment_results',2),row('2026-11-20','save_requested',1)]};
+ const text=Growth.html(data).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
+ assert.match(text,/Savings estimates started 3 3 Estimate results shown 0 2/);
+ assert.match(text,/Account saves requested 1 1/);
+ assert.match(text,/Count ratios compare actions/);
 });

@@ -626,7 +626,7 @@ if(typeof module==='object'&&module['exports'])module['exports']={reviewedBaseli
     const node=$('sheet-home');if(!node)return;
     const panel=$('sheet-task-panel');if(panel){panel.hidden=Boolean(task)||!window.DegreeChecklistView;if(!simplePlan())panel.open=true;}
     node.hidden=Boolean(task);if(task||!window.DegreeChecklistView)return;
-    DegreeChecklistView.update(node,state,{state,pathway,program,plan,match,input,guidance,targetReviewNeeded,targetIssues,targetUnknowns,mapAvailable},{onAction:async action=>{
+    const checklist=DegreeChecklistView.update(node,state,{state,pathway,program,plan,match,input,guidance,targetReviewNeeded,targetIssues,targetUnknowns,mapAvailable},{onAction:async action=>{
       // Read again after loading a route so another tab's latest records and
       // tasks survive. The opaque context rejects changes to a stale plan.
       let currentRaw;const current=()=>{let raw;try{raw=localStorage.getItem(KEY);}catch{throw Error('Device storage is unavailable. Your checklist has not been changed.');}let value;try{value=JSON.parse(raw);}catch{throw Error('Your saved plan could not be read. Your checklist has not been changed.');}if(value?.version!==3||!value.profile||!Array.isArray(value.learning))throw Error('Your saved plan needs recovery. Your checklist has not been changed.');attachPrivateCurricula(value);currentRaw=raw;return Journey.initialize(value,null,catalog);};
@@ -639,6 +639,14 @@ if(typeof module==='object'&&module['exports'])module['exports']={reviewedBaseli
       if(firstCompletion)window.dispatchEvent(new CustomEvent('DegreeSteps:growth',{detail:{event:'first_task_completed',context:'workspace'}}));
       state=next;render();return true;
     }});
+    if(!simplePlan() || !panel || !plan?.validation?.academicCountsValid || state.selectedPathwayId!==pathway?.id || !DegreeChecklistView.openTask)return;
+    const next=$('plan-next-action'), shortcuts=window.DegreePlanHome?.returnActionsHTML?.(state,checklist,planNext);
+    if(!next || !shortcuts)return;
+    next.insertAdjacentHTML('beforeend',shortcuts);
+    next.querySelectorAll('[data-plan-task]').forEach(button=>button.addEventListener('click',()=>{
+      panel.open=true;
+      DegreeChecklistView.openTask(node,button.dataset.planTask);
+    }));
   }
   function projection() {return window.DegreeCoursePlanView.build({state,pathway,program,plan,match,input,guidance},courseCatalog);}
   function visiblePlanRows() {return window.DegreeCoursePlanView.visibleRows({program,plan});}
@@ -730,7 +738,8 @@ if(typeof module==='object'&&module['exports'])module['exports']={reviewedBaseli
   function renderPlanStatus(){const node=document.querySelector('[data-plan-status]');if(!node)return;const html=planStatusHTML();if(node.innerHTML!==html)node.innerHTML=html;node.hidden=!html;}
   function nextActionHTML(){
     const next=planNext;if(!next)return '';
-    const actions=next.choices?next.choices.map(([value,label],index)=>button('enrollment-'+value,esc(label),index?'ghost':'primary')).join(''):'<a class="button primary" href="'+esc(next.href)+'">'+esc(next.label)+'</a>'+(planNextCourseId?button('show-next-course','Show in my plan','ghost'):button('all-tasks','All tasks','ghost'));
+    const destination=next.id==='school'&&next.href==='plan.html'?'href="#sheet-grid" data-jump-courses':'href="'+esc(next.href)+'"';
+    const actions=next.choices?next.choices.map(([value,label],index)=>button('enrollment-'+value,esc(label),index?'ghost':'primary')).join(''):'<a class="button primary" '+destination+'>'+esc(next.label)+'</a>'+(planNextCourseId?button('show-next-course','Show in my plan','ghost'):button('all-tasks','All tasks','ghost'));
     return '<section class="plan-next-action" id="plan-next-action" data-next-action="'+esc(next.id)+'" aria-label="Your next action"><div><span class="plan-next-kicker">Up next</span><h2>'+esc(next.title)+'</h2><p>'+esc(next.detail)+'</p></div><div class="plan-next-action-buttons"'+(next.choices?' role="group" aria-label="'+esc(next.title)+'"':'')+'>'+actions+'</div></section>';
   }
   function revealCourse(requirementId){

@@ -208,3 +208,56 @@ test('failed draft writes recover removed save metadata only while the original 
     else{assert.notEqual(f.store.get(DRAFT),before);assert.equal(JSON.parse(f.store.get(LINK)).ownerId,'other-account');assert.equal(f.session.has(INTENT),false);}
   }
 });
+
+const reopenSource=fs.readFileSync('dist/reopen-plan.js','utf8');
+async function followEmail(response,local) {
+  const f=fixture(local),events=[],replaced=[],exchange=[],redirects=[];
+  const node={querySelector:()=>({focus(){},addEventListener(){}}),focus(){}};
+  const token='secret'.repeat(7)+'x';
+  Object.assign(f.context,{
+    location:{pathname:'/reopen-plan.html',hash:'#'+token,replace:path=>redirects.push(path)},
+    document:{readyState:'complete',querySelector:()=>node},
+    history:{replaceState:(_state,_title,value)=>replaced.push(value)},
+    CustomEvent:class{constructor(type,{detail}){this.type=type;this.detail=detail;}},
+    dispatchEvent:event=>events.push([event.type,event.detail]),
+    fetch:async(path,{method,body})=>{
+      exchange.push({path,method,body:JSON.parse(body)});
+      return {ok:true,status:200,json:async()=>response};
+    }
+  });
+  vm.compileFunction(reopenSource,['globalThis'])(f.context);
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.deepEqual(replaced,['/reopen-plan.html']);
+  assert.deepEqual(exchange,[{path:'/api/plan-email/reopen',method:'POST',body:{token}}]);
+  assert(!JSON.stringify([events,redirects]).includes(token));
+  return {f,events:clone(events),redirects};
+}
+test('an emailed public plan opens its exact worksheet and a guide returns to the article',async()=>{
+  for(const [sourcePath,planId,destination] of [
+    ['/degree-plans/business/','college-business','/portal.html?usePlan=college-business&then=reopened'],
+    ['/blog/credits/','','/blog/credits/'],
+    ['/guides/credits/','','/guides/credits/']
+  ]){
+    const {f,events,redirects}=await followEmail({sourcePath,planId,snapshot:null});
+    assert.deepEqual(redirects,[destination]);
+    assert.deepEqual(events,[['DegreeSteps:growth',{event:'email_link_opened',context:'workspace'}]]);
+    assert.deepEqual(f.writes,[]);
+  }
+});
+test('an emailed private draft records a successful open only after the local review commits',async()=>{
+  const incoming=plan(),request={sourcePath:'/plan.html',planId:'current-business',snapshot:incoming};
+  const restored=await followEmail(request);
+  assert.deepEqual(restored.redirects,['/plan.html?reopened=1']);
+  assert.deepEqual(restored.events,[['DegreeSteps:growth',{event:'email_link_opened',context:'workspace'}]]);
+  assert.equal(JSON.parse(restored.f.store.get(DRAFT)).profile.degree,'Business');
+  for (const result of [
+    await followEmail(request,plan({profile:{degree:'Another degree'}})),
+    await followEmail({...request,snapshot:null}),
+    await followEmail({...request,sourcePath:'/blog/private/'}),
+    await followEmail({...request,snapshot:null,sourcePath:'https://another.invalid/'})
+  ]){
+    assert.deepEqual(result.redirects,[]);
+    assert.deepEqual(result.events,[]);
+    assert.deepEqual(result.f.writes,[]);
+  }
+});

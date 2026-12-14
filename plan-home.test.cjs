@@ -173,3 +173,55 @@ test('a master’s plan leads with admission even with no past courses, and neve
  assert.doesNotMatch(next.detail,/undergraduate courses/);
  assert.equal(next.href,'portal.html?view=school&action=enroll-at-school');
 });
+
+test('the live worksheet resumes the applicable course and suggests two different checklist steps',()=>{
+ const Checklist=require('./dist/student-checklist.js'),state=setup();
+ state.learning=[{id:'taking-writing',provider:'Sophia',code:'SOPH-0015',title:'English Composition I',credits:3,creditSystem:'semester',status:'in-progress',evaluations:[]}];
+ const draft=Journey.buildDraft(state,catalog,models);
+ delete draft.collectionMatch; // Worksheet supplies the planned placements through input.
+ const next=Home.nextWin(state,draft),checklist=Checklist.build(state,draft),before=JSON.stringify({state,checklist});
+ assert.equal(next.id,'taking');assert.equal(next.requirementId,'enc1010');
+ assert.match(next.href,/record=taking-writing/);
+ const html=Home.returnActionsHTML(state,checklist,next);
+ assert.equal((html.match(/class="plan-return-task"/g)||[]).length,2);
+ assert.match(html,/data-plan-task="review-plan"/);
+ assert.match(html,/data-plan-task="request-school-feedback"/);
+ assert.doesNotMatch(html,/English Composition|apply-to-graduate/);
+ assert.ok(html.includes(checklist.progress.done+' of '+checklist.progress.total+' done'));
+ assert.match(html,/data-open-plan-save/);
+ assert.equal(JSON.stringify({state,checklist}),before);
+});
+
+test('returning shortcuts favor real due dates, exclude waiting and done tasks, and withhold notes',()=>{
+ const Checklist=require('./dist/student-checklist.js');
+ let state=setup();
+ const add=(title,dueOn,status='todo')=>{
+   const draft=Journey.buildDraft(state,catalog,models),checklist=Checklist.build(state,draft);
+   state=Checklist.apply(state,draft,{type:'add-task',title,dueOn,status,notes:'Private details',planContext:checklist.planContext});
+ };
+ const first=Journey.buildDraft(state,catalog,models);
+ assert.equal(Home.returnActionsHTML(state,Checklist.build(state,first),Home.nextWin(state,first)),'');
+ add('Submit request','2027-01-12');add('Wait for my aid','2026-11-16','waiting');add('Done already','2026-11-17','done');
+ add('Recheck <tuition> & fees','2026-12-17');
+ const draft=Journey.buildDraft(state,catalog,models),checklist=Checklist.build(state,draft),next=Home.nextWin(state,draft);
+ const html=Home.returnActionsHTML(state,checklist,next);
+ assert.match(html,/Due Dec 17, 2026.*Recheck &lt;tuition&gt; &amp; fees.*Due Jan 12, 2027.*Submit request/);
+ assert.doesNotMatch(html,/Wait for my aid|Done already|Private details|<tuition>/);
+ assert.equal(Home.returnActionsHTML(state,{...checklist,valid:false},next),'');
+ assert.equal(Home.returnActionsHTML(state,{...checklist,courseworkValid:false},next),'');
+ assert.equal(Home.returnActionsHTML({...state,sheet:{isExample:true}},checklist,next),'');
+ for(const id of ['enrollment','preapproval','conflicts','goal-fit','credit-details','past-courses']) assert.equal(Home.returnActionsHTML(state,checklist,{id}),'');
+ const other=Sheet.selectPathway(state,catalog.pathways.find(route=>route.modelId==='liberty-business-residential'));
+ const changed=Journey.buildDraft(other,catalog,models);
+ assert.equal(Home.returnActionsHTML(other,Checklist.build(other,changed),Home.nextWin(other,changed)),'');
+});
+
+test('next tasks respect pending evaluations and student tasks that are still in progress',()=>{
+ const Checklist=require('./dist/student-checklist.js'),state=setup();
+ const draft=Journey.buildDraft(state,catalog,models),checklist=Checklist.build(state,draft);
+ const updated=Checklist.apply(state,draft,{type:'set-task',taskId:'check-transfer-deadline',status:'doing',planContext:checklist.planContext});
+ const current=Checklist.build(updated,Journey.buildDraft(updated,catalog,models));
+ const html=Home.returnActionsHTML(updated,current,{id:'evaluation'});
+ assert.match(html,/data-plan-task="check-transfer-deadline".*data-plan-task="review-plan"/);
+ assert.doesNotMatch(html,/request-school-feedback|review-school-feedback/);
+});

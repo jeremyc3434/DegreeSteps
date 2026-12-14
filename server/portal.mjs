@@ -1,4 +1,4 @@
-import { handlePortalPostgres, planPaceError, protectSavedGuideOwner, savedGuideItemInput, savedGuideItemLimits } from './portal-postgres.mjs';
+import { handlePortalPostgres, stopPortalPlanTips, planPaceError, protectSavedGuideOwner, savedGuideItemInput, savedGuideItemLimits } from './portal-postgres.mjs';
 /** Private degree-plan API. The Worker supplies verified identity, never a request body. */
 const portalApi = (() => {
   const PREFIX='/api/portal', MAX_PLANS=10, MAX_STATE_BYTES=524288, MAX_REQUEST_BYTES=MAX_STATE_BYTES+4096;
@@ -170,6 +170,7 @@ const portalApi = (() => {
         ]:[];
         await env.DB.batch([
           ...collegeCleanup,
+          stmt(env.DB,'DELETE FROM welcome_series WHERE user_id=?',user.id),
           stmt(env.DB,'DELETE FROM portal_plans WHERE user_id=?',user.id),
           stmt(env.DB,'DELETE FROM portal_rate_limits WHERE user_id=?',user.id),
           stmt(env.DB,'DELETE FROM portal_profiles WHERE id=?',user.id)
@@ -203,7 +204,14 @@ const portalApi = (() => {
       }
       if(method==='DELETE') {
         only(body,['revision']);const current=revision(body.revision);await ownedPlan(env.DB,user,id);await rate(env.DB,user,'delete');
-        const result=await run(env.DB,'DELETE FROM portal_plans WHERE id=? AND user_id=? AND revision=?',id,user.id,current);
+        let result;
+        try{
+          const batch=await env.DB.batch([
+            stopPortalPlanTips(env.DB,user.id,id,current),
+            stmt(env.DB,'DELETE FROM portal_plans WHERE id=? AND user_id=? AND revision=?',id,user.id,current)
+          ]);
+          result=batch[1];
+        }catch{fail(503,'Your plan is still saved. Please retry deletion.','deletion_incomplete');}
         if(!changes(result))fail(409,'This account copy changed on another device. Reload it before deleting.','revision_conflict');
         return json({deleted:true,id});
       }

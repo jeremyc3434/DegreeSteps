@@ -32,6 +32,14 @@ const studentReleaseRoutes=[
  '/account-client.js',
  '/program-catalog.js',
  '/plan-save.js',
+ '/site.js',
+ '/savings-assessment.js',
+ '/savings-assessment.css',
+ '/savings-assessment-engine.js',
+ '/data/savings-assessment.json',
+ '/welcome-settings.js',
+ '/growth-metrics.js',
+ '/account.js',
  '/plan-email.js',
  '/plan-email.css',
  '/reopen-plan.html',
@@ -155,7 +163,7 @@ test('only non-mismatch failures keep the short retry budget and the deploy CLI 
 
 
 test('every critical student asset is mandatory and has its own exact-byte receipt',async t=>{
- assert.equal(studentReleaseRoutes.length,41);
+ assert.equal(studentReleaseRoutes.length,49);
  assert.deepEqual(STUDENT_RELEASE_ASSETS,studentReleaseRoutes.map(route=>[route,route.slice(1)+(route.endsWith('/')?'index.html':'')]));
  const f=await fixture(t),results=await checkProductionRelease(f.options);
  for(const route of studentReleaseRoutes){

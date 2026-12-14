@@ -70,7 +70,8 @@ test('sends one email with the reopen link, one-click unsubscribe headers and th
  assert.match(data.reopenUrl,/^https:\/\/plans\.synthetic\.invalid\/reopen-plan\.html#[A-Za-z0-9_-]{43}$/);
  assert.equal(f.sent.length,1);const mail=f.sent[0].body;
  assert.deepEqual(mail.to,['student@example.com']);assert.match(mail.subject,/Synthetic BS Business/);
- assert(mail.text.includes(data.reopenUrl));assert(mail.html.includes(data.reopenUrl));assert.match(mail.text,/1 Synthetic Way/);assert.match(mail.text,/account\.html\?mode=signup/);
+ assert(mail.text.includes(data.reopenUrl));assert(mail.html.includes(data.reopenUrl));assert.match(mail.text,/1 Synthetic Way/);assert.doesNotMatch(mail.text+mail.html,/account\.html|returnTo=|mode=signup/);
+ assert.match(mail.text,/Save to my account/);assert.match(mail.html,/Save to my account/);
  assert.match(mail.headers['List-Unsubscribe'],/^<https:\/\/plans\.synthetic\.invalid\/api\/plan-email\/unsubscribe\?token=[A-Za-z0-9_-]{43}>$/);assert.equal(mail.headers['List-Unsubscribe-Post'],'List-Unsubscribe=One-Click');
  assert.equal(f.sent[0].init.headers['Idempotency-Key'].startsWith('plan-email/'),true);
  const [row]=f.rows();assert.equal(row.send_status,'sent');assert.equal(row.updates_opt_in,1);assert.equal(row.plan_id,'synthetic-bs-business');assert.equal(row.expires_at-row.created_at,365*DAY);
@@ -108,7 +109,11 @@ test('workspace consent is versioned separately from public pages and old valid 
  }
  assert.equal(f.rows().length,0);assert.equal(f.sent.length,0);
  const result=await (await call(f,post(workspace))).json();
- const row=f.rows()[0];
+ const row=f.rows()[0],mail=f.sent[0].body;
+ assert.equal(mail.html.split(result.reopenUrl).length,2);
+ assert.equal(mail.text.split(result.reopenUrl).length,2);
+ assert.match(mail.html,/Save to my account/);
+ assert.doesNotMatch(mail.html+mail.text,/account\.html|mode=signup|returnTo=|Synthetic course/);
  assert.equal(row.consent_version,'plan-email-workspace-v2');
  assert.equal(row.consent_text,'Anyone with the link can open this copy, including your courses and private notes. Check your email address before sending. Privacy Policy: https://degreesteps.com/privacy/#plan-email');
  assert.equal(row.updates_opt_in,0);

@@ -1,0 +1,111 @@
+'use strict';
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const vm=require('node:vm');
+const data=require('./dist/data/savings-assessment.json');
+const {assess}=require('./dist/savings-assessment-engine.js');
+const library=require('./dist/data/plan-library-index.json');
+const rates=require('./dist/data/plan-estimate-rates.json');
+const catalog=require('./dist/data/publication-index.json');
+const plan=id=>data.plans.find(item=>item.id===id);
+
+test('assessment uses only the reviewed public undergraduate routes with their exact receiving units, pages and prices',()=>{
+  assert.equal(data.asOf,library.asOf);
+  assert.deepEqual(data.subjects,library.subjects);
+  const eligible=Object.entries(library.plans).filter(([,entry])=>entry.published&&entry.page&&entry.tier==='reviewed'&&['bachelor','associate'].includes(entry.level));
+  assert.deepEqual(data.plans.map(p=>p.id).sort(),eligible.map(([id])=>id).sort());
+  assert.equal(assess(data).length,data.plans.length);
+  for(const item of data.plans){
+    const source=library.plans[item.id];
+    assert(catalog.plans.some(plan=>plan.modelId===source.modelId&&plan.publicationReady&&plan.routeIds.includes(item.id)));
+    assert.equal(item.page,source.page);
+    assert.equal(item.builder,'/portal.html?usePlan='+item.id);
+    assert.equal(item.creditSystem,source.fit.creditSystem);
+    assert.equal(item.modality,source.fit.modality);
+    assert.deepEqual({outside:item.outside,university:item.university,total:item.total},source.start);
+    assert.deepEqual(item.estimate,source.estimate?{min:source.estimate.min,max:source.estimate.max,partial:!!source.estimate.partial}:null);
+    assert(item.sources.length>0);
+    for(const link of item.sources){
+      assert.equal(new URL(link.url).protocol,'https:');
+      assert.match(link.checkedOn,/^\d{4}-\d{2}-\d{2}$/);
+      assert(link.label.length);
+    }
+    for(const fact of source.fit.programRequirements||[]){
+      if(fact.prominent)assert(item.caveats.includes(fact.detail),item.id+' must disclose '+fact.label);
+    }
+    if(!item.outside||!item.estimate||item.estimate.partial){
+      assert.equal(item.savings,null);
+      assert.equal(item.fullCost,null);
+      assert(item.caveats.length);
+    }
+  }
+});
+
+test('45 semester credits replace at most 45 proposed outside slots, without repricing the full route or assigning credit',()=>{
+  const before=JSON.stringify(data),args={subject:'business',modality:'campus'};
+  const item=assess(data,{...args,credits:45})[0],base=plan(item.id);
+  assert.equal(item.id,'liberty-business-residential');
+  assert.deepEqual(item.overlap,{matched:45,remainingOutside:item.outside-45,remainingTotal:item.total-45});
+  assert.equal(item.overlap.remainingOutside+item.university,item.overlap.remainingTotal);
+  assert.deepEqual(item.estimate,base.estimate);
+  assert.deepEqual(item.savings,base.savings);
+  assert.equal(assess(data,{...args,credits:'44.99'})[0].overlap.remainingTotal,75.01);
+  assert.equal(assess(data,{...args,credits:'.5'})[0].overlap.matched,0.5);
+  const over=assess(data,{...args,credits:180})[0];
+  assert.deepEqual(over.overlap,{matched:over.outside,remainingOutside:0,remainingTotal:over.university});
+  for(const credits of [0,null,undefined,''])assert.equal(assess(data,{...args,credits})[0].overlap,null);
+  for(const route of assess(data,{credits:45})){
+    if(route.creditSystem!=='semester'||!route.outside)assert.equal(route.overlap,null);
+    if(route.creditSystem==='quarter')assert.equal(route.unitLabel,'quarter credits');
+    if(route.creditSystem==='competency-unit')assert.equal(route.unitLabel,'competency units');
+  }
+  assert.equal(JSON.stringify(data),before);
+});
+
+test('a pinned route stays inside explicitly requested study, school, degree and modality limits',()=>{
+  const planId='wgu-catalog-ecceaa488637ac83';
+  assert.equal(assess(data,{planId,subject:'business'})[0].id,planId);
+  assert(assess(data,{planId,modality:'campus'}).every(item=>item.id!==planId&&item.modality==='campus'));
+  assert(assess(data,{school:'Western Governors University',level:'bachelor',subject:'business',credits:'45'})
+    .every(item=>item.school==='Western Governors University'&&item.level==='bachelor'&&item.subjects.includes('business')));
+  assert.deepEqual(assess(data,{school:'Western Governors University',modality:'campus'}),[]);
+  for(const options of [{subject:'abc'},{subject:'__proto__'},{modality:'hybrid'},{level:'master'},{credits:-1},{credits:181},{credits:'forty-five'},{credits:true},{credits:NaN}]){
+    assert.deepEqual(assess(data,options),[]);
+  }
+  const incomplete=assess(data,{level:'bachelor',subject:'business'}).filter(p=>p.outside>0);
+  const firstPartial=incomplete.findIndex(p=>p.estimate?.partial);
+  assert(firstPartial>0);
+  assert(incomplete.slice(firstPartial).every(p=>p.estimate?.partial||!p.estimate));
+});
+
+test('flat-term comparison pairs the same university load before and after transfer, including fees and outside spend',()=>{
+  const item=plan('liberty-business-residential'),entry=rates.entries.find(e=>e.modelIds.includes(library.plans[item.id].modelId));
+  assert.equal(entry.tuition.type,'banded-term');
+  const charges=(units,load)=>{
+    const {bandMin,termRate,partTimeRate}=entry.tuition;
+    const terms=Math.ceil(units/load),last=units-(terms-1)*load;
+    return entry.oneTimeFees+terms*entry.feesPerTerm+(terms-1)*termRate+
+      (last<bandMin?last*partTimeRate:termRate);
+  };
+  const loads=Array.from({length:entry.pace.defaultMax-entry.pace.defaultMin+1},(_,i)=>entry.pace.defaultMin+i);
+  const full=loads.map(load=>charges(item.total,load));
+  const after=loads.map(load=>charges(item.university,load));
+  const outsideLow=item.estimate.min-Math.min(...after),outsideHigh=item.estimate.max-Math.max(...after);
+  assert(outsideHigh>=outsideLow&&outsideLow>0);
+  const avoided=full.map((price,i)=>price-after[i]);
+  assert.deepEqual(item.fullCost,{min:Math.min(...full),max:Math.max(...full)});
+  assert.deepEqual(item.savings,{min:Math.min(...avoided)-outsideHigh,max:Math.max(...avoided)-outsideLow});
+  assert.notEqual(item.savings.max,item.fullCost.max-item.estimate.min);
+});
+
+test('browser engine is pure, rejects invalid routes and needs no student data or network',()=>{
+  const context={};
+  vm.runInNewContext(fs.readFileSync(require.resolve('./dist/savings-assessment-engine.js'),'utf8'),context);
+  const options={subject:'technology',modality:'online',credits:60};
+  assert.equal(JSON.stringify(context.DegreeSavingsAssessment.assess(data,options)),JSON.stringify(assess(data,options)));
+  const base=plan('liberty-business-residential');
+  for(const patch of [{total:1},{outside:-5},{creditSystem:'hours'},{page:'https://example.org/'},{builder:'//example.org/'},{estimate:{...base.estimate,partial:true}}]){
+    assert.deepEqual(assess({...data,plans:[{...base,...patch}]}),[]);
+  }
+});

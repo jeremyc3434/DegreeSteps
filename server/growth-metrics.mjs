@@ -1,7 +1,10 @@
 /** Anonymous aggregate event counters. This module never reads a student plan. */
 const DegreeGrowthMetrics=(()=>{
   'use strict';
-  const EVENTS=['landing_view','plan_previewed','course_saved','plan_started','account_plan_saved','first_task_completed','finder_used','guided_started','guided_quiz_started','guided_results','plan_built','credits_worth_used','transfer_page_view','provider_click','school_email','share_link_copied','school_inquiry','plan_review_request'];
+  // These anonymous counters never include answers, plan IDs, tokens or user details.
+  const ASSESSMENT_EVENTS=['assessment_started','assessment_results','assessment_plan_selected'];
+  const SAVE_EVENTS=['email_link_opened','save_requested','save_signin_returned'];
+  const EVENTS=['landing_view','plan_previewed','course_saved','plan_started','account_plan_saved','first_task_completed','finder_used','guided_started','guided_quiz_started','guided_results','plan_built','credits_worth_used','transfer_page_view','provider_click','school_email','share_link_copied','school_inquiry','plan_review_request',...ASSESSMENT_EVENTS,...SAVE_EVENTS];
   // Recorded only by the server after a verified account action (email plan alerts); never accepted from browsers.
   const SERVER_EVENTS=['alert_subscribed','alert_unsubscribed','plan_email_requested','plan_email_unsubscribed'],ALL_EVENTS=[...EVENTS,...SERVER_EVENTS];
   const ALERT_UNSUBSCRIBE_METHODS=['settings','link','one-click'];
@@ -24,10 +27,14 @@ const DegreeGrowthMetrics=(()=>{
   const stmt=(db,sql,...values)=>db.prepare(sql).bind(...values);
   const clock=context=>Number.isFinite(context?.now)?context.now:Date.now();
   const day=now=>new Date(now).toISOString().slice(0,10);
-  async function owner(env){
+  async function owner(env,context){
     const user=env.PORTAL_USER;
     if(!user||typeof user.id!=='string'||!/^[A-Za-z0-9][A-Za-z0-9_-]{0,255}$/.test(user.id))fail(401,'Sign in to open growth measurement.');
     if(!env.DB)fail(503,'Aggregate measurement is temporarily unavailable.');
+    // The Worker supplies this proof after the pinned subject check. A community
+    // membership is independent of the business owner's access.
+    if(context?.ownerAuthorized===true)return;
+    if(context?.ownerAuthorized===false)fail(403,'Only a DegreeSteps owner can open aggregate measurement.');
     const configured=typeof env.COMMUNITY_ADMIN_EMAIL==='string'?env.COMMUNITY_ADMIN_EMAIL.trim().toLowerCase():'';
     if(configured&&typeof user.email==='string'&&user.email.trim().toLowerCase()===configured)return;
     const record=await stmt(env.DB,'SELECT role FROM community_users WHERE id=?',user.id).first();
@@ -44,6 +51,8 @@ const DegreeGrowthMetrics=(()=>{
     const bytes=new Uint8Array(size);let offset=0;for(const part of parts){bytes.set(part,offset);offset+=part.length;}
     let value;try{value=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));}catch{fail(400,'Send valid JSON.');}
     if(!value||typeof value!=='object'||Array.isArray(value)||Object.keys(value).some(key=>!KEYS.includes(key))||!EVENTS.includes(value.event)||!CONTEXTS.includes(value.context)||value.planId!==undefined&&(typeof value.planId!=='string'||!PLAN_FORMAT.test(value.planId)))fail(400,'Choose a supported public event.');
+    if((ASSESSMENT_EVENTS.includes(value.event)||SAVE_EVENTS.includes(value.event))&&value.planId!==undefined)fail(400,'Choose a supported public event.');
+    if(SAVE_EVENTS.includes(value.event)&&value.context!=='workspace')fail(400,'Choose a supported public event.');
     if(value.context==='homeschool'&&(!HOMESCHOOL_EVENTS.includes(value.event)||value.planId!==undefined||value.provider!==undefined||value.action!==undefined))fail(400,'Choose a supported public event.');
     // Each event has exactly one permitted detail: a provider for provider_click, open/copy for school_email, submitted for school_inquiry, otherwise none.
     if(value.event==='provider_click'?!PROVIDERS.includes(value.provider):value.provider!==undefined)fail(400,'Choose a supported public event.');
@@ -78,7 +87,7 @@ const DegreeGrowthMetrics=(()=>{
         return response(null,204);
       }
       if(request.method!=='GET')fail(405,'Use GET to read aggregate measurement.');
-      await owner(env);
+      await owner(env,context);
       if([...url.searchParams.keys()].some(key=>key!=='days'))fail(400,'Choose a supported date range.');
       const days=url.searchParams.has('days')?Number(url.searchParams.get('days')):30;
       if(!Number.isInteger(days)||days<1||days>RETENTION_DAYS)fail(400,'Choose between 1 and 90 days.');
