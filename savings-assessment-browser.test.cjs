@@ -32,6 +32,8 @@ async function check(browser,width){
     await fits();await take('result');
     assert.match(await panel.innerText(),/If all 45 credits fit/);
     assert.match(await panel.innerText(),/Prior credits/);
+    assert.match(await panel.locator('.sa-cost').innerText(),/Assumes your school accepts/);
+    assert.equal(await panel.locator('#sa-compare').evaluate(el=>getComputedStyle(el).backgroundImage),'none');
     assert(!reads.some(url=>/credits=45|subject=business/.test(url)));
     assert.equal(await page.evaluate(()=>localStorage.getItem('degreepath-guide-v3')),null);
     const link=panel.locator('[data-build-estimate]');
@@ -64,11 +66,15 @@ async function check(browser,width){
       await page.goto(origin+path);
       await page.locator('[data-savings-open]').click();
       await panel.getByRole('button',{name:/Show my options/}).click();
-      await panel.getByText('Estimated cost before aid').waitFor();
+      await panel.getByText(path.includes('columbia')?'Known costs only, before aid':'Estimated cost before aid').waitFor();
       assert.doesNotMatch(await panel.innerText(),/Estimated savings before aid/);
-      assert.match(await panel.innerText(),path.includes('columbia')?/Some costs are missing/:/no comparable/);
+      assert.match(await panel.innerText(),path.includes('columbia')?/Excludes StraighterLine course charges/:/no comparable/);
       assert.equal(await link.getAttribute('href'),await page.locator('.public-plan-actions a.site-button').getAttribute('href'));
     }
+    await page.goto(origin+'/degree-plans/wgu-psychology/');
+    await page.locator('[data-savings-open]').click();
+    await panel.getByRole('button',{name:/Show my options/}).click();
+    await panel.locator('.sa-cost').getByText(/school evaluation/).waitFor();
     for(const path of ['/compare/#estimate-savings','/schools/liberty-university/','/rankings/','/credit-sources/sophia/','/guides/transfer-credit-after-enrolling/','/transfer/']){
       await page.goto(origin+path);
       if(!path.includes('#'))await page.locator('[data-savings-open]').click();

@@ -53,19 +53,23 @@ function overlapNote(plan,credits){
 function resultCard(plan,credits){
   const sources=plan.sources.filter(s=>/^https:\/\//.test(s.url));
   const priced=plan.estimate&&!plan.estimate.partial;
-  const baseline=priced?prices(plan.estimate):'Full cost unavailable';
-  const heading=plan.savings?'Estimated savings before aid':'Estimated cost before aid';
+  const baseline=plan.estimate?prices(plan.estimate):'Full cost unavailable';
+  const missing=plan.caveats.find(note=>note.startsWith('Partial estimate.'));
+  const requiredReview=plan.caveats.find(note=>note.includes('assumes the university accepts'));
+  const otherNotes=plan.caveats.filter(note=>note!==missing&&note!==requiredReview);
+  const heading=plan.savings?'Estimated savings before aid':plan.estimate?.partial?'Known costs only, before aid':'Estimated cost before aid';
   return `<div class="sa-result">
     <p class="sa-school">${esc(plan.school)} · ${displayMode(plan)}</p>
     <h3 tabindex="-1">${esc(plan.title)}</h3>
-    <div class="sa-cost">
+    <div class="sa-cost${priced?'':' sa-partial'}">
       <div>${heading}</div>
       <strong>${plan.savings?prices(plan.savings):baseline}</strong>
       ${plan.savings?`<p>At the same study pace</p><dl>
       <div><dt>All courses at the university</dt><dd>${prices(plan.fullCost)}</dd></div>
       <div><dt>With outside courses</dt><dd>${baseline}</dd></div></dl>`:
-      !priced?'<p>Some costs are missing. We’ve left the savings estimate out.</p>':'<p>This plan has no comparable university-only price.</p>'}
-      <small>Based on the starting plan. Prior credits, aid and living expenses are excluded.</small>
+      !priced?'<p>'+esc(missing||'Some costs are missing.')+' We’ve left the savings estimate out.</p>':'<p>This plan has no comparable university-only price.</p>'}
+      ${requiredReview?'<p><b>'+esc(requiredReview)+'</b></p>':''}
+      <small>${plan.outside&&!requiredReview?'Assumes your school accepts the proposed transfers. ':''}Prior credits, aid and living expenses are excluded.</small>
     </div>
     <a class="sa-main" data-build-estimate href="${esc(plan.builder)}">Build this plan <span aria-hidden="true">→</span></a>
     <div class="sa-split"><div><b>${plan.outside}</b> outside</div><div><b>${plan.university}</b> at the university</div></div>
@@ -73,7 +77,7 @@ function resultCard(plan,credits){
     <div class="sa-unit">${plan.total} ${esc(plan.unitLabel)} in this degree</div>
     ${overlapNote(plan,credits)}
     ${plan.pace?'<p class="sa-pace"><b>Estimated pace</b> · '+esc(plan.pace)+'</p>':''}
-    ${plan.caveats.map(note=>'<p class="sa-caution">'+esc(note)+'</p>').join('')}
+    ${otherNotes.map(note=>'<p class="sa-caution">'+esc(note)+'</p>').join('')}
     <div class="sa-links"><a href="${esc(plan.page)}">Review courses</a><a href="/credits-worth.html">Match my completed courses</a></div>
     <details><summary>Sources and assumptions</summary>
       <p>Checked ${esc(shortDate(plan.checkedOn))}. Estimates use this route’s published tuition, pace and priced course options. Books, taxes, housing and unpriced charges can change your total. Your school decides what transfers.</p>

@@ -16,7 +16,7 @@ html:has(#ds-savings[open]){overflow:hidden}
 #ds-savings button{padding:0;min-height:44px;color:inherit;border:0;background:transparent}
 #ds-savings .sa-close{position:absolute;right:10px;top:10px;font-size:28px;width:44px;height:44px;line-height:1;border-radius:50%;background:#eff2f6;color:var(--sa-ink)}
 #ds-savings :is(label,legend){display:block;font-weight:600;margin:16px 0 6px;line-height:1.4;font-size:16px;padding:0}
-#ds-savings :is(select,input[type=number]){width:100%;padding:10px 12px;height:48px;color:var(--sa-ink);background-color:white;border-radius:9px;border:1px solid #8494a8;text-overflow:ellipsis;appearance:auto}
+#ds-savings :is(select,input[type=number]){width:100%;padding:10px 12px;height:48px;color:var(--sa-ink);background:white;border-radius:9px;border:1px solid #8494a8;text-overflow:ellipsis;appearance:auto}
 #ds-savings small,#ds-savings .sa-unit{display:block;color:var(--sa-muted);font-size:14px;line-height:1.42;margin-top:6px}
 #ds-savings fieldset{border:none;margin:18px 0 12px;padding:0}
 #ds-savings .sa-choices{display:flex;gap:7px}
@@ -35,6 +35,7 @@ html:has(#ds-savings[open]){overflow:hidden}
 #ds-savings .sa-edit{margin:-12px 0 8px}
 #ds-savings .sa-school{margin:20px 0 5px;font-size:15px;font-weight:550}
 #ds-savings .sa-cost{background:#ecf7f3;border:1px solid #bcdfd2;border-radius:14px;padding:16px 19px;margin:18px 0;color:#134a3a}
+#ds-savings .sa-cost.sa-partial{background:#fff7e9;border-color:#ebca91;color:#693b0a}
 #ds-savings .sa-cost>strong{display:block;font-size:clamp(23px,6vw,34px);line-height:1.25;letter-spacing:-.04em;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
 #ds-savings .sa-cost p{margin:8px 0 0;font-size:14px}
 #ds-savings dl{margin:4px 0 8px}
@@ -61,3 +62,6 @@ html:has(#ds-savings[open]){overflow:hidden}
 }
 
 #ds-savings .sa-main+.sa-split{margin-top:18px}
+
+/* Keep the native select arrow when shared form styles supply an icon. */
+#ds-savings select{background-image:none!important}
