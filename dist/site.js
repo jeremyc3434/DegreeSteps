@@ -109,6 +109,7 @@
       const module=await import('/savings-assessment.js');
       module.openAssessment(action);
     }catch{
+      window.dispatchEvent(new CustomEvent('DegreeSteps:growth',{detail:{event:'assessment_unavailable'}}));
       action.removeAttribute('aria-haspopup');
       action.removeEventListener('click',activate);
       action.textContent='Estimates unavailable. Compare college costs';

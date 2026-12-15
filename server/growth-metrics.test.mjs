@@ -126,7 +126,7 @@ test('funnel v2 events accept only their fixed detail: a provider allowlist for 
  ])assert.equal((await send(f,body)).status,400,JSON.stringify(body));
  const providers=f.sqlite.prepare("SELECT detail FROM growth_daily_counts WHERE event='provider_click' ORDER BY detail").all().map(row=>row.detail);assert.equal(providers.length,8);
  const summary=await (await handleGrowthMetrics(request('/api/admin/growth-summary?days=28',{method:'GET'}),f.env,{now:f.now})).json();
- assert.equal(summary.events.length,28);assert.equal(summary.events.find(row=>row.event==='guided_quiz_started')?.count,0,'the dashboard summary lists the quiz counter');assert.deepEqual(summary.events.slice(-4).map(row=>row.event),['alert_subscribed','alert_unsubscribed','plan_email_requested','plan_email_unsubscribed']);assert.equal(summary.events.find(row=>row.event==='provider_click').count,8);assert.equal(summary.events.find(row=>row.event==='school_email').count,2);
+ assert.equal(summary.events.length,38);assert.equal(summary.events.find(row=>row.event==='guided_quiz_started')?.count,0,'the dashboard summary lists the quiz counter');assert.deepEqual(summary.events.slice(-4).map(row=>row.event),['alert_subscribed','alert_unsubscribed','plan_email_requested','plan_email_unsubscribed']);assert.equal(summary.events.find(row=>row.event==='provider_click').count,8);assert.equal(summary.events.find(row=>row.event==='school_email').count,2);
  assert(summary.rows.some(row=>row.event==='school_email'&&row.detail==='copy'));assert.deepEqual(summary.dimensions.schoolEmailActions,['open','copy']);assert.equal(summary.dimensions.providers.length,8);
  // The database itself refuses details outside the fixed lists, even if a caller bypasses validation.
  assert.throws(()=>f.sqlite.prepare("INSERT INTO growth_daily_counts(day,event,context,plan_id,detail,count) VALUES('2026-11-19','school_inquiry','workspace','','jane@example.com',1)").run(),/CHECK/);
@@ -184,12 +184,15 @@ test('migration 0027 preserves prior context and detail counts',async()=>{
  }finally{db.close();}
 });
 
+const newEstimates=['assessment_no_match','assessment_recovered','assessment_unavailable','assessment_exit_form','assessment_exit_results','assessment_courses_opened'];
+const newWorkspace=['worksheet_ready','save_auth_started','save_dismissed','save_failed'];
+
 test('only coarse conversion counters are accepted and included in owner activity',async t=>{
  const f=fixture(t);
- const estimate=['assessment_started','assessment_results','assessment_plan_selected'];
- const save=['save_requested','email_link_opened','save_signin_returned'];
+ const estimate=['assessment_started','assessment_results','assessment_plan_selected',...newEstimates];
+ const save=['account_plan_saved','save_requested','email_link_opened','save_signin_returned',...newWorkspace];
  for(const event of [...estimate,...save]){
-  for(const extra of [{planId:plan},{email:'secret@example.invalid'},{action:'copy'},{token:'secret'},{credits:30},{mode:'online'},{context:'homeschool'},{context:'email'}]){
+  for(const extra of [{planId:plan},{email:'secret@example.invalid'},{action:'copy'},{token:'secret'},{credits:30},{mode:'online'},{detail:'saved'},{provider:'Sophia'},{action:null},{context:'homeschool'},{context:'email'}]){
    assert.equal((await send(f,{event,context:'workspace',...extra})).status,400);
   }
   if(save.includes(event))assert.equal((await send(f,{event,context:'article'})).status,400);
@@ -231,6 +234,48 @@ test('migration 0030 preserves historical growth and constrains anonymous conver
   for(const invalid of [['assessment_started','article',plan,''],['assessment_results','article','','saved'],['assessment_results','homeschool','',''],['assessment_plan_selected','email','',''],['save_requested','workspace',plan,''],['save_signin_returned','home','',''],['email_link_opened','workspace','','open']]){
    assert.throws(()=>insert.run(...invalid,1),/CHECK/);
   }
+  assert.deepEqual(db.prepare('PRAGMA foreign_key_check').all(),[]);
+ }finally{db.close();}
+});
+
+test('migration 0032 preserves historical activity and limits diagnostic rows to anonymous counts',async()=>{
+ const {DatabaseSync}=await import('node:sqlite');
+ const journal=JSON.parse(readFileSync(new URL('../drizzle/meta/_journal.json',import.meta.url),'utf8')).entries;
+ const index=journal.findIndex(entry=>entry.tag==='0032_conversion_diagnostics');assert.equal(index,32);
+ const db=new DatabaseSync(':memory:');
+ const migrate=entry=>db.exec(readFileSync(new URL('../drizzle/'+entry.tag+'.sql',import.meta.url),'utf8'));
+ try{
+  db.exec('PRAGMA foreign_keys=ON');
+  journal.slice(0,index).forEach(migrate);
+  const insert=db.prepare('INSERT INTO growth_daily_counts(day,event,context,plan_id,detail,count) VALUES(?,?,?,?,?,?)');
+  const first='2026-12-12',second='2026-12-13';
+  for(const row of [
+   [first,'provider_click','school',plan,'Sophia',1000000],
+   [first,'plan_email_requested','degree-plan',plan,'sent',9],
+   [first,'plan_built','homeschool','','',2],
+   [second,'alert_unsubscribed','email',plan,'one-click',4],
+   [first,'assessment_results','home','','',15],
+   [second,'assessment_results','home','','',8],
+   [second,'assessment_results','article','','',12],
+   [second,'save_signin_returned','workspace','','',2]
+  ])insert.run(...row);
+  const history=()=>db.prepare('SELECT * FROM growth_daily_counts ORDER BY day,event,context,plan_id,detail').all();
+  const before=history();
+  for(const event of [...newEstimates,...newWorkspace])assert.throws(()=>insert.run(second,event,'workspace','','',1),/CHECK/);
+  db.exec('BEGIN');
+  migrate(journal[index]);
+  db.exec('COMMIT');
+  assert.deepEqual(history(),before);
+  for(const event of [...newEstimates,...newWorkspace]){
+   const context=newWorkspace.includes(event)?'workspace':'article';
+   for(const [source,planId,detail] of [[context,plan,''],[context,'','saved'],['email','',''],['homeschool','','']]){
+    assert.throws(()=>insert.run(second,event,source,planId,detail,1),/CHECK/);
+   }
+   if(newWorkspace.includes(event))assert.throws(()=>insert.run(second,event,'home','','',1),/CHECK/);
+   insert.run(second,event,context,'','',1);
+  }
+  assert.equal(history().length,before.length+10);
+  assert.equal(db.prepare('PRAGMA integrity_check').get().integrity_check,'ok');
   assert.deepEqual(db.prepare('PRAGMA foreign_key_check').all(),[]);
  }finally{db.close();}
 });

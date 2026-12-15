@@ -85,49 +85,101 @@ function resultCard(plan,credits){
     </details>
   </div>`;
 }
-function mount(dialog,data){
+function labelChoices(answers,choices){
+  const changes={
+    school:'Other schools',
+    subject:'Other subjects',
+    modality:answers.modality==='online'?'On campus':'Online',
+    level:answers.level==='associate'?'Bachelor’s degrees':'Associate degrees'
+  };
+  return choices.map(choice=>({...choice,label:choice.changes.map(field=>changes[field]).join(' + ')}));
+}
+function alternativesView(data,answers,choices){
+  const format={online:'Online',campus:'On campus'};
+  const level={bachelor:'Bachelor’s',associate:'Associate'};
+  const initial=[data.subjects[answers.subject],answers.school,level[answers.level],format[answers.modality]].filter(Boolean);
+  return '<p class="sa-filters">'+initial.map(esc).join(' · ')+'</p>'+
+    (choices.length?'<p>Which preferences would you change? We’ll keep the rest of your search the same.</p>'+
+    '<div class="sa-alternatives">'+choices.map((choice,index)=>{
+      const n=choice.plans.length;
+      return '<button type="button" data-alternative="'+index+'"><span>'+esc(choice.label)+'</span>'+
+        '<span>'+n+' plan'+(n===1?'':'s')+' <span aria-hidden="true">→</span></span></button>';
+    }).join('')+'</div>':'<p>We don’t have a reviewed estimate for this combination. You can still explore the degree finder.</p>')+
+    '<a class="sa-browse" href="/start.html">Explore more degrees</a>';
+}
+function mount(dialog,data,stage){
   const anchor=data.plans.find(plan=>plan.page===location.pathname);
   const body=dialog.querySelector('.sa-body');
   body.innerHTML='<div class="sa-questions">'+questionForm(data,anchor)+'</div><div class="sa-results" hidden></div>';
   const questions=body.querySelector('.sa-questions'),form=body.querySelector('form'),results=body.querySelector('.sa-results');
   const focus=node=>{dialog.scrollTop=0;node.focus({preventScroll:true});};
+  const engine=window.DegreeSavingsAssessment;
+  let matches=[],choices=[],credits=0;
   function selectPlan(index){
     const plan=matches[index];
     if(!plan)return;
     results.querySelector('.sa-current').innerHTML=resultCard(plan,credits);
     focus(results.querySelector('h3'));
   }
-  let matches=[],credits=0;
-  focus(questions.querySelector('h2'));
-  form.addEventListener('submit',event=>{
-    event.preventDefault();
-    const answers=Object.fromEntries(new FormData(form));
-    credits=Number(answers.credits)||0;
-    matches=window.DegreeSavingsAssessment.assess(data,{...answers,credits,planId:anchor?.id});
-    results.innerHTML=`<button type="button" class="sa-edit" data-edit-estimate>← Change answers</button>
-      <h2 id="sa-result-title" tabindex="-1">${matches.length?matches.length+' matching plan'+(matches.length===1?'':'s'):'No reviewed match yet'}</h2>
-      ${matches.length===0?`<p>We don’t have a reviewed estimate for this combination. Try another format or school, or explore the full degree finder.</p><a class="sa-main" href="/start.html">Explore more degrees</a>`:
-      (matches.length>1?`<label for="sa-compare">Compare another plan</label><select id="sa-compare">${options(matches.map((p,i)=>[i,p.school+' · '+p.title+' · '+displayMode(p)]),0)}</select>`:'')+'<div class="sa-current"></div>'}`;
+  function display(plans,alternative){
+    matches=plans;
+    const title=matches.length?matches.length+' matching plan'+(matches.length===1?'':'s'):'No reviewed match yet';
+    results.innerHTML='<button type="button" class="sa-edit" data-edit-estimate>← Change answers</button>'+
+      '<h2 id="sa-result-title" tabindex="-1">'+title+'</h2>';
+    if(matches.length){
+      stage('results');
+      if(alternative){
+        results.insertAdjacentHTML('beforeend','<div class="sa-revised"><span>'+esc(alternative.label)+'</span><button type="button" data-show-options>Other options</button></div>');
+        measure('assessment_recovered');
+      }
+      if(matches.length>1)results.insertAdjacentHTML('beforeend','<label for="sa-compare">Compare another plan</label><select id="sa-compare">'+
+        options(matches.map((p,i)=>[i,p.school+' · '+p.title+' · '+displayMode(p)]),0)+'</select>');
+      results.insertAdjacentHTML('beforeend','<div class="sa-current">'+resultCard(matches[0],credits)+'</div>');
+      measure('assessment_results');
+    }else{
+      stage('no-match');
+      results.insertAdjacentHTML('beforeend',alternativesView(data,Object.fromEntries(new FormData(form)),choices));
+    }
     questions.hidden=true;
     results.hidden=false;
     dialog.setAttribute('aria-labelledby','sa-result-title');
-    if(matches.length){
-      results.querySelector('.sa-current').innerHTML=resultCard(matches[0],credits);
-      measure('assessment_results');
-    }
     focus(results.querySelector('h2'));
+  }
+  stage('form');
+  focus(questions.querySelector('h2'));
+  form.addEventListener('submit',event=>{
+    event.preventDefault();
+    const input={...Object.fromEntries(new FormData(form)),planId:anchor?.id};
+    credits=Number(input.credits)||0;
+    const plans=engine.assess(data,{...input,credits});
+    choices=plans.length?[]:labelChoices(input,engine.alternatives(data,{...input,credits}));
+    display(plans);
+    if(!plans.length)measure('assessment_no_match');
   });
   results.addEventListener('change',event=>{
     if(event.target.id==='sa-compare')selectPlan(Number(event.target.value));
   });
   results.addEventListener('click',event=>{
     if(event.target.closest('[data-edit-estimate]')){
+      stage('form');
       results.hidden=true;
       questions.hidden=false;
       dialog.setAttribute('aria-labelledby','savings-title');
       focus(form.elements.subject);
+      return;
     }
-    if(event.target.closest('[data-build-estimate]'))measure('assessment_plan_selected');
+    const button=event.target.closest('[data-alternative]');
+    if(button){
+      const choice=choices[Number(button.dataset.alternative)];
+      if(choice)display(choice.plans,choice);
+      return;
+    }
+    if(event.target.closest('[data-show-options]')){display([]);return;}
+    const build=event.target.closest('[data-build-estimate]');
+    if(!event.defaultPrevented && (build||event.target.closest('.sa-links a'))){
+      stage('continued');
+      measure(build?'assessment_plan_selected':'assessment_courses_opened');
+    }
   });
 }
 export function openAssessment(action){
@@ -135,21 +187,46 @@ export function openAssessment(action){
   const dialog=document.createElement('dialog');
   dialog.id='ds-savings';
   dialog.setAttribute('aria-labelledby','savings-title');
-  dialog.innerHTML='<button type="button" class="sa-close" aria-label="Close estimate">×</button><div class="sa-body"><h2 id="savings-title" role="status">Loading reviewed plans…</h2></div>';
+  dialog.innerHTML='<button type="button" class="sa-close" aria-label="Close estimate">×</button><div class="sa-body"></div>';
   document.body.append(dialog);
+  // The phase is local to this dialog. A tab switch is not an exit. A no-match
+  // or load error already has a dedicated counter and must not look like a close.
+  let phase='loading';
+  function exit(){
+    if(phase==='form')measure('assessment_exit_form');
+    if(phase==='results')measure('assessment_exit_results');
+  }
+  window.addEventListener('pagehide',exit);
   dialog.querySelector('.sa-close').onclick=()=>dialog.close();
-  dialog.onclose=()=>{dialog.remove();action.focus({preventScroll:true});};
+  dialog.onclose=()=>{
+    window.removeEventListener('pagehide',exit);
+    exit();
+    dialog.remove();
+    action.focus({preventScroll:true});
+  };
+  const body=dialog.querySelector('.sa-body');
+  async function load(){
+    phase='loading';
+    body.innerHTML='<h2 id="savings-title" tabindex="-1" role="status">Loading reviewed plans…</h2>';
+    try{
+      loaded??=fetch('/data/savings-assessment.json',{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000)})
+        .then(response=>{if(!response.ok)throw Error();return response.json();});
+      const data=await loaded;
+      if(!dialog.open)return;
+      if(!window.DegreeSavingsAssessment.assess(data).length)throw Error();
+      mount(dialog,data,value=>{phase=value;});
+    }catch{
+      loaded=null;
+      if(!dialog.open)return;
+      phase='unavailable';
+      measure('assessment_unavailable');
+      body.innerHTML='<h2 id="savings-title" role="alert">We couldn’t load estimates.</h2><button type="button" class="sa-main">Try again</button><a class="sa-browse" href="/degree-plans/">Browse degree plans</a>';
+      const retry=body.querySelector('button');
+      retry.onclick=load;
+      retry.focus();
+    }
+  }
   dialog.showModal();
   measure('assessment_started');
-  loaded??=fetch('/data/savings-assessment.json',{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000)})
-    .then(response=>{if(!response.ok)throw Error();return response.json();});
-  loaded.then(data=>{
-    if(!dialog.open)return;
-    if(!window.DegreeSavingsAssessment.assess(data).length)throw Error();
-    mount(dialog,data);
-  }).catch(()=>{
-    loaded=null;
-    if(!dialog.open)return;
-    dialog.querySelector('.sa-body').innerHTML='<h2 id="savings-title" role="alert">We couldn’t load estimates.</h2><p>Close and try again, or see the degree plans with their course lists.</p><a class="sa-main" href="/degree-plans/">Browse degree plans</a>';
-  });
+  void load();
 }

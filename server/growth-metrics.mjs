@@ -2,9 +2,9 @@
 const DegreeGrowthMetrics=(()=>{
   'use strict';
   // These anonymous counters never include answers, plan IDs, tokens or user details.
-  const ASSESSMENT_EVENTS=['assessment_started','assessment_results','assessment_plan_selected'];
-  const SAVE_EVENTS=['email_link_opened','save_requested','save_signin_returned'];
-  const EVENTS=['landing_view','plan_previewed','course_saved','plan_started','account_plan_saved','first_task_completed','finder_used','guided_started','guided_quiz_started','guided_results','plan_built','credits_worth_used','transfer_page_view','provider_click','school_email','share_link_copied','school_inquiry','plan_review_request',...ASSESSMENT_EVENTS,...SAVE_EVENTS];
+  const ASSESSMENT_EVENTS=['assessment_started','assessment_results','assessment_plan_selected','assessment_no_match','assessment_recovered','assessment_unavailable','assessment_exit_form','assessment_exit_results','assessment_courses_opened'];
+  const SAVE_EVENTS=['account_plan_saved','email_link_opened','save_requested','save_signin_returned','worksheet_ready','save_auth_started','save_dismissed','save_failed'];
+  const EVENTS=['landing_view','plan_previewed','course_saved','plan_started','first_task_completed','finder_used','guided_started','guided_quiz_started','guided_results','plan_built','credits_worth_used','transfer_page_view','provider_click','school_email','share_link_copied','school_inquiry','plan_review_request',...ASSESSMENT_EVENTS,...SAVE_EVENTS];
   // Recorded only by the server after a verified account action (email plan alerts); never accepted from browsers.
   const SERVER_EVENTS=['alert_subscribed','alert_unsubscribed','plan_email_requested','plan_email_unsubscribed'],ALL_EVENTS=[...EVENTS,...SERVER_EVENTS];
   const ALERT_UNSUBSCRIBE_METHODS=['settings','link','one-click'];

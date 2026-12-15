@@ -566,6 +566,22 @@ if(typeof module==='object'&&module['exports'])module['exports']={reviewedBaseli
     if(!node){if(!show||!$('sheet-school-check'))return;node=document.createElement('p');node.id='sheet-freshness';node.className='sheet-freshness';node.setAttribute('role','note');$('sheet-school-check').before(node);}
     if(node.textContent!==text)node.textContent=text;node.hidden=!show;
   }
+  // A plan choice can lead to a review screen or fail to load. Count only
+  // usable worksheets for catalog routes, once per page, without an ID.
+  let worksheetCounted=false;
+  function worksheetRendered(){
+    if(worksheetCounted||task||printView||location.pathname!=='/plan.html'||state.sheet?.isExample||
+       !mapAvailable||targetReviewNeeded||!plan?.validation?.academicCountsValid||!plan.rows?.length||
+       !program?.id||!pathway?.id||state.selectedPathwayId!==pathway.id)return;
+    const visiblePlan=plan;
+    // Reuse the existing index request. A missing index suppresses measurement.
+    Promise.resolve().then(()=>planIndexPromise).then(index=>{
+      if(worksheetCounted||visiblePlan!==plan||index?.plans?.[pathway.id]?.modelId!==program.id||
+         !$('sheet-error').hidden||$('sheet-workspace').hidden)return;
+      worksheetCounted=true;
+      growth('worksheet_ready');
+    });
+  }
   function render({persist=true}={}) {
     assertCurrentDraft();
     const starter=window.DegreeStarterWorkspace?.entryFor(state);
@@ -583,7 +599,7 @@ if(typeof module==='object'&&module['exports'])module['exports']={reviewedBaseli
     updateSavings();
     renderGlance();
     renderAlerts();
-    if(simplePlan()){renderCoursePlan();mountTransferCapacity();renderChecklist();restoreWorksheetFocus(focusId,focusKind,focusRow);focusHeadingOnce();if(!task)loadOutcomes();return;}
+    if(simplePlan()){renderCoursePlan();mountTransferCapacity();renderChecklist();restoreWorksheetFocus(focusId,focusKind,focusRow);focusHeadingOnce();if(!task)loadOutcomes();worksheetRendered();return;}
     if($('sheet-route'))$('sheet-route').innerHTML='';
     if($('sheet-next'))$('sheet-next').innerHTML='';
     renderChecklist();
@@ -601,6 +617,7 @@ if(typeof module==='object'&&module['exports'])module['exports']={reviewedBaseli
     restoreWorksheetFocus(focusId,focusKind,focusRow);focusHeadingOnce();
     mountTransferCapacity();
     if(!task)loadOutcomes();
+    worksheetRendered();
   }
   function starterContext(entry){return {state,entry,catalog,saved:saveOK,openDialog,closeDialog:()=>closeDialog(true),onNotice:announce,beforeNavigate:()=>{assertCurrentDraft();if(!saveOK)throw Error('Your plan could not be saved. Keep this page open and try again before adding courses.');},onChange:next=>{
     assertCurrentDraft();const previous=state;AuditCurriculum.validatePrivateWork(next);state=next;attachPrivateCurricula(next);

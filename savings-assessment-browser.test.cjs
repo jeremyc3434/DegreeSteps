@@ -48,6 +48,18 @@ async function check(browser,width){
     await panel.getByRole('button',{name:/Show my options/}).click();
     await panel.getByText('No reviewed match yet').waitFor();
     assert.equal(await link.count(),0);
+    await take('no-match');
+    await fits();
+    await panel.getByRole('button',{name:/Online.*3 plans/}).click();
+    assert.match(await panel.locator('.sa-school').innerText(),/Online/);
+    assert.match(await panel.innerText(),/45 credits/);
+    await panel.getByRole('button',{name:'Other options'}).click();
+    await panel.getByRole('button',{name:/Other subjects.*3 plans/}).click();
+    assert.match(await panel.locator('.sa-school').innerText(),/On campus/);
+    await panel.locator('[data-edit-estimate]').click();
+    assert.equal(await panel.locator('#sa-subject').inputValue(),'faith');
+    assert(await panel.getByRole('radio',{name:'On campus'}).isChecked());
+    assert.equal(await panel.locator('#sa-credits').inputValue(),'45');
     await page.keyboard.press('Escape');
     await panel.waitFor({state:'detached'});
     assert(await open.evaluate(node=>node===document.activeElement));
@@ -82,10 +94,46 @@ async function check(browser,width){
       if(path.includes('/schools/'))assert.equal(await panel.locator('#sa-school').inputValue(),'Liberty University');
       await fits();
     }
-    await context.route(origin+'/data/savings-assessment.json',route=>route.fulfill({status:503,body:'Unavailable'}));
+    await page.goto(origin+'/');
+    await open.click();
+    await panel.getByRole('button',{name:/Show my options/}).click();
+    await panel.locator('.sa-links a').first().click();
+    await page.waitForURL(url=>url.pathname.startsWith('/degree-plans/'));
+    let failedLoad=false;
+    await context.route(origin+'/data/savings-assessment.json',route=>{
+      if(failedLoad)return route.fallback();
+      failedLoad=true;
+      return route.fulfill({status:503,body:'Unavailable'});
+    });
     await page.goto(origin+'/');
     await open.click();
     await panel.getByRole('link',{name:'Browse degree plans'}).waitFor();
+    await panel.getByRole('button',{name:'Try again'}).click();
+    await panel.getByRole('button',{name:/Show my options/}).click();
+    await panel.getByRole('button',{name:'Close estimate'}).click();
+    await panel.waitFor({state:'detached'});
+    await page.waitForFunction(()=>document.activeElement?.matches('[data-savings-open]'));
+    await page.goto(origin+'/');
+    const signalled=events.filter(e=>e.event?.startsWith('assessment_'));
+    for(const payload of signalled)assert.deepEqual(Object.keys(payload).sort(),['context','event']);
+    for(const key of ['no_match','recovered','exit_form','exit_results','unavailable','courses_opened']){
+      assert(signalled.some(e=>e.event==='assessment_'+key),'observed '+key);
+    }
+    const byHome=key=>signalled.filter(e=>e.context==='home'&&e.event==='assessment_'+key).length;
+    assert.equal(byHome('recovered'),1);
+    assert.equal(byHome('exit_results'),1,'leaving for course details is not an exit');
+    assert.equal(byHome('exit_form'),1);
+    assert.equal(byHome('unavailable'),1);
+    const before=events.length;
+    await page.evaluate(()=>localStorage.setItem('degreesteps-growth-choice-v1','off'));
+    await open.click();
+    await panel.locator('#sa-subject').selectOption('faith');
+    await panel.getByRole('radio',{name:'On campus'}).check();
+    await panel.getByRole('button',{name:/Show my options/}).click();
+    await panel.locator('[data-alternative]').first().click();
+    await panel.getByRole('button',{name:'Close estimate'}).click();
+    await panel.waitFor({state:'detached'});
+    assert(!events.slice(before).some(e=>e.event.startsWith('assessment_')));
     assert.deepEqual(issues,[]);
     console.log('PASS calculator, sources, worksheet handoff, drop-off counters, fallback and mobile layout',width);
   }finally{await context.close();}

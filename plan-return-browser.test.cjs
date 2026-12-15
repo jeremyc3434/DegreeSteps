@@ -20,6 +20,13 @@ async function run(browser,width) {
     state.learning=[{id:'taking-writing',provider:'Sophia',code:'SOPH-0015',title:'English Composition I',credits:3,
       creditSystem:'semester',status:'in-progress',evaluations:[]}];
     await context.addInitScript(({key,state})=>{if(!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify(state));},{key,state});
+    await context.addInitScript(()=>{
+      window.worksheetEvents=[];
+      window.addEventListener('DegreeSteps:growth',e=>{
+        if(['worksheet_ready','save_requested','save_auth_started','save_dismissed','save_failed','account_plan_saved'].includes(e.detail.event))
+          window.worksheetEvents.push(e.detail);
+      });
+    });
     const page = await context.newPage(), errors = [];
     page.on('pageerror',error=>errors.push(error.message));
     await page.goto(origin+'/plan.html');
@@ -30,6 +37,7 @@ async function run(browser,width) {
     assert.equal(await header.locator('.plan-return-task').count(),2);
     assert.equal(await page.locator('[data-degree-active]').textContent(),'3');
     assert.ok((await page.locator('[data-summary-cost]').textContent()).trim().length);
+    await page.waitForFunction(()=>window.worksheetEvents.some(item=>item.event==='worksheet_ready'));
     await header.locator('[data-open-plan-save]').click();
     await page.locator('#degree-plan-save-dialog[open] [data-plan-save-signin]').waitFor();
     await page.keyboard.press('Escape');
@@ -45,6 +53,10 @@ async function run(browser,width) {
     await header.locator('[data-plan-task=""]').click();
     assert.equal(await details.locator('textarea').inputValue(),'Unsubmitted note');
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
+    assert.deepEqual(await page.evaluate(()=>window.worksheetEvents),[
+      {event:'worksheet_ready',context:'workspace'},
+      {event:'save_dismissed',context:'workspace'}
+    ]);
     assert.deepEqual(errors,[]);
     console.log('PASS '+width+'px returning course, credit progress, estimate, save review and focused private checklist');
   } finally {await context.close();}

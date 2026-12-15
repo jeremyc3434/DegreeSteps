@@ -10,11 +10,13 @@ The optional semester-credit answer stays in memory. It illustrates how many of 
 
 ## What to measure
 
-Open the Owner Console's marketing activity report. Compare like date ranges after rollout, grouped by entry point. The counts track actions. One person can take multiple actions or return on another device. Privacy controls, disabled scripts and network failures can suppress counts. There is no identity stitching or claim of a unique-student conversion rate.
+Open [Marketing activity](https://degreesteps.com/owner.html#marketing/activity) in the Owner Console. Compare the same entry points over full UTC days after rollout. Each new signal counts at most once per page load and entry category. A single visitor can trigger multiple signals or return on another device. Earlier dates have no history for new signals. Browser opt-outs, Global Privacy Control, Do Not Track and network failures can suppress counts. The report cannot identify students, reconstruct an individual journey or calculate a unique-student conversion rate.
 
-- Starts without results can indicate no matching estimate, abandonment or a loading error. Check each path before changing the form.
-- Results without plan selections call for a review of the comparison, price scope and next action. A selection is a click. Use plan starts to confirm worksheet activity.
-- A reopened email link, a request to save and a return from sign-in have separate counters. Private saves count successful account writes. Never infer a save from a signup or a link click.
+- Check loading and save errors first. Try the calculator again or reproduce the save with a test account. A student can hit an error and later succeed.
+- When there’s no exact match, the calculator offers up to three ways to change the search using reviewed plans. It keeps the original answers and waits for the student to choose. Both a missing match and a recovery can count on the same page.
+- Form and result exits track closing the calculator or leaving the page before continuing. Switching tabs does not count. An empty result or a loading error has its own counter. A course review is a separate next step.
+- Plan selections measure clicks. A worksheet display requires a usable mapped worksheet and can include a return visit. These counters cover different pages. Subtracting one from the other will give a misleading estimate of lost students.
+- An email link open, a save request, leaving to sign in, returning, cancelling and a failed save have separate counters. A successful save requires a confirmed account write, including saves from My Account. Closing the dialog after requesting an email link can count as a dismissal. A link request alone never confirms an account save.
 
 For a returning student, My plan shows the current course or next checklist task with the plan's existing progress and estimates. Signing in and saving are optional. An email link first opens the plan review. Check the conflict screen when that browser already has work.
 
@@ -28,4 +30,4 @@ The scheduled Worker checks for tips on days 2, 5, 10 and 21. It skips missed da
 
 ## Release checks
 
-Use `npm run build`, `npm test` and `npm run check:source`. Run the Chromium fixtures `plan-email-browser.test.cjs`, `savings-assessment-browser.test.cjs`, `plan-return-browser.test.cjs` and `welcome-settings-browser.test.cjs` with Playwright available and CHROMIUM_PATH set. They isolate network requests. Migration 0030 preserves historical event counts. Migration 0031 adds empty tables for the new series. The staging and production checks require the exact built assets on the host. Check both before announcing availability.
+Use `npm run build`, `npm test` and `npm run check:source`. Run the Chromium fixtures `growth-journey-browser.test.cjs`, `account-browser.test.cjs`, `plan-email-browser.test.cjs`, `savings-assessment-browser.test.cjs`, `plan-return-browser.test.cjs` and `welcome-settings-browser.test.cjs` with Playwright available and CHROMIUM_PATH set. They isolate network requests. Migration 0030 preserves historical event counts. Migration 0031 adds empty tables for the new series. Migration 0032 expands the allowed events and copies existing counts intact. The new events accept only the event name and entry category. The staging and production checks require the exact built assets on the host. Check both before announcing availability.
