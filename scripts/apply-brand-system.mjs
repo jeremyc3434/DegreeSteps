@@ -91,6 +91,10 @@ export function applyExperience(source,name){
   if(privateConsole)next=next.replace(/<script\b[^>]*\bsrc=["']\/?app-shell\.js["'][^>]*>\s*<\/script>/gi,'');
   // Reachable workspace tools share the same navigation, including pages that previously omitted it.
   if(selected.workspace&&!['owner.html','audit.html','guided.html'].includes(name)&&!shellTag.test(next))next=next.replace(/<\/head>/i,'<script src="/app-shell.js" defer></script></head>');
+  // Keep existing page-specific style order. A newly wired shell also needs its icon sizing and layout.
+  if(shellTag.test(next)&&!/<link\b[^>]*\bhref=["']\/?app-shell\.css(?:[?#][^"']*)?["']/i.test(next)){
+    next=next.replace(shellTag,tag=>'<link rel="stylesheet" href="/app-shell.css">'+tag);
+  }
   if(!localFeedback&&!privateConsole){if(shellTag.test(next))next=next.replace(shellTag,tag=>'<script src="/site-header.js" defer></script>'+tag);else scripts.unshift('site-header.js');}
   // On the workspace the email script runs before the planner (not deferred) so a reopen link leaves before the local draft is read.
   const emailScript=localFeedback||privateConsole||!planEmailPage(name,source)?'':name==='plan.html'?'<script src="/plan-email.js"></script>':'<script src="/plan-email.js" defer></script>';

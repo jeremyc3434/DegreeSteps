@@ -142,6 +142,12 @@ test('the build loads the header builder before the workspace shell, once, on ev
  const source='<!doctype html><html><head><script src="app-shell.js" defer></script></head><body></body></html>';
  const once=applyExperience(source,'plan.html').html,twice=applyExperience(once,'plan.html').html;
  assert.equal(once,twice,'wiring is idempotent');
+ assert.equal((twice.match(/app-shell\.css/g)||[]).length,1);
+ for(const file of ['growth.html','coverage.html','plan-starter-review.html']){
+  const page=read('dist/'+file);
+  assert.equal((page.match(/app-shell\.css/g)||[]).length,1,file);
+  assert.equal(applyExperience(page,file).html,page,file+' is stable across builds');
+ }
  assert.equal((twice.match(/site-header\.js/g)||[]).length,1);
  assert(twice.indexOf('/site-header.js')<twice.indexOf('app-shell.js'),'header builder runs first');
  for(const file of ['plan.html','programs.html','portal.html','community.html','account.html','courses.html']){const html=read('dist/'+file);assert(html.indexOf('/site-header.js')>-1&&html.indexOf('/site-header.js')<html.indexOf('app-shell.js'),file);}

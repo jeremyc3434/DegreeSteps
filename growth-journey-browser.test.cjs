@@ -56,8 +56,17 @@ async function run(browser,width) {
       assert.equal(row.plan_id,'');
       assert.equal(row.detail,'');
     }
-    await page.goto(origin+'/growth.html?ownerEmbed=1');
-    const report=page.locator('#growth-report');
+    await page.goto(origin+'/growth.html');
+    await page.locator('#growth-report').waitFor();
+    const title=await page.locator('#growth-main h1').boundingBox();
+    assert(title&&title.y>=0&&title.y<450,'Standalone title visible above the fold');
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+    await context.route(origin+'/api/owner/session',route=>route.fulfill({json:{authorized:true,owner:{id:'example-owner'}}}));
+    await page.goto(origin+'/owner.html#marketing/activity');
+    const activity=page.frameLocator('#owner-embedded-workspace');
+    const report=activity.locator('#growth-report');
+    await activity.locator('body.owner-console-embedded').waitFor();
+    await activity.locator('.dp-shell-header').waitFor({state:'hidden'});
     await report.waitFor();
     const html=await report.innerText();
     assert.match(html,/Alternatives chosen\s+1/);
@@ -65,12 +74,13 @@ async function run(browser,width) {
     assert.match(html,/Result exits\s+1/);
     assert.doesNotMatch(html,/Religion & ministry|37 credits|faith/);
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+    assert(await activity.locator('body').evaluate(body=>body.scrollWidth<=body.ownerDocument.documentElement.clientWidth+1));
     if(process.env.DS_ASSESSMENT_CAPTURES)await page.screenshot({path:process.env.DS_ASSESSMENT_CAPTURES+'/owner-'+width+'.png'});
     authorized=false;
-    await page.locator('#growth-range-form button').click();
-    await page.locator('#growth-gate').waitFor();
+    await activity.locator('#growth-range-form button').click();
+    await activity.locator('#growth-gate').waitFor();
     assert.equal(await report.isVisible(),false);
-    assert.equal(await page.locator('#growth-conversions').textContent(),'');
+    assert.equal(await activity.locator('#growth-conversions').textContent(),'');
     assert.deepEqual(errors,[]);
     console.log('PASS',width,'calculator, anonymous SQL counters, owner report and access removal');
   }finally{await context.close();db.close();}
