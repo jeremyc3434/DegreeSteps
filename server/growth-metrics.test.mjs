@@ -190,7 +190,7 @@ const newWorkspace=['worksheet_ready','save_auth_started','save_dismissed','save
 test('only coarse conversion counters are accepted and included in owner activity',async t=>{
  const f=fixture(t);
  const estimate=['assessment_started','assessment_results','assessment_plan_selected',...newEstimates];
- const save=['save_requested','email_link_opened','save_signin_returned',...newWorkspace];
+ const save=['account_plan_saved','save_requested','email_link_opened','save_signin_returned',...newWorkspace];
  for(const event of [...estimate,...save]){
   for(const extra of [{planId:plan},{email:'secret@example.invalid'},{action:'copy'},{token:'secret'},{credits:30},{mode:'online'},{detail:'saved'},{provider:'Sophia'},{action:null},{context:'homeschool'},{context:'email'}]){
    assert.equal((await send(f,{event,context:'workspace',...extra})).status,400);

@@ -82,7 +82,7 @@ test('recorded failures take priority over voluntary exits, with dated evidence 
  assert.match(html,/Sign-in or signup starts<\/dt><dd>8<\/dd>/);
  assert.match(html,/Signed-in returns<\/dt><dd>10<\/dd>/);
  assert.match(html,/Confirmed saves<\/dt><dd>20<\/dd>/);
- assert.match(html,/Closed before saving<\/dt><dd>16<\/dd>/);
+ assert.match(html,/Closed without an account save<\/dt><dd>16<\/dd>/);
  assert.doesNotMatch(html,/%|conversion rate|lost students|drop.off rate|<td>-\d/);
 });
 test('a sparse sample gets a manual check and never becomes an inferred funnel',async()=>{

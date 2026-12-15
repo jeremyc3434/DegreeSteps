@@ -15,7 +15,7 @@
  const saves=[
   ['save_requested','Save requests'],['save_auth_started','Sign-in or signup starts'],
   ['save_signin_returned','Signed-in returns'],['account_plan_saved','Confirmed saves'],
-  ['save_dismissed','Closed before saving'],['save_failed','Save errors']
+  ['save_dismissed','Closed without an account save'],['save_failed','Save errors']
  ];
  const planning=[
   ['worksheet_ready','Worksheets displayed'],['plan_email_requested','Link requests'],['email_link_opened','Links reopened']
@@ -25,7 +25,7 @@
   ['assessment_unavailable','Load errors','Check the calculator','Open the estimate on a phone and make sure the form and reviewed plans load.'],
   ['assessment_exit_form','Form exits','Review the estimate form','Check the form on a phone. Can someone who doesn’t know their credit count get results?'],
   ['assessment_exit_results','Result exits','Review the results screen','Check how easy it is to compare a second plan and find “Build this plan” on a phone.'],
-  ['save_dismissed','Save dismissals','Review the save prompt','Check that the plan name and the reason to create an account are clear before sign-in.'],
+  ['save_dismissed','Save dismissals','Review the save prompt','Some students request an email link instead. Check that both options are clear before sign-in.'],
   ['assessment_no_match','No matches','Review degree coverage','Test common school and format combinations. Check whether the suggested alternatives keep the original subject.']
  ];
  const format=n=>count(n).toLocaleString('en-US');

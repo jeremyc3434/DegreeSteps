@@ -16,7 +16,7 @@ Open [Marketing activity](https://degreesteps.com/owner.html#marketing/activity)
 - When there’s no exact match, the calculator offers up to three ways to change the search using reviewed plans. It keeps the original answers and waits for the student to choose. Both a missing match and a recovery can count on the same page.
 - Form and result exits track closing the calculator or leaving the page before continuing. Switching tabs does not count. An empty result or a loading error has its own counter. A course review is a separate next step.
 - Plan selections measure clicks. A worksheet display requires a usable mapped worksheet and can include a return visit. These counters cover different pages. Subtracting one from the other will give a misleading estimate of lost students.
-- An email link open, a save request, leaving to sign in, returning, cancelling and a failed save have separate counters. A successful save requires a confirmed account write, including saves from My Account. Signing in alone leaves the draft untouched.
+- An email link open, a save request, leaving to sign in, returning, cancelling and a failed save have separate counters. A successful save requires a confirmed account write, including saves from My Account. Closing the dialog after requesting an email link can count as a dismissal. A link request alone never confirms an account save.
 
 For a returning student, My plan shows the current course or next checklist task with the plan's existing progress and estimates. Signing in and saving are optional. An email link first opens the plan review. Check the conflict screen when that browser already has work.
 

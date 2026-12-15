@@ -11,7 +11,7 @@
     ['assessment_no_match','No matching plan'],['assessment_recovered','Alternatives chosen'],
     ['assessment_exit_form','Estimate form exits'],['assessment_exit_results','Estimate result exits'],
     ['assessment_courses_opened','Course links opened from estimates'],['save_auth_started','Sign-in or signup starts to save'],
-    ['save_dismissed','Save closed before confirmation'],['save_failed','Save errors']
+    ['save_dismissed','Closed without an account save'],['save_failed','Save errors']
   ];
   const TOOLS=[['assessment_started','Savings estimates started'],['assessment_results','Estimate results shown'],['assessment_plan_selected','Plans selected from estimates'],['email_link_opened','Plan and guide links reopened'],['save_requested','Account saves requested'],['save_signin_returned','Returns after sign-in to save'],['first_task_completed','First tasks completed'],['finder_used','Plan finder used'],['guided_quiz_started','Help me choose quiz opened'],['guided_started','Guided planner started'],['guided_results','Guided planner showed results'],['credits_worth_used','Credits-worth ranking computed'],['transfer_page_view','Transfer course pages viewed']];
   const HOMESCHOOL=[['landing_view','Homeschool guide page views'],['finder_used','Planner opens from homeschool links'],['plan_built','Plan build requests from homeschool links'],['course_saved','Course finder pages with a candidate save']];

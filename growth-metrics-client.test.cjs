@@ -97,7 +97,7 @@ test('revenue-feature events: school_inquiry sends only action submitted, plan_r
 
 const estimateCounters=['assessment_started','assessment_results','assessment_plan_selected','assessment_no_match',
  'assessment_recovered','assessment_unavailable','assessment_exit_form','assessment_exit_results','assessment_courses_opened'];
-const workspaceCounters=['email_link_opened','save_requested','save_signin_returned','worksheet_ready','save_auth_started',
+const workspaceCounters=['account_plan_saved','email_link_opened','save_requested','save_signin_returned','worksheet_ready','save_auth_started',
  'save_dismissed','save_failed'];
 
 test('estimate, save and email actions record a single coarse event without transmitted identifiers or answers',async()=>{
