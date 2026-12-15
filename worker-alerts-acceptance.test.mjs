@@ -5,7 +5,7 @@ import {readFileSync} from 'node:fs';
 import {createTrustedDatabase} from './scripts/d1-snapshot.mjs';
 
 const origin='https://alerts.synthetic.invalid',uuid='22222222-2222-4222-8222-222222222222',student='sb-'+uuid,KEY='re_worker_test_key_not_real_0001';
-const workers=await Promise.all([['Sites','./outputs/site/dist/server/index.js'],['native','./outputs/cloudflare/runtime/worker.mjs']].map(async([kind,path])=>({kind,worker:(await import('data:text/javascript;base64,'+readFileSync(new URL(path,import.meta.url)).toString('base64'))).default})));
+const workers=await Promise.all([['Sites','./outputs/site/dist/server/index.js'],['native','./outputs/cloudflare/runtime/worker.mjs']].map(async([kind,path])=>({kind,worker:(await import(kind==='native'?new URL(path,import.meta.url):'data:text/javascript;base64,'+readFileSync(new URL(path,import.meta.url)).toString('base64'))).default})));
 const index=JSON.parse(readFileSync(new URL('./dist/data/plan-library-index.json',import.meta.url),'utf8')).plans;
 const registry=JSON.parse(readFileSync(new URL('./dist/data/curriculum-registry.json',import.meta.url),'utf8')).models;
 const planId='liberty-business-residential',entry=registry.find(item=>item.id===index[planId].modelId);
@@ -51,5 +51,51 @@ for(const {kind,worker}of workers){
     const listed=await (await worker.fetch(new Request(origin+'/api/alerts/subscriptions',{headers:{Cookie:cookie}}),f.env,f.ctx)).text();assert(!listed.includes(KEY));
     const removed=await worker.fetch(write('/api/portal/plans/'+portalPlanId,'DELETE',{revision:1}),f.env,f.ctx);assert.equal(removed.status,200);
     assert.equal(f.sqlite.prepare('SELECT count(*) AS n FROM plan_alert_subscriptions').get().n,0);assert.equal(f.sqlite.prepare('SELECT count(*) AS n FROM plan_alert_tokens').get().n,0);
+  });
+  test(kind+': planning tips require a separate choice on the signed-in account, use the scheduled job and stop on plan deletion',async t=>{
+    const f=fixture(t,{WELCOME_EMAILS_ENABLED:'1'});
+    const call=(request,env=f.env)=>worker.fetch(request,env,f.ctx);
+    const settings=()=>new Request(origin+'/api/welcome',{headers:{Cookie:cookie}});
+    assert.equal((await call(new Request(origin+'/api/welcome'))).status,401);
+    const initial=await (await call(settings())).json();
+    assert.equal(initial.enabled,true);assert.equal(initial.active,false);
+    const saved=await call(write('/api/portal/plans','POST',{title:'My plan',state,consent:true}));
+    assert.equal(saved.status,201);const portalPlanId=(await saved.json()).item.id;
+    const enroll=id=>write('/api/welcome','POST',{subscribe:true,portalPlanId:id,consentVersion:initial.consentVersion});
+    assert.equal((await call(enroll('not-my-plan-0001'))).status,404);
+    assert.equal((await call(enroll(portalPlanId),{...f.env,WELCOME_EMAILS_ENABLED:'0'})).status,503);
+    assert.equal(f.sqlite.prepare('SELECT COUNT(*) AS n FROM welcome_series').get().n,0);
+    const enrolled=await call(enroll(portalPlanId));assert.equal(enrolled.status,200,await enrolled.clone().text());
+    assert.equal((await enrolled.json()).active,true);assert.equal(f.calls.mail.length,0);
+    assert.equal((await (await call(settings())).json()).portalPlanId,portalPlanId);
+    const run=async env=>{await worker.scheduled({scheduledTime:Date.UTC(2026,10,22,14,4)},env,f.ctx);await f.settle();};
+    const now=Date.now();
+    f.sqlite.prepare('UPDATE welcome_series SET started_at=?, next_at=?').run(now-2*86400000,now);
+    await run({...f.env,WELCOME_EMAILS_ENABLED:'0'});assert.equal(f.calls.mail.length,0);
+    await run(f.env);await run(f.env);assert.equal(f.calls.mail.length,1);
+    const mail=f.calls.mail[0].body;
+    assert.deepEqual(mail.to,['student@example.invalid']);assert.equal(mail.headers['List-Unsubscribe-Post'],'List-Unsubscribe=One-Click');
+    assert.equal((await call(write('/api/portal/plans/'+portalPlanId,'DELETE',{revision:1}))).status,200);
+    const ended=f.sqlite.prepare('SELECT email,reason FROM welcome_series').get();
+    assert.equal(ended.email,null);assert.equal(ended.reason,'plan');
+    const link=mail.headers['List-Unsubscribe'].slice(1,-1);assert.equal(new URL(link).origin,origin);
+    const response=await call(new Request(link,{method:'POST',body:new URLSearchParams({'List-Unsubscribe':'One-Click'})}),{...f.env,WELCOME_EMAILS_ENABLED:'0'});
+    assert.equal(response.status,200);
+  });
+  test(kind+': planning tips check the signed-in student’s Supabase plan via the normal portal RPC and honor goal changes',async t=>{
+    const id='owned-supabase-plan',requests=[];
+    const f=fixture(t,{WELCOME_EMAILS_ENABLED:'1',PORTAL_STORAGE_BACKEND:'supabase',PORTAL_DATA_FETCH:async(url,options)=>{
+      const body=JSON.parse(options.body);requests.push({path:new URL(url).pathname,subject:body.p_actor_id,plan:body.p_id,authorization:options.headers.Authorization});
+      return Response.json({id,title:'My plan',state:body.p_state||state,revision:body.p_revision?2:1});
+    }});
+    const call=request=>worker.fetch(request,f.env,f.ctx);
+    const signup=write('/api/welcome','POST',{subscribe:true,portalPlanId:id,consentVersion:'planning-tips-v1'});
+    assert.equal((await call(signup)).status,200);
+    const updated=await call(write('/api/portal/plans/'+id,'PUT',{title:'My plan',state:{...state,selectedPathwayId:'new-goal'},revision:1}));
+    assert.equal(updated.status,200,await updated.clone().text());
+    assert.deepEqual(requests,['get','get','save'].map(action=>({path:'/rest/v1/rpc/degreesteps_plan_'+action,subject:uuid,plan:id,authorization:'Bearer verified-access'})));
+    const ended=f.sqlite.prepare('SELECT * FROM welcome_series').get();
+    assert.equal(ended.reason,'plan');assert.equal(ended.email,null);assert.doesNotMatch(JSON.stringify(ended),/verified-access/);
+    assert.equal(f.calls.mail.length,0);
   });
 }

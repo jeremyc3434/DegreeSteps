@@ -18,8 +18,14 @@
       '<p>'+esc(error?.message||'We could not read this plan. Your current plan has not changed.')+'</p><div class="ds-reopen-actions"><button type="button" class="ds-reopen-primary" data-reopen-review>Review plans again</button>'+keep+'</div>');
     body.querySelector('[data-reopen-review]').addEventListener('click',reviewReceived);
   }
+  function opened(destination){
+    // Only a recognized, successfully opened link counts. Never attach its
+    // token, plan details, student data or URL to measurement.
+    try{root.dispatchEvent(new root.CustomEvent('DegreeSteps:growth',{detail:{event:'email_link_opened',context:'workspace'}}));}catch{}
+    root.location.replace(destination);
+  }
   function commit(review){
-    try{Account.commitExternalDraftRestore(review,{consent:true});root.location.replace('/plan.html?reopened=1');}
+    try{Account.commitExternalDraftRestore(review,{consent:true});opened('/plan.html?reopened=1');}
     catch(error){recover(error);}
   }
   function reviewReceived(){
@@ -50,12 +56,21 @@
       if(!response.ok){retry();return;}
       const data=await response.json();
       if(!data||typeof data!=='object'||Array.isArray(data)){retry();return;}
-      if(data.snapshot!==null&&data.snapshot!==undefined){received=data;reviewReceived();return;}
-      if(typeof data.planId==='string'&&/^[a-z0-9][a-z0-9-]{0,127}$/.test(data.planId)){root.location.replace('/portal.html?usePlan='+encodeURIComponent(data.planId));return;}
-      if(typeof data.sourcePath==='string'&&/^\/(?:blog|guides|degree-plans)\/[a-z0-9-]+\/$/.test(data.sourcePath)){root.location.replace(data.sourcePath);return;}
-      retry();
+      if(data.sourcePath==='/plan.html'){
+        // Never fall back from a damaged private copy to a public template.
+        if(!data.snapshot){retry();return;}
+        received=data;reviewReceived();return;
+      }
+      if(data.snapshot!=null||typeof data.sourcePath!=='string'||!/^\/(?:blog|guides|degree-plans)\/[a-z0-9-]+\/$/.test(data.sourcePath)){retry();return;}
+      if(data.sourcePath.startsWith('/degree-plans/')&&typeof data.planId==='string'&&/^[a-z0-9][a-z0-9-]{0,127}$/.test(data.planId)){
+        opened('/portal.html?usePlan='+encodeURIComponent(data.planId)+'&then=reopened');return;
+      }
+      opened(data.sourcePath);
     }catch{retry();}
     finally{loading=false;}
   }
-  load();
+  // The privacy-aware measurement listener is a deferred script on this page.
+  // Strip the secret immediately above, wait for deferred scripts before exchange.
+  if(doc.readyState==='complete')load();
+  else doc.addEventListener('DOMContentLoaded',load,{once:true});
 }(globalThis));

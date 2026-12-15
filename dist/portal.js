@@ -591,7 +591,7 @@
   // Build my plan (start.html) step 2 passes the credits answer as ?then=; the plan opens on that existing step.
   function afterPlanUrl() {
     const then=new URLSearchParams(location.search).get('then');
-    return ({none:'plan.html?task=credits&prior=none',later:'plan.html?task=credits&prior=later',some:'plan.html?task=credits&manual=1',upload:'import-courses.html?from=plan',military:'plan.html?task=preferences'})[then]||'plan.html';
+    return ({reopened:'plan.html?reopened=1',none:'plan.html?task=credits&prior=none',later:'plan.html?task=credits&prior=later',some:'plan.html?task=credits&manual=1',upload:'import-courses.html?from=plan',military:'plan.html?task=preferences'})[then]||'plan.html';
   }
   // The short builder carries only explicit, allow-listed answers. Existing
   // student records and preferences stay untouched on ordinary degree links.

@@ -99,13 +99,16 @@ const PlanEmail=(()=>{
   function wrapHTML(title,inner){return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title></head><body style="margin:0;background:#f6f7fb"><div style="max-width:560px;margin:0 auto;padding:24px 16px;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.5;color:#1d2433;background:#ffffff">'+inner+'</div></body></html>';}
   function message({origin,title,courses,reopenUrl,unsubscribeUrl,updates,postal,guide=false}){
     const item=guide?'guide':'plan';
-    const signup=origin+'/account.html?mode=signup&returnTo=%2Fplan.html',subject='Your DegreeSteps '+item+': '+title.slice(0,150);
+    // One safe destination on any device. A generic signup URL cannot recover
+    // the plan, and an account callback must never carry a private link.
+    const saveHint=guide?'':'To keep this plan on every device, open it and choose “Save to my account.” You can create a free account there.';
+    const subject='Your DegreeSteps '+item+': '+title.slice(0,150);
     const summary=courses?courses+' course'+(courses===1?'':'s')+' in your plan.':'';
     const why='You asked DegreeSteps to email you this '+item+'.'+(updates?' You also asked for occasional updates when transfer rules or prices change.':'');
-    const text=['Your '+item+': '+title,summary,'','Reopen your '+item+': '+reopenUrl,'',guide?'':'Save it to a free account to keep it on every device: '+signup,'','—',why,'Unsubscribe from plan updates: '+unsubscribeUrl,postal?'DegreeSteps · '+postal:'DegreeSteps'].filter((line,i)=>line!==''||i>0).join('\n');
+    const text=['Your '+item+': '+title,summary,'','Reopen your '+item+': '+reopenUrl,'',saveHint,'','—',why,'Unsubscribe from plan updates: '+unsubscribeUrl,postal?'DegreeSteps · '+postal:'DegreeSteps'].filter((line,i)=>line!==''||i>0).join('\n');
     const html=wrapHTML(subject,'<p style="margin:0 0 4px;font-size:14px;color:#5a6275">DegreeSteps</p><h1 style="margin:0 0 12px;font-size:22px;line-height:1.3">'+esc(title)+'</h1>'+(summary?'<p style="margin:0 0 20px">'+esc(summary)+'</p>':'')+
       '<p style="margin:0 0 20px"><a href="'+esc(reopenUrl)+'" style="display:inline-block;background:#C84A00;color:#ffffff;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:10px">Open my '+item+'</a></p>'+
-      (guide?'':'<p style="margin:0 0 24px"><a href="'+esc(signup)+'" style="color:#1d4ed8">Save it to a free account</a> to keep it on every device.</p>')+
+      (guide?'':'<p style="margin:0 0 24px">'+esc(saveHint)+'</p>')+
       '<p style="margin:0;font-size:13px;color:#5a6275">'+esc(why)+' <a href="'+esc(unsubscribeUrl)+'" style="color:#5a6275">Unsubscribe</a>.<br>'+esc(postal?'DegreeSteps · '+postal:'DegreeSteps')+'</p>');
     return{subject,text,html};
   }

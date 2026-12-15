@@ -5,11 +5,11 @@ const accountSource=fs.readFileSync('dist/account-client.js','utf8'),saveSource=
 const DRAFT='degreepath-guide-v3',LINK='degreepath-account-link-v1',copy=value=>JSON.parse(JSON.stringify(value));
 const original={version:3,selectedPathwayId:'degree-a',profile:{school:'Example University',degree:'Business BS'},learning:[{id:'private-original',provider:'Previous college',title:'Private course',credits:3}],sheet:{isExample:false,notes:{private:'Do not publish this note'}},targetIdentity:{programId:'degree-a',catalog:'2026–27'}};
 function store(initial={}){const values=new Map(Object.entries(initial));return{values,getItem:key=>values.get(key)||null,setItem:(key,value)=>values.set(key,String(value)),removeItem:key=>values.delete(key)};}
-function fixture({user={id:'account-a',displayName:'Alex Student'},draft=original,link=null,conflict=false,networkFailure=false,sessionStore=store(),path='/plan.html'}={}){
+function fixture({user={id:'account-a',displayName:'Alex Student'},draft=original,link=null,conflict=false,networkFailure=false,sessionStore=store(),path='/plan.html',search=''}={}){
  const local=store({[DRAFT]:JSON.stringify(draft),...(link?{[LINK]:JSON.stringify(link)}:{})}),calls=[],events=[],redirects=[],handlers=new Map(),dialogHandlers=new Map();let currentUser=user,failConflict=conflict,consent={checked:false,focus(){}};
  const h2={focus(){}},form={id:'plan-save-form',querySelector:selector=>selector==='[name="consent"]'?consent:null};
  const dialog={open:false,isConnected:true,_html:'',set innerHTML(v){this._html=v;consent.checked=false;},get innerHTML(){return this._html;},setAttribute(){},removeAttribute(){this.open=false;},addEventListener:(type,fn)=>dialogHandlers.set(type,fn),showModal(){this.open=true;},close(){this.open=false;dialogHandlers.get('close')?.();},querySelector:selector=>selector==='h2'?h2:selector==='form'?form:selector==='[name="consent"]'?consent:null};
- const context={console,URL,URLSearchParams,Date,localStorage:local,sessionStorage:sessionStore,CustomEvent:class{constructor(type,options){this.type=type;this.detail=options.detail;}},location:{origin:'https://degreesteps.test',pathname:path,assign:value=>redirects.push(value)},document:{activeElement:{focus(){},isConnected:true},createElement:()=>dialog,body:{append(){}},addEventListener(type,fn){if(!handlers.has(type))handlers.set(type,[]);handlers.get(type).push(fn);}},addEventListener(type,fn){if(!handlers.has('window:'+type))handlers.set('window:'+type,[]);handlers.get('window:'+type).push(fn);},dispatchEvent:event=>events.push(event),fetch:async(path,options)=>{
+ const context={console,URL,URLSearchParams,Date,localStorage:local,sessionStorage:sessionStore,CustomEvent:class{constructor(type,options){this.type=type;this.detail=options.detail;}},location:{origin:'https://degreesteps.test',pathname:path,search,assign:value=>redirects.push(value)},document:{activeElement:{focus(){},isConnected:true},createElement:()=>dialog,body:{append(){}},addEventListener(type,fn){if(!handlers.has(type))handlers.set(type,[]);handlers.get(type).push(fn);}},addEventListener(type,fn){if(!handlers.has('window:'+type))handlers.set('window:'+type,[]);handlers.get('window:'+type).push(fn);},dispatchEvent:event=>events.push(event),fetch:async(path,options)=>{
   calls.push({path,options});let status=200,body;
   if(path==='/api/portal/session')body={user:currentUser};
   else if(options.method==='GET')body={item:{id:link?.planId||'old-plan',revision:link?.revision||1,school:draft.profile.school||'',degree:draft.profile.degree||'',state:copy(draft)}};
@@ -43,11 +43,13 @@ test('a guest chooses to save in the dialog, nothing uploads during sign-in, and
  assert.match(guest.dialog.innerHTML,/Free\. Pick up on any device\./);assert.match(guest.dialog.innerHTML,/data-plan-save-signup>Create free account</);assert.match(guest.dialog.innerHTML,/data-plan-save-signin>I have an account: sign in</);
  assert.doesNotMatch(guest.dialog.innerHTML,/Sign in to save/);assert(!guest.calls.some(c=>c.options.method==='POST'));
  await guest.click('planSaveSignup');assert.deepEqual(guest.redirects,['/account.html?mode=signup&returnTo=%2Fplan.html']);
+ assert.deepEqual(copy(guest.events.map(e=>e.detail)),[{event:'save_requested',context:'workspace'}]);
  const intent=JSON.parse(s.getItem(Save.KEY));
  assert.deepEqual(Object.keys(intent).sort(),['consent','expiresAt','fingerprint','path','version']);
  assert.equal(intent.fingerprint,require('node:crypto').createHash('sha256').update(JSON.stringify(original)).digest('hex'));
  assert(!guest.calls.some(c=>c.options.method==='POST'));
  const signed=fixture({sessionStore:s});await t.waitFor(()=>assert.match(signed.dialog.innerHTML,/Saved to your account/));
+ assert.deepEqual(copy(signed.events.map(e=>e.detail)),[{event:'save_signin_returned',context:'workspace'},{event:'account_plan_saved',context:'workspace'}]);
  const post=signed.calls.find(c=>c.options.method==='POST');assert(post,'saved after sign-in');assert.equal(post.path,'/api/portal/plans');assert.deepEqual(JSON.parse(post.options.body),{title:'Business BS',state:original,consent:true});
  assert.deepEqual(signed.stored(),original);assert.equal(s.getItem(Save.KEY),null);assert.match(signed.dialog.innerHTML,/Saved to your account/);
 });
@@ -106,4 +108,34 @@ test('cancel and device removal do not upload or retain an authentication save r
 });
 test('an interrupted save never retries automatically and directs the student to check account copies',async()=>{
  const f=fixture({networkFailure:true});await f.api.open();f.consent.checked=true;await f.submit();assert.equal(f.calls.filter(c=>c.options.method==='POST').length,1);assert.match(f.dialog.innerHTML,/could not confirm/);assert.match(f.dialog.innerHTML,/Check my saved plans/);assert.doesNotMatch(f.dialog.innerHTML,/id="plan-save-form"/);assert.deepEqual(f.stored(),original);
+});
+
+test('reopening a plan invalidates existing approvals even when draft fingerprints match',async()=>{
+ for(const [path,search] of [['/portal.html','?usePlan=degree-a&then=reopened'],['/plan.html','?reopened=1']]){
+  const sessionStore=store();
+  Save.rememberIntent(path,sessionStore,Date.now(),require('node:crypto').createHash('sha256').update(JSON.stringify(original)).digest('hex'));
+  const f=fixture({path,search,sessionStore});await f.flush();
+  assert.equal(sessionStore.getItem(Save.KEY),null);
+  assert.equal(f.calls.length,0);
+  assert.equal(f.events.length,0);
+  assert.equal(f.dialog.open,false);
+  await f.api.open({fromEmail:true});
+  assert.match(f.dialog.innerHTML,/Business BS/);
+  await f.submit();
+  assert.equal(f.events.length,0,'no save measured for unchecked consent');
+  f.consent.checked=true;await f.submit();
+  assert.deepEqual(copy(f.events.map(e=>e.detail)),[{event:'save_requested',context:'workspace'},{event:'account_plan_saved',context:'workspace'}]);
+ }
+});
+test('a guest can review a restored plan or dismiss it without another email prompt',async()=>{
+ const guest=fixture({user:null});
+ guest.context.DegreePlanEmail={markup:()=>'<form data-plan-email-form></form>'};
+ await guest.api.open({fromEmail:true});
+ assert.match(guest.dialog.innerHTML,/Business BS/);
+ assert.match(guest.dialog.innerHTML,/data-plan-save-cancel/);
+ assert.doesNotMatch(guest.dialog.innerHTML,/data-plan-email-form/);
+ await guest.click('planSaveCancel');
+ assert.equal(guest.events.length,0);
+ assert.equal(guest.redirects.length,0);
+ assert(!guest.calls.some(call=>call.options.method!=='GET'));
 });

@@ -449,6 +449,28 @@ async function alertPlanData(){
   return alertPlanDataSnapshot;
 }
 function alertEnvironment(env){return{...env,ALERTS_PLAN_DATA:alertPlanData,ALERTS_GROWTH:value=>recordGrowthEvent(env,value)};}
+// Course planning tips use the same verified session and student-scoped storage
+// as a normal portal read. The mail scheduler gets no token or Supabase admin key.
+const welcomePlanIndex=async()=>(await alertPlanData()).plans;
+async function welcomeResponse(request,env){
+  initializePublicAssets(env);
+  const target=new URL(request.url),{handleWelcome}=await loadOwnerModule();
+  if(target.pathname==='/api/welcome/unsubscribe')return handleWelcome(request,env);
+  const identity=await resolvePortalIdentity(request,env);
+  if(identity.unavailable)return Response.json({error:'Sign-in is temporarily unavailable.'},{status:503,headers:{'Cache-Control':'private, no-store','Vary':'Cookie'}});
+  const portal={...env,PORTAL_USER:identity.user,PORTAL_USER_ACCESS_TOKEN:identity.accessToken,PORTAL_AUTH_REQUIRED:true,PORTAL_AUTH_CONFIGURED:identity.configured};
+  const lookup=async id=>{
+    const result=await handlePortal(new Request(target.origin+'/api/portal/plans/'+encodeURIComponent(id)),portal);
+    if(result.status===404)return null;
+    if(!result.ok)throw Error('Saved plans are unavailable');
+    return (await result.json()).item;
+  };
+  const response=await handleWelcome(request,{...env,PORTAL_USER:identity.user,WELCOME_PLAN_LOOKUP:lookup,WELCOME_PLAN_INDEX:welcomePlanIndex});
+  if(!identity.setCookies?.length)return response;
+  const headers=new Headers(response.headers);
+  for(const cookie of identity.setCookies)headers.append('Set-Cookie',cookie);
+  return new Response(response.body,{status:response.status,headers});
+}
 async function alertsResponse(request,env){
   const target=new URL(request.url),alertEnv=alertEnvironment(env);
   // Unsubscribe links work from email without a sign-in; the random token is the only credential.
@@ -483,7 +505,10 @@ export default {
     }
     return processResearchJobs(batch,await researchEnvironment(env),ctx);
   },
-  async scheduled(controller,env,ctx){if(migrationReadOnly(env))return;ctx?.waitUntil?.(pruneGrowthMetrics(env).catch(()=>{}));const minute=new Date(controller?.scheduledTime||Date.now()).getUTCMinutes();if(minute<2){ctx?.waitUntil?.(pruneCoach(env).catch(()=>{}));ctx?.waitUntil?.(pruneLeads(env).catch(()=>{}));ctx?.waitUntil?.(prunePlanEmail(env).catch(()=>{}));}if(env?.EMAIL_ALERTS_ENABLED==='1'&&minute>=30&&minute<32){initializePublicAssets(env);ctx?.waitUntil?.(runPlanAlerts(alertEnvironment(env)).catch(()=>{}));}return dispatchResearchOutbox(await researchEnvironment(env),{limit:10});},
+  async scheduled(controller,env,ctx){if(migrationReadOnly(env))return;ctx?.waitUntil?.(pruneGrowthMetrics(env).catch(()=>{}));const minute=new Date(controller?.scheduledTime||Date.now()).getUTCMinutes();
+    if(minute===0)ctx?.waitUntil?.(loadOwnerModule().then(m=>m.pruneWelcome(env)).catch(()=>{}));
+    if(env?.WELCOME_EMAILS_ENABLED==='1'&&minute%10===4)ctx?.waitUntil?.(loadOwnerModule().then(m=>m.runWelcome(env)).catch(()=>{}));
+    if(minute<2){ctx?.waitUntil?.(pruneCoach(env).catch(()=>{}));ctx?.waitUntil?.(pruneLeads(env).catch(()=>{}));ctx?.waitUntil?.(prunePlanEmail(env).catch(()=>{}));}if(env?.EMAIL_ALERTS_ENABLED==='1'&&minute>=30&&minute<32){initializePublicAssets(env);ctx?.waitUntil?.(runPlanAlerts(alertEnvironment(env)).catch(()=>{}));}return dispatchResearchOutbox(await researchEnvironment(env),{limit:10});},
   async fetch(request, env, ctx) {
     const target = new URL(request.url);
     // Previously sent links carried a bearer token in the query. Move it to a
@@ -522,6 +547,10 @@ export default {
       if(migrationReadOnly(env))return migrationReadOnlyResponse(request);
       initializePublicAssets(env);
       return planEmailResponse(request,env,target.pathname);
+    }
+    if(target.pathname==='/api/welcome'||target.pathname==='/api/welcome/unsubscribe'){
+      if(migrationReadOnly(env))return migrationReadOnlyResponse(request);
+      return welcomeResponse(request,env);
     }
     if(target.pathname==='/api/alerts'||target.pathname.startsWith('/api/alerts/')){
       if(env?.EMAIL_ALERTS_ENABLED!=='1')return handlePlanAlerts(request,{});
@@ -598,11 +627,22 @@ export default {
       // The coverage handler authorizes the platform administrator before
       // invoking this immutable-asset loader. Student and guest traffic do not
       // load the research graph or read administrative review records.
-      const response=ownerDenied|| (ownerAPI ? await business.handleOwnerConsole(routedRequest,ownerEnvironment(portalEnv,business)) : supportAPI ? await business.handleSupport(routedRequest,portalEnv) : growthAPI ? await handleGrowthMetrics(routedRequest,portalEnv) : coverageAPI ? await handleAcademicCoverage(routedRequest,portalEnv,academicCoverageData) : connectionAPI ? await handleAIConnections(routedRequest,portalEnv) : transcriptAPI ? await handleTranscriptImport(routedRequest,portalEnv) : starterAPI ? await (await loadStarterModule()).handlePlanStarters(routedRequest,{...portalEnv,PLAN_STARTER_SEEDS:planStarterSeeds},ctx): templateAPI ? await handleTemplateResearch(routedRequest,portalEnv,ctx) : collegeAPI ? await handleCollegeAccess(routedRequest,portalEnv) : adminAPI ? Response.json({error:'Not found.'},{status:404,headers:{'Cache-Control':'private, no-store','X-Robots-Tag':'noindex'}}) : target.pathname.startsWith('/api/portal/') ? await handlePortal(routedRequest,portalEnv,ctx) : await handleCommunity(routedRequest,portalEnv,ctx));
+      const response=ownerDenied|| (ownerAPI ? await business.handleOwnerConsole(routedRequest,ownerEnvironment(portalEnv,business)) : supportAPI ? await business.handleSupport(routedRequest,portalEnv) : growthAPI ? await handleGrowthMetrics(routedRequest,portalEnv,{ownerAuthorized:adminAPI&&ownerDenied===null}) : coverageAPI ? await handleAcademicCoverage(routedRequest,portalEnv,academicCoverageData) : connectionAPI ? await handleAIConnections(routedRequest,portalEnv) : transcriptAPI ? await handleTranscriptImport(routedRequest,portalEnv) : starterAPI ? await (await loadStarterModule()).handlePlanStarters(routedRequest,{...portalEnv,PLAN_STARTER_SEEDS:planStarterSeeds},ctx): templateAPI ? await handleTemplateResearch(routedRequest,portalEnv,ctx) : collegeAPI ? await handleCollegeAccess(routedRequest,portalEnv) : adminAPI ? Response.json({error:'Not found.'},{status:404,headers:{'Cache-Control':'private, no-store','X-Robots-Tag':'noindex'}}) : target.pathname.startsWith('/api/portal/') ? await handlePortal(routedRequest,portalEnv,ctx) : await handleCommunity(routedRequest,portalEnv,ctx));
       publicDiscussionCache?.store(response,ctx);
       // Deleting a saved plan or all portal data also removes its email alerts (whether or not alerts are on).
       const deletedPlan=request.method==='DELETE'&&response.ok&&identity.user?.id&&target.pathname.match(/^\/api\/portal\/(?:plans\/([^/]+)|profile)$/);
       if(deletedPlan){let portalPlanId;try{portalPlanId=deletedPlan[1]?decodeURIComponent(deletedPlan[1]):undefined;}catch{portalPlanId=null;}if(portalPlanId!==null)await removePlanAlerts(env,{userId:identity.user.id,...(portalPlanId?{portalPlanId}:{})}).catch(()=>{});}
+      // Deletes stop tips in the portal's storage transaction. Save hooks
+      // check for graduation or changes to the selected degree.
+      // The mail preference cannot make a completed private save look like a failure.
+      const updatedPlan=request.method==='PUT'&&response.ok&&identity.user?.id&&target.pathname.match(/^\/api\/portal\/plans\/([^/]+)$/);
+      if(updatedPlan){
+        try{
+          const encoded=updatedPlan[1];
+          const id=encoded?decodeURIComponent(encoded):null;
+          await (await loadOwnerModule()).syncWelcomePlan({...env,WELCOME_PLAN_INDEX:welcomePlanIndex},identity.user,id,response);
+        }catch{/* Keep the portal response. Recheck current plan on the next settings read. */}
+      }
       if (!identity.setCookies?.length) return response;
       const headers=new Headers(response.headers);
       for(const cookie of identity.setCookies)headers.append('Set-Cookie',cookie);

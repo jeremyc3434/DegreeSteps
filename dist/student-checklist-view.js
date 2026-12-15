@@ -279,5 +279,9 @@
     restoreFocus(ui,focus);
     return model;
   }
-  return Object.freeze({update});
+  function openTask(node,id) {
+    const ui = views.get(node);
+    if (ui?.model?.valid) reveal(ui,id);
+  }
+  return Object.freeze({update,openTask});
 }));

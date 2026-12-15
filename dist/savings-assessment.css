@@ -1,0 +1,67 @@
+/* Standalone dialog, lazy loaded only for the student who asks for an estimate. */
+html:has(#ds-savings[open]){overflow:hidden}
+#ds-savings{--sa-line:#d6dce6;--sa-orange:#b54600;--sa-muted:#46576b;--sa-ink:#14253d;position:fixed;inset:0;margin:auto;max-width:calc(100vw - 24px);width:570px;max-height:min(92dvh,910px);padding:0;border:0;border-radius:22px;background:#fff;color:var(--sa-ink);box-shadow:0 24px 80px #0d1a3638;overscroll-behavior:contain;scrollbar-width:thin;font:400 16px/1.5 var(--tok-font,"Geist",system-ui,sans-serif);text-align:left}
+#ds-savings::backdrop{background:rgba(13,29,49,.5)}
+#ds-savings *{box-sizing:border-box;min-width:0}
+#ds-savings [hidden]{display:none!important}
+#ds-savings .sa-body{padding:32px}
+#ds-savings :is(h2,h3){margin:0 0 12px;color:var(--sa-ink);font-size:clamp(24px,4vw,30px);line-height:1.15;letter-spacing:-.035em;font-weight:690;outline:none;overflow-wrap:anywhere}
+#ds-savings h2{padding-right:30px}
+#ds-savings h3{font-size:22px;line-height:1.22}
+#ds-savings p{font-size:16px;line-height:1.5;color:var(--sa-muted);margin:0 0 16px}
+#ds-savings button,#ds-savings input,#ds-savings select{font:inherit;letter-spacing:normal}
+#ds-savings :is(input,select,button,summary,a){touch-action:manipulation}
+#ds-savings :is(input,select,button,summary,a):focus-visible,#ds-savings .sa-choices input:focus-visible+span{outline:3px solid #0c6391;outline-offset:3px}
+#ds-savings :is(button,summary,a){cursor:pointer}
+#ds-savings button{padding:0;min-height:44px;color:inherit;border:0;background:transparent}
+#ds-savings .sa-close{position:absolute;right:10px;top:10px;font-size:28px;width:44px;height:44px;line-height:1;border-radius:50%;background:#eff2f6;color:var(--sa-ink)}
+#ds-savings :is(label,legend){display:block;font-weight:600;margin:16px 0 6px;line-height:1.4;font-size:16px;padding:0}
+#ds-savings :is(select,input[type=number]){width:100%;padding:10px 12px;height:48px;color:var(--sa-ink);background:white;border-radius:9px;border:1px solid #8494a8;text-overflow:ellipsis;appearance:auto}
+#ds-savings small,#ds-savings .sa-unit{display:block;color:var(--sa-muted);font-size:14px;line-height:1.42;margin-top:6px}
+#ds-savings fieldset{border:none;margin:18px 0 12px;padding:0}
+#ds-savings .sa-choices{display:flex;gap:7px}
+#ds-savings .sa-choices label{flex:1;margin:0;cursor:pointer;position:relative}
+#ds-savings .sa-choices input{position:absolute;inset:0;opacity:0;cursor:pointer;margin:0;width:100%;height:100%}
+#ds-savings .sa-choices span{display:flex;justify-content:center;align-items:center;text-align:center;padding:8px 4px;min-height:46px;height:100%;border:1px solid var(--sa-line);border-radius:9px;font-size:15px}
+#ds-savings .sa-choices input:checked+span{border-color:var(--sa-orange);background:#fff2e6;color:#903c06;box-shadow:inset 0 0 0 1px var(--sa-orange)}
+#ds-savings :is(summary,.sa-edit,a){color:var(--sa-orange);font-weight:600;text-underline-offset:3px}
+#ds-savings summary{padding:11px 0;min-height:44px}
+#ds-savings details{font-size:15px}
+#ds-savings details ul{padding-left:20px;margin-bottom:0;overflow-wrap:anywhere}
+#ds-savings details li+li{margin-top:10px}
+#ds-savings .sa-main{display:flex;justify-content:center;align-items:center;gap:12px;border-radius:10px;width:100%;font-weight:630;font-size:17px;min-height:50px;text-decoration:none;color:#fff;background:var(--sa-orange);margin-top:12px}
+#ds-savings .sa-main:hover{background:#923900}
+#ds-savings .sa-main+small{text-align:center;margin-top:12px}
+#ds-savings .sa-edit{margin:-12px 0 8px}
+#ds-savings .sa-school{margin:20px 0 5px;font-size:15px;font-weight:550}
+#ds-savings .sa-cost{background:#ecf7f3;border:1px solid #bcdfd2;border-radius:14px;padding:16px 19px;margin:18px 0;color:#134a3a}
+#ds-savings .sa-cost.sa-partial{background:#fff7e9;border-color:#ebca91;color:#693b0a}
+#ds-savings .sa-cost>strong{display:block;font-size:clamp(23px,6vw,34px);line-height:1.25;letter-spacing:-.04em;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#ds-savings .sa-cost p{margin:8px 0 0;font-size:14px}
+#ds-savings dl{margin:4px 0 8px}
+#ds-savings dl>div,#ds-savings .sa-split,#ds-savings .sa-links{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 8px}
+#ds-savings dl>div{font-size:15px;padding:4px 0;border-bottom:1px solid #bcdfd2}
+#ds-savings dd{margin:0;font-weight:630}
+#ds-savings .sa-split{font-size:15px}
+#ds-savings progress{display:block;appearance:none;width:100%;height:11px;margin:6px 0;border:none;border-radius:8px;overflow:hidden;color:#17715b;background:#253e5e}
+#ds-savings progress::-webkit-progress-bar{background:#253e5e}
+#ds-savings progress::-webkit-progress-value{background:#17715b}
+#ds-savings progress::-moz-progress-bar{background:#17715b}
+#ds-savings .sa-unit{margin-bottom:14px}
+#ds-savings :is(.sa-note,.sa-context,.sa-caution){padding:12px 14px;border-radius:10px;background:#f2f5f9;font-size:15px;line-height:1.48;color:var(--sa-ink)}
+#ds-savings .sa-caution{background:#fff3dd;color:#693b0a}
+#ds-savings .sa-links{font-size:15px;gap:0 12px;margin:3px 0;border-bottom:1px solid var(--sa-line)}
+#ds-savings .sa-links a{display:flex;align-items:center;min-height:44px}
+@media(max-width:520px){
+ #ds-savings{border-radius:16px;max-height:94dvh}
+ #ds-savings .sa-body{padding:24px 18px}
+ #ds-savings .sa-close{top:6px;right:6px}
+ #ds-savings .sa-choices span{font-size:14px}
+ #ds-savings .sa-cost{padding:12px}
+ #ds-savings .sa-links{justify-content:center}
+}
+
+#ds-savings .sa-main+.sa-split{margin-top:18px}
+
+/* Keep the native select arrow when shared form styles supply an icon. */
+#ds-savings select{background-image:none!important}

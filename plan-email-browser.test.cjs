@@ -26,7 +26,8 @@ const fits = async page => assert(await page.evaluate(() => document.documentEle
 async function run(browser, width) {
   const context = await browser.newContext({viewport:{width,height:900},reducedMotion:'reduce',serviceWorkers:'block'});
   try {
-    const issues = [], submissions = [], exchanges = [];
+    const issues = [], submissions = [], exchanges = [], saves = [];
+    let signedIn = false;
     await mountOfflineSite(context, {origin});
     context.on('request', request => {
       const url = new URL(request.url());
@@ -34,10 +35,17 @@ async function run(browser, width) {
         issues.push('Reopen secret exposed in request URL or headers');
       }
       if (url.pathname !== '/api/plan-email/reopen' && hasToken(request.postData())) issues.push('Secret sent to another route');
-      if (url.pathname.startsWith('/api/portal/') && request.method() !== 'GET') issues.push('Unexpected private account write');
+      if (url.pathname.startsWith('/api/portal/') && request.method() !== 'GET'
+          && !(signedIn && request.method()==='POST' && url.pathname==='/api/portal/plans')) issues.push('Unexpected private account write');
     });
     context.on('page', page => page.on('pageerror', error => issues.push(error.message)));
-    await context.route(origin + '/api/portal/session', route => route.fulfill({json:{user:null,authConfigured:true}}));
+    await context.route(origin + '/api/portal/session', route => route.fulfill({json:{user:signedIn?{id:'synthetic-owner'}:null,authConfigured:true}}));
+    await context.route(origin + '/api/portal/plans', route => {
+      if (route.request().method()==='GET') return route.fulfill({json:{items:[]}});
+      const save = route.request().postDataJSON();
+      saves.push(save);
+      return route.fulfill({json:{item:{id:'synthetic-plan',revision:1,state:save.state}}});
+    });
     await context.route(origin + '/api/plan-email', route => {
       const request = route.request();
       if (request.method() !== 'POST' || request.headers()['x-plan-email-request'] !== '1') issues.push('Invalid plan email request');
@@ -152,6 +160,14 @@ async function run(browser, width) {
     await page.locator('tr.course-plan-row').first().waitFor({timeout:30000});
     assert.equal((await read(page)).learning[0].status, 'in-progress');
     assert.equal(exchanges.length, 3, 'Reviewing local changes does not refetch the link');
+    const saveBanner=page.locator('.ds-plan-email-banner-cta');
+    const saveDialog=page.locator('#degree-plan-save-dialog');
+    await saveBanner.click();
+    await saveDialog.locator('[data-plan-save-signup]').waitFor();
+    assert.equal(await saveDialog.locator('[data-plan-email-form]').count(),0);
+    assert.equal(await page.evaluate(name=>sessionStorage.getItem(name),intent),null);
+    await saveDialog.locator('[data-plan-save-cancel]').click();
+    assert.equal(saves.length,0,'Reviewing merged work cannot upload it');
     // A write in this tab does not fire a storage event. Check the exact draft
     // again at submit, without relying on timing of a storage notification.
     await page.evaluate(() => window.DegreePlanSave.open());
@@ -187,8 +203,39 @@ async function run(browser, width) {
     assert.deepEqual(await read(page), beforeExpired);
     assert.equal(exchanges.length, 4);
     for (const exchange of exchanges) assert.deepEqual(exchange, {method:'POST',marker:'1',body:{token}});
+    // Simulate opening a public template email in another browser without
+    // a local copy. Return from synthetic authentication on that same tab.
+    await second.close();
+    await page.evaluate(()=>{localStorage.clear();sessionStorage.clear();});
+    await page.goto('about:blank');
+    responses.push({json:{snapshot:null,planId,sourcePath:degree,title:'History, B.S. (Online)'}});
+    await page.goto(publicLink);
+    await saveBanner.waitFor({timeout:60000});
+    await page.locator('tr.course-plan-row').first().waitFor({timeout:30000});
+    assert.equal(page.url(),origin+'/plan.html');
+    assert.equal((await read(page)).selectedPathwayId,planId);
+    await saveBanner.click();
+    await saveDialog.locator('[data-plan-save-signup]').waitFor();
+    const reviewedPublic=await read(page);
+    assert.equal(saves.length,0,'The link does not imply consent');
+    await saveDialog.locator('[data-plan-save-signup]').click();
+    await page.waitForURL(origin+'/account.html?mode=signup&returnTo=%2Fplan.html');
+    const approved=await page.evaluate(name=>JSON.parse(sessionStorage.getItem(name)),intent);
+    assert.equal(approved.path,'/plan.html');
+    assert.match(approved.fingerprint,/^[a-f0-9]{64}$/);
+    assert.equal(saves.length,0);
+    signedIn=true;
+    await page.goto(origin+approved.path);
+    await saveDialog.locator('.plan-save-success').waitFor({timeout:30000});
+    assert.equal(saves.length,1,'Returning from sign-in should save the reviewed version once');
+    assert.equal(saves[0].consent,true);
+    assert.deepEqual(saves[0].state,reviewedPublic);
+    assert.equal(saves[0].state.selectedPathwayId,planId);
+    assert.equal(await page.evaluate(name=>sessionStorage.getItem(name),intent),null);
+    assert.equal(exchanges.length,5);
+    assert.deepEqual(exchanges[4],{method:'POST',marker:'1',body:{token:publicToken}});
     assert.deepEqual(issues, []);
-    console.log('PASS ' + width + 'px — public link, retry, keep existing, stale tab, safe reopen and expiry');
+    console.log('PASS ' + width + 'px — public link, retry, keep existing, stale tab, safe reopen, expiry and reviewed account save');
   } finally {
     await context.close();
   }

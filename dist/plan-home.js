@@ -120,9 +120,11 @@
     if (!tasks[1].complete) return {id:'past-courses',title:'Bring your past courses into the plan',detail:'Upload your transcript or spreadsheet, then review your courses together.',label:'Upload my courses',href:'import-courses.html?from=plan',defer:true};
     if (!plan) return {id:'requirements',title:'Build the course plan for your degree',detail:'Your goal and courses are saved. DegreeSteps can research the requirements from the college’s degree link.',label:'Build from my degree link',href:'request-plan.html'};
     if (!plan.validation?.academicCountsValid || list(plan.setupIssues).some(issue => ['invalid_selection','selection_conflict'].includes(issue.code))) return {id:'conflicts',title:'Resolve the course choices that conflict',detail:'Review the affected requirements before adding more courses.',label:'See affected courses',href:'plan.html?task=checks'};
-    const takingIds=new Set(list(draft.collectionMatch?.placements).filter(placement=>list(plan.rows).some(row=>row.status==='planned'&&row.requirementId===placement.requirementId&&row.option?.id===placement.optionId)).map(placement=>placement.learningId));
+    // The live worksheet carries these placements in input, the full draft also has collectionMatch.
+    const placements = list(draft.collectionMatch?.placements ?? draft.input?.plannedLearning);
+    const takingIds=new Set(placements.filter(placement=>list(plan.rows).some(row=>row.status==='planned'&&row.requirementId===placement.requirementId&&row.option?.id===placement.optionId)).map(placement=>placement.learningId));
     const taking = learning.find(record => record.status === 'in-progress'&&takingIds.has(record.id));
-    if (taking) return {id:'taking',requirementId:list(draft.collectionMatch?.placements).find(placement=>placement.learningId===taking.id&&list(plan.rows).some(row=>row.requirementId===placement.requirementId&&row.status==='planned'&&row.option?.id===placement.optionId))?.requirementId||null,title:'Keep going with '+taking.title,detail:'Record it as finished when you are done. Your school’s evaluation stays separate.',label:'Update my progress',href:'courses.html?tab=mine&record='+encodeURIComponent(taking.id)};
+    if (taking) return {id:'taking',requirementId:placements.find(placement=>placement.learningId===taking.id&&list(plan.rows).some(row=>row.requirementId===placement.requirementId&&row.status==='planned'&&row.option?.id===placement.optionId))?.requirementId||null,title:'Keep going with '+taking.title,detail:'Record it as finished when you are done. Your school’s evaluation stays separate.',label:'Update my progress',href:'courses.html?tab=mine&record='+encodeURIComponent(taking.id)};
     // Keep a course already underway in view while unrelated past records wait for evaluation.
     // Goal, record-detail and curriculum conflicts still take precedence above.
     const preapproval = sourcedPreapproval(state, draft);
@@ -150,6 +152,40 @@
     if (course) {const documented=course.option.evidence === 'published' && course.option.preapprovalRequired !== true;return {id:'first-course',requirementId:course.requirementId,title:documented?'Start '+course.option.title:'Review '+course.option.title,detail:course.option.title+' · '+course.option.provider+'. '+(documented?'See where it fits in your degree and open the course.':'DegreeSteps still needs to resolve this option’s transfer conditions. Documented alternatives are shown with their sources.'),label:documented?'View this course':'View course options',href:'plan.html?course='+encodeURIComponent(course.requirementId)};}
     return {id:'school',title:'Plan your college coursework',detail:'Your college courses and degree requirements are listed in your plan.',label:'View my remaining courses',href:'plan.html'};
   }
+  // Keep the primary action in charge. Only use activity belonging to the current
+  // checklist, never a past plan's courses or the automatic "choose goal" milestone.
+  function returnActionsHTML(state, checklist, win) {
+    if (!state?.selectedPathwayId || state.sheet?.isExample || !checklist?.valid || !checklist.courseworkValid ||
+        !checklist.progress?.total || !['taking','first-course','school','evaluation','admission'].includes(win?.id)) return '';
+    const tasks = list(checklist.tasks);
+    const active = tasks.some(task => task.custom || task.dueOn || (task.kind === 'course' || task.canSetStatus) && task.status !== 'todo');
+    if (!active) return '';
+    const complete = id => tasks.some(task => task.id === id && task.status === 'done');
+    const options = tasks.filter(task => {
+      if (!['doing','todo'].includes(task.status) || task.id === 'get-requirements') return false;
+      if (win.requirementId && list(task.requirementIds).includes(win.requirementId)) return false;
+      if (task.kind === 'course') return task.status === 'doing' || Boolean(task.dueOn);
+      if (!task.canSetStatus) return false;
+      if (task.id === 'review-school-feedback' && !complete('request-school-feedback')) return false;
+      if (task.id === 'request-school-feedback' && win.id === 'evaluation') return false;
+      if (task.id === 'enroll-at-school' && win.id === 'admission') return false;
+      if (task.id === 'apply-to-graduate') return complete('finish-coursework');
+      return task.group !== 'finish' || task.status === 'doing' || Boolean(task.dueOn) || complete('finish-coursework');
+    });
+    // ISO due dates sort chronologically. Keep checklist order for equal priorities.
+    const priority = task => task.status === 'doing' ? 0 : task.custom ? 1 : 2;
+    options.sort((a,b) => (a.dueOn || '9999-12-31').localeCompare(b.dueOn || '9999-12-31') || priority(a)-priority(b));
+    const shortcuts = options.slice(0,2).map(task => {
+      const due = task.dueOn ? new Date(task.dueOn+'T00:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'}) : '';
+      return '<button type="button" class="plan-return-task" data-plan-task="'+esc(task.id)+'" aria-controls="sheet-task-panel"><span>'+
+        (due ? '<small>Due '+esc(due)+'</small>' : '')+'<span>'+esc(task.title)+'</span></span>'+arrow+'</button>';
+    }).join('');
+    const {done,total} = checklist.progress;
+    return '<div class="plan-return" role="group" aria-label="Your checklist">'+
+      '<button type="button" class="plan-return-all" data-plan-task="" aria-controls="sheet-task-panel">All tasks <small>'+done+' of '+total+' done</small></button>'+
+      shortcuts+'<button type="button" class="plan-return-save" data-open-plan-save>Save my progress</button></div>';
+  }
+
   function update(node, state, draft, options = {}) {
     if (!node) return;
     if (document.body.classList.contains('portal-task-page')) {node.hidden = true; return;}
@@ -160,5 +196,5 @@
     node.querySelector('[data-home-defer]')?.addEventListener('click', () => options.onChange?.({...state,journey:{...state.journey,creditsDeferred:true,planReviewed:false,schoolContacted:false}}));
     node.querySelectorAll('[data-home-enrollment]').forEach(button => button.addEventListener('click', () => options.onChange?.(answerEnrollment(state, draft, button.dataset.homeEnrollment))));
   }
-  return Object.freeze({update,nextWin,answerEnrollment,enrollmentAt});
+  return Object.freeze({update,nextWin,answerEnrollment,enrollmentAt,returnActionsHTML});
 }));

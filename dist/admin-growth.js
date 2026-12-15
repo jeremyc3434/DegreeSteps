@@ -6,7 +6,7 @@
   const number=value=>Number.isSafeInteger(value)&&value>=0?value:0;
   const format=value=>number(value).toLocaleString('en-US');
   const FUNNEL=[['landing_view','Landing (public page views)'],['plan_previewed','Plan previewed'],['plan_built','Plan built (worksheet opened from a plan)'],['account_plan_saved','Plan saved to account']];
-  const TOOLS=[['finder_used','Plan finder used'],['guided_quiz_started','Help me choose quiz opened'],['guided_started','Guided planner started'],['guided_results','Guided planner showed results'],['credits_worth_used','Credits-worth ranking computed'],['transfer_page_view','Transfer course pages viewed']];
+  const TOOLS=[['assessment_started','Savings estimates started'],['assessment_results','Estimate results shown'],['assessment_plan_selected','Plans selected from estimates'],['email_link_opened','Plan and guide links reopened'],['save_requested','Account saves requested'],['save_signin_returned','Returns after sign-in to save'],['first_task_completed','First tasks completed'],['finder_used','Plan finder used'],['guided_quiz_started','Help me choose quiz opened'],['guided_started','Guided planner started'],['guided_results','Guided planner showed results'],['credits_worth_used','Credits-worth ranking computed'],['transfer_page_view','Transfer course pages viewed']];
   const HOMESCHOOL=[['landing_view','Homeschool guide page views'],['finder_used','Planner opens from homeschool links'],['plan_built','Plans built from homeschool planner entries'],['course_saved','Course finder pages with a candidate save']];
   const PROVIDERS=['Sophia','Study.com','StraighterLine','Saylor','CLEP','DSST','Christian Leaders Institute','other'];
   const EMAILS=[['open','Opened in an email app'],['copy','Copied']];
@@ -40,16 +40,16 @@
       return[label,format(week.event(name)),prior?percent(week.event(name),week.event(prior)):'',format(month.event(name)),prior?percent(month.event(name),month.event(prior)):''];
     });
     return '<p class="admin-growth-period">'+esc(week.start)+' to '+esc(week.end)+' and '+esc(month.start)+' to '+esc(month.end)+' (UTC).</p>'+
-      '<dl class="admin-growth-visits"><div><dt>Visits, last 7 days</dt><dd>'+format(week.event('landing_view'))+'</dd></div><div><dt>Visits, last 28 days</dt><dd>'+format(month.event('landing_view'))+'</dd></div></dl>'+
-      table('Funnel: each step as a share of the step before',['Step','7 days','% of prev.','28 days','% of prev.'],funnel)+
+      '<dl class="admin-growth-visits"><div><dt>Public page views, last 7 days</dt><dd>'+format(week.event('landing_view'))+'</dd></div><div><dt>Public page views, last 28 days</dt><dd>'+format(month.event('landing_view'))+'</dd></div></dl>'+
+      table('Funnel activity · Count ratios compare actions and can exceed 100%',['Step','7 days','% of prev.','28 days','% of prev.'],funnel)+
       table('Tool use',head,TOOLS.map(([name,label])=>counts(label,window=>window.event(name))))+
       table('Homeschool dual enrollment',head,HOMESCHOOL.map(([name,label])=>counts(label,window=>window.homeschool(name))))+
       table('Course provider link clicks',head,[...PROVIDERS.map(provider=>counts(provider==='other'?'Other providers':provider,window=>window.detail('provider_click',provider))),counts('All providers',window=>window.event('provider_click'))])+
       table('Emails to schools',head,EMAILS.map(([action,label])=>counts(label,window=>window.detail('school_email',action))))+
       (REQUESTS.some(([name])=>month.event(name)>0)?table('Requests from students',head,REQUESTS.map(([name,label])=>counts(label,window=>window.event(name)))):'')+
-      table('Email me this plan',head,[counts('Plans emailed',window=>window.detail('plan_email_requested','sent')),counts('Saved with a link (email not sent)',window=>window.detail('plan_email_requested','saved')),counts('Unsubscribed',window=>window.event('plan_email_unsubscribed'))])+
+      table('Plan and guide requests',head,[counts('Accepted by email provider',window=>window.detail('plan_email_requested','sent')),counts('Link only or send unconfirmed',window=>window.detail('plan_email_requested','saved')),counts('Unsubscribe requests',window=>window.event('plan_email_unsubscribed'))])+
       table('Email plan alerts',head,[counts('Alerts turned on',window=>window.event('alert_subscribed')),counts('Turned off in settings',window=>window.detail('alert_unsubscribed','settings')),counts('Unsubscribed from an email link',window=>window.detail('alert_unsubscribed','link')+window.detail('alert_unsubscribed','one-click'))])+
-      '<p class="admin-growth-note">Visits are public page views. Each count is an anonymous daily total of actions, not unique people, and the same action is counted at most once per page. Percentages compare event counts between steps, so they are directional, not conversion rates. Visitors with browser privacy signals or the measurement setting turned off are not counted. Email alert counts are recorded by the server when a signed-in student turns alerts on or off, or uses an unsubscribe link.</p>';
+      '<p class="admin-growth-note">Counts measure actions. They cannot measure conversion rates because actions can come from different people or visits. Browser events respect privacy choices. The server separately records plan and guide requests, alert subscriptions and unsubscribe actions.</p>';
   }
   let revision=0;
   async function load(){

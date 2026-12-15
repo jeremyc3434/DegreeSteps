@@ -97,3 +97,4 @@ export * from './owner-search-schema.mjs';
 export * from './learning-billing-schema.mjs';
 export * from './learning-reminders-schema.mjs';
 export * from './learning-subscriptions-schema.mjs';
+export * from './welcome-schema.mjs';

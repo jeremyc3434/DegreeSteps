@@ -5,3 +5,4 @@ export {publicOwnerContent, ownerContentSitemap} from './owner-content.mjs';
 export const ownerOfferPolicy={normalize:ProviderOffers.normalize,offerState:ProviderOffers.offerState};
 export {handleOperatorSnapshot} from './operator-snapshot.mjs';
 export {handleOwnerSitemap} from './owner-public-sitemap.mjs';
+export {handleWelcome,runWelcome,pruneWelcome,syncWelcomePlan} from './welcome.mjs';

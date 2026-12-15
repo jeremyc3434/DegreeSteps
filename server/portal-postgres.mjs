@@ -18,6 +18,15 @@ export function planPaceError(pace){
   return null;
 }
 
+// D1 plan removal uses the exact same owner + revision predicate as the
+// delete, in one atomic batch. Supabase checks them through its RLS RPC.
+export function stopPortalPlanTips(db,userId,planId,d1Revision){
+  const condition=d1Revision===undefined?'':' AND EXISTS(SELECT 1 FROM portal_plans WHERE user_id=? AND id=? AND revision=?)';
+  return db.prepare(`UPDATE welcome_series SET ended_at=?, reason='plan', email=NULL, portal_plan_id=NULL, plan_hash=NULL,
+      has_courses=0,next_at=NULL WHERE user_id=? AND portal_plan_id=? AND ended_at IS NULL`+condition)
+    .bind(Date.now(),userId,planId,...(d1Revision===undefined?[]:[userId,planId,d1Revision]));
+}
+
 export function savedGuideItemLimits(){return{count:100,requestBytes:32768};}
 const SAVED_GUIDE_HREF=/^\/(?:high-school|homeschool)\/(?:[a-z0-9-]+\/)*(?:\?[A-Za-z0-9_-]+=[A-Za-z0-9_-]+(?:&[A-Za-z0-9_-]+=[A-Za-z0-9_-]+)*)?#[A-Za-z0-9_-]+$/;
 const isSavedGuideHref=href=>typeof href==='string'&&href.length<=500&&!/\s/.test(href)&&SAVED_GUIDE_HREF.test(href);
@@ -159,11 +168,12 @@ const portalPostgresApi=(()=>{
     return json({migrated:true,source:'legacy-d1',...result});
   }
   async function legacyDeletion(env,user){
-    if(!env.DB)return;const stamp=Date.now(),cleanup=env.COLLEGE_ACCESS_ENABLED===true?[
+    if(!env.DB)fail(503,'Your email preferences could not be cleared. Please retry deletion.','deletion_incomplete');
+    const stamp=Date.now(),cleanup=env.COLLEGE_ACCESS_ENABLED===true?[
       statement(env.DB,"INSERT INTO college_access_audit (id,actor_id,action,target_id,note,organization_id,created_at) SELECT lower(hex(randomblob(16))),?,'withdraw',id,'Portal data deleted',organization_id,? FROM college_interest_requests WHERE user_id=? AND withdrawn_at IS NULL",user.id,stamp,user.id),
       statement(env.DB,'UPDATE college_interest_requests SET withdrawn_at=?,updated_at=? WHERE user_id=? AND withdrawn_at IS NULL',stamp,stamp,user.id)
     ]:[];
-    try{await env.DB.batch([...cleanup,statement(env.DB,'DELETE FROM portal_plans WHERE user_id=?',user.id),statement(env.DB,'DELETE FROM portal_rate_limits WHERE user_id=?',user.id),statement(env.DB,'DELETE FROM portal_profiles WHERE id=?',user.id)]);}catch{fail(503,'Older copies and college-sharing permissions could not be removed. Try again to finish deleting your portal data.','deletion_incomplete');}
+    try{await env.DB.batch([...cleanup,statement(env.DB,'DELETE FROM welcome_series WHERE user_id=?',user.id),statement(env.DB,'DELETE FROM portal_plans WHERE user_id=?',user.id),statement(env.DB,'DELETE FROM portal_rate_limits WHERE user_id=?',user.id),statement(env.DB,'DELETE FROM portal_profiles WHERE id=?',user.id)]);}catch{fail(503,'Older copies and college-sharing permissions could not be removed. Try again to finish deleting your portal data.','deletion_incomplete');}
   }
   async function savedItems(request,env,config,user,body){
     if(request.method==='GET'){
@@ -201,7 +211,12 @@ const portalPostgresApi=(()=>{
       if(method==='DELETE'){
         only(body,['confirmation']);if(body.confirmation!=='DELETE MY PORTAL DATA')fail(400,'Type DELETE MY PORTAL DATA to delete your private portal records.');
         await legacyDeletion(env,user);
-        try{return json(await rpc(env,config,user,'degreesteps_portal_delete',{p_confirmation:body.confirmation}));}catch(error){fail(error.status===429?429:503,'Older copies and college-sharing permissions were removed. Retry to finish deleting your private account plans.','deletion_incomplete');}
+        try{
+          const result=await rpc(env,config,user,'degreesteps_portal_delete',{p_confirmation:body.confirmation});
+          // Also clear any preference written concurrently with the remote deletion.
+          await statement(env.DB,'DELETE FROM welcome_series WHERE user_id=?',user.id).run();
+          return json(result);
+        }catch(error){fail(error.status===429?429:503,'Older copies and college-sharing permissions were removed. Retry to finish deleting your private account plans.','deletion_incomplete');}
       }
       fail(405,'Method not allowed.');
     }
@@ -218,7 +233,20 @@ const portalPostgresApi=(()=>{
     const match=path.match(/^\/plans\/([^/]+)$/);if(match){let planId;try{planId=id(decodeURIComponent(match[1]));}catch{fail(400,'Invalid plan ID.');}
       if(method==='GET')return json({item:await rpc(env,config,user,'degreesteps_plan_get',{p_id:planId})});
       if(method==='PUT'){only(body,['title','state','revision']);const current=revision(body.revision),title=text(body.title,'Plan name',1,120),state=validateState(body.state);return json({item:await rpc(env,config,user,'degreesteps_plan_save',{p_id:planId,p_title:title,p_state:state,p_revision:current,p_consent:false})});}
-      if(method==='DELETE'){only(body,['revision']);return json(await rpc(env,config,user,'degreesteps_plan_delete',{p_id:planId,p_revision:revision(body.revision)}));}
+      if(method==='DELETE'){
+        only(body,['revision']);const current=revision(body.revision);
+        const owned=await rpc(env,config,user,'degreesteps_plan_get',{p_id:planId});
+        if(owned?.id!==planId)fail(404,'Plan not found.','plan_not_found');
+        if(owned.revision!==current)fail(409,'This account copy changed on another device. Reload it before deleting.','revision_conflict');
+        // The stores cannot share a transaction. Revocation must succeed first,
+        // even when sending is disabled. Do not restore consent on RPC failure.
+        try{await stopPortalPlanTips(env.DB,user.id,planId).run();}
+        catch{fail(503,'We could not stop planning emails. Your plan is still saved. Please retry deletion.','deletion_incomplete');}
+        const result=await rpc(env,config,user,'degreesteps_plan_delete',{p_id:planId,p_revision:current});
+        try{await stopPortalPlanTips(env.DB,user.id,planId).run();}
+        catch{fail(503,'The plan was removed. Check your planning email setting in My account.','deletion_incomplete');}
+        return json(result);
+      }
       fail(405,'Method not allowed.');
     }
     fail(404,'Portal endpoint not found.');
