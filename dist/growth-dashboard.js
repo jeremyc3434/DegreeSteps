@@ -2,52 +2,101 @@
  'use strict';
  const $=id=>document.getElementById(id),esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const events=['landing_view','plan_previewed','course_saved','plan_started','account_plan_saved','first_task_completed'];
- const labels={landing_view:'Public page views',plan_previewed:'Degree plan previews',course_saved:'Course-save actions',plan_started:'Plans started',account_plan_saved:'Private account saves',first_task_completed:'First task completions'};
+ const labels={landing_view:'Public page views',plan_previewed:'Degree plan previews',course_saved:'Course-save actions',plan_started:'Plan start actions',account_plan_saved:'Private account saves',first_task_completed:'First task completions'};
  const contexts={home:'Home',article:'Guides, rankings and resources',provider:'Credit providers',school:'Schools','degree-plan':'Public degree plans',transfer:'Transfer course pages',workspace:'Student workspace',homeschool:'Homeschool'};
- let revision=0;
+ let revision=0, loaded=false;
  const count=value=>Number.isSafeInteger(value)&&value>=0?value:0;
- const assessments=['assessment_started','assessment_results','assessment_plan_selected'];
- const handoff=['email_link_opened','save_requested','save_signin_returned'];
+ const estimates=[
+  ['assessment_started','Started'],['assessment_results','Results shown'],['assessment_plan_selected','Plans selected'],
+  ['assessment_courses_opened','Course links opened'],['assessment_no_match','No matching plan'],
+  ['assessment_recovered','Alternatives chosen'],['assessment_exit_form','Form exits'],
+  ['assessment_exit_results','Result exits'],['assessment_unavailable','Load errors']
+ ];
+ const saves=[
+  ['save_requested','Save requests'],['save_auth_started','Sign-in or signup starts'],
+  ['save_signin_returned','Signed-in returns'],['account_plan_saved','Confirmed saves'],
+  ['save_dismissed','Closed before saving'],['save_failed','Save errors']
+ ];
+ const planning=[
+  ['worksheet_ready','Worksheets displayed'],['plan_email_requested','Link requests'],['email_link_opened','Links reopened']
+ ];
+ const diagnostics=[
+  ['save_failed','Save errors','Check account saves','Try saving a plan through sign-in and again while already signed in. Confirm it appears in My account after each save.'],
+  ['assessment_unavailable','Load errors','Check the calculator','Open the estimate on a phone and make sure the form and reviewed plans load.'],
+  ['assessment_exit_form','Form exits','Review the estimate form','Check the form on a phone. Can someone who doesn’t know their credit count get results?'],
+  ['assessment_exit_results','Result exits','Review the results screen','Check how easy it is to compare a second plan and find “Build this plan” on a phone.'],
+  ['save_dismissed','Save dismissals','Review the save prompt','Check that the plan name and the reason to create an account are clear before sign-in.'],
+  ['assessment_no_match','No matches','Review degree coverage','Test common school and format combinations. Check whether the suggested alternatives keep the original subject.']
+ ];
+ const format=n=>count(n).toLocaleString('en-US');
+ function rowsBy(data,key,keys){
+  const groups=new Map();
+  for(const row of data.rows){
+   if(!keys.has(row.event)||!count(row.count)||!Object.hasOwn(contexts,row.context)||row.context==='homeschool'||
+     !/^\d{4}-\d{2}-\d{2}$/.test(row.day)||row.day<data.period.start||row.day>data.period.end)continue;
+   const group=groups.get(row[key])||{};
+   group[row.event]=(group[row.event]||0)+row.count;
+   groups.set(row[key],group);
+  }
+  return [...groups];
+ }
+ // A signal is a directly observed event. Never subtract independent counters to infer abandonment.
+ function recommendation(totals,sources,days){
+  const hits=key=>totals.get(key)||0;
+  const observed=diagnostics.filter(([key])=>hits(key)>0);
+  // Check a reported failure first, even if a voluntary exit happened more often.
+  const failures=observed.filter(([key])=>key==='save_failed'||key==='assessment_unavailable');
+  const next=(failures.length?failures:observed).sort(([a],[b])=>hits(b)-hits(a))[0];
+  if(!next){
+   if(hits('save_requested')&&!hits('account_plan_saved'))return '<p class="growth-next">Try saving a plan through sign-in and check for a save confirmation. A request alone can’t tell us whether a save succeeded.</p>';
+   if(![...estimates,...saves].some(([key])=>hits(key)))return '<p class="growth-next">No estimates or account saves were recorded in this period. Check back after more activity.</p>';
+   return '<p class="growth-next">No errors, exits or missing matches recorded here. Check again after more activity, especially if tracking just started.</p>';
+  }
+  const [key,label,title,action]=next;
+  const dates=days.filter(([,values])=>values[key]).map(([day])=>day).sort();
+  const source=sources.filter(([,values])=>values[key]).sort(([,a],[,b])=>b[key]-a[key])[0];
+  const where=source?' · '+esc(contexts[source[0]])+' ('+format(source[1][key])+')':'';
+  const note=dates.length>1?'Recorded on '+dates.length+' days. Last seen '+esc(dates.at(-1))+' UTC.':'Too little history to establish a pattern.';
+  return '<section class="growth-priority"><div><h2>'+title+'</h2><p>'+action+'</p></div>'+
+   '<div class="growth-evidence"><strong>'+label+' · '+format(hits(key))+'</strong>'+where+'<p>'+note+'</p></div></section>';
+ }
+ function activityTable(caption,heading,columns,rows,name){
+  const body=rows.map(([id,values])=>'<tr><th scope="row">'+esc(name(id))+'</th>'+columns.map(([key])=>'<td>'+format(values[key])+'</td>').join('')+'</tr>').join('');
+  return '<div class="growth-scroll" tabindex="0" role="region" aria-label="'+caption+'"><table><thead><tr><th scope="col">'+heading+'</th>'+
+   columns.map(([,label])=>'<th scope="col">'+label+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table></div>';
+ }
  function conversionReport(data){
   const totals=new Map(data.events.map(item=>[item.event,count(item.count)]));
-  if(![...assessments,...handoff].every(key=>totals.has(key)))return '<p class="growth-method">Detailed conversion activity is unavailable. Refresh to try again.</p>';
-  const total=key=>totals.get(key)||0;
-  const group=(title,items,description)=>'<section class="growth-card"><h2>'+title+'</h2><dl>'+
-    items.map(([key,label])=>'<div><dt>'+label+'</dt><dd>'+total(key).toLocaleString('en-US')+'</dd></div>').join('')+
-    '</dl><p>'+description+'</p></section>';
+  const available=items=>items.filter(([key])=>totals.has(key));
+  if(!available(estimates).length&&!available(saves).length)return '<p class="growth-method">Detailed conversion activity is unavailable. Refresh to try again.</p>';
+  const group=(title,items,description)=>!available(items).length?'':'<section class="growth-card"><h2>'+title+'</h2><dl>'+
+   available(items).map(([key,label])=>'<div'+(totals.get(key)&&(key==='save_failed'||key==='assessment_unavailable')?' class="growth-error"':'')+'><dt>'+label+'</dt><dd>'+format(totals.get(key))+'</dd></div>').join('')+
+   '</dl><p>'+description+'</p></section>';
+  const sources=rowsBy(data,'context',new Set(available(estimates).map(([key])=>key)))
+    .sort(([,a],[,b])=>(b.assessment_started||0)-(a.assessment_started||0));
+  const issues=available(diagnostics);
+  const days=rowsBy(data,'day',new Set(issues.map(([key])=>key))).sort(([a],[b])=>b.localeCompare(a));
+  const missing=[...estimates,...saves,...planning].some(([key])=>!totals.has(key));
   const panels=[
-   group('Savings estimates',[
-    ['assessment_started','Started'],['assessment_results','Results shown'],['assessment_plan_selected','Plans selected']
-   ],'A selection records a click. The “Plans started” total above counts worksheets that opened.'),
-   group('Plan and guide links',[
-    ['plan_email_requested','Link requests'],['email_link_opened','Links reopened']
-   ],'Students can open a copied link or use the email. Some links were requested before this period. <a href="/owner.html#marketing/email" target="_top">View email signups</a>'),
-   group('Account saves',[
-    ['save_requested','Save requests'],['save_signin_returned','Signed-in returns'],['account_plan_saved','Confirmed saves']
-   ],'People already signed in can save directly. A return from sign-in can still require review.')
+   group('Savings estimates',estimates,'Course links include reviewing courses and matching prior credits. An exit records leaving that screen. A later visit may succeed.'),
+   group('Account saves',saves,'Students already signed in can save directly. Errors include problems opening the save screen.'),
+   group('Plans and email links',planning,'Plan start actions show intent. A worksheet can also open on a return visit. Link requests can include copyable links. <a href="/owner.html#marketing/email" target="_top">View email signups</a>')
   ].join('');
-  const sources=new Map();
-  for(const {event,context,count:value} of data.rows){
-   if(!assessments.includes(event)||!Object.hasOwn(contexts,context)||context==='homeschool')continue;
-   if(!sources.has(context))sources.set(context,Object.fromEntries(assessments.map(key=>[key,0])));
-   sources.get(context)[event]+=count(value);
-  }
-  const rows=[...sources].sort((a,b)=>b[1].assessment_started-a[1].assessment_started)
-   .map(([source,values])=>'<tr><th scope="row">'+esc(contexts[source])+'</th>'+assessments.map(key=>'<td>'+values[key].toLocaleString('en-US')+'</td>').join('')+'</tr>').join('');
-  // No cross-page identity. Use only observable activity to suggest a manual check.
-  const next=total('save_requested')&&!total('account_plan_saved')
-   ?'Try saving a plan through sign-in and check for a save confirmation.'
-   :total('assessment_started')&&!total('assessment_results')
-    ?'Try the estimate on a phone and check that the results load.'
-    :total('assessment_results')&&!total('assessment_plan_selected')
-     ?'Check whether each estimate makes it easy to open a matching plan.'
-     :'Compare equal date ranges and test the path from estimate to saved plan before drawing conclusions.';
-  return '<div class="growth-paths">'+panels+'</div><section class="growth-card"><h2>Where estimates start</h2>'+
-    (rows?'<div class="growth-scroll" tabindex="0" role="region" aria-label="Estimate activity by source"><table><thead><tr><th scope="col">Page category</th><th scope="col">Started</th><th scope="col">Results shown</th><th scope="col">Plans selected</th></tr></thead><tbody>'+rows+'</tbody></table></div>':'<p>No estimate activity was recorded in this period.</p>')+
-    '<p class="growth-next"><strong>What to check</strong> '+next+'</p><p>These steps can happen independently. Tracking for some steps began recently. Testing on public pages can also add activity.</p></section>';
+  return recommendation(totals,sources,days)+
+   '<p class="growth-method">'+(missing?'This report lacks some newer counters. Only available actions are shown.':'Newer counts cover only the time since tracking began. A zero can mean an older page did not report the action.')+
+   ' One person can trigger several counts.</p>'+
+   '<div class="growth-paths">'+panels+'</div>'+
+   '<section class="growth-card"><h2>Estimates by page category</h2>'+
+   (sources.length?activityTable('Estimate activity by source','Page category',available(estimates),sources,id=>contexts[id]):'<p>No estimate activity was recorded in this period.</p>')+
+   (days.length?'<details class="growth-breakdown"><summary>Errors, exits and missing matches by day</summary>'+
+   activityTable('Recorded issues by day','Day (UTC)',issues,days,day=>day)+'</details>':'')+'</section>';
  }
  function render(data){
-  if(!data||!Array.isArray(data.events)||!Array.isArray(data.rows)||data.methodology?.uniquePeopleMeasured!==false||data.methodology?.conversionRateMeasured!==false||data.methodology?.privateRecordsIncluded!==false)throw Error('The activity report could not be read.');
+  const method=data?.methodology;
+  if(!data||!Array.isArray(data.events)||!Array.isArray(data.rows)||method?.uniquePeopleMeasured!==false||
+    method.conversionRateMeasured!==false||method.privateRecordsIncluded!==false||
+    method.visitorIdentifiersStored===true||method.cookiesUsed===true||
+    !/^\d{4}-\d{2}-\d{2}$/.test(data.period?.start)||!/^\d{4}-\d{2}-\d{2}$/.test(data.period?.end))throw Error('The activity report could not be read.');
   $('growth-totals').innerHTML=events.map(event=>'<article class="growth-total"><h2>'+esc(labels[event])+'</h2><strong>'+count(data.events.find(row=>row.event===event)?.count).toLocaleString('en-US')+'</strong></article>').join('');
   $('growth-conversions').innerHTML=conversionReport(data);
   const daily=new Map(),category=new Map();
@@ -55,6 +104,7 @@
   $('growth-period').textContent=data.period.start+' through '+data.period.end+' (UTC).';
   $('growth-daily').innerHTML=daily.size?[...daily].sort(([a],[b])=>b.localeCompare(a)).map(([day,counts])=>'<tr><th scope="row">'+esc(day)+'</th>'+events.map(event=>'<td>'+counts[event].toLocaleString('en-US')+'</td>').join('')+'</tr>').join(''):'<tr><td colspan="7">No activity was recorded for these six actions in this date range.</td></tr>';
   $('growth-contexts').innerHTML=Object.entries(contexts).map(([id,label])=>'<tr><th scope="row">'+esc(label)+'</th><td>'+(category.get(id)||0).toLocaleString('en-US')+'</td></tr>').join('');
+  loaded=true;
   $('growth-report').hidden=false;$('growth-gate').hidden=true;$('growth-status').textContent='Activity report updated.';
  }
  async function load(){
@@ -62,7 +112,12 @@
   try{const response=await fetch('/api/admin/growth-summary?days='+encodeURIComponent($('growth-days').value),{credentials:'same-origin',cache:'no-store',redirect:'error',headers:{Accept:'application/json'}});if(request!==revision)return;
    if(!response.ok){const error=new Error(response.status===401?'Sign in to view aggregate activity.':response.status===403?'Only a DegreeSteps owner can open this report.':'Aggregate activity is temporarily unavailable. Try refreshing.');error.status=response.status;throw error;}
    const data=await response.json();if(request!==revision)return;render(data);
-  }catch(error){if(request!==revision)return;$('growth-gate').hidden=false;$('growth-gate-title').textContent=error.status===401?'Sign in to view activity.':error.status===403?'Owner access is required.':'We could not open activity.';$('growth-gate-copy').textContent=error.message;$('growth-sign-in').hidden=error.status!==401;$('growth-status').textContent='';}
+  }catch(error){if(request!==revision)return;
+   if(loaded){
+    for(const id of ['growth-totals','growth-conversions','growth-daily','growth-contexts'])$(id).innerHTML='';
+    $('growth-period').textContent='';loaded=false;
+   }
+   $('growth-gate').hidden=false;$('growth-gate-title').textContent=error.status===401?'Sign in to view activity.':error.status===403?'Owner access is required.':'We could not open activity.';$('growth-gate-copy').textContent=error.message;$('growth-sign-in').hidden=error.status!==401;$('growth-status').textContent='';}
  }
  $('growth-range-form').addEventListener('submit',event=>{event.preventDefault();load();});load();
 }());

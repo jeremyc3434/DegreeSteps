@@ -30,6 +30,8 @@ export const STUDENT_RELEASE_ASSETS=Object.freeze([
  '/data/savings-assessment.json',
  '/welcome-settings.js',
  '/growth-metrics.js',
+ '/growth-dashboard.js',
+ '/growth-dashboard.css',
  '/account.js',
  '/plan-email.js',
  '/plan-email.css',

@@ -43,7 +43,7 @@ test('a guest chooses to save in the dialog, nothing uploads during sign-in, and
  assert.match(guest.dialog.innerHTML,/Free\. Pick up on any device\./);assert.match(guest.dialog.innerHTML,/data-plan-save-signup>Create free account</);assert.match(guest.dialog.innerHTML,/data-plan-save-signin>I have an account: sign in</);
  assert.doesNotMatch(guest.dialog.innerHTML,/Sign in to save/);assert(!guest.calls.some(c=>c.options.method==='POST'));
  await guest.click('planSaveSignup');assert.deepEqual(guest.redirects,['/account.html?mode=signup&returnTo=%2Fplan.html']);
- assert.deepEqual(copy(guest.events.map(e=>e.detail)),[{event:'save_requested',context:'workspace'}]);
+ assert.deepEqual(copy(guest.events.map(e=>e.detail)),[{event:'save_requested',context:'workspace'},{event:'save_auth_started',context:'workspace'}]);
  const intent=JSON.parse(s.getItem(Save.KEY));
  assert.deepEqual(Object.keys(intent).sort(),['consent','expiresAt','fingerprint','path','version']);
  assert.equal(intent.fingerprint,require('node:crypto').createHash('sha256').update(JSON.stringify(original)).digest('hex'));
@@ -55,6 +55,7 @@ test('a guest chooses to save in the dialog, nothing uploads during sign-in, and
 });
 test('"I have an account: sign in" returns to the same saved choice',async()=>{
  const s=store(),guest=fixture({user:null,sessionStore:s});await guest.api.open();await guest.click('planSaveSignin');
+ assert.deepEqual(copy(guest.events.map(e=>e.detail)),[{event:'save_requested',context:'workspace'},{event:'save_auth_started',context:'workspace'}]);
  assert.deepEqual(guest.redirects,['/account.html?returnTo=%2Fplan.html']);assert.equal(JSON.parse(s.getItem(Save.KEY)).consent,true);
 });
 test('another tab restoring private notes during sign-in cannot transfer consent to the new version',async t=>{
@@ -135,7 +136,26 @@ test('a guest can review a restored plan or dismiss it without another email pro
  assert.match(guest.dialog.innerHTML,/data-plan-save-cancel/);
  assert.doesNotMatch(guest.dialog.innerHTML,/data-plan-email-form/);
  await guest.click('planSaveCancel');
- assert.equal(guest.events.length,0);
+ assert.deepEqual(copy(guest.events.map(e=>e.detail)),[{event:'save_dismissed',context:'workspace'}]);
  assert.equal(guest.redirects.length,0);
  assert(!guest.calls.some(call=>call.options.method!=='GET'));
+});
+
+test('a confirmed save closes without recording a dismissal',async()=>{
+ const f=fixture();await f.api.open();f.consent.checked=true;await f.submit();await f.click('planSaveCancel');
+ assert.deepEqual(copy(f.events.map(e=>e.detail)),[{event:'save_requested',context:'workspace'},{event:'account_plan_saved',context:'workspace'}]);
+});
+test('review errors and interrupted writes emit anonymous failure signals',async()=>{
+ const unavailable=fixture();
+ unavailable.context.fetch=async()=>{throw Error('Private error');};
+ await unavailable.api.open();
+ assert.deepEqual(copy(unavailable.events.map(e=>e.detail)),[{event:'save_failed',context:'workspace'}]);
+ const interrupted=fixture({networkFailure:true});await interrupted.api.open();interrupted.consent.checked=true;await interrupted.submit();
+ assert.deepEqual(copy(interrupted.events.map(e=>e.detail)),[{event:'save_requested',context:'workspace'},{event:'save_failed',context:'workspace'}]);
+});
+test('a late review error after cancellation cannot add a failure',async()=>{
+ const f=fixture();let reject;
+ f.context.fetch=()=>new Promise((resolve,fail)=>{reject=fail;});
+ const review=f.api.open();await f.click('planSaveCancel');reject(Error('Private network error'));await review;
+ assert.deepEqual(copy(f.events.map(e=>e.detail)),[{event:'save_dismissed',context:'workspace'}]);
 });

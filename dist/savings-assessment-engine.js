@@ -51,5 +51,34 @@
       (!incomplete(a)&&a.estimate.max-b.estimate.max) ||
       a.school.localeCompare(b.school)||a.title.localeCompare(b.title)||a.id.localeCompare(b.id));
   }
-  return Object.freeze({assess});
+  // Only on an empty search. Group real plans by which preferences would
+  // have to change. Never suggest a broader change when a subset suffices.
+  function alternatives(data,input={}){
+    if(!input || !data?.subjects)return [];
+    const {school='',subject='',modality='either',level='either',credits,planId}=input;
+    const pool=assess(data,{credits,planId});
+    if(!pool.length || (subject&&!Object.hasOwn(data.subjects,subject)) ||
+       (school&&!pool.some(plan=>plan.school===school)) ||
+       (level!=='either'&&!levels.includes(level)) || (modality!=='either'&&!formats.includes(modality)))return [];
+    const groups=new Map();
+    for(const plan of pool){
+      const changes=[];
+      if(school&&school!==plan.school)changes.push('school');
+      if(modality!=='either'&&modality!==plan.modality)changes.push('modality');
+      if(level!=='either'&&level!==plan.level)changes.push('level');
+      if(subject&&!plan.subjects.includes(subject))changes.push('subject');
+      if(!changes.length)return [];
+      const key=changes.join(',');
+      if(!groups.has(key))groups.set(key,{changes,plans:[]});
+      groups.get(key).plans.push(plan);
+    }
+    const choices=[...groups.values()];
+    return choices.filter(({changes})=>!choices.some(other=>
+        other.changes.length<changes.length&&other.changes.every(field=>changes.includes(field))))
+      .sort((a,b)=>a.changes.length-b.changes.length ||
+        Number(a.changes.includes('subject'))-Number(b.changes.includes('subject')) ||
+        Number(a.changes.includes('level'))-Number(b.changes.includes('level')) ||
+        b.plans.length-a.plans.length).slice(0,3);
+  }
+  return Object.freeze({assess,alternatives});
 }));

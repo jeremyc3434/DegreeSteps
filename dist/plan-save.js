@@ -92,6 +92,7 @@
   }
   function close() {
     if (model?.saving) return;
+    if (model && !model.success) measure('save_dismissed');
     revision++; clearPending(); model = null;
     if (typeof dialog?.close === 'function') dialog.close(); else dialog?.removeAttribute('open');
     if (opener?.isConnected !== false) opener?.focus?.();
@@ -142,7 +143,7 @@
         else {model.notice='Your plan changed during sign-in. Review this version before saving.';render();}
       }
       return true;
-    } catch (error) {if(request===revision&&model){model.loading=false;model.error=error.message;render();}return false;}
+    } catch (error) {if(request===revision&&model){measure('save_failed');model.loading=false;model.error=error.message;render();}return false;}
   }
   async function save(form, asCopy=false, remembered=false) {
     if (!model?.review || model.saving) return;
@@ -153,9 +154,11 @@
     try {
       const result = await guardedUpload(root.DegreeAccount,model.review,{consent:true,update:!asCopy&&model.review.updateAllowed});
       if (!result?.item?.id || !Number.isInteger(result.item.revision)) throw Error('We could not confirm the saved copy. Review My account before trying again.');
-      model.saving=false;model.success=true;model.linkWarning=result.linkSaved===false;clearPending();render();dialog.querySelector('h2')?.focus();
+      model.saving=false;model.success=true;model.linkWarning=result.linkSaved===false;clearPending();
       measure('account_plan_saved');
+      render();dialog.querySelector('h2')?.focus();
     } catch (error) {
+      if (!model.success) measure('save_failed');
       model.saving=false;
       if (['account_changed','draft_changed'].includes(error.code)) {await open({notice:error.message});return;}
       if (error.status===401 || error.code==='owner_mismatch') {root.DegreeAccount.invalidate?.();await open({notice:'Sign in again to choose where this plan is saved.'});return;}
@@ -183,6 +186,7 @@
         clearPending();
         rememberIntent(path,storage(),Date.now(),fingerprint);
         measure('save_requested');
+        measure('save_auth_started');
         root.location.assign('/account.html?'+(has('planSaveSignup')?'mode=signup&':'')+'returnTo='+encodeURIComponent(path));
       }else if(has('planSaveCopy'))save(dialog.querySelector('form'),true);
     });

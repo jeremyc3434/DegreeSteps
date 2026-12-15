@@ -3,8 +3,8 @@
   'use strict';
   const CHOICE='degreesteps-growth-choice-v1';
   // These anonymous counters never include answers, plan IDs, tokens or user details.
-  const ASSESSMENT_EVENTS=['assessment_started','assessment_results','assessment_plan_selected'];
-  const SAVE_EVENTS=['email_link_opened','save_requested','save_signin_returned'];
+  const ASSESSMENT_EVENTS=['assessment_started','assessment_results','assessment_plan_selected','assessment_no_match','assessment_recovered','assessment_unavailable','assessment_exit_form','assessment_exit_results','assessment_courses_opened'];
+  const SAVE_EVENTS=['email_link_opened','save_requested','save_signin_returned','worksheet_ready','save_auth_started','save_dismissed','save_failed'];
   const EVENTS=['landing_view','plan_previewed','course_saved','plan_started','account_plan_saved','first_task_completed','finder_used','guided_started','guided_quiz_started','guided_results','plan_built','credits_worth_used','transfer_page_view','provider_click','school_email','share_link_copied','school_inquiry','plan_review_request',...ASSESSMENT_EVENTS,...SAVE_EVENTS];
   const CONTEXTS=['home','article','provider','school','degree-plan','workspace','transfer','homeschool'];
   const HOMESCHOOL_EVENTS=['landing_view','finder_used','plan_started','plan_built','course_saved'];
@@ -38,7 +38,9 @@
     const dims=typeof dimensions==='string'?{planId:dimensions}:dimensions&&typeof dimensions==='object'?dimensions:{};
     const {planId,provider,action}=dims;
     if(internal()||!enabled()||!EVENTS.includes(event)||!CONTEXTS.includes(source)||planId!==undefined&&!(typeof planId==='string'&&PLAN.test(planId))||!root.fetch)return false;
-    if((ASSESSMENT_EVENTS.includes(event)||SAVE_EVENTS.includes(event))&&planId!==undefined)return false;
+    if((ASSESSMENT_EVENTS.includes(event)||SAVE_EVENTS.includes(event)) &&
+       (planId!==undefined || Object.keys(dims).length>0 || Array.isArray(dims) ||
+        (dimensions!==undefined && (!dimensions || typeof dimensions!=='object'))))return false;
     if(SAVE_EVENTS.includes(event)&&source!=='workspace')return false;
     if(source==='homeschool'&&(!HOMESCHOOL_EVENTS.includes(event)||planId!==undefined||provider!==undefined||action!==undefined))return false;
     if(event==='provider_click'?!PROVIDERS.includes(provider):provider!==undefined)return false;

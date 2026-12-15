@@ -23,13 +23,13 @@ test('the panel totals the last 7 and 28 UTC days from one report, ignoring rows
  assert.throws(()=>Growth.summarize({rows:[]}),/could not be read/);
 });
 
-test('the funnel shows plain counts with step-to-step percentages and never divides by zero',()=>{
+test('the panel shows independent action counts without misleading percentages',()=>{
  assert.equal(Growth.percent(10,40),'25%');assert.equal(Growth.percent(3,0),'—');
  const out=Growth.html(report),text=out.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
  assert.match(text,/Landing \(public page views\) 160 400/);
- assert.match(text,/Plan previewed 40 25% 100 25%/);
- assert.match(text,/Plan built \(worksheet opened from a plan\) 10 25% 15 15%/);
- assert.match(text,/Plan saved to account 4 40% 4 27%/);
+ assert.match(text,/Plan previewed 40 100/);
+ assert.match(text,/Plan build requests 10 15/);
+ assert.match(text,/Plan saved to account 4 4/);
  assert.match(text,/Plan finder used 7 7/);assert.match(text,/Transfer course pages viewed 9 9/);
  assert.match(text,/Sophia 3 5/);assert.match(text,/Other providers 1 1/);assert.match(text,/All providers 4 6/);assert.match(text,/Christian Leaders Institute 0 0/);
  assert.match(text,/Opened in an email app 2 2/);assert.match(text,/Copied 0 1/);
@@ -41,7 +41,7 @@ test('homeschool reporting uses fixed-context counts without percent or user att
   row('2026-11-22','landing_view',11),row('2026-11-10','landing_view',8),row('2026-11-22','finder_used',5),row('2026-11-22','plan_built',2),row('2026-11-22','course_saved',3)
  ].map(item=>({...item,context:'homeschool'}))]};
  const text=Growth.html(data).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
- assert.match(text,/Homeschool guide page views 11 19 Planner opens from homeschool links 5 5 Plans built from homeschool planner entries 2 2 Course finder pages with a candidate save 3 3/);
+ assert.match(text,/Homeschool guide page views 11 19 Planner opens from homeschool links 5 5 Plan build requests from homeschool links 2 2 Course finder pages with a candidate save 3 3/);
 });
 
 test('the panel is accessible tables, owner-only, and uses no chart library or third-party request',async()=>{
@@ -56,7 +56,7 @@ test('the panel is accessible tables, owner-only, and uses no chart library or t
   sandbox.globalThis=sandbox;vm.createContext(sandbox);vm.runInContext(source,sandbox);
   await sandbox.DegreeAdminGrowth.load();
   assert.equal(nodes['admin-growth'].hidden,hidden,String(status));assert.deepEqual(requests.map(([url])=>url),['/api/admin/growth-summary?days=28']);assert.equal(requests[0][1].credentials,'same-origin');
-  if(status===200)assert.match(nodes['admin-growth-body'].innerHTML,/Funnel/);if(status===503)assert.match(nodes['admin-growth-status'].textContent,/temporarily unavailable/);
+  if(status===200)assert.match(nodes['admin-growth-body'].innerHTML,/Website and plan activity/);if(status===503)assert.match(nodes['admin-growth-status'].textContent,/temporarily unavailable/);
  }
 });
 
@@ -72,5 +72,22 @@ test('estimate and save counters are actions rather than individual conversion r
  const text=Growth.html(data).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
  assert.match(text,/Savings estimates started 3 3 Estimate results shown 0 2/);
  assert.match(text,/Account saves requested 1 1/);
- assert.match(text,/Count ratios compare actions/);
+ assert.doesNotMatch(text,/%|exceed|worksheet opened from a plan/);
+});
+
+test('recent diagnostics distinguish plan intent from actual display and expose only supported events',()=>{
+ const missing=Growth.html(report);
+ assert.doesNotMatch(missing,/Estimate and save details/);
+ const data={...report,events:['assessment_unavailable','assessment_no_match','assessment_recovered','worksheet_ready','save_failed'].map(event=>({event})),
+ rows:[...report.rows,row('2026-11-21','assessment_no_match',3),row('2026-11-22','assessment_recovered',2),
+  row('2026-11-02','worksheet_ready',19),row('2026-11-20','save_failed',2),
+  {...row('2026-11-22','<img src=x>',4),planId:'private plan',context:'<svg>'}]};
+ const text=Growth.html(data).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
+ assert.match(text,/Worksheets displayed 0 19/);
+ assert.match(text,/No matching plan 3 3 Alternatives chosen 2 2 Save errors 2 2/);
+ assert.match(text,/Estimate load errors 0 0/);
+ assert.doesNotMatch(text,/Save closed|%/);
+ assert.doesNotMatch(Growth.html(data),/private plan|<img|<svg/);
+ assert.match(Growth.html(data),/href="\/owner.html#marketing\/activity"/);
+ assert.throws(()=>Growth.html({...data,methodology:{privateRecordsIncluded:true}}),/could not be read/);
 });

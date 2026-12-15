@@ -109,3 +109,44 @@ test('browser engine is pure, rejects invalid routes and needs no student data o
     assert.deepEqual(assess({...data,plans:[{...base,...patch}]}),[]);
   }
 });
+
+test('an empty search offers only the smallest changes and keeps credits conditional',()=>{
+  const {alternatives}=require('./dist/savings-assessment-engine.js');
+  const request=Object.freeze({subject:'faith',modality:'campus',credits:45});
+  assert.deepEqual(assess(data,request),[]);
+  const choices=alternatives(data,request);
+  assert.deepEqual(choices.map(c=>c.changes),[['modality'],['subject']]);
+  assert.deepEqual(choices[0].plans,assess(data,{...request,modality:'online'}));
+  assert.deepEqual(choices[1].plans,assess(data,{...request,subject:''}));
+  assert(choices[0].plans.some(p=>p.overlap?.matched>0));
+  assert(choices[1].plans.every(p=>p.modality==='campus'));
+  assert.deepEqual(alternatives(data,{...request,modality:'online'}),[]);
+  for(const invalid of [{credits:500},{subject:'bogus'},{school:'Unavailable'},{level:'invalid'},{modality:'invalid'}]){
+    assert.deepEqual(alternatives(data,{...request,...invalid}),[]);
+  }
+});
+
+test('every suggested change leads to exactly the public plans it promises',()=>{
+  const {alternatives}=require('./dist/savings-assessment-engine.js');
+  const schools=['',...new Set(data.plans.map(plan=>plan.school))];
+  const defaults={school:'',subject:'',modality:'either',level:'either'};
+  for(const school of schools)for(const subject of Object.keys(data.subjects))
+    for(const modality of ['campus','online'])for(const level of ['associate','bachelor']){
+      const input={school,subject,modality,level,credits:37};
+      const matched=assess(data,input),options=alternatives(data,input);
+      if(matched.length){assert.equal(options.length,0);continue;}
+      assert(options.length>0 && options.length<=3);
+      const seen=new Set();
+      for(const {changes,plans} of options){
+        const expanded={...input};
+        for(const field of changes)expanded[field]=defaults[field];
+        assert.deepEqual(plans,assess(data,expanded));
+        for(const field of changes)assert.equal(assess(data,{...expanded,[field]:input[field]}).length,0);
+        for(const plan of plans){
+          assert(!seen.has(plan.id));
+          seen.add(plan.id);
+          assert.equal(plan.builder,'/portal.html?usePlan='+plan.id);
+        }
+      }
+    }
+});

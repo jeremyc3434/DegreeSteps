@@ -46,7 +46,16 @@ for(const {kind,worker}of workers){
   assert.equal((await post({event:'save_requested',context:'workspace'})).status,204);
   assert.equal((await post({event:'email_link_opened',context:'workspace',token:'secret'})).status,400);
   assert.equal((await post({event:'assessment_results',context:'article',planId:indexPlans[0]})).status,400);
-  assert.equal(f.sqlite.prepare("SELECT sum(count) AS n FROM growth_daily_counts WHERE detail='' AND plan_id=''").get().n,2);
+  const diagnostics=['assessment_no_match','assessment_recovered','assessment_unavailable','assessment_exit_form',
+   'assessment_exit_results','assessment_courses_opened','worksheet_ready','save_auth_started','save_dismissed','save_failed'];
+  for(const event of diagnostics){
+   const context=event.startsWith('assessment_')?'school':'workspace';
+   assert.equal((await post({event,context,credits:45})).status,400);
+   assert.equal((await post({event,context,planId:indexPlans[0]})).status,400);
+   if(context==='workspace')assert.equal((await post({event,context:'article'})).status,400);
+   assert.equal((await post({event,context})).status,204);
+  }
+  assert.equal(f.sqlite.prepare("SELECT sum(count) AS n FROM growth_daily_counts WHERE detail='' AND plan_id=''").get().n,2+diagnostics.length);
   assert.equal(f.calls.auth,0);
   assert(f.calls.queries.every(sql=>sql.includes('growth_daily_counts')));
  });

@@ -13,11 +13,16 @@ function mount(options={}){
   const document={getElementById:node,activeElement:null,body:{classList:{add(){},contains(){return false;},toggle(){}}},querySelectorAll(){return[];},querySelector(){return null;},createElement(tag){return{tagName:tag.toUpperCase(),setAttribute(name,value){this[name]=value;},append(){},textContent:'',innerHTML:''};},addEventListener(type,callback){if(!events.has(type))events.set(type,[]);events.get(type).push(callback);},dispatchEvent(){}};
   const context={console:{...console,error(error){reportedErrors.push(error.message);}},URL,URLSearchParams,Intl,Math,Date,JSON,CSS:{escape:x=>x},document,location:{search:options.editor?'?editor=1':'',assign(value){navigations.push(value);},replace(value){navigations.push(value);}},localStorage:{getItem:key=>storage.has(key)?storage.get(key):null,setItem(key,value){storage.set(key,value);writes.push(JSON.parse(value));}},CustomEvent:class{constructor(type,options){this.type=type;this.detail=options?.detail;}},setTimeout(){return 1;},clearTimeout(){},addEventListener(type,callback){if(!windowEvents.has(type))windowEvents.set(type,[]);windowEvents.get(type).push(callback);},async fetch(url){if(url==='data/pathways.json')return{ok:true,json:async()=>catalog};if(url==='data/credit-sources.json')return{ok:true,json:async()=>({sources:[]})};if(url==='data/course-catalog.json')return{ok:true,json:async()=>({courses:[]})};throw Error('No network is allowed');},DegreeSheet:Sheet,DegreeJourney:Journey,DegreeGuide:Guide,DegreePlanner:Planner,DegreeProgramCatalog:{...Catalog,load:async()=>catalog,loadModels:async()=>models},DegreeCoursePlanView:View,__fixture:{state:initial,catalog,models}};
   if(options.widgets){context.DegreeSavingsTracker={update(node,state,draft,options){savingsCallbacks.push(options.onChange);}};context.DegreeMomentum={update(node,state,draft,options){momentumCallbacks.push(options.onChange);}};}
+  const growth=[];
+  context.location.pathname=options.pathname||'/plan.html';
+  context.dispatchEvent=event=>{if(event.type==='DegreeSteps:growth')growth.push(clone(event.detail));};
+  if(options.example){context.AuditCurriculum=require('./dist/audit-curriculum.js');initial.sheet.isExample=true;}
   context.window=context;
   const source=fs.readFileSync('dist/sheet.js','utf8'),boundary=source.lastIndexOf('  boot();');assert(boundary>0);
-  const hooks="state=__fixture.state;catalog=__fixture.catalog;models=__fixture.models;storageBaseline=localStorage.getItem(KEY);generate();window.__sheetTest={render,handleAction,refreshSavedPlan,latestPlanState,choose,boot,getState:()=>state,getProgram:()=>program};}());";
+  const hooks="state=__fixture.state;catalog=__fixture.catalog;models=__fixture.models;storageBaseline=localStorage.getItem(KEY);generate();if(__fixture.index!==undefined)planIndexPromise=Promise.resolve(__fixture.index);window.__sheetTest={render,handleAction,refreshSavedPlan,latestPlanState,choose,boot,getState:()=>state,getProgram:()=>program};}());";
+  context.__fixture.index=options.index;
   vm.runInNewContext(source.slice(0,boundary)+hooks,context,{filename:'sheet.js'});
-  const ui={node,storage,writes,navigations,routes,savingsCallbacks,momentumCallbacks,reportedErrors,api:context.__sheetTest,saved(){return JSON.parse(storage.get(KEY));},update(update){const value=JSON.parse(storage.get(KEY));update(value);storage.set(KEY,JSON.stringify(value));return value;},async flush(){for(let n=0;n<25;n++)await Promise.resolve();},async click(dataset={},id='test-button'){const button={id,dataset,isConnected:true,hasAttribute(){return false;},closest(selector){return selector==='button'?this:null;}};for(const callback of events.get('click')||[])await callback({target:button});await this.flush();},async progress(requirement,value){const target={dataset:{progress:requirement},value,closest(){return null;}};for(const callback of events.get('change')||[])await callback({target});await this.flush();},async window(type){for(const callback of windowEvents.get(type)||[])callback({type,key:KEY});await this.flush();}};
+  const ui={node,storage,writes,navigations,routes,growth,savingsCallbacks,momentumCallbacks,reportedErrors,api:context.__sheetTest,saved(){return JSON.parse(storage.get(KEY));},update(update){const value=JSON.parse(storage.get(KEY));update(value);storage.set(KEY,JSON.stringify(value));return value;},async flush(){for(let n=0;n<25;n++)await Promise.resolve();},async click(dataset={},id='test-button'){const button={id,dataset,isConnected:true,hasAttribute(){return false;},closest(selector){return selector==='button'?this:null;}};for(const callback of events.get('click')||[])await callback({target:button});await this.flush();},async progress(requirement,value){const target={dataset:{progress:requirement},value,closest(){return null;}};for(const callback of events.get('change')||[])await callback({target});await this.flush();},async window(type){for(const callback of windowEvents.get(type)||[])callback({type,key:KEY});await this.flush();}};
   ui.api.render();writes.length=0;return ui;
 }
 const interest={id:'other-tab-course',provider:'Sophia',code:'SOPH-0060',title:'Course saved in My courses',credits:3,creditSystem:'semester',status:'saved',evaluations:[]};
@@ -92,4 +97,19 @@ test('stale savings and momentum callbacks report the conflict without throwing 
     ui.update(state=>state.learning.push(clone(interest)));assert.doesNotThrow(()=>callback(kind==='savings'?{universityRate:123}:{test:'stale'}));await ui.flush();assert.deepEqual(ui.saved().learning,[interest]);
     assert.notEqual(ui.saved().savings?.[ui.api.getProgram().id]?.universityRate,123);assert.notEqual(ui.saved().momentum?.test,'stale');
   }
+});
+
+test('only successfully rendered catalog worksheets emit one anonymous readiness signal',async()=>{
+ const index=require('./dist/data/plan-library-index.json');
+ for(const editor of [false,true]){
+  const ui=mount({index,editor});
+  await ui.flush();ui.api.render();await ui.flush();
+  assert.deepEqual(ui.growth,[{event:'worksheet_ready',context:'workspace'}]);
+ }
+ for(const options of [{index:null},{index:{plans:{}}},{index:{plans:{'tesu-general-management':{modelId:'private'}}}},{index,example:true},{index,pathname:'/other.html'}]){
+  const ui=mount(options);await ui.flush();
+  assert.deepEqual(ui.growth,[],Object.keys(options).join(','));
+ }
+ const failed=mount({index});failed.node('sheet-error').hidden=false;await failed.flush();
+ assert.deepEqual(failed.growth,[]);
 });

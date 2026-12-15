@@ -24,6 +24,7 @@ async function setup({configured = true,signedIn = true,recovery = false,link = 
     }
     const json = (body,status = 200) => route.fulfill({status,contentType:'application/json',body:JSON.stringify(body)});
     const data = method !== 'GET' ? JSON.parse(request.postData() || '{}') : null;
+    if (url.pathname === '/api/growth/events') return json({ok:true});
     if (data) state.writes.push({url:url.pathname,method,data});
     if (url.pathname === '/api/auth/status') return json({configured,providers:configured ? ['email','google'] : [],recovery});
     if (url.pathname === '/api/auth/login') {state.signedIn = true; return json({ok:true,message:'Signed in.'});}
@@ -45,6 +46,11 @@ async function setup({configured = true,signedIn = true,recovery = false,link = 
   await page.locator('#account-content h1').waitFor();
   return {page,state};
 }
+function saveSignals(page) {
+  const messages = [];
+  page.on('request', request => {if (request.url() === ORIGIN+'/api/growth/events') messages.push(request.postDataJSON());});
+  return messages;
+}
 (async () => {try {
   browser = await chromium.launch({executablePath:process.env.CHROMIUM_PATH || '/usr/bin/chromium',args:['--no-sandbox']});
   await test('unconfigured accounts show an honest draft path with no pretend login or Google action',async () => {
@@ -62,20 +68,25 @@ async function setup({configured = true,signedIn = true,recovery = false,link = 
     assert.deepEqual(state.writes.map(write => write.url),['/api/auth/login']);
   });
   await test('saving a private draft requires the visible consent checkbox before the explicit save',async () => {
-    const {page,state} = await setup(); assert.equal(state.writes.length,0);
-    const save = page.locator('#account-save-form button[value="new"]'); await save.click(); assert.equal(state.writes.length,0);
+    const {page,state} = await setup(), events = saveSignals(page); assert.equal(state.writes.length,0);
+    const save = page.locator('#account-save-form button[value="new"]'); await save.click(); assert.equal(state.writes.length,0); assert.deepEqual(events,[]);
     await page.locator('#account-save-form [name="consent"]').check(); await save.click();
     await page.waitForFunction(() => JSON.parse(localStorage.getItem('degreepath-account-link-v1'))?.planId === 'plan-new');
+    await page.waitForLoadState('networkidle');
+    assert.deepEqual(events,[{event:'save_requested',context:'workspace'},{event:'account_plan_saved',context:'workspace'}]);
     const upload = state.writes.find(write => write.url === '/api/portal/plans'); assert(upload.data.consent); assert.deepEqual(upload.data.state,draft);
     assert.equal(state.writes.filter(write => write.url === '/api/portal/plans').length,1);
   });
   await test('a stale account update offers a new copy and never retries with a forced revision',async () => {
-    const {page,state} = await setup({conflict:true,link:{ownerId:'student-a',planId:'plan-1',revision:2}});
+    const {page,state} = await setup({conflict:true,link:{ownerId:'student-a',planId:'plan-1',revision:2}}), events = saveSignals(page);
     await page.locator('#account-save-form [name="consent"]').check(); await page.locator('#account-save-form button[value="update"]').click();
     await page.getByText('A newer account version exists.',{exact:true}).waitFor();
     assert.equal(await page.locator('#account-save-form button[value="update"]').count(),0);
     assert(await page.locator('#account-save-form button[value="new"]').isVisible());
-    assert.equal(state.writes.filter(write => write.method === 'PUT').length,1); assert.equal(state.writes[0].data.revision,2);
+    const updates = state.writes.filter(write => write.method === 'PUT');
+    assert.equal(updates.length,1); assert.equal(updates[0].data.revision,2);
+    await page.waitForLoadState('networkidle');
+    assert.deepEqual(events,[{event:'save_requested',context:'workspace'},{event:'save_failed',context:'workspace'}]);
     assert.deepEqual(await page.evaluate(key => JSON.parse(localStorage.getItem(key)),KEY),draft);
   });
   await test('opening an older plan preserves the device course collection and private notes',async () => {

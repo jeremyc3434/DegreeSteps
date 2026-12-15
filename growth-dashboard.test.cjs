@@ -53,3 +53,108 @@ test('owner activity handles empty data, an older API, denied access and unexpec
  const invalid=await fixture(report([row('assessment_started','<script>alert(1)</script>',5)]));
  assert.doesNotMatch(invalid['growth-conversions'].innerHTML,/script>|alert\(/);
 });
+
+const current=[
+ 'assessment_no_match','assessment_recovered','assessment_unavailable','assessment_exit_form',
+ 'assessment_exit_results','assessment_courses_opened','save_auth_started','save_dismissed',
+ 'save_failed','worksheet_ready'
+];
+function recent(rows=[]){
+ const data=report(rows);
+ for(const event of current)data.events.push({event,count:rows.filter(r=>r.event===event).reduce((sum,r)=>sum+r.count,0)});
+ return data;
+}
+const panel=async data=>(await fixture(data))['growth-conversions'].innerHTML;
+test('recorded failures take priority over voluntary exits, with dated evidence even when saves succeeded',async()=>{
+ const data=recent([
+  row('assessment_exit_results','home',25),row('save_dismissed','workspace',16),
+  row('save_failed','workspace',2),row('assessment_unavailable','article',1),
+  {...row('save_failed','workspace',3),day:'2026-12-08'},
+  row('save_auth_started','workspace',8),row('save_signin_returned','workspace',10),
+  row('worksheet_ready','workspace',41),row('account_plan_saved','workspace',20)
+ ]);
+ const html=await panel(data);
+ assert.match(html,/<h2>Check account saves<\/h2>/);
+ assert.match(html,/Save errors · 5/);
+ assert.match(html,/Recorded on 2 days. Last seen 2026-12-12 UTC/);
+ assert.match(html,/2026-12-08<\/th><td>3<\/td>/);
+ assert.match(html,/Worksheets displayed<\/dt><dd>41<\/dd>/);
+ assert.match(html,/Sign-in or signup starts<\/dt><dd>8<\/dd>/);
+ assert.match(html,/Signed-in returns<\/dt><dd>10<\/dd>/);
+ assert.match(html,/Confirmed saves<\/dt><dd>20<\/dd>/);
+ assert.match(html,/Closed before saving<\/dt><dd>16<\/dd>/);
+ assert.doesNotMatch(html,/%|conversion rate|lost students|drop.off rate|<td>-\d/);
+});
+test('a sparse sample gets a manual check and never becomes an inferred funnel',async()=>{
+ const single=await panel(recent([
+  row('assessment_started','school',1),row('assessment_results','school',1),
+  row('assessment_exit_results','school',1),row('assessment_courses_opened','school',2)
+ ]));
+ assert.match(single,/Review the results screen/);
+ assert.match(single,/Result exits · 1<\/strong> · Schools \(1\)/);
+ assert.match(single,/Too little history/);
+ assert.match(single,/Course links opened<\/dt><dd>2<\/dd>/);
+ const independent=await panel(recent([row('assessment_started','home',7),row('save_signin_returned','workspace',8)]));
+ assert.match(independent,/No errors, exits or missing matches recorded/);
+ assert.doesNotMatch(independent,/growth-priority|%|7 exits|7 lost/);
+ const empty=await panel(recent());
+ assert.match(empty,/No estimates or account saves were recorded/);
+ assert.match(empty,/A zero can mean an older page/);
+ assert.doesNotMatch(empty,/growth-priority|%/);
+});
+test('source counts keep alternatives separate and cannot display untrusted category or raw record data',async()=>{
+ const data=recent([
+  row('assessment_started','home',7),row('assessment_no_match','school',1),
+  row('assessment_no_match','home',3),row('assessment_no_match','home',2),
+  row('assessment_recovered','home',5),row('assessment_courses_opened','school',2),
+  {...row('assessment_recovered','<script>test</script>',2),detail:'private detail',planId:'private id'},
+  row('assessment_recovered','__proto__',1),row('assessment_recovered','constructor',1)
+ ]);
+ const html=await panel(data);
+ assert.match(html,/Review degree coverage/);
+ assert.match(html,/No matches · 6<\/strong> · Home \(5\)/);
+ assert.match(html,/Home<\/th><td>7<\/td><td>0<\/td><td>0<\/td><td>0<\/td><td>5<\/td><td>5/);
+ assert.doesNotMatch(html,/<script|private detail|private id|__proto__|constructor|%/);
+ for(const [event,context,title] of [
+  ['assessment_unavailable','article','Check the calculator'],
+  ['assessment_exit_form','provider','Review the estimate form'],
+  ['save_dismissed','workspace','Review the save prompt']
+ ])assert((await panel(recent([row(event,context,1)]))).includes('<h2>'+title+'</h2>'),event);
+});
+test('older counters remain usable without implying newer counters were zero',async()=>{
+ const legacy=await panel(report([row('assessment_started','home',3)]));
+ assert.match(legacy,/Started<\/dt><dd>3/);
+ assert.match(legacy,/lacks some newer counters/);
+ assert.doesNotMatch(legacy,/>Save errors<|>Worksheets displayed<|>Alternatives chosen<|>Form exits</);
+});
+test('private or identified payloads cannot render, and losing access clears the old report',async()=>{
+ for(const key of ['uniquePeopleMeasured','privateRecordsIncluded','conversionRateMeasured','visitorIdentifiersStored','cookiesUsed']){
+  const data=recent([row('save_failed','workspace',13)]);
+  data.methodology[key]=true;
+  const nodes=await fixture(data);
+  assert(nodes['growth-report'].hidden);
+  assert.equal(nodes['growth-conversions'],undefined);
+  assert(!nodes['growth-gate'].hidden);
+ }
+ const nodes={},requests=[];
+ let submit;
+ const document={getElementById(id){
+  return nodes[id]??={value:'7',addEventListener(event,handler){if(event==='submit')submit=handler;}};
+ }};
+ const fetch=async(url,init)=>{
+  requests.push(url);
+  assert.equal(init.credentials,'same-origin');
+  assert.equal(init.redirect,'error');
+  if(requests.length===1)return {ok:true,json:async()=>recent([row('save_failed','workspace',13)])};
+  return {ok:false,status:403};
+ };
+ vm.runInNewContext(script,{document,fetch});
+ await new Promise(done=>setImmediate(done));
+ assert.match(nodes['growth-conversions'].innerHTML,/Save errors · 13/);
+ submit({preventDefault(){}});
+ await new Promise(done=>setImmediate(done));
+ assert(nodes['growth-report'].hidden);
+ assert.equal(nodes['growth-conversions'].innerHTML,'');
+ assert.equal(nodes['growth-gate-title'].textContent,'Owner access is required.');
+ assert.equal(requests.length,2);
+});

@@ -110,6 +110,9 @@
     if (!items.length) return '<div class="portal-empty"><p>No saved plans yet. Build a plan, then save it here to return to it anytime.</p><a href="portal.html">Build my degree plan →</a></div>';
     return '<ul class="account-plan-list">' + items.map(item => '<li class="account-plan">' + (linked?.planId === item.id ? '<span class="account-current">Current plan</span>' : '') + '<h3>' + esc(item.title) + '</h3><p>' + esc([item.degree,item.school].filter(Boolean).join(' · ')) + '</p><p>Updated ' + esc(date(item.updatedAt)) + '</p><div class="portal-actions"><button type="button" class="portal-primary" data-open-plan="' + esc(item.id) + '">Open plan</button><button type="button" class="portal-secondary" data-download-plan="' + esc(item.id) + '">Download</button><button type="button" class="account-text-button account-danger" data-delete-plan="' + esc(item.id) + '">Delete</button></div>' + confirmHTML('open',item) + confirmHTML('delete',item) + '</li>').join('') + '</ul>';
   }
+  function measureSave(event) {
+    try {window.dispatchEvent(new CustomEvent('DegreeSteps:growth',{detail:{event,context:'workspace'}}));} catch { /* Optional measurement cannot block a save. */ }
+  }
   function uploadForm() {
     const state = storageDraft(), linked = Account.linkedPlan(user), saved = items.find(item => item.id === linked?.planId);
     if (!state) return '<p>Build a degree plan, then save it to your account.</p><a class="portal-primary" href="portal.html">Build my plan</a>';
@@ -242,7 +245,17 @@
           migrationNotice = ''; await load();
           notice(result.alreadyMigrated ? 'These saved plans have already been moved. Your device draft is unchanged.' : 'Moved ' + (Number.isInteger(result.imported) ? result.imported : migrationItems().length) + ' saved plan' + (result.imported === 1 ? '' : 's') + '. Your device draft is unchanged.');
         } else if (form.id === 'account-save-form') {
-          await Account.uploadDraft({title:data.get('title'),consent:data.has('consent'),update:submitter?.value === 'update'});
+          const consent = data.has('consent');
+          if (consent) measureSave('save_requested');
+          try {
+            const result = await Account.uploadDraft({title:data.get('title'),consent,update:submitter?.value === 'update'});
+            if (!result?.item?.id || !Number.isInteger(result.item.revision)) throw Error('We could not confirm the save. Check your saved plans before trying again.');
+            if (consent) measureSave('account_plan_saved');
+          } catch (cause) {
+            if (consent) measureSave('save_failed');
+            throw cause;
+          }
+          // A dashboard refresh failure cannot undo an acknowledged save.
           conflict = false; await load(); notice('Private plan saved to your account. Your school’s review status has not changed.');
         } else if (form.id === 'account-profile-form') {await Account.api('/profile',{method:'PATCH',body:{alias:data.get('alias')}}); await load(); notice('Your private portal name was updated.');}
         else if (form.id === 'account-delete-data-form') {

@@ -95,19 +95,28 @@ test('revenue-feature events: school_inquiry sends only action submitted, plan_r
  assert.deepEqual(f.calls.map(call=>call.payload),[{event:'school_inquiry',context:'workspace',action:'submitted'},{event:'plan_review_request',context:'article'}]);
 });
 
+const estimateCounters=['assessment_started','assessment_results','assessment_plan_selected','assessment_no_match',
+ 'assessment_recovered','assessment_unavailable','assessment_exit_form','assessment_exit_results','assessment_courses_opened'];
+const workspaceCounters=['email_link_opened','save_requested','save_signin_returned','worksheet_ready','save_auth_started',
+ 'save_dismissed','save_failed'];
+
 test('estimate, save and email actions record a single coarse event without transmitted identifiers or answers',async()=>{
  const f=fixture({path:'/plan.html'});
- for(const event of ['assessment_started','assessment_results','assessment_plan_selected','email_link_opened','save_requested','save_signin_returned']){
+ for(const event of [...estimateCounters,...workspaceCounters]){
   f.dispatch({event,context:'workspace',planId:'liberty-business-residential'});
   f.dispatch({event,context:'workspace',action:'open'});
   f.dispatch({event,context:'workspace',token:'synthetic-secret'});
   f.dispatch({event,context:'workspace',credits:45});
+  f.dispatch({event,context:'workspace',provider:'Sophia'});
+  for(const invalid of [{degree:'Business'},{planId:'liberty-business-residential'},{action:'open'},null,[],true]){
+   assert.equal(f.api.track(event,'workspace',invalid),false);
+  }
   f.dispatch({event,context:'homeschool'});
   f.dispatch({event,context:'workspace'});
   f.dispatch({event,context:'workspace'});
  }
  await settle();
- assert.deepEqual(f.calls.map(call=>call.payload),['assessment_started','assessment_results','assessment_plan_selected','email_link_opened','save_requested','save_signin_returned'].map(event=>({event,context:'workspace'})));
+ assert.deepEqual(f.calls.map(call=>call.payload),[...estimateCounters,...workspaceCounters].map(event=>({event,context:'workspace'})));
  assert.equal(f.indexReads.length,0);
  assert.deepEqual(f.writes,[]);
  for(const call of f.calls){
@@ -117,7 +126,7 @@ test('estimate, save and email actions record a single coarse event without tran
  }
  const publicPage=fixture({path:'/schools/example/'});
  publicPage.dispatch({event:'assessment_started'});
- publicPage.dispatch({event:'save_requested'});
+ for(const event of workspaceCounters)publicPage.dispatch({event});
  assert.deepEqual(publicPage.calls.map(call=>call.payload),[{event:'landing_view',context:'school'},{event:'assessment_started',context:'school'}]);
 });
 
@@ -127,8 +136,8 @@ test('privacy controls, internal tools and owner pages suppress all conversion c
   ...['owner','admin','growth','coverage','plan-starter-review','ui-demo','student-test'].map(page=>({path:'/'+page+'.html'}))
  ]){
   const f=fixture({path:'/plan.html',...options});
-  f.dispatch({event:'assessment_results',context:'article'});
-  f.dispatch({event:'email_link_opened',context:'workspace'});
+  for(const event of estimateCounters)f.dispatch({event,context:'article'});
+  for(const event of workspaceCounters)f.dispatch({event,context:'workspace'});
   assert.equal(f.api.track('save_requested','workspace'),false);
   assert.equal(f.calls.length,0);
  }
