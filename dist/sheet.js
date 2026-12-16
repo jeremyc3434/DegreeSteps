@@ -1204,7 +1204,15 @@ if(typeof module==='object'&&module['exports'])module['exports']={reviewedBaseli
     const jump=event.target.closest?.('[data-jump-courses]');
     if(jump?.dataset&&'jumpCourses' in jump.dataset){const grid=$('sheet-grid');if(!grid)return;event.preventDefault();grid.scrollIntoView?.({block:'start'});grid.focus({preventScroll:true});}
   });
-  document.addEventListener('click',async event=>{const button=event.target.closest('[data-prior-choice]');if(!button)return;button.disabled=true;try{await choosePriorCredits(button.dataset.priorChoice);}catch(error){const node=$('sheet-prior-error');if(node)node.textContent=error.message;else announce(error.message);}finally{if(button.isConnected)button.disabled=false;}});
+  document.addEventListener('click',async event=>{
+    const button=event.target.closest('[data-prior-choice]'),choice=button?.dataset?.priorChoice;
+    // A missing or stale action must never refresh or write the student's draft.
+    if(!['none','some','later'].includes(choice))return;
+    button.disabled=true;
+    try{await choosePriorCredits(choice);}
+    catch(error){const node=$('sheet-prior-error');if(node)node.textContent=error.message;else announce(error.message);}
+    finally{if(button.isConnected)button.disabled=false;}
+  });
   let importRevision=0,importedSource='';
   function clearImportPreview() {
     imported=[];importedSource='';importRevision++;
