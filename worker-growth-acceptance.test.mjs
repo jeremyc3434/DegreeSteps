@@ -29,6 +29,39 @@ const eventRequest=(headers={})=>new Request(origin+'/api/growth/events',{method
 const indexPlans=Object.keys(JSON.parse(readFileSync(new URL('./dist/data/plan-library-index.json',import.meta.url),'utf8')).plans);
 const planRequest=(planId,event='plan_built')=>new Request(origin+'/api/growth/events',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json','X-Growth-Request':'1'},body:JSON.stringify({event,context:'workspace',planId})});
 for(const {kind,worker}of workers){
+ test(kind+': estimate emails only use the reviewed calculator and open the same plan without account access',async t=>{
+  const f=fixture(t),plans=JSON.parse(readFileSync(new URL('./dist/data/savings-assessment.json',import.meta.url),'utf8')).plans;
+  assert(plans.length>1);
+  const send=(endpoint,body,index=0)=>worker.fetch(new Request(origin+'/api/plan-email'+endpoint,{method:'POST',
+   headers:{Origin:origin,'Sec-Fetch-Site':'same-origin','Content-Type':'application/json','X-Plan-Email-Request':'1','CF-Connecting-IP':'2001:db8::'+index.toString(16)},
+   body:JSON.stringify(body)}),f.env,f.ctx);
+  const payload=(p,i)=>({email:'student'+i+'@example.invalid',sourcePath:p.page,planId:p.id,consentVersion:'plan-email-estimate-v1',updates:false,website:''});
+  const sent=[];
+  Object.assign(f.env,{RESEND_API_KEY:'re_synthetic_estimate_test',EMAIL_DAILY_CAP:String(plans.length),
+   EMAIL_FETCH:async(_,init)=>{sent.push(JSON.parse(init.body));return Response.json({id:'stub-'+sent.length});}});
+  const mismatched=await send('',{...payload(plans[0],0),sourcePath:plans[1].page});
+  assert.equal(mismatched.status,400);assert.equal(sent.length,0);
+  for(const [index,plan] of plans.entries()){
+   const response=await send('',payload(plan,index),index);
+   assert.equal(response.status,200,plan.id);
+   const receipt=await response.json();
+   assert.equal(receipt.sent,true,plan.id);
+   const mail=sent.at(-1);
+   assert(mail.text.includes(plan.school)&&mail.text.includes(plan.title),plan.id);
+   assert.equal(mail.text.includes('Estimated savings at the same study pace'),Boolean(plan.savings&&!plan.reviewPending),plan.id);
+   for(const caveat of plan.caveats)assert(mail.text.includes(caveat),plan.id);
+   const link=new URL(receipt.reopenUrl);
+   assert.equal(link.origin,origin);assert.equal(link.search,'');
+   const reopened=await send('/reopen',{token:link.hash.slice(1)});
+   assert.equal(reopened.status,200,plan.id);
+   const result=await reopened.json();
+   assert.equal(result.estimate,true);assert.equal(result.planId,plan.id);assert.equal(result.sourcePath,plan.page);
+   assert.equal(result.snapshot,null);assert.equal(Object.hasOwn(result,'email'),false);
+  }
+  assert.equal(sent.length,plans.length);
+  assert.equal(f.calls.auth,0);assert.equal(f.sqlite.prepare('SELECT count(*) AS n FROM plan_email_requests WHERE updates_opt_in=0 AND plan_snapshot_json IS NULL').get().n,plans.length);
+ });
+
  test(kind+': plan ids are validated against the built plan library index, without identity or private reads',async t=>{
   const f=fixture(t),later=indexPlans.find(id=>id.startsWith('tesu-')||id.startsWith('gcu-'));assert(later);
   assert.equal((await worker.fetch(planRequest(later),f.env,f.ctx)).status,204);

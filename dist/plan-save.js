@@ -104,6 +104,15 @@
     dialog.addEventListener('cancel',event=>{if(model?.saving)event.preventDefault();else {event.preventDefault();close();}});
     dialog.addEventListener('close',()=>{if(!model?.saving){revision++;clearPending();model=null;opener?.focus?.();}});
   }
+  function estimateAccess(review,providers,cancel){
+    const google=providers.includes('google'),email=providers.includes('email');
+    return '<div class="plan-save-target"><strong>'+esc(review.title)+'</strong><span>'+esc(review.draft.profile.school)+'</span></div>'+
+      '<p>When you continue, we’ll save this plan, including your courses and notes, to your private account. Your estimated credits won’t count as completed courses.</p>'+
+      '<div class="plan-save-actions">'+
+      (google?'<button type="button" class="plan-save-primary" data-plan-save-google>Continue with Google</button>':'')+
+      (email?'<button type="button" class="'+(google?'plan-save-secondary':'plan-save-primary')+'" data-plan-save-signup>Create free account</button>':'')+'</div>'+
+      '<div class="plan-save-links">'+(email?'<button type="button" data-plan-save-signin>Sign in with email</button>':'')+cancel+'</div>';
+  }
   function render() {
     if (!dialog || !model) return;
     const cancel = '<button type="button" class="plan-save-secondary" data-plan-save-cancel'+(model.saving?' disabled':'')+'>Keep working</button>';
@@ -111,6 +120,7 @@
     if (model.loading) body = '<p role="status">Opening your plan…</p>' + cancel;
     else if (model.success) body = '<p class="plan-save-success" role="status">Saved to your account.</p><p>'+esc(model.review.title)+'</p>'+(model.linkWarning?'<p>This browser could not link this saved plan. You can open it from My account.</p>':'')+'<div class="plan-save-actions"><button type="button" class="plan-save-primary" data-plan-save-cancel>Continue with my plan</button><a href="account.html">My saved plans</a></div>';
     else if (!model.review || model.uncertain) body = '<p class="plan-save-error" role="alert">'+esc(model.error || 'Your private save options could not load.')+'</p><div class="plan-save-actions">'+(model.uncertain?'<a href="account.html">Check my saved plans</a>':'')+'<button type="button" class="plan-save-primary" data-plan-save-retry>'+(model.uncertain?'Reload save options':'Try again')+'</button>'+cancel+'</div>';
+    else if (!model.review.user && model.estimateId) body=estimateAccess(model.review,model.providers,cancel);
     else if (!model.review.user) body = '<p>Free. Pick up on any device.</p><div class="plan-save-target"><strong>'+esc(model.review.title)+'</strong>'+(model.review.draft.profile.school?'<span>'+esc(model.review.draft.profile.school)+'</span>':'')+'</div><p class="plan-save-note">Your plan, courses and notes save privately to your account.</p><div class="plan-save-actions"><button type="button" class="plan-save-primary" data-plan-save-signup>Create free account</button><button type="button" class="plan-save-secondary" data-plan-save-signin>I have an account: sign in</button></div>'+(model.fromEmail?'':emailOption())+cancel;
     else {
       const review = model.review, name = review.user.displayName || review.user.alias || 'your signed-in account';
@@ -130,17 +140,34 @@
     if (!safePage(root.location?.pathname,root.location?.origin)) return false;
     if (!dialog?.open) opener = root.document.activeElement;
     ensureDialog(); const request = ++revision;
-    model = {loading:true,saving:false,review:null}; render(); show();
+    const estimateId=options.estimateId;
+    model = {loading:true,saving:false,review:null,estimateId}; render(); show();
     try {
       const review = await prepareReview(root.DegreeAccount);
       if (request !== revision || !model) return false;
-      model = {loading:false,saving:false,review,error:'',notice:options.notice || '',fromEmail:options.fromEmail===true};render();dialog.querySelector('h2')?.focus();
+      let providers=[];
+      if(estimateId){
+        if(!review.user){
+          const status=await root.DegreeAccount.auth('/status');
+          if(request!==revision||!model)return false;
+          if(status.recovery)throw Error('Finish your password reset in My account, then return to save your plan.');
+          if(!status.configured||!Array.isArray(status.providers)||!status.providers.some(p=>p==='email'||p==='google'))throw Error('Sign-in is temporarily unavailable. Keep working on your plan and try again later.');
+          providers=status.providers;
+        }
+        if(review.draft.selectedPathwayId!==estimateId||review.draft.sheet?.isExample||
+            JSON.stringify(root.DegreeAccount.deviceDraft())!==review.snapshot)throw Error('Your draft changed. Close this dialog and check your current degree before saving.');
+      }
+      model = {loading:false,saving:false,review,error:'',notice:options.notice || '',fromEmail:options.fromEmail===true,estimateId,providers};render();dialog.querySelector('h2')?.focus();
       if (options.returning && review.user) measure('save_signin_returned');
-      if (options.fingerprint && review.user && !review.conflict && !review.metadataUnavailable) {
+      if (!estimateId && options.fingerprint && review.user && !review.conflict && !review.metadataUnavailable) {
         const fingerprint=await draftHash(review.snapshot);
         if(request!==revision||model?.review!==review||model.saving||model.success)return false;
-        if(fingerprint===options.fingerprint)await save(null,false,true);
-        else {model.notice='Your plan changed during sign-in. Review this version before saving.';render();}
+        if(fingerprint!==options.fingerprint){model.notice='Your plan changed during sign-in. Review this version before saving.';render();}
+        else if(review.updateAllowed){
+          // A guest agreed to save a plan before they could see the linked copy.
+          model.notice='This plan is already in your account. Choose whether to update it or save a new copy.';
+          render();
+        }else await save(null,false,true);
       }
       return true;
     } catch (error) {if(request===revision&&model){measure('save_failed');model.loading=false;model.error=error.message;render();}return false;}
@@ -160,8 +187,8 @@
     } catch (error) {
       if (!model.success) measure('save_failed');
       model.saving=false;
-      if (['account_changed','draft_changed'].includes(error.code)) {await open({notice:error.message});return;}
-      if (error.status===401 || error.code==='owner_mismatch') {root.DegreeAccount.invalidate?.();await open({notice:'Sign in again to choose where this plan is saved.'});return;}
+      if (['account_changed','draft_changed'].includes(error.code)) {await open({notice:error.message,estimateId:model.estimateId});return;}
+      if (error.status===401 || error.code==='owner_mismatch') {root.DegreeAccount.invalidate?.();await open({notice:'Sign in again to choose where this plan is saved.',estimateId:model.estimateId});return;}
       if (error.code==='revision_conflict') {model.review.updateAllowed=false;model.review.conflict=true;model.notice='A newer version was saved. Save this plan separately, or open the newer version.';model.error='';}
       else if (!Number.isFinite(error.status) || error.status>=500) {model.uncertain=true;model.error='We could not confirm the account save. Your current plan is still here. Check your saved plans before trying again.';}
       else model.error=error.message || 'Your plan could not be saved. Your current plan is unchanged.';
@@ -172,22 +199,27 @@
     if (initialized || !root.document || !safePage(root.location?.pathname,root.location?.origin)) return;
     initialized=true;
     root.document.addEventListener('click',async event=>{
-      const button=event.target?.closest?.('[data-open-plan-save],[data-plan-save-cancel],[data-plan-save-retry],[data-plan-save-signin],[data-plan-save-signup],[data-plan-save-copy]');if(!button)return;
+      const button=event.target?.closest?.('[data-open-plan-save],[data-plan-save-cancel],[data-plan-save-retry],[data-plan-save-signin],[data-plan-save-signup],[data-plan-save-google],[data-plan-save-copy]');if(!button)return;
       const has=name=>Object.prototype.hasOwnProperty.call(button.dataset || {},name);
       if(has('openPlanSave')){event.preventDefault();open();}
       else if(has('planSaveCancel'))close();
-      else if(has('planSaveRetry'))open();
-      else if(has('planSaveSignin')||has('planSaveSignup')){
+      else if(has('planSaveRetry'))open({estimateId:model?.estimateId});
+      else if(has('planSaveSignin')||has('planSaveSignup')||has('planSaveGoogle')){
         const path=safePage(root.location.pathname,root.location.origin);if(!path)return;
         const review=model?.review;
-        if(!review||review.user)return;
+        const google=has('planSaveGoogle');
+        if(!review||review.user||google&&!model.providers?.includes('google'))return;
         const fingerprint=await draftHash(review.snapshot);
         if(model?.review!==review)return;
         clearPending();
         rememberIntent(path,storage(),Date.now(),fingerprint);
+        // Direct Google sign-in skips account.html. Keep its normal safe
+        // recovery destination if the student cancels and tries email instead.
+        if(google)root.DegreeAccountReturn?.remember(storage(),path);
         measure('save_requested');
         measure('save_auth_started');
-        root.location.assign('/account.html?'+(has('planSaveSignup')?'mode=signup&':'')+'returnTo='+encodeURIComponent(path));
+        const entry=google?'/auth/google?':'/account.html?'+(has('planSaveSignup')?'mode=signup&':'');
+        root.location.assign(entry+'returnTo='+encodeURIComponent(path));
       }else if(has('planSaveCopy'))save(dialog.querySelector('form'),true);
     });
     root.document.addEventListener('submit',event=>{if(event.target?.id!=='plan-save-form')return;event.preventDefault();save(event.target);});
@@ -195,15 +227,23 @@
       if(!dialog?.open||!model?.review||model.saving||model.success||![root.DegreeAccount?.DRAFT_KEY,null].includes(event.key))return;
       if(JSON.stringify(root.DegreeAccount.deviceDraft())!==model.review.snapshot){model.review=null;model.error='Your plan changed in another tab. Reload the save options to review the current version.';render();}
     });
-    // An emailed plan is a new review, never an authentication callback.
+    // An emailed plan or a fresh calculator choice starts a new review.
     // Clear an interrupted save before the portal creates a public worksheet
     // or the planner opens a restored draft, even if the fingerprints match.
     const params=new URLSearchParams(root.location.search);
-    if ((root.location.pathname==='/portal.html'&&params.has('usePlan')&&params.get('then')==='reopened')||
-        (root.location.pathname==='/plan.html'&&params.get('reopened')==='1')) {clearPending();return;}
+    if ((root.location.pathname==='/portal.html'&&params.has('usePlan')&&['reopened','save'].includes(params.get('then')))||
+        (root.location.pathname==='/plan.html'&&(params.get('reopened')==='1'||params.has('saveEstimate')))) {clearPending();return;}
+    if(root.location.pathname==='/plan.html'&&params.size===1&&params.get('auth')==='confirmed'){
+      // Confirmation links often open a new tab. The URL carries no consent.
+      clearPending();
+      root.history?.replaceState(root.history.state,'',root.location.pathname);
+      if(meaningfulDraft(root.DegreeAccount?.deviceDraft()))open({notice:'Review this plan before saving it to your account.'});
+      return;
+    }
     const pending=readIntent();
     if(pending&&pending.path===safePage(root.location.pathname,root.location.origin)){
       clearPending();
+      if(root.DegreeAccountReturn?.read(storage(),root.location.origin)===pending.path)root.DegreeAccountReturn.clear(storage());
       open({fingerprint:pending.fingerprint,returning:true});
     }
   }

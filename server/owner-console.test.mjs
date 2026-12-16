@@ -79,13 +79,13 @@ test('student support is separate from owner access and requires its own same-or
 });
 
 const emailDay=86400000;
-function planRequest(f,email,{at=now-100,source='/plan.html',updates=0,withdrawn=null,expires=now+emailDay,status='sent',error=''}={}){
+function planRequest(f,email,{at=now-100,source='/plan.html',version='v1',updates=0,withdrawn=null,expires=now+emailDay,status='sent',error=''}={}){
  const id=crypto.randomUUID();
  f.sqlite.prepare(`INSERT INTO plan_email_requests
  (id,email,source_path,reopen_token_hash,unsubscribe_token_hash,consent_version,consent_text,
   updates_opt_in,send_status,send_error,created_at,unsubscribed_at,expires_at)
- VALUES(?,?,?,?,?,'v1','Private synthetic consent text',?,?,?,?,?,?)`)
- .run(id,email,source,hash(id),hash('unsubscribe'+id),updates,status,error,at,withdrawn,expires);
+ VALUES(?,?,?,?,?,?,'Private synthetic consent text',?,?,?,?,?,?)`)
+ .run(id,email,source,hash(id),hash('unsubscribe'+id),version,updates,status,error,at,withdrawn,expires);
 }
 
 test('email metrics are owner-only, read-only, bounded to UTC days and distinguish a disconnected directory from zero accounts',async t=>{
@@ -106,6 +106,30 @@ test('email metrics are owner-only, read-only, bounded to UTC days and distingui
  assert.equal(response.body.accounts,null);
  assert.equal((await f.call('/email',{user:{id:owner}})).body.ownerExcluded,false);
  assert.equal(f.providerCalls.length,0);
+});
+
+test('calculator receipts and direct plan requests share a page without double-counting sends, addresses or opt-ins',async t=>{
+ const f=fixture(t),source='/degree-plans/business/',version='plan-email-estimate-v1';
+ planRequest(f,'returning@example.edu',{source,version:'plan-email-v1',updates:1});
+ planRequest(f,' RETURNING@example.edu ',{source,version});
+ planRequest(f,'new@example.edu',{source,version,updates:1,status:'not_configured'});
+ planRequest(f,'new@example.edu',{source,version,status:'failed',error:'delivery_unconfirmed'});
+ planRequest(f,'guest@example.edu',{source,version});
+ planRequest(f,'former@example.edu',{source,version,updates:1,withdrawn:now-10});
+ // A version tag alone must not reclassify another request source.
+ planRequest(f,'reader@example.edu',{source:'/guides/credits/',version});
+ const r=await f.call('/email?days=7');
+ assert.equal(r.status,200);
+ const {period,sources,audience}=r.body;
+ assert.deepEqual(sources.find(item=>item.id==='estimate'),{
+  id:'estimate',label:'Calculator estimates',requests:5,unique:4,subscribers:2,activeFromRequests:1,sent:3,saved:2
+ });
+ assert.equal(sources.find(item=>item.id==='degree-plan').requests,1);
+ assert.equal(sources.find(item=>item.id==='article').requests,1);
+ assert.equal(sources.reduce((sum,item)=>sum+item.requests,0),period.requests);
+ assert.deepEqual(period,{requests:7,unique:5,subscribers:2,activeFromRequests:2,sent:5,saved:2,unsubscribed:1});
+ assert.equal(audience.formAddresses,5);
+ assert.doesNotMatch(JSON.stringify(r.body),/@|business\/|plan-email-estimate-v1|token|consent_text/i);
 });
 
 test('email totals deduplicate across forms, preserve distinct source counts and honor expiry, consent and later withdrawals',async t=>{
@@ -129,7 +153,8 @@ test('email totals deduplicate across forms, preserve distinct source counts and
  assert.deepEqual(r.body.sources.map(({label,...s})=>s),[
   {id:'degree-plan',requests:2,unique:1,subscribers:1,activeFromRequests:0,sent:1,saved:1},
   {id:'workspace',requests:1,unique:1,subscribers:0,activeFromRequests:0,sent:0,saved:1},
-  {id:'article',requests:1,unique:1,subscribers:1,activeFromRequests:0,sent:1,saved:0}
+  {id:'article',requests:1,unique:1,subscribers:1,activeFromRequests:0,sent:1,saved:0},
+  {id:'estimate',requests:0,unique:0,subscribers:0,activeFromRequests:0,sent:0,saved:0}
  ]);
  assert.deepEqual(r.body.audience,{formAddresses:4,planAddresses:3,subscribers:1,registered:null,overlap:null,unique:null});
  assert.doesNotMatch(JSON.stringify(r.body),/@|synthetic|business\/|history\/|token|consent_text/i);

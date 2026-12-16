@@ -126,5 +126,5 @@
     open();
   }
   action.addEventListener('click',activate);
-  if(path==='/compare/'&&location.hash==='#estimate-savings')open();
+  if(location.hash==='#estimate-savings'&&(path==='/compare/'||path.startsWith('/degree-plans/')))open();
 }());

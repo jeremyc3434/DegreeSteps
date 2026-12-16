@@ -8,6 +8,16 @@ The public data file is generated from the reviewed undergraduate plan library, 
 
 The optional semester-credit answer stays in memory. It illustrates how many of the proposed outside credits might already be satisfied, capped at that route's outside amount. It never grants credit or reduces the displayed price. For quarter and competency programs, and for actual matches, use the course matching tool. The school makes the final decision.
 
+## Comparing plans and saving a result
+
+Budget and timeline are optional. A plan fits a goal across the full range only if its upper estimate is within the requested limit. A range that crosses the limit is a possible fit. The lowest price and fastest time may require different course loads. A partial price cannot establish affordability. Show elapsed months only for a documented term length, including the outside study period. Where term length is unavailable, keep the published terms or sessions. Estimated prior credit never reduces cost or time automatically.
+
+The calculator ranks eligible plans without filtering them out. It checks how many targets each plan could meet, then how many it meets across its full ranges. A degree page starts with the selected program unless a student asks to compare against new targets. The semester-credit scenario helps break ties between comparable plans.
+
+**Email me this estimate** sends the address, selected public program and page, plus the consent fields. The server checks the pair against the current reviewed catalog and generates the quote from its own figures. No calculator answers or local draft travel with it. The message records the current estimate. Its link reopens the latest figures without changing any local work. If email delivery cannot be confirmed, offer the link for copying. The existing one-year expiry, quotas and optional subscription apply. A request alone never starts a series.
+
+**Save to my account** opens the selected worksheet for review. A different existing draft requires a switch decision first. Google or email sign-in can proceed from the save review. A changed draft, an existing linked copy or a confirmation link requires another review before writing. Students can still build without creating an account.
+
 ## What to measure
 
 Open [Marketing activity](https://degreesteps.com/owner.html#marketing/activity) in the Owner Console. Compare the same entry points over full UTC days after rollout. Each new signal counts at most once per page load and entry category. A single visitor can trigger multiple signals or return on another device. Earlier dates have no history for new signals. Browser opt-outs, Global Privacy Control, Do Not Track and network failures can suppress counts. The report cannot identify students, reconstruct an individual journey or calculate a unique-student conversion rate.
@@ -17,6 +27,8 @@ Open [Marketing activity](https://degreesteps.com/owner.html#marketing/activity)
 - Form and result exits track closing the calculator or leaving the page before continuing. Switching tabs does not count. An empty result or a loading error has its own counter. A course review is a separate next step.
 - Plan selections measure clicks. A worksheet display requires a usable mapped worksheet and can include a return visit. These counters cover different pages. Subtracting one from the other will give a misleading estimate of lost students.
 - An email link open, a save request, leaving to sign in, returning, cancelling and a failed save have separate counters. A successful save requires a confirmed account write, including saves from My Account. Closing the dialog after requesting an email link can count as a dismissal. A link request alone never confirms an account save.
+
+In [Email signups](https://degreesteps.com/owner.html#marketing/email), Calculator estimates uses the estimate-specific consent record. A direct request from a degree page remains separate. Addresses can overlap across sources. Confirmed sends, link-only requests and active update subscribers measure different outcomes.
 
 For a returning student, My plan shows the current course or next checklist task with the plan's existing progress and estimates. Signing in and saving are optional. An email link first opens the plan review. Check the conflict screen when that browser already has work.
 
@@ -30,4 +42,4 @@ The scheduled Worker checks for tips on days 2, 5, 10 and 21. It skips missed da
 
 ## Release checks
 
-Use `npm run build`, `npm test` and `npm run check:source`. Run the Chromium fixtures `growth-journey-browser.test.cjs`, `account-browser.test.cjs`, `plan-email-browser.test.cjs`, `savings-assessment-browser.test.cjs`, `plan-return-browser.test.cjs` and `welcome-settings-browser.test.cjs` with Playwright available and CHROMIUM_PATH set. They isolate network requests. Migration 0030 preserves historical event counts. Migration 0031 adds empty tables for the new series. Migration 0032 expands the allowed events and copies existing counts intact. The new events accept only the event name and entry category. The staging and production checks require the exact built assets on the host. Check both before announcing availability.
+Use `npm run build`, `npm test` and `npm run check:source`. Run the Chromium fixtures `estimate-email-browser.test.cjs`, `estimate-account-browser.test.cjs`, `growth-journey-browser.test.cjs`, `account-browser.test.cjs`, `plan-email-browser.test.cjs`, `savings-assessment-browser.test.cjs`, `plan-return-browser.test.cjs` and `welcome-settings-browser.test.cjs` with Playwright available and CHROMIUM_PATH set. They isolate network requests. Migration 0030 preserves historical event counts. Migration 0031 adds empty tables for the new series. Migration 0032 expands the allowed events and copies existing counts intact. The new events accept only the event name and entry category. The staging and production checks require the exact built assets on the host. Check both before announcing availability.

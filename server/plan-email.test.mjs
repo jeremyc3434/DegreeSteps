@@ -265,3 +265,105 @@ test('the guide email and receipt describe a guide without implying an account s
  assert.equal(f.rows()[0].updates_opt_in,0);
  assert.equal((await call(f,post(base({consentVersion})))).status,400);
 });
+
+const estimateConsent='plan-email-estimate-v1';
+const estimateRequest=extra=>base({consentVersion:estimateConsent,...extra});
+const reviewedEstimate={
+ id:'synthetic-bs-business',page:'/degree-plans/synthetic-bs-business/',
+ school:'Synthetic University',title:'BS in Business & Finance',modality:'online',
+ checkedOn:'2026-12-01',creditSystem:'semester',outside:60,university:60,total:120,
+ estimate:{min:10000,max:16000,partial:false},fullCost:{min:16000,max:22200},
+ savings:{min:5000,max:8000},duration:{min:29,max:44},pace:'5–8 months of outside courses + 4–6 terms at the university',
+ caveats:['Confirm the transfer agreement before enrollment.']
+};
+async function withEstimate(t,options={}){
+ const f=fixture(t,options),source=await f.env.PLAN_EMAIL_DATA();
+ f.estimate=reviewedEstimate;
+ f.env.PLAN_EMAIL_DATA=async()=>({...source,estimateFor:async()=>f.estimate});
+ return f;
+}
+
+test('estimate mail includes the reviewed ranges at equal pace, actual units and a private estimate-only link',async t=>{
+ const f=await withEstimate(t);
+ const response=await call(f,post(estimateRequest({updates:false})));
+ assert.equal(response.status,200);
+ const {sent,reopenUrl}=await response.json();
+ assert.equal(sent,true);
+ const row=f.rows()[0],mail=f.sent[0].body;
+ assert.equal(row.plan_snapshot_json,null);
+ assert.equal(row.updates_opt_in,0);
+ assert.equal(row.consent_version,estimateConsent);
+ assert.equal(row.consent_text,planEmailInternals.ESTIMATE_CONSENT_TEXT);
+ assert.match(mail.subject,/DegreeSteps estimate.*BS in Business & Finance.*Synthetic University/);
+ assert.match(mail.html,/BS in Business &amp; Finance/);
+ for(const message of [mail.html,mail.text]){
+   for(const text of ['$10,000–$16,000','$16,000–$22,200','$5,000–$8,000','120 semester credits','60 outside','60 at the university','2026-12-01','29–44 months',reviewedEstimate.pace,reviewedEstimate.caveats[0],'excludes prior credits','No sign-in required']){
+     assert(message.includes(text),text);
+   }
+   assert.equal(message.split(reopenUrl).length,2);
+   assert.doesNotMatch(message,/account\.html|optional updates|occasional updates|student@example.com/);
+ }
+ assert.equal(new URL(reopenUrl).search,'');
+ assert.equal(mail.headers['List-Unsubscribe-Post'],'List-Unsubscribe=One-Click');
+ assert.deepEqual(f.growth,[{event:'plan_email_requested',context:'degree-plan',planId:reviewedEstimate.id,detail:'sent'}]);
+ const token=new URL(reopenUrl).hash.slice(1);
+ assert(!JSON.stringify(row).includes(token));
+ const receipt=await call(f,exchange(token));
+ assert.equal(receipt.headers.get('Cache-Control'),'private, no-store');
+ assert.equal(receipt.headers.get('Referrer-Policy'),'no-referrer');
+ assert.deepEqual(await receipt.json(),{estimate:true,planId:reviewedEstimate.id,title:row.plan_title,sourcePath:reviewedEstimate.page,snapshot:null});
+ assert.equal((await call(f,exchange(token),now+365*DAY)).status,404);
+ f.estimate=null;
+ assert.equal((await call(f,exchange(token))).status,404,'withdrawn estimates must not open an unrelated degree');
+});
+
+test('incomplete costs, missing costs and zero outside units never get a savings comparison',async t=>{
+ const f=await withEstimate(t);
+ const cases=[
+  [{creditSystem:'quarter',estimate:{min:12100,max:12100,partial:true},caveats:['Partial estimate. Excludes course charges.']},['Known costs only before aid','quarter credits','$12,100','Excludes course charges.']],
+  [{creditSystem:'competency-unit',estimate:null},['A complete price is unavailable','competency units']],
+  [{outside:0,university:120},['0 outside','120 at the university']]
+ ];
+ for(const [changes,expected] of cases){
+  f.estimate={...reviewedEstimate,...changes};
+  const result=await call(f,post(estimateRequest()));
+  assert.equal(result.status,200);
+  for(const body of [f.sent.at(-1).body.html,f.sent.at(-1).body.text]){
+   for(const line of expected)assert(body.includes(line),line);
+   assert.doesNotMatch(body,/\$5,000|Estimated savings|All courses at the university|undefined|NaN/);
+  }
+ }
+});
+
+test('the estimate is bound to a published page and accepts no answers, snapshots or customer prices',async t=>{
+ const f=await withEstimate(t);
+ for(const headers of [{Origin:'https://other.invalid'},{'Sec-Fetch-Site':'cross-site'},{'X-Plan-Email-Request':''}]){
+  assert.equal((await call(f,post(estimateRequest(),{headers}))).status,403);
+ }
+ assert.equal((await call(f,post(estimateRequest(),{headers:{'Content-Type':'text/plain'}}))).status,415);
+ for(const extra of [{sourcePath:'/degree-plans/wrong-school/'},{sourcePath:'/blog/synthetic-guide/'},{sourcePath:'/plan.html',snapshot:draft},{planId:'another-id'},{planId:null},{snapshot:null},{snapshot:draft},{estimate:0},{budget:123},{credits:22},{timeline:6},{savings:150},{school:'Other'}]){
+  assert.equal((await call(f,post(estimateRequest(extra)))).status,400,JSON.stringify(extra));
+ }
+ for(const bad of [null,{...reviewedEstimate,id:'other-id'}]){
+  f.estimate=bad;
+  const result=await call(f,post(estimateRequest()));
+  assert.equal(result.status,400);
+  assert.equal((await result.json()).code,'invalid_estimate');
+ }
+ assert.equal(f.rows().length,0);assert.equal(f.sent.length,0);
+ assert.equal(f.sqlite.prepare('SELECT count(*) n FROM plan_email_rate_limits').get().n,0);
+});
+
+test('estimate requests share ordinary mail quotas, retain opt-in separately and can reopen when delivery is disabled',async t=>{
+ const f=await withEstimate(t,{resend:false});
+ const result=await (await call(f,post(estimateRequest({updates:true})))).json();
+ assert.equal(result.sent,false);assert.equal(result.fallback,true);
+ assert.equal(f.rows()[0].updates_opt_in,1);
+ assert.equal(f.rows()[0].consent_text,planEmailInternals.ESTIMATE_CONSENT_TEXT+' '+planEmailInternals.UPDATES_TEXT);
+ const token=new URL(result.reopenUrl).hash.slice(1);
+ assert.equal((await call(f,exchange(token,{Origin:'https://other.invalid'}))).status,403);
+ assert.equal((await (await call(f,exchange(token))).json()).estimate,true);
+ assert.equal((await call(f,post(base()))).status,200);
+ assert.equal((await call(f,post(base()))).status,200);
+ assert.equal((await call(f,post(estimateRequest()))).status,429);
+});

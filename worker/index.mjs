@@ -386,10 +386,28 @@ async function leadsResponse(request,env,path){
   const headers=new Headers(response.headers);for(const cookie of identity.setCookies)headers.append('Set-Cookie',cookie);
   return new Response(response.body,{status:response.status,headers});
 }
-// "Email me this plan": titles come from public build data (plan index and page <h1>), never from the browser.
+// Resolve prices only from the same reviewed release as the plan library.
+let emailEstimates;
+async function estimateForEmail(plans,id){
+  const entry=plans[id];
+  if(entry?.published!==true||entry.tier!=='reviewed'||!['associate','bachelor'].includes(entry.level)||
+      !assets[entry.page+'index.html'])return null;
+  if(!emailEstimates){
+    const data=JSON.parse(await decodeStaticAsset(assets['/data/savings-assessment.json']));
+    if(data.version!==1||!Array.isArray(data.plans))throw Error('Estimates unavailable');
+    emailEstimates=new Map(data.plans.map(plan=>[plan.id,plan]));
+  }
+  const plan=emailEstimates.get(id);
+  if(!plan||plan.page!==entry.page||plan.level!==entry.level||plan.creditSystem!==entry.fit.creditSystem||
+     plan.modality!==entry.fit.modality||plan.total!==entry.start.total||plan.outside!==entry.start.outside||
+     plan.university!==entry.start.university||plan.estimate?.min!==entry.estimate?.min||
+     plan.estimate?.max!==entry.estimate?.max||!!plan.estimate?.partial!==!!entry.estimate?.partial)return null;
+  return plan;
+}
+// Public build data supplies all titles, plan details and estimates.
 async function planEmailData(){
   const plans=await alertPlanData();
-  return{planTitle:id=>plans.titleFor(id),pageTitle:async path=>{const asset=assets[path+'index.html'];if(!asset)return '';const html=await decodeStaticAsset(asset),match=html.match(/<h1[^>]*>([^<]{1,200})<\/h1>/);return match?match[1].replace(/&amp;/g,'&').replace(/&#39;/g,"'").replace(/&quot;/g,'"').replace(/&lt;/g,'<').replace(/&gt;/g,'>'):'';}};
+  return{planTitle:id=>plans.titleFor(id),estimateFor:id=>estimateForEmail(plans.plans,id),pageTitle:async path=>{const asset=assets[path+'index.html'];if(!asset)return '';const html=await decodeStaticAsset(asset),match=html.match(/<h1[^>]*>([^<]{1,200})<\/h1>/);return match?match[1].replace(/&amp;/g,'&').replace(/&#39;/g,"'").replace(/&quot;/g,'"').replace(/&lt;/g,'<').replace(/&gt;/g,'>'):'';}};
 }
 async function planEmailResponse(request,env,path){
   const emailEnv={...env,PLAN_EMAIL_DATA:planEmailData,PLAN_EMAIL_GROWTH:value=>recordGrowthEvent(env,value)};

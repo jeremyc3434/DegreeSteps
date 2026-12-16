@@ -6,7 +6,8 @@ const DAY=86400000;
 const sources=[
   ['degree-plan','Degree plans'],
   ['workspace','My plan'],
-  ['article','Guides and articles']
+  ['article','Guides and articles'],
+  ['estimate','Calculator estimates']
 ];
 
 // Read one consistent snapshot, including the generation marker. During a
@@ -27,6 +28,7 @@ WITH bounds AS (
     updates_opt_in=1 AND unsubscribed_at IS NULL AS opted_in,
     send_status='sent' AND send_error<>'delivery_unconfirmed' AS sent,
     CASE WHEN source_path='/plan.html' THEN 'workspace'
+         WHEN source_path LIKE '/degree-plans/%' AND consent_version='plan-email-estimate-v1' THEN 'estimate'
          WHEN source_path LIKE '/degree-plans/%' THEN 'degree-plan'
          ELSE 'article' END AS source
   FROM plan_email_requests, bounds

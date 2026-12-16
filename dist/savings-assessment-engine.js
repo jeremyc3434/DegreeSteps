@@ -11,6 +11,28 @@
   const amount=value=>Number.isFinite(value)&&value>=0;
   const remaining=(total,matched)=>Number((total-matched).toPrecision(12));
   const range=value=>amount(value?.min)&&amount(value.max)&&value.max>=value.min;
+  function optionalNumber(value,max,whole=false){
+    if(value==null||value==='')return null;
+    const n=typeof value==='string'&&/^(?:\d+(?:\.\d+)?|\.\d+)$/.test(value.trim())?Number(value):value;
+    return amount(n)&&n<=max&&(!whole||Number.isInteger(n)&&n>0)?n:NaN;
+  }
+  function compareLimit(value,target){
+    if(target===null)return null;
+    if(!value)return 'unknown';
+    return value.max<=target?'within':value.min<=target?'possible':'over';
+  }
+  function goalCount(plan,status){
+    return Number(plan.fit.budget===status)+Number(plan.fit.months===status);
+  }
+  function compareGoals(a,b){
+    // Compare both targets before breaking ties on a single preference.
+    // A possible fit on both beats a clear miss on either. Missing evidence
+    // cannot count as a match, or give a partial price a cost advantage.
+    const matches=plan=>goalCount(plan,'within')+goalCount(plan,'possible');
+    return matches(b)-matches(a) ||
+      goalCount(b,'within')-goalCount(a,'within') ||
+      goalCount(a,'unknown')-goalCount(b,'unknown');
+  }
   function validPlan(plan){
     return plan && levels.includes(plan.level) && formats.includes(plan.modality) &&
       Object.hasOwn(units,plan.creditSystem) && Array.isArray(plan.subjects) &&
@@ -25,8 +47,9 @@
     const {subject='',credits=null,modality='either',level='either',school='',planId=''}=input;
     if((subject&&!Object.hasOwn(data.subjects,subject))||
         (level!=='either'&&!levels.includes(level))||(modality!=='either'&&!formats.includes(modality)))return [];
-    const count=typeof credits==='string'&&/^(?:\d+(?:\.\d+)?|\.\d+)$/.test(credits.trim())?Number(credits):credits;
-    if(count!==null&&count!==''&&(!amount(count)||count>180))return [];
+    const count=optionalNumber(credits,180),budget=optionalNumber(input.budget,1000000),months=optionalNumber(input.months,120,true);
+    if([count,budget,months].some(Number.isNaN))return [];
+    const targets=budget!==null||months!==null;
     const prior=count||0;
     const results=[];
     for(const plan of data.plans){
@@ -36,18 +59,27 @@
       // can replace slots in this route, not stack on top of those same slots.
       const matched=prior&&plan.creditSystem==='semester'?Math.min(prior,plan.outside):0;
       const overlap=matched?{matched,remainingOutside:remaining(plan.outside,matched),remainingTotal:remaining(plan.total,matched)}:null;
-      results.push({...plan,overlap,unitLabel:units[plan.creditSystem]});
+      const duration=range(plan.duration)&&plan.duration.min>0?plan.duration:null;
+      const fit={
+        budget:compareLimit(!plan.reviewPending&&plan.estimate?.partial===false?plan.estimate:null,budget),
+        months:compareLimit(plan.reviewPending?null:duration,months)
+      };
+      results.push({...plan,overlap,unitLabel:units[plan.creditSystem],duration,fit});
     }
     // Surface the program the student opened, then compare like degree levels.
     // Missing costs must never give an incomplete quote a price advantage.
-    const incomplete=plan=>!plan.estimate||plan.estimate.partial;
-    const capacity=plan=>prior>0&&plan.overlap?.matched===prior;
+    const incomplete=plan=>plan.estimate?.partial!==false;
     return results.sort((a,b)=>
-      Number(b.id===planId)-Number(a.id===planId) ||
+      (targets?compareGoals(a,b):Number(b.id===planId)-Number(a.id===planId)) ||
+      // When every complete price or duration exceeds the one requested
+      // limit, give the smallest overrun priority over the default level.
+      (months===null&&a.fit.budget==='over'&&b.fit.budget==='over'&&a.estimate.min-b.estimate.min) ||
+      (budget===null&&a.fit.months==='over'&&b.fit.months==='over'&&a.duration.min-b.duration.min) ||
       Number(b.level==='bachelor')-Number(a.level==='bachelor') ||
       Number(b.outside>0)-Number(a.outside>0) ||
       Number(incomplete(a))-Number(incomplete(b)) ||
-      Number(capacity(b))-Number(capacity(a)) ||
+      (b.overlap?.matched||0)-(a.overlap?.matched||0) ||
+      (months!==null&&a.fit.months!=='unknown'&&b.fit.months!=='unknown'&&a.duration.max-b.duration.max) ||
       (!incomplete(a)&&a.estimate.max-b.estimate.max) ||
       a.school.localeCompare(b.school)||a.title.localeCompare(b.title)||a.id.localeCompare(b.id));
   }
@@ -55,8 +87,8 @@
   // have to change. Never suggest a broader change when a subset suffices.
   function alternatives(data,input={}){
     if(!input || !data?.subjects)return [];
-    const {school='',subject='',modality='either',level='either',credits,planId}=input;
-    const pool=assess(data,{credits,planId});
+    const {school='',subject='',modality='either',level='either',credits,planId,budget,months}=input;
+    const pool=assess(data,{credits,planId,budget,months});
     if(!pool.length || (subject&&!Object.hasOwn(data.subjects,subject)) ||
        (school&&!pool.some(plan=>plan.school===school)) ||
        (level!=='either'&&!levels.includes(level)) || (modality!=='either'&&!formats.includes(modality)))return [];

@@ -165,7 +165,15 @@ function saveSignals(page) {
     const {page} = await setup({viewport:{width:320,height:760},title});
     assert.equal(await page.locator('.account-plan h3').innerText(),title); assert.equal(await page.locator('.account-plan img').count(),0);
     assert(!await page.evaluate(() => window.accountXSS));
-    const size = await page.evaluate(() => ({scroll:document.documentElement.scrollWidth,width:innerWidth})); assert(size.scroll <= size.width + 1);
+    const next = page.locator('[data-account-next-step]');
+    assert.equal(await next.innerText(),'Continue ' + title);
+    assert(await next.evaluate(button => button.scrollWidth <= button.clientWidth + 1),'Continue title fits inside its button');
+    const size = await page.evaluate(() => ({
+      scroll:document.documentElement.scrollWidth, width:innerWidth,
+      overflow:[...document.querySelectorAll('body *')].filter(node => node.getBoundingClientRect().right > innerWidth + 1)
+        .map(node => [node.tagName,node.id,node.className,node.getBoundingClientRect().right]).slice(0,5)
+    }));
+    assert(size.scroll <= size.width + 1,JSON.stringify(size));
   });
   assert.deepEqual(errors,[]); console.log('\n' + passed + ' account UI journeys passed.');
 } catch (error) {console.error(error.stack || error); process.exitCode = 1;} finally {await Promise.all(contexts.map(context => context.close().catch(() => {}))); await browser?.close();}})();

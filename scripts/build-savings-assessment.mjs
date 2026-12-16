@@ -57,6 +57,12 @@ function describe(route,entry,rates){
   assert.equal(fit.creditSystem,route.model.creditSystem);
   assert.equal(fit.modality,route.baseline.modality);
   const estimate=base?.available?{...base.costs.knownRange,partial:base.status==='partial-range'}:null;
+  // Use the very same outside courses and study loads as the price range.
+  // Without a reviewed term length the planner reports terms only. Never
+  // assume a semester, trimester or quarter has a fixed calendar duration.
+  const months=base?.timing?.totalMonths;
+  const duration=months?{min:Math.ceil(months.min),max:Math.ceil(months.max)}:null;
+  if(duration)assert(duration.min>0 && duration.max>=duration.min && Number.isFinite(duration.max),id);
   if(estimate){
     assert.equal(entry.estimate.min,estimate.min);
     assert.equal(entry.estimate.max,estimate.max);
@@ -86,7 +92,7 @@ function describe(route,entry,rates){
   }
   return {id,school,title,level:entry.level,modality:fit.modality,subjects:entry.subjects,page,builder,
     creditSystem:fit.creditSystem,total,outside,university,estimate,...compareCosts(route,rates),
-    pace:pace(base?.timing),caveats,sources,checkedOn};
+    pace:pace(base?.timing),duration,...(route.freshness?{reviewPending:true}:{}),caveats,sources,checkedOn};
 }
 
 export async function buildAssessment(){

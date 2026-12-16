@@ -63,6 +63,7 @@
       }
       if(data.snapshot!=null||typeof data.sourcePath!=='string'||!/^\/(?:blog|guides|degree-plans)\/[a-z0-9-]+\/$/.test(data.sourcePath)){retry();return;}
       if(data.sourcePath.startsWith('/degree-plans/')&&typeof data.planId==='string'&&/^[a-z0-9][a-z0-9-]{0,127}$/.test(data.planId)){
+        if(data.estimate===true){opened(data.sourcePath+'#estimate-savings');return;}
         opened('/portal.html?usePlan='+encodeURIComponent(data.planId)+'&then=reopened');return;
       }
       opened(data.sourcePath);

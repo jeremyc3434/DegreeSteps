@@ -74,3 +74,38 @@ html:has(#ds-savings[open]){overflow:hidden}
 #ds-savings .sa-browse,#ds-savings .sa-revised button {color:#9e4007;display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:3px;font-weight:590}
 #ds-savings .sa-browse {margin-top:8px}
 #ds-savings .sa-revised {font-size:15px;padding-block:4px}
+
+/* Optional targets are kept with the estimate, never added to the destination URL. */
+#ds-savings .sa-goals summary span{margin-left:6px;color:var(--sa-muted);font-size:14px;font-weight:400}
+#ds-savings .sa-targets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#ds-savings .sa-targets label{margin:0;font-size:15px}
+#ds-savings .sa-targets input{margin-top:6px}
+#ds-savings .sa-goals[open]{margin-bottom:7px}
+#ds-savings .sa-fit{padding:10px 14px;border-radius:12px;background:#f1f5fa}
+#ds-savings .sa-fit>div{border:0;padding:4px 0;gap:2px 10px}
+#ds-savings .sa-fit dt{color:var(--sa-muted)}
+#ds-savings .sa-fit dd{margin-left:auto;text-align:right}
+#ds-savings .sa-fit-within dd{color:#0b6249}
+#ds-savings .sa-fit-over dd,#ds-savings .sa-fit-possible dd{color:#8a4108}
+#ds-savings .sa-fit+.sa-cost,#ds-savings .sa-depends+.sa-cost{margin-top:10px}
+#ds-savings .sa-keep{display:flex;align-items:center;justify-content:space-evenly;gap:6px 16px;flex-wrap:wrap;margin:10px 0 20px}
+#ds-savings .sa-keep>a,#ds-savings .sa-email .ds-plan-email-toggle{display:flex;align-items:center;justify-content:center;font-weight:600;min-height:44px;font-size:15px}
+#ds-savings .sa-email .ds-plan-email-toggle{border:1px solid #9daec1;border-radius:10px;padding:6px 14px;width:100%;background:#f8fafc}
+#ds-savings .sa-email .ds-plan-email-toggle:hover{background:#edf3fa}
+#ds-savings .sa-email:has([aria-expanded=true]){flex-basis:100%}
+#ds-savings .sa-email .ds-plan-email-form{margin:10px auto 0;padding:15px;background:#f2f6fb;border-radius:12px}
+#ds-savings .sa-email label{margin:0;font-size:15px}
+#ds-savings .sa-email .ds-plan-email-note{margin:0;font-size:14px}
+#ds-savings .sa-email .ds-plan-email-check{display:flex;padding:4px 0;border:0;background:transparent}
+#ds-savings .sa-email .ds-plan-email-check input{flex:0 0 20px}
+#ds-savings .sa-email .ds-plan-email-send,#ds-savings .sa-email .ds-plan-email-copy{border-radius:9px;color:white;background:var(--sa-ink);padding:8px 14px;font-weight:620}
+#ds-savings .sa-email .ds-plan-email-row input{width:100%;border-radius:9px;min-height:46px}
+#ds-savings .sa-email .ds-plan-email-hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+@media(max-width:440px){
+ #ds-savings .sa-keep{gap:2px;margin:8px 0 10px}
+ #ds-savings .sa-email{flex-basis:100%}
+ #ds-savings .sa-targets{gap:8px}
+ #ds-savings .sa-targets label{display:flex;flex-direction:column;justify-content:space-between;font-size:14px}
+ #ds-savings .sa-fit{padding:8px 10px}
+ #ds-savings .sa-fit>div{font-size:14px}
+}

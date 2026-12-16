@@ -103,3 +103,17 @@ test('Guide links use guide wording and the matching consent receipt in both ren
     assert.match(c.status.innerHTML,/Your guide link/);
   }
 });
+
+test('an estimate uses its own consent receipt and sends no private draft, price or preferences',async()=>{
+  const estimate={...page,estimate:'true'},c=client(estimate);
+  const html=c.api.markup({...estimate,estimate:true});
+  assert.match(html,/data-estimate="true"/);
+  assert.match(html,/Email me this estimate/);
+  assert(html.includes(planEmailInternals.ESTIMATE_CONSENT_TEXT.split(' Privacy Policy:')[0]));
+  assert.doesNotMatch(html.match(/<input type="checkbox"[^>]+>/)[0],/\b(?:required|checked)\b/);
+  c.responses.push({ok:true,sent:true,reopenUrl});
+  await c.submit();
+  assert.deepEqual(c.requests[0].body,{sourcePath:page.source,planId:page.planId,email:'student@example.invalid',
+    consentVersion:planEmailInternals.ESTIMATE_CONSENT_VERSION,updates:false,website:''});
+  assert.match(c.status.innerHTML,/Your estimate link/);
+});
