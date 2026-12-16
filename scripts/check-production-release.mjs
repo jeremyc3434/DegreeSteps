@@ -43,7 +43,7 @@ const pause=ms=>new Promise(accept=>setTimeout(accept,ms));
 
 function publicIndexing(route,headers,body){
  const directives=(headers.get('x-robots-tag')||'').toLowerCase();
- if(['/courses.html','/portal.html','/degree-audit.html','/plan.html','/reopen-plan.html'].includes(route)){
+ if(['/courses.html','/portal.html','/degree-audit.html','/plan.html','/reopen-plan.html','/start.html','/account.html'].includes(route)){
   const tokens=directives.split(',').map(value=>value.trim());
   if(!tokens.includes('noindex')||!tokens.includes('nofollow')||!(headers.get('cache-control')||'').toLowerCase().split(',').map(value=>value.trim()).includes('no-store'))throw fail('production-private-page-headers');
   return;
