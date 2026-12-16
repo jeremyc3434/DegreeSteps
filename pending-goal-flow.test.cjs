@@ -45,7 +45,17 @@ test('actual worksheet choose requires consent before saving an unmapped goal an
  const initial=seed(),h=harness('sheet',initial);
  assert.equal(await h.ui.choose(outline.id),false);assert.equal(h.writes.length,0);assert.equal(h.saved().selectedPathwayId,initial.selectedPathwayId);assert.match(h.context.__dialog.html,/Save this goal instead/);
  const concurrent=h.saved();concurrent.learning.push({id:'another-tab',provider:'Other college',title:'New source',credits:3,creditSystem:'semester',status:'saved',evaluations:[]});concurrent.sheet.notes.anotherTab='Latest private note';h.replaceSaved(concurrent);
- await h.click({confirmOutline:outline.id});const next=h.saved();assert.equal(next.selectedPathwayId,outline.id);assertPrivate(next,concurrent);assert(next.whatIf.snapshots.some(row=>row.pathwayId===initial.selectedPathwayId));assert.equal(h.ui.getDraft().program,null);assert.equal(h.ui.getDraft().plan,null);assert.match(h.ui.pendingGoalHTML(),/Requirements needed/);assert.doesNotMatch(h.ui.pendingGoalHTML(),/120/);
+ await h.click({confirmOutline:outline.id});
+ assert.equal(h.writes.length,1,'Consent saves the new goal once without writing defaults to the previous plan');
+ const next=h.saved();assert.equal(next.selectedPathwayId,outline.id);assertPrivate(next,concurrent);assert(next.whatIf.snapshots.some(row=>row.pathwayId===initial.selectedPathwayId));assert.equal(h.ui.getDraft().program,null);assert.equal(h.ui.getDraft().plan,null);assert.match(h.ui.pendingGoalHTML(),/Requirements needed/);assert.doesNotMatch(h.ui.pendingGoalHTML(),/120/);
+});
+test('a stale credit action leaves the newer draft and course preferences untouched',async()=>{
+ const h=harness('sheet',seed()),concurrent=h.saved();
+ concurrent.sheet.notes.anotherTab='Latest private note';
+ h.replaceSaved(concurrent);
+ await h.click({priorChoice:'retired-choice'});
+ assert.equal(h.writes.length,0);
+ assert.deepEqual(h.saved(),concurrent);
 });
 test('actual portal use-degree cannot bypass explicit unmapped replacement consent',async()=>{
  const initial=seed(),h=harness('portal',initial);h.ui.getState().journey.step='start';await h.ui.answer('target');

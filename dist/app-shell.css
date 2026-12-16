@@ -265,3 +265,9 @@ html:has(> body.dp-app-shell) { scroll-padding-top:calc(var(--dp-header-height,7
 @media (scripting:enabled) and (max-width:900px) {
   body.start-page:not(.dp-app-shell) { padding:68px 0 calc(72px + env(safe-area-inset-bottom,0px)) 0; }
 }
+/* Leave room for the save button and menu on the smallest phones. */
+@media screen and (max-width:370px) {
+  .dp-app-shell #degree-app-shell .dp-shell-header { padding-inline:10px; column-gap:6px; }
+  #degree-app-shell .dp-shell-mobile-brand .ds-wordmark { font-size:clamp(17px,5.6vw,20px); }
+  #degree-app-shell .dp-shell-save-account { padding-inline:8px; }
+}

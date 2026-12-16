@@ -398,6 +398,12 @@ if(typeof module==='object'&&module['exports'])module['exports']={reviewedBaseli
   function jumpLink(className){return '<a class="'+className+'" href="#sheet-grid" data-jump-courses>Jump to courses <span aria-hidden="true">↓</span></a>';}
   function renderGlance() {
     const node=$('sheet-glance'),workspace=$('sheet-workspace');if(!node||!workspace)return;
+    // The detailed worksheet has its own phone controls. Keep the same
+    // cost panel open on desktop, where these controls are hidden.
+    if(!simplePlan()&&!task){
+      const costs=$('sheet-savings')?.closest?.('.plan-detail-section');
+      if(costs)costs.open=true;
+    }
     const html=glanceHTML();if(node.innerHTML!==html)node.innerHTML=html;node.hidden=!html;
     workspace.classList.toggle('has-glance',Boolean(html));
     workspace.classList.toggle('glance-has-next',Boolean(html&&node.querySelector('.sheet-glance-next')));
@@ -627,7 +633,10 @@ if(typeof module==='object'&&module['exports'])module['exports']={reviewedBaseli
   }};}
   function mountTransferCapacity(){
     if(!plan||!program||!window.DegreeStarterWorkspace)return;
-    let host=$('sheet-transfer-capacity');if(!host){host=document.createElement('div');host.id='sheet-transfer-capacity';host.className='sheet-transfer-capacity';$('sheet-titlebar').insertAdjacentElement('afterend',host);}
+    let host=$('sheet-transfer-capacity');if(!host){host=document.createElement('div');host.id='sheet-transfer-capacity';host.className='sheet-transfer-capacity';
+      if(simplePlan())$('sheet-titlebar').insertAdjacentElement('afterend',host);
+      else $('sheet-summary').appendChild(host);
+    }
     DegreeStarterWorkspace.mountCapacity({...starterContext({model:program}),program,plan,input,container:host});
   }
   // When the worksheet first renders, keyboard and screen-reader users start at its main heading rather than the page
@@ -658,9 +667,19 @@ if(typeof module==='object'&&module['exports'])module['exports']={reviewedBaseli
     }});
     if(!simplePlan() || !panel || !plan?.validation?.academicCountsValid || state.selectedPathwayId!==pathway?.id || !DegreeChecklistView.openTask)return;
     const next=$('plan-next-action'), shortcuts=window.DegreePlanHome?.returnActionsHTML?.(state,checklist,planNext);
-    if(!next || !shortcuts)return;
-    next.insertAdjacentHTML('beforeend',shortcuts);
-    next.querySelectorAll('[data-plan-task]').forEach(button=>button.addEventListener('click',()=>{
+    if(!next)return;
+    const links=next.querySelector('.plan-shortcuts');
+    if(shortcuts && links){
+      links.querySelector('[data-action="all-tasks"]')?.remove();
+      links.insertAdjacentHTML('beforeend',shortcuts);
+    }
+    if(planNext?.id==='preapproval' && checklist?.tasks?.some(task=>task.id==='outside-course-approval')){
+      next.querySelector('.plan-next-action-buttons')?.insertAdjacentHTML('beforeend',
+        '<button type="button" class="button ghost" data-plan-task="outside-course-approval" aria-controls="sheet-task-panel">Track request</button>');
+    }
+    next.querySelectorAll('[data-plan-task]').forEach(button=>button.addEventListener('click',event=>{
+      if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+      event.preventDefault();
       panel.open=true;
       DegreeChecklistView.openTask(node,button.dataset.planTask);
     }));
@@ -719,18 +738,22 @@ if(typeof module==='object'&&module['exports'])module['exports']={reviewedBaseli
     if(plan){
       const t=bucketTotals(),required=plan.totals.required||1,unit=unitWord(required),pct=value=>Math.max(0,Math.min(100,value/required*100)).toFixed(2)+'%';
       const progress=plan.validation.academicCountsValid?projection().progress:null,valid=Boolean(progress?.valid&&progress.totalCredits);
-      const filter=(value,label,amount,color,attr)=>'<button type="button" class="progress-color-'+color+'" data-progress-filter="'+value+'" aria-pressed="'+(progressFilter===value)+'"><i aria-hidden="true"></i><strong'+(attr?' '+attr:'')+'>'+number(amount)+'</strong> '+label+'<span class="screen-reader-only"> courses: show only these</span></button>';
-      const composition='<details class="plan-summary-mix"><summary>Planned credit mix</summary><ul class="ds-progress-legend plan-summary-composition"><li><span class="ds-dot ds-dot--done" aria-hidden="true"></span><strong data-summary-bucket="done">'+number(t.done)+'</strong> done</li><li><span class="ds-dot ds-dot--less" aria-hidden="true"></span><strong data-summary-bucket="less">'+number(t.less)+'</strong> for less</li><li><span class="ds-dot ds-dot--pick" aria-hidden="true"></span><strong data-summary-bucket="pick">'+number(t.pick)+'</strong> your pick</li><li><span class="ds-dot ds-dot--school" aria-hidden="true"></span><strong data-summary-bucket="school">'+number(t.school)+'</strong> at school</li><li class="plan-summary-of">of <span data-summary-required>'+number(plan.totals.required)+'</span> '+esc(unit)+'</li></ul></details>';
+      const filter=(value,label,amount,color,attr)=>'<button type="button" class="progress-color-'+color+'" data-progress-filter="'+value+'" aria-pressed="'+(progressFilter===value)+'"><i aria-hidden="true"></i><strong'+(attr?' '+attr:'')+'>'+number(amount)+'</strong> <span class="progress-label">'+label+'</span></button>';
+      head=headStartHTML(t,required,unit,number);
+      const composition='<details class="plan-summary-mix"><summary>Where the credits come from</summary><ul class="ds-progress-legend plan-summary-composition"><li><span class="ds-dot ds-dot--done" aria-hidden="true"></span><strong data-summary-bucket="done">'+number(t.done)+'</strong> done</li><li><span class="ds-dot ds-dot--less" aria-hidden="true"></span><strong data-summary-bucket="less">'+number(t.less)+'</strong> for less</li><li><span class="ds-dot ds-dot--pick" aria-hidden="true"></span><strong data-summary-bucket="pick">'+number(t.pick)+'</strong> your pick</li><li><span class="ds-dot ds-dot--school" aria-hidden="true"></span><strong data-summary-bucket="school">'+number(t.school)+'</strong> at school</li><li class="plan-summary-of">of <span data-summary-required>'+number(plan.totals.required)+'</span> '+esc(unit)+'</li></ul>'+head+'</details>';
       if(valid){
         bar='<section class="degree-progress plan-summary-progress" aria-label="Degree progress"><p class="plan-summary-finished"><span><strong data-degree-finished>'+number(progress.completedCredits)+'</strong> of '+number(progress.totalCredits)+' '+esc(unitWord(progress.totalCredits))+' finished</span>'+(progressFilter!=='all'?'<button type="button" class="degree-progress-reset" data-progress-filter="all" aria-label="Show all courses">All courses</button>':'')+'<strong class="degree-progress-percent" data-degree-percent>'+number(progress.completedPercent)+'<span>%</span></strong></p>'
           +'<div class="degree-progress-track ds-progress-bar" role="progressbar" aria-label="Finished degree coursework" aria-valuemin="0" aria-valuemax="'+progress.totalCredits+'" aria-valuenow="'+progress.completedCredits+'" aria-valuetext="'+esc(number(progress.completedCredits)+' of '+number(progress.totalCredits)+' '+unitWord(progress.totalCredits)+' finished; '+number(progress.inProgressCredits)+' in progress; '+number(progress.remainingCredits)+' not started. Plan: '+number(t.done)+' done, '+number(t.less)+' for less, '+number(t.pick)+' your pick, '+number(t.school)+' at '+program.school+'.')+'"><span class="degree-progress-finished" style="width:'+pct(progress.completedCredits)+'" aria-hidden="true"></span><span class="degree-progress-active" style="width:'+pct(progress.inProgressCredits)+'" aria-hidden="true"></span></div>'
-          +'<div class="degree-progress-legend" role="group" aria-label="Show courses by progress">'+filter('completed','Finished',progress.completedCredits,'completed','data-degree-filter-finished')+filter('in-progress','Taking now',progress.inProgressCredits,'in-progress','data-degree-active')+filter('not-started','Not started',progress.remainingCredits,'not-started','data-degree-remaining')+'</div>'
+          +'<div class="degree-progress-legend" role="group" aria-label="Filter courses by progress in '+esc(unit)+'">'+filter('completed','Finished',progress.completedCredits,'completed','data-degree-filter-finished')+filter('in-progress','Taking now',progress.inProgressCredits,'in-progress','data-degree-active')+filter('not-started','Not started',progress.remainingCredits,'not-started','data-degree-remaining')+'</div>'
           +(progress.pendingReviewCredits?'<p class="degree-progress-review">'+esc(number(progress.pendingReviewCredits)+' finished '+unitWord(progress.pendingReviewCredits)+' still need school confirmation.')+'</p>':'')+composition+'</section>';
       }else bar='<div class="plan-summary-progress">'+composition+'</div>';
-      head=headStartHTML(t,required,unit,number);
-      stats='<div class="plan-summary-stats"><button type="button" class="plan-summary-stat" data-action="cost-time"><span data-summary-cost-label>'+esc(glanceCost?.label||'Cost & time')+'</span><strong data-summary-cost>'+esc(glanceCost?.amount||'See estimate')+'</strong><small data-summary-cost-basis>'+esc(summaryCostBasis())+'</small></button><button type="button" class="plan-summary-stat" data-action="show-course-choices" data-summary-pick'+(t.toChoose?'':' disabled')+'><span>Still to choose</span><strong>'+t.toChoose+' course'+(t.toChoose===1?'':'s')+'</strong></button></div>';
+      stats='<div class="plan-summary-stats"><button type="button" class="plan-summary-stat" data-action="cost-time"><span data-summary-cost-label>'+esc(glanceCost?.label||'Cost & time')+'</span><strong data-summary-cost>'+esc(glanceCost?.amount||'See estimate')+'</strong><small data-summary-cost-basis>'+esc(summaryCostBasis())+'</small></button><button type="button" class="plan-summary-stat" data-action="show-course-choices" data-summary-pick'+(t.toChoose?'':' disabled hidden')+'><span>Still to choose</span><strong>'+t.toChoose+' course'+(t.toChoose===1?'':'s')+'</strong></button></div>';
     }
-    return '<div class="plan-summary"><div class="plan-summary-top"><div class="plan-summary-id"><p class="plan-summary-school">'+esc(pathway.school)+(format?' · '+esc(format):'')+'</p><h1 class="sheet-title">'+esc(pathway.title)+'</h1>'+planStatusSlotHTML()+'<div class="plan-summary-id-actions">'+button('target','Change degree','ghost')+jumpLink('sheet-title-jump')+'</div></div><div class="sheet-actions plan-summary-actions">'+'<button type="button" class="button secondary" data-action="ask-school" aria-label="'+esc('Ask '+(program?.school||pathway.school))+'">Ask the school</button>'+button('compare-plans','Compare degrees','secondary')+button('more','More','ghost')+'</div></div>'+nextActionHTML()+'<div class="plan-summary-overview'+(head?' has-head-start':'')+'">'+head+bar+stats+'</div></div>';
+    const identity='<div class="plan-summary-id"><p class="plan-summary-school">'+esc(pathway.school)+(format?' · '+esc(format):'')+'</p><h1 class="sheet-title">'+esc(pathway.title)+'</h1>'+planStatusSlotHTML()+'</div>';
+    const tools='<div class="sheet-actions plan-summary-actions">'+button('target','Change degree','ghost')+
+      button('compare-plans','Compare degrees','secondary')+button('more','More','ghost')+'</div>';
+    return '<div class="plan-summary"><div class="plan-summary-top">'+identity+tools+'</div>'+nextActionHTML()+
+      (plan?'<div class="plan-summary-overview">'+bar+stats+'</div>':'')+'</div>';
   }
   // Rise stage 4: the plan's head start, measured like the result cards (share of the degree this plan proposes through
   // lower-cost outside courses, before credits already done), drawn as one mark per credit. Real counts only.
@@ -755,9 +778,24 @@ if(typeof module==='object'&&module['exports'])module['exports']={reviewedBaseli
   function renderPlanStatus(){const node=document.querySelector('[data-plan-status]');if(!node)return;const html=planStatusHTML();if(node.innerHTML!==html)node.innerHTML=html;node.hidden=!html;}
   function nextActionHTML(){
     const next=planNext;if(!next)return '';
-    const destination=next.id==='school'&&next.href==='plan.html'?'href="#sheet-grid" data-jump-courses':'href="'+esc(next.href)+'"';
-    const actions=next.choices?next.choices.map(([value,label],index)=>button('enrollment-'+value,esc(label),index?'ghost':'primary')).join(''):'<a class="button primary" '+destination+'>'+esc(next.label)+'</a>'+(planNextCourseId?button('show-next-course','Show in my plan','ghost'):button('all-tasks','All tasks','ghost'));
-    return '<section class="plan-next-action" id="plan-next-action" data-next-action="'+esc(next.id)+'" aria-label="Your next action"><div><span class="plan-next-kicker">Up next</span><h2>'+esc(next.title)+'</h2><p>'+esc(next.detail)+'</p></div><div class="plan-next-action-buttons"'+(next.choices?' role="group" aria-label="'+esc(next.title)+'"':'')+'>'+actions+'</div></section>';
+    const checklist=next.href==='plan.html#sheet-task-panel';
+    let destination='href="'+esc(next.href)+'"';
+    if(checklist)destination+=' data-plan-task="'+esc(next.taskId||'')+'" aria-controls="sheet-task-panel"';
+    else if(next.id==='school'&&next.href==='plan.html')destination='href="#sheet-grid" data-jump-courses';
+    else if(planNextCourseId&&next.href==='plan.html?course='+encodeURIComponent(next.requirementId)){
+      destination+=' data-next-detail="'+esc(next.requirementId)+'" aria-haspopup="dialog"';
+    }
+    const actions=next.choices?next.choices.map(([value,label],index)=>button('enrollment-'+value,esc(label),index?'ghost':'primary')).join(''):
+      '<a class="button primary" '+destination+'>'+esc(next.label)+'</a>'+
+      (next.defer?'<button type="button" class="button ghost" data-prior-choice="later">Add later</button>':
+       planNextCourseId?button('show-next-course','Show in my plan','ghost'):'');
+    const canEdit=!next.choices&&window.DegreePlanHome?.canEditEnrollment?.(state,{program,pathway});
+    const links='<div class="plan-shortcuts"><a class="sheet-title-jump" href="#sheet-grid" data-jump-courses>Courses <span aria-hidden="true">↓</span></a>'+
+      (canEdit?button('edit-enrollment','Edit enrollment','ghost'):'')+
+      (checklist?'':button('all-tasks','All tasks','ghost'))+'</div>';
+    return '<section class="plan-next-action" id="plan-next-action" data-next-action="'+esc(next.id)+'" aria-label="Your next action">'+
+      '<div class="plan-action-copy"><h2>'+esc(next.title)+'</h2><p>'+esc(next.detail)+'</p></div>'+
+      '<div class="plan-next-action-buttons"'+(next.choices?' role="group" aria-label="'+esc(next.title)+'"':'')+'>'+actions+'</div>'+links+'</section>';
   }
   function revealCourse(requirementId){
     if(!requirementId||!plan)return;
@@ -771,10 +809,24 @@ if(typeof module==='object'&&module['exports'])module['exports']={reviewedBaseli
   }
   function summaryCostBasis(){return glanceCost?.detail||'See cost, time and estimate assumptions';}
   function refreshSummaryCost(){const label=document.querySelector('[data-summary-cost-label]');if(label)label.textContent=glanceCost?.label||'Cost & time';const node=document.querySelector('[data-summary-cost]');if(node)node.textContent=glanceCost?.amount||'See estimate';const basis=document.querySelector('[data-summary-cost-basis]');if(basis)basis.textContent=summaryCostBasis();}
+  function showProgress(button){
+    const value=button.dataset.progressFilter;
+    progressFilter=['completed','in-progress','not-started','todo'].includes(value)&&value!==progressFilter?value:'all';
+    state.sheet.filter='all';
+    if(button.dataset.clearSearch)state.sheet.search='';
+    render();
+    if(simplePlan()){
+      const grid=$('sheet-grid');
+      grid.scrollIntoView?.({block:'start'});
+      (grid.querySelector('.plan-filter-clear')||grid).focus?.({preventScroll:true});
+    }else document.querySelector('.degree-progress [data-progress-filter="'+progressFilter+'"]')?.focus();
+    announce(progressFilter==='all'?'Showing all courses.':'Showing '+({'completed':'finished','in-progress':'in-progress','not-started':'not-started','todo':'to-do'}[progressFilter])+' courses.');
+  }
   function viewControlsHTML(){
-    const chip=(value,label)=>'<button type="button" class="ds-chip'+(progressFilter===value?' ds-chip--selected':'')+'" data-progress-filter="'+value+'" aria-pressed="'+(progressFilter===value)+'">'+label+'</button>';
     const mode=(value,label)=>'<button type="button" class="plan-group-mode'+(groupMode===value?' is-active':'')+'" data-group-mode="'+value+'" aria-pressed="'+(groupMode===value)+'">'+label+'</button>';
-    return '<div class="plan-view-controls"><div class="plan-group-modes" role="group" aria-label="Group courses">'+mode('how','By type')+mode('section','By section')+'</div></div>';
+    const status={'completed':'Finished','in-progress':'Taking now','not-started':'Not started','todo':'To do'}[progressFilter];
+    const active=status?'<button type="button" class="plan-filter-clear" data-progress-filter="all">'+status+' · Clear filter</button>':'';
+    return '<div class="plan-view-controls">'+active+'<div class="plan-group-modes" role="group" aria-label="Group courses">'+mode('how','By type')+mode('section','By section')+'</div></div>';
   }
   function bucketGroupsHTML(q){
     const titles={less:'Take for less',pick:'Your pick',school:'At '+program.school,done:'Done'},notes={less:'Lower-cost courses the school’s published guide lists for these requirements. Tap one to change it.',pick:'Tap one to enter your course or ask the community.',school:'Taken at '+program.school+'.',done:'Courses you finished.'};
@@ -890,7 +942,7 @@ if(typeof module==='object'&&module['exports'])module['exports']={reviewedBaseli
     const residencyMinimum=plan.coverage.derivedInstitutionMinimum??plan.coverage.publishedInstitutionMinimum,residencyAlt=Sheet.residencyAlternative(program,residencyMinimum);
     let html='<div class="course-plan-coverage course-plan-notes">'+(residencyMinimum!=null?'<span>At least <strong>'+residencyMinimum+'</strong> '+unitWord(residencyMinimum)+' must be taken at '+esc(program.school)+(residencyAlt?' <small class="course-plan-residency-alt">(standard enrollment)</small>':'')+'</span>':'')+(program.overlaps?.length?'<span class="course-plan-shared-note">Shared requirements count once.</span>':'')+(unmatched.length?'<a class="course-plan-unmatched" href="courses.html?tab=mine">'+unmatched.length+' past course'+(unmatched.length===1?'':'s')+' not matched</a>':'')+'</div>'+(residencyAlt?'<p class="course-plan-residency-note" data-residency-alternative="'+residencyAlt.value+'">'+esc(residencyAlt.text)+' Ask the school which rule applies to your admission.</p>':'')+startingRouteNote()+providerNoticeHTML();
     const graduation=graduationRequirementsHTML(q);html=viewControlsHTML()+html+(groupMode==='section'?(courseView.sections||[]).map(section=>curriculumSectionHTML(section,q)).join(''):bucketGroupsHTML(q))+graduation;
-    if(!graduation&&!Object.values(courseView.groups).flat().some(entry=>matchesProgress(entry)&&(!q||[entry.title,entry.provider,entry.code,...entry.requirements.map(req=>req.title+' '+req.code)].join(' ').toLowerCase().includes(q))))html+='<p class="course-plan-empty">'+(q?'No courses match this search and status.':progressFilter==='completed'?'No finished courses matched yet.':progressFilter==='in-progress'?'No courses taking now yet.':'No courses remain in this view.')+' <button type="button" data-progress-filter="all" data-clear-search="true">Show all courses</button></p>';
+    if(!graduation&&!Object.values(courseView.groups).flat().some(entry=>matchesProgress(entry)&&(!q||[entry.title,entry.provider,entry.code,...entry.requirements.map(req=>req.title+' '+req.code)].join(' ').toLowerCase().includes(q))))html+='<p class="course-plan-empty">'+(q?'No courses match this search and status.':progressFilter==='completed'?'No finished courses matched yet.':progressFilter==='in-progress'?'No courses in progress yet.':'No courses remain in this view.')+' <button type="button" data-progress-filter="all" data-clear-search="true">Show all courses</button></p>';
     grid.innerHTML=html;
   }
   function pendingGoalHTML(){const source=(pathway.sources||[]).find(item=>safeURL(item.url))||(safeURL(pathway.url)?{url:pathway.url}:null),count=state.learning.length;return '<section class="course-plan-unavailable course-plan-pending" aria-label="Saved degree goal"><h2>Your goal is saved.</h2><p>'+count+' saved course'+(count===1?'':'s')+' · Requirements needed</p><p>Add the actual degree requirements and catalog year to build your course plan. Your saved courses will be checked against those requirements.</p>'+(pathway.catalogReview?.reason?'<p>'+esc(pathway.catalogReview.reason)+'</p>':'')+(source?'<p>'+link(source.url,'Open official degree requirements')+'</p>':'')+'<div><a class="button primary" href="'+esc(auditURL())+'">Add requirements</a><a class="button ghost" href="courses.html">My courses'+(count?' ('+count+')':'')+'</a></div></section>';}
@@ -1126,21 +1178,41 @@ if(typeof module==='object'&&module['exports'])module['exports']={reviewedBaseli
   }
   async function choosePriorCredits(choice) {
     if(read(KEY)===null)throw Error('Your saved plan could not be read. Your courses have not been changed.');
+    assertCurrentDraft();
     const before=latestPlanState();await ensureRouteModels(catalog.pathways.find(route=>route.id===(before.selectedPathwayId||before.profile.pathwayId)));
+    assertCurrentDraft();
     const latest=storedPlan();let next=Journey.setPriorCredits(latest.state,choice);
     if(choice==='later'&&window.DegreeChecklist){const draft=Journey.buildDraft(next,catalog,models),checklist=DegreeChecklist.build(draft.state,draft);const gather=checklist.tasks.find(item=>item.id==='gather-records');if(checklist.valid&&gather?.canSetStatus)next=DegreeChecklist.apply(draft.state,draft,{type:'set-task',taskId:gather.id,status:'waiting',planContext:checklist.planContext});}
     const serialized=JSON.stringify(next);try{if(savedRaw()!==latest.raw)throw changedDraft();localStorage.setItem(KEY,serialized);storageBaseline=serialized;}catch(error){if(error.code==='draft_changed')throw error;throw Error('This choice could not be saved. Your previous plan and courses are unchanged.');}
     state=next;render();
-    if(choice==='some')creditsDialog(null,true);else{closeDialog();announce(choice==='none'?'Starting from zero saved. Your saved courses are unchanged.':'Past courses set aside for now. Your plan stays provisional.');}
+    if(choice==='some')creditsDialog(null,true);else{
+      if($('sheet-dialog').open||task)closeDialog();
+      else $('plan-next-action')?.querySelector('.primary')?.focus();
+      announce(choice==='none'?'Starting from zero saved. Your saved courses are unchanged.':'Past courses set aside for now. Your plan stays provisional.');}
   }
   document.addEventListener('click',event=>{
     if(event.target.closest?.('a[data-school-email="open"]'))growth('school_email',{action:'open'});
     const fold=event.target.closest?.('[data-phone-fold]');
     if(fold?.dataset?.phoneFold){const group=fold.dataset.phoneFold,open=!phoneFolds.has(group);if(open)phoneFolds.add(group);else phoneFolds.delete(group);fold.setAttribute('aria-expanded',String(open));$('sheet-workspace')?.classList.toggle('phone-open-'+group,open);return;}
+    const link=event.target.closest?.('a[data-next-detail]');
+    if(link?.dataset?.nextDetail&&!event.defaultPrevented&&event.button===0&&!event.ctrlKey&&!event.metaKey&&!event.altKey&&!event.shiftKey){
+      const id=link.dataset.nextDetail;
+      if(id===planNext?.requirementId&&plan?.rows.some(row=>row.requirementId===id)){
+        event.preventDefault();link.focus({preventScroll:true});rowDialog(id);return;
+      }
+    }
     const jump=event.target.closest?.('[data-jump-courses]');
     if(jump?.dataset&&'jumpCourses' in jump.dataset){const grid=$('sheet-grid');if(!grid)return;event.preventDefault();grid.scrollIntoView?.({block:'start'});grid.focus({preventScroll:true});}
   });
-  document.addEventListener('click',async event=>{const button=event.target.closest('[data-prior-choice]');if(!button)return;button.disabled=true;try{await choosePriorCredits(button.dataset.priorChoice);}catch(error){const node=$('sheet-prior-error');if(node)node.textContent=error.message;else announce(error.message);}finally{if(button.isConnected)button.disabled=false;}});
+  document.addEventListener('click',async event=>{
+    const button=event.target.closest('[data-prior-choice]'),choice=button?.dataset?.priorChoice;
+    // A missing or stale action must never refresh or write the student's draft.
+    if(!['none','some','later'].includes(choice))return;
+    button.disabled=true;
+    try{await choosePriorCredits(choice);}
+    catch(error){const node=$('sheet-prior-error');if(node)node.textContent=error.message;else announce(error.message);}
+    finally{if(button.isConnected)button.disabled=false;}
+  });
   let importRevision=0,importedSource='';
   function clearImportPreview() {
     imported=[];importedSource='';importRevision++;
@@ -1296,7 +1368,30 @@ if(typeof module==='object'&&module['exports'])module['exports']={reviewedBaseli
     if(action==='update-course-choices'){courseChoiceUpdateDialog();return;}
     if(action==='keep-course-choices'){courseUpdateReview=null;closeDialog();return;}
     if(action==='show-next-course'){revealCourse(planNextCourseId);return;}
-    if(action==='enrollment-yes'||action==='enrollment-no'){const answer=action.slice(11);state=window.DegreePlanHome.answerEnrollment(state,{state,pathway,program},answer);save();render();announce(answer==='yes'?'Saved: you’re enrolled at '+(program?.school||pathway?.school||'this school')+'. Its approval step comes first.':'Saved: you’re not enrolled at '+(program?.school||pathway?.school||'this school')+' yet.');document.getElementById('plan-next-action')?.querySelector('a,button')?.focus();return;}
+    if(action==='edit-enrollment'){
+      const school=program?.school||pathway.school;
+      openDialog('<h2>Are you currently enrolled at '+esc(school)+'?</h2><p>Your answer helps us show the right steps before you take outside courses.</p>'+
+        '<div class="sheet-options">'+button('enrollment-yes','Yes, I’m enrolled there','secondary')+button('enrollment-no','No, not yet','secondary')+'</div><p id="enrollment-error" role="alert"></p>','Edit enrollment');
+      return;
+    }
+    if(action==='enrollment-yes'||action==='enrollment-no'){
+      const answer=action.slice(11),before=state;
+      try{
+        state=window.DegreePlanHome.answerEnrollment(state,{state,pathway,program},answer);
+        save();
+        if(!saveOK)throw Error('Your enrollment answer could not be saved. Please try again.');
+      }catch(error){
+        state=before;
+        if($('enrollment-error'))$('enrollment-error').textContent=error.message;
+        else announce(error.message);
+        return;
+      }
+      if($('sheet-dialog').open)closeDialog(true);
+      render({persist:false});
+      const school=program?.school||pathway?.school||'this school';
+      announce(answer==='yes'?'You’re enrolled at '+school+'.':'You’re not enrolled at '+school+' yet.');
+      $('plan-next-action')?.querySelector('.primary')?.focus();return;
+    }
     if(action==='show-course-choices'){const first=bucketedEntries().find(item=>item.bucket==='pick'&&!Sheet.slotChoice(state,program.id,item.entry.requirementId));if(first)revealCourse(first.entry.requirementId);return;}
     if(action==='all-tasks'){const panel=$('sheet-task-panel');if(panel){panel.open=true;panel.scrollIntoView?.({block:'start'});panel.querySelector('summary')?.focus();}return;}
     if(action==='refresh-saved'){void refreshSavedPlan();return;}
@@ -1307,7 +1402,7 @@ if(typeof module==='object'&&module['exports'])module['exports']={reviewedBaseli
     if(action==='available-plans'){openDialog(availablePlansHTML(),'Available course plans');return;}if(action==='ask-school'){if(planIndex)askSchoolDialog();else void loadPlanIndex().then(()=>askSchoolDialog(),()=>askSchoolDialog());return;}if(action==='save-plan'){if(!window.DegreePlanSave?.open)location.assign('account.html#account-save-form');else void window.DegreePlanSave.open().then(opened=>{if(!opened)location.assign('account.html#account-save-form');});return;}if(action==='preferences'){optionsDialog();return;}if(action==='target-preferences'){targetPreferencesDialog();return;}if(action==='more')moreDialog();else if(action==='target'){if(planIndex)targetDialog();else void loadPlanIndex().then(()=>targetDialog());}else if(action==='credits')creditsDialog();else if(action==='choose')location.assign('portal.html?view=setup');else if(action==='sources')sourcesDialog();else if(action==='options')optionsDialog();else if(action==='checks')checksDialog();else if(action==='next')nextDialog();else if(action==='cost-time')costTimeDialog();else if(action==='compare')compareDialog();else if(action==='import')importDialog();else if(action==='share')share();else if(action==='discussion')discuss();else if(action==='course-discussion'){const row=plan.rows.find(r=>r.requirementId===dialogRow);if(row?.option)discuss(reqFor(row).options.some(o=>o.id===row.option.id)?row.option:null);}else if(action==='save-note'){state=Sheet.setNote(state,program.id,dialogRow,$('sheet-row-note').value);save();announce('Private note saved.');closeDialog();}else if(action==='slot-clear'){state=Sheet.setSlotChoice(state,program.id,dialogRow,{});save();render();rowDialog(dialogRow);announce('Your course choice was cleared.');}else if(action==='slot-ask'){askSlotCommunity(dialogRow);}else if(action==='use-example'){state.sheet.isExample=false;render();announce('This degree is now your draft.');}else if(action==='save-baseline'){state.baseline=baseline();save();compareDialog();announce('Comparison version saved.');}else if(action==='restore-baseline'){const b=state.baseline;state.profile=clone(b.profile);state.selectedPathwayId=b.selectedPathwayId;state.scenarios=clone(b.scenarios);state.sheet.isExample=false;closeDialog();render();announce('Saved choices restored. Learning records are unchanged.');}else if(action==='download'){openDialog('<h2>Download my plan</h2><p>Take the worksheet to an advisor, or keep a private backup of your records.</p><div class="sheet-options">'+(plan?button('csv','Worksheet CSV','primary'):'')+button('backup','Private backup (JSON)')+button('print','Print / save PDF')+'</div><p>The worksheet CSV excludes private notes. The private backup includes your learning and notes; keep it for your own use.</p>','Download my plan');}else if(action==='csv'){download(Sheet.exportCSV(program,{...plan,rows:visiblePlanRows().map(row=>progressRecord(row)?.status==='in-progress'?{...row,status:'in-progress'}:row)},undefined,rowReview),'degreesteps-worksheet.csv','text/csv;charset=utf-8');announce('Worksheet CSV downloaded.');}else if(action==='print'){closeDialog(true);window.print();if(task)handleAction('download');}else if(action==='import-confirm'){if(!imported.length||importedSource!==$('sheet-import-form')?.elements.csv.value)throw Error('Preview your current CSV before importing.');const count=imported.length;state=Sheet.mergeLearning(state,imported);if(state.journey)state.journey.creditsDeferred=false;clearImportPreview();render();closeDialog();announce(count+' source records imported. School approval was not assumed.');}
   }
   function changeCourse(id,optionId) {if(obsoleteCourseSelections().some(item=>item.requirementId===id)){try{assertCurrentDraft();const next=Sheet.setCourse(archiveCourseChoices(),program.id,id,optionId);next.sheet.isExample=false;saveCourseChoiceUpdate(next);}catch(error){error.code=error.code||'course_update_failed';throw error;}}else{state=Sheet.setCourse(state,program.id,id,optionId);state.sheet.isExample=false;render();}announce('Course choice updated. Totals recalculated; open checks show any conflicts.');}
-  document.addEventListener('click',async event=>{const b=event.target.closest('button');if(!b)return;try{if(b.hasAttribute('data-source-retry')){await targetReadiness('',true);}else if(b.id==='close-sheet-dialog-review'){closeDialog();}else if(b.dataset.confirmOutline){if(await choose(customGoal&&customGoal.id===b.dataset.confirmOutline?customGoal:b.dataset.confirmOutline,false,true))closeDialog();}else if(b.dataset.recoveryOpen){if(await choose(b.dataset.recoveryOpen,true))closeDialog();}else if(b.dataset.progressFilter){progressFilter=['completed','in-progress','not-started','todo'].includes(b.dataset.progressFilter)?b.dataset.progressFilter:'all';state.sheet.filter='all';if(b.dataset.clearSearch)state.sheet.search='';render();(b.closest('.plan-view-chips')?document.querySelector('.plan-view-chips [data-progress-filter="'+progressFilter+'"]'):document.querySelector('.degree-progress [data-progress-filter="'+progressFilter+'"]')||document.querySelector('.degree-progress [data-progress-filter]'))?.focus({preventScroll:true});announce(progressFilter==='all'?'Showing all courses.':'Showing '+({'completed':'finished','in-progress':'in-progress','not-started':'not-started','todo':'to-do'}[progressFilter])+' courses.');}else if(b.dataset.groupMode){groupMode=b.dataset.groupMode==='section'?'section':'how';render();document.querySelector('[data-group-mode="'+groupMode+'"]')?.focus({preventScroll:true});announce(groupMode==='section'?'Courses grouped by degree section.':'Courses grouped by how you will take them.');}else if(b.dataset.planningVariant){await choose(b.dataset.planningVariant,true);}else if(b.dataset.targetFormat){state.profile.modality=b.dataset.targetFormat;if(b.dataset.targetFormat==='online'&&state.profile.classroomImportance==='essential')state.profile.classroomImportance='open';state.journey={...state.journey,planReviewed:false,schoolContacted:false,answers:{...state.journey?.answers,format:state.profile.modality}};render();}else if(b.dataset.simpleUse){const preview=comparePreview(b.dataset.simpleUse,b.dataset.option,null);if(!preview.allowed)throw Error(preview.reason);changeCourse(b.dataset.simpleUse,b.dataset.option);closeDialog();}else if(b.dataset.outcomeRow){const row=plan.rows.find(r=>r.requirementId===b.dataset.outcomeRow);if(row?.option)DegreeEvidence.open(evidenceTarget(row),{title:row.option.provider+' · '+row.option.title+' → '+(reqFor(row).categoryLabel||row.code)});}else if(b.id==='close-sheet-dialog')requestCloseDialog();else if(b.hasAttribute('data-discard-options'))closeDialog();else if(b.dataset.action)handleAction(b.dataset.action);else if(b.dataset.priority){state.profile.priority=b.dataset.priority;render();announce(labels[b.dataset.priority]+' priority applied. Your selected courses stay fixed.');}else if(b.dataset.compareRow)compareCourses(b.dataset.compareRow);else if(b.dataset.previewRow)compareCourses(b.dataset.previewRow,b.dataset.option);else if(b.dataset.applyCourse)applyComparedCourse(b.dataset.applyCourse,b.dataset.option);else if(b.hasAttribute('data-cancel-progress-correction'))closeDialog(true);else if(b.dataset.row)rowDialog(b.dataset.row);else if(b.dataset.selectRow){const id=b.dataset.selectRow;changeCourse(id,b.dataset.option);rowDialog(id);}else if(b.dataset.resetRow){const id=b.dataset.resetRow;changeCourse(id,'');rowDialog(id);}else if(b.dataset.route){if(await choose(b.dataset.route))closeDialog();}else if(b.dataset.editLearning)creditsDialog(b.dataset.editLearning);else if(b.dataset.removeLearning){const id=b.dataset.removeLearning;openDialog('<h2>Remove this learning record?</h2><p>This removes the original source and its school-specific placements from your private draft.</p><button type="button" class="button" data-confirm-remove="'+esc(id)+'">Remove record</button>','Remove learning record');}else if(b.dataset.confirmRemove){state.learning=state.learning.filter(x=>x.id!==b.dataset.confirmRemove);render();creditsDialog();announce('Record removed; plan recalculated.');}else if(b.dataset.complete){const row=plan.rows.find(r=>r.requirementId===b.dataset.complete);state=Sheet.recordProgress(state,program,reqFor(row),row.option,'completed');render();rowDialog(row.requirementId);announce('Course recorded as completed. Placement is pending school evaluation.');}}catch(e){announce(e.message);}});
+  document.addEventListener('click',async event=>{const b=event.target.closest('button');if(!b)return;try{if(b.hasAttribute('data-source-retry')){await targetReadiness('',true);}else if(b.id==='close-sheet-dialog-review'){closeDialog();}else if(b.dataset.confirmOutline){if(await choose(customGoal&&customGoal.id===b.dataset.confirmOutline?customGoal:b.dataset.confirmOutline,false,true))closeDialog();}else if(b.dataset.recoveryOpen){if(await choose(b.dataset.recoveryOpen,true))closeDialog();}else if(b.dataset.progressFilter){showProgress(b);}else if(b.dataset.groupMode){groupMode=b.dataset.groupMode==='section'?'section':'how';render();document.querySelector('[data-group-mode="'+groupMode+'"]')?.focus({preventScroll:true});announce(groupMode==='section'?'Courses grouped by degree section.':'Courses grouped by how you will take them.');}else if(b.dataset.planningVariant){await choose(b.dataset.planningVariant,true);}else if(b.dataset.targetFormat){state.profile.modality=b.dataset.targetFormat;if(b.dataset.targetFormat==='online'&&state.profile.classroomImportance==='essential')state.profile.classroomImportance='open';state.journey={...state.journey,planReviewed:false,schoolContacted:false,answers:{...state.journey?.answers,format:state.profile.modality}};render();}else if(b.dataset.simpleUse){const preview=comparePreview(b.dataset.simpleUse,b.dataset.option,null);if(!preview.allowed)throw Error(preview.reason);changeCourse(b.dataset.simpleUse,b.dataset.option);closeDialog();}else if(b.dataset.outcomeRow){const row=plan.rows.find(r=>r.requirementId===b.dataset.outcomeRow);if(row?.option)DegreeEvidence.open(evidenceTarget(row),{title:row.option.provider+' · '+row.option.title+' → '+(reqFor(row).categoryLabel||row.code)});}else if(b.id==='close-sheet-dialog')requestCloseDialog();else if(b.hasAttribute('data-discard-options'))closeDialog();else if(b.dataset.action)handleAction(b.dataset.action);else if(b.dataset.priority){state.profile.priority=b.dataset.priority;render();announce(labels[b.dataset.priority]+' priority applied. Your selected courses stay fixed.');}else if(b.dataset.compareRow)compareCourses(b.dataset.compareRow);else if(b.dataset.previewRow)compareCourses(b.dataset.previewRow,b.dataset.option);else if(b.dataset.applyCourse)applyComparedCourse(b.dataset.applyCourse,b.dataset.option);else if(b.hasAttribute('data-cancel-progress-correction'))closeDialog(true);else if(b.dataset.row)rowDialog(b.dataset.row);else if(b.dataset.selectRow){const id=b.dataset.selectRow;changeCourse(id,b.dataset.option);rowDialog(id);}else if(b.dataset.resetRow){const id=b.dataset.resetRow;changeCourse(id,'');rowDialog(id);}else if(b.dataset.route){if(await choose(b.dataset.route))closeDialog();}else if(b.dataset.editLearning)creditsDialog(b.dataset.editLearning);else if(b.dataset.removeLearning){const id=b.dataset.removeLearning;openDialog('<h2>Remove this learning record?</h2><p>This removes the original source and its school-specific placements from your private draft.</p><button type="button" class="button" data-confirm-remove="'+esc(id)+'">Remove record</button>','Remove learning record');}else if(b.dataset.confirmRemove){state.learning=state.learning.filter(x=>x.id!==b.dataset.confirmRemove);render();creditsDialog();announce('Record removed; plan recalculated.');}else if(b.dataset.complete){const row=plan.rows.find(r=>r.requirementId===b.dataset.complete);state=Sheet.recordProgress(state,program,reqFor(row),row.option,'completed');render();rowDialog(row.requirementId);announce('Course recorded as completed. Placement is pending school evaluation.');}}catch(e){announce(e.message);}});
   document.addEventListener('change',async event=>{const el=event.target;try{if(el.closest('#sheet-target-form')&&el.name==='school'){const rows=degreeOptionsFor(el.value);el.form.elements.pathwayId.innerHTML=opts(rows.map(route=>[route.id,degreeOptionLabel(route)]),rows[0]?.id);targetReadiness();}else if(el.closest('#sheet-target-form')&&el.name==='pathwayId'){targetReadiness();}else if(el.closest('#sheet-target-form')&&el.name==='sourceVariantId'){if(el.value)targetReadiness(el.value);}else if(el.closest('#sheet-target-form')&&el.name==='variantId'){el.form.querySelector('button[type=submit]').disabled=!el.value;}else if(el.id==='sheet-school'){const p=readyPlanRoutes().find(p=>p.school===el.value);if(p)await choose(p.id);}else if(el.id==='sheet-degree')await choose(el.value);else if(el.id==='sheet-filter'){state.sheet.filter=el.value;progressFilter='all';render();}else if(el.dataset.provider){const choices=Planner.availableOptions(program,el.dataset.provider,input).filter(x=>x.provider===el.value);if(choices.length)changeCourse(el.dataset.provider,choices[0].id);}else if(el.dataset.course)changeCourse(el.dataset.course,el.value);else if(el.dataset.progress){const id=el.dataset.progress,row=plan.rows.find(r=>r.requirementId===id);if(!row)throw Error('Open this course again before changing its progress.');assertCurrentDraft();const record=progressRecord(row);if(['planned','in-progress'].includes(el.value)&&record){if(record.evaluations?.some(evaluation=>evaluation.status==='confirmed')){progressCorrectionDialog(row,record,el.value);return;}applyProgressCorrection(row,record,el.value);}else if(el.value!=='planned'&&!['reported','confirmed'].includes(row.status)){state=Sheet.recordProgress(state,program,reqFor(row),row.option,el.value);state.sheet.isExample=false;}render();if($('sheet-dialog').open&&dialogRow===id){if(record&&el.value!=='completed'&&progressRecord(plan.rows.find(candidate=>candidate.requirementId===id))?.id!==record.id)closeDialog(true);else rowDialog(id);}announce(el.value==='completed'?'Completed course saved. You can change its progress at any time.':'Progress updated. Your course remains in My courses.');}else if(el.id==='sheet-csv-file'){const ticket=clearImportPreview(),box=$('sheet-import-form').elements.csv,file=el.files[0];box.value='';if(file){if(file.size>100000)throw Error('Use a CSV smaller than 100 KB.');const raw=await file.text();if(ticket===importRevision&&box.isConnected)box.value=raw;}}}catch(e){announce(e.message);if(e.code==='course_update_failed'){try{render({persist:false});}catch{}}else if(e.code!=='draft_changed'){try{render();}catch{}}}});
   document.addEventListener('toggle',event=>{const node=event.target;if(node.isConnected&&node.matches?.('[data-plan-section],[data-plan-subsection]'))sectionOpen.set(node.dataset.planSection||node.dataset.planSubsection,node.open);},true);
   document.addEventListener('input',event=>{try{if(event.target.closest('#sheet-import-form')&&event.target.name==='csv')clearImportPreview();else if(event.target.id==='sheet-search'){state.sheet.search=event.target.value;save();renderGrid();}else if(event.target.id==='sheet-source-search')$('sheet-source-list').innerHTML=sourcesHTML(event.target.value);}catch(error){announce(error.message);}});
