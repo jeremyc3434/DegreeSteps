@@ -13,7 +13,7 @@ test('home and the plan page show the Liberty example’s own planning estimate 
  const entry=index.plans['liberty-business-residential'],range=money(entry.estimate.min)+'–'+money(entry.estimate.max),terms=entry.timing.universityTerms.min+'–'+entry.timing.universityTerms.max;
  const home=text(read('index.html')),plan=text(read('degree-plans/liberty-business-residential/index.html'));
  assert(home.includes(range),'home shows '+range);assert(plan.includes(range),'plan page shows '+range);
- assert(home.includes(terms+' semesters at Liberty'));assert(plan.includes(terms+' semesters'));
+ assert(home.includes('At Liberty '+terms+' semesters'),'the Liberty row shows the correct estimate and unit');assert(plan.includes(terms+' semesters'));
  assert.doesNotMatch(read('index.html'),/data-home-tuition|University tuition alone/,'the example route has no second, tuition-only figure');
 });
 test('generic tuition calculators are labelled as illustrations, not plans',()=>{

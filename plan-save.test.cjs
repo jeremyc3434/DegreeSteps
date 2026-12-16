@@ -5,10 +5,10 @@ const accountSource=fs.readFileSync('dist/account-client.js','utf8'),saveSource=
 const DRAFT='degreepath-guide-v3',LINK='degreepath-account-link-v1',copy=value=>JSON.parse(JSON.stringify(value));
 const original={version:3,selectedPathwayId:'degree-a',profile:{school:'Example University',degree:'Business BS'},learning:[{id:'private-original',provider:'Previous college',title:'Private course',credits:3}],sheet:{isExample:false,notes:{private:'Do not publish this note'}},targetIdentity:{programId:'degree-a',catalog:'2026–27'}};
 function store(initial={}){const values=new Map(Object.entries(initial));return{values,getItem:key=>values.get(key)||null,setItem:(key,value)=>values.set(key,String(value)),removeItem:key=>values.delete(key)};}
-function fixture({user={id:'account-a',displayName:'Alex Student'},draft=original,link=null,conflict=false,networkFailure=false,sessionStore=store(),path='/plan.html',search=''}={}){
+function fixture({queueClose=false,user={id:'account-a',displayName:'Alex Student'},draft=original,link=null,conflict=false,networkFailure=false,sessionStore=store(),path='/plan.html',search=''}={}){
  const local=store({[DRAFT]:JSON.stringify(draft),...(link?{[LINK]:JSON.stringify(link)}:{})}),calls=[],events=[],redirects=[],handlers=new Map(),dialogHandlers=new Map();let currentUser=user,failConflict=conflict,consent={checked:false,focus(){}};
  const h2={focus(){}},form={id:'plan-save-form',querySelector:selector=>selector==='[name="consent"]'?consent:null};
- const dialog={open:false,isConnected:true,_html:'',set innerHTML(v){this._html=v;consent.checked=false;},get innerHTML(){return this._html;},setAttribute(){},removeAttribute(){this.open=false;},addEventListener:(type,fn)=>dialogHandlers.set(type,fn),showModal(){this.open=true;},close(){this.open=false;dialogHandlers.get('close')?.();},querySelector:selector=>selector==='h2'?h2:selector==='form'?form:selector==='[name="consent"]'?consent:null};
+ const dialog={open:false,isConnected:true,_html:'',set innerHTML(v){this._html=v;consent.checked=false;},get innerHTML(){return this._html;},setAttribute(){},removeAttribute(){this.open=false;},addEventListener:(type,fn)=>dialogHandlers.set(type,fn),showModal(){this.open=true;},close(){this.open=false;if(queueClose)this.queuedClose=dialogHandlers.get('close');else dialogHandlers.get('close')?.();},querySelector:selector=>selector==='h2'?h2:selector==='form'?form:selector==='[name="consent"]'?consent:null};
  const context={console,URL,URLSearchParams,Date,localStorage:local,sessionStorage:sessionStore,CustomEvent:class{constructor(type,options){this.type=type;this.detail=options.detail;}},location:{origin:'https://degreesteps.test',pathname:path,search,assign:value=>redirects.push(value)},document:{activeElement:{focus(){},isConnected:true},createElement:()=>dialog,body:{append(){}},addEventListener(type,fn){if(!handlers.has(type))handlers.set(type,[]);handlers.get(type).push(fn);}},addEventListener(type,fn){if(!handlers.has('window:'+type))handlers.set('window:'+type,[]);handlers.get('window:'+type).push(fn);},dispatchEvent:event=>events.push(event),fetch:async(path,options)=>{
   calls.push({path,options});let status=200,body;
   if(path==='/api/portal/session')body={user:currentUser};
@@ -226,4 +226,25 @@ test('a late review error after cancellation cannot add a failure',async()=>{
  f.context.fetch=()=>new Promise((resolve,fail)=>{reject=fail;});
  const review=f.api.open();await f.click('planSaveCancel');reject(Error('Private network error'));await review;
  assert.deepEqual(copy(f.events.map(e=>e.detail)),[{event:'save_dismissed',context:'workspace'}]);
+});
+
+test('a queued close cannot move focus away from the next task or cancel a new save dialog',async()=>{
+ const f=fixture({queueClose:true});let focused=0;
+ f.context.document.activeElement.focus=()=>focused++;
+ await f.api.open();await f.click('planSaveCancel');
+ assert.equal(focused,1);
+ f.dialog.queuedClose();assert.equal(focused,1);
+ await f.api.open();await f.click('planSaveCancel');
+ const opening=f.api.open();f.dialog.queuedClose();
+ assert.equal(await opening,true);assert.equal(f.dialog.open,true);
+ assert.match(f.dialog.innerHTML,/id="plan-save-form"/);
+});
+
+test('switching the linked account copy after review never updates the wrong plan',async()=>{
+ const link={ownerId:'account-a',planId:'old-plan',revision:2};
+ const f=fixture({link});await f.api.open();
+ f.local.setItem(LINK,JSON.stringify({...link,planId:'other-plan'}));
+ f.consent.checked=true;await f.submit();
+ assert.equal(f.calls.filter(c=>c.options.method==='PUT'||c.options.method==='POST').length,0);
+ assert.deepEqual(f.stored(),original);
 });

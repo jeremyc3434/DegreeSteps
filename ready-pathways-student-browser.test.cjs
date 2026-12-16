@@ -236,8 +236,8 @@ async function test(name, fn) {
       await page.close();
       const returned=await context.newPage();active=returned;returned.setDefaultTimeout(30000);returned.on('pageerror',e=>pageErrors.push({url:returned.url(),message:e.message}));
       await returned.goto(BASE+'account.html',{waitUntil:'domcontentloaded'});
-      await returned.locator('[data-open-plan="qa-saved-plan"]').first().waitFor();
-      await returned.locator('[data-open-plan="qa-saved-plan"]').first().click();
+      await returned.locator('.account-saved > summary').click();
+      await returned.locator('.account-saved [data-open-plan="qa-saved-plan"]').click();
       const confirm=returned.locator('[data-confirm-open="qa-saved-plan"]');if(await confirm.isVisible().catch(()=>false))await confirm.click();
       await returned.waitForURL(/(?:plan|portal)\.html/,{timeout:60000});
       if(new URL(returned.url()).pathname==='/portal.html')await returned.waitForURL('**/plan.html',{timeout:60000});
