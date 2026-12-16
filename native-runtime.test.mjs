@@ -5,6 +5,7 @@ import {readFileSync} from 'node:fs';
 import {resolve,extname} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {createHash} from 'node:crypto';
+import {checkProductionRelease} from './scripts/check-production-release.mjs';
 import {LocalD1} from './scripts/benchmark-scale.mjs';
 
 const root=import.meta.dirname,publicRoot=resolve(root,'outputs/cloudflare/public');
@@ -44,6 +45,20 @@ async function fixture(t,{database=false}={}){
   const call=(path,options={})=>worker.fetch(new Request(origin+path,options),env,{waitUntil(){}});
   return{worker,env,call,assetCalls,external};
 }
+
+// Check the same responses the release verifier will see, including the
+// Worker's indexing and cache policy. Mock headers alone can drift from it.
+test('production release checks agree with the built native Worker before deployment',async t=>{
+  const {worker,env,external}=await fixture(t);
+  const results=await checkProductionRelease({
+    publicRoot,attempts:1,
+    fetchImpl:(url,options)=>worker.fetch(new Request(url,options),env,{waitUntil(){}})
+  });
+  for(const route of ['/','/start.html','/account.html','/plan.html']){
+    assert(results.some(row=>row.route===route&&row.status===200&&row.sha256===row.expectedSha256),route);
+  }
+  assert.deepEqual(external,[]);
+});
 
 test('the native Worker separates public assets from server code instead of embedding the website',async()=>{
   const native=readFileSync(nativePath),managed=readFileSync(resolve(root,'outputs/site/dist/server/index.js'));

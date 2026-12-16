@@ -74,7 +74,10 @@ const studentReleaseRoutes=[
 
 const sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://degreesteps.com/</loc></url></urlset>\n';
 const index='<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><sitemap><loc>https://degreesteps.com/sitemap-site.xml</loc></sitemap><sitemap><loc>https://degreesteps.com/sitemap-insights.xml</loc></sitemap></sitemapindex>\n';
-const responseHeaders=route=>['/courses.html','/portal.html','/degree-audit.html','/plan.html','/reopen-plan.html'].includes(route)?{'X-Robots-Tag':'noindex, nofollow','Cache-Control':'no-store'}:{'Cache-Control':'public, max-age=60'};
+// Keep this expectation independent of the release checker. All student
+// workspaces must reject indexing and caching, even for anonymous visits.
+const privateRoutes=['/courses.html','/portal.html','/degree-audit.html','/plan.html','/reopen-plan.html','/start.html','/account.html'];
+const responseHeaders=route=>privateRoutes.includes(route)?{'X-Robots-Tag':'noindex, nofollow','Cache-Control':'no-store'}:{'Cache-Control':'public, max-age=60'};
 async function fixture(t){
  const root=await mkdtemp(join(tmpdir(),'production-release-'));t.after(()=>rm(root,{recursive:true,force:true}));
  const bodies=new Map([['/robots.txt','User-agent: *\nAllow: /\nDisallow: /api/\n'],['/','<h1>Reviewed production release</h1>'],['/brand.css','body { color: black; }'],['/data/credit-sources.json','{"sources":[]}'],['/data/program-catalog.json','{"programs":[]}'],['/courses.html','<h1>My courses</h1>'],['/courses.js','document.title="My courses";'],['/data/course-catalog.json','{"courses":[]}'],['/portal.html','<h1>Student portal</h1>'],['/portal.js','document.title="Student portal";'],['/guide-engine.js','const guideVersion=1;'],['/sheet-state.js','const sheetVersion=1;'],['/student-checklist.js','const checklistVersion=1;'],['/journey-engine.js','const journeyVersion=1;'],['/school.js','const schoolVersion=1;'],['/degree-audit.html','<h1>My degree requirements</h1>'],['/degree-audit.js','const requirementsEditorVersion=1;'],['/requirements-baselines.js','const requirementsBaselineVersion=1;'],['/data/requirements-baselines.json','{"baselines":[]}'],['/sheet.js','const sheetDisplayVersion=1;'],...studentReleaseRoutes.map(route=>[route,'release asset: '+route]),['/sitemap.xml',sitemap]]);
@@ -110,9 +113,9 @@ test('public production routes reject staging headers and robot-blocking HTML',a
   f.bodies.set('/',html);await writeFile(join(f.root,'index.html'),html);await assert.rejects(checkProductionRelease(f.options),{code:'production-public-indexing',route:'/'});
  }
 });
-test('private course, portal and requirements pages keep noindex and no-store on production',async t=>{
+test('workspace pages including account and degree search require private headers on production',async t=>{
  const f=await fixture(t),fetchImpl=f.options.fetchImpl;
- for(const route of ['/courses.html','/portal.html','/degree-audit.html','/plan.html','/reopen-plan.html'])for(const header of ['X-Robots-Tag','Cache-Control'])await assert.rejects(checkProductionRelease({...f.options,fetchImpl:async(url,options)=>{const response=await fetchImpl(url,options);if(new URL(url).pathname===route)response.headers.delete(header);return response;}}),{code:'production-private-page-headers',route});
+ for(const route of privateRoutes)for(const header of ['X-Robots-Tag','Cache-Control'])await assert.rejects(checkProductionRelease({...f.options,fetchImpl:async(url,options)=>{const response=await fetchImpl(url,options);if(new URL(url).pathname===route)response.headers.delete(header);return response;}}),{code:'production-private-page-headers',route});
 });
 test('staging robots are rejected remotely and before requests when present in the build',async t=>{
  const f=await fixture(t);f.bodies.set('/robots.txt','User-agent: *\nDisallow: /\n');await assert.rejects(checkProductionRelease(f.options),{code:'production-robots-block-all'});
@@ -194,7 +197,7 @@ test('each critical student artifact fails closed when absent locally or stale o
  }
 });
 test('each new public student asset remains indexable on production',async t=>{
- for(const route of studentReleaseRoutes.filter(route=>!['/plan.html','/reopen-plan.html'].includes(route))){
+ for(const route of studentReleaseRoutes.filter(route=>!privateRoutes.includes(route))){
   const f=await fixture(t),fetchImpl=f.options.fetchImpl;
   await assert.rejects(checkProductionRelease({...f.options,fetchImpl:async(url,options)=>{const response=await fetchImpl(url,options);if(new URL(url).pathname===route)response.headers.set('X-Robots-Tag','noindex, nofollow');return response;}}),{code:'production-public-indexing',route});
  }
