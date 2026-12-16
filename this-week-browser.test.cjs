@@ -111,6 +111,20 @@ async function test(name,fn){await fn();passed++;console.log('PASS '+name);}
   assert.match(await page.locator('#week-calendar-detail').textContent(),/weekly study reminder/);
   await context.close();
  });
+ await test('Save plan on This week opens signup with a safe return to the weekly plan',async()=>{
+  const {context,page}=await open(seed().state,{width:390,height:844});
+  await page.locator('#week-setup').waitFor();
+  await page.route('**/api/portal/session',route=>route.fulfill({json:{user:null}}));
+  await page.route('**/api/auth/status',route=>route.fulfill({json:{configured:true,providers:['email','google']}}));
+  const before=await page.evaluate(key=>localStorage.getItem(key),KEY);
+  await page.locator('#degree-app-shell .dp-shell-save-account').click();
+  await page.locator('#degree-plan-save-dialog [data-plan-save-signup]').click();
+  await page.waitForURL(url=>url.pathname==='/account.html'&&url.searchParams.get('mode')==='signup'&&url.searchParams.get('returnTo')==='/week.html');
+  await page.locator('#account-auth-form').waitFor();
+  assert.equal(await page.evaluate(()=>window.DegreeAccountReturn.read(sessionStorage,location.origin)),'/week.html');
+  assert.equal(await page.evaluate(key=>localStorage.getItem(key),KEY),before);
+  await context.close();
+ });
  await test('My courses, Course help and Community stay reachable from the More menu',async()=>{
   const {context,page}=await open(seed().state,{width:390,height:844});
   await page.locator('#week-setup').waitFor();

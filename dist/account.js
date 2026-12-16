@@ -10,7 +10,7 @@
     try{returnStorage?.removeItem('degreesteps-plan-save-intent-v1');}catch{}
   }
   // Keep the return destination on a cancelled sign-in, never permission to upload.
-  if(params.has('authError')||params.get('mode')==='recovery')forgetSaveConsent();
+  if(params.has('authError')||params.get('mode')==='recovery'||returnPath==='/account.html')forgetSaveConsent();
   const savedDestination = Return?.isSavedDestination?.(returnPath) === true;
   let user = null, items = [], authStatus = {configured:false,providers:[]}, mode = params.get('mode') === 'recovery' ? 'recovery' : params.get('mode') === 'signup' ? 'signup' : 'login', pending = null, conflictId = null;
   let saveReview = null;
@@ -87,24 +87,96 @@
     }
     accountUnavailable = true; pending = null; error(''); notice(''); render();
   }
+  // The only destination used for navigation is the validated return path.
+  // Keep addresses in this tab's form only, never in a URL or browser storage.
+  const destination = returnPath.split(/[?#]/,1)[0];
+  const savePages = new Set(['/plan.html','/courses.html','/portal.html','/degree-audit.html','/compare-plans.html','/credits-worth.html','/week.html']);
+  function authTask(signup) {
+    if (savedDestination) return destination === '/saved.html'
+      ? ['Open your saved items','Your bookmarks and notes are private.']
+      : ['Save to your portal','Return to this guide section to save it and add a note.'];
+    const tasks = {
+      '/learn.html':['Open your course workspace.','Sign in to work on assignments, study your courses and return to your saved work.'],
+      '/assignment.html':['Continue your assignment','You’ll go straight back to your work.'],
+      '/request-plan.html':['Build your degree plan','You’ll return to your degree request.'],
+      '/help.html':['Get help with your plan','You’ll return to your private support requests.'],
+      '/community.html':['Join the conversation','You’ll return to the community where you left off.'],
+      '/school.html':['Continue to your school','You choose what to share with an advisor.'],
+      '/plan.html':['Save your plan.','Save your plan to your free account so you can come back to it on any device.'],
+      '/courses.html':['Save your courses','You’ll return to My courses after signing in.'],
+      '/week.html':['Save your plan','You’ll return to your week after signing in.'],
+      '/compare-plans.html':['Keep your plan','You’ll return to your degree comparison.'],
+      '/credits-worth.html':['Save your plan','You’ll return to the credit calculator.'],
+      '/degree-audit.html':['Save your plan','You’ll return to your degree audit.'],
+      '/portal.html':['Save your plan','Pick up where you left off on any device.']
+    };
+    return tasks[destination] || (signup
+      ? ['Create a free account','Next, find a degree or bring in your courses.']
+      : ['Welcome back.','Sign in to pick up where you left off.']);
+  }
+  const authLink=(action,label)=>'<button type="button" class="account-auth-link" data-action="'+action+'">'+label+'</button>';
+  function emailStep(reset,address) {
+    const next = reset ? 'If you have an account, open the reset link in this browser to choose a new password.'
+      : 'Open the confirmation link in this browser.' + (savePages.has(destination)
+        ? ' Then review what you want to save.' : destination==='/account.html'
+        ? ' You can then choose a degree or add courses.' : ' You’ll return to where you left off.');
+    return '<div class="account-shell account-auth account-entry account-inbox">'+
+      '<div class="account-envelope" aria-hidden="true">'+accountIcon('mail')+'</div>'+
+      '<h1>Check your email</h1><p class="account-address">'+esc(address)+'</p>'+
+      '<p class="account-lede">'+next+'</p>'+
+      (reset ? button('login-mode','Back to sign in') : button('check-confirmation','I’ve confirmed my email'))+
+      '<p class="account-form-error" id="account-inbox-status" role="status"></p>'+
+      '<div class="account-auth-foot">'+authLink(reset?'forgot-mode':'signup-mode','Change email')+
+      (reset?'':authLink('login-mode','Sign in instead'))+'</div></div>';
+  }
   function authBody() {
-    if (!authStatus.configured && savedDestination) return '<div class="account-shell account-auth"><h1>Saved items</h1><p class="account-lede">Sign-in is temporarily unavailable. Try again later.</p><div class="portal-links">'+savedGuideLink()+'</div></div>';
-    if (!authStatus.configured) return '<div class="account-shell account-auth"><span class="portal-kicker">Your private portal</span><h1>Your degree plan has a home.</h1><p class="account-lede">Sign-in is being connected. You can already build a plan and save your progress on this device.</p><div class="portal-notice"><strong>Email and Google sign-in are coming.</strong><p>Account setup is not complete yet. You don’t need to wait to explore a degree path.</p></div><a class="portal-primary" href="portal.html">Build my plan</a><div class="portal-links"><a href="portal.html?view=preferences">My preferences</a><a href="resources/">Explore student resources</a></div><p class="account-meta">Keep a private backup from your course plan before switching devices.</p></div>';
     const recovery = mode === 'recovery' && authStatus.recovery;
     const forgot = mode === 'forgot', signup = mode === 'signup';
-    // Arriving from "Save plan" (a returnTo link) is often a first visit: lead with what saving gives, not "Welcome back."
-    const saving = !recovery && !forgot && !signup && params.has('returnTo');
-    const learning = returnPath.startsWith('/learn.html');
-    const openingSaved = returnPath === '/saved.html';
-    const title = recovery ? 'Choose a new password' : forgot ? 'Reset your password' : signup ? 'Create your DegreeSteps account' : savedDestination ? (openingSaved ? 'Open your saved items' : 'Save to your portal') : saving ? (learning ? 'Open your course workspace.' : 'Save your plan.') : 'Welcome back.';
-    const subtitle = recovery ? 'Choose a password you haven’t used elsewhere. You’ll sign in with it afterward.' : forgot ? 'We’ll email you a secure link if this address has an account.' : savedDestination ? (signup ? 'Keep your bookmarked sections and notes together in your private portal.' : openingSaved ? 'Sign in to see your bookmarked sections and notes.' : 'Sign in to save this guide section and add a note if you’d like.') : signup ? (learning ? 'Keep your courses and assignments together in your private account.' : 'Save your private plans and pick up where you left off on another device.') : saving ? (learning ? 'Sign in to work on assignments, study your courses and return to your saved work.' : 'Save your plan to your free account so you can come back to it on any device.') : 'Sign in to open your saved degree plans.';
-    const providers = authStatus.providers || [], emailEnabled = providers.includes('email');
-    const tabs = !forgot && !recovery ? '<div class="account-tabs" role="group" aria-label="Account access"><button type="button" aria-pressed="' + !signup + '" data-action="login-mode">Sign in</button><button type="button" aria-pressed="' + signup + '" data-action="signup-mode">Create account</button></div>' : '';
-    const google = providers.includes('google') && !forgot && !recovery ? '<a class="portal-secondary account-google" href="/auth/google?returnTo=' + esc(encodeURIComponent(returnPath)) + '" target="_top">Continue with Google</a>' + (emailEnabled ? '<div class="account-divider">or use email</div>' : '') : '';
-    const emailForm = emailEnabled || recovery ? '<form id="account-auth-form">' + (!recovery ? field('email','Email address','', 'type="email" autocomplete="email" maxlength="254" required') : '') + (!forgot ? field('password',recovery ? 'New password' : 'Password','', 'type="password" autocomplete="' + (signup || recovery ? 'new-password' : 'current-password') + '" minlength="' + (signup || recovery ? '12' : '1') + '" maxlength="128" aria-describedby="account-password-error' + (signup || recovery ? ' account-password-hint' : '') + '" required') + '<p class="account-field-error" id="account-password-error" role="alert" hidden></p>' : '') + (signup || recovery ? '<p class="account-meta" id="account-password-hint">Use at least 12 characters.</p>' : '') + '<p class="account-form-error" role="alert"></p><button class="portal-primary" type="submit">' + (recovery ? 'Save new password' : forgot ? 'Send reset link' : signup ? 'Create account' : 'Sign in') + '</button></form>' : '';
-    const secondaryLinks = savedDestination ? savedGuideLink() : '<a href="portal.html">Explore without signing in</a>' + (!forgot && !recovery ? '<a href="portal.html?view=preferences">My preferences</a>' : '');
-    const privacy = savedDestination ? 'Your saved items and notes are private.' : 'Your account plans are private. Publishing a community plan is a separate choice.';
-    return '<div class="account-shell account-auth"><h1>' + title + '</h1><p class="account-lede">' + subtitle + '</p>' + tabs + google + emailForm + '<div class="portal-links">' + (!signup && !forgot && !recovery && emailEnabled ? '<button type="button" data-action="forgot-mode">Forgot password?</button>' : '') + (forgot || recovery ? '<button type="button" data-action="login-mode">Back to sign in</button>' : '') + secondaryLinks + '</div><p class="account-meta">' + privacy + ' Read our <a href="privacy/">privacy information</a>.</p></div>';
+    const providers = authStatus.configured && Array.isArray(authStatus.providers) ? authStatus.providers : [];
+    const emailEnabled = providers.includes('email'), googleEnabled = providers.includes('google');
+    const browse = savedDestination ? savedGuideLink() : '<a href="start.html">Explore degrees</a>'+
+      (destination==='/account.html'&&!signup?'<a href="portal.html?view=preferences">My preferences</a>':'');
+    if (!recovery && !emailEnabled && !googleEnabled) {
+      const setup = !authStatus.configured && !savedDestination;
+      return '<div class="account-shell account-auth account-entry"><h1>'+(savedDestination?'Saved items':setup?'Sign-in is being connected':'Can’t sign in right now')+'</h1>'+
+        '<p class="account-lede">'+(setup?'You can still choose a degree and start planning.':'Sign-in is temporarily unavailable. Please try again.')+'</p>'+
+        (setup?'<a class="portal-primary" href="portal.html">Build my plan</a>':button('retry-account','Try again'))+
+        '<div class="account-auth-foot">'+browse+'</div></div>';
+    }
+    const [title,subtitle] = recovery ? ['Choose a new password','You’ll sign in with it afterward.']
+      : forgot ? ['Reset your password','Enter your account email to request a reset link.'] : authTask(signup);
+    const switchMode = !forgot && !recovery && emailEnabled ? '<div class="account-switch">'+
+      (signup ? 'Already a member? '+authLink('login-mode','Sign in') : 'New here? '+authLink('signup-mode','Create account'))+'</div>' : '';
+    const google = googleEnabled && !forgot && !recovery
+      ? '<a class="portal-secondary account-google" href="/auth/google?returnTo='+esc(encodeURIComponent(returnPath))+'" target="_top">Continue with Google</a>'+
+        (emailEnabled?'<div class="account-divider">or use email</div>':'') : '';
+    const newPassword = signup || recovery;
+    const password = forgot ? '' : '<div class="account-password-wrap">'+
+      field('password',recovery?'New password':'Password','','type="password" autocomplete="'+(newPassword?'new-password':'current-password')+'" minlength="'+(newPassword?'12':'1')+'" maxlength="128" aria-describedby="account-password-error'+(newPassword?' account-password-hint':'')+'" required')+
+      '<button type="button" data-action="toggle-password" aria-label="Show password">Show</button></div>'+
+      '<p class="account-field-error" id="account-password-error" role="alert" hidden></p>'+
+      (newPassword ? '<p class="account-meta" id="account-password-hint">Use at least 12 characters.</p>' : authLink('forgot-mode','Forgot password?'));
+    const emailForm = emailEnabled || recovery ? '<form id="account-auth-form">'+
+      (recovery?'':field('email','Email address','','type="email" autocomplete="email" maxlength="254" required'))+
+      password+'<p class="account-form-error" role="alert"></p><button class="portal-primary" type="submit">'+
+      (recovery?'Save new password':forgot?'Send reset link':signup?'Create account':'Sign in')+'</button></form>' : '';
+    const footer = forgot || recovery ? authLink('login-mode','Back to sign in') : browse+'<a href="privacy/">Privacy</a>';
+    return '<div class="account-shell account-auth account-entry"><h1>'+title+'</h1><p class="account-lede">'+subtitle+'</p>'+
+      switchMode+google+emailForm+'<div class="account-auth-foot">'+footer+'</div></div>';
+  }
+  function showEmailStep(reset,address) {
+    // Keep a fresh form submission from creating a second upload in the original
+    // tab if the link is opened in another tab. The destination is retained.
+    forgetSaveConsent();
+    Account.invalidate();
+    notice('');
+    $('account-content').innerHTML = emailStep(reset,address);
+    focusHeading();
+  }
+  function focusHeading() {
+    const heading=$('account-content').querySelector('h1');
+    heading?.setAttribute('tabindex','-1');
+    heading?.focus();
   }
   function confirmHTML(kind,item) {
     if (pending?.kind !== kind || pending.id !== item.id) return '';
@@ -151,6 +223,7 @@
   }
   function accountIcon(kind) {
     const paths = {
+      mail:'<rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/>',
       search:'<circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/>',
       courses:'<path d="M5 3h10l4 4v14H5zM14 3v5h5M8 12h8M8 16h5"/>',
       quiz:'<circle cx="12" cy="12" r="9"/><path d="m16 8-2 6-6 2 2-6z"/>',
@@ -252,7 +325,7 @@
     // Email plan alerts list (plan-alerts.js). Renders nothing unless the site enables alerts.
     if (user && window.DegreePlanAlerts && $('account-alerts')) void window.DegreePlanAlerts.mountSettings($('account-alerts'));
     if (user && window.DegreeWelcome && $('planning-tips')) void window.DegreeWelcome.mount($('planning-tips'),items,recentPlan()?.id);
-    if (focus) {$('account-content').querySelector('h1')?.setAttribute('tabindex','-1'); $('account-content').querySelector('h1')?.focus({preventScroll:true});}
+    if (focus) focusHeading();
     if (pending?.kind === 'open') requestAnimationFrame(()=>{const confirm=$('account-content').querySelector('[data-confirm-open]');confirm?.scrollIntoView?.({block:'center'});confirm?.focus?.({preventScroll:true});});
     if (pending?.kind==='delete') requestAnimationFrame(()=>{const confirm=$('account-content').querySelector('[data-confirm-delete]');confirm?.focus?.();});
     if(user&&location.hash==='#account-save-form'&&!pending)requestAnimationFrame(revealSaveForm);
@@ -265,15 +338,22 @@
       }).catch(()=>{});
     }
   }
-  async function load({continueToRequested = false} = {}) {
+  async function load({continueToRequested = false,confirmingEmail = false} = {}) {
     user = null; verifiedIdentity = null;
     const results = await Promise.allSettled([Account.auth('/status'),Account.session(true)]);
     if (results[0].status === 'fulfilled') authStatus = results[0].value;
     else if (results[1].status === 'rejected') throw results[0].reason;
     if (results[1].status === 'rejected') throw results[1].reason;
     user = results[1].value.user;
+    if(confirmingEmail && !user)return false;
     verifiedIdentity = user;
-    if (continueToRequested && user && mode !== 'recovery' && returnPath !== '/account.html') {Return?.clear(returnStorage); location.assign(returnPath); return true;}
+    if (continueToRequested && user && mode !== 'recovery' && returnPath !== '/account.html') {
+      Return?.clear(returnStorage);
+      // Match the email callback when a second tab finished the sign-in.
+      // This marker can only request an unchecked review, never a write.
+      location.assign(confirmingEmail && savePages.has(destination) ? destination+'?auth=confirmed' : returnPath);
+      return true;
+    }
     if (user) {
       const results = await Promise.all([Account.api('/plans'),loadMigration()]);
       items = Array.isArray(results[0].items) ? results[0].items : [];
@@ -293,10 +373,37 @@
     try {await action();} catch (e) {if (['storage_unavailable','storage_not_configured'].includes(e.code)) await recoverAccount(); else error(e.message);} finally {actionPending = false;}
   }
   document.addEventListener('click',event => {
-    const b = event.target.closest('button'); if (!b) return;
+    const b = event.target.closest('button');
+    if (!b) {
+      // Leaving for another page cancels this save. Google must retain it.
+      const link=event.target.closest('a[href]');
+      if(!user && link && !link.classList.contains('account-google')){
+        forgetSaveConsent(); Return?.clear(returnStorage);
+      }
+      return;
+    }
     if (b.dataset.action) {
       const action = b.dataset.action;
-      if (['login-mode','signup-mode','forgot-mode'].includes(action)) {mode = action.split('-')[0]; if (mode === 'forgot') mode = 'forgot'; error(''); render(true);}
+      if (['login-mode','signup-mode','forgot-mode'].includes(action)) {
+        if (actionPending) return;
+        const email=$('account-auth-form')?.elements?.email?.value ?? $('account-content').querySelector('.account-address')?.textContent;
+        mode=action.split('-')[0]; error(''); notice(''); render(true);
+        const input=$('account-auth-form')?.elements?.email;
+        if(input && email){input.value=email; input.focus();}
+      } else if (action === 'toggle-password') {
+        const input=b.form.elements.password, visible=input.type==='text';
+        input.type=visible?'password':'text';
+        b.textContent=visible?'Show':'Hide';
+        b.setAttribute('aria-label',b.textContent+' password');
+      } else if (action === 'check-confirmation') run(async () => {
+        // A click is not proof of confirmation. Check the server session again.
+        b.disabled=true;
+        try {
+          if (await load({continueToRequested:true,confirmingEmail:true})) return;
+          if(user)focusHeading();
+          else $('account-inbox-status').textContent='Open the email link in this browser first, or sign in below.';
+        } finally {b.disabled=false;}
+      });
       else if (action === 'backup') {try {download(storageDraft());} catch(e) {error(e.message);}}
       else if (action === 'cancel') {pending = null; render();}
       else if (action === 'retry-account') run(async () => {notice('Loading your saved plans…'); try {await load(); notice('');} catch {await recoverAccount();}});
@@ -334,14 +441,18 @@
           const recovery = mode === 'recovery' && authStatus.recovery;
           const endpoint = recovery ? '/passwordchange' : mode === 'forgot' ? '/forgot' : mode === 'signup' ? '/signup' : '/login';
           const result = await Account.auth(endpoint,{method:'POST',body:{...(data.has('email') ? {email:data.get('email')} : {}),...(data.has('password') ? {password:data.get('password')} : {}),...(!recovery ? {returnTo:returnPath} : {})}});
-          if(result.needsConfirmation&&returnPath==='/plan.html'){
-            // Confirmation may finish in another tab. Don't leave permission
-            // for a second upload behind in this one.
-            forgetSaveConsent();
+          if(result.needsConfirmation || mode==='forgot'){
+            form.reset();
+            showEmailStep(mode==='forgot',data.get('email'));
+            return;
           }
-          notice(result.message || (mode === 'forgot' ? 'If an account exists, check your email for the next step.' : 'Your account action is complete.'));
           if (recovery) {mode = 'login'; authStatus.recovery = false;}
-          if (mode !== 'forgot') {Account.invalidate(); try {if (await load({continueToRequested:!recovery && !result.needsConfirmation})) {form.reset(); return;}} catch {await recoverAccount();}}
+          Account.invalidate();
+          try {
+            if (await load({continueToRequested:!recovery})) {form.reset(); return;}
+            notice(recovery ? 'Password updated. Sign in with your new password.' : '');
+            focusHeading();
+          } catch {await recoverAccount();}
           form.reset();
         } else if (form.id === 'account-migration-form') {
           if (!data.has('consent')) throw new Error('Confirm that you want to move your previously saved plans.');
@@ -390,7 +501,7 @@
       if (await load({continueToRequested:!params.has('authError')})) return;
       const callbackError = {expired:'That sign-in link has expired. Request a new one and open it in this browser.',cancelled:'Sign-in was cancelled. You can try again when you’re ready.',unavailable:'Sign-in could not be completed. Please try again.'}[params.get('authError')];
       if (callbackError) error(callbackError);
-      if (params.get('auth') === 'confirmed') notice('Your email has been confirmed.');
+      if (params.get('auth') === 'confirmed' && !user) notice('Sign in to continue.');
       if (params.get('mode') === 'recovery' && !authStatus.recovery) {mode = 'forgot'; render(); notice('Request a new reset link and open it in this browser.');}
       if (params.has('authError') || params.has('auth') || params.has('mode')) history.replaceState(null,'',location.pathname + (returnPath !== '/account.html' ? '?returnTo=' + encodeURIComponent(returnPath) : ''));
     } catch {await recoverAccount();}

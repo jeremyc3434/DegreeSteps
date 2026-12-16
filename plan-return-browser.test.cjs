@@ -14,6 +14,7 @@ async function run(browser,width) {
   const context = await browser.newContext({viewport:{width,height:900},serviceWorkers:'block',reducedMotion:'reduce'});
   try {
     await mountOfflineSite(context,{origin});
+    await context.route(origin+'/api/auth/status',route=>route.fulfill({json:{configured:true,providers:['email','google']}}));
     await context.route(origin+'/api/portal/session',route=>route.fulfill({json:{user:null,authConfigured:true}}));
     const state = Journey.initialize(Sheet.selectPathway(Sheet.initialize(null,null,catalog),
       catalog.pathways.find(route=>route.modelId==='tesu-general-management')),null,catalog);

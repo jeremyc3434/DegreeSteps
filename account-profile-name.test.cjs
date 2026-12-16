@@ -16,7 +16,7 @@ function fixture(identity,search=''){
   },
   deviceDraft(){return null;},linkedPlan(){return null;},invalidate(){}
  };
- const context={window:{DegreeAccount:Account},document:{getElementById:id=>nodes.get(id),addEventListener:(event,fn)=>{events[event]=fn;}},location:{search,hash:'',origin:'https://degreesteps.test',pathname:'/account.html'},URLSearchParams,URL,console,FormData:class{constructor(form){this.values=form.values;}get(name){return this.values[name];}has(name){return Object.hasOwn(this.values,name);}},setTimeout,requestAnimationFrame:fn=>fn()};
+ const context={window:{DegreeAccount:Account,DegreeAccountReturn:require('./dist/account-return.js')},document:{getElementById:id=>nodes.get(id),addEventListener:(event,fn)=>{events[event]=fn;}},location:{search,hash:'',origin:'https://degreesteps.test',pathname:'/account.html'},URLSearchParams,URL,console,FormData:class{constructor(form){this.values=form.values;}get(name){return this.values[name];}has(name){return Object.hasOwn(this.values,name);}},setTimeout,requestAnimationFrame:fn=>fn()};
  vm.runInNewContext(source,context,{filename:'account.js'});
  const flush=async()=>{for(let i=0;i<8;i++)await new Promise(resolve=>setImmediate(resolve));};
  return{calls,state,flush,html:()=>nodes.get('account-content').innerHTML,async chooseName(alias){const form={id:'account-profile-form',values:{alias},querySelector:()=>({textContent:''})};events.submit({target:form,preventDefault(){},submitter:{disabled:false,textContent:'Save name',isConnected:true}});await flush();}};

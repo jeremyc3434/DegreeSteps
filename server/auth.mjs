@@ -4,7 +4,7 @@ const DegreePathAuth = (() => {
   const ACCESS = '__Host-degreepath_access', REFRESH = '__Host-degreepath_refresh';
   const FLOW = '__Host-degreepath_flow', RECOVERY = '__Host-degreepath_recovery';
   const PREFIX = '/api/auth/', MAX_BODY = 16384, UUID = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i;
-  const allowedReturn = new Set(['/account.html', '/portal.html', '/plan.html', '/request-plan.html', '/admin.html', '/coverage.html', '/growth.html', '/campuses.html', '/school.html', '/community.html', '/courses.html', '/programs.html', '/compare-plans.html', '/degree-audit.html', '/template-import.html', '/owner.html', '/help.html', '/learn.html', '/week.html', '/assignment.html', '/saved.html']);
+  const allowedReturn = new Set(['/account.html', '/portal.html', '/plan.html', '/request-plan.html', '/admin.html', '/coverage.html', '/growth.html', '/campuses.html', '/school.html', '/community.html', '/courses.html', '/credits-worth.html', '/programs.html', '/compare-plans.html', '/degree-audit.html', '/template-import.html', '/owner.html', '/help.html', '/learn.html', '/week.html', '/assignment.html', '/saved.html']);
   const checklistPath='/high-school/homeschool-dual-enrollment/application-checklist/';
   const savedGuidePaths=new Set(['/high-school/dual-enrollment/',checklistPath,'/high-school/homeschool-dual-enrollment/course-examples/']);
   class AuthError extends Error {constructor(status, message, extra = {}) {super(message); this.status = status; this.extra = extra;}}
@@ -65,11 +65,19 @@ const DegreePathAuth = (() => {
     if (typeof value !== 'string' || !value.startsWith('/') || value.startsWith('//') || /[\\\r\n]/.test(value)) return '/account.html';
     try {
       const url = new URL(value,'https://local.invalid');
+      if(value!==value.trim()||value.length>2048||/[\u0000-\u001f\u007f]/.test(value)||value.split(/[?#]/,1)[0]!==url.pathname)return '/account.html';
       if(savedGuidePaths.has(url.pathname)){
-        if(value!==value.trim()||value.length>2048||/[\u0000-\u001f\u007f]/.test(value)||value.split(/[?#]/,1)[0]!==url.pathname)return '/account.html';
         return savedGuideReturn(url) || '/account.html';
       }
-      if (!allowedReturn.has(url.pathname)) return '/account.html'; if (url.pathname === '/learn.html') {const query=new URLSearchParams();for(const key of ['courseId','projectId','course','project','recordId']){const value=url.searchParams.get(key);if(value&&/^[A-Za-z0-9_-]{1,120}$/.test(value))query.set(key,value);}for(const key of ['title','provider']){const value=url.searchParams.get(key);if(value&&value.length<=200&&!/[\\\u0000-\u001f\u007f]/.test(value))query.set(key,value);}return url.pathname+(query.size?'?'+query.toString():'');} if (url.pathname === '/school.html') {const query = new URLSearchParams(); const school = url.searchParams.get('school'), template = url.searchParams.get('template'); if (school && school.length <= 200) query.set('school',school); if (template && /^[A-Za-z0-9_-]{1,100}$/.test(template)) query.set('template',template); return url.pathname + (query.size ? '?' + query.toString() : '');} if (url.pathname === '/community.html') {const query=new URLSearchParams();for(const name of ['tab','source','post','template','context','school','level','format']){const value=url.searchParams.get(name);if(!value||value.length>200||/[\r\n\u0000]/.test(value))continue;if(name==='tab'&&!['feed','templates'].includes(value))continue;if(name==='source'&&!['all','students','starters'].includes(value))continue;if(['post','template'].includes(name)&&!/^[A-Za-z0-9_-]{1,120}$/.test(value))continue;if(name==='context'&&!/^(school|program|course|template|post):[A-Za-z0-9][A-Za-z0-9._:/-]{0,159}$/.test(value))continue;query.set(name,value);}return url.pathname+(query.size?'?'+query.toString():'');} return url.pathname;
+      if (!allowedReturn.has(url.pathname)) return '/account.html';
+      if (url.pathname === '/assignment.html') {
+        const ids = url.searchParams.getAll('id');
+        if (ids.length !== 1 || !UUID.test(ids[0])) return '/account.html';
+        const steps=url.searchParams.getAll('step');
+        const step=steps.length===1 && ['understand','outline','write','check','work','answers'].includes(steps[0]) ? '&step='+steps[0] : '';
+        return '/assignment.html?id=' + ids[0] + step;
+      }
+      if (url.pathname === '/learn.html') {const query=new URLSearchParams();for(const key of ['courseId','projectId','course','project','recordId']){const value=url.searchParams.get(key);if(value&&/^[A-Za-z0-9_-]{1,120}$/.test(value))query.set(key,value);}for(const key of ['title','provider']){const value=url.searchParams.get(key);if(value&&value.length<=200&&!/[\\\u0000-\u001f\u007f]/.test(value))query.set(key,value);}return url.pathname+(query.size?'?'+query.toString():'');} if (url.pathname === '/school.html') {const query = new URLSearchParams(); const school = url.searchParams.get('school'), template = url.searchParams.get('template'); if (school && school.length <= 200) query.set('school',school); if (template && /^[A-Za-z0-9_-]{1,100}$/.test(template)) query.set('template',template); return url.pathname + (query.size ? '?' + query.toString() : '');} if (url.pathname === '/community.html') {const query=new URLSearchParams();for(const name of ['tab','source','post','template','context','school','level','format']){const value=url.searchParams.get(name);if(!value||value.length>200||/[\r\n\u0000]/.test(value))continue;if(name==='tab'&&!['feed','templates'].includes(value))continue;if(name==='source'&&!['all','students','starters'].includes(value))continue;if(['post','template'].includes(name)&&!/^[A-Za-z0-9_-]{1,120}$/.test(value))continue;if(name==='context'&&!/^(school|program|course|template|post):[A-Za-z0-9][A-Za-z0-9._:/-]{0,159}$/.test(value))continue;query.set(name,value);}return url.pathname+(query.size?'?'+query.toString():'');} return url.pathname;
     } catch {return '/account.html';}
   }
   function cookies(request) {
@@ -266,8 +274,13 @@ const DegreePathAuth = (() => {
         const exchanged=await provider(env,config,'/token?grant_type=pkce',{method:'POST',body:{auth_code:code,code_verifier:flow.verifier}});
         if (!exchanged.ok) return redirect('/account.html?authError=expired',[cookie(FLOW,'',0)]);
         const session=await establish(env,config,exchanged.data), out=[...session.cookies,cookie(FLOW,'',0)];
-        const destination=new URL(flow.returnTo,url.origin);
-        if (flow.kind === 'recovery') {destination.pathname='/account.html'; destination.searchParams.set('mode','recovery'); out.push(cookie(RECOVERY,'1',600));}
+        const destination=new URL(flow.kind==='recovery'?'/account.html':flow.returnTo,url.origin);
+        if (flow.kind === 'recovery') {
+          // A reset email can open in a new tab, without the original tab's sessionStorage.
+          destination.searchParams.set('mode','recovery');
+          if(flow.returnTo!=='/account.html')destination.searchParams.set('returnTo',flow.returnTo);
+          out.push(cookie(RECOVERY,'1',600));
+        }
         else if (flow.kind === 'signup' && destination.pathname !== '/saved.html' && !savedGuidePaths.has(destination.pathname)) destination.searchParams.set('auth','confirmed');
         return redirect(destination.pathname+destination.search+destination.hash,out);
       }
@@ -299,7 +312,7 @@ const DegreePathAuth = (() => {
         return json({ok:true,needsConfirmation:true,message:'Check your email for a confirmation link. Open it in this browser to finish creating your account.'},201,[flow.cookie]);
       }
       if (path === '/api/auth/forgot') {
-        const value=await body(request,['email','returnTo']), flow=await newFlow('/account.html','recovery');
+        const value=await body(request,['email','returnTo']), flow=await newFlow(value.returnTo,'recovery');
         const result=await provider(env,config,'/recover?redirect_to='+encodeURIComponent(url.origin+'/auth/complete'),{method:'POST',body:{email:email(value.email),code_challenge:flow.challenge,code_challenge_method:'s256'}});
         if (result.status === 429) error(429,'Too many reset requests. Please wait and try again.');
         if ([401,403].includes(result.status) || result.status >= 500 || ['invalid_api_key','email_address_not_authorized','email_provider_disabled'].includes(providerCode(result.data))) error(503,'Password reset email is temporarily unavailable. Please try again later.');
