@@ -44,7 +44,8 @@
 .start-more-filters>.start-fit-controls{grid-template-columns:repeat(2,minmax(0,1fr));margin:4px 0 12px}
 .start-active-filters{display:flex;flex-wrap:wrap;gap:7px}
 .start-active-filters:empty{display:none}
-.start-active-filters button{display:inline-flex;align-items:center;gap:9px;min-height:40px;padding:7px 11px;border:1px solid #FFB27A;border-radius:8px;background:#f5f4f1;color:#B84F00;font:inherit;font-size:14px;cursor:pointer}
+.start-active-filters button{max-width:100%;min-width:0;display:inline-flex;align-items:center;gap:9px;min-height:40px;padding:7px 11px;border:1px solid #FFB27A;border-radius:8px;background:#f5f4f1;color:#B84F00;font:inherit;font-size:14px;cursor:pointer}
+.start-active-filters button span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .start-active-filters [data-clear-all]{background:transparent;border-color:transparent;text-decoration:underline;text-underline-offset:3px}
 .start-fit-badges{display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:0;list-style:none}
 .start-fit-badges li{padding:4px 8px;border:1px solid #dce4f1;border-radius:6px;background:#f9f8f5;color:#354c72;font-size:14px;line-height:1.4}
@@ -53,7 +54,7 @@
 @media(max-width:700px){.start-fit-controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.start-fit-controls .start-check{grid-column:1/-1}.start-more-filters>.start-fit-controls{grid-template-columns:minmax(0,1fr)}}
 .start-sort{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}
 .start-sort select{font:inherit;min-height:44px;border-radius:12px;border:1.5px solid #c9d3e0;padding:0 10px;background:#fff}
-.start-count{margin:0;font-size:14px;color:var(--tok-muted,#526174)}
+.start-count{margin:0;font-size:14px;color:var(--tok-muted,#526174);overflow-wrap:anywhere}
 .start-personal-tools{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;padding:12px 0;border-top:1px solid #dfe5ee;border-bottom:1px solid #dfe5ee;font-size:15px}
 .start-personal-tools .start-check{font-size:16px;font-weight:650;cursor:pointer}.start-personal-tools .start-check[hidden]{display:none}
 .start-personal-tools>a{display:inline-flex;align-items:center;min-height:44px;color:#B84F00;font-weight:600;text-underline-offset:3px}
@@ -103,7 +104,43 @@
 .start-quiz-options{display:flex;flex-direction:column;gap:10px}
 .start-answer-button{text-align:left;font:inherit;font-size:16px;font-weight:600;min-height:52px;padding:12px 16px;border-radius:14px;border:1.5px solid #dfe5ee;background:#fff;color:var(--tok-ink,#182230);cursor:pointer}
 .start-answer-button:hover{border-color:var(--tok-cobalt,#EB6600);background:#f8f7f4}
-@media (min-width:1050px){#start-step-degree{display:grid;grid-template-columns:260px minmax(0,1fr);grid-template-areas:"progress progress" "title title" "filters count" "filters results" "filters more" "help help";column-gap:36px;row-gap:22px}.start-progress{grid-area:progress}#start-degree-title{grid-area:title}.start-filter-cluster{grid-area:filters;align-self:start}.start-count{grid-area:count}.start-results{grid-area:results}.start-help{grid-area:help}#start-more{grid-area:more}.start-filters>.start-chips{flex-direction:column;align-items:stretch;gap:2px}.start-filters>.start-chips .start-chip{text-align:left}.start-filters .start-row{flex-direction:column;gap:18px}.start-filters .start-row-end{align-items:stretch}.start-sort{justify-content:space-between}.start-sort select{max-width:100%;min-width:0}.start-check{align-items:flex-start;line-height:1.5}.start-check input{flex:none;margin-top:2px}}
+/* Keep the search and current choices immediately above matching plans.
+   Only the filter controls belong in the desktop sidebar. */
+@media (min-width:1050px){
+  #start-step-degree{
+    display:grid;
+    grid-template-columns:250px minmax(0,1fr) auto;
+    grid-template-areas:
+      "title title progress" "paths paths paths" "quizmore quizmore quizmore"
+      "search search sort" "filters active active" "filters personal personal"
+      "filters count count" "filters results results" "filters more more"
+      "help help help" "note note note";
+    grid-template-rows:repeat(7,max-content) minmax(min-content,1fr) repeat(3,max-content);
+    column-gap:24px;row-gap:0;
+  }
+  #start-step-degree .start-progress{grid-area:progress}
+  #start-degree-title{grid-area:title;font-size:34px}
+  .start-paths{grid-area:paths;margin:14px 0}
+  .start-quiz-more{grid-area:quizmore;margin-bottom:12px}
+  .start-filter-cluster{display:contents}
+  .start-search-block{grid-area:search;margin-bottom:22px}
+  .start-sort-row{grid-area:sort;align-self:center;margin-bottom:22px}
+  .start-sort select{max-width:100%;min-width:0}
+  .start-filters-drawer{grid-area:filters;align-self:start}
+  .start-active-filters{grid-area:active;margin-bottom:12px;min-width:0}
+  .start-personal-tools{grid-area:personal;margin-bottom:12px}
+  .start-count{grid-area:count;margin-bottom:12px}
+  .start-results{grid-area:results}
+  #start-more{grid-area:more;margin-top:18px}
+  .start-help{grid-area:help;margin-top:24px}
+  .start-notes-fold{grid-area:note}
+  .start-filters .start-row{flex-direction:column;gap:16px}
+  .start-filters .start-fit-controls{grid-template-columns:minmax(0,1fr)}
+  .start-filters>.start-chips{flex-direction:column;align-items:stretch;gap:2px}
+  .start-filters>.start-chips .start-chip{text-align:left}
+  .start-check{align-items:flex-start;line-height:1.5}
+  .start-check input{flex:none;margin-top:2px}
+}
 @media (max-width:640px){.start-app{padding:20px 16px 48px}.start-step{gap:16px}.start-filters{gap:12px}.start-chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:5px;scrollbar-width:thin;-webkit-overflow-scrolling:touch;mask-image:linear-gradient(to right,#000 calc(100% - 18px),transparent)}.start-chips legend{float:left;width:100%}.start-chip{flex:none;white-space:nowrap;background:#fff;border-color:#dfe5ee}.start-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.start-row-end{display:flex;flex-direction:column;align-items:stretch;gap:4px}.start-sort{justify-content:space-between}.start-card{padding:20px}.start-card-actions .start-primary{flex-grow:1}.start-stats{gap:14px}.start-stats strong{font-size:20px}}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 /* A plan that still needs school confirmation can be requested, not built. */
@@ -114,19 +151,18 @@
 a.start-secondary{text-decoration:none;color:var(--tok-ink,#182230)}
 a.start-secondary:hover{border-color:var(--tok-acc-btn-hover,#A83F00);color:var(--tok-acc-text,#B84F00)}
 /* Three starting paths: find a degree, use my courses, help me choose. */
-.start-paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.start-path{display:flex;align-items:flex-start;gap:12px;min-height:44px;padding:16px;border:1.5px solid #dfe5ee;border-radius:14px;background:#fff;color:var(--tok-ink,#182230);text-decoration:none;transition:border-color var(--tok-duration-fast,120ms)}
+.start-paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;border-radius:14px;padding:4px;background:#eeece6}
+.start-path{display:flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:8px;border:1px solid transparent;border-radius:10px;background:transparent;color:var(--tok-ink,#182230);text-decoration:none;transition:border-color var(--tok-duration-fast,120ms)}
 .start-path:hover{border-color:var(--tok-cobalt,#EB6600);color:var(--tok-ink,#182230)}
 .start-path:focus-visible{outline:3px solid var(--tok-cobalt,#EB6600);outline-offset:2px}
 .start-path svg{flex:none;margin-top:1px;color:var(--tok-acc-text,#B84F00)}
 .start-path span{display:flex;flex-direction:column;gap:2px;min-width:0}
 .start-path strong{font-size:16px;font-weight:700;line-height:1.3}
-.start-path small{font-size:14px;line-height:1.4;color:var(--tok-muted,#4e5e74)}
-.start-path[aria-current="true"],.start-path.start-path-on{border-color:var(--tok-cobalt,#EB6600);background:var(--tok-cobalt-soft,#FFF0E3)}
+.start-path small,#start-search-block .start-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.start-path[aria-current="true"],.start-path.start-path-on{border-color:#ded9cf;background:#fff;box-shadow:0 1px 3px rgb(24 34 48 / .08)}
 .start-personal-tools[hidden]{display:none}
 .start-answer[hidden]{display:none}
 #start-credits-courses{margin-bottom:4px}
-@media (min-width:1050px){#start-step-degree{grid-template-areas:"progress progress" "title title" "paths paths" "quizmore quizmore" "filters count" "filters results" "filters more" "help help"}.start-paths{grid-area:paths}}
 @media (max-width:640px){.start-paths{grid-template-columns:1fr;gap:8px}.start-path{padding:12px 14px;align-items:center}.start-path small{font-size:14px}}
 
 /* Text for screen readers only (the full cost range beside the short one). */
@@ -139,7 +175,6 @@ a.start-secondary:hover{border-color:var(--tok-acc-btn-hover,#A83F00);color:var(
 .start-quiz-more p{margin:0;max-width:60ch;color:var(--tok-ink,#1d2939)}
 .start-quiz-more-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
 .start-quiz-more-actions a:not(.start-primary){display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--tok-acc-text,#B84F00)}
-@media (min-width:1050px){.start-quiz-more{grid-area:quizmore}}
 /* Help me choose with a licensed-career answer: researched plans for that career only, or an honest research request. */
 .start-filters[hidden],.start-active-filters[hidden],.start-count[hidden]{display:none}
 .start-licensed{background:#fff;border:1px solid #c9d3e0;border-left:4px solid var(--tok-cobalt,#EB6600);border-radius:14px;padding:18px 20px}
@@ -148,8 +183,8 @@ a.start-secondary:hover{border-color:var(--tok-acc-btn-hover,#A83F00);color:var(
 .start-licensed .start-card-actions{margin-top:6px}
 .start-results>.start-licensed:not(.start-licensed-empty){margin-bottom:4px}
 
-.start-filter-cluster{display:flex;flex-direction:column;gap:12px;min-width:0}
-.start-filters-drawer{margin:0;border:0;padding:0}
+@media (max-width:1049px){.start-filter-cluster{display:flex;flex-direction:column;gap:12px;min-width:0}}
+.start-filters-drawer{min-width:0;margin:0;border:0;padding:0}
 .start-filters-drawer>summary{display:none;width:fit-content;min-height:44px;padding:10px 0;color:var(--tok-acc-text,#B84F00);font-size:.95rem;font-weight:600;cursor:pointer}
 .start-filters-drawer>summary::-webkit-details-marker{display:none}
 @media (max-width:1049px){
@@ -184,11 +219,11 @@ a.start-secondary:hover{border-color:var(--tok-acc-btn-hover,#A83F00);color:var(
 body.ds-discovery-page .start-search input:focus-visible,.start-search input:focus{outline:none}
 body.ds-discovery-page .start-search:focus-within{outline:3px solid var(--discovery-blue,#EB6600);outline-offset:3px;box-shadow:none}
 .start-empty-search{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
-.start-sort-row{display:flex;flex-direction:column}
+.start-sort-row{display:flex;flex-direction:column;min-width:0}
 body .start-search input#start-q{border:0;border-radius:0;box-shadow:none;background:transparent;padding:0;min-height:48px;font-size:16px}
 body .start-search input#start-q:focus-visible{outline:none}
 button.start-text-link{background:none;border:0;padding:0 4px;font:inherit;font-weight:600;color:var(--tok-acc-text,#B84F00);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-@media (max-width:640px){.start-searching .start-paths{display:none}}
+@media (max-width:640px){.start-searching .start-paths{display:none}.start-sort-row .start-sort>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
 
 /* ===== Rise stage 3: results page ===== */
 /* Phone chip groups: the legend sits on its own line above a row that scrolls sideways on its own, so scrolling to a
@@ -211,7 +246,7 @@ button.start-text-link{background:none;border:0;padding:0 4px;font:inherit;font-
   #start-step-degree h1{font-size:28px}
   .start-paths{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
   .start-path{flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;gap:6px;padding:10px 6px}
-  .start-path small{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .start-path small{position:absolute;width:1px;height:1px}
   .start-path strong{font-size:14px;line-height:1.25}
   #start-search-block{gap:6px}
   .start-sort-row .start-sort{flex-direction:row;align-items:center;justify-content:space-between}
@@ -221,10 +256,11 @@ button.start-text-link{background:none;border:0;padding:0 4px;font:inherit;font-
 .start-results{grid-template-columns:minmax(0,1fr);gap:16px}
 .start-card{padding:0;gap:0;border-color:#e6e2da;border-radius:16px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr)}
 .start-card.has-score{grid-template-columns:176px minmax(0,1fr)}
-.start-card-main{display:flex;flex-direction:column;gap:14px;padding:22px 24px;min-width:0}
+.start-card-main{display:flex;flex-direction:column;gap:12px;padding:20px 22px 10px;min-width:0}
+.start-card-main .program-requirements{margin-top:0}
 .start-score{display:flex;flex-direction:column;gap:6px;padding:22px 18px;background:#f3f1ec;border-right:1px solid #e6e2da;min-width:0}
 .start-score p{margin:0}
-.start-score-label,.start-stat>span{font:600 11.5px/1.4 "Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--tok-muted,#526174)}
+.start-score-label,.start-stat>span{font:600 14px/1.4 var(--tok-font,system-ui);letter-spacing:normal;text-transform:none;color:var(--tok-muted,#526174)}
 .start-score-label sup a{font-size:10px;color:inherit;text-decoration:none;padding:0 2px}
 .start-score-value{display:flex;align-items:baseline;gap:1px;color:var(--tok-ink,#0b1220);letter-spacing:-.04em;line-height:1}
 .start-score-value strong{font-size:44px;font-weight:700;font-variant-numeric:tabular-nums}
@@ -236,13 +272,14 @@ button.start-text-link{background:none;border:0;padding:0 4px;font:inherit;font-
 .start-card h2{font-size:22px;letter-spacing:-.03em;color:var(--tok-ink,#0b1220)}
 .start-badge{font-weight:600;color:#7a4a12;padding:2px 9px;border:1px solid #e8cf9f;border-radius:999px;background:#fffaf0}
 .start-stats{gap:18px;padding-top:12px;border-top:1px solid #ece9e2}
-.start-stat strong{font-family:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:600;font-size:22px}
+.start-stat strong{overflow-wrap:anywhere;font-family:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:600;font-size:22px}
 .start-stat small{font-size:13.5px}
 .start-stat-accent strong{color:var(--tok-ink,#0b1220)}
 .start-card-actions{padding-top:0}
-.start-card-cta{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:600;color:var(--tok-acc-text,#b84f00);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
+.start-card-actions .start-text-link{font-size:15px;color:var(--tok-muted,#526174);text-underline-offset:3px}
+.start-card-cta{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:9px;background:var(--tok-acc-btn,#C84A00);font-weight:600;color:#fff;text-decoration:none}
 .start-card-cta::after{content:"→";text-decoration:none}
-.start-card-cta:hover{color:#8f3d00}
+.start-card-cta:hover{color:#fff;background:var(--tok-acc-btn-hover,#A83F00)}
 .start-card-more{border-top:1px solid #ece9e2;padding-top:4px;margin-top:2px}
 .start-card-more>summary{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;font-size:15px;font-weight:600;color:var(--tok-ink,#0b1220);list-style:none}
 .start-card-more>summary::-webkit-details-marker{display:none}
@@ -269,6 +306,11 @@ button.start-text-link{background:none;border:0;padding:0 4px;font:inherit;font-
   .start-card-more dl>div{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:1049px){.start-notes-fold{order:10}}
+@media (min-width:1050px) and (max-width:1200px){
+  .start-card.has-score{grid-template-columns:128px minmax(0,1fr)}
+  .start-score{padding:16px 12px}
+  .start-card .start-stats{grid-template-columns:minmax(0,1fr)}
+}
 /* Phone: the three ways to start become one short row, and Filters shares a line with Sort. */
 @media (max-width:640px){
   .start-path svg{display:none}
@@ -300,17 +342,13 @@ button.start-text-link{background:none;border:0;padding:0 4px;font:inherit;font-
 .start-request-note>summary{cursor:pointer}
 .start-request-note>p{margin:4px 0 0}
 @media (min-width:641px){.start-request-note>summary{list-style:none;cursor:default;pointer-events:none}.start-request-note>summary::-webkit-details-marker{display:none}}
-@media (max-width:640px){.start-sort-row .start-sort select{font-size:15px;max-width:212px;padding:0 6px}}
+@media (max-width:640px){.start-sort-row .start-sort select{font-size:15px;max-width:min(208px,60vw);padding:0 6px}}
 
 /* Compact the phone header a little more so the first card's main action clears the bottom nav. */
 @media (max-width:640px){
   .start-path{min-height:44px;padding:6px}
   #start-step-degree.start-step{gap:10px}
   .start-filter-cluster{row-gap:8px}
-}
-@media (min-width:1050px){
-  #start-step-degree{grid-template-areas:"progress progress" "title title" "paths paths" "quizmore quizmore" "filters count" "filters results" "filters more" "help help" "note note"}
-  .start-notes-fold{grid-area:note}
 }
 .start-card .start-request-note>summary{min-height:0;padding:0;margin:0;font-size:14px}
 @media (max-width:640px){.start-card .start-request-note>summary{min-height:32px;display:flex;align-items:center;gap:8px}.start-card .start-request-note>summary::before{content:"";width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);margin:0 2px}.start-card .start-request-note[open]>summary::before{transform:rotate(45deg)}.start-card .start-request-note>summary::-webkit-details-marker{display:none}.start-card .start-request-note>summary{list-style:none}}
@@ -321,14 +359,13 @@ body.start-page .start-secondary{font-weight:600}
 /* Phone: the first card's action sits above the bottom nav on a 390×844 screen. The search keeps its label for screen
    readers; the placeholder says the same thing on screen. */
 @media (max-width:640px){
-  #start-search-block .start-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   #start-step-degree h1{font-size:26px}
-  .start-count{font-size:13.5px;line-height:1.4}
-  .start-card-main{gap:10px;padding:14px 16px 6px}
+  .start-count{font-size:14px;line-height:1.4}
+  .start-card-main{gap:8px;padding:12px 16px 6px}
   .start-score{padding:12px 16px}
   .start-stats{padding-top:10px;gap:8px 14px}
   .start-stat{gap:2px}
-  .start-stat small{font-size:13px;line-height:1.35}
+  .start-stat small{font-size:14px;line-height:1.35}
   .start-card .start-card-head{gap:2px}
   .start-card h2{font-size:20px}
   .start-fit-badges{margin:0}

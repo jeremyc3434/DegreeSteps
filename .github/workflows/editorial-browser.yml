@@ -135,7 +135,7 @@ jobs:
         run: npm install --prefix "$RUNNER_TEMP/degreesteps-browser" --ignore-scripts --no-audit --no-fund playwright@1.62.1
       - if: steps.scope.outputs.relevant == 'true'
         run: npm ci --ignore-scripts
-      - name: Test calculators, private saves, and owner reporting with synthetic data
+      - name: Test student entry, degree search, calculator, private saves and owner reporting
         if: steps.scope.outputs.relevant == 'true'
         env:
           NODE_PATH: ${{ runner.temp }}/degreesteps-browser/node_modules
@@ -145,7 +145,7 @@ jobs:
           test -n "$CHROMIUM_PATH"
           mkdir -p "$DS_ASSESSMENT_CAPTURES"
           failed=0
-          for suite in estimate-email estimate-account savings-assessment growth-journey account plan-return owner-console; do
+          for suite in homepage start-search estimate-email estimate-account savings-assessment growth-journey account plan-return owner-console; do
             node "$suite-browser.test.cjs" || failed=1
           done
           exit "$failed"

@@ -2,7 +2,7 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const Return=require('./dist/account-return.js');
 const accountSource=fs.readFileSync('dist/account.js','utf8'),shellSource=fs.readFileSync('dist/app-shell.js','utf8');
-function accountFixture({draft=null,search='',signedIn=true,recovery=false,configured=true,items=[]}={}){
+function accountFixture({draft=null,search='',signedIn=true,recovery=false,configured=true,items=[],link=null}={}){
  const calls=[],redirects=[],growth=[],nodes=new Map(),events={},store=new Map(),openFocus=[];
  const confirm={scrollIntoView:()=>openFocus.push('scroll'),focus:()=>openFocus.push('focus')};
  if(draft)store.set('degreepath-guide-v3',JSON.stringify(draft));
@@ -10,7 +10,7 @@ function accountFixture({draft=null,search='',signedIn=true,recovery=false,confi
  const account={
   DRAFT_KEY:'degreepath-guide-v3',
   deviceDraft:()=>store.has('degreepath-guide-v3')?JSON.parse(store.get('degreepath-guide-v3')):null,
-  linkedPlan:()=>null,
+  linkedPlan:()=>link,
   async auth(path){calls.push({kind:'auth',path});return{configured,providers:['email','google'],recovery};},
   async session(){return{user:signedIn?{id:'synthetic-student',alias:'Student',displayName:'Alex'}:null};},
   async api(path,options={}){calls.push({kind:'api',path,...options});return{items,available:false};},
@@ -34,34 +34,53 @@ function accountFixture({draft=null,search='',signedIn=true,recovery=false,confi
   await flush();
  },async openSaved(id){events.click({target:{closest:()=>({dataset:{openPlan:id}})}});await flush();},html:()=>nodes.get('account-content').innerHTML,async click(action){const button={dataset:{action}};events.click({target:{closest:()=>button}});await flush();}};
 }
-test('a new signed-in student sees a clear personalization start before saved-plan controls',async()=>{
- const f=accountFixture();await f.flush();
- assert.match(f.html(),/<h1>Hello, Alex\.<\/h1>/);
- assert.match(f.html(),/data-account-next-step href="portal.html\?view=setup">Personalize my recommendations/);
- assert(f.html().indexOf('data-account-next-step')<f.html().indexOf('<h2>My saved plans'));
- assert.match(f.html(),/href="portal.html\?view=preferences">My preferences/);
- assert.deepEqual(f.redirects,[]);assert.equal(f.calls.filter(call=>call.method).length,0);assert.equal(f.store.size,0);
-});
-test('both existing intake and new profile completion keep a direct continuation without changing private work',async()=>{
- for(const journey of [{intakeCompleted:true},{profileCompleted:true,profileVersion:1}]){
-  const draft={version:3,profile:{school:'Selected university',degree:'Selected degree'},learning:[{id:'original',title:'Original private course'}],journey,sheet:{notes:{private:'Keep this note'}}};
+test('new students can search, upload, or take the quiz without an extra setup page or empty save forms',async()=>{
+ for(const draft of [null,{version:3,profile:{},learning:[],journey:{step:'start'}},{version:3,profile:{degree:'Example'},selectedPathwayId:'example',sheet:{isExample:true},learning:[]}]){
   const f=accountFixture({draft});await f.flush();
-  assert.match(f.html(),/data-account-next-step href="portal.html">Continue my plan/);
-  assert.match(f.html(),/href="portal.html\?view=preferences">My preferences/);
+  assert.match(f.html(),/<h1>Hello, Alex[.]<[/]h1>/);
+  assert.match(f.html(),/action="start.html" method="get"/);
+  assert.match(f.html(),/name="q" type="search"/);
+  assert.match(f.html(),/data-account-next-step>Show my options/);
+  assert.match(f.html(),/href="import-courses.html[?]from=degrees"/);
+  assert.match(f.html(),/href="start.html[?]step=quiz"/);
+  assert.doesNotMatch(f.html(),/account-save-form|My saved plans|view=setup/);
+  assert.match(f.html(),/href="portal.html[?]view=preferences">My preferences/);
+  assert.deepEqual(f.redirects,[]);assert.equal(f.calls.filter(call=>call.method).length,0);
+  assert.equal(f.store.size,draft?1:0);
+ }
+});
+test('a selected worksheet takes precedence over intake, prior courses, and saved account copies',async()=>{
+ for(const profileCompleted of [true,false]){
+  const draft={version:3,selectedPathwayId:'liberty-criminal-justice-online',profile:{school:'Liberty University',degree:'Criminal Justice'},learning:[{id:'original'}],journey:{completed:true,profileCompleted},sheet:{notes:{private:'Keep this note'}}};
+  const f=accountFixture({draft,items:[{id:'old',title:'Other degree',updatedAt:2}]});await f.flush();
+  assert.match(f.html(),/data-account-next-step href="plan.html">Continue my plan/);
+  assert.match(f.html(),/Criminal Justice/);assert.match(f.html(),/My saved plans/);
+  assert.doesNotMatch(f.html(),/Keep this note|value="update"|view=setup/);
+  assert.equal(f.html().match(/data-account-next-step/g).length,1);
   assert.deepEqual(JSON.parse(f.store.get('degreepath-guide-v3')),draft);
   assert.equal(f.calls.filter(call=>call.method).length,0);assert.deepEqual(f.redirects,[]);
  }
 });
-test('an unfinished draft is preserved while the account offers personalization',async()=>{
- const draft={version:3,profile:{school:'Selected university',degree:'Selected degree'},learning:[{id:'original'}],journey:{profileCompleted:false,intakeCompleted:false}};
- const f=accountFixture({draft});await f.flush();assert.match(f.html(),/>Personalize my recommendations<\/a>/);assert.deepEqual(JSON.parse(f.store.get('degreepath-guide-v3')),draft);
+test('course collections go straight to matches and unfinished recommendations resume in the portal',async()=>{
+ for(const journey of [{intakeCompleted:true},{profileCompleted:true,profileVersion:1},{}]){
+  const draft={version:3,profile:{},learning:[],journey};
+  const courses={...draft,learning:[{id:'original',title:'Private completed course'}]};
+  const f=accountFixture({draft:courses});await f.flush();
+  assert.match(f.html(),/data-account-next-step href="start.html[?]sort=fit&amp;fit=1">See matching degrees/);
+  assert.doesNotMatch(f.html(),/Private completed course/);
+  assert.deepEqual(JSON.parse(f.store.get('degreepath-guide-v3')),courses);
+  if(journey.profileCompleted||journey.intakeCompleted){
+   const g=accountFixture({draft});await g.flush();
+   assert.match(g.html(),/data-account-next-step href="portal.html">Continue planning/);
+  }
+ }
 });
 test('returning on another device leads with the latest saved plan without silently opening or uploading it',async()=>{
  const f=accountFixture({items:[{id:'older-plan',title:'Old goal',updatedAt:1},{id:'latest-plan',title:'My business degree',updatedAt:2}]});await f.flush();
- assert.match(f.html(),/data-account-next-step data-open-plan="latest-plan">Continue My business degree/);
+ assert.match(f.html(),/data-account-next-step data-open-plan="latest-plan">Open saved plan/);
  assert.doesNotMatch(f.html(),/data-account-next-step href="portal.html\?view=setup"/);
  assert.equal(f.calls.filter(call=>call.method).length,0);assert.deepEqual(f.redirects,[]);assert.equal(f.store.size,0);
- assert.match(f.html(),/My saved plans/);
+ assert.match(f.html(),/<h2>My business degree<[/]h2>/);assert.match(f.html(),/My saved plans/);
  await f.openSaved('latest-plan');assert.match(f.html(),/data-confirm-open="latest-plan"/);assert.deepEqual(f.openFocus,['scroll','focus']);assert.equal(f.store.size,0);assert.equal(f.calls.filter(call=>call.method).length,0);
 });
 test('a requested community task resumes before unrelated account onboarding or saved-plan requests',async()=>{
@@ -102,7 +121,9 @@ test('the preferences route is identified without marking My plan as the current
 
 test('manual account saves record a confirmed receipt before refreshing the dashboard',async()=>{
  for(const update of [false,true]){
-  const f=accountFixture();await f.flush();
+  const draft={version:3,profile:{school:'S',degree:'D'},learning:[]};
+  const link={ownerId:'synthetic-student',planId:'saved-id',revision:1};
+  const f=accountFixture({draft,link,items:[{id:'saved-id',title:'Saved',school:'S',degree:'D',revision:1}]});await f.flush();
   const request={event:'save_requested',context:'workspace'}, success={event:'account_plan_saved',context:'workspace'};
   const calls=[];
   f.account.uploadDraft=async options=>{
@@ -112,18 +133,31 @@ test('manual account saves record a confirmed receipt before refreshing the dash
   let beforeRefresh;
   f.account.api=async path=>{if(path==='/plans'){beforeRefresh=f.growth.slice();throw Error('private refresh error');}return{};};
   await f.save({update});
-  assert.deepEqual(calls,[{title:'Private title',consent:true,update}]);
+  assert.deepEqual(calls,[{title:'Private title',consent:true,update,expectedOwnerId:'synthetic-student',expectedDraft:JSON.stringify(draft),...(update?{expectedLink:link}:{})}]);
   assert.deepEqual(beforeRefresh,[request,success]);
   assert.deepEqual(f.growth,[request,success]);
  }
 });
 test('unchecked manual saves and nonreceipt account errors never count as confirmed saves',async()=>{
- const unchecked=accountFixture();await unchecked.flush();await unchecked.save({consent:false});
+ const draft={version:3,profile:{school:'S',degree:'D'},learning:[]};
+ const unchecked=accountFixture({draft});await unchecked.flush();await unchecked.save({consent:false});
  assert.deepEqual(unchecked.growth,[]);
  for(const result of [null,{item:{id:'title only'}},{item:{id:'private',revision:'2'}},Error('Private write error')]){
-  const f=accountFixture();await f.flush();
+  const f=accountFixture({draft});await f.flush();
   f.account.uploadDraft=async()=>{if(result instanceof Error)throw result;return result;};
   await f.save();
   assert.deepEqual(f.growth,[{event:'save_requested',context:'workspace'},{event:'save_failed',context:'workspace'}]);
  }
+});
+
+test('an already newer account copy opens a conflict review before any update is offered',async()=>{
+ const draft={version:3,profile:{degree:'Business',school:'Example'},learning:[]};
+ const link={ownerId:'synthetic-student',planId:'p',revision:1};
+ const f=accountFixture({draft,link,items:[{id:'p',revision:2,title:'Other version',...draft.profile}]});
+ await f.flush();
+ assert.match(f.html(),/account-save-tools" open/);
+ assert.match(f.html(),/A newer account version exists/);
+ assert.match(f.html(),/Save as a separate plan/);
+ assert.doesNotMatch(f.html(),/value="update"|Saved to your account/);
+ assert.equal(f.calls.filter(c=>c.method).length,0);
 });

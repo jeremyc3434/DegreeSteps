@@ -168,3 +168,13 @@ test('a late hash acknowledgement cannot replace the receipt of a newer save',as
   const newer=copy(original);newer.learning.push({id:'later-course',title:'Later course'});f.store.set(DRAFT,JSON.stringify(newer));await f.api.uploadDraft({title:'second-plan',consent:true});
   release();const result=await older;assert.equal(result.linkSaved,false);assert.equal(JSON.parse(f.store.get(LINK)).planId,'second-plan');assert.equal((await f.api.saveState({id:'account-a'})).kind,'saved');
 });
+
+test('a plan switch or revision change after rendering the save controls blocks the update before any write',async()=>{
+  const expectedLink={ownerId:'account-a',planId:'first',revision:3};
+  for (const current of [{...expectedLink,planId:'second'},{...expectedLink,revision:4}]) {
+    const f=fixture(()=>ok({user:{id:'account-a'}}),{[DRAFT]:original,[LINK]:current});
+    await assert.rejects(f.api.uploadDraft({title:'My plan',consent:true,update:true,expectedLink,expectedOwnerId:'account-a',expectedDraft:JSON.stringify(original)}),e=>e.code==='draft_changed');
+    assert.deepEqual(f.calls.map(c=>c.path),['/api/portal/session']);
+    assert.deepEqual(JSON.parse(f.store.get(LINK)),current);
+  }
+});

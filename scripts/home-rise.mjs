@@ -75,23 +75,22 @@ export const illustrations={
     +'<path d="M210 26 L216 21 M214 34 L222 33 M202 20 L203 13"/></g>')
 };
 
-export function renderSchoolCards(cards,{featured=cards.filter(c=>c.plans).length||3}={}){
+export function renderSchoolCards(cards,{featured=3}={}){
   if(!cards?.length)return '';
   const card=(c,more=false)=>{
     const meta=[c.accreditation?esc(c.accreditation)+' accredited':'',c.format?esc(c.format):''].filter(Boolean).join(' · ');
     const p=c.plans;
-    const score=more&&!p?'':p?'<div class="rise-school-score"><span class="rise-school-score-label">Head start<sup><a href="#rise-head-start-note">1</a></sup></span><strong class="rise-school-score-value">'+p.best.percent+'<small>%</small></strong><span class="rise-school-score-of"><b>'+p.best.outside+' of '+p.best.total+'</b> '+esc(p.best.unit)+' via lower-cost courses · best plan: <a href="/degree-plans/'+esc(p.best.slug)+'/">'+esc(p.best.title)+'</a></span>'+creditMarks(p.best.outside,p.best.total)+'</div>'
-      :'<div class="rise-school-score rise-school-score-none"><span class="rise-school-score-label">Head start<sup><a href="#rise-head-start-note">1</a></sup></span><strong class="rise-school-score-pending">No reviewed plan yet</strong><span class="rise-school-score-of">Shown when a reviewed bachelor’s plan is published</span></div>';
-    const planLine=more||!p?'':'<p class="rise-school-plan"><span>'+p.count+' reviewed bachelor’s '+(p.count===1?'plan':'plans')+(p.count>1&&p.minPercent!==p.maxPercent?' · Head start '+p.minPercent+'–'+p.maxPercent+'% across them':'')+'</span></p>';
+    const score=p?'<div class="rise-school-score"><span class="rise-school-score-label">Outside courses</span><strong class="rise-school-score-value">'+p.best.percent+'<small>%</small></strong><span class="rise-school-score-of"><b>'+p.best.outside+' of '+p.best.total+'</b> '+esc(p.best.unit)+' in <a href="/degree-plans/'+esc(p.best.slug)+'/">'+esc(p.best.title)+'</a></span>'+creditMarks(p.best.outside,p.best.total)+'</div>':'';
+    const planLine=p&&p.count>1?'<p class="rise-school-plan">'+p.count+' reviewed bachelor’s plans'+(p.minPercent!==p.maxPercent?' · '+p.minPercent+'–'+p.maxPercent+'% outside':'')+'</p>':'';
     const sch=c.scholarships?'<p class="rise-school-sch"><a href="'+esc(c.scholarships.href)+'">Scholarships and discounts</a></p>':'';
     return '<li class="rise-school-card'+(more?' rise-school-card-compact':'')+'"><div class="rise-school-head">'+schoolMarkHTML(c.school,'ds-school-mark rise-school-mark')+'<div><h3><a href="'+esc(c.href)+'">'+esc(c.school)+'</a></h3>'+(meta?'<p>'+meta+'</p>':'')+'</div></div>'+score+planLine+sch+'</li>';
   };
   return `
 <section class="rise-schools" aria-labelledby="rise-schools-title"><div class="site-container">
-  <header class="rise-section-head"><div><p class="rise-eyebrow">Schools</p><h2 id="rise-schools-title">Schools, with their head start</h2><p class="rise-section-lede">Each card opens that school’s page: transfer limits, tuition, scholarships and sources.</p></div><a class="rise-text-link" href="/schools/">All school pages</a></header>
-  <ul class="rise-school-grid">${cards.slice(0,featured).map(card).join('')}</ul>
-  ${cards.length>featured?`<details class="rise-more-schools"><summary>Show ${cards.length-featured} more school pages</summary><ul class="rise-school-grid">${cards.slice(featured).map(c=>card(c,true)).join('')}</ul></details>`:''}
-  <p class="rise-footnote" id="rise-head-start-note"><sup>1</sup> Head start is a DegreeSteps measure, not a school rating: the share of a degree that our best reviewed bachelor’s plan proposes through lower-cost outside courses, before any credits you already have. It differs by degree. Your school decides which credits it accepts.</p>
+  <header class="rise-section-head"><div><h2 id="rise-schools-title">How much could you take elsewhere?</h2><p class="rise-section-lede">Each school’s example shows the largest share of outside courses in its reviewed bachelor’s plans. Your school decides what transfers.</p></div><a class="rise-text-link" href="/schools/">Explore all schools</a></header>
+  <ul class="rise-school-grid">${cards.slice(0,featured).map(c=>card(c)).join('')}</ul>
+  ${cards.length>featured?`<details class="rise-more-schools"><summary>Show ${cards.length-featured} more schools</summary><ul class="rise-school-grid">${cards.slice(featured).map(c=>card(c,true)).join('')}</ul></details>`:''}
+  ${renderTrustLines()}
 </div></section>`;
 }
 
@@ -100,8 +99,11 @@ export function renderScholarshipsTeaser(cards){
   if(!rows.length)return '';
   const row=c=>'<li><a class="rise-sch-row" href="'+esc(c.scholarships.href)+'"><span class="rise-sch-school">'+schoolMarkHTML(c.school,'ds-school-mark rise-sch-mark')+'<span>'+esc(c.school)+'</span></span><span class="rise-sch-items">'+c.scholarships.items.slice(0,2).map(it=>'<span><b>'+esc(it.name)+'</b> · '+esc(it.amount)+'</span>').join('')+(c.scholarships.items.length>2?'<span class="rise-sch-more">+'+(c.scholarships.items.length-2)+' more on the school page</span>':'')+'</span><span class="rise-sch-go" aria-hidden="true">→</span></a></li>';
   return `
-<section class="rise-scholarships" aria-labelledby="rise-sch-title"><div class="site-container rise-sch-layout">
-  <div class="rise-sch-copy"><p class="rise-eyebrow">Scholarships</p><h2 id="rise-sch-title">Scholarships and discounts, school by school</h2><p>Published awards, amounts and who qualifies, with the school’s own sources. Eligibility rules vary, so check each school’s page.</p></div>
-  <ul class="rise-sch-list">${rows.map(row).join('')}</ul>
+<section class="rise-scholarships" aria-labelledby="rise-sch-title"><div class="site-container">
+  <details class="rise-sch-details">
+    <summary id="rise-sch-title">Scholarships and discounts at ${rows.length} ${rows.length===1?'school':'schools'}</summary>
+    <p>Choose a school to see its eligibility rules and sources.</p>
+    <ul class="rise-sch-list">${rows.map(row).join('')}</ul>
+  </details>
 </div></section>`;
 }

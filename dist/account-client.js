@@ -65,7 +65,7 @@
   function savedEvent() {
     try {if(root.CustomEvent&&root.dispatchEvent)root.dispatchEvent(new root.CustomEvent('degreepath:plan-saved'));} catch {}
   }
-  async function uploadDraft({title, consent, update = false, expectedOwnerId, expectedDraft} = {}) {
+  async function uploadDraft({title, consent, update = false, expectedOwnerId, expectedDraft, expectedLink} = {}) {
     if (consent !== true) throw new Error('Confirm that you want to save this private device draft to your account.');
     const current = await session(true), user = current.user;
     if (!user) {const cause = new Error('Sign in before saving a plan to your account.'); cause.status = 401; cause.code = 'sign_in_required'; throw cause;}
@@ -77,6 +77,9 @@
       const cause = new Error('Your device plan changed. Review the updated plan before saving it.'); cause.code = 'draft_changed'; throw cause;
     }
     const link = update ? linkedPlan(user) : null;
+    if (update && expectedLink && (link?.planId !== expectedLink.planId || link?.revision !== expectedLink.revision)) {
+      const cause = new Error('Your linked plan changed. Review the saved copy before updating it.'); cause.code = 'draft_changed'; throw cause;
+    }
     if (update && !link) throw new Error('Open a saved plan from this account before updating it.');
     const receiptId=++receiptSequence;
     const result = await api(link ? '/plans/' + encodeURIComponent(link.planId) : '/plans', {method:link ? 'PUT' : 'POST', body:{title,state,...(link ? {revision:link.revision} : {consent:true})}});

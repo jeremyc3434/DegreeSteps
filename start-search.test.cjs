@@ -16,7 +16,7 @@ function environment(search=''){
 }
 function start(search=''){
  const env=environment(search),source=fs.readFileSync('dist/start.js','utf8');
- const exposed='globalThis.frontDoor={setIndex:value=>index=value,setRows:value=>rows=value,filters,answers,sorted,card,openCredits,finishQuiz,planUrl,creditsUrl,syncUrl,renderDegree,renderQuiz,quizItem,goTo:value=>quizAt=value};';
+ const exposed='globalThis.frontDoor={setOpen:ids=>openIds=new Set(ids),setIndex:value=>index=value,setRows:value=>rows=value,filters,answers,sorted,card,openCredits,finishQuiz,planUrl,creditsUrl,syncUrl,renderDegree,renderQuiz,quizItem,goTo:value=>quizAt=value};';
  vm.runInNewContext(source.replace('(async()=>{try{',exposed+'\n(async()=>{try{'),env.context);
  env.api=env.context.frontDoor;env.api.setIndex(library);return env;
 }
@@ -34,4 +34,26 @@ test('a search with no matches names the query and offers to request the degree'
  assert.equal(env.elements.get('start-count').textContent,'No matches for “zzqq”. Try a school name or subject, or request this degree.');
  assert.match(env.elements.get('start-results').innerHTML,/href="\/request-plan.html">Request this degree</);
  env.api.filters.q='';env.api.filters.level='master';env.api.renderDegree();assert.equal(env.elements.get('start-count').textContent,'No degrees match. Try fewer filters.');
+});
+
+test('the default list ranks buildable degrees by transfer share and keeps request-only degrees reachable',()=>{
+ const env=start(),rows=['request','small','large'].map(id=>({id,title:id,school:'Example College',level:'bachelor',modalities:['online']}));
+ env.api.setIndex({plans:{request:{start:{outside:90,total:120}},small:{start:{outside:45,total:120}},large:{start:{outside:60,total:120}}},subjects:{}});
+ env.api.setOpen(['small','large']);
+ assert.deepEqual(plain(env.api.sorted(rows)).map(p=>p.id),['large','small','request']);
+ env.api.filters.sort='az';
+ assert.deepEqual(plain(env.api.sorted(rows)).map(p=>p.id),['large','request','small']);
+});
+test('a conflicting filter has a removable chip and recovery keeps the school and sort order',()=>{
+ const env=start();
+ env.api.setRows([{id:'w1',title:'Business',school:'Western Governors University',level:'bachelor',modalities:['online']},
+   {id:'s1',title:'Psychology',school:'Southern New Hampshire University',level:'bachelor',modalities:['online']}]);
+ Object.assign(env.api.filters,{q:'WGU',format:'campus',confirm:false,sort:'cost'});env.api.renderDegree();
+ const html=id=>env.elements.get(id).innerHTML;
+ assert.match(html('start-active-filters'),/data-clear-filter="confirm"/);
+ assert.match(html('start-results'),/id="start-keep-search"/);
+ assert.match(env.elements.get('start-count').textContent,/hide 1 match for “WGU”/);
+ env.events.click({target:{id:'start-keep-search'}});
+ assert.match(html('start-results'),/Western Governors/);assert.doesNotMatch(html('start-results'),/Southern New Hampshire/);
+ assert.equal(env.api.filters.confirm,true);assert.equal(env.location.assigned,'start.html?q=WGU&sort=cost');
 });
