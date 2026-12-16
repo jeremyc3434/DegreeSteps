@@ -9,10 +9,10 @@ const savedState = {version:3,profile:{school:'Saved College',degree:'Saved degr
 const metadata = {id:'plan-1',title:'A saved plan',school:'Saved College',degree:'Saved degree',revision:2,createdAt:Date.now(),updatedAt:Date.now()};
 let browser, passed = 0; const contexts = [], errors = [];
 async function test(name, fn) {await fn(); passed++; console.log('PASS ' + name);}
-async function setup({configured = true,signedIn = true,recovery = false,link = null,conflict = false,viewport = {width:1440,height:1000},title = metadata.title,reject = null,expired = false} = {}) {
+async function setup({configured = true,signedIn = true,recovery = false,link = null,conflict = false,viewport = {width:1440,height:1000},title = metadata.title,reject = null,expired = false,local=draft,plans=[{...metadata,title}],hash=""} = {}) {
   const context = await browser.newContext({viewport}); contexts.push(context);
-  await context.addInitScript(({key,linkKey,state,link}) => {if (!localStorage.getItem(key)) localStorage.setItem(key,JSON.stringify(state)); if (link && !localStorage.getItem(linkKey)) localStorage.setItem(linkKey,JSON.stringify(link));}, {key:KEY,linkKey:LINK,state:draft,link});
-  const state = {signedIn,plans:[{...metadata,title}],writes:[],profile:'Student',reject,expired};
+  await context.addInitScript(({key,linkKey,state,link}) => {if (state && !localStorage.getItem(key)) localStorage.setItem(key,JSON.stringify(state)); if (link && !localStorage.getItem(linkKey)) localStorage.setItem(linkKey,JSON.stringify(link));}, {key:KEY,linkKey:LINK,state:local,link});
+  const state = {signedIn,plans,writes:[],profile:'Student',reject,expired};
   const page = await context.newPage(); page.on('pageerror',e => errors.push(e.message));
   await page.route(ORIGIN + '/**',async route => {
     const request = route.request(), url = new URL(request.url()), method = request.method();
@@ -20,7 +20,7 @@ async function setup({configured = true,signedIn = true,recovery = false,link = 
       if (url.pathname === '/portal.html') return route.fulfill({status:200,contentType:'text/html',body:'<!doctype html><h1>Degree portal</h1>'});
       const filename = path.resolve('dist','.' + url.pathname);
       if (!filename.startsWith(path.resolve('dist') + path.sep) || !fs.existsSync(filename)) return route.fulfill({status:404,body:'Not found'});
-      return route.fulfill({status:200,contentType:filename.endsWith('.css') ? 'text/css' : filename.endsWith('.js') ? 'application/javascript' : 'text/html',body:fs.readFileSync(filename,'utf8')});
+      return route.fulfill({status:200,contentType:filename.endsWith('.css') ? 'text/css' : filename.endsWith('.js') ? 'application/javascript' : filename.endsWith('.json') ? 'application/json' : filename.endsWith('.woff2') ? 'font/woff2' : 'text/html',body:fs.readFileSync(filename)});
     }
     const json = (body,status = 200) => route.fulfill({status,contentType:'application/json',body:JSON.stringify(body)});
     const data = method !== 'GET' ? JSON.parse(request.postData() || '{}') : null;
@@ -42,7 +42,7 @@ async function setup({configured = true,signedIn = true,recovery = false,link = 
     if (url.pathname === '/api/portal/profile' && method === 'PATCH') {state.profile = data.alias; return json({user:{id:'student-a',alias:state.profile}});}
     return json({error:'Unknown test API.'},404);
   });
-  await page.goto(ORIGIN + '/account.html' + (recovery ? '?mode=recovery' : ''),{waitUntil:'networkidle'});
+  await page.goto(ORIGIN + '/account.html' + (recovery ? '?mode=recovery' : hash),{waitUntil:'networkidle'});
   await page.locator('#account-content h1').waitFor();
   return {page,state};
 }
@@ -53,6 +53,61 @@ function saveSignals(page) {
 }
 (async () => {try {
   browser = await chromium.launch({executablePath:process.env.CHROMIUM_PATH || '/usr/bin/chromium',args:['--no-sandbox']});
+  async function capture(page,name) {
+    if(process.env.DS_ASSESSMENT_CAPTURES)await page.screenshot({path:path.join(process.env.DS_ASSESSMENT_CAPTURES,name+'.png')});
+  }
+  for (const width of [320,390,1440]) {
+    const viewport={width,height:width===320?640:850};
+    await test('a signed-in student without a plan can search directly at '+width,async()=>{
+      const {page,state}=await setup({local:null,plans:[],viewport});
+      const primary=page.locator('#account-content [data-account-next-step]');
+      assert.equal(await primary.innerText(),'Show my options');
+      assert.equal(await page.locator('#account-save-form,.account-saved').count(),0);
+      assert.equal(await page.locator('.account-choice').count(),2);
+      assert.equal(await page.locator('.account-profile').evaluate(el=>el.open),false);
+      assert(await primary.evaluate(el=>el.getBoundingClientRect().bottom<innerHeight-64));
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+      assert.equal(await page.locator('#account-content h1').innerText(),'Welcome to DegreeSteps.');
+      await capture(page,'new-account-'+width);
+      if(width===1440){
+        const menu=page.locator('.dp-shell-tools');
+        assert(!await menu.evaluate(el=>el.open));
+        await menu.locator('summary').click();
+        assert(await menu.locator('a[href="compare-plans.html"]').isVisible());
+        assert(await menu.locator('a[href="portal.html?view=preferences"]').isVisible());
+        await menu.locator('summary').click();
+      }else{
+        await page.locator('.dp-shell-more-toggle').click();
+        assert(await page.locator('#dp-shell-more-menu a[href="compare-plans.html"]').isVisible());
+        await page.keyboard.press('Escape');
+      }
+      await page.locator('.account-profile > summary').click();
+      assert(await page.locator('#account-profile-form').isVisible());
+      await page.locator('#account-degree').fill('Business');
+      await primary.click();
+      await page.waitForURL(ORIGIN+'/start.html?q=Business');
+      await page.locator('#start-results > *').first().waitFor({timeout:15000});
+      assert.equal(await page.locator('#start-q').inputValue(),'Business');
+      assert.match(await page.locator('#start-results').innerText(),/business/i);
+      assert.deepEqual(state.writes,[]);
+    });
+    await test('a reviewed degree goes back to the worksheet and protects a changed plan at '+width,async()=>{
+      const current={...draft,selectedPathwayId:'liberty-criminal-justice-online',journey:{completed:true},profile:{degree:'Criminal Justice',school:'Liberty University'}};
+      const {page,state}=await setup({local:current,viewport,link:{ownerId:'student-a',planId:'plan-1',revision:2}});
+      const primary=page.locator('[data-account-next-step]');
+      assert.equal(await primary.getAttribute('href'),'plan.html');
+      assert.match(await page.locator('.account-resume').innerText(),/Criminal Justice/);
+      assert.equal(await page.locator('#account-save-form [value="update"]').count(),0);
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+      await capture(page,'return-account-'+width);
+      await page.locator('.account-save-tools > summary').click();
+      await page.locator('#account-save-form [name=consent]').check();
+      await page.evaluate(([key,newPlan])=>localStorage.setItem(key,JSON.stringify(newPlan)),[KEY,draft]);
+      await page.locator('#account-save-form button[value=new]').click();
+      await page.getByText(/Your plan or account changed/).waitFor({timeout:5000});
+      assert.deepEqual(state.writes,[]);
+    });
+  }
   await test('unconfigured accounts show an honest draft path with no pretend login or Google action',async () => {
     const {page,state} = await setup({configured:false,signedIn:false});
     assert.equal(await page.locator('#account-auth-form').count(),0); assert.equal(await page.locator('a[href*="auth/google"]').count(),0);
@@ -64,11 +119,12 @@ function saveSignals(page) {
     const {page,state} = await setup({signedIn:false});
     const google = page.getByRole('link',{name:'Continue with Google'}); assert.equal(await google.getAttribute('target'),'_top'); assert.match(await google.getAttribute('href'),/^\/auth\/google\?/);
     await page.locator('[name="email"]').fill('student@example.invalid'); await page.locator('[name="password"]').fill('a strong test password');
-    await page.locator('#account-auth-form button[type="submit"]').click(); await page.locator('#account-save-form').waitFor();
+    await page.locator('#account-auth-form button[type="submit"]').click(); await page.locator('.account-save-tools > summary').click(); await page.locator('#account-save-form').waitFor();
     assert.deepEqual(state.writes.map(write => write.url),['/api/auth/login']);
   });
   await test('saving a private draft requires the visible consent checkbox before the explicit save',async () => {
     const {page,state} = await setup(), events = saveSignals(page); assert.equal(state.writes.length,0);
+    await page.locator('.account-save-tools > summary').click();
     const save = page.locator('#account-save-form button[value="new"]'); await save.click(); assert.equal(state.writes.length,0); assert.deepEqual(events,[]);
     await page.locator('#account-save-form [name="consent"]').check(); await save.click();
     await page.waitForFunction(() => JSON.parse(localStorage.getItem('degreepath-account-link-v1'))?.planId === 'plan-new');
@@ -78,7 +134,7 @@ function saveSignals(page) {
     assert.equal(state.writes.filter(write => write.url === '/api/portal/plans').length,1);
   });
   await test('a stale account update offers a new copy and never retries with a forced revision',async () => {
-    const {page,state} = await setup({conflict:true,link:{ownerId:'student-a',planId:'plan-1',revision:2}}), events = saveSignals(page);
+    const {page,state} = await setup({conflict:true,local:{...draft,profile:savedState.profile},hash:'#account-save-form',link:{ownerId:'student-a',planId:'plan-1',revision:2}}), events = saveSignals(page);
     await page.locator('#account-save-form [name="consent"]').check(); await page.locator('#account-save-form button[value="update"]').click();
     await page.getByText('A newer account version exists.',{exact:true}).waitFor();
     assert.equal(await page.locator('#account-save-form button[value="update"]').count(),0);
@@ -87,10 +143,10 @@ function saveSignals(page) {
     assert.equal(updates.length,1); assert.equal(updates[0].data.revision,2);
     await page.waitForLoadState('networkidle');
     assert.deepEqual(events,[{event:'save_requested',context:'workspace'},{event:'save_failed',context:'workspace'}]);
-    assert.deepEqual(await page.evaluate(key => JSON.parse(localStorage.getItem(key)),KEY),draft);
+    assert.deepEqual(await page.evaluate(key => JSON.parse(localStorage.getItem(key)),KEY),{...draft,profile:savedState.profile});
   });
   await test('opening an older plan preserves the device course collection and private notes',async () => {
-    const {page,state} = await setup(); await page.locator('[data-open-plan="plan-1"]:not([data-account-next-step])').click();
+    const {page,state} = await setup(); await page.locator('.account-saved > summary').click(); await page.locator('[data-open-plan="plan-1"]:not([data-account-next-step])').click();
     assert.deepEqual(await page.evaluate(key => JSON.parse(localStorage.getItem(key)),KEY),draft); assert.equal(state.writes.length,0);
     assert.match(await page.locator('.account-inline-confirm').innerText(),/current courses and private notes stay/);
     await page.locator('[data-confirm-open="plan-1"]').click(); await page.waitForURL('**/portal.html');
@@ -162,11 +218,16 @@ function saveSignals(page) {
   });
   await test('saved titles render as plain text and account controls fit a 320px viewport',async () => {
     const title = '<img src=x onerror="window.accountXSS=true">';
-    const {page} = await setup({viewport:{width:320,height:760},title});
+    const {page} = await setup({viewport:{width:320,height:760},title,local:null});
+    const heading = page.locator('.account-resume h2');
+    assert.equal(await heading.innerText(),title);
+    assert(await heading.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
+    await page.locator('[data-account-next-step]').click();
+    await page.locator('[data-confirm-open]').waitFor();
     assert.equal(await page.locator('.account-plan h3').innerText(),title); assert.equal(await page.locator('.account-plan img').count(),0);
     assert(!await page.evaluate(() => window.accountXSS));
     const next = page.locator('[data-account-next-step]');
-    assert.equal(await next.innerText(),'Continue ' + title);
+    assert.equal(await next.innerText(),'Open saved plan');
     assert(await next.evaluate(button => button.scrollWidth <= button.clientWidth + 1),'Continue title fits inside its button');
     const size = await page.evaluate(() => ({
       scroll:document.documentElement.scrollWidth, width:innerWidth,

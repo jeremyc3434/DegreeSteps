@@ -83,7 +83,7 @@
     if (consent !== true) throw Error('Choose to save this private plan before continuing.');
     if (!review?.user?.id || !review.snapshot) throw Error('Sign in before saving your private plan.');
     if (update && !review.updateAllowed) throw Error('Review the saved account copy, or save a new copy.');
-    return Account.uploadDraft({title:review.title,consent:true,update,expectedOwnerId:review.user.id,expectedDraft:review.snapshot});
+    return Account.uploadDraft({title:review.title,consent:true,update,expectedOwnerId:review.user.id,expectedDraft:review.snapshot,expectedLink:update ? review.linked : null});
   }
   function show() {
     if (typeof dialog.showModal === 'function') {if (!dialog.open) dialog.showModal();}
@@ -102,7 +102,12 @@
     dialog = root.document.createElement('dialog'); dialog.id = 'degree-plan-save-dialog'; dialog.className = 'plan-save-dialog';
     dialog.setAttribute('aria-labelledby','plan-save-title'); root.document.body.append(dialog);
     dialog.addEventListener('cancel',event=>{if(model?.saving)event.preventDefault();else {event.preventDefault();close();}});
-    dialog.addEventListener('close',()=>{if(!model?.saving){revision++;clearPending();model=null;opener?.focus?.();}});
+    // A native close event is queued. close() already restored focus and the
+    // student may have moved to a task or reopened the save dialog by now.
+    dialog.addEventListener('close',()=>{
+      if (dialog.open || !model || model.saving) return;
+      revision++; clearPending(); model=null; opener?.focus?.();
+    });
   }
   function estimateAccess(review,providers,cancel){
     const google=providers.includes('google'),email=providers.includes('email');

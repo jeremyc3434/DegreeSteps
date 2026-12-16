@@ -14,9 +14,11 @@ test('degree results keep a collapsed Filters control on the phone and a visible
   assert.match(css,/@media \(max-width:1049px\)/);
   assert.match(css,/\.start-filters-drawer>summary\{display:list-item\}/);
   assert.match(css,/\.start-results\{order:7\}/);
-  assert.match(css,/\.start-filter-cluster\{grid-area:filters/);
+  assert.match(css,/\.start-filters-drawer\{grid-area:filters/);
+  assert.match(css,/\.start-personal-tools\{grid-area:personal/);
+  assert.match(css,/"search search sort" "filters active active" "filters personal personal"\s+"filters count count" "filters results results"/);
 });
-test('the search box sits outside the Filters drawer so it is always visible, and sort sits under the drawer',()=>{
+test('the search box sits outside the Filters drawer so it is always visible, and sort stays available without opening it',()=>{
   const drawerStart=html.indexOf('<details class="start-filters-drawer"'),drawerEnd=html.indexOf('</details>\n    <div class="start-sort-row"');
   assert(drawerStart>0&&drawerEnd>drawerStart,'drawer and sort row found');
   const search=html.indexOf('id="start-q"'),sort=html.indexOf('id="start-sort"'),confirm=html.indexOf('id="start-confirm"');

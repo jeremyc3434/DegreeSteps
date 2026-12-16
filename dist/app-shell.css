@@ -58,6 +58,13 @@ html:has(> body.dp-app-shell) { scroll-padding-top:calc(var(--dp-header-height,7
 #degree-app-shell .dp-shell-website:hover { color:var(--dp-ink); background:var(--dp-tile); }
 #degree-app-shell .dp-shell-website[aria-current="page"] { color:var(--dp-ink); background:var(--dp-current); font-weight:650; }
 #degree-app-shell .dp-shell-website svg { width:16px; height:16px; }
+#degree-app-shell .dp-shell-tools summary { display:flex; justify-content:space-between; align-items:center; padding:10px 12px; border-radius:8px; min-height:44px; cursor:pointer; font-size:15px; font-weight:550; color:var(--dp-muted); }
+#degree-app-shell .dp-shell-tools summary::-webkit-details-marker { display:none; }
+#degree-app-shell .dp-shell-tools summary:hover { background:var(--dp-tile); color:var(--dp-ink); }
+#degree-app-shell .dp-shell-tools summary::after { content:""; width:7px; height:7px; border-right:2px solid; border-bottom:2px solid; transform:rotate(45deg); }
+#degree-app-shell .dp-shell-tools[open] summary::after { transform:rotate(225deg); }
+#degree-app-shell .dp-shell-tools a { margin-left:8px; }
+#degree-app-shell .dp-shell-secondary .dp-shell-website { font-size:15px; min-height:44px; }
 .dp-shell-sidebar-bottom { margin-top:auto; padding-top:20px; }
 #degree-app-shell .dp-shell-account { display:flex; align-items:center; gap:10px; min-height:60px; padding:10px; border:1px solid var(--dp-line); border-radius:12px; color:var(--dp-ink); background:var(--tok-canvas,#f7f6f3); }
 #degree-app-shell .dp-shell-account:hover { border-color:var(--dp-quiet-border); background:var(--dp-tile); }

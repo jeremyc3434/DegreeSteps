@@ -33,7 +33,7 @@ test('an explicitly chosen private nickname takes precedence over the provider n
 });
 test('an unnamed email account gets a welcome without guessing a name from its address',async()=>{
  const f=fixture({id:'student-a',alias:'Student',email:'do-not-infer-this@example.test'});await f.flush();
- assert.match(f.html(),/<h1>Welcome back\.<\/h1>/);assert.doesNotMatch(f.html(),/Hello, Student|do-not-infer-this/);assert.match(f.html(),/placeholder="Your name"/);
+ assert.match(f.html(),/<h1>Welcome to DegreeSteps\.<\/h1>/);assert.doesNotMatch(f.html(),/Hello, Student|do-not-infer-this/);assert.match(f.html(),/placeholder="Your name"/);
 });
 test('provider and private names remain escaped in headings and input attributes',async()=>{
  for(const identity of [{alias:'Student',displayName:'<img src=x onerror="bad()">'},{alias:'<script>bad()</script>',displayName:'Another name'}]){

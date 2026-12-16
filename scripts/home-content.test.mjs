@@ -5,6 +5,7 @@ import {createRequire} from 'node:module';
 import vm from 'node:vm';
 import {buildHomeExample,buildHomeEstimate,renderHome} from './home-content.mjs';
 import {renderCostWidget} from './cost-content.mjs';
+import {renderSchoolCards, renderScholarshipsTeaser} from './home-rise.mjs';
 
 const require=createRequire(import.meta.url),Planner=require('../dist/planner.js'),Estimate=require('../dist/plan-estimate-engine.js');
 const registry=require('../dist/data/curriculum-registry.json');
@@ -71,7 +72,7 @@ test('the homepage has one clear route focal point, connected course steps and n
   assert(chapters[index][0].includes('data-step-title="'+title+'"'));
   assert(!/\b(?:hidden|inert|aria-hidden)\b/.test(chapters[index][0]),'Every server-rendered chapter is available');
  }
- assert.match(hero,/<h2 id="home-step-title-2">From credit sources to your degree<\/h2>/);
+ assert.match(hero,/<h2 id="home-step-title-2">How it works<\/h2>/);
 
  assert.doesNotMatch(hero,/data-home-step-(?:viewport|track|back|next|controls|status)\b/);
  assert.doesNotMatch(hero,/role="(?:progressbar|tablist)"|aria-roledescription="(?:carousel|slide)"/);
@@ -79,11 +80,18 @@ test('the homepage has one clear route focal point, connected course steps and n
  assert.match(hero,/planned coursework, not completed credit/);
  for(const row of example.displayRows){assert(hero.includes(row.code));assert(hero.includes(row.title.replace(/&/g,'&amp;')));}
  const first=hero.slice(hero.indexOf('id="home-step-1"'),hero.indexOf('id="home-step-2"'));
- assert.match(first,/href="\/start.html"/);assert.match(first,/href="\/start.html\?step=quiz"/);assert.match(first,/href="\/import-courses.html"/);assert.match(first,/No transcript needed/);
+ assert.match(first,/action="\/start.html"/);assert.match(first,/href="\/start.html\?step=quiz"/);assert.match(first,/href="\/import-courses.html"/);assert.match(first,/No transcript needed/);
  assert.match(hero,/See the plan/);
 
  assert.match(hero,/See the full starting plan/);
- assert.match(first,/href="\/start.html">Find my fastest path/);assert.match(first,/home-journey-actions[\s\S]*href="\/start.html\?step=quiz">Help me choose/);assert.match(first,/href="\/import-courses.html">Use my courses/);assert.doesNotMatch(hero,/class="home-journey-actionbar"/,'the page never overlays a second sticky conversion action');
+ const intro=first.slice(0,first.indexOf('class="home-step-visual'));
+ assert(!intro.includes('<details'),'The search is immediately available');
+ assert.match(intro,/<input id="home-search-q" name="q" type="search"/);
+ assert.match(intro,/<button type="submit" class="site-button home-search-submit">Show my options<\/button>/);
+ assert.equal((intro.match(/site-button/g)||[]).length,1,'One prominent action leads to the finder');
+ assert.match(intro,/data-savings-open href="\/compare\/#estimate-savings">Estimate my savings/);
+ assert.match(html,/href="\/start.html">Find my fastest path/);
+ assert.match(first,/home-journey-actions[\s\S]*href="\/start.html\?step=quiz">Help me choose/);assert.match(first,/href="\/import-courses.html">Use my courses/);assert.doesNotMatch(hero,/class="home-journey-actionbar"/,'the page never overlays a second sticky conversion action');
  assert.equal((hero.match(/data-home-course-choice/g)||[]).length,1);
  assert.equal((html.match(/data-home-route-example\b/g)||[]).length,1);assert.equal((html.match(/id="home-route-example-data"/g)||[]).length,1);
  assert.equal(routeData(html).personalCreditsAwarded,0);
@@ -100,7 +108,12 @@ test('the homepage cost line is the plan’s own planning estimate, the same as 
  assert.equal(JSON.stringify(example),before);
  const html=render(),money=value=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(value);
  assert(html.includes('data-home-estimate-range>'+money(indexEntry.estimate.min)+'–'+money(indexEntry.estimate.max)+'<'));
- assert.match(html,/Planning estimate · Before financial aid/);assert.match(html,/same planning estimate as <a href="\/degree-plans\/liberty-business-residential\/">this plan’s page<\/a>/);
+ const summary=html.split('<details class="home-step-research')[0];
+ assert.match(summary,/Estimated cost/);assert.match(summary,/Before aid, books and living costs/);
+ assert.match(summary,/Liberty decides which credits transfer/);
+ assert.doesNotMatch(summary,/data-rise-ruler/);
+ assert.match(html,/data-rise-ruler/);assert.equal(html.match(/data-home-estimate-terms/g).length,1);
+ assert.match(html,/<a href="\/degree-plans\/liberty-business-residential\/">starting plan<\/a> uses rates checked/);
  assert.doesNotMatch(html,/University tuition alone|difference in this example/);
  const withoutEstimate=render(example,'',null);assert.doesNotMatch(withoutEstimate,/data-home-estimate-range/);assert.equal(routeData(withoutEstimate).estimate,null);
 });
@@ -151,4 +164,26 @@ test('the expandable calculator retains its complete six-college examples separa
  for(const item of costData.entries)assert(html.includes('<option value="'+item.id+'"'));
  assert.match(html,/data-cost-school/);assert.match(html,/data-cost-transfer/);assert.match(html,/id="degree-cost-data"/);
  assert.deepEqual([routeData(html).estimate.choices.sophia.outside,routeData(html).estimate.choices.sophia.university],[83,37]);
+});
+
+test('the school examples stay skimmable while every school and award remains reachable',()=>{
+ const cards=Array.from({length:5},(_,i)=>({
+  school:'College '+i,href:'/schools/college-'+i+'/',plans:i===4?null:{count:2,minPercent:50,maxPercent:75,
+  best:{slug:'sample-'+i,title:'Degree '+i,unit:'credits',outside:90,total:120,percent:75}},
+  scholarships:{href:'/schools/college-'+i+'/#sl-scholarships',items:[{name:'Award '+i,amount:'$100'}]}
+ }));
+ const html=renderSchoolCards(cards),[intro,more]=html.split('<details class="rise-more-schools">');
+ assert.equal((intro.match(/<li class="rise-school-card"/g)||[]).length,3);
+ assert.equal((intro.match(/2 reviewed bachelor’s plans/g)||[]).length,3);
+ assert.match(intro,/school decides what transfers/);
+ assert.match(more,/Show 2 more schools/);
+ assert.match(more,/Degree 3/);
+ assert.doesNotMatch(more,/Degree 4/);
+ const awards=renderScholarshipsTeaser(cards);
+ assert.match(awards,/<details class="rise-sch-details">/);
+ for(const [i,school] of cards.entries()){
+  assert(html.includes('href="'+school.href+'"'));assert(awards.includes('href="'+school.scholarships.href+'"'));
+  assert(awards.includes('Award '+i));
+ }
+ assert.equal(renderScholarshipsTeaser([]),'');
 });

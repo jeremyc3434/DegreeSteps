@@ -38,11 +38,11 @@ test('a saved-plan outage has clear recovery controls and independently verified
 });
 test('retry reloads saved plans without refreshing the browser or changing private device work',async()=>{
   const f=fixture();await f.flush();const original=Object.fromEntries(f.store);f.state.storageAvailable=true;await f.click('retry-account');
-  assert.match(f.markup(),/My saved plans/);assert.doesNotMatch(f.markup(),/We couldn’t load/);assert.equal(f.calls.filter(call=>call.path==='/api/portal/session').length,2);
+  assert.match(f.markup(),/See matching degrees/);assert.doesNotMatch(f.markup(),/We couldn’t load/);assert.equal(f.calls.filter(call=>call.path==='/api/portal/session').length,2);
   assert.equal(f.calls.filter(call=>call.path==='/api/portal/plans').length,1);assert.deepEqual(Object.fromEntries(f.store),original);
 });
 test('normal account sign-out is visible in the heading and appears only once',async()=>{
-  const f=fixture({storageAvailable:true});await f.flush();const heading=f.markup().split('<div class="account-layout">')[0];assert.match(heading,/account-heading-row/);assert.match(heading,/data-action="signout"/);assert.equal((f.markup().match(/data-action="signout"/g)||[]).length,1);
+  const f=fixture({storageAvailable:true});await f.flush();const heading=f.markup().split('<section class="account-launch')[0];assert.match(heading,/account-heading-row/);assert.match(heading,/data-action="signout"/);assert.equal((f.markup().match(/data-action="signout"/g)||[]).length,1);
 });
 test('sign-out works during the outage without another saved-plan request and retains courses and notes',async()=>{
   const f=fixture();await f.flush();const reads=f.calls.filter(call=>call.path==='/api/portal/session').length,draftValue=f.store.get('degreepath-guide-v3');await f.click('signout');

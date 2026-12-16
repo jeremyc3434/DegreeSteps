@@ -12,7 +12,8 @@
   // Keep the return destination on a cancelled sign-in, never permission to upload.
   if(params.has('authError')||params.get('mode')==='recovery')forgetSaveConsent();
   const savedDestination = Return?.isSavedDestination?.(returnPath) === true;
-  let user = null, items = [], authStatus = {configured:false,providers:[]}, mode = params.get('mode') === 'recovery' ? 'recovery' : params.get('mode') === 'signup' ? 'signup' : 'login', pending = null, conflict = false;
+  let user = null, items = [], authStatus = {configured:false,providers:[]}, mode = params.get('mode') === 'recovery' ? 'recovery' : params.get('mode') === 'signup' ? 'signup' : 'login', pending = null, conflictId = null;
+  let saveReview = null;
   let actionPending = false, migration = null, migrationNotice = '', accountUnavailable = false, verifiedIdentity = null;
   let ownerEntry = {userId:null,checked:false,authorized:false}, ownerEntrySequence = 0;
   async function checkOwnerEntry(identity) {
@@ -111,18 +112,15 @@
     return '<div class="account-inline-confirm"><p>Delete this saved account copy? The draft on this device will stay where it is.</p><div class="portal-actions"><button type="button" class="portal-secondary account-danger" data-confirm-delete="' + esc(item.id) + '">Delete saved copy</button>' + button('cancel','Keep it',true) + '</div></div>';
   }
   function planList() {
-    const linked = Account.linkedPlan(user);
-    if (!items.length) return '<div class="portal-empty"><p>No saved plans yet. Build a plan, then save it here to return to it anytime.</p><a href="portal.html">Build my degree plan →</a></div>';
-    return '<ul class="account-plan-list">' + items.map(item => '<li class="account-plan">' + (linked?.planId === item.id ? '<span class="account-current">Current plan</span>' : '') + '<h3>' + esc(item.title) + '</h3><p>' + esc([item.degree,item.school].filter(Boolean).join(' · ')) + '</p><p>Updated ' + esc(date(item.updatedAt)) + '</p><div class="portal-actions"><button type="button" class="portal-primary" data-open-plan="' + esc(item.id) + '">Open plan</button><button type="button" class="portal-secondary" data-download-plan="' + esc(item.id) + '">Download</button><button type="button" class="account-text-button account-danger" data-delete-plan="' + esc(item.id) + '">Delete</button></div>' + confirmHTML('open',item) + confirmHTML('delete',item) + '</li>').join('') + '</ul>';
+    const linked = saveReview?.expectedLink;
+    return '<ul class="account-plan-list">' + items.map(item => '<li class="account-plan">' + (linked?.planId === item.id ? '<span class="account-current">Current plan</span>' : '') + '<h3>' + esc(item.title) + '</h3><p>' + esc([item.degree,item.school].filter(Boolean).join(' · ')) + '</p><p>Updated ' + esc(date(item.updatedAt)) + '</p><div class="portal-actions"><button type="button" class="portal-secondary" data-open-plan="' + esc(item.id) + '">Open plan</button><button type="button" class="portal-secondary" data-download-plan="' + esc(item.id) + '">Download</button><button type="button" class="account-text-button account-danger" data-delete-plan="' + esc(item.id) + '">Delete</button></div>' + confirmHTML('open',item) + confirmHTML('delete',item) + '</li>').join('') + '</ul>';
   }
   function measureSave(event) {
     try {window.dispatchEvent(new CustomEvent('DegreeSteps:growth',{detail:{event,context:'workspace'}}));} catch { /* Optional measurement cannot block a save. */ }
   }
-  function uploadForm() {
-    const state = storageDraft(), linked = Account.linkedPlan(user), saved = items.find(item => item.id === linked?.planId);
-    if (!state) return '<p>Build a degree plan, then save it to your account.</p><a class="portal-primary" href="portal.html">Build my plan</a>';
-    const title = saved?.title || state.profile.degree || 'My degree plan';
-    return '<p>' + esc(state.profile.degree || 'Your degree plan') + (state.profile.school ? '<br>' + esc(state.profile.school) : '') + '</p><form id="account-save-form">' + field('title','Plan name',title,'maxlength="160" minlength="3" required') + '<label class="account-consent"><input name="consent" type="checkbox" required><span>Save my plan, including my courses and notes, to my account.</span></label><p class="account-form-error" role="alert"></p>' + (conflict ? '<div class="portal-notice warning"><strong>A newer account version exists.</strong><p>Open it before updating, or save this device draft as a new copy. We haven’t overwritten either version.</p></div>' : '') + '<div class="portal-actions">' + (linked && saved && !conflict ? '<button class="portal-primary" type="submit" name="intent" value="update">Save changes</button>' : '') + '<button class="' + (linked && saved && !conflict ? 'portal-secondary' : 'portal-primary') + '" type="submit" name="intent" value="new">' + (linked && saved ? 'Save as a separate plan' : 'Save plan') + '</button></div></form><p class="account-meta">Saving is your choice. Choose Save changes after editing your plan to update the version in your account.</p><div class="portal-links"><button type="button" data-action="backup">Download backup</button></div>';
+  function uploadForm(state,saved,conflict) {
+    const title = saved?.title || state.profile.degree || (state.learning.length ? 'My courses' : 'My degree plan');
+    return '<p>' + esc(state.profile.degree || title) + (state.profile.school ? '<br>' + esc(state.profile.school) : '') + '</p><form id="account-save-form">' + field('title','Plan name',title,'maxlength="160" minlength="3" required') + '<label class="account-consent"><input name="consent" type="checkbox" required><span>Save my plan, including my courses and notes, to my account.</span></label><p class="account-form-error" role="alert"></p>' + (conflict ? '<div class="portal-notice warning"><strong>A newer account version exists.</strong><p>Open it before updating, or save this device draft as a new copy. We haven’t overwritten either version.</p></div>' : '') + '<div class="portal-actions">' + (saved && !conflict ? '<button class="portal-primary" type="submit" name="intent" value="update">Save changes</button>' : '') + '<button class="' + (saved && !conflict ? 'portal-secondary' : 'portal-primary') + '" type="submit" name="intent" value="new">' + (saved ? 'Save as a separate plan' : 'Save plan') + '</button></div></form><div class="portal-links"><button type="button" data-action="backup">Download backup</button></div>';
   }
   function migrationPanel() {
     const older = migrationItems(), available = migration?.available === true && typeof migration.manifest === 'string';
@@ -146,21 +144,109 @@
     return items.find(item => item.id === linked?.planId) || [...items].sort((a,b) =>
       (Number(new Date(b.updatedAt))||0) - (Number(new Date(a.updatedAt))||0))[0];
   }
+  // A worksheet can be created without going through the recommendations quiz.
+  // Ignore sample worksheets and empty drafts left by a visit to the planner.
+  function hasWorksheet(draft) {
+    return Boolean(draft && !draft.sheet?.isExample && (draft.selectedPathwayId || draft.profile?.pathwayId));
+  }
+  function accountIcon(kind) {
+    const paths = {
+      search:'<circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/>',
+      courses:'<path d="M5 3h10l4 4v14H5zM14 3v5h5M8 12h8M8 16h5"/>',
+      quiz:'<circle cx="12" cy="12" r="9"/><path d="m16 8-2 6-6 2 2-6z"/>',
+      next:'<path d="M5 12h14m-6-6 6 6-6 6"/>',
+      plan:'<path d="m2 9 10-5 10 5-10 5zM6 11v6q6 5 12 0v-6M22 9v7"/>'
+    };
+    return '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+paths[kind]+'</svg>';
+  }
+  function startChoices() {
+    const option=(icon,href,name,description)=>'<a class="account-choice" href="'+href+'">'+accountIcon(icon)+'<span><strong>'+name+'</strong><span>'+description+'</span></span>'+accountIcon('next')+'</a>';
+    return '<section class="account-launch" aria-labelledby="degree-search-title">'+
+      '<form class="account-degree-search" action="start.html" method="get" role="search" aria-labelledby="degree-search-title">'+
+        '<h2 id="degree-search-title"><label for="account-degree">What do you want to study?</label></h2>'+
+        '<div class="account-query">'+accountIcon('search')+'<input id="account-degree" name="q" type="search" maxlength="80" placeholder="School or subject" enterkeyhint="search" autocomplete="off">'+
+        '<button type="submit" class="portal-primary" data-account-next-step>Show my options</button></div>'+
+      '</form><div class="account-choices">'+
+        option('courses','import-courses.html?from=degrees','Use my courses','Upload a transcript or spreadsheet.')+
+        option('quiz','start.html?step=quiz','Help me choose','Answer 5 quick questions.')+
+      '</div></section>';
+  }
+  function nextAction(draft, recent) {
+    const worksheet=hasWorksheet(draft), courses=draft?.learning?.length || 0;
+    const personalized=draft?.journey?.profileCompleted || draft?.journey?.intakeCompleted;
+    let title, description, action;
+    if (worksheet) {
+      title=draft.profile.degree || 'My degree plan';
+      description=draft.profile.school;
+      action='<a class="portal-primary" data-account-next-step href="plan.html">Continue my plan</a>';
+    } else if (recent && !personalized) {
+      title=recent.title || recent.degree || 'My saved plan';
+      description=[recent.school,'Saved '+date(recent.updatedAt)].filter(Boolean).join(' · ');
+      action='<button type="button" class="portal-primary" data-account-next-step data-open-plan="'+esc(recent.id)+'">Open saved plan</button>';
+    } else if (courses) {
+      title='Find a degree that fits your courses';
+      description=courses+' course'+(courses===1?'':'s')+' in My courses';
+      action='<a class="portal-primary" data-account-next-step href="start.html?sort=fit&amp;fit=1">See matching degrees</a>';
+    } else if (personalized) {
+      title='Your degree options';
+      description='Pick up where you left off.';
+      action='<a class="portal-primary" data-account-next-step href="portal.html">Continue planning</a>';
+    } else return startChoices();
+    return '<section class="account-launch account-resume">'+
+      '<div class="account-plan-heading">'+accountIcon(worksheet||recent?'plan':courses?'courses':'quiz')+
+      '<div><h2>'+esc(title)+'</h2>'+(description?'<p>'+esc(description)+'</p>':'')+'</div></div>'+
+      '<div class="account-next-step portal-actions">'+action+
+      (worksheet?'<a href="week.html">This week</a>':'<a href="start.html">Browse degrees</a>')+'</div></section>';
+  }
+  function savePanel(draft) {
+    const link=Account.linkedPlan(user);
+    const saved=items.find(item=>item.id===link?.planId);
+    // A link may survive a degree switch. Never offer to update a different degree.
+    const samePlan=saved && (saved.school||'')===(draft.profile.school||'') && (saved.degree||'')===(draft.profile.degree||'');
+    const conflict=samePlan && (saved.id===conflictId || saved.revision!==link.revision);
+    const heading=conflict?'Review changes':samePlan?'Save changes':draft.learning.length&&!hasWorksheet(draft)&&!draft.profile.degree?'Save my courses':'Save my plan';
+    saveReview={expectedOwnerId:user.id,expectedDraft:JSON.stringify(draft),conflict,expectedLink:samePlan&&!conflict?link:null};
+    return '<details class="account-tools account-save-tools"'+(conflict||location.hash==='#account-save-form'?' open':'')+'>'+
+      '<summary>'+heading+'<span id="account-save-state"></span></summary>'+
+      '<div class="account-tool-body">'+uploadForm(draft,samePlan?saved:null,conflict)+'</div></details>';
+  }
   function dashboard() {
     // An edited profile can deliberately retain the neutral "Student" name.
     // Prefer that saved choice over the provider name as well.
     const editedProfile = Number.isFinite(user.createdAt) && Number.isFinite(user.updatedAt) && user.updatedAt > user.createdAt;
     const savedName = typeof user.alias === 'string' && (user.alias !== 'Student' || editedProfile) ? user.alias : '';
     const displayName = savedName || (typeof user.displayName === 'string' ? user.displayName : '');
-    const greeting = displayName ? 'Hello, ' + esc(displayName) + (/[.!?…]$/.test(displayName) ? '' : '.') : 'Welcome back.';
-    const draft = storageDraft(), personalized = draft?.journey?.profileCompleted === true || draft?.journey?.intakeCompleted === true;
-    const recent=recentPlan();
-    const nextStep = '<div class="portal-actions account-next-step">'+(!personalized&&recent?'<button type="button" class="portal-primary" data-account-next-step data-open-plan="'+esc(recent.id)+'">Continue '+esc(recent.title||recent.degree||'my saved plan')+'</button>':'<a class="portal-primary" data-account-next-step href="'+(personalized?'portal.html':'portal.html?view=setup')+'">'+(personalized?'Continue my plan':'Personalize my recommendations')+'</a>')+'<a class="account-text-button" href="portal.html?view=preferences">My preferences</a></div>';
+    const draft=storageDraft(), recent=recentPlan();
+    const greeting = displayName ? 'Hello, ' + esc(displayName) + (/[.!?…]$/.test(displayName) ? '' : '.') : (recent||hasWorksheet(draft)||draft?.learning.length?'Welcome back.':'Welcome to DegreeSteps.');
+    const canSave=draft && (draft.learning.length || hasWorksheet(draft) || (!draft.sheet?.isExample && draft.profile?.school && draft.profile?.degree));
+    const manageData=pending?.kind==='clear-device'||pending?.kind==='delete-data';
     const deleteData = pending?.kind === 'delete-data' ? '<form id="account-delete-data-form" class="account-inline-confirm"><p>This permanently removes your saved plans, saved guide links and notes, course workspaces, assignments, uploaded course text and private portal nickname. Your sign-in account, public community posts, purchase and usage records, and the degree draft on this device remain.</p>' + field('confirmation','Type DELETE MY PORTAL DATA','','autocomplete="off" required') + '<p class="account-form-error" role="alert"></p><div class="portal-actions"><button class="portal-secondary account-danger" type="submit">Delete my saved portal data</button>' + button('cancel','Cancel',true) + '</div></form>' : '';
     const clearDevice = pending?.kind === 'clear-device' ? '<div class="account-inline-confirm"><p>This removes the current draft from this browser. Your saved account plans stay in your account. Download a backup first if you need one.</p><div class="portal-actions">' + button('backup','Download backup',true) + button('confirm-clear-device','Remove device draft',true) + button('cancel','Cancel',true) + '</div></div>' : '';
-    return '<div class="account-shell"><div class="account-home-heading"><div class="account-heading-row"><div><span class="portal-kicker">Your private account</span><h1>' + greeting + '</h1></div>' + button('signout','Sign out',true) + '</div><p class="account-lede">' + (personalized || recent ? 'Pick up where you left off.' : 'Tell us what matters to you to find degree paths that fit.') + '</p>' + nextStep + '<div id="account-owner-console-entry" class="portal-actions account-owner-entry"'+(ownerEntry.userId===user?.id&&ownerEntry.authorized?'':' hidden')+'>' + ownerConsoleLink() + '</div></div><div class="account-layout"><div>' + migrationPanel() + '<section class="account-panel"><h2>My saved plans</h2><p>Your plans are private. Open one to keep going.</p>' + planList() + '</section>' + restoreReview() + '</div><aside><section class="account-panel"><h2>Save my plan</h2>' + uploadForm() + '</section><section class="account-panel" id="account-alerts" hidden></section><section class="account-panel" id="planning-tips" hidden></section><section class="account-panel"><h2>My profile</h2><form id="account-profile-form">' + field('alias','What should we call you?',savedName,'placeholder="'+esc(displayName || 'Your name')+'" minlength="2" maxlength="60" autocomplete="nickname" required') + '<p class="account-form-error" role="alert"></p><button type="submit" class="portal-secondary">Save name</button></form><p class="account-meta">'+(!savedName && displayName ? 'Using your sign-in profile name. You can choose a different name here.' : 'This is your private portal name.')+' Your public community name is managed separately.</p><p class="account-meta">Signing out leaves the draft on this device. On a shared device, remove it below after keeping any backup you need.</p><details class="account-settings"><summary>Privacy and saved data</summary><div class="portal-links"><button type="button" data-action="clear-device">Remove draft from this device</button><button type="button" class="account-danger" data-action="delete-data">Delete my saved portal data</button></div>' + clearDevice + deleteData + '</details></section></aside></div></div>';
+    const saveControls=canSave?savePanel(draft):'';
+    const savedPlans=items.length?'<details class="account-tools account-saved"'+(pending?.kind==='open'||pending?.kind==='delete'?' open':'')+'>'+
+      '<summary>My saved plans <span>'+items.length+'</span></summary>'+planList()+'</details>':'';
+    return '<div class="account-shell account-home">'+
+      '<div class="account-heading-row"><div><h1>'+greeting+'</h1></div>'+button('signout','Sign out',true)+'</div>'+
+      nextAction(draft,recent)+
+      '<div id="account-owner-console-entry" class="portal-actions account-owner-entry"'+(ownerEntry.userId===user?.id&&ownerEntry.authorized?'':' hidden')+'>'+ownerConsoleLink()+'</div>'+
+      migrationPanel()+restoreReview()+
+      saveControls+savedPlans+
+      '<section class="account-panel" id="account-alerts" hidden></section><section class="account-panel" id="planning-tips" hidden></section>'+
+      '<details class="account-tools account-profile"'+(manageData?' open':'')+'><summary>Profile and settings</summary>'+
+      '<div class="account-tool-body"><a href="portal.html?view=preferences">My preferences</a>'+
+      '<form id="account-profile-form">' + field('alias','What should we call you?',savedName,'placeholder="'+esc(displayName || 'Your name')+'" minlength="2" maxlength="60" autocomplete="nickname" required') + '<p class="account-form-error" role="alert"></p><button type="submit" class="portal-secondary">Save name</button></form><p class="account-meta">'+(!savedName && displayName ? 'Using your sign-in profile name. You can choose a different name here.' : 'This is your private portal name.')+' Your public community name is managed separately.</p><details class="account-settings"><summary>Privacy and saved data</summary><p class="account-meta">Signing out leaves your work on this device. On a shared device, back it up before removing it.</p><div class="portal-links"><button type="button" data-action="clear-device">Remove draft from this device</button><button type="button" class="account-danger" data-action="delete-data">Delete my saved portal data</button></div>' + clearDevice + deleteData + '</details></div></details></div>';
   }
+  function revealSaveForm(){
+    const form=$('account-save-form');
+    if(!form)return;
+    const panel=form.closest('details');
+    if(panel)panel.open=true;
+    form.scrollIntoView({block:'center'});
+    form.querySelector('input')?.focus({preventScroll:true});
+  }
+  window.addEventListener?.('hashchange',()=>{if(user&&location.hash==='#account-save-form')revealSaveForm();});
   function render(focus = false) {
+    saveReview=null;
     $('account-content').innerHTML = accountUnavailable ? recoveryBody() : mode === 'recovery' && authStatus.recovery ? authBody() : user ? dashboard() : authBody();
     if (pending?.kind === 'clear-device' || pending?.kind === 'delete-data') $('account-content').querySelector('.account-settings').open = true;
     // Email plan alerts list (plan-alerts.js). Renders nothing unless the site enables alerts.
@@ -168,7 +254,16 @@
     if (user && window.DegreeWelcome && $('planning-tips')) void window.DegreeWelcome.mount($('planning-tips'),items,recentPlan()?.id);
     if (focus) {$('account-content').querySelector('h1')?.setAttribute('tabindex','-1'); $('account-content').querySelector('h1')?.focus({preventScroll:true});}
     if (pending?.kind === 'open') requestAnimationFrame(()=>{const confirm=$('account-content').querySelector('[data-confirm-open]');confirm?.scrollIntoView?.({block:'center'});confirm?.focus?.({preventScroll:true});});
-    if(user&&location.hash==='#account-save-form')requestAnimationFrame(()=>{const form=$('account-save-form');form?.scrollIntoView({block:'center'});form?.querySelector('input')?.focus({preventScroll:true});});
+    if (pending?.kind==='delete') requestAnimationFrame(()=>{const confirm=$('account-content').querySelector('[data-confirm-delete]');confirm?.focus?.();});
+    if(user&&location.hash==='#account-save-form'&&!pending)requestAnimationFrame(revealSaveForm);
+    const badge=$('account-save-state'),review=saveReview;
+    if (badge && review && !review.conflict && typeof Account.saveState==='function') {
+      Account.saveState(user).then(state=>{
+        if(saveReview!==review || !badge.isConnected)return;
+        badge.textContent=review.expectedLink?state.label:'Not saved to your account';
+        if(review.expectedLink&&state.kind==='saved')badge.parentElement.firstChild.textContent='Save options';
+      }).catch(()=>{});
+    }
   }
   async function load({continueToRequested = false} = {}) {
     user = null; verifiedIdentity = null;
@@ -213,12 +308,12 @@
       } else if (action === 'signout') run(async () => {
         try {await Account.signOut();}
         catch {throw new Error('We couldn’t sign you out. Try again.');}
-        user = null; verifiedIdentity = null; items = []; pending = null; migration = null; migrationNotice = ''; accountUnavailable = false; mode = 'login'; authStatus.recovery = false;
+        user = null; verifiedIdentity = null; items = []; pending = null; conflictId=null; migration = null; migrationNotice = ''; accountUnavailable = false; mode = 'login'; authStatus.recovery = false;
         render(); notice(storageDraft() ? 'Signed out. Your plan on this device is still here.' : 'You’re signed out.');
       });
     } else if (b.dataset.openPlan) {pending = {kind:'open',id:b.dataset.openPlan}; render();}
     else if (b.dataset.deletePlan) {pending = {kind:'delete',id:b.dataset.deletePlan}; render();}
-    else if (b.dataset.confirmOpen) run(async () => {const result = await Account.openPlan(b.dataset.confirmOpen); if (result.restore.conflicts) {pending = null; await load(); notice('Your plan is open. Your current courses and notes were kept; older differences are available below.'); $('account-restore-review')?.scrollIntoView({block:'start'});} else location.assign('portal.html');});
+    else if (b.dataset.confirmOpen) run(async () => {const result = await Account.openPlan(b.dataset.confirmOpen); conflictId=null; if (result.restore.conflicts) {pending = null; await load(); notice('Your plan is open. Your current courses and notes were kept; older differences are available below.'); $('account-restore-review')?.scrollIntoView({block:'start'});} else location.assign(hasWorksheet(storageDraft())?'plan.html':'portal.html');});
     else if (b.dataset.confirmDelete) run(async () => {
       const item = items.find(value => value.id === b.dataset.confirmDelete); if (!item) throw new Error('Reload the saved-plan list and try again.');
       await Account.api('/plans/' + encodeURIComponent(item.id),{method:'DELETE',body:{revision:item.revision}});
@@ -258,7 +353,11 @@
           const consent = data.has('consent');
           if (consent) measureSave('save_requested');
           try {
-            const result = await Account.uploadDraft({title:data.get('title'),consent,update:submitter?.value === 'update'});
+            if(!saveReview)throw Error('Refresh the page to review your current plan.');
+            const {expectedOwnerId,expectedDraft,expectedLink}=saveReview;
+            const update=submitter?.value==='update';
+            if(update && !expectedLink)throw Error('Review your current plan before saving changes.');
+            const result = await Account.uploadDraft({title:data.get('title'),consent,update,expectedOwnerId,expectedDraft,...(update?{expectedLink}:{})});
             if (!result?.item?.id || !Number.isInteger(result.item.revision)) throw Error('We could not confirm the save. Check your saved plans before trying again.');
             if (consent) measureSave('account_plan_saved');
           } catch (cause) {
@@ -266,7 +365,7 @@
             throw cause;
           }
           // A dashboard refresh failure cannot undo an acknowledged save.
-          conflict = false; await load(); notice('Private plan saved to your account. Your school’s review status has not changed.');
+          conflictId = null; await load(); notice('Private plan saved to your account. Your school’s review status has not changed.');
         } else if (form.id === 'account-profile-form') {await Account.api('/profile',{method:'PATCH',body:{alias:data.get('alias')}}); await load(); notice('Your private portal name was updated.');}
         else if (form.id === 'account-delete-data-form') {
           await Account.api('/profile',{method:'DELETE',body:{confirmation:data.get('confirmation')}}); Account.clearLink(); pending = null; await load(); notice('Your saved portal data was deleted. Your sign-in identity and device draft were not deleted.');
@@ -276,7 +375,10 @@
         else if (form.id === 'account-migration-form' && e.status === 409) {
           migrationNotice = 'Your saved plans changed while we were moving them. Nothing on this device was changed. Review the latest list and keep a backup before trying again.';
           await loadMigration({keepNotice:true}); render(); notice('The move was paused so we can keep every saved plan safe.');
-        } else if (e.status === 409 && form.id === 'account-save-form') {conflict = true; render(); notice('This account plan changed on another device. Save a new copy or open the latest version.');}
+        } else if (form.id === 'account-save-form' && ['draft_changed','account_changed'].includes(e.code)) {
+          conflictId=null; pending=null;
+          try {await load();notice('Your plan or account changed. Review it before saving again.');} catch {await recoverAccount();}
+        } else if (e.status === 409 && form.id === 'account-save-form') {conflictId=saveReview?.expectedLink?.planId||null; render(); notice('This account plan changed on another device. Save a new copy or open the latest version.');}
         else if (form.id === 'account-auth-form' && e.field === 'password') passwordError(form,e.message);
         else if (form.id === 'account-auth-form' && recoveryAttempt && e.status === 401) {mode = 'forgot'; authStatus.recovery = false; error(''); render(true); notice('That reset link has expired. Enter your email and we’ll send a new one.');}
         else formError(form,e.message);

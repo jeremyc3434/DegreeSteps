@@ -72,6 +72,9 @@ function matchesBasic(p){
   if(!P.fitsFilters(fit(p),{...(filters.cbe?{competencyBased:true}:{}),...(filters.pace?{selfPaced:filters.pace==='self-paced'}:{}),...(filters.billing?{billing:filters.billing}:{})}))return false;
   if(filters.share&&(share(p)===null||share(p)*100<Number(filters.share)))return false;
   if(filters.budget&&!personalEnabled){const e=info(p).estimate;if(!e||e.partial===true||!Number.isFinite(e.max)||e.max>Number(filters.budget))return false;}
+  return matchesQuery(p);
+}
+function matchesQuery(p){
   const q=norm(filters.q).replace(/\bsports\b/g,'sport').trim();
   if(q){const hay=norm([p.school,p.title,levels[p.level],...(info(p).subjects||[]).map(id=>index.subjects[id]||id)].join(' ')).replace(/\bsports\b/g,'sport'),short=aliasesFor(p.school).split(' ').filter(Boolean);if(!q.split(/\s+/).every(word=>hay.includes(word)||short.includes(word)))return false;}
   return true;
@@ -87,7 +90,7 @@ function courseCount(){try{return window.DegreeMyCourses?.read().learning.length
 function pathStatus(){
   const card=$('start-path-courses'),note=$('start-path-courses-note'),count=courseCount(),label=count+' course'+(count===1?'':'s');if(!card||!note)return;
   card.href=personalAvailable?'#start-count':'import-courses.html?from=degrees';card.classList?.toggle('start-path-on',personalAvailable&&personalEnabled);
-  note.textContent=personalAvailable?(personalEnabled?'Degrees below are ranked by your '+label+'.':'Rank the degrees below by your '+label+'.'):'Upload a transcript or spreadsheet. We match it to degrees.';
+  note.textContent=personalAvailable?(personalEnabled?'Degrees below are ranked by your '+label+'.':'Rank the degrees below by your '+label+'.'):'Match your transcript or spreadsheet.';
 }
 function personalStatus(){
   $('start-personal-label').hidden=!personalAvailable;$('start-personal').checked=personalEnabled;$('start-sort-fit').hidden=!personalAvailable;
@@ -96,7 +99,7 @@ function personalStatus(){
   const status=$('start-personal-status');status.setAttribute('aria-busy',String(personalPending));
   $('start-personal-retry').hidden=!personalError;
   status.textContent=personalError||(!personalEnabled?'':personalPending?'Matching your courses with '+personalTotal+' ready plans… '+personalChecked+' checked.':personalComplete?'Your courses checked against '+personalTotal+' ready plan'+(personalTotal===1?'':'s')+'. Finished and unfinished coursework stay separate.':'');
-  const budget=$('start-budget').closest('label')?.querySelector('span');if(budget)budget.textContent=personalEnabled?'Remaining planning range up to':'Planning range up to';
+  const budget=$('start-budget').closest('label')?.querySelector('span');if(budget)budget.textContent=personalEnabled?'Remaining cost up to':'Estimated cost up to';
 }
 function queuePersonal(){
   if(!personalEnabled||!personalController){personalStatus();return;}
@@ -135,7 +138,9 @@ function sorted(list){
       const rank=p=>costText(p)?partialCost(p)?1:0:2;
       return rank(a)-rank(b)||last(info(a).estimate?.min)-last(info(b).estimate?.min);
     },
-    outside:(a,b)=>(share(b)??-1)-(share(a)??-1),
+    // Give people something they can use immediately. Keep request-only
+    // degrees reachable below buildable results, sorted by the same share.
+    outside:(a,b)=>Number(canBuild(b))-Number(canBuild(a))||(share(b)??-1)-(share(a)??-1),
     time:(a,b)=>personalEnabled&&personalComplete?(personalOrder?.get(a.id)??Infinity)-(personalOrder?.get(b.id)??Infinity):last(months(a))-last(months(b)),
     az:(a,b)=>a.title.localeCompare(b.title)
   }[filters.sort]||(()=>0);
@@ -197,7 +202,7 @@ function card(p){
     +(needsConfirmation(p)?'<span class="start-badge">Needs school confirmation</span>':'')+'</div>'
     +(badges.length?'<ul class="start-fit-badges" aria-label="Program features">'+badges.map(label=>'<li>'+esc(label)+'</li>').join('')+'</ul>':'')
     +(personalEnabled?personalCard(p):'<div class="start-stats"><div class="start-stat"><span>'+costLabel(p)+'</span><strong'+(cost?' title="'+esc(costRange(p))+' before aid" aria-label="'+esc(costRange(p))+' before aid"':'')+'>'+(cost?esc(cost):'Ask the school')+'</strong>'+(partialCost(p)?'<small>'+esc(costMissing(p))+'</small>':cost?'<small>before aid</small>':'')+'</div>'
-    +'<div class="start-stat start-stat-accent"><span>Low-cost '+unit(p)+'</span><strong>'+(s?s.outside+' of '+s.total:'—')+'</strong>'+(s?'<small class="start-college-work"><b>'+esc(s.university)+'</b> '+unit(p)+' at the university in this plan</small>':'')+'</div></div>')
+    +'<div class="start-stat start-stat-accent"><span>Low-cost '+unit(p)+'</span><strong>'+(s?s.outside+' of '+s.total:'—')+'</strong>'+(s?'<small class="start-college-work"><b>'+esc(s.university)+'</b> '+unit(p)+' at the university</small>':'')+'</div></div>')
     +(P.requirementsHTML?.(f,{compact:true})||'')
     +(canBuild(p)&&needsConfirmation(p)?confirmNote(p):'')
     +(canBuild(p)?'<div class="start-card-actions"><a class="start-card-cta" data-build-plan="'+esc(p.id)+'" href="'+esc(personalReady(p)?personalLink(p):creditsUrl(p))+'">'+(personalReady(p)?'Review my plan':'Build this plan')+'</a>'
@@ -227,11 +232,18 @@ function renderDegree(){
   const list=sorted(rows.filter(matches)),built=list.filter(canBuild).length,pending=list.filter(p=>canBuild(p)&&needsConfirmation(p)).length,blocked=list.length-built;
   // Plans that need school confirmation are buildable when only course rows are unsettled; the rest wait on a school rule.
   $('start-count').textContent=list.length?list.length+' degree'+(list.length===1?'':'s')+(pending||blocked?' · '+built+' ready to build'+(pending?' ('+pending+' need'+(pending===1?'s':'')+' school confirmation)':'')+(blocked?' · '+blocked+' not ready yet':''):''):filters.q.trim()?'No matches for “'+filters.q.trim()+'”. Try a school name or subject, or request this degree.':'No degrees match. Try fewer filters.';
-  $('start-results').innerHTML=licensedIntent?licensedHTML(list):list.slice(0,limit).map(card).join('')||(filters.q.trim()?'<div class="start-empty start-empty-search"><a class="start-primary" href="/request-plan.html">Request this degree</a> <button type="button" class="start-text-link" id="start-clear-search">Clear search</button></div>':'<div class="start-empty"><p>No degree plan matches these choices yet.</p><button type="button" class="start-secondary" id="start-clear">Clear filters</button> <a href="request-plan.html">Build from a degree link</a></div>');
+  // If the search is good, give the student a way to keep it. Never
+  // broaden a licensed career to general degree matches.
+  const excluded=!licensedIntent&&!list.length&&filters.q.trim()?rows.filter(matchesQuery).length:0;
+  if(excluded)$('start-count').textContent='Your filters hide '+excluded+' match'+(excluded===1?'':'es')+' for “'+filters.q.trim()+'”.';
+  const retry=excluded?'<button type="button" class="start-primary" id="start-keep-search">Show matches without filters</button>':'<a class="start-primary" href="/request-plan.html">Request this degree</a>';
+  $('start-results').innerHTML=licensedIntent?licensedHTML(list):list.slice(0,limit).map(card).join('')||
+    (filters.q.trim()?'<div class="start-empty start-empty-search">'+retry+' <button type="button" class="start-text-link" id="start-clear-search">Clear search</button></div>':
+      '<div class="start-empty start-empty-search"><button type="button" class="start-secondary" id="start-clear">Clear filters</button> <a href="request-plan.html">Build from a degree link</a></div>');
   // With no plan researched for the chosen career there is nothing to filter, so the filters and count step aside.
   // While a phone search has text, the three starting paths step aside so the matches sit near the search box (start.css).
   document.body?.classList?.toggle('start-searching',Boolean(filters.q.trim()));
-  const licensedEmpty=licensedIntent&&!list.length;$('start-filters').hidden=licensedEmpty;$('start-search-block').hidden=licensedEmpty;$('start-sort-row').hidden=licensedEmpty;$('start-active-filters').hidden=licensedEmpty;$('start-count').hidden=licensedEmpty;
+  const licensedEmpty=licensedIntent&&!list.length;$('start-filters-drawer').hidden=licensedEmpty;$('start-filters').hidden=licensedEmpty;$('start-search-block').hidden=licensedEmpty;$('start-sort-row').hidden=licensedEmpty;$('start-active-filters').hidden=licensedEmpty;$('start-count').hidden=licensedEmpty;
   $('start-more').hidden=list.length<=limit;
   foldPhoneNotes();
   chipGroup('start-subjects','subject',Object.entries(index.subjects).filter(([id])=>rows.some(p=>(info(p).subjects||[]).includes(id))),filters.subject);
@@ -239,8 +251,8 @@ function renderDegree(){
   chipGroup('start-formats','format',Object.entries(formats).filter(([id])=>rows.some(p=>(p.modalities||[]).includes(id))),filters.format);
   $('start-sort').value=filters.sort;$('start-confirm').checked=filters.confirm;
   for(const key of ['pace','billing','share','budget'])$('start-'+key).value=filters[key];$('start-cbe').checked=filters.cbe;
-  const active=[['q',filters.q?'Search: '+filters.q:''],['subject',index.subjects[filters.subject]],['level',levels[filters.level]],['format',formats[filters.format]],['pace',paceLabels[filters.pace]],['billing',billingLabels[filters.billing]],['cbe',filters.cbe?'Competency-based (CBE)':''],['share',filters.share?'At least '+filters.share+'% transfer coursework':''],['budget',filters.budget?'Plan range up to '+money(Number(filters.budget)):'']].filter(([,label])=>label);
-  $('start-active-filters').innerHTML=active.map(([key,label])=>'<button type="button" data-clear-filter="'+key+'" aria-label="Remove filter: '+esc(label)+'">'+esc(label)+' <span aria-hidden="true">×</span></button>').join('')+(active.length?'<button type="button" data-clear-all>Clear filters</button>':'');
+  const active=[['q',filters.q?'Search: '+filters.q:''],['subject',index.subjects[filters.subject]],['level',levels[filters.level]],['format',formats[filters.format]],['pace',paceLabels[filters.pace]],['billing',billingLabels[filters.billing]],['cbe',filters.cbe?'Competency-based (CBE)':''],['share',filters.share?'At least '+filters.share+'% transfer coursework':''],['budget',filters.budget?(personalEnabled?'Remaining cost up to ':'Estimated cost up to ')+money(Number(filters.budget)):''],['confirm',!filters.confirm?'Hide plans needing confirmation':'']].filter(([,label])=>label);
+  $('start-active-filters').innerHTML=active.map(([key,label])=>'<button type="button" data-clear-filter="'+key+'" aria-label="Remove filter: '+esc(label)+'"><span>'+esc(label)+'</span><span aria-hidden="true">×</span></button>').join('')+(active.length>1?'<button type="button" data-clear-all>Clear filters</button>':'');
   // After Help me choose, phones lead with the results: the three starting paths and the long note step aside (start.css).
   $('start-step-degree')?.classList?.toggle?.('start-after-quiz',Boolean(quizIntent));
   const quizLink=degreeParams();quizLink.set('step','quiz');$('start-quiz-link').href='start.html?'+quizLink;
@@ -318,10 +330,17 @@ document.addEventListener('click',event=>{
   if(chip){filters[chip.dataset.filter]=chip.dataset.value;limit=12;renderDegree();syncUrl();const again=document.querySelector('[data-filter="'+chip.dataset.filter+'"][data-value="'+CSS.escape(chip.dataset.value)+'"]');again?.focus();return;}
   if(event.target.id==='start-more'){limit+=12;renderDegree();return;}
   if(event.target.id==='start-clear-search'){filters.q='';$('start-q').value='';limit=12;renderDegree();syncUrl();$('start-q').focus();return;}
-  if(event.target.id==='start-clear'){Object.assign(filters,filterDefaults);$('start-q').value='';renderDegree();syncUrl();return;}
+  if(event.target.id==='start-clear'||event.target.id==='start-keep-search'){
+    const q=event.target.id==='start-keep-search'?filters.q:'';
+    Object.assign(filters,filterDefaults,{q,sort:filters.sort});$('start-q').value=q;limit=12;
+    renderDegree();syncUrl();$('start-count').focus();return;
+  }
   const answer=event.target.closest?.('[data-quiz-answer]');
   if(answer){const id=quizItem().id;answers[id]=answer.dataset.quizAnswer;if(id==='purpose'){if(answers.purpose==='licensed')delete answers.subject;else delete answers.career;}if(quizAt<quiz.length-1){quizAt++;renderQuiz();$('start-quiz-question')?.setAttribute('tabindex','-1');$('start-quiz-question')?.focus();}else finishQuiz();return;}
   if(event.target.id==='start-quiz-back'){event.preventDefault();if(quizAt>0){quizAt--;renderQuiz();}return;}
+});
+$('start-q').addEventListener('keydown',event=>{
+  if(event.key==='Enter'&&!event.isComposing){event.preventDefault();$('start-count').focus();}
 });
 $('start-q').addEventListener('input',()=>{filters.q=$('start-q').value;limit=12;renderDegree();syncUrl();});
 $('start-sort').addEventListener('change',()=>{filters.sort=$('start-sort').value;renderDegree();syncUrl();});
