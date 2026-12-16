@@ -46,10 +46,12 @@
       if(!paths.has(url.pathname))return null;
       const query=new URLSearchParams();
       if(url.pathname==='/assignment.html'){
-        // Resume one existing project. Assignment text and other parameters stay out of auth.
+        // Resume one existing project. Allow only a known step, never assignment text.
         const ids=url.searchParams.getAll('id');
         if(ids.length!==1||!assignmentId.test(ids[0]))return null;
         query.set('id',ids[0]);
+        const steps=url.searchParams.getAll('step');
+        if(steps.length===1 && ['understand','outline','write','check','work','answers'].includes(steps[0]))query.set('step',steps[0]);
       }else if(url.pathname==='/school.html'){
         const school=url.searchParams.get('school'),template=url.searchParams.get('template');
         if(bounded(school))query.set('school',school);

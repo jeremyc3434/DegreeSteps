@@ -10,7 +10,7 @@
     try{returnStorage?.removeItem('degreesteps-plan-save-intent-v1');}catch{}
   }
   // Keep the return destination on a cancelled sign-in, never permission to upload.
-  if(params.has('authError')||params.get('mode')==='recovery')forgetSaveConsent();
+  if(params.has('authError')||params.get('mode')==='recovery'||returnPath==='/account.html')forgetSaveConsent();
   const savedDestination = Return?.isSavedDestination?.(returnPath) === true;
   let user = null, items = [], authStatus = {configured:false,providers:[]}, mode = params.get('mode') === 'recovery' ? 'recovery' : params.get('mode') === 'signup' ? 'signup' : 'login', pending = null, conflictId = null;
   let saveReview = null;
@@ -373,7 +373,15 @@
     try {await action();} catch (e) {if (['storage_unavailable','storage_not_configured'].includes(e.code)) await recoverAccount(); else error(e.message);} finally {actionPending = false;}
   }
   document.addEventListener('click',event => {
-    const b = event.target.closest('button'); if (!b) return;
+    const b = event.target.closest('button');
+    if (!b) {
+      // Leaving for another page cancels this save. Google must retain it.
+      const link=event.target.closest('a[href]');
+      if(!user && link && !link.classList.contains('account-google')){
+        forgetSaveConsent(); Return?.clear(returnStorage);
+      }
+      return;
+    }
     if (b.dataset.action) {
       const action = b.dataset.action;
       if (['login-mode','signup-mode','forgot-mode'].includes(action)) {

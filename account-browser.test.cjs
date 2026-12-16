@@ -186,6 +186,15 @@ function saveSignals(page) {
     assert(!page.url().includes('example.test'));
     assert(!await page.evaluate(()=>JSON.stringify([sessionStorage,localStorage]).includes('@example.test')));
   });
+  await test('leaving signup to explore cancels the previous request to save',async()=>{
+    const {page,state}=await setup({signedIn:false,hash:'?mode=signup&returnTo=%2Fplan.html'});
+    await page.evaluate(()=>sessionStorage.setItem('degreesteps-plan-save-intent-v1','previous'));
+    await page.locator('.account-auth-foot a[href="start.html"]').click();
+    await page.waitForURL('**/start.html');
+    assert.equal(await page.evaluate(()=>sessionStorage.getItem('degreesteps-plan-save-intent-v1')),null);
+    assert.equal(await page.evaluate(()=>sessionStorage.getItem('degreepath-auth-return-v1')),null);
+    assert.deepEqual(state.writes,[]);
+  });
   await test('Google-only and temporarily unavailable providers have no dead email controls',async()=>{
     for (const providers of [['google'],[]]) {
       const {page,state}=await setup({signedIn:false,providers});

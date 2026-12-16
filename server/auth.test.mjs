@@ -40,6 +40,9 @@ test('browser, login and auth callbacks agree on assignment, credit and weekly r
  const project='/assignment.html?id=55b6b18c-05e8-454a-b4cf-22d0be745323';
  for(const [returnTo,expected] of [
   [project+'&notes=PRIVATE&next=https://example.invalid#PRIVATE',project],
+  [project+'&step=write&notes=PRIVATE',project+'&step=write'],
+  [project+'&step=PRIVATE',project],
+  [project+'&step=write&step=check',project],
   ['/week.html?notes=PRIVATE','/week.html'],
   ['/credits-worth.html?records=PRIVATE','/credits-worth.html'],
   ['/assignment.html',null],
@@ -302,6 +305,17 @@ test('email signup and recovery use PKCE and do not disclose account existence',
  const unknown=fixture(()=>answer({error:'User not found'},404)), existing=fixture(()=>answer({}));
  const a=await call(unknown.env,'/api/auth/forgot',{method:'POST',body:{email:'unknown@example.com'}}),b=await call(existing.env,'/api/auth/forgot',{method:'POST',body:{email:'student@example.com'}});
  assert.equal(a.status,b.status);assert.equal(a.data.message,b.data.message);assert(!JSON.stringify(a.data).includes('not found'));
+});
+
+test('a reset in a new tab returns through password entry with only a safe destination',async()=>{
+ const {env}=fixture(c=>c.url.pathname.endsWith('/recover')?answer({}):c.url.pathname.endsWith('/token')?answer(tokens):answer(verified));
+ for (const [returnTo,expected] of [['/courses.html?notes=PRIVATE','/courses.html'],['https://example.invalid',null]]){
+  const start=await call(env,'/api/auth/forgot',{method:'POST',body:{email:'student@example.com',returnTo}});
+  const callback=await call(env,'/auth/complete?code=reset-code',{cookie:cookieJar(start.response)});
+  const path=callback.response.headers.get('Location');
+  assert.equal(path,'/account.html?mode=recovery'+(expected?'&returnTo='+encodeURIComponent(expected):''));
+  assert.equal(AccountReturn.resolve(new URL(path,origin).search,null,origin),expected||'/account.html');
+ }
 });
 
 test('a completed recovery flow opens password entry and password changes revoke and clear the local session',async()=>{

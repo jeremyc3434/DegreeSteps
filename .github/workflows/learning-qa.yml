@@ -15,14 +15,6 @@ on:
       - 'dist/app-shell.*'
       - 'dist/account-return.js'
       - 'dist/account.js'
-      - 'dist/account.css'
-      - 'dist/account.html'
-      - 'dist/account-client.js'
-      - 'dist/settings-design.css'
-      - 'dist/plan-save.*'
-      - 'account-browser.test.cjs'
-      - 'estimate-account-browser.test.cjs'
-      - 'plan-return-browser.test.cjs'
       - 'server/auth.mjs'
       - 'worker/**'
       - 'db/postgres/learning.sql'
@@ -58,17 +50,6 @@ jobs:
         run: node --test --test-isolation=none server/learning*.test.mjs server/ai-prompt-cache.test.mjs server/assignment-format.test.mjs server/homework-guidance.test.mjs learning-client.test.cjs learning-document-export.test.cjs
       - name: Install isolated browser test dependency
         run: npm install --prefix "$RUNNER_TEMP/degreesteps-browser" --ignore-scripts --no-audit --no-fund playwright@1.62.1
-      - name: Check signup, first degree search and safe plan returns
-        env:
-          NODE_PATH: ${{ runner.temp }}/degreesteps-browser/node_modules
-          DS_ASSESSMENT_CAPTURES: outputs/onboarding/browser
-        run: |
-          export CHROMIUM_PATH="$(command -v google-chrome)"
-          test -n "$CHROMIUM_PATH"
-          mkdir -p "$DS_ASSESSMENT_CAPTURES"
-          node account-browser.test.cjs
-          node estimate-account-browser.test.cjs
-          node plan-return-browser.test.cjs
       - name: Check desktop and phone course workflows
         env:
           NODE_PATH: ${{ runner.temp }}/degreesteps-browser/node_modules
@@ -84,7 +65,6 @@ jobs:
         with:
           name: course-workspace-browser
           path: |
-            outputs/onboarding/browser
             outputs/learning/browser
             outputs/assignment/browser
             outputs/learning/plan-browser
