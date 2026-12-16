@@ -225,3 +225,185 @@ test('next tasks respect pending evaluations and student tasks that are still in
  assert.match(html,/data-plan-task="check-transfer-deadline".*data-plan-task="review-plan"/);
  assert.doesNotMatch(html,/request-school-feedback|review-school-feedback/);
 });
+
+test('correcting enrollment after a reload restores the original school without reverting unrelated edits',()=>{
+ const state=setup(),draft=Journey.buildDraft(state,catalog,models);
+ const prior={learnerStage:'enrolled',currentSchool:'University of Massachusetts Global',currentProgram:'Business MyPath',planningIntent:'finish-current'};
+ for(const original of [state,{...state,profile:{...state.profile,...prior}}]){
+   const yes=Home.answerEnrollment(original,draft,'yes');
+   assert.equal(yes.profile.currentSchool,draft.program.school);
+   assert.equal(yes.profile.currentProgram,undefined);
+   assert.equal(yes.profile.planningIntent,undefined);
+   const restored=Journey.initialize(yes,null,catalog);
+   restored.profile.state='AZ';
+   const corrected=Home.answerEnrollment(restored,draft,'no');
+   assert.deepEqual(corrected.profile,{...original.profile,state:'AZ'});
+   assert.equal(corrected.journey.enrollmentEdit,undefined);
+   assert.equal(Home.enrollmentAt(corrected,draft),false);
+ }
+ const changed=Home.answerEnrollment(state,draft,'yes');
+ Object.assign(changed.profile,prior);
+ assert.deepEqual(Home.answerEnrollment(changed,draft,'no').profile,changed.profile);
+ assert.equal(Home.enrollmentAt(changed,{program:{school:'University of Massachusetts'}}),false,'A shared name does not establish enrollment at a different school');
+});
+
+function universityOnly(){
+ const state=setup();
+ state.scenarios[state.selectedPathwayId]={providers:[]};
+ return state;
+}
+function recordAll(state,status){
+ const draft=Journey.buildDraft(state,catalog,models);
+ for(const row of draft.plan.rows){
+   const req=draft.program.requirements.find(r=>r.id===row.requirementId);
+   state=Sheet.recordProgress(state,draft.program,req,row.option,status,{confirmation:status==='confirmed'});
+ }
+ return state;
+}
+
+test('university requirements open the exact course and never recommend an unselected or unresolved slot',()=>{
+ const state=universityOnly(),draft=Journey.buildDraft(state,catalog,models);
+ draft.plan.personalTasks=[{message:'Get approval before buying outside courses.'}];
+ const first=Home.nextWin(state,draft);
+ assert.equal(first.id,'school');assert.equal(first.requirementId,'enc1010');
+ assert.equal(first.href,'plan.html?course=enc1010');assert.match(first.title,/Writing for Success/);
+ const row=draft.plan.rows[0];
+ for(const option of [null,{...row.option,selectionRequired:true,title:'Unsourced placeholder'}]){
+   draft.plan.rows=[{...row,option}];
+   const open=Home.nextWin(state,draft);
+   assert.equal(open.id,'requirement-review');assert.equal(open.href,'plan.html?course=enc1010');
+   assert.doesNotMatch(open.title,/Unsourced placeholder/);
+ }
+ for(const rows of [[],[{...row,status:'unresolved'}],draft.program.requirements.map(r=>({status:'confirmed',requirementId:r.id,credits:r.credits}))]){
+   draft.plan.rows=rows;
+   const pending=Home.nextWin(state,draft);
+   assert.equal(pending.href,'plan.html?task=checks');
+   assert.doesNotMatch(pending.title,/finished|graduat/i);
+ }
+});
+
+test('the final action uses actual coursework, distinguishes school review, and changes after a correction',()=>{
+ const Checklist=require('./dist/student-checklist.js');
+ const reported=recordAll(universityOnly(),'completed');
+ const first=win(reported);
+ assert.equal(first.id,'final-review');assert.equal(first.taskId,'request-school-feedback');
+ assert.equal(first.href,'plan.html#sheet-task-panel');
+ let current=reported;
+ for(const [taskId,status] of [['request-school-feedback','waiting'],['review-school-feedback','done']]){
+   const draft=Journey.buildDraft(current,catalog,models);
+   current=Checklist.apply(current,draft,{type:'set-task',taskId,status,planContext:Checklist.build(current,draft).planContext});
+   const next=win(current);
+   assert.equal(next.id,'final-review');
+   if(status==='waiting')assert.equal(next.taskId,'review-school-feedback');
+   else assert.equal(next.href,'plan.html?course=enc1010','The checklist alone cannot award school confirmation');
+ }
+ const confirmed=recordAll(reported,'confirmed'),before=JSON.stringify(confirmed),graduation=win(confirmed);
+ assert.equal(graduation.id,'graduation');assert.equal(graduation.taskId,'apply-to-graduate');
+ assert.equal(graduation.href,'plan.html#sheet-task-panel');assert.match(graduation.title,/degree audit/);
+ assert.equal(JSON.stringify(confirmed),before);
+ const remaining=Journey.buildDraft(confirmed,catalog,models);
+ remaining.program={...remaining.program,obligations:[{id:'portfolio',title:'Submit final portfolio'}]};
+ const obligation=Home.nextWin(confirmed,remaining);
+ assert.equal(obligation.id,'final-review');assert.match(obligation.taskId,/^obligation-/);assert.equal(obligation.title,'Submit final portfolio');
+ remaining.match.completed[0].status='reported';
+ assert.equal(Home.nextWin(confirmed,remaining).id,'requirement-review');
+ const corrected=Sheet.correctProgress(confirmed,confirmed.learning[0].id,'in-progress',{confirmation:true});
+ const taking=win(corrected);
+ assert.equal(taking.id,'taking');assert.equal(taking.requirementId,'enc1010');
+ assert.equal(taking.href,'courses.html?tab=mine&record='+confirmed.learning[0].id);
+});
+
+test('Liberty enrollment answers switch the active school tasks and preserve the current program',()=>{
+ const Checklist=require('./dist/student-checklist.js');
+ const start=Sheet.selectPathway(setup(),catalog.pathways.find(p=>p.modelId==='liberty-business-residential'));
+ const draft=Journey.buildDraft(start,catalog,models);
+ const tasks=state=>Checklist.build(state,Journey.buildDraft(state,catalog,models)).tasks.map(t=>t.id);
+ assert.equal(Home.nextWin(start,draft).id,'enrollment');
+ const yes=Home.answerEnrollment(start,draft,'yes');
+ assert.equal(win(yes).id,'preapproval');
+ const active=tasks(yes);
+ assert(active.includes('outside-course-approval'));assert(active.includes('current-degree-audit'));
+ assert(!active.includes('enroll-at-school'));assert(!active.includes('check-application-deadline'));
+ const enrolled=structuredClone(start);
+ Object.assign(enrolled.profile,{learnerStage:'enrolled',currentSchool:'Liberty University',currentProgram:'Accounting',planningIntent:'finish-current'});
+ const no=Home.answerEnrollment(enrolled,draft,'no');
+ assert.deepEqual(no.profile,enrolled.profile);
+ const applying=tasks(no);
+ assert(applying.includes('enroll-at-school'));assert(applying.includes('check-application-deadline'));
+ assert(!applying.includes('outside-course-approval'));assert(!applying.includes('current-degree-audit'));
+ assert.equal(win(no).id,'first-course');
+ for (const alias of ['Liberty U','LU']){
+   enrolled.profile.currentSchool=alias;
+   assert.equal(win(enrolled).id,'enrollment');
+   const clarified=Home.answerEnrollment(enrolled,draft,'yes');
+   assert.equal(clarified.profile.currentProgram,'Accounting');
+   assert.equal(win(clarified).id,'preapproval');
+ }
+});
+
+test('school-wide approval stays visible while waiting and follows the exact school and program',()=>{
+ const Checklist=require('./dist/student-checklist.js');
+ const state=setup(),draft=Journey.buildDraft(state,catalog,models);
+ draft.plan.personalTasks=[{message:'Submit a Future Course Request before registering for any outside course.'}];
+ const yes=Home.answerEnrollment(state,draft,'yes');
+ const change=(s,status)=>Checklist.apply(s,draft,{type:'set-task',taskId:'outside-course-approval',status,notes:'My prior note',planContext:Checklist.build(s,draft).planContext});
+ const waiting=change(yes,'waiting'),pending=Home.nextWin(waiting,draft);
+ assert.equal(pending.id,'approval-waiting');assert.equal(pending.taskId,'outside-course-approval');
+ assert.equal(pending.href,'plan.html#sheet-task-panel');
+ assert.doesNotMatch(JSON.stringify(pending),/start|buy|My prior note/i);
+ const done=change(waiting,'done');
+ assert.equal(Home.nextWin(done,draft).id,'first-course');
+ for(const previous of [waiting,done]){
+   const changed=structuredClone(previous);
+   changed.profile.currentProgram='New concentration';
+   const task=Checklist.build(changed,draft).tasks.find(t=>t.id==='outside-course-approval');
+   assert.equal(task.status,'todo');assert.equal(task.notes,'My prior note');
+   assert.equal(Home.nextWin(changed,draft).id,'preapproval');
+   const liberty=Sheet.selectPathway(previous,catalog.pathways.find(p=>p.modelId==='liberty-business-residential'));
+   const switched=Home.answerEnrollment(liberty,Journey.buildDraft(liberty,catalog,models),'yes');
+   assert.equal(win(switched).id,'preapproval');
+ }
+});
+
+test('WGU transfer cutoff precedes new outside coursework and leaves existing progress editable',()=>{
+ const Catalog=require('./dist/program-catalog.js'),Checklist=require('./dist/student-checklist.js');
+ const registry=Catalog.attachRegistry(Catalog.merge(catalog,require('./dist/data/program-catalog.json')),require('./dist/data/curriculum-registry.json'));
+ const model=require('./dist/data/curricula/wgu.json').models.find(m=>m.id==='curriculum-wgu-catalog-ecceaa488637ac83');
+ const route=registry.pathways.find(p=>p.modelId===model.id);
+ const state=Journey.initialize(Sheet.selectPathway(Sheet.initialize(null,null,registry),route),null,registry);
+ state.profile.hasPrior='none';
+ state.journey.answers={...state.journey.answers,prior:'none'};
+ const draft=s=>Journey.buildDraft(s,registry,[model]);
+ const initial=draft(state),ask=Home.nextWin(state,initial);
+ assert.equal(ask.id,'enrollment');assert.match(ask.detail,/5th of the month before your first term/);
+ assert.doesNotMatch(ask.detail,/approval/);
+ const unbound=structuredClone(initial);
+ unbound.program.pacePolicy.transcriptDeadline.sourceIds=['no-source'];
+ assert.doesNotMatch(Home.nextWin(state,unbound).detail,/5th/);
+ const enrolled=Home.answerEnrollment(state,initial,'yes'),d=draft(enrolled);
+ const before=JSON.stringify(enrolled);
+ const next=Home.nextWin(enrolled,d),tasks=Checklist.build(enrolled,d).tasks;
+ assert.equal(next.id,'transfer-cutoff');assert.equal(next.taskId,'current-degree-audit');
+ assert.equal(next.href,'plan.html#sheet-task-panel');assert.match(next.detail,/first term/);
+ assert.doesNotMatch(JSON.stringify(next),/start|buy|approval|Study\.com|Sophia/i);
+ assert(!tasks.some(task=>['outside-course-approval','enroll-at-school'].includes(task.id)));
+ const source=model.sources.find(s=>s.id===model.pacePolicy.transcriptDeadline.sourceIds[0]);
+ assert.equal(tasks.find(task=>task.id===next.taskId).sources[0].url,source.url);
+ const row=d.plan.rows.find(r=>r.option.provider==='Study.com');
+ const entry=tasks.find(task=>task.requirementIds?.includes(row.requirementId));
+ assert.match(entry.title,/^Review/);assert.match(entry.detail,/first term/);
+ assert.equal(JSON.stringify(enrolled),before);
+ const req=model.requirements.find(r=>r.id===row.requirementId);
+ const taking=Sheet.recordProgress(enrolled,model,req,row.option,'in-progress'),progress=Home.nextWin(taking,draft(taking));
+ assert.equal(progress.id,'taking');assert.match(progress.href,/courses\.html\?tab=mine&record=/);
+ assert.match(progress.detail,/first term/);assert.doesNotMatch(progress.title,/Continue/);
+ const prospective=Home.answerEnrollment(enrolled,d,'no');
+ const course=Home.nextWin(prospective,draft(prospective));
+ assert.equal(course.id,'first-course');assert.match(course.detail,/5th of the month/);
+ const other=structuredClone(state);
+ Object.assign(other.profile,{learnerStage:'enrolled',planningIntent:'finish-current',currentSchool:'UMass Global'});
+ assert(Checklist.build(other,draft(other)).tasks.some(task=>task.id==='check-transfer-deadline'));
+ const university=structuredClone(state);
+ university.scenarios[model.id]={providers:[]};
+ assert.equal(Home.nextWin(university,draft(university)).id,'school');
+});

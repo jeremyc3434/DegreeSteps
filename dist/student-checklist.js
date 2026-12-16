@@ -81,6 +81,16 @@
     if (value && typeof value === 'object') return Object.fromEntries(Object.keys(value).sort().filter(key=>!excluded.test(key) && value[key] !== undefined).map(key=>[key,academic(value[key],depth+1)]));
     return value;
   }
+  // Match the per-school answers stored by DegreePlanHome, including old No
+  // answers. The checklist also runs on pages without the planner scripts.
+  function enrollmentAnswer(state,draft) {
+    const key = value => text(value).toLowerCase().replace(/[^a-z0-9]+/g,' ').replace(/\b(?:the|university|college|univ)\b/g,' ').replace(/\s+/g,' ').trim();
+    const target = key(draft.program?.school || draft.pathway?.school || state.profile?.school);
+    if (!target) return undefined;
+    if (list(state.journey?.notEnrolledAt).includes(target)) return false;
+    if (state.profile?.learnerStage==='enrolled' && key(state.profile.currentSchool)===target) return true;
+    return undefined;
+  }
   function context(state,draft) {
     const pathway=object(draft.pathway),program=object(draft.program),p=object(state.profile),j=object(state.journey);
     const target=state.sheet?.isExample!==true && Boolean(text(state.selectedPathwayId) || text(p.pathwayId) || text(p.school||p.schoolChoice) && text(p.degree));
@@ -107,10 +117,25 @@
     const choices = value => ({providers:effectiveProviders(value),allowConditional:value.allowConditional!==false,useWaivers:value.useWaivers===true,optionSelections:object(value.optionSelections)});
     if (draft.state && JSON.stringify(academic(choices(scenario)))!==JSON.stringify(academic(choices(draftScenario)))) invalid('Your course choices changed. Open the current plan before saving checklist tasks.');
     const profile = Object.fromEntries(['school','schoolChoice','degree','pathwayId','goal','degreeLevel','field','modality','classroomImportance','country','state','militaryStatus','militaryBranch','militaryRecords','militaryOccupation','hasPrior','assessmentPreference','proctoringPreference',...['learnerStage','currentSchool','currentProgram','planningIntent'].filter(key=>own(p,key))].map(key=>[key,p[key]]));
+    // The profile already binds Yes to the school. Only the matching No
+    // changes the review context when the original profile stays intact.
+    if (enrollmentAnswer(state,draft)===false) profile.declinedTargetEnrollment=true;
     const signature=hash(JSON.stringify(academic({version:1,scope,target,profile,learning:list(state.learning),scenario:choices(scenario),pathway:{id:pathway.id,modelId:pathway.modelId,school:pathway.school,title:pathway.title,sources:pathway.sources,constraints:pathway.constraints},program:draft.program||null,rows:list(draft.plan?.rows),validation:draft.plan?.validation,targetIssues:draft.targetIssues,targetUnknowns:draft.targetUnknowns,purpose:j.answers?.purpose,career:j.answers?.career,creditsDeferred:j.creditsDeferred===true})));
     return {scope,signature,planContext:scope+'@'+signature,target};
   }
-  function courseTasks(state,draft) {
+  // Keep the exact transcript deadline tied to the same source in the plan
+  // and in its checklist. Other cutoff rules can still prevent a purchase.
+  function sourceFor(program,ids) {
+    const sources = list(program?.sources);
+    return list(ids).length && ids.every(id=>sources.some(source=>source.id===id && /^https:\/\//i.test(text(source.url))))
+      ? sources.find(source=>ids.includes(source.id)) : null;
+  }
+  function initialTransferDeadline(program) {
+    const pace=program?.pacePolicy, deadline=pace?.transcriptDeadline;
+    return pace?.transferBeforeInitialTerm===true && deadline?.dayOfMonth===5 && deadline.monthsBeforeStart===1
+      ? sourceFor(program,deadline.sourceIds) : null;
+  }
+  function courseTasks(state,draft,afterCutoff) {
     if (!draft.program || !draft.plan) return {tasks:[],unmapped:0,complete:false,valid:false};
     const rows=list(draft.plan.rows);
     if (rows.length > MAX_ROWS || !CoursePlan?.build) return {tasks:[],unmapped:0,complete:false,valid:false};
@@ -138,7 +163,13 @@
       const first=item.entries[0],reqs=[...new Set(item.requirementIds)],done=item.entries.every(entry=>entry.progressState==='completed'),doing=item.entries.some(entry=>entry.progressState==='in-progress');
       // Prefer provider course identity over a particular mutable record ID.
       const identity=[...item.stableKeys].filter(key=>key.startsWith('bundle|')).sort()[0] || [...item.stableKeys].filter(key=>key.startsWith('code|')).sort()[0] || [...item.keys].sort()[0];
-      return {id:'course-'+hash(identity),title:'Finish '+(text(first.title)||text(first.code)||'this course'),detail:(text(first.provider)?first.provider+' · ':'')+(done?'Finished in your course records. School acceptance is tracked separately.':doing?'Taking this course. Update its progress when you finish.':'Use the course progress form when you start or finish.')+(reqs.length>1?' Covers '+reqs.length+' plan requirements.':''),status:done?'done':doing?'doing':'todo',group:'courses',href:'plan.html?course='+encodeURIComponent(reqs[0]),actionLabel:'Update progress',automatic:true,canSetStatus:false,custom:false,kind:'course',requirementIds:reqs,dueOn:'',notes:''};
+      const task={id:'course-'+hash(identity),title:'Finish '+(text(first.title)||text(first.code)||'this course'),detail:(text(first.provider)?first.provider+' · ':'')+(done?'Finished in your course records. School acceptance is tracked separately.':doing?'Taking this course. Update its progress when you finish.':'Use the course progress form when you start or finish.')+(reqs.length>1?' Covers '+reqs.length+' plan requirements.':''),status:done?'done':doing?'doing':'todo',group:'courses',href:'plan.html?course='+encodeURIComponent(reqs[0]),actionLabel:'Update progress',automatic:true,canSetStatus:false,custom:false,kind:'course',requirementIds:reqs,dueOn:'',notes:''};
+      if (afterCutoff && !done && first.provider!=='University') {
+        task.title='Review '+(text(first.title)||text(first.code)||'this course');
+        task.detail='Transfer credit closes when your first term begins. Use your official audit to see how to meet this requirement.';
+        if (!doing) task.actionLabel='Review requirement';
+      }
+      return task;
     });
     const valid=ledger.progress?.valid===true;
     const complete=valid && unknown.size===0 && rows.length>0 && tasks.length>0 && tasks.every(task=>task.status==='done');
@@ -152,8 +183,14 @@
     state=object(state);draft=object(draft);
     let store,ctx,error='';
     try {store=storeFor(state);ctx=context(state,draft);} catch (failure) {error=failure.message;store={version:1,plans:{}};try{ctx=context(state,draft);}catch{ctx={scope:'unselected-goal',signature:'',planContext:'',target:false};}}
+    const cutoff=draft.program?.pacePolicy?.transferBeforeInitialTerm===true;
+    // Finishing at another school cannot close this program's transfer window.
+    const finishingCurrent=enrollmentAnswer(state,draft) ?? (state.profile?.learnerStage==='enrolled' &&
+      state.profile.planningIntent==='finish-current' && (!cutoff || !state.profile.currentSchool));
+    const afterCutoff=finishingCurrent && cutoff;
+    const deadlineSource=initialTransferDeadline(draft.program);
     let courses;
-    try {courses=ctx.target?courseTasks(state,draft):{tasks:[],unmapped:0,complete:false,valid:false};} catch {error=error||'The current coursework could not be read. Open the degree plan before saving checklist tasks.';courses={tasks:[],unmapped:0,complete:false,valid:false};}
+    try {courses=ctx.target?courseTasks(state,draft,afterCutoff):{tasks:[],unmapped:0,complete:false,valid:false};} catch {error=error||'The current coursework could not be read. Open the degree plan before saving checklist tasks.';courses={tasks:[],unmapped:0,complete:false,valid:false};}
     const saved=object(store.plans[ctx.scope]),items=object(saved.items),profile=object(state.profile),journey=object(state.journey),tasks=[];
     const targetConflict=ctx.target && (draft.targetReviewNeeded===true || list(draft.targetIssues).length>0);
     const curriculumConflict=ctx.target && Boolean(draft.plan) && (draft.plan.validation?.academicCountsValid===false || list(draft.plan.setupIssues).some(issue=>['invalid_selection','selection_conflict'].includes(issue.code)));
@@ -167,14 +204,16 @@
       } catch { /* Old or malformed review metadata cannot complete a step. */ }
     }
     function add(id,title,detail,group,href,actionLabel,automatic=false,defaultStatus='todo') {
-      const prior=object(items[id]),reopened=sensitive.has(id) && prior.status==='done' && prior.signature!==ctx.signature;
+      const prior=object(items[id]),reopened=sensitive.has(id) && (prior.status==='done' || id==='outside-course-approval' && prior.status==='waiting') && prior.signature!==ctx.signature;
       const legacy=!own(items,id)&&legacyDone.has(id);
       const task={id,title,detail,group,href,actionLabel,automatic,canSetStatus:!automatic,status:automatic?defaultStatus:reopened?'todo':prior.status||(legacy?'done':defaultStatus),dueOn:prior.dueOn||'',notes:prior.notes||'',custom:false,kind:automatic?'milestone':'step',reopened,legacy};
       tasks.push(task);return task;
     }
     add('choose-goal','Choose your degree goal','Save the exact school and degree you want to work toward.','preparation','portal.html','Choose a degree',true,ctx.target?'done':'todo');
-    const finishingCurrent=profile.learnerStage==='enrolled'&&profile.planningIntent==='finish-current';
-    if(finishingCurrent){
+    if(afterCutoff){
+      const audit=add('current-degree-audit','Review your current degree audit','Transfer credit closes when your first term begins. Compare your official audit with your plan and ask your school which courses remain.','preparation','degree-audit.html','Add my degree requirements');
+      if(deadlineSource) audit.sources=[{title:deadlineSource.title||'Published transfer deadline',url:deadlineSource.url}];
+    } else if(finishingCurrent){
       add('current-degree-audit','Review your current degree requirements','Use your current official degree audit to identify what remains. Check that your selected school and program match the degree you are finishing. Enter requirements or import a spreadsheet into a proposed workspace; this does not read a PDF or establish a verified template.','preparation','degree-audit.html','Add my degree requirements');
       add('outside-course-approval','Get approval before buying outside courses','Ask your current school to approve the specific outside courses, remaining requirement placements and transcript deadlines in writing before you pay. Admission-time transfer limits alone do not establish permission to add courses after enrollment.','school','portal.html?view=school&action=outside-course-approval','Prepare approval request');
     }
@@ -199,12 +238,11 @@
       add('request-school-feedback',priorRelevant?'Request an official evaluation of your records':'Resolve the specific transfer eligibility conditions',priorRelevant?'Send your original course records for an official evaluation. Published policies and course matches are already included in your plan; ask about your own placements and any specific exceptions.':'Some selected courses have documented eligibility conditions. Review those specific conditions before starting the affected courses.','school','portal.html?view=school','Prepare evaluation request');
       add('review-school-feedback','Record the school’s evaluation','Add the placements from your school’s written evaluation to your course records. Completing this task does not itself record school approval.','school','plan.html?task=checks','Review evaluations');
     }
-    const pace=object(draft.program?.pacePolicy),deadline=object(pace.transcriptDeadline),sourceFor=ids=>list(ids).length&&list(ids).every(id=>list(draft.program?.sources).some(source=>source.id===id&&/^https:\/\//i.test(text(source.url))))?list(draft.program.sources).find(source=>list(ids).includes(source.id)):null;
-    const calendarSource=pace.startDayOfMonth===1?sourceFor(pace.sourceIds):null;
+    const pace=object(draft.program?.pacePolicy);
+    const calendarSource=pace.startDayOfMonth===1?sourceFor(draft.program,pace.sourceIds):null;
     if(!finishingCurrent){
     if(calendarSource){const task=add('check-application-deadline','Plan your start month','University terms start on the 1st of each month. Choose a start month that leaves time to finish your transfer courses and submit official records. Add your own reminder date.','school',calendarSource.url,'View term dates');task.sources=[{title:calendarSource.title||'Published term dates',url:calendarSource.url}];}
     else add('check-application-deadline','Choose your intended start','Set a start date around your transfer coursework, admission and any financial-aid application. DegreeSteps still needs to add the published deadline schedule for this program.','school','portal.html?view=school&action=check-application-deadline','Plan my start');
-    const deadlineSource=pace.transferBeforeInitialTerm===true&&deadline.dayOfMonth===5&&deadline.monthsBeforeStart===1?sourceFor(deadline.sourceIds):null;
     if(deadlineSource){const task=add('check-transfer-deadline','Plan around the transfer deadline','Finish outside courses before your first university term. Official transcripts must arrive by the 5th of the month before you start; transfer credit is not accepted after your initial term begins.','school',deadlineSource.url,'View published transfer deadline');task.sources=[{title:deadlineSource.title||'Published transfer deadline',url:deadlineSource.url}];}
     else add('check-transfer-deadline','Schedule your transcript delivery','Leave time for providers to issue official transcripts before your university start. DegreeSteps still needs to source this program’s exact transfer deadline.','school','portal.html?view=school&action=check-transfer-deadline','Plan transcript delivery');
     }
@@ -277,5 +315,5 @@
     storeFor(next);
     return next;
   }
-  return Object.freeze({build,apply,limits:Object.freeze({maxCustom:MAX_CUSTOM,maxCourseTasks:MAX_COURSES,maxBytes:MAX_BYTES})});
+  return Object.freeze({build,apply,initialTransferDeadline,limits:Object.freeze({maxCustom:MAX_CUSTOM,maxCourseTasks:MAX_COURSES,maxBytes:MAX_BYTES})});
 }));
