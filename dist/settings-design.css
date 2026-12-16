@@ -228,7 +228,7 @@ body.account-page .account-entry .portal-field input:not([type="checkbox"]):not(
 .account-password-wrap { position:relative; }
 .account-password-wrap .portal-field { margin:0; }
 body.account-page .account-entry .account-password-wrap .portal-field input[name="password"] { padding-right:72px; }
-.account-entry [data-action="toggle-password"] { position:absolute; right:0; bottom:1px; padding:0 14px; text-decoration:none; }
+.account-password-wrap button[data-action="toggle-password"] { position:absolute; right:1px; bottom:1px; min-width:66px; justify-content:center; text-decoration:none; }
 .account-entry #account-password-hint { margin:4px 0 14px; }
 .account-entry .account-field-error { margin:6px 0; }
 .account-entry .account-form-error { margin:10px 0; }

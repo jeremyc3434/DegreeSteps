@@ -123,7 +123,12 @@ function saveSignals(page) {
       await capture(page,'signup-'+width);
       await email.fill('alex@example.test');
       await password.fill('a synthetic passphrase');
-      await page.getByRole('button',{name:'Show password'}).click();
+      const toggle=page.getByRole('button',{name:'Show password'});
+      assert(await toggle.evaluate(el=>{
+        const rect=el.getBoundingClientRect();
+        return rect.width>=44 && rect.height>=44 && parseFloat(getComputedStyle(el.form.elements.password).paddingRight)>=rect.width;
+      }),'The show button needs a full tap target without covering the password');
+      await toggle.click();
       assert.equal(await password.getAttribute('type'),'text');
       await page.getByRole('button',{name:'Hide password'}).click();
       assert.equal(await password.getAttribute('type'),'password');
