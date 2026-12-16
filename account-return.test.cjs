@@ -122,10 +122,29 @@ test('an already verified user continues once before fetching unrelated account 
 test('signup needing email confirmation remains on account and keeps its return task',async()=>{
  const f=accountFixture({needsConfirmation:true});await f.flush();await f.mode('signup');await f.submit();assert.equal(f.calls.find(call=>call.path==='/signup').options.body.returnTo,'/request-plan.html');assert.deepEqual(f.redirects,[]);assert.equal(Return.read(f.sessionStore,origin),'/request-plan.html');
 });
+test('a pending confirmation keeps the worksheet destination without leaving permission to upload in the signup tab',async()=>{
+ const f=accountFixture({search:'?mode=signup&returnTo=%2Fplan.html',needsConfirmation:true});
+ await f.flush();const key='degreesteps-plan-save-intent-v1';f.sessionStore.setItem(key,'previous-consent');
+ await f.submit();
+ assert.equal(f.sessionStore.getItem(key),null);assert.equal(Return.read(f.sessionStore,origin),'/plan.html');
+ assert.deepEqual(f.redirects,[]);
+});
 test('forgot password retains the safe task and recovery keeps the password-change flow',async()=>{
  const original=accountFixture();await original.flush();await original.mode('forgot');await original.submit();assert.equal(original.calls.find(call=>call.path==='/forgot').options.body.returnTo,'/request-plan.html');assert.deepEqual(original.redirects,[]);
  const recovered=accountFixture({search:'?mode=recovery',signedIn:true,recovery:true,sessionStore:original.sessionStore});await recovered.flush();assert.deepEqual(recovered.redirects,[]);assert.match(recovered.nodes.get('account-content').innerHTML,/Choose a new password/);await recovered.submit();assert(recovered.calls.some(call=>call.path==='/passwordchange'));assert.deepEqual(recovered.redirects,[]);assert.equal(Return.read(recovered.sessionStore,origin),'/request-plan.html');
 });
 test('an invalid destination never appears in Google navigation or redirects',async()=>{
  const f=accountFixture({search:'?returnTo=https%3A%2F%2Fevil.invalid%2Fplan.html'});await f.flush();assert.match(f.nodes.get('account-content').innerHTML,/\/auth\/google\?returnTo=%2Faccount.html/);await f.submit();assert.deepEqual(f.redirects,[]);assert.equal(f.calls.find(call=>call.path==='/login').options.body.returnTo,'/account.html');
+});
+
+test('cancelling sign-in or entering recovery clears prior consent while keeping the safe return page',async()=>{
+ for(const search of ['?authError=cancelled','?authError=expired','?mode=recovery']){
+  const key='degreesteps-plan-save-intent-v1',sessionStore=storage({[key]:'previous-consent'});
+  Return.remember(sessionStore,'/plan.html');
+  const f=accountFixture({search,sessionStore});
+  await f.flush();
+  assert.equal(sessionStore.getItem(key),null);
+  assert.equal(Return.read(sessionStore,origin),'/plan.html');
+  assert.deepEqual(f.redirects,[]);
+ }
 });

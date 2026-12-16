@@ -32,6 +32,8 @@ export const STUDENT_RELEASE_ASSETS=Object.freeze([
  '/growth-metrics.js',
  '/growth-dashboard.js',
  '/growth-dashboard.css',
+ '/owner-console.js',
+ '/privacy/',
  '/account.js',
  '/plan-email.js',
  '/plan-email.css',

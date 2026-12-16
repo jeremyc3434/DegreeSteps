@@ -25,6 +25,9 @@ test('assessment uses only the reviewed public undergraduate routes with their e
     assert.equal(item.modality,source.fit.modality);
     assert.deepEqual({outside:item.outside,university:item.university,total:item.total},source.start);
     assert.deepEqual(item.estimate,source.estimate?{min:source.estimate.min,max:source.estimate.max,partial:!!source.estimate.partial}:null);
+    const timing=source.timing;
+    const months=bound=>Math.ceil(Math.round((timing.outsideMonths[bound]+timing.universityTerms[bound]*timing.termMonths)*100)/100);
+    assert.deepEqual(item.duration,timing?.termMonths?{min:months('min'),max:months('max')}:null,item.id);
     assert(item.sources.length>0);
     for(const link of item.sources){
       assert.equal(new URL(link.url).protocol,'https:');
@@ -39,6 +42,61 @@ test('assessment uses only the reviewed public undergraduate routes with their e
       assert.equal(item.fullCost,null);
       assert(item.caveats.length);
     }
+  }
+});
+
+test('budget and months compare the same full route at the boundaries of both planning ranges',()=>{
+  const wgu=plan('wgu-catalog-ecceaa488637ac83');
+  const single={...data,plans:[wgu]};
+  assert.deepEqual(wgu.duration,{min:19,max:36}); // 7–12 months outside plus 2–4 six-month terms.
+  assert.deepEqual(assess(single)[0].fit,{budget:null,months:null});
+  assert.deepEqual(assess(single,{budget:'',months:null}),assess(single));
+  for(const [budget,months,status] of [
+    [String(wgu.estimate.max),'36','within'],[1000000,120,'within'],
+    [wgu.estimate.min,19,'possible'],[wgu.estimate.max-0.01,35,'possible'],
+    [wgu.estimate.min-0.01,18,'over'],[0,1,'over']
+  ]){
+    const result=assess(single,{budget,months,credits:90})[0];
+    assert.deepEqual(result.fit,{budget:status,months:status});
+    assert.equal(result.overlap,null);
+    assert.deepEqual(result.duration,wgu.duration);
+    assert.deepEqual(result.estimate,wgu.estimate);
+  }
+  for(const invalid of [{budget:'$500'},{budget:-1},{budget:true},{budget:Infinity},{budget:1000001},{months:0},{months:121},{months:'2.5'},{months:NaN},{months:[1]}]){
+    assert.deepEqual(assess(data,invalid),[]);
+  }
+});
+
+test('partial, outdated and unavailable evidence cannot establish a fit',()=>{
+  const fit=p=>assess({...data,plans:[p]},{budget:100000,months:120})[0].fit;
+  const partial=plan('columbia-southern-a-s-business-reviewed-2026');
+  assert.deepEqual(fit(partial),{budget:'unknown',months:'within'});
+  const campus=plan('liberty-business-residential');
+  assert.deepEqual(fit(campus),{budget:'within',months:'unknown'});
+  assert.deepEqual(fit({...partial,duration:undefined,estimate:null}),{budget:'unknown',months:'unknown'});
+  assert.deepEqual(fit({...campus,duration:{min:25,max:12}}),{budget:'within',months:'unknown'});
+  assert.deepEqual(fit({...plan('wgu-catalog-ecceaa488637ac83'),reviewPending:true}),{budget:'unknown',months:'unknown'});
+});
+
+test('a combined fit comes first even when a page was pinned, with every option still available',()=>{
+  const missed=plan('liberty-business-residential'),both=plan('uagc-ba-business-administration'),possible=plan('wgu-catalog-ecceaa488637ac83');
+  const subset={...data,plans:[missed,both,possible]};
+  const options={subject:'business',level:'bachelor',planId:missed.id,credits:45};
+  assert.equal(assess(subset,options)[0].id,missed.id);
+  const results=assess(subset,{...options,budget:20000,months:30});
+  assert.deepEqual(results.map(r=>r.id),[both.id,possible.id,missed.id]);
+  assert.deepEqual(results.map(r=>r.fit),[
+    {budget:'within',months:'within'},{budget:'within',months:'possible'},{budget:'over',months:'unknown'}
+  ]);
+  assert.equal(results[0].overlap.matched,45);
+  assert.deepEqual(results[0].estimate,both.estimate);
+  assert.deepEqual(results[0].duration,both.duration);
+  assert.deepEqual(results[0].savings,both.savings);
+  assert.equal(assess(subset,{budget:10000})[0].id,possible.id);
+  assert.equal(assess(subset,{months:27})[0].id,both.id);
+  assert.equal(assess(subset,{budget:1,months:1}).length,3);
+  for(const p of data.plans){
+    assert.equal(assess(data,{planId:p.id,subject:p.subjects[0],level:p.level,modality:p.modality})[0].id,p.id);
   }
 });
 
@@ -112,7 +170,7 @@ test('browser engine is pure, rejects invalid routes and needs no student data o
 
 test('an empty search offers only the smallest changes and keeps credits conditional',()=>{
   const {alternatives}=require('./dist/savings-assessment-engine.js');
-  const request=Object.freeze({subject:'faith',modality:'campus',credits:45});
+  const request=Object.freeze({subject:'faith',modality:'campus',credits:45,budget:15000,months:30});
   assert.deepEqual(assess(data,request),[]);
   const choices=alternatives(data,request);
   assert.deepEqual(choices.map(c=>c.changes),[['modality'],['subject']]);
@@ -121,7 +179,7 @@ test('an empty search offers only the smallest changes and keeps credits conditi
   assert(choices[0].plans.some(p=>p.overlap?.matched>0));
   assert(choices[1].plans.every(p=>p.modality==='campus'));
   assert.deepEqual(alternatives(data,{...request,modality:'online'}),[]);
-  for(const invalid of [{credits:500},{subject:'bogus'},{school:'Unavailable'},{level:'invalid'},{modality:'invalid'}]){
+  for(const invalid of [{months:0},{budget:'abc'},{credits:500},{subject:'bogus'},{school:'Unavailable'},{level:'invalid'},{modality:'invalid'}]){
     assert.deepEqual(alternatives(data,{...request,...invalid}),[]);
   }
 });
@@ -149,4 +207,12 @@ test('every suggested change leads to exactly the public plans it promises',()=>
         }
       }
     }
+});
+
+test('a single unreachable limit surfaces the smallest known overrun without treating partial costs as cheaper',()=>{
+  for(const [options,field] of [[{budget:0},'estimate'],[{months:1},'duration']]){
+    const rows=assess(data,options),known=rows.filter(r=>Object.values(r.fit).includes('over'));
+    assert(known.length>1);
+    assert.equal(rows[0][field].min,Math.min(...known.map(r=>r[field].min)));
+  }
 });

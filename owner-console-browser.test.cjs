@@ -21,7 +21,12 @@ async function fixture({authorized=true,anonymous=false,viewport={width:1440,hei
      :{requests:10,unique:6,sent:9,saved:1,subscribers:3,activeFromRequests:2,unsubscribed:1};
    return json({days,generatedAt:date,startAt:date-(days-1)*86400000,ownerExcluded:true,period,
      directory:{status:linked?'available':empty?'needs-sync':'not-connected',syncedAt:linked?date-5000:null,newerRequests:days===365},
-     sources:[{id:'degree-plan',label:'Degree plans',...period}],
+     sources:empty?[]:[
+      {id:'degree-plan',label:'Degree plans',requests:4,unique:3,activeFromRequests:1,sent:4,saved:0},
+      {id:'workspace',label:'My plan',requests:1,unique:1,activeFromRequests:0,sent:1,saved:0},
+      {id:'article',label:'Guides and articles',requests:2,unique:2,activeFromRequests:0,sent:2,saved:0},
+      {id:'estimate',label:'Calculator estimates',requests:3,unique:2,activeFromRequests:1,sent:2,saved:1}
+     ],
      audience:{unique:linked?12:null,registered:linked?9:null,overlap:linked?4:null,formAddresses:7,planAddresses:6,subscribers:3},
      accounts:linked?{existing:2,joinedAfter:1,unmatched:2,unknownDate:1}:null});
   }
@@ -76,6 +81,10 @@ async function nav(page,id,tab){await page.locator('[data-section="'+id+'"]').cl
    assert.equal(await panel.locator('dl div').filter({hasText:'Chose updates on these requests'}).locator('dd').textContent(),'2');
    assert.equal(await panel.locator('dl div').filter({hasText:'Currently opted in'}).locator('dd').textContent(),'3');
    assert.match(await panel.innerText(),/Excludes your signed-in address/);
+   const sources=panel.locator('.owner-email-sources section');
+   assert.equal(await sources.count(),4);
+   const estimate=sources.filter({hasText:'Calculator estimates'});
+   assert.deepEqual(await estimate.locator('dd').allTextContents(),['2','1','3','2','1']);
    const fits=async()=>assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Email report overflows at '+width);
    await fits();
    await period.selectOption('7');

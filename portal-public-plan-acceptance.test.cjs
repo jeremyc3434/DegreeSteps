@@ -12,10 +12,41 @@ function fixture({stored=null,initial=stored||Journey.initialize(null,null,catal
  const ctx={console,URL,URLSearchParams,Intl,TextEncoder,TextDecoder,document:{getElementById:node,querySelector(){return null;},querySelectorAll(){return[];},addEventListener(){},body:node('body')},location:{pathname:'/portal.html',search:'',assign(value){ctx.destination=value;},replace(value){ctx.destination=value;}},history:{replaceState(){}},localStorage:{getItem:key=>storage.get(key)||null,setItem(key,value){if(key===KEY&&failWrite)throw Error('Storage unavailable');storage.set(key,value);},removeItem:key=>storage.delete(key)},CustomEvent:class{constructor(type,options={}){this.type=type;this.detail=options.detail;}},setTimeout(){},clearTimeout(){},dispatchEvent(event){events.push(copy({type:event.type,detail:event.detail}));},addEventListener(){},scrollTo(){},navigator:{},__fixture:JSON.stringify({state:initial,stored,catalog,models})};ctx.window=ctx;vm.createContext(ctx);
  for(const match of fs.readFileSync(path.join(__dirname,'dist/portal.html'),'utf8').matchAll(/<script\b[^>]*\bsrc="([A-Za-z0-9_-]+\.js)"[^>]*>/g)){const source=fs.readFileSync(path.join(__dirname,'dist',match[1]),'utf8');if(source.includes('module.exports'))vm.runInContext(source,ctx,{filename:match[1]});}
  ctx.fetch=async url=>{requests.push(String(url));assert.equal(url,'data/baseline-index.json');await onBaselineFetch?.({read:()=>JSON.parse(storage.get(KEY)||'null'),write:value=>storage.set(KEY,JSON.stringify(value))});return {ok:true,json:async()=>copy(baselineData)};};
- const source=fs.readFileSync(path.join(__dirname,'dist/portal.js'),'utf8'),hook=`const fixture=JSON.parse(__fixture);state=fixture.state;catalog=fixture.catalog;models=fixture.models;activePlanState=actualSavedTarget(fixture.stored)?clone(fixture.stored):null;render=function(){save();};window.__publicPlan={use:usePublicPlan,state:()=>state,preview:()=>degreePreview,startingChoices:()=>questionBody('start')};`;
+ const source=fs.readFileSync(path.join(__dirname,'dist/portal.js'),'utf8'),hook=`const fixture=JSON.parse(__fixture);state=fixture.state;catalog=fixture.catalog;models=fixture.models;activePlanState=actualSavedTarget(fixture.stored)?clone(fixture.stored):null;render=function(){save();};window.__publicPlan={use:usePublicPlan,estimate:reviewEstimate,state:()=>state,preview:()=>degreePreview,startingChoices:()=>questionBody('start')};`;
  vm.runInContext(source.replace(/  boot\(\);\s*\}\(\)\);\s*$/,hook+'\n}());'),ctx,{filename:'portal.js'});
  return {api:ctx.__publicPlan,state:()=>copy(ctx.__publicPlan.state()),stored:()=>JSON.parse(storage.get(KEY)||'null'),node,events,requests,context:ctx};
 }
+
+test('a calculator save link opens the selected worksheet for review without claiming any earned credits',async()=>{
+ const f=fixture();await f.api.estimate(ids[0],null);
+ assert.equal(f.stored().selectedPathwayId,ids[0]);assert.deepEqual(f.stored().learning,[]);
+ assert.equal(f.context.destination,'plan.html?saveEstimate='+ids[0]);
+ assert.deepEqual(f.requests,['data/baseline-index.json']);
+});
+
+test('a calculator save link to the current degree preserves checklist progress and course selections',async()=>{
+ const stored=selected();stored.journey.schoolContacted=true;
+ const f=fixture({stored});await f.api.estimate(stored.selectedPathwayId,JSON.stringify(stored));
+ assert.deepEqual(f.stored(),stored);
+ assert.equal(f.context.destination,'plan.html?saveEstimate='+stored.selectedPathwayId);
+ assert.deepEqual(f.requests,[]);
+});
+
+test('a different calculator choice waits for consent and cannot replace work changed during loading',async()=>{
+ const stored=selected(),changed=copy(stored);changed.sheet.notes={private:'Keep'};
+ const f=fixture({stored,onBaselineFetch:({write})=>write(changed)});
+ await f.api.estimate(ids[0],JSON.stringify(stored));
+ assert.equal(f.context.destination,undefined);assert.deepEqual(f.stored(),stored);assert.deepEqual(f.requests,[]);
+ const button=f.node('estimate-switch');await button.onclick({currentTarget:button});
+ assert.match(f.node('portal-content').innerHTML,/changed in another tab/);
+ assert.deepEqual(f.stored(),changed);assert.equal(f.context.destination,undefined);
+ assert(!f.events.some(event=>event.detail?.event==='plan_started'));
+});
+test('an older worksheet awaiting migration is still treated as an existing plan',async()=>{
+ const f=fixture({initial:selected()});await f.api.estimate(ids[0],null);
+ assert.match(f.node('portal-content').innerHTML,/Switch your working plan/);
+ assert.equal(f.context.destination,undefined);assert.equal(f.stored(),null);
+});
 
 test('all four public routes become actual editable plans with their displayed zero-record totals before profile setup',async()=>{
  const expected=[[69,41,110],[83,37,120],[72,48,120],[74,46,120]];

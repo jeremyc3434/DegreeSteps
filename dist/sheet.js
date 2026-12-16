@@ -1337,6 +1337,18 @@ if(typeof module==='object'&&module['exports'])module['exports']={reviewedBaseli
   }
   for(const type of ['storage','focus','pageshow'])window.addEventListener(type,observeSavedChange);
   window.addEventListener('DegreeSteps:leads-ready',()=>renderSchoolCheck());
+  function reviewEstimateSave(){
+    if(!query.has('saveEstimate')||query.size!==1)return;
+    const id=query.get('saveEstimate');
+    history.replaceState(history.state,'',location.pathname);
+    if(!saveOK||state.sheet?.isExample||state.selectedPathwayId!==id||pathway?.id!==id||
+       !mapAvailable||targetReviewNeeded||!plan?.validation?.academicCountsValid){
+      announce('Check your current degree and course choices before saving. Nothing was sent to your account.');
+      return;
+    }
+    if(window.DegreePlanSave?.open)void window.DegreePlanSave.open({estimateId:id});
+    else announce('Your worksheet is open. Choose Save plan to continue.');
+  }
   async function boot() {
     void window.DegreeProviderOfferView?.load();
     try {const response=await fetch('data/pathways.json');if(!response.ok)throw Error('Could not load the preloaded degree research.');catalog=await response.json();try{catalog=await DegreeProgramCatalog.load(catalog);}catch{/* Exact free-text targets remain available when directory is unavailable. */}models=DegreeProgramCatalog.loadModels?await DegreeProgramCatalog.loadModels([]):await Promise.all(DegreeProgramCatalog.modelFiles.map(async url=>{const r=await fetch(url);if(!r.ok)throw Error('Could not load the preloaded degree research.');return r.json();}));try{const r=await fetch('data/credit-sources.json');if(r.ok){const data=await r.json();sources=data.sources||[];sourceChecked=data.checkedOn||'';}}catch{/* core worksheet still works without optional source catalog */}
@@ -1349,6 +1361,7 @@ if(typeof module==='object'&&module['exports'])module['exports']={reviewedBaseli
         if(savedRaw()!==storageBaseline&&!await refreshSavedPlan())return;
       }
       const hasTarget=Boolean(state.selectedPathwayId||state.profile.pathwayId||state.profile.school&&state.profile.degree);if(!hasTarget&&task!=='credits'){save();location.replace('portal.html');return;}render();const changedCourses=query.get('coursesUpdated');if(changedCourses&&/^(?:[1-9]\d?|1\d{2}|200)$/.test(changedCourses)){const count=Number(changedCourses);announce('Preferences applied. '+count+' future course choice'+(count===1?' was':'s were')+' updated. Your completed courses and current enrollments are kept.');}void loadPlanIndex();void loadOptionReview();if(task){const back=returnPage?returnPage[1]:query.get('from')==='compare'&&task==='cost-time'?'Back to comparisons':'Back to my plan';$('close-sheet-dialog').textContent='← '+back;$('close-sheet-dialog').setAttribute('aria-label',back);handleAction(task);}else if(query.get('share')==='1')share();else if(query.has('compare'))compareCourses(query.get('compare'));else if(query.has('course'))rowDialog(query.get('course'));
+      reviewEstimateSave();
     }catch(e){$('sheet-loading').hidden=true;$('sheet-error').hidden=false;$('sheet-error').textContent=e.message+' Reload to try again. Your saved records have not been deleted.';console.error(e);}
   }
   boot();

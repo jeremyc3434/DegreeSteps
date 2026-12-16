@@ -6,6 +6,11 @@
   const params = new URLSearchParams(location.search), Return = window.DegreeAccountReturn;
   let returnStorage = null; try {returnStorage = window.sessionStorage;} catch { /* Sign-in works when session storage is blocked. */ }
   const returnPath = Return?.resolve(location.search,returnStorage,location.origin) || '/account.html';
+  function forgetSaveConsent(){
+    try{returnStorage?.removeItem('degreesteps-plan-save-intent-v1');}catch{}
+  }
+  // Keep the return destination on a cancelled sign-in, never permission to upload.
+  if(params.has('authError')||params.get('mode')==='recovery')forgetSaveConsent();
   const savedDestination = Return?.isSavedDestination?.(returnPath) === true;
   let user = null, items = [], authStatus = {configured:false,providers:[]}, mode = params.get('mode') === 'recovery' ? 'recovery' : params.get('mode') === 'signup' ? 'signup' : 'login', pending = null, conflict = false;
   let actionPending = false, migration = null, migrationNotice = '', accountUnavailable = false, verifiedIdentity = null;
@@ -234,6 +239,11 @@
           const recovery = mode === 'recovery' && authStatus.recovery;
           const endpoint = recovery ? '/passwordchange' : mode === 'forgot' ? '/forgot' : mode === 'signup' ? '/signup' : '/login';
           const result = await Account.auth(endpoint,{method:'POST',body:{...(data.has('email') ? {email:data.get('email')} : {}),...(data.has('password') ? {password:data.get('password')} : {}),...(!recovery ? {returnTo:returnPath} : {})}});
+          if(result.needsConfirmation&&returnPath==='/plan.html'){
+            // Confirmation may finish in another tab. Don't leave permission
+            // for a second upload behind in this one.
+            forgetSaveConsent();
+          }
           notice(result.message || (mode === 'forgot' ? 'If an account exists, check your email for the next step.' : 'Your account action is complete.'));
           if (recovery) {mode = 'login'; authStatus.recovery = false;}
           if (mode !== 'forgot') {Account.invalidate(); try {if (await load({continueToRequested:!recovery && !result.needsConfirmation})) {form.reset(); return;}} catch {await recoverAccount();}}

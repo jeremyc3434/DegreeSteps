@@ -6,6 +6,7 @@
   const publicPlanIds = new Set(['wgu-catalog-ecceaa488637ac83','liberty-business-residential','liberty-criminal-justice-online','liberty-criminal-justice-residential']);
   const PROFILE_DRAFT_KEY = 'degreesteps-profile-draft-v1';
   const entryParams = new URLSearchParams(location.search);
+  const estimateEntry=entryParams.has('usePlan')&&entryParams.get('then')==='save';
   let homeschoolSource = entryParams.get('from')==='homeschool'||entryParams.get('from')==='quiz'&&entryParams.get('audience')==='homeschool';
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const clone = value => JSON.parse(JSON.stringify(value));
@@ -101,7 +102,7 @@
     recommendationRequest++;recommendationRunner?.cancel();recommendationPending=false;recommendationProgress=null;
   }
   const currentDegreeWorkspace=()=>state?.profile?.learnerStage==='enrolled'&&state.profile.planningIntent==='finish-current';
-  const showingRecommendations=()=>state?.journey?.view==='questions'&&state.journey.step==='routes'&&!degreePreview&&!currentDegreeWorkspace();
+  const showingRecommendations=()=>!estimateEntry&&state?.journey?.view==='questions'&&state.journey.step==='routes'&&!degreePreview&&!currentDegreeWorkspace();
   function currentRecommendation(request,cacheKey) {
     if(request!==recommendationRequest||!showingRecommendations())return false;
     try{if(recommendationKey(recommendationInput())===cacheKey)return true;}catch(error){clearRecommendationError(error);return false;}
@@ -619,11 +620,52 @@
     $('portal-loading').hidden=true;
     $('portal-content').innerHTML='<section class="portal-question portal-simple-setup"><h1 id="portal-question-title" tabindex="-1">Which career are you working toward?</h1><p>A general degree does not qualify you for every licensed profession. We’ll keep this goal with your plan.</p><p class="portal-profile-note">Your degree choice: '+esc(route.title)+' · '+esc(route.school)+'</p><form id="portal-quiz-career-form" data-plan="'+esc(id)+'">'+chooseField('career','Your intended career',[['','Choose a career'],...goalChoices.filter(([value])=>protectedGoals.includes(value))],'')+'<button class="portal-primary" type="submit">Continue with this career</button></form><p id="portal-step-error" role="alert"></p><div class="portal-links"><a href="start.html?from=quiz&amp;purpose=licensed-career'+(intent.priority?'&amp;priority='+encodeURIComponent(intent.priority):'')+'">Back to degree options</a></div></section>';
   }
-  async function usePublicPlan(id,intent=null) {
+  // A save link opens the exact worksheet for review. It never grants consent
+  // to upload a draft or to replace an existing degree on this browser.
+  function showEstimateChoice(title,body){
+    $('portal-loading').hidden=true;
+    $('portal-content').innerHTML='<section class="portal-question portal-simple-setup">'+
+      '<h1 id="portal-question-title" tabindex="-1">'+esc(title)+'</h1>'+body+'</section>';
+    $('portal-question-title').focus();
+  }
+  function checkEstimateDraft(raw){
+    if(localStorage.getItem(KEY)!==raw)throw Error('Your work changed in another tab. Open your current plan before switching.');
+  }
+  function reviewEstimate(id,raw){
+    const route=catalog.pathways.find(item=>item.id===id);
+    if(!route||!reviewedRoute(route)||!routeHasMap(route))throw Error('This degree is no longer available from the calculator.');
+    checkEstimateDraft(raw);
+    // A returning student may still have an older, migrated worksheet in
+    // memory before its first save under the current storage key.
+    const current=latestStoredPlan()||((actualSavedTarget(state)||state.learning?.length)?state:null);
+    if(current&&!current.sheet?.isExample&&current.selectedPathwayId===id){
+      // Reusing the current worksheet must not reset progress or the checklist.
+      location.replace('plan.html?saveEstimate='+encodeURIComponent(id));
+      return;
+    }
+    if(!current)return usePublicPlan(id,null,{raw});
+    const previous=[current.profile.degree,current.profile.school].filter(Boolean).join(' · ');
+    showEstimateChoice('Switch your working plan?',
+      '<p>Open <strong>'+esc(route.title)+' · '+esc(route.school)+'</strong> instead of '+esc(previous||'your current draft')+'?</p>'+
+      '<p>Your courses and notes will carry over. You’ll review the new plan before saving it to your account.</p>'+
+      '<div class="portal-actions"><button type="button" class="portal-primary" id="estimate-switch">Switch and review</button>'+
+      '<a class="portal-secondary" href="plan.html">Keep my current plan</a></div>');
+    $('estimate-switch').onclick=async event=>{
+      event.currentTarget.disabled=true;
+      try{await usePublicPlan(id,null,{raw});}catch(error){estimateError(error);}
+    };
+  }
+  function estimateError(error){
+    showEstimateChoice('We couldn’t open this plan.', '<p role="alert">'+esc(error.message)+'</p>'+
+      '<div class="portal-actions"><a href="plan.html" class="portal-primary">Open my plan</a>'+
+      '<a href="programs.html" class="portal-secondary">Find another degree</a></div>');
+  }
+  async function usePublicPlan(id,intent=null,estimate=null) {
     if(typeof id!=='string'||!/^[A-Za-z0-9_-]{1,120}$/.test(id))throw Error('Choose a degree plan from the plan library.');
     const route=catalog.pathways.find(item=>item.id===id);
     if(!route||!reviewedRoute(route)&&!privateExistingRoute(route)||!routeHasMap(route))throw Error('This course plan is not available. Your existing plan is still saved.');
     await ensureRouteModels(route);
+    if(estimate)checkEstimateDraft(estimate.raw);
     const previous=selectionState(),beforeState=state;
     state=previous;
     let next;
@@ -692,6 +734,7 @@
         next.scenarios={...next.scenarios,[model.id]:{...scenario,optionSelections:selections}};
       }else if(reviewedRoute(route)||route.id==='gcu-bsba-campus'&&model.id==='curriculum-gcu-bsba-campus'){state=beforeState;throw Error('The saved course choices are temporarily unavailable. Your current plan is still saved.');}
     }
+    if(estimate)checkEstimateDraft(estimate.raw);
     const latest=latestStoredPlan();
     if(latest&&targetChanged(previous,latest)){state=beforeState;throw Error('Your degree changed in another tab. Open your current plan before choosing another degree.');}
     if(latest&&JSON.stringify(DegreeGuide.normalizeProfile(previous.profile))!==JSON.stringify(DegreeGuide.normalizeProfile(latest.profile))){state=beforeState;throw Error('Your preferences changed in another tab. Open the plan again to use your latest choices.');}
@@ -702,10 +745,17 @@
     delete next.journey.explorationSearch;
     if(next.profile.hasPrior==='none'&&next.learning.some(item=>item.status==='earned')){next.profile.hasPrior='some';next.journey.answers.prior='some';}
     const check=Journey.buildDraft(next,catalog,models);
+    if(estimate&&(check.targetReviewNeeded||!check.plan?.validation?.academicCountsValid||check.state.selectedPathwayId!==id))throw Error('Review your degree preferences before switching plans. Your existing work is unchanged.');
     if(check.targetReviewNeeded||!check.plan||check.plan.validation?.academicCountsValid!==true){state=intent?check.state:clone(beforeState);state.journey={...state.journey,view:'questions',step:'degree'};await previewDegree(route,{explicitFormat:true,allowSchoolChange:true});return false;}
     assertPreviousPlanSaved(latest||previous,check.state);
     state=check.state;state.journey={...state.journey,view:'home',step:'review',completed:true,creditsDeferred:!state.learning.some(item=>item.status==='earned')&&state.profile.hasPrior!=='none',planReviewed:false,schoolContacted:false};
     degreePreview=null;page='home';save();
+    if(estimate){
+      if(!saveOK)throw Error('This browser could not keep your draft. Check the available storage and try again.');
+      trackPlanStarted(route.id);
+      location.replace('plan.html?saveEstimate='+encodeURIComponent(id));
+      return true;
+    }
     if(!saveOK){render();showError(Error('This browser could not save your plan. Keep this page open and download a private backup.'));return false;}
     clearProfileDraft();trackPlanStarted(route.id);const destination=afterPlanUrl();history.replaceState(null,'',location.pathname);location.assign(destination);return true;
   }
@@ -1291,11 +1341,16 @@
       // Reviewed estimate rates load in the background; route cards add the personal range once available.
       loadEstimateRates().then(()=>{if(estimateRates&&showingRecommendations()&&!recommendationPending)showRecommendationResults();}).catch(()=>{});
       models=DegreeProgramCatalog.loadModels?await DegreeProgramCatalog.loadModels([]):await Promise.all(DegreeProgramCatalog.modelFiles.map(async url=>{const response=await fetch(url);if(!response.ok)throw Error('We couldn’t load the degree research.');return response.json();}));
-      let stored;try{stored=JSON.parse(read(KEY));}catch{}attachPrivateCurricula(stored);
-      state = Journey.initialize(read(KEY),read('degreepath-pathway-v2'),catalog);
+      const raw=read(KEY);
+      let stored;try{stored=JSON.parse(raw);}catch{}attachPrivateCurricula(stored);
+      state = Journey.initialize(raw,read('degreepath-pathway-v2'),catalog);
       await ensureRouteModels(catalog.pathways.find(route=>route.id===(state.selectedPathwayId||state.profile?.pathwayId)));
       activePlanState=actualSavedTarget(state)&&read(KEY)?clone(state):null;
       const params = new URLSearchParams(location.search);
+      if(estimateEntry){
+        try{await reviewEstimate(params.get('usePlan'),raw);}catch(error){estimateError(error);}
+        return;
+      }
       if(params.has('usePlan')){try{const intent=builderIntent(params);if(intent?.purpose==='licensed-career'&&!intent.career){quizCareerBody(params.get('usePlan'),intent);return;}const used=await usePublicPlan(params.get('usePlan'),intent);if(!used)render(false);}catch(error){state=Journey.initialize(read(KEY),read('degreepath-pathway-v2'),catalog);degreePreview=null;announce(error.message);render(false);}return;}
       await openPublicRoute(params);
       const school = (params.get('school') || '').trim();

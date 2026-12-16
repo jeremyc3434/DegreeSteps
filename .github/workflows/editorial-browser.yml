@@ -109,3 +109,50 @@ jobs:
             outputs/transfer-guide/browser
           if-no-files-found: ignore
           retention-days: 14
+
+  calculator:
+    # Keep the save and email checks independent of the longer editorial suite.
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Check public page scope
+        id: scope
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: node .github/public-pages-scope.mjs
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        if: steps.scope.outputs.relevant == 'true'
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install isolated browser test dependency
+        if: steps.scope.outputs.relevant == 'true'
+        run: npm install --prefix "$RUNNER_TEMP/degreesteps-browser" --ignore-scripts --no-audit --no-fund playwright@1.62.1
+      - if: steps.scope.outputs.relevant == 'true'
+        run: npm ci --ignore-scripts
+      - name: Test calculators, private saves, and owner reporting with synthetic data
+        if: steps.scope.outputs.relevant == 'true'
+        env:
+          NODE_PATH: ${{ runner.temp }}/degreesteps-browser/node_modules
+          DS_ASSESSMENT_CAPTURES: outputs/calculator/browser
+        run: |
+          export CHROMIUM_PATH="$(command -v google-chrome)"
+          test -n "$CHROMIUM_PATH"
+          mkdir -p "$DS_ASSESSMENT_CAPTURES"
+          failed=0
+          for suite in estimate-email estimate-account savings-assessment growth-journey account plan-return owner-console; do
+            node "$suite-browser.test.cjs" || failed=1
+          done
+          exit "$failed"
+      - name: Save calculator screenshots
+        if: always() && steps.scope.outputs.relevant == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: calculator-browser
+          path: outputs/calculator/browser/
+          retention-days: 7

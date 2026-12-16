@@ -12,6 +12,7 @@ function fixture({user={id:'account-a',displayName:'Alex Student'},draft=origina
  const context={console,URL,URLSearchParams,Date,localStorage:local,sessionStorage:sessionStore,CustomEvent:class{constructor(type,options){this.type=type;this.detail=options.detail;}},location:{origin:'https://degreesteps.test',pathname:path,search,assign:value=>redirects.push(value)},document:{activeElement:{focus(){},isConnected:true},createElement:()=>dialog,body:{append(){}},addEventListener(type,fn){if(!handlers.has(type))handlers.set(type,[]);handlers.get(type).push(fn);}},addEventListener(type,fn){if(!handlers.has('window:'+type))handlers.set('window:'+type,[]);handlers.get('window:'+type).push(fn);},dispatchEvent:event=>events.push(event),fetch:async(path,options)=>{
   calls.push({path,options});let status=200,body;
   if(path==='/api/portal/session')body={user:currentUser};
+  else if(path==='/api/auth/status')body={configured:true,providers:['email','google']};
   else if(options.method==='GET')body={item:{id:link?.planId||'old-plan',revision:link?.revision||1,school:draft.profile.school||'',degree:draft.profile.degree||'',state:copy(draft)}};
   else if(options.method==='PUT'&&failConflict){failConflict=false;status=409;body={error:'A newer account copy exists.',code:'revision_conflict'};}
   else {if(networkFailure)throw Error('Network interrupted');body={item:{id:'saved-plan',revision:options.method==='PUT'?(link?.revision||0)+1:1}};}
@@ -139,6 +140,73 @@ test('a guest can review a restored plan or dismiss it without another email pro
  assert.deepEqual(copy(guest.events.map(e=>e.detail)),[{event:'save_dismissed',context:'workspace'}]);
  assert.equal(guest.redirects.length,0);
  assert(!guest.calls.some(call=>call.options.method!=='GET'));
+});
+
+test('a new estimate cancels earlier consent even if the worksheet is identical',async()=>{
+ for(const [path,search] of [['/portal.html','?usePlan=degree-a&then=save'],['/plan.html','?saveEstimate=degree-a']]){
+  const storeForTab=store(),fingerprint=require('node:crypto').createHash('sha256').update(JSON.stringify(original)).digest('hex');
+  Save.rememberIntent(path,storeForTab,Date.now(),fingerprint);
+  const f=fixture({path,search,sessionStore:storeForTab});await f.flush();
+  assert.equal(storeForTab.getItem(Save.KEY),null);
+  assert.equal(f.calls.length,0);assert.equal(f.events.length,0);
+  await f.api.open({estimateId:'degree-a',fingerprint});
+  assert.match(f.dialog.innerHTML,/Save this private plan/);
+  assert.equal(f.consent.checked,false);
+  assert(!f.calls.some(call=>call.options.method!=='GET'));
+ }
+});
+test('a guest can use Google directly from an estimate with a clean return URL and no background upload',async()=>{
+ const f=fixture({user:null,search:'?saveEstimate=degree-a'});
+ f.context.DegreeAccountReturn=Return;
+ f.context.DegreePlanEmail={markup:()=>'<form data-plan-email-form></form>'};
+ await f.api.open({estimateId:'degree-a'});
+ assert.match(f.dialog.innerHTML,/Business BS/);
+ assert.match(f.dialog.innerHTML,/including your courses and notes/);
+ assert.match(f.dialog.innerHTML,/data-plan-save-google>Continue with Google/);
+ assert.match(f.dialog.innerHTML,/data-plan-save-signup/);
+ assert.doesNotMatch(f.dialog.innerHTML,/data-plan-email-form/);
+ assert.equal(f.sessionStore.getItem(Save.KEY),null);
+ await f.click('planSaveGoogle');
+ assert.deepEqual(f.redirects,['/auth/google?returnTo=%2Fplan.html']);
+ assert.equal(Return.resolve('?authError=cancelled',f.sessionStore,f.context.location.origin),'/plan.html');
+ assert.equal(JSON.parse(f.sessionStore.getItem(Save.KEY)).consent,true);
+ assert.deepEqual(copy(f.events.map(e=>e.detail)),[{event:'save_requested',context:'workspace'},{event:'save_auth_started',context:'workspace'}]);
+ assert(!f.calls.some(call=>call.options.method!=='GET'));
+});
+test('a different active degree never opens as the student’s calculator choice, including on retry',async()=>{
+ const f=fixture();
+ assert.equal(await f.api.open({estimateId:'degree-b'}),false);
+ assert.match(f.dialog.innerHTML,/Your draft changed/);
+ await f.click('planSaveRetry');
+ assert.doesNotMatch(f.dialog.innerHTML,/id="plan-save-form"/);
+ assert(!f.calls.some(call=>call.options.method!=='GET'));
+});
+test('guest consent to save a plan never silently updates a matching account copy on return',async()=>{
+ const guest=fixture({user:null,search:'?saveEstimate=degree-a'});
+ await guest.api.open({estimateId:'degree-a'});await guest.click('planSaveGoogle');
+ const signed=fixture({sessionStore:guest.sessionStore,link:{ownerId:'account-a',planId:'old-plan',revision:3}});
+ await signed.flush();
+ assert.match(signed.dialog.innerHTML,/Save as a new copy/);
+ assert.equal(signed.consent.checked,false);
+ assert(!signed.calls.some(call=>call.options.method!=='GET'));
+});
+test('a confirmation link reopens an unchecked review even in a new tab without a previous intent',async()=>{
+ for(const remembered of [false,true]){
+  const sessionStore=store();
+  if(remembered)Save.rememberIntent('/plan.html',sessionStore,Date.now(),require('node:crypto').createHash('sha256').update(JSON.stringify(original)).digest('hex'));
+  const f=fixture({sessionStore,search:'?auth=confirmed'});await f.flush();
+  assert.match(f.dialog.innerHTML,/Review this plan before saving/);assert.equal(f.consent.checked,false);
+  assert.equal(f.sessionStore.getItem(Save.KEY),null);
+  assert(!f.calls.some(call=>call.options.method!=='GET'));
+ }
+});
+test('an unavailable Google provider is never offered',async()=>{
+ const f=fixture({user:null}),fetch=f.context.fetch;
+ f.context.fetch=async(path,options)=>path==='/api/auth/status'?{ok:true,json:async()=>({configured:true,providers:['email']})}:fetch(path,options);
+ await f.api.open({estimateId:'degree-a'});
+ assert.match(f.dialog.innerHTML,/data-plan-save-signup/);
+ assert.doesNotMatch(f.dialog.innerHTML,/data-plan-save-google/);
+ await f.click('planSaveGoogle');assert.equal(f.redirects.length,0);
 });
 
 test('a confirmed save closes without recording a dismissal',async()=>{

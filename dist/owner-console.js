@@ -120,19 +120,19 @@
       : period.saved
         ? 'Check the email setup. Some requests only produced a link or have no confirmed send.'
         : period.unique<10?'A few requests can shift the results. Give this group time to grow before comparing sources.'
-        : 'Review the plan request on each page. Explain what updates include and keep the choice optional.';
+        : 'Review the email form at each step. Explain what updates include and keep the choice optional.';
     $('owner-view').innerHTML=`<div class="owner-email">
       <h2>Audience on file</h2>
       ${data.ownerExcluded?'<p class="owner-subtle">Excludes your signed-in address. Only students who chose updates can receive them.</p>':'<p class="owner-notice owner-warning">Your own address may be included in these counts.</p>'}
       <div class="owner-cards">
         ${metric('Unique across forms and accounts',linked?audience.unique:null,linked?num(audience.overlap)+' shared by forms and accounts, counted once.':'Requires a complete account sync.')}
-        ${metric('Unique form addresses',audience.formAddresses,'Plan and guide links, alerts, reviews and school inquiries.')}
-        ${metric('Active update subscribers',audience.subscribers,num(audience.planAddresses)+' distinct addresses requested a plan or guide.')}
+        ${metric('Unique form addresses',audience.formAddresses,'Estimate, plan and guide links, alerts, reviews and school inquiries.')}
+        ${metric('Active update subscribers',audience.subscribers,num(audience.planAddresses)+' distinct addresses requested an estimate, plan or guide.')}
         ${metric('Registered addresses',linked?audience.registered:null,linked?'Directory synced '+esc(date(directory.syncedAt))+'.':'Account totals unavailable.')}
       </div>
       <section class="owner-panel">
         <div class="owner-panel-head">
-          <div><h2>Plan and guide requests</h2><p>${utc(data.startAt)} – ${utc(data.generatedAt)} UTC</p></div>
+          <div><h2>Estimate, plan and guide requests</h2><p>${utc(data.startAt)} – ${utc(data.generatedAt)} UTC</p></div>
           <label class="owner-field"><select id="owner-email-days" aria-label="Request period">
             ${emailWindows.map(n=>`<option value="${n}"${days===n?' selected':''}>Last ${n} days</option>`).join('')}
           </select></label>
