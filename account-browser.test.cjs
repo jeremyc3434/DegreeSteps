@@ -9,10 +9,10 @@ const savedState = {version:3,profile:{school:'Saved College',degree:'Saved degr
 const metadata = {id:'plan-1',title:'A saved plan',school:'Saved College',degree:'Saved degree',revision:2,createdAt:Date.now(),updatedAt:Date.now()};
 let browser, passed = 0; const contexts = [], errors = [];
 async function test(name, fn) {await fn(); passed++; console.log('PASS ' + name);}
-async function setup({configured = true,signedIn = true,recovery = false,link = null,conflict = false,viewport = {width:1440,height:1000},title = metadata.title,reject = null,expired = false,local=draft,plans=[{...metadata,title}],hash=""} = {}) {
+async function setup({providers=['email','google'],configured = true,signedIn = true,recovery = false,link = null,conflict = false,viewport = {width:1440,height:1000},title = metadata.title,reject = null,expired = false,local=draft,plans=[{...metadata,title}],hash=""} = {}) {
   const context = await browser.newContext({viewport}); contexts.push(context);
   await context.addInitScript(({key,linkKey,state,link}) => {if (state && !localStorage.getItem(key)) localStorage.setItem(key,JSON.stringify(state)); if (link && !localStorage.getItem(linkKey)) localStorage.setItem(linkKey,JSON.stringify(link));}, {key:KEY,linkKey:LINK,state:local,link});
-  const state = {signedIn,plans,writes:[],profile:'Student',reject,expired};
+  const state = {providers,signedIn,plans,writes:[],profile:'Student',reject,expired};
   const page = await context.newPage(); page.on('pageerror',e => errors.push(e.message));
   await page.route(ORIGIN + '/**',async route => {
     const request = route.request(), url = new URL(request.url()), method = request.method();
@@ -26,9 +26,10 @@ async function setup({configured = true,signedIn = true,recovery = false,link = 
     const data = method !== 'GET' ? JSON.parse(request.postData() || '{}') : null;
     if (url.pathname === '/api/growth/events') return json({ok:true});
     if (data) state.writes.push({url:url.pathname,method,data});
-    if (url.pathname === '/api/auth/status') return json({configured,providers:configured ? ['email','google'] : [],recovery});
+    if (url.pathname === '/api/auth/status') return json({configured,providers:configured ? state.providers : [],recovery});
     if (url.pathname === '/api/auth/login') {state.signedIn = true; return json({ok:true,message:'Signed in.'});}
     if (url.pathname === '/api/auth/logout') {state.signedIn = false; return json({ok:true});}
+    if (url.pathname === '/api/auth/forgot') return json({ok:true});
     if (url.pathname === '/api/auth/signup') return state.reject ? json({error:state.reject,field:'password',code:'password_breached'},400) : json({ok:true,needsConfirmation:true,message:'Check your email for a confirmation link. Open it in this browser to finish creating your account.'},201);
     if (url.pathname === '/api/auth/passwordchange' && state.expired) return json({error:'Your reset or sign-in session has expired. Request a new reset link.'},401);
     if (url.pathname === '/api/auth/passwordchange' && state.reject) return json({error:state.reject,field:'password',code:'password_breached'},400);
@@ -108,6 +109,97 @@ function saveSignals(page) {
       assert.deepEqual(state.writes,[]);
     });
   }
+  for(const width of [320,390,1280]){
+    await test('signup, confirmation in a second tab and first degree search at '+width,async()=>{
+      const {page,state}=await setup({signedIn:false,local:null,plans:[],viewport:{width,height:width===320?640:844},hash:'?mode=signup'});
+      const email=page.locator('#account-auth-form [name=email]'),password=page.locator('#account-auth-form [name=password]');
+      const submit=page.locator('#account-auth-form button[type=submit]');
+      assert.equal(await submit.innerText(),'Create account');
+      assert.equal(await page.locator('.account-entry .portal-primary').count(),1);
+      assert(await submit.evaluate(b=>{
+        const box=b.getBoundingClientRect();
+        return document.elementFromPoint(box.x+box.width/2,box.y+box.height/2)===b;
+      }),'Create account should be visible above the mobile navigation');
+      await capture(page,'signup-'+width);
+      await email.fill('alex@example.test');
+      await password.fill('a synthetic passphrase');
+      await page.getByRole('button',{name:'Show password'}).click();
+      assert.equal(await password.getAttribute('type'),'text');
+      await page.getByRole('button',{name:'Hide password'}).click();
+      assert.equal(await password.getAttribute('type'),'password');
+      await submit.click();
+      await page.getByRole('heading',{name:'Check your email'}).waitFor();
+      assert.equal(await page.locator('#account-auth-form').count(),0);
+      assert.equal(await page.locator('.account-address').innerText(),'alex@example.test');
+      assert.equal(await page.evaluate(()=>document.activeElement.tagName),'H1');
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+      await capture(page,'email-check-'+width);
+      const check=page.getByRole('button',{name:'I’ve confirmed my email'});
+      await check.click();
+      await page.getByText(/Open the email link in this browser first/).waitFor();
+      assert.equal(await page.locator('[data-account-next-step]').count(),0);
+      state.signedIn=true;
+      await check.click();
+      await page.locator('#account-degree').waitFor();
+      await page.locator('#account-degree').fill('Business');
+      await page.locator('[data-account-next-step]').click();
+      await page.waitForURL('**/start.html?q=Business');
+      assert.deepEqual(state.writes.map(w=>w.url),['/api/auth/signup']);
+    });
+  }
+  await test('returning to the original signup tab opens an unchecked review of the current courses',async()=>{
+    const {page,state}=await setup({signedIn:false,hash:'?mode=signup&returnTo=%2Fcourses.html'});
+    await page.locator('#account-auth-form [name=email]').fill('alex@example.test');
+    await page.locator('#account-auth-form [name=password]').fill('a synthetic passphrase');
+    await page.locator('#account-auth-form button[type=submit]').click();
+    await page.getByRole('heading',{name:'Check your email'}).waitFor();
+    state.signedIn=true;
+    await page.getByRole('button',{name:'I’ve confirmed my email'}).click();
+    await page.locator('#plan-save-form').waitFor();
+    assert.equal(await page.locator('#plan-save-form [name=consent]').isChecked(),false);
+    assert.equal(page.url(),ORIGIN+'/courses.html');
+    assert.deepEqual(state.writes.map(w=>w.url),['/api/auth/signup']);
+  });
+  await test('switching modes keeps only the email and offers a clear way to correct it',async()=>{
+    const {page,state}=await setup({signedIn:false,hash:'?mode=signup&returnTo=%2Fcourses.html'});
+    const email=page.locator('#account-auth-form [name=email]'),password=page.locator('#account-auth-form [name=password]');
+    const submit=page.locator('#account-auth-form button[type=submit]');
+    await page.evaluate(()=>sessionStorage.setItem('degreesteps-plan-save-intent-v1','previous'));
+    await email.fill('typo@example.test');await password.fill('a synthetic passphrase');await submit.click();
+    await page.getByText(/review what you want to save/).waitFor();
+    assert.equal(await page.evaluate(()=>sessionStorage.getItem('degreesteps-plan-save-intent-v1')),null);
+    await page.getByRole('button',{name:'Change email'}).click();
+    assert.equal(await email.inputValue(),'typo@example.test');assert.equal(await password.inputValue(),'');
+    await email.fill('alex@example.test');await password.fill('private password');
+    await page.locator('[data-action=login-mode]').click();
+    assert.equal(await password.inputValue(),'');
+    await page.getByRole('button',{name:'Forgot password?'}).click();
+    assert.equal(await email.inputValue(),'alex@example.test');
+    assert.equal(await password.count(),0);
+    await submit.click();
+    await page.getByText(/open the reset link in this browser/i).waitFor();
+    await page.getByRole('button',{name:'Back to sign in'}).click();
+    assert.equal(await email.inputValue(),'alex@example.test');
+    assert.equal(await password.inputValue(),'');
+    assert.equal(await page.locator('.account-google').getAttribute('href'),'/auth/google?returnTo=%2Fcourses.html');
+    assert.deepEqual(state.writes.map(w=>w.url),['/api/auth/signup','/api/auth/forgot']);
+    assert(!page.url().includes('example.test'));
+    assert(!await page.evaluate(()=>JSON.stringify([sessionStorage,localStorage]).includes('@example.test')));
+  });
+  await test('Google-only and temporarily unavailable providers have no dead email controls',async()=>{
+    for (const providers of [['google'],[]]) {
+      const {page,state}=await setup({signedIn:false,providers});
+      assert.equal(await page.locator('#account-auth-form,[data-action=signup-mode]').count(),0);
+      assert.equal(await page.locator('.account-google').count(),providers.length);
+      if(!providers.length){
+        state.providers=['email'];
+        await page.getByRole('button',{name:'Try again'}).click();
+        await page.locator('#account-auth-form').waitFor();
+        assert.equal(await page.locator('.account-google').count(),0);
+      }
+      assert.equal(state.writes.length,0);
+    }
+  });
   await test('unconfigured accounts show an honest draft path with no pretend login or Google action',async () => {
     const {page,state} = await setup({configured:false,signedIn:false});
     assert.equal(await page.locator('#account-auth-form').count(),0); assert.equal(await page.locator('a[href*="auth/google"]').count(),0);
@@ -191,7 +283,7 @@ function saveSignals(page) {
       // Editing the password clears the message; a different password then goes through.
       await page.locator('[name="password"]').fill('a much longer fresh passphrase'); assert.equal(await page.locator('#account-password-error').isVisible(),false);
       assert.equal(await page.locator('[name="password"]').getAttribute('aria-invalid'),null);
-      state.reject = null; await submit.click(); await page.waitForFunction(() => /confirmation link/.test(document.getElementById('account-status').textContent));
+      state.reject = null; await submit.click(); await page.locator('.account-inbox').getByText(/confirmation link/).waitFor();
       assert.equal(state.writes.filter(write => write.url === '/api/auth/signup').length,2);
     });
   }

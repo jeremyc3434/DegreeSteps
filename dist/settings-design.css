@@ -30,9 +30,6 @@ body.account-page :is(.portal-primary,.portal-secondary) { min-height:46px; padd
 body.account-page .portal-primary { border-color:var(--tok-acc-btn,#C84A00); background:var(--tok-acc-btn,#C84A00); color:#fff; }
 body.account-page .portal-secondary { border-color:#9aa9bf; background:var(--settings-paper); color:var(--settings-ink); }
 body.account-page .portal-secondary:hover { background:var(--ds-soft-blue,#FFF0E3); border-color:var(--settings-blue); }
-body.account-page .account-tabs { padding:0; border-radius:0; border-bottom:1px solid var(--settings-line); background:transparent; gap:24px; }
-body.account-page .account-tabs button { flex:0 1 auto; min-height:48px; padding:10px 0; border-bottom:3px solid transparent; border-radius:0; color:var(--settings-muted); font-size:1rem; }
-body.account-page .account-tabs button[aria-pressed="true"] { color:var(--tok-acc-text,#B84F00); border-bottom-color:var(--tok-acc-btn,#C84A00); background:transparent; box-shadow:none; }
 body.account-page :is(.account-text-button,.account-recovery-actions .account-text-button) { min-height:44px; color:var(--tok-acc-text,#B84F00); font-size:.9375rem; text-decoration:underline; text-underline-offset:4px; }
 body.account-page .account-plan { padding-block:22px; border-color:var(--settings-line); }
 body.account-page .account-plan h3 { font-size:1.1rem; line-height:1.45; font-weight:600; color:var(--settings-ink); }
@@ -140,7 +137,6 @@ body.coverage-page .cv-detail dd { font-size:.9375rem; overflow-wrap:anywhere; }
   body.account-page .account-shell h1 { font-size:1.85rem; }
   body.account-page .account-panel { padding:22px 18px; }
   body.account-page :is(#account-status:not(:empty),#account-error) { width:calc(100% - 32px); }
-  body.account-page .account-tabs { gap:22px; }
   body.account-page .account-plan .portal-actions > button { flex:1 1 150px; }
   body.template-workspace .tw-main,body.coverage-page .cv-main { padding-inline:14px; }
   body.template-workspace .tw-card,body.coverage-page .cv-card { padding:20px 15px; }
@@ -209,6 +205,45 @@ body.account-page .account-next-step a { display:inline-flex; min-height:46px; a
   body.account-page .account-query input { padding:10px 12px; background:white; border:1px solid var(--tok-control-border); border-radius:8px; }
   body.account-page .account-query input:focus { outline:3px solid var(--tok-acc); outline-offset:2px; }
   .account-home .account-next-step > a { width:100%; }
+}
+/* One account action at a time, including the handoff to email. */
+body.account-page .account-entry {
+  max-width:466px; padding:28px 32px 12px; margin:clamp(20px,4vh,44px) auto 44px;
+  background:var(--settings-paper); border:1px solid var(--settings-line); border-radius:16px;
+  box-shadow:0 8px 26px rgb(25 40 64 / 5%);
+}
+body.account-page .account-entry h1 { font-size:clamp(1.6rem,3vw,2rem); margin:0 0 8px; }
+body.account-page .account-entry .account-lede { line-height:1.45; margin:0 0 14px; }
+.account-entry .account-switch { color:var(--settings-muted); margin:-9px 0 9px; font-size:.9375rem; }
+.account-entry :is(.account-auth-link,.account-auth-foot a,[data-action="toggle-password"]) {
+  display:inline-flex; align-items:center; color:var(--tok-acc-text,#A84100); background:none; border:0;
+  padding:0; min-height:44px; font-size:.9375rem; font-weight:600; text-decoration:underline; text-underline-offset:3px;
+}
+body.account-page .account-entry .account-google { margin:0; }
+.account-entry .account-divider { margin:13px 0; }
+.account-entry form { margin:0; }
+.account-entry .portal-field { margin-bottom:12px; }
+.account-entry .portal-field > span:first-child { margin-bottom:4px; }
+body.account-page .account-entry .portal-field input:not([type="checkbox"]):not([type="radio"]) { min-height:46px; padding:9px 12px; font-size:1rem; }
+.account-password-wrap { position:relative; }
+.account-password-wrap .portal-field { margin:0; }
+body.account-page .account-entry .account-password-wrap .portal-field input[name="password"] { padding-right:72px; }
+.account-entry [data-action="toggle-password"] { position:absolute; right:0; bottom:1px; padding:0 14px; text-decoration:none; }
+.account-entry #account-password-hint { margin:4px 0 14px; }
+.account-entry .account-field-error { margin:6px 0; }
+.account-entry .account-form-error { margin:10px 0; }
+.account-entry .account-auth-foot { display:flex; flex-wrap:wrap; justify-content:space-between; gap:0 12px; margin-top:10px; }
+.account-entry .account-auth-foot a { color:var(--settings-muted); font-weight:500; }
+.account-entry .account-address { margin-bottom:14px; font-weight:600; overflow-wrap:anywhere; }
+.account-envelope { display:grid; place-items:center; width:46px; height:46px; border-radius:12px; background:#fff0e3; color:var(--tok-acc-text,#A84100); margin-bottom:16px; }
+@media(max-width:540px) {
+  body.account-page .account-entry { margin-top:16px; padding:20px 16px 6px; }
+  body.account-page .account-entry .account-lede { font-size:.9375rem; }
+  .account-entry .account-auth-foot { margin-top:4px; }
+}
+@media(max-width:360px) {
+  body.account-page .account-entry { padding:4px 0; border:0; background:none; box-shadow:none; }
+  .account-entry .account-divider { margin:8px 0; }
 }
 @media print {
   body:is(.account-page,.template-workspace,.coverage-page) { color:#000; background:#fff; }

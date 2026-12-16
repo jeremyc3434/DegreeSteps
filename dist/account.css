@@ -12,9 +12,6 @@
 #account-status:empty { display: none; }
 #account-status:not(:empty), #account-error { width: calc(100% - 48px); max-width: 1040px; margin: 24px auto 0; padding: 14px 18px; border-radius: 9px; border: 1px solid #F5D5BC; background: var(--portal-soft); color: #B84F00; font-size: 14px; line-height: 1.65; }
 #account-error { border-color: #f0c9c3; background: #fff9f8; color: #942b21; }
-.account-tabs { display: flex; gap: 8px; padding: 5px; margin-bottom: 24px; border-radius: 10px; background: #f7f6f3; }
-.account-tabs button { flex: 1; min-height: 44px; padding: 10px 18px; border: 0; border-radius: 7px; background: transparent; color: var(--portal-muted); font-size: 14px; font-weight: 600; }
-.account-tabs button[aria-pressed="true"] { background: #fff; color: var(--portal-ink); box-shadow: 0 1px 4px rgb(20 33 58 / 8%); }
 .account-auth form { margin: 25px 0; }
 .account-auth .portal-primary, .account-auth .portal-secondary { width: 100%; }
 .account-google { margin-top: 24px; }

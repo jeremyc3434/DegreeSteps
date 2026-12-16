@@ -24,6 +24,19 @@ test('homepage walkthrough styling follows shared styles once and stays scoped t
 });
 
 const css=html=>[...html.matchAll(/<link\b[^>]*\bhref="([^" ]+\.css)"/g)].map(match=>match[1]);
+test('This week and the other Save plan pages load one complete save flow before and after rebuilding',async()=>{
+ for(const name of ['week.html','plan.html','portal.html','courses.html','compare-plans.html','import-courses.html','credits-worth.html','degree-audit.html']){
+  const source=await readFile(new URL('../dist/'+name,import.meta.url),'utf8');
+  assert.equal(applyExperience(source,name).html,source,name+' must ship with its generated dependencies');
+  const scripts=[...source.matchAll(/<script\b[^>]*\bsrc="\/?([^"]+)"/g)].map(match=>match[1]);
+  for(const file of ['account-client.js','account-return.js','plan-save.js']){
+   assert.equal(scripts.filter(src=>src===file).length,1,name+' needs one '+file);
+   assert(scripts.indexOf(file)<=scripts.indexOf('plan-save.js'),name+' needs '+file+' by the time the save dialog starts');
+  }
+  assert.equal(css(source).filter(path=>path==='/plan-save.css').length,1,name+' needs the save dialog style');
+ }
+});
+
 test('the complete working plan retains every source control while shared styles precede its dedicated design',async()=>{
  const before=await readFile(new URL('../dist/plan.html',import.meta.url),'utf8'),result=applyExperience(before,'plan.html');
  const required=['sheet-grid','sheet-task-panel','sheet-home','sheet-dialog','sheet-search'];

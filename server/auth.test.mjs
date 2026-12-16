@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { handleAuth, resolvePortalIdentity } from './auth.mjs';
+import AccountReturn from '../dist/account-return.js';
 
 const origin='https://degreepath.example', providerOrigin='https://sample.supabase.co';
 const uuid='8c6e3329-dd44-4d9d-8f2e-4ce233af0cbd';
@@ -27,6 +28,37 @@ test('course workspace login returns only safe navigation context, never assignm
  const result=await call(env,'/api/auth/login',{method:'POST',body:{email:'student@example.com',password:'long-password',returnTo:'/learn.html?courseId=course_123&title=Business%20101&provider=Sophia&prompt=PRIVATE&notes=PRIVATE&next=https://evil.invalid'}});
  assert.equal(result.status,200);
  assert.equal(result.data.returnTo,'/learn.html?courseId=course_123&title=Business+101&provider=Sophia');
+});
+
+test('browser, login and auth callbacks agree on assignment, credit and weekly return paths',async()=>{
+ const {env}=fixture(c=>{
+  if(c.url.pathname.endsWith('/settings'))return answer({external:{email:true,google:true}});
+  if(c.url.pathname.endsWith('/signup'))return answer({id:uuid,email:verified.email});
+  return c.url.pathname.endsWith('/token')?answer(tokens):answer(verified);
+ });
+ const credentials={email:verified.email,password:'secure password'};
+ const project='/assignment.html?id=55b6b18c-05e8-454a-b4cf-22d0be745323';
+ for(const [returnTo,expected] of [
+  [project+'&notes=PRIVATE&next=https://example.invalid#PRIVATE',project],
+  ['/week.html?notes=PRIVATE','/week.html'],
+  ['/credits-worth.html?records=PRIVATE','/credits-worth.html'],
+  ['/assignment.html',null],
+  ['/assignment.html?id=PRIVATE',null],
+  [project+'&id=second',null],
+  ['/other/%2e%2e'+project,null],
+  ['//example.invalid'+project,null]
+ ]){
+  assert.equal(AccountReturn.normalize(returnTo,origin),expected);
+  const login=await call(env,'/api/auth/login',{method:'POST',body:{...credentials,returnTo}});
+  assert.equal(login.data.returnTo,expected||'/account.html');
+  const google=await call(env,'/auth/google?returnTo='+encodeURIComponent(returnTo));
+  const callback=await call(env,'/auth/complete?code=auth-code',{cookie:cookieJar(google.response)});
+  assert.equal(callback.response.headers.get('Location'),expected||'/account.html');
+  if(!expected)continue;
+  const signup=await call(env,'/api/auth/signup',{method:'POST',body:{...credentials,returnTo}});
+  const confirmation=await call(env,'/auth/complete?code=auth-code',{cookie:cookieJar(signup.response)});
+  assert.equal(confirmation.response.headers.get('Location'),expected+(expected.includes('?')?'&':'?')+'auth=confirmed');
+ }
 });
 
 test('email login returns only the approved Saved pages and exact guide targets',async()=>{

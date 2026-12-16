@@ -39,6 +39,7 @@ async function run(browser, width) {
           && !(signedIn && request.method()==='POST' && url.pathname==='/api/portal/plans')) issues.push('Unexpected private account write');
     });
     context.on('page', page => page.on('pageerror', error => issues.push(error.message)));
+    await context.route(origin+'/api/auth/status',route=>route.fulfill({json:{configured:true,providers:['email','google']}}));
     await context.route(origin + '/api/portal/session', route => route.fulfill({json:{user:signedIn?{id:'synthetic-owner'}:null,authConfigured:true}}));
     await context.route(origin + '/api/portal/plans', route => {
       if (route.request().method()==='GET') return route.fulfill({json:{items:[]}});

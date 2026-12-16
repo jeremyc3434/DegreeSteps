@@ -41,7 +41,7 @@ test('blank examples cannot be saved as a personal plan, while course-first coll
 });
 test('a guest chooses to save in the dialog, nothing uploads during sign-in, and the plan saves on return',async t=>{
  const s=store(),guest=fixture({user:null,sessionStore:s});await guest.api.open();
- assert.match(guest.dialog.innerHTML,/Free\. Pick up on any device\./);assert.match(guest.dialog.innerHTML,/data-plan-save-signup>Create free account</);assert.match(guest.dialog.innerHTML,/data-plan-save-signin>I have an account: sign in</);
+ assert.match(guest.dialog.innerHTML,/including your courses and notes/);assert.match(guest.dialog.innerHTML,/data-plan-save-google>Continue with Google</);assert.match(guest.dialog.innerHTML,/data-plan-save-signup>Create free account</);assert.match(guest.dialog.innerHTML,/data-plan-save-signin>Sign in with email</);
  assert.doesNotMatch(guest.dialog.innerHTML,/Sign in to save/);assert(!guest.calls.some(c=>c.options.method==='POST'));
  await guest.click('planSaveSignup');assert.deepEqual(guest.redirects,['/account.html?mode=signup&returnTo=%2Fplan.html']);
  assert.deepEqual(copy(guest.events.map(e=>e.detail)),[{event:'save_requested',context:'workspace'},{event:'save_auth_started',context:'workspace'}]);
@@ -54,7 +54,7 @@ test('a guest chooses to save in the dialog, nothing uploads during sign-in, and
  const post=signed.calls.find(c=>c.options.method==='POST');assert(post,'saved after sign-in');assert.equal(post.path,'/api/portal/plans');assert.deepEqual(JSON.parse(post.options.body),{title:'Business BS',state:original,consent:true});
  assert.deepEqual(signed.stored(),original);assert.equal(s.getItem(Save.KEY),null);assert.match(signed.dialog.innerHTML,/Saved to your account/);
 });
-test('"I have an account: sign in" returns to the same saved choice',async()=>{
+test('"Sign in with email" returns to the same saved choice',async()=>{
  const s=store(),guest=fixture({user:null,sessionStore:s});await guest.api.open();await guest.click('planSaveSignin');
  assert.deepEqual(copy(guest.events.map(e=>e.detail)),[{event:'save_requested',context:'workspace'},{event:'save_auth_started',context:'workspace'}]);
  assert.deepEqual(guest.redirects,['/account.html?returnTo=%2Fplan.html']);assert.equal(JSON.parse(s.getItem(Save.KEY)).consent,true);
@@ -191,10 +191,10 @@ test('guest consent to save a plan never silently updates a matching account cop
  assert(!signed.calls.some(call=>call.options.method!=='GET'));
 });
 test('a confirmation link reopens an unchecked review even in a new tab without a previous intent',async()=>{
- for(const remembered of [false,true]){
+ for(const path of ['/plan.html','/week.html','/portal.html','/courses.html','/credits-worth.html','/compare-plans.html','/degree-audit.html'])for(const remembered of [false,true]){
   const sessionStore=store();
-  if(remembered)Save.rememberIntent('/plan.html',sessionStore,Date.now(),require('node:crypto').createHash('sha256').update(JSON.stringify(original)).digest('hex'));
-  const f=fixture({sessionStore,search:'?auth=confirmed'});await f.flush();
+  if(remembered)Save.rememberIntent(path,sessionStore,Date.now(),require('node:crypto').createHash('sha256').update(JSON.stringify(original)).digest('hex'));
+  const f=fixture({sessionStore,path,search:'?auth=confirmed'});await f.flush();
   assert.match(f.dialog.innerHTML,/Review this plan before saving/);assert.equal(f.consent.checked,false);
   assert.equal(f.sessionStore.getItem(Save.KEY),null);
   assert(!f.calls.some(call=>call.options.method!=='GET'));

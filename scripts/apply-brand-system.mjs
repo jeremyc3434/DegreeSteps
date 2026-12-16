@@ -8,7 +8,7 @@ const fontPreload='<link rel="preload" href="/fonts/geist-latin.woff2" as="font"
 
 const dist=resolve(import.meta.dirname,'../dist');
 const workspacePages=new Set(['owner.html','help.html','account.html','admin.html','audit.html','campuses.html','community.html','compare-plans.html','courses.html','coverage.html','degree-audit.html','growth.html','guided.html','import-courses.html','library.html','plan.html','portal.html','programs.html','credits-worth.html','request-plan.html','school.html','start.html','template-import.html','plan-starter-review.html','saved.html']);
-const savePages=new Set(['plan.html','portal.html','courses.html','compare-plans.html','import-courses.html','credits-worth.html','degree-audit.html']);
+const savePages=new Set(['week.html','plan.html','portal.html','courses.html','compare-plans.html','import-courses.html','credits-worth.html','degree-audit.html']);
 const families=new Map([
   ...['portal.html','start.html','programs.html','credits-worth.html','request-plan.html','guided.html','audit.html','degree-audit.html','school.html','campuses.html'].map(name=>[name,'discovery']),
   ...['courses.html','import-courses.html','template-import.html'].map(name=>[name,'collection']),
@@ -91,6 +91,11 @@ export function applyExperience(source,name){
   if(privateConsole)next=next.replace(/<script\b[^>]*\bsrc=["']\/?app-shell\.js["'][^>]*>\s*<\/script>/gi,'');
   // Reachable workspace tools share the same navigation, including pages that previously omitted it.
   if(selected.workspace&&!['owner.html','audit.html','guided.html'].includes(name)&&!shellTag.test(next))next=next.replace(/<\/head>/i,'<script src="/app-shell.js" defer></script></head>');
+  // The shell's Save plan action needs the account client and safe sign-in return handler.
+  if(savePages.has(name)){
+    if(!/<script\b[^>]*\bsrc=["']\/?account-client\.js["']/i.test(next))next=next.replace(shellTag,tag=>'<script src="/account-client.js" defer></script>'+tag);
+    if(!/<script\b[^>]*\bsrc=["']\/?account-return\.js["']/i.test(next))next=next.replace(shellTag,tag=>'<script src="/account-return.js" defer></script>'+tag);
+  }
   // Keep existing page-specific style order. A newly wired shell also needs its icon sizing and layout.
   if(shellTag.test(next)&&!/<link\b[^>]*\bhref=["']\/?app-shell\.css(?:[?#][^"']*)?["']/i.test(next)){
     next=next.replace(shellTag,tag=>'<link rel="stylesheet" href="/app-shell.css">'+tag);

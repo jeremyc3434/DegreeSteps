@@ -2,7 +2,7 @@ const test=require('node:test'),assert=require('node:assert/strict'),vm=require(
 const Return=require('./dist/account-return.js'),origin='https://degreepath.test';
 function storage(initial={}){const values=new Map(Object.entries(initial));return{values,getItem:key=>values.get(key)||null,setItem:(key,value)=>values.set(key,value),removeItem:key=>values.delete(key)};}
 test('named local pages and same-origin absolute pages normalize to a local path',()=>{
- for(const file of ['account','portal','plan','request-plan','admin','school','community','courses','programs','compare-plans','degree-audit']){
+ for(const file of ['account','portal','plan','request-plan','admin','school','community','courses','credits-worth','week','programs','compare-plans','degree-audit']){
   assert.equal(Return.normalize(file+'.html',origin),'/'+file+'.html');
   assert.equal(Return.normalize('/'+file+'.html?next=https://evil.invalid#private',origin),'/'+file+'.html');
   assert.equal(Return.normalize(origin+'/'+file+'.html',origin),'/'+file+'.html');
@@ -96,6 +96,19 @@ function accountFixture({search='?returnTo=request-plan.html',signedIn=false,nee
 test('Google and email sign-in carry the requested page and verified login resumes it',async()=>{
  const f=accountFixture();await f.flush();assert.match(f.nodes.get('account-content').innerHTML,/\/auth\/google\?returnTo=%2Frequest-plan.html/);
  await f.submit();assert.equal(f.calls.find(call=>call.path==='/login').options.body.returnTo,'/request-plan.html');assert.deepEqual(f.redirects,['/request-plan.html']);assert.equal(f.sessionStore.values.has(Return.KEY),false);assert.equal(f.sessionStore.values.get('degreepath-request-draft'),'private form draft');assert.equal(f.calls.some(call=>call.kind==='api'),false);
+});
+test('assignment sign-in resumes just the project id across account, Google and email',async()=>{
+ const path='/assignment.html?id=55b6b18c-05e8-454a-b4cf-22d0be745323';
+ const f=accountFixture({search:'?returnTo='+encodeURIComponent(path+'&prompt=PRIVATE&notes=PRIVATE#PRIVATE')});
+ await f.flush();
+ const page=f.nodes.get('account-content').innerHTML;
+ assert(page.includes('/auth/google?returnTo='+encodeURIComponent(path)));
+ assert.doesNotMatch(page,/PRIVATE/);
+ assert.equal(Return.read(f.sessionStore,origin),path);
+ assert(!f.sessionStore.getItem(Return.KEY).includes('PRIVATE'));
+ await f.submit();
+ assert.equal(f.calls.find(call=>call.path==='/login').options.body.returnTo,path);
+ assert.deepEqual(f.redirects,[path]);
 });
 test('the Saved sign-in page resumes the exact section and offers a direct return to the guide',async()=>{
  const guide='/high-school/dual-enrollment/?save=1#program-university-of-alabama-early-college';

@@ -7,10 +7,11 @@
 }(typeof globalThis!=='undefined'?globalThis:this,function(){
   'use strict';
   const KEY='degreepath-auth-return-v1',TTL=24*60*60*1000;
-  const paths=new Set(['/account.html','/portal.html','/plan.html','/request-plan.html','/admin.html','/coverage.html','/growth.html','/campuses.html','/school.html','/community.html','/courses.html','/programs.html','/compare-plans.html','/degree-audit.html','/template-import.html', '/owner.html', '/help.html', '/learn.html', '/saved.html']);
+  const paths=new Set(['/account.html','/portal.html','/plan.html','/request-plan.html','/admin.html','/coverage.html','/growth.html','/campuses.html','/school.html','/community.html','/courses.html','/credits-worth.html','/programs.html','/compare-plans.html','/degree-audit.html','/template-import.html', '/owner.html', '/help.html', '/learn.html', '/week.html', '/assignment.html', '/saved.html']);
   const checklistPath='/high-school/homeschool-dual-enrollment/application-checklist/';
   const savedGuidePaths=new Set(['/high-school/dual-enrollment/',checklistPath,'/high-school/homeschool-dual-enrollment/course-examples/']);
   const context=/^(school|program|course|template|post):[A-Za-z0-9][A-Za-z0-9._:/-]{0,159}$/;
+  const assignmentId=/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i;
   const identifier=/^[A-Za-z0-9_-]{1,120}$/;
   const bounded=value=>typeof value==='string'&&value.length>0&&value.length<=200&&!/[\\\u0000-\u001f\u007f]/.test(value);
   // Keep the same guide-return rules in the browser and Worker auth handlers.
@@ -44,7 +45,12 @@
       if(savedGuidePaths.has(url.pathname))return savedGuideReturn(url);
       if(!paths.has(url.pathname))return null;
       const query=new URLSearchParams();
-      if(url.pathname==='/school.html'){
+      if(url.pathname==='/assignment.html'){
+        // Resume one existing project. Assignment text and other parameters stay out of auth.
+        const ids=url.searchParams.getAll('id');
+        if(ids.length!==1||!assignmentId.test(ids[0]))return null;
+        query.set('id',ids[0]);
+      }else if(url.pathname==='/school.html'){
         const school=url.searchParams.get('school'),template=url.searchParams.get('template');
         if(bounded(school))query.set('school',school);
         if(template&&/^[A-Za-z0-9_-]{1,100}$/.test(template))query.set('template',template);
