@@ -45,6 +45,10 @@ const studentReleaseRoutes=[
  '/account.js',
  '/settings-design.css',
  '/home-steps.css',
+ '/home-return.js',
+ '/home-return.css',
+ '/home-match.js',
+ '/home-match.css',
  '/start.html',
  '/start.js',
  '/start.css',
@@ -160,7 +164,7 @@ test('a staging release that is still propagating settles once the new bytes arr
 
 
 test('every critical student asset is mandatory and has its own exact-byte receipt',async t=>{
- assert.equal(studentReleaseRoutes.length,61);
+ assert.equal(studentReleaseRoutes.length,65);
  assert.deepEqual(STUDENT_RELEASE_ASSETS,studentReleaseRoutes.map(route=>[route,route.slice(1)+(route.endsWith('/')?'index.html':'')]));
  const f=await fixture(t),results=await checkStagingRelease(f.options);
  for(const route of studentReleaseRoutes){

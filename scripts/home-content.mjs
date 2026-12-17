@@ -69,6 +69,7 @@ export function renderHome({cta,articleCard,guides,costSection='',example,estima
     <div class="home-step-copy home-goal-copy">
       <h1 id="home-title" class="home-goal-title">Finish your degree faster for less</h1>
       <p class="home-journey-lede">Find affordable courses that could count toward your degree. Compare costs before you enroll.</p>
+      <div id="home-resume" hidden></div>
       <div class="home-journey-start">
         <form class="home-search-form" action="/start.html" method="get" role="search" aria-label="Find a degree">
           <label for="home-search-q">What do you want to study?</label>
@@ -79,7 +80,7 @@ export function renderHome({cta,articleCard,guides,costSection='',example,estima
           <span id="home-search-tip">Free to explore. No transcript needed.</span>
         </form>
         <div class="home-journey-actions">
-          <a href="/start.html?step=quiz">Help me choose</a>
+          <a data-home-match href="/start.html?step=quiz">Help me choose</a>
           <a data-savings-open href="/compare/#estimate-savings">Estimate my savings</a>
           <a href="/import-courses.html">Use my courses</a>
         </div>

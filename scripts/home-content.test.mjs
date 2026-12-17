@@ -91,6 +91,8 @@ test('the homepage has one clear route focal point, connected course steps and n
  assert.equal((intro.match(/site-button/g)||[]).length,1,'One prominent action leads to the finder');
  assert.match(intro,/data-savings-open href="\/compare\/#estimate-savings">Estimate my savings/);
  assert.match(html,/href="\/start.html">Find my fastest path/);
+ assert.match(first,/<div id="home-resume" hidden><\/div>/);
+ assert.match(first,/<a data-home-match href="\/start.html\?step=quiz">Help me choose<\/a>/);
  assert.match(first,/home-journey-actions[\s\S]*href="\/start.html\?step=quiz">Help me choose/);assert.match(first,/href="\/import-courses.html">Use my courses/);assert.doesNotMatch(hero,/class="home-journey-actionbar"/,'the page never overlays a second sticky conversion action');
  assert.equal((hero.match(/data-home-course-choice/g)||[]).length,1);
  assert.equal((html.match(/data-home-route-example\b/g)||[]).length,1);assert.equal((html.match(/id="home-route-example-data"/g)||[]).length,1);

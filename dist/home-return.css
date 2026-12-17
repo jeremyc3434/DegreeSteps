@@ -1,0 +1,48 @@
+/* Keep the existing heading, search and examples in place. */
+#home-resume:not([hidden]) {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px 22px;
+  margin-top:26px;
+}
+#home-resume .site-button {
+  min-height:48px;
+  min-width:0;
+  text-align:center;
+  white-space:normal;
+}
+#home-resume button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  padding:8px 0;
+  min-height:44px;
+  border:0;
+  background:transparent;
+  color:var(--journey-ink);
+  font:inherit;
+  font-weight:550;
+  text-underline-offset:4px;
+  cursor:pointer;
+}
+#home-resume button::after {
+  content:'';
+  width:8px;
+  height:8px;
+  border:solid currentColor;
+  border-width:0 2px 2px 0;
+  transform:translateY(-2px) rotate(45deg);
+}
+#home-resume button[aria-expanded="true"]::after { transform:translateY(2px) rotate(225deg); }
+#home-resume button:hover { text-decoration:underline; }
+#home-resume :focus-visible { outline:3px solid var(--journey-ink); outline-offset:4px; }
+#home-resume:not([hidden]) + .home-journey-start { margin-top:16px; }
+@media (max-width:520px) {
+  #home-resume:not([hidden]) { margin-top:20px; gap:6px; }
+  #home-resume .site-button, #home-resume button { width:100%; }
+}
+@media print {
+  #home-resume:not([hidden]) { display:none; }
+}

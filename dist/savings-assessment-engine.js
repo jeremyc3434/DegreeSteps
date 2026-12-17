@@ -83,6 +83,37 @@
       (!incomplete(a)&&a.estimate.max-b.estimate.max) ||
       a.school.localeCompare(b.school)||a.title.localeCompare(b.title)||a.id.localeCompare(b.id));
   }
+  // Compare the reviewed starting routes, never a student's projected award.
+  // Dates are checked against this catalog's snapshot. The publishing pipeline
+  // marks stale sources with reviewPending, so there is no second expiry policy.
+  function dated(value){
+    return typeof value==='string' && /^\d{4}-\d{2}-\d{2}$/.test(value) &&
+      Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0,10)===value;
+  }
+  function shortlist(data,input={}){
+    const empty={plans:[],total:0,rankable:0};
+    if(!input || !dated(data?.asOf) || !Array.isArray(data.plans))return empty;
+    const {subject='',level,modality='either',priority}=input;
+    if(typeof subject!=='string'||!levels.includes(level)||!['cost','time','outside'].includes(priority))return empty;
+    // Use only these three filters. A pinned page, prior credits or budget
+    // from another screen must not influence which programs make this list.
+    const named=data.plans.filter(p=>typeof p?.school==='string'&&p.school.trim()&&typeof p.title==='string'&&p.title.trim());
+    const matches=assess({...data,plans:named},{subject,level,modality});
+    const checked=value=>dated(value)&&value<=data.asOf;
+    const eligible=matches.filter(p=>{
+      if(p.reviewPending || !checked(p.checkedOn) || !Array.isArray(p.sources) || !p.sources.length ||
+          !p.sources.every(s=>checked(s?.checkedOn)&&typeof s.label==='string'&&s.label.trim()&&/^https:\/\/\S+$/.test(s.url)))return false;
+      if(priority==='cost')return p.estimate?.partial===false;
+      if(priority==='time')return p.duration!==null&&!p.duration.partial;
+      // Zero here means no mapped outside courses, not a zero transfer limit.
+      return p.outside>0;
+    });
+    // Minimize the high end of comparable ranges. For transfer, compare
+    // fractions of each degree, never counts across different receiving units.
+    const score=p=>priority==='cost'?p.estimate.max:priority==='time'?p.duration.max:-p.outside/p.total;
+    eligible.sort((a,b)=>score(a)-score(b)||(a.id<b.id?-1:a.id>b.id?1:0));
+    return {plans:eligible.slice(0,3),total:matches.length,rankable:eligible.length};
+  }
   // Only on an empty search. Group real plans by which preferences would
   // have to change. Never suggest a broader change when a subset suffices.
   function alternatives(data,input={}){
@@ -112,5 +143,5 @@
         Number(a.changes.includes('level'))-Number(b.changes.includes('level')) ||
         b.plans.length-a.plans.length).slice(0,3);
   }
-  return Object.freeze({assess,alternatives});
+  return Object.freeze({assess,alternatives,shortlist});
 }));

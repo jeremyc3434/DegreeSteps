@@ -173,3 +173,29 @@ test('ordered steps show only matched event shares with valid denominators, and 
  assert.match(html,/What should I do next\?<\/dt><dd>3 of 12 \(25%\)/);
  assert.doesNotMatch(html,/NaN|Infinity|112.5%|winner|1 of 0 \(/);
 });
+
+test('homepage quiz totals exclude workspace activity and count independent events without a completion rate',async()=>{
+ const rows=[
+  row('guided_quiz_started','home',5),{...row('guided_quiz_started','home',2),day:'2026-12-08'},
+  row('guided_results','home',3),row('guided_quiz_started','workspace',41),row('guided_results','workspace',30),
+  row('guided_results','school',12),{...row('guided_results','home',9),day:'2026-12-07'},
+  {...row('guided_results','home',1),detail:'student@example.invalid',planId:'private-plan'}
+ ];
+ const data=recent(rows);
+ for(const event of ['guided_quiz_started','guided_results']){
+  data.events.push({event,count:rows.filter(r=>r.event===event).reduce((n,r)=>n+r.count,0)});
+ }
+ data.events.push({event:'entry_day',count:12});
+ const html=await panel(data);
+ assert.match(html,/Degree results include homepage shortlists/);
+ assert.match(html,/Homepage degree quiz/);
+ assert.match(html,/Quiz opens<\/dt><dd>7<\/dd>/);
+ assert.match(html,/Shortlists shown<\/dt><dd>4<\/dd>/);
+ assert.match(html,/Each homepage load can record one open and one shortlist/);
+ assert.doesNotMatch(html,/%|4 of 7|student@example|private-plan/);
+ data.rows=rows.filter(r=>r.context==='workspace');
+ const empty=await panel(data);
+ assert.match(empty,/Quiz opens<\/dt><dd>0<\/dd>/);
+ assert.match(empty,/Shortlists shown<\/dt><dd>0<\/dd>/);
+ assert.doesNotMatch(await panel(recent()),/Homepage degree quiz/);
+});

@@ -142,6 +142,17 @@ test('a guest can review a restored plan or dismiss it without another email pro
  assert(!guest.calls.some(call=>call.options.method!=='GET'));
 });
 
+test('opening a homepage match clears interrupted consent for the portal or destination plan',async()=>{
+ for(const path of ['/portal.html','/plan.html']){
+  const sessionStore=store(),fingerprint=require('node:crypto').createHash('sha256').update(JSON.stringify(original)).digest('hex');
+  Save.rememberIntent(path,sessionStore,Date.now(),fingerprint);
+  const f=fixture({path:'/portal.html',search:'?usePlan=degree-a&then=review',sessionStore});await f.flush();
+  assert.equal(sessionStore.getItem(Save.KEY),null);assert(!f.dialog.open);
+  const plan=fixture({path:'/plan.html',sessionStore});await plan.flush();
+  assert(!plan.dialog.open);assert.equal(f.calls.length+plan.calls.length,0);assert.equal(f.events.length+plan.events.length,0);
+ }
+});
+
 test('a new estimate cancels earlier consent even if the worksheet is identical',async()=>{
  for(const [path,search] of [['/portal.html','?usePlan=degree-a&then=save'],['/plan.html','?saveEstimate=degree-a']]){
   const storeForTab=store(),fingerprint=require('node:crypto').createHash('sha256').update(JSON.stringify(original)).digest('hex');

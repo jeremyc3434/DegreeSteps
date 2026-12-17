@@ -4,7 +4,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const vm=require('node:vm');
 const data=require('./dist/data/savings-assessment.json');
-const {assess}=require('./dist/savings-assessment-engine.js');
+const {assess,shortlist}=require('./dist/savings-assessment-engine.js');
 const library=require('./dist/data/plan-library-index.json');
 const rates=require('./dist/data/plan-estimate-rates.json');
 const catalog=require('./dist/data/publication-index.json');
@@ -162,6 +162,8 @@ test('browser engine is pure, rejects invalid routes and needs no student data o
   vm.runInNewContext(fs.readFileSync(require.resolve('./dist/savings-assessment-engine.js'),'utf8'),context);
   const options={subject:'technology',modality:'online',credits:60};
   assert.equal(JSON.stringify(context.DegreeSavingsAssessment.assess(data,options)),JSON.stringify(assess(data,options)));
+  const request={...options,level:'bachelor',priority:'cost'};
+  assert.deepEqual(JSON.parse(JSON.stringify(context.DegreeSavingsAssessment.shortlist(data,request))),shortlist(data,request));
   const base=plan('liberty-business-residential');
   for(const patch of [{total:1},{outside:-5},{creditSystem:'hours'},{page:'https://example.org/'},{builder:'//example.org/'},{estimate:{...base.estimate,partial:true}}]){
     assert.deepEqual(assess({...data,plans:[{...base,...patch}]}),[]);
@@ -215,4 +217,83 @@ test('a single unreachable limit surfaces the smallest known overrun without tre
     assert(known.length>1);
     assert.equal(rows[0][field].min,Math.min(...known.map(r=>r[field].min)));
   }
+});
+
+function syntheticRoute(id,changes={}){
+  return {id,title:'Business',school:'College',subjects:['business'],level:'bachelor',modality:'online',
+    page:'/degree-plans/'+id+'/',builder:'/portal.html?usePlan='+id,
+    creditSystem:'semester',total:120,outside:65,university:55,
+    estimate:{min:5000,max:9000,partial:false},duration:{min:4,max:10},
+    checkedOn:'2026-11-01',sources:[{label:'Catalog',url:'https://example.edu/catalog',checkedOn:'2026-11-01'}],
+    ...changes};
+}
+const shortlistInput={level:'bachelor',subject:'business',modality:'online',priority:'cost'};
+test('shortlists compare high ends and receiving-unit shares, with stable ties and isolated evidence',()=>{
+  const plans=[
+    syntheticRoute('quarter',{creditSystem:'quarter',total:180,outside:80,university:100,estimate:{min:1,max:15000,partial:false},duration:null}),
+    syntheticRoute('semester'),
+    syntheticRoute('competency',{creditSystem:'competency-unit',total:110,outside:58,university:52,duration:{min:3,max:18}}),
+    syntheticRoute('partial',{total:100,outside:55,university:45,estimate:{min:1000,max:2000,partial:true},duration:{min:1,max:18}}),
+    syntheticRoute('no-evidence',{outside:0,university:120,estimate:null,duration:{min:4,max:3}}),
+    syntheticRoute('associate',{level:'associate'}),
+    syntheticRoute('different-subject',{subjects:['faith']}),
+    syntheticRoute('campus',{modality:'campus'})
+  ];
+  for(const [priority,rankable,expected] of [
+    ['cost',3,['competency','semester','quarter']],
+    ['time',3,['semester','competency','partial']],
+    ['outside',4,['partial','semester','competency']]
+  ]){
+    const options={...shortlistInput,priority,planId:'quarter',credits:55,months:9,budget:1};
+    const result=shortlist({...data,plans},options);
+    assert.equal(result.total,5);
+    assert.equal(result.rankable,rankable);
+    assert.deepEqual(result.plans.map(p=>p.id),expected);
+    assert(result.plans.every(p=>p.overlap===null&&p.fit.budget===null&&p.fit.months===null));
+    assert.deepEqual(shortlist({...data,plans:[...plans].reverse()},options),result);
+  }
+});
+
+test('pending, uncited and undated matches count as options but never win a recommendation',()=>{
+  const source=syntheticRoute('a').sources[0];
+  const plans=[
+    {reviewPending:true},{checkedOn:null},{checkedOn:'2026-02-29'},{checkedOn:'3000-01-01'},
+    {sources:[]},{sources:undefined},{sources:[source,{...source,checkedOn:''}]},
+    {sources:[{...source,url:'http://example.edu'}]}
+  ].map((patch,i)=>syntheticRoute('example-'+i,patch));
+  for(const priority of ['cost','time','outside']){
+    assert.deepEqual(shortlist({...data,plans},{...shortlistInput,priority}),{plans:[],total:plans.length,rankable:0});
+  }
+  const empty={plans:[],total:0,rankable:0};
+  for(const invalid of [null,{},...[
+    {level:undefined},{level:'either'},{level:'master'},{modality:'hybrid'},{subject:null},
+    {subject:'__proto__'},{subject:0},{priority:'speed'},{priority:undefined}
+  ].map(fields=>({...shortlistInput,...fields}))])assert.deepEqual(shortlist(data,invalid),empty);
+  for(const invalid of [null,{}, {...data,asOf:null},{...data,version:0},{...data,plans:[null,syntheticRoute('bad',{total:140})]}])
+    assert.deepEqual(shortlist(invalid,shortlistInput),empty);
+});
+
+test('every degree, format, subject and goal combination returns up to three exact reviewed assessment rows',()=>{
+  const before=JSON.stringify(data);
+  for(const level of ['associate','bachelor'])for(const modality of ['online','campus','either'])
+    for(const subject of ['',...Object.keys(data.subjects)]){
+      const filters={level,modality,subject},matches=assess(data,filters);
+      for(const priority of ['cost','time','outside']){
+        const result=shortlist(data,{...filters,priority});
+        const metric=p=>priority==='cost'?p.estimate.max:priority==='time'?p.duration.max:-p.outside/p.total;
+        const pool=matches.filter(p=>!p.reviewPending && (priority==='cost'?p.estimate?.partial===false:
+          priority==='time'?p.duration!==null:p.outside>0));
+        const scores=pool.map(metric).sort((a,b)=>a-b);
+        assert.equal(result.total,matches.length);
+        assert.equal(result.rankable,pool.length);
+        assert.deepEqual(result.plans.map(metric),scores.slice(0,3));
+        assert.equal(new Set(result.plans.map(p=>p.id)).size,result.plans.length);
+        for(const p of result.plans){
+          assert.deepEqual(p,pool.find(item=>item.id===p.id));
+          assert.equal(library.plans[p.id].tier,'reviewed');
+          assert.equal(library.plans[p.id].published,true);
+        }
+      }
+    }
+  assert.equal(JSON.stringify(data),before);
 });
