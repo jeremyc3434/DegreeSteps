@@ -103,7 +103,7 @@ async function check(browser,width){
       assert.equal(await resume.locator('a').getAttribute('href'),'/plan.html#plan-next-action');
       assert(!(await page.locator('#home-search-q').isVisible()));
       assert(!(await page.locator('.home-goal-copy').innerText()).includes(ranked[1].title));
-      if(process.env.DS_ASSESSMENT_CAPTURES)await page.screenshot({path:process.env.DS_ASSESSMENT_CAPTURES+'/resume-'+width+'.png'});
+      if(process.env.DS_ASSESSMENT_CAPTURES)await page.screenshot({path:process.env.DS_ASSESSMENT_CAPTURES+'/resume-after-match-'+width+'.png'});
       await resume.getByRole('button',{name:'Explore other degrees'}).click();
       assert(await page.locator('#home-search-q').evaluate(input=>input===document.activeElement));
       await trigger.click();await select('business');await select('online');await select('cost');
