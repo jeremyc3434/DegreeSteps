@@ -16,7 +16,7 @@ const expectedReviewedIds=[...retained.map(model=>model.modelId),...additions.ma
  'curriculum-wgu-catalog-361f89603efa8208','curriculum-liberty-business-aa-online-univ104','curriculum-liberty-psychology-aa-online-univ104',
  'curriculum-liberty-criminal-justice-aa-online-univ104','curriculum-liberty-apologetics-aa-online-univ104',
  'curriculum-liberty-religion-aa-online-univ104','curriculum-liberty-accounting-aa-online-univ104',
- 'curriculum-snhu-bs-business-administration','curriculum-umgc-bachelor-of-science-in-human-resource-management',
+ 'curriculum-snhu-bs-business-administration','curriculum-snhu-ba-psychology','curriculum-snhu-bs-information-technologies','curriculum-snhu-bs-healthcare-administration','curriculum-snhu-bs-criminal-justice','curriculum-umgc-bachelor-of-science-in-human-resource-management',
  'curriculum-umgc-bachelor-of-science-in-marketing',
  ...growth.map(model=>model.modelId),...sports.map(model=>model.modelId),...csuAssociates.map(model=>model.modelId),'curriculum-'+umgcAIApplications,'curriculum-'+wguAIEngineering,...purdueGlobal.map(model=>model.modelId)].sort();
 const publishedLibertyCount=expectedModels.filter(id=>registry.models.find(model=>model.id===id).school==='Liberty University').length;

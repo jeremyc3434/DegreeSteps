@@ -12,8 +12,8 @@
   "totalCredits": 120,
   "review": {
     "status": "reviewed",
-    "reviewer": "Grok Bot (research round 2)",
-    "reviewedOn": "2026-12-03"
+    "reviewer": "DegreeSteps SNHU undergraduate curriculum and placement review",
+    "reviewedOn": "2026-12-17"
   },
   "policies": {
     "transferMaxCredits": {
@@ -292,8 +292,8 @@
       "snhu-catalog-fall-2026-degree-requirements-policy"
     ],
     "coverage": "complete",
-    "completeExecutablePathway": false,
-    "coverageLabel": "Complete 120-credit Bachelor of Science in Information Technologies ledger from SNHU’s Fall 2026 catalog, with outside options only from SNHU’s own Credit for Prior Learning catalog.",
+    "completeExecutablePathway": true,
+    "coverageLabel": "Online Information Technologies BS with named courses for all 120 credits. This route uses technology electives in place of a concentration.",
     "curriculumSections": [
       {
         "id": "general-education",
@@ -370,13 +370,25 @@
     ],
     "rulesNotes": [
       "Credits are semester credits.",
-      "Outside options come only from SNHU’s Credit for Prior Learning (Experiences) catalog. When the awarded SNHU course is one this program names, the option is a school-published match; elective and rule-based placements need SNHU’s confirmation.",
+      "The plan uses SNHU’s published prior learning awards. The university evaluates each official transcript or score report. Other elective placements marked for review need individual confirmation.",
       "SNHU awards no duplicate transfer credit: two outside courses that equal the same SNHU course count once.",
       "At least 30 credits must be SNHU institutional credit, including 12 in the major; up to 90 transfer credits can apply.",
       "First Year Cornerstone: with 12 or more transferable credits, meet Cornerstone Sustainability or Cornerstone Social Justice with a direct equivalent or an SNHU course.",
-      "Cost and pace are estimates: $354 per credit (online undergraduate) and 8-week terms."
+      "Cost and pace are estimates: $354 per credit (online undergraduate) and 8-week terms.",
+      "Choose five major electives (15 credits) from CIS, CS, CYB, DAD, DAT, GAM, IT, MAT or MIS numbered 200–499, and take two ESMF courses in General Education."
     ],
-    "unresolved": [],
+    "unresolved": [
+      {
+        "id": "snhu-bs-information-technologies-transfer-request",
+        "owner": "student",
+        "status": "personal-task",
+        "kind": "school-preapproval",
+        "sourceIds": [
+          "snhu-catalog-fall-2026-transfer-credit-policy"
+        ],
+        "message": "If you are already enrolled at SNHU, submit the Request to Take Courses at Another Institution before taking a course elsewhere and send the official transcript after completing it."
+      }
+    ],
     "policyReview": [
       {
         "field": "alternativeMaxCredits",
@@ -392,14 +404,86 @@
             "text": "Regardless of the total number of credits awarded, students must meet minimum degree, program and institutional credit requirements, as appropriate."
           },
           {
+            "sourceId": "snhu-catalog-fall-2026-credit-for-prior-learning-policy",
+            "text": "Credit for Prior Learning may fulfill up to 25% of the total credit requirements for certificates or degrees of 30 credits or fewer."
+          },
+          {
             "sourceId": "snhu-catalog-fall-2026-institutional-credit-policy",
             "text": "Minimum Institutional Credit Hours Required within the Major"
+          },
+          {
+            "sourceId": "snhu-catalog-fall-2026-institutional-credit-policy",
+            "text": "Bachelor's</td>"
           }
         ],
-        "checkedOn": "2026-12-03",
-        "message": "SNHU publishes no separate Credit for Prior Learning cap for bachelor’s degrees; the 30-credit institutional requirement limits outside credit to 90 of 120."
+        "checkedOn": "2026-12-07",
+        "message": "The separate 25% Credit for Prior Learning limit applies to programs of 30 credits or less. SNHU requires 30 institutional credits, including 12 in the major, for this bachelor’s degree."
       }
-    ]
+    ],
+    "reviewedBaselineChoices": {
+      "version": 1,
+      "reviewId": "snhu-bs-ite-online-2026-12-17",
+      "preferForPublication": true,
+      "modelId": "curriculum-snhu-bs-information-technologies",
+      "format": "Online",
+      "creditSystem": "semester",
+      "totalCredits": 120,
+      "catalogYear": "2026-2027",
+      "checkedOn": "2026-12-17",
+      "sourceIds": [
+        "snhu-catalog-fall-2026-bs-information-technologies",
+        "snhu-catalog-fall-2026-general-education",
+        "snhu-catalog-fall-2026-transfer-credit-policy",
+        "snhu-catalog-fall-2026-credit-for-prior-learning-policy",
+        "snhu-catalog-fall-2026-institutional-credit-policy",
+        "snhu-catalog-fall-2026-first-year-cornerstone-policy",
+        "snhu-catalog-fall-2026-gen-ed-anti-encroachment-policy",
+        "snhu-catalog-fall-2026-gen-ed-transfer-policy",
+        "snhu-catalog-fall-2026-degree-requirements-policy"
+      ],
+      "optionSelections": {
+        "gen-csoj": "university-ids105",
+        "gen-chum": "university-hum102",
+        "gen-ceng-1": "sophia-soph-0015-gen-ceng-1",
+        "gen-ceng-2": "sophia-soph-0030-gen-ceng-2",
+        "gen-cmat": "sophia-soph-0005-gen-cmat",
+        "gen-csst": "university-ids150",
+        "gen-eeth": "sophia-soph-0020-gen-eeth",
+        "gen-ecce": "study-com-sdcm-0055-gen-ecce",
+        "gen-ehps": "study-com-sdcm-0237-gen-ehps",
+        "gen-esmf": "sophia-soph-0069-gen-esmf",
+        "gen-espe": "sophia-soph-0011-gen-espe",
+        "gen-exploration-elective-1": "university-sci214",
+        "gen-exploration-elective-2": "sophia-soph-0012-gen-exploration-elective-2",
+        "gen-clme": "university-ids405",
+        "bus210-or-mgt200": "study-com-sdcm-0027-bus210-or-mgt200",
+        "cis255-cs231-or-dad220": "sophia-soph-0047-cis255-cs231-or-dad220",
+        "cis315-or-it304": "university-it304",
+        "cis335-or-it409": "university-it409",
+        "cis410-or-it482": "university-it482",
+        "cs331-or-it253": "university-it253",
+        "it140": "study-com-sdcm-0216-it140",
+        "it200": "sophia-soph-0023-it200",
+        "it202": "study-com-sdcm-0196-it202",
+        "it212": "study-com-sdcm-0213-it212",
+        "it226": "university-it226",
+        "it272": "university-it272",
+        "it313": "university-it313",
+        "it423": "university-it423",
+        "it221-or-it260": "university-it260",
+        "it331-it337-or-it355": "university-it331",
+        "qso340-or-qso345": "sophia-soph-0013-qso340-or-qso345",
+        "major-elective-1": "sophia-soph-0043-major-elective-1",
+        "major-elective-2": "study-com-sdcm-0201-major-elective-2",
+        "major-elective-3": "study-com-sdcm-0218-major-elective-3",
+        "major-elective-4": "study-com-sdcm-0220-major-elective-4",
+        "major-elective-5": "study-com-sdcm-0212-major-elective-5",
+        "free-elective-1": "sophia-soph-0086-free-elective-1",
+        "free-elective-2": "sophia-soph-0033-free-elective-2",
+        "free-elective-3": "sophia-soph-0084-free-elective-3",
+        "free-elective-4": "study-com-sdcm-0053-free-elective-4"
+      }
+    }
   },
   "requirements": [
     {
@@ -2436,6 +2520,7 @@
       ],
       "areaRequirement": true,
       "optionRows": [
+        "snhu-bs-bad-study-com-sdcm-0055-com212@snhu-exact-named-course",
         {
           "inline": {
             "id": "university-hum215",
@@ -3123,6 +3208,7 @@
       ],
       "areaRequirement": true,
       "optionRows": [
+        "snhu-bs-bad-study-com-sdcm-0237-lit318@snhu-exact-named-course",
         {
           "inline": {
             "id": "university-his217",
@@ -3903,6 +3989,7 @@
       ],
       "areaRequirement": true,
       "optionRows": [
+        "snhu-cpl-sophia-soph-0069@snhu-exact-named-course",
         "snhu-cpl-upi-study-upis-0007@snhu-exact-named-course",
         {
           "inline": {
@@ -6244,15 +6331,6 @@
           ]
         },
         {
-          "code": "MAT240",
-          "title": "Applied Statistics",
-          "credits": 3,
-          "upper": false,
-          "sourceIds": [
-            "snhu-catalog-fall-2026-general-education"
-          ]
-        },
-        {
           "code": "MAT241",
           "title": "Modern Statistics with Software",
           "credits": 3,
@@ -6866,22 +6944,6 @@
         },
         {
           "inline": {
-            "id": "university-mat240",
-            "provider": "University",
-            "code": "MAT240",
-            "title": "Applied Statistics",
-            "credits": 3,
-            "upper": false,
-            "creditSystem": "semester",
-            "creditOrigin": "institutional",
-            "sourceIds": [
-              "snhu-catalog-fall-2026-general-education"
-            ],
-            "evidence": "published"
-          }
-        },
-        {
-          "inline": {
             "id": "university-mat241",
             "provider": "University",
             "code": "MAT241",
@@ -7049,10 +7111,38 @@
         }
       ],
       "notes": "Exploration electives: 6 credits from any of the five Exploration categories (EETH, ECCE, EHPS, ESMF, ESPE).",
-      "slot": {
-        "kind": "gen-ed",
-        "label": "Exploration elective (EETH, ECCE, EHPS, ESMF or ESPE)"
-      }
+      "optionRows": [
+        "snhu-cpl-sophia-soph-0012@snhu-undergrad-reviewed-exploration",
+        {
+          "inline": {
+            "id": "university-eco202",
+            "provider": "University",
+            "code": "ECO202",
+            "title": "Macroeconomics",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-catalog-fall-2026-general-education",
+              "snhu-2026-12-06-course-eco202"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "ECO202",
+          "title": "Macroeconomics",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "snhu-catalog-fall-2026-general-education",
+            "snhu-2026-12-06-course-eco202"
+          ]
+        }
+      ]
     },
     {
       "id": "gen-clme",
@@ -8093,6 +8183,7 @@
       ],
       "notes": "The catalog lists these as “1 of the following”.",
       "optionRows": [
+        "snhu-bs-bad-study-com-sdcm-0027-bus210@snhu-exact-named-course",
         {
           "inline": {
             "id": "university-bus210",
@@ -9289,7 +9380,6 @@
       "subgroup": "major-elective",
       "upper": false,
       "institutionalOnly": false,
-      "selectionRequired": true,
       "allocationOf": "major-elective",
       "sourceIds": [
         "snhu-catalog-fall-2026-bs-information-technologies"
@@ -9306,8 +9396,37 @@
       ],
       "notes": "15 credits from CIS, CS, CYB, DAD, DAT, GAM, IT, MAT or MIS courses numbered 200–499 (or SNHU495 Internship).",
       "optionRows": [
-        "snhu-cpl-sophia-soph-0043@snhu-rule-placement",
-        "snhu-cpl-upi-study-upis-0024@snhu-rule-placement"
+        "snhu-cpl-sophia-soph-0043@snhu-undergrad-reviewed-major",
+        "snhu-cpl-upi-study-upis-0024@snhu-rule-placement",
+        {
+          "inline": {
+            "id": "university-cyb200",
+            "provider": "University",
+            "code": "CYB200",
+            "title": "Cybersecurity Foundations",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-catalog-fall-2026-bs-information-technologies",
+              "snhu-2026-12-06-course-cyb200"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "CYB200",
+          "title": "Cybersecurity Foundations",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "snhu-catalog-fall-2026-bs-information-technologies",
+            "snhu-2026-12-06-course-cyb200"
+          ]
+        }
       ]
     },
     {
@@ -9319,7 +9438,6 @@
       "subgroup": "major-elective",
       "upper": false,
       "institutionalOnly": false,
-      "selectionRequired": true,
       "allocationOf": "major-elective",
       "sourceIds": [
         "snhu-catalog-fall-2026-bs-information-technologies"
@@ -9336,7 +9454,36 @@
       ],
       "notes": "15 credits from CIS, CS, CYB, DAD, DAT, GAM, IT, MAT or MIS courses numbered 200–499 (or SNHU495 Internship).",
       "optionRows": [
-        "snhu-cpl-study-com-sdcm-0201@snhu-rule-placement"
+        "snhu-cpl-study-com-sdcm-0201@snhu-undergrad-reviewed-major",
+        {
+          "inline": {
+            "id": "university-cyb210",
+            "provider": "University",
+            "code": "CYB210",
+            "title": "Computer Networking",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-catalog-fall-2026-bs-information-technologies",
+              "snhu-2026-12-06-course-cyb210"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "CYB210",
+          "title": "Computer Networking",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "snhu-catalog-fall-2026-bs-information-technologies",
+            "snhu-2026-12-06-course-cyb210"
+          ]
+        }
       ]
     },
     {
@@ -9348,7 +9495,6 @@
       "subgroup": "major-elective",
       "upper": false,
       "institutionalOnly": false,
-      "selectionRequired": true,
       "allocationOf": "major-elective",
       "sourceIds": [
         "snhu-catalog-fall-2026-bs-information-technologies"
@@ -9365,7 +9511,36 @@
       ],
       "notes": "15 credits from CIS, CS, CYB, DAD, DAT, GAM, IT, MAT or MIS courses numbered 200–499 (or SNHU495 Internship).",
       "optionRows": [
-        "snhu-cpl-study-com-sdcm-0218@snhu-rule-placement"
+        "snhu-cpl-study-com-sdcm-0218@snhu-undergrad-reviewed-major",
+        {
+          "inline": {
+            "id": "university-cyb230",
+            "provider": "University",
+            "code": "CYB230",
+            "title": "Operating System Security",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-catalog-fall-2026-bs-information-technologies",
+              "snhu-2026-12-06-course-cyb230"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "CYB230",
+          "title": "Operating System Security",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "snhu-catalog-fall-2026-bs-information-technologies",
+            "snhu-2026-12-06-course-cyb230"
+          ]
+        }
       ]
     },
     {
@@ -9377,7 +9552,6 @@
       "subgroup": "major-elective",
       "upper": false,
       "institutionalOnly": false,
-      "selectionRequired": true,
       "allocationOf": "major-elective",
       "sourceIds": [
         "snhu-catalog-fall-2026-bs-information-technologies"
@@ -9394,7 +9568,36 @@
       ],
       "notes": "15 credits from CIS, CS, CYB, DAD, DAT, GAM, IT, MAT or MIS courses numbered 200–499 (or SNHU495 Internship).",
       "optionRows": [
-        "snhu-cpl-study-com-sdcm-0220@snhu-rule-placement"
+        "snhu-cpl-study-com-sdcm-0220@snhu-undergrad-reviewed-major",
+        {
+          "inline": {
+            "id": "university-cyb240",
+            "provider": "University",
+            "code": "CYB240",
+            "title": "Application Security",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-catalog-fall-2026-bs-information-technologies",
+              "snhu-2026-12-06-course-cyb240"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "CYB240",
+          "title": "Application Security",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "snhu-catalog-fall-2026-bs-information-technologies",
+            "snhu-2026-12-06-course-cyb240"
+          ]
+        }
       ]
     },
     {
@@ -9406,7 +9609,6 @@
       "subgroup": "major-elective",
       "upper": false,
       "institutionalOnly": false,
-      "selectionRequired": true,
       "allocationOf": "major-elective",
       "sourceIds": [
         "snhu-catalog-fall-2026-bs-information-technologies"
@@ -9423,7 +9625,37 @@
       ],
       "notes": "15 credits from CIS, CS, CYB, DAD, DAT, GAM, IT, MAT or MIS courses numbered 200–499 (or SNHU495 Internship).",
       "optionRows": [
-        "snhu-cpl-study-com-sdcm-0249@snhu-rule-placement"
+        "snhu-cpl-study-com-sdcm-0212@snhu-undergrad-reviewed-major",
+        "snhu-cpl-study-com-sdcm-0249@snhu-rule-placement",
+        {
+          "inline": {
+            "id": "university-cyb250",
+            "provider": "University",
+            "code": "CYB250",
+            "title": "Cyber Defense",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-catalog-fall-2026-bs-information-technologies",
+              "snhu-2026-12-06-course-cyb250"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "CYB250",
+          "title": "Cyber Defense",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "snhu-catalog-fall-2026-bs-information-technologies",
+            "snhu-2026-12-06-course-cyb250"
+          ]
+        }
       ]
     },
     {
@@ -9435,11 +9667,12 @@
       "subgroup": "free-electives",
       "upper": false,
       "institutionalOnly": false,
-      "selectionRequired": true,
       "allocationOf": "free-electives",
       "sourceIds": [
         "snhu-catalog-fall-2026-bs-information-technologies",
-        "snhu-catalog-fall-2026-transfer-credit-policy"
+        "snhu-catalog-fall-2026-transfer-credit-policy",
+        "snhu-cpl-experience-r1hzxp5o1l",
+        "snhu-cpl-experience-h1g9-6m8j"
       ],
       "quotes": [
         {
@@ -9453,6 +9686,8 @@
       ],
       "notes": "Free electives (12 credits): any college-level credit SNHU accepts.",
       "optionRows": [
+        "snhu-cpl-sophia-soph-0086@snhu-undergrad-reviewed-free",
+        "snhu-cpl-sophia-soph-0010@snhu-undergrad-reviewed-free",
         "snhu-cpl-clep-clep-0013@snhu-elective-placement",
         "snhu-cpl-clep-clep-0039@snhu-elective-placement",
         "snhu-cpl-sophia-soph-0009@snhu-elective-placement",
@@ -9460,7 +9695,6 @@
         "snhu-cpl-sophia-soph-0032@snhu-elective-placement",
         "snhu-cpl-sophia-soph-0055@snhu-elective-placement",
         "snhu-cpl-sophia-soph-0073@snhu-elective-placement",
-        "snhu-cpl-sophia-soph-0086@snhu-elective-placement",
         "snhu-cpl-straighterline-oosl-0001@snhu-elective-placement",
         "snhu-cpl-straighterline-oosl-0042@snhu-elective-placement",
         "snhu-cpl-straighterline-oosl-0052@snhu-elective-placement",
@@ -9469,8 +9703,39 @@
         "snhu-cpl-study-com-sdcm-0050@snhu-elective-placement",
         "snhu-cpl-study-com-sdcm-0076@snhu-elective-placement",
         "snhu-cpl-study-com-sdcm-0169@snhu-elective-placement",
-        "snhu-cpl-upi-study-upis-0015@snhu-elective-placement"
-      ]
+        "snhu-cpl-upi-study-upis-0015@snhu-elective-placement",
+        {
+          "inline": {
+            "id": "university-pol210",
+            "provider": "University",
+            "code": "POL210",
+            "title": "American Politics",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-catalog-fall-2026-bs-information-technologies",
+              "snhu-2026-12-06-course-pol210"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "POL210",
+          "title": "American Politics",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "snhu-catalog-fall-2026-bs-information-technologies",
+            "snhu-2026-12-06-course-pol210"
+          ]
+        }
+      ],
+      "freeElective": true,
+      "excludeAlreadyUsed": true
     },
     {
       "id": "free-elective-2",
@@ -9481,11 +9746,12 @@
       "subgroup": "free-electives",
       "upper": false,
       "institutionalOnly": false,
-      "selectionRequired": true,
       "allocationOf": "free-electives",
       "sourceIds": [
         "snhu-catalog-fall-2026-bs-information-technologies",
-        "snhu-catalog-fall-2026-transfer-credit-policy"
+        "snhu-catalog-fall-2026-transfer-credit-policy",
+        "snhu-cpl-experience-b12n7rh5d",
+        "snhu-cpl-experience-b1e2fhh9w"
       ],
       "quotes": [
         {
@@ -9499,11 +9765,12 @@
       ],
       "notes": "Free electives (12 credits): any college-level credit SNHU accepts.",
       "optionRows": [
+        "snhu-cpl-sophia-soph-0033@snhu-undergrad-reviewed-free",
+        "snhu-cpl-sophia-soph-0032@snhu-undergrad-reviewed-free",
         "snhu-cpl-clep-clep-0021@snhu-elective-placement",
         "snhu-cpl-sophia-soph-0001@snhu-elective-placement",
         "snhu-cpl-sophia-soph-0010@snhu-elective-placement",
         "snhu-cpl-sophia-soph-0024@snhu-elective-placement",
-        "snhu-cpl-sophia-soph-0033@snhu-elective-placement",
         "snhu-cpl-sophia-soph-0059@snhu-elective-placement",
         "snhu-cpl-sophia-soph-0078@snhu-elective-placement",
         "snhu-cpl-sophia-soph-0089@snhu-elective-placement",
@@ -9515,8 +9782,39 @@
         "snhu-cpl-study-com-sdcm-0052@snhu-elective-placement",
         "snhu-cpl-study-com-sdcm-0085@snhu-elective-placement",
         "snhu-cpl-study-com-sdcm-0199@snhu-elective-placement",
-        "snhu-cpl-upi-study-upis-0016@snhu-elective-placement"
-      ]
+        "snhu-cpl-upi-study-upis-0016@snhu-elective-placement",
+        {
+          "inline": {
+            "id": "university-pol210",
+            "provider": "University",
+            "code": "POL210",
+            "title": "American Politics",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-catalog-fall-2026-bs-information-technologies",
+              "snhu-2026-12-06-course-pol210"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "POL210",
+          "title": "American Politics",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "snhu-catalog-fall-2026-bs-information-technologies",
+            "snhu-2026-12-06-course-pol210"
+          ]
+        }
+      ],
+      "freeElective": true,
+      "excludeAlreadyUsed": true
     },
     {
       "id": "free-elective-3",
@@ -9527,11 +9825,12 @@
       "subgroup": "free-electives",
       "upper": false,
       "institutionalOnly": false,
-      "selectionRequired": true,
       "allocationOf": "free-electives",
       "sourceIds": [
         "snhu-catalog-fall-2026-bs-information-technologies",
-        "snhu-catalog-fall-2026-transfer-credit-policy"
+        "snhu-catalog-fall-2026-transfer-credit-policy",
+        "snhu-cpl-experience-sy2jgsspc",
+        "snhu-cpl-experience-hjssvrer8"
       ],
       "quotes": [
         {
@@ -9545,6 +9844,8 @@
       ],
       "notes": "Free electives (12 credits): any college-level credit SNHU accepts.",
       "optionRows": [
+        "snhu-cpl-sophia-soph-0084@snhu-undergrad-reviewed-free",
+        "snhu-cpl-sophia-soph-0016@snhu-undergrad-reviewed-free",
         "snhu-cpl-clep-clep-0025@snhu-elective-placement",
         "snhu-cpl-sophia-soph-0006@snhu-elective-placement",
         "snhu-cpl-sophia-soph-0014@snhu-elective-placement",
@@ -9561,8 +9862,39 @@
         "snhu-cpl-study-com-sdcm-0053@snhu-elective-placement",
         "snhu-cpl-study-com-sdcm-0086@snhu-elective-placement",
         "snhu-cpl-study-com-sdcm-0259@snhu-elective-placement",
-        "snhu-cpl-upi-study-upis-0020@snhu-elective-placement"
-      ]
+        "snhu-cpl-upi-study-upis-0020@snhu-elective-placement",
+        {
+          "inline": {
+            "id": "university-pol210",
+            "provider": "University",
+            "code": "POL210",
+            "title": "American Politics",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-catalog-fall-2026-bs-information-technologies",
+              "snhu-2026-12-06-course-pol210"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "POL210",
+          "title": "American Politics",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "snhu-catalog-fall-2026-bs-information-technologies",
+            "snhu-2026-12-06-course-pol210"
+          ]
+        }
+      ],
+      "freeElective": true,
+      "excludeAlreadyUsed": true
     },
     {
       "id": "free-elective-4",
@@ -9573,11 +9905,12 @@
       "subgroup": "free-electives",
       "upper": false,
       "institutionalOnly": false,
-      "selectionRequired": true,
       "allocationOf": "free-electives",
       "sourceIds": [
         "snhu-catalog-fall-2026-bs-information-technologies",
-        "snhu-catalog-fall-2026-transfer-credit-policy"
+        "snhu-catalog-fall-2026-transfer-credit-policy",
+        "snhu-cpl-experience-bkstmnlqxg",
+        "snhu-cpl-experience-rjeomdfkk"
       ],
       "quotes": [
         {
@@ -9591,6 +9924,8 @@
       ],
       "notes": "Free electives (12 credits): any college-level credit SNHU accepts.",
       "optionRows": [
+        "snhu-cpl-study-com-sdcm-0053@snhu-undergrad-reviewed-free",
+        "snhu-cpl-sophia-soph-0048@snhu-undergrad-reviewed-free",
         "snhu-cpl-clep-clep-0028@snhu-elective-placement",
         "snhu-cpl-sophia-soph-0008@snhu-elective-placement",
         "snhu-cpl-sophia-soph-0016@snhu-elective-placement",
@@ -9607,8 +9942,39 @@
         "snhu-cpl-study-com-sdcm-0058@snhu-elective-placement",
         "snhu-cpl-study-com-sdcm-0115@snhu-elective-placement",
         "snhu-cpl-upi-study-upis-0012@snhu-elective-placement",
-        "snhu-cpl-upi-study-upis-0026@snhu-elective-placement"
-      ]
+        "snhu-cpl-upi-study-upis-0026@snhu-elective-placement",
+        {
+          "inline": {
+            "id": "university-pol210",
+            "provider": "University",
+            "code": "POL210",
+            "title": "American Politics",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-catalog-fall-2026-bs-information-technologies",
+              "snhu-2026-12-06-course-pol210"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "POL210",
+          "title": "American Politics",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "snhu-catalog-fall-2026-bs-information-technologies",
+            "snhu-2026-12-06-course-pol210"
+          ]
+        }
+      ],
+      "freeElective": true,
+      "excludeAlreadyUsed": true
     }
   ]
 }
