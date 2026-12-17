@@ -42,7 +42,17 @@ test('WGU decomposes into kits and compiles back to the exact same models',()=>{
   assert.deepEqual(compareDocs(wgu,doc),[]);
   const courses=[...kit.providers.values()].reduce((n,p)=>n+p.courses.length,0);
   // Since 2026-11-23 wgu.json holds the nine migrated models; the eleven API-authored programs publish in wgu-pathway-kit.json.
-  assert.equal(courses,80,'the migrated models\' options share 80 provider course identities');
+  const existing=new Set(wgu.models.flatMap(model=>model.requirements.flatMap(row=>row.options
+    .filter(option=>option.provider!=='University'&&option.mappingReviewId!=='wgu-business-retained-options-2026-12-13')
+    .map(option=>option.provider+':'+option.code))));
+  assert.equal(existing.size,80,'The original 80 provider identities remain in the nine migrated models');
+  const identities=[...kit.providers.values()].flatMap(provider=>provider.courses.map(course=>provider.provider+':'+course.code));
+  assert.deepEqual(identities.filter(id=>!existing.has(id)).sort(),[
+    'Sophia:SOPH-0009','Sophia:SOPH-0076','StraighterLine:OOSL-0015','StraighterLine:OOSL-0041','StraighterLine:OOSL-0048',
+    'Study.com:SDCM-0006','Study.com:SDCM-0028','Study.com:SDCM-0034','Study.com:SDCM-0042','Study.com:SDCM-0058',
+    'Study.com:SDCM-0068','Study.com:SDCM-0253','Study.com:SDCM-0255'
+  ]);
+  assert.equal(courses,93,'The six expanded business programs add 13 distinct provider identities');
   assert.equal(kit.programs.length,9);
 });
 

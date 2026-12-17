@@ -1,0 +1,71 @@
+{
+  "id": "liberty-vccs-placements-2026-12-13",
+  "reviewedOn": "2026-12-13",
+  "reviewBasis": "Rechecked retained official undergraduate awards against each named requirement in the online 2026–2027 curriculum. The prior Accounting A.A. review supplied the calculator and course records, not authorization to place those courses in other degrees.",
+  "awardsCheckedOn": "2026-12-06",
+  "catalogYear": "2026-2027",
+  "modality": "online",
+  "creditSystem": "semester",
+  "personalAwardsCreated": 0,
+  "policySourceId": "liberty-undergraduate-catalog-policies-2026-12-01",
+  "conditions": [
+    "Submit a Future Course Request before registering. Transient admission, section availability, prerequisites, assessment arrangements and tuition depend on the student.",
+    "Choose ACC 211 at Brightpoint before ACC 212. A student who keeps CLEP for ACCT 211 needs Brightpoint to confirm prerequisite eligibility separately.",
+    "Use only the three-credit ITE 215 lecture. Exclude the lab. The calculator records cover spring and summer 2027.",
+    "Retain all religious requirements. No transfer waiver or conditional recommendation is counted as an approved personal award."
+  ],
+  "awards": [
+    {
+      "institution": "005917",
+      "course": "ITE 215",
+      "receiving": "BUSI 201",
+      "sourceCredits": 3,
+      "receivingCredits": 3,
+      "calculatorTerms": ["202720", "202730"],
+      "offeringSourceId": "wytheville-ite-215-online-offering-20261206",
+      "onlineSections": {"48448": "2027-01-11", "36891": "2027-05-24"}
+    },
+    {
+      "institution": "005342",
+      "course": "ACC 211",
+      "receiving": "ACCT 211",
+      "sourceCredits": 3,
+      "receivingCredits": 3,
+      "calculatorTerms": ["NULL"],
+      "offeringSourceId": "vccs-005342-acc-211-offering-20261206",
+      "onlineSections": {"25614": "2027-01-13"}
+    },
+    {
+      "institution": "005342",
+      "course": "ACC 212",
+      "receiving": "ACCT 212",
+      "sourceCredits": 3,
+      "receivingCredits": 3,
+      "calculatorTerms": ["NULL"],
+      "offeringSourceId": "vccs-005342-acc-212-offering-20261206",
+      "onlineSections": {"34272": "2027-06-16"}
+    }
+  ],
+  "placements": [
+    {
+      "slug": "healthcare-administration-bs-online",
+      "degreeSourceId": "liberty-healthcare-administration-online-2026-2027",
+      "snapshot": "content/curricula/snapshots/liberty/healthcare-administration-online-2026-2027-reviewed.json",
+      "snapshotSha256": "fa7bba1fac934664ef1afba53a6d1f92f0ecf784a53f42547523964f5a9a81a1",
+      "degreeCheckedOn": "2026-11-16",
+      "equivalencies": [
+        "liberty-health-bs-005917-ite-215-to-busi-201-20261213",
+        "liberty-health-bs-005342-acc-211-to-acct-211-20261213",
+        "liberty-health-bs-005342-acc-212-to-acct-212-20261213"
+      ],
+      "decision": "Select Wytheville and both Brightpoint courses for 78 transfer and 42 Liberty credits. ACCT 211 replaces a CLEP choice, so only BUSI 201 and ACCT 212 add transfer credits. The earlier 72-credit allocation remains available."
+    },
+    {
+      "slug": "business-aa-online-univ104",
+      "degreeSourceId": "liberty-business-aa-63-degree-20261206",
+      "degreeCheckedOn": "2026-12-06",
+      "equivalencies": ["liberty-business-aa-005917-ite-215-to-busi-201-20261213"],
+      "decision": "Offer ITE 215 as a swap while keeping 39 transfer and 24 Liberty credits. Replacing BUSI 201 alone would leave only 6 of 27 major credits at Liberty. Bringing another major course back to Liberty restores 9 major credits and satisfies the 25% rule."
+    }
+  ]
+}

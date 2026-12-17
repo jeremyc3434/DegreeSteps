@@ -9,7 +9,7 @@ import {libertyCLIShortfallReview as shortfallReview} from './scripts/liberty-cl
 
 const read=async path=>JSON.parse(await readFile(new URL(path,import.meta.url),'utf8'));
 const review=await readLibertyCLIReligionReview(),raw=await read(review.calculatorRequest.sourceSnapshot),clone=structuredClone;
-const currentDataAsOf='2026-11-29'; // Current outputs include the separately reviewed November29 LES-only Psychology choice.
+const currentDataAsOf='2026-12-13'; // Includes the Healthcare VCCS placements and the earlier LES-only Psychology choice.
 const shortfall=shortfallReview.targets.find(target=>target.modelId==='curriculum-liberty-psychology-bs-online');
 const awardIds=new Set(review.awards.map(award=>award.id));
 const scope={school:'Liberty University',level:'bachelor',catalogYear:'2026-2027',modality:'campus',creditSystem:'semester',receivingCode:'BIBL 105',credits:2};
@@ -98,7 +98,7 @@ test('four explicit religion scenarios stay conditional while the exact reviewed
  for(const [id,external,institutional] of [
   ['liberty-business-residential',90,30],['liberty-criminal-justice-residential',84,36],
   ['liberty-criminal-justice-online',76,44],['curriculum-liberty-psychology-bs-online',81,39],
-  ['curriculum-liberty-healthcare-administration-bs-online',76,44]
+  ['curriculum-liberty-healthcare-administration-bs-online',82,38]
  ]){
   const entry=registry.models.find(model=>model.id===id),document=await read('dist/'+entry.path);
   const model=document.models?.find(model=>model.id===id)||document,optionSelections={};
@@ -116,6 +116,12 @@ test('four explicit religion scenarios stay conditional while the exact reviewed
   assert.equal(plan.totals.accounted,120,id);
   assert.equal(plan.totals.external,external,id);
   assert.equal(plan.totals.institutional,institutional,id);
+  if(id==='curriculum-liberty-healthcare-administration-bs-online'){
+   const limited=generate(model,{optionSelections,providers:['Sophia','Study.com','StraighterLine','CLEP','DSST','Christian Leaders Institute']});
+   assert.equal(limited.validation.academicCountsValid,true);
+   assert.deepEqual([limited.totals.external,limited.totals.institutional],[76,44]);
+   assert(limited.blockers.some(issue=>issue.code==='conditional_mapping'));
+  }
   assert(plan.totals.institutional>=30&&plan.totals.external<=90,id);
   for(const [requirementId,optionId] of Object.entries(optionSelections)){
    const row=plan.rows.find(row=>row.requirementId===requirementId);

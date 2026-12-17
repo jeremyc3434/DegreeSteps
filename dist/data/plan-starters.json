@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checkedOn": "2026-12-07",
+  "checkedOn": "2026-12-13",
   "items": [
     {
       "id": "seed-uiu-business-campus-120",
@@ -4339,6 +4339,295 @@
             "sourceUrl": "https://undergraduate.catalog.calbaptist.edu/academics/academicinfo/graduation"
           }
         },
+        "choices": []
+      }
+    },
+    {
+      "id": "seed-tesu-bsba-marketing",
+      "revision": 1,
+      "origin": "degreesteps-research",
+      "author": {
+        "alias": "DegreeSteps Research",
+        "kind": "degreesteps-research"
+      },
+      "schoolId": "tesu",
+      "schoolName": "Thomas Edison State University",
+      "programName": "B.S.B.A. in Marketing",
+      "modality": "online",
+      "catalogYear": "Current undergraduate catalog · checked November 18, 2026",
+      "creditSystem": "semester",
+      "totalCredits": 120,
+      "outlinedCredits": 120,
+      "unallocatedCredits": 0,
+      "requirementCount": 24,
+      "choiceCount": 0,
+      "openChoiceCount": 24,
+      "reviewStatus": "community",
+      "snapshot": {
+        "kind": "degree-plan-starter",
+        "version": 1,
+        "schoolId": "tesu",
+        "schoolName": "Thomas Edison State University",
+        "programName": "B.S.B.A. in Marketing",
+        "programId": "curriculum-tesu-bsba-marketing",
+        "catalogYear": "Current undergraduate catalog · checked November 18, 2026",
+        "modality": "online",
+        "level": "bachelor",
+        "creditSystem": "semester",
+        "totalCredits": 120,
+        "sourceUrl": "https://tesu.smartcatalogiq.com/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bsba-in-marketing/",
+        "details": "Start with your TESU credit evaluation. Match your courses to the 45 general education, 42 business, 18 marketing and 15 free elective credits below. Before choosing MKT-4410, ask TESU which prerequisite it accepts. The catalog lists MAR-3060 and the advisory names MKT-3060.\n\nOn the standard nonmilitary route, take at least 15 qualifying credits at TESU. That leaves room for up to 105 outside credits, including at most 90 combined credits from noncollegiate sources. Your accepted total depends on which requirements your credits fill. Military and Edison Accelerate rules differ.\n\nComplete at least 18 upper-level credits, including 12 in Marketing, the three-credit capstone and three more in Marketing or the business core. Earn a C or better in composition, the business core and Marketing, and keep at least a 2.0 overall GPA.",
+        "requirements": [
+          {
+            "id": "sos1100",
+            "code": "SOS-1100",
+            "title": "Fact, Fiction, or Fake? Information Literacy Today",
+            "credits": 3,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": true,
+            "sourceUrl": "https://tesu.smartcatalogiq.com/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bsba-in-marketing/",
+            "details": "Take this course at TESU. It counts toward the 15 credits in Intellectual and Practical Skills."
+          },
+          {
+            "id": "college-algebra",
+            "title": "College algebra",
+            "credits": 3,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://tesu.smartcatalogiq.com/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bsba-in-marketing/",
+            "details": "Marketing requires college algebra in Intellectual and Practical Skills. TESU lists MAT-1210. If you already took algebra, check how TESU applied it before you enroll."
+          },
+          {
+            "id": "intellectual-practical-choices",
+            "title": "Writing and communication",
+            "credits": 9,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://tesu.smartcatalogiq.com/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bsba-in-marketing/",
+            "details": "Finish the remaining nine credits in Intellectual and Practical Skills. TESU features ENC-1010, ENC-1020 and COM-2090. Composition courses need a C or better."
+          },
+          {
+            "id": "civic-global-choices",
+            "title": "Civic and global leadership",
+            "credits": 9,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://tesu.smartcatalogiq.com/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bsba-in-marketing/",
+            "details": "TESU lists SOC-1010, ETH-2200 and POS-1100 as examples. Other courses approved for this category may count."
+          },
+          {
+            "id": "human-cultures-choices",
+            "title": "Knowledge of human cultures",
+            "credits": 15,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://tesu.smartcatalogiq.com/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bsba-in-marketing/",
+            "details": "Use eligible humanities and social science courses. TESU features SOC-2100, HIS-1130 and FIL-1100, plus two choices from SOC-2910, HIS-1140, HIS-1210, HUM-1030 and PHI-1300. Count each course once."
+          },
+          {
+            "id": "scientific-knowledge-choices",
+            "title": "Scientific knowledge",
+            "credits": 6,
+            "section": "General education",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://tesu.smartcatalogiq.com/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bsba-in-marketing/",
+            "details": "TESU features EAS-1010 and BIO-2080. Other courses approved for Scientific Knowledge may count."
+          },
+          {
+            "id": "acc1010",
+            "code": "ACC-1010",
+            "title": "Principles of Financial Accounting",
+            "credits": 3,
+            "section": "Professional business requirements",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://tesu.smartcatalogiq.com/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bsba-in-marketing/"
+          },
+          {
+            "id": "acc1020",
+            "code": "ACC-1020",
+            "title": "Principles of Managerial Accounting",
+            "credits": 3,
+            "section": "Professional business requirements",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://tesu.smartcatalogiq.com/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bsba-in-marketing/",
+            "details": "Plan for ACC-1010 before this course."
+          },
+          {
+            "id": "cis1070",
+            "code": "CIS-1070",
+            "title": "Computer Concepts and Applications",
+            "credits": 3,
+            "section": "Professional business requirements",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://tesu.smartcatalogiq.com/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bsba-in-marketing/"
+          },
+          {
+            "id": "law2010",
+            "code": "LAW-2010",
+            "title": "Business Law",
+            "credits": 3,
+            "section": "Professional business requirements",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://tesu.smartcatalogiq.com/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bsba-in-marketing/"
+          },
+          {
+            "id": "man2100",
+            "code": "MAN-2100",
+            "title": "Principles of Management",
+            "credits": 3,
+            "section": "Professional business requirements",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://tesu.smartcatalogiq.com/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bsba-in-marketing/"
+          },
+          {
+            "id": "mkt2010",
+            "code": "MKT-2010",
+            "title": "Introduction to Marketing",
+            "credits": 3,
+            "section": "Professional business requirements",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://tesu.smartcatalogiq.com/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bsba-in-marketing/"
+          },
+          {
+            "id": "fin3010",
+            "code": "FIN-3010",
+            "title": "Principles of Finance",
+            "credits": 3,
+            "section": "Professional business requirements",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://tesu.smartcatalogiq.com/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bsba-in-marketing/",
+            "details": "Plan for ACC-1010 before this course."
+          },
+          {
+            "id": "eco1110",
+            "code": "ECO-1110",
+            "title": "Macroeconomics",
+            "credits": 3,
+            "section": "Professional business requirements",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://tesu.smartcatalogiq.com/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bsba-in-marketing/"
+          },
+          {
+            "id": "eco1120",
+            "code": "ECO-1120",
+            "title": "Microeconomics",
+            "credits": 3,
+            "section": "Professional business requirements",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://tesu.smartcatalogiq.com/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bsba-in-marketing/"
+          },
+          {
+            "id": "bus2100",
+            "code": "BUS-2100",
+            "title": "Quantitative Skills for Business",
+            "credits": 3,
+            "section": "Professional business requirements",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://tesu.smartcatalogiq.com/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bsba-in-marketing/",
+            "details": "Check the math prerequisite before registration. MAT-1210 can also cover the college algebra requirement. Count its credits once."
+          },
+          {
+            "id": "sta2010",
+            "code": "STA-2010",
+            "title": "Principles of Statistics",
+            "credits": 3,
+            "section": "Professional business requirements",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://tesu.smartcatalogiq.com/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bsba-in-marketing/",
+            "details": "Plan to complete college algebra before statistics."
+          },
+          {
+            "id": "man3730",
+            "code": "MAN-3730",
+            "title": "Managerial Communications",
+            "credits": 3,
+            "section": "Professional business requirements",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://tesu.smartcatalogiq.com/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bsba-in-marketing/"
+          },
+          {
+            "id": "man3720",
+            "code": "MAN-3720",
+            "title": "International Management",
+            "credits": 3,
+            "section": "Professional business requirements",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://tesu.smartcatalogiq.com/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bsba-in-marketing/",
+            "details": "Plan for Principles of Management before this course."
+          },
+          {
+            "id": "bus4210",
+            "code": "BUS-4210",
+            "title": "Business Administration Capstone",
+            "credits": 3,
+            "section": "Professional business requirements",
+            "upperLevel": true,
+            "requiredAtUniversity": true,
+            "sourceUrl": "https://tesu.smartcatalogiq.com/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bsba-in-marketing/",
+            "details": "Take the capstone at TESU after completing the required business prerequisites. Check the marketing prerequisite before registering. The capstone lists MAR-2010 while this degree lists MKT-2010. The capstone has a five-year age limit."
+          },
+          {
+            "id": "mkt4110",
+            "code": "MKT-4110",
+            "title": "Marketing Research",
+            "credits": 3,
+            "section": "Marketing area of study",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://tesu.smartcatalogiq.com/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bsba-in-marketing/",
+            "details": "Marketing Research counts for three of the 12 upper-level credits required in Marketing. Across this 18-credit area, at most nine credits can be more than ten years old at your most recent application date."
+          },
+          {
+            "id": "marketing-upper-electives",
+            "title": "Upper-level marketing electives",
+            "credits": 9,
+            "section": "Marketing area of study",
+            "upperLevel": true,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://tesu.smartcatalogiq.com/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bsba-in-marketing/",
+            "details": "Choose at least nine elective credits at the 3000 level or above to reach 12 with Marketing Research. TESU lists MKT-4790, MKT-3060, MKT-3350, MKT-4410 and MAN-4320 across the 15 elective credits. Before choosing MKT-4410, ask TESU whether MKT-3060 satisfies its printed MAR-3060 prerequisite. The advisory also mentions MKT-2010, but neither substitution is confirmed."
+          },
+          {
+            "id": "marketing-other-electives",
+            "title": "Remaining marketing electives",
+            "credits": 6,
+            "section": "Marketing area of study",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://tesu.smartcatalogiq.com/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bsba-in-marketing/",
+            "details": "Choose six more credits approved for Marketing. Use upper-level credits here if you still need them to reach 18 across Marketing and the business core. If considering MKT-4410, resolve the MAR-3060 prerequisite with TESU first."
+          },
+          {
+            "id": "free-electives",
+            "title": "Free electives",
+            "credits": 15,
+            "section": "Electives",
+            "upperLevel": false,
+            "requiredAtUniversity": false,
+            "sourceUrl": "https://tesu.smartcatalogiq.com/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bsba-in-marketing/",
+            "details": "Use eligible credits left over after you fill the other sections. Count each course once."
+          }
+        ],
+        "policies": {},
         "choices": []
       }
     }

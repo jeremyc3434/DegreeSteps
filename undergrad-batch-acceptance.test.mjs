@@ -44,7 +44,7 @@ const academicLevel=value=>{
 // exact program edition/current-map identity. The two 37/29-CU WGU gains from
 // the last release are deliberately stronger than the older 34/26-CU snapshot.
 const preserved=[
- ['curriculum-liberty-healthcare-administration-bs-online',120,72,'semester','2026-2027'],
+ ['curriculum-liberty-healthcare-administration-bs-online',120,78,'semester','2026-2027'],
  ['curriculum-liberty-history-bs-online',120,69,'semester','2026-2027'],
  ['curriculum-liberty-human-services-bs-online',120,60,'semester','2026-2027'],
  ['curriculum-liberty-interdisciplinary-aa-online',60,39,'semester','2026-2027'],
@@ -61,16 +61,16 @@ const preserved=[
  ['curriculum-wgu-catalog-1d1cb06c2d479685',104,29,'competency-unit','202409'],
  ['curriculum-wgu-catalog-2e49db64c32dfc79',117,78,'competency-unit','202509'],
  ['curriculum-wgu-catalog-4431e5205a7d441a',110,58,'competency-unit','202605'],
- ['curriculum-wgu-catalog-689e417cff765fc9',112,69,'competency-unit','202607'],
+ ['curriculum-wgu-catalog-689e417cff765fc9',112,72,'competency-unit','202607'],
  ['curriculum-wgu-catalog-93e0bd6d0c7171ac',120,60,'competency-unit','202607'],
  ['curriculum-wgu-catalog-94e68cf7b91dec17',110,60,'competency-unit','202509'],
  ['curriculum-wgu-catalog-995901539a30b649',91,38,'competency-unit','202406'],
  ['curriculum-wgu-catalog-a4bbd78b1b3233b7',122,37,'competency-unit','202610'],
  ['curriculum-wgu-catalog-bc26f6f5019c6ee3',122,28,'competency-unit','202612'],
- ['curriculum-wgu-catalog-c023977432f945c3',115,60,'competency-unit','202510'],
+ ['curriculum-wgu-catalog-c023977432f945c3',115,63,'competency-unit','202510'],
  ['curriculum-wgu-catalog-d6925a8fbb6e8d9a',121,78,'competency-unit','202608'],
  ['curriculum-wgu-catalog-ecceaa488637ac83',110,69,'competency-unit','202605'],
- ['curriculum-wgu-catalog-f5987d0b65c06f56',115,60,'competency-unit','202510'],
+ ['curriculum-wgu-catalog-f5987d0b65c06f56',115,63,'competency-unit','202510'],
  ['liberty-business-residential',120,83,'semester','2026-2027'],
  ['liberty-criminal-justice-online',120,72,'semester','2026-2027'],
  ['liberty-criminal-justice-residential',120,74,'semester','2026-2027']

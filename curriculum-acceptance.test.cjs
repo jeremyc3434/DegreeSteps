@@ -49,13 +49,16 @@ const legacyAPUAssociateIds=[
 test('all active source and standalone curricula load once per file and preserve exact ledgers without personal awards', async () => {
   const {catalog, models} = await ready;
   const researchedReady=new Map([
+    ['curriculum-snhu-bs-business-administration',{external:90,institutional:30}],
+    ['curriculum-umgc-bachelor-of-science-in-marketing',{external:79,institutional:41}],
+    ['curriculum-umgc-bachelor-of-science-in-human-resource-management',{external:79,institutional:41}],
     ['curriculum-wgu-catalog-ecceaa488637ac83',{external:69,institutional:41}],
     ['curriculum-wgu-catalog-361f89603efa8208',{external:0,institutional:31}],
     ['liberty-business-residential',{external:83,institutional:37}],
     ['liberty-criminal-justice-online',{external:72,institutional:48}],
     ['liberty-criminal-justice-residential',{external:74,institutional:46}],
     ['curriculum-gcu-bsba-campus',{external:26,institutional:94}],
-    ['curriculum-liberty-healthcare-administration-bs-online',{external:72,institutional:48}],
+    ['curriculum-liberty-healthcare-administration-bs-online',{external:78,institutional:42}],
     ['curriculum-liberty-psychology-bs-online',{external:81,institutional:39}],
     // The ordinary journey keeps its existing non-CLI provider defaults.
     ['curriculum-liberty-history-bs-online',{external:72,institutional:48}],
@@ -76,10 +79,20 @@ test('all active source and standalone curricula load once per file and preserve
     ['curriculum-wgu-bs-cloud-network-engineering-cisco-reviewed',{external:37,institutional:75}],
     ['curriculum-wgu-bs-cloud-network-engineering-azure-reviewed',{external:37,institutional:75}],
     ['curriculum-wgu-catalog-2e49db64c32dfc79',{external:78,institutional:39}],
-    ['curriculum-wgu-catalog-689e417cff765fc9',{external:69,institutional:43}],
+    ['curriculum-wgu-catalog-689e417cff765fc9',{external:72,institutional:40}],
     ['curriculum-wgu-catalog-d6925a8fbb6e8d9a',{external:78,institutional:43}],
-    ['curriculum-wgu-catalog-c023977432f945c3',{external:60,institutional:55}],
-    ['curriculum-wgu-catalog-f5987d0b65c06f56',{external:60,institutional:55}],
+    ['curriculum-wgu-catalog-c023977432f945c3',{external:63,institutional:52}],
+    ['curriculum-wgu-catalog-f5987d0b65c06f56',{external:63,institutional:52}],
+    // The per-program evidence date also restores these eight published
+    // WGU ledgers. Pin each reviewed mix independently of the other programs.
+    ['curriculum-wgu-catalog-995901539a30b649',{external:38,institutional:53}],
+    ['curriculum-wgu-catalog-1d1cb06c2d479685',{external:29,institutional:75}],
+    ['curriculum-wgu-catalog-94e68cf7b91dec17',{external:63,institutional:47}],
+    ['curriculum-wgu-catalog-4431e5205a7d441a',{external:61,institutional:49}],
+    ['curriculum-wgu-catalog-93e0bd6d0c7171ac',{external:63,institutional:57}],
+    ['curriculum-wgu-catalog-19be0ad2d1922f49',{external:40,institutional:66}],
+    ['curriculum-wgu-catalog-a4bbd78b1b3233b7',{external:37,institutional:85}],
+    ['curriculum-wgu-catalog-bc26f6f5019c6ee3',{external:28,institutional:94}],
     ['curriculum-wgu-catalog-358f1e10651bf3d8',{external:72,institutional:49}],
     ['curriculum-wgu-catalog-bf14bd14e87ae7aa',{external:64,institutional:48}],
     ['curriculum-wgu-bs-computer-science-reviewed',{external:51,institutional:70}],

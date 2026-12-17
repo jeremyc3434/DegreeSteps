@@ -66,7 +66,9 @@ export function setTransferPaths(paths){transferPaths=new Set(paths);}
  * Set so two plans never end with the same title. */
 export function planSeoTitle(plan,taken=new Set()){
  const full=String(plan.title||'').replace(/\s+transfer plan$/i,'').replace(/\s+/g,' ').trim(),brand=' | DegreeSteps';
- const short=full.replace(/^University of Phoenix /,'Phoenix ').replace(/^American Public University /,'APU ').replace(/\bAssociate of Arts in /,'A.A. in ').replace(/\bAssociate of Science in /,'A.S. in ').replace(/\bMaster of Science in /,'M.S. in ').replace(/\bMaster of Arts in /,'M.A. in ').replace(/\bBachelor of Science in /,'B.S. in ').replace(/\bBachelor of Arts in /,'B.A. in ');
+ const short=full.replace(/^Southern New Hampshire University /,'SNHU ')
+   .replace(/^University of Maryland Global Campus /,'UMGC ')
+   .replace(/^University of Phoenix /,'Phoenix ').replace(/^American Public University /,'APU ').replace(/\bAssociate of Arts in /,'A.A. in ').replace(/\bAssociate of Science in /,'A.S. in ').replace(/\bMaster of Science in /,'M.S. in ').replace(/\bMaster of Arts in /,'M.A. in ').replace(/\bBachelor of Science in /,'B.S. in ').replace(/\bBachelor of Arts in /,'B.A. in ');
  const bare=short.replace(/\s*\([^)]*\)/g,'').trim(),tiers=[': transfer plan and cost'+brand,' transfer plan'+brand,' transfer plan',brand,''];
  const candidates=[];
  for(const base of [...new Set([full,short])])for(const suffix of tiers)candidates.push(base+suffix);

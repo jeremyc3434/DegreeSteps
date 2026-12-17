@@ -61,7 +61,10 @@ test('a documented curriculum does not resolve conditional or wrong-program sour
 test('compilation keeps four expanded WGU worksheets and their journey drafts valid while preserving original notes and exact credit ledgers',()=>{
  const ids=['curriculum-wgu-catalog-689e417cff765fc9','curriculum-wgu-catalog-d6925a8fbb6e8d9a','curriculum-wgu-catalog-c023977432f945c3','curriculum-wgu-catalog-f5987d0b65c06f56'];
  for(const id of ids){
-  const raw=copy(document.models.find(model=>model.id===id));assert(raw,id);raw.unresolved=[notices.awards,notices.more];const batchAsOf='2026-11-20',before=JSON.stringify(raw),compiled=compileScopedResearchNotices(raw,{asOf:batchAsOf});
+  const raw=copy(document.models.find(model=>model.id===id));assert(raw,id);raw.unresolved=[notices.awards,notices.more];
+  // Replay the historical choices. The later provider review cannot support a November 20 award.
+  for(const row of raw.requirements)row.options=row.options.filter(option=>option.mappingReviewId!=='wgu-business-retained-options-2026-12-13');
+  const batchAsOf='2026-11-20',before=JSON.stringify(raw),compiled=compileScopedResearchNotices(raw,{asOf:batchAsOf});
   assert.equal(JSON.stringify(raw),before,'Compilation does not mutate source models');assert.deepEqual(compiled.requirements,raw.requirements);assert.deepEqual(compiled.sources,raw.sources);assert.equal(compiled.totalCredits,raw.totalCredits);assert.deepEqual(compiled.unresolved.map(note=>note.message),raw.unresolved);
   assert(compiled.unresolved.every(note=>note.kind==='degree-research-notice'&&note.blocking===false&&note.status==='informational'));
   const plan=Planner.generate(compiled,input);assert.equal(plan.validation.valid,true,id+': '+JSON.stringify(plan.validation.errors));assert.equal(plan.readiness,'review-ready');assert.equal(plan.rows.reduce((total,row)=>total+row.credits,0),raw.totalCredits);assert.equal(assessPathwayQuality({model:compiled,plan,asOf:batchAsOf}).publication.ready,true);

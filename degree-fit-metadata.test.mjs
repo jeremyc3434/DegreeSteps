@@ -14,6 +14,8 @@ const rates=read('dist/data/plan-estimate-rates.json'),reviews=read('content/dis
 const scheduledCohorts=['dec06-reviewed-growth','dec07-sport-management','dec07-csu-associates','dec10-purdue-global'];
 const growth=new Set(scheduledCohorts.flatMap(name=>read('test-support/fixtures/degree-expansion/'+name+'.json').programs.map(program=>program.modelId)));
 growth.add('curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications');
+growth.add('curriculum-umgc-bachelor-of-science-in-marketing');
+growth.add('curriculum-umgc-bachelor-of-science-in-human-resource-management');
 const catalog=Catalog.attachRegistry(Catalog.merge(read('dist/data/pathways.json'),read('dist/data/program-catalog.json')),registry);
 const edition=value=>String(value||'').replace(/[–—]/g,'-').trim();
 const packs=new Map(),fixtures=new Map();
@@ -100,7 +102,7 @@ test('all currently published degree editions receive independent, source-bound 
       assert(evidence.length&&evidence.every(source=>source?.kind==='university'&&source.capture),model.id);
       assert(evidence.some(source=>new URL(source.url).href===fit.sources.learning.url),model.id);
     }else{
-      assert(['Liberty University','Thomas Edison State University','American Public University'].includes(model.school),model.id+' has an independently reviewed course schedule');assert.equal(fit.selfPaced,model.school==='American Public University'?null:false);
+      assert(['Liberty University','Thomas Edison State University','American Public University'].includes(model.school)||model.id==='curriculum-snhu-bs-business-administration',model.id+' has an independently reviewed course schedule');assert.equal(fit.selfPaced,model.school==='American Public University'?null:false);
       assert.equal(fit.competencyBased,null,'A professor deadline is not evidence for or against CBE assessment');
       if(model.school==='American Public University')assert.match(fit.paceLabel,/needs confirmation/);else assert.match(fit.paceLabel,/term schedule/);
       if(model.school==='American Public University'){
@@ -128,6 +130,15 @@ test('all currently published degree editions receive independent, source-bound 
         assert(body.includes(review.source.quote));
         assert.match(body,/detailed week-by-week assignment schedule/i);
         assert(review.notes.some(note=>/e-Pack.*TECEP.*accelerated/i.test(note)),'The review does not classify every TESU credit method as scheduled coursework');
+      }else if(model.id==='curriculum-snhu-bs-business-administration'){
+        assert.equal(model.school,'Southern New Hampshire University');
+        assert.equal(review.source.kind,'university');
+        assert.equal(review.source.url,binding.degreeUrl);
+        const body=readFileSync(new URL(review.source.capture,import.meta.url),'utf8');
+        assert.equal(createHash('sha256').update(body).digest('hex'),review.source.sha256);
+        assert(body.includes(review.source.quote));
+        assert.match(body,/8-week terms/);
+        assert.match(body,/Schedule of weekly assignments/);
       }else assert.equal(model.school,'Liberty University');
       }
     }

@@ -32,7 +32,9 @@
       "Study.com",
       "StraighterLine",
       "CLEP",
-      "DSST"
+      "DSST",
+      "Brightpoint Community College",
+      "Wytheville Community College"
     ],
     "institutionMinCredits": 30,
     "externalMaxCredits": 90,
@@ -362,22 +364,40 @@
     },
     "reviewedBaselineChoices": {
       "version": 1,
-      "reviewId": "liberty-cli-religion-baseline-preservation-2026-11-24",
+      "reviewId": "liberty-vccs-placements-2026-12-13",
       "modelId": "curriculum-liberty-healthcare-administration-bs-online",
       "format": "Online",
       "creditSystem": "semester",
       "totalCredits": 120,
       "catalogYear": "2026-2027",
-      "checkedOn": "2026-11-24",
+      "checkedOn": "2026-12-13",
       "sourceIds": [
         "liberty-official-sophia-online-2026-07",
         "liberty-healthcare-administration-online-2026-2027",
         "liberty-online-approved-gened",
         "liberty-official-study-com-online-2026-05",
-        "liberty-official-clep-online-2025-08",
         "liberty-shared-source-5e9f7058990f651dfb537ed5",
         "liberty-shared-source-2160c6c9c00b58dfeb1e01f0",
-        "liberty-shared-source-2a390bc39b6c2d0ced2dfd83"
+        "liberty-shared-source-2a390bc39b6c2d0ced2dfd83",
+        "liberty-history-online-academic-policy-2026-2027",
+        "liberty-accounting-aa-005917-ite-215-spring-award-20261206",
+        "liberty-accounting-aa-005917-ite-215-summer-award-20261206",
+        "liberty-accounting-aa-005917-wytheville-selector-20261206",
+        "liberty-accounting-aa-vccs-ite-215-guide-20261206",
+        "wytheville-ite-215-catalog-20261206",
+        "wytheville-ite-215-online-offering-20261206",
+        "wytheville-transient-nondegree-enrollment-20261206",
+        "wytheville-course-registration-20261206",
+        "wytheville-tuition-20261206",
+        "wytheville-ite-215-assessment-policy-20261206",
+        "wytheville-grading-20261206",
+        "liberty-undergraduate-catalog-policies-2026-12-01",
+        "liberty-health-bs-vccs-005342-acc211-20261206",
+        "vccs-005342-acc-211-offering-20261206",
+        "brightpoint-transient-enrollment-20261206",
+        "brightpoint-tuition-20261206",
+        "liberty-health-bs-vccs-005342-acc212-20261206",
+        "vccs-005342-acc-212-offering-20261206"
       ],
       "optionSelections": {
         "engl-101": "sophia-soph-0015",
@@ -393,11 +413,11 @@
         "bibl-104": "university-bibl-104",
         "theo-104": "university-theo-104",
         "univ-104": "university-univ-104",
-        "busi-201": "university-busi-201",
+        "busi-201": "liberty-wytheville-ite-215-busi-201",
         "busi-230": "sophia-soph-0005",
         "busi-240": "sophia-soph-0083",
-        "acct-211": "clep-clep-0039",
-        "acct-212": "university-acct-212",
+        "acct-211": "liberty-brightpoint-community-college-acc-211-acct-211",
+        "acct-212": "liberty-brightpoint-community-college-acc-212-acct-212",
         "busi-302": "study-health-reviewed-sdcm-0173",
         "busi-304": "study-health-reviewed-sdcm-0207",
         "busi-311": "study-health-reviewed-sdcm-0172",
@@ -419,7 +439,8 @@
         "free-electives-2": "sophia-soph-0025",
         "free-electives-3": "sophia-soph-0006",
         "free-electives-4": "sophia-soph-0029"
-      }
+      },
+      "preferForPublication": true
     },
     "expandedBaselineReview": {
       "id": "liberty-expanded-online-baseline-review-2026-11-19",
@@ -430,6 +451,38 @@
     },
     "evidenceCheckedOn": "2026-11-16"
   },
+  "sources": [
+    {
+      "id": "liberty-health-bs-vccs-005342-acc211-20261206",
+      "title": "Liberty transfer calculator: Brightpoint Community College ACC 211 to ACCT 211",
+      "kind": "university",
+      "url": "https://webapi.liberty.edu/transfer-credits/?institution=005342&term=NULL&state=VA&subject=ACC211",
+      "roles": [
+        "receiving-school-transfer-map"
+      ],
+      "checked": "2026-12-06",
+      "retrievedOn": "2026-12-06",
+      "capture": "content/source-captures/0c8e4a203446021d.txt",
+      "captureSha256": "0c8e4a203446021de52e97f44dd29ec120adda4c30203c55ebc738446703bd0f",
+      "sourceContentHash": "sha256:0c8e4a203446021de52e97f44dd29ec120adda4c30203c55ebc738446703bd0f",
+      "sourceHashBasis": "normalized-captured-text"
+    },
+    {
+      "id": "liberty-health-bs-vccs-005342-acc212-20261206",
+      "title": "Liberty transfer calculator: Brightpoint Community College ACC 212 to ACCT 212",
+      "kind": "university",
+      "url": "https://webapi.liberty.edu/transfer-credits/?institution=005342&term=NULL&state=VA&subject=ACC212",
+      "roles": [
+        "receiving-school-transfer-map"
+      ],
+      "checked": "2026-12-06",
+      "retrievedOn": "2026-12-06",
+      "capture": "content/source-captures/feb7d42e7fb1ecb4.txt",
+      "captureSha256": "feb7d42e7fb1ecb4e6a3d68f71b9d056ef015b9ab1f21006b0af01c7c1ef08e4",
+      "sourceContentHash": "sha256:feb7d42e7fb1ecb4e6a3d68f71b9d056ef015b9ab1f21006b0af01c7c1ef08e4",
+      "sourceHashBasis": "normalized-captured-text"
+    }
+  ],
   "modelSourceIds": [
     "liberty-healthcare-administration-online-2026-2027",
     "liberty-online-approved-gened",
@@ -682,7 +735,7 @@
 
     ]},
     {"id":"busi-201","code":"BUSI 201","title":"Intermediate Business Computer Applications","credits":3,"category":"major","group":"major-foundations","upper":false,"sourceIds":["liberty-healthcare-administration-online-2026-2027"],"prerequisites":[],"prerequisitePolicy":{"status":"verified","catalogYear":"2026-2027","format":"Online","rule":{"anyOf":[{"type":"course","code":"INFT 110"},{"type":"course","code":"INFT 111"},{"allOf":[{"type":"assessment","name":"INFT Excel Test","minimumScore":5},{"type":"assessment","name":"INFT PowerPoint Test","minimumScore":5},{"type":"assessment","name":"INFT Word Test","minimumScore":5}]}]},"noCoursePrerequisitesListed":false,"sourceIds":["liberty-health-baseline-catalog-course-review-2026-11-19"],"checkedOn":"2026-11-19","publishedAlternatives":"INFT 110 or INFT 111 or (INFT Excel Test with a score of 5 and INFT PowerPoint Test with a score of 5 and INFT Word Test with a score of 5)"},"prerequisiteSourceIds":["liberty-health-baseline-catalog-course-review-2026-11-19"],"offeringPolicy":{"offeredFormats":["Online","Residential"],"sourceIds":["liberty-health-baseline-catalog-course-review-2026-11-19"],"checkedOn":"2026-11-19","actualSectionAvailabilityConfirmed":false},"optionRows":[
-
+      "liberty-health-bs-005917-ite-215-to-busi-201-20261213"
     ]},
     {"id":"busi-230","code":"BUSI 230","title":"Introduction to Probability and Statistics","credits":3,"category":"major","group":"major-foundations","upper":false,"sourceIds":["liberty-healthcare-administration-online-2026-2027"],"selectionRequired":false,"optionRows":[
       "sophia-soph-0005-to-math-201",
@@ -699,10 +752,11 @@
       "dsst-dant-0066-to-busi-240-2@requirement-id"
     ]},
     {"id":"acct-211","code":"ACCT 211","title":"Financial Principles","credits":3,"category":"major","group":"major-core","upper":false,"sourceIds":["liberty-healthcare-administration-online-2026-2027"],"selectionRequired":false,"optionRows":[
-      "clep-clep-0039-to-acct-211-3"
+      "clep-clep-0039-to-acct-211-3",
+      "liberty-health-bs-005342-acc-211-to-acct-211-20261213"
     ]},
     {"id":"acct-212","code":"ACCT 212","title":"Managerial Principles","credits":3,"category":"major","group":"major-core","upper":false,"sourceIds":["liberty-healthcare-administration-online-2026-2027"],"prerequisites":["acct-211"],"prerequisitePolicy":{"status":"verified","catalogYear":"2026-2027","format":"Online","rule":{"allOf":[{"type":"course","code":"ACCT 211"}]},"noCoursePrerequisitesListed":false,"sourceIds":["liberty-health-baseline-catalog-course-review-2026-11-19"],"checkedOn":"2026-11-19","publishedAlternatives":"ACCT 211"},"prerequisiteSourceIds":["liberty-health-baseline-catalog-course-review-2026-11-19"],"offeringPolicy":{"offeredFormats":["Online","Residential"],"sourceIds":["liberty-health-baseline-catalog-course-review-2026-11-19"],"checkedOn":"2026-11-19","actualSectionAvailabilityConfirmed":false},"optionRows":[
-
+      "liberty-health-bs-005342-acc-212-to-acct-212-20261213"
     ]},
     {"id":"busi-302","code":"BUSI 302","title":"Legal and Ethical Issues in Healthcare","credits":3,"category":"major","group":"major-core","upper":true,"sourceIds":["liberty-healthcare-administration-online-2026-2027"],"minimumGrade":"C","minimumGradeSourceIds":["liberty-healthcare-administration-online-2026-2027"],"selectionRequired":false,"optionRows":[
       {"inline":{"id":"university-busi-302","provider":"University","title":"Legal and Ethical Issues in Healthcare","code":"BUSI 302","credits":3,"upper":true,"creditSystem":"semester","creditOrigin":"institutional","sourceIds":["liberty-healthcare-administration-online-2026-2027"],"evidence":"published","conditions":["This requirement needs a grade of C or higher; confirm the school’s treatment of pass grades."]}},

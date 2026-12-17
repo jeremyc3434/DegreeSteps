@@ -256,6 +256,31 @@ test('course preferences say they apply to this plan, keep Apply in a sticky foo
 });
 
 function singleModelData(id){const full=loadData();return{catalog:{...full.catalog,pathways:full.catalog.pathways.filter(route=>route.modelId===id)},models:full.models.filter(model=>model.id===id),courseCatalog:data.courseCatalog};}
+test('the three reviewed business worksheets show full rows and allow a student to undo a completion',async()=>{
+ const full=loadData(),catalog=Catalog.attachPublicationIndex(full.catalog,require('./dist/data/publication-index.json'),require('./dist/data/curriculum-registry.json'));
+ for(const [modelId,outside] of [
+   ['curriculum-snhu-bs-business-administration',90],
+   ['curriculum-umgc-bachelor-of-science-in-marketing',79],
+   ['curriculum-umgc-bachelor-of-science-in-human-resource-management',79]
+ ]){
+   const fixtureData={catalog:{...catalog,pathways:catalog.pathways.filter(r=>r.modelId===modelId)},models:full.models.filter(m=>m.id===modelId),courseCatalog:data.courseCatalog};
+   const ui=mount({modelId,fixtureData});await ui.settle();
+   const {program,plan}=ui.draft(),grid=ui.node('sheet-grid').innerHTML;
+   const rows=[...grid.matchAll(/<tr class="course-plan-row" data-requirement="([^"]+)"/g)].map(m=>m[1]);
+   assert.equal(new Set(rows).size,program.requirements.length,modelId);
+   assert.deepEqual([plan.totals.external,plan.totals.institutional,plan.totals.confirmed],[outside,120-outside,0]);
+   assert.doesNotMatch(grid,/data-kind="unmapped"/);
+   const course=plan.rows.find(r=>r.option.provider==='Study.com'&&r.credits===3);
+   assert(rows.includes(course.requirementId));
+   await ui.progress(course.requirementId,'completed');
+   assert.equal(ui.draft().plan.totals.reported,3);
+   assert.equal(ui.draft().plan.totals.confirmed,0);
+   await ui.progress(course.requirementId,'planned');
+   assert.equal(ui.draft().plan.totals.reported,0);
+   assert.equal(ui.draft().plan.totals.external,outside);
+ }
+});
+
 test('a WGU worksheet uses competency units in progress, sections, coverage and footer',async()=>{
  const id='curriculum-wgu-catalog-689e417cff765fc9',ui=mount({modelId:id,fixtureData:singleModelData(id)});await ui.settle();
  const grid=ui.node('sheet-grid').innerHTML,route=ui.node('sheet-route').innerHTML;
@@ -274,7 +299,7 @@ test('a published WGU course comparison keeps receiving competency units and una
  await ui.api.compareCourses(requirement.id,option.id);
  const html=ui.node('sheet-dialog-content').innerHTML,preview=ui.api.comparePreview(requirement.id,option.id,null);
  assert.equal(preview.allowed,true);assert.equal(preview.draft.plan.totals.accounted,112);
- assert.match(text(html),/69 outside competency units planned/);assert.match(text(html),/43 university competency units planned/);
+ assert.match(text(html),/72 outside competency units planned/);assert.match(text(html),/40 university competency units planned/);
  assert.match(html,/3 degree competency units/);
  const facts=[...html.matchAll(/class="sheet-course-pick-facts">([^<]+)/g)].map(match=>match[1]);
  assert(facts.length>1);assert(facts.every(value=>/^3 competency units · /.test(value)),'Every displayed option uses the receiving degree unit.');

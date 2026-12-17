@@ -44,6 +44,7 @@ const original=beforeSharedComposition(compiledHealth);
 const baselineProviders=['Sophia','Study.com','StraighterLine','CLEP','DSST'];
 function planFor(model,selections=model.reviewedBaselineChoices?.optionSelections){return Planner.generate(model,{providers:baselineProviders,allowConditional:true,priority:'transfer',completed:[],optionSelections:selections,optimizationNodeBudget:12000});}
 const currentDataAsOf='2026-11-26';
+const reviewedProviders=model=>[...new Set([...(model.defaultProviders||baselineProviders),'Christian Leaders Institute'])];
 const quality=(model,plan=planFor(model))=>assessPathwayQuality({model,plan,asOf:currentDataAsOf});
 const option=(model,requirement='free-electives-1',code='SOPH-0022')=>model.requirements.find(row=>row.id===requirement).options.find(option=>option.code===code&&option.mappingResearchClosed===true);
 
@@ -183,14 +184,16 @@ test('the Business prerequisite conflict is a platform research hold and cannot 
 
 test('the final shared-composed healthcare and Psychology outputs preserve complete reviewed routes and original degree quantities',async()=>{
  const compiledPsych=(await read('dist/data/curricula/liberty.json')).models.find(model=>model.id==='curriculum-liberty-psychology-bs-online');
- for(const [model,outside,university]of [[compiledHealth,72,48],[compiledPsych,81,39]]){
-  const before=JSON.stringify(model),plan=Planner.generate(model,{providers:[...baselineProviders,'Christian Leaders Institute'],allowConditional:true,priority:'transfer',completed:[],optionSelections:model.reviewedBaselineChoices.optionSelections,optimizationNodeBudget:12000}),report=assessPathwayQuality({model,plan,asOf:'2026-11-29'});
+ for(const [model,outside,university]of [[compiledHealth,78,42],[compiledPsych,81,39]]){
+  const before=JSON.stringify(model),plan=Planner.generate(model,{providers:reviewedProviders(model),allowConditional:true,priority:'transfer',completed:[],optionSelections:model.reviewedBaselineChoices.optionSelections,optimizationNodeBudget:12000}),report=assessPathwayQuality({model,plan,asOf:'2026-12-13'});
   assert.equal(report.publication.ready,true);assert.equal(report.research.blockingFindings,0);assert.equal(report.metrics.feasibleOutsideCredits,outside);assert.equal(plan.totals.institutional,university);assert.equal(plan.totals.accounted,120);assert.equal(model.requirements.reduce((sum,row)=>sum+row.credits,0),120);assert.equal(plan.totals.confirmed,0);assert.equal(plan.totals.reported,0);assert.equal(plan.validation.academicCountsValid,true);
   const univ=model.requirements.find(row=>row.id==='univ-104');assert.equal(univ?.credits,3);assert.equal(plan.rows.find(row=>row.requirementId===univ.id)?.option?.provider,'University');if(model.id==='curriculum-liberty-psychology-bs-online')assert.equal(univ.institutionalOnly,true);assert.deepEqual(CoursePlanView.build({program:model,plan,state:{learning:[]},match:{completed:[]}},{}).curriculumIssues,[]);assert.equal(JSON.stringify(model),before);
   if(model.id===compiledHealth.id){
-   // The historical helper fixture above remains 66/54. These additional six
-   // credits are independently reviewed shared awards, consumed only after
-   // composition; an earlier helper must not be reapplied to this final model.
+   // The historical helper remains 66/54. Two shared Study.com awards add six
+   // credits. The later VCCS placements add another six only when enabled.
+   const limited=Planner.generate(model,{providers:baselineProviders,allowConditional:false,priority:'transfer'});
+   assert.equal(limited.validation.academicCountsValid,true);
+   assert.deepEqual([limited.totals.external,limited.totals.institutional],[72,48]);
    assert.equal(model.majorInstitutionFraction,0.25);assert.equal(model.majorResidencyBasisCredits,66);assert.equal(model.institutionMinCredits,30);assert.equal(model.externalMaxCredits,90);assert.equal(model.alternativeMaxCredits,undefined);
    assert.equal(report.research.conditionalFindings,0);assert.equal(plan.validation.policyChecksComplete,true);assert.deepEqual(plan.validation.errors,[]);assert(plan.totals.upper>=30);
    const sources=new Map(model.sources.map(source=>[source.id,source]));
@@ -217,7 +220,7 @@ test('the historical CLI religion choice retains its conditional hold and unknow
  const compiledPsych=(await read('dist/data/curricula/liberty.json')).models.find(model=>model.id==='curriculum-liberty-psychology-bs-online');
  for(const model of [compiledHealth,beforeSharedComposition(compiledPsych)]){
   const requirement=model.requirements.find(row=>row.id==='theo-104'),choice=requirement.options.find(option=>option.id==='liberty-cli-the-101-to-theo-104');assert(choice);
-  const plan=Planner.generate(model,{providers:[...baselineProviders,'Christian Leaders Institute'],allowConditional:true,priority:'transfer',completed:[],optionSelections:{...model.reviewedBaselineChoices.optionSelections,'theo-104':choice.id}}),report=assessPathwayQuality({model,plan,asOf:currentDataAsOf});
+  const plan=Planner.generate(model,{providers:reviewedProviders(model),allowConditional:true,priority:'transfer',completed:[],optionSelections:{...model.reviewedBaselineChoices.optionSelections,'theo-104':choice.id}}),report=assessPathwayQuality({model,plan,asOf:'2026-12-13'});
   assert.equal(plan.validation.academicCountsValid,true);assert.equal(plan.rows.find(row=>row.requirementId==='theo-104').option.id,choice.id);
   assert.equal(choice.credits,4);assert.equal(choice.providerListedCreditQuantity,3);assert.equal(choice.sourceCredits,undefined);assert.equal(choice.sourceCreditSystem,undefined);assert.equal(choice.sourceCreditStatus,'unknown');
   assert.equal(report.publication.ready,false);assert(report.findings.some(finding=>finding.code==='conditional-award'&&finding.optionIds.includes(choice.id)&&finding.blocking===true));

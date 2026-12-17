@@ -32,6 +32,7 @@ const slug=v=>String(v||'').toLowerCase().replace(/[^a-z0-9_-]+/g,'-').replace(/
 const clone=v=>JSON.parse(JSON.stringify(v));
 const positive=v=>Number.isFinite(v)&&v>0;
 const check=process.argv.includes('--check');
+const reviewCutoff=new Date().toISOString().slice(0,10);
 const directory=await read('dist/data/program-catalog.json');
 const base=await read('dist/data/pathways.json');
 const routes=new Map([...list(base.pathways),...directory.programs].map(p=>[p.id,p]));
@@ -139,7 +140,14 @@ function compile(raw,document){
   model.coverageLabel=model.coverageLabel||(gap>0?'Published curriculum with specific remaining research gaps':'Published degree requirements with source-linked course choices');
   model.completeExecutablePathway=false; // Individual admission and transfer approval remain necessary.
   delete model.routeIds;
-  Object.assign(model,compileScopedResearchNotices(model,{asOf:sharedAwardBundle.checkedOn}));
+  // A provider's review may postdate the curriculum. Evaluate notices at the
+  // latest recorded review for this model, keeping each source's original date.
+  const noticeAsOf=list(model.sources).reduce((date,source)=>{
+    const checked=reviewedSourceDate(source);
+    return checked&&checked>date?checked:date;
+  },document.checkedOn);
+  assert(noticeAsOf<=reviewCutoff,'A curriculum cannot use a future review date: '+model.id);
+  Object.assign(model,compileScopedResearchNotices(model,{asOf:noticeAsOf}));
   const choices=Catalog.courseChoiceCounts(model);
   const entry={id:model.id,path:'',routeIds,school:model.school,title:model.title,level:model.level,format:model.format,...choices,readyTemplate:model.coverage==='complete'&&gap<=0&&Catalog.modelReadiness(model).available,degreeCredits:model.totalCredits,creditUnit:model.creditSystem,paceModel:model.paceModel||records.find(r=>r.paceModel)?.paceModel,...(model.pricing?{pricing:clone(model.pricing)}:{}),modalities:[...new Set(records.flatMap(r=>r.modalities||[]))],coverage:model.coverage==='complete'&&gap<=0?'complete':'partial',status:'reviewed',checkedOn:document.checkedOn};
   if(model.format&&/^online$/i.test(model.format))entry.modalities=['online'];

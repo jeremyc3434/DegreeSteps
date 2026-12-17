@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkedOn": "2026-11-27",
+  "checkedOn": "2026-12-13",
   "scope": "Exact reviewed program editions and delivery formats for discovery filters only. These records do not alter degree requirements, transfer awards, publication decisions, student progress or prices.",
   "reviews": [
     {
@@ -491,6 +491,36 @@
         "e-Pack, TECEP, prior learning assessment and accelerated sections are separate credit-earning options with different pacing; their availability is not inferred for every selected course.",
         "Asynchronous discussions have no specified login time, while standard online courses retain a week-by-week assignment schedule. No live class time, universal proctoring requirement, absence of exams, section availability or completion date is inferred.",
         "Exact e-Pack or alternative-format selections retain their own course-specific evidence; this school-wide standard-online classification does not replace it."
+      ]
+    },
+    {
+      "id": "snhu-bs-business-administration-online-schedule-20261213",
+      "modelIds": [
+        "curriculum-snhu-bs-business-administration"
+      ],
+      "catalogYear": "2026-2027",
+      "modality": "online",
+      "programBindings": [
+        {
+          "modelId": "curriculum-snhu-bs-business-administration",
+          "degreeUrl": "https://www.snhu.edu/online-degrees/bachelors/bs-in-business-administration"
+        }
+      ],
+      "paceModel": "course-term",
+      "baselineFormat": "standard-online-coursework",
+      "source": {
+        "id": "snhu-page-bs-business-administration",
+        "kind": "university",
+        "title": "SNHU: Online BS in Business Administration (cost per credit, term length)",
+        "url": "https://www.snhu.edu/online-degrees/bachelors/bs-in-business-administration",
+        "checkedOn": "2026-12-03",
+        "capture": "content/source-captures/3e29906183a363a5.txt",
+        "sha256": "3e29906183a363a5fd93390d204c3a348dc85baa5da8f3cf5b74b27fc51a25c5",
+        "quote": "Schedule of weekly assignments",
+        "reviewMethod": "Reviewed the retained online Business Administration BS page for the eight-week term length and the weekly assignment schedule in Brightspace."
+      },
+      "notes": [
+        "The schedule applies to the online BS coursework at SNHU. Outside providers set their own completion schedules."
       ]
     }
   ]

@@ -230,12 +230,13 @@
       "programId": 191,
       "catalog": "202503",
       "receivingClaimsReviewed": 83,
-      "sourceIdentitiesReusedByExactProviderCode": 69,
+      "sourceIdentitiesReusedByExactProviderCode": 80,
       "sourceIds": [
         "wgu-business-bsacc-sophia-7112-v186",
         "wgu-business-bsacc-study-4429-v114",
         "wgu-business-bsacc-straighterline-550-v66",
-        "wgu-business-bsacc-saylor-668-v78"
+        "wgu-business-bsacc-saylor-668-v78",
+        "wgu-business-bsacc-sophia-7112-v190"
       ],
       "studentCreditsAwarded": 0,
       "scope": "exact-program-receiving-awards-with-independent-shared-provider-identities",
@@ -247,6 +248,7 @@
             "SOPH-0002",
             "SOPH-0005",
             "SOPH-0006",
+            "SOPH-0009",
             "SOPH-0011",
             "SOPH-0012",
             "SOPH-0013",
@@ -266,6 +268,7 @@
             "SOPH-0059",
             "SOPH-0063",
             "SOPH-0065",
+            "SOPH-0076",
             "SOPH-0079",
             "SOPH-0080",
             "SOPH-0083",
@@ -277,6 +280,7 @@
             "SOPH-0002",
             "SOPH-0005",
             "SOPH-0006",
+            "SOPH-0009",
             "SOPH-0011",
             "SOPH-0012",
             "SOPH-0013",
@@ -296,17 +300,17 @@
             "SOPH-0059",
             "SOPH-0063",
             "SOPH-0065",
+            "SOPH-0076",
             "SOPH-0080",
             "SOPH-0083",
             "SOPH-0085",
             "SOPH-0086",
             "SOPH-0091"
           ],
-          "selectableReceivingPlacements": 28,
+          "selectableReceivingPlacements": 30,
           "unknownSourceIdentityCodesHeld": [
             "SOPH-0001",
             "SOPH-0008",
-            "SOPH-0009",
             "SOPH-0010",
             "SOPH-0014",
             "SOPH-0020",
@@ -315,7 +319,6 @@
             "SOPH-0070",
             "SOPH-0073",
             "SOPH-0074",
-            "SOPH-0076",
             "SOPH-0081",
             "SOPH-0095",
             "SOPH-0096"
@@ -339,13 +342,17 @@
           ],
           "agreementId": 7112,
           "agreementRecordVersion": 186,
-          "sourceUrl": "https://marketing-api-gateway.wgu.edu/partner/v1/public/partner-agreement/7112"
+          "sourceUrl": "https://marketing-api-gateway.wgu.edu/partner/v1/public/partner-agreement/7112",
+          "supplementalAgreementRecordVersions": [
+            190
+          ]
         },
         "Study.com": {
           "officialReceivingClaimsReviewed": 25,
           "approvedSourceCodeCount": 86,
           "independentlyVerifiedSourceCodes": [
             "SDCM-0001",
+            "SDCM-0006",
             "SDCM-0007",
             "SDCM-0009",
             "SDCM-0013",
@@ -353,10 +360,13 @@
             "SDCM-0016",
             "SDCM-0024",
             "SDCM-0025",
+            "SDCM-0028",
+            "SDCM-0034",
             "SDCM-0047",
             "SDCM-0050",
             "SDCM-0052",
             "SDCM-0057",
+            "SDCM-0068",
             "SDCM-0076",
             "SDCM-0086",
             "SDCM-0115",
@@ -365,10 +375,13 @@
             "SDCM-0168",
             "SDCM-0185",
             "SDCM-0187",
-            "SDCM-0225"
+            "SDCM-0225",
+            "SDCM-0253",
+            "SDCM-0255"
           ],
           "independentlyVerifiedSelectableSourceCodes": [
             "SDCM-0001",
+            "SDCM-0006",
             "SDCM-0007",
             "SDCM-0009",
             "SDCM-0013",
@@ -376,10 +389,13 @@
             "SDCM-0016",
             "SDCM-0024",
             "SDCM-0025",
+            "SDCM-0028",
+            "SDCM-0034",
             "SDCM-0047",
             "SDCM-0050",
             "SDCM-0052",
             "SDCM-0057",
+            "SDCM-0068",
             "SDCM-0086",
             "SDCM-0115",
             "SDCM-0142",
@@ -387,23 +403,22 @@
             "SDCM-0168",
             "SDCM-0185",
             "SDCM-0187",
-            "SDCM-0225"
+            "SDCM-0225",
+            "SDCM-0253",
+            "SDCM-0255"
           ],
-          "selectableReceivingPlacements": 21,
+          "selectableReceivingPlacements": 27,
           "unknownSourceIdentityCodesHeld": [
             "SDCM-0002",
             "SDCM-0003",
             "SDCM-0004",
             "SDCM-0005",
-            "SDCM-0006",
             "SDCM-0012",
             "SDCM-0023",
-            "SDCM-0028",
             "SDCM-0029",
             "SDCM-0031",
             "SDCM-0032",
             "SDCM-0033",
-            "SDCM-0034",
             "SDCM-0035",
             "SDCM-0039",
             "SDCM-0048",
@@ -414,7 +429,6 @@
             "SDCM-0056",
             "SDCM-0060",
             "SDCM-0062",
-            "SDCM-0068",
             "SDCM-0069",
             "SDCM-0073",
             "SDCM-0075",
@@ -452,8 +466,6 @@
             "SDCM-0247",
             "SDCM-0248",
             "SDCM-0252",
-            "SDCM-0253",
-            "SDCM-0255",
             "SDCM-0259",
             "SDCM-0260"
           ],
@@ -487,12 +499,18 @@
           "officialReceivingClaimsReviewed": 19,
           "approvedSourceCodeCount": 43,
           "independentlyVerifiedSourceCodes": [
-            "OOSL-0002"
+            "OOSL-0002",
+            "OOSL-0015",
+            "OOSL-0041",
+            "OOSL-0048"
           ],
           "independentlyVerifiedSelectableSourceCodes": [
-            "OOSL-0002"
+            "OOSL-0002",
+            "OOSL-0015",
+            "OOSL-0041",
+            "OOSL-0048"
           ],
-          "selectableReceivingPlacements": 1,
+          "selectableReceivingPlacements": 4,
           "unknownSourceIdentityCodesHeld": [
             "OOSL-0001",
             "OOSL-0003",
@@ -504,7 +522,6 @@
             "OOSL-0011",
             "OOSL-0012",
             "OOSL-0014",
-            "OOSL-0015",
             "OOSL-0017",
             "OOSL-0019",
             "OOSL-0023",
@@ -514,13 +531,11 @@
             "OOSL-0034",
             "OOSL-0035",
             "OOSL-0039",
-            "OOSL-0041",
             "OOSL-0042",
             "OOSL-0044",
             "OOSL-0045",
             "OOSL-0046",
             "OOSL-0047",
-            "OOSL-0048",
             "OOSL-0051",
             "OOSL-0052",
             "OOSL-0055",
@@ -628,7 +643,19 @@
         }
       },
       "allPossibleSourcesGloballyReviewed": false,
-      "retiredInvalidSingleCourseOptions": []
+      "retiredInvalidSingleCourseOptions": [],
+      "supplementalReviews": [
+        {
+          "id": "wgu-business-retained-options-2026-12-13",
+          "reviewedOn": "2026-12-13",
+          "sourceIds": [
+            "wgu-business-bsacc-study-4429-v114",
+            "wgu-business-bsacc-straighterline-550-v66",
+            "wgu-business-bsacc-sophia-7112-v190"
+          ],
+          "addedPlacements": 11
+        }
+      ]
     },
     "institutionMinCredits": 30.25,
     "completeExecutablePathway": true,
@@ -721,6 +748,33 @@
     {"id":"bsacc-auditing","code":"D215","title":"Auditing","credits":3,"category":"core","sourceIds":["wgu-bsacc-guide","wgu-bu-bsacc-202503-curriculum-reviewed-20261117","wgu-bsacc-202503-residency-guidelines-reviewed-20261126"],"institutionalOnly":true,"group":"accounting","curriculumAreaEvidence":{"areaOfStudy":"Accounting","sourceIds":["wgu-bu-bsacc-202503-curriculum-reviewed-20261117"],"programId":191,"catalogTerm":"202503","ledgerSha256":"546df2fb2f20df9ab9cba466d358b3e6e32abe24f523024438c757ae18d01d67"},"quotes":[{"sourceId":"wgu-bsacc-202503-residency-guidelines-reviewed-20261126","text":"\"PAMS_bannerCode\":\"D215\",\"transferArea\":\"Non-Transferable\""}]}
   ],
   "sources": [
+    {
+      "id": "wgu-business-bsacc-sophia-7112-v190",
+      "title": "WGU approved Sophia receiving map for BSACC 202503",
+      "url": "https://marketing-api-gateway.wgu.edu/partner/v1/public/partner-agreement/7112",
+      "kind": "university",
+      "roles": [
+        "receiving-map"
+      ],
+      "scope": {
+        "schoolName": "Western Governors University",
+        "programName": "Accounting – B.S.",
+        "level": "bachelor",
+        "modality": "online",
+        "catalogYear": "202503"
+      },
+      "provider": "Sophia",
+      "checked": "2026-11-23",
+      "evidenceType": "official-receiving-school-equivalency",
+      "programId": 191,
+      "catalogTerm": "202503",
+      "agreementId": 7112,
+      "agreementRecordVersion": 190,
+      "published": true,
+      "approvalStatus": "APPROVED",
+      "sha256": "2d9765176d6e88abace4842e0c371e12c0bf42cb5b4dabfcf0679711c6a1f2b0",
+      "capture": "content/source-captures/2d9765176d6e88ab.txt"
+    },
     {
       "id": "wgu-bsacc-202503-residency-ledger-reviewed-20261126",
       "title": "WGU BSACC 202503: complete named current public academic API ledger",

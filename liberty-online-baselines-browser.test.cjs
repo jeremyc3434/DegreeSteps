@@ -180,6 +180,21 @@ async function test(name, fn) {
       await page.screenshot({path:path.join(ARTIFACTS, config.modelId + '-' + width + '-success.png'), fullPage:false});
     }
   });
+  for (const width of [390,1440]) await test('Healthcare Administration keeps all three Virginia college matches at ' + width + 'px', async () => {
+    const route = catalog.pathways.find(item => item.modelId === 'curriculum-liberty-healthcare-administration-bs-online');
+    assert(route?.readyTemplate);
+    const {page, initial} = await open(width);
+    await build(page, route);
+    assert.equal(await creditSum(page, 'tr.course-plan-row'), 120);
+    assert.equal(await creditSum(page, 'tr.course-plan-row[data-kind=transfer]'), 78);
+    for (const [id, provider] of [['busi-201', /Wytheville Community College/], ['acct-211', /Brightpoint Community College/], ['acct-212', /Brightpoint Community College/]]) {
+      assert.equal(await row(page, id).getAttribute('data-kind'), 'transfer');
+      assert.match(await row(page, id).innerText(), provider);
+    }
+    assert.deepEqual((await saved(page)).learning, initial.learning);
+    assert.deepEqual((await saved(page)).sheet.notes, initial.sheet.notes);
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+  });
   const associateCases = [
     {modelId:'curriculum-liberty-accounting-aa-online-univ104', outside:39, requirementId:'busi-201', course:/Wytheville Community College/, title:'Accounting'},
     {modelId:'curriculum-liberty-business-aa-online-univ104', outside:39, requirementId:'busi-310', course:/Brightpoint Community College/, title:'Business'},
