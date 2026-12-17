@@ -235,10 +235,34 @@ const learningBillingApi=(()=>{
     const feedback=await first(db,'SELECT '+FEEDBACK_SQL+" FROM learning_billing_runs WHERE day=? AND status IN ('completed','failed')",day);
     return{period:day,scope:'UTC day',groupLimit:200,groupsTruncated:rows.length>200,groups:rows.slice(0,200).map(row=>({workflow:row.workflow,model:row.model,promptVersion:row.prompt_version,cacheMode:row.cache_mode,cacheStatus:row.cache_status,runs:row.runs,completedRuns:row.completed,failedRuns:row.failed,inputTokens:row.inputs,uncachedInputTokens:row.inputs,outputTokens:row.outputs,cacheWriteTokens:row.writes,cacheReadTokens:row.reads,cacheHitRuns:row.hit_runs,cacheWriteRuns:row.write_runs,confirmedCostMicroUsd:row.confirmed,estimatedCostMicroUsd:row.estimated,prefixTokens:{samples:row.prefix_samples,total:row.prefix_total,min:row.prefix_min,max:row.prefix_max},providerDurationMs:{samples:row.duration_samples,total:row.duration_total,average:row.duration_average===null?null:Math.round(row.duration_average)},ttftMs:{samples:row.ttft_samples,total:row.ttft_total,average:row.ttft_average===null?null:Math.round(row.ttft_average)},feedback:feedbackView(row)})),feedback:feedbackView(feedback)};
   }
+  async function trialToPaymentSummary(env,db){
+    const mode=learningPaymentsConfigured(env)?env.LEARNING_STRIPE_MODE:'disabled';
+    // Only settled first uses count. Account setup, follow-ups and failed runs do not.
+    // The order ledger records one-time grants, not monthly invoice payments. Its
+    // only durable mode marker is the Stripe Checkout session prefix. A refund that
+    // arrived before fulfillment sets paid_at too, but cannot establish payment time.
+    const counts=await first(db,`WITH trials AS (
+      SELECT user_id, MIN(settled_at) AS trial_at FROM learning_billing_runs
+      WHERE status='completed' AND first_charge=1 AND credit_source='pilot' AND settled_at IS NOT NULL
+      GROUP BY user_id
+    ), receipts AS (
+      SELECT user_id,paid_at,amount_refunded,grant_event_id,
+             ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY paid_at,created_at,id) AS ordinal
+      FROM learning_billing_orders
+      WHERE status IN ('paid','refunded') AND paid_at IS NOT NULL AND session_id GLOB ?
+    )
+    SELECT COUNT(*) AS trials, COUNT(paid_at) AS payments, COUNT(CASE WHEN amount_refunded>0 THEN 1 END) AS refunds
+    FROM trials LEFT JOIN receipts ON receipts.user_id=trials.user_id AND ordinal=1
+    WHERE paid_at IS NULL OR (trial_at<paid_at AND grant_event_id IS NOT NULL)`,
+    mode==='disabled'?null:'cs_'+mode+'_*');
+    return{period:'all-time',mode,trialAccounts:counts.trials,
+      firstPaymentAccounts:mode==='disabled'?null:counts.payments,
+      refundedFirstPaymentAccounts:mode==='disabled'?null:counts.refunds};
+  }
   async function ownerSummary(env){
     if(env.LEARNING_OWNER_AUTHORIZED!==true)fail(403,'Owner access is required.','owner_required');
     const db=requireDB(env),day=dayOf(now(env)),counts=await first(db,`SELECT COALESCE(SUM(status='completed'),0) AS completed,COALESCE(SUM(status='failed'),0) AS failed,COALESCE(SUM(status='reserved'),0) AS active,COALESCE(SUM(actual_micro_usd),0) AS cost,COALESCE(SUM(CASE WHEN estimated=0 THEN actual_micro_usd ELSE 0 END),0) AS confirmedCost,COALESCE(SUM(CASE WHEN estimated=1 THEN actual_micro_usd ELSE 0 END),0) AS estimatedCost,COALESCE(SUM(estimated),0) AS estimated,COALESCE(SUM(input_tokens),0) AS inputs,COALESCE(SUM(output_tokens),0) AS outputs,COALESCE(SUM(searches),0) AS searches,COALESCE(SUM(CASE WHEN status='reserved' THEN reserved_micro_usd ELSE 0 END),0) AS reserved FROM learning_billing_runs WHERE day=?`,day),sales=await first(db,"SELECT COALESCE(SUM(paid_at IS NOT NULL),0) AS paid,COALESCE(SUM(CASE WHEN paid_at IS NOT NULL THEN price_cents ELSE 0 END),0) AS gross,COALESCE(SUM(amount_refunded),0) AS refunded FROM learning_billing_orders");
-    return{enabled:env.LEARNING_ENABLED==='1',paymentsEnabled:learningPaymentsConfigured(env),pilotEnabled:pilot(env),day,usage:{completedRuns:counts.completed,failedRuns:counts.failed,inFlightRuns:counts.active,costMicroUsd:counts.cost,confirmedCostMicroUsd:counts.confirmedCost,estimatedCostMicroUsd:counts.estimatedCost,estimatedRuns:counts.estimated,unreconciledRuns:counts.estimated,reservedMicroUsd:counts.reserved,inputTokens:counts.inputs,outputTokens:counts.outputs,searches:counts.searches},sales:{period:'all-time',paidOrders:sales.paid,grossAmountMinor:sales.gross,refundedAmountMinor:sales.refunded,currency:'USD'},limits:limits(env),cacheSummary:await cacheSummary(env,day)};
+    return{enabled:env.LEARNING_ENABLED==='1',paymentsEnabled:learningPaymentsConfigured(env),pilotEnabled:pilot(env),day,usage:{completedRuns:counts.completed,failedRuns:counts.failed,inFlightRuns:counts.active,costMicroUsd:counts.cost,confirmedCostMicroUsd:counts.confirmedCost,estimatedCostMicroUsd:counts.estimatedCost,estimatedRuns:counts.estimated,unreconciledRuns:counts.estimated,reservedMicroUsd:counts.reserved,inputTokens:counts.inputs,outputTokens:counts.outputs,searches:counts.searches},sales:{period:'all-time',paidOrders:sales.paid,grossAmountMinor:sales.gross,refundedAmountMinor:sales.refunded,currency:'USD'},trialToPayment:await trialToPaymentSummary(env,db),limits:limits(env),cacheSummary:await cacheSummary(env,day)};
   }
   async function handle(request,env){
     const path=new URL(request.url).pathname;if(!path.startsWith('/api/learning/billing/'))return null;

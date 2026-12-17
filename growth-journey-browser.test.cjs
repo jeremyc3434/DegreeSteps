@@ -39,14 +39,14 @@ async function run(browser,width) {
     page.setDefaultTimeout(8000);
     const sent=key=>page.waitForResponse(r=>r.url()===origin+'/api/growth/events' &&
       r.request().postDataJSON().event===key && r.status()===204);
-    await page.goto(origin+'/');
+    await Promise.all([sent('entry_day'),page.goto(origin+'/')]);
     const panel=page.locator('#ds-savings');
     await page.getByRole('link',{name:'Estimate my savings',exact:true}).click();
     await panel.locator('#sa-subject').selectOption('faith');
     await panel.locator('#sa-credits').fill('37');
     await panel.getByRole('radio',{name:'On campus'}).check();
     await Promise.all([sent('assessment_no_match'),panel.locator('[type=submit]').click()]);
-    await Promise.all([sent('assessment_recovered'),sent('assessment_results'),panel.locator('[data-alternative]').first().click()]);
+    await Promise.all([sent('assessment_recovered'),sent('assessment_results'),sent('entry_to_search'),sent('search_day'),panel.locator('[data-alternative]').first().click()]);
     await Promise.all([sent('assessment_exit_results'),page.keyboard.press('Escape')]);
     const rows=db.prepare("SELECT * FROM growth_daily_counts WHERE event LIKE 'assessment_%'").all();
     assert.equal(rows.length,5);
@@ -56,6 +56,9 @@ async function run(browser,width) {
       assert.equal(row.plan_id,'');
       assert.equal(row.detail,'');
     }
+    const steps=db.prepare("SELECT * FROM growth_daily_counts WHERE event IN ('entry_day','entry_to_search','search_day')").all();
+    assert.equal(steps.length,3);
+    assert(steps.every(r=>r.context==='workspace'&&r.count===1&&!r.plan_id&&!r.detail));
     await page.goto(origin+'/growth.html');
     await page.locator('#growth-report').waitFor();
     const title=await page.locator('#growth-main h1').boundingBox();
@@ -69,6 +72,7 @@ async function run(browser,width) {
     await activity.locator('.dp-shell-header').waitFor({state:'hidden'});
     await report.waitFor();
     const html=await report.innerText();
+    assert.match(html,/Public visit → degree results\s*1 of 1 \(100%\)/);
     assert.match(html,/Alternatives chosen\s+1/);
     assert.match(html,/No matching plan\s+1/);
     assert.match(html,/Result exits\s+1/);

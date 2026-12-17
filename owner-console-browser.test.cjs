@@ -15,6 +15,7 @@ async function fixture({authorized=true,anonymous=false,viewport={width:1440,hei
    const file=path.resolve('dist','.'+p);if(!file.startsWith(path.resolve('dist')+path.sep)||!fs.existsSync(file))return route.fulfill({status:404,body:'Not found'});return route.fulfill({status:200,contentType:file.endsWith('.js')?'application/javascript':file.endsWith('.css')?'text/css':file.endsWith('.json')?'application/json':'text/html',body:fs.readFileSync(file,'utf8')});
   }
   const json=(body,status=200)=>route.fulfill({status,contentType:'application/json',body:JSON.stringify(body)});if(data)state.writes.push({path:p,method,body:data});else state.reads.push(request.url());
+  if(p==='/api/learning/billing/owner-summary'&&method==='GET')return authorized?json(state.billing||{}):json({error:'Owner access required.'},403);
   if(p==='/api/owner/email'){
    const days=Number(url.searchParams.get('days')),linked=days===90||days===365,empty=days===7;
    const period=empty?{requests:0,unique:0,sent:0,saved:0,subscribers:0,activeFromRequests:0,unsubscribed:0}
@@ -70,6 +71,35 @@ async function nav(page,id,tab){await page.locator('[data-section="'+id+'"]').cl
  await test('the verified owner sees eight sections, a Today queue, and unknown account totals instead of fabricated zeros',async()=>{const{page,state}=await fixture();await page.locator('.owner-metric').first().waitFor();assert.equal(await page.locator('.owner-nav-button').count(),8);assert.match(await page.locator('#owner-view').innerText(),/Not available/);assert.match(await page.locator('#owner-view').innerText(),/Student requests need attention/);assert.equal(state.writes.length,0);await page.screenshot({path:'/tmp/degreesteps-owner-1440.png',fullPage:true});await page.setViewportSize({width:384,height:844});await page.waitForTimeout(240);await page.screenshot({path:'/tmp/degreesteps-owner-384.png',fullPage:true});await page.screenshot({path:'/tmp/degreesteps-owner-384-menu-closed.png',fullPage:true});const geometry=await page.evaluate(()=>{const selectors=['#owner-main','#owner-heading','.owner-section-heading h1','#owner-view','.owner-cards','.owner-metric','.owner-panel','.owner-queue-item','.owner-queue-item h3','.owner-metric-label'];const boxes=selectors.flatMap(selector=>Array.from(document.querySelectorAll(selector)).map(node=>{const rect=node.getBoundingClientRect();return{selector,left:rect.left,right:rect.right,width:rect.width,clientWidth:node.clientWidth,scrollWidth:node.scrollWidth};}));const textLines=['.owner-section-heading h1','.owner-queue-item h3','.owner-metric-label'].flatMap(selector=>Array.from(document.querySelectorAll(selector)).flatMap(node=>{const range=document.createRange();range.selectNodeContents(node);return Array.from(range.getClientRects()).map(rect=>({selector,left:rect.left,right:rect.right,width:rect.width}));}));return{viewport:innerWidth,documentWidth:document.documentElement.scrollWidth,boxes,textLines};});fs.writeFileSync('/tmp/degreesteps-owner-mobile-geometry.json',JSON.stringify(geometry,null,2));assert(geometry.documentWidth<=geometry.viewport,'The document must not overflow horizontally');for(const box of geometry.boxes){assert(box.left>=-1&&box.right<=geometry.viewport+1,'Owner card extends beyond the viewport: '+JSON.stringify(box));assert(box.scrollWidth<=box.clientWidth+1,'Owner content is clipped inside a card: '+JSON.stringify(box));}for(const line of geometry.textLines)assert(line.left>=-1&&line.right<=geometry.viewport+1,'A visible text line is clipped: '+JSON.stringify(line));await page.locator('#owner-menu').click();await page.waitForTimeout(220);assert(await page.locator('#owner-sidebar').isVisible());assert(await page.locator('#owner-mobile-backdrop').isVisible());await page.screenshot({path:'/tmp/degreesteps-owner-384-menu-open.png',fullPage:true});await page.keyboard.press('Escape');assert.equal(await page.locator('#owner-menu').getAttribute('aria-expanded'),'false');assert(!await page.locator('#owner-mobile-backdrop').isVisible());await page.locator('#owner-menu').click();await page.locator('#owner-mobile-backdrop').click({position:{x:300,y:350}});assert.equal(await page.locator('#owner-menu').getAttribute('aria-expanded'),'false');await page.locator('#owner-menu').click();await page.locator('[data-section="students"]').click();await page.getByText('Student accounts',{exact:true}).waitFor();assert.match(await page.locator('#owner-view').innerText(),/Total accounts are not available/);});
  await test('task create and edit use real revision-bound writes only after an explicit save',async()=>{const{page,state}=await fixture();await nav(page,'home','tasks');await page.locator('[data-action="new-record"]').click();await page.locator('#owner-record-form [name="title"]').fill('Review the next degree');await page.locator('#owner-record-form [name="description"]').fill('Check the current university source.');assert.equal(state.writes.length,0);await page.locator('#owner-record-form button[type="submit"]').click();await page.locator('[data-edit-resource="task-1"]').waitFor();assert.equal(state.writes[0].path,'/api/owner/tasks');await page.locator('[data-edit-resource="task-1"]').click();await page.locator('#owner-record-form [name="status"]').selectOption('doing');await page.locator('#owner-record-form button[type="submit"]').click();await page.waitForFunction(()=>!document.getElementById('owner-dialog').open);assert.equal(state.writes.at(-1).method,'PATCH');assert.equal(state.writes.at(-1).body.revision,1);assert.equal(state.writes.at(-1).body.status,'doing');});
  await test('unsaved form navigation offers an accessible keep-editing choice',async()=>{const{page}=await fixture();await nav(page,'home','tasks');await page.locator('[data-action="new-record"]').click();await page.locator('#owner-record-form [name="title"]').fill('Unsaved task');await page.locator('#owner-dialog-close').click();await page.locator('#owner-discard[open]').waitFor();await page.locator('#owner-discard-stay').click();assert.equal(await page.locator('#owner-record-form [name="title"]').inputValue(),'Unsaved task');await page.locator('#owner-dialog-close').click();await page.locator('#owner-discard-leave').click();assert(!await page.locator('#owner-dialog').isVisible());});
+ await test('Course help shows live and test payments separately, with no invented counts for disabled or missing checkout data',async()=>{
+  const {page,state}=await fixture();
+  const panel=page.getByRole('region',{name:'Free trial to first payment · All time'});
+  for(const mode of ['test','live','disabled','missing']){
+   const disabled=mode==='disabled';
+   state.billing={paymentsEnabled:!disabled,pilotEnabled:true,day:'2026-11-28',
+    trialToPayment:mode==='missing'?undefined:{period:'all-time',mode,trialAccounts:12,firstPaymentAccounts:disabled?null:3,refundedFirstPaymentAccounts:disabled?null:1}};
+   await nav(page,'operations','learning');
+   await panel.waitFor({timeout:3000});
+   const text=await panel.innerText();
+   if(mode==='missing')assert.match(text,/Trial and payment data are unavailable/);
+   else if(disabled)assert.match(text,/12 accounts used free Course help. Checkout is disabled/);
+   else{
+    assert.match(text,mode==='live'?/Live payments/i:/Test payments only/i);
+    assert.match(text,/refunded or disputed/);assert.match(text,/subscriptions/);
+   }
+   assert.deepEqual(await panel.locator('dd').allTextContents(),disabled||mode==='missing'?[]:['12','3','1']);
+   assert.doesNotMatch(text,/%/);
+   assert.match(await page.locator('#owner-view').innerText(),/across live and test modes/);
+   if(mode==='live'){
+    await page.setViewportSize({width:390,height:940});
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Course help overflows on mobile');
+    await page.setViewportSize({width:1440,height:1000});
+   }
+   await nav(page,'home','today');
+  }
+  assert.deepEqual(state.reads.filter(url=>url.includes('/api/learning/')),Array(4).fill(ORIGIN+'/api/learning/billing/owner-summary'));
+  assert.deepEqual(state.writes,[]);
+ });
  await test('email signups distinguish consent, missing account data and stale conversions on desktop and phone',async()=>{
   for(const width of [1440,390]){
    const {page,state}=await fixture({viewport:{width,height:940}});

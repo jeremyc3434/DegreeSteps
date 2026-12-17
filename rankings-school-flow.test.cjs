@@ -96,3 +96,12 @@ test('every curated ranking school ID opens its own exact profile with sourced f
  }
  assert.equal(prices,data.summary.tuitionKnown);assert.equal(reportedCampuses,data.summary.reportedCampus);assert.equal(resolvedBadges,data.schools.reduce((sum,item)=>sum+item.military.badges.filter(badge=>['documented','reported'].includes(badge.status)).length,0));
 });
+test('rankings shortlist preserves the school, level and format only with a matching reviewed degree',()=>{
+ const rankings=require('./dist/rankings-engine.js'),ui=require('./dist/rankings.js'),data=require('./dist/data/college-rankings.json');
+ const scope={level:'bachelor',modality:'campus'};
+ const choices=['liberty','umpi'].map(id=>rankings.profile(data,id,scope));
+ const html=ui.comparisonTable(choices,'general');
+ assert(html.includes('/start.html?school=Liberty%20University&amp;confirm=0&amp;level=bachelor&amp;format=campus'));
+ assert.equal(html.split('Find matching degrees').length-1,1);
+ assert(html.includes(ui.schoolURL(choices[1])+'">Explore degree plans'));
+});

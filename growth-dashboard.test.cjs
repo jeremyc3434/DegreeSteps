@@ -158,3 +158,18 @@ test('private or identified payloads cannot render, and losing access clears the
  assert.equal(nodes['growth-gate-title'].textContent,'Owner access is required.');
  assert.equal(requests.length,2);
 });
+
+test('ordered steps show only matched event shares with valid denominators, and raw returns',async()=>{
+ const data=recent();
+ for(const [event,count] of Object.entries({entry_day:12,fast_plan:3,entry_to_search:10,search_day:8,search_to_plan:9,saved_day:0,save_to_course:1,return_7d:3,return_30d:1,trial_next_a:10,trial_action_a:4,trial_next_b:12,trial_action_b:3})){
+  data.events.push({event,count});
+ }
+ const html=(await fixture(data))['growth-conversions'].innerHTML;
+ assert.match(html,/within 2 minutes<\/dt><dd>3 of 12 \(25%\)/);
+ assert.match(html,/Degree results → plan opened<\/dt><dd>9 of 8<\/dd>/);
+ assert.match(html,/Day 7<\/dt><dd>3<\/dd>/);
+ assert.match(html,/Day 30<\/dt><dd>1<\/dd>/);
+ assert.match(html,/Review my next step<\/dt><dd>4 of 10 \(40%\)/);
+ assert.match(html,/What should I do next\?<\/dt><dd>3 of 12 \(25%\)/);
+ assert.doesNotMatch(html,/NaN|Infinity|112.5%|winner|1 of 0 \(/);
+});

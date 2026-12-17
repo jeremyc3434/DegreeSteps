@@ -121,8 +121,8 @@ async function test(name,run){const start=Date.now();try{await run();results.pus
    const before=await stored(page);await page.locator('#sheet-titlebar [data-action="save-plan"]').first().click();const dialog=page.locator('#degree-plan-save-dialog');await dialog.locator('#plan-save-form').waitFor();assert.equal(memory.plans.size,0);
    await dialog.locator('[name="consent"]').check();await dialog.locator('#plan-save-form [type="submit"]').click();await dialog.locator('.plan-save-success').waitFor();assert.equal(memory.plans.size,1);
    const saved=clone(memory.plans.get('priority-account-plan').state);assert.equal(saved.selectedPathwayId,tesuId);assert.deepEqual(saved.learning,originalRecords);assert.deepEqual(Starter.exportSnapshot(entry(saved)).choices,Starter.exportSnapshot(entry(before)).choices);
-   await dialog.getByRole('button',{name:'Continue with my plan',exact:true}).click();await go(page,'account.html');
-   await page.locator('.account-saved > summary').click();
+   await dialog.getByRole('link',{name:'My saved plans',exact:true}).click();
+   await page.waitForURL('**/account.html#saved-plans');await page.locator('.account-saved[open]').waitFor();
    await page.locator('.account-saved [data-open-plan="priority-account-plan"]').click();const confirmation=page.locator('[data-confirm-open="priority-account-plan"]');if(await confirmation.isVisible().catch(()=>false))await confirmation.click();
    await page.waitForURL(/\/(?:plan|portal)\.html/);if(new URL(page.url()).pathname==='/portal.html')await page.waitForURL('**/plan.html');await page.locator('.starter-plan-title').waitFor();
    const reopened=await stored(page);assert.equal(reopened.selectedPathwayId,tesuId);assert.deepEqual(reopened.learning,saved.learning);assert.deepEqual(Starter.exportSnapshot(entry(reopened)).choices,Starter.exportSnapshot(entry(saved)).choices);await fits(page,'Restored account starter');

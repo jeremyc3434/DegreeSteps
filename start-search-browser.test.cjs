@@ -27,6 +27,37 @@ async function check(browser,width){
     assert(first.y<500,'first result visible without scrolling');
     await fits();await capture('entry');
 
+    // A shortlist survives changing searches and Back. Comparison is a preview only.
+    const compare=page.locator('[data-compare-plan]'),tray=page.locator('#start-compare');
+    assert(await tray.isHidden());
+    await search.fill('WGU');
+    const one=await compare.first().getAttribute('data-compare-plan');
+    await compare.first().click();
+    assert.equal(await compare.first().getAttribute('aria-pressed'),'true');
+    assert(await tray.isVisible());assert(await page.locator('#start-compare-link').isHidden());
+    await search.fill('Liberty');
+    const two=await compare.first().getAttribute('data-compare-plan');
+    await compare.first().click();
+    assert(await compare.nth(1).isDisabled());
+    const link=page.locator('#start-compare-link'),target=new URL(await link.getAttribute('href'),origin);
+    assert.equal(target.pathname,'/compare-plans.html');
+    assert.deepEqual([...target.searchParams],[['from','courses'],['degree',one],['degree',two]]);
+    await fits();await capture('comparison');
+    if(width===390||width===1440){
+      await link.click();
+      const choices=page.locator('#comparison-results article[data-scenario]');
+      await choices.nth(1).waitFor({timeout:30000});
+      assert.deepEqual((await choices.evaluateAll(nodes=>nodes.map(n=>n.dataset.scenario))).sort(),['route:'+one,'route:'+two].sort());
+      assert(await page.locator('#comparison-use').isHidden());
+      assert.equal(await page.evaluate(()=>localStorage.getItem('degreepath-guide-v3')),null);
+      await page.goBack();await tray.waitFor();
+      assert.equal(await search.inputValue(),'Liberty');
+    }
+    await tray.locator('[data-compare-remove]').first().click();
+    assert(await link.isHidden());assert(await compare.nth(1).isEnabled());
+    await tray.locator('[data-compare-remove]').first().click();
+    assert(await tray.isHidden());await fits();
+
     // WGU currently has online options only. A conflicting format is recoverable
     // without discarding the school, sort preference or course collection.
     await page.goto(origin+'/start.html?q=WGU&format=campus&confirm=0&sort=cost');
@@ -48,6 +79,7 @@ async function check(browser,width){
     await fits();
     await cards.locator('[data-build-plan]').first().click();
     await page.locator('#start-step-credits').waitFor();
+    assert.equal(await page.locator('input[name=prior]:checked').count(),0,'new visitors have not declared zero credits');
     assert.equal(await page.evaluate(()=>localStorage.getItem('degreepath-guide-v3')),null);
     assert.deepEqual(errors,[]);
     console.log('PASS',width,'degree picker, conflicts, school search and credit step');

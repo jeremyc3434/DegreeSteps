@@ -45,6 +45,8 @@
 .test-wrap { padding:32px; }
 .test-wrap>label { margin-top:18px; }
 .test-wrap>p { color:#4e5e74; }
+.test-preview summary { min-height:44px; padding:10px 0; cursor:pointer; color:#B84F00; font-weight:600; }
+.test-preview textarea { overflow-wrap:anywhere; background:#f5f7fb; }
 .test-status { min-height:24px; color:#192840 !important; }
 .test-clear { border-top:1px solid #d7e0ee; padding-top:18px; margin-top:18px; }
 .test-clear>button { font:inherit; background:none; border:0; color:#4e5e74; padding:8px 0; min-height:44px; text-decoration:underline; text-underline-offset:3px; cursor:pointer; }

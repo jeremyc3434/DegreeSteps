@@ -86,7 +86,7 @@ const stored=page=>page.evaluate(key=>localStorage.getItem(key),KEY);
         await page.locator('#start-step-credits:not([hidden])').waitFor({timeout:30000});
         assert.match(await page.locator('#start-picked').innerText(),/Psychology/);
         await page.locator('input[name="prior"][value="'+answer+'"]').check();
-        await page.getByRole('button',{name:'See my plan'}).click();
+        await page.getByRole('button',{name:{none:'See my plan',some:'Enter my courses',upload:'Upload my courses'}[answer],exact:true}).click();
         await check(page);
         const state=JSON.parse(await stored(page));
         assert.equal(state.selectedPathwayId,PLAN,'the plan is saved through the existing portal path');

@@ -33,6 +33,82 @@
     if(path==='/')return'home';if(/^\/transfer\//.test(path))return'transfer';if(/^\/(?:guides|blog)\//.test(path))return'article';if(/^\/credit-sources\//.test(path))return'provider';if(/^\/schools\//.test(path))return'school';if(/^\/degree-plans\//.test(path))return'degree-plan';
     return /\.html$/.test(path)?'workspace':'article';
   }
+  // Ordered milestones are paired here, never by sending a device or student ID.
+  // Keep one UTC day of flags and the first observed save day for exact-day returns.
+  const DAILY='degreesteps-steps-v1', TIMER='degreesteps-entry-time-v1';
+  const STEPS=['entry_day','entry_to_search','search_day','search_to_plan','plan_day','plan_to_signup','signup_day','signup_to_save','saved_day','save_next_clicked','save_to_course','save_to_action','return_7d','return_30d','fast_plan','trial_next_a','trial_next_b','trial_action_a','trial_action_b'];
+  function clearSteps(){
+    try{if(root.localStorage.getItem(DAILY)!=null)root.localStorage.removeItem(DAILY);}catch{}
+    try{if(root.sessionStorage.getItem(TIMER)!=null)root.sessionStorage.removeItem(TIMER);}catch{}
+  }
+  function milestone(kind){
+    if(internal() || !root.fetch || !enabled() || context()==='homeschool')return;
+    try{
+      const storage=root.localStorage;
+      const now=Date.now(),day=Math.floor(now/86400000);
+      const raw=storage.getItem(DAILY);
+      const prior=raw && raw.length<=1024 ? JSON.parse(raw) : null;
+      if(prior && (!Number.isInteger(prior.day)||!Array.isArray(prior.flags)))return;
+      const done=new Set(prior?.day===day?prior.flags.filter(key=>STEPS.includes(key)):[]);
+      const today=[];
+      const once=key=>{if(!done.has(key)){today.push(key);done.add(key);}};
+      let saved=Number.isInteger(prior?.saved)&&prior.saved<=day&&prior.saved>=day-30?prior.saved:null;
+      if(kind==='visit'){
+        if(root.document?.visibilityState==='hidden')return;
+        if(saved!==null && day-saved===7)once('return_7d');
+        if(saved!==null && day-saved===30)once('return_30d');
+        if(context()!=='workspace' && context()!=='homeschool' && !/^\/(privacy|terms)\//.test(root.location.pathname) && !done.has('entry_day')){
+          once('entry_day');
+          // Keep the visit clock in the first tab. Only a yes/no fact leaves the browser.
+          try{root.sessionStorage.setItem(TIMER,String(now));}catch{}
+        }
+      }else if(kind==='search'){
+        if(done.has('entry_day'))once('entry_to_search');
+        once('search_day');
+      }else if(kind==='worksheet'){
+        if(done.has('search_day'))once('search_to_plan');
+        if(done.has('entry_day')&&!done.has('plan_day')){
+          try{
+            const started=Number(root.sessionStorage.getItem(TIMER));
+            if(Math.floor(started/86400000)===day && now>=started && now-started<=120000)once('fast_plan');
+            root.sessionStorage.removeItem(TIMER);
+          }catch{}
+        }
+        once('plan_day');
+      }else if(kind==='signup'){
+        if(done.has('plan_day'))once('plan_to_signup');
+        once('signup_day');
+      }else if(kind==='save'){
+        if(done.has('signup_day'))once('signup_to_save');
+        once('saved_day');
+        if(saved===null)saved=day;
+      }else if(kind==='variant'&&done.has('saved_day')){
+        if(done.has('trial_next_a'))return 'a';
+        if(done.has('trial_next_b'))return 'b';
+        once(Math.random()<0.5?'trial_next_a':'trial_next_b');
+      }else if((kind==='next'||kind==='plan-next')&&done.has('saved_day')){
+        once('save_next_clicked');
+        if(kind==='plan-next'){
+          if(done.has('trial_next_a'))once('trial_action_a');
+          if(done.has('trial_next_b'))once('trial_action_b');
+        }
+      }else if((kind==='course'||kind==='action')&&done.has('saved_day')){
+        if(kind==='course')once('save_to_course');
+        once('save_to_action');
+      }
+      if(!today.length){
+        if(kind==='visit'&&prior && prior.day!==day && saved===null)storage.removeItem(DAILY);
+        return;
+      }
+      storage.setItem(DAILY,JSON.stringify({day,flags:[...done],saved}));
+      for(const event of today)send({event,context:'workspace'});
+      if(kind==='variant')return done.has('trial_next_b')?'b':'a';
+    }catch{/* A storage error never interferes with planning or starts an experiment. */}
+  }
+  function observeVisit(){
+    if(!enabled()){clearSteps();return;}
+    milestone('visit');
+  }
   // track(event, context, planId) or track(event, context, {planId, provider, action}).
   function track(event,source=context(),dimensions){
     const dims=typeof dimensions==='string'?{planId:dimensions}:dimensions&&typeof dimensions==='object'?dimensions:{};
@@ -45,9 +121,23 @@
     if(source==='homeschool'&&(!HOMESCHOOL_EVENTS.includes(event)||planId!==undefined||provider!==undefined||action!==undefined))return false;
     if(event==='provider_click'?!PROVIDERS.includes(provider):provider!==undefined)return false;
     if(event==='school_email'?!ACTIONS.includes(action):event==='school_inquiry'?!INQUIRY_ACTIONS.includes(action):action!==undefined)return false;
-    const key=event+'|'+source+'|'+(planId||'')+'|'+(provider||action||'');if(sent.has(key)||sent.size>=64)return false;sent.add(key);
+    const key=event+'|'+source+'|'+(planId||'')+'|'+(provider||action||'');
+    const first=!sent.has(key)&&sent.size<64;
+    if(first)sent.add(key);
     const payload={event,context:source,...(planId?{planId}:{}),...(provider?{provider}:{}),...(action?{action}:{})};
-    if(!planId){send(payload);return true;}
+    if(!planId){
+      if(first)send(payload);
+      // A second course save in this document can be the first after an account save.
+      if(source!=='homeschool'){
+        if(event==='account_plan_saved')milestone('save');
+        if(event==='worksheet_ready')milestone('worksheet');
+        if(event==='course_saved')milestone('course');
+        if(event==='first_task_completed')milestone('action');
+        if(event==='finder_used'||event==='assessment_results')milestone('search');
+      }
+      return first;
+    }
+    if(!first)return false;
     // An id outside the public index is never sent; without the index the event is counted without a plan.
     planIds().then(ids=>{if(internal()||!enabled())return;if(!ids){delete payload.planId;send(payload);}else if(ids.has(planId))send(payload);},()=>{});
     return true;
@@ -59,6 +149,7 @@
   function setEnabled(value){
     if(typeof value!=='boolean')return enabled();memoryChoice=value;
     try{root.localStorage?.setItem(CHOICE,value?'on':'off');}catch{/* The current page still respects the choice when browser storage is unavailable. */}
+    if(!enabled())clearSteps();
     controls();return enabled();
   }
   function preview(){
@@ -76,11 +167,17 @@
     controls();
     root.document?.querySelectorAll?.('[data-growth-toggle]').forEach(input=>input.addEventListener('change',()=>setEnabled(input.checked)));
     if(internal())return;
+    observeVisit();
+    root.addEventListener?.('pageshow',observeVisit);
+    root.addEventListener?.('storage',ev=>{if(ev.key===CHOICE||ev.key===null){memoryChoice=null;observeVisit();controls();}});
     if(context()!=='workspace')track('landing_view');if(context()==='transfer')track('transfer_page_view','transfer');preview();
-    root.document?.addEventListener?.('visibilitychange',preview);
+    root.document?.addEventListener?.('visibilitychange',()=>{observeVisit();preview();});
     // Outbound provider links carry data-outbound-provider (see outbound.js). Only the fixed provider name is sent.
     root.document?.addEventListener?.('click',event=>{
-      const link=event?.target?.closest?.('a[data-outbound-provider]');if(!link)return;
+      const link=event?.target?.closest?.('a[data-outbound-provider]');
+      const next=event?.target?.closest?.('#degree-plan-save-dialog[open] [data-plan-save-next]')?.dataset?.planSaveNext;
+      if(next)milestone(next==='plan'?'plan-next':'next');
+      if(!link)return;
       const provider=link.getAttribute('data-outbound-provider');track('provider_click',context(),{provider:PROVIDERS.includes(provider)?provider:'other'});
     },true);
   }
@@ -90,5 +187,5 @@
     track(detail.event,detail.context===undefined?context():detail.context,dims);
   });
   if(root.document){if(root.document.readyState==='loading')root.document.addEventListener('DOMContentLoaded',init,{once:true});else init();}
-  return Object.freeze({track,context,isEnabled:enabled,setEnabled,choiceKey:CHOICE,events:EVENTS,providers:PROVIDERS});
+  return Object.freeze({track,context,milestone,nextStepVariant:()=>milestone('variant')||'a',isEnabled:enabled,setEnabled,choiceKey:CHOICE,events:EVENTS,providers:PROVIDERS});
 }));

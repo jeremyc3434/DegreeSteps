@@ -46,13 +46,13 @@
         const plan = plans.find(item => item.id === data.portalPlanId);
         panel.append(node('p',(data.enabled ? 'Tips are on' : 'Tips are paused') + (plan ? ' for ' + name(plan) : '') + '. Up to four emails over 21 days.'));
       } else if (data.enabled && data.consentText && data.consentVersion && plans.length) {
-        panel.append(node('p','Get help matching credits, checking transfer rules and choosing your next step.'));
+        panel.append(node('p','Get a next step based on whether you’ve chosen a degree and marked any courses Finished.'));
         for (const plan of plans) select.add(new Option(name(plan),plan.id,false,plan.id === selectedId));
         if (plans.length > 1) {
-          const label = node('label','Which saved plan?');
+          const label = node('label','Which saved plan or course list?');
           label.htmlFor = select.id = 'tips-plan';
           form.append(label,select);
-        }
+        } else panel.append(node('p','Tips for ' + name(plans[0])));
         const label = node('label','','tips-consent');
         consent.type = 'checkbox';
         consent.required = true;
@@ -80,7 +80,7 @@
           if (saved.active !== change.subscribe) throw new Error('invalid');
           show(saved,saved.active ? 'You’re signed up. Look for your first tip in about two days.' : 'Planning tips are off.');
         } catch (error) {
-          retry(error.message === '409' ? 'Check your current settings and choose an unfinished plan.' : 'We couldn’t confirm your choice. Check your settings before trying again.');
+          retry(error.message === '409' ? 'Check your settings and choose a saved course list or an unfinished plan.' : 'We couldn’t confirm your choice. Check your settings before trying again.');
         }
         status.focus({preventScroll:true});
       });

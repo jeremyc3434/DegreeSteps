@@ -46,3 +46,7 @@
  .growth-page .growth-main .growth-card{padding:14px}
  .growth-page .growth-scroll :is(th,td){padding:10px}
 }
+.growth-steps dl{margin:12px 0}
+.growth-steps dl>div{display:flex;align-items:baseline;justify-content:space-between;gap:4px 14px;flex-wrap:wrap;border-bottom:1px solid var(--ds-border,#dce4ee);padding:10px 0}
+.growth-steps dd{margin:0;font-weight:650;font-variant-numeric:tabular-nums}
+.growth-steps p{max-width:75ch}

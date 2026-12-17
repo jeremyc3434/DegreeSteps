@@ -94,6 +94,55 @@ test('one account enrollment, exact consent, no immediate email, scoped settings
   assert.equal(sent.length,0);
 });
 
+const collection={version:3,profile:{},learning:[{id:'hidden-course',title:'Hidden Course',provider:'Hidden Provider',status:'in-progress'}]};
+for(const list of [true,false])for(const earned of [false,true]){
+  test(`tips for a ${list?'course list':'degree'} with ${earned?'finished work':'no finished work'} use relevant, private links`,async t=>{
+    const saved={...(list?collection:state),learning:[{...collection.learning[0],status:earned?'earned':'in-progress'}]};
+    const {env,sent,call,rows}=fixture(t,{WELCOME_PLAN_LOOKUP:async id=>({id,state:saved})});
+    assert.equal((await (await call()).json()).active,false);
+    assert.equal(rows().length,0);
+    assert.equal((await call(signup)).status,200);
+    assert.equal(rows()[0].has_courses,Number(earned));
+    assert.doesNotMatch(JSON.stringify(rows()),/hidden/i);
+    const courses='/courses.html?tab=mine',finder='/start.html?sort=fit&fit=1';
+    const targets=list
+      ? (earned?[finder,courses,courses,finder]:[courses,'/start.html',courses,'/start.html'])
+      : ['/plan.html','/plan.html?task=cost-time','/plan.html?task=ask-school','/plan.html?task=next'];
+    for(const [i,day] of [2,5,10,21].entries()){
+      assert.equal((await runWelcome(env,T+day*DAY)).sent,1);
+      const {message}=sent[i];
+      const href=origin+targets[i];
+      assert.ok(message.text.includes(href+'\n'));
+      assert.ok(message.html.includes('href="'+href.replaceAll('&','&amp;')+'"'));
+      assert.ok(message.text.includes(origin+'/account.html#saved-plans'));
+      assert.equal(message.text.includes('This is your last tip.'),i===3);
+      assert.doesNotMatch(JSON.stringify(message),/hidden|private-plan|sb-1111|synthetic-test-only/i);
+    }
+    assert.match(sent[2].message.text,earned?/completed course/:/provider/i);
+    assert.equal(rows()[0].reason,'completed');
+  });
+}
+
+test('course-list tips stop when the list empties or a degree is selected, including after a student finishes a course',async t=>{
+  const {env,sent,call,rows}=fixture(t,{WELCOME_PLAN_LOOKUP:async id=>({id,state:collection})});
+  const save=(saved,day)=>syncWelcomePlan(env,user,planId,Response.json({item:{id:planId,state:saved}}),T+day*DAY);
+  for(const invalid of [{learning:[]},{learning:[null,{status:'earned'}]},{sheet:{isExample:true}},{selectedPathwayId:'custom-target'}]){
+    assert.equal((await call(signup,T,{WELCOME_PLAN_LOOKUP:async id=>({id,state:{...collection,...invalid}})})).status,409);
+  }
+  await save(collection,0);
+  assert.equal(rows().length,0);
+  await call(signup);await save({...collection,learning:[]},1);
+  assert.equal(rows()[0].reason,'plan');
+  await call(signup,T+DAY);
+  const learning=[{...collection.learning[0],status:'earned'}];
+  await save({...collection,learning},2);
+  assert.equal((await runWelcome(env,T+3*DAY)).sent,1);
+  assert.match(sent[0].message.text,/Find matching degrees/);
+  await save({...state,learning},4);
+  assert.ok(rows().every(row=>row.reason==='plan'&&row.email===null&&row.plan_hash===null));
+  assert.equal((await runWelcome(env,T+6*DAY)).sent,0);
+});
+
 test('only days 2, 5, 10 and 21 send and saved-course changes personalize the next tip without exposing the course',async t=>{
   const {env,call,rows,sent}=fixture(t);await call(signup);
   for(const [i,day] of [2,5,10,21].entries()){

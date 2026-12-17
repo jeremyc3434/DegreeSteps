@@ -65,6 +65,35 @@
   return '<div class="growth-scroll" tabindex="0" role="region" aria-label="'+caption+'"><table><thead><tr><th scope="col">'+heading+'</th>'+
    columns.map(([,label])=>'<th scope="col">'+label+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table></div>';
  }
+ function activationReport(totals){
+  if(!totals.has('entry_day'))return '';
+  const pair=(label,start,end)=>{
+   if(!totals.has(start)||!totals.has(end))return '';
+   const first=totals.get(start),second=totals.get(end);
+   const share=first>0&&second<=first?' ('+(100*second/first).toLocaleString('en-US',{maximumFractionDigits:1})+'%)':'';
+   return '<div><dt>'+esc(label)+'</dt><dd>'+format(second)+' of '+format(first)+share+'</dd></div>';
+  };
+  return '<section class="growth-card growth-steps"><h2>Which steps lead to the next?</h2>'+
+   '<p>Each row starts fresh. We count the second step only if this browser recorded the first earlier that UTC day. Each browser can count once a day per row.</p><dl>'+
+   pair('Public visit → plan opened within 2 minutes','entry_day','fast_plan')+
+   pair('Public visit → degree results','entry_day','entry_to_search')+
+   pair('Degree results → plan opened','search_day','search_to_plan')+
+   pair('Plan opened → email signup return','plan_day','plan_to_signup')+
+   pair('Email signup return → account save','signup_day','signup_to_save')+
+   pair('Account save → next button clicked','saved_day','save_next_clicked')+
+   pair('Account save → course action','saved_day','save_to_course')+
+   pair('Account save → any planning action','saved_day','save_to_action')+
+   '</dl><details class="growth-breakdown"><summary>Return visits and button test</summary>'+
+   '<p>Visits exactly 7 and 30 days after the first observed save in a 30-day window. Counts use the return date, so comparing them with today’s saves would be misleading.</p>'+
+   '<dl><div><dt>Day 7</dt><dd>'+format(totals.get('return_7d'))+'</dd></div><div><dt>Day 30</dt><dd>'+format(totals.get('return_30d'))+'</dd></div></dl>'+
+   '<h3>Which button gets clicked after saving?</h3><dl>'+
+   pair('A · Review my next step','trial_next_a','trial_action_a')+
+   pair('B · What should I do next?','trial_next_b','trial_action_b')+
+   '</dl><p>Clicks out of views for the plan review button only. Wording is randomized daily per browser. A click alone does not tell us whether the next step helped. <a href="/student-test.html" target="_blank" rel="noopener">Open the student test</a></p></details>'+
+   '<details class="growth-breakdown"><summary>What counts as a step?</summary>'+
+   '<p>Results include filtered degree searches and matched savings estimates. Plans include returning to a valid worksheet. The two-minute check uses the first public page in the same tab. Email signup returns count a signed-in response or return through the confirmation screen. Existing accounts may also return this way. Google sign-ins are excluded. Some saves have no next button.</p>'+
+   '<p>Course actions include choosing, saving or starting a course. Planning also includes setting a pace or completing a first task. Shared browsers, different devices, privacy settings, blocked events and midnight can affect these counts. Shares are hidden if the starting count is missing or smaller.</p></details></section>';
+ }
  function conversionReport(data){
   const totals=new Map(data.events.map(item=>[item.event,count(item.count)]));
   const available=items=>items.filter(([key])=>totals.has(key));
@@ -82,7 +111,7 @@
    group('Account saves',saves,'Students already signed in can save directly. Errors include problems opening the save screen.'),
    group('Plans and email links',planning,'Plan start actions show intent. A worksheet can also open on a return visit. Link requests can include copyable links. <a href="/owner.html#marketing/email" target="_top">View email signups</a>')
   ].join('');
-  return recommendation(totals,sources,days)+
+  return recommendation(totals,sources,days)+activationReport(totals)+
    '<p class="growth-method">'+(missing?'This report lacks some newer counters. Only available actions are shown.':'Newer counts cover only the time since tracking began. A zero can mean an older page did not report the action.')+
    ' One person can trigger several counts.</p>'+
    '<div class="growth-paths">'+panels+'</div>'+

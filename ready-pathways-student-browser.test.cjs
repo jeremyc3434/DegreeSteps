@@ -232,7 +232,8 @@ async function test(name, fn) {
       await page.locator('.plan-save-success').waitFor();assert.equal(memory.plans.size,1);
       const saved=clone(memory.plans.get('qa-saved-plan').state);
       assert.equal(saved.journey.reviewedSignature,reviewReceipt);assert.equal(saved.journey.schoolContactedSignature,reviewReceipt);
-      await page.getByRole('button',{name:'Continue with my plan',exact:true}).click();
+      assert.equal(await page.locator('#degree-plan-save-dialog [data-plan-save-next]').count(),1);
+      await page.locator('#degree-plan-save-dialog').getByRole('button',{name:'Close',exact:true}).click();
       await page.close();
       const returned=await context.newPage();active=returned;returned.setDefaultTimeout(30000);returned.on('pageerror',e=>pageErrors.push({url:returned.url(),message:e.message}));
       await returned.goto(BASE+'account.html',{waitUntil:'domcontentloaded'});

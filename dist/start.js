@@ -13,6 +13,8 @@ const schoolAliases=[[/western governors/i,'wgu'],[/southern new hampshire/i,'sn
 const aliasesFor=school=>schoolAliases.filter(([pattern])=>pattern.test(String(school||''))).map(([,short])=>short).join(' ');
 const idOK=v=>typeof v==='string'&&/^[A-Za-z0-9][A-Za-z0-9_-]{0,159}$/.test(v);
 let catalog,rows=[],openIds=new Set(),index={plans:{},subjects:{}},limit=12;
+const shortlist=new Map();
+let reviewedIds=new Set(),searchRecorded=false;
 let personalController=null,personalAvailable=false,personalEnabled=false,personalPending=false,personalComplete=false,personalScopeKey='',personalRevision=0,personalError='',personalChecked=0,personalTotal=0,personalResults=new Map();
 const filterDefaults={q:'',subject:'',level:'',format:'',pace:'',billing:'',cbe:false,share:'',budget:'',sort:'outside',confirm:true};
 const filters={...filterDefaults};
@@ -194,6 +196,49 @@ const phoneMQ=typeof matchMedia==='function'?matchMedia('(max-width:640px)'):nul
 const foldedOnce=new WeakSet();
 function foldPhoneNotes(){if(!phoneMQ)return;for(const d of document.querySelectorAll('details[data-fold-phone]')){if(foldedOnce.has(d))continue;foldedOnce.add(d);d.open=!phoneMQ.matches;}}
 if(phoneMQ?.addEventListener)phoneMQ.addEventListener('change',foldPhoneNotes);
+// Use the existing comparison engine. Only public, reviewed degree IDs travel to it.
+// Keep choices in this history entry so Back restores them without saving a plan.
+function comparable(p){
+  return p&&idOK(p.id)&&reviewedIds.has(p.id)&&canBuild(p)&&!needsConfirmation(p)&&(!licensedIntent||careerPlan(p));
+}
+function compareToggle(p){
+  if(!comparable(p))return '';
+  const selected=shortlist.has(p.id);
+  return '<button class="start-compare-toggle" type="button" aria-controls="start-compare" data-compare-plan="'+esc(p.id)+'" aria-pressed="'+selected+'" aria-label="Compare '+esc(p.title)+' at '+esc(p.school)+'"'+(!selected&&shortlist.size===2?' disabled':'')+'>Compare</button>';
+}
+function renderShortlist(){
+  const tray=$('start-compare'),link=$('start-compare-link'),ready=shortlist.size===2;
+  tray.hidden=!shortlist.size;
+  $('start-choices').innerHTML=[...shortlist.values()].map(p=>{
+    const name=esc(p.title)+' at '+esc(p.school);
+    return '<button type="button" data-compare-remove="'+esc(p.id)+'" aria-label="Remove '+name+' from comparison" title="'+name+'"><span><strong>'+esc(p.title)+'</strong><small>'+esc(p.school)+'</small></span><span aria-hidden="true">×</span></button>';
+  }).join('');
+  $('start-compare-hint').hidden=ready;
+  $('start-compare-courses').hidden=!ready||!courseCount();
+  const target=new URLSearchParams({from:'courses'});
+  if(ready)for(const id of shortlist.keys())target.append('degree',id);
+  link.hidden=!ready;
+  link.href=$('start-help-compare').href='compare-plans.html?'+target;
+  $('start-compare-status').textContent=ready?'Two degrees selected. Compare both or remove one to change your selection.':shortlist.size?'One degree selected. Choose one more to compare.':'Comparison cleared.';
+}
+function toggleComparison(control,keyboard){
+  const remove=control.dataset.compareRemove,id=remove||control.dataset.comparePlan;
+  if(shortlist.has(id))shortlist.delete(id);
+  else{
+    const p=rows.find(row=>row.id===id);
+    if(remove||shortlist.size===2||!comparable(p))return;
+    shortlist.set(id,p);
+  }
+  // Do not replace the result cards. Preserve keyboard focus and open details.
+  for(const toggle of $('start-results').querySelectorAll('[data-compare-plan]')){
+    const selected=shortlist.has(toggle.dataset.comparePlan);
+    toggle.setAttribute('aria-pressed',String(selected));
+    toggle.disabled=!selected&&shortlist.size===2;
+  }
+  renderShortlist();syncUrl();
+  if(keyboard&&shortlist.size===2)$('start-compare-link').focus({preventScroll:true});
+  else if(remove)($('start-choices').querySelector('[data-compare-remove]')||document.querySelector('[data-compare-plan="'+id+'"]')||$('start-count')).focus({preventScroll:true});
+}
 function card(p){
   const s=info(p).start,cost=costText(p),fmt=(p.modalities||[]).map(m=>formats[m]||m).join(' · ');
   const f=fit(p),badges=[...new Set([f.competencyBased===true?'Competency-based (CBE)':'',f.selfPaced===true?'Self-paced':f.selfPaced===false?'Term-based':'',f.billing?f.billingLabel||billingLabels[f.billing]:'',...(f.requirements||[]).map(item=>item.label),...(P.requirementBadges?.(f)||[])].filter(Boolean))];
@@ -209,7 +254,7 @@ function card(p){
     +(info(p).page?'<a class="start-text-link" href="'+esc(info(p).page)+'">See every course</a>':'')+'</div>'
     :'<details class="start-request-note" id="start-request-'+esc(p.id)+'" open data-fold-phone><summary><strong>Not ready to build yet.</strong></summary><p>'+esc(info(p).questions?.[0]||'Some of the school’s published rules for this plan are still being confirmed.')+'</p></details>'
     +'<div class="start-card-actions"><a class="start-secondary start-request" data-request-plan="'+esc(p.id)+'" aria-describedby="start-request-'+esc(p.id)+'" href="'+esc(DegreeProgramCatalog.planRequestHref(p))+'">Request this plan</a></div>')
-    +moreHTML(p,f)+'</div></article>';
+    +'<div class="start-card-foot">'+moreHTML(p,f)+compareToggle(p)+'</div></div></article>';
 }
 // Help me choose with a licensed-career answer: plans researched for that career only, with the licensure caveat. When
 // none exists yet the honest answer is a research request, not general degrees presented as a substitute.
@@ -240,6 +285,10 @@ function renderDegree(){
   $('start-results').innerHTML=licensedIntent?licensedHTML(list):list.slice(0,limit).map(card).join('')||
     (filters.q.trim()?'<div class="start-empty start-empty-search">'+retry+' <button type="button" class="start-text-link" id="start-clear-search">Clear search</button></div>':
       '<div class="start-empty start-empty-search"><button type="button" class="start-secondary" id="start-clear">Clear filters</button> <a href="request-plan.html">Build from a degree link</a></div>');
+  if(!searchRecorded&&!homeschoolSource&&!quizIntent&&!$('start-step-degree').hidden&&list.length&&
+    (filters.q.trim()||filters.subject||filters.level||filters.format||filters.pace||filters.billing||filters.cbe||filters.share||filters.budget)){
+    try{window.DegreeGrowth?.milestone?.('search');searchRecorded=true;}catch{/* Measurement never blocks planning. */}
+  }
   // With no plan researched for the chosen career there is nothing to filter, so the filters and count step aside.
   // While a phone search has text, the three starting paths step aside so the matches sit near the search box (start.css).
   document.body?.classList?.toggle('start-searching',Boolean(filters.q.trim()));
@@ -270,7 +319,7 @@ function renderDegree(){
 }
 function syncUrl(){
   const next=degreeParams();
-  history.replaceState(null,'','start.html'+(next.toString()?'?'+next:''));
+  history.replaceState({compare:[...shortlist.keys()]},'','start.html'+(next.toString()?'?'+next:''));
 }
 function show(step){
   for(const id of ['degree','credits','quiz'])$('start-step-'+id).hidden=id!==step;
@@ -291,8 +340,15 @@ function openCredits(p){
   let records=[];try{records=window.DegreeMyCourses?.read().learning||[];}catch{}
   // "Starting fresh" would contradict finished or current courses the student has already recorded.
   $('start-prior-none').hidden=records.some(record=>['earned','in-progress'].includes(record.status));
-  if(count){have.querySelector('input').checked=true;$('start-prior-have-note').textContent='Your '+count+' course'+(count===1?' is':'s are')+' matched to this plan for you.';$('start-credits-title').textContent='Your courses come with you';const label=(value,title,note)=>{const node=document.querySelector('input[name=prior][value="'+value+'"]')?.closest('label');if(node){node.querySelector('strong').textContent=title;node.querySelector('small').textContent=note;}};label('some','Add more by hand','Type them in on the next screen.');label('upload','Upload more courses','Add a transcript or spreadsheet and review it first.');$('start-credits-lede').textContent='Add more if you have them. You can change them any time.';}
-  $('start-credits-form').onsubmit=event=>{event.preventDefault();const choice=new FormData(event.target).get('prior');location.assign(planUrl(p,choice==='have'?'':['none','some','upload'].includes(choice)?choice:'none'));};
+  if(count){have.querySelector('input').checked=true;$('start-prior-have-note').textContent='We’ll check your '+count+' saved course'+(count===1?'':'s')+' against this degree.';$('start-credits-title').textContent='Your courses come with you';const label=(value,title,note)=>{const node=document.querySelector('input[name=prior][value="'+value+'"]')?.closest('label');if(node){node.querySelector('strong').textContent=title;node.querySelector('small').textContent=note;}};label('some','Add more by hand','Type them in on the next screen.');label('upload','Upload more courses','Add a transcript or spreadsheet and review it first.');$('start-credits-lede').textContent='Add more if you have them. You can change them any time.';}
+  const form=$('start-credits-form');
+  if(!info(p).start)$('start-credits-next').textContent='Continue';
+  form.onchange=event=>{
+    const choice=event.target.value;
+    $('start-credits-next').textContent=!info(p).start?'Continue':choice==='some'?'Enter my courses':choice==='upload'?'Upload my courses':'See my plan';
+  };
+  // An unanswered question means add later. Only an explicit "No" means zero credits.
+  form.onsubmit=event=>{event.preventDefault();const choice=new FormData(event.target).get('prior');location.assign(planUrl(p,choice==='have'?'':['none','some','upload'].includes(choice)?choice:'later'));};
   document.title='Credits you have — DegreeSteps';
   show('credits');
 }
@@ -324,6 +380,8 @@ function finishQuiz(){
 }
 
 document.addEventListener('click',event=>{
+  const compare=event.target.closest?.('[data-compare-plan],[data-compare-remove]');
+  if(compare){toggleComparison(compare,event.detail===0);return;}
   const clear=event.target.closest?.('[data-clear-filter],[data-clear-all]');
   if(clear){if(clear.hasAttribute('data-clear-all'))Object.assign(filters,filterDefaults);else filters[clear.dataset.clearFilter]=filterDefaults[clear.dataset.clearFilter];$('start-q').value=filters.q;limit=12;renderDegree();syncUrl();$('start-q').focus();return;}
   const chip=event.target.closest?.('[data-filter]');
@@ -372,6 +430,7 @@ window.addEventListener('pageshow',event=>{if(event.persisted)refreshPersonal();
   // program show once), plus complete plans that still need school confirmation, which can only be requested.
   openIds=DegreeProgramCatalog.openablePlanIds(catalog);
   const published=DegreeProgramCatalog.publishedPlans(catalog).filter(p=>P.availability(p).canChoose&&openIds.has(p.id)),ids=new Set(published.map(p=>p.id));
+  reviewedIds=ids;
   const representative=new Map(DegreeProgramCatalog.planLibraryRoutes(catalog).map(p=>[p.modelId,p.id])),perModel=new Map();
   for(const p of published){const previous=perModel.get(p.modelId);if(!previous||p.id===representative.get(p.modelId)&&previous.id!==p.id)perModel.set(p.modelId,p);}
   const superseded=new Set();
@@ -413,7 +472,12 @@ window.addEventListener('pageshow',event=>{if(event.persisted)refreshPersonal();
   $('start-q').value=filters.q;
   if(requested)$('start-error').textContent='That plan isn’t ready to build yet: one of the school’s rules for it still has to be confirmed. You can request it below.',$('start-error').hidden=false;
   else if(named&&!chosen)$('start-error').textContent='That degree plan isn’t available right now. Pick another below.',$('start-error').hidden=false;
-  renderDegree();show('degree');
+  if(Array.isArray(history.state?.compare))for(const id of history.state.compare.slice(0,2)){
+    const p=rows.find(row=>row.id===id);
+    if(comparable(p))shortlist.set(id,p);
+  }
+  if(shortlist.size)renderShortlist();
+  show('degree');renderDegree();
   if(params.get('from')==='homeschool'){
     try{window.dispatchEvent(new CustomEvent('DegreeSteps:growth',{detail:{event:'finder_used',context:'homeschool'}}));}catch{/* Measurement never blocks planning. */}
   }

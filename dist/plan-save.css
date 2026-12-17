@@ -1,6 +1,7 @@
 /* Shared native dialog frame, typography and controls: ds-overlays.css. */
 
 .plan-save-target { display:grid; gap:6px; padding:18px; margin:18px 0; border:1px solid var(--ds-border,#d9e1ec); border-radius:6px; background:var(--ds-canvas,#f1f4f9); font-size:1rem; line-height:1.5; }
+.plan-save-dialog #plan-save-title,.plan-save-target { overflow-wrap:anywhere; }
 .plan-save-target strong { color:var(--ds-ink,#192840); font-weight:600; }
 .plan-save-target span { color:var(--ds-muted,#4e5e74); }
 .plan-save-consent { display:flex; align-items:flex-start; gap:12px; padding:8px 0; font-size:1rem; line-height:1.6; cursor:pointer; }
@@ -18,3 +19,6 @@
 .plan-save-links { display:flex; align-items:center; flex-wrap:wrap; gap:10px 18px; margin-top:12px; }
 .plan-save-dialog a,.plan-save-links button { display:inline-flex; align-items:center; min-height:44px; padding:5px 0; color:var(--tok-acc-text,#B84F00); text-decoration:underline; text-underline-offset:4px; background:none; border:0; }
 @media(max-width:520px) { .plan-save-actions>button { flex:1 1 100%; } }
+.plan-save-dialog [data-plan-save-next] { width:100%; }
+.plan-save-dialog .plan-save-finish { justify-content:space-between; margin-top:6px; }
+.plan-save-dialog .plan-save-finish [data-plan-save-cancel] { min-width:52px; justify-content:center; color:var(--ds-muted,#4e5e74); }
