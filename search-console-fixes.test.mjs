@@ -52,8 +52,8 @@ test('the Worker canonicalizes legacy school views and sends /high-school/ to th
 const meta=html=>({title:(html.match(/<title>([^<]*)<\/title>/)||[])[1],description:(html.match(/<meta name="description" content="([^"]*)"/)||[])[1]});
 test('high-impression credit-source pages have rewritten search copy and no "Current offer." opener',()=>{
  const expected={
-  'modern-states':'Modern States free CLEP prep and exam vouchers','sophia':'Sophia Learning courses: cost and transfer credit','westcott':'Westcott Courses: UMass Global credit and cost',
-  'wgu-single-courses':'WGU Single Courses transfer checklist','portage':'Portage Learning: online science labs and credit','straighterline':'StraighterLine courses: cost and transfer credit','tecep':'TESU TECEP exams: cost and credit by exam'
+  'modern-states':'Modern States: Free CLEP Prep Courses and Exam Vouchers','sophia':'Sophia Learning: $99 a Month, Course Format and Transfer','westcott':'Westcott Courses: Prices and UMass Global Credit',
+  'wgu-single-courses':'WGU Single Courses: Transcript, Credits and Transfer Checks','portage':'Portage Learning: $230 per Credit, Labs and Transcripts','straighterline':'StraighterLine: Monthly Cost, Course Fees and Transfer','tecep':'TECEP Exams: Cost per Credit and Transfer'
  };
  for(const [id,title] of Object.entries(expected)){const page=meta(read('dist/credit-sources/'+id+'/index.html'));assert(page.title.startsWith(title),id);assert(page.description.length<=155,id);}
  for(const source of json('dist/data/credit-sources.json').sources){
@@ -62,10 +62,10 @@ test('high-impression credit-source pages have rewritten search copy and no "Cur
  }
 });
 
-test('WGU single courses: the journal post explains the price, the source page is the transfer checklist, and they link each other',()=>{
+test('WGU single courses: the journal post explains the price, the source page covers transcript and transfer checks, and they link each other',()=>{
  const post=read('dist/blog/wgu-single-courses-prices-transfer-and-assessments/index.html'),source=read('dist/credit-sources/wgu-single-courses/index.html');
  assert.notEqual(meta(post).title,meta(source).title);
- assert.match(meta(post).title,/\$25 price/);assert.match(meta(source).title,/transfer checklist/);
+ assert.match(meta(post).title,/\$25 price/i);assert.match(meta(source).title,/Transfer Checks/);
  assert(post.includes('href="/credit-sources/wgu-single-courses/"'));
  assert.match(source,/Read next: <a href="\/blog\/wgu-single-courses-prices-transfer-and-assessments\/">/);
 });
