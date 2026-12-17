@@ -70,7 +70,13 @@ function describe(route,entry,rates){
   }
   const requirements=(fit.programRequirements||[]).filter(item=>item.prominent);
   const caveats=requirements.map(item=>item.detail);
-  if(route.plan.validation.errors?.some(error=>error.code==='program_research')){
+  // Reviewed WGU ledgers carry their standing transfer notes as nonblocking
+  // informational notices, so the plan has no program_research error. Keep the
+  // school-evaluation caveat on those plans unless the program has its own
+  // retained business-options review, which never showed this caveat.
+  const informationalTransferNotice=(route.model.unresolved||[]).some(note=>note&&typeof note==='object'&&note.kind==='degree-research-notice'&&note.status==='informational'&&['selected-transfer-awards','additional-transfer-options'].includes(note.topic));
+  const retainedBusinessReview=(route.model.requirements||[]).some(row=>(row.options||[]).some(option=>option.mappingReviewId==='wgu-business-retained-options-2026-12-13'));
+  if(route.plan.validation.errors?.some(error=>error.code==='program_research')||(informationalTransferNotice&&!retainedBusinessReview)){
     caveats.push('Some transfer details need a school evaluation. The comparison assumes the university accepts the proposed courses.');
   }
   if(route.freshness)caveats.unshift('A cited source is due for review. Check the degree page for updates.');
