@@ -142,7 +142,7 @@ async function budget(page){return page.evaluate(key=>{const state=JSON.parse(lo
 async function saveAccount(page){
   await page.locator('#sheet-titlebar [data-action="save-plan"]').click();const dialog=page.locator('#degree-plan-save-dialog');
   await dialog.locator('#plan-save-form').waitFor({state:'visible'});await dialog.locator('[name="consent"]').check();await dialog.locator('#plan-save-form [type="submit"]').click();
-  await dialog.locator('.plan-save-success').waitFor({state:'visible'});await dialog.getByRole('button',{name:'Continue with my plan',exact:true}).click();
+  await dialog.locator('.plan-save-success').waitFor({state:'visible'});await dialog.getByRole('button',{name:'Close',exact:true}).click();
 }
 async function share(page,{alias='Pilot Learner',update=false,expectConsentError=false}={}){
   await page.locator('#sheet-toolbar [data-starter-action="publish"]').click();const value=await form(page,'publish');await value.locator('[name="alias"]').fill(alias);

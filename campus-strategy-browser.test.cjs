@@ -197,6 +197,12 @@ async function publishedCTA(browser, article, viewport, device, events) {
     await page.waitForURL(destination.href);
     assert.doesNotMatch((await page.locator('body').innerText()).trim(), /^Not found$/);
     assert((await page.locator('body').innerText()).trim().length > 100);
+    if (destination.pathname === '/start.html') {
+      assert.equal(await page.locator('#start-loading').isVisible(), false);
+      await page.getByRole('link',{name:'Browse degree plans',exact:true}).click();
+      await page.waitForURL(ORIGIN+'/degree-plans/');
+      assert(await page.locator('main a[href^="/degree-plans/"]').count() > 1);
+    }
   } finally {
     await context.close();
   }

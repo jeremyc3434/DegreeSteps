@@ -13,7 +13,7 @@ function fixture({path='/',growthContext,dnt='0',gpc=false,storedChoice,blockedS
 }
 
 test('public page measurement sends only bounded event facts without identifiers, private storage or query/referrer access',()=>{
- const f=fixture({path:'/blog/old-credits/'});assert.equal(f.calls.length,1);assert.deepEqual(f.calls[0].payload,{event:'landing_view',context:'article'});assert.equal(f.calls[0].url,'/api/growth/events');assert.equal(f.calls[0].options.credentials,'omit');assert.equal(f.calls[0].options.referrerPolicy,'no-referrer');assert.equal(f.calls[0].options.redirect,'error');assert.equal(f.calls[0].options.headers['X-Growth-Request'],'1');assert(f.reads.every(key=>key===choice));assert.deepEqual(f.writes,[]);
+ const f=fixture({path:'/blog/old-credits/'});assert.equal(f.calls.length,1);assert.deepEqual(f.calls[0].payload,{event:'landing_view',context:'article'});assert.equal(f.calls[0].url,'/api/growth/events');assert.equal(f.calls[0].options.credentials,'omit');assert.equal(f.calls[0].options.referrerPolicy,'no-referrer');assert.equal(f.calls[0].options.redirect,'error');assert.equal(f.calls[0].options.headers['X-Growth-Request'],'1');assert(f.reads.every(key=>key===choice||key==='degreesteps-steps-v1'));assert.deepEqual(f.writes,[]);
  assert.equal(f.api.track('landing_view','article'),false);assert.equal(f.calls.length,1);
 });
 
@@ -145,4 +145,117 @@ test('privacy controls, internal tools and owner pages suppress all conversion c
  f.dispatch({event:'plan_built',context:'workspace',planId:'liberty-business-residential'});
  f.api.setEnabled(false);
  return settle().then(()=>assert.equal(f.calls.length,0,'Opting out cancels a pending plan-index lookup before reporting'));
+});
+
+function journey(){
+ const day=86400000,clock={now:day*20818+123};
+ function storage(){
+  const items=new Map();
+  return {getItem:k=>items.get(k)??null,setItem:(k,v)=>items.set(k,v),removeItem:k=>items.delete(k),items};
+ }
+ const localStorage=storage(),sessionStorage=storage(),events=[];
+ const visit=(pathname,opts={})=>{
+  const handlers={};
+  const context={
+   localStorage,sessionStorage,Date:{now:()=>clock.now},Math:{floor:Math.floor,random:()=>opts.random??0.8},
+   location:{pathname},navigator:{globalPrivacyControl:opts.gpc},
+   document:{readyState:'complete',visibilityState:opts.hidden?'hidden':'visible',addEventListener:(k,fn)=>{handlers[k]=fn;}},
+   addEventListener:(k,fn)=>{handlers[k]=fn;},
+   fetch:(url,init)=>{
+    events.push({body:JSON.parse(init.body),url,credentials:init.credentials,referrer:init.referrerPolicy});
+    return Promise.resolve({status:204});
+   }
+  };
+  vm.runInNewContext(code,context);
+  return {api:context.DegreeGrowth,handlers};
+ };
+ const facts=()=>events.map(x=>x.body.event).filter(key=>!['landing_view','account_plan_saved','worksheet_ready','course_saved','assessment_results'].includes(key));
+ return {visit,clock,day,events,localStorage,sessionStorage,facts};
+}
+test('ordered actions span page loads, count only once and never transmit identifiers, timers, answers or plan contents',()=>{
+ const {visit,clock,events,localStorage,sessionStorage,facts}=journey();
+ const home=visit('/');
+ home.api.track('assessment_results','home');
+ clock.now+=120000;
+ const plan=visit('/plan.html');
+ plan.api.track('course_saved','workspace');
+ plan.api.track('worksheet_ready','workspace');
+ plan.api.milestone('signup');
+ plan.api.track('account_plan_saved','workspace');
+ assert.equal(plan.api.nextStepVariant(),'b');
+ const next=visit('/plan.html',{random:0.1});
+ assert.equal(next.api.nextStepVariant(),'b');
+ next.handlers.click({target:{closest:s=>s.includes('plan-save-next')?{dataset:{planSaveNext:'plan'}}:null}});
+ next.api.milestone('course');
+ next.api.milestone('action');
+ next.api.track('worksheet_ready','workspace');
+ next.api.milestone('save');
+ assert.deepEqual(facts(),['entry_day','entry_to_search','search_day','search_to_plan','fast_plan','plan_day','plan_to_signup','signup_day','signup_to_save','saved_day','trial_next_b','save_next_clicked','trial_action_b','save_to_course','save_to_action']);
+ for(const e of events){
+  assert.deepEqual(Object.keys(e.body).sort(),['context','event']);
+  assert.equal(e.url,'/api/growth/events');
+  assert.equal(e.credentials,'omit');
+  assert.equal(e.referrer,'no-referrer');
+  if(facts().includes(e.body.event))assert.equal(e.body.context,'workspace');
+ }
+ assert.deepEqual([...localStorage.items.keys()],['degreesteps-steps-v1']);
+ assert.equal(sessionStorage.items.size,0);
+ assert.deepEqual(Object.keys(JSON.parse(localStorage.items.get('degreesteps-steps-v1'))).sort(),['day','flags','saved']);
+});
+test('later steps never backfill pairs, false successes, or a click from another button',()=>{
+ const {visit,clock,facts}=journey();
+ const p=visit('/plan.html',{random:0.2});
+ p.api.milestone('action');
+ p.api.milestone('save');
+ assert.equal(p.api.nextStepVariant(),'a');
+ p.api.milestone('next');
+ p.api.milestone('signup');
+ p.api.milestone('search');
+ visit('/blog/');
+ clock.now+=120001;
+ p.api.milestone('worksheet');
+ assert.deepEqual(facts(),['saved_day','trial_next_a','save_next_clicked','signup_day','search_day','entry_day','search_to_plan','plan_day']);
+ p.api.milestone('plan-next');
+ assert.equal(facts().at(-1),'trial_action_a');
+});
+test('return counts use visible visits exactly 7 and 30 UTC days from first observed save, then discard expired flags',()=>{
+ const {visit,clock,day,facts,localStorage}=journey();
+ visit('/account.html').api.milestone('save');
+ const start=clock.now;
+ for(const n of [1,6,7,8,29,30,31]){
+  clock.now=start+day*n;
+  visit('/plan.html',{hidden:true});
+  visit('/growth.html');
+  if(n===7||n===30)assert(!facts().includes('return_'+n+'d'));
+  const page=visit('/week.html');
+  page.handlers.pageshow();
+  if(n===6)page.api.milestone('save');
+ }
+ assert.deepEqual(facts(),['saved_day','saved_day','return_7d','return_30d']);
+ assert.equal(localStorage.items.size,0);
+});
+test('privacy changes erase the local clock and steps, including settings from another tab',()=>{
+ const {visit,events,localStorage,sessionStorage}=journey();
+ const home=visit('/');
+ home.api.milestone('search');
+ const count=events.length;
+ localStorage.setItem(choice,'off');
+ home.handlers.storage({key:choice});
+ assert.equal(home.api.nextStepVariant(),'a');
+ home.api.milestone('save');
+ assert.equal(sessionStorage.items.size,0);
+ assert.deepEqual([...localStorage.items.keys()],[choice]);
+ home.api.setEnabled(true);
+ visit('/',{gpc:true}).api.milestone('search');
+ assert.equal(events.length,count);
+});
+
+test('a second course on the same page can be the first after an account save',()=>{
+ const {visit,facts,events}=journey();
+ const {api}=visit('/courses.html');
+ assert(api.track('course_saved','workspace'));
+ api.track('account_plan_saved','workspace');
+ assert.equal(api.track('course_saved','workspace'),false);
+ assert.deepEqual(facts(),['saved_day','save_to_course','save_to_action']);
+ assert.equal(events.filter(r=>r.body.event==='course_saved').length,1);
 });

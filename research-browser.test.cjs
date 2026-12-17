@@ -604,10 +604,12 @@ async function reportContent(page, report, {downloads = false, device = 'no-js'}
     for (const pathname of downloadServer.paths) {
       assert(events.downloadRequests.filter(request => request.path === pathname && request.method === 'GET').length >= 2, 'Desktop and phone downloads receive real HTTP bytes for ' + pathname);
     }
-    assert(events.growth.length > 0, 'The known growth POST path is explicitly exercised and mocked.');
+    assert(events.growth.some(({body}) => body.event === 'landing_view'), 'Page views still reach the mocked growth endpoint.');
+    assert(events.growth.some(({body}) => body.event === 'entry_day'), 'A fresh visitor records an anonymous entry.');
     for (const event of events.growth) {
       assert.deepEqual(Object.keys(event.body).sort(), ['context', 'event'], 'Public page views must not send private records or visitor identifiers.');
-      assert.equal(event.body.event, 'landing_view');
+      if (event.body.event === 'entry_day') assert.equal(event.body.context, 'workspace');
+      else assert.equal(event.body.event, 'landing_view');
     }
     const summary = {researchJourneys: journeys, reports: reports.length, widths: [1440, 1024, 390, 320], noJavaScript: true, browserErrors: 0, unexpectedWrites: 0, mockedGrowthEvents: events.growth.length, realDownloadRequests: events.downloadRequests.length, screenshots: 'outputs/research/browser', concurrency, browserDurationMs, deviceResults};
     await fs.writeFile(path.join(OUTPUT, 'summary.json'), JSON.stringify(summary, null, 2) + '\n');

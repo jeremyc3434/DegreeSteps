@@ -32,14 +32,37 @@ In [Email signups](https://degreesteps.com/owner.html#marketing/email), Calculat
 
 For a returning student, My plan shows the current course or next checklist task with the plan's existing progress and estimates. Signing in and saving are optional. An email link first opens the plan review. Check the conflict screen when that browser already has work.
 
+## Where a student goes next
+
+A reviewed pair can open directly in comparison from a guide or the degree finder. Comparison and course previews leave the current draft unchanged. When a guide lacks a reviewed pair, offer clearly labeled options. Skipping the prior-credit question means “later.” Only an explicit answer records no prior credits.
+
+A successful private save offers a next step based on the current worksheet, course list or pace. My account uses the worksheet's progress rules and separates courses in progress from credit awaiting school review. The full worksheet stays available. Hide outside-study estimates when a school requires transfer before the first term and enrollment is unknown or already underway.
+
+## Measuring the first useful action
+
+In Marketing activity, each row starts with the event on its left. A browser adds a paired count only when it observes the second action afterward on the same UTC day. Each pair can count once per day. A browser can start in the middle of the journey. Never subtract totals from adjacent rows. For example, a student signed in with Google can save without an email confirmation.
+
+- The two-minute goal runs from the first eligible public visit to a usable, non-example catalog worksheet in the same tab. This includes reopened plans. A new tab, missing timer or midnight can hide a quick result.
+- Degree results include a filtered finder list or a matching estimate. Email returns include immediate email signup and signed-in returns through the confirmation flow. These can include existing accounts and omit confirmations outside the planning flow.
+- After an account save, count a next button click separately from an action such as choosing a course, marking it in progress, completing a first task or setting a weekly pace. Some saves have no next button.
+- Day 7 and day 30 are counts on the return date relative to the first observed save in a 30-day window. There is no linked cohort denominator. Wait for the full window before interpreting them.
+- The optional button test varies wording only on the plan review action. The browser chooses A or B with equal probability once per UTC day. Compare each arm's clicks with its own displayed buttons over full weeks. Check error counts and planning actions alongside the results. No automatic winner or personalization is applied.
+- The [uncoached student test](https://degreesteps.com/student-test.html) asks for optional timing and clarity feedback. Share the link and sample data with volunteers. Let them work without coaching, then have them preview and share only the feedback they choose. Compare what they describe with the aggregate patterns before changing the default.
+
+Browser storage keeps daily flags, a local tab clock and a save day. The server receives only fixed event names and the workspace category for these steps. Browser privacy signals and the privacy page's opt-out disable these counters. Shared or cleared storage, new devices, repeated visits on different days, missing requests and browser clocks limit interpretation.
+
+Owner Console → Course help separately counts accounts with a completed free request and a first verified one-time payment recorded later in the configured Stripe mode. Uses receipt times, excludes subscriptions, reports refunds separately and leaves payment counts unavailable when disabled. This aggregate never joins billing identities to browser activity.
+
 ## Planning tips
 
 The series starts off in both environments. It requires an explicit choice for a saved, unfinished plan in My account, a confirmed address and the current consent version. A plan link, saved guide, change alert or prior account never enrolls anyone. A student can stop from My account even while sending is paused, or use the unsubscribe link in any tip. No existing list is backfilled.
 
 Before a separate activation, confirm the verified sender, valid postal address, Resend secret and shared daily cap. The production Worker uses `EMAIL_SITE_ORIGIN=https://degreesteps.com`. Enable with a reviewed change to `WELCOME_EMAILS_ENABLED` from `"0"` to `"1"` in `wrangler.jsonc` and the normal release gate. Leave staging off. Set the production flag back to `"0"` to pause enrollment and delivery. Keep unsubscribe and expiry active.
 
+The message depends on whether the selected item is a course list or a degree and whether any courses are marked finished. Moving from a list to a degree ends the old series. No consent carries over.
+
 The scheduled Worker checks for tips on days 2, 5, 10 and 21. It skips missed days and shares the email quota. It retains a minimal planning snapshot, without course names, documents or notes. The signed-in portal reconciles the selected plan on save and settings load. Direct edits outside the portal in Supabase are invisible to the scheduler until a signed-in sync. Use the portal to manage or remove a plan. Ended series clear address and plan details and expire after 90 days.
 
 ## Release checks
 
-Use `npm run build`, `npm test` and `npm run check:source`. Run the Chromium fixtures `estimate-email-browser.test.cjs`, `estimate-account-browser.test.cjs`, `growth-journey-browser.test.cjs`, `account-browser.test.cjs`, `plan-email-browser.test.cjs`, `savings-assessment-browser.test.cjs`, `plan-return-browser.test.cjs` and `welcome-settings-browser.test.cjs` with Playwright available and CHROMIUM_PATH set. They isolate network requests. Migration 0030 preserves historical event counts. Migration 0031 adds empty tables for the new series. Migration 0032 expands the allowed events and copies existing counts intact. The new events accept only the event name and entry category. The staging and production checks require the exact built assets on the host. Check both before announcing availability.
+Use `npm run build`, `npm test` and `npm run check:source`. Run the Chromium fixtures `estimate-email-browser.test.cjs`, `estimate-account-browser.test.cjs`, `growth-journey-browser.test.cjs`, `account-browser.test.cjs`, `plan-email-browser.test.cjs`, `savings-assessment-browser.test.cjs`, `plan-return-browser.test.cjs` and `welcome-settings-browser.test.cjs` with Playwright available and CHROMIUM_PATH set. They isolate network requests. Migration 0030 preserves historical event counts. Migration 0031 adds empty tables for the new series. Migration 0032 expands the allowed events and copies existing counts intact. Migration 0033 preserves prior counts and restricts the new ordered steps to the workspace without identifiers. The new events accept only the event name and entry category. The staging and production checks require the exact built assets on the host. Check both before announcing availability.

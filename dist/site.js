@@ -1,6 +1,31 @@
 /* Progressive enhancements only; public content and navigation work without JS. */
 (function () {
   'use strict';
+  // Keep the public page's context on the build action. Never replace My plan
+  // or open a portal route that would adopt a degree on the student's behalf.
+  const build=document.querySelector('.nav-cta[href="/start.html"]');
+  const plan=document.querySelector('[data-public-plan-id]')?.dataset?.publicPlanId;
+  const schoolAction=document.querySelector('[data-growth-context="school"] a.site-button[href^="/portal.html?school="]');
+  if(build&&/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,159}$/.test(plan||'')){
+    build.href='/start.html?plan='+encodeURIComponent(plan);
+  }else if(schoolAction&&document.querySelector('a[href^="/degree-plans/"]:not([href="/degree-plans/"])')){
+    const school=new URLSearchParams(schoolAction.search).get('school');
+    if(school&&school.length<=80){
+      schoolAction.href='/start.html?school='+encodeURIComponent(school);
+      if(build)build.href=schoolAction.href;
+    }
+  }
+  const transfer=document.querySelector('[data-transfer-course]')?.dataset?.transferCourse;
+  if(transfer){
+    const [provider,course,...extra]=transfer.split('|');
+    const compare=document.querySelector('.final-cta a.site-button[href="/degree-plans/"]');
+    if(compare&&provider&&course&&!extra.length){
+      compare.href='/compare-plans.html?from=courses&provider='+encodeURIComponent(provider)+'&course='+encodeURIComponent(course);
+      compare.textContent='Compare plans with this course';
+      const detail=document.querySelector('.final-cta p');
+      if(detail)detail.textContent='Preview how this course might fit without adding it to your record.';
+    }
+  }
   const menu = document.querySelector('.site-menu');
   const desktop = window.matchMedia('(min-width: 1101px)');
   function syncMenu() {if (desktop.matches) menu?.setAttribute('open',''); else menu?.removeAttribute('open');}

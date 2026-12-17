@@ -2,9 +2,9 @@ const test=require('node:test'),assert=require('node:assert/strict'),fs=require(
 const {loadData}=require('./scripts/audit-student-confirmations.cjs'),Journey=require('./dist/journey-engine.js'),Engine=require('./dist/plan-comparison-engine.js'),CoursePlan=require('./dist/course-plan-view.js');
 const data=loadData(),prices=require('./dist/data/cost-comparisons.json');
 function scenario(routeId,learning=[]){const route=data.catalog.pathways.find(route=>route.id===routeId);let state=Journey.selectRoute(Journey.initialize(null,null,data.catalog),route,data.catalog);state=Journey.setPriorCredits(state,learning.length?'some':'none');state.learning=structuredClone(learning);state.journey.creditsDeferred=false;const view=Engine.build(state,data.catalog,data.models,prices,{selectedIds:['current'],deferMatrix:true});return{state,view,scenario:view.scenarios[0]};}
-function renderer(){
+function renderer(search=''){
   const script=fs.readFileSync(require.resolve('./dist/compare-plans.js'),'utf8'),nodes=new Map(),node=id=>{if(!nodes.has(id))nodes.set(id,{value:'collection',checked:false,innerHTML:'',textContent:'',hidden:false});return nodes.get(id);};
-  const context={document:{getElementById:node},location:{search:''},URL,URLSearchParams,Intl,console,DegreeProgramCatalog:require('./dist/program-catalog.js'),AuditCurriculum:require('./dist/audit-curriculum.js')};
+  const context={document:{getElementById:node},location:{search},URL,URLSearchParams,Intl,console,DegreeProgramCatalog:require('./dist/program-catalog.js'),AuditCurriculum:require('./dist/audit-curriculum.js')};
   context.window={DegreePlanComparison:Engine,DegreeJourney:Journey,DegreeCoursePlanView:CoursePlan,DegreeChecklist:require('./dist/student-checklist.js')};
   const boundary=" document.addEventListener('click'",at=script.indexOf(boundary);assert(at>0);const source=script.slice(0,at)+'window.__render={card:(next,scenario)=>{view=next;state={whatIf:{selectedIds:[scenario.id]}};return card(scenario,0,null);},scope:(nextCatalog,nextIndex)=>{catalog=nextCatalog;planIndex=nextIndex;return comparisonScopeText();}};}());';vm.runInNewContext(source,context,{filename:'compare-plans.js'});return context.window.__render;
 }
@@ -69,4 +69,13 @@ test('each comparison keeps one early plan action with the existing availability
   if(entry.available){assert.match(html,/data-collection-fit-credits/);assert.match(html,/data-remaining-cost/);}assert.match(html,/Sources and conditions/,'The detailed worksheet evidence remains available');
  }
  assert.equal(JSON.stringify(result.state),before);
+});
+
+test('a picker URL cannot turn an existing worksheet choice into a suggestion while the catalog loads',()=>{
+  const result=scenario('liberty-business-residential');
+  const choice={...result.scenario,isCurrent:false,id:'route:liberty-business-residential'};
+  const before=JSON.stringify(result.state);
+  const card=renderer('?from=courses&degree=liberty-business-residential&degree=unknown').card(result.view,choice);
+  assert.equal(card,render(result.view,choice));
+  assert.equal(JSON.stringify(result.state),before);
 });

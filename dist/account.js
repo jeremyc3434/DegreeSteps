@@ -244,6 +244,89 @@
         option('quiz','start.html?step=quiz','Help me choose','Answer 5 quick questions.')+
       '</div></section>';
   }
+  // Only fetch public curriculum data for a real worksheet. The draft stays here.
+  async function planData(name) {
+    const response=await fetch('data/'+name+'.json');
+    if(!response.ok)throw Error('Plan data unavailable');
+    return response.json();
+  }
+  async function estimateSummary(draft) {
+    const {state,program,plan}=draft, view=window.DegreePlanEstimateView;
+    const settings={...state.scenarios?.[program.id],...state.savings?.[program.id]};
+    const money=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+    const range=({min,max},format=String)=>format(min)+(max===min?'':'–'+format(max));
+    const [estimate,savings]=await Promise.all([
+      view.hasPersonalAssumptions(settings)?null:planData('plan-estimate-rates').then(rates=>window.DegreePlanEstimate.calculate({program,plan,rates})).catch(()=>null),
+      planData('cost-comparisons').then(data=>window.DegreeSavings.calculate(state,draft,data)).catch(()=>null)
+    ]);
+    const lines=[];
+    if(view.available(estimate)&&estimate.status==='planning-range'){
+      const {outsideMonths,universityTerms,termLabel,universityTermMonths}=estimate.timing;
+      const unit=universityTermMonths===6?'six-month term':termLabel==='semester'?'semester':termLabel==='trimester'?'trimester':'term';
+      const pace=[outsideMonths.max?range(outsideMonths)+' months of outside study':'',
+        universityTerms.max?range(universityTerms)+' '+unit+(universityTerms.max===1?'':'s')+' at school':''].filter(Boolean);
+      lines.push('<strong>'+range(estimate.costs.knownRange,money)+'</strong> in known remaining charges before aid.');
+      if(pace.length)lines.push('Estimated pace · '+pace.join(' and ')+'.');
+    }
+    const difference=savings?.projected?.netDifference;
+    if(savings?.available&&!savings.unmappedCredits&&Number.isFinite(difference)&&difference!==0){
+      const basis=savings.rateBasis==='your-quote'?'your quote':savings.entryId==='tesu-standard'?'out-of-state tuition':'published tuition';
+      lines.push('Separate comparison · <strong>'+money(Math.abs(difference))+(difference>0?' less':' more')+'</strong> than taking the full degree at school if transfers are approved. Uses '+basis+' and a '+money(savings.projected.outsideBudget)+' outside course budget, before aid and school fees.');
+    }
+    if(!lines.length)return '';
+    return '<details class="account-estimates"><summary>Cost and time estimates</summary><p>'+lines.join('</p><p>')+'</p><a href="plan.html?task=cost-time">See rates and assumptions</a></details>';
+  }
+  async function showOverview(node,review) {
+    const current=()=>node.isConnected&&review===saveReview&&user?.id===review.expectedOwnerId&&JSON.stringify(storageDraft())===review.expectedDraft;
+    const value=JSON.parse(review.expectedDraft), Catalog=window.DegreeProgramCatalog;
+    // These are the worksheet's existing engines, loaded in dependency order.
+    await import('./provider-registry.js');
+    await Promise.all([import('./guide-engine.js'),import('./course-plan-view.js'),import('./cost-engine.js'),import('./plan-estimate-view.js')]);
+    await Promise.all([import('./sheet-state.js'),import('./savings-engine.js'),import('./plan-estimate-engine.js')]);
+    await import('./journey-engine.js');
+    await Promise.all([import('./student-checklist.js'),import('./plan-home.js')]);
+    const Journey=window.DegreeJourney;
+    let catalog=await Catalog.load(await planData('pathways'));
+    catalog=window.AuditCurriculum.attach(Catalog.attachSourceCurricula(catalog,value),value);
+    const initial=Journey.initialize(value,null,catalog);
+    const route=catalog.pathways.find(item=>item.id===(value.selectedPathwayId||value.profile?.pathwayId));
+    if(!route?.modelId||initial.selectedPathwayId!==route.id||!current())return;
+    const models=[...Catalog.sourceModels(value),...window.AuditCurriculum.models(value)];
+    if(!models.some(model=>model.id===route.modelId))models.push(...await Catalog.modelsForRoutes([route],{includeLegacy:false}));
+    const draft=Journey.buildDraft(initial,catalog,models);
+    if(!draft.program||!draft.plan||draft.pathway?.id!==route.id||draft.targetReviewNeeded)return;
+    const ledger=window.DegreeCoursePlanView.progress(draft);
+    const unit={semester:'credits',quarter:'quarter credits','competency-unit':'competency units'}[draft.program.creditSystem];
+    if(!unit||!ledger.valid||!current())return;
+    const {completedCredits,totalCredits,completedPercent,inProgressCredits,pendingReviewCredits}=ledger;
+    const notes=[pendingReviewCredits?pendingReviewCredits+' awaiting school review':'',inProgressCredits?inProgressCredits+' in progress':''].filter(Boolean);
+    node.innerHTML='<div class="account-ledger"><strong>'+completedCredits+' of '+totalCredits+' '+unit+' finished</strong><span>'+Math.floor(completedPercent*10)/10+'%</span></div>'+
+      '<progress aria-label="Finished '+unit+'" max="'+totalCredits+'" value="'+completedCredits+'"></progress>'+
+      (notes.length?'<p>'+notes.join(' · ')+'</p>':'');
+    node.hidden=false;
+    const actions=node.nextElementSibling;
+    const [index,options]=await Promise.all([planData('plan-library-index'),planData('option-review')]);
+    if(!current()||options.schemaVersion!==1||!options.models)return;
+    window.DegreeOptionReview=options.models;
+    const entry=index.plans?.[route.id];
+    const next=window.DegreePlanHome.nextWin(draft.state,draft,{programRequirements:entry?.fit?.programRequirements});
+    const primary=actions.querySelector('[data-account-next-step]');
+    // Never change the destination of a focused control or restart setup for a student with a worksheet.
+    if(primary&&primary!==document.activeElement&&/^(?:plan|courses|import-courses|portal)\.html[?#]/.test(next?.href)&&next.id!=='goal'){
+      node.insertAdjacentHTML('beforeend','<h3>'+esc(next.title)+'</h3><p>'+esc(next.detail)+'</p>');
+      // The worksheet's next-action button opens and focuses the correct checklist task.
+      // Linking to the closed checklist directly would bypass that handler.
+      const checklist=next.href==='plan.html#sheet-task-panel';
+      primary.href=checklist?'plan.html#plan-next-action':next.href;
+      primary.textContent=checklist?'Review my next step':next.label;
+      primary.insertAdjacentHTML('afterend','<a href="plan.html">Full plan</a>');
+    }
+    // Outside course estimates assume the transfer window is still open.
+    if(!entry?.estimate||next?.id==='transfer-cutoff'||
+       (draft.program.pacePolicy?.transferBeforeInitialTerm && window.DegreePlanHome.enrollmentAt(draft.state,draft)!==false))return;
+    const estimates=await estimateSummary(draft);
+    if(estimates&&current())actions.insertAdjacentHTML('afterend',estimates);
+  }
   function nextAction(draft, recent) {
     const worksheet=hasWorksheet(draft), courses=draft?.learning?.length || 0;
     const personalized=draft?.journey?.profileCompleted || draft?.journey?.intakeCompleted;
@@ -252,7 +335,7 @@
       title=draft.profile.degree || 'My degree plan';
       description=draft.profile.school;
       action='<a class="portal-primary" data-account-next-step href="plan.html">Continue my plan</a>';
-    } else if (recent && !personalized) {
+    } else if (recent && (!personalized || !courses)) {
       title=recent.title || recent.degree || 'My saved plan';
       description=[recent.school,'Saved '+date(recent.updatedAt)].filter(Boolean).join(' · ');
       action='<button type="button" class="portal-primary" data-account-next-step data-open-plan="'+esc(recent.id)+'">Open saved plan</button>';
@@ -268,6 +351,7 @@
     return '<section class="account-launch account-resume">'+
       '<div class="account-plan-heading">'+accountIcon(worksheet||recent?'plan':courses?'courses':'quiz')+
       '<div><h2>'+esc(title)+'</h2>'+(description?'<p>'+esc(description)+'</p>':'')+'</div></div>'+
+      (worksheet?'<div id="account-plan-overview" hidden></div>':'')+
       '<div class="account-next-step portal-actions">'+action+
       (worksheet?'<a href="week.html">This week</a>':'<a href="start.html">Browse degrees</a>')+'</div></section>';
   }
@@ -296,7 +380,7 @@
     const deleteData = pending?.kind === 'delete-data' ? '<form id="account-delete-data-form" class="account-inline-confirm"><p>This permanently removes your saved plans, saved guide links and notes, course workspaces, assignments, uploaded course text and private portal nickname. Your sign-in account, public community posts, purchase and usage records, and the degree draft on this device remain.</p>' + field('confirmation','Type DELETE MY PORTAL DATA','','autocomplete="off" required') + '<p class="account-form-error" role="alert"></p><div class="portal-actions"><button class="portal-secondary account-danger" type="submit">Delete my saved portal data</button>' + button('cancel','Cancel',true) + '</div></form>' : '';
     const clearDevice = pending?.kind === 'clear-device' ? '<div class="account-inline-confirm"><p>This removes the current draft from this browser. Your saved account plans stay in your account. Download a backup first if you need one.</p><div class="portal-actions">' + button('backup','Download backup',true) + button('confirm-clear-device','Remove device draft',true) + button('cancel','Cancel',true) + '</div></div>' : '';
     const saveControls=canSave?savePanel(draft):'';
-    const savedPlans=items.length?'<details class="account-tools account-saved"'+(pending?.kind==='open'||pending?.kind==='delete'?' open':'')+'>'+
+    const savedPlans=items.length?'<details id="saved-plans" class="account-tools account-saved"'+(pending?.kind==='open'||pending?.kind==='delete'?' open':'')+'>'+
       '<summary>My saved plans <span>'+items.length+'</span></summary>'+planList()+'</details>':'';
     return '<div class="account-shell account-home">'+
       '<div class="account-heading-row"><div><h1>'+greeting+'</h1></div>'+button('signout','Sign out',true)+'</div>'+
@@ -317,7 +401,17 @@
     form.scrollIntoView({block:'center'});
     form.querySelector('input')?.focus({preventScroll:true});
   }
-  window.addEventListener?.('hashchange',()=>{if(user&&location.hash==='#account-save-form')revealSaveForm();});
+  function revealAccountSection(){
+    if(!user||pending)return;
+    if(location.hash==='#account-save-form')revealSaveForm();
+    const saved=$('saved-plans');
+    if(location.hash==='#saved-plans'&&saved){
+      saved.open=true;
+      saved.scrollIntoView({block:'start'});
+      saved.querySelector('summary')?.focus({preventScroll:true});
+    }
+  }
+  window.addEventListener?.('hashchange',revealAccountSection);
   function render(focus = false) {
     saveReview=null;
     $('account-content').innerHTML = accountUnavailable ? recoveryBody() : mode === 'recovery' && authStatus.recovery ? authBody() : user ? dashboard() : authBody();
@@ -328,8 +422,10 @@
     if (focus) focusHeading();
     if (pending?.kind === 'open') requestAnimationFrame(()=>{const confirm=$('account-content').querySelector('[data-confirm-open]');confirm?.scrollIntoView?.({block:'center'});confirm?.focus?.({preventScroll:true});});
     if (pending?.kind==='delete') requestAnimationFrame(()=>{const confirm=$('account-content').querySelector('[data-confirm-delete]');confirm?.focus?.();});
-    if(user&&location.hash==='#account-save-form'&&!pending)requestAnimationFrame(revealSaveForm);
+    if(user&&['#account-save-form','#saved-plans'].includes(location.hash)&&!pending)requestAnimationFrame(revealAccountSection);
     const badge=$('account-save-state'),review=saveReview;
+    const overview=$('account-plan-overview');
+    if(overview&&review&&!review.conflict&&!pending)void showOverview(overview,review).catch(()=>{ /* Keep the direct worksheet link when public data is unavailable. */ });
     if (badge && review && !review.conflict && typeof Account.saveState==='function') {
       Account.saveState(user).then(state=>{
         if(saveReview!==review || !badge.isConnected)return;
@@ -338,7 +434,10 @@
       }).catch(()=>{});
     }
   }
-  async function load({continueToRequested = false,confirmingEmail = false} = {}) {
+  function trackSignup(){
+    try {window.DegreeGrowth?.milestone?.('signup');} catch { /* Analytics must never interrupt sign-in. */ }
+  }
+  async function load({continueToRequested = false,confirmingEmail = false,confirmedCallback = false} = {}) {
     user = null; verifiedIdentity = null;
     const results = await Promise.allSettled([Account.auth('/status'),Account.session(true)]);
     if (results[0].status === 'fulfilled') authStatus = results[0].value;
@@ -346,6 +445,7 @@
     if (results[1].status === 'rejected') throw results[1].reason;
     user = results[1].value.user;
     if(confirmingEmail && !user)return false;
+    if(user&&(confirmingEmail||confirmedCallback))trackSignup();
     verifiedIdentity = user;
     if (continueToRequested && user && mode !== 'recovery' && returnPath !== '/account.html') {
       Return?.clear(returnStorage);
@@ -420,7 +520,11 @@
       });
     } else if (b.dataset.openPlan) {pending = {kind:'open',id:b.dataset.openPlan}; render();}
     else if (b.dataset.deletePlan) {pending = {kind:'delete',id:b.dataset.deletePlan}; render();}
-    else if (b.dataset.confirmOpen) run(async () => {const result = await Account.openPlan(b.dataset.confirmOpen); conflictId=null; if (result.restore.conflicts) {pending = null; await load(); notice('Your plan is open. Your current courses and notes were kept; older differences are available below.'); $('account-restore-review')?.scrollIntoView({block:'start'});} else location.assign(hasWorksheet(storageDraft())?'plan.html':'portal.html');});
+    else if (b.dataset.confirmOpen) run(async () => {const result = await Account.openPlan(b.dataset.confirmOpen); conflictId=null; if (result.restore.conflicts) {pending = null; await load(); notice('Your plan is open. Your current courses and notes were kept; older differences are available below.'); $('account-restore-review')?.scrollIntoView({block:'start'});} else {
+      const restored=storageDraft();
+      const coursesOnly=restored?.learning?.length&&!restored.profile?.school&&!restored.profile?.degree;
+      location.assign(hasWorksheet(restored)?'plan.html':coursesOnly?'start.html?sort=fit&fit=1':'portal.html');
+    }});
     else if (b.dataset.confirmDelete) run(async () => {
       const item = items.find(value => value.id === b.dataset.confirmDelete); if (!item) throw new Error('Reload the saved-plan list and try again.');
       await Account.api('/plans/' + encodeURIComponent(item.id),{method:'DELETE',body:{revision:item.revision}});
@@ -441,6 +545,7 @@
           const recovery = mode === 'recovery' && authStatus.recovery;
           const endpoint = recovery ? '/passwordchange' : mode === 'forgot' ? '/forgot' : mode === 'signup' ? '/signup' : '/login';
           const result = await Account.auth(endpoint,{method:'POST',body:{...(data.has('email') ? {email:data.get('email')} : {}),...(data.has('password') ? {password:data.get('password')} : {}),...(!recovery ? {returnTo:returnPath} : {})}});
+          if(endpoint==='/signup'&&result.needsConfirmation===false&&result.user?.id)trackSignup();
           if(result.needsConfirmation || mode==='forgot'){
             form.reset();
             showEmailStep(mode==='forgot',data.get('email'));
@@ -498,12 +603,12 @@
   });
   (async () => {
     try {
-      if (await load({continueToRequested:!params.has('authError')})) return;
+      if (await load({continueToRequested:!params.has('authError'),confirmedCallback:params.get('auth')==='confirmed'&&!params.has('authError')})) return;
       const callbackError = {expired:'That sign-in link has expired. Request a new one and open it in this browser.',cancelled:'Sign-in was cancelled. You can try again when you’re ready.',unavailable:'Sign-in could not be completed. Please try again.'}[params.get('authError')];
       if (callbackError) error(callbackError);
       if (params.get('auth') === 'confirmed' && !user) notice('Sign in to continue.');
       if (params.get('mode') === 'recovery' && !authStatus.recovery) {mode = 'forgot'; render(); notice('Request a new reset link and open it in this browser.');}
-      if (params.has('authError') || params.has('auth') || params.has('mode')) history.replaceState(null,'',location.pathname + (returnPath !== '/account.html' ? '?returnTo=' + encodeURIComponent(returnPath) : ''));
+      if (params.has('authError') || params.has('auth') || params.has('mode')) history.replaceState(null,'',location.pathname + (returnPath !== '/account.html' ? '?returnTo=' + encodeURIComponent(returnPath) : '') + (location.hash==='#saved-plans'?'#saved-plans':''));
     } catch {await recoverAccount();}
   })();
 }());

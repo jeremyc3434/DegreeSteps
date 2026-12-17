@@ -86,6 +86,11 @@ async function check(browser,width){
     assert(sent[0].text.includes(plan.title)&&sent[0].text.includes(plan.school));
     assert(!sent[0].text.includes('20,000 budget'));
     assert.deepEqual(traffic,[{sourcePath:plan.page,planId:plan.id,consentVersion:'plan-email-estimate-v1',email:'student@example.invalid',updates:false,website:''}]);
+    // Before a second browser opens the email, only the first browser has searched.
+    // The estimate, selected plan, target budget and email never enter the milestone.
+    const steps=['entry_day','entry_to_search','search_day'];
+    const discovery=events.filter(e=>steps.includes(e.event)).sort((a,b)=>a.event.localeCompare(b.event));
+    assert.deepEqual(discovery,steps.map(event=>({event,context:'workspace'})));
     const receipt=db.prepare('SELECT * FROM plan_email_requests').get();
     assert.equal(receipt.plan_snapshot_json,null);
     assert.equal(receipt.updates_opt_in,0);

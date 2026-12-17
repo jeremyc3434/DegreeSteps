@@ -124,6 +124,10 @@ async function check(browser,width){
     assert.equal(byHome('exit_results'),1,'leaving for course details is not an exit');
     assert.equal(byHome('exit_form'),1);
     assert.equal(byHome('unavailable'),1);
+    // Repeating estimates in one browser should record a single discovery, without answers.
+    const steps=['entry_day','entry_to_search','search_day'];
+    const discovery=events.filter(e=>steps.includes(e.event)).sort((a,b)=>a.event.localeCompare(b.event));
+    assert.deepEqual(discovery,steps.map(event=>({event,context:'workspace'})));
     const before=events.length;
     await page.evaluate(()=>localStorage.setItem('degreesteps-growth-choice-v1','off'));
     await open.click();
@@ -133,7 +137,7 @@ async function check(browser,width){
     await panel.locator('[data-alternative]').first().click();
     await panel.getByRole('button',{name:'Close estimate'}).click();
     await panel.waitFor({state:'detached'});
-    assert(!events.slice(before).some(e=>e.event.startsWith('assessment_')));
+    assert(!events.slice(before).some(e=>e.event.startsWith('assessment_')||steps.includes(e.event)));
     assert.deepEqual(issues,[]);
     console.log('PASS calculator, sources, worksheet handoff, drop-off counters, fallback and mobile layout',width);
   }finally{await context.close();}

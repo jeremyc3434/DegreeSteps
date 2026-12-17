@@ -24,9 +24,11 @@ function accountFixture({draft=null,search='',signedIn=true,recovery=false,confi
  context.CustomEvent=class{constructor(type,{detail}){this.type=type;this.detail=detail;}};
  context.dispatchEvent=event=>{if(event.type==='DegreeSteps:growth')growth.push(JSON.parse(JSON.stringify(event.detail)));};
  context.FormData=class{constructor(form){return form.fields;}};
+ const milestones=[];
+ context.DegreeGrowth={milestone:key=>milestones.push(key)};
  context.window=context;vm.runInNewContext(accountSource,context,{filename:'account.js'});
  const flush=async()=>{for(let i=0;i<8;i++)await new Promise(resolve=>setImmediate(resolve));};
- return{calls,redirects,store,flush,openFocus,account,growth,
+ return{calls,redirects,store,flush,openFocus,account,growth,milestones,
  async save({consent=true,update=false}={}){
   const fields=new Map([['title','Private title']]);
   if(consent)fields.set('consent','on');
@@ -34,6 +36,12 @@ function accountFixture({draft=null,search='',signedIn=true,recovery=false,confi
   await flush();
  },async openSaved(id){events.click({target:{closest:()=>({dataset:{openPlan:id}})}});await flush();},html:()=>nodes.get('account-content').innerHTML,async click(action){const button={dataset:{action}};events.click({target:{closest:()=>button}});await flush();}};
 }
+test('only an authenticated confirmation records the signup milestone',async()=>{
+ for(const [search,signedIn,expected] of [['?auth=confirmed',true,['signup']],['?auth=confirmed',false,[]],['?mode=signup',true,[]],['',true,[]]]){
+   const f=accountFixture({search,signedIn});await f.flush();
+   assert.deepEqual(f.milestones,expected);
+ }
+});
 test('new students can search, upload, or take the quiz without an extra setup page or empty save forms',async()=>{
  for(const draft of [null,{version:3,profile:{},learning:[],journey:{step:'start'}},{version:3,profile:{degree:'Example'},selectedPathwayId:'example',sheet:{isExample:true},learning:[]}]){
   const f=accountFixture({draft});await f.flush();

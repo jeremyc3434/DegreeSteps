@@ -4,7 +4,15 @@ const DegreeGrowthMetrics=(()=>{
   // These anonymous counters never include answers, plan IDs, tokens or user details.
   const ASSESSMENT_EVENTS=['assessment_started','assessment_results','assessment_plan_selected','assessment_no_match','assessment_recovered','assessment_unavailable','assessment_exit_form','assessment_exit_results','assessment_courses_opened'];
   const SAVE_EVENTS=['account_plan_saved','email_link_opened','save_requested','save_signin_returned','worksheet_ready','save_auth_started','save_dismissed','save_failed'];
-  const EVENTS=['landing_view','plan_previewed','course_saved','plan_started','first_task_completed','finder_used','guided_started','guided_quiz_started','guided_results','plan_built','credits_worth_used','transfer_page_view','provider_click','school_email','share_link_copied','school_inquiry','plan_review_request',...ASSESSMENT_EVENTS,...SAVE_EVENTS];
+  // Clients report milestones locally. Only the kind of milestone is visible here,
+  // including the two fixed experiment arms. No identifier or cohort date is sent.
+  const ACTIVATION_EVENTS=[
+    'entry_day','entry_to_search','search_day','search_to_plan','plan_day','plan_to_signup',
+    'signup_day','signup_to_save','saved_day','save_next_clicked','save_to_course','save_to_action',
+    'return_7d','return_30d','fast_plan','trial_next_a','trial_next_b','trial_action_a','trial_action_b'
+  ];
+  const WORKSPACE_EVENTS=[...SAVE_EVENTS,...ACTIVATION_EVENTS];
+  const EVENTS=['landing_view','plan_previewed','course_saved','plan_started','first_task_completed','finder_used','guided_started','guided_quiz_started','guided_results','plan_built','credits_worth_used','transfer_page_view','provider_click','school_email','share_link_copied','school_inquiry','plan_review_request',...ASSESSMENT_EVENTS,...WORKSPACE_EVENTS];
   // Recorded only by the server after a verified account action (email plan alerts); never accepted from browsers.
   const SERVER_EVENTS=['alert_subscribed','alert_unsubscribed','plan_email_requested','plan_email_unsubscribed'],ALL_EVENTS=[...EVENTS,...SERVER_EVENTS];
   const ALERT_UNSUBSCRIBE_METHODS=['settings','link','one-click'];
@@ -51,8 +59,8 @@ const DegreeGrowthMetrics=(()=>{
     const bytes=new Uint8Array(size);let offset=0;for(const part of parts){bytes.set(part,offset);offset+=part.length;}
     let value;try{value=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));}catch{fail(400,'Send valid JSON.');}
     if(!value||typeof value!=='object'||Array.isArray(value)||Object.keys(value).some(key=>!KEYS.includes(key))||!EVENTS.includes(value.event)||!CONTEXTS.includes(value.context)||value.planId!==undefined&&(typeof value.planId!=='string'||!PLAN_FORMAT.test(value.planId)))fail(400,'Choose a supported public event.');
-    if((ASSESSMENT_EVENTS.includes(value.event)||SAVE_EVENTS.includes(value.event))&&value.planId!==undefined)fail(400,'Choose a supported public event.');
-    if(SAVE_EVENTS.includes(value.event)&&value.context!=='workspace')fail(400,'Choose a supported public event.');
+    if((ASSESSMENT_EVENTS.includes(value.event)||WORKSPACE_EVENTS.includes(value.event))&&value.planId!==undefined)fail(400,'Choose a supported public event.');
+    if(WORKSPACE_EVENTS.includes(value.event)&&value.context!=='workspace')fail(400,'Choose a supported public event.');
     if(value.context==='homeschool'&&(!HOMESCHOOL_EVENTS.includes(value.event)||value.planId!==undefined||value.provider!==undefined||value.action!==undefined))fail(400,'Choose a supported public event.');
     // Each event has exactly one permitted detail: a provider for provider_click, open/copy for school_email, submitted for school_inquiry, otherwise none.
     if(value.event==='provider_click'?!PROVIDERS.includes(value.provider):value.provider!==undefined)fail(400,'Choose a supported public event.');
@@ -94,7 +102,7 @@ const DegreeGrowthMetrics=(()=>{
       const now=clock(context),end=day(now),start=day(now-(days-1)*86400000);
       const rows=(await stmt(env.DB,'SELECT day,event,context,plan_id AS planId,detail,count FROM growth_daily_counts WHERE day>=? AND day<=? ORDER BY day DESC,event,context,plan_id,detail',start,end).all()).results||[];
       const totals=ALL_EVENTS.map(event=>({event,count:rows.filter(row=>row.event===event).reduce((sum,row)=>sum+Number(row.count),0)}));
-      const result=response({period:{start,end,days},events:totals,rows,dimensions:{providers:PROVIDERS,schoolEmailActions:SCHOOL_EMAIL_ACTIONS,schoolInquiryActions:SCHOOL_INQUIRY_ACTIONS,alertUnsubscribeMethods:ALERT_UNSUBSCRIBE_METHODS,planEmailResults:PLAN_EMAIL_RESULTS,planEmailUnsubscribeMethods:PLAN_EMAIL_UNSUBSCRIBE_METHODS},methodology:{unit:'aggregate events',uniquePeopleMeasured:false,conversionRateMeasured:false,visitorIdentifiersStored:false,cookiesUsed:false,privateRecordsIncluded:false,retentionDays:RETENTION_DAYS,limits:'Counts exclude visitors who opt out or send browser privacy signals. Duplicate visits, blocked requests and rate limits affect totals. These are directional event counts, not unique students or linked conversion rates.'}});
+      const result=response({period:{start,end,days},events:totals,rows,dimensions:{providers:PROVIDERS,schoolEmailActions:SCHOOL_EMAIL_ACTIONS,schoolInquiryActions:SCHOOL_INQUIRY_ACTIONS,alertUnsubscribeMethods:ALERT_UNSUBSCRIBE_METHODS,planEmailResults:PLAN_EMAIL_RESULTS,planEmailUnsubscribeMethods:PLAN_EMAIL_UNSUBSCRIBE_METHODS},methodology:{unit:'aggregate events',uniquePeopleMeasured:false,conversionRateMeasured:false,visitorIdentifiersStored:false,cookiesUsed:false,privateRecordsIncluded:false,retentionDays:RETENTION_DAYS,milestones:'The browser counts each milestone at most once per UTC day. Returns count on the day observed. Shared or cleared storage and other devices can affect these counts.',limits:'Counts exclude visitors who opt out or send browser privacy signals. Duplicate visits, blocked requests and rate limits affect totals. These are directional event counts, not unique students or linked conversion rates.'}});
       result.headers.set('Vary','Cookie');return result;
     }catch(error){return response({error:error instanceof Problem?error.message:'Aggregate measurement is temporarily unavailable.'},error instanceof Problem?error.status:503);}
   }

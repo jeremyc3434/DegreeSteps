@@ -248,3 +248,57 @@ test('switching the linked account copy after review never updates the wrong pla
  assert.equal(f.calls.filter(c=>c.options.method==='PUT'||c.options.method==='POST').length,0);
  assert.deepEqual(f.stored(),original);
 });
+test('the receipt has one next step, preserves the saved draft and never submits it again',async()=>{
+ const working={...original.learning[0],status:'in-progress'},pace={hoursPerWeek:5};
+ for(const [draft,key,href] of [
+  [{version:3,profile:{},learning:[working],sheet:{isExample:true},pace},'matches','start.html?sort=fit&fit=1'],
+  [{version:3,profile:original.profile,learning:[]},'degree','start.html'],
+  [original,'plan','plan.html#plan-next-action'],
+  [{...original,learning:[working]},'pace','week.html'],
+  [{...original,learning:[working],pace},'week','week.html']
+ ]){
+  const f=fixture({draft,path:'/courses.html'}),trials=[];
+  f.context.DegreeGrowth={nextStepVariant(){trials.push(f.events.at(-1)?.detail?.event);return 'b';}};
+  await f.api.open();f.consent.checked=true;await f.submit();
+  assert.deepEqual(trials,key==='plan'?['account_plan_saved']:[]);
+  if(key==='plan')assert.match(f.dialog.innerHTML,/What should I do next\?/);
+  assert.equal((f.dialog.innerHTML.match(/data-plan-save-next=/g)||[]).length,1);
+  assert.match(f.dialog.innerHTML,new RegExp('data-plan-save-next="'+key+'"'));
+  assert.match(f.dialog.innerHTML,/href="account.html#saved-plans">My saved plans/);
+  await f.click('planSaveNext');assert.equal(f.dialog.open,false);
+  assert.deepEqual(f.redirects,[href]);assert.deepEqual(f.stored(),draft);
+  assert.equal(f.calls.filter(c=>c.options.method==='POST').length,1);
+ }
+});
+test('the next step respects a planner review action and gives it focus, even if a course is in progress',async()=>{
+ const f=fixture({draft:{...original,learning:[{...original.learning[0],status:'in-progress'}]}}),actions=[];
+ f.context.document.getElementById=id=>id==='plan-next-action'?{dataset:{nextAction:'admission'}}:null;
+ f.context.document.querySelector=selector=>selector.includes('#plan-next-action .primary')?{closest:()=>null,scrollIntoView(){actions.push('scroll');},focus(){actions.push('focus');}}:null;
+ await f.api.open();f.consent.checked=true;await f.submit();
+ assert.match(f.dialog.innerHTML,/Review my next step/);await f.click('planSaveNext');
+ assert.deepEqual(actions,['scroll','focus']);assert.deepEqual(f.redirects,[]);assert.equal(f.dialog.open,false);
+});
+test('a changed draft after save sends the student to saved plans and leaves the new work intact',async()=>{
+ const f=fixture();await f.api.open();f.consent.checked=true;await f.submit();
+ const changed={...original,selectedPathwayId:'different'};
+ f.setDraft(changed);await f.click('planSaveNext');
+ assert.deepEqual(f.redirects,['account.html#saved-plans']);assert.deepEqual(f.stored(),changed);
+});
+test('only a confirmed email callback with an authenticated session records signup',async()=>{
+ for(const [user,expected] of [[null,[]],[{id:'account-a'},['signup']]]){
+  const f=fixture({search:'?auth=confirmed',user}),events=[];
+  f.context.DegreeGrowth={milestone:event=>events.push(event)};
+  await f.flush();assert.deepEqual(events,expected);
+  assert.equal(f.calls.filter(c=>c.options.method==='POST').length,0);
+ }
+});
+test('courses-only saves show the actual count without implying the example is a selected degree',async()=>{
+ const draft={...original,sheet:{isExample:true}};
+ for(const user of [null,{id:'account-a'}]){
+  const f=fixture({user,draft,path:'/courses.html'});
+  await f.api.open();
+  assert.match(f.dialog.innerHTML,/Save your courses/);assert.match(f.dialog.innerHTML,/<strong>1 course<\/strong>/);
+  assert.doesNotMatch(f.dialog.innerHTML,/Example University|Business BS|Private course/);
+  if(!user)assert.match(f.dialog.innerHTML,/Keep your courses for future degree matches/);
+ }
+});

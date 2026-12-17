@@ -66,6 +66,7 @@
   const next={...latest,pace:Pace.validatePace({...pace,updatedAt:Date.now()})};
   try{const serialized=JSON.stringify(next);localStorage.setItem(KEY,serialized);raw=serialized;state=next;}catch{window.dispatchEvent(new CustomEvent('degreepath:save',{detail:{deviceSaved:false}}));throw Error('This browser couldn’t save your pace. Nothing changed.');}
   window.dispatchEvent(new CustomEvent('degreepath:save',{detail:{deviceSaved:true}}));
+  window.DegreeGrowth?.milestone?.('action');
  }
 
  function stateCard(result){

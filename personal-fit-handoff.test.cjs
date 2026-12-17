@@ -16,10 +16,10 @@ function mount({degree=history.id,from='courses',active=true,format='online',goa
  const before=copy(state),storage=new Map([['degreepath-guide-v3',JSON.stringify(state)]]),writes=[],urls=[],nodes=new Map(),events=new Map();
  function node(id){if(!nodes.has(id))nodes.set(id,{id,value:'',checked:false,hidden:false,innerHTML:'',textContent:'',dataset:{},elements:{label:{value:''}},addEventListener(type,callback){events.set(id+':'+type,callback);},setAttribute(){},focus(){},querySelector(){return node(id+'-child');}});return nodes.get(id);}
  node('compare-priority').value='collection';
- const context={console,URL,URLSearchParams,Intl,CustomEvent:class{},setTimeout(){return 1;},clearTimeout(){},document:{getElementById:node,querySelector:node,addEventListener(){}},location:{search:'?'+new URLSearchParams({from,degree,format}),assign(){}},history:{replaceState(_state,_title,url){urls.push(url);}},localStorage:{getItem:key=>storage.get(key)||null,setItem(key,value){if(writeFails)throw Error('Storage unavailable');storage.set(key,value);writes.push(copy(JSON.parse(value)));}},DegreePlanComparison:Engine,DegreeProgramCatalog:Catalog,DegreeCourseLibrary:Library,DegreeJourney:Journey,DegreeGuide:Guide,addEventListener(){},dispatchEvent(){},__fixture:{state,catalog,models,costs}};
+ const context={console,URL,URLSearchParams,Intl,CustomEvent:class{},setTimeout(){return 1;},clearTimeout(){},document:{getElementById:node,querySelector:node,addEventListener(){}},location:{search:'?'+new URLSearchParams([['from',from],...[degree].flat().map(id=>['degree',id]),['format',format]]),assign(){}},history:{replaceState(_state,_title,url){urls.push(url);}},localStorage:{getItem:key=>storage.get(key)||null,setItem(key,value){if(writeFails)throw Error('Storage unavailable');storage.set(key,value);writes.push(copy(JSON.parse(value)));}},DegreePlanComparison:Engine,DegreeProgramCatalog:Catalog,DegreeCourseLibrary:Library,DegreeJourney:Journey,DegreeGuide:Guide,addEventListener(){},dispatchEvent(){},__fixture:{state,catalog,models,costs}};
  context.window=context;
  const source=fs.readFileSync('./dist/compare-plans.js','utf8'),boot=source.indexOf(' (async()=>{try{const data=await Promise.all');assert(boot>0);
- const hook='state=__fixture.state;catalog=__fixture.catalog;models=__fixture.models;costs=__fixture.costs;view={scenarios:[],selectedIds:[]};window.__handoff={options,linkedRoute,linkedFormat,needsIntent,meta,getState:()=>state};}());';
+ const hook='state=__fixture.state;catalog=__fixture.catalog;models=__fixture.models;costs=__fixture.costs;view={scenarios:[],selectedIds:[]};window.__handoff={options,linkedRoute,linkedFormat,needsIntent,isSuggestion,routesForComparison,meta,getState:()=>state};}());';
  vm.runInNewContext(source.slice(0,boot)+hook,context,{filename:'compare-plans.js'});node('compare-formats').checked=context.__handoff.linkedFormat();
  return{api:context.__handoff,before,writes,urls,node,read:()=>JSON.parse(storage.get('degreepath-guide-v3'))};
 }
@@ -68,4 +68,27 @@ test('only a matching explicit delivery format relaxes the preview format contro
 test('a student who already picked an exact published degree is not stopped by another goal questionnaire',()=>{
  const chosen=mount({active:false,goalReady:false});assert.equal(chosen.api.needsIntent(),false);assert.equal(chosen.writes.length,0);
  const invalid=mount({active:false,goalReady:false,degree:'unpublished-degree'});assert.equal(invalid.api.needsIntent(),true);assert.equal(invalid.writes.length,0);
+});
+
+test('a two-degree shortlist compares without onboarding, auto-opening a plan, or persisting picks',()=>{
+ for(const active of [false,true]){
+  const ui=mount({degree:[history.id,human.id],active,goalReady:false,format:''});
+  assert.equal(ui.api.needsIntent(),false);
+  assert.equal(ui.api.linkedRoute(),null,'no single-plan activation dialog');
+  assert.deepEqual([...ui.api.routesForComparison()].map(route=>route.id).sort(),[history.id,human.id].sort());
+  const student=ui.read();student.learning=[];
+  const view=Engine.build(student,catalog,models,costs,ui.api.options());
+  assert.deepEqual(view.scenarios.map(row=>row.pathwayId),active?[human.id,history.id]:[history.id,human.id]);
+  assert(view.scenarios.every(row=>row.available&&!ui.api.isSuggestion(row)));
+  assert.equal(ui.writes.length,0);assert.deepEqual(ui.read(),ui.before);
+  assert.equal(ui.api.meta({selectedIds:[]}),true);
+  assert.equal(ui.urls.at(-1),'compare-plans.html?from=courses');
+ }
+});
+test('a malformed or outdated shortlist never quietly opens one plan or changes saved picks',()=>{
+ for(const degree of [[history.id,history.id],[history.id,'unpublished-degree'],[history.id,human.id,'extra']]){
+  const ui=mount({degree,active:false,goalReady:false});
+  assert.equal(ui.api.needsIntent(),true);assert.equal(ui.api.linkedRoute(),null);
+  assert.deepEqual([...ui.api.options().selectedIds],ui.before.whatIf.selectedIds);assert.equal(ui.writes.length,0);
+ }
 });

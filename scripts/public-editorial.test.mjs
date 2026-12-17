@@ -54,3 +54,46 @@ test('the authors index lists every author page and public contact uses the Degr
  for(const page of ['about','privacy','terms','authors']){const html=await read(page+'/index.html');assert.doesNotMatch(html,/@gmail\.com/i,page);assert.match(html,/href="mailto:[a-z]+@degreesteps\.com"/,page);}
  assert.match(await read('sitemap.xml'),/<loc>https:\/\/degreesteps\.com\/authors\/<\/loc>/);
 });
+
+test('article CTAs keep the exact reviewed pair or narrow the finder to comparable degrees',async()=>{
+ const index=JSON.parse(await readFile(new URL('../dist/data/plan-library-index.json',import.meta.url),'utf8'));
+ const targets={
+  'liberty-criminal-justice-online-vs-residential':'/compare-plans.html?from=courses&degree=liberty-criminal-justice-online&degree=liberty-criminal-justice-residential',
+  'umpi-yourpace-vs-umass-global-mypath-business':'/start.html?subject=business&level=bachelor&format=online&confirm=0',
+  'purdue-global-exceltrack-and-professional-studies-subscription-costs':'/start.html?school=Purdue%20Global&level=bachelor&confirm=0',
+  'compare-campus-transfer-credit-limits':'/start.html?level=bachelor&format=campus&confirm=0&sort=outside',
+  'campus-transfer-budget-and-housing':'/start.html?level=bachelor&format=campus&confirm=0&sort=cost'
+ };
+ for(const [slug,href] of Object.entries(targets)){
+  const action=articleAction(content.articles.find(article=>article.slug===slug));
+  assert.equal(action.href,href,slug);
+  const params=new URL(href,'https://degreesteps.com').searchParams;
+  for(const id of params.getAll('degree'))assert.equal(index.plans[id].tier,'reviewed');
+  const html=await readFile(new URL('../dist/blog/'+slug+'/index.html',import.meta.url),'utf8');
+  assert.equal(html.split('href="'+href.replaceAll('&','&amp;')+'">'+action.label+'</a>').length-1,3,slug);
+ }
+});
+
+test('public plan, school and course actions prefill the next step without touching a student record',async()=>{
+ const script=await readFile(new URL('../dist/site.js',import.meta.url),'utf8');
+ function run(context){
+  const build={href:'/start.html'},compare={},school={search:'?school=Liberty%20University'};
+  const document={querySelector(selector){
+   if(selector.startsWith('.nav-cta'))return build;
+   if(selector==='[data-public-plan-id]'&&context.plan)return {dataset:{publicPlanId:context.plan}};
+   if(selector.startsWith('[data-growth-context=')&&context.school)return school;
+   if(selector.startsWith('a[href^="/degree-plans/')&&context.hasPlan)return {};
+   if(selector==='[data-transfer-course]'&&context.course)return {dataset:{transferCourse:context.course}};
+   if(selector.startsWith('.final-cta a'))return compare;
+   return null;
+  },addEventListener(){}};
+  vm.runInNewContext(script,{document,URLSearchParams,window:{matchMedia(){return {addEventListener(){}};}}});
+  return {build,compare,school};
+ }
+ assert.equal(run({plan:'liberty-business-residential'}).build.href,'/start.html?plan=liberty-business-residential');
+ assert.equal(run({plan:'oops&redirect=bad'}).build.href,'/start.html');
+ assert.equal(run({school:true,hasPlan:true}).school.href,'/start.html?school=Liberty%20University');
+ assert.equal(run({school:true}).school.href,undefined);
+ assert.equal(run({course:'UPI Study|UPIS-0016'}).compare.href,'/compare-plans.html?from=courses&provider=UPI%20Study&course=UPIS-0016');
+ assert.equal(run({course:'UPI Study|A|B'}).compare.href,undefined);
+});

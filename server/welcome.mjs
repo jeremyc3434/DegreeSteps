@@ -67,15 +67,24 @@ const WelcomeSeries=(()=>{
     const index=await env.WELCOME_PLAN_INDEX?.();
     return done(index&&Object.hasOwn(index,key)?index[key].modelId:key);
   }
+  // Saved course lists have no goal yet. An object cannot collide with a
+  // pathway (string) or custom goal (array). The owned portal id still scopes
+  // consent to one list, and choosing a degree ends the list's series.
+  const coursesOnlyHash=()=>hash(JSON.stringify({kind:'courses-only'}));
   async function facts(env,item){
     const state=item?.state;
     if(!state||state.version!==3||state.sheet?.isExample===true)return null;
     const text=v=>typeof v==='string'?v.trim():'';
     const goal=text(state.selectedPathwayId)||text(state.profile?.pathwayId);
     const key=goal&&goal!=='custom-target'?goal:[state.profile?.school||state.profile?.schoolChoice,state.profile?.degree];
-    if(Array.isArray(key)&&!key.every(v=>typeof v==='string'&&v.trim()))return null;
+    const learning=Array.isArray(state.learning)?state.learning:[];
+    const hasCourses=learning.some(c=>c?.status==='earned')?1:0;
+    if(Array.isArray(key)&&!key.every(v=>typeof v==='string'&&v.trim())){
+      if(goal||!learning.some(c=>text(c?.title)&&['saved','planned','in-progress','earned'].includes(c.status)))return null;
+      return {complete:false,planHash:await coursesOnlyHash(),hasCourses};
+    }
     const complete=await graduated(env,key,state.checklist?.plans);
-    return {complete,planHash:await hash(JSON.stringify(key)),hasCourses:Array.isArray(state.learning)&&state.learning.some(c=>c?.status==='earned')?1:0};
+    return {complete,planHash:await hash(JSON.stringify(key)),hasCourses};
   }
   // Called with the verified session's owned plan from the portal's normal
   // D1/RLS handler. Cron never retains a session or impersonates the student.
@@ -131,7 +140,7 @@ const WelcomeSeries=(()=>{
     const item=await env.WELCOME_PLAN_LOOKUP(body.portalPlanId);
     if(!item||item.id!==body.portalPlanId)return error('Save this plan in your account first.',404);
     const plan=await facts(env,item);
-    if(!plan||plan.complete)return error('Choose an unfinished degree plan for these tips.',409);
+    if(!plan||plan.complete)return error('Choose a saved course list or an unfinished degree plan for these tips.',409);
     // Compare-and-insert protects against duplicate submissions and repeated
     // toggles. A new subscription always gets its own revocation links.
     const enrollmentId=crypto.randomUUID();
@@ -191,29 +200,51 @@ const WelcomeSeries=(()=>{
     }catch{return error('We couldn’t check your email settings. Please try again.',503);}
   }
 
-  function tipMessage(row,stage,token,postal,site){
+  // Only branch on the saved goal type and the presence of finished work.
+  // A finished course is not proof of a transfer award or a tuition saving.
+  function nextTip(stage,list,earned){
+    const finder='/start.html?sort=fit&fit=1',courses='/courses.html?tab=mine';
+    if(list)return [
+      earned
+        ? ['Where could your courses count?', 'Compare two degrees that interest you. Look for a required class your finished work might cover. A match is an estimate until the school reviews it.', 'Find matching degrees',finder]
+        : ['What’s on your course list?', 'In My courses, mark a class you’re taking as Taking now. Use Finished only after you complete it. That keeps your plans separate from credits you’ve earned.', 'Review my courses',courses],
+      earned
+        ? ['Make one course easier to match', 'Check the course number, credits and completion date against your transcript. Keep semester and quarter credits in their original units.', 'Check my course list',courses]
+        : ['Which degree would this course help with?', 'Pick one degree you’d consider. Look for the requirement you want the course to meet before you pay for it. Space for an elective may not help with your major.', 'Explore degrees','/start.html'],
+      ['What will the school count?', earned
+        ? 'Ask a school you’re considering, “Which requirements would my completed courses meet, and how many credits would I still need to take with you?” Have your course numbers ready.'
+        : 'Before registering, ask a school you’re considering, “If I take this course with this provider, which requirement would it meet? Do I need approval first?” Include the exact course number.', 'Find my course details',courses],
+      ['Choose a degree to try', earned
+        ? 'Start with a degree that fits your goals. Compare what you’d still need to take and what it might cost. A school that accepts more credits may still have more requirements left.'
+        : 'Pick one degree to explore. Check how many courses you’d have to take at that school and when the next term starts.', 'Browse degrees',earned?finder:'/start.html']
+    ][stage];
+    return [
+      earned
+        ? ['Could you skip a class?', 'Compare one finished course with an open requirement. Check whether the school would apply it to that requirement or count it only as an elective.', 'Review my requirements','/plan.html']
+        : ['What’s the first course to check?', 'Pick one open requirement. If you have a past course that might count, add it before registering. If you’re already taking a class, mark it Taking now in My courses.', 'Open my plan','/plan.html'],
+      earned
+        ? ['What could a transfer actually save?', 'First, match one course you finished to a requirement. Compare what you’d pay with and without it. If you pay by term, check whether you could skip a billed term.', 'Review cost and time','/plan.html?task=cost-time']
+        : ['Is an outside course cheaper?', 'Compare the school’s price with the full cost of an outside course, including exam and transcript fees. If you pay by term, check whether the switch would reduce your bill.', 'Review cost and time','/plan.html?task=cost-time'],
+      ['One question for your advisor', earned
+        ? 'Ask, “Under my catalog year, which requirement does this completed course meet? How many credits do I still need to earn at your school?” Include the course number, provider and completion date.'
+        : 'Ask, “If I take this course now, which requirement will it meet under my catalog year? Do I need approval before I register?” Include the provider, course number and credits.', 'Prepare my question','/plan.html?task=ask-school'],
+      ['Pick one task for this week', earned
+        ? 'Check the deadline for sending your official transcript. If you already sent it, compare the school’s evaluation with the requirements in your plan.'
+        : 'Choose one task you can finish this week. Check a registration deadline, compare two courses or set aside a study session for a class you’re taking.', 'See my next steps','/plan.html?task=next']
+    ][stage];
+  }
+
+  function tipMessage(row,stage,list,token,postal,site){
     // The configured site prevents a Host header or an uploaded URL from
     // controlling a destination. No plan id or personal detail in any link.
-    const tips=[
-      ['Is one more course actually cheaper?',[
-        'Pick one open requirement in your plan. Compare the price of meeting it at your college with the full cost of an outside option. Include registration, exam and transcript fees.',
-        'If tuition is charged by term, transferring a class saves tuition only if it changes what you pay. Check whether the new schedule would remove a billed term.']],
-      ['Three small steps before you register',[
-        row.has_courses?'First, match one course you finished to a requirement. Check the course number, grade and date against your transcript.':'First, look for one general education requirement you still need. If you have old transcripts, check those before paying for another course.',
-        'Next, open the receiving school’s policy for that requirement. Finally, save the policy and its effective date beside the course. A course can transfer as an elective without meeting your specific requirement.']],
-      ['A question worth asking before you pay',[
-        'Send your advisor the exact provider, course number, credit amount and degree requirement. Try this question.',
-        '“If I complete this course now, which requirement will it meet under my catalog year? Will it affect the minimum credits I must take at your school?”',
-        'Keep the written answer with your plan and check the transcript deadline.']],
-      ['What’s the next step in your degree plan?',[
-        'Open your checklist and choose one task you can finish this week. It could be requesting a transcript, comparing two course options, or setting a date to apply.',
-        'This is the last planning tip in the series. You can keep working on your plan and manage separate plan alerts in your account.']]
-    ];
-    const [subject,paragraphs]=tips[stage],account=site+'/account.html',unsubscribe=site+'/api/welcome/unsubscribe?token='+token;
-    const footer='You chose four planning tips over 21 days in your DegreeSteps account.';
-    const text=[subject,...paragraphs,'Open my saved plans\n'+account,footer,'Stop planning tips\n'+unsubscribe,'DegreeSteps · '+postal].join('\n\n');
+    const [subject,body,label,path]=nextTip(stage,list,row.has_courses);
+    const account=site+'/account.html#saved-plans',unsubscribe=site+'/api/welcome/unsubscribe?token='+token;
+    const resume='On a different device or plan? Open your saved copy first.';
+    const footer=(stage===DAYS.length-1?'This is your last tip. ':'')+'You chose four planning tips over 21 days in your DegreeSteps account.';
+    const text=[subject,body,label+'\n'+site+path,resume+'\n'+account,footer,'Stop planning tips\n'+unsubscribe,'DegreeSteps · '+postal].join('\n\n');
     const html='<!doctype html><html lang="en"><meta charset="utf-8"><title>'+esc(subject)+'</title><main style="margin:auto;padding:24px;max-width:560px;color:#192840;font:16px/1.6 system-ui,sans-serif"><strong>DegreeSteps</strong><h1 style="font-size:24px">'+esc(subject)+'</h1>'+
-      paragraphs.map(p=>'<p>'+esc(p)+'</p>').join('')+'<a style="display:inline-block;background:#ad4500;color:#fff;padding:12px 18px;border-radius:8px" href="'+account+'">Open my saved plans</a><hr><p>'+footer+' <a href="'+unsubscribe+'">Stop planning tips</a></p><p>DegreeSteps · '+esc(postal)+'</p></main></html>';
+      '<p>'+esc(body)+'</p><a style="display:inline-block;background:#ad4500;color:#fff;padding:12px 18px;border-radius:8px" href="'+esc(site+path)+'">'+esc(label)+'</a>'+
+      '<p><a href="'+account+'">'+esc(resume)+'</a></p><hr><p>'+footer+' <a href="'+unsubscribe+'">Stop planning tips</a></p><p>DegreeSteps · '+esc(postal)+'</p></main></html>';
     return {to:row.email,subject,text,html,headers:{'List-Unsubscribe':'<'+unsubscribe+'>','List-Unsubscribe-Post':'List-Unsubscribe=One-Click'},
       idempotencyKey:'welcome/'+row.id+'/'+stage,tags:[{name:'kind',value:'planning_tip_'+(stage+1)}]};
   }
@@ -233,6 +264,7 @@ const WelcomeSeries=(()=>{
     const stats={sent:0,failed:0,skipped:0,capped:false};
     const rows=(await stmt(env,`SELECT * FROM welcome_series WHERE next_at<=? AND ended_at IS NULL
       ORDER BY next_at,id LIMIT 8`,now).all()).results||[];
+    const listHash=rows.length?await coursesOnlyHash():null;
     for(const row of rows){
       // Never make up missed days with a burst. Once a tip is a day late,
       // jump to the next eligible tip, or expire the enrollment.
@@ -264,13 +296,13 @@ const WelcomeSeries=(()=>{
         // loses this comparison. A timeout must never retry an uncertain send.
         const next=row.started_at+(DAYS[stage+1]??22)*DAY;
         const claim=await stmt(env,`UPDATE welcome_series SET stage=?,next_at=?
-          WHERE id=? AND stage=? AND next_at=? AND ended_at IS NULL`,stage+1,next,row.id,row.stage,row.next_at).run();
+          WHERE id=? AND stage=? AND next_at=? AND has_courses=? AND ended_at IS NULL`,stage+1,next,row.id,row.stage,row.next_at,row.has_courses).run();
         if(!changed(claim)){stats.skipped++;continue;}
         const token=random();
         const stored=await stmt(env,`INSERT INTO welcome_tokens(token_hash,series_id,stage)
           SELECT ?,id,? FROM welcome_series WHERE id=? AND ended_at IS NULL`,await hash(token),stage,row.id).run();
         if(!changed(stored)){stats.skipped++;continue;}
-        const message=tipMessage(row,stage,token,postalAddress,mailSite(env));
+        const message=tipMessage(row,stage,row.plan_hash===listHash,token,postalAddress,mailSite(env));
         attempted=true;
         const result=await sendEmail(env,message);
         if(result.ok)stats.sent++;else stats.failed++;

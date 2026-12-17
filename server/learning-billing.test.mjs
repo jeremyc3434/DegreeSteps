@@ -189,6 +189,50 @@ test('owner reports contain aggregate numbers only and cannot be opened by a for
  const data=JSON.parse(text);assert.equal(data.usage.confirmedCostMicroUsd,3000);assert.equal(data.usage.estimatedCostMicroUsd,0);assert.equal(data.usage.costMicroUsd,data.usage.confirmedCostMicroUsd+data.usage.estimatedCostMicroUsd);
 });
 
+test('owner counts first settled pilot use before a one-time payment once per account and Stripe mode',async t=>{
+ let stamp=Date.parse('2026-11-28T12:00:00Z');
+ const env=fixture(t,{LEARNING_NOW:()=>stamp,LEARNING_OWNER_AUTHORIZED:true});
+ const read=async(mode,extra={})=>{
+  const response=await handleLearningBilling(request('owner-summary'),{...env,LEARNING_PAYMENTS_ENABLED:'1',LEARNING_STRIPE_MODE:mode,
+   LEARNING_STRIPE_SECRET_KEY:'rk_'+mode+'_'+'synthetic'.repeat(4),LEARNING_STRIPE_WEBHOOK_SECRET:'whsec_'+'synthetic'.repeat(4),...extra});
+  assert.equal(response.status,200);
+  const text=await response.text();
+  for(const value of [USER,OTHER,'cs_live_','cs_test_','pi_receipt','evt_paid'])assert(!text.includes(value));
+  return JSON.parse(text).trialToPayment;
+ };
+ const pay=async(userId,mode,refundFirst=false)=>{
+  const order=await createLearningPaymentOrder({...env,PORTAL_USER:{id:userId}},{userId,productId:'study-pack',requestId:crypto.randomUUID()});
+  const suffix=order.id.replaceAll('-',''),sessionId='cs_'+mode+'_'+suffix,paymentIntentId='pi_receipt'+suffix;
+  await updateLearningPaymentOrder(env,{id:order.id,sessionId,paymentIntentId});
+  const refund=()=>refundLearningPaidOrder(env,{orderId:order.id,paymentIntentId,eventId:'evt_refund'+suffix,amountRefunded:50});
+  if(refundFirst)await refund();
+  await grantLearningPaidOrder(env,{orderId:order.id,sessionId,paymentIntentId,amountTotal:order.priceCents,currency:'usd',eventId:'evt_paid'+suffix});
+  return refund;
+ };
+ const usage=async(userId,succeeded=true)=>{
+  const actor={...env,PORTAL_USER:{id:userId}};
+  await settle(actor,await reserveLearningRun(actor,input({userId})),{userId,succeeded});
+ };
+ const expected=(mode,trialAccounts,firstPaymentAccounts,refundedFirstPaymentAccounts)=>({period:'all-time',mode,trialAccounts,firstPaymentAccounts,refundedFirstPaymentAccounts});
+ await getLearningUsage(env,USER);await usage(USER,false);
+ assert.deepEqual(await read('test'),expected('test',0,0,0));
+ await pay(OTHER,'live');stamp++;
+ await usage(USER);await usage(USER);await usage(OTHER);stamp++;
+ await pay(OTHER,'live'); // A repeat purchase after the trial is not a first payment.
+ const refund=await pay(USER,'test');stamp++;
+ await pay(USER,'test');
+ assert.deepEqual(await read('live'),expected('live',1,0,0));
+ assert.deepEqual(await read('test'),expected('test',2,1,0));
+ await refund();
+ assert.deepEqual(await read('test'),expected('test',2,1,1));
+ await pay(USER,'live',true); // A refund-only timestamp cannot prove when a purchase occurred.
+ assert.deepEqual(await read('live'),expected('live',0,0,0));
+ assert.deepEqual(await read('live',{LEARNING_PAYMENTS_ENABLED:'0'}),expected('disabled',2,null,null));
+ assert.deepEqual(await read('test',{LEARNING_STRIPE_WEBHOOK_SECRET:''}),expected('disabled',2,null,null));
+ const student=await(await handleLearningBilling(request('status'),env)).json();
+ assert(!('trialToPayment' in student));
+});
+
 const homeworkTelemetry={workflow:'learning-homework',promptVersion:'homework-guided-v1',cacheMode:'explicit-5m',cacheStatus:'verified',prefixTokens:4096,providerDurationMs:1234,ttftMs:null};
 test('native cache counters and bounded server tags survive settlement and replay without changing cost accounting',async t=>{
  const env=fixture(t),step=input({kind:'study',action:'study'}),run=await reserveLearningRun(env,step);

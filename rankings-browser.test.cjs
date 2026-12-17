@@ -662,9 +662,12 @@ async function sourceOutage(device, viewport) {
     assert.deepEqual(events.remote, [], 'No third-party or college website receives a request.');
     assert.deepEqual(events.unexpectedAPI, [], 'No unexpected account, provider or data API is invoked.');
     assert.equal(events.mockedReads.filter(event => event.path.startsWith('/api/auth/') && !event.path.startsWith('/api/auth/status')).length, 0, 'No account operation is invoked.');
+    assert(events.growth.some(({body}) => body.event === 'landing_view'), 'Page views still reach the mocked growth endpoint.');
+    assert(events.growth.some(({body}) => body.event === 'entry_day'), 'A fresh visitor records an anonymous entry.');
     for (const event of events.growth) {
       assert.deepEqual(Object.keys(event.body).sort(), ['context', 'event'], 'Anonymous page counters contain no school choices or private records.');
-      assert.equal(event.body.event, 'landing_view');
+      if (event.body.event === 'entry_day') assert.equal(event.body.context, 'workspace');
+      else assert.equal(event.body.event, 'landing_view');
     }
     console.log(`${journeyCount} curated rankings browser journeys passed across 1440, 390 and 320 pixels.`);
   } finally {

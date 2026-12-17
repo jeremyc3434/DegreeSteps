@@ -57,6 +57,57 @@ function saveSignals(page) {
   async function capture(page,name) {
     if(process.env.DS_ASSESSMENT_CAPTURES)await page.screenshot({path:path.join(process.env.DS_ASSESSMENT_CAPTURES,name+'.png')});
   }
+  await test('the saved-plans link opens and focuses the saved list without restoring anything',async()=>{
+    const {page,state}=await setup({local:null,hash:'#saved-plans'});
+    await page.locator('#saved-plans[open] > summary:focus').waitFor({timeout:5000});
+    assert.equal(await page.evaluate(key=>localStorage.getItem(key),KEY),null);
+    assert.deepEqual(state.writes,[]);
+  });
+  await test('a returning student sees real ledger progress and one course action without uploading their plan',async()=>{
+    const Catalog=require('./dist/program-catalog.js'),Journey=require('./dist/journey-engine.js'),Sheet=require('./dist/sheet-state.js');
+    const catalog=Catalog.attachRegistry(Catalog.merge(require('./dist/data/pathways.json'),require('./dist/data/program-catalog.json')),require('./dist/data/curriculum-registry.json'));
+    const route=catalog.pathways.find(p=>p.modelId==='tesu-general-management');
+    const local=Journey.initialize(Sheet.selectPathway(Sheet.initialize(null,null,catalog),route),null,catalog);
+    local.profile.hasPrior='none'; local.profile.learnerStage='new';
+    local.learning=[{id:'approved-writing',provider:'Sophia',code:'SOPH-0015',title:'English Composition I',credits:3,creditSystem:'semester',status:'earned',grade:'A',
+      evaluations:[{programId:'tesu-general-management',requirementId:'enc1010',optionId:'sophia-enc1010-3',status:'confirmed'}]}];
+    const {page,state}=await setup({local,plans:[],viewport:{width:390,height:844}});
+    const overview=page.locator('#account-plan-overview');
+    await overview.locator('h3').waitFor({timeout:10000});
+    assert.match(await overview.innerText(),/3 of 120 credits finished/);
+    assert.equal(await overview.locator('progress').getAttribute('value'),'3');
+    assert.match(await page.locator('[data-account-next-step]').getAttribute('href'),/^plan\.html\?course=enc1020$/);
+    assert.equal(await page.locator('.account-resume .portal-primary').count(),1);
+    assert.equal(await page.locator('.account-resume a[href="plan.html"]').count(),1);
+    await capture(page,'account-progress-390');
+    await page.locator('.account-estimates summary').click({timeout:10000});
+    const estimates=await page.locator('.account-estimates').innerText();
+    assert.match(estimates,/known remaining charges before aid/);
+    assert.match(estimates,/if transfers are approved/);
+    assert.match(estimates,/Estimated pace/);
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+    assert.equal(await page.evaluate(key=>localStorage.getItem(key),KEY),JSON.stringify(local));
+    assert.deepEqual(state.writes,[]);
+  });
+  await test('mobile checklist links lead to the visible worksheet action, not the closed task panel',async()=>{
+    const Catalog=require('./dist/program-catalog.js'),Journey=require('./dist/journey-engine.js'),Sheet=require('./dist/sheet-state.js');
+    const catalog=Catalog.attachRegistry(Catalog.merge(require('./dist/data/pathways.json'),require('./dist/data/program-catalog.json')),require('./dist/data/curriculum-registry.json'));
+    const route=catalog.pathways.find(p=>p.modelId==='curriculum-wgu-catalog-ecceaa488637ac83');
+    const local=Journey.initialize(Sheet.selectPathway(Sheet.initialize(null,null,catalog),route),null,catalog);
+    local.profile.hasPrior='none'; local.profile.learnerStage='enrolled'; local.profile.currentSchool=route.school;
+    local.journey.answers={...local.journey.answers,prior:'none'};
+    const {page,state}=await setup({local,plans:[],viewport:{width:390,height:844}});
+    const primary=page.locator('[data-account-next-step]');
+    await page.locator('#account-plan-overview h3').waitFor({timeout:10000});
+    assert.equal(await primary.getAttribute('href'),'plan.html#plan-next-action');
+    assert.equal(await primary.innerText(),'Review my next step');
+    assert.equal(await page.locator('.account-estimates').count(),0);
+    assert.deepEqual(state.writes,[]);
+    await primary.click();
+    const task=page.locator('#plan-next-action [data-plan-task="current-degree-audit"]');
+    await task.click({timeout:10000});
+    await page.locator('#sheet-task-panel[open]').waitFor({timeout:5000});
+  });
   for (const width of [320,390,1440]) {
     const viewport={width,height:width===320?640:850};
     await test('a signed-in student without a plan can search directly at '+width,async()=>{
@@ -96,7 +147,8 @@ function saveSignals(page) {
       const current={...draft,selectedPathwayId:'liberty-criminal-justice-online',journey:{completed:true},profile:{degree:'Criminal Justice',school:'Liberty University'}};
       const {page,state}=await setup({local:current,viewport,link:{ownerId:'student-a',planId:'plan-1',revision:2}});
       const primary=page.locator('[data-account-next-step]');
-      assert.equal(await primary.getAttribute('href'),'plan.html');
+      assert.equal(await primary.getAttribute('href'),'plan.html#plan-next-action');
+      assert.equal(await page.locator('.account-resume a[href="plan.html"]').count(),1);
       assert.match(await page.locator('.account-resume').innerText(),/Criminal Justice/);
       assert.equal(await page.locator('#account-save-form [value="update"]').count(),0);
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
@@ -235,7 +287,7 @@ function saveSignals(page) {
     await page.locator('#account-save-form [name="consent"]').check(); await save.click();
     await page.waitForFunction(() => JSON.parse(localStorage.getItem('degreepath-account-link-v1'))?.planId === 'plan-new');
     await page.waitForLoadState('networkidle');
-    assert.deepEqual(events,[{event:'save_requested',context:'workspace'},{event:'account_plan_saved',context:'workspace'}]);
+    assert.deepEqual(events,[{event:'save_requested',context:'workspace'},{event:'account_plan_saved',context:'workspace'},{event:'saved_day',context:'workspace'}]);
     const upload = state.writes.find(write => write.url === '/api/portal/plans'); assert(upload.data.consent); assert.deepEqual(upload.data.state,draft);
     assert.equal(state.writes.filter(write => write.url === '/api/portal/plans').length,1);
   });

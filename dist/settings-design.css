@@ -206,6 +206,22 @@ body.account-page .account-next-step a { display:inline-flex; min-height:46px; a
   body.account-page .account-query input:focus { outline:3px solid var(--tok-acc); outline-offset:2px; }
   .account-home .account-next-step > a { width:100%; }
 }
+#saved-plans { scroll-margin-top:90px; }
+#account-plan-overview { margin-top:22px; color:var(--settings-ink); }
+.account-ledger { display:flex; justify-content:space-between; align-items:baseline; gap:10px; line-height:1.4; font-variant-numeric:tabular-nums; }
+.account-ledger span { color:#12674e; font-weight:650; flex:none; }
+#account-plan-overview progress { display:block; margin:8px 0; width:100%; height:10px; border:0; border-radius:8px; overflow:hidden; appearance:none; background:#e2ded6; accent-color:#16805f; }
+#account-plan-overview progress::-webkit-progress-bar { background:#e2ded6; }
+#account-plan-overview progress::-webkit-progress-value { background:#16805f; }
+#account-plan-overview progress::-moz-progress-bar { background:#16805f; }
+#account-plan-overview h3 { margin:20px 0 0; font-size:1.2rem; line-height:1.3; letter-spacing:-.015em; }
+.account-estimates { border-top:1px solid #d9c9bc; margin-top:18px; padding-top:6px; }
+.account-estimates summary { cursor:pointer; min-height:44px; padding-block:12px; font-weight:600; }
+.account-estimates a { display:inline-flex; align-items:center; min-height:44px; text-underline-offset:4px; color:var(--tok-acc-text); text-decoration:underline; }
+@media(max-width:520px) {
+  body.account-page #account-plan-overview:not([hidden]) + .account-next-step { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px 8px; }
+  #account-plan-overview + .account-next-step .portal-primary { grid-column:1/-1; white-space:normal; text-align:center; }
+}
 /* One account action at a time, including the handoff to email. */
 body.account-page .account-entry {
   max-width:466px; padding:28px 32px 12px; margin:clamp(20px,4vh,44px) auto 44px;

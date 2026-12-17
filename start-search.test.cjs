@@ -7,16 +7,16 @@ const catalog=Catalog.attachRegistry(Catalog.merge(require('./dist/data/pathways
 const plain=value=>JSON.parse(JSON.stringify(value));
 function environment(search=''){
  const elements=new Map(),events={};
- const element=id=>{if(!elements.has(id))elements.set(id,{id,innerHTML:'',textContent:'',hidden:false,value:'',checked:false,addEventListener(){},setAttribute(){},removeAttribute(){},closest(){return null;},querySelectorAll(){return[];},querySelector(){return {outerHTML:'<legend>Filter</legend>'};},focus(){}});return elements.get(id);};
+ const element=id=>{if(!elements.has(id))elements.set(id,{id,innerHTML:'',textContent:'',hidden:false,value:'',checked:false,addEventListener(){},setAttribute(){},removeAttribute(){},closest(){return null;},querySelectorAll(){return[];},querySelector(){return {outerHTML:'<legend>Filter</legend>',focus(){}};},focus(){}});return elements.get(id);};
  const location={search,pathname:'/portal.html',assigned:'',assign(value){this.assigned=value;}};
  const document={getElementById:element,addEventListener(name,callback){events[name]=callback;},querySelector(){return null;},body:{},activeElement:null};
  const window={document,location,DegreeJourney:Journey,DegreeSheet:Sheet,DegreeGuide:Guide,DegreeProgramOpportunities:require('./dist/program-opportunities.js'),addEventListener(){},scrollTo(){}};
- const context={window,document,location,URLSearchParams,URL,console,Intl,Map,Set,WeakMap,CSS:{escape:value=>value},history:{replaceState(_a,_b,value){location.assigned=value;}},localStorage:{getItem(){return null;},setItem(){}},DegreeProgramCatalog:Catalog,DegreeGuide:Guide,fetch:async()=>{throw Error('No network in this test');}};
+ const context={window,document,location,URLSearchParams,URL,console,Intl,Map,Set,WeakMap,CSS:{escape:value=>value},history:{replaceState(state,_b,value){this.state=state;location.assigned=value;}},localStorage:{getItem(){return null;},setItem(){}},DegreeProgramCatalog:Catalog,DegreeGuide:Guide,fetch:async()=>{throw Error('No network in this test');}};
  return {context,elements,events,location};
 }
 function start(search=''){
  const env=environment(search),source=fs.readFileSync('dist/start.js','utf8');
- const exposed='globalThis.frontDoor={setOpen:ids=>openIds=new Set(ids),setIndex:value=>index=value,setRows:value=>rows=value,filters,answers,sorted,card,openCredits,finishQuiz,planUrl,creditsUrl,syncUrl,renderDegree,renderQuiz,quizItem,goTo:value=>quizAt=value};';
+ const exposed='globalThis.frontDoor={setReviewed:ids=>reviewedIds=new Set(ids),setOpen:ids=>openIds=new Set(ids),setIndex:value=>index=value,setRows:value=>rows=value,filters,answers,sorted,card,openCredits,finishQuiz,planUrl,creditsUrl,syncUrl,renderDegree,renderQuiz,quizItem,goTo:value=>quizAt=value};';
  vm.runInNewContext(source.replace('(async()=>{try{',exposed+'\n(async()=>{try{'),env.context);
  env.api=env.context.frontDoor;env.api.setIndex(library);return env;
 }
@@ -56,4 +56,58 @@ test('a conflicting filter has a removable chip and recovery keeps the school an
  env.events.click({target:{id:'start-keep-search'}});
  assert.match(html('start-results'),/Western Governors/);assert.doesNotMatch(html('start-results'),/Southern New Hampshire/);
  assert.equal(env.api.filters.confirm,true);assert.equal(env.location.assigned,'start.html?q=WGU&sort=cost');
+});
+
+
+test('compare only two reviewed options across searches, without sending search terms or saving a plan',()=>{
+ const env=start(),get=id=>env.elements.get(id);
+ const ids=['a','b','c','confirm','hold'],rows=ids.map(id=>({id,title:id+' Business',school:'College '+id,level:'bachelor',modalities:['online']}));
+ env.api.setRows(rows);env.api.setOpen(ids.slice(0,4));env.api.setReviewed(ids.slice(0,3));
+ env.api.setIndex({plans:{confirm:{tier:'confirmation'}},subjects:{}});
+ env.api.filters.q='Business';env.api.renderDegree();
+ const toggle=(id,remove=false)=>env.events.click({target:{closest:()=>({dataset:remove?{compareRemove:id}:{comparePlan:id}})}});
+ const selection=()=>plain(env.context.history.state.compare);
+ const result=get('start-results');
+ assert.doesNotMatch(result.innerHTML,/data-compare-plan="(confirm|hold)"/);
+ assert.match(result.innerHTML,/data-compare-plan="a"/);
+ toggle('a');assert.equal(get('start-compare-link').hidden,true);
+ env.api.filters.q='College b';env.api.renderDegree();
+ toggle('b');assert.deepEqual(selection(),['a','b']);
+ assert.equal(get('start-compare-link').href,'compare-plans.html?from=courses&degree=a&degree=b');
+ toggle('c');assert.deepEqual(selection(),['a','b']);
+ toggle('a',true);assert.deepEqual(selection(),['b']);
+ toggle('confirm');toggle('hold');toggle('unknown');assert.deepEqual(selection(),['b']);
+ toggle('b');assert.deepEqual(selection(),[]);assert.equal(get('start-compare').hidden,true);
+ assert.equal(get('start-help-compare').href,'compare-plans.html?from=courses');
+});
+
+test('measure a successful degree search once without search terms, quiz visits or hidden results',()=>{
+ const calls=[],setup=search=>{
+   const env=start(search);env.context.window.DegreeGrowth={milestone:(...args)=>calls.push(args)};
+   env.api.setRows([{id:'a',title:'Business',school:'College',level:'bachelor',modalities:['online']}]);
+   return env;
+ };
+ const env=setup('');env.api.renderDegree();
+ env.api.filters.q='absent';env.api.renderDegree();
+ const quiz=setup('?from=quiz');quiz.api.filters.level='bachelor';quiz.api.renderDegree();
+ env.api.filters.q='business';env.elements.get('start-step-degree').hidden=true;env.api.renderDegree();
+ assert.deepEqual(calls,[]);
+ env.elements.get('start-step-degree').hidden=false;env.api.renderDegree();env.api.renderDegree();
+ assert.deepEqual(calls,[['search']]);
+});
+
+test('the credits step defers unanswered choices and names the action before submission',()=>{
+ const env=start(),p={id:'a',title:'Business',school:'College',modalities:['online']};
+ env.api.setIndex({plans:{a:{start:{outside:30,total:120}}},subjects:{}});
+ env.context.FormData=class{constructor(form){this.get=()=>form.value;}};
+ env.api.openCredits(p);
+ const form=env.elements.get('start-credits-form');
+ const submit=value=>{
+   form.value=value;form.onchange({target:form});form.onsubmit({preventDefault(){},target:form});
+   return [env.elements.get('start-credits-next').textContent,env.location.assigned];
+ };
+ assert.deepEqual(submit(null),['See my plan','portal.html?usePlan=a&then=later']);
+ assert.deepEqual(submit('none'),['See my plan','portal.html?usePlan=a&then=none']);
+ assert.deepEqual(submit('some'),['Enter my courses','portal.html?usePlan=a&then=some']);
+ assert.deepEqual(submit('upload'),['Upload my courses','portal.html?usePlan=a&then=upload']);
 });

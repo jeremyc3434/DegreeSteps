@@ -28,7 +28,7 @@ async function check(browser,width){
     });
     await json('/api/auth/signup',req=>{
       assert.equal(req.postDataJSON().returnTo,'/plan.html');
-      user={id:'owner',alias:'Alex'};return {ok:true,needsConfirmation:false};
+      user={id:'owner',alias:'Alex'};return {ok:true,needsConfirmation:false,user};
     });
     const page=await context.newPage();
     page.on('pageerror',e=>errors.push(e.message));page.setDefaultTimeout(22000);
@@ -70,7 +70,15 @@ async function check(browser,width){
     assert.equal(saves.length,1);assert.equal(saves[0].consent,true);
     assert.equal(saves[0].state.selectedPathwayId,selected);
     assert.equal(await page.evaluate(key=>sessionStorage.getItem(key),INTENT),null);
-    await dialog.locator('[data-plan-save-cancel]').click();
+    await fits();await capture('saved-next-step');
+    assert.equal(await dialog.getByRole('link',{name:'My saved plans'}).getAttribute('href'),'account.html#saved-plans');
+    const planNext=dialog.locator('[data-plan-save-next="plan"]');
+    const arm=(await planNext.innerText())==='What should I do next?'?'b':'a';
+    await Promise.all([page.waitForResponse(r=>r.url()===origin+'/api/growth/events'&&r.request().postDataJSON().event==='trial_action_'+arm),planNext.click()]);
+    for(const event of ['entry_day','search_day','entry_to_search','search_to_plan','plan_day','signup_day','plan_to_signup','signup_to_save','saved_day','trial_next_'+arm,'save_next_clicked','trial_action_'+arm])
+      assert.deepEqual(events.filter(item=>item.event===event),[{event,context:'workspace'}],event);
+    assert.equal(await dialog.isVisible(),false);
+    await page.waitForFunction(()=>document.activeElement.matches('#plan-next-action .primary, .starter-plan-actions [data-starter-action].primary, #sheet-grid'));
     const previous=await read();
     const other='liberty-criminal-justice-online';
     const switchURL=origin+'/portal.html?usePlan='+other+'&then=save';

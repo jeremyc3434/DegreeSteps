@@ -109,14 +109,64 @@
       revision++; clearPending(); model=null; opener?.focus?.();
     });
   }
+  function hasDegree(draft) {
+    return draft.sheet?.isExample!==true && Boolean(draft.selectedPathwayId||draft.profile.pathwayId);
+  }
+  function courseCount(draft) {
+    return draft.learning.length+' course'+(draft.learning.length===1?'':'s');
+  }
+  function savedNext(draft) {
+    if (!hasDegree(draft)) return draft.learning.length
+      ? {key:'matches',label:'See degrees that fit my courses',href:'start.html?sort=fit&fit=1'}
+      : {key:'degree',label:'Find a degree',href:'start.html'};
+    // The worksheet already prioritizes school review, missing information and
+    // the next eligible course. Never replace that advice with a guess.
+    const next=root.document.getElementById?.('plan-next-action');
+    const active=next ? next.dataset?.nextAction==='taking' : draft.learning.some(row=>row?.status==='in-progress');
+    if (active || (!next && draft.pace)) return draft.pace
+      ? {key:'week',label:'See this week',href:'week.html'}
+      : {key:'pace',label:'Set my weekly pace',href:'week.html'};
+    return {key:'plan',label:'Review my next step',href:'plan.html#plan-next-action'};
+  }
+  function followSaved() {
+    if (!model?.success) return;
+    const action=model.next;
+    const unchanged=JSON.stringify(root.DegreeAccount.deviceDraft())===model.review.snapshot;
+    close();
+    if (!unchanged) {
+      // Another tab changed the draft after the receipt. Offer the saved
+      // copy, never silently restore it over the newer work.
+      root.location.assign('account.html#saved-plans');
+      return;
+    }
+    let target;
+    if (action.key==='plan' && root.location.pathname==='/plan.html') {
+      target=root.document.querySelector?.('#plan-next-action .primary, .starter-plan-actions [data-starter-action].primary') || root.document.getElementById?.('sheet-grid');
+    } else if (action.href==='week.html' && root.location.pathname==='/week.html') {
+      target=root.document.querySelector?.('#week-setup:not([hidden]) #week-hours, #week-view:not([hidden]) #week-primary a');
+    }
+    if (!target || target.closest('[hidden]')) {root.location.assign(action.href);return;}
+    target.scrollIntoView({block:'center'});
+    target.focus({preventScroll:true});
+  }
+  function savedBody() {
+    const {next,linkWarning}=model;
+    return '<p class="plan-save-success" role="status">Saved to your account.</p>'+
+      (linkWarning?'<p>This browser could not link this saved plan. Open it from My saved plans.</p>':'')+
+      '<div class="plan-save-actions"><button type="button" class="plan-save-primary" data-plan-save-next="'+next.key+'">'+next.label+'</button></div>'+
+      '<div class="plan-save-links plan-save-finish"><a href="account.html#saved-plans">My saved plans</a>'+
+      '<button type="button" data-plan-save-cancel>Close</button></div>';
+  }
   function guestAccess({review,providers,estimateId,fromEmail},cancel){
     const google=providers.includes('google'),email=providers.includes('email');
     const alternative=fromEmail || estimateId?'':emailOption();
-    const title='<div class="plan-save-target"><strong>'+esc(review.title)+'</strong>'+
-      (review.draft.profile.school?'<span>'+esc(review.draft.profile.school)+'</span>':'')+'</div>';
+    const coursesOnly=!hasDegree(review.draft) && review.draft.learning.length>0;
+    const title='<div class="plan-save-target"><strong>'+esc(coursesOnly?courseCount(review.draft):review.title)+'</strong>'+
+      (!coursesOnly && review.draft.profile.school?'<span>'+esc(review.draft.profile.school)+'</span>':'')+'</div>';
     if(!google && !email)return title+'<p role="alert">Sign-in is temporarily unavailable. Your work is still here.</p>'+
       '<div class="plan-save-actions"><button type="button" class="plan-save-primary" data-plan-save-retry>Try again</button>'+cancel+'</div>'+alternative;
-    return title+'<p>When you continue, we’ll save this plan, including your courses and notes, to your private account.'+
+    const benefit=coursesOnly?'Keep your courses for future degree matches.':'Pick up on any device.';
+    return title+'<p>'+benefit+' Continuing saves your plan, including your courses and notes, to your private account.'+
       (estimateId?' Your estimated credits won’t count as completed courses.':'')+'</p>'+
       '<div class="plan-save-actions">'+
       (google?'<button type="button" class="plan-save-primary" data-plan-save-google>Continue with Google</button>':'')+
@@ -126,20 +176,25 @@
   function render() {
     if (!dialog || !model) return;
     const cancel = '<button type="button" class="plan-save-secondary" data-plan-save-cancel'+(model.saving?' disabled':'')+'>Keep working</button>';
+    const coursesOnly = model.review && !hasDegree(model.review.draft) && model.review.draft.learning.length>0;
     let body = '';
     if (model.loading) body = '<p role="status">Opening your plan…</p>' + cancel;
-    else if (model.success) body = '<p class="plan-save-success" role="status">Saved to your account.</p><p>'+esc(model.review.title)+'</p>'+(model.linkWarning?'<p>This browser could not link this saved plan. You can open it from My account.</p>':'')+'<div class="plan-save-actions"><button type="button" class="plan-save-primary" data-plan-save-cancel>Continue with my plan</button><a href="account.html">My saved plans</a></div>';
-    else if (!model.review || model.uncertain) body = '<p class="plan-save-error" role="alert">'+esc(model.error || 'Your private save options could not load.')+'</p><div class="plan-save-actions">'+(model.uncertain?'<a href="account.html">Check my saved plans</a>':'')+'<button type="button" class="plan-save-primary" data-plan-save-retry>'+(model.uncertain?'Reload save options':'Try again')+'</button>'+cancel+'</div>';
+    else if (model.success) body = savedBody();
+    else if (!model.review || model.uncertain) body = '<p class="plan-save-error" role="alert">'+esc(model.error || 'Your private save options could not load.')+'</p><div class="plan-save-actions">'+(model.uncertain?'<a href="account.html#saved-plans">Check my saved plans</a>':'')+'<button type="button" class="plan-save-primary" data-plan-save-retry>'+(model.uncertain?'Reload save options':'Try again')+'</button>'+cancel+'</div>';
     else if (!model.review.user) body=guestAccess(model,cancel);
     else {
       const review = model.review, name = review.user.displayName || review.user.alias || 'your signed-in account';
-      body = '<p>Private to '+esc(name)+'.</p><div class="plan-save-target"><strong>'+esc(review.title)+'</strong>'+(review.draft.profile.school?'<span>'+esc(review.draft.profile.school)+'</span>':'')+'<span>'+review.draft.learning.length+' saved course'+(review.draft.learning.length===1?'':'s')+'</span></div>'+
+      const target=coursesOnly?'<strong>'+courseCount(review.draft)+'</strong>':
+        '<strong>'+esc(review.title)+'</strong>'+(review.draft.profile.school?'<span>'+esc(review.draft.profile.school)+'</span>':'')+
+        '<span>'+review.draft.learning.length+' saved course'+(review.draft.learning.length===1?'':'s')+'</span>';
+      body = '<p>Private to '+esc(name)+'.</p><div class="plan-save-target">'+target+'</div>'+
         (review.conflict?'<p class="plan-save-note">A newer version is saved in your account. Open it, or save this plan separately.</p>':'')+
         (review.metadataUnavailable?'<p class="plan-save-note">We could not check the latest saved version. Save a separate plan to avoid replacing it.</p>':'')+
         (model.notice?'<p class="plan-save-note" role="status">'+esc(model.notice)+'</p>':'')+
-        '<form id="plan-save-form"><label class="plan-save-consent"><input type="checkbox" name="consent" required'+(model.saving?' checked disabled':'')+'><span>Save this private plan, including my courses and notes, to my account.</span></label><p class="plan-save-error" role="alert">'+esc(model.error || '')+'</p><div class="plan-save-actions"><button type="submit" class="plan-save-primary"'+(model.saving?' disabled':'')+'>'+(model.saving?'Saving…':review.updateAllowed?'Save changes':review.conflict?'Save as a new copy':'Save my plan')+'</button>'+cancel+'</div></form><div class="plan-save-links">'+(review.updateAllowed?'<button type="button" data-plan-save-copy'+(model.saving?' disabled':'')+'>Save as a new copy</button>':'')+'<a href="account.html">Review my saved plans</a></div>';
+        '<form id="plan-save-form"><label class="plan-save-consent"><input type="checkbox" name="consent" required'+(model.saving?' checked disabled':'')+'><span>Save this private plan, including my courses and notes, to my account.</span></label><p class="plan-save-error" role="alert">'+esc(model.error || '')+'</p><div class="plan-save-actions"><button type="submit" class="plan-save-primary"'+(model.saving?' disabled':'')+'>'+(model.saving?'Saving…':review.updateAllowed?'Save changes':review.conflict?'Save as a new copy':'Save my plan')+'</button>'+cancel+'</div></form><div class="plan-save-links">'+(review.updateAllowed?'<button type="button" data-plan-save-copy'+(model.saving?' disabled':'')+'>Save as a new copy</button>':'')+'<a href="account.html#saved-plans">Review my saved plans</a></div>';
     }
-    dialog.innerHTML = '<h2 id="plan-save-title" tabindex="-1">'+(model.success?'Plan saved.':'Save your plan')+'</h2>'+body;
+    const heading=model.success ? (coursesOnly?courseCount(model.review.draft):model.review.title) : (coursesOnly?'Save your courses':'Save your plan');
+    dialog.innerHTML = '<h2 id="plan-save-title" tabindex="-1">'+esc(heading)+'</h2>'+body;
     dialog.setAttribute('aria-busy',model.saving?'true':'false');
     if(model.review)root.DegreePlanEmail?.bindReview?.(dialog.querySelector('[data-plan-email-form]'),model.review.snapshot);
   }
@@ -166,6 +221,9 @@
             JSON.stringify(root.DegreeAccount.deviceDraft())!==review.snapshot)throw Error('Your draft changed. Close this dialog and check your current degree before saving.');
       }
       model = {loading:false,saving:false,review,error:'',notice:options.notice || '',fromEmail:options.fromEmail===true,estimateId,providers};render();dialog.querySelector('h2')?.focus();
+      if (options.confirmedEmail && review.user) {
+        try {root.DegreeGrowth?.milestone?.('signup');} catch {}
+      }
       if (options.returning && review.user) measure('save_signin_returned');
       if (!estimateId && options.fingerprint && review.user && !review.conflict && !review.metadataUnavailable) {
         const fingerprint=await draftHash(review.snapshot);
@@ -189,8 +247,12 @@
     try {
       const result = await guardedUpload(root.DegreeAccount,model.review,{consent:true,update:!asCopy&&model.review.updateAllowed});
       if (!result?.item?.id || !Number.isInteger(result.item.revision)) throw Error('We could not confirm the saved copy. Review My account before trying again.');
+      model.next=savedNext(model.review.draft);
       model.saving=false;model.success=true;model.linkWarning=result.linkSaved===false;clearPending();
       measure('account_plan_saved');
+      try {
+        if (model.next.key==='plan' && root.DegreeGrowth?.nextStepVariant?.()==='b') model.next.label='What should I do next?';
+      } catch {}
       render();dialog.querySelector('h2')?.focus();
     } catch (error) {
       if (!model.success) measure('save_failed');
@@ -207,9 +269,10 @@
     if (initialized || !root.document || !safePage(root.location?.pathname,root.location?.origin)) return;
     initialized=true;
     root.document.addEventListener('click',async event=>{
-      const button=event.target?.closest?.('[data-open-plan-save],[data-plan-save-cancel],[data-plan-save-retry],[data-plan-save-signin],[data-plan-save-signup],[data-plan-save-google],[data-plan-save-copy]');if(!button)return;
+      const button=event.target?.closest?.('[data-open-plan-save],[data-plan-save-next],[data-plan-save-cancel],[data-plan-save-retry],[data-plan-save-signin],[data-plan-save-signup],[data-plan-save-google],[data-plan-save-copy]');if(!button)return;
       const has=name=>Object.prototype.hasOwnProperty.call(button.dataset || {},name);
       if(has('openPlanSave')){event.preventDefault();open();}
+      else if(has('planSaveNext'))followSaved();
       else if(has('planSaveCancel'))close();
       else if(has('planSaveRetry'))open({estimateId:model?.estimateId,fromEmail:model?.fromEmail});
       else if(has('planSaveSignin')||has('planSaveSignup')||has('planSaveGoogle')){
@@ -246,7 +309,7 @@
       clearPending();
       root.DegreeAccountReturn?.clear(storage());
       root.history?.replaceState(root.history.state,'',root.location.pathname);
-      if(meaningfulDraft(root.DegreeAccount?.deviceDraft()))open({notice:'Review this plan before saving it to your account.'});
+      if(meaningfulDraft(root.DegreeAccount?.deviceDraft()))open({confirmedEmail:true,notice:'Review this plan before saving it to your account.'});
       return;
     }
     const pending=readIntent();
