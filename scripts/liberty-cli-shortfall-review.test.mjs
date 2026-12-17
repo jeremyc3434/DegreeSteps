@@ -291,7 +291,7 @@ test('the actual History factory compilation preserves its separate proof, raw r
 test('History retained evidence cannot extend this route to a different degree, catalog or elective allocation',async()=>{
   const original=await originalHistoryModel();
   for(const patch of [{id:'curriculum-liberty-human-services-bs-online'},{format:'Residential'},{catalogYear:'2025-2026'},{appliedTransferWaiver:{minimumQualifyingTransferCredits:60}}]){
-    const changed=Object.assign(clone(original),patch);assert.equal(apply(changed),changed);
+    const changed=Object.assign(clone(original),patch);assert.equal(apply(changed,historyReview),changed);
   }
   const noRoom=clone(original);noRoom.requirements.find(row=>row.freeElective).credits+=3;
   assert.throws(()=>apply(noRoom),/free elective allocation changed/);

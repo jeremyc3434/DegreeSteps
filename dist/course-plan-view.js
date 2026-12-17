@@ -372,6 +372,20 @@
     const clean=node=>{delete node._owned;delete node._references;node.children.forEach(clean);};roots.forEach(clean);
     return {sections:roots,issues};
   }
+  // In a category choice, the catalog's featured course is only an example.
+  // Show the actual receiving code only when the award and degree placement agree.
+  function displayRequirementCode(program, requirement, row) {
+    const option=row.option, placement=option?.degreePlacementEvidence, mapping=option?.mappingEvidence;
+    if (!requirement?.featuredCourseCode || requirement.allocationType!=='category-choice' || option?.provider==='University') return text(row.code);
+    const code=text(option?.receivingCode);
+    if (code && placement?.placementType==='general-category' && placement.modelId===program.id &&
+        placement.requirementId===requirement.id && placement.receivingCode===code && mapping?.receivingCode===code &&
+        placement.credits===row.credits && mapping.credits===row.credits && placement.creditSystem===program.creditSystem &&
+        mapping.creditSystem===program.creditSystem && placement.modality===text(program.format).toLowerCase() &&
+        mapping.provider===option.provider && mapping.providerCourseCode===option.code) return code;
+    return '';
+  }
+
   function build(draft, courseCatalog = {}) {
     const creditView = creditProjection(draft); draft = creditView.draft;
     const groups = {transfer:[],universityRequired:[],universityReserved:[],unmapped:[],completed:[]};
@@ -384,18 +398,20 @@
       const record = recordFor(row,option,program,records,match,group);
       const provider = group === 'unmapped' ? '' : text(record?.provider) || text(option.provider) || 'Original coursework';
       const title = group === 'unmapped' ? text(requirement?.categoryLabel) || text(row.title) : text(record?.title) || text(option.title) || text(row.title);
-      const bundle = text(option.bundleId) || null, source = sourceRecords(row,option,program);
+      const displayCode = displayRequirementCode(program,requirement,row);
+      const displayedRow = displayCode===row.code ? row : {...row,code:displayCode};
+      const bundle = text(option.bundleId) || null, source = sourceRecords(displayedRow,option,program);
       const original = option.sourceCreditStatus === 'unknown' ? originalQuantity(option,record) : null;
       const sourceCredits = original ? original.credits : group === 'completed' && record ? (known(record.credits) ? record.credits : null) : known(option.bundleCredits) ? option.bundleCredits : known(option.sourceCredits) ? option.sourceCredits : known(option.credits) ? option.credits : null;
       const entry = {
         id:row.requirementId, requirementId:row.requirementId, requirementIds:[row.requirementId],
         kind:group,category:text(requirement?.category),
-        requirements:[{id:row.requirementId,code:text(row.code),title:text(requirement?.categoryLabel) || text(row.title),category:text(requirement?.category),credits:known(row.credits) ? row.credits : 0}],
+        requirements:[{id:row.requirementId,code:displayCode,title:text(requirement?.categoryLabel) || text(row.title),category:text(requirement?.category),credits:known(row.credits) ? row.credits : 0}],
         title,provider,credits:known(row.credits) ? row.credits : 0,sourceCredits,code:text(record?.code) || text(option.code),
         ...(creditView.balance && typeof row.nativeRequirementCredits === 'number' ? {nativeRequirementCredits:row.nativeRequirementCredits,creditBalanceDerived:creditView.balance.balanceRequirementIds.includes(row.requirementId)} : {}),
         ...(group === 'unmapped' ? {courseUrl:null,providerUrl:null,providerLinkLabel:''} : links(record || option,provider,courseCatalog)),
         evidenceUrl:source.map(item => safeURL(item.url)).find(Boolean) || (group === 'unmapped' ? null : safeURL(option.url)),
-        evidenceLabel:(group!=='completed'&&!['confirmed','reported'].includes(row.status)&&(group!=='unmapped'||reviewKind(requirement,option,null)==='choose')&&reviewLabel(requirement,option,reviewMap(program)))||mappingEvidence(row,option,source,group,creditView.balance),
+        evidenceLabel:(group!=='completed'&&!['confirmed','reported'].includes(row.status)&&(group!=='unmapped'||reviewKind(requirement,option,null)==='choose')&&reviewLabel(requirement,option,reviewMap(program)))||mappingEvidence(displayedRow,option,source,group,creditView.balance),
         ...(text(option.planNotice)?{planNotice:text(option.planNotice)}:{}),
         conditions:unique([...list(row.conditions),...list(option.conditions),text(row.notes),text(row.prerequisiteNotes),text(requirement?.prerequisiteNotes)]),
         status:group === 'completed' ? row.status : progressState(row,option,program,record,group) === 'in-progress' ? 'in-progress' : row.status,
@@ -419,5 +435,5 @@
     const curriculum=curriculumHierarchy(draft,sections(draft,allocations),allocations);
     return {groups,totals,progress:progressLedger(draft),sections:curriculum.sections,curriculumIssues:curriculum.issues};
   }
-  return Object.freeze({build,progress,paceCourses,visibleRows,reviewKind,reviewLabel,reviewMap,courseLinks:(course,catalog)=>links(course,course?.provider,catalog)});
+  return Object.freeze({build,displayRequirementCode,progress,paceCourses,visibleRows,reviewKind,reviewLabel,reviewMap,courseLinks:(course,catalog)=>links(course,course?.provider,catalog)});
 }));

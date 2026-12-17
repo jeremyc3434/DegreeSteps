@@ -15,9 +15,9 @@
   ],
   "review": {
     "status": "migrated",
-    "source": "content/curricula/snapshots/liberty/liberty-residential-psychology-baseline-2026-11-25.json",
-    "reviewedOn": "2026-11-25",
-    "reviewId": "liberty-residential-psychology-baseline-2026-11-25",
+    "source": "content/research-batches/liberty-residential-psychology-placements-2026-12-13.json",
+    "reviewedOn": "2026-12-13",
+    "reviewId": "liberty-residential-psychology-placements-2026-12-13",
     "baselineReviewStatus": "reviewed"
   },
   "modelFields": {
@@ -172,8 +172,8 @@
       "All four religion courses with conditional transfer waivers remain in this baseline.",
       "RLGN 105 and EVAN 101 may be waived for at least 45 undergraduate transfer credits; individual university evaluation is required.",
       "THEO 201 and THEO 202 may also be waived for at least 60 undergraduate transfer credits; individual university evaluation is required.",
-      "The reviewed baseline selects 60 credits in exact campus receiving awards and 60 credits at Liberty. Its 51-credit major retains 27 institutional credits; 39 required upper-level major credits remain counted at their receiving level.",
-      "Five free electives propose distinct unused residential PSYC 305, 306, 307, 308 and 309 courses. PSYC 305 is completed before PSYC 307, 308 and 309; PSYC 101 and 255 are already required. These are optional named baseline choices within the published unrestricted free-elective block.",
+      "This schedule proposes 75 transfer credits and 45 at Liberty. You take 27 of the 51 major credits at Liberty. The major counts 39 upper-level credits and PSYC 305 adds three more.",
+      "Four open electives use GOVT 220, CJUS 200, PHIL 201 and PHIL 210. You can still choose the earlier PSYC 306 through 309 electives. Complete PSYC 305 before PSYC 307, 308 or 309 and meet their other prerequisites.",
       "PSYC 497 is the published fixed 3-credit Special Topics in Psychology course, with PSYC 101/255 chosen from its documented prerequisite alternatives. Actual section availability remains an individual registration step."
     ],
     "unresolved": [
@@ -355,13 +355,13 @@
     "evidenceCheckedOn": "2026-11-25",
     "reviewedBaselineChoices": {
       "version": 1,
-      "reviewId": "liberty-residential-psychology-baseline-2026-11-25",
+      "reviewId": "liberty-residential-psychology-placements-2026-12-13",
       "modelId": "curriculum-liberty-psychology-bs-residential",
       "format": "Residential",
       "creditSystem": "semester",
       "totalCredits": 120,
       "catalogYear": "2026-2027",
-      "checkedOn": "2026-11-25",
+      "checkedOn": "2026-12-13",
       "sourceIds": [
         "liberty-residential-psychology-baseline-2026-11-25-degree-policy",
         "liberty-residential-psychology-baseline-2026-11-25-psyc"
@@ -388,10 +388,10 @@
         "free-electives-4": "liberty-residential-psychology-baseline-2026-11-25-soph-0029-free-electives-4",
         "free-electives-5": "liberty-residential-psychology-baseline-2026-11-25-soph-0080-free-electives-5",
         "free-electives-6": "liberty-residential-psychology-baseline-2026-11-25-university-psyc-305",
-        "free-electives-7": "liberty-residential-psychology-baseline-2026-11-25-university-psyc-306",
-        "free-electives-8": "liberty-residential-psychology-baseline-2026-11-25-university-psyc-307",
-        "free-electives-9": "liberty-residential-psychology-baseline-2026-11-25-university-psyc-308",
-        "free-electives-10": "liberty-residential-psychology-baseline-2026-11-25-university-psyc-309",
+        "free-electives-7": "studycom-sdcm-0042",
+        "free-electives-8": "studycom-sdcm-0067",
+        "free-electives-9": "sophia-soph-0027",
+        "free-electives-10": "sophia-soph-0065",
         "univ-101": "university-univ-101",
         "rlgn-105": "university-rlgn-105",
         "evan-101": "university-evan-101",
@@ -399,7 +399,7 @@
         "bibl-110": "university-bibl-110",
         "theo-201": "university-theo-201",
         "theo-202": "university-theo-202",
-        "inft-110": "university-inft-110",
+        "inft-110": "studycom-sdcm-0162",
         "psyc-354": "university-psyc-354",
         "psyc-310": "university-psyc-310",
         "psyc-320": "university-psyc-320",
@@ -413,18 +413,19 @@
       }
     },
     "residentialPsychologyBaselineReview": {
-      "id": "liberty-residential-psychology-baseline-2026-11-25",
-      "checkedOn": "2026-11-25",
-      "reviewPacket": "content/curricula/snapshots/liberty/liberty-residential-psychology-baseline-2026-11-25.json",
+      "id": "liberty-residential-psychology-placements-2026-12-13",
+      "checkedOn": "2026-12-13",
+      "reviewPacket": "content/research-batches/liberty-residential-psychology-placements-2026-12-13.json",
       "personalAwardsCreated": 0,
       "numericAlternativeCapInvented": false,
       "onlineReceivingAwardsInherited": false,
       "retainedTechnologyCredits": 3,
       "retainedReligionCredits": 12,
       "majorResidencyBasisCredits": 51,
-      "expectedOutsideCredits": 60,
-      "expectedInstitutionCredits": 60,
-      "catalogExcerptCapture": "content/source-captures/aea0a649bf4ea796.txt"
+      "expectedOutsideCredits": 75,
+      "expectedInstitutionCredits": 45,
+      "catalogExcerptCapture": "content/source-captures/aea0a649bf4ea796.txt",
+      "previousReviewPacket": "content/curricula/snapshots/liberty/liberty-residential-psychology-baseline-2026-11-25.json"
     }
   },
   "modelSourceIds": [
@@ -838,7 +839,7 @@
       "clep-clep-0003-to-cstu-101-2"
     ]},
     {"id":"inft-110","code":"INFT 110","title":"Computer Concepts and Applications","credits":3,"category":"general","group":"technology","upper":false,"sourceIds":["liberty-psychology-bs-residential-2026","liberty-residential-approved-gened-expansion-2026"],"allowedCourseCodes":["INFT 110","INFT 111"],"choiceNote":"The proposed route takes INFT 110 for 3 credits from the official residential approved list. INFT 111 is the published alternative. No assessment waiver is assumed.","selectionRequired":false,"optionRows":[
-      "study-com-sdcm-0162-to-inft-110-2",
+      "liberty-residential-psychology-placements-2026-12-13-sdcm-0162",
       "study-com-sdcm-0162-to-inft-110-5@requirement-id"
     ]},
     {"id":"biol-102","code":"BIOL 102","title":"Principles of Human Biology","credits":3,"category":"major","group":"major-foundations","upper":false,"sourceIds":["liberty-psychology-bs-residential-2026"],"selectionRequired":false,"optionRows":[
@@ -1601,7 +1602,7 @@
       "straighterline-oosl-0108-to-math-115-2@elective-block",
       "clep-clep-0004-to-math-115-2@elective-block",
       "sophia-soph-0071-to-govt-220-2@elective-block",
-      "study-com-sdcm-0042-to-govt-220-2@elective-block",
+      "liberty-residential-psychology-placements-2026-12-13-sdcm-0042",
       "straighterline-oosl-0063-to-govt-220-2@elective-block",
       "clep-clep-0007-to-govt-220-2@elective-block",
       "sophia-soph-0016-to-envr-215-3@elective-block",
@@ -1782,7 +1783,7 @@
       "study-com-sdcm-0243-to-phil-210-2@elective-block",
       "sophia-soph-0065-to-phil-210-6@elective-block",
       "sophia-soph-0090-to-cjus-200-2@elective-block",
-      "study-com-sdcm-0067-to-cjus-200-2@elective-block",
+      "liberty-residential-psychology-placements-2026-12-13-sdcm-0067",
       "straighterline-oosl-0004-to-cjus-200-2@elective-block",
       "study-com-sdcm-0177-to-cjus-230-2@elective-block",
       "study-com-sdcm-0128-to-cjus-310-2@elective-block",
@@ -1891,7 +1892,7 @@
       "study-com-sdcm-0048-to-soci-200-3@elective-block",
       "straighterline-oosl-0035-to-soci-200-3@elective-block",
       "clep-clep-0026-to-soci-200-3@elective-block",
-      "sophia-soph-0027-to-phil-201-5@elective-block",
+      "liberty-residential-psychology-placements-2026-12-13-soph-0027",
       "straighterline-oosl-0060-to-phil-201-3@elective-block",
       "sophia-soph-0027-to-phil-201-8@elective-placement",
       "straighterline-oosl-0060-to-phil-201-4@elective-block",
@@ -2012,7 +2013,7 @@
       "straighterline-oosl-0060-to-phil-201-3@elective-block",
       "sophia-soph-0027-to-phil-201-8@elective-placement",
       "straighterline-oosl-0060-to-phil-201-4@elective-block",
-      "sophia-soph-0065-to-phil-210-5@elective-block",
+      "liberty-residential-psychology-placements-2026-12-13-soph-0065",
       "study-com-sdcm-0243-to-phil-210-2@elective-block",
       "sophia-soph-0065-to-phil-210-6@elective-block",
       "sophia-soph-0090-to-cjus-200-2@elective-block",

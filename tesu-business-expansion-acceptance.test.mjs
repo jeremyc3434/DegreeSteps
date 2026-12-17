@@ -37,9 +37,9 @@ const sum=(rows,predicate=()=>true)=>rows.filter(predicate).reduce((total,row)=>
 const group=row=>row.subgroup||row.group||'';
 const area=row=>/^area-(?:of-)?study$/.test(group(row));
 const candidates=[
- {id:'curriculum-tesu-bsba-human-resources-organizational-management',slug:'bsba-human-resources-organizational-management',route:'tesu-bsba-human-resources-organizational-management',areaCodes:['MAN-3310','MAN-3110','PSY-3600','PSY-3630','SOC-3620','MAN-4250'],chains:[['MAN-3310','MAN-2100'],['PSY-3630','SOC-1010']],measuredOutside:66,measuredUniversity:54},
+ {id:'curriculum-tesu-bsba-human-resources-organizational-management',slug:'bsba-human-resources-organizational-management',route:'tesu-bsba-human-resources-organizational-management',areaCodes:['MAN-3310','MAN-3110','PSY-3600','PSY-3630','SOC-3620','MAN-4250'],chains:[['MAN-3310','MAN-2100'],['PSY-3630','SOC-1010']],measuredOutside:72,measuredUniversity:48},
  {id:'curriculum-tesu-bsba-marketing',slug:'bsba-marketing',route:'tesu-bsba-marketing',areaCodes:['MKT-4110','MKT-4790','MKT-3060','MKT-3350','MKT-4410','MAN-4320'],chains:[],heldFormalPrerequisite:'MAR-3060'},
- {id:'curriculum-tesu-bs-general-management',slug:'bs-general-management',route:'tesu-bs-general-management',areaCodes:['MAN-3110','MAN-3310','FIN-3310','FIN-3340','MKT-4110','MKT-4790'],chains:[['MAN-3310','MAN-2100']],measuredOutside:66,measuredUniversity:54}
+ {id:'curriculum-tesu-bs-general-management',slug:'bs-general-management',route:'tesu-bs-general-management',areaCodes:['MAN-3110','MAN-3310','FIN-3310','FIN-3340','MKT-4110','MKT-4790'],chains:[['MAN-3310','MAN-2100']],measuredOutside:72,measuredUniversity:48}
 ];
 const coreCodes=['ACC-1010','ACC-1020','CIS-1070','LAW-2010','MAN-2100','MKT-2010','FIN-3010','ECO-1110','ECO-1120','BUS-2100','STA-2010','MAN-3730','MAN-3720','BUS-4210'];
 async function modelFor(id){

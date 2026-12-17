@@ -85,13 +85,19 @@ export async function validateLibertyCLIShortfallCaptures(review,{base=root}={})
  const referenceIds=new Map([...amendment.sources,...original.sources,...review.sources].map(source=>[source.id,source]));
  for(const target of review.targets){
   for(const id of target.freeElectiveSourceIds){
-   const source=review.sources.find(item=>item.id===id);if(!source.reviewSnapshotPath)continue;
+   const source=review.sources.find(item=>item.id===id);
+   const scope=reviewedScopes.get(target.modelId);
+   if(scope.captureSha256)assert(source.reviewSnapshotPath&&source.roles.includes('program-free-elective-range'),'A degree-specific catalog capture is required.');
+   if(!source.reviewSnapshotPath)continue;
    const snapshot=(await retainedJSON(base,source.reviewSnapshotPath,source.reviewSnapshotSha256)).value;
-   assert(snapshot.id==='liberty-history-online-baseline-2026-11-24'&&snapshot.modelId===target.modelId&&snapshot.catalogYear===target.catalogYear&&snapshot.format===target.format&&snapshot.totalCredits===120&&snapshot.checkedOn===source.checkedOn&&snapshot.allocationReview?.freeElectiveCredits===target.balance.freeElectiveRange.allocatedBeforeBalance,'Retained exact History scope and allocation changed.');
-   const retainedSource=list(snapshot.sources).find(item=>item.id===source.id);
-   assert(retainedSource?.url===source.url&&retainedSource.checkedOn===source.checkedOn&&retainedSource.capture===source.capturePath&&retainedSource.captureContentHash==='sha256:'+source.captureSha256&&list(snapshot.quotes).some(quote=>quote.sourceId===source.id&&normalized(quote.text)===normalized(source.shortQuote)),'Retained program URL, quote and capture binding changed.');
    const file=resolve(base,source.capturePath),info=await lstat(file);assert(info.isFile()&&!info.isSymbolicLink()&&info.size>0&&info.size<=8*1024*1024,'Retain bounded source text.');const bytes=await readFile(file);assert.equal(digest(bytes),source.captureSha256,'Retained program capture bytes changed.');
    assert(normalized(bytes.toString('utf8')).includes(normalized(source.shortQuote)),'The exact elective range must appear in retained source text.');
+   if(scope.captureSha256)await verifyDegreeEvidence(base,scope,source,normalized(bytes.toString('utf8')),snapshot);
+   else{
+    assert(snapshot.id==='liberty-history-online-baseline-2026-11-24'&&snapshot.modelId===target.modelId&&snapshot.catalogYear===target.catalogYear&&snapshot.format===target.format&&snapshot.totalCredits===120&&snapshot.checkedOn===source.checkedOn&&snapshot.allocationReview?.freeElectiveCredits===target.balance.freeElectiveRange.allocatedBeforeBalance,'Retained exact History scope and allocation changed.');
+    const retainedSource=list(snapshot.sources).find(item=>item.id===source.id);
+    assert(retainedSource?.url===source.url&&retainedSource.checkedOn===source.checkedOn&&retainedSource.capture===source.capturePath&&retainedSource.captureContentHash==='sha256:'+source.captureSha256&&list(snapshot.quotes).some(quote=>quote.sourceId===source.id&&normalized(quote.text)===normalized(source.shortQuote)),'Retained program URL, quote and capture binding changed.');
+   }
   }
   const offering=original.courses.find(course=>course.identityId===target.sourceIdentityId);assert(offering&&code(offering.code)===code(target.providerCode)&&offering.sourceCredits===3&&offering.sourceCreditSystem==='semester'&&offering.academicSchool==='Leadership Excellence School'&&offering.sourceUpper===null,'The actual original LES source offering must match.');
   const route=amendment.routes.find(route=>route.id===target.academicRoute.kind);assert(route?.collegeCreditRoute===true&&route.requiresLesAdmission===true&&route.fullDegreeEnrollmentRequired===false&&amendment.resolvedFacts.freeCdsAccountAloneEstablishesAcademicCredit===false,'Do not promote CDS units as LES semester credits.');
@@ -109,7 +115,77 @@ await validateLibertyCLIShortfallCaptures(libertyCLIShortfallReview);
 export const libertyCLIHistoryShortfallReview=frozen(JSON.parse(await readFile(resolve(root,historyReviewPath),'utf8')));
 await validateLibertyCLIShortfallCaptures(libertyCLIHistoryShortfallReview);
 
+// Reuse the retained LES and Liberty evidence, including the original three-credit
+// identity and the four-credit calculator entry. Each degree must independently
+// establish its own elective headroom and waiver language.
+const batchPath='content/research-batches/liberty-cli-placements-2026-12-13.json';
+const batch=frozen(JSON.parse(await readFile(resolve(root,batchPath),'utf8')));
+const waiverNotice='If Liberty accepts 60 or more incoming undergraduate credits, check your evaluation before taking THE 101. Liberty waives THEO 104 at that threshold. A waiver adds no credits to the 120 needed for graduation.';
+assert(batch.transferWaiversAssumed===false && batch.catalogYear==='2026-2027' && batch.format==='Online' && day(batch.checkedOn));
+await retainedJSON(root,reviewPath,batch.sharedEvidenceSha256);
+const placements=new Map();
+for(const placement of batch.placements){
+ const {modelId,minimum,maximum,allocatedBeforeBalance,outsideCredits}=placement;
+ assert(!reviewedScopes.has(modelId) && /^curriculum-liberty-[a-z0-9-]+-online$/.test(modelId));
+ assert([minimum,maximum,allocatedBeforeBalance,outsideCredits].every(Number.isSafeInteger)
+  && minimum>=0 && minimum<=allocatedBeforeBalance && allocatedBeforeBalance+1<=maximum
+  && outsideCredits>=0 && outsideCredits+3<=90,'The named balance must fit within the original degree.');
+ const freeElectiveSourceId=modelId+'-elective-range-20261213';
+ reviewedScopes.set(modelId,{...placement,universityCredits:120-outsideCredits,freeElectiveSourceId});
+}
+
+async function verifyDegreeEvidence(base,scope,source,text,metadata){
+ assert.equal(source.reviewSnapshotSha256,scope.metadataSha256);
+ assert.equal(source.captureSha256,scope.captureSha256);
+ assert.equal(source.url,scope.programUrl);
+ assert.equal(source.checkedOn,scope.checkedOn);
+ assert.equal(metadata.sha256,source.captureSha256);
+ assert.equal(source.shortQuote,'Choose '+scope.minimum+'-'+scope.maximum+' credit hours of Free Electives');
+ if(metadata.kind==='retained-catalog-excerpt'){
+  const universityCatalog=JSON.parse(await readFile(resolve(base,'content/source-captures/3ecdd73b31d300b6.json'),'utf8'));
+  assert(scope.modelId==='curriculum-liberty-healthcare-administration-bs-online'
+   && universityCatalog.status===200 && universityCatalog.finalUrl==='https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf'
+   && text.includes('program in fall 2026 through summer 2027')
+   && metadata.documentSha256===universityCatalog.documentSha256 && metadata.url===universityCatalog.finalUrl+'#page=644'
+   && metadata.retrievedOn===universityCatalog.fetchedAt.slice(0,10) && metadata.retrievedOn===source.checkedOn
+   && metadata.freshRetrievalClaimed===false && text.includes('Healthcare Administration (B.S.) Online'));
+  assert.deepEqual(metadata.pages,[644,645]);
+ }else{
+  assert(metadata.url===source.url && metadata.finalUrl===source.url && metadata.status===200 && metadata.fetchedAt.slice(0,10)===source.checkedOn);
+  assert(text.includes('Catalog 2026-2027'),'The program must match the reviewed catalog year.');
+ }
+ assert(/THEO 104 Introduction to Theology Survey (?:Hours )?(?:2 )?4\b/.test(text) && text.includes('120 Total hours')
+  && text.includes('Students transferring in 60 or more UG credit hours will also have the requirement of THEO 104 waived'),
+ 'Retain the original requirement, graduation total and transfer waiver.');
+}
+
+function scopedReview(placement){
+ const {modelId,programUrl,checkedOn,captureSha256,metadataSha256,minimum,maximum,allocatedBeforeBalance,outsideCredits}=placement;
+ const id=batch.id+'-'+modelId.slice('curriculum-liberty-'.length);
+ const sourceId=reviewedScopes.get(modelId).freeElectiveSourceId;
+ const stem='content/source-captures/'+captureSha256.slice(0,16);
+ const degree={id:sourceId,kind:'university',title:'Online degree requirements, transfer waivers and free electives',url:programUrl,
+  checkedOn,roles:['curriculum','degree-placement','program-free-elective-range'],
+  shortQuote:'Choose '+minimum+'-'+maximum+' credit hours of Free Electives',
+  reviewSnapshotPath:stem+'.json',reviewSnapshotSha256:metadataSha256,capturePath:stem+'.txt',captureSha256,freshRetrievalClaimed:false};
+ const shared=libertyCLIShortfallReview,original=shared.targets[0];
+ const target={...original,modelId,id:id+'-the101',newOptionId:id+'-les-the101',freeElectiveSourceIds:[sourceId],
+  balance:{...original.balance,requirementId:id+'-balance',optionId:id+'-inft151',freeElectiveRange:{minimum,maximum,allocatedBeforeBalance}},
+  baseline:{outsideCredits,universityCredits:120-outsideCredits,totalCredits:120},conditions:[waiverNotice,...original.conditions]};
+ const review={...shared,id,checkedOn:batch.checkedOn,targets:[target],sources:[
+  ...shared.sources.filter(source=>!source.roles.includes('program-free-elective-range')),degree]};
+ review.proofSha256=digest(JSON.stringify(body(review)));
+ return frozen(review);
+}
+for(const placement of batch.placements){
+ const review=scopedReview(placement);
+ await validateLibertyCLIShortfallCaptures(review);
+ placements.set(placement.modelId,review);
+}
+export const libertyCLIPlacementReviews=frozen([...placements.values()]);
+
 export function applyLibertyCLIShortfallReview(input,review){
+ if(review===undefined && placements.has(input?.id))review=placements.get(input.id);
  if(review===undefined)return applyLibertyCLIShortfallReview(applyLibertyCLIShortfallReview(input,libertyCLIShortfallReview),libertyCLIHistoryShortfallReview);
  validateLibertyCLIShortfallReview(review);const proof=verified.get(review.proofSha256);assert(proof,'Validate retained primary evidence before applying another review.');
  if(input?.school!=='Liberty University'||input?.auditProvenance?.status==='student-provided'||input?.appliedTransferWaiver||input?.derivedVariant||input?.transferWaiverVariant||input?.variantOf||input?.derivedFrom)return input;
@@ -121,13 +197,20 @@ export function applyLibertyCLIShortfallReview(input,review){
   const offering=proof.original.courses.find(course=>course.identityId===target.sourceIdentityId),row=list(model.requirements).find(row=>row.id===target.requirementId),old=list(row?.options).find(option=>option.id===target.fromOptionId);
   assert(row&&code(row.code)===code(target.receivingCode)&&row.credits===4&&!row.institutionalOnly&&!row.upperOnly&&old&&old.provider===target.provider&&code(old.code)===code(target.providerCode)&&code(old.receivingCode)===code(target.receivingCode)&&old.credits===4&&old.creditSystem==='semester','The native requirement and original four-credit receiving option must remain intact.');
   assert(old.sourceCredits==null||old.sourceCredits===3,'Do not overwrite a conflicting original quantity.');assert(old.sourceCreditSystem==null||old.sourceCreditSystem==='semester','Do not overwrite conflicting source units.');
+  const scope=reviewedScopes.get(target.modelId);
+  if(scope.programUrl){
+   assert(list(model.sources).some(s=>s.url===scope.programUrl && new URL(s.url).hostname==='catalog.liberty.edu' && (!s.kind||s.kind==='university')),'The degree must cite the reviewed program page.');
+   assert(!model.degreeCreditBalancePolicy || model.degreeCreditBalancePolicy.reviewedModelId===model.id);
+   if(Array.isArray(model.defaultProviders))model.defaultProviders=unique([...model.defaultProviders,target.provider]);
+  }
+  const waiverSources=scope.programUrl?target.freeElectiveSourceIds:[];
   const balance=target.balance;
   assert(!model.requirements.some(req=>req.id!==balance.requirementId&&(code(req.code)==='INFT151'||list(req.options).some(option=>code(option.receivingCode||option.code)==='INFT151'))),'The named balance course is already present.');
   const freeCredits=model.requirements.filter(req=>req.id!==balance.requirementId&&req.freeElective===true&&['elective','electives'].includes(req.category)).reduce((sum,req)=>sum+req.credits,0);assert.equal(freeCredits,balance.freeElectiveRange.allocatedBeforeBalance,'The reviewed free elective allocation changed.');
   const selectedSources=[...proof.original.sources.filter(source=>[...offering.identitySourceIds,...offering.unitProofSourceIds].includes(source.id)),...proof.amendment.sources.filter(source=>[...target.academicRoute.sourceIds,...target.gradeCriterion.sourceIds,...target.prerequisite.sourceIds].includes(source.id)),...review.sources];
   for(const source of selectedSources){const prior=sourceMap.get(source.id);assert(!prior||prior.url===source.url,'Source ID authority conflict.');const roles=target.academicRoute.sourceIds.includes(source.id)?unique([...list(source.roles),'provider-academic-route']):list(source.roles);sourceMap.set(source.id,{...clone(prior||{}),...clone(source),...(roles.length?{roles}: {})});}
   const evidenceIds=unique([target.mapSourceId,...offering.identitySourceIds,...offering.unitProofSourceIds,...target.academicRoute.sourceIds,...target.gradeCriterion.sourceIds,...target.prerequisite.sourceIds]);
-  const next={...clone(old),id:target.newOptionId,credits:3,sourceCredits:3,creditSystem:'semester',sourceCreditSystem:'semester',sourceCreditStatus:'verified',sourceUpper:null,upper:false,sourceCreditBasis:'Three original semester credits on the eligible LES academic route; the four-credit university receiving record remains separate.',sourceCreditVerification:{credits:3,creditSystem:'semester',sourceIds:unique([...offering.identitySourceIds,...offering.unitProofSourceIds])},identityCheckedOn:offering.reviewedOn,identityReviewId:proof.original.id,identitySourceIds:unique([...list(old.identitySourceIds),...offering.identitySourceIds]),unitProofSourceIds:clone(offering.unitProofSourceIds),sourceIds:unique([...list(old.sourceIds),...evidenceIds,...target.policySourceIds]),evidence:'published',mappingChecked:review.checkedOn,mappingReviewId:review.id,degreeLevels:['bachelor'],modalities:['online'],catalogs:[target.catalogYear],universityMapRecord:{provider:target.provider,providerCourseCode:code(target.providerCode),receivingCode:code(target.receivingCode),credits:4,creditSystem:'semester',sourceIds:[target.mapSourceId]},eligibilityReview:{reviewId:proof.amendment.id,reviewedOn:review.checkedOn,eligibleToStart:true,eligibleToStartScope:'The provider academic transfer-only route is documented. Personal admission, course completion, grade and university evaluation remain unresolved.',academicRoute:clone(target.academicRoute)},providerPrerequisiteReview:clone(target.prerequisite),minimumTransferGradeReview:clone(target.gradeCriterion),minimumTransferGrade:target.gradeCriterion.minimumLetterGrade.replace('−','-'),minimumTransferGradeSourceIds:unique([...target.gradeCriterion.sourceIds,...target.policySourceIds]),minScore:target.gradeCriterion.minimumProviderPercent,minScoreSourceIds:clone(target.gradeCriterion.sourceIds),conditions:clone(target.conditions),mappingScope:'Exact reviewed online degree placement with three original LES semester credits satisfying native four-credit course content under Liberty policy; one named university credit balances the degree total.',reviewedTargetId:target.id,reviewedProofSha256:review.proofSha256};
+  const next={...clone(old),id:target.newOptionId,credits:3,sourceCredits:3,creditSystem:'semester',sourceCreditSystem:'semester',sourceCreditStatus:'verified',sourceUpper:null,upper:false,sourceCreditBasis:'Three original semester credits on the eligible LES academic route; the four-credit university receiving record remains separate.',sourceCreditVerification:{credits:3,creditSystem:'semester',sourceIds:unique([...offering.identitySourceIds,...offering.unitProofSourceIds])},identityCheckedOn:offering.reviewedOn,identityReviewId:proof.original.id,identitySourceIds:unique([...list(old.identitySourceIds),...offering.identitySourceIds]),unitProofSourceIds:clone(offering.unitProofSourceIds),sourceIds:unique([...list(old.sourceIds),...evidenceIds,...target.policySourceIds,...waiverSources]),evidence:'published',mappingChecked:review.checkedOn,mappingReviewId:review.id,degreeLevels:['bachelor'],modalities:['online'],catalogs:[target.catalogYear],universityMapRecord:{provider:target.provider,providerCourseCode:code(target.providerCode),receivingCode:code(target.receivingCode),credits:4,creditSystem:'semester',sourceIds:[target.mapSourceId]},eligibilityReview:{reviewId:proof.amendment.id,reviewedOn:review.checkedOn,eligibleToStart:true,eligibleToStartScope:'The provider academic transfer-only route is documented. Personal admission, course completion, grade and university evaluation remain unresolved.',academicRoute:clone(target.academicRoute)},providerPrerequisiteReview:clone(target.prerequisite),minimumTransferGradeReview:clone(target.gradeCriterion),minimumTransferGrade:target.gradeCriterion.minimumLetterGrade.replace('−','-'),minimumTransferGradeSourceIds:unique([...target.gradeCriterion.sourceIds,...target.policySourceIds]),minScore:target.gradeCriterion.minimumProviderPercent,minScoreSourceIds:clone(target.gradeCriterion.sourceIds),conditions:clone(target.conditions),mappingScope:'Exact reviewed online degree placement with three original LES semester credits satisfying native four-credit course content under Liberty policy; one named university credit balances the degree total.',reviewedTargetId:target.id,reviewedProofSha256:review.proofSha256};
   // Migration reconstructs factory rows from this option. Declare the scoped
   // planned award now, so compileOption never derives a different evidence
   // shape from the separate historical four-credit university map.
@@ -140,7 +223,7 @@ export function applyLibertyCLIShortfallReview(input,review){
   model.degreeCreditBalancePolicy={enabled:true,kind:'liberty-reviewed-credit-shortfall-v1',reviewedModelId:model.id,reviewedCatalog:target.catalogYear,reviewedFormat:target.format,reviewId:review.id,checkedOn:review.checkedOn,creditSystem:'semester',minimumDegreeCredits:120,maxBalanceCredits:1,minimumTransferCreditRatio:2/3,automaticRepeatAllowed:false,repeatabilityEstablished:false,sourceIds:clone(target.policySourceIds),balanceCourseSourceIds:clone(target.balanceCourseSourceIds),freeElectiveSourceIds:clone(target.freeElectiveSourceIds),freeElectiveRange:clone(balance.freeElectiveRange),balanceRequirementIds:[balance.requirementId],writingIntensiveRequirementIds:[],historicalOnlyOptionIds:clone(target.historicalOnlyOptionIds),historicalOnlyReason:target.historicalOnlyReason,equivalencies:[{requirementId:row.id,nativeCredits:4,receivingContentCredits:4,awardedCredits:3,sourceCredits:3,sourceCreditSystem:'semester',options:[{optionId:next.id,provider:next.provider,code:next.code,sourceCredits:3,sourceCreditSystem:'semester',sourceIds:evidenceIds}]}]};
   assert(model.reviewedBaselineChoices?.optionSelections,'A reviewed starting baseline is required.');const baseline=model.reviewedBaselineChoices;
   model.reviewedBaselineChoices={...baseline,previousReviewId:baseline.previousReviewId||baseline.reviewId,reviewId:review.id,checkedOn:review.checkedOn,sourceIds:unique([...list(baseline.sourceIds),...evidenceIds,...target.policySourceIds,...target.balanceCourseSourceIds,...target.freeElectiveSourceIds]),optionSelections:{...baseline.optionSelections,[row.id]:next.id}};
-  const personalId=review.id+':personal-academic-route';model.unresolved=list(model.unresolved).filter(note=>note.id!==personalId);model.unresolved.push({id:personalId,owner:'student',status:'personal-task',sourceIds:unique([...target.academicRoute.sourceIds,...target.gradeCriterion.sourceIds,...target.prerequisite.sourceIds]),message:'Complete eligible LES transfer-only academic admission, MIN 100 before THE 101, earn at least C− (70%), and submit the official LES transcript for Liberty degree evaluation. No personal admission, grade, credit award, zero-cost route or completion date is assumed.'});
+  const personalId=review.id+':personal-academic-route';model.unresolved=list(model.unresolved).filter(note=>note.id!==personalId);model.unresolved.push({id:personalId,owner:'student',status:'personal-task',sourceIds:unique([...target.academicRoute.sourceIds,...target.gradeCriterion.sourceIds,...target.prerequisite.sourceIds,...waiverSources]),message:(scope.programUrl?waiverNotice+' ':'')+'Complete eligible LES transfer-only academic admission, MIN 100 before THE 101, earn at least C− (70%), and submit the official LES transcript for Liberty degree evaluation. No personal admission, grade, credit award, zero-cost route or completion date is assumed.'});
  }
  model.sources=[...sourceMap.values()];return model;
 }

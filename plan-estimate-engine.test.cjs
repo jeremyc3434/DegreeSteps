@@ -168,7 +168,7 @@ for(const [id,outside,university,terms,tuition,fees,tuitionAt12] of [
  ['curriculum-liberty-human-services-bs-online',63,57,4,23565,1496,23955],
  ['curriculum-liberty-psychology-addictions-online',69,51,3,20910,1147,21105]
 ])test('retained Liberty online baselines use their exact November24 standard-rate binding: '+id,()=>{
- const f=fixture(id,id===originalHistoryReview.modelId?originalHistorySelections:{}),before=JSON.stringify(f),result=Estimate.calculate(f);
+ const f=fixture(id,id===originalHistoryReview.modelId?originalHistorySelections:{'theo-104':'university-theo-104'}),before=JSON.stringify(f),result=Estimate.calculate(f);
  const binding=libertyBaselineRateReview.programs.find(item=>item.modelId===id),evidence=libertyBaselineRateReview.primaryEvidence;
  assert(binding&&f.program.sources.some(source=>source.url===binding.degreeUrl),'The exact degree has its own reviewed online catalog source');
  assert(f.program.sources.some(source=>source.url===evidence.url&&source.sha256===evidence.sha256),'The retained primary catalog supports the standard-rate scope');

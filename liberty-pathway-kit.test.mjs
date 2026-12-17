@@ -115,6 +115,7 @@ test('institution-wide rows are never wider than the data and reuse one award ac
   const exactCognates=row=>sharedCodes.has(row.receivingCode)?newCognates:row.receivingCode==='HIUS 222'?newCognates.slice(1):['ARTS 201','ARTS 202'].includes(row.receivingCode)?newCognates.slice(2):[];
 
   const campusReviewId='liberty-residential-psychology-baseline-2026-11-25';
+  const campusExtensionId='liberty-residential-psychology-placements-2026-12-13';
   const reviewedCampusSupersessions=[
     ['sophia-soph-0015-to-engl-101-2','engl-101'],
     ['sophia-soph-0024-to-coms-101-2','coms-101'],
@@ -138,10 +139,11 @@ test('institution-wide rows are never wider than the data and reuse one award ac
     ['sophia-soph-0022-to-hius-221-8','hius-221',[reviewedPrograms[0]],'conditional'],
     ['sophia-soph-0025-to-hius-222-8','hius-222',[reviewedPrograms[0]],'conditional']
   ].flatMap(([id,requirement,programs,evidence])=>programs.map(program=>[id+'|'+program+'|'+requirement,evidence])).concat(reviewedCampusSupersessions.map(([id,requirement])=>[id+'|psychology-bs-residential|'+requirement,'published']));
+  expectedSupersessions.push(['study-com-sdcm-0162-to-inft-110-2|psychology-bs-residential|inft-110','conditional']);
   const expected=new Map(expectedSupersessions),masters=rows.filter(row=>row.id.startsWith('liberty-online-baseline-'));
   assert.equal(masters.length,30);
   assert.deepEqual(masters.filter(row=>row.scope.programs.includes('interdisciplinary-aa-online')).map(row=>row.id).sort(),[...interdisciplinaryAAAwards].sort());
-  const packetPaths=['content/catalog/sophia-liberty-baseline-identities-reviewed-2026-11-18.json','content/catalog/liberty-extra-sophia-identities-reviewed-2026-11-24.json','content/curricula/snapshots/liberty/health-upper-provider-identities-2026-11-18-reviewed.json','content/catalog/liberty-psychology-study-identities-reviewed-2026-11-24.json','content/catalog/liberty-core-sophia-identities-reviewed-2026-11-24.json','content/catalog/liberty-core-study-identities-reviewed-2026-11-24.json','content/catalog/liberty-upper-psychology-study-identities-reviewed-2026-11-24.json'];
+  const packetPaths=['content/catalog/liberty-cj-study-identities-reviewed-2026-11-18.json','content/catalog/sophia-liberty-baseline-identities-reviewed-2026-11-18.json','content/catalog/liberty-extra-sophia-identities-reviewed-2026-11-24.json','content/curricula/snapshots/liberty/health-upper-provider-identities-2026-11-18-reviewed.json','content/catalog/liberty-psychology-study-identities-reviewed-2026-11-24.json','content/catalog/liberty-core-sophia-identities-reviewed-2026-11-24.json','content/catalog/liberty-core-study-identities-reviewed-2026-11-24.json','content/catalog/liberty-upper-psychology-study-identities-reviewed-2026-11-24.json'];
   const packets=new Map(await Promise.all(packetPaths.map(async path=>[path,await readJSON(resolve(root,path))]))),guide=await readJSON(resolve(root,'content/transfer-awards/snapshots/liberty-online-guide-awards-reviewed-2026-11-18.json'));
   const digest=source=>String(source?.sha256||source?.sourceContentHash||'').replace(/^sha256:/,'');
   for(const p of kit.programs)for(const r of p.requirements)for(const entry of list(r.optionRows)){const {row}=parsePlacement(entry);if(row){if(!placements.has(row))placements.set(row,[]);placements.get(row).push([p.slug,r.id]);}}
@@ -162,15 +164,16 @@ test('institution-wide rows are never wider than the data and reuse one award ac
       assert.equal(row.evidence,expected.get(key));
       const replacement=list(req.optionRows).map((entry,index)=>({entry:parsePlacement(entry),index})).find(({entry})=>{
         const candidate=rowIndex.get(entry.row);
-        return (masters.includes(candidate)||candidate?.mappingReviewId===campusReviewId)&&candidate.authored===true&&candidate.status==='published'&&inScope(candidate,p,kit)&&candidate.provider===row.provider&&candidate.code===row.code&&candidate.receivingCode===row.receivingCode&&candidate.credits===row.credits&&(candidate.creditSystem||candidate.impliedCreditSystem)===(row.creditSystem||row.impliedCreditSystem);
+        return (masters.includes(candidate)||[campusReviewId,campusExtensionId].includes(candidate?.mappingReviewId))&&candidate.authored===true&&candidate.status==='published'&&inScope(candidate,p,kit)&&candidate.provider===row.provider&&candidate.code===row.code&&candidate.receivingCode===row.receivingCode&&candidate.credits===row.credits&&(candidate.creditSystem||candidate.impliedCreditSystem)===(row.creditSystem||row.impliedCreditSystem);
       });
       assert.ok(replacement,`${row.id} is institution-wide but missing from ${p.slug}/${req.id}`);
       const candidate=rowIndex.get(replacement.entry.row),model=doc.models.find(model=>model.id===p.modelId),compiled=model.requirements.find(value=>value.id===req.id),option=compiled.options[replacement.index],sources=new Map(model.sources.map(source=>[source.id,source]));
-      if(candidate.mappingReviewId===campusReviewId){
+      if([campusReviewId,campusExtensionId].includes(candidate.mappingReviewId)){
+        const extension=row.id==='study-com-sdcm-0162-to-inft-110-2';
         assert.deepEqual(candidate.scope,{programs:['psychology-bs-residential'],levels:['bachelor'],modalities:['campus'],catalogs:['2026–2027']});
         const stamp=option.residentialPsychologyAwardReview,packet=packets.get(stamp?.originalIdentityReviewPath),course=packet?.courses.find(course=>(course.code||course.aceId)===option.code);
         assert.ok(stamp&&packet&&course,option.code+' retains a separately reviewed original course');
-        assert.equal(stamp.id,campusReviewId);assert.equal(stamp.checkedOn,'2026-11-25');assert.equal(stamp.campusAwardRowId,row.id);assert.equal(stamp.individualAwardsCreated,0);
+        assert.equal(stamp.id,extension?campusExtensionId:campusReviewId);assert.equal(stamp.checkedOn,extension?'2026-12-13':'2026-11-25');assert.equal(stamp.campusAwardRowId,row.id);assert.equal(stamp.individualAwardsCreated,0);
         assert.equal(option.provider,candidate.provider);assert.equal(option.code,candidate.code);assert.equal(option.receivingCode,candidate.receivingCode);assert.equal(option.credits,candidate.credits);assert.equal(option.creditSystem,'semester');
         assert.equal(option.sourceCredits,course.sourceCredits);assert.equal(option.sourceCreditSystem,course.sourceCreditSystem);assert.equal(option.sourceUpper,course.sourceUpper);assert.equal(String(option.courseVersion),String(course.aceVersion));
         assert.equal(option.providerCourseCode,course.providerCourseCode);assert.equal(option.recommendationStart,course.recommendationStart);assert.equal(option.recommendationEnd,course.recommendationEnd);

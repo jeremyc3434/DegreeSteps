@@ -80,7 +80,7 @@ test('a repeated subject is kept when avoiding it would add an outside course at
 
 test('baselines that repeated a subject avoid it with the same outside credits, known cost and courses per provider',()=>{
   const perProvider=plan=>{const seen=new Map();for(const r of plan.rows)if(r.option&&r.option.provider!=='University'&&r.status==='planned')seen.set(r.option.provider+'|'+r.option.code,r.option.provider);const c={};for(const p of seen.values())c[p]=(c[p]||0)+1;return c;};
-  const expected={'curriculum-excelsior-bs-criminal-justice-no-concentration':[66,334,{Sophia:17,StraighterLine:2,'Study.com':3}],'curriculum-tesu-ba-liberal-studies':[87,834,{Sophia:17,'Study.com':10,'UPI Study':2}],'curriculum-wgu-catalog-19be0ad2d1922f49':[40,334,{Saylor:3,Sophia:9,'Study.com':1}]};
+  const expected={'curriculum-excelsior-bs-criminal-justice-no-concentration':[66,334,{Sophia:17,StraighterLine:2,'Study.com':3}],'curriculum-tesu-ba-liberal-studies':[90,834,{Sophia:18,'Study.com':10,'UPI Study':2}],'curriculum-wgu-catalog-19be0ad2d1922f49':[40,334,{Saylor:3,Sophia:9,'Study.com':1}]};
   for(const id of Object.keys(expected)){
     const m=modelById(id),plan=P.generate(m,baselineInput(m));
     assert.equal(O.overlaps(plan.rows).length,0,id);

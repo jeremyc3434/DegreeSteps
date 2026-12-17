@@ -8,7 +8,7 @@ import {loadKit,kitsRoot,root} from './scripts/pathway-factory/lib.mjs';
 import {compileKit,serializePublished} from './scripts/pathway-factory/compile.mjs';
 import {verifyKit} from './scripts/pathway-factory/verify.mjs';
 
-const asOf='2026-12-06',ID='curriculum-walden-university-bs-business-administration',ROUTE='walden-university-bs-business-administration';
+const waldenCaptureDate='2026-12-06',ID='curriculum-walden-university-bs-business-administration',ROUTE='walden-university-bs-business-administration';
 const kit=await loadKit(join(kitsRoot,'walden-university'));
 const {doc}=compileKit(kit);
 const model=doc.models.find(m=>m.id===ID);
@@ -16,7 +16,9 @@ const json=async path=>JSON.parse(await readFile(resolve(root,path),'utf8'));
 const norm=t=>String(t||'').normalize('NFKC').replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/[\u2013\u2014]/g,'-').replace(/\s+/g,' ').trim().toLowerCase();
 
 test('the Walden kit verifies and publishes exactly content/curricula/walden-university.json',async()=>{
-  assert.deepEqual((await verifyKit(kit,{asOf})).errors,[]);
+  // Shared Sophia records include ACE captures from December 7. The combined
+  // kit review date is separate from Walden's original capture dates.
+  assert.deepEqual((await verifyKit(kit,{asOf:'2026-12-13'})).errors,[]);
   assert.equal(serializePublished(doc),await readFile(resolve(root,'content/curricula/walden-university.json'),'utf8'),'stale; run the Walden add script and npm run factory:publish');
   assert.deepEqual(doc.models.map(m=>m.id),[ID,`${ID}-tempo`,'curriculum-walden-university-bs-criminal-justice-tempo','curriculum-walden-university-bs-early-childhood-studies-tempo','curriculum-walden-university-bs-public-health-tempo','curriculum-walden-university-bs-nursing-rn-bsn-tempo','curriculum-walden-university-mba-tempo','curriculum-walden-university-ms-human-resource-management-tempo'],'course-based BSBA plus the five undergraduate and two graduate Tempo Learning® plans');
   for(const program of kit.programs)assert.ok(program.requirements.every(r=>r.quotes?.length&&r.sourceIds.length),`${program.slug}: every requirement cites a quoted source`);
@@ -42,10 +44,10 @@ test('Walden captures bind their quotes to primary sources, dates and verified h
     const hash=createHash('sha256').update(body).digest('hex');
     assert.equal(receipt.url,s.url,s.id);
     assert.equal(receipt.status,200,s.id);
-    const captureDates=s.checked===asOf?[asOf]:['2026-12-01','2026-12-02'];
+    const captureDates=s.checked===waldenCaptureDate?[waldenCaptureDate]:['2026-12-01','2026-12-02'];
     assert.ok(captureDates.includes(receipt.fetchedAt.slice(0,10)),s.id);
     assert.equal(receipt.sha256,hash,s.id);
-    if(s.checked!==asOf){
+    if(s.checked!==waldenCaptureDate){
       assert.ok(s.edition,s.id);
       assert.match(s.recheckBy,/^20\d\d-\d\d-\d\d$/,s.id);
       assert.match(s.documentSha256,hashPattern,s.id);

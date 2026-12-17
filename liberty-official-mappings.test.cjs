@@ -1,5 +1,5 @@
 const test=require('node:test'),assert=require('node:assert/strict'),cp=require('node:child_process');
-const document=require('./content/curricula/liberty.json');
+const document={models:[...require('./content/curricula/liberty.json').models,...require('./content/curricula/liberty-business-bs-online.json').models]};
 const clepIdentities=require('./content/pathway-kits/providers/clep.json');
 const load=()=>import('./scripts/add-liberty-official-mappings.mjs');
 const row=(model,code)=>model.requirements.find(row=>row.code===code);

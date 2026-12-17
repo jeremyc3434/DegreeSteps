@@ -5,6 +5,7 @@ import {createHash} from 'node:crypto';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {loadKit,root,parsePlacement} from './pathway-factory/lib.mjs';
+import {appendHumanCultures} from './tesu-human-cultures.mjs';
 import {groundedSource,reviewedRows} from './tesu-course-eligibility.mjs';
 import {upiLiberalArtsPlacement} from './tesu-upi-maps.mjs';
 import {assertTESUBusinessBlockEvidence,reviewedTESUBusinessSource} from './tesu-business-blocks.mjs';
@@ -125,6 +126,7 @@ export async function applyTESUCoursePlacements({check=false}={}){
    }
    requirement.optionRows=other;
   }
+  appendHumanCultures(kit,program,degree,taxonomyEntry,rows);
   const usedRows=rows.filter(row=>placements.some(p=>p.modelId===program.modelId&&p.rowId===row.id));
   const usedSourceIds=usedRows.flatMap(row=>[...list(row.sourceIds),...list(row.extra?.sourceIds),...list(row.extra?.eligibilityReview?.sourceIds),...list(row.extra?.courseEligibilityResolution?.sourceIds)]);
   program.modelSourceIds=unique([...program.modelSourceIds,...usedSourceIds,degree.source.id,taxonomyEntry.source.id]);

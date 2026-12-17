@@ -51,16 +51,25 @@ test('a plan without a shared estimate says the cost needs confirmation and neve
 });
 test('cost priority ranks by the shared estimate low end, then midpoint',()=>{
  const {ui,priority}=mount();priority('cost');
- const human=scenario('liberty-catalog-af9ac1098c168c17-online'),cj=scenario('liberty-criminal-justice-online'),wgu=scenario('wgu-catalog-2e49db64c32dfc79');
- assert(index.plans[human.draft.pathway.id].estimate&&!index.plans[human.draft.pathway.id].estimate.partial);
- ui.setView({scenarios:[human,cj]});assert.equal(ui.bestId(),cj.id);assert.equal(ui.recommendationLabel(true),'Lowest estimated cost');
- ui.setView({scenarios:[human,cj,wgu]});assert.equal(ui.bestId(),wgu.id);
+ const campus=scenario('liberty-criminal-justice-residential'),cj=scenario('liberty-criminal-justice-online'),wgu=scenario('wgu-catalog-2e49db64c32dfc79');
+ for(const route of [campus,cj,wgu]){
+  const price=index.plans[route.draft.pathway.id].estimate;
+  assert(price&&!price.partial,route.id+' needs a complete estimate for this comparison');
+ }
+ ui.setView({scenarios:[campus,cj]});assert.equal(ui.bestId(),cj.id);assert.equal(ui.recommendationLabel(true),'Lowest estimated cost');
+ ui.setView({scenarios:[campus,cj,wgu]});assert.equal(ui.bestId(),wgu.id);
 });
 test('unknown CLI fees prevent a lowest-total-cost winner while reviewed university tuition remains comparable',()=>{
- const {ui,priority}=mount(),psych=scenario('liberty-catalog-fa62c08cdfa0c990-online'),cj=scenario('liberty-criminal-justice-online');
- assert.equal(index.plans[psych.draft.pathway.id].estimate.partial,true);
- assert.deepEqual(index.plans[psych.draft.pathway.id].estimate.unpriced,['Christian Leaders Institute']);
- ui.setView({scenarios:[psych,cj]});priority('cost');assert.equal(ui.bestId(),null);
+ const {ui,priority}=mount(),psych=scenario('liberty-catalog-fa62c08cdfa0c990-online'),human=scenario('liberty-catalog-af9ac1098c168c17-online'),cj=scenario('liberty-criminal-justice-online');
+ priority('cost');
+ for(const route of [human,psych]){
+  const price=index.plans[route.draft.pathway.id].estimate;
+  assert.equal(price.partial,true);
+  assert.deepEqual(price.unpriced,['Christian Leaders Institute']);
+  assert.match(ui.costHTML(route),/Some selected course prices are not included: Christian Leaders Institute/);
+  ui.setView({scenarios:[route,cj]});assert.equal(ui.bestId(),null);
+ }
+ ui.setView({scenarios:[psych,cj]});
  priority('tuition');assert.equal(ui.bestId(),psych.id,'A supported tuition comparison must not be disabled with the missing outside price.');
 });
 test('a plan without a shared estimate prevents a lowest-cost winner',()=>{

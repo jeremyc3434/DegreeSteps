@@ -19,7 +19,7 @@ import {createHash} from 'node:crypto';
 import {clone,list,slug,same,canonical,identityFields,awardFields,inScope,matchRequirement,parsePlacement,loadProviders,loadKit,readJSON,writeJSON,stringifyKit,providerFile,parseArgs,isMain,kitsRoot,root,exists} from './lib.mjs';
 import {compileKit,compileOption,rowsFor} from './compile.mjs';
 
-export const files=['liberty','liberty-history-online','liberty-online-expansion','liberty-residential-expansion'];
+export const files=['liberty','liberty-business-bs-online','liberty-history-online','liberty-online-expansion','liberty-residential-expansion'];
 const schoolId='liberty';
 /** Messages the registry's generic compiler pushes itself when a policy is not documented (build-curriculum-registry.mjs). */
 const genericPolicyPrompts={institutionMinCredits:'Confirm how many credits must be earned at this university for this exact degree.',upperMinCredits:'Confirm the degree’s upper-level credit minimum.',alternativeMaxCredits:'Confirm the combined limit on alternative credit sources.'};

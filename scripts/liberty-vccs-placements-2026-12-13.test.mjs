@@ -103,7 +103,8 @@ async function route(file, id) {
   const {baselines} = await json('dist/data/baseline-index.json');
   const baseline = Object.values(baselines).find(item => item.modelId === id);
   assert.equal(baseline.researchStatus, 'research-ready');
-  const picks = Object.fromEntries(baseline.rows.map(row => [row.requirementId, row.optionId]));
+  const derived = new Set(Planner.creditBalancePolicy(model)?.balanceRequirementIds || []);
+  const picks = Object.fromEntries(baseline.rows.filter(row => !derived.has(row.requirementId)).map(row => [row.requirementId, row.optionId]));
   assert.deepEqual(picks, model.reviewedBaselineChoices.optionSelections);
   const generate = (overrides = {}) => Planner.generate(model, {
     providers: model.defaultProviders, allowConditional: false, optionSelections: {...picks, ...overrides}
@@ -113,11 +114,14 @@ async function route(file, id) {
 
 test('Healthcare counts only six additional credits, preserves the earlier CLEP option and sequences both Brightpoint courses', async () => {
   const {baseline, model, generate} = await route('liberty-online-expansion', healthId);
-  assert.equal(model.reviewedBaselineChoices.reviewId, review.id);
-  assert.deepEqual([baseline.summary.transferCredits, baseline.summary.universityCredits], [78, 42]);
+  assert.equal(model.reviewedBaselineChoices.previousReviewId, review.id);
+  assert.equal(model.reviewedBaselineChoices.reviewId, model.degreeCreditBalancePolicy.reviewId);
+  const withoutLes = generate({'theo-104': 'university-theo-104'});
+  assert.deepEqual([withoutLes.totals.external, withoutLes.totals.institutional], [78, 42]);
+  assert.deepEqual([baseline.summary.transferCredits, baseline.summary.universityCredits], [81, 39]);
   const plan = Planner.generate(model, {providers: model.defaultProviders, allowConditional: false});
   assert.equal(plan.validation.academicCountsValid, true);
-  assert.deepEqual([plan.totals.external, plan.totals.institutional], [78, 42]);
+  assert.deepEqual([plan.totals.external, plan.totals.institutional], [81, 39]);
   assert.equal(plan.totals.confirmed, 0);
   assert.equal(plan.totals.upper, 48);
   assert(plan.totals.majorInstitutional >= model.majorResidencyBasisCredits * 0.25);
@@ -136,7 +140,7 @@ test('Healthcare counts only six additional credits, preserves the earlier CLEP 
     assert.equal(option.upper, false);
     assert.equal(option.preapprovalRequired, true);
   }
-  const earlier = generate({'busi-201': 'university-busi-201', 'acct-211': 'clep-clep-0039', 'acct-212': 'university-acct-212'});
+  const earlier = generate({'theo-104': 'university-theo-104', 'busi-201': 'university-busi-201', 'acct-211': 'clep-clep-0039', 'acct-212': 'university-acct-212'});
   assert.equal(earlier.validation.academicCountsValid, true);
   assert.deepEqual([earlier.totals.external, earlier.totals.institutional], [72, 48]);
   const savedProviders = Planner.generate(model, {providers: ['Sophia', 'Study.com', 'CLEP'], allowConditional: false});

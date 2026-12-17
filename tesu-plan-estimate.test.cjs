@@ -37,14 +37,14 @@ for(const id of review.modelIds)test('source-bound remaining-cost range for exac
 });
 test('TESU bills the published named university coursework beyond its fifteen-credit residency minimum',()=>{
  const f=fixture(),result=Estimate.calculate(f),baseline=Object.values(baselines.baselines).find(row=>row.modelId===f.program.id),universityRows=f.plan.rows.filter(row=>row.option.provider==='University');
- assert.equal(baseline.researchStatus,'research-ready');assert.equal(baseline.summary.transferCredits,63);assert.equal(baseline.summary.universityCredits,57);
- assert.equal(universityRows.reduce((sum,row)=>sum+row.credits,0),57);assert(universityRows.every(row=>row.option.code&&!row.option.selectionRequired&&baseline.rows.some(pin=>pin.requirementId===row.requirementId&&pin.optionId===row.option.id&&pin.credits===row.credits)));
- assert.equal(f.program.institutionMinCredits,15);assert.equal(result.counts.remainingUniversityUnits,57);
- // At the reviewed9–15 credit loads: four full-price terms is the minimum;
- // six9-credit terms plus one3-credit part-time term is the maximum.
- assert.deepEqual(result.costs.universityTuition,{min:4*4652,max:6*4652+3*584});assert.deepEqual(result.timing.universityTerms,{min:4,max:7});
+ assert.equal(baseline.researchStatus,'research-ready');assert.equal(baseline.summary.transferCredits,69);assert.equal(baseline.summary.universityCredits,51);
+ assert.equal(universityRows.reduce((sum,row)=>sum+row.credits,0),51);assert(universityRows.every(row=>row.option.code&&!row.option.selectionRequired&&baseline.rows.some(pin=>pin.requirementId===row.requirementId&&pin.optionId===row.option.id&&pin.credits===row.credits)));
+ assert.equal(f.program.institutionMinCredits,15);assert.equal(result.counts.remainingUniversityUnits,51);
+ // At the reviewed 9–15 credit loads: three full-price terms plus one 6-credit term is the minimum;
+ // five 9-credit terms plus one 6-credit part-time term is the maximum.
+ assert.deepEqual(result.costs.universityTuition,{min:3*4652+6*584,max:5*4652+6*584});assert.deepEqual(result.timing.universityTerms,{min:4,max:6});
  const perCredit=Estimate.calculate({...f,assumptions:{universityUnitsPerTermMin:3,universityUnitsPerTermMax:3}});
- assert.deepEqual(perCredit.costs.universityTuition,{min:57*584,max:57*584});assert.deepEqual(perCredit.timing.universityTerms,{min:19,max:19});
+ assert.deepEqual(perCredit.costs.universityTuition,{min:51*584,max:51*584});assert.deepEqual(perCredit.timing.universityTerms,{min:17,max:17});
  assert.deepEqual(perCredit.costs.universityFees,{min:148,max:148});
 });
 test('TESU completed coursework reduces both new tuition and provider purchases without claiming a school award',()=>{

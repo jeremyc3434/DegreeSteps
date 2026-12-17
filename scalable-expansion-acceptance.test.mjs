@@ -86,7 +86,7 @@ test('all 22 previously published plans preserve readiness, exact degree totals 
 
 test('the new Liberty and MAOL plans publish complete academic baselines without student credit awards',()=>{
  publishedReady('curriculum-liberty-interdisciplinary-aa-online',60,39);
- publishedReady('curriculum-liberty-psychology-bs-residential',120,60);
+ publishedReady('curriculum-liberty-psychology-bs-residential',120,75);
  const maol=publishedReady('curriculum-umpi-maol-yourpace',36,0);
  assert.equal(maol.metrics.feasibleOutsideCredits,0);
  assert.equal(maol.acceleration.mechanism,'self-paced');
@@ -150,8 +150,8 @@ test('the five new WGU programs preserve exact program-specific quantities and i
 });
 
 test('TESU publishes its complete reviewed baseline while preserving UPI allocation as a separate conditional research scenario',async()=>{
- const id='curriculum-tesu-ba-liberal-studies',report=publishedReady(id,120,72),model=await modelFor(id),baseline=baselines.find(plan=>plan.modelId===id);
- assert.equal(report.metrics.feasibleOutsideCredits,72);assert.equal(report.metrics.conditionalOutsideCredits,0);
+ const id='curriculum-tesu-ba-liberal-studies',report=publishedReady(id,120,75),model=await modelFor(id),baseline=baselines.find(plan=>plan.modelId===id);
+ assert.equal(report.metrics.feasibleOutsideCredits,75);assert.equal(report.metrics.conditionalOutsideCredits,0);
  const selection=baseline.baselineSelection;
  assert.equal(selection.selected,'published-only-baseline');assert.equal(selection.conditionalCandidatePreserved,true);
  assert.equal(selection.conditionalCandidate.publicationReady,false);assert.equal(selection.conditionalCandidate.researchStatus,'needs-research');assert(selection.conditionalCandidate.transferCredits>=84,'The earlier conditional nine-credit gain remains available for research');
