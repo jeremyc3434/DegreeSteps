@@ -422,6 +422,7 @@ window.addEventListener('pagehide',()=>{++personalRevision;personalController?.c
 window.addEventListener('pageshow',event=>{if(event.persisted)refreshPersonal();});
 
 (async()=>{try{
+  $('start-loading').hidden=false;
   const loaded=await Promise.all(['data/pathways.json','data/program-catalog.json'].map(async url=>{const r=await fetch(url);if(!r.ok)throw Error('The degree plans could not load. Please reload.');return r.json();}));
   try{const r=await fetch('data/plan-library-index.json');const value=r.ok?await r.json():null;index={plans:value?.plans&&typeof value.plans==='object'?value.plans:{},subjects:value?.subjects&&typeof value.subjects==='object'?value.subjects:{}};}catch{index={plans:{},subjects:{}};}
   catalog=await DegreeProgramCatalog.loadIndex(DegreeProgramCatalog.merge(loaded[0],loaded[1]));

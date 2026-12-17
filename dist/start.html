@@ -3,7 +3,15 @@
 <body class="start-page ds-experience ds-workspace-page ds-discovery-page">
 <a class="start-skip" href="#start-app">Skip to the plan builder</a>
 <main id="start-app" class="start-app" tabindex="-1">
-  <div id="start-loading" class="start-loading">Loading degree plans…</div>
+  <noscript>
+    <section class="start-step">
+      <h1>Explore degree plans</h1>
+      <p>Browse the degree library to see course requirements, transfer options and costs. Turn on JavaScript to filter degrees or build your own plan.</p>
+      <p><a class="start-primary" href="/degree-plans/">Browse degree plans</a></p>
+      <a href="/guides/campus-transfer-credit-one-year-finish/">Read the campus transfer guide</a>
+    </section>
+  </noscript>
+  <div id="start-loading" class="start-loading" hidden>Loading degree plans…</div>
   <p id="start-error" class="start-error" role="alert" hidden></p>
   <section id="start-step-degree" class="start-step" hidden aria-labelledby="start-degree-title">
     <div class="start-progress"><p class="start-step-label">Step 1 of 3</p><div class="start-bars" aria-hidden="true"><span class="on"></span><span></span><span></span></div></div>

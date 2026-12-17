@@ -14,7 +14,7 @@
  // so a missing school never turns into a prompt to activate the other one.
  let checkedLink;
  function linkedRoutes(){
-  if(discoveryLinkConsumed||params.get('from')!=='courses')return [];
+  if(!catalog?.pathways||discoveryLinkConsumed||params.get('from')!=='courses')return [];
   const ids=params.getAll('degree');
   if(!ids.length||ids.length>2||ids.some(id=>!/^[A-Za-z0-9][A-Za-z0-9_-]{0,159}$/.test(id)))return [];
   // Fingerprinting the entire reviewed library on every card is costly. Both
@@ -206,7 +206,15 @@
   return s.draft?.program&&s.draft?.plan&&Assessment?.summarize&&View?.render?View.render(Assessment.summarize(s.draft.program,s.draft.plan),{compact:true}):'';
  }
  // A plan the student did not pick (not the active plan, a saved version or a chosen degree) is a suggestion and says so.
- function isSuggestion(s){if(!s||s.isCurrent||String(s.id).startsWith('saved:'))return false;const picked=options().selectedIds;return !Array.isArray(picked)||!picked.map(id=>sourceSelections.get(id)||id).includes(s.id);}
+ function isSuggestion(s){
+  if(!s||s.isCurrent||String(s.id).startsWith('saved:'))return false;
+  // A validated shortlist takes precedence over older selections. Ordinary
+  // cards can render from the worksheet alone, even before the catalog loads.
+  const linked=linkedRoutes();
+  if(linked.length)return !linked.some(route=>'route:'+route.id===s.id);
+  const picked=state.whatIf?.selectedIds;
+  return !Array.isArray(picked)||!picked.map(id=>sourceSelections.get(id)||id).includes(s.id);
+ }
  function degreeFitHTML(s){
   const Facts=window.DegreeProgramOpportunities,program=s.draft?.program,route=s.draft?.pathway;
   if(!program||typeof Facts?.fitFacts!=='function')return '';
@@ -416,6 +424,7 @@
  window.addEventListener('storage',e=>{if(e.key===KEY&&!document.querySelector('dialog[open]')){try{state=latest();render();}catch(error){fail(error);}}});
  window.addEventListener('pagehide',()=>{++revision;clearTimeout(renderTimer);comparisonJobs?.destroy();});
  window.addEventListener('pageshow',event=>{if(event.persisted){comparisonJobs=null;try{state=latest();render();}catch(error){fail(error);}}});
+ $('comparison-status').textContent='Opening your plans…';
  (async()=>{try{const data=await Promise.all(['data/pathways.json','data/cost-comparisons.json'].map(async u=>{const r=await fetch(u);if(!r.ok)throw Error('The degree data could not load. Your saved plan is unchanged.');return r.json();}));catalog=await DegreeProgramCatalog.load(data[0]);try{const r=await fetch('data/plan-library-index.json');planIndex=r.ok?await r.json():null;}catch{planIndex=null;}models=DegreeProgramCatalog.loadModels?await DegreeProgramCatalog.loadModels([]):await Promise.all(DegreeProgramCatalog.modelFiles.map(async u=>{const r=await fetch(u);if(!r.ok)throw Error('The degree data could not load. Your saved plan is unchanged.');return r.json();}));costs=data[1];const stored=latest();attachPrivateCurricula(stored);state=DegreeJourney.initialize(stored,null,catalog);await ensureRouteModels([catalog.pathways.find(route=>route.id===(state.selectedPathwayId||state.profile?.pathwayId))]);if(linkedRoutes().length===2){
    document.querySelector('.comparison-heading h1').textContent='Compare your degree choices';
    document.querySelector('.comparison-heading>div>p').textContent='Review the costs, timeline and transfer options before choosing a plan.';
