@@ -6,19 +6,134 @@ const subset={...all.catalog,pathways:all.catalog.pathways.filter(route=>[...ids
 const baselines=JSON.parse(fs.readFileSync(path.join(__dirname,'dist/data/baseline-index.json'),'utf8'));
 const KEY='degreepath-guide-v3',copy=value=>JSON.parse(JSON.stringify(value));
 function selected(id=ids[2]){const state=Journey.selectRoute(Journey.initialize(null,null,catalog),catalog.pathways.find(route=>route.id===id),catalog);state.journey={...state.journey,completed:true,intakeCompleted:true,view:'home'};return state;}
-function fixture({stored=null,initial=stored||Journey.initialize(null,null,catalog),baselineData=baselines,onBaselineFetch,failWrite=false}={}){
+function fixture({search='',stored=null,initial=stored||Journey.initialize(null,null,catalog),baselineData=baselines,onBaselineFetch,failWrite=false}={}){
  const storage=new Map(),nodes=new Map(),events=[],requests=[];if(stored)storage.set(KEY,JSON.stringify(stored));
  const node=id=>{if(!nodes.has(id))nodes.set(id,{id,innerHTML:'',textContent:'',hidden:false,dataset:{},classList:{toggle(){}},focus(){},querySelector(){return null;},setAttribute(){},insertAdjacentHTML(){}});return nodes.get(id);};
- const ctx={console,URL,URLSearchParams,Intl,TextEncoder,TextDecoder,document:{getElementById:node,querySelector(){return null;},querySelectorAll(){return[];},addEventListener(){},body:node('body')},location:{pathname:'/portal.html',search:'',assign(value){ctx.destination=value;},replace(value){ctx.destination=value;}},history:{replaceState(){}},localStorage:{getItem:key=>storage.get(key)||null,setItem(key,value){if(key===KEY&&failWrite)throw Error('Storage unavailable');storage.set(key,value);},removeItem:key=>storage.delete(key)},CustomEvent:class{constructor(type,options={}){this.type=type;this.detail=options.detail;}},setTimeout(){},clearTimeout(){},dispatchEvent(event){events.push(copy({type:event.type,detail:event.detail}));},addEventListener(){},scrollTo(){},navigator:{},__fixture:JSON.stringify({state:initial,stored,catalog,models})};ctx.window=ctx;vm.createContext(ctx);
+ const ctx={console,URL,URLSearchParams,Intl,TextEncoder,TextDecoder,document:{getElementById:node,querySelector(){return null;},querySelectorAll(){return[];},addEventListener(){},body:node('body')},location:{pathname:'/portal.html',search,assign(value){ctx.destination=value;},replace(value){ctx.destination=value;}},history:{replaceState(){}},localStorage:{getItem:key=>storage.get(key)||null,setItem(key,value){if(key===KEY&&failWrite)throw Error('Storage unavailable');storage.set(key,value);},removeItem:key=>storage.delete(key)},CustomEvent:class{constructor(type,options={}){this.type=type;this.detail=options.detail;}},setTimeout(){},clearTimeout(){},dispatchEvent(event){events.push(copy({type:event.type,detail:event.detail}));},addEventListener(){},scrollTo(){},navigator:{},__fixture:JSON.stringify({state:initial,stored,catalog,models})};ctx.window=ctx;ctx.__raw=storage.get(KEY)||null;vm.createContext(ctx);
  for(const match of fs.readFileSync(path.join(__dirname,'dist/portal.html'),'utf8').matchAll(/<script\b[^>]*\bsrc="([A-Za-z0-9_-]+\.js)"[^>]*>/g)){const source=fs.readFileSync(path.join(__dirname,'dist',match[1]),'utf8');if(source.includes('module.exports'))vm.runInContext(source,ctx,{filename:match[1]});}
  ctx.fetch=async url=>{requests.push(String(url));assert.equal(url,'data/baseline-index.json');await onBaselineFetch?.({read:()=>JSON.parse(storage.get(KEY)||'null'),write:value=>storage.set(KEY,JSON.stringify(value))});return {ok:true,json:async()=>copy(baselineData)};};
- const source=fs.readFileSync(path.join(__dirname,'dist/portal.js'),'utf8'),hook=`const fixture=JSON.parse(__fixture);state=fixture.state;catalog=fixture.catalog;models=fixture.models;activePlanState=actualSavedTarget(fixture.stored)?clone(fixture.stored):null;render=function(){save();};window.__publicPlan={use:usePublicPlan,estimate:reviewEstimate,state:()=>state,preview:()=>degreePreview,startingChoices:()=>questionBody('start')};`;
+ const source=fs.readFileSync(path.join(__dirname,'dist/portal.js'),'utf8'),hook=`const fixture=JSON.parse(__fixture);state=fixture.state;catalog=fixture.catalog;models=fixture.models;activePlanState=actualSavedTarget(fixture.stored)?clone(fixture.stored):null;render=function(){save();};window.__publicPlan={use:usePublicPlan,estimate:reviewEstimate,launch:()=>estimateEntry?reviewEstimate(entryParams.get('usePlan'),__raw):false,state:()=>state,preview:()=>degreePreview,startingChoices:()=>questionBody('start')};`;
  vm.runInContext(source.replace(/  boot\(\);\s*\}\(\)\);\s*$/,hook+'\n}());'),ctx,{filename:'portal.js'});
  return {api:ctx.__publicPlan,state:()=>copy(ctx.__publicPlan.state()),stored:()=>JSON.parse(storage.get(KEY)||'null'),node,events,requests,context:ctx};
 }
 
+const matchLink=id=>'?usePlan='+encodeURIComponent(id)+'&then=review';
+test('a homepage match opens the actual reviewed baseline and never requests an account save',async()=>{
+ const f=fixture({search:matchLink(ids[0])+'&next=https://example.org/'});
+ await f.api.launch();
+ assert.equal(f.context.destination,'plan.html');
+ const saved=f.stored(),draft=Journey.buildDraft(saved,catalog,models);
+ assert.equal(saved.selectedPathwayId,ids[0]);
+ assert.deepEqual(saved.learning,[]);
+ assert.equal(draft.plan.totals.external,69);assert.equal(draft.plan.totals.institutional,41);
+ assert.equal(f.events.filter(event=>event.detail?.event==='plan_started').length,1);
+ assert.deepEqual(f.requests,['data/baseline-index.json']);
+});
+
+test('a homepage match for the working plan leaves its choices and checklist intact',async()=>{
+ const stored=selected();stored.journey.schoolContacted=true;
+ const f=fixture({stored,search:matchLink(stored.selectedPathwayId)});
+ await f.api.launch();
+ assert.equal(f.context.destination,'plan.html');assert.deepEqual(f.stored(),stored);
+ assert.deepEqual(f.requests,[]);assert.deepEqual(f.events,[]);
+});
+
+test('a homepage match uses an existing course list without pretending the user is switching degrees',async()=>{
+ const Library=require('./dist/course-library-engine.js');
+ const stored=Library.initialize(null);
+ stored.learning=[{id:'prior-1',provider:'College',code:'HIST101',title:'History',status:'earned',credits:4,creditSystem:'quarter',evaluations:[]},
+  {id:'saved-course',provider:'Sophia',code:'SOPH-0009',title:'Art History I',status:'saved',credits:3,creditSystem:'semester',evaluations:[]}];
+ stored.sheet.notes={private:'Keep these notes'};
+ const f=fixture({stored,initial:Journey.initialize(stored,null,catalog),search:matchLink(ids[0])});
+ await f.api.launch();
+ const html=f.node('portal-content').innerHTML;
+ assert.match(html,/Use my courses with this degree/);
+ assert.match(html,/Continue to plan/);assert.match(html,/href="courses.html\?tab=mine">Back to my courses/);
+ assert.doesNotMatch(html,/Switch|Keep my current plan|HIST101|Keep these notes/);
+ assert.deepEqual(f.stored(),stored);assert.deepEqual(f.requests,[]);
+ const button=f.node('estimate-switch');await button.onclick({currentTarget:button});
+ assert.equal(f.context.destination,'plan.html',f.node('portal-content').innerHTML);
+ const saved=f.stored();assert.equal(saved.selectedPathwayId,ids[0]);
+ assert.deepEqual(saved.learning,stored.learning);assert.deepEqual(saved.sheet.notes,stored.sheet.notes);
+ assert.equal(saved.whatIf?.snapshots?.length||0,0);
+});
+
+test('course lists without target fields or with sample degrees carry forward without a false stale-draft error',async()=>{
+ const sample=selected();sample.sheet.isExample=true;
+ for(const stored of [sample,{version:3,profile:{},learning:[]}]){
+  stored.learning=[{id:'saved-course',provider:'Sophia',code:'SOPH-0009',title:'Art History I',status:'saved',credits:3,creditSystem:'semester',evaluations:[]}];
+  const f=fixture({stored,initial:Journey.initialize(stored,null,catalog),search:matchLink(ids[0])});
+  await f.api.launch();assert.match(f.node('portal-content').innerHTML,/Use my courses with this degree/);
+  const button=f.node('estimate-switch');await button.onclick({currentTarget:button});
+  assert.equal(f.context.destination,'plan.html',f.node('portal-content').innerHTML);
+  const saved=f.stored();assert.equal(saved.selectedPathwayId,ids[0]);assert.deepEqual(saved.learning,stored.learning);
+  assert.equal(saved.whatIf?.snapshots?.length||0,0);
+ }
+});
+
+test('a course list changed in another tab keeps the new records and offers a safe return',async()=>{
+ const stored={version:3,profile:{},learning:[{id:'prior-1',title:'History',status:'saved'}]};
+ const newer=copy(stored);newer.learning.push({id:'prior-2',title:'English',status:'saved'});
+ const f=fixture({stored,initial:Journey.initialize(stored,null,catalog),search:matchLink(ids[0]),onBaselineFetch:({write})=>write(newer)});
+ await f.api.launch();
+ const button=f.node('estimate-switch');await button.onclick({currentTarget:button});
+ assert.match(f.node('portal-content').innerHTML,/changed in another tab/);
+ assert.match(f.node('portal-content').innerHTML,/Back to my courses/);
+ assert.equal(f.context.destination,undefined);assert.deepEqual(f.stored(),newer);
+});
+
+test('a draft with only preferences offers a way back to the finder and never claims there is a working degree',async()=>{
+ const stored=Journey.initialize(null,null,catalog);stored.profile.weeklyHours=5;
+ const f=fixture({stored,search:matchLink(ids[0])});await f.api.launch();
+ const html=f.node('portal-content').innerHTML;
+ assert.match(html,/Start a plan for this degree/);assert.match(html,/href="start.html">Back to degree finder/);
+ assert.doesNotMatch(html,/working plan|my courses|Keep my current plan/);
+ assert.deepEqual(f.stored(),stored);
+ const button=f.node('estimate-switch');await button.onclick({currentTarget:button});
+ assert.equal(f.context.destination,'plan.html');assert.equal(f.stored().profile.weeklyHours,5);
+});
+
+test('another degree needs explicit review once and preserves the previous plan, notes and courses',async()=>{
+ const stored=selected();stored.sheet.notes={private:'Keep'};
+ stored.learning=[{id:'prior-1',provider:'College',code:'HIST101',title:'History',status:'earned',credits:3,creditSystem:'semester',evaluations:[]}];
+ const f=fixture({stored,search:matchLink(ids[0])});
+ await f.api.launch();
+ assert.match(f.node('portal-content').innerHTML,/Switch your working plan/);
+ assert.match(f.node('portal-content').innerHTML,/Keep my current plan/);
+ assert.doesNotMatch(f.node('portal-content').innerHTML,/saving it to your account/);
+ assert.deepEqual(f.stored(),stored);assert.equal(f.context.destination,undefined);
+ const button=f.node('estimate-switch');
+ await Promise.all([button.onclick({currentTarget:button}),button.onclick({currentTarget:button})]);
+ assert.equal(f.context.destination,'plan.html');
+ const saved=f.stored();assert.deepEqual(saved.learning,stored.learning);assert.deepEqual(saved.sheet.notes,stored.sheet.notes);
+ assert.equal(saved.selectedPathwayId,ids[0]);assert.equal(saved.whatIf.snapshots.filter(item=>item.pathwayId===stored.selectedPathwayId).length,1);
+ assert.deepEqual(f.requests,['data/baseline-index.json']);
+ assert.equal(f.events.filter(event=>event.detail?.event==='plan_started').length,1);
+});
+
+test('a homepage switch stops if the draft changes before consent or while loading courses',async()=>{
+ const stored=selected(),newer=copy(stored);newer.sheet.notes={private:'New note'};
+ for(const before of [true,false]){
+  const f=fixture({stored,search:matchLink(ids[0]),onBaselineFetch:({write})=>write(newer)});
+  await f.api.launch();
+  if(before)f.context.localStorage.setItem(KEY,JSON.stringify(newer));
+  const button=f.node('estimate-switch');await button.onclick({currentTarget:button});
+  assert.match(f.node('portal-content').innerHTML,/changed in another tab/);
+  assert.deepEqual(f.stored(),newer);assert.equal(f.context.destination,undefined);
+  assert(!f.events.some(event=>event.detail?.event==='plan_started'));
+ }
+});
+
+test('malformed and ambiguous homepage links never bypass review or adopt a fallback plan',()=>{
+ const stored=selected();
+ for(const search of ['?then=review',matchLink('https://example.org/'),matchLink('missing'),matchLink(ids[0])+'&usePlan='+ids[1],matchLink(ids[0])+'&then=save','?then=none&usePlan='+ids[0]+'&then=review']){
+  const f=fixture({stored,search});assert.throws(()=>f.api.launch(),/Choose one degree|no longer available/);
+  assert.deepEqual(f.stored(),stored);assert.equal(f.context.destination,undefined);assert.deepEqual(f.requests,[]);
+ }
+});
+
 test('a calculator save link opens the selected worksheet for review without claiming any earned credits',async()=>{
- const f=fixture();await f.api.estimate(ids[0],null);
+ const f=fixture({search:'?usePlan='+ids[0]+'&then=save'});await f.api.launch();
  assert.equal(f.stored().selectedPathwayId,ids[0]);assert.deepEqual(f.stored().learning,[]);
  assert.equal(f.context.destination,'plan.html?saveEstimate='+ids[0]);
  assert.deepEqual(f.requests,['data/baseline-index.json']);

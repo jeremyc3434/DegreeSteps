@@ -298,11 +298,11 @@
       if(!dialog?.open||!model?.review||model.saving||model.success||![root.DegreeAccount?.DRAFT_KEY,null].includes(event.key))return;
       if(JSON.stringify(root.DegreeAccount.deviceDraft())!==model.review.snapshot){model.review=null;model.error='Your plan changed in another tab. Reload the save options to review the current version.';render();}
     });
-    // An emailed plan or a fresh calculator choice starts a new review.
+    // Opening an emailed plan, calculator result or homepage match starts a new review.
     // Clear an interrupted save before the portal creates a public worksheet
     // or the planner opens a restored draft, even if the fingerprints match.
     const params=new URLSearchParams(root.location.search);
-    if ((root.location.pathname==='/portal.html'&&params.has('usePlan')&&['reopened','save'].includes(params.get('then')))||
+    if ((root.location.pathname==='/portal.html'&&params.getAll('then').some(mode=>mode==='review'||(params.has('usePlan')&&['reopened','save'].includes(mode))))||
         (root.location.pathname==='/plan.html'&&(params.get('reopened')==='1'||params.has('saveEstimate')))) {clearPending();return;}
     if(pages.has(root.location.pathname)&&params.size===1&&params.get('auth')==='confirmed'){
       // Confirmation links often open a new tab. The URL carries no consent.

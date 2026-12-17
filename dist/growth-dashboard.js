@@ -65,8 +65,15 @@
   return '<div class="growth-scroll" tabindex="0" role="region" aria-label="'+caption+'"><table><thead><tr><th scope="col">'+heading+'</th>'+
    columns.map(([,label])=>'<th scope="col">'+label+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table></div>';
  }
- function activationReport(totals){
-  if(!totals.has('entry_day'))return '';
+ function activationReport(totals,data){
+  // Both guided counters are also used in the workspace. Only the homepage rows describe this quiz.
+  const guided=['guided_quiz_started','guided_results'];
+  const home=new Map(rowsBy(data,'context',new Set(guided))).get('home')||{};
+  const quiz=guided.every(key=>totals.has(key))?'<section class="growth-card"><h2>Homepage degree quiz</h2><dl>'+
+   '<div><dt>Quiz opens</dt><dd>'+format(home.guided_quiz_started)+'</dd></div>'+
+   '<div><dt>Shortlists shown</dt><dd>'+format(home.guided_results)+'</dd></div></dl>'+
+   '<p>Each homepage load can record one open and one shortlist. These separate counts exclude the student workspace and cannot show how many people finished.</p></section>':'';
+  if(!totals.has('entry_day'))return quiz;
   const pair=(label,start,end)=>{
    if(!totals.has(start)||!totals.has(end))return '';
    const first=totals.get(start),second=totals.get(end);
@@ -91,8 +98,8 @@
    pair('B · What should I do next?','trial_next_b','trial_action_b')+
    '</dl><p>Clicks out of views for the plan review button only. Wording is randomized daily per browser. A click alone does not tell us whether the next step helped. <a href="/student-test.html" target="_blank" rel="noopener">Open the student test</a></p></details>'+
    '<details class="growth-breakdown"><summary>What counts as a step?</summary>'+
-   '<p>Results include filtered degree searches and matched savings estimates. Plans include returning to a valid worksheet. The two-minute check uses the first public page in the same tab. Email signup returns count a signed-in response or return through the confirmation screen. Existing accounts may also return this way. Google sign-ins are excluded. Some saves have no next button.</p>'+
-   '<p>Course actions include choosing, saving or starting a course. Planning also includes setting a pace or completing a first task. Shared browsers, different devices, privacy settings, blocked events and midnight can affect these counts. Shares are hidden if the starting count is missing or smaller.</p></details></section>';
+   '<p>Degree results include homepage shortlists, filtered degree searches and matched savings estimates. Plans include returning to a valid worksheet. The two-minute check uses the first public page in the same tab. Email signup returns count a signed-in response or return through the confirmation screen. Existing accounts may also return this way. Google sign-ins are excluded. Some saves have no next button.</p>'+
+   '<p>Course actions include choosing, saving or starting a course. Planning also includes setting a pace or completing a first task. Shared browsers, different devices, privacy settings, blocked events and midnight can affect these counts. Shares are hidden if the starting count is missing or smaller.</p></details></section>'+quiz;
  }
  function conversionReport(data){
   const totals=new Map(data.events.map(item=>[item.event,count(item.count)]));
@@ -111,7 +118,7 @@
    group('Account saves',saves,'Students already signed in can save directly. Errors include problems opening the save screen.'),
    group('Plans and email links',planning,'Plan start actions show intent. A worksheet can also open on a return visit. Link requests can include copyable links. <a href="/owner.html#marketing/email" target="_top">View email signups</a>')
   ].join('');
-  return recommendation(totals,sources,days)+activationReport(totals)+
+  return recommendation(totals,sources,days)+activationReport(totals,data)+
    '<p class="growth-method">'+(missing?'This report lacks some newer counters. Only available actions are shown.':'Newer counts cover only the time since tracking began. A zero can mean an older page did not report the action.')+
    ' One person can trigger several counts.</p>'+
    '<div class="growth-paths">'+panels+'</div>'+

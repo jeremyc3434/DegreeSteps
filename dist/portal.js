@@ -6,7 +6,9 @@
   const publicPlanIds = new Set(['wgu-catalog-ecceaa488637ac83','liberty-business-residential','liberty-criminal-justice-online','liberty-criminal-justice-residential']);
   const PROFILE_DRAFT_KEY = 'degreesteps-profile-draft-v1';
   const entryParams = new URLSearchParams(location.search);
-  const estimateEntry=entryParams.has('usePlan')&&entryParams.get('then')==='save';
+  const launchModes=entryParams.getAll('then');
+  const reviewEntry=launchModes.includes('review');
+  const estimateEntry=reviewEntry||entryParams.has('usePlan')&&launchModes.includes('save');
   let homeschoolSource = entryParams.get('from')==='homeschool'||entryParams.get('from')==='quiz'&&entryParams.get('audience')==='homeschool';
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const clone = value => JSON.parse(JSON.stringify(value));
@@ -620,8 +622,11 @@
     $('portal-loading').hidden=true;
     $('portal-content').innerHTML='<section class="portal-question portal-simple-setup"><h1 id="portal-question-title" tabindex="-1">Which career are you working toward?</h1><p>A general degree does not qualify you for every licensed profession. We’ll keep this goal with your plan.</p><p class="portal-profile-note">Your degree choice: '+esc(route.title)+' · '+esc(route.school)+'</p><form id="portal-quiz-career-form" data-plan="'+esc(id)+'">'+chooseField('career','Your intended career',[['','Choose a career'],...goalChoices.filter(([value])=>protectedGoals.includes(value))],'')+'<button class="portal-primary" type="submit">Continue with this career</button></form><p id="portal-step-error" role="alert"></p><div class="portal-links"><a href="start.html?from=quiz&amp;purpose=licensed-career'+(intent.priority?'&amp;priority='+encodeURIComponent(intent.priority):'')+'">Back to degree options</a></div></section>';
   }
-  // A save link opens the exact worksheet for review. It never grants consent
-  // to upload a draft or to replace an existing degree on this browser.
+  // Both calculator saves and homepage matches protect the working draft.
+  // Only an explicit save link can bring up the account review dialog.
+  function openReviewedPlan(id){
+    location.replace(reviewEntry?'plan.html':'plan.html?saveEstimate='+encodeURIComponent(id));
+  }
   function showEstimateChoice(title,body){
     $('portal-loading').hidden=true;
     $('portal-content').innerHTML='<section class="portal-question portal-simple-setup">'+
@@ -629,33 +634,51 @@
     $('portal-question-title').focus();
   }
   function checkEstimateDraft(raw){
-    if(localStorage.getItem(KEY)!==raw)throw Error('Your work changed in another tab. Open your current plan before switching.');
+    if(localStorage.getItem(KEY)!==raw)throw Error(reviewEntry&&!actualSavedTarget(state)?'Your work changed in another tab. Reload to review the latest changes.':'Your work changed in another tab. Open your current plan before switching.');
   }
   function reviewEstimate(id,raw){
+    if(estimateEntry&&(launchModes.length!==1||entryParams.getAll('usePlan').length!==1))throw Error('Choose one degree to review. Your current work is unchanged.');
     const route=catalog.pathways.find(item=>item.id===id);
-    if(!route||!reviewedRoute(route)||!routeHasMap(route))throw Error('This degree is no longer available from the calculator.');
+    if(!route||!(reviewEntry?publishedRoute(route):reviewedRoute(route))||!routeHasMap(route))throw Error('This degree is no longer available. Your current work is unchanged.');
     checkEstimateDraft(raw);
     // A returning student may still have an older, migrated worksheet in
     // memory before its first save under the current storage key.
     const current=latestStoredPlan()||((actualSavedTarget(state)||state.learning?.length)?state:null);
-    if(current&&!current.sheet?.isExample&&current.selectedPathwayId===id){
+    if(current&&!current.sheet?.isExample&&(current.selectedPathwayId||current.profile?.pathwayId)===id){
       // Reusing the current worksheet must not reset progress or the checklist.
-      location.replace('plan.html?saveEstimate='+encodeURIComponent(id));
+      openReviewedPlan(id);
       return;
     }
     if(!current)return usePublicPlan(id,null,{raw});
-    const previous=[current.profile.degree,current.profile.school].filter(Boolean).join(' · ');
-    showEstimateChoice('Switch your working plan?',
-      '<p>Open <strong>'+esc(route.title)+' · '+esc(route.school)+'</strong> instead of '+esc(previous||'your current draft')+'?</p>'+
-      '<p>Your courses and notes will carry over. You’ll review the new plan before saving it to your account.</p>'+
-      '<div class="portal-actions"><button type="button" class="portal-primary" id="estimate-switch">Switch and review</button>'+
-      '<a class="portal-secondary" href="plan.html">Keep my current plan</a></div>');
+    const degree='<strong>'+esc(route.title)+' · '+esc(route.school)+'</strong>';
+    if(reviewEntry&&!actualSavedTarget(current)){
+      const courses=current.learning.length>0;
+      showEstimateChoice(courses?'Use my courses with this degree?':'Start a plan for this degree?',
+        '<p>'+degree+'</p>'+
+        (courses?'<p>We’ll keep your courses and notes and check which courses might count. The school decides what transfers.</p>':'')+
+        '<div class="portal-actions"><button type="button" class="portal-primary" id="estimate-switch">Continue to plan</button>'+
+        (courses?'<a class="portal-secondary" href="courses.html?tab=mine">Back to my courses</a>':'<a class="portal-secondary" href="start.html">Back to degree finder</a>')+'</div>');
+    }else{
+      const previous=[current.profile.degree,current.profile.school].filter(Boolean).join(' · ');
+      showEstimateChoice('Switch your working plan?',
+        '<p>Open '+degree+' instead of '+esc(previous||'your current draft')+'?</p>'+
+        '<p>Your courses and notes will carry over.'+(reviewEntry?'':' You’ll review the new plan before saving it to your account.')+'</p>'+
+        '<div class="portal-actions"><button type="button" class="portal-primary" id="estimate-switch">Switch and review</button>'+
+        '<a class="portal-secondary" href="plan.html">Keep my current plan</a></div>');
+    }
     $('estimate-switch').onclick=async event=>{
+      if(event.currentTarget.disabled)return;
       event.currentTarget.disabled=true;
       try{await usePublicPlan(id,null,{raw});}catch(error){estimateError(error);}
     };
   }
   function estimateError(error){
+    if(reviewEntry&&!actualSavedTarget(state)){
+      showEstimateChoice('We couldn’t open this plan.', '<p role="alert">'+esc(error.message)+'</p>'+
+        '<div class="portal-actions"><a class="portal-primary" href="start.html">Find another degree</a>'+
+        (state?.learning?.length?'<a class="portal-secondary" href="courses.html?tab=mine">Back to my courses</a>':'')+'</div>');
+      return;
+    }
     showEstimateChoice('We couldn’t open this plan.', '<p role="alert">'+esc(error.message)+'</p>'+
       '<div class="portal-actions"><a href="plan.html" class="portal-primary">Open my plan</a>'+
       '<a href="programs.html" class="portal-secondary">Find another degree</a></div>');
@@ -666,6 +689,7 @@
     if(!route||!reviewedRoute(route)&&!privateExistingRoute(route)||!routeHasMap(route))throw Error('This course plan is not available. Your existing plan is still saved.');
     await ensureRouteModels(route);
     if(estimate)checkEstimateDraft(estimate.raw);
+    if(reviewEntry&&!publishedRoute(route))throw Error('This degree is no longer available. Your current work is unchanged.');
     const previous=selectionState(),beforeState=state;
     state=previous;
     let next;
@@ -736,8 +760,12 @@
     }
     if(estimate)checkEstimateDraft(estimate.raw);
     const latest=latestStoredPlan();
-    if(latest&&targetChanged(previous,latest)){state=beforeState;throw Error('Your degree changed in another tab. Open your current plan before choosing another degree.');}
-    if(latest&&JSON.stringify(DegreeGuide.normalizeProfile(previous.profile))!==JSON.stringify(DegreeGuide.normalizeProfile(latest.profile))){state=beforeState;throw Error('Your preferences changed in another tab. Open the plan again to use your latest choices.');}
+    // A course list can lack a target or still name the sample degree. Compare
+    // the same normalized fields used at boot, after checking the raw draft
+    // above. Always carry the original records, scenarios and notes forward.
+    const compared=reviewEntry&&latest&&!actualSavedTarget(latest)?Journey.initialize(latest,null,catalog):latest;
+    if(compared&&targetChanged(previous,compared)){state=beforeState;throw Error('Your degree changed in another tab. Open your current plan before choosing another degree.');}
+    if(compared&&JSON.stringify(DegreeGuide.normalizeProfile(previous.profile))!==JSON.stringify(DegreeGuide.normalizeProfile(compared.profile))){state=beforeState;throw Error('Your preferences changed in another tab. Open the plan again to use your latest choices.');}
     if(latest&&JSON.stringify(previous.scenarios?.[model.id]||null)!==JSON.stringify(latest.scenarios?.[model.id]||null)){state=beforeState;throw Error('Your course choices changed in another tab. Review those choices before opening this plan again.');}
     if(latest){next.scenarios={...next.scenarios,...latest.scenarios,[model.id]:next.scenarios?.[model.id]||{}};next.learning=clone(latest.learning);next.sheet={...next.sheet,notes:clone(latest.sheet?.notes||{})};}
     next.profile.entry='target';
@@ -753,7 +781,7 @@
     if(estimate){
       if(!saveOK)throw Error('This browser could not keep your draft. Check the available storage and try again.');
       trackPlanStarted(route.id);
-      location.replace('plan.html?saveEstimate='+encodeURIComponent(id));
+      openReviewedPlan(id);
       return true;
     }
     if(!saveOK){render();showError(Error('This browser could not save your plan. Keep this page open and download a private backup.'));return false;}

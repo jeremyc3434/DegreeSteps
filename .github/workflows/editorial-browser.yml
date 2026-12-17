@@ -145,7 +145,7 @@ jobs:
           test -n "$CHROMIUM_PATH"
           mkdir -p "$DS_ASSESSMENT_CAPTURES"
           failed=0
-          for suite in homepage start-search estimate-email estimate-account savings-assessment growth-journey account plan-return owner-console welcome-settings student-feedback; do
+          for suite in homepage home-match start-search estimate-email estimate-account savings-assessment growth-journey account plan-return owner-console welcome-settings student-feedback; do
             node "$suite-browser.test.cjs" || failed=1
           done
           exit "$failed"

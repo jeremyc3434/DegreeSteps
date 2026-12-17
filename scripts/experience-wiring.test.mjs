@@ -16,6 +16,13 @@ test('homepage walkthrough styling follows shared styles once and stays scoped t
  const source='<html><head><link rel="stylesheet" href="/home-steps.css"><script src="/home-steps.js" defer></script></head><body class="public-page home-public"><main id="keep-home"></main></body></html>';
  const result=applyExperience(source,'index.html');
  assert.equal(result.styles.at(-1),'ds-overlays.css');
+ const other=applyExperience('<html><head></head><body class="public-page"></body></html>','schools/example/index.html');
+ for(const feature of ['home-return','home-match']){
+  for(const asset of [feature+'.css',feature+'.js']){
+   assert.equal(result.html.split('/'+asset+'"').length,2);
+   assert(!other.html.includes(asset));
+  }
+ }
  assert.equal((result.html.match(/href="\/home-steps.css"/g)||[]).length,1);
  assert.equal((result.html.match(/src="\/home-steps.js"/g)||[]).length,1);
  assert(result.html.indexOf('href="/home-steps.css"')>result.html.indexOf('href="/public-design.css"'));
