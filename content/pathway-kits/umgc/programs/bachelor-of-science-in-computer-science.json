@@ -7,15 +7,16 @@
   ],
   "title": "Bachelor of Science in Computer Science",
   "level": "bachelor",
-  "catalog": "University of Maryland Global Campus current catalog page for Bachelor of Science in Computer Science, checked 2026-11-23",
+  "catalog": "2026-2027",
   "totalCredits": 120,
   "catalogUrl": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=34-36,53-55&columns=2",
   "review": {
     "status": "reviewed",
     "draftedBy": "claude-opus-5-5",
     "draftedOn": "2026-11-23",
-    "reviewer": "DegreeSteps research (automated draft, human-directed review)",
-    "reviewedOn": "2026-11-23"
+    "reviewer": "DegreeSteps program and provider placement review",
+    "reviewedOn": "2026-12-18",
+    "reviewId": "umgc-cs-2026-12-18"
   },
   "sources": [
     {
@@ -24,6 +25,115 @@
       "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=34-36,53-55&columns=2",
       "checked": "2026-11-23",
       "capture": "content/source-captures/85324ed0cc488dbd.txt"
+    },
+    {
+      "id": "umgc-cs-courses-20261218",
+      "title": "UMGC 2026–2027 undergraduate course descriptions and prerequisites",
+      "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=190,192,193,194,195,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,232,233,234,236,239,241,242,243,244,245,246,247,248,249,252,253,254,255,256,257,258,259,260,261,262,263,265,266,267,268,272,274,275,276,277,280&columns=2",
+      "checked": "2026-12-18",
+      "kind": "university",
+      "roles": [
+        "course-catalog"
+      ],
+      "capture": "content/source-captures/umgc-batch4-2026-12-18/catalog-courses.txt",
+      "sha256": "be00707eb292022d99d650a47682353e11f8ec6152e393448a1350753efb34ab"
+    },
+    {
+      "id": "umgc-cs-study-20261218",
+      "title": "UMGC course awards for Study.com",
+      "url": "https://www.umgc.edu/business-partners/global-workforce-solutions/study",
+      "checked": "2026-12-13",
+      "kind": "university",
+      "roles": [
+        "receiving-school-transfer-map"
+      ],
+      "capture": "content/source-captures/umgc-business-2026-12-13/19b8dca0ffa6b0f7.txt",
+      "sha256": "19b8dca0ffa6b0f7dd818ffce845d48ba378a2749f4cd76d260f9010c48a3d33"
+    },
+    {
+      "id": "umgc-cs-sophia-20261218",
+      "title": "Sophia partner course chart for UMGC",
+      "url": "https://umgc.sophia.org/",
+      "checked": "2026-12-13",
+      "kind": "provider",
+      "roles": [
+        "receiving-map",
+        "transfer-equivalency"
+      ],
+      "capture": "content/source-captures/umgc-business-2026-12-13/70dfa01878af615c.txt",
+      "sha256": "70dfa01878af615ca68c8f012e0316a681923ec4a84cc901e5e3363c1e9c5dc3"
+    },
+    {
+      "id": "umgc-cs-alternative-credit-20261207",
+      "title": "UMGC acceptance of noncollegiate providers",
+      "url": "https://www.umgc.edu/transfers-and-credits/fast-paths-to-credit",
+      "kind": "university",
+      "checked": "2026-12-07",
+      "capture": "content/source-captures/umgc-ai-applications-2026-12-07/4d8ab40d0a713d53.txt",
+      "sha256": "4d8ab40d0a713d538985d8b62a4cad3dcdf4535d70c20e302fe5a0e12a050213",
+      "roles": [
+        "transfer-policy"
+      ]
+    },
+    {
+      "id": "umgc-cs-orientation-20261213",
+      "title": "UMGC 2026–2027 required first course and transfer pathway",
+      "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=29&columns=2",
+      "checked": "2026-12-13",
+      "kind": "university",
+      "roles": [
+        "course-catalog"
+      ],
+      "capture": "content/source-captures/umgc-business-2026-12-13/54f2bc82d04b4229.txt",
+      "sha256": "54f2bc82d04b4229125bf2bed63cb877320ad2260951e95be69e5133e9a96440"
+    },
+    {
+      "id": "umgc-cs-standard-online-tuition-20261206",
+      "kind": "university",
+      "title": "UMGC 2026–2027 standard undergraduate out-of-state tuition",
+      "url": "https://www.umgc.edu/tuition-financial-assistance/tuition",
+      "checked": "2026-12-06",
+      "checkedOn": "2026-12-06",
+      "retrievedOn": "2026-11-23",
+      "roles": [
+        "pricing"
+      ],
+      "capture": "content/source-captures/d99c671e6d71d759.txt",
+      "sha256": "d99c671e6d71d759f620e0dabb1009893baae6f6dcf140ab10ce2839d4b7c208",
+      "sourceContentHash": "sha256:d99c671e6d71d759f620e0dabb1009893baae6f6dcf140ab10ce2839d4b7c208"
+    },
+    {
+      "url": "https://www.umgc.edu/experience/learning/online",
+      "title": "UMGC standard online undergraduate delivery and course deadlines",
+      "id": "umgc-cs-standard-online-delivery-20261206",
+      "kind": "university",
+      "checkedOn": "2026-12-06",
+      "capture": "content/source-captures/umgc-scheduled-2026-12-06/7c9cf9eeaf7641b0.txt",
+      "sha256": "7c9cf9eeaf7641b06c2e33321102d55aa2550e95db81840da6d51140b9bdcd59",
+      "sourceContentHash": "sha256:7c9cf9eeaf7641b06c2e33321102d55aa2550e95db81840da6d51140b9bdcd59",
+      "quote": "Most courses have weekly or biweekly due dates for assignments",
+      "reviewMethod": "Read the institution’s current online course delivery page, verified the retained HTTP 200 response and content hash, and corroborated the scheduled undergraduate sessions with the official academic calendar.",
+      "checked": "2026-12-06",
+      "roles": [
+        "course-format",
+        "schedule"
+      ],
+      "retrievedOn": "2026-12-06"
+    },
+    {
+      "url": "https://www.umgc.edu/current-students/course-registration/academic-calendar/undergraduate",
+      "title": "UMGC undergraduate academic calendar and dated online sessions",
+      "id": "umgc-cs-undergraduate-calendar-20261206",
+      "kind": "university",
+      "checkedOn": "2026-12-06",
+      "capture": "content/source-captures/umgc-scheduled-2026-12-06/ce0ff9f0dd28ccf9.txt",
+      "sha256": "ce0ff9f0dd28ccf95b271c76535605cf3fc0d5da3c435d3b7cb46a6b0096fbe3",
+      "sourceContentHash": "sha256:ce0ff9f0dd28ccf95b271c76535605cf3fc0d5da3c435d3b7cb46a6b0096fbe3",
+      "checked": "2026-12-06",
+      "roles": [
+        "schedule"
+      ],
+      "retrievedOn": "2026-12-06"
     }
   ],
   "quotes": [
@@ -32,251 +142,682 @@
       "text": "You must complete a minimum of 120 credits."
     }
   ],
-  "gaps": [
-    "The capture prints only a combined 'Remaining General Education and Elective Courses 68' for this major; the 33-credit elective block is derived (68 minus the 35 general education credits not already covered by CMSC 105 and STAT 200) and is not printed as such.",
-    "Residency rules (at least 30 credits, normally the final 30, at UMGC; half of major credits at UMGC; at least 15 upper-level credits at UMGC) are stated but not tied to specific courses, so no individual requirement is flagged institutionalOnly.",
-    "Specific course choices for the specialization depend on the student's chosen track; the Software Development track allows any three upper-level ARIN, CIFS, CMIT, CMSC, CYOP, DATA, or WDDE courses.",
-    "Prerequisites for specific courses (e.g., MATH 140 and specialization courses) are referenced but not detailed in the capture.",
-    "The capture does not state whether the 30-credit major core, 9-credit specialization, and 3-credit capstone must include any minimum number of upper-level credits beyond the general bachelor's degree rules."
-  ],
+  "gaps": [],
   "requirements": [
     {
-      "id": "bachelor-of-science-in-computer-science-wrtg-111-or-another-writing-course",
-      "code": "",
-      "title": "WRTG 111 or another writing course",
+      "id": "bachelor-of-science-in-computer-science-pace-111t",
+      "code": "PACE 111T",
+      "title": "Program and Career Exploration in Technology",
       "credits": 3,
+      "creditSystem": "semester",
       "category": "general-education",
+      "upper": false,
       "institutionalOnly": false,
+      "prerequisiteSourceIds": [
+        "umgc-cs-courses-20261218"
+      ],
+      "prerequisites": [],
       "sourceIds": [
-        "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23"
+        "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
+        "umgc-cs-courses-20261218"
       ],
       "quotes": [
         {
-          "sourceId": "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
-          "text": "WRTG 111 or another writing course (3 credits)"
+          "sourceId": "umgc-cs-courses-20261218",
+          "text": "PACE 111T"
         }
       ],
-      "slot": {
-        "kind": "gen-ed",
-        "label": "WRTG 111 or another writing course"
-      }
-    },
-    {
-      "id": "bachelor-of-science-in-computer-science-wrtg-112",
-      "code": "WRTG 112",
-      "title": "WRTG 112 (grade of C- or better within the first 24 credits)",
-      "credits": 3,
-      "category": "general-education",
-      "institutionalOnly": false,
-      "sourceIds": [
-        "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23"
-      ],
-      "quotes": [
+      "optionRows": [
         {
-          "sourceId": "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
-          "text": "WRTG 112 (3 credits)"
+          "inline": {
+            "id": "university-bachelor-of-science-in-computer-science-pace-111t",
+            "provider": "University",
+            "code": "PACE 111T",
+            "title": "Program and Career Exploration in Technology",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
+              "umgc-cs-courses-20261218"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=190,192,193,194,195,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,232,233,234,236,239,241,242,243,244,245,246,247,248,249,252,253,254,255,256,257,258,259,260,261,262,263,265,266,267,268,272,274,275,276,277,280&columns=2"
+          }
         }
       ]
     },
     {
-      "id": "bachelor-of-science-in-computer-science-a-course-in-communication-writing-or-speech",
-      "code": "",
-      "title": "A course in communication, writing, or speech",
-      "credits": 3,
-      "category": "general-education",
-      "institutionalOnly": false,
-      "sourceIds": [
-        "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23"
-      ],
-      "quotes": [
-        {
-          "sourceId": "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
-          "text": "A course in communication, writing, or speech (3 credits)"
-        }
-      ],
-      "slot": {
-        "kind": "gen-ed",
-        "label": "A course in communication, writing, or speech"
-      }
-    },
-    {
-      "id": "bachelor-of-science-in-computer-science-upper-level-advanced-writing-course-wrtg-391-wrtg-393-or-wrtg-394",
-      "code": "",
-      "title": "Upper-level advanced writing course (WRTG 391, WRTG 393, or WRTG 394)",
-      "credits": 3,
-      "category": "general-education",
-      "institutionalOnly": false,
-      "sourceIds": [
-        "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23"
-      ],
-      "quotes": [
-        {
-          "sourceId": "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
-          "text": "An upper-level advanced writing course (3 credits)"
-        }
-      ],
-      "slot": {
-        "kind": "gen-ed",
-        "label": "Upper-level advanced writing course (WRTG 391, WRTG 393, or WRTG 394)"
-      }
-    },
-    {
-      "id": "bachelor-of-science-in-computer-science-stat-200",
-      "code": "STAT 200",
-      "title": "Introduction to Statistics (related requirement; applies to general education mathematics)",
-      "credits": 3,
-      "category": "general-education",
-      "institutionalOnly": false,
-      "sourceIds": [
-        "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23"
-      ],
-      "quotes": [
-        {
-          "sourceId": "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
-          "text": "STAT 200 Introduction to Statistics (3)"
-        }
-      ]
-    },
-    {
-      "id": "bachelor-of-science-in-computer-science-arts-and-humanities-two-3-credit-courses",
-      "code": "",
-      "title": "Arts and Humanities (two 3-credit courses)",
-      "credits": 6,
-      "category": "general-education",
-      "institutionalOnly": false,
-      "sourceIds": [
-        "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23"
-      ],
-      "quotes": [
-        {
-          "sourceId": "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
-          "text": "Arts and Humanities 6"
-        }
-      ],
-      "slot": {
-        "kind": "gen-ed",
-        "label": "Arts and Humanities (two 3-credit courses)"
-      }
-    },
-    {
-      "id": "bachelor-of-science-in-computer-science-behavioral-and-social-sciences-two-3-credit-courses",
-      "code": "",
-      "title": "Behavioral and Social Sciences (two 3-credit courses)",
-      "credits": 6,
-      "category": "general-education",
-      "institutionalOnly": false,
-      "sourceIds": [
-        "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23"
-      ],
-      "quotes": [
-        {
-          "sourceId": "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
-          "text": "Behavioral and Social Sciences 6"
-        }
-      ],
-      "slot": {
-        "kind": "gen-ed",
-        "label": "Behavioral and Social Sciences (two 3-credit courses)"
-      }
-    },
-    {
-      "id": "bachelor-of-science-in-computer-science-science-lecture-with-related-lab-or-combined-lecture-lab-science-course",
-      "code": "",
-      "title": "Science lecture with related lab, or combined lecture/lab science course",
-      "credits": 4,
-      "category": "general-education",
-      "institutionalOnly": false,
-      "sourceIds": [
-        "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23"
-      ],
-      "quotes": [
-        {
-          "sourceId": "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
-          "text": "A science lecture course (3 credits) with related laboratory"
-        }
-      ],
-      "slot": {
-        "kind": "gen-ed",
-        "label": "Science lecture with related lab, or combined lecture/lab science course"
-      }
-    },
-    {
-      "id": "bachelor-of-science-in-computer-science-any-other-science-course",
-      "code": "",
-      "title": "Any other science course",
-      "credits": 3,
-      "category": "general-education",
-      "institutionalOnly": false,
-      "sourceIds": [
-        "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23"
-      ],
-      "quotes": [
-        {
-          "sourceId": "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
-          "text": "Any other science course (3 credits)"
-        }
-      ],
-      "slot": {
-        "kind": "gen-ed",
-        "label": "Any other science course"
-      }
-    },
-    {
-      "id": "bachelor-of-science-in-computer-science-professional-exploration-course-must-be-taken-within-the-first-6-credits",
-      "code": "",
-      "title": "Professional exploration course (must be taken within the first 6 credits)",
-      "credits": 3,
-      "category": "general-education",
-      "institutionalOnly": false,
-      "sourceIds": [
-        "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23"
-      ],
-      "quotes": [
-        {
-          "sourceId": "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
-          "text": "Professional exploration course (3 credits)"
-        }
-      ],
-      "slot": {
-        "kind": "gen-ed",
-        "label": "Professional exploration course (must be taken within the first 6 credits)"
-      }
-    },
-    {
-      "id": "bachelor-of-science-in-computer-science-libs-150-capl-398a-or-other-general-education-course",
-      "code": "",
-      "title": "LIBS 150, CAPL 398A, or other general education course",
+      "id": "bachelor-of-science-in-computer-science-libs-150",
+      "code": "LIBS 150",
+      "title": "Introduction to Research",
       "credits": 1,
+      "creditSystem": "semester",
       "category": "general-education",
+      "upper": false,
       "institutionalOnly": false,
+      "prerequisiteSourceIds": [
+        "umgc-cs-courses-20261218"
+      ],
+      "prerequisites": [],
       "sourceIds": [
-        "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23"
+        "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
+        "umgc-cs-courses-20261218"
       ],
       "quotes": [
         {
-          "sourceId": "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
-          "text": "LIBS 150, CAPL 398A, or other general education course"
+          "sourceId": "umgc-cs-courses-20261218",
+          "text": "LIBS 150"
         }
       ],
-      "slot": {
-        "kind": "gen-ed",
-        "label": "LIBS 150, CAPL 398A, or other general education course"
-      }
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-bachelor-of-science-in-computer-science-libs-150",
+            "provider": "University",
+            "code": "LIBS 150",
+            "title": "Introduction to Research",
+            "credits": 1,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
+              "umgc-cs-courses-20261218"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=190,192,193,194,195,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,232,233,234,236,239,241,242,243,244,245,246,247,248,249,252,253,254,255,256,257,258,259,260,261,262,263,265,266,267,268,272,274,275,276,277,280&columns=2"
+          }
+        }
+      ]
     },
     {
       "id": "bachelor-of-science-in-computer-science-cmsc-105",
       "code": "CMSC 105",
-      "title": "Introduction to Programming in Python (related requirement; applies to general education computing)",
+      "title": "Introduction to Programming in Python",
       "credits": 3,
-      "category": "general-education",
+      "creditSystem": "semester",
+      "category": "core",
+      "upper": false,
       "institutionalOnly": false,
+      "prerequisiteSourceIds": [
+        "umgc-cs-courses-20261218"
+      ],
+      "prerequisites": [],
       "sourceIds": [
-        "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23"
+        "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
+        "umgc-cs-courses-20261218"
       ],
       "quotes": [
         {
-          "sourceId": "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
-          "text": "CMSC 105 Introduction to Programming in Python (3)"
+          "sourceId": "umgc-cs-courses-20261218",
+          "text": "CMSC 105"
+        }
+      ],
+      "optionRows": [
+        "umgc-cs-sdcm-0214-cmsc-105-20261218",
+        {
+          "inline": {
+            "id": "university-bachelor-of-science-in-computer-science-cmsc-105",
+            "provider": "University",
+            "code": "CMSC 105",
+            "title": "Introduction to Programming in Python",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
+              "umgc-cs-courses-20261218"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=190,192,193,194,195,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,232,233,234,236,239,241,242,243,244,245,246,247,248,249,252,253,254,255,256,257,258,259,260,261,262,263,265,266,267,268,272,274,275,276,277,280&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-computer-science-wrtg-111",
+      "code": "WRTG 111",
+      "title": "Foundations of Writing and Communication",
+      "credits": 3,
+      "creditSystem": "semester",
+      "category": "general-education",
+      "upper": false,
+      "institutionalOnly": false,
+      "prerequisiteSourceIds": [
+        "umgc-cs-courses-20261218"
+      ],
+      "prerequisites": [],
+      "sourceIds": [
+        "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
+        "umgc-cs-courses-20261218"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-cs-courses-20261218",
+          "text": "WRTG 111"
+        }
+      ],
+      "optionRows": [
+        "umgc-cs-soph-0015-wrtg-111-20261218",
+        {
+          "inline": {
+            "id": "university-bachelor-of-science-in-computer-science-wrtg-111",
+            "provider": "University",
+            "code": "WRTG 111",
+            "title": "Foundations of Writing and Communication",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
+              "umgc-cs-courses-20261218"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=190,192,193,194,195,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,232,233,234,236,239,241,242,243,244,245,246,247,248,249,252,253,254,255,256,257,258,259,260,261,262,263,265,266,267,268,272,274,275,276,277,280&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-computer-science-wrtg-112",
+      "code": "WRTG 112",
+      "title": "Applied Writing and Communication",
+      "credits": 3,
+      "creditSystem": "semester",
+      "category": "general-education",
+      "upper": false,
+      "institutionalOnly": false,
+      "prerequisiteSourceIds": [
+        "umgc-cs-courses-20261218"
+      ],
+      "prerequisites": [],
+      "sourceIds": [
+        "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
+        "umgc-cs-courses-20261218"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-cs-courses-20261218",
+          "text": "WRTG 112"
+        }
+      ],
+      "optionRows": [
+        "umgc-cs-sdcm-0089-wrtg-112-20261218",
+        {
+          "inline": {
+            "id": "university-bachelor-of-science-in-computer-science-wrtg-112",
+            "provider": "University",
+            "code": "WRTG 112",
+            "title": "Applied Writing and Communication",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
+              "umgc-cs-courses-20261218"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=190,192,193,194,195,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,232,233,234,236,239,241,242,243,244,245,246,247,248,249,252,253,254,255,256,257,258,259,260,261,262,263,265,266,267,268,272,274,275,276,277,280&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-computer-science-spch-100",
+      "code": "SPCH 100",
+      "title": "Foundations of Oral Communication",
+      "credits": 3,
+      "creditSystem": "semester",
+      "category": "general-education",
+      "upper": false,
+      "institutionalOnly": false,
+      "prerequisiteSourceIds": [
+        "umgc-cs-courses-20261218"
+      ],
+      "prerequisites": [],
+      "sourceIds": [
+        "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
+        "umgc-cs-courses-20261218"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-cs-courses-20261218",
+          "text": "SPCH 100"
+        }
+      ],
+      "optionRows": [
+        "umgc-cs-soph-0024-spch-100-20261218",
+        {
+          "inline": {
+            "id": "university-bachelor-of-science-in-computer-science-spch-100",
+            "provider": "University",
+            "code": "SPCH 100",
+            "title": "Foundations of Oral Communication",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
+              "umgc-cs-courses-20261218"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=190,192,193,194,195,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,232,233,234,236,239,241,242,243,244,245,246,247,248,249,252,253,254,255,256,257,258,259,260,261,262,263,265,266,267,268,272,274,275,276,277,280&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-computer-science-wrtg-393",
+      "code": "WRTG 393",
+      "title": "Advanced Technical Writing",
+      "credits": 3,
+      "creditSystem": "semester",
+      "category": "general-education",
+      "upper": true,
+      "institutionalOnly": false,
+      "prerequisiteSourceIds": [
+        "umgc-cs-courses-20261218"
+      ],
+      "prerequisites": [
+        "bachelor-of-science-in-computer-science-wrtg-112"
+      ],
+      "sourceIds": [
+        "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
+        "umgc-cs-courses-20261218"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-cs-courses-20261218",
+          "text": "WRTG 393"
+        }
+      ],
+      "optionRows": [
+        "umgc-cs-sdcm-0058-wrtg-393-20261218",
+        {
+          "inline": {
+            "id": "university-bachelor-of-science-in-computer-science-wrtg-393",
+            "provider": "University",
+            "code": "WRTG 393",
+            "title": "Advanced Technical Writing",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
+              "umgc-cs-courses-20261218"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=190,192,193,194,195,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,232,233,234,236,239,241,242,243,244,245,246,247,248,249,252,253,254,255,256,257,258,259,260,261,262,263,265,266,267,268,272,274,275,276,277,280&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-computer-science-stat-200",
+      "code": "STAT 200",
+      "title": "Introduction to Statistics",
+      "credits": 3,
+      "creditSystem": "semester",
+      "category": "core",
+      "upper": false,
+      "institutionalOnly": false,
+      "prerequisiteSourceIds": [
+        "umgc-cs-courses-20261218"
+      ],
+      "prerequisites": [],
+      "sourceIds": [
+        "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
+        "umgc-cs-courses-20261218"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-cs-courses-20261218",
+          "text": "STAT 200"
+        }
+      ],
+      "optionRows": [
+        "umgc-cs-soph-0005-stat-200-20261218",
+        {
+          "inline": {
+            "id": "university-bachelor-of-science-in-computer-science-stat-200",
+            "provider": "University",
+            "code": "STAT 200",
+            "title": "Introduction to Statistics",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
+              "umgc-cs-courses-20261218"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=190,192,193,194,195,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,232,233,234,236,239,241,242,243,244,245,246,247,248,249,252,253,254,255,256,257,258,259,260,261,262,263,265,266,267,268,272,274,275,276,277,280&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-computer-science-hist-156",
+      "code": "HIST 156",
+      "title": "History of the United States to 1865",
+      "credits": 3,
+      "creditSystem": "semester",
+      "category": "general-education",
+      "upper": false,
+      "institutionalOnly": false,
+      "prerequisiteSourceIds": [
+        "umgc-cs-courses-20261218"
+      ],
+      "prerequisites": [],
+      "sourceIds": [
+        "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
+        "umgc-cs-courses-20261218"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-cs-courses-20261218",
+          "text": "HIST 156"
+        }
+      ],
+      "optionRows": [
+        "umgc-cs-sdcm-0012-hist-156-20261218",
+        {
+          "inline": {
+            "id": "university-bachelor-of-science-in-computer-science-hist-156",
+            "provider": "University",
+            "code": "HIST 156",
+            "title": "History of the United States to 1865",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
+              "umgc-cs-courses-20261218"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=190,192,193,194,195,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,232,233,234,236,239,241,242,243,244,245,246,247,248,249,252,253,254,255,256,257,258,259,260,261,262,263,265,266,267,268,272,274,275,276,277,280&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-computer-science-hist-157",
+      "code": "HIST 157",
+      "title": "History of the United States Since 1865",
+      "credits": 3,
+      "creditSystem": "semester",
+      "category": "general-education",
+      "upper": false,
+      "institutionalOnly": false,
+      "prerequisiteSourceIds": [
+        "umgc-cs-courses-20261218"
+      ],
+      "prerequisites": [],
+      "sourceIds": [
+        "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
+        "umgc-cs-courses-20261218"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-cs-courses-20261218",
+          "text": "HIST 157"
+        }
+      ],
+      "optionRows": [
+        "umgc-cs-sdcm-0039-hist-157-20261218",
+        {
+          "inline": {
+            "id": "university-bachelor-of-science-in-computer-science-hist-157",
+            "provider": "University",
+            "code": "HIST 157",
+            "title": "History of the United States Since 1865",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
+              "umgc-cs-courses-20261218"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=190,192,193,194,195,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,232,233,234,236,239,241,242,243,244,245,246,247,248,249,252,253,254,255,256,257,258,259,260,261,262,263,265,266,267,268,272,274,275,276,277,280&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-computer-science-econ-201",
+      "code": "ECON 201",
+      "title": "Principles of Macroeconomics",
+      "credits": 3,
+      "creditSystem": "semester",
+      "category": "general-education",
+      "upper": false,
+      "institutionalOnly": false,
+      "prerequisiteSourceIds": [
+        "umgc-cs-courses-20261218"
+      ],
+      "prerequisites": [],
+      "sourceIds": [
+        "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
+        "umgc-cs-courses-20261218"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-cs-courses-20261218",
+          "text": "ECON 201"
+        }
+      ],
+      "optionRows": [
+        "umgc-cs-sdcm-0060-econ-201-20261218",
+        {
+          "inline": {
+            "id": "university-bachelor-of-science-in-computer-science-econ-201",
+            "provider": "University",
+            "code": "ECON 201",
+            "title": "Principles of Macroeconomics",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
+              "umgc-cs-courses-20261218"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=190,192,193,194,195,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,232,233,234,236,239,241,242,243,244,245,246,247,248,249,252,253,254,255,256,257,258,259,260,261,262,263,265,266,267,268,272,274,275,276,277,280&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-computer-science-socy-100",
+      "code": "SOCY 100",
+      "title": "Introduction to Sociology",
+      "credits": 3,
+      "creditSystem": "semester",
+      "category": "general-education",
+      "upper": false,
+      "institutionalOnly": false,
+      "prerequisiteSourceIds": [
+        "umgc-cs-courses-20261218"
+      ],
+      "prerequisites": [],
+      "sourceIds": [
+        "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
+        "umgc-cs-courses-20261218"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-cs-courses-20261218",
+          "text": "SOCY 100"
+        }
+      ],
+      "optionRows": [
+        "umgc-cs-sdcm-0048-socy-100-20261218",
+        {
+          "inline": {
+            "id": "university-bachelor-of-science-in-computer-science-socy-100",
+            "provider": "University",
+            "code": "SOCY 100",
+            "title": "Introduction to Sociology",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
+              "umgc-cs-courses-20261218"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=190,192,193,194,195,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,232,233,234,236,239,241,242,243,244,245,246,247,248,249,252,253,254,255,256,257,258,259,260,261,262,263,265,266,267,268,272,274,275,276,277,280&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-computer-science-nutr-100",
+      "code": "NUTR 100",
+      "title": "Elements of Nutrition",
+      "credits": 3,
+      "creditSystem": "semester",
+      "category": "general-education",
+      "upper": false,
+      "institutionalOnly": false,
+      "prerequisiteSourceIds": [
+        "umgc-cs-courses-20261218"
+      ],
+      "prerequisites": [],
+      "sourceIds": [
+        "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
+        "umgc-cs-courses-20261218"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-cs-courses-20261218",
+          "text": "NUTR 100"
+        }
+      ],
+      "optionRows": [
+        "umgc-cs-soph-0063-nutr-100-20261218",
+        {
+          "inline": {
+            "id": "university-bachelor-of-science-in-computer-science-nutr-100",
+            "provider": "University",
+            "code": "NUTR 100",
+            "title": "Elements of Nutrition",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
+              "umgc-cs-courses-20261218"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=190,192,193,194,195,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,232,233,234,236,239,241,242,243,244,245,246,247,248,249,252,253,254,255,256,257,258,259,260,261,262,263,265,266,267,268,272,274,275,276,277,280&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-computer-science-biol-103",
+      "code": "BIOL 103",
+      "title": "Introduction to Biology",
+      "credits": 4,
+      "creditSystem": "semester",
+      "category": "general-education",
+      "upper": false,
+      "institutionalOnly": false,
+      "prerequisiteSourceIds": [
+        "umgc-cs-courses-20261218"
+      ],
+      "prerequisites": [],
+      "sourceIds": [
+        "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
+        "umgc-cs-courses-20261218"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-cs-courses-20261218",
+          "text": "BIOL 103"
+        }
+      ],
+      "optionRows": [
+        "umgc-cs-sdcm-0188-biol-103-20261218",
+        {
+          "inline": {
+            "id": "university-bachelor-of-science-in-computer-science-biol-103",
+            "provider": "University",
+            "code": "BIOL 103",
+            "title": "Introduction to Biology",
+            "credits": 4,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
+              "umgc-cs-courses-20261218"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=190,192,193,194,195,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,232,233,234,236,239,241,242,243,244,245,246,247,248,249,252,253,254,255,256,257,258,259,260,261,262,263,265,266,267,268,272,274,275,276,277,280&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-computer-science-math-140",
+      "code": "MATH 140",
+      "title": "Calculus I",
+      "credits": 4,
+      "creditSystem": "semester",
+      "category": "core",
+      "upper": false,
+      "institutionalOnly": false,
+      "prerequisiteSourceIds": [
+        "umgc-cs-courses-20261218"
+      ],
+      "prerequisites": [
+        "bachelor-of-science-in-computer-science-math-115"
+      ],
+      "sourceIds": [
+        "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
+        "umgc-cs-courses-20261218"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-cs-courses-20261218",
+          "text": "MATH 140"
+        }
+      ],
+      "optionRows": [
+        "umgc-cs-soph-0060-math-140-20261218",
+        {
+          "inline": {
+            "id": "university-bachelor-of-science-in-computer-science-math-140",
+            "provider": "University",
+            "code": "MATH 140",
+            "title": "Calculus I",
+            "credits": 4,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
+              "umgc-cs-courses-20261218"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=190,192,193,194,195,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,232,233,234,236,239,241,242,243,244,245,246,247,248,249,252,253,254,255,256,257,258,259,260,261,262,263,265,266,267,268,272,274,275,276,277,280&columns=2"
+          }
         }
       ]
     },
@@ -285,15 +826,44 @@
       "code": "CMSC 115",
       "title": "Fundamentals of Programming and Software Development",
       "credits": 3,
+      "creditSystem": "semester",
       "category": "major",
+      "upper": false,
       "institutionalOnly": false,
+      "prerequisiteSourceIds": [
+        "umgc-cs-courses-20261218"
+      ],
+      "prerequisites": [
+        "bachelor-of-science-in-computer-science-cmsc-105"
+      ],
       "sourceIds": [
-        "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23"
+        "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
+        "umgc-cs-courses-20261218"
       ],
       "quotes": [
         {
-          "sourceId": "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
-          "text": "CMSC 115 Fundamentals of Programming"
+          "sourceId": "umgc-cs-courses-20261218",
+          "text": "CMSC 115"
+        }
+      ],
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-bachelor-of-science-in-computer-science-cmsc-115",
+            "provider": "University",
+            "code": "CMSC 115",
+            "title": "Fundamentals of Programming and Software Development",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
+              "umgc-cs-courses-20261218"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=190,192,193,194,195,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,232,233,234,236,239,241,242,243,244,245,246,247,248,249,252,253,254,255,256,257,258,259,260,261,262,263,265,266,267,268,272,274,275,276,277,280&columns=2"
+          }
         }
       ]
     },
@@ -302,15 +872,43 @@
       "code": "CMSC 150",
       "title": "Introduction to Discrete Structures",
       "credits": 3,
+      "creditSystem": "semester",
       "category": "major",
+      "upper": false,
       "institutionalOnly": false,
+      "prerequisiteSourceIds": [
+        "umgc-cs-courses-20261218"
+      ],
+      "prerequisites": [],
       "sourceIds": [
-        "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23"
+        "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
+        "umgc-cs-courses-20261218"
       ],
       "quotes": [
         {
-          "sourceId": "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
-          "text": "CMSC 150 Introduction to Discrete Structures (3)"
+          "sourceId": "umgc-cs-courses-20261218",
+          "text": "CMSC 150"
+        }
+      ],
+      "optionRows": [
+        "umgc-cs-sdcm-0210-cmsc-150-20261218",
+        {
+          "inline": {
+            "id": "university-bachelor-of-science-in-computer-science-cmsc-150",
+            "provider": "University",
+            "code": "CMSC 150",
+            "title": "Introduction to Discrete Structures",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
+              "umgc-cs-courses-20261218"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=190,192,193,194,195,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,232,233,234,236,239,241,242,243,244,245,246,247,248,249,252,253,254,255,256,257,258,259,260,261,262,263,265,266,267,268,272,274,275,276,277,280&columns=2"
+          }
         }
       ]
     },
@@ -319,15 +917,44 @@
       "code": "CMSC 215",
       "title": "Object-Oriented Programming",
       "credits": 3,
+      "creditSystem": "semester",
       "category": "major",
+      "upper": false,
       "institutionalOnly": false,
+      "prerequisiteSourceIds": [
+        "umgc-cs-courses-20261218"
+      ],
+      "prerequisites": [
+        "bachelor-of-science-in-computer-science-cmsc-115"
+      ],
       "sourceIds": [
-        "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23"
+        "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
+        "umgc-cs-courses-20261218"
       ],
       "quotes": [
         {
-          "sourceId": "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
-          "text": "CMSC 215 Object-Oriented Programming (3)"
+          "sourceId": "umgc-cs-courses-20261218",
+          "text": "CMSC 215"
+        }
+      ],
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-bachelor-of-science-in-computer-science-cmsc-215",
+            "provider": "University",
+            "code": "CMSC 215",
+            "title": "Object-Oriented Programming",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
+              "umgc-cs-courses-20261218"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=190,192,193,194,195,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,232,233,234,236,239,241,242,243,244,245,246,247,248,249,252,253,254,255,256,257,258,259,260,261,262,263,265,266,267,268,272,274,275,276,277,280&columns=2"
+          }
         }
       ]
     },
@@ -336,15 +963,42 @@
       "code": "CMSC 220",
       "title": "Introduction to Database Systems",
       "credits": 3,
+      "creditSystem": "semester",
       "category": "major",
+      "upper": false,
       "institutionalOnly": false,
+      "prerequisiteSourceIds": [
+        "umgc-cs-courses-20261218"
+      ],
+      "prerequisites": [],
       "sourceIds": [
-        "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23"
+        "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
+        "umgc-cs-courses-20261218"
       ],
       "quotes": [
         {
-          "sourceId": "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
-          "text": "CMSC 220 Introduction to Database Systems (3)"
+          "sourceId": "umgc-cs-courses-20261218",
+          "text": "CMSC 220"
+        }
+      ],
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-bachelor-of-science-in-computer-science-cmsc-220",
+            "provider": "University",
+            "code": "CMSC 220",
+            "title": "Introduction to Database Systems",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
+              "umgc-cs-courses-20261218"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=190,192,193,194,195,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,232,233,234,236,239,241,242,243,244,245,246,247,248,249,252,253,254,255,256,257,258,259,260,261,262,263,265,266,267,268,272,274,275,276,277,280&columns=2"
+          }
         }
       ]
     },
@@ -353,15 +1007,44 @@
       "code": "CMSC 310",
       "title": "Computer Systems and Architecture",
       "credits": 3,
+      "creditSystem": "semester",
       "category": "major",
+      "upper": true,
       "institutionalOnly": false,
+      "prerequisiteSourceIds": [
+        "umgc-cs-courses-20261218"
+      ],
+      "prerequisites": [
+        "bachelor-of-science-in-computer-science-cmsc-115"
+      ],
       "sourceIds": [
-        "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23"
+        "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
+        "umgc-cs-courses-20261218"
       ],
       "quotes": [
         {
-          "sourceId": "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
-          "text": "CMSC 310 Computer Systems and Architecture (3)"
+          "sourceId": "umgc-cs-courses-20261218",
+          "text": "CMSC 310"
+        }
+      ],
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-bachelor-of-science-in-computer-science-cmsc-310",
+            "provider": "University",
+            "code": "CMSC 310",
+            "title": "Computer Systems and Architecture",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
+              "umgc-cs-courses-20261218"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=190,192,193,194,195,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,232,233,234,236,239,241,242,243,244,245,246,247,248,249,252,253,254,255,256,257,258,259,260,261,262,263,265,266,267,268,272,274,275,276,277,280&columns=2"
+          }
         }
       ]
     },
@@ -370,15 +1053,44 @@
       "code": "CMSC 315",
       "title": "Data Structures and Analysis",
       "credits": 3,
+      "creditSystem": "semester",
       "category": "major",
+      "upper": true,
       "institutionalOnly": false,
+      "prerequisiteSourceIds": [
+        "umgc-cs-courses-20261218"
+      ],
+      "prerequisites": [
+        "bachelor-of-science-in-computer-science-cmsc-215"
+      ],
       "sourceIds": [
-        "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23"
+        "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
+        "umgc-cs-courses-20261218"
       ],
       "quotes": [
         {
-          "sourceId": "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
-          "text": "CMSC 315 Data Structures and Analysis (3)"
+          "sourceId": "umgc-cs-courses-20261218",
+          "text": "CMSC 315"
+        }
+      ],
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-bachelor-of-science-in-computer-science-cmsc-315",
+            "provider": "University",
+            "code": "CMSC 315",
+            "title": "Data Structures and Analysis",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
+              "umgc-cs-courses-20261218"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=190,192,193,194,195,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,232,233,234,236,239,241,242,243,244,245,246,247,248,249,252,253,254,255,256,257,258,259,260,261,262,263,265,266,267,268,272,274,275,276,277,280&columns=2"
+          }
         }
       ]
     },
@@ -387,15 +1099,43 @@
       "code": "CMSC 345",
       "title": "Software Engineering Principles and Techniques",
       "credits": 3,
+      "creditSystem": "semester",
       "category": "major",
+      "upper": true,
       "institutionalOnly": false,
+      "prerequisiteSourceIds": [
+        "umgc-cs-courses-20261218"
+      ],
+      "prerequisites": [],
       "sourceIds": [
-        "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23"
+        "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
+        "umgc-cs-courses-20261218"
       ],
       "quotes": [
         {
-          "sourceId": "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
-          "text": "CMSC 345 Software Engineering Principles"
+          "sourceId": "umgc-cs-courses-20261218",
+          "text": "CMSC 345"
+        }
+      ],
+      "optionRows": [
+        "umgc-cs-sdcm-0220-cmsc-345-20261218",
+        {
+          "inline": {
+            "id": "university-bachelor-of-science-in-computer-science-cmsc-345",
+            "provider": "University",
+            "code": "CMSC 345",
+            "title": "Software Engineering Principles and Techniques",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
+              "umgc-cs-courses-20261218"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=190,192,193,194,195,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,232,233,234,236,239,241,242,243,244,245,246,247,248,249,252,253,254,255,256,257,258,259,260,261,262,263,265,266,267,268,272,274,275,276,277,280&columns=2"
+          }
         }
       ]
     },
@@ -404,15 +1144,45 @@
       "code": "CMSC 412",
       "title": "Operating Systems",
       "credits": 3,
+      "creditSystem": "semester",
       "category": "major",
+      "upper": true,
       "institutionalOnly": false,
+      "prerequisiteSourceIds": [
+        "umgc-cs-courses-20261218"
+      ],
+      "prerequisites": [
+        "bachelor-of-science-in-computer-science-cmsc-310",
+        "bachelor-of-science-in-computer-science-cmsc-315"
+      ],
       "sourceIds": [
-        "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23"
+        "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
+        "umgc-cs-courses-20261218"
       ],
       "quotes": [
         {
-          "sourceId": "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
-          "text": "CMSC 412 Operating Systems (3)"
+          "sourceId": "umgc-cs-courses-20261218",
+          "text": "CMSC 412"
+        }
+      ],
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-bachelor-of-science-in-computer-science-cmsc-412",
+            "provider": "University",
+            "code": "CMSC 412",
+            "title": "Operating Systems",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
+              "umgc-cs-courses-20261218"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=190,192,193,194,195,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,232,233,234,236,239,241,242,243,244,245,246,247,248,249,252,253,254,255,256,257,258,259,260,261,262,263,265,266,267,268,272,274,275,276,277,280&columns=2"
+          }
         }
       ]
     },
@@ -421,15 +1191,44 @@
       "code": "CMSC 427",
       "title": "Artificial Intelligence Systems Development",
       "credits": 3,
+      "creditSystem": "semester",
       "category": "major",
+      "upper": true,
       "institutionalOnly": false,
+      "prerequisiteSourceIds": [
+        "umgc-cs-courses-20261218"
+      ],
+      "prerequisites": [
+        "bachelor-of-science-in-computer-science-cmsc-315"
+      ],
       "sourceIds": [
-        "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23"
+        "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
+        "umgc-cs-courses-20261218"
       ],
       "quotes": [
         {
-          "sourceId": "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
-          "text": "CMSC 427 Artificial Intelligence Systems Development (3)"
+          "sourceId": "umgc-cs-courses-20261218",
+          "text": "CMSC 427"
+        }
+      ],
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-bachelor-of-science-in-computer-science-cmsc-427",
+            "provider": "University",
+            "code": "CMSC 427",
+            "title": "Artificial Intelligence Systems Development",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
+              "umgc-cs-courses-20261218"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=190,192,193,194,195,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,232,233,234,236,239,241,242,243,244,245,246,247,248,249,252,253,254,255,256,257,258,259,260,261,262,263,265,266,267,268,272,274,275,276,277,280&columns=2"
+          }
         }
       ]
     },
@@ -438,93 +1237,731 @@
       "code": "CMSC 451",
       "title": "Design and Analysis of Computer Algorithms",
       "credits": 3,
+      "creditSystem": "semester",
       "category": "major",
+      "upper": true,
       "institutionalOnly": false,
+      "prerequisiteSourceIds": [
+        "umgc-cs-courses-20261218"
+      ],
+      "prerequisites": [
+        "bachelor-of-science-in-computer-science-cmsc-150",
+        "bachelor-of-science-in-computer-science-cmsc-315"
+      ],
       "sourceIds": [
-        "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23"
+        "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
+        "umgc-cs-courses-20261218"
       ],
       "quotes": [
         {
-          "sourceId": "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
-          "text": "CMSC 451 Design and Analysis of Computer Algorithms (3)"
+          "sourceId": "umgc-cs-courses-20261218",
+          "text": "CMSC 451"
+        }
+      ],
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-bachelor-of-science-in-computer-science-cmsc-451",
+            "provider": "University",
+            "code": "CMSC 451",
+            "title": "Design and Analysis of Computer Algorithms",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
+              "umgc-cs-courses-20261218"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=190,192,193,194,195,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,232,233,234,236,239,241,242,243,244,245,246,247,248,249,252,253,254,255,256,257,258,259,260,261,262,263,265,266,267,268,272,274,275,276,277,280&columns=2"
+          }
         }
       ]
     },
     {
-      "id": "bachelor-of-science-in-computer-science-required-specialization-courses-three-courses-within-one-spe-baf0ca6a",
-      "code": "",
-      "title": "Required Specialization Courses (three courses within one specialization: AI Developer, Cloud Engineering, Network Security, Software Development, or Web and Game Development)",
-      "credits": 9,
-      "category": "concentration",
+      "id": "bachelor-of-science-in-computer-science-cmsc-320",
+      "code": "CMSC 320",
+      "title": "Relational Database Concepts and Applications",
+      "credits": 3,
+      "creditSystem": "semester",
+      "category": "major",
+      "upper": true,
       "institutionalOnly": false,
+      "prerequisiteSourceIds": [
+        "umgc-cs-courses-20261218"
+      ],
+      "prerequisites": [
+        "bachelor-of-science-in-computer-science-cmsc-115"
+      ],
       "sourceIds": [
-        "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23"
+        "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
+        "umgc-cs-courses-20261218"
       ],
       "quotes": [
         {
-          "sourceId": "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
-          "text": "REQUIRED SPECIALIZATION COURSES (9 CREDITS)"
+          "sourceId": "umgc-cs-courses-20261218",
+          "text": "CMSC 320"
         }
       ],
-      "slot": {
-        "kind": "concentration",
-        "label": "Required Specialization Courses (three courses within one specialization: AI Developer, Cloud Engineering, Network Security, Software Development, or Web and Game Development)"
-      }
+      "optionRows": [
+        "umgc-cs-sdcm-0240-cmsc-320-20261218",
+        {
+          "inline": {
+            "id": "university-bachelor-of-science-in-computer-science-cmsc-320",
+            "provider": "University",
+            "code": "CMSC 320",
+            "title": "Relational Database Concepts and Applications",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
+              "umgc-cs-courses-20261218"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=190,192,193,194,195,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,232,233,234,236,239,241,242,243,244,245,246,247,248,249,252,253,254,255,256,257,258,259,260,261,262,263,265,266,267,268,272,274,275,276,277,280&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-computer-science-data-320",
+      "code": "DATA 320",
+      "title": "Introduction to Data Analytics",
+      "credits": 3,
+      "creditSystem": "semester",
+      "category": "major",
+      "upper": true,
+      "institutionalOnly": false,
+      "prerequisiteSourceIds": [
+        "umgc-cs-courses-20261218"
+      ],
+      "prerequisites": [
+        "bachelor-of-science-in-computer-science-stat-200"
+      ],
+      "sourceIds": [
+        "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
+        "umgc-cs-courses-20261218"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-cs-courses-20261218",
+          "text": "DATA 320"
+        }
+      ],
+      "optionRows": [
+        "umgc-cs-soph-0091-data-320-20261218",
+        {
+          "inline": {
+            "id": "university-bachelor-of-science-in-computer-science-data-320",
+            "provider": "University",
+            "code": "DATA 320",
+            "title": "Introduction to Data Analytics",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
+              "umgc-cs-courses-20261218"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=190,192,193,194,195,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,232,233,234,236,239,241,242,243,244,245,246,247,248,249,252,253,254,255,256,257,258,259,260,261,262,263,265,266,267,268,272,274,275,276,277,280&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-computer-science-csia-300",
+      "code": "CSIA 300",
+      "title": "Cybersecurity for Leaders and Managers",
+      "credits": 3,
+      "creditSystem": "semester",
+      "category": "major",
+      "upper": true,
+      "institutionalOnly": false,
+      "prerequisiteSourceIds": [
+        "umgc-cs-courses-20261218"
+      ],
+      "prerequisites": [],
+      "sourceIds": [
+        "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
+        "umgc-cs-courses-20261218"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-cs-courses-20261218",
+          "text": "CSIA 300"
+        }
+      ],
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-bachelor-of-science-in-computer-science-csia-300",
+            "provider": "University",
+            "code": "CSIA 300",
+            "title": "Cybersecurity for Leaders and Managers",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
+              "umgc-cs-courses-20261218"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=190,192,193,194,195,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,232,233,234,236,239,241,242,243,244,245,246,247,248,249,252,253,254,255,256,257,258,259,260,261,262,263,265,266,267,268,272,274,275,276,277,280&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-computer-science-math-115",
+      "code": "MATH 115",
+      "title": "Pre-Calculus",
+      "credits": 3,
+      "creditSystem": "semester",
+      "category": "elective",
+      "upper": false,
+      "institutionalOnly": false,
+      "prerequisiteSourceIds": [
+        "umgc-cs-courses-20261218"
+      ],
+      "prerequisites": [],
+      "sourceIds": [
+        "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
+        "umgc-cs-courses-20261218"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-cs-courses-20261218",
+          "text": "MATH 115"
+        }
+      ],
+      "optionRows": [
+        "umgc-cs-soph-0069-math-115-20261218",
+        {
+          "inline": {
+            "id": "university-bachelor-of-science-in-computer-science-math-115",
+            "provider": "University",
+            "code": "MATH 115",
+            "title": "Pre-Calculus",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
+              "umgc-cs-courses-20261218"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=190,192,193,194,195,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,232,233,234,236,239,241,242,243,244,245,246,247,248,249,252,253,254,255,256,257,258,259,260,261,262,263,265,266,267,268,272,274,275,276,277,280&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-computer-science-cmit-265",
+      "code": "CMIT 265",
+      "title": "Fundamentals of Networking",
+      "credits": 3,
+      "creditSystem": "semester",
+      "category": "elective",
+      "upper": false,
+      "institutionalOnly": false,
+      "prerequisiteSourceIds": [
+        "umgc-cs-courses-20261218"
+      ],
+      "prerequisites": [],
+      "sourceIds": [
+        "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
+        "umgc-cs-courses-20261218"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-cs-courses-20261218",
+          "text": "CMIT 265"
+        }
+      ],
+      "optionRows": [
+        "umgc-cs-sdcm-0213-cmit-265-20261218",
+        {
+          "inline": {
+            "id": "university-bachelor-of-science-in-computer-science-cmit-265",
+            "provider": "University",
+            "code": "CMIT 265",
+            "title": "Fundamentals of Networking",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
+              "umgc-cs-courses-20261218"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=190,192,193,194,195,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,232,233,234,236,239,241,242,243,244,245,246,247,248,249,252,253,254,255,256,257,258,259,260,261,262,263,265,266,267,268,272,274,275,276,277,280&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-computer-science-acct-220",
+      "code": "ACCT 220",
+      "title": "Principles of Accounting I",
+      "credits": 3,
+      "creditSystem": "semester",
+      "category": "elective",
+      "upper": false,
+      "institutionalOnly": false,
+      "prerequisiteSourceIds": [
+        "umgc-cs-courses-20261218"
+      ],
+      "prerequisites": [],
+      "sourceIds": [
+        "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
+        "umgc-cs-courses-20261218"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-cs-courses-20261218",
+          "text": "ACCT 220"
+        }
+      ],
+      "optionRows": [
+        "umgc-cs-sdcm-0075-acct-220-20261218",
+        {
+          "inline": {
+            "id": "university-bachelor-of-science-in-computer-science-acct-220",
+            "provider": "University",
+            "code": "ACCT 220",
+            "title": "Principles of Accounting I",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
+              "umgc-cs-courses-20261218"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=190,192,193,194,195,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,232,233,234,236,239,241,242,243,244,245,246,247,248,249,252,253,254,255,256,257,258,259,260,261,262,263,265,266,267,268,272,274,275,276,277,280&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-computer-science-acct-221",
+      "code": "ACCT 221",
+      "title": "Principles of Accounting II",
+      "credits": 3,
+      "creditSystem": "semester",
+      "category": "elective",
+      "upper": false,
+      "institutionalOnly": false,
+      "prerequisiteSourceIds": [
+        "umgc-cs-courses-20261218"
+      ],
+      "prerequisites": [
+        "bachelor-of-science-in-computer-science-acct-220"
+      ],
+      "sourceIds": [
+        "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
+        "umgc-cs-courses-20261218"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-cs-courses-20261218",
+          "text": "ACCT 221"
+        }
+      ],
+      "optionRows": [
+        "umgc-cs-sdcm-0076-acct-221-20261218",
+        {
+          "inline": {
+            "id": "university-bachelor-of-science-in-computer-science-acct-221",
+            "provider": "University",
+            "code": "ACCT 221",
+            "title": "Principles of Accounting II",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
+              "umgc-cs-courses-20261218"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=190,192,193,194,195,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,232,233,234,236,239,241,242,243,244,245,246,247,248,249,252,253,254,255,256,257,258,259,260,261,262,263,265,266,267,268,272,274,275,276,277,280&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-computer-science-acct-321",
+      "code": "ACCT 321",
+      "title": "Cost Accounting Data Analytics",
+      "credits": 3,
+      "creditSystem": "semester",
+      "category": "elective",
+      "upper": true,
+      "institutionalOnly": false,
+      "prerequisiteSourceIds": [
+        "umgc-cs-courses-20261218"
+      ],
+      "prerequisites": [
+        "bachelor-of-science-in-computer-science-acct-221"
+      ],
+      "sourceIds": [
+        "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
+        "umgc-cs-courses-20261218"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-cs-courses-20261218",
+          "text": "ACCT 321"
+        }
+      ],
+      "optionRows": [
+        "umgc-cs-sdcm-0077-acct-321-20261218",
+        {
+          "inline": {
+            "id": "university-bachelor-of-science-in-computer-science-acct-321",
+            "provider": "University",
+            "code": "ACCT 321",
+            "title": "Cost Accounting Data Analytics",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
+              "umgc-cs-courses-20261218"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=190,192,193,194,195,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,232,233,234,236,239,241,242,243,244,245,246,247,248,249,252,253,254,255,256,257,258,259,260,261,262,263,265,266,267,268,272,274,275,276,277,280&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-computer-science-astr-100",
+      "code": "ASTR 100",
+      "title": "Introduction to Astronomy",
+      "credits": 3,
+      "creditSystem": "semester",
+      "category": "elective",
+      "upper": false,
+      "institutionalOnly": false,
+      "prerequisiteSourceIds": [
+        "umgc-cs-courses-20261218"
+      ],
+      "prerequisites": [],
+      "sourceIds": [
+        "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
+        "umgc-cs-courses-20261218"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-cs-courses-20261218",
+          "text": "ASTR 100"
+        }
+      ],
+      "optionRows": [
+        "umgc-cs-sdcm-0189-astr-100-20261218",
+        {
+          "inline": {
+            "id": "university-bachelor-of-science-in-computer-science-astr-100",
+            "provider": "University",
+            "code": "ASTR 100",
+            "title": "Introduction to Astronomy",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
+              "umgc-cs-courses-20261218"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=190,192,193,194,195,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,232,233,234,236,239,241,242,243,244,245,246,247,248,249,252,253,254,255,256,257,258,259,260,261,262,263,265,266,267,268,272,274,275,276,277,280&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-computer-science-bmgt-110",
+      "code": "BMGT 110",
+      "title": "Introduction to Business and Management",
+      "credits": 3,
+      "creditSystem": "semester",
+      "category": "elective",
+      "upper": false,
+      "institutionalOnly": false,
+      "prerequisiteSourceIds": [
+        "umgc-cs-courses-20261218"
+      ],
+      "prerequisites": [],
+      "sourceIds": [
+        "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
+        "umgc-cs-courses-20261218"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-cs-courses-20261218",
+          "text": "BMGT 110"
+        }
+      ],
+      "optionRows": [
+        "umgc-cs-sdcm-0024-bmgt-110-20261218",
+        {
+          "inline": {
+            "id": "university-bachelor-of-science-in-computer-science-bmgt-110",
+            "provider": "University",
+            "code": "BMGT 110",
+            "title": "Introduction to Business and Management",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
+              "umgc-cs-courses-20261218"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=190,192,193,194,195,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,232,233,234,236,239,241,242,243,244,245,246,247,248,249,252,253,254,255,256,257,258,259,260,261,262,263,265,266,267,268,272,274,275,276,277,280&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-computer-science-bmgt-364",
+      "code": "BMGT 364",
+      "title": "Management and Organization Theory",
+      "credits": 3,
+      "creditSystem": "semester",
+      "category": "elective",
+      "upper": true,
+      "institutionalOnly": false,
+      "prerequisiteSourceIds": [
+        "umgc-cs-courses-20261218"
+      ],
+      "prerequisites": [],
+      "sourceIds": [
+        "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
+        "umgc-cs-courses-20261218"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-cs-courses-20261218",
+          "text": "BMGT 364"
+        }
+      ],
+      "optionRows": [
+        "umgc-cs-sdcm-0006-bmgt-364-20261218",
+        {
+          "inline": {
+            "id": "university-bachelor-of-science-in-computer-science-bmgt-364",
+            "provider": "University",
+            "code": "BMGT 364",
+            "title": "Management and Organization Theory",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
+              "umgc-cs-courses-20261218"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=190,192,193,194,195,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,232,233,234,236,239,241,242,243,244,245,246,247,248,249,252,253,254,255,256,257,258,259,260,261,262,263,265,266,267,268,272,274,275,276,277,280&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-computer-science-bmgt-380",
+      "code": "BMGT 380",
+      "title": "Business Law I",
+      "credits": 3,
+      "creditSystem": "semester",
+      "category": "elective",
+      "upper": true,
+      "institutionalOnly": false,
+      "prerequisiteSourceIds": [
+        "umgc-cs-courses-20261218"
+      ],
+      "prerequisites": [],
+      "sourceIds": [
+        "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
+        "umgc-cs-courses-20261218"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-cs-courses-20261218",
+          "text": "BMGT 380"
+        }
+      ],
+      "optionRows": [
+        "umgc-cs-sdcm-0025-bmgt-380-20261218",
+        {
+          "inline": {
+            "id": "university-bachelor-of-science-in-computer-science-bmgt-380",
+            "provider": "University",
+            "code": "BMGT 380",
+            "title": "Business Law I",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
+              "umgc-cs-courses-20261218"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=190,192,193,194,195,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,232,233,234,236,239,241,242,243,244,245,246,247,248,249,252,253,254,255,256,257,258,259,260,261,262,263,265,266,267,268,272,274,275,276,277,280&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-computer-science-bmgt-487",
+      "code": "BMGT 487",
+      "title": "Project Management I",
+      "credits": 3,
+      "creditSystem": "semester",
+      "category": "elective",
+      "upper": true,
+      "institutionalOnly": false,
+      "prerequisiteSourceIds": [
+        "umgc-cs-courses-20261218"
+      ],
+      "prerequisites": [],
+      "sourceIds": [
+        "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
+        "umgc-cs-courses-20261218"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-cs-courses-20261218",
+          "text": "BMGT 487"
+        }
+      ],
+      "optionRows": [
+        "umgc-cs-sdcm-0073-bmgt-487-20261218",
+        {
+          "inline": {
+            "id": "university-bachelor-of-science-in-computer-science-bmgt-487",
+            "provider": "University",
+            "code": "BMGT 487",
+            "title": "Project Management I",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
+              "umgc-cs-courses-20261218"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=190,192,193,194,195,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,232,233,234,236,239,241,242,243,244,245,246,247,248,249,252,253,254,255,256,257,258,259,260,261,262,263,265,266,267,268,272,274,275,276,277,280&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-computer-science-ccjs-100",
+      "code": "CCJS 100",
+      "title": "Introduction to Criminal Justice",
+      "credits": 3,
+      "creditSystem": "semester",
+      "category": "elective",
+      "upper": false,
+      "institutionalOnly": false,
+      "prerequisiteSourceIds": [
+        "umgc-cs-courses-20261218"
+      ],
+      "prerequisites": [],
+      "sourceIds": [
+        "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
+        "umgc-cs-courses-20261218"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-cs-courses-20261218",
+          "text": "CCJS 100"
+        }
+      ],
+      "optionRows": [
+        "umgc-cs-sdcm-0067-ccjs-100-20261218",
+        {
+          "inline": {
+            "id": "university-bachelor-of-science-in-computer-science-ccjs-100",
+            "provider": "University",
+            "code": "CCJS 100",
+            "title": "Introduction to Criminal Justice",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
+              "umgc-cs-courses-20261218"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=190,192,193,194,195,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,232,233,234,236,239,241,242,243,244,245,246,247,248,249,252,253,254,255,256,257,258,259,260,261,262,263,265,266,267,268,272,274,275,276,277,280&columns=2"
+          }
+        }
+      ]
     },
     {
       "id": "bachelor-of-science-in-computer-science-cmsc-495",
       "code": "CMSC 495",
       "title": "Computer Science Capstone",
       "credits": 3,
+      "creditSystem": "semester",
       "category": "capstone",
+      "upper": true,
       "institutionalOnly": false,
+      "prerequisiteSourceIds": [
+        "umgc-cs-courses-20261218"
+      ],
+      "prerequisites": [
+        "bachelor-of-science-in-computer-science-cmsc-315",
+        "bachelor-of-science-in-computer-science-cmsc-345"
+      ],
       "sourceIds": [
-        "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23"
+        "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
+        "umgc-cs-courses-20261218"
       ],
       "quotes": [
         {
-          "sourceId": "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
-          "text": "CMSC 495 Computer Science Capstone (3)"
+          "sourceId": "umgc-cs-courses-20261218",
+          "text": "CMSC 495"
+        }
+      ],
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-bachelor-of-science-in-computer-science-cmsc-495",
+            "provider": "University",
+            "code": "CMSC 495",
+            "title": "Computer Science Capstone",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
+              "umgc-cs-courses-20261218"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=190,192,193,194,195,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,232,233,234,236,239,241,242,243,244,245,246,247,248,249,252,253,254,255,256,257,258,259,260,261,262,263,265,266,267,268,272,274,275,276,277,280&columns=2"
+          }
         }
       ]
-    },
-    {
-      "id": "bachelor-of-science-in-computer-science-math-140",
-      "code": "MATH 140",
-      "title": "Calculus I (related requirement; applies to elective requirements)",
-      "credits": 4,
-      "category": "elective",
-      "institutionalOnly": false,
-      "sourceIds": [
-        "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23"
-      ],
-      "quotes": [
-        {
-          "sourceId": "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
-          "text": "MATH 140 Calculus I (4)"
-        }
-      ]
-    },
-    {
-      "id": "bachelor-of-science-in-computer-science-remaining-elective-courses-any-academic-discipline",
-      "code": "",
-      "title": "Remaining elective courses (any academic discipline)",
-      "credits": 33,
-      "category": "elective",
-      "institutionalOnly": false,
-      "sourceIds": [
-        "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23"
-      ],
-      "quotes": [
-        {
-          "sourceId": "umgc-bachelor-of-science-in-computer-science-catalog-2026-11-23",
-          "text": "Remaining General Education and Elective Courses 68"
-        }
-      ],
-      "slot": {
-        "kind": "free-elective",
-        "label": "Remaining elective courses (any academic discipline)"
-      }
     }
   ],
   "policies": {
@@ -552,7 +1989,7 @@
           "text": "At least 15 credits of upper-level coursework (i.e., earned in courses numbered 300 to 499) must be completed at UMGC."
         }
       ],
-      "basis": "120 degree credits minus the 90-credit transfer ceiling. The school also requires 15 upper-level credits at the school; 24 upper-level credits in this program (named courses and upper-level-only choices) have no outside option, so the plan always meets it."
+      "basis": "The combined transfer ceiling is 90 credits. This pathway leaves 34 credits at UMGC, including 21 upper-level credits and the capstone. Complete at least 30 credits at UMGC (normally the last 30), including at least 15 upper-level credits. Earn at least half of the major at UMGC and at least half through graded coursework."
     },
     "alternativeMaxCredits": {
       "value": 90,
@@ -598,20 +2035,21 @@
           "text": "At least 15 credits of upper-level coursework (i.e., earned in courses numbered 300 to 499) must be completed at UMGC."
         }
       ],
-      "basis": "UMGC’s bachelor’s degree requirements set no degree-wide upper-level minimum. Their only upper-level rule is 15 upper-level credits (courses numbered 300 to 499) completed at UMGC. This plan’s named upper-level courses with no outside option total 24 credits, so it meets that rule.",
+      "basis": "There is no separate degree-wide upper-level minimum. This pathway leaves 34 credits at UMGC, including 21 upper-level credits and the capstone. Complete at least 30 credits at UMGC (normally the last 30), including at least 15 upper-level credits. Earn at least half of the major at UMGC and at least half through graded coursework.",
       "reviewed": "2026-11-26"
     }
   },
   "modelFields": {
-    "catalogYear": "Current catalog page, checked 2026-11-23",
+    "catalogYear": "2026-2027",
     "catalogIdentity": {
       "kind": "reviewed-current-catalog",
-      "label": "University of Maryland Global Campus current catalog page for Bachelor of Science in Computer Science, checked 2026-11-23",
+      "label": "University of Maryland Global Campus current catalog page for Bachelor of Science in Computer Science, checked 2026-12-18",
       "sourceUrl": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=34-36,53-55&columns=2",
-      "checkedOn": "2026-11-23"
+      "checkedOn": "2026-12-18"
     },
     "defaultProviders": [
-      "Sophia"
+      "Sophia",
+      "Study.com"
     ],
     "institutionMinCredits": 30,
     "policyEvidence": {
@@ -621,7 +2059,7 @@
         "sourceIds": [
           "umgc-catalog-2026-2027-degree-policies-2026-11-23"
         ],
-        "scope": "120 degree credits minus the 90-credit transfer ceiling."
+        "scope": "Combined transfer limit for a bachelor’s degree across all external sources."
       },
       "institutionMinCredits": {
         "value": 30,
@@ -638,14 +2076,14 @@
         "sourceIds": [
           "umgc-catalog-2026-2027-degree-policies-2026-11-23"
         ],
-        "scope": "Share of the 30 major credits in this program's major block that must be completed at the school."
+        "scope": "Half the 42 credits in the academic major and capstone must be completed at UMGC."
       }
     },
     "majorInstitutionFraction": 0.5,
-    "majorResidencyBasisCredits": 30,
+    "majorResidencyBasisCredits": 42,
     "coverage": "complete",
     "completeExecutablePathway": false,
-    "coverageLabel": "Complete 120-credit Bachelor of Science in Computer Science ledger from University of Maryland Global Campus's current catalog page, including 11 open course choice block(s) (62% of credits) you fill, with outside options from Sophia's published University of Maryland Global Campus partner table.",
+    "coverageLabel": "2026–2027 online Computer Science B.S. with 86 potential transfer credits and 34 credits at UMGC.",
     "policyReview": [
       {
         "field": "upperMinCredits",
@@ -665,8 +2103,62 @@
           }
         ],
         "checkedOn": "2026-11-26",
-        "message": "UMGC’s bachelor’s degree requirements set no degree-wide upper-level minimum. Their only upper-level rule is 15 upper-level credits (courses numbered 300 to 499) completed at UMGC. This plan’s named upper-level courses with no outside option total 24 credits, so it meets that rule."
+        "message": "There is no separate degree-wide upper-level minimum. This pathway leaves 34 credits at UMGC, including 21 upper-level credits and the capstone. Complete at least 30 credits at UMGC (normally the last 30), including at least 15 upper-level credits. Earn at least half of the major at UMGC and at least half through graded coursework."
       }
+    ],
+    "pricing": {
+      "model": "per-credit",
+      "amount": 499,
+      "period": "semester credit",
+      "currency": "USD",
+      "sourceUrl": "https://www.umgc.edu/tuition-financial-assistance/tuition",
+      "sourceIds": [
+        "umgc-cs-standard-online-tuition-20261206"
+      ],
+      "checkedOn": "2026-12-06",
+      "regionalRate": "out-of-state",
+      "assumptions": "Standard out-of-state undergraduate tuition for Summer 2026–Spring 2027. Maryland resident and military rates differ. Fees and course materials are separate.",
+      "quotes": [
+        {
+          "sourceId": "umgc-cs-standard-online-tuition-20261206",
+          "text": "Standard Undergraduate Programs $499 per credit $499 per credit $499 per credit $499 per credit"
+        }
+      ]
+    },
+    "paceModel": "course-term",
+    "paceSourceUrl": "https://www.umgc.edu/experience/learning/online",
+    "paceSourceIds": [
+      "umgc-cs-standard-online-delivery-20261206",
+      "umgc-cs-undergraduate-calendar-20261206"
+    ],
+    "paceCheckedOn": "2026-12-06",
+    "pacePolicy": {
+      "status": "reviewed-standard-online-coursework",
+      "sourceIds": [
+        "umgc-cs-standard-online-delivery-20261206",
+        "umgc-cs-undergraduate-calendar-20261206"
+      ],
+      "checkedOn": "2026-12-06",
+      "selfPaced": false,
+      "quotes": [
+        {
+          "sourceId": "umgc-cs-standard-online-delivery-20261206",
+          "text": "Most courses have weekly or biweekly due dates for assignments"
+        },
+        {
+          "sourceId": "umgc-cs-undergraduate-calendar-20261206",
+          "text": "Undergraduate 8-Wk Session 1 5/4/2026 01/06/2027 03/02/2027"
+        }
+      ],
+      "notes": [
+        "Standard undergraduate online courses are offered in dated eight-week sessions. Some courses have other session lengths.",
+        "This classification describes university coursework. Outside provider course pacing is separate."
+      ]
+    },
+    "rulesNotes": [
+      "Transfer up to 90 credits from all outside sources combined, and complete at least 30 credits at UMGC (this plan leaves 34 credits at UMGC, including 21 upper-level credits and CMSC 495).",
+      "At least half of the 42-credit major must be completed at UMGC (this plan leaves 30 major credits at UMGC).",
+      "Start with PACE 111T as your first UMGC course; students transferring 60 or more credits may qualify for the 4-week PACE 100 option."
     ]
   }
 }

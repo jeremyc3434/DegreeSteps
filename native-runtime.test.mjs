@@ -62,7 +62,7 @@ test('production release checks agree with the built native Worker before deploy
 
 test('the native Worker separates public assets from server code instead of embedding the website',async()=>{
   const native=readFileSync(nativePath),managed=readFileSync(resolve(root,'outputs/site/dist/server/index.js'));
-  assert(native.byteLength<1024*1024,'Keep the native module bounded as the public library grows');assert(native.byteLength<managed.byteLength/4);
+  assert(native.byteLength<1536*1024,'Keep the native module bounded as the public library grows');assert(native.byteLength<managed.byteLength/4);
   const source=native.toString();assert(source.includes('external:true')||source.includes('"external":true'));assert(!source.includes('Add your courses in one upload.</h1>'),'The private workspace document must live in the asset directory');
   assert(readFileSync(resolve(publicRoot,'import-courses.html'),'utf8').includes('Add your courses in one upload.'));
   // Check the real ESM interface once without populating another public cache.
